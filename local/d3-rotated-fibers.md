@@ -1,0 +1,36 @@
+# Equality with arbitrarily rotated FCC fibers
+
+Normalize center separation to $\sqrt2$. Allow each complete three-dimensional fiber to be a translate of an arbitrary rotation of $D_3$, in a fixed three-dimensional subspace of $\mathbb R^5$. The planar projection and each rotation may vary independently.
+
+**Theorem.** The upper packing density is at most that of $D_5$. Every periodic equality packing has a single common lattice orientation for all its fibers and hence satisfies the [D3 equality classification](d3-fibered-packings.md).
+
+We use a strict form of the cross-orientation comparison in the [planar extension review](review.md). If an additive subgroup $S$ of $\mathbb R^3$ contains $D_3$ and a vector with a noninteger coordinate, then its covering radius is **strictly** less than $\sqrt{3/4}$. Here a covering radius is the supremum of distances to the subgroup and does not require the subgroup to be closed.
+
+## Torus points at risk of attaining the covering bound
+
+Write $d(x)$ for the distance to $D_3$. Round coordinates of $x$ to an integer vector $k$ with residual $r$, put $m=\max_i|r_i|\le1/2$ and let $s=|r|^2$. If $k$ is even the distance squared is $s$, and if $k$ is odd it is $1-2m+s$. These formulas give the following consequences.
+
+- If $d(x)^2\ge3/4$, then either all coordinates of $x$ are half-integers, or it has a representation $x=k+r$ with $k$ odd and $\|r\|_\infty\le1/6$. Indeed, in the odd case $1-2m+s\le1-2m+3m^2<3/4$ if $1/6<m<1/2$, and at $m=1/2$ equality requires every residual magnitude to be $1/2$.
+- If some coordinate has distance strictly between $1/6$ and $1/2$ from the nearest integer, then $d(x)^2<3/4$ whenever the point is not all half-integers and the maximal residual exceeds $1/6$. In particular, if some residual exceeds $1/6$, then the only way to have distance squared at least $3/4$ is to have all coordinates half-integers.
+
+The proof below produces, for each point of the two indicated types, an element of $S$ bringing the squared distance strictly below $3/4$. Compactness then applies because $x\mapsto\operatorname{dist}(x,S)$ is continuous and periodic under $D_3$.
+
+## Points with all coordinates half-integers
+
+If some coordinate image of $S$ modulo one has order at least four or is infinite, choose an element $t\in S$ whose distance in that coordinate to the nearest integer is between zero and $1/3$, strictly. Then for a point $x$ of the indicated type, that coordinate of $x-t$ has residual strictly between $1/6$ and $1/2$, and the distance squared is less than $3/4$. The choice of $t$ follows because any infinite subgroup of the circle is dense and any finite subgroup is equally spaced.
+
+Otherwise each coordinate image has order one, two or three. If some element $t$ is integral in one coordinate and nonintegral in another, then $x-t$ has one half-integer and one non-half-integer coordinate, which puts its squared distance below $3/4$. If this does not happen, any noninteger element is noninteger in every coordinate. Take such an element $t$. Either every one of its noninteger coordinates has order two, or every one has order three, since an element of mixed orders would have a multiple integral in some coordinates only. In the first case $x-t$ and $x+t$ are integer vectors with odd-sum difference $2t$, so one is in $D_3$. In the second case the two residuals from rounding $x\pm t$ all have absolute coordinates $1/6$. The rounded integer vectors differ by an odd sum because in each coordinate of $x$ the two opposite shifts $\pm1/3$ round in opposite directions, and any integer parts contribute an even difference. Thus one of the rounded vectors lies in $D_3$ and gives squared distance $1/12$.
+
+## Points near the odd integer class
+
+Write $x=k+r$ with $k$ odd and $\|r\|_\infty\le1/6$. If $S$ contains the odd integer class, we can subtract it and get squared distance at most $1/12$. Therefore assume $S\cap\mathbb Z^3=D_3$.
+
+Suppose some coordinate image has order at least four or infinite, or has order two. Choose $t\in S$ whose distance to the nearest integer in that coordinate is greater than $1/3$. This is possible for all finite orders at least four and for order two. In that coordinate both $x-t$ and $x+t$ then have residual exceeding $1/6$. If $2t$ is noninteger in any coordinate, the two points cannot both have all coordinates half-integer. Thus at least one has squared distance less than $3/4$. If $2t$ is integer, it belongs to $D_3$ by the standing assumption, so $t$ has exactly two half-integer coordinates and one integer coordinate. The congruence class of $k-t$ modulo $D_3$ has two representatives with the half-integer entries independently fixed up to a common sign change to keep the correct parity, and zero in the third coordinate. Averaging the squared norms of their translates by $r$ gives $1/2+|r|^2\le7/12$, so one has squared norm at most $7/12$.
+
+The remaining case is that all coordinate images have order one or three. If in any nontrivial coordinate $|r_i|<1/6$, choose $t$ with fractional part $\pm1/3$ there. Both $x\pm t$ then have residual exceeding $1/6$ in that coordinate and cannot both be all half-integers because $2t$ is noninteger. Otherwise $|r_i|=1/6$ in every nontrivial coordinate. Pick an element $t$ that is noninteger somewhere and replace it by its negative, if necessary, so that $x+t$ has a half-integer coordinate. If it is not all half-integers, the squared distance is less than $3/4$. If it is all half-integers, $t$ is noninteger in every coordinate and can be written as $t=n+2r$ for some integer vector $n$. Because $3t$ is integer and hence has even sum by assumption, $n$ has odd sum, since each coordinate of $6r$ is odd. Then $x-t=k-n-r$ differs from an even integer vector by $-r$, and its squared distance is at most $1/12$. This completes the strict covering proof.
+
+## Application to the rotated fibers
+
+The difference set of two complete FCC fibers is a translate of the sum of their lattices. If the lattices differ, rotate the first to $D_3$ and write the sum as $S=D_3+UD_3$ for an orthogonal $U$. It contains a noninteger vector. Otherwise all roots of $UD_3$ would have integer coordinates and length $\sqrt2$, and would therefore be exactly the 12 roots of $D_3$, which generate the same lattice. Thus for different orientations the squared projected separation is bounded below by $2-R(S)^2>5/4$. For a same-orientation pair use the original torus reference length. With the larger cross-orientation threshold any reference triangle involving more than one orientation has area strictly more than $1/2$, since at most one squared side can be below $5/4$ and no side square is below one.
+
+The planar reference-area bound and periodization apply to these fibers as before. Fiber counts in cubes are uniform across orientations because the diameter and volume of a rotated fundamental domain are fixed. Any periodic equality packing must have projected density one. Its projected periods form a lattice by separation, and lifts of projected periods preserve the reference lengths. Consequently every triangle in its Delaunay triangulation has reference area $1/2$. Connectedness then forces all fibers to have the same lattice orientation.

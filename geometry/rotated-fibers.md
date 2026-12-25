@@ -51,3 +51,29 @@ $$
 The final inequality follows by convexity on $[0,1/2]$. Thus the reference triple dominates $(3/4,15/16,15/16)$ whenever the lattices differ. The polynomial $H$ is coordinatewise nondecreasing on $[3/4,3/2]^3$, and $H(3/4,15/16,15/16)=9/4>2$. This gives the last bound, with strict area slack on any mixed triangle.
 
 The constructions in [the extension theorem](planar-extension.md) attain all three values, since the face-centred cubic packing is a Barlow stacking. All conclusions about optimality here are restricted to the indicated fiber families.
+
+## Vacancies are allowed
+
+The same sharp upper bounds hold if **each fiber is an arbitrary subset** of its own allowed complete template, subject to the following lower bounds on retained fractions. All fractions are strict.
+
+| Dimension | Template | Retain more than |
+|---:|---|---:|
+|5|Barlow|$9/10$|
+|6|$D_4$|$8/9$|
+|7|$D_5$|$37/38$|
+
+More precisely, for each occupied base point the liminf of the fraction retained in centred cubes in the common internal coordinates exceeds the entry in the table. No uniformity over base points is needed. The completed templates need not constitute a packing together. Counts are bounded above using the full templates, and we show that the same planar area bounds still follow from separation of the retained points.
+
+Here are two elementary counting facts for points separated by $\sqrt2$ inside a ball of radius $r$. If $r<1$, their mutual dot products relative to the centre are negative, so there are at most $j+1$ by affine independence in dimension $j$. For $r\ge1$ with $r^2<2$ their directions have cosines at most $s=1-1/r^2$ by the cosine rule and monotonicity in the two radii. A point at the centre precludes any other point. For unit directions $u_i$ and $N$ points,
+$$
+ (1/j-s)N^2\le\sum_{i,k}(1+u_i\cdot u_k)(u_i\cdot u_k-s)\le2(1-s)N .
+$$
+Indeed the quadratic sum of the inner products is at least $N^2/j$ by the trace inequality for the Gram matrix, their linear sum is nonnegative, and off-diagonal terms of the displayed polynomial are nonpositive. This gives at most $2j$ for $r=1$, and at most 18 for $j=5$, $r^2=10/9$.
+
+In the following density counts take the template density $1/2$ as the unit. Assignments of bounded displacement may be counted in the same cubes, since the template boundary errors are negligible. Write $X,Y,Z$ for retained sets, with superscript $*$ for full templates.
+
+* **Dimension five.** We still have $d(X,Y)\le1$. Otherwise every retained point of $Y$ lies within one of a missing point of $X^*$, and each missing point can account for at most six such neighbors. This gives upper fraction at most $6/10$, impossible. If $d=d(X,Y)>\sqrt{3/4}$, discard temporarily from $Y$ any point within distance strictly less than $d$ of a missing site of $X^*$. Each such site affects at most four points by the strict dot-product argument, which holds also for the open unit ball. The fraction remaining exceeds $9/10-4/10=1/2$. Every such point is at distance at least $d$ from all of $X^*$, so the injection into its octahedral centres works with exactly the same $m_{XY}$. For two deep pairs the two images each have lower fraction above $1/2$ and therefore intersect. This gives the same Heron inequalities for the retained sets.
+* **Dimension six.** If $d(X,Y)>1$, every retained point of $Y$ must be within one of a missing site of $X^*$. At most eight are accounted for per missing site, contradicting the fraction above $8/9$. The unit equilateral comparison still works.
+* **Dimension seven.** For identical translation lattices the actual minimum distance between the two templates is realized between retained sites. A fixed shortest shift defines a bijection of bounded displacement, and the two retained fractions sum to more than one. For different lattices, in coordinates of $X^*$ choose a vector $v$ of the lattice of $Y^*$ having one coordinate at distance at least $1/3$ from the integers. This is possible by taking multiples of a vector with a nonintegral coordinate, using the circle subgroup description above. Of $y,y+v$ at least one has that coordinate within $1/3$ of an integer relative to the origin of $X^*$, since the complementary open arc has length $1/3$. Consequently good points with such a coordinate have lower fraction at least $1/2$ in $Y^*$ by translating the count by $v$. The rounding estimate gives squared distance to $X^*$ at most $1-2z+4z^2+1/9\le10/9$. After deletions in $Y^*$ the good points have lower fraction greater than $1/2-1/38=18/38$. Missing points in $X^*$ can account for strictly less than this fraction at 18 per missing point. Thus $d(X,Y)^2\le10/9$. A mixed triple now dominates $(3/4,8/9,8/9)$ after the same clipping, still giving $H>2$.
+
+In particular the hypotheses permit independent vacancies even in nonperiodic packings. They require a positive lower occupancy in each fiber. They do not address a general packing with isolated points in the fibers.

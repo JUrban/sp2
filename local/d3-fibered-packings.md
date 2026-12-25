@@ -8,7 +8,7 @@ $$D_3=\{z\in\mathbb Z^3:z_1+z_2+z_3\in 2\mathbb Z\}.$$
 
 $$X=\bigcup_{p\in C}\{p\}\times(D_3+t_p),\qquad t_p\in\mathbb R^3/D_3.$$
 
-Its upper density is at most $\pi^2\sqrt2/30$, the density of $D_5$. Every planar $W$ by $H$ rectangle contains at most $(W+\sqrt2)(H+\sqrt2)$ points of $C$. The bound is attained. If the shifts and planar pattern are periodic with planar point density one, a common translation in the fiber direction puts every shift in $D_3^*/D_3$. The planar pattern then admits a periodic Delaunay triangulation by the two colored triangles of Cohn–Rajagopal.
+Its upper density is at most $\pi^2\sqrt2/30$, the density of $D_5$. Every planar $W$ by $H$ rectangle contains at most $(W+\sqrt2)(H+\sqrt2)$ points of $C$. The bound is attained. If the five-dimensional packing is periodic and attains that density, a common translation in the fiber direction puts every shift in $D_3^*/D_3$. The planar pattern then admits a periodic Delaunay triangulation by the two colored triangles of Cohn–Rajagopal.
 
 This also applies to every packing invariant under a fixed rank-three copy of $D_3$. Two distinct cosets above the same planar point would have separation at most one, as the proof below shows.
 
@@ -48,7 +48,7 @@ For distinct $p,p'\in C$ the separation condition implies
 
 $$|p-p'|^2\ge q_{pp'}=2-d(t_p-t_{p'})^2.$$
 
-First take a nonempty periodic planar configuration with periodic shifts. The planar Delaunay decomposition consists of convex cyclic polygons, with circumradii bounded by the covering radius of the planar configuration. Triangulate each polygon by a fan from its lexicographically least vertex, a rule invariant under translations. Pass to a sufficiently large sublattice of the period lattice so that the triangulation quotients to a finite triangulation of a flat torus. If its area is $A$ and it has $V$ vertices, Euler's formula and counting incidences give $2V$ triangular faces.
+First take a nonempty periodic planar configuration whose reference lengths are preserved by its periods. This includes periodic shifts and shifts that change by a common torus class under each period. The planar Delaunay decomposition consists of convex cyclic polygons, with circumradii bounded by the covering radius of the planar configuration. Triangulate each polygon by a fan from its lexicographically least vertex, a rule invariant under translations. Pass to a sufficiently large sublattice of the period lattice so that the triangulation quotients to a finite triangulation of a flat torus. If its area is $A$ and it has $V$ vertices, Euler's formula and counting incidences give $2V$ triangular faces.
 
 For a physical triangle of area $K_T$, write $e_\theta$ for its edge vector opposite angle $\theta$. The elementary cotangent identity is
 
@@ -74,8 +74,12 @@ A translate of $D_3$ contains at most $(L+2)^3/2$ points in any axis-parallel cu
 
 For sharpness take $C=\mathbb Z^2$ with shift zero at points of even coordinate sum and $h$ at the other points. The resulting configuration in $\mathbb Z^5$ consists of the vectors with even coordinate sum, namely $D_5$.
 
+For a five-dimensional periodic packing of this type, project its full period group onto the plane. The image is discrete. Otherwise there would be a sequence of distinct projected periods tending to zero. Subtracting vertical periods in $D_3$ from their lifts gives a bounded sequence of distinct periods, contrary to discreteness of the full period group, which follows from separation of the packing centers. The projected group spans the plane and is therefore a planar lattice. Each projected period $a$ lifts to a period $(a,b)$ of the packing, so $t_{p+a}=t_p+b$ modulo $D_3$ for every $p$. Hence it preserves the reference lengths. A basis of a planar period lattice can be lifted this way and combined with a basis of $D_3$ to obtain a period lattice of the packing. This lattice has covolume $2A$ and one center orbit per planar vertex orbit. Attaining the stated density is equivalent to $A=V$.
+
 If $A=V$ in the periodic argument, every reference area is $1/2$ and every physical triangle is similar to its reference triangle. Across common edges the positive similarity factors coincide, since the reference edge lengths agree. The dual graph is connected, so the common factor is one by $A=V$. The only reference squares of area $1/2$ are $(1,1,2)$ and $(1,5/4,5/4)$ from the two cases above. In the first type all shift differences are in $\{0,h\}$. In the second type the edge of reference square one joins two shifts differing by $h$. The third shift is at squared torus distance $3/4$ from both of the first two. For a lift of its difference from the first shift, one of the two squared distances to $0$ and $h$ is the squared coordinatewise rounding residual, since subtracting $e_1$ reverses the parity of the rounded integer. For that residual to have square $3/4$, all three coordinate magnitudes must equal $1/2$. Thus the third shift differs by a half-integer in every coordinate. Together with the integer shifts these are the classes of
 
 $$D_3^*=\mathbb Z^3\cup\bigl((1/2,1/2,1/2)+\mathbb Z^3\bigr).$$
 
 Every edge difference is therefore in $D_3^*/D_3$. Connectedness implies that all the shifts lie in the same coset of that finite subgroup, as claimed.
+
+The shift change induced by each planar period now belongs to the group $D_3^*/D_3$ of order four. The periods inducing the zero shift form a sublattice of index at most four, so the colored triangular tiling is periodic as well.

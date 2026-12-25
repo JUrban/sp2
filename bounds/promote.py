@@ -33,5 +33,5 @@ def promote(n):
     if not dst.exists():
         print('MISSING',n,flush=True)
 if __name__ == "__main__":
-    with ProcessPoolExecutor(7) as workers:
+    with ProcessPoolExecutor(3) as workers:
         list(workers.map(promote,list(map(int,sys.argv[1:])) or list(ROWS)))

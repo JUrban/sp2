@@ -17,14 +17,16 @@ python -m pip install python-flint==0.9.0 sympy==1.14.0 numpy==2.5.5 mpmath==1.3
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python geometry/check_cells.py
+python geometry/planar10/check.py
 python flags/current.py
 python bounds/verify.py --jobs 4
 python high/verify.py --jobs 4
 python beyond/verify.py --jobs 4
+python far/certify.py --jobs 4
 python summarize.py
 ~~~
 
-The three larger commands take optional dimension numbers. In 51D the full angular replay alone checks 53,227 leaves and takes several minutes. The summary checks witness hashes, dimensions and decimal inequalities and writes results.csv. It assumes the mathematical sign checks have been run separately. Proof descriptions in each directory explain the global packing arguments.
+The four larger commands take optional dimension numbers. In 51D the full angular replay alone checks 53,227 leaves and takes several minutes. The summary checks witness hashes, dimensions and decimal inequalities and writes results.csv. It assumes the mathematical sign checks have been run separately. Proof descriptions in each directory explain the global packing arguments.
 
 For construction and rigidity checks run the following separately.
 

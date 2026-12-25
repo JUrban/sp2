@@ -15,15 +15,13 @@ def read_rows():
             path=f'bounds/certificates/d{n}.json'
             assert sha256((root/path).read_bytes()).hexdigest()==row['sha256']
             yield n,row['upper'],row['previous_upper'],'bounds',path
-    for family in ['high','beyond']:
+    for family in ['high','beyond','far']:
         path=root/family/'results.json'
-        if family=='beyond' and not path.exists():
-            continue
         for row in json.loads(path.read_text()):
             n=row['dimension']
             cert=f'{family}/certificates/d{n}.json'
             assert sha256((root/cert).read_bytes()).hexdigest()==row['sha256']
-            yield n,row['density_upper'],row['cohn_zhao_upper' if family=='beyond' else 'previous_upper'],family,cert
+            yield n,row['density_upper'],row['cohn_zhao_upper' if family!='high' else 'previous_upper'],family,cert
 
 def main():
     rows=list(read_rows())
@@ -38,8 +36,8 @@ def main():
         changes={}
         for n,new,old,proof,witness in rows:
             gain=D(10**6)*(1-D(new)/D(old))
-            if proof!='beyond': changes[n]=gain
-            label='Cohn-Zhao example' if proof=='beyond' else 'SpherePackings 2c4de71'
+            if n<=96: changes[n]=gain
+            label='Cohn-Zhao Appendix A' if n>96 else 'SpherePackings 2c4de71'
             out.writerow([n,new,old,label,f'{gain:.9g}',proof,witness])
     print(f'{len(dims)} strict decimal comparisons, largest dimension {max(dims)}')
     for n in sorted(changes,key=changes.get,reverse=True)[:6]:

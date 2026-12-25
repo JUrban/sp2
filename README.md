@@ -6,7 +6,7 @@ Research log and proofs, started 25 December 2026. **No previously open unrestri
 
 [All endpoints, comparators and witnesses](results.csv) · [Verification guide](REPRODUCE.md) · [Initial triage](notes/plan.md)
 
-The table measures **occupied volume fraction**. The first 90 rows, covering all open dimensions from 5 through 96 in the supplied classification, improve the corresponding entries of the [pinned SpherePackings snapshot](https://github.com/alexlegeartis/SpherePackings/tree/2c4de7105a1fe291f46628212d1147f56e9aba82). The next 32 rows compare with the finite-dimensional [Cohn–Zhao bound](https://arxiv.org/abs/1212.5966) because the supplied table ends at dimension 96. A comparison with one snapshot or one bound does not establish priority. A smaller upper bound does not produce a packing of that density.
+The table measures **occupied volume fraction**. The first 90 rows, covering all open dimensions from 5 through 96 in the supplied classification, improve the corresponding entries of the [pinned SpherePackings snapshot](https://github.com/alexlegeartis/SpherePackings/tree/2c4de7105a1fe291f46628212d1147f56e9aba82). The rows from 97 onward compare with the finite-dimensional [Cohn–Zhao bound](https://arxiv.org/abs/1212.5966) because the supplied table ends at dimension 96. A comparison with one snapshot or one bound does not establish priority. A smaller upper bound does not produce a packing of that density.
 
 | Dimensions | Method and proof |
 |---|---|
@@ -15,12 +15,15 @@ The table measures **occupied volume fraction**. The first 90 rows, covering all
 | 9–23, 25–48 | [Free relative amplitude and extra neighbor counts](bounds/README.md). The nine-dimensional average neighbor theorem is an external input. |
 | 49–96 | [Refitted cyclic kernels and a separate origin optimization in 51D](high/README.md). |
 | 97–128 | [Rational angular and radial fits](beyond/README.md). The [bootstrap estimates](beyond/BOUNDS.md) are additional numerical comparisons. |
+| Above 128 | [Extensions of the compact kernel method](far/README.md) with a [separate dimension inventory](far/BOUNDS.md). |
 
 ## Sharp geometry
 
 * [Smallest central cell with all standard contacts](geometry/root-cells.md). The minimum Voronoi volume is respectively 89/90, 59/60 and 29/30 of the standard lattice volume in dimensions 5, 6 and 7. The construction works in saturated periodic packings. It refutes the proposed pointwise lower bound of 16 for a seven-dimensional unit-ball cell. Global density concerns the average over cells.
 * [A lattice extension theorem](geometry/planar-extension.md). Fix a rank n−2 period lattice with covering radius at most one at separation √2. Optimizing over all allowable shifts over the plane has a lattice maximizer. The proof also gives a quantitative result up to squared covering radius 3/2.
 * [Independently rotated fibers](geometry/rotated-fibers.md). For three-dimensional Barlow, four-dimensional D4 or five-dimensional D5 fibers over a plane, the sharp density is the density of D5, E6 or E7, respectively. See [vacancies](local/fiber-vacancies.md), [Barlow equality](local/barlow-equality.md), [nearby shapes](local/d3-fiber-perturbations.md), and [direct triangle proofs](local/d5-d6-fiber-triangles.md).
+* [Independently rotated checkerboard layers](geometry/rotated-layers.md). For D8 through D11 layers over a line, sharp number densities in dimensions 9–12 follow from a rounding estimate and the constraints shared by three frames. The cases [9D](geometry/rotated-d8.md) and [10D](geometry/rotated-d9.md) also have individual arguments.
+* [D8 periods over a plane in 10D](geometry/planar10/README.md). Arbitrary shifts give upper number density 125/98. If distinct projected sites have gap at least 1/5 the bound improves to 5/4.
 * [The sharp nine-dimensional bound for arbitrary D8 shifts over a line](local/d8-line-fibers.md) also handles two fibers at a single projected site. For D7 periods over the plane see [shift classes and neighborhoods](local/d7-four-shift-fibers.md), [contact rows](local/d7-contact-rows.md) and [an obstruction to a two-color reduction](local/d7-odd-bond-cycles.md).
 
 ## Constructions and local optimality

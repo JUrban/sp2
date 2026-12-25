@@ -53,7 +53,7 @@ Indeed, the logarithm of the polynomial factor is $2\sum_{r\ne s}\log(1+h/(s-r))
 
 If a second-order enclosure is preferable, under the same $\eta<1$ condition one has
 
-$$\left|\log\psi(s+h)-\frac{1+3s}{A}h+left(S_2+\frac{(n-3)(1+s^2)}{2A^2}\right)h^2\right|
+$$\left|\log\psi(s+h)-\frac{1+3s}{A}h+\left(S_2+\frac{(n-3)(1+s^2)}{2A^2}\right)h^2\right|
 \le |h|^3\left(\frac{2S_3}{3(1-\eta)}+\frac{(n-3)b(3+b^2)}{3(1-b^2)^3}\right).$$
 
 The first term is the logarithm power-series remainder. The second follows from the bound on the weight's third derivative. One can use $S_3\le S_2^{3/2}$ in place of its exact value. For a finite certificate, if $s$ is enclosed in an interval, the displayed rational identities can first be bounded on that interval using exact arithmetic. Only the exponential step from $\log\psi$ to $\psi$ then requires a further enclosure.

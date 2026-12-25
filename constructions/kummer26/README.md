@@ -43,6 +43,38 @@ Run `python constructions/kummer26/verify_jamming.py` with NumPy and SymPy insta
 
 Every nonzero first-order displacement satisfying the contact inequalities must therefore increase the logarithmic volume. For actual local strictness, suppose a sequence of distinct feasible cells with no greater volume converges to the given cell. Put each in the gauge above, divide the perturbations by their parameter norms, and pass to a limit on the unit sphere. The exact inequalities then yield a nonzero feasible first-order displacement whose logarithmic volume derivative is nonpositive, a contradiction.
 
+## Strict local optimality in every fixed finite supercell
+
+The strict local volume minimum also holds separately in every fixed finite-index sublattice of the displayed period lattice `P`. Such a supercell can have arbitrary index and need not align with the horizontal plane. The proof uses the base-cell stress and checks finitely many horizontal characters and two ranks. Run `python constructions/kummer26/verify_supercells.py` to replay the checks.
+
+Let `H` be the horizontal period lattice, and let `U,V` be the two oblique periods, so `P = H ⊕ ZU ⊕ ZV`. For a sublattice `P'` of finite index, use one displacement `u_i(z)` for each site `i` and each `z` in `P/P'`, together with a common symmetric metric perturbation. Averaging the contact inequalities over `z` gives precisely the first-order inequalities in the base cell with averaged site displacements. The logarithmic volume derivative is unchanged by passing to `P'`. If it is nonpositive, the base-cell certificate forces the averaged deformation to be an infinitesimal isometry. The symmetric metric change is then zero, and the averaged site displacements agree. Every individual contact derivative is nonnegative with zero average, hence vanishes. This includes the horizontal contacts in all sites and repetitions.
+
+For a nontrivial character `χ` of `P/P'`, let `w_i` be the site’s displacement coefficient. A contact with separation `s` and translation `t` now gives
+
+```text
+〈s, χ(t) w_j − w_i〉 = 0.
+```
+
+The common mean displacement is the trivial character and is removed by a translation. The following cases eliminate every nontrivial coefficient.
+
+### Characters nontrivial on the horizontal lattice
+
+Let `M = 4D24`, the sublattice of `4Z^24` for which the sum of the divided coordinates is even. For every nonzero real vector `x` in the horizontal plane, the contact periods `p` with `p·x ≠ 0` generate `H`. First, the nonorthogonal roots from `4(±e_i ± e_j)` already generate `M`. Given an orthogonal root `r`, choose a root `s` sharing exactly one of its axes, with the same sign on that axis, and with `s·x ≠ 0`. If both components of `x` on the axes of `r` vanish, take the second axis from a nonzero component of `x`. Otherwise either sign on any axis outside `r` can be tried. Then `r−s` is also a nonorthogonal root, and `r` is in their integer span.
+
+In each odd residue class modulo four, let `q` be the representative with coordinates `±1`. Its coordinate sum is divisible by eight because every weight in the binary code is divisible by four. All 24 vectors `q−4q_k e_k` lie in `H` and have squared length 32. If all of them were orthogonal to `x`, then `q·x = 4q_k x_k` for every `k`. Summing the equations gives `q·x = 0` and hence `x = 0`. Thus the contact generators include a member of every odd residue class modulo `M`. These classes generate `H/M`, since every even class is a difference of two odd classes. The generation claim follows. For a character nontrivial on `H`, any nonzero real or imaginary part of `w_i`’s horizontal component would force `χ(p) = 1` for the generators in this claim. Consequently every `w_i` has only two vertical coordinates.
+
+The self contacts with oblique coefficient pair `(1,0)` have horizontal period displacements `±4e_k−4e_1` and vertical separation `(4,0)`. The horizontal differences between these displacements generate `M`. If `χ` is nontrivial on `M`, some self contact has phase different from one, forcing the penultimate coordinate of every `w_i` to vanish. Group the cross contacts by `(i,j,a,b)`, where `a,b` are the oblique period coefficients. Each group uses a fixed vertical contact direction and a list of horizontal periods. The checker verifies that the differences of horizontal periods within these groups collectively generate `H`, and that the graph of groups with nonzero final coordinate is connected. Some group must therefore contain two different phases. Subtracting its two equations forces the remaining coordinates at its two sites to vanish, and connectivity propagates zero.
+
+If `χ` is trivial on `M` and nontrivial on `H`, its restriction to `H` is one of 2047 nontrivial characters of `H/M`. The even classes correspond to the 1024 binary codewords. The all-ones class is the square of the odd generator. A binary linear functional on the code specifies the signs on the even classes, and the odd generator can be assigned either fourth root with the required square. The checker enumerates those restrictions and certifies that at every site there are two groups with independent vertical directions and with two different horizontal phases within each group. Each such group gives a vanishing scalar projection at both incident sites, so both vertical coordinates vanish.
+
+### Characters trivial on the horizontal lattice
+
+If `χ(U) ≠ 1`, the self contacts with coefficients `(1,0)` have identical phase `χ(U)` and span the first 25 coordinates. Thus every `w_i` has only a final component. Sites 0 and 4 have contacts with oblique coefficient pairs `(0,0)` and `(1,0)` and nonzero final components. Their equations force the last components of `w_0,w_4` to vanish. The same connected graph propagates zero.
+
+In the remaining case `χ(U) = 1` and `χ(V) ≠ 1`. All groups with `b=0` have phase one. Their equations have rank 182 on the seven site displacements after fixing site 0, so they force all eight `w_i` to agree. The check then uses 26 independent separation vectors from contacts with `b=-1`. Their equations force the common displacement to be zero since `χ(V)^(-1) ≠ 1`. Both rank claims use selected square minors and exact integer inverse-residual bounds as in the stress checker.
+
+All displacement coefficients therefore vanish modulo the common translation. The same compactness argument as for the base cell gives local strictness for each finite supercell. The size of the neighborhood can depend on the supercell.
+
 ## Reproduce the rational packing
 
 Run `python constructions/kummer26/verify_rational.py` with NumPy installed. The check uses integer arithmetic on a grid with denominator `10^8` and certifies squared separation `319999998667869612/10000000000000000`, with period covolume `2969819342285307904/390625`. The exact center density comparison squares both positive quantities and tests the resulting rationals.

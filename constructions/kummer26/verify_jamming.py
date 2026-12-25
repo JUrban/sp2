@@ -87,25 +87,31 @@ def contact_gradients(records, c_range, d_range):
     return np.delete(raw_gradients, gauge_index, axis=1), np.delete(objective, gauge_index)
 
 
+def verified_inverse_bound(matrix):
+    dimension = len(matrix)
+    assert matrix.shape == (dimension, dimension)
+    # Floating point only supplies a candidate approximate inverse.
+    # All bounds on the exact inverse below use integer arithmetic.
+    approximate = np.linalg.inv(matrix / GRADIENT_GRID)
+    preconditioner = np.rint(approximate * INVERSE_GRID).astype(np.int64)
+    max_row_sum = max(sum(abs(int(value)) for value in row) for row in preconditioner)
+    assert max_row_sum*int(np.max(np.abs(matrix))) + INVERSE_GRID*GRADIENT_GRID < 2**63
+    inverse_residual = (np.eye(dimension, dtype=np.int64)*INVERSE_GRID*GRADIENT_GRID
+                        - preconditioner @ matrix)
+    norm_residual = max(sum(abs(int(value)) for value in row) for row in inverse_residual)
+    true_inverse_residual = Fraction(norm_residual + max_row_sum*dimension,
+                                     INVERSE_GRID*GRADIENT_GRID)
+    assert true_inverse_residual < 1
+    return Fraction(max_row_sum, INVERSE_GRID)/(1-true_inverse_residual)
+
+
 def verify_positive_stress(gradients, objective, anchors, weights):
     dimension = gradients.shape[1]
     assert len(set(anchors)) == len(anchors) == dimension
     assert all(0 <= i < len(gradients) for i in anchors)
     assert len(weights) == len(gradients) and min(weights) > 0
     anchor_matrix = np.ascontiguousarray(gradients[anchors, :].T)
-    # Floating point only supplies a candidate approximate inverse.
-    # All bounds on the exact inverse below use integer arithmetic.
-    approximate = np.linalg.inv(anchor_matrix / GRADIENT_GRID)
-    preconditioner = np.rint(approximate * INVERSE_GRID).astype(np.int64)
-    max_row_sum = max(sum(abs(int(value)) for value in row) for row in preconditioner)
-    assert max_row_sum*int(np.max(np.abs(anchor_matrix))) + INVERSE_GRID*GRADIENT_GRID < 2**63
-    inverse_residual = (np.eye(dimension, dtype=np.int64)*INVERSE_GRID*GRADIENT_GRID
-                        - preconditioner @ anchor_matrix)
-    norm_residual = max(sum(abs(int(value)) for value in row) for row in inverse_residual)
-    true_inverse_residual = Fraction(norm_residual + max_row_sum*dimension,
-                                     INVERSE_GRID*GRADIENT_GRID)
-    assert true_inverse_residual < 1
-    inverse_bound = Fraction(max_row_sum, INVERSE_GRID)/(1-true_inverse_residual)
+    inverse_bound = verified_inverse_bound(anchor_matrix)
 
     difference = objective.astype(object)*WEIGHT_GRID - gradients.T.astype(object) @ weights
     force_residual = Fraction(max(map(abs, difference)) + sum(weights), GRADIENT_GRID*WEIGHT_GRID)
@@ -114,10 +120,7 @@ def verify_positive_stress(gradients, objective, anchors, weights):
     return inverse_bound, correction_bound
 
 
-def main():
-    root_ranges = check_roots()
-    exact_contacts = set()
-    check_geometry(*root_ranges, contact_records=exact_contacts)
+def check_base_cell(root_ranges, exact_contacts):
     data = json.loads(Path(__file__).with_name("stress_data.json").read_text())
     records = [tuple(row) for row in data["lifts"]]
     assert len(records) == len(exact_contacts) and set(records) == exact_contacts
@@ -129,6 +132,13 @@ def main():
     assert inverse_bound < 15
     assert correction_bound < Fraction(1, 10**8)
     print("The inverse norm is below 15 and the stress correction is below 10^-8")
+
+
+def main():
+    root_ranges = check_roots()
+    exact_contacts = set()
+    check_geometry(*root_ranges, contact_records=exact_contacts)
+    check_base_cell(root_ranges, exact_contacts)
 
 
 if __name__ == "__main__":

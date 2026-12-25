@@ -19,6 +19,8 @@ The table measures **occupied volume fraction**. The first 90 rows, covering all
 
 ## Sharp geometry
 
+* [Crystallization in 5D, 6D and 7D](geometry/crystallization.md). One touching pair with complete root configurations forces lattice containment when every other site lacking its root configuration touches at most 16, 28 or 46 such sites respectively. These thresholds are sharp for containment.
+
 * [Smallest central cell with all standard contacts](geometry/root-cells.md). The minimum Voronoi volume is respectively 89/90, 59/60 and 29/30 of the standard lattice volume in dimensions 5, 6 and 7. The construction works in saturated periodic packings. It refutes the proposed pointwise lower bound of 16 for a seven-dimensional unit-ball cell. Global density concerns the average over cells.
 * [How many regular neighbors force the lattice cell?](geometry/second-shell.md) Even without prescribing the central contacts the exact thresholds are 31 of 40, 58 of 72 and 106 of 126 contacts, respectively. All three are sharp even in saturated periodic packings. A [nonregular site](geometry/defect.md) has at most 27, 51 or 93 regular neighbors, also sharp.
 * [A lattice extension theorem](geometry/planar-extension.md). Fix a rank n−2 period lattice with covering radius at most one at separation √2. Optimizing over all allowable shifts over the plane has a lattice maximizer. The proof also gives a quantitative result up to squared covering radius 3/2.

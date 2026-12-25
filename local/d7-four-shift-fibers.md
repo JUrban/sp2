@@ -20,14 +20,20 @@ In the original four-label problem, a triple with two identical outer labels and
 
 ## Continuous neighborhoods of the four shifts
 
-The same upper bound holds if every fiber shift is within coordinate sup norm $1/14$, modulo $D_7$, of one of the four classes $0,w,h,-w$. The shifts need not share the same perturbation within a class. A common shift of all four neighborhoods is also allowed.
+The same upper bound holds if every fiber shift is within coordinate sup norm $1/8$, modulo $D_7$, of one of the four classes $0,w,h,-w$. The shifts need not share the same perturbation within a class. A common shift of all four neighborhoods is also allowed.
 
-Group the points by the parity of the nearby dual-lattice class as before. Inside one group, offsets near the same class differ modulo $D_7$ by an ordinary vector of sup norm at most $1/7$. The corresponding squared torus distance is at most $1/7$, so its squared reference length is at least $13/7$. Offsets near opposite classes differ by $h+r$ modulo $D_7$ with $m=\|r\|_\infty\le1/7$. Its squared torus distance by rounding is $1-2m+|r|^2\le1-m$, and its squared reference length lies between $1+m$ and $1+2m\le9/7$.
+Group the points by the parity of the nearby dual-lattice class as before. Inside one group, offsets near the same class differ modulo $D_7$ by an ordinary vector of sup norm at most $1/4$. The corresponding squared torus distance is at most $7/16$, so its squared reference length is at least $25/16$. Offsets near opposite classes differ by $h+r$ modulo $D_7$ with $m=\|r\|_\infty\le1/4$. By rounding, the squared reference length lies between $1+2m-7m^2$ and $1+2m-m^2\le23/16$.
 
-For a triple near only one class the reference squares are all at least $13/7$ and at most two, and its reference area exceeds $1/2$. For a triple using both classes, let $m,n$ be the sup norms of the residuals on the two opposite-class edges. Orient those differences from the vertex whose class occurs only once, so the remaining squared torus distance $C$ is at most $7(m+n)^2$ and at most $1/7$. The remaining reference square is $c=2-C$. Starting from $(1,1,c)$ and increasing the first two reference squares to their actual values increases the Heron polynomial by at least $2(m+n)$: both partial derivatives are at least two on the rectangle with first two squares in $[1,9/7]$ and $c\ge13/7$. Hence
+A triple near only one class has reference squares all in $[25/16,2]$, so it has reference area greater than $1/2$. For a triple using both classes, let $m,n$ be the sup norms of the residuals on the two opposite-class edges. Orient those differences from the vertex whose class occurs only once, so the remaining squared torus distance $C$ satisfies
 
-$$16K^2\ge 4-C^2+2(m+n)\ge4,$$
+$$C\le 7\min\{m+n,1/4\}^2.$$
 
-using $C^2\le49(m+n)^4\le(8/7)(m+n)$ for $m+n\le2/7$. Thus both parity classes still have the separate planar density bound one. Their sum and the fiber density give the sharp full bound.
+Write $p=m(2-7m)$ and $q=n(2-7n)$. The Heron polynomial in the reference squares is bounded from below by its value at $(1+p,1+q,2-C)$ because it is nondecreasing on the relevant box. Subtracting four, this lower bound equals
+
+$$2(2-C)(p+q)-(p-q)^2-C^2.$$
+
+It decreases with $C$. At fixed $m+n$, the sum $p+q$ is minimized and the square $(p-q)^2$ is maximized when $|m-n|$ is largest, since $p-q=(m-n)(2-7(m+n))$. Thus it is enough to check those extreme pairs. For $m+n\le1/4$ take $n=0$ and $C=7m^2$. The lower bound on the difference simplifies to $4p-(p+C)^2=8m(1-4m)\ge0$. For $m+n\ge1/4$ take $m=1/4$ and $C=7/16$. The first and third squares are then fixed at $17/16$ and $25/16$, and increasing the second from one only increases the Heron polynomial. The case $n=0$ at the boundary gave equality. Thus both parity classes still have the separate planar density bound one, giving the sharp full bound by addition.
+
+The radius $1/8$ is optimal for this uniform reference-triangle comparison inside each parity. For a slightly larger common neighborhood radius $s$, take shifts $s\mathbf1,-s\mathbf1,h-s\mathbf1$ in the same parity group. With $m=2s>1/4$ the two opposite-class residual norms are $m,0$ and the remaining squared torus distance is $C=7m^2$. All rounding formulas and the reference triangle remain valid for $s$ sufficiently close to $1/8$. The exact Heron difference from four is then $8m(1-4m)<0$. This constrains the triangle method and does not give a packing denser than the sharp target.
 
 There are sharp packings in this neighborhood with shifts genuinely outside the four original classes. Use two square grids $\mathbb Z^2$ and $(1/2,1/2)+\mathbb Z^2$. On the first use a checkerboard of shifts $0,h$ and on the second a checkerboard of shifts $w+r,w+h+r$, where $\|r\|_\infty\le1/50$. Within each grid the original same-parity constraints hold. Across the grids the squared planar distance is at least $1/2$, and the squared torus distances of both possible difference classes, modulo sign, are at least $7(1/2-1/50)^2>3/2$. Thus these are packings of the same center density one.

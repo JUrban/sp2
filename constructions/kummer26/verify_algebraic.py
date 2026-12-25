@@ -141,7 +141,7 @@ def near_horizontal(difference, mod_four, sums, cutoff, grid):
         yield from assemble(0, budget, parity)
 
 
-def check_geometry(c_range, d_range):
+def check_geometry(c_range, d_range, contact_records=None):
     h_squared, first, second, shifts = coordinates(c_range, d_range)
     height = Interval(Fraction("3.45732474716569850629193269327701"),
                       Fraction("3.45732474716569850629193269327703"))
@@ -197,6 +197,8 @@ def check_geometry(c_range, d_range):
                     residual = (horizontal_square + square(relative[24]) - 32) * height_poly + vertical_square
                     assert residual in valid_residuals, (i, j, a, b, point, residual)
                     contacts[valid_residuals[residual]] += 1
+                    if contact_records is not None:
+                        contact_records.add((i, j, a, b, *point))
     assert contacts == {"identity": 304, "F": 2304, "G": 256}
     assert (Interval.of(2) / height).low > Fraction("0.5784819611289313")
     assert (Interval.of(2) / height).high < Fraction("0.5784819611289314")

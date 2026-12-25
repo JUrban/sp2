@@ -27,6 +27,22 @@ On the rectangle `0.02 ≤ c ≤ 0.05`, `0 ≤ d ≤ 0.02`, Kummer’s parameter
 
 For any second pair in the rectangle, integrate `∇F`, `∇(-G)` and `∇T` along the line segment from Kummer’s pair to get average gradients `u`, `v` and `w`. The checker bounds the two components of each gradient on the full rectangle and certifies that `det(u,v)`, `det(w,v)` and `det(u,w)` are positive for any vectors satisfying those component bounds. Thus `w = λu + μv` with `λ, μ > 0`. Taking the dot product with the parameter change gives `ΔT = λ ΔF + μ Δ(-G) ≤ 0`. Equality forces the parameter change to be orthogonal to the independent vectors `u` and `v`, hence the parameter pairs agree.
 
+## Strict local optimality with the eight-translate period cell
+
+Kummer’s packing is a strict local minimum of period volume among packings with this period-cell size and motif count, subject to squared separation at least 32 and modulo Euclidean isometry. The cell basis and all eight translates may move independently. This is a local result in the parameter space for the displayed period lattice and eight motif sites.
+
+Rotate the span of the first 24 period vectors back to its original horizontal space. Polar decomposition on that space leaves a symmetric horizontal metric perturbation `G` with 300 independent entries. Keep the final coordinate in units of the original `h` and use the remaining rotation in the two-dimensional orthogonal space to fix the final coordinate of the first oblique period at zero. Fix one translate to remove translations. This leaves 533 independent parameters, including the 233 free coordinates of the two oblique periods and the remaining seven translates. In this gauge the logarithmic volume derivative is
+
+```text
+tr(G)/2 + u_25/4 + v_26/2
+```
+
+Here `u_25` is the penultimate coordinate variation of the first oblique period and `v_26` is the final coordinate variation of the second, measured in units of the original `h`. For a contact separation `s`, write `δs` for the difference of the two motif displacements plus the corresponding integer combination of oblique period displacements. The contact derivative is `s_horᵀ G s_hor + 2〈s,δs〉`, with the last-axis metric coefficient `h²` in the normalized coordinates.
+
+Run `python constructions/kummer26/verify_jamming.py` with NumPy and SymPy installed. The checker verifies that the logarithmic volume derivative is a strictly positive linear combination of the 2864 algebraic contacts and the 552 horizontal contacts `4e_i ± 4e_j` with `i < j`. It also verifies that 533 selected contact derivatives span all parameter directions. The integer weights in `stress_data.json` give an approximate stress, obtained by maximizing the minimum weight in a numerical linear program. Pivoted QR selected the anchor indices. The verification encloses each exact contact derivative by its integer-grid approximation, checks a rational bound on an approximate inverse residual for the anchors, and uses that bound to certify that an exact correction of the weights exists and preserves positivity. The exact conclusion uses rational and integer inequalities, including the check on the approximate inverse constructed with NumPy.
+
+Every nonzero first-order displacement satisfying the contact inequalities must therefore increase the logarithmic volume. For actual local strictness, suppose a sequence of distinct feasible cells with no greater volume converges to the given cell. Put each in the gauge above, divide the perturbations by their parameter norms, and pass to a limit on the unit sphere. The exact inequalities then yield a nonzero feasible first-order displacement whose logarithmic volume derivative is nonpositive, a contradiction.
+
 ## Reproduce the rational packing
 
 Run `python constructions/kummer26/verify_rational.py` with NumPy installed. The check uses integer arithmetic on a grid with denominator `10^8` and certifies squared separation `319999998667869612/10000000000000000`, with period covolume `2969819342285307904/390625`. The exact center density comparison squares both positive quantities and tests the resulting rationals.

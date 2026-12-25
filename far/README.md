@@ -6,7 +6,16 @@ The [results table](BOUNDS.md) gives strict occupied-density upper bounds for ar
 
 The certificates use the compact cyclic kernel of the [97–128D sweep](../beyond/README.md). A rational Gegenbauer polynomial supplies the positive definite angular kernel. A convex piecewise affine profile supplies the compact radial factors. The proofs verify the angular signs and all cyclic triangle inequalities before applying periodic summation to arbitrary packings. [Compact-profile proof](../external/alexlegeartis_SpherePackings/research/compact_profiles_20261212/PROOF.md).
 
-The new angular search constructs the Jacobi polynomials by an exact three-term recurrence. Approximate Jacobi roots identify candidate degrees. Exact expansion and coefficient checks determine which candidates are valid. Some fits use an angular linear program with a strict margin after row scaling. The search applies bounded numerical radial linear programming, and the proof reconstructs the physical and Fourier polynomials from rational Laguerre coefficients. It checks both infinite rays by certified root isolation and checks the compact pair inequalities with Arb intervals.
+The new angular search constructs the Jacobi polynomials by an exact three-term recurrence. Approximate Jacobi roots identify candidate degrees. Exact expansion and coefficient checks determine which candidates are valid. Some fits use an angular linear program with a strict margin after row scaling. The search applies bounded numerical radial linear programming, and the proof reconstructs the physical and Fourier polynomials from rational Laguerre coefficients. It proves each infinite ray by an exact shifted tail and a compact Bernstein subdivision. The compact pair inequalities use Arb intervals.
+
+At higher dimensions, the radial fit treats the physical origin moment \(p=P(0)\) as a variable while fixing \(H(0)=1\). These equations determine the first two Laguerre coefficients exactly
+\[
+z_0=(p+1)/2-\sum_{\substack{j\ge2\\j\ {\rm even}}}z_j,\qquad
+z_1=(p-1)/2-\sum_{\substack{j\ge3\\j\ {\rm odd}}}z_j.
+\]
+The objective now uses the two small positive variables \(p\) and \(C\) directly. A pivoted QR decomposition chooses interpolation rows for the remaining coordinates. The search inverts that coordinate change over the rationals, rounds the resulting coefficients to a common dyadic grid, and recovers \(z_0,z_1\) from the two exact origin equations. Replay checks the resulting certificate with the same inequalities as the earlier fits.
+
+An [exponential-profile criterion](profile-criterion.md) gives a sufficient triangle condition based on a logarithmic derivative. It identifies an angular construction for all dimensions and an analytic route for testing longer supports. The finite certificates here still check every triangle with interval subdivision.
 
 ## Comparisons
 
@@ -28,6 +37,9 @@ Numerical discovery additionally needs NumPy, SciPy and HiGHS. It writes unverif
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
   venv/bin/python far/discovery.py 129 140 150 160 \
     --analytic --out scratch/far-discovery --jobs 4
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  venv/bin/python far/discovery.py 176 192 208 224 240 \
+    --analytic --interpolate --out scratch/far-high-discovery --jobs 4
 ~~~
 
 Pass the publisher's `dataminusone.txt` to `far/comparison.py` to regenerate the numerical column. Extraction checks the full-file SHA-256 from the supplied [source manifest](../external/alexlegeartis_SpherePackings/research/cohn_bootstrap_baseline_20261117/SOURCE_MANIFEST.json).

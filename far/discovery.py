@@ -72,11 +72,16 @@ def profile(n, c):
 
 
 def run(args):
-    n, directory, weight, radial_options = args
+    n, directory, weight, radial_options, reserve, interpolation, row_scale = args
     try:
         angular = seed(n)
         if weight is not None:
-            angular = compact.refine_coefficients(n, angular, weight)
+            if reserve is None:
+                angular = compact.refine_coefficients(n, angular, weight)
+            else:
+                from angular_fit import refine
+
+                angular = refine(n, angular, weight, reserve)
         angular_profile = profile(n, angular)
     except (ValueError, AssertionError, IndexError) as error:
         print(f"{n}D weight {weight}, angular search failed {error!r}", flush=True)
@@ -86,10 +91,19 @@ def run(args):
     (directory / f"angular-{n}-{method}.json").write_text(json.dumps(angular_profile, indent=2) + "\n")
     for degree, offset in radial_options:
         try:
-            candidate, estimate = compact.fit(
-                angular_profile, round(0.8 * n + 5 + offset, 1), degree, 2e-8
-            )
-            path = directory / f"d{n}-{method}-{degree}-{offset}.json"
+            scale = round(0.8 * n + 5 + offset, 1)
+            if interpolation or n >= 180:
+                from radial import fit
+
+                candidate, estimate = fit(
+                    angular_profile, scale, degree, 2e-8, "simplex", row_scale,
+                    moments=True, interpolation=True, moment_exponent=0.07,
+                )
+                method_label = f"{method}-interpolation-{row_scale:g}"
+            else:
+                candidate, estimate = compact.fit(angular_profile, scale, degree, 2e-8)
+                method_label = method
+            path = directory / f"d{n}-{method_label}-{degree}-{offset}.json"
             path.write_text(json.dumps(candidate, indent=2) + "\n")
             print(f"{n}D {method} degree {degree}, offset {offset}, estimate {estimate:.16g}", flush=True)
         except (ValueError, AssertionError) as error:
@@ -104,6 +118,9 @@ def main():
     parser.add_argument("--weight", nargs="+", type=float)
     parser.add_argument("--analytic", action="store_true")
     parser.add_argument("--small-degree", action="store_true")
+    parser.add_argument("--angular-reserve", type=float)
+    parser.add_argument("--interpolate", action="store_true")
+    parser.add_argument("--row-scale", type=float, default=32.0)
     args = parser.parse_args()
     if args.jobs < 1 or any(n < 129 for n in args.dimensions):
         parser.error("Choose a positive job count and dimensions of at least 129")
@@ -114,7 +131,10 @@ def main():
     weights = args.weight if args.weight else [1.0]
     if args.analytic:
         weights = [*weights, None]
-    cases = ((n, args.out, weight, options) for weight in weights for n in args.dimensions)
+    cases = (
+        (n, args.out, weight, options, args.angular_reserve, args.interpolate, args.row_scale)
+        for weight in weights for n in args.dimensions
+    )
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
         list(pool.map(run, cases))
 

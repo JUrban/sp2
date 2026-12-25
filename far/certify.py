@@ -10,6 +10,7 @@ import sys
 from flint import arb, ctx, fmpq as Q
 
 from comparison import cohn_zhao
+from signs import angular_polynomial, positive_ray
 
 HERE = Path(__file__).resolve().parent
 RESEARCH = HERE.parent / "external" / "alexlegeartis_SpherePackings" / "research"
@@ -30,11 +31,13 @@ def evaluate(certificate):
     ctx.prec = max(768, 2 * n)
     scale = Q(certificate["s0"])
     charge = Q(certificate["C"])
-    assert scale > 0 and charge > 0
+    amplitude = Q(certificate.get("amplitude", 1))
+    assert scale > 0 and charge > 0 and amplitude > 0
     physical, fourier = base.polynomials(n, coefficients)
     assert physical(0) > 0 and fourier(0) > 0
-    base.ray(fourier, 0)
-    base.ray(-physical, (1 + knots[-1]) * scale)
+    tail = 4 * (len(coefficients) - 1) + 2 * n + 40
+    positive_ray(fourier, Q(0), tail)
+    positive_ray(-physical, (1 + knots[-1]) * scale, tail)
 
     normalization = arb(sum(c))
     assert normalization > 0
@@ -42,7 +45,7 @@ def evaluate(certificate):
     for left, right, intercept, slope in base.segments(knots, values):
 
         def cap(v):
-            h = (-intercept - slope * (v - 1)).exp()
+            h = amplitude * (-intercept - slope * (v - 1)).exp()
             return h * (2 - h) / normalization, -2 * slope * h * (1 - h) / normalization
 
         pairs += base.pair(physical, scale, charge, cap, 1 + left, 1 + right)
@@ -53,7 +56,7 @@ def evaluate(certificate):
     center = objective * (arb(scale) / (8 * arb.pi())) ** power
 
     ctx.prec = max(256, n + 96)
-    angular = base.angular(n, c)
+    angular = angular_polynomial(n, c)
     triangles = base.triangles(angular, knots, values)
     return density, center, triangles, pairs
 

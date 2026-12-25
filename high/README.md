@@ -15,7 +15,7 @@ Here \(B=Q(1)\), and \((\alpha_i,\beta_i)\) is \((1,1)\) on the first shell or \
 
 Each radial coefficient and scale is supplied as a rational. Replay uses exact polynomial arithmetic and certified root isolation for Fourier positivity and the entire physical tail. Arb intervals prove the inequalities over the support and give strict outward endpoints for density and center density. The checker verifies the kernel signs, including every triangle shape and scale. The discovery script uses a numerical LP to propose candidates.
 
-The 49D fit introduces a long shell and optimizes its coupling to the short shell. The angular search samples especially densely where the two long sides are almost equal and the shortest side is near contact. The final proof uses interval subdivision of both mixed triangle cases.
+The 49D and 72D fits introduce a long shell and optimize its coupling to the short shell. The angular search samples especially densely where the two long sides are almost equal and the shortest side is near contact. The final proof uses interval subdivision of both mixed triangle cases.
 
 ## Dimension 51
 

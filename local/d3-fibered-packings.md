@@ -83,3 +83,15 @@ $$D_3^*=\mathbb Z^3\cup\bigl((1/2,1/2,1/2)+\mathbb Z^3\bigr).$$
 Every edge difference is therefore in $D_3^*/D_3$. Connectedness implies that all the shifts lie in the same coset of that finite subgroup, as claimed.
 
 The shift change induced by each planar period now belongs to the group $D_3^*/D_3$ of order four. The periods inducing the zero shift form a sublattice of index at most four, so the colored triangular tiling is periodic as well.
+
+## An interval of expanded fiber lattices
+
+There is also a bound for packings invariant under $\lambda D_3$ in the fiber direction for $1\le\lambda<\sqrt2$. In this interval each projected point still has just one fiber coset. Write its shift as $\lambda t_p$ with $t_p\in\mathbb R^3/D_3$. For $d=d(t_p-t_{p'})$ the separation condition yields
+
+$$|p-p'|^2\ge2-\lambda^2 d^2\ge(2-\lambda^2)(2-d^2),$$
+
+since the difference between the two terms on the right is $2(\lambda^2-1)(1-d^2)\ge0$. Dilating the base by $(2-\lambda^2)^{-1/2}$ thus gives an admissible base for the original reference-triangle bound. The upper planar center density is at most $1/(2-\lambda^2)$. The fiber covolume is $2\lambda^3$, so the five-dimensional upper center density is at most
+
+$$\frac{1}{2\lambda^3(2-\lambda^2)}.$$
+
+In particular the density cannot exceed $D_5$ for $1\le\lambda\le2/\sqrt3$, and the bound is strict when $1<\lambda\le2/\sqrt3$. On $1\le s\le4/3$ the function $s^{3/2}(2-s)$ increases up to $s=6/5$ and decreases afterwards. At the left endpoint it equals one, and at the right endpoint it is $16/(9\sqrt3)>1$.

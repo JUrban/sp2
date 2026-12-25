@@ -3,7 +3,7 @@ from pathlib import Path
 import re, subprocess, sys
 docs=[
     'REPORT.md','weighted/README.md','weighted/tail.md','notes/jacobi-local.md',
-    'geometry/root-cells.md','geometry/second-shell.md','geometry/crystallization.md',
+    'geometry/simple7.md','geometry/root-cells.md','geometry/second-shell.md','geometry/crystallization.md',
     'geometry/stability.md','geometry/incomplete.md']
 header=r"""\documentclass[11pt,a4paper]{article}
 \usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
@@ -48,15 +48,15 @@ def render(file):
 \subsection{Selected proofs in this report}
 \begin{tabular}{@{}ll@{}}
 \hyperlink{proof1}{Logarithmic averaging, the uniform bound and the Jacobi estimates} & pp.\ \pageref{proof1}--\pageref{end3}\\
-\hyperlink{proof4}{Smallest Voronoi cells and the effect of neighboring configurations} & pp.\ \pageref{proof4}--\pageref{end5}\\
-\hyperlink{proof6}{Crystallization and sharp saturated counterexamples} & pp.\ \pageref{proof6}--\pageref{end6}\\
-\hyperlink{proof7}{Stability under perturbations and incomplete configurations} & pp.\ \pageref{proof7}--\pageref{end8}
+\hyperlink{proof4}{The 7D counterexample, cell minima and neighboring configurations} & pp.\ \pageref{proof4}--\pageref{end6}\\
+\hyperlink{proof7}{Crystallization and sharp saturated counterexamples} & pp.\ \pageref{proof7}--\pageref{end7}\\
+\hyperlink{proof8}{Stability under perturbations and incomplete configurations} & pp.\ \pageref{proof8}--\pageref{end9}
 \end{tabular}
 
 The companion archive contains the full set of proofs, including the low-dimensional density calculations, all numerical witnesses and checks, and detailed citations. Start with \texttt{README.md} for the proof index and \texttt{REPRODUCE.md} for dependencies.
 """
     if file=='geometry/incomplete.md':
-        tex=tex.replace(r'\hypertarget{d8-uniform-perturbation}',r'\clearpage\hypertarget{d8-uniform-perturbation}')
+        tex=tex.replace(r'\hypertarget{d9-uniform-perturbation}',r'\clearpage\hypertarget{d9-uniform-perturbation}')
         tex+=r"""
 \subsection{Checking the selected proofs}
 From the archive root, use Python with assertions enabled. The first two commands use python-flint. The geometry checks also use SymPy and pplpy.

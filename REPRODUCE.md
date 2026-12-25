@@ -1,0 +1,51 @@
+# Reproduction and external inputs
+
+Use the project root and Python with assertions enabled. The working environment is Python 3.12 with python-flint 0.9.0, SymPy 1.14.0, NumPy 2.5.5, mpmath 1.3.0 and a C11 compiler. HiGHS and SciPy are used in numerical searches. Verification does not require rerunning the searches. Large input repositories, scratch work and the virtual environment are excluded from Git.
+
+The main input is [SpherePackings](https://github.com/alexlegeartis/SpherePackings/tree/2c4de7105a1fe291f46628212d1147f56e9aba82). For a clean checkout prepare the dependency as follows, omitting steps already satisfied by the workspace.
+
+~~~sh
+git clone https://github.com/alexlegeartis/SpherePackings.git external/alexlegeartis_SpherePackings
+git -C external/alexlegeartis_SpherePackings checkout --detach 2c4de7105a1fe291f46628212d1147f56e9aba82
+python3 -m venv venv
+. venv/bin/activate
+python -m pip install python-flint==0.9.0 sympy==1.14.0 numpy==2.5.5 mpmath==1.3.0
+~~~
+
+## Proof replays
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python geometry/check_cells.py
+python flags/current.py
+python bounds/verify.py --jobs 4
+python high/verify.py --jobs 4
+python beyond/verify.py --jobs 4
+python summarize.py
+~~~
+
+The three larger commands take optional dimension numbers. In 51D the full angular replay alone checks 53,227 leaves and takes several minutes. The summary checks witness hashes, dimensions and decimal inequalities and writes results.csv. It assumes the mathematical sign checks have been run separately. Proof descriptions in each directory explain the global packing arguments.
+
+For construction and rigidity checks run the following separately.
+
+~~~sh
+for check in constructions/kummer26/verify*.py constructions/vardy27/verify*.py
+do
+  python "$check" || exit 1
+done
+~~~
+
+## Inputs requiring separate review
+
+* Dimensions 5 and 6 use Li's cropped-cell estimates. We built and ran [the C++ package](https://github.com/Felpix-Studios/sphere-packing/tree/7c17998e895690854512d486e44a824a00c4ee59/preprints/D5-D7) on Linux with GCC 13.3 and FLINT 3.6. Both full replays and all controls passed. Outputs are in [5D](flags/external/5/endpoint.log) and [6D](flags/external/6/endpoint.log). The 5D proof uses the upper end of the sharper interval printed in the log, rounded up to 0.504437299023206166. This is slightly tighter than the short ceiling string. In a separate copy of the package, with FLINT set up per its README, run these commands using fresh output paths.
+
+~~~sh
+sh verify/cpp/build.sh
+sh verify/cpp/run_d5_d6.sh 5 /tmp/crop-output-5 2
+sh verify/cpp/run_d5_d6.sh 6 /tmp/crop-output-6
+~~~
+
+* Dimension 7 uses the [area lemma and local certificates](https://github.com/janahesse580-star/sphere-packing-7d/tree/cdcbd96729f96af0f2a95ff294624ad380a4825d). Our new exterior calculation is replayed here. The underlying local certificates are cited as inputs. This is a different argument from the pointwise Voronoi claim addressed by the counterexample.
+* Dimension 9 uses the [published average count](https://arxiv.org/abs/1206.2608). That numerical proof is cited, with no new replay here.
+* The 3-normal-dimension puncturing result uses the 4D density from the supplied [Cohn listing snapshot](https://github.com/alexlegeartis/SpherePackings/tree/2c4de7105a1fe291f46628212d1147f56e9aba82/research/cohn_listing_20261225). The other puncturing cases have direct proofs.
+* Additional spherical matrices adapt [Calistra Labs inputs](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce) under the [included license](bounds/caps/LICENSE). Search scripts expect that checkout under external/calistra-labs_calistra-math-proofs. The independent verification uses the C11 checker in the pinned SpherePackings repository. See [the cap workflow](bounds/README.md).

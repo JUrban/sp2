@@ -1,10 +1,31 @@
 # Congruent ball packings
 
-Study unrestricted Euclidean packing density in dimensions without a known exact answer. Start in dimensions 5–7 and work across larger dimensions when a method scales. A density upper bound and a construction are separate results. Only a matching pair solves a dimension.
+Research log and proofs, started 25 December 2026. **No previously open unrestricted dimension has been solved here.** The main results are strict upper bounds for arbitrary packings, exact theorems under structural hypotheses, and a local counterexample. These are working proofs and computational certificates subject to independent review.
 
-## Working rules
+## Upper bounds for arbitrary packings
 
-* Keep the supplied papers, external repositories, and environment as local inputs, outside the new Git history.
-* Compare to the strongest relevant local bound as well as published tables. Save provenance and distinguish conditional, numerical, and certified results.
-* Use ordinary mathematical proofs, exact arithmetic or rigorous enclosures for certificates. No Lean.
-* Work within 20 CPU cores, 40 GB RAM and 600 GB added storage across the project.
+[All endpoints, comparators and witnesses](results.csv) · [Verification guide](REPRODUCE.md) · [Initial triage](notes/plan.md)
+
+The table measures **occupied volume fraction**. The first 90 rows, covering all open dimensions from 5 through 96 in the supplied classification, improve the corresponding entries of the [pinned SpherePackings snapshot](https://github.com/alexlegeartis/SpherePackings/tree/2c4de7105a1fe291f46628212d1147f56e9aba82). The next 32 rows compare with the finite-dimensional [Cohn–Zhao bound](https://arxiv.org/abs/1212.5966) because the supplied table ends at dimension 96. A comparison with one snapshot or one bound does not establish priority. A smaller upper bound does not produce a packing of that density.
+
+| Dimensions | Method and proof |
+|---|---|
+| 5, 6 | [Joint convexity of the flag integral](flags/README.md) and [two-face redistribution](flags/feedback.md). The external cropped-volume certificates also passed fresh checks. |
+| 7 | [Positive truncation, rational interpolation and direct exterior integration](flags/direct7.md). This uses a separate preprint's area inequality and local assembly. |
+| 9–23, 25–48 | [Free relative amplitude and extra neighbor counts](bounds/README.md). The nine-dimensional average neighbor theorem is an external input. |
+| 49–96 | [Refitted cyclic kernels and a separate origin optimization in 51D](high/README.md). |
+| 97–128 | [Rational angular and radial fits](beyond/README.md). The [bootstrap estimates](beyond/BOUNDS.md) are additional numerical comparisons. |
+
+## Sharp geometry
+
+* [Smallest central cell with all standard contacts](geometry/root-cells.md). The minimum Voronoi volume is respectively 89/90, 59/60 and 29/30 of the standard lattice volume in dimensions 5, 6 and 7. The construction works in saturated periodic packings. It refutes the proposed pointwise lower bound of 16 for a seven-dimensional unit-ball cell. Global density concerns the average over cells.
+* [A lattice extension theorem](geometry/planar-extension.md). Fix a rank n−2 period lattice with covering radius at most one at separation √2. Optimizing over all allowable shifts over the plane has a lattice maximizer. The proof also gives a quantitative result up to squared covering radius 3/2.
+* [Independently rotated fibers](geometry/rotated-fibers.md). For three-dimensional Barlow, four-dimensional D4 or five-dimensional D5 fibers over a plane, the sharp density is the density of D5, E6 or E7, respectively. See [vacancies](local/fiber-vacancies.md), [Barlow equality](local/barlow-equality.md), [nearby shapes](local/d3-fiber-perturbations.md), and [direct triangle proofs](local/d5-d6-fiber-triangles.md).
+* [The sharp nine-dimensional bound for arbitrary D8 shifts over a line](local/d8-line-fibers.md) also handles two fibers at a single projected site. For D7 periods over the plane see [shift classes and neighborhoods](local/d7-four-shift-fibers.md), [contact rows](local/d7-contact-rows.md) and [an obstruction to a two-color reduction](local/d7-odd-bond-cycles.md).
+
+## Constructions and local optimality
+
+* [Kummer's eight-site packing in 26 dimensions](constructions/kummer26/README.md). The algebraic witness is verified directly. The packing is a strict local optimum up to isometry for each fixed finite-index supercell, with movable periods and centers. The allowed neighborhood can depend on the index.
+* [Punctured Vardy-type families in 26–28 dimensions](constructions/vardy27/EXTENSIONS.md). Six prescribed families have matching constructions and upper bounds. See also the [27D planar case](constructions/vardy27/README.md) and [28D variable affine stocks](constructions/vardy27/FULL_BANKS.md). These are restricted theorems.
+
+The construction notes use **center density**, which is occupied density divided by unit ball volume. Several geometry notes use **number density** at separation √2. Multiply this last quantity by the volume of a ball of radius 1/√2 to obtain occupied density.

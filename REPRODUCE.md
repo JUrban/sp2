@@ -22,6 +22,7 @@ python geometry/check_cells.py
 python geometry/check_second_shell.py
 python geometry/check_defect.py
 python geometry/check_boundary.py
+python geometry/check_local_rank.py
 python geometry/check_planar9.py
 python geometry/planar10/check.py
 python geometry/line13/check.py

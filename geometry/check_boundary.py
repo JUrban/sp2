@@ -1,5 +1,6 @@
 """Sharp connectivity bound with equality and the local vacancy tests."""
 from itertools import combinations
+import sys
 import sympy as s
 from check_cells import orbit
 from check_defect import matching
@@ -38,6 +39,7 @@ def check(n,edges,d):
         assert g[0]==0 and set(g)==U
         assert all({g[j] for j in closed[i]}==closed[g[i]] for i in U)
         gens.append(g)
+    if "--unreduced" in sys.argv:gens=[]
     remaining=U-{0}
     bounds=[]
     while remaining:

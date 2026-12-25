@@ -1,6 +1,6 @@
 # Reproduction and external inputs
 
-Use the project root and Python with assertions enabled. The working environment is Python 3.12 with python-flint 0.9.0, SymPy 1.14.0, NumPy 2.5.5, mpmath 1.3.0 and a C11 compiler. HiGHS and SciPy are used in numerical searches. Verification does not require rerunning the searches. Large input repositories, scratch work and the virtual environment are excluded from Git.
+Use the project root and Python with assertions enabled. The working environment is Python 3.12 with python-flint 0.9.0, SymPy 1.14.0, NumPy 2.5.5, mpmath 1.3.0 and C11 and C++17 compilers. HiGHS and SciPy are used in numerical searches. Verification does not require rerunning the searches. Large input repositories, scratch work and the virtual environment are excluded from Git.
 
 The main input is [SpherePackings](https://github.com/alexlegeartis/SpherePackings/tree/2c4de7105a1fe291f46628212d1147f56e9aba82). For a clean checkout prepare the dependency as follows, omitting steps already satisfied by the workspace.
 
@@ -17,6 +17,7 @@ python -m pip install python-flint==0.9.0 sympy==1.14.0 numpy==2.5.5 mpmath==1.3
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python geometry/check_cells.py
+python geometry/check_planar9.py
 python geometry/planar10/check.py
 python geometry/line13/check.py
 python flags/current.py

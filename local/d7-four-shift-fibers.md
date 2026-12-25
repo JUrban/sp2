@@ -20,7 +20,7 @@ In the original four-label problem, a triple with two identical outer labels and
 
 ## Continuous neighborhoods of the four shifts
 
-The same upper bound holds if every fiber shift is within coordinate sup norm $1/8$, modulo $D_7$, of one of the four classes $0,w,h,-w$. The shifts need not share the same perturbation within a class. A common shift of all four neighborhoods is also allowed.
+The same upper bound holds if every fiber shift is within coordinate sup norm $1/8$, modulo $D_7$, of one of the four classes $0,w,h,-w$. The shifts need not share the same perturbation within a class. More generally, the two pairs of neighborhoods can have independent offsets: one can use centers $a,a+h$ for the first pair and $b,b+h$ for the second with arbitrary torus classes $a,b$. Each projected point only needs to belong to one of the pairs, since no mixed-pair reference triangle enters the proof.
 
 Group the points by the parity of the nearby dual-lattice class as before. Inside one group, offsets near the same class differ modulo $D_7$ by an ordinary vector of sup norm at most $1/4$. The corresponding squared torus distance is at most $7/16$, so its squared reference length is at least $25/16$. Offsets near opposite classes differ by $h+r$ modulo $D_7$ with $m=\|r\|_\infty\le1/4$. By rounding, the squared reference length lies between $1+2m-7m^2$ and $1+2m-m^2\le23/16$.
 

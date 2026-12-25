@@ -32,3 +32,15 @@ All three thresholds are below $2.572729$. For example, the largest threshold $4
 The packing $\sqrt2D_5$ has an empty hole centered at $q=(1,1,1,1,1)/\sqrt2$ of radius $\sqrt{5/2}$. Every center is of the form $\sqrt2z$ for an integer vector $z$ with even sum, and each coordinate contributes at least $1/2$ to the squared distance from $q$. Equality occurs at each of the 16 allowed vertices of the unit coordinate cube. As $\sqrt{5/2}>\sqrt2$, truncating Voronoi cells at $\sqrt2$ discards a neighborhood of this hole even in the candidate extremizer.
 
 Increasing the cutoff to cover this hole loses the affine-independence lemma used for the four-dimensional flags. The center $\sqrt2 e_1$ has ten nearest packing centers $\sqrt2(e_1\pm e_i)$, $1\le i\le5$, all on a sphere of radius $\sqrt2$. They are mutually separated by at least two and affinely dependent, so any cutoff large enough for $q$ includes them strictly in the range of radii where the four-dimensional lemma requires affine independence. A direct extension must account for such nonsimplicial cells or recover the volume outside a smaller truncation radius.
+
+## A three-dimensional Delaunay edge can have negative total stiffness weight
+
+The planar reference-triangle argument uses the nonnegative sum of the two opposite cotangents at a Delaunay edge. In three dimensions its simplex tensor identity still has a finite-element form. For a tetrahedron $T$ of volume $V_T$ with vertices $v_i$ and barycentric coordinate functions $\lambda_i$, put $w_{T,ij}=-V_T\nabla\lambda_i\cdot\nabla\lambda_j$. Then
+
+$$\sum_{i<j} w_{T,ij}(v_i-v_j)(v_i-v_j)^{\mathsf T}=V_T I_3.$$
+
+This follows by expanding the left side, using $\sum_i\nabla\lambda_i=0$ and $\sum_i v_i\nabla\lambda_i^{\mathsf T}=I_3$. In this setting the sum of the weights at an interior Delaunay edge need not be nonnegative.
+
+Take the two endpoints $u=(0,0,-3/4)$ and $v=(0,0,3/4)$ and the four equatorial points $(\pm1,0,0),(0,\pm1,0)$. The four tetrahedra incident to $uv$, one for each consecutive pair of equatorial points, are Delaunay. For the pair $(1,0,0),(0,1,0)$ the circumcenter is $(7/32,7/32,0)$, and each of the two remaining equatorial points is strictly farther from it than the four tetrahedron vertices. Rotation gives the other three empty spheres. These tetrahedra fill a neighborhood of the relative interior of the edge $uv$ in their union, so there are no other incident tetrahedra in this decomposition.
+
+In the first tetrahedron $\lambda_u=(1-x-y-4z/3)/2$ and $\lambda_v=(1-x-y+4z/3)/2$. The volume is $1/4$ and $\nabla\lambda_u\cdot\nabla\lambda_v=1/18$. Each of the four contributions to the edge weight is $-1/72$, giving total $-1/18$. Repeating the six-point motif with a sufficiently large cubic period preserves the four strict empty circumspheres, so the example also occurs in periodic Delaunay triangulations. Consequently the simplex tensor identity does not by itself justify replacing physical edge lengths by smaller reference lengths in a three-dimensional Delaunay sum.

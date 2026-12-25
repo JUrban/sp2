@@ -61,10 +61,36 @@ def verify_three_coordinate_projections(stock):
     print(f"Found {len(spaces)} constant-weight subspaces covering all {len(covered)} triples")
 
 
+def verify_matching_construction(first, second):
+    # The stock generators form orthogonal bases over the binary field.
+    assert all((first[1 << i] & second[1 << j]).bit_count() % 2 == 0
+               for i, j in product(range(WIDTH), repeat=2))
+
+    def p0(x, y):
+        return (x//2 + y//2) % 2
+
+    def p1(x, y):
+        return (1 + (x+1)//2 + (y+1)//2) % 2
+
+    for x, y in product(range(4), repeat=2):
+        for parity in (p0, p1):
+            assert parity(x+2, y) != parity(x, y) and parity(x, y+2) != parity(x, y)
+            assert parity(x+4, y) == parity(x, y) and parity(x, y+4) == parity(x, y)
+        for u, v in product((x-1, x), (y-1, y)):
+            assert (p0(x, y)+p1(u, v)) % 2 == (1+x*u+y*v) % 2
+
+    sites = 2 * 16 * 2**11
+    period_volume = 2*4**25 * 8**2
+    assert 2*sites**2 * 8**27 == period_volume**2
+    print(f"The explicit square-grid construction attains center density 1/sqrt(2) with {sites} sites per cell")
+
+
 if __name__ == "__main__":
-    for stock in stocks():
+    first, second = stocks()
+    for stock in (first, second):
         verify_three_coordinate_projections(stock)
     # The low-radius estimate is at most one at t=23/25, and the two-colour
     # estimate holds on [23/25, 1] by concavity and its endpoint estimates.
     assert 64 * 23**25 < 9 * 25**25
     assert 9**2 * 25**25 > 23**27
+    verify_matching_construction(first, second)

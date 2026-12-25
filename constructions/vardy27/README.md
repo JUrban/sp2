@@ -1,6 +1,6 @@
 # A 27-dimensional upper bound for arbitrary planar sites over Vardy’s punctured stocks
 
-The two explicit binary stocks from the Vardy-type 28-dimensional construction give a family in dimension 27 when three coordinates are replaced by a plane. Every packing in the family below has center density at most `1/sqrt(2)`, the published unrestricted lower bound in dimension 27. The earlier finite-family bound allowed one planar site per puncture label in each stock. The result here allows arbitrarily many independent planar sites per original codeword, with arbitrary choices between the two whole horizontal parity cosets at each site and with planar arrangements that need not be periodic. [Earlier planar obstruction and explicit stocks](https://github.com/alexlegeartis/SpherePackings/tree/main/research/vardy27_puncture_planar_20261127) · [Vardy, density doubling](https://doi.org/10.1090/S0002-9947-99-02169-8) · [Published density comparison](https://dspace.mit.edu/handle/1721.1/153311)
+The two explicit binary stocks from the Vardy-type 28-dimensional construction give a family in dimension 27 when three coordinates are replaced by a plane. The maximum center density in the family below is exactly `1/sqrt(2)`, the published unrestricted lower bound in dimension 27. The earlier finite-family bound allowed one planar site per puncture label in each stock. The result here allows arbitrarily many independent planar sites per original codeword, with arbitrary choices between the two whole horizontal parity cosets at each site and with planar arrangements that need not be periodic. The matching construction uses two square grids and works for every puncture triple. [Earlier planar obstruction and explicit stocks](https://github.com/alexlegeartis/SpherePackings/tree/main/research/vardy27_puncture_planar_20261127) · [Vardy, density doubling](https://doi.org/10.1090/S0002-9947-99-02169-8) · [Published density comparison](https://dspace.mit.edu/handle/1721.1/153311)
 
 ## The family
 
@@ -30,5 +30,20 @@ For any `μ > 0`, there is also a crude bound of `64/(3μ)` occurrences per unit
 Let `t = μ/32` and let `B` be either bound on occurrences per unit planar area for one block. The number of horizontal sites per occurrence has leading coefficient `1/(2·4^25)` in large horizontal cubes, uniformly over coset shifts by covering with bounded fundamental cells. The 27-dimensional count in a cube is bounded by the product of those horizontal counts and the normal occurrence counts. Combining the `2N` blocks and multiplying by `(sqrt(μ)/2)^27` gives a center density relative to `1/sqrt(2)` of at most `4B t^(27/2)`. The cube estimate is uniform over translations, so subdivision into large fixed-side cubes followed by the large-ball limit gives the same bound for densities measured in balls.
 
 For `t ≤ 23/25`, the crude bound makes the relative density at most `(8/3)t^(25/2) < 1`. For `23/25 ≤ t ≤ 1` use `A0 = 4(8t−7)`. The concave function `8t−7−t^(27/2)` is nonnegative at the two interval endpoints and hence throughout the interval. Therefore `4t^(27/2)/A0 ≤ 1` also in this range. The endpoint comparisons are between positive quantities and are checked as integer inequalities.
+
+## Matching construction
+
+Index the sites in stock zero by `(2x,2y)` and the sites in stock one by `(2x+1,2y+1)`, for integer `x,y`. At each site, take every word with puncture label `f = (x mod 2, y mod 2, 0)`. Choose the parity of the sum of `η` in stock zero as `wt(u) + p0(x,y)` modulo two, and in stock one as `p1(x,y)`, where
+
+```text
+p0(x,y) = floor(x/2) + floor(y/2) mod 2,
+p1(x,y) = 1 + floor((x+1)/2) + floor((y+1)/2) mod 2.
+```
+
+Within a stock, distinct words with puncture labels differing in `r` bits have horizontal squared distance at least `32−4r`. The grid sites have squared distance at least `4r`, by their coordinate parities. Repeated copies of the same word have identical labels. The nearest distinct repeats have squared planar distance 16, exactly when one grid index changes by two and the other stays constant. Their horizontal parity choices differ, giving horizontal squared distance 16. All other distinct repeats have squared planar distance at least 32. Every horizontal parity coset itself has squared minimum 32.
+
+Across the two stocks, every horizontal coordinate difference is odd. Using magnitude one on all 25 coordinates requires the sum parity of the high-digit difference to be `wt(u) + u·v` modulo two, where `u` and `v` are the unpunctured words from stocks zero and one. Binary orthogonality of `C` and `D` gives `u·v = f·g` modulo two, with `g` the stock-one puncture label. If the stock-one grid site is one of the four nearest to a stock-zero grid site, `p0+p1 = 1+f·g` holds modulo two. The forced horizontal parity is therefore the opposite of the one needed for all magnitudes one, giving squared horizontal distance at least 33. At every other pair of grid sites the planar squared distance is at least ten, while the horizontal squared distance is at least 25. Thus the whole packing has squared separation 32.
+
+Take planar periods of length eight along each axis. There are 16 grid sites per stock in that torus, each with `2^11` words by the surjectivity of the puncture projection. The cell has 65536 centres and volume `(2·4^25)·64`, giving center density `1/sqrt(2)`.
 
 Run `python constructions/vardy27/verify.py`. The stock computation and all 6552 triple checks use only the Python standard library. The geometric upper bound applies to the complete horizontal parity cosets and the specified stocks.

@@ -49,6 +49,13 @@ def verify_triangles(polynomial, knots, values, segments):
         if T + g * L + f * H < 0:
             accepted += 1
             continue
+        # On the part of the rectangle with x <= z, both weights belong to
+        # [0, 1]. In particular a negative angular term can be dropped.
+        gp = min(g.upper(), arb(1)) * max(L.upper(), arb(0))
+        fp = min(f.upper(), arb(1)) * max(H.upper(), arb(0))
+        if T + gp + fp < 0:
+            accepted += 1
+            continue
 
         ax, tz = -1 / (2 * w), -1 / (2 * u)
         tx, az = -tz - t / (2 * U), -ax - alpha / (2 * W)

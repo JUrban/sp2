@@ -1,6 +1,6 @@
 # Constraints on a direct extension of the four-dimensional local method
 
-With unit balls, normalize the center separation to two. Jaswal's four-dimensional argument couples an inequality for Voronoi cells truncated at radius $\sqrt2$ to a local bound $\sum_{y\ne x}K(|y-x|)\le24$, for a nonnegative radial weight with $K(2)=1$. The weight is positive for $2\le s<2.572729\ldots$. The packing $\sqrt2D_4$ attains both bounds. [Jaswal, §§1.2, 1.5 and Lemma 2.2](../papers/jaswal-sphere-packing-dimension-4.pdf).
+With unit balls, normalize the center separation to two. Jaswal's four-dimensional argument couples an inequality for Voronoi cells truncated at radius $\sqrt2$ to a local bound $\sum_{y\ne x}K(|y-x|)\le24$, for a nonnegative radial weight with $K(2)=1$. The weight is positive for $2\le s<2.572729\ldots$. The packing $\sqrt2D_4$ attains both bounds. [Jaswal, §§1.2, 1.5 and Lemma 2.2](https://hexagonmath.org/2612.02584).
 
 ## A forced cutoff for any local bound with the root-system budget
 

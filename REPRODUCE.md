@@ -16,6 +16,10 @@ python -m pip install python-flint==0.9.0 sympy==1.14.0 numpy==2.5.5 mpmath==1.3
 
 ## Proof replays
 
+To run the checks listed here use **python replay.py --jobs 4**. In the ZIP this also checks SHA256SUMS. For the new high-dimensional argument alone use **python replay.py --scope weighted**. Add **--scope geometry** to include the root configurations and layer checks. The complete run includes local construction tests and the slower cyclic certificates. The separate external mathematical inputs below still apply.
+
+The individual commands are listed for convenience.
+
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python geometry/check_cells.py

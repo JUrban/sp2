@@ -5,7 +5,7 @@ Each entry in the new column is a strict upper bound for unrestricted congruent 
 | Dimension | Previous local upper bound | New upper bound | Decrease |
 |---:|---:|---:|---:|
 | [49](certificates/d49.json) | 2.8167811780730e-7 | **2.8164384829307e-7** | 0.012166% |
-| [50](certificates/d50.json) | 1.9869811059559e-7 | **1.9869788792096e-7** | 0.000112% |
+| [50](certificates/d50.json) | 1.9869811059559e-7 | **1.9867976967681e-7** | 0.009231% |
 | [51](certificates/d51.json) | 1.37012082e-7 | **1.3700591277309e-7** | 0.004503% |
 | [52](certificates/d52.json) | 9.5755869716741e-8 | **9.5755739920054e-8** | 0.000136% |
 | [53](certificates/d53.json) | 6.7809740227016e-8 | **6.7809632406472e-8** | 0.000159% |

@@ -15,7 +15,7 @@ Here \(B=Q(1)\), and \((\alpha_i,\beta_i)\) is \((1,1)\) on the first shell or \
 
 Each radial coefficient and scale is supplied as a rational. Replay uses exact polynomial arithmetic and certified root isolation for Fourier positivity and the entire physical tail. Arb intervals prove the inequalities over the support and give strict outward endpoints for density and center density. The checker verifies the kernel signs, including every triangle shape and scale. The discovery script uses a numerical LP to propose candidates.
 
-The 49D and 72D fits introduce a long shell and optimize its coupling to the short shell. The angular search samples especially densely where the two long sides are almost equal and the shortest side is near contact. The final proof uses interval subdivision of both mixed triangle cases.
+The 49D, 50D and 72D fits introduce a long shell and optimize its coupling to the short shell. The angular search samples especially densely where the two long sides are almost equal and the shortest side is near contact. The final proof uses interval subdivision of both mixed triangle cases.
 
 ## Dimension 51
 
@@ -32,7 +32,7 @@ makes the origin Schur complement zero and keeps the full kernel positive semide
   -\frac{2}{q} y^{\mathsf T}H(v)
   -\frac{W}{q^2}\sum_j c_j H(v)^{\mathsf T} B_j H(v).
 \]
-The right side is a polynomial on \([1,19/13]\) and vanishes beyond it. The verifier constructs that polynomial exactly and checks the compact interval with Arb. It proves Fourier positivity and the negative physical tail with root isolation. This permits a proof with zero annular count cost. The final density bound uses \((P(0)+C)/\widehat P(0)\) and the same volume factor as for the compact profiles.
+The right side is a polynomial on \([1,19/13]\) and vanishes beyond it. The verifier constructs that polynomial exactly and checks the compact interval with Arb. It proves Fourier positivity and the negative physical tail with root isolation. This permits a proof with zero annular count cost. Let \(F\) be the Fourier-side polynomial. The final density bound multiplies \((P(0)+C)/F(0)\) by \((s_0/8)^{51/2}/\Gamma(53/2)\).
 
 The joint numerical fit uses the linear inequalities \(C \ge 2p^{\mathsf T}y-Wp^{\mathsf T}B_0p\) for trial vectors \(p\). Their supremum over \(p\) equals the Schur expression, as follows by completing the square. Replay computes the Schur expression directly from the final rational vector and weight.
 

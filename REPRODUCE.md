@@ -2,6 +2,8 @@
 
 Use the project root and Python with assertions enabled. The working environment is Python 3.12 with python-flint 0.9.0, SymPy 1.14.0, NumPy 2.5.5, mpmath 1.3.0, pplpy 0.9.0 and C11 and C++17 compilers. HiGHS and SciPy are used in numerical searches. Verification does not require rerunning the searches. Large input repositories, scratch work and the virtual environment are excluded from Git.
 
+The downloadable ZIP includes the pinned replay subset and SHA-256 checksums. With that archive, skip the two Git commands below and use the included input directory. To regenerate this ZIP from both repositories, run **python package_snapshot.py output.zip**. The Git bundle itself contains only local research.
+
 The main input is [SpherePackings](https://github.com/alexlegeartis/SpherePackings/tree/2c4de7105a1fe291f46628212d1147f56e9aba82). For a clean checkout prepare the dependency as follows, omitting steps already satisfied by the workspace.
 
 ~~~sh
@@ -43,6 +45,8 @@ done
 ~~~
 
 ## Inputs requiring separate review
+
+* The local theorem on defects invokes the published kissing bounds 45, 78 and 135 in [Bachoc and Vallentin, Table 5.1](https://arxiv.org/pdf/math/0608426#page=15). The crystallization theorem is independent of those bounds. The installed pplpy distribution has package version 0.9.0 even though its Python module reports 0.8.10.
 
 * Dimensions 5 and 6 use Li's cropped-cell estimates. We built and ran [the C++ package](https://github.com/Felpix-Studios/sphere-packing/tree/7c17998e895690854512d486e44a824a00c4ee59/preprints/D5-D7) on Linux with GCC 13.3 and FLINT 3.6. Both full replays and all controls passed. Outputs are in [5D](flags/external/5/endpoint.log) and [6D](flags/external/6/endpoint.log). The 5D proof uses the upper end of the sharper interval printed in the log, rounded up to 0.504437299023206166. This is slightly tighter than the short ceiling string. In a separate copy of the package, with FLINT set up per its README, run these commands using fresh output paths.
 

@@ -1,6 +1,6 @@
 # Independent audit of root propagation and the planar D7 criterion
 
-The second-shell thresholds, the defect thresholds, and the planar two-neighbor criterion passed this audit. On cores 10–12 I replayed `geometry/check_second_shell.py`, `geometry/check_defect.py`, and `geometry/check_planar9.py` with assertions enabled. Each process had a 1.5 GB address-space limit and one BLAS thread. The two PPL replays produced the archived results with the supplied `pplpy` 0.8.10. The second-shell document lists 0.9.0. [Second-shell replay](../geometry/second-shell.log) · [Defect replay](../geometry/defect.log)
+The second-shell thresholds, the defect thresholds, and the planar two-neighbor criterion passed this audit. On cores 10–12 I replayed `geometry/check_second_shell.py`, `geometry/check_defect.py`, and `geometry/check_planar9.py` with assertions enabled. Each process had a 1.5 GB address-space limit and one BLAS thread. Both PPL replays reproduced the archived results. The installed distribution reports version 0.9.0 in package metadata and 0.8.10 in the module attribute. [Second-shell replay](../geometry/second-shell.log) · [Defect replay](../geometry/defect.log)
 
 ## Second shell
 

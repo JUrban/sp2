@@ -1,6 +1,6 @@
 # Rescaling the nonzero features in the cyclic bound
 
-[Table of strict upper bounds](results.csv) · [Full verification log](replay.log) · [Certificates](certificates)
+[Table of strict upper bounds](results.csv) · [First pass](amplitude-replay.log) · [Refined calculations](nested-replay.log) · [Certificates](certificates)
 
 These are unrestricted occupied-density upper bounds in dimensions 9–23 and 25–48. The comparator in every row is [Alexey Kravatskiy's contact-layer release][contact], including its strongest new bounds, at the commit pinned in [the plan](../notes/plan.md). We use that release for the angular data and the earlier code counts. The radial functions and amplitudes here were fitted anew. No assumption about optimality of the previous certificates enters the proof.
 
@@ -62,3 +62,9 @@ From the repository root with the supplied checkout and virtual environment, run
 [CLS]: https://arxiv.org/abs/2206.15373
 [average]: https://arxiv.org/abs/1206.2608
 [BV]: https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce
+
+## Additional counts
+
+For selected dimensions the new certificates include an **extra** array. Each entry refers to our new cap file in [caps](caps), with the exact dyadic cap and integer upper bound verified by the independent C11 checker. All counts including earlier ones are sorted by radius before matching costs. The new matrices adapt the Calistra Labs inputs under their [MIT license](caps/LICENSE). Numerical discovery uses Kravatskiy's published seed transport, including its regularized updates of factored blocks and refinement of violated inequalities. The commands in **probes.py** and **second_wave.py** record the new parameters. The input checkout under external/calistra-labs_calistra-math-proofs supplies the original seed files.
+
+**build_caps.py** runs the unmodified C11 checker and parses its proven integer endpoint. **refit.py** solves the augmented radial problem. **promote.py** picks a candidate passing its continuous angular and radial checks. Only **verify.py** verifies the complete combined proof, including all spherical bounds, for the current witnesses.

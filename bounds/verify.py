@@ -56,12 +56,12 @@ def radial(r, model, constraints):
 
 def replay_one(n):
     k,previous,row = data(n)
-    constraints = codes(n, True)
     ctx.prec = 192
     model = angular(n, k, previous)
     ctx.prec = 768
     r = json.loads((HERE/f"certificates/d{n}.json").read_text())
     assert r["n"] == n
+    constraints = codes(n, True, r.get("extra",()))
     den,checks = radial(r,model,constraints)
     assert 0<den<arb(ref.rational(r["upper"])) and ref.rational(r["upper"])<ref.rational(row["upper"])
     return f"{n:2}D PASS < {r['upper']}  triangle boxes {model[-1]}  pair intervals {checks}  two rays"

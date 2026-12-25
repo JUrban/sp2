@@ -17,7 +17,7 @@ def promote(n):
         try:
             r = json.loads(trial.read_text())
             assert r["n"]==n
-            den,count = radial(r, model, codes(n,False))
+            den,count = radial(r, model, codes(n,False,r.get("extra",())))
             u = Decimal(str(float(den.mid())))
             u = u.quantize(Decimal(1).scaleb(u.adjusted()-13),rounding=ROUND_CEILING)
             if not den < arb(ref.rational(str(u))):

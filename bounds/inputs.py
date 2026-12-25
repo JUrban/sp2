@@ -15,8 +15,9 @@ def data(n):
     r = ref.read(ref.HERE / f"radial/d{n}.json")
     return k, r, ROWS[n]
 
-def codes(n, replay):
+def codes(n, replay, extra=()):
     if n == 9:
+        assert not extra
         return [(ref.Q(1003012, 1000000)**2, 373)]
     result = []
     for directory in (ref.HERE, ref.proof.HERE):
@@ -27,4 +28,10 @@ def codes(n, replay):
             result.extend(ref.proof.check_codes(entries, 1, n, directory))
         else:
             result.extend(ref.proof.parameters(r, n, directory)[1:] for r in entries)
-    return result
+    if extra:
+        assert all(Path(r["file"]).name==r["file"] for r in extra)
+        if replay:
+            result.extend(ref.proof.check_codes(extra,1,n,HERE))
+        else:
+            result.extend(ref.proof.parameters(r,n,HERE)[1:] for r in extra)
+    return sorted(result)

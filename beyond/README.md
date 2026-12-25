@@ -17,6 +17,8 @@ The numerator vanishes at \(s\), so the division is exact. We expand the result 
 
 The proof uses the compact cyclic kernel with a convex piecewise affine profile \(\phi\). It checks the signs of the Gegenbauer polynomial \(Q\), convexity of \(\phi\), and the cyclic inequality for every triangle shape and scale. The positive definite angular kernel follows from the addition theorem. [Compact-profile proof](../external/alexlegeartis_SpherePackings/research/compact_profiles_20261212/PROOF.md).
 
+The refined angular search perturbs the normalized Gegenbauer coefficients by linear programming. A small negative constant shift and an exact positive multiple of \(t^{2m}(t-1/2)\) can remove positive maxima caused by sampling and rounding. Each repair preserves nonnegative Gegenbauer coefficients, and replay checks the resulting strict signs and triangle inequalities over their continuous domains.
+
 ## Radial proof
 
 The physical and Fourier polynomials \(P,H\) use the normalized Laguerre basis. The basis coefficient in degree \(j\) acquires the factor \((-1)^j\) on the Fourier side. Write \(s_0=2\pi r_0^2\) for the radial argument at separation \(r_0\), \(v=|x|^2/r_0^2\), \(B=Q(1)\), and \(h(v)=e^{-\phi(v-1)}\) within the compact support. Exact polynomial arithmetic and certified root isolation prove Fourier positivity and the negative physical tail. Arb intervals prove the residual inequality on every closed profile piece
@@ -50,7 +52,8 @@ Numerical discovery additionally needs NumPy, SciPy and HiGHS. It uses bounded s
 
 ~~~sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
-  venv/bin/python beyond/search.py 97 100 112 128 --out scratch/beyond-discovery --jobs 4
+  venv/bin/python beyond/search.py 97 100 112 128 --angular-weight 1 \
+    --out scratch/beyond-discovery --jobs 4
 ~~~
 
 To regenerate the numerical column, obtain the publisher's `dataminusone.txt` from the linked MIT dataset and pass its location to `beyond/comparators.py`. The extraction checks the full-file SHA-256 recorded in the supplied [source manifest](../external/alexlegeartis_SpherePackings/research/cohn_bootstrap_baseline_20261117/SOURCE_MANIFEST.json).

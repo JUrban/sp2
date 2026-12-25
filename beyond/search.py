@@ -9,10 +9,11 @@ import json
 
 import highspy
 import numpy as np
-from flint import fmpq as Q, fmpq_poly as Poly
+from flint import ctx, fmpq as Q, fmpq_poly as Poly
 
-from verify import RESEARCH
+from verify import base
 from compact_profiles_20261212 import search as optimizer
+from two_shells_20261225 import discover
 
 T = Poly([0, 1])
 CAP = Q(1, 2)
@@ -73,8 +74,48 @@ def angular_coefficients(n):
     return min(candidates, key=sum)
 
 
-def angular_profile(n):
+def refine_coefficients(n, seed, weight):
+    """Repair numerical angular fits with exact nonpositive polynomials."""
+    initial = np.r_[np.array(list(map(float, seed))), np.zeros(6)]
+    fitted = optimizer.adjust(n, initial, weight)
+    c = [base.rational(Fraction(v)) for v in fitted]
+    basis = gegenbauer(n, len(c) - 1)
+    corrections = []
+    for degree in range(10, len(c) - 1, 2):
+        coeffs = expand(T**degree * (T - CAP), basis)
+        corrections.append((degree, coeffs + [Q(0)] * (len(c) - len(coeffs))))
+
+    for _ in range(6):
+        positive_maxima = discover.maxima(n, c)
+        if not positive_maxima:
+            normalized = [a / c[0] for a in c]
+            ctx.prec = 256
+            base.angular(n, normalized)
+            return normalized
+        near = max([0.0, *[y for t, y in positive_maxima if t >= -0.41]])
+        far = [(t, y) for t, y in positive_maxima if t < -0.41]
+        c[0] -= base.rational(Fraction(3 * near + 2e-6))
+        if c[0] <= 0:
+            raise ValueError("Angular constant margin exhausted")
+        if not far:
+            continue
+        candidates = []
+        for degree, correction in corrections:
+            scale = 2.1 * max((y + 1e-5) / ((0.5 - t) * t**degree) for t, y in far)
+            exact = base.rational(Fraction(scale))
+            repaired = [a + exact * b for a, b in zip(c, correction)]
+            if repaired[0] > 0 and min(repaired) >= 0:
+                candidates.append(repaired)
+        if not candidates:
+            raise ValueError("No correction preserved Gegenbauer positivity")
+        c = min(candidates, key=lambda a: sum(a) / a[0])
+    raise ValueError("Angular refinement did not converge")
+
+
+def angular_profile(n, weight=None):
     exact = angular_coefficients(n)
+    if weight is not None:
+        exact = refine_coefficients(n, exact, weight)
     c, x, f = optimizer.design(n, np.array(list(map(float, exact))), N=44, safety=0.0011)
     knots, values = (list(map(Fraction, array)) for array in (x, f))
     for i in range(2, len(values)):
@@ -142,12 +183,17 @@ def fit(profile, scale, degree, margin):
 
 
 def run(args):
-    n, directory = args
-    profile = angular_profile(n)
+    n, directory, weight = args
+    try:
+        profile = angular_profile(n, weight)
+    except (ValueError, AssertionError) as error:
+        print(f"{n}D angular search failed {error!r}", flush=True)
+        return
     for degree, offset in [(71, 10), (61, 8), (51, 10), (41, 12)]:
         try:
             candidate, estimate = fit(profile, round(0.8 * n + 5 + offset, 1), degree, 2e-8)
-            path = directory / f"d{n}-analytic-{degree}-{offset}.json"
+            method = "analytic" if weight is None else f"refined-{weight}"
+            path = directory / f"d{n}-{method}-{degree}-{offset}.json"
             path.write_text(json.dumps(candidate, indent=2) + "\n")
             print(f"{n}D degree {degree}, offset {offset}, estimate {estimate:.16g}", flush=True)
         except ValueError as error:
@@ -159,12 +205,13 @@ def main():
     parser.add_argument("dimensions", nargs="+", type=int)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--angular-weight", type=float)
     args = parser.parse_args()
     if args.jobs < 1 or any(n < 97 or n > 128 for n in args.dimensions):
         parser.error("Choose a positive job count and dimensions from 97 through 128")
     args.out.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
-        list(pool.map(run, ((n, args.out) for n in args.dimensions)))
+        list(pool.map(run, ((n, args.out, args.angular_weight) for n in args.dimensions)))
 
 
 if __name__ == "__main__":

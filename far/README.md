@@ -1,6 +1,6 @@
 # Unrestricted upper bounds beyond dimension 128
 
-The [results table](BOUNDS.md) gives strict occupied-density upper bounds for arbitrary congruent ball packings. The [rational certificates](certificates/) and [strict endpoints](results.json) are replayable. The exact densities remain open.
+The [results table](BOUNDS.md) gives strict occupied-density upper bounds for arbitrary congruent ball packings in every dimension from 129 to 279. All 151 bounds improve the finite Cohn–Zhao comparison used here. Fifteen endpoints also lie below the corresponding archived numerical bootstrap targets. The [rational certificates](certificates/) and [strict endpoints](results.json) are replayable. The exact densities remain open.
 
 ## Construction and verification
 

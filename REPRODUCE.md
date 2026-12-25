@@ -31,11 +31,11 @@ python flags/current.py
 python bounds/verify.py --jobs 4
 python high/verify.py --jobs 4
 python beyond/verify.py --jobs 4
-python far/certify.py --jobs 4
+python far/certify.py --jobs 4\npython weighted/verify.py\npython weighted/tail.py
 python summarize.py
 ~~~
 
-The four larger commands take optional dimension numbers. In 51D the full angular replay alone checks 53,227 leaves and takes several minutes. The summary checks witness hashes, every dimension in the release, decimal inequalities and the agreement of the endpoints with archived replay logs. It writes results.csv. To reproduce the report figure install matplotlib and run **python notes/plot.py**. It assumes the mathematical sign checks have been run separately. Proof descriptions in each directory explain the global packing arguments.
+The commands in bounds, high, beyond, far and weighted/verify.py take optional dimension numbers. The logarithmic weighting proof, including the uniform tail, needs just Python and python-flint. It has no repository dependency. In 51D the full angular replay alone checks 53,227 leaves and takes several minutes. The summary checks witness hashes, every dimension in the release, decimal inequalities and the agreement of the endpoints with archived replay logs. It writes results.csv. To reproduce the report figure install matplotlib and run **python notes/plot.py**. It assumes the mathematical sign checks have been run separately. Proof descriptions in each directory explain the global packing arguments.
 
 For construction and rigidity checks run the following separately.
 

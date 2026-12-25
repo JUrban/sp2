@@ -110,3 +110,57 @@ $\max_{j\ge i}(y_j-b_0)(p-A(x_j))_+$.
 The checker verifies that twice $W_i(A(H)-p)$ beats four such losses, using 16 terms for $A(x_j)$ and 31 for $A(H)$. Conditioning on the smallest radius keeps the weight and loss estimates consistent.
 
 The cropped volumes thus total at most $1-p$ times the period volume. By [Li's endpoints][L5] [in both dimensions][L6], multiply respectively $0.504437299023206166$ and $0.400340550250618$ by $1-p$ to obtain the bounds in the table.
+
+## 5. Dimension seven
+
+Take $R=1.62$, $Q=37/21$, $H=1.8$ and $H'=1.814$. Write $F=f(b_0,c_0,Q)\ge F_0=0.0002805474856$ by the [reference quadrature][I]. Our $W$ is the variable in that paper plus $8/5$. Let $(B,I,J)$ denote the gradient of $f$ there. The tangent at this point gives
+$$
+ f(b,c,q)\ge F_0+B(b-b_0)+I(c-c_0)+J(q-Q)
+$$
+whenever the arguments are at most $H'$. Use the actual arguments below $H'$ and $(b_0,c_0,H')$ for $q\ge H'$.
+
+### Controlling the three derivatives
+
+At the reference point put $d=b_0-R$, $e=c_0-b_0=Q-c_0$ and $x=d+e(t^2+u^2)$. The derivatives are the integrals of $K'(R+x)$ weighted by $1-t^2,t^2-u^2,u^2$ respectively. We prove
+$$
+ I\ge0.86J,\qquad B\ge0.48J,\qquad
+ J\ge s(Q) F_0
+ \frac{d/6+e(1/9+1/15)}{d^2+4de/3+e^2(2/5+2/9)}=:J_0 .
+$$
+Throughout we use the elementary fact that multiplying a probability density by a positive increasing function and normalizing increases the mean of any increasing function. Integrate the product of the two differences at two independent samples to prove it. A decreasing multiplier reverses the inequality.
+
+By §3, $d\log G'/d\log x=S-1+\dot S/S<5$, so $K'(R+x)/x^5$ is decreasing. For fixed $t$, substitute $z=u/t$. As a function of $z$, $K'$ divided by $(1+pz^2)^5$ is decreasing for $p=e/(d+e)$, since $et^2/(d+et^2)\le p$. Thus the weighted mean of $z^2$ under $K'$ is at most that under this polynomial. The latter is below $1/1.86$ by binomial integration. This proves $I\ge0.86J$. Next fix $z$ and integrate in $y=t^2$, which has constant measure since $du\,dt=dz\,dy/2$. Here $K'$ divided by $(1+2ey/d)^5$ decreases in $y$. The same argument bounds the ratio of the integrals of $1-y$ and $y$ against $K'$ from below by the ratio for this polynomial, which exceeds $0.48/1.86$. This yields $B\ge(0.48/1.86)(I+J)$.
+
+Finally $K'\ge s(Q)K/x$ and $K/x^2$ increases in $x$ by §3. On the triangle with uniform probability, the conditional mean of $u^2/x$ at fixed $x$ increases with $x$. To see this, write $t=r\cos\theta$, $u=r\sin\theta$. Given $r$, the angle is uniform from zero to $\pi/4$ if $r\le1$, and from $\arccos(1/r)$ to $\pi/4$ otherwise. Both $r^2/(d+er^2)$ and the mean of $\sin^2\theta$ increase. The same conditional means hold under any radial weighting. Hence weighting by $K$ gives mean at least that under $x^2$. The latter is $\mathbb E(xu^2)/\mathbb E(x^2)$, the displayed fraction, by $\mathbb E(t^{2i}u^{2j})=1/((i+j+1)(2j+1))$. This proves the claimed lower bound on $J$.
+
+### Combining the estimates
+
+Use the [area lemma][A] with its own threshold $H$. Its conclusion is that the global volume mean of $\ell$ is nonnegative, where $\ell=q-Q+(c-c_0)/2$ for $q<H$ and $\ell=H-Q$ otherwise. Put $\lambda=0.26$. We claim that the mean exterior fraction is at least
+$$
+ F_0+J\big((1+\lambda)\mathbb E\ell+\lambda(Q-a)\big)
+ \ge F_0+J_0\lambda(Q-a).
+$$
+It suffices to compare the tangent to the expression on the left separately at each vertex, averaging the flags ending there.
+
+* For $q<H$ use §2 with $e=2$ in its notation, so $k_c=24/49$ and $k_b=1/3$. The desired comparison reduces to $(0.86-(1+\lambda)/2)k_c+0.48 k_b\ge\lambda$.
+* For $H\le q<H'$ apply §2 with threshold $H'$ and $e=2.4$. The new $k_c$ satisfies $0.86 k_c\ge\lambda$, and $q\ge H$ suffices.
+* For $q\ge H'$ the claim follows from $H'-H\ge\lambda(H-a)$.
+
+This use of the larger threshold in the second case is valid because the vertex subdivision still exists for $q<2$. The polygon inequality itself is unchanged.
+
+### Converting to density
+
+In the [local assembly][G], sum the cropped-volume inequalities **before** applying the exterior estimate. The triangle terms cancel over a period, and Poisson summation gives the same quadratic $P(\rho)$ in centre number density, now bounded above by $1-F_0-g$ with $g=J_0\lambda(Q-a)$. The cited preprint establishes positive linear coefficient, zero constant term and $P(U/V)>1-F_0$ for $U=0.316373955$ and $V=16\pi^3/105$. Its quadratic term at that point equals
+$$
+ (U/V)^2(4\pi/7)^{7/2}\cdot16803837047543/200000000000000<0.01 .
+$$
+With $h=g/1.01$, we have $P((1-h)U/V)>(1-h)(1-F_0)-0.01h(1-h)>1-F_0-g$. Monotonicity gives the stated result. All three rounded endpoints are strictly above the corresponding exact estimates, so the strict inequalities survive taking suprema.
+
+[V]: https://github.com/alexlegeartis/SpherePackings/tree/2c4de7105a1fe291f46628212d1147f56e9aba82/research/vertex_transfer_20261225
+[D]: https://github.com/alexlegeartis/SpherePackings/tree/2c4de7105a1fe291f46628212d1147f56e9aba82/research/d6-full-flag-exterior-20261214
+[L5]: https://github.com/Felpix-Studios/sphere-packing/blob/c575eb63575aa1634cbf98afc3a47627136a9fce/preprints/D5-D7/data/D5/endpoint-2026-11-25.json
+[L6]: https://github.com/Felpix-Studios/sphere-packing/blob/c575eb63575aa1634cbf98afc3a47627136a9fce/preprints/D5-D7/data/D6/endpoint-2026-11-25.json
+[S]: https://github.com/janahesse580-star/sphere-packing-7d/tree/cdcbd96729f96af0f2a95ff294624ad380a4825d
+[A]: https://github.com/janahesse580-star/sphere-packing-7d/blob/cdcbd96729f96af0f2a95ff294624ad380a4825d/paper/flags.tex
+[I]: https://github.com/janahesse580-star/sphere-packing-7d/blob/cdcbd96729f96af0f2a95ff294624ad380a4825d/paper/exterior.tex
+[G]: https://github.com/janahesse580-star/sphere-packing-7d/blob/cdcbd96729f96af0f2a95ff294624ad380a4825d/paper/assembly.tex

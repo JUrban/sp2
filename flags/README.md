@@ -1,5 +1,7 @@
 # A three-radius Voronoi estimate in dimensions 5, 6 and 7
 
+**Update.** [The two-face refinement](feedback.md) supersedes the first two rows below. Run **python flags/current.py** for the three latest endpoints.
+
 We obtain the following strict upper bounds for the supremum of occupied volume fractions of congruent balls. The numerical improvements are small. No exact optimum is claimed.
 
 | Dimension | Upper bound here | Supplied upper bound |

@@ -10,7 +10,7 @@ Use separation $\sqrt2$. A site is **regular** if its contacts contain a rotated
 | 6 | $E_6$ | **28** | 29 |
 | 7 | $E_7$ | **46** | 47 |
 
-The degree bounds for lattice containment are sharp for general packings, including periodic ones. The proof uses local geometry and a finite graph calculation. It needs no general kissing-number bound.
+The degree bounds are sharp even among saturated periodic packings. The proof uses local geometry and a finite graph calculation. It needs no general kissing-number bound.
 
 ## A boundary lemma for the root graph
 
@@ -56,4 +56,22 @@ Since $R$ generates $\Lambda$, it follows along lattice paths that every lattice
 
 Take just two touching lattice sites and all their prescribed neighbors. There are 68, 124 and 220 sites respectively. The checker counts the maximum degree among the remaining sites after excluding the original pair. It is $17,29,47$ respectively. Each remaining site has at most two further contacts, so none is regular. Here we use that the norm-squared-two vectors of the root lattice are precisely its roots, which also follows from the minimal root sum in the [central cell proof](root-cells.md).
 
-Repeat this finite set with a large cubic period whose squared length is not an even integer. Distinct copies are separated strictly beyond contact distance, and a pair of corresponding sites in adjacent copies has squared distance incompatible with containment in an even lattice. This proves sharpness for lattice containment. These examples make no assertion about the smallest failing bound under saturation.
+Repeat this finite set with a large cubic period whose squared length is not an even integer. Distinct copies are separated strictly beyond contact distance, and a pair of corresponding sites in adjacent copies has squared distance incompatible with containment in an even lattice. This proves sharpness for lattice containment. In fact one can make these examples saturated with no new contacts.
+
+### Completing the examples without creating contacts
+
+Work on a cubic flat torus of side $L>20$ with $L^2$ not an even integer. Use the two-star motif above. We claim one can extend it to a finite packing of covering radius strictly less than $\sqrt2$, while keeping all added points strictly farther than $\sqrt2$ from all other points.
+
+While there is a position at distance **strictly** greater than $\sqrt2$ from every site, add a point in that open set. Impose also the following genericity condition on the lifts. No affinely independent set of at least two sites containing any added site has circumradius exactly $\sqrt2$ in its affine hull. It suffices to check sets of diameter at most $2\sqrt2$. Such sets involve at most one translate of each site and, up to simultaneous translation, only finitely many choices of lifts as the new point ranges over the fundamental cube. For each fixed affinely independent set of earlier points the condition of equality, on adjoining the variable point independently, is a polynomial equation after clearing the Gram determinant in the circumcenter equations. It is nontrivial since the point could be arbitrarily far away with independence preserved. Finitely many such zero sets do not exhaust an open set. This proves that the choices can be made.
+
+Disjoint ball volume forces termination. If some point $x$ still had distance $\sqrt2$ from the packing it would be a local maximum of distance. It belongs to the convex hull of its nearest lifted sites. Otherwise a separating direction strictly increases every one of those distances, and the remaining distances have a positive gap by local finiteness. Take a minimal convex representation. Its supporting sites are affinely independent, and their circumcenter in their affine hull is $x$. Genericity implies they all belong to the initial motif. They lie in one translate because distinct motifs are more than $2\sqrt2$ apart.
+
+Write $a,b$ for the original regular pair in that translate. The motif lies in the union of the two closed balls of radius $\sqrt2$ about $a,b$. Its convex hull lies within $\sqrt2$ of the segment $[a,b]$. Projecting to that segment gives
+$$
+ \min(\|x-a\|^2,\|x-b\|^2)\le 2+\|a-b\|^2/4=5/2 .
+$$
+For an endpoint projection the stronger bound 2 holds. Yet separation from each of the two full stars requires **both** squared distances to be at least $4/G\ge8/3$, by the same polar calculation used for a vacancy. This contradiction proves saturation. Every added point has contact degree zero. Thus increasing any of the three bounds by one permits failure of the lattice conclusion even under saturation and periodicity.
+
+### Starting with just one regular site
+
+If the hypothesis asks for one regular site instead of an edge, the sharp degree bounds are $d-1=11,19,31$. Indeed if all its neighbors are defects, each has at least $d$ defect contacts in that shell. Otherwise the edge theorem applies. To see sharpness take a single full star and periodize and complete it as above. The only defects with contacts are its shell vertices, of defect degree $d$. In the convex hull argument the upper bound on the squared distance to the star center is now simply 2.

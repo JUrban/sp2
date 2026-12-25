@@ -18,6 +18,7 @@ python -m pip install python-flint==0.9.0 sympy==1.14.0 numpy==2.5.5 mpmath==1.3
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python geometry/check_cells.py
 python geometry/check_second_shell.py
+python geometry/check_defect.py
 python geometry/check_planar9.py
 python geometry/planar10/check.py
 python geometry/line13/check.py

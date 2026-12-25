@@ -21,6 +21,12 @@ Write `a,b` for the coefficients of the two oblique periods. The latter period h
 
 The verifier enumerates every horizontal period whose rational difference vector lies in that enlarged ball. For each residue modulo four, it starts at the same coordinatewise nearest point and branches through all single-axis moves that fit the remaining squared-distance budget. It enforces the sum condition at the end of each branch. The zero oblique coefficients for equal translates are covered by the horizontal minimum calculation. Opposite orientations and copies of the same difference in another translate are counted once. Of the 2864 enumerated vectors, multiplying the excess squared length over 32 by `h^2` gives an identically zero polynomial for 304 vectors, `-F/2` for 2304, and `G` for 256. Consequently all of them have exact squared length 32. The eight distinct translates have period covolume `2^41*h`, giving center density `2/h` in the certified interval `(0.5784819611289313, 0.5784819611289314)`.
 
+## Optimality in the published two-parameter family
+
+On the rectangle `0.02 ≤ c ≤ 0.05`, `0 ≤ d ≤ 0.02`, Kummer’s parameter pair uniquely maximizes density among the members of the displayed family with squared minimum at least 32. The same candidate vectors defining `F` and `G` have squared distances at least 32 whenever this family gives such a packing, which implies `F ≤ 0` and `-G ≤ 0`. Its density at squared separation 32 increases with `T = 40c² + 8d²`.
+
+For any second pair in the rectangle, integrate `∇F`, `∇(-G)` and `∇T` along the line segment from Kummer’s pair to get average gradients `u`, `v` and `w`. The checker bounds the two components of each gradient on the full rectangle and certifies that `det(u,v)`, `det(w,v)` and `det(u,w)` are positive for any vectors satisfying those component bounds. Thus `w = λu + μv` with `λ, μ > 0`. Taking the dot product with the parameter change gives `ΔT = λ ΔF + μ Δ(-G) ≤ 0`. Equality forces the parameter change to be orthogonal to the independent vectors `u` and `v`, hence the parameter pairs agree.
+
 ## Reproduce the rational packing
 
 Run `python constructions/kummer26/verify_rational.py` with NumPy installed. The check uses integer arithmetic on a grid with denominator `10^8` and certifies squared separation `319999998667869612/10000000000000000`, with period covolume `2969819342285307904/390625`. The exact center density comparison squares both positive quantities and tests the resulting rationals.

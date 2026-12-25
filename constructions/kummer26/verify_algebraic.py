@@ -203,7 +203,37 @@ def check_geometry(c_range, d_range):
     return contacts, Interval.of(2) / height
 
 
+def check_parameter_family(c_range, d_range):
+    c_box = Interval(Fraction("0.02"), Fraction("0.05"))
+    d_box = Interval(Fraction(0), Fraction("0.02"))
+    assert c_box.contains(c_range) and d_box.contains(d_range)
+    c_powers = [Interval.of(1)]
+    d_powers = [Interval.of(1)]
+    for _ in range(6):
+        c_powers.append(c_powers[-1] * c_box)
+        d_powers.append(d_powers[-1] * d_box)
+
+    def at_box(expression):
+        return sum(Fraction(coefficient) * c_powers[i] * d_powers[j]
+                   for (i, j), coefficient in sp.Poly(expression, c, d).terms())
+
+    def gradient(expression):
+        return at_box(sp.diff(expression, c)), at_box(sp.diff(expression, d))
+
+    def determinant(first, second):
+        return first[0]*second[1] - first[1]*second[0]
+
+    first, second = gradient(F), gradient(-G)
+    objective = gradient(40*c*c + 8*d*d)
+    assert determinant(first, second).low > 0
+    assert determinant(objective, second).low > 0
+    assert determinant(first, objective).low > 0
+
+
 if __name__ == "__main__":
-    counts, _ = check_geometry(*check_roots())
+    root_ranges = check_roots()
+    counts, _ = check_geometry(*root_ranges)
+    check_parameter_family(*root_ranges)
     print(f"Exact contact types: {dict(counts)}")
     print("0.5784819611289313 < 2/h < 0.5784819611289314")
+    print("Unique density maximizer at minimum squared distance 32 on the verified parameter box")

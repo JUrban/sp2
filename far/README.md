@@ -15,6 +15,10 @@ z_1=(p-1)/2-\sum_{\substack{j\ge3\\j\ {\rm odd}}}z_j.
 \]
 The objective now uses the two small positive variables \(p\) and \(C\) directly. A pivoted QR decomposition chooses interpolation rows for the remaining coordinates. The search inverts that coordinate change over the rationals, rounds the resulting coefficients to a common dyadic grid, and recovers \(z_0,z_1\) from the two exact origin equations. Replay checks the resulting certificate with the same inequalities as the earlier fits.
 
+Some certificates choose a rational amplitude \(a>0\) for \(h(v)=a e^{-\phi(v-1)}\) on its support. The rooted kernel remains positive semidefinite by scaling all its non-origin features by \(a\). The amplitude cancels in the cyclic inequality and enters the pair allowance as \(h(2-h)/B\). The triangle verifier encloses the angular polynomial through Taylor expansions about dyadic points and reuses an expansion whenever the same point is selected again.
+
+Some certificates are obtained by restricting higher-dimensional certificates to a plane. The restriction preserves the physical polynomial and re-expands it in the target Laguerre basis. It re-expands the angular polynomial in the target Gegenbauer basis, checks that the coefficients are nonnegative, and divides both the angular polynomial and the charge by the new constant coefficient. This preserves the non-origin kernel values. The restricted certificate is then replayed independently in the target dimension.
+
 An [exponential-profile criterion](profile-criterion.md) gives a sufficient triangle condition based on a logarithmic derivative. It identifies an angular construction for all dimensions and an analytic route for testing longer supports. The finite certificates here still check every triangle with interval subdivision.
 
 ## Comparisons

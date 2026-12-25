@@ -11,6 +11,7 @@ from flint import arb, ctx, fmpq as Q
 
 from comparison import cohn_zhao
 from signs import angular_polynomial, positive_ray
+from triangles import verify_triangles
 
 HERE = Path(__file__).resolve().parent
 RESEARCH = HERE.parent / "external" / "alexlegeartis_SpherePackings" / "research"
@@ -57,7 +58,7 @@ def evaluate(certificate):
 
     ctx.prec = max(256, n + 96)
     angular = angular_polynomial(n, c)
-    triangles = base.triangles(angular, knots, values)
+    triangles = verify_triangles(angular, knots, values, base.segments)
     return density, center, triangles, pairs
 
 

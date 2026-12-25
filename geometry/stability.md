@@ -16,14 +16,14 @@ over orthogonal maps $U$ and distinct other packing sites $p_r$. Use one if ther
 | 6 | $E_6$ | 28 | $1/\sqrt3$ |
 | 7 | $E_7$ | 46 | $1/\sqrt2$ |
 
-Suppose the graph joining centers at distance at most three is connected, as holds for every saturated packing. Assume that
+Assume that
 
 1. two distinct good sites have distance at most $3/2$, and
 2. each site that is not good has at most $B$ other sites that are not good within distance $3/2$.
 
 Then the upper number density is at most the table value. The root lattice attains it. Among periodic packings equality forces an isometric copy of that lattice. The tolerance is uniform over all sizes and periods. The proof gives existence without a numerical value.
 
-The connection assumption holds under saturation because the open balls of radius $\sqrt2$ around sites cover space, so their intersection graph is connected. We also obtain the same bound without the connection assumption when every site is good.
+No saturation or connectedness assumption is needed. There is also a one-site version. Assume just one good site in condition 1 and replace $B$ in condition 2 by $11,19,31$ respectively. This implies the two-site hypotheses for sufficiently small tolerance. Otherwise every selected neighbor of the good site would be bad and would have at least $12,20,32$ bad neighbors in its own shell graph within distance $\sqrt2+2\epsilon<3/2$.
 
 ## 1. Local limits and the propagation of good pairs
 
@@ -33,11 +33,11 @@ Every good limit site has the full root configuration. Two good limit sites with
 
 If the limit contains a pair of good sites within $3/2$, the [exact theorem](crystallization.md) applies. It places the limit on the lattice and its proof gives at least $|R|-1$ contacts at **every occupied site**. At a bad limit site at least $|R|-1-B$ contacts are good. They include two touching ones. Otherwise the contact directions would have pairwise nonpositive inner products, since root pairings are integral. Such a set has size at most $2n$. Indeed the Gram matrix of $m$ unit directions has sum of squares at least $m^2/n$, sum of entries nonnegative, and the sum of these two quantities is at most $2m$ by $t^2+t\le0$ on $[-1,0]$. Here $|R|-1-B>2n$. At a good site either a good neighbor already exists or we can use the preceding argument at a bad neighbor. Every site is therefore within $2\sqrt2$ of an endpoint of a good contact pair.
 
-In the original packing let $s(p)$ be the distance to the nearest endpoint of a good pair of distance at most $3/2$. For all sufficiently small tolerances,
+For a packing satisfying the hypotheses let $S$ be the nonempty set of endpoints of pairs of good sites within $3/2$. For all sufficiently small tolerances, **every point of space** is at distance less than six from $S$. To see this, if the conclusion fails along a sequence, continuity of distance from $S$ gives points at distance exactly six. Translate such a point to the origin and take a local limit, keeping a witnessing good pair at bounded distance. The preceding argument applies. The origin lies within $\sqrt G$ of a lattice position. If the position is vacant it has an occupied neighbor at distance $\sqrt2$. From any occupied site a good contact pair has an endpoint within $2\sqrt2$. Thus the limit has such an endpoint at distance at most
 $$
- s(p)\le6\quad\Longrightarrow\quad s(p)\le3 .
+ \sqrt G+3\sqrt2<6.
 $$
-Otherwise a contradicting pointed sequence retains a good pair at bounded distance, and the limit gives a pair with an endpoint at distance at most $2\sqrt2<3$. Both strict margins carry back to the sequence. Starting at the assumed pair and following edges of length at most three now gives $s\le3$ everywhere. When every site is good this follows directly from the definition for small tolerances.
+This pair persists within $3/2$ in the approximating sequence, contradicting distance six. Here the local convergence argument works unchanged when based at arbitrary points of space.
 
 Consequently **every pointed limit** is a subset of the lattice, with at most one prescribed neighbor missing at each occupied site. This assertion alone would give an asymptotic bound as $\epsilon\to0$. To obtain an exact inequality for a fixed positive tolerance we need a strict local estimate.
 

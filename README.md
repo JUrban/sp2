@@ -11,7 +11,7 @@ The table measures **occupied volume fraction**. The first 90 rows, covering all
 | Dimensions | Method and proof |
 |---|---|
 | 5, 6 | [Joint convexity of the flag integral](flags/README.md) and [two-face redistribution](flags/feedback.md). The external cropped-volume certificates also passed fresh checks. |
-| 7 | [Positive truncation, rational interpolation and direct exterior integration](flags/direct7.md). This uses a separate preprint's area inequality and local assembly. |
+| 7 | [Positive truncation, rational interpolation and direct exterior integration](flags/direct7.md). The external numerical certificates passed both [Python checks](flags/external/7/replay.log). |
 | 9–23, 25–48 | [Free relative amplitude and extra neighbor counts](bounds/README.md). The nine-dimensional average neighbor theorem is an external input. |
 | 49–96 | [Refitted cyclic kernels and a separate origin optimization in 51D](high/README.md). |
 | 97–128 | [Rational angular and radial fits](beyond/README.md). The [bootstrap estimates](beyond/BOUNDS.md) are additional numerical comparisons. |
@@ -25,6 +25,9 @@ The table measures **occupied volume fraction**. The first 90 rows, covering all
 * [Independently rotated checkerboard layers](geometry/rotated-layers.md). For D8 through D11 layers over a line, sharp number densities in dimensions 9–12 follow from a rounding estimate and the constraints shared by three frames. The cases [9D](geometry/rotated-d8.md) and [10D](geometry/rotated-d9.md) also have individual arguments.
 * [D8 periods over a plane in 10D](geometry/planar10/README.md). Arbitrary shifts give upper number density 125/98. If distinct projected sites have gap at least 1/5 the bound improves to 5/4.
 * [The sharp nine-dimensional bound for arbitrary D8 shifts over a line](local/d8-line-fibers.md) also handles two fibers at a single projected site. For D7 periods over the plane see [shift classes and neighborhoods](local/d7-four-shift-fibers.md), [contact rows](local/d7-contact-rows.md) and [an obstruction to a two-color reduction](local/d7-odd-bond-cycles.md).
+
+* [Independently rotated D12 layers in dimension 13](geometry/line13/README.md). A trace inequality and a telescoping four-gap estimate prove the sharp bound. The [integer check](geometry/line13/check.py) uses the standard library only.
+* [Unions of rotated lattices](geometry/unions.md). Exact counts for every D5 through D15, and sharp half-integer layer results through dimension 16.
 
 ## Constructions and local optimality
 

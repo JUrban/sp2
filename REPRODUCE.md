@@ -18,6 +18,7 @@ python -m pip install python-flint==0.9.0 sympy==1.14.0 numpy==2.5.5 mpmath==1.3
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python geometry/check_cells.py
 python geometry/planar10/check.py
+python geometry/line13/check.py
 python flags/current.py
 python bounds/verify.py --jobs 4
 python high/verify.py --jobs 4
@@ -47,7 +48,7 @@ sh verify/cpp/run_d5_d6.sh 5 /tmp/crop-output-5 2
 sh verify/cpp/run_d5_d6.sh 6 /tmp/crop-output-6
 ~~~
 
-* Dimension 7 uses the [area lemma and local certificates](https://github.com/janahesse580-star/sphere-packing-7d/tree/cdcbd96729f96af0f2a95ff294624ad380a4825d). Our new exterior calculation is replayed here. The underlying local certificates are cited as inputs. This is a different argument from the pointwise Voronoi claim addressed by the counterexample.
+* Dimension 7 uses the [area lemma and local certificates](https://github.com/janahesse580-star/sphere-packing-7d/tree/cdcbd96729f96af0f2a95ff294624ad380a4825d). Our exterior calculation runs in **flags/current.py**. Both Python paths for the underlying preprint were also [replayed successfully](flags/external/7/replay.log), including 102,865 traversal nodes. To reproduce them, use **python -I -B reproduce.py --installed --jobs 2** in that pinned source archive with python-flint 0.9.0. No proof assistant was run. This is a different argument from the pointwise Voronoi claim addressed by the counterexample.
 * Dimension 9 uses the [published average count](https://arxiv.org/abs/1206.2608). That numerical proof is cited, with no new replay here.
 * The 3-normal-dimension puncturing result uses the 4D density from the supplied [Cohn listing snapshot](https://github.com/alexlegeartis/SpherePackings/tree/2c4de7105a1fe291f46628212d1147f56e9aba82/research/cohn_listing_20261225). The other puncturing cases have direct proofs.
 * Additional spherical matrices adapt [Calistra Labs inputs](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce) under the [included license](bounds/caps/LICENSE). Search scripts expect that checkout under external/calistra-labs_calistra-math-proofs. The independent verification uses the C11 checker in the pinned SpherePackings repository. See [the cap workflow](bounds/README.md).

@@ -147,3 +147,7 @@ At both ends all values through degree $k-1$ are positive. At degree $k$ the sig
 For the asymptotic assertion take $k/n\to\gamma>0$ with
 $\sigma=2\sqrt{\gamma(1+\gamma)}/(1+2\gamma)<1/2$.
 The [Jacobi estimates](../notes/jacobi-local.md) give $s\to\sigma$ and $V=o(n^2)$. For each fixed $0<D<4$ choose a fixed $T>4$ so that $m_1(T)/m_0(T)>D$. This is possible since the untruncated mean is four. Conditions (4) hold for all sufficiently large $n$, the second by first-order expansion. The other elementary checks hold as well, including $LcD\le2h$ since $(1+3\sigma)/(1+\sigma)<2$. The integral of (6) tends uniformly in $v\in[0,D]$ to $v m_0(T)-m_1(T)$, strictly negative. Thus (2) gives $\limsup \Delta_n/B_{n,k}\le2e^{-D/2}$ for every such $D$. Letting $D$ increase to four proves the claimed $2/e^2$ comparison. This limit concerns a classical endpoint construction. More recent asymptotic bounds use a different exponential rate.
+
+## Extensions and review
+
+The [explicit tail proof](tail.md) gives a factor below $0.278$ for **every** $n\ge4096$ and $0.05n\le k\le0.07n$. The [projection audit](../notes/audit-weighted.md) gives a separate asymptotic argument that includes interior Levenshtein angles and the optimum within the limiting one-variable radial model. The [arithmetic audit](../notes/audit-weighted-arithmetic.md) includes sample quadratures independent of the finite sign certificate.

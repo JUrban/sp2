@@ -3,12 +3,12 @@ from pathlib import Path
 from decimal import Decimal as D, localcontext
 from hashlib import sha256
 import csv,json,sys
-from flags.check import claims
+from flags.current import claims
 
 root=Path(__file__).resolve().parent
 def read_rows():
     for n, (new,previous) in claims.items():
-        yield n,new,previous,'flags','flags/check.py'
+        yield n,new,previous,'flags','flags/current.py'
     with (root/'bounds/results.csv').open() as stream:
         for row in csv.DictReader(stream):
             n=int(row['n'])
@@ -23,7 +23,7 @@ def read_rows():
             n=row['dimension']
             cert=f'{family}/certificates/d{n}.json'
             assert sha256((root/cert).read_bytes()).hexdigest()==row['sha256']
-            yield n,row['density_upper'],row['previous_upper'],family,cert
+            yield n,row['density_upper'],row['cohn_zhao_upper' if family=='beyond' else 'previous_upper'],family,cert
 
 def main():
     rows=list(read_rows())
@@ -34,12 +34,13 @@ def main():
     with localcontext() as ctx, (root/'results.csv').open('w',newline='') as stream:
         ctx.prec=50
         out=csv.writer(stream,lineterminator='\n')
-        out.writerow(['dimension','density_strict_upper','benchmark','relative_decrease_ppm','proof_directory','witness'])
+        out.writerow(['dimension','density_strict_upper','benchmark','comparator','relative_decrease_ppm','proof_directory','witness'])
         changes={}
         for n,new,old,proof,witness in rows:
             gain=D(10**6)*(1-D(new)/D(old))
-            changes[n]=gain
-            out.writerow([n,new,old,f'{gain:.9g}',proof,witness])
+            if proof!='beyond': changes[n]=gain
+            label='Cohn-Zhao example' if proof=='beyond' else 'SpherePackings 2c4de71'
+            out.writerow([n,new,old,label,f'{gain:.9g}',proof,witness])
     print(f'{len(dims)} strict decimal comparisons, largest dimension {max(dims)}')
     for n in sorted(changes,key=changes.get,reverse=True)[:6]:
         print(n,round(changes[n],5),'ppm')

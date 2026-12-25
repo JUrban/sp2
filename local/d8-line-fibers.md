@@ -35,3 +35,21 @@ If $0<s<1$, the shifts two occurrences apart must always differ by $h$. In fact,
 $$d(t)^2\ge2-s^2,\qquad d(t+h)^2\ge2-(1-s)^2.$$
 
 Conversely these two inequalities ensure a packing. Pairs from one of the two integer translates of base positions have shift difference $h$ at one-step separation and are already far enough when steps are larger. For a cross pair, the shift difference is $t$ or $t+h$ depending on the parity of the integer component of the projected difference. In each parity the tightest condition occurs at the smaller projected separation $s$ or $1-s$, respectively. This gives a continuous family of sharp configurations. For instance, for $s=1/2$ the shifts with all coordinates equal to $12/25$ have $d(t)^2\ge8(12/25)^2>7/4$ and $d(t+h)^2\ge8(12/25)^2>7/4$.
+
+## Exact bounds for D9, D10 and D11 fibers over a line
+
+The same argument gives the sharp upper number density
+
+$$\frac{2}{\sqrt{12-j}}$$
+
+for packings in dimension $j+1$ with fixed $D_j$ periods in a fiber of codimension one, for $j=9,10,11$. The shifts in these theorems are unrestricted. For example, the sharp ten-dimensional value in this family is $2/\sqrt3$, without the doubling restriction used in the [planar D8 argument](d8-doubled-planar-fibers.md).
+
+Put $L_j=\sqrt{12-j}/2<1$. If three occurrences have successive gaps $a,b\ge0$ and $a+b<L_j$, the same argument gives
+
+$$12-2[a^2+b^2+(a+b)^2]>12-4L_j^2=j,$$
+
+contradicting the $j$-coordinate torus inequality. Thus the projected density is at most $2/L_j$, and fiber covolume two gives the claimed full density.
+
+For sharpness let $t$ have half-integer entries $1/2$ in the first eight coordinates and zero in the others. Let $s$ have entries $1/2$ in the first four and last $j-8$ coordinates, and zero otherwise. Use the projected lattice $L_j\mathbb Z$. At $kL_j$ place the two cosets with shifts $ks,ks+t$. At one position the two shifts are at squared torus distance two. Adjacent projected positions have internal differences $s,s\pm t$, each with exactly $j-4$ half-integer coordinates modulo integers, so their squared torus distances are $(j-4)/4$ regardless of rounding parity. Adding $L_j^2=(12-j)/4$ gives squared center separation two. When $j\le10$, projected positions two or more steps apart are already at distance at least $\sqrt2$. For $j=11$, the only additional check is for two steps, where the base separation is one. Here $2s$ is the odd integer class, and $2s\pm t$ have eight half-integer coordinates. Their squared internal distances are therefore at least one. Three or more steps already separate in the base. The construction is an additive lattice since $2t\in D_j$.
+
+For periodic equality the interval-counting argument forces every two-step span to equal $L_j$. At that span, equality in the torus estimate requires $a^2+b^2+(a+b)^2=2L_j^2$, hence $ab=0$. Thus the projected configuration is doubled at every point of an equally spaced grid of step $L_j$. Moreover, in any triple spanning $L_j$ every pair realizes the corresponding squared torus lower bound and has $S(t)=2d(t)^2$ with $d(t)^2>1$. Equality in the rounding estimate forces the largest residual to be $1/2$ and every residual to be zero or $1/2$. Consequently within-position differences have eight half-integer coordinates and cross differences between adjacent sites have $j-4$ half-integer coordinates. All the within-position differences have the same coordinate support: if two consecutive supports are $A,A'$ of size eight and the cross difference has support $B$ of size $j-4$, then $B$ must contain the complement of both $A$ and $A'$ to keep $|B\mathbin{\triangle}A|=|B\mathbin{\triangle} A'|=j-4$. In that case $A\mathbin{\triangle} A'$ is contained in $B$. The fourth cross difference has support $B\mathbin{\triangle}A\mathbin{\triangle} A'$, of the same size $j-4$, so $A\mathbin{\triangle} A'$ must be empty. This gives the common support throughout the projected grid.

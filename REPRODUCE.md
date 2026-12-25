@@ -23,6 +23,7 @@ python geometry/check_second_shell.py
 python geometry/check_defect.py
 python geometry/check_boundary.py
 python geometry/check_local_rank.py
+python geometry/check_incomplete.py
 python geometry/check_planar9.py
 python geometry/planar10/check.py
 python geometry/line13/check.py
@@ -34,7 +35,7 @@ python far/certify.py --jobs 4
 python summarize.py
 ~~~
 
-The four larger commands take optional dimension numbers. In 51D the full angular replay alone checks 53,227 leaves and takes several minutes. The summary checks witness hashes, dimensions and decimal inequalities and writes results.csv. It assumes the mathematical sign checks have been run separately. Proof descriptions in each directory explain the global packing arguments.
+The four larger commands take optional dimension numbers. In 51D the full angular replay alone checks 53,227 leaves and takes several minutes. The summary checks witness hashes, every dimension in the release, decimal inequalities and the agreement of the endpoints with archived replay logs. It writes results.csv. To reproduce the report figure install matplotlib and run **python notes/plot.py**. It assumes the mathematical sign checks have been run separately. Proof descriptions in each directory explain the global packing arguments.
 
 For construction and rigidity checks run the following separately.
 

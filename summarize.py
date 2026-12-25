@@ -2,7 +2,7 @@
 from pathlib import Path
 from decimal import Decimal as D, localcontext
 from hashlib import sha256
-import csv,json,sys
+import csv,json,re,sys
 from flags.current import claims
 
 root=Path(__file__).resolve().parent
@@ -23,12 +23,38 @@ def read_rows():
             assert sha256((root/cert).read_bytes()).hexdigest()==row['sha256']
             yield n,row['density_upper'],row['cohn_zhao_upper' if family!='high' else 'previous_upper'],family,cert
 
+def check_logs(rows):
+    triangles=pairs=cap_count=0
+    count_pattern=r'^PASS (d\S+\.json) +v < \S+ +count <= (\d+)$'
+    for family in ['flags','bounds','high','beyond','far']:
+        path=root/family/('current.log' if family=='flags' else 'replay.log')
+        log=path.read_text()
+        entries=re.findall(r'^ *(\d+)D PASS +(?:density +)?< +(\S+)',log,re.M)
+        record={int(n):D(v) for n,v in entries}
+        assert len(entries)==len(record)
+        assert record=={n:D(new) for n,new,old,proof,witness in rows if proof==family}
+        triangles+=sum(map(int,re.findall(r'(?:triangles=|triangle boxes |mixed=)(\d+)',log)))
+        pairs+=sum(map(int,re.findall(r'(?:pairs=|pair intervals )(\d+)',log)))
+        if family=='bounds':
+            caps={name:int(x) for name,x in re.findall(count_pattern,log,re.M)}
+            for n,listed in json.loads((root/'bounds/caps.json').read_text()).items():
+                used=json.loads((root/f'bounds/certificates/d{n}.json').read_text())['extra']
+                assert used==listed
+                for item in listed:
+                    name=item['file']
+                    assert caps[name]==item['count']
+                    assert sha256((root/'bounds/caps'/name).read_bytes()).hexdigest()==item['sha256']
+                    cap_count+=1
+    print(f'{len(rows)} replay endpoints matched, {cap_count} supplementary spherical certificates')
+    print(f'{triangles} triangle regions and {pairs} pair intervals in dimensions 9 and higher')
+
 def main():
     rows=list(read_rows())
     dims=[row[0] for row in rows]
     assert dims==sorted(set(dims))
-    assert set(range(5,97))-{8,24}=={n for n in dims if n<=96}
+    assert set(range(5,280))-{8,24}==set(dims)
     assert all(0<D(a)<D(b)<1 for n,a,b,*rest in rows)
+    check_logs(rows)
     with localcontext() as ctx, (root/'results.csv').open('w',newline='') as stream:
         ctx.prec=50
         out=csv.writer(stream,lineterminator='\n')

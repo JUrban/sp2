@@ -44,3 +44,27 @@ This follows by expanding the left side, using $\sum_i\nabla\lambda_i=0$ and $\s
 Take the two endpoints $u=(0,0,-3/4)$ and $v=(0,0,3/4)$ and the four equatorial points $(\pm1,0,0),(0,\pm1,0)$. The four tetrahedra incident to $uv$, one for each consecutive pair of equatorial points, are Delaunay. For the pair $(1,0,0),(0,1,0)$ the circumcenter is $(7/32,7/32,0)$, and each of the two remaining equatorial points is strictly farther from it than the four tetrahedron vertices. Rotation gives the other three empty spheres. These tetrahedra fill a neighborhood of the relative interior of the edge $uv$ in their union, so there are no other incident tetrahedra in this decomposition.
 
 In the first tetrahedron $\lambda_u=(1-x-y-4z/3)/2$ and $\lambda_v=(1-x-y+4z/3)/2$. The volume is $1/4$ and $\nabla\lambda_u\cdot\nabla\lambda_v=1/18$. Each of the four contributions to the edge weight is $-1/72$, giving total $-1/18$. Repeating the six-point motif with a sufficiently large cubic period preserves the four strict empty circumspheres, so the example also occurs in periodic Delaunay triangulations. Consequently the simplex tensor identity does not by itself justify replacing physical edge lengths by smaller reference lengths in a three-dimensional Delaunay sum.
+
+## The cutoff witnesses are optimal for the respective root neighborhoods
+
+For each of the three root configurations $R$ above, let $P_R=\{x:\langle x,v\rangle\le1\;\forall v\in R\}$ in its own Euclidean span. The smallest support value $\min_{|u|=1}\max_{v\in R}\langle u,v\rangle$ is $1/\max_{x\in P_R}|x|$. We can show that the directions in the table realize these minima. The proof uses the following elementary observation. The feasible region of sorted magnitudes
+
+$$a_1\ge a_2\ge\cdots\ge a_n\ge0,qquad a_1+a_2\le1$$
+
+is a simplex whose vertices are zero, $(1,0,\ldots,0)$ and the vectors with an initial block of $j$ coordinates equal to $1/2$, for $2\le j\le n$, and the other coordinates zero. Indeed, the nonnegative successive differences of the $a_i$, with $a_{n+1}=0$, have one upper bound on a positive weighted sum.
+
+For $D_5$, the condition $a_1+a_2\le1$ describes the sorted magnitudes of $P_R$ completely. The largest squared vertex norm in the displayed simplex is $5/4$, so it also bounds the squared norm throughout the simplex by convexity. This gives minimum support $2/\sqrt5$.
+
+For $E_6$, let $a_1,\ldots,a_5$ be the sorted magnitudes of the first five coordinates, and $z$ the signed coordinate along $(e_6+e_7+e_8)/\sqrt3$. Among the half-integer roots with prescribed common sign in the last three entries, the maximum contribution from twice the first five coordinates is at least $L=a_1+a_2+a_3+a_4-a_5$. Choose the signs to match those of the first five coordinates, and flip the sign on the smallest magnitude if required by parity. Taking the vertical sign matching that of $z$ yields $L+\sqrt3|z|\le2$. The integer roots again require $a_1+a_2\le1$, and $L\le2$ holds on that simplex. Thus
+
+$$|x|^2\le\sum_{i=1}^5 a_i^2+(2-L)^2/3.$$
+
+At the six successive simplex vertices, starting with zero, the values of this convex quadratic are $4/3,4/3,5/6,5/6,1,4/3$. The maximum squared norm is therefore at most $4/3$. The point $u/(\sqrt3/2)$ from the cutoff table attains it.
+
+For $E_7$, use six sorted magnitudes and the signed coordinate $z$ along $(e_7-e_8)/\sqrt2$. Set $L=\sum_{i=1}^5 a_i-a_6$. The restriction to the half-integer roots gives $L+\sqrt2|z|\le2$, by the same sign matching with at most one flip. The two integer roots in the last pair also give $\sqrt2|z|\le1$. Thus $L\le2$ and
+
+$$|x|^2\le\sum_{i=1}^6 a_i^2+\min\{1,2-L\}^2/2.$$
+
+On the simplex of sorted magnitudes, the values of $L$ at its successive vertices are $0,1,1,3/2,2,5/2,2$. On the portion $L\le1$ the squared-norm expression is convex. Its vertices are the old vertices with $L\le1$ and the intersections of the edges from the origin to the higher vertices with $L=1$. At each of these the sum of squares is at most one. For the new vertices with $j=3,4,5$ nonzero coordinates it is $1/j$, and for $j=6$ it is $6/16$. Hence $|x|^2\le3/2$ there. On the portion $1\le L\le2$ the expression is again convex. The retained simplex vertices have squared-norm bound at most $3/2$, by substitution. The new vertices at $L=1$ are covered by the preceding calculation. The only other new vertices are at $L=2$ on edges from the vertex with five nonzero coordinates to vertices below that level. At those intersections, the squared-norm expression is just the sum of squares. It is at most $5/4$ by convexity on each such edge and the norms of its endpoints. This proves $|x|^2\le3/2$ everywhere. The point $u/(2/\sqrt6)$ in the indicated direction attains this bound.
+
+These computations also identify the first radius at which any extra center can be placed beside each complete root neighborhood. The calculation concerns the three specified root configurations.

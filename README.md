@@ -16,7 +16,6 @@ The table contains **4,090 strict upper bounds** for the occupied volume fractio
 | 49–96 | [Refitted cyclic kernels and a separate origin optimization in 51D](high/README.md). |
 | 97–128 | [Rational angular and radial fits](beyond/README.md). The [bootstrap estimates](beyond/BOUNDS.md) are additional numerical comparisons. |
 | 129–279 | [Extensions of the compact kernel method](far/README.md) with a [separate dimension inventory](far/BOUNDS.md). |
-
 | 97–4,096 | [Logarithmic radial averaging](weighted/README.md). Of the 183 dimensions overlapping the two previous rows, 58 improve. |
 | 4,096 and above | [Uniform factor below 0.278](weighted/tail.md) for all degrees in a stated range. |
 

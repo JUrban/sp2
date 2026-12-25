@@ -62,3 +62,14 @@ sh verify/cpp/run_d5_d6.sh 6 /tmp/crop-output-6
 * Dimension 9 uses the [published average count](https://arxiv.org/abs/1206.2608). That numerical proof is cited, with no new replay here.
 * The 3-normal-dimension puncturing result uses the 4D density from the supplied [Cohn listing snapshot](https://github.com/alexlegeartis/SpherePackings/tree/2c4de7105a1fe291f46628212d1147f56e9aba82/research/cohn_listing_20261225). The other puncturing cases have direct proofs.
 * Additional spherical matrices adapt [Calistra Labs inputs](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce) under the [included license](bounds/caps/LICENSE). Search scripts expect that checkout under external/calistra-labs_calistra-math-proofs. The independent verification uses the C11 checker in the pinned SpherePackings repository. See [the cap workflow](bounds/README.md).
+
+## Typesetting the report
+
+The summary and selected proofs are assembled from the Markdown sources with Pandoc 3.1 and pdfLaTeX. The prebuilt diagram is in notes/comparisons.png. To create the report in a directory of your choice, run the following from the root, replacing the example output directory if needed.
+
+~~~sh
+mkdir -p scratch/pdf
+python notes/typeset.py scratch/pdf/report.tex
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=scratch/pdf scratch/pdf/report.tex
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=scratch/pdf scratch/pdf/report.tex
+~~~

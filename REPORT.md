@@ -8,7 +8,7 @@ The [main table](results.csv) gives **4,090 strict upper bounds** on the fractio
 
 ![Relative decrease in the occupied-density upper bound](notes/comparisons.png)
 
-For $n\ge97$ the comparator is the [unweighted spherical projection bound](weighted/README.md) at a specified Jacobi degree. The logarithmic weight alone gives less than 32.3% of that bound in all 4,000 tested dimensions. From 4,096 onward the uniform theorem gives less than 27.8% for every integer degree from $0.05n$ to $0.07n$. The factor tends to $2/e^2$ in the limiting argument. This is a constant-factor result for a classical method. Other methods give stronger asymptotic exponents. The comparisons do not establish worldwide priority.
+For $n\ge97$ the comparator is the [unweighted spherical projection bound](weighted/README.md) at a specified Jacobi degree. The logarithmic weight alone gives less than 32.3% of that bound in all 4,000 tested dimensions. From 4,096 onward the uniform theorem gives less than 27.8% for every integer degree from $0.05n$ to $0.07n$. The asymptotic argument gives a factor $2/e^2+o(1)$. This is a constant-factor result for a classical method. Other [asymptotic results](https://openai.com/index/ten-advances-in-mathematics/) give stronger exponents. The comparisons do not establish worldwide priority.
 
 <!-- page -->
 

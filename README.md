@@ -20,6 +20,7 @@ The table measures **occupied volume fraction**. The first 90 rows, covering all
 ## Sharp geometry
 
 * [Smallest central cell with all standard contacts](geometry/root-cells.md). The minimum Voronoi volume is respectively 89/90, 59/60 and 29/30 of the standard lattice volume in dimensions 5, 6 and 7. The construction works in saturated periodic packings. It refutes the proposed pointwise lower bound of 16 for a seven-dimensional unit-ball cell. Global density concerns the average over cells.
+* [How many regular neighbors force the lattice cell?](geometry/second-shell.md) The exact thresholds are 31 of 40, 58 of 72 and 106 of 126 contacts, respectively. All three are sharp even in saturated periodic packings.
 * [A lattice extension theorem](geometry/planar-extension.md). Fix a rank n−2 period lattice with covering radius at most one at separation √2. Optimizing over all allowable shifts over the plane has a lattice maximizer. The proof also gives a quantitative result up to squared covering radius 3/2.
 * [Independently rotated fibers](geometry/rotated-fibers.md). For three-dimensional Barlow, four-dimensional D4 or five-dimensional D5 fibers over a plane, the sharp density is the density of D5, E6 or E7, respectively. See [vacancies](local/fiber-vacancies.md), [Barlow equality](local/barlow-equality.md), [nearby shapes](local/d3-fiber-perturbations.md), and [direct triangle proofs](local/d5-d6-fiber-triangles.md).
 * [Independently rotated checkerboard layers](geometry/rotated-layers.md). For D8 through D11 layers over a line, sharp number densities in dimensions 9–12 follow from a rounding estimate and the constraints shared by three frames. The cases [9D](geometry/rotated-d8.md) and [10D](geometry/rotated-d9.md) also have individual arguments.
@@ -27,7 +28,7 @@ The table measures **occupied volume fraction**. The first 90 rows, covering all
 * [The sharp nine-dimensional bound for arbitrary D8 shifts over a line](local/d8-line-fibers.md) also handles two fibers at a single projected site. For D7 layers over the plane see the [sharp two-neighbor criterion](geometry/planar9.md), [shift classes and neighborhoods](local/d7-four-shift-fibers.md), [contact rows](local/d7-contact-rows.md) and [an obstruction to a two-color reduction](local/d7-odd-bond-cycles.md).
 
 * [Independently rotated D12 layers in dimension 13](geometry/line13/README.md). A trace inequality and a telescoping four-gap estimate prove the sharp bound. The [integer check](geometry/line13/check.py) uses the standard library only.
-* [Unions of rotated lattices](geometry/unions.md). Exact counts for every D5 through D15, and sharp half-integer layer results through dimension 16.
+* [Unions of rotated lattices](geometry/unions.md). Exact counts for every D5 through D15, and sharp half-integer layer results through dimension 16. The [covering-radius argument](local/maximal-checkerboard-bundles.md) permits independent changes of orientation between maximal bundles.
 
 ## Constructions and local optimality
 

@@ -1,5 +1,6 @@
 """Check constant-weight subcodes that certify the 27D planar-site upper bound."""
 
+from fractions import Fraction
 from itertools import combinations, product
 
 
@@ -61,28 +62,30 @@ def verify_three_coordinate_projections(stock):
     print(f"Found {len(spaces)} constant-weight subspaces covering all {len(covered)} triples")
 
 
-def verify_matching_construction(first, second):
+def verify_matching_construction(first, second, punctures=3, normal_dimension=2):
     # The stock generators form orthogonal bases over the binary field.
     assert all((first[1 << i] & second[1 << j]).bit_count() % 2 == 0
                for i, j in product(range(WIDTH), repeat=2))
 
-    def p0(x, y):
-        return (x//2 + y//2) % 2
+    def parity(bank, coordinates):
+        return (bank + sum((x+bank)//2 for x in coordinates)) % 2
 
-    def p1(x, y):
-        return (1 + (x+1)//2 + (y+1)//2) % 2
+    for coordinates in product(range(4), repeat=normal_dimension):
+        for axis in range(normal_dimension):
+            shifts = [tuple(x+delta if i == axis else x for i, x in enumerate(coordinates))
+                      for delta in (2, 4)]
+            for bank in (0, 1):
+                assert parity(bank, shifts[0]) != parity(bank, coordinates)
+                assert parity(bank, shifts[1]) == parity(bank, coordinates)
+        for neighbor in product(*[(x-1, x) for x in coordinates]):
+            inner = sum(x*y for x, y in zip(coordinates, neighbor))
+            assert (parity(0, coordinates)+parity(1, neighbor)) % 2 == (1+inner) % 2
 
-    for x, y in product(range(4), repeat=2):
-        for parity in (p0, p1):
-            assert parity(x+2, y) != parity(x, y) and parity(x, y+2) != parity(x, y)
-            assert parity(x+4, y) == parity(x, y) and parity(x, y+4) == parity(x, y)
-        for u, v in product((x-1, x), (y-1, y)):
-            assert (p0(x, y)+p1(u, v)) % 2 == (1+x*u+y*v) % 2
-
-    sites = 2 * 16 * 2**11
-    period_volume = 2*4**25 * 8**2
-    assert 2*sites**2 * 8**27 == period_volume**2
-    print(f"The explicit square-grid construction attains center density 1/sqrt(2) with {sites} sites per cell")
+    dimension = 2*WIDTH - punctures + normal_dimension
+    sites = 2 * 4**normal_dimension * 2**(WIDTH-punctures)
+    period_volume = 2*4**(2*WIDTH-punctures) * 8**normal_dimension
+    assert Fraction(sites**2 * 8**dimension, period_volume**2) == Fraction(2)**(normal_dimension-punctures)
+    print(f"Dimension {dimension}, {punctures} punctures, {normal_dimension} normal axes, {sites} sites per cell")
 
 
 if __name__ == "__main__":

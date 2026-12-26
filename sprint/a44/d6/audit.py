@@ -1,6 +1,6 @@
 """D6 replay. Use --full to include independent Li pair and triple tests."""
 import argparse
-import core,cliques6,counts,angular6,paircheck,li_pairs,li_triples,joint
+import core,cliques6,counts,angular6,paircheck,li_pairs,li_triples,joint,lift
 from core import Q,arb
 
 def endpoint():
@@ -52,6 +52,7 @@ def audit(full=False):
     angular6.witness_test()
     joint.verify()
     endpoint()
+    lift.check()
     print('PASS', 'full D6' if full else 'using Li P,T')
 
 if __name__=='__main__':

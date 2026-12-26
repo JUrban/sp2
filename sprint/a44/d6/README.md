@@ -1,6 +1,8 @@
 # Audit of the six-dimensional finite-star argument
 
-The [original proof](../../a45/README.md) at commit 29ac095 and [joint certificate](../../a45/JOINT.md) at 335b924 pass independent verification. Their verifiers reproduce the saved logs exactly. [audit.py](audit.py) imports no a45 code. It reads Li's original certificate, the archive receipt and the three rational witness files in a45. Its [saved output](audit.log) includes the witness hashes. The second and fourth rows below use [an improved regular comparison](SHARP.md) and [integer clique counts](INTEGER.md), respectively.
+The [original proof](../../a45/README.md) at commit 29ac095, the [degree-ten certificate](../../a45/JOINT.md) at 335b924 and the [degree-eleven certificate](../../a45/INTEGER.md) at 8b0fc7d pass independent verification. [audit.py](audit.py) imports no a45 code. It reads Li's original certificate, the archive receipt and the four rational witness files in a45. Its [saved output](audit.log) includes the witness hashes. The strongest comparison is [the refined degree-eleven argument](LIFT.md).
+
+The alternating rows below give a45's thresholds and the refinements verified here. The proofs of the refinements are [the near-regular comparison](SHARP.md), [integer clique counts](INTEGER.md), and [the lower threshold for nonedge charges](LIFT.md), respectively.
 
 | Gain in volume per center | Crop volume per center exceeds | Density below | With a19, density below |
 |---:|---:|---:|---:|
@@ -8,6 +10,8 @@ The [original proof](../../a45/README.md) at commit 29ac095 and [joint certifica
 | 0.0030905 | 12.911382644812513 | 0.400244723761343 | 0.400212704183442 |
 | 0.003400 | 12.911692144812513 | 0.400235129686405 | 0.400203110876030 |
 | 0.0034215 | 12.911713644812513 | 0.400234463233018 | 0.400202444475960 |
+| 0.003600 | 12.911892144812513 | 0.400228930205722 | 0.400196911891305 |
+| 0.0036138 | 12.911905944812513 | 0.400228502448638 | 0.400196484168442 |
 
 Here the crop bound is on the average for finite sets. The density column follows by taking growing windows, with the packing scaled to minimum distance two. The last column also uses [a19's exterior theorem](../../a19/README.md) at the same $R^2=1.67$, multiplying the unrounded density by $12499/12500$. The D6 numerical replay for that theorem [matched](a19.log), with the geometric argument in a19 retained as a separate input.
 
@@ -28,3 +32,4 @@ venv/bin/python sprint/a44/d6/audit.py --full
 6. [SHARP.md](SHARP.md) improves the near-regular comparison on the entire three-clique interval. Its residual triangle gain is charged using the exact multipliers in the clique recurrences, with no reuse of the angular allowance. All other cases already exceed the improved target.
 
 7. [joint.py](joint.py) independently verifies the joint degree-ten witness using polynomial interpolation and exact residual enclosures. The cases outside $79$ directions with no middle radii already exceed $3421.5$ by the argument in [INTEGER.md](INTEGER.md). With two marks, mixing $90$ and $270$ equally gives price $180$ per selected mark, hence $90$ per incidence after averaging and at most $90$ overcount on the single shared pair.
+8. [lift.py](lift.py) checks the marked comparisons with a radial excess term, the degree-eleven angular witness, and the two polynomial charge schedules beginning at $0.15$ and $0.146$. Its [supplementary log](extended.log) shows the weighted clique gains for $77,78,79$ near directions.

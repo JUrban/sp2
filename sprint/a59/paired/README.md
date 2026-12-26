@@ -62,3 +62,42 @@ $$
  \left(.0045+\frac{.46^2}{2(1-(.46\cdot.04)^2)}\right)u^2\le.111u^2 .
 $$
 Also $|z-i|\le(1+5T_*)/(Y_0(1-T_*))<1$. The requisite tilt multiplier $.111A/(c(\pi\cdot.99999)^2)$ is below $14.867$. Using $\Re j=\Re\zeta-X\le A/\cosh(\pi Y)-X$, the bound on $J$ covers the full loss after multiplication by $X$. Equality of the rational real part to zero handles $X=0$ directly.
+
+## Tilt signs and derivatives
+
+On $0\le\Re w\le 1$ the lower detour bound comes from $J>0$ and $\Re j\ge0$, the upper bound from the loss comparison. The straight banks have $\Re U=c/\cosh(\pi Y)$ and the original verticals have $\Re U=0$. As $|\Im w|\to\infty$, $\zeta\to0$, $a^2\to-1$ and $j=\zeta-a$. The paired rational functions have purely imaginary limiting values, uniformly away from their poles. The harmonic maximum and minimum principles on truncations thus give $0\le\Re U\le c/A$ on the retained domain between the original verticals.
+
+On $-2b\le\Re w<0$, $\Re a<0$ by continuation from the real segment. At heights above $1.5$ in absolute value, $|\tan(\pi\Re w)|<.00005<\tanh(\pi|\Im w|)$ implies $|\Im a|\ge1$. Else $|a|^2>(412/56)^2-1>49$. Thus $|a\pm iB|>T$ by $B+T<1$ in the first case and the reverse triangle inequality in the second. Both $S_\pm$ in the formula are positive, and $\Re U\le0$ by $\Re j\le0$. These upper bounds are sufficient above the central rectangle, since the descent estimates there only require an upper bound on $\Re U(w)$ and a lower bound at the real saddle.
+
+For $h=T\pm iB$ write $k=1+h^2$, $l=1-h^2$. The summand $vR/(1-kv^2)$ is regular at zero, odd there, and has derivative $(1-lv^2)/(R(1-kv^2)^2)$. Consequently the slope factor relative to $j$ is $1+4\sum d=1.0938036$. At real $v$ with $v^2\le H=.000006$ one has $|1-lv^2|\le1$ by $\Re l>1$ and $|l|^2H<2$. The denominator differs from one by at most $H+(2+H)H$ since $|k|<1$ and $1-R\le H$. Thus the derivative differs from one by at most
+$$
+ \frac{(1.345+3+H)H}{(1-H)^{5/2}}<.000027.
+$$
+This verifies positivity in real part. Its modulus is at most $(1-v^2)^{-5/2}$, and the normalized derivative $2/(R(1+R))$ of $j$ obeys the same bound. The factor $|\cos(\pi s)|\le1-\sin^2(\pi s)/2\le(1-v^2)^3$ therefore gives $|U'(s)|\le b$ with the required sign. At $1-s\le.0001$ in $[0,1]$ the $j$ term alone supplies the $.9b$ lower bound on $-U'$.
+
+At complex heights up to $1.5$, the derivative factor is at most $(1+1.345e)/(1-e)^{5/2}$ for $e=(55.67/412)^2$. Including the cosine gives $59.727b$, or $2.790b$ for heights up to $.51$. Thus all Cauchy derivative estimates from the [crossing audit](../README.md#crossing-and-the-smaller-dimension) hold. Up to height $1.95$, $|v|<.56$ gives $|vR/(1-kv^2)|<1$, hence $|U|\le(c/A)(1+2\sum d)<.0012$ on the central disks.
+
+## Crossing and exponent
+
+The assumed packet is valid for real $M\ge1$, squared gap at least $.6366$, $m\ge10^{12}$, including half-integers. Joint normalization gives $M=1$, and under the contrary gap assumption $q\ge q_0$ we have $q_0>(2/\pi)(1-b)>.6366$. By conjugation and subtraction of the diagonal the bank packet cost is at most $60+1<m^2$. The new tilt plus the $D$ exponent has been covered by the packet cost inequality. In the [a55 crossing](../../a55/crossing.md), the rational penalty has nonpositive real part and the linear one contributes at most $-.46\cdot1.25 b^{3/2}$ on the new arcs, at most $-.625 b^{3/2}$ on the straight banks.
+
+Each new path has $a$-length at most $.55+2\cdot.2334$. Since $|dw/da|\le |a|/(\pi Q\tanh(\pi Y))<.3$, the image length is less than one. Its distance to the reconstruction pole is greater than one. The [four-detour transfer](../../a55/detour.md#transfer-and-arithmetic-review) uses the bound
+$$
+ 10m^2 e^{-m(.04-1.44\sqrt b)b^{3/2}}<.001 b .
+$$
+This passes already at $m=10^{12}$ and the left side decreases thereafter by differentiation. All low-energy deformations stay below $1.9$ in absolute height, clear of the deleted sets. The real minimum, displaced edge, saddle kernel and reconstruction arguments use only the tilt properties verified above.
+
+Numerically $3.15478168466425\cdot10^{-6}<b<3.15478168466426\cdot10^{-6}$ and $\tau=mb^2>9.9526$. With $\eta=3.65\sqrt b+112b+(3.35+\tfrac12\log\tau)/\tau$ one has $2b<\eta<.94$ and $\eta$ decreases with $m$. Applying the [finite Gaussian to density conversion](../../a15/slit.md#consequences),
+$$
+ -\frac{\log_2\Delta_n}{n}\ge\frac{\log(2\pi)-1-\log(1-(1-\eta)b)}{2\log 2}
+ \ge \beta+\frac{(1-\eta)b}{2\log 2}.
+$$
+The integer enclosures in [replay.log](replay.log) verify each published lower bound on the second summand and $\beta=0.60440054429167\ldots$. The endpoint $m=10^{15}$ gives a margin over $.6044028$ exceeding $2.60974\cdot10^{-9}$, proving the strict statement for all $n\ge2\cdot10^{15}$.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for f in polygon check
+do
+    taskset -c 18 venv/bin/python -B sprint/a59/paired/$f.py
+done
+~~~

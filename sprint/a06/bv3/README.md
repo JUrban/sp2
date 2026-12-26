@@ -112,3 +112,12 @@ For the dimension 19 search, [power_cap.py](power_cap.py) converts a transported
 ../../../venv/bin/python power_cap.py work/free19.json work/free19.cap.json 1
 ../../../venv/bin/python variance_fit.py 19 1/10 --extra 1 work/free19.cap.json
 ~~~
+
+Dimensions 20–23 start with the mixed files from [a05](../../a05/bv3/README.md). The full shifted triangle test permits power one at the narrowest cutoff in each of these dimensions. The commands below apply the correction to the respective a05 files after copying them into this directory's **certificates** subdirectory.
+
+~~~sh
+../../../venv/bin/python variance_fit.py 20 12/125 --corrected 1 1
+../../../venv/bin/python variance_fit.py 21 9/50 --corrected 1 1
+../../../venv/bin/python variance_fit.py 22 89/500 --corrected 1 1
+../../../venv/bin/python variance_fit.py 23 203/1000 --corrected 1 1 1
+~~~

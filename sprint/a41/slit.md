@@ -60,8 +60,13 @@ Hence $\Im Z(w)/\Re Z(w)=x_Y-1/(4x_Y)$ increases throughout this range.
 | $Y_0$ | Admissible $c$ | Lower bound on the ratio |
 |---:|---:|---:|
 | 2 | .31033448 | 1.89198 |
+| 2.1055 | .31200836 | 2.00009 |
+| 2.2238 | .31349395 | 2.121510 |
+| 2.23694 | .31363701 | 2.135004 |
 | 2.4 | .31511025 | 2.30251 |
 | 2.4949 | .31575254 | 2.400018 |
+| 2.49543 | .31575576 | 2.400563 |
+| 2.49545 | .31575588 | 2.400583 |
 | 2.4959 | .31575861 | 2.401046 |
 | 2.496 | .31575921 | 2.401148 |
 | 2.5 | .31578333 | 2.405258 |
@@ -143,7 +148,7 @@ Up to absolute height $1.5$, both complex trigonometric functions in $U'$ and $R
 $$
  |U'''|\le500b\quad(|\Im w|\le1).
 $$
-For $|\Im w|\le.001$ the same disks have $|U'|\le3b$ by $\cosh(.501\pi)<2.6$ in the derivative formula, giving $|U''|\le6b$ and $|U'''|\le24b$.
+For $|\Im w|\le.01$ the same disks have $|U'|\le3b$ by $\cosh(.51\pi)<2.6$ in the derivative formula, giving $|U''|\le6b$ and $|U'''|\le24b$.
 
 Along each vertical the linear summand in $h$ has constant real part and the rational one has nonincreasing real part for $y\ge0$. Since $\Re U$ vanishes along the right edge, integration horizontally gives $|\partial_y^2\Re U(s+iy)|\le500bv$ up to height one. The additional drop from the energy adjustment is
 $$
@@ -161,3 +166,18 @@ $$
 With $a=Tv$, $P'(s)=a+(a\cot a-1)\cot a\le a$. If $v\ge.02$ this suffices since $87b/.02<2.5-T^2$. For $.6\rho\le v\le.02$ we have $1-a\cot a=\int_0^a t\sin t\,dt/\sin a\ge.33a^2$ and $\cot a\ge.99/a$. Thus $P'(s)\le.7a$ and $.7T^2+87\rho/.6<2.5$. For $s<0$, $0\le x\le2.02b$, so $F_x''(s)\le1+176b+10b+38\cdot2.02b<2.5v$. The third derivative bound follows from $|D'''|\le88$, $|Z'''|\le300$, $x\le p$, $|h'''|\le24b+7\rho$ at these heights, and $X(1)\le p$.
 
 These calculations replace the bank and descent inequalities of the [localized finite proof](../lead/exponent/finite.md). Its central height $3.5$ can everywhere be changed to $1.9$, retaining the same $.13$ tail margin and all stated local drop and derivative constants. The displaced left edge, real minimum, high-energy cutoff and finite reconstruction require their own estimates at larger $b$.
+
+## Other rational terms
+
+The conclusions about bank bounds, central shifts, vertical descent and curvature hold as stated if the rational term is replaced by $-K b^2 z/(u\rho+z)$ for
+$$
+ 0\le K\le10,\qquad .1\le u\le5,\qquad 6K/u^3\le45000.
+$$
+This includes the [lowered tilt](../a14/low.md) and the [endpoint tilt](../a12/slit.md). Here the first three rational derivatives are bounded by $100\rho b$, $2000b$, $45000\rho$. Where $\Re w\ge.5$ use instead $200\rho b^2$, $800\rho b^2$, $4800\rho b^2$ by retaining the real part of $z$ in the denominator. The signs remain unchanged, so $|h'(s)|\le1.01b$ still, which suffices for the entire descent proof. The central derivative bound $16$ and lower bound $h(s)\ge-10^{-6}$ also persist. For upper curvature use the same $87b$ error when $s\ge.5$, and for $0\le s\le.5$ use $2083b\le(2.5-T^2)v$. For $s<0$, $1+(176+2006+38\cdot2.02)b<2.5v$. The third derivative estimate up to height $.001$ holds since $88+300p+24b+45000\rho<400$.
+
+Finally if $v\le.0001$ then $|F_x'''(s+iy)|\le4$ for $|y|\le.0002$ at all the indicated parameter choices. Indeed $p-x\le v^2+2.02b$, and by the [localized kernel calculation](../lead/exponent/finite.md#kernel-and-error-estimates),
+$$
+ |F_x'''|\le2T^2/3+300(v^2+2.02b)+4000\cdot.00023+24b+4800\rho b^2<4.
+$$
+
+An [optional change of $U$](optimal.md) reaches the maximal slope for the prescribed slit data with the same estimates.

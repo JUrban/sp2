@@ -37,7 +37,7 @@ using $.31<C\le1/\pi$, orthogonality and Cauchy–Schwarz. Thus for $r=|j|\le.11
 $$
  \left|\frac{Q'(j)}{c_*}-1\right|\le\frac{.009}{.31}\frac{3r^2}{(1-r^2)^2}<.1r^2
 $$
-when $r>0$, with equality to zero at zero. This applies up to absolute height $1.5$ since $r\le56/(267\cdot1.977)$. Therefore the original bounds $|U'|\le60b$ on this range and $|U'|\le3b$ up to absolute height $.501$ persist after multiplying the derivative formula by $Q'(j)/c_*$. On the real line $u=\sin^2(\pi s)$ gives
+when $r>0$, with equality to zero at zero. This applies up to absolute height $1.5$ since $r\le56/(267\cdot1.977)$. Therefore the original bounds $|U'|\le60b$ on this range and $|U'|\le3b$ up to absolute height $.51$ persist after multiplying the derivative formula by $Q'(j)/c_*$. On the real line $u=\sin^2(\pi s)$ gives
 $$
  |U'(s)|\le b\frac{(1-u/2)(1+.1u/A^2)}{1-u/A^2}\le b.
 $$

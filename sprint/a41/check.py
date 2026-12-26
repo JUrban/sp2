@@ -75,7 +75,7 @@ def descent_checks():
     r = A(".977")
     assert (1-(A(56)/267)**2).sqrt() > r
     assert 2*56/(r*(1+r)) < 60
-    assert (pi*A(".501")).cosh() < A("2.6")
+    assert (pi*A(".51")).cosh() < A("2.6")
     assert 2*A("2.6")/(r*(1+r)) < 3
     assert 2*A("1.01")*19*2 < 77
     assert A(".011")-327*b > A(".0005")+b/(20*A(".0001"))
@@ -92,6 +92,15 @@ def descent_checks():
     assert A(".7")*T*T+87*rho/A(".6") < A("2.5")
     assert 1+(176+10+38*A("2.02"))*b < A("2.5")
     assert 88+300*p+24*b+7*rho < 400
+    assert lam+100*rho < A("1.01")
+    assert 1+lam+200*rho*b < A("1.01")
+    assert 800*rho*b < 1 and 4800*rho*b < 1
+    assert 7+8+2*A(".0012")/A(".05")+(lam+100*rho)*b < 16
+    assert 12*b**2 + lam*b*(1+d) < A("1e-6")
+    assert 2083*b < (A("2.5")-T*T)/2
+    assert 1+(176+2006+38*A("2.02"))*b < A("2.5")
+    assert 88+300*p+24*b+45000*rho < 400
+    assert 2*T*T/3+300*(A("1e-8")+A("2.02")*b)+4000*A(".00023")+24*b+4800*rho*b*b < 4
     print("Descent and curvature constants pass")
 
 
@@ -100,8 +109,13 @@ if __name__ == "__main__":
     connector_checks()
     descent_checks()
     endpoint("2", ".31033448", "1.89198")
+    endpoint("2.1055", ".31200836", "2.00009")
+    endpoint("2.2238", ".31349395", "2.121510")
+    endpoint("2.23694", ".31363701", "2.135004")
     endpoint("2.4", ".31511025", "2.30251")
     endpoint("2.4949", ".31575254", "2.400018")
+    endpoint("2.49543", ".31575576", "2.400563")
+    endpoint("2.49545", ".31575588", "2.400583")
     endpoint("2.4959", ".31575861", "2.401046")
     endpoint("2.496", ".31575921", "2.401148")
     endpoint("2.5", ".31578333", "2.405258")

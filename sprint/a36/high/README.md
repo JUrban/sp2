@@ -1,6 +1,6 @@
 # Contracted scalar projection above dimension 4096
 
-The [upper bounds](bounds.csv) are strict bounds on the occupied fraction of arbitrary equal-ball packings. Current coverage is 4097 through 5000. In this range the largest ratio of a printed upper endpoint to the [a35 table](../../a35/results.csv) at commit cdae7e9 is less than 0.685.
+The [upper bounds](bounds.csv) are strict bounds on the occupied fraction of arbitrary equal-ball packings. The 25 witnesses cover all 2,304 dimensions from 4097 through 6400. In this range the largest ratio of a printed upper endpoint to the [a35 table](../../a35/results.csv) at commit cdae7e9 is less than 0.764. See [the comparison](compare.log).
 
 The [proof](proof.md) uses scalar spherical harmonics and [the logarithmic annular weight](../radial.md). Each [row](certificates.csv) gives one polynomial in a representative dimension $N$. After moving to a lower dimension $N-d$, replace $t$ in the polynomial by $t\exp(-ad/N)$ before projecting. The transform raises the angular threshold and changes the diagonal and spherical mean. A cumulative-sum recurrence and a componentwise exponential remainder bound check the full spherical spectrum after each step. Each one of these checks then covers four successive dimensions by restriction, with a separate radial calculation and separate angular means in every dimension.
 
@@ -25,6 +25,7 @@ These commands are optional and also require NumPy and SciPy. A change to a nume
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 taskset -c 6 venv/bin/python sprint/a36/high/fit.py 4350 6100 8000
 taskset -c 6 venv/bin/python sprint/a36/high/generate.py 4097 5000 .341 4 104 .693 new1.csv first second wide
+taskset -c 6 venv/bin/python sprint/a36/high/generate.py 5001 6400 .341 4 120 .765 new2.csv second wide
 ~~~
 
 The fit uses multipliers depending polynomially on the normalized residual Laplace eigenvalue, in [the earlier coefficient convention](../direct.md). At each sample size the two angular tests use $d=0,124$ and $a=0.342$. The linear programs combine all samples so far. We took the first solution printed at each stage, rounded to eight decimal places, and added 0.04 to the top left entry. In the generation sweep a prospective row ends at its first failed check or comparison. Only its fully verified prefix is saved.

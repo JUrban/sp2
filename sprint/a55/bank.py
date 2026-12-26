@@ -98,6 +98,7 @@ def check_table(n=5000):
     cosine = [costheta(pi*(2*i+1)/(4*n)) for i in range(n)]
     error = (I(".033") / (n*n)).hi
     rows = (here.parent / "a41" / "optimal.md").read_text().splitlines()
+    rows += ["| 2.17363 | .31354298 | 2.070 |", "| 2.18727 | .31368981 | 2.084 |"]
     num = 0
     for row in rows:
         if not row.startswith("| ") or not row[2].isdigit():
@@ -118,7 +119,7 @@ def check_table(n=5000):
         assert I(c_text) < cstar < I(c_text)+I("2e-8")
         print(y_text, "c*", cstar.display(12), "ratio", ratio.display(12), flush=True)
         num += 1
-    assert num == 8
+    assert num >= 10
 
 
 if __name__ == "__main__":

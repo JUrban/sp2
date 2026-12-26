@@ -168,3 +168,32 @@ In 14D consider full $D_{13}$ layers over a line. Suppose that for each five lay
 The key count concerns ten pairs. In doubled coordinates each common axis has total circular distance at most six by averaging over semicircle cuts. Small rotating blocks either save enough to force a contradiction immediately or have very specific frames. The hardest cases couple a three-space reflection to one or two Hadamard blocks. Independent enumerations check [291,720 and 79,990,848 configurations](a60/line/coupled/README.md).
 
 In 15D a [perturbation theorem](a17/rotation/fifteen/general.md) gives sharp number density eight with up to three independent half-integral four-dimensional frames and shifts within Euclidean distance $1/1008$ of a translated common half-grid. There are also [slicing results](a17/rotation/fifteen/slices.md) in 15D and 16D. The [full table](a17/layers.md) gives sharp bounds for specified complete-layer families in every dimension 14–23. The 20D arbitrary-base case uses an external 4D result.
+
+<!-- page -->
+
+# Further results and checks
+
+## Twenty-six and twenty-eight dimensions
+
+In 26D let the Kummer configuration have minimum distance $\sqrt{32}$. For a competitor with at least this separation, require that around each occupied site the sites at distance strictly below 30 can be labeled by distinct Kummer sites, up to a local isometry and a sufficiently small uniform positional error. [The radius-30 theorem](a47/kummer.md) bounds its density by that of the model, with equality among periodic competitors only for a congruent copy. The orientation may vary locally and the hypothesis has no limit on vacancies. The positive tolerance is existential. The [underlying stability method](a10/README.md) applies to specified models through dimension 31.
+
+In 28D consider any union of translates of $4D_{28}$ contained in the set of integer vectors whose coordinates all have the same parity. Allow any packing radius. The [sharp maximum center density is one](a16/README.md). Arbitrary nonlinear choices of the translates are allowed. The two binary word sets at equality must be affine 14-spaces with mutually dual direction spaces and minimum distance at least eight. [Stability](a49/README.md) holds above center density $32199/32768$, where the centers extend to a maximizer. In a larger family with two parity patterns at Hamming distance 24, the remaining upper bound is [36560/32768](a49/RESIDUAL.md). The question of exceeding one there remains open.
+
+## How to check the work
+
+The companion archive contains the full proofs and numerical witnesses. The main entry points relative to its root are as follows.
+
+* **sprint/REPORT.md** gives this report with links to the detailed proofs.
+* **sprint/results.csv** lists the individual bounds, the selected proofs and the witnesses.
+* **sprint/rates.md** explains thresholds and how to query a dimension.
+* **sprint/REPRODUCE.md** lists versions, external inputs and the full replay commands.
+* **sprint/README.md** records the triage, the sixty research assignments and progress.
+
+From the archive root, after installing the dependencies, run the following for a short check and a sample query.
+
+~~~sh
+python -B sprint/replay.py --scope table
+python -B sprint/density.py 5 16 4096 65536 1000000
+~~~
+
+For all the numerical groups use the same replay command without the scope option. The checks include sign tests on entire intervals and tails, matrix positivity, finite case enumeration and comparison of the selected decimal endpoints. The arguments linking these calculations to packing bounds are in the proof notes. The most useful outside review would examine those reductions, particularly the analytic continuation and positive-kernel estimates for the exponential rate.

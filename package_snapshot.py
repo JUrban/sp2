@@ -35,7 +35,7 @@ def pack(path):
             '\nSource https://github.com/alexlegeartis/SpherePackings/tree/'+PIN+
             '\n'+LI+' supplies the two matrix inputs at '+LI_PIN+
             '\nSource https://github.com/Felpix-Studios/sphere-packing/tree/'+LI_PIN+
-            '\nSee REPRODUCE.md for dependencies, authors and external results.\n').encode())
+            '\nSee sprint/REPRODUCE.md and REPRODUCE.md for dependencies and external results.\n').encode())
         add('SHA256SUMS',(''.join(f'{h}  {name}\n' for name,h in sorted(hashes.items()))).encode())
     print(path,head,len(hashes),'files')
 if __name__=='__main__':

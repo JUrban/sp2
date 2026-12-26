@@ -1,5 +1,7 @@
 # Sphere packing in open dimensions
 
+**26 December update.** The [second report](sprint/REPORT.md) improves all 4,090 upper bounds in the first table. See the [extended table](sprint/results.csv), [proofs for higher dimensions](sprint/rates.md) and [new verification guide](sprint/REPRODUCE.md). The material below records the earlier sprint.
+
 **Research checkpoint, 25 December 2026.** We obtained upper bounds for arbitrary packings and exact answers for several restricted families. The unrestricted maximum density remains undetermined in every previously open dimension considered here. The proofs and verification code are ready for independent review.
 
 ## Upper bounds for arbitrary packings

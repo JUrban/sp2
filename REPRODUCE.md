@@ -1,5 +1,7 @@
 # Reproduction and external inputs
 
+**26 December update.** The [second report](sprint/REPORT.md) improves all 4,090 upper bounds in the first table. See the [extended table](sprint/results.csv), [proofs for higher dimensions](sprint/rates.md) and [new verification guide](sprint/REPRODUCE.md). The material below records the earlier sprint.
+
 Use the project root and Python with assertions enabled. The working environment is Python 3.12 with python-flint 0.9.0, SymPy 1.14.0, NumPy 2.5.5, mpmath 1.3.0, pplpy 0.9.0 and C11 and C++17 compilers. HiGHS and SciPy are used in numerical searches. Verification does not require rerunning the searches. Large input repositories, scratch work and the virtual environment are excluded from Git.
 
 The downloadable ZIP includes the pinned replay subset and SHA-256 checksums. With that archive, skip the two Git commands below and use the included input directory. To regenerate this ZIP from both repositories, run **python package_snapshot.py output.zip**. The Git bundle itself contains only local research.

@@ -1,5 +1,9 @@
 # Second sprint, 26 December 2026
 
+[Report](REPORT.md) · [65,530 individual bounds](results.csv) · [Higher dimensions](rates.md) · [Reproduction and dependencies](REPRODUCE.md)
+
+This page is the chronological research log. Use the report for the final results.
+
 Starting commit 59c8f90. Work began 01:30 UTC. Aim to finish research by 06:00 and verification by 06:15 UTC. The user authorizes up to 60 Astra workers, 20 CPU cores, 40 GB RAM and 600 GB storage. Use no Lean. The initial group of three is complete. On resumption the environment exposed 61 concurrent slots. To keep within the compute budget, group 2 has 16 workers with one core and at most 1.8 GB each, plus four cores for the lead. Workers log their own results under numbered directories and commit by path. Retain the prior main table until a new endpoint survives replay.
 
 ## Evidence standard

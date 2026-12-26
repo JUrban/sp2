@@ -46,8 +46,9 @@ python -B sprint/replay.py --scope secant --scope adaptive --scope review
 | exponent, rational, secant, adaptive, review | Frequency estimates, products, caps, rational packets and contour inequalities |
 | window, disc, threshold | Earlier finite thresholds, the short displacement and signed integrals |
 | planar, layers | 9D complete-layer estimates and selected equality constructions |
-| line, hadamard, four, coupled, line_extra | Line layers, including the independent blocks in 14D |
+| line, hadamard, four, coupled, fifteen, line_extra | Line layers, including the independent blocks in 14D |
 | stars, omissions | Approximate root stars, propagation and counting |
+| patches | Local stability, including 26D with vacancies |
 | stock, stability | 28D parity families and 4D union volume comparisons |
 
 The split into groups is for scheduling. There are dependencies between proofs. For example, the uniform estimate in small dimensions also uses the blocks table, and the large-dimension transfer uses the bank and kernel inequalities described in the proof. Some older or redundant checks are included as cross-checks. The individual notes specify further audits and experiments.

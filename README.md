@@ -1,5 +1,7 @@
 # Congruent ball packings
 
+**26 December update.** The [second report](sprint/REPORT.md) improves all 4,090 upper bounds in the first table. See the [extended table](sprint/results.csv), [proofs for higher dimensions](sprint/rates.md) and [new verification guide](sprint/REPRODUCE.md). The material below records the earlier sprint.
+
 Research log and proofs, started 25 December 2026. **No previously open unrestricted dimension has been solved here.** The main results are strict upper bounds for arbitrary packings, exact theorems under structural hypotheses, and a local counterexample. These are working proofs and computational certificates subject to independent review.
 
 ## Upper bounds for arbitrary packings

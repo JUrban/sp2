@@ -16,7 +16,7 @@ An unrestricted exact result comes first. Next come rigorous improvements on the
 | a04 | Weighted Gaussian arc and shorter interpolation | sheared packets at ratio 2.4156 |
 | a05 | 7D flag transfer | 7D below 0.316173759 |
 | a06 | Angular multipliers for projection | 4,000 rows checked plus uniform theorems |
-| a07 | General D7 layer shifts in 9D | 25/24 verified, review triple hull before use |
+| a07 | General D7 layer shifts in 9D | 25/24 verified, hull corrected with a46 |
 | a08 | 4D single cell bound | .181 deficit coefficient |
 | a09 | Shell weights in 9D–48D | 39 verified improvements |
 | a10 | Uniform Kummer supercell rigidity | patch criteria with explicit radii |
@@ -60,6 +60,15 @@ An unrestricted exact result comes first. Next come rigorous improvements on the
 | a48 | Incomplete-star review | thresholds |
 | a49 | 4D and 28D review | stability and nonlinear stocks |
 | a50 | Effective graph estimates | uniform exponent at least .60 |
+| a51 | Spectral quartic | 2.0875 ratio from m at least 10^14 |
+| a52 | Dual envelope and spectral audit | independent arithmetic |
+| a53 | Block graph audit | scaled interpolation improvement |
+| a54 | Multiplier audit | uniform Jacobi estimates |
+| a55 | Contour audit | further lowering of dimension threshold |
+| a56 | Higher-dimensional Laguerre fits | new radial witnesses under test |
+| a57 | High-dimensional graph review | averaging and finite rate estimates |
+| a58 | Polynomial graph audit | direct Gegenbauer verification |
+| a59 | Two-sided contour audit | off-circle spectral packet and boundary estimates |
 
 ## Lead investigation
 
@@ -76,3 +85,11 @@ Four audit workers share the lead cores, two further reviewers share cores 16 an
 ## 02:33 UTC triage
 
 Fifty Astra workers have assignments, many completed. For unrestricted results prioritize the new packet shear in a33 with the opposite-corner estimates of a38 and the lower slit proof a14. Investigate the earlier polynomial envelope a43 and independent low-slit route a41. Earlier exponent estimates remain as fallbacks. For finite bounds, the graph method [lead/paths](lead/paths/) now interpolates over dimensions. a34 found a radial factor applicable directly to these blocks. The small pilot through 4096 passed its first replay. The target dimension range is 5 to 65536 except the two solved cases 8 and 24. Use one direct check per endpoint and separate new coverage from changes to the first sprint. A review of the proposed triple hull in a07 flagged a possible missing term, pending resolution by a46.
+
+## 03:05 UTC triage
+
+The merged [finite table](results.csv) at de9e87b includes all 65,530 target dimensions and strictly improves the previous 4,090. Its graph CSV had the exact digest predicted by the independent a53 implementation. All eight groups in the first exported replay passed, including the 51D geometry. Check new 5D and 6D witnesses again when exporting. Await stronger finite tables from a36 and a56 and extra blocks from a35. The three-layer moment needed the [rotation correction](a46/rotation.md), now incorporated.
+
+For the high-dimensional exponent the leading route is [the symmetric contour](lead/spectral/), using a37's product of quadratics. The basic review by a52 passed. The off-circle packet needs a correction to the squared Gaussian width, also applied in a33's optional extension. The new scalar detour passed on 683 intervals. a59 is checking this argument. Test a55's lower dimension threshold and a57's graph cover separately. The remaining Astra assignment is reserved for an independent critic of the assembled results.
+
+For 9D try the [second-neighbor construction](lead/layers/) using the one-pair conditional result of a07 and a46. a07 and a46 have follow-up assignments for the half-grid and general cases. The aim is sharpness for a class broader than the one-pair criterion. In 5D–7D prioritize checking a48's sharp density theorem and its latest incidence improvements.

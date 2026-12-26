@@ -1,0 +1,25 @@
+# Radial Cohn–Elkies certificates above dimension 279
+
+The new certificates bound the fraction of Euclidean space covered by equal balls in a packing. Comparisons use the strict decimal upper bounds in [a06](../a06/certificates.csv). The verifier only needs the certificates, the results table, that file and python-flint. It does not import the numerical optimizer or rely on its precision.
+
+## Proof
+
+Use Fourier phase $-2\pi i x\cdot y$. Put $a=n/2$, $s=2\pi|x|^2$ and let $L_j$ denote the Laguerre polynomial of parameter $a-1$ normalized to take value 1 at zero. A certificate gives integer coefficients $z_j$ and a positive rational threshold $s_0$. Write
+
+$$P(s)=\sum_j z_j L_j(s),\qquad H(s)=\sum_j(-1)^j z_j L_j(s).$$
+
+The Fourier transform of $e^{-s/2}P(s)$ is $e^{-s/2}H(s)$ in the frequency variable. Indeed the generating function for $(a)_jL_j(s)/j!$ multiplied by the Gaussian is
+$(1-t)^{-a}\exp[-\pi |x|^2(1+t)/(1-t)]$. Fourier transformation near $t=0$ replaces $t$ by $-t$. Here $(a)_j$ is the rising factorial.
+
+The checker proves $P(0)>0$, $H>0$ on $[0,\infty)$ and $-P>0$ on $[s_0,\infty)$. Scale the minimum separation to $r=\sqrt{s_0/(2\pi)}$. For a periodic packing of number density $\rho$, Poisson summation of the Gaussian times $P$ over all ordered differences, averaged per center, gives at least $\rho H(0)$. Each frequency contributes the nonnegative Fourier transform times a nonnegative squared modulus, and the zero frequency gives the displayed lower bound. On the physical side only the diagonal terms can be positive, so this sum is at most $P(0)$. Passing from periodic packings to general packings costs a vanishing boundary fraction. In each cube of side $L$ remove centers within $r/2$ of its boundary, then repeat periodically. The affected volume of the original packing in the cube is $O(L^{n-1})$. For spherical averaging windows first tile their interiors by cubes, take the radius to infinity and then let $L$ grow. Multiplying the number density by the volume of a ball of radius $r/2$ yields
+
+$$\Delta_n\le\frac{(s_0/8)^a}{\Gamma(a+1)}\frac{P(0)}{H(0)}.$$
+
+The verifier encloses this expression in Arb and proves it strictly below the printed decimal. It checks the comparison of decimal upper bounds using exact rationals.
+
+## Checking the polynomials
+
+For $Z(t)=\sum_j z_j t^j$, construct $Z(1-t)$ and $Z(t-1)$ over the integers. Divide their coefficients at degree $k$ by $(a)_k$ with Arb enclosures. This gives $P$ and $H$ by the explicit expansion
+$L_j(s)=\sum_{k=0}^j \binom{j}{k}(-s)^k/(a)_k$.
+
+The interval positivity proof uses the [a18 ray test](../a18/README.md). Cuts are arbitrary rational hints. Given consecutive endpoints $u<v$ and polynomial $p$, set $q(t)=p(u+(v-u)t)$. If $q^*(1+x)$ is positive for all $x\ge0$, with $q^*(x)=x^d q(1/x)$, then $p$ is positive on $(u,v]$. The start point is checked separately. For the final ray we test $p(u+x)$. Each auxiliary ray polynomial $h$ with strictly positive coefficients passes. Otherwise the checker requires positive constant and leading coefficients, then recurses on $h(1+2x)$ and $h^*(1+2x)$. These cover $[1,\infty)$ and $(0,1]$. A failed coefficient test or excessive recursion depth rejects the certificate. For speed we first translate $p$ to the start of a batch of intervals at high precision, and translate within the batch at reduced precision. Both stages preserve Arb enclosures.

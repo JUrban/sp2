@@ -6,7 +6,7 @@ Let $F$ be any finite family satisfying the local theorem, $U$ its union of radi
 
 Let $e_p^0$ be the [angular slack](../a46/hybrid/binary/slack.md) **excluding** all critical group surpluses. It includes the noncritical grouped surpluses split equally among their three sites, the residual angular width after subtracting the negative-block integrals, and any gains restored from clamping. The exact choices below ensure $e_p^0\ge0$. Then
 $$
- 2|U|-|F|\ \ge\ 
+ 2|U|-|F|\ \ge
  5\cdot10^{-15}\mathcal L+
  \frac1{200}\sum_p e_p^0+
  \frac1{8000}\sum_{\rm pairs} t+

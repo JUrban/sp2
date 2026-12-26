@@ -3,7 +3,7 @@
 Take the hypotheses and notation of [the independent-grid theorem](signs.md). Use a surviving family $F'$ selected as there, and the assignment of [the stable-family lemma](stable.md). Let $n$ count the **original** sites incident to any far relevant pair. All other terms on the right below are measured on $F'$, using $m$ for its retained multiplicity and $U'$ for its disk union. Write $\mathcal L$ for the sum of short squared excesses, $e_p^0$ for the noncritical angular slack, $t$ for the larger normalization error of a matched pair and $n_0$ for the number of unmatched critical triangles. We have
 $$
 \begin{split}
- 2|U|-|F|\ \ge\ 
+ 2|U|-|F|\ \ge
  &4\cdot10^{-24}n+
  10^{-29}\mathcal L+
  10^{-3}\sum_p e_p^0+

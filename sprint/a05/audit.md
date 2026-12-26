@@ -26,6 +26,8 @@ For short intervals use a split at two-thirds. For long incidences subdivide all
 
 For the reciprocal weights the checker directly bounds the omission probability below by the maximum of $1-y/2$ and $t/(1+t)$ with $t=\sqrt{\max(0,1-r/x)}$ for an upper bound $r$ on the facet radius squared. It rounds the radical down. The multiplier on the first short intervals is the secant slope between the exterior estimates at the endpoints of the allowed facet squared radii, viewed as functions of the upper bound for the reciprocal weight. The checker verifies the final inequalities directly using this nonnegative multiplier.
 
+For the comparison using the third reciprocal weight the checker can try $B_2$ whenever $b$ is bounded below by more than $1.81$ and the entire interval for $s$ lies below that for $b$. It verifies $h(b)=0$ directly before trying this comparison. It splits the $s$ interval at one third of the width.
+
 For the final conversion put $m=(d/u)(1-F_0)-(1-p)$ with the constants in [§5](README.md). The checker verifies $m>0$ and $m^2>\tau^2(d(u-d)/u^2)^2$ by bounding each occurrence of $\pi$ above or below as appropriate, using the same Machin calculation. This avoids rounding $\tau$ separately.
 
 Running with the additional flag `--weighted` instead checks the [earlier weighted bound](weighted.md) with short grid size 14, yielding [its separate log](audit.log). The flag `--reciprocal` checks the [intermediate reciprocal bound](reciprocal.md) with multiplier 1.02 times the deficit ratio in its §2, giving [its own replay](audit_reciprocal.log).

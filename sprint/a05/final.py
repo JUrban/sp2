@@ -6,17 +6,17 @@ from functools import lru_cache
 
 H=Q(1878,1000)
 J=Q(198,100)
-P=900
-mu=402
+P=915
+mu=416
 K=Q(185,100)
 e=Q(11,10000)
 k=Q(309,1000)
-alpha,eta=15700,39300
+alpha,eta=16270,42000
 
 def density(p):
     u=Q(316373955,10**9)
     f0=Q(2805474856,10**13)
-    d=Q(316178492,10**9)
+    d=Q(316173759,10**9)
     tau=Q(292020,10**8)
     pi=arb.pi()
     term=(u*105/(16*pi**3))**4*(4*pi/7)**7*Q(16803837047543,200000000000000)**2
@@ -95,8 +95,16 @@ def incidence(x,y,transition,depth=0):
             a=alpha*price(7,x,y,r)+eta*price(6,l,r,j)
             correction=-max((2-y)*a,(2-x)*a)
             if medium:
-                correction=-2220*price(7,x,y,r)-3830*price(6,l,r,j)-mu*cost(y)
+                correction=-2310*price(7,x,y,r)-4135*price(6,l,r,j)-mu*cost(y)
         v=ext(s,i,l,x)-P+correction
+        if v<=0 and i>Q(182,100) and not uniform and h>=8 and upper(j)<=i:
+            def booster(a,d,t=0):
+                if ext(a,i,l,x)-P+correction>6720*price(5,i,j,d):return True
+                if t>=8:return False
+                m=(a+d)/2
+                return booster(a,m,t+1) and booster(m,d,t+1)
+            assert max(0,1-7*(i-B0))==0
+            if booster(S0,upper(j)):return 1
         if v>0:
             if not transition:return 1
             w2=max(l-j,r-upper(r))*(x-r)
@@ -151,4 +159,4 @@ def verify():
 
 if __name__=='__main__':
     assert __debug__
-    assert verify()==Q(316178492,10**9)
+    assert verify()==Q(316173759,10**9)

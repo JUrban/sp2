@@ -13,7 +13,7 @@ RECIP='--weighted' not in sys.argv
 FINAL=RECIP and '--reciprocal' not in sys.argv
 if FINAL:
     H,J=Q(939,500),Q(99,50)
-    P,MU,ALPHA,ETA=900,402,15700,39300
+    P,MU,ALPHA,ETA=915,416,16270,42000
 elif RECIP:
     H,J=Q(939,500),Q(99,50)
     P,MU,ALPHA,ETA=820,345,16400,39300
@@ -199,9 +199,19 @@ def long(x,y,b0,b1,c0,c1,depth=0):
                 assert 0<r<1 and r*m<1-7*e
                 Dg=Q(49,8)/y
                 cost=(7*e-1+r*m)*Dg/2+m*(1-r)*Q(7,32)/(1-y/2)
-                shift=-MU*cost-2220*charge(7,x,y,c1)-3830*charge(6,c0,c1,b1)
+                shift=-MU*cost-2310*charge(7,x,y,c1)-4135*charge(6,c0,c1,b1)
             s+=(b0-B)*slope(5,b1)
         excess=exterior(s,b0,c0,x)-P+shift
+        if FINAL and excess<=0 and b0>Q(181,100) and x<J and prior(b1)<=b0:
+            assert 7*(b0-B)>1
+            stack=[(S,prior(b1),8)]
+            while stack:
+                a,d,h=stack.pop()
+                if exterior(a,b0,c0,x)-P+shift>6720*charge(5,b0,b1,d):continue
+                if h<=0:break
+                m=(2*a+d)/3
+                stack.extend([(a,m,h-1),(m,d,h-1)])
+            else:return 1
         if excess>0:
             if FINAL and y<=H:return 1
             if c0>=prior(H) and c1>prior(H):return 1
@@ -253,7 +263,7 @@ def verify():
     assert A2<Q(1,10000)
     f0=Q(2805474856,10**13)
     if FINAL:
-        d=Q(316178492,10**9)
+        d=Q(316173759,10**9)
         assert 0<d<u
         # Square the desired comparison after isolating the radical.
         margin=d/u*(1-f0)-(1-Q(P,10**6))

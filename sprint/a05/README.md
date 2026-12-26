@@ -1,6 +1,6 @@
 # Two transition payments in dimension seven
 
-For unrestricted congruent-ball packings in dimension seven the supremum of occupied volume fractions is **strictly below 0.316178492**. The guaranteed exterior fraction at squared crop radius $R=81/50$ is $0.000900$. This uses the external local cropped-volume and Fourier certificate of [the preceding bound](../../flags/direct7.md). This is a working proof subject to independent review.
+For unrestricted congruent-ball packings in dimension seven the supremum of occupied volume fractions is **strictly below 0.316173759**. The guaranteed exterior fraction at squared crop radius $R=81/50$ is $0.000915$. This uses the external local cropped-volume and Fourier certificate of [the preceding bound](../../flags/direct7.md). This is a working proof subject to independent review.
 
 Run `venv/bin/python -B sprint/a05/final.py` from the project root with assertions enabled and python-flint installed. The [first replay](final.log) uses exact rationals and Arb real balls. A [second implementation](audit.md) checks the endpoint with rational arithmetic throughout. Run `venv/bin/python -B sprint/a05/audit.py` for [its verification](audit_final.log).
 
@@ -8,12 +8,12 @@ Run `venv/bin/python -B sprint/a05/final.py` from the project root with assertio
 
 Apply the [periodic reduction and flag geometry](../../flags/README.md) with unit balls. Four consecutive squared radii $s,b,c,q$ correspond to the three-face, two-face, edge and vertex of a flag. Their minima are $s_0=8/5,b_0=5/3,c_0=12/7,a=7/4$. Average with flag volume as weight. The exterior fraction of each flag simplex means the fraction lying outside the ball of squared radius $R$ about its initial site. Express these fractions in millionths.
 
-We assign a value to each flag. At each Voronoi vertex the mean assigned value is at most the mean exterior fraction. At each flag prefix ending at a two-face the assigned mean is at least $P=900$. These two inequalities imply the result by summing over a period. No pointwise exterior improvement is imposed on individual cells.
+We assign a value to each flag. At each Voronoi vertex the mean assigned value is at most the mean exterior fraction. At each flag prefix ending at a two-face the assigned mean is at least $P=915$. These two inequalities imply the result by summing over a period. No pointwise exterior improvement is imposed on individual cells.
 
 Use the parameters
 $$
  I=1.855,\quad H=1.878,\quad J=1.98,\quad
- K=1.85,\quad e=0.0011,\quad k=0.309,\quad \mu=402.
+ K=1.85,\quad e=0.0011,\quad k=0.309,\quad \mu=416.
 $$
 Write $U(z)=4-4/z$. For $q<2$ the adjacent-radius bounds give $c\le U(q)$ and $b\le U(c)$. A vertex is short for $q<H$, long otherwise. At each short polygon corner with exterior turn $\theta$ and two incident triangles of doubled areas $w_1,w_2$, assign both flags the value
 $$
@@ -60,11 +60,15 @@ If $f(s_0,b_0,c_0,x)$ already exceeds the goal $P+\mu C_*(y)$ we use $g=0$ and n
 
 For a fixed vertex let
 $$
- B_*(b,c,q)=f(s_0+L_5(b)(b-b_0),b,c,q).
+ \begin{aligned}
+ B_1(b,c,q)&=f(s_0+L_5(b)(b-b_0),b,c,q),\\
+ B_2(b,c,q)&=\min_{s_0\le s\le U(b)}\{f(s,b,c,q)-6720W_5(b,s)\},\\
+ B_*(b,c,q)&=\max\{B_1(b,c,q),B_2(b,c,q)\}.
+ \end{aligned}
 $$
-The mean exterior fraction conditional on the two preceding omissions is at least $B_*$, by the transfer on the remaining simplex and Jensen. For $x\le q\le y$ the checker proves
+The mean exterior fraction conditional on the two preceding omissions is at least $B_1$, by the transfer on the remaining simplex and Jensen. It is also at least $B_2$, since $W_5$ has nonnegative conditional mean at the next omission. The maximum is therefore valid for the conditional mean. For $x\le q\le y$ the checker proves
 $$
- B_*(b,c,q)\ge P+\mu C_*(y)+2220W_7(q,c)+3830W_6(c,b).
+ B_*(b,c,q)\ge P+\mu C_*(y)+2310W_7(q,c)+4135W_6(c,b).
 $$
 Both reciprocal terms have nonnegative mean by conditioning on the simplex and the facet respectively. Hence averaging the displayed inequality proves the required exterior bound at the short vertex. The angular assignment itself is unchanged.
 
@@ -72,7 +76,7 @@ Both reciprocal terms have nonnegative mean by conditioning on the simplex and t
 
 For $H\le q<J$ assign
 $$
- T=B_*(b,c,q)-(2-q)\big(15700W_7(q,c)+39300W_6(c,b)\big).
+ T=B_*(b,c,q)-(2-q)\big(16270W_7(q,c)+42000W_6(c,b)\big).
 $$
 The factor $2-q$ is positive and fixed at the vertex. As above, the mean exterior covers the mean assignment. For $q\ge J$ assign $T=f(s_0,b,c,J)$ on a transition edge (one with a short endpoint) and $T=f(s_0,b_0,c_0,J)$ otherwise. These are valid individually even if the vertex is nonsimple, using $c\le U(H)$ and $b\le U(c)$ at transitions. All long assignments satisfy $T\ge P$ by the checks below.
 
@@ -124,9 +128,15 @@ $$
 $$
 In the short test for $q\ge I$, the upper bounds on the two reciprocal terms are $w_7(x,y,r), w_6(l,r,j)$. In the long test below $J$, lower bound $T$ by subtracting
 $$
- \max\{(2-x)M,(2-y)M\},\qquad M=15700w_7(x,y,r)+39300w_6(l,r,j)
+ \max\{(2-x)M,(2-y)M\},\qquad M=16270w_7(x,y,r)+42000w_6(l,r,j)
 $$
 from the lower bound on $B_*$. For transitions above $J$ take $x=J$, since the long area and angle only increase, and use $f(s_0,i,l,J)$. The checker tests the transition condition throughout $c\le U(H)$, which covers all transitions. For $U(H)\le c\le U(y)$ and $q\le J$ it also checks $T\ge P$ independently.
+
+If the first estimate for $B_*$ is insufficient, the checker can instead use $B_2$ on the same box. This test is attempted only for $q<J$ and $i>1.82$, with $U(j)\le i$. Here $h(b)=0$, so no angular cost is needed. Cover $[s_0,U(j)]$ by subintervals $[a',d']$ and for each separately substitute
+$$
+ f(a',i,l,x)-6720w_5(i,j,d')
+$$
+in place of $B_*$. This lower bounds the expression being minimized over every admissible $s$ in the subinterval. Verifying the comparison on all the subintervals proves it for $B_2$. Failed comparisons lead to more subdivision of the original box.
 
 For a transition put $X=\max\{l-j,r-U(r)\}$. Then
 $$
@@ -139,7 +149,7 @@ The first short angle is on the transition edge, while the other short incidence
 
 ## 5. Converting to density
 
-Summing the assignments over a period proves an exterior fraction of at least $p=9/10000$. By [§5 of the previous proof](../../flags/README.md), for $V=16\pi^3/105$, $u=0.316373955$ and $F_0=0.0002805474856$, the increasing assembly quadratic $P_{\rm ass}$ in centre density satisfies
+Summing the assignments over a period proves an exterior fraction of at least $p=915/10^6$. By [§5 of the previous proof](../../flags/README.md), for $V=16\pi^3/105$, $u=0.316373955$ and $F_0=0.0002805474856$, the increasing assembly quadratic $P_{\rm ass}$ in centre density satisfies
 $$
  P_{\rm ass}(\rho)\le1-p,\qquad P_{\rm ass}(u/V)>1-F_0.
 $$
@@ -147,11 +157,11 @@ It has zero constant term and its quadratic term at $u/V$ equals
 $$
  \tau=(u/V)^2(4\pi/7)^{7/2}\frac{16803837047543}{200000000000000}<0.00292020.
 $$
-Take $d=0.316178492$ and $h=1-d/u$. Then
+Take $d=0.316173759$ and $h=1-d/u$. Then
 $$
  P_{\rm ass}(d/V)=(1-h)P_{\rm ass}(u/V)-h(1-h)\tau
  >(1-h)(1-F_0-0.00292020h)>1-p.
 $$
 The positive gap and continuity put the supremum of packing densities strictly below $d$.
 
-Earlier stages are recorded in [the reciprocal proof](reciprocal.md), [weighted dihedral proof](weighted.md), [first dihedral estimate](dihedral.md) and [block proof](blocks.md).
+Earlier stages are recorded in [the reciprocal proof](reciprocal.md), [weighted dihedral proof](weighted.md), [first dihedral estimate](dihedral.md) and [block proof](blocks.md). A [further gradient inequality](gradient.md) applies in all dimensions and is independent of this computation.

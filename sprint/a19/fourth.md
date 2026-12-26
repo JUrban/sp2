@@ -6,9 +6,12 @@ $$
 $$
 where, with $U(v)=4-4/v$ and $B_*=U(U(y))$,
 $$
- J_4(y)=\frac{3}{4(y-d_0)}\min\left(1,\frac{R-d_0}{U(B_*)-d_0}\right)L_{n-2}(B_*).
+ J_4(y)=\frac{G(y)}{y-d_0}\min\left(1,\frac{R-d_0}{U(B_*)-d_0}\right)L_{n-2}(B_*).
 $$
-Here $L$ is the [successive omission coefficient](README.md#short-vertices).
+Here $L$ is the [successive omission coefficient](README.md#short-vertices). With $s_*=\sqrt{(R-d_0)/(y-d_0)}$ rounded down to multiples of $10^{-16}$, use
+$$
+ G(y)=\frac{3s_*(1+s_*)}{2(1+s_*+s_*^2)}.
+$$
 
 ## Individual flags
 
@@ -25,17 +28,17 @@ $$
 $$
 Ignore the null boundary $T=0$. Set $\alpha=(W-R)T/((W-d_0)B)$, $v=(\bar d-d_0)/(W-d_0)$ and $H(v)=1-(1-\alpha/(1-v))^{3/2}$. Then $0<\alpha\le(y-R)/(y-d_0)\le23/40$ by the verifier, and $0\le v\le1-\alpha$.
 
-We have $H(v)\ge H(0)(1+3v/4)$. Indeed
+We have $H(v)\ge H(0)(1+G(y)v)$. Indeed
 $$
  H'(v)=\frac{3\alpha\sqrt{1-v-\alpha}}{2(1-v)^{5/2}}.
 $$
-This first increases and then decreases, allowing either segment to be empty. Therefore the minimum secant slope from zero occurs at an endpoint, including the derivative at zero. The right endpoint slope is $\sqrt{1-\alpha}$, at least $H'(0)$ since $3\alpha/2<1$. For $s=\sqrt{1-\alpha}\ge\sqrt{17/40}>0.65$,
+This first increases and then decreases, allowing either segment to be empty. Therefore the minimum secant slope from zero occurs at an endpoint, including the derivative at zero. The right endpoint slope is $\sqrt{1-\alpha}$, at least $H'(0)$ since $3\alpha/2<1$. For $s=\sqrt{1-\alpha}\ge s_*$,
 $$
- H'(0)/H(0)=\frac{3s(1+s)}{2(1+s+s^2)}\ge\frac34
+ H'(0)/H(0)=\frac{3s(1+s)}{2(1+s+s^2)}\ge G(y)
 $$
-since $s+s^2\ge1$. Integrating now gives at each flag the lower bound
+by monotonicity in $s$. Integrating now gives at each flag the lower bound
 $$
- \left(1+\frac{3(\bar d-d_0)}{4(y-d_0)}\right) f(b,c,q).
+ \left(1+\frac{G(y)(\bar d-d_0)}{y-d_0}\right) f(b,c,q).
 $$
 
 ## Averaging

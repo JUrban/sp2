@@ -4,12 +4,18 @@ from pathlib import Path
 from math import isqrt
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from sprint.a02.certify import Q, rat, lower as exterior
-from sprint.a19.moments import catalan
+from fractions import Fraction
+from flint import fmpq as Q
+from sprint.a19.moments import catalan, strip
 
+def rat(value):
+    exact=Fraction(value)
+    return Q(exact.numerator,exact.denominator)
+
+# R, H, K, e, p, mu, nu, cropped-cell bound, J, long-vertex correction.
 CONFIG={
- 5: ('1.69','1.840','4.16','0.0049','6.6e-6','8e-6','7.85e-6','0.504437299023206166','1.840','0'),
- 6: ('1.67','1.891','3.8','0.0045','7.8e-5','54.5e-6','14e-6','0.400340550250618','1.94','205e-6')
+ 5: ('1.69','1.840','5.26','0.0061','8e-6','6.8e-6','11.3e-6','0.504437299023206166','1.840','0'),
+ 6: ('1.67','1.8908','3.79','0.0044','8e-5','55e-6','14.44e-6','0.400340550250618','1.94','212e-6')
 }
 def root(q):
     r=Q(isqrt(int(10**32*q)),10**16)
@@ -33,22 +39,23 @@ def slope(m,y):
     return (m+1)*(2/y-1)*(1-r)
 
 def extra(n,R,y):
-    d,b=[Q(2*j,j+1) for j in (n-3,n-2)]
+    d=Q(2*(n-3),n-2)
     high=next_radius(next_radius(y))
     clip=min(1,(R-d)/(next_radius(high)-d))
     assert 0<clip<=1 and y>R and 40*(y-R)<=23*(y-d)
-    return Q(3,4)*clip*slope(n-2,high)/(y-d)
+    s=root((R-d)/(y-d))
+    gain=3*s*(1+s)/(2*(1+s+s*s))
+    return gain*clip*slope(n-2,high)/(y-d)
 
 def verify(n, config=None):
     if not __debug__: raise RuntimeError("Enable assertions")
     R,H,K,e,p,mu,nu,li,J,M=map(rat,config or CONFIG[n])
-    d,b,c,a=[Q(2*j,j+1) for j in range(n-3,n+1)]
+    b,c,a=[Q(2*j,j+1) for j in range(n-2,n+1)]
     assert a<H<2 and c<H and b<R<H and 0<p<1 and mu>0 and nu>0 and K>1
     assert H<=J<2 and M>=0
     S=sum((R-Q(2*j,j+1))/(J-Q(2*j,j+1)) for j in range(n-2))-Q(1,2)
     assert S>1 and S*(S-1)>Q(3*(n-2),8)
-    if n==6:
-        assert sum((R-s)/(J-s) for s in (0,1,Q(4,3),Q(3,2)))>2
+    assert S+Q(1,2)>2 and n in (5,6)
     gamma=Q(22,70)*(K-1)/K
     assert 0<gamma<1 and gamma**3 < 3*e*(1-gamma**2) and n*e<1
     k=Q(309,1000)
@@ -58,7 +65,7 @@ def verify(n, config=None):
     assert eta<=nu and mu+eta*(n-1)**2*(H-b)>0
 
     def cost(x,y):
-        # Linear hinge-excess term with coefficient nu.
+        """Upper bound on the mean angular assignment above p over [x,y]."""
         h=n-1
         # Exact one-variable maximization in the hinge excess.
         r=h*h*(y-b)
@@ -72,13 +79,14 @@ def verify(n, config=None):
         if U1*r*r>V0+V1*r:
             limit=U0+U1*r+V1
             cap=max(0,limit-2*root(U1*(V0+V1*r)))
-        # Positive cosine sum using an upper bound on the inverse entries.
         t=1-y/2
         u=(1-h*t)/2
         s0=Q(1,n+1)
         # Pass part of the positive-cosine budget back to each hinge edge.
         tx=1-x/2
         E1=(n+1)**2*(y-a)
+        bmax=next_radius(next_radius(y))
+        Fmax=h*h*(bmax-b)
         A=(1-(h-1)*e)/(h*y)
         B=1/(2-y)
         aa=A+B
@@ -90,7 +98,7 @@ def verify(n, config=None):
             if coef*lo**2>=cc: return coef*lo+bb+cc/lo
             return 2*root(coef*cc)+bb
 
-        count=96
+        count=144
         least=None
         assert V0+V1*r>0 and E1>0
         dmax=4*(1-t/u)
@@ -115,10 +123,15 @@ def verify(n, config=None):
                 if derivative<0:
                     value=U0+U1*dmin-(V0+V1*dmin)/(r-dmin)
                     assert cap>=value
-                    credit=min(cap/E1,(cap-value)/dmin,-derivative)
+                    denom=4*bmax-4-dmin
+                    assert denom>0
+                    bound=Fmax-max(0,dmin-2*h*(bmax-b))**2/denom
+                    assert bound>0
+                    credit=min(cap/min(E1,bound),(cap-value)/dmin,-derivative)
                     rate+=credit*ratio
             if least is None or rate<least: least=rate
         base=-2*min(least*(1-(n+1)*tx),least*(1-(n+1)*t))
+        # Positive cosine sum using an upper bound on inverse entries.
         Dmin=s0*n*n/y
         Dmax=(u/(t*(s0+u-t))-s0/(1-x/2))/2
         assert Dmax>=Dmin
@@ -129,7 +142,7 @@ def verify(n, config=None):
     @lru_cache(maxsize=16384)
     def f(x,b1,c1):
         assert b<=b1<R and b1<c1<=x
-        method=catalan if n==5 or c1<=R else exterior
+        method=catalan if c1<=R else strip
         return round_down(method(n,x,R,b1,c1),10**15)
 
     def transfer(z):
@@ -239,7 +252,7 @@ def verify(n, config=None):
         return transition(i,j,l,m,q,M,depth+1)+transition(i,j,m,r,q,M,depth+1)
 
     nt=transition(b,4-4/z,c,z,H,M)
-    if M>0: nt+=transition(b,4-4/z,c,z,J,Q(0))
+    if J>H: nt+=transition(b,4-4/z,c,z,J,Q(0))
     print(n,'transition boxes',nt,flush=True)
     ns=visit(a,H)
     bound=li*(1-p)
@@ -249,5 +262,5 @@ def verify(n, config=None):
 
 if __name__=='__main__':
     if not __debug__: raise RuntimeError('Enable assertions')
-    assert verify(5)<rat('0.504433969737033')
-    assert verify(6)<rat('0.400309323687699')
+    assert verify(5)<rat('0.504433263524814')
+    assert verify(6)<rat('0.400308523006598')

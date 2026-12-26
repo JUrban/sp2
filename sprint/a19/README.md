@@ -4,8 +4,8 @@ The following upper bounds use the same pointwise cropped-cell estimates of Li a
 
 | Dimension | Guaranteed exterior fraction $p$ | Strict density upper bound |
 |---|---|---|
-| 5 | $6.6\cdot10^{-6}$ | 0.504433969737033 |
-| 6 | $7.8\cdot10^{-5}$ | 0.400309323687699 |
+| 5 | $8\cdot10^{-6}$ | 0.504433263524814 |
+| 6 | $8\cdot10^{-5}$ | 0.400308523006598 |
 
 Run `venv/bin/python sprint/a19/certify.py` from the project root with assertions enabled. [The log](replay.log) shows the exact rational products before final rounding.
 
@@ -13,8 +13,8 @@ Use the reduction to saturated periodic packings of unit balls and the flag part
 
 | $n$ | $R$ | $H$ | $K$ | $e$ | $\mu$ | $\nu$ | $J$ | $P_L$ |
 |---|---|---|---|---|---|---|---|---|
-|5|1.69|1.840|4.16|0.0049|$8\cdot10^{-6}$|$7.85\cdot10^{-6}$|1.840|0|
-|6|1.67|1.891|3.8|0.0045|$5.45\cdot10^{-5}$|$1.4\cdot10^{-5}$|1.940|$2.05\cdot10^{-4}$|
+|5|1.69|1.840|5.26|0.0061|$6.8\cdot10^{-6}$|$11.3\cdot10^{-6}$|1.840|0|
+|6|1.67|1.8908|3.79|0.0044|$55\cdot10^{-6}$|$14.44\cdot10^{-6}$|1.940|$212\cdot10^{-6}$|
 
 Two refinements in §§2–3 use observations of Astra 05 about transition angles and inverse matrix entries. For the conditional volume estimate we use [Astra 05's barycentric chord](../a05/transfers.md).
 
@@ -146,7 +146,7 @@ The verifier rounds square roots down to a grid of spacing $10^{-16}$ unless oth
 
 ### A discount for hinges containing long edges
 
-The following step links the previous two estimates. For an edge $k,l$ we have $0\le d\le d_{\max}=4(1-t_y/u)$. Indeed for the smaller endpoint weight, say $\lambda_k$, we have $\lambda_k-t\ge d\lambda_l/4\ge d\lambda_k/4$. The checker divides $[0,d_{\max}]$ into 96 equal intervals $[d_*,d^*]$, verifying $d_{\max}<\min(4,r)$.
+The following step links the previous two estimates. For an edge $k,l$ we have $0\le d\le d_{\max}=4(1-t_y/u)$. Indeed for the smaller endpoint weight, say $\lambda_k$, we have $\lambda_k-t\ge d\lambda_l/4\ge d\lambda_k/4$. The checker divides $[0,d_{\max}]$ into 144 equal intervals $[d_*,d^*]$, verifying $d_{\max}<\min(4,r)$.
 
 Within this interval the sum of degrees at the endpoints minus the sum of the other degrees is at most $2w'_{kl}\le m^2d^*/8$. On the other hand the endpoint sum is at least $m^2/2-tm$, and the other sum is at most $(t+2u-m)(2u-m)$ since $\sum_{i\in I}(\lambda_i-t)\le 2u-m$. Therefore
 $$
@@ -160,21 +160,30 @@ $$
 
 Compute a lower bound $R_*$ on $L(m,d)/m$ over this interval by replacing $d$ by $d^*$, and splitting at $m=8t_x/(4-d^*)$ if internal. On each part the function is of the form $a'm+b'+c'/m$, with $a',c'>0$. Use the appropriate endpoint or $2\sqrt{a'c'}+b'$ when the minimizer is inside.
 
-Write $E_1=(n+1)^2(y-a)$, an upper bound on the total excess by the centroid identity. When $d_*>0$ and $\Phi'(d_*)<0$ we may give this edge the nonnegative coefficient
+Write $E_1=(n+1)^2(y-a)$, an upper bound on the total excess by the centroid identity. We can also bound the excess $F$ of any hinge containing this edge. Put $B_*=4-4/(4-4/y)$, so $b\le B_*$. In coordinates centred at the hinge circumcentre let $S$ sum its site vectors and $P$ sum the two endpoint vectors. Their squared lengths are
 $$
- w_{kl}=\min\left(\frac{P_*}{E_1},\frac{P_*-\Phi(d_*)}{d_*},-\Phi'(d_*)\right).
+ |S|^2=h^2(b-b_0)-F,\qquad |P|^2=4b-4-d.
+$$
+Expanding the scalar products gives $S\cdot P\le 2h(b-b_0)-d$ because each endpoint has incident excess at least $d$ within the hinge. Cauchy therefore gives
+$$
+ F\le F_1:= h^2(B_*-b_0)-
+ \frac{(d_*-2h(B_*-b_0))_+^2}{4B_*-4-d_*}.
+$$
+We use this estimate only after checking positivity of the denominator. When $d_*>0$ and $\Phi'(d_*)<0$ we may give this edge the nonnegative coefficient
+$$
+ w_{kl}=\min\left(\frac{P_*}{\min(E_1,F_1)},\frac{P_*-\Phi(d_*)}{d_*},-\Phi'(d_*)\right).
 $$
 Otherwise use zero. We can always use zero, and do so whenever $P_*=0$ or $R_*$ is nonpositive. For any hinge containing this edge,
 $$
  \Phi(F)_+\le P_*-w_{kl} F .
 $$
-Indeed $d_*\le D_{kl}\le F\le E_1$, so apply the upper tangent at $d_*$ and nonnegativity of the right side. Average these inequalities over edges of the hinge with weights $D_{kl}/F$ when $F>0$. This proves
+Indeed $d_*\le D_{kl}\le F\le\min(E_1,F_1)$, so apply the upper tangent at $d_*$ and nonnegativity of the right side. Average these inequalities over edges of the hinge with weights $D_{kl}/F$ when $F>0$. This proves
 $$
  \Phi(F)_+\le P_*-\sum_{k<l\text{ in hinge}} w_{kl} D_{kl},
 $$
 also valid at $F=0$.
 
-For each edge $k,l$, the sum of $(g_i g_j z)_+$ over pairs whose hinge contains it is at least $L(m,d)/2$, by the estimate for $I$. Adding the terms from $\nu F(-z+e)$, the resulting contribution for the edge is at most $-d(\nu+w_{kl})L(m,d)/2$. Let $T_*$ be the least of the values $(\nu+w_{kl})R_*$ over the 96 intervals. Summing the equations $D\lambda=4(\lambda-t\mathbf1)$ gives
+For each edge $k,l$, the sum of $(g_i g_j z)_+$ over pairs whose hinge contains it is at least $L(m,d)/2$, by the estimate for $I$. Adding the terms from $\nu F(-z+e)$, the resulting contribution for the edge is at most $-d(\nu+w_{kl})L(m,d)/2$. Let $T_*$ be the least of the values $(\nu+w_{kl})R_*$ over the 144 intervals. Summing the equations $D\lambda=4(\lambda-t\mathbf1)$ gives
 $$
  \sum_{k<l} D_{kl}(\lambda_k+\lambda_l)=4(1-(n+1)t).
 $$
@@ -230,9 +239,29 @@ This holds in every dimension $n\ge3$ whenever $K>1$, $e\ge\gamma^3/(3(1-\gamma^
 
 ## 4. Checking the exterior contributions
 
-The comparison fraction is nondecreasing in each argument, and jointly convex up to $J$ by §3 of the [three-radius proof](../../flags/README.md). Its derivative argument only needs $s(J)>1$ and $s(J)(s(J)-1)>3(n-2)/8$ for positive first and second derivatives. We check these directly, relaxing the earlier sufficient threshold of two on $s(J)$. We use [the earlier lower evaluator](../a02/certify.py) only with $b<R$. Its six-dimensional kernel when $c>R$ still obeys the required convexity up to $J$. In the notation of [§4 there](../a02/README.md), $S\ge\sum_{i=1}^4(R-s_i)/(J-s_i)>2$ and $\dot S\ge-7/4$, so $S^2-S+\dot S>0$. Its 20 Jensen intervals and degree-two truncation are unchanged.
+The comparison fraction is nondecreasing in each argument, and jointly convex up to $J$ by §3 of the [three-radius proof](../../flags/README.md). Its derivative argument only needs $s(J)>1$ and $s(J)(s(J)-1)>3(n-2)/8$ for positive first and second derivatives. We check these directly, relaxing the earlier sufficient threshold of two on $s(J)$. The verifier uses the following two lower evaluators only when $b<R$.
 
-For $n=5$ or $c\le R$ [moments.py](moments.py) speeds up [the Catalan lower bound](../../flags/feedback.md). In that recurrence multiply the reciprocal-deficit increments by $(q-R)/4$ and floor to multiples of $1/D$ for $D=10^{14}$. This only decreases terms since all coefficients are nonnegative. Put $L=\operatorname{lcm}(1,\ldots,28+n)$. The order $k$ moment accumulator at step $j$ is stored with integer scaling $L^{n-j}D^k$. Each new denominator divides $L$. The checker retains orders zero through fourteen.
+### Integer moment calculations
+
+For $c>R$ we generalize [the five-variable kernel method](../a02/README.md#4-checking-the-exterior-integral) to both dimensions. Set $m=n-1$ and $(s_1,\ldots,s_m)=(a_0,\ldots,a_{n-3},b)$. Write $W=c+(q-c)t^2$, $p_j=(W-R)/(W-s_j)$, $Z_i=\sum_{j\le i}p_j v_j$. With $v$ uniform in the unit $m$-simplex, the ordered tail substitution in that proof gives
+$$
+ f(b,c,q)=\int_0^1 \frac{n}{2^m}\left(\prod_{j=1}^m p_j\right)
+ \mathbb E\prod_{i=1}^{m-1}(1-Z_i)^{-1/2}\,dt .
+$$
+Before truncation the kernel is convex in $W$. Its integrand with the factors $\prod p_j$ has logarithmic derivative with respect to $W-R$ bounded below by $\sum_{j<m}(R-s_j)/(J-s_j)>2$, as checked. The derivative of that logarithmic derivative with respect to $\log(W-R)$ is at least $-m/4-(m-1)/8\ge-7/4$ by the same calculation as in the earlier kernel proof. These bounds imply a positive second derivative. Use Jensen on 20 equal subintervals of $t$, evaluating at the mean $W$ there.
+
+The [integer evaluator](moments.py) separates $p_m$ since it occurs only as a prefactor. For the other $p_j$ it floors $W$ on a $10^{-6}$ grid, using zero if that gives at most $R$. Floor each resulting ratio to an integer $b_j$ divided by $D=10^{10}$. All these roundings decrease the nonnegative series for the kernel. Keep the product of inverse square roots through degree six. We use [the exponential moment recurrence](../a05/four.md). Replace simplex variables by independent unit mean exponentials, and let $P_k$ be the degree $k$ homogeneous term of the product so far, with $p_j=b_j/D$. Store
+$$
+ A_{k,l}=\mathbb E[(4D)^k P_k (D Z_i)^l],\qquad k+l\le6.
+$$
+Starting with $A_{0,0}=1$ and other entries zero, append each exponential by updating $A_{k,l}\gets A_{k,l}+l b_i A_{k,l-1}$ in increasing $l$. This follows by binomial expansion and exponential moments $j!$. To multiply by the next inverse square root, in decreasing $k$ add $\sum_{j=1}^k {2j\choose j} A_{k-j,l+j}$ to $A_{k,l}$ by the binomial series. Conversion from exponential expectation to simplex integral at degree $k$ divides by $(m+k)!$. The stored lower value before $p_m$ is thus
+$$
+ \frac{n!}{2^m}\left(\prod_{j<m} b_j/D\right)
+ \sum_{k=0}^6\frac{A_{k,0}}{(4D)^k(m+k)!}.
+$$
+Floor this value and its product with the exact last ratio separately to multiples of $10^{-17}$ before averaging.
+
+For $c\le R$ [moments.py](moments.py) speeds up [the Catalan lower bound](../../flags/feedback.md). In that recurrence multiply the reciprocal-deficit increments by $(q-R)/4$ and floor to multiples of $1/D$ for $D=10^{14}$. This only decreases terms since all coefficients are nonnegative. Put $L=\operatorname{lcm}(1,\ldots,28+n)$. The order $k$ moment accumulator at step $j$ is stored with integer scaling $L^{n-j}D^k$. Each new denominator divides $L$. The checker retains orders zero through fourteen.
 
 ### Short vertices
 

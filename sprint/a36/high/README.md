@@ -15,9 +15,10 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 taskset -c 6 venv/bin/python sprint/a36/high/replay.py
 taskset -c 6 venv/bin/python sprint/a36/high/compare.py
 taskset -c 6 venv/bin/python sprint/a36/high/audit.py sprint/a36/high/certificates.csv -1
+taskset -c 6 venv/bin/python sprint/a36/high/sample.py
 ~~~
 
-Each printed endpoint passed the full checks in [contract.py](contract.py) when generated. The first command repeats them from the serialized coefficients. The second matches the serialized bounds to the printed table and compares them with a35. The third is a separate slower check of the coefficient transform on three sampled pairs of dimensions. It gives [this output](audit.log).
+Each printed endpoint passed the full checks in [contract.py](contract.py) when generated. The first command repeats them from the serialized coefficients. The second matches the serialized bounds to the printed table and compares them with a35. The third is a separate slower check of the coefficient transform on three sampled pairs of dimensions. It gives [this output](audit.log). The fourth command gives a [short replay](sample.log) of 286 dimensions covering all three multiplier formulas.
 
 [A separate implementation](../../a58/contractions.md) uses alternating series brackets and directly projects every spherical coefficient again at the largest contraction in each group. Its [inventory checker](../../a58/high_inventory.py) matches replay receipts to the exact inputs by digest. The [additional receipts](extra.log) here cover dimensions 11821 through 12169 using that implementation. The following command reconciles those receipts with the final bound table and checks the comparison of every printed decimal by exact fractions.
 

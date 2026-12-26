@@ -69,3 +69,35 @@ def optimize(n,p):
     print("search",n,p,res.success,res.nfev,res.message,res.fun/n**(1/3)+2.8,flush=True)
     print("vector",res.x,"rows",list(map(float,rows)),"w",list(map(float,w)),"ds",ds,flush=True)
     return rows,w,ds
+
+def precond(n,k):
+    from measure import cases
+    p,bb,ww,nu=cases[k]
+    base=np.array(bb,float)
+    alpha=base[-1]*(n-2*p-1)
+    J=int(alpha+5*alpha**.5+3)
+    J=min(int(n*base[-2]*.55),J)
+    shape=[7]*(p-2)+[0]
+    t=np.log(base)
+    fun=lambda v: grad(np.exp(v))
+    Hess=np.array([(fun(t+d)-fun(t-d)) for d in np.eye(len(t))*1e-6])*n/.000002
+    d,v=np.linalg.eigh(Hess)
+    scale=v/np.sqrt(np.maximum(.1,abs(d)))
+    def propose(vec):
+        rows=base*np.exp(scale@vec[:len(base)])
+        width=np.array(ww[:-1])*np.exp(.3*vec[len(base):-2])
+        r=(rows[-1]*n+.05)*np.exp(vec[-2]*.5/np.sqrt(alpha))
+        e=nu*np.exp(.4*vec[-1])
+        return rows,[*width,0],(J,r,e)
+    def f(vec):
+        rows,w,ds=propose(vec)
+        try:
+            v=score(n,n,rows,w,r=192,shape=shape,discrete=ds)
+            return (float(v.upper())-2.8)*n**(1/3)
+        except AssertionError:return 1e4+sum(vec*vec)
+    res=minimize(f,np.zeros(3*p-1),method="BFGS",options={"eps":1e-4,"gtol":1.e-3,"maxiter":40})
+    np.set_printoptions(precision=12)
+    rows,w,ds=propose(res.x)
+    print("search",n,p,res.success,res.nfev,res.message,res.fun/n**(1/3)+2.8,flush=True)
+    print("vector",res.x,"rows",list(map(float,rows)),"w",list(map(float,w)),"ds",ds,flush=True)
+    return rows,w,ds

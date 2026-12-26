@@ -144,16 +144,17 @@ class Last:
         z=[(j+(ONE if active else HALF)-self.x)/self.w for j in range(len(co))]
         return [sum(c*y**k for c,y in zip(co,z)) for k in range(n+1)]
 
-    def cost(self,m,c):
+    def cost(self,m,c,scale):
         # x=m a_p, last ordinate has unshifted integer j and centered length j+1/2.
-        s=zero
+        s=[zero]*5
         for j,t in enumerate(self.v):
             y=j+HALF
             shift=y-self.x
             delta=-shift**2/(2*m*A((self.x+shift/3)/m))
             delta+=y*(y.log()-1)+(2*pi).log()/2-R(factorial(j)).log()
-            s+=t*((c*shift+delta)/2).exp()
-        return 2*s.log()
+            y=t*((c*shift+delta)/2).exp()
+            for k in range(5):s[k]+=y*(scale*shift)**k/facts[k]
+        return zero,Poly(s)
 
 class Moment:
     def __init__(self,a,b,u,m,L,w,i,degree,shape,last):
@@ -272,19 +273,21 @@ def mesh(r,d):
     cells=[R(2*k+1-r,1)/r for k in range(r)]
     return [(z,(1-z*z)**d/beta(2*d,0).sqrt() if d else (pi*z/2).cos()) for z in cells]
 
-def transcost(x,m,c,w,r,d):
+def transcost(x,m,c,w,r,d,scale):
     assert w>1
     if d:
         norm=1+4*d/(3*R(4*d-1).sqrt()*beta(2*d,0)*w**2)
     else:
         norm=1+R("1.21")/(pi*w*(4*w*w-1))
-    val=zero
+    val=[zero]*5
     for z,cs in mesh(r,d):
         y=w*z
         B=m*A(x+(y+1)/(3*m))
         assert B>0
-        val+=cs*(c*y/2-y*y/(4*B)*(1-1/(8*B))).exp()
-    return w.log()+norm.log()+2*(val*2/r).log()
+        term=cs*(c*y/2-y*y/(4*B)*(1-1/(8*B))).exp()
+        for k in range(5):
+            val[k]+=term*z**k
+    return (w*norm).log(),Poly([v*(scale*w)**k*2/r/facts[k] for k,v in enumerate(val)])
 
 def dimension(a,b,u,m,L,w,B,r,shape,last):
     logpref=(pref(a)/pref([x+BOX/m for x in b],True)).log()
@@ -297,9 +300,22 @@ def dimension(a,b,u,m,L,w,B,r,shape,last):
     S=4/u[0]/(I0*L**3).sqrt()
     rem+=(1+(K0+K2.sqrt())*u[0]**2/(6*L**2)).log()
     rem+=(u[0]*S*S).log()
+    B1=m*A(a[0]+(B[0]+1)/(3*m))
+    assert B1>1
+    alpha=((1-1/(8*B1))/(4*B1)).sqrt()/u[0]
+    mg=Poly([(L*T0*alpha)**k/facts[k] for k in range(5)])
+    mg=(mg*Poly([(k+1)*(-2*alpha)**k for k in range(5)])).truncate(5)
     for i,x in enumerate(a[1:],1):
         c=(grad[i]-grad[0]*u[i]/u[0])/m
-        rem+=last.cost(m,c) if last and i==len(a)-1 else transcost(x,m,c,w[i],r,shape[i])
+        scale=-alpha*u[i]
+        if last and i==len(a)-1:
+            val,co=last.cost(m,c,scale)
+        else:
+            val,co=transcost(x,m,c,w[i],r,shape[i],scale)
+        mg=(mg*co).truncate(5)
+        rem+=val
+    total=mg[0]-2*mg[2]+12*mg[4]
+    rem+=2*total.upper().min(mg[0].upper()).log()
     return logpref+error+rem-(2*pi*m).log()/2
 
 def score(start,end,rows,widths,L0="8.264",r=128,verbose=False,shape=None,discrete=None):

@@ -201,3 +201,6 @@ stock in the displayed form and thereby fixes its dual. The parity identity
 then fixes both parity functions up to a common bit, which can be switched
 by translating by four along one axis. Only this isometric uniqueness
 conclusion uses Jaffe's classification as an external input.
+
+The [mixed parity result](MIXED.md) also bounds two arbitrary coordinate
+parity patterns when their Hamming distance is outside {8,16,24}.

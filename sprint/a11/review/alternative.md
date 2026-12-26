@@ -1,4 +1,4 @@
-# A sharp alternative for the number of good neighbors in E6 and E7
+# A sharp alternative for the number of good neighbors in dimensions five through seven
 
 Use separation $\sqrt2$ and count other sites within $3/2$ as neighbors. For any fixed $0\le\epsilon\le10^{-36}$, call a site good if it has all $N$ prescribed root neighbors within Euclidean error $\epsilon$ in some orthogonal frame. Other sites are bad.
 
@@ -11,7 +11,9 @@ Use separation $\sqrt2$ and count other sites within $3/2$ as neighbors. For any
 
 The bounds in bold are all attained even among periodic packings, for every indicated tolerance. In the high case every site has a prescribed star to tolerance $10^{-31}$ missing at most four or six positions respectively. Six omissions in $E_7$ have closed root neighborhood size at most 77. In the low case there is a uniform strict density gap. A packing without bad sites can satisfy the high-case statement vacuously.
 
-This refines the [degree-39](../../a47/stars/strong.md) and [degree-71](../../a47/stars/seven.md) proofs using their definitions, finite charts and propagation tests. The marked status of bad sites is changed below.
+For $D_5$ take $\epsilon\le10^{-85}$ and $B=19$. Either each bad site has at most **three** good neighbors and each good site at most ten, or every bad site with at least one good neighbor has at least **18**. The bounds three and 18 are both attained. A bad site with no good neighbors can coexist with a bad site attaining 18.
+
+This refines the [degree-19](../../a48/tolerance5.md), [degree-39](../../a47/stars/strong.md) and [degree-71](../../a47/stars/seven.md) proofs using their definitions, finite charts and propagation tests. The marked status of bad sites is changed below.
 
 ## Five good neighbors in E6
 
@@ -56,7 +58,38 @@ In the latter case repeat the finite propagation chart starting at $p$ with $y$ 
 
 In the low case the [ordered pair estimate](../../a48/density.md) gives coefficients $2653/59$ and $2485/31$, below 49 and 92 respectively. The [Fourier bound](../../a48/low.md) gives the strict gap. The high-case stars give the sharp density bound and mean-error estimate as before.
 
-## Examples attaining both endpoints
+## The five-dimensional exception
+
+Call a site distinguished if it is good with at least 11 good neighbors or bad with at least four. In the absence of distinguished sites the first alternative holds. Otherwise use the nonempty $A$ of distinguished sites and their good neighbors from [the five-dimensional reduction](../../a48/tolerance5.md). Each site in $A$ has 37 prescribed neighbors in $A$ to tolerance $10^{-80}$. Thus a bad site in $A$ has at least $37-19=18$ good neighbors. Every good site in $A$ has all its physical neighbors in $A$, and every good neighbor of a bad site in $A$ belongs to $A$.
+
+We show that every good site is in $A$. Suppose $y$ is a good site outside. Then **no site of $A$ lies within $3/2$ of $y$**. Use [the reference set and cross assignment](../../a48/cross.md), with $\delta=10^{-50}$ and $\tau=10^{-32}$. Choose a chart about an anchor within three of $y$. The same chart is used for $y$, its neighbors and all nearby assignments and crosses. These comparisons use labels within 15 of the anchor, well inside the radius-50 validity region.
+
+The label $z$ assigned to $y$ is vacant, since $y$ is within $\sqrt{5/4}+\delta$ of its representative. Every vacancy has an occupied neighbor. Hence the assignment displacement exceeds $\tau$, since otherwise a site in $A$ would be within $\sqrt2+2\delta+\tau<3/2$. The assigned label belongs to a vacant cross $K=c+\{\pm e_i:1\le i\le5\}$. All neighbors of its vertices outside the cross are occupied by $A$, including all labels of squared norm three about $c$. The cross estimates give $\|x\|<1.001$ for $x=y-c$. Take signed coordinates $x=(a,b,h,d,f)$ in decreasing nonnegative order.
+
+The label $c+(1,1,1,0,0)$ is occupied. Consequently
+$$
+ (1-a)^2+2-2(b+h)+b^2+h^2+d^2+f^2 > (1.5-\delta)^2>2.249.
+$$
+Since $b<1$ and $h<2/3$ by the norm bound, $2(b+h)-b^2-h^2-d^2-f^2\ge2b-b^2\ge0$. This gives $a<0.502$. If $a\ge1/4$, then $2b-b^2<0.75^2-0.249$, giving $b<0.18$ and hence $\|x\|^2<0.4$. If $a<1/4$ this follows directly. We also obtain
+$$
+ 2(a+b+h)<0.751+\|x\|^2 .
+$$
+
+Consider any neighbor $y'$ of $y$ within $\sqrt2+10^{-85}$. Its assigned label is vacant as well. If the assignment displacement is below $\tau$, a label outside $K$ has norm at least $\sqrt5$ about $c$, since all lattice labels have odd squared norm there and the triples are occupied. This would give distance from $y$ at least $\sqrt5-\sqrt{0.4}-\delta-\tau>3/2$. Otherwise the assigned label belongs to a vacant cross $K'$ of center $c'$ with $\|y'-c'\|<1.001$.
+
+Distinct vacant crosses here are disjoint. At a shared vertex each would have to use the same eight adjacent vacant directions, which determine its center. They have no adjacent vertices either. Write $D=c'-c$ for the center difference. If the crosses differ, $D$ is a nonzero lattice vector and the two largest absolute coordinates $a',b'$ satisfy
+$$
+ \|D\|^2\ge\max(4a',2+2a'+2b').
+$$
+Indeed the shortest distance between cross vertices is at least two, so compare vertices on the same axis and then on different axes. By [integer enumeration](endpoints.py) either $\|D\|^2\ge10$ or its absolute coordinates sort to $(2,1,1,1,1)$. In the former case $\|y-y'\|\ge\sqrt{10}-\sqrt{0.4}-1.001>3/2$. In the latter,
+$$
+ D\cdot x\le2a+b+h+d+f\le2(a+b+h)<0.751+\|x\|^2.
+$$
+Thus $\|D-x\|^2>8-1.502-0.4=6.098$, and $\|y-y'\|>\sqrt{6.098}-1.001>\sqrt2+10^{-85}$.
+
+It follows that every such neighbor is assigned to $K$. Injectivity gives at most nine, contradicting the 40 required at $y$. Hence all good sites are in $A$. All their neighbors are in $A$ as well, proving the claimed bound of 18 for bad sites with a positive number of good neighbors.
+
+## Examples attaining all six endpoints
 
 Write $R$ for the roots and $\Lambda$ for the lattice. In simple-root coefficients take the rows of the corresponding matrix as a set $Z$ of roots, using edges $13,24,34,45,56$ and also $67$ in dimension seven.
 $$
@@ -83,3 +116,10 @@ $$
 They have precisely the same bad sites, namely $D=(Z+R)\setminus Z$. In either subset of the lattice, a site is good exactly when it retains all root neighbors, since the next lattice distance is two. All sites of $Z$ are good in $Y_-$, and all sites outside $Y_-$ are good in $Y_+$. Each site in $D$ has a root neighbor in $Z$ and another outside $Y_-$ by [direct counting](endpoints.py), so is bad in both. The [counts](endpoints.log) also verify that no site has bad degree above the respective cap.
 
 In both dimensions the origin belongs to $D$. Its counts of neighbors in $Z,D,\Lambda\setminus Y_-$ are respectively $(4,39,29)$ and $(6,71,49)$. Thus the low and high bounds are both attained. For periodic examples repeat the finite set $Y_-$ or the deletion $Z$ at translations by $20\Lambda$. The modified sets and their one-step neighborhoods have radius at most $3\sqrt2$ about their centers, so these copies do not interfere.
+
+
+In dimension five take the odd-sum translate of $D_5$ as $\Lambda$, with Cartesian
+$$
+ Z=\{\pm e_i:1\le i\le5\}\cup\{(3,3,1,0,0)\}.
+$$
+Use the same $Y_-,Y_+,D$ as above. The [same enumeration](endpoints.log) gives maximum bad degree 19 for both packings. At $p=(1,1,1,0,0)$ the three neighbor counts are $(3,19,18)$. As before the examples extend periodically, now with periods $20\mathbb Z^5$, since even the outermost modified positions and their neighbors lie within eight of their center. In $Y_+$ one may additionally insert the origin in each period. Its minimum distance to the surviving lattice sites is $\sqrt3>3/2$. This gives a bad site with zero good neighbors while leaving the counts at $p$ unchanged.

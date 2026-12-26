@@ -112,4 +112,3 @@ if __name__ == "__main__":
     points = shell().astype(np.int64)
     for dimension in (19, 20, 21):
         verify(points, np.array(data[str(dimension)], dtype=np.int64))
-

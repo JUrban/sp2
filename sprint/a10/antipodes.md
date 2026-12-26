@@ -130,4 +130,3 @@ the normal rows gives the profile lattice with Gram matrix $G$ as
 generator matrix. Thus the accepted periods generate $P$. A nontrivial
 character must be nontrivial on one of them, contradicting the tested
 edge equations. This proves property 2 on each component.
-

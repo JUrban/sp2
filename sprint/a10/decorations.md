@@ -191,4 +191,3 @@ at least four since the nearest squared distance to the core is at least
 $5-2|t|+t^2$. Theorem 4 gives a sharp local center density bound
 $9/256$ for each such model with no rigidity required of the added
 coset. The condition remains local to one model with fixed $i,t$.
-

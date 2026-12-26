@@ -165,4 +165,3 @@ ball, match each approximating point to its nearby limiting point
 in a slightly larger ball. This assignment is injective by separation,
 with errors tending to zero, contradicting the chosen violation at zero.
 Theorem 2 now proves the claim.
-

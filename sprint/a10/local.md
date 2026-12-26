@@ -361,4 +361,3 @@ of the model contact graph fills the entire model. No other point can
 occur, since $H$ exceeds the covering radius and all the actual
 neighborhoods in these balls have already been accounted for.
 This proves Theorem 2.
-

@@ -60,4 +60,3 @@ def two_edge_tree(p, candidates, equations, n):
             return None
     assert not spaces
     return count
-

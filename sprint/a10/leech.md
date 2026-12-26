@@ -186,4 +186,3 @@ same across all words. The differences between these lists represent
 all classes of the period lattice modulo $4D_{20}$ by the residue
 description in §1. Hence $\chi$ is trivial on the whole period lattice,
 a contradiction. This finishes property 2 and the proof.
-

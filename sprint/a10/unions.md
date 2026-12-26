@@ -137,4 +137,3 @@ contacts. Each such component has the density of a single part.
 If these densities agree, there can be at most as many components as
 in $X$ by the counting bound applied to their union. Equality in the
 total density then gives exactly that many.
-

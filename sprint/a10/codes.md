@@ -471,4 +471,3 @@ take the coefficient of $\sigma_i$ by averaging against that sign.
 The right side gives zero since deleting $i$ from the four-set leaves
 a three-set, neither a singleton nor its complement in $S$. This
 contradicts activity of $i$. Thus property 2 holds for each bank.
-

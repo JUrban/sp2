@@ -103,4 +103,3 @@ respective lattice densities under arbitrary locally embedded subsets
 with small positive errors. In dimensions 5–7 the earlier
 [approximate root theorem](../../geometry/stability.md) gives other
 conditions allowing some unconstrained neighborhoods.
-

@@ -4,13 +4,13 @@ from window import q, ctx, constants, d
 if not __debug__:
     raise RuntimeError("Enable assertions")
 ctx.prec = 160
-N0 = 10**10
+N0 = 10**9
 w = q(1)/N0
-h = q('.00047')
+h = q('.00101')
 g0,g1 = q('.060'),q('.078')
 smax = q('.253')
 a,b = q('2.15'),q('.42')
-rmax = q('.000051')
+rmax = q('.000057')
 
 
 def root():
@@ -23,7 +23,7 @@ def root():
     assert 3+q.pi()**2*smax<6
     assert a/b<q('5.2') and 6*a<27 and (a/b)**2<27
     assert 12*a*b+4*a*a/b<70
-    assert (70*h+27)*(q('5.2')*h).exp()-27<q('.11')
+    assert (70*h+27)*(q('5.2')*h).exp()-27<q('.24')
     assert (12*28+(smax+12*h*h)*28**2/4)*h*h<q('.001')
     assert 4*4/(1+2*g1)**3-6*h-smax*28>q('2.401')
     count = [0]
@@ -34,7 +34,7 @@ def root():
         for i in range(8):
             x = g0 + (g1-g0)*q(i).union(q(i+1))/8
             s = constants(x)[1]
-            if not 4*t/(1+2*x)**3-6*h+s*(c-q('.11'))>q('2.401'):
+            if not 4*t/(1+2*x)**3-6*h+s*(c-q('.24'))>q('2.401'):
                 assert depth<24,(l,r,x,c)
                 mid = (l+r)/2
                 cover(l,mid,depth+1)
@@ -48,26 +48,34 @@ def root():
 def low():
     assert g0-w>q('.05999')
     assert g0-rmax-4*w>q('.059')
-    assert q('.108')*h<rmax
-    assert q('.108')-4*h*h>q('.10799')
+    assert q('.056')*h<rmax
+    assert q('.056')-h*h>q('.05599')
     assert 3/q('.2')+3+400*rmax<20
-    assert q(2)/(1-20*rmax)<q('2.01')
+    assert 1-20*rmax>q('.5')
     # r*(S-A) lower bound.
-    gap = q('2.4')*q('.10799')
-    assert gap>q('.259')
-    extra = q('2.01')*smax/q('.75')*(-1-q('.75')*q('.259')/smax).exp()
-    assert extra<q('.117')
-    assert gap-smax*(q('.5')+20*rmax)-q('.117')-q('.001')>q('.01')
+    gap = q('2.4')*q('.05599')
+    assert gap>q('.1343')
+    # Mixed moment. Shift each bridge one level up and down.
+    assert (1/q('.059')+1)/2<9
+    assert (2+2/q(10000))*9<19
+    assert (q(19)*rmax).cosh()<1+200*rmax**2
+    assert (1+4*w)*(1+8*w)/(1-4*w)<1+20*w
+    assert 1/(1-3*w)<1+4*w
+    assert (1+20*w)*(1+200*rmax**2)<1+30*w+500*rmax**2
+    assert smax.sqrt()/q('.45')<q('1.2')
+    loss = q('1.2')*(64*rmax+6*h*h)*(q('.25')+40*rmax+500*q('.056')**3)
+    assert loss<q('.002')
+    assert 2*(gap-smax*(q('.5')+20*rmax)-q('.001'))-q('.002')>q('.01')
     # Tail beyond S+64r/n.
-    assert q('.10799')/h**2>10000
+    assert q('.05599')/h**2>10000
     assert 16+q(8)/10000<q('16.001')
     p = q('16.001')/q('.2')
     m = 64/smax
     assert 2*p+p*p*rmax<m-80-80*m*rmax
     # 4 sqrt(r) exp(-80r^2/n) < .001/r.
-    z = q('80')*q('.10799')**2
+    z = q('80')*q('.05599')**2
     assert z/h>3
-    assert 4*(q('.108')**(q(3)/2))*N0*(-z/h).exp()<q('.001')
+    assert 4*(q('.056')**(q(3)/2))*N0*(-z/h).exp()<q('.001')
     # j M = S/(2-S) M + 1.03r
     assert 2/((2-smax)*(2-smax-64*rmax))<q('.67')
     assert q('.67')*64*q('.00068')<q('.03')
@@ -77,12 +85,13 @@ def low():
     # R(1)<6h_k
     assert ((1+g0)/g0).sqrt()<5
     assert 6*36*4*20/(q('.45')*q('.01')*q('.2'))<10**8
-    print("PASS moment, negative part, tail, tilt, quotient and degree")
+    print("PASS moment, mixed moment, tail, tilt, quotient and degree")
 
 
 def gains():
-    for N,c in [(10**10,'.000041'),(2*10**10,'.000058'),(10**11,'.000086'),
-                (10**12,'.000106'),(10**13,'.000116'),(10**15,'.000122'),
+    for N,c in [(10**9,'.000032'),(2*10**9,'.000051'),(5*10**9,'.000070'),
+                (10**10,'.000081'),(2*10**10,'.000090'),(10**11,'.000104'),
+                (10**12,'.000115'),(10**13,'.000120'),(10**15,'.000123'),
                 (10**18,'.000124')]:
         count = [0]
         def one(l,r,depth=0):
@@ -91,7 +100,7 @@ def gains():
             s = constants(x)[1]
             v = (s-q('.00012')).log()
             gain = (mu-q(8)/N)*(s/(2-s)*v+((2-s)/d).log())
-            gain += q('1.03')*q('.108')*v/q(N)**(q(1)/3)
+            gain += q('1.03')*q('.056')*v/q(N)**(q(1)/3)
             gain -= (10**8*q(N)**(q(3)/2)).log()/N
             if gain>q(c):
                 count[0] += 1

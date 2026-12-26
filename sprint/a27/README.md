@@ -1,6 +1,18 @@
 # Independent audit of the angular exponent proof
 
-**Verdict.** I found no mathematical or numerical error in [exponential.md](../a06/exponential.md) or its [explicit constants](../a06/explicit.md), as of 207978d. The proofs give a strict exponential improvement over the stated Jacobi endpoint for every fixed positive degree ratio, with a saving of at least $10^{-9}$ in natural logarithms for the specified interval. Neither the threshold dimension nor a comparison to the best known bounds follows. The comparison with a particular exponent matters here. See [the separate review of earlier approaches](../a23/README.md).
+**Verdict.** I found no mathematical or numerical error in [exponential.md](../a06/exponential.md) or its [explicit constants](../a06/explicit.md), as of 207978d. The proofs give a strict exponential improvement over the stated Jacobi endpoint for every fixed positive degree ratio, with a saving of at least $10^{-9}$ in natural logarithms for the specified interval. The original asymptotic proof left the threshold dimension open. The [later a06 papers](#later-a06-updates) and the independent variants below give effective bounds. These results concern a specific classical exponent. See [the separate review of earlier approaches](../a23/README.md).
+
+## Main new results
+
+On $.060\le k/n\le.078$ the following comparisons have the form $A(n,s)<e^{-cn}K_{k-1}(1)$, with the indicated threshold and a larger $c$ available at higher dimensions. Here $s_0$ is the largest root of $K_{k-1}$, $\tau$ that of $H_k$, and $\sigma=2\sqrt{(k/n)(1+k/n)}/(1+2k/n)$. Thus $s_0<\tau<\sigma$.
+
+| Proof | Angle parameter $s$ | First dimension | Saving $c$ there |
+|---|---|---:|---:|
+| [Short interval of harmonics](slide.md) | $\tau$ | $10^6$ | .000054 |
+| [Sine coefficients](sine.md) | $\sigma$ | $10^7$ | .000034 |
+| [Exact a06 base multiplier](fixedbase.md) | $\tau$ | $10^9$ | .000032 |
+
+All use [the analytic inequalities](window.md) with finite perturbation bounds. The sine and exact-base variants give limiting rates below $.401158178$ bits for kissing and $-.599242428$ bits for packing. Separately, [the sharp sublinear theorem](law.md) resolves the optimal leading constant for the a06 base as multiplier degree grows to infinity but remains $o(n)$. These are mathematical proofs with interval computations for explicit constants. I did not machine-formalize the analytic arguments.
 
 ## Scope and reproducibility
 
@@ -103,4 +115,4 @@ I also reviewed the following additions through 9e6ed60. No gap found.
 
 [Localization of a Jacobi matrix eigenvector](slide.md) gives a stronger bound specifically for the endpoint. It saves $.000054$ nats per dimension from dimension $10^6$ onwards. Sliding a sine vector across the full leading Jacobi matrix keeps the loss of the shortened interval below $O(n^{-2/3})$ with an explicit constant.
 
-[Explicit multipliers on the exact a06 base](fixedbase.md) now give the limiting sine rate as well. They use degree below $.0045 n$, and save $.000041$ nats per dimension from $10^{10}$ onwards, reaching $.000124$ from $10^{18}$. The finite proof uses an explicit $2.4 n^{-2/3}$ lower bound on the gap between the limiting squared angle and the squared largest zero of $H_k$ at the same degree ratio.
+[Explicit multipliers on the exact a06 base](fixedbase.md) now give the limiting sine rate as well. They use degree below $.0045 n$, and save $.000032$ nats per dimension from $10^9$ onwards and $.000081$ from $10^{10}$, reaching $.000124$ from $10^{18}$. The finite proof uses an explicit $2.4 n^{-2/3}$ lower bound on the gap between the limiting squared angle and the squared largest zero of $H_k$ at the same degree ratio.

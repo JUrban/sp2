@@ -33,13 +33,17 @@ Run from the root with Python, python-flint and NumPy.
 venv/bin/python sprint/a08/verify_global.py
 ```
 
-[Replay log](global.log). The proof below follows [Li's flag comparison][signs] and [his angular calculation][cells]. The change is a stronger reciprocal estimate for the deletion probabilities, used at all three stages, together with a new angular polynomial bound and fitted prices. We work directly in cropped Voronoi cells, which also gives one formula for all sizes of sphere-terminated flags.
+[Replay log](global.log). The optional [coefficient search](search.py) uses SciPy's HiGHS interior point solver to fit the radial and price polynomials jointly. It adds constraints at failed Bernstein coefficients, then freezes the radial polynomial and minimizes the change in the prices. Running `venv/bin/python sprint/a08/search.py` reproduced [the certificate](certificate.json) byte for byte as `candidate.json` in this directory. The SciPy warning that the option `run_crossover` is passed to HiGHS verbatim is expected. Search iterates may vary by platform. Verification is separate and exact.
+
+The proof below follows [Li's flag comparison][signs] and [his angular calculation][cells]. The change is a stronger reciprocal estimate for the deletion probabilities, used at all three stages, together with a new angular polynomial bound and fitted prices. We work directly in cropped Voronoi cells, which also gives one formula for all sizes of sphere-terminated flags.
 
 ## From volumes to flags
 
 Apply [§1 of the pointwise argument](README.md#1-partition-and-angles) separately to each center, with $V=8$, $A=8+24B$, and the new $B$ of (G). The score for a flag in a facet, divided by its volume, remains $\phi=\mathbb E K(s,q)$ with these constants. The truncated cells partition the union up to null sets. Their scores sum to the left side minus the right side of (G). Initial spherical pieces already have nonnegative score.
 
 For a terminal vertex in the open ball the $5!$ flags at that vertex in all cells form the circumcentric subdivision of the five-site Delaunay simplex. To see the volume weights, cone that simplex from its circumcenter, then each facet from its own center, and continue. At each step the relative weights of deleting a site are the barycentric coordinates of the circumcenter by the pyramid formula. The same issue for a flag ending on the sphere after a tetrahedron is simpler. The two possible endpoints are on the perpendicular to the tetrahedron through its center. For each endpoint belonging to the truncated cells of these four sites, every order of their flags occurs by the interior-pivot argument of §1. They are exactly the cones to that endpoint on the circumcentric subdivision of the tetrahedron. Hence the same successive deletion weights apply, starting at four sites. Extra ties at the spherical endpoint affect none of the flags before that step. For flags with at most three sites we will use a direct sign.
+
+**A further positive term.** Put $\eta=10^{-6}$. In fact we may add $\eta\sum_f |f|\,D_f$ to the right of (G), where $f$ ranges over the branches of this partition. For an initial spherical branch take $D_f=1$, since its score ratio $1-A/(2\pi^2)$ exceeds $\eta$. For a facet branch take $D_f=s+m+t+r$ with the four nonnegative variables defined below. This gives a volume-weighted error bound for the radii, even without any assumption about the number of neighboring sites.
 
 ## A stronger deletion estimate
 
@@ -88,7 +92,7 @@ $$
 $$
 The certificate below proves, for nonnegative polynomials $\lambda,\mu,\nu$,
 $$
- \phi\ge \lambda(m,t,r)\delta_1 + \mu(t,r)\delta_2 + \nu(r)\delta_3.\tag{4}
+ \phi-\eta(s+m+t+r)\ge \lambda(m,t,r)\delta_1 + \mu(t,r)\delta_2 + \nu(r)\delta_3.\tag{4}
 $$
 This is used for four or five sites. On deleting a site from a triangle $F$, $s$ is precisely the remaining edge excess. Thus (3) discards the first term in the average, while (2) replaces $s+m$ by $U_F$ in the other two. Now average over deletions from the tetrahedron $T$. Equation (3) discards the second term while (2) replaces $U_F+t$ by $U_T$. For five sites the remaining term has nonnegative mean by (3) again, since $1-r=\kappa_5(d)$. For four sites $d=2$, so $L_5(2,c)=2t^3\ge0$ and the remaining term is nonnegative outright. This proves the required average sign in each group.
 
@@ -106,7 +110,7 @@ The derivative of the angular term $-J(0,q)$ is $2\int_0^1z^4/(1+qz^2)^3\,dz$. U
 
 The next checks give
 $$
- K(s,q)-K(0,q)\ge sG(s,q),\qquad G(s,q)\ge0.
+ K(s,q)-K(0,q)\ge sG(s,q),\qquad G(s,q)\ge\eta.
 $$
 Use the scalar envelopes $B_5,W_5$ from [Li's Table 1][cells]. The checker verifies $(1+x)^3 B_5(x)\le2$ on $[0,1]$ and $(1+x)(1+h x)^3 W_5(x(2+x))\le1$ on $[0,h]$ with $h=0.414214>\sqrt2-1$. Thus $W_1(s)\ge (1-s)^3W_5(s)$ by the rationalization in the local certificate. Moreover
 $$
@@ -119,13 +123,13 @@ $$
  \phi\ge\Psi:=\mathbb E[P(3q-2)-P(3q_0-2)+sG(s,q)]
    -\varepsilon(m/3+t/6+r/15),
 $$
-since $\mathbb E|q-q_0|\le m/3+t/6+r/15$. The expectation uses the multinomial identity in §5 of the local proof. When $c=d=2$ the univariate polynomial $\Psi(0,m,1,0)$ is nonnegative by direct verification, sufficient for two and three sites since $G\ge0$.
+since $\mathbb E|q-q_0|\le m/3+t/6+r/15$. The expectation uses the multinomial identity in §5 of the local proof. When $c=d=2$ the univariate polynomial $\Psi(0,m,1,0)$ is at least $\eta(1+m)$ by direct verification, sufficient for two and three sites since $G\ge\eta$.
 
 For (4), the six consecutive blocks in `multipliers` are tensor Bernstein coefficients, with degrees given by `shape` and the last index varying fastest. All are nonnegative. Multiply the first three polynomials by the $\delta_i$ and the other three by the respective quantities
 $$
  3m-(2+m)s,\qquad 4t-(3+t)m,\qquad 5(1-r)-(5-r)t .
 $$
-These are nonnegative by the three successive face inequalities in §1. The checker subtracts all six products from $\Psi$ and proves the difference nonnegative throughout the unit four-cube. The first three blocks have exactly the variable dependence needed for the successive averages. This completes the proof of (G).
+These are nonnegative by the three successive face inequalities in §1. The checker subtracts all six products from $\Psi-\eta(s+m+t+r)$ and proves the difference nonnegative throughout the unit four-cube. The first three blocks have exactly the variable dependence needed for the successive averages. This completes the proof of (G).
 
 [li]: https://hexagonmath.org/pdf/2612.02146v1
 [count]: https://github.com/Felpix-Studios/sphere-packing/blob/7c17998e895690854512d486e44a824a00c4ee59/preprints/D4/latex/sections/local.tex

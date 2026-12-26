@@ -7,7 +7,7 @@ from scipy.ndimage import maximum_filter
 from scipy.special import eval_gegenbauer
 from scipy.optimize import minimize
 from scipy.sparse import csc_matrix, eye, vstack
-import fast,re
+import fast,re,os
 from export import export,check_pair
 from certificate import triple_input
 
@@ -58,9 +58,10 @@ class BV:
             q=np.r_[q,np.where(i==j,reg,0.)]
         q[2*d]=900
         self.q=q
-        tag=HERE/f'scan_{n}_{d}_{self.kmax}.so'
+        tag=HERE/f'scan_{n}_{d}_{self.kmax}_{os.getpid()}.so'
         subprocess.run(['c++','-O3','-march=native','-fPIC','-shared',f'-DN={n}',f'-DD={d}',f'-DKMAX={self.kmax}',str(HERE/'scan.cpp'),'-o',str(tag)],check=True)
         self.lib=ct.CDLL(str(tag))
+        tag.unlink()
         self.lib.evaluate.argtypes=[ct.c_void_p,ct.c_void_p,ct.c_double,ct.c_void_p]
         self.lib.evaluate.restype=ct.c_double
         self.lib.grid.argtypes=[ct.c_int,ct.c_void_p,ct.c_void_p,ct.c_double,ct.c_void_p]

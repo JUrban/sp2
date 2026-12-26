@@ -24,11 +24,7 @@ def edge(n, x, y, z, k, m):
     assert U > 0 and V > 0
     return isqrt((U << 144)//V)
 
-def certify(n,k,m,v):
-    """v maps distinct (i,j,h) tuples to positive integers."""
-    ctx.prec = 150
-    assert all(type(u) is int for u in (n,k,m))
-    assert n >= 8 and k >= m >= 0 and type(v) is dict and v
+def dimensions(n,k,m,v):
     @lru_cache(None)
     def harmonic(N,t):
         return A.bin_uiui(N+t-3,t)*(2*t+N-2)/(N-2)
@@ -38,8 +34,26 @@ def certify(n,k,m,v):
         return (harmonic(n-2,j)*harmonic(n-4,h)
                 *((j-h+1)*(j+h+n-5))/((j+1)*(j+n-5)))
 
-    total = norm = 0
     root = A(0)
+    for (i,j,h),a in v.items():
+        assert all(type(u) is int for u in (i,j,h,a))
+        assert i >= k >= j >= m >= h >= 0 and a > 0
+        num = (i-j+1)*(i+j+n-3)*(i-h+2)*(i+h+n-4)
+        den = (i+1)*(i+n-3)*(i+2)*(i+n-4)
+        D = harmonic(n,i)*last(j,h)*num/den
+        root += a*D.sqrt()
+
+    rank = (harmonic(n-1,k)*harmonic(n-3,m)
+            *((k-m+1)*(k+m+n-4))/((k+1)*(k+n-4)))
+    return root,rank
+
+def components(n,k,m,v):
+    """v maps distinct (i,j,h) tuples to positive integers."""
+    ctx.prec = 150
+    assert all(type(u) is int for u in (n,k,m))
+    assert n >= 8 and k >= m >= 0 and type(v) is dict and v
+    root,rank = dimensions(n,k,m,v)
+    total = norm = 0
     for (i,j,h),a in v.items():
         assert all(type(u) is int for u in (i,j,h,a))
         assert i >= k >= j >= m >= h >= 0 and a > 0
@@ -50,13 +64,10 @@ def certify(n,k,m,v):
                         (v.get((i,j,h+1)),z,x,y)]:
             if b is not None:
                 total += 2*edge(n,p,q,r,k,m)*a*b
-        num = (i-j+1)*(i+j+n-3)*(i-h+2)*(i+h+n-4)
-        den = (i+1)*(i+n-3)*(i+2)*(i+n-4)
-        D = harmonic(n,i)*last(j,h)*num/den
-        root += a*D.sqrt()
+    return root,rank,total,norm
 
-    rank = (harmonic(n-1,k)*harmonic(n-3,m)
-            *((k-m+1)*(k+m+n-4))/((k+1)*(k+n-4)))
+def certify(n,k,m,v):
+    root,rank,total,norm = components(n,k,m,v)
     # u/w is a lower bound for the Rayleigh quotient. p/q is s.
     u,w = total,norm<<72
     p,q = (n+2)*u-2*w,n*w

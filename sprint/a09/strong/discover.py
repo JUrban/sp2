@@ -181,7 +181,7 @@ class BV:
             new=self.peaks(K,z,180)
             vmax=self.scan(K,new).max(initial=-1)
             print(it,'new',len(new),vmax,'pairs',len(x),vo,'total',round(time.time()-start,1),flush=True)
-            tx=np.unique(np.vstack([tx[y>2e-5],new]),axis=0)
+            tx=np.unique(np.vstack([tx[y>2e-6],new]),axis=0)
             np.savez(out,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
             if vmax<-self.tm*.03 and vo<-self.pm*.5:
                 w=export(out+'.npz',out+'.json')

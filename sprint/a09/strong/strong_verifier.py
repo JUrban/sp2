@@ -51,5 +51,5 @@ if __name__=='__main__':
     with TemporaryDirectory() as tmp:
         exe=Path(tmp)/'bv3'
         compile_checker(exe)
-        for n in list(map(int,sys.argv[1:])) or [9]:
+        for n in list(map(int,sys.argv[1:])) or [9,10,11,12]:
             verify(n,exe)

@@ -3,7 +3,7 @@
 The [verifier](strong_verifier.py) checks strict upper bounds on occupied volume fraction for arbitrary congruent ball packings. Run from the repository root with a C11 compiler and python-flint. The [log](replay.log) shows the results.
 
 ~~~sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 4 venv/bin/python sprint/a09/strong/strong_verifier.py 9
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 4 venv/bin/python sprint/a09/strong/strong_verifier.py
 ~~~
 
 ## Geometry of the near-neighbor graph

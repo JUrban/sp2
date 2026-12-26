@@ -75,7 +75,7 @@ def kernels():
         J=282/(m*v**3).sqrt()
         if v<Q(".01"):
             J=(Q("1.67")+300*(v*v+Q("1e-6")).sqrt())/(m*v**3).sqrt()+300/m.sqrt()
-        scale=Q("1.01") if v<Q(".1") else Q(9)
+        scale=Q("1.01") if v<Q(".01") else Q(9)
         tail=(scale+1)*(-g*Q("1e-6")*q**2).exp()/(g*Q(".001")*q)
         tail+=scale*(-Q(".008")*Q("1e-4")*q**2).exp()/(Q(".008")*Q(".01")*q)
         assert Q(".0005")*q**2>(18*q*10**6).log()

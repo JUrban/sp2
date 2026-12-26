@@ -59,7 +59,6 @@ $$
 $$
 Thus $x$ decreases from the larger cosine to the smaller and remains in $[1-T/2,c]$. Sturm signs $H,H',4kH-(4T-1)H'>0$ make $y^k H(x(y))$ increasing. The original interpolation at fixed total and product is also valid with its larger factor $5T-2$. Opposite ordering gives nonpositive covariance with $x_y-1/2$, and the latter has nonpositive mean by concavity of cosine for acute angles. All angles are acute since $T<2$. The remaining term $p(1/2)\sum y^k$ is negative.
 
-
 A variance correction is available for any such power. Put $q_i=a_i^{-k}$ for squared displacements $a_i$, $W=\sum_i q_i$, $V=\sum_i q_i(1-q_i)$ and $A_1=\sum_j a_j^{\rm harm}$. The retained-count expectation of $M(M-N)$ is $W^2-NW+V$. The retained sum of the harmonic kernel including its diagonal has expectation
 $$
    \sum_{i,j}q_i q_j A(x_{ij})+A_1V\ge A_1V.
@@ -85,7 +84,6 @@ $$
 $$
 Since $1-(s'_i)^2\ge(2\lambda-\lambda^2)(1-q_i)$, multiplying by $q_i$ and summing adds $(2\lambda-\lambda^2)F(1,1,1)/N$ to $\gamma$. Symmetrizing the other term replaces $f(x)$ by $F(x,x,1)+2\lambda F(1,x,x)$. The checker proves positivity of this shifted polynomial by Sturm on $[-1,c]$ before using it in the same argument. With `discard_diagonal` it drops the verified nonnegative pair correction but retains the gain in $\gamma$. In mixed files ordinary unweighted caps use the original proof unchanged. The $F(1,1,1)$ used in $\gamma$ is the unshifted diagonal at one.
 
-
 ## Joint angular and BV3 sign
 
 For the optional [a02 joint argument](../../a02/bv3/JOINT.md) let $A_{\rm sh}$ denote the short angular polynomial, $B_{\rm sh}=A_{\rm sh}(1)$, $h$ the amplitude and $C$ the origin cost. One weighted cap of cost $D$ can consume a part of the angular distinct-neighbor sum. Denote its ordered wedge sum by $U$ after any diagonal correction. The local inequality reads
@@ -102,6 +100,12 @@ $$
  \frac D{r^2N^2} q(a)q(b)\,[p(x)+\lambda A_{\rm sh}(x)]\le0 .
 $$
 Each such triangle can be removed entirely. All other triangles satisfy the usual separate sign checks. Independent charges on the nested shells keep their own inequalities.
+
+Several weighted caps can share the angular sum. In this case check
+$$
+   B_{\rm sh}^2\sum_i \frac{\lambda_i D_i}{r_i^2 N_i^2}\le C h^2.
+$$
+For each cap allocate its fraction of the angular distinct-neighbor sum, namely $\lambda_i D_i B_{\rm sh}^2/(r_i^2N_i^2 C h^2)$. The preceding proof applies separately to each fraction. The remaining nonnegative fraction uses the original angular proof. This also covers zero fractions and works for different split cosines $z_i$.
 
 ## Independent checks on each cap
 
@@ -131,20 +135,38 @@ where $X,Y,Z$ correspond to the longest, middle and shortest opposite sides. The
 
 For three short sides, $Z<0$ implies $Y<0$ by the short polynomial's sign below $1/2$ and monotonicity above it. Otherwise it suffices to check scale one whenever the bracket is positive. At this scale the checker multiplies by $e^{\Phi(v)}$ to check $e^{\Phi(v)}X+e^{\Phi(u)}Y+Z$ by interval values and gradient enclosures on rectangles within linear profile pieces. For mixed cases the checker bounds $Y+e^{\Phi(t)-\Phi(tu)}\max(0,Z)$ from above using the smallest possible scale in a rectangle, then bounds its positive part times the outer exponential. The cosine extrema are at rectangle corners. This keeps the two ratios coupled with the correct signs.
 
-Normalized Laguerre polynomials are constructed directly using the monomial coefficient $(-1)^i\binom ji/(n/2)_i$ and alternate degree signs for the Fourier polynomial. For either unbounded ray shift the endpoint to zero and clear denominators. Nonnegative coefficients with positive constant suffice. Otherwise substitute $1+2x$ in the polynomial and its coefficient reversal, covering $[1,\infty)$ and $[0,1]$ recursively. For finite radial pieces split at every knot and charge cutoff. Multiply the allowance minus the test function by $e^{s_0 v/2}$. For each charge the resulting term is proportional to $v^{-k}e^{s_0v/2}$, a positive log-convex function. Use its affine lower tangent at the midpoint. This leaves two exponentials and a polynomial. In local coordinates $x\in[-1,1]$ expand each $a e^{dx}$ through degree 19 with remainder bounded by $|a|e^{|d|}|d|^{20}/20!$. A strict positive constant after subtracting the sum of the other absolute coefficients and remainders proves the piece. Otherwise bisect. Both one-sided conditions are checked, and every charge cutoff is strictly inside the support.
+Normalized Laguerre polynomials are constructed directly using the monomial coefficient $(-1)^i\binom ji/(n/2)_i$ and alternate degree signs for the Fourier polynomial. For either unbounded ray shift the endpoint to zero and clear denominators. Nonnegative coefficients with positive constant suffice. Otherwise substitute $1+2x$ in the polynomial and its coefficient reversal, covering $[1,\infty)$ and $[0,1]$ recursively. For finite radial pieces split at every knot and charge cutoff. Multiply the allowance minus the test function by $e^{s_0 v/2}$. Each charge is now a linear combination of $v^{-k}e^{s_0v/2}$ for nonnegative integers $k$. Each function is positive and log-convex. For positive coefficients use its affine lower tangent at the midpoint. For negative coefficients use its upper secant before multiplying. This leaves two exponentials and a polynomial. In local coordinates $x\in[-1,1]$ expand each $a e^{dx}$ through degree 19 with remainder bounded by $|a|e^{|d|}|d|^{20}/20!$. A strict positive constant after subtracting the sum of the other absolute coefficients and remainders proves the piece. Otherwise bisect. Both one-sided conditions are checked, and every charge cutoff is strictly inside the support.
 
-Finally a charge $D$ at squared cutoff $T$ with certified mean $\le M_*$ adds $D v^{-k}/M_*$ per displacement inside that cutoff and costs at most $D$ after periodic averaging. No pointwise degree bound is needed. The remainder is the [ordinary summation argument](../../../bounds/README.md) using the Fourier sign via Poisson summation, the positive rooted Gram kernel, cancellation of distinct triples, and large cubes with a guard strip. The checker recomputes the density expression and compares it strictly to both the printed upper decimal and the older a09 decimal.
+Finally, the pointwise radial allowance includes $-2K(0,x)-K(x,x)$ for a positive semidefinite kernel $K$ with $K(0,0)=C$. Its construction uses the two shell Gram vectors at each harmonic degree, tensored with spherical harmonic features and scaled by $-\sqrt C\,g/B_{\rm sh}$, with the origin using $\sqrt C$ times the degree-zero short vector. Consequently the sum of these radial contributions is bounded by $C$ plus the ordered distinct-neighbor sum of $K$. This is precisely where a joint sign test must use the charged angular fraction. The remaining costs are bounded after site averaging by the independent or coupled inequalities. No pointwise degree bound is needed.
+
+For clarity, in minimum-separation-one coordinates the Fourier transform with phase $-2\pi i x\cdot y$ sends $P(s_0|x|^2)e^{-s_0|x|^2/2}$ to $(2\pi/s_0)^{n/2} H(t)e^{-t/2}$ with $t=4\pi^2|y|^2/s_0$, by the Laguerre generating function. For a periodic packing of number density $\rho$, Poisson summation in the site average weights the nonzero frequencies by nonnegative squared absolute values. The zero frequency alone gives
+$$
+ \rho (2\pi/s_0)^{n/2}H(0)\le P(0)+C+\sum_i D_i.
+$$
+Multiply the resulting number-density bound by the volume of a radius-$1/2$ ball. This agrees with the [ordinary summation argument](../../../bounds/README.md) at its choice of coordinates. Repeating large cubes with a unit guard strip transfers the bound to arbitrary packings. The boundary contribution vanishes since disjoint half-unit balls around the centers in any fixed-width boundary layer lie in a slightly larger layer of volume $O(L^{n-1})$ for cubes of side $L$. The checker compares the density expression strictly to the printed upper decimal, then that decimal strictly to the older a09 decimal.
 
 ## Replay and provenance
 
-The initial [independent run](independent.log) and [original run](replay.log) use the witnesses at `a639b6c`. Both pass all four dimensions. Current source uses python-flint and a C++20 compiler supporting signed 128-bit integers for the independent check. The original additionally uses a C11 compiler.
+The [independent run](independent.log) records the current witness SHA-256 digest and all successful checks for each of the 39 dimensions from 9 through 48 except 24. The run consists of separate single-dimension invocations. I checked the a09 witnesses at `66a6b45`, the a19 witnesses at `10a2371` and the a06 witnesses at `f8e430b`. Shared external profiles and source caps come from the pinned [SpherePackings checkout](../../../external/alexlegeartis_SpherePackings) at `2c4de7105a1fe291f46628212d1147f56e9aba82` and [workspace caps](../../../bounds/caps/). Dimensions 20–23 include the weighted cap searches from a05 through a06's combined checker.
 
-```sh
+Run from the root with assertions enabled, python-flint and a C++20 compiler supporting signed 128-bit integers. Optional arguments to the second Python command select individual dimensions. The first Python command compares the archived log with the current witnesses and original endpoints, and verifies exact hexadecimal conversion. The second runs the mathematical proof. This is a computer-assisted check that relies on the stated arithmetic libraries and compilers.
+
+~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+taskset -c 18 venv/bin/python sprint/a28/bv3/check_log.py --inputs
 taskset -c 18 venv/bin/python sprint/a28/bv3/packing.py
-taskset -c 18 venv/bin/python sprint/a09/strong/strong_verifier.py 9 10 11 12
-```
+~~~
 
-I found no mathematical error in the mean-degree inequality or its use as a charge. In the first verifier revision, C read matrix rows as a flat array and parsed arbitrary hexadecimal significands, while Python used nested rows and binary64 hex conversion. I recommended explicit shape and canonical hex checks. The author's revision `a3dd85c` added them. The supplied entries already met these requirements. The C checker's temporary changes to $b_{00},b_{01}$ leave both $L$ and the $G_k$ unchanged. Its auxiliary numerical degree estimate plays no role. The independent computation uses the original $B$ throughout and bypasses the C checker altogether.
+The 39 checks covered 102 matrix certificates and 111 charges. These include 27 positive-power entries, 7 inner-shell couplings and 10 joint angular charges. The largest triple-subdivision depth was 58. The finite angular and radial checks used 410,036 rectangles and 3,091 intervals, in addition to two unbounded rays in each dimension.
+
+I also ran the [original verifiers for dimensions 9–16](replay.log) on the final witnesses. For dimensions 17–23 and 25–48 I compared my independent results with [a06's archived original replay](../../a06/bv3/replay.log). All 39 displayed endpoints agree. The original routines additionally need a C11 compiler.
+
+~~~sh
+taskset -c 18 venv/bin/python sprint/a09/strong/strong_verifier.py 9 10 11 12
+taskset -c 18 venv/bin/python sprint/a19/bv3/strong_verifier.py 13 14 15 16
+taskset -c 18 venv/bin/python sprint/a06/bv3/strong_verifier.py
+~~~
+
+I found no mathematical error in the mean-degree inequality or its use as a charge. In the first verifier revision, C read matrix rows as a flat array and parsed arbitrary hexadecimal significands, while Python used nested rows and binary64 hex conversion. I recommended explicit shape and canonical hex checks. The author's revision `a3dd85c` added them. The supplied embedded entries already met these requirements. Among the reused source files I found 1,286 entries with noncanonical hexadecimal spelling, for example shortened significands. The a06 verifier normalizes them before calling C. I checked all 965,608 hexadecimal entries, including these, against the independently parsed exact rationals. No numeric value changed under binary64 conversion. The C checker's temporary changes to $b_{00},b_{01}$ leave both $L$ and the $G_k$ unchanged. Its auxiliary numerical degree estimate plays no role. The independent computation uses the original $B$ throughout and bypasses the C checker altogether.
 
 An intermediate a19 revision also called the new optional diagonal argument on imported polynomial routines from a09 and a06 with incompatible signatures. I notified all three authors. The guard in `7af0e0e` and the local a09 dependencies in `e975afc` addressed that replay issue. It concerned module selection and did not change the mathematical inequalities.

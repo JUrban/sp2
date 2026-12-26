@@ -160,7 +160,6 @@ def weighted_triangle(pair,k,T,extra=None):
     assert max(B.entries())<0
 
 
-
 def cyclic(c,pair,power=0,extra=None,joint=None):
     T = 1/(2*(1-c))
     assert 1<T<2 and (power or T<=Q(11,10))
@@ -250,10 +249,6 @@ def source(n,filename):
 def gram(n,z):
     d = z['d_bv']
     assert z['dim']==n
-    if z.get('format')=='lp_weighted_v1':
-        # The zero matrix family is semidefinite and has zero triple polynomial.
-        assert 'G' not in z and 'b' not in z
-        return hexexact(z['s0_hex']),Q(0),0*X,0*X,0*X
     c, obj, pair, tri, diag, cross = build(z)
     stats,depth = triples(tri,d,c)
     print(n,d,'PSD and triples PASS',stats,'depth',depth,flush=True)
@@ -285,10 +280,9 @@ def parse(w):
     return (r,y,slopes,r[j]),(c,l,d)
 
 
-def joint_terms(n,w,record,T,M):
+def joint_terms(n,w,record,T):
     """Allocate the sign for a missing long opposite edge to one weighted cap."""
     from bisect import bisect_right
-    assert len(w['weighted'])==1 and len(w['costs'])==len(w['shells'])+1
     k=record['power']
     assert k>0
     (R,Y,S,cut),(c,_,_)=parse(w)
@@ -296,15 +290,9 @@ def joint_terms(n,w,record,T,M):
     assert 0<z<1-T/2 and T<=cut and 2*(1-z)>R[-1] and scale>=0
     i=bisect_right(R,T)-1
     assert T*(Y[i]+S[i]*(T-R[i]))<=k*(T-1)
-    D,C,h=Q(w['costs'][-1]),Q(w['C']),Q(w['amplitude'])
-    r=Q(record.get('tangent','1'))
-    assert D>=0 and min(C,h,M)>0 and 2*r>1
-    assert scale*D*sum(c)**2<=C*h*h*r*r*M*M
     A=sum(a*gegen(n,j,X)/comb(n+j-3,j) for j,a in enumerate(c))
     strictly_positive(-A,Q(-1),Q(1,2))
-    print(n,'joint angular budget PASS',flush=True)
     return z,scale*A
-
 
 
 def allowance(n,data,c,scale,a,power,params=None,root=None):
@@ -323,7 +311,7 @@ def allowance(n,data,c,scale,a,power,params=None,root=None):
     assert 0<obj<=M and M-obj<Q(1,10**6)
     joint=None
     if params and 'joint' in params:
-        joint=joint_terms(n,root,params,1/(2*(1-c)),M)
+        joint=joint_terms(n,root,params,1/(2*(1-c)))
     use_diag=correction and not params.get('discard_diagonal',False)
     T=cyclic(c,pair,power,scale*diag if use_diag else None,joint)
     print(n,'cyclic pairs PASS','T',T,'M',M,'power',power,flush=True)
@@ -413,18 +401,30 @@ def charge(row,a,params,F0):
 def check(n,w=None):
     if w is None:
         w=json.loads(path_for(n).read_text())
-    assert w['n']==n and w['caps']
+    assert w['n']==n and (w['caps'] or w.get('weighted'))
     bounds = []
     if 'shells' in w:
         data = [gram(n,z) for z in w['caps']]
-        plain=coupled(n,w['shells'],data,w['costs'][:len(w['shells'])])
+        m=len(w['shells'])
+        plain=coupled(n,w['shells'],data,w['costs'][:m]) if m else []
         bounds=[(*row,Q(0)) for row in plain]
-        for record in w.get('weighted',[]):
+        joint=[]
+        assert len(w['costs'])==m+len(w.get('weighted',[]))
+        for i,record in enumerate(w.get('weighted',[]),m):
             base=record['cap']
             original=gram(n,base)
             a=list(map(entry,base['a']))
             row=allowance(n,original,original[0],Q(1),a,record['power'],record,w)
             bounds.append(charge(row,a,record,original[3](1)))
+            if 'joint' in record:
+                D=Q(w['costs'][i])
+                r=Q(record.get('tangent','1'))
+                assert D>=0
+                joint.append(Q(record['joint']['scale'])*D/(r*row[1])**2)
+        if joint:
+            B=sum(parse(w)[1][0])
+            assert B**2*sum(joint)<=Q(w['C'])*Q(w['amplitude'])**2
+            print(n,'joint angular budget PASS',len(joint),flush=True)
         return bounds
     else:
         powers=w.get('powers',[0]*len(w['caps']))

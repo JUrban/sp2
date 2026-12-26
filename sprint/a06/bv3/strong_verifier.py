@@ -10,6 +10,9 @@ from tempfile import TemporaryDirectory
 import subprocess
 from certificate import triple_input,check_pair, Q, arb, ctx
 
+if not __debug__:
+    raise RuntimeError('Verification requires Python assertions.')
+
 HERE=Path(__file__).resolve().parent
 A09=HERE.parents[1]/'a09'
 DIMS=[n for n in range(17,49) if n!=24]

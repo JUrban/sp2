@@ -104,3 +104,11 @@ Thus the radial allowance uses $q+(g/\widehat N)q(1-q)$ in place of $q$. For pow
 ../../../venv/bin/python variance_fit.py 17 131/500 --corrected 9 11
 ../../../venv/bin/python variance_fit.py 18 67/250 --corrected 12
 ~~~
+
+For the dimension 19 search, [power_cap.py](power_cap.py) converts a transported raw Gram record to a fresh weighted record with the specified integer power using the stationary-point LP. For example, with the original dimension 19 ordinary-only certificate in place, the following commands search for the third cutoff and refit the radial polynomial. The search used a warm start from an earlier transport at a narrower cutoff, which can affect convergence. The final embedded matrices suffice for exact replay.
+
+~~~sh
+../../../venv/bin/python transport.py 19 .5025 .021 work/free19 --tm 1.5e-8 --free
+../../../venv/bin/python power_cap.py work/free19.json work/free19.cap.json 1
+../../../venv/bin/python variance_fit.py 19 1/10 --extra 1 work/free19.cap.json
+~~~

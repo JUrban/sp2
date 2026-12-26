@@ -34,3 +34,5 @@ These checks concern the referenced proofs. The independent extensions below use
 ## Extension
 
 [Uniform degree law with a remainder](uniform.md) permits arbitrary nonnegative mixtures of the two adjacent harmonics, including vanishing weights. The construction uses a common multiplier throughout the interval. The upper bound replaces the differential mass estimate by a discrete energy identity and handles a possible zero at the negative pole.
+
+[Finite angular estimate](finite.md) strengthens the exponential factor to $e^{-n/4000000}$ for all $n\ge10^8$ in the same degree ranges. [Exact scalar and symbolic checks](check.py) use rational arithmetic and SymPy.

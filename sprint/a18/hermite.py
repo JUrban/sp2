@@ -83,7 +83,7 @@ def interpolate(n, pilot, second, delta, extra=None):
 def generate(n, pilot, delta=.72, write=False, second=None, extra=None):
     old = previous()[n]
     dest = DEST / f'd{n}.json'
-    current = json.loads(dest.read_text())['density_upper'] if dest.exists() else old
+    current = json.loads(dest.read_text())['density_upper'] if write and dest.exists() else old
     points, s = interpolate(n, pilot, second, delta, extra)
     start = time.monotonic()
     try:

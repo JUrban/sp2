@@ -18,7 +18,7 @@ Then the Fourier transform of $f(x)=e^{-s/2}P(s)$ is $e^{-s/2}H(s)$ in the frequ
 
 **Compact rows.** For $C>0$ we reuse the verified angular kernel from [high](../../high/README.md), [beyond](../../beyond/README.md) or [far](../../far/README.md), according to the dimension. The input hashes are checked against the corresponding results manifests and, where needed, the upstream two-shell certificate. See the [one-shell proof](../../external/alexlegeartis_SpherePackings/research/compact_profiles_20261212/PROOF.md) and [two-shell proof](../../external/alexlegeartis_SpherePackings/research/two_shells_20261225/PROOF.md) in the pinned SpherePackings checkout. These proofs establish a positive semidefinite rooted kernel $K$ with $K(0,0)=C$. The cyclic sum at three distinct centers is nonpositive.
 
-For a new amplitude $t>0$, multiply every nonorigin feature vector by $t$. This preserves the Gram representation and scales every cyclic sum of distinct centers by $t^2$. The new condition on the support $1\le v\le 1+R$ is
+Start with the unscaled angular kernel at the new positive charge $C$. For a new amplitude $t>0$, multiply every nonorigin feature vector by $t$. This preserves the Gram representation and scales every cyclic sum of distinct centers by $t^2$. The new condition on the support $1\le v\le 1+R$ is
 
 $$
 f(x)\le -2K(0,x)-K(x,x)
@@ -69,7 +69,7 @@ venv/bin/python sprint/a18/check.py --geometry --reuse-51
 venv/bin/python sprint/a18/check.py --geometry 51
 ~~~
 
-The first command verifies the new radial data and strict endpoint comparisons, relying on the prior angular results identified by their hashes. The second additionally replays all angular inequalities outside dimension 51. The third command repeats the dimension 51 check including its angular proof. The latter uses a 53,227-leaf trace whose prior successful replay appears in [high/replay.log](../../high/replay.log). The checker verifies the hashes of both the frozen kernel and the trace even when using that prior result. The dimension 51 geometry replay also needs SymPy. Neither command needs a linear-programming solver. Discovery uses NumPy, SciPy and HiGHS.
+The first command verifies the new radial data and strict endpoint comparisons, relying on the prior angular results identified by their hashes. The second additionally replays all angular inequalities outside dimension 51. The third command repeats the dimension 51 check including its angular proof. The latter uses a 53,227-leaf trace whose prior successful replay appears in [high/replay.log](../../high/replay.log). The checker verifies the hashes of both the frozen kernel and the trace even when using that prior result. The dimension 51 geometry replay also needs SymPy. None of these commands needs a linear-programming solver. Discovery uses NumPy, SciPy and HiGHS.
 
 ### Repeating numerical experiments
 
@@ -81,7 +81,7 @@ venv/bin/python sprint/a18/search.py --refine --degree 157 49
 venv/bin/python sprint/a18/fit.py 279 319 197 --pure
 ~~~
 
-The pilot files retain trial node positions, with no evidentiary role. The following command fits a fresh dimension using two stored sets of positions and checks the resulting inequalities. Omitting `--write` leaves the saved certificate unchanged.
+The pilot files retain trial node positions, with no evidentiary role. To build such a file after running a pure LP fit, call `hermite.export(n, degree, scale)` from the directory containing the discovery scripts. This selects the near-active local maxima of the normalized constraints. The following command fits a fresh dimension using two stored sets of positions and checks the resulting inequalities. Omitting `--write` leaves the saved certificate unchanged.
 
 ~~~sh
 venv/bin/python sprint/a18/hermite.py sprint/a18/pilot-235-319.json \

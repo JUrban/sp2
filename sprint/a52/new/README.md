@@ -72,7 +72,13 @@ $$
 $$
 The logarithmic derivative of the modulus with respect to $u$ lies in $[0,.208]$. For the lower bound the rational term is at least $(2.4^2+.54^2)^{-1}$ and $2\pi T_* /(1-T_*^2)$ dominates the magnitude of the negative remainder. For the upper bound use $(Y_0^2+.25)^{-1}<.208$. Thus $.99<\sigma<1.01$ and $1.48(1-\sigma)_+\le1.48\cdot.208|u|<.31|u|$ for $u\ne0$, giving the required packet condition. At $u=0$ it follows by the midline inequality.
 
-In the cost estimate replace $.008$ by $.009$ in the bound on $|E''|$. In evaluating the last derivative remainder, $|W|\le\sqrt{2.4^2+.54^2}$ gives $(3+2T_*^2)|W|<7.5$. The change-of-modulus bound is now $|\sigma-1|/|z-i|\le .46|u|$, hence the quadratic loss in (2) of the detour proof is bounded by $.111u^2$. Since $.111H/(c(\pi\cdot.99999)^2)<16.8$, the polygon test still pays this full loss. Also $2(\sigma-\Im z)<1$. These bounds cover the detours including subtraction of the diagonal.
+In the cost estimate replace $.008$ by $.009$ in the bound on $|E''|$. Use the full remainder for $-\log(1-\xi)-\xi$, as in [a55's check](../../a55/detour.py) and the correction at c8cd811. Its second derivative is bounded by
+$$
+ \pi^2\sum_{k\ge2} kT_*^k =
+ \pi^2T_*^2(2-T_*)/(1-T_*)^2
+ \le 2\pi^2T_*^2/(1-T_*)^2 .
+$$
+The resulting full curvature bound is below $.008576196$. In evaluating the last derivative remainder, $|W|\le\sqrt{2.4^2+.54^2}$ gives $(3+2T_*^2)|W|<7.5$. The change-of-modulus bound is now $|\sigma-1|/|z-i|\le .46|u|$, hence the quadratic loss in (2) of the detour proof is bounded by $.111u^2$. Since $.111H/(c(\pi\cdot.99999)^2)<16.8$, the polygon test still pays this full loss. Also $2(\sigma-\Im z)<1$. These bounds cover the detours including subtraction of the diagonal.
 
 The extension to the left will have width below $.000084$. For heights at most $1.5$ use $|v|\le56/412$ and $|a|>7$ in the notation of the detour. Higher up use $|\tan(\pi\Re w)|<.001$ on this extension as in the earlier wide proof. These give $|U|<.0012$ and $\Re U\le0$ to the left. For the derivative bounds use $\cosh(1.5\pi)<55.67$ and $e=(55.67/412)^2$ in the ratio estimate $(1+1.25 e)/(1-e)^{5/2}$, giving the original $60b,3b$ bounds. Through absolute height $1.95$ on the central derivative disks one now has $|v|<.56$, yielding $|a|>1$, which suffices for every pole distance there. Thus the changed height preserves all the derivative bounds on $U$.
 
@@ -116,3 +122,5 @@ done
 ~~~
 
 See [the scalar and gain checks](checks.log), [the positivity replay](positive.log), and [the vertical bounds](fourier.log). For the underlying wider contour and envelope see also [a55's independent review](../../a55/wide/README.md).
+
+As an optional cross-check, [arb_check.py](arb_check.py) reruns the source Arb code with independently enlarged rounding intervals of width $1.002\cdot10^{-11}$. With python-flint installed use the same command with the script name arb_check.py. This test passes on 84 real, 292 curvature and 11001 angular cells.

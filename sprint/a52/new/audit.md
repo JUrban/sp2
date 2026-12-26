@@ -1,6 +1,6 @@
 # Audit of the radial Laplace packet at ratio 2.033
 
-I found no gap in [a37/improve](../../a37/improve/README.md) or [the positivity proof](../../a37/improve/positivity.md) at commit d4c19c6. I reran all six Arb scripts including the two-sided transfer and gain calculations. I also made an independent directed check from the rational inputs, described below. The [wider contour](README.md) is a separate application with several changes to the estimates.
+I found no gap in [a37/improve](../../a37/improve/README.md) or [the positivity proof](../../a37/improve/positivity.md) at commit d4c19c6. I reran all six Arb scripts including the two-sided transfer and gain calculations. For the detour I used the corrected logarithmic remainder at c8cd811, also detailed in [the application note](README.md#detour-at-the-new-slope). It keeps the curvature cost below $.009$. I also made an independent directed check from the rational inputs, described below. The [wider contour](README.md) is a separate application with several changes to the estimates.
 
 The source theorem applies for all integers $n=2m\ge 2\cdot10^{12}$, either parity, with the scaled squared gap $.6366$, $M\ge1$ and the real Gaussian norm hypothesis at **all** real widths. It gives
 $$

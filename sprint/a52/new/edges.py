@@ -54,7 +54,7 @@ def detour():
     w=(I('2.4')**2+I('.54')**2).sqrt()
     assert w<I('2.5') and 3*w+2*w*T*T<I('7.5')
     curvature=(2*pi*T+(5*pi**2+4*pi)*5*T*T/(1-5*T)+((5*pi+2)*T/(1-5*T))**2
-                +2*pi*pi*T*T/(1-T*T)**2+2*pi*T**3*(1+3*pi*I('2.5'))/(1-T*T)**2)
+                +2*pi*pi*T*T/(1-T)**2+2*pi*T**3*(1+3*pi*I('2.5'))/(1-T*T)**2)
     assert curvature<I('.009')
     t=I('.208')*u/2
     assert t.sinh()/t<I('1.00001')

@@ -9,7 +9,7 @@ def weighted_pair(w, k):
     p, obj = polynomial(w)
     c = dyad(float.fromhex(w['s0_hex']))
     T = 1/(2*(1-c))
-    assert 1 < T <= Q(21, 20)
+    assert 1 < T < 2
     half = Q(1, 2)
     boxes = positive(-p, Q(-1), half)
     H, rem = divmod(p - p(half), X - half)

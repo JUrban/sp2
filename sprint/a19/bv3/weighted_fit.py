@@ -158,7 +158,7 @@ def generate(n,files,points,margin,mode):
         exe=Path(tmp)/'bv3'
         exe.symlink_to(HERE/'bv3')
         for (c,weighted),(N,m,z) in sorted(candidates.items()):
-            for frac in (.998,.96,.8,.5,.1,.001):
+            for frac in (.96,.8,.5,.1,.001):
                 t=margin*frac*z[0]/3
                 w=candidate(m,c,z,t)
                 k=power_for(w) if weighted else 0

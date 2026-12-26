@@ -30,3 +30,7 @@ The scripts named above check scalar inequalities and interval enclosures. The e
 * The fixed-degree input in [a23](../a23/degree.md) provides the required strict increase near $S$. The low-index integral is valid also on $[s,x_k]$ because the top residue controls the short gap. The cost in the reflected term uses $t+s$ bounded away from zero. The shifted recurrence at the high end has an exact zero in the ratio at $i+j$, so its analytic continuation beyond that point does not introduce omitted terms. The two copies in each paired divided difference produce $x+s^2-2$ with the required sign. In the interior, $W-S$ is uniformly positive on the fixed compact interval, and truncation with fixed small $\alpha$ costs $e^{-cn+O(N)}$. This is negligible because $N\log(n/N)=o(n)$. The second block of the Taylor iteration starts at radius $\sqrt{N/n}$ with ratio errors $O(N/n)$, and retains at least three quarters of that radius. The inequality for the common sign only requires the last block to have even length. Finally $M/2$ divided by $D$ tends to $1/(4(1+j_0/m_0))$, as stated.
 
 These checks concern the referenced proofs. The independent extensions below use the same normalized addition kernels.
+
+## Extension
+
+[Uniform degree law with a remainder](uniform.md) permits arbitrary nonnegative mixtures of the two adjacent harmonics, including vanishing weights. The construction uses a common multiplier throughout the interval. The upper bound replaces the differential mass estimate by a discrete energy identity and handles a possible zero at the negative pole.

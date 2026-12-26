@@ -9,9 +9,14 @@ from sprint.a02.certify import Q, rat, lower as exterior, minimum_slope
 from sprint.a19.moments import catalan
 
 CONFIG={
- 5: ('1.69','1.820','7','0.008','2.55e-6','2.35e-6','5.2e-6','0.504437299023206166'),
- 6: ('1.67','1.900','5','0.006','4.4e-5','3.1e-5','2.0e-6','0.400340550250618')
+ 5: ('1.69','1.820','6','0.0065','3.7e-6','3.3e-6','6.25e-6','0.504437299023206166','1.820','0'),
+ 6: ('1.67','1.890','4.5','0.0053','5.95e-5','4.3e-5','5.8e-6','0.400340550250618','1.94','1.20e-4')
 }
+def root(q):
+    r=Q(isqrt(int(10**32*q)),10**16)
+    assert 0<=r and r*r<=q
+    return r
+
 def round_down(q, grid=10**9):
     result=Q(int(q*grid),grid)
     assert 0<=result<=q
@@ -37,15 +42,17 @@ def extra(n,R,y):
 
 def verify(n, config=None):
     if not __debug__: raise RuntimeError("Enable assertions")
-    R,H,K,e,p,mu,nu,li=map(rat,config or CONFIG[n])
+    R,H,K,e,p,mu,nu,li,J,M=map(rat,config or CONFIG[n])
     d,b,c,a=[Q(2*j,j+1) for j in range(n-3,n+1)]
     assert a<H<2 and c<H and b<R<H and 0<p<1 and mu>0 and nu>=0 and K>1
-    minimum_slope(n,Fraction(str(R)),Fraction(str(H)))
+    assert H<=J<2 and M>=0
+    minimum_slope(n,Fraction(str(R)),Fraction(str(J)))
     if n==6:
-        assert sum((R-s)/(H-s) for s in (0,1,Q(4,3),Q(3,2)))>2
+        assert sum((R-s)/(J-s) for s in (0,1,Q(4,3),Q(3,2)))>2
     gamma=Q(22,70)*(K-1)/K
     assert 0<gamma<1 and gamma**3 < 3*e*(1-gamma**2) and n*e<1
     k=Q(309,1000)
+    assert (Q(5828,1000)-3)**2<8
     assert (1+4*k)**2<5
     z0=((K-1)*k+e)/K
 
@@ -56,7 +63,7 @@ def verify(n, config=None):
         E1=(n+1)**2*(y-a)
         A=(1-(h-1)*e)/(h*y)
         L=A*(h-1)**2-(2*A*(h-1)-1/(2-y))**2/(4*(A+1/(2-y)))
-        base=-nu*min(L*E0,L*E1)/2-mu*(1-n*e)*n*n/(2*(n+1)*y)
+        base=-nu*min(L*E0,L*E1)/2
         # Exact one-variable maximization in the hinge excess.
         r=h*h*(y-b)
         U=1-z0
@@ -64,10 +71,18 @@ def verify(n, config=None):
         cap=max(0,mu*(U-V/r))
         if nu*(U-V/r)>mu*V/r**2:
             prod=nu*U*V*(mu+nu*r)
-            root=Q(isqrt(int(prod*10**40)),10**20)
-            assert root**2<=prod
-            cap=U*(mu+nu*r)+nu*V-2*root
-        return base+K*cap*n/(2*(n+1)*(2-y))
+            rprod=root(prod)
+            cap=U*(mu+nu*r)+nu*V-2*rprod
+        # Positive cosine sum using an upper bound on the inverse entries.
+        t=1-y/2
+        u=(1-h*t)/2
+        s0=Q(1,n+1)
+        Dmin=s0*n*n/y
+        Dmax=(u/(t*(s0+u-t))-s0/(1-x/2))/2
+        assert Dmax>=Dmin
+        rho=min(1,Q(5828,1000)*t)
+        w=K*cap*rho-mu*(1-n*e)
+        return base+max(w*Dmin,w*Dmax)/2+K*cap*(1-rho)*n*s0/(4*t)
 
     @lru_cache(maxsize=16384)
     def f(x,b1,c1):
@@ -127,30 +142,53 @@ def verify(n, config=None):
         return visit(x,m,depth+1)+visit(m,y,depth+1)
 
     # Long flags at the transitions between short and long corners.
-    assert f(H,b,c)>p
-    def transition(i,j,l,r,depth=0):
+    z=4-4/H
+    assert f(J,b,c)>p
+    assert f(H,b,z)>p+M*(1/((n+1)*(1-J/2))-1)
+    def kernel(q,i,l):
+        m=n-2
+        N=12
+        total=0
+        for k in range(N):
+            W=i+(l-i+(q-l)/3)*Q(2*k+1,2*N)
+            if W<=R: continue
+            P=[(W-R)/(W-Q(2*j,j+1)) for j in range(m)]
+            A=1/(1+root(1-P[-1]))
+            B=sum(P)
+            C=sum((m-1-j)*w for j,w in enumerate(P))
+            D=sum((m-1-j)*w*w for j,w in enumerate(P))
+            mean=1+(C/2-A*B)/(m+1)-A*(B*C+D)/(2*(m+1)*(m+2))
+            for w in P: mean*=w
+            total+=round_down(mean,10**15)
+        return total*Q(n*(n-1),2**(n-1)*N)
+
+    def transition(i,j,l,r,q,M,depth=0):
         j=min(j,4-4/r)
         if i>j: return 0
         l=max(l,4/(4-i))
-        base=f(H,min(i,R-Q(1,10000)),l)
-        W=i+(l-i)/2+(H-l)/6
-        if W>R:
-            P=[(W-R)/(W-Q(2*j,j+1)) for j in range(n-2)]
-            kernel=Q(n*(n-1),2**(n-1))*(1-sum(P)/(n-1))
-            for v in P: kernel*=v
-            base=max(base,kernel)
-        weight2=max(l-j,r-4+4/r)*(H-r)
-        if base>p and weight2*(base-p)**2 >= (2*(mu+nu*(n-1)**2*(j-b))*gamma)**2:
+        z0=(H-i)/(4-H-i)
+        gap=z0/root(1-z0*z0)
+        assert 0<gap<Q(157,100)
+        delta=min((K-1)/(4*K+1),gap/(Q(157,100)-gap))
+        # Lower bound for beta via the sine and the complementary arctangent.
+        v=1/root((q-r)/(r-i))
+        beta=max(root((q-r)/(q-i)),Q(157,100)-v+v**3/3-v**5/5)
+        goal=p+M*((1+1/root((q-r)/q))/(n+1)-1)
+        price=delta*(Q(22,7)-beta)*(mu+nu*(n-1)**2*(j-b))
+        weight2=max(l-j,r-4+4/r)*(q-r)
+        def ok(base):
+            return base>goal and weight2*(base-goal)**2 >= price**2
+        if ok(f(q,min(i,R-Q(1,10000)),l)) or ok(kernel(q,i,l)):
             return 1
-        assert depth<40,(n,'transition',float(i),float(l),float(base))
+        assert depth<40,(n,'transition',float(q),float(i),float(l),float(goal),float(price))
         if j-i>r-l:
             m=(i+j)/2
-            return transition(i,m,l,r,depth+1)+transition(m,j,l,r,depth+1)
+            return transition(i,m,l,r,q,M,depth+1)+transition(m,j,l,r,q,M,depth+1)
         m=(l+r)/2
-        return transition(i,j,l,m,depth+1)+transition(i,j,m,r,depth+1)
+        return transition(i,j,l,m,q,M,depth+1)+transition(i,j,m,r,q,M,depth+1)
 
-    z=4-4/H
-    nt=transition(b,4-4/z,c,z)
+    nt=transition(b,4-4/z,c,z,H,M)
+    if M>0: nt+=transition(b,4-4/z,c,z,J,Q(0))
     print(n,'transition boxes',nt,flush=True)
     ns=visit(a,H)
     bound=li*(1-p)
@@ -160,5 +198,5 @@ def verify(n, config=None):
 
 if __name__=='__main__':
     if not __debug__: raise RuntimeError('Enable assertions')
-    assert verify(5)<rat('0.504436012708094')
-    assert verify(6)<rat('0.400322935266408')
+    assert verify(5)<rat('0.504435432605200')
+    assert verify(6)<rat('0.400316729987879')

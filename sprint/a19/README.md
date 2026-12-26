@@ -4,17 +4,19 @@ The following upper bounds use the same pointwise cropped-cell estimates of Li a
 
 | Dimension | Guaranteed exterior fraction $p$ | Strict density upper bound |
 |---|---|---|
-| 5 | $2.55\cdot10^{-6}$ | 0.504436012708094 |
-| 6 | $4.4\cdot10^{-5}$ | 0.400322935266408 |
+| 5 | $3.7\cdot10^{-6}$ | 0.504435432605200 |
+| 6 | $5.95\cdot10^{-5}$ | 0.400316729987879 |
 
 Run `venv/bin/python sprint/a19/certify.py` from the project root with assertions enabled. [The log](replay.log) shows the exact rational products before final rounding.
 
 Use the reduction to saturated periodic packings of unit balls and the flag partition in [§1 of the three-radius proof](../../flags/README.md). The last three squared pivot radii are $b,c,q$ and $a_j=2j/(j+1)$. Write $(d_0,b_0,c_0,a)=(a_{n-3},a_{n-2},a_{n-1},a_n)$. Let $f(b,c,q)$ be the comparison exterior fraction of [§3 there](../../flags/README.md), at squared crop radius $R$. Give flags their volume weights. Call a vertex short if $q<H$. Use the following parameters.
 
-| $n$ | $R$ | $H$ | $K$ | $e$ | $\mu$ | $\nu$ |
-|---|---|---|---|---|---|---|
-|5|1.69|1.820|7|0.008|$2.35\cdot10^{-6}$|$5.2\cdot10^{-6}$|
-|6|1.67|1.900|5|0.006|$3.1\cdot10^{-5}$|$2\cdot10^{-6}$|
+| $n$ | $R$ | $H$ | $K$ | $e$ | $\mu$ | $\nu$ | $J$ | $P_L$ |
+|---|---|---|---|---|---|---|---|---|
+|5|1.69|1.820|6|0.0065|$3.3\cdot10^{-6}$|$6.25\cdot10^{-6}$|1.820|0|
+|6|1.67|1.890|4.5|0.0053|$4.3\cdot10^{-5}$|$5.8\cdot10^{-6}$|1.940|$1.2\cdot10^{-4}$|
+
+Two refinements in §§2–3 use observations of Astra 05 about transition angles and inverse matrix entries. For the conditional volume estimate we use [Astra 05's barycentric chord](../a05/transfers.md).
 
 ## 1. A direct cosine bound
 
@@ -58,7 +60,16 @@ For a fixed prefix ending at a two-face the remaining flag weights are proportio
 $$
  p+M(F)\psi(\theta)/(w_1+w_2).
 $$
-The two incidence triangles have positive areas since the pivots are orthogonal and internal. At a long corner use the actual exterior fraction. Section 4 checks this is at least $p$ and each long incidence at an edge shared with a short corner supplies at least $2M(F)\gamma$ above $wp$, in units of doubled area. Thus mixed polygons suffice as well. If there are one to four short corners, two transitions cover the losses. This proves an overall mean of at least $p$ for the assigned fractions.
+The two incidence triangles have positive areas since the pivots are orthogonal and internal. 
+For a mixed polygon we use the following bound. Write $Z_b=(H-b)/(4-H-b)$ and
+$$
+ \delta(b)=\min\left(\frac{K-1}{4K+1},\frac{\arcsin Z_b}{\pi/2-\arcsin Z_b}\right).
+$$
+At every short corner $\psi(\theta)\ge-\delta(b)\theta$. Indeed $-\psi(\theta)/\theta$ attains its maximum at the intersection of the two branches. Also $\pi/2-\theta\le\arcsin Z_b$ by §1. At a long vertex assign $p$ to its incident flags except as follows. At each transition from a short to a long vertex or conversely, the incidence on the long side receives
+$$
+ p+M(F)\delta(b)(\pi-\beta)/w,
+$$
+where $\beta$ is its triangle angle at the two-face pivot. A transition edge has an internal pivot by the short endpoint. In a polygon containing short corners, all incidence angles at the two-face pivot total $2\pi$, and the two angles at a short corner total its turn by orthogonality. Therefore the sum of short turns is at most $2\pi$ minus the sum of long transition angles. There are at least two transitions in a mixed polygon, so their assignments cover the losses. The all-short and all-long cases were already clear. This proves an overall mean of at least $p$ for the assigned fractions.
 
 At a short vertex the flags constitute the circumcentric subdivision of $S$ across all incident cells. For the hinge $F_{ij}$ omitting $i,j$ their total volume for that pair is
 $$
@@ -113,22 +124,53 @@ The lower bound comes from the [single stretched edge estimate](../a02/README.md
 At each pair $b\ge b_0+F/h^2$ by the centroid identity. Set $r=h^2(y-b_0)$, $U=1-z_0$, $V=2z_0(2-y)h^2$. The cosine bound in §1 implies
 $$
  g_i g_j(z-z_0)_+\le
- \left(U-\frac{V}{r-F}\right)_+\frac{\lambda_i\lambda_j}{2-y}.
+ \left(U-\frac{V}{r-F}\right)_+(g_i g_j z)_+.
 $$
 Indeed $F<r$ and for positive excess use $(z-z_0)/z\le1-z_0(4-y-b)/(y-b)$. Let $P_*$ be the maximum on $0\le F<r$ of $M(F)(U-V/(r-F))_+$. The untruncated function is concave. If its derivative at zero is nonpositive then $P_*=\mu(U-V/r)_+$. Otherwise elementary maximization gives
 $$
  P_*=U(\mu+\nu r)+\nu V-2\sqrt{\nu UV(\mu+\nu r)}.
 $$
-The verifier rounds the square root down to a grid of spacing $10^{-20}$. Since $\sum_{i<j}\lambda_i\lambda_j\le n/(2(n+1))$, the assigned mean at a short vertex is at most $p+C(x,y)$ where **cost** bounds
+The verifier rounds the square root down to a grid of spacing $10^{-16}$.
+
+### Controlling the positive cosine sum
+
+Write $t_y=1-y/2$, $t_x=1-x/2$, $s_0=1/(n+1)$, $u=(1-(n-1)t_y)/2$. The barycentric weights satisfy $t_y\le\lambda_i\le u$ as in [the centroid proof](../a02/README.md). For each $j$ the nonnegative ratios $B_{ij}/\lambda_i$ attain their maximum at $i=j$. Indeed, off the diagonal $B_{ij}=\sum_k D_{ik}B_{kj}/4$ so each ratio there is at most $(1-t/\lambda_i)$ times the maximum. Thus
 $$
- C(x,y)=-\frac{\mu(1-ne)n^2}{2(n+1)y}
- -\frac\nu2\min(LE_0,LE_1)
- +\frac{KnP_*}{2(n+1)(2-y)}.
+ B_{ij}\le(\lambda_i-t) B_{jj}/\lambda_j\qquad(i\ne j).
+$$
+Using $B\mathbf1=\lambda/t$ we have $B_{jj}\le\lambda_j/t-B_{ij}$. Combining in both orders, with $v=\min(\lambda_i,\lambda_j)/t\ge1$, gives
+$$
+ \frac{t B_{ij}}{\lambda_i\lambda_j}
+ \le\frac{1-1/v}{\lambda_i+\lambda_j-t}
+ \le \frac{v-1}{t v(2v-1)}
+ \le \frac{3-2\sqrt2}{t}.
+$$
+The last maximum occurs at $v=1+1/\sqrt2$. Put $\rho=\min(1,5.828 t_y)$. Thus $\rho B_{ij}\le\lambda_i\lambda_j/t$. Subtracting $\rho B_{ij}/2$ from $\lambda_i\lambda_j/(2t)$ leaves an upper bound on $(g_i g_j z)_+$. Summing gives
+$$
+ \sum_{i<j}(g_i g_j z)_+
+ \le\rho D_g/2+(1-\rho)ns_0/(4t_y).
+$$
+
+For the diagonal, the same ratio bound gives
+$$
+ B_{ii}=1+\sum_{k\ne i} D_{ik}B_{ki}/4
+ \le 1+(1-t_y/u)(1-t_y/\lambda_i)B_{ii}.
+$$
+Rearranging bounds $B_{ii}$ by $u\lambda_i/(t_y(\lambda_i+u-t_y))$, concave in $\lambda_i$. Jensen and $2D_g=\operatorname{tr} B-\sum_i\lambda_i^2/t$ now give
+$$
+ D_-=s_0 n^2/y\le D_g\le D_+=\tfrac12\left(\frac u{t_y(s_0+u-t_y)}-\frac{s_0}{t_x}\right).
+$$
+
+Combining all terms, the assigned mean at each short vertex is at most $p+C(x,y)$ where **cost** bounds
+$$
+ C(x,y)=-\frac\nu2\min(LE_0,LE_1)
+ +KP_*(1-\rho)ns_0/(4t_y)
+ +\tfrac12\max_{D\in\{D_-,D_+\}}(KP_*\rho-\mu(1-ne))D.
 $$
 
 ## 4. Checking the exterior contributions
 
-The comparison fraction is nondecreasing in each argument, and jointly convex up to $H$ by the [three-radius proof](../../flags/README.md) and **minimum_slope**. We use [the earlier lower evaluator](../a02/certify.py) only with $b<R$. Its six-dimensional kernel when $c>R$ still obeys the required convexity at the larger $H$. In the notation of [§4 there](../a02/README.md), $S\ge\sum_{i=1}^4(R-s_i)/(H-s_i)>2$ and $\dot S\ge-7/4$, so $S^2-S+\dot S>0$. Its 20 Jensen intervals and degree-two truncation are unchanged.
+The comparison fraction is nondecreasing in each argument, and jointly convex up to $J$ by the [three-radius proof](../../flags/README.md) and **minimum_slope**. We use [the earlier lower evaluator](../a02/certify.py) only with $b<R$. Its six-dimensional kernel when $c>R$ still obeys the required convexity up to $J$. In the notation of [§4 there](../a02/README.md), $S\ge\sum_{i=1}^4(R-s_i)/(J-s_i)>2$ and $\dot S\ge-7/4$, so $S^2-S+\dot S>0$. Its 20 Jensen intervals and degree-two truncation are unchanged.
 
 For $n=5$ or $c\le R$ [moments.py](moments.py) speeds up [the Catalan lower bound](../../flags/feedback.md). In that recurrence multiply the reciprocal-deficit increments by $(q-R)/4$ and floor to multiples of $1/D$ for $D=10^{14}$. This only decreases terms since all coefficients are nonnegative. Put $L=\operatorname{lcm}(1,\ldots,28+n)$. The order $k$ moment accumulator at step $j$ is stored with integer scaling $L^{n-j}D^k$. Each new denominator divides $L$. The checker retains orders zero through fourteen.
 
@@ -154,16 +196,43 @@ The left side lower bounds the actual mean on the facet by the fourth radius lem
 
 ### Long incidences
 
-All long flags have exterior at least $f(b_0,c_0,H)>p$. At a transition the short endpoint guarantees an orthogonal edge pivot on the edge, so $w\ge\sqrt{(c-b)(H-c)}$ on the long side. We have $c_0\le c\le4-4/H$ and $b_0\le b\le4-4/c$. The checker covers these parameters by rectangles $[i,j]\times[l,r]$, reducing $j$ by the bound at $r$ and increasing $l$ to at least $4/(4-i)$. It takes
-$$
- w^2\ge\max\{l-j,r-4+4/r\}(H-r)
-$$
-by monotonicity of $c-4+4/c$. It checks $w(f(b,c,H)-p)\ge2M(F)\gamma$ by squaring, using $f(\min(i,R-10^{-4}),l,H)$ as a lower bound and $F\le(n-1)^2(j-b_0)$.
+Set $z_*=4-4/H$. For $q\ge J$ we check that each flag covers its own assignment. For $H\le q<J$ we use the same cancellation as at short vertices. At a flag with first omission weight $s$ require actual exterior at least the assigned fraction plus $P_L(s_0/s-1)$. This correction averages to zero at the vertex. If $c>z_*$ no transition is possible since the short endpoint would imply $c\le z_*$. Then $f(b_0,z_*,H)\ge p+P_L(s_0/(1-J/2)-1)$ suffices. For $q\ge J$ flags outside transitions the checker uses $f(b_0,c_0,J)>p$.
 
-The verifier can also use the following second lower bound. Put $W=i+(l-i)/2+(H-l)/6$. For $W>R$ let $p_s=(W-R)/(W-s)$ for $s=a_0,\ldots,a_{n-3}$. Then
+At a transition $c_0\le c\le z_*$ and $b_0\le b\le4-4/c$. The same bounds hold for every flag with $H\le q<J$ and $c\le z_*$. Cover these parameters by rectangles $[i,j]\times[l,r]$, reducing $j$ by the bound at $r$ and increasing $l$ to at least $4/(4-i)$. For $H\le q<J$ set $Q=H$ and $P=P_L$. For $q\ge J$ set $Q=J$ and $P=0$. In the first case $c\ge q(1-s^2/(1-s)^2)$ gives
 $$
- f(b,c,H)\ge \frac{n(n-1)}{2^{n-1}}\prod_s p_s\left(1-\frac1{n-1}\sum_s p_s\right).
+ s_0/s-1\le s_0(1+1/\sqrt{(Q-r)/Q})-1.
 $$
-Indeed apply Jensen to the convex kernel in [§3 of the three-radius proof](../../flags/README.md). The averages of the two squared tail ratios on the normalized triangle are $1/2,1/6$ and the resulting mean argument is at least $W$. In the kernel keep the $n-2$ factors $p_s$, replace the inverse square roots by one, and use $\sqrt{1-Z_{n-2}}\ge1-Z_{n-2}$. Each simplex coordinate has mean $1/(n-1)$. The normalization is $n!/(2\cdot 2^{n-2}\cdot (n-2)!)$.
+Thus the common required fraction before the extra transition term is at most
+$$
+ p'=p+P\left[s_0(1+1/\sqrt{(Q-r)/Q})-1\right].
+$$
+The tests with $P=0$ suffice for both ranges if $P_L=0$ and $J=H$.
+
+At each transition the edge pivot is orthogonal and internal by the short endpoint. Thus
+$$
+ w^2\ge\max\{l-j,r-4+4/r\}(Q-r),
+ \qquad \sin\beta\ge\sqrt{(Q-r)/(Q-i)}.
+$$
+The first bound uses monotonicity of $c-4+4/c$. The checker also uses $\beta\ge1.57-v+v^3/3-v^5/5$ for $v\ge\sqrt{(r-i)/(Q-r)}$, by the upper polynomial bound on $\arctan v$ and the complementary angle. To upper bound $\delta(b)$ use $Z_i/\sqrt{1-Z_i^2}\ge\arcsin Z_b$ and $1.57<\pi/2$. We use $\pi<22/7$ in the price and $F\le(n-1)^2(j-b_0)$. All these root evaluations are rounded down at spacing $10^{-16}$, taking reciprocals for upper bounds. The checker verifies
+$$
+ w(f(b,c,Q)-p')\ge M(F)\delta(b)(\pi-\beta)
+$$
+by squaring with positive left side. Hence the same test covers non-transition flags when needed.
+
+### Two ways to bound the long exterior
+
+The first bound is $f(\min(i,R-10^{-4}),l,Q)$. For the second, apply Jensen to the [convex kernel](../../flags/README.md) with $m=n-2$ and the three final arguments $i,l,Q$. On the normalized triangle $0\le u\le t\le1$, $t^2$ and $u/t$ are independent uniform on $[0,1]$. Divide the first coordinate $t^2$ into twelve equal intervals and evaluate at the conditional mean
+$$
+ W=i+(l-i+(Q-l)/3)(2k+1)/24,\qquad 0\le k<12.
+$$
+Use zero at $W\le R$. Otherwise put $p_j=(W-R)/(W-a_{j-1})$, $1\le j\le m$, and $Z_i=\sum_{j\le i}p_j v_j$ with $v$ uniform in the unit $m$-simplex. Replace the inverse square roots in the kernel by the degree-one truncation $1+\sum_{i<m} Z_i/2$ of their product. Bound $\sqrt{1-Z_m}$ below by $1-A Z_m$ with $A=1/(1+\sqrt{1-p_m})$ from the chord, rounding the root down. Both factors are nonnegative. Put
+$$
+ B=\sum p_j,\qquad C=\sum (m-j)p_j,\qquad D=\sum (m-j)p_j^2.
+$$
+By the first and second simplex moments the product's mean is
+$$
+ 1+\frac{C/2-AB}{m+1}-\frac{A(BC+D)}{2(m+1)(m+2)}.
+$$
+Multiply by $\prod p_j$, round down to the $10^{-15}$ grid, average over the twelve intervals and multiply by $n!/(2\cdot2^m m!)$.
 
 Finally sum exterior volumes over the period as in [§4 of the three-radius proof](../../flags/README.md). Multiply the respective cropped-cell bounds $0.504437299023206166$ and $0.400340550250618$ by $1-p$. Both products are strictly below the displayed endpoints.

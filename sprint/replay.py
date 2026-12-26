@@ -38,7 +38,7 @@ GROUPS = {
     "joint": ["a02/bv3/jcheck.py 9 10 11 12"],
     "refit": ["a06/bv3/strong_verifier.py"],
     "counts": ["a32/local_counts.py"],
-    "repriced": scripts("a45/reopt","strong_angles final5600"),
+    "repriced": scripts("a45/reopt","strong_angles lastangles final5650"),
     "five": ["a44/audit.py","a44/d5/proof.py"],
     "six": ["a44/d6/refined/proof.py --full", "a45/verify.py"],
     "exterior": ["a19/certify.py", "a39/five_six.py", "a39/seven.py", "a45/d7/localized_verify.py"],

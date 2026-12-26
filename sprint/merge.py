@@ -74,7 +74,7 @@ def candidates():
     high=read(HERE/'a36/high/bounds.csv','dimension','upper')
     for n in range(4097,12289):
         yield n,high[n],'a36/high/README.md','a36/high/certificates.csv'
-    yield 5,'0.504167530041690','a45/reopt/LARGER.md','a44/audit.py + a44/d5/proof.py + a19/certify.py + a45/reopt/common_checks.py + a45/reopt/final5500.py'
+    yield 5,'0.504160271717396','a45/reopt/FINAL.md','a44/audit.py + a44/d5/proof.py + a19/certify.py + a45/reopt/strong_angles.py + a45/reopt/lastangles.py + a45/reopt/final5650.py'
     yield 6,'0.400173342585461','a44/d6/refined/README.md','a44/d6/refined/proof.py + a19/certify.py'
     yield 7,'0.316145076917318','a32/local.md','a45/d7/localized_verify.py + a39/seven.py + a32/local_counts.py'
     for folder,filename,key,value,lo,hi in (

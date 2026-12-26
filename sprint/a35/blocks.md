@@ -44,3 +44,45 @@ $$
 The right sides are evaluated with outward-rounded data. At each endpoint the same integer vector is used for the dimension sum and for the lower bound on $v^TJv$ by floored edges. The final bound is increasing in $A$ and decreasing in $Q$.
 
 [The verifier](blocks.py) uses the C++ helper only for a trial vector, then repeats the endpoint and curvature checks with integers and Arb. Each record in [the file](blocks.jsonl) gives $l,h_*$, the proposal parameters from [the numerical description](README.md), and six directed decimal bounds for $A(l),A(h_*),Q(l),Q(h_*),B,C$ in that order. After the build run `taskset -c 8 venv/bin/python sprint/a35/blocks.py` with the thread limits in the README. The function `stream` yields all dimensions and upper bounds. Passing `verify=False` reads the saved proof data without rerunning the trial and endpoint checks.
+
+## Sharper interpolation used for the table
+
+The verifier checks both original endpoint certificates and both curvature constants above. It uses a stronger interpolation in the logarithm of dimension for the final numbers. Here is the three-row extension of [Astra 53's two-row improvement](../a53/interpolate.md). In particular the first row can exceed $n/4$ on these blocks.
+
+Put $x=n-7$, $z=\log x$, $L=l-7$, $H=h_*-7$ and use the certified upper estimate $M$ for $\max(i+j+h)+9$ obtained by multiplying the upper bound for $B$ above by $L^2$. Check $k\ge2$, $2M<L$ and
+$$
+ \max\left(\frac M{L+M},
+ \frac{2M+1}{L+2M+1}-\frac M{2(H+M)}\right)
+ \le \gamma:=\frac{L-2M}{L+2M}.
+$$
+For each linear factor $x+c$ used here, $0\le c\le2M$. Write $X_c=x/(x+c)$ and $Y_c=X_c(1-X_c)$, the first and second derivatives of its log in $z$. Thus $Y_c$ is nonnegative and increases with $c$.
+
+**Cost.** Each $D_{ijh}/d$ is log convex in $z$. To see this, in $H_i(n)/H_k(n-1)$ pair each denominator shift with a larger numerator shift. For $i\ge k\ge2$ these lists are $2k+4$ and $5,\ldots,k+3$ in the denominator, $2i+5$ and $6,\ldots,i+4$ in the numerator. In particular reserve the pair $Y_{i+4}-Y_{k+3}$ to cancel the negative part of the $(i,j)$ and $(k,m)$ pair corrections
+$$
+ Y_{i+j+4}-Y_{i+4}-Y_{k+m+3}+Y_{k+3}.
+$$
+The remaining terms $Y_{i+j+4}-Y_{k+m+3}$ are nonnegative. Pairing in $H_j(n-2)/H_m(n-3)$ works as above, with the lists reduced by two in each shift, using only the top factor when a degree is one and no factors for degree zero. The remaining one-row and pair factors give nonnegative contributions by monotonicity of $Y$. Therefore $A$ is convex by closure under positive sums.
+
+**Rayleigh quotient.** For an edge increasing row $a$, use the notation of the factor lists above. Define
+$$
+ A_*=u_a-a+4,\quad B_r=u_a+b_r-a-r+7,\quad
+ C_t=u_a+u_t-a-t+7,\qquad d_t=1+\mathbf1_{t=a}.
+$$
+The quantity $U=(\log J_e)' +1/2$, with derivative in $z$, equals
+$$
+ \tfrac12(1+X_{A_*})+\sum_{r=1}^2 X_{B_r}
+ -\tfrac12\sum_{t=1}^3(X_{C_t}+X_{C_t+d_t}).
+$$
+Since $b_r\le u_r$, pair each $X_{B_r}$ with the two half terms of index $t=r$. Pair $(1+X_{A_*})/2$ with the terms of index 3, using $A_*\le C_3$. Thus $U$ is a nonnegative sum of differences $X_v-X_w$, $v\le w$, where $1=X_0$. Each such difference has derivative $-(X_v-X_w)(X_v+X_w-1)\le-\gamma(X_v-X_w)$. Therefore $U'\le-\gamma U$.
+
+For the converse pairing note $B_r\ge C_{r+1}+1$ by $b_r\ge u_{r+1}$. Convexity of $X_c$ in its subscript gives $X_{B_r}\le(X_{C_{r+1}}+X_{C_{r+1}+d_{r+1}})/2$ even when $d_{r+1}=2$. This leaves the index 1 pair. For $a\ne1$, $C_1+d_1\le M$ gives $U\le M/(L+M)$. For $a=1$, $C_1+d_1=2A_*+1$ gives
+$$
+ U\le\frac{2A_*+1}{L+2A_*+1}-\frac{A_*}{2(H+A_*)}.
+$$
+This right side increases for $0\le A_*\le M$. Indeed $H/(H+A_*)^2\le L/(L+A_*)^2$ since $H\ge L\ge A_*$ and $L+2A_*+1\le2(L+A_*)$. These give a nonnegative derivative over the whole interval. Thus $0\le U\le\gamma$ by the scalar checks. It follows that $U'+U^2\le0$, proving concavity of $\sqrt{x}\,J_e$ in $z$.
+
+Use $t=\log(x/L)/\log(H/L)$. Summing the concave terms with nonnegative constant weights yields the lower bound
+$$
+ \lambda\ge\frac{(1-t)\sqrt L e^{Q(l)}+t\sqrt H e^{Q(h_*)}}{\sqrt x}.
+$$
+Use $A(n)\le (1-t)A(l)+tA(h_*)$ for the log cost. Both inequalities tolerate the same directed endpoint rounding as before. No curvature remainder is needed in this evaluation.

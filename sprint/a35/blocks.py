@@ -73,11 +73,19 @@ def bounds(row,verify=True):
     if verify:
         x,y,z,t,b,c=compute(lo,hi,row['args'])
         assert x<a0 and y<a1 and z>q0 and t>q1 and b<B and c<C
+    # The sharper log-coordinate interpolation uses the same endpoint data.
+    l,h=lo-7,hi-7
+    M=B*l*l
+    assert row['args'][1]>=2 and 2*M<l
+    cap=(l-2*M)/(l+2*M)
+    assert M/(l+M)<cap and (2*M+1)/(l+2*M+1)-M/(2*(h+M))<cap
+    length=(A(h)/l).log()
+    left=A(l).sqrt()*q0.exp()
+    right=A(h).sqrt()*q1.exp()
     for n in range(lo,hi+1):
-        alpha=A(n-lo)/(hi-lo)
-        r=A((n-lo)*(hi-n))/2
-        P=((1-alpha)*a0+alpha*a1+B*r).exp()
-        lam=((1-alpha)*q0+alpha*q1-C*r).exp()
+        alpha=(A(n-7)/l).log()/length
+        P=((1-alpha)*a0+alpha*a1).exp()
+        lam=((1-alpha)*left+alpha*right)/A(n-7).sqrt()
         s=lam-(1-lam)*2/n
         assert A(1)/2<s<1
         yield n,(A(n)/2+1)*P*((1-s)/2)**(A(n)/2)/A('1.885')

@@ -1,6 +1,6 @@
 # Referee report on the localized contour and the gamma window
 
-See also the [independent audit of dimensions five and seven](local.md), including exact density checks.
+See also the [independent audit of dimensions five and seven](local.md) and [the refinements in dimension five](reopt.md).
 
 I checked [finite.md](../lead/exponent/finite.md) and [gamma.md](../lead/exponent/gamma.md) as of `6eaec9f`, including the numerical inequalities, orientations, exchanges of integrals and endpoint cases. I take [the finite slit inputs](../a15/slit.md) and the estimates cited there as established, including their hypotheses on the packet and the polynomial envelope. Both arguments pass under those inputs. I found no mathematical error requiring a change. The following details address points where a reader might question a step.
 

@@ -78,7 +78,7 @@ python -B assemble.py /tmp/layers.json /tmp/l?.json --prices four.json --adjust 
 
 ## Reduced prices after the angular fit
 
-[The sharper witness](sharp.json) lowers the bound to **0.022811620841728**. For fixed polynomials the full budget on each interval is often unnecessary. For each cap expand the univariate pair polynomial (p) on the cosine interval in a local variable from (-1) to (1). The constant coefficient plus the sum of absolute values of the other coefficients bounds the polynomial above. Take the maximum across the active caps, round up, truncate below at zero and cap it by the old price. The old sign check justifies that last operation. [envelope.py](envelope.py) reduces the number of positive entries from 539 to 286. The [first](sharp-primary.log) and [second](sharp-independent.log) verifiers both recheck all signs from the new witness.
+[The sharper witness](sharp.json) lowers the bound to **0.022811620841728**. For fixed polynomials the full budget on each interval is often unnecessary. For each cap expand the univariate pair polynomial $p$ on the cosine interval in a local variable from $-1$ to $1$. The constant coefficient plus the sum of absolute values of the other coefficients bounds the polynomial above. Take the maximum across the active caps, round up, truncate below at zero and cap it by the old price. The old sign check justifies that last operation. [envelope.py](envelope.py) reduces the number of positive entries from 539 to 286. The [first](sharp-primary.log) and [second](sharp-independent.log) verifiers both recheck all signs from the new witness.
 
 ~~~sh
 cd followup/solo16
@@ -100,7 +100,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B assemble.py /tmp/updated.json
 | 0.650 | 18 | 6 | 1.455 | 0.20125 |
 | 0.664 | 21 | 3 | 1.528 | 0.09010 |
 
-The search used [cartesian.py](cartesian.py) to locate additional thin peaks of the three-angle polynomial and [gather.py](gather.py) to screen layers and update prices twice. [cross_mid.py](cross_mid.py) uses the two Descartes subdivisions (t=1+2u) and (t=1/(1+2u)) for (uge0). They cover the full half-line up to its endpoints, tested separately. The earlier substitutions with unit slope converged too slowly near the left end of the last cosine interval for the 0.623 kernel.
+The search used [cartesian.py](cartesian.py) to locate additional thin peaks of the three-angle polynomial and [gather.py](gather.py) to screen layers and update prices twice. [cross_mid.py](cross_mid.py) uses the two Descartes subdivisions $t=1+2u$ and $t=1/(1+2u)$ for $u\ge0$. They cover the full half-line up to its endpoints, tested separately. The earlier substitutions with unit slope converged too slowly near the left end of the last cosine interval for the 0.623 kernel.
 
 ~~~sh
 cd followup/solo16
@@ -119,11 +119,11 @@ python -B cross_mid.py pool.json
 | 0.653 | 20 | 16 | 0.276798 | 1.490, 1.500 |
 | 0.664 | 21 | 16 | 0.273036 | 1.520 |
 
-Several initial harmonic fits missed narrow binding constraints near the isosceles boundary. [edge_tensor.py](edge_tensor.py) adds the Bernstein coefficients at the boundary with two unit sides directly to the fitting LP. With variable longest side (v) the scaled sign polynomial is
-[
- v^{d+2k}left(v^{2k}p(1-v^2/2)+2p(v/2)-(1-v^{-2k})f(v/2)ight)
-]
-where (d) is the degree used by the bivariate test. Matching that degree during the fit makes the constraints sharper. The proof still uses the full triangle test.
+Several initial harmonic fits missed narrow binding constraints near the isosceles boundary. [edge_tensor.py](edge_tensor.py) adds the Bernstein coefficients at the boundary with two unit sides directly to the fitting LP. With variable longest side $v$ the scaled sign polynomial is
+$$
+ v^{d+2k}\left(v^{2k}p(1-v^2/2)+2p(v/2)-(1-v^{-2k})f(v/2)\right)
+$$
+where $d$ is the degree used by the bivariate test. Matching that degree during the fit makes the constraints sharper. The proof still uses the full triangle test.
 
 ~~~sh
 cd followup/solo16

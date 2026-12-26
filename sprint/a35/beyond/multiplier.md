@@ -113,3 +113,128 @@ bound $M(1-c)$ for a code. This proves the claim.
 Uniform limits of such polynomial multipliers retain the result
 using the integral definition of $\overline W$ and thresholds
 enlarged by the uniform approximation errors, which tend to zero.
+
+## Several stabilizer types and signed paths
+
+There is a mixed version for the same scalar multipliers.
+It uses positive semidefinite matrices in place of scalar entries
+of $H$, including when the power coefficients are signed.
+
+Fix a finite stabilizer list $\mathcal M$ as in
+[the matrix graph theorem](../../a57/matrix.md), and a finite
+set $S$ of ambient labels each interlacing every listed type.
+Use the real tensor branching hypotheses of [the matrix proof](matrix.md)
+with $p$ ambient and at most $p-1$ stabilizer rows, $n\ge2p+4$.
+Strict inequalities and a rectangular support are unnecessary for
+the signed version here. Write $K_\lambda(A)$ for the normalized
+kernel with blocks
+$$
+ K_\lambda(A;x,y)_{\mu\mu'}
+ =\frac{\sqrt{D_\lambda} A_{\mu\mu'}}
+        {\sqrt{d_\mu d_{\mu'}}}\,
+       \phi_{\lambda\mu,x}^*\phi_{\lambda\mu',y}.
+$$
+For labels outside the support omit blocks with either embedding
+missing. Let $\circ$ denote entrywise multiplication.
+
+There are symmetric real matrices $D^W_{\nu\lambda}$ on $\mathcal M$,
+zero on missing rows and columns, such that
+$$
+ W(t)K_\lambda(A)=\sum_\nu K_\nu(D^W_{\nu\lambda}\circ A),\qquad
+ D^W_{\nu\lambda}=D^W_{\lambda\nu}\succeq0 . \tag{5}
+$$
+In fact the coordinate formula of [the matrix proof](matrix.md)
+gives the expansion for $t$ with entries
+$(D_\lambda/D_\nu)^{1/2} c_{\lambda\nu}(\mu)c_{\lambda\nu}(\mu')$
+from the two signed contractions. We take zero where either is
+absent. For each fixed $\mu,\mu'$ the individual normalized blocks
+are orthonormal in the integrated Hilbert–Schmidt inner product
+over the two points. Self-adjointness of multiplication by $t$
+therefore gives symmetry in $\lambda,\nu$.
+For general $W$ apply its polynomial to this full signed graph
+separately at each $\mu,\mu'$ using only labels supporting both types.
+The same finite padding rule as above applies. This proves the
+expansion and both symmetries.
+
+To prove positivity, apply the expansion to the all-ones matrix.
+The left side is a positive semidefinite kernel, since a positive
+matrix argument gives a Gram kernel by factoring the matrix.
+Take the integrated inner product with $K_\nu(zz^T)$ for any real $z$.
+By orthogonality the result is $z^T D^W_{\nu\lambda}z$, which is
+nonnegative by the sampling argument above. This proof uses no
+simultaneous choice of signs.
+
+Take a positive definite real symmetric $Y$ with unit diagonal,
+$L_{\nu\lambda}=D^W_{\nu\lambda}\circ Y\succeq0$ and positive
+$v_\lambda$ on $S$. Use $N=\sum v_\lambda^2$,
+$B=\sum\sqrt{D_\lambda}v_\lambda$ and put
+$$
+\begin{aligned}
+ P&=\frac{B^2}{N}
+     \frac{\sum_\mu 1/d_\mu}{\operatorname{tr}(Y^2)},\\
+ q_W&=\min_{z_\lambda^T Y z_\lambda=1}
+ \frac1N\sum_{\lambda,\nu\in S}v_\lambda v_\nu
+ \sqrt{(z_\lambda^TL_{\nu\lambda}z_\lambda)
+       (z_\nu^TL_{\nu\lambda}z_\nu)} .
+\end{aligned}
+$$
+The sum is over ordered pairs, including loops.
+For $-1<c<q_W$ with $W(t)\le c$ for $-1\le t\le s$ we get
+$$
+ A(n,s)\le \frac{1-c}{q_W-c}P . \tag{6}
+$$
+The universal and row-dependent lower estimates on the projected
+objective apply as before. Indeed take $K=\sum v_\lambda K_\lambda(Y)$.
+By orthogonality the price is $P$. Restrict the minimizing vectors
+in $q_W$ to a common vector. The resulting generalized Rayleigh
+minimum is at most the ratio obtained by taking the trace against $Y$
+in numerator and denominator, namely
+$$
+ \frac{\sum_{\lambda,\nu}v_\lambda v_\nu
+                \operatorname{tr}(Y L_{\nu\lambda})}
+      {N\operatorname{tr}(Y^2)}
+     =\overline W
+$$
+by (5). In particular $q_W\le1$.
+
+For completeness repeat the fixed-point step of
+[the matrix graph theorem](../../a57/matrix.md).
+Let
+$$
+ a_\lambda=1+c+\frac{(q_W-c)N\sqrt{D_\lambda}}{Bv_\lambda},\qquad
+ T_\lambda(w)=\min_{z^T Yz=1}\sum_{\nu\in S}
+             w_\nu z^T L_{\lambda\nu}z .
+$$
+For $\epsilon>0$ the map on the unit simplex with coordinates
+$(w_\lambda+T_\lambda(w)+\epsilon)/a_\lambda$ normalized to sum
+one is continuous and has a positive fixed point.
+Let $R$ be its normalizing sum before division.
+Multiply $R a_\lambda w_\lambda=w_\lambda+T_\lambda(w)+\epsilon$
+by $v_\lambda^2/w_\lambda$ and sum. Arithmetic-geometric means
+on the two orientations of each nondiagonal pair, with the
+minimizers defining $T_\lambda(w)$, give
+$R(1+q_W)N\ge(1+q_W)N$.
+Take a convergent subsequence of the fixed points as $\epsilon$
+decreases to zero. Since $R\ge1$ this gives a nonzero $w\ge0$ with
+$$
+ \sum_{\nu\in S} w_\nu L_{\lambda\nu}
+ \succeq (a_\lambda-1) w_\lambda Y .
+$$
+
+Now $K_w=\sum w_\lambda K_\lambda(Y)$ is positive semidefinite.
+By (5), $(W(t)-c)K_w$ is a sum of Gram kernels, including the terms
+outside the support. Its integrated inner product with $K_w$ is at
+least
+$$
+ \operatorname{tr}(Y^2)\frac{(q_W-c)N}{B}
+ \sum_{\lambda\in S}\frac{\sqrt{D_\lambda}w_\lambda^2}{v_\lambda}
+ \ \ge\
+ \operatorname{tr}(Y^2)\frac{(q_W-c)N}{B^2}
+                   \left(\sum_\lambda\sqrt{D_\lambda}w_\lambda\right)^2
+$$
+by Cauchy–Schwarz. On the diagonal this inner product is
+$(1-c)(\sum_\lambda\sqrt{D_\lambda}w_\lambda)^2\sum_\mu 1/d_\mu$.
+Use the same signed-measure test as for a single type to get (6).
+When $W(t)=t$ and simultaneous positive signs are available,
+$L_{\lambda\nu}=C_eYC_e$ on each edge. This recovers the
+mixed inequality used in [the upper construction](mixture.md).

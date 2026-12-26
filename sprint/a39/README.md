@@ -1,6 +1,6 @@
 # Independent audit of dihedral transfers in dimensions five through seven
 
-I find the proofs of [Astra 19](../a19/README.md) at `f7ac0c4` and [Astra 05](../a05/README.md) at `6d1c656` sound, conditional on their stated external cropped-cell and Fourier results. I checked the corrected proof including the hinge centroid and the third reciprocal correction. The older [Astra 29 audit](../a29/README.md) covered an exterior fraction of 700 millionths in dimension seven. The checks here start again from the flag setup and use a separate numerical implementation.
+I find the proofs of [Astra 19](../a19/README.md) at `fcd12b5` and [Astra 05](../a05/README.md) at `6d1c656` sound, conditional on their stated external cropped-cell and Fourier results. I checked the latest refinements including the hinge centroid and the third reciprocal correction. The older [Astra 29 audit](../a29/README.md) covered an exterior fraction of 700 millionths in dimension seven. The checks here start again from the flag setup and use a separate numerical implementation.
 
 | Dimension | Exterior fraction in millionths | Strict upper density from the audit |
 |---|---:|---:|
@@ -15,7 +15,7 @@ venv/bin/python -B sprint/a39/five_six.py
 venv/bin/python -B sprint/a39/seven.py
 ```
 
-The [5D and 6D log](five_six.log) and [7D log](seven.log) come from [five_six.py](five_six.py) and [seven.py](seven.py) with their common [integration code](kernel.py). These import no proof code from elsewhere in the project. I also ran the original checkers [before the latest changes](replay.log) and [after them](replay2.log), plus [Astra 19's regression tests](regression.log). The [numerical notes](numerics.md) justify the independent calculation.
+The [5D and 6D log](five_six.log) and [7D log](seven.log) come from [five_six.py](five_six.py) and [seven.py](seven.py) with their common [integration code](kernel.py). These import no proof code from elsewhere in the project. I also ran the original checkers [before the latest changes](replay.log) and [after them](replay2.log), plus [Astra 19's regression tests](regression.log). The 5D and 6D verifier subsequently changed how it prints the exact products. My [final rerun](decimal.log) matched its new log exactly. The [numerical notes](numerics.md) justify the independent calculation.
 
 ## Geometry and weighting
 

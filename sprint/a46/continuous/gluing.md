@@ -94,3 +94,15 @@ $$
  (3/4-3/5)^2+(3/4)^2(2-\sqrt3)<1/4.
 $$
 Thus the only possible second far occurrence would be the first one's companion, which cannot be retained. This proves the claimed multiplicity. The area and midpoint arguments used only within-group data and remain unchanged.
+
+## The six-layer ordinary-cell obstruction
+
+This concrete use of the area test has overlap. It cannot be handled by the three-edge planar theorem on the whole set, even with arbitrary choices of its edge types and bounds.
+
+Take [the six-layer obstruction](../../a07/general2/motif.md) in the order written there, naming its sites $p,q,r,t,U,V$. Thus $p$ is the origin and $V$ is the lower left site. Use $B=\{p,q,r,t\}$ and $A=\{U,V\}$. The two unit edges $pt,qr$ have type I. Use N with bound $1/4$ on all four other pairs of $B$. Each triangle has one I edge and two N edges with equal bounds, as required. The two midpoint disks have centers $(0,1/2),(0,0.047)$ and radius $1/2$. Both are disjoint from the radius-$1/2$ disks at $U,V$. Every cross distance exceeds one. A center disk meeting one of the ordinary disks therefore intersects it inside a cap at distance at least $1-0.6=0.4$ from its center. This cap has area at most $0.1(0.6)=0.06$ by enclosing it in a rectangle. At either site in $A$ the total cost is bounded by
+$$
+ C(1/2)+4(0.06)/2<\pi/4-1/2.
+$$
+This works also for copies at sufficiently large period.
+
+To see why a single classification on the six sites is impossible, $pq,pr,UV$ are forced N with squares below $1/2$. Hence $qr$ must be I by the three-N sum condition and its unit length. The pairs $pU,pV$ have squares between one and $5/4$, so each is I or N. They cannot both be I by rule 1, and cannot both be N by rule 5 applied to $pUV$. By reflection take $pV$ to be N. In each of $pVq,pVr$ the edge opposite $p$ must be selected by the same three-N sum condition. Now $|V-r|^2<1.09$ forces that pair to be I, whereas $|V-q|^2<1.70$. The three sites $V,q,r$ lie in the open disk centered at $(0,-0.35)$ of radius $1/\sqrt2$, but their triangle has two I edges and sum of squared sides below four, contradicting rule 2. At the same time the full ordinary cell at $p$ has area below $0.49761$ by the linked calculation.

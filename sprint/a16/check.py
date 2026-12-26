@@ -48,12 +48,15 @@ def main():
         for h in range(29-k):
             assert bounds[k] + bounds[h] <= 32768
             assert (bounds[k] + bounds[h] == 32768) == (k == h == 14)
+            if (k, h) != (14, 14):
+                assert bounds[k] + bounds[h] <= 32718
     print("All pairs checked. Equality requires two affine 14-spaces.")
 
     for d in range(1, 8):
         copies = 2 if d <= 4 else 1
         volume = sum(comb(28, i) for i in range((d-1)//2 + 1))
-        assert copies * d**14 < 2**28 * volume
+        assert 32768 * copies * d**14 < 32718 * 2**28 * volume
+    assert (2**14) * sum(comb(28, i) for i in range(5)) > 2**28
     a, b = stocks()
     for words in a, b:
         assert len(set(words)) == len(words) == 2**14

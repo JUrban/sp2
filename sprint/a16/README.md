@@ -59,7 +59,7 @@ functions.
 The following bounds hold for any binary code S of length 28, minimum
 distance at least eight and affine dimension at most k.
 
-| k | upper bound on M = |S| |
+| k | upper bound on M |
 | --- | ---: |
 | 0–14 | 2^k |
 | 15 | 16384 |
@@ -172,3 +172,32 @@ Run `venv/bin/python sprint/a16/check.py` from the repository root.
 It checks both polynomial certificates, all inertia counts, the dimension
 pairs, the low-radius inequalities and the matching codes using integer
 or rational arithmetic.
+
+## Stability within the family and uniqueness up to isometry
+
+In fact every packing in this family of center density above
+`32718/32768` is a subset of a maximizing center set. The low-radius
+bounds are all strictly below this threshold. For μ > 28, excluding the
+pair (14,14) from the table gives at most 32718 translates. In the
+remaining pair both stocks then occupy more than half of their affine
+spans. Every nonzero direction in such a span occurs as a difference,
+since two subsets each larger than half the span must intersect after
+any translation within it. Hence both complete affine spaces have
+minimum distance eight. The existing parity functions extend to them
+using one fixed base word from each stock in the cross-stock identity.
+
+One can additionally use the published uniqueness of the binary linear
+[28,14,8] code up to coordinate permutation
+([Jaffe, *Optimal binary linear codes of length ≤30*](https://www.sciencedirect.com/science/article/pii/S0012365X99001351))
+to conclude that the maximizer is unique up to isometry. The minimum
+distance of each direction space must be exactly eight, since minimum
+distance at least nine would imply disjoint Hamming balls of radius four,
+whose total size would exceed the ambient space. Translate by a vector
+of even coordinates to put the first stock through zero, and reflect
+individual coordinates to put the second stock through zero. Reflections
+preserve the first stock's binary words modulo four and toggle the second
+stock's corresponding bits. A common permutation now puts the first
+stock in the displayed form and thereby fixes its dual. The parity identity
+then fixes both parity functions up to a common bit, which can be switched
+by translating by four along one axis. Only this isometric uniqueness
+conclusion uses Jaffe's classification as an external input.

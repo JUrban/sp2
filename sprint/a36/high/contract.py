@@ -7,6 +7,7 @@ from batch import positive, modes, mass, poly, expand, A, ctx, shape, check, out
 import mix
 formulas.update(first=mix.regularize(mix.first,.04))
 formulas.update(second=mix.regularize(mix.second,.04))
+formulas.update(third=mix.regularize(mix.third,.04))
 from time import process_time
 if not __debug__: raise RuntimeError("Enable assertions")
 

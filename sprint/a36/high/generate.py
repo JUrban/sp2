@@ -1,6 +1,12 @@
 """Generate witnesses, saving only the rigorously verified prefix of each block."""
 from contract import *
 from common import graph_trial
+from common import candidate
+
+def shallow(n):
+    k=round(.0176*n-10.5)
+    L=round(.080*n+5.33*k)
+    return candidate(n,k,L,round(4+.0018*n),3.54,round(27+.01*n),(3.5,4.4,5.5))
 import csv
 
 HEAD=['dimension','k','s','rows','formula','slope','stride','upper']
@@ -12,7 +18,7 @@ def generate(lo,hi,slope,stride,maxcount,target,filename,choices):
         writer.writerow(HEAD)
         n=hi
         while n>=lo:
-            f,x=graph_trial(n)
+            f,x=(shallow if n>6400 else graph_trial)(n)
             _,k,s,ranges=x
             for formula in choices:
                 bounds=[]

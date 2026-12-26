@@ -95,20 +95,12 @@ $$
 Apply the [shear identity](shear.md) to $\sqrt\rho X_i$ at $z/\rho$ with $p=\rho$. Return to the original coordinates before using the real bounds. The $F$ estimate is unchanged using $\rho/\ell$ instead of $1/\ell$. In $H$ we have prefactor $\rho^{-m}$, $t=1$, and in place of $\ell,C,h,\kappa$ use
 $$
  L=\rho\ell,\quad C'=\frac{2\rho D-\rho^2-1}4,\quad
- h'=\frac{\rho(D+R-\rho)}4,\quad \kappa'=\frac{\rho R}2,
+ h'=\frac{\rho(D+R-\rho)}4,\quad \kappa'=h'+\frac{1+L}4=\frac{2\rho R-\rho^2+1}4,
  \qquad R=\sqrt{1+D^2}.
 $$
 Here $L\le1$, and $C'\ge C$ because $\rho\le D$. If $\rho\ge1.53$ then $C'\ge1$ by substitution of $D=2.4,\rho=1.53$ and monotonicity on the permitted range. Use the original two-copy operator estimate in this case.
 
-For $1\le\rho\le1.53$ use the same short and long arguments with $.51$ replacing $.5$, and $.225$ replacing $.29$. Indeed,
-$$
- .51(h'/\kappa')^2\ge .51\left(\frac{5-1.53}{5.2}\right)^2>.225,
-$$
-since $h'/\kappa'=(1+(D-\rho)/R)/2$ increases with $D$. The short bound at $.51$ and the long bound from $.225$ at $\rho=1$ were verified above. For fixed $D$ and squared radius $y\ge.225$ the derivative with respect to $\rho$ of $\log(\kappa'/h')-\kappa' y$ is
-$$
- \frac1{D+R-\rho}-\frac{R y}2\le\frac1{5-1.53}-1.3\cdot.225<0.
-$$
-This proves the required long bound termwise from its value at $\rho=1$. The triangle determinant is now $Lh'/\kappa'$, so in both cases
+For $1\le\rho\le1.53$ the short sum at $.5$ and the long sum over the opposite residuals decrease from their values at $\rho=1$. Indeed $\kappa'$ increases with $\rho$ at fixed $D$. Also $(1+L)/h'$ decreases since the sign of its derivative is that of $\ell\rho^2+2\rho-D-R\le.2(1.53)^2+3.06-5<0$. Thus $\kappa'/h'$ decreases and $.5(h'/\kappa')^2>.29$. The long estimate in (1), multiplied by $(\kappa'/h')^m$, follows termwise by comparison with the estimate at $\rho=1$. The triangle determinant is now $Lh'/\kappa'$, so in both cases
 $$
  \|H\|^2\le24M^2(\rho^2\ell)^{-m}\|u\|_4^4.
 $$

@@ -227,7 +227,7 @@ In the first shell at most $71+2-(33-g)=40+g$ exterior positions are outside $J$
 $$
  14r+t+g(r-16)_+
 $$
-incidences from $L$. Indeed a row can have only two neighbors in $J$ and a row in $X$ has none, gaining two before subtracting its singleton. Each row of $G$ takes one of these two slots at at least $(r-16)_+$ rows of $L$, since it has 15 neighbors among the other 31 rows.
+incidences from $L$. Indeed a row can have only two neighbors in $J$ and a row in $X$ has none, gaining two before subtracting its singleton. Each row of $G$ uses a slot in at least $(r-16)_+$ rows of $L$, since it has 15 neighbors among the other 31 rows.
 
 If $w$ useful singleton columns and $z$ columns of $M$ are selected, the incidence sum is at most
 $$
@@ -235,7 +235,7 @@ $$
 $$
 This follows by centering both indicators and using the second squared singular value 40. We may pad with columns of $M$ to $w+z=40+g-t$ and allow any $0\le w\le r$. The same test applies to the opposite shell with $(r,t,g)$ replaced by $(32-r,g,t)$. Rational squared comparisons on the 279 parameter choices leave only $(16,0,0)$ and $(16,1,1)$.
 
-For these last two cases let $d$ be the vector of the 60 column sums on $L$ minus four, so $\|d\|^2\le320$. The corresponding centered sums on $S$ are $-d$ since both shells use the same graph after reflection. Write $P,Q$ for the sets of nonsingleton columns selected in the two shells, of sizes $40-w,40-w'$ after padding. The required incidence sums give
+For these last two cases use the simultaneous Cauchy estimate suggested by Astra 11. Let $d$ be the vector of the 60 column sums on $L$ minus four, so $\|d\|^2\le320$. The corresponding centered sums on $S$ are $-d$ since both shells use the same graph after reflection. Write $P,Q$ for the sets of nonsingleton columns selected in the two shells, of sizes $40-w,40-w'$ after padding. The required incidence sums give
 $$
  d\cdot(\mathbf1_P-\mathbf1_Q)\ge128+3(w+w').
 $$

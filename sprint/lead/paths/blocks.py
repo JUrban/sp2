@@ -48,6 +48,7 @@ def bounds(row,check=True):
         a0,b0,q0,r0=compute(lo,hi,k,trial,ranges)
         assert a0<a and b0<b and q0>q and r0>r, lo
     L=max(j+y+4 for j,_,y in ranges)
+    assert lo>=2000 and 3*(L-3)<=lo-4
     for n in range(lo,hi+1):
         t=A(n-lo)/(hi-lo)
         remainder=A((n-lo)*(hi-n))/(lo-5)**2
@@ -55,7 +56,7 @@ def bounds(row,check=True):
         lam=((1-t)*q+t*r-3*remainder).exp()
         s=lam-(1-lam)*2/n
         assert A(1)/2<s<1
-        yield n,(A(n)/2+1)*cost.exp()*((1-s)/2)**(A(n)/2)/(1-(2*s-1)**n)
+        yield n,(A(n)/2+1)*cost.exp()*((1-s)/2)**(A(n)/2)/A("1.885")
 
 
 def output(x):

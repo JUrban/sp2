@@ -98,3 +98,11 @@ $$
 
 [blocks.py](blocks.py) uses the middle dimension to propose one rounded nonnegative integer vector via [fast.py](fast.py), then proves the upper bounds for $A$ and lower bounds for $Q$ at both ends using that same vector. The quoted trial shift is only used to construct the integers. Any errors in the numerical linear solve can only produce a failed check or a weaker bound. The powers in the last formula are evaluated one dimension at a time with directed arithmetic. The checker requires python-flint and SciPy and must run with assertions enabled.
 
+
+### Radial refinement adopted for the tables
+
+[Astra 34's radial proof](../../a34/blocks.md) improves the last displayed inequality for the very same block witnesses. For $n\ge2000$ and $3(B-3)\le n-4$ we replace the denominator $1-(2s-1)^n$ by **1.885** in the checker. This is valid because the final lower bound in that proof is increasing for $n\ge2000$ and at 2000 exceeds
+$$
+ 2001/2002+.886226\cdot(2000/2001)\sqrt{2002/2003}-10^{-12}>1.885 .
+$$
+Here $1001\cdot .95^{1000}<10^{-12}$ and $\sqrt\pi/2>.886226$. The checker applies both integer restrictions to each whole block. The certificates still need just two endpoint costs and two Rayleigh bounds.

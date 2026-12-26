@@ -2,7 +2,7 @@
 
 Use the [line argument](../../lead/line/README.md) with one independently rotating block of dimension three and ten fully aligned axes, for five $D_{13}$ layers spanning less than $1/2$. Frame equivalence in the block means equality up to signed permutation. Here we exclude the multiplicity types $1+1+1+1+1$ and $2+1+1+1$.
 
-We use the following inputs for the cost of differing axes, in units of four times squared distance between the shifted integer grids.
+Use the [three-dimensional estimate](../../lead/line/three.md) and [planar rotation argument](../../a46/rotation.md) for the cost of differing axes, in units of four times squared distance between the shifted integer grids.
 
 * If the two block frames share an axis, charge $2/5$ for the remaining plane.
 * For a denominator-three change of frame, charge $11/9$, using the classification up to signed permutations by $I-2J/3$ where $J$ is the all-ones matrix.

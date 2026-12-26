@@ -80,8 +80,10 @@ def solve(seed,out,tm=2e-7,pm=1e-5,steps=25):
             b.check(w)
             # Test a stricter 3D condition to leave margin for the later B scaling.
             check=w
-            if b.weighted:
-                check=dict(w,b=dict(w['b'],b11=encode(dyad(tm*.98/3))))
+            if b.weighted and it<steps-4:
+                # Close to the iteration limit prioritize a valid initial witness.
+                slack=.98 if it<steps-9 else .52
+                check=dict(w,b=dict(w['b'],b11=encode(dyad(tm*slack/3))))
             Path(out+".tmp").write_text(triple_input(check))
             test=subprocess.run([HERE/"bv3","--cert",out+".tmp"],capture_output=True,text=True)
             print(test.stdout.strip(),flush=True)

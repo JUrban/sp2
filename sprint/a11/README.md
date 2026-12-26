@@ -28,6 +28,10 @@ The first two rows are previous sharp containment theorems. The new triangle row
 
 For positive tolerance replace touching by distance at most $3/2$ in the seed and in counting defect neighbors, and use the same tolerance on each full star. The sharp density conclusion holds at [tolerance $10^{-36}$](explicit.md) for the first two rows, and at [some uniform positive tolerance](triangle.md) for the third.
 
+## Near equality
+
+[The deficit estimate](average.md) controls the average full-star error over all sites, including sites outside the selected subset. It also gives uniqueness up to isometry almost surely for stationary packings attaining the bound.
+
 ## Checks
 
 From the repository root with the supplied environment, replay sequentially using

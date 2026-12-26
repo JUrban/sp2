@@ -1,6 +1,6 @@
 # A second rational implementation
 
-Run `venv/bin/python -B sprint/a05/audit.py` from the project root. [The result](audit.log) checks the [weighted bound](README.md) using only integer and rational operations. This is a second implementation by the same author. It shares the geometric proof and the external cropped-volume input. It imports no project code.
+Run `venv/bin/python -B sprint/a05/audit.py` from the project root. [The result](audit.log) checks the [weighted bound](weighted.md) using only integer and rational operations. This is a second implementation by the same author. It shares the geometric proof and the external cropped-volume input. It imports no project code.
 
 For the [four-radius minorant](four.md), let $x_i=p_i z_i$. In the product of inverse roots, first expand in $x_3$, then in $x_2$, then in $x_1$. The coefficient of $x_1^i x_2^j x_3^k$ is
 $$

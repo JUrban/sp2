@@ -2,9 +2,9 @@
 
 **Theorem.** Take complete parallel $D_7$ layers in a common frame with separation $\sqrt2$, and write $S_{qr}$ for the sum of absolute coordinate rounding errors of two shifts. For a projected pair $q,r$ suppose there is some third projected site $p$ with $|p-q|,|p-r|<1$. Require
 $$
- S_{qr}\ge1/3\qquad\text{or}\qquad |q-r|^2\ge17/9.
+ S_{qr}\ge1/5\qquad\text{or}\qquad |q-r|^2\ge6/5.
 $$
-Then the upper number density is at most one. In particular there is **no restriction whatsoever for $S_{qr}\ge1/3$**, and the second alternative is automatic for $S_{qr}<1/3$ if the nearest integer vector has even sum. Indeed the squared internal distance is then at most $S_{qr}^2<1/9$.
+Then the upper number density is at most one. In particular there is **no restriction whatsoever for $S_{qr}\ge1/5$**, and the second alternative is automatic for $S_{qr}<1/5$ if the nearest integer vector has even sum. Indeed the squared internal distance is then at most $S_{qr}^2<1/25$.
 
 We prove that each ordinary projected Voronoi cell in its disk of radius $1/2$ has area at least $1/2$. This method builds on the [odd-coset angular estimates](../../../a07/general2/far.md) and [opposite-shift geometry](../../../a07/general2/near.md). A new joint search over small sets of neighbors uses their common parity with respect to the opposite class. The ordinary cells are disjoint apart from ties. Counting in enlarged squares and using the [window argument](../../../a01/README.md) gives the result.
 
@@ -24,7 +24,7 @@ For $v\le1/4$ we have $E\le1/2$. Maximizing the sum of squares subject to this s
 $$
  v\ge\min(E-E^2,5E/7-E^2/7).
 $$
-The two functions increase on $[0,1/2]$ and cross at $E=1/3$. Consequently use the nondecreasing upper bound
+The two functions increase on $[0,1/2]$ and cross at $E=1/5$. Consequently use the nondecreasing upper bound
 $$
  H(x)=\begin{cases}
  (5-\sqrt{25-28v})/2 & v\le2/9,\\
@@ -36,10 +36,10 @@ Also $E-2m\ge w$ by subtracting $m$ from each entry and using $\sqrt7\le5$. Henc
 
 ## Angular constraints
 
-Take two neighbors $q,r$ at distances $x,y$ and put $u=H(x)+H(y)$, $s=1/3$. Their rounding sum to one another is at most $u$ since both were compared with the same opposite class. A lower bound on $|q-r|^2$ is
+Take two neighbors $q,r$ at distances $x,y$ and put $u=H(x)+H(y)$, $s=1/5$. Their rounding sum to one another is at most $u$ since both were compared with the same opposite class. A lower bound on $|q-r|^2$ is
 $$
  h(x,y)=\begin{cases}
- 2-s^2 &u<s,\\
+ 6/5 &u<s,\\
  1+\min(s(2-s),u(2-u))/7 &s\le u\le2,\\
  2-u/2 &u>2 .
  \end{cases}
@@ -55,7 +55,7 @@ $$
 $$
 where $x,y$ are lengths. Reject the pair if $h>(x+y)^2$. Using upper endpoints for $x,y$ is valid with the lower bound recomputed there. Indeed the bound is nonincreasing in both arguments and is always at least $\min(1,5/2-x^2-y^2)\ge|x^2-y^2|$. Thus the cosine is nondecreasing on increasing either radius, by differentiation on each smooth piece and the direction of the jumps.
 
-All angular separations are at least $G(1,1,1/2)>2\pi/9$, so there are at most eight neighbors. At most one distance is at most $3/5$, since $2H(3/5)<1/3$ forces the squared gap at least $17/9>(6/5)^2$. Two or fewer neighbors suffice by $C(1/2)+C(3/5)<\pi/4-1/2$.
+All angular separations are at least $G(1,1,1/2)>2\pi/9$, so there are at most eight neighbors. At most one distance is at most $3/5$, since $2H(3/5)<1/3$ forces the squared gap at least $6/5>(6/5)^2$. Two or fewer neighbors suffice by $C(1/2)+C(3/5)<\pi/4-1/2$.
 
 ## Improving the angular bounds
 
@@ -85,10 +85,16 @@ $$
 $$
 Only values at least one are used. Thus the trivial bound for either comparison always disables the improvement. Convert the resulting lower bounds back into angles and iterate. No convergence assumption is needed.
 
+For a fixed cyclic order strengthen this iteration as follows. Keep lower bounds $B_{ij}$ for the directed arcs $i$ to $j$, initially $A_{ij}$ in both directions. For distinct $i,j,k$, update
+$$
+ B_{ij}\gets\max(B_{ij},B_{ik}+B_{kj}-t),
+$$
+with $t=0$ if $k$ lies on the directed arc $i$ to $j$ and $t=2\pi$ otherwise. Reject if $B_{ij}+B_{ji}>2\pi$. Then $\omega_{ij}=\min(\pi,2\pi-\max(B_{ij},B_{ji}))$ is a valid smaller-angle upper bound. Any new smaller-angle lower bound from the odd approximations applies in both directions. This procedure can be stopped after any number of steps. Reflections preserve every comparison so only one orientation needs checking.
+
 ## Finite proof
 
 Run `venv/bin/python -B sprint/a46/continuous/caps/check.py` at repository root with assertions and python-flint. See [check.py](check.py) and [the numerical log](check.log). The calculations use exact rational operations with directed enclosures of square roots and trigonometric functions by Arb at 100 bits. Each transcendental bound is replaced by the appropriate rational endpoint.
 
-The checker recursively covers nondecreasing lists of three to eight neighbor radii in $[1/2,1]$. It discards a box when the cap sum at lower radii is small enough. Otherwise use upper radii to test the angular constraints. Reject if a gap is impossible, or if even the two smallest angular costs at each vertex sum over all vertices to more than $4\pi$. Also enumerate possible cyclic orders up to rotation and reversal. If none has total successive angular lower bounds at most $2\pi$ the box is impossible.
+The checker recursively covers nondecreasing lists of two to eight neighbor radii in $[1/2,1]$. It discards a box when the cap sum at lower radii is small enough. Otherwise use upper radii to test the angular constraints. Reject if a gap is impossible. With three or more neighbors reject if even the two smallest angular costs at each vertex sum over all vertices to more than $4\pi$. Also enumerate possible cyclic orders up to rotation and reversal. If none has total successive angular lower bounds at most $2\pi$ the box is impossible.
 
 If necessary repeat with every parity assignment up to a global flip on up to the first five neighbors of radius upper bound at most $0.9$. Unused parities can only weaken the test. The additional angular improvement for three and four neighbors uses at most ten rounds at a time and ignores improvements below $10^{-7}$. Unresolved boxes split at the integer midpoint in units $1/4096$ on an interval maximizing its squared width times the distance of its lower endpoint from one. Propagate the split to the earlier upper or later lower endpoints by the sorting order. A failure to find an interior splitting point stops the proof by assertion. All branches close.

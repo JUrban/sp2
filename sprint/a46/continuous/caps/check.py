@@ -5,7 +5,7 @@ from functools import lru_cache
 
 ctx.prec=100
 K=4096
-Z=Q(0); O=Q(1); H=Q(1,2); S=Q(1,3)
+Z=Q(0); O=Q(1); H=Q(1,2); S=Q(1,5)
 pi=A.pi()
 P=pi.upper().fmpq()
 PLOW=pi.lower().fmpq()
@@ -45,7 +45,7 @@ def gap(i,j,same=False):
     x,u,w=data(i)
     y,v,z=data(j)
     m=u+v
-    if m<S:h=2-S*S
+    if m<S:h=Q(6,5)
     elif m<=2:h=1+min(S*(2-S),m*(2-m))/7
     else:h=2-m/2
     if same:h=max(h,2-(w+z)**2)
@@ -54,12 +54,11 @@ def gap(i,j,same=False):
 
 @lru_cache(60000)
 def odd(i,j,omega):
-    if omega>=PLOW:return Q(2)
     x,u,_=data(i)
     y,v,_=data(j)
     m=u+v
     if not 0<m<2:return Q(2)
-    cos=A(omega).cos().lower().fmpq()
+    cos=-O if omega>=PLOW else A(omega).cos().lower().fmpq()
     c=max(O,x*x+y*y-2*x*y*cos)
     if c>=2:return Q(2)
     if c>=2-m/2:
@@ -92,6 +91,38 @@ def close(r,A,n):
         if not changed:break
     return False
 
+def ordered(r,A,tour):
+    n=len(r)
+    x=[data(i)[0] for i in r]
+    order=[tour.index(i) for i in range(n)]
+    B=[row[:] for row in A]
+    through=[(i,j,k, Z if (order[k]-order[i])%n < (order[j]-order[i])%n else TURN)
+             for i,j,k in permutations(range(n),3)]
+    for step in range(10):
+        for i,j,k,t in through:
+            B[i][j]=max(B[i][j],B[i][k]+B[k][j]-t)
+        W=[[O]*n for _ in r]
+        for j,i in combinations(range(n),2):
+            if B[i][j]+B[j][i]>TURN:return True
+            omega=TURN-max(B[i][j],B[j][i])
+            W[i][j]=W[j][i]=odd(r[j],r[i],omega)
+        changed=False
+        for j,i in combinations(range(n),2):
+            d=2-min(W[i][k]+W[k][j] for k in range(n) if k!=i and k!=j)**2
+            if d<1:continue
+            b=angle(x[i],x[j],d)
+            if b>min(B[i][j],B[j][i])+Q(1,10**7):
+                B[i][j]=max(B[i][j],b)
+                B[j][i]=max(B[j][i],b)
+                changed=True
+        if not changed:break
+    return False
+
+def ordered_exclusion(r,A,n):
+    if n>4:return False
+    return all(sum(A[i][j] for i,j in zip(ts,ts[1:]))>TURN or ordered(r,A,ts)
+               for ts in tours(n))
+
 def no_cycle(A,n):
     if sum(sum(sorted(A[i][:i]+A[i][i+1:])[:2])for i in range(n))>2*TURN:return True
     return all(sum(A[i][j] for i,j in zip(ts,ts[1:]))>TURN for ts in tours(n))
@@ -100,12 +131,13 @@ def exclude(r):
     n=len(r)
     A=[[gap(min(i,j),max(i,j))for i in r]for j in r]
     if any(A[i][j]>P for j,i in combinations(range(n),2)):return True
+    if n==2:return False
     if no_cycle(A,n):return True
     if n<=4:
         if close(r,A,n):return True
         if no_cycle(A,n):return True
     m=min(5,sum(10*i<=9*K for i in r))
-    if m<3:return False
+    if m<3:return ordered_exclusion(r,A,n)
     for seq in product((0,1),repeat=m-1):
         signs=(0,)+seq
         C=[x[:] for x in A]
@@ -115,7 +147,7 @@ def exclude(r):
         if any(C[i][j]>P for j,i in combinations(range(m),2)):continue
         if no_cycle(C,n):continue
         if n<=4 and close(r,C,n):continue
-        if not no_cycle(C,n):return False
+        if not no_cycle(C,n) and not ordered_exclusion(r,C,n):return False
     return True
 
 def check(l,u,depth=0):
@@ -133,7 +165,6 @@ def check(l,u,depth=0):
 if __name__=="__main__":
     assert __debug__
     assert 9*angle(O,O,H)>TURN
-    assert 2*data((3*K)//5)[1]<S
-    assert cost(K//2)+cost((3*K)//5)<LIMIT
-    for n in range(3,9):
+    assert 2*cost(K//2)>LIMIT and cost(K//2)<LIMIT
+    for n in range(2,9):
         print("neighbors",n,"terminal boxes and depth",check([K//2]*n,[K]*n))

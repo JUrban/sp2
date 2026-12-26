@@ -9,7 +9,13 @@ def solve(q,A,b,Ns,d,blocks,verbose=False):
     n=Ns+2*d
     m=n+sum(z*z for z in s)
     G=np.zeros((m,len(q)))
-    G[:n]=A[:n].toarray()
+    start=0
+    for part in A:
+        G[start:start+len(part)]=part
+        start+=len(part)
+    assert start==Ns
+    idx=np.arange(2*d)
+    G[Ns+idx,idx]=-1
     p=n
     for sl,C,i,j,off in blocks:
         G[p+j+i*len(C),np.arange(sl.start,sl.stop)]=-off

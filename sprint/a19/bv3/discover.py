@@ -6,7 +6,6 @@ from numpy.polynomial.chebyshev import chebvander,chebmulx
 from scipy.ndimage import maximum_filter
 from scipy.special import eval_gegenbauer
 from scipy.optimize import minimize
-from scipy.sparse import csc_matrix, eye, vstack
 import fast,re,os
 from export import export,check_pair
 from certificate import triple_input
@@ -119,7 +118,7 @@ class BV:
         Ns=len(T)+len(P)+len(cyc)
         q=self.q/400
         B=np.r_[np.full(len(tx),-self.tm),np.full(len(P)+len(cyc),-1-self.pm),np.zeros(len(q))]
-        A=vstack([csc_matrix(T),csc_matrix(P),csc_matrix(cyc),-eye(len(q))],format='csc')
+        A=(T,P,cyc)
         result=fast.solve(q,A,B,Ns,self.d,self.blocks,verbose)
         z=np.array(result.x)
         # Project onto the cone again before testing.

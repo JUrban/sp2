@@ -67,7 +67,7 @@ def cap(w,n,exe,power=0):
 
 def verify(n,exe):
     w=json.loads((HERE/f'certificates/d{n}.json').read_text())
-    assert w['n']==n and not w.get('extra')
+    assert w['n']==n and not w.get('extra') and not w.get('correction')
     if 'powers' in w:
         sys.path.insert(0,str(HERE.parents[1]/'a19/bv3'))
         from weighted import radial as check_radial

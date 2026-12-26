@@ -65,11 +65,12 @@ Run from the project root using SpherePackings commit `2c4de7105a1fe291f46628212
 
 ~~~sh
 venv/bin/python sprint/a18/check.py
+venv/bin/python sprint/a18/check.py --geometry --geometry-through 96 --reuse-51
 venv/bin/python sprint/a18/check.py --geometry --reuse-51
 venv/bin/python sprint/a18/check.py --geometry 51
 ~~~
 
-The first command verifies the new radial data, the hashes in the results table and the strict endpoint comparisons, relying on the prior angular results identified by their hashes. The second additionally replays all angular inequalities outside dimension 51. The third command repeats the dimension 51 check including its angular proof. The latter uses a 53,227-leaf trace whose prior successful replay appears in [high/replay.log](../../high/replay.log). The checker verifies the hashes of both the frozen kernel and the trace even when using that prior result. It also pins the SHA-256 digest of the baseline file. The four columns of this file are an exact extract of the 231 corresponding rows of `results.csv` at commit `cfdc8e5`. The dimension 51 geometry replay also needs SymPy. None of these commands needs a linear-programming solver. Discovery uses NumPy, SciPy and HiGHS.
+The first command verifies the new radial data, the hashes in the results table and the strict endpoint comparisons, relying on the prior angular results identified by their hashes. The second additionally replays the angular inequalities through dimension 96 except in dimension 51. This is the scope of the attached log, collected in batches. For dimensions 97–151 it uses the unchanged angular data in the successful [beyond replay](../../beyond/replay.log) and [far replay](../../far/replay.log). The third command extends the replay to all angular inequalities outside dimension 51. The fourth command repeats the dimension 51 check including its angular proof. The latter uses a 53,227-leaf trace whose prior successful replay appears in [high/replay.log](../../high/replay.log). The checker verifies the hashes of both the frozen kernel and the trace even when using that prior result. It also pins the SHA-256 digest of the baseline file. The four columns of this file are an exact extract of the 231 corresponding rows of `results.csv` at commit `cfdc8e5`. The dimension 51 geometry replay also needs SymPy. None of these commands needs a linear-programming solver. Discovery uses NumPy, SciPy and HiGHS.
 
 ### Repeating numerical experiments
 

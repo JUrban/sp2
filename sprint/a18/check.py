@@ -174,6 +174,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dimensions", type=int, nargs="*")
     parser.add_argument("--geometry", action="store_true", help="Replay the original angular proof too")
+    parser.add_argument("--geometry-through", type=int, default=279, help="Highest dimension for --geometry")
     parser.add_argument("--reuse-51", action="store_true", help="Use the prior geometry replay for 51D")
     parser.add_argument("--write", action="store_true", help="Write the table after replay")
     args = parser.parse_args()
@@ -182,8 +183,10 @@ def main():
     old = previous()
     if args.write:
         assert dims == list(range(49, 280))
-    results = [replay(n, old[n], args.geometry and not (n == 51 and args.reuse_51))
-               for n in args.dimensions or dims]
+    results = []
+    for n in args.dimensions or dims:
+        geometry = args.geometry and n <= args.geometry_through and not (n == 51 and args.reuse_51)
+        results.append(replay(n, old[n], geometry))
     table = HERE / "results.csv"
     if args.write:
         with table.open("w") as file:

@@ -170,7 +170,7 @@ For $3000\le n\le65536$, [bridge.py](bridge.py) takes only the
 primary nonnegative integer vectors $v$ and the block and label
 parameters from a35. It uses the first 371 blocks of
 [radial_blocks](../../a35/radial_blocks.jsonl) through 13999
-and all 170 [blocks](../../a35/blocks.jsonl) thereafter. It reads
+and all 170 [blocks](../../a35/blocks.jsonl) thereafter. It uses
 neither the CSV nor any numerical inequalities in the stored proofs.
 The signed auxiliary vectors and the separate Hardy, radial sign
 and operator perturbation tests are unnecessary for the three
@@ -265,3 +265,15 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 taskset -c 10 venv/bin/python -B sprint/a49/strong/ends.py
 taskset -c 10 venv/bin/python -B sprint/a49/strong/bridge.py
 ~~~
+
+Both runs passed. The [bridge log](bridge.log) covers 9,760,229
+vertices across 541 blocks. Its three largest checked coefficients
+are approximately 2.802494, 2.836943 and 2.894360. The
+[other checks](ends.log) cover $1\le n<3000$, four scaled profiles
+and both tail handoffs. The small-dimension checker stops when one
+trial proves all targets. At $n=398$ this leaves only about
+$3.42\cdot10^{-6}$ of slack in the third coefficient. The tests
+use Arb comparisons before conversion to floating point for display.
+For the elementary tail alternative the lower bound on $C$ exceeds
+$.3130743$, the ratio exceeds $2.0840051$, and the initial $\tau$
+and $\eta$ are about $4.47104$ and $.922291$.

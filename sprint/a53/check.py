@@ -94,7 +94,35 @@ def interpolate(lo, hi, n, B, costs, rays, curvature=6):
     return a, r
 
 
-def check(row, table, divisor):
+def log_interpolate(lo, hi, n, B, costs, rays, mode):
+    """Directed log-dimension estimates. Assumes caller uses ROUND_CEILING."""
+    assert 4*B <= lo-5 and min(costs)>=0 and max(rays)<=0
+    if n==lo:
+        return costs[0],rays[0]
+    if n==hi:
+        return costs[1],rays[1]
+    a,b,c = (D(v-5).ln() for v in (lo,n,hi))
+    with localcontext() as down:
+        down.rounding = ROUND_FLOOR
+        den = c.next_minus()-a.next_plus()
+    assert den > 0
+    p_hi = (c.next_plus()-b.next_minus())/den
+    q_hi = (b.next_plus()-a.next_minus())/den
+    cost = p_hi*costs[0]+q_hi*costs[1]
+    with localcontext() as down:
+        down.rounding = ROUND_FLOOR
+        if mode=='log':
+            ray = p_hi*rays[0]+q_hi*rays[1]
+        else:
+            assert mode=='scaled' and max(p_hi,q_hi)<1
+            L = D(lo-5).sqrt().next_minus()*rays[0].exp().next_minus()
+            R = D(hi-5).sqrt().next_minus()*rays[1].exp().next_minus()
+            lam = ((1-q_hi)*L+(1-p_hi)*R)/D(n-5).sqrt().next_plus()
+            ray = lam.ln().next_minus()
+    return cost,ray
+
+
+def check(row, table, divisor, mode):
     lo, hi, k = (int(row[c]) for c in ('first','last','k'))
     ranges = [tuple(map(int,s.split(':'))) for s in row['rows'].split('|')]
     assert ranges and all(0<=j<=k<=x<=y for j,x,y in ranges)
@@ -114,10 +142,20 @@ def check(row, table, divisor):
     slackA = min(a-cost(n,k,v,norm) for n,a in zip((lo,hi),costs))
     slackQ = min(ray(n,k,v,norm)-q for n,q in zip((lo,hi),rays))
     assert slackA>0 and slackQ>0, (lo,slackA,slackQ)
-    goals = table if table else {n:D(blocks.output(x)) for n,x in blocks.bounds(row,False)}
+    if table:
+        goals = table
+    elif mode=='linear':
+        goals = {n:D(blocks.output(x)) for n,x in blocks.bounds(row,False)}
+    else:
+        from strong import values
+        index = 1 if mode=='log' else 2
+        goals = {r[0]:D(blocks.output(r[index])) for r in values(row)}
     ratios = []
     for n in range(lo,hi+1):
-        a,q = interpolate(lo,hi,n,B,costs,rays)
+        if mode=='linear':
+            a,q = interpolate(lo,hi,n,B,costs,rays)
+        else:
+            a,q = log_interpolate(lo,hi,n,B,costs,rays,mode)
         bound = packing(n,a,q,divisor)
         assert 0 < bound < goals[n] and goals[n].is_finite(), (n,bound,goals[n])
         ratios.append(bound/goals[n])
@@ -128,6 +166,7 @@ def main():
     parser = ArgumentParser()
     parser.add_argument('paths',nargs='+',type=Path)
     parser.add_argument('--table',type=Path)
+    parser.add_argument('--mode',choices=('linear','log','scaled'),default='linear')
     args = parser.parse_args()
     divisor = D('1.885')
     table = None
@@ -136,7 +175,7 @@ def main():
             table = {int(r['dimension']):D(r['upper']) for r in csv.DictReader(f)}
             assert table
     else:
-        print('Checking numbers returned by lead/paths/blocks.py')
+        print('Checking generated numbers by method',args.mode)
     for path in args.paths:
         with path.open() as f:
             data = list(csv.DictReader(f))
@@ -147,7 +186,7 @@ def main():
             with localcontext() as c:
                 c.prec = 44
                 c.rounding = ROUND_CEILING
-                result = check(row,table,divisor)
+                result = check(row,table,divisor,args.mode)
             assert last is None or result[0]==last+1
             last = result[1]
             results.append(result)

@@ -1,4 +1,4 @@
-"""Scalar inequalities and count checks for a mixed four-space. See mixed.md."""
+"""Scalar inequalities for a mixed four-space. See mixed.md."""
 from fractions import Fraction as F
 assert __debug__
 a=F(39,25)

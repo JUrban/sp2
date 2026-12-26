@@ -235,15 +235,18 @@ balanced cut separates some pair there.
   class and the endpoint of the P or D comparison to it. Its
   count sum is 34 and its block contributes at most
   $8+4+3(2/5)$ or $8+2+3(11/9)$ respectively, both below 14.
-* Sizes $2,2,1$ of type XHX or HXX require at least
+* Sizes $2,2,1$ of type XHX require at least
   $2(4)+6(7)+2(6)=62$. In OHP and ODH the minima sum to 60
   but the path through the singleton has even counts, contradicting
-  odd counts between the doubled classes. In PHO, DHO, HOP and
+  odd counts between the doubled classes. For HXX the sum of
+  minima is $2(4)+4(6)+4(7)=60$, so the doubled classes have
+  count sum 32 on their $K_4$ and all cuts are balanced.
+  In PHO, DHO, HOP and
   HDO the minimum sum is 58. In the first four vertices all six
   minima are even, so all their counts are even too. A nontrivial
   parity cut there would cost three extra units. The star edges
   must therefore have common parity, using both remaining units
-  since two minima are even and two odd. Thus the $K_4$ has
+  since two minima are even and two odd. Thus again the $K_4$ has
   count sum 32 and all cuts are balanced. Its block contributes
   at most 16. For H this is $8+4(2)$, for D it is
   $8+2+4(11/9)$ and for P it is $8+4+4(2/5)$. This contradicts
@@ -259,10 +262,11 @@ the statement.
 
 ## Reproduction
 
-Run at repository root in addition to the prior
+Run `sh sprint/a53/four/replay.sh` at repository root for all
+the four-space checks, including the
 [four-space cost test](cost.md) and [profile 1 replay](../three/pair.md#integer-checks).
-The [star and scalar log](star.log) and [incidence log](list.log)
-give the results.
+The [combined log](replay.log) gives the results.
+Here are the individual steps added for the mixed cases.
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1

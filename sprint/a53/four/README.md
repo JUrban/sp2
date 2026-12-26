@@ -12,6 +12,10 @@ five. This retains arbitrary smaller independent blocks, arbitrary
 shifts, repeated heights and arbitrary numbers of layers outside
 the five under consideration.
 
+The [extension to mixed Hadamard comparisons](mixed.md) weakens
+the four-space restrictions further. To replay all the four-space
+checks run `sh sprint/a53/four/replay.sh` from the repository root.
+
 ## Pair costs
 
 Suppose five layers of span below $1/2$ occur. Follow the

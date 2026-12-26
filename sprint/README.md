@@ -113,3 +113,11 @@ The new [radial Laplace packet](a37/improve/) and [displaced poles](lead/paired/
 
 Second assignments among the same sixty researchers include new low-dimensional gains in 5D, 7D and 9D, transfer of scalar angular estimates past dimension 4096, improving the uniform correction, arbitrary 9D layers, and an audit of the D5 incomplete-star improvement to 35. Next priority for the lead is preparing a reproducible snapshot driver and investigating how far the packet estimate can be extended.
 
+
+## 04:25 UTC triage
+
+The [replay driver](replay.py) covers the merged proof families. The 62,537-dimension a35 replay from compressed integer vectors passed without regenerating the numerical vectors. The snapshot at 9f09d48 verified the contracted polynomial transfer from 4097 to 6400, followed at fa565a0 by the new nested BV3 argument. The [merged table](results.csv) at e2d8f0f includes 9D below 0.19 and 10D below 0.142. The new radial polynomials in a56 and the weighted extensions of the angular method for 13D–48D are in replay. In the next freeze include as many independently checked improvements as possible, then allow time for another replay from the exported snapshot.
+
+The [displaced poles](lead/paired/) passed review after a denominator correction in c8cd811. The [notch modification](a55/wide/notch.md) for lower thresholds passed [independent review](a59/notch/). The [uniform correction](a57/strong/) has reached 2.8375. The [graph method obstruction](a35/beyond/universal.md) now handles arbitrary numbers of rows. These estimates apply to several distinct regimes, so keep their constants and hypotheses separate.
+
+In 14D the [planar rotation theorem](lead/line/) passed review. A [three-dimensional estimate](lead/line/three.md) leaves a denominator-three change of frame. We now have a [sharp joint inequality](lead/line/triple.md) for it with a reproducible 107,872,256-leaf check. The [associated rounding](a17/three/) is being written up. The review and all other frame splits are in a01 and a53. Test combinations of these blocks and the exceptional four-dimensional change of frame next. In 9D the [local theorem](lead/layers/full.md) and [continuous variants](a46/continuous/combined/) permit much more general local conditions. Full arbitrary-shift sharpness is still open.

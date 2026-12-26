@@ -4,6 +4,10 @@ The [binary theorem](../../a46/hybrid/binary/) implements a modification of the 
 
 The [perturbation theorem](tolerance.md) extends sharpness to a fixed neighborhood of this class. The ingredients are the [six-point rigidity estimate](pair.md), [companion forcing](companion.md), and a local deficit measure that pays for unmatched triangles and diagonal overlaps. The tolerance is existential. The unrestricted shifted-layer question remains open.
 
+## Further extensions
+
+The [rotation proof](rotation.md) handles independent orientations on a half-grid. Its key is the realization of any four relevant labels by binary words in a single frame, even when the complete collection has no such realization. The [local version](full.md) handles perturbations as well. See the [periodic classification](../../a46/rotated/README.md), including nonparallel examples, and [pair-dependent grids](../../a53/rotation/) for a still weaker hypothesis. The [effective tolerance](../../a60/effective.md) applies to translation conditions in a common frame. A different [continuous version](../../a46/continuous/combined/) uses inequalities on the three sides of local triangles with no common labeling required.
+
 ## Original proposal
 
 Normalize separation to $\sqrt2$, and write $R=1/\sqrt2$. Keep the [one-pair graph](../../a46/extended.md) or any graph on projected sites. For a finite family $F$ let $N_z(p)$ consist of sites strictly closer to $z$ than $p$. Keep $z$ for $p$ exactly when

@@ -264,3 +264,7 @@ From the repository root run
 Only the optional generator scripts require SciPy. Their numerical
 solutions do not enter the proof except through the saved integer
 coefficients, checked without optimization software.
+
+See the [separate analysis for t=24](TWENTY_FOUR.md), which handles
+sparse overlap, mixed weight parity among the common labels and an
+affine-dimension condition on the larger slices.

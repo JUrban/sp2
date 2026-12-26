@@ -204,3 +204,4 @@ conclusion uses Jaffe's classification as an external input.
 
 The [mixed parity result](MIXED.md) also bounds two arbitrary coordinate
 parity patterns when their Hamming distance differs from 24.
+At distance 24 see the [partial results and remaining cases](TWENTY_FOUR.md).

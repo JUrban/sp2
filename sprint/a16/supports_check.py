@@ -1,9 +1,8 @@
 """Small PSD certificates and label support enumeration for t=24."""
 from functools import lru_cache
-from itertools import permutations
+from itertools import permutations, product
 from pathlib import Path
 from math import comb, isqrt
-from itertools import product
 import json
 from split_check import K
 
@@ -117,6 +116,22 @@ def neighbor_limit(a):
     return 4096-a+ell
 
 
+def adjacent():
+    data = json.loads(Path(__file__).with_name("adjacent.json").read_text())
+    for j, x, y, z in data:
+        assert all(type(u) is int for u in (j, x, y, z))
+        assert 1 <= j <= 12 and x >= 0 and y >= 0 and x*y >= z*z
+
+    def value(b, i):
+        return sum(row[b]*K(24, row[0], i) for row in data)
+
+    total = 3900*3500*2*max(value(3, i) for i in range(6, 25, 2))
+    for b, m in [(1, 3900), (2, 3500)]:
+        off = max(value(b, i) for i in range(8, 25, 2))
+        total += (value(b, 0)+(m-1)*off)*(3900*3500//m)
+    assert total < 0
+
+
 def shared_checks(cap):
     # At two common labels at distance two the larger total, if the pair
     # exceeds 11000, is at least 5501. This gives a >= 3453.
@@ -133,6 +148,9 @@ def shared_checks(cap):
                     assert lower >= 5033
                     if second == 15:
                         assert lower+8192+6*(8192-lower) <= 32768
+                    if lower <= 5120:
+                        assert second == 15 and lower-1024 >= 3900
+                        assert 2*5120+min(u, 3500*len(X0))+v <= 32768
                     for a in range(lower-2048, 4097):
                         bmax = 2048
                         lim = neighbor_limit(a)
@@ -173,6 +191,32 @@ def mixed_common():
             assert pairing(x)+4096*len(full(x)) <= 32768
 
 
+def dense_slices():
+    # An extreme point of the edge relaxation is half-integral.
+    universe = 2**16-1
+    adj = [sum(1 << y for y in V if (x ^ y).bit_count() == 1) for x in V]
+    two = [sum(1 << y for y in V if (x ^ y).bit_count() == 2) for x in V]
+    ban, near = [0]*65536, [0]*65536
+    for m in range(1, 65536):
+        bit = m & -m
+        b = bit.bit_length()-1
+        ban[m] = ban[m ^ bit] | adj[b]
+        near[m] = near[m ^ bit] | two[b]
+    # At most 4 unit entries per stock, since each parity splits into
+    # four antipodal pairs and one such pair accounts for all units there.
+    independent = [(m, near[m]) for m in range(65536) if not m & near[m]]
+
+    @lru_cache(None)
+    def score(m):
+        return max((m & ~n).bit_count()+h.bit_count() for h, n in independent if not h & ~m)
+
+    for x in range(65536):
+        y = universe ^ ban[x]
+        # Close up to maximal supports without shrinking either.
+        if x == universe ^ ban[y]:
+            assert score(x)+score(y) <= 16
+
+
 def verify():
     table = json.loads(Path(__file__).with_name("supports.json").read_text())
     bounds = {int(m): bound(int(m), rows) for m, rows in table.items()}
@@ -184,9 +228,11 @@ def verify():
         answers = [(cap(x)+cap(y), x, y) for x, y in maximal_splits(full(common))]
         print(common, "maximum combined exclusive count", max(answers))
         assert max(answers)[0] <= limit
+    adjacent()
     small_checks()
     shared_checks(cap)
     mixed_common()
+    dense_slices()
     assert cap(279) <= 15150  # label and its four neighbors
     assert 15150 + 6*8192 - 5*6320 <= 32768
 

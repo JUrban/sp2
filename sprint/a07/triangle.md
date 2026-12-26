@@ -1,5 +1,7 @@
 # The exact shortest possible longest side
 
+The [exact sorted triple hull](hull.md) strengthens the all-short moment below by a finite rational check.
+
 Consider any three full $D_7$ layers over the plane in nine dimensions at separation $\sqrt2$, even with independent orientations. **Some projected pair has distance at least $\sqrt{8/9}$.** The [equilateral example](README.md) attains this with all three sides equal. Thus the local coloring obstruction on a triple is as small as possible in diameter.
 
 ## Reduction to three rows

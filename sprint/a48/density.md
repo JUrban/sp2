@@ -16,6 +16,8 @@ implies the sharp upper number density in that row. No good site, pair or triang
 
 One can take [the five-dimensional tolerance](tolerance5.md) $\epsilon_0=10^{-85}$ or [in dimensions six and seven](tolerance.md) $\epsilon_0=10^{-36}$. The radius $3/2$ is part of the hypothesis **even when $\epsilon=0$**. Exact contact-degree bounds alone are a separate question. There is no general lattice containment conclusion. The [periodic example](triangle.md) in dimension five even has arbitrarily large patches of regular sites.
 
+The [layer constructions](layers.md) prove that the five-dimensional cap 19 is optimal for the periodic equality and mean error conclusions. Periodic examples of equal density with a positive proportion of bad sites occur at caps 20, 40 and 72 respectively. They leave the density inequality itself open at those caps.
+
 ## 1. Propagation when there are enough good neighbors at any one site
 
 Count pairs at distance at most $3/2$ as neighbors. For sufficiently small tolerance a good site has exactly $N$ neighbors, all specified by its star. This follows by the [polar gap](../a11/explicit.md) or by passage to the exact limit where $2/\sqrt G>3/2$ with $G\le3/2$ the squared root polar radius.

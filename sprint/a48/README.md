@@ -1,6 +1,6 @@
 # Audit of partial star theorems
 
-**New density theorem.** [The sharp upper number densities hold with no prescribed good seed](density.md) if bad sites have at most 19, 36 or 61 other bad sites within distance 3/2 respectively. The proof combines [five-dimensional propagation](propagate.md) and [exceptional root graph estimates](exceptional.md) with [close-pair Fourier bounds](low.md). The explicit tolerances are [$10^{-85}$ in dimension five](tolerance5.md) and [$10^{-36}$ in dimensions six and seven](tolerance.md).
+**New density theorem.** [The sharp upper number densities hold with no prescribed good seed](density.md) if bad sites have at most 19, 36 or 61 other bad sites within distance 3/2 respectively. The proof combines [five-dimensional propagation](propagate.md) and [exceptional root graph estimates](exceptional.md) with [close-pair Fourier bounds](low.md). The explicit tolerances are [$10^{-85}$ in dimension five](tolerance5.md) and [$10^{-36}$ in dimensions six and seven](tolerance.md). [Periodic layer examples](layers.md) show that cap 19 is **optimal for the periodic equality and mean error conclusions**. Analogous failures occur at caps 40 and 72 in dimensions six and seven.
 
 **New result.** [The regular triangle containment threshold in five dimensions is exactly 17](triangle.md). Degrees 18 and 19 already allow failure under periodicity and saturation. This complements the sharp thresholds 33 and 55 of [the triangle proof](../a11/triangle.md).
 

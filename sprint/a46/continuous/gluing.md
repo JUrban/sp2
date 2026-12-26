@@ -141,3 +141,23 @@ $$
  1.44-X/4=0.94+t^2>(0.5908+t)^2,\qquad t=\sqrt{1/2-X/4}\le1/2.
 $$
 This proves the claims. For the infinite-set applications one can always use the cardinality bounds on arbitrary finite subsets of the indicated groups. The more flexible $k,j$ test suffices when it holds on each group piece in growing windows, or when applied to whole groups of uniformly bounded diameter with a bounded enlargement of the windows.
+
+## Periodic equality for automatic gluing
+
+Assume the projection and partition in the automatic theorems are periodic, allowing a period to permute the groups $B_i$ with their assigned methods. At density one, either all sites are in the ordinary part $A$, or there is just one group with a three-edge classification and no ordinary part. In the first case [the square-grid classification](caps/equality.md) applies. This statement concerns the automatic separation conditions, not arbitrary weighted overlap tests.
+
+Indeed all area slack or multiplicity deficit bounded below on a recurring bounded neighborhood is incompatible with density one. Apply the finite area argument in growing squares. The total excess available when the planar density is two is little-oh of the square area. The fully interior translates of any fixed neighborhood include a disjoint family of positive density. The argument does not require the edge classifications themselves to be periodic.
+
+Any finite group using the size allowance has a strict positive area excess by the strict numerical inequalities in the expansion proof, so cannot occur. For an ordinary site any midpoint cost forces a strict net surplus by the empty-angle proof. Even if the actual qualifying edges vary, the upper bound $6(0.0014)$ is uniformly below $1/100$ and the case with at most one ordinary neighbor likewise has strict margin. Consequently every site of $A$ has zero ordinary cap slack. If nonempty this set propagates a complete square grid by [local stability](caps/equality.md#a-local-estimate), leaving no room for another group.
+
+Finally suppose there are at least two twofold groups and no other parts. Take a closest pair $b,c$ from different groups, of distance $d\ge1.2$. The minimum is attained by periodicity and local finiteness. Their midpoint $z$ is at distance $d/2\ge0.6$ from each. Every other site $w$ has
+$$
+ |w-z|^2=(|w-b|^2+|w-c|^2)/2-d^2/4\ge d^2/4+1/8
+$$
+since at least one endpoint belongs to a different group and both distances are at least $1/2$. Slightly displace $z$ perpendicular to the segment $bc$. An open set of such nearby points has no near occurrences.
+
+At $z$, for each group take one of $b,c$ outside it, say $c$. A site in the group at radius $v\in[0.6,0.75]$ makes an angle with $c$ of cosine at most
+$$
+ \frac{v^2-3d^2/4}{vd}\le-0.575<-1/2.
+$$
+This bound by $-1/2$ persists for all nearby observation points and sites in that radius range, by the strict margin in the cosine-law comparison. Thus each group's potential far occurrences and companions lie in an arc of length $2\pi/3$. As in the twofold gluing proof at most one far occurrence of that group is possible, and two groups cannot both supply far occurrences. Therefore on a recurring open set the total multiplicity is at most one. This rules out equality.

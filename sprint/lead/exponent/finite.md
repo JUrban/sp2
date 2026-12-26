@@ -74,3 +74,73 @@ $$
  (3+r)^2e^{-\tau r^2/16000}\le 18+32000/(e\tau)<100.
 $$
 For larger $s$ use $F(s)\ge F(1/2)$ and $W(s)\ge b^2/4$.
+
+## Kernel and error estimates
+
+For $0\le x\le x_*$ set $s=X^{-1}(x)$, $v=1-s$ and $\ell=(mv)^{-1/2}$. With the new window we have
+$$
+ K(x):=\int_{\Re w=1} W(w)e^{mF_x(w)}\frac{dw}{2\pi i}
+ \ge .01\ell W(s)e^{m F_x(s)} .
+ \tag{2}
+$$
+Move the central part $|y|\le3.5$ to $\Re w=s$ with horizontal connectors. The two outer tails and connectors together cost at most $4e^{m(F_x(s)-.13)}$. The bound on the window near the saddle will be relative to $W(s)$.
+
+For $|y|\le.0002$ we have $|F_x'''(s+iy)|\le 4$ when $v\le.0001$. In fact $p-x\le .823 v^2+2.02 b$, $(D-xZ)'''(1)=-2T^2/3+(p-x)Z'''(1)$ and $|(D-xZ)^{(4)}|\le4000$ by the same Cauchy estimate as in [the turning-point proof](../../a15/saddle.md). The distance from 1 is below $.00023$. Also $|h'''|\le .036+36000\rho$ by the [finite proof](../../a15/slit.md#a-finite-saddle-estimate). For $v>.0001$ use $400$.
+
+Substitute $y=\ell u$ and divide by $\ell W(s)e^{m F_x(s)}/(2\pi)$. The extra factor from the window is $R(u)=(1+i\ell u/(s+3b))^{-2}$, of modulus at most one. The resulting integral is within $.012$ of
+$$
+ \int_{\mathbb R}e^{-a u^2}R(u)\,du.
+$$
+Indeed on $|y|\le.0002$ the Gaussian comparison with third derivative bound $J$ as above costs at most
+$$
+ 21\ell+30\ell^2+\frac{100J}{6\sqrt{m v^3}}<.008
+$$
+by integrating $(2.1\ell |u|+\ell^2u^2+Jm\ell^3|u|^3/6)e^{-.1u^2}$. Here $m v^3\ge 9.6\cdot10^7$ in the first case and $m v^3\ge10^{12}$ in the second. The remaining exact vertical costs at most $7\ell^{-1}e^{-2\cdot10^{-11}mv}$ after division. This, the omitted Gaussian tail and the divided connectors and outer tails total less than $.001$ by $v\ge\rho$, $W(s)\ge b^2/4$ and $m\ge10^{24}$.
+
+Now $\Re(1+iz)^{-2}\ge1-3z^2$ for real $z$. Also $\ell^2/(s+3b)^2<.002$ since for $s\le.5$ it is at most $2/(2.25\tau)$, and for $s>.5$ at most $4/(m\rho)$. Thus the Gaussian integral is at least $.97\sqrt{\pi/220}>.11$, by its second moment and conjugation. This proves (2).
+
+## The pole and the localized gain
+
+On the left boundary
+$$
+ \int_{-\infty}^\infty |W(-2b+iy)|\frac{dy}{2\pi}
+ \le e^{4b^2}\int_{-\infty}^\infty\frac{b^2}{b^2+y^2}\frac{dy}{2\pi}\le .51b.
+$$
+The bank, high-energy and subtracted terms together cost at most $.01b e^{mC}$, using the fixed estimates, since $m b^{3/2}>9\cdot 10^7$ and the window integrates to at most one on each boundary segment. Integrate $H$ around the slit contour. By (2) we have
+$$
+ \int_{[0,x_*]} \ell W(s)e^{m F_x(s)}\,d\nu(x)\le 100 b e^{mC}.
+ \tag{3}
+$$
+
+Now introduce a pole at real $u\in[-b,3/4]$. In the boundary integrals of $H(w)/(w-u)$ the factor $1/(w-u)$ costs at most $1/b$, so the contributions just controlled directly total at most $e^{mC}$. For the remaining low energies in the right integral, move the central part to the saddle line through $s$, with a displacement only if $|s-u|<\delta=.01/\sqrt m$. In that case shift to $s'=s-\delta$ if $s<u$ and $s'=s+\delta$ otherwise. This lies inside the strip since $\delta<.001 b$. For $|s-u|\ge\delta$ put $s'=s$. We pick up a residue exactly for $s<u$.
+
+Each shifted integral with connectors and outer tails costs at most
+$$
+ 300\sqrt m\,\ell W(s)e^{m F_x(s)} .
+ \tag{4}
+$$
+Indeed, the denominator costs at most $1/\delta$. On $|y|\le.001$,
+$$
+ \Re F_x(s'+iy)\le F_x(s)-.09v y^2+30\delta^2.
+$$
+This is immediate without displacement. When displaced, $v>.24$, $|\Re F_x'(s+iy)|\le 200y^2$ by $F_x'(s)=0$, real symmetry and the third derivative bound. Also $|F_x''|\le60$ along the short horizontal by the explicit derivative bounds. Hence the extra cost is at most $200\delta y^2+30\delta^2$. The new window on the line has modulus at most $2W(s)e^{-y^2}$ since $s+3b>1.5b$. Integration with $dy/(2\pi)$ costs at most
+$$
+ \frac{2e^{.003}}{2\pi\delta}\sqrt{\pi/.09}\,\ell W(s)e^{mF_x(s)}
+ <200\sqrt m\,\ell W(s)e^{mF_x(s)} .
+$$
+For $.001\le |y|\le3.5$ use the original drop $5\cdot10^{-10}v$ with loss at most $16\delta$ when displaced, which still leaves $10^{-10}v$. Together with the outer tails and connectors as before, this proves (4).
+
+By (3) and (4) the integrated shifted remainder is at most $30000\sqrt\tau\,e^{mC}$. The residues after division by $W(u)e^{m F(u)}$ contribute
+$$
+ \int_{s<u}e^{-m x Z(u)}d\nu(x)\le 20000\sqrt\tau\,e^{m(C-F(s_0))}.
+$$
+Indeed $-x Z(u)\le F_x(s)-F(s)$, so apply (1), (3) and $\ell^{-1}\le2\sqrt m$.
+
+Cauchy's formula and (1) at $u$ therefore give
+$$
+ \frac{H(u)}{W(u)e^{m F(u)}}=
+ R_{\rm primal}(1/Z(u))
+ \le 4\cdot10^6\sqrt\tau\,e^{m(C-F(s_0))}
+ \le 4\cdot10^6 e^{-17}<.17,
+$$
+where $R_{\rm primal}(t)=t^m f(t)$. The large-$t$ range $t\ge Z(1+b)$ is covered by the real gap bound since $q_0 Z(1+b)\ge1+\eta b-14b^2>1$. For $t\le1/Z(3/4)<.81$ use monotonicity of $G$ as in the finite proof to get $R_{\rm primal}(t)\le.81^m+.17$. This contradicts the normalized supremum one. Undo the scaling and pass to density as in [the finite proof](../../a15/slit.md#consequences), proving both claims.

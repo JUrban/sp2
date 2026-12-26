@@ -92,7 +92,7 @@ def dual(U,G,target,cap=10**9):
 def determinant(x,y,z):
     return 1+2*x*y*z-x*x-y*y-z*z
 
-def check(s,eps,maxdepth=66,modifier=None,degree=None):
+def check(s,eps,maxdepth=66,modifier=None,degree=None,extended=False):
     S=10**7
     target=int((-eps*S).floor())
     assert -10**6<=target<0
@@ -108,7 +108,7 @@ def check(s,eps,maxdepth=66,modifier=None,degree=None):
         if G.max()<0:return
         z=int(U.max())
         m=ratio-sum(max(Q(0),a-half,half-c) for a,c in b)/2
-        if m<=0 or (tight and s==0 and t==(6,6,6)):
+        if m<=0 or (tight and (s==0 or extended) and t==(6,6,6)):
             if z<=target or (G.min()<0 and dual(U,G,target,10**7 if tight else 10**9)):return
         elif tight and s==0 and set(t)<={6,7} and regular.inside(b):return
         elif z<=target:
@@ -134,9 +134,9 @@ def check(s,eps,maxdepth=66,modifier=None,degree=None):
         if g.max()<0:continue
         A=poly(s,t)
         if modifier is not None:A=modifier(s,t,A)
-        if tight and s==0 and t==(6,6,6):
+        if tight and (s==0 or extended) and t==(6,6,6):
             import pointwise
-            pointwise.test(A,eps)
+            pointwise.test(A,eps,s)
         elif tight and s==0 and set(t)<={6,7}:regular.compare(t,A,eps)
         assert A.shape==(d+1,)*3
         U=ceil(bern_exact(A,b),S)

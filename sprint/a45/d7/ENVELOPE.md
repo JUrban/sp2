@@ -48,3 +48,15 @@ for $0\le h\le0.015$. It uses the same inner binomial sum as above with numerato
 ## Arithmetic in the signed certificate
 
 The original traversal remains available unchanged. In its optional modified mode the initial determinant scale increases from $10^7$ to $10^{10}$, its checked integer magnitude bound increases from $10^8$ to $10^{11}$, and the maximum integer multiplier decreases from $10^9$ to $10^7$. Only the sign and positivity of this multiplier matter to the argument. Each polynomial axis has degree at most 13, with actual maximum 12. All scaled initial volume polynomial coefficients have checked magnitude below $2^{48}$, including the supplementary check using $K$. Hence subdivision before shifting stays below $2^{62}$ in absolute value, and the original signed 64-bit bounds on the multiplier test still apply.
+
+## Other shells
+
+The [nested certificate](NESTED.md) also uses the all-nonpositive-deviation shortcut at larger shells. On a triple of largest shell $s$ put $d=E_s/2-1$. The centering bound allows the choices
+$$
+ M_0\le0.12-d-h/2,\qquad Y_-=h+d,\qquad L=1/2+h,\qquad q=6-2h.
+$$
+This follows by taking $X_-=d$ in Hesse's box inputs at a point. Use
+$$
+ c=6+2d,\qquad p=6(0.12-d)-d^2-3.24h,\qquad A=p/q,\qquad\beta=c/q .
+$$
+Only $0\le h<(6(0.12-d)-d^2)/3.24$ can contribute. In the first section's formulas for $a,b$ replace $36$ by $c^2$ and $216$ by $c^3$. The code verifies the corresponding polynomial $K_s$ on this shorter interval and uses the same determinant argument. The initial interval with index 6 extends down to $-1$ on shells one and two, covering the whole required region. The verifier applies the shortcut only to nets of degree at least ten, and retains the original traversal elsewhere.

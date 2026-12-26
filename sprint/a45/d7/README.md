@@ -1,8 +1,6 @@
 # A uniform three-neighbor saving in dimension seven
 
-A [first-shell pair correction](PAIRS.md) lowers the unrestricted endpoint to **0.316155283514309**.
-
-A [signed correction](SIGNED.md) strengthens this result to **0.316157922675969** by retaining signed angular and radial terms together. The simpler argument below develops the shared setup.
+The [nested certificate](NESTED.md) lowers the unrestricted endpoint to **0.316152116578308**. Run `venv/bin/python sprint/a45/d7/nested_verify.py` from the repository root for the combined checks. It builds on the [first-shell pair correction](PAIRS.md) and [signed angular estimate](SIGNED.md). The simpler argument below develops the shared setup.
 
 For any packing of congruent balls in $\mathbb R^7$, the density is strictly below **0.316164467986471** using the [915 millionths exterior estimate](../../a39/README.md). The improvement comes from a new local bound on the cropped volume, retaining the positive matrices as well as a uniform three-neighbor margin. The check is [verify.py](verify.py). From the repository root run
 

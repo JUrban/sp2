@@ -87,3 +87,23 @@ python -B cross_mid.py sharp.json
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B envelope.py /tmp/initial.json
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B assemble.py /tmp/updated.json --prices /tmp/initial.json --adjust 1
 ~~~
+
+## Pooling the new kernels
+
+[The five-kernel certificate](pool.json) gives **0.022785532730758**, a 0.3301% decrease from 0.022860998147921. Both the [primary](pool-primary.log) and [independent](pool-independent.log) checks pass. The 27 records repeat five sets of angular conditions with different layer endpoints and prices. The original C11 matrix and triple checker and the independent C++ verifier accept both new degree-21 kernels.
+
+| Cosine cutoff | Projected degree | Number of records | Largest outer cutoff | Sum of costs |
+|---:|---:|---:|---:|---:|
+| 0.623 | 21 | 11 | 1.420 | 0.29043 |
+| 0.625 | 18 | 2 | 1.382 | 0.01996 |
+| 0.635 | 20 | 5 | 1.430 | 0.13706 |
+| 0.650 | 18 | 6 | 1.455 | 0.20125 |
+| 0.664 | 21 | 3 | 1.528 | 0.09010 |
+
+The search used [cartesian.py](cartesian.py) to locate additional thin peaks of the three-angle polynomial and [gather.py](gather.py) to screen layers and update prices twice. [cross_mid.py](cross_mid.py) uses the two Descartes subdivisions (t=1+2u) and (t=1/(1+2u)) for (uge0). They cover the full half-line up to its endpoints, tested separately. The earlier substitutions with unit slope converged too slowly near the left end of the last cosine interval for the 0.623 kernel.
+
+~~~sh
+cd followup/solo16
+python -B check_mid.py pool.json
+python -B cross_mid.py pool.json
+~~~

@@ -2,7 +2,7 @@
 
 **Verdict.** I find no gap in the [H+T proof and checker](../../../lead/line/coupled/README.md) at `0c0c103` or the [H+H+T extension](../../../a17/rotation/coupled/README.md) at `24ee148`. The [independent count](count.cpp) and [mesh calculations](mesh.hpp) give the same four worst values in the first case, including 16 ties after fixing a triangle and ordering its pattern. In the second case the independent count has maximum minimum zero in 79,990,848 tests after filtering. Thus the strictness in both proofs is material.
 
-The [strict span gap](gap.md) goes further. In all three cases $T$, $H+T$, $H+H+T$, span at most $\sqrt{1+10^{-6}}/2$ is impossible. It uses near equality in the three-point bound for both outside vertices.
+The [strict span gap](gap.md) goes further. In all three cases $T$, $H+T$, $H+H+T$, span at most $\sqrt{1+10^{-6}}/2$ is impossible. It uses near equality in the three-point bound for both outside vertices. The [binary-word extension](words.md) allows arbitrary partitions on up to two half-integral four-spaces.
 
 ## Lift choices and parity
 
@@ -59,4 +59,6 @@ taskset -c 9 venv/bin/python -B sprint/lead/line/coupled/verify.py
 taskset -c 9 venv/bin/python -B sprint/a17/rotation/coupled/check_coupled.py
 taskset -c 9 g++ -std=c++17 -O3 -march=native -Wall -Wextra -ftrapv sprint/a60/line/coupled/count.cpp -o sprint/a60/line/coupled/count
 taskset -c 9 sprint/a60/line/coupled/count
+taskset -c 9 sprint/a60/line/coupled/count near
+taskset -c 9 venv/bin/python -B sprint/a60/line/coupled/constants.py
 ~~~

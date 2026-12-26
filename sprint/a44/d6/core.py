@@ -40,7 +40,7 @@ loss = Z[16,16]/2
 assert loss == Q(receipt['cap_loss']) == Q(data['claimed_U6_bound'])
 assert all(Z[i,j]==A[0][i,j] for i in range(16) for j in range(16))
 assert Z.nrows()==17 and Z==Z.transpose()
-# Sylvester test via signs of coefficients of det(xI+M).
+# Positive definiteness via signs of coefficients of det(xI+M).
 def check_pd(m,n):
     assert m==m.transpose() and m.nrows()==n
     p = m.charpoly()

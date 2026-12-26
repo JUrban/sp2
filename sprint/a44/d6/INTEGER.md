@@ -53,4 +53,3 @@ $$
  365.56+2455.72+502.83+69.72+3081(0.009)>3421.5 .
 $$
 All other cases in [a45's joint proof](../../a45/JOINT.md) exceed this target. In particular with one middle neighbor and at least $78$ near neighbors the bound exceeds $1399+2038$, and with no middle neighbors and at least $80$ near neighbors the subset comparison gives more than $986+2454$. The numerical endpoint uses the same $R^2=1.67$ and exterior factor as before.
-

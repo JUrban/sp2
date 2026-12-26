@@ -66,4 +66,3 @@ $$
  365.5+2157.3+498.7+69=3090.5.
 $$
 All other cases in a45 already exceed this target, including $1399+1727$ with a middle mark and at least $75$ near directions, and $986+2157$ with $80$ near directions and no middle marks. [audit.py](audit.py) checks the endpoints.
-

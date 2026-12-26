@@ -66,4 +66,3 @@ $$
  P_i + m 2^{-k} D_i \le 0
 $$
 at every tensor index proves the required sign on the feasible region, since $\det G\ge0$. This saves most subdivisions near the determinant boundary. The checker uses floating-point ratios only to propose the multiplier. It verifies the displayed inequalities for integers by moving the scaled term to the opposite side and rounding down with an arithmetic right shift. The call is restricted to fixed-width inputs of absolute value below $2^{62}$, and the maximum absolute product with $m$ is separately tested in Python integers. The two scale factors need no alignment, since a positive rescaling of the determinant changes only the free multiplier.
-

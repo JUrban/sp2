@@ -49,4 +49,3 @@ $$
 $$
 
 This proves the result by summing the star comparison. The script separately audits a45's choices $s=0.15$, $a=0.1672/24$, $b=0.023/6$, $v=0.1673$ with [its polynomial rows](../../a45/threshold.py). They give respective gains exceeding $455,552,651$. Even using $2557$ for the degree-eleven joint gain and $365$ for the radial comparison, the last sum then exceeds $3600$.
-

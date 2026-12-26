@@ -10,10 +10,10 @@ Then
 $$
  \boxed{\displaystyle
  \left|\bigcup_{x\in X} B(x,\sqrt2)\right|
- \ge8|X|+B\sum_{x\in X}(24-W(x)),\qquad B=0.175.}
+ \ge8|X|+B\sum_{x\in X}(24-W(x)),\qquad B=0.181.}
  \tag{G}
 $$
-This strengthens the coefficient $1/6$ in [Li's Theorem 1.1(a)][li] by 5%. The proof of (G) does not assume any count theorem. To interpret this as a surplus use $W(x)\le24$, [Li's Proposition 2.1][count]. We have not replayed his counting proof. The global density endpoint $\pi^2/16$ is already sharp. We make no priority claim.
+This strengthens the coefficient $1/6$ in [Li's Theorem 1.1(a)][li] by 8.6%. The proof of (G) does not assume any count theorem. To interpret this as a surplus use $W(x)\le24$, [Li's Proposition 2.1][count]. We have not replayed his counting proof. The global density endpoint $\pi^2/16$ is already sharp. We make no priority claim.
 
 For example, in a periodic packing with mean cubic count $\bar W$, apply (G) to the centers in a large cube. Its union fits in the cube expanded by $\sqrt2$ per side and end effects in the finite sum are of order the surface area. The occupied fraction is bounded by
 $$
@@ -25,7 +25,7 @@ There is an elementary upper limit for the coefficient in (G). Dilate $\sqrt2D_4
 $$
  8(1+h)^4\ge8+24B\left(1-(1-h/(\sqrt2-1))^3\right).
 $$
-Subtracting 8, dividing by $h$ and letting $h$ decrease to zero gives $B\le4(\sqrt2-1)/9=0.1840949\ldots$. Thus (G) achieves over 95% of the largest coefficient possible in this form. A [separate derivative bound](barrier.md) caps the independent pyramid method at about 0.18200422.
+Subtracting 8, dividing by $h$ and letting $h$ decrease to zero gives $B\le4(\sqrt2-1)/9=0.1840949\ldots$. Thus (G) achieves over 98% of the largest coefficient possible in this form. A [separate derivative bound](barrier.md) caps the independent pyramid method at about 0.18200422.
 
 Run from the root with Python, python-flint and NumPy.
 
@@ -98,7 +98,7 @@ The [checker](verify_global.py) reads terminating decimals as rational numbers. 
 
 Set $q_0=1/3+u^2/6+u^2v^2/2$ in the notation of §1. Then $\mathbb E K(0,q_0)=0$. This also follows from the reference packing $\sqrt2D_4$. Its Voronoi cell is cut out by $|x_i|+|x_j|\le\sqrt2$ for all pairs, with vertices $\pm\sqrt2 e_i$ and $(\pm1,\pm1,\pm1,\pm1)/\sqrt2$. These follow by maximizing a linear functional after sorting and making the coordinates nonnegative. It lies in the ball of radius $\sqrt2$, and all longer lattice vectors have norm at least $2\sqrt2$, so no other cuts matter. Its volume is the covolume $8$ and its cubic count is $24$. All flags have $(1,b,c,d)=(1,4/3,3/2,2)$. Indeed at an axis vertex every active neighbor differs by $\sqrt2$ times a signed coordinate vector from that vertex, as does the origin. At a sign vertex they differ by sign vectors scaled by $1/\sqrt2$ having two signs reversed relative to the displacement to the origin. In both cases the displacement vectors are mutually orthogonal or antipodal, and any subset retained at an interior pivot has no antipodal pair. Thus each subset is regular. The score is zero in total and its ratio is common to all flags, proving the identity.
 
-Let $P$ denote the polynomial with coefficient list `P` in the data, $G(s,q)=\sum_i s^iG_i(3q-2)$ using the successive lists in `G`, and $\varepsilon=0.00025$. The first two checks bound
+Let $P$ denote the polynomial with coefficient list `P` in the data, $G(s,q)=\sum_i s^iG_i(3q-2)$ using the successive lists in `G`, and $\varepsilon=0.000125$. The first two checks bound
 $$
  \left|\frac{d}{dq}(K(0,q)-P(3q-2))\right|\le\varepsilon.
 $$

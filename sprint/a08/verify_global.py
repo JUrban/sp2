@@ -102,7 +102,7 @@ if __name__=="__main__":
     assert B>Q(1,6) and eps>0
     assert Q(57735,10**5)**2 < Q(1,3)
     if len(sys.argv)==1:
-        assert B==Q(7,40) and order==2
+        assert B==Q(181,1000) and order==2
     A=8+24*B
     assert A<2*pi_lo**2
     angular_derivative(A,B,P,eps)

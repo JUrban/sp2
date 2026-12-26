@@ -1,6 +1,6 @@
 # A pointwise four-dimensional Voronoi bound
 
-**Update.** The [quantitative union bound](GLOBAL.md) increases Li’s four-dimensional cubic-count surplus coefficient by 5% for arbitrary finite configurations.
+**Update.** The [quantitative union bound](GLOBAL.md) increases Li’s four-dimensional cubic-count surplus coefficient by 8.6% for arbitrary finite configurations.
 
 For a packing of unit balls in $\mathbb R^4$, let $P$ be the Voronoi cell of a center $o$, intersected with $B(o,\sqrt2)$. Put
 $$

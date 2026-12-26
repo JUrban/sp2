@@ -2,11 +2,11 @@
 
 For unrestricted congruent ball packings in every integer dimension $n\ge4\cdot10^9$,
 $$
- -\log_2(\Delta_n)/n\ge\tfrac12\log_2(2\pi/e)+5.963\cdot10^{-9}.
+ -\log_2(\Delta_n)/n\ge\tfrac12\log_2(2\pi/e)+8.867\cdot10^{-9}.
 $$
-The [mass-split result](../window/README.md) is stronger from $4.5\cdot10^9$ onward. This note treats $m_0=2\cdot10^9\le m=n/2\le m_1=2.25\cdot10^9$.
+The [mass-split result](../window/README.md) gives this bound from $4.5\cdot10^9$ onward. This note treats $m_0=2\cdot10^9\le m=n/2\le m_1=2.25\cdot10^9$.
 
-We use [the local displacement proof](../notch.md) and its [adapted kernel estimates](../window/README.md#kernel-constants). The new step is to bound a signed primitive on the original imaginary axis, using two real values of the normalized primal function. A polynomial in a disk coordinate makes the omitted tails inexpensive. The Cauchy reconstruction at real points continues to use the locally displaced contour.
+We use [the local displacement proof](../notch.md) and its [adapted kernel estimates](../window/README.md#kernel-constants). The new step is to bound a signed integral on the original imaginary axis, using two real values of the normalized primal function. A polynomial in a disk coordinate makes the omitted tails inexpensive. The Cauchy reconstruction at real points continues to use the locally displaced contour.
 
 ## Notation and outline
 
@@ -17,7 +17,7 @@ $$
 $$
 Use the normalization and argument by contradiction in the local displacement proof with
 $$
- L=1.625,\quad \lambda=.0175,\quad \gamma=.001,\quad
+ L=1.625,\quad \lambda=.0175,\quad \gamma=.00231,\quad
  \epsilon=.002,\quad r=1/2,\quad q_0=p(1-\gamma b).
 $$
 Keep $k=\chi L^2/2$, $C=kL/3$, $S(z)=\sqrt{L^2+z^2}$, $V(z)=C((3u+u^3)/4-1)$ with $u=L/(S+z)$ and the same principal square root. Here $1<k<1.09$. We retain the term $(k-1+\lambda+\gamma)j$ in the displaced edge calculation, allowing either sign.
@@ -31,7 +31,7 @@ $$
  h(w)=U(w)-\lambda bw+\rho^3 V(z),\quad
  W(w)=e^{w^2}\left(\frac{1+r}{r+S(z)/L}\right)^2 P_*(d(z)).
 $$
-The definitions $F=D+h$, $F_x=F-xZ$, $X=F'/Z'$, $s_0=X^{-1}(0)$ and $H$ from the local proof are unchanged. Put $M=m\rho^3$, $M_i=m_i\rho^3$, $f_0=k\epsilon/2+\rho/(4\cdot.49)<.002$. As before $F_0=F(s_0)\ge-f_0\rho^3$. All boundary contributions below use the positive divisor $\rho e^{-M f_0}$.
+The notation $F=D+h$, $F_x=F-xZ$, $X=F'/Z'$, $s_0=X^{-1}(0)$ and $H$ from the local proof is unchanged. Put $M=m\rho^3$, $M_i=m_i\rho^3$, $f_0=k\epsilon/2+\rho/(4\cdot.49)<.002$. As before $F_0=F(s_0)\ge-f_0\rho^3$. All boundary contributions below use the positive divisor $\rho e^{-M f_0}$.
 
 For the analogue of (9) in the local proof, integrate with the entire imaginary axis as left boundary. Denote by $B_{\rm mass}$ an upper bound on the resulting signed left integral plus the other controlled boundaries after division. For use with the pole, replace the segment $|\Im w|\le.995L\rho$ by its translate to $\Re w=-1.45\rho$ with horizontal connectors. Denote the absolute bound for the controlled pieces of this latter contour by $B_{\rm pole}$. All cuts and poles remain outside as before. Every point on the pieces paid absolutely with the pole is more than $1.44\rho$ from $u_0\in[-b,3/4]$. Use positive upper bounds for both costs. Since $\rho e^{-M f_0}\le\rho e^{mF_0}$, these bounds remain valid for the larger divisor used in the original comparison. We prove
 $$
@@ -82,13 +82,13 @@ $$
  \frac{L(1+r)^2}{\pi}\frac{|P_*(q/(s+S_*))|}{|rs+S_*|^2}\,ds
  \qquad(0\le s\le L/Y).
 $$
-This follows since $S_*=sS(\epsilon+iy)/L$ with the square-root sign fixed by continuity at $s=0$. All these absolute checks use 2048 equal cells per integration interval. The part from $Y$ onward including the other controlled boundaries is below $.150251$ after multiplying by $2.58\sqrt{mb}$. This follows at $m_0$ since $M_0(C-k\epsilon/2-f_0)>1/2$. The full pole cost $(1.001/1.44)B_{\rm pole}$ is below $.039462$.
+This follows since $S_*=sS(\epsilon+iy)/L$ with the square-root sign fixed by continuity at $s=0$. All these absolute checks use 2048 equal cells per integration interval. The part from $Y$ onward including the other controlled boundaries is below $.150251$ after multiplying by $2.58\sqrt{mb}$. This follows at $m_0$ since $M_0(C-k\epsilon/2-f_0)>1/2$. The full pole cost $(1.001/1.44)B_{\rm pole}$ is below $.040043$.
 
 For the mass estimate on the original axis let $\alpha=(Tq-1)/b$ index primal energies $q$, so $\alpha\ge-\gamma$. At $0\le y\le Y$ pay the terms $\alpha\ge36$ absolutely. Indeed $p\Re Z(1-i\rho y)=\tanh(T\rho y)/(T\rho y)\ge1-\chi b y^2$, and the real gap bound for this submeasure gives the extra penalty $m g^2/(2(1+g))$ for
 $$
  g=(1+36b)(1-\chi b y^2)-1>0 .
 $$
-Use $\Re V(\epsilon+iy)\le C((1-y^2/L^2)_+^{3/2}-1)+k\epsilon/2$ and $|W(i\rho y)|$ bounded by dropping $e^{-b y^2}$. The combined exponent is negative on each of 2048 closed cells. After multiplying by $2.58\sqrt{m_1 b}$ this high-energy cost is below $.001195$. All the absolute terms of (1) together are below $.191$.
+Use $\Re V(\epsilon+iy)\le C((1-y^2/L^2)_+^{3/2}-1)+k\epsilon/2$ and $|W(i\rho y)|$ bounded by dropping $e^{-b y^2}$. The combined exponent is negative on each of 2048 closed cells. After multiplying by $2.58\sqrt{m_1 b}$ this high-energy cost is below $.001195$. All the absolute terms of (1) together are below $.192$.
 
 ## Signed central integral
 
@@ -97,7 +97,7 @@ $$
  A(y)=\frac{D(1-w)-p Z(1-w)+1+\log p+h(w)}{\rho^3}+f_0,
  \qquad B(y)=\frac{1-p Z(1-w)}\rho .
 $$
-For each remaining energy define $J=M\alpha$, so $-.013<J<437$. Substitution and conjugation give its contribution to the signed central integral in $B_{\rm mass}$ per unit $d\sigma$, multiplied by $2.58\sqrt{m_1 b}$, as
+For each remaining energy define $J=M\alpha$, so $-.0281<J<437$. Substitution and conjugation give its contribution to the signed central integral in $B_{\rm mass}$ per unit $d\sigma$, multiplied by $2.58\sqrt{m_1 b}$, as
 $$
  I(M,J)=N\Re\int_0^Y W(i\rho y)\exp(MA(y)+JB(y))\,dy,
  \qquad N=2.58\sqrt{m_1 b}/\pi.
@@ -109,7 +109,7 @@ $$
  d_t=\frac{\log(1-tb)+tb}{\rho^3},\qquad
  d\sigma_t(q)=e^{M d_t+J\rho t}\,d\sigma(q).
 $$
-For each fixed $t$ this measure on all energies has mass $R(T(1-tb))\le1$. To obtain the corresponding integral per unit $d\sigma_t$ replace $A,B$ by $A_t=A-d_t$, $B_t=B-\rho t$. The multiplier $e^{-M d_t-J\rho t}$ is at most one on the indicated ranges by the check at $M=M_1$, $J=235$ for $t=22$. We prove an upper bound $.721$ for $t=0$ and $.031$ for $t=22$. Thus one can use $.752$ in total, even if some individual terms have negative sign.
+For each fixed $t$ this measure on all energies has mass $R(T(1-tb))\le1$. To obtain the corresponding integral per unit $d\sigma_t$ replace $A,B$ by $A_t=A-d_t$, $B_t=B-\rho t$. The multiplier $e^{-M d_t-J\rho t}$ is at most one on the indicated ranges by the check at $M=M_1$, $J=235$ for $t=22$. We prove an upper bound $.756$ for $t=0$ and $.021$ for $t=22$. Thus one can use $.777$ in total, even if some individual terms have negative sign.
 
 ### Quadrature remainder
 
@@ -160,6 +160,7 @@ The table reports upper bounds including interpolation, before the quadrature er
 
 | $J_0$ | $J_1$ | $t$ | $M$ intervals | $J$ intervals | Upper bound |
 |---:|---:|---:|---:|---:|---:|
+| $-.0281$ | $-.013$ | 0 | 50 | 2 | .75199 |
 | $-.013$ | 64 | 0 | 17 | 620 | .71058 |
 | 64 | 115 | 0 | 10 | 220 | .47834 |
 | 115 | 175 | 0 | 18 | 285 | .59145 |
@@ -168,13 +169,13 @@ The table reports upper bounds including interpolation, before the quadrature er
 | 265 | 330 | 22 | 13 | 225 | .01741 |
 | 330 | 437 | 22 | 9 | 215 | .01537 |
 
-These bounds with the quadrature remainder prove the two estimates and complete (1), since $.752+.191<.99$.
+These bounds with the quadrature remainder prove the two estimates and complete (1), since $.777+.192<.99$.
 
 ## Conclusion and replay
 
 The same contradiction and finite weighted inequality as in the [local proof](../notch.md#conclusion) now apply with $q_0=p(1-\gamma b)$. In the density estimate retain the Stirling term, which decreases throughout this interval of $m$. The gain is bounded below by
 $$
- \frac{\gamma b+\log(2\pi m_1)/(2m_1)}{2\log 2}>5.963\cdot10^{-9}
+ \frac{\gamma b+\log(2\pi m_1)/(2m_1)}{2\log 2}>8.867\cdot10^{-9}
 $$
 by [check_edges.py](check_edges.py). The polynomial was chosen by numerical exploration. The proof uses only the displayed rational coefficients and directed checks.
 

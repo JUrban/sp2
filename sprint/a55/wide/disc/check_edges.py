@@ -106,9 +106,9 @@ def main():
     high_cost=scale*(m1*b).sqrt()*high
     print("Pole, rays, high",pole_cost.str(10),ray_cost.str(10),high_cost.str(10))
     print("Sum",(pole_cost+ray_cost+high_cost).str(10))
-    assert pole_cost+ray_cost+high_cost<Q(".191")
+    assert pole_cost+ray_cost+high_cost<Q(".192")
     gain=(gam*b+(2*pi*m1).log()/(2*m1))/(2*Q(2).log())
     print("Density gain",gain.str(15))
-    assert Q("5.963e-9")<gain<Q("5.964e-9")
+    assert Q("8.867e-9")<gain<Q("8.868e-9")
 
 if __name__=="__main__":main()

@@ -16,7 +16,7 @@ M0,M1=m0*rho**3,m1*rho**3
 L=Q("1.625")
 eps=Q(".002")
 lam=Q(".0175")
-gam=Q(".001")
+gam=Q(".00231")
 r=Q(".5")
 k=chi*L**2/2
 D=k*L/3
@@ -122,6 +122,7 @@ def table(vals,l,h,nm,nz):
 
 
 bands=[
+ ("-.0281","-.013","0",50,2),
  ("-.013","64","0",17,620),
  ("64","115","0",10,220),
  ("115","175","0",18,285),
@@ -131,12 +132,12 @@ bands=[
  ("330","437","22",9,215)]
 def prove():
     vals=nodes()
-    assert -M1*gam>Q("-.013") and M1*Xmax<437
+    assert -M1*gam>Q("-.0281") and M1*Xmax<437
     for l,h,t,nm,nz in bands:
         l,h,t=map(Q,(l,h,t))
         v,da,db=bounds(vals,l,h,t)
         peak=table(v,l,h,nm,nz)
         E=da*((M1-M0)/nm)**2/8+db*((h-l)/nz)**2/8
-        assert peak+E<Q(".72" if t<1 else ".03")
+        assert peak+E<Q(".755" if t<1 else ".02")
         print("Range",l.str(6),h.str(6),t.str(5),"D_A",da.str(7),"D_B",db.str(7),"grid",peak.str(10),"loss",E.str(8),"total",(peak+E).str(10),flush=True)
 if __name__=="__main__":prove()

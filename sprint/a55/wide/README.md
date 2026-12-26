@@ -8,13 +8,13 @@ These use the same crossing identity and the same normalization as the audited a
 
 | Minimum dimension | Gain | Proof |
 |---:|---:|---|
-| $4\cdot10^9$ | $5.963\cdot10^{-9}$ | [Polynomial window and signed central integral](disc/README.md) |
+| $4\cdot10^9$ | $8.867\cdot10^{-9}$ | [Polynomial window and signed central integral](disc/README.md) |
 | $4.5\cdot10^9$ | $8.867\cdot10^{-9}$ | [Split primal mass on both rays](window/README.md) |
 | $5\cdot10^9$ | $2.4386\cdot10^{-8}$ | [Signed connector integral](laplace/signed.md) |
 | $5.4\cdot10^9$ through $2\cdot10^{13}$ | 19 gains from $1.7292\cdot10^{-8}$ to $2.154429\cdot10^{-6}$ | [Variable local displacement](laplace/contour.md) |
 | $9\cdot10^9$ through $2\cdot10^{12}$ | 10 gains using only classical code bounds | [Second table](laplace/contour.md) |
 
-The basic [local displacement construction](notch.md) uses an analytic correction, a short displaced contour segment, and a signed pole comparison. Its first version uses [two-sided product packets](reduced.md). The stronger versions use a [radial Laplace packet](laplace/README.md) and a [dual envelope](envelope.md) valid from $m=n/2=2\cdot10^9$. Each note gives its own replay instructions.
+The basic [local displacement construction](notch.md) uses an analytic correction, a short displaced contour segment, and a signed pole comparison. Its first version uses [two-sided product packets](reduced.md). The stronger versions use a [radial Laplace packet](laplace/README.md) and a [dual envelope](envelope.md) valid from $m=n/2=2\cdot10^9$. Each note gives its own replay instructions. See also the independent reviews of the [local construction](../../a59/notch/README.md) and [the gains from $4.5\cdot10^9$ upward](../../a59/window/README.md).
 
 ## Checks specific to this step
 

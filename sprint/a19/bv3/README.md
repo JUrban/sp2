@@ -66,3 +66,23 @@ Thus \(x(y)\) decreases throughout this interval, stays in \(I\) and \(y^k H(x(y
 Follow the [unrestricted density proof](../../a09/README.md) with the verified weighted counts. For a nonnegative cost \(D\), allow an extra \(D a^{-k}/N\) on each oriented pair at squared distance \(a<T\). Its sum per site averages at most \(D\). Multiple such allowances add. The [weighted radial checker](weighted.py) uses the interval derivative \(-k D a^{-k-1}/N\) along with the angular profile derivative, splitting at every cutoff and checking both closed pieces. At a cutoff the outer piece applies. The density numerator includes the full sum of costs. The Fourier positivity, distant ray and angular checks are unchanged.
 
 The [replay script](strong_verifier.py) checks that the compiled C11 source has the pinned SHA-256 digest. As in a09, it uses the C checker for nonnegative harmonic coefficients, exact rational positive definiteness of the \(G\) blocks and the three-variable sign only. An auxiliary replacement (b00 = 2^58, b01 = −256 when b11 is at least 2^−41 and −32 otherwise) of two entries of \(B\) makes the unrelated one-dimensional C condition harmless. Neither replaced entry enters those checks. [certificate.py](certificate.py) verifies the original \(B\) and reconstructs the true \(p,N\) exactly. Each \(N\) rounds upward to a multiple of \(10^{-6}\). A certificate's powers correspond to its caps in order. The costs then correspond to the sorted list of triples \((T,N,k)\).
+
+## Optional diagonal correction and variance terms
+
+Entries with top-level flag \(\texttt{correction}=\texttt{true}\) strengthen the power-weighted proof. The harmonic variance improvement was proposed by a02. We also retain a positive diagonal term in the three-point moment sum. Write \(q_i\) for the retention probability, \(A=\sum a_j\) for the sum of harmonic coefficients and \(V=\sum_i q_i(1-q_i)\) at a center. Then \(\mathbb E M^2=W^2+V\). For each normalized positive-degree Gegenbauer kernel, deterministic positivity on the vector of weights \(q_i\) gives the off-diagonal lower bound \(-\sum q_i^2=-W+V\). This improves the expected unweighted lower bound by \(V\) per unit harmonic coefficient.
+
+Let \(f(x)=F(x,x,1)\ge0\), the diagonal of the projected Gram kernel used in the BV3 proof. For each fixed root neighbor \(i\), condition on its retention. In the nonnegative sum of the kernel \(F(x_{ij},x_{i\ell},x_{j\ell})\) over retained \(j,\ell\), the expected quadratic form equals the quadratic form on the mean vector plus the diagonal variances. The mean vector has entry 1 at \(i\) and \(q_j\) at each other \(j\). The latter variances contribute exactly \(\sum_{j\ne i}q_j(1-q_j) f(x_{ij})\). Thus the expected ordered triple sum is at least \(\sum_{i\ne j}q_i q_j(1-q_j) f(x_{ij})\). The three-variable sign test, index coincidences and positive two-by-two block inequality in the original BV3 calculation still apply to each realized set. Combining the strengthened lower bounds gives
+\[
+ \sum_{i\ne j}q_i q_j\left[p(x_{ij})-\left(1-\frac{q_i+q_j}{2}\right)f(x_{ij})\right]
+ \ \ge\ W^2-NW+(1+A)V.
+\]
+Symmetry of the ordered pair sum permits averaging the two diagonal coefficients here.
+
+For a missing opposite edge the modified pair expression is nonpositive. For three present edges use the direct triangle test with the displayed modified pair expression in place of each \(p(x)\). Rescaling to make the shortest side 1 increases the retention probabilities, increasing each bracket. It also scales the three opposite-side powers by a common positive constant. So a nonpositive normalized sum suffices. To clear denominators the verifier includes the additional factor \(2(UV)^{2k}\) and uses the product of the positive denominators of \(p\) and \(f\). With \(h=\max(\deg p,\deg f)\) the degree limits are \(m=3h+4k\) and \(D=4h+6k\). The same bivariate sign test applies.
+
+After summing over sites we can round \(N\) upward since \(W\ge0\). For any rational tangent parameter \(r>1/2\), use \(W^2\ge 2rNW-r^2N^2\). The result is an average degree bound \(N\) with effective pair weight
+\[
+ q_*(a)=\frac{(2r-1)q(a)+\gamma q(a)(1-q(a))}{r^2},
+ \qquad \gamma=\frac{1+A}{N}.
+\]
+The verifier reconstructs \(\gamma\) from the exact dyadic harmonics and the rounded count bound. It checks the weighted radial inequality with \(q_*\) and its derivative instead of \(q\). In the corrected case the cutoff triples still determine the order of the costs. Equal triples are ordered by \(\gamma\).

@@ -2,10 +2,9 @@
 
 **New density theorem.** [The sharp upper number densities hold with no prescribed good seed](density.md) if bad sites have at most 19, 36 or 61 other bad sites within distance 3/2 respectively. The proof combines [five-dimensional propagation](propagate.md) and [exceptional root graph estimates](exceptional.md) with [close-pair Fourier bounds](low.md). The explicit tolerances are [$10^{-85}$ in dimension five](tolerance5.md) and [$10^{-36}$ in dimensions six and seven](tolerance.md).
 
-
 **New result.** [The regular triangle containment threshold in five dimensions is exactly 17](triangle.md). Degrees 18 and 19 already allow failure under periodicity and saturation. This complements the sharp thresholds 33 and 55 of [the triangle proof](../a11/triangle.md).
-**Incomplete subsets.** [At least 37 of the 40 prescribed neighbors in a nonempty subset suffice at tolerance $10^{-80}$](cross.md) in dimension five. The three omissions may be arbitrary.
 
+**Incomplete subsets.** [At least 37 of the 40 prescribed neighbors in a nonempty subset suffice at tolerance $10^{-80}$](cross.md) in dimension five. The three omissions may be arbitrary. A separate [explicit argument for the general omission theorem](arbitrary.md) allows 36, 66 or 118 prescribed neighbors in dimensions five, six and seven respectively at tolerance $10^{-3000}$. The explicit defect bounds above are independent of this last argument.
 
 ## Scope
 
@@ -36,6 +35,7 @@ venv/bin/python sprint/a48/cross.py
 venv/bin/python sprint/a48/propagate.py
 venv/bin/python sprint/a48/exceptional.py
 venv/bin/python sprint/a48/sources.py
+venv/bin/python sprint/a48/margins.py
 venv/bin/python sprint/a48/graph.py
 for check in sharp gaps rigid extension triangle
 do

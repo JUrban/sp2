@@ -52,7 +52,7 @@ $$
 $$
 The three coefficients are $260/11$, $3168/65$ and $1143/13$. All are below the respective $49/2,49,92$ in [the close-pair Fourier bound](low.md). That bound gives a strict density gap. This proves the theorem since the three lattice examples have no bad sites and attain their stated densities.
 
-Moreover the [mean star-error conclusion](../a11/average.md) holds here with $c=10^{-26}$ in all rows. In §1 it follows from the indicated star hypothesis and in §2 from the uniform strict gap and $b_Y(p)\le1$. The argument there also yields almost sure lattice equality for stationary packings of optimal intensity. To exclude an empty realization of positive probability, apply the uniform density estimate conditional on nonemptiness. Its intensity cannot exceed the stated value, so the probability of nonemptiness must be one.
+Moreover the [mean star-error conclusion](../a11/average.md) holds here with $c=10^{-26}$ in all rows. The explicit arguments linked above improve this to $10^{-18}$ in the first row and $10^{-7}$ in the other two. In §1 it follows from the indicated star hypothesis and in §2 from the uniform strict gap and $b_Y(p)\le1$. The argument there also yields almost sure lattice equality for stationary packings of optimal intensity. To exclude an empty realization of positive probability, apply the uniform density estimate conditional on nonemptiness. Its intensity cannot exceed the stated value, so the probability of nonemptiness must be one.
 
 ## Reproduction
 

@@ -9,6 +9,8 @@ $$
 $$
 Two details matter for reuse. The nonclassical caps use $.636615$ even though the classical rows use $.6366$. Recompute the first coefficient from the derivative equation before rounding any signed exponent upward. Its corrected value starts with $.06730578572628$, which differs from the literal first row by more than the rounding allowance.
 
+The [secant refinement audit](secant/README.md) checks the subsequent threshold $2.031$ separately.
+
 ## Numerical verification
 
 All five original scripts ran successfully, with output matching the committed logs. See [replay.log](replay.log). I also wrote a separate verification using exact fractions and 128-bit Arb/Acb intervals with python-flint 0.9.0. It reads only literal data from the original directory. [witness.py](witness.py) records the subdivision depth and numerator of $h_0=j/5000$ from each successful transfer test. The subdivision widths and all inequalities are rechecked directly with no floating-point search. From the repository root,

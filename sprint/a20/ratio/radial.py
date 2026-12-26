@@ -1,12 +1,13 @@
 """Directed interval checks of radial inversion and Fourier estimates."""
-from params import A, C, N, alpha, ball, c, d, lines, m, p, roots, total
+from params import A, C, N, alpha, ball, c, d, lines, m, p, roots, total, secant, slope_bound
 
 P = ball(p)
 N0 = ball(N)
 H = A(1)/2
 d1 = ball(d)
 cc = ball(c)
-cut = A(".0001")
+cut = A(".00001" if secant else ".0001")
+beta_min = A(".000008" if secant else ".00004")
 all_roots = roots + [(C(P),-alpha)]
 norms = [(z,v,abs(H-z)) for z,v in all_roots]
 
@@ -48,22 +49,34 @@ def curvature(mid,rad,x):
     # Use x=(r-p)/r on the entire half-line.
     beta = x*x + 2*alpha
     W = 2*x*x*x + 4*alpha
+    cubic = W
+    fourth = 6*x*x*x*x + 12*alpha
     for z,v in roots:
         h = P*x/(P-z*(1-x))
         if not h.is_finite():
             return False
         beta -= 2*v*(h*h).real
         W += 4*abs(v)*abs(h)**3
-    return (A(".00004") < beta < 2 and
-            2*W<105*beta and 2*W<5000*beta*beta.sqrt())
+        if secant:
+            cubic -= 4*v*(h*h*h).real
+            fourth += 12*abs(v)*abs(h)**4
+    if not beta_min < beta < 2:
+        return False
+    bound = (2*W).upper()
+    if secant:
+        bound = min(bound,(abs(cubic)+A(".026")*fourth).upper())
+    return bound<105*beta and bound<5000*beta*beta.sqrt()
 
 
 def real_tests():
-    s = A(".00005")
+    s = A(".000005" if secant else ".00005")
     interval = A(H,s)
     assert sum(-2*v*(1/((interval-z)*(interval-z))).real
                for z,v in all_roots)>H
-    assert 5000**2 < N0 and (cut/(cut+P)).log() > -9
+    if secant:
+        assert slope_bound**2 < N0/100 and (cut/(cut+P)).log() > A("-10.9")
+    else:
+        assert slope_bound**2 < N0 and (cut/(cut+P)).log() > -9
     print("real regions", bisect(near,A(0),cut),
           bisect(regular,P+cut,H-s), bisect(regular,H+s,A(10)),
           bisect(far,A(0),A(".1")), flush=True)
@@ -76,7 +89,9 @@ def constants():
     eps = A("5e-7")
     assert 18*T < X and (1-18*T/X)**3 > H
     assert 105*T/(6*X) < A(".2")
-    assert T*A(".00004").sqrt() > 10
+    assert T*beta_min.sqrt() > 10
+    if secant:
+        assert (T/X)/(1-18*T/X)**4 < A(".026")
     k = 5000/(6*X)
     assert 1000*k < 1 and (-H-k).exp()*k.cos() > A(".6")
     tails = [A(-30).exp()/3,
@@ -84,7 +99,7 @@ def constants():
              2*A(2).sqrt()*X*A(2)**(-eps*N0/2)/(eps*N0/2-1)]
     assert all(t<A(".001") for t in tails)
     assert (A("1.2")-sum(tails))/(2*A.pi()*A(2).sqrt())>A(".1")
-    assert A(".1")*(2*A.pi()).sqrt()*A(-11).exp()>A("1e-6")
+    assert A(".1")*(2*A.pi()).sqrt()*A(-12 if secant else -11).exp()>A("1e-6")
     a = d1-1
     assert (1-a*a).rsqrt()*(1/(6*m*(1-a))).exp()<1000
     assert (2*A.pi()).sqrt()*(A(1)/(12*m)).exp()<3

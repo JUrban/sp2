@@ -1,8 +1,11 @@
 """Finite codes and transfer. Uses exact cap residues and no numerical search."""
 from math import prod
 from collections import Counter
-from params import A, Q, D, ball, lines, literal, m
-from witness import subdivisions
+from params import A, Q, D, ball, lines, literal, m, secant
+if secant:
+    from secant.witness import subdivisions
+else:
+    from witness import subdivisions
 
 eps = Q("1e-9")
 eta = Q("1.001e-8")
@@ -118,7 +121,7 @@ def verify_transfer():
             verify_residual(ball(p),h,W,(p,cut,j))
             count+=1
         assert cut==r
-    assert cut==6 and count==149
+    assert cut==6 and count==(299 if secant else 149)
     verify_residual(A(6),g,A(".28").log(),"tail")
     print("finite subintervals", count)
 
@@ -133,7 +136,7 @@ def off_axis():
     assert rate*A(".99")+1>D0+A(".01")
     assert A(".99")*A("1.897")*rate>A("2.309")>D0+R0-2+A(".01")
     assert 1+760*4*m*(1+2*m)+4*m*(2*m+2) < 10**4*m*m
-    assert 150*40*8*10**4<10**12
+    assert 300*40*8*10**4<10**12
     assert 40*(1+760*4*m*(1+4*m)) < 10**12*m**4
     assert A(10**12*m**5).log() < A("1e-7")*m
     assert 2*(1+A(".236")**3)*(1+(-A(".0001")*m).exp())<3

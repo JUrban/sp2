@@ -41,14 +41,15 @@ def one_kernel(file,mark,lo,hi,share,tol):
     U=combine(W,a/(m-2))
     U[0,0,0]+=tau
     return gains,U
-def certificates():
-    lam,cap,tol,lo=Q(1,10),185,25,2
+def certificates(prefix="nested",lo=2,cap=185,tol=25):
+    assert 2<=lo<=144 and 132<=cap<=220
+    lam=Q(1,10)
     alpha=(0,35,120)
     coeff=qcheck.qs()
     assert 8*(1-Q(1,20))>breaks[4]**2
     for i,p in enumerate(coeff):qcheck.check(i,p)
-    G0,U0=one_kernel("nested0.json",0,lo,144,lam,0)
-    G2,U2=one_kernel("nested2.json",2,132,cap,1-lam,tol)
+    G0,U0=one_kernel(prefix+"0.json",0,lo,144,lam,0)
+    G2,U2=one_kernel(prefix+"2.json",2,132,cap,1-lam,tol)
     alpha=[Q(i,10**5) for i in alpha]
     eps=Q(1,1000)
     def mod(s,t,A):
@@ -67,7 +68,7 @@ def certificates():
                         H[tuple(m*int(i==j) for i in range(3))]-=c/142
         return H
     F0={n:x+alpha[1]*comb(n,3) for n,x in G0.items()}
-    F0[0]=F0[1]=Q(0)
+    if lo==2:F0[0]=F0[1]=Q(0)
     F1={n:(alpha[2]-alpha[1])*comb(n,3) for n in range(cap+1)}
     F2={n:x-alpha[2]*comb(n,3) for n,x in G2.items()}
     return [F0,F1,F2],eps,mod

@@ -80,14 +80,14 @@ $$
 $$
 by $|1-\xi^2|\le1+t^2$. This gives the claimed bounds on $|\log\sigma|$, including the two-sided annulus.
 
-Set $q=Y^2+1/4$, $e=.04^2$, $t=e^{-\pi Y}$ where the exponential has the usual natural base. The coefficient bounding $|\sigma-1|/(|u||z-i|)$ is
+Set $q=Y^2+1/4$, $a_0=.04^2$ and $t=e^{-\pi Y}$. The coefficient bounding $|\sigma-1|/(|u||z-i|)$ is
 $$
- L(Y)=1.00001(1/q-6.21t)\sqrt{q+e}\frac{\sqrt{1+t^2}}{1-5t}.
+ L(Y)=1.00001(1/q-6.21t)\sqrt{q+a_0}\frac{\sqrt{1+t^2}}{1-5t}.
 $$
 All factors are positive. For the middle product,
 $$
- \frac{\partial_Y[(1/q-6.21t)\sqrt{q+e}]}{\sqrt{q+e}}
- =-\frac{2Y}{q^2}+6.21\pi t+\frac{Y(1/q-6.21t)}{q+e}
+ \frac{\partial_Y[(1/q-6.21t)\sqrt{q+a_0}]}{\sqrt{q+a_0}}
+ =-\frac{2Y}{q^2}+6.21\pi t+\frac{Y(1/q-6.21t)}{q+a_0}
  \le-\frac Y{q^2}+6.21\pi t<0
 $$
 since $Y_0/6.01^2>6.21\pi T_*$. The remaining $Y$-dependent factor also decreases. The one-point check is $L(Y_0)<.441753767$. This is independent of the source mesh and confirms the claimed $.4425$. The identity $2(\sigma-\Im z)=|z-i|^2-(\sigma-1)^2$ gives the stated $\gamma$ using $\log(1-s)\ge-s/(1-s)$.

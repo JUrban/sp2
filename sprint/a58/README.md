@@ -1,6 +1,8 @@
 # Independent audit of the a36 sphere packing certificates
 
-**Result.** Independent scalar verification passed for all **10,722 strict upper bounds in dimensions 279 through 11000** in [a36](../a36/) and [a36/high](../a36/high/). These are bounds on the occupied fraction for arbitrary congruent ball packings. They are safe candidates for the exact decimal minimum in the sprint table. The audit also covers the separate [119-dimension example](sample12288.csv) from 12170 through 12288. It makes no independent replay claim for the intervening dimensions.
+**Result.** Independent scalar verification passed for all **12,010 strict upper bounds in dimensions 279 through 12288** in [a36](../a36/) and [a36/high](../a36/high/). These are bounds on the occupied fraction for arbitrary congruent ball packings. They are safe candidates for the exact decimal minimum in the sprint table.
+
+The [merged-table audit](merged.log) matched the selected a36 decimals and source files in dimensions 1261 through 12288 at the time of this check, a total of 11,028 rows. The merged table used stronger candidates through 1260. No checked a36 witness would lower the recorded table further.
 
 ## Primary table
 
@@ -35,7 +37,9 @@ The [inventory](inventory.py) checks file hashes against the standalone replay l
 
 ## Contracted polynomials
 
-[The high-dimensional inventory](high_inventory.log) confirms all 6,904 strict endpoints from 4097 through 11000. Every decimal expanded from the 67 witness rows matches the corresponding entry in the printed table. The maximum ratio to the a35 printed values occurs at dimension 10433 and is strictly below 0.822096. A [separate large-degree example](contractions.md#large-degree-example) passes in all 119 dimensions from 12170 through 12288. It has its own archived witness and receipt.
+[The high-dimensional inventory](high_inventory.log) confirms all **8,192 strict endpoints from 4097 through 12288**. Every decimal expanded from the 78 witness rows matches the corresponding entry in the printed table. The replay checked 1,987 angular contractions and performed 156 direct full projections, one for each initial polynomial and one for the final dilation of each witness. It checked the logarithmic radial proof in each dimension separately.
+
+The maximum ratio to the a35 printed values occurs at dimension 11705 and is strictly below 0.844307. The mean ratio lies in $[0.575283476577,0.575283476579)$. The [large-degree example](contractions.md#large-degree-example) is the witness for 12170 through 12288. Its archived copy allows a short replay.
 
 [The merged-table check](merged.py) traces entries attributed to a36 back to the independent witnesses, checks their decimal strings and rounding of reported improvements, and lists dimensions where a checked candidate beats the current merged value. Its output can change while the sprint table is being assembled.
 
@@ -48,5 +52,5 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 taskset -c 8 venv/bin/python -B sprint/a58/replay_high.py --log sprint/a58/fresh.log
 taskset -c 8 venv/bin/python -B sprint/a58/high_inventory.py --log sprint/a58/fresh.log --require-all
 taskset -c 8 venv/bin/python -B sprint/a58/operators.py
-taskset -c 8 venv/bin/python -B sprint/a58/merged.py
+taskset -c 8 venv/bin/python -B sprint/a58/merged.py --require-all
 ~~~

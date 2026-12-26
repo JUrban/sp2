@@ -40,7 +40,7 @@ def candidates():
             yield n,r['upper'],f'{path}/README.md',filename
         assert {9,10,11,12}.issubset(seen)
     high=read(HERE/'a36/high/bounds.csv','dimension','upper')
-    for n in range(4097,6401):
+    for n in range(4097,8193):
         yield n,high[n],'a36/high/README.md','a36/high/certificates.csv'
     yield 5,'0.504191676061307','a44/d5/README.md','a44/audit.py + a44/d5/proof.py + a19/certify.py'
     yield 6,'0.400196484168442','a44/d6/LIFT.md','a44/d6/audit.py + a19/certify.py'

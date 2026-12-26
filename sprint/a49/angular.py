@@ -44,6 +44,7 @@ def positive(name, f, start=None):
     degrees = f.degrees()
     den, g = f.clear_denoms()
     den = int(den)
+    assert den > 0 and all(int(z)==z for z in g.values())
     a = np.zeros(tuple(n+1 for n in degrees), dtype=object)
     for i,z in g.items():
         a[i] = int(z)

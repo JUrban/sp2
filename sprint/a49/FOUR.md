@@ -5,7 +5,7 @@ I checked [the global argument](../a08/GLOBAL.md) through commit
 [the local argument](../a08/README.md). I found no gap. The following
 strengthenings use the same coefficient file.
 
-For any finite set of centers with minimum distance two write $V_x$
+For any finite set of centers with minimum distance at least two write $V_x$
 for the volume of the Voronoi cell cropped at radius $\sqrt2$, $W_x$
 for the cubic count in the global argument and $T_x=\sum |f|D_f$ over
 its flags, including spherical pieces. Then
@@ -56,7 +56,7 @@ is $3$, by the reference cell in the global proof.
 I checked the reciprocal estimate. With $z^2=x(x-y)$ and $a=2-x$,
 $4x-4-xy=z^2-a^2\ge0$. This gives the identity before the estimate,
 and $x-y+ap_j=2(1-u)/j$ makes the direction of the estimate correct.
-For (3) the lower bound on $L_n$ yields the mean
+For (3) of the global argument the lower bound on $L_n$ yields the mean
 $a(n-2)U_S-a(n-2)(U_S-\kappa_n)-(n-2)a\kappa_n=0$.
 The multiplier at each stage is constant on the choices still being
 averaged. At the tetrahedral stopping case $L_5(2,c)=2t^3$.

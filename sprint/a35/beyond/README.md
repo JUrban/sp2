@@ -32,11 +32,11 @@ general linear programming is asserted.
 |---|---|
 | Ground-up heat graph packing proof | [Finite Fourier simplex argument](heat.md), [tensor truncations](entropy.md), [Gaussian curves](gaussian.md) |
 | Sharp matrix entropy inequality and a matrix Nash inequality | [Heat evolution and an integrated pair weight](sharp.md) |
-| All-row obstruction to annular projection, at least $c\sqrt n\,e^{-n\Lambda}$ | [Modulation and annulus sampling](universal.md), using [the matrix Nash bound](sharp.md) |
+| All-row obstruction to annular projection, at least $\frac1{10}\sqrt n\,e^{-n\Lambda}$ | [Modulation and annulus sampling](universal.md), using [the matrix Nash bound](sharp.md) |
 | Single-type packing upper bound through $O(\log^3 n)$ | [Explicit interlacing grid](grid.md), [finite unit-cell trial](upper.md) |
 | Mixed packing upper bound through $O(\log^2 n)$ | [Operator estimates and selection of stabilizers](mixture.md), using [the mixed graph inequality](../../a57/matrix.md) |
 | Matching lower estimate through $O(\log^3 n)$ when $p=O(\log^2 n)$ | [Ground-state inequality](barrier.md), [exact moments](moments.md), [Airy test](lower.md), [positive matrix coefficients](matrix.md), [latitude restriction](latitude.md) |
-| Heat mixtures and positive power series | [Divided differences and tilts](spectral.md) |
+| Heat mixtures and positive power series, [all finite dimensions](universal.md) | [Divided differences and tilts](spectral.md) |
 | Single spherical frequency step in Euclidean space, all radii | [Laplace transforms and the Bessel equation](bessel.md) |
 | Single spherical harmonic multiplier, all degrees | [Scalar tangent lemma](tangent.md), [exact antipodal tilt](antipodal.md), [angular moments](harmonic.md), [uniform estimate and Airy transfer](uniform.md) |
 

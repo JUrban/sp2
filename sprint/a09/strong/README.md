@@ -3,12 +3,12 @@
 The [verifier](strong_verifier.py) checks strict upper bounds on occupied volume fraction for arbitrary congruent ball packings. Run from the repository root with a C11 compiler and python-flint. The [log](replay.log) shows the results.
 
 ~~~sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 4 venv/bin/python sprint/a09/strong/strong_verifier.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 4 venv/bin/python -B sprint/a09/strong/strong_verifier.py --table
 ~~~
 
 ## Geometry of the near-neighbor graph
 
-Normalize the minimum allowed separation to 1. Connect distinct sites at squared distance **less than** \(T=1/(2(1-c))\) where \(1<T\le 11/10\). A neighbor of a site yields a unit vector pointing from that site to the neighbor. For adjacent squared sides \(a,b\) and opposite squared side \(d\), the angle cosine
+Normalize the minimum allowed separation to 1. Connect distinct sites at squared distance **less than** \(T=1/(2(1-c))\) where \(1<T\le 11/10\) for ordinary steps and \(1<T<2\) for power-weighted entries. A neighbor of a site yields a unit vector pointing from that site to the neighbor. For adjacent squared sides \(a,b\) and opposite squared side \(d\), the angle cosine
 \[
  x(a,b;d)=\frac{a+b-d}{2\sqrt{ab}}
 \]
@@ -151,3 +151,21 @@ With several joint entries use the single budget
  \sum_i D_i s_i/N_i^2\le C h^2/B^2 .
 \]
 Assign a fraction \(D_i s_i B^2/(C h^2 N_i^2)\) of the angular off-diagonal terms to the cancellation for each entry. The unassigned fraction is nonnegative and still satisfies the original angular proof. Thus the same argument applies separately to every entry. The total origin cost is unchanged. Empty `caps` and `shells` lists mean that only weighted entries contribute to the additional radial allowance.
+
+## Numerical search and reproducibility
+
+The dyadic certificates and the pinned external checker are sufficient for proof. The search also uses NumPy, SciPy, CVXOPT, HiGHS and a C++ compiler. [The exchange algorithm](discover.py) works in a shifted Chebyshev basis with a separate scale for the value at 1. Its objective estimates \(N\) with a small regularization on the traces of the Gram matrices. Each semidefinite solve adds sampled constraints for the polynomial on the Gram domain, the unconnected pairs and a mesh of triangles with three connected sides. A [C++ scan](scan.cpp) and local constrained optimization supply new samples. For `--power -k` the search already incorporates the rooted Gram diagonal for the target exponent \(k\). A positive argument targets the cyclic sign before the diagonal correction. The actual certified exponent is found separately.
+
+[Polishing](polish.py) adjusts Gram factors by linearized residual corrections using the pivot routine in the pinned SpherePackings research tree. [Export](export.py) changes basis by rational arithmetic and writes each entry as a sum of two dyadics. The [joint search](jsearch.py) starts from a coarsened sample set at a nearby cutoff, refines it and invokes [joint fitting](joint_fit.py). [Scale fitting](scale_fit.py) can further adjust the harmonic coefficients and the two-by-two matrix. The 10D trials also use [a02's joint witnesses](../../a02/bv3) through [the format converter](transfer_joint.py).
+
+For example, the following commands start a fresh numerical search from this directory. They can update the local 9D witness if a better verified bound is found. They do not guarantee the same numerical optimizer trajectory.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+mkdir -p work
+taskset -c 4 ../../../venv/bin/python -B -c 'from strong_verifier import compile_checker, HERE; compile_checker(HERE/"bv3")'
+taskset -c 4 ../../../venv/bin/python -B discover.py 9 12 .565 work/start --weighted --power 14 --tm 3e-6 --steps 12
+taskset -c 4 ../../../venv/bin/python -B jsearch.py 9 work/start.npz work/wide .63 .68 --power 11 --kmax 8 --margin 3e-6
+~~~
+
+[The radial exchange](hybrid.py) fits the wide cutoffs, the coupled steps and the angular amplitudes together. The angular budget uses a linear lower tangent to the squared mean amplitude during optimization. The verifier checks the actual squared amplitude. [Pruning](prune.py) removes numerically inactive terms and reruns the checks before replacing any witness. The sign and density checks use the final coefficients independently of the search routines, all floating-point optimization tolerances and every sampled constraint.

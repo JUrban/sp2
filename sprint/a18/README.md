@@ -4,7 +4,7 @@
 
 The quantity bounded here is the fraction of space occupied by congruent balls in an arbitrary packing. Each comparison is against the corresponding decimal endpoint in the [baseline extract](baseline.csv) from project commit `cfdc8e5`. Comparisons between upper bounds do not determine the true densities or establish priority.
 
-The compact search uses the prior one-shell kernels, with two-shell kernels in dimensions 49, 50 and 72 and a power profile in dimension 51. The higher-dimensional search uses only the Cohn–Elkies radial inequality. The [full table](results.csv) records the method and degree for each dimension.
+All 231 bounds strictly improve on the corresponding project endpoints. In dimensions 49–160, 112 compact certificates reuse the prior one-shell kernels, with two-shell kernels in dimensions 49, 50 and 72 and a power profile in dimension 51. The 119 certificates in dimensions 161–279 use only the Cohn–Elkies radial inequality. The smallest relative decrease is 0.196454 parts per million in dimension 51. The largest is 81.9430% in dimension 279. The [full table](results.csv) records the method and degree for each dimension.
 
 ## Selected results
 

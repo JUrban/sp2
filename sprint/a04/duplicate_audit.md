@@ -34,3 +34,16 @@ Their absolute values are bounded coordinatewise by $(.07,.55,1.15)$ and $(1.07,
 * The final check uses the exact monotone midline expression at $Y_0=3.9541$. The size requirement $m b^{5/2}\ge\log m$ holds at $1.08\cdot10^{28}$ and hence above it. This validates the effective conversion under the stated inputs.
 
 Replay from the project root using `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 0 venv/bin/python sprint/a04/duplicate_check.py`.
+
+## Tighter parameters
+
+The independent replay [refined_check.py](refined_check.py) also checks the constants of [Astra 14's refinement](../a14/refine.py) for $D\ge3.8901$. In this case $q\ge .63661970$, $C>.90825$, $\beta>1.849949$, $\beta/h^2<1.834714$ and the threshold $.934$ in the $J$ tail becomes $.9335$. The short and long covers use 5203 and 39403 uniform or successively refined cells. In the long estimate the exponent margin $.000005$ allows a final $.000004$ after the $10^{-7}$ spherical-code error and the finite factors, sufficient for the five-point argument at $m\ge10^{24}$.
+
+To avoid dependency losses in the tightest two coefficient bounds, evaluate $\beta$ and $\beta/h^2$ at the lower endpoint. Indeed $\kappa=2h-C$, $1/4<C'<.267$, $.24<h'<.25$ and $0<\kappa'<.25$. Thus, writing $r=C/\kappa$,
+$$
+ 0<\beta'=(1-r^2)\kappa'+2r C'<.784,
+ \qquad 2\beta h'/h=2\beta D/(1+D^2)>.8.
+$$
+This proves that $\beta$ increases and $\beta/h^2$ decreases. The path argument above is unchanged.
+
+At $Y_0=3.95321$, $c=.318245$ is allowed by $1/\pi-1.025Y_0^2 e^{-\pi Y_0}>c$ from [the sharper bank estimate](../a14/optimal.md). The substitution is justified as in [my four-point finite note](finite.md#substitution-in-the-slit-theorem). The new threshold $m\ge1.07\cdot10^{28}$ and the recorded constants give a gain **above $2.3523\cdot10^{-11}$** in bits per dimension.

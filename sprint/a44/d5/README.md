@@ -19,7 +19,7 @@ venv/bin/python sprint/a44/d5/proof.py
 venv/bin/python -c 'from sprint.a19.certify import verify; verify(5)'
 ~~~
 
-The [first command](../README.md) independently checks the signs (D), (P), (T) and the four- and five-cap estimates used here. The [second](proof.py) verifies the new bounds using rational, integer and Arb arithmetic. [Its log](proof.log) records all witness comparisons. The third is needed only for the exterior factor. The numeric witnesses are inputs to these finite calculations. This is a computer-assisted proof, with the geometric and summation arguments below.
+The [first command](../README.md) independently checks the signs (D), (P), (T) and the four- and five-cap estimates used here. The [second](proof.py) verifies the new bounds using rational, integer and Arb arithmetic. [Its log](proof.log) records all witness comparisons. The third is needed only for the exterior factor. The numeric witnesses are inputs to these finite calculations. This is a computer-assisted proof, with the geometric and summation arguments below. [Optional search code](SEARCH.md) describes how to generate and refine the witnesses.
 
 ## Accounting
 

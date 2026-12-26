@@ -1,6 +1,6 @@
 # The angular argument
 
-All gains, charges and Li matrices appearing here are in millionths. The notation for the spherical harmonics and the decomposition of the cap-union slack is that of [the independent D5 checks](../LI.md). At a fixed center let $d_i$ be the radii of neighbors, $v_i$ their unit directions and $u_{ij}=v_i\cdot v_j$. A near radius is in $[2,2.01]$. Write $e_i=d_i-2$.
+All gains, charges and slacks below are in millionths. The matrices $B_{jl}$ retain Li's original units. The notation for the spherical harmonics and the decomposition of the cap-union slack is that of [the independent D5 checks](../LI.md). At a fixed center let $d_i$ be the radii of neighbors, $v_i$ their unit directions and $u_{ij}=v_i\cdot v_j$. A near radius is in $[2,2.01]$. Write $e_i=d_i-2$.
 
 ## Regular triples
 
@@ -10,7 +10,7 @@ $$
 $$
 by the cosine law as in [a31](../../a31/CLIQUES.md). In particular $z\le0.505$ in the near set and $z\le0.51$ with the extra members.
 
-Let $L$ be the sum of Li's three symmetrized kernels on these directions. The triple slack is $\tau=-L-10^6\Pi^{(3)}$, where $\Pi^{(3)}$ denotes the common cap volume. It is nonnegative by Li's signs. Define $\sigma$ by the following lower bounds on $\tau$.
+Let $L$ be $10^6$ times the sum of Li's three symmetrized kernels on these directions. The triple slack is $\tau=-L-10^6\Pi^{(3)}$, where $\Pi^{(3)}$ denotes the common cap volume. It is nonnegative by Li's signs. Define $\sigma$ by the following lower bounds on $\tau$.
 
 * For $x\le0.224$ or $x+y+z\le1.16$, take $\sigma=-L$. The volume vanishes by weighted Cauchy–Schwarz. For the sum condition use equal weights and $9>1.69(3+2\cdot1.16)$. For the other condition, assign weights $5,5$ to the pair with cosine $x$ and $2$ to the third. For a common point the square of the weighted sum of heights would be at most $1.69$ times the squared length of the weighted sum of directions. With $x=u_{12}$, the left side is at least $144+60(e_1+e_2)+24e_3$ and the right side is at most $1.69[85.2+5(e_1+e_2)+10e_3]$.
 * For $x\ge0.49$, take $\sigma=0.15$. The proof follows below.

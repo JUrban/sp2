@@ -179,3 +179,10 @@ For $3+1+1$ the seven cross counts sum to at least 49. On the
 three pairs of the large class the rotating block has total cost
 at most six, so their counts sum to at least $24-6-3/2=16.5$.
 This sum is even and therefore at least 18, again exceeding 66.
+
+## Related checks
+
+The [independent audit](audit.md) covers the planar line theorem,
+three-axis cost estimates, and the cases of four or five distinct
+frames. The [individual-edge proof](pair.md) handles the remaining
+exceptional $3+2$ split by a stronger simultaneous rounding estimate.

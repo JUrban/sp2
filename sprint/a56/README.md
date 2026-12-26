@@ -1,6 +1,27 @@
-# Radial Cohn–Elkies certificates above dimension 279
+# Radial Cohn–Elkies certificates in dimensions 280–1260
 
-The new certificates bound the fraction of Euclidean space covered by equal balls in a packing. Comparisons use the strict decimal upper bounds in [a06](../a06/certificates.csv). The verifier only needs the certificates, the results table, that file and python-flint. It does not import the numerical optimizer or rely on its precision.
+[Strict upper bounds](results.csv) · [Integer witnesses](certificates/) · [Standalone verifier](verify.py) · [Independent integer audit](../a30/high/README.md)
+
+All 981 certificates improve the corresponding strict decimal endpoint in [a06](../a06/certificates.csv). The ratio of the earlier to the new bound ranges from 4.13678 in dimension 280 to 11.45049 in dimension 1031. These are upper bounds for the fraction of Euclidean space covered by equal balls in a packing.
+
+| Dimension | Degree | Earlier bound | New bound | Earlier / new |
+|---:|---:|---:|---:|---:|
+| 280 | 639 | 1.45984670389E-45 | 3.528947613349813E-46 | 4.1368 |
+| 400 | 639 | 2.32396867694E-66 | 4.281095019716586E-67 | 5.4284 |
+| 512 | 639 | 6.32662219850E-86 | 9.358233460617901E-87 | 6.7605 |
+| 600 | 799 | 2.15286544977E-101 | 2.779010008593523E-102 | 7.7469 |
+| 700 | 799 | 5.17773974460E-119 | 5.891867504443421E-120 | 8.7879 |
+| 800 | 799 | 1.02966322922E-136 | 1.191648782588242E-137 | 8.6407 |
+| 900 | 799 | 2.17935809154E-154 | 2.425447688986661E-155 | 8.9854 |
+| 1000 | 959 | 4.12560631809E-172 | 3.670616890550225E-173 | 11.2395 |
+| 1024 | 959 | 2.28099950934E-176 | 2.010845236408773E-177 | 11.3435 |
+| 1031 | 959 | 1.31686748010E-177 | 1.150053798953934E-178 | 11.4505 |
+| 1080 | 959 | 2.30734901741E-186 | 2.323814547320590E-187 | 9.9291 |
+| 1160 | 959 | 1.42598412450E-200 | 1.576078193425284E-201 | 9.0477 |
+| 1200 | 1119 | 1.12172091138E-207 | 1.100766445509152E-208 | 10.1904 |
+| 1260 | 1119 | 2.38117315493E-218 | 2.452109225776392E-219 | 9.7107 |
+
+Each witness passed the standalone verifier’s mathematical checks before being saved. The verifier needs python-flint, the certificates, both CSV files and the Python standard library. The numerical search has no role in the proof.
 
 ## Proof
 
@@ -99,4 +120,6 @@ Interpolate $D$ onto the predicted grid by the same cubic rule. Add the result t
 venv/bin/python sprint/a56/transfer.py 240 $(seq 901 1079)
 venv/bin/python sprint/a56/transfer.py 240 1080 --bits 96
 venv/bin/python sprint/a56/transfer.py 240 $(seq 1081 1160)
+venv/bin/python sprint/a56/transfer.py 280 $(seq 1161 1259)
+venv/bin/python sprint/a56/transfer.py 280 $(seq 1260 1260) --precision 448
 ~~~

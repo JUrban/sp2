@@ -167,7 +167,7 @@ class BV:
                 res.append(np.sort(np.cos(r.x)))
         return np.unique(np.array(res).reshape(-1,3).round(9),axis=0)
 
-    def run(self,out,seed,steps,stop):
+    def run(self,out,seed,steps,stop,keep):
         tx=mesh(self.c,max(10,self.d+2))
         px=np.linspace(-1,.5,2*self.d+7)
         if seed:
@@ -183,7 +183,7 @@ class BV:
             new=self.peaks(K,z,180)
             vmax=self.scan(K,new).max(initial=-1)
             print(it,'new',len(new),vmax,'pairs',len(x),vo,'total',round(time.time()-start,1),flush=True)
-            tx=np.unique(np.vstack([tx[y>2e-6],new]),axis=0)
+            tx=np.unique(np.vstack([tx[y>keep],new]),axis=0)
             np.savez(out,weighted=self.weighted,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
             if stop>0 and max(vmax,vo)<stop:break
             if vmax<-self.tm*.03 and vo<-self.pm*.5:
@@ -214,6 +214,7 @@ if __name__=="__main__":
     p.add_argument('--seed')
     p.add_argument('--weighted',action='store_true')
     p.add_argument('--stop',type=float,default=0)
+    p.add_argument('--keep',type=float,default=2e-6)
     args=vars(p.parse_args())
-    call=[args.pop(k) for k in ('out','seed','steps','stop')]
+    call=[args.pop(k) for k in ('out','seed','steps','stop','keep')]
     BV(**args).run(*call)

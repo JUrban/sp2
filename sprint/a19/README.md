@@ -4,8 +4,8 @@ The following upper bounds use the same pointwise cropped-cell estimates of Li a
 
 | Dimension | Guaranteed exterior fraction $p$ | Strict density upper bound |
 |---|---|---|
-| 5 | $4.75\cdot10^{-6}$ | 0.504434902946036 |
-| 6 | $7.35\cdot10^{-5}$ | 0.400311125220175 |
+| 5 | $6.6\cdot10^{-6}$ | 0.504433969737033 |
+| 6 | $7.8\cdot10^{-5}$ | 0.400309323687699 |
 
 Run `venv/bin/python sprint/a19/certify.py` from the project root with assertions enabled. [The log](replay.log) shows the exact rational products before final rounding.
 
@@ -13,8 +13,8 @@ Use the reduction to saturated periodic packings of unit balls and the flag part
 
 | $n$ | $R$ | $H$ | $K$ | $e$ | $\mu$ | $\nu$ | $J$ | $P_L$ |
 |---|---|---|---|---|---|---|---|---|
-|5|1.69|1.820|5.5|0.0062|$4.08\cdot10^{-6}$|$6.9\cdot10^{-6}$|1.820|0|
-|6|1.67|1.890|4|0.0047|$5.1\cdot10^{-5}$|$1.5\cdot10^{-5}$|1.940|$2\cdot10^{-4}$|
+|5|1.69|1.840|4.16|0.0049|$8\cdot10^{-6}$|$7.85\cdot10^{-6}$|1.840|0|
+|6|1.67|1.891|3.8|0.0045|$5.45\cdot10^{-5}$|$1.4\cdot10^{-5}$|1.940|$2.05\cdot10^{-4}$|
 
 Two refinements in §§2–3 use observations of Astra 05 about transition angles and inverse matrix entries. For the conditional volume estimate we use [Astra 05's barycentric chord](../a05/transfers.md).
 
@@ -95,26 +95,37 @@ Write $D_g=\sum g_i^2$. The gradients sum to zero, hence $\sum_{i<j}g_i g_j z=D_
 
 ### The terms proportional to hinge excess
 
-Fix a squared radius interval $x\le q\le y$. Let $h=n-1$ and let $E$ be the sum of excesses in the whole simplex. For each edge $k,l$, the pairs $i,j$ whose hinge contains it are the pairs avoiding both $k,l$. Write $I$ for the remaining $h$ indices and $m=\lambda_k+\lambda_l$. Then
+Fix a squared radius interval $x\le q\le y$. Write $h=n-1$, $t_y=1-y/2$, $t_x=1-x/2$, $s_0=1/(n+1)$ and $u=(1-h t_y)/2$. Every barycentric weight belongs to $[t_y,u]$ by [§1 of the centroid proof](../a02/README.md). For each edge $k,l$, the pairs $i,j$ whose hinge contains it are the pairs avoiding both $k,l$. Write $I$ for the remaining $h$ indices, $d=D_{kl}$ and $m=\lambda_k+\lambda_l$. Then
 $$
- 2\sum_{i<j\in I}g_i g_j(z-e)
+ 2\sum_{\substack{i,j\in I\\i<j}}g_i g_j(z-e)
  \ge (1-(h-1)e)\sum_{i\in I}g_i^2
        -\left|\sum_{i\in I}G_i\right|^2
 $$
-where $G_i$ denotes the $i$th gradient. Since $G_i\cdot y_i=1-\lambda_i$, the sum of squares is at least $(h-1+m)^2/(hy)$. Also
+where $G_i$ denotes the $i$th gradient. Since $G_i\cdot y_i=1-\lambda_i$, the sum of squares is at least $(h-1+m)^2/(hy)$.
+
+For the other term, put $X=t\operatorname{diag}(1/\lambda_i)$ and $C=A-X$. The matrix $C$ becomes a graph Laplacian upon conjugating by $\operatorname{diag}(\lambda_i)$. Its edge weights after that conjugation are $w'_{ij}=\lambda_i\lambda_jD_{ij}/4$, with degrees $\lambda_i(\lambda_i-t)$ by §1. Indeed
 $$
- A\succeq t\operatorname{diag}(1/\lambda_i).
+ f^TC f=\sum_{i<j} w'_{ij}(f_i/\lambda_i-f_j/\lambda_j)^2
+ \le 2\sum_i(\lambda_i-t)f_i^2/\lambda_i
+ \le \frac{2(u-t)}{t}f^TXf
 $$
-Indeed conjugate the difference by $\operatorname{diag}(\lambda_i)$. The resulting matrix has zero row sums and nonpositive off-diagonal entries, hence is a graph Laplacian. Inverting the inequality and using §1 gives
+for any real vector $f$. Thus the eigenvalues $s$ of $X^{-1/2}CX^{-1/2}$ are nonnegative and satisfy $1/(1+s)\le1-ts/(2u-t)$. It follows that
 $$
- G^TG\preceq (\operatorname{diag}(\lambda_i)-\lambda\lambda^T)/(2t).
+ B=(X+C)^{-1}\preceq X^{-1}-\frac{t}{2u-t}X^{-1}CX^{-1}.
 $$
-Testing on the indicator of $I$ bounds the squared gradient sum by $m(1-m)/(2-y)$. Thus for this particular edge we have
+Testing the formula for $G^TG$ from §1 on the indicator of $I$ now gives
 $$
- 2\sum_{i<j\in I} g_i g_j(z-e)\ge L(m)
-  :=\frac{(1-(h-1)e)(h-1+m)^2}{hy}-\frac{m(1-m)}{2-y}.
+ \left|\sum_{i\in I}G_i\right|^2
+ \le \frac{m(1-m)}{2t}-\frac{W}{2t(2u-t)},
 $$
-Consequently its contribution from the $\nu F(-z+e)$ terms is at most $-\nu D_{kl}L(m)/2$.
+where $W$ is the sum of $w'_{ij}$ over edges crossing from $I$ to $\{k,l\}$. This is the degree sum at $k,l$ less $2w'_{kl}$. Thus $W\ge m\big(m(4-d)/8-t\big)_+$ using $\lambda_k\lambda_l\le m^2/4$ and the sum of the squares at least $m^2/2$.
+
+Put $a_*= (1-(h-1)e)/(hy)$, $b_*=1/(2-y)$ and $\kappa=1/(2t_x(2u-t_y))$. We obtain
+$$
+ 2\sum_{\substack{i,j\in I\\ i<j}}g_i g_j(z-e)\ge L(m,d):=
+ a_*(h-1+m)^2-b_*m(1-m)+\kappa m\big(m(4-d)/8-t_x\big)_+ .
+$$
+Consequently the contribution of edge $k,l$ from the $\nu F(-z+e)$ terms is at most $-\nu d L(m,d)/2$.
 
 ### The positive part
 
@@ -135,18 +146,25 @@ The verifier rounds square roots down to a grid of spacing $10^{-16}$ unless oth
 
 ### A discount for hinges containing long edges
 
-The following step links the previous two estimates. Set $t_y=1-y/2$, $t_x=1-x/2$, $s_0=1/(n+1)$ and $u=(1-(n-1)t_y)/2$. Every barycentric weight belongs to $[t_y,u]$ by [§1 of the centroid proof](../a02/README.md). For an edge $k,l$ write $m=\lambda_k+\lambda_l$ as above. Locate it in one of 48 equal intervals $[l_0,l_1]$ in $[2t_y,2u]$. Set $T=2u-l_0$. Then
+The following step links the previous two estimates. For an edge $k,l$ we have $0\le d\le d_{\max}=4(1-t_y/u)$. Indeed for the smaller endpoint weight, say $\lambda_k$, we have $\lambda_k-t\ge d\lambda_l/4\ge d\lambda_k/4$. The checker divides $[0,d_{\max}]$ into 96 equal intervals $[d_*,d^*]$, verifying $d_{\max}<\min(4,r)$.
+
+Within this interval the sum of degrees at the endpoints minus the sum of the other degrees is at most $2w'_{kl}\le m^2d^*/8$. On the other hand the endpoint sum is at least $m^2/2-tm$, and the other sum is at most $(t+2u-m)(2u-m)$ since $\sum_{i\in I}(\lambda_i-t)\le 2u-m$. Therefore
 $$
- D_{kl}\ge d_*:=8\left(\frac12-\frac{t_x}{l_0}
- -\frac{(t_x+T)T}{l_0^2}\right).
+ (4+d^*)m^2-32u m+16u(t_x+2u)\ge0.
 $$
-Indeed the weighted degree of site $i$ with edge weights $\lambda_i\lambda_jD_{ij}/4$ is $\lambda_i(\lambda_i-t)$ by §1. The sum of degrees at the endpoints minus the sum of the others is at most $\lambda_k\lambda_lD_{kl}/2$. On the other hand the endpoint sum is at least $m^2/2-tm$, and the other sum is at most $(t_x+T)T$ since $\sum_{i\in I}(\lambda_i-t)\le T$. Use $\lambda_k\lambda_l\le m^2/4$ and $m\ge l_0$ when the lower bound is positive.
+This quadratic is decreasing up to $2u$, so use
+$$
+ 2t_y\le m\le\min\left(2u,
+ \frac{16u-4\sqrt{(16u^2-(4+d^*)u(t_x+2u))_+}}{4+d^*}\right).
+$$
+
+Compute a lower bound $R_*$ on $L(m,d)/m$ over this interval by replacing $d$ by $d^*$, and splitting at $m=8t_x/(4-d^*)$ if internal. On each part the function is of the form $a'm+b'+c'/m$, with $a',c'>0$. Use the appropriate endpoint or $2\sqrt{a'c'}+b'$ when the minimizer is inside.
 
 Write $E_1=(n+1)^2(y-a)$, an upper bound on the total excess by the centroid identity. When $d_*>0$ and $\Phi'(d_*)<0$ we may give this edge the nonnegative coefficient
 $$
  w_{kl}=\min\left(\frac{P_*}{E_1},\frac{P_*-\Phi(d_*)}{d_*},-\Phi'(d_*)\right).
 $$
-Otherwise use zero. We can always use zero, and do so whenever $P_*=0$ or the lower bound on $L(m)/m$ below is nonpositive. For any hinge containing this edge,
+Otherwise use zero. We can always use zero, and do so whenever $P_*=0$ or $R_*$ is nonpositive. For any hinge containing this edge,
 $$
  \Phi(F)_+\le P_*-w_{kl} F .
 $$
@@ -156,7 +174,7 @@ $$
 $$
 also valid at $F=0$.
 
-For each edge $k,l$, the sum of $(g_i g_j z)_+$ over pairs whose hinge contains it is at least $L(m)/2$, by the estimate for $I$. Adding the terms from $\nu F(-z+e)$, the resulting contribution for the edge is at most $-D_{kl}(\nu+w_{kl})L(m)/2$. Compute a lower bound on $L(m)/m$ in each interval by writing it as $a'm+b'+c'/m$, with $a',c'>0$. Use the appropriate endpoint or $2\sqrt{a'c'}+b'$ when the minimizer is inside. Let $T_*$ be the least of these lower bounds multiplied in each interval by $\nu+w_{kl}$. Summing the equations $D\lambda=4(\lambda-t\mathbf1)$ gives
+For each edge $k,l$, the sum of $(g_i g_j z)_+$ over pairs whose hinge contains it is at least $L(m,d)/2$, by the estimate for $I$. Adding the terms from $\nu F(-z+e)$, the resulting contribution for the edge is at most $-d(\nu+w_{kl})L(m,d)/2$. Let $T_*$ be the least of the values $(\nu+w_{kl})R_*$ over the 96 intervals. Summing the equations $D\lambda=4(\lambda-t\mathbf1)$ gives
 $$
  \sum_{k<l} D_{kl}(\lambda_k+\lambda_l)=4(1-(n+1)t).
 $$
@@ -167,7 +185,7 @@ $$
 
 ### Controlling the positive cosine sum
 
-Write $t_y=1-y/2$, $t_x=1-x/2$, $s_0=1/(n+1)$, $u=(1-(n-1)t_y)/2$. The barycentric weights satisfy $t_y\le\lambda_i\le u$ as in [the centroid proof](../a02/README.md). For each $j$ the nonnegative ratios $B_{ij}/\lambda_i$ attain their maximum at $i=j$. Indeed, off the diagonal $B_{ij}=\sum_k D_{ik}B_{kj}/4$ so each ratio there is at most $(1-t/\lambda_i)$ times the maximum. Thus
+For each $j$ the nonnegative ratios $B_{ij}/\lambda_i$ attain their maximum at $i=j$. Indeed, off the diagonal $B_{ij}=\sum_k D_{ik}B_{kj}/4$ so each ratio there is at most $(1-t/\lambda_i)$ times the maximum. Thus
 $$
  B_{ij}\le(\lambda_i-t) B_{jj}/\lambda_j\qquad(i\ne j).
 $$
@@ -212,7 +230,7 @@ This holds in every dimension $n\ge3$ whenever $K>1$, $e\ge\gamma^3/(3(1-\gamma^
 
 ## 4. Checking the exterior contributions
 
-The comparison fraction is nondecreasing in each argument, and jointly convex up to $J$ by the [three-radius proof](../../flags/README.md) and **minimum_slope**. We use [the earlier lower evaluator](../a02/certify.py) only with $b<R$. Its six-dimensional kernel when $c>R$ still obeys the required convexity up to $J$. In the notation of [§4 there](../a02/README.md), $S\ge\sum_{i=1}^4(R-s_i)/(J-s_i)>2$ and $\dot S\ge-7/4$, so $S^2-S+\dot S>0$. Its 20 Jensen intervals and degree-two truncation are unchanged.
+The comparison fraction is nondecreasing in each argument, and jointly convex up to $J$ by §3 of the [three-radius proof](../../flags/README.md). Its derivative argument only needs $s(J)>1$ and $s(J)(s(J)-1)>3(n-2)/8$ for positive first and second derivatives. We check these directly, relaxing the earlier sufficient threshold of two on $s(J)$. We use [the earlier lower evaluator](../a02/certify.py) only with $b<R$. Its six-dimensional kernel when $c>R$ still obeys the required convexity up to $J$. In the notation of [§4 there](../a02/README.md), $S\ge\sum_{i=1}^4(R-s_i)/(J-s_i)>2$ and $\dot S\ge-7/4$, so $S^2-S+\dot S>0$. Its 20 Jensen intervals and degree-two truncation are unchanged.
 
 For $n=5$ or $c\le R$ [moments.py](moments.py) speeds up [the Catalan lower bound](../../flags/feedback.md). In that recurrence multiply the reciprocal-deficit increments by $(q-R)/4$ and floor to multiples of $1/D$ for $D=10^{14}$. This only decreases terms since all coefficients are nonnegative. Put $L=\operatorname{lcm}(1,\ldots,28+n)$. The order $k$ moment accumulator at step $j$ is stored with integer scaling $L^{n-j}D^k$. Each new denominator divides $L$. The checker retains orders zero through fourteen.
 
@@ -255,7 +273,7 @@ $$
  w^2\ge\max\{l-j,r-4+4/r\}(Q-r),
  \qquad \sin\beta\ge\sqrt{(Q-r)/(Q-i)}.
 $$
-The first bound uses monotonicity of $c-4+4/c$. The checker also uses $\beta\ge1.57-v+v^3/3-v^5/5$ for $v\ge\sqrt{(r-i)/(Q-r)}$, by the upper polynomial bound on $\arctan v$ and the complementary angle. To upper bound $\delta(F,b)$ use $Z_i/\sqrt{1-Z_i^2}\ge\arcsin Z_b$ and $1.57<\pi/2$. We use $\pi<22/7$ in the price and $F\le(n-1)^2(j-b_0)$. To bound $MN/(4N+5M)$ on $0\le F\le F_*=h^2(j-b_0)$, use its endpoint value at $F_*$ whenever its derivative there is nonnegative. The function is concave as a function of $F$. Indeed for every $s\ge0$ it satisfies
+The first bound uses monotonicity of $c-4+4/c$. The checker also uses $\beta\ge1.57-v+v^3/3-v^5/5$ for $v\ge\sqrt{(r-i)/(Q-r)}$, by the upper polynomial bound on $\arctan v$ and the complementary angle. To upper bound $\delta(F,b)$ use $Z_i/\sqrt{1-Z_i^2}\ge\arcsin Z_b$ and $1.57<\pi/2$. We use $\pi<22/7$ in the price and $F\le(n-1)^2(j-b_0)$. To bound $MN/(4N+5M)$ on $0\le F\le F_*=(n-1)^2(j-b_0)$, use its endpoint value at $F_*$ whenever its derivative there is nonnegative. The function is concave as a function of $F$. Indeed for every $s\ge0$ it satisfies
 $$
  \frac{MN}{4N+5M}\le \frac{4s^2 M+5N}{(4s+5)^2},
 $$

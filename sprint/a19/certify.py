@@ -1,16 +1,15 @@
 """Exact dihedral-angle and conditional volume checks. Use Python with assertions."""
-from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 from math import isqrt
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from sprint.a02.certify import Q, rat, lower as exterior, minimum_slope
+from sprint.a02.certify import Q, rat, lower as exterior
 from sprint.a19.moments import catalan
 
 CONFIG={
- 5: ('1.69','1.820','5.5','0.0062','4.75e-6','4.08e-6','6.9e-6','0.504437299023206166','1.820','0'),
- 6: ('1.67','1.890','4','0.0047','7.35e-5','5.1e-5','1.5e-5','0.400340550250618','1.94','2.0e-4')
+ 5: ('1.69','1.840','4.16','0.0049','6.6e-6','8e-6','7.85e-6','0.504437299023206166','1.840','0'),
+ 6: ('1.67','1.891','3.8','0.0045','7.8e-5','54.5e-6','14e-6','0.400340550250618','1.94','205e-6')
 }
 def root(q):
     r=Q(isqrt(int(10**32*q)),10**16)
@@ -46,7 +45,8 @@ def verify(n, config=None):
     d,b,c,a=[Q(2*j,j+1) for j in range(n-3,n+1)]
     assert a<H<2 and c<H and b<R<H and 0<p<1 and mu>0 and nu>0 and K>1
     assert H<=J<2 and M>=0
-    minimum_slope(n,Fraction(str(R)),Fraction(str(J)))
+    S=sum((R-Q(2*j,j+1))/(J-Q(2*j,j+1)) for j in range(n-2))-Q(1,2)
+    assert S>1 and S*(S-1)>Q(3*(n-2),8)
     if n==6:
         assert sum((R-s)/(J-s) for s in (0,1,Q(4,3),Q(3,2)))>2
     gamma=Q(22,70)*(K-1)/K
@@ -84,28 +84,39 @@ def verify(n, config=None):
         aa=A+B
         bb=2*A*(h-1)-B
         cc=A*(h-1)**2
-        lower=2*root(aa*cc)+bb
-        count=48
+        # Partition D_kl and use the exact weighted degree constraints on m.
+        def min_ratio(lo,hi,coef):
+            if coef*hi**2<=cc: return coef*hi+bb+cc/hi
+            if coef*lo**2>=cc: return coef*lo+bb+cc/lo
+            return 2*root(coef*cc)+bb
+
+        count=96
         least=None
         assert V0+V1*r>0 and E1>0
+        dmax=4*(1-t/u)
+        assert 0<dmax<min(4,r)
+        cut=1/(2*tx*(2*u-t))
         for i in range(count):
-            lo=2*t+2*(u-t)*i/count
-            hi=2*t+2*(u-t)*(i+1)/count
-            if aa*hi**2<=cc: ratio=aa*hi+bb+cc/hi
-            elif aa*lo**2>=cc: ratio=aa*lo+bb+cc/lo
-            else: ratio=lower
+            dmin=dmax*i/count
+            dhigh=dmax*(i+1)/count
+            disc=16*u*u-(4+dhigh)*u*(tx+2*u)
+            hi=min(2*u,(16*u-4*root(max(0,disc)))/(4+dhigh))
+            lo=2*t
+            assert hi>=lo
+            gain=(4-dhigh)/8
+            split=tx/gain
+            candidates=[]
+            if lo<=split: candidates.append(min_ratio(lo,min(hi,split),aa))
+            if hi>=split: candidates.append(min_ratio(max(lo,split),hi,aa+cut*gain)-cut*tx)
+            ratio=min(candidates)
             rate=nu*ratio
-            if ratio>0 and cap>0:
-                excess=2*u-lo
-                dmin=8*(Q(1,2)-tx/lo-(tx+excess)*excess/lo**2)
-                if dmin>0:
-                    assert dmin<r
-                    derivative=U1-(V0+V1*r)/(r-dmin)**2
-                    if derivative<0:
-                        value=U0+U1*dmin-(V0+V1*dmin)/(r-dmin)
-                        assert cap>=value
-                        credit=min(cap/E1,(cap-value)/dmin,-derivative)
-                        rate+=credit*ratio
+            if ratio>0 and cap>0 and dmin>0:
+                derivative=U1-(V0+V1*r)/(r-dmin)**2
+                if derivative<0:
+                    value=U0+U1*dmin-(V0+V1*dmin)/(r-dmin)
+                    assert cap>=value
+                    credit=min(cap/E1,(cap-value)/dmin,-derivative)
+                    rate+=credit*ratio
             if least is None or rate<least: least=rate
         base=-2*min(least*(1-(n+1)*tx),least*(1-(n+1)*t))
         Dmin=s0*n*n/y
@@ -238,5 +249,5 @@ def verify(n, config=None):
 
 if __name__=='__main__':
     if not __debug__: raise RuntimeError('Enable assertions')
-    assert verify(5)<rat('0.504434902946036')
-    assert verify(6)<rat('0.400311125220175')
+    assert verify(5)<rat('0.504433969737033')
+    assert verify(6)<rat('0.400309323687699')

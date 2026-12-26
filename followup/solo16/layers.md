@@ -107,3 +107,26 @@ cd followup/solo16
 python -B check_mid.py pool.json
 python -B cross_mid.py pool.json
 ~~~
+
+## The four new kernels
+
+[frontier.json](frontier.json) gives **0.022722253927403**. It uses four kernels from the new search. All seven records carry an outer layer. The [first](frontier-primary.log) and [second](frontier-independent.log) replays cover all the sign conditions. This bound uses scalar shifts throughout.
+
+| Cosine | Degree | Power | Shift | Outer cutoffs |
+|---:|---:|---:|---:|---|
+| 0.635 | 21 | 15 | 0.274616 | 1.420, 1.450 |
+| 0.644 | 21 | 15 | 0.284944 | 1.455, 1.470 |
+| 0.653 | 20 | 16 | 0.276798 | 1.490, 1.500 |
+| 0.664 | 21 | 16 | 0.273036 | 1.520 |
+
+Several initial harmonic fits missed narrow binding constraints near the isosceles boundary. [edge_tensor.py](edge_tensor.py) adds the Bernstein coefficients at the boundary with two unit sides directly to the fitting LP. With variable longest side (v) the scaled sign polynomial is
+[
+ v^{d+2k}left(v^{2k}p(1-v^2/2)+2p(v/2)-(1-v^{-2k})f(v/2)ight)
+]
+where (d) is the degree used by the bivariate test. Matching that degree during the fit makes the constraints sharper. The proof still uses the full triangle test.
+
+~~~sh
+cd followup/solo16
+python -B check_mid.py frontier.json
+python -B cross_mid.py frontier.json
+~~~

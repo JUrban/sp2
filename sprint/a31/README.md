@@ -19,7 +19,7 @@ The numerical improvement in (1) is small compared with the gap to the $D_5$ pac
 venv/bin/python sprint/a31/verify.py
 ~~~
 
-[Replay log](replay.log). The finite checks use rational arithmetic except for interval evaluations of elementary functions and outward rounding in [the pair calculation](PAIRS.md). The fit used floating-point convex optimization with Bernstein constraints. Only the rational witnesses and their verifier are needed.
+[Replay log](replay.log). The finite checks use rational arithmetic except for interval evaluations of elementary functions and outward rounding in [the pair calculation](PAIRS.md). The fit used floating-point convex optimization with Bernstein constraints. Only the rational witnesses and their verifier are needed. [Search notes](SEARCH.md) describe how to regenerate candidates.
 
 ## Why count neighbors?
 

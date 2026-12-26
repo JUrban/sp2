@@ -2,9 +2,11 @@
 
 [Checked endpoints](verified.csv) · [Independent verifier](check.py) · [Integer subdivision](dyadic.cpp) · [Original witnesses](../../a56/certificates)
 
-This table covers all 841 dimensions from 280 through 1120. Each row gives the witness digest and the physical sign test starts at the reduced threshold.
+This table covers all 981 dimensions from 280 through 1260. It checks the certificates and results table at a56 commit `9f8ee39`. The full integer proof accepted 14,235,355 finite subintervals, reached a maximum depth of 62 and checked both unbounded tails in every dimension.
 
-The [a56 Cohn–Elkies construction](../../a56/README.md) passes an independent check using only integers and rational arithmetic. The witnesses require no hypotheses on the packing. I found no gap in the new batch, truncation or sign logic. This directory also gives a small further improvement without changing the polynomial coefficients.
+For example, the tightened upper endpoint in 1260 dimensions is \(2.45210922577634015535061145072247684\cdot10^{-219}\).
+
+The [a56 Cohn–Elkies construction](../../a56/README.md) passes an independent check using only integers and rational arithmetic. The witnesses apply to all packings of congruent balls. I found no gap in the new batch, truncation or sign logic. This directory also gives a small further improvement without changing the polynomial coefficients.
 
 Each row records three **strict upper bounds** from one radial polynomial. They bound occupied volume fraction.
 
@@ -19,12 +21,12 @@ Run at repository root with Python 3, G++ and the GMP C++ development files. The
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 taskset -c 17 venv/bin/python sprint/a30/high/test_dyadic.py
-taskset -c 17 venv/bin/python sprint/a30/high/check.py --through 1120 > sprint/a30/high/repeat.tmp
+taskset -c 17 venv/bin/python sprint/a30/high/check.py --through 1260 > sprint/a30/high/repeat.tmp
 diff -u sprint/a30/high/verified.csv sprint/a30/high/repeat.tmp
 taskset -c 17 venv/bin/python sprint/a30/high/check.py --match
 ~~~
 
-The option **--match** defaults to all rows in the published audit table and ignores additional a56 files. A list of positional dimensions selects a subset, with or without **--match**. The option **--through** selects a consecutive range starting at 280. For instance, append 280 400 900 for three examples. The full command rebuilds both polynomial sign proofs. The option **--match** recomputes the identity and density fields and compares the published a56 table if present. It skips the rays. The log records the number of accepted finite subintervals and maximum depth on each ray. Each also has one exact polynomial test on its unbounded part. Rerunning the sign checks should give identical counts. The proof does not read the suggested cut lists.
+The option **--match** defaults to all rows in the published audit table and ignores additional a56 files. A list of positional dimensions selects a subset, with or without **--match**. For example, `check.py --match 280 400 900` checks three table entries. The option **--through** selects a consecutive range starting at 280. The full command rebuilds both polynomial sign proofs. The option **--match** recomputes the identity and density fields and compares the published a56 table if present. It skips the rays. The log records the number of accepted finite subintervals and maximum depth on each ray. Each also has one exact polynomial test on its unbounded part. Rerunning the sign checks should give identical counts. The proof does not read the suggested cut lists.
 
 ## Review of the density inequality
 
@@ -105,3 +107,25 @@ Use the positive integer origin values \(p=P(0),h=H(0)\). For even \(n\), \(R_n(
 The identity \(\pi=16\arctan(1/5)-4\arctan(1/239)\) follows by doubling twice to get \(\tan(4\arctan(1/5))=120/119\), then subtracting \(\arctan(1/239)\) to obtain tangent one in the first quadrant. The alternating arctangent series with an even number of terms is a lower bound and with an odd number an upper bound. [check.py](check.py) uses 48 and 49 terms for \(1/5\), 14 and 15 for \(1/239\), interchanging the directions for the subtracted term. Division by these rational bounds in the correct direction brackets the square of the density expression.
 
 After multiplying the upper square by a suitable even power of ten, floor division and the integer square root give a trial decimal. The proof checks the lower and upper squares against adjacent decimal grid points by exact comparison. It also checks the stated improvement at the reduced threshold and the two earlier decimal endpoints. No rounded approximation to \(\Gamma\), \(\pi\), a square root or a density enters acceptance.
+
+## Separate recurrence and replay
+
+In addition to the full integer proof, I checked each Arb polynomial coefficient returned by a56 against an independent three-term recurrence in the 652 dimensions recorded in [crosscheck.log](crosscheck.log). These include every dimension from 280 through 900 and a sample of higher dimensions. This [secondary check](crosscheck.py) uses python-flint 0.9.0. Let \(D_j=\prod_{i<j}(n+2i)\) and \(T_j=D_j L_j\). With \(T_0=1\) and \(T_{-1}=0\), the normalized Laguerre recurrence is
+
+\[
+ T_{j+1}=(4j+n-2s)T_j-2j(n+2j-2)T_{j-1}.
+\]
+
+The first term gives \(T_1=n-2s\). Each step updates the scaled partial sums by multiplying the previous sum by \(n+2j\) and adding \(z_{j+1}T_{j+1}\) or its parity-signed version. Thus all arithmetic producing the comparison polynomials is integral. I checked the coefficient intervals by converting the lower and upper Arb endpoints to exact rationals, multiplying by \(D_d\) and comparing with those integer coefficients.
+
+The recurrence log records dimension, degree and witness digest. I also ran a56's original Arb ray and endpoint proof on the 583 rows listed in [arb.log](arb.log). The latter log adds the number of pieces accepted by the original verifier on the two rays together before the digest. This replay uses the original threshold and both given lists of cuts. The piece counts agreed with the original [generation log](../../a56/generation.log) in all 583 cases. I checked every dimension, degree and upper endpoint in the 981 generation records and the 14 comparison rows in the original README. The following commands repeat the two supplemental checks with the same coverage.
+
+~~~sh
+H=sprint/a30/high
+taskset -c 17 venv/bin/python $H/crosscheck.py $(cut -d' ' -f1 $H/crosscheck.log) > $H/cross.tmp
+diff -u $H/crosscheck.log $H/cross.tmp
+taskset -c 17 venv/bin/python $H/crosscheck.py --rays $(cut -d' ' -f1 $H/arb.log) > $H/arb.tmp
+diff -u $H/arb.log $H/arb.tmp
+~~~
+
+As an additional check, I substituted **reduced_s0** into the original evaluator in dimensions 280 and 1260. With the original cut lists, Arb also verified both **reduced_upper** endpoints. The main integer verification and the further decrease at the reduced threshold are independent of these secondary tests.

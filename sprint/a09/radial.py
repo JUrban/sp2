@@ -13,7 +13,7 @@ HERE=Path(__file__).resolve().parent
 def fit(n,r,amp=None,s=None,degree=None,margin=None,**misc):
     k,prior,row=data(n)
     old=ref.read(ROOT/f"bounds/certificates/d{n}.json")
-    X,Y,c=(floats(k[key]) for key in ("knots","phi","gegenbauer"))
+    X,Y,c=(floats(r.get(key,k[key])) for key in ("knots","phi","gegenbauer"))
     amp=amp or float(F(old['amplitude']))
     s=s or float(F(old['s0']))
     degree=degree or len(old['laguerre'])-1
@@ -23,19 +23,20 @@ def fit(n,r,amp=None,s=None,degree=None,margin=None,**misc):
     cut=X[r['split']]
     def cap(v):
         h=amp*np.exp(-np.interp(v-1,X,Y))
-        factor=np.where(v-1>cut+1e-10,2*a-b*h,2-h)
+        factor=np.where(v-1>cut+1e-10,2*a-b*h,np.where(v-1<cut-1e-10,2-h,np.minimum(2-h,2*a-b*h)))
         return np.where(v-1>=X[-1]-1e-10,0,h*factor/sum(c))
     counts=codes(n,False,extra)
     z=solve(n,s,cap,X,[float(t) for t,_ in counts],[m for _,m in counts],d=degree,margin=margin)
     est=sum(z)*(s/8)**(n/2)/math.gamma(1+n/2)/sum(z[i]*(-1)**i for i in range(degree+1))
     terms=[str(F(x)) for x in z]
-    w=dict(n=n,amplitude=str(F(amp)),s0=str(F(s)),C=terms[degree+1],laguerre=terms[:degree+1],
+    w=dict(amplitude=str(F(amp)),s0=str(F(s)),C=terms[degree+1],laguerre=terms[:degree+1],
            costs=terms[degree+2:],margin=margin,extra=extra,**r)
+    w["n"]=n
     return w,est
 
 def radial_check(w):
     n=w['n']; k,_,_=data(n)
-    X,Y,c=[list(map(Q,k[s])) for s in ('knots','phi','gegenbauer')]
+    X,Y,c=[list(map(Q,w.get(s,k[s]))) for s in ('knots','phi','gegenbauer')]
     ctx.prec=768
     ab=(Q(w["between"][0]),sum(map(Q,w["long"]))/sum(c))
     model=(X,Y,w["split"],ab,sum(c),None)
@@ -48,20 +49,21 @@ def radial_check(w):
     w['upper']=str(u)
     return u
 
-def run(n,j=29,m=.025,**kwargs):
+def run(n,j=29,m=.025,r=None,**kwargs):
     then=time.time()
     old=ref.read(ROOT/f"bounds/certificates/d{n}.json")
     best=D(old['upper'])
     dest=HERE/f'certificates/d{n}.json'
     if dest.exists(): best=min(best,D(ref.read(dest)['upper']))
-    r=model(n,j,m=m)
+    r=r or model(n,j,m=m)
     w,est=fit(n,r,**kwargs)
     gain=(1-est/float(old['upper']))*1e6
     print(n,j,m,'gain',round(gain,4),'ppm','time',round(time.time()-then,2),flush=True)
     if est<float(best):
         u=radial_check(w)
         if u<best:
-            boxes=check(n,w)
+            from replay import angular
+            boxes=angular(w)[-1]
             dest.parent.mkdir(exist_ok=True)
             dest.write_text(json.dumps(w,indent=2)+'\n')
             print(n,j,'SAVED',u,boxes,'boxes',round(time.time()-then,2),flush=True)

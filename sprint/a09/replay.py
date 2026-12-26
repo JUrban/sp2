@@ -10,7 +10,8 @@ from flint import fmpq as Q, arb, ctx
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 sys.path.insert(0,str(ROOT/'bounds'))
-from inputs import ref, codes, data
+from inputs import ref, data
+from counts import validate, signature, counts
 from verify import radial
 
 if not __debug__:
@@ -44,25 +45,31 @@ def verify(n):
     assert w.get('extra',[])==prior.get('extra',[])
     model=angular(w)
     ctx.prec=768
-    den,pairs=radial(w,model,codes(n,True,w.get('extra',[])))
+    den,pairs=radial(w,model,counts(n))
     upper=ref.rational(w['upper'])
     assert 0<den<arb(upper) and upper<ref.rational(prior['upper'])
     gain=(1-D(w['upper'])/D(prior['upper']))*10**6
-    print(f'{n:2}D PASS < {w["upper"]} ({gain:.4f} ppm) {model[-1]} triangle boxes {pairs} pair intervals and two rays',flush=True)
+    print(f'{n:2}D uses count list {signature(n)}',flush=True)
+    print(f'{n:2}D radial and angular PASS < {w["upper"]} ({gain:.4f} ppm) {model[-1]} triangle boxes {pairs} pair intervals and two rays',flush=True)
     return [n,w['upper'],prior['upper'],f'{gain:.7f}',w['split'],hashlib.sha256(raw).hexdigest()]
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('dims',type=int,nargs='*')
     p.add_argument('--table',action='store_true')
+    p.add_argument('--separate-counts',action='store_true',help='Check the spherical counts separately with counts.py.')
     args=p.parse_args()
     dims=args.dims or sorted(int(path.stem[1:]) for path in (HERE/'certificates').glob("d*.json"))
     assert dims and (not args.table or not args.dims)
     if 9 in dims: print('9D invokes the de Laat et al. published average count bound of 373.')
+    if not args.separate_counts: validate(dims)
     rows=[verify(n) for n in dims]
     if args.table:
         with (HERE/'results.csv').open('w') as stream:
             out=csv.writer(stream,lineterminator='\n')
             out.writerow(['n','upper','bounds_upper','decrease_ppm','split','sha256'])
             out.writerows(rows)
-    print(f'PASS {len(rows)} unrestricted strict density bounds.')
+    if args.separate_counts:
+        print(f'PASS {len(rows)} angular and radial proofs. Check the matching count lists with counts.py.')
+    else:
+        print(f'PASS {len(rows)} unrestricted strict density bounds.')

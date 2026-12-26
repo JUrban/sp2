@@ -99,3 +99,69 @@ $$
  p a_\epsilon\ge1+\epsilon-(T^2/3)y^2-100\epsilon^{3/2}\ge 1+.91\epsilon
 $$
 by $Z''(1)=2T^3/3$ and Taylor's formula with the third derivative bound. Hence $qa_\epsilon\ge1+.7\epsilon$, and $I_+(qa_\epsilon)\ge.2\epsilon^2$ by integrating $v/(1+v)$ over $[0,.7\epsilon]$. This proves (3).
+
+## 4. The right edge and the positive range
+
+Write $s_x\in[0,1]$ for the solution of $P(s_x)=x$ when $0\le x\le p$, and $B(x)=x Z(s_x)-D(s_x)$. We use the dual envelope PW Proposition 2,
+$$
+ \int_{[0,p]}e^{-mB(x)}d\nu(x)+\int_{[p,1]}(ex)^{-m}d\nu(x)\le e^{o(m)}.
+$$
+For $0\le v\le1$,
+$$
+ v^2/3\le p-P(1-v)\le v^2.
+ \tag{4}
+$$
+In fact with $t=Tv$ the gap is $p\int_0^t z\sin z\,dz/\sin t$, so use $2z/\pi\le\sin z\le z$. The same expression or differentiation gives strict increase of $P$ on $[0,1]$. Thus for $x_*=p-\epsilon^{3/4}$ and $x_*\le x\le p$,
+$$
+ B(x)-1-\log x=\int_x^p\frac{1-s_t}{t}\,dt\le 10\epsilon^{9/8}
+$$
+by $B'(x)=Z(s_x)=s_x/x$ in the interior and $B(p)=1+\log p$.
+
+On $w=1+iy$ the subtracted term in (2) has modulus at most $|W|e^{-m\epsilon/T}$. In the first term the absolute integrand without $W$ is $e^{-m\epsilon/T} A(y)^m e^{-mA(y)x}$. For $x>0$, $b^me^{-mbx}\le(ex)^{-m}$ for any $b>0$. Also
+$$
+ b^m\int_{[1,\infty)}e^{-mbx}d\nu(x)\le 2
+$$
+by $G(b)\le1+b^{-m}$ for $b\le1$ and comparison with $G(1)$ for $b>1$. It follows that the contribution with $x>x_*$ is bounded absolutely by $|W| e^{-m\epsilon/2}$ for large $m$. All integrations on this line are absolutely convergent by the same estimates and finiteness of $\nu$ on compact sets.
+
+Consider now
+$$
+ K(x)=\frac1{2\pi i}\int_{\Re w=1} W(w)e^{m F_x(w)}dw\qquad (0\le x\le x_*),
+$$
+with all vertical lines oriented upward. Integration of (2) and shifting the left side to $\Re w=-\epsilon$ uses (3) and gives
+$$
+ \left|\int_{[0,x_*]} K(x)\,d\nu(x)\right|
+ \le O(1)e^{-.51m\epsilon^2}.
+ \tag{5}
+$$
+
+For each $0\le x\le x_*$ we claim a unique $s=s(x)$ on $[-2\epsilon,1-\frac12\epsilon^{3/8}]$ with
+$$
+ x=P_\epsilon(s):=\frac{D_\epsilon'(s)}{Z'(s)},\quad
+ F_x''(s)\ge(1-s)/1000,\quad
+ F_x(s)-\Re F_x(s+iy)\ge\frac{1-s}{2000}\min(y^2,1).
+ \tag{6}
+$$
+This is the [quantitative descent lemma](../../a12/descent.md), including strict increase of $P_\epsilon$ there. For coverage, at $-2\epsilon$ the numerator $-2\epsilon+\epsilon+O(10^{11}\epsilon^2)$ is negative by the derivative bounds (the error is at most $10^{11}\epsilon^2$). At the other endpoint $P(s)\ge p-\epsilon^{3/4}/4$ by (4), while $|P_\epsilon(s)-P(s)|\le 200\cdot10^{10}\epsilon$ by the local tilt bound and $Z'(s)\ge1/200$. Hence the range covers $[0,x_*]$.
+
+On moving the integral for $K$ to $\Re w=s(x)$, (6) gives
+$$
+ K(x)=\frac{W(s)e^{mF_x(s)}}{\sqrt{2\pi m F_x''(s)}}(1+o(1))
+$$
+uniformly on $[0,x_*]$. Indeed the integral is real by conjugation. After extracting $e^{mF_x(s)}$ the part $|y|\ge1$ is exponentially small. In $|y|\le1$ use $v=\sqrt m\,y$, obtaining a uniform integrable Gaussian bound from (6). The third derivatives are uniformly bounded on the relevant rectangle for this fixed $\epsilon$, so Taylor expansion on each bounded $v$-interval gives the stated leading term uniformly, with a strictly positive coefficient. The Gaussian bound disposes of the tails.
+
+Combining positivity with (5), absorbing the polynomial factor and using the upper bound on the second derivative, we have
+$$
+ \int_{[0,x_*]} e^{mF_x(s(x))}d\nu(x)\le e^{-.509m\epsilon^2}
+ \tag{7}
+$$
+eventually. We also record
+$$
+ D_\epsilon(s)\ge-.501\epsilon^2
+ \quad (-2\epsilon\le s\le 1-\tfrac12\epsilon^{3/8}).
+ \tag{8}
+$$
+In fact the minimum is attained at $s(0)$ since $P_\epsilon$ is increasing and $Z'>0$. This point belongs to $[-2\epsilon,0]$ since $D_\epsilon'(0)=\epsilon$. On that small interval $D_\epsilon(s)$ differs from $s^2/2+\epsilon s$ by at most $10^{11}\epsilon^3$ by Taylor's theorem.
+
+## 5. Reconstruction on one interval
+
+We use the tilted form of PW §6, developed in [the reconstruction note](../../a04/tilted.md), with a single estimate covering the whole required interval. Take any $u\in[-\epsilon/2,3/4]$. Integrate $H(w)/(w-u)$ on the strip from $-\epsilon$ to $1$, with the right boundary upward and the left downward. By (3) and §4, the left integral, the subtracted constant on the right, and the part of the right integral with $x>x_*$ are each $O_\epsilon(e^{-.51m\epsilon^2})$ in modulus. The horizontal closures vanish as before.

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 src=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(src/'a52/product'))
-from scalar import I,Interval,hull,log,log2,sq,lower,upper,pi,entropy
+from scalar import S,I,Interval,hull,log,log2,sq,lower,upper,pi,entropy
 
 
 def payload(name,key):
@@ -30,7 +30,7 @@ table=[tuple(map(I,row)) for row in classic+[x[:2] for x in additional]]
 half=I('.5')
 mod=lambda t: upper(hull(t,-t))
 def rat(x):
-    return I(x.numerator)/x.denominator
+    return Interval(x.numerator*S//x.denominator,-(-x.numerator*S//x.denominator))
 
 
 def factors(m):

@@ -202,3 +202,179 @@ def polynomial(n, k, a, extra):
             prev, top = top, lower
     assert result.degree() > 0 and result(1) > 0
     return result
+
+
+def spherical_test(n, F):
+    # The normalized Gegenbauer projection, divided by its strictly positive
+    # coefficient on t^l. Evaluate each such linear form by a Horner recurrence.
+    coeff = F.coeffs()
+    degree = F.degree()
+    minbits = ctx.prec
+    for l in range(degree+1):
+        m = degree - (degree-l)%2
+        value = coeff[m]
+        for j in range(m, l, -2):
+            value = coeff[j-2] + value*(j*(j-1))/((j-l)*(n+j+l-2))
+        assert value > 0, (n, l, value)
+        minbits = min(minbits, value.rel_accuracy_bits())
+        if l == 0:
+            constant = value
+    return constant, minbits
+
+
+def averages(n, s, p):
+    # Integrate p, and t*p, jointly. In a split polynomial p(t)=u(t^2)+t v(t^2),
+    # E(tp)=E(t^2 v(t^2)); the corresponding moments satisfy a common recurrence.
+    h = p.degree()//2+1
+    mp, mtp = R(0), R(0)
+    for j in reversed(range(h+1)):
+        ratio = R(2*j+1)/(n+2*j)
+        mp = mp*ratio + p[2*j]
+        mtp = mtp*ratio + (p[2*j-1] if j else 0)
+    F0 = mtp - s*mp
+    assert mp > 0 and F0 > 0
+    return mp, F0
+
+
+def derivative_bounds(n, s, p, mass, M, T):
+    """Apply the chain rule in t rather than compose truncated series."""
+    N = n-1
+    c = (1-s)/N
+    tmax = s+4*c
+    E = (T/N).exp()
+    assert s-c*T*E > 0 and tmax < 1
+    u0 = (1-s*s).sqrt()
+    u = (1-tmax**2).sqrt()
+    omega = c/u
+    width = omega*T*E
+    p0 = p(s)
+    assert p0 > 0
+    q = p
+    H0 = R(0)
+    for j in range(1, M+1):
+        dq = q.derivative()
+        q = q.left_shift(1)*(n-1-j) + dq.left_shift(2) - dq
+        amp = abs(q(s))/(p0*factorial(j)*u0**j)
+        if j == 1:
+            linear = (1 + u0*amp)*omega/u
+        else:
+            H0 += amp*width**(j-2)
+    # pi*c_n via c_2=1/pi, c_3=1/2, c_{m+2}/c_m=m/(m-1).
+    if n%2 == 0:
+        l = n//2 - 1
+        pc = R(4**l)/comb(2*l,l)
+    else:
+        l = (n-1)//2
+        pc = R.pi() * (l*comb(2*l,l)) / (4**l)
+    b = p.degree()+n-2
+    tail = (2*b+1)*mass*b**(M+1)*width**(M-1)/(pc*p0*u0**(n-2)*factorial(M+1))
+    return linear, (H0+tail)*omega**2*u0/u
+
+
+def moments(a, b):
+    # Incomplete gamma integrals on [a,b] by integration by parts.
+    left, right = (-a).exp(), (-b).exp()
+    val, out = R(0), []
+    for j in range(10):
+        val = left - right + j*val
+        if j >= 3:
+            out.append(val/6)
+        left *= a
+        right *= b
+    return out
+
+
+def central(m, v, j):
+    return sum(comb(j, k)*(-v)**(j-k)*m[k] for k in range(j+1))
+
+
+def prove_radial(n, s, p, M, T, upper, mean, graph):
+    N = n-1
+    U = R(upper)
+    assert 0 < U < 1 and n >= 6 and 0 < s < 1 and T > 4
+    mass, F0 = averages(n,s,p)
+    if mean is not None:
+        assert mean.overlaps(F0)
+    if graph is not None:
+        diag, predicted, expected = graph
+        assert p(1).overlaps(diag)
+        assert mass.overlaps(expected) and F0.overlaps(predicted)
+    z = T*n/N
+    raw = 2*(1-s)*p(1) / (F0*(1-(1+z)*(-z).exp())**2)
+    raw *= ((1-s)/2)**(R(n)/2)
+    # Recover a sufficient D directly from the requested decimal.
+    D = (raw/U).log()*(2*N)/n + R(2)**(-85)
+    assert 0 < D < 4 and 0 < raw*(-D*n/(2*N)).exp() < U
+    ell, H = derivative_bounds(n,s,p,mass,M,T)
+    h = T/N
+    E = h.exp()
+    Q = (E + 1/E)/(4*N*(1-s))
+    assert Q*T < 1 and ell > 0 and H > 0
+    for w in (1/E, 1/E**2):
+        assert (1+w*w)/2 - s*w < (1-s)*(-D/N).exp()
+    m = moments(R(0),T)
+    y2, y4, y6 = [3*m[j]/((j+1)*(j+3)) for j in (2,4,6)]
+    for v in (R(0),D):
+        one = -central(m,v,1) + Q*y2
+        two = E**2*central(m,v,2) + 2*D*Q*y2 + Q**2*y4
+        abs3 = central(moments(v,T),v,3)-central(moments(R(0),v),v,3)
+        three = E**3*abs3 + 3*D**2*Q*y2 + 3*D*Q**2*y4 + Q**3*y6
+        margin = -one - ell*two - H*three
+        assert margin > 0, (n, D, margin)
+        yield margin
+
+
+def certify(row, profile=False):
+    pilot = not ("formula" in row or "multipliers" in row)
+    n, k = int(row["dimension"]), int(row["k"])
+    prec = 240 + n//4
+    ctx.prec = prec
+    s = R(row["s"])
+    start = process_time()
+    a, inputs = witness(n,k,row,s)
+    if profile:
+        print(n, "graph", process_time()-start)
+    p = polynomial(n,k,a,multipliers(row,n,k))
+    if profile:
+        print(n, "squares", process_time()-start)
+    F = p*P([-s,1])
+    constant, bits = spherical_test(n,F)
+    if profile:
+        print(n, "angular", process_time()-start, bits, "bits")
+    M, T = (27,11) if pilot else (36,14) if "formula" in row else (32,12)
+    out = {}
+    for j, upper in enumerate(row["upper"].split()):
+        margins = list(prove_radial(n-j, s, p, M, R(T), upper, None if j else constant,
+                                   inputs if pilot else None))
+        out[n-j] = (upper, bits, min(margins))
+    if profile:
+        print(n, "all", process_time()-start, out[n][0], out[n][2].str(8))
+    return out
+
+
+def check_table(path):
+    start = process_time()
+    raw = path.read_bytes()
+    print(path.name, sha256(raw).hexdigest(), flush=True)
+    rows = list(DictReader(StringIO(raw.decode("ascii"))))
+    out = {}
+    for i, row in enumerate(rows):
+        result = certify(row)
+        assert result and out.keys().isdisjoint(result)
+        out.update(result)
+        if i%50 == 0:
+            print("checking", i, row["dimension"], len(out), flush=True)
+    assert len(out) == max(out)-min(out)+1
+    bits = min(data[1] for data in out.values())
+    tight = min(out, key=lambda n:float(out[n][2]))
+    gap = R("1e-18")
+    assert all(data[2] > gap for data in out.values())
+    print("PASS", len(rows), "witnesses,", len(out), "dimensions", min(out), "through", max(out),
+          "min projection bits", bits, "smallest observed radial margin", out[tight][2].str(6),
+          "at", tight, "seconds", round(process_time()-start,1), flush=True)
+    return {n: values[0] for n, values in out.items()}
+
+
+if __name__ == "__main__":
+    for name in argv[1:] or ["modal.csv", "batches.csv", "certificates.csv"]:
+        check_table(A36/name)

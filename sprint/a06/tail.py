@@ -54,7 +54,7 @@ def terms(V,b):
     return out
 
 
-def test(p,s,w,G,J=6,ranges=((0.,.0625),)):
+def test(p,s,w,G,J=6,ranges=((0.,.0625),),cutoff=20):
     V=factors(p,s,w,G,J)
     if V is None:return (0,"recurrence")
     H=max(V)
@@ -75,7 +75,7 @@ def test(p,s,w,G,J=6,ranges=((0.,.0625),)):
                     if z > arb('.01'):
                         r=1-(2*a+2)*w*(1-2*w)/((z+(a+2)*w)*(1+z-(a+2)*w))
                     else:
-                        r=box(arb(20-a)/(20+a+2),1)
+                        r=box(arb(cutoff-a)/(cutoff+a+2),1)
                 elif l<a+2:
                     r=arb(0)
                 else:
@@ -86,7 +86,7 @@ def test(p,s,w,G,J=6,ranges=((0.,.0625),)):
             val=B[-1]
             for j in range(dmax-1,-1,-1):val=B[j]+X[j]*val
             return val
-        for l in range(e,20,2):
+        for l in range(e,cutoff,2):
             y=p+(H-b-l)*w/2
             val=check(y,l*w,l)
             if not val>0: return (b,'low',l,val)

@@ -38,9 +38,9 @@ GROUPS = {
     "joint": ["a02/bv3/jcheck.py 9 10 11 12"],
     "refit": ["a06/bv3/strong_verifier.py"],
     "counts": ["a32/local_counts.py"],
-    "repriced": ["a45/reopt/prove.py"],
+    "repriced": scripts("a45/reopt","prove common_checks final5500"),
     "five": ["a44/audit.py","a44/d5/proof.py"],
-    "six": ["a44/d6/audit.py --full", "a45/verify.py"],
+    "six": ["a44/d6/refined/proof.py --full", "a45/verify.py"],
     "exterior": ["a19/certify.py", "a39/five_six.py", "a39/seven.py", "a45/d7/localized_verify.py"],
     "exponent": scripts("a37/improve","caps pos saddle packet transfer gain") +
         scripts("a55","envelope crossing detour") + ["lead/paired/cert.py","lead/shallow/cert.py"],
@@ -57,11 +57,15 @@ GROUPS = {
     "planar": ["a07/general2/far.py 49700000 9011 2 8 3000000",
                "a07/general2/run.py 49555000 9011 200000 4096 4506"],
     "hadamard": scripts("a17/rotation","check_mixed check_block orbit"),
-    "coupled": ["lead/line/coupled/verify.py","a17/rotation/multi/check.py"] +
+    "coupled": ["lead/line/coupled/verify.py","a17/rotation/coupled/check_coupled.py","a17/rotation/multi/check.py"] +
         scripts("a53/four","supplement primary"),
     "four": scripts("a53/four","cost list mixed double") + ["a53/four/star.cpp", "a53/three/round.cpp"],
     "line": ["a17/check_line14.py","a17/check_cover13.py","a17/three/check.py",
              "lead/line/double.py","lead/line/check_triple.py"],
+    "continuation": ["lead/continuation/intervals.py"],
+    "line_extra": scripts("a17","check check_equality check_local check13 check_vacancies"),
+    "stock": scripts("a16","check split_check low_check supports_check"),
+    "omissions": scripts("a47/stars","sixholes"),
     "stars": scripts("a11","sharp gaps rigid extension triangle") +
         scripts("a48","triangle low cross propagate exceptional sources align5 nearest5 margins graph") +
         scripts("a47/stars","shells cliques sturm cuts strong seven"),

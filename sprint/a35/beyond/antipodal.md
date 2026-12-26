@@ -103,3 +103,78 @@ numerator. Taking a weighted average with weights
 $b'_k(1-W_k(s))$ gives the result for the mixture at $c=W(s)$.
 A constant component cancels. Increasing $c$ decreases
 $(\overline W-c)/(1-c)$, proving the assertion in full.
+
+## Extending the endpoint criterion past the turning point
+
+For arbitrary degrees define
+$$
+ c_k^{\rm ref}=
+ \begin{cases}
+  W_k(s) & s\ge\sigma_k,\\
+  e^{-M^{3/4}}W_k(\sigma_k) & s<\sigma_k.
+ \end{cases}
+$$
+Use $c_0^{\rm ref}=1$. The same conclusions hold for every mixture
+with $c\ge\sum b'_k c_k^{\rm ref}$ and $s\ge.13$.
+Indeed in the second case of this definition the parameter $x$
+in the [harmonic proof](harmonic.md) is bounded away from zero,
+since $\sigma_k\ge.13$ and
+$a(-\log\sigma_k)$ is bounded below.
+The only use of parity beyond the reflection identity and the
+only need for the full supremum there was to give (9).
+Here take the stated reference value as the individual threshold.
+Its $M$th root still gives $\gamma\ge g-o(1)$.
+Replace $M^{-1/4}$ in the last paragraph proving (7) there by
+$M^{-1/8}$. Now the factor $\exp(-c_1 M^{7/8})$ from (8) absorbs
+$\exp(M^{3/4})$, and the tangent error remains $o(1)$.
+Thus (7) and the moment argument give both uniform estimates
+with this individual threshold, for either parity. Take the
+weighted average as above.
+
+In particular the actual threshold is sufficient if every degree
+in the mixture satisfies
+$$
+ \sigma_k-s\le\frac75 (1-\sigma_k^2) M^{-2/3}. \tag{5}
+$$
+We need only check the case $\sigma_k>s$. Omit $k$ from the
+subscripts. Use $\theta_*=\arccos\sigma$, $U,D,\nu$ as in
+[the harmonic proof](harmonic.md), and put
+$$
+ y=\frac{M^{2/3}(\theta-\theta_*)}{\sin\theta_*},\qquad
+ V(y)=U(\theta)/U(\theta_*).
+$$
+For $\theta=\arccos s$, condition (5) gives $0\le y\le7/5$
+by integration of $\sin\theta$.
+On this whole $y$ interval
+$$
+ V''=-L(y)V,\quad
+ 0\le L(y)=M^{-4/3}\sin^2\theta_* D(\theta)
+       \le 2y+O(M^{-1/3}),\qquad
+ V'(0)\ge-\tfrac12 M^{-2/3}.
+$$
+Indeed $D(\theta_*)=O(M/\sin^2\theta_*)$ and
+$D'(\theta)\le2M^2/\sin^3\theta_*$.
+For the derivative at zero use $w_M(\tau_*)\le2a$ from (5)
+of the harmonic proof, so
+$U'(\theta_*)/U(\theta_*)\ge-\sigma/(2\sin\theta_*)$.
+
+Until any first zero, concavity gives $V(y)\le1+V'(0)y$.
+In the integral formula
+$$
+ V(y)=1+V'(0)y-\int_0^y(y-z)L(z)V(z)\,dz
+$$
+substitution of this upper bound gives
+$$
+ V(y)\ge 1-y^3/3-O(M^{-1/3})
+       +V'(0)y(1-y^3/6-O(M^{-1/3})).
+$$
+The coefficient multiplying $V'(0)$ is nonnegative. Thus
+$V(y)\ge .05$ on the entire interval for large $M$, since
+$1-(7/5)^3/3>.08$. No first zero can intervene.
+Returning to $W$ yields
+$$
+ W(s)\ge .05(1+(7/5)M^{-2/3})^{-\nu} W(\sigma)
+                    \ge c_k^{\rm ref}
+$$
+for large $M$. Therefore $c\ge W(s)$ for the mixture gives the
+required reference inequality under (5).

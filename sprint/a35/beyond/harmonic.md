@@ -268,16 +268,18 @@ while $-\log W(r)\le 2Ma\log(1/r)=o(M)$.
 Finally, for every $\beta>0$ the angular Laplace transform obeys
 $$
  \mathbb E e^{-M\beta(1-|t|)/d}
- \le 2\mathbb E e^{-M\beta(1-t)/d}
+ \le 2\widetilde{\mathbb E} e^{-M\beta(1-t)/d}
  \le 2(1+\beta/p)^{-M}. \tag{13}
 $$
-For the first inequality compare the exponential at $t$ and $-t$
-using nonnegative odd moments. For the second let $m(\beta)$
-be the expectation with $t$ in place of $|t|$.
+Here $\widetilde{\mathbb E}$ uses the doubled kernel of
+[the antipodal proof](antipodal.md), with even angular measure
+and price $\widetilde P\le P$. The first inequality follows by
+averaging over the two signs. For the second let $m(\beta)$
+be the expectation after doubling.
 The scalar tilt $e^{-M\beta(1-t)/(2d)}$ is a positive semidefinite
 kernel by its nonnegative power series in $t$.
 The bound defining $H_n$ applied to the tilted kernel of price
-$P/m(\beta)$ gives $-m'/(Mm)\ge m^{1/M}/p$.
+$\widetilde P/m(\beta)$ gives $-m'/(Mm)\ge m^{1/M}/p$.
 Integrating proves (13).
 
 By (12) the left side in (13) is at least

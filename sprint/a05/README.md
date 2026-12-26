@@ -2,7 +2,7 @@
 
 For unrestricted congruent-ball packings in dimension seven the supremum of occupied volume fractions is **strictly below 0.316242565048599**. The guaranteed exterior fraction at squared crop radius $R=81/50$ is $0.000700$. This uses the external local cropped-volume and Fourier certificate of [the preceding bound](../../flags/direct7.md). This is a working proof subject to independent review.
 
-Run `venv/bin/python -B sprint/a05/weighted.py` from the project root with assertions enabled and python-flint installed. The [replay](weighted.log) uses exact rationals and Arb real balls. This supersedes [my first dihedral proof](dihedral.md), [the block argument](blocks.md) and [the first estimate](initial.md). The transferable tools in this directory include the [four-radius minorant](four.md), [successive barycentric transfer](transfers.md) and a separate [hinge Gram proof of short-vertex counts](turn.md). The last proof is unnecessary for the following result.
+Run `venv/bin/python -B sprint/a05/weighted.py` from the project root with assertions enabled and python-flint installed. The [replay](weighted.log) uses exact rationals and Arb real balls. A [second implementation](audit.md) checks the same endpoint using rationals throughout. This supersedes [my first dihedral proof](dihedral.md), [the block argument](blocks.md) and [the first estimate](initial.md). The transferable tools in this directory include the [four-radius minorant](four.md), [successive barycentric transfer](transfers.md) and a separate [hinge Gram proof of short-vertex counts](turn.md). The last proof is unnecessary for the following result.
 
 ## 1. Assignment and geometry
 

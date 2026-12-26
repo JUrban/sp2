@@ -1,0 +1,25 @@
+# A second rational implementation
+
+Run `venv/bin/python -B sprint/a05/audit.py` from the project root. [The result](audit.log) checks the [weighted bound](README.md) using only integer and rational operations. This is a second implementation by the same author. It shares the geometric proof and the external cropped-volume input. It imports no project code.
+
+For the [four-radius minorant](four.md), let $x_i=p_i z_i$. In the product of inverse roots, first expand in $x_3$, then in $x_2$, then in $x_1$. The coefficient of $x_1^i x_2^j x_3^k$ is
+$$
+ \frac{\binom{2k}k}{4^k}\binom{k+j}j
+ \frac{\prod_{l=0}^{i-1}(2(k+j+l)+3)}{2^i i!}.
+$$
+For $n=i+j+k$, multiplication by $1-Z_4$ and integration gives the further factor
+$$
+ p_1^i p_2^j p_3^k\,i!j!k!
+ \frac{5+n-(i+1)p_1-(j+1)p_2-(k+1)p_3-p_4}{(5+n)!}
+$$
+by simplex moments. The code sums all 560 terms of degrees zero through thirteen with a common denominator. It applies the interpolation factors of the proof and checks convexity directly through $J=1.96$. A separate comparison found every resulting sample equal to the corresponding one from [four.py](four.py). Only the range through $J$ is needed here.
+
+The checker builds the integration mesh by enumerating the full three-dimensional cube grid, sorting each triple of bin indices, and grouping identical sorted triples. It uses grid size 14 for short vertices and 11 for long incidences, and rounds each of the four squared radii down to spacing $10^{-8}$ before integration. This preserves the lower bound, even if a comparison radius is rounded just below its regular minimum. The kernel formula still applies because the argument is a nonnegative affine combination of these four entries. The checker uses rational lower and upper square roots separated by $10^{-9}$.
+
+For $t\ge0$, compute $\arctan\sqrt t$ by writing it as
+$$
+ \pi/4+\arctan((\sqrt t-1)/(\sqrt t+1)).
+$$
+The second argument has absolute value at most one. Truncate the alternating arctangent series after seven or eight terms, choosing the sign needed. For the bounds on $\pi$ use Machin's identity $\pi/4=4\arctan(1/5)-\arctan(1/239)$, verified by the tangent addition formula and the angle range. The checker squares the remaining area comparisons after checking signs.
+
+For short intervals use a split at two-thirds. For long incidences subdivide all three variables $q,b,c$ in a single recursion, discarding impossible parts by the adjacent-radius relations. As in the main proof one may refine all radial intervals to a common partition so that each vertex has one valid conditional redistribution. All numerical comparisons must pass before the strict density endpoint is printed.

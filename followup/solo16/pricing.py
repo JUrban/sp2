@@ -18,6 +18,21 @@ from certificate import dyad, number, Q, polynomial
 sys.path.insert(0,str(ROOT/'external/alexlegeartis_SpherePackings/research'))
 from compact_profiles_20261212.search import lag
 
+def radial(d,x):
+    x=np.abs(x)
+    keep=x<=1000
+    if np.all(keep): return lag(16,d,x)
+    ans=np.empty((len(x),d+1))
+    ans[keep]=lag(16,d,x[keep])
+    b=800/x[~keep]
+    a=np.empty((len(b),d+1))
+    a[:,0]=1
+    a[:,1]=b-100
+    for j in range(1,d):
+        a[:,j+1]=(((2*j+8)*b-800)*a[:,j]-j*b*b*a[:,j-1])/(j+8)
+    ans[~keep]=a*b[:,None]**np.arange(d,-1,-1)
+    return ans
+
 def load(name=HERE.parent/'d16/refined.json'):
     return json.loads(Path(name).read_text())
 
@@ -65,7 +80,7 @@ def solve(cols,s=18.8,d=121,margin=2e-8, maxv=2.1, points=8501, maxit=34, extra=
     sign=(-1.)**np.arange(d+1)
     def build(x):
         u=abs(x)
-        mat=lag(16,d,u)
+        mat=radial(d,u) if d>145 else lag(16,d,u)
         mat[x<=0]*=-sign
         H=np.zeros((len(x),ext))
         ind=(x>0)&(x<=maxv*s)

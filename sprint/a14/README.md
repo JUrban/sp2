@@ -17,7 +17,7 @@ For the strongest result the following commands replay the scalar estimates from
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-for proof in a12/check a15/check a26/check a26/three a33/shear a41/check a41/optimal a42/check a14/low a14/laguerre a14/sharp
+for proof in a12/check a15/check a26/check a26/three a33/shear a38/check a41/check a41/optimal a42/check a14/low a14/laguerre a14/sharp
 do
     taskset -c 10 venv/bin/python -B "sprint/$proof.py" || exit 1
 done

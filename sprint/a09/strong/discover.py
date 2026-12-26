@@ -3,10 +3,13 @@ import argparse,ctypes as ct, math, sys, time, subprocess
 from pathlib import Path
 import numpy as np
 from numpy.polynomial.chebyshev import chebvander,chebmulx
+from scipy.ndimage import maximum_filter
 from scipy.special import eval_gegenbauer
 from scipy.optimize import minimize
 from scipy.sparse import csc_matrix, eye, vstack
-import clarabel as cl
+import fast,re
+from export import export,check_pair
+from certificate import triple_input
 
 HERE=Path(__file__).resolve().parent
 def mesh(c,m):
@@ -61,7 +64,12 @@ class BV:
         self.lib.evaluate.restype=ct.c_double
         self.lib.grid.argtypes=[ct.c_int,ct.c_void_p,ct.c_void_p,ct.c_double,ct.c_void_p]
         self.lib.grid.restype=None
-        self.grid=mesh(c,62)
+        self.nx=43
+        a=np.linspace(np.arccos(c),2*np.pi/3,self.nx)[:,None,None]
+        r=np.linspace(0,1,self.nx)
+        b=a+(np.pi-1.5*a)*r[None,:,None]
+        h=b+np.minimum(a,2*np.pi-a-2*b)*r
+        self.grid=np.cos(np.stack(np.broadcast_arrays(h,b,a),axis=3)).reshape(-1,3)
         self.pgrid=np.linspace(-1,.5,3001)
         self.eval_pair=self.pair(self.pgrid)
 
@@ -103,16 +111,7 @@ class BV:
         q=self.q/400
         B=np.r_[np.full(len(tx),-self.tm),np.full(len(P)+len(cyc),-1-self.pm),np.zeros(len(q))]
         A=vstack([csc_matrix(T),csc_matrix(P),csc_matrix(cyc),-eye(len(q))],format='csc')
-        cones=[cl.NonnegativeConeT(Ns+2*self.d)]+[cl.PSDTriangleConeT(len(b[1])) for b in self.blocks]
-        opt=cl.DefaultSettings()
-        opt.verbose=verbose
-        opt.max_threads=1
-        opt.tol_feas=2e-10
-        opt.tol_gap_abs=2e-9
-        opt.tol_gap_rel=2e-9
-        opt.max_iter=50
-        opt.direct_solve_method='faer'
-        result=cl.DefaultSolver(csc_matrix((len(q),len(q))),q,A,B,cones,opt).solve()
+        result=fast.solve(q,A,B,Ns,self.d,self.blocks,verbose)
         z=np.array(result.x)
         # Project onto the cone again before testing.
         z[:2*self.d]=np.maximum(z[:2*self.d],0)
@@ -136,15 +135,11 @@ class BV:
     def peaks(self,K,z,limit):
         x=self.grid
         vals=self.scan(K,x)
-        idx=np.argsort(-vals)
-        pts=[]
-        used=set()
-        for i in idx[:min(20000,len(idx))]:
-            key=tuple(np.round(12*x[i]).astype(int))
-            if key in used:continue
-            used.add(key)
-            pts.append(x[i])
-            if len(pts)>=limit:break
+        vf=maximum_filter(vals.reshape([self.nx]*3),size=3).ravel()
+        idx=np.flatnonzero(vals==vf)
+        idx=idx[np.argsort(-vals[idx])]
+        _,sub=np.unique(np.round(x[idx],3),axis=0,return_index=True)
+        pts=x[idx[np.sort(sub)[:limit]]]
         return self.locate(K,np.array(pts))
 
     def locate(self,K,pts):
@@ -175,7 +170,7 @@ class BV:
         px=np.linspace(-1,.5,2*self.d+7)
         if seed:
             a=np.load(seed)
-            tx,px=a['tx'],a['px']
+            tx,px=np.vstack([tx,a["tx"]]),np.unique(np.r_[px,a["px"]])
         for it in range(steps):
             z,K,y=self.solve(tx,px)
             v=self.eval_pair@z+1
@@ -183,12 +178,23 @@ class BV:
             x=self.pgrid[idx]+.00025*(v[idx-1]-v[idx+1])/(v[idx-1]+v[idx+1]-2*v[idx])
             vo=(self.pair(x)@z+1).max(initial=-1)
             px=np.unique(np.r_[px,x])
-            new=self.peaks(K,z,140)
+            new=self.peaks(K,z,180)
             vmax=self.scan(K,new).max(initial=-1)
             print(it,'new',len(new),vmax,'pairs',len(x),vo,'total',round(time.time()-start,1),flush=True)
-            tx=np.unique(np.vstack([tx[y>1e-8],new]),axis=0)
+            tx=np.unique(np.vstack([tx[y>2e-5],new]),axis=0)
             np.savez(out,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
-            if vmax<-self.tm*.5 and vo<-self.pm*.5: break
+            if vmax<-self.tm*.5 and vo<-self.pm*.5:
+                w=export(out+'.npz',out+'.json')
+                check_pair(w)
+                Path(out+".tmp").write_text(triple_input(w))
+                test=subprocess.run([HERE/"bv3","--cert",out+".tmp"],capture_output=True,text=True)
+                print(test.stdout.strip(),flush=True)
+                if test.returncode==0:break
+                pt=re.search('at=\\(([^)]*)\\)',test.stdout)
+                if not pt: raise RuntimeError(test.stderr)
+                xx=np.fromstring(pt[1],sep=',')[None,:]
+                add=self.locate(K,xx)
+                tx=np.unique(np.vstack([tx,add,xx]),axis=0)
 
 if __name__=="__main__":
     start=time.time()

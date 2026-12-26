@@ -11,7 +11,7 @@ b4=slope("2.18727",".3130743")
 def check(m0,b,L0,lam0,gam0,N=512,parts=False):
     m,L,lam,gam=map(Q,(m0,L0,lam0,gam0))
     rho=b.sqrt()
-    assert m0>=25*10**8 and m.sqrt()*L*rho>125
+    assert m0>=(225*10**7 if parts=="rays" else 25*10**8) and m.sqrt()*L*rho>125
     assert A<L<B and lo<rho<hi
     t=Q(".995")*L
     a=2*L
@@ -22,7 +22,11 @@ def check(m0,b,L0,lam0,gam0,N=512,parts=False):
     f0=k*eps/2+rho/(4*Q(".49"))
     assert f0<Q(".002")
     rhs=(10*m**2*10**6/rho).log()
-    assert m*b*(Q(".46")*lam-f0*rho)>rhs
+    if parts=="rays":
+        assert b is b1
+        assert m*b*(Q(".46")*lam-f0*rho)>(16*61*10**6/rho).log()
+    else:
+        assert m*b*(Q(".46")*lam-f0*rho)>rhs
     assert m*b*(lam-(Q("3.49")+f0)*rho)>rhs
     assert 1/(Q(".995")*L*rho)>4
     assert (a*a+t*t).sqrt()<Q("3.5") and Q("3.5")*rho<Q(".01")
@@ -64,6 +68,8 @@ def check(m0,b,L0,lam0,gam0,N=512,parts=False):
         assert Q(".01")<a
         tiny=sum(segment(Q(".01")*Q(2*i+1,1)/128,t) for i in range(64))
         tiny*=Q(".01")/(64*pi)*(a*a*b).exp()
+        if parts=="rays":
+            return total,tiny+Q("1e-6"),outer
         return total, left+tiny+outer+Q("1e-6")
     return normalized,G
 

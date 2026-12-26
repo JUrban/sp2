@@ -80,10 +80,18 @@ class Joint:
         num=(2*self.M-self.N)*q+self.N*(self.gamma+self.J*q)*q*(1-q)
         return (num+active*(2*self.M*self.eta-self.norm))/self.M**2
 
+    def linear_terms(self):
+        return np.ones(len(self.cols)),self.G[:,self.ix]/self.M**2
+
+    def custom(self,h,d):
+        return None
+
     def optimize(self,d=121,s=18.8,margin=2e-8,steps=32):
         start=time.time()
         sign=(-1.)**np.arange(d+1)
-        m=len(self.cols)
+        price,G=self.linear_terms()
+        m=len(price)
+        obj=np.r_[np.ones(d+1),price]
         n=d+1+m
         limit=4*d+90
         xd=s*self.cuts
@@ -101,7 +109,6 @@ class Joint:
             return C/scale[:,None],scale
 
         xlong=self.vlong*s
-        G=self.G[:,self.ix]/self.M**2
         Clong,slong=mat(xlong,G)
         end=np.geomspace(limit,6400,52)
         def grid(a):
@@ -116,11 +123,13 @@ class Joint:
                 ('ipm_optimality_tolerance',1e-11),('solver','ipm'),('run_crossover','off')]:
             h.setOptionValue(key,value)
         h.addVars(n,np.r_[np.full(d+1,-np.inf),np.zeros(m)],np.full(n,np.inf))
-        h.changeColsCost(n,np.arange(n,dtype=np.int32),np.ones(n))
+        h.changeColsCost(n,np.arange(n,dtype=np.int32),obj)
         h.addRow(1.,1.,d+1,np.arange(d+1,dtype=np.int32),sign)
         h.addRow(-np.inf,-margin,1,np.array([d],dtype=np.int32),np.array([-1.]))
+        extra=self.custom(h,d)
+        count=h.getNumRow()
         live=np.empty(0)
-        def solve(x,lidx):
+        def solve(x,lidx,old=None):
             nonlocal live
             V=mat(x)[0]
             V=np.vstack([V,Clong[lidx]])
@@ -129,16 +138,19 @@ class Joint:
             k=len(V)
             h.addRows(k,np.full(k,-np.inf),np.full(k,-margin),k*n,np.arange(0,k*n,n,dtype=np.int32),
                       np.tile(np.arange(n,dtype=np.int32),k),V.ravel())
+            if extra is not None:
+                new=extra(old,True)
+                live=np.r_[live,np.zeros(new)]
             h.run()
             if h.getModelStatus()!=highspy.HighsModelStatus.kOptimal:
                 raise ValueError(h.getModelStatus())
             sol=h.getSolution()
             z=np.array(sol.col_value)
-            keep=np.asarray(sol.row_value[2:])>-max(4e-6,margin*100)
-            drop=(2+np.flatnonzero(~keep)).astype(np.int32)
+            keep=np.asarray(sol.row_value[count:])>-max(4e-6,margin*100)
+            drop=(count+np.flatnonzero(~keep)).astype(np.int32)
             h.deleteRows(len(drop),drop)
             live=live[keep]
-            shadow=-np.asarray(sol.row_dual[2:])[keep]
+            shadow=-np.asarray(sol.row_dual[count:])[keep]
             return z,shadow
         z,mu=solve(grid(5),np.arange(0,len(G),15))
         for it in range(steps):
@@ -163,11 +175,11 @@ class Joint:
             # Do not impose a fictitious physical constraint below contact.
             x=x[(x>=s)|(x<=0)]
             e=mat(x)[0]@z
-            val=z.sum()*(s/8)**8/factorial(8)
+            val=(obj@z)*(s/8)**8/factorial(8)
             if self.show: print('step',it,len(live),'density',format(val,'.15f'),'long',len(ids),
                                 'max',max(e),max(vl),'seconds',round(time.time()-start,1),flush=True)
-            if max(max(e),max(vl))<-.19*margin:break
-            z,mu=solve(x[e>-margin*.48],ids)
+            if max(max(e),max(vl))<-.19*margin and (extra is None or not extra(z,False)):break
+            z,mu=solve(x[e>-margin*.48],ids,z)
         else: raise ValueError('joint search failed')
         print('stage',d,s,format(val,'.15f'),'kept',sum(z[d+1:]>1e-7),'seconds',round(time.time()-start,1),flush=True)
         idx=(live>0)&(live<=s*vmax+1e-10)&(mu>1.e-12)

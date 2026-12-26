@@ -140,4 +140,3 @@ def polynomial_sign(j):
             visit(child,F,b[:axis]+(v,)+b[axis+1:],depth+1)
     visit(C,D,((Q(-1),hi),)*3)
     print('polynomial sign',j,count,flush=True)
-

@@ -11,8 +11,8 @@ An unrestricted exact result comes first. Next come rigorous improvements on the
 | Worker | Subject | Result |
 |---|---|---|
 | a01 | D7 layer density in 9D, without a local gap hypothesis | local two-color criterion and rotation bound, unrestricted layer question open |
-| a02 | Sharper low-dimensional flag transfer in 5D and 6D | both improved, verify before promotion |
-| a03 | Continuous Levenshtein angle in the weighted projection | 3,878 improved versus main table, replay queued |
+| a02 | Sharper low-dimensional flag transfer in 5D and 6D | both improved and replayed |
+| a03 | Continuous Levenshtein angle in the weighted projection | 3,878 improved versus main table, replay passed |
 | a04 | Weighted Gaussian arc and shorter interpolation | in progress |
 | a05 | 7D flag transfer | in progress |
 | a06 | Angular multipliers for projection | in progress |
@@ -29,9 +29,21 @@ An unrestricted exact result comes first. Next come rigorous improvements on the
 | a17 | Layers in 14D–23D | in progress |
 | a18 | Compact profiles in 49D–279D | in progress |
 | a19 | Further 5D and 6D centroid gains | in progress |
+| a20 | Initial exponent proof review | no gap found |
+| a21 | Poisson tilt review | no gap found |
+| a22 | Angular packet input review | entropy calculation repaired |
+| a23 | Fixed-power multiplier review | in progress |
+| a24 | Slit proof review | in progress |
+| a25 | Effective dual envelope review | in progress |
 
 ## Lead investigation
 
 First priority is to identify sources of slack in the strongest finite upper bounds. Separately, develop a reusable route from structured finite configurations to whole packings. Track the difference between global optimality and local rigidity throughout.
 
 The main asymptotic project is an explicit numerical saving on the LP exponent, following Tanaka and Peng–Wu. Initial packet and tilt estimates are in [lead/exponent](lead/exponent/). Quantitative vertical descent and a shifted reconstruction are independent tasks. Aim for linear saving in the tilt parameter by excluding normalized gaps.
+
+## 02:00 UTC check
+
+First replays of a02, a03 and a05 passed. Later candidates are pending. The initial Gaussian operator proof passed review a20. The major advance since then is a14/slit.md, which uses the entire midline packet range as two branch cuts. a12 gives a sharper conversion, a04 and a13 give stronger packet inputs and a15 has an effective version. Audit those separately before promotion. Try a centered gamma window to simplify the effective dual envelope. It should cost exp(O(m^(1/3))) on the far contour, within the high-energy margin.
+
+Four audit workers share the lead cores, two further reviewers share cores 16 and 17. All research compute remains pinned to the original 20 cores.

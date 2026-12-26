@@ -29,7 +29,7 @@ A group can be isolated or combined with others by repeating the scope option. F
 
 ~~~sh
 python -B sprint/replay.py --scope finite --jobs 8
-python -B sprint/replay.py --scope secant
+python -B sprint/replay.py --scope secant --scope adaptive --scope review
 ~~~
 
 | Scope | Numerical content |
@@ -43,7 +43,7 @@ python -B sprint/replay.py --scope secant
 | contracted | 78 scalar witnesses covering 8,192 dimensions beyond 4,096 |
 | blocks | Integer representation vectors and radial bounds through 65,536 |
 | uniform, continuation | Scaled representation graphs, interval coefficients and uniform corrections |
-| exponent, rational, secant | Frequency estimates, products, caps, rational packets and contour inequalities |
+| exponent, rational, secant, adaptive, review | Frequency estimates, products, caps, rational packets and contour inequalities |
 | window, disc, threshold | Earlier finite thresholds, the short displacement and signed integrals |
 | planar, layers | 9D complete-layer estimates and selected equality constructions |
 | line, hadamard, four, coupled, line_extra | Line layers, including the independent blocks in 14D |

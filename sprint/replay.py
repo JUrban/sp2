@@ -38,16 +38,18 @@ GROUPS = {
     "joint": ["a02/bv3/jcheck.py 9 10 11 12"],
     "refit": ["a06/bv3/strong_verifier.py"],
     "counts": ["a32/local_counts.py"],
-    "repriced": scripts("a45/reopt","strong_angles lastangles final5650"),
+    "repriced": ["a32/reopt_final.py"],
     "five": ["a44/audit.py","a44/d5/proof.py"],
     "six": ["a44/d6/refined/proof.py --full", "a45/verify.py"],
     "exterior": ["a19/certify.py", "a39/five_six.py", "a39/seven.py", "a45/d7/localized_verify.py"],
     "exponent": scripts("a37/improve","caps pos saddle packet transfer gain") +
         scripts("a55","envelope crossing detour") + ["lead/paired/cert.py","lead/shallow/cert.py"],
+    "adaptive": ["lead/adaptive/cert.py"],
+    "review": scripts("a52/adaptive","arcs geometry scalars"),
     "uniform": scripts("a57","finite uniform") + ["a57/strong/replay.py"],
     "rational": scripts("a37/ratio","caps saddle packet transfer angular") + ["lead/final/cert.py"],
     "secant": ["a37/ratio/caps.py"] + scripts("a37/ratio/secant","saddle packet transfer angular") +
-        ["lead/secant/cert.py","lead/adaptive/cert.py"],
+        [ "lead/secant/cert.py"],
     "window": scripts("a55/wide","envelope") +
         scripts("a55/wide/laplace","caps_check kernel_check packet_check contour signed") +
         scripts("a55/wide/window","kernel rays"),

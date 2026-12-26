@@ -41,11 +41,13 @@ def angle(x,y,h):
     return A(c).acos().lower().fmpq()
 
 @lru_cache(120000)
-def gap(i,j,same=False):
+def gap(i,j,off,same=False):
     x,u,w=data(i)
     y,v,z=data(j)
     m=u+v
-    if m<S:h=Q(6,5)
+    if off==2:return angle(x,y,min(O,Q(5,2)-x*x-y*y))
+    if off==1 and m<2:h=1+(2-m)/4
+    elif m<S:h=Q(6,5)
     elif m<=2:h=1+min(S*(2-S),m*(2-m))/7
     else:h=2-m/2
     if same:h=max(h,2-(w+z)**2)
@@ -72,16 +74,18 @@ def odd(i,j,omega):
 def tours(n):
     return [(0,)+s+(0,) for s in permutations(range(1,n)) if s[0]<s[-1]]
 
-def close(r,A,n):
+def close(r,A,n,F):
     x=[data(i)[0] for i in r]
     for step in range(10):
         W=[[O]*n for _ in r]
         for j,i in combinations(range(n),2):
             omega=TURN-max(A[i][k]+A[j][k]for k in range(n)if k!=i and k!=j)
             if omega<A[i][j]:return True
-            W[i][j]=W[j][i]=odd(r[j],r[i],omega)
+            if F[i] and F[j]:W[i][j]=W[j][i]=Q(2)
+            else:W[i][j]=W[j][i]=odd(r[j],r[i],omega)
         changed=False
         for j,i in combinations(range(n),2):
+            if F[i] and F[j]:continue
             d=2-min(W[i][k]+W[k][j] for k in range(n) if k!=i and k!=j)**2
             if d<1:continue
             b=angle(x[i],x[j],d)
@@ -91,13 +95,13 @@ def close(r,A,n):
         if not changed:break
     return False
 
-def ordered(r,A,tour):
+def ordered(r,A,tour,F):
     n=len(r)
     x=[data(i)[0] for i in r]
     order=[tour.index(i) for i in range(n)]
     B=[row[:] for row in A]
     through=[(i,j,k, Z if (order[k]-order[i])%n < (order[j]-order[i])%n else TURN)
-             for i,j,k in permutations(range(n),3)]
+             for k,i,j in permutations(range(n),3)]
     for step in range(10):
         for i,j,k,t in through:
             B[i][j]=max(B[i][j],B[i][k]+B[k][j]-t)
@@ -105,9 +109,11 @@ def ordered(r,A,tour):
         for j,i in combinations(range(n),2):
             if B[i][j]+B[j][i]>TURN:return True
             omega=TURN-max(B[i][j],B[j][i])
-            W[i][j]=W[j][i]=odd(r[j],r[i],omega)
+            if F[i] and F[j]:W[i][j]=W[j][i]=Q(2)
+            else:W[i][j]=W[j][i]=odd(r[j],r[i],omega)
         changed=False
         for j,i in combinations(range(n),2):
+            if F[i] and F[j]:continue
             d=2-min(W[i][k]+W[k][j] for k in range(n) if k!=i and k!=j)**2
             if d<1:continue
             b=angle(x[i],x[j],d)
@@ -118,40 +124,50 @@ def ordered(r,A,tour):
         if not changed:break
     return False
 
-def ordered_exclusion(r,A,n):
+def ordered_exclusion(r,A,n,F):
     if n>4:return False
-    return all(sum(A[i][j] for i,j in zip(ts,ts[1:]))>TURN or ordered(r,A,ts)
+    return all(sum(A[i][j] for i,j in zip(ts,ts[1:]))>TURN or ordered(r,A,ts,F)
                for ts in tours(n))
 
 def no_cycle(A,n):
     if sum(sum(sorted(A[i][:i]+A[i][i+1:])[:2])for i in range(n))>2*TURN:return True
     return all(sum(A[i][j] for i,j in zip(ts,ts[1:]))>TURN for ts in tours(n))
 
-def exclude(r):
+def exclude_assignment(r,F):
     n=len(r)
-    A=[[gap(min(i,j),max(i,j))for i in r]for j in r]
+    A=[[gap(min(i,j),max(i,j),F[a]+F[b])for a,i in enumerate(r)]for b,j in enumerate(r)]
     if any(A[i][j]>P for j,i in combinations(range(n),2)):return True
     if n==2:return False
     if no_cycle(A,n):return True
-    if n<=4:
-        if close(r,A,n):return True
-        if no_cycle(A,n):return True
-    m=min(5,sum(10*i<=9*K for i in r))
-    if m<3:return ordered_exclusion(r,A,n)
-    for seq in product((0,1),repeat=m-1):
+    if n>4:return False
+    if close(r,A,n,F):return True
+    if no_cycle(A,n):return True
+    if ordered_exclusion(r,A,n,F):return True
+    for seq in product((0,1),repeat=n-1):
         signs=(0,)+seq
         C=[x[:] for x in A]
-        for j,i in combinations(range(m),2):
+        for j,i in combinations(range(n),2):
             if signs[i]==signs[j]:
-                C[i][j]=C[j][i]=max(C[i][j],gap(r[j],r[i],True))
-        if any(C[i][j]>P for j,i in combinations(range(m),2)):continue
+                C[i][j]=C[j][i]=max(C[i][j],gap(r[j],r[i],F[i]+F[j],True))
+        if any(C[i][j]>P for j,i in combinations(range(n),2)):continue
         if no_cycle(C,n):continue
-        if n<=4 and close(r,C,n):continue
-        if not no_cycle(C,n) and not ordered_exclusion(r,C,n):return False
+        if close(r,C,n,F):continue
+        if not ordered_exclusion(r,C,n,F):return False
+    return True
+
+def exclude(r):
+    n=len(r)
+    if n>=5:
+        relaxed=[[gap(i,j,2)for i in r]for j in r]
+        if no_cycle(relaxed,n):return True
+    f=max(1,sum(2*i*i<K*K for i in r))
+    for seq in product((0,1),repeat=n-f):
+        if not exclude_assignment(r,(0,)*f+seq):return False
     return True
 
 def check(l,u,depth=0):
     if sum(map(cost,l))<=LIMIT:return 1,depth
+    if 2*l[0]*l[0]>=K*K:return 1,depth
     if exclude(u):return 1,depth
     k=max(range(len(l)),key=lambda j:(u[j]-l[j])**2*(K-l[j]))
     b=(u[k]+l[k])//2

@@ -11,9 +11,10 @@
 
 using namespace std;
 using ll = long long;
-constexpr int knots[2][21] = {
+constexpr int knots[3][21] = {
     {0,25,100,225,400,625,900,1225,1600,2025,2500,3035,3650,4325,5050,6050,7400,8300,8950,9500,10000},
-    {0,25,100,225,400,625,900,1225,1600,2025,2500,3035,3650,4325,5050,5890,7000,8250,8900,9500,10000}
+    {0,25,100,225,400,625,900,1225,1600,2025,2500,3035,3650,4325,5050,5890,7000,8250,8900,9500,10000},
+    {0,25,100,225,400,625,900,1225,1600,2025,2500,3035,3650,4325,5050,5890,6500,8250,8900,9500,10000}
 };
 constexpr int S = 1<<18;
 constexpr ll M = 10000LL*S;
@@ -28,11 +29,13 @@ Mask test(const Vertex &x, int A, int profile) {
     auto &W = knots[profile];
     ll q[5][5] = {}, L = 6*M, stars[5] = {}, QA = 0;
     ll loss_w = 600000000;
+    int max_residue = 0;
     for (int i=0; i<5; ++i) for (int j=i+1; j<5; ++j) {
         int z = abs(x[i]-x[j]);
         z = min(z,40*S-z);
         assert(0<=z && z<=20*S);
         int k = z/S, m = z%S;
+        max_residue = max(max_residue,min({z,20*S-z,4*S}));
         ll cost = ll(W[k])*(S-m)+ll(W[min(k+1,20)])*m;
         q[i][j] = cost;
         L -= cost;
@@ -46,6 +49,8 @@ Mask test(const Vertex &x, int A, int profile) {
         }
     }
     assert(L>=0);
+    // Profile 1 loss dominates .7 p on every edge via the linear majorant.
+    if (profile==1) assert(2600*L >= 2380000LL*max_residue);
     Mask masks{};
     if (profile==0 && loss_w>=67058824) masks[1]=1; // exception
     // Enumerate all nontrivial cuts, fixing bit 4 to zero.
@@ -84,8 +89,10 @@ Mask test(const Vertex &x, int A, int profile) {
             }
             if (10*excess_A<=14*M) {
                 if (1000*e<=614*M && 100*L>=149*M) masks[3]|=1<<c;
-                if (1000*within<=871*M && 1000*cross<=656*M && 100*L>=163*M)
-                    masks[4]|=1<<c;
+                if (100*L>=163*M) {
+                    if (profile==1) masks[4]=1; // second exception
+                    if (profile==2 && 1000*e<=656*M) masks[4]|=1<<c;
+                }
             }
         }
     }
@@ -126,7 +133,7 @@ void prove(const Simplex &x, const Masks &m, int A, int profile, int depth=0) {
 }
 
 int main() {
-    for (int profile: {0,1}) {
+    for (int profile: {0,1,2}) {
         fill_n(counts,DEPTH+1,0LL);
         // Two cyclic classes, according as the two B entries are adjacent or not.
         for (int A: {7,11}) {
@@ -160,5 +167,5 @@ int main() {
         for (int i=0;i<=DEPTH;i++) if (counts[i])
             printf("profile %d depth %d: %lld simplices\n",profile,i,counts[i]);
     }
-    puts("Both cut checks passed");
+    puts("All three cut checks passed");
 }

@@ -4,8 +4,7 @@ Here is a second proof using integer parity in place of enumerating
 multisets of cuts. It uses [the scalar conversion](../../a17/three/scalar.md)
 and [the three-point bound](../../lead/line/triple.md).
 The eleven common columns can be rounded to cuts with simultaneous
-one-sided errors **below $7/9$ on every mixed edge** and **below one
-on every within-group edge**, while preserving all four-vertex sum
+one-sided errors **below $7/9$ on every edge**, while preserving all four-vertex sum
 inequalities. This forces the unique count vector directly.
 
 ## Budgets
@@ -30,7 +29,7 @@ $$
 Write $L=6-\sum_e q_e$ for a column's loss. The sum of the eleven
 losses is at most $C$.
 
-We use two profiles $q_e=f(t_e)$ on common columns. Both are linear
+We use three profiles $q_e=f(t_e)$ on common columns. All are linear
 between successive twentieths, equal to $t^2$ at the knots through
 $1/2$, and have the following remaining knot values times $10^4$.
 
@@ -38,6 +37,7 @@ $1/2$, and have the following remaining knot values times $10^4$.
 |---|---|
 | 0 | 3035, 3650, 4325, 5050, 6050, 7400, 8300, 8950, 9500, 10000 |
 | 1 | 3035, 3650, 4325, 5050, 5890, 7000, 8250, 8900, 9500, 10000 |
+| 2 | 3035, 3650, 4325, 5050, 5890, 6500, 8250, 8900, 9500, 10000 |
 
 Profile 0 is the original scalar conversion. To justify profile 1
 under a condition, put $w(t)=52t^2/(16+36t)$ and
@@ -56,6 +56,35 @@ the stated edge demands with profile 1, using [scalar.py](scalar.py)
 for the rational inequalities. The final available loss for
 profile 1 is still $C$.
 
+If furthermore **one profile 1 loss is at least $1.63$**, use
+profile 2 for all common columns. Here are the details. On
+every column, profile 1 has loss
+$$
+ L\ge\tfrac7{10}\tfrac{34}{13}\min(t,1-t,.2)
+ \ge\tfrac7{10}p(t)
+$$
+for each pair. The first comparison is among the finite checks
+below. The second follows from the endpoint tangents of the
+concave function $p$ and its maximum $8/17$. The three-space
+within-group losses under $g(t)=(t^2+t)/2$ dominate
+$\tfrac7{10}u(t)$, where $u(t)=30t(1-t)/(21+16t(1-t))$
+as in the scalar proof. In fact for the $A$ triangle a specified
+$t$ leaves at most $1+g(1-t)$ in the other two terms by
+convexity of $g$ and the perimeter bound. Thus its loss at
+that coordinate is at least $1-g(t)-g(1-t)=t(1-t)$. The
+$B$ pair loses at least the same amount at its coordinate.
+The profile 1 demands imply the total of common losses **plus**
+the within-group losses is at most $C$. Therefore for each pair
+the budget in (2) of the scalar proof is now at most
+$$
+ 8/17+\tfrac{10}{7}(C-1.63)<3/2.
+$$
+This bounds the distinguished column's contribution by $8/17$
+even if it is the height column and could be omitted. Apply the
+same scalar argument with $3/2$ and profile 2 using the final
+check in [scalar.py](scalar.py). This gives all the demands
+with profile 2. Again its final available loss is $C$.
+
 ## Rounding one column
 
 A cut has indicators $d_e$ and is **balanced** if its parts have
@@ -68,28 +97,31 @@ $$
  \tag{2}
 $$
 For such a cut let $E_A$ be the sum of errors on the three
-edges in $A$. With either profile $L\ge0$ since $f(t)\le t$.
+edges in $A$. With every profile $L\ge0$ since $f(t)\le t$.
 
 For profile 0, either (1) holds or there is a cut satisfying (2)
 if balanced, with every edge error at most $.332L$ and
-$E_A\le.85L$ if balanced. For profile 1 there is a cut satisfying
-(2) if balanced and meeting **one row** of the following table.
-The last column is required only for a balanced cut.
+$E_A\le.85L$ if balanced. For profile 1 either $L\ge1.63$ or a cut exists
+satisfying (2) if balanced and meeting **one of the first four
+rows** below. For profile 2 a cut exists under the same conditions
+with all five rows allowed. The last column is required only for
+a balanced cut.
 
-| Lower bound on $L$ | Within error | Mixed error | $E_A$ |
-|---:|---:|---:|---:|
-| 0 | $.17L$ | $.17L$ | $.85L$ |
-| .705 | $.19L$ | $.19L$ | $.85L$ |
-| .845 | $.332L$ | $.332L$ | $.85L$ |
-| 1.49 | $.614$ | $.614$ | $1.4$ |
-| 1.63 | $.871$ | $.656$ | $1.4$ |
+| Lower bound on $L$ | Each edge error | $E_A$ |
+|---:|---:|---:|
+| 0 | $.17L$ | $.85L$ |
+| .705 | $.19L$ | $.85L$ |
+| .845 | $.332L$ | $.85L$ |
+| 1.49 | $.614$ | $1.4$ |
+| 1.63 | $.656$ | $1.4$ |
 
 The verification by integer inequalities is detailed below.
 
 ## Summing the rounding errors
 
-If (1) is absent everywhere use profile 0. Otherwise use profile 1.
-In either case choose a cut as above for each common column.
+If (1) is absent everywhere use profile 0. Otherwise use profile 1
+unless it forces the switch to profile 2 by a column loss of
+at least 1.63. Choose a cut as above for each common column.
 
 * With profile 0 or the first three rows throughout, the total error
   on any edge is at most $.332C<7/9$. If all cuts are balanced the
@@ -99,9 +131,8 @@ In either case choose a cut as above for each common column.
   total error at most $.614+.19(C-1.49)<7/9$. With all cuts balanced
   the triangle error is at most $1.4+3(.19)(C-1.49)<2$.
 * If row five occurs, remaining loss is at most $C-1.63<.705$.
-  Every other row used is the first row. Thus mixed edge errors
-  total at most $.656+.17(C-1.63)<7/9$ each, and within-group errors
-  total at most $.871+.17(C-1.63)<1$ each. The balanced triangle
+  Every other row used is the first row. Thus the error on each edge
+  totals at most $.656+.17(C-1.63)<7/9$. The balanced triangle
   error is at most $1.4+3(.17)(C-1.63)<2$.
 
 Let $N_e$ denote the integer count on an edge over all eleven cuts.
@@ -161,11 +192,15 @@ In profile 0 a second mask contains the exception bit if (1) is
 certified, computing each $w$ rounded **up** to multiples of
 $10^{-8}$. This exception holds on the whole simplex when it holds
 at all vertices, by convexity of $w$ on the affine distance
-intervals. Every cut condition for a fixed row is affine. The
+intervals. The second exception, $L\ge1.63$, is affine. The upper bound
+$\tfrac{34}{13}\min(t,1-t,.2)$ used for $p$ is affine on these
+same intervals since $.2$ and $.8$ are knots. Hence checking the
+inequality for profile 1 loss against its multiple at every vertex
+proves it throughout. Every cut condition for a fixed row is affine. The
 verification requires a common bit on one row at all five vertices.
 If absent, bisect a longest edge, verify exact representability of
 the midpoint and require both children to pass. The largest attained
-depth is 19.
+depth is eight.
 
 Coordinates are stored in units of $1/(20S)$ with $S=2^{18}$.
 Profile costs are exact in units of $1/(10000S)$. The squared

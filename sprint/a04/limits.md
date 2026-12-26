@@ -127,3 +127,21 @@ $$
  g_0(r)+J(r)>.00211780 .
 $$
 The trial $(a,b)=(.10565,.005)$ gives $g_0(r)+j(r,b)<.00211790$. Run [limits.py](limits.py) and [one_row_limit.py](one_row_limit.py) for the directed Arb certificates. Consequently $D\ge\sqrt{16\exp(.00211780)-1}>3.87736$, $Y_0>3.940666$, and the ideal full-derivative comparison for the same slit gives less than $2.54725\cdot10^{-11}$ bits per dimension.
+
+## Three-row comparison
+
+The [three-row bound](../a26/three.md) uses additional representation-theoretic input beyond the one-row comparison. For this range it is more informative to calculate the determinant benchmark directly. The sharp estimate from [limits.py](limits.py) at $D=\sqrt{15}$ gives $Y_0>3.93635754$ for the direct midline ratio condition. Thus for $D\ge\sqrt{15}$ the ideal fixed-slit comparison above is **below $2.617148\cdot10^{-11}$** bits per dimension. The absolute-sum result (1) explains why going below $\sqrt{15}$ would already imply a new packing density bound for the class in question.
+
+Taking the three-row packet result (1) in [Astra 26](../a26/three.md) as input, one can slightly sharpen its numerical substitution. Use
+$$
+ Y_0=3.9365512,\qquad c=.318242,\qquad b=\frac{\pi c}{2\cosh^2(\pi Y_0)}.
+$$
+The exact [midline formula](../a14/slit.md#the-unit-circle) gives $x-1/(4x)>3.87318$ at this height and increases thereafter. Also $c<1/\pi-1.025Y_0^2 e^{-\pi Y_0}$ and $(2/\pi)(1-b)>.6366197$, so the bank and packet conditions still hold. The [gamma conversion](../a32/improvements.md#finite-operator-and-density-bounds) with $\tau=mb^2$ and $\eta=7.25\sqrt b+(4+\frac12\log\tau)/\tau$ thus gives
+$$
+ -\frac{\log_2\Delta_n}{n}\ge\frac12\log_2(2\pi/e)+
+ \begin{cases}
+ 2.59818\cdot10^{-11}&n\ge2\cdot10^{24},\\
+ 2.61325\cdot10^{-11}&n\ge10^{27}.
+ \end{cases}
+$$
+This uses the stronger row when both apply. Apply the conversion at $m=10^{24}$ and $m=5\cdot10^{26}$, where $\tau>1312$, $\eta<.006$ and the gain $(1-\eta)b/(2\log 2)$ exceeds the displayed value by [limits.py](limits.py). Monotonicity then covers all larger $m$. I checked this substitution and the angular determinant argument; the three-row code estimate and gamma conversion themselves are inputs here.

@@ -57,3 +57,27 @@ assert x-1/(4*x)<Dmin
 exact_upper=-(1-1/(2*(pi*Y).cosh()**2)).log()/(2*A(2).log())
 print("ideal gain bound",exact_upper.str(16))
 assert exact_upper<A("2.38036e-11")
+
+# Determinant benchmark and a nearby explicit displacement
+Y=A("3.93635754")
+t=(-pi*Y).exp();x=(Y+t/2)/(1-2*Y*t)
+assert x-1/(4*x)<A(15).sqrt()
+exact_upper=-(1-1/(2*(pi*Y).cosh()**2)).log()/(2*A(2).log())
+print("determinant benchmark",exact_upper.str(16))
+assert exact_upper<A("2.617148e-11")
+
+Y=A("3.9365512")
+t=(-pi*Y).exp();x=(Y+t/2)/(1-2*Y*t)
+assert x-1/(4*x)>A("3.87318")
+c=A(".318242")
+assert c<1/pi-A("1.025")*Y*Y*t
+b=pi*c/(2*(pi*Y).cosh()**2)
+assert (1-b)*2/pi>A(".6366197")
+assert b<A("2e-10")
+for m in [A("1e24"),A("5e26")]:
+    tau=m*b*b
+    eta=A("7.25")*b.sqrt()+(4+tau.log()/2)/tau
+    gain=(1-eta)*b/(2*A(2).log())
+    print("displacement substitution",m.str(3),gain.str(15))
+    assert tau>1312 and eta<A(".006")
+    assert gain>(A("2.59818e-11") if m<A("1e25") else A("2.61325e-11"))

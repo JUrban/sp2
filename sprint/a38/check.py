@@ -142,5 +142,32 @@ def main():
     print("Sheared estimates passed for D >= 2.40056, gap >= .6366195.")
 
 
+
+
+def ray():
+    # Machin and alternating arctan series.
+    def atan(k, n):
+        return sum(Q((-1)**j, (2*j+1)*k**(2*j+1)) for j in range(n))
+    low, high = map(Q,("3.14159265358","3.14159265360"))
+    assert low < 16*atan(5,12)-4*atan(239,13)
+    assert high > 16*atan(5,13)-4*atan(239,12)
+    y = Q("2.49543")
+    # Positive exp series. For x <= 8 the ratios past term 40 are < 1/5.
+    def series(x):
+        term = total = Q(1)
+        for k in range(1,41):
+            term *= x/k
+            total += term
+        return total, total+term/4
+    assert high*y < 8
+    tlo, thi = 1/series(high*y)[1], 1/series(low*y)[0]
+    assert 2*y*thi < 1 and (high/2+2*high*y*y)*thi < 1
+    xlo = (y+tlo/2)/(1-2*y*tlo)
+    assert xlo-1/(4*xlo) > Q("2.40056")
+    assert 2/high*(1-2*thi*thi) > gap
+    print("Midline checks passed at Y = 2.49543.")
+
+
 if __name__ == "__main__":
     main()
+    ray()

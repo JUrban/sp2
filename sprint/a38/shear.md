@@ -207,3 +207,43 @@ The log routine reduces to $[1,2]$, then sums the first 22 terms
 of $2\operatorname{atanh}((x-1)/(x+1))$ with an explicit tail.
 Square roots are rounded down by integer square root.
 [Search](search.py) is optional and is excluded from verification.
+
+## Moduli above one and the exact ray
+
+For $z=a+ib$, $a,b>0$, $D=b/a\ge2.40056$, the same argument gives
+$$
+ [2(\rho-b)]^{m/2}\|A_z\|_{2\to2}\le 2 M^{3/4}
+ \qquad(1\le\rho=|z|\le D).
+$$
+Use the unit-circle shear at $z/\rho$ on positions $\sqrt\rho X_i$
+with free width $p=\rho$. In the original coordinates the parameters
+on $P$ and $V$ are now $1,L=\rho\ell$ respectively, with
+$L\le D\ell<1/2$. Replace
+$$
+ C=(2\rho D-\rho^2-1)/4,\qquad
+ h=\rho(2D-\rho+\ell)/4,\qquad
+ \kappa=h+(1+L)/4 .
+$$
+Each is nondecreasing in $\rho$. Also
+$$
+ \kappa/h-1=\frac{1/\rho+\ell}{2D-\rho+\ell}
+ \le \frac{1+\ell}{2D-1+\ell},
+$$
+since $(\rho-1)(2D-1+\ell-\rho(1+\ell))\ge0$.
+Hence (1) is unchanged. The proof with $L$ in place of $\ell$ in
+the four-point form gives $\|H\|^2\le8M^2 (\rho L)^{-m}\|u\|_4^4$
+after including the overlap factor $p^{-m}$. The mixed product now
+has factor $(2a/\rho)^m$ and the $F$ estimate still uses $\ell^{-m}$
+since $A_{\rho/\ell}$ has norm at most $2M$. Thus the result follows
+from $2a\ell=2(\rho-b)$.
+
+On the [midline](../a14/slit.md#the-unit-circle) write
+$x=(Y+e^{-\pi Y}/2)/(1-2Ye^{-\pi Y})$. At $Y_0=2.49543$ the
+rational checks give $x-1/(4x)>2.40056$ and
+$(2/\pi)(1-2e^{-2\pi Y_0})>.6366195$.
+The derivative numerator $1-(\pi/2+2\pi Y^2)e^{-\pi Y}+e^{-2\pi Y}$
+is positive thereafter, so the operator threshold suffices on the
+full ray. This checks only the packet hypothesis of a contour proof.
+
+[The independent radial calculation of Astra 33](../a33/radial.md)
+also uses opposite corners, at threshold $2.40058$.

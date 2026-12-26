@@ -2,7 +2,7 @@
 from trial import *
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import eigsh, spsolve
-def graph(n,k,L,depth=7,slope=3,lower=65):
+def graph(n,k,L,depth=7,slope=3,lower=65,include_rows=False):
  rows=[]
  for j in range(min(k,depth)+1):
   hi=round(L-slope*j)
@@ -16,7 +16,7 @@ def graph(n,k,L,depth=7,slope=3,lower=65):
  def upj(i,j):return (k-j)*(j+k+n-3)*(j+n-4)/(H(i,j)*(2*j+n-4))
  def downj(i,j):return j*(k-j+1)*(j+k+n-4)/(H(i,j)*(2*j+n-4))
  a=np.sqrt(up(i,j)*down(i+1,j))
- b=np.sqrt(upj(i,j)*downj(i,j+1))
+ b=np.sqrt(upj(i,j)*downj(i,np.minimum(j+1,i)))
  I=[[],[]]; W=[]
  for delta,c in (((1,0),a),((0,1),b)):
   nxt=np.array([idx.get((x+delta[0],y+delta[1]),-1) for x,y in rows])
@@ -24,7 +24,7 @@ def graph(n,k,L,depth=7,slope=3,lower=65):
   I[0].extend(ids[m]); I[1].extend(nxt[m]); W.extend(c[m])
  A=coo_matrix((W,I),shape=(len(i),)*2).tocsr()
  D=dim(n,i)+dim(n-2,j)+np.log(H(i,j)/((i+1)*(i+n-3)))
- return A+A.T,D
+ return (A+A.T,D,rows) if include_rows else (A+A.T,D)
 def pp(n,k,L,depth=7,slope=3,lower=65):
  A,D=graph(n,k,L,depth,slope,lower)
  lam,v=eigsh(A, k=1,which='LA',v0=np.ones(len(D)),tol=1e-12)

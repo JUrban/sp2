@@ -114,3 +114,17 @@ $$
  R(1/Z(u))\le R(t_0)+(2m^4+m^2)e^{-mD(u_0)}<2/m.
 $$
 Finally $t_*=1/Z(3/4)=(1+\sqrt2)/3<.81$, and for $0<t\le t_*$ monotonicity gives $R(t)\le G(1/t_*)=t_*^m+R(t_*)$. These estimates contradict $\sup R=1$, proving (1).
+
+## Application and replay
+
+The separate [finite slit theorem](slit.md) uses only the envelope part of (1). Its effective packet step uses [a finite spherical-code estimate](radial.md). The scalar checks use Arb via python-flint. From the project root run
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for proof in a04/check a12/check a14/slit_check a15/check
+do
+  taskset -c 11 venv/bin/python "sprint/$proof.py" || exit 1
+done
+```
+
+[Replay output](replay.log) records the margins at the indicated thresholds. The analytic proofs establish the uniform bounds, including monotonicity beyond those thresholds. These numerical checks do not constitute a formal verification.

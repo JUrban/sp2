@@ -64,13 +64,16 @@ def degree():
         assert k<K
         assert (U*(1+e(7)))**2*cell_square[n]<2**n
         print('Dimension',n,'degree',B,'mixed',k,'below',K)
-    assert 2*(1+rt*(500+12600))<10**5
+    assert 2*(1+rt*(600+12600))<10**5
     assert 3*(1+rt*(10**20+4000))*e(85)<e(50)
     assert 3*(1+rt*(10**15+12600))*e(36)<e(16)
     drift(e(80),e(72),42,e(68))
     assert 2*e(68)+e(85)<e(65)
     drift(e(31),15000*e(31),128,e(22))
     drift(e(31),15000*e(31),21**7,e(7))
+    drift(e(31),15000*e(31),41**7,e(3))
+    assert 86+F(40*15,126-39+15)==F(1562,17)<92
+    assert 80+F(46*9,126-39+9)==F(1349,16)<92
     assert 126*5*20000*e(36)*10**6<2*e(23)
     assert 81*F(399,2)<150**2 and 2*e(23)*150+10**5*e(36)<e(20)
     assert 20*e(20)<e(18)/2

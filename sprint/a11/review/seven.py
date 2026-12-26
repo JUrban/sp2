@@ -19,13 +19,13 @@ def classes(s,fix,labels):
         yield j
 
 
-def cuts(s):
+def cuts(s,m=6):
     # For a proposed smaller side, bound possible future increases to
     # the closed neighborhood using the largest-cost remaining vertex.
     tested=Counter()
     def visit(T,W,I):
         n=len(T)
-        assert n<6 or len(W)>B+n
+        assert n<m or len(W)>B+n
         increase={i:len(s.C[i]-W) for i in I}
         # If even the largest possible new side size cannot accommodate
         # a cost, eliminate that option and recompute.
@@ -34,7 +34,7 @@ def cuts(s):
             keep={i for i in I if increase[i]<=room}
             if len(keep)==len(I):break
             I=keep
-        if n+len(I)<6 or room<0:return
+        if n+len(I)<m or room<0:return
         tested[n]+=1
         for j in classes(s,T,I):
             J={i for i in I if increase[i]<=increase[j]}-{j}

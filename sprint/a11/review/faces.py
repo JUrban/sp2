@@ -93,11 +93,29 @@ class Graph:
         overlap=max(len(A) for A,v in V)
         print('Initial',len(T),'boundary',len(E),'max overlap',overlap,
               'vertices',len(V),'max denom',maxden,flush=True)
+        def tocoef(x):return tuple(a/4 for a in mul(self.dual,x))
+        if self.n==7 and len(T)==3 and len(E) in (56,62):
+            strong=[(A,w) for A,w in V if len(A)>=len(E)+30-71]
+            if len(E)==62:
+                assert len(strong)==len({A for A,w in strong})==12
+                assert all(len(A)==21 and dot(tocoef(w),w)==16 for A,w in strong)
+            else:
+                faces={A for A,w in strong}
+                assert len(faces)==14 and all(len(A)==16 for A in faces)
+                assert all(len(A&B)<=8 for A,B in combinations(faces,2))
+                points={}
+                for A in faces:
+                    group=[w for B,w in strong if A==B]
+                    u,=[w for w in group if dot(tocoef(w),w)==8]
+                    assert all(dot(tocoef(u),w)>=8 for w in group)
+                    points[A]=u
+                for A,B in combinations(faces,2):
+                    t=dot(tocoef(points[A]),points[B])
+                    assert abs(t-4)>1 or (t==4 and len(A|B)==27)
         if threshold:
             faces={A for A,v in V if len(A)>=threshold}
             assert len(faces)==12
             assert all(len(A&B)<threshold for A,B in combinations(faces,2))
-            def tocoef(x):return tuple(a/4 for a in mul(self.dual,x))
             U={}
             for A in faces:
                 group=[v for B,v in V if A==B]

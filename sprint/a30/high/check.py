@@ -121,18 +121,30 @@ def verify(n,old,exe=None):
 
 def match(dims,prior):
     with TABLE.open() as stream:
-        table = list(csv.DictReader(stream))
-    assert [int(r['dimension']) for r in table]==dims
+        reader = csv.DictReader(stream)
+        assert reader.fieldnames==FIELDS
+        rows = list(reader)
+    published = [int(r['dimension']) for r in rows]
+    assert published and published==list(range(280,published[-1]+1))
+    dims = dims or published
+    assert len(set(dims))==len(dims) and set(dims)<=set(published)
+    table = [rows[n-280] for n in dims]
     for n,row in zip(dims,table):
         assert verify(n,prior[n]).items()<=row.items(),n
     print(f'Matched {len(dims)} witness identities and decimal bounds.')
     if (A56/'results.csv').exists():
         with (A56/'results.csv').open() as stream:
             other = list(csv.DictReader(stream))
-        assert [int(r['dimension']) for r in other]==dims
-        for n,r,o in zip(dims,table,other):
+        lookup = {int(r['dimension']): r for r in other}
+        assert len(lookup)==len(other) and set(dims)<=lookup.keys()
+        for n,r in zip(dims,table):
+            o = lookup[n]
             assert all(r[k]==o[k] for k in ('dimension','degree','sha256')),n
             assert r['a06_upper']==o['previous_upper'] and r['a56_upper']==o['upper'],n
+            ratio = Q(r['a06_upper'])/Q(r['a56_upper'])
+            shown = Q(o['improvement'])
+            unit = Q(10)**(Decimal(o['improvement']).adjusted()-9)
+            assert (shown/unit).denominator==1 and 2*abs(ratio-shown)<unit,n
             assert o['improvement']==f"{Decimal(r['a06_upper'])/Decimal(r['a56_upper']):.10g}"
         print(f'Matched {len(dims)} comparison rows.')
 
@@ -141,13 +153,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dims",type=int,nargs="*")
     parser.add_argument("--match",action="store_true",help="Recompute identities and endpoints only")
+    parser.add_argument("--through",type=int,help="Use all dimensions 280 through this dimension")
     opt = parser.parse_args()
     prior = baseline()
-    dims = opt.dims or dimensions()
+    dims = opt.dims
+    if opt.through is not None:
+        assert opt.through>=280 and not dims
+        dims = list(range(280,opt.through+1))
     if opt.match:
-        assert not opt.dims
         match(dims,prior)
         return
+    dims = dims or dimensions()
     with TemporaryDirectory() as temp:
         exe = compile_verifier(temp)
         out = csv.DictWriter(sys.stdout,fieldnames=FIELDS,lineterminator='\n')

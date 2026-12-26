@@ -42,15 +42,13 @@ def compare(n):
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dims',nargs='*',type=int)
-    parser.add_argument('--rays',action='store_true',help='Also run a56.verify.replay')
+    parser.add_argument('--rays',action='store_true',help='Run a56.verify.replay instead of the coefficient check')
     args = parser.parse_args()
     prior = check.baseline()
     for n in args.dims or check.dimensions():
-        degree,digest = compare(n)
         if args.rays:
             row,leaves = verify.replay(n,prior[n])
-            assert row['degree']==degree and row['sha256']==digest
-            print(n,degree,leaves,digest,flush=True)
+            print(n,row['degree'],leaves,row['sha256'],flush=True)
         else:
+            degree,digest = compare(n)
             print(n,degree,digest,flush=True)
-

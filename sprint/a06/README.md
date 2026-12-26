@@ -2,7 +2,7 @@
 
 Multiply a spherical code polynomial by a polynomial whose Gegenbauer coefficients can have either sign. Three applications use different choices of this multiplier.
 
-* In the [asymptotic construction](exponential.md) this gives a factor $e^{-c_\gamma n}$ relative to the Jacobi endpoint bounds for every positive limiting degree ratio $\gamma$. The [explicit estimate](explicit.md) gives $c_\gamma=10^{-9}$ in natural logarithms on $[.060,.078]$, a range covering both the classical projection optimum and the kissing angle. The [finite threshold proof](threshold.md) gives this factor for every $n\ge10^{11}$ with $.060\le k/n\le.078$. The [fixed powers proof](powers.md) includes the elementary linearization identities used in both constructions.
+* In the [asymptotic construction](exponential.md) this gives a factor $e^{-c_\gamma n}$ relative to the Jacobi endpoint bounds for every positive limiting degree ratio $\gamma$. The [explicit estimate](explicit.md) gives $c_\gamma=10^{-9}$ in natural logarithms on $[.060,.078]$, a range covering both the classical projection optimum and the kissing angle. The [finite threshold proof](threshold.md) and [weighted ratio induction](sharper.md) strengthen the factor to $e^{-10^{-8}n}$ for every $n\ge10^{11}$ with $.060\le k/n\le.078$. For the kissing angle this gives a limsup below $.401413531659$ in bits. The [fixed powers proof](powers.md) includes the elementary linearization identities used in both constructions.
 * For **every** $n\ge4096$ the [effective tail](quadratic.md) gives a factor $\min(1/20,300/n,30000000/n^2)$ relative to the ordinary endpoint for every degree $.060n\le k\le.06125n$. The [quintic](tail.md) and [inverse-dimension proof](rate.md) give the first and second terms.
 * In the [finite table](certificates.csv) we certify strict upper bounds on the occupied fraction of **arbitrary** congruent ball packings for $97\le n\le4096$. Every entry improves the corresponding [a03 weighted bound](../a03/certificates.csv). The table and inverse-square arguments are independent of the asymptotic theorem.
 
@@ -72,6 +72,7 @@ venv/bin/python sprint/a06/compare.py
 venv/bin/python sprint/a06/audit.py
 venv/bin/python sprint/a06/explicit.py
 venv/bin/python sprint/a06/threshold.py
+venv/bin/python sprint/a06/sharper.py
 venv/bin/python sprint/a06/tail.py
 venv/bin/python sprint/a06/rate.py
 venv/bin/python sprint/a06/quadratic.py

@@ -106,3 +106,38 @@ $$
 This works also for copies at sufficiently large period.
 
 To see why a single classification on the six sites is impossible, $pq,pr,UV$ are forced N with squares below $1/2$. Hence $qr$ must be I by the three-N sum condition and its unit length. The pairs $pU,pV$ have squares between one and $5/4$, so each is I or N. They cannot both be I by rule 1, and cannot both be N by rule 5 applied to $pUV$. By reflection take $pV$ to be N. In each of $pVq,pVr$ the edge opposite $p$ must be selected by the same three-N sum condition. Now $|V-r|^2<1.09$ forces that pair to be I, whereas $|V-q|^2<1.70$. The three sites $V,q,r$ lie in the open disk centered at $(0,-0.35)$ of radius $1/\sqrt2$, but their triangle has two I edges and sum of squared sides below four, contradicting rule 2. At the same time the full ordinary cell at $p$ has area below $0.49761$ by the linked calculation.
+
+## Groups with no shift tests at all
+
+The automatic gluing theorem has the following additional freedom.
+
+* Among the groups $B_i$ separated by $1.2$, **groups of at most 500 sites need no hypotheses beyond the packing condition**. Continue to require distance at least $1.1$ from the ordinary part $A$.
+* If every group has at most **750 sites**, no group requires any further hypotheses. Here the ordinary part $A$ may still be present.
+* For a finite set $F$ of at most **7400 sites** of arbitrary independent orientations and shifts, the sharp finite assertion $|F|\le 2\,\mathrm{area}(\bigcup_{p\in F}B_{1/\sqrt2}(p))$ holds without extra conditions.
+
+Here is a common argument. Write $U_F(r)=\bigcup_{p\in F}B_r(p)$ and $n=|F|>0$. By the [unconditional cell bound](../../a07/general2/README.md) at commit `2f1062e`, each ordinary cell in the disk of radius $0.55>9011/16384$ has area at least $109/220$. In fact if $k$ sites fail the [nearest-neighbor test](caps/README.md) on $F$, and $j$ of the other sites have the extra empty angle of at least three radians, then
+$$
+ \mathrm{area}(U_F(0.55))\ge n/2-k/220+j/100.
+$$
+Sites with fewer than two neighbors below one may be included in $j$, using $C(1/2)<\pi/4-0.51$. By the planar Brunn–Minkowski inequality and $U_F(r)=U_F(0.55)+B_{r-0.55}(0)$ for $r>0.55$,
+$$
+ \sqrt{\mathrm{area}(U_F(r))}
+ \ge \sqrt{n/2-k/220+j/100}+\sqrt\pi(r-0.55).
+$$
+Thus the sharp area $n/2$ follows when
+$$
+ 0.00323\max(0,k-2.2j)\le \sqrt{\pi n}(r-0.55),
+$$
+by rationalizing the difference of the two square roots and using $1/(220(\sqrt{1/2}+\sqrt{109/220}))<0.00323$. Even with $k=n,j=0$ the condition holds in each row below, directly by squaring with $\pi>3.14$.
+
+| Maximum $n$ | Radius $r$ |
+|---|---|
+| 500 | 0.5908 |
+| 750 | 0.6 |
+| 7400 | $1/\sqrt2$ |
+
+For the first two rows assign weight two throughout $U_F(r)$ for each such group. These unions are disjoint up to boundaries between distinct groups since $2r\le1.2$. They are disjoint from the ordinary clipped cells of $A$ since $r+0.5\le1.1$. In the first row they are also disjoint from the twofold regions of the remaining groups. Indeed $r+D<1.2$, and the midpoint of any listed edge in another group at distance at least $1.2$ from $F$ has squared distance from every site in $F$ at least
+$$
+ 1.44-X/4=0.94+t^2>(0.5908+t)^2,\qquad t=\sqrt{1/2-X/4}\le1/2.
+$$
+This proves the claims. For the infinite-set applications one can always use the cardinality bounds on arbitrary finite subsets of the indicated groups. The more flexible $k,j$ test suffices when it holds on each group piece in growing windows, or when applied to whole groups of uniformly bounded diameter with a bounded enlargement of the windows.

@@ -141,7 +141,7 @@ def errors():
         assert T>0
         print("floor on H_F, H_T", F,T)
         if price:
-            U = T*3*(1-d/2)-D*(1-4*(1-d/2))
+            U = T*3*(1-d/2)-D*(1-4*(1-d/2)+k/d)
             assert U>0
             print("floor on H_P", U)
     target=Q(626674972,10**9)

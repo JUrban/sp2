@@ -4,7 +4,7 @@ from time import perf_counter as clock
 def tryone(lo,hi,large=False,batch=11,debug=False):
     n=(lo+hi)//2
     args=recipe(n,large)
-    args[9]=300
+    args[9]=-350 if not large else -480
     args=[float(z) if isinstance(z,float) else int(z) for z in args]
     st=clock()
     row=witness(lo,hi,args,round(.36*n**(1/3)),batch,1,debug)

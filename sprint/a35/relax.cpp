@@ -23,6 +23,8 @@ extern "C" int relax(int n, int N, int *rows, int *index, double *weight,
  int ne=w.size();
  double best=-1e30;
  vector<double> champ(z,z+N);
+ const bool last=maxit<0;
+ if(last)maxit=-maxit;
  for(int t=0;t<maxit;t++){
    // extrapolate and normalize
    double norm=0.,beta=t<3?0.:momentum;
@@ -76,7 +78,7 @@ extern "C" int relax(int n, int N, int *rows, int *index, double *weight,
       z[i]=x[i]*inv;
    }
  }
- std::copy(champ.begin(),champ.end(),z);
+ if(!last)std::copy(champ.begin(),champ.end(),z);
  return 0;
 }
 

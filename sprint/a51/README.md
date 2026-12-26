@@ -339,3 +339,35 @@ Cauchy–Schwarz in the mixed identity gives the claimed estimate
 in $4\to4$ with $8000^{1/4}<10$ by $2a\ell=|z-i|^2$.
 Since $A_z^*=\overline{A_z}$, the spectral radius of $A_z^* A_z$
 is at most $\|A_z\|_{4\to4}^2$, proving the result.
+
+## Sharper thresholds using the same packet
+
+The proof above and [check.py](check.py) also give three variants.
+In each case use the classical rows through $.52$. Every new
+nonclassical cap uses the same $w,\eta,\epsilon,\sigma$ and the
+same dimension and residue estimates, with its own vectors specified
+in the script.
+
+| $D_0$ | subsequent cap inputs | final saving above $2\cdot10^{-6}$ |
+|---:|---|---:|
+| 2.13424 | classical $.583$ | $>2.33\cdot10^{-6}$ |
+| 2.12471 | one row at $.6920375$, error $.00215$ | $>3.69\cdot10^{-6}$ |
+| 2.12112 | $.65,.75$ and five more three-row caps below | $>2.93\cdot10^{-7}$ |
+
+The one-row variant takes $(a,b)=(.10565,.005)$ from
+[the path proof](../a26/README.md#4-one-row-cap-estimate). The
+additional three-row caps are as follows.
+
+| $R$ | $e$ |
+|---:|---:|
+| .80 | .000206 |
+| .82 | .000167 |
+| .828 | .000154 |
+| .831 | .0001495 |
+| .832 | .000148 |
+
+For $D_0=2.12112$ the finite cap intervals now use the same upper
+bound $-2\cdot10^{-6}$ as the infinite interval. The tangent tests
+remain valid since $Y(h_0+k_0)<1$ even at $.832$, and all the radial
+prefactors together are still below $10^9m^5$. Thus the bound on
+the middle integrand and the rest of the proof apply without change.

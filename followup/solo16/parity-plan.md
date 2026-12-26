@@ -34,3 +34,7 @@ To check, sum the lower bounds for $F$ and use the parity inequalities on $W$. E
 ## Tests
 
 Start with two to four radial basis functions in the extra variable $s-1$, degrees 6 to 10 on the sphere and exchange samples on the pair inequalities. Try subsets of the new corrections and compare to 0.018294781946800. Check any fitted kernel on **whole** pair regions before drawing conclusions. Search uses floating point with independent exact verification to follow. Candidate ways to obtain $M(a)$ include projecting the possible $b$ vectors perpendicular to the short line and using an antipodal spherical bound. Their squared lengths are at most $4+4T-a$ and $|v\cdot w|\le T$.
+
+## First full-domain check
+
+The correction from the longer line applies whenever $a<2$, including the positive range of $W(b)$. Use $H(b)-W(b)$ in every such pair **in addition to** its charge. This difference is nonpositive by the one-variable comparison, since $b>2>1+T$. It can be taken once per long line, because the class contains at most one line below 2. Thus include both terms on overlap. No allowance is taken for $a=2$. In joint_check.py the kernel called $K$ equals $-F$ above. The first certificate has no pair charge and uses just the independent first weight. The new partner correction alone gives an upper comparison below 0.016177737104277.

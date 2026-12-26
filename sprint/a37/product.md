@@ -17,21 +17,21 @@ We replace the quartic correction in [Astra 42's coefficient method](../a42/quar
 Take $k=\lfloor .999999m\rfloor$, $\alpha=k/m$, $p_0=\alpha/(1+\alpha)$. For the exact rational triples $(a_j,b_j,c_j)$ of [model.py](model.py), with the first weight replaced there by the solution of a single linear equation, put
 $$
  Q_j(r)=\frac{(r-a_j)^2+b_j^2}{(1/2-a_j)^2+b_j^2},\quad
- N_j=\lceil c_j m\rceil,\quad u_j=N_j/m,
+ N_j=\lceil c_j m\rceil,\quad \nu_j=N_j/m,
  \qquad
  P(z)=\prod_j Q_j(z/(2p_0))^{N_j}.
 $$
-The equation sets $L'(1/2)=0$ for $L(r)=\sum_j c_j\log Q_j(r)$. We will use the following facts for all real $r\ge0$, with $J(r)=\sum_ju_j\log Q_j(r)$ and $u=1-\cos\theta$:
+The equation sets $L'(1/2)=0$ for $L(r)=\sum_j c_j\log Q_j(r)$. We will use the following facts for all real $r\ge0$, with $J(r)=\sum_j\nu_j\log Q_j(r)$ and $u=1-\cos\theta$.
 $$
  \begin{split}
  &L(r)\ge0,\qquad m J(r)\ge-14,\qquad
- 0<\sumu_j<.25,\qquad -1<rJ'(r)<.95,\\
- &\sum_ju_j\log |Q_j(r e^{i\theta})|-J(r)
+ 0<\sum\nu_j<.25,\qquad -1<rJ'(r)<.95,\\
+ &\sum_j\nu_j\log |Q_j(r e^{i\theta})|-J(r)
  \le (.99-rJ'(r))u. \tag{1}
  \end{split}
 $$
 
-The [directed checks](positive.py) use Arb at 128 bits. The inputs satisfy $0<a_j<1.6$, $0<b_j<1$, $a_j/b_j<15.5$. For $r\ge3$ each $Q_j(r)\ge1$. On $[.499,.501]$ one checks $L''>0$ using $L(1/2)=L'(1/2)=0$ to infer $L\ge0$. Other intervals in $[0,3]$ use direct positivity or the center value with a first derivative bound. Since $0\le N_j-c_jm<1$, the lower bound on $mJ$ follows from $\sum_j\log\min Q_j>-14$. The intervals for $u_j$ include the full rounding error.
+The [directed checks](positive.py) use Arb at 128 bits. The inputs satisfy $0<a_j<1.6$, $0<b_j<1$, $a_j/b_j<15.5$. For $r\ge3$ each $Q_j(r)\ge1$. On $[.499,.501]$ one checks $L''>0$ using $L(1/2)=L'(1/2)=0$ to infer $L\ge0$. Other intervals in $[0,3]$ use direct positivity or the center value with a first derivative bound. Since $0\le N_j-c_jm<1$, the lower bound on $mJ$ follows from $\sum_j\log\min Q_j>-14$. The intervals for $\nu_j$ include the full rounding error.
 
 For the angular inequality define $w=a_j^2+b_j^2$ and
 $$
@@ -39,7 +39,7 @@ $$
 $$
 Then $|Q_j(r e^{i\theta})|^2/Q_j(r)^2=1+uK_j(r,u)$. The script uses rectangles in $t=r/(1+r)$ and $u$ on $[0,1]\times[0,2]$, clearing denominators in $t$. It bounds
 $$
- r J'(r)+\sum_j \frac{u_j}2\frac{\log(1+uK_j(r,u))}u
+ r J'(r)+\sum_j \frac{\nu_j}2\frac{\log(1+uK_j(r,u))}u
 $$
 from above by replacing $K_j$ by its interval upper bound, then using the lower endpoint of $u$ in the quotient. This is valid since $\log(1+uK)/u$ is decreasing for fixed $K$ on its domain, with value $K$ at zero. At a zero of a factor the angular inequality holds by continuity in exponential form. It checks the bounds on $rJ'$ on the same rectangles. The replay uses 80 real intervals and 11079 rectangles.
 
@@ -56,8 +56,8 @@ $$
 $$
 By (1), $|U|\le e^{-.009 m(1-\cos\theta)}$. Near zero take $f=m^{-1}\log U$ with $f(0)=f'(0)=0$. To obtain the finite threshold use the [direct root estimate](../a51/quartic.md#positivity-estimate) as follows. For either root $v=a_j\pm i b_j$ we have $r/|r-v|\le\sqrt{1+(a_j/b_j)^2}<16$. Thus on the real interval $|\theta|\le100/\sqrt m\le10^{-5}$, putting $w=r e^{i\theta}$ and $d_j=1.001\sqrt{1+(a_j/b_j)^2}$ gives $|w/(w-v)|\le d_j$. The logarithmic derivative is $i p$, with $p=w/(w-v)$ satisfying $p'=ip(1-p)$. Consequently
 $$
- |f''|\le 2+\sum_j 2u_j d_j(1+d_j)<10,\qquad
- |f'''|\le 2+\sum_j 2u_j d_j(1+d_j)(1+2d_j)<77
+ |f''|\le 2+\sum_j 2\nu_j d_j(1+d_j)<10,\qquad
+ |f'''|\le 2+\sum_j 2\nu_j d_j(1+d_j)(1+2d_j)<77
 $$
 by [positive.py](positive.py). Since $f''(0)$ is real, the phase at $\theta=t/\sqrt m$ for $|t|\le100$ is bounded in absolute value by $77|t|^3/(6\sqrt m)<1.29$. Thus the real part is positive there, exceeding $.65$ for $|t|\le.2$ by the second derivative bound and the much smaller phase there. On $100\le |t|\le\pi\sqrt m$ the absolute value is bounded by $e^{-.0018t^2}$ with integral below $.001$. The normalized integral in $d\theta/(2\pi)$ is real and at least $.001/\sqrt m$. Restore the factor $P(2p_0r)e^{2p_0rY}(2p_0r)^{-k}$, use $P(2p_0r)\ge e^{-14}$, and apply $Y^k/k!\le e^{2p_0rY}(2p_0r)^{-k}/\sqrt m$ by Stirling's bound. This proves (2).
 
@@ -76,7 +76,7 @@ $$
 $$
 This follows as in [the quartic argument](../a42/quartic.md#fourier-estimates). For a Cauchy contour around zero in $\Re z<1$ put
 $$
- W=-H(\alpha)-\alpha\log |z|-\log|1-z|+\sum_ju_j\log|Q_j(z/(2p_0))|,
+ W=-H(\alpha)-\alpha\log |z|-\log|1-z|+\sum_j\nu_j\log|Q_j(z/(2p_0))|,
  \qquad C=s\Re(1/(1-z)).
 $$
 The integral estimate for $|\psi|$ is $5\sqrt m\int e^{m(W-CR)} |dz|/(2\pi|z|)$.
@@ -84,7 +84,7 @@ The integral estimate for $|\psi|$ is $5\sqrt m\int e^{m(W-CR)} |dz|/(2\pi|z|)$.
 For $R\le.45$ take $z=p_0 e^{i\theta}$, $u=1-\cos\theta$ and $J_0=2\alpha(1+\alpha)$. We have
 $$
  W+R(c-C)\le
- -\tfrac12\log(1+J_0u)+\frac12\sum_ju_j\log(1+uK_j(1/2,u))
+ -\tfrac12\log(1+J_0u)+\frac12\sum_j\nu_j\log(1+uK_j(1/2,u))
  +\frac{.45c\alpha(1+2\alpha)u}{1+J_0u}\le-.1u.
 $$
 The [interval check](angular.py) divides through by $u$, applying the same monotonicity of the logarithmic quotient as above, now also at the upper endpoint for the negative term. Thus $|\psi|\le 10e^{-mcR}$, by $1-\cos\theta\ge2\theta^2/\pi^2$ on $[-\pi,\pi]$ and Gaussian integration.
@@ -119,4 +119,5 @@ The low contour theorem applies since $q_0>.6366$ and subtracting the unit diago
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 taskset -c 11 venv/bin/python -B sprint/a37/positive.py
 taskset -c 11 venv/bin/python -B sprint/a37/angular.py
+taskset -c 11 venv/bin/python -B sprint/a37/gain.py
 ~~~

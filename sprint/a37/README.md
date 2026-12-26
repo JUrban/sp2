@@ -1,4 +1,8 @@
-# Breaking the absolute packet determinant threshold with Hermite overlaps
+# Two packet improvements
+
+The [product correction](product.md) gives the stronger result using the sheared Laguerre construction, covering unit-circle ratios from $2.070$ with a finite packing gain of $1.62355\cdot10^{-6}$ from dimension $2\cdot10^{14}$. The [optional numerical search](search.py) produces the polynomial parameters. The exact verifiers use only python-flint.
+
+## Breaking the original absolute packet determinant threshold with Hermite overlaps
 
 For every integer $n=2m\ge 2\cdot10^{24}$, the [localized contour theorem](../lead/exponent/finite.md) gives
 $$

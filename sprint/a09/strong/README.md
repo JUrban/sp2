@@ -66,7 +66,7 @@ All are strictly negative. Pairs of neighbors whose connecting edge is missing c
 
 ## Proof checks
 
-The proof reads the dyadic witnesses in [certificates](certificates). The C11 verifier of Kremer and Calistra Labs in the pinned [SpherePackings checkout](../../../external/alexlegeartis_SpherePackings/research/nested_counts_37_20261225/calistra) checks nonnegative \(a_k\), the \(G_k\) by exact rational factorization and the 3D sign by Bernstein subdivision on the full Gram domain. That program also imposes a separate 1D test which is unnecessary for our argument. In the copy sent to the C program the script sets \(b_{00}=2^{58}\), \(b_{01}=-2\). These entries are absent from all three checks used here. The C program's numerical bound for this auxiliary input is discarded. The [Python checker](certificate.py) verifies the original \(B\) exactly and computes the true pair polynomial and \(N\) with rational arithmetic. It proves all interval signs by exact Bernstein coefficients on subintervals and uses Arb balls for the square-root endpoints. The average degree bound is rounded up to a multiple of \(10^{-6}\).
+The proof reads the dyadic witnesses in [certificates](certificates). The C11 verifier of Kremer and Calistra Labs in the pinned [SpherePackings checkout](../../../external/alexlegeartis_SpherePackings/research/nested_counts_37_20261225/calistra) checks nonnegative \(a_k\), the \(G_k\) by exact rational factorization and the 3D sign by Bernstein subdivision on the full Gram domain. That program also imposes a separate 1D test which is unnecessary for our argument. In the copy sent to the C program the script sets \(b_{00}=2^{58}\), \(b_{01}=-24\) for \(b_{11}>4\cdot10^{-15}\), or \(b_{01}=-2\) otherwise. These entries are absent from all three checks used here. The C program's numerical bound for this auxiliary input is discarded. The [Python checker](certificate.py) verifies the original \(B\) exactly and computes the true pair polynomial and \(N\) with rational arithmetic. It proves all interval signs by exact Bernstein coefficients on subintervals and uses Arb balls for the square-root endpoints. The average degree bound is rounded up to a multiple of \(10^{-6}\).
 
 For the radial and angular packing step the script calls the [earlier packing verifier](../replay.py) and [radial checks](../../../bounds/verify.py) with these average degree bounds. Every charge \(D\ge0\) contributes \(D/N\) to the allowance within its shell and costs at most \(D\) per site after averaging. Everything else in the [unrestricted density proof](../README.md) applies unchanged. No numerical optimizer is invoked in replay.
 
@@ -99,3 +99,23 @@ The script rounds \(H\) upwards to the next multiple of \(10^{-6}\) when necessa
 
 These effective denominators need only satisfy the displayed **coupled** inequalities. For the radial proof, start with multipliers \(u_i=D_i/H_i\), where \(D_i\ge0\) are the costs. Process shells from largest cutoff to smallest. Require the current \(u_i\ge0\) and use that multiple of its inequality. For an inner index \(j\) subtract \(a_i u_i\) from the still unused \(u_j\). After all steps the coefficients on \(E[M_i-H_i]\) sum to their initial values. Thus \(E\sum_i D_iM_i/H_i\le\sum_i D_i\), exactly the total radial charge needed in the packing argument.
 
+
+## Power weights and variance
+
+The optional `weighted` entries are independent wide-shell allowances. Their costs follow the ordinary shell costs. This extends [a19's power-weighted BV3 construction](../../a19/bv3/README.md) using the variance improvement proposed by a02. At each center retain each neighbor independently with probability \(r_i=v_i^{-k}\), with \(v_i\) its normalized squared distance below the entry's cutoff. Write \(W=\sum r_i\), \(V=\sum r_i(1-r_i)\), and \(M\) for the random degree. Then \(\mathbb E M^2=W^2+V\).
+
+Use the same BV3 inequality on the retained neighbors. For each nonconstant harmonic term there is a stronger direct estimate
+\[
+ \sum_{i\ne j} r_i r_j P_d^n(x_{ij})\ge-\sum_i r_i^2=-W+V
+\]
+by positive semidefiniteness on the full neighbor set. This gains \(a_d V\) compared with taking the expectation of the unweighted estimate. Consequently
+\[
+ \sum_{i\ne j}r_i r_j p(x_{ij})
+ \ge W^2-NW+\bigl(1+\textstyle\sum a_d\bigr)V.
+\]
+Here \(N\) includes upward rounding, and the extra positive semidefinite matrix term is discarded as before. On summing over sites, the left side is nonpositive by the [weighted triangle proof](../../a19/bv3/triangle.py). Specifically each connected triangle with squared lengths \(a,b,d\) contributes a positive factor times \(a^kp(x_a)+b^kp(x_b)+d^kp(x_d)\), and a missing opposite edge still has cosine at most \(1/2\). The [power checker](power.py) calls the exact sign routines from [a19](../../a19/bv3/weighted.py). Bounding \(W^2\) below by \(2NW-N^2\) proves that the average sum over neighbors of
+\[
+ r+\gamma r(1-r),\qquad r=v^{-k},\quad
+ \gamma=(1+\textstyle\sum a_d)/N
+\]
+is at most \(N\). For an entry with `variance` false the nonnegative variance correction is simply dropped. For each wide-shell cost \(D\) we therefore add \(D[r+\gamma r(1-r)]/N\) to the radial allowance below the cutoff. The radial checker evaluates this expression and its derivative on closed intervals by Arb. The cost in the final numerator remains \(D\). The coupled step proof is unchanged, and the two types of allowance can be used together.

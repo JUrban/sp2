@@ -24,7 +24,8 @@ def mesh(c,m):
     return np.unique(np.stack(np.broadcast_arrays(u[ok,None],v[ok,None],w),axis=2).reshape(-1,3),axis=0)
 
 class BV:
-    def __init__(self,n,d,c,kmax,reg,tm,pm):
+    def __init__(self,n,d,c,kmax,reg,tm,pm,weighted=False):
+        self.weighted=weighted
         self.n,self.d,self.c,self.kmax,self.reg=n,d,c,min(kmax,d),reg
         self.tm,self.pm=tm,pm
         self.blocks=[]
@@ -98,6 +99,7 @@ class BV:
         return r
 
     def cyc(self):
+        if self.weighted: return self.pair(np.array([.5]))
         T=.5/(1-self.c)
         x=np.linspace(1,T,9)
         u,v=np.triu_indices(len(x))
@@ -182,11 +184,11 @@ class BV:
             vmax=self.scan(K,new).max(initial=-1)
             print(it,'new',len(new),vmax,'pairs',len(x),vo,'total',round(time.time()-start,1),flush=True)
             tx=np.unique(np.vstack([tx[y>2e-6],new]),axis=0)
-            np.savez(out,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
+            np.savez(out,weighted=self.weighted,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
             if stop>0 and max(vmax,vo)<stop:break
             if vmax<-self.tm*.03 and vo<-self.pm*.5:
                 w=export(out+'.npz',out+'.json',basis=self)
-                check_pair(w)
+                if not self.weighted: check_pair(w)
                 Path(out+".tmp").write_text(triple_input(w))
                 test=subprocess.run([HERE/"bv3","--cert",out+".tmp"],capture_output=True,text=True)
                 print(test.stdout.strip(),flush=True)
@@ -210,6 +212,7 @@ if __name__=="__main__":
     p.add_argument('--pm',type=float,default=2e-5)
     p.add_argument('--steps',type=int,default=40)
     p.add_argument('--seed')
+    p.add_argument('--weighted',action='store_true')
     p.add_argument('--stop',type=float,default=0)
     args=vars(p.parse_args())
     call=[args.pop(k) for k in ('out','seed','steps','stop')]

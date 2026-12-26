@@ -66,7 +66,7 @@ def verify(n,exe):
         alpha=[]
         constraints=compact(w['caps'],w['shells'],n,exe,alpha)
         assert not w['prior_counts']
-        coupled_weights(w['costs'],w['shells'],constraints,alpha)
+        coupled_weights(w['costs'][:len(alpha)],w['shells'],constraints,alpha)
     else:
         constraints=[cap(x,n,exe) for x in w['caps']]
     if w['prior_counts']:
@@ -76,7 +76,13 @@ def verify(n,exe):
     print('effective denominators',constraints,flush=True)
     model=angular(w)
     ctx.prec=768
-    den,pairs=radial(w,model,constraints)
+    if 'weighted' in w:
+        import power
+        extra=power.weighted_caps(w['weighted'],n,exe)
+        ctx.prec=768
+        den,pairs=power.radial(w,model,[(t,m,0,Q(0)) for t,m in constraints]+extra)
+    else:
+        den,pairs=radial(w,model,constraints)
     old=ref.read(HERE.parent/f'certificates/d{n}.json')
     upper=ref.rational(w['upper'])
     assert 0<den<arb(upper) and upper<ref.rational(old['upper'])

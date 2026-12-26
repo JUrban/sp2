@@ -6,6 +6,7 @@ import math
 import json
 from fractions import Fraction as F
 HERE=Path(__file__).resolve().parent
+A09=HERE.parent
 sys.path.insert(0,str(HERE.parent))
 import radial as rd
 from replay import kernel,Q,angular,radial,ref,counts,ctx,arb

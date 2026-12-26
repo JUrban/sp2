@@ -121,7 +121,7 @@ def triple_input(w):
     b=w['b']
     a,d,e=[number(b[k]) for k in ('b00','b01','b11')]
     assert a>=0 and e>=0 and a*e>=d*d
-    f=dict(b,b00=[float(2**58).hex(),float(0).hex()],b01=[float(-2).hex(),float(0).hex()])
+    f=dict(b,b00=[float(2**58).hex(),float(0).hex()],b01=[float(-24 if e>dyad(4e-15) else -2).hex(),float(0).hex()])
     return json.dumps(dict(w,b=f),separators=(',',':'))+'\n'
 
 

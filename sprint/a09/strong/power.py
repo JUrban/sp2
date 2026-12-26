@@ -1,0 +1,55 @@
+"""Weighted BV3 transfer with deterministic harmonics and Bernoulli variance."""
+from certificate import HERE, Q, number, arb, ctx
+import sys
+sys.path.append(str(HERE.parents[1]/'a19/bv3'))
+from weighted import weighted_pair
+
+def weighted_caps(rows,n,exe):
+    from strong_verifier import triple,round_up
+    out=[]
+    for row in rows:
+        assert set(row)=={'cap','power','variance'} and type(row['variance']) is bool
+        w,k=row['cap'],row['power']
+        assert type(k) is int and k>0
+        triple(w,n,exe)
+        t,M=round_up(*weighted_pair(w,k))
+        g=(1+sum(map(number,w['a'])))/M if row['variance'] else Q(0)
+        assert 0<=g<=1
+        out.append((t,M,k,g))
+    return out
+
+
+def radial(r, model, constraints):
+    """Adapt bounds/verify.radial, allowing several weights on the same cutoff."""
+    from replay import ref
+    n = r['n']
+    X, Y, j, outer, B, _ = model
+    assert len(r['costs']) == len(constraints)
+    paid = [(t, m, k, g, Q(cost)) for (t, m, k, g), cost in zip(constraints, r['costs'])]
+    assert all(1 < t < 1+X[-1] and m > 0 and k >= 0 and cost >= 0
+               for t, m, k, g, cost in paid)
+    amp, s, C = (Q(r[key]) for key in ('amplitude', 's0', 'C'))
+    assert min(amp, s, C) > 0 and len(r['laguerre']) >= 2
+    P, H = ref.base.polynomials(n, list(map(Q, r['laguerre'])))
+    assert P(0) > 0 and H(0) > 0
+    ref.base.ray(H, Q(0))
+    ref.base.ray(-P, s*(1+X[-1]))
+    checks = 0
+    for i, (l, u, intercept, slope) in enumerate(ref.base.segments(X, Y)):
+        a, b = (1, 1) if i < j else outer
+        cuts = sorted({1+l, 1+u} | {t for t, _, _, _, _ in paid if 1+l < t < 1+u})
+        for lo, hi in zip(cuts, cuts[1:]):
+            rates = [(arb(cost/(C*m)), k, arb(g)) for t, m, k, g, cost in paid if lo < t]
+            def allowance(v):
+                g = amp*(-intercept-slope*(v-1)).exp()
+                h = (2*a-b*g)*g/B
+                hp = -2*slope*g*(a-b*g)/B
+                for d, k, gamma in rates:
+                    z = v**(-k)
+                    h += d*z*(1+gamma*(1-z))
+                    hp -= k*d*z*(1+gamma*(1-2*z))/v
+                return h, hp
+            checks += ref.base.pair(P, s, C, allowance, lo, hi)
+    total = P(0)+C+sum(D for _, _, _, _, D in paid)
+    den = arb(total/H(0))*(arb(s)/8)**(arb(n)/2)/(1+arb(n)/2).gamma()
+    return den, checks

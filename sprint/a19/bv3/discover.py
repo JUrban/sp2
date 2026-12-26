@@ -181,10 +181,14 @@ class BV:
             ax=a['tx']
             if self.trim:
                 ax=ax[::max(1,len(ax)//(self.trim//2))]
-            if self.c>float(a['c']):
+            if self.weighted and self.c>=float(a['c']):
+                # Keep the inner contacts at their original angles.
+                _,idx=np.unique(ax.round(2),axis=0,return_index=True)
+                ax=ax[idx]
+            elif self.c>float(a['c']):
                 ax=np.cos(np.arccos(ax.clip(-1,float(a['c'])))*np.arccos(self.c)/np.arccos(float(a['c'])))
             tx,px=np.vstack([tx,ax]),np.unique(np.r_[px,a["px"]])
-        for it in range(steps):
+        for it in range(steps+(12 if self.weighted else 0)):
             z,K,y=self.solve(tx,px)
             v=self.eval_pair@z+1
             idx=np.where((v[1:-1]>=v[:-2])&(v[1:-1]>=v[2:])&(v[1:-1]>-self.pm*.98))[0]+1
@@ -199,6 +203,8 @@ class BV:
                 idx=idx[np.argsort(y[idx])[-self.trim:]]
             tx=np.unique(np.vstack([tx[idx],new]),axis=0)
             np.savez(out,weighted=self.weighted,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
+            if self.weighted and it+1>=steps and max(vmax,vo)<3e-4:
+                break
             if vmax<-self.tm*.03 and vo<-self.pm*.5:
                 w=export(out+'.npz',out+'.json')
                 self.check(w)

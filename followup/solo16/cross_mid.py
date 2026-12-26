@@ -61,6 +61,17 @@ def check_poly(p,a,b):
 def angles(base,w,h,edges,B):
     layers=[]
     cache={}
+    guard=Q(w.get('guard',w['h']))
+    if 'parts' in w:
+        assert w.get('projected') and h<=guard and guard<1
+        tables=[[Q(q) for q in r] for r in w['fees']]
+        points=list(map(Q,w['parts']))
+        assert points[0]==0 and points[-1]==h and len(tables)+1==len(points)
+        assert all(j<i for i,j in zip(points[1:],points))
+        assert all(len(rr)+1==len(edges) and min(rr)>=0 for rr in tables)
+    else:
+        assert guard==h
+    subtract={}
     projected=w.get('projected',False)
     assert type(projected) is bool
     angular_sum={}
@@ -101,7 +112,7 @@ def angles(base,w,h,edges,B):
             sphere.weighted_triangle(p,k,T,f)
             sphere.strictly_positive(f,Q(-1),c)
             pts=[1-x/2 for x in edges]
-            sphere.strictly_positive((1-(1+h)**(-k))*f-2*p,pts[-1],pts[0])
+            sphere.strictly_positive((1-(1+guard)**(-k))*f-2*p,pts[-1],pts[0])
             check_poly(-p,pts[0],Q(1,2))
             check_poly(-p,Q(-1),pts[-1])
             if not projected:
@@ -114,7 +125,8 @@ def angles(base,w,h,edges,B):
         assert price>=0
         contributions.append((T,k,price*(2*m-N),price*A,price*J))
         if projected:
-            assert 1+h<T
+            assert 1+guard<T
+            subtract[k]=subtract.get(k,0)+price*f
             angular_sum[k]=angular_sum.get(k,0)+price*p
         constant+=price*m**2
         total+=price
@@ -126,6 +138,10 @@ def angles(base,w,h,edges,B):
     if projected:
         floor=min(angular_sum)
         d=max(angular_sum)-floor
+        if 'parts' in w:
+            assert total>0
+            test_bands(angular_sum,subtract,total,edges,points,guard,tables)
+            return contributions,constant,total,layers
         t=1/(1+h)
         assert total>0
         for i in range(d+1):
@@ -139,10 +155,33 @@ def angles(base,w,h,edges,B):
         print('Angular sum PASS',d+1,flush=True)
     return contributions,constant,total,layers
 
+def test_bands(P,F,total,e,levels,guard,fees):
+    k0=min(P)
+    n=max(P)-k0
+    def terms(a,b):
+        hi=1/(1+a)
+        lo=1/(1+b)
+        for i in range(n+1):
+            q=0
+            for k in P:
+                j=k-k0
+                factor=sum(comb(j,r)*Q(comb(i,r),comb(n,r))*lo**(j-r)*(hi-lo)**r
+                           for r in range(min(i,j)+1))
+                q+=factor*(P[k]+(hi**k-1)*F[k]/2)
+            yield hi**k0*q
+    if guard>levels[-1]:
+        for q in terms(levels[-1],guard):
+            check_poly(-q,1-e[-1]/2,1-e[0]/2)
+    for a,b,limits in zip(levels,levels[1:],fees):
+        for q in terms(a,b):
+            for x,y,z in zip(e,e[1:],limits):
+                check_poly(z*total-q,1-y/2,1-x/2)
+    print("Rational excess bands PASS",len(fees),flush=True)
+
 def verify(w):
     base={} if all('cap' in q for q in w['caps']) else json.loads((HERE.parent/'d16/refined.json').read_text())
     e=list(map(Q,w['edges']))
-    b=list(map(Q,w['fees']))
+    b=list(map(Q,w['fees'][0] if 'parts' in w else w['fees']))
     h=Q(w['h'])
     assert h>0 and min(b)>=0 and len(b)+1==len(e)
     assert all(x<y for x,y in zip(e,e[1:])) and e[-1]<4
@@ -169,7 +208,18 @@ def verify(w):
         cnt+=line.pair(P,s,Q(1),allowance,a,d)
     print("Rays and short segments PASS",cnt,flush=True)
     cnt=0
-    for a,d,fee in zip(e[:-1],e[1:],b,strict=True):
+    if 'parts' in w:
+        points=list(map(Q,w['parts']))
+        for low,high,table in zip(points,points[1:],w['fees']):
+            for x,y,val in zip(e,e[1:],table):
+                if not Q(val):continue
+                a=x*(8+4*low-low*low)/8
+                stop=y*(1+high/2)
+                if y<2:stop+=(2-y)*high**2/8
+                assert stop>a>=x
+                price=arb(-mult*Q(val)*bound(a,h,15))
+                cnt+=line.pair(P,s,Q(1),lambda v:(price,arb(0)),a,stop)
+    for a,d,fee in ([] if 'parts' in w else zip(e[:-1],e[1:],b,strict=True)):
         if not fee:continue
         if w.get('projected',False):
             price=arb(-mult*fee*bound(a,h,15))

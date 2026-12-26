@@ -167,7 +167,16 @@ def check(w):
     base=source() if any('cap' not in r for r in w['caps']) else None
     h=Q(w['h'])
     xs=list(map(Q,w['edges']))
-    fees=list(map(Q,w['fees']))
+    guard=Q(w.get("guard",w["h"]))
+    levels=list(map(Q,w.get("parts",[])))
+    if levels:
+        assert shared
+        import bands
+        tables=[list(map(Q,v)) for v in w["fees"]]
+        fees=tables[0]
+    else:
+        assert h==guard
+        fees=list(map(Q,w['fees']))
     assert 0<h<1 and 1<xs[0]<xs[-1]<4
     assert all(x<y for x,y in zip(xs,xs[1:]))
     assert len(fees)==len(xs)-1 and min(fees)>=0
@@ -192,12 +201,12 @@ def check(w):
             if key not in seen:
                 if 'cap' in row:check_kernel(cap,exe)
                 else:check_source(cap,16,exe,k,True,shift)
-                parts=cap_signs(p,f,c,T,k,h,xs,[] if shared else fees)
+                parts=cap_signs(p,f,c,T,k,guard,xs,[] if shared else fees)
                 print('Modified cap PASS',approx(c),'N',approx(N),'A',approx(A),'signs',parts,flush=True)
                 seen.add(key)
             if shared:
-                assert 1+h<T
-                aggregate.append((k,alpha,p))
+                assert 1+guard<T
+                aggregate.append((k,alpha,p,f) if levels else (k,alpha,p))
             if 'layer' in row:
                 from layer_sign import signs
                 B,eta,norm=signs(row['layer'],a,p,f,k,T)
@@ -205,7 +214,9 @@ def check(w):
             paid.append((T,k,alpha*(2*M-N+A),alpha*(J-A),-alpha*J))
             weight+=alpha
             cost+=alpha*M*M
-    if shared:
+    if levels:
+        bands.verify(aggregate,h,guard,xs,levels,tables)
+    elif shared:
         polys=combined(h,aggregate)
         pieces=0
         for g in polys:
@@ -232,7 +243,10 @@ def check(w):
         pieces+=interval(P,s,l,u,costs)
     print("Short edges PASS",pieces,flush=True)
     pieces=0
-    for j,b in enumerate(fees):
+    if levels:
+        for x,y,fee in bands.windows(h,xs,levels,tables):
+            pieces+=interval(P,s,x,y,[(-fee*weight,0)])
+    for j,b in enumerate([] if levels else fees):
         if b:
             K=size(xs[j],h,shared)
             right=reach(xs[j+1],h) if shared else xs[j+1]+2*h

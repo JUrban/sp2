@@ -171,7 +171,7 @@ class Flex(Joint):
         self.e=E
         for rows in groups.values():
             block=Block(rows,hd,margin)
-            block.restrictions(approx(e[0]),approx(e[-1]),approx(h))
+            block.restrictions(approx(e[0]),approx(e[-1]),approx(Q(w.get("guard",w["h"]))))
             self.blocks.append(block)
         self.cuts=np.unique(np.concatenate([np.r_[1.,b.T,b.B] for b in self.blocks]))
         self.long_rows(sub)

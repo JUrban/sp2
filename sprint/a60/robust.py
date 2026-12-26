@@ -222,8 +222,30 @@ def blocks():
         print('negative block',a,d,c,'fourth-label rectangles',total,
               'budget rectangles',prove(budget(a,d,c),X,U))
 
+def companion():
+    d=Q(1,10**8)
+    r=d/10
+    b=Q(1,10**12)
+    degree=pi/180
+    assert (Q(73,2)*degree).cos()>(1+z)/T
+    assert (25*degree).tan()<(Q(345,1000)-r)/(Q(708,1000)+r)
+    assert (49*degree).tan()>(Q(521,1000)+d+r)/(Q(47,100)-r)
+    assert (29*degree).cos()>Q(86,100) and (29*degree).sin()<R2
+    assert (2*degree).tan()>Q(13,1000)/D and (49*degree).cos()>Q(65,100)
+    cosbound=root(T+b)/(T-4*d)
+    basecos=(box((one,one+b))+box((T-b,T+b))-box((T-b,T+b)))/(
+        2*(box((one,one+b))*box((T-b,T+b))).sqrt())
+    assert abs(basecos-1/root(5))<z
+    assert acos(basecos)-acos(cosbound)<pi/4
+    apexcos=(2*box((T-b,T+b))-box((one,one+b)))/(2*box((T-b,T+b)))
+    u=A(R2).atan()
+    assert acos(cosbound)>u-Q(1,10**6)
+    assert abs(acos(apexcos)-2*u)<Q(1,10**9)
+    print('companion angles checked')
+
 if __name__=='__main__':
     angular()
     corners()
     blocks()
+    companion()
     print('all checks passed')

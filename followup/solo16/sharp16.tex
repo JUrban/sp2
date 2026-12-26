@@ -1,0 +1,611 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Sharp sphere packing in dimension 16 with a local restriction on distances},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}LOCAL DISTANCE RESTRICTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Sharp sphere packing in dimension 16\\[4pt]
+with a local restriction on distances\par}
+\vspace{10pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+We give a proof that, for some $\epsilon>0$, the Barnes--Wall packing is
+optimal among packings of unit balls in $\R^{16}$ for which the squared
+distance of each pair of centers within distance $2000$ is within $\epsilon$
+of an even integer. We classify the periodic equality cases by finite
+conditions on two binary codes or on an array over two copies of $E_8/2E_8$.
+Both lattice and nonlattice packings occur.
+The proof starts with a polynomial Fourier inequality on the even shells.
+An occupancy estimate closes the gap to the exact density. We localize the
+estimate by an identity for commuting convolutions and use rigidity of
+the equality patterns to obtain positive tolerance. The only computational
+input is a finite collection of integer inequalities, with the data and
+replay included. The unrestricted packing problem in dimension 16 remains
+open.
+\end{abstract}
+
+\section{The result}
+
+Let $Y\subset\R^{16}$ have mutual distances at least two. Write $B_r(x)$
+for the open Euclidean ball of radius $r$ and use $B_r$ when $x=0$.
+We use upper number density
+\[
+ \dens(Y)=\limsup_{t\to\infty}\ \sup_x
+ \frac{\#(Y\cap B_t(x))}{\vol(B_t)} .
+\]
+The corresponding upper occupied fraction is $(\pi^8/8!)\dens(Y)$.
+Boundary balls make a uniformly negligible contribution, by separation.
+The bound also applies to the density convention using balls with a fixed
+center.
+
+\begin{theorem}\label{th:main}
+There is a real $\epsilon>0$ such that if
+\begin{equation}\label{eq:local}
+ |p-q|\le 2000\quad\Longrightarrow\quad
+ \dist\bigl(|p-q|^2,2\Z\bigr)\le\epsilon
+ \qquad(p,q\in Y),
+\end{equation}
+then
+\[
+ \boxed{\displaystyle \dens(Y)\le\frac{1}{16},\qquad
+  \frac{\pi^8}{8!}\dens(Y)\le\frac{\pi^8}{8!\,16}.}
+\]
+Barnes--Wall attains equality. The periodic cases of equality are exactly
+the isometric copies of the configurations in Theorem~\ref{th:list}.
+\end{theorem}
+
+Only finitely many distance intervals occur in \eqref{eq:local}. The tolerance
+is existential and the range is a sufficient one. We impose no restrictions
+on the arrangement of the centers beyond this range. Deleting a point from
+Barnes--Wall preserves density, so the equality conclusion requires a
+hypothesis such as periodicity. Here \emph{periodic} means invariant under
+a full-rank lattice of translations.
+
+\paragraph{Context.}
+The sharp unrestricted results in dimensions 8 and 24 use special
+auxiliary functions \cite{via,ckmrv}. Cohn and Triantafillou
+\cite[Theorem 1.1]{ct} show that the ordinary two-point linear programming
+bound in dimension 16 is strictly larger than the Barnes--Wall density.
+One can also ask for sharp results with distance restrictions, as in the
+work of Gon\c calves and Vedana \cite{gv}, or for structural restrictions
+such as the families of fibered packings studied by Salmon \cite{salmon}.
+We use two kinds of information in succession. A Fourier estimate on a
+discrete spectrum gives a strict gap at a defective local pattern.
+A geometric volume argument controls small perturbations of the patterns
+where there is no gap. The latter step develops the local volume argument
+of \cite{local}. All necessary arguments are included below. The present
+result gives no reason to assume that an arbitrary optimal packing
+satisfies \eqref{eq:local}.
+
+\paragraph{Outline.}
+Section~\ref{sec:even} proves the sharp bound when all squared distances
+are even. Section~\ref{sec:list} gives the equality patterns.
+Sections~\ref{sec:rigid} and \ref{sec:local} prove a local volume identity
+near these patterns. Sections~\ref{sec:patch} and \ref{sec:average}
+turn the arithmetic inequality into local averages and combine averages
+that use different coordinates. Section~\ref{sec:glue} joins these
+arguments. Readers interested only in global even distance sets need
+Sections~\ref{sec:even} and \ref{sec:list} and Appendix~\ref{app:cert}.
+
+\section{A sharp bound for the even spectrum}\label{sec:even}
+
+A lattice $L$ in its real span is \emph{even} if $|x|^2\in2\Z$ on $L$.
+Its pairings are then integral by polarization. Its \emph{roots} are
+the vectors of squared norm two. A root frame in dimension 16 means
+16 mutually orthogonal roots.
+
+\begin{lemma}[Fourier estimate]\label{lem:fourier}
+For the Fourier transform with kernel $\exp(-2\pi i x\cdot y)$ there is a
+radial Schwartz function $f$ on $\R^{16}$ with
+\[
+ \widehat f\ge0,\quad \widehat f(0)>\sqrt{255}\,f(0),\qquad
+ 0<32 f(\sqrt2)< f(0),\quad f(\sqrt{2m})\le0\quad(m=2,3,\ldots).
+\]
+Here evaluation at a radius means evaluation at any point of that norm.
+\end{lemma}
+
+\begin{proof}
+With $s=3$ take $f(x)=e^{-s|x|^2/2}P(s|x|^2)$, where
+\[
+ B_j(u)=\sum_{l=0}^j\binom jl\frac{(-u)^l}{(8)_l},\qquad
+ P=\sum_{j=0}^{57}z_jB_j,\quad H=\sum_{j=0}^{57}(-1)^j z_j B_j .
+\]
+Here $(8)_l=(7+l)!/7!$, and Appendix~\ref{app:cert} specifies the integers
+$z_j$. The normalized Laguerre polynomials $B_j$ satisfy
+\[
+ \sum_{j\ge0}\binom{7+j}j B_j(u)v^j
+  =(1-v)^{-8}\exp\left(-\frac{uv}{1-v}\right).
+\]
+Multiply the right side by $e^{-u/2}$ with $u=s|x|^2$ and take the
+Gaussian Fourier transform for $v$ near zero. The result replaces $v$
+by $-v$ and $u$ by $4\pi^2|y|^2/s$, with prefactor $(2\pi/s)^8$.
+Comparison of coefficients gives
+\[
+ \widehat f(y)=(2\pi/s)^8 e^{-2\pi^2|y|^2/s}H(4\pi^2|y|^2/s).
+\]
+The integer check in the appendix proves the required inequalities.
+\end{proof}
+
+\begin{prop}[Root counts and occupancy]\label{prop:root}
+Let $L$ be full rank and even, $d=\cov(L)$, and let $\mathcal R$ be its
+set of $R$ roots. Take $c=32$ if there is a root frame, and $c=31$
+otherwise. Then
+\begin{equation}\label{eq:lattice}
+ d(1+R/c)\ge16 .
+\end{equation}
+If $R>0$ and there is no frame, the inequality is strict. For every
+$X\subset L$ with separation at least two and every $y\in L$,
+\begin{equation}\label{eq:occupancy}
+ c\ones_X(y)+\sum_{\alpha\in\mathcal R}\ones_X(y+\alpha)\le c.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Poisson summation on the entire lattice gives
+\[
+ 1+R/32\ \ge\ \frac{1}{f(0)}\sum_{x\in L}f(x)
+  =\frac{1}{d f(0)}\sum_{\xi\in L^*}\widehat f(\xi)
+  >\sqrt{255}/d .
+\]
+The Gram determinant $d^2$ is a positive integer. If $R=0$ this gives
+$d\ge16$. If there is a frame, its lattice has covolume $2^8$. Its
+finite index in $L$ implies that $d$ is rational and hence integral.
+The integer $d(32+R)$ is even by antipodality. It exceeds
+$32\sqrt{255}>510$, so is at least 512. Without a frame, for $R\ge4$ we have
+\[
+ d(1+R/31)>\sqrt{255}\,\frac{1+R/31}{1+R/32}
+ \ge \sqrt{255}\,\frac{280}{279}>16 .
+\]
+For $R=2$, integrality and $d^2>255(16/17)^2>225$ give $d^2\ge226$.
+Now $226\cdot33^2>256\cdot31^2$ gives the same strict conclusion.
+
+For \eqref{eq:occupancy}, an occupied $y$ excludes all its root neighbors.
+Otherwise normalize the occupied root vectors to unit length
+$v_1,\ldots,v_m$. Their Gram matrix $G$ has off-diagonal entries
+in $[-1,0]$ by separation. The rank bound gives
+\[
+ \frac{m^2}{16}\le \Tr(G^2)=m+\sum_{i\ne j}G_{ij}^2
+ \le m-\sum_{i\ne j}G_{ij}
+ =2m-\left|\sum_i v_i\right|^2\le 2m .
+\]
+Thus $m\le32$. At $m=32$ the entries off the diagonal must be
+zero or minus one. The vectors occupy at most 16 orthogonal axes, so
+must be 16 antipodal pairs. In particular $m\le31$ in the absence of a frame.
+\end{proof}
+\begin{cor}\label{cor:even}
+If all squared distances among the points of $Y$ are even integers,
+then $\dens(Y)\le1/16$.
+\end{cor}
+
+\begin{proof}
+After translating one point to zero let $L$ be the integer span of $Y$.
+We may suppose the real span is full, since otherwise packing disjoint
+unit balls in a bounded neighborhood of a proper affine subspace gives
+zero density. Polarization yields integral pairings between the generators.
+Thus $L$ is even and is contained in the dual of the lattice on any 16
+independent generators, so it is discrete. Summing \eqref{eq:occupancy}
+on large balls gives
+$\dens(Y)(c+R)\le c/d$. Every shift by a root contributes the same
+count up to a boundary error of order at most the surface area, uniformly
+in the center. Apply \eqref{eq:lattice}.
+\end{proof}
+
+\paragraph{Attainment.}
+Write $D_n=\{z\in\Z^n:\sum z_j\in 2\Z\}$. Label the 16 coordinates by
+$\F_2^4$ and let $C$ be the 32 binary words obtained by evaluating all
+affine linear functions on those labels. One description of the Barnes--Wall
+construction is
+\[
+  \sqrt2\bigcup_{c\in C}(D_{16}+c/2).
+\]
+The word differences modulo two have weights $0,8,16$. Before scaling, a
+difference has either all integral coordinates or 8 or 16 half-odd-integral
+coordinates. Its squared norm is integral, and at least two when nonzero.
+The 32 translates are distinct, and the density in number after scaling
+is $(32/2)2^{-8}=1/16$. The union is closed under addition since any two
+words in $C$ have even intersection, and doubled word shifts are in $D_{16}$.
+This proves attainment.
+
+\section{Equality patterns}\label{sec:list}
+
+Write $D_n^+=D_n\cup(h_n+D_n)$ with
+$h_n=(1/2,\ldots,1/2)$ and $n=8$ or 16. In particular $E_8=D_8^+$.
+Let $M$ denote either $D_{16}^+$ or $E_8\oplus E_8$. Both are even of
+covolume one. In $D_{16}^+$ the roots are the signed two-coordinate
+vectors $\pm e_i\pm e_j$, $i<j$. In $E_8$ these and the all-half sign
+vectors with an even number of minus signs are the roots. There are 480
+roots in each $M$.
+
+\begin{theorem}\label{th:list}
+Up to isometry the following finite list gives all periodic equality
+cases of Corollary~\ref{cor:even}.
+\begin{enumerate}
+\item In $D_{16}^+$ choose two sets of 2048 even binary words of length 16
+and minimum Hamming distance four. In $D_{16}$ take all integer lifts
+modulo two of the first set. In $h_{16}+D_{16}$ take the translate by
+$h_{16}$ of all lifts of the second set. The choices are independent.
+\item In $E_8\oplus E_8$ use an array on $(E_8/2E_8)^2$, marking entries
+occupied or vacant. Take all lifts of occupied entries. Require that an
+occupied entry have no occupied root neighbors. At a vacant entry
+require 16 occupied root neighbors in its row and 16 in its column,
+counting all signed root steps with multiplicity.
+\end{enumerate}
+Every listed $X$ is periodic under $2M$ and invariant under inversion
+about each of its sites. Every vacancy of $M$ has 32 occupied root
+neighbors, forming a regular cross polytope.
+\end{theorem}
+
+We give details, including the reduction to the two ambient lattices, to
+avoid relying on a classification theorem.
+
+\subsection{Saturated sites and a frame}
+For $X\subset L$ call the pattern \emph{perfect} in $L$ if $X$ has
+separation at least two, \eqref{eq:lattice} is an equality, and
+\eqref{eq:occupancy} is an equality at every site. A periodic configuration
+of number density $1/16$ in any full even lattice is perfect there.
+Indeed every period belongs to that lattice, and averaging over a period
+cell forces all inequalities to be equalities.
+
+Conversely, a perfect pattern is periodic. Without roots $X=L$ and
+$d=16$. With roots there must be a frame by
+Proposition~\ref{prop:root}. At each vacancy the equality case of
+the Gram matrix estimate forces a full cross polytope. If $p\in X$ and
+$\alpha$ is a root, $p+\alpha$ is vacant, so $p+2\alpha\in X$ by
+antipodality. Thus the doubled roots give periods of full rank. Averaging
+\eqref{eq:occupancy} now gives number density $1/16$.
+
+In the rootless case we can adjoin a vector to $L$ to obtain an even
+overlattice of index two. In fact $L^*/L$ has order 256. If some element
+$z+L$ has order $2^a\ge8$, the class of $2^{a-1}z$ has order two and
+even norm squared, since $2^a|z|^2$ is integral. Otherwise the exponent
+is at most four, so the two-torsion space has dimension at least four
+over $\F_2$. On this space squared norm modulo one is additive with
+values in $\{0,1/2\}$ because twice each pairing is integral. On its
+kernel, of dimension at least three, squared norm modulo two is a quadratic
+form. It has a nonzero zero. If all nonzero values were one, its polar
+form would pair a fixed basis vector to one with each of two other
+basis vectors and also with their sum, a contradiction. Adjoin a
+representative of the resulting class. The new even lattice has covolume
+eight, so has roots by \eqref{eq:lattice}. Our perfect pattern remains
+optimal and is perfect in the new lattice, which therefore has a frame.
+
+In coordinates of a frame $\sqrt2 e_j$ the lattice lies between
+$\sqrt2\Z^{16}$ and its dual. It has the form
+$(C+2\Z^{16})/\sqrt2$ for a binary linear code $C$ with all weights
+divisible by four. Such a code is self-orthogonal since pairwise
+intersections have even size. It extends to a code of the same kind
+of dimension eight. To see this, fix a doubly even self-dual code $H$
+of dimension eight, for instance the direct sum of two codes of affine
+functions on $\F_2^3$. For $\dim C<8$,
+\[
+ \dim(H\cap C^\perp)=8-\dim C+\dim(C\cap H)>\dim(C\cap H).
+\]
+Adding a word in $H\cap C^\perp$ outside $C$ preserves double evenness.
+Iterate. We now have a self-dual code and a containing even unimodular
+lattice with a frame. The pattern is perfect in that lattice, so its root
+count is 480.
+
+\subsection{Identifying the unimodular lattice}
+Call the supports of weight-four words tetrads. There are 28 of them,
+since the roots are the 32 frame vectors with signs and the 16 sign
+choices on each tetrad divided by $\sqrt2$. Two distinct tetrads meet in
+zero or two coordinates by self-orthogonality. For a fixed coordinate $i$,
+the tetrads through $i$ give triples after $i$ is deleted. Distinct triples
+meet in exactly one coordinate. If all triples contain one fixed coordinate
+$j$, the remaining pairs are disjoint, giving at most seven triples.
+Otherwise each coordinate occurring in a triple occurs at most three times.
+Indeed a triple avoiding that coordinate must meet all triples containing
+it in different places. Each triple can thus meet at most six others.
+Again there are at most seven triples. The incidence total $28\cdot4$
+forces exactly seven at each coordinate.
+
+Suppose first every $i$ has a common mate $j$. This relation is symmetric
+by the count seven and gives a partition into eight pairs. The tetrads are
+precisely all unions of two pairs.
+In the other case, at a coordinate without a mate all the points of its
+seven triples have degree three by the equality count. There are then seven
+such points. Together with $i$ they form a block of eight. The tetrads
+through $i$ span a code on that block of dimension at least four, since
+there are at least seven words with bit $i$ equal to one. Self-orthogonality
+bounds its dimension by four. It is self-dual on its support, so the full
+code splits as its direct sum with a doubly even self-dual code on the
+other eight coordinates. On either eight-coordinate block, the same
+incidence property holds since a tetrad cannot cross between the blocks.
+For any two fixed coordinates there are three tetrads containing both,
+by the triple calculation (a common mate would require 16 coordinates).
+Their remaining pairs partition the other six positions. Together with
+the fixed pair these give four pairs, and all unions of two pairs are
+tetrads by addition.
+
+In either case we have blocks of $2m$ coordinates with $m=8$ or $4$,
+and all unions of two pairs in each block. The repeated-pair words
+with an even number of pairs of ones form a subcode of dimension $m-1$.
+A word outside it must select one coordinate per pair, since every pair
+has the same parity by orthogonality and an even-parity word would already
+belong to the subcode. Swap coordinates in the pairs to choose the first
+coordinate each time. Under the orthogonal map
+$(x,y)\mapsto (x+y,x-y)/\sqrt2$ on each pair, the scaled lifts of the
+subcode give $D_{2m}$. Indeed a repeated bit specifies the parity of the
+sum of the two resulting integer coordinates, and all such lifts occur.
+The additional word adds $h_{2m}$. This proves the claimed alternatives
+for $M$.
+
+\subsection{Reading off the patterns}
+In $D_{16}^+$ each of the two cosets has occupied fraction $1/16$ by
+averaging \eqref{eq:occupancy} separately, with periods $2D_{16}$.
+Subtract its coset origin and reduce modulo two. Each even binary word
+has two lift classes modulo $2D_{16}$, distinguished by the parity of
+the sum of the correction after dividing the even difference by two.
+If two words differ in exactly two positions, every pair of lift classes
+admits representatives differing by a root. Indeed either sign at a
+differing coordinate is available and changing it switches the target
+lift class. Occupied words thus have minimum distance four. The 16 odd
+neighbors of each word in the binary cube are disjoint from the neighbors
+of all other occupied words. There are $2^{15}$ odd words, hence at most
+2048 occupied words. The required fraction among $2^{16}$ classes per
+coset forces 2048 words and both lifts of each.
+
+Conversely these codes give the required separation, since the two
+cosets are at squared distance at least $16/4=4$ and the integer lifts
+have minimum squared distance four. Each odd word has exactly one code
+neighbor. The adjacency operator of the binary cube therefore sends the
+indicator of each code to the indicator of the odd words. Its Walsh
+characters indexed by $S\subset\{1,\ldots,16\}$ have eigenvalue
+$16-2|S|$, so the Fourier support of a code indicator has weights
+$0,8,16$ only. In particular each code is closed under complementation,
+and the sign vectors of its words have zero mean and identity second
+moment. Since the all-ones vector and $2\Z^{16}$ are periods, all of
+$2M$ consists of periods.
+
+For $E_8\oplus E_8$ the roots generate the lattice, so $2M$ again consists
+of periods. A frame at a vacancy has eight axes in each factor.
+The stated array conditions are therefore necessary and sufficient for
+perfection. Every row and column has an occupied entry. In both cases,
+$-x\equiv x\bmod 2M$ for $x\in M$, proving inversion symmetry. This
+finishes Theorem~\ref{th:list}.
+
+\paragraph{A nonlattice equality case.}
+Take for the first code the binary words $(x_a)_{a\in\F_2^4}$ satisfying
+$\sum x_a=0$ and $\sum x_a a=0$. These five independent checks exclude
+weight two. For the second code transpose two coordinates of the first.
+It is distinct since a word supported on an affine plane through just one
+of the transposed labels leaves the code upon transposition. The resulting
+set contains both $0$ and $h_{16}$ but translation by $h_{16}$ fails to
+preserve it. Thus it is not a lattice.
+
+\section{Rigidity of the equality patterns}\label{sec:rigid}
+
+Call any configuration in Theorem~\ref{th:list} a \emph{reference}. We
+allow all isometric copies of each. In coordinates in which $X\subset M$,
+take the period lattice $P=2M$. For a field $u:X\to\R^{16}$ set
+\[
+  D_{pq}(u)=2(q-p)\cdot(u(q)-u(p)).
+\]
+This is the derivative of squared distance. An unordered pair of sites
+at distance two is called a contact.
+
+\begin{prop}\label{prop:motion}
+If $D_{pq}(u)=0$ for every contact, then $u(x)=Ax+b$ with $A$ skew.
+There is no growth condition on $u$. In addition, there are strictly
+positive, periodic contact weights $\sigma_{pq}$ such that, on every
+field $u(x)=Ax+v(x)$ with $v$ periodic under $P$,
+\begin{equation}\label{eq:stress}
+ \sum_{\{p,q\}\bmod P}\sigma_{pq}D_{pq}(u)=\Tr A ,
+\end{equation}
+where the sum uses one contact per translation orbit.
+\end{prop}
+
+\subsection{Extending through vacant sites}
+
+At a vacancy $y$ the occupied root neighbors have the form $y\pm v_i$
+with $v_i/\sqrt2$ an orthonormal basis. All pairs except opposites are
+in contact. Their velocities agree with a single infinitesimal isometry.
+Indeed, writing these velocities as $a_i\pm b_i$ in the corresponding
+orthonormal coordinates, compare coefficients of the independent signs
+in the contact equations for $i\ne j$. This gives
+\[
+  e_i\cdot b_i+e_j\cdot b_j=0,\qquad
+  e_i\cdot(a_i-a_j)=e_j\cdot(a_i-a_j)=0,\qquad
+  e_i\cdot b_j+e_j\cdot b_i=0.
+\]
+Thus all diagonal entries vanish, the $a_i$ are equal and the columns
+$b_i$ form a skew matrix. Define $u(y)$ by the common average on an
+opposite pair. This agrees with the infinitesimal isometry at the center.
+
+The extended field on $M$ preserves all root steps to first order. This
+is immediate for an edge from a vacancy to an occupied point.
+For two vacancies $y,y+w$ with $w$ a root, $w$ is not among the $\pm v_i$.
+The inner products with the frame are consequently $0,\pm1$. Exactly four
+are nonzero by Parseval. The four signed vectors $v$ with $w\cdot v=1$
+give occupied neighbors $y+v$ common to the vacancies. Their vector sum
+relative to $y$ is $2w$. The two infinitesimal isometries therefore agree
+at the midpoint, by averaging the velocities of the four neighbors.
+Since an infinitesimal isometry has zero length derivative along $w$,
+the extension preserves this root step as well. The extension respects
+periodic and affine-plus-periodic transformation laws.
+
+\subsection{An elementary root-lattice lemma}
+
+\begin{lemma}\label{lem:rootmotion}
+On $D_{16}$ and on $E_8$, a field preserving the root steps to first
+order is an infinitesimal isometry.
+\end{lemma}
+
+\begin{proof}
+Write $\Delta_a u(x)=u(x+a)-u(x)$. Fix a root $\alpha$. For each root
+$\beta$ with $\alpha\cdot\beta=\pm1$, the translates of the lattice on
+$\alpha,\beta$ are planar triangular grids. The projection of the motion
+to that plane agrees with an infinitesimal planar isometry on each grid.
+Indeed every triangular face has this property by its three edge equations,
+and neighboring faces share an edge. Two planar infinitesimal isometries
+agreeing at two distinct points coincide. All faces are connected by
+such adjacencies. Thus $\beta\cdot\Delta_\alpha^2u=0$.
+
+The roots $\beta$ just used span the whole space. For
+$\alpha=e_1+e_2$ use $e_1\pm e_j$ and $e_2\pm e_j$ with $j\ge3$.
+The same reasoning works with signs and permuted coordinates. For a
+half-integral root of $E_8$ take the two-coordinate roots with both
+signs agreeing with $\alpha$. Consequently $\Delta_\alpha^2u=0$ for
+every root.
+
+For roots $\alpha,\beta$ with product $-1$, their sum is a root and
+\[
+  0=\Delta_{\alpha+\beta}^2u
+   =(\Delta_\alpha+\Delta_\beta+\Delta_\alpha\Delta_\beta)^2u
+   =2\Delta_\alpha\Delta_\beta u.
+\]
+Changing a sign gives the same conclusion for product one since
+$\Delta_{-\beta}$ is a translate of $-\Delta_\beta$. For orthogonal roots
+choose a root $\gamma$ with inner products of magnitude one with both.
+For two integral roots use one index of each if the supports are disjoint,
+or a common index and an outside index otherwise. With one half-integral
+root use a coordinate of the integral support and an outside coordinate,
+matching both signs of the half-integral root. With two half-integral
+roots use two coordinates where their signs agree. After sign changes
+$\alpha\cdot\gamma=\beta\cdot\gamma=-1$. Applying the previous case to
+$\alpha+\gamma$ and $\beta$ gives $\Delta_\alpha\Delta_\beta u=0$,
+since $\Delta_\gamma\Delta_\beta u=0$.
+This also holds for proportional roots. Roots generate each lattice,
+so all first differences along roots are constant. The field is affine.
+The equations on $e_i\pm e_j$ make its linear part skew.
+\end{proof}
+
+\subsection{The two components or factors}
+
+For $D_{16}^+$, the root graph has two components. By the lemma the motion
+on each is an infinitesimal isometry. At any occupied point, the vectors
+to contacts in the opposite coset are the 2048 half-sign vectors specified
+by the other binary code, with fixed coordinate sign changes. They have
+positive definite second moment by the Walsh calculation, so they span.
+For a cross contact with vector $w$ from $x$, the second infinitesimal
+isometry has the same component along $w$ at $x+w$ as at $x$. Thus the
+two motions agree at $x$, and hence on an affinely spanning set of sites.
+This proves the claim in this case.
+
+Now take $M=E_8\oplus E_8$ with coordinates $(a,b)$. By the lemma applied
+on slices, the first velocity $u_1(a,b)$ is affine in $a$ with skew linear
+part for each fixed $b$, and the second $u_2(a,b)$ has the analogous
+property in $b$. We use root equations on $M$ and contact equations on $X$.
+
+Suppose first $u_2=0$. Fix $b$ and a root $\beta$ in the second factor.
+For any occupied $(a,b)$ the vacancy $(a,b+\beta)$ has a frame of occupied
+neighbors in the first factor. For those roots $\alpha$ we have contacts
+from $(a,b)$ to $(a+\alpha,b+\beta)$. Therefore
+\[
+  \alpha\cdot\big(u_1(a,b+\beta)-u_1(a,b)\big)=0 ,
+\]
+using also the root step $\alpha$ in the slice at $b+\beta$.
+The frame spans, so $u_1(a,b+\beta)=u_1(a,b)$. For fixed $b$ the occupied
+values of $a$ span affinely since the row is nonempty and all doubled
+lattice vectors are periods. Thus the two affine fields agree throughout
+the slice. Roots generate $E_8$, so $u_1$ is independent of $b$. The
+inference with the factors interchanged also holds.
+
+Now take a general motion. For a doubled period $t$ in the second factor,
+$\Delta_t^2u$ still obeys the equations and has second component zero.
+The preceding argument gives $\Delta_t^3u=0$. We obtain the same
+third-difference equations in the first factor. Hence the field is polynomial
+on each coset of $P$, by interpolation in each basis direction of $P$ and
+the two-sided finite-difference recurrence.
+
+We check the affine-plus-periodic case explicitly. By slice rigidity its
+form is
+\[
+ \begin{split}
+ u_1(a,b)&=A_{11}a+A_{12}b+c(b),\\
+ u_2(a,b)&=A_{21}a+A_{22}b+d(a)
+ \end{split}
+\]
+with $A_{11}$ and $A_{22}$ skew and $c,d$ periodic under the respective
+doubled factor lattices. Indeed the restriction to any one slice is affine
+and a periodic affine function is constant. Fix an occupied $(a,b)$ and
+any root $\alpha$ of the first factor. The vacancy $(a+\alpha,b)$ has a
+frame of occupied neighbors in the second factor, with steps $\beta$.
+For each such $\beta$ all four signed steps $(s\alpha,t\beta)$ to contacts
+occur, since $2M$ consists of periods. Their equations are
+\[
+ st\,\alpha\cdot(A_{12}+A_{21}^T)\beta
+ +s\,\alpha\cdot(c(b+\beta)-c(b))
+ +t\,\beta\cdot(d(a+\alpha)-d(a))=0,\qquad s,t=\pm1 .
+\]
+Equating coefficients and using the frame gives $A_{12}+A_{21}^T=0$
+and $d(a+\alpha)=d(a)$. Every $a$ has an occupied site. Interchanging
+the factors proves constancy of $c$ as well.
+
+If a motion is affine on each period coset, all its first differences
+along periods are periodic motions. The preceding case with zero linear
+part makes them constant. Thus the motion is affine plus periodic, which
+we have just handled. If the maximum polynomial degree over the cosets is
+greater than one, taking suitable differences gives a motion of degree
+exactly two. Each first difference $\Delta_t u$ for a basis period $t$
+then has the form $B_t x+c_t$ with $B_t$ skew. Commutation gives
+$B_t s=B_s t$. On basis triples $(t,s,v)$, the scalar $(B_t s)\cdot v$
+is symmetric in the first two arguments and antisymmetric in the last
+two. These relations force it to be zero by cycling the transpositions.
+Thus all second differences vanish, a contradiction. This proves the
+rigidity assertion of Proposition~\ref{prop:motion}.
+
+\subsection{Positive contact weights}
+Give each edge of the occupied cross polytope at each vacancy weight one,
+adding contributions. At an occupied $p$, the contribution to the sum of
+incident vectors from the vacancy $p+\alpha$ is $30\alpha$, since the
+other 30 nonopposite vertices have centroid the vacancy. All 480 roots
+occur, so the incident vectors balance. The sum of the edge dyads in
+a cross polytope is a positive scalar multiple of the identity by signed
+permutation symmetry.
+
+Every contact whose vector is a sum of two roots is covered, since the
+intermediate site is vacant. Integral vectors of squared norm four in
+$D_{16}$ or $E_8$ are double axes or signed four-support vectors, all sums
+of two roots. A half-integral vector of squared norm four in $E_8$ has
+one coordinate of magnitude $3/2$ and seven of magnitude $1/2$. Subtract
+the integral root with matching signs on the large and one small coordinate,
+leaving another root. Contacts with nonzero components in both factors of
+$E_8\oplus E_8$ are already sums of two roots.
+
+The remaining contacts, between cosets of $D_{16}^+$, each receive weight
+one. The Walsh calculation gives zero incident sum and isotropic second
+moment for them. The resulting strictly positive weights are periodic.
+In the weighted sum of contact derivatives over a period, balance eliminates
+the periodic displacements and the total dyad sum gives a positive multiple
+of $\Tr A$. Rescaling proves \eqref{eq:stress}.
+

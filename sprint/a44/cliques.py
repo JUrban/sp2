@@ -77,7 +77,7 @@ def accounting():
     a = (2*d*v-k)*b-e*w*w
     assert 0<a<104 and 0<b<7
     base = 45*(a*(45*c-h)-b*d*v**2)
-    assert base>4800
+    assert base>4880
     n,m = 17,9
     # Underlying unordered pair of test points, two orders, ordered anchors.
     h0,h1,h2 = 2*a,2*m*b,2*m*(m-1)

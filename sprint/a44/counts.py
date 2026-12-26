@@ -93,7 +93,7 @@ def check_tangents():
         *c,r = row
         val = c0(c)+n*r
         if n!=45:
-            assert val>Q(870,10**6) and r*(n-45)>0
+            assert val>Q(1145,10**6) and r*(n-45)>0
         else:
             assert val>Q(-46,1000)
         for j in (0,5,6):
@@ -112,9 +112,9 @@ def check_tangents():
 # Interior value on each open interval. Adjacent checks overlap at endpoints.
 cuts = [(-1000,0),(245,5),(280,35),(350,110),(420,110),(490,25),
         (497,0),(500,0),(505,None)]
-def check_angle():
+def check_angle(name='rowdata',scales=(Q(5,2),)*6,threshold=Q(550,10**6)):
     n = 45
-    w1,w2,common = read('rowdata')
+    w1,w2,common = read(name)
     av,beta = ranges(6,common[:78]),common[78:]
     assert len(beta)==6 and alpha(near,2*radius)<Q(66,100)
     assert alpha(near,near)<Q(505,1000)
@@ -127,9 +127,9 @@ def check_angle():
         s,r,t = row[120:]
         assert t*(2*k-29)>0
         val = c0(c[0])+s+44*r+k*t
-        val -= sum(cost(m,v)/4 for m,v in zip(A[1:],c[1:]))
+        val -= sum(cost(m,v)*5/(8*r) for m,v,r in zip(A[1:],c[1:],scales))
         val -= sum(cost(m[0],v)/30 for m,v in zip(B,bs))
-        assert val>Q(550,10**6)
+        assert val>threshold
         total = 0
         for j in (0,5,6):
             d,e,l = intervals(j)

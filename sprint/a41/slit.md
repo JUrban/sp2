@@ -92,3 +92,72 @@ $$
 $$
 Comparison at $x=0,p$ now proves the tail claim.
 
+## Vertical descent and curvature
+
+Let $-d\le s\le1$, $v=1-s$ and $x=X(s)$. Then
+$$
+ \begin{aligned}
+ F_x(s)-\Re F_x(s+iy)&\ge(v/2000+b/20)\min(y^2,1) &&(y\in\mathbb R),\\
+ F_x(s)-\Re F_x(s+iy)&\ge(.1v+b/20)y^2 &&(|y|\le.001),\\
+ Z'(s)X'(s)=F_x''(s)&\ge .2v+b/10 .
+ \end{aligned}
+$$
+In particular $X$ increases strictly. If $v\ge.6\rho$ and $x\ge0$, then also
+$$
+ F_x''(s)\le2.5v,\qquad
+ |F_x'''(s+iy)|\le400\qquad (|y|\le.001).
+$$
+
+### Unperturbed estimates
+
+Write $H_0(y)$ for the drop with $F_x$ replaced by $D-P(s)Z$. We use the [unperturbed argument](../a12/descent.md#unperturbed-drop), strengthening its estimate for $\Re Z'$. On $0\le s\le1$, $y>0$ the drop is nondecreasing. Up to height one,
+$$
+ H_0'(y)\ge\Im P(s+iy)\Re Z'(s+iy)\ge.4vy\Re Z'(s+iy).
+$$
+On both vertical edges up to absolute height one $\Re Z'\ge.159$, using $p/(1+y^2)^2$ on the left and $T/\cosh^2(Ty)$ on the right. Harmonic comparison with the function vanishing on the horizontal edges gives
+$$
+ \Re Z'(s+iy)\ge.159\cos(\pi y/2)\frac{\cosh(\pi(s-1/2)/2)}{\cosh(\pi/4)}.
+$$
+Since $\int_0^1 u\cos(\pi u/2)\,du=2/\pi-4/\pi^2$, scaling $y$ down from 1 gives
+$$
+ H_0(y)\ge.011v\min(y^2,1).
+$$
+For $|y|\le.001$, $\Re Z'\ge p-.038$ by $|Z''|\le38$, so $H_0(y)\ge.119v y^2$. Both bounds hold as well for $-d\le s<0$, using $H_0'(y)\ge y/(1+y^2)-164d y$ on $[0,1]$ and $H_0(y)\ge(\log 2)/2-26d$ above it from the same argument.
+
+For $v\le.13$ and $y\ge1$ we further have $H_0(y)\ge1/18-3v^2>.0048$. Indeed at $s=1$, $y=1$ the drop is at least $1/18$ by the [endpoint comparison](../a12/descent.md#tail-bound-independent-of-the-curvature). The loss at $s=1-v$ is at most
+$$
+ (p-P(s))\Re Z(1+i)+\int_s^1\Im P(r+i)\Im Z'(r+i)\,dr
+ \le v^2+\int_s^1 4(1-r)\,dr .
+$$
+Here $\Im P(r+i)\le2(1-r)$ as in that proof, while differentiating $Z(w)=w\cot(Tw)/(1-w)$ gives $|Z'(r+i)|\le\coth T+\sqrt2 T/\sinh^2 T<2$.
+
+### Tilt estimates and assembly
+
+Write $R=\sqrt{1-(\sin(\pi w)/A)^2}$. Then
+$$
+ U'(w)=\frac{2b\cos(\pi w)}{R(1+R)} .
+$$
+Thus $|U'(s)|\le b$ on the real axis, since $|\cos(\pi s)|\le1-\sin^2(\pi s)/2\le R^2\le R(1+R)/2$. The rational term in $h$ has first three derivatives bounded in modulus by $3\rho b$, $4b$, $7\rho$, respectively. For $s\ge1/2$ its first derivative has magnitude at most $35\rho b^2$. By the sign of $U'(s)$ on each half this gives $|h'(s)|\le1.01 b$, with $h'(s)\le0$ on $[1/2,1]$.
+
+Up to absolute height $1.5$, both complex trigonometric functions in $U'$ and $R$ have modulus below 56. Hence $\Re R\ge\sqrt{1-(56/267)^2}>.977$ and $|U'|\le60b$. Cauchy's estimates on disks of radius $.5$ give
+$$
+ |U'''|\le500b\quad(|\Im w|\le1).
+$$
+For $|\Im w|\le.001$ the same disks have $|U'|\le3b$ by $\cosh(.501\pi)<2.6$ in the derivative formula, giving $|U''|\le6b$ and $|U'''|\le24b$.
+
+Along each vertical the linear summand in $h$ has constant real part and the rational one has nonincreasing real part for $y\ge0$. Since $\Re U$ vanishes along the right edge, integration horizontally gives $|\partial_y^2\Re U(s+iy)|\le500bv$ up to height one. The additional drop from the energy adjustment is
+$$
+ -\frac{h'(s)}{Z'(s)}V_s(y),\qquad V_s(y)=Z(s)-\Re Z(s+iy).
+$$
+For $s\ge1/2$ this is nonnegative by the signs of $Z'$. For $s<1/2$ it costs at most $77bv y^2$ since $|V_s(y)|\le19y^2$, $Z'(s)\ge1/2$, and $v>1/2$. Thus the total loss up to height one is at most $327bv y^2$. For $v\ge10^{-4}$ this already gives both required drop bounds up to height one. For $v\le10^{-4}$ use also $-h'(s)\ge-U'(s)\ge.9b$ and $V_s(y)\ge.15y^2$ on this range from the [right-edge estimate](../a12/poisson.md#proof). Since $Z'(s)<2$, the extra drop exceeds $.05by^2$ for $y\ne0$.
+
+At all greater heights the total loss is below $.0013$, since $|U|<.0012$, $|U(s)|\le b$, $|V_s|\le6$ and $|h'(s)|/Z'(s)\le2.02b$. For $v\ge.13$, $.011v-.0013>v/2000+b/20$. For $v\le.13$ use the bound $.0048$ instead. Conjugation completes the proof of descent, including on both banks. Passing to the limit at height zero gives the curvature lower bound.
+
+For the upper bound when $s\ge0$ use
+$$
+ F_x''(s)=P'(s)Z'(s)+h''(s)-h'(s)Z''(s)/Z'(s)
+ \le T P'(s)+87b.
+$$
+With $a=Tv$, $P'(s)=a+(a\cot a-1)\cot a\le a$. If $v\ge.02$ this suffices since $87b/.02<2.5-T^2$. For $.6\rho\le v\le.02$ we have $1-a\cot a=\int_0^a t\sin t\,dt/\sin a\ge.33a^2$ and $\cot a\ge.99/a$. Thus $P'(s)\le.7a$ and $.7T^2+87\rho/.6<2.5$. For $s<0$, $0\le x\le2.02b$, so $F_x''(s)\le1+176b+10b+38\cdot2.02b<2.5v$. The third derivative bound follows from $|D'''|\le88$, $|Z'''|\le300$, $x\le p$, $|h'''|\le24b+7\rho$ at these heights, and $X(1)\le p$.
+
+These calculations replace the bank and descent inequalities of the [localized finite proof](../lead/exponent/finite.md). Its central height $3.5$ can everywhere be changed to $1.9$, retaining the same $.13$ tail margin and all stated local drop and derivative constants. The displaced left edge, real minimum, high-energy cutoff and finite reconstruction require their own estimates at larger $b$.

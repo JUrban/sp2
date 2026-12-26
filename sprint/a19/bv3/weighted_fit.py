@@ -78,7 +78,7 @@ def fit(n,caps,amp=None,gamma=0,tangent=1):
     B=sum(c)
     linear=float(F(old['between'][0]))
     diagonal=sum(rd.floats(old['long']))/B
-    amplitudes=np.array([amp] if amp else [float(F(old['amplitude']))]+list(1+np.arange(0,.05,.002)))
+    amplitudes=np.array([amp] if amp else [float(F(old['amplitude']))]+list(1+np.r_[np.arange(0,.062,.002),np.arange(.062,.101,.006)]))
     models=[(X,Y,linear,diagonal,old['split'],a,B) for a in amplitudes]
     degree=len(old['laguerre'])-1
     s=float(F(old['s0']))

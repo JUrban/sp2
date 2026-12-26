@@ -57,3 +57,5 @@ For vertical pairs a word of weight four already gives squared separation at lea
 Within a row the unit step comparisons follow from alternating parity. Opposite classes have squared internal separation $7/4$ at every half-step. Every other pair has projected squared gap at least two. This proves sufficiency. Each planar pattern has density two, and each internal layer has covolume two and a uniformly bounded fundamental tile, giving number density one.
 
 See [E8 rows and period lattices](periods.md) for examples inequivalent under arbitrary isometries to all common-frame $D_7$ layer packings, including a periodic example with **no** translation period of length $\sqrt2$.
+
+The [transition counts](transitions.md) enumerate the compatible second rows in each half-integral relative frame when the first row uses the standard frame.

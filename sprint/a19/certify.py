@@ -32,7 +32,7 @@ def extra(n,R,y):
     d,b=[Q(2*j,j+1) for j in (n-3,n-2)]
     high=next_radius(next_radius(y))
     clip=min(1,(R-d)/(next_radius(high)-d))
-    assert 0<clip<=1 and y>R and 3*(y-R)<2*(y-d)
+    assert 0<clip<=1 and y>R and 40*(y-R)<=23*(y-d)
     return Q(3,4)*clip*slope(n-2,high)/(y-d)
 
 def verify(n, config=None):

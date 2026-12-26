@@ -87,4 +87,3 @@ pdflatex -interaction=nonstopmode -halt-on-error report-print.tex
 ~~~
 
 The second pass resolves the page index. The print edition contains selected proofs. Local cross-references in those pages use the corresponding Markdown source indicated at the start of each proof.
-

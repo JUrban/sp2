@@ -40,8 +40,7 @@ def run(files, report, reconcile):
             dims = list(range(n,n-len(row["upper"].split()),-1))
             assert not seen.intersection(dims)
             if digest not in previous:
-                if reconcile:
-                    continue
+                assert not reconcile, ("Missing receipt", n)
                 start = process_time()
                 assert certify(row) == dims
                 with report.open("a") as log:
@@ -55,7 +54,7 @@ def run(files, report, reconcile):
         print("Verified",count,"rows,",len(seen),"dimensions",min(seen),"through",max(seen),
               "gaps",max(seen)-min(seen)+1-len(seen))
     if reconcile:
-        assert len(previous) == count
+        assert seen and len(previous) == count
 
 
 if __name__ == "__main__":

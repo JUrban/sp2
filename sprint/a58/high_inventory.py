@@ -32,11 +32,14 @@ def main():
         assert options.from_staging.resolve() != receipts.resolve()
         for line in options.from_staging.read_text().splitlines():
             receipts_by_key[line.split()[3]] = line
+        if options.require_all:
+            assert set(map(key,rows)) <= set(receipts_by_key)
         receipts.write_text("".join(receipts_by_key[key(row)] + "\n" for row in rows
                                     if key(row) in receipts_by_key))
     report = verified(receipts)
     full = {}
     seen = set()
+    witnesses = shifts = direct = 0
     for row in rows:
         digest = key(row)
         top = int(row["dimension"])
@@ -44,6 +47,10 @@ def main():
         if digest in report:
             assert report.pop(digest) == (top,top-len(uppers)+1)
             seen.update(range(top-len(uppers)+1,top+1))
+            applications = (len(uppers)-1)//int(row["stride"])
+            witnesses += 1
+            shifts += applications
+            direct += 1 + (applications > 0)
         for i,value in enumerate(uppers):
             assert top-i not in full
             full[top-i] = value
@@ -57,6 +64,7 @@ def main():
     units,part = divmod(worst.numerator*1000000//worst.denominator+1, 1000000)
     print("Worst ratio vs a35 at",where,"strictly below",f"{units}.{part:06d}")
     print("Independent scalar replay",len(seen),"on",list(ranges(seen)))
+    print(witnesses,"witnesses,",shifts,"contractions,",direct,"direct full projections")
     if options.require_all:
         assert set(full) == seen
 

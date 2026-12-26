@@ -1,4 +1,5 @@
-"""Alternative rational verification of the weighted seven-dimensional estimate."""
+"""Second rational implementation of the reciprocal and weighted estimates."""
+import sys
 from flint import fmpq as Q
 from math import comb, factorial, lcm, prod, isqrt
 from itertools import product
@@ -8,8 +9,13 @@ from functools import lru_cache
 R=Q(81,50)
 REG=[Q(2*i,i+1) for i in range(8)]
 S,B,C,A=REG[4:]
-H,J=Q(1873,1000),Q(49,25)
-P,MU,ALPHA,ETA=700,265,15100,28900
+RECIP='--weighted' not in sys.argv
+if RECIP:
+    H,J=Q(939,500),Q(99,50)
+    P,MU,ALPHA,ETA=820,345,16400,39300
+else:
+    H,J=Q(1873,1000),Q(49,25)
+    P,MU,ALPHA,ETA=700,265,15100,28900
 K,e,k=Q(37,20),Q(11,10000),Q(309,1000)
 Z=((K-1)*k+e)/K
 D=(K-1)/(4*K+1)
@@ -121,6 +127,29 @@ def check_constants():
     assert K*(1-Z)>max(1,7*(w-B))
     assert sum((R-r)/(J-r) for r in REG[:4])>1
 
+def charge(n,x,y,c):
+    v=root(max(0,1-c/x))
+    w=max(1-y/2,v/(1+v))
+    return 1/((n+1)*w)-1
+
+def conditional(x,y,goal):
+    if prior(y)>x:return False
+    f=exterior(S,B,C,x,15)
+    if f>=goal:return True
+    w=charge(7,x,y,C)
+    if w>=0:return False
+    g=(f-goal)/w*Q(51,50)
+    bins=[(C,prior(y),14)]
+    while bins:
+        i,j,h=bins.pop()
+        b=(i-C)*slope(6,j)
+        s=b*slope(5,prior(j))
+        if exterior(S+s,B+b,i,x,15)>=goal+g*charge(7,x,y,j):continue
+        if h<=0:return False
+        m=(i+j)/2
+        bins.extend([(i,m,h-1),(m,j,h-1)])
+    return True
+
 def short(x,y,depth=0):
     assert depth<20
     h=prior(y);v=prior(h)
@@ -134,7 +163,9 @@ def short(x,y,depth=0):
     assert 0<r<1 and r*m<1-7*e
     Dg=Q(49,8)/y
     cost=(7*e-1+r*m)*Dg/2+m*(1-r)*Q(7,32)/t
-    if f>=P+MU*cost:return 1
+    if RECIP:
+        if conditional(x,y,P+MU*cost):return 1
+    elif f>=P+MU*cost:return 1
     z=(x+2*y)/3
     return short(x,z,depth+1)+short(z,y,depth+1)
 
@@ -148,6 +179,9 @@ def long(x,y,b0,b1,c0,c1,depth=0):
         s=S
         if x<J:
             shift=ALPHA*(slope(7,y)*(x-A)+C-c1)+ETA*(slope(6,c1)*(c0-C)+B-b1)
+            if RECIP:
+                pay=ALPHA*charge(7,x,y,c1)+ETA*charge(6,c0,c1,b1)
+                shift=min((x-2)*pay,(y-2)*pay)
             s+=(b0-B)*slope(5,b1)
         excess=exterior(s,b0,c0,x)-P+shift
         if excess>0:
@@ -158,6 +192,9 @@ def long(x,y,b0,b1,c0,c1,depth=0):
             theta=angle((H-c0)/X,True)+angle((H-4/(4-b0))*(4-b1)/(2-b1)**2,True)
             credit=max(0,(K-1)*LOW/5-(K-1-D)*theta/2)
             price=MU*max(0,1-7*(b0-B))*max(0,D*(HIGH-beta)-credit)
+            if RECIP:
+                gamma=(K-1)*HIGH/(10*K)
+                price=MU*max(0,1-7*(b0-B))*max(gamma/2,D*(HIGH-beta)-2*credit)
             if X*Y*excess**2>=price**2:return 1
     # Subdivide all three variables, accounting for the slow q dependence.
     if c1>x or 2*(y-x)>3*max(c1-c0,b1-b0):
@@ -188,7 +225,7 @@ def verify():
     f0=Q(2805474856,10**13)
     h=(Q(P,10**6)-f0)*Q(100,101)
     assert (1-h)*(1-f0-h/100)>1-Q(P,10**6)
-    assert (1-h)*u<Q(316242565048599,10**15)
+    assert (1-h)*u<Q(316204976063847 if RECIP else 316242565048599,10**15)
     print('AUDIT PASS',u*(1-h),exterior.cache_info())
 
 if __name__=='__main__':

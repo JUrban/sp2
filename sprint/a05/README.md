@@ -2,7 +2,7 @@
 
 For unrestricted congruent-ball packings in dimension seven the supremum of occupied volume fractions is **strictly below 0.316204976063847**. The guaranteed exterior fraction at squared crop radius $R=81/50$ is $0.000820$. This uses the external local cropped-volume and Fourier certificate of [the preceding bound](../../flags/direct7.md). This is a working proof subject to independent review.
 
-Run `venv/bin/python -B sprint/a05/reciprocal.py` from the project root with assertions enabled and python-flint installed. The [replay](reciprocal.log) uses exact rationals and Arb real balls.
+Run `venv/bin/python -B sprint/a05/reciprocal.py` from the project root with assertions enabled and python-flint installed. The [replay](reciprocal.log) uses exact rationals and Arb real balls. A [second implementation](audit.md) checks this endpoint with rational arithmetic throughout.
 
 ## 1. Parameters and common estimates
 

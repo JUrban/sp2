@@ -193,3 +193,138 @@ $2\pi\sqrt{2m}\,e^{-mv_0^3/1000}$. In either case the sum of
 both tails is below $.001$. The normalized integral is real by
 conjugation and exceeds $.1$. Now $W_g(s)\ge1$, $M\le2m$ and
 $F_x^0(s)\ge-B(x)$ finish the estimate.
+
+## Slit parameters, banks, right and left
+
+Reset the notation to the tilted contour. Define
+$$
+ A=\cosh(\pi Y_0),\quad c=.318242,\quad Y_0=3.93656,\quad
+ b=\pi c/(2A^2),\quad \rho=\sqrt b,\quad \tau=mb^2,
+ \quad \alpha=32/(m^{2/3}b),\quad \lambda=3\rho+\alpha,
+$$
+$$
+ \eta=7.25\rho+(4+\tfrac12\log\tau)/\tau,\quad
+ q_0=p(1-(1-\eta)b),\quad
+ z=w+2b,\quad j=\frac{\sin(\pi w)/A}{1+\sqrt{1-(\sin(\pi w)/A)^2}},
+ \quad U=\frac cA j ,
+$$
+$$
+ h=U-\lambda b z-5.1 b^2\frac z{1.7\rho+z},\qquad
+ F=D+h,\qquad F_x=F-xZ,\qquad X=F'/Z',\qquad
+ W=e^{w^2}\left(\frac b{w+3b}\right)^2 .
+$$
+Suppose $q\ge q_0$ and use the analytic identity
+$$
+ H=W e^{m(D(1-w)+h(w))} f(Z(1-w))
+ =W\left[e^{mF}G(Z)-e^{m(D(1-w)+h(w))}\right].
+$$
+The strip is $-2b\le\Re w\le1$ with cuts on $\Re w=1/2$ at
+$|\Im w|\ge Y_0$. These are the only cuts of the principal square
+root there. The poles of the rational functions are strictly outside.
+The principal square root has nonnegative real part, giving $|j|\le1$.
+The relation $\sin(\pi w)/A=2j/(1+j^2)$ gives the sign of $\Re U$,
+zero on the original two edges and nonpositive on the displaced left.
+The real part on either bank at height $Y$ is $c/\cosh(\pi Y)$.
+The constant $b$ is about $3.6227520\cdot10^{-11}$, $\tau>1312$,
+$\eta<.006$ and $q_0>p(1-b)>.6366197$.
+
+**Both banks.** On $w=1/2+iY$ write $t=e^{-\pi Y}$,
+$x=(Y+t/2)/(1-2Yt)$. By direct trigonometry
+$|Z|=1$, $(Z-i)^{-1}=x+i/2$, and the packet ratio is $x-1/(4x)$.
+The numerator of $x'$ is $1-(\pi/2+2\pi Y^2)t+t^2>0$ for $Y\ge Y_0$.
+The ratio starts above $3.87318899$. The normalized operator estimate
+therefore gives $|Z-i|^m|f(Z)|\le4$, including the unit diagonal loss.
+Conjugation supplies the opposite height and the reflected argument
+in $H$.
+
+Differentiating $\Re D(w)+\log |w-1|$ along the midline gives
+$2\pi Yt/(1+t^2)$, with the primitive tending to zero at infinity.
+Also $|(w-1)(Z-i)|=(1-2Yt)/\sqrt{1+t^2}$. Consequently
+$$
+ \log|Z-i|-\Re D(w)
+ \ge pt-(2Y+p)t^3-t^2/2-2Y^2t^2/(1-2Yt)
+ \ge pt-2.05Y^2t^2 .
+$$
+Dividing the losses by $Y^2t^2$ gives decreasing functions. Multiplying
+by $\cosh(\pi Y)$ now gives a lower bound
+$1/\pi-1.025Y_0^2 e^{-\pi Y_0}>c$ with slack $>2.76\cdot10^{-7}$.
+The rational penalty has nonpositive real part in the whole strip,
+while the linear term on a bank is at most $-1.5 b^{3/2}$.
+Thus $|H/W|\le 4e^{-1.5m b^{3/2}}$ on each of the four banks.
+
+**Vertical descent and cutoff.** Real differentiation of $U$ bounds
+$|h'(s)|\le1.01 b$, with $h'<0$ on $[1/2,1]$. The rational term has
+first through third derivative bounds $3\rho b$, $4b$, $7\rho$.
+For $|y|\le1$, $|U'''|\le4000b$ by the Cauchy estimate on $U'$
+of radius $.1$. Since $\Re U(1+iy)=0$ and the derivative in $y$
+vanishes at real points, its effect on the drop derivative is at most
+$4000 b v y$ for $y\ge0$. The rational term is favorable. Changing
+$x$ from $P(s)$ to $X(s)$ in the drop costs at most $154 b v y$
+in the derivative when $s<.5$, by $Z'(s)>.5$, $v>.5$, and
+$|Z''|\le38$. When $s\ge.5$ its sign is favorable.
+Above height one, the loss $2c/A+6\cdot2.02 b$ is below $1/40000$.
+The unperturbed bounds thus give
+$$
+ F_x(s)-\Re F_x(s+iy)\ge v\min(y^2,1)/2000,
+ \qquad \text{and at least } .1v y^2\quad(|y|\le.001).
+$$
+Only heights up to 3.5 are needed here. In particular
+$Z'X'=F_x''(s)>0$ at the saddle for $s<1$.
+These estimates hold with the new $\lambda$ even if it is below
+the lower limit quoted for the older tilt.
+
+Take $x_*=X(1-.6\rho)$. From
+$p-P(1-v)=p\int_0^{Tv} t\sin t\,dt/\sin(Tv)$, the gap lies between
+$v^2/3$ and $v^2$, and is at most $.55v^2$ at this cutoff. Since
+$Z'(1-v)\ge T-38v$,
+$$
+ 0<p-x_*\le \left(.55\cdot.6^2+
+             1.01/(T-38\cdot.6\rho)\right)b<.85 b .
+$$
+For $x_*\le x\le p$, $B'(x)=Z(P^{-1}(x))$ and $B(p)=1+\log p$
+give
+$$
+ B(x)-1-\log x=\int_x^p\frac{1-P^{-1}(t)}t\,dt
+ \le \frac{4\sqrt3}3(.85 b)^{3/2}<2 b^{3/2}.
+$$
+On the right $\Re h\le-3b^{3/2}-32m^{-2/3}$ since $\Re U=0$.
+Applying the gamma envelope with $a^m e^{-max}\le(ex)^{-m}$ for
+$x>x_*$ cancels the entire $32m^{1/3}$ cost. The dual tail above
+1 costs an additional 2 before the penalty. The subtracted term
+is bounded using $\Re D(-iy)\le0$. These pieces and the four banks
+together cost at most $.01 b e^{mC}$ after multiplying by $W$ and
+integrating in $dy/(2\pi)$, where $C=(-.5-\eta+32000b)b^2$.
+Indeed each boundary window integrates absolutely to at most 1,
+$C>-b^2$, and $6m^2 e^{-m(b^{3/2}-b^2)}<.01b$ from the lower
+dimension endpoint, decreasing thereafter.
+
+**Left.** Put $a_d=\Re Z(1+d+iy)$ and $J_d=\Re D(1+d+iy)-\log a_d$.
+At $d=0$ both $J$ and its first normal derivative vanish by
+$P(1+iy)=1/a_0$. Its second normal derivative is the Laplacian
+$|Z'|^2/a_0^2=u^2/y^2+(1-u)^2$ with
+$u=1-\pi y/\sinh(\pi y)\in[0,2y^2/(1+y^2)]$, hence at most 1.
+For $0\le d\le2b$ use $a_d>.48$ up to height 2.
+Above 2 the tangent formula gives $|Z-i|\le2/y$ on the disk of
+radius $.4$ about the point at positive height $y$, and
+$a_d\ge.98/y$ by integration from the boundary. Reflection gives
+the required positivity of $\Re Z$ on the displaced left as well.
+Dividing the first three derivative bounds by $a_d$ gives $17,80,626$
+using Cauchy on the disk for large heights. Thus
+$|\partial_d^3 J|\le88+626+3\cdot17\cdot80+2\cdot17^3<15000$,
+so $J_{2b}\le(2+20000 b)b^2$ uniformly.
+
+For $|y|\ge1.7\rho$ the rational penalty at $-2b+iy$ is at least
+$2.55b^2$, sufficient. Below this height $U$ is odd near 0,
+$U'(0)=b$ and $|U'''|\le4000 b$. Horizontal integration from $iy$
+gives $\Re U(-2b+iy)\le-2b^2+11600b^3$. Also
+$|Z''|\le2T^3/3+300(2b+1.7\rho)<2.6$ near the corresponding
+right segment. Taylor expansion first on the real axis, then
+vertically, gives $q_0 a_{2b}\ge1+\xi-.83 y^2$,
+$\xi=(1+\eta-60b)b$. The tangent to $I_+$ at $1+\xi$ gives
+$$
+ I_+(q_0a_{2b})\ge(.5+\eta-62b)b^2-.87 b y^2 .
+$$
+Indeed $I_+(1+\xi)\ge(\xi^2-\xi^3)/2$ and the slope is at most
+$\xi$. The rational penalty is at least $5.1 b y^2/(2\cdot1.7^2)$.
+The total positive error coefficient is at most
+$20000+11600+62<32000$, proving $|H/W|\le e^{mC}$.

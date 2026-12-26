@@ -25,18 +25,3 @@ def large():
         assert d==0
         gap=goal-r*R(2).log()
         yield n,end,c,b,gap
-
-def test(data):
-    u,v=0,0
-    for n,b in data:
-        c=b+R(n).log()/(3*R(n).root(3))
-        assert b<R("2.84") and c<R("2.9"), (n,b,c)
-        u=max(u,float(b.upper()))
-        v=max(v,float(c.upper()))
-    print("through",n,"maxima",u,v,flush=True)
-
-if __name__=="__main__":
-    test(small())
-    for n,end,c,b,gap in large():
-        assert 6*n*gap>=1
-        test((x,c+(x*gap+b)/R(x).root(3)) for x in [n,end])

@@ -1,9 +1,10 @@
 """Exploratory correction for the Airy wall."""
 import numpy as np
 from scipy.optimize import minimize
-from ranges import *
+from ranges import cases
+from enclose import R,data,I0
 
-for rows in cases[:2]:
+for rows in (cases[1],cases[3]):
     a,b,u,F,Z,U=data([R(str(x)) for x in rows[0]])
     x=np.array(u,float)
     c=np.array(F,float)/float(2*Z*I0*R("8.264")**3)

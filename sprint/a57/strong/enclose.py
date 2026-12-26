@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from check import A,H,h,R,data,ctx,read_rows,ONE,HALF,BOX,I0,T0,V0,K0,K2
+from check import A,R,data,ctx,read_rows,ONE,HALF,BOX,I0,T0,K0,K2
 from flint import arb_poly as Poly, fmpq as Q, fmpq_poly as QPoly
 from math import comb, factorial
 from functools import lru_cache
@@ -301,7 +301,7 @@ def transcost(x,m,c,w,r,d,scale):
     rem=(16*rad**4*amp/2**(2*r)).upper()
     return (w*norm).log(),Poly([(v+BOX*rem)*(scale*w)**k/facts[k] for k,v in enumerate(val)])
 
-def dimension(a,b,u,m,L,w,B,r,shape,last,tilt,ramp):
+def dimension(a,b,u,m,L,w,B,r,shape,last,ramp):
     logpref=(pref(a)/pref(b,True)).log()
     error=sum(1/(12*(m*x-rad-1)) for x,rad in zip(a[:-1] if last else a,B))
     error+=sum(1/(12*(m*x-1))+1/(8*m*A(x-1/m)) for x in b)
@@ -324,7 +324,7 @@ def dimension(a,b,u,m,L,w,B,r,shape,last,tilt,ramp):
     mg=Poly([(L*T0*alpha)**k/facts[k] for k in range(5)])
     mg=(mg*Poly([ramp.gamma(k,alpha,facts[k]) for k in range(5)])).truncate(5)
     for i,x in enumerate(a[1:],1):
-        c=(grad[i]-grad[0]*u[i]/u[0])/m-tilt[i]
+        c=(grad[i]-grad[0]*u[i]/u[0])/m
         scale=-alpha*u[i]
         if last and i==len(a)-1:
             val,co=last.cost(m,c,scale)
@@ -336,7 +336,7 @@ def dimension(a,b,u,m,L,w,B,r,shape,last,tilt,ramp):
     rem+=2*total.upper().min(mg[0].upper()).log()
     return logpref+error+rem-(2*pi*m).log()/2
 
-def score(start,end,rows,widths,L0="8.264",r=48,verbose=False,shape=None,discrete=None,tilts=None,wall=False):
+def score(start,end,rows,widths,L0="8.264",r=48,verbose=False,shape=None,discrete=None,wall=False):
     assert type(start)==type(end)==int and 10000<=start<=end
     a,b,u,F,Z,U=data([R(str(x)) for x in rows])
     assert 0<Z<1 and all(f>0 for f in F)
@@ -361,23 +361,23 @@ def score(start,end,rows,widths,L0="8.264",r=48,verbose=False,shape=None,discret
         g-=sum(1/(t-y)+1/(1+t+y) for y in a[:-1])
         d=g*F[-1]-sum((1/(t-y)+1/(1+t+y))*f for y,f in zip(a[:-1],F))
         leading+=(t-x)*(u[-1]-d/Z)
-    tilt=[zero]+[R(str(y))/(x*m).sqrt() for x,y in zip(a[1:],tilts or [0]*(p-1))]
-    assert len(tilt)==p
-    u=[x+y for x,y in zip(u,tilt)]
     assert all(x>0 for x in u)
     L0=R(str(L0))
+    assert L0>0 and all(m*y>1 for y in b)
+    assert all(m*(x-y)>2 for x,y in zip(b,b[1:]))
     L=L0*m.root(3)
     w=[None]+[R(str(y))*(m*x).sqrt() for x,y in zip(a[1:],widths)]
     if last:w[-1]=last.w
     B=[((1-T0)*L+sum(j*l for j,l in zip(u[1:],w[1:])))/u[0]]+w[1:]
     X=[x+((rad+1)*BOX-(p-i-HALF))/m for i,(x,rad) in enumerate(zip(a,B))]
     Y=[x+(BOX-(p-j-1))/m for j,x in enumerate(b)]
+    assert all(m*x>rad+1 for x,rad in zip(a[:-1] if last else a,B))
     if last:X[-1]=(1+BOX)*last.J/(2*m)
     assert X[0]+(p-1)/m<1 and (last or X[-1]>0),(X[-1],float(B[-1]))
     assert all(X[i]>y>X[i+1] for i,y in enumerate(Y))
     ramp=Ramp(P,L,I0,T0,K0,K2,u,wall)
     angular_rem=angular(a,b,u,F,Z,m,L,w,shape,last,ramp,verbose)
-    D=dimension(a,b,u,m,L,w,B,r,shape,last,tilt,ramp)
+    D=dimension(a,b,u,m,L,w,B,r,shape,last,ramp)
     airy=L0*T0+(1+k/m)**(R(2)/3)*K0*sum(f*y*y for f,y in zip(F,u))/(2*L0**2*Z)
     rest=1+((n+2)/R("3.76")).log()-k*U+D+(1+k/m)*angular_rem
     result=airy+n.root(3)**2*leading+rest/n.root(3)

@@ -52,6 +52,11 @@ row. The span list in [replay.py](replay.py) specifies the trial and
 a maximum step for each range. The script bisects inconclusive blocks.
 Use `--middle` for just these checks, or `--ends` for the other ranges.
 
+[audit.py](audit.py) provides optional formula checks. It compares 360
+centered dimensions with the original Weyl products in exact arithmetic.
+It also checks 12 longitudinal and 39 transverse overlap cases by direct
+Gaussian integration at orders exact for the piecewise polynomials.
+
 The numerical search files are optional and have no role in the
 verification. [asym.py](asym.py) estimates the transverse scales.
 [tune.py](tune.py) and [measure.py](measure.py) explore row lengths,

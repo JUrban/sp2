@@ -1,0 +1,57 @@
+# Finite packing witnesses with three ambient rows
+
+These are upper bounds for the occupied volume fraction of arbitrary equal-ball packings. They use the [finite graph inequality](../lead/paths/README.md) with stabilizer weight $(k,m)$ and a family of ambient weights $(i,j,h)$. The case $m=0$ recovers a two-row comparison. We condition on the representation-theoretic inputs of *Ten Advances*, Ch. 2, especially (74), (76), (78) and (113). See also the [Casimir calculation](../a34/casimir.md).
+
+## Replay
+
+Run from the root of this repository.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+taskset -c 8 g++ -O3 -march=native -ffast-math -shared -fPIC sprint/a35/relax.cpp -o sprint/a35/relax.so
+taskset -c 8 venv/bin/python sprint/a35/check.py
+```
+
+[Parameters and strict bounds](witnesses.json) give deterministic solver recipes. The C++ helper, NumPy, and SciPy **propose** integer weights. No floating-point estimates, eigensolver claims or optimality assumptions enter the [directed checks](check.py). The verifier only needs the parameters $n,k,m$ and the nonnegative integer map $v$. It uses integer arithmetic and Python-FLINT Arb at 150 bits. To run a single comparison append its dimension to the Python command.
+
+## Formulas for the check
+
+Take $n\ge8$ and $i\ge k\ge j\ge m\ge h\ge0$, all integers. Use the doubled shifted lengths
+$$
+ X=(2i+n-2,2j+n-4,2h+n-6),\quad
+ Y=(2k+n-3,2m+n-5),\quad R=n-6.
+$$
+For an undirected unit edge increasing one row, write $x$ for its component of $X$ at the lower end and $y,z$ for the other components. Multiplying forward and backward probabilities from (76) gives the square of the symmetric weight
+$$
+ J_e^2=\frac{(x+R)(x+2-R)\prod_{t\in Y}((x+1)^2-t^2)^2}
+ {4x(x+2)\prod_{t\in\{y,z\}}(x^2-t^2)((x+2)^2-t^2)}.
+$$
+The denominator is positive on valid edges. We discard any edges leaving the finite support.
+
+For row lengths $u_1,\ldots,u_l$ in $SO(N)$ with a zero tail, the dimension is
+$$
+ \prod_{a=1}^l H_{N-2a+2}(u_a)
+ \prod_{1\le a<b\le l}
+ \frac{(u_a-u_b+b-a)(u_a+u_b+N-a-b)}
+      {(u_a+b-a)(u_a+N-a-b)},\qquad
+ H_N(t)=\binom{N+t-3}{t}\frac{2t+N-2}{N-2}.
+$$
+Indeed, the factors of Weyl's formula (113) containing a given earlier row $a$, with all later rows set to zero, give its one-row dimension in dimension $N-2a+2$. Each nonzero later row changes its pair factor by the displayed ratio. This works in both parities. Use $N=n$ for $D_{ijh}$ and $N=n-1$ for $d=\dim E_{km}$.
+
+Given any nonzero vector of nonnegative integers $v$, form
+$$
+ \lambda=\frac{2\sum_e\lfloor 2^{72} J_e\rfloor v_{e_1}v_{e_2}}{2^{72}\|v\|^2},
+ \quad s=\frac{(n+2)\lambda-2}{n}.
+$$
+The floor uses an integer square root of the floored scaled square. Require $0<s<1$. Then $v^T(J-sI)v\ge (\lambda-s)\|v\|^2>0$. By the simplex maximization argument in the linked graph inequality one need only check the quadratic form, even when $(J-sI)v$ has negative entries. As $(1-s)/(\lambda-s)=(n+2)/2$, annular projection yields
+$$
+ \Delta_n\le
+ \frac{(n+2)(\sum_{ijh}\sqrt{D_{ijh}}v_{ijh})^2}{2d\|v\|^2}
+ \frac{((1-s)/2)^{n/2}}{1-\max(0,2s-1)^n}.
+$$
+
+## Numerical proposal
+
+For each $(j,h)$ the largest retained $i$ is selected approximately by a common ceiling on $\log D$. This permits sloping boundaries in the three coordinates. Near that ceiling the first coordinate starts with an Airy profile, the other two with Gaussian profiles. The search uses damped, extrapolated tridiagonal solves along the first coordinate to target $Jv-sv=g b$ on the active set with $b$ proportional to $\sqrt D$. Each step truncates negative weights and renormalizes. This exploits much larger edge weights in the first direction than in the other two. We retain the best trial and round after scaling its maximum to $2^{45}$.
+
+In `args` the entries are $n,k,m,L,J,H$, the half-width around $J$, depth in $i$, maximum $h$, iterations, $g$, and momentum. Here $L,J,H$ are reference row lengths for the common ceiling. The [asymptotic probe](asymptote.py) and [coarse search](scan.py) are heuristics. The certified comparisons concern the explicit endpoints in the file. They do not prove an improvement over all two-row choices.

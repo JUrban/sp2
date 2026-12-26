@@ -36,6 +36,7 @@ general linear programming is asserted.
 | Single-type packing upper bound through $O(\log^3 n)$ | [Explicit interlacing grid](grid.md), [finite unit-cell trial](upper.md) |
 | Mixed packing upper bound through $O(\log^2 n)$ | [Operator estimates and selection of stabilizers](mixture.md), using [the mixed graph inequality](../../a57/matrix.md) |
 | Matching lower estimate through $O(\log^3 n)$ when $p=O(\log^2 n)$ | [Ground-state inequality](barrier.md), [exact moments](moments.md), [Airy test](lower.md), [positive matrix coefficients](matrix.md), [latitude restriction](latitude.md) |
+| Finite spherical multiplier inequality | [Full graph and simplex argument](multiplier.md) |
 | Heat mixtures and positive power series, [all finite dimensions](universal.md) | [Divided differences and tilts](spectral.md) |
 | Single spherical frequency step in Euclidean space, all radii | [Laplace transforms and the Bessel equation](bessel.md) |
 | Single spherical harmonic multiplier, all degrees | [Scalar tangent lemma](tangent.md), [exact antipodal tilt](antipodal.md), [angular moments](harmonic.md), [uniform estimate and Airy transfer](uniform.md) |

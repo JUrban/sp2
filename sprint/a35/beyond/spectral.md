@@ -87,6 +87,9 @@ coefficients the identity follows from polynomials by uniform
 convergence. Computing instead with $J$ restricted to a finite
 set containing the support of $v\ge0$ only decreases this numerator,
 by deleting walks of nonnegative weight.
+The [finite multiplier proof](multiplier.md) justifies the full graph
+upper estimate even for signed power coefficients when the scalar
+multiplier kernel is positive semidefinite.
 
 The tilt in (2) preserves the ambient row restriction in
 [the latitude theorem](latitude.md) for matrix coefficients with

@@ -1,9 +1,9 @@
 """Cross-check scalar estimates at f802bb2 by normalized linear inequalities."""
 from fractions import Fraction as Q
-from itertools import product, permutations
+from itertools import product
 
 assert __debug__
-third = Q(1,3)
+eta = Q(1,10**6)  # allowed loss in each squared demand
 D0, D1, D2 = 3, Q(16,9), Q(5,9)
 
 def W(t,d):
@@ -47,7 +47,7 @@ def witness(data,u,d,triples):
     x=(lo+hi)/2
     y=max([Q(0)]+[(r-h*x)/p for r,h,p in values])
     alpha,beta=1/x,y/x
-    assert alpha>0 and beta>=0
+    assert 0<alpha<=1 and 0<=beta<=2
     assert all(a*alpha-c*beta>=b for a,b,c in triples)
     assert all(h>=alpha*r-beta*p for r,h,p in values)
     return hi-lo
@@ -75,8 +75,8 @@ def single():
     for z in [Q(0),Q(1,4)]:
         assert 4*D1*(D1+2)*(21+16*z)>30*(D1*(D1+4)+16*z)
     m=Q(82,100)
-    assert (D1+4*m)*p(m)>C*m*m
-    assert (3+4*m-3*m*m)*p(m)+3*m*m*u(m)>C*m*m
+    assert (D1+4*m-eta)*p(m)>(C+20*eta)*m*m
+    assert (3+4*m-3*m*m-eta)*p(m)+3*m*m*u(m)>(C+20*eta)*m*m
     assert 13*Q(1,2)**2<3+2 and 10*Q(1,2)**2<D1+2
     certify('single mixed',data,D1,820,980,lambda l,r:[(D1+4*l,4-4*l,C)])
     certify('single within',data,D1,820,980,lambda l,r:[
@@ -90,9 +90,9 @@ def double():
     data=profile([Q(k,100) for k in (0,1,4,9,17,26,37,50,69,91,100)])
     C=Q(2,3)
     m=Q(895,1000)
-    assert (D2+4*m)*P(m,D2)>m*m*C
+    assert (D2+4*m-eta)*P(m,D2)>m*m*(C+20*eta)
     m=Q(4,5)
-    assert (D1+4*m)*min(P(m,D2),P(m,D1)/2)>m*m*C
+    assert (D1+4*m-eta)*min(P(m,D2),P(m,D1)/2)>m*m*(C+20*eta)
     certify('double mixed',data,D2,895,980,lambda l,r:[(D2+4*l,4-4*l,C)])
     s=Q(98,100)
     assert D2+4*s-Q(7,10)*C>4
@@ -113,14 +113,14 @@ def aligned():
                      (822,350,[4260,4950,5890,7000,8250,8900,9500,10000])]:
         C=Q(c,100)
         t=Q(m,1000)
-        assert (3+4*t)*P(t,D0)>C*t*t
+        assert (3+4*t-eta)*P(t,D0)>(C+20*eta)*t*t
         data=twentieth(tail)
         certify('aligned '+str(C),data,D0,m,950,lambda l,r:[(3+4*l,4-4*l,C)])
         high(data,D0,Q(14,5)/C,Q(19,20))
 
 def types():
     d=Q(13,5)
-    assert P(Q(1,4),d)>Q(2,5) and 3*W(Q(1,4),d)<P(Q(1,4),d)
+    assert P(Q(1,4),d)>Q(2,5)+20*eta and 3*W(Q(1,4),d)<P(Q(1,4),d)
     g=lambda n:n*n//4
     expected={(3,1,1):{'DDO':Q(1,6)},
               (2,2,1):{'DHO':Q(16,45),'DDO':1,'DOO':Q(2,9),'ODD':Q(2,9)}}
@@ -141,15 +141,15 @@ def types():
         assert found==rows
     m=Q(9,10)
     for b,c in [(3,0),(0,Q(11,9)),(0,Q(5,6)),(1,Q(2,5))]:
-        assert (3-c+4*m-b*m*m)*P(m,D1)>m*m
-        assert Q(18,5)+3-c-Q(5,4)-D1*b/(D1+4)>4
+        assert (3-c+4*m-b*m*m-eta)*P(m,D1)>m*m*(1+20*eta)
+        assert Q(18,5)+3-c-eta-Q(5,4)*(1+20*eta)-D1*b/(D1+4)>4
     for t,y in [(Q(7,10),49),(Q(4,5),69),(Q(9,10),91)]:
         assert Q(y,100)-t*t>=(t*t-Q(5,4)*P(t,D1))/10
     for p,b,k in product(range(7),repeat=3):
         if 2*p+3*(b+k)>12 or b+k==4:continue
-        assert Q(2,5)*p+Q(5,6)*(b+k)<=3
+        assert Q(2,5)*p+Q(5,6)*(b+k)<3-eta
     for m in [Q(13,20),Q(1)]:
-        assert Q(44,9)+m*m+Q(8,5)*(1-m)<7
+        assert Q(44,9)+m*m+Q(8,5)*(1-m)<7-eta
     print('Type and rotation cost tables passed')
 
 single()

@@ -35,26 +35,32 @@ GROUPS = {
     "blocks": ["a35/replay.py"],
     "shells": ["a09/replay.py"],
     "neighbors": ["a09/strong/strong_verifier.py", "a19/bv3/strong_verifier.py"],
+    "joint": ["a02/bv3/jcheck.py 10 11 12"],
     "refit": ["a06/bv3/strong_verifier.py"],
+    "counts": ["a32/local_counts.py"],
     "five": ["a44/audit.py","a44/d5/proof.py"],
     "six": ["a44/d6/audit.py --full", "a45/verify.py"],
     "exterior": ["a19/certify.py", "a39/five_six.py", "a39/seven.py", "a45/d7/localized_verify.py"],
     "exponent": scripts("a37/improve","caps pos saddle packet transfer gain") +
         scripts("a55","envelope crossing detour") + ["lead/paired/cert.py","lead/shallow/cert.py"],
     "uniform": scripts("a57","finite uniform") + ["a57/strong/replay.py"],
+    "rational": scripts("a37/ratio","caps saddle packet transfer angular") + ["lead/final/cert.py"],
     "window": scripts("a55/wide","envelope") +
         scripts("a55/wide/laplace","caps_check kernel_check packet_check contour signed") +
         scripts("a55/wide/window","kernel rays"),
     "disc": scripts("a55/wide/disc","check_kernel check_edges check"),
     "threshold": scripts("a55","product bank") + scripts("a52/lower","envelope packet wide results"),
     "layers": scripts("a46/hybrid/binary","multiplicity charge conflicts") + ["a46/rotated/check.py"],
+    "planar": ["a07/general2/far.py 49700000 9011 2 8 3000000",
+               "a07/general2/run.py 49555000 9011 200000 4096 4506"],
+    "four": scripts("a53/four","cost list mixed double") + ["a53/four/star.cpp", "a53/three/round.cpp"],
     "line": ["a17/check_line14.py","a17/check_cover13.py","a17/three/check.py",
              "lead/line/double.py","lead/line/check_triple.py"],
     "stars": scripts("a11","sharp gaps rigid extension triangle") +
         scripts("a48","triangle low cross propagate exceptional sources align5 nearest5 margins graph") +
         scripts("a47/stars","shells cliques sturm cuts strong seven"),
 }
-TABLE = ("modal","blocks","integer","compact51","compact","contracted","shells","neighbors","refit","five","six","exterior","table")
+TABLE = ("modal","blocks","integer","compact51","compact","contracted","shells","neighbors","joint","refit","five","six","exterior","counts","table")
 
 
 def manifest():
@@ -101,7 +107,11 @@ def execute(group, logs):
         output=(logs/name).open("w+b") if logs else tempfile.TemporaryFile()
         with output:
             print("Running",group,spec,flush=True)
-            result=subprocess.run(cmd,cwd=ROOT,env=ENV,stdout=output,stderr=subprocess.STDOUT)
+            with tempfile.TemporaryDirectory() as work:
+                if entry.endswith(".cpp"):
+                    cmd=[str(Path(work)/"check")]
+                    subprocess.run(["g++","-std=c++17","-O3","-ftrapv","-Wall","-Wextra",str(HERE/entry),"-o",cmd[0]],check=True)
+                result=subprocess.run(cmd,cwd=ROOT,env=ENV,stdout=output,stderr=subprocess.STDOUT)
             if group=="integer" and "--through" in args and result.returncode==0:
                 output.seek(0)
                 assert output.read()==(HERE/"a30/high/verified.csv").read_bytes()

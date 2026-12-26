@@ -133,7 +133,7 @@ In the cluster case, if every position of the forced cluster $z+K(v)$ had an ass
 
 Normalize radii to unit directions about the ball center. No site is at the center since $\sqrt g<\sqrt2$. The pairings are at most $1-1/g$, strictly so when either radius is below $\sqrt g$, because $(a^2+b^2-2)/(2ab)$ increases in either positive radius up to $\sqrt g$. Use the following polynomials, nonpositive on $[-1,1-1/g]$.
 
-| $n$ | $g$ | $|K(v)|$ | $f(t)$ | $f_0$ |
+| $n$ | $g$ | Cluster size | $f(t)$ | $f_0$ |
 |---:|---:|---:|---|---:|
 | 5 | 1 | 10 | $t(t+1)$ | $1/5$ |
 | 5 | $5/4$ | 16 | $(t+3/5)^2(t-1/5)$ | $16/125$ |

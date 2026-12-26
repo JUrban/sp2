@@ -11,7 +11,7 @@ sys.path.append(str(A09/'strong'))
 from shrink import Shrink
 
 
-def optimize(model,margin):
+def optimize(model,margin,scaled=False):
     """Exchange all candidate critical points, including very near -1."""
     c=model.c
     T=.5/(1-c)
@@ -23,12 +23,15 @@ def optimize(model,margin):
     nodes=np.cos(np.linspace(0,np.pi,d+1))
     u=.75*nodes-.25
     coeff=np.polynomial.chebyshev.chebfit(nodes,model.raw(u),d)
+    # High-dimensional normalized harmonics can be too small for the LP.
+    # Rescale variables to keep the corresponding columns significant.
+    q=np.r_[1.,np.sqrt(model.diag).clip(max=1e6)] if scaled else 1.
     for it in range(32):
-        res=linprog(model.obj,A_ub=rows,b_ub=np.full(len(rows),-1-margin),
+        res=linprog(model.obj*q,A_ub=rows*q,b_ub=np.full(len(rows),-1-margin),
                     options=dict(threads=1,primal_feasibility_tolerance=1e-9,
                                  dual_feasibility_tolerance=1e-9))
         if not res.success: raise ValueError(res.message)
-        z=res.x
+        z=res.x*q
         roots=C(coeff@z).deriv().roots()
         points=np.real(roots[np.abs(roots.imag)<1e-5])
         x=.75*points[abs(points)<=1]-.25
@@ -43,7 +46,10 @@ def optimize(model,margin):
 
 def reweight(w):
     model=Shrink(w)
-    z=optimize(model,5e-7)
+    try:
+        z=optimize(model,5e-7,model.n>=38)
+    except ValueError:
+        z=optimize(model,5e-7,model.n<38)
     x=[str(Fraction(float(r))) for r in z]
     check_pair(w,Q(x[0]),list(map(Q,x[1:])))
     return dict(base=w,scale=x[0],harmonics=x[1:])

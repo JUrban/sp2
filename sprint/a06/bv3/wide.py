@@ -5,7 +5,7 @@ import numpy as np
 from exchange import solve, BV, discover, HERE
 
 
-def wide(n,c,out,d=12,kmax=6,seed=None,steps=17,stop=.0006,tm=3e-8,repair=32):
+def wide(n,c,out,d=12,kmax=6,seed=None,steps=17,stop=.0006,tm=3e-8,repair=32,growth=0.):
     (HERE/'work').mkdir(exist_ok=True)
     discover.start=time.time()
     b=BV(n,d,c,kmax,.001,tm,2e-5)
@@ -18,7 +18,7 @@ def wide(n,c,out,d=12,kmax=6,seed=None,steps=17,stop=.0006,tm=3e-8,repair=32):
         seed=out+'.sample.npz'
         np.savez(seed,tx=tx,px=w['px'])
     b.run(out+'.start',seed,steps,stop)
-    solve(out+'.start.npz',out,tm=tm,steps=repair)
+    solve(out+'.start.npz',out,tm=tm,steps=repair,growth=growth)
 
 
 if __name__=='__main__':
@@ -33,4 +33,5 @@ if __name__=='__main__':
     p.add_argument('--tm',type=float,default=3e-8)
     p.add_argument('--repair',type=int,default=32)
     p.add_argument('--seed')
+    p.add_argument('--growth',type=float,default=0.)
     wide(**vars(p.parse_args()))

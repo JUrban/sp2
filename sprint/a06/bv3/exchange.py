@@ -24,13 +24,16 @@ def probes(name):
     return np.unique(np.sort(np.loadtxt(io.StringIO(r.stdout),ndmin=2),axis=1),axis=0)
 
 
-def solve(seed,out,tm=2e-7,pm=1e-5,steps=25):
+def solve(seed,out,tm=2e-7,pm=1e-5,steps=25,growth=0):
     st=time.time()
     data=np.load(seed)
     n,d,kmax=map(int,(data['n'],data['d'],data['kmax']))
     c=float(data['c'])
     b=BV(n,d,c,kmax,.001,tm,pm)
     tx,px,z=data['tx'],data['px'],data['z']
+    # Extra normalization slack can prevent repeated oscillations between
+    # pair and triple constraints when the initial matrix is underpriced.
+    z*=(1+growth)
     K=pack(b,z)
     for it in range(steps):
         new=b.peaks(K,z,190)
@@ -80,4 +83,5 @@ if __name__=='__main__':
     p.add_argument('--tm',type=float,default=5e-7)
     p.add_argument('--pm',type=float,default=1e-5)
     p.add_argument('--steps',type=int,default=25)
+    p.add_argument('--growth',type=float,default=0.)
     solve(**vars(p.parse_args()))

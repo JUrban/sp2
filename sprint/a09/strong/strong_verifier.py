@@ -9,7 +9,7 @@ from certificate import adjustment,coupled_pair,coupled_weights,family_polynomia
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
-from replay import angular,radial,ref,counts,validate
+from replay import kernel,angular,radial,ref,counts,validate
 
 def compile_checker(dest):
     src=ref.proof.HERE/'calistra/bv3_c11_verifier.c'
@@ -78,7 +78,7 @@ def verify(n,exe):
     ctx.prec=768
     if 'weighted' in w:
         import power
-        extra=power.weighted_caps(w['weighted'],n,exe)
+        extra=power.weighted_caps(w['weighted'],n,exe,kernel(w)[-1])
         ctx.prec=768
         den,pairs=power.radial(w,model,[(t,m,0,Q(0)) for t,m in constraints]+extra)
     else:

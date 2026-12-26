@@ -98,7 +98,7 @@ def combine(n,source,rows):
         exe=Path(tmp)/'bv3'
         exe.symlink_to(HERE/'bv3')
         ordinary=check_compact(caps,shells,n,exe,alpha)
-        extra=weighted_caps(rows,n,exe)
+        extra=weighted_caps(rows,n,exe,kernel(ref.read(A09/f'certificates/d{n}.json'))[-1])
     guards=[(t,m,0,Q(0)) for t,m in ordinary]+extra
     num=[m for t,m,k,g in guards]
     mix=np.eye(len(num))
@@ -125,6 +125,7 @@ def combine(n,source,rows):
     coupled_weights(w['costs'][:len(shells)],shells,ordinary,alpha)
     model=angular(w)
     ctx.prec=768
+    w.update(weighted=rows)
     den,pairs=power.radial(w,model,guards)
     u=D(str(float(den.mid())))
     u=u.quantize(D(1).scaleb(u.adjusted()-13),rounding=ROUND_CEILING)

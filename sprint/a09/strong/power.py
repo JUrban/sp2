@@ -1,10 +1,10 @@
 """Weighted BV3 transfer with deterministic harmonics and Bernoulli variance."""
-from certificate import HERE, Q, number, arb, ctx
+from certificate import number, gegen
 # Based on the a19 proof in sprint/a19/bv3/weighted.py at 7af0e0e.
 from certificate import X, check_pair, Q, arb, ctx, polynomial, positive, dyad, approx
 
 
-def weighted_pair(w, k, correction=False):
+def weighted_pair(w, k, correction=False, joint=None, harmonics=None):
     assert type(k) is int and k >= 0
     if k == 0:
         return check_pair(w)
@@ -13,7 +13,13 @@ def weighted_pair(w, k, correction=False):
     T = 1/(2*(1-c))
     assert 1 < T < 2
     half = Q(1, 2)
-    boxes = positive(-p, Q(-1), half)
+    if joint is None:
+        boxes = positive(-p, Q(-1), half)
+    else:
+        cut,scale=Q(joint['cut']),Q(joint['scale'])
+        assert harmonics and 0<cut<1-T/2 and scale>=0
+        A=sum(a*g/g(1) for a,g in zip(harmonics,gegen(w['dim'],len(harmonics)-1)))
+        boxes=positive(-p-scale*A,Q(-1),cut)+positive(-p,cut,half)
     if correction:
         from power_triangle import corrected_sign
         boxes+=corrected_sign(p,f,k,T)
@@ -30,16 +36,18 @@ def weighted_pair(w, k, correction=False):
     return T, obj
 
 
-def weighted_caps(rows,n,exe):
+def weighted_caps(rows,n,exe,harmonics=None):
     from strong_verifier import triple,round_up
     out=[]
     for row in rows:
-        assert set(row)-{'correction'}=={'cap','power','variance'} and type(row['variance']) is bool
+        assert set(row)-{'correction','joint'}=={'cap','power','variance'} and type(row['variance']) is bool
         assert type(row.get('correction',False)) is bool
         w,k=row['cap'],row['power']
         assert type(k) is int and k>0
+        if 'joint' in row:
+            assert len(rows)==1 and set(row['joint'])=={'cut','scale'}
         triple(w,n,exe)
-        t,M=round_up(*weighted_pair(w,k,row.get('correction',False)))
+        t,M=round_up(*weighted_pair(w,k,row.get('correction',False),row.get('joint'),harmonics))
         g=(1+sum(map(number,w['a'])))/M if row['variance'] else Q(0)
         assert 0<=g<=1
         out.append((t,M,k,g))
@@ -57,6 +65,19 @@ def radial(r, model, constraints):
                for t, m, k, g, cost in paid)
     amp, s, C = (Q(r[key]) for key in ('amplitude', 's0', 'C'))
     assert min(amp, s, C) > 0 and len(r['laguerre']) >= 2
+    rows=r.get('weighted',[])
+    if any('joint' in entry for entry in rows):
+        assert len(rows)==1
+        joint=rows[0]['joint']
+        T,N,k,gamma,D=paid[-1]
+        cut,scale=Q(joint['cut']),Q(joint['scale'])
+        assert T<=1+X[j] and 2*cut<1-X[-1] and D*scale*B**2<=C*amp**2*N**2
+        assert X[0]==Y[0]==0
+        for l,u,intercept,slope in ref.base.segments(X,Y):
+            if l>=T-1: break
+            t=min(u,T-1)
+            assert T*(intercept+slope*t)<=k*t
+        print('joint angular sign PASS',n,'cut',float(cut),'scale',float(scale),flush=True)
     P, H = ref.base.polynomials(n, list(map(Q, r['laguerre'])))
     assert P(0) > 0 and H(0) > 0
     ref.base.ray(H, Q(0))

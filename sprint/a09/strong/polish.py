@@ -60,21 +60,21 @@ def solve(seed,out,tm=2e-7,pm=1e-5,steps=25):
     data=np.load(seed)
     n,d,kmax=map(int,(data['n'],data['d'],data['kmax']))
     c=float(data['c'])
-    b=BV(n,d,c,kmax,.001,tm,pm,bool(data.get("weighted",False)),int(data.get("power",0)))
+    b=BV(n,d,c,kmax,.001,tm,pm,bool(data.get("weighted",False)),int(data.get("power",0)),float(data.get("allow",0)))
     tx,px,z=data['tx'],data['px'],data['z']
     K=pack(b,z)
     for it in range(steps):
         new=b.peaks(K,z,190)
         tx=np.unique(np.vstack([tx,new]),axis=0)
-        v=b.eval_pair@z+1
+        v=b.eval_pair@z+1-b.allowance(b.pgrid)
         idx=np.where((v[1:-1]>=v[:-2])&(v[1:-1]>=v[2:])&(v[1:-1]>-5e-4))[0]+1
         x=b.pgrid[idx]+.00025*(v[idx-1]-v[idx+1])/(v[idx-1]+v[idx+1]-2*v[idx])
         px=np.unique(np.r_[px,x])
         T=b.vals(tx); P=np.vstack([b.pair(px),b.cyc()])
-        tr=T@z; pa=P@z+1
+        tr=T@z; pa=P@z+1-np.r_[b.allowance(px),np.zeros(len(P)-len(px))]
         print(n,it,len(tx),len(px),'objective',round(b.q@z+1,6),'max',tr.max(),pa.max(),'time',round(time.time()-st,1),flush=True)
         if tr.max()<-tm*.1 and pa.max()<-pm*.1:
-            np.savez(out,weighted=b.weighted,power=b.power,n=n,d=d,c=c,kmax=kmax,K=K,z=z,tx=tx,px=px)
+            np.savez(out,allow=b.allow,weighted=b.weighted,power=b.power,n=n,d=d,c=c,kmax=kmax,K=K,z=z,tx=tx,px=px)
             w=export(out+'.npz',out+'.json',basis=b)
             if not b.weighted: check_pair(w)
             Path(out+".tmp").write_text(triple_input(w))
@@ -93,7 +93,7 @@ def solve(seed,out,tm=2e-7,pm=1e-5,steps=25):
         z,m,residual=correct(b,z,A,y)
         K=pack(b,z)
         print('active',m,'residual',residual,flush=True)
-        np.savez(out,weighted=b.weighted,power=b.power,n=n,d=d,c=c,kmax=kmax,K=K,z=z,tx=tx,px=px)
+        np.savez(out,allow=b.allow,weighted=b.weighted,power=b.power,n=n,d=d,c=c,kmax=kmax,K=K,z=z,tx=tx,px=px)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()

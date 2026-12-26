@@ -127,3 +127,21 @@ If `correction` is true in a weighted entry, the argument keeps the [diagonal co
  p(x_{ij})-\left(1-\frac{r_i+r_j}{2}\right)f(x_{ij})
 \]
 in place of \(p(x_{ij})\). This only lowers the contribution of a missing opposite edge. For a connected triangle normalize its smallest side length to one. Each adjacent weight increases weakly, so the resulting sum weighted by opposite powers is an upper bound after removing a common positive scale. The [integer bivariate test](power_triangle.py) of a19 checks that sum with lengths \(1,U,V\) by clearing the extra denominator \(2(UV)^{2k}\) and using the product of the polynomial denominators. See [the derivation of the coefficient transform](../../a19/bv3/README.md). The degree limits for the individual variables and the total are now \(3h+4k,4h+6k\), where \(h=\max(\deg p,\deg f)\).
+
+### Joint sign with the short angular kernel
+
+A single wide entry may have a `joint` field. This uses [a02's angular compensation](../../a02/bv3/jcheck.py). In that case the weighted degree estimate is conditional on the angular term. Here \(A,B,C,g,\phi,R\) have the meanings in the [angular proof](../README.md), with \(g(v)=h\exp(-\phi(v-1))\) on support. The weighted cutoff \(T\) must lie in the short angular shell.
+
+Write \(Z\) for the weighted ordered pair sum of \(p\) at a center, including the rooted diagonal correction when applicable. The same tangent calculation now gives
+\[
+ \frac{D}{N}\sum_i\bigl[r_i+\gamma r_i(1-r_i)\bigr]
+ \le D+\frac{D}{N^2}Z.
+\]
+The angular origin and diagonal calculation bounds the angular radial allowance by \(C\) plus the angular off-diagonal terms. For two short displacements these terms are \(C g(a)g(b) A(x)/B^2\), summed over ordered pairs. We prove that the off-diagonal terms together with \(DZ/N^2\) have a nonpositive site sum.
+
+Let \(u\) be `cut` and \(s\) be `scale`. Require \(0<u<1-T/2\), \(2u<1-R\), \(s\ge0\), and
+\[
+ Ds B^2\le C h^2 N^2,\qquad
+ p+sA\le0\text{ on }[-1,u],\quad p\le0\text{ on }[u,1/2].
+\]
+The radial checker verifies \(T\phi(t)\le kt\) at the endpoints of the linear pieces through \(t=T-1\). This implies \(\phi(t)\le k\log(1+t)\) and \(g(a)\ge h a^{-k}\). For a pair seen in \(Z\) with \(x\le u\), the opposite squared side exceeds \(1+R\), since it is at least \(2\sqrt{ab}(1-u)\ge2(1-u)\). There is no opposite-edge contribution in either cyclic sum. Both incident edges are short. Using \(A(x)<0\), their combined term is at most \(Dr_a r_b[p(x)+sA(x)]/N^2\le0\). All other triangles satisfy the previous separate sign tests. In particular every connected wide-shell triangle has cosines at least \(1-T/2>u\). This proves the combined allowance costs at most \(C+D\) on average. Ordinary coupled step costs add independently.

@@ -24,7 +24,7 @@ def mesh(c,m):
     return np.unique(np.stack(np.broadcast_arrays(u[ok,None],v[ok,None],w),axis=2).reshape(-1,3),axis=0)
 
 class BV:
-    def __init__(self,n,d,c,kmax,reg,tm,pm,weighted=False,power=0):
+    def __init__(self,n,d,c,kmax,reg,tm,pm,weighted=False,power=0,allow=0.):
         self.weighted=weighted or bool(power)
         self.power=power
         self.n,self.d,self.c,self.kmax,self.reg=n,d,c,min(kmax,d),reg
@@ -74,6 +74,19 @@ class BV:
         self.grid=np.cos(np.stack(np.broadcast_arrays(h,b,a),axis=3)).reshape(-1,3)
         self.pgrid=np.linspace(-1,.5,3001)
         self.eval_pair=self.pair(self.pgrid)
+        self.allow=allow
+        if self.allow:
+            # Coupled angular sign for missing opposite edge, after a02.
+            from fit import kernel,A09,ref
+            x,y,c=kernel(ref.read(A09/f'certificates/d{n}.json'))
+            self.cut=.5*(1-float(x[-1]))-1e-5
+            self.order=np.arange(len(c))
+            self.ac=np.array(list(map(float,c)))/eval_gegenbauer(self.order,(n-2)/2,1)
+
+    def allowance(self,x):
+        if not self.allow: return np.zeros(len(x))
+        A=eval_gegenbauer(self.order,(self.n-2)/2,x[:,None])@self.ac
+        return np.where(x<self.cut,-self.allow*A,0.)
 
     def vals(self,tx):
         r=np.zeros((len(tx),len(self.q)))
@@ -114,7 +127,7 @@ class BV:
         cyc=self.cyc()
         Ns=len(T)+len(P)+len(cyc)
         q=self.q/400
-        B=np.r_[np.full(len(tx),-self.tm),np.full(len(P)+len(cyc),-1-self.pm),np.zeros(len(q))]
+        B=np.r_[np.full(len(tx),-self.tm),self.allowance(px)-1-self.pm,np.full(len(cyc),-1-self.pm),np.zeros(len(q))]
         A=vstack([csc_matrix(T),csc_matrix(P),csc_matrix(cyc),-eye(len(q))],format='csc')
         result=fast.solve(q,A,B,Ns,self.d,self.blocks,verbose)
         z=np.array(result.x)
@@ -128,7 +141,7 @@ class BV:
             M=(V*a.clip(min=1e-13))@V.T
             z[sl]=M[i,j]/off
             K.append((C@M@C.T).ravel())
-        print('solve',result.status,len(q),Ns,result.iterations,round(result.solve_time,2),'objective',round(self.q@z+1,7),'sample',np.max(T@z),np.max(P@z)+1,np.max(cyc@z)+1,flush=True)
+        print('solve',result.status,len(q),Ns,result.iterations,round(result.solve_time,2),'objective',round(self.q@z+1,7),'sample',np.max(T@z),np.max(P@z-self.allowance(px))+1,np.max(cyc@z)+1,flush=True)
         return z,np.concatenate(K),np.array(result.z)[:len(tx)]
 
     def scan(self,K,tx):
@@ -173,21 +186,22 @@ class BV:
     def run(self,out,seed,steps,stop,keep):
         tx=mesh(self.c,max(10,self.d+2))
         px=np.linspace(-1,.5,2*self.d+7)
+        if self.allow: px=np.r_[px,self.cut]
         if seed:
             a=np.load(seed)
             tx,px=np.vstack([tx,a["tx"]]),np.unique(np.r_[px,a["px"]])
         for it in range(steps):
             z,K,y=self.solve(tx,px)
-            v=self.eval_pair@z+1
+            v=self.eval_pair@z+1-self.allowance(self.pgrid)
             idx=np.where((v[1:-1]>=v[:-2])&(v[1:-1]>=v[2:])&(v[1:-1]>-self.pm*.98))[0]+1
             x=self.pgrid[idx]+.00025*(v[idx-1]-v[idx+1])/(v[idx-1]+v[idx+1]-2*v[idx])
-            vo=(self.pair(x)@z+1).max(initial=-1)
+            vo=(self.pair(x)@z+1-self.allowance(x)).max(initial=-1)
             px=np.unique(np.r_[px,x])
             new=self.peaks(K,z,180)
             vmax=self.scan(K,new).max(initial=-1)
             print(it,'new',len(new),vmax,'pairs',len(x),vo,'total',round(time.time()-start,1),flush=True)
             tx=np.unique(np.vstack([tx[y>keep],new]),axis=0)
-            np.savez(out,weighted=self.weighted,power=self.power,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
+            np.savez(out,allow=self.allow,weighted=self.weighted,power=self.power,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
             if stop>0 and max(vmax,vo)<stop:break
             if vmax<-self.tm*.03 and vo<-self.pm*.5:
                 w=export(out+'.npz',out+'.json',basis=self)
@@ -219,6 +233,7 @@ if __name__=="__main__":
     p.add_argument('--power',type=int,default=0)
     p.add_argument('--stop',type=float,default=0)
     p.add_argument('--keep',type=float,default=2e-6)
+    p.add_argument('--allow',type=float,default=0.)
     args=vars(p.parse_args())
     call=[args.pop(k) for k in ('out','seed','steps','stop','keep')]
     BV(**args).run(*call)

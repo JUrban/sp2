@@ -1,5 +1,6 @@
 """Join the sprint witnesses, using exact decimal comparisons at every dimension."""
 import csv
+import json
 from collections import Counter
 from decimal import Decimal as D, localcontext, ROUND_FLOOR
 from hashlib import sha256
@@ -24,6 +25,23 @@ def read(file,dim,val):
 
 
 def candidates():
+    # Published endpoints can lag live research. A subsequent, sharper
+    # certificate is also sufficient evidence for the frozen value.
+    with (HERE/'neighbors.csv').open() as f:
+        seen=set()
+        for r in csv.DictReader(f):
+            n=int(r['dimension'])
+            assert 9<=n<=48 and n not in seen and n!=24
+            seen.add(n)
+            path=r['source']
+            filename=f'{path}/certificates/d{n}.json'
+            w=json.loads((HERE/filename).read_text())
+            assert w['n']==n and 0<D(w['upper'])<=D(r['upper'])<1
+            yield n,r['upper'],f'{path}/README.md',filename
+        assert {9,10,11,12}.issubset(seen)
+    high=read(HERE/'a36/high/bounds.csv','dimension','upper')
+    for n in range(4097,6401):
+        yield n,high[n],'a36/high/README.md','a36/high/certificates.csv'
     yield 5,'0.504377445925774','a44/SHARP.md','a44/audit.py + a19/certify.py'
     yield 6,'0.400196484168442','a44/d6/LIFT.md','a44/d6/audit.py + a19/certify.py'
     yield 7,'0.316173758568578','a39/README.md','a39/seven.py'

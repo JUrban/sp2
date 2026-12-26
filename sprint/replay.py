@@ -27,10 +27,12 @@ def scripts(folder, names):
 GROUPS = {
     "table": ["merge.py"],
     "modal": ["a36/modal.py", "a36/batch.py"],
+    "contracted": ["a36/high/replay.py", "a36/high/compare.py"],
     "compact51": ["a18/check.py --geometry 51"],
     "compact": ["a18/check.py --geometry --reuse-51"],
     "blocks": ["a35/replay.py"],
     "shells": ["a09/replay.py"],
+    "neighbors": ["a09/strong/strong_verifier.py"],
     "five": ["a44/audit.py"],
     "six": ["a44/d6/audit.py --full", "a45/verify.py"],
     "exterior": ["a19/certify.py", "a39/five_six.py", "a39/seven.py"],
@@ -43,7 +45,7 @@ GROUPS = {
         scripts("a48","triangle low cross propagate exceptional sources align5 nearest5 margins graph") +
         scripts("a47/stars","shells cliques sturm cuts strong"),
 }
-TABLE = ("modal","blocks","compact51","compact","shells","five","six","exterior","table")
+TABLE = ("modal","blocks","compact51","compact","contracted","shells","neighbors","five","six","exterior","table")
 
 
 def manifest():

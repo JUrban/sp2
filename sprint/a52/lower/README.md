@@ -181,7 +181,7 @@ Thus the absolute boundary costs other than the low energies are at most $2.002d
 
 ## Low-energy kernels
 
-For $0\le x\le x_*$ write $s=X^{-1}(x)$, $v=1-s\ge1.4\sqrt b>.0021$, $\ell=(mv)^{-1/2}$ and $a=F_x''(s)/(2v)\in[.3,1.25]$. We will use the two bounds
+For $0\le x\le x_*$ write $s=X^{-1}(x)$, $v=1-s\ge1.4\sqrt b>.0021$, $\ell=(mv)^{-1/2}$ and $a=F_x''(s)/(2v)\in[.3,1.25]$. We will use the following bound
 $$
  K_m^h(x):=\int_{\Re w=1} W(w)e^{mF_x(w)}\frac{dw}{2\pi i}
  \ge B_s\ell W(s)e^{mF_x(s)},\quad
@@ -278,3 +278,17 @@ $$
  \frac{1.91+\tfrac12\log\tau}{b(A-1)}-\frac{\log(2\pi m)-1}{2}.
 $$
 This increases in $\log m$. At $m=\max(5\cdot10^{10},284/d^2)\le6.2\cdot10^{12}$ it is positive by $\tau\ge284$ and $b(A-1)<.000084$. Thus [results.py](results.py) only needs to check the first dimension in each row. At $10^{11}$ the Stirling term contributes over $1.909\cdot10^{-10}$ bits per dimension.
+
+## Replaying the arithmetic
+
+From the repository root run
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for check in envelope packet wide results
+do
+  taskset -c 12 venv/bin/python -B sprint/a52/lower/$check.py || exit 1
+done
+~~~
+
+The scripts use the [integer enclosures](../enclose.py) and [directed logarithms](../product/scalar.py) from the two earlier reviews. The endpoint proof checks both sides of each rounding interval in the table. [The other checks](audit.md) cover the inputs reused from the $2\cdot10^{12}$ argument. These arithmetic checks accompany the analytic proof and do not formally verify it.

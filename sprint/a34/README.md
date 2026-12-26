@@ -108,3 +108,38 @@ For the rounded verifier, the tests bracket the square roots by integer
 arithmetic and check that the resulting rational squared bounds fit inside
 the reported interval. All tests passed. These are sample tests of the
 algorithms, not a replay of a full table.
+
+For the paper's stable, multiplicity-free construction and an induced
+graph, the lower estimate on the constant coefficient in the graph proof
+is exact. In the full graph, the residual projection consists only of
+irreducible targets outside the selected vertex set. Its products with
+selected kernels have zero spherical mean by inequivalence. For a graph
+that omits transitions between retained vertices the lower bound is
+sufficient, and equality need not follow from this argument.
+
+## Stronger density bounds
+
+The [arbitrary-vector theorem](blocks.md) improves the block method by
+a factor of at least $1.88$ when $n\ge1000$ and $3\max(i+j+1)\le n-4$.
+Its proof also uses the [radial projection lemma](radial.md), which
+gives a separate bound for Perron vectors. It suffices for the block
+method to use the same certified cost and Rayleigh bounds, check the two
+new conditions, and replace the old denominator $1-(2s-1)^n$ by $1.88$.
+
+[Sample supports](sample.jsonl) and [outward-rounded results](replay.log)
+cover nine dimensions. Reproduce with
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 4 venv/bin/python -B sprint/a34/replay.py
+```
+
+The first column of bounds uses integer trial weights and a componentwise
+lower bound on $Jv/v$ in [radial.py](radial.py). The second column uses
+an arbitrary nonnegative integer trial vector in [replay.py](replay.py).
+Both compute with edge weights rounded down to multiples of $2^{-60}$
+and use interval arithmetic for the dimensions and final expression.
+The shift only generates a trial vector. The support search in search.py
+is also untrusted. In dimension 4096 the componentwise bound is
+$1.5796165895701\times10^{-727}$, compared with
+$1.19209723889\times10^{-726}$ in the a06 table at the time of this check.
+These bounds concern all packings and do not resolve exact densities.

@@ -11,13 +11,14 @@ $$
  p=(-1/2,0),\quad s=(1/2,0),\quad t=(0,1),\quad O=(0,3/8)
 $$
 give a mixed tile and its circumcenter. Suppose a second tile contains
-$O$ and has no vertex among $p,s,t$. Then that tile has vertices
+$O$ and has no vertex among $p,s,t$. Then that tile is the mixed
+triangle with vertices
 $$
- q=(0,0),\qquad r=(\pm1/2,1)
+ q=(0,0),\qquad r_{\pm}=(\pm1/2,1).
 $$
-with labels complementary to $p,t$ respectively. Both choices of sign
-can occur in the assertion. This provides three projected distances
-$1/2$ and two projected distances one between complementary rows.
+The apex $q$ is complementary to $p,s$ and both base vertices are
+complementary to $t$. This provides four projected distances $1/2$
+and three projected distances one between the rows.
 
 Translate labels by XOR so that $p,s$ have label 0 and $t$ has
 weight three. Every point of the second tile lies within $1/\sqrt2$
@@ -88,7 +89,17 @@ $$
  \ge 5/4+(3/2-128/123)|y|.
 $$
 This forces $y=W=0$ and $Z=5/4$. The preceding inequalities for $X,Y$
-are then sharp, giving the positions in the lemma.
+are then sharp, giving $r=(\pm1/2,1)$.
+
+It remains to determine the third vertex of the second tile. By
+reflection take $r=(1/2,1)$. Write $w=(h,k)$ for the third vertex.
+Since $O$ is in the convex hull of $q,r,w$ and is not on $qr$,
+we must have $h\le0$.
+If $w$ has the label of $q$, then $|w|^2=1$ and
+$|w-r|^2=5/4$, so $h/2+k=1/2$. The only solution with $h\le0$
+is $(-3/5,4/5)$, whose squared distance $2/5$ to $t$ is below one.
+Otherwise $|w|^2=5/4$ and $|w-r|^2=1$, giving $h/2+k=3/4$.
+The only solution with $h\le0$ is $(-1/2,1)$ as claimed.
 
 ## Use in a zero-slack patch
 

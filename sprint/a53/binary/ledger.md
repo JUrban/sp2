@@ -34,8 +34,8 @@ sites in every fixed-radius neighborhood by planar separation.
 A mixed triangle must have the short side between equal labels
 and its third vertex of different label, still selected from both.
 Only these triangles can be critical, with thresholds $X\le1.02$,
-$Y,c\le1.28$. A corner with two or three equal-label neighbors
-is discussed separately below when all three labels agree.
+$Y,c\le1.28$. A corner with all three
+binary labels equal is discussed separately below.
 
 The multiplicity bound remains two. Here are details accounting
 for the non-strict endpoints in [the proof](../../a46/hybrid/binary/multiplicity.md).

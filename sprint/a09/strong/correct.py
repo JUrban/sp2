@@ -26,11 +26,11 @@ def hint(p,f,T,high):
     return candidate
 
 
-def find(w,high):
+def find(w,high,low=1):
     p,N,f=polynomial(w,return_diagonal=True)
     c=dyad(float.fromhex(w['s0_hex']))
     T=1/(2*(1-c))
-    for k in range(hint(p,f,T,high),high+1):
+    for k in range(max(low,hint(p,f,T,high)),high+1):
         try:
             corrected_sign(p,f,k,T)
         except AssertionError:

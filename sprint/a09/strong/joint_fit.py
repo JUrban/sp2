@@ -11,7 +11,9 @@ def joint_entry(w,scale):
     p,N=polynomial(w)
     positive(-p-scale*A,Q(-1),cut)
     positive(-p,cut,Q(1,2))
-    entry=find(w,36)
+    T=.5/(1-float.fromhex(w['s0_hex']))
+    phi=np.interp(T-1,list(map(float,x)),list(map(float,y)))
+    entry=find(w,36,math.ceil(phi*T/(T-1)))
     entry.update(joint=dict(cut=str(cut),scale=str(scale)))
     return entry
 

@@ -32,18 +32,24 @@ GROUPS = {
     "compact": ["a18/check.py --geometry --reuse-51"],
     "blocks": ["a35/replay.py"],
     "shells": ["a09/replay.py"],
-    "neighbors": ["a09/strong/strong_verifier.py"],
+    "neighbors": ["a09/strong/strong_verifier.py", "a19/bv3/strong_verifier.py",
+                  "a06/bv3/strong_verifier.py 17 18 19 20 21 22 23"],
     "five": ["a44/audit.py"],
     "six": ["a44/d6/audit.py --full", "a45/verify.py"],
     "exterior": ["a19/certify.py", "a39/five_six.py", "a39/seven.py"],
     "exponent": scripts("a37/improve","caps pos saddle packet transfer gain") +
         scripts("a55","envelope crossing detour") + ["lead/paired/cert.py"],
-    "uniform": scripts("a57","finite uniform"),
+    "uniform": scripts("a57","finite uniform") + ["a57/strong/replay.py"],
+    "window": scripts("a55/wide","envelope") +
+        scripts("a55/wide/laplace","caps_check kernel_check packet_check contour signed") +
+        scripts("a55/wide/window","kernel rays"),
     "threshold": scripts("a55","product bank") + scripts("a52/lower","envelope packet wide results"),
     "layers": scripts("a46/hybrid/binary","multiplicity charge conflicts") + ["a46/rotated/check.py"],
+    "line": ["a17/check_line14.py","a17/check_cover13.py","a17/three/check.py",
+             "lead/line/double.py","lead/line/check_triple.py"],
     "stars": scripts("a11","sharp gaps rigid extension triangle") +
         scripts("a48","triangle low cross propagate exceptional sources align5 nearest5 margins graph") +
-        scripts("a47/stars","shells cliques sturm cuts strong"),
+        scripts("a47/stars","shells cliques sturm cuts strong seven"),
 }
 TABLE = ("modal","blocks","compact51","compact","contracted","shells","neighbors","five","six","exterior","table")
 

@@ -25,13 +25,14 @@ def read(file,dim,val):
 
 def candidates():
     yield 5,'0.504377445925774','a44/SHARP.md','a44/audit.py + a19/certify.py'
-    yield 6,'0.400308523006598','a19/README.md','a19/certify.py'
+    yield 6,'0.400212704183442','a44/d6/SHARP.md','a44/d6/audit.py + a19/certify.py'
     yield 7,'0.316173758568578','a39/README.md','a39/seven.py'
     for folder,filename,key,value,lo,hi in (
         ('a09','results','n','upper',9,48),
         ('a18','results','dimension','density_upper',49,279),
         ('a06','certificates','dimension','upper',97,4096),
         ('lead/paths','results','dimension','upper',2000,65536),
+        ('a36','bounds','dimension','upper',279,4096),
     ):
         file=HERE/folder/(filename+'.csv')
         table=read(file,key,value)
@@ -39,7 +40,17 @@ def candidates():
         for n,b in table.items():
             witness=f'{folder}/certificates/d{n}.json' if folder in ('a09','a18') else (
                 f'{folder}/blocks.csv' if folder=='lead/paths' else f'{folder}/certificates.csv')
+            if folder=='a36':
+                witness='a36/modal.csv' if n<=1350 else 'a36/batches.csv'
             yield n,b,f'{folder}/README.md',witness
+    with (HERE/'a35/results.csv').open() as f:
+        rows=list(csv.DictReader(f))
+        assert [int(r['dimension']) for r in rows]==list(range(3000,65537))
+        for r in rows:
+            file={'blocks':'blocks.jsonl','radial_blocks':'radial_blocks.jsonl',
+                  'radial':'radial.json'}[r['source']]
+            assert 0<D(r['upper'])<1
+            yield int(r['dimension']),r['upper'],'a35/README.md','a35/'+file
 
 
 def join():

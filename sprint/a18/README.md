@@ -69,3 +69,26 @@ venv/bin/python sprint/a18/check.py --geometry 49 51 279
 ~~~
 
 The first command verifies the new radial data and strict endpoint comparisons, relying on the prior angular results identified by their hashes. The second additionally replays all angular inequalities for the selected compact rows. Omit the dimensions after `--geometry` for the whole table. The dimension 51 geometry replay also needs SymPy. Neither command needs a linear-programming solver. Discovery uses NumPy, SciPy and HiGHS.
+
+### Repeating numerical experiments
+
+Use one thread for HiGHS and BLAS. The following commands try one compact fit and one pure radial fit. The compact search only saves a certificate if it improves the incumbent and passes its radial checks. The pure fit writes its trial output to the ignored `work` directory. Different numerical library versions can give different active sets.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+venv/bin/python sprint/a18/search.py --refine --degree 157 49
+venv/bin/python sprint/a18/fit.py 279 319 197 --pure
+~~~
+
+The pilot files retain trial node positions, with no evidentiary role. The following command fits a fresh dimension using two stored sets of positions and checks the resulting inequalities. Omitting `--write` leaves the saved certificate unchanged.
+
+~~~sh
+venv/bin/python sprint/a18/hermite.py sprint/a18/pilot-235-319.json \
+  --second sprint/a18/pilot-190-319.json 203
+~~~
+
+The matching takes place separately for physical and Fourier nodes, starting at the smallest radius. For unequal counts the common initial part suffices. For example, the 150D and 190D pilots each have 159 nodes, with opposite imbalances in their physical and Fourier counts. Matching leaves 158 nodes, giving degree 317. The optional `--extra` restores one trial position at a specified signed argument.
+
+At a trial node $s$, the fit prescribes a small nonzero value of $w(s)P(s)$ or $w(s)H(s)$, taking the weight normalized by $2^{n/2}\Gamma(n/2)$ and imposing the appropriate sign. In the far tail this offset is further multiplied by
+$\exp(-\max(0,s-4d-1.3n)/4)$.
+This avoids prescribing enormous unweighted values at unusually remote nodes. The imposed zero derivative is that of the polynomial alone. The optimizer uses the identity $sL_j'(s)=j(L_j(s)-L_{j-1}(s))$ in the basis normalized at zero.

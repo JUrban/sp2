@@ -134,3 +134,38 @@ a large square gives planar upper density at most two. The common
 $D_7$ tile has covolume two and bounded diameter. The usual aligned
 cube count followed by approximation of balls by those cubes
 gives upper number density at most one for the full packing.
+
+## Independent arithmetic audit
+
+The [rational audit](audit.py) rechecks the angular charge, block and
+multiplicity inequalities of the binary proof, including all 1,680
+ordered negative label triples after fixing the first label at zero.
+It computes the fourth-label signatures for **each** triple, and checks
+that they agree when the three ordered distances agree. See the
+[output](audit.log). From the repository root run
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 15 venv/bin/python -B sprint/a53/binary/audit.py
+```
+
+All calculations use integers and fractions. Square roots are enclosed
+by flooring at scale $10^{20}$ with an integer square root and adding
+one last-place unit for the upper endpoint. For $0\le x\le1/2$ use
+26 alternating terms for $\arctan x$, rounding every signed scaled
+term down. For the upper endpoint add 26 units of rounding error and
+the first omitted term rounded up. On $[1/2,1]$ use
+$\arctan x=\pi/4-\arctan((1-x)/(1+x))$, and above one use the
+reciprocal identity. The bounds for $\pi$ follow from
+$16\arctan(1/5)-4\arctan(1/239)$. All angular comparisons reduce
+to these bounds. For example $f(x,t)=\arctan\sqrt{(4t-x)/x}$
+on its positive interval. In the critical projection calculation
+the cosine $z$ of the corner angle and $t=\sqrt{y}/(2D)$ satisfy
+$0<z<t<1$, so $\cos(\arccos z-\arccos t)$ increases in $z$ and
+decreases in $t$. This permits a separate endpoint test for that box.
+
+Each logged integer is the floor of $10^{12}$ times a positive lower
+bound on the terminal tests in that family. In the block proof the
+test is either a strict angular exclusion or the remaining charge
+margin with the factor $\beta$ included. The different families
+use different quantities and units. These figures support the
+strict inequalities, without specifying a perturbation tolerance.

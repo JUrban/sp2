@@ -20,7 +20,7 @@ def maximize(w,exe):
     l=approx(number(w['b']['b11']))
     base=l
     best=w
-    u=max(2e-6,1.4*l)
+    u=max(5.2e-6,1.4*l)
     for _ in range(10):
         t=(l+u)/2
         r=adjusted(w,t)

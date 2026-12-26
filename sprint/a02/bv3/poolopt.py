@@ -170,7 +170,7 @@ def optimize(caps,powers,masses=None,h0=1.038,d=121,margin=1.5e-8,dilation=1.,gu
         d0=z[block.start]
         r=rescale(m,z[block.start+1:block.stop]/d0)
         print('part',m.c,k,'N',approx(polynomial(r)[1]),'tangent',mass,'cost',d0,'scale',z[block.start+1]/d0,flush=True)
-        pool.append(dict(cap=r,power=k,mass=str(F(mass))))
+        pool.append(dict(cap=r,power=k,mass=str(F(mass)),split_triangle=r['d_bv']>=18))
         costs.append(str(F(d0)))
     t1=1/(2*(1-dyad(models[0].c)))
     delta_exact=1-t1**(-powers[-1])

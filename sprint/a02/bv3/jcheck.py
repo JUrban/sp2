@@ -55,6 +55,31 @@ def check_scale(w,model,row):
         t=min(u,T-1)
         assert T*(intercept+slope*t)<=k*t
 
+def split_sign(p,f,k,T):
+    """Subdivide the outer projective variable in a19's corrected transform."""
+    from triangle import corrected_matrix,transform,Mat,Z,isqrt,comb
+    d=max(p.degree(),f.degree())
+    m=3*d+4*k
+    D=4*d+6*k
+    A=corrected_matrix(p,f,k)
+    assert 1<T<2
+    L=Mat([[comb(j,i) for j in range(m+1)] for i in range(m+1)])
+    M=L*A*L.transpose()
+    den=Z(2**16)
+    num=Z(isqrt(int(T.p*den*den//T.q))+1)-den
+    assert num>0 and (den+num)**2>T*den**2
+    powers=[num**i*den**(D-i) for i in range(D+1)]
+    C=Mat(D+1,m+1)
+    for i in range(m+1):
+        for j in range(m+1):
+            if i+j>D: assert not M[i,j]
+            else: C[i+j,i]=M[i,j]*powers[i+j]
+    F=transform(D)*C*transform(m).transpose()
+    R=Mat([[comb(j,i) for j in range(D+1)] for i in range(D+1)])
+    for H in (transform(D),R):
+        assert all(v<0 for v in (H*F).entries()), 'subdivided triangle coefficients'
+    return 2*(D+1)*(m+1)
+
 def mixed_band(w,model):
     """Certify a uniform negative angular sum near the shell boundary."""
     X,Y,j,outer,B,_=model
@@ -103,7 +128,9 @@ def verify_pool(w,n,exe):
         rows.append((T,(2*M-N)/(M*M),k,A/(M*M)))
         terms.append((Q(cost)/(M*M),p,f))
         boxes=positive(-p,stop,Q(1,2))
-        tris=corrected_sign(p,f,k,T)
+        split=part.get('split_triangle',False)
+        assert type(split) is bool
+        tris=(split_sign if split else corrected_sign)(p,f,k,T)
         print('pooled cap PASS',n,'T',approx(T),'N',approx(N),'k',k,'M',approx(M),boxes,tris,flush=True)
     for a,b in zip(rows,rows[1:]):
         assert a[0]<=b[0] and a[2]>=b[2]

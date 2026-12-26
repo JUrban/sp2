@@ -11,6 +11,26 @@ RESEARCH=HERE.parents[2]/'external/alexlegeartis_SpherePackings/research'
 sys.path.insert(0,str(RESEARCH/'nested_counts_37_20261225/discovery'))
 from example import piv
 
+def stable_export(path,dest):
+    """Add extra diagonal slack only in blocks vanishing at contact."""
+    from tempfile import TemporaryDirectory
+    data=dict(np.load(path))
+    d=int(data['d'])
+    if d<17:
+        return export(path,dest)
+    K=data['K'].copy()
+    start=0
+    for k in range(int(data['kmax'])+1):
+        m=d+1-k
+        if k:
+            K[start:start+m*m:m+1]+=2e-11
+        start+=m*m
+    data['K']=K
+    with TemporaryDirectory() as tmp:
+        seed=Path(tmp)/'trial.npz'
+        np.savez(seed,**data)
+        return export(seed,dest,guard=1e-18)
+
 def pack(b,z):
     K=[]
     for sl,C,i,j,off in b.blocks:
@@ -87,7 +107,7 @@ def solve(seed,out,tm=2e-7,pm=1e-5,steps=25):
         print(n,it,len(tx),len(px),'objective',round(b.q@z+1,6),'max',tr.max(),pa.max(),'time',round(time.time()-st,1),flush=True)
         if tr.max()<-tm*.1 and pa.max()<-pm*.1:
             np.savez(out,weighted=b.weighted,n=n,d=d,c=c,kmax=kmax,K=K,z=z,tx=tx,px=px)
-            w=export(out+'.npz',out+'.json')
+            w=stable_export(out+'.npz',out+'.json')
             # Test a stricter 3D condition to leave margin for the later B scaling.
             check=w
             if b.weighted:

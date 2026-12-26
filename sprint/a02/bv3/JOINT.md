@@ -144,3 +144,14 @@ $$
 By the monotonicity just proved, the signs of $A',L'$ and monotonicity of $\phi$, this bounds the entire normalized angular sum from above throughout the interval. Multiplying back by $C g(v)g(w)/B^2\ge t_m\beta$ gives the required cancellation. These triangles are removed in full before the remaining angular signs are invoked.
 
 The optional numerical refinement **bscale.py** adapts [the two-by-two rescaling](../../a09/strong/upgrade.py). It searches for a larger $b_{11}$ with a feasible three-variable sign, then refits all pooled terms together. The final replay checks the resulting witness independently.
+
+## Optional subdivision in the cyclic test
+
+A cap with **split_triangle** true uses exactly the integer coefficient matrix $F$ from [the corrected transform](../../a19/bv3/triangle.py), with one extra subdivision. Write this transformed polynomial as $\sum_{i,j}F_{ij}v^iu^j$ with $u,v\ge0$ and degree in $v$ at most $D$. The variable $v$ here parametrizes the largest normalized side and is unrelated to the squared radius in the earlier estimates. For $0\le v\le1$ substitute $v=t/(1+t)$ and multiply by $(1+t)^D$. For $v\ge1$ substitute $v=1+t$. Both ranges now use $t\ge0$. At degree $h$ the new coefficients in the two cases are
+$$
+ \sum_{i\le h}\binom{D-i}{h-i} F_{ij},\qquad
+ \sum_{i\ge h}\binom{i}{h} F_{ij}.
+$$
+The checker verifies strict negativity of every coefficient in both matrices. The endpoint $v=1$ is covered directly by the second substitution. The same continuity argument as in the original test covers the outer edges of the normalized triangle domain.
+
+For larger degrees **ppolish.py** gives the Gram blocks of positive order extra diagonal slack before conversion to dyadic coefficients. These blocks vanish at the coincident triple, so the change need not increase that contribution to the objective. Their altered three-variable polynomial and pair terms must still pass all the independent sign checks.

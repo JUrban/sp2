@@ -62,9 +62,14 @@ def pair_constraints(S, p, m):
     D = np.array([1] + [m]*(S.shape[1]-1))
     pairs = S[S @ (p*D) == -16*m]
     X = 2*pairs + p
-    n = len(p)
     assert np.max(np.abs(p)) <= 12 and np.max(np.abs(X)) <= 36
     assert (p*D) @ p == 32*m and np.all(X @ (p*D) == 0)
+    return eliminate_pair_rows(X, p)
+
+
+def eliminate_pair_rows(X, p):
+    n = len(p)
+    assert np.max(np.abs(p)) <= 2000 and np.max(np.abs(X)) <= 10000
     if modular_matrix(X).rank() != n-1:
         return None
     a, b = np.triu_indices(n)
@@ -85,6 +90,38 @@ def mul(A, B):
     return (A @ B) % PRIME
 
 
+def pair_tree(p, candidates, equations, coordinate_case=False):
+    initial = equations(p)
+    if initial is None:
+        return None
+    spaces = [(kernel(initial), p != 0)]
+    # If chi(p) != 1 then at least one of q and q+p has phase different from one.
+    count = 0
+    for q in candidates:
+        if coordinate_case and (np.max(np.abs(q)) != 2 or np.max(np.abs(q+p)) != 2):
+            continue
+        left, right = (equations(u) for u in (q, q+p))
+        if left is None or right is None:
+            continue
+        count += 1
+        children = []
+        for B, mask in spaces:
+            for A, t in ((left, q), (right, q+p)):
+                N = kernel(mul(A, B))
+                new_mask = mask & (t != 0)
+                if N.shape[1]:
+                    if coordinate_case and N.shape[1] == np.count_nonzero(new_mask) == 1:
+                        # This coordinate square survives all real constraints.
+                        continue
+                    children.append((mul(B, N), new_mask))
+        spaces = children
+        if not spaces:
+            break
+        assert count < 30 and len(spaces) <= 1024
+    assert not spaces
+    return count
+
+
 def verify_frequencies(S, periods, m, d_cert):
     import sympy as sp
     from sympy.matrices.normalforms import hermite_normal_form
@@ -97,35 +134,11 @@ def verify_frequencies(S, periods, m, d_cert):
     for p in periods:
         if n == 20 and np.max(np.abs(p)) != 2:
             continue
-        initial = pair_constraints(S, p, m)
-        if initial is None:
+        count = pair_tree(p, periods[periods @ (p*D) == -16*m],
+                          lambda u: pair_constraints(S, u, m), n == 20)
+        if count is None:
             continue
         generators.append(p)
-        spaces = [(kernel(initial), p != 0)]
-        # If chi(p) != 1 then at least one of q and q+p has phase different from one.
-        count = 0
-        for q in periods[periods @ (p*D) == -16*m]:
-            if n == 20 and (np.max(np.abs(q)) != 2 or np.max(np.abs(q+p)) != 2):
-                continue
-            left, right = (pair_constraints(S, u, m) for u in (q, q+p))
-            if left is None or right is None:
-                continue
-            count += 1
-            children = []
-            for B, mask in spaces:
-                for A, t in ((left, q), (right, q+p)):
-                    N = kernel(mul(A, B))
-                    new_mask = mask & (t != 0)
-                    if N.shape[1]:
-                        if n == 20 and N.shape[1] == np.count_nonzero(new_mask) == 1:
-                            # This coordinate square survives all real constraints.
-                            continue
-                        children.append((mul(B, N), new_mask))
-            spaces = children
-            if not spaces:
-                break
-            assert count < 30 and len(spaces) <= 1024
-        assert not spaces
         depth.append(count)
         if len(generators) >= n:
             H = hermite_normal_form(sp.Matrix(np.array(generators).T))

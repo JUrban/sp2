@@ -1,5 +1,7 @@
 # The hybrid rank test fails at a single site
 
+The [modified assignment](binary/README.md) proves the sharp density bound for arbitrary half-grid shifts. The [local tolerance theorem](local.md) extends that result to sufficiently small errors on individual projected edges.
+
 Use [the gap-dependent selection](../extended.md). For a point $z$ in the radius-$1/\sqrt2$ disk centered at a projected site $P$, keep $P$ when no selected neighbor is strictly closer to $z$ and all sites strictly closer than $P$ are pairwise selected. The multiplicity is at most two off ties. The retained area can be strictly less than one even in a common frame.
 
 Use these seven sites. Here $h$ denotes the all-halves vector.

@@ -2,6 +2,8 @@
 
 **Theorem.** Take complete parallel $D_7$ layers over the plane with a common translation lattice, in a packing at minimum separation $\sqrt2$. If their shifts all belong to a translate of $\tfrac12\mathbb Z^7$ in that lattice's coordinates, the upper number density is at most one. The [four-class construction](../../../../local/d7-four-shift-fibers.md) attains it.
 
+See also the [local tolerance theorem](../local.md) for a version requiring only sufficiently small half-grid errors on the differences at projected distance below $\sqrt2$.
+
 No triple condition on the labels is needed. The proof allows binary labels with Hamming distances at least four on every pair of a local triangle. This removes the additional hypothesis of [the mixed bound](../../../a07/mixed.md) in the half-grid case. The [hybrid rank test](../README.md) suggests the assignment inside a smaller disk. The larger sectors kept below are needed for areas near unit-length edges.
 
 ## The finite planar assertion

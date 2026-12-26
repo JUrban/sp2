@@ -68,4 +68,4 @@ In the finite saddle argument we need only $.1\le F_x''(s)/(2(1-s))\le220$ on $s
 $$
  F_x''(s)\le388(1-s)+38(.823(1-s)^2+2.02 b)+11b ,
 $$
-and for $s\le0$ the elementary bounds suffice. The local third derivative bound $400$ persists. Also $m(1-s)^3>1.9\cdot10^{12}$, so the Gaussian comparison error is still below $.014$. The reconstruction with the original $W=e^{w^2}$ works as in the finite transfer since $.00018 m b^2>5\log m$ and $\eta>14b$. Finally $(1-\eta)b/(2\log 2)>1.2112\cdot10^{-6}$ gives the stated gain.
+and for $s\le0$ the elementary bounds suffice. For the local third derivative at $|\Im w|\le .001$ on a saddle vertical, use $|F_x'''|\le88+300p+24b+6\cdot2.7\rho/1.75^3<400$ directly, also when $.1\rho\le1-s<.6\rho$. Also $m(1-s)^3>1.9\cdot10^{12}$, so the Gaussian comparison error is still below $.014$. The reconstruction with the original $W=e^{w^2}$ works as in the finite transfer since $.00018 m b^2>5\log m$ and $\eta>14b$. Finally $(1-\eta)b/(2\log 2)>1.2112\cdot10^{-6}$ gives the stated gain.

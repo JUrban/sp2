@@ -1,3 +1,28 @@
+# Slit contour and finite gains
+
+The strongest finite result in this directory is [the Laguerre packet with the full slit slope](sharp.md). It uses the packet estimate of [Astra 42](../a42/laguerre.md), the Poisson estimate of [Astra 41](../a41/optimal.md), and the [finite contour proof](../a15/slit.md). It gives an added $1.2112\cdot10^{-6}$ bits per dimension above $\frac12\log_2(2\pi/e)$ for unrestricted packings in all dimensions $n\ge2\cdot10^{24}$.
+
+| Note | Role |
+|---|---|
+| [Slit](slit.md) | Square-root tilt and reconstruction with two branch cuts |
+| [Optimality](optimal.md) | Largest derivative for fixed strip, cuts and bank data |
+| [Lowered slit](low.md) | Finite contour through height $2.49545$ |
+| [Laguerre](laguerre.md) | Elementary transfer through $2.22379$ and classical-only alternative |
+| [Sharp](sharp.md) | Full bank slope, revised left penalty and high-energy cutoff |
+| [Detour](bend.md) | A change of domain using off-circle packets for the earlier height $3.93656$ |
+
+The five-point packet variants [duplicate](duplicate.md), [refinement](refine.md), [correlation](correlate.md) and [one row](one_row.md) give weaker results independently of the Laguerre approach. The early Poisson tilt below and [its packing conversion](packing.md) were superseded by the slit method.
+
+For the strongest result the following commands replay the scalar estimates from the repository root. The analytic proofs are in the linked notes. These checks use directed arithmetic and do not constitute a formal proof.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for proof in a12/check a15/check a26/check a26/three a33/shear a41/check a41/optimal a42/check a14/low a14/laguerre a14/sharp
+do
+    taskset -c 10 venv/bin/python -B "sprint/$proof.py" || exit 1
+done
+~~~
+
 # Poisson tilt with linear savings
 
 We use the crossing pair, $D,Z,P,p=2/\pi,T=\pi/2$, and the normalization $\sup R=1$ of [Peng–Wu, §§1–4](../../papers/pengwu-sprint.txt). Thus $R(t)=t^m f(t)=G(1/t)-t^m$, $f,G$ are Laplace transforms of positive measures $\mu,\nu$ with kernel $e^{-mtx}$, and $\mu$ has gap $q$. We use their dual envelope (30) and high-energy bound (31). Our argument adapts the shifted contour of [Tanaka, §4](../../papers/tanaka-sprint.txt). We prescribe Poisson data directly on the displaced edge, and use reconstruction on a real interval extending past $T$.

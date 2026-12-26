@@ -5,6 +5,7 @@ I checked [a10](../a10/README.md) at `630ba2f` and [a17](../a17/README.md) at `f
 * [Kummer density from radius 30](kummer.md) removes the restriction on the number of near vacancies from a10's explicit recognition test. The tolerance remains existential. Run `venv/bin/python sprint/a47/check_kummer.py`.
 * [Improved vacancy bounds](vacancies.md) weaken the retained-fraction assumptions for all seven independently oriented layer templates. Run `bash sprint/a47/replay_layers.sh`.
 * [The defect-degree audit](stars/README.md) reviews the Fourier and propagation arguments of a48 in dimensions 5–7. Our results raise the seedless sharp density caps to [39 for $E_6$](stars/strong.md) and [71 for $E_7$](stars/seven.md), with explicit tolerance $10^{-36}$. Both caps are optimal for periodic uniqueness and mean error control.
+* [Sharp containment at 37 prescribed neighbors](stars/eleven.md) needs eleven contacts in the prescribed subset for each other site, improving on the 17 sufficient with 35 or 36 prescribed neighbors.
 
 ## Uniform and local rigidity
 

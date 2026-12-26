@@ -24,6 +24,34 @@ def read(file,dim,val):
     return data
 
 
+def witness_path(path,n):
+    if path=='a02/bv3':
+        assert 10<=n<=12
+        return f'{path}/joint/d{n}.json',f'{path}/JOINT.md'
+    assert (9<=n<=12 and path=='a09/strong' or 13<=n<=16 and path=='a19/bv3'
+            or 17<=n<=48 and n!=24 and path=='a06/bv3')
+    return f'{path}/certificates/d{n}.json',f'{path}/README.md'
+
+
+def refresh_neighbors():
+    rows=[]
+    for n in sorted(set(range(9,49))-{24}):
+        sources=['a09/strong' if n<13 else 'a19/bv3' if n<17 else 'a06/bv3']
+        if 10<=n<=12:
+            sources.append('a02/bv3')
+        options=[]
+        for path in sources:
+            filename,_=witness_path(path,n)
+            w=json.loads((HERE/filename).read_text())
+            assert w['n']==n and 0<D(w['upper'])<1
+            options.append((n,w['upper'],path))
+        rows.append(min(options,key=lambda row:D(row[1])))
+    with (HERE/'neighbors.csv').open('w') as f:
+        w=csv.writer(f,lineterminator='\n')
+        w.writerow(['dimension','upper','source'])
+        w.writerows(rows)
+
+
 def candidates():
     # Published endpoints can lag live research. A subsequent, sharper
     # certificate is also sufficient evidence for the frozen value.
@@ -34,11 +62,11 @@ def candidates():
             assert 9<=n<=48 and n not in seen and n!=24
             seen.add(n)
             path=r['source']
-            filename=f'{path}/certificates/d{n}.json'
+            filename,proof=witness_path(path,n)
             w=json.loads((HERE/filename).read_text())
             assert w['n']==n and 0<D(w['upper'])<=D(r['upper'])<1
-            yield n,r['upper'],f'{path}/README.md',filename
-        assert {9,10,11,12}.issubset(seen)
+            yield n,r['upper'],proof,filename
+        assert seen==set(range(9,49))-{24}
     exact=read(HERE/'a30/high/verified.csv','dimension','reduced_upper')
     assert set(exact)==set(range(280,1261))
     for n in range(280,1261):
@@ -46,9 +74,9 @@ def candidates():
     high=read(HERE/'a36/high/bounds.csv','dimension','upper')
     for n in range(4097,11001):
         yield n,high[n],'a36/high/README.md','a36/high/certificates.csv'
-    yield 5,'0.504191676061307','a44/d5/README.md','a44/audit.py + a44/d5/proof.py + a19/certify.py'
+    yield 5,'0.504190874376337','a32/local.md','a44/audit.py + a44/d5/proof.py + a19/certify.py + a32/local_counts.py'
     yield 6,'0.400196484168442','a44/d6/LIFT.md','a44/d6/audit.py + a19/certify.py'
-    yield 7,'0.316145255100659','a45/d7/LOCALIZED.md','a45/d7/localized_verify.py + a39/seven.py'
+    yield 7,'0.316145076917318','a32/local.md','a45/d7/localized_verify.py + a39/seven.py + a32/local_counts.py'
     for folder,filename,key,value,lo,hi in (
         ('a09','results','n','upper',9,48),
         ('a18','results','dimension','density_upper',49,279),
@@ -99,7 +127,11 @@ def join():
 def main():
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('--write',action='store_true',help='Replace the published merged table')
+    parser.add_argument('--refresh',action='store_true',help='Select newest small-dimensional witnesses before writing')
     args=parser.parse_args()
+    if args.refresh:
+        if not args.write:parser.error("--refresh requires --write")
+        refresh_neighbors()
     file=HERE/'results.csv'
     rows=list(join())
     if args.write:

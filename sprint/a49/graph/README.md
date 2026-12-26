@@ -22,7 +22,7 @@ Run from the root with assertions enabled.
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-for f in squares recheck scaled small
+for f in squares recheck scaled small spectral
 do
     taskset -c 12 venv/bin/python -B sprint/a49/graph/$f.py
 done
@@ -44,7 +44,7 @@ done
   estimate. [Log](scaled.log).
 * [small.py](small.py) uses a57's trial-vector proposal, which imports
   python-flint. It independently checks the returned integers and
-  computes the estimates with the standard library. The other three
+  computes the estimates with the standard library. The other four
   scripts require only the standard library. [Log](small.log).
 
 All interval arithmetic uses [fixed-point integers](intervals.py)
@@ -237,3 +237,43 @@ The check uses the relaxed annulus factor
 $e(n+2)/(2(1-10^{-5}))$ below 1000 since $.9^{128}<10^{-5}$.
 Every explicit witness for $128\le n<5000$ gives an upper constant
 below 2.796. For $1\le n\le127$ the elementary maximum is below 2.93.
+
+## Additional check of the asymptotic Airy coefficient
+
+I also reviewed the [compact fixed-level result](../../a57/optimality.md)
+added at `3b64566`. The localization and moment arguments check out.
+The scope restriction to a fixed number of rows and a compact region
+of strict interlacing is important for the lower bound. In particular
+this argument does not bound the performance of a sequence of graphs
+directly when the number of rows grows with dimension.
+
+* Compactness controls every incident edge, even across the chosen
+  boundary. The log cost dominates the mean of the log dimension
+  ratio $X$, and the variance term from concavity has the correct sign.
+  These give concentration at minima of the leading exponent and a
+  single limiting $Z$ after passage to a subsequence. Truncation by
+  $X\le\log P+10\log n$ loses squared norm at most $n^{-10}$. The
+  resulting potential is nonnegative, so discarding localized pieces
+  away from the limit set is valid. In each remaining ball, a line
+  with gaps still controls the entire first moment measured in lattice
+  sites from its last occupied point because the ball is convex.
+  With $W=\sum f_i h_i^2$ the allocated slopes are $f_i h_i^3/W$.
+  Thus the direction coefficients sum to
+  $\sum f_i^{1/3}(f_i h_i^3/W)^{2/3}=W^{1/3}$, giving the claimed
+  factor. Testing each coordinate in the matrix problem loses at most
+  $2\log|\mathcal M|=O(\log n)$ in this argument. Attainment uses
+  interiority to fit an entire transverse window of width $O(\sqrt n)$.
+* The hyperbolic shift identity follows by adding the two fractions
+  and using $\cosh(u+v)\cosh(u-v)=\cosh^2u+\sinh^2v$. It subtracts
+  $\sum R_i\operatorname{sech}(v_i)v_i^2=ZT$ from $Z\pi^2/4$ in
+  the unnormalized second moment. Also differentiating the logarithmic
+  integral against $\nu$ gives $2h(a)/(1+2a)$ at $x=A(a)$.
+  The fourth moment domination is uniform because $G$ is decreasing
+  in $u$. This justifies second-moment convergence from entropy.
+* [spectral.py](spectral.py) uses a common integer denominator for
+  the Taylor polynomial and verifies positivity separately on eight
+  unit intervals by a fractional linear change of variable. It
+  checks the residual divided by $t$, the derivative at 8 and
+  the trial quotient using independent beta moments. The resulting
+  interval for $\alpha(\pi^2/6)^{1/3}$ is $(2.7600304,2.7600317)$.
+  [Log](spectral.log).

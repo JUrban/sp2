@@ -51,7 +51,7 @@ def cost(m,v):
     row = M([v])
     return (row*m.inv()*row.transpose())[0,0]
 
-def check():
+def check(with_slope=False):
     raw = (witness/'small.json').read_bytes()
     print('tangents',sha256(raw).hexdigest())
     rows = json.loads(raw)
@@ -81,6 +81,7 @@ def check():
                 a,b = I[s:s+2]
                 u = alpha(hi,b)
                 f = polys(j)
+                if with_slope and s==0: f[0]-=Q(6,1000)*(X-2)
                 if b<=middle:
                     n+=cellcheck(f,a,b,-1,c(31))
                     f[0]+=Q(p,10**6)
@@ -102,7 +103,7 @@ def check():
             val += m*r
             if m==78: assert r<Q(-1325,10**6)
             if m==80: assert r>Q(2300,10**6)
-            assert val>Q([14750,3655,9860][m-78],10**7)
+            assert val>Q([147500,36556,98600][m-78],10**8)
         print('tangent',idx,n,'lower bound',float(val),flush=True)
 
 if __name__=='__main__':

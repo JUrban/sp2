@@ -48,7 +48,7 @@ def projections():
     print('D6 projection bounds passed.')
 
 v,h = Q(1673,10**4),Q(1672,10**4)
-w = (c(555),c(310),c(254))
+v_star,h_star = Q(167365,10**6),Q(16736,10**5)
 
 def integral():
     a = Q(1,36)
@@ -73,7 +73,7 @@ def integral():
     slope = c(40)+2*hi+5*hi/d+d*31/z
     assert slope<36
     prefactor = 10**6*arb.pi()*d**5*f(z)/(1920*det*c(40)**4)
-    assert prefactor>arb(v)
+    assert prefactor>arb(v_star) and v_star>v
     # Five-cap upper bound via the simplex times a segment.
     eig = c(50)-4*(c(50)-edge)
     delta = R2-Q(5,3)
@@ -81,20 +81,33 @@ def integral():
     fifth = 10**6*2*arb(delta).sqrt()*delta**5/(2**5*120*lmin**5*arb(eig**5).sqrt())
     assert fifth<arb(Q(1,10**6))
     assert h<=v-Q(12,5)*Q(1,10**6)
+    assert h_star<=v_star-Q(12,5)*Q(1,10**6)
     print('four-cap constant',prefactor,'loss coefficient',float(slope),'five-cap upper',fifth)
 
-def accounting():
+def accounting(v,h,integer=False):
     c0,c1,c2 = [Q(a[0],10**7) for a in coeffs]
     h0,h1,h2 = [f(1) for f in fs]
-    z1,z2 = c(2256),c(1015)
-    b2 = 2*c2*z2-h2
-    b1 = 2*c1*z1-h1
-    B = b1*b2-c2*z2**2
-    assert 0<B<380 and 0<b2<c(1526) and 0<b1<33
-    base = 79*(B*(79*c0-h0)-b2*c1*z1**2)
-    triangles = 79*(b1*(79*c0-h0)-c1*z1**2)
-    extra = Q(23,1000)
+    if integer:
+        s1,s2 = 45,21
+        t1,t2 = 22*23,10*11
+        extra = Q(232,10000)
+        w = c(576),c(324),c(254)
+    else:
+        z1,z2 = c(2256),c(1015)
+        s1,s2 = 2*z1,2*z2
+        t1,t2 = z1**2,z2**2
+        extra = Q(23,1000)
+        w = c(555),c(310),c(254)
+    b2 = c2*s2-h2
+    b1 = c1*s1-h1
+    B = b1*b2-c2*t2
+    assert min(B,b1,b2)>0
+    base = 79*(B*(79*c0-h0)-b2*c1*t1)
+    triangles = 79*(b1*(79*c0-h0)-c1*t1)
     assert base*h/24>c(49870) and triangles*extra/6>69
+    if integer:
+        assert base*h/24>c(50283) and triangles*extra/6>c(6972)
+    print('clique gains',float(base*h/24),float(triangles*extra/6))
     n,m = 28,14
     H0,H1,H2 = 2*(B*h/24+b1*extra/6),2*m*(b2*h/24+extra/6),2*m*(m-1)*h/24
     assert all(r<=s for r,s in zip((H0,H1,H2),w))
@@ -113,7 +126,8 @@ def accounting():
 def check():
     projections()
     integral()
-    accounting()
+    accounting(v,h)
+    accounting(v_star,h_star,True)
 
 if __name__=='__main__':
     check()

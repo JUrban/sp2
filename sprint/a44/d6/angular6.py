@@ -13,7 +13,7 @@ def regular():
     assert pre<52 and regular<arb(Q(44025,1000))
     V = transform(li(0),[(half,half)]*3)
     val = V[0,0,0]*10**6
-    assert val<-Q(44358,1000)
+    assert val<-Q(443582,10000)
     T = transform(li(0),[(c(48),c(51))]*3)
     for k in range(3):
         der = max(map(abs,np.diff(T,axis=k).ravel()))*12*100*10**6/3
@@ -36,7 +36,7 @@ def regular():
     assert Q(12,11)*(half+24*c(17))<5
     R = Q(44025,1000)
     assert 11-52*5/R>5 and 5*R/(1+5*Z)>150
-    assert val+R<-Q(333,1000)
+    assert val+R<-Q(3332,10000)
     print('regular upper',regular,'Li polynomial',float(val),'derivative',float(der),flush=True)
 
 def repeated(T):

@@ -155,14 +155,14 @@ def new_payments():
     for a,b,h in charges:
         for lo,hi,p in extra:
             l,r=max(a,lo),min(b,hi)
-            if l>=r or not h+p: continue
+            if l>=r: continue
             if r>c(36):
                 assert max((h+p)(l),(h+p)(r))<=59
-            n+=verify_box((N,N,(l,r)),0,0,(h+p)/10**6,Q(2))
+            n+=verify_box((N,N,(l,r)),0,0,(h+p+Q(9,1000))/10**6,Q(2))
     print('near-near direct leaves',n,flush=True)
     lo,hi = alpha(Q(2),Q(2),middle),alpha(near,near,near)
     assert lo>=c(36) and hi<=c(51)
-    n = verify_box((N,N,(lo,hi)),0,0,P([Q(239,10**6)]),near,middle)
+    n = verify_box((N,N,(lo,hi)),0,0,P([Q(240,10**6)]),near,middle)
     for j,d in enumerate(Mids):
         n += verify_box((N,d,(c(31),c(58))),0,j,P([Q(135,10**6)]),near)
     for (j,d),(k,e) in combinations_with_replacement(enumerate(Mids),2):

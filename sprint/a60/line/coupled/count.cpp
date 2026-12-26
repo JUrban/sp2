@@ -155,6 +155,51 @@ void HT(){
     assert(total==291720);
     cout<<"All "<<total<<" tests passed"<<endl;
 }
+void HHT(){
+    int fixed=rows.size();
+    vector<tri> types={{0,4,4},{1,3,4},{2,2,4},{2,3,3}};
+    for(auto h:types)while(next_permutation(h.begin(),h.end()))addH(h);
+    assert(rows.size()==126&&fixed==34);
+    cout<<"H+H+T stars "<<cache.size()<<endl;
+    vector<vec> s;
+    vec v;v.fill(-8);
+    multicuts(3,0,v,s);assert(s.size()==220);
+    Z count=0,worst=-(1LL<<60);
+    for(int H=0;H<10;H++)for(int T=0;T<10;T++){
+        costs raw;
+        array<costs,4> TP;
+        vector<costs> HP(rows.size());
+        for(int j=0;j<225;j++){
+            auto &wt=W[mapweight[j][T]];
+            int ij=mapweight[j][H];
+            raw[j]=cap(wt,false)+cap(W[j],true)+cap(W[ij],true);
+            for(int k=0;k<4;k++)TP[k][j]=refineT(wt,k);
+            for(int b=0;b<126;b++)HP[b][j]=rows[b].bound[ij];
+        }
+        for(const auto &n:s){
+            bool ok=true;
+            costs base;
+            for(int j=0;j<225;j++){
+                base[j]=K*dot(n,W[j]);
+                if(base[j]+raw[j]<=0){ok=false;break;}
+            }
+            if(!ok)continue;
+            for(int k=0;k<4;k++)for(int a=0;a<fixed;a++){
+                costs c;
+                for(int j=0;j<225;j++)c[j]=base[j]+TP[k][j]+rows[a].bound[j];
+                for(int b=0;b<126;b++){
+                    count++;
+                    Z m=1LL<<60;
+                    for(int j=0;j<225&&m>min<Z>(0,worst);j++)m=min(m,c[j]+HP[b][j]);
+                    worst=max(worst,m);
+                    assert(m<=0);
+                }
+            }
+        }
+    }
+    assert(count==79990848);
+    cout<<"HHT "<<count<<" tests passed, max min "<<worst<<" / "<<K<<endl;
+}
 int main(){
-    makegrid();makeweights();HT();
+    makegrid();makeweights();HT();HHT();
 }

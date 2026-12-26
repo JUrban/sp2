@@ -98,9 +98,9 @@ Here $Z(1+iy)=(1+iy)a_0(y)$, $a_0=\tanh(Ty)/y$ and $0\le u\le2y^2/(1+y^2)$. The 
 
 For clarity, we use the elementary estimates $|Z'|\le8$, $|Z''|\le38$, $|Z'''|\le300$, $|D'''|\le88$ on $-.1\le\Re w\le1.1$ from [Astra 12](../a12/descent.md). On $|y|\le2$ we have $a_t>.48$ since $a_0\ge\tanh(\pi)/2$. For $y\ge2$ write $Z(1+u)=(1+1/u)\tan(Tu)$ on the circle $|u-(t+iy)|=.4$. There $|1/u|\le1.25/y$ and $|\tan(Tu)-i|\le3e^{-\pi(y-.4)}$, so $|Z(1+u)-i|\le2/y$. Cauchy's estimate gives $|Z'|\le5/y$ at the center, hence $a_t\ge.98/y$ by integration from zero displacement. This also proves positivity of $\Re Z$ on the whole enlarged strip by reflection and the unperturbed signs. The inverse real parts grow at most polynomially there by the same tangent formula at vertical infinity. Applying Cauchy's estimates through third order and combining the two ranges gives
 $$
- |Z'|/a_t\le17,\qquad |Z''|/a_t\le80,\qquad |Z'''|/a_t\le625
+ |Z'|/a_t\le17,\qquad |Z''|/a_t\le80,\qquad |Z'''|/a_t\le626
 $$
-on the displaced band. Thus $|\partial_t^3 J_t|\le88+625+3\cdot17\cdot80+2\cdot17^3<15000$. This proves (4).
+on the displaced band. Thus $|\partial_t^3 J_t|\le88+626+3\cdot17\cdot80+2\cdot17^3<15000$. This proves (4).
 
 On $w=-d+iy$ the rational term of $h$ has real part $-6 b^2 y^2/(.01 b+y^2)$ and the linear term has zero real part. For $|y|\ge.3\sqrt b$ use $\Re U\le0$ and the trivial bound $a^m|f(a+ic')|\le1$ to bound the exponent of $|H/W|$ per $m$ by $J_d-5.4 b^2$. For $|y|\le .3\sqrt b$ integration of $U'$ from the imaginary axis gives
 $$
@@ -188,3 +188,24 @@ $$
  R(1/Z(u))\le e^{-.002b^2m+o(m)} .
 $$
 This interval covers $t_2=1/Z(3/4)<1$ through $t_1=1/Z(-b)=Z(1+b)$ with $q_0t_1>1+.009 b$ by Taylor's estimate at 1. For $t\ge t_1$ apply the real gap bound. For $t\le t_2$ use $R(t)\le G(1/t_2)=t_2^m+R(t_2)$. This contradicts the normalization $\sup R=1$ and proves the crossing theorem.
+
+## Finite operators and unrestricted packings
+
+On a fixed finite set $X$ of at least two points separated by $r>0$ maximize
+$$
+ t^m\sum_{i\ne j}u_i u_j e^{-\pi t\|X_i-X_j\|^2}
+$$
+jointly over $t>0$ and nonnegative unit weights $u$. This positive maximum $M_0$ exists since both endpoint limits are zero uniformly in $u$ on the given finite set. Dilate the set by $M_0^{1/(2m)}$, so the maximum becomes 1. For the maximizing weights the off-diagonal sum $f$ defines a normalized crossing pair by Gaussian Fourier inversion, as in [the lead](../lead/exponent/arc.md#uniformity-over-finite-subsets). On this dilated set the Gaussian quadratic form bound with $M=1$ holds for **all** nonnegative weights. We require no comparison of the gaps of different weighted families.
+
+Assume $q=\pi r^2 M_0^{1/m}/m\ge p(1-.99 b)$ in an unbounded sequence of dimensions. We have $q>.6366$. By [Astra 4's packet inequality (3)](../a04/packets.md#variable-widths-and-the-operator-norm) with $\rho=1$, $D_{\rm pkt}=3.96$,
+$$
+ |z-i|^m |1+f(z)|\le3
+$$
+on the arc for $Y_0=4.023$. Removing the diagonal costs at most 1, so (1) holds. Alternatively the elementary [two-copy packet argument](../lead/exponent/arc.md) with the [operator norm observation](../a13/packets.md#operator-norm-without-partitioning-the-weights) or [dyadic weights](../a04/weighted.md) gives (1) at $Y_0=4.295$, with no spherical-code prerequisite.
+
+In each case the crossing theorem gives a contradiction. Undoing dilation and taking absolute values of arbitrary real weights yields in all sufficiently large dimensions
+$$
+ \sum_{i\ne j}u_i u_j e^{-\pi t\|X_i-X_j\|^2}\le
+ \left(\frac{mp(1-.99 b)}{\pi r^2 t}\right)^m\sum_i u_i^2\qquad(t>0).
+$$
+A singleton satisfies this directly. Passing to growing periodic boxes with equal weights and then taking $t\downarrow0$ as in Peng–Wu §§1 and 8 bounds the center density to the power $1/m$ by $m p(1-.99 b)/(\pi r^2)$. Their packing density formula, Stirling and periodic approximation then give a bit gain of at least $.99 b/(2\log 2)$. See [slit_check.py](slit_check.py) for interval checks.

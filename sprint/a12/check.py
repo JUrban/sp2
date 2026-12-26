@@ -1,4 +1,4 @@
-"""Exact scalar checks for descent.md and poisson.md. This does not formalize the analytic proof."""
+"""Exact scalar checks for descent.md, poisson.md and slit.md. This does not formalize the analytic proof."""
 
 from fractions import Fraction as Q
 from math import factorial
@@ -107,8 +107,68 @@ def conversion():
     print('PASS  improved conversion and bit gain from the stated arc')
 
 
+def cosh_bounds(x):
+    terms = [x**(2*j) / factorial(2*j) for j in range(41)]
+    ratio = x*x / (81 * 82)
+    require(0 < ratio < 1, 'geometric ratio')
+    return sum(terms), sum(terms[:-1]) + terms[-1] / (1-ratio)
+
+
+def slit():
+    lo, hi = Q('3.14159265358'), Q('3.14159265360')
+    require(lo < 4 * sum(arctan_sum(Q(1, k), 20) for k in (2, 3)),
+            'pi lower bound')
+    require(hi > 4 * sum(arctan_sum(Q(1, k), 21) for k in (2, 3)),
+            'pi upper bound')
+    b = Q('2e-10')
+    rho = Q('1.415e-5')
+    ymin = Q('3.7')
+    amin = cosh_bounds(ymin * lo)[0]
+    require(amin > 54000 and hi * Q('.318') / (2*amin**2) < b < rho**2,
+            'slit parameters')
+    require(cosh_bounds(Q('1.1') * hi)[1] < 18, 'trigonometric bounds')
+    require(36 / (Q('.999') * Q('1.999')) < 20, 'slit derivative')
+    require(Q('1.00001') + Q('.002') + 60*rho < Q('1.01'), 'tilt derivative')
+    require(Q('.002') - (4000+154)*b > Q('.0019'), 'slit local')
+    require(Q('.0009') * Q('1e-4') > b/10, 'slit away from endpoint')
+    require(Q('.135') > Q('.1') and Q('.9') * Q('.3') / 2 == Q('.135'),
+            'slit endpoint')
+    require(Q('12e-6') + 6*Q('2.02')*b < Q('1.3e-5') < Q(1, 40000)-b/20,
+            'slit tail')
+    require(cosh_bounds(Q('1.301'))[1] * 2 - Q(1, 4) < ymin,
+            'slit log margin')
+    # Here exp(-1.301) > 1/4, using cosh(1.301) < 2.
+    require(cosh_bounds(Q('1.301'))[1] < 2, 'auxiliary exp bound')
+    t = Q('9e-6')
+    require(sum((lo*ymin)**j/factorial(j) for j in range(50)) * t > 1,
+            'midline tail')
+    margin = 2/hi - ((2*ymin+1)*t*t + t/2 + 2*ymin**2*t/(1-2*ymin*t))
+    require(margin > Q('.6361'), 'slit sign margin')
+    require(8*rho < Q('.002') and 100*rho < Q('.002'), 'scaled penalty')
+    require(80*(2*rho + Q('.3')) < 25, 'slit left U')
+    require((Q('.5') + 100*rho) * Q('1.002') < 1 and 13*Q('1.002') < 14,
+            'slit tangent estimate')
+    require(20061*rho < 1 and 2512*rho < 1, 'slit strict margin')
+    require(2/hi * (1-b) > Q('.6366'), 'normalized separation')
+    log_upper = sum(Q(2, (2*j+1) * 3**(2*j+1)) for j in range(10))
+    log_upper += Q(2, 21 * 3**21) * Q(9, 8)
+    for y, root, gain in [(Q('4.0222'), Q('4.60e-6'), Q('1.5239e-11')),
+                          (Q('4.2943'), Q('1.96e-6'), Q('2.7579e-12'))]:
+        ratio = y - 1/(4*y)
+        if y < Q('4.1'):
+            require(ratio > Q('3.96'), 'two-direction threshold')
+        else:
+            require(ratio > 2 and (ratio-2)**2 > 5, 'two-copy threshold')
+        lower = lo * Q('.318') / (2*cosh_bounds(y*hi)[1]**2)
+        upper = hi * Q('.318') / (2*cosh_bounds(y*lo)[0]**2)
+        require(upper < root**2, 'slit parameter upper bound')
+        require(lower*(1-100*root) / (2*log_upper) > gain, 'slit bit gain')
+    print('PASS  slit, both endpoint gains and conversion margin')
+
+
 if __name__ == '__main__':
     constants()
     tilts()
     poisson_endpoint()
     conversion()
+    slit()

@@ -87,14 +87,6 @@ p>0. For p=0, apply the positive semidefinite matrix with diagonal x,y
 and off-diagonal z to the pair of means of each weight-q character of
 the labels, then sum.
 
-At t=20 we allow one further nonnegative within-stock expectation,
-represented by p=−1 in the certificate. Its kernel is
-`256·[i+j=0] − [j=0]`. At a fixed label each stock has at most 256
-words. To see this, fix one further coordinate and apply the published
-bound A(19,8) ≤ 128 to each half
-([Östergård, *The sextuply shortened binary Golay code is optimal*](https://doi.org/10.1007/s10623-018-0532-z)).
-Only this t=20 certificate uses this external input.
-
 ### Empty interior bound at t=8 and 16
 
 Here r=2h is even. For each binary label center w consider the shell
@@ -139,12 +131,42 @@ distance j, the three resulting expectation kernels are
 There are no interior cross-products since labels from opposite
 stocks have distance at least 2h. The intersection count is
 `binom(j,(a−b+j)/2) binom(k−j,(a+b−j)/2)`, zero if either lower
-index is invalid. The optional extra field in [empty.json](empty.json)
+index is invalid. The optional extra field in [split.json](split.json)
 is a nonnegative multiplier and two lists of the d weights scaled by 1000.
+
+### Empty edge bound at t=20
+
+Now r=3, and we take an edge of the eight-cube as center. The interior
+consists of its endpoints, and the shell consists of the labels at
+distance one from the edge. For each stock s let N_s be its total
+occupancy at the endpoints. Write A,B for the two shell occupancies.
+If both are positive, both N_s vanish by the cross distance. The shell
+labels of one stock must all be adjacent to one endpoint and those of
+the other stock adjacent to the other endpoint. Also, the bits in which
+they differ from their respective endpoints must form disjoint subsets
+of the seven bits perpendicular to the edge.
+
+Each label contains at most 290 words in a stock. Indeed, apply the
+length-20 Krawtchouk polynomial with coefficients
+`[185,147,64,21,3]` in degrees zero through four to that label's first
+20 bits. The distances are even. The value at zero is below 291·185,
+and the values at permitted positive distances are nonpositive.
+Consequently `2AB ≤ C = max_i 2(290i)(290(7−i))`.
+
+Use the same square inequality with one interior coefficient d_s per
+stock. Summing over the 1024 edges gives the within-stock kernels
+
+    512 − 16 d_s + d_s² (8[j=0] + [j=1]),
+
+since every vertex meets eight edges. The cross kernel is
+`−2 U(32768−U)·6[j=3]/C`. Indeed, at allowed cross distances,
+two labels are on a common shell precisely when j=3, in which case
+the six orders of changing their differing bits give six possible
+middle edges.
 
 ### Combining and verifying the kernels
 
-Each entry in [split.json](split.json) or [empty.json](empty.json) lists an upper endpoint for u
+Each entry in [split.json](split.json) lists an upper endpoint for u
 and rows `[p,q,x,y,z]`. Sum these kernels, and denote the largest
 allowed off-diagonal value of each within-stock kernel by a,b and of
 the cross kernel by c. Let A,B be the respective within-stock values
@@ -155,7 +177,7 @@ on the diagonal. The nonnegative sum of expectations is at most
 The [checker](split_check.py) verifies the gaps A−a and B−b are
 nonnegative and the expression is strictly negative at both ends of
 each listed interval. Convexity covers the intervening u, giving the
-contradiction. The intervals cover every integer in the stated range. The earlier checks for t=9 and t=17 are retained for independent comparison.
+contradiction. The intervals cover every integer in the stated range.
 
 ## Squared separation 31 and t below 24
 

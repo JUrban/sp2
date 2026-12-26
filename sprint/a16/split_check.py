@@ -20,6 +20,21 @@ def intersection(k, j, a, b):
 
 def mixed_cut(t, hi, weights):
     k = 28-t
+    if t == 20:
+        # Ordinary length-20 LP bound inside every label.
+        for i in [0]+list(range(8, 21, 2)):
+            f = sum(c*K(20, j, i) for j, c in enumerate([185, 147, 64, 21, 3]))
+            assert f < 291*185 if i == 0 else f <= 0
+        maximum = max(2*(290*i)*(290*(7-i)) for i in range(8))
+        assert len(weights) == 2 and all(len(w) == 1 for w in weights)
+        unit = 1000
+        values = []
+        for (x,) in weights:
+            assert type(x) is int
+            const = 512*unit**2-16*unit*x
+            values.append([maximum*(const+x*x*v) for v in [8, 1]+[0]*7])
+        values.append([-2*hi*(32768-hi)*unit**2*6*(j == 3) for j in range(9)])
+        return values, maximum*unit**2
     assert t in (8, 16)
     r = (32-t)//8
 
@@ -48,13 +63,11 @@ def prove(t, data, hi=0, extra=None):
     k = 28 - t
     for p, q, x, y, z in data:
         assert all(type(u) is int for u in [p, q, x, y, z])
-        assert (p == -1 and t == 20 and q == 0) or (0 <= p <= t and 0 <= q <= k)
+        assert 0 <= p <= t and 0 <= q <= k
         assert x >= 0 and y >= 0 and x*y >= z*z
         assert p == 0 or z == 0
 
     def term(p, q, i, j):
-        if p == -1:
-            return 256*(i+j == 0) - (j == 0)
         return K(t, p, i)*K(k, q, j)
 
     empty, scale = [[0]*(k+1)]*3, 1
@@ -83,8 +96,7 @@ def main():
     if not __debug__:
         raise RuntimeError("Enable assertions")
     cert = json.loads(Path(__file__).with_name("split.json").read_text())
-    cert.update(json.loads(Path(__file__).with_name("empty.json").read_text()))
-    for t in (8, 9, 12, 16, 17, 20):
+    for t in (8, 12, 16, 20):
         lo = 16384
         for hi, data, *rest in cert[str(t)]:
             assert lo <= hi <= 32206

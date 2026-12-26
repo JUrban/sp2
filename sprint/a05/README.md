@@ -1,16 +1,29 @@
-# Reciprocal omission weights in seven dimensions
+# Two transition payments in dimension seven
 
-For unrestricted congruent-ball packings in dimension seven the supremum of occupied volume fractions is **strictly below 0.316204976063847**. The guaranteed exterior fraction at squared crop radius $R=81/50$ is $0.000820$. This uses the external local cropped-volume and Fourier certificate of [the preceding bound](../../flags/direct7.md). This is a working proof subject to independent review.
+For unrestricted congruent-ball packings in dimension seven the supremum of occupied volume fractions is **strictly below 0.316179916740678**. The guaranteed exterior fraction at squared crop radius $R=81/50$ is $0.000900$. This uses the external local cropped-volume and Fourier certificate of [the preceding bound](../../flags/direct7.md). This is a working proof subject to independent review.
 
-Run `venv/bin/python -B sprint/a05/reciprocal.py` from the project root with assertions enabled and python-flint installed. The [replay](reciprocal.log) uses exact rationals and Arb real balls. A [second implementation](audit.md) checks this endpoint with rational arithmetic throughout.
+Run `venv/bin/python -B sprint/a05/final.py` from the project root with assertions enabled and python-flint installed. The [first replay](final.log) uses exact rationals and Arb real balls. A [second implementation](audit.md) checks the endpoint with rational arithmetic throughout. Run `venv/bin/python -B sprint/a05/audit.py` for [its verification](audit_final.log).
 
-## 1. Parameters and common estimates
+## 1. Overview and parameters
 
-Use [the weighted dihedral proof](weighted.md) §§1–2, including its notation and all definitions there except for the following replacements
+Apply the [periodic reduction and flag geometry](../../flags/README.md) with unit balls. Four consecutive squared radii $s,b,c,q$ correspond to the three-face, two-face, edge and vertex of a flag. Their minima are $s_0=8/5,b_0=5/3,c_0=12/7,a=7/4$. Average with flag volume as weight. The exterior fraction of each flag simplex means the fraction lying outside the ball of squared radius $R$ about its initial site. Express these fractions in millionths.
+
+We assign a value to each flag. At each Voronoi vertex the mean assigned value is at most the mean exterior fraction. At each flag prefix ending at a two-face the assigned mean is at least $P=900$. These two inequalities imply the result by summing over a period. No pointwise exterior improvement is imposed on individual cells.
+
+Use the parameters
 $$
- H=1.878,\qquad J=1.98,\qquad P=820,\qquad \mu=345 .
+ I=1.855,\quad H=1.878,\quad J=1.98,\quad
+ K=1.85,\quad e=0.0011,\quad k=0.309,\quad \mu=402.
 $$
-The units are again millionths of the corresponding volume. The assigned mean at each short vertex with $q\in[x,y]\subset[a,H]$ is bounded above by $P+\mu C_*(y)$ by that proof. The checker verifies the needed conditions again with these parameters. We replace the comparison with the exterior in the last paragraph of §2, the transition payments of §3, and the long-vertex treatment of §§4–5 as follows.
+Write $U(z)=4-4/z$. For $q<2$ the adjacent-radius bounds give $c\le U(q)$ and $b\le U(c)$. A vertex is short for $q<H$, long otherwise. At each short polygon corner with exterior turn $\theta$ and two incident triangles of doubled areas $w_1,w_2$, assign both flags the value
+$$
+ P+\frac{\mu h(b)\psi(\theta)}{w_1+w_2},\qquad
+ \psi(\theta)=\max\{\theta-\pi/2,(K-1)(2\pi/5-\theta)\},\qquad
+ h(b)=(1-7(b-b_0))_+ .
+$$
+Use [the weighted dihedral proof](weighted.md) §§1–2 through the formula for $C_*(y)$, with the parameters here. That proof builds on [Astra 19's dihedral argument](../a19/README.md), commit a0b8044. For a short vertex with $q\in[x,y]\subset[a,H]$ the assigned mean is at most $P+\mu C_*(y)$. The checker verifies the conditions on these constants again. The exterior comparison here replaces the last paragraph of §2 of the weighted proof.
+
+## 2. Reciprocal weights and exterior comparison
 
 Use the [successive transfer](transfers.md) with its decreasing coefficients $L_n$. In addition, whenever an $n$-simplex of squared circumradius $q<2$ is followed by a facet of squared circumradius $c$, put
 $$
@@ -25,9 +38,9 @@ $$
 $$
 omitting the second term of the minimum if $x\le r$. The first uses $c\le U(q)=4-4/q$ and the second uses monotonicity of $q/(q-c)$ in both arguments. Round radical upper bounds up on the grid of spacing $10^{-9}$.
 
-Write $f(s,b,c,q)$ for the value in millionths from the [four-radius minorant](four.md), using mesh size 14 for short vertices and 10 otherwise. For finite lower bounds, the verifier rounds $s,b,c$ down on a grid of spacing $10^{-8}$ while keeping the regular minima. It rounds the resulting value down to multiples of $0.001$. All applications of Jensen use the convex minorant before these roundings.
+Write $f(s,b,c,q)$ for the value in millionths from the [four-radius minorant](four.md), using mesh size 14 for $q<I$ and 10 otherwise. For finite lower bounds, the verifier rounds $s,b,c$ down on a grid of spacing $10^{-8}$ while keeping the regular minima. It rounds the resulting value down to multiples of $0.001$. All applications of Jensen use the convex minorant before these roundings.
 
-## 2. Short vertices
+### Short vertices with $q<I$
 
 Conditional on omitting one site from the seven-dimensional simplex the next squared radius $c$ is fixed. For $c\in[l,r]$, the remaining means satisfy
 $$
@@ -39,42 +52,91 @@ $$
  f(s_0+L_5(U(r))B,b_0+B,l,x)
  \ge P+\mu C_*(y)+g\,w_7(x,y,r)
 $$
-on a cover of $[c_0,U(y)]$ by intervals $[l,r]$. The left side is a lower bound for the conditional exterior mean and the right side is at least $P+\mu C_*(y)+g W_7(q,c)$. Averaging proves the desired bound by §1.
+on a cover of $[c_0,U(y)]$ by intervals $[l,r]$. The left side is a lower bound for the conditional exterior mean and the right side is at least $P+\mu C_*(y)+g W_7(q,c)$. Averaging proves the desired bound by nonnegativity of the mean of $W_7$.
 
-If $f(s_0,b_0,c_0,x)$ already exceeds the goal $P+\mu C_*(y)$ we use $g=0$ and need no further checks. Otherwise, when $w_7(x,y,c_0)<0$ the code tries $g$ equal to 1.03 times the deficit at that comparison point divided by $-w_7(x,y,c_0)$. The verifier bisects radial intervals as needed and aborts on failure at its depth limit.
+If $f(s_0,b_0,c_0,x)$ already exceeds the goal $P+\mu C_*(y)$ we use $g=0$ and need no further checks. Otherwise, when $w_7(x,y,c_0)<0$ the code tries $g$ equal to 1.01 times the deficit at that comparison point divided by $-w_7(x,y,c_0)$. The verifier bisects radial intervals as needed and aborts on failure at its depth limit.
 
-## 3. Using the full angular discount
+### Short vertices with $I\le q<H$
 
-Use the angles $\theta,\beta$, doubled areas $w$, multiplier $h(b)$, and
+For a fixed vertex let
 $$
- d=\frac{K-1}{4K+1},\qquad
- S(\theta)=\big((K-1)2\pi/5-(K-1-d)\theta\big)_+
+ B_*(b,c,q)=f(s_0+L_5(b)(b-b_0),b,c,q).
 $$
-of [the weighted proof](weighted.md) §3. Every long assignment $T$ will satisfy $T\ge P$ and on each transition edge
+The mean exterior fraction conditional on the two preceding omissions is at least $B_*$, by the transfer on the remaining simplex and Jensen. For $x\le q\le y$ the checker proves
 $$
- w(T-P)\ge \mu h(b)
- \max\{\gamma/2,\, d(\pi-\beta)-S(\theta_s)\},
- \qquad \gamma=\frac{K-1}{K}\frac\pi{10},
+ B_*(b,c,q)\ge P+\mu C_*(y)+2220W_7(q,c)+3830W_6(c,b).
 $$
-where $\beta$ is the long incidence angle and $\theta_s$ is the short endpoint's exterior turn.
+Both reciprocal terms have nonnegative mean by conditioning on the simplex and the facet respectively. Hence averaging the displayed inequality proves the required exterior bound at the short vertex. The angular assignment itself is unchanged.
 
-In a mixed polygon with a single short vertex, $\psi(\theta)\ge-\gamma$ by its two branches, so its two adjacent long incidences together cover any loss. If there are at least two short vertices, choose two transitions touching **distinct** short vertices. This is possible by taking both ends of a consecutive run with at least two members, or one transition at each of two isolated short vertices. The sum of the short turns and the two selected long angles is at most $2\pi$. Since $\psi(\theta_s)\ge-d\theta_s+S(\theta_s)$, we may use the full discount $S$ on both selected transitions. Unused long incidences give nonnegative excess. Polygons with all vertices of the same type satisfy the bound exactly as in the weighted proof.
+### Long vertices
 
-## 4. Long vertices
+For $H\le q<J$ assign
+$$
+ T=B_*(b,c,q)-(2-q)\big(15700W_7(q,c)+39300W_6(c,b)\big).
+$$
+The factor $2-q$ is positive and fixed at the vertex. As above, the mean exterior covers the mean assignment. For $q\ge J$ assign $T=f(s_0,b,c,J)$ on a transition edge (one with a short endpoint) and $T=f(s_0,b_0,c_0,J)$ otherwise. These are valid individually even if the vertex is nonsimple, using $c\le U(H)$ and $b\le U(c)$ at transitions. All long assignments satisfy $T\ge P$ by the checks below.
 
-For $q\ge J$ assign $T=f(s_0,b,c,J)$ on a transition and $T=f(s_0,b_0,c_0,J)$ otherwise. These are valid individually even if the vertex is nonsimple. For $H\le q<J$ assign
-$$
- T=f(s_0+L_5(b)(b-b_0),b,c,q)-
- (2-q)\big(16400 W_7(q,c)+39300 W_6(c,b)\big).
-$$
-The first term is covered in conditional mean on fixing the two omissions, by the transfer on the remaining simplex and Jensen. The two corrections have nonpositive mean by §1, first conditioning on the seven-dimensional simplex for $W_7$, and on the facet for $W_6$. The factor $2-q$ is fixed throughout this averaging. Thus at each long vertex the mean exterior fraction covers the mean assignment.
+## 3. Two ways to pay across a transition
 
-For $q\in[x,y]$, $b\in[i,j]$, $c\in[l,r]$, reduce $j$ to at most $U(r)$ and raise $l$ to at least $4/(4-i)$. For the conditional assignment the verifier lower bounds $T$ by
+Fix a flag prefix through a two-face. The remaining weights are proportional to doubled incidence triangle areas $w$. When there is a short vertex, the face pivot is interior. At either endpoint of an edge with a short endpoint, the edge pivot is interior and the angle $\beta$ of the incidence triangle at the face pivot satisfies
 $$
- f(s_0+L_5(j)(i-b_0),i,l,x)
- -\max\{(2-x)M,(2-y)M\},
- \qquad M=16400 w_7(x,y,r)+39300 w_6(l,r,j).
+ w=\sqrt{(c-b)(q-c)},\qquad \beta=\arctan\sqrt{(q-c)/(c-b)} .
 $$
-Above $J$ take $x=J$ for checking transitions since the long area and angle only increase. All other tests and the upper bound on $\theta_s$ for the discount use [the box estimates](weighted.md) §5. In particular transition tests need only $c\le U(H)$. For $U(H)\le c\le U(y)$ and $q\le J$ the code also checks $T\ge P$ independently. Endpoints of the covers can be included on both sides.
+Each short turn $\theta$ equals the sum of the two incidence angles there, by orthogonality. All incidence angles at the face pivot sum to $2\pi$, including zero for degenerate triangles.
 
-Summing the assignments over a period therefore proves an exterior fraction of at least $41/50000$. Apply [the earlier density conversion](../../flags/direct7.md) with $p=41/50000$ and $h=(p-0.0002805474856)/1.01$. The certified rational upper endpoint $79841756456121144387/252500000000000000000$ is strictly less than the displayed density bound.
+Put
+$$
+ \gamma=\frac{K-1}{K}\frac\pi{10},\qquad
+ V(\theta)=(K-1)(\pi/2-\gamma-\theta)_+ .
+$$
+The two branches of $\psi$ meet at $\pi/2-\gamma$ with value $-\gamma$, so $\psi(\theta)\ge-\gamma+V(\theta)$. At a transition write $\theta_s$ for the short endpoint's exterior turn and $\beta$ for the long incidence angle. Define
+$$
+ A=2\gamma-V(\theta_s),\qquad
+ B=\max\{\gamma,(K-1)(2\pi/5-\beta)\}.
+$$
+The long assignment at this incidence will satisfy
+$$
+ w(T-P)\ge\mu h(b)\max\{\gamma/2,\min\{A,B\}\}.
+$$
+Both choices have a geometric justification, and different transitions in one polygon may use different choices.
+
+With no short vertices the result follows from $T\ge P$. With only short vertices sum the first branch of $\psi$ for up to four corners and the second for at least five, using total turn $2\pi$. In a mixed polygon let $m$ be the number of short vertices. For $m\ge5$ the second branch on the short vertices already suffices since the sum of their turns is at most $2\pi$. For $m=1$ the two adjacent long incidences each give at least $\mu h(b)\gamma/2$ and the short corner loses at most $\mu h(b)\gamma$.
+
+Suppose $2\le m\le4$. Select two transitions touching distinct short vertices. This is possible by taking both ends of a consecutive run with at least two members, or one transition at each of two isolated short vertices. Write $\beta,\beta'$ for their long angles. In units of $\mu h(b)$, the total short contribution above the target is bounded below both by
+$$
+ -m\gamma+\sum_{\rm short}V(\theta)
+ \quad\text{and by}\quad
+ (K-1)(2m\pi/5-2\pi+\beta+\beta').
+$$
+The second bound uses the angle sum at the face pivot. If $h(b)=0$, the conclusion holds directly. Otherwise choose a minimizing branch independently at each selected long incidence.
+
+* Two choices of $A$ suffice by the first lower bound, since $m\le4$ and the two terms in $V$ are distinct.
+* One choice of each suffices for $m\le3$ by the first bound and $B\ge\gamma$. For $m=4$, the second bound needs at most $(K-1)(2\pi/5-\beta)$ if $B$ was selected at $\beta$. The other long contribution is nonnegative.
+* Two choices of $B$ suffice for $m=2$ by $B\ge\gamma$. For $m\ge3$ their sum is at least $(K-1)(4\pi/5-\beta-\beta')$, sufficient by the second lower bound.
+
+Unused long incidences have nonnegative excess. This proves the claimed mean at each prefix.
+
+## 4. Checking the incidence comparisons
+
+On each box $q\in[x,y], b\in[i,j], c\in[l,r]$, reduce $j$ to at most $U(r)$ and raise $l$ to at least $4/(4-i)$. For $q<J$ use
+$$
+ B_*(b,c,q)\ge f(s_0+L_5(j)(i-b_0),i,l,x).
+$$
+In the short test for $q\ge I$, the upper bounds on the two reciprocal terms are $w_7(x,y,r), w_6(l,r,j)$. In the long test below $J$, lower bound $T$ by subtracting
+$$
+ \max\{(2-x)M,(2-y)M\},\qquad M=15700w_7(x,y,r)+39300w_6(l,r,j)
+$$
+from the lower bound on $B_*$. For transitions above $J$ take $x=J$, since the long area and angle only increase, and use $f(s_0,i,l,J)$. The checker tests the transition condition throughout $c\le U(H)$, which covers all transitions. For $U(H)\le c\le U(y)$ and $q\le J$ it also checks $T\ge P$ independently.
+
+For a transition put $X=\max\{l-j,r-U(r)\}$. Then
+$$
+ w^2\ge X(x-r),\quad
+ \beta\ge\arctan\sqrt{(x-r)/(r-i)},\qquad
+ \theta_s\le\arctan\sqrt{(H-l)/X}
+ +\arctan\sqrt{\frac{H-4/(4-i)}{4/(4-j)-j}} .
+$$
+The first short angle is on the transition edge, while the other short incidence has squared edge radius at least $4/(4-b)$. Here $c-U(c)$ and $4/(4-b)-b$ decrease up to two. Use $h(b)\le h(i)$ in the payment test. All bounds use rational arithmetic except the final transition test, which uses Arb for radicals, arctangents and $\pi$. A failed check at a subdivision limit aborts the verification.
+
+Summing the assignments over a period therefore proves an exterior fraction of at least $9/10000$. Apply [the earlier density conversion](../../flags/direct7.md) with $p=9/10000$ and $h=(p-0.0002805474856)/1.01$. The certified rational upper endpoint $79835428977021144387/252500000000000000000$ is strictly less than the displayed density bound.
+
+Earlier stages are recorded in [the reciprocal proof](reciprocal.md), [weighted dihedral proof](weighted.md), [first dihedral estimate](dihedral.md) and [block proof](blocks.md).

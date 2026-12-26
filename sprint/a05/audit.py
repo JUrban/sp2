@@ -10,7 +10,11 @@ R=Q(81,50)
 REG=[Q(2*i,i+1) for i in range(8)]
 S,B,C,A=REG[4:]
 RECIP='--weighted' not in sys.argv
-if RECIP:
+FINAL=RECIP and '--reciprocal' not in sys.argv
+if FINAL:
+    H,J=Q(939,500),Q(99,50)
+    P,MU,ALPHA,ETA=900,402,15700,39300
+elif RECIP:
     H,J=Q(939,500),Q(99,50)
     P,MU,ALPHA,ETA=820,345,16400,39300
 else:
@@ -139,6 +143,12 @@ def conditional(x,y,goal):
     w=charge(7,x,y,C)
     if w>=0:return False
     g=(f-goal)/w*Q(51,50)
+    if FINAL:
+        c=prior(y)
+        db=(c-C)*slope(6,c)
+        ds=db*slope(5,prior(c))
+        g=(exterior(S+ds,B+db,c,x,15)-f)/(charge(7,x,y,c)-w)
+        assert g>=0
     bins=[(C,prior(y),14)]
     while bins:
         i,j,h=bins.pop()
@@ -182,9 +192,17 @@ def long(x,y,b0,b1,c0,c1,depth=0):
             if RECIP:
                 pay=ALPHA*charge(7,x,y,c1)+ETA*charge(6,c0,c1,b1)
                 shift=min((x-2)*pay,(y-2)*pay)
+            if FINAL and y<=H:
+                r=Q(291,50)*(1-y/2)
+                m=K*(1-Z*(4-y-B)/(y-B))
+                assert 0<r<1 and r*m<1-7*e
+                Dg=Q(49,8)/y
+                cost=(7*e-1+r*m)*Dg/2+m*(1-r)*Q(7,32)/(1-y/2)
+                shift=-MU*cost-2220*charge(7,x,y,c1)-3830*charge(6,c0,c1,b1)
             s+=(b0-B)*slope(5,b1)
         excess=exterior(s,b0,c0,x)-P+shift
         if excess>0:
+            if FINAL and y<=H:return 1
             if c0>=prior(H) and c1>prior(H):return 1
             X=max(c0-b1,(2-c1)**2/c1)
             Y=x-c1
@@ -195,6 +213,11 @@ def long(x,y,b0,b1,c0,c1,depth=0):
             if RECIP:
                 gamma=(K-1)*HIGH/(10*K)
                 price=MU*max(0,1-7*(b0-B))*max(gamma/2,D*(HIGH-beta)-2*credit)
+            if FINAL:
+                gamma=(K-1)*HIGH/(10*K)
+                a=2*gamma-max(0,(K-1)*(LOW/2-gamma-theta))
+                b=max(gamma,(K-1)*(2*HIGH/5-beta))
+                price=MU*max(0,1-7*(b0-B))*max(gamma/2,min(a,b))
             if X*Y*excess**2>=price**2:return 1
     # Subdivide all three variables, accounting for the slow q dependence.
     if c1>x or 2*(y-x)>3*max(c1-c0,b1-b0):
@@ -214,7 +237,12 @@ def verify():
     check_constants()
     TABLE=samples()
     print('kernel',len(TABLE),flush=True)
-    print('short',short(A,H),flush=True)
+    if FINAL:
+        mid=Q(371,200)
+        print('short',short(A,mid),flush=True)
+        print('medium',long(mid,H,B,prior(prior(H)),C,prior(H)),flush=True)
+    else:
+        print('short',short(A,H),flush=True)
     assert exterior(S,B,C,J)>P
     print('tail',long(J,J,B,prior(prior(H)),C,prior(H)),flush=True)
     print('large edges',long(H,J,B,prior(prior(J)),prior(H),prior(J)),flush=True)
@@ -225,7 +253,7 @@ def verify():
     f0=Q(2805474856,10**13)
     h=(Q(P,10**6)-f0)*Q(100,101)
     assert (1-h)*(1-f0-h/100)>1-Q(P,10**6)
-    assert (1-h)*u<Q(316204976063847 if RECIP else 316242565048599,10**15)
+    assert (1-h)*u<Q(316179916740678 if FINAL else 316204976063847 if RECIP else 316242565048599,10**15)
     print('AUDIT PASS',u*(1-h),exterior.cache_info())
 
 if __name__=='__main__':

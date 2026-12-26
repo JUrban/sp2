@@ -29,7 +29,7 @@ For $Y_0=4.0222$, $2.11357\cdot10^{-11}<b<2.11358\cdot10^{-11}$, and (2) holds f
 
 Use the [finite-set normalization](../a14/packing.md#normalization-of-finite-sets). If there are at least two points, maximize $t^m$ times the off-diagonal quadratic form in (1) jointly over nonnegative unit weights and $t>0$. The maximum $M_0>0$ exists by compactness of the weights and uniform decay at both ends of the $t$ range for this finite set. Dilate the points by $M_0^{1/(2m)}$. The maximum becomes 1, so that the Gaussian energy constant $M$ in the [packet proof](../lead/exponent/arc.md) is 1 for **all** weights on this set. For the maximizing weights write $f(z)$ for the off-diagonal form at complex $z$. By Gaussian Fourier inversion, as in [the lead argument](../lead/exponent/arc.md#uniformity-over-finite-subsets), this gives a normalized crossing pair with $R(t)=t^mf(t)$ and gap $q=\pi r^2 M_0^{1/m}/m$.
 
-Suppose $q\ge q_0$. Then $q>.6366$. We use the following estimate with $z=Z(1/2+iY)$:
+Suppose $q\ge q_0$. Then $q>.6366$. For $z=Z(1/2+iY)$ the packet estimate gives
 $$
  |z-i|^m |f(z)|\le m^2 \qquad(Y\ge Y_0).
  \tag{3}

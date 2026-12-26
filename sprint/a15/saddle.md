@@ -39,7 +39,7 @@ $$
  F(s)-\Re F(s+iy)\ge .1\lambda y^2 .
  \tag{3a}
 $$
-In fact the same unperturbed proof of (1) gives a derivative in $y$ of the drop at least $\Im P(s+iy)\Re Z'(s+iy)$ for $0<y\le.001$, with $\Im P(s+iy)\ge .4\lambda y$ and $Z'(s)\ge p$. Hence $\Re Z'(s+iy)\ge p-.038>.59$. Integrating and applying the same perturbation estimate proves (3a), as $m^{-1/3}\le10^{-8}$.
+The same unperturbed proof of (1) gives a derivative in $y$ of the drop at least $\Im P(s+iy)\Re Z'(s+iy)$ for $0<y\le.001$, with $\Im P(s+iy)\ge .4\lambda y$ and $Z'(s)\ge p$. Hence $\Re Z'(s+iy)\ge p-.038>.59$. Integrating and applying the same perturbation estimate proves (3a), as $m^{-1/3}\le10^{-8}$.
 
 Moreover $F(s)\ge F(s_x)=-B(x)$, since $F'=(P-x)Z'\le0$ on $[s,s_x]$.
 

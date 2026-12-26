@@ -4,7 +4,7 @@ Assume the setup of [the far case](far.md), now with two nearest projected neigh
 $$
  g+t\le9011/8192<1.10.
 $$
-Both distances lie in $[1/2,0.6]$. The anchors $q,r$ have the translation lattice at $p$ and their mutual planar distance is at least one. Use the smaller angle $\omega$ at $p$ between the anchors. Thus $\cos\omega\le-13/20$, since $\cos\omega\le((g+t)^2-1)/(2gt)-1$ and at fixed sum $g+t$ the product is minimized at $g=1/2$. We establish an ordinary cell area of at least $0.49545455>109/220$ inside a disk of radius $9011/16384$.
+Both distances lie in $[1/2,0.6]$. The anchors $q,r$ have the translation lattice at $p$ and their mutual planar distance is at least one. Use the smaller angle $\omega$ at $p$ between the anchors. Thus $\cos\omega\le-13/20$, since $\cos\omega\le((g+t)^2-1)/(2gt)-1$ and at fixed sum $g+t$ the product is minimized at $g=1/2$. We establish an ordinary cell area of at least $0.49555$ inside a disk of radius $9011/16384$.
 
 ## Near opposite half shifts
 

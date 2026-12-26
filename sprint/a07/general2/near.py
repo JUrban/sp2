@@ -1,5 +1,5 @@
 from far import *
-N=1536
+N=2048
 A=10**8
 from directed import tables
 def setup(d,hs,extra=[]):

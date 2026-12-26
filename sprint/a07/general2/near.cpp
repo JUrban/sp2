@@ -3,7 +3,7 @@
 #include <unordered_map>
 #include <cassert>
 using W=__int128;
-constexpr int K=8192, B=1024, A=100000000, N=1536;
+constexpr int K=8192, B=1024, A=100000000, N=2048;
 constexpr Z L=Z(K)*K;
 inline Z sq(Z a){return a*a;}
 inline Z ce(Z a,Z b){return a>=0?(a+b-1)/b:a/b;}
@@ -99,7 +99,7 @@ struct Lens{
        if(i<m || j<m)d=max(d,2*L-sq(err[i]+err[j]));
        if(i>=m && j>=m){
           Z a=esum(r[i].b),b=esum(r[j].b);
-          Z cut=(i>=m+156 && j>=m+156)?L:L/2;
+          Z cut=(i>=m+156 && j>=m+156)?L:5*L/8;
           d=max(d,min(cut,(a+b-3*L)/2));
           if(i>=m+156 && j>=m+156){
              Z x=sq(r[i].b),y=sq(r[j].b),z=7*L/2-x-y;
@@ -297,7 +297,7 @@ struct Solve{
     return max(K/2,lo-1);
  }
  void visit(Range a,Range b,int lo,int hi){
-    if(done+stuck>=limit || stuck>2000)return;
+    if(done+stuck>=limit || stuck>10000)return;
     for(int it=0;it<2;++it){
       a.a=max(a.a,minrad(b.b,cosines[hi]));
       b.a=max({b.a,a.a,minrad(a.b,cosines[hi])});
@@ -323,7 +323,7 @@ struct Solve{
        }
        return;
     }
-    if(z>1 && (9*z>=max(x,y) || max(x,y)<=1)){
+    if(z>1 && (7*z>=max(x,y) || max(x,y)<=1)){
        int m=(lo+hi)/2;
        visit(a,b,lo,m);visit(a,b,m,hi);
     }else if(x>=y && x>1){

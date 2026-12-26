@@ -100,3 +100,5 @@ I also reviewed the following additions through 9e6ed60. No gap found.
 [An effective version](finite.md) of my tilted square proof uses a weighted walk bridge to bound the moment ratio of the squared harmonic. It proves an explicit saving starting at $n=10^8$ for every degree ratio in $[.060,.078]$, including $.000109$ nats per dimension from $10^{10}$ onwards.
 
 [The sine combination](sine.md) improves the threshold to $10^7$ and includes the exact fixed angles. It saves $.000034$ nats per dimension from that dimension onwards, $.000120$ from $10^9$ and $.000123$ from $10^{10}$. Its limiting estimates in bits are below $.401158178$ for kissing and $-.599242428$ for packing.
+
+[Localization of a Jacobi matrix eigenvector](slide.md) gives a stronger bound specifically for the endpoint. It saves $.000054$ nats per dimension from dimension $10^6$ onwards. Sliding a sine vector across the full leading Jacobi matrix keeps the loss of the shortened interval below $O(n^{-2/3})$ with an explicit constant.

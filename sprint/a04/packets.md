@@ -89,3 +89,17 @@ This proves $\|H\|^2\le16 M^3 N\ell^{-m}$. The bound for $F$ and the overlap in 
 ## Weighted version
 
 For the two-class argument of [weighted.md](weighted.md), the $H$ indices range over one class $I$. If $u_i\in(h,2h]$ on $I$, the four weight factors cost at most $16h^4$ after absolute values. Since $|I|h^4\le\|u_I\|_4^4$, the same argument works with an absolute constant in place of $2\sqrt2$ there. Thus all weighted results remain valid with the lower threshold and an enlarged polynomial prefactor.
+
+## Variable widths and the operator norm
+
+The [Astra 13 operator argument](../a13/packets.md#operator-norm-without-partitioning-the-weights) also works directly. Let $A_z=(K_z(X_i-X_j))_{ij}$ and $\rho=|z|$. For $1\le\rho\le D$, $a\le1$, $D=b/a\ge3.96$, the following sharper statement holds:
+$$
+ [2(\rho-b)]^{m/2}\|A_z\|_{2\to2}\le3M. \tag{3}
+$$
+In the weighted $H$ norm the fourfold product becomes $|u_i u_j u_k u_l|$. Include this product inside the geometric mean in the four-corner argument by assigning $|u_j|^2|u_k|^2$ to the term for $A=P$, $B=V$ and assigning the corresponding flipped weights to the other three terms. The product of these four weights is indeed $|u_i u_j u_k u_l|^4$. Thus the $l$ sum still has no weights. The row-vector argument now pairs the two matrices applied to the vector $(|u_j|^2)_j$, replacing $N$ by $\|u\|_4^4$.
+
+Apply the unit-circle identity on $\sqrt\rho X_i$ at $z/\rho$ as in [Astra 13](../a13/packets.md#variable-widths-beyond-the-unit-circle), writing $\ell=(\rho-b)/a$. In all the estimates for the overlap replace $C,t,\ell$ by $\rho C,\rho t,\rho\ell$ with $C,t$ as in the lemma. The first increases, and the latter two are still at most 1 since $\rho\le D$, $\rho\ell=a\rho/(\rho+b)\le1$. Their primed values increase, so the displacement denominator and logarithmic cost only decrease. All other estimates are unchanged. This gives
+$$
+ \|H\|^2\le16M^3(\rho^2\ell)^{-m}\|u\|_4^4
+$$
+for $D<2+\sqrt5$, and the lead comparison gives the same for larger $D$. Now use $v=A_z u$, the weighted $F$ estimate $\|F\|^2\le2M\ell^{-m}\|v\|_4^4$ and the identity $\langle H,F\rangle=(2a/\rho)^m\|v\|_4^4$. As in Astra 13 this gives (3) first for $4\to4$, then for $2\to2$ by symmetry.

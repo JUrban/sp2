@@ -55,7 +55,7 @@ def scalar():
     assert 409<H<410
     assert (d1+abs(d3)+abs(d5)+abs(d7)+sum(d for sq,d in parts))*c/H<A('.0012')
     assert (1+A('.125'))*c/H<A('.0012')
-    assert d1-(3*abs(d3)+5*abs(d5)+7*abs(d7))>A('.99')
+    assert d1-(3*abs(d3)+5*abs(d5)+7*abs(d7))>A('.99')*d1
     assert (pi*A('.0001')).cos()*A('.99')>A('.9')
     e=(A('55.67')/409)**2
     mult=(1+A('1.345')*e)/(1-e)**A('2.5')
@@ -64,8 +64,10 @@ def scalar():
     assert A('.037')*(1+A('2.031')**2)>A('.18')>A('1.0258')*A('.165')
     assert A('1.23')*A('.2004')<A('1.0258')*A('.2405')
     print("Scalar tilt and poles",len(poles),"slope",slope.str(14),"b",b.str(14))
+    print('Previous geometry for comparison, including the previous slope')
     secant.bank_checks()
     secant.b=b
+    print('New crossing with b =', b.str(14))
     secant.crossing()
     secant.gains()
     assert 2*A('.00122')**5*3/5/(1-A('.00122')**2)<A('4e-15')

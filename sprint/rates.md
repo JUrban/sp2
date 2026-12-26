@@ -27,7 +27,7 @@ $$
 | .60 | 27,433 | .604395 | 622,480,077 |
 | .601 | 40,686 | .60440055 | 4,000,000,000 |
 | .602 | 69,257 | .604402 | 30,000,000,000 |
-| .603 | 156,700 | .60440287 | 20,000,000,000,000,000 |
+| .603 | 156,700 | .60440288 | 20,000,000,000,000,000 |
 
 **Proof.** The [threshold script](rates.py) checks the highest applicable exponent in every row of the individual table from 385 onward. Put $\gamma=\log(2\pi/e)/2$. For the [compressed table](lead/continuation/) the condition on a fixed interval is
 $$
@@ -37,6 +37,6 @@ The right side increases, so it suffices to check the left endpoint and every ch
 $$
  -R\log 2+C n^{-2/3}+\frac{B+D\log(n/m)}n .
 $$
-Here $C>0$ and $B>D\ge0$, so this is decreasing on $[m,\infty)$. This proves all entries through .604395, with thresholds for some further graph-only results also recorded in [the log](rates.log). The last three entries follow from the [disk calculation](a55/wide/disc/), the [variable contour](a55/wide/laplace/contour.md) at $n/10^8=300$ and the [secant contour](lead/secant/). Indeed $\gamma/\log 2> .60440054429$, so adding respectively $8.867\cdot10^{-9}$ and $1.474705\cdot10^{-6}$ gives strict inequalities as indicated. $\square$
+Here $C>0$ and $B>D\ge0$, so this is decreasing on $[m,\infty)$. This proves all entries through .604395, with thresholds for some further graph-only results also recorded in [the log](rates.log). The last three entries follow from the [disk calculation](a55/wide/disc/), the [variable contour](a55/wide/laplace/contour.md) at $n/10^8=300$ and the [polynomial contour](lead/secant/). Indeed $\gamma/\log 2> .60440054429$, so adding respectively $8.867\cdot10^{-9}$ and $1.474705\cdot10^{-6}$ gives strict inequalities as indicated. $\square$
 
 The thresholds are sufficient. We make no claim that any threshold is necessary. For example, the lookup code may select a stronger estimate from another proof, and a rounded output can cost a few units in the final digit. The theorem uses the original comparisons. The script also tests conversion at every change of row, and at sample very large dimensions.

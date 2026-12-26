@@ -68,10 +68,10 @@ def analytic(n):
                 gain,path=g,"laplace/contour.md"
         yield -(gamma+ln2*gain/10**12)*n,"a55/wide/"+path
     if n>=2*10**12:
-        b=R("1.109361476040")*R.pi()*R(".3124226")/(2*(R.pi()*R("2.135625")).cosh()**2)
+        b=R("1.114528823468")*R.pi()*R(".3124226")/(2*(R.pi()*R("2.135625")).cosh()**2)
         tau=n*b*b/2
         loss=R("3.65" if n<2*10**16 else "2.17")*b.sqrt()+112*b+(R("3.35")+tau.log()/2)/tau
-        yield -(gamma+b*(1-loss)/2)*n,"lead/secant/README.md"
+        yield -(gamma+b*(1-loss)/2)*n,"lead/adaptive/README.md"
 
 
 def scientific(bound):

@@ -47,7 +47,7 @@ GROUPS = {
     "uniform": scripts("a57","finite uniform") + ["a57/strong/replay.py"],
     "rational": scripts("a37/ratio","caps saddle packet transfer angular") + ["lead/final/cert.py"],
     "secant": ["a37/ratio/caps.py"] + scripts("a37/ratio/secant","saddle packet transfer angular") +
-        ["lead/secant/cert.py"],
+        ["lead/secant/cert.py","lead/adaptive/cert.py"],
     "window": scripts("a55/wide","envelope") +
         scripts("a55/wide/laplace","caps_check kernel_check packet_check contour signed") +
         scripts("a55/wide/window","kernel rays"),
@@ -65,6 +65,7 @@ GROUPS = {
     "continuation": ["lead/continuation/intervals.py"],
     "line_extra": scripts("a17","check check_equality check_local check13 check_vacancies"),
     "stock": scripts("a16","check split_check low_check supports_check"),
+    "stability": scripts("a08","verify verify_global") + scripts("a49","two mixed supports transversal star angular"),
     "omissions": scripts("a47/stars","sixholes"),
     "stars": scripts("a11","sharp gaps rigid extension triangle") +
         scripts("a48","triangle low cross propagate exceptional sources align5 nearest5 margins graph") +

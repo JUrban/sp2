@@ -1,6 +1,18 @@
-[Sharp single-edge criterion](wedges.md) · [Directed checker](check.py) · [Optimal triangle obstruction](triangle.md) · [Unconditional estimate](general.md) · [Equality and stability](equality.md) · [Larger shift cutoff](mixed.md) · [Exact sorted triple hull](hull.md)
+# Planar D7 layers in nine dimensions
 
-# The first obstruction to local coloring for planar D7 fibers
+At minimum center separation $\sqrt2$ each full $D_7$ layer has covolume two. The sharp goal is upper number density one, or at most two projected sites per unit area. **The unrestricted layer problem remains open.** Here are the results of this investigation.
+
+| Hypotheses | Result |
+|---|---|
+| Independent rotations and arbitrary shifts | [Upper number density $25/24$](general.md), with two numerical replays |
+| Three such layers with all projected gaps below one | [Exact closed convex hull](hull.md) of sorted squared gaps $a\le b\le c$, given by $2(a+b+c)+3c\ge8$ and $c\le1$ |
+| Three arbitrary layers | [Sharp diameter $\sqrt{8/9}$ and equality cases](triangle.md), plus a sharp enclosing disk threshold under unit gaps |
+| Common lattice, one pair per open radius-$1/\sqrt2$ disk triple with rounding-error sum $S\le9/8$ | [Sharp number density one](wedges.md), [periodic equality and local stability](equality.md) |
+| The same triple test with $S\le3/2$, requiring squared projected gaps at least $5/4$ whenever $0<S\le3/2$ | [Sharp number density one](mixed.md). The extra gap condition holds automatically for half-grid shifts |
+
+For the finite checks use the repository's `venv/bin/python` on [frontier.py](frontier.py) and [audit.py](audit.py) for the unconditional estimate, [moment.py](moment.py) for the hull, [check.py](check.py) and [independent.py](independent.py) for the single-pair criterion, [mixed.py](mixed.py) for its variant, and [ranks.py](ranks.py) for the simultaneous rank obstruction below. The proof files specify the arithmetic and dependencies. None of these are formal proof assistant checks.
+
+## Three sites obstruct local coloring
 
 Work at minimum separation $\sqrt2$ and let all internal translation lattices equal $D_7$. In the [local coloring theorem](../a01/README.md), a triple fitting in an open disk of radius $1/\sqrt2$ must have an even number of different-color pairs. That hypothesis can fail on just three sites, without considering the area test. This is separate from the [obstruction to global coloring](../../local/d7-odd-bond-cycles.md).
 

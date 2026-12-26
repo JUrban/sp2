@@ -44,7 +44,7 @@ def candidates():
         yield n,high[n],'a36/high/README.md','a36/high/certificates.csv'
     yield 5,'0.504191676061307','a44/d5/README.md','a44/audit.py + a44/d5/proof.py + a19/certify.py'
     yield 6,'0.400196484168442','a44/d6/LIFT.md','a44/d6/audit.py + a19/certify.py'
-    yield 7,'0.316173758568578','a39/README.md','a39/seven.py'
+    yield 7,'0.316145255100659','a45/d7/LOCALIZED.md','a45/d7/localized_verify.py + a39/seven.py'
     for folder,filename,key,value,lo,hi in (
         ('a09','results','n','upper',9,48),
         ('a18','results','dimension','density_upper',49,279),

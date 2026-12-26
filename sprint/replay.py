@@ -32,11 +32,11 @@ GROUPS = {
     "compact": ["a18/check.py --geometry --reuse-51"],
     "blocks": ["a35/replay.py"],
     "shells": ["a09/replay.py"],
-    "neighbors": ["a09/strong/strong_verifier.py", "a19/bv3/strong_verifier.py",
-                  "a06/bv3/strong_verifier.py 17 18 19 20 21 22 23"],
+    "neighbors": ["a09/strong/strong_verifier.py", "a19/bv3/strong_verifier.py"],
+    "refit": ["a06/bv3/strong_verifier.py"],
     "five": ["a44/audit.py","a44/d5/proof.py"],
     "six": ["a44/d6/audit.py --full", "a45/verify.py"],
-    "exterior": ["a19/certify.py", "a39/five_six.py", "a39/seven.py"],
+    "exterior": ["a19/certify.py", "a39/five_six.py", "a39/seven.py", "a45/d7/localized_verify.py"],
     "exponent": scripts("a37/improve","caps pos saddle packet transfer gain") +
         scripts("a55","envelope crossing detour") + ["lead/paired/cert.py"],
     "uniform": scripts("a57","finite uniform") + ["a57/strong/replay.py"],
@@ -51,7 +51,7 @@ GROUPS = {
         scripts("a48","triangle low cross propagate exceptional sources align5 nearest5 margins graph") +
         scripts("a47/stars","shells cliques sturm cuts strong seven"),
 }
-TABLE = ("modal","blocks","compact51","compact","contracted","shells","neighbors","five","six","exterior","table")
+TABLE = ("modal","blocks","compact51","compact","contracted","shells","neighbors","refit","five","six","exterior","table")
 
 
 def manifest():

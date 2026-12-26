@@ -357,6 +357,8 @@ def check_table(path):
     raw = path.read_bytes()
     print(path.name, sha256(raw).hexdigest(), flush=True)
     rows = list(DictReader(StringIO(raw.decode("ascii"))))
+    if rows and "formula" in rows[0]:
+        print("coefficients.py", sha256((A36 / "coefficients.py").read_bytes()).hexdigest(), flush=True)
     out = {}
     for i, row in enumerate(rows):
         result = certify(row)

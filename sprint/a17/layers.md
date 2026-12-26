@@ -31,7 +31,7 @@ The values coincide with the [workspace lattice lower benchmarks](../../external
 ## Upper bounds
 
 Below are the layer number densities $N$ and upper bounds on squared covering radii $R^2$.
- 
+
 | Shape | $N$ | $R^2$ at most |
 |---|---:|---:|
 | $E_8$ | 1 | 1 |

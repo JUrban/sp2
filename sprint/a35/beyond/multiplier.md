@@ -122,11 +122,11 @@ of $H$, including when the power coefficients are signed.
 
 Fix a finite stabilizer list $\mathcal M$ as in
 [the matrix graph theorem](../../a57/matrix.md), and a finite
-set $S$ of ambient labels each interlacing every listed type.
+set $S$ of ambient labels each interlacing at least one listed type.
 Use the real tensor branching hypotheses of [the matrix proof](matrix.md)
 with $p$ ambient and at most $p-1$ stabilizer rows, $n\ge2p+4$.
-Strict inequalities and a rectangular support are unnecessary for
-the signed version here. Write $K_\lambda(A)$ for the normalized
+Strict inequalities, a rectangular support and a common set of
+eligible types are unnecessary for the signed version here. Write $K_\lambda(A)$ for the normalized
 kernel with blocks
 $$
  K_\lambda(A;x,y)_{\mu\mu'}
@@ -164,45 +164,84 @@ By orthogonality the result is $z^T D^W_{\nu\lambda}z$, which is
 nonnegative by the sampling argument above. This proof uses no
 simultaneous choice of signs.
 
-Take a positive definite real symmetric $Y$ with unit diagonal,
-$L_{\nu\lambda}=D^W_{\nu\lambda}\circ Y\succeq0$ and positive
-$v_\lambda$ on $S$. Use $N=\sum v_\lambda^2$,
-$B=\sum\sqrt{D_\lambda}v_\lambda$ and put
+## Varying type sets and matrix weights
+
+We allow arbitrary stabilizer multiplicity spaces $U_\mu$.
+Use the full fiber $\bigoplus E_\mu\otimes U_\mu$ and interpret
+$A_{\mu\mu'}$ in the definition of $K_\lambda(A)$ as a matrix
+block tensoring the indicated spherical coefficient. The product
+$D\circ A$ scales each full matrix block by $D_{\mu\mu'}$.
+It preserves positivity for positive semidefinite $D$ by the
+Schur product theorem after repeating its rows and columns.
+Equation (5) holds blockwise, and orthogonality gives the ordinary
+Hilbert–Schmidt inner product of the coefficient matrices at
+equal ambient labels. This is the normalization of
+[the matrix proof](matrix.md).
+
+Let $I_\lambda$ consist of all types occurring at $\lambda$.
+On $\bigoplus_{\mu\in I_\lambda} U_\mu$ use **any** real positive
+definite symmetric matrix $Y_\lambda$ of Hilbert–Schmidt norm one.
+Extend by zero on the missing types. Put
+$$
+ L_{\lambda\nu}=D^W_{\lambda\nu}\circ Y_\nu,\qquad
+ A_{\lambda\nu}=\sqrt{D_\lambda D_\nu}
+    \sum_\mu\frac{\operatorname{tr}
+          ((Y_\lambda)_{\mu\mu}(Y_\nu)_{\mu\mu})}{d_\mu}.
+$$
+Each $L_{\lambda\nu}$ is positive semidefinite supported on
+the common types. It need not equal $L_{\nu\lambda}$.
+The real scalar matrix $A$ is symmetric with nonnegative entries
+and positive diagonal. By orthogonality of distinct stabilizer
+embeddings, the squared diagonal norm of
+$K_w=\sum_{\lambda\in S} w_\lambda K_\lambda(Y_\lambda)$
+is $w^TAw$, whereas its integrated squared norm is $w^Tw$.
+
+For $v>0$ on $S$ set $N=\sum v_\lambda^2$ and put
 $$
 \begin{aligned}
- P&=\frac{B^2}{N}
-     \frac{\sum_\mu 1/d_\mu}{\operatorname{tr}(Y^2)},\\
- q_W&=\min_{z_\lambda^T Y z_\lambda=1}
+ P&=v^T A v/N,\\
+ q_W&=\min_{z_\lambda^T Y_\lambda z_\lambda=1}
  \frac1N\sum_{\lambda,\nu\in S}v_\lambda v_\nu
- \sqrt{(z_\lambda^TL_{\nu\lambda}z_\lambda)
+ \sqrt{(z_\lambda^TL_{\lambda\nu}z_\lambda)
        (z_\nu^TL_{\nu\lambda}z_\nu)} .
 \end{aligned}
 $$
-The sum is over ordered pairs, including loops.
-For $-1<c<q_W$ with $W(t)\le c$ for $-1\le t\le s$ we get
+Each $z_\lambda$ uses only its eligible coordinates, so the
+minimization is compact. The sum is over ordered pairs, including
+loops. For $-1<c<q_W$ with $W(t)\le c$ for $-1\le t\le s$ we get
 $$
  A(n,s)\le \frac{1-c}{q_W-c}P . \tag{6}
 $$
+
 The universal and row-dependent lower estimates on the projected
-objective apply as before. Indeed take $K=\sum v_\lambda K_\lambda(Y)$.
-By orthogonality the price is $P$. Restrict the minimizing vectors
-in $q_W$ to a common vector. The resulting generalized Rayleigh
-minimum is at most the ratio obtained by taking the trace against $Y$
-in numerator and denominator, namely
+objective apply as before. Indeed take $K=K_v$, of price $P$.
+At each $\lambda$, draw a unit eigenvector $e$ of $Y_\lambda$
+of eigenvalue $y$ with probability $y^2$, using a fixed orthonormal
+eigenbasis. Then $z_\lambda=e/\sqrt y$ is admissible and
+$\mathbb E z_\lambda z_\lambda^T=Y_\lambda$.
+The two factors under each square root have equal expectation,
+since
 $$
- \frac{\sum_{\lambda,\nu}v_\lambda v_\nu
-                \operatorname{tr}(Y L_{\nu\lambda})}
-      {N\operatorname{tr}(Y^2)}
+ \operatorname{tr}(Y_\lambda L_{\lambda\nu})
+       =\operatorname{tr}(Y_\nu L_{\nu\lambda})
+$$
+by (5). By Cauchy–Schwarz,
+$$
+ q_W\le\frac{\sum_{\lambda,\nu}v_\lambda v_\nu
+                \operatorname{tr}(Y_\lambda L_{\lambda\nu})}{N}
      =\overline W
 $$
-by (5). In particular $q_W\le1$.
+by (5) and integration. In particular $q_W\le1$.
 
-For completeness repeat the fixed-point step of
+## Proof of the mixed bound
+
+Adapt the fixed-point step of
 [the matrix graph theorem](../../a57/matrix.md).
 Let
 $$
- a_\lambda=1+c+\frac{(q_W-c)N\sqrt{D_\lambda}}{Bv_\lambda},\qquad
- T_\lambda(w)=\min_{z^T Yz=1}\sum_{\nu\in S}
+ a_\lambda=1+c+\frac{(q_W-c)N(Av)_\lambda}{(v^T A v)v_\lambda},
+ \qquad
+ T_\lambda(w)=\min_{z^T Y_\lambda z=1}\sum_{\nu\in S}
              w_\nu z^T L_{\lambda\nu}z .
 $$
 For $\epsilon>0$ the map on the unit simplex with coordinates
@@ -218,23 +257,27 @@ Take a convergent subsequence of the fixed points as $\epsilon$
 decreases to zero. Since $R\ge1$ this gives a nonzero $w\ge0$ with
 $$
  \sum_{\nu\in S} w_\nu L_{\lambda\nu}
- \succeq (a_\lambda-1) w_\lambda Y .
+ \succeq (a_\lambda-1) w_\lambda Y_\lambda .
 $$
+This holds on the eligible coordinates, hence also on the entire
+fiber of multiplicities since the missing rows and columns are zero.
 
-Now $K_w=\sum w_\lambda K_\lambda(Y)$ is positive semidefinite.
+Now $K_w$ is positive semidefinite.
 By (5), $(W(t)-c)K_w$ is a sum of Gram kernels, including the terms
 outside the support. Its integrated inner product with $K_w$ is at
 least
 $$
- \operatorname{tr}(Y^2)\frac{(q_W-c)N}{B}
- \sum_{\lambda\in S}\frac{\sqrt{D_\lambda}w_\lambda^2}{v_\lambda}
- \ \ge\
- \operatorname{tr}(Y^2)\frac{(q_W-c)N}{B^2}
-                   \left(\sum_\lambda\sqrt{D_\lambda}w_\lambda\right)^2
+ \frac{(q_W-c)N}{v^TA v}
+ \sum_{\lambda\in S}\frac{(Av)_\lambda w_\lambda^2}{v_\lambda}
+ \ \ge\ \frac{(q_W-c)N}{v^TA v}\, w^TA w .
 $$
-by Cauchy–Schwarz. On the diagonal this inner product is
-$(1-c)(\sum_\lambda\sqrt{D_\lambda}w_\lambda)^2\sum_\mu 1/d_\mu$.
+The last inequality uses nonnegativity of the entries of $A$,
+pairing the two orientations by arithmetic-geometric means.
+On the diagonal this inner product is $(1-c)w^TA w$.
 Use the same signed-measure test as for a single type to get (6).
-When $W(t)=t$ and simultaneous positive signs are available,
-$L_{\lambda\nu}=C_eYC_e$ on each edge. This recovers the
-mixed inequality used in [the upper construction](mixture.md).
+
+When $W(t)=t$, all types are common of multiplicity one,
+$Y_\lambda=Y/\|Y\|_{\rm HS}$ with $\operatorname{diag}Y=1$,
+and simultaneous positive signs are available,
+$L_{\lambda\nu}=C_eYC_e/\|Y\|_{\rm HS}$ on each edge. The formula
+recovers the mixed inequality used in [the upper construction](mixture.md).

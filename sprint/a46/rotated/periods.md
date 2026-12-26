@@ -48,3 +48,7 @@ $$
 In fact the horizontal intersection consists of the integral vectors of even total sum with even sum on every internal four-set. Comparing two four-sets differing in a single position forces all seven internal entries to have the same parity. The total sum condition gives the same parity for $x$. Conversely each such vector belongs to every required intersection. The shortest nonzero periods therefore have length two, with precisely sixteen vectors of that length.
 
 The horizontal intersection just obtained is forced in every row pattern on this common grid. Each frame $U$ is half-integral orthogonal with row and column sums integral. In its coordinates the eight-dimensional vector $\mathbf1$ is integral with squared norm eight and hence even coordinate sum. It is a period of either $E_8$ choice. The vectors $2e_i$ in all eight coordinates are periods for the same reason.
+
+## Finite check
+
+Run `venv/bin/python -B sprint/a46/rotated/check.py` at repository root for the [integer residue check](check.py). It works modulo the horizontal periods $2\mathbb Z^8$ in doubled coordinates. For $Q_S E_-$ include the image of the source period lattice as well as the images of point representatives, since $Q_S$ can send a source period to the indicator of $S$ modulo $2\mathbb Z^8$. The [output](check.log) verifies both period calculations and checks the cross-row gaps for one transition, which gives the others by coordinate permutation.

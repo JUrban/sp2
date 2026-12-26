@@ -161,8 +161,8 @@ weight-four contacts then have zero average over signs, hence are
 equalities. As in §1 they give $A_h=0$ and a common horizontal shift
 $a_p$ on sheet $p$. In 13D all mixed contacts are equalities as well,
 by averaging over word pairs and both step signs, using balance and
-$A_h=0$. In 14D the binary–binary nearest edges average to zero:
-the partners of each word are given by the same weight-three differences,
+$A_h=0$. In 14D the binary–binary nearest edges average to zero because
+the partners of each word use the same weight-three differences,
 horizontal signs are free, the three incident directions balance at each
 binary sheet and their global second moment is isotropic. These edges
 are thus also equalities.
@@ -468,7 +468,7 @@ $$
       \sum_{j\in S}\sigma_j u_{d,j}
 $$
 take the coefficient of $\sigma_i$ by averaging against that sign.
-The right side gives zero: deleting $i$ from the four-set leaves
+The right side gives zero since deleting $i$ from the four-set leaves
 a three-set, neither a singleton nor its complement in $S$. This
 contradicts activity of $i$. Thus property 2 holds for each bank.
 

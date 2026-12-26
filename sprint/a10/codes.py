@@ -71,6 +71,9 @@ def cubes():
     julin = words | {4095 ^ x for x in words}
     assert len(julin) == 144
     assert len(four_graphs(12, julin)) == 495
+    core = [w for w in julin if w < 2048 and w.bit_count() != 10]
+    assert len(core) == 71 and max(w.bit_count() for w in core) == 6
+    four_graphs(11, core)
 
     def syndrome(x):
         val = 0

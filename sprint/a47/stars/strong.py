@@ -1,10 +1,11 @@
-"""Finite tests for the seedless E6/E7 degree caps 37 and 62."""
+"""Finite tests for the seedless E6/E7 degree caps 38 and 64."""
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations
 from pathlib import Path
 import sys
 import sympy as sy
+import ppl
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "a48"))
 from exceptional import Shell, bits, dot, mask
@@ -17,8 +18,8 @@ if not __debug__:
 class Strong(Shell):
     def __init__(self, n):
         super().__init__(n)
-        self.B = {6: 37, 7: 62}[n]
-        self.a, self.b = {6: (21, 8), 7: (23, 20)}[n]
+        self.B = {6: 38, 7: 64}[n]
+        self.a, self.b = {6: (21, 7), 7: (23, 20)}[n]
 
     def starts(self, choices, first=False):
         for t in super().starts(choices, first):
@@ -38,16 +39,24 @@ class Strong(Shell):
             W = self.hood(Z)
             if W.bit_count() > self.B+4:
                 continue
-            assert W.bit_count() == self.B+4
+            assert W.bit_count() == (41 if self.n == 6 else 66)
             assert all((self.A[i] & Z).bit_count() == 3 for i in bits(Z))
-            D = W ^ Z
-            assert min((self.A[i] & ~W).bit_count() for i in bits(D)) >= 4
-            assert sum((self.A[i] & Z).bit_count() == 4 and
-                       (self.A[i] & ~W).bit_count() == 4 for i in bits(D)) == 1
-            g = sum((self.A[i] & Z).bit_count() == 4 for i in bits(D))
-            assert 1 <= g <= 4
-            counts[g] += 1
-        print("Quadruples through 0 by common neighbors", counts)
+            if self.n == 6:
+                weak = mask(i for i in bits(self.U ^ Z)
+                            if (self.A[i] & ~W).bit_count() < 6)
+                assert weak & ~W == 0
+                for i in bits(weak):
+                    assert (self.A[i] & ~W).bit_count() == 4
+                    assert (self.A[i] & Z).bit_count() >= 3
+                    assert (self.A[i] & weak).bit_count() <= 4
+            else:
+                weak = mask(i for i in bits(self.U ^ Z)
+                            if (self.A[i] & ~W).bit_count() < 7)
+                assert weak.bit_count() <= 4
+                assert sum((self.C[i] & ~W).bit_count() <= 5
+                           for i in bits(self.U ^ Z)) <= 1
+            counts[weak.bit_count()] += 1
+        print("Quadruples through 0 by candidate count", counts)
 
     def components(self):
         for size in (2, 3):
@@ -58,36 +67,68 @@ class Strong(Shell):
                 if size == 3:
                     assert boundary-1+self.d-3-overlap > self.B
                 elif self.n == 6:
-                    assert boundary+self.d-1-overlap > self.B
+                    assert boundary == 29 and overlap <= 10
+                    assert boundary+self.d-overlap > self.B
+                    assert 7*116-12*38 == 116+12*20
                 else:
                     assert boundary == 47 and overlap <= 16
-                    assert boundary+self.d-overlap > self.B
-                    assert (5*47)**2 > self.B*(5*47+20*32)
+                    assert (6*47)**2 > self.B*(6*47+30*32)
             print("Components", size, sorted(tests))
-        # R, S are doubled roots. The d transverse vectors below are 4u,
-        # with both signs of each of the d/2 lines included.
-        r = self.R[0]
-        u = [tuple(2*b-a for a, b in zip(r, self.R[i])) for i in bits(self.A[0])]
-        for v in self.R:
-            for j in range(8):
-                assert (self.n-1)*sum(dot(t, v)*t[j] for t in u) == (
-                    3*self.d*(8*v[j]-r[j]*dot(r, v)))
-        k = self.b+1
-        a = F(self.n-4, self.n+2)
-        error = F(1, 10**6)
-        ceiling = self.d*k+self.d*k*(k-1)//2 - F((k*self.d)**2, self.B)
+        self.overlap_faces(False)
         if self.n == 6:
-            # At t < -0.715 two lists are disjoint.
-            assert 6*F(285, 1715)+error < 1
-            assert F(57, 100)*7*(1+6*(a+error)) < F(316, 100)**2
-            assert 10+8*(14*a-F(316, 100))-14*error > ceiling/2
-            gamma = F(965, 100)
-            assert gamma*F(965, 1000)*F(1715, 1000) < 16
+            self.overlap_faces(True)
+        k, z, r = (8, 6, 3) if self.n == 6 else (11, 8, 2)
+        edges = ((r-1)*k*k)//(2*r)
+        assert k <= self.b+1-(10 if self.n == 7 else 0)
+        assert (k*self.d)**2 > self.B*(k*self.d + z*k*(k-1)+(self.d-2*z)*edges)
+
+    def overlap_faces(self, pair):
+        T = 1 | (1 << next(bits(self.A[0]))) if pair else 1
+        W = self.hood(T)
+        threshold = 10 if pair else (7 if self.n == 6 else 9)
+        V = [ppl.Variable(i) for i in range(8)]
+        P = ppl.C_Polyhedron(8, "universe")
+        for v in V:
+            P.add_constraint(v <= 4)
+            P.add_constraint(v >= -4)
+        P.add_constraint(V[6]+V[7] == 0)
+        if self.n == 6:
+            P.add_constraint(V[5] == V[6])
+        for i in bits(W):
+            u = sum(a*v for a, v in zip(self.R[i], V))
+            if T >> i & 1:
+                P.add_constraint((u <= 2) if self.n == 6 else (3*u <= 8))
+            else:
+                P.add_constraint(u <= 4)
+        faces = {}
+        for vertex in P.minimized_generators():
+            assert vertex.is_point()
+            d = int(vertex.divisor())
+            assert 0 < d <= 10**6
+            w = tuple(F(int(x), d) for x in vertex.coefficients())
+            tight = mask(i for i in bits(W ^ T) if dot(w, self.R[i]) == 4)
+            if tight.bit_count() >= threshold:
+                faces.setdefault(tight, []).append(w)
+        low = {}
+        for S, vertices in faces.items():
+            u = min(vertices, key=lambda x: dot(x, x))
+            assert dot(u, u) == 8
+            assert all(dot(w, u) >= 8 for w in vertices)
+            low[S] = u
+        assert len(low) == 12
+        assert all((x & y).bit_count() < threshold for x, y in combinations(low, 2))
+        if pair:
+            assert all(dot(low[x], low[y]) == -5
+                       for x, y in combinations(low, 2) if not x & y)
         else:
-            gamma = F(89, 10)
-            assert gamma*F(4, 3)*2 < 24
-        assert gamma*(1-a)**2*(F(k*k, self.n)-k)-k*(k-1)*error > ceiling
-        print("Singleton count", k, "deficit ceiling", ceiling)
+            t = F(2) if self.n == 6 else F(8, 3)
+            assert all(dot(u, self.R[0]) == t for u in low.values())
+            assert all(dot(u, v) == t or abs(dot(u, v)-t) >= 1
+                       for u, v in combinations(low.values(), 2))
+            size = 3 if self.n == 6 else 2
+            assert all(any(dot(u, v) != t for u, v in combinations(C, 2))
+                       for C in combinations(low.values(), size))
+        print("Pair" if pair else "Singleton", "faces", len(low), "at", threshold)
 
     def spreading(self):
         marked = self.C[0]
@@ -106,10 +147,9 @@ class Strong(Shell):
         print("Spreading rounds", rounds, "degree", degree)
 
 
-def cases(s, refined=False):
+def cases(s, weak_cap=3):
     d, B = s.d, s.B
-    v = d//2-3
-    for g in range(2 if refined else 4):
+    for g in range(weak_cap+1):
         for h in range(4):
             for t in range(h+1):
                 if s.n == 6 and h-t >= 2 and 43-g > B+h:
@@ -117,9 +157,12 @@ def cases(s, refined=False):
                 for l in range(t, d-g+1):
                     k = d-l
                     e = B+h-d-1+g
-                    c = B+(0 if refined else 2)-d+t-g
-                    demand_l = v*l + 3*t + g*max(0, l-d//2)
-                    demand_k = (8*k+g if refined else v*k+2*g) + t*max(0, k-d//2)
+                    c = B+weak_cap-1-d+t-g
+                    demand_l = (d//2-weak_cap)*l + weak_cap*t + g*max(0, l-d//2)
+                    if weak_cap == 4:
+                        assert s.n == 6
+                        demand_l += max(0, l-t-9)
+                    demand_k = (d//2-3)*k + 2*g + t*max(0, k-d//2)
                     yield (g, h, t, k), e, c, demand_l, demand_k
 
 
@@ -163,8 +206,8 @@ def six(s):
     assert count == 2**20
     print("E6 profiles", len(profiles))
 
-    def feasible(refined):
-        params = list(cases(s, refined))
+    def feasible(weak_cap):
+        params = list(cases(s, weak_cap))
         found = set()
         for k, degrees in profiles:
             low = sorted(list(degrees)+[1]*(20-k), reverse=True)
@@ -172,44 +215,62 @@ def six(s):
             for p, e, c, a, b in params:
                 if p[-1] == k and sum(low[:e]) >= a and sum(high[:c]) >= b:
                     found.add(p)
+        print("E6 weak cap", weak_cap, "candidate parameters", len(found))
         return found
 
-    valid = feasible(False)
-    print("E6 candidate parameters", len(valid))
-    assert all(g < 3 and k >= 9 and (t < 3 or (g == 2 and k >= 10))
-               for g, h, t, k in valid)
+    # A weak q with four good contacts, adjacent to a marked bad p with
+    # h <= 3, requires t = 3 at p. This fact is used in cases(s,4).
+    for T in reps(s, 4):
+        W = s.hood(T)
+        assert all((s.C[j] & ~W).bit_count() >= 4 for j in bits(s.U ^ T))
+    for size in (4, 3):
+        exterior(s, size, True, None)
+        exterior(s, size, False, feasible(size))
+    assert not feasible(2)
 
-    # At a weak q with two or three aligned good contacts T, try the
-    # marked neighbor p as label j. Count possible marked source rows.
-    for size in (2, 3):
-        tests = Counter()
-        candidates = (1 | mask(X) for X in combinations(range(1, len(s.R)), size-1))
-        for T in s.reps(candidates, 1):
-            W = s.hood(T)
-            if W.bit_count() > s.B+size:
-                continue
-            for point in s.reps((1 << i for i in bits(s.U ^ T)), T):
-                j, = bits(point)
-                g = (s.A[j] & T).bit_count()
-                V = W | s.C[j]
-                outside = list(bits(s.U ^ V))
-                rows = [s.C[i] & ~V for i in bits(s.A[j])]
-                for t in range(4):
-                    if t > (s.C[j] & ~W).bit_count():
+
+def reps(s, size):
+    candidates = (1 | mask(X) for X in combinations(range(1, len(s.R)), size-1))
+    return s.reps((T for T in candidates if s.hood(T).bit_count() <= s.B+size), 1)
+
+
+def exterior(s, size, four, valid):
+    # At a weak q try its good contacts T and marked neighbor j. Bound
+    # the number of common marked neighbors, retaining all forced absences.
+    tests = Counter()
+    for T in reps(s, size):
+        W = s.hood(T)
+        for point in s.reps((1 << i for i in bits(s.U ^ T)), T):
+            j, = bits(point)
+            g = (s.A[j] & T).bit_count()
+            V = W | s.C[j]
+            outside = list(bits(s.U ^ V))
+            for t in range(5 if four else 4):
+                if t > (s.C[j] & ~W).bit_count():
+                    continue
+                if four:
+                    if t < 3 or g < 3:
                         continue
-                    target = [k for u, _, r, k in valid if g == u and r == t]
-                    limit = s.B+size-V.bit_count()+t
-                    if limit < 0 or not target:
+                    target = 12
+                else:
+                    candidates = [k for u, _, r, k in valid if g == u and r == t]
+                    if not candidates:
                         continue
-                    assert limit <= len(outside)
+                    target = min(candidates)
+                limit = s.B+size-V.bit_count()+t
+                if limit < 0:
+                    continue
+                assert limit <= len(outside)
+                for absent in combinations(bits(s.C[j] & ~W), t):
+                    X = mask(absent)
+                    rows = [s.C[i] & (~V | X) for i in bits(s.A[j] ^ X)]
                     for labels in combinations(outside, limit):
                         added = mask(labels)
-                        upper = sum((row & ~added).bit_count() <= 3 for row in rows)
-                        assert upper < min(target)
+                        upper = sum((row & ~added).bit_count() <= (4 if four else 3)
+                                    for row in rows)
+                        assert upper < target
                         tests[upper] += 1
-        print("E6 exterior tests by upper bound, size", size, sorted(tests.items()))
-    assert not feasible(True)
-    print("E6 refined cases excluded")
+    print("E6 exterior tests, size", size, "four omissions", four, sorted(tests.items()))
 
 
 if __name__ == "__main__":

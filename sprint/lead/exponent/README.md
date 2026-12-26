@@ -165,3 +165,34 @@ In fact the minimum is attained at $s(0)$ since $P_\epsilon$ is increasing and $
 ## 5. Reconstruction on one interval
 
 We use the tilted form of PW §6, developed in [the reconstruction note](../../a04/tilted.md), with a single estimate covering the whole required interval. Take any $u\in[-\epsilon/2,3/4]$. Integrate $H(w)/(w-u)$ on the strip from $-\epsilon$ to $1$, with the right boundary upward and the left downward. By (3) and §4, the left integral, the subtracted constant on the right, and the part of the right integral with $x>x_*$ are each $O_\epsilon(e^{-.51m\epsilon^2})$ in modulus. The horizontal closures vanish as before.
+
+For each $0\le x\le x_*$ on the right, move the integral of $W(w)e^{m F_x(w)}/(w-u)$ to the line $s(x)-1/m$ if $s(x)<u$, and to $s(x)+1/m$ otherwise. Both lines are in the analytic enlargement for large $m$. In this individual shift only $W$, $F_x$ and the pole occur. We cross the pole precisely when $s(x)<u$. The distance to the pole on the new line is at least $1/m$. The bounded horizontal derivative of $F_x$, (6), and Gaussian decay of $W$ give an absolute bound $O(m)e^{mF_x(s(x))}$ on each shifted integral. These integrals depend measurably on $x$. Integrate the resulting identity using (7). By Cauchy's formula,
+$$
+ H(u)=W(u)\int_{\{0\le x\le x_*:\ s(x)<u\}}e^{mF_x(u)}d\nu(x)
+       +O_\epsilon(m)e^{-.509m\epsilon^2}.
+$$
+By crossing the left side equals $W(u)e^{mD_\epsilon(u)}R(1/Z(u))$. Divide by the common factor. For the residue integral, $Z(u)\ge Z(s(x))$ on its range, so
+$$
+ -xZ(u)\le F_x(s(x))-D_\epsilon(s(x))\le F_x(s(x))+.501\epsilon^2.
+$$
+This avoids estimating how close a saddle may come to the pole. Equations (7) and (8) now give, uniformly in $u$,
+$$
+ R(1/Z(u))\le e^{-.007m\epsilon^2}
+$$
+eventually.
+
+The interval of $t=1/Z(u)$ runs from $t_2=1/Z(3/4)=1/(3(\sqrt2-1))<1$ to $t_1=1/Z(-\epsilon/2)$. For $t\le t_2$,
+$$
+ R(t)\le G(1/t_2)=t_2^m+R(t_2)
+$$
+by monotonicity of $G$. For $t\ge t_1$, $qt\ge1+.3\epsilon$, since $q\ge p-\epsilon/10$ and $Z(-\epsilon/2)\le p(1-\epsilon/2)+5\epsilon^2$ by Taylor's theorem. The bound by $I_+$ from §1 handles this last range. This contradicts the normalized supremum one, proving the operator theorem.
+
+## 6. Density
+
+Apply the theorem with unit entries to growing period boxes of a periodic packing, divide by the number of centers and pass to the limit as in [the arc estimate](arc.md). The per-center off-diagonal sum $f(t)$ satisfies $t^mf(t)\le(m(p-\delta)/(\pi r^2))^m$. As $t\downarrow0$, $t^m f(t)$ tends to the number density $\rho$, by periodization of the Gaussian (or Riemann sums). Multiplying by the volume of a radius-$r/2$ ball gives
+$$
+ \Delta_n\le \frac{(m(p-\delta)/4)^m}{\Gamma(1+m)} .
+$$
+The passage from periodic packings to this supremum is at fixed dimension. Count centers in large cubes of side $S$ and repeat each cube with period $S+r$. The resulting number-density bound in every cube differs by the factor $(1+r/S)^n$ from the periodic bound. Cover a ball of radius $L+r/2$ by the cubes meeting it in a grid of mesh $S$. First let $L$ tend to infinity and then $S$ tend to infinity. This also covers the occupied volume inside the radius-$L$ ball since every intersecting packing ball has center within radius $L+r/2$.
+
+Finally Stirling's formula and $-\log(1-\delta/p)\ge\delta/p$ give the claimed exponent since $2p\log 2<1$.

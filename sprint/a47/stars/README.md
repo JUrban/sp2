@@ -1,5 +1,7 @@
 # Independent audit of the defect-degree density argument
 
+**Extension.** [The stronger theorem](strong.md) proves the same sharp density and average error bounds at bad degree 37 for $E_6$ and 62 for $E_7$, retaining tolerance $10^{-36}$ and the radius $3/2$. Run `taskset -c 9 venv/bin/python sprint/a47/stars/strong.py` from the repository root. See [the replay](strong.log).
+
 I checked [a48/density.md](../../a48/density.md) through `1f476d0`, with close-defect limits **19, 36, 61**. I find no gap in those sufficient conditions. The sharp quantities here are the resulting densities. The degree threshold 17 in dimension five for *containment with an exact triangle* is a different sharp statement. None of this identifies optimal degree thresholds for density.
 
 Run [replay.sh](replay.sh) from the repository root for the original Fourier and graph checks and the main a11 dependencies. [The replay](replay.log) passed. Run [updates.sh](updates.sh) for the later exceptional, source and cross checks. [These also passed](updates.log). The separate checks below use standard Python except for SymPy in the Sturm check.

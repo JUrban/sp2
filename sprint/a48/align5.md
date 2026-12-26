@@ -50,3 +50,21 @@ Each component of selected steps now lies in a single lattice. Inside its lattic
 At any lattice vacancy relative to this component consider its occupied shell labels. They induce minimum graph degree eight because each occupied neighbor already lacks the vacancy. An adjacent pair has just five common graph neighbors, so at least $8+8-5=11$ shell labels are occupied. Each occupied site accounts for at most five vacancies. Counting incidences in balls with the fixed-width boundary error shows that each component has lower number density at least $(11/16)/2$. Two components would give lower number density at least $11/16$, exceeding the [integration bound](cross.md) $7/(2\operatorname{vol}(B_1))=105/(16\pi^2)$. This proves the theorem.
 
 Run `venv/bin/python sprint/a48/align5.py` from the repository root with assertions and pplpy. See the [recorded output](align5.log).
+
+## What happens to nearest assignments
+
+The [earlier nearest-assignment argument](../a11/extension.md) at four omissions cannot extend unchanged. At **five omissions** the entire packing need not admit an injective assignment to nearest positions of this lattice, even with a common frame on $A$ and even under periodicity. The bound of four omissions is therefore optimal for that specific assignment property.
+
+Delete the following 19 sites of $D_5$ and insert the pair $\pm3e_1/4$.
+$$
+ \{0,\pm2e_1\}\ \cup\ \{\pm e_1\pm e_j:2\le j\le 5\}.
+$$
+The inserted pair has separation $3/2$. Every other lattice position of norm at least two apart from $\pm2e_1$ has either absolute first coordinate at most one, giving squared distance at least $4+9/16-3/2>2$ from the pair, or squared norm at least six. In the latter case the triangle inequality suffices. The undeleted roots are perpendicular to $e_1$, so also give separation. Both inserted sites have **the same unique nearest lattice position**, the origin. Indeed the squared distances to roots are at least $2+9/16-3/2>9/16$, and all longer nonzero lattice vectors give distance at least $2-3/4$.
+
+Let $A$ be the remaining lattice sites. In the sumsets of the displayed deletion and the 40 roots, the counts outside the deletion of multiplicities $1,2,3,5$ are $128,8,112,24$ respectively and no others occur. This is the [short enumeration](nearest5.py), with [recorded output](nearest5.log). Hence every site of $A$ loses at most five prescribed neighbors. Repeating at periods $20\mathbb Z^5$ keeps changes disjoint and the same count. The construction has density strictly below $1/2$ and does not disprove the upper density or equality claim at five omissions.
+
+## Qualitative stability of the common charts
+
+For any fixed $L,\delta>0$ the theorem implies a uniform positive tolerance for the following local conclusion. If $A$ has 35 prescribed neighbors per site at that tolerance, every ball of radius $L$ centered at a member $p$ of $A$ admits a common chart to error $\delta$. All sites of $A$ in the ball lie within $\delta$ of positions of the lattice centered at $p$ in its given frame. All their prescribed root systems agree with that of $p$ up to an orthogonal map of operator difference at most $\delta$ from the identity. Also every point of space lies within three of $A$.
+
+Indeed take a contrary sequence with errors tending to zero. For the chart assertion center the sequence at the violating member of $A$. For the distance assertion center at a point at distance three using nonemptiness and continuity. Pass to a pointed limit with labels and frames by local packing bounds and diagonal extraction. Selected lists persist and the limiting subset is nonempty. The common lattice theorem applies. Agreement in that lattice contradicts the chart violation since every bounded sequence of offending sites has a subsequence converging with frames. The distance violation contradicts the upper bound $\sqrt{5/4}+\sqrt2<3$ from the lattice covering radius and the occupied-neighbor property.

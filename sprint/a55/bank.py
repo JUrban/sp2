@@ -7,7 +7,7 @@ import sys
 from math import factorial
 
 here = Path(__file__).resolve().parent
-sys.path.insert(0, str(here.parent / "a52"))
+sys.path.append(str(here.parent / "a52"))
 from enclose import I, Interval, S, pi
 
 if not __debug__:

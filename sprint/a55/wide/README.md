@@ -2,6 +2,20 @@
 
 I find the two gains at dimension $10^{11}$ and all fourteen subsequent entries of [a52/lower](../../a52/lower/README.md) at commit `8f45821` supported by the argument. This is a mathematical review and independent numerical verification. The scripts use Arb through python-flint. They do not formally verify the proof. I also ran the four supplied integer scripts successfully.
 
+## Subsequent improvements
+
+These use the same crossing identity and the same normalization as the audited argument. Write $\beta=\tfrac12\log_2(2\pi/e)$ and let $\Delta_n$ denote the unrestricted packing density. Each listed gain is a lower bound on $-\log_2(\Delta_n)/n-\beta$, valid from the indicated integer dimension onward.
+
+| Minimum dimension | Gain | Proof |
+|---:|---:|---|
+| $4\cdot10^9$ | $5.963\cdot10^{-9}$ | [Polynomial window and signed central integral](disc/README.md) |
+| $4.5\cdot10^9$ | $8.867\cdot10^{-9}$ | [Split primal mass on both rays](window/README.md) |
+| $5\cdot10^9$ | $2.4386\cdot10^{-8}$ | [Signed connector integral](laplace/signed.md) |
+| $5.4\cdot10^9$ through $2\cdot10^{13}$ | 19 gains from $1.7292\cdot10^{-8}$ to $2.154429\cdot10^{-6}$ | [Variable local displacement](laplace/contour.md) |
+| $9\cdot10^9$ through $2\cdot10^{12}$ | 10 gains using only classical code bounds | [Second table](laplace/contour.md) |
+
+The basic [local displacement construction](notch.md) uses an analytic correction, a short displaced contour segment, and a signed pole comparison. Its first version uses [two-sided product packets](reduced.md). The stronger versions use a [radial Laplace packet](laplace/README.md) and a [dual envelope](envelope.md) valid from $m=n/2=2\cdot10^9$. Each note gives its own replay instructions.
+
 ## Checks specific to this step
 
 * The four-pair geometry is [the same](../detour.md) except for the left extension. Its additional width preserves the small-height $56$ bound and gives $|\tan(\pi s)|<.001$ at real parts in $[-d,0]$, enough for the large-height proof. Through height $1.95$ the extension is clear of the poles and cuts by $2\cosh(1.95\pi)<\cosh(\pi Y_0)$. For the new tilt one can write the rational part as $-Kd^2+K^2d^{5/2}/(K\sqrt d+z)$. The constant on each vertical and the monotone real part of its summand give exactly the sign required for every retained height. On the right half the extra second derivative costs less than $b$. On the left half the weaker bound $.0002$ fits the upper curvature slack $(2.5-T^2)/2$. The loss $327b$ in descent remains valid, including on $s<0$.

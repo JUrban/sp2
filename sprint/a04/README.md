@@ -2,6 +2,7 @@
 
 ## Main results
 
+* [The sheared packet](shear.md) reaches $D=2.4156$ and supplies the packet input at $Y_0=2.5151$. Replay with `taskset -c 0 venv/bin/python sprint/a04/shear.py` using the thread settings below. This uses a different packet from the earlier shell comparisons. For this shear the periodic lower bound has $h=(2D-1+\ell)/4$ and $h=1$ at $D=2.4$.
 * [The angular identity](angle.md#an-exact-triangle-bound) controls a Gaussian sum on three points by the exact determinant. The proof averages translations of the kernel matrices. This underlies my packet estimate and the subsequent [path bound](../a14/duplicate.md) and [completed-square argument](../a26/README.md).
 * [The periodic lower bound](limits.md#a-density-lower-bound-for-the-absolute-four-point-sum) shows why improving the absolute-overlap method past $D=\sqrt{15}$ requires a new density estimate. Using a periodic pair cloud and positive Fourier coefficients, it gives $S_4\ge\rho^3(t\ell h)^{-m}$.
 * [The shell obstructions](limits.md) quantify the best possible tuning of the classical spherical rate and the one-row rate in the five-point comparison. The necessary thresholds are $3.8883147$ and $3.87736$ respectively. These restrictions apply to the stated shell inputs and allow new spherical-code estimates, including the three-row construction.

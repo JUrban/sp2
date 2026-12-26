@@ -1,6 +1,6 @@
 # Explicit exponential saving near the packing and kissing angles
 
-We give constants for the [exponential multiplier proof](exponential.md). The threshold dimension is unspecified.
+We give constants for the [exponential multiplier proof](exponential.md). For ratios $k/n\in[.060,.078]$ the [finite threshold proof](threshold.md) makes the endpoint inequality effective at $n\ge10^{11}$.
 
 **Theorem.** For $k/n\to\gamma\in[.060,.078]$, the endpoint inequality in that proof holds with
 $$

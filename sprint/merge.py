@@ -1,0 +1,85 @@
+"""Join the sprint witnesses, using exact decimal comparisons at every dimension."""
+import csv
+from collections import Counter
+from decimal import Decimal as D, localcontext, ROUND_FLOOR
+from hashlib import sha256
+from pathlib import Path
+from argparse import ArgumentParser
+
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+HERE = Path(__file__).resolve().parent
+BASE = HERE.parent / 'results.csv'
+FIELDS = ['dimension','density_strict_upper','proof','witness','baseline_59c8f90','improvement_factor_floor']
+
+
+def read(file,dim,val):
+    data = {}
+    with file.open() as f:
+        for r in csv.DictReader(f):
+            n=int(r[dim])
+            assert n not in data and 0<D(r[val])<1
+            data[n]=r[val]
+    return data
+
+
+def candidates():
+    yield 5,'0.504377919559698','a31/PLUS.md','a31/plus.py + a19/certify.py'
+    yield 6,'0.400308523006598','a19/README.md','a19/certify.py'
+    yield 7,'0.316173758568578','a39/README.md','a39/seven.py'
+    for folder,filename,key,value,lo,hi in (
+        ('a09','results','n','upper',9,48),
+        ('a18','results','dimension','density_upper',49,279),
+        ('a06','certificates','dimension','upper',97,4096),
+        ('lead/paths','results','dimension','upper',2000,65536),
+    ):
+        file=HERE/folder/(filename+'.csv')
+        table=read(file,key,value)
+        assert set(table)==set(range(lo,hi+1))-{8,24}
+        for n,b in table.items():
+            witness=f'{folder}/certificates/d{n}.json' if folder in ('a09','a18') else (
+                f'{folder}/blocks.csv' if folder=='lead/paths' else f'{folder}/certificates.csv')
+            yield n,b,f'{folder}/README.md',witness
+
+
+def join():
+    assert sha256(BASE.read_bytes()).hexdigest()=='3f45362463b81b45de6c32da9ff9c04d8f49b97b21d651d6ed8a97b161afbd54'
+    original=read(BASE,'dimension','density_strict_upper')
+    assert set(original)==set(range(5,4097))-{8,24}
+    best={}
+    for n,b,proof,witness in candidates():
+        assert (HERE/proof).is_file()
+        assert all((HERE/w).is_file() for w in witness.split(' + '))
+        if n not in best or D(b)<D(best[n][0]):best[n]=(b,proof,witness)
+    assert set(best)==set(range(5,65537))-{8,24}
+    with localcontext() as c:
+        c.prec=14
+        c.rounding=ROUND_FLOOR
+        for n in sorted(best):
+            b,proof,witness=best[n]
+            old=original.get(n,'')
+            if old:
+                assert D(b)<D(old), (n,b,old)
+            yield n,b,proof,witness,old,(str(D(old)/D(b)) if old else '')
+
+
+def main():
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument('--write',action='store_true',help='Replace the published merged table')
+    args=parser.parse_args()
+    file=HERE/'results.csv'
+    rows=list(join())
+    if args.write:
+        with file.open('w') as f:
+            w=csv.writer(f,lineterminator='\n')
+            w.writerow(FIELDS)
+            w.writerows(rows)
+    with file.open() as f:
+        assert list(csv.reader(f))==[FIELDS]+[list(map(str,row)) for row in rows]
+    print('Selected proofs',dict(Counter(row[2] for row in rows)))
+    for n,b,_,_,old,factor in rows:
+        if n in (5,6,7,9,16,23,39,48,96,160,279,500,1000,2000,3000,4096,10000,30000,65536):
+            print(n,b,factor)
+    print('PASS',len(rows),'strict endpoints,',sum(bool(row[4]) for row in rows),'strict improvements vs 59c8f90')
+if __name__=='__main__':main()
+

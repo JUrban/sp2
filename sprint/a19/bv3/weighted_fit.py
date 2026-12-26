@@ -178,6 +178,22 @@ def power_for(w,correction=False,shift=Q(0)):
     return answer
 
 
+def find_shift(w,c):
+    """Choose the largest hundredth keeping the shifted diagonal positive."""
+    left=0
+    right=101
+    _,_,base=polynomial(w,return_diagonal=True)
+    _,_,full=polynomial(w,return_diagonal=True,shift=Q(1))
+    while right-left>1:
+        mid=(left+right)//2
+        try:
+            positive(base+(full-base)*Q(mid,100),Q(-1),dyad(c))
+            left=mid
+        except AssertionError:
+            right=mid
+    return Q(left,100)
+
+
 def generate(n,files,points,margin,mode,correction=False,shift=Q(0),power=None):
     assert not correction or mode=="weighted"
     assert power is None or (mode=="weighted" and 1<=power<=36)
@@ -243,5 +259,11 @@ if __name__=='__main__':
     p.add_argument('--power',type=int)
     p.add_argument('--self-shift',default='0')
     args=p.parse_args()
-    rows=generate(args.n,args.files,args.points,args.margin,args.mode,args.tangent is not None,Q(args.self_shift),args.power)
-    promote(args.n,rows,args.amp,args.tangent,Q(args.self_shift))
+    if args.self_shift=='auto':
+        assert args.tangent and len(args.files)==1
+        shift=find_shift(json.loads(Path(args.files[0]).read_text()),max(args.points))
+        print('chosen shift',shift,flush=True)
+    else:
+        shift=Q(args.self_shift)
+    rows=generate(args.n,args.files,args.points,args.margin,args.mode,args.tangent is not None,shift,args.power)
+    promote(args.n,rows,args.amp,args.tangent,shift)

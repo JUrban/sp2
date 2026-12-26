@@ -23,7 +23,7 @@ def mesh(c,m):
     return np.unique(np.stack(np.broadcast_arrays(u[ok,None],v[ok,None],w),axis=2).reshape(-1,3),axis=0)
 
 class BV:
-    def __init__(self,n,d,c,kmax,reg,tm,pm,weighted=False,trim=0,power=0):
+    def __init__(self,n,d,c,kmax,reg,tm,pm,weighted=False,trim=0,power=0,penalty=0):
         assert not power or (weighted and 1<=power<=36)
         self.power=power
         self.weighted,self.trim=weighted,trim
@@ -57,7 +57,7 @@ class BV:
             off=np.where(i==j,1,np.sqrt(.5))
             self.blocks.append((sl,C,i,j,off))
             q=np.r_[q,np.where(i==j,reg,0.)]
-        q[2*d]=900
+        q[2*d]=900*(1+penalty)
         self.q=q
         tag=HERE/f'scan_{n}_{d}_{self.kmax}_{os.getpid()}.so'
         subprocess.run(['c++','-O3','-march=native','-fPIC','-shared',f'-DN={n}',f'-DD={d}',f'-DKMAX={self.kmax}',str(HERE/'scan.cpp'),'-o',str(tag)],check=True)
@@ -252,6 +252,7 @@ if __name__=="__main__":
     p.add_argument('--seed')
     p.add_argument('--weighted',action='store_true')
     p.add_argument('--power',type=int,default=0)
+    p.add_argument('--penalty',type=float,default=0)
     p.add_argument('--trim',type=int,default=0)
     args=vars(p.parse_args())
     call=[args.pop(k) for k in ('out','seed','steps')]

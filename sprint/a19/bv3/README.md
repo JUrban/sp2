@@ -130,3 +130,9 @@ For a fixed target exponent, **constrain.sh** includes the corrected cyclic expr
 ~~~sh
 taskset -c 17 ./constrain.sh 15 work/r15_14_.605.npz 12
 ~~~
+
+The optional argument `--self-shift auto` in **weighted_fit.py** finds the largest hundredth in the unit interval with a strictly positive shifted diagonal for the unscaled candidate. The final signs are rechecked after the refit. The optional `--penalty` in **discover.py** increases the numerical objective coefficient of the Gram endpoint, encouraging a higher fraction of harmonic coefficients and a larger variance correction. Neither parameter changes the verifier. For the constrained driver the final four arguments are the cosine cutoff, degree, minimum iteration count and penalty.
+
+~~~sh
+taskset -c 17 ./constrain.sh 16 work/w16_.605_p.npz 13 .625 12 10 .03
+~~~

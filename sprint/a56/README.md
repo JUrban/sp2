@@ -82,3 +82,21 @@ venv/bin/python sprint/a56/search.py 799 580 740 $(seq 580 739) --extra-second 4
 venv/bin/python sprint/a56/search.py 799 740 900 $(seq 740 899) --extra-first -4125 --bits 128
 venv/bin/python sprint/a56/search.py 799 740 900 900 --extra-first -4125
 ~~~
+
+### Extrapolating the root families above dimension 900
+
+The pilots at $(n,d)=(720,639)$ and $(900,799)$ have the same $n/(d+1)=9/8$. The higher-degree fits in [transfer.py](transfer.py) need no further LP. For each pilot form two increasing arrays, one with the contact threshold and all physical nodes, and one with all Fourier arguments. On each side separately identify the indices of an array of length $L$ with the equally spaced points $i/(L-1)$ of $[0,1]$.
+
+To predict at dimension $N=4.5m$ with degree $4m-1$, put $w=(m-160)/40$. With $X$ and $Y$ the corresponding arrays of the two pilots, the target length is $(1-w)|X|+w|Y|$ for the choices $m=240,280$. Evaluate both arrays on this new grid by shape-preserving cubic Hermite interpolation and take $(1-w)X+wY$ pointwise. This extrapolates the length and the positions together.
+
+We move these nodes to a nearby dimension $n$ using a second estimate, this time of the displacements at fixed degree. Let $A,B,C$ be the corresponding arrays in degree 639 at dimensions 400, 560 and 720. They have equal lengths. For $r=N/720$ and $u=(n-N)/(160r)$ form
+
+$$D=r\left(u(C-B)+\frac{u(u+1)}2(C-2B+A)\right).$$
+
+Interpolate $D$ onto the predicted grid by the same cubic rule. Add the result to the predicted positions, with the linear correction $(1-t)(c(n-N)-D(0))$ at normalized index $t$. Here $c=0.65$ on the physical side and $c=0.648$ on the Fourier side. These coefficients approximate the observed rate of motion near contact. In particular the leftmost node now moves by $c(n-N)$. Every part of this node prediction is heuristic. The rational polynomials are independently checked in full.
+
+~~~sh
+venv/bin/python sprint/a56/transfer.py 240 $(seq 901 1079)
+venv/bin/python sprint/a56/transfer.py 240 1080 --bits 96
+venv/bin/python sprint/a56/transfer.py 240 $(seq 1081 1160)
+~~~

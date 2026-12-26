@@ -100,7 +100,19 @@ def promote(n,rows,amp=None,tangent=None,shift=Q(0)):
     if tangent is not None:
         constraints=augment(constraints,[r[3] for r in rows],shift)
         gamma=np.array([float(r[-1]) for r in constraints])
-        w,est,gain=fit(n,caps,amp,gamma,float(F(tangent)))
+        if tangent=='auto':
+            assert len(caps)==1 and 0<=gamma[0]<=1
+            grid=np.r_[.74,.8,.85,.9,.93,.95,.97,.98,.99,.995,.998,1.]
+            w,est,gain=fit(n,caps*len(grid),amp,gamma,grid)
+            costs=list(map(F,w['costs']))
+            total=sum(costs)
+            # Concave in the inverse tangent. This combination can only
+            # increase the allowance. The exact checker verifies the result.
+            tangent=total/sum(d/F(t) for d,t in zip(costs,grid))
+            print('tangent',float(tangent),flush=True)
+            w['costs']=[str(total)]
+        else:
+            w,est,gain=fit(n,caps,amp,gamma,float(F(tangent)))
         w.update(correction=True,tangent=str(F(tangent)),self_shift=str(shift))
     else:
         w,est,gain=fit(n,caps,amp)
@@ -117,7 +129,13 @@ def promote(n,rows,amp=None,tangent=None,shift=Q(0)):
     assert 0<den<arb(ref.rational(str(u)))
     w.update(extra=[],upper=str(u),caps=[r[3] for r in rows],prior_counts=False,powers=[r[2] for r in rows])
     dest.parent.mkdir(exist_ok=True)
-    dest.write_text(json.dumps(w,separators=(',',':'))+'\n')
+    import fcntl
+    with (HERE/'work'/'promote.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        if dest.exists() and u>=D(ref.read(dest)['upper']): return
+        pending=HERE/f'work/pending{n}.json'
+        pending.write_text(json.dumps(w,separators=(',',':'))+'\n')
+        pending.replace(dest)
     print(n,'saved',u,flush=True)
 
 def candidate(model,c,z,t):

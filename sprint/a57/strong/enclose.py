@@ -1,0 +1,274 @@
+"""Finite cube-root estimates by weighted overlaps. Proof in README.md."""
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from check import A,H,h,R,data,ctx,read_rows,ONE,HALF,BOX,I0,T0,V0,K0
+from flint import arb_poly as Poly, fmpq as Q, fmpq_poly as QPoly
+from math import comb, factorial
+from functools import lru_cache
+
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+ctx.prec=220
+pi=R.pi()
+zero=R(0)
+goal=((2*pi).log()-1)/2
+facts=[factorial(k) for k in range(80)]
+
+def profile():
+    c=[100000,99697,71995,23801,4608,5502,0,686,179,36,35,11,0]
+    x=QPoly([0,1])
+    return sum(Q(y*comb(12,j),100000)*x**(j+1)*(1-x)**(12-j)
+               for j,y in enumerate(c))
+P=profile()
+
+def center_product():
+    # Coefficient in q^l of P(u-q)P(u+q).
+    def terms(j):
+        return QPoly([P[i]*comb(i,j) for i in range(j,len(P))])
+    out=[]
+    for l in range(0,2*len(P)-1,2):
+        out.append((l,sum((-1)**j*terms(j)*terms(l-j)
+                          for j in range(max(0,l-len(P)+1),min(l+1,len(P))))))
+    return out
+
+pairs=center_product()
+QX=QPoly([0,1])
+I=(P*P).integral()(1)
+T=(QX*P*P).integral()(1)/I
+assert R(I).overlaps(I0) and R(T).overlaps(T0)
+
+@lru_cache(None)
+def longitudinal(k):
+    # Polynomial in q for the kth centered moment of the longitudinal overlap.
+    out=QPoly()
+    for l,c in pairs:
+        f=(c*(T-QX)**k).integral()
+        out+=QX**l*(f(1-QX)-f)
+    return Poly([R(x/I) for x in out.coeffs()])
+
+def trig(b,maxk):
+    """Integral of y^k(cos(pi*y)-cos(pi*b)) over 0..b."""
+    C=(pi*b).cos(); S=(pi*b).sin()
+    z=[S/pi,b*S/pi+(C-1)/pi**2]
+    for k in range(2,maxk+1):
+        z.append(b**k*S/pi+k*b**(k-1)*C/pi**2-k*(k-1)*z[-2]/pi**2)
+    return [t-C*b**(i+1)/(i+1) for i,t in enumerate(z[:maxk+1])]
+
+def overlap(w,maxk):
+    # Monotone as a function of endpoint b.
+    b=1-HALF/w
+    assert 0<b<1
+    return [x.union(y) for x,y in zip(trig(b.lower(),maxk),trig(b.upper(),maxk))]
+
+@lru_cache(None)
+def base_overlap(k):
+    return trig(ONE,k)
+
+def root_lower(z,r):
+    assert r>0 and r%2==0
+    co=[ONE]
+    for j in range(1,r):
+        co.append(co[-1]*(HALF+1-j)/j)
+    co.append(-sum((-1)**j*t for j,t in enumerate(co)))
+    return Poly([c/z**i for i,c in enumerate(co)])
+
+def denom(a,i,degree=3):
+    """Reciprocal product through odd total degree via complete homogeneous sums."""
+    p=len(a)
+    out={(0,)*p:ONE}
+    def add(terms):
+        for d in range(degree):
+            for powers,z in list(out.items()):
+                if sum(powers)!=d:continue
+                for l,q in terms:
+                    nxt=tuple(r+(l==j) for j,r in enumerate(powers))
+                    out[nxt]=out.get(nxt,zero)-z*q
+    x=a[i]
+    add([(i,2/(1+2*x))])
+    for j,y in enumerate(a):
+        if i!=j:
+            add([(i,1/(x-y)),(j,-1/(x-y))])
+            add([(i,1/(1+x+y)),(j,1/(1+x+y))])
+    return out
+
+def poly_edge(a,b,i,m,deg=8):
+    x=a[i]
+    num=root_lower(x,deg)*root_lower(1+x,4)
+    for j,y in enumerate(b):
+        err=-ONE/(4*m*m) if i<=j else zero
+        num*=1+Poly([err,1+2*x,ONE])*(1/(A(x)-A(y)))
+    d=denom(a,i)
+    group={}
+    for z,c in d.items():
+        key=z[:i]+(0,)+z[i+1:]
+        if key not in group:group[key]=[zero]*4
+        group[key][z[i]]=c
+    return {z:num*Poly(t) for z,t in group.items()}
+
+class Moment:
+    def __init__(self,a,b,u,m,L,w,i,degree):
+        self.i=i
+        self.p=len(a)
+        self.m=m
+        self.u=u
+        self.L=L
+        self.w=w
+        self.bound=((1-T0)*L+sum(r*s for r,s in zip(u[1:],w[1:])))/u[0]
+        self.len=degree+5
+        self.maxpow=degree if i==0 else 3
+        self.q=u[i]/(2*L)
+        assert 0<self.q<HALF and T0<HALF
+        self.long=Poly([longitudinal(k)(self.q)*(L/(u[0]*m))**k/facts[k]
+                        for k in range(self.maxpow+1)])
+        self.base=base_overlap(self.len)
+        self.fact={}
+        self.other={}
+        self.shifts={}
+        self.mixed={}
+        if i:
+            self.trans=overlap(w[i],self.len)
+        else:
+            self.trans=[ONE]
+
+    def product(self,z):
+        # Exponential moment generating function for x1 excluding active transverse variable.
+        if z in self.other:return self.other[z]
+        C=self.long
+        for j in range(1,self.p):
+            if j==self.i:continue
+            key=(j,z[j])
+            if key not in self.fact:
+                sc=self.w[j]/self.m
+                self.fact[key]=Poly([self.base[k+z[j]]*sc**z[j]*
+                                      (-self.u[j]/self.u[0]*sc)**k/facts[k]
+                                      if (k+z[j])%2==0 else zero
+                                      for k in range(self.maxpow+1)])
+            C=(C*self.fact[key]).truncate(self.maxpow+1)
+        self.other[z]=C
+        return C
+
+    def shift(self,r,k):
+        """E[(x_i/m)^r ((x_i+eta_i)/m)^k] with the active overlap."""
+        key=(r,k)
+        if key in self.shifts:return self.shifts[key]
+        i=self.i
+        w=self.w[i]
+        val=self.trans[r+k] if (r+k)%2==0 else zero
+        for j in range(2,k+1):
+            t=r+k-j
+            if j%2==0 and t%2==0:
+                coeff=(1+BOX)/8
+            else:
+                coeff=BOX/8
+            val+=comb(k,j)*w**(-j)*self.trans[t]*coeff
+        self.shifts[key]=val*(w/self.m)**(r+k)
+        return self.shifts[key]
+
+    def term(self,z,k):
+        i=self.i
+        mg=self.product(z)
+        if i==0:
+            res=mg[k]*facts[k]
+            if k>=2:
+                # The first conditional moment of eta vanishes. Higher moments have
+                # absolute value at most 1/4, also conditionally at every midpoint.
+                rs=self.bound
+                rem=sum(comb(k,j)*rs**(k-j) for j in range(2,k+1))/(4*self.m**k)
+                for j in range(1,self.p):
+                    if z[j]:rem*= (self.w[j]/self.m)**z[j]
+                res+=BOX*rem.upper()
+            return res
+        else:
+            return sum(comb(z[0],r)*mg[z[0]-r]*facts[z[0]-r]*
+                       (-self.u[i]/self.u[0])**r*self.shift(r,k) for r in range(z[0]+1))
+
+def angular(a,b,u,F,Z,m,L,w,verbose=False):
+    correction=R(0)
+    for i,x in enumerate(a):
+        polys=poly_edge(a,b,i,m)
+        deg=max(len(t) for t in polys.values())
+        v=Moment(a,b,u,m,L,w,i,deg)
+        # Separate 1-c*q^2 in the longitudinal overlap.
+        poly=longitudinal(0)
+        assert poly[0]==1 and poly[1]==0 and poly[2].overlaps(-2*K0)
+        q=v.q
+        leading=2*K0*q*q
+        rest=Poly(poly.coeffs()[3:])(q)*q**3
+        c0=polys[(0,)*len(a)][0]
+        mass_error=(c0*v.trans[0]-1)*(1-leading)+rest*c0*v.trans[0]
+        nonzero=sum(co*v.term(z,k)
+                    for z,t in polys.items() for k,co in enumerate(t.coeffs()) if sum(z)+k)
+        if verbose:print("edge",i,"rest",float(-rest*m*F[i]/Z),"mass",float(-mass_error*m*F[i]/Z),
+                         "movement",-nonzero*m*F[i]/Z)
+        correction-=m*(mass_error+nonzero)*F[i]/Z
+    return correction
+
+def pref(a,stab=False):
+    val=ONE
+    for i,x in enumerate(a):
+        val*=1+2*x
+        if stab:val*=A(x).sqrt()
+        for y in a[i+1:]:
+            val*=(x-y)*(1+x+y)
+    assert val>0
+    return val
+
+@lru_cache(None)
+def mesh(r):
+    cells=[R(2*k+1-r,1)/r for k in range(r)]
+    return [(z,(pi*z/2).cos()) for z in cells]
+
+def transcost(x,m,c,w,r):
+    # E_* log(S_i^2) uses Jensen on S_i, then 2 log of the upper bound.
+    assert w>1
+    norm=1+R("1.21")/(pi*w*(4*w*w-1))
+    val=zero
+    for z,cs in mesh(r):
+        y=w*z
+        B=m*A(x+(y+1)/(3*m))
+        assert B>0
+        val+=cs*(c*y/2-y*y/(4*B)*(1-1/(8*B))).exp()
+    return w.log()+2*(norm*val*2/r).log()
+
+def dimension(a,b,u,m,L,w,B,r):
+    logpref=(pref(a)/pref([x+BOX/m for x in b],True)).log()
+    error=sum(1/(12*(m*x-rad-1)) for x,rad in zip(a,B))
+    error+=sum(1/(12*(m*x-1))+1/(2*m*A(x-1/m)) for x in b)
+    grad=[2/(1+2*x)+sum(1/(x-y)+1/(1+x+y) for j,y in enumerate(a) if j!=i)
+          for i,x in enumerate(a)]
+    assert grad[0]>0
+    rem=L*T0*grad[0]/(m*u[0])
+    S=2/(1-(-u[0]/2).exp())*(-1+u[0]/(2*(u[0]/2).expm1())).exp()/(I0*L**3).sqrt()
+    rem+=(u[0]*S*S).log()
+    for i,x in enumerate(a[1:],1):
+        c=(grad[i]-grad[0]*u[i]/u[0])/m
+        rem+=transcost(x,m,c,w[i],r)
+    return logpref+error+rem-(2*pi*m).log()/2
+
+def score(start,end,rows,widths,L0="8.264",r=128,verbose=False):
+    assert type(start)==type(end)==int and 10000<=start<=end
+    a,b,u,F,Z,U=data([R(str(x)) for x in rows])
+    assert 0<Z<1 and all(f>0 for f in F)
+    p=len(a)
+    k=2*p+1
+    n=R(start).union(R(end))
+    m=n-k
+    assert len(b)==len(widths)==p-1 and m>4 and k>=3
+    L0=R(str(L0))
+    L=L0*m.root(3)
+    w=[None]+[R(str(y))*(m*x).sqrt() for x,y in zip(a[1:],widths)]
+    B=[((1-T0)*L+sum(j*l for j,l in zip(u[1:],w[1:])))/u[0]]+w[1:]
+    X=[x+((rad+1)*BOX-(p-i-HALF))/m for i,(x,rad) in enumerate(zip(a,B))]
+    Y=[x+(BOX-(p-j-1))/m for j,x in enumerate(b)]
+    assert X[0]+(p-1)/m<1 and X[-1]>0,(X[-1],float(B[-1]))
+    assert all(X[i]>y>X[i+1] for i,y in enumerate(Y))
+    angular_rem=angular(a,b,u,F,Z,m,L,w,verbose)
+    D=dimension(a,b,u,m,L,w,B,r)
+    leading=U+(Z/2).log()/2+goal
+    airy=L0*T0+(1+k/m)**(R(2)/3)*K0*sum(f*y*y for f,y in zip(F,u))/(2*L0**2*Z)
+    rest=1+((n+2)/R("3.76")).log()-k*U+D+(1+k/m)*angular_rem
+    result=airy+n.root(3)**2*leading+rest/n.root(3)
+    if verbose:
+        print("D",D,"angular_rem",angular_rem,"rest",rest,"gap",n*leading,"airy",airy)
+    return result

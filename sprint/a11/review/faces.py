@@ -30,7 +30,8 @@ class Graph:
         for i,j in [(0,2),(1,3)]+[(k,k+1) for k in range(2,n-1)]:
             G[i][j]=G[j][i]=-1
         self.dual=[[F(x) for x in row] for row in sy.Matrix(G).inv().tolist()]
-        # Coordinates of root r in simple roots, not doubled.
+        assert sum(abs(a) for row in self.dual for a in row)==(78 if n==6 else F(399,2))
+        # Simple coefficients of the physical roots.
         R=self.R=[tuple(int(i==j) for j in range(n)) for i in range(n)]
         seen=set(R)
         for r in R:

@@ -106,3 +106,12 @@ $$
  2001/2002+.886226\cdot(2000/2001)\sqrt{2002/2003}-10^{-12}>1.885 .
 $$
 Here $1001\cdot .95^{1000}<10^{-12}$ and $\sqrt\pi/2>.886226$. The checker applies both integer restrictions to each whole block. The certificates still need just two endpoint costs and two Rayleigh bounds.
+
+### Interpolation used in the released checker
+
+[The stronger interpolation proof](../../a53/interpolate.md) shows that the cost $A$ is convex and $\sqrt{n-5}\,e^Q$ is concave in $\log(n-5)$ whenever $4B\le l-5$. Every block here satisfies that stronger restriction. We therefore interpolate the two quantities in this logarithmic variable and use no additive remainder. In particular with $t=\log((n-5)/(l-5))/\log((h-5)/(l-5))$ the checker takes
+$$
+ a=(1-t)A(l)+tA(h),\qquad
+ \lambda=\frac{(1-t)\sqrt{l-5}\,e^{Q(l)}+t\sqrt{h-5}\,e^{Q(h)}}{\sqrt{n-5}} .
+$$
+The endpoint data are rounded in the directions specified above. The radial improvement then applies without change.

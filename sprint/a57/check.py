@@ -25,8 +25,9 @@ def moments():
         return sum(x*y/(1+i+l+j) for i,x in enumerate(p) for l,y in enumerate(p))
     t=sq(a,1)/sq(a)
     out=[sq(a),t,sq(a,2)/sq(a)-t*t,sq([x*i for i,x in enumerate(a)][1:])/sq(a)]
+    out.append(sq([x*i*(i-1) for i,x in enumerate(a)][2:])/sq(a))
     return [R(z.numerator)/z.denominator for z in out]
-I0,T0,V0,K0=moments()
+I0,T0,V0,K0,K2=moments()
 
 def H(a):
     return a.log1p()+a*(1/a).log1p()

@@ -12,7 +12,7 @@ $$
 \end{split}
 \tag{D}
 $$
-With $W_0$ an outer square containing $U$, one may replace $U$ on the left and $U'$ in the integral by $W_0$. This follows immediately since $U'\subseteq U$, but one must pay attention to the region $U\setminus U'$ when making this substitution. Here is a proof accounting for that region as well.
+With $W_0$ an outer square containing $U$, one may replace $U$ on the left and $U'$ in the integral by $W_0$. The proof also accounts for the region $U\setminus U'$ removed during deletion.
 
 Use $V=U$ or $W_0$, and $\mu_V=\sum_{p\in F'}g_p\delta_p+(2\mathbf1_V-m)\,dA$ in place of $\mu$ in [the stable-family lemma](stable.md). The mass has increased by $2|V\setminus U'|$. There are at most $b\le 20400\cdot10^{-32} n$ deleted sites. The same proof gives
 $$

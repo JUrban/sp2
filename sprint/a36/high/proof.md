@@ -18,6 +18,18 @@ Contraction gives $p_d\ge0$ on $[-1,1]$. The verifier checks $0<s_d<1$, $p_d(1)>
 
 Apply [the logarithmic radial proof](../radial.md) in each $n$ at $(p_d,s_d)$ with $T=14$, Taylor order 36. Compute the two means of $p_d$ and $F_d$ separately from their monomial coefficients in that dimension. The Taylor coefficients at $s_d$ are $\rho^j p^{(j)}(s)/j!$. The proof uses the same upward rounding and checks as the direct scalar recipe.
 
+## Choosing the scale
+
+Pure restriction changes the weight in the spherical mean and can rapidly worsen the bound. Here is a way to predict an effective contraction. Substitute $y=\rho t$ in the new mean. On $|y|<\rho$, the ratio of the transported density to the original density, up to a constant, is
+$$
+ L(y)=(1-y^2/\rho^2)^{(N-d-3)/2}(1-y^2)^{-(N-3)/2}.
+$$
+Requiring $(\log L)'(s)=0$ gives the exact choice
+$$
+ \rho^2=1-\frac{d(1-s^2)}{N-3}.
+$$
+This flattens the density change at the sign transition. To first order in $d/N$ it suggests the exponential schedule with $a=N(1-s^2)/(2(N-3))$, about 0.32 for $s=0.6$. We tried nearby slopes to improve the bound including the diagonal, the changed volume and the other dimensions sharing each check. This calculation motivates the numerical search. The proof checks the selected contractions directly.
+
 ## Transport of spherical coefficients
 
 Let $H_j^{(m)}=h_j(m)G_j^{(m)}$ use the normalization from the direct recipe. If $\beta=(m-2)/2$ this is $(j+\beta)C_j^\beta/\beta$ in the usual Gegenbauer notation. Let $v$ be the vector in $f(t)=\sum_j v_j H_j^{(m)}(t)$, zero past the polynomial degree. For $m\ge 6$ the coefficient vector of the same polynomial in dimension $m-2$ is

@@ -4,7 +4,7 @@ The best upper bound obtained in this directory for **arbitrary packings** is
 \[
   \Delta_{16} < 0.022648844545489 .
 \]
-For **arbitrary lattice packings** we obtain [a stricter upper bound of 0.018294781946800](residue.md). That estimate counts nearly orthogonal pairs by grouping lattice vectors modulo twice the lattice. See the [integer certificate](residue.json), [primary verifier](residue_check.py) and [second verifier](residue_cross.py).
+For **arbitrary lattice packings** we obtain [a stricter upper bound of 0.015930141161816](partner.md). Vectors in each class modulo twice the lattice are paired and the longer vector is charged at most once when there is a unique short line. See the [integer certificate](partner.json), [primary verifier](partner_check.py) and [second verifier](partner_cross.py). The [preliminary bound of 0.018294781946800](residue.md) gives the first counting idea.
 
 Barnes–Wall gives $\pi^8/(8!\,16)=0.01470816439743\ldots$. The gap is open. We also obtain sharp results for several classes of packings. They use different hypotheses. All results are research drafts open for independent review.
 

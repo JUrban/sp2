@@ -164,7 +164,7 @@ using the binomial sum $\binom{3M}M$. This proves (4).
 
 Use $p_*=\sum_{j=1}^D a_j H_{k-j}$ and $F_*=Rp_*$. We check the two truncation estimates of [a06, threshold](../a06/threshold.md) with $\theta=.70r^2$, $\rho_1=1.095/r$.
 
-In the exact formula there for $b_l(i,j-2)/b_l(i,j)$ the second and last factors are at most $(1-4w)^{-2}r^2 x$, taking $g=\gamma$ in the formula for $x$ above. The first and third factors are at most one, the fourth at most $1+(.0002+2w)/(.5-2w)<1.0005$. On $I$, by monotonicity in $z$ and bounding the factors separately at $z=.056$,
+In the exact formula there for $b_l(i,j-2)/b_l(i,j)$ the product of the second and last factors is at most $(1-4w)^{-2}r^2 x$, taking $g=\gamma$ in the formula for $x$ above. The first and third factors are at most one, the fourth at most $1+(.0002+2w)/(.5-2w)<1.0005$. On $I$, by monotonicity in $z$ and bounding the factors separately at $z=.056$,
 $$
  x\le\frac{1.078}{1.078+.028}
        \frac{.56+.028}{.56-.028}

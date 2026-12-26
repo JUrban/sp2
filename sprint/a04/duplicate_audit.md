@@ -47,3 +47,13 @@ $$
 This proves that $\beta$ increases and $\beta/h^2$ decreases. The path argument above is unchanged.
 
 At $Y_0=3.95321$, $c=.318245$ is allowed by $1/\pi-1.025Y_0^2 e^{-\pi Y_0}>c$ from [the sharper bank estimate](../a14/optimal.md). The substitution is justified as in [my four-point finite note](finite.md#substitution-in-the-slit-theorem). The new threshold $m\ge1.07\cdot10^{28}$ and the recorded constants give a gain **above $2.3523\cdot10^{-11}$** in bits per dimension.
+
+## Correlated copies
+
+I also checked [the subsequent correlated argument](../a14/correlate.md) at commit `69854ae`. I found no gap, including in its finite normalization and constants. It gives the stronger gain of $2.3784\cdot10^{-11}$ in bits per dimension for all $n\ge2.1\cdot10^{28}$ under the same contour inputs. [correlated_check.py](correlated_check.py) checks this version independently.
+
+With $\rho=.098$, $\gamma=1-\rho$, $f_0=1/(1+\rho)$, the convolution in (A) uses variance coefficients $\rho/\kappa$ and $\gamma/\kappa$ against ordinary Lebesgue measure and the scaled norm. The resulting two-copy covariance matrix, in units of $1/\kappa$, has diagonal one and off-diagonal $\rho$. Its determinant explains the factor $(1-\rho^2)^{-m}$, canceled by the cofactor for the integral after elimination. Nonnegativity of the mean cross term follows by conditioning on the common shift with the two indicators retained, since the identical conditional first moments give a squared norm. Hence no sign assumption on the individual dot products is needed.
+
+The same trial value for $X_i$ as above makes $q_l=-q'_{l'}$, so only the coefficient of $|d_2|^2$ in the upper bound changes, to $\kappa/(2(1-\rho))$. For the path comparison conjugate the nonnegative majorant of the matrix by the diagonal matrix with entries $(.7,1,.75)$, multiplying column $j$ and dividing row $j$ by its entry. The three resulting row sums are below $.303,.948,.613$. Similarity preserves eigenvalues, proving the comparison. In the monotonicity check $\beta=\kappa+(2f_0-1)C^2/\kappa$, so $0<\beta'<.25+(2f_0-1)\cdot.534<.7$, while $2\beta h'/h>.75$. It suffices to check the tight bounds on $\beta$ and $\beta/h^2$ at the lower endpoint.
+
+The independent radial checks use 5191 and 43766 intervals. These fit the $10^{-6}$ long-residual rate since $10^{-7}+\log(43768)/10^{24}<.0000005$. Finally the exact midline and sharper bank estimates give the asserted thresholds at $Y_0=3.951457$, $c=.318244$. See also [the optimized radial obstruction](limits.md#sharp-obstruction-allowing-correlated-copies).

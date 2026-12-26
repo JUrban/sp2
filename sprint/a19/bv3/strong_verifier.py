@@ -5,7 +5,8 @@ import json
 from hashlib import sha256
 from tempfile import TemporaryDirectory
 import subprocess
-from certificate import triple_input,check_pair, Q, arb, ctx
+from certificate import triple_input,Q,arb,ctx
+from weighted import weighted_pair
 
 HERE=Path(__file__).resolve().parent
 A09=HERE.parents[1]/'a09'
@@ -18,7 +19,7 @@ def compile_checker(dest):
     subprocess.run(['cc','-O3','-std=c11','-ffp-contract=off','-fno-fast-math',
                     src,'-lm','-o',dest],check=True)
 
-def cap(w,n,exe):
+def cap(w,n,exe,power=0):
     assert w['dim']==n and type(w['dim']) is int
     path=Path(exe).with_suffix('.json')
     path.write_text(triple_input(w))
@@ -28,13 +29,19 @@ def cap(w,n,exe):
             and f' dim={n} ' in s and 'exact_rational_ldlt_pd=PASS' in s
             and '3d_domain_T_le_0=PASS' in s),s+result.stderr
     print(s.splitlines()[1],s.splitlines()[2],sep='\n',flush=True)
-    tau,upper=check_pair(w)
+    tau,upper=weighted_pair(w,power)
     return tau,Q((upper*10**6).ceil(),10**6)
 
 def verify(n,exe):
     w=json.loads((HERE/f'certificates/d{n}.json').read_text())
     assert w['n']==n and not w.get('extra')
-    constraints=[cap(x,n,exe) for x in w['caps']]
+    if 'powers' in w:
+        from weighted import radial as check_radial
+        assert not w['prior_counts'] and len(w['powers']) == len(w['caps'])
+        constraints=[(*cap(x,n,exe,k),k) for x,k in zip(w['caps'],w['powers'])]
+    else:
+        check_radial=radial
+        constraints=[cap(x,n,exe) for x in w['caps']]
     if w['prior_counts']:
         validate([n])
         constraints.extend(counts(n))
@@ -42,7 +49,7 @@ def verify(n,exe):
     print('degree bounds',constraints,flush=True)
     model=angular(w)
     ctx.prec=768
-    den,pairs=radial(w,model,constraints)
+    den,pairs=check_radial(w,model,constraints)
     old=ref.read(A09/f'certificates/d{n}.json')
     upper=ref.rational(w['upper'])
     assert 0<den<arb(upper) and upper<ref.rational(old['upper'])

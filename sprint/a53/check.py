@@ -139,23 +139,25 @@ def check(row, table, divisor, mode):
     slackA = min(a-cost(n,k,v,norm) for n,a in zip((lo,hi),costs))
     slackQ = min(ray(n,k,v,norm)-q for n,q in zip((lo,hi),rays))
     assert slackA>0 and slackQ>0, (lo,slackA,slackQ)
-    if table:
-        goals = table
-    elif mode=='linear':
-        goals = {n:D(blocks.output(x)) for n,x in blocks.bounds(row,False)}
-    else:
-        from strong import values
-        index = 1 if mode=='log' else 2
-        goals = {r[0]:D(blocks.output(r[index])) for r in values(row)}
     ratios = []
-    for n in range(lo,hi+1):
-        if mode=='linear':
-            a,q = interpolate(lo,hi,n,B,costs,rays)
+    for method in (('linear','scaled') if mode=='both' else (mode,)):
+        if table:
+            goals = table
+        elif method=='linear':
+            from strong import baseline_values
+            goals = {n:D(blocks.output(x)) for n,x in baseline_values(row)}
         else:
-            a,q = log_interpolate(lo,hi,n,B,costs,rays,mode)
-        bound = packing(n,a,q,divisor)
-        assert 0 < bound < goals[n] and goals[n].is_finite(), (n,bound,goals[n])
-        ratios.append(bound/goals[n])
+            from strong import values
+            index = 1 if method=='log' else 2
+            goals = {r[0]:D(blocks.output(r[index])) for r in values(row)}
+        for n in range(lo,hi+1):
+            if method=='linear':
+                a,q = interpolate(lo,hi,n,B,costs,rays)
+            else:
+                a,q = log_interpolate(lo,hi,n,B,costs,rays,method)
+            bound = packing(n,a,q,divisor)
+            assert 0 < bound < goals[n] and goals[n].is_finite(), (n,bound,goals[n])
+            ratios.append(bound/goals[n])
     return lo,hi,len(v),slackA,slackQ,max(ratios)
 
 
@@ -163,7 +165,7 @@ def main():
     parser = ArgumentParser()
     parser.add_argument('paths',nargs='+',type=Path)
     parser.add_argument('--table',type=Path)
-    parser.add_argument('--mode',choices=('linear','log','scaled'),default='linear')
+    parser.add_argument('--mode',choices=('linear','log','scaled','both'),default='linear')
     args = parser.parse_args()
     divisor = D('1.885')
     table = None

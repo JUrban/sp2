@@ -115,10 +115,10 @@ def pair(n,s,L,D,T=11):
     N=n-1
     h=A(T)/N
     c=(1-s)/N
-    assert 0<D<4 and T>4 and h.cosh()-(1-s)*((A(T)-D)/N).exp()<s
+    assert 0<D<4 and T>4 and h.cosh()-1<(1-s)*(((A(T)-D)/N).exp()-1)
     # Ignore all pairs with x>=T and v<=D. For the retained triangle
     # v>=-1 suffices. If v<=-1, all pairs have t<=s.
-    assert h.cosh()-(1-s)*(A(1)/N).exp()<s
+    assert h.cosh()-1<(1-s)*((A(1)/N).exp()-1)
     assert s+4*c<1 and h.cosh()-(1-s)*((A(T)+1)/N).exp()>0
     eta=A(T*T)*h.cosh()/(2*(1-s)*N)
     delta=A((T+1)**2)*((A(T)+1)/N).exp()/(2*N)

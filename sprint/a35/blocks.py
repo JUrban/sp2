@@ -7,7 +7,7 @@ import sys
 if not __debug__:
     raise RuntimeError("Enable assertions")
 
-def curvature(lo,hi,k,m,lower,upper):
+def curvature(lo,hi,k,m,lower,upper,full=False):
     """Upper bound on second log derivative of a positive weighted edge sum."""
     nodes=[0,k,m]
     rates=[]
@@ -30,12 +30,16 @@ def curvature(lo,hi,k,m,lower,upper):
         d0=deriv(numerator,1,1)-deriv(denominator,0,1)
         d1=deriv(numerator,0,1)-deriv(denominator,1,1)
         d2=deriv(denominator,0,2)-deriv(numerator,1,2)
+        if full:d2=d2.max(deriv(numerator,0,2)-deriv(denominator,1,2))
         rates.append((d0,d1,d2))
     low,high,second=rates[0]
     for a,b,q in rates[1:]:
         low=low.min(a)
         high=high.max(b)
         second=second.max(q)
+    if full:
+        rate=abs(low).max(abs(high))
+        return rate,second+rate*rate
     return second+(high-low)**2/4
 
 def compute(lo,hi,args):

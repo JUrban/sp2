@@ -13,28 +13,53 @@ An unrestricted exact result comes first. Next come rigorous improvements on the
 | a01 | D7 layer density in 9D, without a local gap hypothesis | local two-color criterion and rotation bound, unrestricted layer question open |
 | a02 | Sharper low-dimensional flag transfer in 5D and 6D | both improved and replayed |
 | a03 | Continuous Levenshtein angle in the weighted projection | 3,878 improved versus main table, replay passed |
-| a04 | Weighted Gaussian arc and shorter interpolation | in progress |
-| a05 | 7D flag transfer | in progress |
-| a06 | Angular multipliers for projection | in progress |
-| a07 | General D7 layer shifts in 9D | in progress |
-| a08 | 4D single cell bound | in progress |
-| a09 | Shell weights in 9D–48D | in progress |
-| a10 | Uniform Kummer supercell rigidity | in progress |
-| a11 | Sharpness of incomplete-star thresholds | in progress |
-| a12 | Quantitative saddle descent | in progress |
-| a13 | General complex packets at smaller heights | in progress |
-| a14 | Optimizing the contour tilt | in progress |
-| a15 | Effective Peng–Wu error terms | in progress |
-| a16 | Lower constructions in 26D–40D | in progress |
-| a17 | Layers in 14D–23D | in progress |
-| a18 | Compact profiles in 49D–279D | in progress |
-| a19 | Further 5D and 6D centroid gains | in progress |
+| a04 | Weighted Gaussian arc and shorter interpolation | sheared packets at ratio 2.4156 |
+| a05 | 7D flag transfer | 7D below 0.316173759 |
+| a06 | Angular multipliers for projection | 4,000 rows checked plus uniform theorems |
+| a07 | General D7 layer shifts in 9D | 25/24 verified, review triple hull before use |
+| a08 | 4D single cell bound | .181 deficit coefficient |
+| a09 | Shell weights in 9D–48D | 39 verified improvements |
+| a10 | Uniform Kummer supercell rigidity | patch criteria with explicit radii |
+| a11 | Sharpness of incomplete-star thresholds | 36, 66, 118 approximate selected neighbors |
+| a12 | Quantitative saddle descent | vertical and curvature bounds |
+| a13 | General complex packets at smaller heights | operator transfer and curved interpolation |
+| a14 | Optimizing the contour tilt | slit lowered to 2.49545 |
+| a15 | Effective Peng–Wu error terms | finite dual and reconstruction |
+| a16 | Lower constructions in 26D–40D | 28D nonlinear stocks |
+| a17 | Layers in 14D–23D | sharp restricted results |
+| a18 | Compact profiles in 49D–279D | generation and verification |
+| a19 | Further 5D and 6D centroid gains | 5D and 6D improved |
 | a20 | Initial exponent proof review | no gap found |
 | a21 | Poisson tilt review | no gap found |
 | a22 | Angular packet input review | entropy calculation repaired |
-| a23 | Fixed-power multiplier review | in progress |
-| a24 | Slit proof review | in progress |
-| a25 | Effective dual envelope review | in progress |
+| a23 | Fixed-power multiplier review | degree asymptotic and path estimate |
+| a24 | Slit proof review | no gap found in initial range |
+| a25 | Effective dual envelope review | no gap found |
+| a26 | Three-row cap estimates | finite cap bounds |
+| a27 | Angular tail review | additional variational work |
+| a28 | Finite table verification | 12,000 rows cross-checked including baseline |
+| a29 | 7D verification | reviewed first version |
+| a30 | Kernel checks | independent replay |
+| a31 | 5D counting and fourth-order terms | proposed improvement with a19 |
+| a32 | Localized gamma margins | sharper threshold |
+| a33 | Gaussian shear | new two-variable identity |
+| a34 | Representation graph audit | simpler variational proof and radial gain |
+| a35 | Three-row graph | finite search |
+| a36 | Graph projection | radial gains using expanded kernels |
+| a37 | Packet phase | Laguerre correction |
+| a38 | Sheared packets | opposite corners at 2.40056 |
+| a39 | 5D–7D review | latest flags |
+| a40 | Three-row review | representation and analytic inputs |
+| a41 | Low slit | bank and descent |
+| a42 | Shear improvement | spectral reweighting |
+| a43 | Earlier dual envelope | polynomial bound from m at least 10^14 |
+| a44 | 5D review | integer counts |
+| a45 | 6D refinement | extension of counting |
+| a46 | 9D review | D7 layers and triple constraints |
+| a47 | Patch and layer review | local rigidity and sharp families |
+| a48 | Incomplete-star review | thresholds |
+| a49 | 4D and 28D review | stability and nonlinear stocks |
+| a50 | Effective graph estimates | uniform exponent at least .60 |
 
 ## Lead investigation
 
@@ -47,3 +72,7 @@ The main asymptotic project is an explicit numerical saving on the LP exponent, 
 First replays of a02, a03 and a05 passed. Later candidates are pending. The initial Gaussian operator proof passed review a20. The major advance since then is a14/slit.md, which uses the entire midline packet range as two branch cuts. a12 gives a sharper conversion, a04 and a13 give stronger packet inputs and a15 has an effective version. Audit those separately before promotion. Try a centered gamma window to simplify the effective dual envelope. It should cost exp(O(m^(1/3))) on the far contour, within the high-energy margin.
 
 Four audit workers share the lead cores, two further reviewers share cores 16 and 17. All research compute remains pinned to the original 20 cores.
+
+## 02:33 UTC triage
+
+Fifty Astra workers have assignments, many completed. For unrestricted results prioritize the new packet shear in a33 with the opposite-corner estimates of a38 and the lower slit proof a14. Investigate the earlier polynomial envelope a43 and independent low-slit route a41. Earlier exponent estimates remain as fallbacks. For finite bounds, the graph method [lead/paths](lead/paths/) now interpolates over dimensions. a34 found a radial factor applicable directly to these blocks. The small pilot through 4096 passed its first replay. The target dimension range is 5 to 65536 except the two solved cases 8 and 24. Use one direct check per endpoint and separate new coverage from changes to the first sprint. A review of the proposed triple hull in a07 flagged a possible missing term, pending resolution by a46.

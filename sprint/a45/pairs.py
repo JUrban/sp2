@@ -110,14 +110,14 @@ def check(box,j,lo,hi,p,depth=72,k=0,offset=Poly(),law=False):
 def all_pairs():
     near=(Q(2),A)
     med=[(A,breaks[1]),(breaks[1],breaks[2]),(breaks[2],B)]
-    for a,b,v in [(-100,-91,50),(-91,-87,4),(20,22,Q(6,10)),(22,25,Q(56,10)),(25,26,Q(189,10)),(26,30,20),(30,48,55),
+    for a,b,v in [(-100,-91,50),(-91,-87,4),(-87,20,0),(20,22,Q(6,10)),(22,25,Q(56,10)),(25,26,Q(189,10)),(26,30,20),(30,48,55),
                   (48,49,45),(49,50,0),(50,51,0)]:
         offset=Poly()
         if a==48:offset=(Q(1,2)-X)*Q(7,10000)
         if a==49:offset=(Q(1,2)-X)*Q(47,10000)
         if a==50:offset=(X-Q(1,2))/1000
-        check((near,near,(Q(a,100),Q(b,100))),0,None,None,v,offset=offset,law=(a==50))
-    check((near,near,(Q(36,100),Q(51,100))),0,A,B,239)
+        check((near,near,(Q(a,100),Q(b,100))),0,None,None,v+Q(8,1000),offset=offset,law=(a==50))
+    check((near,near,(Q(36,100),Q(51,100))),0,A,B,240)
     for j,d in enumerate(med):
         check((d,near,(Q(31,100),Q(58,100))),j,A,None,135)
         for k,e in enumerate(med[:j+1]):

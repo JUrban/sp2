@@ -15,3 +15,7 @@ For the auxiliary polynomial in [section 3](README.md), maximize $\binom{79}2 r-
 ## Cliques
 
 In each row of the projection table in [the clique argument](CLIQUES.md), take the largest possible value of $Nc_j-f_j(1)$ with nonnegative Gegenbauer coefficients through degree 14 and the two upper bounds on $f_j$ on a fine grid. Use $N=79$ initially and the preceding optimum for the next $N$. The three witnesses come from rounding these linear programming solutions and lowering the three constant coefficients by $0.0003$. All required sign and derivative conditions are then checked directly on continuous intervals.
+
+## Joint inequality
+
+The [new certificate](JOINT.md) uses the degree-ten version of the same semidefinite program. I folded the entire pair polynomial and charge into the triple test with weight $1/77$. This reduced the number of active constraints. Grid searches, local maximization around grid peaks and cuts from failed Bernstein tests gave useful trial solutions. During the search a convenient upper bound on the overlap-free range comes from replacing its available charge by the minimum of that charge and 20. The verified joint inequality uses the full charge.

@@ -1,5 +1,7 @@
 # Counting neighbors and triples in six dimensions
 
+**Stronger result.** [The joint certificate](JOINT.md) raises the finite-set gain to **0.003400**. The resulting unrestricted upper bound is **0.400235129686405** and improves to **0.400203110876030** with a19. The replay below includes this extension.
+
 **Theorem.** For every finite $X\subset\mathbb R^6$ of minimum distance at least two,
 $$
  \left|\bigcup_{x\in X} B(x,R)\right|\ \ge\ |X|(R^6 V-t/2+0.003000),

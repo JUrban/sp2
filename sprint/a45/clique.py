@@ -82,4 +82,3 @@ def check():
     assert 10**6*err<Q(1,10**6)
     assert v-10**6*err*12/5>=h
 if __name__=='__main__':check()
-

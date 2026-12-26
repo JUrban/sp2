@@ -18,15 +18,15 @@ $$
  700(0.5-u)_+&0.48\le u\le0.51 .
  \end{cases}
 $$
-The [verifier](pairs.py) proves these lower bounds. The variables range over the indicated closed intervals, testing either formula at any segment boundary.
+The [verifier](pairs.py) proves these lower bounds. The extra 0.008 is reserved for the [stronger comparison](JOINT.md). The variables range over the indicated closed intervals, testing either formula at any segment boundary.
 
-* $NN$ adjacent sides give at least $q(u)+W_*(u)$ at all angles. For $t'\in M$ the stronger bound is $239$ on $0.36\le u\le0.51$. This covers all such corners by $\alpha$, since $\alpha(2,2,2.25)>0.36$, $\alpha(2.02,2.02,2)<0.51$.
+* $NN$ adjacent sides give at least $q(u)+W_*(u)+0.008$ at all angles. For $t'\in M$ the stronger bound is $240$ on $0.36\le u\le0.51$. This covers all such corners by $\alpha$, since $\alpha(2,2,2.25)>0.36$, $\alpha(2.02,2.02,2)<0.51$.
 * $NM$ sides and $0.31\le u\le0.58$ give at least 135 when $t'\ge2.02$.
 * $MM$ sides and $0.31\le u\le0.62$ give at least 90 when $t'\ge2.02$.
 
 The upper angular limits follow from $\alpha(2.02,2.25,2)<0.58$ and $\alpha(2.25,2.25,2)<0.62$. With all three sides near or middle, every cosine exceeds $0.36$. These comparisons use monotonicity of $\alpha$ in the adjacent sides, immediate by differentiation for these ranges.
 
-For an $NNM$ triangle one corner pays the $NN$ charge, at most $45+14=59$ in this range, and two copies of 90. For $NMM$, the two $NM$ corners together pay 270, enough for three copies of 90. For $MMM$, each corner pays 90. With a far side, only the opposite corner can incur a charge, and the same bounds suffice. For $NNN$ the first comparison suffices. Grouping by unordered triangles proves the stated transfer.
+For an $NNM$ triangle one corner pays the $NN$ charge, at most $45+14+0.008=59.008$ in this range, and two copies of 90. For $NMM$, the two $NM$ corners together pay 270, enough for three copies of 90. For $MMM$, each corner pays 90. With a far side, only the opposite corner can incur a charge, and the same bounds suffice. For $NNN$ the first comparison suffices. Grouping by unordered triangles proves the stated transfer.
 
 ## Finite inequalities
 

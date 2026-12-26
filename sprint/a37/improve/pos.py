@@ -2,10 +2,8 @@
 from flint import arb as A,ctx
 ctx.prec=100
 H=A('.5')
-def load(tag):
- import numpy as np
- data=np.load(tag+'.npz')
- return [(A('%.12f'%r.real),A('%.12f'%abs(r.imag)),A('%.12f'%v)) for r,v in zip(data['R'],data['V']) if v>1e-10]
+if not __debug__:
+ raise RuntimeError("Enable assertions")
 def corrected(P):
  def edge(a,b):
   return 2*(H-a)/((H-a)**2+b*b)
@@ -91,26 +89,25 @@ def test(B,l,h,rad,slack):
  T+=rad*abs((1-y)*dA+y*dB)
  if S+h*(T+h*U)<0 and (l==0 or S+l*(T+l*U)<0):return 1
  return 2 if S+h*(original+h*U)>0 else 0
-count=0
 def angular(P,slack,l=A(0),h=A(1),y=A(0),z=A(1),dep=0,B=None):
  x=(l+h)/2
  t=(y+z)/2
  if B is None:B=bounds(P,A(x,(h-l)/2),x)
  choice=test(B,y,z,(h-l)/2,slack) if B else 0
  if choice==1:return 1
- global count
- count+=1
- if count%2000==0:print(count,dep,float(x),float(t),flush=True)
  assert dep<50,(l,h,y,z)
  if choice==2 or ((h-l)*40<z-y and B):
   return angular(P,slack,l,h,y,t,dep+1,B)+angular(P,slack,l,h,t,z,dep+1,B)
  return angular(P,slack,l,x,y,z,dep+1)+angular(P,slack,x,h,y,z,dep+1)
-if __name__=='__main__':
- import sys
- for tag in sys.argv[1:]:
-  P=prepare(load(tag))
-  print('Loaded',tag,len(P),'first',P[0],flush=True)
-  print('Real',real(P),flush=True)
-  print('Curvature',curv(P),flush=True)
-  slack=A('.99')-2*sum(v for a,b,b2,c,v in P)
-  print('Angular',angular(P,slack),flush=True)
+def verify():
+ import data
+ P=prepare([tuple(map(A,row)) for row in data.factors])
+ assert all(0<a<3 and 0<b and a<151*b and 0<c for a,b,b2,c,v in P)
+ slack=A('.99')-2*sum(v for a,b,b2,c,v in P)
+ assert slack>0 and A('5.02e-13')*A('1.999999')*10**12>1
+ assert check_real(P,A('.333','.001'))[2]>A('.5')
+ assert sum(abs(1-2*a)/((H-a)**2+b2) for a,b,b2,c,v in P)<430
+ print("Factors",len(P),"real cells",real(P),"curvature cells",curv(P),flush=True)
+ print("Angular cells",angular(P,slack),flush=True)
+
+if __name__=='__main__':verify()

@@ -109,9 +109,10 @@ def denom(a,i,degree=3):
             add([(i,1/(1+x+y)),(j,1/(1+x+y))])
     return out
 
-def poly_edge(a,b,i,m,deg=8):
+def poly_edge(a,b,i,m,active,deg=8):
     x=a[i]
-    num=root_lower(x,deg)*root_lower(1+x,4)
+    num=root_lower(1+x,4)
+    if not active:num*=root_lower(x,deg)
     for j,y in enumerate(b):
         err=-ONE/(4*m*m) if i<=j else zero
         num*=1+Poly([err,1+2*x,ONE])*(1/(A(x)-A(y)))
@@ -123,8 +124,39 @@ def poly_edge(a,b,i,m,deg=8):
         group[key][z[i]]=c
     return {z:num*Poly(t) for z,t in group.items()}
 
+class Last:
+    def __init__(self,x,proposal):
+        self.x=x
+        J,center,power=proposal
+        center=R(str(center))
+        power=R(str(power))
+        assert x>0 and center>0 and type(J)==int and J>0
+        self.J=J
+        self.w=(J+HALF-x).max(x-HALF)
+        F=[(center**k/R(factorial(k)))**(power/2) for k in range(J+1)]
+        norm=sum(a*a for a in F).sqrt()
+        self.v=[a/norm for a in F]
+        self.pairs=[a*b*((k+1)/x).sqrt() for k,(a,b) in enumerate(zip(self.v,self.v[1:]))]
+
+    @lru_cache(40)
+    def overlap(self,n,active):
+        co=self.pairs if active else [t*t for t in self.v]
+        z=[(j+(ONE if active else HALF)-self.x)/self.w for j in range(len(co))]
+        return [sum(c*y**k for c,y in zip(co,z)) for k in range(n+1)]
+
+    def cost(self,m,c):
+        # x=m a_p, last ordinate has unshifted integer j and centered length j+1/2.
+        s=zero
+        for j,t in enumerate(self.v):
+            y=j+HALF
+            shift=y-self.x
+            delta=-shift**2/(2*m*A((self.x+shift/3)/m))
+            delta+=y*(y.log()-1)+(2*pi).log()/2-R(factorial(j)).log()
+            s+=t*((c*shift+delta)/2).exp()
+        return 2*s.log()
+
 class Moment:
-    def __init__(self,a,b,u,m,L,w,i,degree,shape):
+    def __init__(self,a,b,u,m,L,w,i,degree,shape,last):
         self.i=i
         self.p=len(a)
         self.m=m
@@ -142,8 +174,11 @@ class Moment:
         self.fact={}
         self.other={}
         self.shifts={}
-        self.mixed={}
-        if i:
+        self.discrete=self.p-1 if last else -1
+        if last:self.base[self.discrete]=last.overlap(self.len,False)
+        if i==self.discrete:
+            self.trans=last.overlap(self.len,True)
+        elif i:
             self.trans=overlap(w[i],self.len,shape[i])
         else:
             self.trans=[ONE]
@@ -159,7 +194,7 @@ class Moment:
                 sc=self.w[j]/self.m
                 self.fact[key]=Poly([self.base[j][k+z[j]]*sc**z[j]*
                                       (-self.u[j]/self.u[0]*sc)**k/facts[k]
-                                      if (k+z[j])%2==0 else zero
+                                      if (k+z[j])%2==0 or j==self.discrete else zero
                                       for k in range(self.maxpow+1)])
             C=(C*self.fact[key]).truncate(self.maxpow+1)
         self.other[z]=C
@@ -171,6 +206,7 @@ class Moment:
         if key in self.shifts:return self.shifts[key]
         i=self.i
         w=self.w[i]
+        if i==self.discrete:return self.trans[r+k]*(w/self.m)**(r+k)
         val=self.trans[r+k] if (r+k)%2==0 else zero
         for j in range(2,k+1):
             t=r+k-j
@@ -200,12 +236,12 @@ class Moment:
             return sum(comb(z[0],r)*mg[z[0]-r]*facts[z[0]-r]*
                        (-self.u[i]/self.u[0])**r*self.shift(r,k) for r in range(z[0]+1))
 
-def angular(a,b,u,F,Z,m,L,w,shape,verbose=False):
+def angular(a,b,u,F,Z,m,L,w,shape,last,verbose=False):
     correction=R(0)
     for i,x in enumerate(a):
-        polys=poly_edge(a,b,i,m)
+        polys=poly_edge(a,b,i,m,last and i==len(a)-1)
         deg=max(len(t) for t in polys.values())
-        v=Moment(a,b,u,m,L,w,i,deg,shape)
+        v=Moment(a,b,u,m,L,w,i,deg,shape,last)
         # Separate 1-c*q^2 in the longitudinal overlap.
         poly=longitudinal(0)
         assert poly[0]==1 and poly[1]==0 and poly[2].overlaps(-2*K0)
@@ -250,9 +286,9 @@ def transcost(x,m,c,w,r,d):
         val+=cs*(c*y/2-y*y/(4*B)*(1-1/(8*B))).exp()
     return w.log()+norm.log()+2*(val*2/r).log()
 
-def dimension(a,b,u,m,L,w,B,r,shape):
+def dimension(a,b,u,m,L,w,B,r,shape,last):
     logpref=(pref(a)/pref([x+BOX/m for x in b],True)).log()
-    error=sum(1/(12*(m*x-rad-1)) for x,rad in zip(a,B))
+    error=sum(1/(12*(m*x-rad-1)) for x,rad in zip(a[:-1] if last else a,B))
     error+=sum(1/(12*(m*x-1))+1/(2*m*A(x-1/m)) for x in b)
     grad=[2/(1+2*x)+sum(1/(x-y)+1/(1+x+y) for j,y in enumerate(a) if j!=i)
           for i,x in enumerate(a)]
@@ -263,10 +299,10 @@ def dimension(a,b,u,m,L,w,B,r,shape):
     rem+=(u[0]*S*S).log()
     for i,x in enumerate(a[1:],1):
         c=(grad[i]-grad[0]*u[i]/u[0])/m
-        rem+=transcost(x,m,c,w[i],r,shape[i])
+        rem+=last.cost(m,c) if last and i==len(a)-1 else transcost(x,m,c,w[i],r,shape[i])
     return logpref+error+rem-(2*pi*m).log()/2
 
-def score(start,end,rows,widths,L0="8.264",r=128,verbose=False,shape=None):
+def score(start,end,rows,widths,L0="8.264",r=128,verbose=False,shape=None,discrete=None):
     assert type(start)==type(end)==int and 10000<=start<=end
     a,b,u,F,Z,U=data([R(str(x)) for x in rows])
     assert 0<Z<1 and all(f>0 for f in F)
@@ -277,17 +313,32 @@ def score(start,end,rows,widths,L0="8.264",r=128,verbose=False,shape=None):
     n=R(start).union(R(end))
     m=n-k
     assert len(b)==len(widths)==p-1 and m>4 and k>=3
+    last=None
+    leading=U+(Z/2).log()/2+goal
+    if discrete:
+        j=p-1
+        x=a[j]
+        last=Last(x*(R(start+end)/2-k),discrete)
+        t=last.x/m
+        a,b,u,F,Z,U=data([R(str(x)) for x in rows[:-1]]+[t])
+        assert all(t>0 for t in F) and 0<Z<1
+        g=HALF/t+HALF/(1+t)-2/(1+2*t)
+        g+=sum(1/(t-y)+1/(1+t+y) for y in b)
+        g-=sum(1/(t-y)+1/(1+t+y) for y in a[:-1])
+        d=g*F[-1]-sum((1/(t-y)+1/(1+t+y))*f for y,f in zip(a[:-1],F))
+        leading+=(t-x)*(u[-1]-d/Z)
     L0=R(str(L0))
     L=L0*m.root(3)
     w=[None]+[R(str(y))*(m*x).sqrt() for x,y in zip(a[1:],widths)]
+    if last:w[-1]=last.w
     B=[((1-T0)*L+sum(j*l for j,l in zip(u[1:],w[1:])))/u[0]]+w[1:]
     X=[x+((rad+1)*BOX-(p-i-HALF))/m for i,(x,rad) in enumerate(zip(a,B))]
     Y=[x+(BOX-(p-j-1))/m for j,x in enumerate(b)]
-    assert X[0]+(p-1)/m<1 and X[-1]>0,(X[-1],float(B[-1]))
+    if last:X[-1]=(1+BOX)*last.J/(2*m)
+    assert X[0]+(p-1)/m<1 and (last or X[-1]>0),(X[-1],float(B[-1]))
     assert all(X[i]>y>X[i+1] for i,y in enumerate(Y))
-    angular_rem=angular(a,b,u,F,Z,m,L,w,shape,verbose)
-    D=dimension(a,b,u,m,L,w,B,r,shape)
-    leading=U+(Z/2).log()/2+goal
+    angular_rem=angular(a,b,u,F,Z,m,L,w,shape,last,verbose)
+    D=dimension(a,b,u,m,L,w,B,r,shape,last)
     airy=L0*T0+(1+k/m)**(R(2)/3)*K0*sum(f*y*y for f,y in zip(F,u))/(2*L0**2*Z)
     rest=1+((n+2)/R("3.76")).log()-k*U+D+(1+k/m)*angular_rem
     result=airy+n.root(3)**2*leading+rest/n.root(3)

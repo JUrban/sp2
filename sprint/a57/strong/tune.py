@@ -44,3 +44,28 @@ if __name__=="__main__":
             x=max(float(read_rows()[p][-1]),((wid+(wid**2+6.01)**.5)/2)**2/(n-2*p-1))
             try:show(n,p,x,[4.6]*(p-2)+[wid],[7]*(p-2)+[0])
             except Exception as e: print("invalid",str(e)[:120])
+
+def optimize(n,p):
+    base=np.array(read_rows()[p],float)
+    alpha=base[-1]*(n-2*p-1)
+    J=int(alpha+6*alpha**.5+3)
+    scale=1/np.sqrt(n*base)
+    shape=[7]*(p-2)+[0]
+    def propose(vec):
+        rows=base*np.exp(vec[:len(base)]*scale)
+        width=4.5*np.exp(.3*vec[len(base):-2])
+        r=alpha*np.exp(vec[-2]*scale[-1])
+        nu=1.1*np.exp(.4*vec[-1])
+        return rows,[*width,0],(J,r,nu)
+    def f(vec):
+        rows,w,ds=propose(vec)
+        try:
+            v=score(n,n,rows,w,r=192,shape=shape,discrete=ds)
+            return (float(v.upper())-2.8)*n**(1/3)
+        except AssertionError:return 1e4+sum(vec*vec)
+    res=minimize(f,np.zeros(3*p-1),method="BFGS",options={"eps":1e-4,"gtol":1.e-3,"maxiter":30})
+    np.set_printoptions(precision=12)
+    rows,w,ds=propose(res.x)
+    print("search",n,p,res.success,res.nfev,res.message,res.fun/n**(1/3)+2.8,flush=True)
+    print("vector",res.x,"rows",list(map(float,rows)),"w",list(map(float,w)),"ds",ds,flush=True)
+    return rows,w,ds

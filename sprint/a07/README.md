@@ -23,3 +23,17 @@ Its second-rank area is
 $$\frac{81631437007}{163330227060}.$$
 
 Run `venv/bin/python sprint/a07/ranks.py` from the repository root for the exact check. The script verifies all 36 separations. It forms the central cell $W$ and each cell $W_i$ obtained after omitting one other site $i$. They are bounded, as the origin lies strictly inside the convex hull of each list of normals. Enumerating all pairwise intersections of boundary lines and taking the convex hull of feasible intersections reconstructs each polygon. The second-rank set is the disjoint union of $W_i\setminus W$ up to ties, since exactly one other site is closer. This proves both area claims. A sufficiently widely spaced periodic repetition preserves both areas since all the polygons are bounded.
+
+## The area clause can fail on a bipartite short-edge graph
+
+Take an equilateral triangle $ABC$ of side one. Attach two exterior isosceles triangles, $AEC$ on $AC$ and $BFC$ on $BC$, with equal sides $\sqrt3/2$. For the fiber shifts use
+$$
+ t_A=0,\quad t_B=e_1,\quad
+ t_C=\tfrac12(1,1,1,1,0,0,0),\quad
+ t_E=t_F=\tfrac12(1,1,0,0,1,1,1).
+$$
+A difference with $k>0$ half-integral coordinates has internal squared distance $k/4$, since any tie corrects parity. The three base edges have internal square one. The four short edges have internal square $5/4$. The other three planar distances exceed $\sqrt2$. For instance in coordinates $A=(-1/2,0),B=(1/2,0),C=(0,\sqrt3/2)$ one has
+$$E=(-1/4-\sqrt{3/8},\sqrt3/4+\sqrt{1/8}),\qquad F=(-E_x,E_y).$$
+Thus the layers fit and the graph of pairs strictly below one is simply the path $A,E,C,F,B$.
+
+The three indicated triangles all have circumradius below $1/\sqrt2$, respectively $1/\sqrt3$ and $3/(4\sqrt2)$ for the attached triangles. The local coloring theorem requires the short edges to be different. The parity rule on the attached triangles forces $AC$ and $BC$ to be same, and parity on $ABC$ then forces $AB$ to be same. But the base triangle has area $\sqrt3/4<1/2$. This obstructs even a choice of bits made without using any shifts. By widely separated periodization it is also a periodic obstruction.

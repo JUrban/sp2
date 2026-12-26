@@ -3,7 +3,8 @@ import argparse, sys, time, subprocess, re
 from pathlib import Path
 import numpy as np
 from discover import BV,HERE
-from export import export,check_pair
+from export import export,check_pair,encode
+from certificate import dyad
 from certificate import triple_input
 
 RESEARCH=HERE.parents[2]/'external/alexlegeartis_SpherePackings/research'
@@ -77,7 +78,11 @@ def solve(seed,out,tm=2e-7,pm=1e-5,steps=25):
             np.savez(out,weighted=b.weighted,n=n,d=d,c=c,kmax=kmax,K=K,z=z,tx=tx,px=px)
             w=export(out+'.npz',out+'.json')
             b.check(w)
-            Path(out+".tmp").write_text(triple_input(w))
+            # Test a stricter 3D condition to leave margin for the later B scaling.
+            check=w
+            if b.weighted:
+                check=dict(w,b=dict(w['b'],b11=encode(dyad(tm*.98/3))))
+            Path(out+".tmp").write_text(triple_input(check))
             test=subprocess.run([HERE/"bv3","--cert",out+".tmp"],capture_output=True,text=True)
             print(test.stdout.strip(),flush=True)
             if test.returncode==0:break

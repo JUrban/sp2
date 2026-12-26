@@ -10,10 +10,10 @@ Then
 $$
  \boxed{\displaystyle
  \left|\bigcup_{x\in X} B(x,\sqrt2)\right|
- \ge8|X|+B\sum_{x\in X}(24-W(x)),\qquad B=0.17.}
+ \ge8|X|+B\sum_{x\in X}(24-W(x)),\qquad B=0.175.}
  \tag{G}
 $$
-This strengthens the coefficient $1/6$ in [Li's Theorem 1.1(a)][li] by 2%. The proof of (G) does not assume any count theorem. To interpret this as a surplus use $W(x)\le24$, [Li's Proposition 2.1][count]. We have not replayed his counting proof. The global density endpoint $\pi^2/16$ is already sharp. We make no priority claim.
+This strengthens the coefficient $1/6$ in [Li's Theorem 1.1(a)][li] by 5%. The proof of (G) does not assume any count theorem. To interpret this as a surplus use $W(x)\le24$, [Li's Proposition 2.1][count]. We have not replayed his counting proof. The global density endpoint $\pi^2/16$ is already sharp. We make no priority claim.
 
 For example, in a periodic packing with mean cubic count $\bar W$, apply (G) to the centers in a large cube. Its union fits in the cube expanded by $\sqrt2$ per side and end effects in the finite sum are of order the surface area. The occupied fraction is bounded by
 $$
@@ -24,7 +24,7 @@ The coefficient matters for every nonzero mean deficit. For arbitrary packings t
 Run from the root with Python, python-flint and NumPy.
 
 ```sh
-venv/bin/python sprint/a08/verify_global.py sprint/a08/improved0.17.json
+venv/bin/python sprint/a08/verify_global.py
 ```
 
 [Replay log](global.log). The proof below follows [Li's flag comparison][signs] and [his angular calculation][cells]. The change is a stronger reciprocal estimate for the deletion probabilities, used at all three stages, together with a new angular polynomial bound and fitted prices. We work directly in cropped Voronoi cells, which also gives one formula for all sizes of sphere-terminated flags.
@@ -54,7 +54,7 @@ $$
  \frac{x}{z(z+a)}=\frac1{x-y+a z/x}\ge\frac{j/2}{1-u}\ge H_j(x,y),
  \quad
  u=\frac j2\big(a(1-p_j)+y-(2-2/j)\big),\quad
- H_j=\frac j2(1+u).
+ H_j=\frac j2(1+u+u^2).
 $$
 Indeed $0\le u<1$ since $x-y+a p_j>0$. Put
 $$
@@ -84,7 +84,7 @@ The certificate below proves, for nonnegative polynomials $\lambda,\mu,\nu$,
 $$
  \phi\ge \lambda(m,t,r)\delta_1 + \mu(t,r)\delta_2 + \nu(r)\delta_3.\tag{4}
 $$
-This is used for four or five sites. On deleting a site from a triangle $F$, $s$ is precisely the remaining edge excess. Thus (3) discards the first term in the average, while (2) replaces $s+m$ by $U_F$ in the other two. Now average over deletions from the tetrahedron $T$. Equation (3) discards the second term while (2) replaces $U_F+t$ by $U_T$. For five sites the remaining term has nonnegative mean by (3) again, since $1-r=\kappa_5(d)$. For four sites $d=2$, so $L_5(2,c)=2t^2\ge0$ and the remaining term is nonnegative outright. This proves the required average sign in each group.
+This is used for four or five sites. On deleting a site from a triangle $F$, $s$ is precisely the remaining edge excess. Thus (3) discards the first term in the average, while (2) replaces $s+m$ by $U_F$ in the other two. Now average over deletions from the tetrahedron $T$. Equation (3) discards the second term while (2) replaces $U_F+t$ by $U_T$. For five sites the remaining term has nonnegative mean by (3) again, since $1-r=\kappa_5(d)$. For four sites $d=2$, so $L_5(2,c)=2t^3\ge0$ and the remaining term is nonnegative outright. This proves the required average sign in each group.
 
 ## Exact angular checks
 

@@ -11,7 +11,7 @@ from fractions import Fraction
 
 def read(path):
     data=json.loads(Path(path).read_text(),parse_float=lambda x:Q(str(Fraction(x))))
-    return (data[k] for k in ("B","G","P","eps","multipliers","shape"))
+    return tuple(data[k] for k in ("B","G","P","eps","multipliers","shape"))+(data.get("order",1),)
 
 def poly(coeffs,x):
     return sum(a*x**i for i,a in enumerate(coeffs))
@@ -47,8 +47,7 @@ def radial(A,B,G):
     den=poly(W5,s)*(1-s)**3
     g=sum(poly(p,3*q-2)*s**i for i,p in enumerate(G))
     J=sum(a*comb(n,i)*q**(n-i)*s**i/(i+1)*sum(Q((-1)**l*comb(i+1,l),2*n-2*i+3+2*l) for l in range(i+2)) for n,a in enumerate(B5) for i in range(n+1))
-    # Bound g*pi^2 by a signed enclosure for each summand to avoid a sign assumption on g.
-    # An alternative is to prove g>=0 everywhere under this substitution.
+    # The polynomial is concave in pi once g is nonnegative.
     certify("G",g,(Q(57735,10**5),1),(0,1))
     for p in (pi_lo,pi_hi):
         f=(6*A*J-p*p*g)*s*y**3*z**3+3*B*p*(den-z**3)
@@ -57,7 +56,8 @@ def radial(A,B,G):
         certify("radial",f1,(Q(57735,10**5),1),(0,1))
 
 
-def integrated(G,P,eps,values,shape):
+def integrated(G,P,eps,values,shape,order):
+    assert order in (1,2)
     s,m,t,r=xs=ctx.get(("s","m","t","r")).gens()
     def avg(polynomial):
         coeffs={}
@@ -76,7 +76,7 @@ def integrated(G,P,eps,values,shape):
     def chord(a,x,n,p):
         assert n*p*p>=1 and p>0
         u=Q(n,2)*((2-a)*(1-p)+(x-(2-Q(2,n))))
-        return Q(n,2)*(1+u)
+        return Q(n,2)*sum(u**k for k in range(order+1))
     d1=(2-(2-b)-chord(b,1+s,2,Q(708,1000))*(4*b-4-b*(1+s)))*s-(2-b)*m
     d2=(2-2*(2-c)-chord(c,b,3,Q(578,1000))*(4*c-4-c*b))*(s+m)-2*(2-c)*t
     d3=(2-3*(2-d)-chord(d,c,4,Q(1,2))*(4*d-4-d*c))*(s+m+t)-3*(2-d)*(1-r)
@@ -98,11 +98,11 @@ def integrated(G,P,eps,values,shape):
 
 if __name__=="__main__":
     pi_bounds()
-    B,G,P,eps,values,shape=read(sys.argv[1])
+    B,G,P,eps,values,shape,order=read(sys.argv[1] if len(sys.argv)>1 else Path(__file__).with_name("certificate.json"))
     assert B>Q(1,6)
     A=8+24*B
     assert A<2*pi_lo**2
     angular_derivative(A,B,P,eps)
     radial(A,B,G)
-    integrated(G,P,eps,values,shape)
+    integrated(G,P,eps,values,shape,order)
     print("B",B)

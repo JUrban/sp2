@@ -121,3 +121,74 @@ the number of pair sums above a threshold. The resulting sorted
 matching therefore controls the dimension quotient even with the
 stabilizer shift of $-1$. The numerical sample in direct.log is the
 one recomputed after this revision.
+
+## Update through cdae7e9
+
+I reviewed all formula, data, and checker changes since `37322d3`.
+I found no correctness issue. The changes to three-row radial projection
+use a second lower bound for the scalar Rayleigh quotient. Here is why
+it applies, including with the saved interval conventions.
+
+1. For a fixed integer witness, $v^T Jv$ uses only edges with both ends
+   in the support. All edges touching the support still enter the angular
+   actions. The scaled-chord proof can therefore use the support alone
+   even though the derivative proofs work on the larger graph. The raw
+   lower endpoint values $a,b$ of the Rayleigh quotients use
+   nonnegative $v$ and floors of the symmetric weights. They apply at
+   the two endpoints without any loss from interpolation.
+2. Write $L=l-7$, $H=h-7$, $x=n-7$, and $M=\max(i+j+h_{\rm row})+9$.
+   The final stored interval times $L^2$ encloses $M$. The two derivative
+   pairings in the three-row proof give
+   $U'\le-\gamma U$ and $0\le U\le\gamma$ for
+   $U=d\log(\sqrt{x}J_e)/d\log x$. In particular the row-1 estimate
+   uses the increasing function
+   $(2A+1)/(L+2A+1)-A/(2(H+A))$ on $0\le A\le M$.
+   Its derivative is nonnegative since $L+2A+1\le2(L+A)$ and
+   $H/(H+A)^2\le L/(L+A)^2$. Replacing $M$ by its certified upper
+   endpoint only tightens the scalar hypotheses. The resulting
+   concavity of $\sqrt{x}J_e$ in $\log x$ is preserved by nonnegative
+   combinations, giving the lower bound
+   $$
+   (1-\beta)\sqrt{L/x}\,a+\beta\sqrt{H/x}\,b,
+   \qquad \beta=\log(x/L)/\log(H/L).
+   $$
+3. Taking the maximum with the earlier lower bound preserves the
+   inequality. Neither the componentwise supersolution nor the radial
+   sign test depends on this maximum. They still use
+   $s=(1-\eta)[s_i]$ and ordinary interpolation in $n$. In the density
+   expression the maximum changes only the lower bound on
+   $\lambda-s>0$. The separate annulus computation and constant
+   projection in the expanded radial proof also check out. In particular
+   the axial Jacobian is $r_1r_2/(d_0\rho)$, giving exponent $n-1$
+   on each radius after the logarithmic substitution.
+
+[Independent scalar checks](check_new.py) passed the cap inequalities
+on all 429 radial blocks. In the 7,001 dimensions from 14000 through
+21000 the chord lower endpoint consistently beat the affine lower
+endpoint. For all 6,997 selected three-row radial block entries I took
+the upper log cost and separate angle endpoints from the boxes, then
+bounded the numerator at $s_{\min}$ and the denominator at $s_{\max}$.
+Each resulting bound was below the printed endpoint. The four remaining
+dimensions there use singletons. This check is conditional on the
+endpoint witnesses and angular tests, which the lead replays separately.
+
+[Direct samples](spot_new.py) also checked the chord against unfloored
+residue-based actions at dimensions 14049 and 20931, including the new
+last block with stabilizer second row 6. The true Rayleigh quotients
+exceeded even the chords formed with the upper ends of the stored boxes
+by more than $3\times10^{-7}$ at these interior points. See
+[the sample log](spot_new.log).
+
+The comparison file matches the blob in commit `de9e87b`. Exact
+rational comparison confirms a factor above 1.76 for all 62,537
+printed entries, with minimum approximately 1.76559246 at dimension
+3157 and maximum approximately 555.69042 at dimension 65536.
+[The scalar log](check_new.log) records the counts. The new
+single-dimension replay checks the matching source record and printed
+endpoint.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+taskset -c 6 venv/bin/python -B sprint/a34/a35/check_new.py
+taskset -c 6 venv/bin/python -B sprint/a34/a35/spot_new.py
+```

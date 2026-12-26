@@ -24,8 +24,9 @@ def mesh(c,m):
     return np.unique(np.stack(np.broadcast_arrays(u[ok,None],v[ok,None],w),axis=2).reshape(-1,3),axis=0)
 
 class BV:
-    def __init__(self,n,d,c,kmax,reg,tm,pm,weighted=False):
-        self.weighted=weighted
+    def __init__(self,n,d,c,kmax,reg,tm,pm,weighted=False,power=0):
+        self.weighted=weighted or bool(power)
+        self.power=power
         self.n,self.d,self.c,self.kmax,self.reg=n,d,c,min(kmax,d),reg
         self.tm,self.pm=tm,pm
         self.blocks=[]
@@ -99,12 +100,14 @@ class BV:
         return r
 
     def cyc(self):
-        if self.weighted: return self.pair(np.array([.5]))
+        if self.weighted and not self.power: return self.pair(np.array([.5]))
         T=.5/(1-self.c)
         x=np.linspace(1,T,9)
         u,v=np.triu_indices(len(x))
         A,B=x[u],x[v]
-        return (self.pair((1+A-B)/(2*np.sqrt(A)))+self.pair((1+B-A)/(2*np.sqrt(B)))+self.pair((A+B-1)/(2*np.sqrt(A*B))))/3
+        W=A[:,None]**self.power
+        V=B[:,None]**self.power
+        return (V*self.pair((1+A-B)/(2*np.sqrt(A)))+W*self.pair((1+B-A)/(2*np.sqrt(B)))+self.pair((A+B-1)/(2*np.sqrt(A*B))))/(1+W+V)
 
     def solve(self,tx,px,verbose=False):
         T=self.vals(tx); P=self.pair(px)
@@ -184,7 +187,7 @@ class BV:
             vmax=self.scan(K,new).max(initial=-1)
             print(it,'new',len(new),vmax,'pairs',len(x),vo,'total',round(time.time()-start,1),flush=True)
             tx=np.unique(np.vstack([tx[y>keep],new]),axis=0)
-            np.savez(out,weighted=self.weighted,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
+            np.savez(out,weighted=self.weighted,power=self.power,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
             if stop>0 and max(vmax,vo)<stop:break
             if vmax<-self.tm*.03 and vo<-self.pm*.5:
                 w=export(out+'.npz',out+'.json',basis=self)
@@ -213,6 +216,7 @@ if __name__=="__main__":
     p.add_argument('--steps',type=int,default=40)
     p.add_argument('--seed')
     p.add_argument('--weighted',action='store_true')
+    p.add_argument('--power',type=int,default=0)
     p.add_argument('--stop',type=float,default=0)
     p.add_argument('--keep',type=float,default=2e-6)
     args=vars(p.parse_args())

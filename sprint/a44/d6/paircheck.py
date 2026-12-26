@@ -149,8 +149,8 @@ def new_payments():
     Mids = [(near,ends[1]),(ends[1],ends[2]),(ends[2],middle)]
     n=0
     extra = [(a,b,P([c(p)])) for a,b,p in [
-        (c(-100),c(22),0),(c(22),c(25),40),(c(25),c(26),50),
-        (c(26),c(30),120),(c(30),c(48),1000)]]
+        (c(-100),c(20),0),(c(20),c(25),60),(c(25),c(26),90),
+        (c(26),c(30),200),(c(30),c(48),1000)]]
     extra += [(c(48),c(50),700*(c(50)-X)),(c(50),c(51),P())]
     for a,b,h in charges:
         for lo,hi,p in extra:

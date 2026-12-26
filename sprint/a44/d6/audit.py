@@ -5,16 +5,16 @@ from core import Q,arb
 
 def endpoint():
     core.check_endpoint()
-    # Angular tolerance 0.00049. Bounds in millionths throughout this comparison.
-    target = Q(29795,10)
+    # Bounds in millionths throughout this comparison.
+    target = Q(30905,10)
     assert min(4178-3*90,1475+4*1325-2*1200,1399+1727,
                1475+1727,986+2147,986+2300,
-               Q(3655,10)+Q(21478,10)+66922*cliques6.h/24)>target
+               Q(3655,10)+Q(21573,10)+Q(4987,10)+69)>=target
     v = arb.pi()**3/6
     C = core.R2**3*v-core.loss+target/10**6
-    assert C>arb(Q(12911271644812513,10**15))
-    assert v/C<arb(Q(400248164720960,10**15))
-    assert v/C*Q(12499,12500)<arb(Q(400216144867782,10**15))
+    assert C>arb(Q(12911382644812513,10**15))
+    assert v/C<arb(Q(400244723761343,10**15))
+    assert v/C*Q(12499,12500)<arb(Q(400212704183442,10**15))
     print('tighter threshold',C,v/C,v/C*Q(12499,12500),flush=True)
 
 def audit(full=False):

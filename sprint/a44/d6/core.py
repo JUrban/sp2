@@ -104,10 +104,10 @@ def check_endpoint():
     V = arb.pi()**3/6
     base = R2**3*V-loss
     assert V/base<arb(Q(400340550250618,10**15))
-    crop = base+Q(2960,10**6)
-    assert crop>arb(Q(12911252144812513,10**15))
-    assert V/crop<arb(Q(400248769219975,10**15))
-    assert V/crop*Q(12499,12500)<arb(Q(400216749318438,10**15))
+    crop = base+Q(3000,10**6)
+    assert crop>arb(Q(12911292144812513,10**15))
+    assert V/crop<arb(Q(400247529223963,10**15))
+    assert V/crop*Q(12499,12500)<arb(Q(400215509421626,10**15))
     print('crop', crop)
     print('alone', V/crop)
     print('p=8e-5', V/crop*Q(12499,12500))

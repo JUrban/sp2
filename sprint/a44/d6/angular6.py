@@ -8,35 +8,35 @@ def regular():
     angles = (half,)*3
     norms = (Q(2),)*3
     triplevolume.derivatives()
-    regular = triplevolume.hermite_bound(angles,norms,4)*10**6
+    regular = triplevolume.hermite_bound(angles,norms,6)*10**6
     pre = triplevolume.simple_bound(angles,norms)[2][-1]*10**6
-    assert pre<52 and regular<arb(Q(44026,1000))
+    assert pre<52 and regular<arb(Q(44025,1000))
     V = transform(li(0),[(half,half)]*3)
     val = V[0,0,0]*10**6
     assert val<-Q(44358,1000)
-    T = transform(li(0),[(c(49),c(51))]*3)
+    T = transform(li(0),[(c(48),c(51))]*3)
     for k in range(3):
-        der = max(map(abs,np.diff(T,axis=k).ravel()))*12*50*10**6
-        assert der<84
+        der = max(map(abs,np.diff(T,axis=k).ravel()))*12*100*10**6/3
+        assert der<119
     # Rational checks in the perturbation argument. The geometric inequalities
     # giving these constants are explained in the audit note.
-    Z = c(6)
+    Z = c(9)
     hinv = Q(5,2)
-    abs_xi = Q(53,1000)
-    assert hinv*c(2)/(1-hinv*c(2))<abs_xi
-    assert 3/(1-hinv*c(2))<c(316)
-    assert 2*hinv/(1-hinv*c(2))<c(527)
-    assert 2/(1-2*abs_xi)**2<c(251)
-    assert 2*abs_xi+c(251)*abs_xi*c(527)<c(85)
-    assert 2*c(2)/c(48)<c(10)
-    assert Q(9,2)/c(34)-c(85)-c(60)>c(1170)
-    assert 2*c(316)/(1-2*abs_xi)<c(710)
-    assert 2+4*c(710)<31
-    assert Q(12,11)*(half+31*c(17))<c(630)
-    R = Q(44026,1000)
-    assert c(1170)-52*c(630)/R>c(420)
-    assert R*c(420)/(1+c(420)*Z)>140
-    assert val+R<-c(31)
+    abs_xi = Q(84,1000)
+    contraction = 1-hinv*c(4)
+    assert hinv*c(3)/contraction<abs_xi
+    assert 2/contraction<c(223)
+    assert 2*hinv/contraction<c(556)
+    assert 2/(1-2*abs_xi)**2<c(289)
+    assert 2*abs_xi+c(289)*abs_xi*c(556)<c(152)
+    assert 2*c(4)/c(46)<c(18)
+    assert Q(9,2)/c(34)-c(152)-c(68)>11
+    assert 2*c(223)/(1-2*abs_xi)<c(537)
+    assert 2+4*c(537)<24
+    assert Q(12,11)*(half+24*c(17))<5
+    R = Q(44025,1000)
+    assert 11-52*5/R>5 and 5*R/(1+5*Z)>150
+    assert val+R<-Q(333,1000)
     print('regular upper',regular,'Li polynomial',float(val),'derivative',float(der),flush=True)
 
 def repeated(T):
@@ -101,12 +101,12 @@ def witness_test(path=witness/'angular.json'):
     h = a(1)/6+sum(g)/2
     a += sum(v*p for v,p in zip(g,G[1:]))
     for l,u,q in charges:
-        nonnegative((1-w)*q+Q(1,1000)-a-r,l,u)
-    for size,threshold in [(75,1727),(76,1829),(77,1933),(78,2038),(79,Q(21478,10))]:
-        gain = comb(size,2)*(r-Q(1,1000))-size*h-comb(size,3)*Q(49,10**5)
+        nonnegative((1-w)*q+Q(2,10000)-a-r,l,u)
+    for size,threshold in [(75,1727),(76,1829),(77,1933),(78,2038),(79,Q(21573,10))]:
+        gain = comb(size,2)*(r-Q(2,10000))-size*h-comb(size,3)*Q(4,10000)
         assert gain>threshold
         print('angular lower',size,gain,float(gain),flush=True)
-    triple_test(W,w,Q(49,10**5),c(31))
+    triple_test(W,w,Q(4,10000),c(31))
 
 if __name__=='__main__':
     regular()

@@ -6,7 +6,10 @@ def poly(n,c):
     return sum(k*harmonic(n,l) for l,k in enumerate(c))/10**7
 
 edge,umax,vmax,wmax = map(c,[48,51,37,30])
-coeffs = ([5353722,22937864,45263417,56408148,42741572,20968209,0,0,0,4266099],
+coeffs = ([5262633,22417716,43959261,54306643,40803700,19763924,0,0,0,3884012],
+          [9842617,31405126,41745947,28904397,8717960],
+          [11076939,27956110,25038197,8271621])
+fs = ([5353722,22937864,45263417,56408148,42741572,20968209,0,0,0,4266099],
           [10117216,32649034,44017632,31087176,9598363],
           [11378753,29177166,26732831,9110113])
 fs = [poly(6-j,d) for j,d in enumerate(coeffs)]
@@ -22,21 +25,21 @@ def projections():
     assert c(94)**2 < 1-v2
     assert (r+v2)**2 < m2*(1-v2)**2
     assert (r+v2-m2)/(1-v2-m2)<wmax
-    assert q*q-c(4)>0 and r<(1-r*r)**2
+    assert q*q-Q(1,15)>0 and r<(1-r*r)**2
     zlo,zhi = c(28),c(38)
     assert (q-r*r)/(1-q*q)>zlo and (r-q*q)/(1-r*r)<zhi
     s2 = 1-2*r*r/(1+q)-v2
     assert s2 > Q(647,1000)
-    assert zlo>wmax*zhi/s2 and zhi*(1+c(17))<s2
+    assert zlo>wmax*zhi/s2 and zhi*(1+c(20)/s2)<s2
     assert (2+2*wmax)*zhi**2 < s2
     for n,w,co,size in [(5,vmax,[9990000,47388645,89713779,92912398,44808650,0,0,4225034],29),
                        (4,wmax,[9990000,34647851,48713533,39058130,8695572,0,0,5660110],15)]:
         nonnegative(-poly(n,co),-1,w)
         assert sum(co) < size*co[0]
     for j,f in enumerate(fs):
-        a,b = ideal[j](c(22)),ideal[j](Q(1,2))
+        a,b = ideal[j](c(20)),ideal[j](Q(1,2))
         end = [umax,vmax,wmax][j]
-        assert a==[c(22),c(-4),c(-17)][j]
+        assert a==[c(20),Q(-1,15),c(-20)][j]
         assert ideal[j](umax)<=end
         nonnegative(-f,-1,a)
         nonnegative(1-f,a,b)
@@ -45,7 +48,7 @@ def projections():
     print('D6 projection bounds passed.')
 
 v,h = Q(1673,10**4),Q(1672,10**4)
-w = (c(544),c(313),c(254))
+w = (c(555),c(310),c(254))
 
 def integral():
     a = Q(1,36)
@@ -83,25 +86,28 @@ def integral():
 def accounting():
     c0,c1,c2 = [Q(a[0],10**7) for a in coeffs]
     h0,h1,h2 = [f(1) for f in fs]
-    z1,z2 = c(2252),c(1005)
+    z1,z2 = c(2256),c(1015)
     b2 = 2*c2*z2-h2
-    B = (2*c1*z1-h1)*b2-c2*z2**2
-    assert 0<B<390 and 0<b2<16
+    b1 = 2*c1*z1-h1
+    B = b1*b2-c2*z2**2
+    assert 0<B<380 and 0<b2<c(1526) and 0<b1<33
     base = 79*(B*(79*c0-h0)-b2*c1*z1**2)
-    assert base>66922
+    triangles = 79*(b1*(79*c0-h0)-c1*z1**2)
+    extra = Q(23,1000)
+    assert base*h/24>c(49870) and triangles*extra/6>69
     n,m = 28,14
-    H0,H1,H2 = 2*390,2*m*16,2*m*(m-1)
-    assert all(r*h/24<=s for r,s in zip((H0,H1,H2),w))
+    H0,H1,H2 = 2*(B*h/24+b1*extra/6),2*m*(b2*h/24+extra/6),2*m*(m-1)*h/24
+    assert all(r<=s for r,s in zip((H0,H1,H2),w))
     excess = 10*H0+10*H1+13*H2
-    gap = 7*2*2*(n-1)*16+5*5*H2
-    gapcost = gap*h/24 + 36*v*comb(m,2)
-    radial = excess*h/24*n/4 + 36*v*Q(n*m*(m-1),6)
+    gap = 7*2*2*(n-1)*(b2*h/24+extra/6)+5*5*H2
+    gapcost = gap + 36*v*comb(m,2)
+    radial = excess*n/4 + 36*v*850
     assert gapcost<700 and radial<6000
-    for u,p in [(25,c(40)),(26,c(50)),(30,c(120)),(48,10)]:
+    for u,p in [(25,c(60)),(26,c(90)),(30,2),(48,10)]:
         val = sum(a*max(Q(0),f(c(u))) for a,f in zip(w,y))
         assert val<p
     assert Q(12,7)>R2
-    assert Q(66922)*h/24+c(36550)+c(214780)>c(297950)
+    print('K3/6',float(triangles/6),'H coefficients',*(float(i) for i in [H0,H1,H2]))
     print('clique base',float(base),'gap cost',float(gapcost),'radial cost',float(radial))
 
 def check():

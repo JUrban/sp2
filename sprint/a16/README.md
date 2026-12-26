@@ -203,4 +203,4 @@ by translating by four along one axis. Only this isometric uniqueness
 conclusion uses Jaffe's classification as an external input.
 
 The [mixed parity result](MIXED.md) also bounds two arbitrary coordinate
-parity patterns when their Hamming distance is outside {8,16,24}.
+parity patterns when their Hamming distance differs from 24.

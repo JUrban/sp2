@@ -1,8 +1,8 @@
-# Two arbitrary coordinate parity patterns in dimension 28, except for distances 8, 16 and 24
+# Two arbitrary coordinate parity patterns in dimension 28, except for distance 24
 
 Take any integer packing with periods `4D28`, using at most two parity
 patterns modulo two. Let t be the Hamming distance between these patterns,
-or zero if there is only one. **For t outside {8,16,24}, the center density
+or zero if there is only one. **For t other than 24, the center density
 is at most one**, allowing all packing radii. The [full stock theorem](README.md)
 handles t=28 and gives an attaining example. This note treats the other
 included values of t. These results concern a restricted family.
@@ -62,9 +62,9 @@ values actually certified.
 
 | t checked | r | values covered |
 | ---: | ---: | --- |
-| 9 | 6 | 9–11 |
+| 8 | 6 | 8–11 |
 | 12 | 5 | 12–15 |
-| 17 | 4 | 17–19 |
+| 16 | 4 | 16–19 |
 | 20 | 3 | 20–23 |
 
 If M ≥ 32768, delete words down to equality, and name the larger and
@@ -95,7 +95,56 @@ bound A(19,8) ≤ 128 to each half
 ([Östergård, *The sextuply shortened binary Golay code is optimal*](https://doi.org/10.1007/s10623-018-0532-z)).
 Only this t=20 certificate uses this external input.
 
-Each entry in [split.json](split.json) lists an upper endpoint for u
+### Empty interior bound at t=8 and 16
+
+Here r=2h is even. For each binary label center w consider the shell
+of labels at Hamming distance h. Let A,B count words on it from the
+two stocks, and let N_{s,a}(w) count stock s at distance a<h.
+If A and B are both positive, all N vanish. Indeed any interior
+word would be too close in its label to an opposite-stock shell word.
+Moreover the sets of coordinates changed from w on the two sides
+are disjoint, since two h-subsets are at distance at least 2h only
+if disjoint.
+
+Suppose one side uses n of the coordinates. At t=8 we have h=3.
+All words on this side whose three changed coordinates include a
+given pair have mutual distance at least six in their first eight bits.
+There are at most two of them, because a triple of eight-bit words
+has total pair distance at most 16. Counting the three pairs per word
+bounds this side by `f(n)=floor(2 binom(n,2)/3)`.
+At t=16 we have h=2. Each label has at most 32 words in a stock, so
+`f(n)=32 binom(n,2)` suffices. For the 32 bound, convert the 16-bit
+words to unit sign vectors. Their Gram matrix G has off-diagonal entries
+in [−1,0], so for m words
+`tr(G²) ≤ 2m − Σ G_ij ≤ 2m` where the sum runs over all entries.
+Cauchy–Schwarz gives `m² ≤ rank(G) tr(G²) ≤ 32m`.
+Consequently `2AB ≤ C = max_n 2 f(n) f(k−n)`, with C equal to 1800
+and 460800 respectively.
+
+For an interval ending at U in the size of the larger stock,
+`uv ≥ U(32768−U)`. Hence for any weights d_{s,a}, and n₀=u,n₁=v,
+
+    (1 − Σ_{s,a} d_{s,a} N_{s,a}(w)/n_s)²
+        − 2 U(32768−U) A B / (C u v) ≥ 0 .
+
+The second term vanishes unless both stocks hit the shell, in which
+case the square is one. Sum over all binary centers w. Writing
+I(j,a,b) for the number of w at distances a,b from fixed labels at
+distance j, the three resulting expectation kernels are
+
+    within s   2^(k−1) − 2 Σ_a d_{s,a} binom(k,a)
+               + Σ_{a,b} d_{s,a} d_{s,b} I(j,a,b)
+    across     − 2 U(32768−U) I(j,h,h) / C .
+
+There are no interior cross-products since labels from opposite
+stocks have distance at least 2h. The intersection count is
+`binom(j,(a−b+j)/2) binom(k−j,(a+b−j)/2)`, zero if either lower
+index is invalid. The optional extra field in [empty.json](empty.json)
+is a nonnegative multiplier and two lists of the d weights scaled by 1000.
+
+### Combining and verifying the kernels
+
+Each entry in [split.json](split.json) or [empty.json](empty.json) lists an upper endpoint for u
 and rows `[p,q,x,y,z]`. Sum these kernels, and denote the largest
 allowed off-diagonal value of each within-stock kernel by a,b and of
 the cross kernel by c. Let A,B be the respective within-stock values
@@ -106,7 +155,7 @@ on the diagonal. The nonnegative sum of expectations is at most
 The [checker](split_check.py) verifies the gaps A−a and B−b are
 nonnegative and the expression is strictly negative at both ends of
 each listed interval. Convexity covers the intervening u, giving the
-contradiction. The intervals cover every integer in the stated range.
+contradiction. The intervals cover every integer in the stated range. The earlier checks for t=9 and t=17 are retained for independent comparison.
 
 ## Squared separation 31 and t below 24
 

@@ -75,7 +75,7 @@ def solve(seed,out,tm=2e-7,pm=1e-5,steps=25):
         print(n,it,len(tx),len(px),'objective',round(b.q@z+1,6),'max',tr.max(),pa.max(),'time',round(time.time()-st,1),flush=True)
         if tr.max()<-tm*.1 and pa.max()<-pm*.1:
             np.savez(out,n=n,d=d,c=c,kmax=kmax,K=K,z=z,tx=tx,px=px)
-            w=export(out+'.npz',out+'.json')
+            w=export(out+'.npz',out+'.json',basis=b)
             check_pair(w)
             Path(out+".tmp").write_text(triple_input(w))
             test=subprocess.run([HERE/"bv3","--cert",out+".tmp"],capture_output=True,text=True)

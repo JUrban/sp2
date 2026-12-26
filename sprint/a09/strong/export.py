@@ -8,7 +8,7 @@ from pathlib import Path
 def encode(v):
     a=approx(v)
     return [a.hex(),approx(v-dyad(a)).hex()]
-def export(path,dest,guard=2e-14):
+def export(path,dest,guard=2e-14,basis=None):
     seed=np.load(path)
     n,d,kmax=map(int,(seed['n'],seed['d'],seed['kmax']))
     c=float(seed['c'])
@@ -27,14 +27,24 @@ def export(path,dest,guard=2e-14):
         V=M([[h[j] for j in range(m)] for h in T[:m]])
         A=V*U.inv()
         L=M(m,m)
-        if k<=kmax:
-            S=K[:m*m].reshape(m,m)
-            K=K[m*m:]
+        if k<=kmax and basis is not None:
+            sl,C,i,j,off=basis.blocks[k]
+            U=np.empty_like(C)
+            U[i,j]=U[j,i]=seed['z'][sl]*off
+            Z=M([[dyad(a) for a in row] for row in C])
+            L=M([[dyad(a) for a in row] for row in U])
             for i in range(m):
-                for j in range(m):
-                    L[i,j]=(dyad(S[i,j])+dyad(S[j,i]))/2
-        for i in range(m):
-            L[i,i]+=dyad(guard)
+                L[i,i]+=dyad(guard)
+            L=Z*L*Z.transpose()
+        else:
+            if k<=kmax:
+                S=K[:m*m].reshape(m,m)
+                K=K[m*m:]
+                for i in range(m):
+                    for j in range(m):
+                        L[i,j]=(dyad(S[i,j])+dyad(S[j,i]))/2
+            for i in range(m):
+                L[i,i]+=dyad(guard)
         B=A.transpose()*L*A
         G.append(dict(k=k,order=m,entries=[[encode(B[i,j]) for j in range(m)] for i in range(m)]))
     w=dict(format="bv3_exact_certificate_v1",dim=n,d_bv=d,s0_hex=c.hex(),b=b,a=a,G=G)

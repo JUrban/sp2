@@ -184,7 +184,7 @@ class BV:
             tx=np.unique(np.vstack([tx[y>2e-6],new]),axis=0)
             np.savez(out,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
             if vmax<-self.tm*.03 and vo<-self.pm*.5:
-                w=export(out+'.npz',out+'.json')
+                w=export(out+'.npz',out+'.json',basis=self)
                 check_pair(w)
                 Path(out+".tmp").write_text(triple_input(w))
                 test=subprocess.run([HERE/"bv3","--cert",out+".tmp"],capture_output=True,text=True)

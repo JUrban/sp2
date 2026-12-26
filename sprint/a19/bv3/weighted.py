@@ -2,13 +2,14 @@
 from certificate import X, check_pair, Q, arb, ctx, polynomial, positive, dyad, approx, number
 
 
-def weighted_pair(w, k, correction=False):
+def weighted_pair(w, k, correction=False, shift=Q(0)):
+    assert 0<=shift<=1 and (not shift or correction)
     assert type(k) is int and k >= 0
     if correction: assert 0<k<=36
     if k == 0:
         return check_pair(w)
     if correction:
-        p, obj, diagonal = polynomial(w,return_diagonal=True)
+        p, obj, diagonal = polynomial(w,return_diagonal=True,shift=shift)
     else:
         p, obj = polynomial(w)
     c = dyad(float.fromhex(w['s0_hex']))
@@ -17,6 +18,7 @@ def weighted_pair(w, k, correction=False):
     half = Q(1, 2)
     boxes = positive(-p, Q(-1), half)
     if correction:
+        if shift: boxes+=positive(diagonal,Q(-1),c)
         from triangle import corrected_sign
         boxes+=corrected_sign(p,diagonal,k,T)
     elif k<=36:
@@ -32,10 +34,15 @@ def weighted_pair(w, k, correction=False):
     return T, obj
 
 
-def augment(constraints,caps):
+def augment(constraints,caps,shift=Q(0)):
     assert len(constraints)==len(caps)
-    return [(t,m,k,(1+sum(number(a) for a in cap['a']))/m)
-            for (t,m,k),cap in zip(constraints,caps)]
+    result=[]
+    for (t,m,k),cap in zip(constraints,caps):
+        A=sum(number(a) for a in cap['a'])
+        B=polynomial(cap)[1]-1-number(cap['b']['b00'])-A
+        assert B>=0
+        result.append((t,m,k,(1+A+(2*shift-shift**2)*B)/m))
+    return result
 
 
 def radial(r, model, constraints):

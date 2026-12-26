@@ -94,14 +94,14 @@ def fit(n,caps,amp=None,gamma=0,tangent=1):
     return w,est,(1-est/float(old['upper']))*1e6
 
 
-def promote(n,rows,amp=None,tangent=None):
+def promote(n,rows,amp=None,tangent=None,shift=Q(0)):
     constraints=[r[:3] for r in rows]
     caps=[(float(t),float(m),k) for t,m,k in constraints]
     if tangent is not None:
-        constraints=augment(constraints,[r[3] for r in rows])
+        constraints=augment(constraints,[r[3] for r in rows],shift)
         gamma=np.array([float(r[-1]) for r in constraints])
         w,est,gain=fit(n,caps,amp,gamma,float(F(tangent)))
-        w.update(correction=True,tangent=str(F(tangent)))
+        w.update(correction=True,tangent=str(F(tangent)),self_shift=str(shift))
     else:
         w,est,gain=fit(n,caps,amp)
     print(n,est,gain,'ppm',list(map(lambda x:float(F(x)),w['costs'])),flush=True)
@@ -136,8 +136,8 @@ def candidate(model,c,z,t):
     return w
 
 
-def power_for(w,correction=False):
-    p,obj,f=polynomial(w,return_diagonal=True)
+def power_for(w,correction=False,shift=Q(0)):
+    p,obj,f=polynomial(w,return_diagonal=True,shift=shift)
     c=float.fromhex(w['s0_hex'])
     T=.5/(1-c)
     answer=1
@@ -160,7 +160,7 @@ def power_for(w,correction=False):
     return answer
 
 
-def generate(n,files,points,margin,mode,correction=False):
+def generate(n,files,points,margin,mode,correction=False,shift=Q(0)):
     assert not correction or mode=="weighted"
     candidates={}
     for path in files:
@@ -182,11 +182,11 @@ def generate(n,files,points,margin,mode,correction=False):
             for frac in (.96,.8,.5,.1,.001):
                 t=margin*frac*z[0]/3
                 w=candidate(m,c,z,t)
-                k=power_for(w,correction) if weighted else 0
+                k=power_for(w,correction,shift) if weighted else 0
                 ok=False
                 for _ in range(5):
                     try:
-                        T,N=cap(w,n,exe,k,correction)
+                        T,N=cap(w,n,exe,k,correction,shift)
                         rows.append((T,N,k,w))
                         ok=True
                         break
@@ -213,6 +213,7 @@ if __name__=='__main__':
     p.add_argument('--margin',type=float,default=2e-6)
     p.add_argument('--amp',type=float)
     p.add_argument('--tangent')
+    p.add_argument('--self-shift',default='0')
     args=p.parse_args()
-    rows=generate(args.n,args.files,args.points,args.margin,args.mode,args.tangent is not None)
-    promote(args.n,rows,args.amp,args.tangent)
+    rows=generate(args.n,args.files,args.points,args.margin,args.mode,args.tangent is not None,Q(args.self_shift))
+    promote(args.n,rows,args.amp,args.tangent,Q(args.self_shift))

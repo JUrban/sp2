@@ -19,7 +19,8 @@ def gegen(n,d):
         a.append(((2*i+n-2)*X*a[-1]-(i+n-3)*a[-2])/(i+1))
     return a[:d+1]
 
-def polynomial(w,return_diagonal=False):
+def polynomial(w,return_diagonal=False,shift=Q(0)):
+    cross=P([0])
     diagonal=P([0])
     n,d=w['dim'],w['d_bv']
     b=w['b']
@@ -35,10 +36,10 @@ def polynomial(w,return_diagonal=False):
             q=sum(number(x)*z for x,z in zip(row,G))
             diagonal+=(1-X*X)**k*q*G[i]
             if k==0:
-                p+=2*q(1)*G[i]
+                cross+=2*q(1)*G[i]
                 obj+=G[i](1)*q(1)
-    p+=diagonal
-    return (p,obj,diagonal) if return_diagonal else (p,obj)
+    p+=diagonal+cross
+    return (p,obj,diagonal+shift*cross) if return_diagonal else (p,obj)
 
 def positive(p,l,h,depth=0):
     assert depth<=50 and p(l)>0 and p(h)>0

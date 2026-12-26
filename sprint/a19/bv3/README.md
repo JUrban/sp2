@@ -86,3 +86,17 @@ After summing over sites we can round \(N\) upward since \(W\ge0\). For any rati
  \qquad \gamma=\frac{1+A}{N}.
 \]
 The verifier reconstructs \(\gamma\) from the exact dyadic harmonics and the rounded count bound. It checks the weighted radial inequality with \(q_*\) and its derivative instead of \(q\). In the corrected case the cutoff triples still determine the order of the costs. Equal triples are ordered by \(\gamma\).
+
+## Optional shift at the root
+
+A corrected witness may also specify a rational parameter \(\lambda\in[0,1]\) in the field **self_shift**. Its default is zero. In the conditional quadratic form at root \(i\), evaluate the positive semidefinite kernel on the deterministic vector with entries \(q_j\) for \(j\ne i\) and entry \(t_i=1-\lambda(1-q_i)\) at \(i\). In the difference between the expectation above and this nonnegative quadratic form, the diagonal \(j=\ell\ne i\) contributes the previous variance term. Pairs with exactly one of \(j,\ell\) equal to \(i\) contribute \(2(1-t_i)\sum_{j\ne i}q_j F(1,x_{ij},x_{ij})\). The root diagonal contributes \((1-t_i^2)F(1,1,1)\). Multiply by \(q_i\) and sum over \(i\). Since
+\[
+  1-t_i^2=(1-q_i)(2\lambda-\lambda^2(1-q_i))
+  \ge (1-q_i)(2\lambda-\lambda^2),
+\]
+the same argument applies with
+\[
+ f(x)=F(x,x,1)+2\lambda F(1,x,x),\qquad
+ \gamma=\frac{1+A+(2\lambda-\lambda^2)F(1,1,1)}{N}.
+\]
+For nonzero shifts the checker proves \(f>0\) on \([-1,c]\) by exact Bernstein coefficients. This preserves the missing-edge test and the reduction to shortest side 1. In the formula for \(\gamma\), the numerator uses the exact unrounded \(F(1,1,1)\).

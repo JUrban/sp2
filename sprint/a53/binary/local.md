@@ -5,19 +5,20 @@ dispensed with. The same sharp conclusion holds under the following
 pair test, with a possibly smaller absolute tolerance $\delta>0$.
 Keep a common $D_7$ translation lattice, but choose the shift
 $w_p\in\mathbb R^7/D_7$ separately at every projected site $p$.
-Require only
+Call a pair relevant if it belongs to a triple of distinct sites
+contained in an open disk of radius $R=1/\sqrt2$. Require only
 $$
- |p-q|<\sqrt2\quad\Longrightarrow\quad
+ p,q\text{ relevant}\quad\Longrightarrow\quad
  \operatorname{dist}_\infty(w_p-w_q,\tfrac12\mathbb Z^7)
  \le\delta .
 $$
 Here the distance is well defined since $D_7$ is contained in the
-half-grid. No comparison at projected distance exactly $\sqrt2$ is
-required.
+half-grid. As a simpler sufficient condition, one may impose this
+test on all pairs at projected distance below $\sqrt2$.
 
 ## Lifting along short paths
 
-Join pairs of projected distance strictly below $\sqrt2$ in a graph.
+Join the relevant pairs in a graph.
 Every such oriented edge has a unique nearest half-grid displacement
 modulo $D_7$ for $\delta<1/4$. Use the Hamming weight of its binary
 part to decide selection. At weight zero use its integer parity for
@@ -37,8 +38,15 @@ need not be continued consistently around long cycles.
 
 ## Where the lifts are used
 
-In the assignment and [area estimates](ledger.md) every cutting
-bisector comes from a graph edge. A negative triple need only be
+Make bisector cuts **only** on selected graph edges. Untested
+pairs impose no cuts. The projected separation is still at least
+$1/2$ even for untested pairs by the $D_7$ covering radius. Indeed
+nearest rounding with maximum coordinate error $m$ and optional
+parity correction on such a coordinate gives an internal square at
+most $7m^2+1-2m\le7/4$ on $[0,1/2]$. Thus all local counts remain
+uniformly bounded.
+
+In the assignment and [area estimates](ledger.md) A negative triple need only be
 defined on three pairwise joined vertices. For a loss all three
 vertices are within $D$ of the observation point. Even the block
 eligibility condition with $x,y<C$ and
@@ -63,8 +71,11 @@ disk about the circumcenter lies at distance at most
 $$
  0.633+1/20+1/\sqrt2 < \sqrt2
 $$
-from $p$. These sites and their defining neighbors therefore belong
-to the same radius-two graph neighborhood. In particular all sites
+from $p$. More specifically, each such covering site and all three
+triangle vertices belong to the same open $R$-disk centered at the
+covered point, off boundaries. Thus every such covering site is
+joined directly to $p$ or is $p$. These sites and their defining
+neighbors therefore belong to the same radius-two graph neighborhood. In particular all sites
 of the limiting square sector or second mixed triangle are in the
 lift, with shift errors tending to zero. This supplies every label
 and displacement needed for the [contact](contacts.md) and
@@ -75,12 +86,26 @@ unchanged.
 
 ## Example separating the hypotheses
 
-For any positive tolerance take planar sites $(j\sqrt{1+2\theta},0)$
-for $j\in\mathbb Z$ and shifts $j e_1+\theta j e_2$, with irrational
-$0<\theta<\min(\delta,1/8)$. The only graph edges are consecutive
-pairs. Their internal distance has square $1-2\theta+\theta^2$
-by correcting parity at the second coordinate. The total squared
-distance on an edge is $2+\theta^2$. No other pairs impose
-constraints. The shifts are dense modulo half-steps in coordinate
-two, so no common translate has all errors smaller than $1/4$.
-This example only illustrates the distinction between the hypotheses.
+For any positive tolerance take irrational
+$0<\theta<\min(\delta/2,1/16)$, set $h=\sqrt{1/4+\theta}$ and
+$w=(1/2,\ldots,1/2)$. At every $(hj,n)$ for $j,n\in\mathbb Z$
+put the shift
+$$
+ (j+2n)w+j\theta e_1 .
+$$
+At a horizontal step the internal square is $7/4-\theta+\theta^2$
+since a half-integer tie corrects parity. At two horizontal steps
+the internal square is $1-4\theta+4\theta^2$ by correcting the
+parity of the all-ones vector in coordinate one. Thus the full
+squared distances are at least two in both cases. The vertical
+step has internal square one. A vertical plus one horizontal step
+has the same internal square as a single horizontal step. All other
+pairs already have projected square at least two.
+
+Every pair of projected distance below $\sqrt2$ differs by at most
+two horizontal steps, so its label difference is within $2\theta$
+of the half-grid. There are genuine tested triples, for instance
+three consecutive horizontal sites. The shifts are dense modulo
+half-steps in coordinate one, so no common translate has all errors
+smaller than $1/4$. The full number density
+$1/(2h)=1/\sqrt{1+4\theta}$ approaches one.

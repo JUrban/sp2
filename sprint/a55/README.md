@@ -2,6 +2,16 @@
 
 At `15c093733e186fb891fae37014c7c95f73b263ec` I found no gap in [low.md](../lead/exponent/low.md), [low.py](../lead/exponent/low.py), [optimal.md](../a41/optimal.md) or [optimal.py](../a41/optimal.py). The crossing conclusion is conditional on the packet inequality at the indicated heights. A finite packet theorem must supply this input. This review takes the [polynomial envelope](../a43/polynomial.md) and [elementary slit estimates](../a41/slit.md) as separately audited by [a52](../a52/README.md). Here are details of the checks and some intermediate inequalities implicit in the notes.
 
+## Further results
+
+* [The polynomial envelope](envelope.md) holds from $m=10^{12}$.
+* [The crossing theorem](crossing.md) holds from $m=10^{12}$ and $mb^2\ge4.45$, with a smaller finite loss.
+* [The product packet](product.md) holds at ratios $2.070$ and $2.084$ from $m=10^{12}$, giving unrestricted density gains using the harmonic bank.
+* [The four-pair detour](detour.md) gives gains above $5.2751\cdot10^{-7}$ from $n=2\cdot10^{12}$ and $1.75115\cdot10^{-6}$ from $n=2\cdot10^{14}$. This includes the corrected left-extension estimate.
+* [Replay output](replay.log) covers the original audit and extensions.
+
+## Original arithmetic checks
+
 Both source scripts passed, including all listed sample values. To rerun independent arithmetic from the repository root use
 
 ```sh

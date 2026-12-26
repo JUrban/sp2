@@ -12,7 +12,7 @@ The same list includes every globally perfect pattern as defined below. This las
 
 ## 1. From equality to a unimodular ambient lattice
 
-For a full even lattice $L$ write $d=\operatorname{covol}(L)$ and $R$ for the number of roots (vectors of squared length two). Let $c=32$ if the roots include an orthogonal frame of size 16, and $c=30$ otherwise. We proved
+For a full even lattice $L$ write $d=\operatorname{covol}(L)$ and $R$ for the number of roots (vectors of squared length two). Let $c=32$ if the roots include an orthogonal frame of size 16, and $c=31$ otherwise. We proved
 \[
  d(1+R/c)\ge16.
 \]
@@ -22,7 +22,7 @@ At each lattice site $z$ an independent set $X\subset L$ avoiding root differenc
 \]
 Call a pattern perfect if both inequalities are equalities, the second one at all sites. A periodic independent set of number density $1/16$ is perfect since one can average over a period, and all its periods belong to $L$. This applies to every full even ambient lattice containing a translate of the packing.
 
-With no roots, perfection means $X=L$ and $d=16$. With roots, equality requires a full frame by the strict inequality in the no-frame case of the global proof. At a vacancy the 32 occupied neighbors in (1) must form 16 antipodal pairs about the vacancy, since distinct occupied root vectors are orthogonal or opposite. For every $p\in X$ and every root $\alpha$, the vacancy $p+\alpha$ therefore forces $p+2\alpha\in X$. Thus even a perfect pattern given without periods is periodic under the doubled root lattice. It has density $1/16$ by averaging (1).
+With no roots, perfection means $X=L$ and $d=16$. With roots, equality requires a full frame by the strict inequality in the no-frame case of the global proof. At a vacancy the 32 occupied neighbors in (1) must form 16 antipodal pairs about the vacancy, by the equality case of the Gram matrix estimate in [the global proof](even.md). For every $p\in X$ and every root $\alpha$, the vacancy $p+\alpha$ therefore forces $p+2\alpha\in X$. Thus even a perfect pattern given without periods is periodic under the doubled root lattice. It has density $1/16$ by averaging (1).
 
 In the rootless case we first pass to an even overlattice of index two. The discriminant group $L^*/L$ has order 256. If it has an element $z+L$ of order $2^a\ge8$, the order-two class represented by $2^{a-1}z$ has even squared norm because $2^a|z|^2$ is integral. Otherwise the exponent is at most four, so its order-two torsion space has dimension at least four over $\mathbb F_2$. On this space the squared norm modulo one is additive with values in $\{0,1/2\}$ because twice each pairing is integral. On its kernel, of dimension at least three, squared norm modulo two is a quadratic form. It has a nonzero zero. Indeed if it took value one on every nonzero vector, the polar form would pair a fixed nonzero vector to one with each of two further basis vectors and also with their sum, contradicting bilinearity. Adjoin a representative of the resulting class to $L$. This gives the desired even overlattice. Its covolume is 8, so it has roots, and since $X$ is still optimal it has a full frame as well.
 

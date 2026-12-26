@@ -14,7 +14,7 @@ This strengthens the [previous argument](tolerance.md). The tolerance remains ex
 
 Use $f=1-16\eta*\mu$ as in the local identity, with $\eta$ a nonnegative smooth radial probability bump of radius less than one. In the exact model the centers in the open ball of radius 1000 about the origin have all squared distances even. No condition is used on other centers. Anchor one of the centers and form the even lattice in its span. Apply the construction in [the local averaging argument, §1](localize.md#1-local-averaging-kernels) with the following smaller constants. An empty patch uses a point mass at zero.
 
-Set $a=27/20$. Use $2a$ for the successive height threshold and $a$ for the radius of the transverse ball. As before write $r$ for the selected rank, $q=16-r$, $d_0$ for the covolume in the selected span, and $R$ for the root count there. The discrete, Voronoi and transverse factors define a probability kernel $K$. With $c=32$ in the full root-frame case and $30$ otherwise,
+Set $a=27/20$. Use $2a$ for the successive height threshold and $a$ for the radius of the transverse ball. As before write $r$ for the selected rank, $q=16-r$, $d_0$ for the covolume in the selected span, and $R$ for the root count there. The discrete, Voronoi and transverse factors define a probability kernel $K$. With $c=32$ in the full root-frame case and $31$ otherwise,
 $$
  d_0(1+R/c)\ge\max(1,16/2^q).
 $$

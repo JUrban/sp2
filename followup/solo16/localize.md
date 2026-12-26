@@ -12,7 +12,7 @@ Write $\mu$ for the counting measure of the centers. For any ball of radius 2000
 
 Starting with the zero subspace, adjoin independent vectors of $L$ whose distances to the preceding subspace are at most $9/2$, until this is impossible. Let $U$ be the resulting space, $r=\dim U$, $q=16-r$ and $L_0=L\cap U$. Two different parallel slices of the patch in the direction $U$ have perpendicular separation greater than $9/2$. Within each slice the sites belong to one translate of $L_0$. The Voronoi domain $V$ of $L_0$ in $U$ has radius at most $(9/4)\sqrt r$. Indeed, rounding in reverse order along the orthogonalized chosen vectors makes each orthogonal component of the error at most $9/4$. The domain has volume $d_0=\operatorname{covol}(L_0)$.
 
-Apply the global lattice inequality to $L_0\oplus 2\mathbb Z^q$ in orthogonal coordinates. Its roots are the $R$ squared-norm-two vectors of $L_0$. Take $c=32$ if there are 16 orthogonal roots, $c=30$ otherwise. Section 2 of the global proof gives
+Apply the global lattice inequality to $L_0\oplus 2\mathbb Z^q$ in orthogonal coordinates. Its roots are the $R$ squared-norm-two vectors of $L_0$. Take $c=32$ if there are 16 orthogonal roots, $c=31$ otherwise. Section 2 of the global proof gives
 \[
   2^q d_0(1+R/c)\ge16.
 \]
@@ -27,7 +27,7 @@ Use point masses for zero-dimensional factors. The transverse ball has volume at
  K*\mu_0\le\frac{c}{(c+R)d_0\,2^q}\le\frac1{16}
  \quad\text{almost everywhere}.
 \]
-Indeed, at most one slice contributes. In that slice each lattice site receives weight at most $c/(c+R)$ from the first convolution, by the orthogonal-axis argument in the global proof. Its Voronoi tiles have disjoint interiors.
+Indeed, at most one slice contributes. In that slice each lattice site receives weight at most $c/(c+R)$ from the first convolution, by the Gram matrix bound in the global proof. Its Voronoi tiles have disjoint interiors.
 
 ## 2. A lemma on local averages
 

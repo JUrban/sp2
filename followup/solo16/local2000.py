@@ -4,6 +4,12 @@ from fractions import Fraction as Q
 def need(ok):
     if not ok: raise ArithmeticError()
 
+need(255*32**2>510**2)
+need(255*280**2>256*279**2)
+need((1+Q(4,31))/(1+Q(4,32))==Q(280,279))
+need(255*Q(16,17)**2>225 and 226*33**2>256*31**2)
+print("Frame and no-frame thresholds PASS")
+
 a=Q(27,20)
 n=16
 # Volume recurrence using pi>3.14.

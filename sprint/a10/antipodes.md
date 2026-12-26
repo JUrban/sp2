@@ -7,8 +7,8 @@ strict local density maxima up to isometry with the same positive
 tolerance in **all** finite supercells. The 19D model splits into two
 components which can translate independently a small amount. Each
 component separately has strictness, and periodic equality for the
-union gives precisely two congruent-to-model components by
-[Theorem 3](unions.md).
+union gives precisely two components by [Theorem 3](unions.md),
+each congruent to one of the model components.
 
 These are realizations of the Gram constructions in
 [Chen, Hu, Li, Wang and Wu, §3](https://arxiv.org/abs/2505.02394).

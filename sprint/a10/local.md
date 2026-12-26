@@ -283,7 +283,7 @@ support.
 ## 6. Interior estimates and summation
 
 There exist fixed finite radii $K>2H+3$ and $B$ such that at a site
-*p* full to $K$, called *good*, we have
+$p$ full to $K$, called *good*, we have
 $$
  e_p\le C\sum_{q\in Y\cap B_B(p)} (S_q+e_q^2). \tag{8}
 $$

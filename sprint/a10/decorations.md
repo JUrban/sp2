@@ -52,8 +52,7 @@ the $m$ types of $x$ contributes a total of $1/m$ by exactness for
 constants. Increase $J$ to bound the diameter of the motif of $X$
 and the covering radii of $Z,X$. The $a_{xz}$ may have either sign.
 
-In the complete model, assign to $x$ the following integrand for
-the raw volume, given by
+In the complete model, the raw volume at $x$ has integrand
 $$
  I_x(y)=
  \frac{\sum_{z\in Z} a_{xz}\phi_R(y-z)}

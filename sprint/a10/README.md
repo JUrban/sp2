@@ -30,7 +30,7 @@ The radii and omission count are explicit. The positive tolerance is
 existential throughout this work.
 
 The general method yields local density theorems for specified examples
-in **every dimension 9–31**, including many high-density nonlattices.
+in **every dimension 2–31**, including many high-density nonlattices.
 There is no unrestricted density result here, and no new lower record.
 In particular the 11D examples concern historical 72-word models. The
 larger 577-site construction lies outside these checks.
@@ -42,13 +42,14 @@ larger 577-site construction lies outside these checks.
 | Finite periodic unions, with an equality result for separated parts | [Theorem 3](unions.md) |
 | Any periodic model containing one rigid periodic subset | [Theorem 4](decorations.md) |
 | Explicit patch size in 26D | [Theorem 5](patch.md) |
+| Short patch radius for transitive models, including roots in 2–8D | [Theorem 6](lattices.md) |
 | Best, Coxeter–Todd, Julin, Hamming–Witt, Barnes–Wall, Bierbrauer–Edel, Vardy and other examples in 9–18D and 25–31D | [Code and layer applications](codes.md) |
 | Chen–Hu–Li–Wang–Wu models in 19–21D | [Antipodes](antipodes.md) |
 | Four- and three-translate projections in 20D and 22D, and lattices in 23–24D | [Leech sections](leech.md) |
 
 Use the following commands at the repository root with NumPy, SymPy
-and python-flint installed. The code checks require only the standard
-library. Do not disable assertions.
+and python-flint installed. The binary and hexacode checker needs only the
+standard library. Do not disable assertions.
 
 ```sh
 python constructions/kummer26/verify_supercells.py

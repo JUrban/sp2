@@ -76,6 +76,10 @@ can leave that enlarged set. Restricting $J$ to the support
 **before** polynomial evaluation is justified for nonnegative
 power coefficients as a lower estimate by deleting walks.
 For signed power coefficients that justification does not apply.
+For example on the one-row graph take the fourth normalized zonal
+harmonic and use just the trivial label. The full multiplier has
+zero diagonal entry there by harmonic orthogonality. Restriction
+first gives $W_4(0)=3/((n-1)(n+1))>0$, an overestimate.
 
 ## The simplex
 

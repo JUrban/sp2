@@ -95,6 +95,39 @@ def exact_checks():
           vertices, "vertices and", cells, "interlacing pairs")
 
 
+def harmonic_checks():
+    """Evaluate the full degree recursion on rows of the one-type graph."""
+    checked = 0
+    for n, start in product((4, 5, 8, 15, 20, 101), range(11)):
+        def transition(v):
+            out = [F(0)]*(len(v)+1)
+            for i, x in enumerate(v):
+                down = F(i, 2*i+n-2)
+                out[i+1] += x*(1-down)
+                if i:
+                    out[i-1] += x*down
+            return out
+
+        previous = [F(0)]*start + [F(1)]
+        current = transition(previous)
+        for k in range(1, 13):
+            nxt = transition(current)
+            for j in range(len(nxt)):
+                back = previous[j] if j < len(previous) else 0
+                nxt[j] = ((2*k+n-2)*nxt[j]-k*back)/(k+n-2)
+            previous, current = current, nxt
+            assert sum(nxt) == 1 and min(nxt) >= 0
+            assert bool(nxt[0]) == (start == k+1)
+            checked += 1
+        # The isolated trivial label has J=0. Substitution before
+        # enlarging the graph can incorrectly increase a coefficient.
+        u, v = F(1), F(0)
+        for k in range(1, 4):
+            u, v = v, -k*u/(k+n-2)
+        assert v == F(3, (n-1)*(n+1)) > 0
+    print("Nonnegative full-graph Gegenbauer rows passed for", checked, "cases")
+
+
 def exp_bounds(x):
     """Bounds for exp(x) for the small positive arguments used below."""
     assert 0 < x <= 3
@@ -179,5 +212,6 @@ def numerical_checks():
 
 if __name__ == "__main__":
     exact_checks()
+    harmonic_checks()
     tangent_checks()
     numerical_checks()

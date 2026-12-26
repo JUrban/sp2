@@ -89,7 +89,8 @@ oscillatory multipliers.
 
 The proofs are analytic. [audit.py](audit.py) provides small
 independent rational checks of Weyl products, Vandermonde tiling,
-the rational cut transform and the constants in the tangent lemma.
+the rational cut transform, full-graph harmonic multiplication and
+the constants in the tangent lemma.
 It also runs floating-point cross-checks of the logarithmic moments
 and the Gaussian limit. These numerical checks have no role in the
 proofs. From the project root run

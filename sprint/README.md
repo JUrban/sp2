@@ -1,6 +1,6 @@
 # Second sprint, 26 December 2026
 
-Starting commit 59c8f90. Work began 01:30 UTC. Aim to finish research by 06:00 and verification by 06:15 UTC. The user authorizes up to 60 Astra workers, 20 CPU cores, 40 GB RAM and 600 GB storage. Use no Lean. The live agent limit is three workers plus the lead. Rotate assignments in three lanes, logging each worker's own results under its numbered directory and committing with pathspecs. The lead runs on cores 16–19. Lane A uses 0–5, B uses 6–11, C uses 12–15. Limit workers to 9, 9 and 8 GB respectively and the lead to 10 GB. Retain the prior main table until a new endpoint survives replay.
+Starting commit 59c8f90. Work began 01:30 UTC. Aim to finish research by 06:00 and verification by 06:15 UTC. The user authorizes up to 60 Astra workers, 20 CPU cores, 40 GB RAM and 600 GB storage. Use no Lean. The initial group of three is complete. On resumption the environment exposed 61 concurrent slots. To keep within the compute budget, group 2 has 16 workers with one core and at most 1.8 GB each, plus four cores for the lead. Workers log their own results under numbered directories and commit by path. Retain the prior main table until a new endpoint survives replay.
 
 ## Evidence standard
 
@@ -10,10 +10,28 @@ An unrestricted exact result comes first. Next come rigorous improvements on the
 
 | Worker | Subject | Result |
 |---|---|---|
-| a01 | D7 layer density in 9D, without a local gap hypothesis | pending |
-| a02 | Sharper low-dimensional flag transfer in 5D and 6D | pending |
-| a03 | Continuous Levenshtein angle in the weighted projection | pending |
+| a01 | D7 layer density in 9D, without a local gap hypothesis | local two-color criterion and rotation bound, unrestricted layer question open |
+| a02 | Sharper low-dimensional flag transfer in 5D and 6D | both improved, verify before promotion |
+| a03 | Continuous Levenshtein angle in the weighted projection | 3,878 improved versus main table, replay queued |
+| a04 | Weighted Gaussian arc and shorter interpolation | in progress |
+| a05 | 7D flag transfer | in progress |
+| a06 | Angular multipliers for projection | in progress |
+| a07 | General D7 layer shifts in 9D | in progress |
+| a08 | 4D single cell bound | in progress |
+| a09 | Shell weights in 9D–48D | in progress |
+| a10 | Uniform Kummer supercell rigidity | in progress |
+| a11 | Sharpness of incomplete-star thresholds | in progress |
+| a12 | Quantitative saddle descent | in progress |
+| a13 | General complex packets at smaller heights | in progress |
+| a14 | Optimizing the contour tilt | in progress |
+| a15 | Effective Peng–Wu error terms | in progress |
+| a16 | Lower constructions in 26D–40D | in progress |
+| a17 | Layers in 14D–23D | in progress |
+| a18 | Compact profiles in 49D–279D | in progress |
+| a19 | Further 5D and 6D centroid gains | in progress |
 
 ## Lead investigation
 
 First priority is to identify sources of slack in the strongest finite upper bounds. Separately, develop a reusable route from structured finite configurations to whole packings. Track the difference between global optimality and local rigidity throughout.
+
+The main asymptotic project is an explicit numerical saving on the LP exponent, following Tanaka and Peng–Wu. Initial packet and tilt estimates are in [lead/exponent](lead/exponent/). Quantitative vertical descent and a shifted reconstruction are independent tasks. Aim for linear saving in the tilt parameter by excluding normalized gaps.

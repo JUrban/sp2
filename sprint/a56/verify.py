@@ -1,5 +1,6 @@
 """Independent Cohn–Elkies radial witness checker using python-flint."""
 from decimal import Decimal
+from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 import argparse
@@ -27,7 +28,7 @@ def polynomials(n, z):
                  for p in (physical, fourier))
 
 
-def ray(p, start, cuts, batch=12, bits=192):
+def ray(p, start, cuts, batch=6, bits=192):
     """Adapted from a18/check.py. Test compact intervals and the final ray."""
     assert p(start) > 0 and p[p.degree()] > 0
     shift = arb_poly([1, 2])
@@ -42,11 +43,21 @@ def ray(p, start, cuts, batch=12, bits=192):
         start = end
     for i in range(0, len(cuts), batch):
         origin = start
-        translated = p(arb_poly([arb(origin), 1]))
+        ends = cuts[i:i+batch]
+        span = ends[-1] - origin
+        polynomial = p(arb_poly([arb(origin), arb(span)]))
         with ctx.workprec(bits):
-            for end in cuts[i:i+batch]:
+            terms = polynomial.coeffs()
+            lower = 144+int(span)//3
+            if len(terms) > lower:
+                # The discarded tail is at least -x^lower sum |a_i| on [0,1].
+                truncated = terms[:lower] + [-sum(map(abs, terms[lower:]))]
+                translated = arb_poly(truncated)
+            else:
+                translated = polynomial
+            for end in ends:
                 assert end > start
-                q = translated(arb_poly([arb(start-origin), arb(end-start)]))
+                q = translated(arb_poly([arb((start-origin)/span), arb((end-start)/span)]))
                 interval = arb_poly(q.coeffs()[::-1])(arb_poly([1, 1]))
                 stack.append((interval, 0))
                 start = end
@@ -63,8 +74,6 @@ def ray(p, start, cuts, batch=12, bits=192):
                 stack.append((q(shift), depth+1))
                 stack.append((arb_poly(values[::-1])(shift), depth+1))
     return leaves
-
-
 
 
 def evaluate(record):
@@ -101,21 +110,35 @@ def replay(n, old):
     assert 0 < density < arb(rational(bound))
     assert rational(bound) < rational(old)
     ratio = Decimal(old)/Decimal(bound)
-    print(f'{n}D PASS  density < {bound}  leaves={leaves}  improvement={ratio:.6g}x',flush=True)
     return dict(dimension=n, upper=bound, previous_upper=old,
                 improvement=f'{ratio:.10g}', degree=len(record['laguerre'])-1,
-                sha256=sha256(data).hexdigest())
+                leaves=leaves, sha256=sha256(data).hexdigest())
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dimensions", type=int, nargs="*")
     parser.add_argument("--write", action="store_true", help="Write the table after replay")
+    parser.add_argument("--jobs", type=int, default=1, help="Number of replay workers")
     args = parser.parse_args()
     dims = sorted(int(path.stem[1:]) for path in DEST.glob('d*.json'))
     assert dims and (not args.write or not args.dimensions)
     old = previous()
-    results = [replay(n, old[n]) for n in args.dimensions or dims]
+    chosen = args.dimensions or dims
+    bounds = [old[n] for n in chosen]
+    results = []
+
+    def collect(stream):
+        for row in stream:
+            results.append(row)
+            print(f"{row['dimension']}D PASS  density < {row['upper']}  "
+                  f"leaves={row['leaves']}  improvement={row['improvement']}x", flush=True)
+
+    if args.jobs == 1:
+        collect(map(replay, chosen, bounds))
+    else:
+        with ProcessPoolExecutor(max_workers=args.jobs) as executor:
+            collect(executor.map(replay, chosen, bounds))
     table = HERE / 'results.csv'
     if args.write:
         with table.open('w') as file:

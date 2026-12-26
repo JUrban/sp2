@@ -11,7 +11,8 @@ from verify import DEST, HERE, evaluate, rational, previous
 
 A18 = HERE.parent/'a18'
 sys.path.insert(0,str(A18))
-from hermite import solve, interpolate
+from hermite import interpolate
+from nodes import solve
 
 
 def pilot(n, degree):
@@ -28,17 +29,15 @@ def upwards(x):
     return result
 
 
-def generate(n, p1, p2, old, write=False, bits=96):
+def generate(n, p1, p2, old, write=False, bits=96, precision=320):
     points, s = interpolate(n, p1, p2, None)
     destination = DEST/f'd{n}.json'
     current = json.loads(destination.read_text())['upper'] if destination.exists() else old
     now = time.monotonic
     start = now()
-    witness = solve(n, points, s)
+    witness = solve(n, points, s, precision, bits)
     mid = now()
-    del witness['C'], witness['amplitude']
-    z = [int(Q(t)*2**280) >> (280-bits) for t in witness['laguerre']]
-    witness['laguerre'] = z
+    z = witness["laguerre"]
     a = arb(n)/2
     estimate = arb(sum(z))/(sum(z[::2])-sum(z[1::2])) * (arb(Q(witness['s0']))/8)**a / (a+1).gamma()
     ratio = float(estimate/arb(rational(old)))
@@ -62,12 +61,13 @@ if __name__ == '__main__':
     parser.add_argument('second', type=int)
     parser.add_argument('dims', nargs='+', type=int)
     parser.add_argument('--bits', type=int, default=96)
+    parser.add_argument('--precision', type=int, default=320)
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
     p1, p2 = (pilot(n, args.degree) for n in (args.first, args.second))
     old = previous()
     for n in args.dims:
         try:
-            generate(n, p1, p2, old[n], args.write, args.bits)
+            generate(n, p1, p2, old[n], args.write, args.bits, args.precision)
         except Exception as error:
             print('FAIL', n, type(error), str(error)[:160], flush=True)

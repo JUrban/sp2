@@ -36,6 +36,10 @@ def test(l,r,beta,B,depth=0):
  t=(l+r)/2
  return test(l,t,beta,B,depth+1)+test(t,r,beta,B,depth+1)
 if __name__=='__main__':
+ R=(1+D*D).sqrt()
+ assert D/R>A('.897') and R<A('2.265') and R-D<A('.233')
+ assert A('.99')*A('1.897')*A('1.23')>A('2.309')
+ assert A('.636615')<(2/A.pi())*(1-A('7e-6'))
  assert Fraction(data.lines[0][2])==Fraction('.15')
  assert Fraction(data.lines[0][3])==Fraction('.3184')
  end=Fraction('.45')

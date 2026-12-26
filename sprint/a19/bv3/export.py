@@ -14,7 +14,7 @@ def export(path,dest,guard=2e-14):
     c=float(seed['c'])
     K=seed['K']
     a=[encode(dyad(x)) for x in seed['z'][:2*d]]
-    b=dict(b00=encode(dyad(1e-14)),b01=encode(Q(0)),b11=encode(dyad(1e-14)))
+    b=dict(b00=encode(dyad(1e-14)),b01=encode(Q(0)),b11=encode(dyad(1e-12)))
     G=[]
     y=(2*X+1-dyad(c))/(1+dyad(c))
     T=[P([1]),y]

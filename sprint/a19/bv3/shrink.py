@@ -30,11 +30,21 @@ class Shrink:
     def raw(self,x):
         return np.c_[self.F(x),eval_gegenbauer(self.index,(self.n-2)/2,x[:,None])/self.diag]
 
-    def solve(self,c,margin=1e-6):
+    def solve(self,c,margin=1e-6,power=None):
         assert c<=self.c
         T=.5/(1-c)
         g=self.raw(np.array([1-T/2,np.sqrt(T)/2,c,1/(2*np.sqrt(T))]))
         r=np.vstack([(g[0]+2*g[1])/3,(g[2]+2*g[3])/3,self.raw(np.linspace(-1,.5,91))])
+        if power is not None:
+            # Use an expanded grid. Replay checks all triangles independently.
+            grid=np.linspace(1,T+5e-5,13)
+            i,j=np.triu_indices(len(grid))
+            A,B=grid[i],grid[j]
+            X=self.raw((A+B-1)/(2*np.sqrt(A*B)))
+            Y=self.raw((1+B-A)/(2*np.sqrt(B)))
+            Z=self.raw((1+A-B)/(2*np.sqrt(A)))
+            a,b=A[:,None]**power,B[:,None]**power
+            r=np.vstack([r[2:],(X+a*Y+b*Z)/(1+a+b)])
         for it in range(24):
             res=linprog(self.obj,A_ub=r,b_ub=np.full(len(r),-1-margin),options=dict(threads=1))
             assert res.success

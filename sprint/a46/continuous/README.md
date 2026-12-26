@@ -45,3 +45,5 @@ In particular the triple test holds automatically if no $S$ lies strictly betwee
 For example take the three shifts $0,t,2t$ with $t=e_1+\mathbf1/3$. Each pair has $S=7/3$ and squared internal distance $10/9$. Place them over an equilateral triangle of squared side $8/9$. Its circumradius is below $3/5$, so the negative-triple exclusion in the proof is active. The shifts are separated from the half-grid in every coordinate. Small independent perturbations are allowed on enlarging the triangle slightly. Repeating these triples at large period gives an infinite example. The bound is sharp by [the four-class construction](../../../local/d7-four-shift-fibers.md).
 
 The [local continuous tolerance theorem](tolerance.md) permits small errors, graph choices per projected edge and arbitrary shifts on the negative triples subject to a deficit test. Its proof uses [a relative contact lemma](contact.md) for two tiles on different translates of the half-grid.
+
+A [second result for continuous clusters](clusters/README.md) allows arbitrary parity and rounding sums up to $1/2$ within clusters. It gives area at least one **individually** with a smaller baseline disk.

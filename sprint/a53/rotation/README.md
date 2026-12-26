@@ -9,7 +9,7 @@ number density one. They permit a **different grid for each pair**.
 * **Exact short-pair condition.** Whenever $|p-q|^2<5/4$, all
   internal centers of the two layers lie on some grid. The
   [improved threshold](sharp.md) even allows replacing $5/4$
-  by $1.2499$.
+  by $1.2499$ and [testing only relevant pairs](relevant.md).
 * **Perturbed local condition.** There is an absolute $\delta>0$
   such that it suffices to have the following. On each pair
   occurring in a triple of distinct sites in an open disk of radius

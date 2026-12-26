@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from flint import arb, arb_mat, fmpq as Q, ctx
 from scipy.special import roots_genlaguerre
-from scipy.linalg import qr, solve_triangular
+from scipy.linalg import qr, solve_triangular, eigvalsh_tridiagonal
 import highspy
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -15,12 +15,21 @@ sys.path.insert(0,str(ROOT))
 from check import source_data, previous, power51
 
 
+def zeros(k, alpha):
+    if k <= 350:
+        return roots_genlaguerre(k, alpha)[0]
+    index = np.arange(1,k,dtype=float)
+    return eigvalsh_tridiagonal(
+        2*np.arange(k)+alpha+1,
+        np.sqrt(index*(index+alpha)),
+    )
+
 def fejer(n,d,wall):
     """Maximize weighted Vandermonde by Newton, optionally fixing left endpoint."""
-    nodes=roots_genlaguerre(d+1,n-3)[0]
+    nodes=zeros(d+1,n-3)
     if nodes[0]>wall:
         return nodes
-    nodes=wall + np.r_[0,roots_genlaguerre(d,1)[0]]
+    nodes=wall + np.r_[0,zeros(d,1)]
     m=n/2-1
     for _ in range(50):
         u=nodes[1:]
@@ -61,7 +70,7 @@ class Projector:
             self.logs.append(np.log(abs(diff)).sum(axis=1)+w)
             self.signs.append((-1.)**np.arange(d,-1,-1))
             for x,logw in zip(points,w):
-                weight=arb(math.exp(logw))
+                weight=arb(math.exp(logw)) if logw>-700 else arb(logw).exp()
                 q.append([v*weight*(-1 if side and i%2==0 else 1) for i,v in enumerate(vector(n,d,x))])
         q.extend([[arb(1/unit)]*(d+1),[arb(-1)**i for i in range(d+1)]])
         a=arb_mat(q)
@@ -187,7 +196,7 @@ class Model:
         return np.array(solution.col_value)
 
 def fit(n,d,s,margin=2e-8,debug=False,pure=False):
-    ctx.prec=384 if d>270 else 240
+    ctx.prec=448 if d>350 else 384 if d>270 else 240
     source=source_data(n)
     upper=float(previous()[n])
     unit=upper*math.exp(math.lgamma(1+n/2)-n/2*math.log(s/8))

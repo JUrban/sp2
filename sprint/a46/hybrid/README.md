@@ -28,3 +28,19 @@ $$
 This disproves the proposed pointwise lower bound. It leaves summed area estimates open. The example can repeat periodically with large period.
 
 Run `venv/bin/python sprint/a46/hybrid/check.py` from the repository root for an exact rational check of all 21 gaps, selections and the corner calculation.
+
+## Extending the selection while retaining the two-edge angular test
+
+Here is a further obstruction for **any** extension retaining the existing selected edges. Keep the five integer positions above and instead use
+$$
+ U=(999/1000,999/1000),\quad
+ V=(1/2,-1/40),\quad T=(3/2,-1/40)
+$$
+with shifts $(1/2,1/2,1/2,1/2,1/20,0,0)$, $h$, $h+e_1$ respectively. The exact [check](wedge.py) verifies the packing and that the only initially selected edges are the four axial edges and $VT$.
+
+Any extension yielding hybrid area at least one at $P$ must select $UV$. Indeed, both $U,V$ beat $P$ throughout $x+y>999/1000$ in the unit square. Selection of either $PU$ or $PV$ would also delete area there. However, the two selected neighbors $T,U$ at $V$ violate the [angular test](../../a07/wedges.md). With $(x,y)=U-V$ and $c=x^2+y^2$ the two bisectors intersect strictly inside the radius-$1/\sqrt2$ disk, at displacement $(1/2,(c-x)/(2y))$ from $V$, and
+$$
+ W=\frac{2c-(1+c)x}{8y}=\frac{1448663077}{8192000000}
+ <\frac{177}{1000}<\frac{\arccos(x/\sqrt c)}{2\pi}.
+$$
+For the last comparison use $2\pi(177/1000)<1113/1000$ and the degree-six cosine lower polynomial there. Run `venv/bin/python -B sprint/a46/hybrid/wedge.py` for rational verification. This rules out combining the pointwise hybrid target with the original requirement on **every pair** of selected neighbors by adding edges alone. It leaves open regrouping corners and changing the originally selected edges.

@@ -8,6 +8,19 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 17 venv/bin/python -B sprint
 
 The verifier accepts dimensions as optional arguments. It checks every cap, the angular model and all radial and Fourier inequalities. It uses no numerical optimization in replay.
 
+## Certified endpoints
+
+The relative decreases use the [a09 bounds](../../a09/results.csv) in the same dimension. The [comparison table](results.csv) also gives the earlier workspace bounds, individual certificate hashes and the selected certificate parameters. These strict upper bounds leave the exact densities open.
+
+| Dimension | Strict upper bound | Relative decrease | BV3 degree | Power | Root shift |
+|---:|---:|---:|---:|---:|---:|
+| 13 | [0.057352176301297](certificates/d13.json) | 3.2626% | 14 | 12 | 13/100 |
+| 14 | [0.042696740930665](certificates/d14.json) | 4.3587% | 14 | 15 | 17/100 |
+| 15 | [0.031660613446898](certificates/d15.json) | 5.5310% | 14 | 15 | 9/100 |
+| 16 | [0.023275950043737](certificates/d16.json) | 6.2200% | 14 | 15 | 1/10 |
+
+All four witnesses use squared cutoff \(4/3\), the diagonal correction and unit tangent. The [replay log](replay.log) contains the sign checks and density bounds. Run [test_triangle.py](test_triangle.py) for separate checks of the integer polynomial identities.
+
 ## Retaining neighbors with unequal probabilities
 
 Take minimum separation 1 and fix a squared cutoff \(T=1/(2(1-c))\) with \(1<T<2\) for positive powers and \(1<T\le21/20\) for zero power. Connect all pairs at squared distance \(a<T\). Give each edge weight \(q(a)=a^{-k}\) for an integer \(k\ge0\). At each vertex \(v\) retain incident neighbors independently with probability \(q(a)\). Let \(M_v\) be the number retained and \(W_v=\mathbb E M_v\) the sum of incident weights.
@@ -141,4 +154,14 @@ taskset -c 17 ./constrain.sh 16 work/w16_.605_p.npz 13 .625 12 10 .03
 
 ~~~sh
 taskset -c 17 ../../../venv/bin/python -B reweight.py 13 14 15 16
+~~~
+
+## Selection of the four witnesses
+
+The final searches used degree 14, projected blocks through index 6, cosine cutoff 0.625 and target triple margin \(2\times10^{-6}\). We used the constrained objective with zero additional Gram penalty. The 13D search started from contacts found at cutoff 0.605 and targeted power 12. The 14D and 15D searches moved from power 12 to 15 at the same cutoff of 0.625. The 16D search moved from cutoff 0.6 to 0.625 at target power 15. All four refits used automatic root shifts. We selected by verified density. For example, a further degree-16 trial in dimension 16 reduced the weighted count bound but increased the resulting density estimate.
+
+To regenerate the numerical comparison from the saved certificates, run the following command after the verification step.
+
+~~~sh
+taskset -c 17 ../../../venv/bin/python -B report.py
 ~~~

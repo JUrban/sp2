@@ -1,5 +1,7 @@
 # Counting neighbors and overlapping caps in dimension five
 
+**Update.** [The refined argument](PLUS.md) raises the surplus to $0.001145$ and gives an unrestricted upper bound of **$0.504377919559698$** with a19. Run **venv/bin/python sprint/a31/plus.py** for both levels of the calculation.
+
 **Theorem.** For any finite $X\subset\mathbb R^5$ with distances at least two,
 $$
 \left|\bigcup_{x\in X} B(x,1.3)\right|

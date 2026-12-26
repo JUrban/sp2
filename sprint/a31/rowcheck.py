@@ -7,8 +7,8 @@ n=45
 θ=Q(1,5)
 scale=Q(5,2)
 lam=Q(3,100)
-def check():
-    rows=json.loads((here/'rowdata.json').read_text())
+def check(filename='rowdata.json',scales=[scale]*7,target=Q(550,10**6)):
+    rows=json.loads((here/filename).read_text())
     shift=rational(rows[2])
     assert len(shift)==84
     common=[shift[13*l:13*(l+1)] for l in range(6)]
@@ -23,12 +23,12 @@ def check():
         assert (i==1 and t>0) or (i==0 and t<0)
         intercept=M[13,13]/2-quad(z-col(cc[0]),J)/2
         for l in range(1,7):
-            intercept-=quad(col(cc[l]),inv[l])/(2*(1-θ)*scale)
+            intercept-=quad(col(cc[l]),inv[l])/(2*(1-θ)*scales[l])
         for l in range(3):
             intercept-=quad(col(bb[l]),Bs[l][0].inv())*Q(3,2*n)
         intercept+=s+44*r+k*t
         print('row',k,float(intercept))
-        assert intercept>Q(550,10**6)
+        assert intercept>target
         for lo,j,hi in [dom[0],dom[4],dom[5]]:
             v=ph[j]
             polys=[dot(c,v) for c in cc]

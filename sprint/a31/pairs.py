@@ -76,9 +76,9 @@ def bound(X,box,target):
     for arr in (M,N,J):
         assert arr.min()>-2**55 and arr.max()<2**55
     return (X-M[:,None,None]-N[None,:,None]-J[None,None,:]).max()+T<=V
-def check(box,j,lo,hi,p,depth=72,k=0,slope=False):
+def check(box,j,lo,hi,p,depth=72,k=0,slope=False,rate=Q(225,100000)):
     assert j>=k and 0<=p<=400
-    Y=root(box,j,k,(Q(1,2)-X)*Q(225,100000) if slope else Poly())
+    Y=root(box,j,k,(Q(1,2)-X)*rate if slope else Poly())
     def cosine(d,e,t):
         return (d*d+e*e-t*t)/(2*d*e)
     seen=0

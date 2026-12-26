@@ -38,7 +38,7 @@ def check():
     assert b1>0 and 0<b2<7 and 0<B<104
     K=B*45*(45*c0-h0)-b2*45*c1*z1**2
     print('K4',float(K),'addition',float(K/15000000))
-    assert K>=4800
+    assert K>=4880
     assert 104*22+7*144+864+576<=4800
     assert 7*384+2880<=5600
     assert Q(5600,15000000)+Q(16,10**7)*32*36<=Q(225,100000)

@@ -181,21 +181,21 @@ class Model:
         solver.deleteRows(len(stale),stale)
         return np.array(solution.col_value)
 
-def fit(n,d,s,margin=2e-8,debug=False):
-    ctx.prec=240
+def fit(n,d,s,margin=2e-8,debug=False,pure=False):
+    ctx.prec=384 if d>270 else 240
     source=source_data(n)
     upper=float(previous()[n])
     unit=upper*math.exp(math.lgamma(1+n/2)-n/2*math.log(s/8))
     P=Projector(n,d,s,unit,debug)
     x,cap,power_cost=profile_cap(n,source)
-    edges=(x+1)*s
+    edges=np.array([s]) if pure else (x+1)*s
     def rows(points):
         both=np.zeros((len(points),d+4))
         for side,mask in enumerate((points>=s-1e-5,points<s-1e-5)):
             pts=abs(points[mask])
             result,logratio=P.evaluate(pts,side)
             both[mask,:-3]=result
-            if side==0:
+            if side==0 and not pure:
                 v=pts/s
                 a,b=cap(v)
                 y=np.zeros(len(v))
@@ -213,10 +213,10 @@ def fit(n,d,s,margin=2e-8,debug=False):
             return np.r_[np.geomspace(t,1.8*t,4*k),np.geomspace(1.8*t,1e6,22)]
         return np.unique(np.r_[dense(a),-dense(b),np.linspace(edges[:-1],edges[1:],k*4).ravel(),np.linspace(s,s+12,15*k),
                 -np.linspace(0,b[0],8),tail(a[-1]),-tail(b[-1])])
-    samples=grid(14)
+    samples=grid(12 if pure else 14)
     mesh=rows(samples)
     model=Model(P,margin)
-    z=model.update(rows(grid(3)))
+    z=model.update(rows(grid(2 if pure else 3)))
     for k in range(60):
         v=mesh@z
         idx=np.flatnonzero((v[:-2]<v[1:-1]) & (v[1:-1]>=v[2:]))+1
@@ -242,14 +242,21 @@ def fit(n,d,s,margin=2e-8,debug=False):
     else:
         raise ValueError('iteration limit')
     actual=P.converter*arb_mat([[arb(v)] for v in P.rotation@z[:-3]])
-    coefficients=[Q((u.mid()*2**200).floor().unique_fmpz(),2**200) for u in actual.entries()]
+    coefficients=[Q((u.mid()*2**290).floor().unique_fmpz(),2**290) for u in actual.entries()]
     X,Y=[Q(rat(unit*v)) for v in z[-3:-1]]
-    charge=X**2/Y
-    amplitude=Y/X
+    if X==Y==0:
+        charge,amplitude=Q(0),Q(1)
+    else:
+        charge=X**2/Y
+        amplitude=Y/X
     candidate={'dimension':n,'s0':rat(s),'C':str(charge),'amplitude':str(amplitude),'laguerre':list(map(str,coefficients))}
     if n==51:
         candidate.update(kernel_weight=str(Q(source['kernel_weight'])*Y/power_cost),origin=[str(Q(v)*X/power_cost) for v in source['origin']])
     objective=float((sum(coefficients)+charge)/(sum(coefficients[::2])-sum(coefficients[1::2])))
+    if debug:
+        folder=HERE/'work'
+        folder.mkdir(exist_ok=True)
+        np.savez(folder/f"mesh{n}-{d}.npz",points=nearby,values=violations[:len(nearby)],z=z)
     return candidate, objective/unit
 
 if __name__=="__main__":

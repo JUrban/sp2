@@ -8,9 +8,9 @@ import csv
 from hashlib import sha256
 import json
 import sys
-import time
+from decimal import Decimal
 
-from flint import arb, arb_poly, ctx, fmpq as Q, fmpq_poly, fmpz_poly
+from flint import arb, arb_poly, ctx, fmpq as Q
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -47,12 +47,19 @@ def previous():
     with (ROOT/'results.csv').open() as f:
         return {int(row['dimension']): row['density_strict_upper'] for row in csv.DictReader(f)}
 
-def ray(polynomial,left,n):
+def ray(polynomial,left,n,anchors=()):
     """Descartes test using two affine changes and coefficient reversal."""
     assert polynomial(left)>0 and polynomial.leading_coefficient()>0
-    q=arb_poly(polynomial)(arb_poly([arb(left),arb(n)]))
+    poly=arb_poly(polynomial)
+    stack=[]
+    for end in map(Q,anchors):
+        assert end>left
+        q=poly(arb_poly([arb(left),arb(end-left)]))
+        interval=arb_poly(q.coeffs()[::-1])(arb_poly([1,1]))
+        stack.append((interval,0))
+        left=end
+    stack.append((poly(arb_poly([arb(left),arb(n)])),0))
     shift=arb_poly([1,2])
-    stack=[(q,0)]
     accepted=0
     while stack:
         p,d=stack.pop()
@@ -83,19 +90,26 @@ def check_geometry(n,source):
 def evaluate(record,geometry=False):
     n=record['dimension']
     assert isinstance(n,int) and 49<=n<=279
-    source=source_data(n)
-    triangles=check_geometry(n,source) if geometry else None
-    ctx.prec=1024
+    ctx.prec=max(768,3*len(record["laguerre"])+96)
     z=list(map(Q,record['laguerre']))
     s=Q(record['s0'])
     assert len(z)>=2 and s>0
     P,H=base.polynomials(n,z)
     assert P(0)>0 and H(0)>0
+    C=Q(record['C'])
+    t=Q(record['amplitude'])
+    if C==0:
+        power=arb(n)/2
+        density=arb(P(0)/H(0))*(arb(s)/8)**power/(power+1).gamma()
+        positive=ray(H,Q(0),n,record.get("fourier_cuts",[]))
+        negative=ray(-P,s,n,record.get("physical_cuts",[]))
+        return density,0,positive+negative,0
+    source=source_data(n)
+    triangles=check_geometry(n,source) if geometry else None
     if n==51:
         density,_,_,_,pairs=power51.evaluate(record,base)
         return density,triangles,0,pairs
-    C=Q(record['C'])
-    t=Q(record['amplitude'])
+    ctx.prec=max(768,3*len(z)+96)
     assert C>0 and t>0
     c,x,f=[list(map(Q,source[key])) for key in ('gegenbauer','knots','phi')]
     norm=arb(sum(c))
@@ -112,3 +126,49 @@ def evaluate(record,geometry=False):
     power=arb(n)/2
     density=arb((P(0)+C)/H(0))*(arb(s)/8)**power/(power+1).gamma()
     return density,triangles,rays,pairs
+
+
+def replay(n,old,geometry=False):
+    data=(HERE/"certificates"/f"d{n}.json").read_bytes()
+    record=json.loads(data)
+    assert record["dimension"]==n and record["previous_upper"]==old
+    density,triangles,rays,pairs=evaluate(record,geometry)
+    bound=record["density_upper"]
+    assert 0<density<arb(base.rational(bound))
+    assert base.rational(bound)<base.rational(old)
+    ratio=Decimal(bound)/Decimal(old)
+    method="Cohn-Elkies" if not Q(record["C"]) else "compact"
+    print(f"{n}D PASS  density < {bound}  {method}  rays={rays} pairs={pairs} "
+          f"triangles={triangles if geometry else 'prior'}",flush=True)
+    return dict(dimension=n,density_upper=bound,previous_upper=old,
+                relative_decrease_ppm=f"{(1-ratio)*10**6:.9g}",method=method,
+                degree=len(record['laguerre'])-1,sha256=sha256(data).hexdigest())
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dimensions",type=int,nargs="*")
+    parser.add_argument("--geometry",action="store_true",help="Recompute the original angular proof as well")
+    parser.add_argument("--write",action="store_true",help="Write the table after replay")
+    args=parser.parse_args()
+    dims=sorted(int(path.stem[1:]) for path in (HERE/"certificates").glob("d*.json"))
+    assert dims and (not args.write or not args.dimensions)
+    old=previous()
+    results=[replay(n,old[n],args.geometry) for n in args.dimensions or dims]
+    table=HERE/"results.csv"
+    if args.write:
+        with table.open("w") as file:
+            writer=csv.DictWriter(file,fieldnames=results[0],lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(results)
+    if table.exists():
+        with table.open() as file:
+            rows={int(row["dimension"]):row for row in csv.DictReader(file)}
+        assert sorted(rows)==dims
+        for row in results:
+            assert rows[row["dimension"]]=={k:str(v) for k,v in row.items()}
+    print(f"PASS  {len(results)} strict density improvements")
+
+
+if __name__=="__main__":
+    main()

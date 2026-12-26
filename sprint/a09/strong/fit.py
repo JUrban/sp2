@@ -12,7 +12,6 @@ from replay import kernel,Q,angular,radial,ref,counts,ctx,arb
 
 def fit(n,caps,amp=None):
     old=ref.read(HERE.parent/f'certificates/d{n}.json')
-    r={k:old[k] for k in ('knots','phi','gegenbauer','between','long','split') if k in old}
     from mixture import radial_lp
     X,Y,c=[np.array(list(map(float,q))) for q in kernel(old)]
     B=sum(c)
@@ -38,6 +37,10 @@ def run(n,files,prior=False,amp=None):
     from decimal import Decimal as D, ROUND_CEILING
     caps=[json.loads(Path(f).read_text()) for f in files]
     constraints=sorted([cap(q,n,HERE/'bv3') for q in caps]+(counts(n) if prior else []))
+    save(n,caps,constraints,amp,prior)
+
+def save(n,caps,constraints,amp=None,prior=False,shells=None):
+    from decimal import Decimal as D, ROUND_CEILING
     w,est,gain=fit(n,[(t,float(m.p)/float(m.q)) for t,m in constraints],amp)
     print(n,est,gain,'ppm',list(map(lambda x:float(F(x)),w['costs'])),flush=True)
     dest=HERE/f'certificates/d{n}.json'
@@ -51,6 +54,7 @@ def run(n,files,prior=False,amp=None):
         u+=D(1).scaleb(u.adjusted()-13)
     assert 0<den<arb(ref.rational(str(u)))
     w.update(extra=[],upper=str(u),caps=caps,prior_counts=prior)
+    if shells is not None: w['shells']=shells
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(json.dumps(w,separators=(',',':'))+'\n')
     print(n,'saved',u,flush=True)

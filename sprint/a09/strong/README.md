@@ -70,3 +70,7 @@ The proof reads the dyadic witnesses in [certificates](certificates). The C11 ve
 
 For the radial and angular packing step the script calls the [earlier packing verifier](../replay.py) and [radial checks](../../../bounds/verify.py) with these average degree bounds. Every charge \(D\ge0\) contributes \(D/N\) to the allowance within its shell and costs at most \(D\) per site after averaging. Everything else in the [unrestricted density proof](../README.md) applies unchanged. No numerical optimizer is invoked in replay.
 
+
+## Shared matrices for nested cutoffs
+
+In the compact witness format, the `caps` list supplies the base matrix data. Each entry of `shells` selects a zero-based index into that list, supplies a smaller or equal upper cosine, multiplies all \(G_k\) and \(B\) by a common strictly positive dyadic scalar, and replaces the whole list \((a_k)\) with new nonnegative dyadics. The 3D condition is homogeneous in \(G_k,B\) and the domain shrinks, so a single check per base proves it for every derived shell. Positivity of the matrices is preserved. The checker recomputes the original formula for \(p,N\) in exact rational arithmetic for every derived shell. For witnesses with no `shells` key, each base supplies one full cap directly. The resulting cutoffs are sorted by squared distance before matching the radial cost array.

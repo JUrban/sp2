@@ -5,7 +5,7 @@ import json
 from hashlib import sha256
 from tempfile import TemporaryDirectory
 import subprocess
-from certificate import triple_input,check_pair, Q, arb, ctx
+from certificate import family,from_family,triple_input,check_pair, Q, arb, ctx
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
@@ -17,7 +17,7 @@ def compile_checker(dest):
     subprocess.run(['cc','-O3','-std=c11','-ffp-contract=off','-fno-fast-math',
                     src,'-lm','-o',dest],check=True)
 
-def cap(w,n,exe):
+def triple(w,n,exe):
     assert w['dim']==n and type(w['dim']) is int
     path=Path(exe).with_suffix('.json')
     path.write_text(triple_input(w))
@@ -27,13 +27,32 @@ def cap(w,n,exe):
             and f' dim={n} ' in s and 'exact_rational_ldlt_pd=PASS' in s
             and '3d_domain_T_le_0=PASS' in s),s+result.stderr
     print(s.splitlines()[1],s.splitlines()[2],sep='\n',flush=True)
-    tau,upper=check_pair(w)
+
+def round_up(tau,upper):
     return tau,Q((upper*10**6).ceil(),10**6)
+
+def cap(w,n,exe):
+    triple(w,n,exe)
+    return round_up(*check_pair(w))
+
+def compact(caps,shells,n,exe):
+    assert len(caps)>0 and len(shells)>0
+    for w in caps: triple(w,n,exe)
+    polys=[family(w) for w in caps]
+    ans=[]
+    for shell in shells:
+        k=shell["base"]
+        assert type(k) is int and 0<=k<len(caps)
+        ans.append(round_up(*from_family(caps[k],polys[k],shell)))
+    return sorted(ans)
 
 def verify(n,exe):
     w=json.loads((HERE/f'certificates/d{n}.json').read_text())
     assert w['n']==n and not w.get('extra')
-    constraints=[cap(x,n,exe) for x in w['caps']]
+    if 'shells' in w:
+        constraints=compact(w['caps'],w['shells'],n,exe)
+    else:
+        constraints=[cap(x,n,exe) for x in w['caps']]
     if w['prior_counts']:
         validate([n])
         constraints.extend(counts(n))

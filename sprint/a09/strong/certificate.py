@@ -51,8 +51,10 @@ def approx(q):
     return float(F(int(q.p),int(q.q)))
 
 def check_pair(w):
-    p,obj=polynomial(w)
-    c=dyad(float.fromhex(w['s0_hex']))
+    return cyclic(w['dim'],float.fromhex(w['s0_hex']),*polynomial(w))
+
+def cyclic(n,cosine,p,obj):
+    c=dyad(cosine)
     T=1/(2*(1-c))
     assert 1<T<=Q(11,10)
     boxes=positive(-p,Q(-1),Q(1,2))
@@ -65,7 +67,7 @@ def check_pair(w):
     r=arb(T).sqrt()
     assert val(1-T/2)+2*val(r/2)<0
     assert val(c)+2*val(1/(2*r))<0
-    print('cyclic pairs PASS',w['dim'],'cap',float.fromhex(w['s0_hex']),'endpoint',approx(obj),'boxes',boxes,flush=True)
+    print('cyclic pairs PASS',n,'cap',cosine,'endpoint',approx(obj),'boxes',boxes,flush=True)
     return T,obj
 
 def schema(w):
@@ -109,3 +111,33 @@ def triple_input(w):
     assert a>=0 and e>=0 and a*e>=d*d
     f=dict(b,b00=[float(2**58).hex(),float(0).hex()],b01=[float(-2).hex(),float(0).hex()])
     return json.dumps(dict(w,b=f),separators=(',',':'))+'\n'
+
+
+def harmonic_sum(n,coeffs):
+    return sum(number(a)*g/g(1) for a,g in zip(coeffs,gegen(n,len(coeffs))[1:]))
+
+def canonical(x):
+    y=float.fromhex(x)
+    assert isfinite(y) and y.hex()==x
+    return y
+
+def family(w):
+    # Remove the independent scalar harmonic part. The remaining terms
+    # scale linearly with (G,B), including their contribution to N.
+    p,N=polynomial(w)
+    return p-1-harmonic_sum(w['dim'],w['a']),N-1-sum(map(number,w['a']))
+
+def from_family(w,parts,shell):
+    assert set(shell)=={'base','s0_hex','scale','a'}
+    c=canonical(shell['s0_hex'])
+    assert .5<c<=canonical(w['s0_hex'])
+    scale=dyad(canonical(shell['scale']))
+    assert scale>0
+    a=shell['a']
+    assert type(a) is list and len(a)==len(w['a'])
+    for pair in a:
+        assert type(pair) is list and len(pair)==2
+        for x in pair: canonical(x)
+        assert number(pair)>=0
+    p,N=parts
+    return cyclic(w['dim'],c,1+scale*p+harmonic_sum(w['dim'],a),1+scale*N+sum(map(number,a)))

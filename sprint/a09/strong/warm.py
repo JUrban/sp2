@@ -12,6 +12,8 @@ def transfer(path,dest,c,grid=50):
         U=t[np.any(t>min(old,c)-.015,axis=1)]
         T=np.cos(q*np.arccos(U.clip(-1,old)))
         t=np.vstack([t[t.max(axis=1)<=c],T])
+        det=1+2*np.prod(t,axis=1)-np.sum(t*t,axis=1)
+        t=t[det>=-1e-10]
     p=a['px']
     _,idx=np.unique(np.round(p*grid),return_index=True)
     np.savez(dest,c=c,tx=t,px=p[idx])

@@ -20,23 +20,20 @@ import blocks  # only to suggest trials and targets
 
 
 def harmonics(n, indices):
-    """Exact degree dimensions via binomial recurrence."""
+    """Upper bound degree dimensions by a positive binomial recurrence."""
     a, b = min(indices), max(indices)
-    t = comb(n+a-3, a)
+    t = +D(comb(n+a-3,a))
     out = {}
-    for i in range(a, b+1):
-        dim, rem = divmod(t*(2*i+n-2), n-2)
-        assert rem == 0
-        out[i] = D(dim)
-        t, rem = divmod(t*(n+i-2), i+1)
-        assert rem == 0
+    for i in range(a,b+1):
+        out[i] = t*(2*i+n-2)/(n-2)
+        t = t*(n+i-2)/(i+1)
     return out
 
 
 def cost(n, k, v, norm):
     x = harmonics(n, [i for i,j in v])
     y = harmonics(n-2, [j for i,j in v])
-    rank = harmonics(n-1, [k])[k]
+    rank = D(comb(n+k-2,k) - (comb(n+k-4,k-2) if k>=2 else 0))
     total = D(0)
     # ROUND_CEILING for arithmetic, correctly rounded sqrt moved up one ulp.
     for (i,j), z in v.items():

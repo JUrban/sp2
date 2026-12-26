@@ -27,10 +27,12 @@ inline int angle(int x,int y,Z d){
  return a;
 }
 inline Z gap(Z x,Z y){
- return min(L,5*L/2-x-y);
+ Z z=7*L/2-x-y;
+ return min({L,z/2,z-max(x,y)});
 }
+#include "sums.hpp"
 inline Z upper_w(Z x,Z y,Z c){
- Z S=2*(x+y)-L;
+ Z S=7*L-rawsum(x)-rawsum(y);
  if(S>=2*L)return K;
  if(S==0 || c<=L)return 0;
  c=min(2*L,c);
@@ -43,7 +45,7 @@ inline Z upper_w(Z x,Z y,Z c){
  if(a*a<w2)__builtin_trap();
  return a;
 }
-inline bool impossible(const Box& box,int j0=1,int lo=0,int hi=N){
+inline bool impossible(const Box& box,int j0=1,int lo=0,int hi=N,int *lbound=nullptr,int *hbound=nullptr){
  const int *x=box.r;
  Z y[M];
  int g[M][M]{},l[M][M]{};
@@ -89,6 +91,8 @@ inline bool impossible(const Box& box,int j0=1,int lo=0,int hi=N){
   }
   if(!any)break;
  }
+ if(lbound)*lbound=l[0][j0];
+ if(hbound)*hbound=N-l[j0][0];
  return false;
 }
 int worst=0;
@@ -107,11 +111,12 @@ void visit(Box b,int j){
   v+=costs[b.l[i]];
  }
  if(v<=budget)return;
- if(impossible(b))return;
+ int L0=0,H0=N;
+ if(impossible(b,j,0,N,&L0,&H0))return;
  if(n<=4 && sz<=32){
    int width=sz<=3?80:750;
    bool all=true;
-   for(int a=0;a<N;a+=width)if(!impossible(b,j,a,min(a+width,N))){all=false;break;}
+   for(int a=L0;a<=H0;a+=width)if(!impossible(b,j,a,min(a+width,H0))){all=false;break;}
    if(all)return;
  }
  if(sz<=1){

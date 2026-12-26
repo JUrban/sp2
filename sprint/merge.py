@@ -72,7 +72,7 @@ def candidates():
     for n in range(280,1261):
         yield n,exact[n],'a30/high/README.md',f'a56/certificates/d{n}.json + a30/high/verified.csv'
     high=read(HERE/'a36/high/bounds.csv','dimension','upper')
-    for n in range(4097,11001):
+    for n in range(4097,12289):
         yield n,high[n],'a36/high/README.md','a36/high/certificates.csv'
     yield 5,'0.504190874376337','a32/local.md','a44/audit.py + a44/d5/proof.py + a19/certify.py + a32/local_counts.py'
     yield 6,'0.400196484168442','a44/d6/LIFT.md','a44/d6/audit.py + a19/certify.py'

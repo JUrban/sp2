@@ -53,6 +53,7 @@ GROUPS = {
     "layers": scripts("a46/hybrid/binary","multiplicity charge conflicts") + ["a46/rotated/check.py"],
     "planar": ["a07/general2/far.py 49700000 9011 2 8 3000000",
                "a07/general2/run.py 49555000 9011 200000 4096 4506"],
+    "hadamard": scripts("a17/rotation","check_mixed check_block orbit"),
     "four": scripts("a53/four","cost list mixed double") + ["a53/four/star.cpp", "a53/three/round.cpp"],
     "line": ["a17/check_line14.py","a17/check_cover13.py","a17/three/check.py",
              "lead/line/double.py","lead/line/check_triple.py"],

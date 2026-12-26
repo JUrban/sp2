@@ -74,3 +74,23 @@ To count these edges, take bearings at $p$ of their endpoints. The comparison co
 * With two or more $A$ neighbors each gap has length $w\le 2\pi-G(1,1,1/2)$. The eligible start bearings inside this gap range over an interval of length at most $w-3<6(0.44)$, giving at most six starts. If there are two gaps of length above three then each has $w<2\pi-3$, giving just one start per gap. No third gap of that size is possible.
 
 For at most one $A$ neighbor the total cost per site is bounded by $C(1/2)+14(0.0014)<\pi/4-1/2$. For at least two, if any midpoint contributes, the refinement gives slack at least $1/100>6(0.0014)$. If none contributes, the ordinary bound suffices. This proves the pointwise gluing condition throughout.
+
+## Different twofold allocations at distance 1.2
+
+The part $B$ in either theorem above may itself be partitioned into **arbitrarily many groups** with all intergroup distances at least $6/5$. Impose the three-edge hypotheses separately within each group. Make no classifications or consistency requirements between different groups. Combine their disk lists when computing $L$. In particular, different groups could use genuinely different shift frames or different sufficient criteria for the three-edge theorem.
+
+It suffices to prove that taking the union of the separate twofold allocations still gives multiplicity at most two. This needs only minimum within-group separation $1/2$ and the following properties proved in [the companion argument](../hybrid/binary/multiplicity.md#sites-retained-above-radius-d) and [the variable cutoff bounds](large/multiplicity.md). At a point $z$ off ties and boundaries, call an occurrence near if the distance of its site to $z$ is below $D=3/5$, far otherwise. Each far occurrence has a companion in its own group. Their distances to $z$ both lie in $[3/5,3/4]$, and their bearings at $z$ differ by at least $\pi/2$. This includes the critical sectors. The companion cannot also be retained because the pair is selected.
+
+Near occurrences can belong to at most one group, by the triangle inequality. Far occurrences also belong to at most one group. In fact if two far occurrences were from different groups, take those two sites and their two companions. Every cross angle at $z$ exceeds $\pi/2$, since $2(3/4)^2<(6/5)^2$. The remaining two angles are at least $\pi/2$. This is impossible for four bearings, since the four consecutive gaps sum to $2\pi$.
+
+It remains to consider a far occurrence and its companion from one group and a near occurrence from another group. Each of the two cross angles exceeds $2\pi/3$, since
+$$
+ (3/4)^2+(3/5)^2+(3/4)(3/5)<(6/5)^2.
+$$
+There cannot be two such near occurrences. Their mutual angle would exceed $\pi/4$ by separation $1/2$ and upper radii $3/5$. To see this, maximize squared distance over both radii in $[0,3/5]$ at angle $\pi/4$ with the additional restriction that each radius exceeds $6/5-3/4=0.45$ by the cross gap. Convexity reduces to the four endpoints, all below $1/4$. With the two far-side bearings and the two near bearings in circular order the total angle would exceed $2\pi$, since either all four gaps are cross gaps, or there are two cross gaps and two further gaps of at least $\pi/2$ and $\pi/4$ respectively.
+
+There cannot be two far occurrences either. Each far occurrence and its companion must lie in an arc of length $2\pi/3$ opposite the near bearing. Their separation at least $\pi/2$ puts one in each end interval of length $\pi/6$. Each such interval contains at most one site of that group with radius in $[3/5,3/4]$, since two would have squared gap at most
+$$
+ (3/4-3/5)^2+(3/4)^2(2-\sqrt3)<1/4.
+$$
+Thus the only possible second far occurrence would be the first one's companion, which cannot be retained. This proves the claimed multiplicity. The area and midpoint arguments used only within-group data and remain unchanged.

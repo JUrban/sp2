@@ -4,7 +4,6 @@ from itertools import combinations
 from fractions import Fraction as F
 from faces import Graph, orbit
 
-N=126
 B=69
 
 
@@ -19,18 +18,19 @@ def classes(s,fix,labels):
         yield j
 
 
-def cuts(s,m=6):
+def cuts(s,m=6,degree=None):
+    cap=B if degree is None else degree
     # For a proposed smaller side, bound possible future increases to
     # the closed neighborhood using the largest-cost remaining vertex.
     tested=Counter()
     def visit(T,W,I):
         n=len(T)
-        assert n<m or len(W)>B+n
+        assert n<m or len(W)>cap+n
         increase={i:len(s.C[i]-W) for i in I}
         # If even the largest possible new side size cannot accommodate
         # a cost, eliminate that option and recompute.
         while True:
-            room=B+min((N-B)//2,n+len(I))-len(W)
+            room=cap+min((len(s.I)-cap)//2,n+len(I))-len(W)
             keep={i for i in I if increase[i]<=room}
             if len(keep)==len(I):break
             I=keep

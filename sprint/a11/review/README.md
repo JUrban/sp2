@@ -25,6 +25,7 @@ The extra condition is essential for the **containment** claim at zero error. Th
 | [contacts.py](contacts.py) · [log](contacts.log) | Sort signed coordinates, enumerate ten upward closed sets and intersect rational bounding hyperplanes by integer elimination. Unfold the cut lists without a stabilizer reduction. The 480 compatible triples each use all five omissions, have no common neighbor of those omissions and permit no fourth candidate. The same calculation certifies the strict numerical margins used in the new proof. |
 | [frames.py](frames.py) · [log](frames.log) | Close labels under negation and root differences. Exclude reflected four-cliques by a matching or by fixing the column omissions. Exhaust all 658,008 five-sets by generating those containing each obstructing triple. Independently count the two deletion examples by scanning integer boxes around them. |
 | [faces.py](faces.py) · [log](faces.log) | Generate $E_6,E_7$ from the simple-root Gram matrices. Rebuild the overlap problems with a different bounding box in simple-root pairing coordinates. Verify the singleton, pair and triple limits, including the singleton support intersections used for the sharp alternatives. |
+| [fastcuts.py](fastcuts.py) · [log](fastcuts.log) | Check all four exceptional-system caps by the greedy ordering and repeated pruning in [the final proof](cap71.md), with smaller-side minima five, five, six and seven at caps 39, 64, 69 and 71. |
 | [cuts.py](cuts.py) · [log](cuts.log) | Recompute four-label neighborhood restrictions and the graph separator checks for degrees 39 and 64. Use direct disjoint edges when possible and an integral maximum flow through split vertices otherwise. |
 | [incidence.py](incidence.py) · [log](incidence.log) | Generate the 945 profiles of $E_6$ by Gray code on the rows. Reproduce the 190, 21 and zero surviving parameter counts and the minima of $k$. For $E_7$ check a cubic annihilating polynomial on the centered product matrix and exclude all 1,220 cases using integer squared gaps. |
 | [shape.py](shape.py) · [log](shape.log) | Check the allowed six-omission chamber and vacancy estimates by solving active hyperplanes. Test all 560 losses of three whole pairs in the reflection argument. |
@@ -57,11 +58,11 @@ I replayed the a48 checkers and the full a47 numerical checkers listed below. Th
 
 ## Replay
 
-From the repository root with assertions enabled, using the repository Python environment with SymPy, pplpy and NetworkX installed, run
+From the repository root with assertions enabled, using the repository Python environment with SymPy and pplpy installed, run
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.
 taskset -c 19 bash sprint/a11/review/replay.sh
 ~~~
 
-The maximum-flow check is the longest part. Use another available core in place of 19 when needed.
+The default uses the faster greedy check. Set `FULL_FLOW=1` to include the slower independent matching and maximum-flow computation, which requires NetworkX. Use another available core in place of 19 when needed.

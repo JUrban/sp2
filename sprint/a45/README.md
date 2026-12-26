@@ -1,6 +1,8 @@
 # Counting neighbors and triples in six dimensions
 
-**Stronger result.** [The joint certificate](JOINT.md) raises the finite-set gain to **0.003400**. The resulting unrestricted upper bound is **0.400235129686405** and improves to **0.400203110876030** with a19. The replay below includes this extension.
+**Strongest result.** [The degree-eleven certificate](INTEGER.md) proves a finite-set volume gain of **0.003600**. The resulting unrestricted upper bound is **0.400228930205722** and improves to **0.400196911891305** with a19. The replay below includes all three stages of the proof.
+
+Read the main argument here first, then [the joint inequality](JOINT.md), which gives a gain of 0.003400. Finally [the degree-eleven certificate](INTEGER.md) uses stronger pair charges and the integrality of common-neighbor counts.
 
 **Theorem.** For every finite $X\subset\mathbb R^6$ of minimum distance at least two,
 $$

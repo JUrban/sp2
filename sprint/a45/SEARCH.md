@@ -18,4 +18,6 @@ In each row of the projection table in [the clique argument](CLIQUES.md), take t
 
 ## Joint inequality
 
-The [new certificate](JOINT.md) uses the degree-ten version of the same semidefinite program. I folded the entire pair polynomial and charge into the triple test with weight $1/77$. This reduced the number of active constraints. Grid searches, local maximization around grid peaks and cuts from failed Bernstein tests gave useful trial solutions. During the search a convenient upper bound on the overlap-free range comes from replacing its available charge by the minimum of that charge and 20. The verified joint inequality uses the full charge.
+The [new certificate](JOINT.md) uses the degree-ten version of the same semidefinite program. I folded the entire pair polynomial and charge into the triple test with weight $1/77$. This reduced the number of active constraints. Grid searches, local maximization around grid peaks and cuts from failed Bernstein tests gave useful trial solutions. During the search I capped the available charge at 20 in the overlap-free range. The verified joint inequality uses the full charge.
+
+The [degree-eleven variant](INTEGER.md) began with the active constraints from the degree-ten solution. Repeating the cuts yielded a stronger witness. Its new clique coefficients use the same linear programming search as before, lowering the constants only as far as necessary for the Bernstein sign tests. The nonedge contribution can be charged directly as a polynomial of the cosine.

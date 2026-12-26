@@ -69,6 +69,7 @@ def check():
             polys=[sum(q*f for q,f in zip(c,v)) for c in cc]
             polys[0]-=Ds[j]
             if not marked and i==0:polys[0]-=r+Q(2,100)*(X-2)
+            if marked and i==0:polys[0]-=Q(6,1000)*(X-2)
             if not marked and i in (1,2,3):polys[0]+=Q(1200,10**6)
             if marked:
                 u=cosine(mark[k][2],hi)

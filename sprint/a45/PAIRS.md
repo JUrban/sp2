@@ -53,7 +53,7 @@ $$
 $$
 This follows by binomial expansion of $(a(1-z)+bz)^k$ multiplied by $(1-z+z)^{m-k}$. Apply the transform separately on each axis. The basis functions are nonnegative and sum to one. The pair checker uses degree $(3,3,24)$. It rounds initial exact coefficients upward to integers at scale $10^{14}$. All subdivisions use the de Casteljau midpoint triangle with every average rounded upward. Initial absolute magnitudes are below $2^{60}$ by check. Averaging cannot increase this bound. Three affine corrections below each use absolute magnitudes below $2^{55}$, so all signed 64-bit operations fit. The same rounding principle applies to [angular.py](angular.py), with its own scale.
 
-For opposite-side restrictions we discard boxes incompatible with $t'$ lower or upper bounds using monotonicity of $\alpha$. Negative cosines in the tests occur only where the polynomial bound itself suffices. The polynomial upper comparison uses $\Pi\ge0$, then the least overlap on the box by monotonicity, then the following sharper lower bound if necessary. Only boxes with $0.20\le u\le0.62$ need overlap computations.
+For opposite-side restrictions we discard boxes incompatible with $t'$ lower or upper bounds using monotonicity of $\alpha$. Negative cosines in the tests occur only where the polynomial bound itself suffices. The polynomial upper comparison uses $\Pi\ge0$, then the least overlap on the box by monotonicity, then the following sharper lower bound if necessary. The positive boxes that can require overlap computations in this test satisfy $0.20\le u\le0.62$. In the [degree-eleven variant](INTEGER.md) the corresponding lower limit is $0.15$.
 
 ## Overlap and gradients
 

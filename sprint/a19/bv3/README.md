@@ -1,0 +1,52 @@
+# Power-weighted near-neighbor bounds from BV3
+
+This extends [a09's average BV3 argument](../../a09/strong/README.md) to dimensions 13 through 16. The target is occupied volume fraction in arbitrary congruent ball packings. Run the independent proof checker from the repository root with assertions enabled, python-flint and a C11 compiler.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 17 venv/bin/python -B sprint/a19/bv3/strong_verifier.py
+~~~
+
+The verifier accepts dimensions as optional arguments. It checks every cap, the angular model and all radial and Fourier inequalities. It uses no numerical optimization in replay.
+
+## Retaining neighbors with unequal probabilities
+
+Take minimum separation 1 and fix a squared cutoff \(T=1/(2(1-c))\) with \(1<T\le 21/20\). Connect all pairs at squared distance \(a<T\). Give each edge weight \(q(a)=a^{-k}\) for an integer \(k\ge0\). At each vertex \(v\) retain incident neighbors independently with probability \(q(a)\). Let \(M_v\) be the number retained and \(W_v=\mathbb E M_v\) the sum of incident weights.
+
+Each retained neighbor gives a unit direction. Any two directions have cosine at most \(c\). Apply the [BV3 moment inequality](../../a09/strong/README.md) at each site to every possible retained set. With the polynomial \(p\) and number \(N\) from that proof, this gives
+\[
+  \sum_{i\ne j\ {\rm retained}} p(x_{ij}) \ge M_v(M_v-N).
+\]
+Here \(x_{ij}\) denotes the cosine at \(v\). The expectation of each ordered pair term on the left is \(q(a)q(b)p(x_{ij})\), where \(a,b\) are the squared distances to \(i,j\).
+
+The checker proves \(p(x)<0\) on \([-1,1/2]\). A pair whose opposite side is outside the cutoff has cosine at most \(1/2\). For each triangle with all three edges present, write \(a,b,d\) for the squared side lengths and \(x_d=(a+b-d)/(2\sqrt{ab})\) for the cosine opposite \(d\), and similarly for the other two sides. After summing over vertices, the triangle contributes
+\[
+  2 q(a)q(b)q(d)\big(a^k p(x_a)+b^k p(x_b)+d^k p(x_d)\big).
+\]
+We prove below that this is nonpositive. Therefore
+\[
+  \sum_v W_v^2 \le \sum_v \mathbb E M_v^2 \le N\sum_v W_v.
+\]
+Cauchy–Schwarz bounds the **average weighted degree by \(N\)**. This works on every finite induced subgraph and on one full period after enlarging the period so all nonzero translations exceed \(4\sqrt T\) in length.
+
+## Weighted cancellation
+
+For \(k=0\) we use [a09's corner test](../../a09/strong/README.md). For \(k>0\), define the polynomial
+\[
+ H(x)=\frac{p(x)-p(1/2)}{x-1/2}.
+\]
+All three cosines lie in \(I=[1-T/2,c]\), by monotonicity in the adjacent squared lengths. On this interval [weighted.py](weighted.py) proves the following signs by exact Bernstein subdivision.
+\[
+ H>0,\qquad H'>0,\qquad 4kH>(5T-2)H'.
+\]
+
+To compare any two sides, put \(L=a+b+d\), \(R=abd\). On the interval between the least and greatest squared side set \(x(y)=(L-2y)\sqrt{y}/(2\sqrt R)\). It agrees with the three cosines at the three side values. Since \(L\le3T<6\), \(L\ge y+2\), and \(R\ge y\), we have
+\[
+ 0<-y x'(y)=\frac{(6y-L)\sqrt y}{4\sqrt R}\le\frac{5T-2}{4}.
+\]
+Thus \(x(y)\) decreases throughout this interval, stays in \(I\) and \(y^k H(x(y))\) increases. By opposite ordering, the sum of the three products of \(y^k H(x_y)\) with \(x_y-1/2\) is at most the product of their sums divided by three. The latter is nonpositive because all angles are acute and concavity of cosine gives \(x_a+x_b+x_d\le3/2\). Adding \(p(1/2)(a^k+b^k+d^k)<0\) proves the required cancellation.
+
+## Packing and verification
+
+Follow the [unrestricted density proof](../../a09/README.md) with the verified weighted counts. For a nonnegative cost \(D\), allow an extra \(D a^{-k}/N\) on each oriented pair at squared distance \(a<T\). Its sum per site averages at most \(D\). Multiple such allowances add. The [weighted radial checker](weighted.py) uses the interval derivative \(-k D a^{-k-1}/N\) along with the angular profile derivative, splitting at every cutoff and checking both closed pieces. At a cutoff the outer piece applies. The density numerator includes the full sum of costs. The Fourier positivity, distant ray and angular checks are unchanged.
+
+The [replay script](strong_verifier.py) checks that the compiled C11 source has the pinned SHA-256 digest. As in a09, it uses the C checker for nonnegative harmonic coefficients, exact rational positive definiteness of the \(G\) blocks and the three-variable sign only. An auxiliary replacement of two entries of \(B\) makes the unrelated one-dimensional C condition harmless. Neither replaced entry enters those checks. [certificate.py](certificate.py) verifies the original \(B\) and reconstructs the true \(p,N\) exactly. Each \(N\) rounds upward to a multiple of \(10^{-6}\). A certificate's powers correspond to its caps in order. The costs then correspond to the sorted list of triples \((T,N,k)\).

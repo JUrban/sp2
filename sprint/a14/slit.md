@@ -114,3 +114,77 @@ where $I_+(v)=v-1-\log v$ for $v>1$ and zero otherwise. Taylor expansion first h
 $$
  |H(-d+iy)|\le |W(-d+iy)|e^{mC},\qquad C=-.506 b^2. \tag{5}
 $$
+
+## Low real saddles and the high tail
+
+Take $r_*=3\sqrt b$ and $-d\le s\le1-r_*$. Write
+$$
+ X(s)=\frac{F'(s)}{Z'(s)}=P(s)+\frac{h'(s)}{Z'(s)},\qquad F_x(w)=F(w)-x Z(w).
+$$
+For $x=X(s)$, the drop bounds in [Astra 12](../a12/descent.md) apply on the **truncated** line $|y|\le3.5$. Indeed the proof there uses vertical derivatives only for $0\le y\le1$, and pointwise values above height 1. In its notation one can take
+$$
+ M_0=12\cdot10^{-6},\qquad M_1=1.01 b,\qquad
+ M_2=\begin{cases}1240 b,&s<1/2,\\ 41 b,&s\ge1/2.\end{cases}
+$$
+The linear term has constant real part on each vertical, and the rational term has maximal real part at height zero. The conditions $M_2+76M_1\le (1-s)/1000$ and $M_0+12M_1\le1/40000$ follow from $b<2\cdot10^{-10}$. Therefore
+$$
+ F_x(s)-\Re F_x(s+iy)\ge\frac{1-s}{2000}\min(y^2,1)\quad(|y|\le3.5),
+ \qquad Z'(s)X'(s)=F_x''(s)\ge (1-s)/1000.
+$$
+Since $Z'(s)>1/2$ by the same elementary estimates, $X$ strictly increases. We have $F'(-d)<0$ by $D'(-d)\le-d+44d^2$ and $F'(0)>0$. Thus $X$ has a unique zero $s_0\in(-d,0)$ and $F$ has its minimum there. By $h(-d)=U(-d)\ge-1.00001 b d$, the derivative lower bound on $h$ and Taylor's formula,
+$$
+ F(s_0)\ge\tfrac12s_0^2-15d^3-1.00001 b d+.997 b(s_0+d)
+ \ge-.504 b^2>C. \tag{6}
+$$
+
+Put $x_*=X(1-r_*)$. For $0\le v\le.01$, one has $.5v^2\le p-P(1-v)\le.55v^2$, since for $a=Tv$ the difference is
+$\int_0^a t\sin t\,dt/(T\sin a)$ and $.99t\le\sin t\le t$ in this range. At $s=1-r_*$, $Z'(s)>1$ by the second derivative bound, so $|X(s)-P(s)|\le1.01b$. Therefore $p-r_*^2\le x_*<p$. For $x_*\le x\le p$ the unperturbed saddle $\sigma_x=P^{-1}(x)$ has $1-\sigma_x\le2r_*$. By Peng–Wu (25),
+$$
+ E(x)=\int_x^p\frac{1-\sigma_t}{t}\,dt\le4r_*^3<.0016 b.
+$$
+On the right $\Re h\le-.002 b$ and $\Re D(1+iy)=\log a_0(y)$. Thus uniformly in $y$,
+$$
+ \int_{(x_*,\infty)}|e^{mF_x(1+iy)}|\,d\nu(x)
+ \le e^{-.0004bm+o(m)}. \tag{7}
+$$
+Indeed $a_0^m e^{-mxa_0}\le(ex)^{-m}=e^{-mB_{\rm PW}(x)+mE(x)}$ on $[x_*,p]$, where $B_{\rm PW}$ is Peng–Wu (23). Use the same inequality through $(ex)^{-m}$ on $[p,1]$. Now apply Peng–Wu (30) and (31), the latter on $[1,\infty)$. The subtracted term in $H$ divided by $W$ has modulus at most $e^{-.002bm}$ there by $\Re D(-iy)\le0$.
+
+## Contour integrals and reconstruction
+
+All integrations below use the upward orientation on vertical lines and the normalization $dw/(2\pi i)$. For $0\le x\le x_*$ put $s_x=X^{-1}(x)$. To estimate
+$$
+ K(x)=\frac1{2\pi i}\int_{\Re w=1} W(w)e^{mF_x(w)}\,dw
+$$
+move **only the part $|\Im w|\le3.5$** to $\Re w=s_x$, joining the endpoints horizontally. This shift stays below the slits in absolute height. Uniformly for $|y|\ge3.5$ on the whole strip we have $\Re D(w)\le-1.15$. Indeed on the right it is at most $-\log(3.5)$, and
+$$
+ |\Re D'(w)|\le \frac{1+d}{y^2}+\frac{\pi\sqrt{1+y^2}}{\sinh(\pi|y|)}<.084
+$$
+by $D'=1/(1-w)-\pi w/\sin(\pi w)$. Thus $\Re F_x<-1.14$ there, while $F_x(s_x)>-1.01$ since $F(s_x)\ge F(s_0)$ and $x Z(s_x)\le pT=1$. Consequently horizontal segments and the tails on the right are negligible relative to the saddle value.
+
+The saddle argument of Peng–Wu §§4.2, 15 now yields
+$$
+ K(x)=\frac{W(s_x)e^{m F_x(s_x)}}{\sqrt{2\pi m F_x''(s_x)}}(1+o(1))
+$$
+uniformly on this compact interval for fixed $b$. Indeed the drop dominates $(r_*/2000)\min(y^2,1)$, and under $y=t/\sqrt m$ Taylor expansion is uniform on every bounded $t$-interval. The kernel is real by conjugation and the leading coefficient is positive.
+
+In contrast, for $H$ integrate over the entire cut strip. Cauchy's theorem bounds the integral on the right by the absolute integrals on the left and the two banks of both cuts. To justify this, use finite rectangles with thin notches from the top and bottom down to the branch points. First shrink the notches at fixed height and fixed $m$. The boundary values exist and are bounded on each compact bank including the branch point. The closing arcs at the branch points therefore disappear. Then send the rectangle height to infinity. The Gaussian window dominates uniformly for fixed $m$ by the bounds on $\Re h$, $D'$, and the polynomial growth of the inverse real parts of $Z$ and $1/Z$. This argument also applies with a pole on the real axis for Cauchy's formula below. Fubini on the right follows for fixed $m$ from $G(a)\le1+a^{-m}$ and $|e^{mD(1+iy)}|=a_0(y)^m$.
+
+By (3), (5), (7) and the subtracted-term bound, the integral of $K$ against $\nu$ over $[0,x_*]$ is at most $e^{mC+o(m)}$. Removing the uniformly positive saddle prefactor at cost $O(\sqrt m)$ gives
+$$
+ \int_{[0,x_*]} e^{mF_x(s_x)}\,d\nu(x)\le e^{mC+o(m)}. \tag{8}
+$$
+
+For $-b\le u\le3/4$ apply Cauchy's formula with integrand $H(w)/(w-u)$ in the cut strip. The denominator costs only a fixed factor on all the original boundary pieces. For each low energy on the right move the central part of its integral as above to $\Re w=s_x-1/m$ if $s_x<u$ and to $s_x+1/m$ otherwise. Both lines are in the strip for large $m$ since the saddles form a compact subinterval of $(-d,1)$. Their distance to the pole is at least $1/m$. The uniform derivative bound on the compact central rectangle, the drop estimate, and the estimate above height 3.5 bound each shifted integral by $O(m)e^{mF_x(s_x)}$. The choice of shifts is measurable and equality places the pole on the left of the shifted line. The sole residue occurs for $s_x<u$. Thus by (8),
+$$
+ W(u)e^{mF(u)}R(1/Z(u))=H(u)=W(u)e^{mF(u)}
+ \int_{0\le x\le x_*,\ s_x<u}e^{-mx Z(u)}\,d\nu(x)+O(e^{mC+o(m)}).
+$$
+On the residue range, monotonicity of $Z$ gives
+$$
+ -xZ(u)-F_x(s_x)=-F(s_x)+x(Z(s_x)-Z(u))\le-F(s_0).
+$$
+Also $F(u)\ge F(s_0)$. Applying (8) again and using (6) yields
+$$
+ R(1/Z(u))\le e^{-.002b^2m+o(m)} .
+$$
+This interval covers $t_2=1/Z(3/4)<1$ through $t_1=1/Z(-b)=Z(1+b)$ with $q_0t_1>1+.009 b$ by Taylor's estimate at 1. For $t\ge t_1$ apply the real gap bound. For $t\le t_2$ use $R(t)\le G(1/t_2)=t_2^m+R(t_2)$. This contradicts the normalization $\sup R=1$ and proves the crossing theorem.

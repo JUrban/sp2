@@ -54,7 +54,7 @@ def terms(V,b):
     return out
 
 
-def test(p,s,w,G,J=6):
+def test(p,s,w,G,J=6,ranges=((0.,.0625),)):
     V=factors(p,s,w,G,J)
     if V is None:return (0,"recurrence")
     H=max(V)
@@ -98,8 +98,9 @@ def test(p,s,w,G,J=6):
             if depth==0: return b,lo,hi,val
             mid=(lo+hi)/2
             return recur(lo,mid,depth-1) or recur(mid,hi,depth-1)
-        failure=recur(0.,.0625,16)
-        if failure:return failure
+        for lo,hi in ranges:
+            failure=recur(lo,hi,16)
+            if failure:return failure
 
 
 def red(p,s,w,G):

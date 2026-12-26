@@ -6,6 +6,21 @@ The [verifier](strong_verifier.py) checks strict upper bounds on occupied volume
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 4 venv/bin/python -B sprint/a09/strong/strong_verifier.py --table
 ~~~
 
+| Dimension | Strict upper bound | Earlier a09 upper bound | Relative decrease |
+|---:|---:|---:|---:|
+| 9 | 0.18762356578111 | 0.19085212172488 | 1.6917% |
+| 10 | 0.13895393490596 | 0.14296811131539 | 2.8077% |
+| 11 | 0.10378213865248 | 0.10555362154805 | 1.6783% |
+| 12 | 0.077002235936812 | 0.078425561850396 | 1.8149% |
+
+The [results with witness hashes](results.csv) use the [earlier a09 endpoints](../results.csv) as the comparison. The four proofs directly check their near-neighbor inputs. In particular the 9D proof does not invoke the published average count of 373. It uses eleven ordinary cutoffs and four weighted cutoffs. The other three proofs each use two weighted cutoffs. These are upper bounds for unrestricted packing densities. The exact values remain open.
+
+All four final radial polynomials use degree 135. The last numerical fit used the command below from this directory, replacing 9 with the desired dimension. Replay uses only the saved coefficients.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 4 ../../../venv/bin/python -B hybrid.py 9 certificates/d9.json --degree 135 --margin 2e-9
+~~~
+
 ## Geometry of the near-neighbor graph
 
 Normalize the minimum allowed separation to 1. Connect distinct sites at squared distance **less than** \(T=1/(2(1-c))\) where \(1<T\le 11/10\) for ordinary steps and \(1<T<2\) for power-weighted entries. A neighbor of a site yields a unit vector pointing from that site to the neighbor. For adjacent squared sides \(a,b\) and opposite squared side \(d\), the angle cosine

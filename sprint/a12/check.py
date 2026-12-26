@@ -1,4 +1,4 @@
-"""Exact scalar checks for descent.md. This does not formalize the analytic proof."""
+"""Exact scalar checks for descent.md and poisson.md. This does not formalize the analytic proof."""
 
 from fractions import Fraction as Q
 from math import factorial
@@ -68,6 +68,47 @@ def tilts():
     print('PASS  analytic, rational and Poisson applications')
 
 
+def poisson_endpoint():
+    b = Q(1, 10**8)
+    require(3 * Q(157, 50) > 9 * (1 + 2*b), 'cosh argument')
+    require(9**8 >= 1000 * factorial(8), 'cosh lower')
+    require(10 * Q(1001, 1000) / Q(999, 1000)**2 < 11, 'Poisson curvature')
+    require(Q(999, 1000) / (2 * Q(1001, 1000)**2) > Q('.4'), 'Poisson slope')
+    require(Q(1, 500) - Q(11, 10**6) - 456*b >= Q('.0019'), 'initial slope')
+    require(Q(1, 1000) - Q(1, 10**6) - 72*b >= Q('.0009'), 'initial tail')
+    require(Q('.0019') - Q('.001') >= 10**4 * b / 20, 'slope outside edge')
+    require(Q('.0009') - Q('.0005') >= 10**4 * b / 40, 'tail outside edge')
+    require(Q(5, 13) - Q(300, 10**4) > Q('.3'), 'edge slope')
+    require(Q('.4') * Q('.3') / 2 >= Q(1, 20), 'edge margin')
+    require(Q(7, 11) - 2*b > Q(1, 2), 'high interval')
+    require(Q(16 * 3 * 8, 9) < 7**2, 'high excess')
+    print('PASS  endpoint Poisson saddle and high cutoff')
+
+
+def conversion():
+    rho = Q(1, 10**8)
+    b = rho**2
+    require(1400 * (1 + 2*rho) < 1500, 'local J')
+    require(2 + 76 * Q(2, 3) < 60 and 19 * Q(2, 3) < 13, 'q0')
+    require(60 * rho < 12000 and 12000*rho < Q('.001'), 'xi')
+    require(13 * Q('1.001') < 14, 'tangent slope')
+    require((Q('.5') + 12000*rho) * Q('1.001') < 1, 'tangent value')
+    require(61 * rho < 1, 'left exponent')
+    require(200 * rho < 1, 'real derivative')
+    require((Q(10009**2, 2) + 120) * rho < 1, 'saddle margin')
+    require(1 + 19 * Q(2, 3) < 14 and 14*rho < 12000, 't1')
+    # log 2 = 2 atanh(1/3), positive series with geometric tail.
+    log_upper = sum(Q(2, (2*j+1) * 3**(2*j+1)) for j in range(10))
+    log_upper += Q(2, 21 * 3**21) * Q(9, 8)
+    b = Q('1.265e-27')
+    require(b < Q('4e-14')**2, 'example sqrt')
+    require((1 - 12000*Q('4e-14')) * b / (2*log_upper) > Q('9.125e-28'),
+            'bit gain')
+    print('PASS  improved conversion and bit gain from the stated arc')
+
+
 if __name__ == '__main__':
     constants()
     tilts()
+    poisson_endpoint()
+    conversion()

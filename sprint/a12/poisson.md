@@ -105,3 +105,66 @@ when $s_x\ge u$ may be taken at $\min(1,s_x+1/m)$ because $u\le3/4$.
 All the contributing saddle lines are in a compact subinterval of
 $(-d,1]$, and $U$ is holomorphic through the right edge by its
 cotangent formula.
+
+## A sharper conversion factor
+
+Under the hypotheses of [the Poisson conversion theorem](../a14/README.md)
+with $0<b\le10^{-16}$, its conclusion strengthens to
+$$
+ q<p\big(1-(1-12000\sqrt b)b\big).
+$$
+Here are the changes in that proof. Set $\rho=\sqrt b$,
+$\lambda=8\rho$, $\eta=12000\rho$, $\gamma=1-\eta$, and assume
+$q\ge q_0=p(1-\gamma b)$. The right-edge estimate above applies.
+
+For $|y|\le\rho$ the local derivative estimate on $J_d$ in the
+Poisson proof yields
+$$
+ J_d(y)\le2(1+700(\rho+2b))b^2\le(2+1500\rho)b^2.
+$$
+Since $|Z''|\le38$, expanding first horizontally then vertically gives
+$$
+ q_0 a_d(y)\ge (1-\gamma b)(1+2b-76p b^2-19p y^2)
+ \ge1+\xi-13 y^2,\qquad \xi=(1+\eta-60b)b.
+$$
+Use the tangent to $I_+$ at $1+\xi$, where $b\le\xi\le1.001b$, to
+obtain
+$$
+ I_+(q_0 a_d(y))\ge \frac{\xi^2}{2(1+\xi)}-14b y^2
+ \ge(\tfrac12+\eta-61b)b^2-14b y^2.
+$$
+The last inequality follows by $(1+\eta-60b)^2\ge1+2(\eta-60b)$.
+The penalty in $\Re h(-d+iy)$ is at least $5000 b y^2$ in magnitude.
+Thus the left-edge exponent is bounded above by
+$C=(1.5-10499\rho)b^2$. For $|y|\ge\rho$ the old bound of zero
+still suffices.
+
+On $[-d,0]$, use $|U''|\le100b$ from the Poisson proof to get
+$$
+ b\ge h'(s)\ge(1-200 b-10008\rho)b\ge k b,
+ \qquad k=1-10009\rho.
+$$
+This gives $F'(-d)<0<F'(0)$, so $X$ has a unique zero $s_0$
+in $(-d,0)$ by the endpoint saddle bound. Using $h(-d)=0$ and
+$|D'''|\le88$,
+$$
+ F(s_0)\ge s_0^2/2+k b(s_0+2b)-120b^3
+ \ge (2k-k^2/2-120b)b^2
+ \ge (1.5-10010\rho)b^2>C.
+$$
+The proof of tilted reconstruction in the Poisson note now applies
+with this strict margin for each fixed $b$, the new cutoff $X(1)$,
+and the clipped shifted line above. At its upper end in $t$ one has
+$q_0Z(1+b)\ge(1-\gamma b)(1+b-19p b^2)
+\ge 1+\eta b-14b^2>1$. This gives the same contradiction.
+
+For example, the [arc application](../a14/packing.md) takes
+$b=1.265\cdot10^{-27}$ and uses only $q>.636$ after normalization.
+The revised threshold still implies this inequality. With the same
+packet, arc and envelope inputs the resulting asymptotic gain in bits
+per dimension is at least
+$$
+ \frac{(1-12000\sqrt b)b}{2\log 2}>9.125\cdot10^{-28}.
+$$
+This refinement affects the conversion only. It inherits the
+non-effective threshold dimension of the envelope and packet arguments.

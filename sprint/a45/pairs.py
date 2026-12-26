@@ -77,9 +77,9 @@ def bound(X,box,target):
     for arr in (M,N,J):
         assert arr.min()>-2**55 and arr.max()<2**55
     return (X-M[:,None,None]-N[None,:,None]-J[None,None,:]).max()+T<=V
-def check(box,j,lo,hi,p,depth=72,k=0):
+def check(box,j,lo,hi,p,depth=72,k=0,offset=Poly()):
     assert j>=k and 0<=p<=400
-    Y=root(box,j,k,Poly())
+    Y=root(box,j,k,offset)
     def cosine(d,e,t):
         return (d*d+e*e-t*t)/(2*d*e)
     seen=0
@@ -104,10 +104,13 @@ def check(box,j,lo,hi,p,depth=72,k=0):
 def all_pairs():
     near=(Q(2),A)
     med=[(A,breaks[1]),(breaks[1],breaks[2]),(breaks[2],B)]
-    # NNM opposite M. NMM opposite M. MMM opposite M. NMF or MMF opposite F
-    check((near,near,(Q(35,100),Q(52,100))),0,A,B,2*p)
-    for j,d in enumerate(med):
-        check((d,near,(Q(30,100),Q(58,100))),j,A,None,3*Q(p)/2)
-        for k,e in enumerate(med[:j+1]):
-            check((d,e,(Q(30,100),Q(62,100))),j,A,None,p,k=k)
+    for a,b,v in [(-100,-91,50),(-91,-87,4),(22,25,5),(25,30,18),(30,49,45),(49,50,0)]:
+        offset=Poly() if v else (Q(1,2)-X)*Q(4,1000)
+        check((near,near,(Q(a,100),Q(b,100))),0,None,None,v,offset=offset)
+    for x,y,p in markprices:
+        check((near,near,(Q(36,100),Q(51,100))),0,x,y,2*p+45)
+        for j,d in enumerate(med):
+            check((d,near,(Q(30,100),Q(58,100))),j,x,None,3*Q(p)/2)
+            for k,e in enumerate(med[:j+1]):
+                check((d,e,(Q(31,100),Q(62,100))),j,x,None,p,k=k)
 if __name__=='__main__':all_pairs()

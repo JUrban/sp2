@@ -44,11 +44,11 @@ def S(d,w):
         -h*(R2-h*h).sqrt()/48*(33*R2**2-26*R2*h**2+8*h**4))
 
 def check():
-    rows=json.loads((here/'tangent.json').read_text())
-    assert len(rows)==6
-    mark=dom[1:4]
+    rows=json.loads((here/'tangent2.json').read_text())
+    assert len(rows)==9
+    mark=[(a,0,b,p) for a,b,p in markprices[:-1]]+[(markprices[-1][0],0,breaks[1],160)]+[(lo,j,hi,160) for lo,j,hi in dom[2:4]]
     for k,row in enumerate(rows):
-        marked=k<3
+        marked=k<6
         deg=6 if marked else 0
         assert len(row)==16*(deg+1)+1
         data=[Q(v,10**14) for v in row]
@@ -58,9 +58,9 @@ def check():
         for l in range(1,deg+1):
             intercept-=quad(col(cc[l]),inv[l])/2
         if not marked:
-            n=[78,79,80][k-3]
-            if n==78: assert r<0
-            if n==80: assert r>0
+            n=[78,79,80][k-6]
+            if n==78: assert r<Q(-1325,10**6)
+            if n==80: assert r>Q(2300,10**6)
             intercept+=n*r
         else:intercept+=r
         for i,(lo,j,hi) in enumerate(dom):
@@ -68,11 +68,11 @@ def check():
             v=ph[j]
             polys=[sum(q*f for q,f in zip(c,v)) for c in cc]
             polys[0]-=Ds[j]
-            if not marked and i==0:polys[0]-=r
+            if not marked and i==0:polys[0]-=r+Q(2,100)*(X-2)
             if marked:
                 u=cosine(mark[k][2],hi)
                 args=[(-1,u,Q(0))]
-                if i<4:args=[(-1,Q(3,10),Q(0)),(Q(3,10),u,Q(p,10**6))]
+                if i<4:args=[(-1,Q(31,100),Q(0)),(Q(31,100),u,Q(mark[k][3],10**6))]
             else: args=[(0,0,Q(0))]
             for d,e in intervals(lo,hi,48):
                 V=bernpolys([polys[0]-cap(d,e)]+polys[1:],d,e,6)
@@ -81,9 +81,10 @@ def check():
                         Z=bernpolys(G[:deg+1],x,y,deg)
                         delta=min((V*Z.transpose()).entries())+y0
                         assert delta>=0,(k,d,e,x,y,float(delta))
-            if marked and (lo,j,hi)==mark[k]:
+            if marked and i in (1,2,3) and j==mark[k][1]:
+                lo,_,hi,_=mark[k]
                 for a,b in intervals(lo,hi,48):
                     assert min(bernpolys([sum(polys)-r-cap(a,b)],a,b,6).entries())>=0
         print('count',k,float(intercept))
-        assert intercept>Q([1653,1496,1522,1475,366,986][k],10**6)
+        assert intercept>Q([2510,2790,2980,2640,2620,2860,1475,365,986][k],10**6)
 if __name__=='__main__':check()

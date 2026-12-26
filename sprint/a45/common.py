@@ -48,9 +48,9 @@ def bernpolys(polys,a,b,n):
     return bernmatrix(a,b,n)*Mat([[f[i] for i in range(n+1)] for f in polys]).transpose()
 ctx.prec=128
 A=Q(202,100)
-B=Q(228,100)
+B=Q(225,100)
 R2=Q(167,100)
-p=95 # millionths
+markprices=[(A,Q(2025,1000),100),(Q(2025,1000),Q(203,100),120),(Q(203,100),Q(2045,1000),140),(Q(2045,1000),B,160)]
 def check_data():
     assert data['dimension']==6 and R2==Q(data['R_sq'])
     assert breaks==[Q(2),Q(214,100),Q(222,100),Q(246,100),Q(259,100)]

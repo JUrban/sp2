@@ -45,7 +45,7 @@ def thresholds():
 
 
 def test_interface():
-    cases={10**8,4*10**9,5*10**9,2*10**12,2*10**16,10**40}
+    cases={10**8,4*10**9,5*10**9,2*10**12,10**15,10**16,2*10**16,10**18,10**40}
     cases.update(k*10**8 for k,g in CONTOUR)
     cases.update(n for n,*_ in scaled())
     cases.update(l for l,r,c in blocks())
@@ -58,6 +58,11 @@ def test_interface():
                 m,e=s.split('e')
                 y=R(m).log()+int(e)*R(10).log()
                 assert y<0 and any(x<y and key==path for x,key in analytic(n)),n
+    for n,h in [(10**15,".60440288"),(10**16,".604402884"),(10**18,".604402888")]:
+        s,path=density(n)
+        m,e=s.split('e')
+        assert R(m).log()+int(e)*R(10).log()<-ln2*R(h)*n
+        print("PASS",h,"from",n,"using",path)
     print("PASS",len(cases),"dimension lookups")
 
 

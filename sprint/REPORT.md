@@ -1,13 +1,13 @@
 # Sphere packing in open dimensions
 
-**Research report · 26 December 2026**
+**Research report, 26 December 2026**
 
 What fraction of Euclidean space can congruent balls occupy without overlapping? We bound $\Delta_n$, the supremum of the occupied fraction over all packings in $\mathbb R^n$. We also study when local structure forces a sharp answer. **No previously open unrestricted dimension is solved here.**
 
 ## Principal results
 
 * **Every dimension.** With $\gamma=\tfrac12\log(2\pi/e)$ and natural logarithms, our [uniform bound](lead/continuation/README.md) gives $\log\Delta_n<-\gamma n+2.837n^{1/3}$ for every positive integer $n$. Two versions with negative logarithmic terms improve it in parts of the range.
-* **Large dimensions.** The [contour argument](lead/adaptive/README.md) gives $\Delta_n<2^{-0.60440288 n}$ for $n\ge2\cdot10^{16}$. A [shorter displacement](a55/wide/disc/README.md) already beats the reference exponent $\gamma/\log 2=0.60440054429\ldots$ from dimension four billion.
+* **Large dimensions.** The [contour argument](lead/adaptive/near.md) gives $\Delta_n<2^{-0.604402888 n}$ for $n\ge10^{18}$. A [disk estimate](a55/wide/disc/README.md) already beats the reference exponent $\gamma/\log 2=0.60440054429\ldots$ from dimension four billion.
 * **Finite dimensions.** Each of the 4,090 upper bounds in the starting table is now strictly smaller. The [extended table](results.csv) gives 65,530 individual bounds from 5 through 65,536, omitting 8 and 24. A [compressed table](lead/continuation/coefficients.csv) covers the next 99,934,463 dimensions.
 * **Sharp results under hypotheses.** The main geometric advances concern irregular sites in 5D–7D, parallel layers in 9D and 14D–23D, and a family of nonlinear constructions in 28D.
 
@@ -112,7 +112,9 @@ The other approach exploits positivity twice, in physical space and after Gaussi
 
 After normalization, the two positive measures give different estimates on the edges of a complex strip. The main difficulty lies near two slits, where an estimate for a Gaussian matrix at a complex parameter is needed. The [secant packet](a37/ratio/secant/README.md) uses a positive radial density with a rational Laplace transform correction. Bounds along 31 vertical lines, together with spherical cap estimates, cover the range of distances. This controls the ratio of imaginary and real parts down to 2.031 with a specified correction for modulus.
 
-The [final contour](lead/adaptive/README.md) moves both sides of each slit. A polynomial adjusts the available estimate as height changes. Symmetric groups of poles lie in regions excluded by the contour. Their weights increase the derivative of the tilt at zero, which determines the exponent gain. We bound the change along each segment using first derivatives, with a second implementation using partial fractions. The [audit](a52/adaptive/README.md) checks the geometry and all seven displayed exponent thresholds independently.
+The [final contour](lead/adaptive/README.md) moves both sides of each slit. A polynomial adjusts the available estimate as height changes. Symmetric groups of poles lie in regions excluded by the contour. Their weights increase the derivative of the tilt at zero, which determines the exponent gain. We bound the change along each segment using first derivatives. A [second implementation](a52/adaptive/README.md) checks the geometry and the original seven exponent thresholds.
+
+The [revised cutoff](lead/adaptive/threshold.md) gives a rate of $0.60440288$ from $10^{15}$. Moving the [left boundary](lead/adaptive/near.md) closer to the minimum brings the rate to $0.604402888$ from $10^{18}$. The final numbers were checked with Arb and again with integer interval arithmetic.
 
 <!-- page -->
 

@@ -123,12 +123,17 @@ $$
 $$
 All four detours still have length below one. The bound increases on each range $m\ge10^{12}$ and jumps upward at the transition. Directed substitution proves every entry. $\square$
 
+The [revised transfer](threshold.md) improves the threshold for this rate to $10^{15}$. A [shorter displacement](near.md) gives a rate of $0.604402888$ from $10^{18}$. These refinements use the same polynomial tilt and contours around the slits.
+
 ## Verification
 
 Run the [secant proof](../secant/) checks, then from the repository root run
 
 ~~~sh
 python -B sprint/lead/adaptive/cert.py
+python -B sprint/lead/adaptive/threshold.py
+python -B sprint/lead/adaptive/near.py
+python -B sprint/lead/adaptive/rate_check.py
 ~~~
 
 The [transcript](cert.log) records the new slope, gains, straight intervals and arc checks. The old geometry check is imported to reuse the fixed midline and derivative inequalities. The new data are checked separately and the crossing and exponent functions use the new slope. The optional numerical search files use SciPy and NumPy. They are unnecessary for verification. The final candidate was selected by [fit.py](fit.py) at scale 1 and width factor 1.02, then [freeze.py](freeze.py) reduced the rational weights by a factor .999 and rounded all parameters.

@@ -44,7 +44,7 @@ GROUPS = {
     "exterior": ["a19/certify.py", "a39/five_six.py", "a39/seven.py", "a45/d7/localized_verify.py"],
     "exponent": scripts("a37/improve","caps pos saddle packet transfer gain") +
         scripts("a55","envelope crossing detour") + ["lead/paired/cert.py","lead/shallow/cert.py"],
-    "adaptive": ["lead/adaptive/cert.py"],
+    "adaptive": scripts("lead/adaptive","cert threshold near rate_check"),
     "review": scripts("a52/adaptive","arcs geometry scalars"),
     "uniform": scripts("a57","finite uniform") + ["a57/strong/replay.py"],
     "rational": scripts("a37/ratio","caps saddle packet transfer angular") + ["lead/final/cert.py"],

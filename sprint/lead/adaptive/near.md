@@ -17,7 +17,7 @@ In particular $\Delta_n<2^{-.604402888 n}$ for every $n\ge10^{18}$. Here is the 
 | $10^{18}$ | .604402888 |
 | $2\cdot10^{20}$ | .604402888049 |
 
-**Proof.** Use the [earlier onset calculation](threshold.md) with the following changes. We move the left boundary from $-2b$ to $-1.1b$, leaving the reconstruction window $W$ fixed. The smaller displacement saves on the first derivative of the tilt, provided we keep the quadratic term in the estimate of the real gap. We check the cost of the closer reconstruction pole at the end. See the [directed checks](near.py) and [output](near.log).
+**Proof.** Use the [earlier onset calculation](threshold.md) with the following changes. We move the left boundary from $-2b$ to $-1.1b$, leaving the reconstruction window $W$ fixed. The smaller displacement saves on the first derivative of the tilt, provided we keep the quadratic term in the estimate of the real gap. We check the cost of the closer reconstruction pole at the end. See the [directed checks](near.py) and [output](near.log). The [integer interval check](rate_check.py) separately recomputes both new rate tables using the raw weights, including the comparison of the two exponents in the final contradiction for the short displacement.
 
 ## The perturbation and real minimum
 

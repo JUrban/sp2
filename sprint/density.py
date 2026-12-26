@@ -70,8 +70,17 @@ def analytic(n):
     if n>=2*10**12:
         b=R("1.114528823468")*R.pi()*R(".3124226")/(2*(R.pi()*R("2.135625")).cosh()**2)
         tau=n*b*b/2
-        loss=R("3.65" if n<2*10**16 else "2.17")*b.sqrt()+112*b+(R("3.35")+tau.log()/2)/tau
-        yield -(gamma+b*(1-loss)/2)*n,"lead/adaptive/README.md"
+        overhead=(R("3.35")+tau.log()/2)/tau
+        if n>=10**16:
+            loss=R(".816")*b.sqrt()+10*(R(".84")*b+overhead)
+            proof="near.md"
+        elif n>=10**15:
+            loss=R("1.85")*b.sqrt()+28*b+overhead
+            proof="threshold.md"
+        else:
+            loss=R("3.65")*b.sqrt()+112*b+overhead
+            proof="README.md"
+        yield -(gamma+b*(1-loss)/2)*n,"lead/adaptive/"+proof
 
 
 def scientific(bound):

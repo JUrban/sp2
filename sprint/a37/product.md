@@ -1,10 +1,14 @@
 # A product correction for Laguerre packets
 
-With the hypotheses and notation of [Astra 42's Laguerre packet](../a42/laguerre.md), take $n=2m$, $m\ge10^{24}$, $q\ge .6366$, $M\ge1$ and $z=a+ib$ on the first-quadrant unit circle. Then
+With the hypotheses and notation of [Astra 42's Laguerre packet](../a42/laguerre.md), take $n=2m$, $m\ge10^{14}$, $q\ge .6366$, $M\ge1$ and $z=a+ib$ on the first-quadrant unit circle. Then
 $$
  |z-i|^m\|A_z\|_{2\to2}\le 10^4M\qquad(D=b/a\ge 2.070).
 $$
-Using only the classical spherical-code bound gives the same conclusion for $D\ge2.084$. The corresponding slit heights $2.17363$ and $2.18727$ are certified in [angular.py](angular.py). This supplies the packet hypothesis only at these heights, leaving any contour extension separate.
+Using only the classical spherical-code bound gives the same conclusion for $D\ge2.084$. The corresponding slit heights $2.17363$ and $2.18727$ are certified in [angular.py](angular.py). Applying [the low-threshold contour](../lead/exponent/low.md) gives, for every integer $n\ge2\cdot10^{14}$,
+$$
+ -\frac{\log_2\Delta_n}{n}\ge\frac12\log_2(2\pi/e)+1.62355\cdot10^{-6}.
+$$
+The added term increases to $1.64867\cdot10^{-6}$ from $n=2\cdot10^{16}$ onward. The classical-only packet yields $1.48754\cdot10^{-6}$ and $1.51460\cdot10^{-6}$ in the same ranges.
 
 We replace the quartic correction in [Astra 42's coefficient method](../a42/quartic.md) by sixteen powers of positive quadratics selected using a linear program on the logarithms. We also move the Cauchy circle on the long part to a different center. The finite verification does not require the optimization.
 
@@ -27,7 +31,7 @@ $$
  \end{split}
 $$
 
-The [directed checks](positive.py) use Arb at 128 bits. The inputs satisfy $0<a_j<1.6$, $0<b_j<1$, $a_j/b_j<15.5$. For $r\ge3$ each $Q_j(r)\ge1$. On $[.499,.501]$ one checks $L''>0$ using $L(1/2)=L'(1/2)=0$ to infer $L\ge0$. Other intervals in $[0,3]$ use direct positivity or the center value with a first derivative bound. Since $0\le N_j-c_jm<1$, the floor on $mJ$ follows from $\sum_j\log\min Q_j>-14$. The intervals for $u_j$ include the full rounding error.
+The [directed checks](positive.py) use Arb at 128 bits. The inputs satisfy $0<a_j<1.6$, $0<b_j<1$, $a_j/b_j<15.5$. For $r\ge3$ each $Q_j(r)\ge1$. On $[.499,.501]$ one checks $L''>0$ using $L(1/2)=L'(1/2)=0$ to infer $L\ge0$. Other intervals in $[0,3]$ use direct positivity or the center value with a first derivative bound. Since $0\le N_j-c_jm<1$, the lower bound on $mJ$ follows from $\sum_j\log\min Q_j>-14$. The intervals for $u_j$ include the full rounding error.
 
 For the angular inequality define $w=a_j^2+b_j^2$ and
 $$
@@ -50,15 +54,12 @@ $$
  U(\theta)=e^{m(A(e^{i\theta}-1)-i\alpha\theta)}
  \prod_j\left(\frac{Q_j(re^{i\theta})}{Q_j(r)}\right)^{N_j}.
 $$
-By (1), $|U|\le e^{-.009 m(1-\cos\theta)}$. Near zero take $f=m^{-1}\log U$ with $f(0)=f'(0)=0$. For either root $v=a_j\pm i b_j$ we have $r/|r-v|\le\sqrt{1+(a_j/b_j)^2}<16$. Thus on the complex disk $|\theta|\le.025$ each linear factor changes relatively by at most $16(e^{.025}-1)<.406$. The logarithm on this disk is analytic, and
+By (1), $|U|\le e^{-.009 m(1-\cos\theta)}$. Near zero take $f=m^{-1}\log U$ with $f(0)=f'(0)=0$. To obtain the finite threshold use the [direct root estimate](../a51/quartic.md#positivity-estimate) as follows. For either root $v=a_j\pm i b_j$ we have $r/|r-v|\le\sqrt{1+(a_j/b_j)^2}<16$. Thus on the real interval $|\theta|\le100/\sqrt m\le10^{-5}$, putting $w=r e^{i\theta}$ and $d_j=1.001\sqrt{1+(a_j/b_j)^2}$ gives $|w/(w-v)|\le d_j$. The logarithmic derivative is $i p$, with $p=w/(w-v)$ satisfying $p'=ip(1-p)$. Consequently
 $$
- |f|\le 2(e^{.025}-1)+.025-.5\log(1-.406)<.4.
+ |f''|\le 2+\sum_j 2u_j d_j(1+d_j)<10,\qquad
+ |f'''|\le 2+\sum_j 2u_j d_j(1+d_j)(1+2d_j)<77
 $$
-The real number $B=-f''(0)$ satisfies $.009\le B\le1280$ by the modulus bound and Cauchy's estimate. For $|v|\le100$ Taylor expansion gives
-$$
- |mf(v/\sqrt m)+Bv^2/2|\le \frac{.8|v|^3}{.025^3\sqrt m}\le.0512.
-$$
-Thus the real part of $U(v/\sqrt m)$ is positive there, exceeding $.65$ for $|v|\le.02$. On $100\le |v|\le\pi\sqrt m$ the absolute value is bounded by $e^{-.0018v^2}$ with integral below $.001$. The normalized integral in $d\theta/(2\pi)$ is real and at least $.001/\sqrt m$. Restore the factor $P(2p_0r)e^{2p_0rY}(2p_0r)^{-k}$, use $P(2p_0r)\ge e^{-14}$, and apply $Y^k/k!\le e^{2p_0rY}(2p_0r)^{-k}/\sqrt m$ by Stirling's bound. This proves (2).
+by [positive.py](positive.py). Since $f''(0)$ is real, the phase at $\theta=t/\sqrt m$ for $|t|\le100$ is bounded in absolute value by $77|t|^3/(6\sqrt m)<1.29$. Thus the real part is positive there, exceeding $.65$ for $|t|\le.2$ by the second derivative bound and the much smaller phase there. On $100\le |t|\le\pi\sqrt m$ the absolute value is bounded by $e^{-.0018t^2}$ with integral below $.001$. The normalized integral in $d\theta/(2\pi)$ is real and at least $.001/\sqrt m$. Restore the factor $P(2p_0r)e^{2p_0rY}(2p_0r)^{-k}$, use $P(2p_0r)\ge e^{-14}$, and apply $Y^k/k!\le e^{2p_0rY}(2p_0r)^{-k}/\sqrt m$ by Stirling's bound. This proves (2).
 
 ## Fourier estimates
 
@@ -88,7 +89,7 @@ $$
 $$
 The [interval check](angular.py) divides through by $u$, applying the same monotonicity of the logarithmic quotient as above, now also at the upper endpoint for the negative term. Thus $|\psi|\le 10e^{-mcR}$, by $1-\cos\theta\ge2\theta^2/\pi^2$ on $[-\pi,\pi]$ and Gaussian integration.
 
-For $R>.45$ use $z=-.21+.95 e^{i\theta}$. This circle encloses zero and lies in $\Re z<1$. The Jacobian $|dz|/|z|$ is at most $2\,d\theta$. Use the [cap table of the Laguerre proof](../a42/laguerre.md#radial-estimates-and-scalar-verification) with its two extra cap estimates for $D_0=2.070$, or the classical rows for $D_0=2.084$. Put $h=C+(1+\ell)/4$, $\kappa=h+(1+\ell)/4$ where $\ell=\sqrt{1+D_0^2}-D_0$. As in [the quartic transfer](../a42/quartic.md#transfer-to-the-packets) the required comparisons are
+For $R>.45$ use $z=-.21+.95 e^{i\theta}$. This circle encloses zero and lies in $\Re z<1$. The Jacobian $|dz|/|z|$ is at most $2\,d\theta$. At the reduced dimension threshold use [the finite cap and Stirling checks](../a51/README.md), which supply precisely the following cap estimates. Use the [cap table of the Laguerre proof](../a42/laguerre.md#radial-estimates-and-scalar-verification) with its two extra cap estimates for $D_0=2.070$, or the classical rows for $D_0=2.084$. Put $h=C+(1+\ell)/4$, $\kappa=h+(1+\ell)/4$ where $\ell=\sqrt{1+D_0^2}-D_0$. As in [the quartic transfer](../a42/quartic.md#transfer-to-the-packets) the required comparisons are
 $$
  \begin{split}
  &W+\log(\kappa/h)+.013-.45 h^2/\kappa<-.0002,\\
@@ -111,6 +112,8 @@ $$
 Cauchy–Schwarz and the spectral radius argument give the stated constant since $31\cdot2\cdot10^{13}<10^{16}$ and $M\ge1$.
 
 The [replay](product.log) includes the slit substitutions $x=(Y+e^{-\pi Y}/2)/(1-2Y e^{-\pi Y})$, $x-1/(4x)>D_0$ and $2(1-2e^{-2\pi Y})/\pi>.6366$ at the two heights. The ratio increases thereafter by the usual derivative numerator $1-(\pi/2+2\pi Y^2)e^{-\pi Y}+e^{-2\pi Y}>0$.
+
+The low contour theorem applies since $q_0>.6366$ and subtracting the unit diagonal costs at most one, so the normalized bound $10^4+1$ fits within $m^2$. The [slope check](gain.py) uses the [harmonic bank](../a41/optimal.md) with $c=.31354298$ at $Y_0=2.17363$ and $.31368981$ at $Y_0=2.18727$. Its [directed output](gain.log) gives the displayed gains since $\eta$ of that contour decreases with dimension.
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1

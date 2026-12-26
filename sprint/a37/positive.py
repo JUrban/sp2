@@ -5,7 +5,7 @@ ctx.prec=128
 if not __debug__:
     raise RuntimeError("Enable assertions")
 model0=model(A)
-P=[(x,y,x*x+y*y,c,c+A('5e-23','5e-23')) for x,y,c in model0]
+P=[(x,y,x*x+y*y,c,c+A('5e-15','5e-15')) for x,y,c in model0]
 H=A('.5')
 
 def real(r):
@@ -62,3 +62,7 @@ if __name__=='__main__':
     assert sum((b*b/((H-a)**2+b*b)).log() for a,b,w,v,c in P)>-14
     print('Real intervals',verify_real(),flush=True)
     print('Angular boxes',verify(),flush=True)
+    ds=[(A('1.001')*(1+(a/b)**2).sqrt(),c) for a,b,w,v,c in P]
+    assert 2+sum(2*c*d*(1+d)*(1+2*d) for d,c in ds)<77
+    assert 2+sum(2*c*d*(1+d) for d,c in ds)<10
+    print("Saddle derivative bounds pass from m=1e14")

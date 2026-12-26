@@ -99,7 +99,10 @@ def integrated(G,P,eps,values,shape,order):
 if __name__=="__main__":
     pi_bounds()
     B,G,P,eps,values,shape,order=read(sys.argv[1] if len(sys.argv)>1 else Path(__file__).with_name("certificate.json"))
-    assert B>Q(1,6)
+    assert B>Q(1,6) and eps>0
+    assert Q(57735,10**5)**2 < Q(1,3)
+    if len(sys.argv)==1:
+        assert B==Q(7,40) and order==2
     A=8+24*B
     assert A<2*pi_lo**2
     angular_derivative(A,B,P,eps)

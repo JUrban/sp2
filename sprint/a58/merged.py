@@ -2,6 +2,7 @@
 from csv import DictReader
 from decimal import Decimal
 from fractions import Fraction
+from argparse import ArgumentParser
 
 from high_inventory import ranges
 from inventory import A36, HERE, read
@@ -27,14 +28,19 @@ def add_rows(source, report, data):
 
 
 def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--require-all", action="store_true")
+    options = parser.parse_args()
     data = read(A36 / "modal.csv",279,1350,"modal.log")
     data.update(read(A36 / "batches.csv",1351,4096,"batches.log"))
     add_rows(HIGH / "certificates.csv",HERE / "contracted.log",data)
     add_rows(HERE / "sample12288.csv",HERE / "sixth-sample.log",data)
-    chosen,improvable,remaining = set(),set(),set()
+    chosen,improvable,remaining,seen = set(),set(),set(),set()
     with (HERE.parent/"results.csv").open() as stream:
         for record in DictReader(stream):
             n = int(record["dimension"])
+            assert n not in seen
+            seen.add(n)
             value = record["density_strict_upper"]
             origin = record["witness"]
             if origin.startswith("a36/"):
@@ -42,6 +48,8 @@ def main():
                     remaining.add(n)
                     continue
                 assert value == data[n] and n not in chosen
+                proof = "a36/README.md" if n <= 4096 else "a36/high/README.md"
+                assert record["proof"] == proof
                 if n <= 1350:
                     assert origin == "a36/modal.csv"
                 elif n <= 4096:
@@ -57,6 +65,8 @@ def main():
     print("Selected a36 decimals and sources match on",len(chosen),"rows",list(ranges(chosen)))
     print("Additional verified candidates below current table",list(ranges(improvable)))
     print("Selected a36 rows outside the independent replay",list(ranges(remaining)))
+    if options.require_all:
+        assert data.keys() <= seen and not remaining and not improvable
 
 
 if __name__ == "__main__":

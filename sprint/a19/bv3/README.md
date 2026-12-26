@@ -124,3 +124,9 @@ taskset -c 17 ../../../venv/bin/python -B weighted_fit.py 15 work/w15_.605_p.jso
 The integer power search uses the corners with two equal sides as an initial estimate. Proof still requires the full bivariate sign check. The program can also refit the harmonic coefficients for specified powers and narrower cutoffs using **frontier.py**. Optimizer outcomes depend on numerical libraries and hardware.
 
 The optional two-by-two rescaling is useful when the three-variable polynomial has a strict margin. For \(t>0\), scale the matrices and harmonic coefficients by \(\alpha>0\), put \(b_{11}=\alpha t\), \(b_{01}=(\alpha-1-b_{11})/2\), and take \(b_{00}\) just above \(b_{01}^2/b_{11}\). The pair expression scales by \(\alpha\) relative to a zero block. If the original objective without its constant is \(n_0\), minimizing the formal rescaled objective gives \(\alpha=1/\sqrt{(1-t)^2+4tn_0}\). This is only a way to propose dyadics. The verifier checks the actual block and all signs after rounding.
+
+For a fixed target exponent, **constrain.sh** includes the corrected cyclic expression in the numerical semidefinite program and in the refit of the harmonic coefficients. It samples normalized squared lengths from 1 to slightly beyond the targeted cutoff. The final exponent can differ from the target because all signs must hold on the full domain. For example, after running the degree-14 command above, run
+
+~~~sh
+taskset -c 17 ./constrain.sh 15 work/r15_14_.605.npz 12
+~~~

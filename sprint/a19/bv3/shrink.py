@@ -30,7 +30,7 @@ class Shrink:
     def raw(self,x):
         return np.c_[self.F(x),eval_gegenbauer(self.index,(self.n-2)/2,x[:,None])/self.diag]
 
-    def solve(self,c,margin=1e-6,power=None):
+    def solve(self,c,margin=1e-6,power=None,correction=False,shift=Q(0)):
         assert c<=self.c
         T=.5/(1-c)
         g=self.raw(np.array([1-T/2,np.sqrt(T)/2,c,1/(2*np.sqrt(T))]))
@@ -44,6 +44,13 @@ class Shrink:
             Y=self.raw((1+B-A)/(2*np.sqrt(B)))
             Z=self.raw((1+A-B)/(2*np.sqrt(A)))
             a,b=A[:,None]**power,B[:,None]**power
+            if correction:
+                f=polynomial(self.w,return_diagonal=True,shift=shift)[-1]
+                def diag(x):
+                    return np.array([approx(f(dyad(v))) for v in x])
+                X[:,0]-=(1-.5/a[:,0]-.5/b[:,0])*diag((A+B-1)/(2*np.sqrt(A*B)))
+                Y[:,0]-=(.5-.5/b[:,0])*diag((1+B-A)/(2*np.sqrt(B)))
+                Z[:,0]-=(.5-.5/a[:,0])*diag((1+A-B)/(2*np.sqrt(A)))
             r=np.vstack([r[2:],(X+a*Y+b*Z)/(1+a+b)])
         for it in range(24):
             res=linprog(self.obj,A_ub=r,b_ub=np.full(len(r),-1-margin),options=dict(threads=1))

@@ -23,7 +23,9 @@ def mesh(c,m):
     return np.unique(np.stack(np.broadcast_arrays(u[ok,None],v[ok,None],w),axis=2).reshape(-1,3),axis=0)
 
 class BV:
-    def __init__(self,n,d,c,kmax,reg,tm,pm,weighted=False,trim=0):
+    def __init__(self,n,d,c,kmax,reg,tm,pm,weighted=False,trim=0,power=0):
+        assert not power or (weighted and 1<=power<=36)
+        self.power=power
         self.weighted,self.trim=weighted,trim
         self.n,self.d,self.c,self.kmax,self.reg=n,d,c,min(kmax,d),reg
         self.tm,self.pm=tm,pm
@@ -74,12 +76,12 @@ class BV:
         self.pgrid=np.linspace(-1,.5,3001)
         self.eval_pair=self.pair(self.pgrid)
 
-    def vals(self,tx):
+    def vals(self,tx,diagonal=False):
         r=np.zeros((len(tx),len(self.q)))
         u,v,t=tx.T
         c=self.c
-        for _ in range(3):
-            u,v,t=v,t,u
+        for _ in range(1 if diagonal else 3):
+            if not diagonal: u,v,t=v,t,u
             U=chebvander((2*u+1-c)/(1+c),self.d)
             V=chebvander((2*v+1-c)/(1+c),self.d)
             h=np.ones_like(u)
@@ -99,12 +101,29 @@ class BV:
         return r
 
     def check(self,w):
+        if self.power:
+            # The refit must check the cyclic inequality with the final exponent.
+            from certificate import polynomial,positive,Q
+            return positive(-polynomial(w)[0],Q(-1),Q(1,2))
         if self.weighted:
             from weighted import weighted_pair
             return weighted_pair(w,80)
         return check_pair(w)
 
     def cyc(self):
+        if self.power:
+            T=.5/(1-self.c)+5e-5
+            x=np.linspace(1,T,11)
+            u,v=np.triu_indices(len(x))
+            A,B=x[u],x[v]
+            a,b=A**self.power,B**self.power
+            def row(z,loss):
+                f=self.vals(np.c_[z,z,z*0+1],True)
+                return self.pair(z)-loss[:,None]*f
+            X=row((A+B-1)/(2*np.sqrt(A*B)),1-.5/a-.5/b)
+            Y=row((1+B-A)/(2*np.sqrt(B)),.5-.5/b)
+            Z=row((1+A-B)/(2*np.sqrt(A)),.5-.5/a)
+            return (X+a[:,None]*Y+b[:,None]*Z)/(1+a+b)[:,None]
         if self.weighted: return self.pair(np.array([.5]))
         T=.5/(1-self.c)
         x=np.linspace(1,T,9)
@@ -202,7 +221,7 @@ class BV:
             if self.trim and len(idx)>self.trim:
                 idx=idx[np.argsort(y[idx])[-self.trim:]]
             tx=np.unique(np.vstack([tx[idx],new]),axis=0)
-            np.savez(out,weighted=self.weighted,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
+            np.savez(out,power=self.power,weighted=self.weighted,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
             if self.weighted and it+1>=steps and max(vmax,vo)<3e-4:
                 break
             if vmax<-self.tm*.03 and vo<-self.pm*.5:
@@ -232,6 +251,7 @@ if __name__=="__main__":
     p.add_argument('--steps',type=int,default=40)
     p.add_argument('--seed')
     p.add_argument('--weighted',action='store_true')
+    p.add_argument('--power',type=int,default=0)
     p.add_argument('--trim',type=int,default=0)
     args=vars(p.parse_args())
     call=[args.pop(k) for k in ('out','seed','steps')]

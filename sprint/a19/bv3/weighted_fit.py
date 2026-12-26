@@ -178,8 +178,9 @@ def power_for(w,correction=False,shift=Q(0)):
     return answer
 
 
-def generate(n,files,points,margin,mode,correction=False,shift=Q(0)):
+def generate(n,files,points,margin,mode,correction=False,shift=Q(0),power=None):
     assert not correction or mode=="weighted"
+    assert power is None or (mode=="weighted" and 1<=power<=36)
     candidates={}
     for path in files:
         m=Shrink(json.loads(Path(path).read_text()))
@@ -188,7 +189,8 @@ def generate(n,files,points,margin,mode,correction=False,shift=Q(0)):
             if c>m.c: continue
             for weighted in ([False,True] if mode=='mixed' else [mode=='weighted']):
                 for slack in (1e-6,1e-5,1e-4):
-                    z=m.solve(.5 if weighted else c,margin=slack)
+                    limit=.5 if weighted and power is None else c
+                    z=m.solve(limit,margin=slack,power=power,correction=correction,shift=shift)
                     trial=candidate(m,c,z,1e-14)
                     try:
                         positive(-polynomial(trial)[0],Q(-1),Q(1,2))
@@ -238,7 +240,8 @@ if __name__=='__main__':
     p.add_argument('--margin',type=float,default=2e-6)
     p.add_argument('--amp',type=float)
     p.add_argument('--tangent')
+    p.add_argument('--power',type=int)
     p.add_argument('--self-shift',default='0')
     args=p.parse_args()
-    rows=generate(args.n,args.files,args.points,args.margin,args.mode,args.tangent is not None,Q(args.self_shift))
+    rows=generate(args.n,args.files,args.points,args.margin,args.mode,args.tangent is not None,Q(args.self_shift),args.power)
     promote(args.n,rows,args.amp,args.tangent,Q(args.self_shift))

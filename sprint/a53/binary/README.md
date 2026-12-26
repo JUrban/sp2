@@ -9,8 +9,8 @@ coordinates of that lattice. Then the upper number density is at
 most one. This is sharp by [the four-class example](../../../local/d7-four-shift-fibers.md).
 The errors may be chosen independently, and no numerical value
 for $\epsilon_0$ is claimed. In fact the [local version](local.md)
-only requires the shift differences on pairs of projected distance
-below $\sqrt2$ to be close to the half-grid.
+only requires near-half-grid shift differences on the pairs occurring
+in triples that fit in an open disk of radius $1/\sqrt2$.
 
 This builds on the [binary assignment](../../a46/hybrid/binary/README.md)
 and its finite strict certificates. The [angular audit](ledger.md)

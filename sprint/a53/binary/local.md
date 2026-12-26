@@ -46,8 +46,8 @@ parity correction on such a coordinate gives an internal square at
 most $7m^2+1-2m\le7/4$ on $[0,1/2]$. Thus all local counts remain
 uniformly bounded.
 
-In the assignment and [area estimates](ledger.md) A negative triple need only be
-defined on three pairwise joined vertices. For a loss all three
+In the assignment and [area estimates](ledger.md) a negative triple
+need only be defined on three pairwise joined vertices. For a loss all three
 vertices are within $D$ of the observation point. Even the block
 eligibility condition with $x,y<C$ and
 $\gamma<f(x,D^2)+f(y,D^2)$ implies that $q,r$ lie within $D$ of
@@ -75,8 +75,8 @@ from $p$. More specifically, each such covering site and all three
 triangle vertices belong to the same open $R$-disk centered at the
 covered point, off boundaries. Thus every such covering site is
 joined directly to $p$ or is $p$. These sites and their defining
-neighbors therefore belong to the same radius-two graph neighborhood. In particular all sites
-of the limiting square sector or second mixed triangle are in the
+neighbors therefore belong to the same radius-two graph neighborhood.
+In particular all sites of the limiting square sector or second mixed triangle are in the
 lift, with shift errors tending to zero. This supplies every label
 and displacement needed for the [contact](contacts.md) and
 [paired area](pair.md) comparisons. Convergence of the nonnegative
@@ -103,7 +103,7 @@ has the same internal square as a single horizontal step. All other
 pairs already have projected square at least two.
 
 Every pair of projected distance below $\sqrt2$ differs by at most
-two horizontal steps, so its label difference is within $2\theta$
+two horizontal steps, so its shift difference is within $2\theta$
 of the half-grid. There are genuine tested triples, for instance
 three consecutive horizontal sites. The shifts are dense modulo
 half-steps in coordinate one, so no common translate has all errors

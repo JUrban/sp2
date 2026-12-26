@@ -156,3 +156,14 @@ single()
 double()
 aligned()
 types()
+
+def four():
+    a=Q(5,3)
+    m=Q(9,10)
+    for r,c in [(4,Q(4,3)),(3,Q(11,9)),(3,Q(5,6)),(2,Q(2,5)),(0,0)]:
+        assert (3-c+4*m-eta-(4-r)*m*m/2)*P(m,a)>(1+20*eta)*m*m
+    for t,y in [(Q(7,10),49),(Q(4,5),69),(Q(9,10),91)]:
+        assert Q(y,100)-t*t>=(t*t-Q(3,2)*P(t,a))/9
+    print('Four-axis conversion passed')
+
+four()

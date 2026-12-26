@@ -74,7 +74,7 @@ def main():
     for name, requested in (
         ("modal.csv", {279, 280, 496, 853, 1040, 1350}),
         ("certificates.csv", {3600, 3729, 3920, 4096}),
-        ("batches.csv", {1351, 1500, 2000, 2698, 2699, 3000, 3456, 3800, 4096}),
+        ("batches.csv", {1351, 1352, 1355, 1358, 1500, 2000, 2698, 2699, 3000, 3456, 3800, 4096}),
     ):
         if len(sys.argv)>1 and name not in sys.argv[1:]:
             continue

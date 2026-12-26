@@ -8,7 +8,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 4 venv/bin/python sprint/a09
 
 ## Geometry of the near-neighbor graph
 
-Normalize the minimum allowed separation to 1. Connect distinct sites at squared distance **less than** \(T=1/(2(1-c))\) where \(1<T\le 21/20\). A neighbor of a site yields a unit vector pointing from that site to the neighbor. For adjacent squared sides \(a,b\) and opposite squared side \(d\), the angle cosine
+Normalize the minimum allowed separation to 1. Connect distinct sites at squared distance **less than** \(T=1/(2(1-c))\) where \(1<T\le 11/10\). A neighbor of a site yields a unit vector pointing from that site to the neighbor. For adjacent squared sides \(a,b\) and opposite squared side \(d\), the angle cosine
 \[
  x(a,b;d)=\frac{a+b-d}{2\sqrt{ab}}
 \]
@@ -49,12 +49,12 @@ We require \(p(x)\le0\) only on \([-1,1/2]\). For larger cosines, the graph cont
 
 Divide the three squared sides by the smallest one. The resulting sides squared are \(1,A,B'\) where \(1\le A,B'\le T\). All three cosines lie in \([1-T/2,c]\). The verifier proves \(p'>0\) and \(p''>4p'\) there, and uses separate convexity of the sum in \(A\) and \(B'\). To see this, fix \(B'\). One cosine is affine in \(A\), and the other two have the form
 \[
- x=\frac{A+e}{2\sqrt{Ab}},\qquad |e|\le 1/20,\quad 1\le b\le 21/20.
+ x=\frac{A+e}{2\sqrt{Ab}},\qquad |e|\le 1/10,\quad 1\le b\le 11/10.
 \]
 Here \(x'=(A-e)/(4\sqrt b A^{3/2})\) and \(x''=(3e-A)/(8\sqrt b A^{5/2})\). Consequently
 \[
  \frac{-x''}{(x')^2}=\frac{2\sqrt{Ab}(A-3e)}{(A-e)^2}
- \le \frac{2(21/20)(24/20)}{(19/20)^2}<4.
+ \le \frac{2(11/10)(14/10)}{(9/10)^2}<4.
 \]
 Thus \(p(x(A))\) is convex. The same holds in \(B'\) by symmetry. It suffices to check the four corners, giving just three sums
 \[

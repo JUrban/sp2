@@ -107,7 +107,9 @@ class Graph:
                 if len(T)==1:
                     assert u[0]==c
                 else:
-                    assert all(dot(a,w)<=-2 for B,w in V if len(B-A)>=9)
+                    extra=9 if self.n==6 else 12
+                    assert len(A)==(10 if self.n==6 else 16)
+                    assert all(dot(a,w)<=-2 for B,w in V if len(B-A)>=extra)
                 U[A]=u
             if len(T)==1:
                 angles=Counter(dot(tocoef(u),v) for u,v in combinations(U.values(),2))

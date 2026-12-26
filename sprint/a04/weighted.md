@@ -51,10 +51,4 @@ $$
 $$
 The trivial lower-edge and left-edge bounds follow from $E_a$, and the far-right bound from $|E_z|\le N\|u\|_2^2$. Subtracting the diagonal costs $a^m\|u\|_2^2$ after multiplication by $a^m$. For a weighted family normalized by $\sup_{t>0}t^m(E_t(u)-1)=1$ and $\|u\|_2=1$, the crossing pair in Tanaka Proposition 3.2 satisfies all the hypotheses used in Peng–Wu §§3–7. The uniform upper bound $M\le e^{\delta m}$ follows for any fixed $\delta>0$ with $q e^\delta>2/\pi$ by applying the fixed-gap exclusion to any other real weights violating it.
 
-If a tilt proof establishes a bound $\int_0^{x_*} K_m(x)d\nu(x)\le e^{-m(C+\tau)}$ with $K_m\ge0$ on $[0,x_*]$, $\tau>0$, and $K_m(0)=e^{-mC+o(m)}$ via the uniform real saddle formula (Peng–Wu (80)), continuity of the saddle rate at zero gives some fixed $x_0>0$ with $\nu([0,x_0])\le e^{-m\tau/2}$. Then (43)–(44) and the tail argument of Peng–Wu §7 exclude the normalized pair altogether, choosing $1/q<t_1<\pi/2$ if possible. For a strict saving where $q<2/\pi$ that last choice is unavailable. One can instead control the thin band around and just above $T=\pi/2$ as follows.
-
-Choose $t_1<T$ very close to $T$ and $t_3>T$ with $t_3 q>1$. Formula (39), (43), and the previous bound imply exponential decay of $R(t)=t^m(E_t(u)-1)$ on compact subintervals of $(2/\pi,T)$. To make the decay uniform near $T$, observe that the direct crossing formula gives
-$$
- R(t)=\int e^{-mx/t}\,d\nu(x)-t^m,
-$$
-which has a large cancellation at $T$. Thus simple absolute values there are insufficient. A separate quantitative estimate is required for $q<2/\pi$ to bridge this band. This issue concerns the stronger weighted-gap conclusion only and has no bearing on the wave-packet estimate.
+The separate note [tilted.md](tilted.md) shows how the tilt gives strict one-sided exclusion in this weighted class.

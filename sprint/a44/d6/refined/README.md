@@ -20,7 +20,7 @@ venv/bin/python -B sprint/a44/d6/refined/proof.py --full
 venv/bin/python -B -c 'from sprint.a19.certify import verify; verify(6)'
 ~~~
 
-[The checker](proof.py) includes the [earlier audit](../README.md), the unmodified calculation and the new comparisons. Omitting `--full` takes Li's pair and triple signs as inputs and checks the remaining inequalities. The second command is only for the exterior factor. The [local replay](proof.log) records all four additional scalar files, the exact-test outcomes and the limiting count case. The numerical search has no role in the verification.
+[The checker](proof.py) includes the [earlier audit](../README.md), the unmodified calculation and the new comparisons. Omitting `--full` takes Li's pair and triple signs as inputs and checks the remaining inequalities. The second command is only for the exterior factor. The [full replay](full.log) and [local replay](proof.log) record the four additional file hashes and all count bounds. The [exterior replay](exterior.log) verifies the independent factor. The numerical search has no role in the verification.
 
 ## Available charges
 
@@ -72,7 +72,14 @@ $$
 
 Convert [a45's degree-eleven matrices](../../../a45/joint11.json) and Li's three layers to the Chebyshev columns above, scaling the Li matrices by $10^6$. In the first three families, namely a45 and Li's first two layers, successively remove the rank-one term $D_{:i}D_{:i}^\top/D_{ii}$ from the current matrix $D$, for each index $i$ in the unpadded block. Each pivot is positive and the final remainder is checked to be zero. Sum the removed terms using weights in file order, first by family, then harmonic degree, then pivot. The fourth family uses one weight per full block. Every entry of a weight file is divided by $10^{12}$. Of the 236 entries, $78,91,45,7$ are used for these respective families and the final fifteen give $g_1,\ldots,g_{14},r$. Weights are nonnegative except in the layers from $I$, where the minimum allowed is $-1$.
 
-Round each matrix entry down to a multiple of $10^{-12}$ and add $(14-l)10^{-12}$ on the diagonal of degree $l$. The checker proves positivity of each **corrected** rounded matrix by the characteristic polynomial and uses the rounded $F_l$ in all angular tests. The weights were found by linear programming on sampled triples with extra constraints near local maxima. Decomposing the existing positive blocks gives substantially more freedom than using one multiplier per matrix.
+Round each matrix entry down to a multiple of $10^{-12}$ and add $(14-l)10^{-12}$ on the diagonal of degree $l$. The checker proves positivity of each **corrected** rounded matrix by the characteristic polynomial and uses the rounded $F_l$ in all angular tests. The optional [search script](search.py) starts from a45's coefficients and original pair charges. A linear program on sampled triples gives new weights. A grid search, a separate scan of the Gram boundary and coordinate ascent find additional constraints. The search leaves the two negative-cosine price increases for exact verification. To regenerate a weight file with SciPy, choose a fresh output path and run, for example,
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  venv/bin/python -B sprint/a44/d6/refined/search.py first78 trial.json
+~~~
+
+The other case names are `free77`, `free78` and `both79`. All four sets of weights reproduced byte for byte with Python 3.12.3, NumPy 2.5.5, SciPy 1.18.1 and python-flint 0.9.0. Numerical search results may depend on the platform and solver versions.
 
 ## Marked estimates and variance
 
@@ -103,5 +110,7 @@ Thus the average of all $b$ marked estimates gains at least $330\max(0,s-1)/b$. 
 * At $n\ge80,m=0$ use the radial row at 80. On 80 near directions average the original unsigned degree-eleven bound over subsets of size 79 and multiply by $80/78$. This counts each pair once and each triple with coefficient $77/78\le1$. The unused part of $\sigma$ is nonnegative.
 
 At sizes 77 through 80 include the uniform gain and the [clique comparison](../LIFT.md) on the selected set. Its derivation is independent of the size and the main term is quadratic in that size. The checker evaluates it at 80 by exact quadratic extrapolation from 77 through 79. In all cases the clique residual uses only the portion of the near triple slack beyond $\sigma$.
+
+At the limiting count the price-90 row in the second middle segment gives $1399.5159012\ldots$, the extra floor gives $3.15921$, the signed test gives $2371.5083977\ldots$, the clique comparison gives $559.2707693\ldots$ and the uniform pair price gives $27.027$. The exact sum exceeds $4360.481278$.
 
 Finally sum over the finite set, as the triangle transfers apply in aggregate. The cropped Voronoi cells partition the union up to null sets. The [growing-window and periodic argument](../../../a45/README.md#5-numerical-verification-and-density) now applies, using the exterior fraction $1/12500$ only in the second bound.

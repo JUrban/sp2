@@ -73,6 +73,7 @@ venv/bin/python sprint/a06/audit.py
 venv/bin/python sprint/a06/explicit.py
 venv/bin/python sprint/a06/threshold.py
 venv/bin/python sprint/a06/sharper.py
+venv/bin/python sprint/a06/threshold_audit.py
 venv/bin/python sprint/a06/tail.py
 venv/bin/python sprint/a06/rate.py
 venv/bin/python sprint/a06/quadratic.py
@@ -84,3 +85,5 @@ The [sample audit](audit.py) constructs Gegenbauer polynomials directly in monom
 The [full replay](replay.log) passed all 4,000 rows. The [monomial audit output](audit.log) includes 16 independent angular recalculations, ending at dimension 4096.
 
 The [tail sample audit](tail_audit.py) also checks 48 local calculations with exact binomial coefficients and rational power series, including the derivatives in the inverse-square comparison. The [uniform arithmetic checks](quadratic.log) themselves cover all dimensions in the theorem.
+
+The [threshold audit](threshold_audit.py) recomputes 564 sample comparisons by cancelling rising factorials in the symmetric triple product in exact rational arithmetic. It checks both even and odd dimensions from $10^{10}$ through $10^{20}+1$. These samples supplement the uniform bounds above.

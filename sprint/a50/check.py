@@ -83,4 +83,4 @@ def check(n,v,a='0.1875',c='0.00155',b='0.0208',verbose=True):
     assert slope+1/R(n+2)<0
     return total
 if __name__=='__main__':
-    assert check(30000,sine())<0
+    assert check(30000,sine())<R("-0.705")

@@ -16,6 +16,10 @@ def triangle_rows(n,d,X,Y,j,grid,m):
     y=y[(y>=0)&(y<=R)]
     i,h=np.triu_indices(len(y))
     U=1+y[i]; W=1+y[h]
+    # Two equal long sides can become active between the regular grid knots.
+    axis=np.linspace(1,1+R,601)
+    U=np.r_[U,axis,axis,axis]
+    W=np.r_[W,axis,axis+1e-5,axis+3e-4]
     for case in (0,1,2):
         T=np.maximum(1,(1+b)/(W if case==1 else U))
         if case==0: T=T*0+1

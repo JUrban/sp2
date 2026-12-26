@@ -104,20 +104,14 @@ def check_endpoint():
     V = arb.pi()**3/6
     base = R2**3*V-loss
     assert V/base<arb(Q(400340550250618,10**15))
-    crop = base+Q(25,10**4)
-    assert crop>arb(Q(12910792144812513,10**15))
-    assert V/crop<arb(Q(400263029726362,10**15))
-    assert V/crop*Q(12499,12500)<arb(Q(400231008683984,10**15))
+    crop = base+Q(2960,10**6)
+    assert crop>arb(Q(12911252144812513,10**15))
+    assert V/crop<arb(Q(400248769219975,10**15))
+    assert V/crop*Q(12499,12500)<arb(Q(400216749318438,10**15))
     print('crop', crop)
     print('alone', V/crop)
     print('p=8e-5', V/crop*Q(12499,12500))
 
-if __name__ == '__main__':
-    matrices()
-    check_endpoint()
-
-rates = [(near,Q(2025,1000),100),(Q(2025,1000),c(203),120),
-         (c(203),Q(2045,1000),140),(Q(2045,1000),middle,160)]
 charges = [(c(a),c(b),P([q])) for a,b,q in [
     (-100,-91,50),(-91,-87,4),(-87,22,0),(22,25,5),(25,30,18),(30,49,45)]]
 charges += [(c(49),c(50),4000*(c(50)-X)),(c(50),c(51),1000*(X-c(50)))]

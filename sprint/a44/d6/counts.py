@@ -52,14 +52,14 @@ def cost(m,v):
     return (row*m.inv()*row.transpose())[0,0]
 
 def check():
-    raw = (witness/'tangent2.json').read_bytes()
+    raw = (witness/'small.json').read_bytes()
     print('tangents',sha256(raw).hexdigest())
     rows = json.loads(raw)
     assert len(rows)==9
     I = [Q(2),near,ends[1],ends[2],middle,ends[3],radmax]
     segments = [0,0,1,2,2,3]
-    marks = [(max(a,I[s]),min(b,I[s+1]),segments[s],p)
-             for a,b,p in rates for s in (1,2,3) if max(a,I[s])<min(b,I[s+1])]
+    marks = [(I[s],I[s+1],segments[s],p)
+             for p in (90,270) for s in (1,2,3)]
     assert len(marks)==6
     for idx,row in enumerate(rows):
         assert all(type(u)==int for u in row)
@@ -88,14 +88,16 @@ def check():
                 else:
                     n+=cellcheck(f,a,b,-1,u)
             val += r
-            assert val>Q(25133,10**7)
+            assert val>Q([1553,1399,1534,4178,4517,4932][idx],10**6)
         else:
             m = idx+72
-            for s in (0,4,5):
+            for s in (range(6) if m==78 else (0,4,5)):
                 a,b = I[s:s+2]
                 f = polys(segments[s])
                 if s==0:
                     f[0] -= r+c(2)*(X-2)
+                if s in (1,2,3):
+                    f[0]+=Q(1200,10**6)
                 n+=cellcheck(f,a,b,0,0)
             val += m*r
             if m==78: assert r<Q(-1325,10**6)

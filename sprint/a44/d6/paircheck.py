@@ -148,21 +148,26 @@ def new_payments():
     N = (Q(2),near)
     Mids = [(near,ends[1]),(ends[1],ends[2]),(ends[2],middle)]
     n=0
-    for a,b,h in charges[:-1]:
-        if not h: continue
-        n+=verify_box((N,N,(a,b)),0,0,h/10**6)
-    n += verify_box((N,N,(c(50),c(51))),0,0,(X-c(50))/1000,Q(2))
+    extra = [(a,b,P([c(p)])) for a,b,p in [
+        (c(-100),c(22),0),(c(22),c(25),40),(c(25),c(26),50),
+        (c(26),c(30),120),(c(30),c(48),1000)]]
+    extra += [(c(48),c(50),700*(c(50)-X)),(c(50),c(51),P())]
+    for a,b,h in charges:
+        for lo,hi,p in extra:
+            l,r=max(a,lo),min(b,hi)
+            if l>=r or not h+p: continue
+            if r>c(36):
+                assert max((h+p)(l),(h+p)(r))<=59
+            n+=verify_box((N,N,(l,r)),0,0,(h+p)/10**6,Q(2))
     print('near-near direct leaves',n,flush=True)
-    for x,y,p in rates:
-        lo,hi = alpha(Q(2),Q(2),y),alpha(near,near,x)
-        assert lo>=c(36) and hi<=c(51)
-        n = verify_box((N,N,(lo,hi)),0,0,P([Q(2*p+45,10**6)]),x,y)
-        for j,d in enumerate(Mids):
-            n += verify_box((N,d,(c(30),c(58))),0,j,P([Q(3*p,2*10**6)]),x)
-        for (j,d),(k,e) in combinations_with_replacement(enumerate(Mids),2):
-            n += verify_box((d,e,(c(31),c(62))),j,k,P([Q(p,10**6)]),x)
-        print('transfer leaves',p,n,flush=True)
-    print('payment leaves',dict(all_stats),flush=True)
+    lo,hi = alpha(Q(2),Q(2),middle),alpha(near,near,near)
+    assert lo>=c(36) and hi<=c(51)
+    n = verify_box((N,N,(lo,hi)),0,0,P([Q(239,10**6)]),near,middle)
+    for j,d in enumerate(Mids):
+        n += verify_box((N,d,(c(31),c(58))),0,j,P([Q(135,10**6)]),near)
+    for (j,d),(k,e) in combinations_with_replacement(enumerate(Mids),2):
+        n += verify_box((d,e,(c(31),c(62))),j,k,P([Q(90,10**6)]),near)
+    print('transfer leaves',n,'payment leaves',dict(all_stats),flush=True)
 
 if __name__=='__main__':
     new_payments()

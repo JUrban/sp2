@@ -221,3 +221,34 @@ $$
  -\frac{\log(10^8 N^{3/2})}N>c.
 $$
 All costs decrease for $n\ge N$. The limiting assertion follows before replacing $A$ by its lower bound, since $A-S\to0$. For a sequence approaching an endpoint from outside, the constant inequalities used for the root and moments are strict on a finite interval cover, hence persist in a neighborhood. The analytic checker already covers a larger degree interval. In the low comparison $S<.253$ and $\tau>.45$ also persist. This proves the claimed limiting extension.
+
+## 6. Optional nonnegative multiplier on the whole real axis
+
+For the original threshold $s$ instead of $\tau$ one can take
+$$
+ Q_+(t)=(t^2-s^2)^2 y(t^2),\qquad P_+=Q_+F=(t+s)(t^2-s^2)y(t^2)R^2.
+$$
+This has the same degree bound. It is $Q_+$ that is nonnegative everywhere, while $P_+$ has the sign required through $s$. Both the table of gains and the limiting result continue to hold for $P_+$ at this threshold, hence also for the comparison at $s_0$.
+
+First, $\tau-s\le 2w$. Indeed $H_{k-1}/H_k$ has only positive residues by interlacing. At $\tau$ the residue is $(1-\tau^2)/C_k$ where
+$$
+ C_k=(k+n-3)(\lambda+k)/(\lambda+k-1)>n,\qquad \lambda=(n-2)/2,
+$$
+by the [lowering identity](law.md#3-lower-mass-on-small-intervals). At $s$ only this top pole gives a negative contribution. As the ratio there is $-1/u$, the preceding argument alone gives $\tau-s\le u(1-\tau^2)/C_k<5w$.
+
+There is a stronger bound on the positive part of the partial fraction sum. Let $x_i$ be the other roots of $H_k$. The contribution from them at $s$ is at least that at $\tau$, namely
+$$
+ \sum_{x_i<\tau}\frac{1-x_i^2}{C_k(\tau-x_i)}
+ =\frac{(n-1)\tau/2+(k-2)\tau}{C_k}.
+$$
+Indeed the Gegenbauer equation at $\tau$ gives $\sum_{x_i<\tau}1/(\tau-x_i)=(n-1)\tau/(2(1-\tau^2))$, and the roots sum to zero. Consequently
+$$
+ \tau-s\le\frac{1-\tau^2}{C_k/u+((n-1)/2+k-2)\tau}<2w,
+$$
+since $u<4.21$, $\tau>.45$ and $1-\tau^2<.8$.
+
+Use this last bound, with $A=s^2$ in §§2–5. Then $2.4h^2\le S-A\le7h^2$, so all upper degree and perturbation estimates still apply. The checker allows $7h^2$ in (5) as well. In §4 the paired bracket on $s\le t\le\tau$ can now be negative. Both parities still give at least $2sD-t(D-C)$ before multiplication by $H_l(t)$. Moreover the bracket is at least $-(t-s)D\ge-2wD$. On this interval
+$$
+ 1\le \frac{H_l(t) f(x)/x^r}{H_l(s)f(A)/A^r}\le e^8 .
+$$
+For the upper bound integrate the logarithmic derivative, bounded above by $.055n/.015+2(J+3M)/.45<4n$ since $s>.45$ and the largest root of $H_l$ is below $.435$ for $l>0$. Thus the extra possible loss in the lower bound inside the last integral in §4 is at most $8e^8 w^2 L_r$, using $x-A\le4w$. Dividing by $s L_r/r$, this is less than $.00001$. The corresponding lower bound before this loss is greater than $.01001$. This preserves (6) with $s$ in place of $\tau$, and the proof is complete.

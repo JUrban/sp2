@@ -63,9 +63,9 @@ def low():
     assert 1/(1-3*w)<1+4*w
     assert (1+20*w)*(1+200*rmax**2)<1+30*w+500*rmax**2
     assert smax.sqrt()/q('.45')<q('1.2')
-    loss = q('1.2')*(64*rmax+6*h*h)*(q('.25')+40*rmax+500*q('.056')**3)
+    loss = q('1.2')*(64*rmax+7*h*h)*(q('.25')+40*rmax+500*q('.056')**3)
     assert loss<q('.002')
-    assert 2*(gap-smax*(q('.5')+20*rmax)-q('.001'))-q('.002')>q('.01')
+    assert 2*(gap-smax*(q('.5')+20*rmax)-q('.001'))-q('.002')>q('.01001')
     # Tail beyond S+64r/n.
     assert q('.05599')/h**2>10000
     assert 16+q(8)/10000<q('16.001')
@@ -82,6 +82,14 @@ def low():
     jmax = smax/(2-smax)*q('.00068')+q('1.03')*rmax+w
     assert 2*jmax+w<q('.005')
     assert 2*jmax+6*q('.00068')+4*w<q('.0045')
+    # Nonnegative multiplier with threshold s.
+    assert constants(g0)[1]-7*h*h>q('.45')**2
+    assert ((1+g0)/g0).sqrt()<q('4.21')
+    assert q('.8')/(1/q('4.21')+q('.5')*q('.45'))<2
+    assert 4*h<1
+    assert 7*h*h<q('.00012')
+    assert q('.055')/q('.015')+2*(jmax+3*q('.00068'))/q('.45')<4
+    assert 8*q(8).exp()*rmax*w/q('.45')<q('.00001')
     # R(1)<6h_k
     assert ((1+g0)/g0).sqrt()<5
     assert 6*36*4*20/(q('.45')*q('.01')*q('.2'))<10**8

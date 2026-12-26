@@ -11,6 +11,7 @@ P=pi.upper().fmpq()
 PLOW=pi.lower().fmpq()
 TURN=2*P
 LIMIT=(pi/4-H).lower().fmpq()
+OPENING=Z
 
 @lru_cache(None)
 def cost(i):
@@ -96,11 +97,12 @@ def close(r,A,n,F):
         if not changed:break
     return False
 
-def ordered(r,A,tour,F):
+def ordered(r,A,tour,F,start=None,end=None):
     n=len(r)
     x=[data(i)[0] for i in r]
     order=[tour.index(i) for i in range(n)]
     B=[row[:] for row in A]
+    if start is not None:B[start][end]=max(B[start][end],OPENING)
     through=[(i,j,k, Z if (order[k]-order[i])%n < (order[j]-order[i])%n else TURN)
              for k,i,j in permutations(range(n),3)]
     for step in range(10):
@@ -127,16 +129,24 @@ def ordered(r,A,tour,F):
 
 def ordered_exclusion(r,A,n,F):
     if n>4:return False
+    if OPENING:
+        return all(sum(A[i][j] for i,j in zip(ts,ts[1:]))-A[a][b]>TURN-OPENING
+                   or ordered(r,A,ts,F,a,b)
+                   for ts in tours(n) for a,b in zip(ts,ts[1:]))
     return all(sum(A[i][j] for i,j in zip(ts,ts[1:]))>TURN or ordered(r,A,ts,F)
                for ts in tours(n))
 
 def no_cycle(A,n):
+    if OPENING and all(sum(A[i][j] for i,j in zip(ts,ts[1:]))-
+                       max(A[i][j]for i,j in zip(ts,ts[1:]))>TURN-OPENING
+                       for ts in tours(n)):return True
     if sum(sum(sorted(A[i][:i]+A[i][i+1:])[:2])for i in range(n))>2*TURN:return True
     return all(sum(A[i][j] for i,j in zip(ts,ts[1:]))>TURN for ts in tours(n))
 
 def exclude_assignment(r,F):
     n=len(r)
-    A=[[gap(min(i,j),max(i,j),F[a]+F[b],False,min(a,b)==0)for a,i in enumerate(r)]for b,j in enumerate(r)]
+    near=not OPENING or 2*r[0]**2<K**2
+    A=[[gap(min(i,j),max(i,j),F[a]+F[b],False,min(a,b)==0 and near)for a,i in enumerate(r)]for b,j in enumerate(r)]
     if any(A[i][j]>P for j,i in combinations(range(n),2)):return True
     if n==2:return False
     if no_cycle(A,n):return True
@@ -149,7 +159,7 @@ def exclude_assignment(r,F):
         C=[x[:] for x in A]
         for j,i in combinations(range(n),2):
             if signs[i]==signs[j]:
-                C[i][j]=C[j][i]=max(C[i][j],gap(r[j],r[i],F[i]+F[j],True,j==0))
+                C[i][j]=C[j][i]=max(C[i][j],gap(r[j],r[i],F[i]+F[j],True,j==0 and near))
         if any(C[i][j]>P for j,i in combinations(range(n),2)):continue
         if no_cycle(C,n):continue
         if close(r,C,n,F):continue
@@ -161,14 +171,14 @@ def exclude(r):
     if n>=5:
         relaxed=[[gap(i,j,2)for i in r]for j in r]
         if no_cycle(relaxed,n):return True
-    f=max(1,sum(2*i*i<K*K for i in r))
+    f=max(0 if OPENING else 1,sum(2*i*i<K*K for i in r))
     for seq in product((0,1),repeat=n-f):
         if not exclude_assignment(r,(0,)*f+seq):return False
     return True
 
 def check(l,u,depth=0):
     if sum(map(cost,l))<=LIMIT:return 1,depth
-    if 2*l[0]*l[0]>=K*K:return 1,depth
+    if not OPENING and 2*l[0]*l[0]>=K*K:return 1,depth
     if exclude(u):return 1,depth
     k=max(range(len(l)),key=lambda j:(u[j]-l[j])**2*(K-l[j]))
     b=(u[k]+l[k])//2
@@ -185,3 +195,19 @@ if __name__=="__main__":
     assert 2*cost(K//2)>LIMIT and cost(K//2)<LIMIT
     for n in range(2,9):
         print("neighbors",n,"terminal boxes and depth",check([K//2]*n,[K]*n))
+    OPENING=Q(3)
+    LIMIT-=Q(1,100)
+    assert 5*angle(O,O,H)+OPENING>TURN
+    for n in range(2,6):
+        print("opening",OPENING,"neighbors",n,"terminal boxes and depth",check([K//2]*n,[K]*n))
+    # Interface estimates in gluing.md.
+    lo=Q(121,100)
+    hi=Q(129,100)
+    assert A((1+hi-lo)/2).upper()<A(lo).sqrt()*A(Q(105,100)).cos()
+    assert A(1-O/(2*hi)).acos()>Q(9,10)
+    assert A(1-Q(113,100)/(2*lo)).acos()<Q(11,10)
+    assert A(1-O/(8*hi)).acos()>Q(44,100)
+    assert TURN<Q(44,100)*15 and TURN-angle(O,O,H)-OPENING<Q(44,100)*6
+    g=A(Q(96,100)).sqrt()
+    assert (g.acos()-g/5)/4<Q(14,10000)
+    assert cost(K//2)+Q(14*14,10000)<LIMIT

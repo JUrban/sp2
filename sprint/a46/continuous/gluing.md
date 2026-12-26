@@ -46,3 +46,31 @@ Adding $m$ now proves the theorem.
 In particular suppose all distances between $A$ and $B$ have square at least $K$. Then all $L(p)$ vanish. Indeed the center disks are disjoint from $B_{1/2}(p)$ since $D+1/2<\sqrt K$. For a midpoint of a listed edge write $t=\sqrt{1/2-X/4}\le1/2$. Its squared distance to $p$ is at least $K-X/4=3/4+t^2\ge(1/2+t)^2$. Thus one can simply use the [nearest-neighbor test](caps/README.md) on $A$ and the three-edge test on $B$. The same conclusion holds with cross distances at least $11/10$ if the mean of the two squared distances to each short I edge is at least $K$. For the O edges $t\le\sqrt{3/16}<0.44$, so $1.21-X/4=0.71+t^2\ge(1/2+t)^2$.
 
 **Example with overlap.** Take three sites in $B$ at $(0,0),(1/2,0),(-1/2,0)$ with respective shifts $0,h,h-e_1$ for $h=(1/2,\ldots,1/2)$. The last two form a unit I edge, the other two pairs have type N with $h_{pq}=1/4$. Add one site in $A$ at $(0,1.09)$ with shift $(1/2,1/2,1/2,1/4,0,0,0)$. Its three internal squared distances are $13/16$, so the packing condition holds. The only positive overlap cost comes from the center disk at the origin. Its intersection lies inside a cap of the radius-$1/2$ disk cut by a line at distance $1.09-0.6=0.49$ from its center. Hence the cost is below $C(1/2)$ and the test holds. At the origin the ordinary cap sum exceeds $\pi/4-1/2$, and the added site has rounding sum $7/4$ to every site of $B$, outside the [three-edge continuous-shift corollary](combined/README.md#application-to-common-frame-d7-layers-in-dimension-nine). The example can be repeated at a large period.
+
+## Automatic gluing across a gap of 1.1
+
+**Theorem.** Take complete parallel $D_7$ layers at separation $\sqrt2$ and split their projected sites into $A,B$. Assume the [ordinary nearest-neighbor test](caps/README.md) on $A$ alone, the [three-edge hypotheses](combined/README.md) on $B$ alone, and all cross distances at least $11/10$. Then the upper number density is at most one. This needs no further mean-square condition, even on short edges.
+
+First record a refinement of the [cap proof](caps/README.md). Work at a site $p$ of $A$ using its neighbors within distance strictly below one in $A$. If there are at least two such neighbors and the angles between successive bearings include a gap of at least **three radians**, then
+$$
+ \sum_{a\in A\setminus\{p\}} C(|p-a|)\le \pi/4-1/2-1/100.
+$$
+This is verified by the extra cases of [the cap checker](caps/check.py) with `OPENING=3`. The weak triple bound rules out six or more neighbors since $3+5G(1,1,1/2)>2\pi$. For each cyclic order, the sum of the angular lower bounds excluding a largest one must be at most $2\pi-3$. In the directed-arc propagation try every choice of the gap and impose the lower bound three on that directed arc. The cap slack test decreases the allowed charge sum by $1/100$. Here even radii above $1/\sqrt2$ must be checked, so no automatic deletion of such boxes is used. Accordingly the nearest-neighbor hypothesis itself is used only when the first **upper** radius is below $1/\sqrt2$, and the orientation of the nearest site is enumerated when necessary. These changes give the claimed bound by the same covering argument.
+
+We prove the pointwise condition in the gluing theorem above. The only possible positive costs in $L(p)$ come from short I edges, by the center and O disk estimates already given. For such an edge $qs$ put $g=|p-q|$, $h=|p-s|$, $X=|q-s|^2$, $t=\sqrt{1/2-X/4}\le1/2$ and $l=|p-(q+s)/2|$. Positive overlap forces
+$$
+ (g^2+h^2)/2=l^2+X/4 <(1/2+t)^2+X/4=3/4+t\le5/4.
+$$
+It follows that $1.21\le g^2,h^2<1.29$. The cost from this midpoint to $L(p)/2$ is below $0.0014$. Indeed $l^2\ge0.71+t^2$. Among points $z$ with $|z-p|=u\le1/2$, the midpoint disk requires projection of $z-p$ on the unit vector toward the midpoint at least
+$$
+ \frac{u^2+l^2-t^2}{2l}\ge \frac{u^2+0.71}{2\sqrt{0.96}}.
+$$
+The expression increases with $l$ on the stated range and $0.71+t^2\le0.96$. Thus the overlap is contained in the lens with two radii $1/2$ and separation $\sqrt{0.96}$. Its area is $2C(\sqrt{0.96})<0.0028$.
+
+To count these edges, take bearings at $p$ of their endpoints. The comparison constants below are also verified in the cap checker.
+
+* Any two distinct endpoints have angular distance above $0.44$, by projected separation at least $1/2$. For the two endpoints of one edge the angular distance is between $0.9$ and $1.1$ by $1\le X<1.13$. Use the cosine law at the extreme equal radii $\sqrt{1.29}$ or $1.1$ as appropriate, valid since $1.29-1.21<1/4$. Direct each such edge along the shorter arc counterclockwise. Each endpoint starts at most one edge since $1.1-0.9<0.44$. There are at most 14 endpoints.
+* An endpoint is separated by more than $1.05$ from every bearing to an $A$ neighbor of radius $x<1$. The cosine is at most $(x^2+0.08)/(2.2x)\le1.08/2.2<\cos(1.05)$ for $1/2\le x\le1$. Thus each directed edge and its two flanking intervals of length $1.05$ lie inside one gap between successive $A$ bearings. Such a gap has length above three.
+* With two or more $A$ neighbors each gap has length $w\le 2\pi-G(1,1,1/2)$. The eligible start bearings inside this gap range over an interval of length at most $w-3<6(0.44)$, giving at most six starts. If there are two gaps of length above three then each has $w<2\pi-3$, giving just one start per gap. No third gap of that size is possible.
+
+For at most one $A$ neighbor the total cost per site is bounded by $C(1/2)+14(0.0014)<\pi/4-1/2$. For at least two, if any midpoint contributes, the refinement gives slack at least $1/100>6(0.0014)$. If none contributes, the ordinary bound suffices. This proves the pointwise gluing condition throughout.

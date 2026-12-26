@@ -1,6 +1,6 @@
 # Two transition payments in dimension seven
 
-For unrestricted congruent-ball packings in dimension seven the supremum of occupied volume fractions is **strictly below 0.316179916740678**. The guaranteed exterior fraction at squared crop radius $R=81/50$ is $0.000900$. This uses the external local cropped-volume and Fourier certificate of [the preceding bound](../../flags/direct7.md). This is a working proof subject to independent review.
+For unrestricted congruent-ball packings in dimension seven the supremum of occupied volume fractions is **strictly below 0.316178492**. The guaranteed exterior fraction at squared crop radius $R=81/50$ is $0.000900$. This uses the external local cropped-volume and Fourier certificate of [the preceding bound](../../flags/direct7.md). This is a working proof subject to independent review.
 
 Run `venv/bin/python -B sprint/a05/final.py` from the project root with assertions enabled and python-flint installed. The [first replay](final.log) uses exact rationals and Arb real balls. A [second implementation](audit.md) checks the endpoint with rational arithmetic throughout. Run `venv/bin/python -B sprint/a05/audit.py` for [its verification](audit_final.log).
 
@@ -137,6 +137,21 @@ $$
 $$
 The first short angle is on the transition edge, while the other short incidence has squared edge radius at least $4/(4-b)$. Here $c-U(c)$ and $4/(4-b)-b$ decrease up to two. Use $h(b)\le h(i)$ in the payment test. All bounds use rational arithmetic except the final transition test, which uses Arb for radicals, arctangents and $\pi$. A failed check at a subdivision limit aborts the verification.
 
-Summing the assignments over a period therefore proves an exterior fraction of at least $9/10000$. Apply [the earlier density conversion](../../flags/direct7.md) with $p=9/10000$ and $h=(p-0.0002805474856)/1.01$. The certified rational upper endpoint $79835428977021144387/252500000000000000000$ is strictly less than the displayed density bound.
+## 5. Converting to density
+
+Summing the assignments over a period proves an exterior fraction of at least $p=9/10000$. By [§5 of the previous proof](../../flags/README.md), for $V=16\pi^3/105$, $u=0.316373955$ and $F_0=0.0002805474856$, the increasing assembly quadratic $P_{\rm ass}$ in centre density satisfies
+$$
+ P_{\rm ass}(\rho)\le1-p,\qquad P_{\rm ass}(u/V)>1-F_0.
+$$
+It has zero constant term and its quadratic term at $u/V$ equals
+$$
+ \tau=(u/V)^2(4\pi/7)^{7/2}\frac{16803837047543}{200000000000000}<0.00292020.
+$$
+Take $d=0.316178492$ and $h=1-d/u$. Then
+$$
+ P_{\rm ass}(d/V)=(1-h)P_{\rm ass}(u/V)-h(1-h)\tau
+ >(1-h)(1-F_0-0.00292020h)>1-p.
+$$
+The positive gap and continuity put the supremum of packing densities strictly below $d$.
 
 Earlier stages are recorded in [the reciprocal proof](reciprocal.md), [weighted dihedral proof](weighted.md), [first dihedral estimate](dihedral.md) and [block proof](blocks.md).

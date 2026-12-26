@@ -2,7 +2,6 @@
 from flint import fmpq as Q,arb
 from math import isqrt
 from transfers import next_radius as upper,S0,B0,C0,A0,integral,slope
-from certify import density
 from functools import lru_cache
 
 H=Q(1878,1000)
@@ -13,6 +12,18 @@ K=Q(185,100)
 e=Q(11,10000)
 k=Q(309,1000)
 alpha,eta=15700,39300
+
+def density(p):
+    u=Q(316373955,10**9)
+    f0=Q(2805474856,10**13)
+    d=Q(316178492,10**9)
+    tau=Q(292020,10**8)
+    pi=arb.pi()
+    term=(u*105/(16*pi**3))**4*(4*pi/7)**7*Q(16803837047543,200000000000000)**2
+    assert term<tau**2
+    h=1-d/u
+    assert 0<h<1 and (1-h)*(1-f0-h*tau)>1-p
+    return d
 
 def cap(y):
     Z=(y-B0)/(4-y-B0)
@@ -59,7 +70,7 @@ def short(x,y,depth=0):
         return a+b if b else 0
     if w0<0 and upper(y)<=x:
         gamma=Q(101,100)*(goal-base)/(-w0)
-        m=visit(C0,upper(y))
+        m=visit(C0,upper(y)) if visit(upper(y),upper(y),13) else 0
         if m:return 1,m
     assert depth<19,('short',float(x),float(y),float(base),float(goal))
     m=(x+y)/2
@@ -140,4 +151,4 @@ def verify():
 
 if __name__=='__main__':
     assert __debug__
-    assert verify()<Q(316179916740678,10**15)
+    assert verify()==Q(316178492,10**9)

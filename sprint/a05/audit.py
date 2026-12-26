@@ -149,6 +149,7 @@ def conditional(x,y,goal):
         ds=db*slope(5,prior(c))
         g=(exterior(S+ds,B+db,c,x,15)-f)/(charge(7,x,y,c)-w)
         assert g>=0
+        if f<goal+g*w:return False
     bins=[(C,prior(y),14)]
     while bins:
         i,j,h=bins.pop()
@@ -251,9 +252,17 @@ def verify():
     A2=(u*105/(16*LOW**3))**4*(4*HIGH/7)**7*Q(16803837047543,200000000000000)**2
     assert A2<Q(1,10000)
     f0=Q(2805474856,10**13)
+    if FINAL:
+        d=Q(316178492,10**9)
+        assert 0<d<u
+        # Square the desired comparison after isolating the radical.
+        margin=d/u*(1-f0)-(1-Q(P,10**6))
+        assert margin>0 and margin**2>A2*(d*(u-d)/u**2)**2
+        print('AUDIT PASS',d,exterior.cache_info())
+        return
     h=(Q(P,10**6)-f0)*Q(100,101)
     assert (1-h)*(1-f0-h/100)>1-Q(P,10**6)
-    assert (1-h)*u<Q(316179916740678 if FINAL else 316204976063847 if RECIP else 316242565048599,10**15)
+    assert (1-h)*u<Q(316204976063847 if RECIP else 316242565048599,10**15)
     print('AUDIT PASS',u*(1-h),exterior.cache_info())
 
 if __name__=='__main__':

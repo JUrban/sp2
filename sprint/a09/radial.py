@@ -21,17 +21,9 @@ def fit(n,r,amp=None,s=None,degree=None,margin=None,**misc):
     extra=old.get('extra',[])
     a=float(F(r["between"][0])); b=sum(floats(r["long"]))/sum(c)
     cut=X[r['split']]
-    if 'first' in r:
-        aa=float(F(r["middle_cross"][0])); bb=sum(floats(r["middle"]))/sum(c)
-        first=X[r["first"]]
     def cap(v):
         h=amp*np.exp(-np.interp(v-1,X,Y))
         factor=np.where(v-1>cut+1e-10,2*a-b*h,np.where(v-1<cut-1e-10,2-h,np.minimum(2-h,2*a-b*h)))
-        if 'first' in r:
-            x=v-1
-            factor=np.minimum.reduce([np.where(x<=first+1e-10,2-h,np.inf),
-                np.where((x>=first-1e-10)&(x<=cut+1e-10),2*aa-bb*h,np.inf),
-                np.where(x>=cut-1e-10,2*a-b*h,np.inf)])
         return np.where(v-1>=X[-1]-1e-10,0,h*factor/sum(c))
     counts=codes(n,False,extra)
     z=solve(n,s,cap,X,[float(t) for t,_ in counts],[m for _,m in counts],d=degree,margin=margin)
@@ -44,7 +36,6 @@ def fit(n,r,amp=None,s=None,degree=None,margin=None,**misc):
 
 def radial_check(w):
     n=w['n']; k,_,_=data(n)
-    assert "first" not in w
     X,Y,c=[list(map(Q,w.get(s,k[s]))) for s in ('knots','phi','gegenbauer')]
     ctx.prec=768
     ab=(Q(w["between"][0]),sum(map(Q,w["long"]))/sum(c))

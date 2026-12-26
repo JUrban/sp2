@@ -9,7 +9,9 @@ from either class and any packing radius.
 **The maximum center density is 1.** At equality the two binary word
 sets defined below must be full affine 14-spaces with mutually dual
 direction spaces and minimum distance at least eight. Conversely every
-such pair admits parity choices attaining equality. This closes all
+such pair admits parity choices attaining equality. Every packing in
+this family above center density `32238/32768` extends to a maximizer.
+This closes all
 six outstanding dimension pairs in the
 [affine-stock analysis](../../constructions/vardy27/FULL_BANKS.md).
 The hypotheses on coordinates and periods matter. The unrestricted 28D
@@ -279,4 +281,14 @@ conclusion uses Jaffe's classification as an external input.
 
 The [mixed parity result](MIXED.md) also bounds two arbitrary coordinate
 parity patterns when their Hamming distance differs from 24.
-At distance 24 see the [partial results and remaining cases](TWENTY_FOUR.md).
+At distance 24 the [partial results](TWENTY_FOUR.md) give the bound
+one under additional hypotheses and `38228/32768` in the remaining
+cases.
+
+To replay the finite checks for all three notes from the repository root,
+run these commands with assertions enabled.
+
+    venv/bin/python -B sprint/a16/check.py
+    venv/bin/python -B sprint/a16/split_check.py
+    venv/bin/python -B sprint/a16/low_check.py
+    venv/bin/python -B sprint/a16/supports_check.py

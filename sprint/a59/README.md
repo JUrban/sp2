@@ -51,7 +51,53 @@ Since $L(1+D/R)=\sigma/R=\Re z$, the sign is correct with linearity in the first
 
 The short Schur cost is at most $10(1+e^{-.002m})\cdot2(1+L^m)<30$ in the given units because $L<.233$. The quartic short cost is at most $(5+e^{-.006m})\cdot2(1+L^m)<11$. For the long part the two path directions have positive matrix
 $$
- S_2=\operatorname{diag}(1,L)-\frac{1}{4\kappa}\binom{-1}L(-1,L),\qquad
+ S_2=\operatorname{diag}(1,L)-\frac{1}{4\kappa}(-1,L)^\top(-1,L),\qquad
  \det S_2=Lh/\kappa .
 $$
 The half turn preserves the selected endpoint weight $|u_ju_k|^2$. The two residuals average to $(h/\kappa)G$. Thus the new cutoff is $.45(h/\kappa)^2$ exactly. The comparison $\kappa\ge\kappa_0$ uses $2(.99)(.9)(1.53)>2(2.331-1)+.01$ inside the unit circle. Outside, $\kappa/h\le\kappa_0/h_0$ follows from $C(g-g_0)\le g_0\delta$ via $1.2\cdot.23 < (2.070-1-.005)/2$. The other cases are automatic. The old radial proof applies at the *same translated center* for each new summand since its estimates are uniform over all centers. No estimate of the new $\kappa$ from above is needed. The factor $\sigma^{-2m}$ cancels after squaring the mixed identity. Finally $L/R=\sigma-\Im z$ and $A_z^*=\overline{A_z}$, so the spectral radius argument is valid for complex weights and gives the claimed constants. Every step allows odd $n$.
+
+## Projection and cap inputs
+
+I checked the [finite cap argument](../a51/README.md#the-two-additional-caps) and the [smaller dimension data](../a55/product.md#finite-caps) against [the trace and compression formulas](../a26/three.md#1-spherical-code-inequality). The trace step uses the left Perron vector of the directed matrix. With the chosen phases the component at $\nu$ of $U^*(x\otimes\Psi_x)$ is exactly
+$$
+ \frac{\sum_\lambda w_\lambda p_{\lambda\nu}}{\sqrt{q w_\nu\sum w_\lambda}}\phi_{\nu,x}
+ =\sqrt{\frac{q w_\nu}{\sum w_\lambda}}\phi_{\nu,x} .
+$$
+The output summands at a common $\lambda$ are orthogonal for distinct $\nu$, so $U^*U=I$. This verifies the orientation and the rank factor in the trace bound. For $r$ rows, the extra uncompressed summand has eigenvalue $-r$. In dimension $N-1$, adding a box to $\mu-e_i$ gives $\mu_i-i$ and removing one from $\mu+e_i$ gives $-\mu_i-N+i+1$. The prospective last-row move fails interlacing there. These multiplicities and eigenvalues work for either parity of $N=2m+1$ by the large row gaps and the zero tail of the weights. The residue bounds are uniform on the full grid, hence apply to the two orientations at different vertices as required.
+
+In [caps.py](caps.py), the fixed point checks cover the classical grid, the two residue products, the sine test and the entropy bounds including the scaling change. At $m\ge10^{14}$ the spectral excesses for $.65,.75$ exceed $1.96\cdot10^{-7},2.60\cdot10^{-9}$. At $m\ge10^{12}$ with the smaller grid and modified first row they exceed $7.92\cdot10^{-8},8.28\cdot10^{-8}$. The denominator dimensions use $\mu_i\ge2\mu_j$ for $i<j$, giving the factor $1/2$ per correction by the Weyl product. Replacing $H(b_i)$ by $H(b_i-1/N)$ loses at most $15/N$. The offset of at most seven in $N-2i-1$ costs less than seven more per row in the exponent. The prefactor $8(2N)^3 w^r e^{72+3}/\epsilon$ fits below $e^{m\epsilon}$ and improves relatively with $m$.
+
+For the scaled gap $.6366$, lift a ball of squared radius $\sigma R$, $\sigma=.6366/.6366197$, to the sphere of that squared radius by adding one coordinate. The lifted distances dominate the original ones. At any squared radius $y\ge R$, the usual cap with cosine $\sqrt{1-\sigma R/y}$ is in a ball of squared radius $\sigma R$ about its axial center. Its orthogonal projection to the original space is in a ball of that same squared radius. Consequently the direct count at $\sigma R$ applies to the selected points in the original space. The cap probability is at least $(\sigma R/y)^m/(4m)$, and the entropy bound includes $\log\sigma$. This gives exactly the uniform count required in the packet comparison. For classical rows the same reasoning uses $\sigma=1$.
+
+## Crossing and the smaller dimension
+
+The [low crossing theorem](../lead/exponent/low.md) uses the slope $b$ through its numerical bounds once the bank, derivative and domain properties are established. On the real line the ratios of the two kinds of $v$ derivatives to their central values are positive and at most $(1-v^2)^{-3}$. Multiplication by $|\cos(\pi s)|\le 1-\sin^2(\pi s)/2$ gives $|U'|\le b$ because $A^2>6$. Near $1$, the $j$ term alone supplies the lower bound $.9b$. For complex arguments the bounds on $U'$ up to heights $.51$ and $1.5$ use $\Re R\ge\sqrt{1-|v|^2}$ and $1+B^2<1.25$. The resulting $3b$ and $60b$ bounds give the four Cauchy estimates $6b,24b,120b,500b$ for the derivatives used at the two height scales. Above height one the descent proof requires only values on the retained domain. The connector lines and the pole shifts in the central contour stay below both slits.
+
+Joint normalization gives the real Gaussian operator bound with $M=1$ by entrywise absolute values for arbitrary complex weights. On an upper detour $Z(1-w)=\overline{Z(W)}$, so the packet estimate with conjugation gives the required bound on $f$. The diagonal costs at most one by $|z-i|<1$. The weighted gap exceeds $.6366$ for both crossings. There are four detoured arcs as well as four remaining straight banks. Each arc has length less than one by $|\tan(\pi w)|\le1/\tanh(\pi Y)$ and the checked polygon bounds. Its distance to the real pole exceeds one. Thus $10m^2$ covers all eight pieces and the right edge after removing the low energies.
+
+For the [a55 crossing](../a55/crossing.md), use the [a55 product parameters](../a55/product.md#extending-the-product-packet) and [polynomial envelope](../a55/envelope.md). The same off-unit packet proof then holds for all $m\ge10^{12}$. Use $\lambda=1.25\sqrt b$ and the rational term $-4.44b^2 z/(1.85\sqrt b+z)$ in the crossing. The rational term still has nonpositive real part. On detours the linear term contributes at most $-.46\cdot1.25b^{3/2}=-.575b^{3/2}$, sufficient for the right-edge rate $.04b^{3/2}$. The original straight-bank rate $.625b^{3/2}$ continues to hold there. The bound needed with the eight pieces is
+$$
+ 10m^2 e^{-m(.04-1.44\sqrt b)b^{3/2}}<.001 b .
+$$
+The checked log margin is greater than 32 already at $m=10^{12}$ with $mb^2\ge4.45$ and $1.36\cdot10^{-6}<b<7\cdot10^{-6}$. Indeed the exponent magnitude is bounded below by $(.04-1.44\cdot.00265) m^{1/4}(4.45)^{3/4}$, greater than 8 and therefore increasing faster than $2\log m$. For the original crossing the corresponding checked margin exceeds 31000. The other derivative and contour conditions just verified suffice unchanged. This establishes applicability of both crossing arguments given their cited inputs. I used the product Fourier and polynomial envelope proofs as inputs and replayed the a55 checks for both, as well as the crossing and quartic scripts.
+
+Using $\eta=3.65\sqrt b+112b+(3.35+\tfrac12\log(mb^2))/(mb^2)$ gives these rounded-down gains in units of $10^{-6}$ from the a55 crossing. Both slopes give $10^{12}b^2>4.45$ and the gains increase with $m$.
+
+| Minimum $n$ | Two additional caps | Classical only |
+|---:|---:|---:|
+| $2\cdot10^{12}$ | .52751 | .30000 |
+| $4\cdot10^{12}$ | 1.09828 | .90797 |
+| $2\cdot10^{13}$ | 1.61239 | 1.45695 |
+| $2\cdot10^{14}$ | 1.75115 | 1.60560 |
+| $2\cdot10^{15}$ | 1.76805 | 1.62377 |
+| $2\cdot10^{16}$ | 1.77005 | 1.62591 |
+
+Run the three independent checks from the repository root. See [replay.log](replay.log) for the output.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for check in polygon bounds caps
+do
+    taskset -c 10 venv/bin/python -B sprint/a59/$check.py
+done
+~~~

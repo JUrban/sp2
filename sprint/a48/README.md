@@ -1,5 +1,6 @@
 # Audit of partial star theorems
-**New density theorem.** [The sharp upper number densities hold with no prescribed good seed](density.md) if bad sites have at most 19, 33 or 55 other bad sites within distance 3/2 respectively. The proof combines [a degree-19 propagation rule](propagate.md) with [close-pair Fourier bounds](low.md).
+
+**New density theorem.** [The sharp upper number densities hold with no prescribed good seed](density.md) if bad sites have at most 19, 36 or 61 other bad sites within distance 3/2 respectively. The proof combines [five-dimensional propagation](propagate.md) and [exceptional root graph estimates](exceptional.md) with [close-pair Fourier bounds](low.md).
 
 
 **New result.** [The regular triangle containment threshold in five dimensions is exactly 17](triangle.md). Degrees 18 and 19 already allow failure under periodicity and saturation. This complements the sharp thresholds 33 and 55 of [the triangle proof](../a11/triangle.md).
@@ -28,6 +29,10 @@ Run from the project root, with assertions enabled.
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.
 venv/bin/python sprint/a48/triangle.py
+venv/bin/python sprint/a48/low.py
+venv/bin/python sprint/a48/propagate.py
+venv/bin/python sprint/a48/exceptional.py
+venv/bin/python sprint/a48/sources.py
 venv/bin/python sprint/a48/graph.py
 for check in sharp gaps rigid extension triangle
 do

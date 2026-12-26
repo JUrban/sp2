@@ -73,7 +73,7 @@ def radial_lp(n,s,d,margin,models,counts,mix,ratio=None):
         z=solve(np.vstack([C[val>=-margin*.55],budget]))
     raise ValueError('radial exchange failed')
 
-def fit_hybrid(n,caps,mix,amp=None,joint=None):
+def fit_hybrid(n,caps,mix,amp=None,joint=None,degree=None,shift=1.,margin=None):
     old=ref.read(A09/f'certificates/d{n}.json')
     r={k:old[k] for k in ('knots','phi','gegenbauer','between','long','split') if k in old}
     X,Y,c=[np.array(list(map(float,q))) for q in kernel(old)]
@@ -82,8 +82,10 @@ def fit_hybrid(n,caps,mix,amp=None,joint=None):
     diagonal=sum(rd.floats(old['long']))/B
     amplitudes=np.array([amp] if amp else [float(F(old['amplitude']))]+list(1+np.arange(-.03,.095,.001)))
     models=[(X,Y,linear,diagonal,old['split'],a,B) for a in amplitudes]
-    degree=len(old['laguerre'])-1
-    s=float(F(old['s0']))
+    degree=degree or len(old['laguerre'])-1
+    s=float(F(old['s0']))*shift
+    old['s0']=str(F(s))
+    if margin: old['margin']=margin
     ratio=None
     if joint and any(joint):
         ratio=[float(Q(j['scale']))*(B/x[1])**2 if j else 0 for j,x in zip(joint,caps[-len(joint):])]
@@ -99,7 +101,7 @@ def fit_hybrid(n,caps,mix,amp=None,joint=None):
     return w,est,(1-est/float(old['upper']))*1e6
 
 
-def combine(n,source,rows):
+def combine(n,source,rows,**fit_options):
     data=json.loads(Path(source).read_text())
     assert data['n']==n and 'shells' in data
     shells,caps=data['shells'],data['caps']
@@ -118,7 +120,7 @@ def combine(n,source,rows):
             x=a*num[j]/(num[i]+a*num[j])
             mix[j,i]=float(x)
             mix[i,i]=1-float(x)
-    w,est,gain=fit_hybrid(n,[(t,float(m),k,float(g)) for t,m,k,g in guards],mix,joint=[entry.get("joint") for entry in rows])
+    w,est,gain=fit_hybrid(n,[(t,float(m),k,float(g)) for t,m,k,g in guards],mix,joint=[entry.get("joint") for entry in rows],**fit_options)
     amount=list(map(Q,w['costs']))
     paid=amount.copy()
     for i,a in enumerate(alpha):
@@ -152,6 +154,9 @@ if __name__=='__main__':
     p.add_argument('n',type=int)
     p.add_argument('files',nargs='+')
     p.add_argument('--source')
+    p.add_argument('--degree',type=int)
+    p.add_argument('--shift',type=float,default=1.)
+    p.add_argument('--margin',type=float)
     opt=p.parse_args()
     rows=[]
     for f in opt.files:
@@ -161,4 +166,4 @@ if __name__=='__main__':
         else:
             assert len(w['powers'])==len(w['caps'])
             rows.extend(dict(cap=c,power=k,variance=True) for c,k in zip(w['caps'],w['powers']) if k>0)
-    combine(opt.n,opt.source or HERE/f'certificates/d{opt.n}.json',rows)
+    combine(opt.n,opt.source or HERE/f'certificates/d{opt.n}.json',rows,degree=opt.degree,shift=opt.shift,margin=opt.margin)

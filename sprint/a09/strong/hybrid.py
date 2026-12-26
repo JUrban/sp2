@@ -53,7 +53,7 @@ def radial_lp(n,s,d,margin,models,counts,mix,ratio=None):
         # Lower bound the squared mean amplitude by its tangent.
         h=1.018
         vec=np.r_[np.zeros(d+1),[h*h-2*h*q[5] for q in models],np.zeros(len(tau))]
-        vec[-1]=ratio
+        vec[-len(ratio):]=ratio
         budget=vec[None,:]
     z=solve(np.vstack([rows(grid(4)),-np.eye(d+1+ext)[d],budget]))
     for _ in range(25):
@@ -84,7 +84,9 @@ def fit_hybrid(n,caps,mix,amp=None,joint=None):
     models=[(X,Y,linear,diagonal,old['split'],a,B) for a in amplitudes]
     degree=len(old['laguerre'])-1
     s=float(F(old['s0']))
-    ratio=float(Q(joint['scale']))*(B/caps[-1][1])**2 if joint is not None else None
+    ratio=None
+    if joint and any(joint):
+        ratio=[float(Q(j['scale']))*(B/x[1])**2 if j else 0 for j,x in zip(joint,caps[-len(joint):])]
     z=radial_lp(n,s,degree,old['margin'],models,caps,mix,ratio)
     weights=z[degree+1:degree+1+len(models)]
     a=amplitudes@weights/weights.sum()
@@ -116,7 +118,7 @@ def combine(n,source,rows):
             x=a*num[j]/(num[i]+a*num[j])
             mix[j,i]=float(x)
             mix[i,i]=1-float(x)
-    w,est,gain=fit_hybrid(n,[(t,float(m),k,float(g)) for t,m,k,g in guards],mix,joint=rows[-1].get("joint") if rows else None)
+    w,est,gain=fit_hybrid(n,[(t,float(m),k,float(g)) for t,m,k,g in guards],mix,joint=[entry.get("joint") for entry in rows])
     amount=list(map(Q,w['costs']))
     paid=amount.copy()
     for i,a in enumerate(alpha):

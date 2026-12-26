@@ -45,7 +45,7 @@ def weighted_caps(rows,n,exe,harmonics=None):
         w,k=row['cap'],row['power']
         assert type(k) is int and k>0
         if 'joint' in row:
-            assert len(rows)==1 and set(row['joint'])=={'cut','scale'}
+            assert set(row['joint'])=={'cut','scale'}
         triple(w,n,exe)
         t,M=round_up(*weighted_pair(w,k,row.get('correction',False),row.get('joint'),harmonics))
         g=(1+sum(map(number,w['a'])))/M if row['variance'] else Q(0)
@@ -67,17 +67,22 @@ def radial(r, model, constraints):
     assert min(amp, s, C) > 0 and len(r['laguerre']) >= 2
     rows=r.get('weighted',[])
     if any('joint' in entry for entry in rows):
-        assert len(rows)==1
-        joint=rows[0]['joint']
-        T,N,k,gamma,D=paid[-1]
-        cut,scale=Q(joint['cut']),Q(joint['scale'])
-        assert T<=1+X[j] and 2*cut<1-X[-1] and D*scale*B**2<=C*amp**2*N**2
-        assert X[0]==Y[0]==0
-        for l,u,intercept,slope in ref.base.segments(X,Y):
-            if l>=T-1: break
-            t=min(u,T-1)
-            assert T*(intercept+slope*t)<=k*t
-        print('joint angular sign PASS',n,'cut',float(cut),'scale',float(scale),flush=True)
+        assert len(rows)<=len(paid) and X[0]==Y[0]==0
+        total=Q(0)
+        for row,(T,N,k,gamma,D) in zip(rows,paid[-len(rows):]):
+            if 'joint' not in row:
+                continue
+            joint=row['joint']
+            cut,scale=Q(joint['cut']),Q(joint['scale'])
+            assert T<=1+X[j] and 2*cut<1-X[-1]
+            total+=D*scale/N**2
+            for l,u,intercept,slope in ref.base.segments(X,Y):
+                if l>=T-1: break
+                t=min(u,T-1)
+                assert T*(intercept+slope*t)<=k*t
+            print('joint angular sign PASS',n,'cut',float(cut),'scale',float(scale),flush=True)
+        assert total*B**2<=C*amp**2
+        print('angular compensation PASS',n,'used',float(total*B**2/(C*amp**2)),flush=True)
     P, H = ref.base.polynomials(n, list(map(Q, r['laguerre'])))
     assert P(0) > 0 and H(0) > 0
     ref.base.ray(H, Q(0))

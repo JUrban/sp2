@@ -36,7 +36,7 @@ def cap(w,n,exe):
     return round_up(*check_pair(w))
 
 def compact(caps,shells,n,exe,alpha=None):
-    assert len(caps)>0 and len(shells)>0
+    assert bool(caps)==bool(shells)
     for w in caps: triple(w,n,exe)
     polys=[family(w) for w in caps]
     ans=[]

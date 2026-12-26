@@ -118,9 +118,25 @@ class BV:
         x=np.linspace(1,T,9)
         u,v=np.triu_indices(len(x))
         A,B=x[u],x[v]
-        W=A[:,None]**self.power
-        V=B[:,None]**self.power
-        return (V*self.pair((1+A-B)/(2*np.sqrt(A)))+W*self.pair((1+B-A)/(2*np.sqrt(B)))+self.pair((A+B-1)/(2*np.sqrt(A*B))))/(1+W+V)
+        W=A[:,None]**abs(self.power)
+        V=B[:,None]**abs(self.power)
+        u=(1+B-A)/(2*np.sqrt(B))
+        v=(1+A-B)/(2*np.sqrt(A))
+        r=(A+B-1)/(2*np.sqrt(A*B))
+        total=V*self.pair(v)+W*self.pair(u)+self.pair(r)
+        # Negative power argument includes the rooted Gram diagonal.
+        if self.power<0:
+            total-=V*.5*(1-1/W)*self.diagonal(v)+W*.5*(1-1/V)*self.diagonal(u)
+            total-=(1-.5*(1/W+1/V))*self.diagonal(r)
+        return total/(1+W+V)
+
+    def diagonal(self,x):
+        r=np.zeros((len(x),len(self.q)))
+        U=chebvander((2*x+1-self.c)/(1+self.c),self.d)
+        for k,(sl,C,i,j,off) in enumerate(self.blocks):
+            A=U[:,:len(C)]@C
+            r[:,sl]=A[:,i]*A[:,j]*(1-x[:,None]**2)**k/off
+        return r
 
     def solve(self,tx,px,verbose=False):
         T=self.vals(tx); P=self.pair(px)

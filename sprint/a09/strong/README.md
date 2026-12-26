@@ -130,7 +130,7 @@ in place of \(p(x_{ij})\). This only lowers the contribution of a missing opposi
 
 ### Joint sign with the short angular kernel
 
-A single wide entry may have a `joint` field. This uses [a02's angular compensation](../../a02/bv3/jcheck.py). In that case the weighted degree estimate is conditional on the angular term. Here \(A,B,C,g,\phi,R\) have the meanings in the [angular proof](../README.md), with \(g(v)=h\exp(-\phi(v-1))\) on support. The weighted cutoff \(T\) must lie in the short angular shell.
+Each wide entry may have a `joint` field. This uses [a02's angular compensation](../../a02/bv3/jcheck.py). In that case the weighted degree estimate is conditional on the angular term. Here \(A,B,C,g,\phi,R\) have the meanings in the [angular proof](../README.md), with \(g(v)=h\exp(-\phi(v-1))\) on support. The weighted cutoff \(T\) must lie in the short angular shell.
 
 Write \(Z\) for the weighted ordered pair sum of \(p\) at a center, including the rooted diagonal correction when applicable. The same tangent calculation now gives
 \[
@@ -145,3 +145,9 @@ Let \(u\) be `cut` and \(s\) be `scale`. Require \(0<u<1-T/2\), \(2u<1-R\), \(s\
  p+sA\le0\text{ on }[-1,u],\quad p\le0\text{ on }[u,1/2].
 \]
 The radial checker verifies \(T\phi(t)\le kt\) at the endpoints of the linear pieces through \(t=T-1\). This implies \(\phi(t)\le k\log(1+t)\) and \(g(a)\ge h a^{-k}\). For a pair seen in \(Z\) with \(x\le u\), the opposite squared side exceeds \(1+R\), since it is at least \(2\sqrt{ab}(1-u)\ge2(1-u)\). There is no opposite-edge contribution in either cyclic sum. Both incident edges are short. Using \(A(x)<0\), their combined term is at most \(Dr_a r_b[p(x)+sA(x)]/N^2\le0\). All other triangles satisfy the previous separate sign tests. In particular every connected wide-shell triangle has cosines at least \(1-T/2>u\). This proves the combined allowance costs at most \(C+D\) on average. Ordinary coupled step costs add independently.
+
+With several joint entries use the single budget
+\[
+ \sum_i D_i s_i/N_i^2\le C h^2/B^2 .
+\]
+Assign a fraction \(D_i s_i B^2/(C h^2 N_i^2)\) of the angular off-diagonal terms to the cancellation for each entry. The unassigned fraction is nonnegative and still satisfies the original angular proof. Thus the same argument applies separately to every entry. The total origin cost is unchanged. Empty `caps` and `shells` lists mean that only weighted entries contribute to the additional radial allowance.

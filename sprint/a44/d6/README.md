@@ -1,0 +1,27 @@
+# Audit of the six-dimensional finite-star argument
+
+The [a45 proof](../../a45/README.md) at commit 29ac095 passes independent verification. Its own verifier reproduced its saved log exactly. The independent [audit.py](audit.py) reads Li's original certificate, the archive receipt and a45's two witness files. It imports no a45 code. Its [saved output](audit.log) includes the two witness hashes. An [additional argument](SHARP.md) using the same witnesses improves the angular estimate and gives the second line of the table.
+
+| Gain in volume per center | Crop volume per center exceeds | Density below | With a19, density below |
+|---:|---:|---:|---:|
+| 0.003000 | 12.911292144812513 | 0.400247529223963 | 0.400215509421626 |
+| 0.0030905 | 12.911382644812513 | 0.400244723761343 | 0.400212704183442 |
+
+Here the crop bound is on the average for finite sets. The density column follows by taking growing windows, with the packing scaled to minimum distance two. The last column also uses [a19's exterior theorem](../../a19/README.md) at the same $R^2=1.67$, multiplying the unrounded density by $12499/12500$. The D6 numerical replay for that theorem [matched](a19.log), with the geometric argument in a19 retained as a separate input.
+
+Run from the root with the archived Li data available. The default checks every new inequality and Li's diagonal condition. The full command adds the two large original sign conditions in dimension six. [LI.md](LI.md) explains the independent algorithms.
+
+~~~sh
+venv/bin/python sprint/a44/d6/audit.py
+venv/bin/python sprint/a44/d6/audit.py --full
+~~~
+
+## Accounting checks
+
+1. Expanding the quadratic forms over ordered indices gives the coefficients in [a45's inequality (1)](../../a45/README.md). In the three-point form the all-equal case contributes $\mathbf1^\top B_{j0}\mathbf1/6$ per site in the shell, two equal indices give the repeated-site polynomial once per unordered pair, and all distinct indices give one symmetric polynomial per unordered triple. In the two-point form the matrix linear term is counted once per site. The three-cap overlap has the same sign as the corresponding triple kernel, the two-cap overlap the opposite sign. The Bonferroni excess is nonnegative. The original matrix signs and dimensions are checked over the rationals.
+2. [paircheck.py](paircheck.py) proves the direct near-pair prices including $W_*$ and the opposite-side restrictions for the transfers. In a triangle of type $NNM$ the single $NN$ corner pays at most $59+2\cdot90=239$. In $NMM$ the two $NM$ corners supply $270$, sufficient for three copies of $90$. The other cases need no transfer. Nonexistent corners never incur charges. This step only applies after summing the star bounds.
+3. [counts.py](counts.py) checks the marked and radial comparisons independently using cap upper bounds from the left. The harmonic completion of the square uses the unit feature norm at the marked site, with $G_l(1)=1$. Three marked comparisons at $270$, averaged, overcharge only a pair of selected marks and by at most $90$ each. The radial $78$ comparison permits a loss of $1200$ per middle radius. The other two radial comparisons are used only without middle radii.
+4. [angular6.py](angular6.py) checks positive definiteness by characteristic polynomials, expands Chebyshev polynomials by the binomial theorem and evaluates repeated arguments directly. It bounds the trivariate kernels on one root cube by exact-to-dyadic Bernstein subdivision, considering both sides of each charge discontinuity. A pair is allocated weight $1-w$ plus at most $77$ copies of $w/77$. The harmonic sum over ordered triples is nonnegative by the projection kernel representation, including coincident sites by continuity. The angular bound and a marked comparison use disjoint charges.
+5. [cliques6.py](cliques6.py) checks all projection thresholds, degree and common-neighbor bounds, projected polynomial signs and slope bounds, and the four-cap constants. For the last ordered clique recurrence, fixing a projected pair or an anchor pair leaves at most $2\cdot14\cdot13$ orders. Fixing an incident pair gives the same bound by first choosing the other anchor among its common neighbors. At cap multiplicity five, subtraction is needed only if all five four-subsets were counted, which forces a five-clique. There are at most $12/5$ as many such cliques as four-cliques. Each contributes less than $10^{-6}$ **in millionths**. Multiplicity six would require seven sites including the central one, since $12/7>1.67$.
+6. [SHARP.md](SHARP.md) improves the near-regular comparison on the entire three-clique interval. Its residual triangle gain is charged using the exact multipliers in the clique recurrences, with no reuse of the angular allowance. All other cases already exceed the improved target.
+

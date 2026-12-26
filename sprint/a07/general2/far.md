@@ -1,6 +1,6 @@
 # Angular constraints using every short anchor
 
-Consider complete independently oriented $D_7$ layers at separation $\sqrt2$ over a plane. At a given projected point $p$ let $g,t$ be the two nearest distances in increasing order, with missing entries infinite. The ordinary Voronoi cell in the disk of radius $1/2$ has area **at least $0.496$** if
+Consider complete independently oriented $D_7$ layers at separation $\sqrt2$ over a plane. At a given projected point $p$ let $g,t$ be the two nearest distances in increasing order, with missing entries infinite. The ordinary Voronoi cell in the disk of radius $1/2$ has area **at least $0.497$** if
 $$
  g+t\ge9011/8192.
 $$
@@ -40,7 +40,7 @@ If a pair of neighbors has upper bounds $u,v$ on $w$ relative to the same anchor
 
 ## Finite calculation
 
-Run `../../../venv/bin/python -B far.py 49600000 9011` from this directory. The [driver](far.py) uses python-flint and NumPy, compiling [far.cpp](far.cpp) with a C++17 compiler. The [log](far.log) records zero unresolved boxes. Lengths have denominator $K=8192$, with one full angle divided into $N=100000$ units. Use cosine lower bounds scaled by $10^9$ and rounded down via Arb. Costs have scale $10^8$. The cell area in the disk is at least
+Run `../../../venv/bin/python -B far.py 49700000 9011 2 8 3000000` from this directory. The [driver](far.py) uses python-flint and NumPy, compiling [far.cpp](far.cpp) with a C++17 compiler. The [log](far.log) records zero unresolved boxes. Lengths have denominator $K=8192$, with one full angle divided into $N=100000$ units. Use cosine lower bounds scaled by $10^9$ and rounded down via Arb. Costs have scale $10^8$. The cell area in the disk is at least
 $$
  \pi/4-\sum_i\frac14\left(\arccos x_i-x_i\sqrt{1-x_i^2}\right).
 $$

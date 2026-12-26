@@ -19,6 +19,8 @@ def cosine(k,A,N):
     c=lower(x)
     if 4*k%N==0:
         assert c<= [A,0,-A,0][4*k//N%4] <=c+1
+    elif 6*k%N==0:
+        assert c<= [A,A//2,-A//2,-A,-A//2,A//2][6*k//N%6] <=c+1
     else:
         assert x.upper()<=c+1
     return c

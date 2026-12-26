@@ -7,7 +7,7 @@ $$
  |z-i|^m\|A_z\|_{2\to2}\le 9 M^{3/4}
  \qquad(D=\Im z/\Re z\ge D_0,\ |z|=1,\ \Re z,\Im z>0)
 $$
-at $D_0=2.089$ using the two additional caps there or $D_0=2.104$
+at $D_0=2.0875$ using finite orthogonal-group cap bounds or $D_0=2.1025$
 using only the classical codes. In particular these cover $2.09$
 and $2.11$ respectively.
 
@@ -143,7 +143,7 @@ The mixed identity is unchanged, and
 $\|F\|^2\le350M\ell^{-m}\|A_z u\|_4^4$, writing $u$ now for
 the input vector. In $\|H\|^2$ the short part has Schur cost at
 most $5+e^{-.006m}$, using the bound 5 for the possible single point
-below $.15$, and the radial exponents with $c>.544$ below $-.007$
+below $.15$, and the radial exponents with $c>.543$ below $-.007$
 from $.15$ to $.45$. Thus it costs at most
 $11M^2\ell^{-m}\|u\|_4^4$.
 
@@ -175,3 +175,28 @@ The long part is below one unit of $M^2\ell^{-m}\|u\|_4^4$.
 Together $\|H\|^2\le12M^2\ell^{-m}\|u\|_4^4$. Cauchy–Schwarz
 and the spectral radius argument give the stated result since
 $350\cdot12<9^4$.
+
+## Adjusted circles and code choices
+
+For the strongest versions in the introduction, make the following
+substitutions in the long part. Write $a_*=r/(2r_0)$ and denote the
+classical caps through $.52$ by C3, those through $.583$ by C4.
+All rows use the same coefficient and the same short part.
+
+| $D_0$ | $a_*$ | caps |
+|---:|---:|---|
+| 2.1025 | .748 | C4 |
+| 2.092 | .748 | C3, $.65,.6920375$ |
+| 2.0875 | .73875 | C4, $.65,.6920375,.72,.82$ |
+
+The $.72$ row has error $.00051$ and uses the same three-row
+construction in [the finite cap proof](README.md#the-two-additional-caps).
+Its vectors are specified in [quartic.py](quartic.py), which checks
+the spectral margin and entropy bound at width $30000$. The other
+extra rows use the [same cap errors and vectors](README.md#sharper-thresholds-using-the-same-packet)
+as before. Thus $2.092$ only needs the one-row version beyond the
+classical bounds. For each of these three new rows the interval proof
+checks $r<1$, $c>.543$, $\ell<.23$, the short exponents below $-.007$,
+and the long exponents below $-10^{-5}$ by replacing $.735$ with $a_*$
+in the quartic evaluation. All polynomial costs are still below
+$10^9m^5$, proving the claimed extensions.

@@ -79,3 +79,52 @@ extern "C" int relax(int n, int N, int *rows, int *index, double *weight,
  std::copy(champ.begin(),champ.end(),z);
  return 0;
 }
+
+// Approximate least-squares fit for the auxiliary derivative witness.
+// R = J[:,support]-sI, including all one-step neighbors outside support.
+// Use two passes of an inverse first-coordinate tridiagonal as preconditioner.
+extern "C" int prepare_fit(int N, int M, int *rows, int *index,
+                            double *values, double *line, double *rhs, double *answer,
+                            double shift, double regularizer, int steps) {
+ vector<double> pivot(N),z(N),u(N),p(N),w(N),r(rhs,rhs+N),t(M);
+ double lastdot=0.;
+ for(int i=0;i<N;i++){
+   double a=shift-(i?line[i-1]*line[i-1]*pivot[i-1]:0.);
+   if(a<=0.)return -1;
+   pivot[i]=1./a;
+ }
+ for(int it=0;it<steps;it++){
+   for(int pass=0;pass<2;pass++){
+      double prev=0.,edge=0.;
+      for(int i=0;i<N;i++){
+         prev=pivot[i]*((pass?z[i]:r[i])+prev*edge);
+         u[i]=prev;
+         edge=line[i];
+      }
+      prev=0.;
+      for(int i=N-1;i>=0;i--){
+         prev=u[i]+prev*line[i]*pivot[i];
+         z[i]=prev;
+      }
+   }
+   double dot=0.;
+   for(int i=0;i<N;i++)dot+=z[i]*r[i];
+   if(dot<=0.)break;
+   double beta=it?dot/lastdot:0.;
+   lastdot=dot;
+   for(int i=0;i<N;i++)p[i]=z[i]+beta*p[i];
+   for(int i=0;i<N;i++)w[i]=regularizer*p[i];
+   for(int i=0;i<M;i++){
+      double g=0.;
+      for(int j=rows[i];j<rows[i+1];j++)g+=values[j]*p[index[j]];
+      for(int j=rows[i];j<rows[i+1];j++)w[index[j]]+=values[j]*g;
+   }
+   double denom=0.;
+   for(int i=0;i<N;i++)denom+=p[i]*w[i];
+   double alpha=dot/denom;
+   for(int i=0;i<N;i++){
+      answer[i]+=alpha*p[i];r[i]-=alpha*w[i];
+   }
+ }
+ return 0;
+}

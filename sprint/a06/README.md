@@ -75,3 +75,5 @@ venv/bin/python sprint/a06/explicit.py
 The [sample audit](audit.py) constructs Gegenbauer polynomials directly in monomials, isolates the zero using their values, multiplies the angular polynomials, removes leading terms successively to recheck all harmonic coefficients, and independently integrates the constant term from spherical moments. It uses the same witness parameters and does not retest the radial argument. The search requires SciPy and NumPy as well. A fresh search can choose different polynomials depending on solver version.
 
 The [full replay](replay.log) passed all 4,000 rows. The [monomial audit output](audit.log) includes 16 independent angular recalculations, ending at dimension 4096.
+
+For larger dimensions the [uniform degree-five multiplier](tail.md) gives a factor below $1/20$ relative to the same-degree endpoint for every $n\ge4096$ and $.060n\le k\le.06125n$. Run **venv/bin/python sprint/a06/tail.py**.

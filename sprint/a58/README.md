@@ -1,5 +1,7 @@
 # Independent audit of the a36 sphere packing certificates
 
+**Result.** Independent scalar verification passed for all **10,722 strict upper bounds in dimensions 279 through 11000** in [a36](../a36/) and [a36/high](../a36/high/). These are bounds on the occupied fraction for arbitrary congruent ball packings. They are safe candidates for the exact decimal minimum in the sprint table. The audit also covers the separate [119-dimension example](sample12288.csv) from 12170 through 12288. It makes no independent replay claim for the intervening dimensions.
+
 ## Primary table
 
 All **3,818 strict density endpoints in dimensions 279 through 4096** pass the independent scalar test. The [exact inventory](inventory.log) also matches every reported decimal in [a36/bounds.csv](../a36/bounds.csv) to the expanded witnesses. These rows can enter the minimum over verified candidates. In dimension 279 the [a18](../a18/results.csv) candidate is already stronger. The 497 auxiliary graph pilot endpoints also pass the scalar test, and the primary values improve all of them.
@@ -33,7 +35,7 @@ The [inventory](inventory.py) checks file hashes against the standalone replay l
 
 ## Contracted polynomials
 
-[The high-dimensional inventory](high_inventory.log) reports exact agreement between the expanded witness rows and the contracted table and lists the dimensions independently replayed. A [separate large-degree example](contractions.md#large-degree-example) passes in all 119 dimensions from 12170 through 12288. It has its own archived witness and receipt.
+[The high-dimensional inventory](high_inventory.log) confirms all 6,904 strict endpoints from 4097 through 11000. Every decimal expanded from the 67 witness rows matches the corresponding entry in the printed table. The maximum ratio to the a35 printed values occurs at dimension 10433 and is strictly below 0.822096. A [separate large-degree example](contractions.md#large-degree-example) passes in all 119 dimensions from 12170 through 12288. It has its own archived witness and receipt.
 
 [The merged-table check](merged.py) traces entries attributed to a36 back to the independent witnesses, checks their decimal strings and rounding of reported improvements, and lists dimensions where a checked candidate beats the current merged value. Its output can change while the sprint table is being assembled.
 

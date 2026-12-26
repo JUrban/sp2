@@ -135,8 +135,19 @@ def density():
     upper = 1+int(10**15*d)
     delta = Q(upper,10**15)
     gap = delta*(lin+delta*quad)-rhs
-    assert gap>0 and delta<decimal('0.316173759')
+    assert gap>0 and delta<=decimal('0.316173758568578')
     print(f'strict upper bound 0.{upper:015d}, margin >= {int(gap*10**18)} / 10^18')
+
+    # A second conversion using just the reference value and quadratic term.
+    u = decimal("0.316373955")
+    f0 = decimal("0.0002805474856")
+    coef = (Q(16803837047543,200000000000000)*(root((4*pi1/7)**7)+eps)
+            /(16*pi0**3/105)**2)
+    d = decimal("0.316173758824605")
+    lower = (d/u)*(1-f0)-d*(u-d)*coef
+    assert 0<d<u and lower>rhs
+    print("reference-only strict bound 0.316173758824605, margin >=",
+          int((lower-rhs)*10**18), "/ 10^18")
 
 def verify():
     global conditioned

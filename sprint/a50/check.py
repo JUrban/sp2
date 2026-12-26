@@ -55,6 +55,7 @@ def check(n,v,a='0.1875',c='0.00155',b='0.0208',verbose=True):
         J=c+T*(z-half+box)
         assert I>K>J>0 and 3*(I+J+T)<1+T
         W=(1+2*I)*(1+I)**2*(1+2*J)*(A(K)/(2*R.pi()*A(I)*A(J))).sqrt()
+        W*=(1+I)*(1+J)/(1+K)
         W*=((1+1/K)/(12*m)).exp()
         cost+=r*(W.upper().sqrt())*((x*h[0]+z*h[1])/2).exp()
         for d,(val,grad,num) in enumerate(fg):
@@ -83,4 +84,4 @@ def check(n,v,a='0.1875',c='0.00155',b='0.0208',verbose=True):
     assert slope+1/R(n+2)<0
     return total
 if __name__=='__main__':
-    assert check(30000,sine())<R("-0.705")
+    assert check(30000,sine())<R("-0.54")

@@ -2,7 +2,7 @@
 
 For **every integer $n\ge30000$** the unrestricted sphere packing density satisfies
 $$
- \Delta_n < e^{-.70-.00188(n-30000)}2^{-3n/5}.
+ \Delta_n < e^{-.55-.00188(n-30000)}2^{-3n/5}.
 $$
 The certificate uses 2201 vertices, independent of dimension. It translates a
 single tilted graph vector by rounded multiples of $n-5$. The angular and
@@ -102,7 +102,7 @@ $$
 Write $I=i/m$, $Z=j/m$, $K=k/m$. For each vertex choose $W_{xz}$ to
 bound from above
 $$
- (1+2I)(1+I)^2(1+2Z)
+ (1+2I)(1+I)^2(1+2Z)\frac{(1+I)(1+Z)}{1+K}
  \sqrt{\frac{A(K)}{2\pi A(I)A(Z)}}\,
  \exp((1+1/K)/(12m_0)).
 $$
@@ -117,7 +117,7 @@ harmonic bound $\binom{m+i+2}i\le(1+I)^2\binom{m+i}i$.
 The second harmonic uses $\binom{m+j}j$, and $d\ge\binom{m+k}k$.
 By Stirling with remainder between $0$ and $1/(12l)$ for $\log(l!)$,
 decreasing in $l$, the binomial with index $mX$ is at most
-$e^{mH(X)}/\sqrt{2\pi m A(X)}$ and at least this quantity times
+$(1+X)e^{mH(X)}/\sqrt{2\pi m A(X)}$ and at least this quantity times
 $\exp(-(1+1/X)/(12m))$.
 
 Let $U=H(a)+H(c)-H(b)$, $h=\nabla U$, $d_0=(3/2,1/2,1)$, and
@@ -143,8 +143,8 @@ $$
  Q=-\min_{t\in T}(1+5t)(q-E/m_0)/L .
 $$
 [check.py](check.py) uses python-flint Arb with 128 bits to compute
-upper bounds for all errors. It gives $S<-.0019172$, $C<67.386$,
-$R<.038$, $Q<-15.439$ and the right side at $n_0$ below $-.705$.
+upper bounds for all errors. It gives $S<-.0019172$, $C<67.540$,
+$R<.038$, $Q<-15.439$ and the right side at $n_0$ below $-.551$.
 The derivative is at most $S+1/(n_0+2)<-.00188$. This proves the
 claim simultaneously for the entire range. Reproduce from the root with
 

@@ -39,7 +39,7 @@ $$
        \left(1+\frac{c}{2(x+d)}\right)^{-2m}
  \ \ge\ \left(1+\frac{c+2d}{2x}\right)^{-2m}.                   \tag{2}
 $$
-Here $c+2d$ increases with $D$ because $D+\sqrt{1+D^2}-D$ does.
+Here $c+2d=\sqrt{1+D^2}/2-2g$ increases with $D$.
 
 For $0\le t\le b=.0258$ write
 $$

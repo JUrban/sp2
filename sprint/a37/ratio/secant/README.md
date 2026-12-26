@@ -48,3 +48,5 @@ do
     taskset -c 0 venv/bin/python -B sprint/a37/ratio/secant/$check.py || exit 1
 done
 ~~~
+
+The optional [search script](search.py) reruns the sampled linear program on the retained candidate supports using NumPy and highspy. It finds a maximum Fourier excess near $-2.35\cdot10^{-5}$ at $d=2$. The numerical optimizer may return different weights, while the proof uses the fixed [data](data.py). The [parabolic slit argument](../barrier.md) rules out $D\le2.03025$ with these residual estimates even if the density and Fourier bounds are chosen freely.

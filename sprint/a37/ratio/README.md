@@ -1,5 +1,7 @@
 # Ratio 2.0315 by radial Laplace design
 
+The [secant refinement](secant/README.md) reaches **2.031** with the same constants. The [curved-slit obstruction](barrier.md) rules out **2.03025** for the residual estimates used here, allowing arbitrary spectral densities. This page gives the first rational construction and the proof shared by the refinement.
+
 **Theorem.** Let $n=2m$ be an integer with $m\ge10^{12}$. Use $|x|^2=(\pi/m)\|x\|^2$ and let $A_z(i,j)=e^{-mz|X_i-X_j|^2}$ for a finite set with mutual squared distances at least $.636615$. Suppose $\|A_t\|_{2\to2}\le M(1+t^{-m})$ for all real $t>0$, with $M\ge1$. For $z$ in the first quadrant put $\sigma=|z|$, $D=\Im z/\Re z$, $D_0=2.0315$. Then
 $$
  .99\le\sigma\le1.01,\qquad D\ge D_0+1.23(1-\sigma)_+

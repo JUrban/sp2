@@ -1,4 +1,4 @@
-# Explicit five-dimensional density bound with three omissions of restricted shape
+# Explicit five-dimensional density bound with three arbitrary omissions
 
 Use the 40 roots $R=\{\pm e_i\pm e_j:i<j\}$, lattice $D_5=\mathbb Z R$ and minimum separation $\sqrt2$. A **small triple** is the image of
 $$
@@ -10,15 +10,15 @@ by a signed permutation. Equivalently its root graph closed neighborhood has siz
 $$
  \|p_r-p-U_p r\|\le\eta=10^{-80}.
 $$
-If three labels are omitted they must form a small triple. Periodic equality forces $D_5$ up to isometry. The [average error conclusion](../a11/average.md) holds with $c=10^{-18}$.
+Periodic equality forces $D_5$ up to isometry. The [average error conclusion](../a11/average.md) holds with $c=10^{-18}$.
 
-The [general extension theorem](../a11/extension.md) permits four arbitrary omissions at some positive tolerance. This result gives a numerical tolerance for the case arising from [defect-degree propagation](propagate.md).
+The [general extension theorem](../a11/extension.md) permits four arbitrary omissions at some positive tolerance. This result gives a numerical tolerance with three omissions and includes the case arising from [defect-degree propagation](propagate.md).
 
 ## 1. Quantitative alignment
 
 At a site with one of these stars, in its coordinates consider other packing sites $y$ at distance at most $\sqrt2+2\eta$. At most one lies farther than $10^5\eta$ from **every** ideal root.
 
-To prove this only unselected sites need consideration. By separation, $w=y/(1+5\eta)$ pairs at most one with each selected ideal root, and $\|w\|^2\ge2-20\eta$. If at most two roots have pairing above one, the [quantitative chamber bound](../a11/explicit.md) gives distance at most $500\eta$ from $y$ to a root. Otherwise the three violations must be all three omitted roots. Take them to be $D$ in the display above.
+To prove this only unselected sites need consideration. By separation, $w=y/(1+5\eta)$ pairs at most one with each selected ideal root, and $\|w\|^2\ge2-20\eta$. Sort the signed coordinates of $w$ to be $a\ge b\ge c\ge d\ge e\ge0$. At most three roots have pairing above one, so $a+e\le1$. If $b+c\le1$ as well, the [chamber check](cross.py) shows that the polytope given by this ordering and these two inequalities has all vertices of squared norm at most $7/4$ except $(1,1,0,0,0)$. Hence the weight away from that vertex is at most $80\eta$ by convexity. The diameter bound $2\sqrt2$ and rescaling give distance at most $500\eta$ from $y$ to a root. Otherwise $b+c>1$, so the three violated labels are exactly $D$ in the display above. In particular a site whose omissions do not form a small triple has **no** exceptional near contacts.
 
 Write $H=(1,1,1,0,0)$ and $V$ for the four points $(1,1,1,\pm1,\pm1)/2$. Then $w$ is a convex combination of $D, H, V$. Indeed with $m=\max(|w_4|,|w_5|)$ and $u_i=1-w_i$ for $i\le3$, one has $u_i\ge m$ and $u_i+u_j\le1$ for $i\ne j$. Thus $m\le1/2$. Subtract $m$ from each $u_i$ and divide by $1-2m$ when positive. This produces a nonnegative vector with pairwise sums at most one. Every such vector is in the convex hull of zero, the three coordinate vectors and $(1,1,1)/2$, by subtracting its smallest entry from all coordinates and rescaling in the same manner. The remaining three entries then have sum at most one. Undoing the transformations gives the claimed convex combination, using weight $2m$ on the half-vector to represent the last two coordinates with signs. Equality $m=1/2$ gives the half-vector directly.
 
@@ -32,17 +32,21 @@ Suppose two distinct unselected sites both require this argument. Their scaled v
 
 Across any **selected** edge between two sites having such stars the second frame can be relabeled to differ from the first in operator norm by at most
 $$
- \alpha=10^8\eta .
+ \alpha=10^{10}\eta .
 $$
 Indeed, in first-frame coordinates let $r$ be the selected step label. At the second site the reverse step and shared sites for each selected label $s$ adjacent to $r$ lie within $2\eta$ of $-r,s-r$. All but at most one match roots of the second frame within an additional $10^5\eta$. If the reverse step is exceptional, a complete matched pair from $s,r-s$ supplies its match by summing the two roots, whose pairing is $-1$ by integrality. The error on the reverse label is then below $3\cdot10^5\eta$.
 
-At most one whole pair is lost. For at most two original omissions, the possible further loss of one comparison label gives this immediately. Three original omissions form a clique, so omit at most one of each pair. The [reflection test](../../geometry/incomplete.md) now applies. Pairings of the matched labels agree by integrality. As in [the quantitative comparison](../a11/explicit.md), the list generates the root system and contains a basis matrix with least singular value above $1/10$. The frame bound follows from $10\sqrt5\cdot3\cdot10^5<10^8$. This comparison does not require the reverse step to be selected.
+When the first site has at most two omissions, at most one whole pair is lost even with one additional exceptional comparison label. If three original omissions form a small triple, they are a clique and omit at most one of each pair. Again at most one whole pair is lost.
+
+It remains to consider three first-site omissions that are not small. If the second site selects the reverse step, use the comparison list in that direction instead. Its comparisons at the first site have no exceptional near contacts, so again at most one whole pair is lost. If the reverse step is not selected, its matched reverse label at the second site must be vacant in the chosen list by separation. Augment the second list by the actual first site at the matched root position, using tolerance $4\cdot10^5\eta$. With at most two omissions the [approximate contact estimate](../a11/explicit.md) gives matches for every comparison at the second site, with error at most $2\cdot10^8\eta$ before adding the $2\eta$ comparison error. At most one whole pair is lost.
+
+In every case the [reflection test](../../geometry/incomplete.md) applies. Pairings of the matched labels agree by integrality. As in [the quantitative comparison](../a11/explicit.md), the list generates the root system and contains a basis matrix with least singular value above $1/10$. The frame bound follows from $10\sqrt5\cdot3\cdot10^8<10^{10}$. If the first site has at most two omissions or its three omissions are small, the original $3\cdot10^5\eta$ error bound permits the stronger frame bound $10^8\eta$ used in [the degree reduction](tolerance5.md).
 
 ## 2. Bounded charts and a full set of reference positions
 
-Start at any $a\in A$ with its frame as coordinates. Follow selected paths in $A$ up to length $D_0=10^7$, aligning frames successively. Every path ends within $10^{-56}$ of its ideal lattice endpoint, and the final relabeled frame differs by less than $10^{-56}$ from the initial frame. Indeed the frame drift is at most $D_0\alpha$ and the position drift at most $D_0\eta+\sqrt2\binom{D_0}{2}\alpha$. Actual endpoints coincide exactly when ideal endpoints do, by separation. Write $T_m$ for the lattice labels reached at depth at most $m$. Every label of $T_m$ has its prescribed neighbors in $T_{m+1}$ with at most three omissions, necessarily small if three.
+Start at any $a\in A$ with its frame as coordinates. Follow selected paths in $A$ up to length $D_0=10^7$, aligning frames successively. Every path ends within $10^{-56}$ of its ideal lattice endpoint, and the final relabeled frame differs by less than $10^{-56}$ from the initial frame. Indeed the frame drift is at most $D_0\alpha$ and the position drift at most $D_0\eta+\sqrt2\binom{D_0}{2}\alpha$. Actual endpoints coincide exactly when ideal endpoints do, by separation. Write $T_m$ for the lattice labels reached at depth at most $m$. Every label of $T_m$ has its prescribed neighbors in $T_{m+1}$ with at most three omissions.
 
-At any lattice position $z$ absent from $T_m$, mark directions $r$ for which $z+r$ is absent at that depth. A position $z+s$ in its shell with three marked graph neighbors must be absent at depth $m-1$, since it already lacks $z$. With two such neighbors it is likewise absent at the preceding depth unless those two positions and $z$ give a small triple as viewed from $z+s$. Any previous absence persists at the preceding depth.
+At any lattice position $z$ absent from $T_m$, mark directions $r$ for which $z+r$ is absent at that depth. A position $z+s$ in its shell with three marked graph neighbors must be absent at depth $m-1$, since it already lacks $z$. Any previous absence persists at the preceding depth.
 
 By [cross.py](cross.py) a closed root neighborhood spreads to the whole graph by this rule in at most 40 rounds. If $z$ is equal or adjacent to $T_i$, then each lattice neighbor $z+r$ is equal or adjacent to $T_{i+40}$ whenever that depth is available. Otherwise $z$ is absent at that depth and its shell has the closed neighborhood of $r$ marked, contradicting the hypothesis at depth $i$. Every lattice position within 600 of $a$ therefore lies in or adjacent to $T_M$ for $M=8\cdot10^6$, since a shortest root sum has at most $600^2/2$ terms by [the nonnegative pairing argument](../../geometry/root-cells.md). The lattice covering radius is $\sqrt{5/4}$. It follows that every point of space is within three of $A$, since a point at distance exactly three from $A$ would have a nearest anchor $a$ and this chart would give a site closer than three.
 
@@ -66,15 +70,15 @@ $$
 $$
 After a signed permutation write $w=(a_1,a_2,a_3,a_4,a_5)$ in nonincreasing nonnegative coordinates. Since $a_1+a_2\le1+10\delta$,
 $$
- 2(a_1+a_3)-\|w\|^2\ge (1-10\delta)a_1+(2-3a_3)a_3\ge0.3\|w\|.
+ 2(a_1+a_4)-\|w\|^2\ge (1-10\delta)a_1-a_3^2+(2-2a_4)a_4\ge0.25\|w\|.
 $$
-Here $a_1^2+a_2^2\le a_1(a_1+a_2)$. As $\|w\|\ge\tau-\delta$, the representatives of both $z+e_1+e_2$ and $z+e_1+e_3$ would violate separation if occupied. Both positions are vacant.
+Here $a_1^2+a_2^2\le a_1(a_1+a_2)$, $a_3,a_4\le(1+10\delta)/2$ and $a_3\le a_1$. For the last lower bound one may use $\|w\|\le\sqrt3 a_1+\sqrt2 a_4$ and $0.49a_1+0.99a_4$ as a lower bound for the middle expression. As $\|w\|\ge\tau-\delta$, the representatives of $z+e_1+e_j$ for $j=2,3,4$ would violate separation if occupied. All three positions are vacant.
 
-In the vacancy rule an adjacent pair of marks spreads to exactly the eight directions sharing its common signed coordinate, and one further mark outside these spreads to everything. This is the [finite check](cross.py) up to signed permutation. Since every vacancy has an occupied neighbor, the first pair above gives eight marks at $z$. They are the other eight adjacent vertices of the cross
+In the vacancy rule three pairwise adjacent marks sharing a signed coordinate spread to exactly the eight directions sharing that signed coordinate, and one further mark outside these spreads to everything. This is the [finite check](cross.py) up to signed permutation. Since every vacancy has an occupied neighbor, the first triple above gives eight marks at $z$. They are the other eight adjacent vertices of the cross
 $$
  K=c+\{\pm e_i:1\le i\le5\},\qquad c=z+e_1 .
 $$
-Applying the same rule at $c+e_2$ to the vacancies $z,c+e_3$ forces $c+e_1$ as well. At each vertex of $K$ all neighbors outside $K$ are occupied. All these arguments stay within the radius-50 chart.
+The position $c+e_1$ must be vacant as well since it already lacks eight neighbors. At each vertex of $K$ all neighbors outside $K$ are occupied. All these arguments stay within the radius-50 chart.
 
 ### Sites assigned to that cross
 

@@ -4,6 +4,8 @@
 
 
 **New result.** [The regular triangle containment threshold in five dimensions is exactly 17](triangle.md). Degrees 18 and 19 already allow failure under periodicity and saturation. This complements the sharp thresholds 33 and 55 of [the triangle proof](../a11/triangle.md).
+**Incomplete subsets.** [At least 37 of the 40 prescribed neighbors in a nonempty subset suffice at tolerance $10^{-80}$](cross.md) in dimension five. The three omissions may be arbitrary.
+
 
 ## Scope
 

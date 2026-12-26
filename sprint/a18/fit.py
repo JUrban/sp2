@@ -69,7 +69,7 @@ class Projector:
         rng=np.random.default_rng(n*1000+d)
         R=arb_mat(rng.integers(0,2,(d+1,len(q))).tolist())
         t1=now()
-        self.converter=(R*a).inv()
+        self.converter=(R*a).solve(arb_mat(np.eye(d+1,dtype=int).tolist()),algorithm="approx")
         t2=now()
         raw=floats(a*self.converter)
         orthogonal,triangular=qr(raw,mode='economic')
@@ -160,7 +160,7 @@ class Model:
         solver.addRow(1e-10,math.inf,size-3,columns[:-3],P.objective)
         self.solver=solver; self.columns=columns; self.margin=margin
 
-        for t in np.linspace(.5,2.,21):
+        for t in np.r_[np.linspace(.5,2.,21),[1.,1.001,1.002,1.004,1.008]]:
             self.tangent(1/t)
 
     def tangent(self,r):
@@ -173,7 +173,12 @@ class Model:
                        np.arange(0,m*size,size,dtype=np.int32), np.tile(self.columns,m),rows.ravel())
         solver.run()
         if solver.getModelStatus()!=highspy.HighsModelStatus.kOptimal:
-            raise ValueError(solver.getModelStatus())
+            solver.setOptionValue("dual_feasibility_tolerance",2.e-8)
+            solver.setOptionValue("primal_feasibility_tolerance",1.e-9)
+            solver.clearSolver()
+            solver.run()
+            if solver.getModelStatus()!=highspy.HighsModelStatus.kOptimal:
+                raise ValueError(solver.getModelStatus())
         solution=solver.getSolution()
         stale=(2+np.flatnonzero(np.asarray(solution.row_value)[2:] < -max(1e-5,100*self.margin))).astype(np.int32)
         model=solver.getLp()
@@ -189,6 +194,8 @@ def fit(n,d,s,margin=2e-8,debug=False,pure=False):
     P=Projector(n,d,s,unit,debug)
     x,cap,power_cost=profile_cap(n,source)
     edges=np.array([s]) if pure else (x+1)*s
+    if not pure and 'split' in source and source['split']<len(x):
+        edges=np.sort(np.r_[edges,s*(1+x[source['split']]+2e-10)])
     def rows(points):
         both=np.zeros((len(points),d+4))
         for side,mask in enumerate((points>=s-1e-5,points<s-1e-5)):

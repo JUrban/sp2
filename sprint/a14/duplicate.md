@@ -164,3 +164,13 @@ by setting the last point to zero and summing the differences. The code checks p
 For unweighted packets (1) gives $\|H\|^2\le10N\ell^{-m}$ by restoring $D^{-m}$. For the dyadic packet proof in [Astra 4](../a04/weighted.md), the indices of $H$ run over a class $I$ with $u_i\in(h_0,2h_0]$. Bound each product of four weights in the absolute sum by $16h_0^4$ and use $|I| h_0^4\le \|u_I\|_4^4$, so $\|H\|^2\le160\ell^{-m}\|u_I\|_4^4$. This changes only the fixed constant in the two-class estimate. The far classes are unchanged. Consequently $|z-i|^m|1+f(z)|\le O(m)$ uniformly on this arc for the normalized families in [the slit argument](slit.md#finite-operators-and-unrestricted-packings).
 
 Set $Y_0=3.9541$. The ratio in that proof is $x-1/(4x)$ with $x=(Y+e^{-\pi Y}/2)/(1-2Ye^{-\pi Y})$. This is increasing on $Y\ge Y_0$, since the numerator of $x'$ is $1-(\pi/2+2\pi Y^2)e^{-\pi Y}+e^{-2\pi Y}>0$. At $Y_0$ it exceeds $3.891$ by the replay. The slit theorem with this $Y_0$ gives the stated gain.
+
+## Explicit finite result
+
+With the [effective contour estimates](../a15/slit.md), for **every** $n\ge2.16\cdot10^{28}$,
+$$
+ -\frac{\log_2\Delta_n}{n}\ge\tfrac12\log_2(2\pi/e)+2.3374\cdot10^{-11}.
+$$
+Indeed the packet proof here holds as stated for $m\ge10^{24}$ by the [finite spherical-code error](../a15/radial.md). On the two radial covers the $o(1)$ in the shell exponent is at most $10^{-7}$, so (2) follows using the factors 22 and 590. The two easy tails in units of $N(t\ell)^{-m}$ are bounded by $8e^{-m(2+\log .7)}$ and $8 e^{-.001m}$ by the interval checks. Adding these and $4\cdot10^3\sqrt{32}e^{-.00005m}$ to the short-region factor 8 gives less than 10. Our dyadic packet estimate with squared $H$ coefficient 160 is within the 256 allowance in [the finite proof](../a15/slit.md#normalization-and-packets), and the elementary two-copy argument suffices for $D\ge 4.237$. Thus the $m^2$ packet assumption there holds at $Y_0=3.9541$.
+
+The [replay](duplicate.py) gives $b=\pi\cdot.318/(2\cosh^2(\pi Y_0))$ and $m b^{5/2}\ge\log m$ at $m=1.08\cdot10^{28}$, hence also for larger $m$ by monotonicity of $m/\log m$. The effective proof therefore applies with gap $p(1-(1-100\sqrt b)b)$, giving the stated gain since $(1-100\sqrt b)b/(2\log 2)>2.3374\cdot10^{-11}$.

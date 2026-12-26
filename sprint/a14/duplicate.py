@@ -56,7 +56,7 @@ def verify(D):
     tc=t-s*t*t
     lc=ell-s*ell*ell
     assert tc>0 and lc>0
-    assert s*a(".51")+((1-s*t)*(1-s*ell)*a(".934")).log() > 0
+    assert s*a(".51")+((1-s*t)*(1-s*ell)*a(".934")).log() > a(".001")
     assert C+s*(t*t+ell*ell)/4 > a(".934")
     estimate=((2-(1-r)**2)*h*h*a(".67")+(2-(1+r)**2)*a(".51")/4)/beta**2
     assert 2-(1+r)**2<0 and estimate>a(".3377"),(D,estimate)
@@ -91,3 +91,9 @@ b=pi*a(".318")/(2*(pi*Y).cosh()**2)
 gain=a(".99")*b/(2*a(2).log())
 print("b",b.str(16),"gain",gain.str(16))
 print("OK")
+m=a("1.08e28")
+assert m*b*b*b.sqrt()>m.log()
+eta=100*b.sqrt()
+bit_gain=(1-eta)*b/(2*a(2).log())
+print("Finite n>=2.16e28 gain",bit_gain.str(16))
+assert bit_gain>a("2.3374e-11")

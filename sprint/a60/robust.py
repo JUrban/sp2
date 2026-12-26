@@ -149,7 +149,12 @@ def angular():
     assert lower(p,p,Q(1,4))>38*pi/180
     assert lower(p,p,C)>106*pi/180
     assert lower(p,q,C)>125*pi/180
-    print('local connectivity checked')
+    R=root(R2)
+    assert 2*R/3+Q(108,1000)*10/9<2*R*(125*pi/360).cos()
+    assert (R-D)<3*R/16
+    assert root(rS)<R+(R-root(rA))/3
+    assert (46*pi/180).cos()>R2 and Q(113,100)**2<3*R2
+    print('local connectivity and relevance checked')
 
 def corners():
     assert b>Q(1,25)

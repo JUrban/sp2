@@ -47,3 +47,5 @@ For example take the three shifts $0,t,2t$ with $t=e_1+\mathbf1/3$. Each pair ha
 The [local continuous tolerance theorem](tolerance.md) permits small errors, graph choices per projected edge and arbitrary shifts on the negative triples subject to a deficit test. Its proof uses [a relative contact lemma](contact.md) for two tiles on different translates of the half-grid.
 
 A [second result for continuous clusters](clusters/README.md) allows arbitrary parity and rounding sums up to $1/2$ within clusters. It gives area at least one **individually** with a smaller baseline disk.
+
+The [triangle-sum cluster theorem](large/README.md) increases this to rounding sum one via a variable radial cutoff and redistribution of charges across a single triangle. It also gives a purely geometric planar statement.

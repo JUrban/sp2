@@ -13,7 +13,7 @@ def positive(p,a=A(-1),b=A(1),depth=0):
     return positive(p,a,(a+b)/2,depth+1) and positive(p,(a+b)/2,b,depth+1)
 
 def modes(n,k,s,ranges):
-    ctx.prec=200+2*max(b+j for j,a,b in ranges)
+    ctx.prec=160+max(b+j for j,a,b in ranges)*8//5
     s=A(str(s))
     coeff,d,cost,mass=setup(n,k,s,ranges)
     data=[]
@@ -43,9 +43,16 @@ def proof(data,multipliers,profile=False):
     base=(1-s)*p(1)/F[0]*((1-s)/2)**(A(n)/2)
     M,T=32,A(12)
     Mass=mass(n,p)
-    shifted=p(poly([s,1])).truncate(M+1)
+    L=(p.degree()+1)//2
+    terms=[]
+    scale=A(1)
+    for i in range(M+1):
+        terms.append(p(s)/scale)
+        p=p.derivative()
+        scale*=i+1
+    shifted=poly(terms)
     ctx.prec=160
-    ell,H=shape(n,s,T,M,(p.degree()+1)//2,Mass,shifted)
+    ell,H=shape(n,s,T,M,L,Mass,shifted)
     a,b=1,40000
     while b-a>1:
         m=(a+b)//2

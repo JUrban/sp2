@@ -6,7 +6,7 @@ def harmonic(n,L):
     prev,cur=poly([]),poly([1])
     for i in range(L+1):
         yield cur
-        prev,cur=cur,((2*i+n-2)*x*cur-i*prev)*(A(1)/(i+n-2))
+        prev,cur=cur,((2*i+n-2)*cur.left_shift(1)-i*prev)*(A(1)/(i+n-2))
 
 def full(n,k,coeff,modes=None):
     a=reduce_rows(n,k,A(0),coeff)
@@ -25,12 +25,12 @@ def full(n,k,coeff,modes=None):
         N=n+2*r
         l=(k-r)*(k+r+n-3)
         w=poly([])
-        for p in reversed(sums): w=w*x+p
+        for p in reversed(sums): w=w.left_shift(1)+p
         d=comb(n+r-3,r)-(comb(n+r-5,r-2) if r>=2 else 0)
-        g+=w*w*A(d)
+        if modes is None: g+=w*w*A(d)
         if modes is not None: modes.append((r,d,w))
         if r:
-            prev,sums=sums,[(l*q+(N-4)*(x*p+h2*p.derivative()))*(A(1)/(l+N-4)) for p,q in zip(sums,prev)]
+            prev,sums=sums,[(l*q+(N-4)*(p.left_shift(1)+p.derivative().left_shift(2)-p.derivative()))*(A(1)/(l+N-4)) for p,q in zip(sums,prev)]
     return g
 
 def expand(n,F):

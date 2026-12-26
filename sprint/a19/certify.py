@@ -9,8 +9,8 @@ from sprint.a02.certify import Q, rat, lower as exterior, minimum_slope
 from sprint.a19.moments import catalan
 
 CONFIG={
- 5: ('1.69','1.820','6','0.0065','3.7e-6','3.3e-6','6.25e-6','0.504437299023206166','1.820','0'),
- 6: ('1.67','1.890','4.5','0.0053','5.95e-5','4.3e-5','5.8e-6','0.400340550250618','1.94','1.20e-4')
+ 5: ('1.69','1.820','5.5','0.0062','4.75e-6','4.08e-6','6.9e-6','0.504437299023206166','1.820','0'),
+ 6: ('1.67','1.890','4','0.0047','7.35e-5','5.1e-5','1.5e-5','0.400340550250618','1.94','2.0e-4')
 }
 def root(q):
     r=Q(isqrt(int(10**32*q)),10**16)
@@ -54,35 +54,66 @@ def verify(n, config=None):
     k=Q(309,1000)
     assert (Q(5828,1000)-3)**2<8
     assert (1+4*k)**2<5
-    z0=((K-1)*k+e)/K
+    eta=nu if n==5 else -mu/8
+    assert eta<=nu and mu+eta*(n-1)**2*(H-b)>0
 
     def cost(x,y):
         # Linear hinge-excess term with coefficient nu.
         h=n-1
-        E0=4*(3-b)*(x-a)/(x-b)
-        E1=(n+1)**2*(y-a)
-        A=(1-(h-1)*e)/(h*y)
-        L=A*(h-1)**2-(2*A*(h-1)-1/(2-y))**2/(4*(A+1/(2-y)))
-        base=-nu*min(L*E0,L*E1)/2
         # Exact one-variable maximization in the hinge excess.
         r=h*h*(y-b)
-        U=1-z0
-        V=2*z0*(2-y)*h*h
-        cap=max(0,mu*(U-V/r))
-        if nu*(U-V/r)>mu*V/r**2:
-            prod=nu*U*V*(mu+nu*r)
-            rprod=root(prod)
-            cap=U*(mu+nu*r)+nu*V-2*rprod
+        # First and second angular multipliers are mu+nu F and (K-1)(mu+eta F).
+        v=2*(2-y)*h*h
+        U0=mu*(1-e)+(K-1)*mu*(1-k)
+        U1=nu*(1-e)+(K-1)*eta*(1-k)
+        V0=v*(mu*e+(K-1)*mu*k)
+        V1=v*(nu*e+(K-1)*eta*k)
+        cap=max(0,U0-V0/r)
+        if U1*r*r>V0+V1*r:
+            limit=U0+U1*r+V1
+            cap=max(0,limit-2*root(U1*(V0+V1*r)))
         # Positive cosine sum using an upper bound on the inverse entries.
         t=1-y/2
         u=(1-h*t)/2
         s0=Q(1,n+1)
+        # Pass part of the positive-cosine budget back to each hinge edge.
+        tx=1-x/2
+        E1=(n+1)**2*(y-a)
+        A=(1-(h-1)*e)/(h*y)
+        B=1/(2-y)
+        aa=A+B
+        bb=2*A*(h-1)-B
+        cc=A*(h-1)**2
+        lower=2*root(aa*cc)+bb
+        count=48
+        least=None
+        assert V0+V1*r>0 and E1>0
+        for i in range(count):
+            lo=2*t+2*(u-t)*i/count
+            hi=2*t+2*(u-t)*(i+1)/count
+            if aa*hi**2<=cc: ratio=aa*hi+bb+cc/hi
+            elif aa*lo**2>=cc: ratio=aa*lo+bb+cc/lo
+            else: ratio=lower
+            rate=nu*ratio
+            if ratio>0 and cap>0:
+                excess=2*u-lo
+                dmin=8*(Q(1,2)-tx/lo-(tx+excess)*excess/lo**2)
+                if dmin>0:
+                    assert dmin<r
+                    derivative=U1-(V0+V1*r)/(r-dmin)**2
+                    if derivative<0:
+                        value=U0+U1*dmin-(V0+V1*dmin)/(r-dmin)
+                        assert cap>=value
+                        credit=min(cap/E1,(cap-value)/dmin,-derivative)
+                        rate+=credit*ratio
+            if least is None or rate<least: least=rate
+        base=-2*min(least*(1-(n+1)*tx),least*(1-(n+1)*t))
         Dmin=s0*n*n/y
         Dmax=(u/(t*(s0+u-t))-s0/(1-x/2))/2
         assert Dmax>=Dmin
         rho=min(1,Q(5828,1000)*t)
-        w=K*cap*rho-mu*(1-n*e)
-        return base+max(w*Dmin,w*Dmax)/2+K*cap*(1-rho)*n*s0/(4*t)
+        w=cap*rho-mu*(1-n*e)
+        return base+max(w*Dmin,w*Dmax)/2+cap*(1-rho)*n*s0/(4*t)
 
     @lru_cache(maxsize=16384)
     def f(x,b1,c1):
@@ -169,12 +200,21 @@ def verify(n, config=None):
         z0=(H-i)/(4-H-i)
         gap=z0/root(1-z0*z0)
         assert 0<gap<Q(157,100)
-        delta=min((K-1)/(4*K+1),gap/(Q(157,100)-gap))
+        F=(n-1)**2*(j-b)
+        first=mu+nu*F
+        second=(K-1)*(mu+eta*F)
+        angular=first*second/(4*second+5*first)
+        if eta<0 and 4*second**2*nu+5*first**2*(K-1)*eta<0:
+            # Positive homogeneous concave harmonic price. Use the tangent
+            # with slope ratio evaluated just below the maximum.
+            ratio=root(-5*(K-1)*eta/(4*nu))
+            angular=mu*(4*ratio**2+5*(K-1))/(4*ratio+5)**2
+        angular=min(angular,first*gap/(Q(157,100)-gap))
         # Lower bound for beta via the sine and the complementary arctangent.
         v=1/root((q-r)/(r-i))
         beta=max(root((q-r)/(q-i)),Q(157,100)-v+v**3/3-v**5/5)
         goal=p+M*((1+1/root((q-r)/q))/(n+1)-1)
-        price=delta*(Q(22,7)-beta)*(mu+nu*(n-1)**2*(j-b))
+        price=angular*(Q(22,7)-beta)
         weight2=max(l-j,r-4+4/r)*(q-r)
         def ok(base):
             return base>goal and weight2*(base-goal)**2 >= price**2
@@ -198,5 +238,5 @@ def verify(n, config=None):
 
 if __name__=='__main__':
     if not __debug__: raise RuntimeError('Enable assertions')
-    assert verify(5)<rat('0.504435432605200')
-    assert verify(6)<rat('0.400316729987879')
+    assert verify(5)<rat('0.504434902946036')
+    assert verify(6)<rat('0.400311125220175')

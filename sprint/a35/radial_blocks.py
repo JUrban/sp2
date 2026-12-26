@@ -82,17 +82,26 @@ def prepare(lo,hi,args,a,batch,degree,debug=False):
     data_vector=[x.cost,y.cost,x.lam,y.lam,x.s,y.s,eta,A(max(sum(t) for t in v)+9)/(lo-7)**2]
     return (rng,s,(L0,L1)),data_vector
 
-def results(lo,hi,data_vector,D,T):
+def results(lo,hi,k,third_row,data_vector,D,T):
     x,y,a,b,s0,s1,eta,M=data_vector
-    # M*(lo-7)^2 encloses max(sum(u))+9. The dimension log is convex
-    # in log(n-7). Interpolate the angular estimates in n as before.
-    assert 2*M*(lo-7)**2 < lo-7
-    length=(A(hi-7)/(lo-7)).log()
+    # Use the same log-coordinate tests as the uniform blocks for both
+    # the cost and the Rayleigh lower bound. Keep s linear in n.
+    l,h=lo-7,hi-7
+    m=M*l*l
+    assert k>=2 and 2*m<l
+    cap=(l-2*m)/(l+2*m)
+    assert m/(l+m)<cap and (2*m+1)/(l+2*m+1)-m/(2*(h+m))<cap
+    length=(A(h)/l).log()
+    left=A(l).sqrt()*a
+    right=A(h).sqrt()*b
     for n in range(lo,hi+1):
         alpha=A(n-lo)/(hi-lo)
         beta=(A(n-7)/(lo-7)).log()/length
         P=((1-beta)*x+beta*y).exp()
         lam=(1-eta)*((1-alpha)*a+alpha*b)
+        if third_row:
+            chord=((1-beta)*left+beta*right)/A(n-7).sqrt()
+            lam=lam.max(chord)
         s=(1-eta)*((1-alpha)*s0+alpha*s1)
         assert 0<s<lam<1
         power=(1-s)/2
@@ -132,7 +141,7 @@ def bounds(row,verify=True):
         params,values=prepare(lo,hi,row['args'],row['a'],row['batch'],row['degree'])
         assert pair(*params,D,T)[0]<0
         assert all(box.contains(x) for x,box in zip(values,z))
-    for n,b in results(lo,hi,z,D,T):
+    for n,b in results(lo,hi,row['args'][1],row['args'][2]>0,z,D,T):
         # Endpoint and exponent boxes are intentionally wider here.
         out=Decimal(b.upper().str(22,radius=False))*Decimal('1.00000000001')
         up=f'{out:.12E}'

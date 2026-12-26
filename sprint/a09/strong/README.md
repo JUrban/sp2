@@ -113,9 +113,17 @@ by positive semidefiniteness on the full neighbor set. This gains \(a_d V\) comp
  \sum_{i\ne j}r_i r_j p(x_{ij})
  \ge W^2-NW+\bigl(1+\textstyle\sum a_d\bigr)V.
 \]
-Here \(N\) includes upward rounding, and the extra positive semidefinite matrix term is discarded as before. On summing over sites, the left side is nonpositive by the [weighted triangle proof](power_triangle.py). Specifically each connected triangle with squared lengths \(a,b,d\) contributes a positive factor times \(a^kp(x_a)+b^kp(x_b)+d^kp(x_d)\), and a missing opposite edge still has cosine at most \(1/2\). The [power checker](power.py) uses the exact sign routines of [a19](../../a19/bv3/weighted.py), pinned locally to revision 1398b72. Bounding \(W^2\) below by \(2NW-N^2\) proves that the average sum over neighbors of
+Here \(N\) includes upward rounding, and the extra positive semidefinite matrix term is discarded as before. On summing over sites, the left side is nonpositive by the [weighted triangle proof](power_triangle.py). Specifically each connected triangle with squared lengths \(a,b,d\) contributes a positive factor times \(a^kp(x_a)+b^kp(x_b)+d^kp(x_d)\), and a missing opposite edge still has cosine at most \(1/2\). The [power checker](power.py) uses the exact sign routines of [a19](../../a19/bv3/weighted.py), pinned locally to revision 7af0e0e. Bounding \(W^2\) below by \(2NW-N^2\) proves that the average sum over neighbors of
 \[
  r+\gamma r(1-r),\qquad r=v^{-k},\quad
  \gamma=(1+\textstyle\sum a_d)/N
 \]
 is at most \(N\). For an entry with `variance` false the nonnegative variance correction is simply dropped. For each wide-shell cost \(D\) we therefore add \(D[r+\gamma r(1-r)]/N\) to the radial allowance below the cutoff. The radial checker evaluates this expression and its derivative on closed intervals by Arb. The cost in the final numerator remains \(D\). The coupled step proof is unchanged, and the two types of allowance can be used together.
+
+### Rooted Gram diagonal
+
+If `correction` is true in a weighted entry, the argument keeps the [diagonal correction](../../a19/bv3/README.md) with \(f(x)=F(x,x,1)\). The diagonal is nonnegative by the projected Gram construction. Condition on retaining the root \(i\). The expected quadratic form of the remaining indicator variables equals the form evaluated on their means plus \(\sum_{j\ne i} r_j(1-r_j)f(x_{ij})\). The former term is nonnegative. Thus after multiplying by \(r_i\), summing over roots and symmetrizing the ordered pairs, the same lower bound holds with
+\[
+ p(x_{ij})-\left(1-\frac{r_i+r_j}{2}\right)f(x_{ij})
+\]
+in place of \(p(x_{ij})\). This only lowers the contribution of a missing opposite edge. For a connected triangle normalize its smallest side length to one. Each adjacent weight increases weakly, so the resulting sum weighted by opposite powers is an upper bound after removing a common positive scale. The [integer bivariate test](power_triangle.py) of a19 checks that sum with lengths \(1,U,V\) by clearing the extra denominator \(2(UV)^{2k}\) and using the product of the polynomial denominators. See [the derivation of the coefficient transform](../../a19/bv3/README.md). The degree limits for the individual variables and the total are now \(3h+4k,4h+6k\), where \(h=\max(\deg p,\deg f)\).

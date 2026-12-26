@@ -1,20 +1,23 @@
 """Weighted BV3 transfer with deterministic harmonics and Bernoulli variance."""
 from certificate import HERE, Q, number, arb, ctx
-# Based on the a19 proof in sprint/a19/bv3/weighted.py at 1398b72.
+# Based on the a19 proof in sprint/a19/bv3/weighted.py at 7af0e0e.
 from certificate import X, check_pair, Q, arb, ctx, polynomial, positive, dyad, approx
 
 
-def weighted_pair(w, k):
+def weighted_pair(w, k, correction=False):
     assert type(k) is int and k >= 0
     if k == 0:
         return check_pair(w)
-    p, obj = polynomial(w)
+    p, obj, f = polynomial(w,return_diagonal=True)
     c = dyad(float.fromhex(w['s0_hex']))
     T = 1/(2*(1-c))
     assert 1 < T < 2
     half = Q(1, 2)
     boxes = positive(-p, Q(-1), half)
-    if k<=36:
+    if correction:
+        from power_triangle import corrected_sign
+        boxes+=corrected_sign(p,f,k,T)
+    elif k<=36:
         from power_triangle import certify
         boxes+=certify(p,k,T)
     else:
@@ -31,11 +34,12 @@ def weighted_caps(rows,n,exe):
     from strong_verifier import triple,round_up
     out=[]
     for row in rows:
-        assert set(row)=={'cap','power','variance'} and type(row['variance']) is bool
+        assert set(row)-{'correction'}=={'cap','power','variance'} and type(row['variance']) is bool
+        assert type(row.get('correction',False)) is bool
         w,k=row['cap'],row['power']
         assert type(k) is int and k>0
         triple(w,n,exe)
-        t,M=round_up(*weighted_pair(w,k))
+        t,M=round_up(*weighted_pair(w,k,row.get('correction',False)))
         g=(1+sum(map(number,w['a'])))/M if row['variance'] else Q(0)
         assert 0<=g<=1
         out.append((t,M,k,g))

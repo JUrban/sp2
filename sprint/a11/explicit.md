@@ -3,7 +3,7 @@
 Keep separation $\sqrt2$ and the notation of [incomplete stars](../../geometry/incomplete.md) and [stability](../../geometry/stability.md). A selected root neighbor differs from its ideal displacement in some orthogonal frame by at most the tolerance. Frames may vary independently at every site. Each of the next two hypotheses suffices for the sharp upper number density and periodic equality characterization.
 
 * **Incomplete stars at tolerance $10^{-31}$.** There is a nonempty subset $A$ of packing sites, each with at least $N-k$ selected neighbors in $A$.
-* **Defects at tolerance $10^{-36}$.** Call a site good if it has all $N$ selected neighbors in the packing. There is a pair of good sites within $3/2$ of each other and each other type of site (a defect) has at most $B$ defects within $3/2$, excluding itself. Alternatively require just one good site and replace $B$ by $d-1$.
+* **Defects at tolerance $10^{-36}$.** Call a site good if it has all $N$ selected neighbors in the packing. There is a pair of good sites within $3/2$ of each other and each site that is not good (a defect) has at most $B$ defects within $3/2$, excluding itself. Alternatively require just one good site and replace $B$ by $d-1$.
 
 | System | $N$ | $k$ | $d$ | $B$ | Sharp upper number density |
 |---|---:|---:|---:|---:|---:|

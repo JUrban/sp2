@@ -1,6 +1,6 @@
 # Finite packing witnesses with three ambient rows
 
-These are upper bounds for the occupied volume fraction of arbitrary equal-ball packings. They use the [finite graph inequality](../lead/paths/README.md) with stabilizer weight $(k,m)$ and a family of ambient weights $(i,j,h)$. The case $m=0$ recovers a two-row comparison. We condition on the representation-theoretic inputs of *Ten Advances*, Ch. 2, especially (74), (76), (78) and (113). See also the [Casimir calculation](../a34/casimir.md).
+These are upper bounds for the occupied volume fraction of arbitrary equal-ball packings. They use the [finite graph inequality](../lead/paths/README.md) with stabilizer weight $(k,m)$ and a family of ambient weights $(i,j,h)$. The case $m=0$ recovers a two-row comparison. We condition on the representation-theoretic inputs of *Ten Advances*, Ch. 2, especially (74), (76), (78) and (113). See also the [Casimir calculation](../a34/casimir.md). The [extension to any row count](longer.md) gives a pair-counting proof of dimension convexity. The exact [small checks](longer.py) of these formulas go through six ambient rows.
 
 ## Results and sources
 

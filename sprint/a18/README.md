@@ -4,6 +4,8 @@
 
 The quantity bounded here is the fraction of space occupied by congruent balls in an arbitrary packing. Each comparison is against the corresponding decimal endpoint in the [baseline extract](baseline.csv) from project commit `cfdc8e5`. Comparisons between upper bounds do not determine the true densities or establish priority.
 
+The compact search uses the prior one-shell kernels, with two-shell kernels in dimensions 49, 50 and 72 and a power profile in dimension 51. The higher-dimensional search uses only the Cohn–Elkies radial inequality. The table records the method and degree for each dimension.
+
 ## Selected results
 
 Both numerical columns are strict upper bounds. The percentage is the relative decrease of the bound, rounded to six significant digits.
@@ -90,7 +92,7 @@ The first command verifies the new radial data, the hashes in the results table 
 
 ### Repeating numerical experiments
 
-Use one thread for HiGHS and BLAS. The following commands try one compact fit and one pure radial fit. The compact search only saves a certificate if it improves the incumbent and passes its radial checks. The pure fit writes its trial output to the ignored `work` directory. Different numerical library versions can give different active sets.
+Use one thread for HiGHS and BLAS. The compact witnesses use degree 157 and the default search margin, except in dimension 51 where the degree is 149 and the margin is `2e-9`. The following commands try one compact fit and one pure radial fit. The compact search only saves a certificate if it improves the incumbent and passes its radial checks. The pure fit writes its trial output to the ignored `work` directory. Different numerical library versions can give different active sets.
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
@@ -105,7 +107,9 @@ venv/bin/python sprint/a18/hermite.py sprint/a18/pilot-235-319.json \
   --second sprint/a18/pilot-190-319.json 203
 ~~~
 
-The matching takes place separately for physical and Fourier nodes, starting at the smallest radius. For unequal counts the common initial part suffices. For example, the 150D and 190D pilots each have 159 nodes, with opposite imbalances in their physical and Fourier counts. Matching leaves 158 nodes, giving degree 317. The optional `--extra` restores one trial position at a specified signed argument.
+The matching takes place separately for physical and Fourier nodes, starting at the smallest radius. For unequal counts the common initial part suffices. For example, the 150D and 190D pilots each have 159 nodes, with opposite imbalances in their physical and Fourier counts. Matching leaves 158 nodes, giving degree 317. The optional `--extra` restores one trial position at a specified signed argument. Dimension 162 uses `--extra 1630`.
+
+For the pure radial rows, dimension 235 uses the degree-415 LP directly with $s_0=168$. The other rows use Hermite fits. The 150D and 190D pilots supply the nodes through dimension 189. The 190D and 235D pilots supply them through dimension 234. Above dimension 235, the two pilots at 235 and 279 of the indicated degree provide the nodes. All pilot roots are trial data. The optional rational cuts in the saved certificates also record the positions used in the fits.
 
 At a trial node $s$, the fit prescribes a small nonzero value of $w(s)P(s)$ or $w(s)H(s)$, taking the weight normalized by $2^{n/2}\Gamma(n/2)$ and imposing the appropriate sign. In the far tail this offset is further multiplied by
 $\exp(-\max(0,s-4d-1.3n)/4)$.

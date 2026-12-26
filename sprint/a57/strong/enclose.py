@@ -290,9 +290,15 @@ def transcost(x,m,c,w,r,d,scale):
     return (w*norm).log(),Poly([v*(scale*w)**k*2/r/facts[k] for k,v in enumerate(val)])
 
 def dimension(a,b,u,m,L,w,B,r,shape,last):
-    logpref=(pref(a)/pref([x+BOX/m for x in b],True)).log()
+    logpref=(pref(a)/pref(b,True)).log()
     error=sum(1/(12*(m*x-rad-1)) for x,rad in zip(a[:-1] if last else a,B))
-    error+=sum(1/(12*(m*x-1))+1/(2*m*A(x-1/m)) for x in b)
+    error+=sum(1/(12*(m*x-1))+1/(8*m*A(x-1/m)) for x in b)
+    for i,x in enumerate(b):
+        # Taylor upper bounds on negative stabilizer log prefactors.
+        error+=1/(2*(m*(1+2*x)-2)**2)
+        error+=(1/(m*x-1)**2+1/(m*(1+x)-1)**2)/16
+        for y in b[i+1:]:
+            error+=(1/(m*(x-y)-2)**2+1/(m*(1+x+y)-2)**2)/4
     grad=[2/(1+2*x)+sum(1/(x-y)+1/(1+x+y) for j,y in enumerate(a) if j!=i)
           for i,x in enumerate(a)]
     assert grad[0]>0

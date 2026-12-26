@@ -89,7 +89,7 @@ def solve(seed,out,tm=2e-7,pm=1e-5,steps=25):
             pt=re.search('at=\\(([^)]*)\\)',test.stdout)
             if not pt: raise RuntimeError(test.stderr)
             xx=np.fromstring(pt[1],sep=',')[None,:]
-            add=b.locate(K,xx)
+            add=b.locate(K,xx,1.02)
             tx=np.unique(np.vstack([tx,add,xx]),axis=0)
             T=b.vals(tx)
             tr=T@z

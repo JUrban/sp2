@@ -150,7 +150,7 @@ class BV:
         pts=x[idx[np.sort(sub)[:limit]]]
         return self.locate(K,np.array(pts))
 
-    def locate(self,K,pts):
+    def locate(self,K,pts,threshold=.85):
         g=np.empty(3)
         A=np.array([[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1.]])
         b=np.array([2*np.pi,0,0,0])
@@ -169,7 +169,7 @@ class BV:
                 return v*scale,d*scale
             r=minimize(obj,w,method='SLSQP',jac=True,bounds=box,constraints=con,options={'ftol':1e-12,'maxiter':45})
             if np.max(A@r.x-b)>1e-8:continue
-            if value(r.x)[0]<self.tm*.85:
+            if value(r.x)[0]<self.tm*threshold:
                 res.append(np.sort(np.cos(r.x)))
         return np.unique(np.array(res).reshape(-1,3).round(9),axis=0)
 

@@ -49,3 +49,5 @@ The [local continuous tolerance theorem](tolerance.md) permits small errors, gra
 A [second result for continuous clusters](clusters/README.md) allows arbitrary parity and rounding sums up to $1/2$ within clusters. It gives area at least one **individually** with a smaller baseline disk.
 
 The [triangle-sum cluster theorem](large/README.md) increases this to rounding sum one via a variable radial cutoff and redistribution of charges across a single triangle. It also gives a purely geometric planar statement.
+
+The [combined three-edge theorem](combined/README.md) needs only triangle tests and no partition. In particular it allows arbitrary rounding parity when $S<1/2$ together with the ordinary even-rounding criterion when $1/2\le S\le3/2$, and all large shifts $S\ge2$.

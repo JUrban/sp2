@@ -154,3 +154,124 @@ Cauchy–Schwarz bound on $\langle H,F\rangle$ and
 $2a\ell=|z-i|^2$ now give $|z-i|^m\|A_z\|_{4\to4}\le8000^{1/4}M$.
 The norm of $A_z^*=\overline{A_z}$ is the same. Bounding the spectral
 radius of $A_z^* A_z$ by its induced $4\to4$ norm proves the theorem.
+
+## The middle range of the mixture
+
+Write
+$$
+ h=C+(1+\ell)/4,\qquad \kappa=h+(1+\ell)/4.
+$$
+Use the [opposite residuals](../a38/shear.md#four-point-sum) from
+Astra 38. Average the weights arithmetically to $|u_j u_k|^2$ and
+$|u_i u_l|^2$, which give equal sums by exchanging rows. Retain the
+former. Completing a square gives $E_C=U+\kappa|R_l|^2$ with
+$$
+ U=|P|^2+\ell |V|^2-\frac{|P+\ell V|^2}{4\kappa},
+ \qquad R_l=G-\frac{P+\ell V}{2\kappa}.
+$$
+The half turn $(i,j,k,l)\mapsto(l,k,j,i)$ preserves the weights, $G$
+and $E_C$ while taking $P,V$ to $G-P,G-V$. Thus the corresponding
+residual $R_i$ satisfies $(R_i+R_l)/2=(h/\kappa)G$. Paying a factor
+two permits restricting the $l$ sum to
+$|R_l|^2\ge .45(h/\kappa)^2$. For fixed $i,j,k$ this is a sum over
+a translate of $X_l$. We will prove, for all centers $p$,
+$$
+ (t/c)^{m/2}(\kappa/h)^m
+ \sum_{|X_l-p|^2\ge.45(h/\kappa)^2} K_\kappa(X_l-p)
+ \le e^{-1.5\cdot10^{-6}m}. \tag{4}
+$$
+This suffices since the [Gaussian path bound](../a14/duplicate.md#two-tools)
+gives $\sum_{ijk}|u_j u_k|^2 e^{-mU}\le
+4M^2 (\ell h/\kappa)^{-m}\|u\|_4^4$. Indeed the matrix $S$ of $U$
+in successive differences $-P,V$ has $0\prec S\preceq
+\operatorname{diag}(1,\ell)\preceq I$ and $\det S=\ell h/\kappa$.
+Introducing the Gaussian shift $(I-S)^{1/2}g$ as in that proof gives
+two translated unit Gaussian operators between endpoint vectors
+$(|u_j|^2)_j$. Their norms cost $(2M)^2$ and the remaining Gaussian
+integral is $(\det S)^{-m}$.
+
+For fixed $t$, both $h$ and $\kappa$ increase with $D$, since
+$-1<\ell'(D)<0$ and $\delta'(D)=1/2$. Also $\kappa/h$ decreases.
+It therefore suffices to prove (4) at $D=D_0$, where
+$$
+ h=h_0+t,\quad h_0=(1+\ell+c)/4,\qquad
+ \kappa=\kappa_0+t,\quad \kappa_0=h_0+(1+\ell)/4<1.
+$$
+
+## Radial estimates and scalar verification
+
+Write $N_p(y)$ for the count up to squared scaled radius $y$. We use
+the following cap bounds $N_p(y)\le4m e^{m(1+\epsilon)}y^m$ for
+$y\ge x$. At the first radius we also have $N_p(.337)\le e^{.013m}$.
+
+| $x$ | $\epsilon$ | use |
+|---|---|---|
+| .337 | .1003 | both |
+| .40  | .03553 | both |
+| .52  | .00898 | both |
+| .583 | .00745 | $D_0=2.135$ |
+| .65 | .00241 | $D_0=2.1215$ |
+| .75 | .00036 | $D_0=2.1215$ |
+
+For the first four use the [finite classical bound](../a15/radial.md)
+at cosine $1-.3183/x$ by hemisphere lift. At $x$ the count is at most
+$\exp(m(1+\epsilon+\log x))$. For the final two rows use the
+[one- and three-row bounds](../a38/shear.md#nine-finite-spherical-codes)
+at radius $\sigma x$ with $\sigma=.6366/.6366197$. The errors
+$.002376$ and $.000328$ increase by at most $-\log\sigma$ for cap
+averaging. In each case the extension to $y\ge x$ follows by choosing
+a random cap of the lifted sphere of squared radius $y$ contained in
+a ball of the certified squared radius $x'$ ($x$ or $\sigma x$).
+Its measure is at least $(x'/y)^m/(4m)$, and projection to the original
+space contracts distances. This is [the cap argument](../a26/README.md#1-two-radial-bounds).
+
+The short bound used after (2) follows immediately. Up to radius
+squared $.15$ there is at most one point. From $.15$ to $.337$ use
+$N_p(.337)\le e^{.013m}$ and $K_{.56}$ evaluated at $.15$. On
+$[.337,.40]$ and $[.40,.45]$, with corresponding cap errors,
+$1+\epsilon+\log y-.56y<-.01$ at the upper endpoint and therefore
+throughout. For clarity, the estimate on any $[x,Y]$ from a cap bound
+with $\lambda>0$ is
+$$
+ \sum_{x\le |X_l-p|^2\le Y}K_\lambda(X_l-p)
+ \le 4m(1+m\lambda Y)
+ \exp\left(m\sup_{x\le y\le Y}
+   (1+\epsilon+\log y-\lambda y)\right).
+$$
+This is partial summation, bounding the terminal term and integrating
+$m\lambda e^{-m\lambda y}N_p(y)$. The extra factor $m$ in (2) is
+harmless since $\log(10^9m^5)<10^{-7}m$.
+
+For (4) the first part up to $.337$ costs at most the exponential
+with exponent per $m$
+$$
+ \tfrac12\log(t/c)+\log(\kappa/h)+.013-.45 h^2/\kappa<-.03.
+$$
+On successive finite cap intervals $[x,Y]$ use the same summation
+estimate at $\lambda=\kappa<5$. The exponent including the prefactors
+on the left of (4), apart from $4m(1+m\kappa Y)$, is at most
+$$
+ \tfrac12\log(t/c)-\log h+\epsilon-I_-(\kappa Y)<-.0002,
+ \quad I_-(z)=
+ \begin{cases} z-1-\log z&0<z<1,\\0&z\ge1.\end{cases}
+$$
+These inequalities are checked on 4000 intervals $[a,b]$ of width
+$.001$. For the first put $t=b$ inside $\log(t/c)$ and $t=a$ in the
+remaining terms since $\kappa/h$ decreases and $h^2/\kappa$ increases.
+For the second use $t=a$ in $-\log h$ and $t=b$ elsewhere.
+
+On the final infinite interval the radial sum is bounded by
+$4m(2m+2)\kappa^{-m} e^{m\epsilon}$, integrating the cap majorant
+from zero and using $\int_0^\infty m e^{m(1+\log v-v)}dv\le 2m+2$.
+The exponent including the factors in (4) apart from $4m(2m+2)$ is
+$$
+ \tfrac12\log(t/c)-\log(h_0+t)+\epsilon
+ \le -\tfrac12\log(4ch_0)+\epsilon<-2\cdot10^{-6}.
+$$
+This completes (4), including the polynomial costs. The scalar checks
+use 160-bit Arb intervals with assertions enabled. To reproduce them
+from the repository root, run
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 8 venv/bin/python -B sprint/a42/check.py
+~~~

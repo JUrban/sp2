@@ -64,3 +64,13 @@ $$
 where $x_a$ is the cosine opposite the side of squared length $a$. The [weighted pair verifier](../../a19/bv3/weighted.py) checks this sum is nonpositive using the [integer triangle test](../../a19/bv3/triangle.py) for small positive powers or the derivative criterion in the same proof for larger powers. Jensen's inequality for the square of the retained degree and Cauchy–Schwarz bound the average weighted degree by $N$. The radial allowance at $a<T_i$ for cost $C_i$ becomes $C_i a^{-k_i}/\widehat N_i$. The corresponding radial checker is also imported from a19. These records embed the scaled matrices and coefficients directly.
 
 For the auxiliary C input, the checker uses $b_{00}=2^{58}$ and a negative $b_{01}$ chosen according to $b_{11}$. This only facilitates the unrelated one-dimensional test, and the original $B$ is checked independently. The [a19 search](../../a19/bv3/search_weighted.sh) can also be used from a separate copy of the a19 directory at the same depth in the tree. Some numerical starts use extra separating points as in [exchange.py](exchange.py).
+
+For some dimensions, minimizing the pair objective before using the three-point slack gives a zero scale on the Gram matrices. [force_weight.py](force_weight.py) instead retains the full matrix fit and applies the two-by-two optimization from [weighted_fit.py](../../a19/bv3/weighted_fit.py) directly. Write $N_0$ for the sum of the harmonic coefficients and $F(1,1,1)$ before scaling. With $t>0$ chosen from the available triple slack, multiply all $G_k$ and all harmonic coefficients by $\alpha>0$, set $b_{11}=\alpha t$, and set $b_{01}=(\alpha-1-\alpha t)/2$. The new pair polynomial is $\alpha$ times the original polynomial with $B=0$. Minimizing $1+\alpha N_0+b_{01}^2/b_{11}$ gives
+$$
+ \alpha=((1-t)^2+4tN_0)^{-1/2}.
+$$
+The optimizer rounds the parameters to dyadics, adds a positive guard to $b_{00}$, and tests the resulting witness directly. For a polished weighted file from the a19 discovery process, a search can be run with
+
+~~~sh
+../../../venv/bin/python force_weight.py 18 work/s18_.55_12_p.json .55 --margin 5e-6
+~~~

@@ -1,6 +1,6 @@
 """Radial LP with distance discontinuities from long-edge charges."""
 from pricing import HERE,Column,dyad,Q,load,solve
-from check_mid import source,cap_data,vector_data,size,approx,endpoint
+from check_mid import source,cap_data,vector_data,size,approx,endpoint,reach
 import json
 import numpy as np
 from pathlib import Path
@@ -12,8 +12,9 @@ class LongPrices:
         self.h=h=Q(table['h'])
         self.fees=f=list(map(Q,table['fees']))
         L=np.array(list(map(float,e[:-1])))
-        U=np.array([float(x+2*h) for x in e[1:]])
-        w=np.array([float(size(x,h)*b) for x,b in zip(e,f)])
+        proj=table.get('projected',False)
+        U=np.array([float(reach(x,h) if proj else x+2*h) for x in e[1:]])
+        w=np.array([float(size(x,h,proj)*b) for x,b in zip(e,f)])
         self.knots=np.unique(np.r_[L,U])
         mid=(self.knots[1:]+self.knots[:-1])*.5
         self.segment=np.zeros(len(mid)+2)

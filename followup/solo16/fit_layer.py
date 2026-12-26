@@ -21,7 +21,26 @@ def maxima(deg,coef,c):
     peaks=np.array(peaks)
     return peaks,basis(deg,peaks)@coef
 
-def propose(case,B,deg=22,show=False,buffer=.992):
+def triangle_rows(case,B,ind,w,n):
+    p,f,t,k=[case[key] for key in ('p','f','t','k')]
+    grid=1+(t-1)*(.5-.5*np.cos(np.linspace(0,np.pi,n)))
+    i,j=np.triu_indices(len(grid))
+    r,s=grid[i],grid[j]
+    y=(r+B-s)/(2*np.sqrt(r*B))
+    z=(s+B-r)/(2*np.sqrt(s*B))
+    u=z>w
+    r,s,y,z=r[u],s[u],y[u],z[u]
+    x=(r[:,None]+s[:,None]-np.linspace(t,B,13))/(2*np.sqrt(r*s))[:,None]
+    a=(-p(x)+(1-.5*r**-k-.5*s**-k)[:,None]*f(x)).min(axis=1)
+    assert a.min()>0
+    H=basis(ind,y)*(s**k)[:,None]
+    K=basis(ind,z)*(r**k)[:,None]
+    yhigh=y>w
+    G=np.vstack([K,(H+K)[yhigh]])
+    A=np.r_[a,a[yhigh]]
+    return G/A[:,None]
+
+def propose(case,B,deg=22,show=False,buffer=.992,mesh=0):
     p,f,t,N,k,M,a=[case[key] for key in ('p','f','t','N','k','M','a')]
     B=float(B)
     assert t<B<1.53
@@ -37,6 +56,9 @@ def propose(case,B,deg=22,show=False,buffer=.992):
     Y=np.array([.5*np.sqrt(B)])
     q=-p(1-B*.5)
     assert q>0
+    if mesh:
+        trig=triangle_rows(case,B,ind,R,mesh)
+        tri_active=np.unique(np.r_[0,np.arange(0,len(trig),10),len(trig)-1])
     hv=cp.Variable(len(ind))
     m=cp.Variable(deg+1)
     a0=2.e-4  # units of 1/1000 for the mixed polynomial
@@ -46,6 +68,7 @@ def propose(case,B,deg=22,show=False,buffer=.992):
         V=basis(si,v)
         cons=[2*basis(ind,Y)@hv<=1000*q*buffer, G@hv<=-a0,
               V@m<=-b0, m>=0, cp.square(hv*.001/np.sqrt(a[ind]))<=m[ind]]
+        if mesh:cons.append(trig[tri_active]@hv<=1000*buffer)
         objective=2*M*.001*hv[0]-cp.sum(m)
         prob=cp.Problem(cp.Maximize(objective),cons)
         prob.solve(solver='CLARABEL',tol_gap_abs=1e-9,tol_gap_rel=1e-9,tol_feas=1e-10,max_iter=150)
@@ -53,7 +76,10 @@ def propose(case,B,deg=22,show=False,buffer=.992):
         l,r=maxima(ind,hv.value,R)
         j,s=maxima(si,m.value,E)
         if show:print('step',it,prob.status,round(prob.value,7),r.max(),s.max(),flush=True)
-        if max(r)<-.45*a0 and it>=4:break
+        if mesh:
+            outside=np.flatnonzero(trig@hv.value>1000*buffer+.02)
+            tri_active=np.unique(np.r_[tri_active,outside])
+        if max(r)<-.45*a0 and it>=4 and (not mesh or len(outside)==0):break
         u=np.r_[u,l[r>-.65*a0]]
         v=np.r_[v,j[s>-.5*b0]]
     else: raise ValueError('discrete signs')
@@ -90,6 +116,7 @@ if __name__=="__main__":
     parser.add_argument("--index",type=int,required=True)
     parser.add_argument("--degree",type=int,default=22)
     parser.add_argument("--buffer",type=float,default=.992)
+    parser.add_argument("--mesh",type=int,default=0)
     parser.add_argument("--show",action='store_true')
     parser.add_argument("upper",type=float,nargs='+')
     args=parser.parse_args()
@@ -99,7 +126,7 @@ if __name__=="__main__":
     result=[]
     for b in args.upper:
         try:
-            layer=propose(case,b,deg=args.degree,show=args.show,buffer=args.buffer)
+            layer=propose(case,b,deg=args.degree,show=args.show,buffer=args.buffer,mesh=args.mesh)
             result.append(dict(row,layer=layer))
             args.out.write_text(json.dumps(dict(caps=result),separators=(',',':'))+'\n')
         except Exception as e:

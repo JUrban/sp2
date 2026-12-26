@@ -9,7 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 from math import factorial
 from tempfile import TemporaryDirectory
-from flint import fmpq as Q, arb, arb_poly, ctx
+from flint import fmpq as Q, fmpq_poly,arb, arb_poly, ctx
 if not __debug__:
     raise RuntimeError("Run with assertions enabled")
 HERE=Path(__file__).resolve().parent
@@ -25,19 +25,23 @@ def source():
     assert sha256(data).hexdigest()=='4f8efbc0f4b378ba9cdb018403556270762b5ff281de4862d2ee2cf323aa90ed'
     return json.loads(data)
 
-def size(L,h):
+def size(L,h,projected=False):
     """Bound a 1-separated set in a 16-ball of squared radius H."""
     H=(2+h)/2-L/4
+    n=16
+    if projected:
+        H/=1-h*h/L
+        n=15
     if H<Q(1,4): return 1
     assert H<1
     t=1-1/(2*H)
     bounds=[]
     if t<0: bounds.append(1-1/t)
-    if t<Q(1,16): bounds.append(2*(1-t)/(Q(1,16)-t))
+    if t<Q(1,n): bounds.append(2*(1-t)/(Q(1,n)-t))
     if 0<t<Q(1,4):
-        b=1/(16*t)
-        b0=(2*b-t)/16-t*b*b
-        assert b0>0 and b*b-2*b*t+Q(3,18)>0 and 2*b-t>0
+        b=1/(n*t)
+        b0=(2*b-t)/n-t*b*b
+        assert b0>0 and b*b-2*b*t+Q(3,n+2)>0 and 2*b-t>0
         bounds.append((1+b)**2*(1-t)/b0)
     return int(min(bounds).floor())
 
@@ -141,8 +145,26 @@ def check_kernel(w,exe):
             and '3d_domain_T_le_0=PASS' in s),s+result.stderr
     print(s.splitlines()[1],s.splitlines()[2],sep='\n',flush=True)
 
+def combined(h,items):
+    from math import comb
+    total=sum(v for _,v,_ in items)
+    assert total>0
+    m=min(k for k,_,_ in items)
+    n=max(k for k,_,_ in items)-m
+    t=1/(1+h)
+    def coeff(i,j):
+        return sum(comb(j,r)*comb(n-j,i-r)*t**(j-r)
+                    for r in range(min(i,j)+1))/Q(comb(n,i))
+    return [sum(a/total*coeff(i,k-m)*p for k,a,p in items) for i in range(n+1)]
+
+def reach(R,h):
+    return R+h*max(Q(1),R/2)
+
 def check(w):
-    base=source()
+    shared=w.get('projected',False)
+    assert type(shared) is bool
+    aggregate=[]
+    base=source() if any('cap' not in r for r in w['caps']) else None
     h=Q(w['h'])
     xs=list(map(Q,w['edges']))
     fees=list(map(Q,w['fees']))
@@ -170,9 +192,12 @@ def check(w):
             if key not in seen:
                 if 'cap' in row:check_kernel(cap,exe)
                 else:check_source(cap,16,exe,k,True,shift)
-                parts=cap_signs(p,f,c,T,k,h,xs,fees)
+                parts=cap_signs(p,f,c,T,k,h,xs,[] if shared else fees)
                 print('Modified cap PASS',approx(c),'N',approx(N),'A',approx(A),'signs',parts,flush=True)
                 seen.add(key)
+            if shared:
+                assert 1+h<T
+                aggregate.append((k,alpha,p))
             if 'layer' in row:
                 from layer_sign import signs
                 B,eta,norm=signs(row['layer'],a,p,f,k,T)
@@ -180,6 +205,16 @@ def check(w):
             paid.append((T,k,alpha*(2*M-N+A),alpha*(J-A),-alpha*J))
             weight+=alpha
             cost+=alpha*M*M
+    if shared:
+        polys=combined(h,aggregate)
+        pieces=0
+        for g in polys:
+            for j,b in enumerate(fees):
+                lo,hi=1-xs[j+1]/2,1-xs[j]/2
+                t=g(fmpq_poly([(lo+hi)/2,(hi-lo)/2]))
+                if t[0]+sum(map(abs,t.coeffs()[1:]))<b:pieces+=1
+                else:pieces+=positive(b-g,lo,hi)
+        print('Combined polynomials PASS',len(polys),pieces,flush=True)
     s=Q(w['s0'])
     z=list(map(Q,w['laguerre']))
     assert s>0 and len(z)>1
@@ -199,8 +234,9 @@ def check(w):
     pieces=0
     for j,b in enumerate(fees):
         if b:
-            K=size(xs[j],h)
-            pieces+=interval(P,s,xs[j],xs[j+1]+2*h,[(-b*weight*K,0)])
+            K=size(xs[j],h,shared)
+            right=reach(xs[j+1],h) if shared else xs[j+1]+2*h
+            pieces+=interval(P,s,xs[j],right,[(-b*weight*K,0)])
     print("Long edges PASS",pieces,flush=True)
     density=endpoint(s,z,cost)
     upper=Q(w['upper'])

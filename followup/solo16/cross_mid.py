@@ -20,19 +20,22 @@ import independent as sphere
 from compact_profiles_20261212 import verify as line
 
 X=fmpq_poly([0,1])
-def bound(x,h):
+def bound(x,h,dim=16):
     r2=1+h/2-x/4
+    if dim==15:
+        assert x>h**2
+        r2=x*r2/(x-h**2)
     if 4*r2<1: return 1
     assert r2<1
     t=(2*r2-1)/(2*r2)
     a=X-t
     candidates=[a,a*(X+1)]
-    if t>0: candidates.append(a*(16*t*X+1)**2)
+    if t>0: candidates.append(a*(dim*t*X+1)**2)
     counts=[]
     for p in candidates:
         rem=p
         while rem.degree()>=1:
-            basis=sphere.gegen(16,rem.degree(),X)
+            basis=sphere.gegen(dim,rem.degree(),X)
             d=rem.leading_coefficient()/basis.leading_coefficient()
             if d<0:break
             rem-=d*basis
@@ -58,6 +61,9 @@ def check_poly(p,a,b):
 def angles(base,w,h,edges,B):
     layers=[]
     cache={}
+    projected=w.get('projected',False)
+    assert type(projected) is bool
+    angular_sum={}
     contributions=[]
     constant=Q(0)
     total=Q(0)
@@ -96,15 +102,20 @@ def angles(base,w,h,edges,B):
             sphere.strictly_positive(f,Q(-1),c)
             pts=[1-x/2 for x in edges]
             sphere.strictly_positive((1-(1+h)**(-k))*f-2*p,pts[-1],pts[0])
-            box=[Q(1,2)]+pts+[Q(-1)]
-            for cost,lo,hi in zip([Q(0)]+B+[Q(0)],box[1:],box[:-1],strict=True):
-                check_poly(cost-p,lo,hi)
+            check_poly(-p,pts[0],Q(1,2))
+            check_poly(-p,Q(-1),pts[-1])
+            if not projected:
+                for cost,lo,hi in zip(B,pts[1:],pts[:-1],strict=True):
+                    check_poly(cost-p,lo,hi)
             cache[key]=a,p,f,c,T,N,A,J
             print("Angles PASS",float(c),float(N),float(A),flush=True)
         a,p,f,c,T,N,A,J=cache[key]
         price,m=Q(record['alpha']),Q(record['M'])
         assert price>=0
         contributions.append((T,k,price*(2*m-N),price*A,price*J))
+        if projected:
+            assert 1+h<T
+            angular_sum[k]=angular_sum.get(k,0)+price*p
         constant+=price*m**2
         total+=price
         if 'layer' in record:
@@ -112,10 +123,24 @@ def angles(base,w,h,edges,B):
             end,eta,G=cross_layer.check(record['layer'],a,p,f,k,T)
             assert end<edges[0]
             layers.append((T,end,price*(2*m*eta-G)))
+    if projected:
+        floor=min(angular_sum)
+        d=max(angular_sum)-floor
+        t=1/(1+h)
+        assert total>0
+        for i in range(d+1):
+            # Powers of t+(1-t)x converted to Bernstein degree d.
+            def basis(j):
+                return sum(comb(j,r)*Q(comb(i,r),comb(d,r))*t**(j-r)*(1-t)**r
+                           for r in range(min(i,j)+1))
+            p=sum(basis(k-floor)*v for k,v in angular_sum.items())
+            for cost,lo,hi in zip(B,pts[1:],pts[:-1],strict=True):
+                check_poly(total*cost-p,lo,hi)
+        print('Angular sum PASS',d+1,flush=True)
     return contributions,constant,total,layers
 
 def verify(w):
-    base=json.loads((HERE.parent/'d16/refined.json').read_text())
+    base={} if all('cap' in q for q in w['caps']) else json.loads((HERE.parent/'d16/refined.json').read_text())
     e=list(map(Q,w['edges']))
     b=list(map(Q,w['fees']))
     h=Q(w['h'])
@@ -146,8 +171,13 @@ def verify(w):
     cnt=0
     for a,d,fee in zip(e[:-1],e[1:],b,strict=True):
         if not fee:continue
-        price=arb(-mult*fee*bound(a,h))
-        cnt+=line.pair(P,s,Q(1),lambda v:(price,arb(0)),a,d+2*h)
+        if w.get('projected',False):
+            price=arb(-mult*fee*bound(a,h,15))
+            stop=max(d+h,d*(1+h/2))
+        else:
+            price=arb(-mult*fee*bound(a,h))
+            stop=d+2*h
+        cnt+=line.pair(P,s,Q(1),lambda v:(price,arb(0)),a,stop)
     print("Long segments PASS",cnt,flush=True)
     rho=(P(0)+cost)/H(0)*(s/8)**8/factorial(8)
     digits=Fraction(w['upper'])

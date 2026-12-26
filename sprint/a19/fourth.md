@@ -2,11 +2,11 @@
 
 Use [the notation of the dihedral proof](README.md) with $y>R$ and $q\le y$. Write $d$ for the squared pivot radius preceding $b$. We prove a lower bound for the exterior fraction conditional on the penultimate facet. Given any lower bound $B_1$ on the conditional mean of $b$, the actual conditional exterior fraction is at least
 $$
- (1+J(y)(B_1-b_0)) f(B_1,c,q),
+ (1+J_4(y)(B_1-b_0)) f(B_1,c,q),
 $$
 where, with $U(v)=4-4/v$ and $B_*=U(U(y))$,
 $$
- J(y)=\frac{3}{4(y-d_0)}\min\left(1,\frac{R-d_0}{U(B_*)-d_0}\right)L_{n-2}(B_*).
+ J_4(y)=\frac{3}{4(y-d_0)}\min\left(1,\frac{R-d_0}{U(B_*)-d_0}\right)L_{n-2}(B_*).
 $$
 Here $L$ is the [successive omission coefficient](README.md#short-vertices).
 
@@ -40,6 +40,6 @@ $$
 
 ## Averaging
 
-Given the face with squared radius $b$, the previous omission has the conditional circumcentric volume distribution. Since $d\le U(b)\le U(B_*)$, clipping to $R$ retains at least the fraction $\min(1,(R-d_0)/(U(B_*)-d_0))$ of $d-d_0$. The conditional mean of $d-d_0$ is at least $L_{n-2}(B_*)(b-b_0)$ by the successive omission bound and monotonicity. Consequently the last display averages to at least $(1+J(y)(b-b_0))f(b,c,q)$.
+Given the face with squared radius $b$, the previous omission has the conditional circumcentric volume distribution. Since $d\le U(b)\le U(B_*)$, clipping to $R$ retains at least the fraction $\min(1,(R-d_0)/(U(B_*)-d_0))$ of $d-d_0$. The conditional mean of $d-d_0$ is at least $L_{n-2}(B_*)(b-b_0)$ by the successive omission bound and monotonicity. Consequently the last display averages to at least $(1+J_4(y)(b-b_0))f(b,c,q)$.
 
 Both factors are nonnegative increasing functions of $b$ with $c,q$ fixed. The mean of their product is at least the product of means by pairing two independent samples. Apply Jensen to $f$ as in the main proof and use the lower bound $B_1$ on the mean of $b$. This proves the claimed conditional estimate.

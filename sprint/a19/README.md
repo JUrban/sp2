@@ -4,8 +4,8 @@ The following upper bounds use the same pointwise cropped-cell estimates of Li a
 
 | Dimension | Guaranteed exterior fraction $p$ | Strict density upper bound |
 |---|---|---|
-| 5 | $3.7\cdot10^{-6}$ | 0.504435432605200 |
-| 6 | $5.95\cdot10^{-5}$ | 0.400316729987879 |
+| 5 | $4.75\cdot10^{-6}$ | 0.504434902946036 |
+| 6 | $7.35\cdot10^{-5}$ | 0.400311125220175 |
 
 Run `venv/bin/python sprint/a19/certify.py` from the project root with assertions enabled. [The log](replay.log) shows the exact rational products before final rounding.
 
@@ -13,8 +13,8 @@ Use the reduction to saturated periodic packings of unit balls and the flag part
 
 | $n$ | $R$ | $H$ | $K$ | $e$ | $\mu$ | $\nu$ | $J$ | $P_L$ |
 |---|---|---|---|---|---|---|---|---|
-|5|1.69|1.820|6|0.0065|$3.3\cdot10^{-6}$|$6.25\cdot10^{-6}$|1.820|0|
-|6|1.67|1.890|4.5|0.0053|$4.3\cdot10^{-5}$|$5.8\cdot10^{-6}$|1.940|$1.2\cdot10^{-4}$|
+|5|1.69|1.820|5.5|0.0062|$4.08\cdot10^{-6}$|$6.9\cdot10^{-6}$|1.820|0|
+|6|1.67|1.890|4|0.0047|$5.1\cdot10^{-5}$|$1.5\cdot10^{-5}$|1.940|$2\cdot10^{-4}$|
 
 Two refinements in §§2–3 use observations of Astra 05 about transition angles and inverse matrix entries. For the conditional volume estimate we use [Astra 05's barycentric chord](../a05/transfers.md).
 
@@ -49,25 +49,26 @@ This avoids splitting the squared excesses between hinge and extra sites. In par
 
 ## 2. A charge on polygon corners
 
-Let
+For a fixed prefix ending at a two-face the remaining flag weights are proportional to doubled incidence triangle areas $w$. In any polygon with a short corner, the hinge is the fixed simplex dual to the two-face. Write $F$ for the sum of squared edge excesses in that hinge. Set $\eta=\nu$ in dimension five and $\eta=-\mu/8$ in dimension six. Define
 $$
- \psi(\theta)=\max\{\theta-\pi/2,\ (K-1)(2\pi/5-\theta)\},
- \qquad \gamma=\frac{K-1}{K}\frac\pi{10}.
+ M=M(F)=\mu+\nu F,\qquad N=N(F)=(K-1)(\mu+\eta F),\qquad
+ \psi_F(\theta)=\max\{M(\theta-\pi/2),\ N(2\pi/5-\theta)\}.
 $$
-One always has $\psi\ge-\gamma$. The sum of $\psi$ over the corners of a convex polygon is nonnegative. For at most four corners sum the first branch, using that the turns total $2\pi$. For at least five sum the second. Even a subset of at least five corners already has nonnegative sum by the second branch.
+Both multipliers are positive since $F\le(n-1)^2(b-b_0)<(n-1)^2(H-b_0)$ by the centroid identity. They are constant across each polygon, and $N/M\le K-1$. The sum of $\psi_F$ over the corners of a convex polygon is nonnegative. For at most four corners sum the first branch, using that the turns total $2\pi$. For at least five sum the second.
 
-For a fixed prefix ending at a two-face the remaining flag weights are proportional to doubled incidence triangle areas $w$. In any polygon with a short corner, the hinge is the fixed simplex dual to the two-face. Write $F$ for the sum of the squared edge excesses over four in that hinge and $M(F)=\mu+\nu F$. At a short corner assign to both flags there the fraction
+At a short corner assign to both flags there the fraction
 $$
- p+M(F)\psi(\theta)/(w_1+w_2).
+ p+\psi_F(\theta)/(w_1+w_2).
 $$
-The two incidence triangles have positive areas since the pivots are orthogonal and internal. 
-For a mixed polygon we use the following bound. Write $Z_b=(H-b)/(4-H-b)$ and
+The two incidence triangles have positive areas since the pivots are orthogonal and internal.
+
+For a mixed polygon write $Z_b=(H-b)/(4-H-b)$ and
 $$
- \delta(b)=\min\left(\frac{K-1}{4K+1},\frac{\arcsin Z_b}{\pi/2-\arcsin Z_b}\right).
+ \delta(F,b)=\min\left(\frac{MN}{4N+5M},\frac{M\arcsin Z_b}{\pi/2-\arcsin Z_b}\right).
 $$
-At every short corner $\psi(\theta)\ge-\delta(b)\theta$. Indeed $-\psi(\theta)/\theta$ attains its maximum at the intersection of the two branches. Also $\pi/2-\theta\le\arcsin Z_b$ by §1. At a long vertex assign $p$ to its incident flags except as follows. At each transition from a short to a long vertex or conversely, the incidence on the long side receives
+At every short corner $\psi_F(\theta)\ge-\delta(F,b)\theta$. Indeed $-\psi_F(\theta)/\theta$ attains its maximum at the intersection of the two branches. Also $\pi/2-\theta\le\arcsin Z_b$ by §1. At a long vertex assign $p$ to its incident flags except as follows. At each transition from a short to a long vertex or conversely, the incidence on the long side receives
 $$
- p+M(F)\delta(b)(\pi-\beta)/w,
+ p+\delta(F,b)(\pi-\beta)/w,
 $$
 where $\beta$ is its triangle angle at the two-face pivot. A transition edge has an internal pivot by the short endpoint. In a polygon containing short corners, all incidence angles at the two-face pivot total $2\pi$, and the two angles at a short corner total its turn by orthogonality. Therefore the sum of short turns is at most $2\pi$ minus the sum of long transition angles. There are at least two transitions in a mixed polygon, so their assignments cover the losses. The all-short and all-long cases were already clear. This proves an overall mean of at least $p$ for the assigned fractions.
 
@@ -79,18 +80,18 @@ Indeed the flags up to the hinge subdivide it, and the final two pivots add the 
 $$
  |S|=|F_{ij}|/(n(n-1)g_i g_j\sin\theta).
 $$
-So the assigned mean at this vertex equals $p+\sum_{i<j}M(F)g_i g_j\sin\theta\,\psi(\theta)$.
+So the assigned mean at this vertex equals $p+\sum_{i<j}g_i g_j\sin\theta\,\psi_F(\theta)$.
 
 ## 3. Bounding the assigned mean
 
-Put $k=309/1000<\cos(2\pi/5)$ and $z_0=((K-1)k+e)/K$. Then
+Put $k=309/1000<\cos(2\pi/5)$ and $\gamma=(K-1)\pi/(10K)$. Then
 $$
- \sin\theta\,\psi(\theta)
- \le -z+e+K(z-z_0)_+.
+ \sin\theta\,\psi_F(\theta)
+ \le M(-z+e)+\big((M+N)z-Me-Nk\big)_+ .
 $$
-On the second branch $\theta\le\pi/2-\gamma$. Integrating sine between $\theta$ and $2\pi/5$ gives $\sin\theta(2\pi/5-\theta)\le z-\cos(2\pi/5)$ in either order. On the first branch $z\le\sin\gamma\le\gamma$. The function $z-\sqrt{1-z^2}\arcsin z$ vanishes at zero and has derivative $z\arcsin z/\sqrt{1-z^2}\ge0$. On $[0,\gamma]$ the derivative is at most $z^2/(1-\gamma^2)$, so the function is at most $\gamma^3/(3(1-\gamma^2))<e$ by the checker, using $\pi<22/7$.
+On the second branch $\theta<\pi/2$. Integrating sine between $\theta$ and $2\pi/5$ gives $\sin\theta(2\pi/5-\theta)\le z-\cos(2\pi/5)$ in either order. On the first branch $z\le\sin\gamma\le\gamma$ since $N/M\le K-1$. The function $z-\sqrt{1-z^2}\arcsin z$ vanishes at zero and has derivative $z\arcsin z/\sqrt{1-z^2}\ge0$. On $[0,\gamma]$ the derivative is at most $z^2/(1-\gamma^2)$, so the function is at most $\gamma^3/(3(1-\gamma^2))<e$ by the checker, using $\pi<22/7$.
 
-Write $D_g=\sum g_i^2$. The gradients sum to zero, hence $\sum_{i<j}g_i g_j z=D_g/2$. Also $\sum_{i<j}g_i g_j\le nD_g/2$, and $D_g\ge n^2/((n+1)q)$ by Cauchy applied to $\operatorname{tr}(YG^T)=n$. Thus the contribution to the assigned mean from the $\mu(-z+e)$ terms is at most $-\mu(1-ne)n^2/(2(n+1)q)$.
+Write $D_g=\sum g_i^2$. The gradients sum to zero, hence $\sum_{i<j}g_i g_j z=D_g/2$. Also $\sum_{i<j}g_i g_j\le nD_g/2$, and $D_g\ge n^2/((n+1)q)$ by Cauchy applied to $\operatorname{tr}(YG^T)=n$. Thus the contribution from $\mu(-z+e)$ is at most $-\mu(1-ne)D_g/2$.
 
 ### The terms proportional to hinge excess
 
@@ -108,29 +109,61 @@ Indeed conjugate the difference by $\operatorname{diag}(\lambda_i)$. The resulti
 $$
  G^TG\preceq (\operatorname{diag}(\lambda_i)-\lambda\lambda^T)/(2t).
 $$
-Testing on the indicator of $I$ bounds the squared gradient sum by $m(1-m)/(2-y)$. Thus the right side above is at least
+Testing on the indicator of $I$ bounds the squared gradient sum by $m(1-m)/(2-y)$. Thus for this particular edge we have
 $$
- L=\min_{m\in\mathbb R}
- \left(\frac{(1-(h-1)e)(h-1+m)^2}{hy}-\frac{m(1-m)}{2-y}\right).
+ 2\sum_{i<j\in I} g_i g_j(z-e)\ge L(m)
+  :=\frac{(1-(h-1)e)(h-1+m)^2}{hy}-\frac{m(1-m)}{2-y}.
 $$
-Multiply by $D_{kl}$ and sum. The contribution from the $\nu F(-z+e)$ terms is at most $-\nu LE/2$. For the total excess we use
-$$
- E_0=\frac{4(3-b_0)(x-a)}{x-b_0}\le E\le E_1=(n+1)^2(y-a).
-$$
-The lower bound comes from the [single stretched edge estimate](../a02/README.md) at the actual $q$ and monotonicity of $(q-a)/(q-b_0)$. At $q=a$ zero suffices. The upper bound is the centroid identity.
+Consequently its contribution from the $\nu F(-z+e)$ terms is at most $-\nu D_{kl}L(m)/2$.
 
 ### The positive part
 
-At each pair $b\ge b_0+F/h^2$ by the centroid identity. Set $r=h^2(y-b_0)$, $U=1-z_0$, $V=2z_0(2-y)h^2$. The cosine bound in §1 implies
+At each pair $b\ge b_0+F/h^2$. Set $r=h^2(y-b_0)$ and $v=2(2-y)h^2$. By §1, if $z>0$ then $1/z\ge1+v/(r-F)$. Therefore
 $$
- g_i g_j(z-z_0)_+\le
- \left(U-\frac{V}{r-F}\right)_+(g_i g_j z)_+.
+ g_i g_j\big((M+N)z-Me-Nk\big)_+
+ \le (g_i g_j z)_+\,\Phi(F)_+,
 $$
-Indeed $F<r$ and for positive excess use $(z-z_0)/z\le1-z_0(4-y-b)/(y-b)$. Let $P_*$ be the maximum on $0\le F<r$ of $M(F)(U-V/(r-F))_+$. The untruncated function is concave. If its derivative at zero is nonpositive then $P_*=\mu(U-V/r)_+$. Otherwise elementary maximization gives
 $$
- P_*=U(\mu+\nu r)+\nu V-2\sqrt{\nu UV(\mu+\nu r)}.
+ \Phi(F)=(1-e)M+(1-k)N-\frac{v(eM+kN)}{r-F}
+ =U_0+U_1F-\frac{V_0+V_1 F}{r-F}.
 $$
-The verifier rounds the square root down to a grid of spacing $10^{-16}$.
+Here $0\le F<r$ and the displayed identity defines $U_0,U_1,V_0,V_1$. Since $V_0+V_1r>0$, the function is concave. Let $P_*$ bound $\Phi(F)_+$ throughout. The checker uses $P_*=\Phi(0)_+$ if $\Phi'(0)\le0$. Otherwise elementary maximization gives
+$$
+ P_*=\left(U_0+U_1r+V_1-2\sqrt{U_1(V_0+V_1r)}\right)_+.
+$$
+The verifier rounds square roots down to a grid of spacing $10^{-16}$ unless otherwise specified.
+
+### A discount for hinges containing long edges
+
+The following step links the previous two estimates. Set $t_y=1-y/2$, $t_x=1-x/2$, $s_0=1/(n+1)$ and $u=(1-(n-1)t_y)/2$. Every barycentric weight belongs to $[t_y,u]$ by [§1 of the centroid proof](../a02/README.md). For an edge $k,l$ write $m=\lambda_k+\lambda_l$ as above. Locate it in one of 48 equal intervals $[l_0,l_1]$ in $[2t_y,2u]$. Set $T=2u-l_0$. Then
+$$
+ D_{kl}\ge d_*:=8\left(\frac12-\frac{t_x}{l_0}
+ -\frac{(t_x+T)T}{l_0^2}\right).
+$$
+Indeed the weighted degree of site $i$ with edge weights $\lambda_i\lambda_jD_{ij}/4$ is $\lambda_i(\lambda_i-t)$ by §1. The sum of degrees at the endpoints minus the sum of the others is at most $\lambda_k\lambda_lD_{kl}/2$. On the other hand the endpoint sum is at least $m^2/2-tm$, and the other sum is at most $(t_x+T)T$ since $\sum_{i\in I}(\lambda_i-t)\le T$. Use $\lambda_k\lambda_l\le m^2/4$ and $m\ge l_0$ when the lower bound is positive.
+
+Write $E_1=(n+1)^2(y-a)$, an upper bound on the total excess by the centroid identity. When $d_*>0$ and $\Phi'(d_*)<0$ we may give this edge the nonnegative coefficient
+$$
+ w_{kl}=\min\left(\frac{P_*}{E_1},\frac{P_*-\Phi(d_*)}{d_*},-\Phi'(d_*)\right).
+$$
+Otherwise use zero. We can always use zero, and do so whenever $P_*=0$ or the lower bound on $L(m)/m$ below is nonpositive. For any hinge containing this edge,
+$$
+ \Phi(F)_+\le P_*-w_{kl} F .
+$$
+Indeed $d_*\le D_{kl}\le F\le E_1$, so apply the upper tangent at $d_*$ and nonnegativity of the right side. Average these inequalities over edges of the hinge with weights $D_{kl}/F$ when $F>0$. This proves
+$$
+ \Phi(F)_+\le P_*-\sum_{k<l\text{ in hinge}} w_{kl} D_{kl},
+$$
+also valid at $F=0$.
+
+For each edge $k,l$, the sum of $(g_i g_j z)_+$ over pairs whose hinge contains it is at least $L(m)/2$, by the estimate for $I$. Adding the terms from $\nu F(-z+e)$, the resulting contribution for the edge is at most $-D_{kl}(\nu+w_{kl})L(m)/2$. Compute a lower bound on $L(m)/m$ in each interval by writing it as $a'm+b'+c'/m$, with $a',c'>0$. Use the appropriate endpoint or $2\sqrt{a'c'}+b'$ when the minimizer is inside. Let $T_*$ be the least of these lower bounds multiplied in each interval by $\nu+w_{kl}$. Summing the equations $D\lambda=4(\lambda-t\mathbf1)$ gives
+$$
+ \sum_{k<l} D_{kl}(\lambda_k+\lambda_l)=4(1-(n+1)t).
+$$
+Thus the combined contribution is at most
+$$
+ C_E=-2\min_{t'\in\{t_x,t_y\}}T_*(1-(n+1)t').
+$$
 
 ### Controlling the positive cosine sum
 
@@ -163,14 +196,14 @@ $$
 
 Combining all terms, the assigned mean at each short vertex is at most $p+C(x,y)$ where **cost** bounds
 $$
- C(x,y)=-\frac\nu2\min(LE_0,LE_1)
- +KP_*(1-\rho)ns_0/(4t_y)
- +\tfrac12\max_{D\in\{D_-,D_+\}}(KP_*\rho-\mu(1-ne))D.
+ C(x,y)=C_E
+ +P_*(1-\rho)ns_0/(4t_y)
+ +\tfrac12\max_{D\in\{D_-,D_+\}}(P_*\rho-\mu(1-ne))D.
 $$
 
 ### Constant multiplier version
 
-For clarity, the unweighted specialization used in [Astra 05's seven-dimensional proof](../a05/dihedral.md) also follows immediately from §1 and the beginning of §3. For $\nu=0$, bound $(g_i g_j z)_+\le\lambda_i\lambda_j/(2t)$ without subtracting any off-diagonal entries. Using $\sum_{i<j}\lambda_i\lambda_j\le n/(2(n+1))$ gives at each short vertex the upper mean
+For clarity, the unweighted specialization used in [Astra 05's seven-dimensional proof](../a05/dihedral.md) also follows immediately from §1 and the beginning of §3. For $\nu=\eta=0$ put $z_0=((K-1)k+e)/K$ and bound $(g_i g_j z)_+\le\lambda_i\lambda_j/(2t)$ without subtracting any off-diagonal entries. Using $\sum_{i<j}\lambda_i\lambda_j\le n/(2(n+1))$ gives at each short vertex the upper mean
 $$
  p+\mu C_*(q),\qquad C_*(q)=\frac1{2(n+1)}
  \left(-\frac{(1-ne)n^2}q+\frac{Kn}{2-q}(1-z_0/Z(q))_+\right).
@@ -196,9 +229,9 @@ $$
 $$
 Indeed with $r=\sqrt{1-a_{m-1}/v}$ we have $(m-1)(r+2/v-1)=(1-r)(1+mr)$. The coefficient decreases. Also $T_m$ is concave on $[a_m,2]$. To see this, write $T_m$ as a positive constant times $(2-v)(s-1/m^2)(1-\sqrt{s})$ with $s=1-a_{m-1}/v$. On $[1/m^2,1/m]$ the last two factors form an increasing concave product as a function of $s$ by direct differentiation. The substitution for $s$ is increasing concave, and the remaining factor is nonnegative affine decreasing. The code rounds each square root up to multiples of $10^{-10}$.
 
-Write $B_1=b_0+\min\{T_{n-1}(z(r)),T_{n-1}(h)\}$ for an omission weight interval $[l,r]$. The mean of $b$ conditional on the omitted $i$ is at least $B_1$, using concavity and $z(r)\le c\le h$. Let $J(y)$ be the extra coefficient proved in [the fourth radius lemma](fourth.md). The verifier finds for each final squared radius interval a single $L\ge0$ and a partition of the omission weight range. On each part $[l,r]$ it proves
+Write $B_1=b_0+\min\{T_{n-1}(z(r)),T_{n-1}(h)\}$ for an omission weight interval $[l,r]$. The mean of $b$ conditional on the omitted $i$ is at least $B_1$, using concavity and $z(r)\le c\le h$. Let $J_4(y)$ be the extra coefficient proved in [the fourth radius lemma](fourth.md). The verifier finds for each final squared radius interval a single $L\ge0$ and a partition of the omission weight range. On each part $[l,r]$ it proves
 $$
- (1+J(y)(B_1-b_0)) f(B_1,z(r),x)
+ (1+J_4(y)(B_1-b_0)) f(B_1,z(r),x)
  \ge P+L\left(\frac1{(n+1)l}-1\right).
 $$
 The left side lower bounds the actual mean on the facet by the fourth radius lemma, and replacing $l$ by $s$ on the right preserves the inequality. Multiplying by $s$ and summing over the $n+1$ omissions cancels the last term. Thus actual exterior covers the assignment at each short vertex in aggregate. The checker rounds comparison arguments down to a grid of spacing $10^{-9}$, keeping $c\ge c_0$, and floors the exterior lower estimate at precision $10^{-15}$. The subdivision heuristic is immaterial since every accepted interval passes the displayed inequality on every part.
@@ -222,9 +255,15 @@ $$
  w^2\ge\max\{l-j,r-4+4/r\}(Q-r),
  \qquad \sin\beta\ge\sqrt{(Q-r)/(Q-i)}.
 $$
-The first bound uses monotonicity of $c-4+4/c$. The checker also uses $\beta\ge1.57-v+v^3/3-v^5/5$ for $v\ge\sqrt{(r-i)/(Q-r)}$, by the upper polynomial bound on $\arctan v$ and the complementary angle. To upper bound $\delta(b)$ use $Z_i/\sqrt{1-Z_i^2}\ge\arcsin Z_b$ and $1.57<\pi/2$. We use $\pi<22/7$ in the price and $F\le(n-1)^2(j-b_0)$. All these root evaluations are rounded down at spacing $10^{-16}$, taking reciprocals for upper bounds. The checker verifies
+The first bound uses monotonicity of $c-4+4/c$. The checker also uses $\beta\ge1.57-v+v^3/3-v^5/5$ for $v\ge\sqrt{(r-i)/(Q-r)}$, by the upper polynomial bound on $\arctan v$ and the complementary angle. To upper bound $\delta(F,b)$ use $Z_i/\sqrt{1-Z_i^2}\ge\arcsin Z_b$ and $1.57<\pi/2$. We use $\pi<22/7$ in the price and $F\le(n-1)^2(j-b_0)$. To bound $MN/(4N+5M)$ on $0\le F\le F_*=h^2(j-b_0)$, use its endpoint value at $F_*$ whenever its derivative there is nonnegative. The function is concave as a function of $F$. Indeed for every $s\ge0$ it satisfies
 $$
- w(f(b,c,Q)-p')\ge M(F)\delta(b)(\pi-\beta)
+ \frac{MN}{4N+5M}\le \frac{4s^2 M+5N}{(4s+5)^2},
+$$
+with equality at $s=N/M$ by completing the square. If the derivative at $F_*$ is negative then $\eta<0$. Use the affine upper bound with $s=\sqrt{-5(K-1)\eta/(4\nu)}$ rounded down. Its slope is nonpositive, so evaluate it at zero. For the other branch bounding $\delta(F,b)$ replace $M$ by $M(F_*)$.
+
+All these root evaluations are rounded down at spacing $10^{-16}$, taking reciprocals for upper bounds. The checker verifies
+$$
+ w(f(b,c,Q)-p')\ge \delta(F,b)(\pi-\beta)
 $$
 by squaring with positive left side. Hence the same test covers non-transition flags when needed.
 

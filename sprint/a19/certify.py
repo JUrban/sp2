@@ -44,7 +44,7 @@ def verify(n, config=None):
     if not __debug__: raise RuntimeError("Enable assertions")
     R,H,K,e,p,mu,nu,li,J,M=map(rat,config or CONFIG[n])
     d,b,c,a=[Q(2*j,j+1) for j in range(n-3,n+1)]
-    assert a<H<2 and c<H and b<R<H and 0<p<1 and mu>0 and nu>=0 and K>1
+    assert a<H<2 and c<H and b<R<H and 0<p<1 and mu>0 and nu>0 and K>1
     assert H<=J<2 and M>=0
     minimum_slope(n,Fraction(str(R)),Fraction(str(J)))
     if n==6:

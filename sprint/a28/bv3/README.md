@@ -66,6 +66,43 @@ $$
 $$
 This strengthens the previous site-average inequality to $E[W^2-NW+(1+A_1)V]\le0$. Substitute $W^2\ge 2NW-N^2$ to conclude $E[W+\gamma V]\le N$ with $\gamma=(1+A_1)/N$, also valid for $N$ rounded upward before the substitution. For these charges the radial checker takes the lower tangent of $(1+\gamma)v^{-k}e^{s_0v/2}$ and subtracts the upper secant of $\gamma v^{-2k}e^{s_0v/2}$, both convex before subtraction.
 
+For an optional rational tangent ratio $r>1/2$, substitute $W^2\ge 2rNW-r^2N^2$. The new weight is $[(2r-1)q+\gamma q(1-q)]/r^2$ for $q=v^{-k}$. The checker implements this by replacing the pair $(N,\gamma)$ by $(Nr^2/(2r-1),\gamma/(2r-1))$ after sorting the original cutoffs. The harmonic-only special case takes $G_k=B=0$, so $F$ vanishes and $N=1+A_1$ before rounding.
+
+A further correction can retain a guaranteed part of the triple-kernel term. Fix a retained root $i$. For the positive semidefinite matrix $K_{j\ell}=F(x_{ij},x_{i\ell},x_{j\ell})$ let $s_i=1$ and $s_j=q_j$ for $j\ne i$. Conditional on retaining $i$, the expected quadratic form on retention indicators is
+$$
+ s^tKs+\sum_{j\ne i}q_j(1-q_j)K_{jj}
+ \ge \sum_{j\ne i}q_j(1-q_j) f(x_{ij}),\qquad f(x)=F(x,x,1).
+$$
+Multiplying by $q_i$, summing over $i$ and combining the two orders of a pair allows $p(x)$ in the weighted wedge sum to be replaced by $p(x)-[1-(q_i+q_j)/2]f(x)$. The diagonal $f(x)\ge0$ by the same kernel positivity. Hence missing edges still need only the old sign on $p$. For complete triangles divide lengths by their minimum. After extracting the common positive power of that minimum in the cyclic sum, the adjusted terms are largest at minimum length one since the $q_i$ decrease with scale. With $1,U,V$ as before, put $h=\max(\deg p,\deg f)$. Clear the extra factor $2(UV)^{2k}$ in each term. At side $d$ opposite adjacent lengths $a,b$ the adjusted expression before the previous homogeneous transform is
+$$
+   2(UV)^{2k}(p-f)+d^{2k}(a^{2k}+b^{2k})f .
+$$
+Use positive common denominators and the same exact rectangle check with an outer endpoint on a $2^{-18}$ grid and degrees $4h+6k,3h+4k$.
+
+If a witness specifies a shift $\lambda\in[0,1]$, replace $s_i=1$ by $s'_i=1-\lambda(1-q_i)$ only in the positive semidefinite quadratic form. All other coordinates are unchanged. The additional lower bound from $s^tKs-(s')^tKs'$ is exactly
+$$
+   [1-(s'_i)^2]F(1,1,1)+2\lambda(1-q_i)\sum_{j\ne i}q_jF(1,x_{ij},x_{ij}).
+$$
+Since $1-(s'_i)^2\ge(2\lambda-\lambda^2)(1-q_i)$, multiplying by $q_i$ and summing adds $(2\lambda-\lambda^2)F(1,1,1)/N$ to $\gamma$. Symmetrizing the other term replaces $f(x)$ by $F(x,x,1)+2\lambda F(1,x,x)$. The checker proves positivity of this shifted polynomial by Sturm on $[-1,c]$ before using it in the same argument. With `discard_diagonal` it drops the verified nonnegative pair correction but retains the gain in $\gamma$. In mixed files ordinary unweighted caps use the original proof unchanged. The $F(1,1,1)$ used in $\gamma$ is the unshifted diagonal at one.
+
+
+## Joint angular and BV3 sign
+
+For the optional [a02 joint argument](../../a02/bv3/JOINT.md) let $A_{\rm sh}$ denote the short angular polynomial, $B_{\rm sh}=A_{\rm sh}(1)$, $h$ the amplitude and $C$ the origin cost. One weighted cap of cost $D$ can consume a part of the angular distinct-neighbor sum. Denote its ordered wedge sum by $U$ after any diagonal correction. The local inequality reads
+$$
+ U\ge W^2-NW+N\gamma V
+   \ge (2r-1)NW-r^2N^2+N\gamma V.
+$$
+The weighted radial charge at this site is therefore at most $D+D U/(r^2N^2)$. In this case only the **combined** angular and BV3 sum is asserted nonpositive.
+
+For squared distance $v$ write $\Phi(v)=\phi(v-1)$ and $g(v)=h e^{-\Phi(v)}$. Require $T$ no larger than the short cutoff, and impose $T\Phi(T)\le k(T-1)$. Since $\Phi(1)=0$ and $\Phi$ is convex, this implies $\Phi(v)\le k(v-1)/T\le k\log v$ for $1\le v\le T$. Consequently $g(v)\ge hq(v)$. The ordered angular term at such a pair is $C g(a)g(b) A_{\rm sh}(x)/B_{\rm sh}^2$.
+
+Let $R_*$ be the largest supported squared distance. Check $0<z<1-T/2$, $2(1-z)>R_*$ and $\lambda\ge0$ with $\lambda D B_{\rm sh}^2\le C h^2 r^2 N^2$. Replace the usual missing-edge sign by $p<0$ on $[z,1/2]$ and $p+\lambda A_{\rm sh}<0$ on $[-1,z]$. For $x\le z$ the opposite squared side is at least $2\sqrt{ab}(1-z)>R_*$. Neither of the other two centers contributes to this triangle in either sum. Since $A_{\rm sh}<0$, the combined contribution for this ordering is at most
+$$
+ \frac D{r^2N^2} q(a)q(b)\,[p(x)+\lambda A_{\rm sh}(x)]\le0 .
+$$
+Each such triangle can be removed entirely. All other triangles satisfy the usual separate sign checks. Independent charges on the nested shells keep their own inequalities.
+
 ## Independent checks on each cap
 
 The checker reads both significands and binary exponents directly as rationals, checks nonnegativity of the $a_j$ and proves positive definiteness by all leading principal determinants of the original $B,G_k$. It constructs the full three-variable polynomial by the binomial series
@@ -109,3 +146,5 @@ taskset -c 18 venv/bin/python sprint/a09/strong/strong_verifier.py 9 10 11 12
 ```
 
 I found no mathematical error in the mean-degree inequality or its use as a charge. In the first verifier revision, C read matrix rows as a flat array and parsed arbitrary hexadecimal significands, while Python used nested rows and binary64 hex conversion. I recommended explicit shape and canonical hex checks. The author's revision `a3dd85c` added them. The supplied entries already met these requirements. The C checker's temporary changes to $b_{00},b_{01}$ leave both $L$ and the $G_k$ unchanged. Its auxiliary numerical degree estimate plays no role. The independent computation uses the original $B$ throughout and bypasses the C checker altogether.
+
+An intermediate a19 revision also called the new optional diagonal argument on imported polynomial routines from a09 and a06 with incompatible signatures. I notified all three authors. The guard in `7af0e0e` and the local a09 dependencies in `e975afc` addressed that replay issue. It concerned module selection and did not change the mathematical inequalities.

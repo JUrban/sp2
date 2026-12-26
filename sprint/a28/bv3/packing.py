@@ -7,7 +7,7 @@ import json
 import sys
 
 from flint import fmpq as Q, fmpq_poly as Polynomial, fmpz_poly, arb, arb_poly, ctx
-from independent import path_for, dimensions, CERTS, X, check, gegen, strictly_positive
+from independent import path_for, dimensions, CERTS, X, check, gegen, strictly_positive, parse
 
 ONE = Q(1)
 HALF = Q(1,2)
@@ -16,29 +16,6 @@ HALF = Q(1,2)
 def rational(text):
     x = Fraction(text)
     return Q(x.numerator,x.denominator)
-
-
-def parse(w):
-    n = w["n"]
-    if "knots" not in w or "phi" not in w or "gegenbauer" not in w:
-        tree = "compact_profiles_20261212" if n<=12 or n==16 else "two_shells_20261225"
-        path = CERTS.parents[3]/"external/alexlegeartis_SpherePackings/research"/tree/f"certificates/d{n}.json"
-        source = json.loads(path.read_text())
-        assert source['dimension']==n
-        w = {**source,**w}
-    r,y,c,l,d = [list(map(Q,w[key])) for key in ('knots','phi','gegenbauer','between','long')]
-    assert len(r)==len(y) and 0==r[0]<r[-1]<1 and y[0]==0
-    assert len(d)==len(l)>=len(c)>1 and c[0]==1
-    assert min(c)>=0 and min(d)>=0
-    c.extend([Q(0)]*(len(l)-len(c)))
-    assert all(a*z>=b*b for a,b,z in zip(c,l,d))
-    r = [x+1 for x in r]
-    assert all(a<b for a,b in zip(r,r[1:]))
-    slopes = [(y[j+1]-y[j])/(r[j+1]-r[j]) for j in range(len(r)-1)]
-    assert slopes==sorted(slopes) and slopes[0]>=0
-    j = w['split']
-    assert type(j) is int and 0<j<len(r)-1
-    return (r,y,slopes,r[j]),(c,l,d)
 
 
 def model(n,coeffs):

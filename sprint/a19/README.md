@@ -168,6 +168,15 @@ $$
  +\tfrac12\max_{D\in\{D_-,D_+\}}(KP_*\rho-\mu(1-ne))D.
 $$
 
+### Constant multiplier version
+
+For clarity, the unweighted specialization used in [Astra 05's seven-dimensional proof](../a05/dihedral.md) also follows immediately from §1 and the beginning of §3. For $\nu=0$, bound $(g_i g_j z)_+\le\lambda_i\lambda_j/(2t)$ without subtracting any off-diagonal entries. Using $\sum_{i<j}\lambda_i\lambda_j\le n/(2(n+1))$ gives at each short vertex the upper mean
+$$
+ p+\mu C_*(q),\qquad C_*(q)=\frac1{2(n+1)}
+ \left(-\frac{(1-ne)n^2}q+\frac{Kn}{2-q}(1-z_0/Z(q))_+\right).
+$$
+This holds in every dimension $n\ge3$ whenever $K>1$, $e\ge\gamma^3/(3(1-\gamma^2))$ and $ne<1$.
+
 ## 4. Checking the exterior contributions
 
 The comparison fraction is nondecreasing in each argument, and jointly convex up to $J$ by the [three-radius proof](../../flags/README.md) and **minimum_slope**. We use [the earlier lower evaluator](../a02/certify.py) only with $b<R$. Its six-dimensional kernel when $c>R$ still obeys the required convexity up to $J$. In the notation of [§4 there](../a02/README.md), $S\ge\sum_{i=1}^4(R-s_i)/(J-s_i)>2$ and $\dot S\ge-7/4$, so $S^2-S+\dot S>0$. Its 20 Jensen intervals and degree-two truncation are unchanged.

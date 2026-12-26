@@ -19,7 +19,7 @@ def setup(row):
     k,lam=info['power'],Q(info['self_shift'])
     a=list(map(Q,row['a']))
     p,f,c,t,N,A=cap_data(info['cap'],k,lam,Q(row['scale']),a)
-    return dict(p=cheb(p),f=cheb(f),t=approx(t),N=approx(N),k=k,M=approx(Q(row['M'])),
+    return dict(p=cheb(p),f=cheb(f),t=approx(t),N=approx(N),k=k,M=approx(Q(row.get('M',str(N)))),
                 a=np.array([1.]+list(map(approx,a))))
 
 def fit(case,B,order=15,deg=22,show=False,extra=0.,mix=0.,out_slack=0.):

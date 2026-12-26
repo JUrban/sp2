@@ -75,3 +75,15 @@ python -B fit_layer.py /tmp/l2.json --index 2 1.475 1.478 1.482 1.487 1.493 1.50
 python -B fit_layer.py /tmp/l3.json --index 3 1.372 1.375 1.381 1.39 1.4 1.412 1.425 1.43 1.445
 python -B assemble.py /tmp/layers.json /tmp/l?.json --prices four.json --adjust 1
 ~~~
+
+## Reduced prices after the angular fit
+
+[The sharper witness](sharp.json) lowers the bound to **0.022811620841728**. For fixed polynomials the full budget on each interval is often unnecessary. For each cap expand the univariate pair polynomial (p) on the cosine interval in a local variable from (-1) to (1). The constant coefficient plus the sum of absolute values of the other coefficients bounds the polynomial above. Take the maximum across the active caps, round up, truncate below at zero and cap it by the old price. The old sign check justifies that last operation. [envelope.py](envelope.py) reduces the number of positive entries from 539 to 286. The [first](sharp-primary.log) and [second](sharp-independent.log) verifiers both recheck all signs from the new witness.
+
+~~~sh
+cd followup/solo16
+python -B check_mid.py sharp.json
+python -B cross_mid.py sharp.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B envelope.py /tmp/initial.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B assemble.py /tmp/updated.json --prices /tmp/initial.json --adjust 1
+~~~

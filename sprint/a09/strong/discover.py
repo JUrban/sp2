@@ -183,7 +183,7 @@ class BV:
             print(it,'new',len(new),vmax,'pairs',len(x),vo,'total',round(time.time()-start,1),flush=True)
             tx=np.unique(np.vstack([tx[y>2e-5],new]),axis=0)
             np.savez(out,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
-            if vmax<-self.tm*.5 and vo<-self.pm*.5:
+            if vmax<-self.tm*.03 and vo<-self.pm*.5:
                 w=export(out+'.npz',out+'.json')
                 check_pair(w)
                 Path(out+".tmp").write_text(triple_input(w))

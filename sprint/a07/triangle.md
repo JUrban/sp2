@@ -30,3 +30,33 @@ $$
  2\max(2z,1-z)+2z+z^2\ge n+(1+4z-n)^2.
 $$
 For the last inequality the difference is continuous and concave on each piece cut at $0,1/4,1/3,1/2,3/4,1$. Its values at these endpoints are $1,1/16,0,1/4,17/16,2$. This contradicts the strict inequality and finishes the proof.
+
+## The sharp disk threshold for three gaps below one
+
+For any triple with **all three projected gaps strictly below one**, write $a\le b\le c$ for their squares and $T=a+b+c$. We have
+$$
+ 2T+c\ge6,\qquad R_{\rm enc}^2>9/32,
+$$
+where $R_{\rm enc}$ is the radius of the smallest enclosing disk. Both constants are sharp as limits. In particular a triple in an open disk of radius $3/(4\sqrt2)$ always has a pair of distance at least one. This improves the [sum-of-squares lemma](../../geometry/weak-triples.md) in the all-short case.
+
+Let $d_i$ be one minus the corresponding projected square, and set $d=\min d_i=1-c>0$. We prove $\delta=1-2\sum_i d_i\ge d$, the first inequality above. For differing frames the same rotated-layer estimate gives $3+\sum d_i\le13/4$, so $\delta\ge1/2>d$.
+
+Otherwise take common coordinates and use the rows $a_{ij}$ and maxima $m_i$ as above. Write $S_i=\sum_j a_{ij}$ and $Q_i=\sum_j a_{ij}^2$. We have $Q_i\ge2m_i+d_i$, so $m_i>0$ and
+$$
+ \delta\ \ge\ \sum_i(S_i-2-2d_i)\ \ge\
+ \sum_i(1/m_i-2)d_i+\sum_{i,j}a_{ij}(1-a_{ij}/m_i).
+$$
+All terms on the right are nonnegative. Suppose $\delta<d$. Then $7\delta<1$ since $6d\le1-\delta$. Also $\sum_i 1/m_i<7$, so $\sum_i m_i>9/7$.
+
+Call an entry large if it exceeds half its row maximum. Each row has at least five large entries. Otherwise the large entries contribute at most $4m_i^2\le2m_i$ to $Q_i$, and the small ones at most $m_i\delta$ because $a_{ij}^2\le m_i a_{ij}(1-a_{ij}/m_i)$ for them. This contradicts $Q_i\ge2m_i+d_i$. Thus one of the seven columns has all three entries large. There $m_i-a_{ij}\le2a_{ij}(1-a_{ij}/m_i)$, so that column sums to more than $9/7-2\delta>1$, again impossible.
+
+The triangle is acute since $T\ge5/2>2c$. Its squared circumradius equals
+$$
+ R_{\rm enc}^2=\frac{abc}{4ab-(a+b-c)^2}
+ \ge\frac{(T-c)^2}{4(2T-3c)},
+$$
+using $ab\le(a+b)^2/4$. The last quantity exceeds $9/32$ since
+$$8(T-c)^2-9(2T-3c)=3(2T+c-6)+8(T-c-3/2)^2>0,$$
+with the square strictly positive as $T\ge5/2$ and $c<1$.
+
+For sharpness take the same three shifts used in the [equilateral example](README.md), replacing their last coordinates by $0,1/2-\epsilon,-1/2+\epsilon$ respectively. The three required projected squares are twice $3/4+\epsilon-\epsilon^2$ and once $1-4\epsilon^2$. For sufficiently small $\epsilon>0$ they define an acute triangle with all sides below one. The two displayed inequalities tend to equality as $\epsilon\downarrow0$.

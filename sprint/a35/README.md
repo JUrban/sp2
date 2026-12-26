@@ -4,14 +4,14 @@ These are upper bounds for the occupied volume fraction of arbitrary equal-ball 
 
 ## Results and sources
 
-The [merged CSV](results.csv) gives **62,537 strict upper bounds**, one in every dimension 3000 through 65536. The stabilizer has one row through 13999 and two rows from 14000 through 65536. Every printed entry is smaller than the corresponding [two-row block table](../lead/paths/results.csv) at commit `de9e87b`. This comparison is specific to those choices and methods. It makes no claim to a sharp density or a comparison with every other finite bound. In particular there are also [multiplier searches](../a36/README.md).
+The [merged CSV](results.csv) gives **62,537 strict upper bounds**, one in every dimension 3000 through 65536. The stabilizer has one row through 13999 and two rows from 14000 through 65536. Every printed endpoint improves the corresponding [two-row block table](../lead/paths/results.csv) at commit `de9e87b` by a factor exceeding **1.76**. The smallest factor is about 1.76559 at dimension 3157. The largest is about 555.69 at dimension 65536. This comparison is specific to those choices and methods. It makes no claim to a sharp density or a comparison with every other finite bound. In particular there are also [multiplier searches](../a36/README.md).
 
 The [three-row block table by itself](blocks.jsonl) beats the two-row block table in all 51,537 dimensions from 14000 to 65536. The [comparison log](compare.log) reports both that comparison and the representative singleton bounds. We further control logarithmic radial averaging by sparse graph moments, including a lower bound for the squared matrix coefficient at the chosen angle. That method works with either number of rows.
 
 | Field `source` | Proof | Certificate | Entries selected |
 |---|---|---|---:|
-| `blocks` | [Three-row interpolation](blocks.md) with the uniform radial factor | [blocks.jsonl](blocks.jsonl) | 48,600 |
-| `radial_blocks` | [Interpolation of the angular and radial tests](radial_blocks.md) | [radial_blocks.jsonl](radial_blocks.jsonl) | 13,920 |
+| `blocks` | [Three-row interpolation](blocks.md) with the uniform radial factor | [blocks.jsonl](blocks.jsonl) | 44,531 |
+| `radial_blocks` | [Interpolation of the angular and radial tests](radial_blocks.md) | [radial_blocks.jsonl](radial_blocks.jsonl) | 17,989 |
 | `radial` | [Sparse Casimir tests](radial.md) | [radial.json](radial.json) | 17 |
 
 For selected dimensions the radial test has direct comparisons with the same argument applied to a two-row trial. Numbers below are strict upper endpoints and use decimal scientific notation.
@@ -25,7 +25,7 @@ For selected dimensions the radial test has direct comparisons with the same arg
 
 ## Replay
 
-Run from the root of this repository with NumPy, SciPy, python-flint and a C++ compiler. Keep assertions enabled.
+Run from the root of this repository and keep assertions enabled. We used Python 3.12.3, NumPy 2.5.5, SciPy 1.18.1, python-flint 0.9.0 and g++ 13.3.0 on x86-64.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
@@ -35,7 +35,9 @@ taskset -c 8 venv/bin/python sprint/a35/replay.py
 
 The [replay](replay.py) checks the witnesses and the merged CSV. Append `--dimension 65536` to check only the printed bound for that dimension, or replace 65536 by any integer from 3000 through 65536. Use `--only` followed by a source name for one family. Additional choices are `audit` for the [small formula checks](audit.py), and `witnesses` for four [unweighted trials](witnesses.json) that motivated the later work. Use `--assemble` for a quick reconstruction from saved intervals and singleton values, skipping verification of the certificates. The [assembly log](assembly.log) shows the comparison and counts. Use `--write` to rewrite the merged CSV.
 
-The C++ helper, NumPy and SciPy **propose** integer weights. No floating-point estimates, eigensolver claims or optimality assumptions enter the proofs. For the unweighted case the [directed check](check.py) uses the parameters $n,k,m$ and a nonnegative integer map $v$. The radial tests add two signed integer maps, with separate bounds on rounding errors. All certified checks use integer arithmetic and Python-FLINT Arb. The singletons in `radial.py` and `check.py` can also be replayed by appending a dimension to the script command.
+We rechecked the block certificates in sections with the same endpoint verification routines used by [section.py](section.py). We [matched every final record](recheck.log) to the exact rechecked lines, covering 170 three-row blocks from 14000 through 65536 and 429 radial blocks from 3000 through 21000. The [singleton replays](radial.log) and [unweighted checks](witnesses.log) ran separately. We then verified the final scalar interpolation conditions and reconstructed all entries with `--assemble`. The unqualified replay command above runs the checks together.
+
+The C++ helper, NumPy and SciPy **propose** integer weights. No floating-point estimates, eigensolver claims or optimality assumptions enter the proofs. For the unweighted case the [directed check](check.py) uses the parameters $n,k,m$ and a nonnegative integer map $v$. The radial tests add two signed integer maps, with separate bounds on rounding errors. All certified checks use integer arithmetic and Python-FLINT Arb. The certificate files store the numerical recipe and directed enclosures. If floating-point implementations differ, the verifier accepts a regenerated trial only if it meets the recorded inequalities. The singletons in `radial.py` and `check.py` can also be replayed by appending a dimension to the script command.
 
 ## Formulas for the check
 

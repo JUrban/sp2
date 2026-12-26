@@ -101,6 +101,8 @@ def main():
     baseline=prior()
     missing=summarize({n:r[0] for n,r in table.items()},baseline)
     assert not missing
+    assert all(Decimal(upper)*44 < baseline[n]*25 for n,(upper,_) in table.items())
+    print("strict factor above 1.76 throughout")
     rows=[["dimension","upper","source"]]+[[str(n),*row] for n,row in table.items()]
     if options.write:
         with (HERE/"results.csv").open("w") as f:csv.writer(f,lineterminator="\n").writerows(rows)

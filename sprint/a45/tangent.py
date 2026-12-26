@@ -44,9 +44,9 @@ def S(d,w):
         -h*(R2-h*h).sqrt()/48*(33*R2**2-26*R2*h**2+8*h**4))
 
 def check():
-    rows=json.loads((here/'tangent2.json').read_text())
+    rows=json.loads((here/'small.json').read_text())
     assert len(rows)==9
-    mark=[(a,0,b,p) for a,b,p in markprices[:-1]]+[(markprices[-1][0],0,breaks[1],160)]+[(lo,j,hi,160) for lo,j,hi in dom[2:4]]
+    mark=[(lo,j,hi,p) for p in (90,270) for lo,j,hi in dom[1:4]]
     for k,row in enumerate(rows):
         marked=k<6
         deg=6 if marked else 0
@@ -64,11 +64,12 @@ def check():
             intercept+=n*r
         else:intercept+=r
         for i,(lo,j,hi) in enumerate(dom):
-            if not marked and i in (1,2,3):continue
+            if not marked and i in (1,2,3) and k!=6:continue
             v=ph[j]
             polys=[sum(q*f for q,f in zip(c,v)) for c in cc]
             polys[0]-=Ds[j]
             if not marked and i==0:polys[0]-=r+Q(2,100)*(X-2)
+            if not marked and i in (1,2,3):polys[0]+=Q(1200,10**6)
             if marked:
                 u=cosine(mark[k][2],hi)
                 args=[(-1,u,Q(0))]
@@ -86,5 +87,5 @@ def check():
                 for a,b in intervals(lo,hi,48):
                     assert min(bernpolys([sum(polys)-r-cap(a,b)],a,b,6).entries())>=0
         print('count',k,float(intercept))
-        assert intercept>Q([2510,2790,2980,2640,2620,2860,1475,365,986][k],10**6)
+        assert intercept>Q([1553,1399,1534,4178,4517,4932,1475,365,986][k],10**6)
 if __name__=='__main__':check()

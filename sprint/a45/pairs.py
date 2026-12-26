@@ -3,6 +3,7 @@ Integer Bernstein subdivision adapted from a31/pairs.py.
 """
 from common import *
 import numpy as np
+from itertools import product
 S=10**14
 pi=arb.pi()
 def floor(x):
@@ -35,7 +36,7 @@ def dd(d0,d1,e,u):
     if C<=y*y:return arb(0)
     assert C>y*y
     return pi**2/4*(C*C*C.sqrt()*8/15-C*C*y+2*C*y**3/3-y**5/5)
-def root(box,j,k,offset):
+def root(box,j,k,offset,law=False):
     # coefficients rounded UP at scale S
     (d,D),(e,E),(u,U)=box
     Y=bernpolys(ph[j],d,D,3)
@@ -43,6 +44,11 @@ def root(box,j,k,offset):
     H=sum(hs[j:])+offset
     arr=[(Y*m*Z.transpose()).entries() for m in As]
     C=bernpolys([*G,H],u,U,24)*Mat(arr+[[Q(1)]*16])
+    if law:
+        h=X-Q(1,2)
+        l=Q(315,10000)+Q(4,5)*h
+        D0=[(a+b-4)/4 for a,b in product([d+(D-d)*i/3 for i in range(4)], [e+(E-e)*i/3 for i in range(4)])]
+        C+=bernpolys([l*(x-h) for x in D0],u,U,24)
     L=[int((v*S).ceil()) for v in C.entries()]
     assert max(map(abs,L))<2**60
     return np.array(L,dtype=np.int64).reshape(25,4,4).transpose(1,2,0)
@@ -77,9 +83,9 @@ def bound(X,box,target):
     for arr in (M,N,J):
         assert arr.min()>-2**55 and arr.max()<2**55
     return (X-M[:,None,None]-N[None,:,None]-J[None,None,:]).max()+T<=V
-def check(box,j,lo,hi,p,depth=72,k=0,offset=Poly()):
+def check(box,j,lo,hi,p,depth=72,k=0,offset=Poly(),law=False):
     assert j>=k and 0<=p<=400
-    Y=root(box,j,k,offset)
+    Y=root(box,j,k,offset,law)
     def cosine(d,e,t):
         return (d*d+e*e-t*t)/(2*d*e)
     seen=0
@@ -104,13 +110,16 @@ def check(box,j,lo,hi,p,depth=72,k=0,offset=Poly()):
 def all_pairs():
     near=(Q(2),A)
     med=[(A,breaks[1]),(breaks[1],breaks[2]),(breaks[2],B)]
-    for a,b,v in [(-100,-91,50),(-91,-87,4),(22,25,5),(25,30,18),(30,49,45),(49,50,0)]:
-        offset=Poly() if v else (Q(1,2)-X)*Q(4,1000)
-        check((near,near,(Q(a,100),Q(b,100))),0,None,None,v,offset=offset)
-    for x,y,p in markprices:
-        check((near,near,(Q(36,100),Q(51,100))),0,x,y,2*p+45)
-        for j,d in enumerate(med):
-            check((d,near,(Q(30,100),Q(58,100))),j,x,None,3*Q(p)/2)
-            for k,e in enumerate(med[:j+1]):
-                check((d,e,(Q(31,100),Q(62,100))),j,x,None,p,k=k)
+    for a,b,v in [(-100,-91,50),(-91,-87,4),(20,22,Q(6,10)),(22,25,Q(56,10)),(25,26,Q(189,10)),(26,30,20),(30,48,55),
+                  (48,49,45),(49,50,0),(50,51,0)]:
+        offset=Poly()
+        if a==48:offset=(Q(1,2)-X)*Q(7,10000)
+        if a==49:offset=(Q(1,2)-X)*Q(47,10000)
+        if a==50:offset=(X-Q(1,2))/1000
+        check((near,near,(Q(a,100),Q(b,100))),0,None,None,v,offset=offset,law=(a==50))
+    check((near,near,(Q(36,100),Q(51,100))),0,A,B,239)
+    for j,d in enumerate(med):
+        check((d,near,(Q(31,100),Q(58,100))),j,A,None,135)
+        for k,e in enumerate(med[:j+1]):
+            check((d,e,(Q(31,100),Q(62,100))),j,A,None,90,k=k)
 if __name__=='__main__':all_pairs()

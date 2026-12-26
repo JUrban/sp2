@@ -2,7 +2,6 @@
 """Additional near-neighbor angular inequality in dimension six."""
 from common import *
 import numpy as np
-from itertools import combinations_with_replacement
 from pairs import split
 
 def chebyshev(d):
@@ -69,7 +68,7 @@ def read(path):
 def angleprices():
     return [(Q(a,100),Q(b,100),v) for a,b,v in [
         (-100,-91,50),(-91,-87,4),(-87,22,0),(22,25,5),(25,30,18),(30,49,45),(49,50,0),(50,51,0)]]
-def pairbound(poly,w,eps=Q(1,1000)):
+def pairbound(poly,w,eps=Q(2,10000)):
     for a,b,v in angleprices():
         if a==Q(49,100):v=4000*(Q(1,2)-X)
         if a==Q(1,2):v=1000*(X-Q(1,2))
@@ -88,12 +87,12 @@ def roots():
 def low(a,b):
     if a>=Q(1,2):return 1000*(a-Q(1,2))
     if a>=Q(3,10):return min(45,4000*(Q(1,2)-b))
-    if a>=Q(1,4):return 18
-    if a>=Q(22,100):return 5
+    if a>=Q(1,4):return min(18,4000*(Q(1,2)-b))
+    if a>=Q(22,100):return min(5,4000*(Q(1,2)-b))
     if b<=Q(-91,100):return 50
     if b<=Q(-87,100):return 4
     return 0
-def triplebound(T,w,eps=Q(5,10000),bonus=Q(0)):
+def triplebound(T,w,eps=Q(4,10000),bonus=Q(0)):
     V=add(T,li())
     S=10**7
     seen=0
@@ -121,13 +120,13 @@ def check(path):
     params,T,poly,c,r=read(path)
     n=params['n']
     w=Q(params['w'])
-    assert 0<=w<=1
+    assert w==Q(3,5) and len(params["F"])==7 and len(params["g"])==14
     pairbound(poly,w)
-    eps=Q(5,10000)
+    eps=Q(4,10000)
     assert n==79
-    for i,floor in [(78,2038),(79,2147)]:
-        assert comb(i,2)*(r-Q(1,1000))-c*i-comb(i,3)*eps>floor
-    print('gain',float(comb(n,2)*(r-Q(1,1000))-c*n-comb(n,3)*eps))
+    for i,floor in [(75,1727),(76,1829),(77,1933),(78,2038),(79,2157)]:
+        assert comb(i,2)*(r-Q(2,10000))-c*i-comb(i,3)*eps>floor
+    print('gain',float(comb(n,2)*(r-Q(2,10000))-c*n-comb(n,3)*eps))
     triplebound(T,w/(n-2),eps,Q(31,100))
 if __name__=='__main__':
     import sys

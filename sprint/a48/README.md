@@ -6,7 +6,7 @@
 
 **Incomplete subsets.** [At least 37 of the 40 prescribed neighbors in a nonempty subset suffice at tolerance $10^{-80}$](cross.md) in dimension five. The three omissions may be arbitrary. A separate [explicit argument for the general omission theorem](arbitrary.md) allows 36, 66 or 118 prescribed neighbors in dimensions five, six and seven respectively at tolerance $10^{-3000}$. The explicit defect bounds above are independent of this last argument.
 
-**Five arbitrary omissions.** At zero tolerance in dimension five, [35 prescribed contacts force the entire selected subset into a unique lattice](align5.md). Five omissions already admit a periodic example with **no** injective assignment of all sites to nearest lattice positions. Thus four is optimal for the nearest assignment method. The density question with five omissions remains open.
+**Five arbitrary omissions.** At zero tolerance in dimension five, [35 prescribed contacts force the entire selected subset into a unique lattice](align5.md). Five omissions already admit a periodic example with **no** injective assignment of all sites to nearest lattice positions. Thus four is optimal for the nearest assignment method. [Sharp density and periodic uniqueness follow at 35 neighbors](outside.md) if every remaining site has at least 17 contacts in the selected subset, in particular if the subset is the whole packing. Both conclusions persist at some positive tolerance. The 17 is optimal for containment. The general density question with five omissions remains open.
 
 ## Scope
 

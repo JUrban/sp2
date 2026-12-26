@@ -169,3 +169,9 @@ taskset -c 4 ../../../venv/bin/python -B jsearch.py 9 work/start.npz work/wide .
 ~~~
 
 [The radial exchange](hybrid.py) fits the wide cutoffs, the coupled steps and the angular amplitudes together. The angular budget uses a linear lower tangent to the squared mean amplitude during optimization. The verifier checks the actual squared amplitude. [Pruning](prune.py) removes numerically inactive terms and reruns the checks before replacing any witness. The sign and density checks use the final coefficients independently of the search routines, all floating-point optimization tolerances and every sampled constraint.
+
+[Campaign fitting](campaign.py) reruns the LP on several wide entries. It can reuse a [strict triple margin](upgrade.py) by rescaling the \(G_k\) and \(a_k\) by a positive factor \(\beta\). Given a proposed margin \(3t\), put \(h_0=1+2b_{01}+b_{11}\) and choose new entries
+\[
+ b'_{11}=\beta t,\qquad b'_{01}=\tfrac12(\beta(h_0-t)-1),\qquad b'_{00}>(b'_{01})^2/b'_{11}.
+\]
+Before rounding, the entire pair polynomial and its diagonal scale by \(\beta\). Scale the joint angular coefficient by the same factor. Taking \(\beta=((h_0-t)^2+4t(N-1-b_{00}))^{-1/2}\) minimizes the limiting new denominator as \(b'_{00}\) decreases to the positive semidefinite threshold. This formula only generates candidates. Replay checks all matrices, the triple margin, the resulting pair signs and the radial costs directly.

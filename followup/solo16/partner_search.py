@@ -260,8 +260,8 @@ def export(src,dest,T,terms,unit=10**16):
 
 if __name__=="__main__":
     d,p,k,m=map(int,sys.argv[1:5]); T=Fraction(sys.argv[5])
-    u=tuple(map(int,sys.argv[7:]))
-    t=min(T,Fraction(1,5))
-    mod=Model(float(T),p,k,d,us=u)
+    u=tuple(map(int,sys.argv[8:]))
+    t=[Fraction(v) for v in sys.argv[7].split(',')]
+    mod=Model(float(T),p,k,d,taus=list(map(float,t)),us=u)
     run(mod,m,sys.argv[6])
-    export(sys.argv[6]+'.npz',sys.argv[6]+'.json',T,[(t,v) for v in u])
+    export(sys.argv[6]+'.npz',sys.argv[6]+'.json',T,[(a,v) for a in t for v in u])

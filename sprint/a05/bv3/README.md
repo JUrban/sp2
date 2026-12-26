@@ -1,0 +1,33 @@
+# Weighted BV3 for dimensions 20–23
+
+These occupied-volume bounds apply to arbitrary packings of congruent balls.
+
+| Dimension | Strict upper bound | Replay |
+|---|---|---|
+| 20 | 0.0065298428715704 | [log](replay20.log) |
+| 21 | 0.0047731647357505 | [log](replay21.log) |
+
+Run the following command at the project root with assertions enabled, python-flint and a C11 compiler.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 12 venv/bin/python -B sprint/a05/bv3/replay_bv3.py 20 21
+~~~
+
+[The replay](replay_bv3.py) calls the [combined checker](../../a06/bv3/strong_verifier.py) on the local witnesses. No numerical optimizer is involved. The source caps are the [refitted counts](../../a06/bv3/README.md) with exponent zero. The additional cap uses the [power-weighted proof](../../a19/bv3/README.md), with exponent one. Each cap has its own cost. The radial polynomial and the amplitude are refitted together.
+
+## Why the weights work
+
+Use unit minimum distance. For a cap parameter \(c\), the squared cutoff is \(T=1/(2-2c)\). At each site retain each neighbor at squared distance \(v<T\) independently with probability \(1/v\). The angle cosines between retained directions are at most \(c\). Apply the [BV3 inequality](../../a09/strong/README.md) to the random retained set. The expected ordered pair sum of its polynomial \(p\) dominates \(W^2-NW\), where \(W\) is the local weighted count and \(N\) the certified endpoint. The inequality uses the second moment bound \(\mathbb E M^2\ge(\mathbb E M)^2\) for the random degree \(M\).
+
+If the opposite squared side exceeds or equals \(T\), its cosine is at most \(1/2\), so the term is nonpositive. Otherwise the three squared sides \(a,b,d\) are in the graph. The three angle contributions including both orders sum to
+\[
+  \frac{2}{abd}\left(a p(x_a)+b p(x_b)+d p(x_d)\right),
+  \qquad x_a=\frac{b+d-a}{2\sqrt{bd}},
+\]
+and similarly for \(x_b,x_d\). The bivariate integer sign check in the power-weighted proof shows this is nonpositive for all such triangles. The average of \(W^2-NW\) is therefore nonpositive. By Cauchy the average \(W\) is at most \(N\). This allows \(D/(Nv)\) for each pair in the cap at total cost \(D\) in the [unrestricted density proof](../../a09/README.md). We use the two source counts independently with their original step allowances. The verifier checks the sum of all allowances over every radial segment, the two unbounded rays and the underlying angular model.
+
+## Search
+
+The broad \(c=0.55\) probes using degree-12 matrices did not improve the radial objective. I instead used the degree-24 Calistra matrices with the [factor transport](../../a06/bv3/transport.py) of Astra 06, which uses the numerical search of the pinned SpherePackings project. For the weighted cap, [search.py](search.py) replaces the two unweighted corner constraints during factor correction by the single constraint at cosine \(1/2\). [blend.py](blend.py) refits the nonnegative harmonic coefficients and a positive scale on the Gram blocks using sampled power-weighted triangle constraints. Only the exact checks decide acceptance.
+
+The 20D and 21D searches used \(c=0.502\), factor parameter \(0.020\), triple margins \(10^{-8}\) and \(6\cdot10^{-9}\) respectively, and intermediate factor seeds from Astra 06. Those scratch seeds are unnecessary for replay. A fresh search can also start from the pinned contact matrices by omitting the optional seed. Numerical results can vary.

@@ -19,9 +19,16 @@ def ranges(keys):
 
 
 def main():
-    report = verified(Path(__file__).with_name("high.log"))
+    receipts = Path(__file__).with_name("contracted.log")
     with (HIGH / "certificates.csv").open() as f:
         rows = list(DictReader(f))
+    if "--from-staging" in argv:
+        receipts_by_key = {}
+        for line in receipts.with_name("high.log").read_text().splitlines():
+            receipts_by_key[line.split()[3]] = line
+        receipts.write_text("".join(receipts_by_key[key(row)] + "\n" for row in rows
+                                    if key(row) in receipts_by_key))
+    report = verified(receipts)
     full = {}
     seen = set()
     for row in rows:
@@ -40,6 +47,8 @@ def main():
     old = read(HIGH.parents[1] / "a35" / "results.csv",3000,65536)
     assert all(0 < Fraction(full[n]) < Fraction(old[n]) for n in full)
     print("PASS strict decimal improvements on all",len(full),"vs a35")
+    worst, where = max((Fraction(full[n])/Fraction(old[n]),n) for n in full)
+    print("Worst ratio vs a35 at",where,"strictly below",float((worst*1000000).__floor__()+1)/1000000)
     print("Independent scalar replay",len(seen),"on",list(ranges(seen)))
     if "--require-all" in argv:
         assert set(full) == seen

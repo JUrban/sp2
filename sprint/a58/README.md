@@ -35,11 +35,11 @@ The [inventory](inventory.py) checks file hashes against the standalone replay l
 
 The [contraction review](contractions.md) covers the higher-dimensional transport in [a36/high](../a36/high/). [The separate implementation](higher.py) brackets the matrix exponential by alternating partial sums and directly recomputes all spherical coefficients after the last contraction in each group.
 
-For a fresh arithmetic replay, choose a new log path. The incremental checker skips rows whose exact input data already occur in that log. The reconciliation command uses the recorded [independent high-dimensional log](contracted.log) and explicitly reports its coverage.
+For a fresh arithmetic replay, choose a new log path. The incremental checker skips rows whose exact input data already occur in that log. The [reconciliation command](high_inventory.py) matches the log to the final certificates and printed table. Omitting its log argument checks the [recorded verification](contracted.log).
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 taskset -c 11 venv/bin/python -B sprint/a58/replay_high.py --log sprint/a58/fresh.log
-taskset -c 11 venv/bin/python -B sprint/a58/high_inventory.py
+taskset -c 11 venv/bin/python -B sprint/a58/high_inventory.py --log sprint/a58/fresh.log --require-all
 taskset -c 11 venv/bin/python -B sprint/a58/operators.py
 ~~~

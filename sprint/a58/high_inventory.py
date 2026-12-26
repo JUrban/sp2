@@ -3,7 +3,7 @@ from csv import DictReader
 from fractions import Fraction
 from itertools import groupby
 from pathlib import Path
-from sys import argv
+from argparse import ArgumentParser
 
 from replay_high import HIGH, key, verified
 from inventory import read
@@ -19,12 +19,18 @@ def ranges(keys):
 
 
 def main():
-    receipts = Path(__file__).with_name("contracted.log")
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--log", type=Path, default=Path(__file__).with_name("contracted.log"))
+    parser.add_argument("--from-staging", type=Path, help="filter the specified larger log into --log")
+    parser.add_argument("--require-all", action="store_true")
+    options = parser.parse_args()
+    receipts = options.log
     with (HIGH / "certificates.csv").open() as f:
         rows = list(DictReader(f))
-    if "--from-staging" in argv:
+    if options.from_staging is not None:
         receipts_by_key = {}
-        for line in receipts.with_name("high.log").read_text().splitlines():
+        assert options.from_staging.resolve() != receipts.resolve()
+        for line in options.from_staging.read_text().splitlines():
             receipts_by_key[line.split()[3]] = line
         receipts.write_text("".join(receipts_by_key[key(row)] + "\n" for row in rows
                                     if key(row) in receipts_by_key))
@@ -51,7 +57,7 @@ def main():
     units,part = divmod(worst.numerator*1000000//worst.denominator+1, 1000000)
     print("Worst ratio vs a35 at",where,"strictly below",f"{units}.{part:06d}")
     print("Independent scalar replay",len(seen),"on",list(ranges(seen)))
-    if "--require-all" in argv:
+    if options.require_all:
         assert set(full) == seen
 
 

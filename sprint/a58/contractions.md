@@ -44,3 +44,13 @@ $$
  [t f]_j=\frac{j[f]_{j-1}+(j+m-2)[f]_{j+1}}{2j+m-2}
 $$
 to successive monomials, with absent indices zero. The [sixteen checks](operators.log) use degrees 23 and 32 in eight target dimensions from 6 through 11000. These tests complement the full-degree projection checks on actual witnesses.
+
+## Large-degree example
+
+The [archived sample](sample12288.csv) is the first row of the a36 sixth generation batch, copied while that table was in progress. For this row the representative dimension is 12288, the branch degree is 206, the stride is four, and the slope is 0.338. I independently checked every one of its 119 strict decimal endpoints, covering dimensions 12170 through 12288, including direct projection of the final contracted polynomial at dimension 12172. The initial spherical sign checks retained at least 188 bits of relative accuracy. The [receipt](sixth-sample.log) is separate from coverage of the consecutive merged table.
+
+For a fresh replay from the project root, choose a new log path.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 11 venv/bin/python -B sprint/a58/replay_high.py "$PWD/sprint/a58/sample12288.csv" --log sprint/a58/fresh-sample.log
+~~~

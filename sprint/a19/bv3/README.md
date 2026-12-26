@@ -100,3 +100,27 @@ the same argument applies with
  \gamma=\frac{1+A+(2\lambda-\lambda^2)F(1,1,1)}{N}.
 \]
 For nonzero shifts the checker proves \(f>0\) on \([-1,c]\) by exact Bernstein coefficients. This preserves the missing-edge test and the reduction to shortest side 1. In the formula for \(\gamma\), the numerator uses the exact unrounded \(F(1,1,1)\).
+
+## Finding candidates
+
+The discovery programs adapt [a09's numerical tools](../../a09/strong) for weighted neighbors. Run from this directory. The examples below use the repository environment and a single CPU. The search also needs NumPy, SciPy, CVXOPT, the numerical solver dependencies from a09 and a C++ compiler. Only the exact certificates and proof checker are required to replay the bounds.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+taskset -c 17 ./search_weighted.sh 14 .55 12 32
+taskset -c 17 ./widen.sh 15 .605 15
+taskset -c 17 ./refine.sh 15 work/w15_.605.npz 14 .605
+~~~
+
+The first command starts a direct weighted search. The second uses a narrow unweighted search to supply an initial set of contacts for a wider domain. The third raises the degree using the contacts from the preceding example. Each driver solves on discrete contacts, adds numerically located peaks, projects Gram factors to improve margins, and runs proof checks before promoting a density certificate. A rejected candidate can supply additional contacts for the next step.
+
+For example, to fit the rooted diagonal correction with shift \(1/5\) and unit tangent from the second search, run
+
+~~~sh
+taskset -c 17 ../../../venv/bin/python -B weighted_fit.py 15 work/w15_.605_p.json \
+    --mode weighted --margin 5e-6 --points .605 --tangent 1 --self-shift 1/5
+~~~
+
+The integer power search uses the corners with two equal sides as an initial estimate. Proof still requires the full bivariate sign check. The program can also refit the harmonic coefficients for specified powers and narrower cutoffs using **frontier.py**. Optimizer outcomes depend on numerical libraries and hardware.
+
+The optional two-by-two rescaling is useful when the three-variable polynomial has a strict margin. For \(t>0\), scale the matrices and harmonic coefficients by \(\alpha>0\), put \(b_{11}=\alpha t\), \(b_{01}=(\alpha-1-b_{11})/2\), and take \(b_{00}\) just above \(b_{01}^2/b_{11}\). The pair expression scales by \(\alpha\) relative to a zero block. If the original objective without its constant is \(n_0\), minimizing the formal rescaled objective gives \(\alpha=1/\sqrt{(1-t)^2+4tn_0}\). This is only a way to propose dyadics. The verifier checks the actual block and all signs after rounding.

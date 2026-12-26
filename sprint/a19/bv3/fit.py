@@ -39,7 +39,7 @@ def run(n,files,prior=False,amp=None):
     from decimal import Decimal as D, ROUND_CEILING
     caps=[json.loads(Path(f).read_text()) for f in files]
     constraints=sorted([cap(q,n,HERE/'bv3') for q in caps]+(counts(n) if prior else []))
-    w,est,gain=fit(n,[(t,float(m.p)/float(m.q)) for t,m in constraints],amp)
+    w,est,gain=fit(n,[(t,float(m)) for t,m in constraints],amp)
     print(n,est,gain,'ppm',list(map(lambda x:float(F(x)),w['costs'])),flush=True)
     dest=HERE/f'certificates/d{n}.json'
     if gain<=0 or (dest.exists() and est>=float(ref.read(dest)['upper'])): return

@@ -1,4 +1,4 @@
-"""Numerical BV3 exchange in a shifted Chebyshev basis. Use verify.py for proof."""
+"""Numerical BV3 exchange in a shifted Chebyshev basis. Use strong_verifier.py for proof."""
 import argparse,ctypes as ct, math, sys, time, subprocess
 from pathlib import Path
 import numpy as np

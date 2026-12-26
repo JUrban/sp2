@@ -132,3 +132,5 @@ do
     taskset -c 11 venv/bin/python -B sprint/a37/improve/$check.py
 done
 ~~~
+
+See also the [sharper packet slope](slope.md), [four-pair application](detour.md) and [full replay output](replay.log). The check scripts are independent of the optional [SciPy root search](optimize.py). That search puts candidate roots on the images of selected vertical lines under $w\mapsto 1/2+c/(4w)$, adds rectangular grids, and minimizes the worst excess by linear programming in the logarithmic weights. It samples the real-axis, angular, curvature and vertical-line constraints in the limit $d=2$. The directed checks allow the finite $d$ and rounding errors.

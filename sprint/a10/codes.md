@@ -337,3 +337,138 @@ applies, and the raw volume per point $4\cdot2^{36}$ gives the stated
 density. This use of Theorem 3 does not require the absence of cross
 contacts.
 
+
+## 6. The 18D quadratic-residue stocks
+
+Use the [Bierbrauer–Edel model](../../external/alexlegeartis_SpherePackings/research/qr18_layer_cover_20261126/README.md).
+The two binary codes of length 18 are spanned by the shifts
+$0,\ldots,8$ of the masks 313 and 471 respectively with a final parity
+bit appended. Use the same two-bank rule as in §4. The codes are
+even, dual, of dimension nine and minimum weight six. They intersect
+only in zero and the all-ones vector. Thus opposite banks have
+squared separation at least $18+8=26$, whereas the squared minimum
+in each bank is 24. The total center density is
+$2^{10}6^9/(2\cdot4^{18})=(3/4)^9$.
+
+We prove the two properties for each bank with period $4D_{18}$.
+All code assertions below are checked by the function
+`qr18` of the verifier. Fix one of the codes $C$ and write $C^\perp$
+for the other one. Its 102 weight-six supports contain each axis
+34 times and each pair 10 times. Each support $S$ gives contacts from
+word $c$ to word $c\oplus S$ of the form $2\sigma$ with signs on $S$
+and zero elsewhere, with
+$$
+ \prod_{i\in S}\sigma_i=(-1)^{c\cdot S}.
+$$
+This follows by comparing with the natural signs $2c_i-1$ and allowing
+an even number of flips. Uniform weights give the stress by averaging
+over signs. The quadratic coefficients and diagonal sum of the contact
+equations force $A=0$. Indeed sign monomials of degree at most two
+are independent on the parity slice, since two monomials there agree
+up to sign only for identical or complementary subsets. The support
+incidence matrix has column Gram $24I+10{\bf1}{\bf1}^T$. The linear
+coefficients force agreement of motif shifts since supports through
+each coordinate span the code. This proves property 1.
+
+### Restricting the period character
+
+Suppose a complex character $\chi$ admits a nonzero solution, and
+let $u_c$ be the displacement coefficient at $c$. Opposite signs on
+all six axes give two contacts between the same words with offsets
+differing by $4\sigma$. Thus
+$$
+ \sigma\cdot u_c\ne0 \quad\Longrightarrow\quad \chi(4\sigma)=1. \tag{9}
+$$
+Put $\lambda_i=\chi(8e_i)$. We claim $\lambda_i$ are all the same sign,
+$+1$ or $-1$.
+
+Choose $c$ and a nonzero real or imaginary part $x$ of $u_c$.
+Call a pair $i,j$ exceptional with sign $\eta=\pm1$ if
+$\lambda_i\lambda_j^\eta\ne1$. For any support $S$ through this pair
+take the signs on $i,j$ first to be $1,\eta$ and then $-1,-\eta$,
+keeping the other four signs $\tau$ with product
+$\eta(-1)^{c\cdot S}$. By (9) the two resulting dot products with $x$
+cannot both be nonzero. Hence
+$$
+ (x_i+\eta x_j)^2=
+       \Big(\sum_{k\in S\setminus\{i,j\}}\tau_k x_k\Big)^2
+ \quad\text{for all such }\tau. \tag{10}
+$$
+For four coordinates the right side is constant on a sign parity slice
+only if at most one entry is nonzero or all four are nonzero with equal
+absolute values. Indeed for each partition into pairs the product on
+one pair equals minus the parity times the product on the other,
+by comparing quadratic sign coefficients. These equations exclude two
+or three nonzero entries and imply equal magnitudes in the four-entry
+case. The latter case works for only one sign parity.
+
+If the left side in (10) is zero, all entries outside the pair vanish,
+since every other axis occurs in one of these tails and the parity signs
+span the four-space. Otherwise each four-entry tail meets the support of
+$x$ in one or four axes. For each of the 153 pairs the checker goes
+through all nonempty proper subsets of the remaining 16 axes. None
+meets every one of the ten tails in one or four axes. Consequently for
+an exceptional pair either $x$ is supported entirely on it or $x$ is
+nonzero on all 16 other axes.
+
+In the first case $x$ must be nonzero on both axes because the left
+side of (10) vanishes. No other pair can be exceptional. The remaining
+pairs form a connected graph and both signs on each are nonexceptional,
+forcing all $\lambda_i$ to be the same sign. This contradicts the
+exceptional pair. In the second case the two signs on that pair cannot
+both be exceptional by the four-entry conclusion. Exactly one
+exceptional sign implies that neither $\lambda_i$ nor $\lambda_j$ can
+equal $\pm1$. Every other axis therefore forms an exceptional pair with
+$i$, so the same reasoning shows that none of the $\lambda$'s equals
+$\pm1$ and every pair has exactly one exceptional sign. In particular
+$x$ has full support.
+
+For every six-support $S$, the six magnitudes of $x$ on it are equal
+by applying the tail argument to all pairs. In (10) the selected pair
+must then have its two signed entries of the same sign, and the other
+four signed entries must have one or three negative signs. Thus
+$$
+  \prod_{k\in S}\operatorname{sign}(x_k)=-(-1)^{c\cdot S}.
+$$
+This is impossible because the checker finds two six-supports whose
+binary sum is also a six-support. Multiplying the three equations
+would give $1=-1$. This excludes exceptional pairs altogether,
+proving the claim.
+
+### Finishing the finite quotient
+
+Write $\chi(4v)=\prod z_i^{v_i}$ for $v\in D_{18}$, with
+$z_i^2=\lambda_i$. Such an extension to $4\mathbb Z^{18}$ is obtained
+by choosing a square root $z_1$ and putting
+$z_j=z_1\chi(4(e_j-e_1))$. These formulas agree on the generators
+$2e_1,e_j-e_1$ of $D_{18}$ after scaling. Fix an active coordinate
+$i$ at a site $c$, meaning $u_{c,i}\ne0$.
+
+If the common $\lambda$ is $-1$, put $z_k=\mathrm i(-1)^{T_k}$ for binary
+$T$. On a support $S$ through $i$ we have
+$\chi(4\sigma)=-(-1)^{(T+c)\cdot S}$, independently of the permitted
+signs. Some projection is nonzero since the signs span. By (9) and the
+spanning property of the supports through $i$,
+$T+c+e_i\in C^\perp$. At the other site $d=c\oplus S$ some
+$j\in S$ is active by the same nonzero contact projection. Subtraction
+over the binary field gives $S+e_i+e_j\in C^\perp$. For $i\ne j$
+this has weight four, impossible. For $i=j$ it contradicts the
+intersection of the codes.
+
+If the common $\lambda$ is $+1$, put $z_k=(-1)^{T_k}$. The same
+argument gives $T\in C^\perp$. A constant $T$ makes $\chi$ trivial.
+Otherwise complement $T$ if necessary so that $i\in T$. The checker
+finds a support $S$ through $i$ with $|T\cap S|=4$. The contact phase
+as a function of its signs is a constant times
+$\prod_{k\in T\cap S}\sigma_k$, since each pair of flips multiplies
+it by the corresponding product of $z_k$'s. In the contact equation
+$$
+ \sum_{j\in S}\sigma_j u_{c,j}
+  =\text{constant}\ \prod_{k\in T\cap S}\sigma_k
+      \sum_{j\in S}\sigma_j u_{d,j}
+$$
+take the coefficient of $\sigma_i$ by averaging against that sign.
+The right side gives zero: deleting $i$ from the four-set leaves
+a three-set, neither a singleton nor its complement in $S$. This
+contradicts activity of $i$. Thus property 2 holds for each bank.
+

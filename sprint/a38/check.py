@@ -7,6 +7,8 @@ if not __debug__:
 m = 10**24
 N = 2*m+1
 q = Q(".6366197")
+gap = Q(".6366195")
+scale = gap/q
 
 
 def root(x):
@@ -119,16 +121,17 @@ def main():
     khigh = Q("1.30025847")
     assert 4*khigh*khigh > 1+D*D
     assert 4*khigh/(D+2*khigh-1) < ratio
-    assert k > 1 and h > 1 and lo(k/ratio) > Q(".0002687")
+    assert k > 1 and h > 1 and lo(scale*k/ratio) > Q(".0002687")
     assert Q(".45") > Q(".25")*ratio**2
     x, delta = R[0]
     cost = 1+hi(x)+delta
-    assert 4*Q(".15") < q
+    assert 4*Q(".15") < gap and scale*x > Q(".25")
     assert cost < Q(".7")*Q(".15")-Q(".01")
     assert cost < k*Q(".25")-hi(ratio)-Q(".01")
-    for (x,delta),end in zip(R[:2],map(Q,(".4",".45"))):
+    assert scale*Q(".451") > Q(".45")
+    for (x,delta),end in zip(R[:2],map(Q,(".4",".451"))):
         assert x < end and Q(".7")*end < 1
-        assert Q(".7")*end-1-hi(end)-delta > Q(".01")
+        assert Q(".7")*scale*end-1-hi(end)-delta > Q(".01")
     for (x,delta),(end,_) in zip(R,R[1:]):
         z = k*end
         assert x < end and z < 1
@@ -136,7 +139,7 @@ def main():
     assert R[-1][1] < Q(".0002676")
     assert hi(200*m*m) < m*Q("1e-7")
     assert hi(2) < m*Q("1e-6")
-    print("Sheared Gaussian estimates passed for D >= 2.40056.")
+    print("Sheared estimates passed for D >= 2.40056, gap >= .6366195.")
 
 
 if __name__ == "__main__":

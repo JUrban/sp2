@@ -282,3 +282,41 @@ For $d>10$ even $A_2<.82$ suffices.
 Using (2) and (4), the left side of (3) divided by $p^m$
 is therefore exponentially small. Since $c_d\le F(1)$ in this range,
 (3) and hence (1) follow.
+
+## Thresholds for mixtures beyond the first turning radius
+
+A weaker aggregate condition than the componentwise supremum
+also suffices for (1). For $m$ large put
+$$
+ c_d^{\rm ref}=
+ \begin{cases}
+  F(d)&d\le1,\\
+  e^{-m^{3/4}} F(1)d^{-(m-1/2)/2}&d>1 .
+ \end{cases}
+$$
+Then the obstruction (1) holds whenever $c$ is at least the mean
+of $c_d^{\rm ref}$ over the mixture. In fact (3) remains valid
+for a single step with this reduced threshold. For $d>1$ the proof
+uses only $(c/3)^{1/m}\ge .73/\sqrt d$, $1-c$ bounded below,
+and $F(y)\le c/3$ for $y>1.01d$. All three still hold by (6) and
+(7), since $e^{m^{3/4}}Cm(1.01)^{-(m-1/2)/2}\to0$.
+Now take averages as in (3).
+For a packing upper bound one of course also needs the chosen
+threshold to bound the actual multiplier on $|\xi|\ge R$.
+
+For example, the actual threshold is sufficient if every step has
+$\sqrt d\le1+(7/5)m^{-2/3}$.
+For $d>1$ in this range put $y=m^{2/3}(x-1)$ and
+$V(y)=w(x)/w(1)$ as in the oscillator calculation above.
+We have $V'(0)\ge-m^{-2/3}/2$ and
+$$
+ V''(y)=-m^{2/3}k(x)V(y),\qquad
+ 0\le m^{2/3}k(x)\le 2y+O(m^{-1/3}).
+$$
+The coefficient bound uses $k'(x)\le2$.
+The same integral comparison at the end of
+[the antipodal proof](antipodal.md) gives $V(y)\ge.05$
+for $0\le y\le7/5$.
+Thus $F(d)\ge .05F(1)d^{-(m-1/2)/2}\ge c_d^{\rm ref}$ for
+these steps. The value of the mixture at $|\xi|=R$ already
+dominates the required reference average.

@@ -1,4 +1,5 @@
 """Exact dihedral-angle and conditional volume checks. Use Python with assertions."""
+from decimal import Decimal, localcontext
 from functools import lru_cache
 from pathlib import Path
 from math import isqrt
@@ -256,8 +257,12 @@ def verify(n, config=None):
     print(n,'transition boxes',nt,flush=True)
     ns=visit(a,H)
     bound=li*(1-p)
+    with localcontext() as ctx:
+        ctx.prec=50
+        endpoint=Decimal(int(bound.p))/Decimal(int(bound.q))
+        assert rat(endpoint)==bound
     print(n,'PASS',ns,'short intervals',f.cache_info(),
-          'p',p,'upper',bound,float(bound),flush=True)
+          'p',p,'upper',bound,endpoint,flush=True)
     return bound
 
 if __name__=='__main__':

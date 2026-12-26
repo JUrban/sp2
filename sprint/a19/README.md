@@ -9,6 +9,8 @@ The following upper bounds use the same pointwise cropped-cell estimates of Li a
 
 Run `venv/bin/python sprint/a19/certify.py` from the project root with assertions enabled and python-flint installed. [The log](replay.log) shows the exact rational products before final rounding. A replay took about one minute on one core. Optional [regression checks](checks.py) use direct monomial integration, compare two Catalan moment implementations and test the geometric inequalities on rational metrics, including equality cases. Run `venv/bin/python sprint/a19/checks.py` for [those results](checks.log).
 
+The proof uses two sums of the same flag volumes. Around a Voronoi two-face, the total turn of $2\pi$ forces a minimum contribution. At a Voronoi vertex the dihedral angles of a single Delaunay simplex control the corresponding cost. A weighted graph on the sites then bounds that cost using the edge lengths and barycentric coordinates. Section 4 compares the cost with the volume outside the crop, conditioning on the omitted site before evaluating the integral.
+
 Use the reduction to saturated periodic packings of unit balls and the flag partition in [§1 of the three-radius proof](../../flags/README.md). The last three squared pivot radii are $b,c,q$ and $a_j=2j/(j+1)$. Write $(d_0,b_0,c_0,a)=(a_{n-3},a_{n-2},a_{n-1},a_n)$. Let $f(b,c,q)$ be the comparison exterior fraction of [§3 there](../../flags/README.md), at squared crop radius $R$. Give flags their volume weights. Call a vertex short if $q<H$. Use the following parameters.
 
 | $n$ | $R$ | $H$ | $K$ | $e$ | $\mu$ | $\nu$ | $J$ | $P_L$ |
@@ -54,7 +56,9 @@ $$
  2-\frac{2(5-2\sqrt5)}{n-1}.
 $$
 
-To see this, choose two different hinge indices $k,l$. Give just the two disjoint edges $ik,jl$ excess $d\in[0,4)$, with every other excess zero. Then $A$ is positive definite with two nontrivial $2\times 2$ blocks when $d>0$. Set
+In fact equality $z=Z(q)$ holds precisely when the hinge is regular with side two, the two extra sites are at distance two, no hinge site has distance greater than two from both extras, and the two facets opposite the extras have equal circumradii. Indeed the three required equalities are $b=b_0$, $B_{ij}=0$ and $h_i=h_j$. The first is equivalent to the regular hinge by the centroid identity. By the Neumann series the second says there is no path between $i$ and $j$ in the graph of positive excesses. With no excesses inside the hinge, this forbids their own edge and any common neighbour in that graph. The last equality compares the two squared facet radii $q-h_i^2$ and $q-h_j^2$.
+
+For an explicit realization, choose two different hinge indices $k,l$. Give just the two disjoint edges $ik,jl$ excess $d\in[0,4)$, with every other excess zero. Then $A$ is positive definite with two nontrivial $2\times 2$ blocks when $d>0$. Set
 $$
  t=(\mathbf1^T B\mathbf1)^{-1}
    =\left(n-3+\frac4{1-d/4}\right)^{-1},\qquad
@@ -273,7 +277,7 @@ $$
 $$
 Starting with $A_{0,0}=1$ and other entries zero, append each exponential by updating $A_{k,l}\gets A_{k,l}+l b_i A_{k,l-1}$ in increasing $l$. This follows by binomial expansion and exponential moments $j!$. To multiply by the next inverse square root, in decreasing $k$ add $\sum_{j=1}^k {2j\choose j} A_{k-j,l+j}$ to $A_{k,l}$ by the binomial series. Conversion from exponential expectation to simplex integral at degree $k$ divides by $(m+k)!$. The stored lower value before $p_m$ is thus
 $$
- \frac{n!}{2^m}\left(\prod_{j<m} b_j/D\right)
+ \frac{n!}{2^m}\left(\prod_{j<m}(b_j/D)\right)
  \sum_{k=0}^6\frac{A_{k,0}}{(4D)^k(m+k)!}.
 $$
 Floor this value and its product with the exact last ratio separately to multiples of $10^{-17}$ before averaging.
@@ -347,4 +351,8 @@ $$
 $$
 Multiply by $\prod p_j$, round down to the $10^{-15}$ grid, average over the twelve intervals and multiply by $n!/(2\cdot2^m m!)$.
 
-Finally sum exterior volumes over the period as in [§4 of the three-radius proof](../../flags/README.md). Multiply the respective cropped-cell bounds $0.504437299023206166$ and $0.400340550250618$ by $1-p$. Both products are strictly below the displayed endpoints.
+Finally sum exterior volumes over the period as in [§4 of the three-radius proof](../../flags/README.md). Multiply the respective cropped-cell bounds $0.504437299023206166$ and $0.400340550250618$ by $1-p$. The exact products are
+$$
+ 0.504433263524813980350672,\qquad 0.40030852300659795056,
+$$
+strictly below the displayed endpoints. The argument bounds arbitrary packings and does not determine the optimal densities.

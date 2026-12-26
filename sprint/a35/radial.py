@@ -112,6 +112,7 @@ def moments(t):
 
 def pair(n,s,L,D,T=11):
     """Return the upper sign test value and the radial multiplier."""
+    assert type(T) is int
     N=n-1
     h=A(T)/N
     c=(1-s)/N

@@ -31,7 +31,7 @@ The checker chooses rational $s_i$ such that $\bar J_i v\ge s_i v$ on both ends.
 $$
  \frac{\langle v,J(n)v\rangle}{\|v\|^2}\ge\lambda=(1-\eta)[\lambda_i].
 $$
-Check $0<s<\lambda<1$. For the dimension sum use the same upper interpolation of its log cost as in the other block method. These are sufficient scalar inputs for (2) of [the radial proof](radial.md), once we verify the angular sign test on the whole block.
+Check $0<s<\lambda<1$. For the dimension sum, interpolate its log cost linearly in $\log(n-7)$. Indeed the last stored interval $M$ encloses $(\max\sum u_i+9)/(l-7)^2$, and the code checks $2M(l-7)^2<l-7$. Thus the [dimension convexity criterion](longer.md) applies with $p=3$. The angular quantities still use linear interpolation in $n$. These are sufficient scalar inputs for (2) of [the radial proof](radial.md), once we verify the angular sign test on the whole block.
 
 Write $V=\|v\|,W=\|w\|,M=\|b\|$, $g=(D-J)v$, $e=g-(J-sI)b$. Bars on these vectors mean the corresponding rounded matrices at the endpoints and the unscaled $s_i$ there. Directly,
 $$

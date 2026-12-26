@@ -84,10 +84,14 @@ def prepare(lo,hi,args,a,batch,degree,debug=False):
 
 def results(lo,hi,data_vector,D,T):
     x,y,a,b,s0,s1,eta,M=data_vector
+    # M*(lo-7)^2 encloses max(sum(u))+9. The dimension log is convex
+    # in log(n-7). Interpolate the angular estimates in n as before.
+    assert 2*M*(lo-7)**2 < lo-7
+    length=(A(hi-7)/(lo-7)).log()
     for n in range(lo,hi+1):
         alpha=A(n-lo)/(hi-lo)
-        r=A((n-lo)*(hi-n))/2
-        P=((1-alpha)*x+alpha*y+M*r).exp()
+        beta=(A(n-7)/(lo-7)).log()/length
+        P=((1-beta)*x+beta*y).exp()
         lam=(1-eta)*((1-alpha)*a+alpha*b)
         s=(1-eta)*((1-alpha)*s0+alpha*s1)
         assert 0<s<lam<1

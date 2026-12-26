@@ -1,10 +1,10 @@
-# Independent audit and two extensions
+# Independent audits and extensions
 
 I checked [a10](../a10/README.md) at `630ba2f` and [a17](../a17/README.md) at `f06a538`. The hypotheses matter in both sets of results. I found no blocking mathematical error. My [replay](replay.log) ran the Kummer supercell checker, all four application checkers in a10, and all seven checkers in a17 with assertions enabled. Use `bash sprint/a47/replay.sh` from the repository root. This is a proof review with computation, without formal verification.
 
 * [Kummer density from radius 30](kummer.md) removes the restriction on the number of near vacancies from a10's explicit recognition test. The tolerance remains existential. Run `venv/bin/python sprint/a47/check_kummer.py`.
 * [Improved vacancy bounds](vacancies.md) weaken the retained-fraction assumptions for all seven independently oriented layer templates. Run `bash sprint/a47/replay_layers.sh`.
-* [The defect-degree audit](stars/README.md) reviews the Fourier and propagation arguments of a48 in dimensions 5–7. [Our extension](stars/strong.md) raises the seedless sharp density caps to 39 and 64 for $E_6$ and $E_7$ respectively, with explicit tolerance $10^{-36}$.
+* [The defect-degree audit](stars/README.md) reviews the Fourier and propagation arguments of a48 in dimensions 5–7. Our results raise the seedless sharp density caps to [39 for $E_6$](stars/strong.md) and [71 for $E_7$](stars/seven.md), with explicit tolerance $10^{-36}$. Both caps are optimal for periodic uniqueness and mean error control.
 
 ## Uniform and local rigidity
 

@@ -64,7 +64,7 @@ def data(params):
 
 def check(n,rate,rows,L,widths,verbose=False):
     """Check all dimensions at least n via one averaged vector family."""
-    assert type(n)==int and n>=10000
+    assert type(n)==int and n>=1000
     a,b,u,F,Z,U=data([R(str(y)) for y in rows])
     assert 0<Z<1 and all(f>0 for f in F)
     p=len(a)

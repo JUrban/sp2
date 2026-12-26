@@ -1,5 +1,7 @@
 # Finite packing exponents from averaged representation graphs
 
+[Scaled profiles](uniform.md) give further threshold improvements and a uniform cube-root correction.
+
 For **all** equal-ball packings in every integer dimension $n\ge n_0$,
 $$
  \Delta_n<e^{-.05}\,2^{-rn}

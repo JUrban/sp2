@@ -2,6 +2,22 @@
 
 These are strict upper bounds on occupied volume fraction for **arbitrary** congruent ball packings. They combine the [a09 average BV3 argument](../../a09/strong/README.md) with high-degree Gram matrices and refitted harmonic coefficients. They use the [a09 packing proof](../../a09/README.md) with the degree allowances below. The [joined table](results.csv) gives each strict upper bound, the a09 comparison value, the relative decrease in parts per million and the SHA-256 digest of the local witness.
 
+## Results
+
+The [full replay](replay.log) verifies 86 degree bounds across 31 witnesses. All improve the corresponding [a09 bounds](../../a09/results.csv), with median relative decrease about 297 parts per million. For dimensions 25–48 the decreases range from 86.6 to 654 parts per million. For the seven dimensions with power-weighted records the numerical results are
+
+| Dimension | Strict upper bound | Relative decrease in ppm |
+|---:|---:|---:|
+| 17 | 0.017543005503117 | 18186.32 |
+| 18 | 0.012713389942494 | 7018.93 |
+| 19 | 0.0090957727584408 | 295.40 |
+| 20 | 0.0065296679566665 | 228.80 |
+| 21 | 0.0047729960518464 | 406.25 |
+| 22 | 0.0035462447082691 | 638.34 |
+| 23 | 0.0025753134150165 | 194.64 |
+
+These are comparisons against the a09 files in this repository. No claim about priority is needed for any of the inequalities.
+
 ## Average degree
 
 Normalize the minimum separation to one, and use the graph of pairs at squared distance strictly below $T=1/(2(1-c))$. In the notation of the a09 average argument, take the base matrices $G_k,B$ and **multiply them all by one positive rational** $\lambda$. Replace the nonnegative harmonic coefficients by the independent rational vector $a$ of length $2D$. If $F_0,S_0$ denote the base polynomials formed from the unscaled $G_k$, the new pair polynomial and degree objective are

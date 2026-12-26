@@ -113,7 +113,7 @@ by positive semidefiniteness on the full neighbor set. This gains \(a_d V\) comp
  \sum_{i\ne j}r_i r_j p(x_{ij})
  \ge W^2-NW+\bigl(1+\textstyle\sum a_d\bigr)V.
 \]
-Here \(N\) includes upward rounding, and the extra positive semidefinite matrix term is discarded as before. On summing over sites, the left side is nonpositive by the [weighted triangle proof](../../a19/bv3/triangle.py). Specifically each connected triangle with squared lengths \(a,b,d\) contributes a positive factor times \(a^kp(x_a)+b^kp(x_b)+d^kp(x_d)\), and a missing opposite edge still has cosine at most \(1/2\). The [power checker](power.py) calls the exact sign routines from [a19](../../a19/bv3/weighted.py). Bounding \(W^2\) below by \(2NW-N^2\) proves that the average sum over neighbors of
+Here \(N\) includes upward rounding, and the extra positive semidefinite matrix term is discarded as before. On summing over sites, the left side is nonpositive by the [weighted triangle proof](power_triangle.py). Specifically each connected triangle with squared lengths \(a,b,d\) contributes a positive factor times \(a^kp(x_a)+b^kp(x_b)+d^kp(x_d)\), and a missing opposite edge still has cosine at most \(1/2\). The [power checker](power.py) uses the exact sign routines of [a19](../../a19/bv3/weighted.py), pinned locally to revision 1398b72. Bounding \(W^2\) below by \(2NW-N^2\) proves that the average sum over neighbors of
 \[
  r+\gamma r(1-r),\qquad r=v^{-k},\quad
  \gamma=(1+\textstyle\sum a_d)/N

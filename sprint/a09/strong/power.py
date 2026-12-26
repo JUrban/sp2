@@ -1,8 +1,31 @@
 """Weighted BV3 transfer with deterministic harmonics and Bernoulli variance."""
 from certificate import HERE, Q, number, arb, ctx
-import sys
-sys.path.append(str(HERE.parents[1]/'a19/bv3'))
-from weighted import weighted_pair
+# Based on the a19 proof in sprint/a19/bv3/weighted.py at 1398b72.
+from certificate import X, check_pair, Q, arb, ctx, polynomial, positive, dyad, approx
+
+
+def weighted_pair(w, k):
+    assert type(k) is int and k >= 0
+    if k == 0:
+        return check_pair(w)
+    p, obj = polynomial(w)
+    c = dyad(float.fromhex(w['s0_hex']))
+    T = 1/(2*(1-c))
+    assert 1 < T < 2
+    half = Q(1, 2)
+    boxes = positive(-p, Q(-1), half)
+    if k<=36:
+        from power_triangle import certify
+        boxes+=certify(p,k,T)
+    else:
+        H, rem = divmod(p - p(half), X - half)
+        assert not rem
+        for q in (H, H.derivative(), 4*k*H - (5*T-2)*H.derivative()):
+            boxes += positive(q, 1-T/2, c)
+    print('weighted cyclic pairs PASS', w['dim'], 'cap', approx(c), 'k', k,
+          'endpoint', approx(obj), 'boxes', boxes, flush=True)
+    return T, obj
+
 
 def weighted_caps(rows,n,exe):
     from strong_verifier import triple,round_up

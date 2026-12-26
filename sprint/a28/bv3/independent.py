@@ -1,14 +1,31 @@
-"""Independent, rational and integer-only checks of the a09 strong BV3 caps."""
+"""Independent, rational and integer-only checks of average BV3 caps."""
 import json
 from math import comb, factorial, prod
 from pathlib import Path
 import sys
 
 from flint import fmpq as Q, fmpq_mat as Matrix, fmpq_mpoly_ctx, fmpq_poly as Polynomial
-import numpy as np
+from flint import fmpz_mat
+from tempfile import TemporaryDirectory
+import subprocess
+from functools import cache
 
 
-CERTS = Path(__file__).resolve().parents[2]/'a09'/'strong'/'certificates'
+HERE = Path(__file__).resolve().parent
+SPRINT = HERE.parents[1]
+RESEARCH = SPRINT.parent/'external/alexlegeartis_SpherePackings/research'
+CERTS = SPRINT/'a09'/'strong'/'certificates'
+DIRECTORIES = (CERTS, SPRINT/'a19/bv3/certificates', SPRINT/'a06/bv3/certificates')
+
+
+def path_for(n):
+    paths = [base/f'd{n}.json' for base in DIRECTORIES]
+    return next(p for p in paths if p.exists())
+
+
+def dimensions(args):
+    return list(map(int,args)) or sorted({int(p.stem[1:]) for base in DIRECTORIES for p in base.glob('d*.json')})
+
 ctx = fmpq_mpoly_ctx.get(('u','v','t'))
 u,v,t = ctx.gens()
 one = ctx.constant(1)
@@ -18,7 +35,7 @@ X = Polynomial([0,1])
 def hexexact(s):
     """Read hex significand times a power of two, without binary64 arithmetic."""
     significand, exponent = s.split('p')
-    a,b = significand.split('.')
+    a,_,b = significand.partition('.')
     return Q(int(a+b,16))*Q(2)**(int(exponent)-4*len(b))
 
 
@@ -93,12 +110,57 @@ def corner(pair,x,y):
         assert a<0 or a*a<b*b*y
 
 
-def cyclic(c,pair):
+def weighted_triangle(pair,k,T):
+    """Check all closed triangles via a polynomial on a compact rectangle."""
+    from flint import fmpz_mpoly_ctx
+    from math import isqrt
+    x,y=fmpz_mpoly_ctx.get(('x','y')).gens()
+    U,V=1+x*y,1+x
+    h=pair.degree()
+    coef=pair.numer()
+    assert pair.denom()>0
+    # Homogeneous Horner: b^h * numerator(a/b).
+    def value(a,b):
+        s,p=coef[h]+0*x,1
+        for j in range(h-1,-1,-1):
+            p*=b
+            s=a*s+p*coef[j]
+        return s
+    def opposite(a,b,d):
+        return d**(2*k+h)*value(a*a+b*b-d*d,2*a*b)
+    f=opposite(U,V,1)+opposite(1,V,U)+opposite(1,U,V)
+    D,m=4*h+2*k,3*h+2*k
+    z=fmpz_mat(D+1,m+1)
+    for (i,j),a in f.to_dict().items():
+        assert i<=D and j<=m
+        z[i,j]=a
+    den=2**32
+    num=isqrt(int((T*den*den).floor()))+1-den
+    assert num>0 and (num+den)**2>T*den**2
+    # Bernstein coefficients on [0,num/den] x [0,1], scaled by positive constants.
+    def transform(d,b=1,e=1):
+        col=[factorial(j)*factorial(d-j)*b**j*e**(d-j) for j in range(d+1)]
+        return fmpz_mat([[comb(i,j)*col[j] for j in range(d+1)] for i in range(d+1)])
+    B=transform(D,num,den)*z*transform(m).transpose()
+    assert max(B.entries())<0
+
+
+def cyclic(c,pair,power=0):
     T = 1/(2*(1-c))
-    assert 1<T<=Q(21,20)
+    assert 1<T<2 and (power or T<=Q(11,10))
     strictly_positive(-pair,Q(-1),Q(1,2))
+    assert type(power) is int and power>=0
+    if 0<power<=36:
+        weighted_triangle(pair,power,T)
+        return T
+    if power:
+        H,rem=divmod(pair-pair(Q(1,2)),X-Q(1,2))
+        assert not rem
+        for q in (H,H.derivative(),4*power*H-(4*T-1)*H.derivative()):
+            strictly_positive(q,1-T/2,c)
+        return T
     dp = pair.derivative()
-    strictly_positive(dp,1-T/2,c)
+    strictly_positive(dp.derivative(),1-T/2,c)
     strictly_positive(dp.derivative()-4*dp,1-T/2,c)
     corner(pair,1-T/2,T/4)
     corner(pair,c,1/(4*T))
@@ -107,100 +169,189 @@ def cyclic(c,pair):
 
 def bernstein(F,d,c):
     """Exact power-to-Bernstein transform on [-1,c]^3 via polar forms."""
-    M = np.empty((d+1,d+1),dtype=object)
-    for i in range(d+1):
+    n=d+1
+    rows=[]
+    for i in range(n):
         p = (1-X)**(d-i)*(1+X*c)**i
-        M[i,:] = [p[j]/comb(d,j) for j in range(d+1)]
-    A = np.full((d+1,)*3,Q(0),dtype=object)
-    for ijk,coef in F.to_dict().items():
-        A[ijk] = coef
+        rows.append([p[j]/comb(d,j) for j in range(n)])
+    A = Matrix(n,n*n)
+    for (i,j,k),coef in F.to_dict().items():
+        assert max(i,j,k)<n
+        A[i,j*n+k] = coef
+    U,den = Matrix(rows).numer_denom()
+    V,other = A.numer_denom()
+    assert den>0 and other>0
     for _ in range(3):
-        A = np.tensordot(A,M,axes=([0],[1]))
-    return A
+        V=fmpz_mat(n,n*n,(U*V).transpose().entries())
+    return V.entries()
 
 
-def integer_upper(A):
-    scale = (2**60)//(1+max(int(abs(x).ceil()) for x in A.flat))
-    assert scale>=2**30
-    B = np.array([int((x*scale).ceil()) for x in A.flat],dtype=np.int64)
-    assert abs(B).max()<=2**60
-    return B.reshape(A.shape)
+def integer_upper(A,bits):
+    scale = max(map(abs,A))
+    assert scale>0
+    return [int(-((-x<<bits)//scale)) for x in A]
 
 
-def bisect(A,axis):
-    b = np.moveaxis(A,axis+1,0)
-    left,right = np.empty_like(b),np.empty_like(b)
-    for j in range(len(b)):
-        left[j] = b[0]
-        right[-1-j] = b[-1]
-        b = (b[1:]+b[:-1]+1)//2
-    return np.moveaxis(left,0,axis+1),np.moveaxis(right,0,axis+1)
-
-
-def separated(f,g):
-    # Is there a nonnegative rational lambda with f+lambda*g<=0 coefficientwise?
-    pos = f>0
-    if (g[pos]>=0).any():
-        return False
-    a,b = 0,1
-    for x,y in zip(f[pos].tolist(),g[pos].tolist()):
-        if x*b > -y*a:
-            a,b = x,-y
-    # Products are arbitrary-precision Python integers.
-    pos = g>0
-    return all(x*b+y*a<=0 for x,y in zip(f[pos].tolist(),g[pos].tolist()))
+_temp = TemporaryDirectory()
+@cache
+def executable():
+    target = Path(_temp.name)/'subdivide'
+    subprocess.run(['c++','-O3','-std=c++20',HERE/'wide.cpp','-o',target],check=True)
+    return target
 
 
 def triples(poly,d,c):
     gram = 1+2*u*v*t-u*u-v*v-t*t
-    F,G = [integer_upper(bernstein(h,d,c)) for h in (poly,gram)]
-    stack = [(np.stack([F,G]),(0,)*3,(2**64,)*3,0)]
-    hist = dict(nonpositive=0,infeasible=0,multiplier=0,order=0)
-    deepest = 0
-    while stack:
-        A,lo,hi,depth = stack.pop()
-        deepest = max(depth,deepest)
-        if any(lo[i]>hi[j] for i in range(3) for j in range(i+1,3)):
-            hist['order']+=1
-        elif A[0].max()<=0:
-            hist['nonpositive']+=1
-        elif A[1].max()<0:
-            hist['infeasible']+=1
-        elif separated(*A):
-            hist['multiplier']+=1
-        else:
-            assert depth<192, (lo,hi,A[0].max(),A[1].max())
-            i = depth%3
-            a,b = bisect(A,i)
-            mid = ((lo[i]+hi[i])//2,)
-            stack.append((a,lo,hi[:i]+mid+hi[i+1:],depth+1))
-            stack.append((b,lo[:i]+mid+lo[i+1:],hi,depth+1))
-    return hist,deepest
+    F = integer_upper(bernstein(poly,d,c),124)
+    G = integer_upper(bernstein(gram,2,c),88)
+    data = ' '.join(map(str,[d+1]+F+G))
+    result=subprocess.run([executable()],input=data,text=True,stdout=subprocess.PIPE,check=True)
+    fields=result.stdout.split()
+    assert len(fields)==6 and fields[0]=='PASS'
+    names=('nonpositive','infeasible','multiplier','order')
+    return dict(zip(names,map(int,fields[1:5]))),int(fields[5])
+
+
+def source(n,filename):
+    assert Path(filename).name==filename
+    options = [RESEARCH/d/'caps'/filename for d in ('contact_layers_20261225','nested_counts_37_20261225')]
+    options.append(SPRINT.parent/'bounds/caps'/filename)
+    paths = [p for p in options if p.is_file()]
+    assert len(paths)==1
+    w = json.loads(paths[0].read_text())
+    assert w['dim']==n
+    return w
+
+
+def gram(n,z):
+    d = z['d_bv']
+    assert z['dim']==n
+    c, obj, pair, tri = build(z)
+    stats,depth = triples(tri,d,c)
+    print(n,d,'PSD and triples PASS',stats,'depth',depth,flush=True)
+    # Strip the entire old harmonic vector from the bound and pair polynomial.
+    a = list(map(entry,z['a']))
+    return c, obj-1-sum(a), pair-1-sum(ak*gegen(n,j,X)/comb(n+j-3,j) for j,ak in enumerate(a,1))
+
+
+def allowance(n,data,c,scale,a,power):
+    high,b,p = data
+    assert scale>0 and min(a)>=0 and c<=high
+    obj = 1+scale*b+sum(a)
+    pair = 1+scale*p+sum(ak*gegen(n,j,X)/comb(n+j-3,j) for j,ak in enumerate(a,1))
+    T = cyclic(c,pair,power)
+    M = Q((10**6*obj).ceil(),10**6)
+    assert 0<obj<=M
+    print(n,'cyclic pairs PASS','T',T,'M',M,'power',power,flush=True)
+    return T,M,power
+
+
+def corrected(n,p,T,L,q):
+    """Check signs with and without the inner harmonic kernel, using exact radicals."""
+    from math import isqrt
+    from itertools import product
+    assert 1<L<T and len(q)>1 and min(q)>=0
+    f=p+sum(a*gegen(n,j,X)/comb(n+j-3,j) for j,a in enumerate(q))
+    assert f(1)==p(1)+sum(q)
+    strictly_positive(-f,Q(-1),1-T/(2*L))
+    dp=f.derivative()
+    strictly_positive(dp.derivative(),1-T/2,1-1/(2*T))
+    strictly_positive(dp.derivative()-4*dp,1-T/2,1-1/(2*T))
+    def upper(poly,a,b,d):
+        assert a+b>d
+        y=Q((a+b-d)**2)/(4*a*b)
+        den=2**300
+        num=isqrt(int((y*den**2).floor()))
+        assert Q(num**2,den**2)<=y<Q((num+1)**2,den**2)
+        even=sum(poly[i]*y**(i//2) for i in range(0,len(poly),2))
+        odd=sum(poly[i]*y**(i//2) for i in range(1,len(poly),2))
+        return even+odd*Q(num+(1 if odd>0 else 0),den)
+    for h,interval in [(f,(1,L)),(p,(L,T))]:
+        for a,b,d in product((1,L),(1,L),interval):
+            assert upper(f,a,b,d)+upper(h,b,d,a)+upper(h,a,d,b)<0
+
+
+def coupled(n,shells,data,costs):
+    assert len(shells)==len(costs)>0
+    bounds=[]
+    weights=[]
+    edges={}
+    for i,s in enumerate(shells):
+        k=s['base']
+        assert type(k) is int and 0<=k<len(data)
+        a=list(map(entry,s['a']))
+        scale=hexexact(s['scale'])
+        T,M,_=allowance(n,data[k],hexexact(s['s0_hex']),scale,a,0)
+        assert not i or T>bounds[-1][0]
+        if 'inner' in s:
+            j=s['inner']
+            assert type(j) is int and 0<=j<i
+            L,B,_=bounds[j]
+            q=list(map(Q,s['q']))
+            p=1+scale*data[k][2]+sum(ak*gegen(n,l,X)/comb(n+l-3,l) for l,ak in enumerate(a,1))
+            corrected(n,p,T,L,q)
+            alpha=(2*q[0]*B-sum(q))/M
+            H=(M*M-q[0]*B*B+B*sum(q))/M
+            assert H>0 and alpha>=0
+            edges[i]=(j,alpha)
+            M=Q((H*10**6).ceil(),10**6)
+        bounds.append((T,M,0))
+        weights.append(Q(costs[i])/M)
+    # Solve the triangular coefficient system and check the equality.
+    assert min(weights)>=0
+    z=weights.copy()
+    for i in reversed(range(len(z))):
+        assert z[i]>=0
+        if i in edges:
+            j,b=edges[i]
+            z[j]-=b*z[i]
+    actual=z.copy()
+    for i,(j,b) in edges.items():
+        actual[j]+=b*z[i]
+    assert actual==weights
+    print(n,'couplings PASS',len(edges),flush=True)
+    return bounds
+
 
 
 def check(n,w=None):
     if w is None:
-        w = json.loads((CERTS/f'd{n}.json').read_text())
+        w=json.loads(path_for(n).read_text())
     assert w['n']==n and w['caps']
     bounds = []
-    for z in w['caps']:
-        d = z['d_bv']
-        assert z['dim']==n
-        c, obj, pair, tri = build(z)
-        T = cyclic(c,pair)
-        M = Q((10**6*obj).ceil(),10**6)
-        assert 0<obj<=M
-        print(n,d,'PSD and cyclic pairs PASS','T',T,'M',M,flush=True)
-        hist,depth = triples(tri,d,c)
-        print(n,d,'triples PASS',hist,'maximum depth',depth,flush=True)
-        bounds.append((T,M))
-    return sorted(bounds)
+    if 'shells' in w:
+        data = [gram(n,z) for z in w['caps']]
+        plain=coupled(n,w['shells'],data,w['costs'][:len(w['shells'])])
+        bounds=[(*row,Q(0)) for row in plain]
+        for record in w.get('weighted',[]):
+            base=record['cap']
+            original=gram(n,base)
+            a=list(map(entry,base['a']))
+            T,M,k=allowance(n,original,original[0],Q(1),a,record['power'])
+            variance=record.get('variance',False)
+            assert type(variance) is bool
+            gamma=(1+sum(a))/M if variance else Q(0)
+            bounds.append((T,M,k,gamma))
+        return bounds
+    else:
+        powers=w.get('powers',[0]*len(w['caps']))
+        assert len(w['caps'])==len(powers)
+        for z,k in zip(w['caps'],powers):
+            if 'source' in z or 'base' in z:
+                base = z['base'] if 'base' in z else source(n,z['source'])
+                scale,a = Q(z['scale']),list(map(Q,z['harmonics']))
+            else:
+                base = z
+                scale,a = Q(1),list(map(entry,z['a']))
+            data = gram(n,base)
+            bounds.append(allowance(n,data,data[0],scale,a,k))
+    return [(*row,Q(0)) for row in sorted(bounds)]
 
 
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError("Enable assertions")
-    dims = list(map(int,sys.argv[1:])) or sorted(int(p.stem[1:]) for p in CERTS.glob('d*.json'))
+    dims = dimensions(sys.argv[1:])
     assert dims
     for n in dims:
         check(n)

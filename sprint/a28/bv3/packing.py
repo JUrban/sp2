@@ -2,11 +2,12 @@
 from bisect import bisect_right
 from fractions import Fraction
 from math import comb
+from hashlib import sha256
 import json
 import sys
 
 from flint import fmpq as Q, fmpq_poly as Polynomial, fmpz_poly, arb, arb_poly, ctx
-from independent import CERTS, X, check, gegen, strictly_positive
+from independent import path_for, dimensions, CERTS, X, check, gegen, strictly_positive
 
 ONE = Q(1)
 HALF = Q(1,2)
@@ -196,15 +197,15 @@ def pieces(w,profile,blocks,caps):
     c,l,d = blocks
     costs = list(map(Q,w['costs']))
     assert len(costs)==len(caps) and all(x>=0 for x in costs)
-    assert all(1<t<cut and m>0 for t,m in caps)
-    edges = sorted(set(R+[t for t,m in caps]))
+    assert all(1<t<R[-1] and m>0 and gamma>=0 for t,m,k,gamma in caps)
+    edges = sorted(set(R+[t for t,m,k,gamma in caps]))
     for a,b in zip(edges,edges[1:]):
         j = bisect_right(R,a)-1
         slope = S[j]
         mid = (a+b)/2
         phi = Y[j]+slope*(mid-R[j])
         alpha,beta = (ONE,ONE) if b<=cut else (l[0],sum(d)/sum(c))
-        paid = sum((x/m for (t,m),x in zip(caps,costs) if b<=t),Q(0))
+        paid = [(x/m,k,gamma) for (t,m,k,gamma),x in zip(caps,costs) if b<=t and x>0]
         yield a,b,alpha,beta,paid,slope,phi
 
 
@@ -219,9 +220,19 @@ def pair(P,s,C,amp,short,piece):
         m,r = (lo+hi)/2,(hi-lo)/2
         g = amp*(-arb(phi+slope*(m-(a+b)/2))).exp()
         base = arb(s*m/2).exp()
-        factors = [(base*paid,s/2),(2*base*C*alpha*g/short,s/2-slope),
+        factors = [(2*base*C*alpha*g/short,s/2-slope),
                    (-base*C*beta*g*g/short,s/2-2*slope)]
         A = [arb(0)]*order
+        # Positive scaled charges v^(-k)*exp(s*v/2) are convex for k>=0.
+        for weight,k,gamma in paid:
+            q = base*weight*(1+gamma)*arb(m)**(-k)
+            A[0] += q
+            A[1] += q*r*(s/2-k/m)
+            if gamma:
+                # The negative term uses the upper secant of a convex function.
+                jl,jh=[weight*gamma*arb(v)**(-2*k)*arb(s*v/2).exp() for v in (lo,hi)]
+                A[0] -= (jh+jl)/2
+                A[1] -= (jh-jl)/2
         remainder = arb(0)
         for coeff,rate in factors:
             d = arb(rate*r)
@@ -239,7 +250,9 @@ def pair(P,s,C,amp,short,piece):
 
 
 def packing(n):
-    w = json.loads((CERTS/f'd{n}.json').read_text())
+    raw = path_for(n).read_bytes()
+    print(n,"witness",sha256(raw).hexdigest(),flush=True)
+    w = json.loads(raw)
     assert type(w['n']) is int and w['n']==n
     caps = check(n,w)
     assert not w['prior_counts']
@@ -268,7 +281,7 @@ def packing(n):
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError("Enable assertions")
-    dims = list(map(int,sys.argv[1:])) or sorted(int(p.stem[1:]) for p in CERTS.glob('d*.json'))
+    dims = dimensions(sys.argv[1:])
     assert dims
     for n in dims:
         packing(n)

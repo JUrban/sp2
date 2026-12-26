@@ -1,10 +1,10 @@
 # Independent referee check of the cyclic BV3 average bound
 
-I checked [the a09 strong argument](../../a09/strong/README.md) from neighbor geometry through the unrestricted volume fraction. The [independent verifier](independent.py) proves the angular BV3 statements with rational and integer arithmetic. The [packing checker](packing.py) rederives the shell and Fourier tests using those same cap witnesses. Neither checker imports the original proof or search code. I also ran the original verifier separately.
+I checked [the a09 strong argument](../../a09/strong/README.md), [a19’s weighted version](../../a19/bv3/README.md) and [a06’s matrix rescalings](../../a06/bv3/README.md) from neighbor geometry through the unrestricted volume fraction. The [independent verifier](independent.py) proves the angular BV3 statements with rational and integer arithmetic. The [packing checker](packing.py) rederives the shell and Fourier tests using those same cap witnesses. Neither checker imports the original proof or search code. I also ran the original verifier separately.
 
 ## Geometry and averaging
 
-Normalize minimum separation to one. Connect two sites when their squared distance is below $T=1/(2(1-c))$, $1<T\le21/20$. With two such squared lengths $a,b$ and opposite squared length $d\ge1$, the cosine $(a+b-d)/(2\sqrt{ab})$ increases in each adjacent argument because $a-b+d,b-a+d>0$. Hence neighboring directions at a site have inner products at most $c$. If $d\ge T$, the cosine is at most $1/2$. This includes the jump at $T$.
+Normalize minimum separation to one. Connect two sites when their squared distance is below $T=1/(2(1-c))$, $1<T<2$. With two such squared lengths $a,b$ and opposite squared length $d\ge1$, the cosine $(a+b-d)/(2\sqrt{ab})$ increases in each adjacent argument because $a-b+d,b-a+d>0$. Hence neighboring directions at a site have inner products at most $c$. If $d\ge T$, the cosine is at most $1/2$. This includes the jump at $T$.
 
 Write $M$ for the degree at one site and use $F,S,B,p,N$ of the [proof](../../a09/strong/README.md), where $S$ denotes the **sum** of the three cyclic placements of $F$. For fixed first direction the projected Gegenbauer kernel is positive semidefinite by the spherical addition theorem on its orthogonal complement. Each projected vector contributes its length to the power $k$, so a zero vector contributes zero for $k>0$ and the constant kernel remains at $k=0$. The matrix involving $G_k$ is a Gram matrix. Their Schur product has nonnegative entry sum. This proves positivity over all ordered triples, including coincidences.
 
@@ -19,14 +19,52 @@ $$
 $$
 Indeed, the three ways for two indices to coincide contribute $S(x,x,1)$ for each **ordered** distinct pair. All equal indices contribute $M F(1,1,1)$. The $b_{11}$ terms combine as $M(M-1)+M(M-1)(M-2)=M(M-1)^2$. Thus the right side is nonnegative, and if $L\le0$ on the Gram domain then the ordered pair sum is at least $M(M-N)$.
 
-The pair sum over the whole graph is nonpositive. Wedges missing the opposite edge use $p\le0$ on $[-1,1/2]$. Every triangle with all three edges contributes twice the sum of its three angle evaluations. Divide its squared lengths by the smallest, giving $1,A_1,A_2$ with both parameters in $[1,T]$. The three cosines are in $[1-T/2,c]$ by monotonicity. For fixed $A_2$ one cosine is affine in $A_1$, and the other two have the form $x=(A_1+e)/(2\sqrt{A_1 b})$ with $|e|\le1/20$ and $1\le b\le21/20$. Direct differentiation gives
+For the unweighted case assume $T\le11/10$. The pair sum over the whole graph is nonpositive. Wedges missing the opposite edge use $p\le0$ on $[-1,1/2]$. Every triangle with all three edges contributes twice the sum of its three angle evaluations. Divide its squared lengths by the smallest, giving $1,A_1,A_2$ with both parameters in $[1,T]$. The three cosines are in $[1-T/2,c]$ by monotonicity. For fixed $A_2$ one cosine is affine in $A_1$, and the other two have the form $x=(A_1+e)/(2\sqrt{A_1 b})$ with $|e|\le1/10$ and $1\le b\le11/10$. Direct differentiation gives
 $$
  -\frac{x''}{(x')^2}=\frac{2\sqrt{A_1 b}(A_1-3e)}{(A_1-e)^2}
- \le \frac{2\cdot21\cdot24}{19^2}<4 .
+ \le \frac{2\cdot11\cdot14}{9^2}<4 .
 $$
-Thus $p'>0,p''>4p'$ suffice for separate convexity in both parameters. Successive linear interpolation bounds the sum by the largest corner value. The three types of corners give exactly the three tests in the proof. All are strict.
+Thus the a06 conditions $p''>0$ and $p''>4p'$ suffice for separate convexity in both parameters. If $p'<0$, both terms in $p''(x)(x')^2+p'(x)x''$ are nonnegative since $x''<0$. These conditions follow also from the a09 tests $p'>0,p''>4p'$. Successive linear interpolation bounds the sum by the largest corner value. The three types of corners give exactly the three tests in the proof. All are strict.
 
 Consequently $\sum M^2\le N\sum M$ and Cauchy–Schwarz bounds the mean by $N$, with the empty graph immediate. This is a mean over sites. In a periodic packing one may group ordered wedges into translation classes. A finite triangle has trivial stabilizer under translations, and the same six rooted oriented wedges occur for each triangle class. Equivalently, take a subperiod lattice with shortest translation larger than four times the cutoff before summing. The density proof uses this periodic mean, so it needs no assumption about missing neighbors across a finite window boundary.
+
+## Coupled inner-shell corrections
+
+The argument for [coupled witnesses](../../a09/strong/README.md) compares **linear combinations** of mean counts. It need not bound each count by its corrected denominator. For squared cutoffs $L<T$, let $q=\sum_{j\ge0}q_jP_j^n$ have nonnegative coefficients. Add $q$ to $p$ when both adjacent squared lengths are below $L$. The extra off-diagonal sum is at least $q_0M_L^2-q(1)M_L$ by the addition theorem. For an absent opposite edge the modified polynomial $f=p+q$ is only needed up to $1-T/(2L)$ by monotonicity of the cosine. For a complete triangle consider the actual three squared lengths. With at most one inner side the previous proof applies. With three inner sides the sum uses $f$ for each angle throughout $[1,L]^3$. With two inner sides the sum uses $f$ only opposite the outer side, on $[1,L]^2\times[L,T]$. These closed boxes contain all needed boundary cases. The previous derivative estimate holds in every coordinate, so both new sums attain maxima at corners. The checker uses Sturm signs for $-f,f'',f''-4f'$ on their respective intervals. At each corner compute $y=x^2$ rationally for each positive cosine $x$, split $p(x)$ or $f(x)$ into even and odd parts $a(y)+x b(y)$, and use an outward dyadic bound on $\sqrt y$ chosen by the sign of $b(y)$. Integer square roots give the two bounds within $2^{-300}$.
+
+Writing $E$ for site average, $N$ for the upward-rounded original degree bound, and $B>0$ for the inner effective denominator, the consequences are
+$$
+\begin{aligned}
+0 &\ge E[M_T^2-NM_T+q_0M_L^2-q(1)M_L]\\
+  &\ge N E[M_T-H]+(2q_0B-q(1))E[M_L-B],\\
+H&=N-\frac{B(q_0B-q(1))}{N}.
+\end{aligned}
+$$
+The discarded terms are $E[(M_T-N)^2+q_0(M_L-B)^2]$. Rounding $H$ up preserves the inequality. The checker expresses the initial vector of required coefficients $D_i/H_i$ as a nonnegative linear combination of these rows, each divided by its $N_i$, by reverse elimination and explicit reconstruction. This proves the total charge bound even when a particular $E[M_i]\le H_i$ is unknown.
+
+## Weighted cancellation
+
+For the [weighted witnesses](../../a19/bv3/README.md) keep each neighbor at squared displacement $a$ independently with probability $a^{-k}$ for an integer $k\ge1$. The ordered-pair inequality applies to every retained set. Its expected left side attaches the product of the two retention probabilities to each wedge. Missing edges still give nonpositive terms. A triangle with squared lengths $a,b,d$ contributes twice $(abd)^{-k}\sum_{y\in\{a,b,d\}} y^kp(x_y)$ with multiplicity, where $x_y$ is the cosine opposite side $\sqrt y$. Once the latter sum is nonpositive, the previous mean argument applies on the joint space of site and retention randomness. The expected retained count equals the weighted degree. The power is applied to **squared** distances.
+
+For $1\le k\le36$ I independently clear denominators by homogeneous Horner evaluation. Divide lengths by the smallest and order as $1,U,V$. With $h=\deg p$ form
+$$
+ \sum_{(a,b,d)} d^{2k+h}(2ab)^h\,\operatorname{den}(p)\,
+ p\!\left(\frac{a^2+b^2-d^2}{2ab}\right)
+$$
+over the three cycles of $(1,U,V)$. The extra factor $(2UV)^h\operatorname{den}(p)$ is positive. Substitute $U=1+xy,V=1+x$ and use a rectangle $0\le x\le r$, $0\le y\le1$ with $r$ rounded outward from $\sqrt T-1$ on a $2^{-32}$ grid. Every entry of the resulting Bernstein array is strictly negative. The transform in one variable on $[0,r]$ for degree $D$ sends the $j$th monomial to $r^j\binom ij/\binom Dj$ at index $i$. The same signs follow from the authors' direct trinomial expansion and Möbius substitutions.
+
+For larger $k$ put $H(x)=(p(x)-p(1/2))/(x-1/2)$. I used an alternative interpolation for comparing sides $b,d$ at fixed third squared length $a$. Let $y$ run between $b,d$, $z=bd/y$ and $x(y)=(a+z-y)/(2\sqrt{az})$. Both $y,z$ stay between $b,d$, and
+$$
+ 0<-yx'(y)=\frac{z+3y-a}{4\sqrt{az}}\le\frac{4T-1}{4}.
+$$
+Thus $x$ decreases from the larger cosine to the smaller and remains in $[1-T/2,c]$. Sturm signs $H,H',4kH-(4T-1)H'>0$ make $y^k H(x(y))$ increasing. The original interpolation at fixed total and product is also valid with its larger factor $5T-2$. Opposite ordering gives nonpositive covariance with $x_y-1/2$, and the latter has nonpositive mean by concavity of cosine for acute angles. All angles are acute since $T<2$. The remaining term $p(1/2)\sum y^k$ is negative.
+
+
+A variance correction is available for any such power. Put $q_i=a_i^{-k}$ for squared displacements $a_i$, $W=\sum_i q_i$, $V=\sum_i q_i(1-q_i)$ and $A_1=\sum_j a_j^{\rm harm}$. The retained-count expectation of $M(M-N)$ is $W^2-NW+V$. The retained sum of the harmonic kernel including its diagonal has expectation
+$$
+   \sum_{i,j}q_i q_j A(x_{ij})+A_1V\ge A_1V.
+$$
+This strengthens the previous site-average inequality to $E[W^2-NW+(1+A_1)V]\le0$. Substitute $W^2\ge 2NW-N^2$ to conclude $E[W+\gamma V]\le N$ with $\gamma=(1+A_1)/N$, also valid for $N$ rounded upward before the substitution. For these charges the radial checker takes the lower tangent of $(1+\gamma)v^{-k}e^{s_0v/2}$ and subtracts the upper secant of $\gamma v^{-2k}e^{s_0v/2}$, both convex before subtraction.
 
 ## Independent checks on each cap
 
@@ -36,13 +74,13 @@ $$
  \frac{(-1)^h\prod_{i=0}^{j-h-1}(n-2+2i)}{2^h h!(j-2h)!}\,
  x^{j-2h}(r^2)^h.
 $$
-For the projected kernel use dimension $n-1$, $x=t-uv$, $r^2=(1-u^2)(1-v^2)$ and divide by $\binom{n+j-4}j$. For the matrix vectors use dimension $n+2k$ and $r=1$, without normalization. The pair polynomial is obtained by substituting the three coincidence patterns into the resulting $F$. Its three univariate sign tests use exact Sturm sequences. The two irrational corner sums have form $a+b\sqrt y$ for rational $a,b,y$, $y>0$. Their signs are decided by signs and squared comparisons.
+For the projected kernel use dimension $n-1$, $x=t-uv$, $r^2=(1-u^2)(1-v^2)$ and divide by $\binom{n+j-4}j$. For the matrix vectors use dimension $n+2k$ and $r=1$, without normalization. The pair polynomial is obtained by substituting the three coincidence patterns into the resulting $F$. For a compact witness subtract the original independent harmonic terms from $p-1,N-1$, scale the two remaining expressions by the common positive rational, then add back the constant one and the **new** nonnegative harmonic terms. Scaling $G_k,B$ together scales $L$ by exactly this factor and preserves positivity. A smaller cutoff only restricts the triple domain, so one proof per base suffices. The resulting univariate sign tests use exact Sturm sequences. The two irrational corner sums have form $a+b\sqrt y$ for rational $a,b,y$, $y>0$. Their signs are decided by signs and squared comparisons.
 
 For the triple sign I used a separate tensor Bernstein verifier on $[-1,c]^3$. At degree $D$ in each variable the transform for the monomial of degree $j$ is
 $$
   M_{ij}=\frac{[z^j](1-z)^{D-i}(1+cz)^i}{\binom Dj}.
 $$
-This follows by taking the average of all products of $j$ distinct entries among $D-i$ copies of $-1$ and $i$ copies of $c$. Transform $L$ and the determinant $g=1+2uvt-u^2-v^2-t^2$ exactly. For each polynomial take a positive integer scale, possibly different, and round each scaled coefficient **up** to an integer of absolute value at most $2^{60}$. Midpoint subdivision uses $\lfloor(a+b+1)/2\rfloor$ to preserve upper bounds, so every intermediate sum fits in signed 64 bits. All products in the multiplier tests use unbounded integers.
+This follows by taking the average of all products of $j$ distinct entries among $D-i$ copies of $-1$ and $i$ copies of $c$. Transform $L$ at degree $D$ and the determinant $g=1+2uvt-u^2-v^2-t^2$ at degree two. For each polynomial take a positive rational scale and round each scaled coefficient **up** to an integer. The absolute limits are $2^{124}$ and $2^{88}$ respectively. The [C++20 subdivision](wide.cpp) uses $\lfloor(a+b+1)/2\rfloor$ at midpoints, preserving upper bounds. The intermediate sum fits in signed 128 bits. Elevate the determinant to the common degree only for a multiplier test. In each coordinate use the three weights $(D-i)(D-i-1),2i(D-i),i(i-1)$, omitting their common positive denominator $D(D-1)$. Since $2\le D\le31$, the three passes leave the absolute value below $2^{118}$. All ratios are compared by successive Euclidean quotients and remainders without cross multiplication. The code counts depth from zero and cycles the split axis, allowing at most 60 bisections per axis. The endpoints are therefore exact integers on a common grid with denominator $2^{60}$.
 
 Only $u\le v\le t$ need be covered, by the checked symmetry. A box is discharged if it misses this ordering, if $L$ is nonpositive coefficientwise, if $g$ is strictly negative coefficientwise, or if there exists $\lambda\ge0$ with $f_i+\lambda g_i\le0$ for every index of the two scaled upper arrays. The latter proves $L\le0$ on $g\ge0$ since the Bernstein basis is nonnegative. It suffices to take the largest lower requirement $f_i/(-g_i)$ over $f_i>0$ after checking $g_i<0$ there, then test all upper requirements with $g_i>0$. Otherwise bisect and process **both** children. Depth exhaustion fails the proof.
 
@@ -56,17 +94,17 @@ where $X,Y,Z$ correspond to the longest, middle and shortest opposite sides. The
 
 For three short sides, $Z<0$ implies $Y<0$ by the short polynomial's sign below $1/2$ and monotonicity above it. Otherwise it suffices to check scale one whenever the bracket is positive. At this scale the checker multiplies by $e^{\Phi(v)}$ to check $e^{\Phi(v)}X+e^{\Phi(u)}Y+Z$ by interval values and gradient enclosures on rectangles within linear profile pieces. For mixed cases the checker bounds $Y+e^{\Phi(t)-\Phi(tu)}\max(0,Z)$ from above using the smallest possible scale in a rectangle, then bounds its positive part times the outer exponential. The cosine extrema are at rectangle corners. This keeps the two ratios coupled with the correct signs.
 
-Normalized Laguerre polynomials are constructed directly using the monomial coefficient $(-1)^i\binom ji/(n/2)_i$ and alternate degree signs for the Fourier polynomial. For either unbounded ray shift the endpoint to zero and clear denominators. Nonnegative coefficients with positive constant suffice. Otherwise substitute $1+2x$ in the polynomial and its coefficient reversal, covering $[1,\infty)$ and $[0,1]$ recursively. For finite radial pieces split at every knot and charge cutoff. Multiply the allowance minus the test function by $e^{s_0 v/2}$. The result is a sum of exponentials and a polynomial. In local coordinates $x\in[-1,1]$ expand each $a e^{dx}$ through degree 19 with remainder bounded by $|a|e^{|d|}|d|^{20}/20!$. A strict positive constant after subtracting the sum of the other absolute coefficients and remainders proves the piece. Otherwise bisect. Both one-sided conditions are checked, and every charge cutoff is strictly inside the short shell for these witnesses.
+Normalized Laguerre polynomials are constructed directly using the monomial coefficient $(-1)^i\binom ji/(n/2)_i$ and alternate degree signs for the Fourier polynomial. For either unbounded ray shift the endpoint to zero and clear denominators. Nonnegative coefficients with positive constant suffice. Otherwise substitute $1+2x$ in the polynomial and its coefficient reversal, covering $[1,\infty)$ and $[0,1]$ recursively. For finite radial pieces split at every knot and charge cutoff. Multiply the allowance minus the test function by $e^{s_0 v/2}$. For each charge the resulting term is proportional to $v^{-k}e^{s_0v/2}$, a positive log-convex function. Use its affine lower tangent at the midpoint. This leaves two exponentials and a polynomial. In local coordinates $x\in[-1,1]$ expand each $a e^{dx}$ through degree 19 with remainder bounded by $|a|e^{|d|}|d|^{20}/20!$. A strict positive constant after subtracting the sum of the other absolute coefficients and remainders proves the piece. Otherwise bisect. Both one-sided conditions are checked, and every charge cutoff is strictly inside the support.
 
-Finally a charge $D$ at squared cutoff $T$ with certified mean $\le M_*$ adds $D/M_*$ per displacement inside that cutoff and costs at most $D$ after periodic averaging. No pointwise degree bound is needed. The remainder is the [ordinary summation argument](../../../bounds/README.md) using the Fourier sign via Poisson summation, the positive rooted Gram kernel, cancellation of distinct triples, and large cubes with a guard strip. The checker recomputes the density expression and compares it strictly to both the printed upper decimal and the older a09 decimal.
+Finally a charge $D$ at squared cutoff $T$ with certified mean $\le M_*$ adds $D v^{-k}/M_*$ per displacement inside that cutoff and costs at most $D$ after periodic averaging. No pointwise degree bound is needed. The remainder is the [ordinary summation argument](../../../bounds/README.md) using the Fourier sign via Poisson summation, the positive rooted Gram kernel, cancellation of distinct triples, and large cubes with a guard strip. The checker recomputes the density expression and compares it strictly to both the printed upper decimal and the older a09 decimal.
 
 ## Replay and provenance
 
-The [independent run](independent.log) and [original run](replay.log) below use the witnesses at `a639b6c`. Both pass all four dimensions. Reproduce from the project root using python-flint and NumPy for the independent check. The original additionally uses a C11 compiler.
+The initial [independent run](independent.log) and [original run](replay.log) use the witnesses at `a639b6c`. Both pass all four dimensions. Current source uses python-flint and a C++20 compiler supporting signed 128-bit integers for the independent check. The original additionally uses a C11 compiler.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-taskset -c 18 venv/bin/python sprint/a28/bv3/packing.py 9 10 11 12
+taskset -c 18 venv/bin/python sprint/a28/bv3/packing.py
 taskset -c 18 venv/bin/python sprint/a09/strong/strong_verifier.py 9 10 11 12
 ```
 

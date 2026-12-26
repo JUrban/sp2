@@ -136,3 +136,9 @@ The optional argument `--self-shift auto` in **weighted_fit.py** finds the large
 ~~~sh
 taskset -c 17 ./constrain.sh 16 work/w16_.605_p.npz 13 .625 12 10 .03
 ~~~
+
+[Reweighting](reweight.py) tests larger root shifts on an already verified cap while holding its exponent fixed. It repeats the C11 and bivariate checks and promotes only a strict improvement passing the radial and angular checks.
+
+~~~sh
+taskset -c 17 ../../../venv/bin/python -B reweight.py 13 14 15 16
+~~~

@@ -72,7 +72,12 @@ def values(tx,px,c,L,grad=False):
     return tuple(map(reduce,v)) if grad else reduce(v)
 
 
-def solve(n,c,frac,out,tm=2e-8,steps=80,pm=1.5e-5,reg=1e-10,seed=None):
+def solve(n,c,frac,out,tm=2e-8,steps=80,pm=1.5e-5,reg=1e-10,seed=None,free=False):
+    global cyc
+    if free:
+        # Only optimize on [-1,1/2]. The separate power refit must still
+        # verify the entire weighted triangle domain.
+        cyc=lambda cap:np.full(6,.5)
     start=time.time()
     initialize(n,tm)
     print(n,c,frac,'origin',e.origin(e.L),'margin',tm,flush=True)
@@ -103,6 +108,7 @@ def solve(n,c,frac,out,tm=2e-8,steps=80,pm=1.5e-5,reg=1e-10,seed=None):
                 r=subprocess.run([HERE/'bv3','--cert',out+'.tmp'],text=True,capture_output=True)
                 print(r.stdout.strip(),flush=True)
                 if r.returncode==0:
+                    if free: return
                     from reweight import reweight
                     best=reweight(w)
                     Path(out+'.proof.json').write_text(json.dumps(best,separators=(',',':'))+'\n')
@@ -142,4 +148,5 @@ if __name__=='__main__':
     p.add_argument('--pm',type=float,default=1.5e-5)
     p.add_argument('--reg',type=float,default=1e-10)
     p.add_argument('--seed')
+    p.add_argument('--free', action='store_true')
     solve(**vars(p.parse_args()))

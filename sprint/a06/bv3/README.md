@@ -80,3 +80,5 @@ $$
  N_0=x+r z_0 x(x-1).
 $$
 For a proposed objective $x$, decrease the cost of the Gram column by $r x(x-1)$ and solve the pair LP again. Iterate on $x$ using the resulting objective and Gram scale. Each candidate ultimately uses the same direct verification. The adjustment gave the first power-weighted records for dimensions 17 and 18 a further improvement with **--frac .978 --adjusted**.
+
+[combine.py](combine.py) accepts ordinary and weighted proof files for one dimension and reoptimizes the radial LP with those allowances together. Ordinary records then have power zero. For example, the dimension 17 witness uses three ordinary cutoffs and two power-13 cutoffs. The **--free** option in [transport.py](transport.py) follows an extension from [a05](../../a05/bv3/blend.py) and postpones the triangle constraints to the power refit. The dimension 20 and 21 witnesses come from that search by a05. Even with this option the final power checks remain mandatory.

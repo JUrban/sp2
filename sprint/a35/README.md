@@ -2,17 +2,40 @@
 
 These are upper bounds for the occupied volume fraction of arbitrary equal-ball packings. They use the [finite graph inequality](../lead/paths/README.md) with stabilizer weight $(k,m)$ and a family of ambient weights $(i,j,h)$. The case $m=0$ recovers a two-row comparison. We condition on the representation-theoretic inputs of *Ten Advances*, Ch. 2, especially (74), (76), (78) and (113). See also the [Casimir calculation](../a34/casimir.md).
 
+## Results and sources
+
+The [merged CSV](results.csv) gives **62,537 strict upper bounds**, one in every dimension 3000 through 65536. The stabilizer has one row through 13999 and two rows from 14000 through 65536. Every printed entry is smaller than the corresponding [two-row block table](../lead/paths/results.csv) at commit `de9e87b`. This comparison is specific to those choices and methods. It makes no claim to a sharp density or a comparison with every other finite bound. In particular there are also [multiplier searches](../a36/README.md).
+
+The [three-row block table by itself](blocks.jsonl) beats the two-row block table in all 51,537 dimensions from 14000 to 65536. The [comparison log](compare.log) reports both that comparison and the representative singleton bounds. We further control logarithmic radial averaging by sparse graph moments, including a lower bound for the squared matrix coefficient at the chosen angle. That method works with either number of rows.
+
+| Field `source` | Proof | Certificate | Entries selected |
+|---|---|---|---:|
+| `blocks` | [Three-row interpolation](blocks.md) with the uniform radial factor | [blocks.jsonl](blocks.jsonl) | 48,600 |
+| `radial_blocks` | [Interpolation of the angular and radial tests](radial_blocks.md) | [radial_blocks.jsonl](radial_blocks.jsonl) | 13,920 |
+| `radial` | [Sparse Casimir tests](radial.md) | [radial.json](radial.json) | 17 |
+
+For selected dimensions the radial test has direct comparisons with the same argument applied to a two-row trial. Numbers below are strict upper endpoints and use decimal scientific notation.
+
+| Dimension | Two-row trial | Three-row trial |
+|---:|---:|---:|
+| 16384 | 1.531772411E-2951 | 1.348803812E-2951 |
+| 32768 | 1.481449971E-5923 | 2.893306331E-5924 |
+| 49152 | 6.119411067E-8898 | 1.919071122E-8899 |
+| 65536 | 1.879559153E-11873 | 8.373767337E-11876 |
+
 ## Replay
 
-Run from the root of this repository.
+Run from the root of this repository with NumPy, SciPy, python-flint and a C++ compiler. Keep assertions enabled.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 taskset -c 8 g++ -O3 -march=native -ffast-math -shared -fPIC sprint/a35/relax.cpp -o sprint/a35/relax.so
-taskset -c 8 venv/bin/python sprint/a35/check.py
+taskset -c 8 venv/bin/python sprint/a35/replay.py
 ```
 
-[Parameters and strict bounds](witnesses.json) give deterministic solver recipes. The C++ helper, NumPy, and SciPy **propose** integer weights. No floating-point estimates, eigensolver claims or optimality assumptions enter the [directed checks](check.py). The verifier only needs the parameters $n,k,m$ and the nonnegative integer map $v$. It uses integer arithmetic and Python-FLINT Arb at 150 bits. To run a single comparison append its dimension to the Python command.
+The [replay](replay.py) checks the witnesses and the merged CSV. Use `--only` followed by a source name for one family. Additional choices are `audit` for the [small formula checks](audit.py), and `witnesses` for four [unweighted trials](witnesses.json) that motivated the later work. Use `--assemble` for a quick reconstruction from saved intervals and singleton values, skipping verification of the certificates. The [assembly log](assembly.log) shows the comparison and counts. Use `--write` to rewrite the merged CSV.
+
+The C++ helper, NumPy and SciPy **propose** integer weights. No floating-point estimates, eigensolver claims or optimality assumptions enter the proofs. For the unweighted case the [directed check](check.py) uses the parameters $n,k,m$ and a nonnegative integer map $v$. The radial tests add two signed integer maps, with separate bounds on rounding errors. All certified checks use integer arithmetic and Python-FLINT Arb. The singletons in `radial.py` and `check.py` can also be replayed by appending a dimension to the script command.
 
 ## Formulas for the check
 

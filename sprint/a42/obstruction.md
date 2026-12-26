@@ -52,7 +52,8 @@ Fixing $X_i$, the map from the other three points to $A,G,V$ has
 absolute determinant one. Hence its full Lebesgue integral is
 $\ell^{-m} T$. Any positive Gaussian majorant built by paying the
 full determinant for each term has cost at least this integral.
-The diagonal $G=A=0$ gives $B(0,0)=L$ when $s=1$.
+On the slice $G=0$ the integral of $B(A,0)$ in $A$ is $L$.
+The full diagonal gives $B(0,0)=L$ when $s=1$.
 
 ## The Gaussian transform
 

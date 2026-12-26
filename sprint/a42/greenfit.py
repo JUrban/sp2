@@ -1,7 +1,7 @@
 """Generate candidate slit-potential coefficients by Chebyshev collocation."""
 import numpy as np
 from scipy.optimize import brentq,minimize
-from math import *
+from math import hypot
 
 def basis(Z,n):
     t=np.sqrt(Z*Z-1+0j)
@@ -27,4 +27,4 @@ if __name__=="__main__":
     def fitD(ar):return brentq(lambda D:fit(D,*ar),2,2.1)
     result=minimize(lambda t:-fitD(t),[.62,.64],bounds=[(.5,.8),(.55,.7)],tol=1e-10)
     print(result.x,-result.fun)
-    for n in (12,18,24):fit(2.0272,.62,.64,n,True)
+    fit(2.02728,.6207,.636,18,True)

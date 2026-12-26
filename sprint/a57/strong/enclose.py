@@ -270,8 +270,9 @@ def pref(a,stab=False):
 
 @lru_cache(None)
 def mesh(r,d):
-    cells=[R(2*k+1-r,1)/r for k in range(r)]
-    return [(z,(1-z*z)**d/beta(2*d,0).sqrt() if d else (pi*z/2).cos()) for z in cells]
+    assert r>=3
+    cells=[R.legendre_p_root(r,k,weight=True) for k in range(r)]
+    return [(z,b*((1-z*z)**d/beta(2*d,0).sqrt() if d else (pi*z/2).cos())) for z,b in cells]
 
 def transcost(x,m,c,w,r,d,scale):
     assert w>1
@@ -287,9 +288,18 @@ def transcost(x,m,c,w,r,d,scale):
         term=cs*(c*y/2-y*y/(4*B)*(1-1/(8*B))).exp()
         for k in range(5):
             val[k]+=term*z**k
-    return (w*norm).log(),Poly([v*(scale*w)**k*2/r/facts[k] for k,v in enumerate(val)])
+    # Bernstein ellipse of parameter 2, using |z| <= 5/4.
+    rad=R(5)/4
+    y=w*rad
+    lo=x+(1-y)/(3*m)
+    assert lo>0
+    b=m*A(lo)
+    amp=(1+rad*rad)**d/beta(2*d,0).sqrt() if d else (pi*rad/2).exp()
+    amp*=(abs(c)*y/2+y*y/(4*b)*(1+1/(8*b))).exp()
+    rem=(16*rad**4*amp/2**(2*r)).upper()
+    return (w*norm).log(),Poly([(v+BOX*rem)*(scale*w)**k/facts[k] for k,v in enumerate(val)])
 
-def dimension(a,b,u,m,L,w,B,r,shape,last):
+def dimension(a,b,u,m,L,w,B,r,shape,last,tilt):
     logpref=(pref(a)/pref(b,True)).log()
     error=sum(1/(12*(m*x-rad-1)) for x,rad in zip(a[:-1] if last else a,B))
     error+=sum(1/(12*(m*x-1))+1/(8*m*A(x-1/m)) for x in b)
@@ -312,7 +322,7 @@ def dimension(a,b,u,m,L,w,B,r,shape,last):
     mg=Poly([(L*T0*alpha)**k/facts[k] for k in range(5)])
     mg=(mg*Poly([(k+1)*(-2*alpha)**k for k in range(5)])).truncate(5)
     for i,x in enumerate(a[1:],1):
-        c=(grad[i]-grad[0]*u[i]/u[0])/m
+        c=(grad[i]-grad[0]*u[i]/u[0])/m-tilt[i]
         scale=-alpha*u[i]
         if last and i==len(a)-1:
             val,co=last.cost(m,c,scale)
@@ -324,7 +334,7 @@ def dimension(a,b,u,m,L,w,B,r,shape,last):
     rem+=2*total.upper().min(mg[0].upper()).log()
     return logpref+error+rem-(2*pi*m).log()/2
 
-def score(start,end,rows,widths,L0="8.264",r=128,verbose=False,shape=None,discrete=None):
+def score(start,end,rows,widths,L0="8.264",r=48,verbose=False,shape=None,discrete=None,tilts=None):
     assert type(start)==type(end)==int and 10000<=start<=end
     a,b,u,F,Z,U=data([R(str(x)) for x in rows])
     assert 0<Z<1 and all(f>0 for f in F)
@@ -349,6 +359,10 @@ def score(start,end,rows,widths,L0="8.264",r=128,verbose=False,shape=None,discre
         g-=sum(1/(t-y)+1/(1+t+y) for y in a[:-1])
         d=g*F[-1]-sum((1/(t-y)+1/(1+t+y))*f for y,f in zip(a[:-1],F))
         leading+=(t-x)*(u[-1]-d/Z)
+    tilt=[zero]+[R(str(y))/(x*m).sqrt() for x,y in zip(a[1:],tilts or [0]*(p-1))]
+    assert len(tilt)==p
+    u=[x+y for x,y in zip(u,tilt)]
+    assert all(x>0 for x in u)
     L0=R(str(L0))
     L=L0*m.root(3)
     w=[None]+[R(str(y))*(m*x).sqrt() for x,y in zip(a[1:],widths)]
@@ -360,7 +374,7 @@ def score(start,end,rows,widths,L0="8.264",r=128,verbose=False,shape=None,discre
     assert X[0]+(p-1)/m<1 and (last or X[-1]>0),(X[-1],float(B[-1]))
     assert all(X[i]>y>X[i+1] for i,y in enumerate(Y))
     angular_rem=angular(a,b,u,F,Z,m,L,w,shape,last,verbose)
-    D=dimension(a,b,u,m,L,w,B,r,shape,last)
+    D=dimension(a,b,u,m,L,w,B,r,shape,last,tilt)
     airy=L0*T0+(1+k/m)**(R(2)/3)*K0*sum(f*y*y for f,y in zip(F,u))/(2*L0**2*Z)
     rest=1+((n+2)/R("3.76")).log()-k*U+D+(1+k/m)*angular_rem
     result=airy+n.root(3)**2*leading+rest/n.root(3)

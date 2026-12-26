@@ -6,7 +6,7 @@ cases=[
     (4,[.40785743021531173,.086308263042055,.020022450683246994,.004185699340950149,.0007137612207335352,9.068160694992972e-05,6.681246402303389e-06],[4.13,4.55,0],1.16),
     (5,[.5014825057304303,.12219037466812462,.0350471345492293,.00986356457657537,.0025015025885298664,.000533081990028263,8.958284944342937e-05,1.115205109583651e-05,8.328591769590708e-07],[3.88,4.16,4.36,0],1.156),
 ]
-def case(k,start,end=None,r=256):
+def case(k,start,end=None,r=48):
     p,rows,w,nu=cases[k]
     if end is None:end=start
     alpha=float(rows[-1])*((start+end)/2-2*p-1)
@@ -19,5 +19,5 @@ if __name__=="__main__":
                              [4000000,4500000,5000000,10000000,20000000]]):
         for n in data:
             try:
-                print(k,n,*[round(float(case(k,n,int(n*(1+frac)),r).upper()),7) for frac,r in [(0,1024),(.005,512)]],flush=True)
+                print(k,n,*[round(float(case(k,n,int(n*(1+frac)),r).upper()),7) for frac,r in [(0,48),(.005,48)]],flush=True)
             except AssertionError as e:print("invalid",k,n,str(e))

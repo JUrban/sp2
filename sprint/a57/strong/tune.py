@@ -34,7 +34,7 @@ def tune(p,target):
         params=np.exp(np.r_[r.x,x])
     return params
 
-def show(n,p,target,widths,shape,r=192):
+def show(n,p,target,widths,shape,r=48):
     rows=tune(p,target)
     v=score(n,n,rows,widths,r=r,shape=shape)
     print(n,p,target,",".join(f"{z:.9g}" for z in rows),float(v.upper()),flush=True)
@@ -60,7 +60,7 @@ def optimize(n,p):
     def f(vec):
         rows,w,ds=propose(vec)
         try:
-            v=score(n,n,rows,w,r=192,shape=shape,discrete=ds)
+            v=score(n,n,rows,w,r=48,shape=shape,discrete=ds)
             return (float(v.upper())-2.8)*n**(1/3)
         except AssertionError:return 1e4+sum(vec*vec)
     res=minimize(f,np.zeros(3*p-1),method="BFGS",options={"eps":1e-4,"gtol":1.e-3,"maxiter":30})
@@ -70,13 +70,13 @@ def optimize(n,p):
     print("vector",res.x,"rows",list(map(float,rows)),"w",list(map(float,w)),"ds",ds,flush=True)
     return rows,w,ds
 
-def precond(n,k):
+def precond(n,k,cap=10000):
     from measure import cases
     p,bb,ww,nu=cases[k]
     base=np.array(bb,float)
     alpha=base[-1]*(n-2*p-1)
     J=int(alpha+5*alpha**.5+3)
-    J=min(int(n*base[-2]*.55),J)
+    J=min(int(n*base[-2]*.55),J,cap)
     shape=[7]*(p-2)+[0]
     t=np.log(base)
     fun=lambda v: grad(np.exp(v))
@@ -92,7 +92,7 @@ def precond(n,k):
     def f(vec):
         rows,w,ds=propose(vec)
         try:
-            v=score(n,n,rows,w,r=192,shape=shape,discrete=ds)
+            v=score(n,n,rows,w,r=48,shape=shape,discrete=ds)
             return (float(v.upper())-2.8)*n**(1/3)
         except AssertionError:return 1e4+sum(vec*vec)
     res=minimize(f,np.zeros(3*p-1),method="BFGS",options={"eps":1e-4,"gtol":1.e-3,"maxiter":40})

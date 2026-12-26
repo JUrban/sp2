@@ -69,3 +69,10 @@ $$z\le z_*=\frac{2+A+B-c_0}{2\sqrt{(1+A)(1+B)}}.$$
 Indeed the displayed quotient with fixed $c_0$ is nondecreasing in both arguments throughout the box since $c_0\ge|a-b|$ holds throughout. The checker verifies the derivative test and the angular inequality at $z_*$ with Arb enclosures, using lower endpoints for $\sqrt{XY}$ and upper endpoints for $X+Y$ in the numerator of $W$. Unresolved squares are split in four. The replay visits 1083 terminal squares including the analytic cases.
 
 This proves the geometric criterion's hypotheses. Applying it in large squares and using covolume two of each layer gives the stated density bound by the [cube count](../a01/README.md).
+
+For an independent arithmetic replay run `venv/bin/python sprint/a07/independent.py`. This replaces the Arb test by rational bounds, rounding square roots down with integer square root at scale $10^9$ and adding $10^{-9}$ for upper bounds. It rounds $z_*$ upward at the same scale before the derivative and wedge tests. For the target angle at that enlarged cosine $z$ it uses
+$$
+ \frac{\arccos z}{2\pi}\le \frac14-\frac{1}{2(3.14160)}
+ \sum_{k=0}^{9}\frac{\binom{2k}k z^{2k+1}}{4^k(2k+1)}.
+$$
+This follows from the first ten positive terms of the arcsine series and $\pi<3.14160$. The derivative test uses $\pi>3.14159$. This replay also verifies 1083 terminal squares.

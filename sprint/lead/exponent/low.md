@@ -46,7 +46,7 @@ $$
 $$
 Here $G(Z)=\int e^{-m x Z}\,d\nu(x)$ for a positive measure. We work in $-d\le\Re w\le1$ with cuts on $\Re w=1/2$, $|\Im w|\ge Y_0$. The window pole lies outside. The contour justifications of [the slit proof](../../a14/slit.md#contour-integrals-and-reconstruction) apply. The crossing identity, conjugation, and $\Re U$ bounded on the cut strip including both banks suffice for the large heights and notch limits. The window has modulus at most $e^{1-(\Im w)^2}$ on the strip. Its integral in absolute value against $|dw|/(2\pi)$ on each vertical segment is less than one.
 
-By [the descent theorem](../../a41/slit.md), $X$ increases strictly. At $s=0$, $F'(0)>0$, and $F'(-1.5b)<0$ since $D'(0)=0$, $D''(0)=1$, $|D'''|\le88$ and $|h'|\le1.01 b$ on the real segment. Also $F'(-.99b)>0$ from $|U''|\le6b$ and the derivative losses at most $5.2\rho b$. Thus $s_0=X^{-1}(0)\in(-1.5b,-.99b)$ minimizes $F$ on the segment. We have
+By [the descent theorem](../../a41/slit.md), $X$ increases strictly. At $s=0$, $F'(0)>0$, and $F'(-1.5b)<0$ since $D'(0)=0$, $D''(0)=1$, $|D'''|\le88$ and $|h'|\le1.01 b$ on the real segment. Also $F'(-.985b)>0$ from $|U''|\le6b$ and the derivative losses at most $5.2\rho b$. Thus $s_0=X^{-1}(0)\in(-1.5b,-.985b)$ minimizes $F$ on the segment. We have
 $$
  F(s_0)\ge(-.5-5.2\rho-150b)b^2 .
  \tag{2}
@@ -152,7 +152,7 @@ $$
  \tag{5}
 $$
 Indeed $F''\ge1-(176+10)b>.99$ on the negative interval. For $r=(s-s_0)/b$ this gives a ratio at most
-$(2.01+r)^2e^{-.495\tau r^2}<4.1$ by $\log(1+t)\le t$ for $t>-1$. On the positive interval use $F(s)\ge F(0)$ and $4b^{-2} e^{-.495\cdot.99^2\tau}<1$.
+$(2.015+r)^2e^{-.495\tau r^2}<4.1$ by $\log(1+t)\le t$ for $t>-1$. On the positive interval use $F(s)\ge F(0)$ and $4b^{-2} e^{-.495\cdot.985^2\tau}<1$.
 
 Apply Cauchy's formula at real $u\in[-b,3/4]$ with the factor $1/(w-u)$. The previously bounded boundary pieces now cost at most $e^{mC}$ since the new factor costs at most $1/b$. For each low energy move the central part of its right-hand integral to $s$ if $|s-u|\ge\delta=.5/\sqrt m$, and otherwise to $s'=s-\delta$ if $s<u$ and $s'=s+\delta$ if $s\ge u$. In the first case write $s'=s$. These lines are inside the strip since $\delta<.037b$. A residue is picked up exactly when $s<u$.
 

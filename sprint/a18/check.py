@@ -52,8 +52,12 @@ def source_data(n):
 
 
 def previous():
-    with (HERE / 'baseline.csv').open() as file:
-        return {int(row['dimension']): row['density_strict_upper'] for row in csv.DictReader(file)}
+    data = (HERE / 'baseline.csv').read_bytes()
+    assert sha256(data).hexdigest() == '71cf111e14689e1de29b492363aeb6ea5c809191edc115db681b7fe40e32b9c2'
+    rows = csv.DictReader(data.decode().splitlines())
+    bounds = {int(row['dimension']): row['density_strict_upper'] for row in rows}
+    assert sorted(bounds) == list(range(49, 280))
+    return bounds
 
 
 def ray(polynomial, left, n, anchors=()):

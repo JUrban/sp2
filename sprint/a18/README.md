@@ -29,13 +29,13 @@ Here $B$ is the sum of the angular coefficients and $(a_i,b_i)$ is $(1,1)$ for a
 
 In dimension 51 the checker instead uses the [power-profile kernel and exact origin Schur complement](../../high/README.md#dimension-51). The discovery algorithm scales the old origin vector by $X/C_{\rm old}$ and the nonorigin block by $Y/C_{\rm old}$, where $X=Ct$ and $Y=Ct^2$. The Schur expression becomes $X^2/Y$. The checker recomputes it from the supplied vector and block weight, checks the polynomial pair allowance throughout the support and uses the original ray isolation test.
 
-**Summation.** In a periodic packing of number density $\rho$, Poisson summation bounds the mean displacement sum of $f$ from below by $\rho H(0)$. Add the mean rooted Gram sum of $K$ over ordered displacement pairs including zero, using $K=0$ in the Cohn–Elkies rows. This addition is nonnegative. Every distinct triple contributes twice its cyclic sum. Every pair of distinct centers is controlled by the verified pair inequality. Only $P(0)+C$ remains as an upper bound. Repeating large cubical windows with a fixed-width guard strip extends the resulting bound to arbitrary upper densities. Multiplying by the volume of a ball of radius $r_0/2$ gives
+**Summation.** In a periodic packing of number density $\rho$, Poisson summation bounds the mean displacement sum of $f$ from below by $\rho H(0)$. Add the mean rooted Gram sum of $K$ over ordered displacement pairs including zero, using $K=0$ in the Cohn–Elkies rows. This addition is nonnegative. Every distinct triple contributes twice its cyclic sum. Every pair of distinct centers is controlled by the verified pair inequality. Only $P(0)+C$ remains as an upper bound. To pass to arbitrary packings, take a cube of side $L$ and retain the centers at distance at least $r_0/2$ from its boundary. Periodic copies with periods $L$ in each coordinate still have minimum separation $r_0$. The occupied volume lost within the cube is $O(L^{n-1})$, since only a boundary layer of fixed width can change. Dividing by $L^n$ and taking the upper limit proves the same statement for upper densities. For ball windows one can first tile the interior by cubes of side $L$, take the window radius to infinity, and then let $L$ increase. Multiplying by the volume of a ball of radius $r_0/2$ gives
 
 $$
 \Delta_n\le\frac{(s_0/8)^{n/2}}{\Gamma(1+n/2)}\frac{P(0)+C}{H(0)}.
 $$
 
-The checker encloses this expression in Arb and proves it strictly below the printed decimal.
+The checker encloses this expression in Arb and proves it strictly below the printed decimal. Each comparison with the previous decimal endpoint uses exact rational arithmetic.
 
 ### A ray test using rational cuts
 
@@ -69,7 +69,7 @@ venv/bin/python sprint/a18/check.py --geometry --reuse-51
 venv/bin/python sprint/a18/check.py --geometry 51
 ~~~
 
-The first command verifies the new radial data and strict endpoint comparisons, relying on the prior angular results identified by their hashes. The second additionally replays all angular inequalities outside dimension 51. The third command repeats the dimension 51 check including its angular proof. The latter uses a 53,227-leaf trace whose prior successful replay appears in [high/replay.log](../../high/replay.log). The checker verifies the hashes of both the frozen kernel and the trace even when using that prior result. The dimension 51 geometry replay also needs SymPy. None of these commands needs a linear-programming solver. Discovery uses NumPy, SciPy and HiGHS.
+The first command verifies the new radial data, the hashes in the results table and the strict endpoint comparisons, relying on the prior angular results identified by their hashes. The second additionally replays all angular inequalities outside dimension 51. The third command repeats the dimension 51 check including its angular proof. The latter uses a 53,227-leaf trace whose prior successful replay appears in [high/replay.log](../../high/replay.log). The checker verifies the hashes of both the frozen kernel and the trace even when using that prior result. It also pins the SHA-256 digest of the baseline file. The four columns of this file are an exact extract of the 231 corresponding rows of `results.csv` at commit `cfdc8e5`. The dimension 51 geometry replay also needs SymPy. None of these commands needs a linear-programming solver. Discovery uses NumPy, SciPy and HiGHS.
 
 ### Repeating numerical experiments
 

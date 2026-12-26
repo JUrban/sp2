@@ -90,3 +90,81 @@ $$
  |H(w)|\le |W(w)|\exp(m C+o(m)),\qquad C=1.493 b^2 ,
 $$
 interpreted in the limiting sense above. For $|y|\le\sqrt b$ the exponent per $m$ is bounded by $J_d-I_+(q_0a_d)-5000 b y^2\le C$. Elsewhere use the arc estimate where applicable and the trivial bound elsewhere. This gives $J_d+g-A-5000 b^2\le0$.
+
+## Real saddles and the high tail
+
+Take $r=b^{.43}$ and $-d\le s\le1-r$. Write
+$$
+ v=1-s,\quad X(s)=\frac{F'(s)}{Z'(s)}=P(s)+\frac{h'(s)}{Z'(s)},\quad
+ F_x(w)=F(w)-xZ(w).
+$$
+We record the details to allow a tilt whose arc amplitude may be much larger than $b$. By the elementary estimates and unperturbed drop in [Astra 12](../a12/descent.md), $Z'(s)\ge1/200$ and
+$$
+ L_s(y)=D(s)-P(s)Z(s)-\Re(D(s+iy)-P(s)Z(s+iy))
+$$
+has $L_s'(y)\ge vy/500$ on $[0,1]$ and $L_s(y)\ge v/1000$ on $[1,\infty)$. For negative $s$ use the same comparison to $s=0$ there, since $164d<10^{-12}$ and $26d<10^{-12}$. For $x=X(s)$ we have $|x-P(s)|\le400 b$. The change to the derivative of the drop up to height 1 is bounded by
+$$
+ (20100+400\cdot38)b y\le .0001 v y
+$$
+by $b^{.57}\le10^{-9.12}$. Above height 1 the decrease in the drop is at most
+$$
+ 10^{-6}v+10^4 b^2 + 6\cdot400 b\le.0001 v,
+$$
+since $\Re U\le10^{-6}v$, the linear term in $h$ has constant real part along the line, and $0\le\Re(z/(\sqrt b+z))\le1$. Thus
+$$
+ F_x(s)-\Re F_x(s+iy)\ge \frac v{2000}\min(y^2,1),\qquad
+ Z'(s)X'(s)=F_x''(s)\ge v/1000 .
+$$
+All saddle lines used below are strictly inside the analytic strip.
+
+At $s=-d$ one has $F'<0$ since $D'(-d)\le-d+44d^2$ and $h'(-d)\le b$. At $s=0$ we have $F'>0$. Hence $X$ is strictly increasing with a unique zero $s_0\in(-d,0)$ and $F(s)\ge F(s_0)$ throughout the interval. Taylor's estimate for $D$ and the derivative lower bound on $h$ give
+$$
+ F(s_0)\ge\tfrac12s_0^2-15d^3+.9987b(s_0+d)\ge1.498 b^2>C.
+$$
+
+Put $x_*=X(1-r)$. For $0\le v\le.01$, one has $.5v^2\le p-P(1-v)\le.55v^2$, since for $a=Tv$ the difference is
+$\int_0^a t\sin t\,dt/(T\sin a)$ and $.99t\le\sin t\le t$ in this range. At $s=1-r$, $Z'(s)>1$ by the second derivative bound, so $|X(s)-P(s)|\le2b\le.012r^2$. Therefore $p-r^2\le x_*<p$. For $x_*\le x\le p$, the **unperturbed** saddle $\sigma_x=P^{-1}(x)$ satisfies $1-\sigma_x\le2r$. From Peng–Wu (25),
+$$
+ E(x)=\int_x^p\frac{1-\sigma_t}{t}\,dt\le4r^3<.0001 b .
+$$
+On the right edge, the modulus of $e^{mF_x(w)}$ is at most
+$$
+ e^{-.001bm}a_0(y)^m e^{-mx a_0(y)}.
+$$
+The second factor after the first exponential is at most $(ex)^{-m}$ for $x>0$. Hence by Peng–Wu (30), (31), uniformly in $y$,
+$$
+ \int_{(x_*,\infty)} |e^{mF_x(1+iy)}|\,d\nu(x)
+ \le e^{-.0009bm+o(m)}.
+$$
+Indeed, on $[x_*,p]$ use $(ex)^{-m}=e^{-mB_{\rm PW}(x)+mE(x)}$ with $B_{\rm PW}$ from (23), on $[p,1]$ use $(ex)^{-m}$ directly, and on $[1,\infty)$ use (31). The subtracted term in $H$ divided by $W$ has modulus at most $e^{-.001bm}$ there by $\Re D(-iy)\le0$.
+
+## Tilted reconstruction on a full interval
+
+For $0\le x\le x_*$ set $s_x=X^{-1}(x)$. Write $\int_{(t)}$ for the upward integral on the line $\Re w=t$. Apply the saddle argument of Peng–Wu §§4.2, 15 to obtain
+$$
+ K(x)=\frac1{2\pi i}\int_{(1)}W(w)e^{mF_x(w)}dw
+ =\frac{W(s_x)e^{mF_x(s_x)}}{\sqrt{2\pi m F_x''(s_x)}}(1+o(1)).
+$$
+The error is uniform for this fixed $b,A$. Indeed, move to the saddle line and substitute $y=t/\sqrt m$. On bounded $t$-intervals Taylor's estimate is uniform by compactness, on $|y|\le1$ there is Gaussian domination by the drop bound, and the remainder is exponentially small. The integrals are real by conjugation. All contour shifts here and below have vanishing horizontal sides by the window, the bounded real part of $h$, the bounds on $D'$ and the polynomial growth of the inverse real parts of $Z$ and $1/Z$. For fixed $m$ Fubini on the right follows from $G(a)\le1+a^{-m}$ and $|e^{mD(1+iy)}|=a_0(y)^m$.
+
+Integrating $H$ on the right, equating to its left integral, and using the high tail and subtracted-term bounds gives
+$$
+ \int_{[0,x_*]} e^{mF_x(s_x)}\,d\nu(x)\le e^{mC+o(m)}. \tag{1}
+$$
+This uses the positive uniform prefactor for $K$ after removal of $m^{-1/2}$ and the main exponential.
+
+Now fix $-b\le u\le3/4$. Apply Cauchy's formula to $H(w)/(w-u)$ on the same strip. On the left and for the high and subtracted terms on the right, the denominator costs at most a fixed factor. For each low energy on the right move to $s_x-1/m$ if $s_x<u$ and $s_x+1/m$ otherwise. Both lines are in the strip for large $m$, at distance at least $1/m$ from the pole. Along these shifts $F_x'$ is bounded uniformly in height for fixed $A,b$ since $s_x$ stays in a compact subinterval of $(-d,1)$, by the cotangent formula and the derivative bounds for $Z,D$. The drop bound therefore bounds each shifted integral by $O(m)e^{mF_x(s_x)}$. The choice of shifts is measurable and equality places the pole on the left of the shifted line. The sole residue occurs for $s_x<u$. By (1),
+$$
+ W(u)e^{m F(u)} R(1/Z(u))= H(u)=
+ W(u)e^{mF(u)}\int_{0\le x\le x_*,\ s_x<u}e^{-mxZ(u)}d\nu(x)+O(e^{mC+o(m)}).
+$$
+On the residue range, monotonicity of $Z$ gives the simple comparison
+$$
+ -xZ(u)-F_x(s_x)=-F(s_x)+x(Z(s_x)-Z(u))\le -F(s_0).
+$$
+Also $F(u)\ge F(s_0)$. Applying (1) once more yields uniformly
+$$
+ R(1/Z(u))\le\exp(-.005 b^2m+o(m)).
+$$
+
+This real interval covers $t_2=1/Z(3/4)<1$ through $t_1=1/Z(-b)=Z(1+b)$ with $q_0t_1>1+.009 b$ by Taylor's estimate at 1. For $t\ge t_1$ apply the real gap bound. For $t\le t_2$ use $R(t)\le G(1/t_2)=t_2^m+R(t_2)$. This contradicts the normalization $\sup R=1$ and proves the theorem.

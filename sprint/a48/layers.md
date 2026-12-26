@@ -38,3 +38,20 @@ $$
 They have inner product $2-2h^2$, at distance at least $1/3$ from an integer. In the prescribed root star all pairings are integral. For an approximation of the star to error $1/100$ the selected neighbors must be the contacts just counted. Their pairings would have errors at most $2\sqrt2/100$, impossible. Thus every site in a reversal layer is bad for all tolerances through $1/100$.
 
 The bad layers are $m$ levels apart. Within one layer the bad degree equals the number of roots of $L$, giving the table. The periodic packing cannot be an isometric lattice copy. A fraction $1/m$ of sites have full-star error at least $1/100$. This also yields stationary examples of the same intensity by translation uniformly over the period cell.
+
+## Obstructions for incomplete stars
+
+These periodic examples also address the [incomplete-star setting](../a11/extension.md). In dimensions six and seven use $A=Y$. At each site select the layer of the site and the layer immediately above it. This supplies all but 16 or 27 directions respectively at zero error, by taking half the difference between the two root counts. The same examples therefore preclude periodic uniqueness under these omission allowances, even if the subset must be the entire packing.
+
+In dimension five a different stack gives the stronger obstruction at **eight** omissions. Use horizontal $D_4$ at integer heights. Choose each successive horizontal increment to be either $a=(1,0,0,0)$ or $b=(1,1,1,1)/2$, again repeating blocks of $m\ge2$ of each. Both classes give the usual two-layer $D_5$ configuration up to isometry. Indeed $a$ gives the odd-coordinate-sum class, and the orthogonal matrix
+$$
+ \frac12\begin{pmatrix}
+ 1&1&1&1\\
+ 1&1&-1&-1\\
+ 1&-1&1&-1\\
+ 1&-1&-1&1
+ \end{pmatrix}
+$$
+preserves the roots of $D_4$ and carries $a$ to $b$. Thus the packing has separation $\sqrt2$ and number density $1/2$. Its periods include $D_4$ horizontally and the translation by $m(a+b)$ horizontally and $2m$ vertically. A change of increment gives contact vectors $(a,1),(-b,-1)$ or $(b,1),(-a,-1)$ of pairing $-3/2$. This precludes lattice equality. At every site the own layer and the layer above supply $24+8=32$ prescribed contacts. Saturation follows since $D_4$ has covering radius one. Indeed rounding to the nearest integer vector and if necessary changing a coordinate of largest residual magnitude $t\le1/2$ to fix parity gives squared error at most $4t^2+1-2t\le1$.
+
+Consequently any omission bound implying both density and periodic uniqueness is at most $7,15,26$ respectively. The sufficient allowances of $4,6,8$ leave a gap.

@@ -130,14 +130,16 @@ def candidate(model,c,z,t):
 
 def power_for(w):
     p=polynomial(w)[0]
-    h=Q(1,2)
-    H,rem=divmod(p-p(h),X-h)
-    assert not rem
-    c=dyad(float.fromhex(w['s0_hex']))
-    T=1/(2*(1-c))
-    points=[1-T/2,c,h]
-    L=max((5*T-2)*H.derivative()(x)/(4*H(x)) for x in points)
-    return int(L.floor())+1
+    c=float.fromhex(w['s0_hex'])
+    T=.5/(1-c)
+    answer=1
+    val=lambda x:float(p(dyad(x)))
+    for t in np.linspace(1,T,25)[1:]:
+        r=math.sqrt(t)
+        for a,b in [(2*val(r/2),-val(1-t/2)),(val(1-.5/t),-2*val(.5/r))]:
+            if a>b>0:
+                answer=max(answer,math.ceil(math.log(a/b)/math.log(t)+1e-4))
+    return answer
 
 
 def generate(n,files,points,margin,mode):
@@ -162,12 +164,21 @@ def generate(n,files,points,margin,mode):
                 t=margin*frac*z[0]/3
                 w=candidate(m,c,z,t)
                 k=power_for(w) if weighted else 0
-                try:
-                    T,N=cap(w,n,exe,k)
-                    rows.append((T,N,k,w))
+                ok=False
+                for _ in range(5):
+                    try:
+                        T,N=cap(w,n,exe,k)
+                        rows.append((T,N,k,w))
+                        ok=True
+                        break
+                    except AssertionError as e:
+                        print('retry',n,c,frac,k,str(e)[-200:],flush=True)
+                        if str(e)=='triangle coefficients':
+                            k+=1
+                        else:
+                            break
+                if ok:
                     break
-                except AssertionError as e:
-                    print('retry',n,c,frac,str(e)[-200:],flush=True)
             else:
                 raise ValueError(f'no valid certificate {n} {c}')
     rows.sort(key=lambda r:r[:3])

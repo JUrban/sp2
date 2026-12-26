@@ -12,10 +12,14 @@ def weighted_pair(w, k):
     assert 1 < T < 2
     half = Q(1, 2)
     boxes = positive(-p, Q(-1), half)
-    H, rem = divmod(p - p(half), X - half)
-    assert not rem
-    for q in (H, H.derivative(), 4*k*H - (5*T-2)*H.derivative()):
-        boxes += positive(q, 1-T/2, c)
+    if k<=36:
+        from triangle import certify
+        boxes+=certify(p,k,T)
+    else:
+        H, rem = divmod(p - p(half), X - half)
+        assert not rem
+        for q in (H, H.derivative(), 4*k*H - (5*T-2)*H.derivative()):
+            boxes += positive(q, 1-T/2, c)
     print('weighted cyclic pairs PASS', w['dim'], 'cap', approx(c), 'k', k,
           'endpoint', approx(obj), 'boxes', boxes, flush=True)
     return T, obj

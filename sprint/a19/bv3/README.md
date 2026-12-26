@@ -30,7 +30,23 @@ Cauchy–Schwarz bounds the **average weighted degree by \(N\)**. This works on 
 
 ## Weighted cancellation
 
-For \(k=0\) we use [a09's corner test](../../a09/strong/README.md). For \(k>0\), define the polynomial
+For \(k=0\) we use [a09's corner test](../../a09/strong/README.md). For \(1\le k\le36\), [triangle.py](triangle.py) checks the required sum directly. Divide all side lengths by the smallest, which preserves the sign. By symmetry write the resulting lengths \(1,U,V\), with \(1\le U\le V\le\sqrt T\). Write \(h=\deg p\). Form the bivariate polynomial
+\[
+ A(U,V)=(2UV)^h\,\operatorname{den}(p)\left[
+ p\left(\frac{U^2+V^2-1}{2UV}\right)
+ +U^{2k}p\left(\frac{1+V^2-U^2}{2V}\right)
+ +V^{2k}p\left(\frac{1+U^2-V^2}{2U}\right)\right].
+\]
+The common denominator is positive. Each variable has degree at most \(m=3h+2k\), and the total degree is at most \(D=4h+2k\). The verifier expands this expression over the integers and uses binomial translation to compute the matrix \(M\) of coefficients of \(A(1+x,1+y)\).
+
+Choose an outer dyadic endpoint \(1+r>\sqrt T\), with \(r=b/e\). Substitute \(y=rs/(1+s)\) and \(x=yt/(1+t)\) for \(s,t\ge0\). Multiplying by \(e^D(1+s)^D(1+t)^m\) gives the polynomial with coefficient matrix
+\[
+ Z_D C Z_m^{\mathsf T},\qquad C_{i+j,i}=M_{ij}b^{i+j}e^{D-i-j},
+ \qquad (Z_n)_{uv}=\binom{n-v}{u-v}.
+\]
+Unspecified entries and entries with \(u<v\) are zero. The verifier checks every coefficient is strictly negative. Dividing by the positive factors gives strict negativity for finite \(s,t\). Continuity gives the required nonpositivity at the remaining boundary \(x=y\). This checks all triangles, including equal sides, without relying on numerical maximization.
+
+For \(k>36\), the checker can instead use a cheaper sufficient test. Define the polynomial
 \[
  H(x)=\frac{p(x)-p(1/2)}{x-1/2}.
 \]

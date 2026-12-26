@@ -46,21 +46,21 @@ For $H$ split radii from one to $2D$ into classes of width at most $1/128$. For 
 
 Split $O$ into the radius ranges with endpoints
 $$
- 48/64,56/64,58/64,60/64,61/64,62/64,63/64,1,65/64,66/64,67/64,2D.
+ 48/64,54/64,55/64,\ldots,63/64,1,257/256,258/256,65/64,66/64,67/64,2D.
 $$
 Cut these ranges off at $2D$. Assign radius one to the long classes. For each range present, use the larger of its lower endpoint and the proved lower bound in the area charge. The squared distance bound $J$ to the odd coset from the near calculation is rounded upward in norm to one of seven values given by rounding $\sqrt{1+i/8}$ upward in length units, $0\le i\le6$. These values and the radius ranges give the classes of $O$.
 
-For a pair of classes with at least one $H$, the planar squared gap is at least $2-(u+v)^2$ from their upper bounds $u,v$ on odd-coset norms, since the $H$ layer has the translation lattice at $p$. For two $O$ radii with upper endpoints $X,Y$ use $\min(C,(E(X)+E(Y)-3)/2)$ by [the rounding argument](sums.md), with $C=1,1/2,7/16$ when respectively zero, one or two of the radii are long. Always use at least $1/4$. For each class pair lower-bound angular distance by applying the cosine law at the four corners of the radius box with the resulting fixed lower gap bound. This suffices because the cosine in either positive radius has the form $ar+b/r$ with $a>0$, having no interior maximum. Round the angular distance down to obtain a positive lower bound $d_{ij}$ on the difference of the bin indices.
+For a pair of classes with at least one $H$, the planar squared gap is at least $2-(u+v)^2$ from their upper bounds $u,v$ on odd-coset norms, since the $H$ layer has the translation lattice at $p$. For two $O$ radii with upper endpoints $X,Y$ use $\min(C,(E(X)+E(Y)-3)/2)$ by [the rounding argument](sums.md), with $C=1$ for two short radii and $C=1/2$ otherwise. Use also both strengthened lower bounds at the end of that argument. Always use at least $1/4$. For each class pair lower-bound angular distance by applying the cosine law at the four corners of the radius box with the resulting fixed lower gap bound. This suffices because the cosine in either positive radius has the form $ar+b/r$ with $a>0$, having no interior maximum. Round the angular distance down to obtain a positive lower bound $d_{ij}$ on the difference of the bin indices.
 
 For each class $j$, let $F_j(k)$ be the maximum possible sum of charges ending in class $j$ through the first $k$ bins under just these consecutive spacing constraints. Start with zero, allowing empty paths. Carry over the old maximum and, if a positive charge $b_j(k)$ for class $j$ occurs in bin $k-1$, also allow
 $$
  b_j(k)+\max_i F_i(\max(0,k-d_{ij})).
 $$
-The recurrence bounds all actual lists by induction, even when skipping zero-charge entries since all pairwise spacing constraints are available. The final maximum bounds the entire extra loss.
+The recurrence bounds all actual lists by induction, even when skipping zero-charge entries since all pairwise spacing constraints are available. The final maximum bounds the entire extra loss. The code only tries preceding classes seen with a positive charge. It also skips initial and final bins where the angular test excludes all short radii and the containment test for $x=1$ already puts every remaining cap inside the corresponding anchor cap.
 
 ## Directed arithmetic and replay
 
-Run `../../../venv/bin/python -B run.py 49300000 9011 200000 4096 4506` from this directory. The [driver](run.py) uses the [Arb tables](near.py), NumPy and a C++17 compiler. The [log](near.log) records the subdivision result.
+Run `../../../venv/bin/python -B run.py 49400000 9011 200000 4096 4506` from this directory. The [driver](run.py) uses the [Arb tables](near.py), NumPy and a C++17 compiler. The [log](near.log) records the subdivision result.
 
 * The starting radii cover $4096\le Kg\le4506$, $g\le t$, $K(g+t)\le9011$. Start the smaller angle between 341 and 512 units. Tighten the radii using the largest possible angle and squared gap at least one, rounding lower endpoints down. Tighten the angular lower bound using both the upper radii and the maximum allowed radius sum with the smallest allowed $g$. If the two radii are $g,t$ then the latter is valid because the cosine upper bound $( (g+t)^2-1)/(2gt)-1$ is maximized at the smallest $g$ for a fixed sum with $g\le t$, and then increases with the sum.
 * The two sector angle lower bounds sum to one turn minus the width of the angular box. Add the latter width times the smaller $D^2/2$ to the two sector bounds. Try all choices of the two truncation radii until one certifies the box. Otherwise bisect an interval, using a factor of 14 for the angular width against the radial widths. Termination by an unresolved grid cell or the subdivision cap counts as failure.

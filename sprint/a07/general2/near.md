@@ -4,7 +4,7 @@ Assume the setup of [the far case](far.md), now with two nearest projected neigh
 $$
  g+t\le9011/8192<1.10.
 $$
-Both distances lie in $[1/2,0.6]$. The anchors $q,r$ have the translation lattice at $p$ and their mutual planar distance is at least one. Use the smaller angle $\omega$ at $p$ between the anchors. Thus $\omega>2.27$, since $\cos\omega\le((g+t)^2-1)/(2gt)-1$ and at fixed sum $g+t$ the product is minimized at $g=1/2$. We establish an ordinary cell area of at least $0.493$ inside a disk of radius $8847/16384$.
+Both distances lie in $[1/2,0.6]$. The anchors $q,r$ have the translation lattice at $p$ and their mutual planar distance is at least one. Use the smaller angle $\omega$ at $p$ between the anchors. Thus $\omega>2.27$, since $\cos\omega\le((g+t)^2-1)/(2gt)-1$ and at fixed sum $g+t$ the product is minimized at $g=1/2$. We establish an ordinary cell area of at least $0.494$ inside a disk of radius $8847/16384$.
 
 ## Near opposite half shifts
 
@@ -18,7 +18,7 @@ $$
 $$
 Thus the shift of $q$ is within $\tau(g)$ of an all-half-integral vector, and likewise for $r$. The two approximating vectors represent opposite classes modulo $D_7$. Indeed otherwise $(g+t)^2+(\tau(g)+\tau(t))^2\ge2$, impossible even at the upper bounds just given.
 
-Let $e$ bound the distance of the shift difference $q-r$ to the odd integer coset. Use both the sum of their $\tau$ bounds and the [odd-coset estimate](far.md) using the maximum angle allowed between them. The corresponding rounding sum has upper bound $7-E(g_+)-E(t_+)$ by [the improved sums](sums.md) with upper endpoints $g_+,t_+$. In particular the perturbations of the two half shifts differ in normed vector distance by at most $e$. Indeed their difference has norm at most $\tau(g)+\tau(t)\le0.26<1/\sqrt2$, so it realizes the distance to the odd coset.
+Let $e$ bound the distance of the shift difference $q-r$ to the odd integer coset. Use both the sum of their $\tau$ bounds and the [odd-coset estimate](far.md) using the maximum angle allowed between them. The corresponding rounding sum has upper bound $7-E(g_+)-E(t_+)$ by [the improved sums](sums.md) with upper endpoints $g_+,t_+$. In particular the perturbations of the two half shifts have Euclidean distance by at most $e$. Indeed their difference has norm at most $\tau(g)+\tau(t)\le0.26<1/\sqrt2$, so it realizes the distance to the odd coset.
 
 Consider any further site at radius $x$ from $p$ through $8847/8192$. Choose a representative internal point and sort its absolute rounding errors as $M=a_1\ge\dots\ge a_7=m$. Write $S=\sum a_i$, $Q=\sum a_i^2$. If the translation lattice differs, choose the point with $M\ge1/4$, allowing closure modulo $D_7$. This is possible since at least one coordinate varies modulo one by [the dual axis test](../../../geometry/rotated-d8.md), and a translate of a nontrivial closed subgroup of the circle reaches rounding error at least $1/4$.
 

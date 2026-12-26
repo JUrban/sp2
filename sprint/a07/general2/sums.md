@@ -59,3 +59,17 @@ $$
  1-2M+4M^2+3/16\le 1+3/16
 $$
 using the maximum mutual error $M\in[0,1/2]$. This contradicts $c<1/2$ and proves the simultaneous choice.
+
+## Two strengthened gap bounds
+
+For two short radii the [sharper moment](../triangle.md#the-sharp-disk-threshold-for-three-gaps-below-one) gives
+$$
+ c\ge \min(1,Z/2,Z-\max(X^2,Y^2)),\qquad Z=7/2-X^2-Y^2 .
+$$
+Indeed when $c<1$ we have $c+\max(c,X^2,Y^2)\ge Z$.
+
+For all pairs of $O$ sites put $z=\max(0,4-E(X)-E(Y))$. Then
+$$
+ c\ge \min((8-(2+z)^2)/7,1/2-z^2).
+$$
+It suffices to treat $c<1/2$. In the shared frame as above, even for two short sites, the **ordinary** sum $S$ of the direct difference is at most $7-E(X)-E(Y)\le3+z$. Repeat the one-shift argument with ordinary $S$ in place of $T$, so the convex summand is simply $f(s)=s^2$. For $d=1-c>1/2$ the endpoint $M=S/j$ forces $j=7$ and $S\ge1+\sqrt{8-7c}$. The endpoint $M=1/2$ forces $S\ge3+\sqrt{1/2-c}$ since the first six coordinates each contribute at most $1/4$. Rearrangement gives the claim in either case.

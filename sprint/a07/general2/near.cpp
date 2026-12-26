@@ -45,10 +45,10 @@ Z env(Z u,Z v){
 #include "short.hpp"
 struct Lens{
  int h;const int *c;const int *sector;
- Range r[104];
+ Range r[140];
  int m,n;
- int step[104][104];
- Z err[104];
+ int step[140][140];
+ Z err[140];
  int cut(int x,int g,int j){
     if(j>=N/2 || x>=h)return 0;
     Z co=cosines[j], cp=min(Z(A),co+1);
@@ -78,21 +78,28 @@ struct Lens{
        x=y;
     }
     n=m;
-    for(int i=0;i<4;i++)for(int j=0;j<7;++j){
-       r[n]={min(h,K+i*K/64),i==3?h:min(h,K+(i+1)*K/64)};err[n++]=rt(L+L*j/8);
-    }
-    int bnds[]={48,56,58,60,61,62,63,64};
+    int longer[]={0,1,2,4,8,12,16};
     for(int i=0;i<7;i++)for(int j=0;j<7;++j){
+       r[n]={min(h,K+longer[i]*K/256),i==6?h:min(h,K+longer[i+1]*K/256)};err[n++]=rt(L+L*j/8);
+    }
+    int bnds[]={48,54,55,56,57,58,59,60,61,62,63,64};
+    for(int i=0;i<11;i++)for(int j=0;j<7;++j){
        r[n]={bnds[i]*K/64,bnds[i+1]*K/64};err[n++]=rt(L+L*j/8);
     }
-    assert(n<=104);
+    assert(n<=140);
     for(int i=0;i<n;++i)for(int j=0;j<n;++j){
        Z d=L/4;
        if(i<m || j<m)d=max(d,2*L-sq(err[i]+err[j]));
        if(i>=m && j>=m){
           Z a=esum(r[i].b),b=esum(r[j].b);
-          Z cut=(i>=m+28 && j>=m+28)?L:(i>=m+28 || j>=m+28)?L/2:7*L/16;
+          Z cut=(i>=m+49 && j>=m+49)?L:L/2;
           d=max(d,min(cut,(a+b-3*L)/2));
+          if(i>=m+49 && j>=m+49){
+             Z x=sq(r[i].b),y=sq(r[j].b),z=7*L/2-x-y;
+             d=max(d,min({L,z/2,z-max(x,y)}));
+          }
+          Z z=max(Z(0),4*L-a-b);
+          d=max(d,min((8*L*L-sq(2*L+z))/(7*L),L/2-ce(sq(z),L)));
        }
        step[i][j]=angle(r[i],r[j],d);
        assert(step[i][j]>0);
@@ -109,14 +116,28 @@ struct Lens{
     }
     return hi;
  }
+ int skip(int g){
+    int lo=0,hi=N/4;
+    Z prod=(sq(h)-sq(K))*(sq(h)-sq(g));
+    while(lo+1<hi){
+       int j=(lo+hi)/2;
+       Z b=sq(h)*cosines[j]-Z(A)*K*g;
+       if(b>=0 && W(b)*b>=W(prod)*A*A)lo=j;
+       else hi=j;
+    }
+    return lo;
+ }
  int value(Range g,Range t,int lo,int hi,int debug=0){
     int e=min(tau(g.b)+tau(t.b),odd(g.b,t.b,pairmax(g.b,t.b,sgncos(lo,hi))));
-    int f[N+2][104]{};int best=0;
-    for(int i=0;i<hi;++i){
-       int costs[104]{};
+    int f[N+2][140]{};int best=0;
+    int a0=angle(g,{K/2,K},L),b0=angle(t,{K/2,K},L);
+    int leftskip=min(a0-1,skip(g.b)),rightskip=min(b0-1,skip(t.b));
+    int seen[140],last=0;
+    for(int i=leftskip;i<hi-rightskip;++i){
+       int costs[140]{};
        for(int j=0;j<m;++j)costs[j]=loss(r[j].a,g.b,t.b,i,hi);
        int u=sgncos(i,i+1),v=sgncos(lo-i-1,hi-i);
-       int x=(angle(g,{K/2,K},L)>i+1 || angle(t,{K/2,K},L)>hi-i)?K:K/2;
+       int x=(a0>i+1 || b0>hi-i)?K:K/2;
        for(int k=0;k<4;++k){
           Z a=opp(g,x,h,u,e+tau(t.b)),b=opp(t,x,h,v,e+tau(g.b));
           int y=root(env(a,b));
@@ -140,7 +161,7 @@ struct Lens{
           }
           x=max(x,left);
           int y=max(x,K);
-          for(int j=m;j<m+28;j+=7)if(y<r[j].b){
+          for(int j=m;j<m+49;j+=7)if(y<r[j].b){
              int X=max(y,r[j].a),Y=r[j].b;
              int k=choice(j,opp(g,X,Y,u,e+tau(t.b)),opp(t,X,Y,v,e+tau(g.b)),Y);
              costs[k]=loss(X,g.b,t.b,i,hi);
@@ -154,7 +175,7 @@ struct Lens{
              }
              x=l;
              if(x<3*K/4)return -A;
-             for(int j=m+28;j<n;j+=7)if(x<r[j].b){
+             for(int j=m+49;j<n;j+=7)if(x<r[j].b){
                 int y=max(x,r[j].a),B=r[j].b;
                 int k=choice(j,opp(g,y,B,u,e+tau(t.b)),opp(t,y,B,v,e+tau(g.b)),B);
                 costs[k]=loss(y,g.b,t.b,i,hi);
@@ -165,7 +186,11 @@ struct Lens{
           int u=f[i][j];
           if(costs[j]>0){
              int b=0;
-             for(int k=0;k<n;++k)b=max(b,f[max(0,i+1-step[j][k])][k]);
+             for(int ix=0;ix<last;++ix){
+               int k=seen[ix];
+               if(step[j][k]<=i)b=max(b,f[i+1-step[j][k]][k]);
+             }
+             if(!u)seen[last++]=j;
              u=max(u,b+costs[j]);
              best=max(best,u);
           }

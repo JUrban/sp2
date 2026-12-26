@@ -59,3 +59,18 @@ The [radial checker](../../bounds/verify.py) certifies the two unbounded rays by
 ## Numerical discovery
 
 The LP in [joint.py](joint.py) uses scaled columns and adds separating planes for the two-by-two positive semidefinite constraints and angular sign inequalities. The objective penalizes \(A(1)\) and the long diagonal \(D(1)\) while rewarding \(l_0\). The simpler search in [angular.py](angular.py) holds \(A\) fixed. The numerical driver [refit.py](refit.py) calls [radial.py](radial.py) for a fresh radial fit and saves improvements passing the continuous sign checks. Replay imports none of those optimizers. The sampled LP by itself gives no proof.
+
+[Radius search](dilate.py) varies the knot radii and ordinates. Multiplying both by the same positive factor preserves the slopes and shifts the outer edge. [Mixture search](mixture.py) fits several candidate angular blocks to a common profile and split using different relative costs for the long coefficients. The amplitude of each candidate is set to \(a_i=\eta B_i\) for a common \(\eta>0\). Per unit origin cost its short and long pair allowances are then
+\[
+  2\eta h-\eta^2 h^2 B_i,\qquad
+  2\eta h l_{i,0}-\eta^2 h^2 D_i(1),\qquad h=\exp(-\phi(v-1)).
+\]
+These are linear in the blocks with \(c_{i,0}=1\). A radial LP can allocate nonnegative costs \(C_i\) to the candidates. Dividing by the sum of those costs gives convex weights. Taking the weighted mean of each block, summing the origin costs, and using amplitude \(\eta B\) for the combined block gives a single kernel of the original form. The actual rounded coefficients are checked from scratch, so no numerical assertion about exact convexity or the optimal LP objective enters the proof.
+
+The search needs NumPy, SciPy and HiGHS in addition to the proof dependencies. To try the joint fit and a radial mixture in dimension 30, run the commands below. The search scripts save a candidate only if it tightens the existing endpoint and passes their angular and radial checks. Replay the combined proof after changing certificates.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 5 venv/bin/python sprint/a09/refit.py 30 -j 29 --benefit 0.001
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 5 venv/bin/python sprint/a09/mixture.py 30 -j 28
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 5 venv/bin/python sprint/a09/dilate.py 30 -j 29 -m 0.016 --benefit 0.0017 --radius 1.012 --steep 1.012
+~~~

@@ -62,7 +62,7 @@ from joint import fit_joint
 from dilate import promote
 import argparse
 
-def mixed(n,j=28,extra=4,m=.015,amp=None,radius=1.,sweep=None):
+def mixed(n,j=28,extra=4,m=.015,amp=None,radius=1.,steep=1.,sweep=None):
     """Use a common amplitude divided by B, so the LP columns combine linearly."""
     baseline=ref.read(ROOT/f"bounds/certificates/d{n}.json")
     source=data(n)[0]
@@ -70,7 +70,8 @@ def mixed(n,j=28,extra=4,m=.015,amp=None,radius=1.,sweep=None):
     assert X[-1]<1
     amp=amp or float(F(baseline['amplitude']))
     Xtext=list(map(str,X))
-    X,Y,c=floats(X),floats(source['phi']),floats(source['gegenbauer'])
+    Ytext=[str(F(y)*F(steep)) for y in source['phi']]
+    X,Y,c=floats(X),floats(Ytext),floats(source['gegenbauer'])
     s=float(F(baseline['s0']))
     d=len(baseline['laguerre'])-1
     margin=baseline['margin']
@@ -100,6 +101,7 @@ def mixed(n,j=28,extra=4,m=.015,amp=None,radius=1.,sweep=None):
            laguerre=text(z[:d+1]),costs=text(z[d+1+len(blocks):]),margin=margin,extra=baseline.get('extra',[]),
            gegenbauer=text(C),between=text(L),long=text(D))
     if radius!=1.: w['knots']=Xtext
+    if steep!=1.: w['phi']=Ytext
     print(n,j,'ratio',np.round(costs/amount,4),'amp',round(ratio*sum(C),6),'gain',round((1-est/float(baseline['upper']))*1e6,5),'ppm',flush=True)
     return w,est
 
@@ -111,6 +113,7 @@ if __name__=="__main__":
     p.add_argument('--amp',type=float)
     p.add_argument('--extra',type=int,default=4)
     p.add_argument('--radius',type=float,default=1.)
+    p.add_argument('--steep',type=float,default=1.)
     args=vars(p.parse_args())
     for n in args.pop('dims'):
         t0=time.time()

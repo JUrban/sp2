@@ -18,7 +18,8 @@ translations and permutations.
 
 Thus only three or more common labels all of one weight parity, together
 with a large higher-dimensional slice, remain possible for an improvement.
-This is a necessary condition, with no example asserting it suffices.
+In those remaining cases we prove a uniform center density bound
+of **38228/32768**, with no example asserting one can exceed one.
 
 The previous low-radius bounds cover μ ≤ 30. Above this all squared
 distances between translates are divisible by four, so μ=32. We seek
@@ -170,14 +171,25 @@ Writing p=b/4096, q=c/4096, subtract the means of the two indicators
 and apply Cauchy–Schwarz to this transition operator to obtain
 `pq ≤ (7/13) sqrt(pq(1−p)(1−q))`. This yields the displayed inequality.
 
-One more observation concerns the *original* affine space before even
-replacement. If a > 3172 and this space has dimension at most 13, its
-direction contains a Golay subspace. At dimension 12 this follows from
-the half-span argument. At dimension 13 consider the forbidden differences
-as in the [folded cube argument](README.md). If no linear functional
-takes value one on them all, a minimal odd dependency has odd length
-m ≤ 13, and the same inertia bound multiplied by `2^(14−m)` gives
-at most 3172 words. Otherwise the kernel supplies the desired subspace.
+### Returning to the original affine space
+
+If the original slice has size above 2048 and affine dimension at
+most 13, its direction C contains a Golay subspace, even before even
+replacement. At dimension 12 this follows from the half-span argument.
+Suppose dim C = 13. For each coordinate j consider the map replacing it
+with the parity of the other 23 bits. If its kernel generator e_j lies
+in C, its image on C is the even part of C and is a Golay space by
+the dimension-12 argument.
+
+Otherwise all 24 images have dimension 13. From the double covering
+argument each image has dual weights among 0, 8, 12, 16, 24. Any vector
+of D = C^⊥ having a zero in position j lies in the dual of the jth
+image. Thus D itself has only those five weights, so it is doubly even
+and self-orthogonal. If D contains the all-ones vector then C is even
+and we already proved the result. Otherwise adjoining the all-ones
+vector to D gives a 12-space in C with the same weight restriction,
+as desired.
+
 At a common label the other stock's original direction is therefore
 contained in that same self-dual Golay space. Its slice remains in a
 Golay translate after even replacement, because that replacement is
@@ -317,6 +329,63 @@ be its labels at value one. Then H contains no pair at distance two.
 Given H, the remaining allowed entries outside its distance-two
 neighborhood can all be set to one half. The largest combined sum in
 units of one half is at most 16. This proves case 3.
+
+## A bound for the remaining cases
+
+Assume at least three common labels, all even after translation.
+Call labels with total at most 4096 light. Classify the others by
+their two slice sizes a ≥ b. They must be common.
+
+* Type A has b > 1024.
+* Type B has b ≤ 1024, hence a > 3072 and total at most 5120.
+
+For this paragraph say two labels are neighbors at distance two.
+At a type A label, a > 2048 and the original affine dimension on
+this larger side is at most 13, as the opposite side has dimension
+at least 11. The b slice is in a Golay translate by the preceding
+argument. The a slice after even replacement lies in at most two
+cosets of a Golay space. Thus at any neighbor the corresponding
+two sizes are bounded by 4096−a/2 and 4096−b, respectively. Both
+are below 3072. **Type A cannot neighbor type B.**
+
+Every neighboring pair except two type B labels has combined total
+at most 9557. This holds immediately for two light labels, or one
+light and one type B. If either label has both sizes above 2048
+we already have the stronger 8192 bound, so below we take b ≤ 2048
+at every type A label under consideration.
+
+* For A and light, a < 3000 gives a total below 3000+2048+4096.
+  For a ≥ 3000 the bound is a+L(a)+4096 ≤ 8192+855 using the
+  checked spectral inequality and the b slice's Golay bound.
+* For two type A labels with larger slices on opposite sides, each
+  side has a slice in a Golay translate, giving at most 8192.
+  When the larger slices are on the same side, their sizes a and a′
+  satisfy a+a′/2 ≤ 4096 and a′+a/2 ≤ 4096. Thus their sum is
+  at most 5461. Adding at most 4096 from the smaller slices suffices.
+
+First suppose all active labels are even. Their eight possible
+positions form a complete graph minus four antipodal pairs under
+the distance-two relation. If a type A occurs there can be at most
+one type B, at its antipode. Partition the eight positions into four
+neighboring pairs by flipping two fixed bits. This gives the bound
+4·9557 = 38228. If no type A occurs, split the type B labels by the
+stock containing their larger slices. For a group of n positions use
+the maximum single-stock support bound over even n-subsets for the
+larger slices, plus 1024n for the smaller. For n ≥ 5 we may also
+use the bound for four positions, multiplied by n/4 by averaging over
+all four-subsets. The checker adds these bounds for two groups of
+total size at most eight, allowing 4096 for each remaining label.
+The maximum obtained is 37682.
+
+Finally suppose an odd label occurs. It is exclusive and all common
+labels must be at distance three from it. Two different odd labels
+have at most two such positions in common, so just one odd label
+occurs. Its four neighbors are exclusive if active, and must use its
+stock. Hence this five-position star costs at most 15150. Among the
+four other even positions there are c = 3 or 4 common labels, mutually
+at distance two. Each pair has total at most 10240, even for two
+type B labels. Averaging over pairs and adding the possible remaining
+exclusive positions gives at most 15150+5120c+4096(4−c) ≤ 35630.
 
 ## Verification
 

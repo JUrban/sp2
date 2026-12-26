@@ -1,6 +1,6 @@
 """Small PSD certificates and label support enumeration for t=24."""
 from functools import lru_cache
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 from pathlib import Path
 from math import comb, isqrt
 import json
@@ -217,6 +217,27 @@ def dense_slices():
             assert score(x)+score(y) <= 16
 
 
+def same_parity(cap):
+    # At a label of type A the larger slice has affine rank <= 13.
+    for a in range(3000, 4097):
+        assert a+neighbor_limit(a) <= 4096+855
+    assert (4*4096)//3+4096 == 9557
+    even = tuple(i for i in V if i.bit_count() % 2 == 0)
+    # No type A. Split type B by which stock has the larger slice.
+    limits = []
+    for k in range(9):
+        labels = {canonical(x) for x in combinations(even, k)}
+        total = min(4096*k, max(map(cap, labels)))
+        if k >= 5:
+            total = min(total, (limits[4]-4*1024)*k//4)
+        limits.append(total+1024*k)
+    optimum = max(limits[x]+limits[y]+4096*(8-x-y)
+                  for x in range(9) for y in range(9-x))
+    print("Heavy labels with small second slice, caps", limits, "total", optimum)
+    assert optimum <= 4*9557
+    assert 4*5120+cap(279) <= 4*9557
+
+
 def verify():
     table = json.loads(Path(__file__).with_name("supports.json").read_text())
     bounds = {int(m): bound(int(m), rows) for m, rows in table.items()}
@@ -233,6 +254,7 @@ def verify():
     shared_checks(cap)
     mixed_common()
     dense_slices()
+    same_parity(cap)
     assert cap(279) <= 15150  # label and its four neighbors
     assert 15150 + 6*8192 - 5*6320 <= 32768
 

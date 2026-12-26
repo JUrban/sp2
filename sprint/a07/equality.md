@@ -1,0 +1,28 @@
+# Equality and local stability in the one-pair theorem
+
+Use the hypotheses of [the single-pair theorem](wedges.md). Assume the common translation lattice $D_7$ is fixed. A **double grid** here means the superposition of two unit square grids of the same orientation with arbitrary relative displacement, each carrying its own checkerboard of shifts $t,t+e_1$ modulo $D_7$. Only admissible double grids are included, meaning those satisfying all the original pairwise separation constraints. The two starting shifts need not belong to one translate of $D_7^*/D_7$.
+
+* For a periodic packing satisfying the theorem's hypotheses, equality in the density bound holds precisely for the double grids.
+* More generally, suppose squares of side $L\to\infty$ contain $2L^2+o(L^2)$ sites. They may come from different packings. Fix $T,\epsilon>0$. Outside a subset of area $o(L^2)$, each point of the square has a radius-$T$ neighborhood agreeing within $\epsilon$ with a double grid, which may depend on the neighborhood. Agreement means each site of either pattern within the disk has a site of the other within planar and torus distance $\epsilon$, allowing matches just outside the disk.
+
+## Zero defect
+
+Use the graph and retained regions $V_p$ from the proof of the theorem. The same proof works with any subset of the selected edges provided every local triple has a selected edge. When $|V_p|=1$, the region must be a unit square centered at $p$. Indeed, circular arcs give strict surplus. So does every interior corner. For the latter, the finite [angular check](check.py) uses a strict final comparison. In the first analytic box the inequality is strict unless $a=b=0$, when $c\ge2$ excludes interior intersections. In the second it is strict unless $a=0,b=1$, and $b=1$ cannot occur on a side of positive length. Consequently all sides end on the disk boundary, and equality in $\sin(2\phi)/8\ge\phi/(2\pi)$ on every nonzero half-side forces $\phi=\pi/4$. Thus there are four orthogonal successive directions to neighbors at distance one. Their shifts differ from the central one by $e_1$ modulo $D_7$ by $f(0)=0$ in [the norm estimate](wedges.md).
+
+Suppose all regions have area one and their covering multiplicity is two almost everywhere. Each edge of a retained square is shared with the corresponding neighbor's square. In fact the reverse comparison is present and the midpoint is strictly closer to the two sites than to any other selected competitor of either, by length at least one and the equality condition in the triangle inequality. Hence each connected component using the square sides consists of an entire unit square grid, with orientations propagated by the shared sides and shifts alternating in a checkerboard. Each such component tiles the plane once, so exactly two occur.
+
+Their orientations agree up to square symmetries. Take the first period lattice to be $\mathbb Z^2$ for the projected grid, disregarding shifts. If the second square grid is differently oriented, subtract the nearest integer vector from a unit basis vector of the second and obtain a nonzero vector $v$ of length strictly below $1/\sqrt2$. Equality is impossible because no unit vector has both entries half-integral. The subgroup of grid differences before adding the relative displacement contains $v$ and its quarter turn, hence a square lattice of covering radius $|v|/\sqrt2<1/2$. This contradicts the minimum projected separation regardless of displacement.
+
+For a periodic configuration integrate the multiplicity over a period, using that each site's area is at least one. Equality forces all areas equal to one and multiplicity two almost everywhere, giving the conclusion. Conversely every admissible double grid satisfies the triple test by the pigeonhole principle and has planar density two.
+
+## Local limits
+
+Take just the finite set inside each square. On the square enlarged by $R=1/\sqrt2$ on all sides form the nonnegative defect measure consisting of atoms $|V_p|-1$ at the sites and the area measure with density two minus covering multiplicity. Its total mass is
+$$
+ 2(L+2R)^2-\#\{\text{sites in the square}\}=o(L^2).
+$$
+If the second assertion failed on a positive proportion along a subsequence, for each positive integer $j$ choose a failing center more than $j$ from the boundary and with defect less than $1/j$ in its radius-$j$ disk, taking a sufficiently large square of the subsequence. This is possible by averaging, since the integral of the disk defects over all centers is bounded by $\pi j^2$ times the total defect.
+
+Translate these centers to zero. Pass to a local limit, recording also the edge selections. This uses minimum projected separation $1/2$ and compactness of the torus. Explicitly one may enumerate by increasing radius, extract a diagonal subsequence of positions in the one-point compactification and of all shifts and binary edge indicators, and keep only finite positions. Each bounded disk meets only a uniformly bounded initial part of the list. Any missing entries can be padded at infinity. Edges reaching length $\sqrt2$ in the limit may be discarded, since their half-planes have no effect on a disk of radius $R$. Every triple in an open $R$-disk still has a selected edge by openness and extraction. Each surviving edge has $S\le9/8$ by continuity.
+
+On any fixed bounded disk only finitely many local comparisons contribute. The region indicators converge off the limiting circles and bisectors, hence individual areas converge, as do the integrals of multiplicity on fixed disks. Vanishing defect gives the zero-defect hypotheses in the limit, producing a double grid. Local convergence then gives agreement within $\epsilon$ on the prescribed disk for large indices, a contradiction.

@@ -59,3 +59,11 @@ The checker verifies $P_0$ through $P_7$ nonnegative on $[0,1]$ by rational Bern
 Finally if the largest radius is at least $2.46$, then the three-point blocks vanish and the common volume is zero. Indeed if a ball of radius $R$ contained the central site and three neighbors, let $P,Q$ be the squared half-lengths of the longest radial pair and the remaining pair. The distance between their midpoints has square at least $4-P-Q$ by averaging the cross-distances squared. It is at most $(\sqrt{R^2-P}+\sqrt{R^2-Q})^2$ by the common ball condition. Since $Q\ge1$, these force
 $4P\le12-4/(R^2-1)<2.46^2$. Every point of a common cap intersection would center such a ball. This completes the coverage of the three-point test.
 
+## Determinant multiplier for the angular sign
+
+For the first traversal the checker also constructs an upward dyadic enclosure $D$ of the Bernstein coefficients of $2^{48}\det G$, in the same tensor degree as the upper coefficients $P$ of the scaled polynomial. Besides order tests, $\max D<0$ excludes a box. Otherwise, when $\max P>0$, any positive multiplier $m2^{-k}$ with
+$$
+ P_i + m 2^{-k} D_i \le 0
+$$
+at every tensor index proves the required sign on the feasible region, since $\det G\ge0$. This saves most subdivisions near the determinant boundary. The checker uses floating-point ratios only to propose the multiplier. It verifies the displayed inequalities for integers by moving the scaled term to the opposite side and rounding down with an arithmetic right shift. The call is restricted to fixed-width inputs of absolute value below $2^{62}$, and the maximum absolute product with $m$ is separately tested in Python integers. The two scale factors need no alignment, since a positive rescaling of the determinant changes only the free multiplier.
+

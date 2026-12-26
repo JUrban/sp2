@@ -2,6 +2,8 @@
 from core import *
 import numpy as np
 from itertools import product
+from collections import Counter
+from math import frexp, ceil
 
 scale = 2**59
 
@@ -91,26 +93,51 @@ def excluded(b):
             return False
     return True
 
+def multiplier(P,D):
+    # Approximate search only. Validate final inequality with exact integer shifts.
+    mask=P>0
+    d=D[mask]
+    if d.max()>=0: return False
+    f,e=frexp(float((P[mask]/-d).max()))
+    shift=min(27,62-max(int(D.max()),-int(D.min())).bit_length())
+    m=ceil(f*2**shift)
+    k=shift-e
+    assert m>0 and D.dtype==np.int64
+    assert m*max(int(D.max()),-int(D.min()))<2**62
+    if abs(k)>62: return False
+    if k>=0:
+        return bool((P<=((-m*D)>>k)).all())
+    return bool((m*D<=((-P)>>(-k))).all())
+
 def polynomial_sign(j):
     hi = upper(j)
     C = root_tensor(j,Q(-1),hi)
-    total = 0
-    worst = -2**62
-    def visit(P,b,depth=0):
-        nonlocal total,worst
-        total += 1
-        if total%500000==0:
-            print(total,worst,depth,b,flush=True)
-        assert depth<99,(P.max(),b)
-        if excluded(b): return
-        val = int(P.max())
-        if val<=0:
-            worst=max(worst,val)
+    n = len(C)
+    det = M(n*n,n)
+    det[0,0]=1
+    det[n+1,1]=2
+    det[0,2]=det[2,0]=det[2*n,0]=-1
+    D = up(transform(det,[(Q(-1),hi)]*3),2**48)
+    count=Counter()
+    def visit(P,D,b,depth=0):
+        count['nodes']+=1
+        if count['nodes']%100000==0: print(j,count,depth,flush=True)
+        assert depth<99
+        if P.max()<=0:
+            count['poly']+=1
+            return
+        (l,L),(m,M),(r,R)=b
+        if max(l,m)>R or l>M or D.max()<0:
+            count['empty']+=1
+            return
+        if D.min()<0 and P.dtype==np.int64 and multiplier(P,D):
+            count['mult']+=1
             return
         axis = depth%3
         a,c = b[axis]
         z = (a+c)/2
-        for child,v in zip(split(P,axis),[(a,z),(z,c)]):
-            visit(child,b[:axis]+(v,)+b[axis+1:],depth+1)
-    visit(C,((Q(-1),hi),)*3)
-    print('polynomial sign',j,total,'upper',Q(worst,scale),flush=True)
+        for child,F,v in zip(split(P,axis),split(D,axis),[(a,z),(z,c)]):
+            visit(child,F,b[:axis]+(v,)+b[axis+1:],depth+1)
+    visit(C,D,((Q(-1),hi),)*3)
+    print('polynomial sign',j,count,flush=True)
+

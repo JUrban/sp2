@@ -3,7 +3,7 @@ from jmodel import solve,Shrink,candidate
 from vf import fit,D,ROUND_CEILING
 import numpy as np
 
-def jfit(path,scale,Ks,margin=5e-6):
+def jfit(path,scale,Ks,margin=5e-6,corrected=False):
     w=json.loads(Path(path).read_text());m=Shrink(w);n=m.n
     old=ref.read(A09/f'certificates/d{n}.json')
     X,Y,cc=kernel(old)
@@ -11,7 +11,7 @@ def jfit(path,scale,Ks,margin=5e-6):
     options=[]
     for k in Ks:
         try:
-            z,_=solve(m,old,scale,power=k)
+            z,_=solve(m,old,scale,power=k,corrected=corrected)
         except AssertionError:
             continue
         r=candidate(m,m.c,z,margin*.5*z[0]/3)
@@ -21,34 +21,36 @@ def jfit(path,scale,Ks,margin=5e-6):
         print('trial',n,k,approx(N),approx(gamma),flush=True)
         options.append((k,z,T,approx(N),approx(gamma)))
     if not options: return
-    fit0,est,_=fit(n,[(T,N,k,g) for k,z,T,N,g in options])
+    fit0,est,_=fit(n,[(T,N,k,g) for k,z,T,N,g in options],scale=scale)
     print("mixed optimum",est,"weights",list(map(lambda x:float(Q(x)),fit0['costs'])),flush=True)
     idx=np.argsort([-float(Q(q)) for q in fit0['costs']])
     for i in idx[:3]:
         k,z=options[i][:2]
+        row=None
         sc=dyad(scale)
         with TemporaryDirectory() as tmp:
             exe=Path(tmp)/'bv3'
-            exe.symlink_to(HERE/'bv3')
+            if (HERE/"bv3").exists(): exe.symlink_to(HERE/"bv3")
+            else: compile_checker(exe)
             for frac in (.96,.8,.5,.1,.001):
                 r=candidate(m,m.c,z,margin*frac*z[0]/3)
                 try:
-                    row=cap_joint(r,n,exe,k,sc,cut,cc)
+                    row=cap_joint(r,n,exe,k,sc,cut,cc,corrected)
                     break
                 except AssertionError as e:
                     print('retry',k,frac,str(e)[-200:],flush=True)
                     if str(e)=='triangle coefficients':break
             else:
                 continue
-            if 'row' not in locals():continue
-        return save(r,row,cut,sc)
+            if row is None:continue
+        return save(r,row,cut,sc,corrected)
 
-def save(r,row,cut,sc):
+def save(r,row,cut,sc,corrected=False):
     n=r["dim"]
     T,N,k,g=row
-    f,est,gain=fit(n,[(float(T),approx(N),k,approx(g))])
+    f,est,gain=fit(n,[(float(T),approx(N),k,approx(g))],scale=approx(sc))
     print(n,est,gain,'ppm',flush=True)
-    f.update(extra=[],prior_counts=False,cap=r,power=k,scale=str(sc),cut=str(cut))
+    f.update(extra=[],prior_counts=False,cap=r,corrected=corrected,power=k,scale=str(sc),cut=str(cut))
     model=angular(f)
     ctx.prec=768
     check_scale(f,model,row)

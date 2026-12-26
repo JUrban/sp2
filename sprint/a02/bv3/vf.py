@@ -6,7 +6,7 @@ from decimal import Decimal as D, ROUND_CEILING
 import math
 import numpy as np
 
-def radial_lp(n,s,d,margin,models,counts):
+def radial_lp(n,s,d,margin,models,counts,ratio=None):
     all_knots=np.unique(np.concatenate([x for x,y,a,b,j,t,total in models]))
     tau=np.array([float(t) for t,m,k,v in counts])
     num=np.array([m for t,m,k,v in counts])
@@ -44,7 +44,13 @@ def radial_lp(n,s,d,margin,models,counts):
     solve=compact.lp(np.ones(d+1+ext),np.r_[sign,np.zeros(ext)],margin,ext)
     grid0=np.unique(np.r_[grid(18),np.linspace(s,s*(1+all_knots[-1]),8501)])
     M=rows(grid0)
-    z=solve(np.vstack([rows(grid(4)),-np.eye(d+1+ext)[d]]))
+    # As in a09/strong/hybrid.py, impose the joint scale limit with an
+    # affine lower bound on squared amplitude. Keep the row during exchange.
+    budget=np.empty((0,d+1+ext))
+    if ratio is not None:
+        h=1.03
+        budget=np.r_[np.zeros(d+1),[h*h-2*h*q[5] for q in models],ratio][None,:]
+    z=solve(np.vstack([rows(grid(4)),-np.eye(d+1+ext)[d],budget]))
     for _ in range(25):
         f=M@z
         take=np.flatnonzero((f[1:-1]>f[:-2])&(f[1:-1]>=f[2:]))+1
@@ -59,27 +65,29 @@ def radial_lp(n,s,d,margin,models,counts):
         C=rows(np.r_[x,grid0[take],edges,grid0[[0,-1]]])
         val=C@z
         if val.max()<-margin*.25: return z
-        z=solve(C[val>=-margin*.55])
+        z=solve(np.vstack([C[val>=-margin*.55],budget]))
     raise ValueError('radial exchange failed')
 
-def fit(n,caps,amp=None):
+def fit(n,caps,amp=None,degree=None,dilation=1.,margin=None,scale=None):
     old=ref.read(A09/f'certificates/d{n}.json')
     r={k:old[k] for k in ('knots','phi','gegenbauer','between','long','split') if k in old}
     X,Y,c=[np.array(list(map(float,q))) for q in kernel(old)]
     B=sum(c)
     linear=float(F(old['between'][0]))
     diagonal=sum(rd.floats(old['long']))/B
-    amplitudes=np.array([amp] if amp else [float(F(old['amplitude']))]+list(1+np.arange(0,.05,.002)))
+    amplitudes=np.array([amp] if amp else [float(F(old['amplitude']))]+list(1+np.arange(-.01,.1,.002)))
     models=[(X,Y,linear,diagonal,old['split'],a,B) for a in amplitudes]
-    degree=len(old['laguerre'])-1
-    s=float(F(old['s0']))
-    z=radial_lp(n,s,degree,old['margin'],models,caps)
+    degree=degree or len(old['laguerre'])-1
+    s=float(F(old['s0']))*dilation
+    margin=margin or old['margin']
+    ratio=None if scale is None else [scale*(B/m)**2 for t,m,k,v in caps]
+    z=radial_lp(n,s,degree,margin,models,caps,ratio)
     weights=z[degree+1:degree+1+len(models)]
     a=amplitudes@weights/weights.sum()
     print('amplitude',a,flush=True)
     H0=sum((-1)**i*p for i,p in enumerate(z[:degree+1]))
     est=sum(z)*(s/8)**(n/2)/math.gamma(1+n/2)/H0
-    w=dict(old, amplitude=str(F(a)), C=str(F(weights.sum())),
+    w=dict(old, s0=str(F(s)),margin=margin,amplitude=str(F(a)), C=str(F(weights.sum())),
            laguerre=[str(F(p)) for p in z[:degree+1]],
            costs=[str(F(p)) for p in z[degree+1+len(models):]])
     return w,est,(1-est/float(old['upper']))*1e6
@@ -110,7 +118,8 @@ def single(path,coeff):
     n=w['dim']
     with TemporaryDirectory() as tmp:
         exe=Path(tmp)/'bv3'
-        exe.symlink_to(HERE/'bv3')
+        if (HERE/"bv3").exists(): exe.symlink_to(HERE/"bv3")
+        else: compile_checker(exe)
         row=cap(w,n,exe,coeff)
         promote(n,[(*row,w)])
 if __name__=="__main__":

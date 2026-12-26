@@ -19,22 +19,23 @@ def blend(r,w,delta):
                 row[j]=mix(q,number(other[i][j]) if max(i,j)<len(other) else Q(0))
     return b
 
-def tryit(seed,scale,k,secondary,margin):
+def tryit(seed,scale,k,secondary,margin,corrected=False):
     w=json.loads(Path(seed).read_text());m=Shrink(w);n=m.n
     old=ref.read(A09/f'certificates/d{n}.json')
     X,Y,cc=kernel(old); cut=dyad(.5*(1-float(X[-1]))-1e-5)
     b=json.loads(Path(secondary).read_text())
     b=b.get("cap",b.get("caps",[b])[0])
-    z,_=solve(m,old,scale,power=k)
+    z,_=solve(m,old,scale,power=k,corrected=corrected)
     r=candidate(m,m.c,z,margin*.3*z[0]/3)
     print('N1',approx(polynomial(r)[1]),'N2',approx(polynomial(b)[1]),flush=True)
     with TemporaryDirectory() as tmp:
         exe=Path(tmp)/'bv3'
-        exe.symlink_to(HERE/'bv3')
+        if (HERE/"bv3").exists(): exe.symlink_to(HERE/"bv3")
+        else: compile_checker(exe)
         for delta in [0,.001,.005,.02,.08,.2,.4]:
             q=blend(r,b,delta)
             try:
-                row=cap_joint(q,n,exe,k,dyad(scale),cut,cc)
+                row=cap_joint(q,n,exe,k,dyad(scale),cut,cc,corrected)
             except AssertionError as e:
                 print('rejected',delta,str(e)[-200:],flush=True)
                 continue
@@ -42,8 +43,9 @@ def tryit(seed,scale,k,secondary,margin):
             Path(seed+'.blend.json').write_text(json.dumps(q))
             return q,row,cut,dyad(scale)
 if __name__=="__main__":
-    path,scale,k,second,margin=sys.argv[1:]
-    trial=tryit(path,float(scale),int(k),second,float(margin))
+    path,scale,k,second,margin=sys.argv[1:6]
+    corrected="--corrected" in sys.argv[6:]
+    trial=tryit(path,float(scale),int(k),second,float(margin),corrected)
     if trial:
         q,row,cut,sc=trial
-        save(q,row,cut,sc)
+        save(q,row,cut,sc,corrected)

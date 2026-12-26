@@ -1,6 +1,9 @@
 """Weighted BV3 cancellation incorporating conditional variance of the BV kernel."""
 from math import comb,isqrt
 from flint import fmpz_mpoly_ctx, fmpz_mat as Mat, fmpz as Z
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"a19"/"bv3"))
 from certificate import *
 from triangle import transform
 

@@ -7,7 +7,7 @@ from scipy.special import eval_gegenbauer
 from scipy.optimize import linprog
 import numpy as np
 
-def solve(m,w,scale,margin=3e-6,floor=.00001,power=None):
+def solve(m,w,scale,margin=3e-6,floor=.00001,power=None,corrected=False):
     X,Y,cc=kernel(w)
     n=m.n
     xcut=.5*(1-float(X[-1]))-1e-5
@@ -28,6 +28,15 @@ def solve(m,w,scale,margin=3e-6,floor=.00001,power=None):
         L=m.raw((1+h-t)/(2*np.sqrt(h)))
         R=m.raw((1+t-h)/(2*np.sqrt(t)))
         u,v=t[:,None]**power,h[:,None]**power
+        if corrected:
+            d=trivar.diagonal(m.w)
+            gridx=np.cos(np.linspace(0,np.pi,d.degree()+1))
+            gx=(gridx+1)*(m.c+1)/2-1
+            dy=np.array([approx(d(dyad(x))) for x in gx])
+            diag=np.polynomial.Chebyshev.fit(gx,dy,d.degree(),domain=[-1,m.c])
+            P[:,0]-=diag((t+h-1)/(2*np.sqrt(t*h)))*(1-.5*(t**(-power)+h**(-power)))
+            L[:,0]-=diag((1+h-t)/(2*np.sqrt(h)))*.5*(1-h**(-power))
+            R[:,0]-=diag((1+t-h)/(2*np.sqrt(t)))*.5*(1-t**(-power))
         cyc=(P+u*L+v*R)/(1+u+v)
     for it in range(24):
         b=allowance(r)-1-margin

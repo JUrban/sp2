@@ -44,3 +44,27 @@ This proves the required aggregate inequality. The Fourier positivity and period
 Run **venv/bin/python -B sprint/a02/bv3/jcheck.py** to check all four dimensions from the repository root with assertions enabled. Alternatively supply selected dimensions as positional arguments. [The replay log](joint.log) gives the density endpoints and cap data. This checks the harmonic signs, the $G$ and $B$ matrices, the BV3 three-variable inequality, both modified one-variable inequalities, the cyclic sum, all angular signs, the two unbounded rays, the radial intervals with the weighted allowance, and the final rounded density. It needs python-flint, the existing pinned dependencies and a C11 compiler.
 
 The optional numerical refit in **jfit.py** takes a spherical seed, the scale $\lambda$, and a list of candidate powers. It uses [a19's spherical rescaling](../../a19/bv3/weighted_fit.py), adjusting the harmonic coefficients on a sampled grid with the new piecewise cap, and solving a radial LP from the existing angular profile. Its numerical objective is used for discovery only.
+
+## Optional diagonal correction
+
+For a witness with **corrected** set to true, replace the pair function $p(x_{ij})$ in $U$ by
+$$
+ p(x_{ij})-\left(1-\frac{q_i+q_j}{2}\right)F(x_{ij},x_{ij},1).
+$$
+The local lower bound follows from the [conditional variance argument](README.md). Since the correction only decreases the pair expression, the distant-edge and missing-edge comparisons still hold. For three present edges, rescale squared lengths by the minimum to make the shortest one 1. This multiplies all factors $a^k,b^k,d^k$ by the same positive constant and increases each probability in the displayed correction. Consequently checking the sum with normalized lengths suffices. The exact bivariate Bernstein test in [the power proof](../../a19/bv3/README.md) with its diagonal term checks this sign after multiplication by the additional positive factor $2(UV)^{2k}$. We use no root shift and choose the tangent at $N$.
+
+A numerical blend in **blend.py** takes a dyadic approximation to a convex combination of two cap witnesses, padding smaller harmonic and Gram arrays with zeros. The angular cutoff for the result is the smaller one. Neither numerical positivity nor signs for the starting data are assumed. All matrices and all inequalities of the final witness are checked after blending.
+
+## Numerical search
+
+The discovery scripts adapt the Gram matrix search and linearized refinement in [a19](../../a19/bv3). On the interval $[-1,z)$ they allow the value $-\lambda A(x)$ for the pair polynomial. Near $1/2$ they impose the corrected cyclic inequalities directly on a grid of triangles. Before fitting the radius, the harmonic coefficients are refitted by linear programming. During the radial fit the scale condition uses the linear lower bound $2h_0h-h_0^2$ for $h^2$, at $h_0=1.03$. The final check uses the exact square. The proof does not depend on the discovery grid, the numerical solver status or the starting data.
+
+An example from this directory uses a fresh grid and a degree 16 spherical search. The sixth argument can instead name a numerical warm start containing the arrays **tx** and **px** of sampled triples and pairs, and the cosine cutoff **c**. A warm start and the choice of numerical libraries can affect convergence.
+
+~~~sh
+bash runpower.sh 10 .84 16 .603 42 - 6e-6 3200 12 9
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ../../../venv/bin/python -Bu -c \
+ 'from jfit import jfit; jfit("work/p10_.84_16_.603_12_9_p.json",.84,range(10,17),6e-6,True)'
+~~~
+
+The second command saves a new witness only when it passes verification and improves the stored endpoint. The optional **retarget.py** tests other Laguerre degrees and dilations for a fixed cap. The replay in **jcheck.py** needs none of these numerical search scripts.

@@ -7,7 +7,7 @@ from replay import kernel
 def angular_poly(n,cc):
     return sum(a*g/g(1) for a,g in zip(cc,gegen(n,len(cc)-1)))
 
-def cap_joint(w,n,exe,k,scale,cut,cc):
+def cap_joint(w,n,exe,k,scale,cut,cc,corrected=False):
     assert isinstance(k,int) and k>=1
     assert w['dim']==n and type(w['dim']) is int
     path=Path(exe).with_suffix('.json')
@@ -25,7 +25,12 @@ def cap_joint(w,n,exe,k,scale,cut,cc):
     boxes+=positive(-p,cut,Q(1,2))
     N=Q((upper*10**6).ceil(),10**6)
     V=(1+sum(number(i) for i in w['a']))/N
-    tris=certify(p,k,T)
+    assert type(corrected) is bool
+    if corrected:
+        from triangle import corrected_sign
+        tris=corrected_sign(p,trivar.diagonal(w),k,T)
+    else:
+        tris=certify(p,k,T)
     print('joint cyclic PASS',n,'T',approx(T),'N',N,'V',approx(V),'k',k,
           boxes,'outer boxes',tris,'Bernstein coefficients',flush=True)
     return T,N,k,V
@@ -47,7 +52,7 @@ def check_scale(w,model,row):
 def verify_joint(n,exe):
     w=json.loads((HERE/f'joint/d{n}.json').read_text())
     assert w['n']==n and not w.get('extra') and not w['prior_counts']
-    row=cap_joint(w['cap'],n,exe,w['power'],Q(w['scale']),Q(w['cut']),kernel(w)[-1])
+    row=cap_joint(w['cap'],n,exe,w['power'],Q(w['scale']),Q(w['cut']),kernel(w)[-1],w.get('corrected',False))
     model=angular(w)
     ctx.prec=768
     check_scale(w,model,row)

@@ -2,7 +2,7 @@
 from variance import *
 from trivar import poly,diagonal
 
-def test(w,coeff):
+def assert_identity(w,coeff):
     p,_=polynomial(w)
     d=diagonal(w)
     h=max(p.degree(),d.degree())
@@ -21,5 +21,5 @@ if __name__=='__main__':
     for n in (10,11,12):
         data=json.loads((HERE/f'variance/d{n}.json').read_text())
         for w,coeff in zip(data['caps'],data['coeffs']):
-            test(w,coeff)
+            assert_identity(w,coeff)
         print(n,'cleared polynomial PASS')

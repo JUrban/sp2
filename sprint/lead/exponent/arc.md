@@ -56,3 +56,46 @@ Cauchy–Schwarz for the packet inner product therefore gives
 $$
  [2(1-b)]^{m/2}|S(a+ib)|\le 2MN.
 $$
+
+## Interpolation
+
+Write $w=x+iy$, $x\ge4.4$, $0\le y\le1/2$, and $z=i+1/w$. Throughout this half-strip $a=\Re z=x/|w|^2<1$, so $a^m|S(z)|\le2MN$ trivially. On the bottom edge $a=1/|w|$. On the top edge $z=a+ib$ is on the unit circle with $b/a=x-1/(4x)>2+\sqrt5$ and $2(1-b)=1/|w|^2$. Both horizontal edges thus have $|w|^{-m}|S(z)|\le2MN$. On the left edge
+$$
+ \log(|w|/x)\le y^2/(2x^2)\le \sin(6y)/8,
+$$
+by concavity of sine on $[0,3]$ and $\sin 3>0.14$. Apply the maximum modulus principle to
+$$
+ w^{-m} S(i+1/w)\exp\big(-im\exp(6(4.4-w))/8\big)
+$$
+with the principal power. We may close on an arbitrarily distant right edge since $|S(z)|\le N^2$. We obtain
+$$
+ |w|^{-m}|S(z)|\le2MN\exp(m\gamma),\qquad
+ \gamma=e^{6(4.4-x)}\sin(6y)/8 .
+$$
+
+Suppose now that $|z-Z(1+iY)|\le10^{-30}$ with $10.5\le Y\le13$. Let $d=1-\Im z$, $R=a^2+d^2$ and $w=1/(z-i)$. From $1-\tanh(TY)=2/(e^{\pi Y}+1)$,
+$$
+ e^{-\pi Y}<d<3e^{-\pi Y},\quad .07<a<.1,\quad
+ 0<y=d/R<1/2,\qquad x=a/R>Y-.01.
+$$
+For instance $a\le1/Y+10^{-30}$ and $d<10^{-13}$. Hence
+$$
+ \gamma\le\tfrac34 e^{6(4.41-Y)}d/R\le d^2/(8R)
+$$
+since $6\exp(6\cdot4.41+(\pi-6)10.5)<1$. Also $\log(a|w|)=\tfrac12\log(1-d^2/R)\le-d^2/(2R)$. Therefore
+$$
+ a^m|S(z)|\le2MN e^{-3md^2/(8R)}\le2MN e^{-10^{-35}m},
+$$
+using $R<.011$ and $d>e^{-13\pi}$. Conjugation gives the negative heights.
+
+## Uniformity over finite subsets
+
+For the normalized configurations with $q\ge p-10^{-40}$, we have $M\le e^{10^{-37}m}$ for every finite subset once $m$ is sufficiently large. Otherwise along an unbounded sequence there are nonnegative unit weights $u$ whose off-diagonal sum $f_u(t)=\sum_{i\ne j}u_i u_j K_t(X_i-X_j)$ satisfies $\sup_{t>0}t^m f_u(t)>e^{10^{-37}m}$. The function
+$$
+ z^{-m}(1+f_u(1/z))=
+ \int_{\mathbb R^n}e^{-\pi z\|\xi\|^2}
+ \left|\sum_i u_i e^{2\pi i\langle \xi,X_i\rangle}\right|^2\,d\xi
+$$
+is a positive Laplace transform, by Gaussian Fourier inversion, with the squared modulus times Lebesgue measure pushed forward by $\pi\|\xi\|^2/m$. The primal measure for $f_u$ has gap at least $q$. Normalizing this pair as in [Peng–Wu, §2](https://zenodo.org/records/25408059) multiplies the gap by $(\sup t^m f_u(t))^{1/m}$. It then exceeds $e^{10^{-37}}(p-10^{-40})>p+10^{-38}$, contradicting their Proposition 1 along this sequence.
+
+For a fixed periodic packing take growing boxes of integer translates of a fundamental motif in a lattice basis. Every fixed translation index has pair frequency tending to its full periodic frequency, bounded by that frequency. Summability against the real Gaussian at $a>0$ thus gives $S(z)/N\to1+f(z)$. Subtract the diagonal at a cost of at most $.1^m$ after multiplying by $a^m$. Absorbing the factor two proves the claim.

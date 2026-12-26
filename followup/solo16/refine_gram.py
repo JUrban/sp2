@@ -74,7 +74,7 @@ def prepare(data,lam,tm,pm,prices):
     if tm is None:tm=float(data['tm'])
     return Exchange(16,d,c,kmax,.001,tm,pm,True,power=k).configure(lam,prices,450.)
 
-def refine(path,out,lam=None,tm=None,pm=1e-5,steps=25,prices=None,loss=.945,exe=None):
+def refine(path,out,lam=None,tm=None,pm=1e-5,steps=25,prices=None,loss=.945,relax=.008,exe=None):
     start=time.time()
     data=np.load(path)
     b=prepare(data,lam,tm,pm,prices)
@@ -89,12 +89,12 @@ def refine(path,out,lam=None,tm=None,pm=1e-5,steps=25,prices=None,loss=.945,exe=
         px=np.unique(np.r_[px,x])
         tr=b.scan(K,tx)
         V,B=b.constraints(px)
-        err=V@z-B
+        err=V@z-B-relax
         print('step',it,len(tx),len(px),'N',round(z[:2*b.d].sum()+900*z[2*b.d]+1,6),
                 'max',max(tr),max(err),m,'time',round(time.time()-start,1),flush=True)
         np.savez(out,power=b.power,weighted=True,n=b.n,d=b.d,c=b.c,kmax=b.kmax,K=K,z=z,tx=tx,px=px,
                  lam=b.lam,tm=b.tm,pm=b.pm)
-        if max(tr)<-loss*b.tm and max(err)<pm*.95 and m<-pm*.02:
+        if max(tr)<-loss*b.tm and max(err)<pm*.95 and m<relax-pm*.02:
             for g in [2e-13,1e-12,1e-11]:
                 w=export(b,z,b.tm*loss/3,g)
                 NN=polynomial(w)[1]
@@ -129,6 +129,7 @@ if __name__=="__main__":
     p.add_argument('--pm',type=float,default=1e-5)
     p.add_argument('--steps',type=int,default=25)
     p.add_argument('--prices',default=str(HERE/'mid-fine.json'))
+    p.add_argument('--relax',type=float,default=.008)
     p.add_argument('--loss',type=float,default=.945)
     with TemporaryDirectory() as tmp:
         exe=Path(tmp)/'bv3'

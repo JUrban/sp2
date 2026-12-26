@@ -110,6 +110,19 @@ def endpoint(s,z,cost):
     assert num>0 and den>0
     return (s/8)**8*num/(factorial(8)*den)
 
+def check_kernel(w,exe):
+    from certificate import triple_input
+    import subprocess
+    assert w['dim']==16
+    path=Path(exe).with_suffix('.json')
+    path.write_text(triple_input(w))
+    result=subprocess.run([exe,'--cert',path],text=True,capture_output=True)
+    s=result.stdout
+    assert (result.returncode==0 and 'C11_INDEPENDENT_CHECK PASS' in s
+            and ' dim=16 ' in s and 'exact_rational_ldlt_pd=PASS' in s
+            and '3d_domain_T_le_0=PASS' in s),s+result.stderr
+    print(s.splitlines()[1],s.splitlines()[2],sep='\n',flush=True)
+
 def check(w):
     base=source()
     h=Q(w['h'])
@@ -125,9 +138,10 @@ def check(w):
         exe=Path(tmp)/'bv3'
         compile_checker(exe)
         for row in w['caps']:
-            ref=base['weighted'][row['source']]
+            ref=row if 'cap' in row else base['weighted'][row['source']]
             cap,k,shift=ref['cap'],ref['power'],Q(ref['self_shift'])
-            check_source(cap,16,exe,k,True,shift)
+            if 'cap' in row:check_kernel(cap,exe)
+            else:check_source(cap,16,exe,k,True,shift)
             scale=Q(row['scale'])
             a=list(map(Q,row['a']))
             alpha,M=Q(row['alpha']),Q(row['M'])

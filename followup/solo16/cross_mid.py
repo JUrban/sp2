@@ -60,7 +60,7 @@ def angles(base,w,h,edges,B):
     constant=Q(0)
     total=Q(0)
     for record in w['caps']:
-        info=base['weighted'][record['source']]
+        info=record if 'cap' in record else base['weighted'][record['source']]
         cap=info['cap']
         k=info['power']
         u=Q(info['self_shift'])

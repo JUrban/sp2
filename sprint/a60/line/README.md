@@ -4,6 +4,12 @@
 
 The [height extension](height.md) gives endpoint stability, a finite defect inequality, and periodic height rigidity under the decomposition hypothesis up to span $1/2$ or slightly beyond. At the endpoint itself, five occurrences have at least four on the two endpoints together.
 
+## Further results
+
+[Incidence counting](incidence.md) and its [four-axis refinement](order.md) remove the common decomposition under a local condition. Whenever a pair changes $r\ge5$ axes, or changes four axes by a Hadamard matrix divided by two, require
+$\operatorname{dist}(x,L+L')^2\le r/12$
+for the original shift difference and the two cubic integer grids projected off the shared axes. On every other pair allow arbitrary shifts. [Projection estimates](projection.md) make the test automatic if the intersection rank is at most $2r/3$, or if each residual axis of one frame has some irrational coordinate in the other. The [height bound](height.md) extends under the same test at the appropriate spans.
+
 ## Pair reduction and allowed blocks
 
 * The [pair averaging argument](../../../geometry/line13/README.md#1-five-sets-of-coordinate-axes) has no dimensional dependence in the scalar step. Here $D>7/4$ makes its $6/5$ threshold automatic. Coordinate projections of Haar measure on the closure are Haar on their images. A trivial image is exactly an integer-valued translation coordinate, so its corresponding unit vector lies in the dual checkerboard and is a coordinate vector. On a nontrivial image the even-order and continuous bounds follow by antipodal pairing. At odd order three the maximum average is $(1/4+2/16)/3=1/8$. For odd $n\ge5$ at the maximizing antipode the first two moments of the distance to an integer are $(1+n^{-2})/4$ and $(1+2n^{-2})/12$, bounded by $.26,.09$. The quadratic majorant from that proof follows from $(1-2a)^2\ge0$. This gives $4D\le13/2$ in the absence of shared axes, an impossibility.

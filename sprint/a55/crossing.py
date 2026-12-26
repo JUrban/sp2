@@ -1,8 +1,11 @@
-"""Directed margins at m >= 2*10^12, tau >= 5.5 for crossing.md."""
+"""Directed margins at m >= 10^12, tau >= 4.45 for crossing.md."""
 from low import I, T, p, pi, l, h, rho, v0, log, ln2
 from envelope import M
 
-tau = I("5.5")
+tau = I("4.45")
+right = M.sqrt().sqrt()*tau.sqrt().sqrt()**3
+mv = I(".6")*M.sqrt().sqrt()**3*tau.sqrt().sqrt()
+mv3 = I(".6")**3*right
 delta = I(".5")/M.sqrt()
 K = I("4.44")
 u = I("1.85")
@@ -12,13 +15,13 @@ kappa = I("3.65")
 
 def eta(b,m):
     t = m*b*b
-    return kappa*b.sqrt()+112*b+(4+log(t)/2)/t
+    return kappa*b.sqrt()+112*b+(I("3.35")+log(t)/2)/t
 
 
 def parameters():
     assert 3*K*2/u**3 < 7 and 2*K/u**2 < 4
     assert I("1.25") * rho < I(".009")
-    assert kappa*rho+112*h+(4+log(tau)/2)/tau < I(".9")
+    assert kappa*rho+112*h+(I("3.35")+log(tau)/2)/tau < I(".94")
     assert 1-I("1.01")+44*I("1.01")**2*h < 0
     assert 1-I(".98")-50*h-kappa*rho > 0
     assert I(88)/6*I("1.01")**3 + kappa**2/2 < 22
@@ -29,8 +32,8 @@ def parameters():
 def boundaries():
     # The left edge.
     d = 2*h
-    assert K/(1+u*u*h/I(".01")**2) > I("3.55")
-    assert 2+20000*h-I("3.55") < -I("1.4")
+    assert K/(1+u*u*h/I(".01")**2) > I("3.581")
+    assert 2+20000*h-I("3.581") < -I("1.44")
     assert K*quota/(u*u+quota) > I("1.5")
     assert 414*h+24*(4*h*h+I(".01")**2) < I(".01")
     r = (quota*h + d*d).sqrt()
@@ -44,14 +47,14 @@ def boundaries():
     assert 24*(4*h+quota) < 44
     assert 2*T**3/3+300*d+2813*quota*h/2 < I("2.63")
     assert I("2.63")/pi < I(".84") < K/(u**2+quota)
-    assert 2+I(".5")+I(".9") < 4
+    assert 2+I(".5")+I(".94") < 4
     assert 42+44+4 == 90
     # The right edge.
     assert p-I(".87")*h > 1/I("1.58")
     assert I(".87")*h < I(".5")*I(".01")**2
     excess = 2*I(2).sqrt()*I("1.58")/3*I(".87")*I(".87").sqrt()
     assert excess < I("1.21")
-    assert M*l*l.sqrt()*(I(".04")-I("1.4")*rho) > log(6*M*M/(I(".001")*l))
+    assert right*(I(".04")-I("1.44")*rho) > log(6*M*M/(I(".001")*l))
     assert (4*h*h).exp()/2 < I(".501")
     print("Right-edge excess", excess.display())
 
@@ -60,43 +63,49 @@ def kernel():
     assert I(".31")-327*h > I(".3")
     assert (1/(1+I(".01")**2)-164*2*h)/2 > (1+2*h)*I(".31")
     assert (pi/I(".3")).sqrt()/I(".6") < 6
-    r = (M*v0).sqrt()
-    err = 7/r+6/r**2+(6+4000*v0)/(I(".54")*r*v0)
-    far = 7/r+6/r**2+400/(I(".54")*(M*I(".1")**3).sqrt())
-    assert err < I(".625") and far < I(".018")
-    assert 1-5*400/(M*v0) > I(".999")
-    assert 1-5/(I(".95")*I("1.99")**2*tau) > I(".75")
+    r = mv.sqrt()
+    assert 2*T*T/3+300*I("2.02")*h+24*h+7*rho < I("1.7")
+    assert 42/I(".4")**3+72*p/I(".4")**4 < 2500
+    err = 7/r+6/r**2+(I("1.7")/mv3.sqrt()+300*I("1.01")/M.sqrt()+
+                     2500*(1/mv+I("1e-6")/mv3).sqrt())/I(".54")
+    assert err < I(".365")
+    assert (1+88*I(".001")+10*h+I("2.02")*h*38)/(2*I(".999")) < I(".55")
+    assert 1-5*10**6/mv > I(".994")
+    assert 1-5/(I(".999")*I("1.99")**2*tau) > I(".71")
     assert I(".3")*I(".001")**2 > I(".0005")*I(".01")**2
     assert I("5e-8")*r*r > log(4*r*10**5)
     assert I("3e-7")*r*r > log(10/(I(".001")*r)*10**5)
     assert I(".2")*M > log(100*M.sqrt()/l**2*10**5)
-    near_floor = (I(".999")*(pi/I("1.25")).sqrt()-I(".626"))/(2*pi)
-    far_floor = (I(".75")*(pi/I("1.25")).sqrt()-I(".019"))/(2*pi)
-    assert near_floor > I(".15") and far_floor > I(".15")
-    assert I(".502")/I(".15") < I("3.35")
-    print("Kernel costs", err.display(), far.display())
-    print("Kernel coefficient floors", near_floor.display(), far_floor.display())
+    left_floor = (I(".71")*(pi/I(".55")).sqrt()-I(".366"))/(2*pi)
+    right_floor = (I(".994")*(pi/I("1.25")).sqrt()-I(".366"))/(2*pi)
+    assert left_floor > I(".19") and right_floor > I(".19")
+    assert I(".502")/I(".19") < I("2.65")
+    print("Kernel cost", err.display())
+    print("Kernel coefficient floors", left_floor.display(), right_floor.display())
 
 
 def reconstruction():
     assert 1-88*I(".001")-10*h > I(".9")
     c = I("2.02")
-    assert c*c*(1/(c*c*I(".45")*tau)).exp() < I("4.52")
+    assert c*c*(1/(c*c*I(".45")*tau)).exp() < I("4.62")
     assert log(4/l**2) < I(".45")*M*I(".001")**2
-    assert I(".5")/tau.sqrt() < I(".214")
+    assert I(".5")/tau.sqrt() < I(".238")
     assert I(".75")+delta < 1-I(".24")
-    assert (2*delta+delta**2).exp()/(1-I(".214")/I("1.99"))**2 < I("1.26")
+    assert (2*delta+delta**2).exp()/(1-I(".238")/I("1.99"))**2 < I("1.30")
     assert I("2.5")*(1+2*h)+400*(I(".001")+delta) < 3
-    assert 200*delta+31*delta**2*10**6 < I(".001")*I(".24")
-    assert 200*delta+31*delta**2*10**4 < I(".0003")*I(".24")
+    assert 88+300*p+500*h+7*rho < 280
+    assert 140*delta+31*delta**2*10**6 < I(".001")*I(".24")
+    assert 140*delta+31*delta**2*10**4 < I(".0003")*I(".24")
     assert 16*delta < I(".0003")*I(".24")
-    c = I("1.26")*I(".375").exp()*(pi/I(".299")).sqrt()/pi
-    assert c < I("1.90")
-    assert I("2e-8")*M*v0 > log(4*(M*v0).sqrt()*10**4)
-    coeff = I("4.52")*(I("3.35")*I("2.92")+I(".502")/tau.sqrt())
-    assert coeff < 46
-    assert 46*I(-4).exp() < I(".85")
-    assert I(".81")**10 + I(".85") < 1
+    mass = (pi/I(".299")).sqrt()
+    integral = (1+2*h).sqrt()*log(mass+(1+mass*mass).sqrt())
+    c = I("1.30")*I(".375").exp()*integral/pi
+    assert c < I("1.14")
+    assert I("2e-8")*mv > log(4*mv.sqrt()*250)
+    coeff = I("4.62")*(I("2.65")*I("2.16")+I(".502")/tau.sqrt())
+    assert coeff < 28
+    assert 28*I("-3.35").exp() < I(".99")
+    assert I(".81")**25 + I(".99") < 1
     print("Reconstruction coefficient", coeff.display())
 
 
@@ -112,9 +121,12 @@ def samples():
                               -(1+t*t).log()/(4*t)+(1-2*y*t).log()/(2*t)+y)
             assert lower > I(c)
         b = pi*I(c)/(2*(pi*y).cosh()**2)
-        assert M*b*b > tau
+        assert M*b*b > tau if y < I("2.19") else 2*M*b*b > tau
         print("Y",Y,"ratio", (x-1/(4*x)).display(), "b",b.display(15))
-        for m in (2*10**12,10**13,10**14,10**15,10**16):
+        for m in (10**12,12*10**11,2*10**12,10**13,10**14,10**15,10**16):
+            if m*b*b < tau:
+                continue
+            assert m*b*b > tau
             gain = (1-eta(b,m))*b/(2*ln2)
             print("m",m,"gain",gain.display(16))
 

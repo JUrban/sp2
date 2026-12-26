@@ -1,4 +1,4 @@
-"""Finite dimension replay of a37/product.md and a51/README.md classical rows."""
+"""Finite dimension replay of a37/product.md and a51/README.md cap rows."""
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "a37"))
@@ -9,15 +9,16 @@ from positive import A
 if not __debug__:
     raise RuntimeError("Enable assertions")
 
-m = A(2*10**12)
+m = A(10**12)
 pi = A.pi()
 alpha = angular.alpha
 P = positive.P
-P[:] = [(a,b,w,v,v+A("2.51e-13","2.51e-13")) for a,b,w,v,_ in P]
+assert P is angular.P and len(P) == 16
+P[:] = [(a,b,w,v,v+A("5.01e-13","5.01e-13")) for a,b,w,v,_ in P]
 
 
 def check_product():
-    assert 1/m < A("5.01e-13")
+    assert 1/m < A("1.001e-12")
     assert A(".999999")-1/m > A(".999998")
     assert A(".999998")-A(".99") > A(".009")
     assert positive.real(A(".5",".001"))[2]>0
@@ -29,7 +30,7 @@ def check_product():
 
 
 def check_saddle():
-    assert 100/m.sqrt()<A(".0001")
+    assert 100/m.sqrt()<A(".000101")
     e = A(2)
     j = A(2)
     for a,b,w,v,c in P:
@@ -52,11 +53,11 @@ def check_saddle():
             loss += 2*c*t*t*(x-y)/(x+y)**2
         assert alpha-loss > A(".15"),(i,alpha-loss)
     assert A(".15")-77*A(".0001")>A(".14")
-    assert 77*50**3/(6*m.sqrt())<pi/2
+    assert 77*48**3/(6*m.sqrt())<pi/2
     assert 77*A(".25")**3/(6*m.sqrt()) < A(".001")
     assert (-A(10)/32).exp()*A(".001").cos()>A(".72")
     assert A(".009")*2/pi**2>A(".0018")
-    assert (-A(".07")*50**2).exp()/(A(".07")*50)<A(".001")
+    assert (-A(".07")*48**2).exp()/(A(".07")*48)<A(".001")
     assert (-A(".0018")*100**2).exp()/(A(".0018")*100)<A(".001")
     assert (A(".36")-A(".002"))/(2*pi)>A(".05")
     assert 2*pi*alpha>1
@@ -71,14 +72,14 @@ def check_classical():
     n = 2*m+1
     eps = A("1e-9")
     w = 30000
-    assert (w+2)/n<A("8e-9")
+    assert (w+2)/n<A("1.6e-8")
     assert 1+(w/eps).log()<m*eps
     rows = []
     for R,E in [(".337",".1003"),(".40",".03553"),(".52",".00898"),(".583",".00745")]:
         r,e = A(R),A(E)
         u = 1-A(".6366")/(2*r)
-        a = ((1-u*u).rsqrt()-1)/2+A("2e-8")
-        t = a-A("8e-9")
+        a = ((1-u*u).rsqrt()-1)/2+A("3e-8")
+        t = a-A("1.6e-8")
         assert 0<t<a<A(".25") and 0<u<1 and angular.h(a)<1
         assert 2*(1-A(5)/w**2)*(t*(1+t)).sqrt()/(1+2*a)>u+eps
         assert 2*angular.h(a)+eps < 1+r.log()+e
@@ -95,7 +96,7 @@ def check_extra():
     n = 2*m+1
     eps = A("1e-9")
     w = 10000
-    eta = A("5.01e-9")
+    eta = A("1.001e-8")
     assert (2*w+10)/n < eta
     assert (10**80*n**3).log() < m*eps
     assert angular.h(A(".25"))<1 and A("2000001").log()<15

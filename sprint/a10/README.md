@@ -17,6 +17,55 @@ The [local theorem](local.md) strengthens the density conclusion to arbitrary
 packings with independently oriented approximate patches and vacancies.
 It uses no periodicity of the competing packing.
 
+## Results and checks
+
+The [radius-32 Kummer criterion](patch.md) is a concrete version.
+At each occupied site label its radius-32 ball by distinct Kummer sites
+up to a small positional error and a local isometry. There may be **1023
+missing sites within model radius 8.5** and arbitrary omissions outside
+that inner radius. No single global orientation, lattice, or choice of
+labels is required. Then the sharp upper center density is $2/h$.
+Among periodic competitors equality forces an isometric copy of Kummer.
+The radii and omission count are explicit. The positive tolerance is
+existential throughout this work.
+
+The general method yields local density theorems for specified examples
+in **every dimension 9–31**, including many high-density nonlattices.
+There is no unrestricted density result here, and no new lower record.
+In particular the 11D examples concern historical 72-word models. The
+larger 577-site construction lies outside these checks.
+
+| Scope | Proof |
+|---|---|
+| All finite supercells at once, with movable periods | Theorem 1 on this page |
+| Independent local frames, arbitrary omissions, aperiodic competitors | [Theorem 2](local.md) |
+| Finite periodic unions, with an equality result for separated parts | [Theorem 3](unions.md) |
+| Any periodic model containing one rigid periodic subset | [Theorem 4](decorations.md) |
+| Explicit patch size in 26D | [Theorem 5](patch.md) |
+| Best, Coxeter–Todd, Julin, Hamming–Witt, Barnes–Wall, Bierbrauer–Edel, Vardy and other examples in 9–18D and 25–31D | [Code and layer applications](codes.md) |
+| Chen–Hu–Li–Wang–Wu models in 19–21D | [Antipodes](antipodes.md) |
+| Four- and three-translate projections in 20D and 22D, and lattices in 23–24D | [Leech sections](leech.md) |
+
+Use the following commands at the repository root with NumPy, SymPy
+and python-flint installed. The code checks require only the standard
+library. Do not disable assertions.
+
+```sh
+python constructions/kummer26/verify_supercells.py
+python sprint/a10/patch.py
+python sprint/a10/codes.py
+python sprint/a10/leech.py
+python sprint/a10/antipodes.py
+```
+
+Recorded outputs are available for the [original Kummer checks](replay.log),
+[patch data](patch.log), [codes](codes.log), [Leech sections](leech.log)
+and [antipodes](antipodes.log). The numerical inputs for the constructions
+and several earlier fixed-cell arguments come from the supplied
+workspace. The main new deductions are the uniform and aperiodic
+extensions, the recognition and vacancy argument, and the character
+elimination and stress checks for the additional models.
+
 ## Two properties of the reference framework
 
 Here and below write a general periodic packing as

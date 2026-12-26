@@ -93,7 +93,7 @@ def check_tangents():
         *c,r = row
         val = c0(c)+n*r
         if n!=45:
-            assert val>Q(1145,10**6) and r*(n-45)>0
+            assert val>Q(11548,10**7) and r*(n-45)>0
         else:
             assert val>Q(-46,1000)
         for j in (0,5,6):

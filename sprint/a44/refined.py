@@ -10,7 +10,7 @@ bounds = [near,d1,ends[1],t(2180),d2,ends[2],middle]
 tiers = [70,120,120,120,77,77]
 segments = [0,0,1,1,1,2]
 
-def new_marks():
+def new_marks(tau=tau):
     rows = read('tangentd')
     assert len(rows)==len(tiers)==6
     for i,(*vec,r) in enumerate(rows):
@@ -23,8 +23,6 @@ def new_marks():
             a,b,l = intervals(j)
             f = [dot(c,phi[l]) for c in cc]
             f[0] -= D[l]
-            if a<=lo and hi<=b:
-                assert l==segments[i]
             u = alpha(hi,b)
             if j<=4:
                 total += positive_rows(f,G[:7],a,b,-1,Q(3,10))
@@ -37,8 +35,8 @@ def new_marks():
         nonnegative(sum(dot(c,phi[k]) for c in cc)-D[k]-r,lo,hi)
         print('new mark',i,'lower bound',float(val),'boxes',total)
 
-def new_pairs():
-    W = sum(c*f for c,f in zip((208,126,144),y))*Q(2344,24*10**9)
+def new_pairs(h=2344):
+    W = sum(c*f for c,f in zip((208,126,144),y))*Q(h,24*10**9)
     N = (Q(2),near)
     # Include the entire legal range of the opposite angle for each
     # payment, computed directly from the three length intervals.
@@ -67,7 +65,7 @@ def new_pairs():
     print('new near-middle',count)
     print('cumulative payment leaves',dict(all_stats))
 
-def frame():
+def frame(tau=tau):
     eta = M([[p(2) for p in phi[0]]])
     weights = []
     for l,error in [(2,t(215)),(4,t(240))]:

@@ -35,9 +35,10 @@ GROUPS = {
     "blocks": ["a35/replay.py"],
     "shells": ["a09/replay.py"],
     "neighbors": ["a09/strong/strong_verifier.py", "a19/bv3/strong_verifier.py"],
-    "joint": ["a02/bv3/jcheck.py 10 11 12"],
+    "joint": ["a02/bv3/jcheck.py 9 10 11 12"],
     "refit": ["a06/bv3/strong_verifier.py"],
     "counts": ["a32/local_counts.py"],
+    "repriced": ["a45/reopt/prove.py"],
     "five": ["a44/audit.py","a44/d5/proof.py"],
     "six": ["a44/d6/audit.py --full", "a45/verify.py"],
     "exterior": ["a19/certify.py", "a39/five_six.py", "a39/seven.py", "a45/d7/localized_verify.py"],
@@ -45,6 +46,8 @@ GROUPS = {
         scripts("a55","envelope crossing detour") + ["lead/paired/cert.py","lead/shallow/cert.py"],
     "uniform": scripts("a57","finite uniform") + ["a57/strong/replay.py"],
     "rational": scripts("a37/ratio","caps saddle packet transfer angular") + ["lead/final/cert.py"],
+    "secant": ["a37/ratio/caps.py"] + scripts("a37/ratio/secant","saddle packet transfer angular") +
+        ["lead/secant/cert.py"],
     "window": scripts("a55/wide","envelope") +
         scripts("a55/wide/laplace","caps_check kernel_check packet_check contour signed") +
         scripts("a55/wide/window","kernel rays"),
@@ -54,6 +57,8 @@ GROUPS = {
     "planar": ["a07/general2/far.py 49700000 9011 2 8 3000000",
                "a07/general2/run.py 49555000 9011 200000 4096 4506"],
     "hadamard": scripts("a17/rotation","check_mixed check_block orbit"),
+    "coupled": ["lead/line/coupled/verify.py","a17/rotation/multi/check.py"] +
+        scripts("a53/four","supplement primary"),
     "four": scripts("a53/four","cost list mixed double") + ["a53/four/star.cpp", "a53/three/round.cpp"],
     "line": ["a17/check_line14.py","a17/check_cover13.py","a17/three/check.py",
              "lead/line/double.py","lead/line/check_triple.py"],
@@ -61,7 +66,7 @@ GROUPS = {
         scripts("a48","triangle low cross propagate exceptional sources align5 nearest5 margins graph") +
         scripts("a47/stars","shells cliques sturm cuts strong seven"),
 }
-TABLE = ("modal","blocks","integer","compact51","compact","contracted","shells","neighbors","joint","refit","five","six","exterior","counts","table")
+TABLE = ("modal","blocks","integer","compact51","compact","contracted","shells","neighbors","joint","refit","five","six","exterior","counts","repriced","table")
 
 
 def manifest():

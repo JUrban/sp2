@@ -26,7 +26,7 @@ def read(file,dim,val):
 
 def witness_path(path,n):
     if path=='a02/bv3':
-        assert 10<=n<=12
+        assert 9<=n<=12
         return f'{path}/joint/d{n}.json',f'{path}/JOINT.md'
     assert (9<=n<=12 and path=='a09/strong' or 13<=n<=16 and path=='a19/bv3'
             or 17<=n<=48 and n!=24 and path=='a06/bv3')
@@ -37,7 +37,7 @@ def refresh_neighbors():
     rows=[]
     for n in sorted(set(range(9,49))-{24}):
         sources=['a09/strong' if n<13 else 'a19/bv3' if n<17 else 'a06/bv3']
-        if 10<=n<=12:
+        if 9<=n<=12:
             sources.append('a02/bv3')
         options=[]
         for path in sources:

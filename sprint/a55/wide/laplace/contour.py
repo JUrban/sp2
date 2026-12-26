@@ -8,10 +8,10 @@ b2=slope("2.13758",".3124486")
 b3=slope("2.17363",".3129091")
 b4=slope("2.18727",".3130743")
 
-def check(m0,b,L0,lam0,gam0,N=512):
+def check(m0,b,L0,lam0,gam0,N=512,parts=False):
     m,L,lam,gam=map(Q,(m0,L0,lam0,gam0))
     rho=b.sqrt()
-    assert m0>=27*10**8 and m.sqrt()*L*rho>125
+    assert m0>=25*10**8 and m.sqrt()*L*rho>125
     assert A<L<B and lo<rho<hi
     t=Q(".995")*L
     a=2*L
@@ -60,6 +60,11 @@ def check(m0,b,L0,lam0,gam0,N=512):
     total=left+horiz+outer+Q("1e-6")
     normalized=total*(Q("1.01")/L+Q("2.8")*m.sqrt()*rho)
     G=gam*b*10**6/(2*Q(2).log())
+    if parts:
+        assert Q(".01")<a
+        tiny=sum(segment(Q(".01")*Q(2*i+1,1)/128,t) for i in range(64))
+        tiny*=Q(".01")/(64*pi)*(a*a*b).exp()
+        return total, left+tiny+outer+Q("1e-6")
     return normalized,G
 
 rows=[

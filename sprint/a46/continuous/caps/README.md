@@ -121,3 +121,5 @@ Put the chosen nearest neighbor first, freely ordering any other ties. The check
 For three and four neighbors repeat if necessary with every parity assignment up to a global flip. The additional angular improvement for three and four neighbors uses at most ten rounds at a time and ignores improvements below $10^{-7}$. Unresolved boxes split at the integer midpoint in units $1/4096$ on an interval maximizing its squared width times the distance of its lower endpoint from one. Propagate the split to the earlier upper or later lower endpoints by the sorting order. A failure to find an interior splitting point stops the proof by assertion. All branches close.
 
 The additional checks with `OPENING=3` give an extra $1/100$ of cap slack under an empty-angle condition. See [the interface theorem](../gluing.md#automatic-gluing-across-a-gap-of-11) for this refinement and how it permits combining two different area arguments in one packing.
+
+[Periodic equality and local stability](equality.md) classify all density-one examples with periodic projection. They include a continuous family of relative shifts between two checkerboards.

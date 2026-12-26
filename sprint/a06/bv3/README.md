@@ -74,3 +74,9 @@ The optimizer rounds the parameters to dyadics, adds a positive guard to $b_{00}
 ~~~sh
 ../../../venv/bin/python force_weight.py 18 work/s18_.55_12_p.json .55 --margin 5e-6
 ~~~
+
+The optional argument **--adjusted** also refits the harmonic coefficients. This applies a suggestion of a05. Suppose the Gram matrices have scale $z_0\ge0$ before the common scaling above and take $t=r z_0$. With $N_0$ the linear objective of the harmonic fit and $x$ the optimized bound minus one, we have
+$$
+ N_0=x+r z_0 x(x-1).
+$$
+For a proposed objective $x$, decrease the cost of the Gram column by $r x(x-1)$ and solve the pair LP again. Iterate on $x$ using the resulting objective and Gram scale. Each candidate ultimately uses the same direct verification. The adjustment gave the first power-weighted records for dimensions 17 and 18 a further improvement with **--frac .978 --adjusted**.

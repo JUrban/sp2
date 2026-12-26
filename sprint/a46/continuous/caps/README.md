@@ -24,7 +24,7 @@ For $v\le1/4$ we have $E\le1/2$. Maximizing the sum of squares subject to this s
 $$
  v\ge\min(E-E^2,5E/7-E^2/7).
 $$
-The two functions increase on $[0,1/2]$ and cross at $E=1/5$. Consequently use the nondecreasing upper bound
+The two functions increase on $[0,1/2]$ and cross at $E=1/3$. Consequently use the nondecreasing upper bound
 $$
  H(x)=\begin{cases}
  (5-\sqrt{25-28v})/2 & v\le2/9,\\
@@ -55,7 +55,7 @@ $$
 $$
 where $x,y$ are lengths. Reject the pair if $h>(x+y)^2$. Using upper endpoints for $x,y$ is valid with the lower bound recomputed there. Indeed the bound is nonincreasing in both arguments and is always at least $\min(1,5/2-x^2-y^2)\ge|x^2-y^2|$. Thus the cosine is nondecreasing on increasing either radius, by differentiation on each smooth piece and the direction of the jumps.
 
-All angular separations are at least $G(1,1,1/2)>2\pi/9$, so there are at most eight neighbors. At most one distance is at most $3/5$, since $2H(3/5)<1/3$ forces the squared gap at least $6/5>(6/5)^2$. Two or fewer neighbors suffice by $C(1/2)+C(3/5)<\pi/4-1/2$.
+All angular separations are at least $G(1,1,1/2)>2\pi/9$, so there are at most eight neighbors. One or fewer neighbors suffice by $C(1/2)<\pi/4-1/2$.
 
 ## Improving the angular bounds
 

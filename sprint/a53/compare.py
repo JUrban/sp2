@@ -24,6 +24,7 @@ def main():
     ctx.prec=120
     last=1999
     best=(D(1),None)
+    expected = sha256(b"dimension,upper\n")
     strict=0
     matches={"baseline","scaled"}
     before=[]
@@ -36,9 +37,9 @@ def main():
                 assert n==last+1
                 last=n
                 orig=blocks.output(baseline[n])
-
                 x=blocks.output(strong)
                 assert blocks.output(actual[n])==x
+                expected.update(f"{n},{x}\n".encode())
                 if orig!=table[n]: matches.discard("baseline")
                 if x!=table[n]: matches.discard("scaled")
                 assert matches, (n,orig,x,table[n])
@@ -52,6 +53,7 @@ def main():
     assert last==65536
     print('PASS',len(table),'identical',*sorted(matches),'strings')
     print('PASS scaled strings match current lead checker')
+    print('expected scaled CSV',expected.hexdigest())
     print(strict,'strict scaled improvements, smallest scaled/baseline ratio and dimension',*best)
     print('wins vs a06 in overlap before and after',len(before),len(after))
     print('new wins',sorted(set(after)-set(before)))

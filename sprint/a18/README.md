@@ -53,7 +53,7 @@ $$
 \prod_i w(s_i)\prod_{i<j}|s_i-s_j|.
 $$
 
-Without a wall the Laguerre zeros of parameter $n-3$ satisfy the stationarity equations. For a binding lower wall the first point is fixed and Newton iteration solves the remaining equations. The combined physical and Fourier evaluation matrices include both origin moments. Random row combinations give a square matrix for an approximate high-precision change of coordinates, then a floating-point QR factorization rescales the columns. Weighted Lagrange interpolation evaluates new inequalities cheaply. Ill-conditioned extrapolations are evaluated directly.
+Without a wall the Laguerre zeros of parameter $n-3$ satisfy the stationarity equations. For a binding lower wall the first point is fixed and Newton iteration solves the remaining equations. For a free node $s_i$ the stationarity condition is $\sum_{j\ne i}1/(s_i-s_j)+(n/2-1)/s_i=1/2$. This follows by logarithmic differentiation, and the unconstrained case follows directly from the Laguerre differential equation evaluated at its roots. The combined physical and Fourier evaluation matrices include both origin moments. Random row combinations give a square matrix for an approximate high-precision change of coordinates, then a floating-point QR factorization rescales the columns. Weighted Lagrange interpolation evaluates new inequalities cheaply. Ill-conditioned extrapolations are evaluated directly.
 
 The linear program normalizes $H(0)=1$. On the compact support use variables $X=Ct$ and $Y=Ct^2$ so that the pair allowance is linear. Tangent cuts $C\ge2uX-u^2Y$ approximate $C\ge X^2/Y$ for $Y>0$. After the search recover the charge and amplitude as the exact rationals $X^2/Y$ and $Y/X$. [search.py](search.py) checks the rounded certificates before saving any improvement.
 
@@ -61,14 +61,15 @@ The linear program normalizes $H(0)=1$. On the compact support use variables $X=
 
 ## Replay
 
-Run from the project root using the pinned SpherePackings checkout in `external/` and python-flint 0.9.0. Assertions must be enabled.
+Run from the project root using SpherePackings commit `2c4de7105a1fe291f46628212d1147f56e9aba82` in `external/` and python-flint 0.9.0. Assertions must be enabled.
 
 ~~~sh
 venv/bin/python sprint/a18/check.py
-venv/bin/python sprint/a18/check.py --geometry 49 51 279
+venv/bin/python sprint/a18/check.py --geometry --reuse-51
+venv/bin/python sprint/a18/check.py --geometry 51
 ~~~
 
-The first command verifies the new radial data and strict endpoint comparisons, relying on the prior angular results identified by their hashes. The second additionally replays all angular inequalities for the selected compact rows. Omit the dimensions after `--geometry` for the whole table. The dimension 51 geometry replay also needs SymPy. Neither command needs a linear-programming solver. Discovery uses NumPy, SciPy and HiGHS.
+The first command verifies the new radial data and strict endpoint comparisons, relying on the prior angular results identified by their hashes. The second additionally replays all angular inequalities outside dimension 51. The third command repeats the dimension 51 check including its angular proof. The latter uses a 53,227-leaf trace whose prior successful replay appears in [high/replay.log](../../high/replay.log). The checker verifies the hashes of both the frozen kernel and the trace even when using that prior result. The dimension 51 geometry replay also needs SymPy. Neither command needs a linear-programming solver. Discovery uses NumPy, SciPy and HiGHS.
 
 ### Repeating numerical experiments
 

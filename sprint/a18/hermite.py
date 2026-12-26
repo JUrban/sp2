@@ -19,7 +19,7 @@ def export(m,d,s):
 
 def solve(n,points,s,epsilon=1e-15):
     degree=2*len(points)+1
-    ctx.prec=256
+    ctx.prec=320
     rows=[[(-1)**i for i in range(degree+1)]]
     rhs=[arb(1)]
     for t in np.r_[s,points]:
@@ -30,7 +30,8 @@ def solve(n,points,s,epsilon=1e-15):
         if t<0:
             v=[x*(-1)**i for i,x in enumerate(v)]
         rows.append([x*scale for x in v])
-        rhs.append(arb(epsilon*(-1 if t>0 else 1)))
+        damp=math.exp(-0.25*max(0,u-4*degree-1.3*n))
+        rhs.append(arb(epsilon*damp*(-1 if t>0 else 1)))
         if t!=s:
             sign=-1 if t<0 else 1
             g=scale/arb(u)

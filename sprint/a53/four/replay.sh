@@ -6,7 +6,7 @@ core=${CORE:-15}
 dir=sprint/a53/four
 tmp=$(mktemp "$dir/replay.XXXXXXXX")
 trap 'rm "$tmp"' EXIT
-for script in sprint/a17/check_cover13.py "$dir/cost.py" "$dir/list.py" "$dir/mixed.py" "$dir/double.py"; do
+for script in sprint/a17/check_cover13.py "$dir/cost.py" "$dir/list.py" "$dir/mixed.py" "$dir/double.py" "$dir/supplement.py"; do
     echo "$script"
     taskset -c "$core" venv/bin/python -B "$script"
 done

@@ -1,6 +1,6 @@
-"""Directed perturbation checks for local.md, effective.md. Run with assertions."""
+"""Directed perturbation checks for the local theorems. Run with assertions."""
 from flint import fmpq as Q, arb as A, ctx
-from itertools import permutations
+from itertools import permutations, product
 from functools import lru_cache
 
 assert __debug__
@@ -75,17 +75,22 @@ def prove(test,*rect,depth=0):
     m=(x+y)/2
     return sum(prove(test,*rect[:i],r,*rect[i+1:],depth=depth+1) for r in [(x,m),(m,y)])
 
-def h(i,j):return one if i==j else 2-Q((i^j).bit_count(),4)
+def h(k):
+    return one if k==0 else 2-Q(k,4)
 
+def triangle(i,j,k):
+    return 2*max(i,j,k)<=i+j+k<=14
+
+@lru_cache(None)
 def labels():
-    # Keep all incidence signatures of fourth labels. Distinct indices may have equal words.
-    # For p=0 rotations of the seven bits are transitive on each ordered pair type.
+    # Allow all integer metric patterns, including odd perimeters and repeated classes.
     triples={}
-    for q in range(1,128):
-        for r in range(1,128):
-            t=(h(0,q),h(0,r),h(q,r))
-            if q!=r and max(t)<=1: triples[t]=(q,r)
-    assert len(triples)==7 and all(sum(k)>=Q(5,2) for k in triples)
+    for i,j,k in product(range(4,8),repeat=3):
+        if not triangle(i,j,k):continue
+        triples[h(i),h(j),h(k)]=[(u,v,w) for u,v,w in product(range(8),repeat=3)
+                      if triangle(i,u,v) and triangle(j,u,w) and triangle(k,v,w)]
+    assert len(triples)==10 and all(sum(k)>=Q(5,2) for k in triples)
+    print('negative ordered triples',len(triples),'fourth classes',sum(map(len,triples.values())))
     return triples
 
 def angular():
@@ -114,13 +119,13 @@ def angular():
     def separated(p,s):
         return s[1]<p[0] or gap(p[1],B,K)+gap(s[1],B,K)>gap(p[0],s[0],T)
     print('one support',prove(adjacent,(B,R2)),prove(separated,(B,R2),(B,rI)))
-    def cycles(points):
-        # point=(word, upper squared radius, right-angle pair index or None)
+    def cycles(points,distances):
+        # point=(index, upper squared radius, right-angle pair index or None)
         costs={}
         for i,(l,r,t) in enumerate(points):
             for j,(m,s,u) in enumerate(points[:i]):
-                assert h(l,m)>=R2
-                d=gap(r,s,h(l,m)-z)
+                assert distances[l][m]>=R2
+                d=gap(r,s,distances[l][m]-z)
                 if t is not None and t==u:d=d.max(pi/2)
                 costs[i,j]=costs[j,i]=d
         n=0
@@ -130,19 +135,22 @@ def angular():
             n+=1
         return n
     count=0
-    for q,r in triples.values():
+    for (a,d,c),patterns in triples.items():
+        tri=[[one,a,d],[a,one,c],[d,c,one]]
         for k in [2,3]:
             pts=[]
-            for i,l in enumerate([0,q,r]):
-                if i<k: pts.extend([(l,R2,i),(l,rI,i)])
-                else: pts.append((l,B,None))
-            count+=cycles(pts)
-        for t in range(128):
-            if h(0,t)!=T:continue
-            pts=[(0,rA,None),(t,rS,None),(t,rS,None)]
-            pts.extend((j,R2,None) for j in (q,r) if h(t,j)>=R2)
+            for i in range(3):
+                if i<k: pts.extend([(i,R2,i),(i,rI,i)])
+                else: pts.append((i,B,None))
+            count+=cycles(pts,tri)
+        for t in patterns:
+            if t[0]!=3:continue
+            u=list(map(h,t))
+            distances=[row+[w] for row,w in zip(tri,u)]+[u+[one]]
+            pts=[(0,rA,None),(3,rS,None),(3,rS,None)]
+            pts.extend((j,R2,None) for j in (1,2) if u[j]>=R2)
             assert len(pts)>=4
-            count+=cycles(pts)
+            count+=cycles(pts,distances)
     print('cyclic orders',count)
     p=(Q(45,100)**2,rI)
     q=(p[0],B)
@@ -151,6 +159,7 @@ def angular():
     assert lower(p,q,C)>125*pi/180
     R=root(R2)
     assert 2*R/3+Q(108,1000)*10/9<2*R*(125*pi/360).cos()
+    assert gap(rS,R2,T-z)<125*pi/180
     assert (R-D)<3*R/16
     assert root(rS)<R+(R-root(rA))/3
     assert (46*pi/180).cos()>R2 and Q(113,100)**2<3*R2
@@ -167,7 +176,7 @@ def corners():
     assert charge(one,radius(one,Y,Y))<amax and charge(Y)<jmax
     assert gap(C,C,K)>2*jmax+slack
     assert lower((Y,C),(C,Q(2)),K)>Q(1,2)>ordinary_clearance+slack
-    assert lower((C,Q(2)),(C,Q(2)),K)>slack
+    assert lower((C,Q(2)),(C,Q(2)),Q(1,4))>slack
     assert phi(C,R2)>Q(1,2)
     assert gap(T,Q(2),Y)>Q(88,100)
     for x,y in [(P,Y),(one,Qmax)]:
@@ -210,7 +219,7 @@ def blocks():
                      [first+i*step for i in range(1,65)])
             return step*loss<b*(free-slack)
         return check
-    for (a,d,c),(q,r) in sorted(labels().items()):
+    for (a,d,c),patterns in sorted(labels().items()):
         if a>d:continue
         X,U=(a-z,C),(d-z,C)
         assert lower(X,U,c-z)>thin
@@ -219,11 +228,11 @@ def blocks():
             assert lower((i-z,C),(Y,C),T-i-z)>ordinary_clearance
             assert lower((i-z,C),(Y,C),i-z)>ordinary_clearance
         total=0
-        for s in range(128):
-            h0=h(0,s)
+        for s,m,n in patterns:
+            h0=h(s)
             if not R2<=h0<=T:continue
             top=exception if s==0 and a==R2 else C
-            total+=prove(empty(h(q,s),h(r,s)),X,U,(h0-z,top))
+            total+=prove(empty(h(m),h(n)),X,U,(h0-z,top))
         print('negative block',a,d,c,'fourth-label rectangles',total,
               'budget rectangles',prove(budget(a,d,c),X,U))
 

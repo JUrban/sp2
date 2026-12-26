@@ -1,0 +1,139 @@
+"""Directed radius-box proof for the ordinary disk of radius 1/2."""
+from flint import fmpq as Q, arb as A,ctx
+from itertools import permutations, product, combinations
+from functools import lru_cache
+
+ctx.prec=100
+K=4096
+Z=Q(0); O=Q(1); H=Q(1,2); S=Q(1,3)
+pi=A.pi()
+P=pi.upper().fmpq()
+PLOW=pi.lower().fmpq()
+TURN=2*P
+LIMIT=(pi/4-H).lower().fmpq()
+
+@lru_cache(None)
+def cost(i):
+    x=Q(i,K)
+    return ((A(x).acos()-x*A(1-x*x).sqrt())/4).upper().fmpq()
+
+@lru_cache(None)
+def data(i):
+    x=Q(i,K)
+    v=x*x-Q(1,4)
+    if v<=Q(2,9):
+        e=((5-A(25-28*v).sqrt())/2).upper().fmpq()
+    elif v<H*H:
+        e=(H-A(H*H-v).sqrt()).upper().fmpq()
+    else:e=2*v
+    if v<=H*H:
+        w=(H-A(H*H-v).sqrt()).upper().fmpq()
+    else:
+        n=int(2*e)
+        w=A(Q(n,4)+(e-n*H)**2).sqrt().upper().fmpq()
+    return x,e,w
+
+def angle(x,y,h):
+    if h>(x+y)**2:return TURN
+    c=(x*x+y*y-h)/(2*x*y)
+    if c>=1:return Z
+    if c<=-1:return pi.lower().fmpq()
+    return A(c).acos().lower().fmpq()
+
+@lru_cache(120000)
+def gap(i,j,same=False):
+    x,u,w=data(i)
+    y,v,z=data(j)
+    m=u+v
+    if m<S:h=2-S*S
+    elif m<=2:h=1+min(S*(2-S),m*(2-m))/7
+    else:h=2-m/2
+    if same:h=max(h,2-(w+z)**2)
+    assert h>=abs(x*x-y*y)
+    return angle(x,y,h)
+
+@lru_cache(60000)
+def odd(i,j,omega):
+    if omega>=PLOW:return Q(2)
+    x,u,_=data(i)
+    y,v,_=data(j)
+    m=u+v
+    if not 0<m<2:return Q(2)
+    cos=A(omega).cos().lower().fmpq()
+    c=max(O,x*x+y*y-2*x*y*cos)
+    if c>=2:return Q(2)
+    if c>=2-m/2:
+        r=1-(2-m)*(2-c)/m
+    else:
+        z=(c-1)/(2-m)
+        r=min(m*z,7*z*z)
+    return A(r).sqrt().upper().fmpq()
+
+@lru_cache(None)
+def tours(n):
+    return [(0,)+s+(0,) for s in permutations(range(1,n)) if s[0]<s[-1]]
+
+def close(r,A,n):
+    x=[data(i)[0] for i in r]
+    for step in range(10):
+        W=[[O]*n for _ in r]
+        for j,i in combinations(range(n),2):
+            omega=TURN-max(A[i][k]+A[j][k]for k in range(n)if k!=i and k!=j)
+            if omega<A[i][j]:return True
+            W[i][j]=W[j][i]=odd(r[j],r[i],omega)
+        changed=False
+        for j,i in combinations(range(n),2):
+            d=2-min(W[i][k]+W[k][j] for k in range(n) if k!=i and k!=j)**2
+            if d<1:continue
+            b=angle(x[i],x[j],d)
+            if b>A[i][j]+Q(1,10**7):
+                A[i][j]=A[j][i]=b
+                changed=True
+        if not changed:break
+    return False
+
+def no_cycle(A,n):
+    if sum(sum(sorted(A[i][:i]+A[i][i+1:])[:2])for i in range(n))>2*TURN:return True
+    return all(sum(A[i][j] for i,j in zip(ts,ts[1:]))>TURN for ts in tours(n))
+
+def exclude(r):
+    n=len(r)
+    A=[[gap(min(i,j),max(i,j))for i in r]for j in r]
+    if any(A[i][j]>P for j,i in combinations(range(n),2)):return True
+    if no_cycle(A,n):return True
+    if n<=4:
+        if close(r,A,n):return True
+        if no_cycle(A,n):return True
+    m=min(5,sum(10*i<=9*K for i in r))
+    if m<3:return False
+    for seq in product((0,1),repeat=m-1):
+        signs=(0,)+seq
+        C=[x[:] for x in A]
+        for j,i in combinations(range(m),2):
+            if signs[i]==signs[j]:
+                C[i][j]=C[j][i]=max(C[i][j],gap(r[j],r[i],True))
+        if any(C[i][j]>P for j,i in combinations(range(m),2)):continue
+        if no_cycle(C,n):continue
+        if n<=4 and close(r,C,n):continue
+        if not no_cycle(C,n):return False
+    return True
+
+def check(l,u,depth=0):
+    if sum(map(cost,l))<=LIMIT:return 1,depth
+    if exclude(u):return 1,depth
+    k=max(range(len(l)),key=lambda j:(u[j]-l[j])**2*(K-l[j]))
+    b=(u[k]+l[k])//2
+    assert b>l[k],(l,u)
+    v=u[:];v[:k+1]=[min(c,b) for c in v[:k+1]]
+    a,h=check(l,v,depth+1)
+    v=l[:];v[k:]=[max(c,b)for c in v[k:]]
+    e,f=check(v,u,depth+1)
+    return a+e,max(h,f)
+
+if __name__=="__main__":
+    assert __debug__
+    assert 9*angle(O,O,H)>TURN
+    assert 2*data((3*K)//5)[1]<S
+    assert cost(K//2)+cost((3*K)//5)<LIMIT
+    for n in range(3,9):
+        print("neighbors",n,"terminal boxes and depth",check([K//2]*n,[K]*n))

@@ -51,3 +51,5 @@ A [second result for continuous clusters](clusters/README.md) allows arbitrary p
 The [triangle-sum cluster theorem](large/README.md) increases this to rounding sum one via a variable radial cutoff and redistribution of charges across a single triangle. It also gives a purely geometric planar statement.
 
 The [combined three-edge theorem](combined/README.md) needs only triangle tests and no partition. In particular it allows arbitrary rounding parity when $S<1/2$ together with the ordinary even-rounding criterion when $1/2\le S\le3/2$, and all large shifts $S\ge2$.
+
+The [ordinary Voronoi theorem](caps/README.md) removes every large-$S$ restriction. Only $S<1/3$ needs a test, and only on pairs with a common projected neighbor within one.

@@ -57,6 +57,8 @@ def generate(args):
     bound=endpoint(Q(base['s0']),list(map(Q,base['laguerre'])),total)
     U=Q((bound*10**15).floor()+1,10**15)
     print('Candidate',approx(U),flush=True)
+    trim=Q(round(1e12*args.trim),10**12)
+    fees=[max(Q(0),b-trim) for b in fees]
     witness=dict(h=str(h),edges=list(map(str,xs)),fees=list(map(str,fees)),caps=caps,
             s0=base['s0'],laguerre=base['laguerre'],upper=str(U))
     args.out.write_text(json.dumps(witness,sort_keys=True,indent=2)+'\n')
@@ -70,6 +72,7 @@ if __name__=="__main__":
     p.add_argument('--lo',type=float,default=1.575)
     p.add_argument('--hi',type=float,default=3.625)
     p.add_argument('--margin',type=float,default=3e-6)
+    p.add_argument('--trim',type=float,default=0.)
     p.add_argument('--penalty',type=float,default=0.)
     p.add_argument('--degree',type=int,default=36)
     generate(p.parse_args())

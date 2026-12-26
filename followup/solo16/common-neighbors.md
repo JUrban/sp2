@@ -112,3 +112,14 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B followup/solo16/gen_mid.py /t
 ~~~
 
 The search keeps the old radial polynomial, replacing each short charge by one with exactly the same two coefficients. For old parameters marked by a prime, set \(\alpha=\alpha'A'/A\) and \(M=(N+(2M'-N')A/A')/2\). The old values incorporate the original rounding of \(N'\). This can decrease \(\alpha M^2\). An earlier, very small angular allowance is omitted and all radial signs are tested again from scratch.
+
+## Finer table
+
+The same proof with [mid-fine.json](mid-fine.json) gives **0.022835881621590**. It uses 580 intervals, common squared-length tolerance 0.004 and harmonics through degree 40. The provisional prices were reduced by 0.000003, floored at zero, after a coarse grid missed a minimum near squared length 1.7453. The [first](mid-fine-primary.log) and [second](mid-fine-independent.log) checks both cover continuous intervals.
+
+~~~sh
+cd followup/solo16
+python -B check_mid.py mid-fine.json
+python -B cross_mid.py mid-fine.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B gen_mid.py /tmp/fine.json --step .004 --h .004 --lo 1.53 --hi 3.85 --margin 6e-6 --fraction .979 --degree 40 --trim 3e-6
+~~~

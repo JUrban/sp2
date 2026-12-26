@@ -1,3 +1,5 @@
+[Sharp single-edge criterion](wedges.md) · [Directed checker](check.py)
+
 # The first obstruction to local coloring for planar D7 fibers
 
 Work at minimum separation $\sqrt2$ and let all internal translation lattices equal $D_7$. In the [local coloring theorem](../a01/README.md), a triple fitting in an open disk of radius $1/\sqrt2$ must have an even number of different-color pairs. That hypothesis can fail on just three sites, without considering the area test. This is separate from the [obstruction to global coloring](../../local/d7-odd-bond-cycles.md).

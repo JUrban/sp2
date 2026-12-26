@@ -81,3 +81,36 @@ $$
  |h'(s)|\le1.01 b\qquad(-d\le s\le1),\qquad
  h'(s)\ge .997 b\qquad(-d\le s\le0).
 $$
+
+## The displaced edge
+
+Suppose $q\ge q_0=p(1-.99 b)$. Let $a_t(y)=\Re Z(1+t+iy)$ and $J_t(y)=\Re D(1+t+iy)-\log a_t(y)$ for $0\le t\le d$. We show
+$$
+ J_d(y)\le2.00002 b^2. \tag{4}
+$$
+From Peng–Wu §13.1, $J_0=\partial_t J_0=0$ identically. On this edge the second normal derivative equals the Laplacian, so
+$$
+ \partial_t^2 J_0=\frac{|Z'(1+iy)|^2}{a_0^2}
+ =\frac{u^2}{y^2}+(1-u)^2\le1,
+ \qquad u=1-\frac{\pi y}{\sinh(\pi y)} .
+$$
+Here $Z(1+iy)=(1+iy)a_0(y)$, $a_0=\tanh(Ty)/y$ and $0\le u\le2y^2/(1+y^2)$. The upper bound for $|y|<1$ follows by comparing $\sinh(\pi y)/(\pi y)$ termwise with $(1+y^2)/(1-y^2)$. All expressions at zero are continuous limits.
+
+For clarity, we use the elementary estimates $|Z'|\le8$, $|Z''|\le38$, $|Z'''|\le300$, $|D'''|\le88$ on $-.1\le\Re w\le1.1$ from [Astra 12](../a12/descent.md). On $|y|\le2$ we have $a_t>.48$ since $a_0\ge\tanh(\pi)/2$. For $y\ge2$ write $Z(1+u)=(1+1/u)\tan(Tu)$ on the circle $|u-(t+iy)|=.4$. There $|1/u|\le1.25/y$ and $|\tan(Tu)-i|\le3e^{-\pi(y-.4)}$, so $|Z(1+u)-i|\le2/y$. Cauchy's estimate gives $|Z'|\le5/y$ at the center, hence $a_t\ge.98/y$ by integration from zero displacement. This also proves positivity of $\Re Z$ on the whole enlarged strip by reflection and the unperturbed signs. The inverse real parts grow at most polynomially there by the same tangent formula at vertical infinity. Applying Cauchy's estimates through third order and combining the two ranges gives
+$$
+ |Z'|/a_t\le17,\qquad |Z''|/a_t\le80,\qquad |Z'''|/a_t\le625
+$$
+on the displaced band. Thus $|\partial_t^3 J_t|\le88+625+3\cdot17\cdot80+2\cdot17^3<15000$. This proves (4).
+
+On $w=-d+iy$ the rational term of $h$ has real part $-6 b^2 y^2/(.01 b+y^2)$ and the linear term has zero real part. For $|y|\ge.3\sqrt b$ use $\Re U\le0$ and the trivial bound $a^m|f(a+ic')|\le1$ to bound the exponent of $|H/W|$ per $m$ by $J_d-5.4 b^2$. For $|y|\le .3\sqrt b$ integration of $U'$ from the imaginary axis gives
+$$
+ \Re U(-d+iy)\le -1.999 b^2
+$$
+because $|U'(s+iy)-b|\le40b(d+.3\sqrt b)$ on this horizontal segment. The real gap bound of Peng–Wu (9) gives
+$$
+ a_d(y)^m|f(Z(1+d+iy))|\le e^{-m I_+(q_0a_d(y))},
+$$
+where $I_+(v)=v-1-\log v$ for $v>1$ and zero otherwise. Taylor expansion first horizontally from $Z(1)=Z'(1)=T$, then vertically, with $|Z''|\le38$ gives $q_0a_d(y)\ge1+1.009 b-13y^2$. Convexity at $1+1.009 b$ yields $I_+(q_0 a_d(y))\ge .508 b^2-14 b y^2$ since $I_+(1+x)\ge x^2/(2(1+x))$ for $x>0$. The rational term contributes at most $-60 b y^2$. Combining both ranges proves
+$$
+ |H(-d+iy)|\le |W(-d+iy)|e^{mC},\qquad C=-.506 b^2. \tag{5}
+$$

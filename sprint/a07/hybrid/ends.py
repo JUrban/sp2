@@ -15,6 +15,9 @@ def potential(i,x,X,j):
     for y in range(p,q,U//256):
         z=np.maximum(z,fu(y)-gmin(x,X,y,y+U//256,c))
     return z
+late=np.array([q>=Q(1,3) for q in times(Z,N)[:-1]])
+def clipped(w,u,h):
+    return np.where(late,np.minimum(w,u-h),w)
 def end(i,a,b,n=0,promote=False,minangle=0):
     x,X=a;s,S=b
     th=max(gmin(x,X,s,S,H[i]),angleS(0,i,n),minangle)
@@ -28,9 +31,9 @@ def end(i,a,b,n=0,promote=False,minangle=0):
     if i>=4:
         # max possible derivative contribution from theta clipping is
         # Z - 1/3 < beta, so evaluate at the angular lower bound.
-        bound=lo-charge(np.maximum(p,exterior)+np.minimum(w,th-h))
+        bound=lo-charge(np.maximum(p,exterior)+clipped(w,th,h))
         u=max(th,enter)
-        bound=min(bound,lo+budget(u-th)-charge(np.maximum(p,q)+np.minimum(w,u-h)))
+        bound=min(bound,lo+budget(u-th)-charge(np.maximum(p,q)+clipped(w,u,h)))
     else:
         bound=lo-charge(np.maximum(p,q)+w)
     return bound

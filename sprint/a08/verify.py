@@ -111,7 +111,47 @@ def integrated():
     certify("large fourth radius",P,(Q(4,3),2),(Q(3,2),2),(Q(9,5),2))
 
 
+def shifts():
+    y,z=ctx.get(("y","z")).gens()
+    q=y*y
+    s=q*(1-z*z)
+    den=(1+s/2)*(1+Q(20711,10**5)*s)**3
+    r=(1+(3*q+2*s)/7)**3
+    for upper,g in [(Q(837,1000),Q(37,100)),(Q(895,1000),Q(3,10)),(Q(1),Q(1,5))]:
+        # Clear pi^2, denominators, and one factor 1-z.
+        for pi in [pi_lo,pi_hi]:
+            f=(Q(8,5)*A-g*pi**2*r)*s*y**3*z**3*den + 3*B*pi*r*((1-s)**3-den*z**3)
+            h=f/(1-z)
+            assert h*(1-z)==f
+            certify(f"shift {g}, {pi}",h,(Q(577,1000),upper),(0,1))
+
+
+def errors():
+    assert Q(837,1000)**2>Q(7,10) and Q(895,1000)**2>Q(8,10)
+    assert Q(57735,10**5)**2<Q(1,3)
+    assert Q(141422,10**5)**2>2
+    for g,b,c,d,price in [(Q(37,100),Q(11,7),Q(28,17),Q(17,10),D),
+                           (Q(3,10),Q(3,2),Q(8,5),Q(9,5),0)]:
+        t=2*c-3
+        k=Q(5,2)*d-4
+        X = C*t/c+price*Q(8,3)*k/d
+        F = g*(1-b/2)-Q(3,4)*X
+        assert F>0
+        T = F*(2-c)-C*(1-3*(1-c/2)+t/(2*c))-price*Q(4,3)*(Q(1,4)+k/d)
+        assert T>0
+        print("floor on H_F, H_T", F,T)
+        if price:
+            U = T*3*(1-d/2)-D*(1-4*(1-d/2))
+            assert U>0
+            print("floor on H_P", U)
+    target=Q(626674972,10**9)
+    assert pi_hi**2/(2*V)<target
+    print("density <",target)
+
+
 if __name__=="__main__":
     pi_bounds()
     base_score()
     integrated()
+    shifts()
+    errors()

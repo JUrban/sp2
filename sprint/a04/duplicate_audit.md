@@ -57,3 +57,21 @@ With $\rho=.098$, $\gamma=1-\rho$, $f_0=1/(1+\rho)$, the convolution in (A) uses
 The same trial value for $X_i$ as above makes $q_l=-q'_{l'}$, so only the coefficient of $|d_2|^2$ in the upper bound changes, to $\kappa/(2(1-\rho))$. For the path comparison conjugate the nonnegative majorant of the matrix by the diagonal matrix with entries $(.7,1,.75)$, multiplying column $j$ and dividing row $j$ by its entry. The three resulting row sums are below $.303,.948,.613$. Similarity preserves eigenvalues, proving the comparison. In the monotonicity check $\beta=\kappa+(2f_0-1)C^2/\kappa$, so $0<\beta'<.25+(2f_0-1)\cdot.534<.7$, while $2\beta h'/h>.75$. It suffices to check the tight bounds on $\beta$ and $\beta/h^2$ at the lower endpoint.
 
 The independent radial checks use 5191 and 43766 intervals. These fit the $10^{-6}$ long-residual rate since $10^{-7}+\log(43768)/10^{24}<.0000005$. Finally the exact midline and sharper bank estimates give the asserted thresholds at $Y_0=3.951457$, $c=.318244$. See also [the optimized radial obstruction](limits.md#sharp-obstruction-allowing-correlated-copies).
+
+## One-row substitution
+
+At commit `cd2bd05` the [one-row argument](../a14/one_row.md) supersedes these gains. I checked the substitutions and independently replayed the scalar and matrix bounds in [one_row_check.py](one_row_check.py). This audit uses the finite one-row spherical estimate in [Astra 26](../a26/README.md#4-one-row-cap-estimate) and the [localized contour theorem](../lead/exponent/finite.md) as inputs.
+
+For the three successive differences $(d_1,d_2,d_3)$ in the trial calculation above, minimize the full expression in $X_i$ instead of using the trial value. Let $e=(1,1,1)^t$ and
+$$
+ x=\frac{t}{2\kappa}e-(1,1/2,0)^t,
+ \qquad y=\left(-t+\frac{t(t+\ell)}{4\kappa}\right)e+2f_0 Cx .
+$$
+The path matrix after eliminating $i$ is exactly
+$$
+ \left(t-\frac{t^2}{4\kappa}\right)ee^t
+ +2f_0\kappa xx^t+\frac{\kappa}{2(1-\rho)} e_2e_2^t-\frac{yy^t}{\beta}.
+$$
+Indeed, translate $X_k$ to zero. Then $X_j=\sum d_i$, while the midpoint of the copies minus $(C+\ell/2)X_j/\kappa$ is $\sum x_i d_i$. The sum and difference modes of (A) supply the two positive terms containing $f_0,\rho$. At $X_i=0$ the half-gradient is $\sum y_i d_i$; completing its square gives the negative term. Compare also [Astra 33](../a33/noise.md#determinant-cancellation). With $\rho=.364$ the row sums in absolute value after diagonal conjugation by $(.08,1,.185)$ are below one throughout $3.87737\le D\le3.891$. The script uses 2048 equal intervals to check this from the formula. Here $0<\beta'<.25+(2f_0-1)\cdot.534<.50$, while $2\beta h'/h>.60$, so the tight parameter comparisons are at the lower endpoint.
+
+At each mesh endpoint in the applicable range the check solves $4(1-y^2)Q^2-(8G+y^2)Q+4G^2=0$ for the larger root with $G=.005(1+.005)$ and $y=s+2\cdot10^{-7}$. This gives the stated $\alpha$ and the verified finite path comparison using $\cos(\pi/10001)$ itself. The angular edge bound $Q_i\le Q N^2$ follows since $i+1\le\lfloor\alpha N\rfloor$ on the edges. The last $10^4$ indices and $N=2m+1>2\cdot10^{24}$ justify the $10^{-15}$ lower allowance. The replay's 7 and 4457 radial intervals, with the same positive margins as Astra 14, suffice after the finite remainder. The bank check, normalized gap, and localized contour parameter checks then give the claimed gains of $2.5034\cdot10^{-11}$ and $2.5453\cdot10^{-11}$ bits per dimension in the indicated ranges. See [the full one-row optimization](limits.md#full-optimization-of-the-one-row-rate) for a restriction on further gains from tuning these parameters.

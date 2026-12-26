@@ -4,6 +4,20 @@
 
 The quantity bounded here is the fraction of space occupied by congruent balls in an arbitrary packing. Each comparison is against the corresponding decimal endpoint in the [baseline extract](baseline.csv) from project commit `cfdc8e5`. Comparisons between upper bounds do not determine the true densities or establish priority.
 
+## Selected results
+
+Both numerical columns are strict upper bounds. The percentage is the relative decrease of the bound, rounded to six significant digits.
+
+| Dimension | Earlier upper bound | New upper bound | Decrease |
+|---:|---:|---:|---:|
+| 49 | 2.8164384829307E-7 | 2.816430780707203E-7 | 0.000273474% |
+| 51 | 1.3700591277309E-7 | 1.370058858577721E-7 | 0.0000196454% |
+| 96 | 6.6959895259123E-15 | 6.695637479965450E-15 | 0.00525756% |
+| 128 | 3.2423246814554E-20 | 3.178276011322939E-20 | 1.97539% |
+| 190 | 1.8713951493391E-30 | 1.131335002377641E-30 | 39.5459% |
+| 235 | 9.9020714512E-38 | 2.123983970625002E-38 | 78.5501% |
+| 279 | 2.9239057571E-45 | 5.279692453552221E-46 | 81.9430% |
+
 ## Proof
 
 Use the Fourier convention with phase $-2\pi i x\cdot y$. For minimum separation $r_0$ put $s_0=2\pi r_0^2$, $s=2\pi|x|^2$ and $v=s/s_0$. Let $L_j$ be the Laguerre polynomial of parameter $n/2-1$ normalized to take value 1 at zero. From the rational entries $z_j$ stored in each file construct

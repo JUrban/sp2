@@ -50,7 +50,7 @@ def source_data(n):
 
 
 def previous():
-    with (ROOT / 'results.csv').open() as file:
+    with (HERE / 'baseline.csv').open() as file:
         return {int(row['dimension']): row['density_strict_upper'] for row in csv.DictReader(file)}
 
 

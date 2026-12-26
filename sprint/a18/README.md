@@ -2,7 +2,7 @@
 
 [Strict endpoints and comparisons](results.csv) · [Rational certificates](certificates/) · [Proof checker](check.py)
 
-The quantity bounded here is the fraction of space occupied by congruent balls in an arbitrary packing. Each comparison is against the corresponding decimal endpoint in the [original project table](../../results.csv). Comparisons between upper bounds do not determine the true densities or establish priority.
+The quantity bounded here is the fraction of space occupied by congruent balls in an arbitrary packing. Each comparison is against the corresponding decimal endpoint in the [baseline extract](baseline.csv) from project commit `cfdc8e5`. Comparisons between upper bounds do not determine the true densities or establish priority.
 
 ## Proof
 

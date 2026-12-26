@@ -1,5 +1,17 @@
 # Joint harmonic fits for unrestricted packing bounds
 
+[All 39 strict upper bounds](results.csv) · [Combined replay](replay.log) · [Witnesses](certificates)
+
+Every dimension from 9 through 48 except 24 improves. The median relative decrease is 806.9184 parts per million. Fourteen decreases exceed 0.1%. The five largest are shown here.
+
+| Dimension | Strict upper bound | Earlier upper bound | Decrease in ppm |
+|---:|---:|---:|---:|
+| 39 | 0.000010028890589372 | 0.000010050103246231 | 2110.6904 |
+| 48 | 4.0081423329643E-7 | 4.0164990981028E-7 | 2080.6092 |
+| 42 | 0.0000035635991990641 | 0.0000035702490864157 | 1862.5836 |
+| 30 | 0.00023357866227753 | 0.00023400459406438 | 1820.1856 |
+| 40 | 0.0000071856992493179 | 0.0000071986580326358 | 1800.1665 |
+
 The comparison is against [the earlier workspace table](../../bounds/results.csv). Density means occupied volume fraction. All bounds are strict and apply to arbitrary congruent ball packings. They leave the exact densities open. No priority claim is intended.
 
 The method uses the [cyclic bound and amplitude argument](../../bounds/README.md), including the spherical code estimates used there. The change is to **fit the short, mixed and long harmonic coefficients together**, with the triangle constraints for the short block restricted to the interval where three short displacements can occur. The angular polynomial on the short shell can have a slightly larger value at one in exchange for an improved allowance near the outer edge of the long shell.

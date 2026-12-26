@@ -21,6 +21,12 @@ $$
 $$
 The coefficient matters for every nonzero mean deficit. For arbitrary packings the same estimate with the arithmetic mean for a finite window, and the inflated volume on the left, works before taking limits.
 
+There is an elementary upper limit for the coefficient in (G). Dilate $\sqrt2D_4$ by $1+h$ with $0<h<\sqrt2-1$. Its volume per center is $8(1+h)^4$. Its only neighbors with positive weight are its first 24, of weight $(1-h/(\sqrt2-1))^3$ each. The same cube argument forces
+$$
+ 8(1+h)^4\ge8+24B\left(1-(1-h/(\sqrt2-1))^3\right).
+$$
+Subtracting 8, dividing by $h$ and letting $h$ decrease to zero gives $B\le4(\sqrt2-1)/9=0.1840949\ldots$. Thus (G) achieves over 95% of the largest coefficient possible in this form.
+
 Run from the root with Python, python-flint and NumPy.
 
 ```sh

@@ -55,3 +55,35 @@ This follows by Poisson summation of its finite motif of displacement cosets. Th
 Consequently if one proves $S_4\le e^{o(m)}(t\ell)^{-m}$ at a fixed $D<\sqrt{15}$ along a class of periodic configurations, then that argument by itself proves $\limsup\rho^{1/m}\le h^{1/3}<1$ in the same normalization. The unweighted finite bound transfers to the periodic sum by box averaging as the overlap summands are nonnegative. At normalized gap $q\le p+o(1)$ this would yield a direct packing exponent improvement of at least $-\log_2(h)/6$ bits per dimension independently of the slit argument. For $D\ge\sqrt{15}$ and the direct midline ratio condition, [limits.py](limits.py) gives $Y_0>3.936$ and the analogous full-derivative comparison is below $2.6231\cdot10^{-11}$.
 
 Thus an absolute-overlap proof below the determinant threshold would already be a new density argument. The estimate (1) leaves open methods retaining the phases of the overlaps.
+
+## Sharp obstruction allowing correlated copies
+
+The new [correlated five-point estimate](../a14/correlate.md) improves the first result above by tuning $\beta$. Here is a uniform obstruction allowing arbitrary tuning. It concerns a direct radial estimate from the stated spherical-code exponent, without extra constraints on codes in the residual shell.
+
+Suppose the shell argument uses
+$$
+ B(L)-\beta L\le\log(h^2/\beta)
+$$
+on an interval containing $L=1/\beta\ge1/\pi$. This holds as a necessary condition for the proposed direct shell comparison in both the [correlated](../a14/correlate.md) and [Gaussian-averaged](../a33/noise.md) variants, since their selected intervals contain this point. Use the most favorable gap $q=2/\pi$ again. Then
+$$
+ 2\log h\ge B(L)-1-\log L\ge\delta_*,
+ \qquad \delta_*:=\min_{0\le c<1}
+ \left(2H\left(\frac{(1-c^2)^{-1/2}-1}2\right)-1+\log(\pi(1-c))\right),
+$$
+with $H(u)=(1+u)\log(1+u)-u\log u$. The second inequality uses $L=1/(\pi(1-c))$. The difference defining $\delta_*$ is the gap in natural logarithms per half-dimension between the two-point LP benchmark and the optimized Kabatyanskii–Levenshtein spherical projection bound.
+
+For $s=\sqrt{1-c^2}$ the derivative of the minimized expression is $cF(c)/s^3$, where
+$$
+ F(c)=\log\frac{1+s}{1-s}-\frac{s(1+c)}c,
+ \qquad F'(c)=\frac{(c-1)(c^2+c-1)}{s c^2}.
+$$
+Thus $F$ increases until $(\sqrt5-1)/2$, then decreases to zero. Since $F(.3)<0<F(.6)$ the unique root before this maximum gives the global minimum. Bisection and direct interval evaluation in [limits.py](limits.py) give
+$$
+ c_*=.4540306200155\ldots,\quad L_*=.5830178355292\ldots,\quad
+ \delta_*=.0074094348145\ldots .
+$$
+Consequently
+$$
+ D\ge\sqrt{16e^{\delta_*}-1}=3.8883147045442\ldots .
+$$
+This is within $.000006$ of the attained $3.88832$. It gives $Y_0>3.951451$ by the midline formula, so the sharp fixed-slit comparison above, even with full conversion of the derivative, gives a ceiling of $2.38036\cdot10^{-11}$ bits per dimension under these assumptions. The correlated proof obtains $2.3784\cdot10^{-11}$ bits. Further changes to the spherical estimate, the exponent of $h$ in the comparison, the packet analysis or the contour could bypass this obstruction.

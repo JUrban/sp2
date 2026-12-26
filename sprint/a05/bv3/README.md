@@ -1,13 +1,13 @@
 # Weighted BV3 for dimensions 20–23
 
-These occupied-volume bounds apply to arbitrary packings of congruent balls.
+These occupied-volume bounds apply to arbitrary packings of congruent balls. The [joint table](../../a06/bv3/README.md) incorporates further variance corrections to these certificates.
 
 | Dimension | Strict upper bound | Replay |
 |---|---|---|
 | 20 | 0.0065296691690672 | [log](replay20.log) |
 | 21 | 0.0047729972385017 | [log](replay21.log) |
 | 22 | 0.0035462457722456 | [log](replay22.log) |
-| 23 | 0.0025755369624556 | [log](replay23.log) |
+| 23 | 0.0025753135325080 | [log](replay23.log) |
 
 Run the following command at the project root with assertions enabled, python-flint and a C11 compiler.
 
@@ -26,11 +26,11 @@ If the opposite squared side exceeds or equals \(T\), its cosine is at most \(1/
   \frac{2}{(abd)^k}\left(a^k p(x_a)+b^k p(x_b)+d^k p(x_d)\right),
   \qquad x_a=\frac{b+d-a}{2\sqrt{bd}},
 \]
-and similarly for \(x_b,x_d\). The bivariate integer sign check in the power-weighted proof shows this is nonpositive for all such triangles. The average of \(W^2-NW\) is therefore nonpositive. By Cauchy the average \(W\) is at most \(N\). This allows \(D/(Nv^k)\) for each pair in the cap at total cost \(D\) in the [unrestricted density proof](../../a09/README.md). We use the two source counts independently with their original step allowances. The verifier checks the sum of all allowances over every radial segment, the two unbounded rays and the underlying angular model.
+and similarly for \(x_b,x_d\). The bivariate integer sign check in the power-weighted proof shows this is nonpositive for the positive powers used here. The source caps with power zero use the unweighted corner test. Summing over sites counts every graph triangle with its three contributions. For a periodic packing one can enlarge the period to ensure every nonzero translation vector has length greater than \(4\sqrt{T}\). The average of \(W^2-NW\) is therefore nonpositive. By Cauchy the average \(W\) is at most \(N\). This allows \(D/(Nv^k)\) for each pair in the cap at total cost \(D\) in the [unrestricted density proof](../../a09/README.md). We use the two source counts independently with their original step allowances. The verifier checks the sum of all allowances over every radial segment, the two unbounded rays and the underlying angular model.
 
 ## Search
 
-The broad \(c=0.55\) probes using degree-12 matrices did not improve the radial objective. I instead used the degree-24 Calistra matrices with the [factor transport](../../a06/bv3/transport.py) of Astra 06, which uses the numerical search of the pinned SpherePackings project. For the weighted cap, [search.py](search.py) replaces the two unweighted corner constraints during factor correction by the single constraint at cosine \(1/2\). [blend.py](blend.py) refits the nonnegative harmonic coefficients and a positive scale on the Gram blocks using sampled power-weighted triangle constraints. An additional numerical search for stationary points guards against a narrow missed maximum, using a small increase of the scale if necessary. Only the exact checks decide acceptance.
+The initial \(c=0.55\) probes using degree-12 matrices produced no improvement. The successful searches used the degree-24 Calistra matrices with the [factor transport](../../a06/bv3/transport.py) of Astra 06, which uses the numerical search of the pinned SpherePackings project. For the weighted cap, [search.py](search.py) replaces the two unweighted corner constraints during factor correction by the single constraint at cosine \(1/2\). [blend.py](blend.py) refits the nonnegative harmonic coefficients and a positive scale on the Gram blocks using sampled power-weighted triangle constraints. An additional numerical search for stationary points guards against a narrow missed maximum, using a small increase of the scale if necessary. Only the exact checks decide acceptance.
 
 The table lists the extra cap parameters. Each decimal cutoff denotes the nearest binary64 value, stored in the witness as an exact hexadecimal number. Factor parameters and triple margins are search settings. The verifier takes all its input from the certificates and pinned data.
 
@@ -44,6 +44,7 @@ The table lists the extra cap parameters. Each decimal cutoff denotes the neares
 | 22 | 0.50200 | 1 | 0.0200 | \(4\cdot 10^{-9}\) |
 | 23 | 0.50016 | 24 | 0.0030 | \(3\cdot 10^{-9}\) |
 | 23 | 0.50058 | 1 | 0.0085 | \(3\cdot 10^{-9}\) |
+| 23 | 0.50103 | 1 | 0.0140 | \(3\cdot 10^{-9}\) |
 
 I used intermediate factor seeds from Astra 06 for the outer 20D and 21D caps. For dimension 23 each larger cutoff starts from the preceding factor fit. Those scratch seeds are unnecessary for replay. A fresh search can also start from the pinned contact matrices by omitting the optional seed. Numerical results can vary.
 

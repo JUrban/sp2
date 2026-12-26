@@ -19,7 +19,7 @@ def compile_checker(dest):
     subprocess.run(['cc','-O3','-std=c11','-ffp-contract=off','-fno-fast-math',
                     src,'-lm','-o',dest],check=True)
 
-def cap(w,n,exe,power=0):
+def cap(w,n,exe,power=0,correction=False):
     assert w['dim']==n and type(w['dim']) is int
     path=Path(exe).with_suffix('.json')
     path.write_text(triple_input(w))
@@ -29,7 +29,7 @@ def cap(w,n,exe,power=0):
             and f' dim={n} ' in s and 'exact_rational_ldlt_pd=PASS' in s
             and '3d_domain_T_le_0=PASS' in s),s+result.stderr
     print(s.splitlines()[1],s.splitlines()[2],sep='\n',flush=True)
-    tau,upper=weighted_pair(w,power)
+    tau,upper=weighted_pair(w,power,correction)
     return tau,Q((upper*10**6).ceil(),10**6)
 
 def verify(n,exe):
@@ -38,7 +38,12 @@ def verify(n,exe):
     if 'powers' in w:
         from weighted import radial as check_radial
         assert not w['prior_counts'] and len(w['powers']) == len(w['caps'])
-        constraints=[(*cap(x,n,exe,k),k) for x,k in zip(w['caps'],w['powers'])]
+        correction=w.get('correction',False)
+        assert type(correction) is bool
+        constraints=[(*cap(x,n,exe,k,correction),k) for x,k in zip(w['caps'],w['powers'])]
+        if correction:
+            from weighted import augment
+            constraints=augment(constraints,w['caps'])
     else:
         check_radial=radial
         constraints=[cap(x,n,exe) for x in w['caps']]

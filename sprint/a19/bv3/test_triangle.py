@@ -1,7 +1,7 @@
 """Independent exact checks of the triangle polynomial identities."""
 import unittest
 from flint import fmpq as Q, fmpq_poly as P
-from triangle import certify,coefficients,transform
+from triangle import certify,coefficients,transform,corrected_matrix
 
 
 class TriangleTest(unittest.TestCase):
@@ -17,6 +17,17 @@ class TriangleTest(unittest.TestCase):
                     want=(2*u*v)**d*p.denom()*(p(x)+u**(2*k)*p(y)+v**(2*k)*p(z))
                     got=sum(A[i,j]*u**i*v**j for i in range(A.nrows()) for j in range(A.ncols()))
                     self.assertEqual(got,want)
+
+    def test_correction(self):
+        p=P([1,2,Q(1,3),-5]); f=P([Q(5,3),-2,9])
+        U,V=Q(11,10),Q(7,6)
+        k=3; d=3
+        F=corrected_matrix(p,f,k)
+        def term(a,b,d):
+            x=(a*a+b*b-d*d)/(2*a*b)
+            return d**(2*k)*(p(x)-(1-(a**(-2*k)+b**(-2*k))/2)*f(x))
+        want=2*p.denom()*f.denom()*(2*U*V)**d*(U*V)**(2*k)*(term(U,V,Q(1))+term(Q(1),V,U)+term(Q(1),U,V))
+        assert want==sum(F[i,j]*U**i*V**j for i in range(F.nrows()) for j in range(F.ncols()))
 
     def test_transform(self):
         for n in (1,3,12):

@@ -4,7 +4,7 @@ The numerical exchange code is adapted from sprint/a09/mixture.py.
 """
 from fit import A09,HERE,rd,kernel,F,Q,angular,ref,ctx,arb
 from compact_profiles_20261212 import search as compact
-from weighted import radial
+from weighted import radial,augment
 from strong_verifier import cap
 from certificate import dyad,number,polynomial,X
 from export import encode
@@ -16,7 +16,7 @@ import argparse,copy,json,math
 import numpy as np
 
 
-def radial_lp(n,s,d,margin,models,counts):
+def radial_lp(n,s,d,margin,models,counts,gamma=0,tangent=1):
     all_knots=np.unique(np.concatenate([x for x,y,a,b,j,t,total in models]))
     tau=np.array([float(t) for t,m,k in counts])
     num=np.array([m for t,m,k in counts])
@@ -39,7 +39,8 @@ def radial_lp(n,s,d,margin,models,counts):
             else: factor=2-h
             H[ind,i]=np.where(w<X[-1]-1e-10,h*factor/B,0)
         if len(tau):
-            H[ind,len(models):]=((w[:,None]+1)<tau-1e-10)*(1+w[:,None])**(-powers)/num
+            q=(1+w[:,None])**(-powers)
+            H[ind,len(models):]=((w[:,None]+1)<tau-1e-10)*q*(2*tangent-1+gamma*(1-q))/(tangent**2*num)
         H[ind]*=np.exp(u[ind]/2)[:,None]
         M=np.c_[A,-H]
         return M/np.max(abs(M),axis=1,keepdims=True)
@@ -70,7 +71,7 @@ def radial_lp(n,s,d,margin,models,counts):
         z=solve(C[val>=-margin*.55])
     raise ValueError('radial exchange failed')
 
-def fit(n,caps,amp=None):
+def fit(n,caps,amp=None,gamma=0,tangent=1):
     old=ref.read(A09/f'certificates/d{n}.json')
     r={k:old[k] for k in ('knots','phi','gegenbauer','between','long','split') if k in old}
     X,Y,c=[np.array(list(map(float,q))) for q in kernel(old)]
@@ -81,7 +82,7 @@ def fit(n,caps,amp=None):
     models=[(X,Y,linear,diagonal,old['split'],a,B) for a in amplitudes]
     degree=len(old['laguerre'])-1
     s=float(F(old['s0']))
-    z=radial_lp(n,s,degree,old['margin'],models,caps)
+    z=radial_lp(n,s,degree,old['margin'],models,caps,gamma,tangent)
     weights=z[degree+1:degree+1+len(models)]
     a=amplitudes@weights/weights.sum()
     print('amplitude',a,flush=True)
@@ -93,9 +94,16 @@ def fit(n,caps,amp=None):
     return w,est,(1-est/float(old['upper']))*1e6
 
 
-def promote(n,rows,amp=None):
+def promote(n,rows,amp=None,tangent=None):
     constraints=[r[:3] for r in rows]
-    w,est,gain=fit(n,[(float(t),float(m),k) for t,m,k in constraints],amp)
+    caps=[(float(t),float(m),k) for t,m,k in constraints]
+    if tangent is not None:
+        constraints=augment(constraints,[r[3] for r in rows])
+        gamma=np.array([float(r[-1]) for r in constraints])
+        w,est,gain=fit(n,caps,amp,gamma,float(F(tangent)))
+        w.update(correction=True,tangent=str(F(tangent)))
+    else:
+        w,est,gain=fit(n,caps,amp)
     print(n,est,gain,'ppm',list(map(lambda x:float(F(x)),w['costs'])),flush=True)
     dest=HERE/f'certificates/d{n}.json'
     if gain<=0 or (dest.exists() and est>=float(ref.read(dest)['upper'])): return
@@ -128,21 +136,32 @@ def candidate(model,c,z,t):
     return w
 
 
-def power_for(w):
-    p=polynomial(w)[0]
+def power_for(w,correction=False):
+    p,obj,f=polynomial(w,return_diagonal=True)
     c=float.fromhex(w['s0_hex'])
     T=.5/(1-c)
     answer=1
     val=lambda x:float(p(dyad(x)))
     for t in np.linspace(1,T,25)[1:]:
         r=math.sqrt(t)
+        if correction:
+            x,y,z,j=1-t/2,r/2,1-.5/t,.5/r
+            P0,P1,P2,P3=[val(a) for a in (x,y,z,j)]
+            F1,F2,F3=[float(f(dyad(a))) for a in (y,z,j)]
+            for k in range(answer,37):
+                q=t**k
+                if (q*P0+2*P1-(1-1/q)*F1<0 and
+                    P2+2*q*P3-(1-1/q)*(F2+q*F3)<0): break
+            answer=k
+            continue
         for a,b in [(2*val(r/2),-val(1-t/2)),(val(1-.5/t),-2*val(.5/r))]:
             if a>b>0:
                 answer=max(answer,math.ceil(math.log(a/b)/math.log(t)+1e-4))
     return answer
 
 
-def generate(n,files,points,margin,mode):
+def generate(n,files,points,margin,mode,correction=False):
+    assert not correction or mode=="weighted"
     candidates={}
     for path in files:
         m=Shrink(json.loads(Path(path).read_text()))
@@ -163,11 +182,11 @@ def generate(n,files,points,margin,mode):
             for frac in (.96,.8,.5,.1,.001):
                 t=margin*frac*z[0]/3
                 w=candidate(m,c,z,t)
-                k=power_for(w) if weighted else 0
+                k=power_for(w,correction) if weighted else 0
                 ok=False
                 for _ in range(5):
                     try:
-                        T,N=cap(w,n,exe,k)
+                        T,N=cap(w,n,exe,k,correction)
                         rows.append((T,N,k,w))
                         ok=True
                         break
@@ -193,6 +212,7 @@ if __name__=='__main__':
     p.add_argument('--mode',choices=['mixed','weighted','plain'],default='mixed')
     p.add_argument('--margin',type=float,default=2e-6)
     p.add_argument('--amp',type=float)
+    p.add_argument('--tangent')
     args=p.parse_args()
-    rows=generate(args.n,args.files,args.points,args.margin,args.mode)
-    promote(args.n,rows,args.amp)
+    rows=generate(args.n,args.files,args.points,args.margin,args.mode,args.tangent is not None)
+    promote(args.n,rows,args.amp,args.tangent)

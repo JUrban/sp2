@@ -11,7 +11,7 @@ $$
 $$
 In particular $|P|\ge 7.87458$ and the local occupied fraction $(\pi^2/2)/|P|$ is **below 0.626674972**, by [Kevin Li's cubic count theorem][count], $W\le24$. This is the only external certificate needed for the latter conclusion. We did not replay the proof of that input. Inequality (1) itself has a self-contained verification here.
 
-For comparison, [Kravatskiy's flag calculation][prior] gives the pointwise bound $0.627821923471$ on the fraction in the **full** cell. The stronger conjecture $|P|\ge8$ remains open in this argument. For the **global** packing problem [Li][li] and [Jaswal][jaswal] already report the sharp $\pi^2/16$, attained by $\sqrt2D_4$. Their volume arguments can sum contributions from several centers. We keep the center fixed, even when averaging over flags. In particular (1) is a local improvement on the cited flag bound. It has no bearing on the optimal value of the global density.
+For comparison, [Kravatskiy's flag calculation][prior] gives the pointwise bound $0.627821923471$ on the fraction in the **full** cell. [Aquila][aquila] reports the sharp lower bound of 8 for every full cell. The affine surplus in (1) exceeds 8 when $W\le22.93$. For the **global** packing problem [Li][li] and [Jaswal][jaswal] already report the sharp $\pi^2/16$, attained by $\sqrt2D_4$. Their volume arguments can sum contributions from several centers. We keep the center fixed, even when averaging over flags. In particular (1) is a local improvement on the cited flag bound. It has no bearing on the optimal value of the global density.
 
 Run `venv/bin/python sprint/a08/verify.py` from the project root (Python, python-flint and NumPy). The verification uses integer arrays with Python objects, and rational polynomials. No numerical optimizer or numerical quadrature is needed.
 
@@ -177,3 +177,4 @@ Set $q=y^2$, $s=y^2(1-z^2)$ with a new variable $0<z\le1$. Clear positive denomi
 [li]: https://hexagonmath.org/pdf/2612.02146v1
 [jaswal]: https://hexagonmath.org/pdf/2612.02584v1
 [prior]: https://github.com/alexlegeartis/SpherePackings/tree/2c4de7105a1fe291f46628212d1147f56e9aba82/research/d4-d5-coupled-flag-exterior-20261214
+[aquila]: https://hexagonmath.org/pdf/2612.04522v1

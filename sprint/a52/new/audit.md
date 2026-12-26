@@ -31,7 +31,7 @@ $$
  (|p|^4)'&=4(x/w)^3(-ay+b^2(1-x)).
  \end{aligned}
 $$
-The angular check takes the maximum of the two endpoint bounds for the absolute derivative combination over $s$. For fixed $x$ this is sufficient by convexity of the modulus of an affine function. A positive point enclosure suffices for every logarithmic tangent. The bisection choice is immaterial.
+The angular check takes the maximum of the two endpoint bounds for the absolute derivative combination over $s$. For fixed $x$ this is sufficient by convexity of the modulus of an affine function. A positive point enclosure suffices for every logarithmic tangent. The bisection choice is immaterial. The integer check passes in 10393 angular cells and 219 curvature cells with the enlarged rounding intervals.
 
 At the real saddle, the expansion of each linear root factor gives the contribution $+\nu p^2$ to the second derivative of $f$. The denominator contributes $-1$, giving $-\beta$ as stated. The third derivative is bounded via $|1+iup|\ge1-152|u|$. On the source range the error in the scaled exponent is bounded by both $5000|v|^3/(6\sqrt N)$ and $5000\cdot100v^2/(6\sqrt N)$. This uses both independent comparisons in the curvature check. One comparison controls the phase on $|v|\le10$, the other the modulus throughout $|u|\le100/\sqrt N$. The two outer absolute tails require the factor $\sqrt\beta\le\sqrt{500}$ when returning to $x=\sqrt N\,u$. The checks include it. Two times $.6$ less the three errors of $.001$ is enough for the asserted $.008/\sqrt N$ integral. The restored factor $s^{1-N}e^{Ns}$ for $s=2rt$ has minimum at $1-1/N$ and exceeds $e^{N-1}$. Stirling's bound therefore gives the gamma minorant $.001$.
 

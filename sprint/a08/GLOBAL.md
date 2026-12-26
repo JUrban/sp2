@@ -25,7 +25,7 @@ There is an elementary upper limit for the coefficient in (G). Dilate $\sqrt2D_4
 $$
  8(1+h)^4\ge8+24B\left(1-(1-h/(\sqrt2-1))^3\right).
 $$
-Subtracting 8, dividing by $h$ and letting $h$ decrease to zero gives $B\le4(\sqrt2-1)/9=0.1840949\ldots$. Thus (G) achieves over 95% of the largest coefficient possible in this form.
+Subtracting 8, dividing by $h$ and letting $h$ decrease to zero gives $B\le4(\sqrt2-1)/9=0.1840949\ldots$. Thus (G) achieves over 95% of the largest coefficient possible in this form. A [separate derivative bound](barrier.md) caps the independent pyramid method at about 0.18200422.
 
 Run from the root with Python, python-flint and NumPy.
 

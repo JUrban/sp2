@@ -18,6 +18,8 @@ number density one. They permit a **different grid for each pair**.
 
 The [four-class example](../../../local/d7-four-shift-fibers.md)
 attains the bound. The tolerance is existential.
+The [six-site dichotomy](six.md) proves grid forcing directly near
+the projected paired arrangement, including a necessary square exception.
 The [audit](audit.md) checks the original rotation and perturbation
 proofs. The [metric-label lemma](metric.md) and its [rational tests](verify.py)
 remove the need for parity of triangle sums. The [local proof](local.md)

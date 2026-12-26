@@ -9,7 +9,7 @@ def a(x):
     return arb(str(x))
 
 
-w=a('1e-11')
+w=a('1e-10')
 m=a('2e-8')
 assert 120*m<a('.0005')
 assert 6*m+w<a('.0005')
@@ -28,8 +28,8 @@ assert a('1.005')/a('.958')<a('1.05')
 assert a('.076')*a('6.75')*a('1.05')**2<a('-.55').exp()
 assert a('.99')**2*a('.00024')/a('.6')>a(-10).exp()
 assert 600*w+34*m+(a('.00001')-w)*(a('1.03')*a('.8').sqrt()).log()<0
-assert 2<a('.02').exp()**2000
-assert 5200<a(58).exp()
+assert 2<a('.02').exp()**200
+assert 104<a('4.94').exp()
 print('PASS sharper constants')
 g=(2/a(3).sqrt()-1)/2
 rate=((1+g)*(1+g).log()-g*g.log()-a('1e-8'))/a(2).log()

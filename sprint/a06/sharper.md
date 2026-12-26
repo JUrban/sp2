@@ -1,6 +1,6 @@
 # Weighting the analytic ratio errors
 
-**Theorem.** For all integers $n\ge10^{11}$ and $.060n\le k\le.078n$, take $s_0$ to be the largest zero of $K_{k-1}$. Then
+**Theorem.** For all integers $n\ge10^{10}$ and $.060n\le k\le.078n$, take $s_0$ to be the largest zero of $K_{k-1}$. Then
 $$
  A(n,s_0)\le e^{-10^{-8}n} K_{k-1}(1).
 $$
@@ -15,7 +15,7 @@ $$
 $$
 by the minimal-degree argument in [the explicit proof](explicit.md). The open interval here ensures the minimal degrees eventually qualify. The kissing angle $\sigma=1/2$ gives a limsup below $.401413531659$ in bits. These are improvements relative to the Jacobi endpoint exponent.
 
-Use [the finite threshold proof](threshold.md) with its notation and references, replacing $M$ by $2\lfloor10^{-8}n\rfloor$ and the correction by $e^{-.53M}(1+t^{2L+2})F$. Hence $M\ge2000$, $M/n\le2\cdot10^{-8}$ and still $J=2M$, $N=3M$, $L=60M$. All low and high estimates apply. In particular $2L/n\le2.4\cdot10^{-6}<.0005$, and the correction is larger at fixed $M$. The bounds (20) for the discarded terms are unchanged, since $D$ and the intervals are unchanged. Two new estimates suffice in the middle.
+Use [the finite threshold proof](threshold.md) with its notation and references, replacing $M$ by $2\lfloor10^{-8}n\rfloor$ and the correction by $e^{-.53M}(1+t^{2L+2})F$. Hence $M\ge200$, $M/n\le2\cdot10^{-8}$ and still $J=2M$, $N=3M$, $L=60M$. Here $w\le10^{-10}$. The [finite checker](threshold.py) uses this wider interval and $|d|\le5\cdot10^{-11}$ in the low range. In the high range the maximal product degree gives $z-2\gamma\le w\le10^{-10}$. In (20) the denominator losses are still covered by $(1-4w)^{-2}<1.000000001$. All low and high estimates apply. In particular $2L/n\le2.4\cdot10^{-6}<.0005$, and the correction is larger at fixed $M$. The bounds (20) for the discarded terms are unchanged, since $D$ and the intervals are unchanged. Two new estimates suffice in the middle.
 
 ## Weighted ratio induction
 
@@ -72,6 +72,6 @@ Transfer any starting term from $l'$ with $|l'-l|\le6M+1$ by at most $3M$ such s
 $$
  e^{600+33M}(1.03\sqrt{.8})^D [F]_l\le e^{-M}[F]_l .
 $$
-Now $e^{-.55M}+e^{-M}<e^{-.53M}$, so the correction suffices. The last quotient in the threshold proof gives the factor $5200e^{-.53M}\le e^{-10^{-8}n}$ since $.53M-10^{-8}n\ge58$. This proves the theorem.
+Now $e^{-.55M}+e^{-M}<e^{-.53M}$, so the correction suffices. Retain the inequality $[F]_0=a_1h_{k-1}/r>50h_{k-1}$ from the low-index argument. In the last quotient this reduces $5200$ to $104$, yielding the factor $104e^{-.53M}\le e^{-10^{-8}n}$ since $.53M-10^{-8}n\ge4.94$. This proves the theorem.
 
 The [additional scalar checks](sharper.py) and [output](sharper.log) supplement the two earlier arithmetic checks.

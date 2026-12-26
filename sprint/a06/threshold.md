@@ -1,6 +1,6 @@
 # A finite threshold for exponential decay
 
-Here is a fully effective version of the [explicit exponential estimate](explicit.md). The dimension threshold is deliberately large. The [weighted ratio argument](sharper.md) then improves this saving tenfold at the same threshold.
+Here is a fully effective version of the [explicit exponential estimate](explicit.md). The dimension threshold is deliberately large. The [weighted ratio argument](sharper.md) then improves this saving tenfold and lowers the threshold.
 
 **Theorem.** For every integer $n\ge10^{11}$ and $.060n\le k\le.078n$, let $s_0$ denote the largest zero of $K_{k-1}$. Then
 $$

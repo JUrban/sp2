@@ -17,8 +17,9 @@ def pieces(x,y,n):
     return [interval(x+(y-x)*j/n,x+(y-x)*(j+1)/n) for j in range(n)]
 
 
-w=interval(0,a('1e-11'))
-d=interval(a('-5e-12'),a('5e-12'))
+# Include the wider dimension range of sharper.md.
+w=interval(0,a('1e-10'))
+d=interval(a('-5e-11'),a('5e-11'))
 def R(z,g):
     # Right ratio of the reference product, omitting the bounded small-index factor.
     u=g-z/2
@@ -89,6 +90,7 @@ def constants():
         assert q<4
     assert q<a('1.03') and a('2.0004')-a('.9999')/a('1.03')<a('1.03')
     # product ratio
+    assert 1/(1-4*w)**2<a('1.000000001')
     assert (a('.5')/(a('.5')-a('.000011')))*a('1.000000001')*a('-.25').exp()<a('.8')
     # transfer and code bound
     assert a('600e-11')+304*a('2e-9')+(a('.00001')-a('1e-11'))*(a('1.03')*a('.8').sqrt()).log()<0

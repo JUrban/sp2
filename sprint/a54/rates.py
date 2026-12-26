@@ -6,7 +6,7 @@ if not __debug__:
 ctx.prec = 160
 
 
-def upper(n,packing):
+def upper(n, packing):
     g = a(".062161343") if packing else 1/a(3).sqrt()-a(".5")
     assert a(".060") < g < a(".078")
     entropy = (1+g)*(1+g).log()-g*g.log()
@@ -28,6 +28,15 @@ def upper(n,packing):
     return value/a(2).log()
 
 
-if __name__=="__main__":
-    for N in [10**7,2*10**7,5*10**7,10**8,10**9,10**10]:
-        print(N,*(upper(N,p).str(20) for p in (False,True)))
+if __name__ == "__main__":
+    for N, code, density in [
+        (10**7, ".401272833", "-.599120809"),
+        (2*10**7, ".401230494", "-.599165860"),
+        (5*10**7, ".401197613", "-.599200795"),
+        (10**8, ".401183156", "-.599216125"),
+        (10**9, ".401163728", "-.599236649"),
+        (10**10, ".401159437", "-.599241138"),
+    ]:
+        x, y = upper(N, False), upper(N, True)
+        assert x < a(code) and y < a(density)
+        print(N, x.str(20), y.str(20))

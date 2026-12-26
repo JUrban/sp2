@@ -14,6 +14,8 @@ for each row of this table.
 | .6044005 | 868,000,000,000 | 9 |
 | .60440054 | 32,400,000,000,000 | 9 |
 
+[Mixing stabilizer weights](mixed.md) lowers the .6044 threshold to 20 billion.
+
 The graph inputs are the orthogonal group construction of *Ten Advances*,
 chapter 2, and the [radial refinement](../a34/blocks.md). The new step
 is to average inequalities for different integer vertices and stabilizers.

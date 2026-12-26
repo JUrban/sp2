@@ -73,3 +73,5 @@ $$
 clipping the cosine to $[-1,1]$. This is a lower bound for the smaller angular distance when $c$ is a lower bound on squared separation. A lower bound over a rectangle of $x,y$ is obtained by taking the largest cosine at its four corners. In each radial variable the cosine is of the form $au+b/u$ for positive radius $u$ and $a>0$, so has no interior maximum. In particular increasing the radii weakly decreases the angular bound when $|x-y|\le c$ throughout the increase.
 
 See [vanishing local slack](slack.md) for the limiting square and mixed sectors forced by tightness.
+
+The [periodic equality and local stability result](equality.md) gives the double square grids and the family of parallel rows, including transitions between distinct complementary word pairs.

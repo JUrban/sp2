@@ -72,3 +72,62 @@ $$
  \ge-\frac1{2(1-1/\sqrt k)}>-.53 .
 $$
 So $g(k-r)\ge .2/\sqrt k$. Finally for $x/2\le1/2$ the cutoff in the unmodified (4) is at most $T/2<.79$, where $f_m(u)\le e^{1-.02(m-1)}$ by extracting $m-1$ powers. This gives $|mJ(x/2)|<.01$. The resulting lower bound proves (3).
+
+## The saddle including the turning point
+
+For $0\le x\le p$ put $F=D-xZ$. Choose $s\in[0,1]$ satisfying
+$$
+ m F'(s)=\frac{kv}{h d},\qquad v=1-s,\quad d=v+h .
+$$
+This follows by the signs at 0 and 1, and is the saddle condition for the full integrand. Then $0\le P(s)-x\le 2kv/(m h d)$ since $Z'(s)>1/2$. In particular $0\le p-x\le v^2+2kv/(m h d)$ by (4) of the operator proof. We have $W(s)\ge1$ and $F(s)\ge -B(x)$ by minimizing $F$ over the real segment.
+
+The unperturbed drop with $x=P(s)$ from [the strip estimates](../../a12/descent.md) can only increase when $x$ is reduced, since $\Re Z(s+iy)\le Z(s)$. Thus
+$$
+ F(s)-\Re F(s+iy)\ge \frac v{1000}\min(y^2,1),\qquad
+ F(s)-\Re F(s+iy)\ge .1v y^2\quad(|y|\le.001).
+$$
+For the second inequality, the vertical derivative of the drop for $0\le y\le.001$ is at least $.4v y\Re Z'(s+iy)\ge .4v y(p-.038)$ by the same proof and $Z'(s)\ge p$. The latter follows since $\Im Z'>0$ for positive heights gives $Z''\ge0$ on the real segment. All these weak inequalities apply also at $s=1$.
+
+Move $K$ to $\Re w=s$, divide by $W(s)e^{mF(s)}/(2\pi\sqrt M)$ and substitute $u=\sqrt M y$, where
+$$
+ M=mv+k/d^2,\quad \theta=k/(d^2 M),\qquad
+ a=\frac{m F''(s)}{2M}+\frac{\theta}{2}.
+$$
+The resulting real integral will be compared to $\int_{\mathbb R}e^{-au^2}du$.
+
+Use the following two ranges, with $y_0$ the limit on the local comparison.
+
+| Range | $y_0$ | Bound $J_3$ for the third derivative on the local segment | Upper bound on $a$ |
+|---|---|---|---|
+| $v\le10^{-5}$ | $d$ | 2 | 1.1 |
+| $v>10^{-5}$ | $10^{-5}$ | 388 | 220 |
+
+Indeed $|F'''|\le388$ by the strip bounds, $|F^{(4)}|\le4000$ by the same radius $.4$ Cauchy estimate, and
+$$
+ F''(1)=(p-x)Z''(1),\qquad F'''(1)=-2T^2/3+(p-x)Z'''(1).
+$$
+Hence $|F'''|\le2$ throughout the distance $2\cdot10^{-5}$ neighborhood of 1 in the first case. To bound $F''(s)$ above, integrate from 1, using $F''(1)\le38v(v+2kh)$ and the corresponding third derivative bounds. This gives both stated bounds on $a$. Also $a\ge .1(1-\theta)+\theta/2$ by the drop inequality.
+
+On $|y|\le y_0$, the exact normalized integrand has modulus
+$$
+ e^{m(\Re F(s+iy)-F(s))}(1+y^2/d^2)^{-k/2}\le e^{-c u^2},
+ \qquad c=.1+.15\theta,
+$$
+using $\log(1+t)\ge t/2$ on $[0,1]$. The same majorant holds for $e^{-au^2}$. The logarithms differ by at most $(m J_3/6+k/(3d^3))|y|^3$ by Taylor expansion and cancellation of the linear term. For the window use $|d-iy|\ge d$ in the bound on the third derivative of its logarithm.
+Interpolating linearly between these logarithms and using the cubic absolute Gaussian moment bounds the integrated error by
+$$
+ \frac{mJ_3}{6 M^{3/2}c^2}+\frac{\theta^{3/2}}{3\sqrt{k}\,c^2}.
+$$
+For $v\le10^{-5}$ this is below 1. Indeed
+$$
+ M h^2=v/h+k/(1+v/h)^2\ge 3(k/4)^{1/3}-1>14
+$$
+by minimization. The first term is at most $100/(3\cdot14^{3/2})$, and $\theta^{3/2}/c^2\le16$ by differentiation on $[0,1]$. For $v>10^{-5}$ it is below $.007$ by $m v^3\ge 10^{12}$ and $\theta\le k/(m v^3)$.
+
+Both tails beyond $|y|=y_0$ cost below $.001$ each. For the Gaussian use $a\ge.1$ and $M y_0^2\ge512$. For the exact integral in the first case, bound the window ratio by $2^{-200}(1+y^2/d^2)^{-1}$ and use the drop everywhere. This costs at most
+$$
+ \pi\,2^{-200}\sqrt{k+mv d^2}\,e^{-mv d^2/1000}<.001 .
+$$
+In the second case the same integral is at most $\pi d\sqrt M e^{-10^{-13}mv}<.001$, since $M\le2m$ and $v>10^{-5}$.
+
+The two Gaussian integrals have lower bounds $\sqrt{\pi/1.1}$ and $\sqrt{\pi/220}$, respectively. In either case the normalized integral exceeds $.1$. Restoring its prefactor and using $M\le2m$ gives (2) and completes the proof.

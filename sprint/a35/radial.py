@@ -155,13 +155,16 @@ def bound(n,k,m,p,v,w,b,a,D,T=11):
     assert sign<0
     return base*ratio
 
-def replay(records):
-    from propose_radial import propose
+def replay(records,*,load=None):
     for rec in records:
         args=rec['args']
         n,k,m=args[:3]
         a=rec['a']
-        p,v,w,b=propose(args,a,rec['batch'],rec['degree'])
+        if load is None:
+            from propose_radial import propose
+            p,v,w,b=propose(args,a,rec['batch'],rec['degree'])
+        else:
+            p,v,w,b=load(rec)
         bd=bound(n,k,m,p,v,w,b,a,rec['D'],rec['T'])
         print(n,k,m,len(v),len(w),bd.str(12),flush=True)
         assert bd<A(rec['upper'])

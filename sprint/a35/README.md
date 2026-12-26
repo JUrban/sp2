@@ -25,12 +25,18 @@ For selected dimensions the radial test has direct comparisons with the same arg
 
 ## Replay
 
-Run from the root of this repository and keep assertions enabled. We used Python 3.12.3, NumPy 2.5.5, SciPy 1.18.1, python-flint 0.9.0 and g++ 13.3.0 on x86-64.
+Run from the root of this repository and keep assertions enabled. The default verification uses Python and python-flint. It reads all [integer vectors](vectors/) directly, including those for the Casimir tests. Each compressed JSON file contains the three integer parameters, an integer proposal for the radial test where applicable, and one or three sparse maps. Each map is stored in runs with consecutive first indices. Three successive cumulative sums decode the coefficients within a run. See [vectors.py](vectors.py) for the short reader.
+
+```sh
+venv/bin/python -B sprint/a35/replay.py
+```
+
+To repeat the exploratory solver as part of the proof check, use the optional commands below. We used Python 3.12.3, NumPy 2.5.5, SciPy 1.18.1, python-flint 0.9.0 and g++ 13.3.0 on x86-64. The numerically proposed integers may change with the environment.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 taskset -c 8 g++ -O3 -march=native -ffast-math -shared -fPIC sprint/a35/relax.cpp -o sprint/a35/relax.so
-taskset -c 8 venv/bin/python sprint/a35/replay.py
+taskset -c 8 venv/bin/python sprint/a35/replay.py --regenerate
 ```
 
 The [replay](replay.py) checks the witnesses and the merged CSV. Append `--dimension 65536` to check only the printed bound for that dimension, or replace 65536 by any integer from 3000 through 65536. Use `--only` followed by a source name for one family. Additional choices are `audit` for the [small formula checks](audit.py), and `witnesses` for four [unweighted trials](witnesses.json) that motivated the later work. Use `--assemble` for a quick reconstruction from saved intervals and singleton values, skipping verification of the certificates. The [assembly log](assembly.log) shows the comparison and counts. Use `--write` to rewrite the merged CSV.

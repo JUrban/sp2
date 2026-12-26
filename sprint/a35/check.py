@@ -85,11 +85,11 @@ def propose(args):
     weights = (data['z']*(2.**45/max(data['z']))).round().astype('int64').tolist()
     return {tuple(c):a for c,a in zip(data['coords'].T.tolist(),weights) if a>0}
 
-def replay(records):
+def replay(records,*,load=None):
     for rec in records:
         args = rec['args']
         n,k,m = args[:3]
-        v = propose(args)
+        v = propose(args) if load is None else load(rec)
         bound,s = certify(n,k,m,v)
         print(n,k,m,len(v),s.str(11),bound.str(12),flush=True)
         assert bound < A(rec['upper'])

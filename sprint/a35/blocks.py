@@ -42,10 +42,11 @@ def curvature(lo,hi,k,m,lower,upper,full=False):
         return rate,second+rate*rate
     return second+(high-low)**2/4
 
-def compute(lo,hi,args):
+def compute(lo,hi,args,v=None):
     n,k,m=args[:3]
     assert 2000<=lo<=n<=hi and lo<hi
-    v=propose(args)
+    if v is None:
+        v=propose(args)
     lower=[0]+[min(t[a] for t in v) for a in range(3)]
     upper=[0]+[max(t[a] for t in v) for a in range(3)]
     size=max(sum(t) for t in v)
@@ -66,12 +67,12 @@ def witness(lo,hi,args):
                 proof=[round_up(x,d) for x,d in zip(values,
                        ('1e-6','1e-6','-1e-10','-1e-10','1e-16','1e-18'))])
 
-def bounds(row,verify=True):
+def bounds(row,verify=True,*,vector=None):
     ctx.prec=150
     lo,hi=row['lo'],row['hi']
     a0,a1,q0,q1,B,C=map(A,row['proof'])
     if verify:
-        x,y,z,t,b,c=compute(lo,hi,row['args'])
+        x,y,z,t,b,c=compute(lo,hi,row['args'],vector)
         assert x<a0 and y<a1 and z>q0 and t>q1 and b<B and c<C
     # The sharper log-coordinate interpolation uses the same endpoint data.
     l,h=lo-7,hi-7

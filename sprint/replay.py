@@ -1,0 +1,137 @@
+"""Replay the numerical inputs to the second-sprint proofs from a source snapshot."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import csv
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from time import monotonic
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+ENV = dict(os.environ, OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
+           OMP_NUM_THREADS="1", PYTHONPATH=str(ROOT), PYTHONDONTWRITEBYTECODE="1")
+if not __debug__ or ENV.get("PYTHONOPTIMIZE"):
+    raise RuntimeError("Enable assertions for every verifier")
+
+
+def scripts(folder, names):
+    return [f"{folder}/{name}.py" for name in names.split()]
+
+
+# Each group runs sequentially. Groups can run independently.
+GROUPS = {
+    "table": ["merge.py"],
+    "modal": ["a36/modal.py", "a36/batch.py"],
+    "compact51": ["a18/check.py --geometry 51"],
+    "compact": ["a18/check.py --geometry --reuse-51"],
+    "blocks": ["a35/replay.py"],
+    "shells": ["a09/replay.py"],
+    "five": ["a44/audit.py"],
+    "six": ["a44/d6/audit.py --full", "a45/verify.py"],
+    "exterior": ["a19/certify.py", "a39/five_six.py", "a39/seven.py"],
+    "exponent": scripts("a37/improve","caps pos saddle packet transfer gain") +
+        scripts("a55","envelope crossing detour") + ["lead/paired/cert.py"],
+    "uniform": scripts("a57","finite uniform"),
+    "threshold": scripts("a55","product bank") + scripts("a52/lower","envelope packet wide results"),
+    "layers": scripts("a46/hybrid/binary","multiplicity charge conflicts") + ["a46/rotated/check.py"],
+    "stars": scripts("a11","sharp gaps rigid extension triangle") +
+        scripts("a48","triangle low cross propagate exceptional sources align5 nearest5 margins graph") +
+        scripts("a47/stars","shells cliques sturm cuts strong"),
+}
+TABLE = ("modal","blocks","compact51","compact","shells","five","six","exterior","table")
+
+
+def manifest():
+    path=ROOT/"SHA256SUMS"
+    if not path.exists():
+        print("No snapshot manifest in this checkout",flush=True)
+        return
+    seen=set()
+    for line in path.read_text().splitlines():
+        digest,name=line.split("  ",1)
+        file=(ROOT/name).resolve()
+        assert file.is_relative_to(ROOT) and file not in seen
+        assert sha256(file.read_bytes()).hexdigest()==digest,name
+        seen.add(file)
+    print("Snapshot hashes verified",len(seen),flush=True)
+
+
+def inventory():
+    def rows(name):
+        with (HERE/name).open() as f:
+            yield from csv.DictReader(f)
+
+    for r in rows("a09/results.csv"):
+        raw=(HERE/"a09/certificates"/("d"+r["n"]+".json")).read_bytes()
+        assert sha256(raw).hexdigest()==r["sha256"]
+        assert json.loads(raw)["upper"]==r["upper"]
+    by_dimension={}
+    for file in ("modal","batches"):
+        for r in rows(f"a36/{file}.csv"):
+            for offset,upper in enumerate(r["upper"].split()):
+                n=int(r["dimension"])-offset
+                assert n not in by_dimension and 279<=n<=4096
+                by_dimension[n]=upper
+    assert [(int(r["dimension"]),r["upper"]) for r in rows("a36/bounds.csv")]==sorted(by_dimension.items())
+    print("Shell hashes and expanded scalar table verified",flush=True)
+
+
+def execute(group, logs):
+    start=monotonic()
+    for index,spec in enumerate(GROUPS[group]):
+        entry,*args=spec.split()
+        cmd=[sys.executable,"-B","-u",str(HERE/entry),*args]
+        name=f"{group}-{index+1:02d}-{Path(entry).stem}.log"
+        output=(logs/name).open("w+b") if logs else tempfile.TemporaryFile()
+        with output:
+            print("Running",group,spec,flush=True)
+            result=subprocess.run(cmd,cwd=ROOT,env=ENV,stdout=output,stderr=subprocess.STDOUT)
+            output.seek(max(0,output.tell()-4096))
+            tail=output.read().decode(errors="replace").strip()
+        if result.returncode:
+            raise RuntimeError(f"{spec} exited {result.returncode}\n{tail}")
+        if tail: print(group,tail.splitlines()[-1][-155:],flush=True)
+    print("PASS",group,round(monotonic()-start,1),"seconds",flush=True)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scope",action="append",choices=(*GROUPS,"finite"),
+                        help="Repeat to combine groups. 'finite' runs all finite table inputs.")
+    parser.add_argument("--jobs",type=int,default=1,help="Number of simultaneous groups")
+    parser.add_argument("--logs",type=Path,help="Directory for detailed output from each check")
+    parser.add_argument("--list",action="store_true",help="Print the checks without running them")
+    options=parser.parse_args()
+    if options.jobs<1:parser.error("--jobs must be positive")
+    groups=[]
+    for group in options.scope or GROUPS:
+        groups.extend(TABLE if group=="finite" else [group])
+    groups=list(dict.fromkeys(groups))
+    if options.list:
+        for group in groups:
+            print(group,*GROUPS[group])
+        return
+    if options.logs:
+        options.logs.mkdir(exist_ok=True,parents=True)
+    manifest()
+    inventory()
+    failures=[]
+    with ThreadPoolExecutor(max_workers=options.jobs) as pool:
+        tasks={pool.submit(execute,group,options.logs):group for group in groups}
+        for task in as_completed(tasks):
+            try:
+                task.result()
+            except Exception as error:
+                print("ERROR",tasks[task],error,file=sys.stderr,flush=True)
+                failures.append(tasks[task])
+    if failures: raise SystemExit("Failed checks in "+", ".join(failures))
+    print("All requested groups passed",", ".join(groups))
+
+
+if __name__=="__main__":
+    main()

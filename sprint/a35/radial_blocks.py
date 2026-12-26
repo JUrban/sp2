@@ -31,12 +31,14 @@ def data(n,k,m,v,w,b):
         g=g,e=norm(D)/(q*2*scale),de=norm(u)/(q*4*scale**2),
         db=norm(db)/(2*scale),overlap=overlap,res=A(rsq).sqrt()/(q*scale))
 
-def prepare(lo,hi,args,a,batch,degree,debug=False):
-    from propose_radial import propose
+def prepare(lo,hi,args,a,batch,degree,debug=False,*,vector=None):
     ctx.prec=150
     n,k,m=args[:3]
     assert 2000<=lo<=n<=hi and lo<hi
-    p,v,w,b=propose(args,a,batch,degree)
+    if vector is None:
+        from propose_radial import propose
+        vector=propose(args,a,batch,degree)
+    p,v,w,b=vector
     assert type(v) is dict and v and type(w) is dict and w
     assert type(b) is dict and b.keys()==v.keys()
     assert type(a) is int and a>0
@@ -132,13 +134,13 @@ def witness(lo,hi,args,a,batch=10,degree=1,debug=False):
         out.append([str(mid-Decimal(delta)),str(mid+Decimal(delta))])
     return dict(lo=lo,hi=hi,args=args,a=a,batch=batch,degree=degree,D=D,T=T,proof=out)
 
-def bounds(row,verify=True):
+def bounds(row,verify=True,*,vector=None):
     ctx.prec=150
     lo,hi,D,T=row['lo'],row['hi'],A(row['D']),row['T']
     z=list(map(decode,row['proof']))
     assert len(z)==8 and type(T) is int
     if verify:
-        params,values=prepare(lo,hi,row['args'],row['a'],row['batch'],row['degree'])
+        params,values=prepare(lo,hi,row['args'],row['a'],row['batch'],row['degree'],vector=vector)
         assert pair(*params,D,T)[0]<0
         assert all(box.contains(x) for x,box in zip(values,z))
     for n,b in results(lo,hi,row['args'][1],row['args'][2]>0,z,D,T):

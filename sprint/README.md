@@ -130,3 +130,10 @@ The [shallow contour](lead/shallow/) and [independent polynomial audit](a52/shal
 
 In 14D the [block result](lead/line/blocks.md) now holds through block size three, with a [size-four extension](a53/four/) for frames excluding Hadamard pairs. The remaining cases are in a17 and a53. In 9D the [nearest-neighbor criterion](a46/continuous/caps/) gives sharpness in a larger class. The [general complete-layer estimate](a07/general2/) is close to sharp. Keep its extra assumptions distinct from unrestricted sphere packing.
 
+
+## 05:32 UTC triage
+
+The archive at f4ce804 passed the whole replay, including all 8,192 contracted dimensions verified in three disjoint runs. At 1b7cbff all nine additional or changed groups passed, including the last coupled rotations, the new small dimensions and the new interval table. [The independent audit](a49/strong/continuation.md) passes 4,712 subdivisions. The [lookup tool and threshold proof](rates.md) cover the extension through all higher dimensions. The [secant contour](lead/secant/) crosses 0.60440287, with separate [pole](a52/secant/) and [packet](a20/ratio/secant/) reviews. Explore further optimization of the contour before settling the exponent. Revisit 5D and the 9D–12D angular proofs upon their final refinements.
+
+The [14D theorem](a17/rotation/blocks.md) now permits arbitrary independent blocks through size four, with [applications in 15D and 16D](a17/rotation/fifteen/slices.md). The [coupled review](a60/line/coupled/) passes and gives a stronger height gap for exceptional cases. The [9D estimate](a07/general2/) for freely shifted and oriented complete layers is within 0.9 percent of its target. These sharp or near-sharp results are for specified families of packings. No new unrestricted exact solution has emerged.
+

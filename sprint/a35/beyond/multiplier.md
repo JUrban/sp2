@@ -180,7 +180,7 @@ equal ambient labels. This is the normalization of
 
 Let $I_\lambda$ consist of all types occurring at $\lambda$.
 On $\bigoplus_{\mu\in I_\lambda} U_\mu$ use **any** real positive
-definite symmetric matrix $Y_\lambda$ of Hilbert–Schmidt norm one.
+semidefinite symmetric matrix $Y_\lambda$ of Hilbert–Schmidt norm one.
 Extend by zero on the missing types. Put
 $$
  L_{\lambda\nu}=D^W_{\lambda\nu}\circ Y_\nu,\qquad
@@ -200,15 +200,16 @@ For $v>0$ on $S$ set $N=\sum v_\lambda^2$ and put
 $$
 \begin{aligned}
  P&=v^T A v/N,\\
- q_W&=\min_{z_\lambda^T Y_\lambda z_\lambda=1}
+ q_W&=\inf_{z_\lambda^T Y_\lambda z_\lambda=1}
  \frac1N\sum_{\lambda,\nu\in S}v_\lambda v_\nu
  \sqrt{(z_\lambda^TL_{\lambda\nu}z_\lambda)
        (z_\nu^TL_{\nu\lambda}z_\nu)} .
 \end{aligned}
 $$
-Each $z_\lambda$ uses only its eligible coordinates, so the
-minimization is compact. The sum is over ordered pairs, including
-loops. For $-1<c<q_W$ with $W(t)\le c$ for $-1\le t\le s$ we get
+Each $z_\lambda$ uses its full eligible coordinate space,
+including null directions when $Y_\lambda$ is singular.
+The infimum is finite and nonnegative. The sum is over ordered
+pairs, including loops. For $-1<c<q_W$ with $W(t)\le c$ for $-1\le t\le s$ we get
 $$
  A(n,s)\le \frac{1-c}{q_W-c}P . \tag{6}
 $$
@@ -216,7 +217,7 @@ $$
 The universal and row-dependent lower estimates on the projected
 objective apply as before. Indeed take $K=K_v$, of price $P$.
 At each $\lambda$, draw a unit eigenvector $e$ of $Y_\lambda$
-of eigenvalue $y$ with probability $y^2$, using a fixed orthonormal
+of eigenvalue $y>0$ with probability $y^2$, using a fixed orthonormal
 eigenbasis. Then $z_\lambda=e/\sqrt y$ is admissible and
 $\mathbb E z_\lambda z_\lambda^T=Y_\lambda$.
 The two factors under each square root have equal expectation,
@@ -241,26 +242,36 @@ Let
 $$
  a_\lambda=1+c+\frac{(q_W-c)N(Av)_\lambda}{(v^T A v)v_\lambda},
  \qquad
- T_\lambda(w)=\min_{z^T Y_\lambda z=1}\sum_{\nu\in S}
+ T_\lambda(w)=\inf_{z^T Y_\lambda z=1}\sum_{\nu\in S}
              w_\nu z^T L_{\lambda\nu}z .
 $$
+The function $T_\lambda$ is continuous on the closed nonnegative cone
+even when $Y_\lambda$ is singular. Upper semicontinuity follows
+from the infimum of linear functions. For lower semicontinuity
+observe that if $w_i\to w$ in this cone, then for every $0<\eta<1$
+eventually $w_i\ge(1-\eta)w$ componentwise. Use monotonicity and
+homogeneity of $T_\lambda$.
 For $\epsilon>0$ the map on the unit simplex with coordinates
 $(w_\lambda+T_\lambda(w)+\epsilon)/a_\lambda$ normalized to sum
-one is continuous and has a positive fixed point.
+one is continuous and has a positive fixed point by Brouwer.
 Let $R$ be its normalizing sum before division.
 Multiply $R a_\lambda w_\lambda=w_\lambda+T_\lambda(w)+\epsilon$
 by $v_\lambda^2/w_\lambda$ and sum. Arithmetic-geometric means
-on the two orientations of each nondiagonal pair, with the
-minimizers defining $T_\lambda(w)$, give
-$R(1+q_W)N\ge(1+q_W)N$.
+on the two orientations of each nondiagonal pair, with simultaneous
+approximating vectors for the finitely many $T_\lambda(w)$, give
+$R(1+q_W)N\ge(1+q_W)N$ after sending the approximation errors
+to zero at this fixed positive $w$.
 Take a convergent subsequence of the fixed points as $\epsilon$
 decreases to zero. Since $R\ge1$ this gives a nonzero $w\ge0$ with
 $$
  \sum_{\nu\in S} w_\nu L_{\lambda\nu}
  \succeq (a_\lambda-1) w_\lambda Y_\lambda .
 $$
-This holds on the eligible coordinates, hence also on the entire
-fiber of multiplicities since the missing rows and columns are zero.
+Indeed the scalar bound on $T_\lambda(w)$ gives the inequality
+by rescaling vectors with positive $Y_\lambda$ norm. On null
+vectors it follows from positivity. This holds on the eligible
+coordinates, hence also on the entire fiber of multiplicities
+since the missing rows and columns are zero.
 
 Now $K_w$ is positive semidefinite.
 By (5), $(W(t)-c)K_w$ is a sum of Gram kernels, including the terms

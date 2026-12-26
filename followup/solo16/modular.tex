@@ -1,0 +1,1135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A modular Fourier bound in dimension 16},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THE MODULAR FOURIER BOUND}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{ink} A modular Fourier bound for sphere packing\\[4pt]
+in dimension 16 with forbidden distances\par}
+\vspace{10pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+For unit balls in sixteen dimensions, we prove sharpness of the
+Barnes--Wall density if the squared distances between distinct centers
+belong to $[4,6],[8,10],[12,14],\ldots$. We construct an auxiliary
+function from the logarithm of the elliptic modular lambda function.
+Its physical side changes sign at every even squared radius from four
+onward. Its Fourier transform is nonnegative with double zeros at the
+integer squared radii from two onward. We then show that only finitely
+many of the intervening open intervals need to be forbidden, and that
+each can be shortened at both ends. This uses a local volume inequality
+near the equality cases, which include nonlattice packings. We classify
+periodic equality and obtain a stability estimate. The proof does not
+require computer verification. The unrestricted problem remains open.
+\end{abstract}
+
+\section{Statements}
+
+Let $Y\subset\R^{16}$ have minimum separation at least two. Write $B_t(y)$
+for the open Euclidean ball with center $y$ and radius $t$. Use the
+upper number density
+\[
+ \dens(Y)=\limsup_{t\to\infty}\ \sup_y
+ \frac{\#(Y\cap B_t(y))}{\vol(B_t)} .
+\]
+Write $\Delta(Y)=(\pi^8/8!)\dens(Y)$ for the corresponding occupied
+fraction. This convention also bounds the density with any fixed center.
+By separation, the balls meeting the boundary have a uniformly negligible
+effect. Put
+\[
+ \mathcal I=\bigcup_{m=1}^\infty [4m,4m+2].
+\]
+
+\begin{theorem}\label{th:global}
+If $|p-q|^2\in\mathcal I$ for every two distinct points of $Y$, then
+\[
+ \boxed{\displaystyle \dens(Y)\le\frac1{16},\qquad
+             \Delta(Y)\le\frac{\pi^8}{8!\,16}.}
+\]
+Barnes--Wall attains equality. Every periodic equality case has all
+squared distances even.
+\end{theorem}
+
+\begin{theorem}\label{th:main}
+There exist $D<\infty$ and $\epsilon>0$ such that the same sharp
+bound holds if
+\begin{equation}\label{eq:local}
+ 0<|p-q|\le D\quad\Longrightarrow\quad
+ \dist\bigl(|p-q|^2,\mathcal I\bigr)\le\epsilon\qquad(p,q\in Y).
+\end{equation}
+The periodic equality cases are the same as in Theorem~\ref{th:global}.
+They are exactly the configurations of Theorem~\ref{th:list} up to isometry.
+\end{theorem}
+
+In particular the only extra restrictions needed are the exclusion of
+squared distances in a finite list
+\[
+  (6+\epsilon,8-\epsilon),\quad (10+\epsilon,12-\epsilon),\quad\ldots,
+  \quad(4m+2+\epsilon,4m+4-\epsilon)
+\]
+for some integer $m$ and some $0<\epsilon<1$. The argument gives
+existence of such parameters. The theorem permits arbitrary real
+distances above this list. No assumption of periodicity enters either
+upper bound. For the equality statement \emph{periodic} means invariant
+under a full-rank lattice of translations. Removing even one site
+illustrates the need for a hypothesis in the classification of equality.
+
+\paragraph{Context and proof strategy.}
+Viazovska's proof in dimension eight \cite{via} and the result in
+dimension twenty-four \cite{ckmrv} use auxiliary functions whose
+sign conditions hold throughout the admissible range. By a result of
+Cohn and Triantafillou \cite[Theorem 1.1]{ct}, the usual two-point
+linear programming bound in dimension sixteen is strictly larger than the
+Barnes--Wall density. Gon\c{c}alves and Vedana \cite{gv} studied sharp
+packing bounds under additional distance restrictions. For results
+under a structural restriction see, for instance, Salmon \cite{salmon}.
+
+Section~\ref{sec:modular} proves Theorem~\ref{th:global} using a
+function with different zero multiplicities in space and frequency.
+The log term supplies a second finite difference in one variable and
+an antisymmetry in the other. The signs are obtained from two positive
+Laplace kernels. Sections~\ref{sec:list}--\ref{sec:local} classify
+periodic equality, prove rigidity, and establish a local volume estimate
+near each equality pattern. The local argument develops the construction
+of \cite{local}. Finally Section~\ref{sec:glue} uses a smooth signed
+square root of the Fourier transform to join the estimates. The
+localization error is bounded relative to the amount of deviation from
+equality, even when the deviation per unit volume is arbitrarily small.
+This proves Theorem~\ref{th:main} and a quantitative stability statement.
+We do not know how to remove the remaining exclusions.
+
+\section{The modular Fourier pair}\label{sec:modular}
+
+Use the Fourier kernel $e^{-2\pi i x\cdot y}$. In evaluating a radial
+function the argument can denote a radius.
+
+\begin{theorem}\label{th:fourier}
+There are real radial Schwartz functions $f,g$ on $\R^{16}$ with
+$\widehat f=g$ and
+\[
+ f(0)=\frac{\pi}{2},\qquad f(\sqrt2)=\frac{\pi}{64},\qquad
+ g(0)=8\pi,\qquad g(1)=\frac{\pi}{4}.
+\]
+The function $g$ is strictly positive except for double zeros at squared
+radii $2,3,\ldots$. For $s>2$, $f(\sqrt{s})$ has the sign of
+$-\sin(\pi s/2)$, with simple zeros at $4,6,8,\ldots$.
+\end{theorem}
+
+We give the construction and proof together. The normalization of the
+two radial variables reflects the minimum squared lengths of Barnes--Wall
+and its dual.
+
+\subsection{Theta identities}
+
+We recall the standard theta identities in the normalization of \cite{dlmf}. In the upper half-plane put $q=e^{\pi i z}$ and
+\[
+ a=\theta_2(z)^4,\qquad b=\theta_3(z)^4,\qquad c=\theta_4(z)^4=b-a ,
+\]
+where the theta sums have terms $q^{(n+1/2)^2},q^{n^2},(-1)^n q^{n^2}$ respectively, with $n$ ranging over $\mathbb Z$. All three fourth powers are nonzero by the Jacobi products. Put $\ell=\log(a/b)$, using the holomorphic branch real on the positive imaginary axis. The theta transformation laws give
+\[
+ (a,b,c)(z+1)=(-a,c,b)(z),\qquad
+ (a,b,c)(-1/z)=-z^2(c,b,a)(z).
+\]
+In particular $\ell(z+2)=\ell(z)+2\pi i$ by the expansion at infinity. For $V z=z/(1-z)$ one has
+\[
+ (a,b,c)(Vz)=(1-z)^2(b,a,-c)(z),\qquad
+ \ell(Vz)=-\ell(z).
+\]
+Indeed $V=STS^{-1}$ for $S z=-1/z$, $T z=z+1$. The sum of the two logarithms is a constant multiple of $2\pi i$. It tends to zero as $z=it$ tends to zero because $\ell(Sw)=\log(c(w)/b(w))$ with the branch tending to zero at infinity, and $V(Sw)=S(w+1)$.
+
+Use
+\[
+ \Phi=\frac{a+b}{abc^2},\qquad
+ \psi=-\Phi\ell-\frac{2}{abc}.
+\]
+The two identities that will control the contour are
+\begin{equation}\label{eq:M1}
+\psi(z+2)=\psi(z)-2\pi i\Phi(z),\qquad
+ (1-z)^6\psi(Vz)=-\psi(z).
+\end{equation}
+In particular $\psi(z+2)+\psi(z-2)-2\psi(z)=0$.
+
+At $z=it$, $t>0$, this $\psi$ is positive. In fact $0<a/b<1$ and
+$-\log x>2(1-x)/(1+x)$ for $0<x<1$ by differentiation. As $t\to0$, $\psi(it)=O(t^6 e^{-\pi/t})$. To see this, use $S$ and note that
+\begin{equation}\label{eq:M2}
+C(w)=w^6\psi(-1/w)=\frac{(b+c)\log(c/b)+2a}{bca^2}=O(q)
+ \qquad(\operatorname{Im}w\to\infty),
+\end{equation}
+where the numerator vanishes to third order in $a/b$. The estimate is uniform for bounded real parts.
+
+Write $L=\log16$. As $t\to\infty$ we have
+\begin{equation}\label{eq:M3}
+\psi(it)=\frac{e^{\pi t}}{16}(\pi t-L-2)+2(\pi t-L)+\frac12
+             +O((1+t)e^{-\pi t}).
+\end{equation}
+This follows from $a=16q+64q^3+O(q^5)$ and $b,c=1\pm8q+24q^2+O(q^3)$ with the indicated signs.
+
+\subsection{Frequency side}
+
+Along paths with vertical approach to the initial cusps, put
+\begin{equation}\label{eq:M4}
+g(\sqrt{s})=i\left(
+ \int_2^i\psi(z-2)e^{\pi i s z}\,dz+
+ \int_{-2}^i\psi(z+2)e^{\pi i s z}\,dz-
+ 2\int_0^i\psi(z)e^{\pi i s z}\,dz\right).
+\end{equation}
+By \eqref{eq:M2} these Gaussian integrals define a radial Schwartz function. Every Schwartz seminorm of the Gaussian grows at most polynomially in $1/\operatorname{Im} z$ along the initial vertical paths. The endpoint $i$ may be replaced by any common point by \eqref{eq:M1}.
+
+For $s>1$ take it to $i\infty$. The horizontal joins disappear by \eqref{eq:M3} and its expansion in a bounded strip. Consequently
+\begin{equation}\label{eq:M5}
+g(\sqrt{s})=4\sin^2(\pi s)\int_0^\infty \psi(it)e^{-\pi st}\,dt .
+\end{equation}
+To continue past 1, subtract the first term of \eqref{eq:M3} from the integrand before the exponential factor and add its transform
+\[
+ \frac1{16\pi}\left(\frac1{(s-1)^2}-\frac{L+2}{s-1}\right).
+\]
+The new integral converges for $s>0$. This formula after multiplication by the sine square agrees with \eqref{eq:M4} by analytic continuation. It gives $g(1)=\pi/4$. The linear term $2\pi t$ in \eqref{eq:M3} gives $g(0)=8\pi$.
+
+For $0<s<1$ the displayed rational term is positive. The subtracted integrand is positive as well. If $\pi t\le L+2$ this follows from $\psi(it)>0$. Otherwise use the Jacobi products, here at $0<q=e^{-\pi t}<1$, to obtain
+\[
+ \frac{a}{b}=16q\prod_{m\ge1}
+    \left(\frac{1+q^{2m}}{1+q^{2m-1}}\right)^8<16q,\qquad
+ \frac{ac^2}{16q}=\prod_{m\ge1}
+    (1-q^{2m})^{12}(1+q^{2m})^8(1-q^{2m-1})^{16}<1 .
+\]
+Thus $\Phi>1/(16q)$ and
+$\psi=\Phi(-\ell-2c/(a+b))>(\pi t-L-2)/(16q)$.
+This proves all assertions on $g$.
+
+\subsection{Physical side}
+
+Take $f=\widehat g$. Fourier inversion gives $\widehat f=g$. The Gaussian transform in dimension 16 replaces $z$ by $-1/z$ with prefactor $z^{-8}$. With $w=-1/z$, the transformed differentials in \eqref{eq:M4} have functions
+\[
+ A(w)=w^6\psi(-1/w-2),\qquad B(w)=w^6\psi(-1/w+2),\qquad
+ C(w)=w^6\psi(-1/w).
+\]
+Their initial endpoints are $-1/2,1/2,i\infty$ respectively. We have $A+B=2C$ and
+\begin{equation}\label{eq:M6}
+A(w-1)=-B(w).
+\end{equation}
+Indeed for $z=2-1/w$ one has $Vz=-1/(w-1)-2$ and $1-z=(1-w)/w$. Apply the second identity of \eqref{eq:M1}. The paths from $\pm1/2$ may be made vertical at the start. In the original variable this changes vertical approaches at $\pm2$ by horizontal errors of order the square of the height, on which the cusp estimate \eqref{eq:M2} still holds after translation. Thus the connecting integrals vanish.
+
+For $\operatorname{Im}w\to\infty$ in a bounded strip,
+\[
+ w^6\Phi(-1/w)=-\frac{b+c}{bca^2}
+ =-\frac{1}{128q^2}-\frac14+O(q^2).
+\]
+As $B=C-2\pi i w^6\Phi(-1/w)$, \eqref{eq:M2} gives
+\begin{equation}\label{eq:M7}
+K(t)=i B(1/2+it)=\frac{\pi}{64}e^{2\pi t}-\frac{\pi}{2}+O(e^{-\pi t})
+ \quad(t\to\infty).
+\end{equation}
+For $s>2$ move the common endpoint to $i\infty$ as before. The integral with $C$ disappears. The other two combine by \eqref{eq:M6} to give
+\begin{equation}\label{eq:M8}
+f(\sqrt{s})=-2\sin(\pi s/2)\int_0^\infty K(t)e^{-\pi st}\,dt.
+\end{equation}
+Continuing by subtracting the first two terms of \eqref{eq:M7}, the integral has polar part $1/(64(s-2))-1/(2s)$, giving $f(\sqrt2)=\pi/64$ and $f(0)=\pi/2$.
+
+To check the sign, take $w=1/2+it$, $z=2-1/w$, and $w'=-1/z=-1/2+i/(4t)$. Then $B(w)=(2it)^6 C(w')$ by \eqref{eq:M2}. At $w'$ the theta powers have
+\[
+ b=U-iV_0,\qquad c=U+iV_0,\qquad a=-2iV_0
+\]
+with $U,V_0$ real and $V_0>0$. Indeed the first two series are conjugates, and $a$ is nonvanishing with negative imaginary part at high imaginary argument on this line. Put $\alpha=\arg(U+iV_0)\in(0,\pi)$. By continuity from the cusp, $\log(c/b)=2i\alpha$ on this entire vertical line. Substitution gives
+\[
+ K(t)=64t^6\frac{V_0-U\alpha}{V_0^2(U^2+V_0^2)}>0 .
+\]
+When $U\le0$ positivity is immediate. Otherwise it follows from $\tan\alpha>\alpha$. This proves \eqref{eq:M8} with strictly positive Laplace kernel and completes Theorem~\ref{th:fourier}.
+
+\subsection{Density and equality}
+
+For a finite set of centers in $B_R(y)$ let $\nu$ be their counting measure, of mass $N$, and $\sigma$ be volume measure on $B_{R+\sqrt R}(y)$. The form
+\[
+  [\mu,\eta]=\iint f(x-z)\,d\mu(x)\,d\eta(z)
+\]
+is positive semidefinite by $g\ge0$. Since all permitted off-diagonal terms are nonpositive, $[\nu,\nu]\le N f(0)$. Also
+$[\nu,\sigma]=N(g(0)+o(1))$ by the tail of $f$, and
+$[\sigma,\sigma]=\operatorname{vol}(B_{R+\sqrt R})(g(0)+o(1))$ by dominated convergence applied to ball overlaps. The errors are uniform in the center. Cauchy--Schwarz gives upper number density at most $f(0)/g(0)=1/16$. This avoids periodization across gaps in the distance condition.
+
+In the periodic case Poisson summation gives the same bound, and equality forces every off-diagonal term to vanish. Hence all squared distances are even. The equality patterns of Section~\ref{sec:list} all meet the interval condition.
+
+\paragraph{Attainment.}
+Write $D_n=\{z\in\Z^n:\sum z_j\in 2\Z\}$. Label the 16 coordinates by
+$\F_2^4$ and let $C$ be the 32 binary words obtained by evaluating all
+affine linear functions on those labels. One description of the Barnes--Wall
+construction is
+\[
+  \sqrt2\bigcup_{c\in C}(D_{16}+c/2).
+\]
+The word differences modulo two have weights $0,8,16$. Before scaling, a
+difference has either all integral coordinates or 8 or 16 half-odd-integral
+coordinates. Its squared norm is integral, and at least two when nonzero.
+The 32 translates are distinct, and the density in number after scaling
+is $(32/2)2^{-8}=1/16$. The union is closed under addition since any two
+words in $C$ have even intersection, and doubled word shifts are in $D_{16}$.
+This proves attainment and completes Theorem~\ref{th:global}.
+
+\section{Equality patterns}\label{sec:list}
+
+Write $D_n^+=D_n\cup(h_n+D_n)$ with
+$h_n=(1/2,\ldots,1/2)$ and $n=8$ or 16. In particular $E_8=D_8^+$.
+Let $M$ denote either $D_{16}^+$ or $E_8\oplus E_8$. Both are even of
+covolume one. In $D_{16}^+$ the roots are the signed two-coordinate
+vectors $\pm e_i\pm e_j$, $i<j$. In $E_8$ these and the all-half sign
+vectors with an even number of minus signs are the roots. There are 480
+roots in each $M$.
+
+\begin{theorem}\label{th:list}
+Up to isometry the following finite list gives all periodic equality
+cases of Theorem~\ref{th:global}.
+\begin{enumerate}
+\item In $D_{16}^+$ choose two sets of 2048 even binary words of length 16
+and minimum Hamming distance four. In $D_{16}$ take all integer lifts
+modulo two of the first set. In $h_{16}+D_{16}$ take the translate by
+$h_{16}$ of all lifts of the second set. The choices are independent.
+\item In $E_8\oplus E_8$ use an array on $(E_8/2E_8)^2$, marking entries
+occupied or vacant. Take all lifts of occupied entries. Require that an
+occupied entry have no occupied root neighbors. At a vacant entry
+require 16 occupied root neighbors in its row and 16 in its column,
+counting all signed root steps with multiplicity.
+\end{enumerate}
+Every listed $X$ is periodic under $2M$ and invariant under inversion
+about each of its sites. Every vacancy of $M$ has 32 occupied root
+neighbors, forming a regular cross polytope.
+\end{theorem}
+
+We give details, including the reduction to the two ambient lattices, to
+avoid relying on a classification theorem.
+
+\subsection{Saturated sites and a frame}
+
+A lattice $L$ in its real span is \emph{even} if $|x|^2\in2\Z$ on $L$.
+Its pairings are integral by polarization. Its \emph{roots} have squared
+norm two. A root frame in dimension sixteen consists of sixteen mutually
+orthogonal roots.
+
+Normalize $k=f/f(0)$, so $k(0)=1$, $\widehat k(0)=16$,
+$k(\sqrt2)=1/32$. If $X$ is a periodic equality case, then
+\begin{equation}\label{eq:constant}
+                  k*\mu_X=1,\qquad \mu_X=\sum_{p\in X}\delta_p .
+\end{equation}
+Indeed, writing $P$ for any full period lattice and $X_0$ for the
+points in a period cell, Poisson summation gives
+\[
+ \frac1{|X_0|}\sum_{p\in X_0}\sum_{q\in X}k(p-q)
+ =\frac{1}{|X_0|\cov(P)}
+   \sum_{\xi\in P^*}\widehat k(\xi)
+   \left|\sum_{p\in X_0} e^{2\pi i \xi\cdot p}\right|^2.
+\]
+At equality the left side is one and the term at zero accounts for all
+of it. Thus each nonconstant coefficient of $k*\mu_X$ vanishes and its
+constant coefficient is one.
+
+We show slightly more. Suppose $X$ has all squared distances even and
+satisfies \eqref{eq:constant}, without assuming periodicity. Its affine
+span must be full since otherwise the convolution tends to zero in
+a perpendicular direction by separation and rapid decay.
+Translate one of its points to the origin and form the integer span
+$L$ of $X$. Polarization gives integral pairings between the generators.
+Thus $L$ is even and is contained in the dual of the lattice on any
+sixteen independent generators, so it is discrete. For every $z\in L$
+we obtain
+\begin{equation}\label{eq:occupancy}
+ \ones_X(z)+\frac1{32}\sum_{\alpha\in L,\ |\alpha|^2=2}
+          \ones_X(z+\alpha)=1 .
+\end{equation}
+This holds in \emph{any} containing even lattice, since all other even
+shells of $k$ vanish.
+
+At a vacancy the occupied root vectors, normalized to unit length
+$v_1,\ldots,v_m$, have Gram matrix $G$ with off-diagonal entries in
+$[-1,0]$ by separation. The rank bound gives
+\[
+ \frac{m^2}{16}\le \Tr(G^2)=m+\sum_{i\ne j}G_{ij}^2
+ \le m-\sum_{i\ne j}G_{ij}
+ =2m-\left|\sum_i v_i\right|^2\le2m .
+\]
+Here $m=32$ by \eqref{eq:occupancy}, so every off-diagonal entry is
+zero or minus one. The vectors occupy at most sixteen orthogonal axes,
+and hence form sixteen pairs of opposites.
+
+Without roots we have $X=L$. With roots, $p+\alpha$ is vacant for
+every $p\in X$ and every root $\alpha$, so there is a frame and
+$p+2\alpha\in X$ by antipodality. Thus the doubled roots give periods
+of full rank. Either way $X$ is periodic and \eqref{eq:constant} gives
+number density $1/16$ by averaging. In the rootless case
+$\cov(L)=16$.
+
+In the rootless case we can adjoin a vector to $L$ to obtain an even
+overlattice of index two. In fact $L^*/L$ has order 256. If some element
+$z+L$ has order $2^a\ge8$, the class of $2^{a-1}z$ has order two and
+even norm squared, since $2^a|z|^2$ is integral. Otherwise the exponent
+is at most four, so the two-torsion space has dimension at least four
+over $\F_2$. On this space squared norm modulo one is additive with
+values in $\{0,1/2\}$ because twice each pairing is integral. On its
+kernel, of dimension at least three, squared norm modulo two is a quadratic
+form. It has a nonzero zero. If all nonzero values were one, its polar
+form would pair a fixed basis vector to one with each of two other
+basis vectors and also with their sum, a contradiction. Adjoin a
+representative of the resulting class. The new even lattice has covolume
+eight. The new sites are vacant, so \eqref{eq:occupancy} gives a root
+frame in this larger lattice.
+
+In coordinates of a frame $\sqrt2 e_j$ the lattice lies between
+$\sqrt2\Z^{16}$ and its dual. It has the form
+$(C+2\Z^{16})/\sqrt2$ for a binary linear code $C$ with all weights
+divisible by four. Such a code is self-orthogonal since pairwise
+intersections have even size. It extends to a code of the same kind
+of dimension eight. To see this, fix a doubly even self-dual code $H$
+of dimension eight, for instance the direct sum of two codes of affine
+functions on $\F_2^3$. For $\dim C<8$,
+\[
+ \dim(H\cap C^\perp)=8-\dim C+\dim(C\cap H)>\dim(C\cap H).
+\]
+Adding a word in $H\cap C^\perp$ outside $C$ preserves double evenness.
+Iterate. We now have a self-dual code and a containing even unimodular
+lattice with a frame. Averaging \eqref{eq:occupancy} in this lattice
+of covolume one gives $(1+R/32)/16=1$, where $R$ denotes its root count.
+Thus $R=480$.
+
+\subsection{Identifying the unimodular lattice}
+Call the supports of weight-four words tetrads. There are 28 of them,
+since the roots are the 32 frame vectors with signs and the 16 sign
+choices on each tetrad divided by $\sqrt2$. Two distinct tetrads meet in
+zero or two coordinates by self-orthogonality. For a fixed coordinate $i$,
+the tetrads through $i$ give triples after $i$ is deleted. Distinct triples
+meet in exactly one coordinate. If all triples contain one fixed coordinate
+$j$, the remaining pairs are disjoint, giving at most seven triples.
+Otherwise each coordinate occurring in a triple occurs at most three times.
+Indeed a triple avoiding that coordinate must meet all triples containing
+it in different places. Each triple can thus meet at most six others.
+Again there are at most seven triples. The incidence total $28\cdot4$
+forces exactly seven at each coordinate.
+
+Suppose first every $i$ has a common mate $j$. This relation is symmetric
+by the count seven and gives a partition into eight pairs. The tetrads are
+precisely all unions of two pairs.
+In the other case, at a coordinate without a mate all the points of its
+seven triples have degree three by the equality count. There are then seven
+such points. Together with $i$ they form a block of eight. The tetrads
+through $i$ span a code on that block of dimension at least four, since
+there are at least seven words with bit $i$ equal to one. Self-orthogonality
+bounds its dimension by four. It is self-dual on its support, so the full
+code splits as its direct sum with a doubly even self-dual code on the
+other eight coordinates. On either eight-coordinate block, the same
+incidence property holds since a tetrad cannot cross between the blocks.
+For any two fixed coordinates there are three tetrads containing both,
+by the triple calculation (a common mate would require 16 coordinates).
+Their remaining pairs partition the other six positions. Together with
+the fixed pair these give four pairs, and all unions of two pairs are
+tetrads by addition.
+
+In either case we have blocks of $2m$ coordinates with $m=8$ or $4$,
+and all unions of two pairs in each block. The repeated-pair words
+with an even number of pairs of ones form a subcode of dimension $m-1$.
+A word outside it must select one coordinate per pair, since every pair
+has the same parity by orthogonality and an even-parity word would already
+belong to the subcode. Swap coordinates in the pairs to choose the first
+coordinate each time. Under the orthogonal map
+$(x,y)\mapsto (x+y,x-y)/\sqrt2$ on each pair, the scaled lifts of the
+subcode give $D_{2m}$. Indeed a repeated bit specifies the parity of the
+sum of the two resulting integer coordinates, and all such lifts occur.
+The additional word adds $h_{2m}$. This proves the claimed alternatives
+for $M$.
+
+\subsection{Reading off the patterns}
+In $D_{16}^+$ each of the two cosets has occupied fraction $1/16$ by
+averaging \eqref{eq:occupancy} separately, with periods $2D_{16}$.
+Subtract its coset origin and reduce modulo two. Each even binary word
+has two lift classes modulo $2D_{16}$, distinguished by the parity of
+the sum of the correction after dividing the even difference by two.
+If two words differ in exactly two positions, every pair of lift classes
+admits representatives differing by a root. Indeed either sign at a
+differing coordinate is available and changing it switches the target
+lift class. Occupied words thus have minimum distance four. The 16 odd
+neighbors of each word in the binary cube are disjoint from the neighbors
+of all other occupied words. There are $2^{15}$ odd words, hence at most
+2048 occupied words. The required fraction among $2^{16}$ classes per
+coset forces 2048 words and both lifts of each.
+
+Conversely these codes give the required separation, since the two
+cosets are at squared distance at least $16/4=4$ and the integer lifts
+have minimum squared distance four. Each odd word has exactly one code
+neighbor. The adjacency operator of the binary cube therefore sends the
+indicator of each code to the indicator of the odd words. Its Walsh
+characters indexed by $S\subset\{1,\ldots,16\}$ have eigenvalue
+$16-2|S|$, so the Fourier support of a code indicator has weights
+$0,8,16$ only. In particular each code is closed under complementation,
+and the sign vectors of its words have zero mean and identity second
+moment. Since the all-ones vector and $2\Z^{16}$ are periods, all of
+$2M$ consists of periods.
+
+For $E_8\oplus E_8$ the roots generate the lattice, so $2M$ again consists
+of periods. A frame at a vacancy has eight axes in each factor.
+The stated array conditions are therefore necessary and sufficient for
+equality in \eqref{eq:occupancy}, which gives density $1/16$ by averaging. Every row and column has an occupied entry. In both cases,
+$-x\equiv x\bmod 2M$ for $x\in M$, proving inversion symmetry. This
+finishes Theorem~\ref{th:list}.
+
+\paragraph{A nonlattice equality case.}
+Take for the first code the binary words $(x_a)_{a\in\F_2^4}$ satisfying
+$\sum x_a=0$ and $\sum x_a a=0$. These five independent checks exclude
+weight two. For the second code transpose two coordinates of the first.
+It is distinct since a word supported on an affine plane through just one
+of the transposed labels leaves the code upon transposition. The resulting
+set contains both $0$ and $h_{16}$ but translation by $h_{16}$ fails to
+preserve it. Thus it is not a lattice.
+
+\section{Rigidity of the equality patterns}\label{sec:rigid}
+
+Call any configuration in Theorem~\ref{th:list} a \emph{reference}. We
+allow all isometric copies of each. In coordinates in which $X\subset M$,
+take the period lattice $P=2M$. For a field $u:X\to\R^{16}$ set
+\[
+  D_{pq}(u)=2(q-p)\cdot(u(q)-u(p)).
+\]
+This is the derivative of squared distance. An unordered pair of sites
+at distance two is called a contact.
+
+\begin{prop}\label{prop:motion}
+If $D_{pq}(u)=0$ for every contact, then $u(x)=Ax+b$ with $A$ skew.
+There is no growth condition on $u$. In addition, there are strictly
+positive, periodic contact weights $\sigma_{pq}$ such that, on every
+field $u(x)=Ax+v(x)$ with $v$ periodic under $P$,
+\begin{equation}\label{eq:stress}
+ \sum_{\{p,q\}\bmod P}\sigma_{pq}D_{pq}(u)=\Tr A ,
+\end{equation}
+where the sum uses one contact per translation orbit.
+\end{prop}
+
+\subsection{Extending through vacant sites}
+
+At a vacancy $y$ the occupied root neighbors have the form $y\pm v_i$
+with $v_i/\sqrt2$ an orthonormal basis. All pairs except opposites are
+in contact. Their velocities agree with a single infinitesimal isometry.
+Indeed, writing these velocities as $a_i\pm b_i$ in the corresponding
+orthonormal coordinates, compare coefficients of the independent signs
+in the contact equations for $i\ne j$. This gives
+\[
+  e_i\cdot b_i+e_j\cdot b_j=0,\qquad
+  e_i\cdot(a_i-a_j)=e_j\cdot(a_i-a_j)=0,\qquad
+  e_i\cdot b_j+e_j\cdot b_i=0.
+\]
+Thus all diagonal entries vanish, the $a_i$ are equal and the columns
+$b_i$ form a skew matrix. Define $u(y)$ by the common average on an
+opposite pair. This agrees with the infinitesimal isometry at the center.
+
+The extended field on $M$ preserves all root steps to first order. This
+is immediate for an edge from a vacancy to an occupied point.
+For two vacancies $y,y+w$ with $w$ a root, $w$ is not among the $\pm v_i$.
+The inner products with the frame are consequently $0,\pm1$. Exactly four
+are nonzero by Parseval. The four signed vectors $v$ with $w\cdot v=1$
+give occupied neighbors $y+v$ common to the vacancies. Their vector sum
+relative to $y$ is $2w$. The two infinitesimal isometries therefore agree
+at the midpoint, by averaging the velocities of the four neighbors.
+Since an infinitesimal isometry has zero length derivative along $w$,
+the extension preserves this root step as well. The extension respects
+periodic and affine-plus-periodic transformation laws.
+
+\subsection{An elementary root-lattice lemma}
+
+\begin{lemma}\label{lem:rootmotion}
+On $D_{16}$ and on $E_8$, a field preserving the root steps to first
+order is an infinitesimal isometry.
+\end{lemma}
+
+\begin{proof}
+Write $\Delta_a u(x)=u(x+a)-u(x)$. Fix a root $\alpha$. For each root
+$\beta$ with $\alpha\cdot\beta=\pm1$, the translates of the lattice on
+$\alpha,\beta$ are planar triangular grids. The projection of the motion
+to that plane agrees with an infinitesimal planar isometry on each grid.
+Indeed every triangular face has this property by its three edge equations,
+and neighboring faces share an edge. Two planar infinitesimal isometries
+agreeing at two distinct points coincide. All faces are connected by
+such adjacencies. Thus $\beta\cdot\Delta_\alpha^2u=0$.
+
+The roots $\beta$ just used span the whole space. For
+$\alpha=e_1+e_2$ use $e_1\pm e_j$ and $e_2\pm e_j$ with $j\ge3$.
+The same reasoning works with signs and permuted coordinates. For a
+half-integral root of $E_8$ take the two-coordinate roots with both
+signs agreeing with $\alpha$. Consequently $\Delta_\alpha^2u=0$ for
+every root.
+
+For roots $\alpha,\beta$ with product $-1$, their sum is a root and
+\[
+  0=\Delta_{\alpha+\beta}^2u
+   =(\Delta_\alpha+\Delta_\beta+\Delta_\alpha\Delta_\beta)^2u
+   =2\Delta_\alpha\Delta_\beta u.
+\]
+Changing a sign gives the same conclusion for product one since
+$\Delta_{-\beta}$ is a translate of $-\Delta_\beta$. For orthogonal roots
+choose a root $\gamma$ with inner products of magnitude one with both.
+For two integral roots use one index of each if the supports are disjoint,
+or a common index and an outside index otherwise. With one half-integral
+root use a coordinate of the integral support and an outside coordinate,
+matching both signs of the half-integral root. With two half-integral
+roots use two coordinates where their signs agree. After sign changes
+$\alpha\cdot\gamma=\beta\cdot\gamma=-1$. Applying the previous case to
+$\alpha+\gamma$ and $\beta$ gives $\Delta_\alpha\Delta_\beta u=0$,
+since $\Delta_\gamma\Delta_\beta u=0$.
+This also holds for proportional roots. Roots generate each lattice,
+so all first differences along roots are constant. The field is affine.
+The equations on $e_i\pm e_j$ make its linear part skew.
+\end{proof}
+
+\subsection{The two components or factors}
+
+For $D_{16}^+$, the root graph has two components. By the lemma the motion
+on each is an infinitesimal isometry. At any occupied point, the vectors
+to contacts in the opposite coset are the 2048 half-sign vectors specified
+by the other binary code, with fixed coordinate sign changes. They have
+positive definite second moment by the Walsh calculation, so they span.
+For a cross contact with vector $w$ from $x$, the second infinitesimal
+isometry has the same component along $w$ at $x+w$ as at $x$. Thus the
+two motions agree at $x$, and hence on an affinely spanning set of sites.
+This proves the claim in this case.
+
+Now take $M=E_8\oplus E_8$ with coordinates $(a,b)$. By the lemma applied
+on slices, the first velocity $u_1(a,b)$ is affine in $a$ with skew linear
+part for each fixed $b$, and the second $u_2(a,b)$ has the analogous
+property in $b$. We use root equations on $M$ and contact equations on $X$.
+
+Suppose first $u_2=0$. Fix $b$ and a root $\beta$ in the second factor.
+For any occupied $(a,b)$ the vacancy $(a,b+\beta)$ has a frame of occupied
+neighbors in the first factor. For those roots $\alpha$ we have contacts
+from $(a,b)$ to $(a+\alpha,b+\beta)$. Therefore
+\[
+  \alpha\cdot\big(u_1(a,b+\beta)-u_1(a,b)\big)=0 ,
+\]
+using also the root step $\alpha$ in the slice at $b+\beta$.
+The frame spans, so $u_1(a,b+\beta)=u_1(a,b)$. For fixed $b$ the occupied
+values of $a$ span affinely since the row is nonempty and all doubled
+lattice vectors are periods. Thus the two affine fields agree throughout
+the slice. Roots generate $E_8$, so $u_1$ is independent of $b$. The
+inference with the factors interchanged also holds.
+
+Now take a general motion. For a doubled period $t$ in the second factor,
+$\Delta_t^2u$ still obeys the equations and has second component zero.
+The preceding argument gives $\Delta_t^3u=0$. We obtain the same
+third-difference equations in the first factor. Hence the field is polynomial
+on each coset of $P$, by interpolation in each basis direction of $P$ and
+the two-sided finite-difference recurrence.
+
+We check the affine-plus-periodic case explicitly. By slice rigidity its
+form is
+\[
+ \begin{split}
+ u_1(a,b)&=A_{11}a+A_{12}b+c(b),\\
+ u_2(a,b)&=A_{21}a+A_{22}b+d(a)
+ \end{split}
+\]
+with $A_{11}$ and $A_{22}$ skew and $c,d$ periodic under the respective
+doubled factor lattices. Indeed the restriction to any one slice is affine
+and a periodic affine function is constant. Fix an occupied $(a,b)$ and
+any root $\alpha$ of the first factor. The vacancy $(a+\alpha,b)$ has a
+frame of occupied neighbors in the second factor, with steps $\beta$.
+For each such $\beta$ all four signed steps $(s\alpha,t\beta)$ to contacts
+occur, since $2M$ consists of periods. Their equations are
+\[
+ st\,\alpha\cdot(A_{12}+A_{21}^T)\beta
+ +s\,\alpha\cdot(c(b+\beta)-c(b))
+ +t\,\beta\cdot(d(a+\alpha)-d(a))=0,\qquad s,t=\pm1 .
+\]
+Equating coefficients and using the frame gives $A_{12}+A_{21}^T=0$
+and $d(a+\alpha)=d(a)$. Every $a$ has an occupied site. Interchanging
+the factors proves constancy of $c$ as well.
+
+If a motion is affine on each period coset, all its first differences
+along periods are periodic motions. The preceding case with zero linear
+part makes them constant. Thus the motion is affine plus periodic, which
+we have just handled. If the maximum polynomial degree over the cosets is
+greater than one, taking suitable differences gives a motion of degree
+exactly two. Each first difference $\Delta_t u$ for a basis period $t$
+then has the form $B_t x+c_t$ with $B_t$ skew. Commutation gives
+$B_t s=B_s t$. On basis triples $(t,s,v)$, the scalar $(B_t s)\cdot v$
+is symmetric in the first two arguments and antisymmetric in the last
+two. These relations force it to be zero by cycling the transpositions.
+Thus all second differences vanish, a contradiction. This proves the
+rigidity assertion of Proposition~\ref{prop:motion}.
+
+\subsection{Positive contact weights}
+Give each edge of the occupied cross polytope at each vacancy weight one,
+adding contributions. At an occupied $p$, the contribution to the sum of
+incident vectors from the vacancy $p+\alpha$ is $30\alpha$, since the
+other 30 nonopposite vertices have centroid the vacancy. All 480 roots
+occur, so the incident vectors balance. The sum of the edge dyads in
+a cross polytope is a positive scalar multiple of the identity by signed
+permutation symmetry.
+
+Every contact whose vector is a sum of two roots is covered, since the
+intermediate site is vacant. Integral vectors of squared norm four in
+$D_{16}$ or $E_8$ are double axes or signed four-support vectors, all sums
+of two roots. A half-integral vector of squared norm four in $E_8$ has
+one coordinate of magnitude $3/2$ and seven of magnitude $1/2$. Subtract
+the integral root with matching signs on the large and one small coordinate,
+leaving another root. Contacts with nonzero components in both factors of
+$E_8\oplus E_8$ are already sums of two roots.
+
+The remaining contacts, between cosets of $D_{16}^+$, each receive weight
+one. The Walsh calculation gives zero incident sum and isotropic second
+moment for them. The resulting strictly positive weights are periodic.
+In the weighted sum of contact derivatives over a period, balance eliminates
+the periodic displacements and the total dyad sum gives a positive multiple
+of $\Tr A$. Rescaling proves \eqref{eq:stress}.
+
+\section{A volume identity near the equality patterns}\label{sec:local}
+
+Set $V=16$. Fix a nonnegative smooth radial probability bump $\eta$
+supported in $B_1$. For any separated set $Y$ let $\mu_Y$ be its counting
+measure and define the smooth function
+\[
+  f_Y=1-V\eta*\mu_Y .
+\]
+This notation for a local density deficit is separate from the Fourier
+function in Theorem~\ref{th:fourier}. Write $\cP$ for the compact set of
+all isometric copies of the reference patterns. Compactness in the local
+topology follows from periodicity and finiteness of the list up to isometry.
+
+On neighborhoods with a \emph{full match}, the points of $Y$ and of an
+isometric copy of a reference are in two-sided correspondence with uniformly
+small positional errors. We take an extra unit of margin at the boundary:
+a matching of points within the enlarged ball must include all points of
+both sets in the stated ball. This avoids any requirement that sites
+remain inside a hard cutoff under perturbation.
+
+\begin{prop}\label{prop:local}
+There are a fixed finite radius and a positive matching tolerance giving
+the following local rule. Wherever the enlarged neighborhoods admit full
+matches, there are bounded smooth fields $a_Y,F_Y$ on the interior with
+\begin{equation}\label{eq:localid}
+ f_Y=a_Y+\divg F_Y,\qquad a_Y\ge0 .
+\end{equation}
+The rule is isometry-equivariant and uses only the fixed neighborhoods.
+At exact references $a_X=0$, and $F_X$ is periodic of mean zero. On
+approaching a reference in the local topology $F_Y$ and its first
+derivatives converge uniformly on compact interiors. If the rule applies
+everywhere on a periodic $Y$, then $\dens(Y)\le1/V$ and equality requires
+a reference.
+\end{prop}
+
+We justify the finite neighborhoods and the pointwise estimate.
+We need the rule only where the full match holds. Section~\ref{sec:glue}
+will deal with all other regions.
+
+\subsection{Finite identities on the reference}
+
+A \emph{row} on velocity fields is a linear functional depending on
+finitely many sites. Every row killing the infinitesimal isometries
+is a finite linear combination of contact rows $D_{pq}$. Indeed, if it
+were outside their span in the vector space of finite rows, a linear
+functional separating it from that span would exist by extending a
+basis. Such a functional is exactly an unrestricted velocity field.
+This contradicts Proposition~\ref{prop:motion}. Also the contact graph
+is connected, since translating just one component would give a bounded
+nonconstant infinitesimal motion.
+
+Let $l_p$ be a $P$-periodic collection of rows, each killing infinitesimal
+isometries, such that $\sum_{p\bmod P}l_p$ vanishes on affine-plus-periodic
+fields. We claim that there are finite-range periodic antisymmetric
+transfers $b_{pq}=-b_{qp}$, each a finite linear combination of contact
+rows, with $l_p=\sum_q b_{pq}$. Choose representatives $x_1,\ldots,x_m$.
+Set $b_{x_i x_1}=l_{x_i}$ for $i>1$ and extend by reverses and translation.
+This leaves the single row $l=\sum_i l_{x_i}$ to realize at $x_1$.
+
+The common kernel of the rows $D_{ab}\circ\Delta_t$ for contacts $ab$
+and basis periods $t$ consists of affine-plus-periodic fields. Indeed
+every $\Delta_t u$ must be an infinitesimal isometry. The argument
+with $B_t s=B_s t$ in Section~\ref{sec:rigid} shows it must be constant.
+The converse is immediate. The same separation argument therefore
+expresses $l$ as a finite sum of $c\circ\Delta_t$ with $c$ a contact-row
+combination. For each summand add the transfer $-c$ from $x_1$ to $x_1-t$
+and extend by translation and antisymmetry. Its contribution at $x_1$ is
+$-c(u)+c(u(\,\cdot+t))$, as required. The analogous statement for periodic
+constant site values of sum zero needs only the within-cell transfers.
+
+For equivariant data these identities can be made intrinsic by averaging
+over the symmetry group of the reference modulo $P$. There are finitely
+many cosets: the image of one site modulo $P$ and the images of a fixed
+affine basis relative to that site have finitely many possibilities by
+local finiteness. Average the pushforwards over cosets $gP$. Periodicity
+makes the choice of representative immaterial. We may choose invariant
+weights in \eqref{eq:stress} in the same way, or use the explicit weights
+there, which need only be averaged along with the entire identity.
+
+\subsection{Recognition on overlaps}
+
+Every reference has 16 mutually orthogonal periods of length $2\sqrt2$,
+obtained by doubling a root frame in $M$. The corresponding centered
+period box has radius $4\sqrt2$. Two references that coincide on a ball
+of radius nine coincide everywhere. In fact for each short period of
+the first, the second agrees with its translate on the concentric ball
+of radius $9-2\sqrt2>4\sqrt2$. This ball covers a fundamental domain
+for the second, so it has the same period. The original agreement extends
+by the common periods.
+
+Consequently any fixed finite portion of labels deep inside overlapping
+full matches is unambiguous up to symmetries for sufficiently small errors.
+For a detailed compactness argument, suppose otherwise along matches
+with errors tending to zero. Recenter, pass to converging reference copies
+and retain the same types of model sites modulo periods. The limiting
+references coincide on a ball of radius nine in the interior, hence globally.
+The limiting isometry between their underlying models is a symmetry
+after fixing one representative per isometry class. On a prescribed
+smaller bounded portion the assignments from the two identifications
+then agree exactly after this symmetry, since the sites are separated.
+This proves the assertion. We only need finitely many comparison
+radii, each fixed before the matching tolerance is imposed. All radii
+for tests centered at model sites can avoid model distances by a
+fixed margin.
+
+\subsection{Site volumes and transfers}
+Choose a nonnegative smooth radial cutoff $\phi$ on a sufficiently large
+ball, strictly positive in its interior, so that its translates by each
+reference cover with a strict margin. This is possible by periodicity and
+finiteness. In a fully matched interior put
+\[
+  w_p(x)=\frac{\phi(x-p)}{\sum_{q\in Y}\phi(x-q)},\qquad
+  U_p=\int w_p(x)\,dx .
+\]
+The definition of $U_p$ uses a neighborhood containing the support and
+all translates that can meet it. It is a smooth isometry-invariant
+function of these finite positions since the denominator is bounded
+below on the required regions. The $w_p$ form a partition of unity.
+At a reference, the sum of the $U_p$ over representatives equals the
+period volume. Add invariant constant transfers $b^0_{pq}$ as above to
+make the adjusted volume $V$ at every reference site.
+
+The sum of the first variations of the $U_p$ on $u(x)=Ax+v(x)$ with
+$v$ periodic is $\cov(P)\Tr A$. To see this, integrate the perturbed
+partition over a perturbed period cell. For the variation $x\mapsto x+t u(x)$
+the period lattice is $(I+tA)P$. The covering margin persists for small
+$t$ and the identity follows by differentiation. Use
+\eqref{eq:stress} to assign to each endpoint half the contribution of
+each edge, multiplied by $\cov(P)$. These positive combinations of
+incident derivatives have the same period sum as the first variations
+of the $U_p$. Their difference is a collection of rows of the type
+just treated. Thus by adding antisymmetric transfers we can make each
+adjusted derivative the prescribed positive combination. All weights
+and transfers can be averaged as above, preserving strict positivity.
+
+Use these last linear combinations in the transfers with the contact
+rows replaced by the corresponding actual squared openings $|p-q|^2-4$.
+Denote the transfers by $b^1_{pq}$. Their derivatives are the required
+rows. Use $S_p$ for the sum of the openings of model contacts incident to
+$p$, all of which are nonnegative by separation.
+
+Choose $J$ sufficiently large to include all positions used in these rules
+and to permit recognition on overlaps of adjacent site patches. Define
+$e_p$ to be the least maximum positional error on the full $J$-patch
+in a frame centered at $p$, minimized over orthogonal maps. Labels use
+the model radius, with the boundary convention already specified. A
+minimum exists and the value is intrinsic by recognition. Taylor expansion
+in that minimizing frame gives uniform constants $\lambda,C>0$ with
+\begin{equation}\label{eq:first}
+ U_p+\sum_q(b^0_{pq}+b^1_{pq})-V
+    \ \ge\ \lambda S_p-Ce_p^2 .
+\end{equation}
+Here and below finitely many site types and compactness of the orthogonal
+group give uniform bounds.
+
+For a second, possibly larger finite radius $J'$ and a uniform $C'>0$,
+\begin{equation}\label{eq:fit}
+ e_p\ \le\ C'\sum_{|q-p|\le J'}(S_q+e_q^2).
+\end{equation}
+To verify this, express the derivative of each squared distance within
+the $J$-patch as a finite combination of contact rows. These formulas may
+use sites outside the patch. Connect all such sites to $p$ by fixed
+contact paths, using connectivity. For consecutive sites on a path, the
+minimizing frames differ on a shared affine basis by at most the sum of
+the two errors, using consistent labels. Such a basis exists by our choice
+of $J$ and the short periods. By affine interpolation, in the frame about
+$p$ the error at every site in the finite formula is bounded by a fixed
+multiple of the sum of errors along those paths. Taylor expansion in
+that frame now expresses each squared distance change as a linear
+combination of actual contact openings up to an error bounded by a
+constant times the sum of the squared fitting errors. Choose $J'$ to
+contain the paths and the contacts in all formulas.
+
+Finally these distance changes control the fitting error itself. Fix
+an affine basis including the center. The pair distances control the
+Gram matrix of the images of the basis differences by polarization.
+The polar decomposition therefore fits the basis by an orthogonal map
+with error bounded linearly by the largest squared distance change.
+Inner products with the basis control all other positions by the same
+estimate. This proves \eqref{eq:fit}. Take all the full neighborhoods
+large enough for the finitely many paths, label comparisons, and
+$J$-patches just described.
+
+\subsection{Making the estimate pointwise}
+
+On these neighborhoods impose $e_q\le\tau$ by choosing the matching
+tolerance sufficiently small. Take $J'$ away from model distances.
+Let $N_0$ bound the number of sites in such a neighborhood, including
+the center. For $A>2CC'$ add the antisymmetric transfers
+\[
+ b^2_{pq}=A\tau(S_q-S_p)+A\tau^2(e_q-e_p)\quad (|q-p|\le J'),
+\]
+zero for more distant pairs. Choose a fixed $\tau>0$ so small that
+$\lambda-AN_0\tau\ge\lambda/2$ and $C+AN_0\tau\le2C$.
+Set $b_{pq}=b^0_{pq}+b^1_{pq}+b^2_{pq}$ and
+$A_p=U_p+\sum_q b_{pq}-V$. By \eqref{eq:first} and
+$e_p^2\le\tau e_p$,
+\[
+ \begin{split}
+ A_p &\ge \tfrac{\lambda}{2} S_p
+     +A\tau\sum_{|q-p|\le J'}(S_q+\tau e_q)-2C\tau e_p\\
+ &\ge \tfrac{\lambda}{2} S_p+(A/C'-2C)\tau e_p\ \ge\ 0 ,
+ \end{split}
+\]
+using \eqref{eq:fit}. Thus zero surplus forces $e_p=0$.
+
+\subsection{From site volumes to a smooth vector field}
+
+Let $J(y,z)$ be the vector measure on the segment from $y$ to $z$ obtained
+by pushing forward $(z-y)\,dt$ on $[0,1]$ under $t\mapsto y+t(z-y)$.
+Its distributional divergence is $\delta_y-\delta_z$. On sufficiently
+deep interiors put
+\[
+ \begin{split}
+ F_Y&=\eta*\left(
+  \sum_p\int w_p(y)J(y,p)\,dy-\tfrac12\sum_{p,q} b_{pq}J(p,q)\right),\\
+ a_Y&=\eta*\sum_p A_p\delta_p .
+ \end{split}
+\]
+The second sum in the vector field is over ordered pairs.
+The partition of unity and antisymmetry give \eqref{eq:localid} by
+taking the divergence. These formulas are local because the segments
+have bounded length. The continuity statements follow from the finite
+supports, smooth convolution, intrinsic labels, continuous fitting
+errors and strict covering margin. On a reference all $A_p=0$ and $F_X$
+is periodic. Inversion about any occupied point reverses $F_X$ by
+equivariance. Its mean is therefore zero.
+
+When the identity holds everywhere on a periodic configuration,
+integration over the period gives the claimed upper bound. Equality
+forces $A_p=0$ and hence $e_p=0$ for every site. Choose $J$ in the
+argument larger than the recognition radius plus several covering
+radii. These exactly matched site patches then agree on overlaps and
+give one reference on the whole space. Indeed the full neighborhoods
+give a uniform covering radius, and one can follow any segment by
+nearby sites whose successive exact patches overlap on radius-nine
+balls. This proves Proposition~\ref{prop:local}.
+
+\section{Localizing the Fourier argument}\label{sec:glue}
+
+Let $\mathcal P$ be the family of references as before. Define
+\[
+  D_Y(x)=\min(1,\dist(x,Y)),\qquad
+  b_R(x)=\min_{X\in\mathcal P}\sup_{|z-x|\le R}|D_Y(z)-D_X(z)|,\qquad b=b_{20}.
+\]
+Write $b(Y-x)$ interchangeably with $b(x)$. The local topology is that
+of uniform convergence of the clipped distances on compact sets, with
+the empty set represented by the constant one. The space of packings
+is compact in this topology. Indeed the clipped functions are 1-Lipschitz
+and bounded. A locally uniform subsequential limit is the clipped
+distance to its zero set by compactness of bounded closed balls and
+convergence of nearest points along subsequences whenever the limiting
+value is below one. Separation persists. In particular $b_R$ is
+continuous in this topology.
+
+\begin{theorem}\label{th:stable}
+For some $D<\infty$, $\epsilon,\kappa>0$ and $C<\infty$, every packing satisfying
+\eqref{eq:local} obeys
+\begin{equation}\label{eq:stability}
+ 16\#(Y\cap B_t(y))+\kappa\int_{B_t(y)} b(Y-x)\,dx
+   \le \vol(B_t)+ C(1+t)^{15}
+\end{equation}
+for every $y$ and $t>0$. On a period torus the inequality holds with
+no boundary error when the count and integral are taken over that torus.
+\end{theorem}
+
+\subsection{Fourier energy}
+
+Normalize $k=f/f(0)$ from Theorem~\ref{th:fourier}. Then $k(0)=1$, $\widehat k(0)=16$ and $k(\sqrt2)=1/32$. There is an even real radial Schwartz function $r$ with $r*r=k$ and $\widehat r(0)=4$. To see this, take the positive square root of $\widehat k$ up to squared radius 2. At squared radius $s>1$ take
+\[
+ -2\sin(\pi s)\left(\frac1{f(0)}
+   \int_0^\infty \psi(it)e^{-\pi st}\,dt\right)^{1/2}.
+\]
+The formulas agree on $1<s<2$. Write $L(s)$ for the Laplace transform under the square root. It decays faster than any power since $\psi(it)$ is flat at zero. Each of its derivative ratios $|L^{(j)}|/L$ is bounded on $s\ge2$. Indeed these are expectations of $(\pi t)^j$ under the normalized positive integrand, nonincreasing by the nonnegative covariance of increasing functions of $t$. Differentiation therefore also gives rapid decay for the square root.
+
+For a separated configuration $Y$ let $\mu=\sum_{p\in Y}\delta_p$, $\nu=\mu-dx/16$, and
+\[
+ u=r*\nu,\qquad h=k*\nu=k*\mu-1 .
+\]
+On a period torus use the periodic lift for all convolutions and sums over neighbors. Integrals and sums over base points use one period. Separation and Schwartz decay give uniform bounds. All exact references $X$ have $u_X=0$. Indeed the periodic Poisson bound for $k$ is an equality there, so all nonconstant Fourier coefficients of the convolved field vanish. The constant term is zero as well.
+
+Conversely, if $u=0$ everywhere, all squared distances belong to
+$\mathcal I$ and no distinct pair has $k(p-q)<0$, all squared distances
+are even and $h=r*u=0$. Hence $Y$ is a reference by the argument leading
+from \eqref{eq:constant} to Theorem~\ref{th:list}.
+
+\subsection{Local defects}
+On a period torus put $\mathcal D=\int b$. The torus can always be
+enlarged by passing to a sublattice of periods. We choose it large enough
+that all fixed bounded neighborhoods in each argument lift isometrically.
+
+Fix a sufficiently small threshold $\theta>0$ and take a maximal 1-separated set of bad points, those with $b(x)\ge\theta$. Write $B$ for its cardinality. Outside a fixed neighborhood of this maximal set, the full matches needed in Section~\ref{sec:local} hold with the required margin. Indeed if this failed for thresholds tending to zero, take a local limit on a ball containing all needed neighborhoods and a margin of 25. On its interior every radius-20 ball would agree with a reference. They glue by the radius-nine recognition argument of Section~\ref{sec:local}, a contradiction. This specifies $\theta$ and a fixed radius $J_0$.
+
+On those matched regions we have bounded local fields satisfying
+\begin{equation}\label{eq:L1}
+1-16\eta*\mu=a_Y+\operatorname{div}F_Y,\qquad
+  a_Y=\eta*\sum_p A_p\delta_p,\qquad A_p\ge c e_p \ge0.
+\end{equation}
+Here $\eta$ is a radial unit-mass bump supported in the unit ball, $e_p$ a positional fitting error on a sufficiently large fixed patch, and $c>0$. These are the fields constructed in the proof of Proposition~\ref{prop:local}. We use the construction with $J$ large enough to control $b(x)$ by $e_p$ for the nearest site $p$ in a matched interior. Such a site is within distance seven by full matching. Set $F_Y=0$ outside the chosen matched region for purposes of integration. We use its divergence only in the interior. Each reference field $F_X$ is periodic of mean zero. The field is locally Lipschitz in the matched positions with uniform constants near a reference. This follows directly from the finite formulas there. The site integrals and segment averages after smoothing depend smoothly on the positions, and a minimum over orthogonal maps of maximum positional errors is Lipschitz. The label identification is intrinsic on overlaps, and the boundaries of site tests avoid all model distances.
+
+Write $L_0=\operatorname{vol}(\text{torus})-16\#Y$, counting one period. On every periodic packing we have
+\begin{equation}\label{eq:L2}
+\mathcal D\le C (L_0+C'B).
+\end{equation}
+Indeed integrate \eqref{eq:L1} against a smooth cutoff equal to one beyond distance $J_0+4$ from the bad points and zero within distance $J_0+1$, with gradient bounded by a fixed constant. Its difference from one and its gradient are supported on volume $O(B)$. This bounds the integral of the surplus in the deeper matched region by $L_0+O(B)$. The nearest-site estimate, the upper bound on the volume assigned to each nearest site, and $A_p\ge c e_p$ bound $\int b$ on a still deeper region by a constant times that surplus. The omitted volume is $O(B)$. With no bad points use the constant cutoff one.
+
+\subsection{Estimates for convolutions}
+
+We will use
+\begin{equation}\label{eq:L3}
+\|u\|_1+\|\tau*\nu\|_1+\|\tau*F_Y\|_1\le C(\mathcal D+B),
+\end{equation}
+where $\tau$ is an even real Schwartz function with Fourier transform identically one near zero and supported in the ball of radius $1/4$. The last two convolutions vanish on the references. Each reference has an orthogonal period box of side $2\sqrt2$ and hence all nonzero frequencies have length at least $1/(2\sqrt2)$. The first convolution vanishes there by the Fourier coefficient argument for $u_X$ above.
+
+Here are details ensuring the estimates scale with the total defect even on very large tori. For $R\ge20$ we have
+\begin{equation}\label{eq:L4}
+b_R(x)\le C(1+R)\int_{B_{R+5}(x)} b(y)\,dy .
+\end{equation}
+If the integral is larger than a fixed small constant the bound is trivial. Otherwise at each point $z$ of $B_{R+2}(x)$ the error $b_{18}(z)$ is at most the average of $b$ over $B_1(z)$ by nesting of balls. It is uniformly small. For centers distance at most two apart the associated radius-18 references differ on the overlap by a rigid map close to the identity, with displacement on a radius-$R+25$ ball bounded by $C(1+R)$ times the sum of those two errors. To verify this, use the recognition and compactness argument of Section~\ref{sec:local}. Once the labels agree up to symmetry, the rigid map carrying one reference to the other moves the sites of a fixed affine basis by at most the summed errors. This follows by evaluating the two clipped distances at the first reference's sites. There is such a basis in the radius-10 interior with uniformly bounded inverse by the period box and short periods. Affine interpolation gives the asserted linear bound. Comparing the clipped functions by this rigid map gives the same bound on their difference. Chain along a straight segment from $x$ to any tested point with successive steps of length one and at most one shorter step. The unit balls about these centers have bounded overlap. The sum of the local errors is thus at most a fixed multiple of the integral in \eqref{eq:L4}, proving it with one reference at $x$.
+
+Consequently $\int b_R\le C(1+R)^{17}\mathcal D$ by Fubini, using periodic lifts even for very large $R$. For a Schwartz convolution at $x$ compare $Y$ to a *single* reference chosen at $x$ by $b_{18}(x)$. The proof of \eqref{eq:L4} gives the bound there for this fixed choice on every larger ball. For a measure convolution split the Schwartz kernel into a smooth partition on shells of integral radii $j$ and bounded width with bounded first derivatives of the cutoffs. On the enlarged shell the matched points differ by at most the clipped error on $B_{j+C}(x)$. If this is bigger than a fixed small constant use the trivial uniform counting estimate divided by that constant. In either case the error is bounded by the right side of \eqref{eq:L4} for $R=j+C$, times $C_m(1+j)^{16-m}$ for every $m$, using separation and rapid decay of the kernel and its derivatives. The fixed reference contribution vanishes after summation. The same proof works for $F_Y$ by local Lipschitz dependence, allowing an extra convolution of $|\tau|$ with a bounded indicator on the exceptional region of volume $O(B)$. Taking $m$ large and integrating proves \eqref{eq:L3}.
+
+\subsection{A definite gain near every bad point}
+
+For some fixed radius $A$, some $c_1>0$, and all sufficiently large $i$, the following holds for every packing with \eqref{eq:local} at $D=i$, $\epsilon=1/i$. At a point $x$ with $b(x)\ge\theta$ one has
+\begin{equation}\label{eq:L5}
+\int_{B_A(x)} |u|^2+
+ \sum_{\substack{p,q\in Y\cap B_A(x)\\p\ne q}} k_-(p-q)\ \ge\ c_1 ,
+ \qquad k_-=\max(0,-k).
+\end{equation}
+Otherwise take $A\to\infty$, $c_1\to0$, $i\to\infty$ in counterexamples and pass to a local limit after translating the bad point to the origin. Separation gives compactness and uniform summable tails for Schwartz convolutions, hence local uniform convergence of $u$. In the limit all squared distances belong to $\mathcal I$, $u=0$, and there are no negative off-diagonal terms. By \eqref{eq:constant} and Section~\ref{sec:list} this is a reference, contradicting $b(0)\ge\theta$. These estimates apply on periodic lifts.
+
+\subsection{Joining the estimates}
+
+Let $H$ be large compared to the fixed radii. Take $0\le w\le1$ equal to one within $H$ of the bad points and zero beyond $2H$. For example, convolve the indicator of their $3H/2$-neighborhood with a fixed smooth probability bump dilated to radius $H/3$. Thus
+\[
+ \|\partial^\alpha w\|_\infty\le C_\alpha H^{-|\alpha|},
+ \qquad \|\partial^\alpha w\|_1\le C_\alpha H^{16-|\alpha|} B .
+\]
+With $B=0$ use $w=0$. For fixed $H$ take the periods sufficiently large. Integrating \eqref{eq:L1} against $1-w$ gives
+\begin{equation}\label{eq:L6}
+\int (1-w)(1-16\eta*\mu)
+ \ \ge - C H^{-1}(\mathcal D+B)- C H^{-2} B .
+\end{equation}
+Indeed the gradient of $w$ may be replaced by $\tau*\nabla w$ up to an $L^1$ error $O(H^{-2}B)$ by Taylor expansion and vanishing moments of $\tau$ above degree zero. Use the integral remainder and the $L^1$ bounds on derivatives of order 18. Now apply \eqref{eq:L3}.
+
+On the other region we can replace $1-16\eta*\mu$ by $-h$ in the integral weighted by $w$, with an error bounded as in \eqref{eq:L6}. In fact their difference is $M*\nu$ with $M=k-16\eta$ of mass zero. Replace $w$ by $\tau*w$ with $L^1$ error $O(H^{-2} B)$ as before. The field $M*\nu$ is uniformly bounded. Use \eqref{eq:L3} and $\|M*w\|_\infty\le C/H$ by the first moment and the gradient bound.
+
+Set $P_w=\sum_p w(p)\sum_{q\ne p}k(p-q)$. Since $h(p)=\sum_{q\ne p}k(p-q)$, we have
+\[
+ -\int w h=16\int w h\,d\nu-16P_w.
+\]
+Also
+\[
+ \int w h\,d\nu
+ =\int u\big(r*(w\nu)\big)
+ \ge \int w u^2-C H^{-1}(\mathcal D+B).
+\]
+Indeed $r*(w\nu)-wu$ is uniformly $O(1/H)$ by the first absolute moment against translates of the total variation of $\nu$, and \eqref{eq:L3} applies. All convolutions here are even.
+
+By \eqref{eq:L5} and bounded overlap of the balls about separated bad points, $\int w u^2$ plus the weighted sum of the negative parts in $P_w$ is at least $c_2 B$ with $c_2>0$ independent of $H$. In the positive part, for each fixed $H$ the contribution per center is $o_i(1)$ uniformly, since the sign restriction holds in every limit, and Schwartz tails are uniformly summable by separation. Only $O(H^{16}B)$ centers have nonzero weight. Combining with \eqref{eq:L6},
+\[
+ L_0\ge 16c_2 B-C H^{-1}(\mathcal D+B)-C H^{-2}B
+              -o_i(1)H^{16} B .
+\]
+Use \eqref{eq:L2}, first choose $H$ sufficiently large and then $i$ sufficiently large. Moving the term in $L_0$ to the left gives $L_0\ge c_3 B$, hence $L_0\ge c_4\mathcal D$ by \eqref{eq:L2}. All positive constants are independent of the packing. This proves the claimed finite-band result and stability on every period torus. Equality forces $b=0$ everywhere and hence a reference by the radius-nine recognition argument.
+
+\subsection{Arbitrary packings}
+
+Translate $y$ to zero. Take a periodic reference with a multiple of
+its doubled-frame box so large that $B_{t+D+10}$ embeds well inside
+one cell. Delete the reference sites in $B_{t+D+1}$ and insert
+$Y\cap B_t$, repeating periodically. The resulting packing satisfies
+\eqref{eq:local} by the gap. The number deleted is at most
+$\vol(B_t)/16+O((1+t)^{15})$ by counting bounded reference period
+boxes. For $x\in B_{t-22}$ the local test $b$ is unchanged from the
+original $Y$. The omitted boundary layer costs $O((1+t)^{15})$
+since $0\le b\le1$, with the same bound for bounded $t$. Subtract
+the count of the retained reference sites in the periodic estimate.
+This proves Theorem~\ref{th:stable}. Dividing by volume and using
+the equality discussion proves Theorem~\ref{th:main}.
+
+\begin{cor}
+Suppose \eqref{eq:local} holds and every local pattern in $Y$ recurs
+to arbitrary accuracy at relatively dense sets of translates. Then
+$\dens(Y)=1/16$ implies $Y$ is a reference up to isometry.
+\end{cor}
+\begin{proof}
+If $b(Y-x)>0$ at some $x$, continuity and recurrence give a uniform
+positive lower bound for $b$ at a relatively dense set of positions.
+The function of position is 1-Lipschitz by the clipped distance
+definition. Thus a fixed small ball about each of these positions
+has a positive lower bound as well. Partitioning into sufficiently
+large fixed cubes gives a uniform positive lower bound on the average
+in large balls, contradicting \eqref{eq:stability}. Otherwise the
+radius-20 matches glue as before.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{via} M. Viazovska,
+\href{https://arxiv.org/abs/1603.04246}{The sphere packing problem in dimension 8},
+arXiv:1603.04246.
+\bibitem{ckmrv} H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska,
+\href{https://arxiv.org/abs/1603.06518}{The sphere packing problem in dimension 24},
+arXiv:1603.06518.
+\bibitem{ct} H. Cohn and N. Triantafillou,
+\href{https://arxiv.org/abs/1909.04772}{Dual linear programming bounds for sphere packing via modular forms},
+arXiv:1909.04772.
+\bibitem{gv} F. Gon\c{c}alves and G. Vedana,
+\href{https://arxiv.org/abs/2308.03925}{Sphere packings in Euclidean space with forbidden distances},
+arXiv:2308.03925.
+\bibitem{salmon} A. Salmon,
+\href{https://arxiv.org/abs/2607.25254}{Linear programming bounds for fibered sphere packings},
+arXiv:2607.25254.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/20.5}{Section 20.5, Infinite Products} and
+\href{https://dlmf.nist.gov/20.7}{Section 20.7, Identities}.
+\bibitem{local} JUrban/sp2 research repository,
+\href{https://github.com/JUrban/sp2/blob/fcd7f658e7b1b15bf1811608e59fe8775300dc1a/sprint/a10/local.md}{A local density theorem with independent frames and vacancies},
+\texttt{sprint/a10/local.md}, revision \texttt{fcd7f65}.
+\end{thebibliography}
+\end{document}

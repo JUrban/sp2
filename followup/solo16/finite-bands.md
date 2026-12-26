@@ -10,7 +10,7 @@ There exist $D<\infty$ and $\epsilon>0$ such that a packing of unit balls in $\m
  \operatorname{dist}(|p-q|^2,\mathcal I)\le\epsilon
  \qquad(p\ne q).
 \]
-The Barnes–Wall lattice attains the bound. The periodic equality patterns are exactly those of [Theorem 5 in the local paper](sharp16.pdf). There is a stability estimate with the same form as Theorem 11 of that paper. Both the range and the tolerance here are existential. The explicit range of 2000 for neighborhoods of even integers is a separate result.
+The Barnes–Wall lattice attains the bound. The periodic equality patterns are exactly those of [Theorem 5 in the local paper](sharp16.pdf). There is a stability estimate with the same form as Theorem 12 of that paper. Both the range and the tolerance here are existential. The explicit range of 2000 for neighborhoods of even integers is a separate result.
 
 This argument uses the [modular Fourier pair](theta.md) and the classification, rigidity and local volume construction of Sections 3–5 of the local paper. It does not use the averaging lemma or the integer polynomial of that paper. In particular a computer check is unnecessary for this result. We give details of the passage to finitely many intervals since discarding the tail of a Fourier sum without an estimate relative to the actual defects could lose sharpness.
 

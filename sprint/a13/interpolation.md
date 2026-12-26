@@ -63,3 +63,9 @@ $$
 The use of the movable edge matters because the left-edge correction is linear in $y-\delta$, whereas its cost at the evaluation point is quadratic in $\delta$.
 
 Finally [the lead argument on uniformity](../lead/exponent/arc.md#uniformity-over-finite-subsets) gives $M\le\exp(.001m E(U))$ for every finite subset once $n$ is sufficiently large. Indeed $e^{.001 E(U)}(2/\pi-.0001 E(U))>2/\pi+.0005 E(U)$ so the same fixed-gap exclusion applies. Pass to growing periodic boxes and subtract the diagonal at cost at most $.15^m$. As $E(Y)\ge E(U)>0$, absorbing constants gives (1).
+
+## Finite weighted version
+
+The same conclusion (1) holds when $f$ is the finite weighted off-diagonal sum of the [lead theorem](../lead/exponent/README.md#1-normalization), with nonnegative unit weights and the same normalization. Indeed the [operator norm estimate](packets.md#operator-norm-without-partitioning-the-weights) permits $S$ to be any unit quadratic form of the full complex Gaussian matrix with the $N$ in the denominator of $V$ replaced by one. The real estimate follows by absolute values. Uniformity of $M$ uses only the gap and subtracting the diagonal costs $a^m$. No passage to periodic boxes is needed.
+
+The scalar inequalities in these two notes can be replayed with `venv/bin/python sprint/a13/check.py` from the repository root.

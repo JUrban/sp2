@@ -65,3 +65,19 @@ $$
 Indeed $.72(C-\lambda)+\log(1-.0081D)>.0005$ at $D=4.075$ and the derivative is positive up to $4.237$.
 
 Combining, $\|H\|^2\le16 M^3 N\ell^{-m}$. The unchanged bounds $\|F\|^2\le 2MN\ell^{-m}$ and $(2a)^m |S|^2\le N\|H\|\|F\|$ prove the lemma since $32^{1/4}<3$ and $2a\ell=2(1-b)$.
+
+## Operator norm without partitioning the weights
+
+The same bound holds directly in operator norm. This short argument also applies to the lead argument at $D\ge2+\sqrt5$ with constant $2$ and no separation condition. It gives an alternative to [the dyadic decomposition](../a04/weighted.md).
+
+Write $A_z=(K_z(X_i-X_j))_{ij}$. For arbitrary complex $u$, put $v=A_z u$. Insert coefficients $|v_j|^2$ into $F$, and multiply $c_{ik}$ by $u_i\overline{u_k}$ or its conjugate in $H$, choosing the sign so the overlap gives $|v_j|^2$ before multiplication by the weight of $F$. Thus
+$$
+ (2a)^m\|v\|_4^4=\langle H,F\rangle,\qquad
+ \|F\|^2\le 2M\ell^{-m}\|v\|_4^4,\qquad
+ \|H\|^2\le16 M^3\ell^{-m}\|u\|_4^4 .
+$$
+For the last estimate replace $r_i^2$ throughout by $\sum_k |u_i|^2 |u_k|^2 c_{ik}^2$, so $\sum_i r_i^2\le 2 M\ell^{-m}\|u\|_4^4$. Applying Cauchy–Schwarz and dividing for $v\ne0$ gives
+$$
+ [2(1-b)]^{m/2}\|A_z\|_{4\to4}\le 32^{1/4} M.
+$$
+Since $A_z$ is symmetric, $A_z^*=\overline{A_z}$ and hence $\|A_z^*\|_{4\to4}=\|A_z\|_{4\to4}$. The largest eigenvalue of $A_z^* A_z$ is bounded above by its $4\to4$ norm. Therefore $\|A_z\|_{2\to2}\le\|A_z\|_{4\to4}$, as claimed.

@@ -4,7 +4,7 @@ The best upper bound obtained in this directory for **arbitrary packings** is
 \[
   \Delta_{16} < 0.022648844545489 .
 \]
-For **arbitrary lattice packings** we obtain [a stricter upper bound of 0.015930141161816](partner.md). Vectors in each class modulo twice the lattice are paired and the longer vector is charged at most once when there is a unique short line. See the [integer certificate](partner.json), [primary verifier](partner_check.py) and [second verifier](partner_cross.py). The [preliminary bound of 0.018294781946800](residue.md) gives the first counting idea.
+For **arbitrary lattice packings** we obtain [a stricter upper bound of 0.015278966769416](star.md). We count a weighted subset of the lines in each parity class and distinguish the case with a unique short line. See the [integer certificate](star.json), [primary verifier](star_check.py) and [second verifier](star_cross.py). The [initial counting argument](residue.md) and [joint length and angle bound](partner.md) explain the ideas behind this proof.
 
 Barnes–Wall gives $\pi^8/(8!\,16)=0.01470816439743\ldots$. The gap is open. We also obtain sharp results for several classes of packings. They use different hypotheses. All results are research drafts open for independent review.
 

@@ -141,3 +141,12 @@ The archive at f4ce804 passed the whole replay, including all 8,192 contracted d
 
 The [14D theorem](a17/rotation/blocks.md) now permits arbitrary independent blocks through size four, with [applications in 15D and 16D](a17/rotation/fifteen/slices.md). The [coupled review](a60/line/coupled/) passes and gives a stronger height gap for exceptional cases. The [9D estimate](a07/general2/) for freely shifted and oriented complete layers is within 0.9 percent of its target. These sharp or near-sharp results are for specified families of packings. No new unrestricted exact solution has emerged.
 
+
+## Closing review
+
+All sixty research assignments are finished. The [final report](REPORT.md) and [input guide](REPRODUCE.md) supersede earlier exploratory numbers. We selected [65,530 individual bounds](results.csv), with strict improvements in all 4,090 comparisons at 59c8f90. A further [2,356 intervals](lead/continuation/) cover every integer dimension up to 99,999,999. The universal estimates include a correction $2.837n^{1/3}$ to the logarithm and a [strict rate of 0.604402888](lead/adaptive/near.md) from $10^{18}$. Both the new [earlier onset](lead/adaptive/threshold.md) and the shorter displacement passed an independent numerical implementation using integer intervals.
+
+The last geometric extension uses the [ranks of grid intersections](lead/line/rank.md) to allow rotations in more than four dimensions in the sharp layer theorems around 14D. It still requires a hypothesis on the frames. Full arbitrary rotations in 14D and the sharp general 9D layer question remain open. No unrestricted optimum in a previously open dimension is claimed.
+
+All 39 numerical groups have successful archive runs. See the [replay record](verification/) for revisions, group membership and the split of the contracted witnesses. Independent review of the prose proofs and external inputs remains a priority, especially the operator estimates, crossing argument and reductions from local geometry.
+

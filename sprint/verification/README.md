@@ -1,0 +1,11 @@
+# Replay record
+
+[checks.csv](checks.csv) lists the 39 groups in [the final driver](../replay.py), their program names and arguments, and the archive revision used for each passing execution. These are execution records. The checks can be repeated directly from the supplied data as explained in the [verification guide](../REPRODUCE.md). Times are elapsed seconds per group with other groups running concurrently. They depend on machine load.
+
+We used two exported ZIP snapshots in fresh directories. Each included the two upstream input subsets pinned by [the packager](../../package_snapshot.py). We tested the checksum manifests before running the programs.
+
+* At commit `582b735f07d01c2b5ee52c47d66c577e599c51fb` the driver passed all 33 groups requested together. We ran the two programs in the contracted group separately. We partitioned the 78 rows in the original order at rows 13 and 32. The three runs of [the contraction checker](../a36/high/replay.py) covered 10,771–12,288 (1,518 dimensions), 8,621–10,770 (2,150) and 4,097–8,620 (4,524). Each returned success. The [comparison](../a36/high/compare.py) on the original file also passed, verifying a strict decrease in 8,192 consecutive dimensions relative to the representation-graph table. The timing field for this group is blank.
+* At commit `2690fe460f831510fff6b0d08e2869e32e9ce493` the table and all changed or added groups passed together, ten groups in total. This includes the last 5D optimization and the short displacement calculation. The results of this later replay take precedence for overlapping groups. An additional broader rerun on this revision was interrupted by a termination signal. None of the entries here relies on that interrupted run.
+
+For each group we matched the program list and arguments against the final driver. The selected inputs and numerical proof code from the earlier run are unchanged in the groups for which that run is cited. The new [rank argument](../lead/line/rank.md) is a mathematical proof whose only computational dependency is the earlier block theorem for small varying subspaces. No check in this log provides independent verification of all the mathematical arguments, external theorems or priority claims.
+

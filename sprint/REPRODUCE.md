@@ -73,3 +73,18 @@ The last step is optional. It exports the committed tree and the replay subsets 
 * The 20D layer argument uses a 4D input described in [the layer table](a17/layers.md). For dependencies of other restricted results consult the individual notes. In particular the 4D stability inequality can be read independently of conclusions using the separate cubic-count theorem.
 
 A successful replay means the selected computations pass on the supplied data. It does not validate every external theorem, establish priority, or independently check every argument in prose. The distributed reviews are internal to this experiment.
+
+## Replay record and printable report
+
+The [replay record](verification/README.md) identifies which clean snapshot passed each of the 39 groups. The final two numerical thresholds in the contour proof are also checked in a separate implementation using integer interval arithmetic. The [grid intersection proof](lead/line/rank.md) extends the geometric conclusions using a direct count.
+
+To regenerate the printable report from the repository root, use Pandoc and a TeX installation with pdfLaTeX, AMS, booktabs, fancyhdr, hyperref and the standard graphics packages. The comparison graphic is included. Recreating it with `python sprint/plot.py` additionally requires Matplotlib.
+
+~~~sh
+python sprint/typeset.py report-print.tex
+pdflatex -interaction=nonstopmode -halt-on-error report-print.tex
+pdflatex -interaction=nonstopmode -halt-on-error report-print.tex
+~~~
+
+The second pass resolves the page index. The print edition contains selected proofs. Local cross-references in those pages use the corresponding Markdown source indicated at the start of each proof.
+

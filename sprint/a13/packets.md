@@ -20,7 +20,7 @@ with $0\log0=0$. Lift the closed ball to its upper hemisphere in one higher dime
 
 We have $B(L)\le .95 L$ on this range. To verify monotonicity of $B(L)/L$ where $c>0$, write $J=\log((1+s)/(1-s))$. Then
 $$
- LB'(L)=\frac{c(1-c)}{2s^3}J,\qquad
+ LB'(L)=\frac{c(1-c)}{s^3}J,\qquad
  B(L)=2\log(1+u)+2uJ\le 2u(1+J).
 $$
 For $0<c\le.56$ one has $J>2$ and
@@ -81,3 +81,26 @@ $$
  [2(1-b)]^{m/2}\|A_z\|_{4\to4}\le 32^{1/4} M.
 $$
 Since $A_z$ is symmetric, $A_z^*=\overline{A_z}$ and hence $\|A_z^*\|_{4\to4}=\|A_z\|_{4\to4}$. The largest eigenvalue of $A_z^* A_z$ is bounded above by its $4\to4$ norm. Therefore $\|A_z\|_{2\to2}\le\|A_z\|_{4\to4}$, as claimed.
+
+## Variable widths beyond the unit circle
+
+There is a useful stronger consequence when $z=a+ib$ has $\rho=|z|\ge1$, $D=b/a\ge4.075$, $a\le1$ and $\rho\le D$. In the same range of $n,q$ we have
+$$
+ [2(\rho-b)]^{m/2}\|A_z\|_{2\to2}\le 3M. \tag{2}
+$$
+This beats the trivial rescaling of the unit-circle estimate by a factor $\rho^{m/2}$. To see this, apply the packet **identity** at $z/\rho$ to the points $\sqrt\rho X_i$, reserving all estimates until after returning to the original coordinates. Write $\ell=(\rho-b)/a$. Then $\rho\ell=a\rho/(\rho+b)\le1$. For the fourth-power argument the formulas become
+$$
+ (2a/\rho)^m\|v\|_4^4=\langle H,F\rangle,\qquad
+ \|F\|^2\le2M\ell^{-m}\|v\|_4^4,\qquad
+ \sum_i r_i^2\le 2M(\rho\ell)^{-m}\|u\|_4^4 .
+$$
+Indeed $F$ uses the kernel $K_{\rho/\ell}$ and $r_i^2$ uses $K_{\rho\ell}$. The absolute overlap retains its prefactor $D^{-m}$, with new parameters
+$$
+ C=\rho(D-1/D)/4,\qquad t=\rho/D .
+$$
+For $C\ge1$ the original two-copy estimate applies directly since $t\le1$. Otherwise $D<2+\sqrt5$ and the short and long arguments apply unchanged with $t'=t-.0081$, since $C$ only increases and $t'/t\ge1-.0081D$. Both cases now give
+$$
+ \|H\|^2\le 8 M^2 (Dt)^{-m}\sum_i r_i^2
+ \le16 M^3(\rho^2\ell)^{-m}\|u\|_4^4 .
+$$
+The extra factor in the norm cancels the scale in the mixed product, leaving $2a\ell=2(\rho-b)$ as required.

@@ -93,3 +93,88 @@ $$
 $$
 
 For $v\ge1.4\sqrt b$ and $x=X(s)\ge0$, $F_x''(s)\le2.5v$. In fact for $s\ge1/2$ the error above $TP'(s)$ remains at most $87b$, and $P'\le Tv$ or $P'\le.7Tv$ when $v\le.02$ as in a41. For $0\le s\le1/2$ the error instead is at most $.0002+(6+38\cdot2.02)b<(2.5-T^2)/2$. For $s<0$ use $0\le x\le2.02b$ and $D''(s)\le1+88d$. Also $|F_x'''|\le88+300p+500b+.072<280$ up to height one for $0\le x\le p$ throughout the strip.
+
+## Enlarging the displaced edge
+
+I claim that on $\Re w=-d$,
+$$
+ |H/W|\le e^{mC},\qquad
+ C=-(1-\gamma)b d-\tfrac12\gamma^2 b^2+2.4d^3.\tag{4}
+$$
+This is where using a variable $d$ helps. The real gap penalty nearly cancels a cost $d^2/2$. We retain its quadratic dependence on height to reduce the rational tilt needed for the cancellation.
+
+Write $a_j(y)=\Re Z(1+j+iy)$ and $J_j(y)=\Re D(1+j+iy)-\log a_j(y)$ for $0\le j\le d$. Set $t=y^2/d$. By the real gap bound $I_+(x)=x-1-\log x$ for $x>1$ and zero otherwise, the log cost per $m$ is at most
+$$
+ J_d+\Re U(-d+iy)-d^2\frac{Kt}{K^2+t}-I_+(q_0a_d).
+$$
+As in [the displaced calculation](../../a14/slit.md#the-displaced-edge), $J_0=\partial_j J_0=0$ and $\partial_j^2 J_0\le1$. Also $a_j>.48$ for $|y|\le2$, $a_j>.98/|y|$ above 2 since $\tanh(\pi)/2-8d>.48$ and $\tanh(\pi)-5d>.98$. Thus the same $15000$ bound on the third derivative gives $J_d\le d^2/2+2500d^3$. For $|y|\ge.025$, discard $\Re U$ and the real gap penalty. The remaining cost divided by $d^2$ is at most
+$$
+ .5+2500d-K+K^3 d/.025^2<-1/A
+$$
+by $1/(1+x)\ge1-x$, replacing $b$ by its upper bound, and convexity after adding $1/A$ on $[3,34]$. Since $C\ge-bd$, this suffices.
+
+Here are more precise derivative estimates. On $|w-1|\le.8$ we have $|D'|\le11$, $|Z|\le12$. On the circle these follow by writing $w=1+z$, using $|\sin(\pi z)|\ge\sin(.8\pi)$ and $|\tan(Tz)|\le\sinh(.8T)/\cos(.8T)$. The sine inequality follows by the chord bounds $|\sin(\pi x)|\ge|x|\sin(.8\pi)/.8$ for $|x|\le.8$ and $|\sinh(\pi y)|\ge\pi |y|$. Taylor at 1 gives
+$$
+ D'''(1)=\pi^2/3,\quad D^{(4)}(1)=7\pi^4/60,
+ \qquad Z'''(1)=2T^3,\quad Z^{(4)}(1)=16T^5/5.
+$$
+For $|w-1|\le.0251$ use $|D^{(5)}|\le24\cdot11/.77^4$, $|Z^{(5)}|\le120\cdot12/.77^5$ by Cauchy. These show $|D'''|<4$, $|Z^{(4)}|<166$, $|Z'''|<10.3$, $\Re Z'''>0$ and $|Z''|<2.85$, starting at $Z''(1)=2T^3/3$. Thus $|Z'|<1.65$, $\Re Z'>0$ and $\Re Z>1.5$. Also $|Z''|<3.5$ on $|w-1|\le.05$ by the same calculation with radius $.74$.
+
+For $|y|\le.025$ the first rectangle lies inside $|w-1|<.0251$. The last signs allow discarding two terms in the third derivative,
+$$
+ \partial_j^3 J_j=\Re D'''-a_j'''/a_j+3a_j'a_j''/a_j^2-2(a_j'/a_j)^3
+ \le4+3\cdot1.65\cdot2.85/1.5^2 .
+$$
+Here primes on $a_j$ mean horizontal derivatives. Consequently $J_d\le d^2/2+1.8d^3$. Oddness of $U$ at zero and the bound $|U'''|\le32b$ give
+$$
+ \Re U(-d+iy)\le-bd+16bd(d^2+y^2)
+$$
+by integration from the imaginary axis. When $t\ge1.15$, the rational penalty already suffices since
+$$
+ .5+1.8d+16(d^2+.025^2)/3<K\cdot1.15/(K^2+1.15).
+$$
+
+For $0\le t\le1.15$,
+$$
+ \Re Z''(1+d+iy)\le2T^3/3+10.3d+83\cdot1.15d<.83\pi.
+$$
+Use $Z(1+d)\ge T(1+d)$ by the tangent formula and integrate vertically to obtain
+$q_0a_d(y)\ge1+d-\gamma b(1+d)-.83y^2$. Put $h_0=1-\gamma b(1+d)/d\in[0,1]$. Since $I(1+x)\ge x^2/(2(1+x))$ for $x\ge0$,
+$$
+ I_+(q_0a_d)\ge\frac{d^2}{2(1+d)}(h_0-.83t)_+^2
+ \ge\frac{d^2 h_0^2}{2(1+d)}-d^2(.83t-.83^2t^2/2).
+$$
+For the second inequality, $x^2-(x-.83t)_+^2$ is increasing on $[0,1]$ and $.83t\le1$. We have
+$$
+ d^2/2-\frac{d^2 h_0^2}{2(1+d)}\le d^3/2+\gamma bd-\gamma^2 b^2/2 .
+$$
+The remaining height losses are covered because
+$$
+ (.83+16b-.83^2 t/2)(K^2+t)\le
+ \frac{(.83+16b+.83^2 K^2/2)^2}{2\cdot .83^2}<K.
+$$
+Together $1.8+.5+16b<2.4$ gives (4).
+
+## Right edge and banks
+
+Put $x_*=X(1-1.4\sqrt b)$. By $|h'|\le1.01b$, $Z'(1-v)\ge T-38v$ and $.5v^2\le p-P(1-v)\le.55v^2$ for $0\le v\le.01$,
+$$
+ 0<p-x_*\le (.55\cdot1.4^2+1.01/(T-38\cdot1.4\sqrt b))b<1.76 b.
+$$
+The [dual excess](../../a12/poisson.md#high-energy-cutoff) on $[x_*,p]$ is bounded above by
+$$
+ \int_{x_*}^p 1.58\sqrt{2(p-x)}\,dx < 3.49 b^{3/2}
+$$
+since $x_*>1/1.58$ and $1.76b<.5\cdot.01^2$. On the right $\Re h\le-.008b$, whose magnitude exceeds $(3.49+1.5)b^{3/2}$. The [polynomial envelope](envelope.md) therefore bounds the absolute contribution to $H/W$ from $x>x_*$ and the subtracted term by $(m^2+3)e^{-1.5mb^{3/2}}$ as in [a55](../../a55/crossing.md#other-boundaries). This includes the tail where $x\ge1$ by the unrestricted bound 2 of a15.
+
+By [the reduced packet threshold](packet.md), the symmetric detour argument gives $|H/W|\le m^2e^{-.46\cdot.008mb}$ on the four arcs and four retained banks. Indeed the tilted derivative changes neither the detour geometry nor the spectral packet. The real part of $U$ pays at most the available packet margin, the diagonal costs at most one, the rational summand of $h$ has nonpositive real part and $\Re z\ge.46$. Since $.46\cdot.008b>1.5b^{3/2}$, all these contributions together with the right-edge costs above integrate to at most $.001 d e^{mC}$ by
+$$
+ 10m^2e^{-m(1.5-34\sqrt b)b^{3/2}}<.001d,
+$$
+using $C\ge-34b^2$ and the first dimension. On the left,
+$$
+ \int_{\Re w=-d}|W(w)|\frac{|dw|}{2\pi}\le
+ e^{d^2}\int_{\mathbb R}\frac{4d^2}{d^2+y^2}\frac{dy}{2\pi}
+ =2d e^{d^2}<2.001d.
+$$
+Thus the absolute boundary costs other than the low energies are at most $2.002d e^{mC}$.

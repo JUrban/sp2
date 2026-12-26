@@ -42,4 +42,4 @@ def fit(n,k,rows,sigma,shift=1.9,width=2):
     return list(map(int,np.rint(res.x*10000/res.x.max())))
 
 if __name__=='__main__':
-    print(fit(27950,555,list(graph_rows()),.6253))
+    print(fit(27950,563,list(graph_rows()),.62611))

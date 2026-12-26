@@ -1,18 +1,19 @@
-# The 0.60 bound from dimension 27940
+# The 0.60 bound from dimension 27936
 
 For unrestricted Euclidean sphere packings,
 $$
  \Delta_n<2^{-.60n}
  \begin{cases}
-  e^{-.0012}, & 27940\le n<28050,\\
-  e^{-.020-.00157(n-28050)},& n\ge28050.
+  e^{-.0004-.0018(n-27936)}, & 27936\le n<28050,\\
+  e^{-.030-.00158(n-28050)},& n\ge28050.
  \end{cases}
 $$
 This strengthens the threshold in [the sine-vector proof](README.md).
 The infinite range uses a **single translated vector** and eight simultaneous
 bounds for the effects of rounding the representation parameters.
 The finite range uses a two-dimensional radial estimate on the same
-4119 vertices. Both arguments use the graph formulas linked in that proof.
+4119 vertices, of which 4118 receive positive weight in the infinite range.
+Both arguments use the graph formulas linked in that proof.
 
 ## From 28050 onward
 
@@ -20,13 +21,14 @@ Use the notation of [the sine-vector proof](README.md), especially
 (1) and the edge midpoint bound (2). Take $n_0=28050$, $m_0=n_0-5$,
 $m=n-5$, $t=m_0/m$ and
 $$
- y=(a,c,b)=(5058+3/2,43+1/2,555+1)/m_0.
+ y=(a,c,b)=(5091+3/2,43+1/2,563+1)/m_0.
 $$
 The offsets $(x,z)$, positive integer entries $v_{xz}$ and norm square
 $N$ are the same in all dimensions. The vertex labels are
 $(i,j,k)=my+(x-3/2,z-1/2,-1)+\theta$, where $\theta$ is the error
-of rounding the first two terms to integers. This vector of errors is
-common to all vertices. Write $\theta=\sum p_\sigma\sigma$ as any convex
+of rounding $my-(3/2,1/2,1)$ before adding the integer offsets. This
+vector of errors is common to all vertices.
+Write $\theta=\sum p_\sigma\sigma$ as any convex
 combination of $\sigma\in\{-1/2,1/2\}^3$. The code checks the label
 conditions on the whole interval $1/m\in[0,1/m_0]$.
 
@@ -124,12 +126,17 @@ $$
  \frac{5\max(0,R_\sigma-R_*)}{m_0D}.
 $$
 The last term absorbs the correction from $n t-n_0$.
-[endpoint.py](endpoint.py) checks $A_\sigma<-.020$ and
-$B_\sigma<-.00157$ for all eight corners. It generates an untrusted
+[endpoint.py](endpoint.py) checks $A_\sigma<-.030$ and
+$B_\sigma<-.00158$ for all eight corners. It generates an untrusted
 proposal with [the rounded graph solver](../lead/paths/fast.py), then
-uses only the resulting nonnegative integers. The reference quotient
-$\lambda_0$ is about .62449906. The largest $A_\sigma$ is below
-$-.02075$ in this run.
+uses only the resulting nonnegative integers. The graph at $n_0$ has $k=563$,
+$24\le j\le62$, and in row $j$ the integers from $u_j-105$ to $u_j-r_j$,
+where $u_j=33+\operatorname{round}(5238-3.5j)$ (ties to even). Take
+$r_{24}=2$ and otherwise $r_j=1$ for $j\le28$, $j=62$, or $j\equiv3\pmod4$,
+zero in the remaining rows. The solver uses shift $.62528$.
+The reference quotient
+$\lambda_0$ is about .62530678. The largest $A_\sigma$ is below
+$-.03088$ in this run.
 
 ## A radial estimate for the finite interval
 
@@ -160,15 +167,16 @@ integral times $m'+1$ is the quadratic form with diagonal $(t,1)$ and
 off-diagonal $\sqrt t\,\beta$, by the beta integral. Its largest
 eigenvalue is attained on a nonnegative vector, proving (7).
 
-[bridge.py](bridge.py) runs (7) for all 110 dimensions using the graph
-at $n_0$ with the labels held fixed. It forms an untrusted candidate with
+[bridge.py](bridge.py) runs (7) for all 114 dimensions using the same
+vertex labels as at $n_0$ and recomputing the graph in each dimension.
+It forms an untrusted candidate with
 a shifted linear solve, clips at zero and rounds to integers. Let $J_-$
 have edge weights rounded down to multiples of $2^{-60}$ using integer
 square roots. Take $s$ to be the minimum of $(J_-v)_i/v_i$ over positive
 entries, rounded down to a multiple of $2^{-100}$, and
 $\lambda_-=v^TJ_-v/N$. The verifier checks the hypotheses by integer and
 outward-rounded arithmetic. The largest certified upper bound on
-$\log(2^{.6n}\Delta_n)$ was below $-.001259$ at dimension 27940.
+$\log(2^{.6n}\Delta_n)$ was below $-.000469$ at dimension 27936.
 
 ### Finding a useful residual
 

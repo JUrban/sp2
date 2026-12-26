@@ -1,6 +1,6 @@
 # A fixed tilted rectangle gives a uniform packing bound
 
-[The sharper threshold proof](threshold.md) covers every integer $n\ge27940$.
+[The sharper threshold proof](threshold.md) covers every integer $n\ge27936$.
 The argument below uses an explicit sine vector and only python-flint.
 
 For **every integer $n\ge30000$** the unrestricted sphere packing density satisfies
@@ -118,8 +118,8 @@ $$
 Indeed, the two-row dimension correction is at most one. For the first
 harmonic bound $\binom{m+i+2}i\le(1+I)^2\binom{m+i}i$.
 The second harmonic uses $\binom{m+j}j$, and $d\ge\binom{m+k}k$.
-By Stirling with remainder between $0$ and $1/(12l)$ for $\log(l!)$,
-decreasing in $l$, the binomial with index $mX$ is at most
+By the Robbins bounds the Stirling remainder for $\log(l!)$ is between
+$1/(12l+1)$ and $1/(12l)$. It decreases on integers, so the binomial with index $mX$ is at most
 $(1+X)e^{mH(X)}/\sqrt{2\pi m A(X)}$ and at least this quantity times
 $\exp(-(1+1/X)/(12m))$.
 

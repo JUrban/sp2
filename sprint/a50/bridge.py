@@ -10,17 +10,17 @@ def propose(n,root,edges,shift):
     mat=coo_matrix((np.array(list(edges.values()))*2.**-60,np.array(list(edges)).T),
                    shape=(len(root),)*2).tocsc()
     mat=mat+mat.T
-    sigma=.62456+(28050-n)*.00000722
+    sigma=.62537+(28050-n)*.00000722
     lam=eigsh(mat,k=1,sigma=sigma,v0=np.ones(len(root)),tol=1e-12)[0][0]
     s=lam-shift*(1-lam)/n
     # Two rightmost points per j row, ordered as in graph_rows.
     # This list is a rounded numerical fit of the radial objective at n=27950.
-    fit=[9,225,0,428,21,926,327,1829,0,1115,172,2643,1291,4952,0,3525,
-         1431,6454,0,4209,1504,7876,0,4760,1501,9036,0,5104,1429,9775,
-         0,5201,1303,10000,0,5050,1147,9699,0,4684,983,8939,0,4161,
-         827,7846,0,3548,688,6571,0,2911,568,5260,0,2303,467,4032,
-         0,1761,383,2963,0,1306,314,2092,0,946,262,1420,0,678,228,929,
-         42,458,0,220]
+    fit=[9,195,0,375,27,813,304,1618,0,1019,188,2384,1218,4502,19,3272,
+         1392,5980,0,4010,1504,7439,0,4623,1537,8698,0,5048,1491,9591,
+         0,5232,1379,10000,0,5164,1225,9886,0,4864,1053,9287,0,4387,
+         886,8308,0,3796,735,7092,0,3161,606,5787,0,2539,500,4522,0,1973,
+         415,3388,0,1490,349,2438,0,1101,300,1687,0,807,271,1125,49,561,
+         0,272]
     rhs=np.zeros(len(root))
     rhs[[i>=hi-1 for _,lo,hi in graph_rows() for i in range(lo,hi+1)]]=fit
     u=spsolve(mat-s*eye(len(root)),rhs)
@@ -28,7 +28,7 @@ def propose(n,root,edges,shift):
     return [max(0,round(float(z))) for z in u]
 
 def check(n,shift=1.9,verbose=False):
-    k=555
+    k=563
     root,edges=setup(n,k,list(graph_rows()))
     v=propose(n,root,edges,shift)
     assert len(v)==len(root) and all(type(z)==int and z>=0 for z in v)
@@ -54,8 +54,8 @@ def check(n,shift=1.9,verbose=False):
     return score
 if __name__=='__main__':
     scores=[]
-    for n in range(27940,28050):
+    for n in range(27936,28050):
         z=check(n)
-        assert z<R('-0.0012'), (n,z)
+        assert z<R('-0.0004')-R('0.0018')*(n-27936), (n,z)
         scores.append((z.upper(),n))
     print(len(scores),'dimensions, worst log bound and dimension',max(scores))

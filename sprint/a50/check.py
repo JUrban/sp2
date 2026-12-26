@@ -81,7 +81,7 @@ def check(n,v,a='0.1875',c='0.00155',b='0.0208',verbose=True):
         print(n,len(v))
         for key in ['lam','q','B','E','slope','constant','rounding','ray','radial','total']:
             print(key,locals()[key])
-    assert slope+1/R(n+2)<0
+    assert slope+1/R(n+2)<R("-0.00188")
     return total
 if __name__=='__main__':
-    assert check(30000,sine())<R("-0.54")
+    assert check(30000,sine())<R("-0.55")

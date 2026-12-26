@@ -9,20 +9,20 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'lead'/'paths'))
 def graph_rows():
     L=5238
     for j in range(24,63):
-        hi=round(L-3.5*j)
+        hi=round(L-3.5*j)+33
         trim=2 if j==24 else int(j<=28 or j==62 or j%4==3)
         yield j,hi-105,hi-trim
 
 def witness():
     """Untrusted proposal. Verification uses only the resulting integers."""
     import fast
-    n,k=28050,555
+    n,k=28050,563
     rows=list(graph_rows())
-    s=Fraction('0.62447229')
+    s=Fraction('0.62528')
     trial=fast.propose(s,*fast.setup(n,k,rows))
     points=[(i,j) for j,a,b in rows for i in range(a,b+1)]
     assert len(trial)==len(points)
-    return {(i-5058,j-43):v for (i,j),v in zip(points,trial) if v>0}
+    return {(i-5091,j-43):v for (i,j),v in zip(points,trial) if v>0}
 
 half=R(1)/2
 corners=list(product([-half,half],repeat=3))
@@ -32,7 +32,7 @@ def factors(i,j,k,d):
         return A(j)*(k-j)**2*(1+k+j)**2, (1+2*j,i-j,1+i+j)
     return A(i)*(i-k)**2*(1+i+k)**2, (1+2*i,i-j,1+i+j)
 
-def cert(n,v,origin=(5058,43,555),verbose=True):
+def cert(n,v,origin=(5091,43,563),verbose=True):
     assert n>=1000
     m=R(n-5)
     a,c,b=[(R(q)+d)/m for q,d in zip(origin,(3*half,half,1))]
@@ -90,11 +90,11 @@ def cert(n,v,origin=(5058,43,555),verbose=True):
         limit=tail+5*(ray[h]-ray[-1]).upper().max(R(0))/(m*L)
         bounds.append(n*(base-(ray[h]-ref)/L)+(cost[h]**2/norm).log()
                       +1+(R(n+2)/R('3.76')).log()-m.log()/2)
-        assert limit<R("-0.00157")
+        assert limit<R("-0.00158")
     if verbose:
         print(n,len(v),'reference',ref,'slope',slope,'base',base,'tail',tail)
         for h in range(8):print(h,'bound',bounds[h],'ray',ray[h])
     return max(b.upper() for b in bounds)
 if __name__=='__main__':
     v=witness()
-    assert cert(28050,v)<R("-0.020")
+    assert cert(28050,v)<R("-0.030")

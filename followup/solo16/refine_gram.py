@@ -74,7 +74,7 @@ def prepare(data,lam,tm,pm,prices):
     if tm is None:tm=float(data['tm'])
     return Exchange(16,d,c,kmax,.001,tm,pm,True,power=k).configure(lam,prices,450.)
 
-def refine(path,out,lam=None,tm=None,pm=1e-5,steps=25,prices=None,loss=.945,relax=.008,exe=None):
+def refine(path,out,lam=None,tm=None,pm=1e-5,steps=25,prices=None,loss=.945,relax=.008,dense=0,exe=None):
     start=time.time()
     data=np.load(path)
     b=prepare(data,lam,tm,pm,prices)
@@ -83,7 +83,13 @@ def refine(path,out,lam=None,tm=None,pm=1e-5,steps=25,prices=None,loss=.945,rela
     active=tx
     for it in range(steps):
         K=pack(b,z)
-        new=b.peaks(K,z,220)
+        if dense:
+            import cartesian
+            new=cartesian.locate(b,K,points=dense)
+            if it<2 or it%4==3:
+                new=np.vstack([new,b.peaks(K,z,220)])
+        else:
+            new=b.peaks(K,z,220)
         tx=np.unique(np.vstack([tx,new]),axis=0)
         x,m=b.pair_peaks(z)
         px=np.unique(np.r_[px,x])
@@ -130,6 +136,7 @@ if __name__=="__main__":
     p.add_argument('--steps',type=int,default=25)
     p.add_argument('--prices',default=str(HERE/'mid-fine.json'))
     p.add_argument('--relax',type=float,default=.008)
+    p.add_argument('--dense',type=int,default=0)
     p.add_argument('--loss',type=float,default=.945)
     with TemporaryDirectory() as tmp:
         exe=Path(tmp)/'bv3'

@@ -34,7 +34,7 @@ def tip():
 
 def packet():
     R=(1+D*D).sqrt()
-    assert R<I("2.266") and D/R>I(".897")
+    assert R<I("2.265") and D/R>I(".897")
     assert R-D<I(".233") and I("1.01")*I(".233")<I(".236")
     assert D>I("2.02") and I("1.2")*I(".233")<(D-1-I(".005"))/2
     assert I("1.23")*I(".99")>D-1+I(".01")
@@ -121,6 +121,8 @@ def results():
     assert cost>log(10*m0*m0/(I(".001")*b))>2
     base=(log(2*pi)-1)/(2*log2)
     print("Slope and base exponent",b.display(20),base.display(18))
+    floors={10**12:60440184619,2*10**12:60440231270,10**13:60440272990,
+            10**14:60440284142,10**15:60440285489,10**16:60440286166,10**20:60440286186}
     for k,j in [(10**12,1301899),(2*10**12,1768418),(10**13,2185608),
                 (10**14,2297134),(10**15,2310602),(10**16,2317368),(10**20,2317572)]:
         tau=k*sq(b)
@@ -129,6 +131,7 @@ def results():
         assert 0<eta<I(".94")
         gain=(1-eta)*b/(2*log2)
         assert j<gain*10**12<j+1
+        assert floors[k]<10**11*(base+gain)<floors[k]+1
         if k>=10**14:assert base+gain>I(".6044028")
         if k>=10**16:assert base+gain>I(".60440286")
         print("n",2*k,gain.display(18),(base+gain).display(18))

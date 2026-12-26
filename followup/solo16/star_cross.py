@@ -9,7 +9,7 @@ def blend(values,u):
     while len(work)>1:work=[a+(b-a)*u for a,b in zip(work,work[1:])]
     return work[0]
 
-def check(obj):
+def check(obj,extra=None):
     z,G=obj['z'],obj['G']
     T,t=Q(obj['T']),Q(obj['tau'])
     B,w,h,*cost=obj['b']
@@ -48,15 +48,18 @@ def check(obj):
     test(B,1+T,2-t)
     for j in range(m+1):test(B+h*j*(j-1)//2-j*budget(x),2-t,2)
     test(w*keep(x),2,2+t)
+    if extra:extra.intervals(test,B)
     K=spherical(G,k,T)
     ct=0
-    for r,s,b,l,u,short in strips(T,[(t,1)]):
+    regions=extra.polygons() if extra else ((*v,None) for v in strips(T,[(t,1)]))
+    for r,s,b,l,u,short,charge in regions:
         a=2*(r+s)-b
         if short:
             d=sum(v*A**i for i,v in enumerate(long_value(H,l,u).coeffs()))
             if l<2+t:d-=keep(b)*budget(a)
         else:
             d=h*keep(a)*keep(b) if l<2+t else 0
+        if charge:d-=charge(a)
         q=-K.compose(r,s,b)-d*(4*r*s)**(len(G)-1)
         n=box(q)
         ct+=n

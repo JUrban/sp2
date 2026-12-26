@@ -8,7 +8,7 @@ from fractions import Fraction
 def profile(t,c):
     return sum(comb(len(c)-1,j)*a*t**j*(1-t)**(len(c)-1-j) for j,a in enumerate(c))
 
-def check(obj):
+def check(obj,relation=None):
     T,tau=Q(obj['T']),Q(obj['tau'])
     z,G=obj['z'],obj['G']
     C,w0,h,*c=obj['b']
@@ -46,11 +46,13 @@ def check(obj):
     test(C,1+T,2-tau)
     for m in range(n+1):test(C-m*w(X)+comb(m,2)*h,2-tau,Q(2))
     test(w0*weight(X),Q(2),2+tau)
+    if relation:relation.radial(test,C)
     K,S=polyK(G,T)
     upper=happrox(f,T)
     total=0
     from partner_check import x,y
-    for l,r,a,c1,d,e,allowed,side in slabs(T,[(tau,1)]):
+    regions=relation.regions() if relation else ((*v,None) for v in slabs(T,[(tau,1)]))
+    for l,r,a,c1,d,e,allowed,side,adjust in regions:
         U=l+(r-l)*u
         L=(1-u)*(a+(c1-a)*x)+u*(d+(e-d)*x)
         sep=y*(L if side==0 else 2*T-L)**2
@@ -58,6 +60,7 @@ def check(obj):
         if r<=tau:
             a,b=2+2*L-U,2+U
             q+=weight(b)*(-w(a) if allowed else h*weight(a))
+        if adjust:q+=adjust(2+2*L-U)
         P=-K.compose(L,sep,U)-S.compose(L,sep,U)*q
         print("Pairs",l,r,int(allowed),side,'degrees',P.degrees(),end=" ",flush=True)
         j=cells(bernstein(P))

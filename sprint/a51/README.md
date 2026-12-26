@@ -1,4 +1,5 @@
 # Finite Laguerre packet audit
+See also the [rescaled quartic correction](quartic.md), which reaches $2.089$ or $2.104$ with classical caps alone.
 
 **Result.** Both unit-circle estimates in the [Laguerre packet proof](../a42/laguerre.md)
 at commit `1d43c6b` hold for all integers $n=2m\ge 2\cdot10^{14}$,

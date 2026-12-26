@@ -4,7 +4,7 @@ from kernel import (Q, R, a, angle, decimal, eps, pi0, pi1, root, slope,
 from math import comb
 
 S,B,C,A = a[4:]
-P,mu,alpha,eta = 900,402,15700,39300
+P,mu,alpha,eta = 915,416,16270,42000
 I,H,J = map(decimal,('1.855','1.878','1.98'))
 K,e,k = map(decimal,('1.85','0.0011','0.309'))
 factor = Q(291,50)
@@ -85,7 +85,7 @@ def boxes(x,y,l,r,i,j,mode,depth=0):
         a,b = W(7,x,y,r),W(6,l,r,j)
         if mode=='mid':
             assert y<=H
-            rhs = goal(y)+2220*a+3830*b
+            rhs = goal(y)+2310*a+4135*b
         else:
             assert x>=H
             m = alpha*a+eta*b
@@ -93,6 +93,22 @@ def boxes(x,y,l,r,i,j,mode,depth=0):
     lhs = triangle(7,(s,i,l,x),11)
     if lhs>=rhs and (mode in ('mid','other') or lhs>=rhs+price(i,j,l,r,x)):
         return 1
+    # For b with zero hinge factor, certify the corrected conditional mean
+    # directly by a further reciprocal inequality on the 5-simplex.
+    if mode!="tail" and 7*(i-B)>=1 and depth>=7:
+        todo = [(S,U(j),9)]
+        while todo:
+            lo,hi,budget = todo.pop()
+            if triangle(7,(lo,i,l,x),11)>=rhs+6720*W(5,i,j,hi):
+                continue
+            if budget==0:
+                break
+            center = (lo+hi)/2
+            todo.extend(((center,hi,budget-1),(lo,center,budget-1)))
+        else:
+            global conditioned
+            conditioned += 1
+            return 1
     ranges = [(x,y),(l,r),(i,j)]
     width,axis = max((b-a,idx) for idx,(a,b) in enumerate(ranges))
     assert width>0
@@ -119,10 +135,12 @@ def density():
     upper = 1+int(10**15*d)
     delta = Q(upper,10**15)
     gap = delta*(lin+delta*quad)-rhs
-    assert gap>0 and delta<decimal('0.316178492')
+    assert gap>0 and delta<decimal('0.316173759')
     print(f'strict upper bound 0.{upper:015d}, margin >= {int(gap*10**18)} / 10^18')
 
 def verify():
+    global conditioned
+    conditioned = 0
     validate(7,K,e,k)
     assert 0<P<10**6 and min(mu,alpha,eta)>0 and A<I<H<J<2
     assert 3<factor and (factor-3)**2<8 and factor*(1-A/2)<1
@@ -134,6 +152,7 @@ def verify():
     for x,y,l,r,mode in ((I,H,C,U(H),'mid'),(J,J,C,U(H),'tail'),
                          (H,J,U(H),U(J),'other'),(H,J,C,U(H),'transition')):
         print(mode,boxes(x,y,l,r,B,U(r),mode),flush=True)
+    print("extra conditional checks",conditioned)
     print('7D exterior in millionths',P)
     density()
 

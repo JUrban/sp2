@@ -62,3 +62,7 @@ for m in (10**12,2*10**12,10**13,10**14,10**15,10**16,10**20):
  tau=m*b*b
  eta=A('3.65')*b.sqrt()+112*b+(A('3.35')+tau.log()/2)/tau
  print('n',2*m,'gain',(1-eta)*b/(2*A(2).log()))
+assert R<A('2.266')
+assert A('1.23')*A('.99')>D-1+A('.01')
+assert A('.99')*A('1.897')*A('1.23')>A('2.309')
+print('Reduced off-axis slope 1.23 passes')

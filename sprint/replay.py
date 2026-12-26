@@ -34,7 +34,7 @@ GROUPS = {
     "shells": ["a09/replay.py"],
     "neighbors": ["a09/strong/strong_verifier.py", "a19/bv3/strong_verifier.py",
                   "a06/bv3/strong_verifier.py 17 18 19 20 21 22 23"],
-    "five": ["a44/audit.py"],
+    "five": ["a44/audit.py","a44/d5/proof.py"],
     "six": ["a44/d6/audit.py --full", "a45/verify.py"],
     "exterior": ["a19/certify.py", "a39/five_six.py", "a39/seven.py"],
     "exponent": scripts("a37/improve","caps pos saddle packet transfer gain") +

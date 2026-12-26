@@ -1,5 +1,7 @@
 # A tighter unrestricted bound in dimension 16
 
+[Two-page note](note.pdf) · [Verification script](check.py) · [Refit script](refit.py)
+
 **26 December 2026.** The new [certificate](refined.json) gives
 
 $$

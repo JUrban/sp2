@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,booktabs,array,fancyhdr}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{143544}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A tighter sphere packing upper bound in dimension 16},urlcolor=leaf,linkcolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}26 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research note\quad / \quad Independent mathematical review invited}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.2}
+\linespread{1.06}\raggedbottom
+\newcommand{\topic}[1]{\par\medskip{\large\sffamily\bfseries\color{leaf}#1}\par}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\src}[2]{\href{https://github.com/JUrban/sp2/blob/fcd7f658e7b1b15bf1811608e59fe8775300dc1a/sprint/#1}{#2}}
+\begin{document}
+\titleline{A tighter upper bound in dimension 16}
+Let $\Delta_{16}$ be the supremum of the volume fraction occupied by congruent balls with disjoint interiors in Euclidean 16-space. The updated certificate gives
+\[
+  \boxed{\displaystyle \Delta_{16}<0.022860998147921.}
+\]
+The bound applies to arbitrary packings. The Barnes--Wall packing attains $\pi^8/(16\cdot 8!)\approx0.01470816$, so the exact optimum remains open. This note describes a computational proof using the \src{a19/bv3/README.md}{weighted three-point argument} from the December sprint and the new \href{https://drive.google.com/file/d/16O4wBSq-x8oUw_5m3nGx_ErK7onfxBPv/view}{three-cap witness supplied by Opus}.
+
+\topic{How the bounds compare}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Source or variant & Upper bound & Decrease from sprint\\
+\midrule
+December sprint & 0.023275950043737 & --- \\
+Opus, three degree-18 caps & 0.022866251089497 & 1.760181\% \\
+Separate shifts and tangents & 0.022865379351704 & 1.763927\% \\
+Rescaled matrices, shared parameters & 0.022861743845790 & 1.779546\% \\
+\textbf{Rescaled matrices, separate parameters} & \textbf{0.022860998147921} & \textbf{1.782750\%} \\
+\bottomrule
+\end{tabular*}
+\end{center}
+The final bound is lower by $0.022972\%$ relative to Opus. The percentages compare bounds, using $100(1-U_{\rm new}/U_{\rm old})$. At 18:25 UTC on 26 December, \href{https://cohn.mit.edu/sphere-packing/}{Henry Cohn's table} listed the sprint value for 16D and cited \href{https://github.com/JUrban/sp2}{J. Urban, Congruent ball packings}, reference 38.
+
+\topic{What changed}
+Opus replaced the single degree-14 bound on nearby centers by three degree-18 bounds. Each applies up to a different distance. The radial linear program chooses how much to spend on each bound. Both pre-existing verification programs accepted the supplied witness with no change to the programs.
+
+The follow-up retains all three caps. It adjusts the auxiliary two-by-two matrix using the slack available in each three-variable polynomial inequality and rescales the other matrices. It also chooses separate parameters for each bound before refitting the radial polynomial.
+
+\topic{What was checked}
+The primary calculation uses exact matrix tests, a C11 sign checker, rational polynomial inequalities and interval arithmetic. The independent implementation checks the three-variable signs using integer subdivision and the radial inequalities using a separate interval calculation. The rational expression for the final certificate lies between $0.0228609981479206957248$ and $0.0228609981479206957249$.
+
+\textbf{Reproduction.} In the accompanying archive, unpack \texttt{deliverables/replay-inputs.zip} in the root directory. With Python 3.12, python-flint 0.9.0, C11 and C++20 compilers, run
+\begin{quote}\ttfamily
+python -B followup/d16/check.py --case opus\\
+python -B followup/d16/check.py --case refined
+\end{quote}
+The \texttt{dropin} case uses the original sprint file format. See \texttt{followup/d16/README.md} for all cases, exact inputs and the mathematical dependencies.
+
+\newpage
+\titleline{Derivation and checks}
+\topic{Combining the three bounds}
+With minimum separation one, write $v$ for squared distance and put $q=v^{-k}$ when $v<T=1/(2(1-c))$, with $q=0$ otherwise. Write $W=\sum q$ and $V=\sum q(1-q)$ over neighbors of a given site. The \src{a19/bv3/README.md}{shifted moment inequality} and cyclic triangle cancellation give
+\[
+ \mathbb{E}[W^2-NW+N\gamma V]\leq 0,\qquad
+ \gamma=\frac{1+\sum_j a_j+(2\lambda-\lambda^2)F(1,1,1)}{N}
+\]
+where $N$ is an upward-rounded count bound and the expectation averages over sites. For any $r>1/2$, substitute $W^2\geq 2rNW-r^2N^2$. The average sum per site of
+\[
+  \frac{q(2r-1+\gamma(1-q))}{r^2N}
+   =\frac{q(1+\gamma'(1-q))}{N'},\qquad
+ N'=\frac{Nr^2}{2r-1},\qquad \gamma'=\frac{\gamma}{2r-1}
+\]
+is at most one. Nonnegative combinations preserve the bounds with a separate $\lambda,r$ for each cap. This proves the conversion used by the primary checker. The \src{a09/README.md}{radial argument} uses all three costs, splitting at every cutoff.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Cosine $c$ (displayed) & Power $k$ & Shift $\lambda$ & Tangent $r$ & Count $N$\\
+\midrule
+0.625 & 15 & 0.2317572 & 1 & 7355.221639\\
+0.65 & 15 & 0.2666228 & 0.99791 & 7394.250283\\
+0.66 & 16 & 0.2434155 & 0.99715 & 7406.907217\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The exact binary cutoffs are in the files. For the original third cap, the suggested shift $0.27$ fails the required positivity test. With $f_\lambda(x)=F(x,x,1)+2\lambda F(1,x,x)$, exact evaluation gives
+\[
+ -0.170 < f_{0.27}(-0.572831) < -0.169.
+\]
+The submitted witness actually uses $0.23$ and passes. On each original cap the shift in the table is the largest multiple of $10^{-7}$ passing this positivity test.
+
+\topic{Rescaling the matrices}
+Use the \src{a09/strong/README.md}{three-point notation}. Set $z=1+2b_{01}+b_{11}$ and $L=\sum a_j+F(1,1,1)$. Choose $\rho$ and multiply all $G_k$ and $a_j$ by $s>0$. Set
+\[
+ b'_{11}=s\rho,\qquad b'_{01}=\frac{s(z-\rho)-1}{2},\qquad
+ b'_{00}=\frac{(b'_{01})^2}{b'_{11}}+\varepsilon .
+\]
+Before rounding, the pair polynomial scales by $s$. The triple sign now requires $S+3\rho\leq0$. The verified choices use $\rho/b_{11}=1.0249,1.1870,1.6889$ respectively. The count objective and its minimizing scale are
+\[
+  1+sL+\frac{(s(z-\rho)-1)^2}{4s\rho}+\varepsilon,\qquad
+  s=\big((z-\rho)^2+4\rho L\big)^{-1/2}.
+\]
+The optimizer rounds the solution into binary fractions. Both paths verify the resulting matrices and polynomial signs afresh. Verification uses the saved witnesses and requires no numerical optimizer.
+\end{document}

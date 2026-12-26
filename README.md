@@ -1,6 +1,6 @@
 # Congruent ball packings
 
-**[16D follow-up](followup/d16/README.md)** · The review of the Opus certificate and the subsequent refit give a strict upper bound of **0.022860998147921**. The sprint reports and tables below preserve the earlier results.
+**[16D follow-up](followup/d16/README.md)** · [Two-page PDF](followup/d16/note.pdf) · The review of the Opus certificate and the subsequent refit give a strict upper bound of **0.022860998147921**. The sprint reports and tables below preserve the earlier results.
 
 **[Reports and data](deliverables/README.md)** · [Public comparison in 90 dimensions](deliverables/comparison/README.md) · [Final PDF](deliverables/sprint-final/sphere-packing-report.pdf) · [All 65,530 tabulated bounds](deliverables/sprint-final/results.csv)
 

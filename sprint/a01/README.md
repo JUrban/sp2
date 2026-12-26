@@ -1,5 +1,7 @@
 # Local two-color area bound in nine dimensions
 
+See also [the unrestricted layer estimate](general.md), valid without a coloring or gap hypothesis.
+
 At separation $\sqrt2$ let the sites of a planar set $P$ support disjoint complete $D_7$ layers in orthogonal seven-space. The following sufficient condition allows the odd cycles in [the obstruction to global coloring](../../local/d7-odd-bond-cycles.md). It gives number density at most one under a local hypothesis. The unrestricted problem remains open.
 
 ## A planar theorem

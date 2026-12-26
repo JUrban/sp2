@@ -28,6 +28,8 @@ GROUPS = {
     "table": ["merge.py"],
     "modal": ["a36/modal.py", "a36/batch.py"],
     "contracted": ["a36/high/replay.py", "a36/high/compare.py"],
+    "integer": ["a30/high/test_dyadic.py", "a30/high/check.py --match",
+                "a30/high/check.py --through 1260"],
     "compact51": ["a18/check.py --geometry 51"],
     "compact": ["a18/check.py --geometry --reuse-51"],
     "blocks": ["a35/replay.py"],
@@ -38,11 +40,12 @@ GROUPS = {
     "six": ["a44/d6/audit.py --full", "a45/verify.py"],
     "exterior": ["a19/certify.py", "a39/five_six.py", "a39/seven.py", "a45/d7/localized_verify.py"],
     "exponent": scripts("a37/improve","caps pos saddle packet transfer gain") +
-        scripts("a55","envelope crossing detour") + ["lead/paired/cert.py"],
+        scripts("a55","envelope crossing detour") + ["lead/paired/cert.py","lead/shallow/cert.py"],
     "uniform": scripts("a57","finite uniform") + ["a57/strong/replay.py"],
     "window": scripts("a55/wide","envelope") +
         scripts("a55/wide/laplace","caps_check kernel_check packet_check contour signed") +
         scripts("a55/wide/window","kernel rays"),
+    "disc": scripts("a55/wide/disc","check_kernel check_edges check"),
     "threshold": scripts("a55","product bank") + scripts("a52/lower","envelope packet wide results"),
     "layers": scripts("a46/hybrid/binary","multiplicity charge conflicts") + ["a46/rotated/check.py"],
     "line": ["a17/check_line14.py","a17/check_cover13.py","a17/three/check.py",
@@ -51,7 +54,7 @@ GROUPS = {
         scripts("a48","triangle low cross propagate exceptional sources align5 nearest5 margins graph") +
         scripts("a47/stars","shells cliques sturm cuts strong seven"),
 }
-TABLE = ("modal","blocks","compact51","compact","contracted","shells","neighbors","refit","five","six","exterior","table")
+TABLE = ("modal","blocks","integer","compact51","compact","contracted","shells","neighbors","refit","five","six","exterior","table")
 
 
 def manifest():
@@ -99,6 +102,9 @@ def execute(group, logs):
         with output:
             print("Running",group,spec,flush=True)
             result=subprocess.run(cmd,cwd=ROOT,env=ENV,stdout=output,stderr=subprocess.STDOUT)
+            if group=="integer" and "--through" in args and result.returncode==0:
+                output.seek(0)
+                assert output.read()==(HERE/"a30/high/verified.csv").read_bytes()
             output.seek(max(0,output.tell()-4096))
             tail=output.read().decode(errors="replace").strip()
         if result.returncode:

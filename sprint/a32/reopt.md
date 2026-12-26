@@ -1,5 +1,7 @@
 # Independent audit of the reoptimized dimension-five bound
 
+See [the additional pair inequalities](FINAL.md) for a further improvement.
+
 I checked [the first improvement](../a45/reopt/README.md) at `4baa3e1`, [the larger family](../a45/reopt/LARGER.md) at `68daf56`, [the 5602.47 calculation](../a45/reopt/LATEST.md) at `5418f1a`, and [the 5650.31 calculation](../a45/reopt/FINAL.md) at `6cf59e8`. All four pass. The table gives **strict upper bounds** rounded up at 15 decimal places. Gains are in millionths. An ellipsis indicates a truncated display of a rational minimum used in full in the density calculation.
 
 | Input | Gain used | Crop alone | With the [a19 exterior estimate](../a19/README.md) |

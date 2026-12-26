@@ -211,7 +211,7 @@ def standard():
     return old,light,free
 
 
-def minimum(files,first,wide,both,free46=1241,free44=357,free43=251):
+def minimum(files,first,wide,both,free46=1241,free44=357,free43=251,direct_pairs=False):
     old,light,original = standard()
     assert original[43]>251 and original[44]>357
     free = {43:Q(free43),44:Q(free44),45:Q(45,43)*free44,46:Q(free46)}
@@ -252,6 +252,8 @@ def minimum(files,first,wide,both,free46=1241,free44=357,free43=251):
                         key = (i,p,row)
                         return max(map(eval_at,[old[key]]+new.get((I,key),[])))
                     base = sum(map(best,I))/p-120*comb(p,2)
+                    if direct_pairs:
+                        base += 10*(comb(I.count(7),2)+I.count(3)*I.count(7))
                 else:
                     base = eval_at(old[None,0,row])
                 extra = 0

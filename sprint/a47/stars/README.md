@@ -1,6 +1,14 @@
 # Independent audit of the defect-degree density argument
 
-**Extension.** [The stronger theorem](strong.md) proves the same sharp density and average error bounds at bad degree 39 for $E_6$ and 64 for $E_7$, retaining tolerance $10^{-36}$ and the radius $3/2$. Run `taskset -c 9 venv/bin/python sprint/a47/stars/strong.py` from the repository root. See [the replay](strong.log).
+**Extensions.** [The six-dimensional proof](strong.md) and [the final seven-dimensional proof](seven.md) give the sharp density and average error bounds at bad degree **39 for $E_6$ and 71 for $E_7$**, retaining tolerance $10^{-36}$ and the radius $3/2$. These caps are optimal for periodic uniqueness and positive average error control by [the degree-40 and degree-72 examples](../../a48/layers.md). For verification run the following from the repository root, and compare [strong.log](strong.log), [sixholes.log](sixholes.log) and [seven.log](seven.log).
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for check in strong sixholes seven
+do
+    taskset -c 9 venv/bin/python sprint/a47/stars/"$check".py || exit 1
+done
+~~~
 
 I checked [a48/density.md](../../a48/density.md) through `1f476d0`, with close-defect limits **19, 36, 61**. I find no gap in those sufficient conditions. The sharp quantities here are the resulting densities. The degree threshold 17 in dimension five for *containment with an exact triangle* is a different sharp statement. None of this identifies optimal degree thresholds for density.
 

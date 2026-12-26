@@ -1,5 +1,7 @@
 # Seedless sharp density in six and seven dimensions at defect degrees 39 and 64
 
+**Update.** [The subsequent seven-dimensional proof](seven.md) raises the $E_7$ cap to 71 at the same tolerance, optimal for periodic uniqueness and the average estimate.
+
 Consider any packing $Y$ with minimum separation $\sqrt2$. Two sites are neighbors if their distance is at most $3/2$. For a chosen $0\le\epsilon\le10^{-36}$, call a site $p$ **good** if in some orthogonal frame every root $r$ in the indicated system has a distinct site within $\epsilon$ of $p+r$. All other sites are **bad**. Use roots of squared length two. Write $N$ for the number of roots and $d$ for the degree in the root graph (adjacency at inner product one).
 
 **Theorem.** If each bad site has at most $B$ bad neighbors, the following sharp upper number densities hold. No good site is assumed to exist. Periodic equality forces the root lattice up to isometry. The [average error conclusion](../../a11/average.md) holds with $c=10^{-7}$, including all sites of $Y$.

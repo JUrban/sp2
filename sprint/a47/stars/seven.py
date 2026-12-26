@@ -1,5 +1,16 @@
 """Finite tests for the strengthened seedless E7 result in seven.md."""
 from strong import Counter, F, Strong, bits, combinations, dot, mask, matrix, ppl, sy
+from graph import orbit
+
+
+class OrderedShell(Strong):
+    def reps(self, candidates, fixed):
+        gens = [g for g in self.perms if all(g[i] == i for i in bits(fixed))]
+        pending = set(candidates)
+        while pending:
+            x = min(pending)
+            pending -= orbit(x, gens)
+            yield x
 
 
 def small(s, size):
@@ -106,7 +117,6 @@ def components(s, shapes):
     print("Maximum contacts in components of size at most three", maximum)
 
 
-
 def opposite_test(s, v, Z, j, G, K):
     # Enumerate the opposite special set, starting with G on the rows.
     X = s.A[j] & Z
@@ -150,7 +160,6 @@ def opposite_test(s, v, Z, j, G, K):
 
 def direct(s, shapes, v):
     counts = Counter()
-
     survivors = []
 
     def test(Z, j, omitted):
@@ -254,9 +263,13 @@ def spectral(s):
 
 
 if __name__ == "__main__":
-    s = Strong(7)
+    s = OrderedShell(7)
     s.B, s.a, s.b = 71, 39, 15
     assert 16*(s.a+1) > 5*126
+    assert Counter((s.A[i] & s.C[0]).bit_count() for i in bits(s.U ^ s.C[0])) == {
+        8: 60, 1: 32, 0: 1}
+    m = 41**7
+    assert m+22500*m*(m-1)//2 < 10**28
     assert s.B+s.b+F((126-s.B-s.b)*s.b, 126-s.a+s.b) < 92
     assert 126-6-s.B > s.b
     cuts(s, 7)

@@ -1,8 +1,9 @@
 """Numerical radial LP with several independent kernel columns."""
-from angular import *
+from angular import F, ROOT, codes, data, floats, ref
+import numpy as np
+import time
 from compact_profiles_20261212 import search as compact
 from radial import HERE
-from replay import kernel
 import math
 
 def radial_lp(n,s,d,margin,models,counts):
@@ -114,6 +115,8 @@ if __name__=="__main__":
     p.add_argument('--extra',type=int,default=4)
     p.add_argument('--radius',type=float,default=1.)
     p.add_argument('--steep',type=float,default=1.)
+    p.add_argument('--sweep',type=float,nargs=2,action='append',metavar=('BENEFIT','DIAGONAL'),
+                   help='Each occurrence proposes one pair of objective weights.')
     args=vars(p.parse_args())
     for n in args.pop('dims'):
         t0=time.time()

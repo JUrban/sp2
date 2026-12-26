@@ -74,3 +74,11 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 5 venv/bin/python sprint/a09
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 5 venv/bin/python sprint/a09/mixture.py 30 -j 28
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 5 venv/bin/python sprint/a09/dilate.py 30 -j 29 -m 0.016 --benefit 0.0017 --radius 1.012 --steep 1.012
 ~~~
+
+The 39D search that adjusts both the amplitude and support can be run with
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 5 venv/bin/python sprint/a09/mixture.py 39 -j 28 -m .012 --radius 1.008 --steep 1.008 --sweep .001 .08 --sweep .0016 .07 --sweep .0024 .12
+~~~
+
+For fixed angular blocks and profile, [amplitude.py](amplitude.py) explores a finite grid of amplitudes by adding columns to the radial LP. On either shell the pair allowance is concave in the amplitude, so using the cost-weighted mean amplitude preserves feasibility in exact arithmetic. Final verification uses the exported rational parameters. As in the original search, only the proof witnesses and their inputs are needed to verify the result.

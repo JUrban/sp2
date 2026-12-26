@@ -139,3 +139,129 @@ $(n/m)^{2/3}$ and the angular remainder by $n/m$ before division
 of that remainder by $n^{1/3}$. The recursive intervals include
 both endpoints, splitting into adjacent integer intervals, and the
 log correction is largest at the left endpoint since $n>e^3$.
+
+## An independent bridge through dimension 65,536
+
+Use the [universal radial gain](../../a34/blocks.md) $1.88$ for
+all $n\ge1000$ in this bridge. The proof applies with three rows
+since it uses only the graph identities and the spectral estimate.
+The latter follows as in [a35](../../a35/blocks.md) by pairing each
+numerator factor with a denominator factor in the decreasing
+probability for row $a$. The pairing uses index $r$ if $r<a$ and
+$r+1$ otherwise. Interlacing then bounds the total decreasing
+probability by $(i+j+h+3)/(n-6)\le1/3$. The positive test vector
+$2^{-(i+j+h)/2}$ gives spectral radius at most $2\sqrt2/3<.95$.
+For $q$ a lower bound for the Rayleigh quotient and
+$s=q-2(1-q)/n$ this proves
+$$
+ \log\Delta_n\le\log P+\log((n+2)/3.76)
+               +\tfrac n2\log((1-s)/2).
+$$
+The bound decreases with $q$.
+
+[ends.py](ends.py) starts with the trivial and Blichfeldt inequalities.
+Where needed for $90\le n<3000$, it uses the proposed integer
+weights from a57. Appending a zero to both labels leaves the
+representations unchanged, so the three-row dimension and transition
+checker applies. Below $1000$ it uses the ordinary projection
+denominator $1-\max(0,2s-1)^n$ in place of $1.88$, with $0<s<1$.
+
+For $3000\le n\le65536$, [bridge.py](bridge.py) takes only the
+primary nonnegative integer vectors $v$ and the block and label
+parameters from a35. It uses the first 371 blocks of
+[radial_blocks](../../a35/radial_blocks.jsonl) through 13999
+and all 170 [blocks](../../a35/blocks.jsonl) thereafter. It reads
+neither the CSV nor any numerical inequalities in the stored proofs.
+The signed auxiliary vectors and the separate Hardy, radial sign
+and operator perturbation tests are unnecessary for the three
+correction bounds.
+
+At each block endpoint the checker forms harmonic dimensions as
+differences of binomial coefficients. Each pair correction uses
+the ratio of the two squared-length differences in the Weyl product.
+For the Rayleigh quotient the exact product of opposite transitions
+is square-rooted down to multiples of $2^{-50}$. The chord check
+from [a35](../../a35/blocks.md) applies as follows.
+
+* Set $x=n-7$, $z=\log x$, $L\le x\le H$ and
+  $M=\max(i+j+h)+9$. The dimension ratio is log convex in $z$
+  by the [pair-counting argument](../../a35/longer.md). In that
+  argument the negative pair sums lost at a specified total $-k$
+  use distinct removed integers $-h$ with $h<k$. The missing
+  partners of inserted nonnegative integers use distinct removals
+  with $h\ge k$. This proves nonnegativity of the multiplicities.
+  Termwise comparison of ordered shifted rows then pairs denominator
+  factors with numerator factors of at least as large a shift.
+  The log curvature of each $x+c$ is $xc/(x+c)^2$, increasing
+  in $c$ over $0\le c\le2M<L$. Positive sums preserve the needed
+  log convexity, giving the upper chord for $\log P$.
+* For an edge let $U$ be the log derivative of $\sqrt x J_e$ in
+  $z$, with the notation $A_*,B_r,C_r,d_r$ of a35. Its first
+  pairing expresses $U$ as a nonnegative sum of differences
+  $X_v-X_w$, where $X_c=x/(x+c)$ and $0\le v\le w\le2M$.
+  Each such difference has derivative equal to itself times
+  $1-X_v-X_w\le-(L-2M)/(L+2M)$. For the upper bound on $U$ the
+  second pairing uses $B_r\ge C_{r+1}+1$ and convexity of $X_c$
+  in $c$. The remaining term gives $M/(L+M)$ in directions 2 and
+  3 and at most
+  $(2M+1)/(L+2M+1)-M/(2(H+M))$ in direction 1. In the last
+  case the expression increases up to $M$ by
+  $H/(H+M)^2\le L/(L+M)^2$ and the same inequality at any
+  smaller nonnegative argument. Both bounds are checked below
+  $(L-2M)/(L+2M)$. Thus $U'+U^2\le0$, proving concavity of
+  $\sqrt xJ_e$ in $z$. Summing gives the lower chord for
+  $\sqrt x q$ of the fixed trial. Directed endpoint rounding
+  preserves both chords.
+
+## From 100 million onward
+
+The previously [verified scaled table](../graph/scaled.py) gives
+conservative $r,c,b$ for each of the last four samples with no extra
+log term. With $y=n^{1/3}$ and $\epsilon=\gamma-r\log 2$ the error
+after subtracting a target $C y-t\log n$ is bounded above by
+$$
+ \epsilon y^3+(c-C)y+b+3t\log y.
+$$
+Its second derivative is $(6\epsilon n-3t)/y^2$. The endpoint test
+in [ends.py](ends.py) uses these rounded table entries, checking
+$6\epsilon n>1$ starting at the left endpoint. The intervals adjoin
+and reach $2\cdot10^{12}$.
+
+For even $n=2m\ge 2\cdot10^{12}$ only the classical row of
+[a55/product](../../a55/product.md) is needed. The exponent in
+natural units is at least $\gamma+(1-\eta)b/2$. Here
+$\tau=mb^2$ increases and $(3.35+\tfrac12\log\tau)/\tau$
+decreases over $\tau\ge4.45$. Hence a positive gain at the first
+point suffices. The input to the [crossing theorem](../../a55/crossing.md)
+comes from the ratio threshold $2.084$ and $q_0>.6366$ for
+the classical packet. On the bank, $Z$ is on the unit circle with
+$\Im Z/\Re Z>2.084$, so $|Z-i|<1$. Removing the diagonal after
+joint normalization costs at most one, and $10^4+1<m^2$.
+
+There is also a shorter handoff avoiding the harmonic quadrature.
+Keep $Y_0=2.18727$, choose $c=.313$ and use the explicit
+[elementary bank](../../a41/slit.md). The script checks
+$C_-(Y_0)>c$, the same ratio $>2.084$, $\tau>4.45$ and
+$\eta<.94$ at $m=10^{12}$. The lower bound
+$q_0\ge(2/\pi)(1-b)>.6366$ holds throughout. These are sufficient
+for the same packet and crossing conclusions.
+
+For odd $n$, stacking periodic packings one diameter apart multiplies
+density by $V_{n+1}/(2V_n)$. A periodic approximation loses a
+vanishing fraction as the repeat cell side tends to infinity after
+selecting a high-count cell in increasingly large balls. The gamma
+inequality $\Gamma(x+1/2)^2\le\Gamma(x)\Gamma(x+1)$ gives
+$2V_n/V_{n+1}\le2\sqrt{(n/2+1)/\pi}<n$. The extra log cost is
+less than $\log n<n^{1/3}$, valid at the first endpoint and then
+by monotonicity of $\log n/n^{1/3}$. Since $1+t\le4/3$, all three
+targets follow.
+
+## Reproduction
+
+Run from the root with assertions enabled and python-flint.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+taskset -c 10 venv/bin/python -B sprint/a49/strong/ends.py
+taskset -c 10 venv/bin/python -B sprint/a49/strong/bridge.py
+~~~

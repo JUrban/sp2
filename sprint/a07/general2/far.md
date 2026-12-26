@@ -24,7 +24,7 @@ $$
  1-\dfrac{(2-c)(2-S)}{S},& c>2-S/2 .
  \end{cases}
 $$
-Here $c$ may be capped at two. Use $w\le1$ when $S=2$ and $w=0$ when $S=0$. In the first branch $D\ge S/2$, so $w^2=Q$ (if $D=Q$ equality forces $m=1/2$). Then $c-1\ge(2-S)m$ and $m\ge0.377w$. For the second branch, either $w^2=Q\le S/2$ or $w^2=1-2m+Q\le1-(2-S)Q/S$ with $Q=D\ge2-c$.
+Here $c$ may be capped at two. Use $w\le1$ when $S=2$. In our applications $S=0$ requires two neighbors both at radius $1/2$, so the squared planar gap is at most one, forcing odd rounding and $w=0$. In the first branch $D\ge S/2$, so $w^2=Q$ (if $D=Q$ equality forces $m=1/2$). Then $c-1\ge(2-S)m$ and $m\ge0.377w$. For the second branch, either $w^2=Q\le S/2$ or $w^2=1-2m+Q\le1-(2-S)Q/S$ with $Q=D\ge2-c$.
 
 For an anchor of radius $x$ and another neighbor of radius $y<1$, one may take $S=\min(2,2x^2+2y^2-1)$. Indeed the sums of coordinate rounding errors with $p$ are at least $4-2x^2,4-2y^2$ by [the rounding estimate](../../../geometry/weak-triples.md), and all three sums together are at most seven by the circle triangle inequality. If a pair of neighbors has upper bounds $u,v$ on $w$ relative to the same anchor, and at least one has the translation lattice at $p$, its squared planar gap is at least $2-(u+v)^2$ since two odd vectors differ by a vector of $D_7$. An upper bound $u^2<1/8$ for every representative implies that neighbor has this lattice by [the coordinate averaging argument](../general.md). Thus even a neighbor of radius above $1/\sqrt2$ can sometimes be used for this comparison.
 

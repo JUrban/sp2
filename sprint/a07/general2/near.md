@@ -4,7 +4,7 @@ Assume the setup of [the far case](far.md), now with two nearest projected neigh
 $$
  g+t\le9011/8192<1.10.
 $$
-Both distances lie in $[1/2,0.6]$. The anchors $q,r$ have the translation lattice at $p$ and their mutual planar distance is at least one. Use the smaller angle $\omega$ at $p$ between the anchors. Thus $\omega>2.27$, since $\cos\omega\le((g+t)^2-1)/(2gt)-1$ and at fixed sum $g+t$ the product is minimized at $g=1/2$. We establish an ordinary cell area of at least $0.49$ inside a disk of radius $8847/16384$.
+Both distances lie in $[1/2,0.6]$. The anchors $q,r$ have the translation lattice at $p$ and their mutual planar distance is at least one. Use the smaller angle $\omega$ at $p$ between the anchors. Thus $\omega>2.27$, since $\cos\omega\le((g+t)^2-1)/(2gt)-1$ and at fixed sum $g+t$ the product is minimized at $g=1/2$. We establish an ordinary cell area of at least $0.493$ inside a disk of radius $8847/16384$.
 
 ## Near opposite half shifts
 
@@ -17,6 +17,8 @@ $$
  z\le\tau(g)=1/2-\sqrt{1/2-g^2}.
 $$
 Thus the shift of $q$ is within $\tau(g)$ of an all-half-integral vector, and likewise for $r$. The two approximating vectors represent opposite classes modulo $D_7$. Indeed otherwise $(g+t)^2+(\tau(g)+\tau(t))^2\ge2$, impossible even at the upper bounds just given.
+
+Let $e$ bound the distance of the shift difference $q-r$ to the odd integer coset. Use both the sum of their $\tau$ bounds and the [odd-coset estimate](far.md) using the maximum angle allowed between them. The corresponding rounding sum has upper bound $7-E(g_+)-E(t_+)$ by [the improved sums](sums.md) with upper endpoints $g_+,t_+$. In particular the perturbations of the two half shifts differ in normed vector distance by at most $e$. Indeed their difference has norm at most $\tau(g)+\tau(t)\le0.26<1/\sqrt2$, so it realizes the distance to the odd coset.
 
 Consider any further site at radius $x$ from $p$ through $8847/8192$. Choose a representative internal point and sort its absolute rounding errors as $M=a_1\ge\dots\ge a_7=m$. Write $S=\sum a_i$, $Q=\sum a_i^2$. If the translation lattice differs, choose the point with $M\ge1/4$, allowing closure modulo $D_7$. This is possible since at least one coordinate varies modulo one by [the dual axis test](../../../geometry/rotated-d8.md), and a translate of a nontrivial closed subgroup of the circle reaches rounding error at least $1/4$.
 
@@ -32,13 +34,19 @@ $$
 in some order. Suppose $x\in[l,X]$. Let $G$ denote the actual radius of an anchor in its interval, $G_+$ the upper endpoint, and $c$ a lower bound on the cosine of its angular distance to the site. Put
 $$
  u=\max(G^2-2G x c),\qquad
- E=\tau(G_+),
+ B=\tau(G_+),\qquad F=\min(B,e+\tau(G'_+)),
 $$
-where the maximum uses the two interval endpoints for $G$ and $l$ or $X$ for $x$ according to the sign of $c$. The squared planar gap is at most $x^2+u$. The squared internal distance to this approximating shift is therefore at least
+where $G'_+$ is the upper radius for the other anchor. Thus $F$ bounds the norm of the perturbation. The maximum uses the two interval endpoints for $G$ and $l$ or $X$ for $x$ according to the sign of $c$. The squared planar gap is at most $x^2+u$. The squared internal distance to this approximating shift is therefore at least
 $$
- 2-x^2-u-\min\{2.65E+E^2,\ 2E\sqrt{[2-l^2-u]_+}\}.
+ 2-x^2-u-\min\{2B+B^2,\ 2.65F+F^2,\ 2F\sqrt{[2-l^2-u]_+}\}.
 $$
-For the first error term use the $D_7$ covering radius $\sqrt{7/4}$, and for the second apply the triangle inequality to the lower bound $\sqrt{[2-x^2-u]_+}$ at the actual shift.
+For the first error term take a shortest representative to the approximating shift. Its entries have magnitude $1/2-a_i$, with possibly one changed to $1/2+m$ to correct parity. The absolute perturbations $f_i$ of the half shift satisfy $\sum f_i-2\min f_i\le G^2-1/4+\tau(G)^2=\tau(G)\le B$ by the near-half estimate above. Thus $\min f_i\le B/5$ and $\sum f_i\le 7B/5$. The increase in the squared norm is at most
+$$
+ B^2+(1-2m)\sum f_i+4m\max f_i
+ \le B^2+((1-2m)7/5+4m)B
+ \le B^2+2B.
+$$
+For the second error term use the $D_7$ covering radius $\sqrt{7/4}$, and for the third apply the triangle inequality to the lower bound $\sqrt{[2-x^2-u]_+}$ at the actual shift.
 
 For each anchor form $u-1/4$ plus this error term. Take upper bounds $U,V$ on the results and sort with $U\le V$. The larger internal distance can be assigned to the more restrictive bound. Consequently
 $$
@@ -53,19 +61,21 @@ Indeed when $J>1$ the rounding estimate gives $J\le S/2\le S-Q$ and $S-Q\le x^2+
 
 [envelope.hpp](envelope.hpp) computes the minimum by splitting at $m=(V-U)/2$, keeping only applicable pieces. On either piece it remains to minimize the maximum of two affine forms minus $Q$. For $m$ in a prescribed interval the vertices of the sorted polytope occur at either endpoint of this interval or the all-equal vertex $m=M=1/8$. At each endpoint $M$ is $1/2$ or $\max(m,1/8)$, with all entries either $m$ or $M$. Indeed any other block of equal entries can vary freely until meeting another block or a bound. Also a free lower endpoint block can vary unless all entries equal $1/8$. Subdividing by equality of the two affine forms adds only intersections with edges. Enumerate crossings on all vertex pairs, harmlessly including nonedges. On each resulting part the objective is concave, so checking the vertices suffices.
 
+Denote the computed lower envelope by $\Psi(U,V)$. It can also bound $J$ from above. For a trial upper bound $T$ on $J$, set $Y=2-T$, $d=X^2-Y$. If $J\ge T$, then $1+2M-Q\le Y$. The other two entries minus $Q$ are at most $X^2$, hence
+$$
+ Y\ge\Psi(U+d,V+d).
+$$
+Failure of this test certifies $J<T$. The checker uses bisection on trial values and only reduces the upper bound on a valid certificate.
+
 ## A second radial exclusion
 
-For the comparison from the site to an anchor, the [odd-coset bound](far.md) applies through $x=1$ for class $O$, using rounding sum bound $2G^2+2x^2-1$. Indeed $2-x^2\ge1$ forces $Q\ge2M$ and $M>0$. For an upper endpoint $X>1$ the inequality $7M^2\ge2M-(X^2-1)$ forces
-$$
- M\ge(1+\sqrt{8-7X^2})/7=:b
-$$
-if $8-7X^2>1/64$, since the smaller root is below $1/8$. Thus $S\ge2-(X^2-1)/b$ and the rounding sum to the anchor is at most $1+2G^2+(X^2-1)/b$. Skip this test if the discriminant bound fails or either sum bound exceeds two.
+For each comparison from a site of class $O$ at radius at most $X$ to an anchor of radius at most $G_+$, the sum of absolute coordinate rounding errors is at most $7-E(X)-E(G_+)$ by [the rounding sums](sums.md) and the circle triangle inequality. Here $M>1/8$ relative to $p$, as required in the long case. Skip the following test unless both sum bounds are strictly below two.
 
 With these sum bounds both planar gaps to the anchors must have squares at least one. If $a,b'$ are upper bounds for those squares, and $w_q,w_r$ the corresponding upper bounds on odd-coset norms, require
 $$
  b'+(w_q+e)^2\ge2,\qquad a+(w_r+e)^2\ge2.
 $$
-Here $e$ bounds the odd-coset norm of the difference of the two anchors themselves. Use both the sum of their $\tau$ bounds and the odd-coset estimate using the maximum angle allowed between them. The inequalities follow by subtracting odd approximations. Upper endpoints for the two radii are valid in the cosine law as in [the far calculation](far.md), since $X^2-G^2<1$ and each relevant squared gap is at least one. This test is implemented in [short.hpp](short.hpp).
+Here $e$ bounds the odd-coset norm of the difference of the two anchors themselves. The inequalities follow by subtracting odd approximations. Upper endpoints for the two radii are valid in the cosine law as in [the far calculation](far.md), since $X^2-G^2<1$ and each relevant squared gap is at least one. This test is implemented in [short.hpp](short.hpp).
 
 ## Sector areas and the finite calculation
 

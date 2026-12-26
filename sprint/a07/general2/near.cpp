@@ -26,10 +26,10 @@ int sgncos(int a,int b){
  if(a<=N/2 && b>=N/2)return -A;
  return min(cosines[max(a,0)],cosines[min(b,N)]);
 }
-Z opp(Range g,int x,int X,int co){
+Z opp(Range g,int x,int X,int co,int e0){
  Z u=max(sq(g.a)-fl(2*Z(g.a)*(co>0?x:X)*co,A),sq(g.b)-fl(2*Z(g.b)*(co>0?x:X)*co,A));
- int e=tau(g.b);
- return u-L/4+min(ce(265*Z(K)*e,100)+sq(e),2*Z(e)*rt(max(Z(0),2*L-sq(x)-u)));
+ int e=min(tau(g.b),e0);
+ return u-L/4+min(min(2*Z(K)*tau(g.b)+sq(tau(g.b)),ce(265*Z(K)*e,100)+sq(e)),2*Z(e)*rt(max(Z(0),2*L-sq(x)-u)));
 }
 unordered_map<int,int> tab;
 Z env(Z u,Z v){
@@ -45,10 +45,10 @@ Z env(Z u,Z v){
 #include "short.hpp"
 struct Lens{
  int h;const int *c;const int *sector;
- Range r[80];
+ Range r[104];
  int m,n;
- int step[80][80];
- Z err[80];
+ int step[104][104];
+ Z err[104];
  int cut(int x,int g,int j){
     if(j>=N/2 || x>=h)return 0;
     Z co=cosines[j], cp=min(Z(A),co+1);
@@ -78,32 +78,47 @@ struct Lens{
        x=y;
     }
     n=m;
-    for(int i=0;i<7;++i){
-       r[n]={K,h};err[n++]=rt(L+L*i/8);
+    for(int i=0;i<4;i++)for(int j=0;j<7;++j){
+       r[n]={min(h,K+i*K/64),i==3?h:min(h,K+(i+1)*K/64)};err[n++]=rt(L+L*j/8);
     }
     int bnds[]={48,56,58,60,61,62,63,64};
     for(int i=0;i<7;i++)for(int j=0;j<7;++j){
        r[n]={bnds[i]*K/64,bnds[i+1]*K/64};err[n++]=rt(L+L*j/8);
     }
-    assert(n<=80);
+    assert(n<=104);
     for(int i=0;i<n;++i)for(int j=0;j<n;++j){
        Z d=L/4;
        if(i<m || j<m)d=max(d,2*L-sq(err[i]+err[j]));
-       if(i>=m+7 && j>=m+7)d=max(d,min(L,5*L/2-sq(r[i].b)-sq(r[j].b)));
+       if(i>=m && j>=m){
+          Z a=esum(r[i].b),b=esum(r[j].b);
+          Z cut=(i>=m+28 && j>=m+28)?L:(i>=m+28 || j>=m+28)?L/2:7*L/16;
+          d=max(d,min(cut,(a+b-3*L)/2));
+       }
        step[i][j]=angle(r[i],r[j],d);
        assert(step[i][j]>0);
     }
  }
+ int choice(int j,Z a,Z b,int X){
+    Z top=min(7*L/4,sq(X)+max(a,b));
+    int lo=j,hi=j+6;
+    while(lo<hi){
+       int k=(lo+hi)/2;
+       Z threshold=sq(err[k]), Y=2*L-threshold, e=sq(X)-Y;
+       if(top<=threshold || Y<env(a+e,b+e))hi=k;
+       else lo=k+1;
+    }
+    return hi;
+ }
  int value(Range g,Range t,int lo,int hi,int debug=0){
     int e=min(tau(g.b)+tau(t.b),odd(g.b,t.b,pairmax(g.b,t.b,sgncos(lo,hi))));
-    int f[N+2][80]{};int best=0;
+    int f[N+2][104]{};int best=0;
     for(int i=0;i<hi;++i){
-       int costs[80]{};
+       int costs[104]{};
        for(int j=0;j<m;++j)costs[j]=loss(r[j].a,g.b,t.b,i,hi);
        int u=sgncos(i,i+1),v=sgncos(lo-i-1,hi-i);
        int x=(angle(g,{K/2,K},L)>i+1 || angle(t,{K/2,K},L)>hi-i)?K:K/2;
        for(int k=0;k<4;++k){
-          Z a=opp(g,x,h,u),b=opp(t,x,h,v);
+          Z a=opp(g,x,h,u,e+tau(t.b)),b=opp(t,x,h,v,e+tau(g.b));
           int y=root(env(a,b));
           if(y<=x)break;
           x=y;
@@ -117,11 +132,18 @@ struct Lens{
              else l0=y;
           }
           x=max(x,l0);
+          int left=x-1,right=h;
+          for(int k=0;k<8 && left+1<right;++k){
+             int y=(left+right)/2;
+             if(sq(y)<env(opp(g,x,y,u,e+tau(t.b)),opp(t,x,y,v,e+tau(g.b))))left=y;
+             else right=y;
+          }
+          x=max(x,left);
           int y=max(x,K);
-          if(y<h){
-             Z bound=min(7*L/4,sq(h)+max(opp(g,y,h,u),opp(t,y,h,v)));
-             int k=m;while(k<m+6 && sq(err[k])<bound)++k;
-             costs[k]=loss(y,g.b,t.b,i,hi);
+          for(int j=m;j<m+28;j+=7)if(y<r[j].b){
+             int X=max(y,r[j].a),Y=r[j].b;
+             int k=choice(j,opp(g,X,Y,u,e+tau(t.b)),opp(t,X,Y,v,e+tau(g.b)),Y);
+             costs[k]=loss(X,g.b,t.b,i,hi);
           }
           if(x<K && shortok(g.b,t.b,u,v,e,K)){
              int l=x-1,r0=K;
@@ -132,10 +154,9 @@ struct Lens{
              }
              x=l;
              if(x<3*K/4)return -A;
-             for(int j=m+7;j<n;j+=7)if(x<r[j].b){
+             for(int j=m+28;j<n;j+=7)if(x<r[j].b){
                 int y=max(x,r[j].a),B=r[j].b;
-                Z bound=min(7*L/4,sq(B)+max(opp(g,y,B,u),opp(t,y,B,v)));
-                int k=j;while(k<j+6 && sq(err[k])<bound)++k;
+                int k=choice(j,opp(g,y,B,u,e+tau(t.b)),opp(t,y,B,v,e+tau(g.b)),B);
                 costs[k]=loss(y,g.b,t.b,i,hi);
              }
           }
@@ -218,7 +239,7 @@ struct Solve{
     int val=score(a,b,lo,hi);
     if(val>=p){
        ++done;
-       if(!(done%5000))printf("pass %d, unresolved %d, calls %ld\n",done,stuck,calls),fflush(stdout);
+       if(!(done%1000))printf("pass %d, unresolved %d, calls %ld\n",done,stuck,calls),fflush(stdout);
        return;
     }
     if(x<=1 && y<=1 && z<=1){

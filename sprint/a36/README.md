@@ -33,3 +33,18 @@ taskset -c 9 venv/bin/python sprint/a36/audit.py
 ~~~
 
 The grouped checks are deliberately separate from the searches. [optimize.py](optimize.py) solves small multiplier LPs and [common.py](common.py) fits a shared coefficient array to a sample of graphs. Neither is used in verification. [sweep_modal.py](sweep_modal.py) and [sweep_batch.py](sweep_batch.py) propose supports and verify their final outputs. For the shared searches the fitted coefficients were rounded and the constant raised by 0.014 before direct verification. The graph-only pilot verifier uses the smaller local recurrence.
+
+### Repeating the searches
+
+These steps are optional. Changes to optimizer versions can change the proposed polynomials. The Python verifier always checks the final values. Use paths distinct from the committed certificates.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+taskset -c 9 venv/bin/python sprint/a36/sweep_modal.py 200 1350 sprint/a36/modal-new.csv
+taskset -c 9 venv/bin/python sprint/a36/common.py 1352 1577 1789 2000 2305 2564 2816 3043 3281 3577 3820 4096
+taskset -c 9 venv/bin/python sprint/a36/sweep_batch.py 2699 4096 sprint/a36/upper-new.csv 3 high wide linear mild one
+taskset -c 9 venv/bin/python sprint/a36/sweep_batch.py 1351 2698 sprint/a36/lower-new.csv 3 wide linear mild one
+taskset -c 9 venv/bin/python sprint/a36/table.py 3600 4096 sprint/a36/pilot-new.csv
+~~~
+
+The three LPs printed by **common.py** use the whole sample, its first half and its second half. We used the first and third solutions for the arrays named **wide** and **high**. In each array add 0.014 to the top left entry and round each entry to eight decimal places. The grouped sweep directly reads the resulting [shared arrays](coefficients.py) and checks each attempted formula in the indicated order, taking the first one passing every test. Groups are listed in descending dimension order. Concatenate the two new tables in the order shown, keeping only the first header.

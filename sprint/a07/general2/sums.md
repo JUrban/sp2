@@ -46,19 +46,19 @@ $$
  c\ge \min\left(C,\frac{E(X)+E(Y)-3}{2}\right),\qquad
  C=\begin{cases}
  1,&\text{both short},\\
- 1/2,&\text{otherwise}.
+ 5/8,&\text{otherwise}.
  \end{cases}
 $$
 
 For two short sites and $c<1$, use the [three-layer averaging proof](../../../geometry/weak-triples.md). On a shared coordinate the summand of $T$ is at most the ordinary circle distance. On each varying coordinate its mean is at most $1/4$, since it is at most twice the weight there. Thus the three pairwise averaged $T$ sums are together at most seven, by exactly the shared-axis count of that proof. These sums are at least $E(X),E(Y),4-2c$, since all gaps are strictly below one, so $M>0$ for every representative. This proves the claim here.
 
-Otherwise suppose $c<1/2$. The two sites have the same translation lattice by [the orientation argument](../../a01/general.md). Use their common frame and choose a representative of $p$ with $M\ge1/8$ relative to each long site, allowing closure. We justify this choice below. Short sites automatically have $M>0$. Now use ordinary sums $S$ in this frame. As before the three sums are together at most seven and respectively at least $E(X),E(Y),4-2c$, proving the result.
+Otherwise suppose $c<5/8$. The two sites have the same translation lattice by [the orientation argument](orientation.md). Use their common frame and choose a representative of $p$ with $M\ge1/8$ relative to each long site, allowing closure. We justify this choice below. Short sites automatically have $M>0$. Now use ordinary sums $S$ in this frame. As before the three sums are together at most seven and respectively at least $E(X),E(Y),4-2c$, proving the result.
 
 If $p$ has this same lattice, the choice is automatic since its frame differs only by a signed permutation and the long sites are of class $O$. Otherwise consider the nontrivial closure of the lattice at $p$ modulo the integer grid in the common frame. The possible representatives modulo that grid form a translate of this subgroup. When some coordinate varies over a subgroup of order $k\ge3$ or a full circle, each bad event $M<1/8$ has Haar probability strictly below $1/2$, using $\lceil k/4\rceil/k$ or $1/4$ respectively. This leaves a simultaneous good representative. If all varying coordinates have order two, a bad event contains at most one element of the translate. Thus only a subgroup of order two could cause difficulty. Its generator has exactly four half entries modulo one, since a lattice vector representing it has integer squared norm. There are then three fixed axes. If both bad events are nonempty the two long sites have mutual rounding errors below $1/4$ on those three axes. Their squared internal gap is at most
 $$
  1-2M+4M^2+3/16\le 1+3/16
 $$
-using the maximum mutual error $M\in[0,1/2]$. This contradicts $c<1/2$ and proves the simultaneous choice.
+using the maximum mutual error $M\in[0,1/2]$. This contradicts $c<5/8$ and proves the simultaneous choice.
 
 ## Two strengthened gap bounds
 

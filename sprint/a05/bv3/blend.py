@@ -1,6 +1,7 @@
 """Refit the harmonics and radial polynomial with existing and new cutoffs."""
 from pathlib import Path
 import argparse
+import numpy as np
 import json
 import sys
 
@@ -44,6 +45,18 @@ def weighted(path, k=1):
     m = Shrink(w)
     z = m.solve(m.c, power=k)
     assert z[0] > 0
+    # Guard against a near-endpoint maximum missed by the sampled exchange.
+    # This step is numerical only. cap() rechecks the full continuous interval.
+    d = 2*m.d
+    x = .75*np.cos(np.linspace(0, np.pi, d+1))-.25
+    p = np.polynomial.Chebyshev.fit(x, 1 + m.raw(x)@z, d)
+    r = p.deriv().roots()
+    r = np.real(r[abs(r.imag)<1e-5])
+    r = np.r_[-1, .5, r[(r>=-1)&(r<=.5)]]
+    vmax = (1 + m.raw(r)@z).max()
+    if vmax > -2e-7:
+        assert vmax < .1
+        z *= (1+1e-6)/(1-vmax)
     q = dict(w, a=[encode(dyad(x)) for x in z[1:]])
     scalar = dyad(z[0])
     for g in q['G']:

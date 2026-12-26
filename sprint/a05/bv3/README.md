@@ -6,8 +6,8 @@ These occupied-volume bounds apply to arbitrary packings of congruent balls.
 |---|---|---|
 | 20 | 0.0065296691690672 | [log](replay20.log) |
 | 21 | 0.0047729972385017 | [log](replay21.log) |
-| 22 | 0.0035463286974962 | [log](replay22.log) |
-| 23 | 0.0025756346848967 | [log](replay23.log) |
+| 22 | 0.0035462457722456 | [log](replay22.log) |
+| 23 | 0.0025755369624556 | [log](replay23.log) |
 
 Run the following command at the project root with assertions enabled, python-flint and a C11 compiler.
 
@@ -30,7 +30,7 @@ and similarly for \(x_b,x_d\). The bivariate integer sign check in the power-wei
 
 ## Search
 
-The broad \(c=0.55\) probes using degree-12 matrices did not improve the radial objective. I instead used the degree-24 Calistra matrices with the [factor transport](../../a06/bv3/transport.py) of Astra 06, which uses the numerical search of the pinned SpherePackings project. For the weighted cap, [search.py](search.py) replaces the two unweighted corner constraints during factor correction by the single constraint at cosine \(1/2\). [blend.py](blend.py) refits the nonnegative harmonic coefficients and a positive scale on the Gram blocks using sampled power-weighted triangle constraints. Only the exact checks decide acceptance.
+The broad \(c=0.55\) probes using degree-12 matrices did not improve the radial objective. I instead used the degree-24 Calistra matrices with the [factor transport](../../a06/bv3/transport.py) of Astra 06, which uses the numerical search of the pinned SpherePackings project. For the weighted cap, [search.py](search.py) replaces the two unweighted corner constraints during factor correction by the single constraint at cosine \(1/2\). [blend.py](blend.py) refits the nonnegative harmonic coefficients and a positive scale on the Gram blocks using sampled power-weighted triangle constraints. An additional numerical search for stationary points guards against a narrow missed maximum, using a small increase of the scale if necessary. Only the exact checks decide acceptance.
 
 The table lists the extra cap parameters. Each decimal cutoff denotes the nearest binary64 value, stored in the witness as an exact hexadecimal number. Factor parameters and triple margins are search settings. The verifier takes all its input from the certificates and pinned data.
 
@@ -40,10 +40,12 @@ The table lists the extra cap parameters. Each decimal cutoff denotes the neares
 | 20 | 0.50200 | 1 | 0.0200 | \(10^{-8}\) |
 | 21 | 0.50024 | 24 | 0.0040 | \(6\cdot 10^{-9}\) |
 | 21 | 0.50200 | 1 | 0.0200 | \(6\cdot 10^{-9}\) |
+| 22 | 0.50024 | 24 | 0.0040 | \(4\cdot 10^{-9}\) |
 | 22 | 0.50200 | 1 | 0.0200 | \(4\cdot 10^{-9}\) |
 | 23 | 0.50016 | 24 | 0.0030 | \(3\cdot 10^{-9}\) |
+| 23 | 0.50058 | 1 | 0.0085 | \(3\cdot 10^{-9}\) |
 
-I used intermediate factor seeds from Astra 06 for the outer 20D and 21D caps. Those scratch seeds are unnecessary for replay. A fresh search can also start from the pinned contact matrices by omitting the optional seed. Numerical results can vary.
+I used intermediate factor seeds from Astra 06 for the outer 20D and 21D caps. For dimension 23 each larger cutoff starts from the preceding factor fit. Those scratch seeds are unnecessary for replay. A fresh search can also start from the pinned contact matrices by omitting the optional seed. Numerical results can vary.
 
 To reproduce a numerical trial, run from this directory on a single pinned core with one BLAS thread.
 

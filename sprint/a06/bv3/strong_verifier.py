@@ -1,0 +1,81 @@
+"""Replay the average BV3 degree and occupied packing density proofs."""
+from pathlib import Path
+import sys
+import json
+from hashlib import sha256
+from tempfile import TemporaryDirectory
+import subprocess
+from certificate import triple_input,check_pair, Q, arb, ctx
+
+HERE=Path(__file__).resolve().parent
+A09=HERE.parents[1]/'a09'
+sys.path.insert(0,str(A09))
+from replay import angular,radial,ref,counts,validate
+from counts import BOUNDS, ROWS, prior
+
+def bases(n):
+    rows=[(ref.cap_directory(n,r),r) for r in ROWS[n]['codes']]
+    rows.extend((BOUNDS,r) for r in prior(n).get("extra",[]))
+    return {r['file']:ref.proof.parameters(r,n,directory)[0] for directory,r in rows}
+
+def canonical(raw):
+    w={k:raw[k] for k in ('dim','d_bv','s0_hex','b','a','G')}
+    w['format']='bv3_exact_certificate_v1'
+    def hx(q):
+        return [float.fromhex(x).hex() for x in q]
+    w['s0_hex']=float.fromhex(w['s0_hex']).hex()
+    w['b']={k:hx(v) for k,v in w['b'].items()}
+    w['a']=list(map(hx,w['a']))
+    for block in w['G']:
+        block['entries']=[list(map(hx,row)) for row in block['entries']]
+    return w
+
+
+def compile_checker(dest):
+    src=ref.proof.HERE/'calistra/bv3_c11_verifier.c'
+    assert sha256(src.read_bytes()).hexdigest()=='2d2675e1eb171aa4d8501f307c9955c95eca46b11024680e3bbc32d7461e13ea'
+    subprocess.run(['cc','-O3','-std=c11','-ffp-contract=off','-fno-fast-math',
+                    src,'-lm','-o',dest],check=True)
+
+def cap(w,n,exe):
+    scale,a=Q(1),None
+    if 'source' in w or 'base' in w:
+        scale=Q(w['scale'])
+        a=list(map(Q,w['harmonics']))
+        w=w['base'] if 'base' in w else canonical(json.loads(bases(n)[w['source']].read_bytes()))
+    assert w['dim']==n and type(w['dim']) is int
+    with TemporaryDirectory() as tmp:
+        path=Path(tmp)/'gram.json'
+        path.write_text(triple_input(w))
+        result=subprocess.run([exe,'--cert',path],text=True,capture_output=True)
+    s=result.stdout
+    assert (result.returncode==0 and 'C11_INDEPENDENT_CHECK PASS' in s
+            and f' dim={n} ' in s and 'exact_rational_ldlt_pd=PASS' in s
+            and '3d_domain_T_le_0=PASS' in s),s+result.stderr
+    print(s.splitlines()[1],s.splitlines()[2],sep='\n',flush=True)
+    tau,upper=check_pair(w,scale,a)
+    return tau,Q((upper*10**6).ceil(),10**6)
+
+def verify(n,exe):
+    w=json.loads((HERE/f'certificates/d{n}.json').read_text())
+    assert w['n']==n and not w.get('extra')
+    constraints=[cap(x,n,exe) for x in w['caps']]
+    if w['prior_counts']:
+        validate([n])
+        constraints.extend(counts(n))
+    constraints.sort()
+    print('degree bounds',constraints,flush=True)
+    model=angular(w)
+    ctx.prec=768
+    den,pairs=radial(w,model,constraints)
+    old=ref.read(A09/f'certificates/d{n}.json')
+    upper=ref.rational(w['upper'])
+    assert 0<den<arb(upper) and upper<ref.rational(old['upper'])
+    print(f'{n}D unrestricted density PASS < {w["upper"]} ({model[-1]} triangle boxes, {pairs} pair intervals and two rays)',flush=True)
+
+if __name__=='__main__':
+    with TemporaryDirectory() as tmp:
+        exe=Path(tmp)/'bv3'
+        compile_checker(exe)
+        for n in list(map(int,sys.argv[1:])) or list(range(17,24)):
+            verify(n,exe)

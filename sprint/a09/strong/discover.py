@@ -165,7 +165,7 @@ class BV:
                 res.append(np.sort(np.cos(r.x)))
         return np.unique(np.array(res).reshape(-1,3).round(9),axis=0)
 
-    def run(self,out,seed,steps):
+    def run(self,out,seed,steps,stop):
         tx=mesh(self.c,max(10,self.d+2))
         px=np.linspace(-1,.5,2*self.d+7)
         if seed:
@@ -183,6 +183,7 @@ class BV:
             print(it,'new',len(new),vmax,'pairs',len(x),vo,'total',round(time.time()-start,1),flush=True)
             tx=np.unique(np.vstack([tx[y>2e-6],new]),axis=0)
             np.savez(out,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
+            if stop>0 and max(vmax,vo)<stop:break
             if vmax<-self.tm*.03 and vo<-self.pm*.5:
                 w=export(out+'.npz',out+'.json',basis=self)
                 check_pair(w)
@@ -209,6 +210,7 @@ if __name__=="__main__":
     p.add_argument('--pm',type=float,default=2e-5)
     p.add_argument('--steps',type=int,default=40)
     p.add_argument('--seed')
+    p.add_argument('--stop',type=float,default=0)
     args=vars(p.parse_args())
-    call=[args.pop(k) for k in ('out','seed','steps')]
+    call=[args.pop(k) for k in ('out','seed','steps','stop')]
     BV(**args).run(*call)

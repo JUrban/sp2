@@ -41,4 +41,5 @@ For a fresh arithmetic replay, choose a new log path. The incremental checker sk
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 taskset -c 11 venv/bin/python -B sprint/a58/replay_high.py --log sprint/a58/fresh.log
 taskset -c 11 venv/bin/python -B sprint/a58/high_inventory.py
+taskset -c 11 venv/bin/python -B sprint/a58/operators.py
 ~~~

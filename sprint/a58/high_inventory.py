@@ -48,7 +48,8 @@ def main():
     assert all(0 < Fraction(full[n]) < Fraction(old[n]) for n in full)
     print("PASS strict decimal improvements on all",len(full),"vs a35")
     worst, where = max((Fraction(full[n])/Fraction(old[n]),n) for n in full)
-    print("Worst ratio vs a35 at",where,"strictly below",float((worst*1000000).__floor__()+1)/1000000)
+    units,part = divmod(worst.numerator*1000000//worst.denominator+1, 1000000)
+    print("Worst ratio vs a35 at",where,"strictly below",f"{units}.{part:06d}")
     print("Independent scalar replay",len(seen),"on",list(ranges(seen)))
     if "--require-all" in argv:
         assert set(full) == seen

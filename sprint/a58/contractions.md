@@ -36,3 +36,11 @@ For each stride boundary the transported coefficients represent $F(\rho t)$ in d
 For repeated Taylor evaluation the checker constructs $p(s+x)$ through degree 36 by truncated Horner evaluation. Substituting $\rho x$ gives $p_d(s_d+x)$. The cosine-variable differentiation recurrence of [scalar.md](scalar.md) applies with $t=s_d+x$ and with the highest retained power reduced by one per derivative. This suffices since a single step differentiates at most once.
 
 The high-dimensional tables use the same multiplier normalization as in [the grouped checks](../a36/direct.md). For the additional arrays in [mix.py](../a36/high/mix.py) the independent verifier adds exactly 0.04 to the first constant in decimal arithmetic. [replay_high.py](replay_high.py) records a digest of every input row including its multiplier data. The digest allows checks completed while tables were being assembled to be matched against the final file. Use a fresh log path for an independent rerun. The reconciliation option compares log entries with serialized witnesses and does no arithmetic replay.
+
+## Rational operator tests
+
+As a cross-check on both implementations, [operators.py](operators.py) starts from $(1+t)^d$ in dimension $m+4$, restricts twice by two dimensions, and contracts by $997/1000$. It tests the two restrictions, the Euler map, and both exponential enclosures against independent exact rational coefficients for all degrees. The reference computation applies the multiplication recurrence
+$$
+ [t f]_j=\frac{j[f]_{j-1}+(j+m-2)[f]_{j+1}}{2j+m-2}
+$$
+to successive monomials, with absent indices zero. The [sixteen checks](operators.log) use degrees 23 and 32 in eight target dimensions from 6 through 11000. These tests complement the full-degree projection checks on actual witnesses.

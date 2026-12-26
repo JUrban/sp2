@@ -51,7 +51,7 @@ def log_dim(z,l,T,ambient):
         assert x>0
         k=l-2*i-1
         assert k>=0
-        total+=log((x+1)/x)/2
+        total+=log(1+1/x)/2
         if ambient:
             total+=log(1+2*x)+k*log(1+x)
         else:

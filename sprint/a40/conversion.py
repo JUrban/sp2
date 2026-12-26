@@ -5,6 +5,7 @@ of the applicable range. See conversion.md for the analytic reductions.
 """
 from flint import arb as A, ctx
 from math import factorial
+from sys import argv
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -13,8 +14,9 @@ m = A(10**24)
 pi = A.pi()
 T = pi/2
 p = 1/T
-Y = A("3.93656")
-c = A(".318242")
+sharpen = "--sharper" in argv
+Y = A("3.9365497" if sharpen else "3.93656")
+c = A(".31824227" if sharpen else ".318242")
 t = (-pi*Y).exp()
 b = pi*c/(2*(pi*Y).cosh()**2)
 r = b.sqrt()
@@ -93,12 +95,15 @@ def gamma():
 def bank_and_tilt():
     x = (Y+t/2)/(1-2*Y*t)
     ratio = x-1/(4*x)
-    assert ratio>A("3.87318")
+    assert ratio>A("3.8731785" if sharpen else "3.87318899")
     assert 2*Y*t<1 and (pi/2+2*pi*Y*Y)*t<A(".001")
     # Uniform after division by Y^2*t^2.
     assert (2/Y+p/Y**2)*t+1/(2*Y**2)+2/(1-2*Y*t)<A("2.05")
     assert c < 1/pi-A("1.025")*Y**2*t
-    assert A("3.6227519e-11")<b<A("3.6227521e-11")
+    if sharpen:
+        assert A("3.6229895e-11")<b<A("3.6229896e-11")
+    else:
+        assert A("3.6227519e-11")<b<A("3.6227521e-11")
     assert p*(1-b)>A(".6366197") and tau>1312
     assert kap<A(".000237") and 7*r<eta<A(".006")
     assert p*(1-b)*(T+T*b-19*b*b)>1-14*b*b
@@ -188,7 +193,9 @@ def localization():
 
 
 def gains():
-    for factor,target in [(1,"2.5980e-11"),(500,"2.6131e-11"),(None,"2.613149e-11")]:
+    targets = (("2.59820879e-11","2.61327787e-11","2.61332046e-11") if sharpen else
+               ("2.59803659e-11","2.61310653e-11","2.61314913e-11"))
+    for factor,target in zip((1,500,None),targets):
         e = A("7.25")*r
         if factor:
             t0 = factor*tau

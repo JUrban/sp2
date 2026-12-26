@@ -73,6 +73,8 @@ def three_rows():
         assert 3<prefactor<80*A(10).log()+3*A(N0).log()<m0*loss
         margin = 1+R.log()+delta-2*gap-loss
         assert margin>0
+        if R>A(".906"):
+            assert margin>A("7e-8")  # permits .00004723 in the last row
         print("R", R.str(5), "spectral gap", slack.str(8), "entropy slack", margin.str(8))
 
 
@@ -143,7 +145,9 @@ def params(D):
 
 
 def gaussians():
-    for d,g in [("3.87318",".6366197"),("3.87331",".6366")]:
+    for d,g in [("3.87318",".6366197"),("3.87331",".6366"),("3.8731785",".6366197")]:
+        sharpen = d=="3.8731785"
+        last = A(".00004723" if sharpen else ".0000473")
         C,c,k = params(A(d))
         assert C>A(".90") and A("1.0963")<k<A("1.0964")
         cost = (qstar/A(g)).log()
@@ -151,9 +155,9 @@ def gaussians():
         for (R,delta,*_), (end,*_) in zip(caps,caps[1:]):
             t = A("1.0964")*end
             assert t<1
-            assert delta+1+t.log()-t<A(".0000473")
-        spare = c.log()-cost-A(".0000473")
-        assert spare>A("1e-7")>A(100*m0**2).log()/m0
+            assert delta+1+t.log()-t<last
+        spare = c.log()-cost-last
+        assert spare>A("1e-9" if sharpen else "1e-7")>A(100*m0**2).log()/m0
         print("D", d, "kappa", k.str(14), "radial margin", spare.str(10))
     assert (A(".65").sqrt()-A(".3"))**2>A("2.87")*A(".089")
     assert A(".3")*A("2.87")+2*A(".7").log()>A(".14")

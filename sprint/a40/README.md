@@ -269,3 +269,39 @@ I checked the following operator steps directly against the
 See [conversion.md](conversion.md) for the crossing, gamma and
 density checks, including explicit values at the two dimension
 endpoints.
+
+## Optional tighter parameters
+
+The cap argument as written has enough slack to prove the same
+operator estimate at $D\ge3.8731785$ for $q\ge .6366197$.
+Only the following numbers need adjustment.
+
+* In the last row $R=.907$ replace $\delta=.0000473$ by
+  $.00004723$. The last entropy margin in the table above exceeds
+  $7\cdot10^{-8}$ with the original $10^{-9}$ overhead still charged.
+* In the three bounded intervals the quantities
+  $\delta-I(1.0964 R_{\rm next})$ are already below $.00004723$.
+  At this new $D$, $1.0963<\kappa_0<1.0964$ and
+  $\log c_0-.00004723>8.17\cdot10^{-9}$. The prefactor $100m^2$
+  costs less than $10^{-9}$ per $m$. All other packet margins
+  above persist. Here $\gamma=0$.
+* In [the conversion](conversion.md) set $Y_0=3.9365497$ and
+  $c=.31824227$. The midline ratio is above $3.87317852$,
+  the bank allowance exceeds $c$ by $4.77\cdot10^{-9}$, and
+  $3.6229895\cdot10^{-11}<b<3.6229896\cdot10^{-11}$.
+  All other conversion inequalities apply with the same formulas.
+
+This gives the following downward-rounded additions in bits per
+dimension above $\tfrac12\log_2(2\pi/e)$.
+
+| Range | Addition in units $10^{-11}$ |
+|---|---:|
+| $n\ge2\cdot10^{24}$ | 2.59820879 |
+| $n\ge10^{27}$ | 2.61327787 |
+| $\liminf_{n\to\infty}$ | 2.61332046 |
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+taskset -c 2 venv/bin/python -B sprint/a40/packet.py
+taskset -c 2 venv/bin/python -B sprint/a40/conversion.py --sharper
+~~~

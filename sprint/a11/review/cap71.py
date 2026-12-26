@@ -19,12 +19,18 @@ def component(s,Z):
         for b,o in faces:
             assert b+33-k-o>B or (k==3 and (b,o) in {(56,16),(62,21)})
         print('Size',k,'shapes',len(Z[k]),'overlap table',sorted(faces),flush=True)
-    for p in range(6):
-        u=10-2*p
+    for p in range(5):
+        u=max(0,7-2*p)
         h=47*p+32*u
-        ordered=27*p*(p-1)+32*p*u+8*u*(u-1)+16*(u*u//4)
-        assert h*h>B*(h+ordered)
-    print('Ten sites in singleton/pair components always excluded',flush=True)
+        links={7:9,5:5,3:2,1:0,0:0}[u]
+        ordered=27*p*(p-1)+32*p*u+8*u*(u-1)+16*links
+        q,r=divmod(h,B)
+        lower=B*q*q+(2*q+1)*r
+        assert lower>h+ordered
+        print('Pairs',p,'singletons',u,'required',lower,'upper',h+ordered)
+    gap=F(1,10**7)
+    assert 4*16*gap<1
+    print('Seven or more sites in singleton/pair components always excluded',flush=True)
 
 
 def spectral(s):
@@ -36,7 +42,7 @@ def spectral(s):
         S=S|H
         rounds+=1
     assert 16*40>5*126
-    assert B+9+F((126-B-9)*9,126-39+9)<92
+    assert B+6+F((126-B-6)*6,126-39+6)<92
     print('Closed neighborhood spreading rounds, threshold 6',rounds)
     # The centered spectral estimate is certified by incidence.py.
     def ok(r,t,g):

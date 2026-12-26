@@ -136,7 +136,13 @@ class Graph:
                     assert all(t<=-1 or t==2 for t in angles)
                     assert all(any(dot(tocoef(u),v)!=2 for u,v in combinations(C,2))
                                for C in combinations(U.values(),3))
-                else: assert c not in angles
+                else:
+                    assert max(angles)==F(8,9)
+                    assert all(len(A)==16 for A in U)
+                    assert all((dot(tocoef(U[A]),U[B]),len(A&B)) in
+                               {(F(8,9),8),(F(-56,9),0)} for A,B in combinations(U,2))
+                    assert all(len(A&B&C)==4 for A,B,C in combinations(U,3)
+                               if min(len(A&B),len(A&C),len(B&C))==8)
                 print('Singleton face products',sorted((str(k),v) for k,v in angles.items()))
             print('Tight face sizes',sorted(Counter(map(len,faces)).items()),flush=True)
         return len(E),overlap

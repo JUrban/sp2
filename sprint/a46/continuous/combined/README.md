@@ -47,3 +47,5 @@ $$
  c=(0,0,0,1/2,1/2,1/2,1/2).
 $$
 Add $a=e_1+(1/10,-1/10,0,0,0,0,0)$. The pair from zero to $a$ is type I with odd rounding. The pair from $a$ to $b$ has $S=1.3$ and internal square $0.57$ by the rounding tie. The pair from $a$ to $c$ has $S=2.2$. All other $S$ values are half-integral. As an example of planar positions one can use $(0,0)$ for zero, $(1.1,0)$ for $a$, $(0,1.3)$ for $b$ and $(1.1,1.3)$ for $c$. The shifts and positions give a packing and may be repeated at a large period.
+
+See [uniform tolerance](tolerance.md) for independent perturbations of the continuous shifts, including the case where the actual squared gaps on O edges fall just below $5/4$.

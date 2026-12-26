@@ -172,3 +172,100 @@ has full spectrum $i,-i-N+2,-1$ and compressed spectrum
 $J-1,-J-N+2$. Multiplication of the opposite edge residues gives
 the stated path entry in the packet argument. Both one-row tests
 are included in the script.
+
+## Gaussian part of the proof
+
+In scaled squared distance $|x|_*^2=\pi\|x\|^2/m$, lift the ball of
+squared radius $y$ to its upper hemisphere in one higher dimension.
+Pairwise distances can only increase. In a cap with axis coordinate
+at least $d=\sqrt{1-R'/y}$, all points lie within squared distance
+$R'$ from $\sqrt y\,d$ times the axis. Orthogonal projection sends
+them back to the original points, still in a ball of squared radius
+$R'$. For $R'=Rg/q_*$ the cosine bound after a fresh lift at that
+radius is $1-q_* /(2R)$ since $q\ge g$. The cap probability is at
+least $(R'/y)^m/(4m)$, by the coordinate density proportional to
+$(1-z^2)^{m-1}$, with normalization at least $1/2$, and the extra
+factor $z\le1$ in the integral. The resulting bound is uniform over
+arbitrary centers and costs exactly $\gamma=\log(q_*/g)$ per $m$
+in addition to the cap's $\delta$.
+
+The radius range $[.09,.75]$ follows from the one-row lemma and all
+6,600 cells in the script. Its total contribution at
+$\kappa_0\ge1.0963$ is at most
+$6600\exp(m(-.094+10^{-7}))\le e^{-.092m}$.
+For $C>.90$ the subrange $[.15,.65]$ costs at most
+$5000\exp(m(-.01\cdot.15+10^{-7}))<1$. The dropped inner ball
+contains at most one point. There is no gap between the mesh and the
+first cap interval since $g\le q_*$. For an interval $[x,y]$, expand
+$e^{-m\kappa_0 z}$ as its value at $y$ plus the integral of
+$m\kappa_0 e^{-m\kappa_0 t}$ from $z$ to $y$. Interchange summation
+and integration and apply the counting bound for radii at least $x$.
+This gives a prefactor at most $4m(1+2m)$ times
+$$
+ \kappa_0^{-m}\exp\big(m(\delta+\gamma-I(1.0964 R_{\rm next}))\big)
+$$
+by monotonicity of $I$ below 1. In the last unbounded interval the
+integral of $m e^{-mI(z)}$ over the positive axis is at most $2m+2$
+by the slope beyond 2. Thus the four intervals combined cost at most
+$(c_0/\kappa_0)^m$. The smallest certified margins of
+$\log c_0-\gamma-.0000473$ are above $3.01\cdot10^{-7}$ at $3.87318$
+and above $8.22\cdot10^{-7}$ at $3.87331$. This absorbs the
+$100m^2$ prefactor. The ratio $c/\kappa$ increases with $D$ and is
+independent of $\rho$, while $\kappa$ increases in each parameter.
+Since $\log(\kappa_0/c_0)<.092$, the residual estimate (7) follows
+uniformly.
+
+I checked the following operator steps directly against the
+[packet definitions](../lead/exponent/arc.md).
+
+* Entrywise domination of quadratic forms gives the real Gaussian
+  operator estimate for complex weights. On the union of two translated
+  copies positivity follows from Fourier inversion and does not
+  require joint separation. Cauchy–Schwarz bounds the mixed block by
+  the same constant. This works for every shift in the triangle
+  integral.
+* In the arc notation replace $X_i$ by $Y_i=\sqrt\rho X_i$,
+  use coefficient $|v_j|^2$ in $F$ and $\bar u_i u_k$ times the
+  Gaussian coefficient in $H$. Here $v=A_z u$. With the product
+  $H\overline F$ the phase is
+  $\pi i b(\|X_i-X_j\|^2-\|X_k-X_j\|^2)$.
+  The combined width $(D+\ell)/2=\rho/(2a)$ and
+  $\ell(1+b/\rho)=a/\rho$ give
+  $(2a/\rho)^m\sum_j |v_j|^4$ after integration.
+  The $F$-norm uses parameter $\rho/\ell\ge1$.
+  In the $H$-norm the difference displacement contributes
+  $\rho D|G|_*^2/4$ and the midpoint contributes
+  $t|P-G/2|_*^2$. After the packet coefficients are included the
+  exponent is precisely
+  $c|G|_*^2+t|P-G/2|_*^2+L|V-G/2|_*^2$.
+* For short $G$, AM–GM on the pair of $t$ factors, followed by
+  row exchange, leaves one factor $K_t(P)$. The truncated kernel in
+  $k,l$ has row and column sums at most two for each $i,j$.
+  The $L$ factors separate into $k$ and $l$ vectors.
+  Schur's estimate and the real bounds at $t,L$ therefore give
+  cost $8M^2(DtL)^{-m}\|u\|_4^4$.
+* For long $G$, row exchange first identifies the two AM–GM
+  terms of the weights. This must precede the split in the residual,
+  which is not row invariant. In the chosen term, $l$ is unweighted.
+  Completing the square gives $E=U+\kappa|R|_*^2$ with quadratic
+  determinant $tL c/\kappa$. The auxiliary Gaussian integral
+  linearizes $h|P+V|_*^2$. The two shifted real parameters
+  $d=t'+h$, $e=L'+h$ are at most $t$, and
+  $de-h(d+e)=tL c/\kappa>0$. Hence the remaining integral converges
+  and exactly restores the triangle determinant factor. The large
+  residual sum cancels its extra $(\kappa/c)^m$, at cost $8$ in
+  the same units. If $|R|_*^2<.09$ there is at most one $l$ and
+  $U\ge c(t|P|_*^2+L|V|_*^2)/\kappa$. Consequently
+  $|G-R|_*^2\le(t+L)U/(4\kappa c)<.089U$,
+  forcing $U>2.87$. The extraction at $.3$ and determinant scaling
+  at $.7$ cost at most $4$ in the same units.
+* Since $DtL=\rho^2\ell$, Cauchy–Schwarz followed by cancellation
+  for $v\ne0$ gives
+  $(2a\ell)^{m/2}\|v\|_4\le40^{1/4}M^{3/4}\|u\|_4$.
+  The adjoint of the complex symmetric matrix is its entrywise
+  conjugate and has the same $4\to4$ norm. The spectral radius
+  inequality for $A_z^* A_z$ proves the $2\to2$ bound with $3M$.
+
+See [conversion.md](conversion.md) for the crossing, gamma and
+density checks, including explicit values at the two dimension
+endpoints.

@@ -64,9 +64,13 @@ distance at least eight and affine dimension at most k.
 | 0–14 | 2^k |
 | 15 | 16384 |
 | 16 | 26333 |
-| 17 | 29491 |
-| 18 | 31278 |
-| 19–28 | 32206 |
+| 17 | 29152 |
+| 18 | 30654 |
+| 19 | 31461 |
+| 20 | 31885 |
+| 21 | 32110 |
+| 22 | 32171 |
+| 23–28 | 32206 |
 
 Translate S to contain zero. For the Fourier arguments make S even by
 replacing the last bit with the parity of the preceding 27. This linear
@@ -113,7 +117,7 @@ Multiplying by the `2^(17−m)` cosets gives the bounds
 
 in order of increasing odd m. S is independent on each coset, as required.
 
-### Dimensions 17 and 18 by Fourier mass at weights divisible by four
+### Dimensions 17–22 via Fourier mass and short vectors
 
 Assume M > 0 and use the even code. For a binary frequency z put
 
@@ -155,7 +159,78 @@ even size. Hence Q ≥ L/8, giving
 
     M ≤ 55·2^22 / 7936 < 29069 .
 
-Taking the larger bound and rounding down yields the table.
+We use this last bound whenever E is not doubly even. For doubly even
+E, we can improve the first bound by counting short vectors in the
+span. Let C denote the span after even replacement and take k to be
+its actual dimension. The resulting bounds increase with k, so a
+dimension drop is harmless. Put D = C^⊥ and let o be one if D has
+odd words and zero otherwise. Then D contains the all-ones vector,
+E is its even part, and N=|E|/2=2^(27−k−o).
+
+Write m for the number of weight-12 vectors in E. Keeping their
+squares in the degree-12 term of the original polynomial F gives
+
+    M (1 + m/3675) ≤ F(0),
+
+since each character has sum M on S. Similarly if E has a weight-four
+vector, M(1+2/21) ≤ F(0).
+
+Let r₂ and r₄ be the numbers of weight-two and weight-four words in C.
+Fix a coordinate. The zero vector, all the pairs, and the tetrads
+containing this coordinate form a set of diameter at most six, calling
+a support of size two a pair and of size four a tetrad. Translating this
+set by distinct elements of S gives disjoint sets inside C. Averaging
+over the coordinate, some such set has size at least 1+r₂+r₄/7.
+On the other hand character orthogonality gives
+
+    7r₂+r₄ = (1/|D|) Σ_{z in D} (7K₂+K₄)(wt(z))
+             ≥ (23121 + 401(N−1) − 448m − 67oN) / ((1+o)N).
+
+Indeed the summand is invariant under complementation, takes values
+23121, 5393, 401 and −47 at weights 0, 4, 8 and 12 respectively, and
+is at least −67 on odd weights. Thus for each o and m the checker
+takes the upper bounds from F and from dividing 2^k by the rounded-up
+size of the diameter-six set. Maximizing their minimum proves the
+table, with one refinement explained next.
+
+### Dimension 22 with o = 1 and m below four
+
+Here N = 16. We may assume E has no weight-four words by the degree-four
+estimate above. Choose four rows spanning a complement in E of the
+all-ones vector. Let h(a) count occurrences of the four-bit column a
+in those rows. For each four-bit vector u the Walsh coefficient
+
+    W(u) = Σ_a h(a)(−1)^(a·u)
+
+is 28 minus twice the weight of the row combination defined by u.
+Thus W(0) = 28, exactly m nonzero indices give absolute value four
+and all other nonzero indices give absolute value twelve. By changing
+the row basis, up to three special indices can be made the first m
+unit vectors, except that a dependent triple can be made 1,2,3 in
+bitmask notation. Adding all-ones to selected rows lets us make W
+positive on the four unit vectors. For each of these five patterns
+the checker enumerates the remaining eleven signs. The Walsh transform
+of W/4 equals 4h. Retaining only nonnegative integer h gives either a
+column with 13 occurrences or one with 12 and at least four other
+columns occurring at least twice each.
+
+In that large column class, split the positions into two groups of
+sizes x,y according to the bit of a fixed odd vector in D. These
+additional bits together with the four rows and all-ones test membership
+in C by orthogonality. Take as our distinguished coordinate any one in
+the first group, x > 0. We have at least
+
+    1 + binom(x,2) + binom(y,2) + binom(x−1,3) + (x−1)binom(y,2)
+
+members of the diameter-six set just from this column class. When
+x+y = 12, use also a fixed pair of positions from each of four other
+repeated columns. For each pair, form a tetrad with the distinguished
+position and a second position in the large class. The number of
+choices is x−1 or y, according to the extra bits on the pair. Counting
+also the pair itself when these bits agree gives at least min(x,y)
+more members per pair. Taking the better group for the distinguished
+coordinate, the checker finds at least 132 members for every split.
+Thus M ≤ floor(2^22/132), sufficient for the table.
 
 ## Conclusion and replay
 
@@ -176,9 +251,9 @@ or rational arithmetic.
 ## Stability within the family and uniqueness up to isometry
 
 In fact every packing in this family of center density above
-`32718/32768` is a subset of a maximizing center set. The low-radius
+`32238/32768` is a subset of a maximizing center set. The low-radius
 bounds are all strictly below this threshold. For μ > 28, excluding the
-pair (14,14) from the table gives at most 32718 translates. In the
+pair (14,14) from the table gives at most 32238 translates. In the
 remaining pair both stocks then occupy more than half of their affine
 spans. Every nonzero direction in such a span occurs as a difference,
 since two subsets each larger than half the span must intersect after

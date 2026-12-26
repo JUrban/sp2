@@ -18,7 +18,7 @@ For three distinct classes use the following rules.
 
 Indeed set $K=3$ on selected class pairs and $K=8-4h$ on unselected pairs of distinct classes. Rule 1 corresponds to the triangle inequality and rules 2 and 3 to the perimeter bound. All other inequalities are automatic.
 
-**Relaxation.** Rule 2 is needed only if some squared gap on the selected pair is at most $C=36/25$. This allows the four-label examples by selecting the pairs of original distance at most three. Original distances one or two give projected squared gaps at least $3/2>C$, and rule 2 for an original distance three follows from the original perimeter bound.
+**Relaxation.** In rule 2 the sum need only reach $L=561/500$, and this is needed only if some squared gap on the selected pair is at most $C=36/25$. This allows the four-label examples by selecting the pairs of original distance at most three. Original distances one or two give projected squared gaps at least $3/2>C$, and rule 2 for an original distance three follows from the original perimeter bound.
 
 The [proof](proof.md) extends the binary angular allocation to this triangle criterion. Applying the planar theorem in growing windows gives upper planar density two and hence upper number density one for complete $D_7$ layers at separation $\sqrt2$, by [the cube count](../../a01/README.md).
 
@@ -26,13 +26,19 @@ The [proof](proof.md) extends the binary angular allocation to this triangle cri
 
 Use the shift classes modulo $\mathbb Z^7$ in common coordinates, with the two $D_7$ cosets in a class as parities. Write $S_{AB}$ for the sum of absolute coordinate rounding errors. One direct sufficient criterion is as follows.
 
-* On pairs with $0<S<3/2$ require squared planar gap greater than $36/25$. For $S=3/2$ require at least $5/4$.
+* On pairs with $0<S<311/250$ require squared planar gap greater than $36/25$. For $311/250\le S\le3/2$ require at least $5/4$.
 * For every triple of classes with all $S>3/2$ require
 $$
  \sum_{\text{three pairs}} (S-2)_+\le1.
 $$
 
-In fact select $S\le3/2$ and set $h=1-(S-2)_+/2$ on the others. If $m$ is the maximum rounding error, the squared internal distance is at most $mS+1-2m\le1+(S-2)_+/2$. This gives the required lower bound. Integral edges have the usual parity constraints. Every coordinate contributes at most one to a triangle sum of $S$. Also $S$ is a metric on the shift classes. Thus two selected pairs force the third to have $S\le3$, giving rule 1. For rule 2 the selected pair can be taken to have $S=3/2$. The remaining two values sum to at most $11/2$, and each is at most $7/2$, so the sum of their positive excesses over two is at most $3/2$. Rule 3 is the assumed triple test.
+In fact select $S\le3/2$ and set $h=1-(S-2)_+/2$ on the others. If $m$ is the maximum rounding error, the squared internal distance is at most $mS+1-2m\le1+(S-2)_+/2$. This gives the required lower bound. Integral edges have the usual parity constraints. Every coordinate contributes at most one to a triangle sum of $S$. Also $S$ is a metric on the shift classes. Thus two selected pairs force the third to have $S\le3$, giving rule 1. For rule 2 the selected pair can be taken to have $S\ge311/250$. The remaining two values sum to at most $7-311/250$, and each is at most $7/2$, so the sum of their positive excesses over two is at most $3-311/250$. The corresponding $h$ values therefore sum to at least $L$. Rule 3 is the assumed triple test.
+
+The first condition holds automatically whenever the coordinatewise nearest integers for each such pair can be chosen to have even sum. Indeed the squared internal distance is then the sum of squares $Q$ of the rounding errors. We have $Q\le S/2\le3/4$. For $S<311/250$, maximizing this convex sum over coordinates of magnitude at most $1/2$ gives
+$$
+ Q\le \frac12+\left(\frac{311}{250}-1\right)^2<\frac{14}{25}=2-C.
+$$
+This suffices even if a parity correction would be needed on some other pair of larger $S$.
 
 In particular the triple test holds automatically if no $S$ lies strictly between $3/2$ and two. Thus the result permits continuous shifts on the large-distance side, including arbitrary triples with all $S\ge2$. The first condition is automatic on the half-grid. It can be weakened pointwise by applying the direct triangle criterion, which allows the actual projected gaps to improve the lower bounds $h$.
 

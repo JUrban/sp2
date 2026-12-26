@@ -10,6 +10,7 @@ SUM=Q(5,2)
 PAIR=Q(3,2)
 CUT=Q(7,10)
 LOW=Q(1,4)
+ACTIVE=Q(561,500)
 
 def orders(n=32):
     # Round two lower bounds down and compute the third.
@@ -53,14 +54,14 @@ def apex(n):
 def general(x,y,t,l):
     X,Y=x[1],y[1]
     if X+Y<PAIR:return True
-    b=max(H,T-X,l[0])
-    c=max(H,T-Y,PAIR-l[1])
+    b=max(H,ACTIVE-X,l[0])
+    c=max(H,ACTIVE-Y,PAIR-l[1])
     return empty(b,c)(x,y,t)
 
 def weak(x,y,t):
     X,Y=x[1],y[1]
     if X+Y<PAIR:return True
-    return empty(T,max(LOW,T-Y))(x,y,t)
+    return empty(T,max(LOW,ACTIVE-Y))(x,y,t)
 
 def same(x,y,t,l):
     a=max(l[0],PAIR-y[1])
@@ -69,7 +70,7 @@ def same(x,y,t,l):
     return empty(a,b)(x,y,t)
 
 def blocks():
-    assert prove(((H,O),),lambda i:mingap(i[0],C,T,C,T-i[1])>Q(399,1000))
+    assert prove(((H,O),),lambda i:mingap(i[0],C,T,C,max(LOW,ACTIVE-i[1]))>Q(399,1000))
     assert mingap(H,C,O,T,H)>Q(11,20)
     assert gap(C,C,Q(2))+2*Q(399,1000)>2*phi(H)
     print("general",prove(((H,C),(H,C),(H,C),(H,O)),general))

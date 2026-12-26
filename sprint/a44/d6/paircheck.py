@@ -151,6 +151,7 @@ def new_payments():
     for a,b,h in charges[:-1]:
         if not h: continue
         n+=verify_box((N,N,(a,b)),0,0,h/10**6)
+    n += verify_box((N,N,(c(50),c(51))),0,0,(X-c(50))/1000,Q(2))
     print('near-near direct leaves',n,flush=True)
     for x,y,p in rates:
         lo,hi = alpha(Q(2),Q(2),y),alpha(near,near,x)

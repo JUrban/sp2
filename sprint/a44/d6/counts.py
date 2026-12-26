@@ -88,7 +88,7 @@ def check():
                 else:
                     n+=cellcheck(f,a,b,-1,u)
             val += r
-            assert val>Q(2510,10**6)
+            assert val>Q(25133,10**7)
         else:
             m = idx+72
             for s in (0,4,5):
@@ -100,7 +100,7 @@ def check():
             val += m*r
             if m==78: assert r<Q(-1325,10**6)
             if m==80: assert r>Q(2300,10**6)
-            assert val>Q([1475,365,986][m-78],10**6)
+            assert val>Q([14750,3655,9860][m-78],10**7)
         print('tangent',idx,n,'lower bound',float(val),flush=True)
 
 if __name__=='__main__':

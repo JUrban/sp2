@@ -102,11 +102,11 @@ def witness_test(path=witness/'angular.json'):
     a += sum(v*p for v,p in zip(g,G[1:]))
     for l,u,q in charges:
         nonnegative((1-w)*q+Q(1,1000)-a-r,l,u)
-    for size,threshold in [(78,2038),(79,2147)]:
-        gain = comb(size,2)*(r-Q(1,1000))-size*h-comb(size,3)*Q(1,2000)
+    for size,threshold in [(78,2038),(79,Q(21478,10))]:
+        gain = comb(size,2)*(r-Q(1,1000))-size*h-comb(size,3)*Q(49,10**5)
         assert gain>threshold
         print('angular lower',size,gain,float(gain),flush=True)
-    triple_test(W,w,Q(1,2000),c(31))
+    triple_test(W,w,Q(49,10**5),c(31))
 
 if __name__=='__main__':
     regular()

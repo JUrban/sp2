@@ -1,6 +1,6 @@
 # A fixed tilted rectangle gives a uniform packing bound
 
-[The sharper threshold proof](threshold.md) covers every integer $n\ge27985$.
+[The sharper threshold proof](threshold.md) covers every integer $n\ge27940$.
 The argument below uses an explicit sine vector and only python-flint.
 
 For **every integer $n\ge30000$** the unrestricted sphere packing density satisfies

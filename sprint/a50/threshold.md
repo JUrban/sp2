@@ -1,10 +1,10 @@
-# The 0.60 bound from dimension 27985
+# The 0.60 bound from dimension 27940
 
 For unrestricted Euclidean sphere packings,
 $$
  \Delta_n<2^{-.60n}
  \begin{cases}
-  e^{-.0015}, & 27985\le n<28050,\\
+  e^{-.0012}, & 27940\le n<28050,\\
   e^{-.020-.00157(n-28050)},& n\ge28050.
  \end{cases}
 $$
@@ -160,7 +160,7 @@ integral times $m'+1$ is the quadratic form with diagonal $(t,1)$ and
 off-diagonal $\sqrt t\,\beta$, by the beta integral. Its largest
 eigenvalue is attained on a nonnegative vector, proving (7).
 
-[bridge.py](bridge.py) runs (7) for all 65 dimensions using the graph
+[bridge.py](bridge.py) runs (7) for all 110 dimensions using the graph
 at $n_0$ with the labels held fixed. It forms an untrusted candidate with
 a shifted linear solve, clips at zero and rounds to integers. Let $J_-$
 have edge weights rounded down to multiples of $2^{-60}$ using integer
@@ -168,7 +168,22 @@ square roots. Take $s$ to be the minimum of $(J_-v)_i/v_i$ over positive
 entries, rounded down to a multiple of $2^{-100}$, and
 $\lambda_-=v^TJ_-v/N$. The verifier checks the hypotheses by integer and
 outward-rounded arithmetic. The largest certified upper bound on
-$\log(2^{.6n}\Delta_n)$ was below $-.001605$ at dimension 27985.
+$\log(2^{.6n}\Delta_n)$ was below $-.001259$ at dimension 27940.
+
+### Finding a useful residual
+
+For a fixed shift $s$, choose a nonnegative vector $r$ supported on
+the last two entries of each row. Solve $(J-sI)u=r$ and take $v=u_+$
+coordinatewise. Then $(J-sI)v\ge0$ on positive entries since clipping
+increases all neighboring values. The other inequalities hold automatically.
+This permits direct optimization of (7) in only 78 variables. In the
+numerical search [fit.py](fit.py) we form the inverse on those columns,
+then minimize the log of the vector-dependent part of (7) with
+$\beta$ replaced by $\sqrt{\pi}/2$ and the tiny annular correction
+omitted. We round this residual once at dimension 27950 and reuse it
+throughout the finite interval. The verifier takes the minimum component
+ratio again after all numerical operations and uses the exact $\beta$
+and correction. Its proof is independent of the quality of the fit.
 
 ## Replay
 

@@ -13,13 +13,21 @@ def propose(n,root,edges,shift):
     sigma=.62456+(28050-n)*.00000722
     lam=eigsh(mat,k=1,sigma=sigma,v0=np.ones(len(root)),tol=1e-12)[0][0]
     s=lam-shift*(1-lam)/n
-    mx=max(root)
-    rhs=np.array([float(x/mx) for x in root])
+    # Two rightmost points per j row, ordered as in graph_rows.
+    # This list is a rounded numerical fit of the radial objective at n=27950.
+    fit=[9,225,0,428,21,926,327,1829,0,1115,172,2643,1291,4952,0,3525,
+         1431,6454,0,4209,1504,7876,0,4760,1501,9036,0,5104,1429,9775,
+         0,5201,1303,10000,0,5050,1147,9699,0,4684,983,8939,0,4161,
+         827,7846,0,3548,688,6571,0,2911,568,5260,0,2303,467,4032,
+         0,1761,383,2963,0,1306,314,2092,0,946,262,1420,0,678,228,929,
+         42,458,0,220]
+    rhs=np.zeros(len(root))
+    rhs[[i>=hi-1 for _,lo,hi in graph_rows() for i in range(lo,hi+1)]]=fit
     u=spsolve(mat-s*eye(len(root)),rhs)
     u*=2.**140/max(abs(u))
     return [max(0,round(float(z))) for z in u]
 
-def check(n,shift=1.3,verbose=False):
+def check(n,shift=1.9,verbose=False):
     k=555
     root,edges=setup(n,k,list(graph_rows()))
     v=propose(n,root,edges,shift)
@@ -46,8 +54,8 @@ def check(n,shift=1.3,verbose=False):
     return score
 if __name__=='__main__':
     scores=[]
-    for n in range(27985,28050):
+    for n in range(27940,28050):
         z=check(n)
-        assert z<R('-0.0015'), (n,z)
+        assert z<R('-0.0012'), (n,z)
         scores.append((z.upper(),n))
     print(len(scores),'dimensions, worst log bound and dimension',max(scores))

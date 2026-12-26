@@ -57,14 +57,17 @@ def chamber_sets(k=5):
         # The lower inequalities on D must each be strict somewhere.
         if V and all(any(dot(R[i],v)>1 for v in V) for i in D):
             sq={x:dot(x,x) for x in V}
-            if max(sq.values())>2 or any(a==2 and v not in index and
-                  all(dot(R[i],v)>1 for i in D) for v,a in sq.items()):
+            assert all(a<=25 and (a==2 or abs(a-2)>=Fraction(1,1000)) for a in sq.values())
+            if max(sq.values())<=2:
+                assert all(a<2 or v in index for v,a in sq.items())
+            else:
                 W={x for x in V if sq[x]>=2}
                 for x in V:
                     for y in V:
                         if sq[x]<2<sq[y]:
                             t=(2-sq[x])/(sq[y]-sq[x])
                             W.add(tuple(a+(b-a)*t for a,b in zip(x,y)))
+                assert all(integer(x)[1]<=20 for x in W)
                 yield D,W
         if len(D)<k:
             for i in F:

@@ -111,11 +111,51 @@ void multicuts(int n,int j,vec v,vector<vec> &out){
         multicuts(n-1,i,a,out);
     }
 }
+// Testing the unscaled proofs corresponds to threshold 1 in integer units.
+// Near span 1/2 allow slack 1/300 and identify both tight K4 bounds.
+bool relaxed;
+Z threshold;
+template<class F> void tight(int T,int mode,F score){
+    assert(mode==3);
+    int seen=0;
+    for(int j=0;j<225;j++){
+        vec w=W[mapweight[j][T]];
+        for(int k=3;k<=4;k++){
+            bool equal=true;
+            for(int i=0;i<5;i++)for(int l=0;l<i;l++)
+                if(w[key[i][l]]!=int(i!=k&&l!=k))equal=false;
+            if(equal){
+                assert(refineT(w,mode)==9*K&&score(j)==0);
+                seen++;
+            }
+        }
+    }
+    assert(seen==2);
+}
+void Tonly(){
+    vector<vec> s;vec v;v.fill(-8);
+    multicuts(11,0,v,s);assert(s.size()==167960);
+    int kept=0,ties=0;
+    for(auto &n:s){
+        bool possible=true;
+        for(auto &w:W)if(K*dot(n,w)+cap(w,false)<threshold){possible=false;break;}
+        if(!possible)continue;
+        kept++;
+        for(int mode=0;mode<4;mode++){
+            auto score=[&](int j){return K*dot(n,W[j])+refineT(W[j],mode);};
+            bool ok=true;
+            for(int i=0;i<225;i++)if(score(i)<threshold){ok=false;break;}
+            if(ok){ties++;tight(9,mode,score);}
+        }
+    }
+    assert(kept==25&&ties==1);
+    cout<<"T only: "<<kept<<" crude survivors, both K4 tight in "<<ties<<" case"<<endl;
+}
 void HT(){
     vector<vec> s;
     vec v;v.fill(-8);
     multicuts(7,0,v,s);assert(s.size()==11440);
-    vector<costs> left;
+    vector<costs> left;vector<pair<int,int>> labels;
     for(int p=0;p<10;p++){
         int hits=0;
         for(const auto &n:s){
@@ -123,20 +163,20 @@ void HT(){
             costs base;
             for(int j=0;j<225;j++){
                 base[j]=K*dot(n,W[j]);
-                if(base[j]+cap(W[j],true)+cap(W[mapweight[j][p]],false)<=0){ok=false;break;}
+                if(base[j]+cap(W[j],true)+cap(W[mapweight[j][p]],false)<threshold){ok=false;break;}
             }
             if(!ok)continue;
             hits++;
             for(int a=0;a<4;a++){
                 costs t=base;
                 for(int j=0;j<225;j++)t[j]+=refineT(W[mapweight[j][p]],a);
-                left.push_back(t);
+                left.push_back(t);labels.emplace_back(p,a);
             }
         }
         cout<<"T outside pair index "<<p<<" retained "<<hits<<" / "<<s.size()<<endl;
     }
-    assert(left.size()==8580);
-    int total=0;
+    assert(left.size()==(relaxed?13260:8580));
+    int total=0,allties=0;
     for(tri h:{tri{0,4,4},tri{1,3,4},tri{2,2,4},tri{2,3,3}}){
         addH(h);
         Z worst=-(1LL<<60);
@@ -146,13 +186,20 @@ void HT(){
             for(int j=0;j<225;j++)m=min(m,row.bound[j]+u[j]);
             assert(m<=0);
             worst=max(worst,m);
-            count++;if(!m)ties++;
+            count++;
+            if(!m)ties++;
+            if(relaxed&&m>=threshold){
+                auto [T,a]=labels[&u-left.data()];
+                tight(T,a,[&](int j){return row.bound[j]+u[j];});
+                allties++;
+            }
         }
         total+=count;
         cout<<"H pattern "<<h[0]<<h[1]<<h[2]<<" count "<<count<<" max min "<<worst<<" / "<<K
             <<" ties "<<ties<<" distinct stars in cache "<<cache.size()<<endl;
     }
-    assert(total==291720);
+    assert(total==(relaxed?450840:291720));
+    if(relaxed){assert(allties==16);cout<<"Both K4 tight in "<<allties<<" cases"<<endl;}
     cout<<"All "<<total<<" tests passed"<<endl;
 }
 void HHT(){
@@ -164,7 +211,7 @@ void HHT(){
     vector<vec> s;
     vec v;v.fill(-8);
     multicuts(3,0,v,s);assert(s.size()==220);
-    Z count=0,worst=-(1LL<<60);
+    Z count=0,ties=0,worst=-(1LL<<60);
     for(int H=0;H<10;H++)for(int T=0;T<10;T++){
         costs raw;
         array<costs,4> TP;
@@ -181,7 +228,7 @@ void HHT(){
             costs base;
             for(int j=0;j<225;j++){
                 base[j]=K*dot(n,W[j]);
-                if(base[j]+raw[j]<=0){ok=false;break;}
+                if(base[j]+raw[j]<threshold){ok=false;break;}
             }
             if(!ok)continue;
             for(int k=0;k<4;k++)for(int a=0;a<fixed;a++){
@@ -190,16 +237,27 @@ void HHT(){
                 for(int b=0;b<126;b++){
                     count++;
                     Z m=1LL<<60;
-                    for(int j=0;j<225&&m>min<Z>(0,worst);j++)m=min(m,c[j]+HP[b][j]);
+                    for(int j=0;j<225&&m>=min(threshold,worst);j++)m=min(m,c[j]+HP[b][j]);
                     worst=max(worst,m);
                     assert(m<=0);
+                    if(relaxed&&m>=threshold){
+                        tight(T,k,[&](int j){return c[j]+HP[b][j];});
+                        ties++;
+                    }
                 }
             }
         }
     }
-    assert(count==79990848);
+    assert(count==(relaxed?110475792:79990848));
+    if(relaxed){assert(ties==16);cout<<"Both K4 tight in "<<ties<<" cases"<<endl;}
     cout<<"HHT "<<count<<" tests passed, max min "<<worst<<" / "<<K<<endl;
 }
-int main(){
-    makegrid();makeweights();HT();HHT();
+int main(int argc,char **argv){
+    relaxed=argc>1;
+    if(relaxed)assert(argc==2&&string(argv[1])=="near");
+    threshold=relaxed? -K/300:1;
+    makegrid();makeweights();
+    for(auto &w:W)assert(accumulate(w.begin(),w.end(),0LL)<=72);
+    if(relaxed)Tonly();
+    HT();HHT();
 }

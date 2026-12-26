@@ -2,6 +2,8 @@
 
 **Verdict.** I find no gap in the [H+T proof and checker](../../../lead/line/coupled/README.md) at `0c0c103` or the [H+H+T extension](../../../a17/rotation/coupled/README.md) at `24ee148`. The [independent count](count.cpp) and [mesh calculations](mesh.hpp) give the same four worst values in the first case, including 16 ties after fixing a triangle and ordering its pattern. In the second case the independent count has maximum minimum zero in 79,990,848 tests after filtering. Thus the strictness in both proofs is material.
 
+The [strict span gap](gap.md) goes further. In all three cases $T$, $H+T$, $H+H+T$, span at most $\sqrt{1+10^{-6}}/2$ is impossible. It uses near equality in the three-point bound for both outside vertices.
+
 ## Lift choices and parity
 
 Use a single fixed representative per shift for the entire argument. All statements about arbitrary frames on edges can be applied to that representative. In the triple's frame of each $H$, an integer translation on the other endpoint contributes a doubled vector with either all entries even or all entries odd. Both options occur. A nearest integer translation in the selected frame then yields the prescribed circular residuals, up to sign. This works independently for all $H$ and for the exact sum in the differing $T$. On an agreeing $T$ pair, the three axes instead admit ordinary rounding. Each resulting squared bound applies to the actual infimal distance, without any requirement that the selected lifts realize its minimum.

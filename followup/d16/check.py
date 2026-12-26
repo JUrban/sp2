@@ -1,4 +1,4 @@
-"""Replay the three 16D witnesses without changing the registered sprint files."""
+"""Replay the 16D witnesses without changing the registered sprint files."""
 import argparse
 from fractions import Fraction
 from hashlib import sha256
@@ -17,6 +17,8 @@ DIGESTS = {
     "opus": "e7fc0d50dcc6bb7ba949e02728d80a552e1a9f86dacbd388ab7f6506b1a30e5f",
     "common": "7e1f7accc7818de49be0071853cf883ea93be5a06b0a89604f0295a70475d8aa",
     "separate": "ac92199e082e90a9faa7d0a14dfa56707c978aeeb57d1bcd285fb3586cd46a7a",
+    "dropin": "c1d87a0aa2216a39f4f4fbe7ab5736701952a3db82217845b6ad227a1e40c7f8",
+    "refined": "4f8efbc0f4b378ba9cdb018403556270762b5ff281de4862d2ee2cf323aa90ed",
 }
 
 
@@ -110,8 +112,11 @@ def run(name, method):
             import strong_verifier as sv
             exe = folder / "bv3"
             sv.compile_checker(exe)
-            if name == "separate":
-                verify_shifts()
+            if name in ("separate", "refined"):
+                if name == "separate":
+                    verify_shifts()
+                else:
+                    assert read("dropin")["caps"] == [r["cap"] for r in w["weighted"]]
                 verify_separate(w, exe)
             else:
                 sv.HERE = folder

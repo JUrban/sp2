@@ -1,6 +1,6 @@
 # An unconditional estimate for complete D7 layers in nine dimensions
 
-**Theorem.** For complete parallel $D_7$ layers over the plane with arbitrary, independently rotated translation lattices and arbitrary shifts, minimum separation $\sqrt2$ implies upper number density at most $250/247$. This improves the [previous $25/24$ estimate](../general.md). The sharp goal of one remains open. [A six-layer example](motif.md) has full ordinary cell area below $0.49761$, so individual ordinary cells cannot reach the target.
+**Theorem.** For complete parallel $D_7$ layers over the plane with arbitrary, independently rotated translation lattices and arbitrary shifts, minimum separation $\sqrt2$ implies upper number density at most $250/247$. This improves the [previous $25/24$ estimate](../general.md). The sharp goal of one remains open. [A six-layer example](motif.md) has full ordinary cell area below $0.49761$, so individual ordinary cells cannot reach the target. [A reflected pair](weak.md) also rules out redistributing these areas along edges of length up to $0.736$.
 
 In fact every ordinary projected Voronoi cell in its disk of radius $8847/16384$ has area at least $247/500$. If the two nearest distances sum to at least $9011/8192$, [the far proof](far.md) gives at least $0.496$ already in a disk of radius $1/2$. Otherwise [the close-pair proof](near.md) uses the two nearly opposite half shifts, then [bounds the clipped caps](cells.md) between their bearings.
 

@@ -1,11 +1,12 @@
 # Angular multipliers for spherical codes and unrestricted packings
 
-There are two applications of multiplying a spherical code polynomial by a new polynomial whose Gegenbauer coefficients can have either sign.
+Multiply a spherical code polynomial by a polynomial whose Gegenbauer coefficients can have either sign. Three applications use different choices of this multiplier.
 
 * In the [asymptotic construction](exponential.md) this gives a factor $e^{-c_\gamma n}$ relative to the Jacobi endpoint bounds for every positive limiting degree ratio $\gamma$. The [explicit estimate](explicit.md) gives $c_\gamma=10^{-9}$ in natural logarithms on $[.060,.078]$, a range covering both the classical projection optimum and the kissing angle. The [fixed powers proof](powers.md) includes the elementary linearization identities used in both constructions.
-* In the [finite table](certificates.csv) we certify strict upper bounds on the occupied fraction of **arbitrary** congruent ball packings for $97\le n\le4096$. Every entry improves the corresponding [a03 weighted bound](../a03/certificates.csv). The finite argument does not depend on the asymptotic theorem.
+* For **every** $n\ge4096$ the [effective tail](quadratic.md) gives a factor $\min(1/20,300/n,30000000/n^2)$ relative to the ordinary endpoint for every degree $.060n\le k\le.06125n$. The [quintic](tail.md) and [inverse-dimension proof](rate.md) give the first and second terms.
+* In the [finite table](certificates.csv) we certify strict upper bounds on the occupied fraction of **arbitrary** congruent ball packings for $97\le n\le4096$. Every entry improves the corresponding [a03 weighted bound](../a03/certificates.csv). Both finite arguments are independent of the asymptotic theorem.
 
-These are comparisons to specified bounds. No claim is made about priority or the best available asymptotic exponent. In particular the packing exponent here is weaker than that of the separate [Gaussian operator approach](../lead/exponent/).
+See the [independent finite verification](../a28/README.md), the [asymptotic audit](../a27/README.md) and the [prior-work comparison](../a23/README.md). These are comparisons to specified bounds. No claim is made about priority or the best available asymptotic exponent. In particular the packing exponent here is weaker than that of the separate [Gaussian operator approach](../lead/exponent/).
 
 ## Finite proof
 
@@ -70,10 +71,14 @@ venv/bin/python sprint/a06/verify.py
 venv/bin/python sprint/a06/compare.py
 venv/bin/python sprint/a06/audit.py
 venv/bin/python sprint/a06/explicit.py
+venv/bin/python sprint/a06/tail.py
+venv/bin/python sprint/a06/rate.py
+venv/bin/python sprint/a06/quadratic.py
+venv/bin/python sprint/a06/tail_audit.py
 ```
 
 The [sample audit](audit.py) constructs Gegenbauer polynomials directly in monomials, isolates the zero using their values, multiplies the angular polynomials, removes leading terms successively to recheck all harmonic coefficients, and independently integrates the constant term from spherical moments. It uses the same witness parameters and does not retest the radial argument. The search requires SciPy and NumPy as well. A fresh search can choose different polynomials depending on solver version.
 
 The [full replay](replay.log) passed all 4,000 rows. The [monomial audit output](audit.log) includes 16 independent angular recalculations, ending at dimension 4096.
 
-For larger dimensions the [uniform degree-five multiplier](tail.md) gives a factor below $1/20$ relative to the same-degree endpoint for every $n\ge4096$ and $.060n\le k\le.06125n$. Run **venv/bin/python sprint/a06/tail.py**.
+The [tail sample audit](tail_audit.py) also checks 48 local calculations with exact binomial coefficients and rational power series, including the derivatives in the inverse-square comparison. The [uniform arithmetic checks](quadratic.log) themselves cover all dimensions in the theorem.

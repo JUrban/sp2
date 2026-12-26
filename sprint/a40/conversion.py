@@ -95,11 +95,11 @@ def gamma():
 def bank_and_tilt():
     x = (Y+t/2)/(1-2*Y*t)
     ratio = x-1/(4*x)
-    assert ratio>A("3.8731785" if sharpen else "3.87318899")
+    assert ratio>A("3.87317852" if sharpen else "3.87318899")
     assert 2*Y*t<1 and (pi/2+2*pi*Y*Y)*t<A(".001")
     # Uniform after division by Y^2*t^2.
     assert (2/Y+p/Y**2)*t+1/(2*Y**2)+2/(1-2*Y*t)<A("2.05")
-    assert c < 1/pi-A("1.025")*Y**2*t
+    assert 1/pi-A("1.025")*Y**2*t-c > A("4.77e-9" if sharpen else "2.76e-7")
     if sharpen:
         assert A("3.6229895e-11")<b<A("3.6229896e-11")
     else:

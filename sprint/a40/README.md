@@ -141,6 +141,36 @@ $10^{-9}$ for the entire entropy overhead.
 | .901 | $5.00\cdot10^{-8}$ | $3.23\cdot10^{-7}$ |
 | .907 | $4.21\cdot10^{-8}$ | $8.03\cdot10^{-8}$ |
 
+## Original classical input
+
+I also checked the cited [finite Jacobi bound](../a15/radial.md).
+In the [polynomial argument](../../weighted/README.md) the restriction
+$s<1/2$ is immaterial for the code estimate itself. For the largest
+zero $s$ of the endpoint kernel $K_k$, the polynomial $K_k(t)/(t-s)$
+is a positive multiple of the lower-degree reproducing kernel at $s$
+for $(1-t)d\mu$, by evaluation at $s$ and orthogonality. Interlacing
+makes its coefficients in the $K_j$ basis positive, hence its
+Gegenbauer coefficients are nonnegative. The Schur product theorem
+applies to $K_k^2/(t-s)$. Its mean is $K_k(1)/(1-s)$ by reproduction,
+so the diagonal-to-mean ratio is $K_k(1)$ as claimed.
+
+In the [Sturm argument](../../notes/jacobi-local.md), eliminating the
+first derivative gives the numerator
+$Q=4\lambda+2N-1-(2N-4)t-(4\lambda+N^2-2N)t^2$.
+Differentiating the original equation once at the largest zero gives
+$Q(s)=12(1-s^2)^2 S_2+6N(1-s^2)+12s(1+Ns)>0$, with $S_2$ the
+sum of squared inverse root gaps. If $\xi$ is the positive zero of
+$Q$ and $d=\xi-s$, the first $2d/3$ after $s$ has coefficient at least
+$d(A_0\xi+B_0)/12$ in the transformed equation. Integrating the
+Wronskian against the sine of the square root of that constant
+frequency coefficient precludes reaching the sine's next zero.
+This gives $d^3<27\pi^2/(A_0\xi+B_0)$. For the target cosine
+$z\le.93$ the estimates $Q(z)>10^{-9}N^2/2$ and $|Q'|<20N^2$ on
+$[0,1]$ imply $\xi-z>10^{-9}/50$. The cubic bound gives
+$d^3<27000/(10^{-9}N^2)<(10^{-9}/50)^3$.
+The remaining entropy overhead follows by concavity as below,
+using $2\cdot10^{-9}$ for the upward degree rounding.
+
 ## Independent replacement for the classical finite bound
 
 One can dispense with Jacobi zero and Sturm estimates for all the

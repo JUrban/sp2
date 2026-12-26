@@ -84,6 +84,9 @@ def simple_path():
     inc = A("1e-9")
     u = ((1-A(".93")**2).rsqrt()-1)/2
     assert u+inc < A(".87")
+    assert 4*inc*(1-A(".93")**2)-A(4)/N0>inc/2
+    assert 27000/(inc*N0*N0)<(inc/50)**3
+    assert (A(2).log()+H(A(".87"))+N0*H(2*inc))/m0<A("1e-7")
     z = A(".87")
     derivative = 1/((z*(1+z)).sqrt()*(1+2*z)**2)
     assert derivative > A(".1")

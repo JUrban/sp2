@@ -67,3 +67,21 @@ assert 100/(3*14*A(14).sqrt())+16/(3*k.sqrt()) < 1
 assert (A(388)/6/10**6+(k/10**12)**(A(3)/2)/(3*k.sqrt()))*100 < A(".007")
 assert (pi/220).sqrt()-A(".007")-A(".002")>A(".1")
 print("PASS gamma window")
+
+# Uniformity for 3.7 <= Y <= 4.0222, and the alternative envelope.
+large = A(".318") * pi / (2 * (pi*A("3.7")).cosh()**2)
+assert large < A("2e-10")
+assert large.sqrt() < A("1.415e-5")
+assert 71*A("1.415e-5") + (17 + A(446).log()/2)/446 < A(".046")
+assert 20462*large.sqrt() < 1
+assert (
+    2*(pi/2)**2/3 + 300*(A(".823e-8")+A("2.02")*large)
+    + 4000*A(".00023")+A(".036")+36000*large.sqrt()
+) < 4
+assert 3088*large.sqrt() < 1
+assert 512*A("1e-18") < 8*b*rho
+t = A("1e27")*b*b
+eta = 79*rho + (17+t.log()/2)/t
+alt = (1-eta)*b/(2*log2)
+assert alt > A("1.5239e-11")
+print("PASS variable slit checks, gamma alternative at n=2e27", alt.str(18))

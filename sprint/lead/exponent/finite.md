@@ -144,3 +144,27 @@ $$
  \le 4\cdot10^6 e^{-17}<.17,
 $$
 where $R_{\rm primal}(t)=t^m f(t)$. The large-$t$ range $t\ge Z(1+b)$ is covered by the real gap bound since $q_0 Z(1+b)\ge1+\eta b-14b^2>1$. For $t\le1/Z(3/4)<.81$ use monotonicity of $G$ as in the finite proof to get $R_{\rm primal}(t)\le.81^m+.17$. This contradicts the normalized supremum one. Undo the scaling and pass to density as in [the finite proof](../../a15/slit.md#consequences), proving both claims.
+
+## Variable slit and alternative envelope
+
+The proof extends unchanged to $3.7\le Y_0\le4.0222$, **provided** the normalized packet estimate (3) of [the finite proof](../../a15/slit.md) holds on this longer midline range. The lower limit on $\tau$ and lower bound on $b$ persist, and $b<2\cdot10^{-10}$. In the proof above $\rho<1.415\cdot10^{-5}$ then gives $\eta<.046$ and $20462 b<\rho$. The local derivative bound $J=4$ and the remaining uniform estimates still hold by substitution. For the packet input one need only require $q\ge q_0$.
+
+For $m\ge10^{27}$ one can also replace the polynomial dual envelope by the [centered gamma estimate](gamma.md), using
+$$
+ \lambda=16\rho,\qquad
+ \eta=79\rho+\frac{17+\frac12\log\tau}{\tau}
+$$
+in place of $8\rho$ and the original $\eta$. At $Y_0=4.0222$ the increment still exceeds $1.5239\cdot10^{-11}$. Here are the changes. The value of $\lambda$ remains in the range of the [endpoint descent proof](../../a12/slit.md), and all real and complex derivative bounds used above persist. The bound at the minimum now reads
+$$
+ F(s_0)\ge(-.5-77\rho)b^2 ,
+$$
+since the last completion of the square in the endpoint proof becomes
+$$
+ s_0^2/2+b s_0-76\rho b(s_0+2b)-200 b^3
+ \ge(-.5-76\rho-3088b)b^2.
+$$
+Thus the same reconstruction margin holds. The bounds on the cutoff $x_*$ use only $|h'|\le1.01 b$ there and $h'<0$, both unchanged. The high-energy terms together on the right now cost at most
+$$
+ (m^2 e^{512m^{1/3}}+3)e^{-9m b^{3/2}}\le(m^2+3)e^{-m b^{3/2}},
+$$
+because $512m^{-2/3}\le8b^{3/2}$. The bank bounds only improve. This proves the alternative.

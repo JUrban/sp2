@@ -55,9 +55,9 @@ $$
  \ge\frac{C(C-1)}{2(C+1)^2}\ge.4.
 $$
 
-Put $J_s(y)=Z(s)-\Re Z(s+iy)$. In the drop for $F_x$ the contribution
+Put $V_s(y)=Z(s)-\Re Z(s+iy)$. In the drop for $F_x$ the contribution
 from changing $x$ from $P(s)$ to $X(s)$ is
-$-h'(s)J_s(y)/Z'(s)$. For $s\ge1/2$ this is nonnegative and
+$-h'(s)V_s(y)/Z'(s)$. For $s\ge1/2$ this is nonnegative and
 nondecreasing for $y\ge0$ by the signs of $Z'$ in the descent lemma.
 For $s<1/2$ the contribution can cost at most $36b$ in the drop and
 $228by$ in its derivative on $0\le y\le1$, by
@@ -71,13 +71,13 @@ For $v\ge10^{-4}$ these bounds already imply the claim. In the
 remaining case, $0\le v\le10^{-4}$, we retain the positive contribution
 from changing $x$. Indeed for $0<y\le1$,
 $$
- J_1'(y)=\frac{\sinh(\pi y)-\pi y}{2y^2\cosh^2(Ty)}
+ V_1'(y)=\frac{\sinh(\pi y)-\pi y}{2y^2\cosh^2(Ty)}
  \ge\frac{5y}{13},\qquad
- |J_s'(y)-J_1'(y)|\le300vy.
+ |V_s'(y)-V_1'(y)|\le300vy.
 $$
 The first estimate uses $\cosh\pi<12$, and the second integrates
-$Z'''$ over the rectangle joining $s$ to $1+iy$. Hence $J_s'(y)\ge.3y$
-there and $J_s(y)\ge.15$ for $y\ge1$. With $-h'(s)\ge.4b$ and
+$Z'''$ over the rectangle joining $s$ to $1+iy$. Hence $V_s'(y)\ge.3y$
+there and $V_s(y)\ge.15$ for $y\ge1$. With $-h'(s)\ge.4b$ and
 $Z'(s)\le T<2$, the extra derivative is at least $.06by$ and the
 extra tail drop at least $.03b$. Integration and conjugation finish
 the proof.
@@ -117,8 +117,9 @@ Here are the changes in that proof. Set $\rho=\sqrt b$,
 $\lambda=8\rho$, $\eta=12000\rho$, $\gamma=1-\eta$, and assume
 $q\ge q_0=p(1-\gamma b)$. The right-edge estimate above applies.
 
-For $|y|\le\rho$ the local derivative estimate on $J_d$ in the
-Poisson proof yields
+Use the Poisson proof's notation $a_d(y)=\Re Z(1+d-iy)$ and
+$J_d(y)=\Re D(1+d-iy)-\log a_d(y)$. For $|y|\le\rho$ the local
+derivative estimate there yields
 $$
  J_d(y)\le2(1+700(\rho+2b))b^2\le(2+1500\rho)b^2.
 $$

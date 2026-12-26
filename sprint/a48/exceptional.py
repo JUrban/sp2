@@ -96,6 +96,7 @@ class Shell:
             assert g.is_point()
             y = tuple(map(int,g.coefficients()))
             c = 4*int(g.divisor())
+            assert 0 < int(g.divisor()) <= 10**6
             counts.append(sum(dot(y,self.R[i]) == c for i in bits(S ^ T)))
         return max(counts)
 

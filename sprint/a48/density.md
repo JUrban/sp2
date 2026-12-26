@@ -14,7 +14,7 @@ implies the sharp upper number density in that row. No good site, pair or triang
 | $E_6$ | 72 | 20 | **36** | $1/\sqrt3$ |
 | $E_7$ | 126 | 32 | **61** | $1/\sqrt2$ |
 
-The radius $3/2$ is part of the hypothesis **even when $\epsilon=0$**. Exact contact-degree bounds alone are a separate question. There is no general lattice containment conclusion. The [periodic example](triangle.md) in dimension five even has arbitrarily large patches of regular sites.
+In dimensions six and seven one can take [the explicit tolerance](tolerance.md) $\epsilon_0=10^{-36}$. The radius $3/2$ is part of the hypothesis **even when $\epsilon=0$**. Exact contact-degree bounds alone are a separate question. There is no general lattice containment conclusion. The [periodic example](triangle.md) in dimension five even has arbitrarily large patches of regular sites.
 
 ## 1. Propagation when there are enough good neighbors at any one site
 
@@ -52,7 +52,7 @@ $$
 $$
 The three coefficients are $260/11$, $3168/65$ and $1143/13$. All are below the respective $49/2,49,92$ in [the close-pair Fourier bound](low.md). That bound gives a strict density gap. This proves the theorem since the three lattice examples have no bad sites and attain their stated densities.
 
-Moreover the [mean star-error conclusion](../a11/average.md) holds here with $c=10^{-26}$ in all rows. In §1 it follows from the indicated star hypothesis and in §2 from the uniform strict gap and $b_Y(p)\le1$. The argument there also yields almost sure lattice equality for stationary packings of optimal intensity.
+Moreover the [mean star-error conclusion](../a11/average.md) holds here with $c=10^{-26}$ in all rows. In §1 it follows from the indicated star hypothesis and in §2 from the uniform strict gap and $b_Y(p)\le1$. The argument there also yields almost sure lattice equality for stationary packings of optimal intensity. To exclude an empty realization of positive probability, apply the uniform density estimate conditional on nonemptiness. Its intensity cannot exceed the stated value, so the probability of nonemptiness must be one.
 
 ## Reproduction
 

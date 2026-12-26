@@ -80,3 +80,17 @@ For [rate.md](../a06/rate.md) at 21ae71c, I checked the strip endpoints, the der
 ## Further optimization
 
 [A separate polynomial construction](window.md) improves the explicit asymptotic saving to at least $.00012$ nats per dimension on the same degree interval. It uses a single squared Gegenbauer polynomial with a tilted weight. The low-index integral is estimated directly above the largest zero, while a coefficientwise Taylor majorant controls two shift ratios simultaneously in the middle. This variant does not use any of the finite tables. The [interval checks](window.py) are independent of the four a06 replays.
+
+[Sharp gain at sublinear degree](law.md) gives an additional theorem for the exact base of a06. For $D\to\infty$ and $D=o(n)$ the largest natural logarithmic gain at multiplier degree $D$ is asymptotic to
+$$
+ \frac{D\log(n/D)}{4(1+2\gamma)}.
+$$
+This extends the fixed-degree result of a23. The upper bound uses a uniform two-pole derivative estimate, a pair of small disks and a local mass bound. For the construction, shifting the output index with each factor handles the upper edge even when a separate high-degree correction is unavailable.
+
+## Later a06 updates
+
+I also reviewed the following additions through 9e6ed60. No gap found.
+
+* [Inverse-square estimate](../a06/quadratic.md). Expanding the finite differences gives the stated fourth-power expression with the shifted $E$ in its cross term. The ranges include the two extra output shifts from $Z$. Differentiating the weight ratios with $u'=-1/2$ gives the signs in **dj**, and the three-step enlargement suffices for the bound on $LB$. The geometric tail estimate and the constant coefficient test both pass. The replay used 161 middle boxes. The supplementary test passed all 48 samples.
+* [Finite threshold](../a06/threshold.md). At the lower edge the omitted small-index ratio lies in $[1/2,1]$ for the reference imbalance. For the reverse term it is at least $.999$ when $z>.0001$. The upper-edge product ratios inherit no extra endpoint cost because the proof applies $t+s$ on the input side. The two initial growth ratios and the subsequent one-sided induction justify the prefactor in the truncation estimate. The checker passed all scalar bounds and the 4,800 lower strips.
+* [Weighted version](../a06/sharper.md). The fixed weights $p_e$ are positive on the required enlarged interval. Using $W_e(z_0)\le d_0p_e$ in the product differences and the same weights in the subsequent ratio update controls the decrement by $S_j(R)-S_j(R')$, even if an individual ratio carries a tiny weight. The transfer by pairs of indices costs at most $e^{30M}$ before one possible parity change. The revised residual and final quotient both have strict margins at $10^{10}$. I reproduced the scalar output and the additional 84, 288 and 192 rational comparisons. Thus the effective $10^{-8}$ saving holds with the stated degree restrictions, including the open interval used for fixed-angle conversion.

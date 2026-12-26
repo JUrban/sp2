@@ -1,6 +1,7 @@
 """Replay the average BV3 degree and occupied packing density proofs."""
 from pathlib import Path
-import sys
+import argparse,csv,sys
+from decimal import Decimal
 import json
 from hashlib import sha256
 from tempfile import TemporaryDirectory
@@ -59,8 +60,7 @@ def compact(caps,shells,n,exe,alpha=None):
         if alpha is not None: alpha.append(a)
     return ans
 
-def verify(n,exe):
-    w=json.loads((HERE/f'certificates/d{n}.json').read_text())
+def verify_data(n,exe,w):
     assert w['n']==n and not w.get('extra')
     if 'shells' in w:
         alpha=[]
@@ -88,9 +88,26 @@ def verify(n,exe):
     assert 0<den<arb(upper) and upper<ref.rational(old['upper'])
     print(f'{n}D unrestricted density PASS < {w["upper"]} ({model[-1]} triangle boxes, {pairs} pair intervals and two rays)',flush=True)
 
+    return n,w['upper'],old['upper'],len(w.get('shells',[])),len(w.get('weighted',[]))
+
+def verify(n,exe):
+    raw=(HERE/f'certificates/d{n}.json').read_bytes()
+    n,u,p,s,t=verify_data(n,exe,json.loads(raw))
+    ratio=(1-Decimal(u)/Decimal(p))*10**6
+    return n,u,p,f'{ratio:.6f}',s,t,sha256(raw).hexdigest()
+
 if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('dims',nargs='*',type=int)
+    parser.add_argument('--table',action='store_true')
+    opt=parser.parse_args()
+    assert not (opt.dims and opt.table)
     with TemporaryDirectory() as tmp:
         exe=Path(tmp)/'bv3'
         compile_checker(exe)
-        for n in list(map(int,sys.argv[1:])) or [9,10,11,12]:
-            verify(n,exe)
+        rows=[verify(n,exe) for n in opt.dims or [9,10,11,12]]
+    if opt.table:
+        with (HERE/'results.csv').open('w') as stream:
+            out=csv.writer(stream,lineterminator='\n')
+            out.writerow(['n','upper','a09_upper','decrease_ppm','ordinary_count','weighted_count','sha256'])
+            out.writerows(rows)

@@ -55,3 +55,18 @@ at 27940. To replay from the repository root at this revision run
 ~~~sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 10 venv/bin/python -B sprint/a57/audit.py
 ~~~
+
+## 27936 refinement
+
+I replayed [the updated endpoint](../a50/endpoint.py) from 2a9c2e1
+with $k=563$, horizontal translation increased by 33, and new
+solver shift. The maximum endpoint intercept was below $-.0308846$.
+The inequalities and the uniform rounding argument are unchanged.
+The current audit script tracks this updated support and radial
+residual. Its independent check of all 114 finite dimensions gives
+$$
+ \log(2^{.60n}\Delta_n)+.0018(n-27936)<-.0004661
+$$
+with the largest bound at 27936. Use the same command above at 2a9c2e1
+or later with the updated script. The earlier script at 5c437f3
+targets the 27940 version.

@@ -53,7 +53,7 @@ def bound(n,k,v):
     assert rho>0
     return (P*(r+1)/rho).log()+r*((1-s)/2).log()+n*R(3)*R(2).log()/5
 
-def test(n,k=555,shift=1.9):
+def test(n,k=563,shift=1.9):
     ctx.prec=160
     rows=list(bridge.graph_rows())
     pts=[(i,j) for j,a,b in rows for i in range(a,b+1)]
@@ -62,6 +62,6 @@ def test(n,k=555,shift=1.9):
     return score
 
 if __name__=="__main__":
-    scores=[(test(n).upper(),n) for n in range(27940,28050)]
+    scores=[((test(n)+R("0.0018")*(n-27936)).upper(),n) for n in range(27936,28050)]
     print(len(scores),max(scores))
-    assert max(scores)[0]<R('-0.0011')
+    assert max(scores)[0]<R('-0.0004')

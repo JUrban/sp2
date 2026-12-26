@@ -19,7 +19,8 @@ In particular **any one** such finite matrix curve with
 $E e^{-2D}<4$ would give an improvement over the benchmark
 $e/(2\pi)$ using [finite heat graphs](heat.md).
 The [Gaussian calculation](gaussian.md) approaches 4.
-It does not prove a universal lower bound of 4 for matrix curves.
+A universal lower bound of 4 follows independently from
+[the sharp entropy inequality](sharp.md).
 
 ## Two spectral truncations
 

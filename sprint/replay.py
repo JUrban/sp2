@@ -25,7 +25,7 @@ def scripts(folder, names):
 
 # Each group runs sequentially. Groups can run independently.
 GROUPS = {
-    "table": ["merge.py"],
+    "table": ["merge.py","rates.py"],
     "modal": ["a36/modal.py", "a36/batch.py"],
     "contracted": ["a36/high/replay.py", "a36/high/compare.py"],
     "integer": ["a30/high/test_dyadic.py", "a30/high/check.py --match",

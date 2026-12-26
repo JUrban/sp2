@@ -160,7 +160,7 @@ type, even allowing the entire rectangular box of coordinate extremes.
 Indeed the relative displacements of the transverse and stabilizer
 coordinates are $O(1/\sqrt{ma_i L})$ and $O(1/\sqrt{mb_j L})$,
 both $O(L^{-3/2})$. The distinguished displacement is
-$O(L\ell+\sum u_iw_i)=O(\sqrt{mL})$.
+$O(L\ell+\sum_{i\ne0} u_iw_i)=O(\sqrt{mL})$.
 These are smaller than the interlacing gaps by (3) of the grid proof.
 All labels are positive and the finite matrix graph theorem applies
 to the support with zero values discarded. It permits induced subgraphs

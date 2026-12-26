@@ -128,7 +128,7 @@ $$
  \sum_i I(h_i)-\sum_j I(g_j)-\log m!-\log\binom{n/2-1}{p-1}.
 $$
 In fact the constant before taking logs is
-$2^ {p-1}(p-1)!\rho N(m+1,p-1)/N(m,p)$.
+$2^{p-1}(p-1)!\rho N(m+1,p-1)/N(m,p)$.
 Adding (3) and subtracting $(m/2)\log 2$ gives (1) at a single site
 with $Z_\lambda$ in place of $1-q$.
 Finally $P\ge\sum_\lambda v_\lambda^2(D_\lambda/d)/\|v\|^2$.

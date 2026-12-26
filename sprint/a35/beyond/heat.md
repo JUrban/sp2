@@ -101,7 +101,7 @@ Scale a packing to have minimum center distance $r$.
 Any cube of side $T-r$ gives a torus set as above, since a coordinate
 that wraps leaves distance at least $r$. Apply (1), multiply by
 $V_n(r/2)^n/(T-r)^n$, and let $T\to\infty$.
-This bounds the occupied upper density also for expanding balls:
+To bound the occupied upper density in expanding balls,
 tile by these cubes, first letting the observation radius grow at
 fixed $T$. Boundary layers of fixed thickness have vanishing relative
 volume. Now decrease $r$ to $\sqrt{-\log s/t}$ to get (2).

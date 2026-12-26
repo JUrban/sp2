@@ -73,8 +73,8 @@ The second equality follows since the divided difference of $\log$
 at positive $x,y$ is $\int_0^1 (sx+(1-s)y)^{-1}ds$.
 For a direct derivation of the matrix derivative, differentiate the
 integral of $(1+u)^{-1}I-(X+uI)^{-1}$ over $u>0$.
-These calculations are valid on any compact positive time interval:
-if the original support lies in a radius $C$ ball, $R_t(y)$ lies between
+To justify these calculations, take a compact positive time interval.
+If the original support lies in a radius $C$ ball, $R_t(y)$ lies between
 $G_t(y)e^{-C|y|/t-C^2/(2t)}\rho$ and $G_t(y)e^{C|y|/t}\rho$.
 The derivatives have Gaussian upper bounds with polynomial factors
 and the same linear exponential correction. This controls the log,
@@ -123,7 +123,7 @@ $$
    =\frac{\pi}{2(1+u)}
 $$
 follows by $x=\sin\theta$ and a tangent substitution.
-It exactly cancels the dependence on the pair of eigenvalues:
+This cancels the dependence on the pair of eigenvalues and yields
 $$
  \int_0^1 w(s) I_s(R)\,ds\le E,\qquad
  w(s)=\frac{\sqrt{1-(2s-1)^2}}{\pi}.

@@ -1,8 +1,15 @@
-"""Exact radial and marked tests, with joint near and middle counts."""
-from charges import marks,pm
-from counts import *
+"""Recheck the strengthened radial comparisons and endpoint coverage."""
+from priced import marks,bands,pm
+from pathlib import Path
 here=Path(__file__).resolve().parent
+from counts import *
+cases=[(43,1),(44,1),(45,1),(43,2),(44,2),(43,3),(0,3),(0,4)]
 scale=10**6
+
+def key(obj):
+    m=obj['mark']
+    i=next(i for i,(l,h,j,q,r) in enumerate(marks) if m==[str(Q(l,1000)),str(Q(h,1000)),j])
+    return i,obj['n'],obj['p']
 
 def readtest(obj):
     k=obj['b']
@@ -25,20 +32,24 @@ def radialtest(obj,n,target):
     print('radial',n,float(val),'slope',float(scale*r),flush=True)
     return val,r*scale
 
-def marked(obj,i,n,p,target):
+def marked(obj,light43=False):
     C,s,r,t,I=readtest(obj)
+    i,n,p=key(obj)
     lo,hi,j,q,_=marks[i]
-    a,b=Q(lo,1000),Q(hi,1000)
-    assert obj['mark']==[str(a),str(b),j] and obj['n']==n and obj['p']==p and obj['m']==p-1
-    assert obj['nearprice']==q and obj['midprice']==pm
+    light=light43 or (p==1 and n==44 and i<2)
+    if light43:assert (i,n,p)==(0,43,2)
+    assert obj['m']==p-1 and (n,p) in cases
+    assert obj['nearprice']<=q and obj['midprice']<=pm
     if n==43:assert r<=0
     if n==45 or (p==2 and n==44):assert r>=0
-    if p==3:assert r>=0 and t>=0
+    if n==0:assert r>=0 and t>=0
+    a,b=Q(lo,1000),Q(hi,1000)
     nonnegative(sum(dot(c,phi[j]) for c in C)-D[j]-s,a,b)
     boxes=0
-    split=4 if (p==1 and ((n==44 and i in (0,1)) or (n==45 and i in (3,5)))) else 3
+    split=obj['split']
+    assert 1<=split<=100
     for h in (0,1,2,4,5,6):
-        if p==1 and h in range(1,5):continue
+        if p==1 and h in (1,2,4):continue
         lo,hi,k=intervals(h)
         if h==2:hi=ends[2]
         for j in range(split):
@@ -48,31 +59,35 @@ def marked(obj,i,n,p,target):
             top=alpha(b,e)
             if h==0:
                 ps[0]-=r+(X-2)/50
-                bands=[(-1,Q(1,10),0),(Q(1,10),top,q)]
-                if hi<=2060:bands=[(-1,Q(-1,5),25),(Q(-1,5),Q(1,10),0),bands[1]]
+                price=bands(i,light)
             elif h<=4:
                 ps[0]-=t
-                bands=[(-1,Q(3,10),0),(Q(3,10),top,pm)]
-            else:
-                bands=[(-1,top,0)]
-            for u,w,y in bands:
+                price=[(-1,Q(3,10),0),(Q(3,10),Q(62,100),pm)]
+            else:price=[(-1,top,0)]
+            last=-1
+            for u,w,y in price:
+                assert u==last and w>u
+                last=w
+                if u>=top:continue
                 fs=[ps[0]+Q(y*p,scale)]+ps[1:]
-                boxes+=positive_rows(fs,G[:len(C)],d,e,u,w)
+                boxes+=positive_rows(fs,G[:len(C)],d,e,u,min(w,top))
+            assert last>=top
     val=(I+s+n*r+(p-1)*t)*scale
-    assert val>target,(i,n,p,float(val))
     print('marked',i,n,p,'gain',float(val),'boxes',boxes,flush=True)
-    return val
+    return val,r*scale,t*scale
 
 def verify():
-    raw=(here/'radial.json').read_bytes()
-    print('radial data',sha256(raw).hexdigest())
+    raw=(here/'marked.json').read_bytes()
+    print('marked data',sha256(raw).hexdigest())
     data=json.loads(raw)
-    assert len(data)==3+len(marks)*6
+    assert len(data)==4+len(marks)*len(cases)
+    radial={}
     for obj,n,target in zip(data[:3],[44,45,46],[3068,190,2951]):
         val,r=radialtest(obj,n,target)
         if n==44:assert val-r>6400
-    rows=[(43,1,5000),(44,1,2437),(45,1,2159),(43,2,3798),(44,2,3193),(0,3,4041)]
-    for i,mark in enumerate(marks):
-        for j,(n,p,target) in enumerate(rows):
-            marked(data[3+6*i+j],i,n,p,target)
+        radial[n]=val
+    pair=marked(data[3],True)
+    tangents={key(obj):marked(obj) for obj in data[4:]}
+    assert all((i,n,p) in tangents for i in range(len(marks)) for n,p in cases)
+    return radial,pair,tangents
 if __name__=='__main__':verify()

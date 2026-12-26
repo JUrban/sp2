@@ -4,11 +4,11 @@
 
 The quantity bounded here is the fraction of space occupied by congruent balls in an arbitrary packing. Each comparison is against the corresponding decimal endpoint in the [baseline extract](baseline.csv) from project commit `cfdc8e5`. Comparisons between upper bounds do not determine the true densities or establish priority.
 
-The compact search uses the prior one-shell kernels, with two-shell kernels in dimensions 49, 50 and 72 and a power profile in dimension 51. The higher-dimensional search uses only the Cohn–Elkies radial inequality. The table records the method and degree for each dimension.
+The compact search uses the prior one-shell kernels, with two-shell kernels in dimensions 49, 50 and 72 and a power profile in dimension 51. The higher-dimensional search uses only the Cohn–Elkies radial inequality. The [full table](results.csv) records the method and degree for each dimension.
 
 ## Selected results
 
-Both numerical columns are strict upper bounds. The percentage is the relative decrease of the bound, rounded to six significant digits.
+The earlier and new endpoints are strict upper bounds. The percentage is the relative decrease of the bound, rounded to six significant digits.
 
 | Dimension | Earlier upper bound | New upper bound | Decrease |
 |---:|---:|---:|---:|
@@ -16,6 +16,8 @@ Both numerical columns are strict upper bounds. The percentage is the relative d
 | 51 | 1.3700591277309E-7 | 1.370058858577721E-7 | 0.0000196454% |
 | 96 | 6.6959895259123E-15 | 6.695637479965450E-15 | 0.00525756% |
 | 128 | 3.2423246814554E-20 | 3.178276011322939E-20 | 1.97539% |
+| 160 | 1.8475765818279E-25 | 1.405372918005994E-25 | 23.9343% |
+| 161 | 1.4256304484760E-25 | 9.877855218624690E-26 | 30.7124% |
 | 190 | 1.8713951493391E-30 | 1.131335002377641E-30 | 39.5459% |
 | 235 | 9.9020714512E-38 | 2.123983970625002E-38 | 78.5501% |
 | 279 | 2.9239057571E-45 | 5.279692453552221E-46 | 81.9430% |

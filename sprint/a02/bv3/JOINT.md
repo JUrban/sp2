@@ -68,3 +68,47 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ../../../venv/bin/python -Bu -c \
 ~~~
 
 The second command saves a new witness only when it passes verification and improves the stored endpoint. The optional **retarget.py** tests other Laguerre degrees and dilations for a fixed cap. The replay in **jcheck.py** needs none of these numerical search scripts.
+
+## Several caps with common sign tests
+
+For a witness with a **pooled** array the following argument replaces the single-cap estimates. Order the caps by increasing cutoffs $1<T_1\le\cdots\le T_m$ and decreasing positive integer powers $k_1\ge\cdots\ge k_m$, requiring $k_1\le 2k_m$. Include every cap in the short angular interval. Each uses the diagonal correction. Write $q_i(v)=v^{-k_i}$ for $1\le v<T_i$, zero otherwise, $p_i$ for the pair polynomial and $f_i(x)=F_i(x,x,1)\ge0$. Use $N_i$ from the exact rational BV3 objective without rounding, $H_i=1+\sum_j a_{ij}$ for the harmonic correction, and $M_i>0$ for the tangent parameter in **mass**. The cost is $D_i>0$ and $c_i=D_i/M_i^2$.
+
+For each cap the local lower bound for its ordered pair sum is $W_i^2-N_iW_i+H_iV_i$. Taking the tangent $W_i^2\ge 2M_iW_i-M_i^2$ and multiplying by $c_i$ shows that its radial contribution is
+$$
+ c_i q_i(v)\big[(2M_i-N_i)+H_i(1-q_i(v))\big].
+$$
+The sum of these terms over neighbors is at most $D_i$ plus $c_i$ times the ordered pair sum. The linear coefficient $2M_i-N_i$ may be negative. The radial verifier checks the combined allowance directly on every interval and on both sides of each cutoff. The angular and Fourier parts stay unchanged.
+
+Set $\beta=C h^2/B^2$. Choose $0<z<s\le1-T_m/2$ with $2z<1-R$, and $0\le\delta\le1-T_1^{-k_m}$. These are **cut**, **stop** and **delta**. Require $g(v)\ge h q_m(v)$ on $[1,T_m]$ by the same piecewise linear check as above. For each $1\le j\le m$ form the polynomial
+$$
+ P_j(x)=\sum_{i=j}^m c_i\left[p_i(x)-{\bf1}_{j>1}\,\delta f_i(x)/2\right].
+$$
+The verifier checks
+$$
+ P_j+\beta A\le0\quad(-1\le x\le z),\qquad
+ P_j\le0\quad(z\le x\le s).
+$$
+It separately checks $p_i\le0$ for $s\le x\le 1/2$ and the corrected cyclic sign for three sides present in each cap. The joint inequalities allow gains from canceling positive and negative values across the caps.
+
+To justify the sign tests, consider an ordered pair of neighbors with squared radii $v,w$ and angular cosine $x$. Put
+$$
+ t_i=q_i(v)q_i(w),\quad t_0=0,\qquad
+ r_i=1-(q_i(v)+q_i(w))/2 .
+$$
+Then $0\le t_1\le\cdots\le t_m$ and
+$$
+ 2t_i r_i\ge t_i(1-t_i)\ge\delta(t_i-t_1).
+$$
+For the first inequality use $(1-q_i(v))(1-q_i(w))\ge0$. When $t_1=0$ at least one of $v,w$ is at least $T_1$, so $t_i\le T_1^{-k_m}$. When $t_1>0$, $t_1/t_i=(vw)^{-(k_1-k_i)}\ge t_i$ because $k_1\le2k_i$. This proves the second inequality in both cases. Since every $f_i$ is nonnegative, reordering a finite sum now gives
+$$
+ \sum_i c_i t_i (p_i(x)-r_i f_i(x))
+ \le\sum_{j=1}^m(t_j-t_{j-1})P_j(x).
+$$
+
+If $t_m>0$ and $x\le s$, the opposite side has squared length at least $2(1-s)\ge T_m$, so no other center contributes a weighted pair in this triangle. For $z<x\le s$ the right side is nonpositive without using any angular contribution. For $x\le z$ the bound is $-t_m\beta A(x)$, and the sole angular term is at most $t_m\beta A(x)$ since $A(x)\le0$ and $g(v)g(w)\ge h^2 t_m$. These triangles settle the only use of angular compensation. All remaining angular sums are nonpositive by the angular proof. For any remaining cap, an incomplete triangle with a contributing pair has cosine in $(s,1/2]$, so that term is nonpositive. Complete triangles use the separate corrected cyclic test. This proves the aggregate inequality with cost $C+\sum_iD_i$.
+
+The implementation in **jcheck.py** validates each original two-by-two matrix in rational arithmetic and uses the pinned C11 checker for the Gram blocks and the three-variable polynomial. As in the original BV3 replay, the C11 input replaces only the two entries $b_{00},b_{01}$ absent from those claims. The substitutions $2^{72},-1024$ give room for the C checker's separate one-variable test. The actual pair polynomials and the objective use the original entries.
+
+The numerical search in **poolopt.py** fixes $M_i$ and the shapes of the Gram matrices. It refits their scales, the nonnegative harmonic coefficients, angular amplitude, radial coefficients and all costs in one linear program. To keep this linear it uses products of the scale and harmonics with $D_i$ as variables. Verification needs only the recovered individual cap data and costs.
+
+The numerical fits use angular profiles from [a09](../../a09/README.md) together with spherical starting points made in this directory and by [a09's power search](../../a09/strong/README.md). Every matrix and coefficient used by a witness is included in that single file. To try refitting a grouped witness, run **../../../venv/bin/python -Bu poolopt.py joint/d10.json** from this directory. The numeric optimum may change with the tangent parameters and starting point.

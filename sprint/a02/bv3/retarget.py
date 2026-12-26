@@ -3,6 +3,20 @@ from jfit import *
 
 def refit(n,options,source=None):
     f0=json.loads(Path(source or HERE/f'joint/d{n}.json').read_text())
+    if 'pooled' in f0:
+        from poolopt import optimize,promote
+        from vf import F
+        rows=f0['pooled']
+        for d,dilation,margin in options:
+            try:
+                f=optimize([w['cap'] for w in rows],[w['power'] for w in rows],
+                           masses=[float(F(w['mass'])) for w in rows],
+                           d=d,dilation=dilation,margin=margin,
+                           h0=float(F(f0['amplitude'])))
+                promote(f)
+            except (ValueError,AssertionError) as e:
+                print(n,'reject',d,dilation,margin,str(e)[:150],flush=True)
+        return
     r=f0['cap']
     k=f0['power']
     sc,cut=map(Q,(f0['scale'],f0['cut']))

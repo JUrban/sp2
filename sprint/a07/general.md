@@ -29,7 +29,7 @@ $$
  \min(1,5/2-X-Y),\qquad
  \min\left(1,\frac{6-2X-2Y}{3},\frac{6-2X-2Y-Z}{2}\right).
 $$
-These follow from [the three-layer sum](../../geometry/weak-triples.md) and [the sharper moment](triangle.md), since the unknown squared gap or the larger radius square is maximal. Use also $8/9$ if $Z<8/9$ by [the exact diameter](triangle.md). Finally use $2-(b+b')^2$ whenever
+These follow from [the three-layer sum](../../geometry/weak-triples.md) and the consequence $2T+c_{\max}\ge6$ of [the sharper moment](triangle.md), since the unknown squared gap or the larger radius square is maximal. Use also $8/9$ if $Z<8/9$ by [the exact diameter](triangle.md). Finally use $2-(b+b')^2$ whenever
 $$\min(X,Y)\le1/2\quad\text{or}\quad \min(b,b')^2<1/8.$$
 The radius test is strict in effect as all positive radius upper endpoints are dyadic. In either case one neighbor has the common translation lattice, so its points realize all translations by $D_7$. The two odd approximations differ by a vector of $D_7$, giving the bound by the triangle inequality, also for the other representative taken in the closure.
 

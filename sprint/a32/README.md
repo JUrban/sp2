@@ -1,5 +1,7 @@
 # Referee report on the localized contour and the gamma window
 
+See also the [independent audit of dimensions five and seven](local.md), including exact density checks.
+
 I checked [finite.md](../lead/exponent/finite.md) and [gamma.md](../lead/exponent/gamma.md) as of `6eaec9f`, including the numerical inequalities, orientations, exchanges of integrals and endpoint cases. I take [the finite slit inputs](../a15/slit.md) and the estimates cited there as established, including their hypotheses on the packet and the polynomial envelope. Both arguments pass under those inputs. I found no mathematical error requiring a change. The following details address points where a reader might question a step.
 
 **Scope of the gamma alternative.** With the parameters at that commit, gamma (1) does not by itself replace the polynomial envelope at the threshold in finite.md. At $m=10^{24}$ the admissibility condition for gamma (1) fails, and $512m^{1/3}$ exceeds $mb^{3/2}$. The comparison in the introduction to gamma.md is valid for the older linked slit method. The subsequent alternative in `ead7e03` correctly increases the tilt at $m\ge10^{27}$. I give [a stronger variant](improvements.md) using the gamma approach down to $m=10^{24}$, with smaller loss and improved finite gains.

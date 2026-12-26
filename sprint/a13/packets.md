@@ -1,0 +1,67 @@
+# A displacement split for the Gaussian packets
+
+This note strengthens the unit-circle step of [the lead argument](../lead/exponent/arc.md), which uses [Tanaka, §2](https://hexagonmath.org/pdf/2612.05232v1). Retain its notation $n=2m$, $q=\pi r^2/m$, $K_t,S,M$, $X$, $N$, $F$, $H$ and $\ell$. Here $X$ is any finite nonempty $r$-separated configuration.
+
+**Lemma.** For all sufficiently large $n$, if $q\ge .636$, $a,b>0$, $a^2+b^2=1$ and $D=b/a\ge4.075$ then
+$$
+ [2(1-b)]^{m/2}|S(a+ib)|\le 3MN .
+$$
+The improvement comes from treating short and long differences of two displacements separately. On the short part we may afford a Gaussian parameter below one. On the long part translating one copy towards the other pays for a slight reduction of the remaining Gaussian parameter.
+
+## Short distances from arbitrary points
+
+For a fixed $0<L\le .72$ the number of centers satisfying $\pi\|X_j-p\|^2/m\le L$ for an arbitrary $p$ is at most
+$$
+ \exp(m(B(L)+o(1))),\qquad
+ B(L)=2[(1+u)\log(1+u)-u\log u],\quad
+ u=(1/s-1)/2,\quad s=\sqrt{1-c^2},\quad c=\max(0,1-.318/L),
+$$
+with $0\log0=0$. Lift the closed ball to its upper hemisphere in one higher dimension by appending one coordinate. Pair distances can only increase, so the resulting spherical code has cosines at most $c$. This is the usual Kabatyanskii–Levenshtein bound, also obtained directly from the [spherical polynomial](../../weighted/README.md#1-spherical-polynomial-and-averaging-inequality) and [Jacobi zero estimate](../../notes/jacobi-local.md#explicit-sturm-estimate-and-rate) here. Indeed, for $k/(n+1)\to v>u$ the largest zero in dimension $n+1$ tends to $\sqrt{1-(1+2v)^{-2}}>c$. The positivity and sign argument for $F(t)=(t-s_k)p(t)^2$ there works for every largest zero $s_k\in(0,1)$, as the $1/2$ restriction applies only in the ensuing radial estimates. Thus summing over the code bounds its size by $M_{n+1,k}$. Stirling's formula and $v\downarrow u$ give the display.
+
+We have $B(L)\le .95 L$ on this range. To verify monotonicity of $B(L)/L$ where $c>0$, write $J=\log((1+s)/(1-s))$. Then
+$$
+ LB'(L)=\frac{c(1-c)}{2s^3}J,\qquad
+ B(L)=2\log(1+u)+2uJ\le 2u(1+J).
+$$
+For $0<c\le.56$ one has $J>2$ and
+$$
+ \frac{c(1-c)}{4us^3}=\frac{1+s}{2c(1+c)(1-c^2)}>1.5.
+$$
+The denominator increases on this range by differentiation. Evaluating $B(.72)<.684$ finishes the check.
+
+In particular for $C\ge .957$ and all sufficiently large $n$ we have the uniform bound
+$$
+ \sum_{j:\ \pi\|X_j-p\|^2/m\le .72} K_C(X_j-p)\le 2. \tag{1}
+$$
+There is at most one center up to squared energy $.15$ by the separation. Cover $[.15,.72]$ by finitely many fixed intervals $[l,L]$ with $L/l\le 1.004$. Each contributes at most $\exp(m(.95L-.957l+o(1)))$, exponentially small.
+
+## Long differences and a shift
+
+For $D\ge2+\sqrt5$ the lead argument applies immediately. Otherwise let
+$$
+ C=(D-1/D)/4>.957,\qquad t=1/D,\qquad
+ P=X_i-X_j,\quad Q=X_k-X_l,\qquad L=\pi\|P-Q\|^2/m .
+$$
+The absolute packet overlap after stripping off $D^{-m}c_{ik}c_{jl}$ is
+$$
+ A=K_C(P-Q)K_{t/2}(P)K_{t/2}(Q).
+$$
+For $L\le.72$, bound $K_{t/2}(P)K_{t/2}(Q)$ by the average of $K_t(P),K_t(Q)$. These terms contribute equally by interchanging $i,k$ and $j,l$. For fixed $i,j$ the matrix in $k,l$ with entries $1_{L\le.72}K_C(P-Q)$ has row and column sums at most two by (1), hence operator norm at most two. With $r_i^2=\sum_k c_{ik}^2$, the contribution to $\|H\|^2$ is at most
+$$
+ 2D^{-m}\sum_{ij} K_t(P) r_i r_j
+ \le 8 M^2 N\ell^{-m},
+$$
+using $\sum_i r_i^2=S(\ell)\le2MN\ell^{-m}$.
+
+For $L>.72$ set $\lambda=.91$ and $t'=t-(1-\lambda)^2>0$. By expansion,
+$$
+ A=e^{-m(C-\lambda)L}\sqrt{K_1(Q-\lambda P)K_{t'}(P)K_1(P-\lambda Q)K_{t'}(Q)} .
+$$
+Use the arithmetic mean of the two products under the square root, and interchange indices as above. For fixed $i,j$, the kernel $K_1(Q-\lambda P)$ compares two translated copies of $X$ and thus has operator norm at most $2M$ by the positive-definite two-copy inequality. Consequently this part contributes at most
+$$
+ 2M D^{-m} e^{-.72m(C-\lambda)}\sum_{ij} K_{t'}(P)r_i r_j
+ \le 8 M^3 N\ell^{-m}.
+$$
+Indeed $.72(C-\lambda)+\log(1-.0081D)>.0005$ at $D=4.075$ and the derivative is positive up to $4.237$.
+
+Combining, $\|H\|^2\le16 M^3 N\ell^{-m}$. The unchanged bounds $\|F\|^2\le 2MN\ell^{-m}$ and $(2a)^m |S|^2\le N\|H\|\|F\|$ prove the lemma since $32^{1/4}<3$ and $2a\ell=2(1-b)$.

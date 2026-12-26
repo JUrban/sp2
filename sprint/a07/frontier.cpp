@@ -5,14 +5,14 @@ using namespace std;
 using i64 = int64_t;
 using i32 = int32_t;
 
-extern "C" int run(int n, int N, int K, int target, const int *radius,
+extern "C" int run(int n, int N, int K, int target, int split, const int *radius,
         const int *norm, const int *cost, const int *end,
         const int *cs, int *viable){
     const i64 k2=i64(K)*K;
     vector<int> step(n*n),mark(n);
     for(int i=0;i<n;++i){
         i64 x=i64(radius[i])*radius[i];
-        mark[i]=2*(x+i64(norm[i])*norm[i]) < k2;
+        mark[i]=x+i64(norm[i])*norm[i]<i64(split)*split;
         for(int j=0;j<=i;++j){
             i64 y=i64(radius[j])*radius[j], a=max(x,y), b=min(x,y);
             i64 d=min(k2,(5*k2)/2-x-y);

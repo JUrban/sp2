@@ -1,6 +1,6 @@
 # A uniform upper bound for complete planar D7 layers in 9D
 
-At separation $\sqrt2$ take complete $D_7$ layers over the plane with independent rotations and arbitrary shifts. Every ordinary projected Voronoi cell truncated at radius $1/2$ has area at least $477/1000$. Consequently the upper number density is at most $500/477<1.0483$ by covolume two and the [cube count](../a01/README.md). This improves [the earlier angular estimate](../a01/general.md). The sharp goal of one remains open.
+At separation $\sqrt2$ take complete $D_7$ layers over the plane with independent rotations and arbitrary shifts. Every ordinary projected Voronoi cell truncated at radius $\sqrt{17}/8$ has area at least $12/25$. Consequently the upper number density is at most $25/24$ by covolume two and the [cube count](../a01/README.md). This improves [the earlier angular estimate](../a01/general.md). The sharp goal of one remains open.
 
 ## A single norm parameter
 
@@ -35,18 +35,37 @@ The radius test is strict in effect as all positive radius upper endpoints are d
 
 Use the maximum of applicable bounds as $d$ and the angle $\arccos((X+Y-d)/(2xy))$ as a lower bound. If $d>(x+y)^2$ one may conservatively use $\pi$. The comparison with $q$ uses $u,x$ and the preceding bound for $2-D$. Increasing radii to upper endpoints is valid. For the latter comparison the distance bound is at least one. For the former, along the increase the maximum of the bounds decreases weakly and is at least $|X-Y|$ at every step. Indeed if $X+Y\le3/2$ the first bound is one, otherwise both squares exceed $1/2$ and that bound is at least $1/2$. Thus the cosine is nondecreasing by differentiation on each branch, with only upward jumps.
 
-Mark a class with $x^2+b^2<1/2$. At most one marked occurrence is possible, since two would require $(x+y)^2+(b+b')^2\ge2$, contradicting the triangle inequality for the vectors of bounds.
+For a sharper exclusion of nonconsecutive neighbors use $K=4096$, $H=2896/K<1/\sqrt2$. For the neighbors of radius below one other than the chosen nearest, take the minimum of $\sqrt{r^2+w^2}$, capped at $H$ and taken as $H$ for an empty list. Suppose it belongs to a closed interval $[P,Q_*]\subset[0,H]$. Every neighbor on that list has $\sqrt{r^2+w^2}\ge P$, and at most one has value below $2H-Q_*$. Indeed if any value is below this cutoff and the minimum is below $H$, its minimizer has the common translation lattice by radius. The inequality $(x+y)^2+(b+b')^2\ge2$ for actual radii and norms then forces every other value above $2H-Q_*$ by the triangle inequality. If the capped minimum is $H$ the assertion is automatic. Each value thus lies either below or at $Q_*$ or at least at $2H-Q_*$. Reject boxes disjoint from these ranges. Mark any whose upper endpoints give $\sqrt{x^2+b^2}<2H-Q_*$.
+
+## Additional area outside the central disk
+
+Inside radius $1/2$, subtract the individual cap costs $C$ given below. For a small nearest radius we also keep an annulus. At test radius $\sqrt{s}/2$ with $1<s\le17/16$, put
+$$
+ \alpha=\arccos(1/\sqrt{s}),\quad A=\arccos(4/\sqrt{17}),\quad
+ \beta=1-\alpha/A,\quad \phi_l=\arccos(l/\sqrt{s}).
+$$
+The shadow of a neighbor of radius at least $l$ on this test circle has half-width at most $\phi_l$ when $l\le\sqrt{s}$. Ignore all neighbors beyond $\sqrt{s}$.
+
+For each neighbor with actual radius below one and lower endpoint $l$, apply one of two charges. The first is $\beta(\phi_l+\alpha)$. For $l\ge15/16$ we may instead use $\phi_l-\alpha$. Then the unremoved angular width is at least twice $\beta\pi$ minus twice the sum of charges.
+
+Indeed, remove first the shadows charged by the first rule. For $k$ such shadows the remaining intervals have total length at least $2\pi-2\sum\phi_l$ and number at most $k$, since the nearest neighbor always uses this rule. All remaining neighbors, including those of radius at least one, have radii in $[15/16,\sqrt{17}/4]$. Their bearings have spacing at least $2A$ since their mutual distances are at least $1/2$ and the cosine bound is increasing in both radii on this range. Give each a provisional shadow of half-width $\alpha$. Inside a remaining interval of length $L$, if $n\ge1$ provisional shadows meet it the covered length is at most
+$$
+ \min(2n\alpha,L-2(n-1)(A-\alpha))\le (1-\beta)L+2\beta\alpha
+$$
+by spacing, taking a convex combination. The bound also holds when $n=0$. Thus the remaining width is at least $\beta(L-2\alpha)$. Finally extending each second-rule shadow beyond half-width $\alpha$ costs at most $2(\phi_l-\alpha)$ on the whole circle. This proves the claimed width bound.
+
+Use $M=96$ and $t$ equal steps of size $1/(16M)$ in $s$ starting at one. On each step use $\alpha,\beta$ at its right endpoint for the provisional shadows and first charges, and $\phi_l$ there as well. This works throughout the step because the shadows only grow. In the second charge one can use the left endpoint as an upper bound because $\phi_l-\alpha$ decreases in $s$. Use whichever permitted charge gives the smaller upper bound separately for each neighbor and step. To obtain area, multiply the angular width by $ds/8$. Thus each step adds $\beta\pi/(64M)$ to the baseline and the corresponding charges divided by $64M$ to the costs.
 
 ## Replay
 
 Run `venv/bin/python sprint/a07/frontier.py` from the repository root with python-flint, NumPy and a C++17 compiler. The [replay](frontier.log) covers the nearest radius from $2048/4096$ through $2897/4096$. All interval coordinates use denominator $K=4096$. The initial boxes for $(r,w)$ cover $[h/K,1]\times[0,1]$ for nearest lower index $h$. Each radius lower endpoint $l$ costs
 $$C(l)=\tfrac14(\arccos l-l\sqrt{1-l^2}),$$
-an upper bound for the area removed from the disk by the bisector. Subtract the nearest cost and the remaining sequence costs from $\pi/4$. The baseline rounds down, costs up, in millionths with Arb. The annular extension parameter is zero in this check.
+an upper bound for the area removed from the disk by the bisector. Subtract the nearest cost and the remaining sequence costs from $\pi/4$. The baseline rounds down, costs up, in millionths with Arb. The annular parameter $t$ is 54 when the initial nearest lower index is below 2144 and zero otherwise.
 
-Divide a full turn into $N=1200$ bins. Measure bearings from $q$. Rounding down the angles in bin units gives lower bounds $e_i$ on distance in bins from either end and $d_{ij}$ on consecutive bin differences. These hold after flooring each bearing as well. The comparison with $q$ rounds squared gaps down in units $K^{-2}$ and evaluates angles with Arb. For the other comparisons [frontier.cpp](frontier.cpp) likewise rounds the squared gap down, and compares the resulting rational cosine to lower bounds on cosines from an Arb table scaled by $10^8$. All steps are positive. Integers for geometric products stay below $10^{17}$ in magnitude. For paths the 32-bit bound $2N\max C$ in scaled units is checked, and there are at most 650 classes per call.
+Divide a full turn into $N=1800$ bins. Measure bearings from $q$. Rounding down the angles in bin units gives lower bounds $e_i$ on distance in bins from either end and $d_{ij}$ on consecutive bin differences. These hold after flooring each bearing as well. The comparison with $q$ rounds squared gaps down in units $K^{-2}$ and evaluates angles with Arb. For the other comparisons [frontier.cpp](frontier.cpp) likewise rounds the squared gap down, and compares the resulting rational cosine to lower bounds on cosines from an Arb table scaled by $10^8$. All steps are positive. Integers for geometric products stay below $10^{17}$ in magnitude. For paths the 32-bit bound $2N\max C$ in scaled units is checked, and there are at most 1800 classes per call.
 
 For each class $i$ and bin $k$, store two maxima $F_0(i,k)$ and $F_1(i,k)$ of cost of paths ending in $i$ at bin at most $k$, with zero or at most one mark. Permit empty paths. Carry over the previous value or, if $e_i\le k\le N-e_i$, append $i$ to a path ending in any $j$ at bin at most $k-d_{ij}$, decrementing the permitted mark count as needed. Nonpositive bins have value zero. This bounds all actual sequences by induction.
 
 For refinement, suppose some sequence could violate the target. An occurrence of class $i$ at bin $k$ splits it into a prefix and a reversed suffix, counting that occurrence in both. If marked, their total cost less the double-counted cost is bounded above by
 $$F_1(i,k)+F_1(i,N-k)-C_i.$$
-Otherwise replace one $F_1$ by $F_0$ since at most one part contains a mark. Maximizing over $k$ accounts for either ordering. A class that cannot occur on a violating sequence can be deleted. Split the remaining boxes and repeat. This pruning never needs to upper-bound the cost of nonviolating sequences. If a box collection is too large or refinement fails, split the nearest radius interval instead. Each successful row certifies the target for the entire indicated closed interval.
+Otherwise replace one $F_1$ by $F_0$ since at most one part contains a mark. Maximizing over $k$ accounts for either ordering. A class that cannot occur on a violating sequence can be deleted. Split the remaining boxes and repeat. This pruning never needs to upper-bound the cost of nonviolating sequences. The script also splits the nearest radius interval and the interval for the capped minimum. Pruned classes remain unnecessary in every subinterval because any actual violating sequence there would already have been possible in its parent. Each successful row certifies the target for the entire indicated closed interval.

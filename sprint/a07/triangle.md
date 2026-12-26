@@ -6,7 +6,7 @@ Consider any three full $D_7$ layers over the plane in nine dimensions at separa
 
 ## Reduction to three rows
 
-To prove the claim suppose every projected square is below $8/9$. Every squared internal separation exceeds $10/9$. If the frames differ, the number $k$ of common coordinate axes is at most five, since six force the seventh. The [rotated-layer estimate](../../geometry/weak-triples.md) bounds the sum of the three squared internal separations by $k/2+3(7-k)/8\le13/4<10/3$. Thus the frames agree up to signed permutations.
+To prove the claim suppose every projected square is below $8/9$. Every squared internal separation exceeds $10/9$. By the [rotation lemma](../a46/rotation.md), either the total internal squared separation is below $10/3$, immediately impossible, or we may work in a common frame with any point of each layer as the shift. Use the latter reduction. It preserves all lower bounds needed for the internal distances.
 
 For each of the three shift differences $i$, write the seven absolute coordinate rounding errors as a row $a_{ij}$ with maximum $m_i$. Each column sums to at most one by the circle triangle inequality. Rounding and possibly correcting the parity at a maximum entry gives
 $$
@@ -35,7 +35,7 @@ For the last inequality the difference is continuous and concave on each piece c
 
 ## Equality in the diameter bound
 
-The extremal projected triangle is necessarily equilateral. There are two possibilities for its table of rounding errors, up to row and column permutations.
+The extremal projected triangle is necessarily equilateral. After the common-frame reduction, every choice of representatives has one of two tables of rounding errors up to row and column permutations. The actual frames need not agree. See the [equality interpretation and rotated example](../a46/rotation.md#the-changed-equality-interpretation).
 
 * All entries are $1/3$. For example take shifts $0,t,2t$ with $t=e_1+(1/3,\ldots,1/3)$. Since $3t\in D_7$, each difference is congruent to $\pm t$ and has squared internal distance $10/9$.
 * Six columns have a single zero and two halves, the zero occurring twice in each row. The remaining column consists of thirds. This gives the [first example](README.md).
@@ -50,7 +50,7 @@ $$
 $$
 where $R_{\rm enc}$ is the radius of the smallest enclosing disk. Both constants are sharp as limits. In particular a triple in an open disk of radius $3/(4\sqrt2)$ always has a pair of distance at least one. This improves the [sum-of-squares lemma](../../geometry/weak-triples.md) in the all-short case.
 
-Let $d_i$ be one minus the corresponding projected square, and set $d=\min d_i=1-c>0$. We prove $\delta=1-2\sum_i d_i\ge2d$, the first inequality above. For differing frames the same rotated-layer estimate gives $3+\sum d_i\le13/4$, so $\delta\ge1/2>2d$.
+Let $d_i$ be one minus the corresponding projected square, and set $d=\min d_i=1-c>0$. We prove $\delta=1-2\sum_i d_i\ge2d$, the first inequality above. In the small-sum alternative of the [rotation lemma](../a46/rotation.md), $\sum d_i<1/3$, so $\delta>1/3>2d$.
 
 Otherwise take common coordinates and use the rows $a_{ij}$ and maxima $m_i$ as above. Write $S_i=\sum_j a_{ij}$ and $Q_i=\sum_j a_{ij}^2$. We have $Q_i\ge2m_i+d_i$, so $m_i>0$ and
 $$

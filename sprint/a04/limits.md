@@ -22,7 +22,7 @@ bits per dimension for $Y_0\ge3.95317$. The proved gain of [Astra 14](../a14/ref
 
 There is a separate restriction even if the spherical estimate is replaced. Write $n=2m$, $K_s(x)=e^{-\pi s\|x\|^2}$ and use the packet parameters $D>0$, $t=1/D$, $\ell=1/(D+\sqrt{1+D^2})$, $h=(D+\ell)/4$. Let $X$ be a periodic configuration in $\mathbb R^n$ of center density $\rho$. Define the periodic sum per center of the absolute packet overlaps before the factor $D^{-m}$ by
 $$
- S_4=\frac1N\sum_{i\ {m in\ cell}}\sum_{k,j,l\in X}
+ S_4=\frac1N\sum_{i\ {\rm in\ cell}}\sum_{k,j,l\in X}
  K_{\ell/2}(X_i-X_k)K_{\ell/2}(X_j-X_l)
  K_t\!\left(\frac{X_i+X_k-X_j-X_l}{2}\right)
  K_{D/4}(X_i-X_k-X_j+X_l),
@@ -35,7 +35,7 @@ This inequality uses only positivity. In particular it applies without a minimum
 
 To prove (1), write $\Lambda$ for the period lattice of covolume $V$, so $\rho=N/V$. The pair displacement measure per center is
 $$
- \gamma=\frac1N\sum_{i\ {m in\ cell}}\sum_{k\in X}\delta_{X_i-X_k}.
+ \gamma=\frac1N\sum_{i\ {\rm in\ cell}}\sum_{k\in X}\delta_{X_i-X_k}.
 $$
 For each such pair $a=(i,k)$ denote its displacement by $v_a$, its midpoint by $p_a$ and set $c_a=K_{\ell/2}(v_a)$. Group the sum for $S_4$ by simultaneous period translations of the second pair. This gives
 $$
@@ -48,7 +48,7 @@ $$
 $$
 The Fourier transform of $\gamma$ is a nonnegative discrete measure on $\Lambda^*$, with weights
 $$
- \frac1{NV}\left|\sum_{i\ {m in\ cell}} e^{2\pi i\langle \xi,X_i\rangle}\right|^2.
+ \frac1{NV}\left|\sum_{i\ {\rm in\ cell}} e^{2\pi i\langle \xi,X_i\rangle}\right|^2.
 $$
 This follows by Poisson summation of its finite motif of displacement cosets. The zero weight is $\rho$. The integrated Gaussian on two vector variables has positive Fourier transform and determinant $\ell(\ell+D)/4=\ell h$ in the two scalar coordinates. Keeping the double zero mode gives (1).
 

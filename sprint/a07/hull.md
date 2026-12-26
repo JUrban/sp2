@@ -9,7 +9,7 @@ Equivalently the last inequality says $2(a+b+c)+3c\ge8$. The equilateral example
 
 ## Reduction to one maximum equal to a half
 
-If the three orientations differ, the [rotated estimate](../../geometry/weak-triples.md) gives $3+\sum d_i\le13/4$ as in the [diameter argument](triangle.md), enough since $3d_3\le\sum d_i$. Otherwise use three rows of absolute rounding errors $a_{ij}$ as there, indexed by gap. Put $m_i=\max_j a_{ij}$, $S_i=\sum_j a_{ij}$, $Q_i=\sum_j a_{ij}^2$. The column sums are at most one. Rounding gives
+Apply the [rotation lemma](../a46/rotation.md). In its small-sum alternative $3+\sum d_i<10/3$, enough since $3d_3\le\sum d_i$. In the other alternative take one representative point per layer and put full translates through them in the common frame. The internal distances still meet the required lower bounds. Now use three rows of absolute rounding errors $a_{ij}$ as in the [diameter proof](triangle.md), indexed by gap. Put $m_i=\max_j a_{ij}$, $S_i=\sum_j a_{ij}$, $Q_i=\sum_j a_{ij}^2$. The column sums are at most one. Rounding gives
 $$
  0<d_i\le Q_i-2m_i\le m_i(S_i-2).
 $$

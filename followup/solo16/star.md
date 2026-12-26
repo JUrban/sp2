@@ -105,3 +105,11 @@ OPENBLAS_NUM_THREADS=1 python -B star_search.py 37 5 6 6 .38 trial .34 3 1 2
 ~~~
 
 As usual, solver rounding can change the output. Verify the resulting file before drawing any conclusion about a fresh search.
+
+## 4. Higher degree
+
+Without changing the proof we can take 69 as the largest Laguerre index. The [new data](star69.json) give
+\[
+ \frac{2505773483548688618}{164097972972972808875}<0.015269984376720 .
+\]
+The same two verifiers take the filename as an argument. See [the first log](star69.log) and [the second log](star69-cross.log). For the search replace the first argument 37 by 69. The 37-degree version above is available for a lower-degree comparison.

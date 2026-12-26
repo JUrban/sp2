@@ -1,0 +1,40 @@
+# Review of the $m\ge10^{12}$ proofs
+
+I found no gap in [a55/crossing](../../a55/crossing.md), [product](../../a55/product.md), [envelope](../../a55/envelope.md), or [detour](../../a55/detour.md) through `ee17415`. The two important conditions in the crossing proof are $m\ge10^{12}$ and $mb^2\ge4.45$. The second condition holds automatically at the first dimension in both detour rows. Either parity of $n=2m$ works.
+
+The conclusions include the all-packing gain $5.2751\cdot10^{-7}$ at $n\ge2\cdot10^{12}$ in the stronger detour row. I replayed all five scripts, the independent a59 cap and detour checks and the product inequalities using [integer arithmetic](packet.py). The review below extends [my earlier crossing estimates](../README.md) and [my product audit](../product/README.md).
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for s in a55/envelope a55/crossing a55/product a55/bank a55/detour a59/caps a59/polygon a59/bounds a52/lower/packet
+do
+  taskset -c 12 venv/bin/python -B sprint/$s.py || exit 1
+done
+~~~
+
+## Envelope
+
+For $\lambda\le.0002$, integrating the linear bound $2500(1-t)$ in the third derivative costs $1250\lambda^2$ before division by $2\lambda$. Thus the stated lower bound on $a$ uses the correct factor. Outside that interval the ratio $(1.65+2800\lambda)/\lambda^{3/2}$ decreases, and $b=0$. The Gaussian model therefore retains positive mass in both ranges after the error $.292$.
+
+In the cubic sine estimate the two chords on $[\pi,2\pi]$ give the claimed integrals by $\int_0^{\pi/2} x\sin x\,dx=1$. The second measure $-d\log(1-u^2/3)$ is positive and its unfavorable part starts only at $u\ge2\pi/(3A)$. On $[1,1.05]$ the phase is decreasing, so the discount for $1.8\le A/\pi\le2.2$ follows by bounding its endpoints and replacing the negative part by $.66$ throughout the interval. Integrating a nonnegative majorant over the entire interval remains valid for any shorter interval. The largest of the six resulting bounds is below $1.30260$. The Mellin errors in the table total $.2423$, leaving more than $.018$ after the stated sine loss. The normalized estimates suffice for the assembly in a15. [An independent strengthening](envelope.md) also proves this conclusion for smaller $m$.
+
+## Product
+
+The corrected logarithm near zero has $-f''(0)=\alpha-\sum_j2\nu_j\Re p_j^2$ because $\sum_j 2\nu_j\Re p_j=rJ'(r)$. The shared coefficient list updated in a55/product.py reaches both original Arb modules. [packet.py](packet.py) checks curvature independently with adaptive intervals and both weighted Fourier circles with a still wider ceiling error. The root estimates imply $\Re f''<-.14$ on $|\theta|\le10^{-4}$. The cubic phase at $|v|=48$ stays below $\pi/2$, and the positive contribution on $|v|\le.25$ gives $.36$ before the two tail deductions and the $2\pi$ normalization. This proves positivity for the full range of radial parameters including the limiting degree argument at zero.
+
+For $N=2m+1$, $2w+10=20010$ at the extra caps, so the claimed change in each scaled Casimir difference is less than $1.001\cdot10^{-8}$. The independent checks give spectral margins above $7.9219\cdot10^{-8},8.2871\cdot10^{-8}$ and entropy margins after deducting $10^{-9}$ above $3.7724\cdot10^{-6},6.6962\cdot10^{-7}$. The classical grid has $w=30000$ and the floor loss below $1.6\cdot10^{-8}$. All dimension losses fit. Thus the Fourier and radial estimates in the previous audit apply, including the translated-center uniformity. The harmonic coefficients at the two heights also follow from [the earlier independent midpoint test](../product/gains.py).
+
+## Crossing
+
+On $[-1.01b,0]$, integrating $U'\le b$ backwards gives $U(s)\ge bs$. Completing the square costs $3.65^2 b^3/2$ beyond the first two terms of the minimum bound. Together with the cubic Taylor remainder this fits $22b^3$. For the displaced edge, $D'(1+z)=-1/z+\pi(1+z)/\sin(\pi z)$ and $Z(1+z)=(1+z)\tan(Tz)/z$ give $D'''(1)=\pi^2/3$ and $Z'''(1)=2T^3$. On $y^2\le1.8b$ these lead to the stated bound on $J_d$. The tangent to $I_+$ at $1+b$ has slope $b/(1+b)$ even when its argument falls below one. This yields exactly the penalty $.84by^2$ after discarding the favorable denominator there. On $t=y^2/b\le1.8$, $4.44/(1.85^2+t)>.84$. The complementary ranges have penalties above $1.5b^2$ and $3.581b^2$. The new tilt is within the derivative ranges of a41. The high-atom estimate uses $1-\sigma_x\le\sqrt{2(p-x)}$ after locating the inverse in $[.99,1]$. The excess coefficient is below $1.20882$. Even with ten boundary pieces the exponent savings are greater than the required logarithmic cost by more than 32 at the first dimension and increase thereafter.
+
+The small-height drop is at least $.3v y^2$ through $.01$. The Gaussian cubic comparison integrates $|u|^3 e^{-.3u^2}$ to $1/.09$, giving the denominator $.54$ after the factor $1/6$. Expressing $mv$ and $mv^3$ via $\tau$ as in the proof leaves total cost below $.362$. Between $.001$ and $.01$ one keeps the local drop, and from $.01$ up the weaker drop gives the required $5\cdot10^{-8}v$. The rational-window loss $5\ell^2/(s+3b)^2$ is the Gaussian second moment bound with $a\ge.3$. For $s\le.001$ the improved upper bound $a<.55$ compensates for that loss. The two restored coefficients exceed $.2118$ and $.1925$.
+
+For the pole contour, $|s'-u|\ge\delta$ in both displacement cases and the residue occurs exactly for $s<u$. The factor $\sqrt{1+2b}$ correctly handles $v>1$ in the reciprocal square root. Replacing the Gaussian of mass $L$ by the interval indicator gives an upper bound since the weight decreases in $|t|$. Its integral is $\operatorname{arsinh} L$. The displaced loss $140\delta y^2+31\delta^2$ is valid up to height one by the third and second derivatives. Above $.01$ the bound $140\delta+31\delta^2\cdot 10^4<.0003\cdot.24$ leaves $.0002v y^2$ when displaced. For undisplaced lines the drop is stronger. Thus all three residual ranges fit the stated tail budget. The final coefficient is below $27.545$ and $28e^{-3.35}<.99$, proving the needed strict inequality uniformly even if the maximizing scale varies.
+
+## Detours
+
+I checked [the two-sided packet argument](../../lead/spectral/packet.md) and [the detour construction](../../lead/spectral/README.md). In the mixed integral the center is $DV/R$, and the real width multiplying $|V|^2$ after combining the two coefficients is $L(1+D/R)/2=\sigma/(2R)$. In the absolute Gram overlap the Gaussian contributes $\sigma^{-2m}$, with extra width $(\sigma^2-1)/4$ on $G$ after forming the geometric mean. Adding this to $\gamma$ gives $\delta\ge0$. The comparison
+$4(\kappa-\kappa_0)=2(\sigma R-R_0)-\sigma^2+1$ and the test $C(g-g_0)\le g_0\delta$ suffice for the entire translated radial sum. The estimates at $D_0$ are uniform over its center, with no upper bound on the new $\kappa$ needed. The coefficient $\sigma^{-2m}$ cancels when applying Cauchy–Schwarz. This extends the packet with unchanged constant.
+
+For the geometry, the sign choice $\Re a>0$ inside the strip distinguishes the two bank polygons. The preimage at the tip has order two in $a$ and each removed polygon stays above the connector height since $X\le.72V$ implies $|\zeta|\le1$. On the extended left edge the corrected split at $1.5$ is needed. The direct bound $|v|<56/461$ applies below and $\Re\zeta^2\le0$ applies above. The phase and logarithmic modulus estimates follow by the displayed formulas in the detour proof. For the last derivative remainder in $E''$, one may use $|W|<2.461$ in $2\pi t^3[(1+3\pi|W|)(1-t^2)+2\pi|W|t^2]/(1-t^2)^2$. The quoted $2.5$ bound follows. The real part of each new pole term is $X/(X^2+(V\pm B)^2)$, so multiplication by $X$ in the polygon test gives the right sign for both detours. The exact Bernstein check in a59 and interval subdivision in a55 both pass. The detours preserve the local derivative constants. The eight arc and bank integrals plus right pieces cost below $.001b e^{mC}$, so the remainder of crossing is unchanged.

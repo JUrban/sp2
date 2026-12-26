@@ -79,10 +79,32 @@ count by $A(n,s)(L+R)^n/(R^n(1-a^n))$. Multiplication by unit ball
 volume cancels the ball-volume normalization in the density limit.
 The exact factor is $((1-s)/2)^{n/2}/(1-a^n)$ as implemented.
 
-For inputs specified as intervals, guard the comparison at $s=1/2$
-by requiring either $s>1/2$ or $s\le 1/2$ to be proved by interval
-arithmetic. The initial checker chooses $a=0$ whenever the strict test
-fails. For a straddling interval this still proves a density bound by
-choosing a covered $s\le 1/2$, but does not certify the annulus factor
-pointwise throughout the interval. This has no effect on inputs separated
-from $1/2$ or exactly equal to $1/2$.
+The checker now explicitly guards the interval comparison at $s=1/2$.
+The later [rounded verifier](../lead/paths/fast.py) computes the same
+bound from a trial vector. With $s=p/q$ and $a_{ij}=\lfloor2^{60}J_{ij}\rfloor$,
+its integer denominator is
+$$
+ 2q\sum_{i<j}a_{ij}v_iv_j-2^{60}p\sum_i v_i^2\le 2^{60}q Q(v).
+$$
+Hence the required multiplier of the squared linear functional in (1)
+is bounded by $(q-p)2^{60}$ divided by $d$ and this positive denominator.
+The rank expression is the single binomial version of $H_{n-1}(k)$.
+
+## Independent tests
+
+[Casimir derivation](casimir.md) gives the coefficients via a principal
+minor and checks the real representation hypotheses. Run
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 4 venv/bin/python -B sprint/a34/check.py
+```
+
+This tests all 5,148 vertices with $6\le n\le23$, $10\ge i\ge k\ge j\ge0$
+using exact Weyl products and rational residues. It also checks eight
+small supports through $n=4096$, including odd and even dimensions and
+angles on both sides of $s=1/2$ and exactly there. Dense rational solves
+give an independent squared packing bound for the directed verifier.
+For the rounded verifier, the tests bracket the square roots by integer
+arithmetic and check that the resulting rational squared bounds fit inside
+the reported interval. All tests passed. These are sample tests of the
+algorithms, not a replay of a full table.

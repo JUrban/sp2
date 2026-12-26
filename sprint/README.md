@@ -102,3 +102,14 @@ All sixty Astra workers assigned. The [binary layers theorem](a46/hybrid/binary/
 The fresh archive at 3b64566f replayed all a35 blocks, all singletons and the full 6D audit including the 0.0030905 gain. The [merge](merge.log) at d090f83 adds those plus a36 (full group replay in progress, all singletons passed). New numerical work after that freeze includes a44's integer clique gain, the a35 block refinements and the higher-degree radial fits of a56. Keep revisiting this table prior to release. The binary area and multiplicity checks passed independently in replay 4.
 
 For the magnitude of the high-dimensional saving combine a55's [finite detour](a55/detour.md) and a57's [uniform theorem](a57/uniform.md). The simpler classical packet is available for comparison. Prove stricter constants only if the proof length and audit time are reasonable.
+
+## 03:52 UTC triage
+
+The 03:30 targets have passed full fresh numerical replays. In particular at 08cfbbd all 1,072 singleton and all 916 grouped scalar angular witnesses passed in 1.2 and 21 minutes, respectively. At 67e9547 the 6D degree-eleven witness, full sign audit and latest three-row blocks passed. The exported archive at a489ea6 verifies the [table](results.csv), final 429 radial blocks, 17 singletons and assembly. Additional arithmetic in the same archive can be replayed as needed. The strongest 6D bound now uses the [0.0036138 crop surplus](a44/d6/LIFT.md). Keep a56 and later scalar extensions separate until independently checked.
+
+The [rotated-layer proof](lead/layers/rotation.md) introduced cube classes, opposite classes and a four-label reduction. It has a [periodic classification](a46/rotated/README.md), including a 70-row example with no translation of minimum length. The [local shift theorem](lead/layers/full.md) combining rotations and perturbations also passed a53's first review. The next frontier is to reduce the tests to selected edge types, or prove the general arbitrary-shift result.
+
+The new [radial Laplace packet](a37/improve/) and [displaced poles](lead/paired/) give the proposed unrestricted exponent 0.6044028 from dimension $2\cdot10^{15}$. Replay 7 and reviews by a52, a59 are in progress. a55 is reviewing the wider crossing of a52. a57 is developing the uniform theorem further.
+
+Second assignments among the same sixty researchers include new low-dimensional gains in 5D, 7D and 9D, transfer of scalar angular estimates past dimension 4096, improving the uniform correction, arbitrary 9D layers, and an audit of the D5 incomplete-star improvement to 35. Next priority for the lead is preparing a reproducible snapshot driver and investigating how far the packet estimate can be extended.
+

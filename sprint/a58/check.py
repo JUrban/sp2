@@ -131,7 +131,7 @@ def witness(n, k, row, s):
     return groups[0], (cost*cost*rank, rank*rank*cost, rank*rank*weighted_mass)
 
 
-def multipliers(row, n, k):
+def multipliers(row, n, k, formulas=None):
     if "multipliers" in row:
         polys = [P([R(c) for c in part.split()]) for part in row["multipliers"].split("|")]
         assert len(polys) == k+1
@@ -140,7 +140,9 @@ def multipliers(row, n, k):
         return [P([1])]*(k+1)
     # Construct the bivariate formula in the monomial basis.
     parts = []
-    for values in weight_table()[row["formula"]]:
+    if formulas is None:
+        formulas = weight_table()
+    for values in formulas[row["formula"]]:
         assert len(values) % 2 == 0
         g = P([])
         for j in range(len(values)//2):
@@ -204,12 +206,13 @@ def polynomial(n, k, a, extra):
     return result
 
 
-def spherical_test(n, F):
+def spherical_test(n, F, projections=None):
     # The normalized Gegenbauer projection, divided by its strictly positive
     # coefficient on t^l. Evaluate each such linear form by a Horner recurrence.
     coeff = F.coeffs()
     degree = F.degree()
     minbits = ctx.prec
+    scale = R(1)
     for l in range(degree+1):
         m = degree - (degree-l)%2
         value = coeff[m]
@@ -217,6 +220,9 @@ def spherical_test(n, F):
             value = coeff[j-2] + value*(j*(j-1))/((j-l)*(n+j+l-2))
         assert value > 0, (n, l, value)
         minbits = min(minbits, value.rel_accuracy_bits())
+        if projections is not None:
+            projections.append(value*scale)
+            scale = scale*(l+1)/(n+2*l)
         if l == 0:
             constant = value
     return constant, minbits
@@ -236,7 +242,7 @@ def averages(n, s, p):
     return mp, F0
 
 
-def derivative_bounds(n, s, p, mass, M, T):
+def derivative_bounds(n, s, p, mass, M, T, jet=None):
     """Apply the chain rule in t rather than compose truncated series."""
     N = n-1
     c = (1-s)/N
@@ -249,12 +255,23 @@ def derivative_bounds(n, s, p, mass, M, T):
     width = omega*T*E
     p0 = p(s)
     assert p0 > 0
-    q = p
+    if jet is None:
+        q = p
+    else:
+        assert len(jet) == M+1 and jet[0].overlaps(p0)
+        q = P(jet)
+        shifted = P([s,1])
+        quadratic = shifted*shifted-1
     H0 = R(0)
     for j in range(1, M+1):
         dq = q.derivative()
-        q = q.left_shift(1)*(n-1-j) + dq.left_shift(2) - dq
-        amp = abs(q(s))/(p0*factorial(j)*u0**j)
+        if jet is None:
+            q = q.left_shift(1)*(n-1-j) + dq.left_shift(2) - dq
+            value = q(s)
+        else:
+            q = (shifted*q*(n-1-j) + quadratic*dq).truncate(M+1-j)
+            value = q[0]
+        amp = abs(value)/(p0*factorial(j)*u0**j)
         if j == 1:
             linear = (1 + u0*amp)*omega/u
         else:
@@ -288,7 +305,7 @@ def central(m, v, j):
     return sum(comb(j, k)*(-v)**(j-k)*m[k] for k in range(j+1))
 
 
-def prove_radial(n, s, p, M, T, upper, mean, graph):
+def prove_radial(n, s, p, M, T, upper, mean, graph, jet=None):
     N = n-1
     U = R(upper)
     assert 0 < U < 1 and n >= 6 and 0 < s < 1 and T > 4
@@ -305,7 +322,7 @@ def prove_radial(n, s, p, M, T, upper, mean, graph):
     # Recover a sufficient D directly from the requested decimal.
     D = (raw/U).log()*(2*N)/n + R(2)**(-85)
     assert 0 < D < 4 and 0 < raw*(-D*n/(2*N)).exp() < U
-    ell, H = derivative_bounds(n,s,p,mass,M,T)
+    ell, H = derivative_bounds(n,s,p,mass,M,T,jet)
     h = T/N
     E = h.exp()
     Q = (E + 1/E)/(4*N*(1-s))

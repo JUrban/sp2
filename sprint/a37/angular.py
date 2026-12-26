@@ -74,4 +74,12 @@ def verify_packet(d,use_caps=True):
 
 if __name__=='__main__':
     verify_packet('2.07')
-    verify_packet('2.09',False)
+    verify_packet('2.084',False)
+    for D,Y in ((A('2.07'),A('2.17363')),(A('2.084'),A('2.18727'))):
+        pi=A.pi()
+        t=(-pi*Y).exp()
+        x=(Y+t/2)/(1-2*Y*t)
+        assert x-1/(4*x)>D
+        assert (pi/2+2*pi*Y*Y)*t<1
+        assert 2/pi*(1-2*t*t)>A('.6366')
+        print('Height',Y.str(7),'ratio',(x-1/(4*x)).str(12))

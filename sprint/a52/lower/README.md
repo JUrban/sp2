@@ -178,3 +178,103 @@ $$
  =2d e^{d^2}<2.001d.
 $$
 Thus the absolute boundary costs other than the low energies are at most $2.002d e^{mC}$.
+
+## Low-energy kernels
+
+For $0\le x\le x_*$ write $s=X^{-1}(x)$, $v=1-s\ge1.4\sqrt b>.0021$, $\ell=(mv)^{-1/2}$ and $a=F_x''(s)/(2v)\in[.3,1.25]$. We will use the two bounds
+$$
+ K_m^h(x):=\int_{\Re w=1} W(w)e^{mF_x(w)}\frac{dw}{2\pi i}
+ \ge B_s\ell W(s)e^{mF_x(s)},\quad
+ B_s=\begin{cases}.37&s\le.001,\\.20&s>.001.\end{cases}\tag{5}
+$$
+Keep the dependence on $s$ because the residue estimate below has its greatest cost near $s=0$.
+
+Move the central vertical between heights $\pm1.9$ to $s$. For $|y|\le.01$ and $v\le.05$, improve (2) to $.65vy^2$ by $\Re Z'(s+iy)\ge T-3.5v-150y^2$, $\Im P\ge vy$, and the loss $327bvy^2$. For the Taylor remainder through $.001$ use
+$$
+ |F_x'''(s+iy)|\le J:=1.75+300v^2+2500\sqrt{v^2+10^{-6}} .
+$$
+Indeed $p-x\le v^2+2.02b$ and $(D-xZ)'''(1)=-2T^2/3+(p-x)Z'''(1)$. Now use the Cauchy bound $2500$ on $(D-xZ)^{(4)}$ as in the envelope, together with $|h'''|\le24b+.072$.
+
+Divide by $\ell W(s)e^{mF_x(s)}/(2\pi)$ and compare with
+$$
+ \int_{\mathbb R}e^{-au^2}\left(1+\frac{i\ell u}{s+2d}\right)^{-2}du .
+$$
+The rational factor has modulus at most one. For $|y|=|\ell u|\le.001$ both exponentials have modulus at most $e^{-gu^2}$ where $g=.65$ when $v\le.05$ and $.3$ otherwise. Integrating the Taylor comparison $(2.1\ell|u|+\ell^2u^2+Jm\ell^3|u|^3/6)e^{-gu^2}$ costs at most
+$$
+ 7\ell+6\ell^2+\frac{1}{6g^2}\left(\frac{1.75}{\sqrt{mv^3}}+\frac{303}{\sqrt m}
+ +2500\sqrt{\frac1{mv}+\frac{10^{-6}}{mv^3}}\right)<.15,
+$$
+by $\sqrt v<1.01$ and the lower bounds $.0021,.05$ on $v$ in the two cases. For $s\le.001$ use $v\ge.999$ and $|F_x'''|\le280$ instead to get cost below $.003$.
+
+Writing $r=1/\ell$, (2) bounds the remaining central vertical after division by $3.8r e^{-3\cdot10^{-7}r^2}$. The Gaussian tail is at most $e^{-3\cdot10^{-7}r^2}/(.0003r)$, so their sum is at most $4r e^{-3\cdot10^{-7}r^2}<10^{-5}$. The connectors and original outer tails cost at most $100\sqrt m\,d^{-2}e^{-.2m}<10^{-5}$ using $W(s)\ge d^2$ and $|W(w)|\le4 e^{1-y^2}$ on the whole strip. These bounds decrease as the dimension increases.
+
+The real part of the comparison integral is at least $(1-5\ell^2/(s+2d)^2)\sqrt{\pi/a}$ by $\Re(1+iz)^{-2}\ge1-3z^2$ for real $z$. For $s>.001$ the fraction retained exceeds $.95$ by $mv>1.05\cdot10^8$. For $s\le.001$ it exceeds $.993$ by $s+2d\ge(2-1.01/3)d$, $v\ge.999$ and $\tau\ge284$. Here $a<.55$ by
+$$
+ F_x''(s)\le1+88\cdot.001+6b+.0002+38\cdot2.02b
+$$
+using $Z''(s)\ge0$ for $s\ge0$ and $x\le2.02b$ for $s<0$. These estimates give (5) since
+$$
+ .95\sqrt{\pi/1.25}-.151>2\pi\cdot.20,\qquad
+ .993\sqrt{\pi/.55}-.004>2\pi\cdot.37.
+$$
+Conjugation ensures reality. Integrating $H$ around the full cut strip and using the other boundary bounds gives
+$$
+ \int_{[0,x_*]} B_s\ell W(s)e^{mF_x(s)}\,d\nu(x)\le2.002 d e^{mC}.\tag{6}
+$$
+The contour shifts for (5) occur only after the orders of integration are exchanged on the original right edge, justified by finite mass at low energies and the Gaussian decay.
+
+## Reconstruction
+
+For $-d\le s\le1$ let $E(s)=e^{m(F(s_0)-F(s))}/W(s)$. Then
+$$
+ E(s)\le1.003,\qquad E(s)\le.001\quad(s\ge.001).
+$$
+Indeed on $[-d,.001]$, $F''\ge1-88\cdot.001-6b-.0002>.9$. Using $1/W(s)\le e^{s/d}$ and $s_0<0$ gives $E(s)\le\exp(1/(1.8\tau))<1.003$ by completing the square. For $s\ge.001$ use $F(s)\ge F(.001)$ and $W(s)\ge d^2$.
+
+Use Cauchy's formula at real $u\in[-b,3/4]$ with pole factor $(w-u)^{-1}$. On the controlled boundary pieces it costs at most $1/(d-b)\le3/(2d)$. For each low energy on the right, move only the central part of its integral as in [the smaller-displacement proof](../../a55/crossing.md#reconstruction-at-the-smaller-values-of-tau). Write $\delta=.5/\sqrt m<.03d$. If $|s-u|\ge\delta$ use the line $s'=s$. Otherwise take $s'=s-\delta$ for $s<u$ and $s'=s+\delta$ for $s\ge u$. The lines stay within the strip since $s\ge-1.01b$ and a displacement implies $v>.24$. The residue occurs precisely for $s<u$, and the shifts are measurable in $x$.
+
+The shifted integral including connectors and the two tails costs at most
+$$
+ .93\sqrt m\,\ell W(s)e^{m F_x(s)} .\tag{7}
+$$
+Indeed $|W(s'+iy)|\le1.04 W(s)e^{-y^2}$ by $s+2d\ge(2-1.01/3)d$ and $\delta<.03d$. For absolute heights through 1 the horizontal loss at a displacement is at most $140\delta y^2+31\delta^2$ by reality, $F_x'(s)=0$, $|F_x'''|\le280$ and $|F_x''|\le18+38p+120b+.0002<62$. Through $.001$ replace 31 by 1.5 using $F_x''(s)\le2.5v$ and $280(.001+\delta)<.281$. Thus the remaining drop through $.001$ is at least $.298 v y^2-1.5\delta^2$. The pole factor under $y=\ell t$ costs at most $2\sqrt m\sqrt{1+d}/\sqrt{1+4t^2}$. The Gaussian integral against $(1+4t^2)^{-1/2}$ is bounded by the integral against the same weight over the centered interval of length $L=\sqrt{\pi/.298}$ because the Gaussian has mass $L$ and height at most one. Therefore the cost in (7) from these heights is at most
+$$
+ \frac{1.04e^{.375}}{\pi}\sqrt{1+d}\operatorname{arsinh} L<.92.
+$$
+From $.001$ to $.01$ the displaced loss preserves drop $.298vy^2$ since $140\delta+31\delta^2\cdot10^6<.002\cdot.24$. From $.01$ to 1 this leaves $.006vy^2$ by (2). From 1 to 1.9 use $16\delta<.0002\cdot.24$ to retain $.0003v$. The undisplaced drops are stronger. The combined cost of these ranges in (7) is at most $4\sqrt{mv}e^{-.298\cdot10^{-6}mv}<10^{-5}$. The same connectors and original tails as in (5) carry at most the additional pole factor $2\sqrt m$. This proves (7).
+
+After division by $W(u)e^{mF(u)}$, a residue costs $e^{-mx Z(u)}\le e^{m(F_x(s)-F(s))}$ since $Z$ is increasing. For each low energy combine this with (7). The cost relative to the integrand of (6) is at most
+$$
+ \sqrt m\, e^{-mF(s_0)}\frac{.93 E(u)+\sqrt v E(s)}{B_s}
+ \le5.25\sqrt m\,e^{-mF(s_0)} .
+$$
+For $s\le.001$ use $B_s=.37$, and for $s>.001$ use $B_s=.20$ and $E(s)\le.001$. This joint estimate avoids paying the largest residue factor at the smallest kernel coefficient.
+
+Consequently
+$$
+ R(1/Z(u))=\frac{H(u)}{W(u)e^{mF(u)}}\le
+ (3.02+5.25\cdot2.002\sqrt\tau)e^{m(C-F(s_0))}
+ \le11\sqrt\tau e^{m(C-F(s_0))}.
+$$
+By (3) and (4),
+$$
+ \frac{F(s_0)-C}{b^2}\ge
+ (1-\kappa-\gamma)\left(A-\frac{1-\kappa+\gamma}{2}\right)-2.4A^3b-16b
+ \ge \frac{2.41+\tfrac12\log\tau}{mb^2}.
+$$
+This gives $R(1/Z(u))\le11e^{-2.41}<.99$. Since $1-\gamma>.008$, $q_0Z(1+b)\ge(1-\gamma b)(1+b)>1$. Hence the real gap bound is strictly below one on $t\ge1/Z(-b)$. For $t\le1/Z(3/4)<.81$ monotonicity of $G$ gives $R(t)\le.81^m+.99<1$. This contradicts the normalized supremum one.
+
+## Passage to density and endpoint checks
+
+Undoing the scaling and taking absolute values of weights gives the asserted finite Gaussian inequality, with singletons immediate. The [periodic approximation and Gaussian limit](../../a15/slit.md#consequences) yield
+$$
+ \Delta_n\le\frac{(m q_0/4)^m}{\Gamma(1+m)}
+ \le \frac{(e q_0/4)^m}{\sqrt{2\pi m}}
+$$
+by Stirling's lower bound, giving (1).
+
+For fixed $A,b$, $\gamma$ increases with $m$. The whole increment in (1) increases as well. In fact its derivative multiplied by $2m^2\log 2$ is bounded below by
+$$
+ \frac{1.91+\tfrac12\log\tau}{b(A-1)}-\frac{\log(2\pi m)-1}{2}.
+$$
+This increases in $\log m$. At $m=\max(5\cdot10^{10},284/d^2)\le6.2\cdot10^{12}$ it is positive by $\tau\ge284$ and $b(A-1)<.000084$. Thus [results.py](results.py) only needs to check the first dimension in each row. At $10^{11}$ the Stirling term contributes over $1.909\cdot10^{-10}$ bits per dimension.

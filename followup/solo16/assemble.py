@@ -40,8 +40,17 @@ class PriceColumn(Column):
         self.N=N
         self.prices=prices
         super().__init__(approx(T),approx(N),k,approx(A/N),approx(M/N))
+        self.B,self.eta,self.norm=self.T,0.,0.
+        if 'layer' in row:
+            q=row['layer']
+            self.B=approx(Q(q['B']))
+            self.eta=approx(Q(q['mixed'][0]))
+            self.norm=approx(sum(map(Q,q['outer'])))
+    def mask(self,v):
+        return (v>=self.T-1e-10)&(v<self.B-1e-10)
     def eval(self,v):
-        return super().eval(v)-self.prices(v)/float(self.Mexact)**2
+        extra=(2*float(self.Mexact)*self.eta-self.norm)*self.mask(v)
+        return super().eval(v)+(extra-self.prices(v))/float(self.Mexact)**2
     def save(self,cost):
         return dict(self.row,M=str(self.Mexact),alpha=str(cost/self.Mexact**2))
 
@@ -49,7 +58,7 @@ def reprice(rows,prices,margin=2e-8,d=121,s=18.8,show=False,adjust=2):
     base=source()
     cols=[PriceColumn(row,base,prices) for row in rows]
     for cut in range(1+adjust):
-        val,z,dual=solve(cols,d=d,s=s,maxv=prices.maxv,extra=prices.knots,
+        val,z,dual=solve(cols,d=d,s=s,maxv=prices.maxv,extra=np.r_[prices.knots,[col.B for col in cols]],
                     points=6601,margin=margin,show=show)
         print('LP',val,'costs',z[d+1:],flush=True)
         if show:print(dual,flush=True)
@@ -60,17 +69,18 @@ def reprice(rows,prices,margin=2e-8,d=121,s=18.8,show=False,adjust=2):
             q=(v<col.T-1e-10)*v**(-col.k)
             step=dual.weights@q
             if step>1e-6:
-                new=1-col.gamma*(dual.weights@(q*(1-q)))/step+(dual.weights@prices(v))/(col.M*step)
+                L=dual.weights@col.mask(v)
+                new=(step-col.gamma*(dual.weights@(q*(1-q)))+(dual.weights@prices(v)+col.norm*L)/col.M)/(step+L*col.eta)
                 col.r=round(max(.9,min(new,1.1)),8)
                 col.Mexact=col.N*Q(round(1e8*col.r),10**8)
     lag=list(map(dyad,z[:d+1]))
     costs=[dyad(max(c,0)) for c in z[d+1:]]
-    caps=[col.save(c) for col,c in zip(cols,costs) if c>Q(1,10**11)]
+    caps=[col.save(c) for col,c in zip(cols,costs) if c>Q(1,10**10)]
     total=sum(Q(row['alpha'])*Q(row['M'])**2 for row in caps)
     den=endpoint(dyad(s),lag,total)
     upper=Q((den*10**15).floor()+1,10**15)
     for col,cost in zip(cols,costs):
-        print('cut',round(col.T,7),'k',col.k,'N',round(col.M,5),'g',round(col.gamma,4),
+        print('cut',round(col.T,7),'B',round(col.B,6),'k',col.k,'N',round(col.M,5),'g',round(col.gamma,4),
               'r',round(col.r,7),'D',round(approx(cost),8),'value',round(dual.score(col),9))
     print('Proposed',format(approx(upper),'.15f'),flush=True)
     return dict(prices.meta,s0=str(dyad(s)),laguerre=list(map(str,lag)),caps=caps,upper=str(upper))

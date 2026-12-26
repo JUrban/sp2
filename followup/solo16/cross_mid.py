@@ -56,6 +56,8 @@ def check_poly(p,a,b):
         stack.extend([(g(L),it+1),(fmpz_poly(g.coeffs()[::-1])(L),it+1)])
 
 def angles(base,w,h,edges,B):
+    layers=[]
+    cache={}
     contributions=[]
     constant=Q(0)
     total=Q(0)
@@ -65,31 +67,40 @@ def angles(base,w,h,edges,B):
         k=info['power']
         u=Q(info['self_shift'])
         assert type(k) is int and k>=1 and 0<=u<=1
-        c,bare,p,diagonal,cross=sphere.gram(16,cap)
-        T=Q(1,2)/(1-c)
-        assert 1<T<min(edges[0],Q(2))
-        z=Q(record['scale'])
-        a=list(map(Q,record['a']))
-        assert z>0 and min(a)>=0
-        p=1+z*p+sum(m*sphere.gegen(16,j,X)/comb(13+j,j) for j,m in enumerate(a,1))
-        f=z*(diagonal+u*cross)
-        N=1+sum(a)+z*bare
-        A=N-z*(sphere.entry(cap['b']['b00'])+(1-u)**2*diagonal(1))
-        assert N>=A>0
-        sphere.weighted_triangle(p,k,T,f)
-        sphere.strictly_positive(f,Q(-1),c)
-        pts=[1-x/2 for x in edges]
-        sphere.strictly_positive((1-(1+h)**(-k))*f-2*p,pts[-1],pts[0])
-        box=[Q(1,2)]+pts+[Q(-1)]
-        for cost,lo,hi in zip([Q(0)]+B+[Q(0)],box[1:],box[:-1],strict=True):
-            check_poly(cost-p,lo,hi)
+        key=json.dumps([cap,k,str(u),record['scale'],record['a']],sort_keys=True)
+        if key not in cache:
+            c,bare,p,diagonal,cross=sphere.gram(16,cap)
+            T=Q(1,2)/(1-c)
+            assert 1<T<min(edges[0],Q(2))
+            z=Q(record['scale'])
+            a=list(map(Q,record['a']))
+            assert z>0 and min(a)>=0
+            p=1+z*p+sum(m*sphere.gegen(16,j,X)/comb(13+j,j) for j,m in enumerate(a,1))
+            f=z*(diagonal+u*cross)
+            N=1+sum(a)+z*bare
+            A=N-z*(sphere.entry(cap['b']['b00'])+(1-u)**2*diagonal(1))
+            assert N>=A>0
+            sphere.weighted_triangle(p,k,T,f)
+            sphere.strictly_positive(f,Q(-1),c)
+            pts=[1-x/2 for x in edges]
+            sphere.strictly_positive((1-(1+h)**(-k))*f-2*p,pts[-1],pts[0])
+            box=[Q(1,2)]+pts+[Q(-1)]
+            for cost,lo,hi in zip([Q(0)]+B+[Q(0)],box[1:],box[:-1],strict=True):
+                check_poly(cost-p,lo,hi)
+            cache[key]=a,p,f,c,T,N,A
+            print("Angles PASS",float(c),float(N),float(A),flush=True)
+        a,p,f,c,T,N,A=cache[key]
         price,m=Q(record['alpha']),Q(record['M'])
         assert price>=0
         contributions.append((T,k,price*(2*m-N),price*A))
         constant+=price*m**2
         total+=price
-        print("Angles PASS",float(c),float(N),float(A),flush=True)
-    return contributions,constant,total
+        if 'layer' in record:
+            import cross_layer
+            end,eta,G=cross_layer.check(record['layer'],a,p,f,k,T)
+            assert end<edges[0]
+            layers.append((T,end,price*(2*m*eta-G)))
+    return contributions,constant,total,layers
 
 def verify(w):
     base=json.loads((HERE.parent/'d16/refined.json').read_text())
@@ -98,13 +109,13 @@ def verify(w):
     h=Q(w['h'])
     assert h>0 and min(b)>=0 and len(b)+1==len(e)
     assert all(x<y for x,y in zip(e,e[1:])) and e[-1]<4
-    contrib,cost,mult=angles(base,w,h,e,b)
+    contrib,cost,mult,layers=angles(base,w,h,e,b)
     ctx.prec=768
     s=Q(w['s0'])
     assert s>0
     P,H=line.polynomials(16,list(map(Q,w['laguerre'])))
     assert P(0)>0 and H(0)>0
-    cuts=sorted({Q(1)}|{t for t,*_ in contrib})
+    cuts=sorted({Q(1)}|{t for t,*_ in contrib}|{b for _,b,_ in layers})
     line.ray(H,Q(0))
     line.ray(-P,s*cuts[-1])
     cnt=0
@@ -116,6 +127,7 @@ def verify(w):
                     q=v**(-k)
                     value+=q*(f+g*(1-q))
                     derivative-=k*q*(f+g*(1-2*q))/v
+            value+=sum(amt for left,right,amt in layers if left<=a and d<=right)
             return value,derivative
         cnt+=line.pair(P,s,Q(1),allowance,a,d)
     print("Rays and short segments PASS",cnt,flush=True)

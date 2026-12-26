@@ -131,6 +131,8 @@ def check(w):
     assert 0<h<1 and 1<xs[0]<xs[-1]<4
     assert all(x<y for x,y in zip(xs,xs[1:]))
     assert len(fees)==len(xs)-1 and min(fees)>=0
+    layers=[]
+    seen=set()
     paid=[]
     cost=weight=Q(0)
     from strong_verifier import cap as check_source, compile_checker
@@ -140,22 +142,29 @@ def check(w):
         for row in w['caps']:
             ref=row if 'cap' in row else base['weighted'][row['source']]
             cap,k,shift=ref['cap'],ref['power'],Q(ref['self_shift'])
-            if 'cap' in row:check_kernel(cap,exe)
-            else:check_source(cap,16,exe,k,True,shift)
             scale=Q(row['scale'])
             a=list(map(Q,row['a']))
             alpha,M=Q(row['alpha']),Q(row['M'])
             assert alpha>=0 and M>0
             p,f,c,T,N,A=cap_data(cap,k,shift,scale,a)
-            parts=cap_signs(p,f,c,T,k,h,xs,fees)
-            print('Modified cap PASS',approx(c),'N',approx(N),'A',approx(A),'signs',parts,flush=True)
+            key=json.dumps([cap,k,str(shift),str(scale),row['a']],sort_keys=True)
+            if key not in seen:
+                if 'cap' in row:check_kernel(cap,exe)
+                else:check_source(cap,16,exe,k,True,shift)
+                parts=cap_signs(p,f,c,T,k,h,xs,fees)
+                print('Modified cap PASS',approx(c),'N',approx(N),'A',approx(A),'signs',parts,flush=True)
+                seen.add(key)
+            if 'layer' in row:
+                from layer_sign import signs
+                B,eta,norm=signs(row['layer'],a,p,f,k,T)
+                layers.append((T,B,alpha*(2*M*eta-norm)))
             paid.append((T,k,alpha*(2*M-N+A),-alpha*A))
             weight+=alpha
             cost+=alpha*M*M
     s=Q(w['s0'])
     z=list(map(Q,w['laguerre']))
     assert s>0 and len(z)>1
-    cuts=sorted(set([Q(1)]+[row[0] for row in paid]))
+    cuts=sorted(set([Q(1)]+[row[0] for row in paid]+[b for _,b,_ in layers]))
     assert cuts[-1]<xs[0]
     P,H=laguerre(16,z)
     rays=ray(H,Q(0)),ray(-P,s*cuts[-1])
@@ -165,6 +174,7 @@ def check(w):
     pieces=0
     for l,u in zip(cuts,cuts[1:]):
         costs=[entry for T,k,b,d in paid if u<=T for entry in [(b,k),(d,2*k)]]
+        costs.extend((v,0) for a,b,v in layers if a<=l and u<=b)
         pieces+=interval(P,s,l,u,costs)
     print("Short edges PASS",pieces,flush=True)
     pieces=0

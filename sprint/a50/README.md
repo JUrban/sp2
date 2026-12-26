@@ -1,5 +1,8 @@
 # A fixed tilted rectangle gives a uniform packing bound
 
+[The sharper threshold proof](threshold.md) covers every integer $n\ge27985$.
+The argument below uses an explicit sine vector and only python-flint.
+
 For **every integer $n\ge30000$** the unrestricted sphere packing density satisfies
 $$
  \Delta_n < e^{-.55-.00188(n-30000)}2^{-3n/5}.

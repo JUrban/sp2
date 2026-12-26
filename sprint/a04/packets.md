@@ -103,3 +103,5 @@ $$
  \|H\|^2\le16M^3(\rho^2\ell)^{-m}\|u\|_4^4
 $$
 for $D<2+\sqrt5$, and the lead comparison gives the same for larger $D$. Now use $v=A_z u$, the weighted $F$ estimate $\|F\|^2\le2M\ell^{-m}\|v\|_4^4$ and the identity $\langle H,F\rangle=(2a/\rho)^m\|v\|_4^4$. As in Astra 13 this gives (3) first for $4\to4$, then for $2\to2$ by symmetry.
+
+For the curved interpolation boundary, (3) also holds when $D<3.96$, $a\le1$, $1\le\rho\le D$ and $\rho(D-1/D)/4\ge .9268$. Indeed $\rho t$ and $\rho\ell$ are at least their unit-circle values at $D=3.96$, so the primed parameters are still favorable and the logarithmic cost is below $.0933$. The scaled $C$ exceeds $C_0$; no monotonicity in $D$ is needed for the final estimate in this case.

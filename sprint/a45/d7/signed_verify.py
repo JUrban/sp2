@@ -1,8 +1,7 @@
 """Signed angular and radial certificate for the seven-dimensional local bound."""
 if not __debug__:raise RuntimeError("Assertions required")
 from auxiliary import *
-def signed_data():
-    file="signed.json"
+def signed_data(file="signed.json"):
     lo,hi,tol=132,170,25
     blocks,g,mu,m=unpack(file)
     assert m==136 and len(blocks)==7 and len(g)==12

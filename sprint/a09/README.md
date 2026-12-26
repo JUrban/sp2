@@ -1,0 +1,61 @@
+# Joint harmonic fits for unrestricted packing bounds
+
+The comparison is against [the earlier workspace table](../../bounds/results.csv). Density means occupied volume fraction. All bounds are strict and apply to arbitrary congruent ball packings. They leave the exact densities open. No priority claim is intended.
+
+The method uses the [cyclic bound and amplitude argument](../../bounds/README.md), including the spherical code estimates used there. The change is to **fit the short, mixed and long harmonic coefficients together**, with the triangle constraints for the short block restricted to the interval where three short displacements can occur. The angular polynomial on the short shell can have a slightly larger value at one in exchange for an improved allowance near the outer edge of the long shell.
+
+## Verification
+
+Run this from the repository root with the pinned SpherePackings checkout, python-flint and a C11 compiler.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 5 venv/bin/python sprint/a09/replay.py --table
+~~~
+
+Positional dimension arguments without `--table` check a subset. The two parts can also run separately. In that case compare the SHA-256 digests of the ordered lists of squared cutoffs and count bounds printed by the two scripts.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 5 venv/bin/python sprint/a09/counts.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 5 venv/bin/python sprint/a09/replay.py --separate-counts --table
+~~~
+
+The spherical inputs come from the pinned release and from [bounds/caps](../../bounds/caps). The checker compiles the original C11 verifier from Kremer and Calistra Labs without fast math or contraction. In dimension 9 the proof uses the published bound of 373 on the **average** number of neighbors at distances below 1.003012 times the minimum distance, from [de Laat, de Oliveira Filho and Vallentin, Theorem 1.4 and Table 2](https://arxiv.org/abs/1206.2608). That calculation is an external input. Dimensions 10 and 11 require no such count bounds.
+
+## Proof
+
+Use the notation of [the workspace proof](../../bounds/README.md). Write \(x=v-1\) for the normalized squared radius minus one, \(g(v)=a\exp(-\phi(x))\) on \(0\le x\le R<1\) and zero outside. The verifier checks the increasing convex polygonal function \(\phi\) on the full support. The short interval ends at \(x=b\), a knot of this function. At that endpoint take the short shell. The radial inequalities are checked with both choices.
+
+Let \(G_j\) be the dimension-specific Gegenbauer polynomials normalized at one. Use the three polynomials
+\[
+ A(t)=\sum_j c_j G_j(t),\qquad
+ L(t)=\sum_j l_j G_j(t),\qquad
+ D(t)=\sum_j d_j G_j(t).
+\]
+They govern short-short, short-long and long-long pairs of displacements, respectively. All coefficients are rational. The checker verifies
+\[
+ c_0=1,\qquad c_j,d_j\ge0,\qquad l_j^2\le c_jd_j.
+\]
+Write \(B=A(1)\). For nonzero displacements the kernel is the applicable polynomial at their angle cosine multiplied by \(Cg(v)g(v')/B^2\). The origin entry is \(C\). Origin-to-neighbor entries are \(-Cg(v)/B\) on the short interval and \(-Cl_0 g(v)/B\) on the long interval. This is a Gram kernel by the Gegenbauer addition theorem, using the short Gram vector of degree zero at the origin.
+
+For the distinct-center cyclic sum, order the squared sides as \(T,TU,TW\), with \(1\le U\le W\) and \(T\ge1\). If the largest exceeds \(1+R\), the only possible surviving term has cosine at most \(1/2\). Exact root isolation proves \(A,L<0\) on \([-1,1/2]\), and
+\[
+ D<0\qquad\text{on}\quad [-1,1-(1+b)/(2(1+R))].
+\]
+The latter inequality also handles all-long triangles. Indeed every opposite squared side is then at least \(1+b\), and the angle cosine is increasing in each adjacent squared length in this range.
+
+With all three sides in support, the three multipliers after removing common positive factors are
+\[
+ 1,\qquad g(TW)/g(TU),\qquad g(TW)/g(T).
+\]
+For three short sides the argument in [bounds](../../bounds/README.md) applies on \([0,b]\). Convexity makes each ratio and the last-to-middle ratio nonincreasing with \(T\). The first term is negative. The polynomial \(A\) is increasing above \(1/2\), as certified by its derivative expansion there. If only the last term is positive, factor out the middle multiplier and use monotonicity of the last-to-middle ratio while the bracket is positive. Thus the unit-scale triangle test suffices. The two mixed cases use the pinned two-shell interval verifier. It bounds the second term together with the positive part of the last term at the smallest possible scale in each box. The first term uses either \(A\) or \(L\) at a cosine at most \(1/2\). These tests cover every shape and scale. The full profile remains in use for mixed triangles.
+
+The pair allowances per unit origin cost are
+\[
+ \frac{g(v)}B(2-g(v)),\qquad
+ \frac{g(v)}B\left(2l_0-\frac{D(1)}B g(v)\right).
+\]
+The [radial checker](../../bounds/verify.py) certifies the two unbounded rays by exact polynomial construction and root isolation. It proves all finite interval inequalities by Arb enclosures, adding the same count allowances as the comparison bounds. The periodic summation argument and the limit over repeated large windows in [the workspace proof](../../bounds/README.md) therefore apply verbatim.
+
+## Numerical discovery
+
+The LP in [joint.py](joint.py) uses scaled columns and adds separating planes for the two-by-two positive semidefinite constraints and angular sign inequalities. The objective penalizes \(A(1)\) and the long diagonal \(D(1)\) while rewarding \(l_0\). The simpler search in [angular.py](angular.py) holds \(A\) fixed. The numerical driver [refit.py](refit.py) calls [radial.py](radial.py) for a fresh radial fit and saves improvements passing the continuous sign checks. Replay imports none of those optimizers. The sampled LP by itself gives no proof.

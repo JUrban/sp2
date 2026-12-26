@@ -101,3 +101,5 @@ $$
  \frac b{2\log 2}\left(1-3.65\sqrt b-112b-\frac{3.35+\frac12\log\tau}{\tau}\right).
 $$
 All size constraints still hold and the expression increases with $m$. Directed substitution gives the table. $\square$
+
+The [optional search](search.py) chooses a candidate polygon just inside the geometry constraints, places new poles on a grid inside it, and moves the previous poles with the boundary. It maximizes slope over nonnegative weights by linear programming with successively added test points. A second fit uses at most 60 of these poles and reduces the weights slightly to leave room for verification. The interval proof only uses the stored integer data.

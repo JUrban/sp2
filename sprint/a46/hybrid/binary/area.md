@@ -73,7 +73,7 @@ Indeed at radius $\sqrt t$ about $p$ the points where $q$ is closer lie in the o
 
 We justify using each block once as a source of angular width. The comparisons are checked in [conflicts.py](conflicts.py), as detailed below.
 
-**Which directions can occur in a block?** No direction of a third site $s$ with $|ps|^2\le C$ and $1/2\le H(p,s)\le T$ can occur in the block, with just this possible exception:
+**Which directions can occur in a block?** No direction of a third site $s$ with $|ps|^2\le C$ and $1/2\le H(p,s)\le T$ can occur in the block, except possibly under all of the following conditions.
 $$
  a=1/2,\qquad s\text{ has the binary label of }p,\qquad |ps|^2>1.38.
 $$

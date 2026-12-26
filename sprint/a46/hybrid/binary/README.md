@@ -75,3 +75,13 @@ clipping the cosine to $[-1,1]$. This is a lower bound for the smaller angular d
 See [vanishing local slack](slack.md) for the limiting square and mixed sectors forced by tightness.
 
 The [periodic equality and local stability result](equality.md) gives the double square grids and the family of parallel rows, including transitions between distinct complementary word pairs.
+
+## Second numerical check with integers
+
+Run `venv/bin/python -B sprint/a46/hybrid/binary/rational.py` for a [standard-library replay](rational.py) independent of the first implementation. It enumerates all negative triples with the first word fixed at zero and takes the union of the possible fourth-label types for each signature. It uses 96 radial steps in the overlap test. See [the output](rational.log).
+
+The intervals have integer endpoints scaled by $10^{22}$. Products, reciprocals and square roots round outward with integer division and integer square root. For nonnegative cosines the identity used is
+$$
+ \arccos z=4\arctan\left(\frac{\sqrt{1-z}}{\sqrt2+\sqrt{1+z}}\right).
+$$
+Use reflection for negative cosines and Machin's identity for $\pi$. All arctangent arguments are checked in $[0,1/2]$. Enclose the alternating series through degree 61 with a nonpositive remainder bounded in magnitude by the degree 63 term.

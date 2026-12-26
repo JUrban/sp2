@@ -16,15 +16,14 @@ wf.HERE=HERE
 
 def previous(n):
     w=json.loads((A06/f'certificates/d{n}.json').read_text())
+    sources = sv.bases(n)
     for h,k in zip(w['caps'],w.get('powers',[0]*len(w['caps']))):
-        if "source" not in h:continue
-        if 'source' in h or 'base' in h:
-            c=h.get('base') or json.loads(sv.bases(n)[h['source']].read_text())
-            p,N=polynomial(dict(c,a=[]))
-            m=1+Q(h['scale'])*(N-1)+sum(map(Q,h['harmonics']))
-        else:
-            c=h
-            p,m=polynomial(c)
+        if "source" not in h:
+            continue
+        assert k == 0
+        c = json.loads(sources[h['source']].read_text())
+        _, N = polynomial(dict(c,a=[]))
+        m = 1 + Q(h['scale'])*(N-1) + sum(map(Q,h['harmonics']))
         T=1/(2*(1-dyad(float.fromhex(c['s0_hex']))))
         yield T,Q((10**6*m).ceil(),10**6),k,h
 
@@ -50,10 +49,13 @@ def weighted(path,k=1):
     raise AssertionError('no power found')
 
 def main(n,paths):
+    if not (HERE / 'bv3').exists():
+        sv.compile_checker(HERE / 'bv3')
     rows=list(previous(n))
     for path in paths:
         name,_,power=path.partition('@')
         t=weighted(name,int(power or '1'))
+        assert t[3]['dim']==n
         rows.append(t)
     rows.sort(key=lambda t:t[:3])
     print([(float(t),float(m),k) for t,m,k,h in rows],flush=True)

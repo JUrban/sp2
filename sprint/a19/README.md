@@ -7,7 +7,7 @@ The following upper bounds use the same pointwise cropped-cell estimates of Li a
 | 5 | $8\cdot10^{-6}$ | 0.504433263524814 |
 | 6 | $8\cdot10^{-5}$ | 0.400308523006598 |
 
-Run `venv/bin/python sprint/a19/certify.py` from the project root with assertions enabled. [The log](replay.log) shows the exact rational products before final rounding.
+Run `venv/bin/python sprint/a19/certify.py` from the project root with assertions enabled and python-flint installed. [The log](replay.log) shows the exact rational products before final rounding. A replay took about one minute on one core. Optional [regression checks](checks.py) use direct monomial integration, compare two Catalan moment implementations and test the geometric inequalities on rational metrics, including equality cases. Run `venv/bin/python sprint/a19/checks.py` for [those results](checks.log).
 
 Use the reduction to saturated periodic packings of unit balls and the flag partition in [§1 of the three-radius proof](../../flags/README.md). The last three squared pivot radii are $b,c,q$ and $a_j=2j/(j+1)$. Write $(d_0,b_0,c_0,a)=(a_{n-3},a_{n-2},a_{n-1},a_n)$. Let $f(b,c,q)$ be the comparison exterior fraction of [§3 there](../../flags/README.md), at squared crop radius $R$. Give flags their volume weights. Call a vertex short if $q<H$. Use the following parameters.
 
@@ -47,6 +47,23 @@ $$
 $$
 This avoids splitting the squared excesses between hinge and extra sites. In particular a turn of at most $72^\circ$ requires $q\ge (b_0+(4-b_0)\cos(2\pi/5))/(1+\cos(2\pi/5))$.
 
+### Sharpness of the local turn bound
+
+For every $n\ge3$ and every $a\le q<2$, equality $z=Z(q)$ is realizable at a two-face of a saturated periodic packing. In particular the $72^\circ$ threshold above is sharp as a condition on an individual corner. It equals
+$$
+ 2-\frac{2(5-2\sqrt5)}{n-1}.
+$$
+
+To see this, choose two different hinge indices $k,l$. Give just the two disjoint edges $ik,jl$ excess $d\in[0,4)$, with every other excess zero. Then $A$ is positive definite with two nontrivial $2\times 2$ blocks when $d>0$. Set
+$$
+ t=(\mathbf1^T B\mathbf1)^{-1}
+   =\left(n-3+\frac4{1-d/4}\right)^{-1},\qquad
+ \lambda=tB\mathbf1.
+$$
+The matrix $2(A-t\mathbf1\mathbf1^T)$ is positive semidefinite of rank $n$ by conjugation by $A^{-1/2}$. Its diagonal entries equal $q=2-2t$, and a Gram realization gives a simplex with the prescribed distances and positive circumcentre weights $\lambda$. As $d$ increases, $q$ covers the required range. The hinge is regular, $B_{ij}=0$, and $h_i=h_j$ by symmetry. These are precisely the equalities needed in the cosine calculation.
+
+Repeat the finite configuration with a sufficiently large cubic period and saturate the torus. Every additional site at distance at least two from all simplex sites has squared distance at least $4-q>q$ from the origin, by averaging squared distances with weights $\lambda$. Thus the simplex and turn at that Voronoi vertex persist.
+
 ## 2. A charge on polygon corners
 
 For a fixed prefix ending at a two-face the remaining flag weights are proportional to doubled incidence triangle areas $w$. In any polygon with a short corner, the hinge is the fixed simplex dual to the two-face. Write $F$ for the sum of squared edge excesses in that hinge. Set $\eta=\nu$ in dimension five and $\eta=-\mu/8$ in dimension six. Define
@@ -70,7 +87,7 @@ At every short corner $\psi_F(\theta)\ge-\delta(F,b)\theta$. Indeed $-\psi_F(\th
 $$
  p+\delta(F,b)(\pi-\beta)/w,
 $$
-where $\beta$ is its triangle angle at the two-face pivot. A transition edge has an internal pivot by the short endpoint. In a polygon containing short corners, all incidence angles at the two-face pivot total $2\pi$, and the two angles at a short corner total its turn by orthogonality. Therefore the sum of short turns is at most $2\pi$ minus the sum of long transition angles. There are at least two transitions in a mixed polygon, so their assignments cover the losses. The all-short and all-long cases were already clear. This proves an overall mean of at least $p$ for the assigned fractions.
+where $\beta$ is its triangle angle at the two-face pivot. A transition edge has an internal pivot by the short endpoint. In a polygon containing short corners, all incidence angles at the two-face pivot total $2\pi$, and the two angles at a short corner total its turn by orthogonality. Therefore the sum of short turns is at most $2\pi$ minus the sum of long transition angles. There are at least two transitions in a mixed polygon, so their assignments cover the losses. A polygon with only short vertices uses the angle sum above, and one with only long vertices contributes exactly $p$ on average. This proves an overall mean of at least $p$ for the assigned fractions.
 
 At a short vertex the flags constitute the circumcentric subdivision of $S$ across all incident cells. For the hinge $F_{ij}$ omitting $i,j$ their total volume for that pair is
 $$
@@ -302,7 +319,7 @@ $$
  w^2\ge\max\{l-j,r-4+4/r\}(Q-r),
  \qquad \sin\beta\ge\sqrt{(Q-r)/(Q-i)}.
 $$
-The first bound uses monotonicity of $c-4+4/c$. The checker also uses $\beta\ge1.57-v+v^3/3-v^5/5$ for $v\ge\sqrt{(r-i)/(Q-r)}$, by the upper polynomial bound on $\arctan v$ and the complementary angle. To upper bound $\delta(F,b)$ use $Z_i/\sqrt{1-Z_i^2}\ge\arcsin Z_b$ and $1.57<\pi/2$. We use $\pi<22/7$ in the price and $F\le(n-1)^2(j-b_0)$. To bound $MN/(4N+5M)$ on $0\le F\le F_*=(n-1)^2(j-b_0)$, use its endpoint value at $F_*$ whenever its derivative there is nonnegative. The function is concave as a function of $F$. Indeed for every $s\ge0$ it satisfies
+The first bound uses monotonicity of $c-4+4/c$. The checker also uses $\beta\ge1.57-v+v^3/3-v^5/5$ for $v\ge\sqrt{(r-i)/(Q-r)}$, by the upper polynomial bound on $\arctan v$ and the complementary angle. To upper bound $\delta(F,b)$ use $Z_i/\sqrt{1-Z_i^2}\ge\arcsin Z_b$, where $Z_i=(H-i)/(4-H-i)$, and $1.57<\pi/2$. We use $\pi<22/7$ in the price and $F\le(n-1)^2(j-b_0)$. To bound $MN/(4N+5M)$ on $0\le F\le F_*=(n-1)^2(j-b_0)$, use its endpoint value at $F_*$ whenever its derivative there is nonnegative. The function is concave as a function of $F$. Indeed for every $s\ge0$ it satisfies
 $$
  \frac{MN}{4N+5M}\le \frac{4s^2 M+5N}{(4s+5)^2},
 $$

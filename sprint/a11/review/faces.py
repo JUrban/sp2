@@ -133,6 +133,9 @@ class Graph:
                 angles=Counter(dot(tocoef(u),v) for u,v in combinations(U.values(),2))
                 assert all(abs(t-c)>=1 or t==c for t in angles)
                 if self.n==6:
+                    assert all(len(A)==10 for A in U)
+                    assert all((dot(tocoef(U[A]),U[B]),len(A&B)) in
+                               {(F(2),6),(F(-1),4),(F(-7),0)} for A,B in combinations(U,2))
                     assert all(t<=-1 or t==2 for t in angles)
                     assert all(any(dot(tocoef(u),v)!=2 for u,v in combinations(C,2))
                                for C in combinations(U.values(),3))

@@ -56,7 +56,7 @@ def check():
             assert val>=20
             minimum=min(minimum,val)
             total+=1
-    print("Non-small root pairs tested",total,"minimum boundary certificate",minimum)
+    print("Non-small triple pairs tested",total,"minimum boundary certificate",minimum)
 
     def forces(i,M):
         X=(N[i]-{i})&M

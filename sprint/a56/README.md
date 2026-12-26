@@ -73,6 +73,8 @@ Each CSV row gives dimension, strict upper bound, [earlier strict endpoint](../a
 
 ## Repeating the search
 
+The [generation log](generation.log) collects the successful search lines matching the final dimensions, degrees and endpoints. The fields after `PASS` give dimension, degree, endpoint, estimated new-to-earlier ratio, total ray leaves and elapsed seconds for the checks. The [separate replay log](replay.log) covers 22 selected rows using the standalone verifier.
+
 The search also needs NumPy, SciPy, HiGHS and the upstream Python modules imported by [a18](../a18/README.md). Run from the project root with `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1`. The pilots and rounded certificates are retained because search can vary between numerical library versions.
 
 | Degree | Pilot dimension | Initial threshold | Source |
@@ -121,5 +123,5 @@ venv/bin/python sprint/a56/transfer.py 240 $(seq 901 1079)
 venv/bin/python sprint/a56/transfer.py 240 1080 --bits 96
 venv/bin/python sprint/a56/transfer.py 240 $(seq 1081 1160)
 venv/bin/python sprint/a56/transfer.py 280 $(seq 1161 1259)
-venv/bin/python sprint/a56/transfer.py 280 $(seq 1260 1260) --precision 448
+venv/bin/python sprint/a56/transfer.py 280 1260 --precision 448
 ~~~

@@ -14,7 +14,7 @@ implies the sharp upper number density in that row. No good site, pair or triang
 | $E_6$ | 72 | 20 | **36** | $1/\sqrt3$ |
 | $E_7$ | 126 | 32 | **61** | $1/\sqrt2$ |
 
-In dimensions six and seven one can take [the explicit tolerance](tolerance.md) $\epsilon_0=10^{-36}$. The radius $3/2$ is part of the hypothesis **even when $\epsilon=0$**. Exact contact-degree bounds alone are a separate question. There is no general lattice containment conclusion. The [periodic example](triangle.md) in dimension five even has arbitrarily large patches of regular sites.
+One can take [the five-dimensional tolerance](tolerance5.md) $\epsilon_0=10^{-85}$ or [in dimensions six and seven](tolerance.md) $\epsilon_0=10^{-36}$. The radius $3/2$ is part of the hypothesis **even when $\epsilon=0$**. Exact contact-degree bounds alone are a separate question. There is no general lattice containment conclusion. The [periodic example](triangle.md) in dimension five even has arbitrarily large patches of regular sites.
 
 ## 1. Propagation when there are enough good neighbors at any one site
 
@@ -60,6 +60,7 @@ The new checker commands from the repository root are
 
 ```bash
 venv/bin/python sprint/a48/low.py
+venv/bin/python sprint/a48/cross.py
 venv/bin/python sprint/a48/propagate.py
 venv/bin/python sprint/a48/exceptional.py
 venv/bin/python sprint/a48/sources.py

@@ -1,6 +1,6 @@
 # Explicit tolerance for the seedless result in six and seven dimensions
 
-In [the seedless theorem](density.md) take $\epsilon_0=10^{-36}$ in the $E_6,E_7$ rows, retaining $B=36,61$ respectively and the radius $3/2$. This gives the [average star-error bound](../a11/average.md) with $c=10^{-7}$ in these rows. There is no numerical tolerance claim for the new five-dimensional degree bound.
+In [the seedless theorem](density.md) take $\epsilon_0=10^{-36}$ in the $E_6,E_7$ rows, retaining $B=36,61$ respectively and the radius $3/2$. This gives the [average star-error bound](../a11/average.md) with $c=10^{-7}$ in these rows. For the five-dimensional row see [the separate argument](tolerance5.md).
 
 Fix $0<\epsilon\le10^{-36}$, and call sites at distance at most $3/2$ neighbors. Use the same definitions of good and distinguished sites and the set $A$ as in the seedless theorem. This proof implements the [exact propagation argument](exceptional.md) locally at bounded error. Mark all good sites and all distinguished bad sites. **Here marks are defined independently of any frame.** We will give each marked site a star with at most three omissions at tolerance
 $$

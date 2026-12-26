@@ -58,11 +58,17 @@ def main():
     assert full == read(HIGH / "bounds.csv",4097,max(full))
     print("Serialized bounds match",len(full),"decimal endpoints on",list(ranges(full)))
     old = read(HIGH.parents[1] / "a35" / "results.csv",3000,65536)
-    assert all(0 < Fraction(full[n]) < Fraction(old[n]) for n in full)
+    ratios = {n: Fraction(value)/Fraction(old[n]) for n,value in full.items()}
+    assert all(0 < x < 1 for x in ratios.values())
     print("PASS strict decimal improvements on all",len(full),"vs a35")
-    worst, where = max((Fraction(full[n])/Fraction(old[n]),n) for n in full)
+    worst, where = max((x,n) for n,x in ratios.items())
     units,part = divmod(worst.numerator*1000000//worst.denominator+1, 1000000)
     print("Worst ratio vs a35 at",where,"strictly below",f"{units}.{part:06d}")
+    scale = 10**12
+    total = sum(scale*x.numerator//x.denominator for x in ratios.values())
+    low = total//len(ratios)
+    assert (low+2) < scale
+    print("Mean ratio lies in",f"[0.{low:012d}, 0.{low+2:012d})")
     print("Independent scalar replay",len(seen),"on",list(ranges(seen)))
     print(witnesses,"witnesses,",shifts,"contractions,",direct,"direct full projections")
     if options.require_all:

@@ -4,7 +4,7 @@
 
 ## Operators
 
-Use the addition-kernel basis $H_j^{(m)}=h_j(m)G_j^{(m)}$. The initial coefficients of $F=(t-s)p$ are $v_l=\int F G_l\,d\mu_N$. In [the projection check](check.py) the Horner result is divided by $I_{ll}=\int t^l G_l\,d\mu_N$. To get $v_l$ multiply it back by $I_{ll}$, whose ratio to the preceding value is $l/(N+2l-2)$ from the leading coefficient and spherical harmonic dimension formulas. The initial value is $I_{00}=1$.
+Use the addition-kernel basis $H_j^{(m)}=h_j(m)G_j^{(m)}$. The initial coefficients of $F=(t-s)p$ are $v_l=\int F G_l\,d\mu_N$. The Horner calculation in [the projection check](check.py) returns $v_l/I_{ll}$, where $I_{ll}=\int t^l G_l\,d\mu_N$. To get $v_l$ multiply by $I_{ll}$, whose ratio to the preceding value is $l/(N+2l-2)$ from the leading coefficient and spherical harmonic dimension formulas. The initial value is $I_{00}=1$.
 
 Write $\beta=(m-2)/2$, so $H_l^{(m)}=(l+\beta) C_l^\beta/\beta$. Summing the generating function of $H_j^{(m-2)}$ over lower indices of matching parity yields $C_l^\beta$. Thus dimension restriction by two is the same-parity suffix sum of $(2l+m-2)v_l/(m-2)$. Differentiation gives
 $$
@@ -37,6 +37,10 @@ For repeated Taylor evaluation the checker constructs $p(s+x)$ through degree 36
 
 The high-dimensional tables use the same multiplier normalization as in [the grouped checks](../a36/direct.md). For the additional arrays in [mix.py](../a36/high/mix.py) the independent verifier adds exactly 0.04 to the first constant in decimal arithmetic. [replay_high.py](replay_high.py) records a digest of every input row including its multiplier data. The digest allows checks completed while tables were being assembled to be matched against the final file. Use a fresh log path for an independent rerun. The reconciliation option compares log entries with serialized witnesses and does no arithmetic replay.
 
+## Decimal comparisons
+
+For each printed fraction $U_n$ we compare with the a35 fraction $B_n$ by forming an exact rational $r_n=U_n/B_n$. The maximum uses rational comparisons throughout. For the arithmetic mean, let $q=10^{12}$ and take the integer part $L$ of the average of $\lfloor q r_n\rfloor$. Then $L/q\le\operatorname{mean}(r_n)<(L+2)/q$. One unit in the numerator covers the discarded fraction per input and a second unit covers rounding the final average. These comparisons concern the printed fractions.
+
 ## Rational operator tests
 
 As a cross-check on both implementations, [operators.py](operators.py) starts from $(1+t)^d$ in dimension $m+4$, restricts twice by two dimensions, and contracts by $997/1000$. It tests the two restrictions, the Euler map, and both exponential enclosures against independent exact rational coefficients for all degrees. The reference computation applies the multiplication recurrence
@@ -47,7 +51,7 @@ to successive monomials, with absent indices zero. The [eighteen checks](operato
 
 ## Large-degree example
 
-The [archived sample](sample12288.csv) is the first row of the a36 sixth generation batch, copied while that table was in progress. For this row the representative dimension is 12288, the branch degree is 206, the stride is four, and the slope is 0.338. I independently checked every one of its 119 strict decimal endpoints, covering dimensions 12170 through 12288, including direct projection of the final contracted polynomial at dimension 12172. The initial spherical sign checks retained at least 188 bits of relative accuracy. The [receipt](sixth-sample.log) is separate from coverage of the consecutive merged table.
+The [archived sample](sample12288.csv) is the first row of the a36 sixth generation batch, copied while that table was in progress. For this row the representative dimension is 12288, the branch degree is 206, the stride is four, and the slope is 0.338. I independently checked every one of its 119 strict decimal endpoints, covering dimensions 12170 through 12288, including direct projection of the final contracted polynomial at dimension 12172. The initial spherical sign checks retained at least 188 bits of relative accuracy. The [single-row receipt](sixth-sample.log) also appears in the full replay log with the same digest, so this sample contributes exactly once to the total.
 
 For a fresh replay from the project root, choose a new log path.
 

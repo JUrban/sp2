@@ -7,7 +7,7 @@ from strong_verifier import compact
 from pathlib import Path
 import tempfile, argparse,json
 
-def sweep(n,points,files,margin=1e-6,amp=None):
+def build(points,files,margin=1e-6):
     models=[Shrink(json.loads(Path(f).read_text())) for f in files]
     shells=[]
     for c in sorted(set(points)):
@@ -23,6 +23,11 @@ def sweep(n,points,files,margin=1e-6,amp=None):
     ids=sorted({shell['base'] for shell in shells})
     caps=[models[i].w for i in ids]
     for shell in shells: shell['base']=ids.index(shell['base'])
+    return dict(caps=caps,shells=shells)
+
+def sweep(n,points,files,margin=1e-6,amp=None):
+    data=build(points,files,margin)
+    caps,shells=data["caps"],data["shells"]
     with tempfile.TemporaryDirectory() as tmp:
         exe=Path(tmp)/'bv3'
         exe.symlink_to(HERE/'bv3')

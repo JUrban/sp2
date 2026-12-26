@@ -74,3 +74,28 @@ For the radial and angular packing step the script calls the [earlier packing ve
 ## Shared matrices for nested cutoffs
 
 In the compact witness format, the `caps` list supplies the base matrix data. Each entry of `shells` selects a zero-based index into that list, supplies a smaller or equal upper cosine, multiplies all \(G_k\) and \(B\) by a common strictly positive dyadic scalar, and replaces the whole list \((a_k)\) with new nonnegative dyadics. The 3D condition is homogeneous in \(G_k,B\) and the domain shrinks, so a single check per base proves it for every derived shell. Positivity of the matrices is preserved. The checker recomputes the original formula for \(p,N\) in exact rational arithmetic for every derived shell. For witnesses with no `shells` key, each base supplies one full cap directly. The resulting cutoffs are sorted by squared distance before matching the radial cost array.
+
+## Coupling two average counts
+
+An optional correction within a shell of squared cutoff \(T\) uses an earlier shell of cutoff \(L<T\). In the witness, `inner` gives the zero-based index of that earlier shell. The coefficients in `q` start at degree zero. Put
+\[
+ q(x)=\sum_{d\ge0}q_d P_d^n(x),\qquad q_d\ge0.
+\]
+Write \(M_T,M_L\) for the corresponding degrees at each site. Add \(q(x_{ij})\) to \(p(x_{ij})\) precisely when both neighbors are in the inner shell. The addition theorem lower bounds this extra ordered off-diagonal sum by \(q_0M_L^2-q(1)M_L\).
+
+For an unconnected pair of neighbors in the inner shell, the cosine is at most \(1-T/(2L)\), and \(p+q\) is verified negative on the entire interval from \(-1\) to that upper endpoint. Other unconnected pairs still use \(p\). For graph triangles with at most one inner edge all three terms remain unchanged. With all three edges inner, use \(p+q\) on every angle and the box of actual squared sides \([1,L]^3\). With exactly two edges inner, use \(p+q\) only opposite the longer edge and use the box \([1,L]^2\times[L,T]\), with the longer edge last. The checker verifies the same derivative conditions on \(p+q\) as on \(p\). Consequently the new sum is separately convex in all three actual squared sides. The previous calculation for a variable adjacent side applies with \(e\) equal to the difference between the other two squared sides. For a variable opposite side the cosine is affine. The checker evaluates the finite sets of corners with rigorous Arb enclosures, including the two assignments at the boundary of the inner shell.
+
+Write \(E\) for the site average. The resulting bound is
+\[
+ E[M_T^2-NM_T+q_0M_L^2-q(1)M_L]\le 0.
+\]
+Here \(N\) is the original upper bound rounded upwards. Let \(B\) denote the effective denominator already computed for the inner shell. Bounding the squares below by their tangents at \(N\) and \(B\), respectively, yields
+\[
+ E[M_T-H]+aE[M_L-B]\le0,\qquad
+ a=\frac{2Bq_0-q(1)}{N},\qquad
+ H=N-\frac{B(Bq_0-q(1))}{N}.
+\]
+The script rounds \(H\) upwards to the next multiple of \(10^{-6}\) when necessary, and retains \(a\) exactly. Uncorrected shells use \(H=N\) and \(a=0\).
+
+These effective denominators need only satisfy the displayed **coupled** inequalities. For the radial proof, start with multipliers \(u_i=D_i/H_i\), where \(D_i\ge0\) are the costs. Process shells from largest cutoff to smallest. Require the current \(u_i\ge0\) and use that multiple of its inequality. For an inner index \(j\) subtract \(a_i u_i\) from the still unused \(u_j\). After all steps the coefficients on \(E[M_i-H_i]\) sum to their initial values. Thus \(E\sum_i D_iM_i/H_i\le\sum_i D_i\), exactly the total radial charge needed in the packing argument.
+

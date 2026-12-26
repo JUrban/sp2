@@ -1,6 +1,6 @@
 """Reconstruct the BV3 pair polynomial and certify the cyclic average inequality."""
 from pathlib import Path
-from math import comb, isfinite
+from math import comb, factorial, isfinite
 from fractions import Fraction as F
 import json
 from flint import fmpq as Q, fmpq_poly as P, arb, ctx
@@ -38,14 +38,26 @@ def polynomial(w):
                 obj+=G[i](1)*q(1)
     return p,obj
 
-def positive(p,l,h,depth=0):
-    assert depth<=50 and p(l)>0 and p(h)>0
+def positive(p,l,h):
+    """Integer Bernstein coefficients with exact midpoint subdivision."""
+    assert l<h and p(l)>0 and p(h)>0
     q=p(X*(h-l)+l)
     d=q.degree()
-    if all(sum(q[j]*Q(comb(i,j),comb(d,j)) for j in range(i+1))>0 for i in range(1,d)):
-        return 1
-    m=(l+h)/2
-    return positive(p,l,m,depth+1)+positive(p,m,h,depth+1)
+    # Multiply all Bernstein ordinates by the same positive d! denominator.
+    num=q.numer()
+    assert q.denom()>0
+    z=[int(num[i])*factorial(i)*factorial(d-i) for i in range(d+1)]
+    first=[sum(comb(i,j)*z[j] for j in range(i+1)) for i in range(d+1)]
+    def prove(row,depth):
+        assert depth<=50 and row[0]>0 and row[-1]>0
+        if min(row)>0: return 1
+        left,right=[row[0]<<d],[row[-1]<<d]
+        for j in range(1,d+1):
+            row=[u+v for u,v in zip(row,row[1:])]
+            left.append(row[0]<<(d-j))
+            right.append(row[-1]<<(d-j))
+        return prove(left,depth+1)+prove(right[::-1],depth+1)
+    return prove(first,0)
 
 def approx(q):
     return float(F(int(q.p),int(q.q)))
@@ -127,8 +139,9 @@ def family(w):
     p,N=polynomial(w)
     return p-1-harmonic_sum(w['dim'],w['a']),N-1-sum(map(number,w['a']))
 
-def from_family(w,parts,shell):
-    assert set(shell)=={'base','s0_hex','scale','a'}
+def family_polynomial(w,parts,shell):
+    keys={'base','s0_hex','scale','a'}
+    assert set(shell)==keys or set(shell)==keys|{'inner','q'}
     c=canonical(shell['s0_hex'])
     assert .5<c<=canonical(w['s0_hex'])
     scale=dyad(canonical(shell['scale']))
@@ -140,4 +153,46 @@ def from_family(w,parts,shell):
         for x in pair: canonical(x)
         assert number(pair)>=0
     p,N=parts
-    return cyclic(w['dim'],c,1+scale*p+harmonic_sum(w['dim'],a),1+scale*N+sum(map(number,a)))
+    return c,1+scale*p+harmonic_sum(w['dim'],a),1+scale*N+sum(map(number,a))
+
+def from_family(w,parts,shell):
+    return cyclic(w['dim'],*family_polynomial(w,parts,shell))
+
+def coupled_pair(n,p,t,l,coeff):
+    assert 1<l<t<=Q(11,10)
+    assert len(coeff)>1 and min(coeff)>=0
+    q=sum(a*g/g(1) for a,g in zip(coeff,gegen(n,len(coeff)-1)))
+    assert q(1)==sum(coeff)
+    f=p+q
+    boxes=positive(-f,Q(-1),1-t/(2*l))
+    df=f.derivative()
+    boxes+=positive(df,1-t/2,1-1/(2*t))
+    boxes+=positive(df.derivative()-4*df,1-t/2,1-1/(2*t))
+    ctx.prec=256
+    def val(h,a,b,c):
+        x=arb(a+b-c)/(2*arb(a*b).sqrt())
+        v=arb(0)
+        for u in reversed(h.coeffs()):
+            v=v*x+arb(u)
+        return v
+    for a,b in [(1,1),(1,l),(l,l)]:
+        for c in (1,l):
+            assert val(f,a,b,c)+val(f,a,c,b)+val(f,b,c,a)<0
+        for c in (l,t):
+            assert val(f,a,b,c)+val(p,a,c,b)+val(p,b,c,a)<0
+    return boxes
+
+def adjustment(count,b,coeff):
+    a=(2*b*coeff[0]-sum(coeff))/count
+    m=count-b*(b*coeff[0]-sum(coeff))/count
+    assert a>=0 and m>0
+    return Q((m*10**6).ceil(),10**6),a
+
+def coupled_weights(costs,shells,constraints,alpha):
+    assert len(costs)==len(shells)==len(constraints)==len(alpha)
+    u=[Q(s)/M for s,(_,M) in zip(costs,constraints)]
+    for k in reversed(range(len(u))):
+        assert u[k]>=0,(k,approx(u[k]))
+        if 'inner' in shells[k]:
+            u[shells[k]['inner']]-=alpha[k]*u[k]
+    print('nonnegative shell weights PASS',len(u),'entries',flush=True)

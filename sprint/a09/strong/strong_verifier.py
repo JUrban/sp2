@@ -5,7 +5,7 @@ import json
 from hashlib import sha256
 from tempfile import TemporaryDirectory
 import subprocess
-from certificate import family,from_family,triple_input,check_pair, Q, arb, ctx
+from certificate import adjustment,coupled_pair,coupled_weights,family_polynomial,cyclic,family,from_family,triple_input,check_pair, Q, arb, ctx
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
@@ -35,7 +35,7 @@ def cap(w,n,exe):
     triple(w,n,exe)
     return round_up(*check_pair(w))
 
-def compact(caps,shells,n,exe):
+def compact(caps,shells,n,exe,alpha=None):
     assert len(caps)>0 and len(shells)>0
     for w in caps: triple(w,n,exe)
     polys=[family(w) for w in caps]
@@ -43,21 +43,37 @@ def compact(caps,shells,n,exe):
     for shell in shells:
         k=shell["base"]
         assert type(k) is int and 0<=k<len(caps)
-        ans.append(round_up(*from_family(caps[k],polys[k],shell)))
-    return sorted(ans)
+        c,p,N=family_polynomial(caps[k],polys[k],shell)
+        T,count=round_up(*cyclic(n,c,p,N))
+        assert not ans or T>ans[-1][0]
+        a=Q(0)
+        if 'inner' in shell:
+            j=shell['inner']
+            assert alpha is not None and type(j) is int and 0<=j<len(ans)
+            L,B=ans[j]
+            coeff=list(map(Q,shell['q']))
+            boxes=coupled_pair(n,p,T,L,coeff)
+            count,a=adjustment(count,B,coeff)
+            print('inner correction PASS',j,'boxes',boxes,flush=True)
+        ans.append((T,count))
+        if alpha is not None: alpha.append(a)
+    return ans
 
 def verify(n,exe):
     w=json.loads((HERE/f'certificates/d{n}.json').read_text())
     assert w['n']==n and not w.get('extra')
     if 'shells' in w:
-        constraints=compact(w['caps'],w['shells'],n,exe)
+        alpha=[]
+        constraints=compact(w['caps'],w['shells'],n,exe,alpha)
+        assert not w['prior_counts']
+        coupled_weights(w['costs'],w['shells'],constraints,alpha)
     else:
         constraints=[cap(x,n,exe) for x in w['caps']]
     if w['prior_counts']:
         validate([n])
         constraints.extend(counts(n))
     constraints.sort()
-    print('degree bounds',constraints,flush=True)
+    print('effective denominators',constraints,flush=True)
     model=angular(w)
     ctx.prec=768
     den,pairs=radial(w,model,constraints)

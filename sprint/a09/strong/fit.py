@@ -39,12 +39,15 @@ def run(n,files,prior=False,amp=None):
     constraints=sorted([cap(q,n,HERE/'bv3') for q in caps]+(counts(n) if prior else []))
     save(n,caps,constraints,amp,prior)
 
-def save(n,caps,constraints,amp=None,prior=False,shells=None):
+def save(n,caps,constraints,amp=None,prior=False,shells=None,alpha=None):
     from decimal import Decimal as D, ROUND_CEILING
     w,est,gain=fit(n,[(t,float(m.p)/float(m.q)) for t,m in constraints],amp)
     print(n,est,gain,'ppm',list(map(lambda x:float(F(x)),w['costs'])),flush=True)
     dest=HERE/f'certificates/d{n}.json'
     if gain<=0 or (dest.exists() and est>=float(ref.read(dest)['upper'])): return
+    if alpha is not None:
+        from certificate import coupled_weights
+        coupled_weights(w["costs"],shells,constraints,alpha)
     model=angular(w)
     ctx.prec=768
     den,pairs=radial(w,model,constraints)

@@ -1,6 +1,14 @@
 # Finite packing exponents from averaged representation graphs
 
-[Scaled profiles](uniform.md) give further threshold improvements and a uniform cube-root correction.
+The [scaled-profile theorem](uniform.md) gives the best thresholds here,
+including $r=.6043$ from 8,411,000, $r=.60439$ from 238,940,000,
+and $r=.6044$ from 19,980,000,000. It also gives an explicit
+cube-root correction at the limiting LP exponent.
+[The simultaneous limit](hierarchy.md) and its [fixed-level
+version](optimality.md) explain the leading correction and the
+scope of the matching graph lower estimate.
+
+## Single-type estimates
 
 For **all** equal-ball packings in every integer dimension $n\ge n_0$,
 $$
@@ -296,3 +304,18 @@ $$
 $$
 Here $n/m$ decreases with $n$. The script checks this expression
 below $-.05$ at $n_0$ and checks $E+1/(n_0+2)<0$.
+
+
+## Search and reproducibility
+
+[search.py](search.py) is optional. It uses mpmath, NumPy and SciPy
+to suggest the interlacing rows, fit the Bernstein profile by minimizing
+the half-line energy, and locally optimize the longitudinal lengths,
+transverse widths and stabilizer radii. For at most five rows, the
+starting points come from [the earlier asymptotic search](../a35/asymptote.py).
+Higher rows use logarithmic extrapolation, BFGS and root polishing on
+the gradient of the exponent. The search can report a precision loss
+even when the subsequent root polishing succeeds. The rounded decimal
+choices used in the certificates are recorded directly in the verifiers.
+No optimization step or assertion of global optimality enters those
+verifiers.

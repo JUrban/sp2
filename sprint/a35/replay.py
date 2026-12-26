@@ -48,12 +48,41 @@ def assemble(sources,verify=True):
             if n not in best or Decimal(value)<Decimal(best[n][0]):best[n]=value,source
     return dict(sorted(best.items()))
 
+def dimension(n):
+    """Check only the certificate used for one printed endpoint."""
+    if not 3000<=n<=65536:raise ValueError("dimension must be in [3000,65536]")
+    with (HERE/"results.csv").open() as f:
+        rows=[r for r in csv.DictReader(f) if int(r["dimension"])==n]
+    assert len(rows)==1
+    source=rows[0]["source"]
+    upper=rows[0]["upper"]
+    assert source in SOURCES
+    if source in ("blocks","radial_blocks"):
+        module=blocks if source=="blocks" else radial_blocks
+        records=read(HERE/(source+".jsonl"))
+        row,=[r for r in records if r["lo"]<=n<=r["hi"]]
+        value=dict(module.bounds(row,True))[n]
+        if module is blocks:value=blocks.output(value)
+        assert value==upper
+    else:
+        module=check if source=="witnesses" else radial
+        records=read(HERE/(source+".json"))
+        row,=[r for r in records if r["args"][0]==n and r["upper"]==upper]
+        module.replay([row])
+    assert 0<Decimal(upper)<1
+    print("verified",n,upper,source)
+
 def main():
     parser=ArgumentParser()
     parser.add_argument("--only",choices=SOURCES+("audit",),help="replay just the named family")
     parser.add_argument("--assemble",action="store_true",help="read saved values without replay")
     parser.add_argument("--write",action="store_true",help="write the merged CSV")
+    parser.add_argument("--dimension",type=int,help="check the chosen certificate for one dimension")
     options=parser.parse_args()
+    if options.dimension is not None:
+        assert not options.only and not options.assemble and not options.write
+        dimension(options.dimension)
+        return
     if options.only:
         assert not options.assemble and not options.write
         if options.only=="audit":

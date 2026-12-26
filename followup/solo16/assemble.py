@@ -1,6 +1,6 @@
 """Radial LP with distance discontinuities from long-edge charges."""
 from pricing import HERE,Column,dyad,Q,load,solve
-from check_mid import source,cap_data,size,approx,endpoint
+from check_mid import source,cap_data,vector_data,size,approx,endpoint
 import json
 import numpy as np
 from pathlib import Path
@@ -34,12 +34,13 @@ class PriceColumn(Column):
         a=list(map(Q,row['a']))
         k=ref['power']
         p,f,c,T,N,A=cap_data(ref['cap'],k,Q(ref['self_shift']),Q(row['scale']),a)
+        p,f,c,T,N,A,J=vector_data(row,ref['cap'],Q(row['scale']),a,p,f,c,T,N,A)
         if 'M' in row: M=Q(row['M'])
         else: M=N*Q(row.get('tangent','1'))
         self.Mexact=M
         self.N=N
         self.prices=prices
-        super().__init__(approx(T),approx(N),k,approx(A/N),approx(M/N))
+        super().__init__(approx(T),approx(N),k,approx(A/N),approx(M/N),approx(J/N))
         self.B,self.eta,self.norm=self.T,0.,0.
         if 'layer' in row:
             q=row['layer']
@@ -70,7 +71,7 @@ def reprice(rows,prices,margin=2e-8,d=121,s=18.8,show=False,adjust=2):
             step=dual.weights@q
             if step>1e-6:
                 L=dual.weights@col.mask(v)
-                new=(step-col.gamma*(dual.weights@(q*(1-q)))+(dual.weights@prices(v)+col.norm*L)/col.M)/(step+L*col.eta)
+                new=(step-dual.weights@(q*(1-q)*(col.gamma+col.surplus*q))+(dual.weights@prices(v)+col.norm*L)/col.M)/(step+L*col.eta)
                 col.r=round(max(.9,min(new,1.1)),8)
                 col.Mexact=col.N*Q(round(1e8*col.r),10**8)
     lag=list(map(dyad,z[:d+1]))

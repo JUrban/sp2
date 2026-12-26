@@ -52,7 +52,7 @@ def check_poly(p,a,b):
         g,it=stack.pop()
         assert it<75 and g[0]>0 and g.leading_coefficient()>0
         if min(g.coeffs())>=0:continue
-        L=fmpz_poly([1,1])
+        L=fmpz_poly([1,2])
         stack.extend([(g(L),it+1),(fmpz_poly(g.coeffs()[::-1])(L),it+1)])
 
 def angles(base,w,h,edges,B):
@@ -67,7 +67,7 @@ def angles(base,w,h,edges,B):
         k=info['power']
         u=Q(info['self_shift'])
         assert type(k) is int and k>=1 and 0<=u<=1
-        key=json.dumps([cap,k,str(u),record['scale'],record['a']],sort_keys=True)
+        key=json.dumps([cap,k,str(u),record['scale'],record['a'],record.get('vector')],sort_keys=True)
         if key not in cache:
             c,bare,p,diagonal,cross=sphere.gram(16,cap)
             T=Q(1,2)/(1-c)
@@ -79,6 +79,18 @@ def angles(base,w,h,edges,B):
             f=z*(diagonal+u*cross)
             N=1+sum(a)+z*bare
             A=N-z*(sphere.entry(cap['b']['b00'])+(1-u)**2*diagonal(1))
+            J=Q(0)
+            if 'vector' in record:
+                v=list(map(Q,record['vector']))
+                m=cap['d_bv']+1
+                assert len(v)==m
+                mat=cap['G'][0]['entries']
+                G=[sphere.gegen(16,i,X) for i in range(m)]
+                q=sum(v[i]*sphere.entry(mat[i][j])*G[j]*z for i in range(m) for j in range(m))
+                J=sum(v[i]*sphere.entry(mat[i][j])*v[j]*z for i in range(m) for j in range(m))
+                assert J>=0
+                A=1+sum(a)+2*q(1)-J
+                f=z*diagonal+2*q
             assert N>=A>0
             sphere.weighted_triangle(p,k,T,f)
             sphere.strictly_positive(f,Q(-1),c)
@@ -87,12 +99,12 @@ def angles(base,w,h,edges,B):
             box=[Q(1,2)]+pts+[Q(-1)]
             for cost,lo,hi in zip([Q(0)]+B+[Q(0)],box[1:],box[:-1],strict=True):
                 check_poly(cost-p,lo,hi)
-            cache[key]=a,p,f,c,T,N,A
+            cache[key]=a,p,f,c,T,N,A,J
             print("Angles PASS",float(c),float(N),float(A),flush=True)
-        a,p,f,c,T,N,A=cache[key]
+        a,p,f,c,T,N,A,J=cache[key]
         price,m=Q(record['alpha']),Q(record['M'])
         assert price>=0
-        contributions.append((T,k,price*(2*m-N),price*A))
+        contributions.append((T,k,price*(2*m-N),price*A,price*J))
         constant+=price*m**2
         total+=price
         if 'layer' in record:
@@ -122,11 +134,11 @@ def verify(w):
     for a,d in zip(cuts,cuts[1:]):
         def allowance(v):
             value=derivative=arb(0)
-            for t,k,f,g in contrib:
+            for t,k,f,g,j in contrib:
                 if d<=t:
                     q=v**(-k)
-                    value+=q*(f+g*(1-q))
-                    derivative-=k*q*(f+g*(1-2*q))/v
+                    value+=q*(f+(g+j*q)*(1-q))
+                    derivative-=k*q*(f+g*(1-2*q)+j*q*(2-3*q))/v
             value+=sum(amt for left,right,amt in layers if left<=a and d<=right)
             return value,derivative
         cnt+=line.pair(P,s,Q(1),allowance,a,d)

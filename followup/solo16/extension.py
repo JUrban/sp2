@@ -7,7 +7,7 @@ import numpy as np
 from scipy.special import eval_gegenbauer
 import cvxpy as cp
 from midpoint import cheb
-from check_mid import HERE,Q,approx,cap_data,source
+from check_mid import HERE,Q,approx,cap_data,vector_data,source
 from pricing import load
 import argparse
 
@@ -19,6 +19,7 @@ def setup(row):
     k,lam=info['power'],Q(info['self_shift'])
     a=list(map(Q,row['a']))
     p,f,c,t,N,A=cap_data(info['cap'],k,lam,Q(row['scale']),a)
+    p,f,c,t,N,A,J=vector_data(row,info['cap'],Q(row['scale']),a,p,f,c,t,N,A)
     return dict(p=cheb(p),f=cheb(f),t=approx(t),N=approx(N),k=k,M=approx(Q(row.get('M',str(N)))),
                 a=np.array([1.]+list(map(approx,a))))
 

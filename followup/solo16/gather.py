@@ -1,6 +1,6 @@
 """Screen extra layers, estimate prices and re-fit on a selected set of kernels."""
 from pricing import HERE,load
-from check_mid import Q,source,cap_data
+from check_mid import Q,source,cap_data,vector_data
 from assemble import reprice,LongPrices
 from envelope import tighten
 from layer_sign import signs
@@ -15,12 +15,13 @@ def screen(rows):
         try:
             if 'layer' in row:
                 q=row['layer']
-                k0=row['scale'],tuple(row['a'])
+                k0=row['scale'],tuple(row['a']),tuple(row.get('vector',[]))
                 if k0 not in checked:
                     ref=row if 'cap' in row else base['weighted'][row['source']]
                     a=list(map(Q,row['a']))
                     k=ref['power']
                     p,f,c,t,N,A=cap_data(ref['cap'],k,Q(ref['self_shift']),Q(row['scale']),a)
+                    p,f,*_=vector_data(row,ref['cap'],Q(row['scale']),a,p,f,c,t,N,A)
                     checked[k0]=a,p,f,k,t
                 signs(q,*checked[k0])
             yield row

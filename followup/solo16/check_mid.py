@@ -61,6 +61,24 @@ def cap_data(cap,k,shift,scale,a):
     assert 0<A<=N
     return p,f*scale,c,T,N,A
 
+def vector_data(row,cap,scale,a,p,f,c,T,N,A):
+    if 'vector' not in row:
+        return p,f,c,T,N,A,Q(0)
+    # Represent b by a coordinate vector for the scaled Gram form.
+    # The self column is Y(1), so b.Y(x) is a polynomial on the sphere.
+    v=list(map(Q,row['vector']))
+    y=gegen(16,cap['d_bv'])
+    assert len(v)==len(y)
+    coeff=[scale*sum(number(g)*s for g,s in zip(r,v,strict=True))
+            for r in cap['G'][0]['entries']]
+    q=sum(x*t for x,t in zip(y,coeff,strict=True))
+    B=sum(x*t for x,t in zip(v,coeff,strict=True))
+    assert B>=0
+    f=scale*polynomial(cap,True,Q(0))[2]+2*q
+    A=1+sum(a)+2*q(1)-B
+    assert 0<A<=N
+    return p,f,c,T,N,A,B
+
 def cap_signs(p,f,c,T,k,h,xs,fees):
     count=positive(f,Q(-1),c)
     half=Q(1,2)
@@ -147,7 +165,8 @@ def check(w):
             alpha,M=Q(row['alpha']),Q(row['M'])
             assert alpha>=0 and M>0
             p,f,c,T,N,A=cap_data(cap,k,shift,scale,a)
-            key=json.dumps([cap,k,str(shift),str(scale),row['a']],sort_keys=True)
+            p,f,c,T,N,A,J=vector_data(row,cap,scale,a,p,f,c,T,N,A)
+            key=json.dumps([cap,k,str(shift),str(scale),row['a'],row.get('vector')],sort_keys=True)
             if key not in seen:
                 if 'cap' in row:check_kernel(cap,exe)
                 else:check_source(cap,16,exe,k,True,shift)
@@ -158,7 +177,7 @@ def check(w):
                 from layer_sign import signs
                 B,eta,norm=signs(row['layer'],a,p,f,k,T)
                 layers.append((T,B,alpha*(2*M*eta-norm)))
-            paid.append((T,k,alpha*(2*M-N+A),-alpha*A))
+            paid.append((T,k,alpha*(2*M-N+A),alpha*(J-A),-alpha*J))
             weight+=alpha
             cost+=alpha*M*M
     s=Q(w['s0'])
@@ -173,7 +192,7 @@ def check(w):
     P=arb_poly(P)
     pieces=0
     for l,u in zip(cuts,cuts[1:]):
-        costs=[entry for T,k,b,d in paid if u<=T for entry in [(b,k),(d,2*k)]]
+        costs=[entry for T,k,b,d,e in paid if u<=T for entry in [(b,k),(d,2*k),(e,3*k)]]
         costs.extend((v,0) for a,b,v in layers if a<=l and u<=b)
         pieces+=interval(P,s,l,u,costs)
     print("Short edges PASS",pieces,flush=True)

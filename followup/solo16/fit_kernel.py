@@ -32,7 +32,8 @@ def fit(cap,k,table,degree=42,margin=8e-6,penalty=0,shift=None,check=True):
     d=max(degree,2*cap['d_bv'])
     print('shift',approx(shift),'power',k,'degree',d,flush=True)
     ref=dict(cap=cap,power=k,self_shift=str(shift),tangent="1")
-    cone=Cone(ref,hd=d)
+    from edge_tensor import BoundaryCone
+    cone=BoundaryCone(ref,hd=d)
     z,c=cone.minimize(bins,approx(h),margin,penalty)
     s=dyad(z[0])
     a=[dyad(max(t,0.)) for t in z[1:]]

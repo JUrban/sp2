@@ -6,6 +6,8 @@
 
 **Incomplete subsets.** [At least 37 of the 40 prescribed neighbors in a nonempty subset suffice at tolerance $10^{-80}$](cross.md) in dimension five. The three omissions may be arbitrary. A separate [explicit argument for the general omission theorem](arbitrary.md) allows 36, 66 or 118 prescribed neighbors in dimensions five, six and seven respectively at tolerance $10^{-3000}$. The explicit defect bounds above are independent of this last argument.
 
+**Five arbitrary omissions.** At zero tolerance in dimension five, [35 prescribed contacts force the entire selected subset into a unique lattice](align5.md). Five omissions already admit a periodic example with **no** injective assignment of all sites to nearest lattice positions. Thus four is optimal for the nearest assignment method. The density question with five omissions remains open.
+
 ## Scope
 
 I reviewed the notes and code under [a11](../a11/README.md) at commit `081c89c`. I found no fatal issue. The following items distinguish a replay from additional independent checks.
@@ -14,6 +16,8 @@ I reviewed the notes and code under [a11](../a11/README.md) at commit `081c89c`.
 * I also wrote [a second graph checker](graph.py) for the regular triangle theorem using Cartesian roots and the Python standard library. The checker verifies the graph inputs, generates all roots under the given simple reflections, checks the spreading and comparison tests, and tests the motif for **every** second root adjacent to a fixed first one. It verifies an annihilating polynomial for the adjacency matrix on a coordinate vector, sufficient on the whole space by verified transitivity. Connectivity gives simplicity of the top eigenvalue. Only spectral inequalities are needed.
 * For the boundary estimate, fix an unordered triple $F$ of regular contacts and a triple $Z$ outside their closed neighborhoods. Every point of $N[F]\cap N[Z]$ is in the external boundary of any admissible set $T$ of regular contacts satisfying $F\subseteq T$ and $N[T]\cap Z=\varnothing$. Join $N[F]\setminus(N[Z]\cup F)$ to $N[Z]\setminus(N[F]\cup Z)$ by vertex-disjoint paths with interiors outside both closed neighborhoods. Each path supplies an additional distinct boundary vertex by crossing from $T$ to its exterior, or by starting outside $T$. The checker validates the actual paths, including disjointness. It groups unordered $F$ containing a fixed vertex by reflections fixing that vertex, then tries every $Z$ without further symmetry reduction. The counts in [the log](graph.log) are 10,653, 66,101 and 500,214 tests. All give at least $18,34,56$ boundary vertices respectively.
 * The optional [five-dimensional obstruction check](triangle.py) counts absolute coordinate types and contact degrees directly. The proof in [triangle.md](triangle.md) requires no machine verification.
+
+See also [the separate review of our density argument](../a47/stars/README.md) through commit `1f476d0`.
 
 ## Analytic checks
 
@@ -35,6 +39,8 @@ venv/bin/python sprint/a48/cross.py
 venv/bin/python sprint/a48/propagate.py
 venv/bin/python sprint/a48/exceptional.py
 venv/bin/python sprint/a48/sources.py
+venv/bin/python sprint/a48/align5.py
+venv/bin/python sprint/a48/nearest5.py
 venv/bin/python sprint/a48/margins.py
 venv/bin/python sprint/a48/graph.py
 for check in sharp gaps rigid extension triangle

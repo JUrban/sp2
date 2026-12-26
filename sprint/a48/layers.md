@@ -52,6 +52,6 @@ $$
  1&-1&-1&1
  \end{pmatrix}
 $$
-preserves the roots of $D_4$ and carries $a$ to $b$. Thus the packing has separation $\sqrt2$ and number density $1/2$. Its periods include $D_4$ horizontally and the translation by $m(a+b)$ horizontally and $2m$ vertically. A change of increment gives contact vectors $(a,1),(-b,-1)$ or $(b,1),(-a,-1)$ of pairing $-3/2$. This precludes lattice equality. At every site the own layer and the layer above supply $24+8=32$ prescribed contacts. Saturation follows since $D_4$ has covering radius one. Indeed rounding to the nearest integer vector and if necessary changing a coordinate of largest residual magnitude $t\le1/2$ to fix parity gives squared error at most $4t^2+1-2t\le1$.
+preserves the roots of $D_4$ and carries $a$ to $b$. Thus the packing has separation $\sqrt2$ and number density $1/2$. Its periods include $D_4$ horizontally and the translation by $m(a+b)$ horizontally and $2m$ vertically. A change of increment gives contact vectors $(a,1),(-b,-1)$ or $(b,1),(-a,-1)$ of pairing $-3/2$. This precludes lattice equality. At every site its layer and the layer above supply $24+8=32$ prescribed contacts. Saturation follows since $D_4$ has covering radius one. Indeed rounding to the nearest integer vector and if necessary changing a coordinate of largest residual magnitude $t\le1/2$ to fix parity gives squared error at most $4t^2+1-2t\le1$.
 
 Consequently any omission bound implying both density and periodic uniqueness is at most $7,15,26$ respectively. The sufficient allowances of $4,6,8$ leave a gap.

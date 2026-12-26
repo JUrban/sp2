@@ -49,6 +49,8 @@ Each component of selected steps now lies in a single lattice. Inside its lattic
 
 At any lattice vacancy relative to this component consider its occupied shell labels. They induce minimum graph degree eight because each occupied neighbor already lacks the vacancy. An adjacent pair has just five common graph neighbors, so at least $8+8-5=11$ shell labels are occupied. Each occupied site accounts for at most five vacancies. Counting incidences in balls with the fixed-width boundary error shows that each component has lower number density at least $(11/16)/2$. Two components would give lower number density at least $11/16$, exceeding the [integration bound](cross.md) $7/(2\operatorname{vol}(B_1))=105/(16\pi^2)$. This proves the theorem.
 
+The common lattice containing $A$ is unique. Any other such lattice would also give an admissible star at every site of $A$ since all pairs at distance $\sqrt2$ have root differences in either lattice. Use its star at one site and the original choices at all other sites. Agreement just proved identifies the root systems, and a common site fixes the translation modulo that lattice.
+
 Run `venv/bin/python sprint/a48/align5.py` from the repository root with assertions and pplpy. See the [recorded output](align5.log).
 
 ## What happens to nearest assignments
@@ -59,9 +61,9 @@ Delete the following 19 sites of $D_5$ and insert the pair $\pm3e_1/4$.
 $$
  \{0,\pm2e_1\}\ \cup\ \{\pm e_1\pm e_j:2\le j\le 5\}.
 $$
-The inserted pair has separation $3/2$. Every other lattice position of norm at least two apart from $\pm2e_1$ has either absolute first coordinate at most one, giving squared distance at least $4+9/16-3/2>2$ from the pair, or squared norm at least six. In the latter case the triangle inequality suffices. The undeleted roots are perpendicular to $e_1$, so also give separation. Both inserted sites have **the same unique nearest lattice position**, the origin. Indeed the squared distances to roots are at least $2+9/16-3/2>9/16$, and all longer nonzero lattice vectors give distance at least $2-3/4$.
+The inserted pair has separation $3/2$. Any undeleted lattice position of norm at least two has either absolute first coordinate at most one, giving squared distance at least $4+9/16-3/2>2$ from the pair, or squared norm at least six. In the latter case the triangle inequality suffices. The undeleted roots are perpendicular to $e_1$, so also give separation. Both inserted sites have **the same unique nearest lattice position**, the origin. Indeed the squared distances to roots are at least $2+9/16-3/2>9/16$, and all longer nonzero lattice vectors give distance at least $2-3/4$.
 
-Let $A$ be the remaining lattice sites. In the sumsets of the displayed deletion and the 40 roots, the counts outside the deletion of multiplicities $1,2,3,5$ are $128,8,112,24$ respectively and no others occur. This is the [short enumeration](nearest5.py), with [recorded output](nearest5.log). Hence every site of $A$ loses at most five prescribed neighbors. Repeating at periods $20\mathbb Z^5$ keeps changes disjoint and the same count. The construction has density strictly below $1/2$ and does not disprove the upper density or equality claim at five omissions.
+Let $A$ be the remaining lattice sites. In the sumsets of the displayed deletion and the 40 roots, the counts outside the deletion of multiplicities $1,2,3,5$ are $128,8,112,24$ respectively and no others occur. Run `venv/bin/python sprint/a48/nearest5.py` for the [short enumeration](nearest5.py) and [recorded output](nearest5.log). Hence every site of $A$ loses at most five prescribed neighbors. Repeating at periods $20\mathbb Z^5$ keeps changes disjoint and the same count. The construction has density strictly below $1/2$ and does not disprove the upper density or equality claim at five omissions. If saturation is desired, insert further sites until maximal on the compact period torus and lift. Disjoint balls force termination. Keeping $A$ unchanged preserves the obstruction.
 
 ## Qualitative stability of the common charts
 

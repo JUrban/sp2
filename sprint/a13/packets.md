@@ -25,9 +25,10 @@ $$
 $$
 For $0<c\le.56$ one has $J>2$ and
 $$
- \frac{c(1-c)}{4us^3}=\frac{1+s}{2c(1+c)(1-c^2)}>1.5.
+ \frac{c(1-c)}{2us^3}=\frac{c(1-c)(1+s)}{c^2(1-c^2)}
+ =\frac{1+s}{c(1+c)}>2.
 $$
-The denominator increases on this range by differentiation. Evaluating $B(.72)<.684$ finishes the check.
+Both lower bounds follow by evaluating at $.56$ since $s$ decreases with $c$. Hence $LB'(L)>4uJ>2u(1+J)\ge B(L)$. For $c=0$ the rate is zero. Evaluating $B(.72)<.684$ finishes the check. This uses the [corrected entropy ratio from Astra 22](../a22/README.md#correction-to-the-short-distance-count).
 
 In particular for $C\ge .957$ and all sufficiently large $n$ we have the uniform bound
 $$
@@ -70,7 +71,7 @@ Combining, $\|H\|^2\le16 M^3 N\ell^{-m}$. The unchanged bounds $\|F\|^2\le 2MN\e
 
 The same bound holds directly in operator norm. This short argument also applies to the lead argument at $D\ge2+\sqrt5$ with constant $2$ and no separation condition. It gives an alternative to [the dyadic decomposition](../a04/weighted.md).
 
-Write $A_z=(K_z(X_i-X_j))_{ij}$. For arbitrary complex $u$, put $v=A_z u$. Insert coefficients $|v_j|^2$ into $F$, and multiply $c_{ik}$ by $u_i\overline{u_k}$ or its conjugate in $H$, choosing the sign so the overlap gives $|v_j|^2$ before multiplication by the weight of $F$. Thus
+Write $A_z=(K_z(X_i-X_j))_{ij}$. For arbitrary complex $u$, put $v=A_z u$. Insert coefficients $|v_j|^2$ into $F$, and multiply $c_{ik}$ by $\overline{u_i}u_k$ in $H$. The phase in $\int H\overline F$ is $+\pi i b(\|X_i-X_j\|^2-\|X_k-X_j\|^2)$, so the overlap gives $|v_j|^2$ before multiplication by the weight of $F$. Thus
 $$
  (2a)^m\|v\|_4^4=\langle H,F\rangle,\qquad
  \|F\|^2\le 2M\ell^{-m}\|v\|_4^4,\qquad

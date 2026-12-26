@@ -10,8 +10,11 @@ def show(label, value):
 c = A('.56')
 s = (1-c*c).sqrt()
 assert ((1+s)/(1-s)).log() > 2
-assert (1+s)/(2*c*(1+c)*(1-c*c)) > A('1.5')
-assert 1+2*c-3*c*c-4*c**3 > 0
+u = (1-s)/(2*s)
+ratio = c*(1-c)/(2*u*s**3)
+show("Entropy ratio at .56", ratio)
+assert ratio > 2 and (1+s)/(c*(1+c)) > 2
+assert ratio.overlaps((1+s)/(c*(1+c)))
 c = 1-A('.318')/A('.72')
 u = (1/(1-c*c).sqrt()-1)/2
 B = 2*((1+u)*(1+u).log()-u*u.log())

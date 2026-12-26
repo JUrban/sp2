@@ -2,7 +2,7 @@
 
 I found no correctness issue in the graph, radial tests, or interpolation
 for the [Astra 35 certificates](../../a35/README.md) at commit
-`5cc6d55`. The two independent scripts here test inputs and representative
+`37322d3`. The two independent scripts here test inputs and representative
 bounds. A full numerical replay is separate.
 
 ## Analytic checks
@@ -73,8 +73,8 @@ strict Arb comparison against the printed endpoint. The proposals use
 floating point but the certificates start from the resulting integers.
 
 I checked that the supplied cutoffs $T$ are integers. This matters since
-radial.py forms $T^2$ and $(T+1)^2$ before promotion to Arb. I suggested
-an explicit type check for future records. The saved decimals for the
+radial.py forms $T^2$ and $(T+1)^2$ before promotion to Arb. The verifier now has
+an explicit integer type check. The saved decimals for the
 block proof data, singleton endpoints and radial displacements are strings.
 
 [inputs.py](inputs.py) checks the block ranges and input conventions,
@@ -99,3 +99,25 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 taskset -c 6 venv/bin/python -B sprint/a34/a35/inputs.py
 taskset -c 6 venv/bin/python -B sprint/a34/a35/direct.py
 ```
+
+## Later interpolation revision
+
+I rechecked the transition from `5cc6d55` to `37322d3`. The latter
+uses logarithmic cost interpolation also in the radial blocks.
+Its angular estimates remain affine in the original dimension variable.
+The stored last interval encloses $(\max\sum_i u_i+9)/(l-7)^2$.
+The new scalar test thus implies the cost convexity threshold, including
+the two-row case with $m=0$.
+
+The [general pair-count identity](../../a35/longer.md) also checks out.
+In the infinite series for $t>1$, the omitted tail for row $i$ reduces
+by geometric summation to the finite harmonic shifts after subtracting
+the lower-index terms. For a fixed negative sum $-k$, each missing
+negative integer $-h$ can destroy at most one unordered pair with that
+sum, and then $h<k$. Missing negative partners of newly added integers
+have $h\ge k$, so the two counts use disjoint removals. This proves
+nonnegative multiplicities. Moving all rows upward can only increase
+the number of pair sums above a threshold. The resulting sorted
+matching therefore controls the dimension quotient even with the
+stabilizer shift of $-1$. The numerical sample in direct.log is the
+one recomputed after this revision.

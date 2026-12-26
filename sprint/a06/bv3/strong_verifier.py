@@ -41,7 +41,7 @@ def compile_checker(dest):
     subprocess.run(['cc','-O3','-std=c11','-ffp-contract=off','-fno-fast-math',
                     src,'-lm','-o',dest],check=True)
 
-def cap(w,n,exe):
+def cap(w,n,exe,power=0):
     scale,a=Q(1),None
     if 'source' in w or 'base' in w:
         scale=Q(w['scale'])
@@ -57,13 +57,26 @@ def cap(w,n,exe):
             and f' dim={n} ' in s and 'exact_rational_ldlt_pd=PASS' in s
             and '3d_domain_T_le_0=PASS' in s),s+result.stderr
     print(s.splitlines()[1],s.splitlines()[2],sep='\n',flush=True)
-    tau,upper=check_pair(w,scale,a)
+    if power:
+        assert scale==1 and a is None
+        from weighted import weighted_pair
+        tau,upper=weighted_pair(w,power)
+    else:
+        tau,upper=check_pair(w,scale,a)
     return tau,Q((upper*10**6).ceil(),10**6)
 
 def verify(n,exe):
     w=json.loads((HERE/f'certificates/d{n}.json').read_text())
     assert w['n']==n and not w.get('extra')
-    constraints=[cap(x,n,exe) for x in w['caps']]
+    if 'powers' in w:
+        sys.path.insert(0,str(HERE.parents[1]/'a19/bv3'))
+        from weighted import radial as check_radial
+        assert not w['prior_counts'] and len(w['caps'])==len(w['powers'])
+        assert all(type(k) is int and k>=0 for k in w['powers'])
+        constraints=[(*cap(x,n,exe,k),k) for x,k in zip(w['caps'],w['powers'])]
+    else:
+        check_radial=radial
+        constraints=[cap(x,n,exe) for x in w['caps']]
     if w['prior_counts']:
         validate([n])
         constraints.extend(counts(n))
@@ -71,7 +84,7 @@ def verify(n,exe):
     print('degree bounds',constraints,flush=True)
     model=angular(w)
     ctx.prec=768
-    den,pairs=radial(w,model,constraints)
+    den,pairs=check_radial(w,model,constraints)
     old=ref.read(A09/f'certificates/d{n}.json')
     upper=ref.rational(w['upper'])
     assert 0<den<arb(upper) and upper<ref.rational(old['upper'])

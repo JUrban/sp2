@@ -119,5 +119,6 @@ def triple_input(w):
     b=w['b']
     a,d,e=[number(b[k]) for k in ('b00','b01','b11')]
     assert a>=0 and e>=0 and a*e>=d*d
-    f=dict(b,b00=[float(2**58).hex(),float(0).hex()],b01=[float(-2).hex(),float(0).hex()])
+    shift=-256 if e>=Q(1,2**41) else (-32 if e>=Q(1,2**47) else -2)
+    f=dict(b,b00=[float(2**58).hex(),float(0).hex()],b01=[float(shift).hex(),float(0).hex()])
     return json.dumps(dict(w,b=f),separators=(',',':'))+'\n'

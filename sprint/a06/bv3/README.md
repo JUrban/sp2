@@ -54,3 +54,13 @@ Example search commands in this directory, after compilation above, using NumPy,
 ~~~
 
 These are numerical searches. Different starts and roundoff can change convergence. Each stored witness is sufficient for replay.
+
+## Power-weighted allowances
+
+A witness with a **powers** field instead uses [the weighted BV3 proof from a19](../../a19/bv3/README.md). Independently retain incident neighbors with probability $a^{-k}$ at squared distance $a$ below the cutoff. The expected ordered pair sum then uses products of the two weights. In a triangle of squared sides $a,b,d$, cyclic summation gives the common positive factor $2(abd)^{-k}$ times
+$$
+ a^k p(x_a)+b^k p(x_b)+d^k p(x_d),
+$$
+where $x_a$ is the cosine opposite the side of squared length $a$. The [weighted pair verifier](../../a19/bv3/weighted.py) checks this sum is nonpositive using the [integer triangle test](../../a19/bv3/triangle.py) for small positive powers or the derivative criterion in the same proof for larger powers. Jensen's inequality for the square of the retained degree and Cauchy–Schwarz bound the average weighted degree by $N$. The radial allowance at $a<T_i$ for cost $C_i$ becomes $C_i a^{-k_i}/\widehat N_i$. The corresponding radial checker is also imported from a19. These records embed the scaled matrices and coefficients directly.
+
+For the auxiliary C input, the checker uses $b_{00}=2^{58}$ and a negative $b_{01}$ chosen according to $b_{11}$. This only facilitates the unrelated one-dimensional test, and the original $B$ is checked independently. The [a19 search](../../a19/bv3/search_weighted.sh) can also be used from a separate copy of the a19 directory at the same depth in the tree. Some numerical starts use extra separating points as in [exchange.py](exchange.py).

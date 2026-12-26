@@ -1,4 +1,4 @@
-[Sharp single-edge criterion](wedges.md) · [Directed checker](check.py)
+[Sharp single-edge criterion](wedges.md) · [Directed checker](check.py) · [Optimal triangle obstruction](triangle.md)
 
 # The first obstruction to local coloring for planar D7 fibers
 

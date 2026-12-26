@@ -13,6 +13,7 @@ def endpoint(gain):
     delta=2*V*rhs/(L+(L**2+4*H*rhs).sqrt())
     print('volume gain',gain,'millionths, density',delta)
     if gain==440:assert delta<Q(316164467986471,10**15)
+    return delta
 if __name__=='__main__':
     check_data()
     radial.check()

@@ -35,7 +35,7 @@ def charge(j,c,allowed):
     positive(b*E-p(t)-tail)
 def minimum(v,r,B):
     return 10**6*(r-dot(v,B.inv()))/6
-def check():
+def floors():
     m=Ms[0]
     spot=Mat([[m[i,j] for j in range(7)] for i in range(7)])
     v=[m[i,7] for i in range(7)]
@@ -44,10 +44,13 @@ def check():
     print('angular per anchor',list(map(float,gains)))
     floors=[Q(i,1000) for i in [116,118,14]]
     assert min(u-v for u,v in zip(gains,floors))>0
+    return floors
+def check():
+    weights=floors()
     slope=Q(91,10)
     c=[Q(i,10**14) for i in [-953260357, -5004172, -948390, -15311129, -792961186, 203518136, 40619811, -31884196, -159514261, 154013326, -12067328, 7384652, -6614351, -5572115]]
     for j in range(4):
-        charge(j,c,sum(floors[j:],Q(0))+(slope if j<3 else 0))
+        charge(j,c,sum(weights[j:],Q(0))+(slope if j<3 else 0))
     C=10**6*(theta-dot([a-b for a,b in zip(z,c)],As[0].inv())/2)
     print('radial intercept',float(C))
     gain=min(C-k*slope+Q(comb(k,3),1000) for k in range(415))

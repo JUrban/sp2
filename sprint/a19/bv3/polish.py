@@ -60,7 +60,7 @@ def solve(seed,out,tm=2e-7,pm=1e-5,steps=25):
     data=np.load(seed)
     n,d,kmax=map(int,(data['n'],data['d'],data['kmax']))
     c=float(data['c'])
-    b=BV(n,d,c,kmax,.001,tm,pm)
+    b=BV(n,d,c,kmax,.001,tm,pm,bool(data.get("weighted",False)))
     tx,px,z=data['tx'],data['px'],data['z']
     K=pack(b,z)
     for it in range(steps):
@@ -74,9 +74,9 @@ def solve(seed,out,tm=2e-7,pm=1e-5,steps=25):
         tr=T@z; pa=P@z+1
         print(n,it,len(tx),len(px),'objective',round(b.q@z+1,6),'max',tr.max(),pa.max(),'time',round(time.time()-st,1),flush=True)
         if tr.max()<-tm*.1 and pa.max()<-pm*.1:
-            np.savez(out,n=n,d=d,c=c,kmax=kmax,K=K,z=z,tx=tx,px=px)
+            np.savez(out,weighted=b.weighted,n=n,d=d,c=c,kmax=kmax,K=K,z=z,tx=tx,px=px)
             w=export(out+'.npz',out+'.json')
-            check_pair(w)
+            b.check(w)
             Path(out+".tmp").write_text(triple_input(w))
             test=subprocess.run([HERE/"bv3","--cert",out+".tmp"],capture_output=True,text=True)
             print(test.stdout.strip(),flush=True)
@@ -93,7 +93,7 @@ def solve(seed,out,tm=2e-7,pm=1e-5,steps=25):
         z,m,residual=correct(b,z,A,y)
         K=pack(b,z)
         print('active',m,'residual',residual,flush=True)
-        np.savez(out,n=n,d=d,c=c,kmax=kmax,K=K,z=z,tx=tx,px=px)
+        np.savez(out,weighted=b.weighted,n=n,d=d,c=c,kmax=kmax,K=K,z=z,tx=tx,px=px)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()

@@ -24,7 +24,8 @@ def mesh(c,m):
     return np.unique(np.stack(np.broadcast_arrays(u[ok,None],v[ok,None],w),axis=2).reshape(-1,3),axis=0)
 
 class BV:
-    def __init__(self,n,d,c,kmax,reg,tm,pm):
+    def __init__(self,n,d,c,kmax,reg,tm,pm,weighted=False,trim=0):
+        self.weighted,self.trim=weighted,trim
         self.n,self.d,self.c,self.kmax,self.reg=n,d,c,min(kmax,d),reg
         self.tm,self.pm=tm,pm
         self.blocks=[]
@@ -97,7 +98,14 @@ class BV:
         r[:,:2*self.d]=eval_gegenbauer(a,(self.n-2)/2,x[:,None])/eval_gegenbauer(a,(self.n-2)/2,1)
         return r
 
+    def check(self,w):
+        if self.weighted:
+            from weighted import weighted_pair
+            return weighted_pair(w,80)
+        return check_pair(w)
+
     def cyc(self):
+        if self.weighted: return self.pair(np.array([.5]))
         T=.5/(1-self.c)
         x=np.linspace(1,T,9)
         u,v=np.triu_indices(len(x))
@@ -170,7 +178,12 @@ class BV:
         px=np.linspace(-1,.5,2*self.d+7)
         if seed:
             a=np.load(seed)
-            tx,px=np.vstack([tx,a["tx"]]),np.unique(np.r_[px,a["px"]])
+            ax=a['tx']
+            if self.trim:
+                ax=ax[::max(1,len(ax)//(self.trim//2))]
+            if self.c>float(a['c']):
+                ax=np.cos(np.arccos(ax.clip(-1,float(a['c'])))*np.arccos(self.c)/np.arccos(float(a['c'])))
+            tx,px=np.vstack([tx,ax]),np.unique(np.r_[px,a["px"]])
         for it in range(steps):
             z,K,y=self.solve(tx,px)
             v=self.eval_pair@z+1
@@ -181,11 +194,14 @@ class BV:
             new=self.peaks(K,z,180)
             vmax=self.scan(K,new).max(initial=-1)
             print(it,'new',len(new),vmax,'pairs',len(x),vo,'total',round(time.time()-start,1),flush=True)
-            tx=np.unique(np.vstack([tx[y>2e-6],new]),axis=0)
-            np.savez(out,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
+            idx=np.flatnonzero(y>2e-6)
+            if self.trim and len(idx)>self.trim:
+                idx=idx[np.argsort(y[idx])[-self.trim:]]
+            tx=np.unique(np.vstack([tx[idx],new]),axis=0)
+            np.savez(out,weighted=self.weighted,n=self.n,d=self.d,c=self.c,kmax=self.kmax,K=K,z=z,tx=tx,px=px)
             if vmax<-self.tm*.03 and vo<-self.pm*.5:
                 w=export(out+'.npz',out+'.json')
-                check_pair(w)
+                self.check(w)
                 Path(out+".tmp").write_text(triple_input(w))
                 test=subprocess.run([HERE/"bv3","--cert",out+".tmp"],capture_output=True,text=True)
                 print(test.stdout.strip(),flush=True)
@@ -209,6 +225,8 @@ if __name__=="__main__":
     p.add_argument('--pm',type=float,default=2e-5)
     p.add_argument('--steps',type=int,default=40)
     p.add_argument('--seed')
+    p.add_argument('--weighted',action='store_true')
+    p.add_argument('--trim',type=int,default=0)
     args=vars(p.parse_args())
     call=[args.pop(k) for k in ('out','seed','steps')]
     BV(**args).run(*call)

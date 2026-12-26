@@ -82,3 +82,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 5 venv/bin/python sprint/a09
 ~~~
 
 For fixed angular blocks and profile, [amplitude.py](amplitude.py) explores a finite grid of amplitudes by adding columns to the radial LP. On either shell the pair allowance is concave in the amplitude, so using the cost-weighted mean amplitude preserves feasibility in exact arithmetic. Final verification uses the exported rational parameters. As in the original search, only the proof witnesses and their inputs are needed to verify the result.
+
+## Provenance
+
+The short profile seeds, previous kernel data, Laguerre evaluation, HiGHS wrapper, and several continuous sign routines come from Alexey Kravatskiy's [pinned SpherePackings research tree](https://github.com/alexlegeartis/SpherePackings/tree/2c4de7105a1fe291f46628212d1147f56e9aba82/research). The sampled mixed angular constraints extend the [contact layer search](https://github.com/alexlegeartis/SpherePackings/blob/2c4de7105a1fe291f46628212d1147f56e9aba82/research/contact_layers_20261225/search.py). The multi-column exchange in `mixture.py` adapts its [nested radial search](https://github.com/alexlegeartis/SpherePackings/blob/2c4de7105a1fe291f46628212d1147f56e9aba82/research/nested_counts_37_20261225/search.py). The spherical verifier and its inputs are described in [bounds](../../bounds/README.md).

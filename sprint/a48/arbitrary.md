@@ -20,7 +20,11 @@ Here are details justifying the needed quantitative version of the earlier extra
 $$
  \|w\|^2\ge2-20\rho,\qquad D=Z(w)\subseteq\{\text{omitted labels}\}
 $$
-by separation from the selected neighbors. Fold into the dominant chamber and use the polytope $Q_D$ of the earlier proof. Put $\mu=10^{-8}$. The checker enumerates all these upward closed $D$ of size at most $k$. All relevant contact polytopes below have vertices of norm at most ten, and all strictly negative vertex differences $\|v\|^2-2$ used for exclusion have magnitude at least $\mu$.
+by separation from the selected neighbors. Indeed for any selected ideal root $r$, $\|y-r\|\ge\sqrt2-\xi$ since $y$ is exceptional, so
+$$
+ \langle y,r\rangle\le\|y\|^2/2+\sqrt2\xi\le1+3\sqrt2\rho+2\rho^2<1+5\rho.
+$$
+Fold into the dominant chamber and use the polytope $Q_D$ of the earlier proof. Put $\mu=10^{-8}$. The checker enumerates all these upward closed $D$ of size at most $k$. All relevant contact polytopes below have vertices of norm at most ten, and all strictly negative vertex differences $\|v\|^2-2$ used for exclusion have magnitude at least $\mu$.
 
 * If the vertices of $Q_D$ have squared norm at most two, one vertex $z$ has squared norm exactly two and distance at most $\sqrt{20\rho}$ from $w$. Indeed the barycentric mean of $2-\|v\|^2+\|v-w\|^2$ is $2-\|w\|^2$. The vertex cannot be a root. Use $D'=Z(z)\subseteq D$ as the assigned violation set. The checker verifies this set survives the earlier exact contact test, and that each violated pairing at $z$ is at least $1+\mu$.
 * Otherwise put $D'=D$, also a surviving set. Every seven-dimensional case of size six is of the first kind, with all six pairings at $z$ equal to $3/2$.

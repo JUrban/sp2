@@ -6,7 +6,7 @@ from fit import A09,HERE,rd,kernel,F,Q,angular,ref,ctx,arb
 from compact_profiles_20261212 import search as compact
 from weighted import radial,augment
 from strong_verifier import cap
-from certificate import dyad,number,polynomial,X
+from certificate import dyad,number,polynomial,X,positive
 from export import encode
 from shrink import Shrink
 from decimal import Decimal as D, ROUND_CEILING
@@ -187,7 +187,14 @@ def generate(n,files,points,margin,mode,correction=False,shift=Q(0)):
         for c in sorted(set(points)):
             if c>m.c: continue
             for weighted in ([False,True] if mode=='mixed' else [mode=='weighted']):
-                z=m.solve(.5 if weighted else c)
+                for slack in (1e-6,1e-5,1e-4):
+                    z=m.solve(.5 if weighted else c,margin=slack)
+                    trial=candidate(m,c,z,1e-14)
+                    try:
+                        positive(-polynomial(trial)[0],Q(-1),Q(1,2))
+                        break
+                    except AssertionError:
+                        print('pair polynomial needs more slack',n,c,slack,flush=True)
                 N=z@m.obj
                 key=c,weighted
                 if key not in candidates or candidates[key][0]>N:

@@ -92,7 +92,8 @@ def evaluate(record,geometry=False):
     P,H=base.polynomials(n,z)
     assert P(0)>0 and H(0)>0
     if n==51:
-        raise ValueError('special case')
+        density,_,_,_,pairs=power51.evaluate(record,base)
+        return density,triangles,0,pairs
     C=Q(record['C'])
     t=Q(record['amplitude'])
     assert C>0 and t>0

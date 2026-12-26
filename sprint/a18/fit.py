@@ -5,23 +5,15 @@ from pathlib import Path
 import numpy as np
 from flint import arb, arb_mat, fmpq as Q, ctx
 from scipy.special import roots_genlaguerre
-from scipy.linalg import qr
+from scipy.linalg import qr, solve_triangular
 import highspy
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0,str(ROOT / 'far'))
 sys.path.insert(0,str(ROOT / 'high'))
 sys.path.insert(0,str(ROOT))
-import certify
-from high import verify as high
+from check import source_data, previous, power51
 
-def get_source(n):
-    directory='high' if n<=96 else 'beyond' if n<=128 else 'far'
-    return json.loads((ROOT/directory/'certificates'/f'd{n}.json').read_text())
-
-def previous():
-    with (ROOT/'results.csv').open() as f:
-        return {int(row['dimension']): row['density_strict_upper'] for row in csv.DictReader(f)}
 
 def fejer(n,d,wall):
     """Maximize weighted Vandermonde by Newton, optionally fixing left endpoint."""
@@ -73,13 +65,16 @@ class Projector:
                 q.append([v*weight*(-1 if side and i%2==0 else 1) for i,v in enumerate(vector(n,d,x))])
         q.extend([[arb(1/unit)]*(d+1),[arb(-1)**i for i in range(d+1)]])
         a=arb_mat(q)
-        g=a.transpose()*a
+        # Random compression preserves the column space, at high precision.
+        rng=np.random.default_rng(n*1000+d)
+        R=arb_mat(rng.integers(0,2,(d+1,len(q))).tolist())
         t1=now()
-        proj=a*g.inv()*a.transpose()
+        self.converter=(R*a).inv()
         t2=now()
-        _,_,piv=qr(floats(proj),pivoting=True,mode="economic")
-        self.converter=arb_mat([q[i] for i in piv[:d+1]]).inv()
-        transformed=floats(a*self.converter)
+        raw=floats(a*self.converter)
+        orthogonal,triangular=qr(raw,mode='economic')
+        self.rotation=solve_triangular(triangular,np.eye(d+1))
+        transformed=raw@self.rotation
         self.initial=transformed[:-2].reshape(2,d+1,d+1)
         self.objective=transformed[-2]
         self.normalization=transformed[-1]
@@ -109,7 +104,7 @@ class Projector:
             precise=raw*self.converter
             for i,row in zip(np.flatnonzero(bad),precise.tolist()):
                 scale=max(map(abs,row))
-                result[i]=[float(v/scale) for v in row]
+                result[i]=np.array([float(v/scale) for v in row])@self.rotation
                 logfactor[i]=float(scale.log())
         return result,logfactor
 
@@ -119,85 +114,110 @@ def rat(x):
 def ff(x):
     return float(Fraction(x))
 
-def profile_cap(n,source):
-    profile=source if n>96 else high.kernel(n,source)
+def profile_cap(n,profile):
+    if n==51:
+        source=power51.frozen()
+        weight=Q(profile['kernel_weight'])
+        y=power51.Matrix([[Q(v)] for v in profile['origin']])
+        c0=power51.Matrix([list(map(Q,row)) for row in source['B'][0]])
+        power_cost=(y.transpose()*c0.inv()*y)[0,0]/weight
+        q=float(Q(source['q']))
+        yy=np.array(list(map(ff,profile['origin'])))
+        matrix=sum(ff(c)*np.array([list(map(ff,row)) for row in B]) for c,B in zip(source['co'],source['B']))
+        matrix*=float(weight)/q**2
+        def cap(v):
+            beta=np.maximum(0,(19-13*v)/6)
+            features=beta[:,None]**np.array(source['powers'])
+            return -2*(features@yy)/q/float(power_cost),((features@matrix)*features).sum(axis=1)/float(power_cost)
+        return np.linspace(0,6/13,25),cap,power_cost
     c,x,f=[np.array(list(map(ff,profile[key]))) for key in ('gegenbauer','knots','phi')]
     split=profile.get('split',len(x))
-    def cap(v,amplitude):
-        h=amplitude*np.exp(-np.interp(v-1,x,f))
-        g=h*(2-h)
+    def cap(v):
+        h=np.exp(-np.interp(v-1,x,f))
+        h=np.where(v-1>=x[-1]-1e-10,0,h)
+        a,b=2*h/c.sum(),h*h/c.sum()
         if split<len(x):
-            outer=h*(2*ff(profile['w'][0])-ff(profile['k'])**2*h)
-            g=np.where(v-1>x[split]+1e-10,outer,np.where(v-1>x[split]-1e-10,np.minimum(g,outer),g))
-        return np.where(v-1>=x[-1]-1e-10,0,g/c.sum())
-    return x,cap
+            outer=v-1>x[split]+1e-10
+            a=np.where(outer,a*ff(profile['w'][0]),a)
+            b=np.where(outer,b*ff(profile['k'])**2,b)
+        return a,b
+    return x,cap,None
 
 class Model:
     def __init__(self,P,margin,algorithm="simplex"):
         solver=highspy.Highs()
-        size=P.d+2
+        size=P.d+4
         columns=np.arange(size,dtype=np.int32)
         for key,value in {
             'output_flag':False,'threads':1,'presolve':'off','solver':algorithm,
             'run_crossover':'off','small_matrix_value':1e-12,
-            'dual_feasibility_tolerance':1e-10,'primal_feasibility_tolerance':1e-10,
+            'dual_feasibility_tolerance':1e-9,'primal_feasibility_tolerance':3e-10,
         }.items():
             solver.setOptionValue(key,value)
-        solver.addVars(size,np.r_[np.full(size-1,-100.),0.],np.full(size,100.))
-        solver.changeColsCost(size,columns,np.r_[P.objective,1.])
-        solver.addRow(1.,1.,size-1,columns[:-1],P.normalization)
-        solver.addRow(1e-10,math.inf,size-1,columns[:-1],P.objective)
+        solver.addVars(size,np.r_[np.full(size-3,-100.),0.,0.,0.],np.full(size,100.))
+        solver.changeColsCost(size,columns,np.r_[P.objective,0.,0.,1.])
+        solver.addRow(1.,1.,size-3,columns[:-3],P.normalization)
+        solver.addRow(1e-10,math.inf,size-3,columns[:-3],P.objective)
         self.solver=solver; self.columns=columns; self.margin=margin
+
+        for t in np.linspace(.5,2.,21):
+            self.tangent(1/t)
+
+    def tangent(self,r):
+        self.solver.addRow(-math.inf,0.,3,self.columns[-3:],np.array([2*r,-r*r,-1.]))
 
     def update(self,rows):
         m,size=rows.shape
         solver=self.solver
-        solver.addRows(m,np.full(m,-np.inf),np.full(m,-self.margin),m*size,
+        if m: solver.addRows(m,np.full(m,-np.inf),np.full(m,-self.margin),m*size,
                        np.arange(0,m*size,size,dtype=np.int32), np.tile(self.columns,m),rows.ravel())
         solver.run()
         if solver.getModelStatus()!=highspy.HighsModelStatus.kOptimal:
             raise ValueError(solver.getModelStatus())
         solution=solver.getSolution()
         stale=(2+np.flatnonzero(np.asarray(solution.row_value)[2:] < -max(1e-5,100*self.margin))).astype(np.int32)
+        model=solver.getLp()
+        stale=stale[np.array(model.row_upper_)[stale]<0.]
         solver.deleteRows(len(stale),stale)
         return np.array(solution.col_value)
 
-def fit(n,d,s,amplitude=1.,margin=1e-8,debug=False):
-    ctx.prec=448
-    source=get_source(n)
+def fit(n,d,s,margin=2e-8,debug=False):
+    ctx.prec=240
+    source=source_data(n)
     upper=float(previous()[n])
     unit=upper*math.exp(math.lgamma(1+n/2)-n/2*math.log(s/8))
     P=Projector(n,d,s,unit,debug)
-    x,cap=profile_cap(n,source)
+    x,cap,power_cost=profile_cap(n,source)
     edges=(x+1)*s
     def rows(points):
-        both=np.empty((len(points),d+2))
+        both=np.zeros((len(points),d+4))
         for side,mask in enumerate((points>=s-1e-5,points<s-1e-5)):
             pts=abs(points[mask])
             result,logratio=P.evaluate(pts,side)
-            both[mask,:-1]=result
+            both[mask,:-3]=result
             if side==0:
                 v=pts/s
-                w=cap(v,amplitude)
+                a,b=cap(v)
                 y=np.zeros(len(v))
-                ok=w>0
-                y[ok]=unit*np.exp(pts[ok]/2-logratio[ok])*w[ok]
-                both[mask,-1]=-y
-            else:
-                both[mask,-1]=0.
+                ok=(a!=0)|(b!=0)
+                y[ok]=unit*np.exp(pts[ok]/2-logratio[ok])
+                both[mask,-3]=-y*a
+                both[mask,-2]=y*b
         return both/np.linalg.norm(both,axis=1,keepdims=True)
     total=time.monotonic()
     def grid(k):
         a,b=P.nodes
         def dense(x):
             return np.interp(np.arange(k*d+1)/k,np.arange(d+1),x)
+        def tail(t):
+            return np.r_[np.geomspace(t,1.8*t,4*k),np.geomspace(1.8*t,1e6,22)]
         return np.unique(np.r_[dense(a),-dense(b),np.linspace(edges[:-1],edges[1:],k*4).ravel(),np.linspace(s,s+12,15*k),
-                -np.linspace(0,b[0],8),np.geomspace(a[-1],1e6,22),-np.geomspace(b[-1],1e6,22)])
+                -np.linspace(0,b[0],8),tail(a[-1]),-tail(b[-1])])
     samples=grid(14)
     mesh=rows(samples)
     model=Model(P,margin)
     z=model.update(rows(grid(3)))
-    for k in range(40):
+    for k in range(60):
         v=mesh@z
         idx=np.flatnonzero((v[:-2]<v[1:-1]) & (v[1:-1]>=v[2:]))+1
         idx=idx[samples[idx-1]*samples[idx+1]>0]
@@ -213,16 +233,22 @@ def fit(n,d,s,amplitude=1.,margin=1e-8,debug=False):
         cutters=rows(np.r_[nearby,samples[idx],edges,samples[0],samples[-1]])
         violations=cutters@z
         if debug:
-            print(k,np.max(violations),np.max(abs(z)),P.objective@z[:-1]+z[-1],z[-1],time.monotonic()-total,flush=True)
-        if max(violations)<-.2*margin:
+            print(k,np.max(violations),np.max(abs(z)),P.objective@z[:-3]+z[-1],z[-3:],time.monotonic()-total,flush=True)
+        if z[-2]>0 and z[-3]**2>z[-2]*(z[-1]+2.e-7):
+            model.tangent(z[-3]/z[-2])
+        elif max(violations)<-.2*margin:
             break
         z=model.update(cutters[violations>=-.5*margin])
     else:
         raise ValueError('iteration limit')
-    actual=P.converter*arb_mat([[arb(v)] for v in z[:-1]])
+    actual=P.converter*arb_mat([[arb(v)] for v in P.rotation@z[:-3]])
     coefficients=[Q((u.mid()*2**200).floor().unique_fmpz(),2**200) for u in actual.entries()]
-    charge=Q(rat(unit*z[-1]))
-    candidate={**source,'s0':rat(s),'C':str(charge),'amplitude':rat(amplitude),'laguerre':list(map(str,coefficients))}
+    X,Y=[Q(rat(unit*v)) for v in z[-3:-1]]
+    charge=X**2/Y
+    amplitude=Y/X
+    candidate={'dimension':n,'s0':rat(s),'C':str(charge),'amplitude':str(amplitude),'laguerre':list(map(str,coefficients))}
+    if n==51:
+        candidate.update(kernel_weight=str(Q(source['kernel_weight'])*Y/power_cost),origin=[str(Q(v)*X/power_cost) for v in source['origin']])
     objective=float((sum(coefficients)+charge)/(sum(coefficients[::2])-sum(coefficients[1::2])))
     return candidate, objective/unit
 
@@ -231,4 +257,4 @@ if __name__=="__main__":
     s=float(sys.argv[3])
     candidate,ratio=fit(n,d,s,debug=True)
     print("ratio",ratio)
-    (HERE/'trial.json').write_text(json.dumps(candidate))
+    (HERE/'work'/'trial.json').write_text(json.dumps(candidate))

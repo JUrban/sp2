@@ -24,7 +24,7 @@ def read(file,dim,val):
 
 
 def candidates():
-    yield 5,'0.504377919559698','a31/PLUS.md','a31/plus.py + a19/certify.py'
+    yield 5,'0.504377445925774','a44/SHARP.md','a44/audit.py + a19/certify.py'
     yield 6,'0.400308523006598','a19/README.md','a19/certify.py'
     yield 7,'0.316173758568578','a39/README.md','a39/seven.py'
     for folder,filename,key,value,lo,hi in (

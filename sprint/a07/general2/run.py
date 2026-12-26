@@ -1,7 +1,7 @@
 from near import *
 import sys,time
 with tempfile.TemporaryDirectory() as d:
-    hs=[round(K*x) for x in [1.06,1.04,1.01,1.08]]
+    hs=[round(K*x) for x in [1.06,1.04,1.01,1.08,1.07,1.05,1.02,1.10]]
     lib=setup(d,hs)
     print('start',hs,flush=True)
     t0=time.process_time()

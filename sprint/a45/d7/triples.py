@@ -80,23 +80,27 @@ def gram(box,n,S):
         V=bernpolys([X,X**2],lo,hi,n)
         v.append([(V[i,0],V[i,1]) for i in range(n+1)])
     return ceil(np.array([1+2*x*y*z-x2-y2-z2 for (x,x2),(y,y2),(z,z2) in product(*v)],object).reshape((n+1,)*3),S)
-def dual(U,G,target):
+def dual(U,G,target,cap=10**9):
     # U-target <=0 whenever G>=0 under coefficient upper bounds
     V=U-target
     m=V>0
     if np.max(G[m])>=0:return False
     K=10000
     t=int(np.max((V[m]*K-1)//(-G[m])))+1
-    if t>10**9:return False
+    if t>cap:return False
     return np.max(K*V+t*G)<=0
 def determinant(x,y,z):
     return 1+2*x*y*z-x*x-y*y-z*z
 
-def check(s,eps,maxdepth=66):
+def check(s,eps,maxdepth=66,modifier=None,degree=None):
     S=10**7
     target=int((-eps*S).floor())
     assert -10**6<=target<0
     count=0
+    tight=modifier is not None
+    if tight and s==0:
+        import regular
+        regular.majorant()
     def rec(U,G,b,k):
         nonlocal count
         count+=1
@@ -104,8 +108,9 @@ def check(s,eps,maxdepth=66):
         if G.max()<0:return
         z=int(U.max())
         m=ratio-sum(max(Q(0),a-half,half-c) for a,c in b)/2
-        if m<=0:
-            if z<=target or (G.min()<0 and dual(U,G,target)):return
+        if m<=0 or (tight and s==0 and t==(6,6,6)):
+            if z<=target or (G.min()<0 and dual(U,G,target,10**7 if tight else 10**9)):return
+        elif tight and s==0 and set(t)<={6,7} and regular.inside(b):return
         elif z<=target:
             det=min(determinant(*x) for x in product(*b))
             if det>0:
@@ -122,10 +127,19 @@ def check(s,eps,maxdepth=66):
         for ab,H,J in zip([(a,m),(m,c)],split(U,axis),split(G,axis)):
             rec(H,J,b[:axis]+(ab,)+b[axis+1:],k-1)
     for t,b in roots(s):
-        g=gram(b,[10,10,6][s],S)
-        assert abs(g).max()<=10**8
+        d=[10,10,6][s] if degree is None else degree
+        assert 1<=d<=13
+        g=gram(b,d,10**10 if tight else S)
+        assert abs(g).max()<=(10**11 if tight else 10**8)
         if g.max()<0:continue
-        U=ceil(bern_exact(poly(s,t),b),S)
+        A=poly(s,t)
+        if modifier is not None:A=modifier(s,t,A)
+        if tight and s==0 and t==(6,6,6):
+            import pointwise
+            pointwise.test(A,eps)
+        elif tight and s==0 and set(t)<={6,7}:regular.compare(t,A,eps)
+        assert A.shape==(d+1,)*3
+        U=ceil(bern_exact(A,b),S)
         assert abs(U).max()<2**48,(s,t,abs(U).max())
         rec(U,g,b,maxdepth)
     print('triple',s,eps,count,flush=True)

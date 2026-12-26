@@ -6,6 +6,7 @@ from check import A,H,h,R,data,ctx,read_rows,ONE,HALF,BOX,I0,T0,V0,K0,K2
 from flint import arb_poly as Poly, fmpq as Q, fmpq_poly as QPoly
 from math import comb, factorial
 from functools import lru_cache
+from ramp import Ramp
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
@@ -157,7 +158,7 @@ class Last:
         return zero,Poly(s)
 
 class Moment:
-    def __init__(self,a,b,u,m,L,w,i,degree,shape,last):
+    def __init__(self,a,b,u,m,L,w,i,degree,shape,last,ramp):
         self.i=i
         self.p=len(a)
         self.m=m
@@ -169,8 +170,9 @@ class Moment:
         self.maxpow=degree if i==0 else 3
         self.q=u[i]/(2*L)
         assert 0<self.q<HALF and T0<HALF
-        self.long=Poly([longitudinal(k)(self.q)*(L/(u[0]*m))**k/facts[k]
-                        for k in range(self.maxpow+1)])
+        raw=[longitudinal(k)(self.q) for k in range(self.maxpow+1)]
+        vals,self.change=ramp.moments(i,raw)
+        self.long=Poly([t*(L/(u[0]*m))**k/facts[k] for k,t in enumerate(vals)])
         self.base={j:base_overlap(self.len,shape[j]) for j in range(1,len(a))}
         self.fact={}
         self.other={}
@@ -237,18 +239,18 @@ class Moment:
             return sum(comb(z[0],r)*mg[z[0]-r]*facts[z[0]-r]*
                        (-self.u[i]/self.u[0])**r*self.shift(r,k) for r in range(z[0]+1))
 
-def angular(a,b,u,F,Z,m,L,w,shape,last,verbose=False):
+def angular(a,b,u,F,Z,m,L,w,shape,last,ramp,verbose=False):
     correction=R(0)
     for i,x in enumerate(a):
         polys=poly_edge(a,b,i,m,last and i==len(a)-1)
         deg=max(len(t) for t in polys.values())
-        v=Moment(a,b,u,m,L,w,i,deg,shape,last)
+        v=Moment(a,b,u,m,L,w,i,deg,shape,last,ramp)
         # Separate 1-c*q^2 in the longitudinal overlap.
         poly=longitudinal(0)
         assert poly[0]==1 and poly[1]==0 and poly[2].overlaps(-2*K0)
         q=v.q
         leading=2*K0*q*q
-        rest=Poly(poly.coeffs()[3:])(q)*q**3
+        rest=Poly(poly.coeffs()[3:])(q)*q**3+v.change
         c0=polys[(0,)*len(a)][0]
         mass_error=(c0*v.trans[0]-1)*(1-leading)+rest*c0*v.trans[0]
         nonzero=sum(co*v.term(z,k)
@@ -299,7 +301,7 @@ def transcost(x,m,c,w,r,d,scale):
     rem=(16*rad**4*amp/2**(2*r)).upper()
     return (w*norm).log(),Poly([(v+BOX*rem)*(scale*w)**k/facts[k] for k,v in enumerate(val)])
 
-def dimension(a,b,u,m,L,w,B,r,shape,last,tilt):
+def dimension(a,b,u,m,L,w,B,r,shape,last,tilt,ramp):
     logpref=(pref(a)/pref(b,True)).log()
     error=sum(1/(12*(m*x-rad-1)) for x,rad in zip(a[:-1] if last else a,B))
     error+=sum(1/(12*(m*x-1))+1/(8*m*A(x-1/m)) for x in b)
@@ -313,14 +315,14 @@ def dimension(a,b,u,m,L,w,B,r,shape,last,tilt):
           for i,x in enumerate(a)]
     assert grad[0]>0
     rem=L*T0*grad[0]/(m*u[0])
-    S=4/u[0]/(I0*L**3).sqrt()
-    rem+=(1+(K0+K2.sqrt())*u[0]**2/(6*L**2)).log()
+    S=4/u[0]/ramp.norm.sqrt()
+    rem+=(1+ramp.fourier*u[0]**2/12).log()
     rem+=(u[0]*S*S).log()
     B1=m*A(a[0]+(B[0]+1)/(3*m))
     assert B1>1
     alpha=((1-1/(8*B1))/(4*B1)).sqrt()/u[0]
     mg=Poly([(L*T0*alpha)**k/facts[k] for k in range(5)])
-    mg=(mg*Poly([(k+1)*(-2*alpha)**k for k in range(5)])).truncate(5)
+    mg=(mg*Poly([ramp.gamma(k,alpha,facts[k]) for k in range(5)])).truncate(5)
     for i,x in enumerate(a[1:],1):
         c=(grad[i]-grad[0]*u[i]/u[0])/m-tilt[i]
         scale=-alpha*u[i]
@@ -334,7 +336,7 @@ def dimension(a,b,u,m,L,w,B,r,shape,last,tilt):
     rem+=2*total.upper().min(mg[0].upper()).log()
     return logpref+error+rem-(2*pi*m).log()/2
 
-def score(start,end,rows,widths,L0="8.264",r=48,verbose=False,shape=None,discrete=None,tilts=None):
+def score(start,end,rows,widths,L0="8.264",r=48,verbose=False,shape=None,discrete=None,tilts=None,wall=False):
     assert type(start)==type(end)==int and 10000<=start<=end
     a,b,u,F,Z,U=data([R(str(x)) for x in rows])
     assert 0<Z<1 and all(f>0 for f in F)
@@ -373,8 +375,9 @@ def score(start,end,rows,widths,L0="8.264",r=48,verbose=False,shape=None,discret
     if last:X[-1]=(1+BOX)*last.J/(2*m)
     assert X[0]+(p-1)/m<1 and (last or X[-1]>0),(X[-1],float(B[-1]))
     assert all(X[i]>y>X[i+1] for i,y in enumerate(Y))
-    angular_rem=angular(a,b,u,F,Z,m,L,w,shape,last,verbose)
-    D=dimension(a,b,u,m,L,w,B,r,shape,last,tilt)
+    ramp=Ramp(P,L,I0,T0,K0,K2,u,wall)
+    angular_rem=angular(a,b,u,F,Z,m,L,w,shape,last,ramp,verbose)
+    D=dimension(a,b,u,m,L,w,B,r,shape,last,tilt,ramp)
     airy=L0*T0+(1+k/m)**(R(2)/3)*K0*sum(f*y*y for f,y in zip(F,u))/(2*L0**2*Z)
     rest=1+((n+2)/R("3.76")).log()-k*U+D+(1+k/m)*angular_rem
     result=airy+n.root(3)**2*leading+rest/n.root(3)

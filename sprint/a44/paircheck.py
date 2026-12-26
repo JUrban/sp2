@@ -77,6 +77,32 @@ def linear(a,b,grad0,grad1,n):
     err = (grad1-grad0)*(b-a)/4
     return [center*(b-a)*Q(2*i-n,2*n)-err for i in range(n+1)]
 
+def separation_test(values, table, ramp, box, deg, t):
+    # On a legal box T=d^2+e^2-2de*u-t^2 >= 0. Seek a fixed c>=0 with
+    # every coefficient of the affine error plus c*T nonpositive.
+    (d,D),(e,E),(u,U) = box
+    v = bern(X,d,D,3)
+    w = bern(X,e,E,3)
+    r = bern(X**2,d,D,3)
+    s = bern(X**2,e,E,3)
+    z = bern(X,u,U,deg)
+    offs = [arb(a+b-t*t) for a in r for b in s]
+    gain = [arb(-2*a*b) for a in v for b in w]
+    ys = []
+    c = arb(0)
+    for i,b in enumerate(table):
+        start = i*(deg+1)
+        for j,k in enumerate(ramp):
+            h = values[start+j]-b-k
+            t0 = offs[i]+gain[i]*z[j]
+            ys.append((h,t0))
+            if not h<=0:
+                if not t0<0: return False
+                target = (-h/t0).upper()
+                if target>c: c=target
+    c += arb(Q(1,2**128))
+    return c>=0 and all(h+c*g<=0 for h,g in ys)
+
 def verify_box(box,j,k,payment,opposite_low=None,opposite_high=None):
     m0,deg = initial(box,j,k,payment)
     stats = Counter()
@@ -103,6 +129,10 @@ def verify_box(box,j,k,payment,opposite_low=None,opposite_high=None):
             table = [base+v+w for v in p for w in q]
             if all(x<=table[i//(deg+1)]+r[i%(deg+1)] for i,x in enumerate(vals)):
                 stats['affine']+=1
+                return
+            if (opposite_low and U>alpha(d,e,opposite_low) and
+                separation_test(vals,table,r,b,deg,opposite_low)):
+                stats['separation']+=1
                 return
         axis = max(range(3),key=lambda l:b[l][1]-b[l][0])
         x,z = b[axis]

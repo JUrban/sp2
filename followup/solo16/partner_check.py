@@ -1,4 +1,4 @@
-"""Exact certificate check for joint.md. Requires python-flint and NumPy."""
+"""Exact certificate check for partner.md. Requires python-flint and NumPy."""
 import json,sys,math
 from pathlib import Path
 from math import comb,factorial as fac
@@ -200,5 +200,5 @@ def check(doc):
     print("Lattice density <",doc['claim'])
 
 if __name__=="__main__":
-    path=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).with_name("joint.json")
+    path=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).with_name("partner.json")
     check(json.loads(path.read_text()))

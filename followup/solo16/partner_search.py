@@ -1,4 +1,4 @@
-"""Experimental search for joint.md. Its output needs exact checks."""
+"""Experimental search for partner.md. Its output needs exact checks."""
 import numpy as np
 from even_probe import lag
 import cvxpy as cp

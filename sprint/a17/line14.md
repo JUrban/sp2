@@ -4,11 +4,11 @@
 $$
  \{h_i\}\times(b_i+D_{13}).
 $$
-All shifts and heights are arbitrary, with repetitions of heights allowed. There are at most four occurrences in every interval of length strictly less than $1/2$. The sharp upper number density is **four**, equivalent to center density **$1/32$**.
+All shifts and heights are arbitrary, with repetitions of heights allowed. There are at most four occurrences in every interval of length strictly less than $1/2$. The sharp upper number density is **four**, equivalent to center density **$1/32$**. With periodic projected heights, equality forces four layers every half-unit (Section 6).
 
 This solves the layer problem for a common internal orientation. It leaves independent rotations open. It excludes the known higher unrestricted densities even when shifts and the projected set can both vary continuously. For comparison see the [earlier arbitrary-orientation upper bound and moment obstruction](../../local/d13-arbitrary-layers.md).
 
-The new step is to round five continuous phases on each coordinate to a balanced binary cut. The cuts need to satisfy several weighted inequalities simultaneously. Four successive bounds on a sum of rounding errors allow the phase estimates to become more precise if a cut fails. The entire finite argument is in [check_line14.py](check_line14.py), using integer and rational arithmetic. The first loss inequality appears also in the shorter [bundle covering argument](cover13.md).
+The new step is to round five continuous phases on each coordinate to a balanced binary cut. The cuts need to satisfy several weighted inequalities simultaneously. Four successive bounds on a sum of rounding errors allow the phase estimates to become more precise if a cut fails. The finite density argument is in [check_line14.py](check_line14.py), using integer and rational arithmetic. The first loss inequality appears also in the shorter [bundle covering argument](cover13.md).
 
 **A stronger local formulation.** In an otherwise arbitrary 14-dimensional packing, four full parallel copies with the same internal frame, at heights of span less than $1/2$, exclude every other center whose height together with theirs still has span less than $1/2$. Indeed an extra center could be repeated by the common translation lattice as far as comparisons with the four copies are concerned. Ignoring the rest of the packing would give a forbidden five-layer configuration. In particular the density result still holds for independently rotated layers if in every five consecutive occurrences of span less than $1/2$ at least four have the same internal translation lattice.
 
@@ -137,3 +137,21 @@ The following tests together cover the 2,560,000 simplices in each row.
 |4|2559295|0|700|5|
 
 For integer ranges, the largest coefficient is 18 and all costs lie between 0 and 10000, so the pairwise products in the two-cut test, even after doubling, are bounded by $(2\cdot10\cdot18\cdot10000)^2<2^{44}$. Loss numerators, interpolation scales, vertex indices and multiset sums also fit signed 64-bit arithmetic. The array of simplex vertex indices uses signed 32-bit entries with maximum 135750.
+
+## 6. Equality for periodic projected heights
+
+**Further conclusion.** If the multiset of heights is periodic and the density attains four, then, after translation, it consists of four layers at each point of $(1/2)\mathbb Z$.
+
+We first show that five layers of span **exactly** $1/2$ must have at least four of their occurrences on the two endpoints together. In (1) use the doubled heights without stretching. The bound $4D\ge7$ still suffices since the sums in the scalar proof can be weak, and the knot $m_0$ is chosen with a strict margin. The rest of the proof through the chain of inequalities in Section 4 remains valid, now requiring equality throughout.
+
+Suppose at most three of the five occurrences are at the endpoints. Position the doubled heights in $[0,1]$. For the weight in (5), equality requires $f(v_e)=v_e^2$ on all pairs with positive weight. These distances are therefore among $k/20$ for $0\le k\le12$ and the single value one, by strict convexity of the square and the knot data. In addition $\sum_e\lambda_e v_e^2=\lambda\cdot c$ for the chosen height cut.
+
+For the first weight type in either list, the support is a complete graph on four indices with unit weights. Its cut cost is at least three. If the four heights have span less than one their squared pair distances sum to at most $6\cdot0.6^2<3$. Otherwise they include both endpoints. Each of their interior heights belongs to $[0.4,0.6]$ by its distances to the endpoints. With one interior height $t$ the sum is at most $2+2t^2+(1-t)^2\le2.88$ after possible reversal. With two such heights it is at most $1+2\cdot0.52+0.04<3$. Thus this weight cannot give equality.
+
+Every remaining weight has connected support, so all five heights belong to the grid of step $1/20$ by following paths from zero. The [small equality check](check_equality.py) verifies connectivity and enumerates all 1,710 sorted height lists with the stated endpoint counts. For each of the two weight lists, the only possibilities for the required distance and cut-cost equalities are
+$$
+ (0,0,1/2,1/2,1),\qquad (0,1/2,1/2,1,1).
+$$
+In each case cut off the repeated endpoint as a pair. The check verifies that this cut's cost is **strictly greater** than the squared height cost for every weight on the list. All pair distances here give $f(v)=v^2$. Therefore replacing just the height cut and reapplying (5) gives a strict inequality in the chain, a contradiction. This proves the five-layer assertion.
+
+Finally, at periodic equality the projected number per unit length is eight. In order of occurrences the four-step spans have mean $1/2$ and are at least $1/2$ by the theorem. Thus every such span equals $1/2$, and the multiset repeats every $1/2$ with four occurrences per repeat. If there are multiple distinct residues in a repeat, one has multiplicity at most two. Start a consecutive five-layer window there. Its endpoints together have just one more occurrence than that multiplicity, at most three, which was excluded above.

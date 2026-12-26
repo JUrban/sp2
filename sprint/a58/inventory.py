@@ -53,11 +53,8 @@ def main():
     lead = read(HERE.parent / "lead" / "paths" / "results.csv", 2000, 65536)
     better(direct, lead, "lead/paths", ".415", 2000)
     better(direct, pilots, "a36 pilot", ".652", 3600)
-    # The published comparison cites a specific version of a35.
-    a35 = HERE.parent / "a35" / "results.csv"
-    pinned = "beee16e79a09be02e0ce65653f24fe9822fee750228519630ccb455bb72f4fbf"
-    if a35.exists() and sha256(a35.read_bytes()).hexdigest() == pinned:
-        better(direct, read(a35, 3000, 65536), "a35 at 00d89dd", ".704", 3000)
+    a35 = read(HERE.parent / "a35" / "results.csv", 3000, 65536)
+    better(direct, a35, "a35", ".704", 3000)
     a18 = read(HERE.parent / "a18" / "results.csv", 49, 279, field="density_upper")
     assert Decimal(a18[279]) < Decimal(direct[279])
     print("PASS", "a18 is smaller at 279")

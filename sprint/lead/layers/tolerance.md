@@ -71,3 +71,64 @@ $$
  \mathcal L=\sum_{\{p,s\}\ \mathrm{short}} (|p-s|^2-1).
 $$
 In fact every short edge is used only a bounded number of times, by uniform local separation.
+
+## 4. A nonnegative local remainder
+
+Let $\mathcal T$ be the critical groups and write $X_K$ for the squared base length of $K\in\mathcal T$. There are constants $\lambda>0$, $C_1<\infty$ independent of the family such that the preceding accounting gives
+$$
+ \sum_{p\in P}|V_p^*|-|P|\ \ge\
+ (\lambda-C_1\epsilon)\mathcal L+\sum_p h_p
+ +\sum_{K\in\mathcal T}\big([K]-1/2-\lambda(X_K-1)\big),
+ \qquad h_p\ge0 .
+ \tag{3}
+$$
+Here $[K]$ denotes area. The nonnegative remainders can be chosen so that, if $\epsilon\to0$, $h_p\to0$ and all incident critical groups approach their reference shapes, the assigned regions at $p$ converge along a subsequence in area to unions of exactly the angular sectors in [the companion lemma](companion.md).
+
+We detail the choice. Start with the [local slack convention](../../a46/hybrid/binary/slack.md), keeping all the noncritical surplus, and putting aside every critical group in full. Its surplus in area units is exactly $[K]-1/2$, since its six half-side sectors form the triangle. At a site having a negative block there is a uniform positive slack from the block estimate, regardless of earlier reservations. At a site with no block all the unused widths in gaps are available. An ungrouped mixed gap leaves uniform slack. Each noncritical group has a uniformly positive total slack shared among its three sites. In the remaining gaps the circle comparison and the sum estimate in §3 pay a fixed positive multiple of $X-1$ on every short half-side appearing there. This includes a gap with no intervening arc length but with circle endpoints. Clamping a negative charge to zero only increases the available surplus when the original charge is restored.
+
+Since the number of short incidences at a site is uniformly bounded, choose $\lambda$ small enough to reserve $\lambda(X-1)$ per short edge **not** belonging to any critical group using at most half of these noncritical surpluses. For instance use a base endpoint and either half of its short side, according to the preceding cases. The other short edges have at least one incident critical group with them as base, so the subtractions in (3) suffice even if made twice on such edges. Take $h_p$ to be half the noncritical surplus at $p$ in area units. The final deletion estimate proves (3). We may decrease $\lambda$ further.
+
+For the convergence assertion, the strict estimates and this choice of $h_p$ give precisely the [limiting sector argument](../../a46/hybrid/binary/slack.md#limits-of-individual-stars). A negative block, a noncritical group or an ungrouped mixed gap is excluded eventually. The only extra type of meeting, between two short sides, already tends to the right-angle unit configuration by §3. Unused circular arcs and unreserved long half-angles have lengths tending to zero. Endpoints of the remaining short sides on the circle have incident lengths tending to one. The sector triangles converge with their vertices. The diagonal deletions tend to zero in area at each site by §3. All the limiting sectors are in the disk and on the correct side of the bisectors of all nondiagonal selected neighbors, since these inequalities are closed. This proves the claimed convergence, including the angular tiling. In particular every limiting mixed sector comes from an actual critical group along the chosen subsequence.
+
+## 5. Pairing and unpaired charges
+
+For $K\in\mathcal T$ write $d_K=[K]-1/2-\lambda(X_K-1)$. Both legs have Hamming distance three, so by (1) of [the local estimate](pair.md) their squared lengths are at least $5/4-4\epsilon^2$. The three partial derivatives of area with respect to the squared sides have a strictly positive minimum on a small enlargement of the critical box since all those triangles are acute. Consequently, after decreasing $\lambda$, we have
+$$
+ d_K\ge -C_2\epsilon^2.
+ \tag{4}
+$$
+Moreover $\epsilon\to0$, $\max(0,d_K)\to0$ implies convergence to the exact reference shape.
+
+Pair two distinct critical groups if their six sites have the discrete data and are sufficiently close to the joint configuration in [the paired area lemma](pair.md). Use its normalization in **both** orders with an allowed error $\delta>0$ less than the lemma's tolerance. The joint configuration is symmetric upon exchanging the roles of the triangles and reversing the vertical direction. This is a matching for small fixed $\delta$. Indeed after normalization at the first triangle the three partner slots are prescribed up to interchanging the ends of the second base. Each slot contains at most one site by uniform separation, and the same three sites determine at most one grouped triangle.
+
+For a matched pair $K,K'$ the lemma gives $d_K+d_{K'}\ge0$. More precisely we may decrease $\lambda$ once more so this sum controls from below a fixed positive multiple of the six-site error in that lemma. This uses that both base excesses are bounded by a constant times that error. Divide this sum equally between the groups. At an unmatched group keep $\max(0,d_K)$. Distribute each amount equally among the three vertices and add it to $h_p$ to obtain $g_p\ge0$. Write $\mathcal B$ for the unmatched groups with $d_K<0$. By (3) and (4),
+$$
+ \sum_p |V_p^*|-|P|\ \ge\
+ (\lambda-C_1\epsilon)\mathcal L+\sum_p g_p-C_2\epsilon^2|\mathcal B| .
+ \tag{5}
+$$
+If the local $g_p$ tend to zero, every incident critical group approaches its reference shape by the preceding estimates. This is exactly the additional hypothesis needed for the convergence assertion in §4.
+
+## 6. Paying for the unmatched groups
+
+Let $U=\bigcup_p B(p,R)$, and define the measure on the plane
+$$
+ \mu=\sum_{p\in P}g_p\delta_p+
+ \left(2\mathbf1_U-\sum_p\mathbf1_{V_p^*}\right)dA .
+$$
+It is nonnegative by §1. There exist $\eta>0$ and $\epsilon_1>0$ such that whenever $\epsilon\le\epsilon_1$, every $K\in\mathcal B$ with base midpoint $o$ satisfies
+$$
+ \mu(B(o,10))\ge\eta .
+ \tag{6}
+$$
+Otherwise take a sequence with $\epsilon\to0$ and these masses tending to zero. Normalize the offending triangles as in the paired area lemma and pass to a subsequence. We may fix all discrete types on bounded neighborhoods and take limits of the sites by uniform separation. Only the sites in a fixed bounded disk are needed, for example use all those of radius less than eight after choosing a subsequence with a fixed number of such sites. Sites in radius four then have all their relevant neighbors present. The offending triangle tends to $ABC$ because $d_K<0$.
+
+All $g_p$ in that disk tend to zero. At each site in radius four, §4 therefore gives the limiting angular sectors of the companion lemma, with convergence in area. The pieces cover a neighborhood of $(0,5/8)$ twice almost everywhere in the limit. In fact that neighborhood lies strictly inside the disk of $C$, and the integral of the nonnegative multiplicity deficit tends to zero there. Only finitely many limiting closed pieces are involved, so coverage by at least two distinct sites holds everywhere on the open neighborhood. The [companion lemma](companion.md) now gives the complementary triangle as a limiting critical group. Thus both groups are present and paired for every sufficiently late member of the sequence, contradicting $K\in\mathcal B$. This proves (6).
+
+The disks in (6) have uniformly bounded multiplicity $N$ since their base vertices are nearby, the sites have a uniform separation and each site occurs in a bounded number of critical triangles. Hence $\eta|\mathcal B|\le N\mu(\mathbb R^2)$. Adding the integral in the definition of $\mu$ to (5) gives
+$$
+ 2|U|-|P|\ge
+ (\lambda-C_1\epsilon)\mathcal L+
+ (1-C_2\epsilon^2 N/\eta)\mu(\mathbb R^2)\ge0
+$$
+for sufficiently small $\epsilon$. This proves (1) and the theorem.

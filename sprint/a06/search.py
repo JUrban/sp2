@@ -103,7 +103,15 @@ def finish(data,g):
         T=int(row['T'])
         c=(1-s)/(n-1)
         C=1/(2*(n-1)*(1-arb(T)/(3*(n-1))))
-        if not positive(G,arb(-1),s): raise ValueError('G negative')
+        if not positive(G,arb(-1),s):
+            eps=arb('1e-10')
+            while eps<G(1)/12 and not positive(G+eps,arb(-1),s):
+                eps*=4
+            if eps>=G(1)/12: raise ValueError('G negative')
+            G=G+eps
+            row['multiplier']=' '.join(x.str(35,radius=False) for x in G.coeffs())
+            G=arb_poly([arb(c) for c in row['multiplier'].split()])
+            if not positive(G,arb(-1),s): raise ValueError('G negative')
         if not positive(-G.derivative(),s-c*T*(1+C*T),s+c*arb(row['D'])):
             raise ValueError('derivative')
         H=multiply(n,F,G.coeffs())
@@ -150,11 +158,17 @@ def find(old):
                     choices.append(row)
         if not choices:
             print(n,'retrying',flush=True)
-            for m in [20,12,8,4]:
+            for m in [20,12,8,4,2]:
                 row=candidate(n,round(.078*n),m)
                 if row:
                     choices.append(row)
                     break
+    if not choices:
+        for m in [4,2]:
+            row=candidate(n,int(old['degree']),m)
+            if row:
+                choices.append(row)
+                break
     ans=min(choices,key=lambda r: Decimal(r['upper']))
     assert Decimal(ans['upper'])<Decimal(old['upper']), n
     return ans

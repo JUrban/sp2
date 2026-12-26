@@ -91,3 +91,7 @@ Apply the same simultaneous cut rounding on all ordinary columns. The necessary 
 |2|220|6447|110475792|16|
 
 Use the [audit instructions](README.md#replay) and run the compiled checker with argument `near`. The output is [near.log](near.log). The scalar checks are in [scalar.py](../scalar.py).
+
+## Other small blocks
+
+Under the [decomposition solely into blocks of dimension at most three](../../../lead/line/blocks.md), the same strict span gap follows whenever at least one exceptional $3+2$ three-space is present. Indeed by [the perturbed reduction](../height.md#uniform-costs-close-to-the-endpoint) at $\eta=10^{-6}$ we may remove lone outliers, preserving the exceptional split, and the varying blocks' total loss is at most four. The exceptional block costs a loss at least $5/3$. Each other remaining varying block loses at least three, except for another exceptional $3+2$ split with the same minimum loss $5/3$. Thus there can only be one exceptional block, now excluded above, or two, excluded by [the perturbed two-block argument](../height.md#completing-the-cases).

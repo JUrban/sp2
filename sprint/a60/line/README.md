@@ -6,6 +6,8 @@ The [height extension](height.md) gives endpoint stability, a finite defect ineq
 
 ## Further results
 
+The [coupled audit](coupled/README.md) independently verifies the later $H+T$ and $H+H+T$ arguments. A [uniform strict gap](coupled/gap.md) excludes span at most $\sqrt{1+10^{-6}}/2$ when the exceptional three-space is accompanied by up to two half-integral four-spaces with [arbitrary frame partitions](coupled/words.md).
+
 [Incidence counting](incidence.md) and its [four-axis refinement](order.md) remove the common decomposition under a local condition. Whenever a pair changes $r\ge5$ axes, or changes four axes by a Hadamard matrix divided by two, require
 $\operatorname{dist}(x,L+L')^2\le r/12$
 for the original shift difference and the two cubic integer grids projected off the shared axes. On every other pair allow arbitrary shifts. [Projection estimates](projection.md) make the test automatic if the intersection rank is at most $2r/3$, or if each residual axis of one frame has some irrational coordinate in the other. The [height bound](height.md) extends under the same test at the appropriate spans.

@@ -65,3 +65,12 @@ For $\sigma<1$, $2(.99)(.897)(1.48)>2(1.267)+.01$ suffices for the first sign. F
 The path estimates require only $M^2$ in the overlap. In units of $M^2\sigma^{-2m}L^{-m}\|u\|_4^4$, the short part costs less than three since $L<.236$ and the long part less than one by the checked polynomial prefactors. Together with the reciprocal cost this yields $8\cdot10^6 M^3$ after Cauchy–Schwarz. Indeed $L/R_D=\sigma-\Im z$, and symmetry gives $\|A_z^\ast\|_{4\to4}=\|A_z\|_{4\to4}$. Apply the induced norm to the spectral radius of $A_z^\ast A_z$ and use $8\cdot10^6<60^4$. This proves the claimed off-circle operator estimate.
 
 The directed replays and their logs are listed in [the application note](README.md).
+
+## Update on the shallower slope
+
+I also checked [the further relaxation](../../a37/improve/slope.md) at e0c66fa. It is valid at both dimension thresholds in this review. For $r=1-\sigma\in(0,.01]$ the nonnegativity tests on $\gamma,\delta$ still pass with $1.23$ replacing $1.48$. Now $g\le g_0$, and
+$$
+ 4(h-h_0)=\sigma(D+R_D)-(D_0+R_{D_0})+1-\sigma^2
+ \ge r\big(.99\cdot1.897\cdot1.23-(D_0+R_{D_0}-2)-r\big)\ge0
+$$
+by $R_{D_0}<2.266$ and $.99\cdot1.897\cdot1.23>2.309$. At a fixed center and fixed $g$, the residual sum including its multiplier decreases with $h$. Replace $h$ by $h_0$, then evaluate the cap estimates at $\kappa'=h_0+g\le\kappa_0$. The first exponent in (4) increases with $\kappa$ since $\log \kappa-p h_0^2/\kappa$ does. The second exponent is nondecreasing since $I_-$ is nonincreasing, and the last exponent stays constant. The same prefactors suffice because $\kappa'<2$. This gives the two-sided packet at $D\ge D_0+1.23(1-\sigma)_+$ without changing the table of gains.

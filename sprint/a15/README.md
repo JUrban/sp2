@@ -2,7 +2,7 @@
 
 For the normalized crossing pairs of [Peng and Wu, §§1–2](https://zenodo.org/records/25408059) (PW), we obtain an effective replacement for both of their Propositions 1 and 2. The approach is to integrate the scaled kernel against a continuous range of dilations and bound its primitive through the turning point. This avoids accumulation of losses over a descending grid. We then compare two moving cutoffs directly.
 
-**Theorem.** Suppose $m\ge10^{100}$ is real, $p=2/\pi$, and $\mu,\nu$ are positive measures on $[q,\infty)$ and $[0,\infty)$, respectively, with $q>0$ and finite Laplace transforms
+**Theorem.** Suppose $m\ge10^{24}$ is real, $p=2/\pi$, and $\mu,\nu$ are positive measures on $[q,\infty)$ and $[0,\infty)$, respectively, with $q>0$ and finite Laplace transforms
 $$
  f(t)=\int e^{-mtx}\,d\mu(x),\qquad G(t)=\int e^{-mtx}\,d\nu(x)
  \qquad(t>0).
@@ -17,7 +17,7 @@ $$
  \int_{[0,p]}e^{-mB(x)}\,d\nu(x)+\int_{[p,1]}(ex)^{-m}\,d\nu(x)\le m^2.
  \tag{1}
 $$
-In particular $q<p+10^{-48}$ at every such $m$, since $(\log m)/m$ decreases. The threshold is chosen for elementary error estimates. There is no integrality or parity requirement on $m$, and no restriction on the mass at zero.
+In particular $q<p+10^{-48}$ for $m\ge10^{100}$, since $(\log m)/m$ decreases. The threshold is chosen for elementary error estimates. There is no integrality or parity requirement on $m$, and no restriction on the mass at zero.
 
 ## Notation
 

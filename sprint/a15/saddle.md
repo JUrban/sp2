@@ -2,7 +2,7 @@
 
 Use $Z,D,P,p,T$ and $K_m$ as in Peng–Wu §§3–4. For $0\le x\le p$, let $P(s_x)=x$ with $0\le s_x\le1$, and put $B(x)=xZ(s_x)-D(s_x)$.
 
-**Lemma.** For $m\ge10^{100}$,
+**Lemma.** For $m\ge10^{24}$,
 $$
  K_m(x)\ge .001 m^{-1/2} e^{-mB(x)}\qquad (0\le x\le p).
 $$
@@ -34,7 +34,14 @@ $$
  F(s)-\Re F(s+iy)\ge\frac{\lambda}{2000}\min(y^2,1).
  \tag{3}
 $$
-In fact the perturbation costs at most $(x-P(s))\min(19y^2,6)$ by the second derivative bound and reality of $Z'$ on the real axis. Moreover $F(s)\ge F(s_x)=-B(x)$, since $F'=(P-x)Z'\le0$ on $[s,s_x]$.
+In fact the perturbation costs at most $(x-P(s))\min(19y^2,6)$ by the second derivative bound and reality of $Z'$ on the real axis. For $|y|\le.001$ we will use the stronger estimate
+$$
+ F(s)-\Re F(s+iy)\ge .1\lambda y^2 .
+ \tag{3a}
+$$
+In fact the same unperturbed proof of (1) gives a derivative in $y$ of the drop at least $\Im P(s+iy)\Re Z'(s+iy)$ for $0<y\le.001$, with $\Im P(s+iy)\ge .4\lambda y$ and $Z'(s)\ge p$. Hence $\Re Z'(s+iy)\ge p-.038>.59$. Integrating and applying the same perturbation estimate proves (3a), as $m^{-1/3}\le10^{-8}$.
+
+Moreover $F(s)\ge F(s_x)=-B(x)$, since $F'=(P-x)Z'\le0$ on $[s,s_x]$.
 
 Shift the contour of $K_m(x)$ to $s$, permissible by the strip bounds, the right-edge identity $\Re D(1+iy)=\log A(y)$ of PW (17) and the Gaussian window. After $y=hu$ divide the result by $h\exp(s^2+mF(s))/(2\pi)$. The resulting real integral differs by less than $.001$ from
 $$
@@ -43,11 +50,15 @@ $$
  c=\frac{-F'''(s)}{6\sqrt{m\lambda^3}} .
  \tag{4}
 $$
-Indeed $a\ge1/2000$ by (3). For $|u|\le1000$ the omitted exponent is bounded in absolute value by
+Indeed $a\ge.1$ by (3a). For $|hu|\le.001$ both complex exponentials are bounded in modulus by $e^{-.1u^2}$. The difference of their exponents is bounded in absolute value by
 $$
- 2h|u|+h^2u^2+4000 m h^4 u^4/24<10^{-16},
+ 2h|u|+h^2u^2+4000 m h^4 u^4/24\le m^{-1/3}(2|u|+u^2+167u^4),
 $$
-since $h,m h^4\le m^{-1/3}$. Above $1000$ in absolute value, (4) and the exact integrand up to $|hu|=1$ are dominated by $e^{-u^2/2000}$, and the remaining exact tail costs at most $\sqrt\pi h^{-1}\exp(-m\lambda/2000)$ by (3) and the window.
+since $h,m h^4\le m^{-1/3}$. Integrating the exponential derivative along the line segment between the exponents and using Gaussian moments, the cost is at most
+$$
+ m^{-1/3}\int_{\mathbb R}(2|u|+u^2+167u^4)e^{-.1u^2}\,du<80000 m^{-1/3}\le.0008 .
+$$
+For $|u|>.001/h$ the integral in (4) has absolute tail less than $.0001$, and the exact tail costs at most $\sqrt\pi h^{-1}\exp(-10^{-6}m\lambda/2000)<.0001$ by (3) and the window, using $m\lambda\ge m^{2/3}$.
 
 ## Controlling the cosine
 
@@ -56,9 +67,9 @@ $$
  |F''(1)|\le38\chi\lambda^2,\qquad
  |F'''(1)+2\chi|\le300\chi\lambda^2.
 $$
-Thus $a\le220$ by $|F'''|\le388$. If $\lambda\le10^{-6}$ then $|F'''(t)+2\chi|\le4000\lambda+300\chi\lambda^2$ for $s\le t\le1$. Integrating once gives $.81\le a\le.83$, and $0\le c\le.28$. Also $-1.31\le b\le0$ since $b$ vanishes unless $m\lambda^3=1$, and then $|b|\le\chi Z'(s)\le\chi(T+38\lambda)$.
+Thus $a\le220$ by $|F'''|\le388$. If $\lambda\le10^{-5}$ then $|F'''(t)+2\chi|\le4000\lambda+300\chi\lambda^2$ for $s\le t\le1$. Integrating once gives $.80\le a\le.85$, and $0\le c\le.29$. Also $-1.31\le b\le0$ since $b$ vanishes unless $m\lambda^3=1$, and then $|b|\le\chi Z'(s)\le\chi(T+38\lambda)$.
 
-If $\lambda>10^{-6}$ then $b=0$ and $|c|\le 65/\sqrt{m\lambda^3}<10^{-38}$. In both ranges $bc\le0$, so $\cos t\ge1-t^2/2$ and Gaussian moments bound (4) below by
+If $\lambda>10^{-5}$ then $b=0$ and $|c|\le 65/\sqrt{m\lambda^3}<.003$. In both ranges $bc\le0$, so $\cos t\ge1-t^2/2$ and Gaussian moments bound (4) below by
 $$
  \sqrt{\pi/a}\left(1-\frac{b^2}{4a}-\frac{15c^2}{16a^3}\right)\ge .3\sqrt{\pi/220}>.03 .
 $$

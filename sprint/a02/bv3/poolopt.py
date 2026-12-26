@@ -39,7 +39,7 @@ def rescale(m,z):
         block['entries']=[[scale(x) for x in row] for row in block['entries']]
     return w
 
-def optimize(caps,powers,masses=None,h0=1.038,d=121,margin=1.5e-8,dilation=1.,guard=1.):
+def optimize(caps,powers,masses=None,h0=1.038,d=121,margin=1.5e-8,dilation=1.,guard=1.,mixed_band=False):
     n=caps[0]['dim']
     models=list(map(make_model,caps))
     assert powers==sorted(powers,reverse=True) and powers[0]<=2*powers[-1]
@@ -112,7 +112,15 @@ def optimize(caps,powers,masses=None,h0=1.038,d=121,margin=1.5e-8,dilation=1.,gu
             M=field(x)
             M[:,d+1:no]=guard*angular(x)[:,None]*(2*h0*amps-h0*h0)
             return M
-        fields.extend([(-1.,cut,charged),(cut,stop,field)])
+        if mixed_band:
+            a,b=(.115,.139) if n==10 else (.144,.164)
+            def band(x,field=field):
+                M=field(x)
+                M[:,d+1:no]=-guard*.0004*(2*h0*amps-h0*h0)
+                return M
+            fields.extend([(-1.,cut,charged),(cut,a,field),(a,b,band),(b,stop,field)])
+        else:
+            fields.extend([(-1.,cut,charged),(cut,stop,field)])
     scans=[]
     for l,u,func in fields:
         terms.append(func(np.linspace(l,u,61)))
@@ -168,7 +176,7 @@ def optimize(caps,powers,masses=None,h0=1.038,d=121,margin=1.5e-8,dilation=1.,gu
     delta_exact=1-t1**(-powers[-1])
     return dict(old,s0=str(F(s)),margin=margin,amplitude=str(F(amp)),C=str(F(weights.sum())),
                 laguerre=[str(F(p)) for p in z[:d+1]],costs=costs,cut=str(dyad(cut)),
-                stop=str(dyad(stop)),delta=str(delta_exact),pooled=pool,extra=[],prior_counts=False)
+                stop=str(dyad(stop)),delta=str(delta_exact),pooled=pool,mixed_band=mixed_band,extra=[],prior_counts=False)
 
 def promote(f):
     n=f['n']
@@ -190,9 +198,10 @@ def promote(f):
     return u
 
 if __name__=="__main__":
-    data=[]
+    data=[];band=False
     for path in sys.argv[1:]:
         w=ref.read(Path(path))
+        band=band or w.get('mixed_band',False)
         data.extend(w.get('pooled',w.get('weighted',[w])))
-    f=optimize([w["cap"] for w in data],[w["power"] for w in data])
+    f=optimize([w["cap"] for w in data],[w["power"] for w in data],mixed_band=band)
     print("verified upper",promote(f))

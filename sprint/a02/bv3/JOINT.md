@@ -112,3 +112,35 @@ The implementation in **jcheck.py** validates each original two-by-two matrix in
 The numerical search in **poolopt.py** fixes $M_i$ and the shapes of the Gram matrices. It refits their scales, the nonnegative harmonic coefficients, angular amplitude, radial coefficients and all costs in one linear program. To keep this linear it uses products of the scale and harmonics with $D_i$ as variables. Verification needs only the recovered individual cap data and costs.
 
 The numerical fits use angular profiles from [a09](../../a09/README.md) together with spherical starting points made in this directory and by [a09's power search](../../a09/strong/README.md). Every matrix and coefficient used by a witness is included in that single file. To try refitting a grouped witness, run **../../../venv/bin/python -Bu poolopt.py joint/d10.json** from this directory. The numeric optimum may change with the tangent parameters and starting point.
+
+## A second interval with angular cancellation
+
+A witness with **mixed_band** true uses an additional interval $[a,b]\subset(z,s)$ and $\epsilon=0.0004$. For dimension 10 take $[0.115,0.139]$. For dimension 12 take $[0.144,0.164]$. On this interval the suffix tests use $P_j\le\beta\epsilon$ instead of $P_j\le0$. Both adjacent pieces are still checked with zero allowance. The extra term after summing the differences of retention products is at most $t_m\beta\epsilon$.
+
+Here is the angular estimate paying for this increase. Consider $t_m>0$, so $v,w$ are short squared lengths, and write $d=v+w-2x\sqrt{vw}$ for the opposite squared length with $a\le x\le b$. By $b<s$, $d>T_m$ and there are no other BV3 pair terms. Let $L$ be the mixed angular polynomial from the coefficients **between**, with the same normalization as $A$. If $d>1+R$, only the term $A(x)$ remains after removing the common factor $C g(v)g(w)/B^2$. The verifier checks $A(a)<-\epsilon$ and $A'<0$ on $[a,b]$. Otherwise, $d\ge 2(1-b)$ puts $d$ on the long shell by the checked knot split. The normalized angular sum is
+$$
+ A(x)+J(v,w)+J(w,v),\qquad
+ J(v,w)=\exp(\phi(w-1)-\phi(d-1))L(t),\qquad
+ t=\frac{\sqrt v-x\sqrt w}{\sqrt d}.
+$$
+
+We show that $J$ is largest at $v=w=1$. The numerical constants in this argument are exact decimals. The checker requires $R<0.886$, $R-(1-2b)\le0.165$ and $1-2a<R$. Thus $\sqrt v,\sqrt w,\sqrt d<1.38$ and both partial derivatives of $d$ exceed $1-0.164\cdot1.38>0.77$. Reducing $v$ or $w$ to 1 stays within the stated regime for $d$. It follows that
+$$
+ 0.77(v+w-2)\le d-2(1-b)\le 0.165.
+$$
+Hence $v,w<1.22$, $\sqrt v,\sqrt w<1.105$ and $\sqrt d>1.29$. In particular
+$$
+ 0.59< (1-0.164\cdot1.105)/1.38 \le t \le (1.105-0.115)/1.29 <0.77,
+ \quad
+ \partial_v t=\frac{w(1-x^2)}{2\sqrt v\,d^{3/2}}<0.29,\qquad
+ \partial_w t<0.
+$$
+The slopes of $\phi$ on $[0,0.22]$ are below 9 and those on $[1-2b,R]$ exceed 14. Exact univariate signs on $[0.59,0.77]$ check $L>0$ and $0<L'<32L$. Therefore the log derivatives of $J$ in the two coordinates are bounded above by $0.29\cdot32-0.77\cdot14$ and $9-0.77\cdot14$, respectively. Both bounds are negative. Continuity extends monotonicity across the knots.
+
+Finally the verifier divides $[a,b]$ into 1024 equal intervals. On each $[l,u]$ it proves with Arb enclosures
+$$
+ A(l)+2 L\left(\sqrt{(1-l)/2}\right)\exp(-\phi(1-2u))<-\epsilon .
+$$
+By the monotonicity just proved, the signs of $A',L'$ and monotonicity of $\phi$, this bounds the entire normalized angular sum from above throughout the interval. Multiplying back by $C g(v)g(w)/B^2\ge t_m\beta$ gives the required cancellation. These triangles are removed in full before the remaining angular signs are invoked.
+
+The optional numerical refinement **bscale.py** adapts [the two-by-two rescaling](../../a09/strong/upgrade.py). It searches for a larger $b_{11}$ with a feasible three-variable sign, then refits all pooled terms together. The final replay checks the resulting witness independently.

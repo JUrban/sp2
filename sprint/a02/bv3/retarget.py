@@ -12,7 +12,7 @@ def refit(n,options,source=None):
                 f=optimize([w['cap'] for w in rows],[w['power'] for w in rows],
                            masses=[float(F(w['mass'])) for w in rows],
                            d=d,dilation=dilation,margin=margin,
-                           h0=float(F(f0['amplitude'])))
+                           h0=float(F(f0['amplitude'])),mixed_band=f0.get('mixed_band',False))
                 promote(f)
             except (ValueError,AssertionError) as e:
                 print(n,'reject',d,dilation,margin,str(e)[:150],flush=True)

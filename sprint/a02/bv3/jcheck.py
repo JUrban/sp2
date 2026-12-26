@@ -55,6 +55,37 @@ def check_scale(w,model,row):
         t=min(u,T-1)
         assert T*(intercept+slope*t)<=k*t
 
+def mixed_band(w,model):
+    """Certify a uniform negative angular sum near the shell boundary."""
+    X,Y,j,outer,B,_=model
+    n=w['n']
+    a,b=(Q(115,1000),Q(139,1000)) if n==10 else (Q(144,1000),Q(164,1000))
+    e=Q(1,2500)
+    assert Q(115,1000)<=a<b<=Q(164,1000)
+    assert X[-1]-(1-2*b)<=Q(165,1000)
+    assert Q(22,100)<X[j]<1-2*b and 1-2*a<X[-1]<Q(886,1000)
+    segments=list(ref.base.segments(X,Y))
+    for l,u,intercept,slope in segments:
+        if l<Q(22,100):assert slope<9
+        if u>1-2*b:assert slope>14
+    A=angular_poly(n,kernel(w)[-1])
+    L=angular_poly(n,list(map(Q,w['between'])))
+    assert A(a)<-e
+    positive(-A.derivative(),a,b)
+    for p in (L,L.derivative(),32*L-L.derivative()):
+        positive(p,Q(59,100),Q(77,100))
+    count=1024
+    for i in range(count):
+        x=a+(b-a)*i/count
+        y=x+(b-a)/count
+        t=1-2*y
+        q=next(c+s*t for l,u,c,s in segments if l<=t<=u)
+        root=(arb((1-x)/2)).sqrt()
+        val=sum(arb(c)*root**k for k,c in enumerate(L.coeffs()))
+        assert arb(A(x))+2*val*(-q).exp() < arb(-e)
+    print('mixed band PASS',n,count,'intervals',flush=True)
+    return a,b,e
+
 def verify_pool(w,n,exe):
     assert w['n']==n and not w.get('extra') and not w['prior_counts']
     z,stop,delta=map(Q,(w['cut'],w['stop'],w['delta']))
@@ -85,10 +116,20 @@ def verify_pool(w,n,exe):
         if l>=T-1: break
         t=min(u,T-1)
         assert T*(intercept+slope*t)<=k*t
-    charged=Q(w['C'])*(Q(w['amplitude'])/B)**2*angular_poly(n,kernel(w)[-1])
+    beta=Q(w['C'])*(Q(w['amplitude'])/B)**2
+    charged=beta*angular_poly(n,kernel(w)[-1])
+    band=w.get('mixed_band',False)
+    assert type(band) is bool
+    if band:
+        a,b,e=mixed_band(w,model)
+        assert z<a<b<stop
     for i in range(len(terms)):
         residue=sum(c*(p-(delta/2 if i else 0)*f) for c,p,f in terms[i:])
-        boxes=positive(-residue-charged,Q(-1),z)+positive(-residue,z,stop)
+        boxes=positive(-residue-charged,Q(-1),z)
+        if band:
+            boxes+=positive(-residue,z,a)+positive(beta*e-residue,a,b)+positive(-residue,b,stop)
+        else:
+            boxes+=positive(-residue,z,stop)
         print('pooled sign PASS',n,'suffix',i,'boxes',boxes,flush=True)
     ctx.prec=768
     den,pairs=radial_joint(w,model,rows,pooled=True)

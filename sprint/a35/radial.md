@@ -13,7 +13,7 @@ $$
  f_v(t)=d^{-1}\sqrt{\omega_n(t)} K_v(g_t),\qquad
  \omega_n(t)=c_n(1-t^2)^{(n-3)/2},
 $$
-where $c_n$ normalizes the integral to one and $g_t$ is the planar rotation of angle $\arccos t$ from $o$ toward a fixed orthogonal unit vector. Use the Hilbert–Schmidt inner product. The inner product of two $K_v$ values is invariant under left and right stabilizer multiplication and hence depends only on $t$. Group averaging gives
+where $c_n$ normalizes the integral to one and $g_t$ is the planar rotation of angle $\arccos t$ from $o$ toward a fixed orthogonal unit vector. Use the real part of the Hilbert–Schmidt inner product throughout. The inner product of two $K_v$ values is invariant under left and right stabilizer multiplication and hence depends only on $t$. Group averaging gives
 $$
  \int_{-1}^1 \langle f_v,f_w\rangle\,dt=\langle v,w\rangle.
 $$
@@ -75,7 +75,9 @@ Since $f_{g_v}=f_e+cz f_b$, one has $\|U'(z)\|/\|U(0)\|\le L_0+L_1|z|$ where $0\
 
 ## Packing and the radial sign check
 
-Take nonzero $v\ge0$ with $(J-sI)v\ge0$ componentwise and $v^T(J-sI)v>0$. This part needs the componentwise condition on the actual vector. The [finite graph theorem](../lead/paths/README.md) applies to $F(t)=(t-s)\|K_v(g_t)\|^2$, which is positive definite with constant coefficient $F_0=d^2 v^T(J-sI)v$ by the angular identities. Choose $0<D_*<4<T$, put $R=\sqrt{2/(1-s)}e^{D_*/(2N)}$, and use weight $\log(R/r)$ only on $Re^{-T/N}<r<R$. By [the radial averaging argument](../../weighted/README.md) and the [annular variant](../a36/radial.md), if every pair integral is nonpositive then
+Take nonzero $v\ge0$ with $(J-sI)v\ge0$ componentwise and $v^T(J-sI)v>0$. This part needs the componentwise condition on the actual vector. The [finite graph theorem](../lead/paths/README.md) applies to $F(t)=(t-s)\|K_v(g_t)\|^2$, which is positive definite with constant coefficient $F_0=d^2 v^T(J-sI)v$ by the angular identities. In detail $F$ is the inner product of $K_{(J-sI)v}$ with $K_v$. Each summand is a nonnegative multiple of the real part of a matrix coefficient of $\rho_i\otimes\overline{\rho_j}$ with the same vector on both sides, namely $\sum_r\phi_i e_r\otimes\overline{\phi_j e_r}$ for an orthonormal basis of the stabilizer space. This is a positive definite kernel on group elements, descending to their images of $o$. Subtracting the constant coefficient removes the orthogonal projection to the invariant space, so $F-F_0$ remains positive definite.
+
+Choose $0<D_*<4<T$, put $R=\sqrt{2/(1-s)}e^{D_*/(2N)}$, and use weight $\log(R/r)$ only on $Re^{-T/N}<r<R$. By [the radial averaging argument](../../weighted/README.md) and the [annular variant](../a36/radial.md), if every pair integral is nonpositive then
 $$
  \Delta_n\le\frac{(1-s)(\sum\sqrt{D_i}v_i)^2}{d\,v^T(J-sI)v}
  \left(\frac{1-s}{2}\right)^{n/2}
@@ -83,11 +85,22 @@ $$
 $$
 Indeed the integral of the weight is the unit ball volume times $R^n(1-(1+Z)e^{-Z})/n$, and the integral of its square is at most the unit ball volume times $2R^n/n^2$.
 
+For clarity, let $H_1,H_2$ be these two integrals and $V_n$ the unit ball volume. Choose $M$ packing centers in a ball of radius $A$. At every observation point form the sum of $F$ over pairs of directions to the centers, weighted by the two radial weights. The sum dominates $F_0$ times the squared sum of the radial weights. Integrate over the ball of radius $A+R$. Nonpositive integrated off-diagonal terms and Cauchy–Schwarz give
+$$
+ M F(1)H_2\ge F_0(MH_1)^2/(V_n(A+R)^n).
+$$
+Taking the upper density limit yields $\Delta_n\le V_n F(1)H_2/(F_0 H_1^2)$, proving the displayed implication since $F(1)=d(1-s)(\sum\sqrt{D_i}v_i)^2$.
+
 Write $h=T/N$, and for centers separated by $d_0\ge2$ let $v_0=D_*-2N\log(d_0/2)\le D_*$. In logarithmic radial variables $a_i=N\log(R/r_i)$, $0<a_i<T$, put $x=a_1+a_2$ and $y=a_1-a_2$. The angle cosine is
 $$
  t=\cosh(y/N)-(1-s)e^{(x-v_0)/N}.
 $$
-The pair integral has the sign of the integral of $z\psi(z)$ against $a_1a_2 e^{-x}da_1da_2$ over feasible radii, with $\psi(z)=\|f_v(t)\|^2/\|f_v(s)\|^2$. Check
+The pair integral has the sign of the integral of $z\psi(z)$ against $a_1a_2 e^{-x}da_1da_2$ over feasible radii, with $\psi(z)=\|f_v(t)\|^2/\|f_v(s)\|^2$. Indeed the distance $\rho$ to the center line satisfies $d_0\rho=r_1r_2\sqrt{1-t^2}$. The change from axial displacement and $\rho$ to $r_1,r_2$ gives volume proportional to
+$$
+ \frac{r_1r_2}{d_0}\rho^{n-3}\,dr_1dr_2
+ \ \propto\ (r_1r_2)^{n-1}\omega_n(t)\,da_1da_2.
+$$
+The factor $\omega_n$ combines with the squared matrix coefficient, and $(r_1r_2)^{n-1}=R^{2N}e^{-x}$. The remaining constants are positive. Check
 $$
  \cosh h-(1-s)e^{(T-D_*)/N}<s,\qquad
  \cosh h-(1-s)e^{1/N}<s.

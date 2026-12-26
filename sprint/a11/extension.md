@@ -1,4 +1,4 @@
-# The density bound survives one more omission
+# The density bound survives two more omissions
 
 Use the [incomplete-star setting](../../geometry/incomplete.md) with separation $\sqrt2$. Let $A$ be any **nonempty subset** of the packing. For each $p\in A$ choose an orthogonal image of $R$ and, except for at most $k$ directions, distinct sites of $A$ other than $p$ within $\epsilon$ of the indicated positions about $p$. Choices are local. Sites outside $A$ need only obey separation.
 
@@ -6,40 +6,67 @@ Use the [incomplete-star setting](../../geometry/incomplete.md) with separation 
 
 | Dimension | $R$ | $k$ | Required neighbors in $A$ | Upper number density of the whole packing |
 |---:|:---:|---:|---:|---:|
-| 5 | $D_5$ | 3 | 37 of 40 | $1/2$ |
-| 6 | $E_6$ | 5 | 67 of 72 | $1/\sqrt3$ |
-| 7 | $E_7$ | 6 | 120 of 126 | $1/\sqrt2$ |
+| 5 | $D_5$ | 4 | 36 of 40 | $1/2$ |
+| 6 | $E_6$ | 6 | 66 of 72 | $1/\sqrt3$ |
+| 7 | $E_7$ | 7 | 119 of 126 | $1/\sqrt2$ |
 
-At zero error $A$ itself lies on a single copy of the root lattice in a common orientation. [Examples](sharp.md) show that the entire packing need not do so at these counts, even when saturated and periodic. The proof here for positive error is qualitative. For explicit tolerances with one fewer omission see [the quantitative result](explicit.md).
+At zero error $A$ itself lies on a single copy of the root lattice in a common orientation. [Examples](sharp.md) show that the entire packing need not do so even at one fewer omission, including under saturation and periodicity. The proof here for positive error is qualitative. For explicit tolerances with two fewer omissions see [the quantitative result](explicit.md).
 
 Use $N=|R|$, $d=12,20,32$ for the degree in the root graph (adjacency means inner product one), and $\Lambda=\mathbb Z R$. Let $P$ denote its Voronoi cell of volume $V_0$ and squared radius $G=5/4,4/3,3/2$. We use the [cell calculation](../../geometry/root-cells.md), including the dominant chamber and its numbering. The finite checks below are in [extension.py](extension.py), with [recorded output](extension.log).
 
-## 1. One extra contact is harmless
+## 1. Orientation agreement at zero error
 
-First set $\epsilon=0$. Given a site with a chosen incomplete star in coordinates $R$, an extra contact vector $w$ of squared norm two outside $R$ forces omission of
+First set $\epsilon=0$ and include among the selected neighbors of each colored site $p\in A$ **all** sites of $A$ at its prescribed root positions. Call a contact vector $w$ outside its chosen root system an extra contact. It forces omission of
 $$
- D=Z(w)=\{r\in R:\langle w,r\rangle>1\}.
+ D=Z(w)=\{r\in R:\langle w,r\rangle>1\}
 $$
-The following hold.
+in the site's coordinates. We prove that at most two extra contacts are possible. If two occur, all $k$ omitted directions are pairwise nonnegatively paired.
 
-* Such $D$ has size exactly $k$ and is a clique.
-* At most one extra contact outside $R$ is possible at this site.
+### Two finite tests used below
 
-Here and below the finite tests use coordinates $b$ of pairings with the simple roots, with metric $A_0^{-1}$ for their Gram matrix $A_0$. Fold $w$ into the dominant chamber. Order positive roots by their simple coefficients componentwise. The positive roots of $D$ form an upward closed set and no other roots are in $D$. Starting at the empty set, add any maximal positive root outside the current set until the stopping condition holds, ignoring duplicates. This visits every possible set before stopping since every upward closed set has such an ordering. For each visited $D$ before stopping, form
+Use coordinates $b$ of pairings with the simple roots, with metric $A_0^{-1}$ for their Gram matrix $A_0$. Fold $w$ into the dominant chamber. Order positive roots by their simple coefficients componentwise. Then $D$ consists of positive roots and is upward closed. Starting at the empty set, add any maximal positive root outside the current set until the stopping condition holds, ignoring duplicates. This visits every possible set before stopping since every upward closed set has such an ordering. For each visited $D$ before stopping, form
 $$
  Q_D=\{b\ge0:\langle b,r\rangle\le1\quad(r\in R\setminus D)\}.
 $$
-Here vector pairings are in the indicated metric. It suffices to impose the maximal positive roots outside $D$. In this contact test stop when $|D|>k$. The checker proves boundedness and checks the vertices. If all vertices have squared norm below two or are roots, strict convexity excludes $w$. In the remaining cases it verifies $|D|=k$ and the clique property.
+Pairings here use the indicated metric. It suffices to impose the maximal positive roots outside $D$.
 
-Any second extra contact must force the very same $D$ since these are all the available omissions. Drop the chamber inequalities and impose additionally $\langle b,r\rangle\ge1$ on $D$. For this bounded polytope let $x_i$ be its vertices. Its squared-norm-two points lie in the image under $a\mapsto\sum a_i x_i$ of
+A second operation bounds a nonconvex subset of a polytope. Given vertices $x_i$ and a convex function $f$, points in their convex hull satisfying $f(x)\ge0$ belong to the image under $a\mapsto\sum a_i x_i$ of
 $$
- a_i\ge0,\qquad\sum a_i=1,\qquad\sum a_i\|x_i\|^2\ge2.
+ a_i\ge0,\qquad\sum a_i=1,\qquad\sum a_i f(x_i)\ge0.
 $$
-This follows by convexity. The image is the convex hull of the surviving vertices and the interpolations along simplex edges crossing the cut. For each exceptional $D$ the checker tests all pairings in this list of $8,13,7$ points respectively. They exceed one except possibly for equality between roots. Two squared-norm-two nonroots here have pairing strictly above one. Indeed equality in the averaged bound would require both to be convex combinations of roots, hence themselves roots by strict convexity. This proves both assertions.
+This follows by convexity. The image is the convex hull of the surviving vertices and the interpolations along simplex edges crossing the cut. This is the function `cut` in the checker.
 
-Suppose $p$ selects $q$, and set $p=0,q=r\in R$ in the first frame. At $q$ we see the contacts $-r$ and $s-r$ for every selected neighbor $s$ of $r$ in the first root graph. At most one of these lies outside the second root system. In fact $-r$ belongs to that system. Otherwise all the $s-r$ in this list belong, and as $k<d/2$ there is a complete pair indexed by $s,r-s$. Their inner product is $-1$ so their sum $-r$ belongs too.
+### Counting extra contacts
 
-Knowing $-r$, either member of a pair of comparison vectors gives both by reflection and negation. At most $\lfloor(k+1)/2\rfloor$ whole pairs can be unavailable. The checker fixes $r$ by transitivity, discards any $1,3,3$ pairs respectively, and verifies that the surviving pairs and $r$ generate $R$ under reflections. The numbers of cases are $6,120,560$. This proves agreement in dimensions six and seven and in dimension five when there is no extra mismatch. In the remaining five-dimensional case, $q$ has an extra contact and hence all its omissions form a clique. Since $-r$ is a root and is occupied by $p$, it cannot be one of the forced omissions. Thus $q$ selects $p$. In this reverse comparison its clique of omissions cannot remove both members of any pair, which have pairing $-1$. The single possible extra mismatch at $p$ then loses at most one pair. This proves agreement in all cases.
+For the contact test stop when $|D|>k$. The checker proves boundedness of each remaining $Q_D$. If all vertices have squared norm below two or are roots, strict convexity excludes $w$. When the maximum squared norm equals two, only actual vertices with that norm and the required strict violation set can qualify. For all surviving cases the checker verifies $|D|\in\{k-1,k\}$. Sets of size $k-1$ are cliques. Sets of size $k$ have all pairings nonnegative.
+
+For a fixed $D$ there is at most one extra contact with that violation set. To see this drop the chamber inequalities and impose additionally $\langle b,r\rangle\ge1$ on $D$. On the resulting bounded polytope apply the cut with $f(x)=\|x\|^2-2$. In each case every pair of points in the output list has pairing at least one, strictly above one if both are nonroots. Any squared-norm-two nonroot uses at least one nonroot point in its representation by strict convexity. Thus two such contacts with the same $D$ would have pairing above one, violating separation.
+
+All extra contacts at the site have violation sets contained in the same at most $k$ omissions. At most one can have size $k$. Two distinct sets of size $k-1$ would share $k-2$ roots.
+
+* In dimension five the checker finds a single dominant possibility of size three. It generates that set's Weyl orbit by reflections and verifies that two distinct images share at most one member.
+* In dimension six the checker verifies that no root outside a surviving five-set is adjacent to four of its members.
+* In dimension seven every surviving size-six case forces a vertex $w$ with $\langle w,r\rangle=3/2$ on the six-set. For two contacts sharing five such roots, their projections on the unit direction of the sum of those five roots both equal $(15/2)/\sqrt{30}$. Their pairing is then at least $2(15/2)^2/30-2>1$.
+
+This proves both assertions about extra contacts.
+
+### Comparing the two frames
+
+Suppose $p$ selects $q$, and set $p=0,q=r\in R$ in the first frame. At $q$ we see the contacts $-r$ and $s-r$ for every selected neighbor $s$ of $r$ in the first root graph. The neighbors occur in pairs $s,r-s$. If $-r$ were an extra contact, at most one of the $s-r$ contacts could be extra. Since $k+1<d/2$, some complete pair would belong to the second root system. The pair has pairing $-1$ so its sum $-r$ would belong too. Thus $-r$ is a root, and $q$ selects $p$.
+
+Knowing $r$, either member of a pair of adjacent directions gives both by reflection and negation. Let $f$ count whole pairs around $r$ in the first frame which are not in the second root system. The reverse count agrees by common degree and central symmetry. Of the $2f$ directions at the first site at least $2f-2$ are omitted, since each present direction there gives an extra contact at the second site. Thus $2f\le k+2$. In dimensions five and six equality is impossible. Indeed equality requires two extras at both ends, hence pairwise nonnegative omissions. But then the $k$ omissions among the $f$ pairs would have to be drawn at most one per pair, and $k>f$ in either equality case.
+
+The checker fixes $r$ by transitivity, discards any $1,3,4$ pairs respectively, and verifies that the surviving pairs and $r$ generate $R$ under reflections. The numbers of cases are $6,120,1820$. This proves agreement except possibly in dimension five when $f=2$.
+
+### The remaining five-dimensional comparison
+
+Write $D_5=\{\pm e_i\pm e_j:i<j\}$, with $r=e_1+e_2$. The pairs are $\{e_1+\sigma e_j,e_2-\sigma e_j\}$, for $3\le j\le5$ and $\sigma=\pm1$. If the four surviving pairs use all three indices $j$, they generate $D_5$. Indeed one index occurs with both signs. The two signs together with $r$ generate the full $D_3$ on those coordinates (differences already give $e_1-e_2$). Its reflections include permutations and even sign changes. Thus either sign for a new index along one old coordinate generates all its pairs with old coordinates, and their differences supply the remaining roots.
+
+Hence in a disagreement the surviving pairs use exactly two indices, generating the coordinate $D_4$ on the first four coordinates after renaming. The reverse description gives the same common $D_4$ since the comparison list is the same up to signs. Any further common root would generate $D_5$ with it. With $e_5$ normal to this common hyperplane, the other system's exterior roots have form $u\pm e_5$ with $u$ a unit vector pairing integrally with $D_4$. Its coordinates are all integral or all half-integral by the roots $e_i\pm e_j$. Integral coordinates would give a further common root, so $u$ has four entries $\pm1/2$.
+
+An exterior contact from this other frame would force omission of the four roots $\operatorname{sign}(u_i)e_i\pm e_5$ with the same normal sign as the contact. This is a clique identifying the contact uniquely, so at most one exterior contact from the other frame is possible at either site. In fact there are none. Otherwise the resulting clique of omissions could suppress at most one member of each of the two exterior pairs, leaving at least two exterior contacts at the opposite site.
+
+Consequently any disagreement requires **all four** exterior directions adjacent to the step to be omitted at both ends. At $p$ these are $e_1\pm e_5,e_2\pm e_5$. Now take $s=e_1+e_3$, present and selected at both ends since both omit only the four exterior directions. Of the four omissions at $p$ only two are adjacent to $s$. Likewise at $q$ only two omissions are adjacent to $s-r=-e_2+e_3$. Neither comparison with the site $s$ can disagree, a contradiction.
 
 ## 2. A component and its vacancies
 
@@ -59,56 +86,67 @@ because $x\in P$. The set $D$ is nonempty since $\|w\|^2\ge4/G>G$.
 
 ### Possible marks
 
-There are just two alternatives, up to Weyl action. Vectors in the next table use the pairing coordinates of the chamber test.
+There are three alternatives, up to Weyl action. The table uses fundamental weights $\omega_i$ (the coordinate unit vectors in simple-pairing coordinates).
 
 | Type | Vector in 5D | Vector in 6D | Vector in 7D |
 |---|---|---|---|
-| Cross, $\lambda$ | – | $(1,0,0,0,0,1)$ | $(0,0,0,0,0,1,0)$ |
-| Deep, $v$ | $(1,0,0,0,0)$ | $(1,0,0,0,0,0)$ or $(0,0,0,0,0,1)$ | – |
+| Cross, $\lambda$ | $\omega_4+\omega_5$ | $\omega_1+\omega_6$ | $\omega_6$ |
+| Triangle, $b$ | – | $\omega_4$ | – |
+| Cluster, $v$ | $\omega_1,\omega_4,\omega_5$ | $\omega_1,\omega_6$ | $\omega_7$ |
 
-* In the cross case $w=\lambda$ is a lattice vector of squared norm four, $x=\lambda/2$, and $D=Z(\lambda)$ has size eight or ten. The site has at least ten nearest lattice positions. Relative to $z$ these include $0,\lambda$ and every root in $D$, all at distance one since $\langle r,\lambda\rangle=2$ on $D$ by integrality and Cauchy–Schwarz.
-* In the deep case $D$ is contained in $X(v)=\{r\in R:\langle v,r\rangle=1\}$, and the closure of $D$ contains all of $X(v)$. Here $|D|>2n-4$.
+* In the cross case $w=\lambda$ is a lattice vector of squared norm four, $x=\lambda/2$, and $D=Z(\lambda)$ has size $2n-4$. The site has at least $2n-2$ nearest lattice positions. Relative to $z$ these include $0,\lambda$ and every root in $D$, all at distance one since $\langle r,\lambda\rangle=2$ on $D$ by integrality and Cauchy–Schwarz.
+* In the triangle case $w=b$ has squared norm six, $x=b/3$ and $D=Z(b)$. Two roots pair to three with $b$ and thus also give nearest positions.
+* In the cluster case the closure of $D$ under marking contains $X(v)=\{r\in R:\langle v,r\rangle=1\}$, and
+$$
+ \|x-v/2\|^2<1/2,\qquad \|x-v\|^2<\|v\|^2. \tag{2}
+$$
 
-To check this, run the chamber enumeration above stopping only at spreading sets. In $Q_D$ test the strictly convex function $\|w\|^2-2\langle w,\theta\rangle$ where $\theta$ is the highest root. If bounded with no nonzero vertex giving a nonnegative value, (1) is impossible. When the only such vertex is the indicated $\lambda$ giving equality, strict convexity forces exactly $w=\lambda$. This test can overcount sets because $Z(\lambda)$ is then fixed. In all remaining cases including unbounded polyhedra, the checker verifies the deep alternative directly. The numbers of visited sets are $18,72,21$ including stopped sets.
+To check this, run the chamber enumeration above stopping only at spreading sets. In $Q_D$ test the strictly convex function $\|w\|^2-2\langle w,\theta\rangle$ where $\theta$ is the highest root. If bounded with no nonzero vertex giving a nonnegative value, (1) is impossible. When the only such vertex is the indicated $\lambda$ or $b$ giving equality, strict convexity forces exactly that vector. This test can overcount sets because $Z(w)$ is then fixed.
+
+In all remaining cases including unbounded polyhedra, the checker finds a listed $v$ with $X(v)$ in the closure and proves (2). Here $x$ is dominant since $w$ is, so $x$ lies in the simplex of corners $0,\omega_i/m_i$ where $m_i$ are the simple coefficients of $\theta$. For any positive root $r$ outside $D$ one has $\|x\|^2-2\langle x,r\rangle\ge0$. Use this convex function in the cut of §1 on that simplex. The checker tries maximal such $r$ and accepts when the cut list proves the first inequality of (2) everywhere and the second on all nonzero list points. Convexity gives both for every possible $x\ne0$. The numbers of visited sets are $45,95,102$ including stopped sets. The largest certified upper bounds for the first squared distance in (2) are $25/64,13/27,1307/2888$ respectively.
 
 ### Compatibility checks and clusters
 
-At one vacancy two forced mark sets must have nonspreading union. Generate all Weyl images of the listed vectors and their sets $Z(\lambda),X(v)$. Fixing the first by symmetry and testing all second sets, the checker verifies these implications.
+At one vacancy two forced mark sets must have nonspreading union. Generate all Weyl images of the listed vectors and their sets $Z(\lambda),Z(b),X(v)$. Fixing the first by symmetry and testing all second sets, the checker verifies these implications.
 
-* Two compatible deep sets coincide, with the same $v$. A compatible cross set is contained in the deep set.
-* Two compatible cross sets for $\lambda,\lambda'$ with $\langle\lambda,\lambda'\rangle\le0$ require $\lambda'=-\lambda$. Adding any root outside their union makes the union spread.
+* A triangle set is compatible only with itself and identifies $b$ uniquely.
+* Two compatible cluster sets coincide, with the same $v$. A compatible cross set is contained in the cluster set and $\langle\lambda,v\rangle=2$. In particular such a cross displacement $x=\lambda/2$ satisfies (2) as well.
+* Two compatible cross sets for $\lambda,\lambda'$ with $\langle\lambda,\lambda'\rangle\le0$ require dimension six or seven and $\lambda'=-\lambda$.
 
-For each deep $v$ put $g=\|v\|^2$, respectively $1,4/3$ in dimensions five and six. If $X(v)$ is marked about $z$, all positions in
+For each listed cluster vector $v$ put $g=\|v\|^2$. If $X(v)$ is marked about $z$, all positions in
 $$
  z+K(v),\qquad K(v)=\{v-u: u\in Wv\},
 $$
-are vacant, where $W$ is the Weyl group. Indeed the checker forms these $10,27$ lattice vectors respectively, starting with $0$ and $X(v)$ vacant, then marking each position adjacent to more than $k$ already vacant ones. This exhausts $K(v)$. At every $c\in K(v)$ the root directions to its neighbors in the cluster are precisely $X(v-c)$. Consequently for any off-lattice site with nearest position $z+c$ its forced set $D$ there is contained in $X(v-c)$.
+are vacant, where $W$ is the Weyl group. Indeed the checker forms these lattice vectors, starting with $0$ and $X(v)$ vacant, then marking each position adjacent to more than $k$ already vacant ones. This exhausts $K(v)$. At every $c\in K(v)$ the root directions to its neighbors in the cluster are precisely $X(v-c)$. Consequently every off-lattice site with nearest position $z+c$ satisfies (2) in its displacement from $z+c$ with $v-c$ in place of $v$ by compatibility.
 
 ## 3. Collisions and an unused lattice position
 
-Here are geometric consequences for any off-lattice displacement $x$ at a nearest position with $D\subseteq X(v)$. Put $t=\|x\|$, $a=\langle x,v\rangle/\sqrt g$, and $b$ the length of the perpendicular projection. The checker verifies two polar bounds on $v^\perp$. The inequalities $\langle u,r\rangle\le1$ for roots perpendicular to $v$ give squared radius at most $5/4$. The same inequalities for $r\in X(v)$ give squared radius at most four. The first applied to the perpendicular projection of $2x/t^2$ gives $b\le\sqrt5 t^2/4$. Since $t^2\le G\le4/3$, $a^2\ge7t^2/12$. In fact $a>0$. Otherwise each $r\in X(v)$ would satisfy
-$$
- \langle x,r\rangle\le -\sqrt{7/12}\,t/\sqrt g+\sqrt{2-1/g}\, b
- \le -\sqrt{7/12}\,t/\sqrt g+5t^2/8<t^2/2,
-$$
-contradicting $D\ne\varnothing$. In particular $a\ge\sqrt{7/5}\,b$. The second polar bound and $x\in P$ give $a/\sqrt g+b/2\le1$. Thus $b<2/3$ and
-$$
- \|x-v/2\|^2\le g/4 + b^2-(\sqrt g/2)ab
- \le g/4+(1-\sqrt{7g/20})b^2<1/2. \tag{2}
-$$
-For the last inequality use $\sqrt{7g/20}>1/2$ in dimension five and $>2/3$ in dimension six. Also $2\sqrt g\,a>t^2$, so $\|x-v\|^2<g$.
-
-**Collision rule.** If distinct packing sites share a nearest lattice position $z$, both are off the lattice by separation. Neither can be deep, since compatibility and (2) would put both in the same open ball of radius $1/\sqrt2$. Two cross sites require $\langle\lambda,\lambda'\rangle\le0$ by separation. Thus they are opposite cross sites about $z$, and no third is possible.
+**Collision rule.** If distinct packing sites share a nearest lattice position $z$, both are off the lattice by separation. A triangle case is impossible by compatibility and uniqueness of its vector. Neither site can be a cluster case, since (2) and compatibility would put both in the same open ball of radius $1/\sqrt2$. Two cross sites require $\langle\lambda,\lambda'\rangle\le0$ by separation. Thus they are opposite cross sites about $z$ in dimension six or seven, and no third is possible.
 
 The graph assigning each site to its possible nearest positions admits an injection. In a finite inclusion-minimal Hall violation every available position must have at least two incident sites from the violating set, since a site with a private position could be removed. Each site would then have at least ten choices and each position at most two claimants, impossible by counting. Finite Hall matching and a diagonal subsequence give an injection for the countable set. The displacement is bounded by $\sqrt G$, proving upper number density at most $1/V_0$. Together with §2 this excludes two components of selected edges. Hence all of $A$ belongs to one component and uses this lattice.
 
 **Unused position rule.** For any injective nearest assignment, within distance 42 of the assigned position of every off-lattice site there is an unassigned position.
 
-For a cross site $y$ with no such unused position, follow all its other nearest positions to their assignees. There are at least nine and they are again cross sites by the collision rule. Repeat for 20 steps. All required positions are within 42 of the starting assigned position since each step between sites has length two. Each site has at most one predecessor (the other claimant of its assigned position), so there are at least $9^{20}$ distinct endpoints at depth 20 by tracing paths backwards. Yet the packing bound in radius 40 about $y$ gives at most $(1+40\sqrt2)^7<9^{20}$ sites.
+In the triangle case or five-dimensional cross case the other nearest positions cannot be shared, by the collision rule and the distance in the triangle case. For a cross site $y$ in dimensions six or seven with no such unused position, follow all its other nearest positions to their assignees. There are at least nine and they are again cross sites by the collision rule. Repeat for 20 steps. All required positions are within 42 of the starting assigned position since each step between sites has length two. Each site has at most one predecessor (the other claimant of its assigned position), so there are at least $9^{20}$ distinct endpoints at depth 20 by tracing paths backwards. Yet the packing bound in radius 40 about $y$ gives at most $(1+40\sqrt2)^7<9^{20}$ sites.
 
-In the deep case, if every position of the forced cluster $z+K(v)$ had an assignee, there would be $10$ or $27$ separated sites in the closed ball of radius $\sqrt g$ about $z+v$, at least one strictly inside. Indeed any assignee at its own lattice site is on the boundary and any off-lattice assignee is strictly inside by the last consequence of (2) at that vertex. This is impossible by the next elementary spherical bounds.
+In the cluster case, if every position of the forced cluster $z+K(v)$ had an assignee, there would be $|K(v)|$ separated sites in the closed ball of radius $\sqrt g$ about $z+v$, at least one strictly inside. Indeed any assignee at its own lattice site is on the boundary and any off-lattice assignee is strictly inside by (2) at that vertex. This is impossible by the next spherical bounds.
 
-Normalize radii to unit directions about the ball center. No site is at the center since $\sqrt g<\sqrt2$. The pairings are at most $1-1/g$, strictly so when either radius is below $\sqrt g$, because $(a^2+b^2-2)/(2ab)$ increases in either positive radius up to $\sqrt g$. In dimension five use $f(t)=t^2+t$ and in dimension six $f(t)=(t+1/2)^2(t-1/4)=t^3+3t^2/4-1/16$. For $m$ directions, the sum of $f$ over all ordered pairings is at least $m^2/5,m^2/16$ respectively and at most $m f(1)$. The lower bounds use the squared Gram norm bound $m^2/n$ and nonnegativity of the sum of first or third powers by tensor squares. Equality at $m=10,27$ forces every distinct pairing to be a zero of $f$ and the directions to sum to zero (in dimension six contract the zero sum of third tensor powers). An interior site's direction could pair with others only at the smaller zero, $-1$ or $-1/2$, contradicting zero row sum. This proves the unused position rule.
+Normalize radii to unit directions about the ball center. No site is at the center since $\sqrt g<\sqrt2$. The pairings are at most $1-1/g$, strictly so when either radius is below $\sqrt g$, because $(a^2+b^2-2)/(2ab)$ increases in either positive radius up to $\sqrt g$. Use the following polynomials, nonpositive on $[-1,1-1/g]$.
+
+| $n$ | $g$ | $|K(v)|$ | $f(t)$ | $f_0$ |
+|---:|---:|---:|---|---:|
+| 5 | 1 | 10 | $t(t+1)$ | $1/5$ |
+| 5 | $5/4$ | 16 | $(t+3/5)^2(t-1/5)$ | $16/125$ |
+| 6 | $4/3$ | 27 | $(t+1/2)^2(t-1/4)$ | $1/16$ |
+| 7 | $3/2$ | 56 | $(t+1)(t+1/3)^2(t-1/3)$ | $8/189$ |
+
+For $m$ directions write $S_j$ for the sum of $j$-th powers of all ordered pairings. These are squared norms of sums of tensor powers. One has
+$$
+ S_2\ge m^2/n,\qquad S_3\ge 3S_1/(n+2),\qquad S_4\ge 3m^2/(n(n+2)).
+$$
+The first follows by trace. For the second project onto the tensor $u_i\delta_{jk}+u_j\delta_{ik}+u_k\delta_{ij}$ for $u$ the sum of the directions. Its squared norm is $3(n+2)\|u\|^2$ and the pairing with the sum of third powers is $3\|u\|^2$. For the last use the sum of the three pairwise products of Kronecker deltas on four indices, of squared norm $3n(n+2)$ and pairing $3m$ with the sum of fourth powers.
+
+Expanding the polynomials gives $m^2f_0\le\sum f\le m f(1)$ in each case, with equality forcing $S_1=0$. In particular the last polynomial expands to $t^4+4t^3/3+2t^2/9-4t/27-1/27$, so its negative linear coefficient is covered by the cubic estimate. At $m=|K(v)|=f(1)/f_0$ all distinct pairings are zeros of $f$. An interior site's direction could pair with others only at zeros strictly below $1-1/g$. Even the largest of these smaller zeros is less than $-1/(m-1)$, contradicting zero row sum. This proves the unused position rule.
 
 ## 4. Stability of nearest assignment
 
@@ -119,7 +157,7 @@ First, there is a constant $\eta>0$ such that in every exact configuration as ab
 1. No position is $\eta$-near for three sites.
 2. If a nearest position of $y$ is $\eta$-near for a different site, then $y$ has at least ten exact nearest positions.
 
-Otherwise use a sequence with $\eta\to0$, placing the position at zero and the colored lattice in fixed coordinates. Every lattice position lies in or adjacent to $A$, so a nonempty colored exact limit persists. The first assertion follows from the collision rule. For the second, the limiting pair must be opposite cross sites. For large indices the marks $Z(\lambda)$ and $Z(-\lambda)$ at zero are all forced by strict distance below $\sqrt2$ to the corresponding sites. No additional mark is possible by §2. For the site tending to $\lambda/2$, the negative set cannot occur among its own strict violations, since its limiting distances to those positions exceed $\sqrt2$. Thus its forced set is exactly $Z(\lambda)$ for all large indices. Its size $2n-4$ excludes the deep alternative at that nearest position. The site is itself cross with at least ten nearest positions, proving the second assertion.
+Otherwise use a sequence with $\eta\to0$, placing the position at zero and the colored lattice in fixed coordinates. Every lattice position lies in or adjacent to $A$, so a nonempty colored exact limit persists. The first assertion follows from the collision rule. For the second, the limiting pair must be opposite cross sites. For large indices the marks $Z(\lambda)$ and $Z(-\lambda)$ at zero are all forced by strict distance below $\sqrt2$ to the corresponding sites. The site with nearest position zero cannot be a triangle case by compatibility. A cluster case would require both opposite cross sets to lie in the same $X(v)$, impossible since they contain opposite roots. Thus the site is cross with at least ten nearest positions, proving the second assertion.
 
 Consider now any sequence satisfying the hypotheses with $\epsilon\to0$. For all sufficiently late terms every point of space is within three of $A$. Otherwise choose a point at distance three by continuity, using nonemptiness. A pointed limit there retains colored sites and has the exact hypotheses. Its origin is within $\sqrt G+\sqrt2<3$ of a colored site by §2, impossible. Thus every pointed limit is an exact configuration with a single aligned colored lattice.
 

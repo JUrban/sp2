@@ -40,6 +40,8 @@ def source_data(n):
     assert source['dimension'] == n
     if n == 51:
         assert row['kernel_sha256'] == power51.FROZEN_HASH
+        trace = (power51.SOURCE / power51.TRACE).read_bytes()
+        assert sha256(trace).hexdigest() == power51.TRACE_HASH
         return source
     if n <= 96:
         if 'kernel' not in source:
@@ -168,12 +170,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dimensions", type=int, nargs="*")
     parser.add_argument("--geometry", action="store_true", help="Replay the original angular proof too")
+    parser.add_argument("--reuse-51", action="store_true", help="Use the prior geometry replay for 51D")
     parser.add_argument("--write", action="store_true", help="Write the table after replay")
     args = parser.parse_args()
     dims = sorted(int(path.stem[1:]) for path in (HERE/'certificates').glob("d*.json"))
     assert dims and (not args.write or not args.dimensions)
     old = previous()
-    results = [replay(n, old[n], args.geometry) for n in args.dimensions or dims]
+    if args.write:
+        assert dims == list(range(49, 280))
+    results = [replay(n, old[n], args.geometry and not (n == 51 and args.reuse_51))
+               for n in args.dimensions or dims]
     table = HERE / "results.csv"
     if args.write:
         with table.open("w") as file:

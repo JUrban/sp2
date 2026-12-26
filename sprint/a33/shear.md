@@ -55,3 +55,14 @@ $$
  t=1/p,\qquad h=(2D-p+\ell)/4,\qquad C=(2D-p-1/p)/4 .
 $$
 Thus the determinant condition $h=1$ occurs at $D=2.4$ when $p=1$. The triangle method of [Astra 26](../a26/README.md) is a candidate for getting close to this threshold.
+
+The [four-point extension](radial.md) implements this with three-row cap estimates and obtains $D\ge2.40058$ when $q\ge.6366195$, including [a version outside the unit circle](radial.md#extension-outside-the-unit-circle).
+
+## A finite consequence without spherical bounds
+
+Taking only the ratio 3 theorem above, the [localized slit theorem](../lead/exponent/finite.md#variable-slit-and-alternative-envelope) at $Y_0=3.7$, $c=.318$ gives
+$$
+ -\frac{\log_2\Delta_n}n\ge\tfrac12\log_2(2\pi/e)+1.1523\cdot10^{-10}
+ \qquad(n\ge2\cdot10^{24}).
+$$
+Indeed $Y_0-1/(4Y_0)>3$. Joint normalization gives $M=1$, and the unit diagonal costs at most one, so the slit packet assumption holds with 3 in place of $m^2$. Apply the theorem with its original $\tau=mb^2$ and $\eta=71\sqrt b+(17+\log(\tau)/2)/\tau$ in contour notation. The [directed check](shear.py) at $m=10^{24}$ gives the stated gain, which increases with dimension.

@@ -54,9 +54,9 @@ The proof is identical, multiplying the two translated operators between the sta
 
 ## Finite radial inputs
 
-The [replay](shear.py) checks (1) as follows. There is at most one point of squared radius at most $.15$. Write $B(R)$ for the classical rate in [the finite spherical estimate](../a15/radial.md) evaluated with cosine $\max(0,1-.3183/R)$. On four intervals $[l,R]$ covering $[.15,.5]$ the check gives $B(R)<.7l-.001$. This proves the short estimate with $C\ge.7$.
+The [replay](shear.py) checks (1) as follows. There is at most one point of squared radius at most $.15$. Write $B(R)$ for the classical rate in [the finite spherical estimate](../a15/radial.md) evaluated with cosine $\max(0,1-.3183/R)$. On five intervals $[l,R]$ covering $[.15,.51]$ the check gives $B(R)<.7l-.001$. This proves the short estimate with $C\ge.7$.
 
-For the long estimate it suffices to take $D=D_0$ because both $\kappa$ and $h/\kappa=(1+(D-1)/\sqrt{1+D^2})/2$ increase. In this paragraph and the cap computation $\kappa,h$ are at $D_0$. On five intervals covering $[.29,.54]$ the same rate obeys $B(R)<1.3l-.2625$. On 44 intervals covering $[.54,.71]$ use the [one-row count](../a14/one_row.md#shell-rate), replacing its cosine by $s=1-.3183/R$. The script verifies the edge inequality at every upper endpoint and the estimate $2H(\alpha)-2H(.005)<1.3l-.2625$ there in that note's notation. A common error $10^{-7}$ suffices in both bounds. As $\log(\kappa/h)\le\log(1.3)<.26237$, this part costs at most $(h/\kappa)^m$.
+For the long estimate it suffices to take $D=D_0$ because both $\kappa$ and $h/\kappa=(1+(D-1)/\sqrt{1+D^2})/2$ increase. In this paragraph and the cap computation $\kappa,h$ are at $D_0$. On seven intervals covering $[.225,.54]$ the same rate obeys $B(R)<1.3l-.2625$. On 44 intervals covering $[.54,.71]$ use the [one-row count](../a14/one_row.md#shell-rate), replacing its cosine by $s=1-.3183/R$. The script verifies the edge inequality at every upper endpoint and the estimate $2H(\alpha)-2H(.005)<1.3l-.2625$ there in that note's notation. A common error $10^{-7}$ suffices in both bounds. As $\log(\kappa/h)\le\log(1.3)<.26237$, this part costs at most $(h/\kappa)^m$.
 
 For larger radii use [the three-row cap bound](../a26/three.md#3-four-finite-codes) with the following replacement constants, $q_*=.6366197$ and $\gamma=\log(q_*/g)$. For clarity the exact triples $a,b$ appear in the array `caps` at the start of [shear.py](shear.py).
 
@@ -85,3 +85,31 @@ The [output](shear.log) includes both midline checks. Run from the repository ro
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 10 venv/bin/python -B sprint/a33/shear.py
 ```
+
+## Extension outside the unit circle
+
+With the same $D_0,g$ as in either row, let $z=a+ib$, $a,b>0$, $D=b/a\ge D_0$ and $1\le\rho=|z|\le D$. Then
+$$
+ [2(\rho-b)]^{m/2}\|A_z\|_{2\to2}\le3M .
+$$
+Apply the [shear identity](shear.md) to $\sqrt\rho X_i$ at $z/\rho$ with $p=\rho$. Return to the original coordinates before using the real bounds. The $F$ estimate is unchanged using $\rho/\ell$ instead of $1/\ell$. In $H$ we have prefactor $\rho^{-m}$, $t=1$, and in place of $\ell,C,h,\kappa$ use
+$$
+ L=\rho\ell,\quad C'=\frac{2\rho D-\rho^2-1}4,\quad
+ h'=\frac{\rho(D+R-\rho)}4,\quad \kappa'=\frac{\rho R}2,
+ \qquad R=\sqrt{1+D^2}.
+$$
+Here $L\le1$, and $C'\ge C$ because $\rho\le D$. If $\rho\ge1.53$ then $C'\ge1$ by substitution of $D=2.4,\rho=1.53$ and monotonicity on the permitted range. Use the original two-copy operator estimate in this case.
+
+For $1\le\rho\le1.53$ use the same short and long arguments with $.51$ replacing $.5$, and $.225$ replacing $.29$. Indeed,
+$$
+ .51(h'/\kappa')^2\ge .51\left(\frac{5-1.53}{5.2}\right)^2>.225,
+$$
+since $h'/\kappa'=(1+(D-\rho)/R)/2$ increases with $D$. The short bound at $.51$ and the long bound from $.225$ at $\rho=1$ were verified above. For fixed $D$ and squared radius $y\ge.225$ the derivative with respect to $\rho$ of $\log(\kappa'/h')-\kappa' y$ is
+$$
+ \frac1{D+R-\rho}-\frac{R y}2\le\frac1{5-1.53}-1.3\cdot.225<0.
+$$
+This proves the required long bound termwise from its value at $\rho=1$. The triangle determinant is now $Lh'/\kappa'$, so in both cases
+$$
+ \|H\|^2\le24M^2(\rho^2\ell)^{-m}\|u\|_4^4.
+$$
+The mixed product has factor $(2a/\rho)^m$ and $a\ell=\rho-b$. The claimed result follows as before.

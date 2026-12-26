@@ -96,10 +96,21 @@ if __name__ == "__main__":
         three_rows(*data)
     assert (A("1.3")).log() < A(".26237")
     assert A(1)/A("1.3")**2/2 > A(".29")
-    short = shells(Q(15,100),Q(1,2),Q(6366,10000),A(".7"),A(".001"))
-    low = shells(Q(29,100),Q(54,100),Q(6366,10000),A("1.3"),A(".2625"))
+    assert (2*A("2.4")*A("1.53")-A("1.53")**2-1)/4 > 1
+    assert A(".51")*((5-A("1.53"))/A("5.2"))**2 > A(".225")
+    assert A("1.3")*A(".225") > 1/(5-A("1.53"))
+    short = shells(Q(15,100),Q(51,100),Q(6366,10000),A(".7"),A(".001"))
+    low = shells(Q(225,1000),Q(54,100),Q(6366,10000),A("1.3"),A(".2625"))
     mid = mid_shell(Q(54,100),Q(71,100))
     assert A(low+mid+short).log() < m0*A(".0001")
     print("short, low, middle shell counts",short,low,mid)
     apply("2.40058",".6366195","2.49545")
     apply("2.40065",".6366","2.49552")
+    Y = A("3.7")
+    assert Y-1/(4*Y)>3
+    b = A.pi()*A(".318")/(2*(A.pi()*Y).cosh()**2)
+    tau = m0*b*b
+    eta = 71*b.sqrt()+(17+tau.log()/2)/tau
+    gain = (1-eta)*b/(2*A(2).log())
+    assert gain > A("1.1523e-10")
+    print("Y = 3.7, n >= 2e24, localized gain",gain.str(16))

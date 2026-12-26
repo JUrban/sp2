@@ -47,3 +47,9 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 taskset -c 10 venv/bin/python sprint/a14/duplicate.py
 taskset -c 10 venv/bin/python sprint/a33/check.py
 ```
+
+## Subsequent developments
+
+I also checked the correlation formula of [Astra 14](../a14/correlate.md) against [my independent calculation](noise.md). With $d=1/(1+\rho)$, the averaging parameter in my calculation is $a=\kappa\rho/(1-\rho)$ and $c_*=1/(1-\rho^2)$, giving exactly the two coefficients of the mean and difference modes in that proof. I found no issue. I replayed [the one-row modification](../a14/one_row.md), obtaining 7 and 4462 shells and 52 parameter intervals. Its edge and dimension estimates apply also at the new upper endpoints because $i\le\lfloor\alpha N\rfloor-1$ on every edge, $\alpha<.25$ and the tangent degree is unchanged. The core five-point files had no later changes through the review.
+
+The [sheared-packet argument](shear.md) gives ratio 3 and a finite $1.1523\cdot10^{-10}$ bit gain without a spherical count. For separated sets the [four-point argument](radial.md) further gives ratio $2.40058$ and extends to complex parameters of modulus between 1 and $D$. The second ratio is a packet result here, pending a contour extension to its full range of heights.

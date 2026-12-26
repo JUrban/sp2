@@ -85,3 +85,15 @@ eta = 79*rho + (17+t.log()/2)/t
 alt = (1-eta)*b/(2*log2)
 assert alt > A("1.5239e-11")
 print("PASS variable slit checks, gamma alternative at n=2e27", alt.str(18))
+
+# The five-point corollary, using the constants checked by a14/duplicate.py.
+assert 1+22*(-m*(A(".00005")-A("1e-7"))).exp() < 2
+assert 592*(-m*(A(".00022")-A("1e-7"))).exp()<(-m*A(".0001")).exp()
+assert 8*(-m*(2+A(".7").log())).exp()+8*(-m*A(".001")).exp()+4000*A(32).sqrt()*(-m*A(".00005")).exp()<1
+b = A(".318") * pi / (2 * (pi*A("3.9541")).cosh()**2)
+rho = b.sqrt()
+assert A("3.24224e-11") < b < A("3.24225e-11")
+threshold(2*10**24,"2.29e-11")
+threshold(10**27,"2.3377e-11")
+t = A("2e27")*b*b
+assert (1-79*rho-(17+t.log()/2)/t)*b/(2*log2)>A("2.3377e-11")

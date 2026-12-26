@@ -1,6 +1,6 @@
 # A criterion excluding only short odd-rounding displacements
 
-**Theorem.** Take complete parallel $D_7$ layers with separation $\sqrt2$, allowing **arbitrary independent orientations and continuous shifts**. At a projected site $p$ with nearest projected distance below $1/\sqrt2$, consider neighbors $q,r$ at distances below one from $p$. Only if $p,q,r$ all have the same translation lattice, write $S_{qr}$ for the sum of absolute coordinate rounding errors of the shift difference in that frame. Require
+**Theorem.** Take complete parallel $D_7$ layers with separation $\sqrt2$, allowing **arbitrary independent orientations and continuous shifts**. At a projected site $p$ with nearest projected distance below $1/\sqrt2$, choose one nearest neighbor $q$. Consider each other neighbor $r$ at distance below one from $p$. Only if $p,q,r$ all have the same translation lattice, write $S_{qr}$ for the sum of absolute coordinate rounding errors of the shift difference in that frame. Require
 $$
  S_{qr}\ge1/5\qquad\text{or}\qquad |q-r|^2\ge6/5.
 $$
@@ -38,7 +38,7 @@ Also $E-2m\ge w$ by subtracting $m$ from each entry and using $\sqrt7\le5$. Henc
 
 ## Angular constraints
 
-Take two neighbors $q,r$ at distances $x,y$ and put $u=H(x)+H(y)$, $s=1/5$. Their rounding sum to one another is at most $u$ since both were compared with the same opposite class. For two aligned neighbors a lower bound on $|q-r|^2$ is
+Take two neighbors $q,r$ at distances $x,y$ and put $u=H(x)+H(y)$, $s=1/5$. Their rounding sum to one another is at most $u$ since both were compared with the same opposite class. For two aligned neighbors including the chosen nearest one a lower bound on $|q-r|^2$ is
 $$
  h(x,y)=\begin{cases}
  6/5 &u<s,\\
@@ -47,6 +47,8 @@ $$
  \end{cases}
 $$
 For the middle case, if the actual rounding sum $S_{qr}$ lies in $[s,u]$, the largest rounding error is at least $S_{qr}/7$. Use the internal upper bound $1-(2-S_{qr})M$ with that largest error $M$ and minimize the concave product on $[s,u]$. If $S_{qr}<s$, the assumed gap suffices. For the last case the usual internal upper bound is at most $u/2$.
+
+For two aligned neighbors neither of which is the chosen nearest one, use $\min(1,2-u/2)$. This follows from the same internal upper bound, since $M\le1/2$.
 
 For one aligned and one rotated neighbor there is a stronger bound
 $$
@@ -114,6 +116,6 @@ with $t=0$ if $k$ lies on the directed arc $i$ to $j$ and $t=2\pi$ otherwise. Re
 
 Run `venv/bin/python -B sprint/a46/continuous/caps/check.py` at repository root with assertions and python-flint. See [check.py](check.py) and [the numerical log](check.log). The calculations use exact rational operations with directed enclosures of square roots and trigonometric functions by Arb at 100 bits. Each transcendental bound is replaced by the appropriate rational endpoint.
 
-The checker recursively covers nondecreasing lists of two to eight neighbor radii in $[1/2,1]$. It discards a box when the cap sum at lower radii is small enough or when the nearest neighbor is necessarily at least $1/\sqrt2$ away. Otherwise enumerate all orientation choices aligned or rotated subject to the known alignments of the first neighbor and those with upper radii below $1/\sqrt2$. For five or more neighbors a preliminary check can also use just the weak triple inequality. Use upper radii to test the angular constraints. Reject if a gap is impossible. With three or more neighbors reject if even the two smallest angular costs at each vertex sum over all vertices to more than $4\pi$. Also enumerate possible cyclic orders up to rotation and reversal. If none has total successive angular lower bounds at most $2\pi$ the box is impossible.
+Put the chosen nearest neighbor first, freely ordering any other ties. The checker recursively covers nondecreasing lists of two to eight neighbor radii in $[1/2,1]$. It discards a box when the cap sum at lower radii is small enough or when the nearest neighbor is necessarily at least $1/\sqrt2$ away. Otherwise enumerate all orientation choices aligned or rotated subject to the known alignments of the first neighbor and those with upper radii below $1/\sqrt2$. For five or more neighbors a preliminary check can also use just the weak triple inequality. Use upper radii to test the angular constraints. Reject if a gap is impossible. With three or more neighbors reject if even the two smallest angular costs at each vertex sum over all vertices to more than $4\pi$. Also enumerate possible cyclic orders up to rotation and reversal. If none has total successive angular lower bounds at most $2\pi$ the box is impossible.
 
 For three and four neighbors repeat if necessary with every parity assignment up to a global flip. The additional angular improvement for three and four neighbors uses at most ten rounds at a time and ignores improvements below $10^{-7}$. Unresolved boxes split at the integer midpoint in units $1/4096$ on an interval maximizing its squared width times the distance of its lower endpoint from one. Propagate the split to the earlier upper or later lower endpoints by the sorting order. A failure to find an interior splitting point stops the proof by assertion. All branches close.

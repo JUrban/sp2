@@ -41,12 +41,13 @@ def angle(x,y,h):
     return A(c).acos().lower().fmpq()
 
 @lru_cache(120000)
-def gap(i,j,off,same=False):
+def gap(i,j,off,same=False,nearest=True):
     x,u,w=data(i)
     y,v,z=data(j)
     m=u+v
     if off==2:return angle(x,y,min(O,Q(5,2)-x*x-y*y))
     if off==1 and m<2:h=1+(2-m)/4
+    elif not nearest and m<=2:h=O
     elif m<S:h=Q(6,5)
     elif m<=2:h=1+min(S*(2-S),m*(2-m))/7
     else:h=2-m/2
@@ -135,7 +136,7 @@ def no_cycle(A,n):
 
 def exclude_assignment(r,F):
     n=len(r)
-    A=[[gap(min(i,j),max(i,j),F[a]+F[b])for a,i in enumerate(r)]for b,j in enumerate(r)]
+    A=[[gap(min(i,j),max(i,j),F[a]+F[b],False,min(a,b)==0)for a,i in enumerate(r)]for b,j in enumerate(r)]
     if any(A[i][j]>P for j,i in combinations(range(n),2)):return True
     if n==2:return False
     if no_cycle(A,n):return True
@@ -148,7 +149,7 @@ def exclude_assignment(r,F):
         C=[x[:] for x in A]
         for j,i in combinations(range(n),2):
             if signs[i]==signs[j]:
-                C[i][j]=C[j][i]=max(C[i][j],gap(r[j],r[i],F[i]+F[j],True))
+                C[i][j]=C[j][i]=max(C[i][j],gap(r[j],r[i],F[i]+F[j],True,j==0))
         if any(C[i][j]>P for j,i in combinations(range(n),2)):continue
         if no_cycle(C,n):continue
         if close(r,C,n,F):continue

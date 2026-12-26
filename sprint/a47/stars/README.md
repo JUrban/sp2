@@ -1,6 +1,6 @@
 # Independent audit of the defect-degree density argument
 
-**Extension.** [The stronger theorem](strong.md) proves the same sharp density and average error bounds at bad degree 38 for $E_6$ and 64 for $E_7$, retaining tolerance $10^{-36}$ and the radius $3/2$. Run `taskset -c 9 venv/bin/python sprint/a47/stars/strong.py` from the repository root. See [the replay](strong.log).
+**Extension.** [The stronger theorem](strong.md) proves the same sharp density and average error bounds at bad degree 39 for $E_6$ and 64 for $E_7$, retaining tolerance $10^{-36}$ and the radius $3/2$. Run `taskset -c 9 venv/bin/python sprint/a47/stars/strong.py` from the repository root. See [the replay](strong.log).
 
 I checked [a48/density.md](../../a48/density.md) through `1f476d0`, with close-defect limits **19, 36, 61**. I find no gap in those sufficient conditions. The sharp quantities here are the resulting densities. The degree threshold 17 in dimension five for *containment with an exact triangle* is a different sharp statement. None of this identifies optimal degree thresholds for density.
 
@@ -45,3 +45,7 @@ Overlap of the two charts uses $11/14$ of the initial lower count in each, at de
 For the degree reduction the three omissions, when present, are still small, which permits the stronger frame estimate $10^8\eta$. The comparisons use $\eta=10^{-80}$ and can keep the original labels at smaller tolerances while bounding all errors using $\epsilon_0=10^{-85}$. The larger radius $3/2$ in the hypothesis remains essential for the counting argument.
 
 I used the supplied downstream root-cell, reflection and local volume estimates and reviewed their interfaces. The polyhedral replays use the same rational library as the authors. This is a paper-and-code audit, without new formalization.
+
+## Degree obstructions
+
+I checked [the reversal stacks](../../a48/layers.md) through commit `e190129`. The deleted nodes in the given Cartan diagrams leave the claimed $A_4,D_5,E_6$ diagrams with determinants $5,4,3$. Thus the vertical squared spacings are $4/5,3/4,2/3$. Two layers apart means distance at least $2\sqrt{2/3}>3/2$. Only the horizontal contacts contribute to bad degree at the reversal layers, giving $20,40,72$ respectively. The nonintegral reverse pairings differ from every integer by at least $1/3$, well beyond the perturbation bound. The obstruction applies to periodic uniqueness and positive average error control. Combining this construction with our [stronger sufficient condition](strong.md) proves the optimal periodic uniqueness degree of **39 in six dimensions**, alongside the earlier optimal 19 in five dimensions. For the separate omission counterexample, the displayed orthogonal map takes each $D_4$ root to a $D_4$ root by adding or subtracting columns, and the two increment classes give a nonintegral cross-layer pairing $-3/2$ at transitions.

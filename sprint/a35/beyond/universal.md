@@ -7,7 +7,7 @@ The proof starts with a positive semidefinite kernel on the sphere and
 the elementary [matrix Nash inequality](sharp.md). It does not need
 high-weight formulas.
 
-Let $n\ge2$ and let $K(x,y)$ be any bounded measurable kernel of
+Let $n\ge2$ and let $K(x,y)$ be any bounded Borel measurable kernel of
 finite matrices on the unit sphere whose block matrices on finite
 sets are positive semidefinite. Write $\sigma$ for uniform probability.
 Define
@@ -32,7 +32,7 @@ $$
   \frac{((1-s)/2)^{n/2}}{1-\max(0,2s-1)^n}
  \ \ge\ c\sqrt n\,e^{-n\Lambda}\quad} \tag{2}
 $$
-for an absolute $c>0$. These are lower bounds on a specific
+with $c=1/10$. These are lower bounds on a specific
 **method of upper bounds**. Neither inequality is a lower bound
 on packing density or an obstruction to different methods.
 
@@ -130,3 +130,43 @@ obeys (2). In view of [the upper theorem](mixture.md), the limiting
 exponent of the entire method is exactly $\Lambda$, even allowing
 arbitrarily many rows growing at any rate permitted by the finite
 representation formulas. See also [the multiplier extension](spectral.md).
+
+## Explicit constants for every $n\ge2$
+
+The ratio $(1-e^{-\sqrt t})/\min(1,2t)$ in the projection argument
+is minimized at $t=1/2$. This follows by differentiation on the
+two intervals, or by concavity of the numerator.
+Its minimum is greater than $1/2$. Also
+$$
+ \frac{V_n n^{n/2}}{(2\pi)^n}\ge
+ \frac{e^{-n\Lambda}}{\sqrt{\pi n}}\,e^{-1/(6n)} .
+$$
+For the latter bound, let $R(x)$ be the remainder in
+$\log\Gamma(x+1)=(x+1/2)\log x-x+\tfrac12\log(2\pi)+R(x)$.
+The gamma recursion gives, with $u=1/(2x+1)$,
+$$
+ R(x)-R(x+1)=(x+1/2)\log(1+1/x)-1
+ =\sum_{j\ge1}\frac{u^{2j}}{2j+1}\le\frac1{12x(x+1)}.
+$$
+Telescope using $R(x+j)\to0$ and take $x=n/2$.
+Thus the coefficient in (2) is at least
+$e^{-1/8-1/12}/(4\sqrt\pi)>1/10$.
+
+For the other quotients of [the spectral proof](spectral.md)
+the following constants multiplying $\sqrt n\,e^{-n\Lambda}$
+follow in the same dimension range.
+
+| Multiplier | Valid lower constant |
+|---|---:|
+| Euclidean heat mixtures | $1/2$ |
+| Nonnegative power series in $(1+t)/2$ | $1/40$ |
+| Nonnegative power series in $t$ | $1/60500$ |
+
+For the first line use (1) there with $(1+2/n)^{n/2}\ge2$
+and $e^{-1/12}/\sqrt\pi>1/2$.
+For the second use the factor at least $1/4$ in (3) there
+when $s\ge0$. For the third the factor in (4) there is at least
+$1/6050$ when $s\ge1/10$. For the remaining angles on either line
+the trivial $(.45)^{n/2}$ lower bound suffices, since
+$.45\cdot2\pi/e>1.03$ and
+$(1.03)^{n/2}\ge1+.015n\ge\sqrt{.06n}$.

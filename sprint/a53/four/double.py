@@ -1,7 +1,8 @@
 """Small-loss inequalities for two mixed blocks, using exact fractions."""
 from fractions import Fraction as F
 from itertools import combinations, combinations_with_replacement, product
-assert __debug__
+if not __debug__:
+    raise RuntimeError("Enable Python assertions")
 VALUE=(0,1,4,9,16,26,39,54,70,90,100)
 T=F(9,10)
 # (number of axes shared in this block, cost, number of H mismatches)

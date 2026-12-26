@@ -4,7 +4,8 @@ from fractions import Fraction as R
 from itertools import combinations, permutations, product
 from math import gcd
 
-assert __debug__
+if not __debug__:
+    raise RuntimeError("Enable Python assertions")
 LIMIT = R(4, 3)
 
 

@@ -11,6 +11,7 @@ to the five occurrences.
 Thus after this extension any unresolved configuration must
 have a pure H or HHH four-space with a class of size three **and**
 another varying block other than pure HHH on $2,2,1$.
+See [the primary block argument](primary.md) for such combinations.
 
 ## Four binary columns
 

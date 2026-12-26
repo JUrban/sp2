@@ -6,7 +6,10 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"a17"/"rotation"))
 from check_block import (A, CUTS, I, PATTERNS, SCALE, STARS, block_mesh,
                          block_costs, four_point_check)
-assert __debug__
+if not __debug__:
+    raise RuntimeError("Enable Python assertions")
+assert A==[0,1,4] and STARS==([2,5,7],[3,6,8])
+assert PATTERNS[2:]==[(1,3,4),(2,3,3)]
 
 S=SCALE
 EDGES=list(combinations(range(5),2))
@@ -108,6 +111,7 @@ def odd(data):
                 survivors+=1
                 cert=np.array(list(candidates(h,y)),dtype=I)
                 assert cert.min()>=0 and cert.max()<=400 and cert.shape[1]==16
+                assert (cert[:,:10].sum(axis=1)>0).all()
                 maxima=block_costs(data,h,cert)
                 bound=maxima.reshape(-1,3,2).max(axis=2)@(4-h)
                 left=cert[:,:10]@(180*y+u+9)

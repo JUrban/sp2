@@ -258,7 +258,8 @@ balanced cut separates some pair there.
 
 This proves the claimed theorem. The remaining pure H and HHH
 situations, including combinations with other blocks, are outside
-the statement.
+the statement. See the [supplement](supplement.md) and
+[primary block](primary.md) extensions.
 
 ## Reproduction
 

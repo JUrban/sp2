@@ -1,6 +1,7 @@
 """Scalar inequalities for a mixed four-space. See mixed.md."""
 from fractions import Fraction as F
-assert __debug__
+if not __debug__:
+    raise RuntimeError("Enable Python assertions")
 a=F(39,25)
 
 def p(t):

@@ -256,8 +256,9 @@ $$
  \sum_{e\subset U} b_e\le\sum_{e\subset U} X_e
  \qquad(|U|=4).
 $$
-If $U$ contains the triangle, its charge is at most eight
-by $f(t)\le t$, and the result follows. Otherwise write
+If $U$ contains the triangle, the triangle charge is at most eight
+by $f(t)\le t$, and the three cross charges are at most two
+each. Otherwise write
 $U=\{i,j,3,4\}$. In each column where $ij$ is marked one,
 $q_{ij}\le0$. When marked zero with $s\le.6$ we have
 $q_{ij}\le h_i+h_j$ for either outside label by the mesh test.

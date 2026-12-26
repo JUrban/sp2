@@ -1,7 +1,8 @@
 """One complementary block and the remaining phase columns. See supplement.md."""
 from fractions import Fraction as F
 from itertools import product
-assert __debug__
+if not __debug__:
+    raise RuntimeError("Enable Python assertions")
 
 def psi(t,d):
     z=t*(1-t)

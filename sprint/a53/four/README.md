@@ -13,8 +13,13 @@ shifts, repeated heights and arbitrary numbers of layers outside
 the five under consideration.
 
 The [extension to mixed Hadamard comparisons](mixed.md) weakens
-the four-space restrictions further. To replay all the four-space
-checks run `sh sprint/a53/four/replay.sh` from the repository root.
+the four-space restrictions further. The
+[supplement argument](supplement.md) then allows pure Hadamard
+blocks with classes of size at most two. The
+[primary block argument](primary.md) handles size-three classes
+in combination with other varying blocks. To replay the checks
+in this directory run `sh sprint/a53/four/replay.sh` from the
+repository root. The [combined log](replay.log) records the results.
 
 ## Pair costs
 

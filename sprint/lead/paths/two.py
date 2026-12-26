@@ -2,11 +2,11 @@
 from trial import *
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import eigsh, spsolve
-def graph(n,k,L,depth=7,slope=3,lower=65,include_rows=False):
+def graph(n,k,L,depth=7,slope=3,lower=65,include_rows=False,band=None,start=0):
  rows=[]
- for j in range(min(k,depth)+1):
+ for j in range(start,min(k,depth)+1):
   hi=round(L-slope*j)
-  rows.extend([(i,j) for i in range(max(k,L-lower),hi+1)])
+  rows.extend([(i,j) for i in range(max(k,L-lower,hi-band if band else k),hi+1)])
  idx={a:l for l,a in enumerate(rows)}
  ids=np.arange(len(rows))
  i,j=np.array(rows,dtype=float).T

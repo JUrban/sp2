@@ -53,3 +53,48 @@ $$
  \tag{2}
 $$
 This allows $s>1/2$ in the finite graph search without changing dimension.
+
+## Checking any trial vector by integers
+
+In particular, the stationarity argument above **removes the componentwise test**. For every $v\ge0$ with $v^T(J-sI)v>0$, normalize by $\sum \sqrt{D_i}v_i$ and take a maximum on the resulting compact simplex. The maximum supplies a new witness satisfying (1) with a right hand side no larger than the one computed for $v$. This holds whether or not $v$ passes the componentwise test. It permits a verifier to use any approximate eigensolver or linear solver to *suggest* a trial vector. The proof uses the resulting integers only.
+
+For integer $v_i\ge0$, compute a lower bound for $2^{60}J_{ij}$ by taking the integer square root of the floor of $2^{120}T_{ij}T_{ji}$. The diagonal term uses exact rational $s$. For an upper bound on the linear functional, choose a power of two $M$ so that $D_i/M^2\le1$ for every $i$. Use
+$$
+ \sqrt{D_i} \le M2^{-90}\left(1+\left\lfloor\sqrt{\lfloor 2^{180}D_i/M^2\rfloor}\right\rfloor\right).
+$$
+The final rational expression and the projection power in (2) can be enclosed by Arb. Dimensions may instead be enclosed directly and their square roots taken with Arb.
+
+## Certifying a block of dimensions from its endpoints
+
+Fix the integer vector $v$ and a support of pairs $(i,j)$, $i\ge k\ge j\ge0$. Use (81) in the reference for $T$ as in [verify.py](verify.py). With $h_i(n)=(2i+n-2)\binom{n+i-3}i/(n-2)$ the dimensions are
+$$
+ D_{ij}=h_i(n)h_j(n-2)\frac{(i-j+1)(i+j+n-3)}{(i+1)(i+n-3)},\qquad d=h_k(n-1).
+$$
+All these expressions extend to positive functions of real $n\ge8$ on the selected edges and vertices. Set
+$$
+ A(n)=\log\frac{(\sum v_{ij}\sqrt{D_{ij}})^2}{d\|v\|^2},\qquad
+ Q(n)=\log\frac{v^T Jv}{\|v\|^2} .
+$$
+We assume $v\ge0$ and some edge has two positive entries. On any interval $[l,h]$ with $l\ge8$, put $B=\max(i+j+4)$ over the vertices. Then
+$$
+ A''\ge-B/(l-5)^2,\qquad Q''\le6/(l-5)^2.
+$$
+
+Indeed the second derivative of the logarithm of a positive sum is the weighted mean of the individual log second derivatives plus the variance of the individual log derivatives, with weights proportional to the summands. In $D_{ij}/d$ at most $i+j+4$ numerator factors depend on $n$, each of the form $n+c$ with $c\ge-5$. There are $i+1$ and $j+1$ from the harmonics, one from the correction, and one from dividing by $d$. Denominator factors help the lower bound. Applying the positive sum formula to $\sum v_{ij}\sqrt{D_{ij}/d}$ proves the first inequality.
+
+Each $T$ on an edge has at most two such numerator factors and at most two denominator factors. Hence the edge weight $J_{ij}$ (here $i,j$ index vertices) has log derivative bounded in absolute value by $2/(l-5)$, and log second derivative at most $2/(l-5)^2$. Bounding the variance by the second moment proves the other claim.
+
+Write $t=(n-l)/(h-l)$, $R=(n-l)(h-n)/(l-5)^2$. Linear interpolation therefore gives
+$$
+ A(n)\le(1-t)A(l)+tA(h)+BR/2,\qquad
+ Q(n)\ge(1-t)Q(l)+tQ(h)-3R .
+$$
+Take the resulting upper and lower bounds as $a$ and $\log\lambda$, respectively, using outward rounded endpoint data. Take $s=\lambda-2(1-\lambda)/n$. Where $1/2<s<1$, applying (1) with the variational argument and then (2) gives
+$$
+ \Delta_n\le \frac{(1+n/2)e^a}{1-(2s-1)^n}\left(\frac{1-s}{2}\right)^{n/2}.
+$$
+
+### Reproduction
+
+[blocks.py](blocks.py) uses the middle dimension to propose one rounded nonnegative integer vector via [fast.py](fast.py), then proves the upper bounds for $A$ and lower bounds for $Q$ at both ends using that same vector. The quoted trial shift is only used to construct the integers. Any errors in the numerical linear solve can only produce a failed check or a weaker bound. The powers in the last formula are evaluated one dimension at a time with directed arithmetic. The checker requires python-flint and SciPy and must run with assertions enabled.
+

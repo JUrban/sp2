@@ -4,8 +4,8 @@ from pathlib import Path
 import sys
 import json
 from time import time
-def candidate(n,k,L,depth=12,slope=3.5,lower=65,samples=(3.8,)):
- A,d,rows=graph(n,k,L,depth,slope,lower,True)
+def candidate(n,k,L,depth=12,slope=3.5,lower=65,samples=(3.8,),band=None,start=0):
+ A,d,rows=graph(n,k,L,depth,slope,lower,True,band,start)
  lam,v=perron(A)
  best=np.inf
  data=None

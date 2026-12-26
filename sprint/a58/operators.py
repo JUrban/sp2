@@ -59,6 +59,6 @@ def sample(m, degree):
 
 if __name__ == "__main__":
     ctx.prec = 196
-    for n in (6,7,31,4097,6400,8192,10000,11000):
+    for n in (6,7,31,4097,6400,8192,10000,11000,12288):
         for d in (23,32):
             sample(n,d)

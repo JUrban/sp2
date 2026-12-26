@@ -43,7 +43,7 @@ As a cross-check on both implementations, [operators.py](operators.py) starts fr
 $$
  [t f]_j=\frac{j[f]_{j-1}+(j+m-2)[f]_{j+1}}{2j+m-2}
 $$
-to successive monomials, with absent indices zero. The [sixteen checks](operators.log) use degrees 23 and 32 in eight target dimensions from 6 through 11000. These tests complement the full-degree projection checks on actual witnesses.
+to successive monomials, with absent indices zero. The [eighteen checks](operators.log) use degrees 23 and 32 in nine target dimensions from 6 through 12288. These tests complement the full-degree projection checks on actual witnesses.
 
 ## Large-degree example
 
@@ -52,5 +52,5 @@ The [archived sample](sample12288.csv) is the first row of the a36 sixth generat
 For a fresh replay from the project root, choose a new log path.
 
 ~~~sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 11 venv/bin/python -B sprint/a58/replay_high.py "$PWD/sprint/a58/sample12288.csv" --log sprint/a58/fresh-sample.log
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 8 venv/bin/python -B sprint/a58/replay_high.py "$PWD/sprint/a58/sample12288.csv" --log sprint/a58/fresh-sample.log
 ~~~

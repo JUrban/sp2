@@ -33,4 +33,15 @@ def audit(w):
     print('Root weight and integer threshold PASS')
 
 if __name__=='__main__':
-    audit(json.loads(Path(__file__).with_name('even.json').read_text()))
+    import sys
+    if sys.argv[1:]==["--paper"]:
+        import ast
+        module=ast.parse(Path(__file__).with_name('certificate16.py').read_text())
+        coeff,=[ast.literal_eval(node.value) for node in module.body
+                if isinstance(node,ast.Assign) and isinstance(node.targets[0],ast.Name)
+                and node.targets[0].id=='z']
+        audit(dict(s=3,z=coeff))
+    elif not sys.argv[1:]:
+        audit(json.loads(Path(__file__).with_name('even.json').read_text()))
+    else:
+        raise SystemExit("usage: even_cross.py [--paper]")

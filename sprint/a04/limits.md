@@ -87,3 +87,43 @@ $$
  D\ge\sqrt{16e^{\delta_*}-1}=3.8883147045442\ldots .
 $$
 This is within $.000006$ of the attained $3.88832$. It gives $Y_0>3.951451$ by the midline formula, so the sharp fixed-slit comparison above, even with full conversion of the derivative, gives a ceiling of $2.38036\cdot10^{-11}$ bits per dimension under these assumptions. The correlated proof obtains $2.3784\cdot10^{-11}$ bits. Further changes to the spherical estimate, the exponent of $h$ in the comparison, the packet analysis or the contour could bypass this obstruction.
+
+## Full optimization of the one-row rate
+
+The [one-row argument](../a14/one_row.md) replaces the classical spherical estimate used above and thus bypasses the classical obstruction. With this additional freedom, the analogous necessary lower bound is
+$$
+ D>3.87736,
+$$
+within $.00001$ of the attained $3.87737$. This concerns direct shell estimates on an interval containing $L=1/\beta\ge1/\pi$ as before. It allows arbitrary asymptotic one-row degree and rank parameters and arbitrary choices of $\beta$ satisfying that condition. We take the limiting one-row threshold as stated in [Astra 23](../a23/README.md).
+
+Let $a>b\ge0$, $Q=a(1+a)$, $G=b(1+b)$ and
+$$
+ r=2\sqrt{Q/(1+4Q)},\qquad s=2(Q-G)/\sqrt{Q(1+4Q)} .
+$$
+For any choice of one-row parameters admissible at the cosine $1-1/(\pi L)\le s$, the exponent used in the shell test is $2H(a)-2H(b)$, ignoring finite error terms. We need
+$$
+ 2\log h\ge 2H(a)-2H(b)-1-\log L
+ \ge 2H(a)-2H(b)-1+\log(\pi(1-s)).
+$$
+The last expression includes the classical bound when $b=0$. Since $1-s=(1-r)(1+4(1+r)G/r)$, it equals
+$$
+ g_0(r)+j(r,b),\qquad
+ g_0(r)=2H\left(\frac{(1-r^2)^{-1/2}-1}{2}\right)-1+\log(\pi(1-r)),\qquad
+ j(r,b)=\log(1+4(1+r)b(1+b)/r)-2H(b).
+$$
+
+For fixed $r$ minimize $j$ over all $b\ge0$, even allowing $b\ge a$, to obtain a lower bound $J(r)$. This is decreasing in $r$ since the logarithmic summand is. For $K=1+r$, $z=1/(1+2b)$,
+$$
+ \partial_b j=4\left(\frac{Kz}{K-z^2}-\operatorname{atanh}z\right).
+$$
+The derivative of the parenthesis with respect to $z$ is
+$$
+ \frac{z^2[K(3-K)-(K+1)z^2]}{(K-z^2)^2(1-z^2)} .
+$$
+For $1<K\le2$ it changes sign once from positive to negative in $0<z<1$. The parenthesis starts at zero and tends to negative infinity. Thus its unique positive zero gives the minimum in $b$, and a simple bisection evaluates $J$ rigorously.
+
+On $r\le.455$ use $g_0(r)\ge\delta_*>.0074094$ from the preceding proof and $J(r)\ge J(.455)$. For $.455\le r<1$ the previous derivative calculation shows that $g_0$ increases. Hence on every interval $[l,u]$ there we have $g_0(r)+J(r)\ge g_0(l)+J(u)$. A subdivision into 2943 such intervals gives the uniform bound
+$$
+ g_0(r)+J(r)>.00211780 .
+$$
+The trial $(a,b)=(.10565,.005)$ gives $g_0(r)+j(r,b)<.00211790$. Run [limits.py](limits.py) and [one_row_limit.py](one_row_limit.py) for the directed Arb certificates. Consequently $D\ge\sqrt{16\exp(.00211780)-1}>3.87736$, $Y_0>3.940666$, and the ideal full-derivative comparison for the same slit gives less than $2.54725\cdot10^{-11}$ bits per dimension.

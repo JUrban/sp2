@@ -52,4 +52,6 @@ The [triangle-sum cluster theorem](large/README.md) increases this to rounding s
 
 The [combined three-edge theorem](combined/README.md) needs only triangle tests and no partition. In particular it allows arbitrary rounding parity when $S<1/2$ together with the ordinary even-rounding criterion when $1/2\le S\le3/2$, and all large shifts $S\ge2$.
 
-The [ordinary Voronoi theorem](caps/README.md) removes every large-$S$ restriction. Only $S<1/3$ needs a test, and only on pairs with a common projected neighbor within one.
+The [ordinary Voronoi theorem](caps/README.md) allows independent rotations and removes every large-$S$ restriction. At each site with nearest projected distance below $1/\sqrt2$, choose one nearest neighbor. The test only concerns pairs of that neighbor with another site in the unit disk, all three having the same translation lattice. It suffices that $S\ge1/5$ or the squared projected gap is at least $6/5$.
+
+The [gluing theorem](gluing.md) combines the ordinary and twofold methods across several groups of sites. Its overlap test handles the [six-layer obstruction](../../a07/general2/motif.md) even though a single three-edge labeling is impossible there. It also gives sufficient conditions using only cross distances, permitting independent shifts and orientations and some groups requiring no tests at all.

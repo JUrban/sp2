@@ -1,0 +1,23 @@
+# Can the even distances vary?
+
+Research plan after the finite-range theorem. Treat this as a set of proposed arguments until each lemma is checked.
+
+## Target
+
+Show that there are finite $R$ and $\epsilon>0$ such that a packing of radius-one balls in 16D with **every** center pair at distance at most $R$ having squared distance within $\epsilon$ of an even integer has density at most Barnes–Wall's. This would give sharpness with a union of open ranges of allowed distances, including aperiodic and locally varying structures. It would leave the unrestricted problem open.
+
+## Rigid equality references
+
+* A perfect subset of a full even lattice has equality in the weighted root count at every site and in the lattice volume inequality. The covolume is a power of 2. Embed in an even unimodular lattice. For the rootless determinant-256 case, an isotropic order-two class gives an even overlattice. For the frame cases, extend the doubly even binary code to a maximal one. In rank 16 the result has root system $E_8^2$ or $D_{16}$. The degree-57 test forces at least 480 roots. Check this without relying on unpublished classifications.
+* Every empty site has as occupied neighbors a full orthogonal frame and its negatives. This makes all double roots periods. The cross polytope on the frame is infinitesimally rigid. A motion extends to its center by averaging opposite velocities. Two adjacent empty sites share four vertices with barycenter the midpoint, so the extension preserves root edges. Verify every period character and positive stress as in [the general local theorem](../../sprint/a10/local.md). For $D_{16}^+$ use two extended perfect binary codes and the half-coordinate contacts between them. For $E_8^2$ use rigidity within the slices and mixed edges, with all four choices of signs by double-root periods.
+* There should be finitely many perfect references up to isometry. An exact lattice patch without any deficiency on an arbitrarily large neighborhood must locally be one of these. Use compactness in a fixed lattice followed by local rigidity. Include all references since there are many perfect binary codes.
+
+## Patching approximate configurations
+
+Use [the commuting-average proof](localize.md) with an integrated allowance for negative parts. For a smooth field $f$ put $g_s=K_s*f$ and suppose $g_s(x)\ge-h(x)$ throughout the relevant neighborhoods, $h\ge0$. The comparison inequality carries a bounded multiple of $\int h$ as error, by inserting the common error before and after the two convolutions. Hence a fixed gain near genuine defects can absorb errors of small total mass.
+
+On a good region use the volume and antisymmetric transfers from [a10](../../sprint/a10/local.md). They should give a local identity for the smoothed deficit $f=1-16\eta*\mu$ as $a+\operatorname{div}F$ with $a\ge0$ coming from local volume surpluses. Transport the volume densities to the individual sites along segments, also realizing the transfers by segments. On an exact perfect crystal $a=0$, and $F$ is periodic of mean zero by inversion. Use symmetry-averaged rules, including finite recognition across the different perfect types.
+
+Subtract $\operatorname{div}(\chi F)$ from $f$. Choose $\chi=0$ on a large fixed neighborhood of each bad unit cell, $\chi=1$ deep in good regions, with a transition of width $H$. This preserves the integral. The transition cost must decay faster than its volume grows. Near the transitions choose $K_s$ to include at least 18 convolutions with the normalized fundamental region of the reference periods. This kills a periodic mean-zero function times any polynomial of degree at most 17, by repeatedly taking differences of the polynomial or by Fourier zeros. Thus the Taylor expansion of $\chi$ costs $O(H^{-18})$ uniformly in exact models. The transition volume per bad cell is $O(H^{16})$. Fix $H$ large, then the approximation tolerance sufficiently small. A compactness argument should give the same estimate up to arbitrarily small extra error on the finite transition neighborhood. Check the order of choices to avoid circular dependencies.
+
+At a bad cell the local lattice inequality is either strict or has a failed weighted count within bounded distance. Gain a fixed mass by an additional convolution giving positive weight over that distance. A bad cell can be defined at a fixed small recognition radius before choosing the longer averaging scale. If all small patches along a connected good region match the finite rigid references to growing accuracy, then by finite recognition, every fixed larger interior ball matches one reference to growing accuracy. This is needed at the transition.

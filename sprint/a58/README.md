@@ -33,6 +33,10 @@ The [inventory](inventory.py) checks file hashes against the standalone replay l
 
 ## Contracted polynomials
 
+[The high-dimensional inventory](high_inventory.log) reports exact agreement between the expanded witness rows and the contracted table and lists the dimensions independently replayed. A [separate large-degree example](contractions.md#large-degree-example) passes in all 119 dimensions from 12170 through 12288. It has its own archived witness and receipt.
+
+[The merged-table check](merged.py) traces entries attributed to a36 back to the independent witnesses, checks their decimal strings and rounding of reported improvements, and lists dimensions where a checked candidate beats the current merged value. Its output can change while the sprint table is being assembled.
+
 The [contraction review](contractions.md) covers the higher-dimensional transport in [a36/high](../a36/high/). [The separate implementation](higher.py) brackets the matrix exponential by alternating partial sums and directly recomputes all spherical coefficients after the last contraction in each group.
 
 For a fresh arithmetic replay, choose a new log path. The incremental checker skips rows whose exact input data already occur in that log. The [reconciliation command](high_inventory.py) matches the log to the final certificates and printed table. Omitting its log argument checks the [recorded verification](contracted.log).
@@ -42,4 +46,5 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 taskset -c 11 venv/bin/python -B sprint/a58/replay_high.py --log sprint/a58/fresh.log
 taskset -c 11 venv/bin/python -B sprint/a58/high_inventory.py --log sprint/a58/fresh.log --require-all
 taskset -c 11 venv/bin/python -B sprint/a58/operators.py
+taskset -c 11 venv/bin/python -B sprint/a58/merged.py
 ~~~

@@ -1,6 +1,6 @@
 """Reconstruct the BV3 pair polynomial and certify the cyclic average inequality."""
 from pathlib import Path
-from math import comb
+from math import comb, isfinite
 from fractions import Fraction as F
 import json
 from flint import fmpq as Q, fmpq_poly as P, arb, ctx
@@ -68,7 +68,39 @@ def check_pair(w):
     print('cyclic pairs PASS',w['dim'],'cap',float.fromhex(w['s0_hex']),'endpoint',approx(obj),'boxes',boxes,flush=True)
     return T,obj
 
+def schema(w):
+    # Re-serialization with the same canonical dyadics and rectangular arrays
+    # makes the C and Python reconstructions unambiguous.
+    assert set(w)=={'format','dim','d_bv','s0_hex','b','a','G'}
+    assert w['format']=='bv3_exact_certificate_v1'
+    n,d=w['dim'],w['d_bv']
+    assert type(n) is int and 9<=n<=48 and type(d) is int and 1<=d<=30
+    def hx(x):
+        y=float.fromhex(x)
+        assert isfinite(y) and y.hex()==x
+    def entry(e):
+        assert type(e) is list and len(e)==2
+        for x in e: hx(x)
+    hx(w['s0_hex'])
+    assert set(w['b'])=={'b00','b01','b11'}
+    for e in w['b'].values(): entry(e)
+    assert type(w['a']) is list and len(w['a'])==2*d
+    for e in w['a']: entry(e)
+    assert type(w['G']) is list and len(w['G'])==d+1
+    for k,g in enumerate(w['G']):
+        m=d+1-k
+        assert set(g)=={'k','order','entries'}
+        assert type(g['k']) is int and type(g['order']) is int
+        assert g['k']==k and g['order']==m
+        rows=g['entries']
+        assert type(rows) is list and len(rows)==m
+        for row in rows:
+            assert type(row) is list and len(row)==m
+            for e in row: entry(e)
+        assert all(rows[i][j]==rows[j][i] for i in range(m) for j in range(i))
+
 def triple_input(w):
+    schema(w)
     # The C checker also tests an unrelated pair inequality. Only its PSD and
     # 3D statements are used. b00 and b01 are absent from both the G blocks
     # and the 3D polynomial. Independently validate the original B block.

@@ -17,7 +17,7 @@ def previous():
 
 base_projector = fit.Projector
 def projector(n, d, *args):
-    fit.ctx.prec = max(fit.ctx.prec, d)
+    fit.ctx.prec = 704 if d > 800 else max(fit.ctx.prec, d)
     return base_projector(n, d, *args)
 
 fit.Projector = projector

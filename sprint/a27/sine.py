@@ -7,10 +7,10 @@ if not __debug__:
 ctx.prec = 160
 n0 = q(10)**7
 w = 1/n0
-lo,hi = q('.060'),q('.07803')
+lo,hi = q('.05999'),q('.07803')
 alpha = q('.000029')
 delta = q('.006')
-mu_min = q('.0004')
+mu_min = q('.000399')
 mu_max = q('.00068')
 smax = q('.253')
 
@@ -68,10 +68,11 @@ def fixed():
     assert 4*w/mu_min*(q('.25')+a)/(1-a)<q('.00041')
     assert (7+q('.0024'))*q('.00041')+q('.0024')<delta
     assert 2*w<q('.01')*mu_min
-    assert (mu_min*n0-8)/8>498
-    assert 3*q('.997')**499<1
-    assert 9*(2*60-50)*1000==175*60**2
-    assert 2*hi-175*hi**2/9>q('.037')
+    assert constants(lo)[0]>mu_min
+    assert (mu_min*n0-8)/8>497
+    assert 3*q('.997')**498<1
+    assert 9*(2*lo-q('.05'))/lo**2<176
+    assert 2*hi-176*hi**2/9>q('.036')
     print("PASS angle, moment, perturbation and correction constants")
 
 
@@ -189,7 +190,7 @@ def verify():
             two(a,b,mid,e,depth+1)
     fixed()
     one(lo,hi)
-    two(lo,hi,q(5),q(175))
+    two(lo,hi,q(5),q(176))
     print("PASS boxes",counts,flush=True)
     bands()
 
@@ -230,7 +231,7 @@ def bands():
             mid = (g+h)/2
             gain(g,mid,depth+1)
             gain(mid,h,depth+1)
-        gain(lo,q('.078'))
+        gain(q('.060'),q('.078'))
         print("PASS from",N,"saving",rate,"boxes",count[0])
 
 

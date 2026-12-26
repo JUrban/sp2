@@ -102,3 +102,5 @@ I also reviewed the following additions through 9e6ed60. No gap found.
 [The sine combination](sine.md) improves the threshold to $10^7$ and includes the exact fixed angles. It saves $.000034$ nats per dimension from that dimension onwards, $.000120$ from $10^9$ and $.000123$ from $10^{10}$. Its limiting estimates in bits are below $.401158178$ for kissing and $-.599242428$ for packing.
 
 [Localization of a Jacobi matrix eigenvector](slide.md) gives a stronger bound specifically for the endpoint. It saves $.000054$ nats per dimension from dimension $10^6$ onwards. Sliding a sine vector across the full leading Jacobi matrix keeps the loss of the shortened interval below $O(n^{-2/3})$ with an explicit constant.
+
+[Explicit multipliers on the exact a06 base](fixedbase.md) now give the limiting sine rate as well. They use degree below $.0045 n$, and save $.000041$ nats per dimension from $10^{10}$ onwards, reaching $.000124$ from $10^{18}$. The finite proof uses an explicit $2.4 n^{-2/3}$ lower bound on the gap between the limiting squared angle and the squared largest zero of $H_k$ at the same degree ratio.

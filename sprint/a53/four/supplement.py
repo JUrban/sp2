@@ -65,6 +65,10 @@ for N,b,c in [(6,3,0),(6,1,P),(6,0,D),(5,4,0),(5,2,P),(5,1,D),(5,0,X)]:
 
 tail=[3035,3650,4325,5050,6050,7400,8300,8950,9500,10000]
 small=[3035,3650,4325,5050,5890,7000,8250,8900,9500,10000]
+# When another pure four-space has a class of three layers, we can
+# use profile 0 uniformly for any one small variable block of loss >= 3.
+for N,b,c in [(7,2,0),(7,0,P),(6,3,0),(6,1,P),(6,0,D)]:
+    scalar("small primary",1,A,N,b,c,tail)
 for b,c in [(4,0),(2,P),(1,D),(0,X)]:
     scalar("mixed 0",F(19,9),A,5,b,c,tail)
     scalar("mixed 1",F(14,9),A,5,b,c,small)

@@ -1,4 +1,10 @@
-# A second-neighbor construction for complete planar D7 layers in 9D
+# Complete D7 layers over the plane in 9D
+
+The [binary theorem](../../a46/hybrid/binary/) implements a modification of the proposed assignment below. It runs the rank rule within radius $3/5$ and keeps extra sectors out to $1/\sqrt2$. This gives the sharp bound and the [equality classification](../../a46/hybrid/binary/equality.md) on the half-grid.
+
+The [perturbation theorem](tolerance.md) extends sharpness to a fixed neighborhood of this class. The ingredients are the [six-point rigidity estimate](pair.md), [companion forcing](companion.md), and a local deficit measure that pays for unmatched triangles and diagonal overlaps. The tolerance is existential. The unrestricted shifted-layer question remains open.
+
+## Original proposal
 
 Normalize separation to $\sqrt2$, and write $R=1/\sqrt2$. Keep the [one-pair graph](../../a46/extended.md) or any graph on projected sites. For a finite family $F$ let $N_z(p)$ consist of sites strictly closer to $z$ than $p$. Keep $z$ for $p$ exactly when
 

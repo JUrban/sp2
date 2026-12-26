@@ -69,6 +69,7 @@ An unrestricted exact result comes first. Next come rigorous improvements on the
 | a57 | High-dimensional graph review | averaging and finite rate estimates |
 | a58 | Polynomial graph audit | direct Gegenbauer verification |
 | a59 | Two-sided contour audit | off-circle spectral packet and boundary estimates |
+| a60 | Near half-grid theorem | independent review of local charging and pairing |
 
 ## Lead investigation
 
@@ -93,3 +94,11 @@ The merged [finite table](results.csv) at de9e87b includes all 65,530 target dim
 For the high-dimensional exponent the leading route is [the symmetric contour](lead/spectral/), using a37's product of quadratics. The basic review by a52 passed. The off-circle packet needs a correction to the squared Gaussian width, also applied in a33's optional extension. The new scalar detour passed on 683 intervals. a59 is checking this argument. Test a55's lower dimension threshold and a57's graph cover separately. The remaining Astra assignment is reserved for an independent critic of the assembled results.
 
 For 9D try the [second-neighbor construction](lead/layers/) using the one-pair conditional result of a07 and a46. a07 and a46 have follow-up assignments for the half-grid and general cases. The aim is sharpness for a class broader than the one-pair criterion. In 5D–7D prioritize checking a48's sharp density theorem and its latest incidence improvements.
+
+## 03:30 UTC triage
+
+All sixty Astra workers assigned. The [binary layers theorem](a46/hybrid/binary/) is proved, including periodic equality and a stability result. The lead [near-grid version](lead/layers/tolerance.md) is in review. a46 is localizing the hypotheses, and the next step is to treat rotations with all internal points on a common half-grid. a48's [density theorem](a48/density.md) now uses the stronger incomplete-star estimates of a11.
+
+The fresh archive at 3b64566f replayed all a35 blocks, all singletons and the full 6D audit including the 0.0030905 gain. The [merge](merge.log) at d090f83 adds those plus a36 (full group replay in progress, all singletons passed). New numerical work after that freeze includes a44's integer clique gain, the a35 block refinements and the higher-degree radial fits of a56. Keep revisiting this table prior to release. The binary area and multiplicity checks passed independently in replay 4.
+
+For the magnitude of the high-dimensional saving combine a55's [finite detour](a55/detour.md) and a57's [uniform theorem](a57/uniform.md). The simpler classical packet is available for comparison. Prove stricter constants only if the proof length and audit time are reasonable.

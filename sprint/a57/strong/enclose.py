@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from check import A,H,h,R,data,ctx,read_rows,ONE,HALF,BOX,I0,T0,V0,K0
+from check import A,H,h,R,data,ctx,read_rows,ONE,HALF,BOX,I0,T0,V0,K0,K2
 from flint import arb_poly as Poly, fmpq as Q, fmpq_poly as QPoly
 from math import comb, factorial
 from functools import lru_cache
@@ -55,15 +55,32 @@ def trig(b,maxk):
         z.append(b**k*S/pi+k*b**(k-1)*C/pi**2-k*(k-1)*z[-2]/pi**2)
     return [t-C*b**(i+1)/(i+1) for i,t in enumerate(z[:maxk+1])]
 
-def overlap(w,maxk):
+@lru_cache(None)
+def beta(r,j):
+    # Integral of |y|^j (1-y^2)^r over [-1,1]
+    return (beta(r-1,j)*2*r/(2*r+j+1) if r else ONE*2/(j+1))
+
+@lru_cache(None)
+def moments_poly(r,maxk):
+    I=beta(2*r,0)
+    return [[comb(r,k)*beta(r+k,j)/I for k in range(r+1)] for j in range(maxk+1)]
+
+def poly_trans(r,b,maxk):
+    # h=1-b, use (b^2-y^2)^r * (b^2-y^2+4h)^r.
+    co=moments_poly(r,maxk)
+    v=[b**(2*r+2*k+1)*(4-4*b)**(r-k) for k in range(r+1)]
+    return [b**j*sum(t*m for t,m in zip(v,row)) for j,row in enumerate(co)]
+
+def overlap(w,maxk,r):
     # Monotone as a function of endpoint b.
     b=1-HALF/w
     assert 0<b<1
-    return [x.union(y) for x,y in zip(trig(b.lower(),maxk),trig(b.upper(),maxk))]
+    fn=lambda b: poly_trans(r,b,maxk) if r else trig(b,maxk)
+    return [x.union(y) for x,y in zip(fn(b.lower()),fn(b.upper()))]
 
 @lru_cache(None)
-def base_overlap(k):
-    return trig(ONE,k)
+def base_overlap(k,r):
+    return [beta(2*r,j)/beta(2*r,0) for j in range(k+1)] if r else trig(ONE,k)
 
 def root_lower(z,r):
     assert r>0 and r%2==0
@@ -107,7 +124,7 @@ def poly_edge(a,b,i,m,deg=8):
     return {z:num*Poly(t) for z,t in group.items()}
 
 class Moment:
-    def __init__(self,a,b,u,m,L,w,i,degree):
+    def __init__(self,a,b,u,m,L,w,i,degree,shape):
         self.i=i
         self.p=len(a)
         self.m=m
@@ -121,13 +138,13 @@ class Moment:
         assert 0<self.q<HALF and T0<HALF
         self.long=Poly([longitudinal(k)(self.q)*(L/(u[0]*m))**k/facts[k]
                         for k in range(self.maxpow+1)])
-        self.base=base_overlap(self.len)
+        self.base={j:base_overlap(self.len,shape[j]) for j in range(1,len(a))}
         self.fact={}
         self.other={}
         self.shifts={}
         self.mixed={}
         if i:
-            self.trans=overlap(w[i],self.len)
+            self.trans=overlap(w[i],self.len,shape[i])
         else:
             self.trans=[ONE]
 
@@ -140,7 +157,7 @@ class Moment:
             key=(j,z[j])
             if key not in self.fact:
                 sc=self.w[j]/self.m
-                self.fact[key]=Poly([self.base[k+z[j]]*sc**z[j]*
+                self.fact[key]=Poly([self.base[j][k+z[j]]*sc**z[j]*
                                       (-self.u[j]/self.u[0]*sc)**k/facts[k]
                                       if (k+z[j])%2==0 else zero
                                       for k in range(self.maxpow+1)])
@@ -183,12 +200,12 @@ class Moment:
             return sum(comb(z[0],r)*mg[z[0]-r]*facts[z[0]-r]*
                        (-self.u[i]/self.u[0])**r*self.shift(r,k) for r in range(z[0]+1))
 
-def angular(a,b,u,F,Z,m,L,w,verbose=False):
+def angular(a,b,u,F,Z,m,L,w,shape,verbose=False):
     correction=R(0)
     for i,x in enumerate(a):
         polys=poly_edge(a,b,i,m)
         deg=max(len(t) for t in polys.values())
-        v=Moment(a,b,u,m,L,w,i,deg)
+        v=Moment(a,b,u,m,L,w,i,deg,shape)
         # Separate 1-c*q^2 in the longitudinal overlap.
         poly=longitudinal(0)
         assert poly[0]==1 and poly[1]==0 and poly[2].overlaps(-2*K0)
@@ -215,23 +232,25 @@ def pref(a,stab=False):
     return val
 
 @lru_cache(None)
-def mesh(r):
+def mesh(r,d):
     cells=[R(2*k+1-r,1)/r for k in range(r)]
-    return [(z,(pi*z/2).cos()) for z in cells]
+    return [(z,(1-z*z)**d/beta(2*d,0).sqrt() if d else (pi*z/2).cos()) for z in cells]
 
-def transcost(x,m,c,w,r):
-    # E_* log(S_i^2) uses Jensen on S_i, then 2 log of the upper bound.
+def transcost(x,m,c,w,r,d):
     assert w>1
-    norm=1+R("1.21")/(pi*w*(4*w*w-1))
+    if d:
+        norm=1+4*d/(3*R(4*d-1).sqrt()*beta(2*d,0)*w**2)
+    else:
+        norm=1+R("1.21")/(pi*w*(4*w*w-1))
     val=zero
-    for z,cs in mesh(r):
+    for z,cs in mesh(r,d):
         y=w*z
         B=m*A(x+(y+1)/(3*m))
         assert B>0
         val+=cs*(c*y/2-y*y/(4*B)*(1-1/(8*B))).exp()
-    return w.log()+2*(norm*val*2/r).log()
+    return w.log()+norm.log()+2*(val*2/r).log()
 
-def dimension(a,b,u,m,L,w,B,r):
+def dimension(a,b,u,m,L,w,B,r,shape):
     logpref=(pref(a)/pref([x+BOX/m for x in b],True)).log()
     error=sum(1/(12*(m*x-rad-1)) for x,rad in zip(a,B))
     error+=sum(1/(12*(m*x-1))+1/(2*m*A(x-1/m)) for x in b)
@@ -239,18 +258,21 @@ def dimension(a,b,u,m,L,w,B,r):
           for i,x in enumerate(a)]
     assert grad[0]>0
     rem=L*T0*grad[0]/(m*u[0])
-    S=2/(1-(-u[0]/2).exp())*(-1+u[0]/(2*(u[0]/2).expm1())).exp()/(I0*L**3).sqrt()
+    S=4/u[0]/(I0*L**3).sqrt()
+    rem+=(1+(K0+K2.sqrt())*u[0]**2/(6*L**2)).log()
     rem+=(u[0]*S*S).log()
     for i,x in enumerate(a[1:],1):
         c=(grad[i]-grad[0]*u[i]/u[0])/m
-        rem+=transcost(x,m,c,w[i],r)
+        rem+=transcost(x,m,c,w[i],r,shape[i])
     return logpref+error+rem-(2*pi*m).log()/2
 
-def score(start,end,rows,widths,L0="8.264",r=128,verbose=False):
+def score(start,end,rows,widths,L0="8.264",r=128,verbose=False,shape=None):
     assert type(start)==type(end)==int and 10000<=start<=end
     a,b,u,F,Z,U=data([R(str(x)) for x in rows])
     assert 0<Z<1 and all(f>0 for f in F)
     p=len(a)
+    shape=[0]+(shape if shape is not None else [0]*(p-1))
+    assert len(shape)==p and all(type(d)==int and d>=0 for d in shape)
     k=2*p+1
     n=R(start).union(R(end))
     m=n-k
@@ -263,8 +285,8 @@ def score(start,end,rows,widths,L0="8.264",r=128,verbose=False):
     Y=[x+(BOX-(p-j-1))/m for j,x in enumerate(b)]
     assert X[0]+(p-1)/m<1 and X[-1]>0,(X[-1],float(B[-1]))
     assert all(X[i]>y>X[i+1] for i,y in enumerate(Y))
-    angular_rem=angular(a,b,u,F,Z,m,L,w,verbose)
-    D=dimension(a,b,u,m,L,w,B,r)
+    angular_rem=angular(a,b,u,F,Z,m,L,w,shape,verbose)
+    D=dimension(a,b,u,m,L,w,B,r,shape)
     leading=U+(Z/2).log()/2+goal
     airy=L0*T0+(1+k/m)**(R(2)/3)*K0*sum(f*y*y for f,y in zip(F,u))/(2*L0**2*Z)
     rest=1+((n+2)/R("3.76")).log()-k*U+D+(1+k/m)*angular_rem

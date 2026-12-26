@@ -1,4 +1,4 @@
-# The density bound survives two more omissions
+# The density bound survives two or three more omissions
 
 Use the [incomplete-star setting](../../geometry/incomplete.md) with separation $\sqrt2$. Let $A$ be any **nonempty subset** of the packing. For each $p\in A$ choose an orthogonal image of $R$ and, except for at most $k$ directions, distinct sites of $A$ other than $p$ within $\epsilon$ of the indicated positions about $p$. Choices are local. Sites outside $A$ need only obey separation.
 
@@ -8,9 +8,9 @@ Use the [incomplete-star setting](../../geometry/incomplete.md) with separation 
 |---:|:---:|---:|---:|---:|
 | 5 | $D_5$ | 4 | 36 of 40 | $1/2$ |
 | 6 | $E_6$ | 6 | 66 of 72 | $1/\sqrt3$ |
-| 7 | $E_7$ | 7 | 119 of 126 | $1/\sqrt2$ |
+| 7 | $E_7$ | 8 | 118 of 126 | $1/\sqrt2$ |
 
-At zero error $A$ itself lies on a single copy of the root lattice in a common orientation. [Examples](sharp.md) show that the entire packing need not do so even at one fewer omission, including under saturation and periodicity. The proof here for positive error is qualitative. For explicit tolerances with two fewer omissions see [the quantitative result](explicit.md).
+At zero error $A$ itself lies on a single copy of the root lattice in a common orientation. [Examples](sharp.md) show that the entire packing need not do so even at $k=3,5,6$ respectively, including under saturation and periodicity. The proof here for positive error is qualitative. For explicit tolerances at $k=2,4,5$ see [the quantitative result](explicit.md).
 
 Use $N=|R|$, $d=12,20,32$ for the degree in the root graph (adjacency means inner product one), and $\Lambda=\mathbb Z R$. Let $P$ denote its Voronoi cell of volume $V_0$ and squared radius $G=5/4,4/3,3/2$. We use the [cell calculation](../../geometry/root-cells.md), including the dominant chamber and its numbering. The finite checks below are in [extension.py](extension.py), with [recorded output](extension.log).
 
@@ -20,7 +20,7 @@ First set $\epsilon=0$ and include among the selected neighbors of each colored 
 $$
  D=Z(w)=\{r\in R:\langle w,r\rangle>1\}
 $$
-in the site's coordinates. We prove that at most two extra contacts are possible. If two occur, all $k$ omitted directions are pairwise nonnegatively paired.
+in the site's coordinates. We prove that at most $2,2,3$ extra contacts are possible respectively. In dimensions five and six, if two occur then the $k$ omitted directions have pairwise nonnegative inner products.
 
 ### Two finite tests used below
 
@@ -38,25 +38,25 @@ This follows by convexity. The image is the convex hull of the surviving vertice
 
 ### Counting extra contacts
 
-For the contact test stop when $|D|>k$. The checker proves boundedness of each remaining $Q_D$. If all vertices have squared norm below two or are roots, strict convexity excludes $w$. When the maximum squared norm equals two, only actual vertices with that norm and the required strict violation set can qualify. For all surviving cases the checker verifies $|D|\in\{k-1,k\}$. Sets of size $k-1$ are cliques. Sets of size $k$ have all pairings nonnegative.
+For the contact test stop when $|D|>k$. The checker proves boundedness of each remaining $Q_D$. If all vertices have squared norm below two or are roots, strict convexity excludes $w$. When the maximum squared norm equals two, only actual vertices with that norm and the required strict violation set can qualify. For all surviving cases the checker verifies $|D|\in\{k-1,k\}$ in dimensions five and six and $|D|\in\{6,7,8\}$ in dimension seven. Sets of size below $k$ are cliques. Sets of size $k$ have all pairings nonnegative.
 
 For a fixed $D$ there is at most one extra contact with that violation set. To see this drop the chamber inequalities and impose additionally $\langle b,r\rangle\ge1$ on $D$. On the resulting bounded polytope apply the cut with $f(x)=\|x\|^2-2$. In each case every pair of points in the output list has pairing at least one, strictly above one if both are nonroots. Any squared-norm-two nonroot uses at least one nonroot point in its representation by strict convexity. Thus two such contacts with the same $D$ would have pairing above one, violating separation.
 
 All extra contacts at the site have violation sets contained in the same at most $k$ omissions. At most one can have size $k$. Two distinct sets of size $k-1$ would share $k-2$ roots.
 
 * In dimension five the checker finds a single dominant possibility of size three. It generates that set's Weyl orbit by reflections and verifies that two distinct images share at most one member.
-* In dimension six the checker verifies that no root outside a surviving five-set is adjacent to four of its members.
-* In dimension seven every surviving size-six case forces a vertex $w$ with $\langle w,r\rangle=3/2$ on the six-set. For two contacts sharing five such roots, their projections on the unit direction of the sum of those five roots both equal $(15/2)/\sqrt{30}$. Their pairing is then at least $2(15/2)^2/30-2>1$.
+* In dimensions six and seven the checker verifies that every root outside a surviving $(k-1)$-set is adjacent to fewer than $k-2$ of its members.
+* In dimension seven every surviving size-six case forces a vertex $w$ with $\langle w,r\rangle=3/2$ on the six-set. Two such contacts must share at least four violations. For four shared roots the contacts have equal projection $6/\sqrt{20}$ on the unit direction of the sum of those four roots. Their pairing is then at least $2\cdot6^2/20-2>1$.
 
 This proves both assertions about extra contacts.
 
 ### Comparing the two frames
 
-Suppose $p$ selects $q$, and set $p=0,q=r\in R$ in the first frame. At $q$ we see the contacts $-r$ and $s-r$ for every selected neighbor $s$ of $r$ in the first root graph. The neighbors occur in pairs $s,r-s$. If $-r$ were an extra contact, at most one of the $s-r$ contacts could be extra. Since $k+1<d/2$, some complete pair would belong to the second root system. The pair has pairing $-1$ so its sum $-r$ would belong too. Thus $-r$ is a root, and $q$ selects $p$.
+Suppose $p$ selects $q$, and set $p=0,q=r\in R$ in the first frame. At $q$ we see the contacts $-r$ and $s-r$ for every selected neighbor $s$ of $r$ in the first root graph. The neighbors occur in pairs $s,r-s$. Write $h=2,2,3$ for the respective extra contact bounds. If $-r$ were an extra contact, at most $h-1$ of the $s-r$ contacts could be extra. Since $k+h-1<d/2$, some complete pair would belong to the second root system. The pair has pairing $-1$ so its sum $-r$ would belong too. Thus $-r$ is a root, and $q$ selects $p$.
 
-Knowing $r$, either member of a pair of adjacent directions gives both by reflection and negation. Let $f$ count whole pairs around $r$ in the first frame which are not in the second root system. The reverse count agrees by common degree and central symmetry. Of the $2f$ directions at the first site at least $2f-2$ are omitted, since each present direction there gives an extra contact at the second site. Thus $2f\le k+2$. In dimensions five and six equality is impossible. Indeed equality requires two extras at both ends, hence pairwise nonnegative omissions. But then the $k$ omissions among the $f$ pairs would have to be drawn at most one per pair, and $k>f$ in either equality case.
+Knowing $r$, either member of a pair of adjacent directions gives both by reflection and negation. Let $f$ count whole pairs around $r$ in the first frame which are not in the second root system. The reverse count agrees by common degree and central symmetry. Of the $2f$ directions at the first site at least $2f-h$ are omitted, since each present direction there gives an extra contact at the second site. Thus $2f\le k+h$. In dimensions five and six equality is impossible. Indeed equality requires two extras at both ends, hence pairwise nonnegative omissions. But then the $k$ omissions among the $f$ pairs would have to be drawn at most one per pair, and $k>f$ in either equality case.
 
-The checker fixes $r$ by transitivity, discards any $1,3,4$ pairs respectively, and verifies that the surviving pairs and $r$ generate $R$ under reflections. The numbers of cases are $6,120,1820$. This proves agreement except possibly in dimension five when $f=2$.
+The checker fixes $r$ by transitivity, discards any $1,3,5$ pairs respectively, and verifies that the surviving pairs and $r$ generate $R$ under reflections. The numbers of cases are $6,120,4368$. This proves agreement except possibly in dimension five when $f=2$.
 
 ### The remaining five-dimensional comparison
 
@@ -91,7 +91,7 @@ There are three alternatives, up to Weyl action. The table uses fundamental weig
 | Type | Vector in 5D | Vector in 6D | Vector in 7D |
 |---|---|---|---|
 | Cross, $\lambda$ | $\omega_4+\omega_5$ | $\omega_1+\omega_6$ | $\omega_6$ |
-| Triangle, $b$ | – | $\omega_4$ | – |
+| Triangle, $b$ | – | $\omega_4$ | $\omega_3$ |
 | Cluster, $v$ | $\omega_1,\omega_4,\omega_5$ | $\omega_1,\omega_6$ | $\omega_7$ |
 
 * In the cross case $w=\lambda$ is a lattice vector of squared norm four, $x=\lambda/2$, and $D=Z(\lambda)$ has size $2n-4$. The site has at least $2n-2$ nearest lattice positions. Relative to $z$ these include $0,\lambda$ and every root in $D$, all at distance one since $\langle r,\lambda\rangle=2$ on $D$ by integrality and Cauchy–Schwarz.
@@ -103,7 +103,7 @@ $$
 
 To check this, run the chamber enumeration above stopping only at spreading sets. In $Q_D$ test the strictly convex function $\|w\|^2-2\langle w,\theta\rangle$ where $\theta$ is the highest root. If bounded with no nonzero vertex giving a nonnegative value, (1) is impossible. When the only such vertex is the indicated $\lambda$ or $b$ giving equality, strict convexity forces exactly that vector. This test can overcount sets because $Z(w)$ is then fixed.
 
-In all remaining cases including unbounded polyhedra, the checker finds a listed $v$ with $X(v)$ in the closure and proves (2). Here $x$ is dominant since $w$ is, so $x$ lies in the simplex of corners $0,\omega_i/m_i$ where $m_i$ are the simple coefficients of $\theta$. For any positive root $r$ outside $D$ one has $\|x\|^2-2\langle x,r\rangle\ge0$. Use this convex function in the cut of §1 on that simplex. The checker tries maximal such $r$ and accepts when the cut list proves the first inequality of (2) everywhere and the second on all nonzero list points. Convexity gives both for every possible $x\ne0$. The numbers of visited sets are $45,95,102$ including stopped sets. The largest certified upper bounds for the first squared distance in (2) are $25/64,13/27,1307/2888$ respectively.
+In all remaining cases including unbounded polyhedra, the checker finds a listed $v$ with $X(v)$ in the closure and proves (2). Here $x$ is dominant since $w$ is, so $x$ lies in the simplex of corners $0,\omega_i/m_i$ where $m_i$ are the simple coefficients of $\theta$. For any positive root $r$ outside $D$ one has $\|x\|^2-2\langle x,r\rangle\ge0$. Use this convex function in the cut of §1 on that simplex. The checker tries maximal such $r$ and accepts when the cut list proves the first inequality of (2) everywhere and the second on all nonzero list points. Convexity gives both for every possible $x\ne0$. The numbers of visited sets are $45,95,146$ including stopped sets. The largest certified upper bounds for the first squared distance in (2) are $25/64,13/27,1307/2888$ respectively.
 
 ### Compatibility checks and clusters
 

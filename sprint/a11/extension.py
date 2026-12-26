@@ -1,4 +1,4 @@
-"""Finite shell, chamber and hole checks for two more missing neighbors."""
+"""Finite shell, chamber and hole checks for two or three more missing neighbors."""
 from itertools import combinations
 from collections import Counter
 import sympy as s
@@ -69,13 +69,13 @@ def check(n,edges,N,d,k,cross,deep):
         return frozenset(S)
     assert spread({0}|adj[0])==U
 
-    # Comparison lists after deleting 1, 3 or 4 whole pairs respectively.
+    # Comparison lists after deleting 1, 3 or 5 whole pairs respectively.
     reflections=[[index[tuple(b-pair[i][j]*a for a,b in zip(R[i],R[j]))]
                   for j in range(N)] for i in range(N)]
     pairs={tuple(sorted((i,index[sub(R[0],R[i])]))) for i in adj[0]}
     assert 2*len(pairs)==d
     cases=0
-    for lost in combinations(sorted(pairs),1 if n==5 else (k+1)//2):
+    for lost in combinations(sorted(pairs),{5:1,6:3,7:5}[n]):
         found={0}|{i for i,j in pairs-set(lost)}
         while found!=U:
             more={reflections[i][j] for i in found for j in found}-found
@@ -93,8 +93,8 @@ def check(n,edges,N,d,k,cross,deep):
         return W
 
     def extra_contact(D):
-        assert len(D) in (k-1,k)
-        if len(D)==k-1:
+        assert len(D) in ((6,7,8) if n==7 else (k-1,k))
+        if len(D)<k:
             assert all(j in adj[i] for i,j in combinations(D,2))
             if n==5:
                 triangles={D}
@@ -107,7 +107,7 @@ def check(n,edges,N,d,k,cross,deep):
                             triangles.add(Y)
                             stack.append(Y)
                 assert all(len(T&D)<=1 for T in triangles-{D})
-            elif n==6:
+            elif len(D)==k-1:
                 assert all(len(adj[i]&D)<k-2 for i in U-D)
         else:
             assert all(pair[i][j]>=0 for i,j in combinations(D,2))
@@ -126,7 +126,7 @@ def check(n,edges,N,d,k,cross,deep):
         return frozenset(i for i in U if dot(coeff[i],v)>1)
     assert sq(cross)==4 and all(t.is_Integer for t in H*s.Matrix(cross))
     assert len(cross_set(cross))==2*n-4
-    triangle=(0,0,0,1,0,0) if n==6 else None
+    triangle={6:(0,0,0,1,0,0),7:(0,0,1,0,0,0,0)}.get(n)
     if triangle:
         assert sq(triangle)==6 and dot(coeff[theta],triangle)==3
         assert sum(dot(c,triangle)==3 for c in coeff)==2
@@ -246,4 +246,4 @@ if __name__=='__main__':
     check(5,[(1,2),(2,3),(3,4),(3,5)],40,12,4,(0,0,0,1,1),
           [(1,0,0,0,0),(0,0,0,1,0),(0,0,0,0,1)])
     check(6,e6,72,20,6,(1,0,0,0,0,1),[(1,0,0,0,0,0),(0,0,0,0,0,1)])
-    check(7,e6+[(6,7)],126,32,7,(0,0,0,0,0,1,0),[(0,0,0,0,0,0,1)])
+    check(7,e6+[(6,7)],126,32,8,(0,0,0,0,0,1,0),[(0,0,0,0,0,0,1)])

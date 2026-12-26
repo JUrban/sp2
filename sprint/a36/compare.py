@@ -1,6 +1,5 @@
 """Directed comparisons with previously printed upper bounds."""
 from pathlib import Path
-from decimal import Decimal
 import csv,sys
 from flint import arb as A,ctx
 HERE=Path(__file__).resolve().parent
@@ -31,6 +30,7 @@ def compare(new,old,dimensions,name):
     ratios={n:A(new[n])/A(old[n]) for n in dimensions}
     assert all(0<u<1 for u in ratios.values())
     worst=max(ratios,key=lambda n:float(ratios[n]))
+    assert all(n==worst or u<ratios[worst] for n,u in ratios.items())
     print(name,len(ratios),'max at',worst,ratios[worst].str(8),flush=True)
 
 def main():

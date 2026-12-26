@@ -37,3 +37,48 @@ $$
 v g B + w g B' = \lambda g B + w(g B)'.
 $$
 This is the linearization of a single weighted evaluation with multiplier $\lambda$ at $u+w/\lambda$. [refine.py](refine.py) shifts each node by this amount with a cap, recomputes the multipliers and repeats. The trial positions have no role in the proof beyond providing cuts. No claim of numerical convergence or optimality is needed.
+
+## Verification
+
+Run the following commands at the project root using python-flint 0.9.0. Assertions must be enabled. The last command checks a single dimension. For serial replay omit the `--jobs` argument.
+
+~~~sh
+venv/bin/python sprint/a56/test_verify.py
+venv/bin/python sprint/a56/verify.py --jobs 4
+venv/bin/python sprint/a56/verify.py 900
+~~~
+
+Each CSV row gives dimension, strict upper bound, [earlier strict endpoint](../a06/certificates.csv), the ratio of earlier to new endpoint rounded to ten significant digits, degree, and the witness SHA-256 digest. The ratio measures the change in the upper bound. It gives no comparison with the actual packing density.
+
+## Repeating the search
+
+The search also needs NumPy, SciPy, HiGHS and the upstream Python modules imported by [a18](../a18/README.md). Run from the project root with `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1`. The pilots and rounded certificates are retained because search can vary between numerical library versions.
+
+| Degree | Pilot dimension | Initial threshold | Source |
+|---:|---:|---:|:---|
+| 639 | 280 | 198 | LP |
+| 639 | 400 | 277 | LP |
+| 639 | 560 | 381 | Four Newton steps from 400 and 720 |
+| 639 | 720 | 485 | LP |
+| 799 | 580 | 394 | LP |
+| 797 | 740 | 500 | Five Newton steps from 580 and 900 |
+| 799 | 900 | 606 | LP |
+
+An LP pilot is generated with, for example, `venv/bin/python sprint/a56/pilot.py 280 639 198`. It overwrites the corresponding pilot JSON file. For Newton refinement use the following commands. Add `--write` to replace the saved trials.
+
+~~~sh
+venv/bin/python sprint/a56/refine.py 560 639 400 720 --precision 256
+venv/bin/python sprint/a56/refine.py 740 799 580 900 --steps 5
+~~~
+
+The two LP pilots at degree 799 have different counts of Fourier and physical nodes. Their matched initial portions give degree 797 for the pilot at dimension 740. A single extra point on the longer side of the other pilot restores degree 799 in the final fits. The following commands reproduce the fits through dimension 900. With `--write`, only witnesses improving the current stored endpoint are written.
+
+~~~sh
+venv/bin/python sprint/a56/search.py 639 280 400 $(seq 280 399) --precision 256
+venv/bin/python sprint/a56/search.py 639 400 720 400
+venv/bin/python sprint/a56/search.py 639 400 560 $(seq 401 560) --precision 256
+venv/bin/python sprint/a56/search.py 639 560 720 $(seq 561 579) --precision 256
+venv/bin/python sprint/a56/search.py 799 580 740 $(seq 580 739) --extra-second 4166 --bits 192
+venv/bin/python sprint/a56/search.py 799 740 900 $(seq 740 899) --extra-first -4125 --bits 128
+venv/bin/python sprint/a56/search.py 799 740 900 900 --extra-first -4125
+~~~

@@ -101,18 +101,30 @@ def previous():
     return {int(row['dimension']): row['upper'] for row in csv.DictReader(data.decode().splitlines())}
 
 
-def replay(n, old):
-    data = (DEST/f'd{n}.json').read_bytes()
-    record = json.loads(data)
+def metadata(n, old, record, data):
     assert record['dimension'] == n
-    density, leaves = evaluate(record)
     bound = record['upper']
-    assert 0 < density < arb(rational(bound))
-    assert rational(bound) < rational(old)
+    assert 0 < rational(bound) < rational(old)
     ratio = Decimal(old)/Decimal(bound)
     return dict(dimension=n, upper=bound, previous_upper=old,
                 improvement=f'{ratio:.10g}', degree=len(record['laguerre'])-1,
-                leaves=leaves, sha256=sha256(data).hexdigest())
+                sha256=sha256(data).hexdigest())
+
+
+def replay(n, old):
+    data = (DEST/f'd{n}.json').read_bytes()
+    record = json.loads(data)
+    row = metadata(n, old, record, data)
+    density, leaves = evaluate(record)
+    assert 0 < density < arb(rational(row['upper']))
+    return row, leaves
+
+
+def write_table(table, results):
+    with table.open('w') as file:
+        writer = csv.DictWriter(file, fieldnames=results[0], lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(results)
 
 
 def main():
@@ -129,10 +141,10 @@ def main():
     results = []
 
     def collect(stream):
-        for row in stream:
+        for row, leaves in stream:
             results.append(row)
             print(f"{row['dimension']}D PASS  density < {row['upper']}  "
-                  f"leaves={row['leaves']}  improvement={row['improvement']}x", flush=True)
+                  f"leaves={leaves}  improvement={row['improvement']}x", flush=True)
 
     if args.jobs == 1:
         collect(map(replay, chosen, bounds))
@@ -141,10 +153,7 @@ def main():
             collect(executor.map(replay, chosen, bounds))
     table = HERE / 'results.csv'
     if args.write:
-        with table.open('w') as file:
-            writer = csv.DictWriter(file, fieldnames=results[0], lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(results)
+        write_table(table, results)
     with table.open() as file:
         rows = list(csv.DictReader(file))
     assert [int(row['dimension']) for row in rows] == dims

@@ -32,7 +32,7 @@ def upwards(x):
 def generate(n, p1, p2, old, write=False, bits=96, precision=320):
     points, s = interpolate(n, p1, p2, None)
     destination = DEST/f'd{n}.json'
-    current = json.loads(destination.read_text())['upper'] if destination.exists() else old
+    current = json.loads(destination.read_text())['upper'] if write and destination.exists() else old
     now = time.monotonic
     start = now()
     witness = solve(n, points, s, precision, bits)
@@ -62,9 +62,14 @@ if __name__ == '__main__':
     parser.add_argument('dims', nargs='+', type=int)
     parser.add_argument('--bits', type=int, default=96)
     parser.add_argument('--precision', type=int, default=320)
+    parser.add_argument('--extra-first', type=float, help='Extra signed node at the first pilot')
+    parser.add_argument('--extra-second', type=float, help='Extra signed node at the second pilot')
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
     p1, p2 = (pilot(n, args.degree) for n in (args.first, args.second))
+    for data, extra in ((p1, args.extra_first), (p2, args.extra_second)):
+        if extra is not None:
+            data['points'].append(extra)
     old = previous()
     for n in args.dims:
         try:

@@ -1,6 +1,6 @@
 # Average neighbor certificates in dimensions 17–23 and 25–48
 
-These are strict upper bounds on occupied volume fraction for **arbitrary** congruent ball packings. They combine the [a09 average BV3 argument](../../a09/strong/README.md) with high-degree Gram matrices and refitted harmonic coefficients. They use the [a09 packing proof](../../a09/README.md) unchanged.
+These are strict upper bounds on occupied volume fraction for **arbitrary** congruent ball packings. They combine the [a09 average BV3 argument](../../a09/strong/README.md) with high-degree Gram matrices and refitted harmonic coefficients. They use the [a09 packing proof](../../a09/README.md) with the degree allowances below. The [joined table](results.csv) gives each strict upper bound, the a09 comparison value, the relative decrease in parts per million and the SHA-256 digest of the local witness.
 
 ## Average degree
 
@@ -26,7 +26,7 @@ All are strictly negative. Summing and applying Cauchy–Schwarz gives average d
 
 Each witness contains a list of cap records. A **source** record identifies a base file from [the pinned release](../../../external/alexlegeartis_SpherePackings/research/contact_layers_20261225/) or [the workspace](../../../bounds/caps/), selected by the dimension and checked by hash. A **base** record embeds a new dyadic matrix witness. In either case the **scale** and **harmonics** fields give $\lambda$ and $a$. The [verifier](strong_verifier.py) checks the base blocks by the pinned C11 verifier of Kremer and Calistra Labs. The auxiliary $b_{00},b_{01}$ used in the C input are absent from the $G_k$ and the triple condition. The [pair verifier](certificate.py) verifies the original $B$ exactly, uses rational Bernstein subdivision for the signs and Arb balls for the square roots. The proof then calls the same angular and radial routines used in a09. All numerical search is separate from replay.
 
-Run from the root with a C11 compiler, the pinned external checkout and python-flint. Optional dimension arguments select a subset.
+Run from the root with a C11 compiler, the pinned external checkout and python-flint. Optional dimension arguments select a subset. With no arguments the verifier also checks the table entries and witness digests. Assertions must be enabled.
 
 ~~~sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 taskset -c 16 venv/bin/python sprint/a06/bv3/strong_verifier.py
@@ -81,4 +81,26 @@ $$
 $$
 For a proposed objective $x$, decrease the cost of the Gram column by $r x(x-1)$ and solve the pair LP again. Iterate on $x$ using the resulting objective and Gram scale. Each candidate ultimately uses the same direct verification. The adjustment gave the first power-weighted records for dimensions 17 and 18 a further improvement with **--frac .978 --adjusted**.
 
-[combine.py](combine.py) accepts ordinary and weighted proof files for one dimension and reoptimizes the radial LP with those allowances together. Ordinary records then have power zero. For example, the dimension 17 witness uses three ordinary cutoffs and two power-13 cutoffs. The **--free** option in [transport.py](transport.py) follows an extension from [a05](../../a05/bv3/blend.py) and postpones the triangle constraints to the power refit. The dimension 20 and 21 witnesses come from that search by a05. Even with this option the final power checks remain mandatory.
+[combine.py](combine.py) accepts ordinary and weighted proof files for one dimension and reoptimizes the radial LP with those allowances together. Ordinary records then have power zero. For example, the dimension 17 witness uses three ordinary cutoffs and two positive-power cutoffs. The **--free** option in [transport.py](transport.py) follows an extension from [a05](../../a05/bv3/blend.py) and postpones the triangle constraints to the power refit. The dimension 20–23 power-weighted records come from that search by a05. Dimension 19 uses the same approach with additional stationary-point constraints in [reweight.py](reweight.py). Even with this option the final power checks remain mandatory.
+
+## Mixed allowances with variance
+
+For **correction** enabled, the positive powers use the [a19 variance and shifted-root argument](../../a19/bv3/README.md), with tangent parameter one. At a center write $W=\sum_i q_i$ and $V=\sum_i q_i(1-q_i)$, where $q_i=a_i^{-k}$ inside the cutoff. Let $A$ be the sum of harmonic coefficients, $B_0=F(1,1,1)$, $\lambda$ the rational **self_shift** between zero and one and
+$$
+ f(x)=F(x,x,1)+2\lambda F(1,x,x),\qquad
+ g=1+A+(2\lambda-\lambda^2)B_0.
+$$
+The strengthened pair sum with bracket
+$$
+ p(x_{ij})-\left(1-\frac{q_i+q_j}{2}\right)f(x_{ij})
+$$
+and weight $q_iq_j$ has lower bound $W^2-NW+gV$. We check $f>0$ throughout $[-1,c]$. If **discard_diagonal** is true, the original triangle test on $p$ alone suffices since the correction to the bracket is nonpositive. Otherwise we use the a19 corrected triangle test. In both cases the sum over centers is nonpositive. With the rounded upper bound $\widehat N\ge N$, the inequality $W^2\ge 2\widehat N W-\widehat N^2$ yields
+$$
+ \operatorname{avg}\left(W+\frac{g}{\widehat N} V\right)\le\widehat N.
+$$
+Thus the radial allowance uses $q+(g/\widehat N)q(1-q)$ in place of $q$. For power zero there is no variance and we keep the ordinary proof, taking the multiplier of $V$ to be zero. The [variance refit](variance_fit.py) accepts a mixed file and tests improvements. As with all other search programs, its output requires a fresh proof replay.
+
+~~~sh
+../../../venv/bin/python variance_fit.py 17 131/500 --corrected 9 11
+../../../venv/bin/python variance_fit.py 18 67/250 --corrected 12
+~~~

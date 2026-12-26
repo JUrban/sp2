@@ -41,7 +41,7 @@ def compile_checker(dest):
     subprocess.run(['cc','-O3','-std=c11','-ffp-contract=off','-fno-fast-math',
                     src,'-lm','-o',dest],check=True)
 
-def cap(w,n,exe,power=0):
+def cap(w,n,exe,power=0,correction=False,shift=Q(0)):
     scale,a=Q(1),None
     if 'source' in w or 'base' in w:
         scale=Q(w['scale'])
@@ -60,28 +60,54 @@ def cap(w,n,exe,power=0):
     if power:
         assert scale==1 and a is None
         from weighted import weighted_pair
-        tau,upper=weighted_pair(w,power)
+        tau,upper=weighted_pair(w,power,correction,shift)
     else:
         tau,upper=check_pair(w,scale,a)
     return tau,Q((upper*10**6).ceil(),10**6)
 
+def variance(constraints,w):
+    """Apply a19's variance improvement only for positive powers."""
+    from certificate import dyad,positive,polynomial
+    from weighted import augment
+    assert type(w['discard_diagonal']) is bool and Q(w['tangent'])==1
+    shift=Q(w['self_shift'])
+    assert 0<=shift<=1
+    result=[]
+    for row,h in zip(constraints,w['caps']):
+        if row[2]:
+            c=dyad(float.fromhex(h['s0_hex']))
+            p,N,f=polynomial(h,True,shift)
+            boxes=positive(f,Q(-1),c)
+            aug=augment([row],[h],shift)[0]
+            print('nonnegative diagonal PASS',boxes,'boxes, gamma',float(aug[-1]),flush=True)
+            result.append(aug)
+        else:
+            result.append((*row,Q(0)))
+    return result
+
+
 def verify(n,exe):
     w=json.loads((HERE/f'certificates/d{n}.json').read_text())
-    assert w['n']==n and not w.get('extra') and not w.get('correction')
+    assert w['n']==n and not w.get('extra')
     if 'powers' in w:
         sys.path.insert(0,str(HERE.parents[1]/'a19/bv3'))
         from weighted import radial as check_radial
         assert not w['prior_counts'] and len(w['caps'])==len(w['powers'])
         assert all(type(k) is int and k>=0 for k in w['powers'])
-        constraints=[(*cap(x,n,exe,k),k) for x,k in zip(w['caps'],w['powers'])]
+        full=w.get('correction') and not w['discard_diagonal']
+        shift=Q(w['self_shift']) if full else Q(0)
+        constraints=[(*cap(x,n,exe,k,bool(full),shift),k) for x,k in zip(w['caps'],w['powers'])]
+        if w.get('correction'):
+            constraints=variance(constraints,w)
     else:
+        assert not w.get('correction')
         check_radial=radial
         constraints=[cap(x,n,exe) for x in w['caps']]
     if w['prior_counts']:
         validate([n])
         constraints.extend(counts(n))
     constraints.sort()
-    print('degree bounds',constraints,flush=True)
+    print('degree bounds',[row[:3] for row in constraints],flush=True)
     model=angular(w)
     ctx.prec=768
     den,pairs=check_radial(w,model,constraints)

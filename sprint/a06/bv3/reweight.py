@@ -11,13 +11,23 @@ sys.path.append(str(A09/'strong'))
 from shrink import Shrink
 
 
-def optimize(model,margin,scaled=False):
+def optimize(model,margin,scaled=False,power=None):
     """Exchange all candidate critical points, including very near -1."""
     c=model.c
     T=.5/(1-c)
     g=model.raw(np.array([1-T/2,np.sqrt(T)/2,c,1/(2*np.sqrt(T))]))
     rows=np.vstack([(g[0]+2*g[1])/3,(g[2]+2*g[3])/3,
                     model.raw(np.linspace(-1,.5,161))])
+    if power is not None:
+        # Include weighted constraints at sampled triangles as in a19/shrink.py.
+        grid=np.linspace(1,T+5e-5,13)
+        i,j=np.triu_indices(len(grid))
+        A,B=grid[i],grid[j]
+        X=model.raw((A+B-1)/(2*np.sqrt(A*B)))
+        Y=model.raw((1+B-A)/(2*np.sqrt(B)))
+        Z=model.raw((1+A-B)/(2*np.sqrt(A)))
+        a,b=A[:,None]**power,B[:,None]**power
+        rows=np.vstack([rows[2:],(X+a*Y+b*Z)/(1+a+b)])
     C=np.polynomial.Chebyshev
     d=2*model.d
     nodes=np.cos(np.linspace(0,np.pi,d+1))

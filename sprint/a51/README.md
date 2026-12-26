@@ -150,3 +150,192 @@ $$
 $$
 at every row and center $p$. At $.337$ the direct bound is
 $N_p(.337)<e^{.013m}$.
+
+## Audit of the Laguerre estimates and identities
+
+Use the notation of [the spectral distribution](../a42/laguerre.md#the-spectral-distribution).
+Here $D=\Im z/\Re z$, $\ell=\sqrt{1+D^2}-D$,
+$c=(D_0-1)/2$, $\delta=(D-D_0)/2\ge0$, $k=\lfloor .999999m\rfloor$,
+$\alpha=k/m$, $s=c/(1+\alpha)$. At the new cutoff
+$.999998<\alpha\le.999999$, so in particular $m-k\ge10^8$.
+Polar integration reduces the two density normalizations to gamma
+integrals. For $p_c^2/p$, the residual exponential has positive rate
+$(1-\alpha)/c$ in $\pi\|y\|^2$. The Stirling upper and lower
+bounds with log error in $[0,1/(12x)]$ give
+$$
+ \int p_c^2/p\le (1-\alpha^2)^{-1/2}
+ \exp(1/(6m(1-\alpha)))<1000,
+ \quad
+ \frac{\Gamma(m+k)e^{-mH(\alpha)}}{\Gamma(m)\Gamma(k+1)}
+ \ge \frac{\exp(-1/(6m\alpha))}{\sqrt{4\pi m}}>1/m.
+$$
+The second bound uses $\Gamma(k+1)=k\Gamma(k)$ and
+$\alpha(1+\alpha)\le2$. The endpoint checks are in the script and
+the inequalities improve as $m$ increases using the same fixed bounds
+on $\alpha$.
+
+The Fourier coefficient identity for $\psi$ follows by differentiating
+a Gaussian of complex width $(1-z)/s$ inside $|z|<1$.
+At Cauchy radius $r$ the only terms depending on $d=|1-z|^2$ in
+the exponent per $m$ are
+$-\frac12\log d-(1-r^2)sR/(2d)$ for $R=|v|^2$.
+They increase up to $d=(1-r^2)sR$ and decrease thereafter, with
+monotone decrease at $R=0$. At $r=\alpha/(1+\alpha)$ this critical
+value is at most $(1-r)^2$ for $R\le.45$, since $3c\cdot .45<1$.
+Evaluation at $d=(1-r)^2$ gives $|\psi|\le m e^{-mcR}$.
+For $r^2=\alpha/(1+\alpha)$ evaluation at the unconstrained maximum
+for $R>0$ gives exponent
+$-(1+sR+\log(cR)+\alpha\log(1+1/\alpha))/2$.
+The derivative of $x\log(1+1/x)$ is positive and below $.7$ for
+$.999998\le x\le1$, so $s\ge c/2$ gives precisely (2) there.
+Also $|\psi|\le1$ by normalization.
+
+In [the packet identities](../a42/laguerre.md#packet-identities) take
+the Gaussian feature map $e_w$ in a probability $L^2$ space by Fourier
+phases (constant at $\delta=0$). This is continuous, and the density
+bounds give square integrability. With the convention linear in the
+first slot the mixed $y$ and feature factors give
+$K_{c+\delta}(x-V)$. Write $a=\Re z$, $b=\Im z$, $V=X_i-X_k$,
+$T=(X_i+X_k)/2-X_j$. Completing the $x$ integral gives
+$$
+ (2a)^m K_{\ell/2+D\ell/(2(D+\ell))}(V)
+ K_{2a}(T)\exp(2\pi i b\langle T,V\rangle)
+ =(2a)^m \overline{A_z(i,j)}A_z(k,j),
+$$
+since $D+\ell=1/a$, $D/(D+\ell)=b$ and
+$\ell(1+b)=a$. Summing gives $(2a)^m\|A_z u\|_4^4$.
+For $F$, the Gram matrix is $\ell^{-m} A_{1/\ell}\int p_c^2/p$,
+giving the factor $2000 M\ell^{-m}$ on $\|A_z u\|_4^4$.
+For $H$ use $P=X_i-X_j$, $G=X_i-X_j-X_k+X_l$.
+The $x$ integral before its two coefficients gives in modulus
+$K_{1/4}(G)K_1(P-G/2)$ and the other variables give
+$|\psi(G)|K_\delta(G)$. Thus the remaining cost is the sum of
+$|u_i u_j u_k u_l||\psi(G)|e^{-m E_\delta}$ with
+$$
+ E_C=C|G|^2+\tfrac12(|P|^2+|G-P|^2)+\tfrac\ell2(|V|^2+|G-V|^2).
+$$
+
+For $|G|^2\le.45$ the Schur cost on $k,l$ at fixed $i,j$ is at
+most $1+e^{-.009m}$. Indeed a ball of squared radius $.15$ has at
+most one point. From $.15$ to $.337$ use $N_p(.337)<e^{.013m}$.
+For the remaining intervals $.337,.40,.45$, partial summation on
+any $[x,Y]$ with a cap error $e$ at $x$ gives
+$$
+ \sum_{x\le |X_l-p|^2\le Y}K_\lambda(X_l-p)\le
+ 4m(1+m\lambda Y)
+ \exp\left(m\sup_{x\le y\le Y}(1+e+\log y-\lambda y)\right).
+$$
+This follows by bounding the terminal term and integrating
+$m\lambda e^{-m\lambda y}N_p(y)$. With $\lambda=.56<c$ the
+supremum is at $Y$ and below $-.01$ for both intervals. This
+absorbs also the extra factor $m$ from (2).
+
+To apply Schur, replace the geometric mean of the two width-1
+factors by their arithmetic mean, then exchange the two rows,
+which changes $G$ to $-G$. This leaves the bound
+$(1+e^{-.009m})r^\top A_1 r$, where
+$r_i^2=|u_i|^2\sum_k |u_k|^2 K_\ell(X_i-X_k)$.
+It costs at most $3M^2\ell^{-m}\|u\|_4^4$ since $\ell<.225$.
+For the full array with exponent $E_C$ alone, the matrix in $k,l$
+is a translated Gaussian of norm at most
+$2M\min(C,1)^{-m}$ by the positive semidefinite Gram matrix on two
+copies, one translated. This gives
+$8M^3\min(C,1)^{-m}\ell^{-m}\|u\|_4^4$.
+
+## Long part and independent radial verification
+
+For $t>0$ take $C=\delta+c/4+t$ and sum $e^{-mE_C}$ with the
+absolute weights above on $|G|^2>.45$, denoting the result by $S(t)$.
+The identity
+$\int_0^\infty t^{m/2} e^{-mtR}\,dt/t=\Gamma(m/2)/(mR)^{m/2}$
+and $(m/(2e))^{m/2}/\Gamma(m/2)\le m$ give the bound
+$$
+ m^2e^{10^{-6}m}\int_0^\infty (t/c)^{m/2} S(t)\,dt/t.
+$$
+Measure the integrand before $dt/t$ in units of
+$M^3\ell^{-m}\|u\|_4^4$. At $0<t\le.001$ the full array gives
+$8(.31)^m(t/.001)^{m/2}$ by the scalar check. At $t\ge4$ retain
+$C=1$ and extract $e^{-.45m(t-1)}$. The resulting exponent per $m$
+is below $-.35$ at 4 and its derivative is at most $-.325$.
+
+In the middle interval use
+$h=C+(1+\ell)/4$, $\kappa=h+(1+\ell)/4$.
+Averaging the absolute weights to $|u_j u_k|^2$ by row exchange
+and completing the square gives
+$$
+ E_C=U+\kappa|R_l|^2,\qquad
+ U=|P|^2+\ell|V|^2-|P+\ell V|^2/(4\kappa),\qquad
+ R_l=G-(P+\ell V)/(2\kappa).
+$$
+The half turn preserves the full exponent and weights, and
+$R_l$ and the turned residual average to $(h/\kappa)G$.
+A factor two therefore permits retaining $|R_l|^2\ge.45(h/\kappa)^2$
+before dropping the condition on $G$. For the sum over $i,j,k$
+of $e^{-mU}|u_j u_k|^2$, the matrix $B$ of $U$ on $(-P,V)$ is a
+rank-one subtraction from $\operatorname{diag}(1,\ell)$ with
+determinant $\ell h/\kappa$, hence $0\prec B\preceq I$. For
+$Z=(-P,V)$ in ordinary coordinates write
+$$
+ e^{-\pi Z^\top BZ}=
+ \mathbb E\left[e^{-\pi\|Z-W\|^2}e^{\pi\|W\|^2}\right],\qquad
+ W=(I-B)^{1/2}g
+$$
+where $g$ has density $e^{-\pi\|g\|^2}$ in dimension $2n$ and
+the matrices act on the two blocks. Each of the two translated
+unit Gaussian operators costs $2M$, leaving
+$\mathbb E e^{\pi\|W\|^2}=(\det B)^{-m}$ and the endpoint
+factor $\|u\|_4^4$. Thus we need only bound
+$$
+ (t/c)^{m/2}(\kappa/h)^m
+ \sum_{|X_l-p|^2\ge.45(h/\kappa)^2}K_\kappa(X_l-p)
+ \le e^{-1.5\cdot10^{-6}m}
+$$
+uniformly in $p$. Increasing $D$ increases both $h,\kappa$ and
+decreases $\kappa/h$, so use $D=D_0$. Write $h=h_0+t$,
+$\kappa=k_0+t$, with $h_0=(1+\ell+c)/4$, $k_0=h_0+(1+\ell)/4$.
+Define
+$$
+ B_0(t)=\tfrac12\log(t/c)+\log(\kappa/h).
+$$
+For squared radii up to $.337$ the exponent per $m$ is at most
+$B_0(t)+.013-.45 h^2/\kappa$. For each finite interval ending at
+$Y$ with preceding cap error $e$, the partial summation bound
+has exponent apart from polynomial factors at most
+$$
+ \begin{cases}
+ B_0(t)+1+e+\log Y-\kappa Y,&\kappa Y\le1,\\
+ \tfrac12\log(t/c)-\log h+e,&\kappa Y\ge1 .
+ \end{cases}
+$$
+Here $Y(h_0+k_0)<1$ for every such $Y$, so the second case starts
+at $t=1/Y-k_0>h_0$, beyond the maximum at $t=h_0$. Its value is
+at most that of the first formula at the transition.
+
+The first formulas are concave. Indeed
+$t^2 B_0''=-1/2+(t/h)^2-(t/\kappa)^2<0$, since
+$t/h-t/\kappa\le(k_0-h_0)/(4h_0)<1/4$ and the sum of those two
+ratios is below 2. Also $h^2/\kappa$ is convex. For any one of these
+concave functions $f$, the tangent upper bound
+$f(p)+4|f'(p)|$ holds on $0<t\le4$ at every $0<p\le4$.
+The script chooses $p$ by bisection and checks this upper bound
+directly, independently of bisection accuracy. The resulting bounds
+are $-.03$ for the first range and $-.0002$ for all finite cap
+intervals. On the final infinite interval the cap integral enlarged
+to all positive integration radii gives a prefactor $4m(2m+2)$,
+using $\int_0^\infty m e^{m(1+\log v-v)}dv\le2m+2$
+by the derivative bound on $v\ge2$. The exponent is at most
+$-\tfrac12\log(4ch_0)+e$. The savings are greater than
+$.00042535$ and $.0000028092$ at $2.135$ and $2.1215$ respectively.
+
+All polynomial costs in this radial bound together are below
+$10^9m^5<e^{10^{-7}m}$ since $\kappa<5$. This proves the claimed
+radial bound. The resulting middle integrand costs at most
+$8e^{-1.5\cdot10^{-6}m}$ in the indicated units. Integration on
+the three ranges multiplies their respective endpoint bounds by
+at most $2/m,\log(4000),1/(4\cdot .325m)$.
+Even after $m^2 e^{10^{-6}m}$ the total is below one unit.
+Thus $\|H\|^2\le4M^3\ell^{-m}\|u\|_4^4$.
+Cauchy–Schwarz in the mixed identity gives the claimed estimate
+in $4\to4$ with $8000^{1/4}<10$ by $2a\ell=|z-i|^2$.
+Since $A_z^*=\overline{A_z}$, the spectral radius of $A_z^* A_z$
+is at most $\|A_z\|_{4\to4}^2$, proving the result.

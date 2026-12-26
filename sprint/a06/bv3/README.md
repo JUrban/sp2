@@ -1,4 +1,4 @@
-# Average neighbor certificates in dimensions 17–23
+# Average neighbor certificates in dimensions 17–23 and 25–48
 
 These are strict upper bounds on occupied volume fraction for **arbitrary** congruent ball packings. They combine the [a09 average BV3 argument](../../a09/strong/README.md) with high-degree Gram matrices and refitted harmonic coefficients. They use the [a09 packing proof](../../a09/README.md) unchanged.
 
@@ -41,3 +41,16 @@ cd sprint/a06/bv3
 ../../../venv/bin/python -c "from strong_verifier import compile_checker,HERE; compile_checker(HERE/'bv3')"
 ../../../venv/bin/python reweight.py 17
 ~~~
+
+For additional cutoffs, [transport.py](transport.py) imports the [SpherePackings factor projection](../../../external/alexlegeartis_SpherePackings/research/nested_counts_37_20261225/discovery/example.py) with the pinned [Calistra starting matrices](../../../external/calistra-labs_calistra-math-proofs/kissing-upper-bounds/). It substitutes the two cyclic corner averages and their Jacobians, keeps a coarse grid of pair conditions alongside the most active constraints, and searches for further three-point violations. For wider cutoffs, [wide.py](wide.py) and [exchange.py](exchange.py) use the shifted Chebyshev model and factor corrections of [a09](../../a09/strong/). They also add candidate points from the same SpherePackings scanner. The local [scan.cpp](scan.cpp) is copied from a09 for the numerical search. The scanner is only a way to locate new constraints. Acceptance always requires the unmodified C11 checker and full continuous sign checks.
+
+Example search commands in this directory, after compilation above, using NumPy, SciPy, mpmath, CVXOPT and HiGHS for discovery, are
+
+~~~sh
+../../../venv/bin/python transport.py 17 .50055 .007 work/narrow --tm 1.5e-8
+../../../venv/bin/python transport.py 17 .50125 .014 work/middle --tm 3e-8
+../../../venv/bin/python wide.py 17 .505 work/wide --tm 5e-8
+../../../venv/bin/python fit.py 17 work/narrow.proof.json work/middle.proof.json work/wide.proof.json
+~~~
+
+These are numerical searches. Different starts and roundoff can change convergence. Each stored witness is sufficient for replay.

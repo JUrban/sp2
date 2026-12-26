@@ -2,6 +2,9 @@
 from pathlib import Path
 import sys
 import json
+import csv
+import argparse
+from decimal import Decimal
 from hashlib import sha256
 from tempfile import TemporaryDirectory
 import subprocess
@@ -9,6 +12,7 @@ from certificate import triple_input,check_pair, Q, arb, ctx
 
 HERE=Path(__file__).resolve().parent
 A09=HERE.parents[1]/'a09'
+DIMS=[n for n in range(17,49) if n!=24]
 sys.path.insert(0,str(A09))
 from replay import angular,radial,ref,counts,validate
 from counts import BOUNDS, ROWS, prior
@@ -73,9 +77,37 @@ def verify(n,exe):
     assert 0<den<arb(upper) and upper<ref.rational(old['upper'])
     print(f'{n}D unrestricted density PASS < {w["upper"]} ({model[-1]} triangle boxes, {pairs} pair intervals and two rays)',flush=True)
 
+def table(write=False):
+    rows=[['n','upper','a09_upper','decrease_ppm','sha256']]
+    for n in DIMS:
+        raw=(HERE/f'certificates/d{n}.json').read_bytes()
+        w=json.loads(raw)
+        assert w['n']==n
+        new=w['upper']
+        old=ref.read(A09/f'certificates/d{n}.json')['upper']
+        assert 0<Decimal(new)<Decimal(old)
+        ppm=(1-Decimal(new)/Decimal(old))*10**6
+        rows.append([str(n),new,old,f'{ppm:.7f}',sha256(raw).hexdigest()])
+    path=HERE/'results.csv'
+    if write:
+        with path.open('w') as stream:
+            csv.writer(stream,lineterminator='\n').writerows(rows)
+    with path.open() as stream:
+        assert list(csv.reader(stream))==rows
+    print('PASS',len(DIMS),'matching table entries and SHA-256 digests',flush=True)
+
+
 if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('dims',type=int,nargs='*')
+    p.add_argument('--write',action='store_true',help='Replace results.csv after full replay')
+    args=p.parse_args()
+    assert not (args.dims and args.write)
+    assert set(args.dims)<=set(DIMS)
     with TemporaryDirectory() as tmp:
         exe=Path(tmp)/'bv3'
         compile_checker(exe)
-        for n in list(map(int,sys.argv[1:])) or list(range(17,24)):
+        for n in args.dims or DIMS:
             verify(n,exe)
+    if not args.dims:
+        table(args.write)

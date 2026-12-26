@@ -328,3 +328,154 @@ Indeed $I_+(1+\xi)\ge(\xi^2-\xi^3)/2$ and the slope is at most
 $\xi$. The rational penalty is at least $5.1 b y^2/(2\cdot1.7^2)$.
 The total positive error coefficient is at most
 $20000+11600+62<32000$, proving $|H/W|\le e^{mC}$.
+
+## Localization and pole
+
+The zero $s_0$ of $X$ lies in $(-1.5b,-.99b)$ by the endpoint
+derivative estimates, using $|U''|\le40b$, $|D'''|\le88$,
+and $\kappa=6\rho+\alpha<.000237$. For $-2b\le s\le0$,
+$$
+ F(s)\ge s^2/2+b s-\kappa b(s+2b)-200 b^3
+ \ge(-.5-\kappa-\kappa^2/2-200b)b^2 .
+$$
+Completing the square and using $32200b+\kappa^2/2<.5\rho$ gives
+$F(s_0)-C\ge(\eta-6.5\rho-\alpha)b^2$. Curvature on this negative
+interval exceeds $.99$. For $u=(s-s_0)/b$ this gives
+$$
+ e^{m(F(s_0)-F(s))}/W(s)\le(2.01+u)^2e^{-.495\tau u^2}<4.1.
+$$
+For $s\ge0$ up to the cutoff use monotonicity of $F$ and the
+drop to $s_0$ from zero to get $4b^{-2} e^{-.495\cdot.99^2\tau}<1$.
+
+For $x\in[0,x_*]$ put $s=X^{-1}(x)$, $v=1-s$,
+$\ell=(mv)^{-1/2}$ and $a=F_x''(s)/(2v)$. By descent $a\ge.1$.
+For $s\ge0$, $P'(s)=Tv+(Tv\cot(Tv)-1)\cot(Tv)\le Tv$. Hence
+$$
+ F_x''(s)=P'(s)Z'(s)+h''(s)-h'(s)Z''(s)/Z'(s)
+ \le T^2v+1317b\le2.5v.
+$$
+For $s<0$, $x\le X(0)\le2.02 b$, so the bound follows from
+$D''(0)=1$ and the derivative estimates. On $|y|\le.001$ one has
+$|F_x'''|\le400$. For $v\le.0001$, $|y|\le.0002$ the bound is
+4 by expanding at 1 as for the gamma saddle, using
+$p-x\le.823v^2+2.02 b$ and $|h'''|\le.036+7\rho$.
+
+The original contour for $H$ uses both sides of both cuts. At fixed
+height the notches may shrink first because $U$ is bounded even at
+the tips. The horizontal closures at infinity vanish by the Gaussian
+window and polynomial growth for fixed $m$. In the individual
+low-energy kernels move just the middle heights $|y|\le3.5$ to
+the saddle abscissa. This crosses no cut. At greater heights
+$|\Re D'|\le(1+2b)/y^2+\pi\sqrt{1+y^2}/\sinh(\pi|y|)<.084$
+so $\Re F_x<-1.14$ there, whereas $F_x(s)>-1.01$.
+The two connectors and outer tails therefore cost at most
+$4e^{m(F_x(s)-.13)}$ in absolute values.
+
+Divide the saddle integral by $\ell W(s)e^{mF_x(s)}/(2\pi)$
+and put $y=\ell u$. Retain the rational factor
+$R(u)=(1+i\ell u/(s+3b))^{-2}$ throughout, with $|R|\le1$.
+On $|y|\le.0002$ the difference from $e^{-a u^2}R(u)$ has integral
+bounded by
+$$
+ 21\ell+30\ell^2+100J/(6\sqrt{mv^3})<.015 .
+$$
+This follows by integrating the linear and quadratic log-window
+terms and the cubic Taylor remainder against $e^{-.1u^2}$ with
+$J=4,400$ as above. The smallest $v$ is $.6\rho$. The omitted
+pieces, including the Gaussian tail, cost below $.001$ by the
+script's explicit bounds. Since $\ell^2/(s+3b)^2<.002$,
+$\Re(1+it)^{-2}\ge1-3t^2$ gives a real Gaussian integral at
+least $.97\sqrt{\pi/1.25}$. Therefore the original right-edge kernel
+is at least $.24\ell W(s)e^{mF_x(s)}$ by conjugation and restoration
+of $2\pi$.
+
+On the displaced left,
+$\int |W|\,dy/(2\pi)\le e^{4b^2} b/2<.51 b$.
+Combining the contour identity, absolute estimates and the positive
+kernel yields
+$$
+ \int_{[0,x_*]} \ell W(s)e^{mF_x(s)}\,d\nu(x)
+ \le 2.2 b e^{mC},
+$$
+using $.52/.24<2.2$. Absolute Fubini holds on the right before
+moving any contours by the bounds on $G(a)$ and $a^m$.
+A pole at $u\in[-b,3/4]$ costs at most $1/b$ in all the original
+absolute boundary estimates.
+
+For each remaining kernel, shift to $s$ unless $|s-u|<\delta$,
+where $\delta=.5/\sqrt m<.024 b$. In that case shift to $s-\delta$
+if $s<u$ and $s+\delta$ otherwise. Both choices remain inside the
+strip, their distance to the pole is at least $\delta$, and the
+pole is crossed precisely when $s<u$. In the displaced case $v>.24$.
+On the short horizontals $|y|\le.001$, Taylor expansion and real
+symmetry at the saddle bound $|\Re F_x'(s+iy)|\le200y^2$,
+while $|F_x''|<3$ by the third derivative bound. Thus the loss in
+the exponent per $m$ is at most $200\delta y^2+1.5\delta^2$,
+leaving a $.09vy^2$ drop at cost $.375$ in the full exponent.
+The shifted window ratio is at most
+$e^{2\delta+\delta^2}(1-\delta/(1.5b))^{-2}e^{-y^2}$.
+For $.001\le|y|\le3.5$ the loss $16\delta$ leaves
+$10^{-10} v$ by the uniform $|F_x'|$ bound (for $U'$ take radius
+$.1$ below the cuts). Including connectors and tails, the shifted
+integral is bounded by $3.1\sqrt m\,\ell W(s)e^{mF_x(s)}$.
+The choice of displacement is measurable. For a residue,
+$-xZ(u)\le F_x(s)-F(s)$ since $s<u$ and $Z$ is increasing.
+
+After division by $W(u)e^{mF(u)}$, the residue and shifted terms
+together with the absolute boundary contributions give
+$$
+ R_{\rm primal}(1/Z(u))\le
+ 4.1\left(2.2(3.1+1.01)+\tau^{-1/2}\right)
+ \sqrt\tau\,e^{m(C-F(s_0))}\le38e^{-4+.31}<.95 .
+$$
+Here $\ell^{-1}\le1.01\sqrt m$. In the exponent the remaining
+quantity $(\alpha-.75\rho)\tau=32z-.75z^3/\rho$ at $z=m^{1/3}b$
+is bounded by its maximum $\frac{64}3\sqrt{32\rho/2.25}<.31$.
+Below $t_2=1/Z(3/4)<.81$ use monotonicity of $G$ to get
+$R_{\rm primal}(t)\le t_2^m+R_{\rm primal}(t_2)<1$.
+Above $t_1=1/Z(-b)=Z(1+b)$ the real gap bound is strictly below 1
+uniformly since $q_0 t_1\ge1+\eta b-14b^2>1$. The three pieces
+contradict the normalized maximum.
+
+## Direct passage to unrestricted density
+
+Undo the dilation and take absolute values of arbitrary weights to
+obtain the claimed real off-diagonal operator estimate with
+$C_0=m q_0/(\pi r^2)$ and right side $(C_0/t)^m\|u\|_2^2$.
+A singleton is immediate. One can pass from this finite estimate to
+arbitrary packings without periodization. Fix $n,t$ and take $k$ centers
+in a ball of radius $L$. Put $h(x)=\sum_i K_{2t}(x-X_i)$.
+Completing the square and applying Cauchy–Schwarz on the enlarged
+concentric ball give
+$$
+ k\big(1+(C_0/t)^m\big)
+ \ge \sum_{i,j}K_t(X_i-X_j)
+ =(4t)^m\int h^2
+ \ge \frac{(4t)^m k^2}{\operatorname{vol}(B_{L+\sqrt L})}
+          \left(\int_{B_{\sqrt L}}K_{2t}\right)^2 .
+$$
+As $L\to\infty$, the integral tends to $(2t)^{-m}$, and the ratio
+of ball volumes tends to 1. This bounds upper center density by
+$t^m+C_0^m$ uniformly in translations. Let $t\downarrow0$ and use
+radius $L+r/2$ for the centers of balls meeting radius $L$.
+Multiplication by the volume of a radius-$r/2$ ball yields
+$$
+ \Delta_n\le\frac{(m q_0/4)^m}{\Gamma(1+m)}\le(e q_0/4)^m .
+$$
+For the last inequality the defining gamma integral restricted to
+$[m,m+2]$ already gives $2(m/e)^m e^{-2/m}$.
+
+The extra bits per dimension are at least $(1-\eta)b/(2\log 2)$.
+The function $(4+\log(\tau)/2)/\tau$ decreases in this range. Thus
+the endpoint checks certify the following downward-rounded additions
+to $\tfrac12\log_2(2\pi/e)$.
+
+| Range | Addition in units $10^{-11}$ |
+|---|---:|
+| $n\ge2\cdot10^{24}$ | 2.59803659 |
+| $n\ge10^{27}$ | 2.61310653 |
+| $\liminf_{n\to\infty}$ | 2.61314913 |
+
+The script also checks the substitution arithmetic for the earlier
+polynomial-envelope formulas at both slit heights. The analytic
+route audited here uses the gamma envelope throughout.

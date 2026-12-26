@@ -138,58 +138,22 @@ estimate with the same row dependence.
 
 Now let $W(t)=\sum b_j t^j$ with the same coefficient conditions.
 No monotonicity on the negative axis is required. In this case
-there is an absolute $C$ such that for $s\ge1/10$ one has
+for $s\ge1/10$ one has
 $$
  \boxed{\quad \mathcal B_W(K,s,c)\ge
- n^{-C}\mathcal B(K_h,s'),\qquad
- s'=s-\frac{1-s}{10n}\quad} \tag{4}
+ \frac{2s^2}{(1+1/s)^2}\mathcal B(K_k,s)\quad} \tag{4}
 $$
-for some polynomial $h(t)=t^k((1+t)/2)^l$. Thus the loss in the
-universal and Airy barriers is at most $O(\log n)$ on the log scale.
+for some nonnegative integer $k$ and the kernel $K_k$ of
+[the antipodal argument](antipodal.md). Thus the loss in the
+universal and Airy barriers is at most an absolute factor.
 For $s<1/10$ we have $\mathcal B_W\ge(9/20)^{n/2}$, exponentially
 larger than $e^{-n\Lambda}$.
 
-Set $U(t)=(W(t)-c)(1-W(s))/(1-c)\le W(t)-W(s)$ pointwise.
-Use the chord construction above with $r=t,u=s$ on $0\le t\le1$.
-Write $d=s-s'$, $b=(1+s)/2$, $C_0=D(s)s^{-2k}$, so
-$C_0\le s^{-2}D(1)$. Choose the least integer $l\ge0$ with
+Indeed use the chord comparison above with $r=t,u=s$ on
+$0\le t\le1$. This gives
 $$
- b^{2l}\ge 3\cdot2^{-2l},\qquad
- \frac4s(1-s/2)^{2l}\le d .
+ W(t)-W(s)\le C_0(t-s)t^{2k},\quad
+ C_0=D(s)s^{-2k}\le s^{-2}D(1).
 $$
-Let $H(t)=t^{2k}((1+t)/(1+s))^{2l}$.
-For $t\ge0$ the extra factor is above 1 for $t>s$ and below 1
-for $t<s$, so
-$$
- U(t)\le W(t)-W(s)\le C_0(t-s)H(t).
-$$
-For $t=-u\in[-s/2,0)$, use $W(-u)\le W(u)$ and
-$(s+u)/(s-u)\le3$. The choice of $l$ then gives
-$U(-u)\le -C_0(s+u)H(-u)$.
-For $t<-s/2$ use only $U(t)\le0$.
-The resulting omission can be absorbed by the change of threshold.
-Indeed
-$$
- \mathbb E[(s'-t)H(t)\mathbf 1_{t<-s/2}]
- \le \frac4s((1-s/2)/(1+s))^{2l}
-       \mathbb E[|t|^{2k+1}\mathbf 1_{t<0}].
-$$
-Every odd moment $\mathbb E t^{2k+1}$ is nonnegative, since the
-scalar kernel $t^{2k+1}\|K(x,y)\|_{\rm HS}^2$ is positive semidefinite
-by tensor products and its integral is nonnegative by finite sampling.
-Consequently the last expectation is at most
-$\mathbb E[t^{2k+1}\mathbf 1_{t\ge0}]$.
-For $t\ge0$, $t^{2k+1}\le(1+s)^{2l} H(t)$. Thus the omission
-costs at most $d\mathbb E[H(t)\mathbf 1_{t\ge0}]$ in units of $C_0$,
-giving $\mathbb E U\le C_0\mathbb E[(t-s')H(t)]$.
-In particular (2) at $s'$ has positive denominator, with
-$h(t)^2=b^{2l} H(t)$. We obtain
-$$
- \frac{\mathcal B_W(K,s,c)}{\mathcal B(K_h,s')}
- \ge s^2 b^{2l}\frac{1-s}{1-s'}\frac{L_n(s)}{L_n(s')}.
-$$
-The last two ratios together are at least
-$(1+1/(10n))^{-1-n/2}$ by monotonicity of the radial denominator.
-Since $l=O(\log(n/(1-s)))$ and $-\log b=O(1-s)$,
-$b^{2l}\ge n^{-O(1)}$ uniformly even at extremely small angles.
-This finishes (4).
+Since $W(t)\le W(|t|)$, this is exactly hypothesis (2) of
+[the antipodal proof](antipodal.md), which yields (4).

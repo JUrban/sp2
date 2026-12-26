@@ -24,6 +24,12 @@ Then uniformly over these data, writing $\Lambda=\tfrac12\log(2\pi/e)$,
 $$
  \boxed{\quad \log \mathcal B_W(K,s,c)\ge -n\Lambda-o(n) .\quad} \tag{2}
 $$
+The [uniform refinement](uniform.md) improves the right side to
+$-n\Lambda+\tfrac12\log n-O(1)$ and also gives the Airy term in
+the row-restricted case. Both proofs permit the weaker condition
+$c\ge W(s)$ when $s\ge\sigma$ as defined below, even for an
+individual even degree.
+
 This concerns a method of upper bounds. It also holds for positive
 mixtures of degrees with the thresholds estimated componentwise.
 Indeed the reciprocal normalized quotient is then bounded by the
@@ -46,8 +52,11 @@ $$
      =\frac{(2M-1)t}{aM^2}W'^2\ge0\qquad(0\le t\le1).
  \tag{3}
 $$
-Even $k$ gives no admissible quotient since $W(-1)=1$.
-For odd $k$ the threshold $c$ is nonnegative, by $W(0)=0$.
+Under the full supremum condition even $k$ gives no admissible
+quotient since $W(-1)=1$. For odd $k$ the threshold $c$ is
+nonnegative by $W(0)=0$. Under the relaxed endpoint condition
+$s\ge\sigma$, $c\ge W(s)$ we have $c>0$ for both parities by
+(5) below.
 
 For the remaining proof use the **effective angle**
 $$
@@ -155,8 +164,9 @@ $(U,-U'/b)$ has derivative at least $b=\sqrt{D(\theta_*)}$,
 by differentiating it, and the interval contains a full rotation
 for large $M$. At this point
 $|U|\ge \sqrt{D(\theta_*)/D(\theta)}U(\theta_*)\gg M^{-1/2}U(\theta_*)$.
-By odd parity the negative of its cosine is an allowed argument
-in the threshold supremum. Hence
+Under the full supremum condition, $k$ is odd and the negative
+of this cosine is an allowed argument. For the relaxed condition
+$c\ge W(s)\ge W(\sigma)$ by (5). In either case
 $$
  c\ge W(\sigma)e^{-O(\sqrt M)} . \tag{9}
 $$
@@ -178,81 +188,47 @@ This proves (7).
 ## The moment argument for $x$ bounded below
 
 In this case $\sigma$ is bounded below, since $x=a\tau$ and
-$\tau\le-\log(.13)$. Assume $p\le\gamma$ and set
+$\tau\le-\log(.13)$. We allow the slightly weaker hypothesis
+$p\le\gamma e^{O(\log M/M)}$ for later use.
+Put
 $$
- J=\lfloor Mh/2\rfloor,\quad L=\lceil 1000\log M\rceil,\quad
+ J=\lfloor Mh/2\rfloor,\quad
  b_j=\mathbb E |t|^{2j},\quad
- m_j=\mathbb E |t|^{2j}((1+t)/2)^{2L},\quad
- Y_j=\gamma m_j^{-1/M}\qquad (0\le j\le J).
+ Y_j=\gamma b_j^{-1/M}\qquad (0\le j\le J).
 $$
-All the angular moments of odd orders are nonnegative by tensor
-products of positive kernels as in [the spectral proof](spectral.md).
-Consequently $m_j\ge2^{-2L} b_j$ by binomial expansion.
 From (7) and $\overline W>c$ we obtain
 $$
  b_J\ge(\gamma/A)^M e^{-o(M)},\qquad
  g-o(1)\le Y_0\le\cdots\le Y_J\le A+o(1).
  \tag{10}
 $$
-In particular $\log(1/b_j)=O(M)$ independent of how fast $k$
-grows, and $1-d/Y_j\ge.05$ for large $M$, since
+In particular $1-d/Y_j\ge.05$ for large $M$, since
 $g\ge1-s_0/2$ by [the tangent lemma](tangent.md).
 
-For $j\ge1$ put $\alpha_j=\sqrt{m_j/m_{j-1}}$. This is
-nondecreasing by log convexity. Under the probability law tilted by
-$|t|^{2j}((1+t)/2)^{2L}$, write $\mathbb E_j$ for expectation.
-Hölder gives $\alpha_j\le\mathbb E_j|t|$ by log convexity of
-the moments at exponents $2j-2,2j,2j+1$.
-On the other hand multiplying $K$ by $t^j((1+t)/2)^L$
-gives a positive semidefinite kernel with price $P/m_j$ and mean
-$\mathbb E_j t$. The bound defining $H_n$ therefore shows
+For $0\le j<J$ set $\alpha_j=\sqrt{b_{j+1}/b_j}$.
+The [antipodal tilt](antipodal.md) gives a kernel of angular
+mean $\alpha_j$ and price at most
+$P(1+1/\alpha_j)^2/(2b_j)$.
+If $\alpha_j\ge .02$, the bound defining $H_n$ therefore gives
 $$
- \alpha_j\le 1-d/Y_j+\delta_j,\qquad
- \delta_j=2\mathbb E_j[|t|\mathbf 1_{t<0}],
- \tag{11}
+ 1-\alpha_j\ge (d/p)b_j^{1/M} e^{-O(1/M)}
+              \ge (d/Y_j)e^{-O(\log M/M)} . \tag{11}
 $$
-using $p\le\gamma$.
-
-The total error $\sum_{j\le J,\ \alpha_j>.02}\delta_j$ is $O(1)$.
-Here are details since $J$ need not be polynomial.
-On $|t|<.01$ and after $r$ consecutive indices with
-$\alpha_i>.02$ ending at $j$, the contribution is at most
-$2(.01)^{2r}m_{j-r}/m_j\le2\cdot4^{-r}$.
-These indices form a terminal interval, so take $r$ counting
-from its start and sum the geometric bound.
-On $t\le-.01$ the contribution is at most
+For $\alpha_j<.02$ the last inequality holds directly by (10).
+Put $\ell(v)=-\log(1-d/v)$. With absolute estimates uniform on
+$1-d/v\ge.05$ we find
 $$
- 2(.99)^{2L-2}\,
- \frac{\mathbb E |t|^{2j}(1-|t|)^2}{b_j}.
+ \log(Y_{j+1}/Y_j)=-\frac2M\log\alpha_j
+ \ge\frac2M\,\ell(Y_j)(1-O(\log M/M)).
 $$
-The fraction is bounded by $\min(1,C M^2/j^2)$.
-Indeed when $|t|^j\le b_j$ bound the integrand by
-$b_j |t|^j(1-|t|)^2\le4 b_j/j^2$.
-Otherwise $1-|t|\le\log(1/b_j)/j\ll M/j$ by (10).
-This proves the summability assertion.
-
-Put $X_j=\log Y_j$ and $\ell(v)=-\log(1-d/v)$.
-By (11), when $\alpha_j>.02$ we have
-$$
- X_j-X_{j-1}=-(2/M)\log\alpha_j
-       \ge(2/M)(\ell(Y_j)-50\delta_j).
-$$
-For smaller $\alpha_j$ the same holds with no error term by (10).
-The function $F(X)=d/\ell(e^X)$ and its first derivative are
-bounded by absolute constants on $[X_0,X_J]$.
-Indeed $\ell(v)\ge d/v$ and
-$F'(X)=d^2/(e^X(1-de^{-X})\ell(e^X)^2)$.
-On each interval $[X_{j-1},X_j]$ integrate $F$ over the terminal
-segment of length
-$$
- u_j=\min(X_j-X_{j-1},2\ell(Y_j)/M).
-$$
-This gives at least $u_jF(X_j)-O(u_j^2)$. The sum of squares is
-$O(1/M)$ because $u_j\ll1/M$ and the total length is bounded.
-By the derivative inequality and summability just proved,
+Indeed $-\log(1-z)$ has derivative at most 20 on $0\le z\le.95$
+and is at least $z$ there.
+The function $d/\ell(e^X)$ is increasing in $X$.
+Integrating on each $[\log Y_j,\log Y_{j+1}]$ by its lower endpoint
+and summing gives
 $$
  \int_{Y_0}^{Y_J}\frac{d}{v\ell(v)}\,dv
-     \ge 2Jd/M-O(1/M)=dh-o(1).
+     \ge \frac{2Jd}M(1-O(\log M/M))=dh-o(1).
 $$
 By (10) the integral is at most the one from $g$ to $A$, up to $o(1)$,
 as the integrand is at most 1. This contradicts

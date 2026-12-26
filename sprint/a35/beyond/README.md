@@ -38,7 +38,7 @@ general linear programming is asserted.
 | Matching lower estimate through $O(\log^3 n)$ when $p=O(\log^2 n)$ | [Ground-state inequality](barrier.md), [exact moments](moments.md), [Airy test](lower.md), [positive matrix coefficients](matrix.md), [latitude restriction](latitude.md) |
 | Heat mixtures and positive power series | [Divided differences and tilts](spectral.md) |
 | Single spherical frequency step in Euclidean space, all radii | [Laplace transforms and the Bessel equation](bessel.md) |
-| Single spherical harmonic multiplier, all degrees | [Scalar tangent lemma](tangent.md), [angular moments](harmonic.md), [polynomial loss and Airy transfer](uniform.md) |
+| Single spherical harmonic multiplier, all degrees | [Scalar tangent lemma](tangent.md), [exact antipodal tilt](antipodal.md), [angular moments](harmonic.md), [uniform estimate and Airy transfer](uniform.md) |
 
 The spherical calculations use the finite formulas of
 [the earlier construction](../longer.md) and the representation
@@ -75,10 +75,14 @@ $$
 $$
 There is no gap or label-size condition. The same row-dependent
 estimate applies to the single harmonic multiplier and the positive
-power series described above. For individual harmonics and
-Euclidean spherical steps the stated mixture extensions estimate
-the threshold componentwise. They do not address cancellations
-between different oscillatory multipliers.
+power series described above. For these multipliers the general
+obstruction remains at least $c\sqrt n\,e^{-n\Lambda}$.
+For harmonic mixtures supported [below the turning degree](antipodal.md)
+and Euclidean spherical steps supported [below the first turning
+radius](bessel.md) the actual threshold is sufficient. The more
+general mixture extensions estimate the threshold componentwise.
+They do not address arbitrary cancellations between oscillatory
+multipliers.
 
 ## Checks
 

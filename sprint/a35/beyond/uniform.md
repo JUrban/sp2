@@ -1,11 +1,14 @@
-# A polynomial loss for every single harmonic degree
+# A uniform obstruction for every single harmonic degree
 
 We strengthen [the harmonic result](harmonic.md) to
 $$
- \boxed{\quad\log\mathcal B_W(K,s,c)\ge -n\Lambda-O(\log n).\quad}
+ \boxed{\quad\log\mathcal B_W(K,s,c)\ge -n\Lambda+\tfrac12\log n-O(1).\quad}
  \tag{1}
 $$
-This has no upper bound on the degree. Moreover, for the matrix
+The estimate has no upper bound on the degree.
+We require $c\ge\sup_{[-1,s]}W$, or just $c\ge W(s)$ in the
+principal range $s\ge\sigma$. This last version includes even
+degrees. Moreover, for the matrix
 coefficients of [the latitude theorem](latitude.md) with $p_{\rm rows}$
 ambient rows and $n\ge 2p_{\rm rows}+5$, the same argument gives
 $$
@@ -18,10 +21,12 @@ $$
 Thus the Airy obstruction also survives this class of multipliers.
 Both conclusions extend to mixtures with the threshold estimated
 componentwise as in [the harmonic proof](harmonic.md).
+For positive mixtures supported in the principal range the actual
+threshold suffices, as detailed in [the antipodal proof](antipodal.md).
 
 ## Reduction to small parameters
 
-Keep the notation there, including $M=(n-1)/2$ and $x=a\tau$.
+Keep the notation of [the harmonic proof](harmonic.md), including $M=(n-1)/2$ and $x=a\tau$.
 In the general case take $H_n$ from that proof.
 In the row-restricted case use the exponential of the lower estimate
 in (1) of [the latitude argument](latitude.md) for $H_n$.
@@ -31,21 +36,26 @@ $$
 $$
 for the initial kernel and all its polynomial tilts by nonnegative
 powers with nonnegative coefficients. For the row restriction this
-uses the preservation under tilting in [the spectral proof](spectral.md).
+uses [polynomial tilting](spectral.md) and [antipodal doubling](antipodal.md).
 The exponential tilt in (13) of the harmonic proof, if needed, is
 also allowed by polynomial approximation on the fixed sphere.
 Also $\log H_n\le -n\Lambda+o(n)$.
 
-It is enough to prove
-$\log\mathcal B_W\ge\log H_n-O(\log n)$.
-If it fails, choose a sequence with
-$(\log\mathcal B_W-\log H_n)/\log n\to-\infty$.
-Then $s\ge .13$, and $p\le\gamma$ eventually by the normalization
-in [the harmonic proof](harmonic.md).
+Use $D_n=\sqrt n\,e^{-n\Lambda}$ for the general case and
+$D_n=H_n/(2\sqrt n)$ for the row-restricted case.
+For every such kernel the ordinary projected estimate is at least
+$c_0 D_n$ for an absolute $c_0>0$ by [the universal projection
+proof](universal.md) or [the latitude argument](latitude.md),
+respectively. It suffices to prove the same for the multiplier
+quotient with a possibly smaller absolute constant.
+If this fails choose a sequence with $\mathcal B_W/D_n\to0$.
+Then $s\ge .13$ eventually, and $p\le\gamma e^{O(\log M/M)}$
+by the normalization in [the harmonic proof](harmonic.md)
+since $D_n/H_n$ is polynomially bounded.
 Its moment argument applies unchanged whenever $x$ is bounded below.
 Thus $x\to0$, $\sigma<s$ and $s_0=s$ eventually.
 
-## The range $M x^2/\log M\to\infty$
+## The range $M x^2\to\infty$
 
 In this range we use the same moment argument with explicit errors.
 Set $r=s-.005d$ with $d=1-s$.
@@ -74,17 +84,17 @@ $$
 Here $g,h,B,A$ are exactly those of [the tangent lemma](tangent.md)
 at the present $s$, and we used $c\ge W(s)\ge g^M$.
 
-With the same $J,L,Y_j$ as in the harmonic proof this gives
-$Y_0\ge g$ and $Y_J\le A+O(\log M/M)$.
-The summability, discrete moment and integration estimates following
-(10) there are uniform under these bounds. They yield
+With the same $J,Y_j$ as in the harmonic proof this gives
+$Y_0\ge g$ and $Y_J\le A+O(1/M)$.
+The moment and integration estimates following (10) there are
+uniform under these bounds. Since $dh\le2x$, they yield
 $$
- dh-O(1/M)
+ dh-O((1+x\log M)/M)
  \ \le\ \int_{Y_0}^{Y_J}\frac{d}{-v\log(1-d/v)}\,dv
- \ \le\ dh-.008x^2+O(\log M/M).
+ \ \le\ dh-.008x^2+O(1/M).
 $$
-This is impossible in the stated range.
-Passing to a subsequence, it remains only to treat $M x^2=O(\log M)$.
+This is impossible in the stated range since $1+x\log M=o(Mx^2)$.
+Passing to a subsequence, it remains only to treat $M x^2=O(1)$.
 
 ## A pointwise comparison for small $x$
 
@@ -95,7 +105,7 @@ $$
  0\le \log D_*\le M\tau(w(\tau)-a)\ll M x^2 .
 $$
 The last estimate follows from $2a(e^{2\tau}-1)=O(x)$ in the
-formula for $w$. In particular $D_*\le n^{O(1)}$.
+formula for $w$. In particular $D_*=O(1)$.
 The function $\Phi_M$ is convex, hence its tangent at $\tau$
 gives
 $$
@@ -131,56 +141,26 @@ Indeed $\rho\le2Ma$ while $W(s)\le s^{Ma}$.
 In particular $C_0(s-t)t^{2j}\le W(s)$ for $0\le t\le s$
 by (4).
 
-Take the smallest nonnegative integer $l$ satisfying
+Take the smallest nonnegative integer $l$ with
+$(\sigma/s)^{2l}\le1/2$. Then $s^{-2l}=O(1)$ because
+$s-\sigma\gg d$ eventually and $\tau=O(d)$.
+For $u\ge\sigma$, (3) and (4) yield
 $$
- \left(\frac{1+\sigma}{1+s}\right)^{2l}\le1/2,\qquad
- (1+s)^{2l}\ge6,\qquad
- \frac4s(1-s/2)^{2l}\le\frac{d}{10n}.
+ |W(u)|-W(s)\le C_0 s^{-2l}(u-s)u^{2(j+l)}
 $$
-Then $b^{2l}\ge n^{-O(1)}$ for $b=(1+s)/2$.
-In fact $s-\sigma\gg d$ eventually, since $s-.005d>\sigma$,
-and therefore $l=O(1/d+\log(n/d))$, while $-\log b=O(d)$.
+since the added factor $(u/s)^{2l}$ is at most 1 below $s$
+and at least 1 above. For $0\le u\le\sigma$, we have
+$|W(u)|\le W(s)/2$ eventually by the comparison at $\sigma$
+in the last part of the harmonic proof.
+The displayed inequality therefore continues to hold there by
+$C_0(s-u)u^{2j}\le W(s)$ and the choice of $l$.
 
-Write $H(t)=t^{2j}((1+t)/(1+s))^{2l}$.
-On $t\ge\sigma$, (3) and (4) yield
-$W(t)-W(s)\le C_0(t-s)H(t)$, since the added factor
-is at most 1 below $s$ and at least 1 above.
-For $|t|\le\sigma$, we have $|W(t)|\le W(s)/2$ eventually
-by the comparison at $\sigma$ in the last part of the harmonic proof.
-Thus the same inequality holds for $0\le t\le\sigma$ by the
-first condition on $l$ and $C_0(s-t)t^{2j}\le W(s)$.
-For $t=-u\in[-s/2,0)$ we still have $W(t)\le W(s)/2$,
-using odd parity when $u\ge\sigma$.
-Now $(s+u)/(s-u)\le3$, so the second condition on $l$ gives the
-same inequality on this interval as well.
-
-## Accounting for the negative tail
-
-Use $U(t)=(W(t)-c)(1-W(s))/(1-c)$.
-We have $U(t)\le W(t)-W(s)$ everywhere and $U(t)\le0$ for $t<-s/2$.
-With $s'=s-d/(10n)$, the last condition on $l$ gives
+By parity $W(t)\le|W(|t|)|$ on $[-1,1]$.
+Apply (3) of [the antipodal proof](antipodal.md) with $j+l$
+in place of $j$, using
+$C_0 s^{-2l}\ll(1-W(s))/(1-s)$.
+This gives
 $$
- \mathbb E U(t)\le C_0\,\mathbb E[(t-s')H(t)] .
+ \mathcal B_W(K,s,c)\gg \mathcal B(K_{j+l},s)\gg D_n,
 $$
-Indeed, as in [the spectral proof](spectral.md),
-$$
- \mathbb E[(s'-t)H(t)\mathbf 1_{t<-s/2}]
- \le \frac4s\left(\frac{1-s/2}{1+s}\right)^{2l}
-       \mathbb E[|t|^{2j+1}\mathbf 1_{t<0}]
- \le \frac{d}{10n}\mathbb E[H(t)\mathbf 1_{t\ge0}],
-$$
-where the last step uses nonnegativity of the odd moment.
-This proves the assertion and positivity of its right side.
-
-Tilt $K$ by $h_1(t)=t^j((1+t)/2)^l$, so $h_1^2=b^{2l}H$.
-Equation (2) of [the spectral proof](spectral.md) gives
-$$
- \mathcal B_W(K,s,c)\ \ge\
- \frac{s^2 b^{2l}}{2D_*}\frac{1-s}{1-s'}
-       \frac{L_n(s)}{L_n(s')}\,\mathcal B(K_{h_1},s').
-$$
-The last two ratios together are bounded below by an absolute
-constant and the remaining factor is $n^{-O(1)}$.
-The ordinary angular bound at $s'$ is at least $H_n/(2\sqrt n)$
-by the projection estimate and the price inequality.
-This contradicts the assumed sequence and completes both claims.
+contradicting the assumed sequence and completing both claims.

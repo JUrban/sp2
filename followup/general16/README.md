@@ -6,6 +6,8 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 **[Unrestricted upper density of 0.022454232096732](share/README.md)** · Two full local checks and two radial comparisons. A second radial replacement gives a finite disjoint allocation of more than 10.4804543849323 within radius $\sqrt3$. The target volume is 16.
 
+**[A sharp bound under the 11.75 condition](directed/directed.pdf)** · [Source and checks](directed/README.md). With separation two, assume squared distances strictly below 11.75 between distinct centers are in $\{4,6,8,10\}$. This suffices for the sharp density bound, even with a small positive tolerance. Applicability to non-lattice packings depends only on the distance rule.
+
 **[Projected partners and the cutoff 11.80](cone/cone.pdf)** · [Source and checks](cone/README.md) · [Endpoint estimate](marks/marks.pdf). The sharp density bound holds when all squared distances below 11.80 between distinct centers are restricted to 4, 6, 8 and 10, with separation two and even a small positive tolerance. The single contact theorem reaches 11.75.
 
 **[Sharp local volume with arbitrary vacancies](vacancy/vacancy.pdf)** · [Source and checks](vacancy/README.md). It suffices that every nearby center be close to a site of a copy of $D_{16}^+$ or $E_8\oplus E_8$. No occupancy pattern is prescribed and the copy may vary with the center. Each selected site receives volume 16 inside radius $\sqrt3$, plus a gain for missing or stretched contacts. The test radius and tolerance are existential.

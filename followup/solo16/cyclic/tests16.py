@@ -66,10 +66,17 @@ class Test:
                 )
         print("Positive Gram blocks", len(G))
         self.f, self.F = radial(z)
+        self.score(obj)
+
+    def score(self, obj):
+        G = self.G
         ratio = 256 * (self.f(0) + self.C + Q(G[0][0][0], 2 * N)) / (fac(8) * self.F(0))
         require(self.F(0) > 0 and 0 < ratio < Q(str(Fraction(obj["claim"]))))
         self.ratio = ratio
         print("Exact upper comparison", ratio)
+
+    def inner(self, test, cap):
+        return test(cap, Q(1), 2 - self.tau)
 
     def radial(self):
         C, w0, h, c, G, k, tau, f, F = (
@@ -99,7 +106,7 @@ class Test:
         def test(cap, l, r):
             return sum(interval(cap - j, l, r) for j in approx)
 
-        a = test(C - D, Q(1), 2 - tau)
+        a = self.inner(test, C - D)
         w = profile(1 + (X - 2) / tau, c)
         b = sum(test(C - D - m * w + comb(m, 2) * h, 2 - tau, Q(2)) for m in range(n + 1))
         d = test(w0 * (1 - (X - 2) / tau) ** self.tail, Q(2), 2 + tau)

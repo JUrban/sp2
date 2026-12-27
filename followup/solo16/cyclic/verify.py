@@ -142,11 +142,16 @@ class Triangle(Test):
         W = profile(1 + (a - 2) / self.tau, self.c) * (1 - (b - 2) / self.tau) ** self.tail
         return self.fixed((r * s * a) ** self.p * W, self.d)
 
+    degree_floor = 0
+
     def triangles(self):
         self.L = 2**42
         P = self.cyclic()
         self.d = max(
-            self.order + self.p, max(map(int, P.degrees())), self.p + self.tail + len(self.c) - 1
+            self.degree_floor,
+            self.order + self.p,
+            max(map(int, P.degrees())),
+            self.p + self.tail + len(self.c) - 1,
         )
         B = self.fixed(P, self.d)
         tot, n = 0, 0

@@ -6,6 +6,7 @@ from pathlib import Path
 from math import factorial
 from flint import fmpq as Q, fmpq_poly as P
 import json
+import sys
 
 here = Path(__file__).resolve().parent
 proof = here.parents[1] / "solo16/universal/weighted9/claim.json"
@@ -74,7 +75,12 @@ def tests(z, doc, ceiling=claim):
     H = p(16 * x) * N
     old = expand(doc["z"])(16 * x) * N
     end = 4 + 2 * e
-    print("Comparison with weighted9", segment(old - H, T, end))
+    print(
+        "Comparison with weighted9"
+        if proof.parent.name == "weighted9"
+        else "Comparison with " + proof.parent.name,
+        segment(old - H, T, end),
+    )
     print("Discarded tail", ray(-H(x + end)))
     w = (x - 1) / (T - 1)
     V = [(1 - w) * t for t in vec(w, len(G[1]))]
@@ -96,16 +102,23 @@ def tests(z, doc, ceiling=claim):
 
 
 if __name__ == "__main__":
+    case = here
+    fclaim = "0.022455122251"
+    target = "10.4800422696859"
+    if len(sys.argv) > 1:
+        case = Path(sys.argv[1]).resolve()
+        proof = case / "claim.json"
+        digest, claim, fclaim, target = json.loads((case / "comparison.json").read_text())
     raw = proof.read_bytes()
     need(sha256(raw).hexdigest() == digest)
     print("Local certificate", digest)
-    z = json.loads((here / "z.json").read_text())
+    z = json.loads((case / "z.json").read_text())
     need(z and all(type(v) == int for v in z))
     doc = json.loads(raw)
-    tests(z, doc)
-    f = json.loads((here / "finite.json").read_text())
+    tests(z, doc, claim)
+    f = json.loads((case / "finite.json").read_text())
     need(f and all(type(v) == int for v in f))
-    q, ratio = tests(f, doc, "0.022455122251")
+    q, ratio = tests(f, doc, fclaim)
     coeff = json.loads((here.parent / "volume/radius3.json").read_text())
     need(all(type(v) == int for v in coeff) and sum(coeff) > 0)
     b = expand(coeff)
@@ -114,5 +127,5 @@ if __name__ == "__main__":
     need(v(0) == 0)
     print("Spectral multiplier", ray(v // x))
     pi = Q("3141592653589793/1000000000000000")
-    need(pi**8 / (factorial(8) * ratio) > Q("104800422696859/10000000000000"))
-    print("PASS  volume per point > 10.4800422696859")
+    need(pi**8 / (factorial(8) * ratio) > Q(str(Fraction(target))))
+    print("PASS  volume per point >", target)

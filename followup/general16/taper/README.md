@@ -27,3 +27,21 @@ cmp fresh.json claim.json
 ~~~
 
 To start the numerical fit from the earlier samples, use `bash repeat.sh` in this directory. The fitted data can depend on the numerical libraries. Only the checks of the exported certificate are used as evidence for the bound.
+## Further improvement by changing the radial coefficients
+
+Substituting [z.json](z.json) for the radial list in the certificate gives **0.022454729624861** for unrestricted packings. Substituting [finite.json](finite.json) gives a simultaneous disjoint allocation in radius $\sqrt3$ of more than **10.4802196010269** units per center. These use the [radial comparison proof](../radial/README.md) with the quadratic base on this page. In the short diagonal test the projected term uses the same power two as the base.
+
+Following the two local checks above, from this directory run
+
+~~~sh
+python -B ../radial/check.py .
+python -B ../radial/cross.py .
+~~~
+
+[Parameters and digest](comparison.json) · [First record](check.log) · [Second record](cross.log). The first calculation uses the rational lower estimate $3.141592653589793$ for $\pi$. The second uses a ball enclosure. The old radial checks still run with no arguments.
+
+The [optional numerical search](../radial/search.py) used degree 103. Use one thread for the numerical libraries and run from this directory
+
+~~~sh
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TARGET=. python -B ../radial/search.py
+~~~

@@ -32,8 +32,8 @@ def sig(d):
 
 
 class L:
-    def __init__(self, d=103, finite=False):
-        a = np.load(local / "universal/weighted9/fit.npz")
+    def __init__(self, d=103, finite=False, model=local / "universal/weighted9/fit.npz"):
+        a = np.load(model)
         self.finite = finite
         self.multi = json.loads((here.parent / "volume/radius3.json").read_text())
         self.a = a
@@ -151,8 +151,12 @@ class L:
 
 
 if __name__ == "__main__":
+    case = Path(os.environ["TARGET"]) if "TARGET" in os.environ else here
+    model = local / "universal/weighted9/fit.npz" if case == here else case / "fit.npz"
     for finite, name in [(False, "z"), (True, "finite")]:
-        t = L(finite=finite).run()
-        print("Match with", name, t == json.loads((here / (name + ".json")).read_text()))
+        t = L(d=int(os.getenv("DEG", "103")), finite=finite, model=model).run()
+        target = case / (name + ".json")
+        if target.is_file():
+            print("Match with", name, t == json.loads(target.read_text()))
         if len(sys.argv) > 1:
             Path(sys.argv[1] + "-" + name + ".json").write_text(json.dumps(t, indent=2) + "\n")

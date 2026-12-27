@@ -5,6 +5,8 @@ from flint import fmpq as Q, fmpq_poly as P, ctx
 from math import comb, factorial
 from fractions import Fraction
 import json
+import sys
+from hashlib import sha256
 
 ctx.prec = 320
 here = Path(__file__).resolve().parent
@@ -50,9 +52,24 @@ def cheb(t, k):
     return basis
 
 
+case = here
+proof = here.parents[1] / "solo16/universal/weighted9/claim.json"
+digest = "dec53b2cc011c8ee8ad937d01ed6ffc0b102bc59b5f2c45bb79936db65468e79"
+strict, finite, allocation = "0.022455112759", "0.022455122251", "10.4800422696859"
+if len(sys.argv) > 1:
+    case = Path(sys.argv[1]).resolve()
+    proof = case / "claim.json"
+    digest, strict, finite, allocation = json.loads((case / "comparison.json").read_text())
+
+
 def run(filename):
-    doc = json.loads((here.parents[1] / "solo16/universal/weighted9/claim.json").read_text())
-    z = json.loads((here / filename).read_text())
+    raw = proof.read_bytes()
+    if sha256(raw).hexdigest() != digest:
+        raise ArithmeticError("input digest")
+    doc = json.loads(raw)
+    z = json.loads((case / filename).read_text())
+    if not z or any(type(v) != int for v in z):
+        raise ArithmeticError("coefficient type")
     if doc["sigma"] != "16" or doc["h"] != 1:
         raise ArithmeticError("settings")
     N = 65535
@@ -62,7 +79,7 @@ def run(filename):
     p = lag(z)
     q = lag(z, True)
     bound = Q(2, 315) * (p[0] + Q(G[0][0][0], 2 * N)) / q[0]
-    h = "0.022455112759" if filename == "z.json" else "0.022455122251"
+    h = strict if filename == "z.json" else finite
     if not 0 < bound < Q(str(Fraction(h))):
         raise ArithmeticError("quotient")
     print(filename, bound, flush=True)
@@ -98,7 +115,10 @@ def run(filename):
         check(P(v.coeffs()[1:]))
         import flint
 
-        print("volume", flint.arb.pi() ** 8 / (40320 * bound))
+        volume = flint.arb.pi() ** 8 / (40320 * bound)
+        if not volume > Q(str(Fraction(allocation))):
+            raise ArithmeticError("allocation")
+        print("volume", volume)
 
 
 for f in ("z.json", "finite.json"):

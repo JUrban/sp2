@@ -52,7 +52,17 @@ def shell(params, directory=here, original=False):
         if original or X == R("3.25")
         else directory / f"cert{int(X * 100)}.json"
     )
-    data = json.loads(path.read_text())
+    q, s, f4, poly = shell_block(json.loads(path.read_text()))
+    assert f4 > -W and q < Q and s < S
+    poly = plus(scale(-1, poly), scale(-p / 360, W0))
+    sign(poly, -X, -2)
+    sign(plus(poly, [z]), -2, -1, True)
+    print("Both shell prices checked through", X)
+    return poly
+
+
+def shell_block(data, cutoff=R(49, 10)):
+    """Reconstruct and check a two-shell table, returning its contact polynomial."""
     assert len(data) == 23 and all(len(r) == 3 for r in data)
     missing = [(i, j) for i in range(3) for j in range(23) if data[j][i] is None]
     M = [[R(t or 0, 10**13) for t in col] for col in zip(*data)]
@@ -79,24 +89,18 @@ def shell(params, directory=here, original=False):
     for j in range(-6, 1):
         sign(scale(-1, h), j, j + 1)
     g = plus(*(scale(u, p) for u, p in zip(M[1], base[1])))
-    assert R(49, 10) ** 2 > 24
-    for a, b in [(-R(49, 10), -3), (-3, -2), (-2, -1), (-1, 0)]:
+    assert cutoff > 0 and cutoff**2 > 24
+    for a, b in [(-cutoff, -3), (-3, -2), (-2, -1), (-1, 0)]:
         sign(scale(-1, g), a, b)
     f, g, h = M
     f4 = sum(f[::2]) - sum(f[1::2])
-    assert f4 > -W
     q = 2 * (4320 * f[0] + 61440 * g[0]) - sum(f) - f4
     s = (
         4320 * (sum(f) + f4)
         + 61440 * sum(h)
         - (4320**2 * f[0] + 2 * 4320 * 61440 * g[0] + 61440**2 * h[0])
     )
-    assert q < Q and s < S
-    poly = plus(*(scale(-u, b) for u, b in zip(f, base[0])), scale(-p / 360, W0))
-    sign(poly, -X, -2)
-    sign(plus(poly, [z]), -2, -1, True)
-    print("Both shell prices checked through", X)
-    return poly
+    return q, s, f4, plus(*(scale(u, b) for u, b in zip(f, base[0])))
 
 
 def charges():

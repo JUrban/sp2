@@ -8,17 +8,18 @@ Read the [six-page proof](translates.pdf). Work with minimum distance two and tw
 | 0.92 | 0.014697274399178 | [pt92.json](pt92.json) |
 | 0.93 | 0.014649135095358 | [pt93.json](pt93.json) |
 | 1 | 0.013414556925697 | [full.json](full.json) |
+| 1 | 0.013135459590717 | [full69.json](full69.json) |
 
-Thus the union of **three** distinct translates $L,t+L,2t+L$ in a packing has density less than 0.0201218353885455. These conclusions use neither the lattice theorem nor the stability theorem.
+Thus the union of **three** distinct translates $L,t+L,2t+L$ in a packing has density less than 0.0197031893860755. These conclusions use neither the lattice theorem nor the stability theorem.
 
-The first row is an improvement obtained after the six-page paper. The proof uses Proposition 5 unchanged and reruns the tests of Section 4 with $d=65$, $k=7$, $p=6$ and six frequency intervals. The Bernstein degree for the triangle tests in the first checker is 19. The 0.92 entry remains for replay of the paper.
+The first and last rows are improvements obtained after the six-page paper. The proof uses Proposition 5 unchanged and reruns the tests of Section 4 with $k=7$ and $p=6$. The first row uses $d=65$ and six frequency intervals. The last row uses $d=69$ and eight frequency intervals. The Bernstein degree for the triangle tests in the first checker is 19. The three original rows remain for replay of the paper.
 
 ## Replay
 
 From this directory, with Python 3, python-flint and NumPy, run the following. Both scripts should finish successfully for each record. Keep the parent and sibling directories in place. The [first implementation](check.py) uses shared routines from the cyclic and parity checks. The [second](crosscheck.py) uses a separate set of cross-check routines. Both were written as part of this project and are open for review.
 
 ~~~sh
-for f in pt91 pt92 pt93 full
+for f in pt91 pt92 pt93 full full69
 do
     python -B check.py "$f.json" || exit 1
     python -B crosscheck.py "$f.json" || exit 1
@@ -32,14 +33,14 @@ Files with the same base name ending in .log and -cross.log contain the outputs.
 The proof needs only the JSON data. Recreate them from the saved solutions with NumPy as follows.
 
 ~~~sh
-for f in pt91 pt92 pt93 full
+for f in pt91 pt92 pt93 full full69
 do
     python -B search/export.py "search/$f" "$f-remake.json"
     cmp "$f.json" "$f-remake.json" || exit 1
 done
 ~~~
 
-To search from the saved grids, install SciPy, CVXPY and CVXOPT as well. This example starts at the last grid for 0.92 with degree 59 and block parameters 6 and 6. The grids were obtained by repeatedly adding points with near-maximal residuals. Use NF=4 for the other two final grids. The search tolerances and floating-point algorithm can vary. Any new proposal requires its own exact checks.
+To search from the saved grids, install SciPy, CVXPY and CVXOPT as well. This example starts at the last grid for 0.92 with degree 59 and block parameters 6 and 6. The grids were obtained by repeatedly adding points with near-maximal residuals. Use NF=4 for pt93 and full, NF=6 for pt91 and NF=8 for full69. The search tolerances and floating-point algorithm can vary. Any new proposal requires its own exact checks.
 
 ~~~sh
 cd search

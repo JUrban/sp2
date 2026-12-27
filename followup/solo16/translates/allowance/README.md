@@ -8,6 +8,7 @@ Use balls of radius one and distinct translates $L,t+L$. The first column is a *
 
 | Lower bound | Strict upper bound | Certificate | First check | Second check |
 | ---: | ---: | --- | --- | --- |
+| 0.814 | 0.014700743402737 | [ap814.json](ap814.json) | [log](ap814.log) | [log](ap814.cross.log) |
 | 0.815 | 0.014700977993485 | [ap815.json](ap815.json) | [log](ap815.log) | [log](ap815.cross.log) |
 | 0.815 | 0.014700983132482 | [ap815r.json](ap815r.json) | [log](ap815r.log) | [log](ap815r.cross.log) |
 | 0.817 | 0.014669115859152 | [ap817.json](ap817.json) | [log](ap817.log) | [log](ap817.cross.log) |
@@ -19,7 +20,7 @@ Use balls of radius one and distinct translates $L,t+L$. The first column is a *
 
 <!-- rows-end -->
 
-The first row excludes an improvement over Barnes–Wall when $\operatorname{dist}(2t,L)^2\ge 3.26$. When $L,t+L,2t+L$ are three distinct translates and together form a packing, the last row gives the strict upper bound **0.0163697608486755** for the three after multiplication by $3/2$. This leaves a gap to Barnes–Wall. The method makes no claim for arbitrary unions of three translates.
+The first row excludes an improvement over Barnes–Wall when $\operatorname{dist}(2t,L)^2\ge 3.256$. When $L,t+L,2t+L$ are three distinct translates and together form a packing, the last row gives the strict upper bound **0.0163697608486755** for the three after multiplication by $3/2$. This leaves a gap to Barnes–Wall. The method makes no claim for arbitrary unions of three translates.
 
 ## Reproduce the arithmetic
 

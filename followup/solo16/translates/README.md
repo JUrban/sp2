@@ -1,5 +1,9 @@
 # Two translates and three layers
 
+The [seven-page parity proof](allowance/allowance.pdf) and [verification guide](allowance/README.md) exclude improvement over Barnes–Wall when $\operatorname{dist}(2t,L)^2\ge 3.256$. For three translates in arithmetic progression they give the strict upper bound **0.0163697608486755**. No lattice optimality result is used.
+
+## Earlier bounds
+
 Read the [six-page proof](translates.pdf). Work with minimum distance two and two distinct full translates $L$ and $t+L$. The parameter in the first column is a **lower bound** for $\operatorname{dist}(2t,L)^2/4$. Each entry bounds the density of the two translates.
 
 | Lower bound | Strict upper bound | Certificate |

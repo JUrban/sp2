@@ -92,7 +92,7 @@ def main():
         selected = sorted(here.glob("ap*.json"))
     else:
         selected = [
-            here / (Path(name).stem + ".json") for name in opts.names or ["ap815r", "ap100r"]
+            here / (Path(name).stem + ".json") for name in opts.names or ["ap814", "ap100r"]
         ]
     if not selected:
         raise ValueError("no certificates")

@@ -216,7 +216,44 @@ def single():
     assert kap < 0 and 30 * (1 + 64 * kap + 406 * ell) + 490 * kap < 5
 
 
+def full():
+    f = lin([0, 0, 1, -1, 2, -2])
+    q = invert(16, [v * 12 ** (i // 2) for i, v in enumerate(f)])
+    assert q[0] == 0 and q[4] == 255 and q[6] == R(8721, 11)
+    assert 4 * at(f, R(3, 2)) + 12 * at(f, R(1, 2)) == -R(45, 4)
+    for k in range(1, 5):
+        d = 2 ** (2 * k - 2)
+        n = 2 * d + 2 ** (k - 1) - 1
+        size = 2 ** (8 - k)
+        bound = 0
+        for j, h in [(4, R(44, 1000)), (6, R(152, 1000))]:
+            p = zonal(16, j, 1)
+            same = 1 + (size // 4 - 4) * at(p, R(1, 2)) + (size - size // 4 + 3) * at(p, 0)
+            orth = size // 4 * (at(p, R(1, 2)) + 3 * at(p, 0))
+            frac = size * at(p, R(1, 4))
+            norm = R(16, size) ** 2 * n * size * (same + (n - 1 - d) * orth + d * frac)
+            assert norm >= 0
+            bound += q[j] ** 2 * norm / h / R(45 * d, 4) ** 2
+        assert bound < 164000
+    H = scale(R(1, 1122 * factorial(10)), mul([-1, 3], lin(range(-6, 4))))
+    assert at(H, 4) == R(1, 102) and at(H, 6) == 1
+    assert max(at(H, R(j, 2)) for j in range(-9, 0, 2)) < R(56, 10**7) < R(1, 164000)
+    h = invert(16, H, 6)
+    assert min(h) > 0 and h[4] > R(44, 1000) and h[6] > R(152, 1000)
+    value = h[0]
+    for j in [8, 10]:
+        p = zonal(16, j, 24, True)
+        a = sum(2 * r * at(p, t) for t, r in enumerate([630, 1080, 378, 72]))
+        p = zonal(16, j, 4)
+        b = sum(8640 * r * at(p, t) for t, r in enumerate([855, 1024, 280, 0, 1]))
+        assert b > 0
+        value += h[j] * a * a / b
+    assert value == R(1, 13056)
+    print("Full contact case checked from monomial coefficients")
+
+
 if __name__ == "__main__":
+    full()
     certificate()
     single()
     print("Independent verification passed")

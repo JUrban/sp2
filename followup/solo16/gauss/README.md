@@ -1,5 +1,7 @@
 # A determinant gap for even lattices in dimension 16
 
+**Update.** The [mixed Gauss test](mixed/README.md) extends the gap to the exact second determinant, 512. The binary argument below retains a shorter proof of a weaker result.
+
 **Theorem.** Let $L$ be an even integral lattice of rank 16 with no roots, where a root is a vector of squared length two. Write $d$ for the determinant of its Gram matrix, so its covolume is $\sqrt d$. Either $L$ is isometric to Barnes–Wall at minimum squared norm four and $d=256$, or
 \[
                              d\ge404 .

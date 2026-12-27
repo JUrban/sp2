@@ -10,7 +10,7 @@ The proof combines [cyclic summation on triangles](cyclic/argument.md) and [roun
 
 ## Sharp results
 
-* **[A determinant gap for even integral lattices](gauss/README.md)**. With minimum squared length at least four, any such lattice other than Barnes–Wall has Gram determinant at least 404. The argument combines a quadratic Gauss sum modulo two with a count of the roots of even extensions.
+* **[The first two determinants of even rootless lattices](gauss/mixed/gap.pdf)** · [Source and checks](gauss/mixed/README.md). In rank sixteen the proposed values are **256 and 512**. The first is unique up to isometry. The second is attained by [a two-layer construction](gauss/mixed/construction.md). The argument uses quadratic Gauss sums modulo two and three, orthogonal sections, and counts of roots in extensions.
 
 * **[Quantitative stability, including vacancies](stability/stability.pdf)** · [Source and checks](stability/README.md). For unit balls the Barnes–Wall bound holds if the centers are within 0.01 of a lattice of covolume greater than 8. The lattice need not give a packing and the occupied subset can be nonperiodic. The proof gives a gap for perfect lattices through covolume 16.013 and a bound for two translates when twice the translation is within 0.04 of the lattice.
 

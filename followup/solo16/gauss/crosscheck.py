@@ -72,6 +72,12 @@ def audit(path):
             raise ArithmeticError("space", m)
     for p in (f - k * g, -f - k * g, -f(4 * X)):
         nowhere_zero(p, 1020)
+    if w.get("roots", 0):
+        weight = arb(g(6) + f(6) / k) * arb(-3).exp() + arb(f(24)) * arb(-12).exp()
+        if not (weight > 0 and type(w["roots"]) is int and w["roots"] > 0):
+            raise ArithmeticError("roots")
+        height += weight * w["roots"]
+        print("Root cap", w["roots"], flush=True)
     ans = (arb.pi() * 2 / 3) ** 8 * origin / height
     print(
         "Space PASS, covolume at least",

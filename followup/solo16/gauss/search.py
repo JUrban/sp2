@@ -9,7 +9,7 @@ import os, time, sys
 
 
 def model(d, s, k, margin=2.0e-8, steps=15, root=0.0, zero=0.0):
-    # z for g, w for f scaled up by k.
+    # z for G, w for F.
     sig = (-1.0) ** np.arange(d + 1)
     n = d + 1
     limit = 4 * d + 115
@@ -30,9 +30,6 @@ def model(d, s, k, margin=2.0e-8, steps=15, root=0.0, zero=0.0):
     def rows(X):
         posx = np.arange(4, 3000 / s + 1, 2)
         B = pos(posx)
-        if root:
-            a = pos(np.array([2.0]))
-            B = np.vstack([B, a])
         A = freq(X)
         Z = np.zeros_like(A)
         # f must have nonpositive tail.
@@ -50,6 +47,8 @@ def model(d, s, k, margin=2.0e-8, steps=15, root=0.0, zero=0.0):
     for j in range(steps):
         A = normalize(rows(X))
         c = (s / (2 * pi)) ** 8 * np.r_[np.ones(n), np.full(n, 1 - 1 / k)]
+        if root:
+            c += root * np.exp(-s) * (s / (2 * pi)) ** 8 * pos(np.array([2.0]))[0]
         e = np.r_[sig, sig * zero / 256]
         sol = linprog(
             c,
@@ -98,7 +97,19 @@ def model(d, s, k, margin=2.0e-8, steps=15, root=0.0, zero=0.0):
         if not len(add):
             break
         X = np.unique(np.r_[X, add])
-    return dict(z=z, w=w, d=d, s=s, k=k, ratio=1 / sol.fun, w0=sum(w), wn=w @ sig, errs=errors)
+    return dict(
+        z=z,
+        w=w,
+        d=d,
+        s=s,
+        k=k,
+        ratio=1 / sol.fun,
+        w0=sum(w),
+        wn=w @ sig,
+        errs=errors,
+        roots=int(root),
+        a=int(zero * 256),
+    )
 
 
 if __name__ == "__main__":
@@ -109,6 +120,7 @@ if __name__ == "__main__":
         float(k),
         float(os.getenv("MARG", "2e-8")),
         int(os.getenv("IT", "14")),
+        root=float(os.getenv("ROOTS", "0")),
         zero=float(os.getenv("ZERO", "0")),
     )
     if r:

@@ -20,6 +20,8 @@ def atan(a, n):
 def check(path):
     w = json.loads(Path(path).read_text())
     s, k, a = w["s"], w["k"], w["a"]
+    count = w.get("roots", 0)
+    need(type(count) is int and count >= 0)
     need(all(type(i) is int for i in [s, k, a] + w["z"] + w["w"]))
     need(
         len(w["z"]) == len(w["w"]) > 0
@@ -60,6 +62,12 @@ def check(path):
     p0 = g[0] + Q(k - 1, k) * f[0]
     q0 = h[0] + Q(a, 65536) * j[0]
     need(p0 > 0 and q0 > 0)
+    if count:
+        a0 = k * evaluate(g, 2 * s) + evaluate(f, 2 * s)
+        b0 = k * evaluate(f, 8 * s)
+        c = max(0, Q(a0 * unit + max(L * b0, U * b0), unit * k))
+        p0 += count * c / sum(Q(s**j, factorial(j)) for j in range(60))
+        print("At most", count, "roots")
     d = q0 / p0 * (2 * pi / s) ** 8
     print("Covolume >", d * 10**9 // 1, "/ 10^9, Gram determinant >", d**2 * 10**6 // 1, "/ 10^6")
     return d

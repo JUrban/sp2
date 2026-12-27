@@ -52,3 +52,19 @@ done
 IT=10 DENSE=45 NF=4 python -Bu strides.py 1 49 5 6 initial
 IT=10 DENSE=45 AUG=1 python -Bu fold.py .003 49 5 6 folded
 ~~~
+## Axial Fourier experiment
+
+In [axial.py](search/axial.py) both radial functions on the covering lattice are replaced by sums of the form
+\[
+ e^{-X/2}\sum_{j=0}^h \sum_{l=0}^{d-j} c_{jl} (X/16)^j P_{2j}^{16}(t)
+      L_l^{7+2j}(X)/L_l^{7+2j}(0).
+\]
+Here $X=4|x|^2$, $t$ is the cosine with the axis of displacement and $P$ denotes the normalized zonal kernel. The harmonic Gaussian transform multiplies each coefficient by $(-1)^{j+l}$ after changing $X$ to $\pi^2|y|^2$ and taking out the common scale. The solver uses Bernstein coefficients in $t^2$ for the global signs. Auxiliary radial functions dominate the physical functions beyond the short interval and are used in charging output pairs. Compare this with imposing the axial restriction on the harmonic matrices alone.
+
+After the setup above, run a small search with
+
+~~~sh
+IT=10 HH=1 AUG=1 TE=1.5e-5 RE=1e-7 BOUND=5 DENSE=33 python -Bu axial.py .02 59 6 6 test
+~~~
+
+The run with these parameters, warm-started from the earlier folded grid, approached 0.014946. At squared shift 0.15 a similar search was near 0.01664. They do not prove bounds. They are still above the Barnes--Wall threshold, so a more effective use of the displacement or stronger structure is needed.

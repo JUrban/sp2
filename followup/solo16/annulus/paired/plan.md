@@ -1,6 +1,6 @@
 # Reducing the cutoff to ten with paired contacts
 
-This is a research plan. For unit balls suppose the positive squared distances below 10 are 4,6,8. Require that every contact at every center has its opposite, allowing arbitrary arrangements and no other restrictions. This is a new assumption compared to [the four-distance argument](../twelve/twelve.pdf). The goal is the same sharp density bound.
+This is a research plan, updated to reflect the correction for height four in the revised paper. For unit balls suppose the positive squared distances below 10 are 4,6,8. Require that every contact at every center has its opposite, allowing arbitrary arrangements and no other restrictions. This is a new assumption compared to [the four-distance argument](../twelve/twelve.pdf). The goal is the same sharp density bound.
 
 ## Why pair the contacts?
 
@@ -8,13 +8,13 @@ The simple two-point angular bound for a single contact set permits 4992 contact
 
 ## The marked configuration
 
-Fix a center zero and a partner $w$ with $|w|^2=8$. In every contact line choose the step $v$ so $a=w\cdot v\ge0$. Possible values are $[0,1]\cup\{2,3,4\}$. Mark the line if $a$ is nonintegral. If there are marks the value four is impossible, since $w$ would then be a sum of two contacts. There is a crucial restriction when one value is three and another is marked. Let $u$ have $w\cdot u=3$, and orient the marked $v$ either way. If $v\cdot u=2$ then $v-u$ is a contact step at $u$ and $w-u$ has squared length six there. Their product must be integral, impossible. Thus no marked line has absolute product two with any line at level three.
+Fix a center zero and a partner $w$ with $|w|^2=8$. In every contact line choose the step $v$ so $a=w\cdot v\ge0$. Possible values are $[0,1]\cup\{2,3,4\}$. Mark the line if $a$ is nonintegral. The level four must be included. If $w\cdot u=4$, every marked line has product zero with $u$. Indeed, otherwise choose its sign with product one or two. At $u$ the step to that signed point has squared length six or four, while $w-u$ is a contact. Pairing forces integral product there, impossible. There is a crucial restriction when one value is three and another is marked. Let $u$ have $w\cdot u=3$, and orient the marked $v$ either way. If $v\cdot u=2$ then $v-u$ is a contact step at $u$ and $w-u$ has squared length six there. Their product must be integral, impossible. Thus no marked line has absolute product two with any line at level three.
 
 The numerical semidefinite test in this directory proposes
 \[
-  N+.01 B\le2160.93
+  N+.01 B\le2161.24
 \]
-where $N$ is the number of contact lines and $B$ the number of marked lines for this partner. Project onto $w^\perp$ and use the spherical harmonics of degrees zero through six. The seven normalized matrices act on four isolated levels and polynomials on the marked interval. For $N<2160$ this would give $B\le193(2160-N)$. At $N=2160$ use also the frame and parity ideas of [the integrality argument](../ten/ten.pdf). Each frame has total squared product 16. In a frame based at a maximum-product root $A$, either $A=1$ and all axes have product of absolute value one, or $A>1$ and all sums with the other nonnegative axis products are integral. The same argument as there forces $2A$ integral. The congruence using $Q$ then gives $512\mid B$, so $B=0$.
+where $N$ is the number of contact lines and $B$ the number of marked lines for this partner. Project onto $w^\perp$ and use the spherical harmonics of degrees zero through six. The seven normalized matrices act on five isolated levels and polynomials on the marked interval. For $N<2160$ this would give $B\le 100(2160-N)+124$. At $N=2160$ use also the frame and parity ideas of [the integrality argument](../ten/ten.pdf). Each frame has total squared product 16. In a frame based at a maximum-product root $A$, either $A=1$ and all axes have product of absolute value one, or $A>1$ and all sums with the other nonnegative axis products are integral. The same argument as there forces $2A$ integral. The congruence using $Q$ then gives $512\mid B$, so $B=0$.
 
 ## Balancing exceptional pairs along a line
 

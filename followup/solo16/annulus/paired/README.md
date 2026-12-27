@@ -1,6 +1,6 @@
 # Paired contacts in dimension sixteen
 
-Read the [eleven-page draft](paired.pdf) and [source](paired.tex). Its proposed sharp upper bound is the Barnes–Wall density for packings of unit balls under two hypotheses.
+Read the [twelve-page draft](paired.pdf) and [source](paired.tex). Its proposed sharp upper bound is the Barnes–Wall density for packings of unit balls under two hypotheses.
 
 * Every squared distance between distinct centers below 10 is 4, 6 or 8.
 * Every step of length two from a center has its opposite at the same center.
@@ -28,3 +28,6 @@ The first run uses standard-library integer and rational arithmetic. The second 
 | Signed sum over each line | [lines.json](lines.json) | [lines.py](lines.py) | [lines_cross.py](lines_cross.py) |
 
 The two implementations belong to this same research project. Independent review of the analytic proofs and arithmetic is needed.
+## Revision on 27 December
+
+The first draft wrongly removed height four when there was a mark. A step from a common contact to a partner need not be a step from the original center. The revised argument keeps height four in the projected matrices. Its product with every marked line must be zero, by applying the mixed product rule at the common contact. Section 2.3 bounds the third shell more sharply at 4318 contacts by counting incidences with the first shell. Both estimates have two checks. The density conclusion is unchanged, with the energy margin reduced to 0.49 per missing contact.

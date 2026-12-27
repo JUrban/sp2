@@ -205,26 +205,36 @@ The bound we need vanishes at a complete contact set.
 \begin{prop}\label{marked}
 At each center with a partner $w$ as above,
 \[
-   \marknum(w)\le\min(N,193(2160-N)).
+   \marknum(w)\le
+   \begin{cases}
+     0&N=2160,\\
+     \min(N,100(2160-N)+124)&N<2160 .
+   \end{cases}
 \]
-There are at most $1210000$ choices of $w$.
+There are at most $1210000$ choices of $w$, and at most
+$1080000$ when $N=2159$.
 \end{prop}
 
-Suppose there is a mark. The value four is impossible, since $w$
-would be the sum of two contacts and would pair integrally with $S$.
-There is a further restriction. If $w\cdot u=3$ for a contact $u$,
-then no marked $v$ has $|u\cdot v|=2$. Indeed choose $v'$ in its
-line with $u\cdot v'=2$. At $u$, the contact step $v'-u$ has integral
-product with $w-u$ of squared length six. This forces $w\cdot v'$
-integral, a contradiction.
+Let $v$ be marked. If $w\cdot u=3$ for a contact $u$, then
+$|u\cdot v|\ne2$. Indeed choose $v'$ in the marked line with
+$u\cdot v'=2$ if possible. At $u$, the contact step $v'-u$ has
+integral product with $w-u$ of squared length six. This forces
+$w\cdot v'$ integral, a contradiction.
+
+If $w\cdot u=4$, then $u\cdot v=0$. Otherwise choose $v'$ with
+$u\cdot v'=1$ or $2$. At $u$, the step $v'-u$ has squared length six
+or four and $w-u$ is a contact. The same integrality argument applies.
+In the case of length squared six this uses the opposite of $w-u$
+at $u$. In particular this reasoning does not require $w-u$ to be
+a step from zero.
 
 \subsection{Projection to fifteen dimensions}
 
-Use the four isolated levels $a=0,1,2,3$ and a separate interval
+Use the five isolated levels $a=0,1,2,3,4$ and a separate interval
 $[0,1]$ for marked values, including the endpoints for the estimates.
 For $0\le j\le6$ put $r=j\bmod 2$. At an isolated level let $Y_j(a)$
-be the column of indicators of $a=i$ for $i=r,\ldots,3$ followed
-by three zeros. On the marked interval use $4-r$ zeros followed by
+be the column of indicators of $a=i$ for $i=r,\ldots,4$ followed
+by three zeros. On the marked interval use $5-r$ zeros followed by
 \[
         a^r(1,t,2t^2-1),\qquad t=2a^2-1 .
 \]
@@ -241,7 +251,7 @@ power of the projected length.
 Use the matrices $M_j$ and column $V$ of \code{marked.json}, in
 units of $10^{-14}$. They have the following properties.
 \begin{align}
- &\begin{pmatrix}2160.93 & V^{\mathsf T}\\V & M_0\end{pmatrix}\succ0,
+ &\begin{pmatrix}2161.24 & V^{\mathsf T}\\V & M_0\end{pmatrix}\succ0,
                 \qquad M_j\succ0\quad(1\le j\le6),\label{psd}\\
  &K(a,b,p)=\sum_{j=0}^6 G_j\,Y_j(a)^{\mathsf T} M_j Y_j(b)\le0
                     \quad\text{for distinct lines},\label{kp}\\
@@ -249,18 +259,18 @@ units of $10^{-14}$. They have the following properties.
  \label{diag}
 \end{align}
 For \eqref{kp} use all integers $-2\le p\le2$, except for the
-restriction between marked values and level three just proved
+restrictions between marked values and levels three and four just proved
 and the necessary condition $z^2\le u$. Section~\ref{arith} gives
 the finite checks.
 
 Sum \eqref{kp} and \eqref{diag} over all ordered pairs, including
-the linear term once per line, and add $2160.93$. The result is
+the linear term once per line, and add $2161.24$. The result is
 nonnegative by \eqref{psd}, using the augmented constant block at
 $(1,\sum_v Y_0(a))$ and tensor products in positive degree. Thus
 \[
-         N+.01\marknum(w)\le2160.93 .
+         N+.01\marknum(w)\le2161.24 .
 \]
-This proves the claim if $N\le2159$, and gives $\marknum(w)\le93$
+This proves the claim if $N\le2159$, and gives $\marknum(w)\le124$
 when $N=2160$.
 
 \subsection{Eliminating the last marks}
@@ -294,14 +304,54 @@ step per line give
 \]
 As $Q$ is a multiple of $360$ at each integer from zero to four and
 $Q(1/2)=45/64$, we have $512\mid\marknum(w)$. The upper bound
-of 93 proves there are no marks.
+of 124 proves there are no marks.
 
 Finally the angular cosines for distinct partners of squared length
 eight are in $[-1,3/8]\cup\{4/8,5/8,6/8\}$. With the nonnegative
 coefficients of \code{count.json} in the $Z_j$ basis the polynomial
 is negative there, has constant coefficient $10000$ and value at one
 less than $1210000\cdot10000$. Summing over ordered pairs gives
-the last assertion of Proposition~\ref{marked}.
+the general shell bound.
+
+\subsection{An improvement for 4318 contacts}\label{third}
+
+Write $n=4318$ and let $m_8$ count the partners $w$ with $|w|^2=8$.
+Count incidences $(u,w)$ with $u\in S$, $u\cdot w=4$. For each $u$
+the steps $w-u$ are contacts at $u$ perpendicular to the contact
+$-u$ there. They are paired in this perpendicular space. For the
+number of such steps use $t^2(t^2-1)(t^2-4)$ on the products,
+with nonnegative coefficients in the $Z_j^{15}(t/4)$ basis.
+Twice the value at four divided by the constant coefficient is
+less than $3050$. This bounds the number for each $u$.
+
+Write $c_j$ for the coefficients of \code{count.json} divided by
+$10000$. Define $W_j=\sum_w e_j(w)$ over this shell. The same
+angular calculation as above gives
+$\sum_{j>0} c_j\|W_j\|^2\le m_8(1210000-m_8)$.
+Set
+\[
+  g(t)=t^2(t^2-1)(t^2-4)(t^2-9)=\sum_{j=0}^8 g_j Z_j(t/\sqrt{32}).
+\]
+Here $g_0>124$. On the possible products $u\cdot w$ the function
+is nonpositive except at $\pm4$ where it equals $20160$.
+The counts at these two values agree by pairing.
+
+For $J(z)=\sum_{j=2,4,6,8}(g_j^2/c_j)Z_j(z)$ interpolate
+$J(z)=a+bZ_4(z)+cZ_6(z)$ at $z=0,1/4,1/2$. We find
+$b,c<0$ and $a+2(J(1)-a-b-c)/4318<700$.
+Summing on contacts and correcting for equal and opposite steps
+thus gives
+\[
+ \sum_{j=2,4,6,8}(g_j^2/c_j)\|S_j\|^2
+       =\sum_{u,v\in S}J(u\cdot v/4)<700 n^2 .
+\]
+By Cauchy--Schwarz on the nonconstant terms in the sum of $g$
+over the mixed pairs, for $m_8>0$ we obtain
+\[
+ 124m_8-\sqrt{700m_8(1210000-m_8)} < 40320\cdot3050 .
+\]
+This fails at $m_8=1080000$ and the left side increases thereafter.
+This proves Proposition~\ref{marked}.
 \section{The cost of a missing contact}
 
 Use the ordered pair counts of \cite{six}, defined by the table
@@ -563,11 +613,13 @@ are present in full because every contact extends in both directions.
 Restore the factor two. By Proposition~\ref{marked} at the closest
 point, the averaged total for both double sums is at most
 \begin{equation}\label{charge}
-     .00031\cdot1210000\avgY{\min(193\delta,4320-\delta)} .
+     .00031\avgY{M(\delta) L_8(\delta)} .
 \end{equation}
-Indeed when $a=8$ there are at most $1210000$ possible partners
-and for each partner at most $\min(193\delta,4320-\delta)/2$
-unoriented lines to charge.
+Here $M(\delta)=1080000$ if $\delta=2$ and $1210000$ otherwise.
+This bounds the number of partners with $a=8$. Also $L_8(0)=0$
+and $L_8(\delta)=\min(100\delta+248,4320-\delta)$ for $\delta>0$,
+so there are at most $L_8(\delta)/2$ unoriented lines to charge
+per partner.
 
 \subsection{Energy estimate}
 
@@ -575,7 +627,7 @@ Combining \eqref{shell}, \eqref{rew}, \eqref{hi}, \eqref{low}
 and \eqref{charge} gives
 \begin{equation}\label{energy}
  \boxed{\displaystyle
- \avgY{\sum_{y\in Y} F(|y|)-G(0)/16}\le-.99\avgY{\delta} .}
+ \avgY{\sum_{y\in Y} F(|y|)-G(0)/16}\le-.49\avgY{\delta} .}
 \end{equation}
 If a positive measure of origins has an exceptional partner the
 inequality is strict. Indeed after division by 4320 use $D\le4320\delta$
@@ -587,10 +639,10 @@ and
 The remaining upper bound is the average of
 \[
  \elloss-(\alpha-6-.62-1.21-.01)\delta+
-          \frac{.00031\cdot1210000}{4320}\min(193\delta,4320-\delta).
+          \frac{.00031}{4320}M(\delta)L_8(\delta).
 \]
 At $\delta=0$ this is nonpositive. At each even integer from 2 to
-4320 substitution of \eqref{shell} gives less than $-.99\delta$.
+4320 substitution of \eqref{shell} gives less than $-.49\delta$.
 
 In particular if $k=16F/G(0)$ and $k*\mu_Y=1$ everywhere for
 the counting measure $\mu_Y$ of a packing satisfying the exact
@@ -733,7 +785,7 @@ digests of the four additional data files supplied with the paper.
 count.json    5841f969680ab9fce7ce2b3a9a6b4520894763f2d9bf022c60b8afa2e1e66475
 joint.json    ceb1ec22e777f9d2da71a11ff7c4d62d4d6d9080b276420a459130a046eb5a05
 lines.json    dbed859f445855ff0d2371215f616239d3dfa49db386d7d8a3beafa9f07e251c
-marked.json   00feb2b5a355f58ea8bb4b2bbc0f307265076814fe19ec50dc3fd9b268158aba
+marked.json   6910b8ca0a67d698a985b6159285143c1812d2dc445e3e68a25fe37dd0226bb6
 \end{Verbatim}
 The primary files \code{marked.py}, \code{joint.py}, \code{angular.py}
 and \code{lines.py} use rational arithmetic and Arb via
@@ -751,8 +803,8 @@ Bernstein basis of degree ten in each marked variable. This suffices
 since $G_j$ has degree at most $j$ in each variable and each feature
 has degree at most $4+(j\bmod2)$. For the diagonal use degree twenty.
 Positive Bernstein coefficients certify the signs after bisection
-where needed. There are 49 isolated off-diagonal comparisons up to
-symmetry, four diagonal and 26 final boxes for the marked comparisons.
+where needed. There are 69 isolated off-diagonal comparisons up to
+symmetry, five diagonal and 28 final boxes for the marked comparisons.
 The second calculation uses Schur complements, explicit binomial
 coefficients of the zonal harmonics and substitution of
 $(l+rt)/(1+t)$ on $[l,r]$, checking coefficients after clearing
@@ -765,9 +817,18 @@ by determinants. The polynomial
 \]
 is strictly positive on $[-6,1]$ by Sturm's theorem. For
 \code{count.json} use the same test on $[-1,3/8]$ with the negative
-of the degree-thirty polynomial. The second calculation solves
-only for the null entries and tests signs by Bernstein coefficients.
-Both calculations test the 2160 positive values of $\delta$ in the
+of the degree-thirty polynomial. For \Sec{third} use triangular
+elimination and the indicated three interpolation nodes.
+The second calculation solves only for the null entries and tests signs by Bernstein coefficients.
+For the variance estimate
+it also checks the vertices of the triangle given by nonnegative
+harmonic sums of degrees two, four and six. Indeed the three mean
+counts of other steps at absolute products $0,1,2$ have fixed sum
+$n-2$. Each harmonic sum divided by $n$ is two plus the corresponding
+linear combination of these counts. On this plane each pair of
+the three inequalities becomes equality at a point satisfying the
+third strictly. Thus the three half-planes enclose the triangle
+spanned by those points. Both calculations test the 2160 positive values of $\delta$ in the
 final estimate.
 
 \subsection{Fourier comparison on the interval from 10 to 16}

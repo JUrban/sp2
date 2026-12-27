@@ -45,5 +45,39 @@ def check():
         )
 
 
+def nearest():
+    # Extended Hamming code on labels 0..15 in both parts of the binary model.
+    code = [0]
+    for i in range(16):
+        code += [w | (1 << i) for w in code]
+
+    def syndrome(w):
+        a = 0
+        for i in range(16):
+            if w >> i & 1:
+                a ^= i
+        return a
+
+    code = [w for w in code if w.bit_count() % 2 == 0 and not syndrome(w)]
+    assert len(code) == 2048
+    # z is integral on the low eight bits with one odd bit, and half-integral
+    # with one minus on the high eight bits. Use twice all displacements.
+    z = [2] + [0] * 7 + [-1] + [1] * 7
+    cloud = set()
+    for part in (0, 1):
+        for w in code:
+            r = [(2 * (w >> i & 1) + part - z[i]) % 4 for i in range(16)]
+            d = [min(k, 4 - k) for k in r]
+            a = sum(k * k for k in d)
+            assert a >= 12
+            if a == 12:
+                cloud.update(product(*[(-2, 2) if k == 2 else (k if k < 2 else k - 4,) for k in r]))
+    assert len(cloud) == 512 and all(tuple(-t for t in u) in cloud for u in cloud)
+    for i, j in product(range(16), repeat=2):
+        assert sum(u[i] * u[j] for u in cloud) == 384 * (i == j)
+    print("512 nearest centers, antipodes and second moments checked in the binary example.")
+
+
 if __name__ == "__main__":
     check()
+    nearest()

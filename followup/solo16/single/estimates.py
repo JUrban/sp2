@@ -15,7 +15,7 @@ def shift():
     doc = json.loads((here / "far.json").read_text())
     z = doc["z"]
     scale = doc["scale"]
-    require(scale == 10**11 and len(z) == 20 and all(type(i) is int for i in z))
+    require(scale == 10**5 and len(z) == 20 and all(type(i) is int for i in z))
     p, q = radial(z)
     require(q(0) > 0)
     y = (HI / 2) ** 8 * q(0) / Q(159, 5) - p(0)
@@ -87,7 +87,29 @@ def budgets():
             print("Product", i + 1, j + 1, "floors", *(int(v) for v in c))
 
 
+def roots():
+    from even_check import polynomials, evaluate, positive_ray
+
+    z = json.loads((here / "roots.json").read_text())
+    require(len(z) == 26 and all(type(v) is int for v in z))
+    p, q = polynomials(z)
+    require(min(p[0], q[0], evaluate(p, 6)) > 0)
+    print("Root test frequency cells and depth", positive_ray(q))
+    require(all(evaluate(p, 6 * i) < 0 for i in range(2, 100)))
+    require(
+        all(
+            sum(c * comb(j, i) * 600 ** (j - i) for j, c in enumerate(p) if j >= i) < 0
+            for i in range(len(p))
+        )
+    )
+    require(sum(Q(3**i, fac(i)) for i in range(15)) > 20)
+    require((2 * LO / 3) ** 8 * q[0] > 8 * (p[0] + Q(3, 2) * evaluate(p, 6)))
+    require(Q(398, 25) ** 2 > 253)
+    print("Covolume eight requires more than thirty roots")
+
+
 def main():
+    roots()
     shift()
     projections()
     budgets()

@@ -88,9 +88,9 @@ def check(name):
     )
     value += 8354400
     need(value < 350000)
-    less = value - (PI / 2) ** 8 * g[0] * Q(65535, scale * price) * (Q(10, 159) - Q(1, 16))
+    less = value - (PI / 2) ** 8 * g[0] * Q(65535, scale * price) * (Q(25, 398) - Q(1, 16))
     need(less < 0)
-    print("Covolume above 15.9")
+    print("Covolume above 15.92")
     print("Coupled upper bound", int(1000 * value) + 1, "/ 1000")
     print(
         "Rays",

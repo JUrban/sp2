@@ -22,7 +22,7 @@ class Coupled(Functional):
         def upper(D):
             return (cap - N * (LO / 2) ** 8 * self.F(0) / D) / self.price + Q(3, 2) * 2360**2
 
-        for vol, limit in [(Q(159, 10), 0), (Q(16), 350000)]:
+        for vol, limit in [(Q(398, 25), 0), (Q(16), 350000)]:
             v = upper(vol)
             print("Covolume", vol, "upper bound", int(v * 1000) + 1, "/ 1000", flush=True)
             require(v < limit)

@@ -6,6 +6,9 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THRE
 export H=.1875 EIG=4.e-8 SOL=qdldl DENSE=58 MODE=energy PRICE=.003 HARM=6000
 export AE=6.e-6 TE=7.e-6 RE=1e-7 INIT=../../rounding/search/grid6
 unset Q SE GUARD WIDTH
+python -B roots.py
+cmp roots-regen.json ../roots.json
+echo "Root data reproduced"
 python -B far.py
 cmp far-regen.json ../far.json
 echo 'Shifted data reproduced'

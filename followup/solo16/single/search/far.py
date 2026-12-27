@@ -68,7 +68,7 @@ def solve(d=19, margin=0.0002, output="far-regen.json"):
         if ok:
             break
     print(d, margin, res.fun, step, ok)
-    scale = 10**11
+    scale = 10**5
     Path(output).write_text(
         json.dumps(dict(scale=scale, z=[round(float(t) * scale) for t in z])) + "\n"
     )

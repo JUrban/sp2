@@ -126,7 +126,7 @@ def check(curves):
             low, high = span(q[0])
             total = sum(a * max(abs(v) for v in span(q[z])) ** 2 for z, a in wt.items())
             rad = area(r, t)
-            assert high < 5200 * rad
+            assert high < 2800 * rad
             dif = low - cost - total / (24 * 4320 * rad)
             assert dif > 0, (i, j, float(dif), float(cost))
             cap = max(cap, up((high / rad).numerator, (high / rad).denominator))

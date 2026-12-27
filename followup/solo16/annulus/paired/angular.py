@@ -132,7 +132,7 @@ def certify(a, b):
             err = sum(z * q[i] ** 2 for i, z in wt.items())
             cost = q[0] / rad
             dif = q[0] - price - err / (24 * 4320 * rad)
-            assert cost < 5200, (j, k, cost)
+            assert cost < 2800, (j, k, cost)
             assert dif > 0, (j, k, dif, q[0], price, err / (24 * 4320 * rad))
             slack = slack.min((dif / H(s)).lower())
             large = large.max(cost.upper())

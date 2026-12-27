@@ -6,7 +6,7 @@ For **arbitrary packings** the strongest upper bound in this directory is $0.022
 
 The proof combines [cyclic summation on triangles](cyclic/argument.md) and [rounding using characters](rounding/lemma.md). The earlier [four-test argument](rounding/README.md) is a longer version. The [initial counting argument](residue.md), [joint length and angle bound](partner.md), [weighted count](star.md), [four-vector transfer](quad.md) and [bound of 0.014743902978020](cyclic/README.md) are intermediate results. The paper includes the full argument and all coefficients.
 
-**[Two translates and three layers](translates/translates.pdf)** · [Source and checks](translates/README.md). For unit balls and centers $L\cup(t+L)$ put $\beta_*=\operatorname{dist}(2t,L)^2/4$. The draft gives density below $0.014697274399178$ for $\beta_*\ge0.92$. The stability paper covers $\beta_*\le0.0004$. For three distinct translates $L,t+L,2t+L$ the upper bound is $0.0201218353885455$. See also the [ongoing third-layer search](translates/third.md).
+**[Two translates and three layers](translates/translates.pdf)** · [Source and checks](translates/README.md). For unit balls and centers $L\cup(t+L)$ put $\beta_*=\operatorname{dist}(2t,L)^2/4$. The method gives density below $0.014669344174468$ for $\beta_*\ge0.91$ including the addendum. The stability paper covers $\beta_*\le0.0004$. For three distinct translates $L,t+L,2t+L$ the upper bound is $0.0201218353885455$. See also the [ongoing third-layer search](translates/third.md).
 
 ## Sharp results
 

@@ -4,7 +4,7 @@ The best upper bound obtained in this directory for **arbitrary packings** is
 \[
   \Delta_{16} < 0.022648844545489 .
 \]
-For **arbitrary lattice packings** we obtain [a stricter upper bound of 0.015249410188859](quad.md). We count a weighted subset of the lines in each parity class, then compare the three partitions of four short vectors whose sum is zero. See the [integer certificate](quad.json), [primary verifier](quad_check.py) and [second verifier](quad_cross.py). The [initial counting argument](residue.md), [joint length and angle bound](partner.md) and [weighted count](star.md) give the earlier stages of the proof.
+For **arbitrary lattice packings** we obtain [an upper bound of 0.014743902978020](cyclic/README.md), within 0.244% of Barnes–Wall. The [argument](cyclic/argument.md) uses all vectors of squared length less than twice the minimum squared length. It sums over triangles of unequal sides across different parity classes. The [integer certificate](cyclic/witness.json) has passed [two](cyclic/verify.py) [checks](cyclic/cross.py). The [initial counting argument](residue.md), [joint length and angle bound](partner.md), [weighted count](star.md) and [four-vector transfer](quad.md) give the earlier bounds.
 
 Barnes–Wall gives $\pi^8/(8!\,16)=0.01470816439743\ldots$. The gap is open. We also obtain sharp results for several classes of packings. They use different hypotheses. All results are research drafts open for independent review.
 

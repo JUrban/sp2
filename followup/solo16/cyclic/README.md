@@ -27,3 +27,14 @@ See [the verification output](verify.log). The programs test strict positivity w
 \]
    Bound the exponentials from both sides with Taylor polynomials through degrees 255 and 256. The result is a polynomial upper bound, applicable before multiplication by $S$.
 5. The triangle check converts the polynomials to the tensor Bernstein basis, using integer matrix products for the local radial bounds. It rounds **down** on the lower bounds for the negative of the left side in (4), in units of $2^{-42}$, then rounds midpoint averages down. Each of the three rounded arrays has magnitude below $2^{60}$ before addition. Sums of up to three and their pairwise sums and differences fit signed 64-bit arithmetic. Thus a nonnegative test on a cell proves the required inequality everywhere on that cell.
+## Independent arithmetic
+
+Run a second check with the same dependencies.
+
+~~~sh
+python -B cross.py
+~~~
+
+This [implementation](cross.py) uses Schur complements for the matrices, the coefficient formula for Laguerre polynomials, a positive-exponential Taylor estimate in the single variable checks, and binomial expansions for the harmonic and Chebyshev polynomials. It works with unnormalized polynomial coefficients, clears exact denominators and maps intervals to rays. It certifies the triangle tests on a different partition with 12 intervals along each axis. The procedure in [partner_cross.py](../partner_cross.py) bounds each radial term on its interval by a polynomial using the reciprocal exponential at the center. All 364 initial boxes and 781 terminal cells pass. See [the record](cross.log). The two implementations share the mathematical argument. They can catch arithmetic or transcription errors, and leave the argument itself open for review.
+
+The [optional numerical search](search/README.md) includes the grid and the optimizer output used to generate the certificate.

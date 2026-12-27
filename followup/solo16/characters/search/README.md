@@ -18,7 +18,7 @@ export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THRE
 (cd ../../kissing/search && g++ -std=c++20 -O3 -march=native -ffast-math -fPIC -shared kd_fast.cc -o kd_fast.so)
 (cd ../../five/search && g++ -std=c++20 -O3 -march=native -ffast-math -fPIC -shared kdj_fast.cc -o kdj_fast.so)
 export IT=15 POWER=6 XI=1 PRICE=10 GUARD=2.e-7
-python -B coupled.py 4.85 1100 2020 4 10 8 no la.npz
+IT=16 python -B coupled.py 4.85 1100 2020 4 10 8 no la.npz
 python -B coupled.py 4.85 2021 2160 4 10 8 cost ha.npz
 python -B export.py la.npz ha.npz from_search.json 6e-10,1.1e-6,1.e-7 4.e-10,4.e-7,1.e-7
 python -B ../angles.py from_search.json

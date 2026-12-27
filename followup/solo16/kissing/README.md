@@ -8,4 +8,10 @@ Working result. The upper bound is 4320 shortest vectors in any lattice in 16-di
 python -B check.py
 ~~~
 
-A full proof and independent check are in preparation.
+The independent implementation reconstructs the inequalities with SymPy and uses tensor products on five cube charts. It tests positive definiteness by rational elimination. The verifier uses Python integers for the initial coefficients and fixed-width integer lower bounds for the subdivisions.
+
+~~~sh
+python -B cross.py
+~~~
+
+Both tests pass on Python 3.12.3 with python-flint 0.9.0, SymPy 1.14.0, NumPy 2.5.5 and GCC 13.3. See check.log and cross.log for the outputs. The two programs only share the integer input lattice16.json.

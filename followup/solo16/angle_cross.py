@@ -138,3 +138,7 @@ if __name__=="__main__":
     graph()
     spectral()
     frame()
+    import angle_fourier
+    from even_cross import audit
+    need(angle_fourier.contacts==json.loads(Path(__file__).with_name('angle.json').read_text()))
+    audit(dict(s=3,z=angle_fourier.even))

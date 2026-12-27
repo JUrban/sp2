@@ -1,0 +1,767 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A shorter gap for the Barnes--Wall lattice},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}A SHORTER GAP FOR LATTICES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\begin{document}
+
+
+\begin{center}
+{\LARGE\bfseries\color{ink} A shorter gap for the Barnes--Wall lattice\par}
+\vspace{7pt}
+{\large Integral inner products from the shortest vectors in dimension sixteen\par}
+\vspace{11pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+Suppose all nonzero squared lengths in a lattice in $\R^{16}$ equal
+four or are at least $119/20=5.95$. We prove that the covolume is
+at least sixteen, with equality only for the Barnes--Wall lattice up
+to isometry. The central result is that 4258 shortest vectors of squared
+length four under this hypothesis generate the full lattice and force it to be
+even. We use the three partitions of a zero sum of four vectors, a bound
+on common neighbors, and a spectral criterion for rounded inner products
+to be linear. Two finite Fourier calculations relate the structure theorem
+to density. We include all coefficients.
+\end{abstract}
+
+\section{Statements}
+
+Set $\delta=1/40$ and $g=6-2\delta=119/20$. The lattice $L$ has full
+rank in $\R^{16}$, and $\cov(L)$ denotes its covolume. We write
+$S=\{x\in L:|x|^2=4\}$.
+
+\begin{theorem}\label{th:main}
+If every nonzero vector of $L$ has squared length in $\{4\}\cup[g,\infty)$,
+then $\cov(L)\ge16$. Equality holds precisely for the Barnes--Wall
+lattice up to isometry.
+\end{theorem}
+
+\begin{theorem}\label{th:struct}
+Under the same length hypothesis, if $|S|\ge4258$, then $\Z S=L$
+and all inner products in $L$ are integral. In particular $L$ is even,
+meaning that all squared lengths are even integers.
+\end{theorem}
+
+\begin{cor}\label{cor:robust}
+There is $\epsilon>0$ such that the conclusion of Theorem~\ref{th:main}
+holds for nonzero squared lengths in
+$[4,4+\epsilon]\cup[g-\epsilon,\infty)$.
+\end{cor}
+
+Unit balls centered at the lattice sites have density $\pi^8/(8!\,\cov(L))$.
+The open interval $(4,5.95)$ excluded in the theorem is the only
+hypothesis beyond separation and the lattice property. The corollary
+gives no explicit $\epsilon$. The optimum for unrestricted lattices,
+and the optimum among all packings, remain open.
+
+The proof is organized around Theorem~\ref{th:struct}.
+Grouping lines modulo $2L$ is useful in lattice packing bounds, as in
+\href{https://arxiv.org/abs/2610.35830}{Zubrilina's work}.
+Here we use the multiplicities of representations in those classes
+and a balance between complementary inner products. This gives
+strong control of the first three even harmonic moments. We then
+show that sufficiently many rows of the Gram matrix round to linear
+functions and that these rows determine an even form. The last step
+uses the fact that the shortest vectors determine a quadratic form.
+
+\section{The cost of an angle}\label{sec:res}
+
+We may assume in proving Theorem~\ref{th:struct} that the Gram matrix
+in a lattice basis is rational. Indeed the equalities at the vectors
+of squared length $4$ and $g$ are rational linear equations on the Gram
+matrix. Locally only finitely many inequalities need checking, since
+positive definite forms near a fixed one have a common positive lower
+eigenvalue bound. Thus rational points of this affine space can approach
+the given form with all other lengths strictly above $g$. They have
+the same set of shortest vectors in integer coordinates. Generation in
+these coordinates is unchanged, and integrality passes to the limit.
+
+Let $X=S/\{\pm1\}$, with $\ell=|X|\ge n=2129$. Call the elements of
+$X$ lines. We use either sign of a representative as needed. For distinct
+lines $x,y$ write $t=|x\cdot y|$. The shorter sum or difference has
+squared length $8-2t$, so
+\[
+ t\in[0,1+\delta]\cup\{2\}.
+\]
+The graph $G$ on $X$ has edges at $t=2$, and the graph $F$ has edges
+at $0<t<1-\delta$. Write $d_x$ for the degree in $G$ and $f$ for the
+number of \emph{ordered} edges of $F$.
+
+Distinct opposite pairs of nonzero vectors in one class modulo $2L$
+have squared lengths summing to at least 16, by taking the half-sum
+and half-difference. If their squared lengths sum to 16, they are
+orthogonal. In particular the shortest lines occupy distinct nonzero
+classes. Let $\cB$ be the set of classes of zero, the shortest lines,
+and all sums of two shortest lines.
+
+Consider the unordered pairs of distinct lines with $0<t<2$.
+Choose signs so $x\cdot y=t$. The shorter line $\{\pm(x-y)\}$ is unique
+in its class among all lines of squared length less than 8. Its class
+is distinct from every class of a shortest line. Write $a=x-y$ and
+$m$ for the number of representations of this line by unordered pairs
+in $X$. All have the same $t$. Signs and order do not affect the
+count.
+
+\begin{lemma}\label{lem:part}
+If $0<t<1-\delta$ then $m=1$. At $t=1$ we have $m\le36$.
+If $1-\delta\le t\le1+\delta$ and $t\ne1$, then $m\le15$.
+Over the ordered pairs in this last case we have
+\[
+ \sum (t-1)(m-1)=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Two different representations of $a$ use four distinct lines. If
+$x+y=x+z$ they coincide, and $x+y=-x+z$ gives $|z-y|=4$, hence
+$z=-y$, impossible for distinct input lines. Thus these representations
+give four lines with a signed zero sum. Their signs are unique up to
+simultaneous negation, since a second signing would give a vanishing
+proper subsum.
+
+For $x+y+z+w=0$ the three partitions into two pairs give three outputs.
+Their squared lengths satisfy
+\[
+ |x+y|^2+|x+z|^2+|x+w|^2=16.
+\]
+If one squared length is $8-2t$, the other two sum to $8+2t<2g$.
+Consequently one is $4$ and the other is $4+2t$, proving the first
+assertion. For a noninteger $t$ in the indicated band the latter length
+is $8-2(2-t)$, with $2-t$ again in that band. Each quadruple contributes
+one pair of representations at each of these complementary values.
+For a fixed output the contribution to the displayed sum is
+$2m(m-1)(t-1)=4\binom m2(t-1)$. The contributions cancel.
+
+Write each representation as $a=x_i-y_i$ and put $b_i=x_i+y_i$.
+The $b_i$ are perpendicular to $a$ and have squared length $8+2t$.
+For any two representations the other two outputs are
+$(b_i\pm b_j)/2$ up to signs, so $|b_i\cdot b_j|=2t$. Thus the normalized
+$b_i$ have common absolute inner product $t/(4+t)$ in dimension 15.
+At $t=1$ the Gram rank inequality gives
+$m^2/15\le m+m(m-1)/25$, so $m\le36$.
+If $m\ge16$, scale this singular Gram matrix to have diagonal
+$1+4/t$ and off-diagonal entries $\pm1$. The diagonal is a root of a
+monic integer polynomial by taking the determinant with a variable
+diagonal. Rationality makes it an integer. It is strictly between four
+and six, so $t=1$.
+\end{proof}
+
+For $t=0$ the two lines $x-y,x+y$ both have squared length 8 in
+one class. That class contains at most sixteen such lines by
+orthogonality. Each unordered pair of outputs determines its preimage
+by half-sums, so at most 120 unordered pairs of inputs use this class.
+The class cannot contain any shorter line. Assign the following cost
+to each \emph{ordered} pair of distinct shortest lines.
+\[
+ w=\begin{cases}
+ 1/240&t=0,\\
+ 1/2&0<t<1-\delta,\\
+ 1/72&t=1,\\
+ 1/(2m)&1-\delta\le t\le1+\delta,\quad t\ne1,\\
+ 0&t=2 .
+ \end{cases}
+ \qquad 1+\ell+\sum w\le|\cB|\le65536.\tag{2.1}
+\]
+Here and below sums over pairs in $X$ omit the diagonal unless indicated.
+
+\section{Harmonic bounds}\label{sec:harm}
+
+Let $P_j$ be the Gegenbauer polynomial for dimension 16 normalized
+by $P_j(1)=1$. By the spherical harmonic addition theorem there are
+unit vectors $Y_j(u)$ for $|u|=1$ with inner products $P_j(u\cdot v)$.
+Use $u_x=x/2$ and $H_j=\sum_{x\in X}Y_j(u_x)$ for even $j$.
+For the polynomials
+\[
+ D(s)=s^2(s^2-1/16)(s^2-1/4),\qquad
+ W(t)=\frac{(t^2-4)(31t^4-186t^2-45)}{43200},
+\]
+the coefficients in the basis $P_0,P_2,P_4,P_6$ are
+\[
+\begin{array}{c|rrrr}
+ &0&2&4&6\\ \hline
+ D(s)&1/3072&255/11264&85/384&323/704\\
+ W(4s)&383/43200&83/10560&0&10013/7425 .
+\end{array}
+\]
+Write $a_j$ for the entries of the first row and $Z=\sum_{j=2,4,6}
+a_j\|H_j\|^2$. The recurrence
+\[
+ (j+d-2)P_{j+1}^{(d)}(s)=(2j+d-2)sP_j^{(d)}(s)-jP_{j-1}^{(d)}(s),
+ \qquad P_0^{(d)}=1,\quad P_1^{(d)}=s
+\]
+verifies these and subsequent expansions.
+
+Put $b=w-W(t)$. At $t=0,1,2$ it vanishes. At all other pairs
+$b\ge0$. Since $W(4)=983/720$, positivity of the harmonic coefficients
+and (2.1) give
+\[
+ \sum b\le B(\ell):=65535-\ell-\frac{383}{43200}\ell^2+
+                     \frac{983}{720}\ell <26128.
+\]
+In particular $|\cB|\ge65536-B(\ell)>32768$.
+The following scalar inequalities will be used. In the first one put
+$m=1$ on $F$ and discard the correction term at $t=0,1,2$.
+\begin{align}
+ D(t/4)&\le0.00044 b-0.0001(t-1)(m-1),\label{eq:D}\\
+ {\bf1}_F&\le2.06 b,\label{eq:F}\\
+ \left(\frac{t^3-t}{6}-{\bf1}_{t=2}\right)^2&\le0.0085 b,\label{eq:signed}\\
+ \min\{\dist(t,\Z)^2,1/9\}&\le b/4. \label{eq:round}
+\end{align}
+All decimals denote rationals. A check by low-degree polynomials is
+given in Appendix~\ref{app:graph}. Summing, using Lemma~\ref{lem:part}
+and including the diagonal contribution for $D$, gives
+\[
+ Z\le\frac{\ell(2160-\ell)}{3072}+0.00044 B(\ell)<33,
+ \qquad f<53900,\qquad \ell<2180.
+\]
+Both upper functions decrease for $\ell\ge2129$, and the bound on
+$Z$ would be negative at 2180. The left side of \eqref{eq:signed}
+sums to less than 223.
+
+We can already prove generation. Since $|\cB|>32768$, every class
+in $L/2L$ is a sum of two elements of $\cB$. Their representatives
+in $\Z S$ can be taken with squared lengths at most 8. Taking the
+shorter sum or difference gives a representative of squared length at
+most 16. If $v$ is a shortest vector outside $\Z S$, take such a
+representative $u$ in its class. The two vectors $(v\pm u)/2$ are
+both outside $\Z S$, yet their squared lengths sum to at most
+$(|v|^2+16)/2<2|v|^2$, since $|v|^2\ge g>16/3$. This is impossible.
+
+\section{Common neighbors and degrees}\label{sec:graph}
+
+Two distinct nonadjacent lines in $G$ have at most 56 common
+neighbors, and those joined in $F$ have none. To see this, orient
+$x,y$ so $x\cdot y=t\ge0$ and each common neighbor $z$ so
+$x\cdot z=2$. For $t>0$ one has $y\cdot z=2$, since the opposite sign
+would give $|x-y-z|^2=4-2t\in(0,4)$. Then $x-z,y-z$ give a second
+representation of $x-y$. Each such representation comes from at most
+one $z$, since of the two remaining outputs in Lemma~\ref{lem:part}
+only one has squared length four. That output is the line of $z$.
+Thus there are at most $m-1\le35$ possibilities and none on $F$.
+For $t=0$ choose a sign $\sigma$ so $\sigma y\cdot z=2$.
+The vector $x+\sigma y-2z$ has squared length 8 and is perpendicular
+to $x,y$. There are at most 14 choices of this line besides $x\pm y$
+in the same class. The sign of this vector and $\sigma$ give at most
+$14\cdot4=56$ possibilities.
+
+For fixed $x$, orient the neighbors $y$ with $x\cdot y=2$.
+The map $y\mapsto x-y$ pairs them without fixed points. In particular
+$d_x$ is even. For any $k$ of the neighbors the number of ordered
+edges of $G$ among them is at most
+\begin{equation}\label{eq:link}
+ \alpha k^2+\beta k,\qquad \alpha=6/25,\quad\beta=34.
+\end{equation}
+Indeed, project to the unit vectors $(y-x/2)/\sqrt3$ in $x^\perp$.
+Their inner products are in $\{-1,-1/3,1/3\}\cup[-\delta/3,\delta/3]$,
+by applying the length hypothesis to $y\cdot w$ and $(x-y)\cdot w$.
+Adjacency corresponds to $-1,1/3$. Use
+\[
+ J(s)=\frac{243}{1190}-\frac{189}{10}P_3^{(15)}(s)
+                   -\frac{1296}{85}P_4^{(15)}(s).
+\]
+Its values at $-1,-1/3,0,1/3,1$ are $27/7,0,0,1,-1188/35$.
+Adding $\alpha-243/1190$ makes it nonnegative on the central interval.
+Its nonconstant harmonic coefficients are negative. Summing and
+removing the diagonal proves \eqref{eq:link}.
+
+For any $A\subseteq B\subseteq X$ with $|A|=m\ge1$ put
+$k_y=|N_G(y)\cap A|$, $S_B=\sum_{y\in B}k_y$ and let $f_A$ count
+ordered edges of $F$ within $A$. Count ordered paths of two edges
+from $A$ to $A$ with middle vertex in $B$. For distinct adjacent
+endpoints apply \eqref{eq:link} at each middle vertex. For distinct
+nonadjacent endpoints use the common neighbor bounds. This gives
+\begin{equation}\label{eq:path}
+ \eta\sum_{y\in B} k_y^2+56\sum_{y\in A} k_y
+ \le 56(m(m-1)-f_A)+35S_B,\qquad \eta=19/25 .
+\end{equation}
+The term $35S_B$ includes the paths with equal endpoints.
+If $B=A$ and the mean internal degree is at least $v$, it follows that
+\begin{equation}\label{eq:internal}
+ f_A\le m(m-1)-m(\eta v^2+21v)/56 .
+\end{equation}
+
+\subsection*{Lower bounds on full degrees}
+
+For any nonempty $A$ of size $m$ let $\bar d$ denote the mean of the
+full degrees of its members. We use the following two tables.
+\[
+ \begin{array}{c|rrrr}
+ m\text{ at least}&1&26&98&180\\ \hline
+ \bar d\text{ at least}&50&194&216&220\\
+ j&13&26&40&40
+ \end{array}
+ \]
+ \[
+ \begin{array}{c|rrrrrrrr}
+ t&140&165&180&190&200&210&220&225\\ \hline
+ \sum_{x\in X}(t-d_x)_+\text{ at most}&93&121&150&183&245&402&722&941\\
+ j&13&13&14&15&17&25&35&39
+ \end{array}\tag{4.4}\stepcounter{equation}
+\]
+The second table controls the total shortfall in degree below each
+threshold. Here and below $r_+=\max(r,0)$.
+
+For the indicated $j$ set
+\[
+ L(s)=s^2\big(s^2-(41/160)^2\big)\big(1-(j/10)(s^2-1/4)\big)
+      =\sum_{i=0,2,4,6} b_iP_i(s),\qquad
+ R(s)=\sum_{i=2,4,6}\frac{b_i^2}{a_i}P_i(s).
+\]
+We have $b_0>0$, $q=L(1/2)>0$, and $L$ is nonpositive on the
+other allowed off-diagonal arguments. On these arguments
+$R(s)\le r=R(1/2)$ and $R(1)>r>0$.
+Summing $L$ over $A\times X$ and dividing by $m$ gives
+\[
+ L(1)+q\bar d \ \ge\ \ell b_0-\sqrt{Z}\,
+        \sqrt{r+(R(1)-r)/m}.
+\]
+Indeed apply Cauchy--Schwarz to the harmonic averages on $A$ paired
+with the $H_i$. The second squared norm is the average of $R$ on
+$A\times A$. Consequently
+\begin{equation}\label{eq:degs}
+ \bar d\ge C-\sqrt{H+I/m},\quad
+ C=\frac{2129 b_0-L(1)}q,\quad H=\frac{33r}{q^2},\quad
+ I=\frac{33(R(1)-r)}{q^2}.
+\end{equation}
+The first four columns of (4.4) follow by substitution.
+The first gives $\bar d>48$ on a singleton, so evenness gives 50.
+For the second table take $A=\{x:d_x<t\}$. If $A$ is nonempty then
+its total deficit is at most $m(t-C)+\sqrt{Hm^2+Im}$. For each
+column with tabulated upper bound $b$ one has $C>t$ and
+\[
+ (b+(C-t)m)^2-Hm^2-Im>0\quad(m\ge0).
+\]
+This proves the table. The arithmetic is detailed in
+Appendix~\ref{app:graph}.
+
+\section{Generating the lattice with good lines}\label{sec:good}
+
+Call $z$ good if every inner product $x\cdot z$ on $S$ has distance
+strictly below $1/3$ to an integer. For $s>0$ put
+\[
+ U_s(z)=\{x\in X:\dist(x\cdot z,\Z)>s\}.
+\]
+For $x\in U_{2s}(z)$, at least $d_x/2$ of its neighbors belong to
+$U_s(z)$. This follows by adding the two inner products against $z$
+in each pair $y,x-y$.
+
+If $z$ is not good, then $U_{8\delta}(z)$ is nonempty.
+The first two columns of the degree table and the preceding rule give
+$|U_{4\delta}|\ge26$ and $|U_{2\delta}|\ge98$, including the chosen
+vertex itself. For the next step take any 98 members of $U_{2\delta}$
+as $A$, and $B=U_\delta$. Then $S_B\ge108m$ with $m=98$.
+Complete squares in \eqref{eq:path} by adding $28/\eta$ to $k_y$
+on $A$ and apply Cauchy--Schwarz on $B$. With $v=S_B/m$ this yields
+\[
+ |B|\ge \frac{m\eta(v+28/\eta)^2}{56(m-1)+35v+784/\eta}.
+\]
+For $m=98$ the right side is increasing past $v=108$ and exceeds
+152 there. Thus $|U_\delta|\ge153$. All these pairs lie in $F$.
+Since $f<53900$, there are at most 352 lines that are not good.
+
+Close the good set under completing contact triangles, adjoining $x$
+whenever a pair $y,x-y$ of its neighbors is present. If the remaining
+set $A$ has size $1\le m\le352$, every $x\in A$ has at least $d_x/2$
+neighbors in $A$. For $m<26$ this contradicts $m-1<25$. For
+$26\le m<98$ and $98\le m<180$ use respectively $v=97,108$ in
+\eqref{eq:internal}. In both cases the upper bound is negative.
+For $180\le m\le352$ use $v=110$. Each member has at least 153
+neighbors in $F$, so
+\[
+ f\ \ge\ 306m-f_A\ \ge\
+ m\left(307-m+\frac{\eta\cdot110^2+21\cdot110}{56}\right)>53900.
+\]
+It suffices to check the endpoints of this concave quadratic.
+This contradiction proves that the good lines generate all of $S$
+and hence $L$.
+
+\section{Linearity from the contact triangles}
+
+An odd function $h$ on $S$ is called additive on contact triangles if
+$h(x)=h(y)+h(x-y)$ whenever all three vectors belong to $S$.
+
+\begin{lemma}\label{lem:add}
+Every such real function is the restriction of a linear form.
+\end{lemma}
+\begin{proof}
+Choose one representative on each line. Write $A_{xy}=\operatorname{sign}
+(x\cdot y)$ on edges of $G$, and zero otherwise. Summing the triangle
+relations gives $(Ah)_x=d_x h(x)/2$. Subtract the projection of $h$
+onto linear forms in $\R^X$. If a nonzero function remains, normalize
+it to have $\sum_{x\in X}h(x)^2=1$. For any $x$, the disjoint pairs
+of neighbors contribute at least $d_xh(x)^2/4$ to this sum, so
+\[
+ h(x)^2\le4/(4+d_x).
+\]
+For $\phi(d)=4(225-d)_+/(4+d)$, it follows that
+\[
+ 2h^\top Ah=\sum d_x h(x)^2\ge225-\sum\phi(d_x)>196.
+\]
+For the last inequality, interpolate $\phi$ linearly between 50 and
+the successive thresholds of the second table in (4.4), continuing by
+zero beyond 225. By convexity this is a majorant. It equals the sum
+of $(t-d)_+$ times the jump in slope at each threshold $t$. Applying
+the table gives $\sum\phi(d_x)<28.47$.
+
+On the other hand, by \eqref{eq:signed} the Frobenius distance between
+$A+10I$ and the matrix of values of $(t^3-t)/6$ at the \emph{signed}
+inner products is less than $\sqrt{223}$. With $s=t/4$ this polynomial
+is $(80/9)P_3(s)+(10/9)P_1(s)$. The matrix of $P_1$ annihilates $h$ by orthogonality.
+Let $T_3=\sum_{x\in X}Y_3(u_x)Y_3(u_x)^\top$ on the space of
+harmonics of degree three, of dimension 800. The zonal expansion
+\[
+ P_3^2=1/800+(357/8800)P_2+(119/400)P_4+(2907/4400)P_6
+\]
+gives $\|T_3-(\ell/800)I\|_{\rm F}^2\le (224/125)Z$ by taking the
+trace of the square and comparing coefficients with $a_j$.
+The matrix of $P_3$ on $X$ has the same nonzero eigenvalues as $T_3$.
+Consequently
+\[
+ h^\top Ah\le \frac{80}9\left(\frac{2180}{800}
+           +\sqrt{33\cdot224/125}\right)-10+\sqrt{223}<98,
+\]
+a contradiction.
+\end{proof}
+
+\section{Rounding the form and proving perfection}
+
+Put $T=\sum_{x\in X}u_xu_x^\top$ and let $T_0$ be the same sum over
+good lines. We claim $T\succeq97I$ and $T_0\succeq21I$.
+For $c=0$ or $9/5$ sum $s^2-cs^4$ at $s=u\cdot u_x$ for any unit $u$.
+The harmonic estimate gives at least
+\[
+ 2129(1/16-c/96)
+ -\sqrt{33\left(\frac{(15/16-9c/32)^2}{a_2}
+                      +\frac{(17c/24)^2}{a_4}\right)} .
+\]
+At $c=0$ this exceeds 97. For $c=9/5$ each discarded summand
+is at most $1/(4c)$, and after subtracting $352/(4c)$ the estimate
+still exceeds 21. This proves both inequalities.
+
+For each good $z$ set $h_z(x)$ equal to the nearest integer to
+$z\cdot x$. This is additive on contact triangles since the three
+rounding errors sum with signs to an integer of absolute value less
+than one. By Lemma~\ref{lem:add} it extends linearly. On good lines
+the values are symmetric. Since good lines span, there is a symmetric
+bilinear form $B_0$ with $B_0(z,x)=h_z(x)$ for every good $z$ and
+every $x\in S$. Indeed use a basis of good vectors to define the rows,
+and check the other good rows on this basis. Since the good lines
+generate $L$ and the diagonal values on them are four, $B_0$ is
+integral and even on $L$.
+
+Let $E=B_0-I$, identifying forms with symmetric matrices. By
+\eqref{eq:round},
+\[
+ 16\cdot21\cdot97\|E\|_{\rm F}^2
+ \le16\Tr(T_0 E T E^\top)
+ =\sum_{\substack{z\ {\rm good}\\x\in X}} E(z,x)^2
+ \le B(\ell)/4 <6532 .
+\]
+Thus $\|E\|_{\rm F}<1/2$. For $x\in S$, the even integer $E(x,x)$
+has absolute value less than two and must vanish.
+
+It remains to show that a symmetric form vanishing on $S$ vanishes
+identically. For a traceless symmetric matrix $C$ of Frobenius norm
+one put $p_C(u)=u^\top C u$. The harmonic estimates imply
+\[
+ \left(\sum_{x\in X}p_C(u_x)\right)^2\le\frac{15 Z}{16 a_2},
+ \qquad
+ \sum_{x\in X} p_C(u_x)^2\ge
+ \frac{\ell}{144}-
+ \sqrt{Z\left(\frac{15}{16\cdot25a_2}+\frac{17}{24a_4}\right)} .
+\]
+For details, on the sphere the harmonic components of $p_C^2$ of
+degrees zero and two are $1/144$ and
+$(1/5)u^\top(C^2-I/16)u$, by applying the Laplacian to the quartic.
+The degree-four part is the contraction of $C\otimes C$ with the
+traceless projection of $u^{\otimes4}$. In degrees two and four the
+traceless projections of $u^{\otimes j}$ have squared norms $15/16$
+and $17/24$, respectively. Their inner product kernels are the monic
+zonal polynomials, since removing traces changes only lower powers
+of the inner product. Thus the feature norm bounds follow from
+$\|C^2-I/16\|_{\rm F}\le1$ and $\|C\otimes C\|_{\rm F}=1$ by
+Cauchy--Schwarz with the same $Z$.
+
+For $\ell\ge2129$ and $Z\le33$ the second right side is greater than
+$15Z/(16a_2\ell)$. Hence $p_C$ cannot be constant on the shortest
+lines. The traceless part of $E$ must vanish, and then $E=0$.
+This proves Theorem~\ref{th:struct}.
+
+\section{Two Fourier estimates}\label{sec:fourier}
+
+We use the Fourier transform with kernel $\exp(-2\pi i x\cdot y)$.
+Functions evaluated at radii are radial. All the arithmetic for this
+section is given in the appendix.
+
+\begin{lemma}\label{lem:fourier}
+There exist radial Schwartz functions $f_1,f_2$ on $\R^{16}$ with
+nonnegative Fourier transforms satisfying
+\begin{align*}
+ f_1(2)&>0,\quad f_1(r)\le0\quad(r^2\ge g),&
+ \widehat f_1(0)&>16(f_1(0)+4256 f_1(2)),\\
+ 0&<32 f_2(\sqrt2)< f_2(0),&
+ \widehat f_2(0)&>\sqrt{255}\,f_2(0),\\
+ f_2(\sqrt{2m})&\le0\quad (m=2,3,\ldots).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+With $s=4,3$ respectively, take $f_i(x)=e^{-s|x|^2/2}P(s|x|^2)$
+with $P$ of degree $49,57$ respectively. Define
+\[
+ B_j(u)=\sum_{l=0}^j\binom jl\frac{(-u)^l}{(8)_l},\qquad
+ P=\sum_j z_jB_j,\quad H=\sum_j(-1)^j z_jB_j .
+\]
+Here $(8)_l=(7+l)!/7!$, and Appendix~\ref{app:cert} specifies both
+integer lists $z_j$. The normalized Laguerre polynomials $B_j$ satisfy
+\[
+ \sum_{j\ge0}\binom{7+j}j B_j(u)v^j
+  =(1-v)^{-8}\exp\left(-\frac{uv}{1-v}\right).
+\]
+Multiply the right side by $e^{-u/2}$ with $u=s|x|^2$ and take the
+Gaussian Fourier transform for $v$ near zero. The result replaces $v$
+by $-v$ and $u$ by $4\pi^2|y|^2/s$, with prefactor $(2\pi/s)^8$.
+Comparison of coefficients gives
+\[
+ \widehat f_i(y)=(2\pi/s)^8 e^{-2\pi^2|y|^2/s}H(4\pi^2|y|^2/s).
+\]
+The checks in the appendix prove the stated signs and comparisons.
+\end{proof}
+
+Assume $L$ satisfies Theorem~\ref{th:main} and $\cov(L)\le16$.
+Using the gap and then Poisson summation on $L$ gives
+\[
+ f_1(0)+|S|f_1(2)\ \ge\ \sum_{x\in L} f_1(x)
+ =\frac{1}{\cov(L)}\sum_{\xi\in L^*}\widehat f_1(\xi)
+ \ \ge\ \frac{\widehat f_1(0)}{16}.
+\]
+Thus $|S|>4256$. Theorem~\ref{th:struct} shows that $L$ is even.
+
+For any full-rank even lattice $M$ let $r(M)$ denote the number of roots,
+that is, vectors of squared length two. Applying the same argument to
+$f_2$ gives
+\begin{equation}\label{eq:root}
+ \cov(M)(1+r(M)/32)>\sqrt{255}.
+\end{equation}
+In particular $\cov(L)^2>255$, since $L$ is rootless. This square is the
+determinant of an integral Gram matrix, so $\cov(L)=16$.
+
+\section{The equality lattice}\label{sec:eq}
+
+Suppose now that $L$ is even and rootless and $\cov(L)=16$.
+There exists an even lattice $M$ containing $L$ with index two.
+Indeed $L^*/L$ has order 256. If some element $z+L$ has order $2^a\ge8$,
+the class of $2^{a-1}z$ has order two and even squared norm, since
+$2^a|z|^2$ is integral. Otherwise the exponent is at most four, so the
+two-torsion space has dimension at least four over $\F_2$.
+On this space squared norm modulo one is additive with values in
+$\{0,1/2\}$ because twice each pairing is integral. On its kernel, of
+dimension at least three, squared norm modulo two is a quadratic form.
+It has a nonzero zero. If all nonzero values were one, its polar form
+would pair a fixed basis vector to one with each of two other basis
+vectors and also with their sum, a contradiction. Adjoin a representative
+of the resulting class to get $M$.
+
+Since $\cov(M)=8$, inequality~\eqref{eq:root} forces at least 32 roots.
+All lie in the same coset outside $L$. Two roots that are distinct up
+to sign have their sum and difference in $L$, both of squared length at
+least four. They must be orthogonal. Thus the roots are exactly a signed
+orthogonal frame, which we can take to be $\pm\sqrt2 e_i$ for
+$i=1,\ldots,16$.
+
+Consequently $\sqrt2\Z^{16}\subset M\subset\Z^{16}/\sqrt2$ by integrality,
+so $M=(C+2\Z^{16})/\sqrt2$ for a binary linear code $C$. Its size is
+$2^8/8=32$ by covolume. All weights are multiples of four by evenness,
+and weight four is absent because the frame accounts for all roots.
+The sum of the 31 nonzero weights lies between $31\cdot8$ and $16\cdot16$,
+and is a multiple of 16 since a nontrivial coordinate is one on 16 words.
+Hence it equals 256. The weights besides eight must be either a single
+sixteen or two twelves.
+
+Let the generator matrix have columns in $\F_2^5$ and denote by $w(a)$
+the weight of the codeword indexed by $a\in\F_2^5$. Character inversion
+gives the multiplicity of a column $u$ as
+\[
+ \frac1{32}\sum_{a\in\F_2^5}(16-2w(a))(-1)^{a\cdot u}.
+\]
+Two words of weight twelve would give multiplicity $1/2$ whenever
+their characters have opposite signs. Thus there is one word of weight
+sixteen, indexed by some $a_0$. Each column in $a_0\cdot u=1$ occurs
+once, and the others are absent. After a basis change and a coordinate
+permutation, $C$ consists of the evaluations of all affine linear
+functions on $\F_2^4$.
+
+The homomorphism $M\to M/L=\F_2$ takes the value one on each
+$\sqrt2 e_i$. Its value on $c/\sqrt2$ with $c\in C$ represented by
+zeros and ones is linear in $c$ over $\F_2$. Indeed binary addition
+introduces a correction of $\sqrt2$ times the intersection vector,
+whose coordinate sum is even because $C$ is doubly even. Any linear
+functional on $C$ is a dot product with a binary vector. Changing
+coordinate signs at its support preserves $M$ and cancels that
+functional. Thus $L$ is isometric to
+\begin{equation}\label{eq:bw}
+ \sqrt2\bigcup_{c\in C}(D_{16}+c/2),\qquad
+ D_{16}=\{z\in\Z^{16}:\sum_i z_i\in2\Z\}.
+\end{equation}
+This is the Barnes--Wall construction. Conversely the right side is a
+lattice by the even intersections just used. Its covolume is
+$2^8\cdot2/32=16$. The three possible weights $0,8,16$ show that the
+lattice is even and has minimum squared length four. This proves
+attainment and completes Theorem~\ref{th:main}.
+
+\section{Shortening the gap}
+
+We give details for Corollary~\ref{cor:robust}. The shell $S$ in
+\eqref{eq:bw} has $480+30\cdot128=4320$ vectors. The first term comes
+from the roots of $D_{16}$ before scaling. Each word of weight eight
+allows 128 choices of half-integral signs of the required parity.
+All inner products are integral, so $D$ vanishes on the normalized
+off-diagonal entries by the length condition. The expansion of $D$
+in Section~\ref{sec:harm} gives $Z=\ell(2160-\ell)/3072=0$, so
+$H_2=H_4=H_6=0$. Hence averages over the unit vectors $S/2$ agree with sphere
+averages for polynomials of degree at most four, by harmonic decomposition
+and antipodality.
+
+It follows that \eqref{eq:bw} is a strict local minimum of covolume
+modulo isometries among lattices of minimum squared length at least four.
+Indeed suppose linear deformations $T_i\to I$ preserved the minimum
+separation and had $|\det T_i|\le1$ with $T_i^\top T_i\ne I$.
+Normalize $T_i^\top T_i-I$ to Frobenius norm one and pass to a limit
+$A$. The determinant condition implies $\Tr(A)\le0$ by first-order
+expansion. But $u^\top A u\ge0$ on $S/2$. Its average is $\Tr(A)/16$,
+so it vanishes there. The square then has zero sphere average,
+forcing $A=0$, a contradiction.
+
+If the corollary failed, a sequence violating it for $\epsilon\to0$
+would have covolumes bounded above by 16 and below by the volume of a
+unit ball. Mahler compactness, after rescaling to covolume one, gives a
+subsequence with convergent bases, whose unscaled limit remains a basis.
+Tracking each integer combination of basis vectors gives a limit lattice
+satisfying the exact gap. By Theorem~\ref{th:main} it must be
+\eqref{eq:bw} up to isometry. The basis deformations just considered give
+the contradiction.
+
+
+\appendix
+\section{Small polynomial comparisons}\label{app:graph}
+
+Here are finite verification details for Sections~\ref{sec:harm}--6.
+All of the univariate polynomials in this appendix have degree at most
+six. For a strict positivity check on $[l,r]$ one can evaluate at $l$
+and use Sturm's rule to check that there are no roots on the interval.
+For clarity, the sequence starts with $p,p'$ and continues by negating
+each successive remainder until zero, omitting the zero polynomial.
+Compare sign changes after dropping zero entries at each endpoint.
+The following tests all have positive left values and zero difference
+of variation counts.
+
+\begin{itemize}
+\item[$\bullet$] At $t=0,1,2$ simply substitute in
+\eqref{eq:D}--\eqref{eq:round}. On $[0,39/40]$ set $w=1/2$ and
+$m=1$. On $[39/40,41/40]$ take in turn $m=1,\ldots,15$ and
+$w=1/(2m)$. Write $b=w-W(t)$. Test
+\[
+ 0.00044 b-0.0001(t-1)(m-1)-D(t/4),\quad
+ 2.06 b-e,\quad 0.0085 b-(t^3-t)^2/36,\quad b/4-h
+\]
+where $(e,h)$ are $(1,1/9)$ on the first interval and $(0,1/1600)$
+on the second. These tests also imply $b\ge0$. At an exceptional
+point the formula for the case being tested may extend past its domain.
+The actual value uses the appropriate case above.
+\item[$\bullet$] For \eqref{eq:link} test $J(s)+6/25-243/1190$
+on $[-1/120,1/120]$.
+\item[$\bullet$] For each $j$ in (4.4), expand $L$ by taking out the
+highest-degree multiple of $P_i$ successively for $i=6,4,2,0$.
+Check $b_0,q,r,R(1)-r>0$ and test $r-R(s)$ on $[0,41/160]$.
+\end{itemize}
+
+For the first four columns of (4.4), in order take
+\[
+ (m,d)=(1,48),(26,194),(98,216),(180,220).
+\]
+Check $C>d$ and $(C-d)^2>H+I/m$ with the corresponding $j$.
+For the remaining eight columns the quadratic in $m$ has coefficients
+$A=(C-t)^2-H$, $B=2b(C-t)-I$, $b^2$ in descending order.
+Check $C>t$, $A>0$ and either $B\ge0$ or $B^2<4Ab^2$.
+To compute the bound for $\phi$, take $t_0=50$ and let
+$t_1,\ldots,t_8$ be the eight thresholds. Put
+$d_i=(\phi(t_{i+1})-\phi(t_i))/(t_{i+1}-t_i)$ for $i=0,\ldots,7$
+and $d_8=0$. With $b_i$ the eight tabulated bounds the sum
+$\sum_{i=1}^8(d_i-d_{i-1})b_i$ lies between 28.46 and 28.47.
+
+The accompanying file \texttt{angle\_cross.py} performs these checks
+using symbolic polynomials. A second implementation
+\texttt{angle\_check.py} uses rational Bernstein bounds and enumerates
+subset sizes directly. It gets slightly tighter constants in the
+growth and frame steps. The proof above uses only the shorter tables.
+
+\section{Integer checks for the two Fourier functions}\label{app:cert}
+
+The listing specifies both coefficient lists and checks all polynomial
+inequalities in Lemma~\ref{lem:fourier}. It needs only Python 3.8 or
+later with assertions enabled. The lists were found by numerical search.
+The proof uses their exact integer values.
+
+For each list of length $d+1$, the arrays $p,h$ are the monomial
+coefficients of $P,H$, in increasing order and multiplied by $(8)_d$.
+To verify nonnegativity on the positive ray, substitute $x=64u/(1-u)$
+and clear the denominator $(1-u)^d$. For coefficients $h_i$ the
+resulting degree-$d$ Bernstein coefficients multiplied by $d!$ are
+$64^i h_i i!(d-i)!$. The procedure \texttt{positive} bisects by the
+de Casteljau recurrence. At row $i$ its entries represent $2^i$ times
+the iterated averages. Multiplication by $2^{d-i}$ gives a common
+positive scale on each child. The recursion ends when every coefficient
+on an interval is nonnegative.
+
+For $f_1$ this gives 102 intervals for $H$ and 85 for $-P((119+x)/5)$.
+For $f_2$ the test gives 128 intervals for $H$. Direct substitution
+checks $P(6m)$ for $2\le m<256$, and all Taylor coefficients at
+1536 are nonpositive. The exponential lower bounds use truncated
+Taylor sums with positive terms. For $\pi$ we use Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and the alternating series.
+All comparisons in the graph argument can be checked directly by
+rational arithmetic.
+
+\clearpage
+\noindent{\large\sffamily\bfseries\color{ink}Reproduction listing}\hfill
+{\small\texttt{angle\_fourier.py}}\par
+\VerbatimInput[fontsize=\footnotesize,baselinestretch=0.93]{angle_fourier.py}
+\end{document}

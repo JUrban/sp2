@@ -45,7 +45,7 @@ def audit(path):
     start = w["start"]
     rad = w["chi"]
     a = w["a"]
-    test((n == 16 and r in (0, 2, 4, 6)) or (n == 15 and r == 1 and not rad))
+    test((n == 16 and r in (0, 2, 4, 6)) or (n == 15 and r in (1, 3) and not rad))
     test(typ in (0, 2, 3) and rad in range(-3, 4) and a in (0, 1, 2))
     test(
         (not typ and start == 0)

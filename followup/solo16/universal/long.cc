@@ -1,0 +1,143 @@
+// Integer Bernstein test for short neighbors with a long opposite edge.
+#include "uinterval.h"
+namespace {
+using Z=int64_t;
+using Wide=__int128_t;
+using V=vector<Z>;
+using Box=array<I,3>;
+// Endpoints of the actual dyadic subdivision, enclosed separately.
+struct Span{
+    I l,h;
+    I range()const{return I(l.l,h.h);}
+};
+using Intervals=array<Span,3>;
+struct Clear{
+    I T,eps,sigma;
+    Pieces H;
+    int dims[3],size;
+    Z scale;
+    long long n=0,signedbox=0,clipped=0,priced=0;
+    int maxdepth=0;
+    double start=clock()/double(CLOCKS_PER_SEC);
+    explicit Clear(Reader &a):T(a.range()),eps(a.range()),sigma(a.range()),H(a){}
+    void show(){
+        printf("Nodes %lld direct %lld constrained %lld charged %lld maxdepth %d seconds %.2f\n",n,signedbox,clipped,priced,maxdepth,clock()/double(CLOCKS_PER_SEC)-start);
+        fflush(stdout);
+    }
+    Z price(const Intervals &zbox) const {
+        Box b;
+        for(int i=0;i<3;i++)b[i]=zbox[i].range();
+        I r=square(b[0]),s=square(b[1]),a=(r+s-I(2))/eps;
+        if(a.l>=1)return 0;
+        I d=r+s-I(2)*b[0]*b[1]*b[2];
+        if(d.h<T.l)return 0;
+        d.l=max(d.l,T.l);
+        I g=(I(2)+eps-d*I(.5))/(I(1)-square(eps)/T);
+        I q=I(1)/I(15),v=vmax(I(1)-g,I(.5)-I(7)*q*g);
+        for(int i:{25,33,40,50,75,100,200,400}){
+            I b=I(i)/I(100),b2=square(b);
+            v=vmax(v,(q+b2-g*((I(1)-I(2)*b)*q+b2))/square(I(1)+b));
+        }
+        double t=min(1.,v.l);
+        if(t<=0||a.h>=1)return 0;
+        I h=H.eval(J(d)).b*expneg(sigma*d*I(.5));
+        need(h.ok()&&v.ok()&&a.ok());
+        I w=I(2)*I(t)*(I(1)-square(a));
+        if(w.l<=0||h.h>=0)return 0;
+        double z=(w*(-h)*I(double(scale))).l;
+        need(isfinite(z)&&z>=0);
+        return (Z)floor(min(z,double(Z(1)<<59)));
+    }
+    // Prove f>=0 wherever phi>=0, with lower coefficients f and upper coefficients phi.
+    bool constrained(const V &f,const V &phi,Z credit) const{
+        Z num=0,den=1;
+        for(int i=0;i<size;i++){
+            Z a=f[i]+credit;
+            if(a>=0)continue;
+            if(phi[i]>=0)return false;
+            if(Wide(-a)*den>Wide(num)*(-phi[i])){
+                num=-a;den=-phi[i];
+            }
+        }
+        for(int i=0;i<size;i++)if(phi[i]>0 && Wide(f[i]+credit)*den<Wide(num)*phi[i])return false;
+        return true;
+    }
+    void split(const V &a,V &l,V &u,int axis,bool ceil)const{
+        int d=dims[axis],stride=1;
+        for(int j=axis+1;j<3;j++)stride*=dims[j];
+        V t(d*stride);
+        for(int h=0;h<size;h+=d*stride){
+            copy_n(a.data()+h,d*stride,t.data());
+            for(int j=0;j<d;j++){
+                int m=(d-1-j)*stride;
+                copy_n(t.data(),stride,l.data()+h+j*stride);
+                copy_n(t.data()+m,stride,u.data()+h+m);
+                for(int i=0;i<m;i++)t[i]=(t[i]+t[i+stride]+Z(ceil))>>1;
+            }
+        }
+    }
+    void visit(const V &f,const V &phi,Intervals b,int depth=0){
+        if(++n%100000==0)show();
+        maxdepth=max(depth,maxdepth);
+        if(*min_element(f.begin(),f.end())>=0){signedbox++;return;}
+        if(constrained(f,phi,0)){clipped++;return;}
+        Z credit=price(b);
+        if(credit&&constrained(f,phi,credit)){priced++;return;}
+        if(depth>=90){
+            show();
+            printf("Unresolved credit %lld\n",(long long)credit);
+            for(auto x:b)printf("%.17g %.17g\n",x.l.l,x.h.h);
+            throw runtime_error("unresolved");
+        }
+        int axis=-1;
+        double score=-1;
+        for(int j=2,s=1;j>=0;s*=dims[j],j--){
+            int d=dims[j];
+            Z diff=0;
+            for(int k=0;k<size;k+=s*d)for(int l=0;l<(d-1)*s;l++){
+                diff=max(diff,abs(f[k+l+s]-f[k+l]));
+            }
+            double v=diff*double(d);
+            if(v>score){axis=j;score=v;}
+        }
+        if(depth%13==12)axis=(depth/13)%3;
+        V a(size),c(size),p(size),q(size);
+        split(f,a,c,axis,false);
+        split(phi,p,q,axis,true);
+        Span z=b[axis];I m=(z.l+z.h)*I(.5);
+        b[axis].h=m;visit(a,p,b,depth+1);
+        b[axis]=Span{m,z.h};visit(c,q,b,depth+1);
+    }
+    void run(Reader &a,int ncase){
+        need(ncase>0&&ncase<=500);
+        for(int h=0;h<ncase;h++){
+            size=1;
+            for(int &d:dims){d=a.integer();need(d>=2&&d<=120);size*=d;}
+            int e=a.integer();need(e>=32&&e<60);scale=Z(1)<<e;
+            Intervals b;
+            for(Span &x:b){x.l=a.range();x.h=a.range();need(x.range().ok());}
+            V f(size),phi(size);
+            for(V *p:{&f,&phi}){
+                need(fread(p->data(),sizeof(Z),size,a.f)==size_t(size));
+                for(Z q:*p)need(q>-(Z(1)<<60)&&q<(Z(1)<<60));
+            }
+            visit(f,phi,b);
+            printf("Long piece %d ",h);show();
+        }
+        a.finish();
+        need(fetestexcept(FE_INVALID|FE_DIVBYZERO|FE_OVERFLOW)==0,"floating point exception");
+        printf("Certified long-edge domain\n");
+    }
+};
+}
+int main(int argc,char**argv){
+    try{
+        need(argc==2);
+        need(fegetround()==FE_TONEAREST);
+        volatile double low=numeric_limits<double>::denorm_min();
+        need(low>0 && low+low==up(low),"requires gradual underflow");
+        feclearexcept(FE_ALL_EXCEPT);
+        Reader a(argv[1]);int ncase=a.integer();Clear b(a);
+        b.run(a,ncase);
+    }catch(const exception &e){fprintf(stderr,"FAIL %s\n",e.what());return 1;}
+}

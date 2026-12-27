@@ -6,7 +6,7 @@ from pathlib import Path
 from even_check import need, polynomials, positive_ray, evaluate
 from angle_check import add, lin, sq, Y, D
 
-GOALS={'lines':-2150,'energy':6,'defects':14400,'excess':1250}
+GOALS={'lines':-2150,'energy':6,'defects':14300,'excess':1200}
 LIMIT=Q(4,3)
 
 def mul(a,b):

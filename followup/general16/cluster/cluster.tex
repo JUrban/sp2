@@ -94,7 +94,7 @@ The partners form a regular simplex on projection to $v^\perp$.
 In a set satisfying \eqref{rule} there are at most sixteen
 choices of $v$ attaining equality in \eqref{sum} for some
 $9\le k\le16$. In fact these vectors $v$ are linearly independent.
-At most twenty choices of $v$ admit $9\le k\le16$ and partners
+At most eighteen choices of $v$ admit $9\le k\le16$ and partners
 with
 \begin{equation}\label{near}
       \sum_{i=1}^k -v\cdot x_i\ge4r_k-10^{-10}.
@@ -194,7 +194,9 @@ This proves the first assertion.
 Take $h=10^{-4}$ and witnesses for \eqref{near}.
 We prove the same assertions about the products of $v,z$
 and of the partners with $z$. The short comparisons in this
-section and the next are verified in \code{check.py}.
+section and the next are verified in \code{check.py}. An independent
+calculation in \code{cross.py} checks this section and gives a
+stronger component bound in Section~5.
 
 If $v\cdot z\le-1.79$, apply \eqref{quant} twice.
 For $(k,m)\ne(l,n)$, $m\in\mc_k$, $n\in\mc_l$,
@@ -309,8 +311,85 @@ also in $a_k=4r/k$. Thus both stars are impossible.
 
 It follows that each singular component uses at least four
 dimensions and adds just one to the number of directions
-beyond its rank. The total is at most $16+4=20$, completing
-the proof of Theorem~\ref{main}.
+beyond its rank. The total is at most $16+4=20$, a preliminary
+bound on the number of directions.
+
+\section{A sharper test by summing the partners}
+
+We can in fact exclude every singular component of order $b\le6$.
+This will complete the proof since a singular component then
+uses at least six dimensions, so there are at most two of them.
+
+For the directions $v_i$ in such a component take
+$c_i>0$ with $\sum_i c_i v_i=0$. These exist by the
+Perron--Frobenius theorem applied to the matrix of negative
+products. Write $X_i$ for the sum of the $k$ partners chosen
+at $v_i$, and $\theta=4r$. The integer matrix $L$ on the edges
+has a second interpretation. For $i\ne j$,
+\[
+                 X_i\cdot v_j=L_{ij}.
+\]
+This follows from \eqref{quant} and the separation of levels
+on the edges, and from $B=M=0$ on nonedges. Taking products
+with the dependence relation therefore gives
+\[
+  (Lc)_i=(\theta-e_i)c_i,\qquad
+  e_i=\theta+X_i\cdot v_i\in[0,10^{-10}].
+\]
+Some $e_i$ must be strictly positive by the exact equality
+case. Multiplying by the positive Perron vector of $L$ shows
+that its largest eigenvalue $\lambda$ satisfies
+\begin{equation}\label{root}
+           \theta-10^{-10}\le\lambda<\theta.
+\end{equation}
+This recovers the small error of the original sum, without
+taking its square root.
+
+For a bipartite graph the eigenvalues come in opposite pairs,
+apart from a possible extra zero. Put $D(x)=\det(xI-L)$.
+Since $\theta^2=16K_k$ is integral,
+$D(\theta)/\theta^{b\bmod 2}$ is a positive integer.
+Pairing the eigenvalues gives the upper bound
+\[
+       2\cdot10^{-10}\theta^{2\lfloor b/2\rfloor-1}<1.
+\]
+Thus the graph is nonbipartite. The bound on the number of edges
+from Section~4 still gives at most $b$ edges for $b\le6$.
+There is just one cycle and it is odd. Using the zero trace
+and the arithmetic-geometric mean inequality for the other
+$b-1$ factors, \eqref{root} gives
+\begin{equation}\label{tiny}
+  0<D(\theta)\le10^{-10}
+              \left(\frac{48b}{b-1}\right)^{b-1}.
+\end{equation}
+
+Here are full details of the last finite test in \code{cross.py}.
+Start with an odd cycle of length $t\le b$, then append vertices
+one at a time by a single edge to any previous vertex, to reach
+$b\in\{3,4,5,6\}$. This includes every possible graph up to
+relabelling. Generate edge weights $m\in\mc_k$ with
+$m+h\ge1.79\lfloor10^{13}r\rfloor/10^{13}$. Require
+\[
+      2\sum m\le b\theta,\qquad
+      \sum_i\left(\sum_j L_{ij}\right)^2<b\theta^2.
+\]
+Both tests follow by applying the operator to the all-ones vector.
+To evaluate $D$ let
+\[
+      P_G(x)=\sum_J x^{|V(G)|-2|J|}
+                                   \prod_{e\in J}(-m_e^2),
+\]
+where $J$ runs over matchings, including the empty matching.
+If $C$ denotes the cycle, then
+\[
+      D(x)=P_G(x)-2\left(\prod_{e\in C}m_e\right)P_{G-V(C)}(x)
+\]
+by expanding the determinant into permutations. At $\theta$ reduce
+even powers exactly, then enclose the one remaining radical
+between consecutive multiples of $10^{-13}$. For every assignment
+the upper endpoint is nonpositive or the lower endpoint exceeds
+the right side of \eqref{tiny}. This excludes the last cases and
+proves Theorem~\ref{main}.
 
 \end{document}
 

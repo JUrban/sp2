@@ -62,7 +62,7 @@ class Search:
         for cut in cuts:ix&=((Y[2:]-cut)*(Y[:-2]-cut)>0)
         ix=np.nonzero(ix)[0]+1
         x=Y[ix].copy()
-        step=Y[ix+1]-x
+        step=np.minimum(Y[ix+1]-x,x-Y[ix-1])
         if not len(x):return x,x
         for i in range(6):
             lo,mid,hi=val(np.r_[x-step,x,x+step]).reshape((3,len(x)))
@@ -124,7 +124,9 @@ class Search:
             def val(t):
                 A,b=self.angles(t,np.full(len(t),m))
                 return A@z-b
-            x,err=self.peaks(val,np.linspace(1-self.delta if m>1 else 0.,1+self.delta,151),[])
+            lo,hi=1-self.delta if m>1 else 0.,1+self.delta
+            mesh=np.linspace(0,np.pi/2,251)
+            x,err=self.peaks(val,lo+(hi-lo)*np.sin(mesh)**2,[])
             t=x[err>GUARD[self.mode]*.025]
             extra_t.extend(t)
             extra_m.extend([m]*len(t))

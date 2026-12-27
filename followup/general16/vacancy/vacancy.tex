@@ -1,0 +1,875 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Sharp local volume with arbitrary vacancies in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}VACANCIES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\dd}{D_{16}^{+}}
+\newcommand{\ee}{E_8\oplus E_8}
+\newcommand{\oneset}[1]{\mathbf1_{#1}}
+\newcommand{\AM}{\mathcal M}
+\newcommand{\rad}{\sqrt3}
+\newcommand{\av}{\overline}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\defH}{\mathcal D}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Sharp local volume with arbitrary vacancies\\[3pt]
+  in dimension sixteen\par}
+  \vspace{9pt}
+  {\small\sffamily\color{leaf} SPHERE PACKING \quad / \quad LOCAL GEOMETRY
+  \quad / \quad VOLUME ALLOCATION}
+\end{center}
+
+\begin{abstract}
+Let $Y$ be an arbitrary packing of unit balls. At a selected center,
+require just that all nearby centers lie sufficiently close to sites
+of one copy of $D_{16}^+$ or $E_8\oplus E_8$. The choice may vary
+with the center. Any number of sites may be vacant. We can assign
+volume sixteen to each selected center within distance $\sqrt3$,
+with disjoint assignments, retaining all unit balls. There is a
+positive gain for missing or stretched contacts. The new steps are
+a lower bound on coverage in a vacant lattice cell, a way to make
+local volume transfers independent of the ambient lattice in full
+regions, and an averaging argument charging inconsistencies to
+defects. The proof uses two earlier research drafts on integral
+stars and contact stresses. It gives a conditional sharp result.
+General optimality remains open.
+\end{abstract}
+
+\section{Statement}\label{statement}
+
+We use Euclidean distance in $\R^{16}$, closed balls $B_t(x)$,
+$U_t(A)=\bigcup_{x\in A}B_t(x)$, $R=\sqrt3$, and $V=\pi^8/8!$.
+Let $Y$ have separation at least two. Write
+\[
+  D_n=\{z\in\Z^n:\textstyle\sum_i z_i\in2\Z\},\qquad
+  D_n^+=D_n\cup(\tfrac12\ones+D_n),\qquad E_8=D_8^+ .
+\]
+An \emph{ambient lattice} is any isometric copy $M$ of $\dd$ or
+$\ee$, including an arbitrary translation. We use the following
+test at $x\in Y$ for parameters $L$ and $\eta$,
+\begin{equation}\label{test}
+     \exists\, M\quad \dist(y,M)\le\eta
+          \qquad(y\in Y\cap B_L(x)).
+\end{equation}
+Only this direction of approximation is required. In particular
+one need not match a prescribed list of occupied sites.
+
+For $S\subseteq Y$ put
+\[
+ N_x(S)=\{y\in S:0<|x-y|\le2.1\},\qquad
+ d_x(S)=4320-\#N_x(S),\qquad
+ b_x=\sum_{y\in N_x(Y)}(|x-y|^2-4).
+\]
+For sufficiently small $\eta$ and $L\ge3$ the test implies
+$d_x(S)\ge0$ for every $S$, as proved below.
+\begin{theorem}\label{main}
+There are absolute constants $L,C<\infty$ and $\eta,\beta>0$ with
+the following property. For any finite $S\subset Y$ each of whose
+members passes \eqref{test},
+\begin{equation}\label{mainvol}
+ \vol\big(U_R(S)\setminus U_1(Y\setminus S)\big)
+ \ \ge\ 16\# S+\sum_{x\in S}
+       \left(\beta d_x(S)+b_x/135-Cb_x^2\right).
+\end{equation}
+The constants may be chosen so $b_x/135-Cb_x^2\ge b_x/136$.
+\end{theorem}
+
+Consequently any collection $G$ of passing sites, finite or infinite,
+can receive disjoint measurable regions inside their respective
+$B_R(x)$ of volumes at least
+\[
+             16+\beta d_x(G)+b_x/135-C b_x^2.
+\]
+They retain their own unit balls and avoid all other unit balls up
+to null sets. In particular if every site passes, the upper density
+is at most $V/16$, and among periodic examples equality requires
+a full packing in the sense defined below. The constant sixteen
+and the first-order coefficient $1/135$ are sharp. We give the
+details in \Sec{end}. The parameters in Theorem~\ref{main} are
+existential. They need not be useful numerically.
+
+\subsection{Plan}
+
+In a single ambient lattice, every occupied site accounts for its
+own cell and is adjacent to 480 vacancies. Each of these vacancies
+must contribute at least $1/32$ per incident occupied site, giving
+$1+480/32=16$. The exact calculation in \Sec{vac} gives extra
+volume whenever a vacancy has between one and 31 occupied neighbors.
+We show in \Sec{static} how every deficient star pays for itself
+from this surplus or from a cell with no occupied neighbor.
+
+This local count is sensitive to the choice of lattice. A volume
+comparison that depends only on the point set can instead start
+with its truncated Voronoi cells, at the cost of transfers between
+nearby centers. Different choices of the ambient lattice may give
+different transfers. In a full region we can correct those differences
+by sums of circulations around triangles. This has zero effect on
+the balance at each center. A large averaging window then costs
+arbitrarily little per deficient star, even if deficiencies are
+very rare. Finally, to compare the rounded and actual positions we
+use the strain calculation of \cite{strain} only in regions of full
+stars. Elsewhere continuity suffices.
+
+\subsection{Facts from the earlier work}\label{prior}
+
+A site is \emph{full} if it has exactly 4320 contact vectors, with
+pairwise integral inner products. Here a
+contact has length two. Let $\X$ be the class of nonempty packings
+in which every site is full. We use the following results from
+\cite{stars}.
+\begin{enumerate}
+\item Every integral contact star has at most 4320 members. At
+equality it is antipodal, spans the space and is infinitesimally
+jammed. These are among Theorems 1 and 2.
+\item Every $X\in\X$ lies in an ambient lattice. It is periodic
+with number density $1/16$, and covers at radius $R$. In every
+ambient lattice containing it, every vacant site has 32 occupied
+root neighbors. Here a root is a difference vector of squared
+length two. See Theorems 3 and 9 and Sections 7.1 and 12.1.
+For the assertion about every choice of lattice, one can also
+count the $480$ incident vacancies per center against the bound
+of 32 below, modulo periods of $X$.
+\item If all sites in the closed ball of radius $r\ge\sqrt{22}$ about
+a site are full, the sites there coincide with a unique $X\in\X$
+restricted to that ball. With the center taken to be zero, the sites
+of $X$ through radius $\sqrt8$ generate $\Z X$ and determine $X$.
+See Theorems 5 and 6 and Section 10. Consequently, if the full patch
+lies in $M$, this $X$ is contained in $M$.
+\end{enumerate}
+There are only finitely many pointed members of $\X$ up to isometry,
+by determination and the finite number of possible distance matrices
+within the determining radius. For a fixed $X$ there are only
+finitely many $M$ containing it. With zero a site, each lies
+between $\Z X$ and its dual since the sites span and $M$ is integral.
+All bounds below over such pairs are therefore uniform.
+
+\section{The occupied part of a vacant cell}\label{vac}
+
+Both ambient lattices are even integral of covolume one, as seen
+directly from their definitions. Each has 480 roots. For $\dd$
+these are $\pm e_i\pm e_j$ with $i<j$. For $E_8$ the analogous
+112 are joined by 128 half-sign vectors with an even number of minus
+signs. In $\ee$ each root lies in one factor. In both lattices the
+symmetries fixing a site are transitive on its root neighbors.
+Use permutations, even sign changes and exchange of factors.
+In $E_8$ also use reflection in $\tfrac12\ones$, which preserves
+the lattice by integrality and takes $e_1+e_2$ to a half-sign root.
+
+Take the origin at a lattice site and let $Q$ be its Voronoi cell.
+It is centrally symmetric, of volume one and contained in $B_{\sqrt2}(0)$.
+For the last assertion, in each block of $n=8$ or 16 coordinates
+take the better of integer or half-integer rounding as judged
+by the sum of absolute errors. The resulting errors $a_i$ have
+sum at most $n/4$ and maximum $h\le1/2$. Correcting parity if
+necessary at a largest error gives squared distance at most
+$1+(n/4-2)h\le n/8$. This is the covering argument of
+\cite[Section 12.1]{stars}.
+
+\begin{lemma}\label{tail}
+For either ambient lattice,
+\[
+     \vol\{w\in Q: |w|^2>31/20\}<1/100.
+\]
+\end{lemma}
+\begin{proof}
+A point uniformly distributed modulo the lattice has squared distance
+to it distributed as $|w|^2$ for uniform $w\in Q$. Sample uniformly
+modulo $2\Z^n$ in a block. Write the coordinates using nearest
+integers with independent uniform remainders in $[-1/2,1/2]$.
+Indeed the parity of each nearest integer is fair and independent
+of these remainders. Put $t_i$ equal to twice the absolute remainder.
+The $t_i$ are independent uniform on $[0,1]$. Let $p,q$ indicate
+that the nearest integer or nearest half-integer vector, respectively,
+needs a parity correction. They are independent fair bits independent
+of the $t_i$, since the two parities differ by the parity of the
+number of negative remainders.
+
+Four times the squared distance to $D_n^+$ is
+\begin{equation}\label{cost}
+ \min\left\{
+   \sum_i t_i^2 + 4p(1-\max_i t_i),\
+   \sum_i(1-t_i)^2+4q\min_i t_i
+       \right\}.
+\end{equation}
+Indeed correction changes one largest absolute rounding error to
+its complement. For $\ee$ add the results for two independent
+blocks.
+
+We detail the finite integer calculation. Put $B=64$ and bin the
+$t_i$ into intervals $[i/B,(i+1)/B]$, $0\le i<B$, ignoring endpoints.
+For $c$ coordinates in bin $i$ take upper costs, in units of $B^{-2}$,
+\[
+     X=c(i+1)^2,\qquad Y=c(B-i)^2.
+\]
+If $p=1$ in the last occupied bin, replace one $(i+1)^2$ by
+$(2B-i)^2$. If $q=1$ in the first occupied bin, replace one $(B-i)^2$
+by $(B+1+i)^2$. These bound the corrected terms $(2-t)^2$ and
+$(1+t)^2$. Replace each bin total by its ceiling after division by
+$B$, so the new unit is $1/B$.
+
+Starting with one empty tuple, process bins in increasing order. For
+each number $j$ already placed, in decreasing order, insert $c$ in
+the current bin for $1\le c\le n-j$. Add the two rounded costs,
+multiplying each previous count by $\binom{j+c}{c}$ for the choice
+of positions. First and last corrections use $j=0$ and $j+c=n$,
+respectively. Retain the old counts for $c=0$. Group equal states
+by $j$ and the two cumulative costs. The minimum of the two costs
+at $j=n$ gives a histogram. Sum it over the four parity choices.
+Convolve this histogram with itself in the two-block case. The counts
+above $4B\cdot31/20$ are
+\[
+\begin{array}{c|r|c}
+ &\text{upper count}&\text{denominator}\\\hline
+ \dd &773134681445826605844068676 &4\cdot64^{16}\\
+ \ee &10798717589502927640134291000 &16\cdot64^{16}.
+\end{array}
+\]
+Both fractions are less than $1/100$. The programs \code{tail.cc}
+and \code{check.py} implement these recurrences. Each state count
+prior to combining blocks is bounded by $64^{16}$, and the two
+indices are at most $19B$ since each ordinary term costs at most
+$B$ and at most one term per sum can cost up to $4B$. The separate \code{independent.py} repeats
+the inequalities with 72 bins, rounding each term up before
+addition.
+\end{proof}
+Call $A\subseteq O\subseteq M$ two sets of occupied sites, where
+$O$ has separation at least two. Think of $A$ as the sites whose
+radius-$R$ balls are available, and the sites of $O\setminus A$
+as retaining their unit balls. Set
+\[
+      W(A,O)=U_R(A)\setminus U_1(O\setminus A).
+\]
+A vacancy is a lattice site $p\notin A$. Write $k_p$ for the number
+of its root neighbors in $A$. At such a site the incident roots
+$r_i$ from $p$ to $A$ have pairwise nonpositive products by
+separation. Any $k$ of them of rank $m$ satisfy $k\le2m$. Indeed,
+for the Gram matrix $H$ of the \emph{unit} vectors,
+\[
+  k^2/m\le\Tr H^2\le k-\sum_{i\ne j}H_{ij}\le 2k.
+\]
+At $k=32$ the vectors therefore form a signed orthogonal frame,
+since all off-diagonal entries are $0$ or $-1$ and the sum of the
+vectors is zero.
+
+\begin{lemma}\label{cap}
+For a vacancy with $k=k_p>0$ the available volume in its cell satisfies
+\[
+  \vol\big((p+Q)\cap W(A,O)\big)\ \ge\
+       k/32+\tfrac1{100}\,[k<32].
+\]
+At an occupied site $x\in A$ its entire lattice cell is available
+up to a null set.
+\end{lemma}
+\begin{proof}
+A point strictly within a unit ball of a site in $O$ has nearest
+lattice site either that site itself or one of its root neighbors,
+by the triangle inequality. This and $Q\subset B_{\sqrt2}(0)$
+prove the occupied assertion. At a vacancy under consideration
+$p\notin O$ by separation. At most $32-k$ other root neighbors
+can belong to $O$. Each such unit ball removes at most $V/480$
+from the cell, since the 480 neighboring lattice cells cut equal
+volumes out of a unit ball by root transitivity. We use $V/480<1/2000$.
+
+For $k=32$ choose the signed frame root maximizing $r_i\cdot w$,
+where $w\in Q$. The maximum is at least $|w|/\sqrt8$. Thus
+$\min_i|w-r_i|^2\le 2+|w|^2-2|w|/\sqrt8\le3$.
+
+Let $1\le k\le31$. On $|w|^2\le31/20$ it suffices to have
+$r_i\cdot w\ge11/40$ for some $i$. Use uniform $w\in Q$.
+For $k\le15$ choose $\lceil k/2\rceil$ independent roots among them.
+Their products with $w$ taken modulo one are jointly uniform on
+the corresponding torus. Indeed the map descends to the lattice
+quotient by integrality and is onto by linear independence, so
+the image of uniform measure is translation invariant. The chance
+that all the chosen products have absolute value below $11/40$ is
+therefore at most $(11/20)^{\lceil k/2\rceil}$. Apply
+\Lem{tail} and central symmetry. The covered fraction of the
+cell before removing unit balls is at least
+\begin{equation}\label{low}
+           \tfrac12\left(1-(11/20)^{\lceil k/2\rceil}-1/100\right).
+\end{equation}
+
+For $16\le k\le31$ compare Lebesgue volume on $|w|^2\le31/20$
+to the centered Gaussian with covariance $\tfrac18 I$. On this
+ball the reciprocal of the Gaussian density is at most
+$(\pi/4)^8\exp(31/5)<80$. For the Gaussian, all products with
+the $r_i$ have standard deviation $1/2$ and their covariances
+off the diagonal are nonpositive. Thus the probability that
+all products are below $11/40$ is at most $\Phi(11/20)^k$,
+where $\Phi$ denotes the standard normal distribution function.
+
+For completeness, interpolate the covariance of the list of
+products linearly to its diagonal part. For a test function that
+is a product of smooth nonnegative decreasing cutoffs with bounded
+derivatives, differentiation of the expectation gives one half
+the sum of entries of the covariance derivative times the expected
+corresponding second partial derivatives. This follows by
+differentiating a nonsingular Gaussian density and integrating by
+parts twice, since its covariance derivative in a direction $B$
+is $\tfrac12\sum B_{ij}\partial_i\partial_j$ applied to the density.
+Only mixed partials occur here and all terms are nonnegative.
+Continuity handles a singular endpoint. Approximate the threshold
+indicators and take limits using the continuous one-dimensional
+marginals. This proves the probability comparison.
+
+Using $\Phi(11/20)\le1/2+(11/20)/\sqrt{2\pi}<18/25$, the covered
+fraction before removals is at least
+\begin{equation}\label{high}
+                    1-1/100-80(18/25)^k.
+\end{equation}
+Subtracting $(32-k)/2000+k/32$ from \eqref{low} or \eqref{high}
+leaves more than $1/100$ in each case. The least resulting
+lower bound occurs at $k=15$ and is $694441119/51200000000$.
+The rational comparisons are included in \code{check.py}.
+\end{proof}
+
+\section{Surplus and local transfers}\label{static}
+
+We first work entirely in one ambient lattice. Define
+\[
+        D(A)=\{x\in A:\#\{y\in A:|y-x|=2\}<4320\}.
+\]
+All contact stars are integral, so no site exceeds 4320. Call a
+vacancy \emph{partial} if $1\le k_p<32$. In $\dd$ also distinguish
+the following vacancies. Call $p$ \emph{unused} if $k_p=0$ and
+$p-x$ is a half-sign vector for some $x\in A$. The two kinds are
+disjoint. We use these descriptions in the coordinates of the
+chosen lattice. For $\dd$ the half-sign vectors of length two
+are intrinsically the length-two vectors outside the span over
+$\Z$ of the roots, so the description respects isometries.
+
+\begin{lemma}\label{find}
+Every $x\in D(A)$ has a partial or unused vacancy within distance
+two. Each unused cell has available volume at least an absolute
+constant $\lambda>0$.
+\end{lemma}
+\begin{proof}
+Translate $x$ to zero. Suppose there is neither kind of vacancy
+through distance two. Each of the 480 adjacent vacancies has a
+signed frame.
+
+In $\ee$ each of these frames has 16 members in each factor.
+At a root $p$ the neighbors reached by frame members perpendicular
+to $p$ give 14 contacts with zero in the same factor and 16 mixed
+contacts. Each pure contact occurs 14 times and each mixed contact
+twice. For the pure assertion, a vector $d$ of squared length four
+in $E_8$ has exactly 14 roots $r$ with $r\cdot d=2$. Indeed the
+sums of $(r\cdot d)^2$ and $(r\cdot d)^4$ over the 240 roots are
+$60|d|^2$ and $36|d|^4$, by expanding the two coordinate descriptions
+of the roots. In the fourth moment the coefficients on $d_i^4$
+are $28+8$ and those on $d_i^2d_j^2$ are $24+48$ for $i<j$.
+Odd terms vanish by sign symmetry. The products are integral of
+magnitude at most two, giving the count by subtraction and sign
+symmetry. The condition $r\cdot d=2$ says exactly that $d-r$ is a
+root. For a mixed contact both components are roots, giving the two
+decompositions. We find at least $480+480\cdot16/2=4320$ contacts.
+
+In $\dd$ the root frame pairs the coordinates, with both root
+lines on each pair. Indeed supports meeting in one position cannot
+be orthogonal. At $p=\pm e_i\pm e_j$ the other line on its pair
+gives axis contacts and the other seven pairs give 28 signed
+four-coordinate contacts. All 32 axis contacts occur and each
+four-coordinate contact is counted six times, giving
+$32+480\cdot28/6=2272$.
+
+Now consider the $2^{15}$ half-sign sites. Each is occupied
+or has a full frame of occupied neighbors by our assumption.
+In a full frame exactly eight roots lead to other half-sign sites,
+one per coordinate pair. At any occupied half-sign site all
+$\binom{16}{2}=120$ other half-sign sites differing on just a
+pair of positions are vacant. Counting these edges shows that the
+number $h$ of occupied half-sign sites satisfies
+$120h=8(2^{15}-h)$, hence $h=2048$. The total is again 4320.
+This proves the first assertion.
+
+For the second, put an unused site at zero and take a half-sign
+site $d\in A$ witnessing its definition. At $d/2$ the only lattice
+sites at distance at most one are $0,d$, by coordinatewise rounding
+in the two cosets. Displace $d/2$ a small nonzero amount tangential
+to the bisector of $0,d$. Both distances now exceed one, and that
+to $d$ is below $R$. A still smaller displacement toward zero
+gives a point strictly in the cell with the same strict inequalities.
+A ball around this point lies in $W(A,O)$, even if $0\in O$.
+Finiteness of the possible $d$ gives a uniform positive volume.
+\end{proof}
+
+Let $w_x$ be the indicator of the part of $W(A,O)$ in the Voronoi
+cell of $x$ for the set $A$. Write $v_x=\int w_x$. We ignore null
+boundaries throughout. By definition the $w_x$ partition $W(A,O)$.
+A transfer is a real antisymmetric array $F_{xy}$ on $A$ with zero
+diagonal, with divergence $(\divg F)_x=\sum_y F_{xy}$. In what
+follows all transfers are uniformly bounded, have uniformly bounded
+range, and are defined locally. These requirements mean that
+$F_{xy}=0$ beyond some fixed distance and for the remaining pairs
+one needs only the choices in a fixed radius about $x,y$.
+
+\begin{prop}\label{pay}
+There is a constant $\gamma>0$ and a transfer $F^M$ such that
+\begin{equation}\label{staticbalance}
+             v_x\ge 16+\gamma[x\in D(A)]+(\divg F^M)_x .
+\end{equation}
+The construction commutes with isometries of the data. For
+$A=O=X\in\X$ there is equality.
+\end{prop}
+\begin{proof}
+Define weights $a_x$ on $W(A,O)$ cell by cell. In an occupied
+cell give weight one to its center. In a vacant cell with $k_p>0$
+divide the entire available part equally among the $k_p$ occupied
+root neighbors. By \Lem{cap} this gives each at least $1/32$
+in integral. These weights sum to at most one and each site gets
+integral at least sixteen.
+
+To direct the extra volume to the deficient sites, modify the rule
+in partial cells. Out of the available integral $m_p$ first allot
+$1/32$ to each incident site. Share the remaining
+$m_p-k_p/32$ equally among \emph{all} sites of $A$ within distance
+two of $p$. Implement the rule by constant weights on the available
+part. This includes every intended recipient in \Lem{find} for
+partial cells. In each unused cell divide the whole available
+part equally among all sites of $A$ within two of $p$. Give zero
+weight in the remaining cells. All recipient counts are bounded
+by separation.
+Thus $\int a_x\ge16+\gamma[x\in D(A)]$ for some uniform
+$\gamma>0$. Each $a_x$ is supported within $2+\sqrt2$ of $x$.
+
+Set
+\[
+       F^M_{xy}=\int (w_x a_y-w_y a_x).
+\]
+Summing in $y$ gives $(\divg F^M)_x\le v_x-\int a_x$ as claimed.
+All the quantities are locally determined, with the bounds on
+support giving bounded range. For example, radius 20 about a site
+suffices to compute its whole row. On $X$ every vacancy has a
+full frame, every cell is available and the sum of the weights
+is one, with integral sixteen at every site. This gives equality.
+\end{proof}
+\section{Making the transfers agree in full regions}\label{align}
+
+On $X\in\X$ write $F^0$ for the average of $F^M$ over all containing
+ambient lattices, with $A=O=X$. This is an isometry-equivariant rule
+on $X$. By Proposition~\ref{pay} the difference $H=F^M-F^0$ has
+zero divergence. We want to remove this difference locally, without
+changing the balance even at the edge of a full region.
+
+\begin{lemma}\label{triangles}
+There is a bounded alternating array $T_{xyz}$ on $X$, zero for
+triples of diameter greater than a fixed constant, such that
+\[
+                        H_{xy}=\sum_z T_{xyz}.
+\]
+It may be chosen equivariantly in $(X,M)$ with uniform bounds.
+\end{lemma}
+\begin{proof}
+Let $P$ be the period lattice of $X$. Each period is a difference
+of sites of $X$, hence also preserves every containing $M$.
+Thus $H$ is periodic. Moreover $X$ is invariant under inversion
+about any site. Indeed put that site at zero. In $\ee$ the
+periods include $2M$ by \cite[Section 7.1]{stars}, so $-x\in X$
+for every $x\in X$. In $\dd$ use \cite[Sections 8 and 10]{stars}.
+There are two binary codes with periods $2\Z^{16}$ for the two
+parts of $X$. Negation preserves each integer class and complements
+the bits in each half-integer class. Both codes are closed under
+complementation. To recall the reason, each odd word has just one
+neighbor in the code. Summing a binary character over odd words
+then shows that the Fourier coefficients of the code indicator
+can occur only in weights $0,8,16$, all even. Inversion also
+preserves the containing lattice, so preserves $H$.
+
+Represent $H$ by a real chain of oriented edges modulo $P$, using
+one orientation per orbit of unoriented edges and taking $H_{xy}$
+as the coefficient for orientation $[x,y]$. Reversal negates the
+symbol. The chain is finite, has zero boundary by zero divergence,
+and has zero total displacement $\sum H_{xy}(y-x)$ by inversion.
+These assertions include edges whose endpoints coincide modulo $P$.
+
+Take the quotient of this chain space by the span of triangle
+boundaries, allowing all edges between sites. There
+$[x,y]+[y,z]=[x,z]$. Choose a base site $o$ and representatives $a,b$
+of site orbits. For $p\in P$,
+\[
+       [a,b+p]=[a,o]+[o,o+p]+[o,b].
+\]
+The first and last terms cancel in the chain by zero boundary.
+The symbols $[o,o+p]$ are additive in $p$, by the same relation and
+translation. Expand $p$ in a lattice basis. The coefficient on each
+of the resulting basis symbols is zero by zero total displacement.
+Thus the chain is a finite linear combination of boundaries of
+triangles modulo periods.
+
+Lift the triangles and all their period translates to $X$, recording
+the coefficients with alternating signs under permutation of
+vertices. Their boundary on each ordered edge is $H_{xy}$, giving
+the asserted formula. No nonzero translation fixes a finite triangle
+or an unoriented edge. Average the coefficients under the symmetries
+of $(X,M)$ modulo periods, a finite group since the linear parts
+preserve a lattice. Transport these choices by isometries and use
+finiteness from \Sec{prior} for uniformity.
+\end{proof}
+
+Fix $q\ge20$ bounding the diameters in \Lem{triangles} and the
+ranges of all original transfers. For general $A\subseteq O\subseteq M$
+form an alternating array $T'$ on $A$ as follows. A triple of
+diameter at most $q$ uses $T$ if there exists $X\in\X$ contained
+in $M$ that agrees with $A$ in the radius-six balls about
+all three sites. Such an $X$ is unique by determination. In all
+other cases put $T'=0$. Set
+\[
+                F_{xy}=F^M_{xy}-\sum_z T'_{xyz}.
+\]
+This is a bounded local transfer of range at most $q$. Its divergence
+is unchanged, by antisymmetry in $y,z$. It still satisfies
+\eqref{staticbalance}. In addition, if every site of $A$ in
+$B_{2q+30}(x)$ is full for $A$, then
+\begin{equation}\label{aligned}
+           F_{xy}=F^0_{xy}
+   \quad \text{on the full completion through this ball}
+\end{equation}
+for the entire row at $x$, identifying the nearby sites.
+Indeed \Sec{prior} gives $X\in\X$ agreeing with $A$ there and
+contained in $M$. The covering radius $R<2$ of $X$ prevents any
+extra site of $O$ within $2q+25$ of $x$. The original row is
+therefore exactly its value on $X$, and all the needed triangle
+coefficients are present. This proves \eqref{aligned}.
+
+\section{Changing the lattice from site to site}\label{vary}
+
+Now let $S\subseteq Y$ be finite with a lattice as in \eqref{test}
+given at every $x\in S$. The parameters will be chosen in the order
+$q$, a window radius $h>10q+100$, then $L=5h$, then sufficiently
+small $\eta>0$. Constants in the averaging estimate below are
+independent of $h$. In each test ball project the sites of $Y$
+to their nearest lattice sites. Call these the rounded positions.
+They are distinct and have mutual separation at least two by
+the even squared distances and $2-2\eta>\sqrt2$. Within this
+fixed range all rounded pair distances are independent of the test
+ball whenever both sites occur in two tests. Their squares are
+even integers and the lengths can differ by at most $4\eta$.
+Rigid congruence of finite sets with equal labeled distances
+follows by polarization. Also actual distances in $[2,2.1]$
+correspond exactly to rounded distance two.
+
+In particular $d_x(S)\ge0$ by \Sec{prior}. Put
+\[
+       D=\{x\in S:d_x(S)>0\}.
+\]
+Write $v_x^\circ$ for $v_x$ in rounded coordinates, using $S$ for
+$A$ and $Y$ for $O$ and identifying $x$ with its rounded position.
+Only sites within actual distance five of $x$ are needed to
+compute this number. Indeed any competing site for $w_x$ is
+within $2R$ in the rounded positions, and any interfering unit
+ball has center within $R+1$. Thus $v_x^\circ$ is well defined
+using any chart with the stated margin, independently of the
+choice of lattice. Here a chart means the chosen test ball with
+its rounded positions. All constants for this rounding may depend
+on $L$, which will be fixed before choosing $\eta$.
+
+\begin{prop}\label{windows}
+With $h$ sufficiently large and $\eta$ sufficiently small,
+\[
+                   \sum_{x\in S}v_x^\circ
+                      \ge 16\# S+\tfrac{\gamma}{2}\#D .
+\]
+\end{prop}
+\begin{proof}
+For each $z\in\R^{16}$ with $S\cap B_h(z)\ne\varnothing$ choose the
+chart at the first site in this intersection in a fixed ordering.
+Use the rounded positions of $S,Y$ in $B_{3h}(z)$ to form $A,O$.
+The whole ball is inside the chosen chart. Denote the corrected
+transfers by $F^z_{xy}$ using the actual labels, and extend by
+zero to absent labels. These choices are measurable, since only
+finitely many subsets and charts occur. For $x\in S\cap B_h(z)$
+the local data have ample margin, giving
+\[
+   v_x^\circ\ge16+\gamma[x\in D]+\sum_{y\in S}F^z_{xy}.
+\]
+Sum this inequality over $x\in S\cap B_h(z)$, integrate in $z$
+and divide by $\vol B_h(0)$. For an unordered pair the transfer
+term before division is
+\begin{equation}\label{pair}
+     \int\big(\oneset{B_h(x)}(z)-\oneset{B_h(y)}(z)\big)
+                                      F^z_{xy}\,dz .
+\end{equation}
+Only $|x-y|\le q+1$ can contribute.
+
+If $x$ is at distance greater than $2q+40$ from $D$, the transfer
+$F^z_{xy}$ is constant over $B_h(x)\cup B_h(y)$. In each chosen
+chart all sites of $A$ through rounded radius $2q+30$ about $x$
+are full. Indeed all the neighbors used to test fullness are
+present and the rounded products are integral. Thus \eqref{aligned}
+applies. To compare the answers in different charts, the rounded
+patches of $S$ through that radius coincide up to isometry by
+equality of their labeled distances. Membership in the rounded
+ball is the same in both charts since all potential labels occur
+in both. The completions therefore agree under the isometry by
+determination, and $F^0$ is equivariant. This proves constancy and
+\eqref{pair} vanishes by equal volumes. The same holds with $y$
+in place of $x$.
+
+All remaining pairs number at most $C_1\#D$ by separation, with
+$C_1$ depending only on $q$ and the dimension. The absolute value
+of \eqref{pair} after division is at most $C_2/h$. Indeed the
+symmetric difference is contained in the shell of radii
+$h\pm(q+1)$ about $x$ and transfers are uniformly bounded. Choose
+$h$ so $C_1C_2/h\le\gamma/2$. This gives the claim even when there
+are arbitrarily few deficient sites compared to the total.
+\end{proof}
+\section{Returning to actual positions}\label{deform}
+
+Let $v_x^*$ be the volume in $W(S,Y)$ assigned to $x$ by nearest
+distance among $S$ in the actual positions. Then
+\[
+           \vol W(S,Y)=\sum_{x\in S}v_x^*,
+           \qquad |v_x^*-v_x^\circ|=O(\eta).
+\]
+For the second assertion, only a bounded number of sites within
+distance five are involved. A change of membership is possible
+only in shells of thickness $O(\eta)$ at the ball boundaries or
+in slabs of this thickness at the bisectors, within a bounded
+distance of $x$. The latter estimate uses separation for the
+normals of the bisectors. Constants here and below are uniform
+in $S,Y$ and small $\eta$.
+
+A cost $O(\eta)$ per center would lose the sharp constant.
+We need the following version of the contact stress calculation.
+We give details of the change in how the volumes are counted.
+
+\begin{lemma}\label{bulk}
+For $H=\{x\in S:\dist(x,D)>20\}$,
+\[
+ \sum_{x\in H}(v_x^*-v_x^\circ)
+   \ \ge\ \sum_{x\in H} b_x/135
+           -O\left(\sum_{x\in H} b_x^2+\eta\#D\right).
+\]
+\end{lemma}
+\begin{proof}
+At $x\in H$ translate the rounded configuration to center it
+exactly at $x$. Within radius 16 all its sites from $S$ are full
+in the rounded set. They coincide there with a member $X$ of $\X$
+by \Sec{prior}. Thus every site of $X$ through radius seven has
+a label in $S$ at displacement at most $2\eta$. There are no
+additional sites of $Y$ within distance five of $x$ by covering
+and separation. In particular $v_x^\circ$ is exactly the ordinary
+Voronoi cell volume of $x$ in $X$, since the cell is contained
+in $B_R(x)$. Also $b_x$ is the sum of contact excesses in these
+labels. The boundary of $H$ along the near contacts, in the
+notation of \cite{strain}, and even all sites within distance
+five of $S\setminus H$, have cardinality $O(\#D)$ by separation.
+
+Use the smooth local map $f$ of \cite[Sections 2--3]{strain}
+in each chart with tolerance $2\eta$. In the notation there the
+roles of the passing set and the ambient packing are now played
+by $H$ and $Y$. Write $a_x^V$ for the indicator of the Voronoi
+cell of $x$ in its full reference $X$. We claim
+\begin{equation}\label{strain}
+ \sum_{x\in H}\int a_x^V\det \mathrm D f
+   \ \ge\ \sum_{x\in H}(v_x^\circ+b_x/135)
+           -O\left(\sum_{x\in H} b_x^2+\eta\#D\right).
+\end{equation}
+Here and below the map in each term is its own chart's map. We
+recall why the calculation of \cite[Sections 3--5]{strain}
+applies with these weights.
+
+The original reference weights $a_x$ of that paper and $a_x^V$
+are two equivariant partitions of unity supported in $B_R(x)$.
+For $E=((\mathrm D f)^{\mathsf T}\mathrm D f-I)/2$ the calculation
+there gives
+\[
+       \sum_{x\in H}\int a_x\Tr E
+       \ \ge\ \sum_{x\in H} b_x/135
+           -O\left(\sum_{x\in H} b_x^2+\eta\#D\right).
+\]
+This is the combination of the segment inequality and the
+summed comparison with the periodic stress, before any use of
+the volumes of individual cells. The sum changes by $O(\eta\#D)$
+on replacing $a_x$ by $a_x^V$. Indeed insert the other partition
+of unity in each integral. Terms between two labels of $H$
+cancel in the difference upon switching the two labels, since
+overlapping charts agree as in the summation rule of
+\cite[Section 5]{strain}. The support radii sum to $2R<3.8$.
+Terms with the other label outside $H$ occur only within five
+of $S\setminus H$, with bounded multiplicity, and $E=O(\eta)$.
+At $x$ write $D_x'$ for the sum of the contact excesses $b(p)$
+at the labels of reference sites within four of $x$. By the
+local interpolation estimates of \cite[Section 3]{strain},
+\[
+  \det\mathrm D f=1+\Tr E+O((D_x')^2),\qquad
+  \sum_{x\in H}(D_x')^2=O\left(\sum_{x\in H} b_x^2+\eta^2\#D\right).
+\]
+Integration gives \eqref{strain}.
+
+The images by $f$ of the reference Voronoi cells for $H$ have
+disjoint interiors up to null sets. The proof in
+\cite[Section 6]{strain} that the sum of transferred weights is
+at most one uses just the partition, support and chart compatibility,
+so applies to $a_x^V$. In detail, at a common image point use one
+of the contributing charts. All preimages in this chart, identified
+by the matching isometries, lie within $R+O(\eta)<2.1$ of its
+center. The maps agree there and are injective, so these points
+are the same. The weights come from distinct cells.
+
+We bound the volume of these images that is absent from the actual
+Voronoi portions for $H$. There is no interference by any unit
+ball of $Y\setminus S$ since there are no such sites within five of
+$x$. For $z$ in the reference cell at $x$,
+\[
+                   |f(z)-x|\le |z-x|+O(D_x')
+\]
+by the local rotation estimate of \cite[Section 3]{strain}.
+Consequently a loss outside $U_R(S)$ requires $|z-x|\ge R-O(D_x')$.
+In a reference Voronoi cell the shell of thickness $t$ at this
+outer radius has volume $O(t^8)$. Indeed write $z-x$ as a convex
+combination of vertices relative to $x$. The weighted mean squared
+distance from the vertices to $z-x$ is at most
+$R^2-|z-x|^2\le2Rt$. Thus one of the boundedly many vertices is
+within $\sqrt{2Rt}$. This gives the volume estimate in dimension
+sixteen. The cost at $x$ is $O((D_x')^2)$ including the bounded
+Jacobian.
+
+Finally, if an image point inside $U_R(S)$ is received by a
+nearest site $y\in S\setminus H$, then $|x-y|<4$ for small $\eta$.
+This can occur at only $O(\#D)$ choices of $x$. Such a $y$ is a
+label in the chart. The preimage lies within $O(\eta)$ of the
+reference bisector, by the displacement bound on positions and
+on $f$. There are boundedly many bisectors at $x$, costing
+$O(\eta\#D)$ in total. Subtracting these losses from
+\eqref{strain} proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Sum the elementary estimate on $S\setminus H$, whose size is
+$O(\#D)$, and use \Lem{bulk} on $H$. Each $b_x=O(\eta)$ since all
+its neighbors round to contacts. Together with Proposition~\ref{windows}
+this gives
+\[
+ \vol W(S,Y)\ge16\# S+\tfrac{\gamma}{2}\#D+
+       \sum_{x\in S}(b_x/135-Cb_x^2)-O(\eta\#D)
+\]
+for a fixed $C$. Decrease $\eta$ to leave $\gamma\#D/4$ and
+to ensure $b_x/135-C b_x^2\ge b_x/136$. Since
+$\sum d_x(S)\le4320\#D$, take $\beta=\gamma/(4\cdot4320)$.
+\end{proof}
+
+\section{Consequences and limits}\label{end}
+
+For $G$ as in \Sec{statement} retain all the unit balls and assign
+only the excess over $V$ from their exterior. For every finite
+$S\subset G$, \eqref{mainvol} less $V\# S$ is the required
+inequality for available volume since $d_x(S)\ge d_x(G)$.
+These inequalities suffice. Partition the available space into
+atoms of membership in the $B_R(x)$ for $x\in G$. For a finite
+list of demands use a flow from source to sites to incident atoms
+to sink, with capacities given by demands, infinity, and the atom
+volumes, respectively. All cuts have capacity at least the sum of
+the demands by these inequalities. Each site and atom has finite
+incidence by separation. A diagonal limit of feasible flows for
+increasing finite lists therefore meets all demands, and the atoms
+can be divided measurably in the resulting volumes.
+
+If all sites pass, for every $t>0$ and $z\in\R^{16}$ this gives
+\[
+ \sum_{x\in Y\cap B_t(z)}
+          \left(16+\beta d_x(Y)+b_x/136\right)\le V(t+R)^{16}.
+\]
+Thus upper density is at most $V/16$, and on growing balls
+attaining this density both mean deficits and mean excesses tend
+to zero. Every nonempty periodic equality case has both quantities
+zero at every site. Each rounded star then has 4320 contacts.
+The rigidity estimate of \cite[Section 3]{strain} applied to
+this star makes the actual star congruent to it, since $b_x=0$.
+Hence the packing belongs to $\X$. Conversely each $X\in\X$
+passes all the tests and attains equality in density by \Sec{prior}.
+
+Small dilations by $1+s$ of a fixed $X\in\X$ also pass
+\eqref{test} for $s>0$ sufficiently small by translating the
+ambient lattice at each site to match that site. The available
+volume per center in the limit is at most $16(1+s)^{16}$ and
+$b_x=17280((1+s)^2-1)$. Differentiation at zero gives
+$256/34560=1/135$ as the largest possible first-order coefficient.
+
+Theorem~\ref{main} applies even to patches that are very far from
+a full packing in their occupancy pattern. The allocation can be mixed with
+a smaller universal volume using the layer argument in
+\cite[Section 7]{strain}, enlarging $L$ by $2(k-1)R$ for $k$
+layers. Indeed all centers within that distance inherit the
+original test by restriction of the same ambient lattice. The
+additional term with $d_x(Y)$ and the contact excess at the first
+layer may be kept.
+
+A density estimate alone under \eqref{test} everywhere also follows,
+for suitable parameters, from the shorter-distance tests of
+\cite{partners}. The result here provides a sharp finite union
+inequality, simultaneous allocations in arbitrary surroundings
+and a gain for each deficient star. The outstanding issue is how
+to control sites whose local distances or relative positions do
+not admit the ambient lattices used in this argument.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{stars} Project research draft,
+\emph{Integral kissing configurations in dimension sixteen},
+\code{followup/solo16/stars/stars.pdf}, revision \code{5237a8e}.
+\bibitem{strain} Project research draft,
+\emph{Sharp local volume for perturbed contact configurations in
+dimension sixteen}, \code{followup/general16/strain/strain.pdf},
+revision \code{470b8ee}.
+\bibitem{partners} Project research draft,
+\emph{Nearly opposite partners in dimension sixteen},
+\code{followup/solo16/annulus/partners/partners.pdf},
+revision \code{5237a8e}.
+\end{thebibliography}
+\end{document}

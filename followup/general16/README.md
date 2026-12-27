@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[Sharp local volume with arbitrary vacancies](vacancy/vacancy.pdf)** · [Source and checks](vacancy/README.md). It suffices that every nearby center be close to a site of a copy of $D_{16}^+$ or $E_8\oplus E_8$. No occupancy pattern is prescribed and the copy may vary with the center. Each selected site receives volume 16 inside radius $\sqrt3$, plus a gain for missing or stretched contacts. The test radius and tolerance are existential.
+
 **[Sharp local volume for perturbed contact configurations](strain/strain.pdf)** · [Source and checks](strain/README.md). In arbitrary packings, assign volume 16 within radius $\sqrt3$ to each center locally close to a full reference through radius seven, allowing both lattice and non-lattice references. The extra volume for increased contact lengths has the best possible linear coefficient. The permitted perturbation is existential.
 
 **[Three incompatible simplices in one Delaunay cell](starcell/starcell.pdf)** · [Source and checks](starcell/README.md). A single non-lattice example now rules out the simplex and counting strategy with corrections of **all** face dimensions. This strengthens the earlier obstruction and gives a positive separation from sharpness for that particular method.

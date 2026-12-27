@@ -4,12 +4,15 @@ from partner_check import radial, ray
 here = Path(__file__).parent
 
 
-def fourier():
+def fourier(paper=False):
     a = q("9.86960440108")
     require(a < LO**2)
-    D = q("15.95")
-    cap = q("0.014743902978020")
-    require(LO**8 / fac(8) > D * cap)
+    if paper:
+        count, excess, limit, D = 2130, Q(7, 2), 620, Q(159, 10)
+        require(32 * HI**2 * H * excess / 4 < 100)
+    else:
+        count, excess, limit, D = N, R, 550, q("15.95")
+        require(LO**8 / fac(8) > D * q("0.014743902978020"))
     # Subgroups, with coefficients from the earlier character exclusion.
     for i, cut, lim in [(2, V, 1479), (3, U, 1349)]:
         z = json.loads((here.parent / "characters" / f"index{i}.json").read_text())
@@ -24,7 +27,7 @@ def fourier():
         pieces = interval(Poly(need.coeffs()[1:]), 0, Q(1, 8))
         eneg = sum(Q((-8) ** j, fac(j)) for j in range(100))
         require(eneg > 0 and (HI / 2) ** 8 * g(0) / (D * i) - f(0) < 2 * lim * f(1) * eneg)
-        require(lim + 8 * R < N - 550)
+        require(lim + 8 * excess < count - limit)
         print("Index", i, "rays", rays, "slope cells", pieces, "before excess", lim)
     w = json.loads((here / "shift.json").read_text())
     require(all(type(v) == int for v in [*w["f"], *w["g"], w["scale"]]))
@@ -46,9 +49,9 @@ def fourier():
         "Shift ramp", interval(g + f - A * (E + err), 1, 1 + H), interval(g - f + A * E, 1, 1 + H)
     )
     require(G(0) > 0)
-    floor = N + (g(0) + f(0) - (HI / 2) ** 8 * G(0) / D) / scale
+    floor = count + (g(0) + f(0) - (HI / 2) ** 8 * G(0) / D) / scale
     print("Shift lower bound", int(floor))
-    require(floor > 450)
+    require(floor > (480 if paper else 450))
 
 
 if __name__ == "__main__":

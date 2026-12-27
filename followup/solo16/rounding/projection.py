@@ -74,9 +74,9 @@ def expand(f):
     return U
 
 
-def moment(f, l, r, z, b):
+def moment(f, l, r, z, b, count=N):
     v = expand(f)
-    h = N * v[0] - b
+    h = count * v[0] - b
     j = h * h - z * z * sum(x * x / a for x, a in zip(v[1:], al))
     if l == r:
         require(h(l) > 0 and j(l) > 0, "moment", f, l, z, b)
@@ -85,7 +85,12 @@ def moment(f, l, r, z, b):
     interval(j - 1, l, r)
 
 
-def main():
+def main(paper=False):
+    if paper:
+        table = [(Q(17, 5), 474), (Q(5), 425), (Q(6), 390), (Q(7), 290)]
+        excess, count, energy, cap, limit = Q(7, 2), 2130, 283000, 283000, 620
+    else:
+        table, excess, count, energy, cap, limit = rows, R, N, E1, E0, 550
     require(T[0][2][1] < 2 * LO**2 and -T[0][2][2] > Q(2, 3) * HI**4)
     cos = Poly([(-1) ** j * (2 * LO) ** (2 * j) / fac(2 * j) for j in range(25)])
     for l, r, p in T[1:]:
@@ -94,24 +99,26 @@ def main():
     interval(C.derivative(), 0, Q(1, 4))
     require(C(Q(1, 4)) == 1 and C[1] < 6)
     require(4 * V < 4)
-    moment(B, 1, 1, rows[-1][0], 4 * R)
+    moment(B, 1, 1, table[-1][0], 4 * excess, count)
     last = Q(0)
-    for z, b in rows:
-        bound = min(E0, E1 - 6000 * last**2)
-        d = Q(bound) / b + 5 * R
+    for index, (z, b) in enumerate(table):
+        bound = min(cap, energy - 6000 * last**2)
+        d = Q(bound) / b + 5 * excess
         m = int(d) + 1
         print("sqrt(Z) through", z, "e", b, "bad weight below", m)
-        require(m < 550)
-        moment(A, 1, 1, z, m + 4 * R)
-        moment(C, U, V, z, m + 6 * R)
+        require(m < limit)
+        if paper:
+            require(m == [615, 521, 359, 249][index])
+        moment(A, 1, 1, z, m + 4 * excess, count)
+        moment(C, U, V, z, m + 6 * excess, count)
         for l, r, p in T:
             # use the integer ceiling of 2 pi sqrt(r) R
             a = 1
-            while a * a < 4 * HI**2 * r * R**2:
+            while a * a < 4 * HI**2 * r * excess**2:
                 a += 1
-            moment(p, l, r, z, b + a)
+            moment(p, l, r, z, b + a, count)
         last = z
-    require(6000 * last**2 > E1)
+    require(6000 * last**2 > energy)
 
 
 if __name__ == "__main__":

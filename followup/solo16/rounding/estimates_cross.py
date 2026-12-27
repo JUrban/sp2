@@ -61,10 +61,10 @@ def checkbasis():
     need(sum(alpha[1:]) == F(2159, 3072))
 
 
-def estimate(f, a, b, z, t):
+def estimate(f, a, b, z, t, count):
     # Check via products of integer polynomials, with r in [a,b].
     c = [[v * w for v, w in zip(row, f)] for row in E]
-    d = add((2100, c[0]), (-t, [1]))
+    d = add((count, c[0]), (-t, [1]))
     q = add((1, mul(d, d)), *[(-z * z / alpha[i], mul(c[i], c[i])) for i in (1, 2, 3)])
     if a == b:
         need(evaluate(d, a) > 0 and evaluate(q, a) > 0)
@@ -73,7 +73,8 @@ def estimate(f, a, b, z, t):
         sign(add((1, q), (-1, [1])), a, b)
 
 
-def projection():
+def projection(paper=False):
+    n, r = (2130, F(7, 2)) if paper else (2100, R)
     checkbasis()
     p = [
         [0, F("19.73"), -65, 0],
@@ -100,7 +101,7 @@ def projection():
     C = [t / evaluate(C, F(1, 4)) for t in C]
     need(C[1] < 6 and C[1] + C[2] / 2 > 0)
     sign(add((1, [1]), (-1, A)), 0, 4)
-    estimate(B, 1, 1, F(29, 4), 4 * R)
+    estimate(B, 1, 1, F(29, 4), 4 * r, n)
     need(6000 * F(29, 4) ** 2 > 315000)
     rows = [
         (430, 438, 532),
@@ -115,22 +116,26 @@ def projection():
         (700, 280, 186),
         (725, 260, 104),
     ]
+    if paper:
+        rows = [(340, 474, 615), (500, 425, 521), (600, 390, 359), (700, 290, 249)]
+    cap, energy = (283000, 283000) if paper else (223000, 315000)
+    need(6000 * F(rows[-1][0], 100) ** 2 > energy)
     last = 0
     for z, e, m in rows:
         z = F(z, 100)
-        need(min(223000, 315000 - 6000 * last**2) < e * (m - 5 * R))
-        estimate(A, 1, 1, z, m + 4 * R)
-        estimate(C, U0, V, z, m + 6 * R)
+        need(min(cap, energy - 6000 * last**2) < e * (m - 5 * r))
+        estimate(A, 1, 1, z, m + 4 * r, n)
+        estimate(C, U0, V, z, m + 6 * r, n)
         for i in range(3):
-            a = [10, 18, 25][i]
-            need(a * a > 4 * U**2 * q[i + 1] * R**2)
-            estimate(p[i], q[i], q[i + 1], z, e + a)
+            a = ([8, 14, 20] if paper else [10, 18, 25])[i]
+            need(a * a > 4 * U**2 * q[i + 1] * r**2)
+            estimate(p[i], q[i], q[i + 1], z, e + a, n)
         last = z
-    print("Cosine minorants, projection polynomials and all 11 rows PASS")
+    print("Cosine minorants, projection polynomials and", len(rows), "rows PASS")
 
 
-def checkshift():
-    D = F(319, 20)
+def checkshift(paper=False):
+    n, r, D, loss = (2130, F(7, 2), F(159, 10), 620) if paper else (2100, R, F(319, 20), 532)
     h = F(3, 16)
     need(L**8 / F(fac(8)) > D * F("0.014743902978020"))
 
@@ -157,7 +162,7 @@ def checkshift():
         poly = affine(f, 1, 1)
         test(poly, [-poly[0], 8 * poly[0]], 0, F(1, 8))
         need(g[0] * (U / 2) ** 8 / (D * i) - f[0] < limit * 2 * poly[0] * sum(E[:-1]))
-        need(limit + 8 * R < 2100 - 532)
+        need(limit + 8 * r < n - loss)
     w = json.loads((here / "shift.json").read_text())
     f, F1 = pair(w["f"])
     g, G1 = pair(w["g"])
@@ -169,8 +174,8 @@ def checkshift():
         p = add((1, g), (j, f))
         sign(p, 1 + h)
         test(p, [-j * a * v / 2 for v in t], 1, 1 + h)
-    need(2100 * a + f[0] + g[0] - G1[0] * (U / 2) ** 8 / D > 450 * a)
-    need(32 * U**2 * h * R / 4 < 100)
+    need(n * a + f[0] + g[0] - G1[0] * (U / 2) ** 8 / D > (480 if paper else 450) * a)
+    need(32 * U**2 * h * r / 4 < 100)
     print("Shifted Poisson inequality, generation bounds and diagonal remainder PASS")
 
 

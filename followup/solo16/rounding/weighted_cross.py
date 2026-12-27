@@ -80,8 +80,12 @@ def check(name):
     value = Q(65535, price) * (
         (f[0] - (PI / 2) ** 8 * g[0] / 16) / scale + b[0] + Q(G[0][0][0], 131070)
     )
-    checkval = {"n": -2100, "r": Q(9, 2), "e": 222900, "z": 314900}[name]
+    checkval = {"n": -2130, "r": Q(7, 2), "e": 222900, "z": 282900}[name]
     need(value < checkval)
+    if name == "z":
+        den = f[0] + scale * (b[0] + Q(G[0][0][0], 131070))
+        need(den > 0 and (PI / 2) ** 8 * g[0] / den > Q(159, 10))
+        print("Covolume above 15.9")
     print("Functional", name, "upper bound", int(1000 * value) + 1, "/ 1000")
     print(
         "Rays",

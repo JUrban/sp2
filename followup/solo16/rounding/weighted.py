@@ -67,11 +67,15 @@ class Functional(Triangle):
         self.kappa = 6000 if self.name == "z" else 0
         if self.energy:
             self.degree_floor = self.p + 15
-        self.limit = {"n": -minimum, "r": R, "e": E0 - 100, "z": E1 - 100}[self.name]
+        self.limit = {"n": -2130, "r": Q(7, 2), "e": E0 - 100, "z": 282900}[self.name]
         val = (
             N * (self.f(0) + self.C - (LO / 2) ** 8 * self.F(0) / 16) + Q(self.G[0][0][0], 2)
         ) / self.price
         require(val < self.limit, self.name)
+        if self.name == "z":
+            cap = self.f(0) + self.C + Q(self.G[0][0][0], 2 * N)
+            require(cap > 0 and (LO / 2) ** 8 * self.F(0) > Q(159, 10) * cap)
+            print("Covolume above 15.9")
         print(
             "Functional upper comparison",
             self.name,

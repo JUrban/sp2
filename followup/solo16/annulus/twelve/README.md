@@ -30,3 +30,6 @@ The checks test the numerical inequalities. Both implementations were written in
 The two data tables are [caps.json](caps.json) and [flow.json](flow.json). The corrected polynomial of the base paper is in [coefficients.json](../coefficients.json). The two-shell matrix uses [table.json](../six/table.json). The second implementation uses integer and rational operations with elementary functions in [scalar.py](scalar.py).
 
 The optional flag `--search` attempts to regenerate all five numerical tables. The versions used here include NumPy 2.5.5, SciPy 1.18.1, CVXPY 1.10.0, mpmath 1.3.0 and python-flint 0.9.0. Numerical searches can differ across platforms. The verification is independent of those searches.
+## Revision on 27 December
+
+The first version had an extra divisor 4320 in two consecutive intermediate inequalities in Section 4.2. The angular remainder in the estimate of $H|J_i|$ is $4B(s)V(e)$ and the sum costs $4D$. Indeed the other term supplies at least $H(s)^2\sum p_{ij}^2/(b_j h_j\lambda_j^2)/(16B(s))$. The final estimate in Section 4.3 already charges $4$ per missing contact, as required by $4D/4320\le 4\delta$ after division of the sum by 4320. The coefficient tables, verification scripts and conclusions are unchanged.

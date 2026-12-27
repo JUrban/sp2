@@ -45,9 +45,9 @@ prices = [
 ]
 
 
-def joint():
-    for X, a, s, w, p, j in prices:
-        tab = None if X == 325 else json.loads((home / f"cert{X}.json").read_text())
+def joint(inputs=prices, directory=home):
+    for X, a, s, w, p, j in inputs:
+        tab = None if X == 325 else json.loads((directory / f"cert{X}.json").read_text())
         (f, g, h), (u, v, t) = reconstruct(tab)
         z, rem = divmod(-g, -x * (x + 1) ** 2 * (x + 2) ** 2 * (x + 3) ** 2)
         assert not rem and Q(4899, 1000) ** 2 > 24

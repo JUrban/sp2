@@ -45,10 +45,12 @@ W0 = lin([-2, -1, 0, 0, 1, 2])
 odd = lin([-2, -1, 0, 1, 2])
 
 
-def shell(params):
+def shell(params, directory=here, original=False):
     X, Q, S, W, p, z = params
     path = (
-        here.parent / "segments/joint.json" if X == R("3.25") else here / f"cert{int(X * 100)}.json"
+        here.parent / "segments/joint.json"
+        if original or X == R("3.25")
+        else directory / f"cert{int(X * 100)}.json"
     )
     data = json.loads(path.read_text())
     assert len(data) == 23 and all(len(r) == 3 for r in data)

@@ -1,0 +1,866 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Three short distances in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THREE SHORT DISTANCES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sm}{\smallsetminus}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lead}{\mathcal L}
+\newcommand{\Proj}{\operatorname{proj}}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{E_8}
+\newcommand{\Const}{\mathsf K}
+\newcommand{\money}{\mathsf A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}{\mathsf m}
+\newcommand{\sphere}{\mathbb S^{15}}
+\newcommand{\direc}[1]{\widehat{#1}}
+\newcommand{\gam}{\gamma}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\bad}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\topH}{\mathcal H}
+\newcommand{\lowH}{\mathcal L}
+\newcommand{\avgY}[1]{\left\langle #1\right\rangle}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\elloss}{\mathsf L}
+\newcommand{\marknum}{M_{\rm bad}}
+\newcommand{\ci}{\mathcal I}
+\newcommand{\paired}{S^\circ}
+\newcommand{\loss}{\mathsf L}
+\newcommand{\ob}{\mathcal W}
+\newcommand{\un}{S^{\rm u}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\N}{\mathsf N}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Three short distances in dimension sixteen\par}
+\vspace{10pt}
+{\large A restriction on pairs with a common contact\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+Let the squared distances below ten in a packing of unit balls in
+dimension sixteen belong to $\{4,6,8\}$. If two balls touch
+a common ball, forbid also squared distances strictly between
+ten and twelve for that pair. We obtain the sharp upper density
+$\pi^8/(16\cdot8!)$ and allow a sufficiently small positive tolerance.
+In particular, no distances at or above $\sqrt{12}$ are restricted
+in the exact problem. A pair of nearly opposite contact vectors
+has a sum with few possible positive projections on the remaining
+contacts. We use this to bound the number of unpaired contacts,
+and optimize a signed angular sum to control the cost of the
+ends of finite contact progressions. General optimality in
+sixteen dimensions remains open.
+\end{abstract}
+
+\section{Statement}
+
+Let $Y\subseteq\R^{16}$ have mutual distances at least two.
+Use upper number density
+\[
+  \dens(Y)=\limsup_{R\to\infty}\ \sup_{z\in\R^{16}}
+        \frac{\#(Y\cap B_R(z))}{\vol(B_R)}.
+\]
+Our density convention for unit balls is $(\pi^8/8!)\dens(Y)$.
+
+\begin{theorem}\label{main}
+There is $\eps>0$ with the following property. Require the first
+condition for distinct $x,y\in Y$ and the second for pairwise
+distinct $x,y,z\in Y$.
+\begin{align}
+ 0<|x-y|^2<10 &\ \Longrightarrow\
+           \dist(|x-y|^2,2\Z)\le\eps,\label{even}\\
+ \max(|x-y|^2,|x-z|^2)<5 &\ \Longrightarrow\
+  \dist\big((y-x)\cdot(z-x),\{-1,0,1,2\}\cup[-4,-2]\big)
+              \le\eps .\label{angles}
+\end{align}
+Then $\dens(Y)\le1/16$, attained by Barnes--Wall. The local
+stability estimate (5.2) and the classification of periodic equality
+in \cite{segments} hold.
+\end{theorem}
+
+Call \eqref{even}--\eqref{angles} at $\eps=0$ the exact rules.
+For two contacts $v,w$ their product satisfies
+$v\cdot w=4-|v-w|^2/2$. Relative to the single distance cutoff
+in \cite{twelve}, the condition between $\sqrt{10}$ and $\sqrt{12}$
+is kept only for pairs with a common contact. In \cite{angles}
+the interval $(-4,-3)$ of products was excluded as well.
+Such pairs cause two difficulties. They interfere with harmonic
+bounds on the number of contacts lacking opposites, and they make
+some of the previously nonpositive terms positive. The estimates
+below address both issues. No lattice, periodicity or saturation
+assumption is needed.
+
+\subsection{Plan}
+
+By a contact at $x$ we mean a step $v$ with $|v|^2=4$ and
+$x+v\in Y$. The proof uses the real radial Schwartz pair
+$\widehat F=G$ of \cite[Section 3]{twelve}. With arguments written
+as radii, recall
+\begin{gather*}
+ F(2)=\alpha=368/9+.71,\qquad F(\sqrt6)=1,\qquad
+ F(\sqrt{2j})=0\quad(j\in\Z,\ j\ge4),\\
+ G(0)=16(F(0)+4320\alpha+61440),\qquad G\ge0 .
+\end{gather*}
+This makes each unit of contact deficit worth $\alpha$ in an
+energy inequality. The costs we must pay are excess neighbors at
+squared distance six and contributions at squared distances outside
+$2\Z$. Throughout the calculations assume the exact rules.
+
+At a center taken as origin, let $S,T$ consist of steps to centers
+at squared distances four and six, with $n=|S|$, $m=|T|$. Write
+\[
+ \paired=S\cap(-S),\quad\un=S\sm\paired,\quad
+ U=|\un|,\quad
+ \delta=4320-n,\quad d=\delta+U=4320-|\paired|.
+\]
+We use the change of origin of \cite[(1.5)]{segments}. Thus
+$\avgY{\cdot}$ denotes integration against a finite positive measure
+on pointed configurations satisfying the exact rules, with
+\begin{equation}\label{tr}
+ \avgY{\sum_{v\in Y,\ |v|\le8} A(Y,v)}
+ \le\lambda\avgY{\sum_{v\in Y,\ |v|\le8} A(Y-v,-v)},
+ \qquad\lambda=1+10^{-13},
+\end{equation}
+for nonnegative Borel functions. For signed functions use
+$A+(\lambda-1)|A|$ in the reversed sum without the outside factor
+$\lambda$, by the same involution.
+\section{A pair of nearly opposite contacts}\label{mass}
+
+For the normalized zonal harmonics $Z_j=Z_j^{16}$ let $e_j(v)$
+denote unit feature vectors with inner product $Z_j$ of the angular
+cosine. Define
+\begin{align*}
+ W_0(t)&=t^2(t^2-1)(t^2-4),\qquad g(t)=t(t^2-1)(t^2-4)/720,\\
+ E&=\sum_{v,v'\in\un,\ v\ne v'} W_0(v\cdot v')/360,\\
+ R(t)&=\tfrac3{172}(t+3)(t+40)t(t^2-1)(t^2-4)
+     =1+\sum_{j=1}^7 b_j Z_j(t/4),\\
+ D&=\sum_{j=1}^7 b_j\left\|\sum_{v\in S}e_j(v)\right\|^2,\qquad
+ D_e=\sum_{j=2,4,6} b_j\left\|\sum_{v\in S}e_j(v)\right\|^2 .
+\end{align*}
+Count ordered pairs. Let $X_*$ be the largest $x$ for which a
+product $-x$ with $2<x<4$ occurs, or set $X_*=2$ if none occurs.
+Both steps of such a pair are unpaired, by separation.
+The bound of \cite[Section 2.1]{twelve} gives
+\begin{equation}\label{D}
+     D\le n\delta,\qquad
+     D_e=n\delta-2160U+270E .
+\end{equation}
+Only the products between contacts are needed for the inequality.
+The identity follows by summing the even part of $R$, equal to
+$3W_0/4$. Thus $\delta\ge0$, with $U=0$ at $\delta=0$, and $U=1$
+at $\delta=1$ by the same contact estimates in \cite{twelve}.
+
+\subsection{Two costs drawing on the same moment bound}
+
+Consider the degree-six polynomial
+\[
+ R_*(t)=540(t+2.83)g(t)
+       =1+\sum_{j=1}^6 b_j^*Z_j(t/4),\qquad
+ D_*=\sum_{j=1}^6 b_j^*\left\|\sum_{v\in S}e_j(v)\right\|^2.
+\]
+The six coefficients are strictly positive. Its even part agrees
+with that of $R$. We will bound $D_*$ from above using $U$ and
+from below using a single pair with product close to $-4$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+$X$ & $\rho$ & $p$ & $\ell_0$ & $A$ & $B$ & $H_0$\\
+\midrule
+3.15 & 6.280 & .410 & 0   & 2.61 & 1.01 & .6\\
+3.20 & 6.341 & .396 & .6  & 2.53 & .99  & 2.6\\
+3.40 & 6.630 & .350 & 2.6 & 2.20 & .88  & 46\\
+3.55 & 6.900 & .320 & 46  & 1.90 & .77  & 175\\
+3.70 & 7.210 & .300 & 175 & 1.55 & .63  & 400\\
+\midrule
+4.00 & 8.000 & .300 & 0   & & &\\
+\bottomrule
+\end{tabular}
+\caption{Bounds with an upper limit $X$ on $X_*$. The constants
+$A,B,H_0$ concern the exclusion test if $X_*>X$.}\label{tab}
+\end{table}
+
+\begin{prop}\label{unpaired}
+For $0<\delta<400$, take the first row of Table~\ref{tab} with
+$X\ge X_*$. One of the first five rows always suffices. For
+$\delta\ge400$ use the last row alone. Then
+\begin{gather}
+  \ell_0 n\le D_*\le n\delta-270(8-\rho)U
+       \quad\text{for the first five rows},\label{two}\\
+  E_0=\frac{8U(U-\delta)_+}{d}\le E\le\rho U,\qquad
+  E\le .163(U+19)U\ \text{if }X\le3.20.\label{E}
+\end{gather}
+\end{prop}
+\begin{proof}
+Write $\sum'$ for summation over the ordered pairs giving the
+products $-x$, $2<x<4$. The nonnegative coefficients of $g$
+in the zonal basis give $\sum' g(x)\le U$ by summing on
+$\un\times\un$, since $g(4)=1$. Also $E=2\sum'xg(x)$.
+This suffices for the upper estimate with $\rho=8$.
+
+For a fixed step $v$, consider all its partners $w_i$ with
+$x_i=-v\cdot w_i>2.83$, numbering $k$ in this row, excluding
+an opposite. Then
+\[
+ \left(\sum_i x_i^2\right)^2
+ \le 4\left|\sum_i x_i w_i\right|^2
+ \le 8\left(\sum_i x_i^2+\left(\sum_i x_i\right)^2\right)
+ \le 8(k+1)\sum_i x_i^2 .
+\]
+Thus $\sum_i(x_i^2-8)\le8$. Since $2.828<\sqrt8<2.83$,
+\[
+ \sum_i (x_i-2.83)g(x_i)
+ \le \frac{8g(X)}{X+2.828}.
+\]
+Here $g(x)/(x+2.828)$ is increasing for $x\ge2$ by its factors.
+The first five rows satisfy
+$5.66+16g(X)/(X+2.828)\le\rho$. Summing the row inequality over
+the unpaired steps gives
+\[
+ \sum'(x-2.83)g(x)\le(\rho/2-2.83)U.
+\]
+This implies $E\le\rho U$. Summing $R_*$ gives
+\[
+ D_*=n\delta-540(4-2.83)U+540\sum'(x-2.83)g(x),
+\]
+which proves the upper bound in \eqref{two}.
+
+The lower bound on $E$ follows as in \cite[Section 2]{angles}.
+For clarity, sum the nonconstant even feature vectors scaled by
+$\sqrt{b_j}$ separately on $\paired$ and $\un$. The two sums have
+inner product $-(4320-d)U$ by vanishing of $W_0$ on mixed products.
+Their squared norms are $(4320-d)d$ and $2160U+270E-U^2$.
+Cauchy--Schwarz gives $4320U^2\le d(2160U+270E)$, also true for
+$d=4320$ by nonnegativity of the second norm. Use $E\ge0$.
+For the small-set bound use
+\[
+ W_0(t)/360\le .163(1-20Z_3(t/4))
+ \quad(t\in[-3.2,-2]\cup\{-1,0,1,2\})
+\]
+and sum over distinct elements of $\un$, using nonnegativity of
+the degree-three sum on all pairs.
+
+It remains to show that for $n\ge3920$ and each of the first five
+rows, $X_*>X$ implies $D_*>nH_0$. This will give the lower
+bound in \eqref{two} by using the preceding row, or $D_*\ge0$
+for the first row. It will also exclude $X_*>3.70$ for $\delta<400$.
+For the latter assertion the upper bound $D_*\le n\delta$ is
+needed even before knowing $X_*\le3.70$. For this purpose observe
+that $(x-2.83)/(x^2-8)$ times $g(x)$ is increasing on
+$[2.83,4]$. Indeed it is the product of the increasing functions
+$(x-2.83)/(x-\sqrt8)$ and $g(x)/(x+\sqrt8)$. Evaluating at four
+and using the same row sum gives $\sum'(x-2.83)g(x)\le(4-2.83)U$.
+
+Take the pair $u,v$ of product $-X_*$, let $h=u+v$,
+$r=|h|^2=8-2X_*$ and $z_w=h\cdot w/\sqrt r$ for $w\in S$.
+Except at $u,v$ a positive $h\cdot w$ forces both $u\cdot w$
+and $v\cdot w$ to exceed $-2$, since each is at most two.
+Hence every such positive product is one or two by $2\sqrt r<3$.
+For $J(z)=\sum_{j=0}^6 a_j Z_j(z/2)$,
+\[
+ \sum_{w\in S}J(z_w)
+ \ \ge\ n a_0-\sqrt{D_*\sum_{j=1}^6 a_j^2/b_j^*}
+\]
+by Cauchy--Schwarz. At $u,v$ we have $z_u=z_v=\sqrt r/2$. If $r<1/4$ use $J(z)=z(z+2)(z+1)^2$.
+Positive heights are impossible except at $u,v$ so the sum is
+at most $2J(1/4)$. If $1/4\le r\le 8-2X$, take
+\[
+      J(z)=f_0(\sqrt r\,z),\qquad
+      f_0(t)=t(t-1)(t-2)(t+A)(t+B)^2 .
+\]
+Now $A>2\sqrt r$ and the sum is at most $2f_0(r/2)$.
+With $V$ the indicated upper bound, the coefficients satisfy
+\begin{equation}\label{test}
+       3920a_0-V>0,\qquad
+       (3920a_0-V)^2>3920H_0\sum_{j=1}^6 a_j^2/b_j^* .
+\end{equation}
+These are polynomial sign tests in $r$, detailed below.
+Since $V\ge0$, division by 3920 in the unsquared comparison gives
+the claim for every $n\ge3920$. This proves the proposition.
+\end{proof}
+
+\subsection{The second shell}
+
+Use the notation of \cite[Section 2]{segments}. In the order
+$C,B,Z,A$, count ordered pairs from $S\times S$, $S\times T$,
+$T\times T$, $S\times T$ with respective products $1,3,4,2$. Set
+\[
+  \ell=.00027,\quad \kappa=(480\ell-1)/72,\qquad
+  \loss=m-61440-\kappa(C-B)-\ell(Z-A).
+\]
+We have
+\begin{align}
+  \loss&\le L=
+  \begin{cases}
+     0&\delta=0,\\
+     13.2&\delta=1,\\
+     33.65-.90\delta+.006\delta^2+2.60U-pE&\delta\ge2 ,
+  \end{cases}\label{L}\\
+  |\avgY{m-61440-\loss}|&\le .01\avgY{\delta} .\label{Lerr}
+\end{align}
+Indeed all comparisons in that section on $T$ or on $S\times T$
+still apply. Every paired step has integral products of absolute
+value at most two with all steps on other contact lines by
+\eqref{even} after sign choice. Thus the cases $\delta=0,1$
+are unchanged since $U=0,1$ respectively at that center.
+The reversal error uses just those moments at $\delta=0$ and
+the general bounds $n\le4320$, $m\le132000$.
+
+For $\delta\ge2$ use the same polynomial matrix from
+\cite[Section 2.3]{segments}. Its first polynomial $f$, acting
+on products within $S$, has two additional estimates
+\[
+           f(-4)>-2.60,\qquad f(t)\le-p\, W_0(t)/360
+                              \quad(-X\le t\le-2).
+\]
+Therefore the cost $-f(-4)U$ of absent opposite terms in that
+calculation is at most $2.60U$, and the newly allowed products
+contribute at most $-pE$. This proves \eqref{L}.
+
+\section{A dimension estimate for the third shell}\label{third}
+
+Let $w\in Y$ have $|w|^2=8$. We have at most $1210000$ such
+partners by \cite[Section 2]{paired}, using only \eqref{even}.
+Call a line of $\paired$ marked if its steps have nonintegral
+product with $w$, and write $\marknum(w)$ for their number.
+By \eqref{even} the absolute product on such a line is in $(0,1)$.
+Define for $n'=4320-d$
+\[
+ B(d)=
+ \begin{cases}
+ 0&d=0,\\
+ b(d)+.139(42717400/n'-9199)&0<d\le800,\\
+ n'/2&d>800,
+ \end{cases}
+ \quad
+ b(d)=
+ \begin{cases}
+ 6&d\le80,\\
+ 12&80<d\le400,\\
+ 36&400<d\le800.
+ \end{cases}
+\]
+\begin{prop}\label{inc}
+We have
+\begin{equation}\label{bill}
+ \frac{.00031}{2160}\avgY{\sum_{|w|^2=8}\marknum(w)}
+       \le\avgY{J(d)+1.19U},\qquad
+ J(d)=\frac{.00031\cdot1210000}{2160} B(d).
+\end{equation}
+\end{prop}
+
+When $d=0$, \cite[Section 3.1]{segments} gives $\marknum(w)=0$.
+Its argument uses only the full design and the possible heights
+$|v\cdot w|\in [0,1]\cup\{2,3,4\}$ on that design. For $d>800$
+the count of all lines suffices. For $0<d\le800$ let
+\[
+      H_w=\{u\in\paired : u\cdot w=4\},\qquad h=h(w)=|H_w| .
+\]
+Each $u$ is a common neighbor touching both zero and $w$.
+We first count only the marked lines perpendicular to all of $H_w$.
+
+\subsection{Dimension left for perpendicular lines}
+
+If such a marked line exists then $w\notin\operatorname{span}(H_w)$.
+The projected vectors $u-w/2$, for $u\in H_w$, have squared norm
+two and off-diagonal products $u\cdot u'-2\le0$. They are linearly
+independent. In fact any dependence gives one with nonnegative
+coefficients by moving the negative terms to the other side. The
+two sides then have nonpositive product and are equal, so both
+vanish. A nontrivial nonnegative dependence would put $w$ in the
+span of the original steps, a contradiction.
+
+Consequently $H_w$ is independent and the perpendicular marked
+lines lie in a space of dimension $16-h$. For lines with
+representatives of length two and mutual products $0,\pm1,\pm2$,
+upper bounds $N_k$ in dimensions $k=0,\ldots,16$ are, in order,
+\[
+ 0,\ 1,\ 3,\ 6,\ 12,\ 21,\ 36,\ 63,\ 120,\ 179,\ 262,\ 378,\
+                 540,\ 765,\ 1080,\ 1524,\ 2160 .
+\]
+For $2\le k\le8$ use $t^2(t^2-4)$ on step products, and for
+$9\le k\le16$ use $W_0(t)$. Each has nonnegative coefficients in
+$Z_j^k(t/4)$ and is nonpositive on the indicated distinct-line
+products. Sum on one representative per line and take the integer
+part of the ratio of the diagonal value to the constant coefficient.
+
+Set $N_k=0$ for $k<0$. The list gives
+\begin{equation}\label{table}
+   N_{16-h}\le b(d)+.139\,\omega(w)^2,\qquad
+   \omega(w)=\left(124.8-\frac{40320h}{n'}\right)_+ .
+\end{equation}
+One needs to check only $0\le h\le16$ at $n'=4240,3920,3520$,
+the left endpoints of the three ranges of $n'$.
+
+\subsection{A weighted second moment}
+
+We claim
+\begin{equation}\label{weight}
+      \sum_w \omega(w)^2\le1210000(42717400/n'-9199).
+\end{equation}
+Let $c_j$ be the coefficients in \code{paired/count.json}
+divided by $10000$. Write $W_j=\sum_w\omega(w)e_j(w)$. The angular
+bound on this shell, with these nonnegative weights on the points,
+gives
+\[
+       \sum_{j>0} c_j\|W_j\|^2\le1210000\sum_w\omega(w)^2 ,
+\]
+where the constant term can be discarded. Take
+\[
+ g(t)=W_0(t)(t^2-9)=\sum_{j=0}^8 g_j Z_j(t/\sqrt{32}).
+\]
+We have $g_0>124.8$. On products $u\cdot w$ with $u\in\paired$
+we have $g\le0$ except at $\pm4$ where $g=20160$.
+The counts at these two values agree. Thus
+\begin{equation}\label{mixed}
+   (n')^2\left(\sum_w\omega(w)^2\right)^2
+ \le\left(\sum_w\sum_{u\in\paired}\omega(w)(g_0-g(u\cdot w))\right)^2.
+\end{equation}
+Indeed when the weight is positive, the sum over $u$ of
+$g_0-g(u\cdot w)$ is at least $n'\omega(w)$.
+
+For
+$J_*(z)=\sum_{j=2,4,6,8}(g_j^2/c_j)Z_j(z)$ interpolate
+$J_*(z)=a+bZ_4(z)+cZ_6(z)$ at $0,1/4,1/2$.
+We have $b,c<0$, $a<-9199$ and
+$2(J_*(1)-a-b-c)<42717400$. Summing on $\paired$, correcting
+for the equal and opposite steps and dropping nonpositive terms,
+gives
+\[
+ \sum_{j=2,4,6,8}\frac{g_j^2}{c_j}
+       \left\|\sum_{u\in\paired} e_j(u)\right\|^2
+       \le (n')^2(42717400/n'-9199).
+\]
+Apply Cauchy--Schwarz on the right of \eqref{mixed} and cancel
+the common factor if it is positive. This proves \eqref{weight}.
+Together with \eqref{table} it bounds the sum of perpendicular
+marked counts by $1210000 B(d)$.
+
+\subsection{Other marked lines}
+
+For each remaining mark choose $u\in H_w$ not perpendicular to it,
+counting all choices for an upper bound. Choose $v$ on the marked
+line with $u\cdot v=1$ or $2$. At the new origin $u$ consider
+\[
+        p=-u,\qquad q=w-u,\qquad r=v-u .
+\]
+Here $p,q$ are perpendicular contacts. The product $q\cdot r$
+is nonintegral. Since $|r|^2=6$ or $4$, $q$ must be unpaired.
+Indeed a paired step has integral product with every step
+of either length.
+
+For a fixed unpaired $q$ there are at most $3050$ choices of
+$p$. To see this in the perpendicular space use
+$(t+3)t(t^2-1)(t^2-4)$ on contact products. Its coefficients
+in $Z_j^{15}(t/4)$ are nonnegative. For products below $-3$,
+including an opposite if present, write $t=-3-z$. For $k$ such
+partners their sum has squared length at most $2k(k+1)$, giving
+$\sum z\le\sqrt{8k(k+1)}-3k\le1$. The last step follows by squaring
+and using $(k-1)^2\ge0$. The polynomial at $-3-z$ is at most
+$720 z$, and is nonpositive on the remaining possible products
+of distinct contacts. Thus the sum per row is at most
+$7\cdot720+720$, giving the ratio bound $3050$. For $u\cdot v=1$ the step $r$ has squared
+length six and product three with $p$, giving at most $2300$
+choices by \cite[Section 2.1]{segments}. For $u\cdot v=2$,
+$r$ is a contact of product two with $p$, with at most $408$
+choices by \cite[Section 3.2]{segments}. Indeed two such contacts
+have product at least $-2$ by perpendicular projection. The new
+interval therefore adds no possible projected products in this
+last count.
+
+These choices reconstruct the original data. Use \eqref{tr} for the
+move to $u$. The extra contribution on the left of \eqref{bill}
+is at most
+\[
+       \frac{.00031}{2160}\lambda\cdot3050(2300+408)\avgY{U}
+              \le1.19\avgY{U}.
+\]
+This proves Proposition~\ref{inc}.
+\section{Truncated sums on a contact progression}\label{end}
+
+For $y\in Y$ write $s=|y|^2$. Split the exceptional partners,
+those with $s\notin 2\Z$, into the low set $\lowH$ for $10<s<16$
+and the high set $\topH$ for $s>16$. Take $e=y/\sqrt{s}$,
+$z=v\cdot e$ for $v\in S$. With $P,W,H$ and $Q_s$ as in
+\cite[Section 4]{segments}, using the new coefficients in
+\code{wide/lines.json} for $Q_s$, set $c=.55$ and
+\[
+  \mathcal A=
+  \sum_{y\in\lowH}\sum_{v\in S} Q_s(2v\cdot y)
+  +\sum_{y\in\topH}\sum_{v\in S} cH(s)P(z) .
+\]
+Then
+\begin{equation}\label{ang}
+ 4320\sum_{y\in\lowH\cup\topH}F(|y|)
+  \le \mathcal A+4320\cdot .52\delta +6D_e+.62D ,
+\end{equation}
+strictly if there is any exceptional partner. To see the constants,
+use the two angular estimates of \cite[Section 4]{paired} with
+the actual contact set. Only even positive degrees occur in the low
+calculation, so $D_e$ suffices there. The recorded bound on the
+constant term ratio $q_0(s)/\cB(s,3.38)$ there is below $2200$
+for the new coefficients in both verifications. Thus
+$2200+c\cdot41<.52\cdot4320$ pays
+for the two constant terms. The estimate for the high angular
+error uses the full $D$. Neither estimate requires pairing.
+
+We will prove
+\begin{equation}\label{sum}
+       \avgY{\mathcal A}/4320 \le
+          \avgY{J(d)+(1.19+1.49)U}.
+\end{equation}
+
+\subsection{High terms and the choice of a closest site}
+
+Use the maximal progressions of consecutive occupied sites at
+spacing two from \cite[Section 4]{segments}. For each high partner
+and actual contact $v$ transfer $cH(s)W(z)$ one step along $v$.
+If the resulting squared distance to the partner is even, go one
+further step if present, stopping at the first step if the second
+is missing. In the absence of a stop, the resulting squared distance
+is exceptional by second difference eight. Arrivals at high partners
+are paid as in \cite[Section 4.1]{segments} by $cH(s)(W(z)-P(z))$
+at those partners with the reverse direction $v$. That direction
+is an actual contact because every site traversed was occupied.
+This comparison uses \eqref{tr}. In the remaining terms, including
+stops, we can still identify the original sources before any
+change of origin.
+
+For a progression and a partner giving a low term, take a closest
+site $x_0$ of the progression with lexicographic tie breaking. When
+$x_0$ is interior orient the step so that
+\[
+        x_j=x_0+jv,\qquad s_j=|x_j-y|^2=a+bj+4j^2,
+                    \qquad 0\le b\le4 .
+\]
+As in \cite[Section 4.2]{segments} either $a=8$ with $0<b<2$
+and the line is marked, or $10\le a<16$. Indeed $s_0,s_{-1}$
+would both be even for $a=0,4,6$ by \eqref{even}.
+Only $j=-1,0,1$ can contribute low terms.
+
+If both adjacent sites are interior, we have each low term twice
+by evenness of $Q_s$. Apply the full line inequality
+\cite[(4.2)]{segments} with the new coefficients. Explicitly for
+$u_j=b+8j$ and $\ci=\{j\in\{-1,0,1\}:s_j<16,\ s_j\notin 2\Z\}$
+nonempty, we checked
+\[
+  2\cdot10^{-12}+\sum_{j\in\ci}Q_{s_j}(u_j)
+  +.275001\sum_{\substack{1\le |j|\le3\\s_j\ge16}}
+        H(s_j) W\left(\frac{|u_j|}{2\sqrt{s_j}}\right)
+        \le .00031\,\ones_{a=8}.
+\]
+It gives at most $.00031$ per copy if $a=8$, and zero otherwise,
+after change of origin to $x_0$. This includes the signed reversal
+error and the relative weight factors for transfers. Actual high
+sources are a subset of those allowed in that bound.
+
+\subsection{One copy per orientation}
+
+If one or both adjacent sites are endpoints, pay all high transfers
+to these low sites separately below. Split the signed low sum
+into two copies. Start with one term per low site in each copy.
+For each adjacent endpoint omit that site's term from one copy,
+using different copies for the two endpoints. This gives exactly
+the terms present, as an endpoint has only one actual step along
+the progression. When there is one complete copy, apply the
+full line inequality to that copy alone, including its signed
+reversal error. The high summands in that inequality can be dropped
+since they are nonnegative. By Proposition~\ref{inc} the entire
+averaged cost of complete copies divided by 4320 is at most
+$\avgY{J(d)+1.19U}$, using at most two per marked line.
+
+For a truncated copy use positive parts on the closest site and
+the \emph{other} adjacent site, and assign this cost to the omitted
+endpoint $E$. Fix $E$ and its inward step. The closest site is then
+the first site inwards. If $a=8$ the cost per partner is at most
+$.00029$ by the new boundary estimate below. If $a\ge10$ the cost is at most
+$2160\cdot .215\,\cB(a,3.25)$, taking the
+step from the closest site away from $E$. The slope in \eqref{inner} is in $[-4,4]$ since the closest site is interior.
+Here $\cB(t,R)$ is the spherical mean of the Blichfeldt weight,
+so for every point $z_0$,
+\[
+                 \sum_{y\in Y}\cB(|y-z_0|^2,R)\le1 .
+\]
+Thus the cost assigned to $E$ in this paragraph is at most
+\begin{equation}\label{truncated}
+          C_1=.00029\cdot1210000+2160\cdot .215
+\end{equation}
+before the factor for changing origin, by summing at the first
+site inwards.
+
+\subsection{A closest endpoint}
+
+If the closest site is itself an endpoint $E$, write $v$ for its
+inward contact and $u=2v\cdot(y-E)\le4$. We have
+$s_i=|y-E-iv|^2=a-iu+4i^2$ for the indices $i\ge0$ present.
+As in \cite[Section 4.3]{segments} only the first two sites can
+give low terms. For $a=0$ the distances are all even in square.
+At $a=4$ either $s_1$ is even or it belongs to $(12,16)$ by the
+new contact rule. If $a=6$ and a low term occurs, $s_1>10$.
+In these exceptional cases $s_2=2s_1+8-a>16$, and for $a\ge8$
+one has $s_2\ge a+8$. For $a=4,6,8$ the only possible low site
+is at index one. Use the bounds
+\[
+   Q_s(s+4-a)\le
+   \begin{cases}
+     .0042 & a=4,\ 12\le s\le16,\\
+     .0050  & a=6,\ 10\le s\le16,\\
+     .00029& a=8,\ 10\le s\le16.
+   \end{cases}
+\]
+These are boundary estimates for the new $Q_s$.
+
+Now let $10\le a<16$. If $u\ge-4$, put $s=a+4-u$ and
+$Q_s^+=\max(0,Q_s)$, taking zero outside the low range. Then
+\begin{equation}\label{inner}
+ Q_a^+(u)+j Q_s^+(8-u)
+     \le 2160\,\cB(a,3.25)
+             \begin{cases}.215&j=1,\\ .50&j=2.\end{cases}
+\end{equation}
+Use $j=1$ for the truncated copy above, where $u$ is the slope
+with respect to the step away from the omitted site. Here use
+$j=2$, since the endpoint contributes only once.
+
+For $u<-4$ only the actual endpoint contributes, and there is
+only one copy. Put $t=|y-(E-v)|^2=a+4+u$, so that
+$1.35<(\sqrt{10}-2)^2\le t<a$. We have
+\begin{multline}\label{outer}
+ Q_a^+(u)\le2160\big(.50\cB(a,3.25)+.011\cB(t,1.35)\\
+                +.41\cB(t,2.1)+.38\cB(t,2.35)\big).
+\end{multline}
+Summing at $E$ and at the unoccupied site $E-v$ gives the
+following total upper bound per endpoint for low terms with this
+closest site,
+\begin{multline}\label{endpt}
+  C_0=2\big(.0042\cdot4320+.0050\cdot132000+.00029\cdot1210000\big)\\
+               +2160(.50+.011+.41+.38).
+\end{multline}
+
+\subsection{Remaining high transfers}
+
+Assign stops to the endpoint where they stopped. For the other
+remaining high terms, the destination is a low site and the closest
+site is either an endpoint or adjacent to one. Assign to that endpoint
+$E$, choosing one consistently when there are two options.
+A low site lies within one step of the closest site. Since the transfer
+uses at most two steps, its original source is within four steps
+of $E$.
+
+For a fixed $E$ sum over the positions $E+iv$ with $0\le i\le4$
+on the progression. At each position at most one orientation
+is needed for \emph{all} the assigned high terms. At $i=0$ only
+the inward contact exists. At $i=1$ the site cannot itself be
+the closest, as the source is high and the destination low,
+so a nonzero transfer must point towards $E$. Indeed if $E$ is
+closest then $2v\cdot(y-E)\le4$ and the inward step at index
+one has negative projection on the partner direction. At $i\ge2$
+the same reasoning applies with the closest site at index zero
+or one. A stopped transfer is from index one towards zero.
+In these assertions we use $W(z)=0$ for $z\le.965$.
+The bound of \cite[Section 4]{ann} for the sum of $H(s)W(z)$
+with a fixed direction now gives
+\[
+                         C_2=5c\cdot6.6\cdot41
+\]
+as an upper bound at $E$.
+
+For \eqref{truncated}, \eqref{endpt} and this last estimate, apply
+\eqref{tr} only once, directly from the original source to $E$,
+a displacement of length at most eight. We used positive costs
+and each endpoint with its inward direction is one unpaired contact.
+In total
+\[
+                    \lambda(C_0+C_1+C_2)/4320<1.49 .
+\]
+Adding the estimate for complete copies proves \eqref{sum}.
+\section{Conclusion and verification}\label{endproof}
+
+Combine \eqref{L}--\eqref{Lerr}, \eqref{ang} and \eqref{sum}.
+Then
+\begin{align*}
+ \avgY{\sum_{y\in Y}F(|y|)-G(0)/16}
+ &\le \avgY{L-(\alpha-.53)\delta+
+           \frac{6D_e+.62D}{4320}+J(d)+2.68U}\\
+ &\le -\tfrac12\avgY{\delta}.
+\end{align*}
+The first inequality is strict if a positive measure of roots
+has an exceptional partner. For the second, the bound is zero at
+$\delta=0$. Otherwise insert \eqref{D}. At $\delta=1$ we have
+$U=1$, $E=0$. For $\delta\ge2$ the coefficient of $E$ becomes
+$.375-p$, so use the appropriate end of the interval \eqref{E}.
+Thus in each row we check
+\begin{multline}\label{money}
+  B_0+.53\delta+2.68U+
+   \frac{6.62n\delta-6\cdot2160U}{4320}+J(d)+(.375-p)E\\
+              \le(\alpha-.5)\delta ,
+\end{multline}
+where $B_0=13.2$ for $\delta=1$ and otherwise
+$B_0=33.65-.90\delta+.006\delta^2+2.60U$.
+Check integer pairs $1\le\delta\le4320$, $0\le U\le4320-\delta$ with
+$d$ even, enforcing Proposition~\ref{unpaired} including
+$270(8-\rho)U\le n(\delta-\ell_0)$.
+There are $5594883$ comparisons across the rows, with smallest
+margin before subtracting $1/2$ above $1.25$ per $\delta$,
+at $(\delta,U,X)=(3,23,3.2)$.
+
+The density and stability argument of \cite[Section 5]{segments}
+applies with this energy inequality. In particular with
+$k=16F/G(0)$ the identity $k*\mu_Y=1$ for counting measure
+$\mu_Y$ under the exact rules forces all distances even in
+square by strictness, using exponential weights in \eqref{tr}.
+The same Schwartz square root and reference packings thus give
+the same vanishing-field criterion. In the compactness step the
+new product set is closed and the distance cutoffs remain strict,
+so a violation in a local limit would violate the approximating
+rules. Both rules are inherited on taking subsets. Thus the
+estimates on a period torus and on balls yield Theorem~\ref{main},
+including the positive tolerance and equality assertion.
+
+\subsection{Arithmetic details}
+
+All decimals in the inequalities are exact. Use \code{replay.py}
+as described in the README. The two paths are separate calculations
+in this project, using \code{python-flint} 0.9.0 and the standard
+library respectively. Earlier certificates are reused with a single
+new data file, \code{wide/lines.json}. Its SHA-256 digest follows.
+
+\begin{Verbatim}[fontsize=\small]
+8c9ee324c0e1516c29879627e45f68e5635bf19227b4d5fa31b3bafa3665e0df
+\end{Verbatim}
+
+We searched for this table using \code{find\_lines.py}. The new
+objective puts a cost on truncated sums at the same time as
+requiring the signed inequalities on complete progressions.
+The numerical optimization plays no role in verification.
+Use the paired paper's line and angular checks with
+\code{--wide} to read the new input and check the lower constant-term
+cost. These include the interpolation and Fourier comparisons.
+For \eqref{inner} and \eqref{outer}, and the three boundary prices,
+use \code{ends.py} and \code{ends\_cross.py} with the methods of
+\cite[Section 6.2]{segments}. In the near case the first term
+is bounded over all $|u|\le4$, the second over all $a\le s\le16$
+on each slab for $a$, before applying the multiplicity factors.
+
+The primary calculation \code{check.py} solves for the previous
+two-shell polynomial. For each extra sign on $f$ divide out the
+zero at $-2$ and use Sturm's theorem. For \eqref{test}, expand
+$J$ in the zonal basis term by term. The constant coefficient and
+the sum of weighted squares have only even powers of $\sqrt r$.
+Check the two polynomial signs on each interval by Sturm's theorem.
+Use integer enumeration for \eqref{money}, rounding $J(d)$ upwards
+in units of $1/4320000$ and the remaining fractional cost upwards
+in units of $1/(4320000d)$.
+
+The second calculation \code{crosscheck.py} tests polynomial
+signs by Bernstein coefficients and solves the harmonic equations
+by explicit expansions and interpolation. It interpolates the
+two residuals in \eqref{test} in $\sqrt r$ through degrees twelve
+and twenty-four, respectively. For \eqref{money} check the small
+deficits directly. If $\delta\ge4$ use $0\le E\le\rho U$, keeping
+from \eqref{E} also $(8-\rho)U\le(8+\rho)\delta$. The resulting
+upper estimate at fixed $\delta$ is increasing in $U$, since
+$J(d+1)-J(d)>-.09$ and the other terms have slope at least $2.28$.
+It suffices to check the largest $U$ of the right parity allowed
+by this last restriction, \eqref{two} where applicable, and
+$U\le n$. This gives a second check of \eqref{money} with 5723
+comparisons.
+
+\subsection{Relation to the four-dimensional method}
+
+A useful feature of Jaswal's four-dimensional preprint
+\cite[Sections 3 and 4]{jaswal} is the use of marked configurations
+to constrain a weighted neighbor count. Here the Fourier estimate
+supplies a global comparison with weights on more than one shell.
+The pair realizing $X_*$ plays a special role locally. Estimates
+on its sum impose a lower bound for $D_*$ even if there is just
+one such pair. The upper bound for $D_*$ also charges every contact
+without an opposite. A uniform estimate on either quantity in
+isolation loses this dependence.
+
+The obstruction to removing the second hypothesis is visible in
+this same argument. A product in $(-2,-1)$ can allow a nonintegral
+positive height when the other product equals two. Also $R_*$ is
+positive on $(-2,-1)$, outside the row sum controlled here. No
+bound for that extension is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ann} \emph{Two diameters in dimension sixteen}, revised
+companion draft, \code{annulus/annulus.pdf}.
+\bibitem{twelve} \emph{Four short distances in dimension sixteen},
+companion draft, \code{annulus/twelve/twelve.pdf}.
+\bibitem{paired} \emph{Paired contacts in dimension sixteen},
+revised companion draft, \code{annulus/paired/paired.pdf}.
+\bibitem{segments} \emph{Contact segments in dimension sixteen},
+companion draft, \code{annulus/segments/segments.pdf}.
+\bibitem{angles} \emph{A range of angles in dimension sixteen},
+companion draft, \code{annulus/angles/angles.pdf}.
+\bibitem{jaswal} M.\ Jaswal, \emph{The sphere packing problem in
+dimension 4}, preprint, 15 December 2026,
+\href{https://doi.org/10.5281/zenodo.25255648}{doi:10.5281/zenodo.25255648}.
+\end{thebibliography}
+\end{document}

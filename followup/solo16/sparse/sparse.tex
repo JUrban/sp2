@@ -1,0 +1,752 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Rounding and stability in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ROUNDING AND STABILITY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sm}{\smallsetminus}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lead}{\mathcal L}
+\newcommand{\Proj}{\operatorname{proj}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Rounding and stability in dimension sixteen\par}
+\vspace{10pt}
+{\large From sparse conflicts to sphere packings with vacancies\par}
+\vspace{10pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad COMPANION TO THE LATTICE PROOF}
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted argument isolating the Barnes--Wall
+lattice among perfect lattices of minimum length two through covolume
+$16.11$. Our rounding procedure allows the nearest dual vectors to
+give inconsistent pairings at first. A spherical cap bound and a
+rank count force all the inconsistencies to disappear. We then
+obtain the Barnes--Wall density bound for packings of unit balls
+whose centers lie within $0.029$ of sites of an arbitrary lattice of
+covolume greater than eight. This allows nonperiodic packings with
+vacancies. The unrestricted packing problem remains open.
+\end{abstract}
+
+\section{Results}
+
+Let $V=\pi^8/8!$ be the volume of the unit ball in $\R^{16}$.
+Normalize the Barnes--Wall lattice $\BW$ to have shortest nonzero
+length two and covolume sixteen. Write $\Delta_B=V/16$.
+All the numerical bounds in this paper are rational, including
+terminating decimals.
+
+\begin{theorem}\label{perfect}
+Let $L$ be a perfect lattice in dimension sixteen with shortest
+nonzero length two. If its covolume is at most $16.11$ then $L$ is
+isometric to $\BW$.
+\end{theorem}
+Here perfect means that the dyads $xx^\top$ of the shortest vectors
+span the space of real symmetric matrices of order sixteen.
+
+\begin{theorem}\label{stab}
+Let $\Gamma$ be a lattice in $\R^{16}$ of covolume greater than eight.
+Suppose the centers of a packing of unit balls are all at distance at
+most $0.029$ from $\Gamma$. Then the upper density in expanding balls,
+even allowing the balls to translate, is at most $\Delta_B$. Equality
+requires $\Gamma$ to be an orthogonal image of $\BW$. If the occupied
+sites and their displacements have a common full lattice of periods,
+equality also requires every site to be occupied and the displacement
+to be constant.
+\end{theorem}
+
+Each center has a unique nearby site if the lattice minimum exceeds
+$0.058$. In general, choose any such site. The choices for distinct
+centers are automatically different by separation. The equality
+statement about periodicity refers to the resulting labelling.
+
+\begin{cor}\label{cosets}
+Suppose two or three distinct translates $L+jt$ for consecutive
+integers $0\le j<k$, $k\in\{2,3\}$, together form a packing of
+unit-ball centers. The density is at most $\Delta_B$ with equality
+only for an isometric copy of $\BW$ if
+\[
+  \dist(2t,L)\le0.116\quad (k=2),\qquad
+  \dist(3t,L)\le0.087\quad (k=3).
+\]
+\end{cor}
+\begin{proof}
+Choose the nearest $z\in L$ to $kt$, and put $a=t-z/k$.
+The translate $z/k+L$ has order $k$ since $k$ is prime and
+$|a|<2$. Translate the entire packing by $-(k-1)a/2$.
+Its displacements from the sites of $\Gamma=L+\Z z/k$ are
+$(j-(k-1)/2)a$, of length at most $0.029$. Every site is used,
+so $\Gamma$ has minimum at least $1.942$. The lattice theorem
+\cite{lat} gives $\cov(\Gamma)\ge16(0.971)^{16}>8$.
+Apply Theorem~\ref{stab}.
+\end{proof}
+
+The proof uses the cyclic inequality and rounding framework of
+\cite{lat}, the even determinant gap of \cite{gap} and the deformation
+argument of \cite{stb}. The two earlier cutoffs in \cite{stb} are
+$16.013$ and $0.01$. The improvements here come from a shifted
+character test, a bound on the rank of a skew-symmetric matrix,
+and stronger estimates on the contact geometry.
+
+\section{A shifted version of the cyclic inequality}\label{cyc}
+
+For a lattice $L$ as in Theorem~\ref{perfect}, put $D=\cov(L)$.
+Count lines $\{\pm x\}$ once, taking one representative of each.
+Put
+\[
+ s_x=|x|^2/4,\quad u_x=s_x-1,\quad
+ W(s)=(1-16(s-1)/3)_+,\quad w_x=W(s_x),\qquad Y=\{x:w_x>0\}.
+\]
+Define
+\begin{align*}
+ n&=\sum_xw_x,& R&=\sum_xw_xu_x,\\
+ F(y)&=\sum_x w_x(1-\cos(2\pi x\cdot y)),&
+ E&=\sum_y w_y F(y).
+\end{align*}
+Both indices of $E$ run over lines. With unit spherical harmonic
+evaluation vectors $Y_j$ as in \cite{lat}, let
+\[
+ Z=\sum_{j=2,4,6}\alpha_j\left\|\sum_x w_xY_j(x/|x|)\right\|^2,
+ \quad
+ (\alpha_2,\alpha_4,\alpha_6)=
+ \left(\frac{255}{11264},\frac{85}{384},\frac{323}{704}\right).
+\]
+Set $z=\sqrt Z$, $d(y)=\dist(y,L^*)$ and $U=5/8$.
+
+\begin{prop}\label{scores}
+For $D\le16.11$ we have
+\[
+ n>2107,\qquad R<7,\qquad
+ E<278000,\qquad E+3500Z<389000.
+\]
+Also $F(y)>1220$ whenever $d(y)^2\ge U$.
+\end{prop}
+\begin{proof}
+Use the cyclic criterion in \cite{lat} with $\tau=29/100$,
+$N=65535$ and the records below. The first four use the respective
+functionals of the lattice and stability papers, changing the
+coefficient of $Z$ to 3500 in the fourth. Here $E^\circ$ omits the
+diagonal from $E$. The last column gives strict upper bounds for the
+functionals. The verification details are in Section~\ref{arith}.
+\[
+\begin{array}{c@{\qquad}ccc@{\qquad}r@{\quad}r@{\quad}r}
+ \toprule
+ \text{Record}&d&p&k&\lambda&\text{Functional}&\text{Bound}\\
+ \midrule
+ \code{n}&79&7&8&6&-n&-2107\\
+ \code{r}&79&7&8&145&R&7\\
+ \code{e}&79&7&8&0.003&E^\circ&277890\\
+ \code{z}&79&7&8&0.003&E^\circ+3500Z&388890\\
+ \code{h}&59&6&6&6&-F(y)&-1220\\
+ \bottomrule
+\end{array}
+\]
+As in \cite{lat}, $0\le E-E^\circ\le32\pi^2(3/64)R<110$.
+
+Here is the modification for the last record. Use three radial
+polynomial Gaussians $P,M,J$ in the normalization of \cite{lat}
+with $\sigma=4$. Thus a list $a_i$ specifies
+\[
+ f(x)=e^{-2|x|^2}\sum_{i=0}^d a_i
+   \frac{L_i^7(4|x|^2)}{\binom{i+7}7},
+\quad
+ \widehat f(\xi)=\left(\frac\pi2\right)^8 e^{-\pi^2|\xi|^2/2}
+ \sum_{i=0}^d (-1)^i a_i\frac{L_i^7(\pi^2|\xi|^2)}{\binom{i+7}7}.
+\]
+Write $f=(P+M)/2$, $g=(P-M)/2$. The sign tests give
+\[
+ \widehat f\ge0,\quad\widehat f(0)>0,\quad
+ \widehat g(\xi)\ge0\ (|\xi|^2\ge U),\quad
+ J(x)\ge\max(P(x),M(x))\ (s_x\ge2).
+\]
+If $d(y)^2\ge U$, Poisson summation on the full lattice gives
+\[
+ \sum_{x\in L}\big(f(x)+g(x)\cos(2\pi x\cdot y)\big)
+ \ge \widehat f(0)/D .
+\]
+Indeed the two shifts on the frequency side avoid the open ball
+of squared radius $U$. The term at the origin on the left is $P(0)$.
+
+In the cyclic criterion apply the long-line tests, including the
+long outputs of triangles, to $2N J$. On each short line the radial
+term is $2N(f(x)+c g(x))$ with $c=\cos(2\pi x\cdot y)$.
+The extra term is $-\lambda w_x(1-c)$. Check both endpoints $c=\pm1$
+in the single-line tests. The two combined terms to use there are
+$2NP(x)$ and $2NM(x)-2\lambda w_x$.
+The expression is affine in $c$, so this suffices. All the remaining
+tests are unchanged. The resulting upper bound for $-F(y)$ is
+\[
+ \frac{N}{\lambda}
+   \left(P(0)+B-\frac{\widehat f(0)}{D}\right)
+   +\frac{g_0}{2\lambda},
+\]
+where $B$ is the class budget and $g_0$ the top entry of the degree
+zero Gram matrix. All five upper bounds increase with $D$.
+\end{proof}
+\section{Moment estimates}\label{mom}
+
+Put $h=2/7$, $k_0=49/16$ and define
+\[
+ e(z)=\begin{cases}
+  695-30z&0\le z\le7.8,\\
+  461-114(z-7.8)&7.8\le z\le10.6.
+ \end{cases}
+\]
+Proposition~\ref{scores} gives $z<10.6$. Set
+\[
+ b=E/e(z)+\tfrac92 R,\qquad
+ A(t)=k_0 t(1-Ut)(1-t/4).
+\]
+The following numerical comparisons will be useful:
+\begin{equation}\label{compare}
+ b<610,\qquad b+7k_0<840-\tfrac{177}4 z,\qquad
+ b+224<1170-48z.
+\end{equation}
+To check them, use $R<7$ and bound $E$ by $278000$ through $z=5.64$
+and by $389000-3500z^2$ thereafter. Multiply by $e(z)>0$.
+This leaves at most quadratic comparisons on three intervals.
+
+For a unit vector $v$ write $t_x(v)=4(v\cdot x)^2/|x|^2$.
+As in \cite{lat}, for any cubic $p(t)=\sum_{j=0,2,4,6}
+a_jP_j(\sqrt t/2)$,
+\begin{equation}\label{cs}
+ \sum_x w_x p(t_x(v))\ge n a_0-
+ z\left(\sum_{j=2,4,6}a_j^2/\alpha_j\right)^{1/2},
+\end{equation}
+where $P_j$ are the normalized zonal harmonics in dimension sixteen.
+This follows by Cauchy--Schwarz and the definition of $Z$.
+
+\begin{lemma}\label{project}
+For every unit vector $v$,
+\[
+ \sum_x w_x A(t_x(v))>840-\tfrac{177}4 z,\qquad
+ A(t)\le1\quad (0\le t\le4).
+\]
+For every plane $P$ of dimension two the total weight of the lines
+outside $P^\perp$ is greater than $1170-48z$.
+\end{lemma}
+\begin{proof}
+The first estimate is \eqref{cs} with $p=A$.
+For the second, average $p(t)=4t-8t^2/3$ over three axes at
+successive angles of $60^\circ$ in $P$. The average at $x$ is
+$2s-s^2$ with $s=4|\Proj_P x|^2/|x|^2$. This is at most one, and
+vanishes on $P^\perp$. In \eqref{cs} the squared norms in the sum
+can now be multiplied by
+\[
+ \frac{1+2P_j(1/2)}{3}
+   =\frac7{15},\ \frac{28}{85},\ \frac{106}{323}
+   \qquad(j=2,4,6),
+\]
+since the evaluation vector is replaced by its average on three axes.
+In the first calculation $2107a_0>840$ and the coefficient of $z$
+is less than $177/4$. In the second the respective bounds are
+$1170$ and $48$.
+\end{proof}
+
+\begin{lemma}\label{characters}
+For all $y\in\R^{16}$,
+\[
+ F(y)\ge e(z)\min\{1,d(y)^2/h^2\}.
+\]
+\end{lemma}
+\begin{proof}
+We have the stronger estimate $F(y)>1220$ for $d(y)^2\ge U$.
+Otherwise subtract a nearest dual vector without changing $F$.
+First let $r=|y|^2\in[h^2,U]$ and $v=y/|y|$.
+The unsigned arguments of the cosines are $2\pi\sqrt{rt_x(v)s_x}$.
+Replacing $s_x$ by one changes their weighted sum by at most
+$2\pi\sqrt r\,R$, since $\sqrt{1+u}-1\le u/2$.
+
+Use the minorants $p(q)=-10^{-11}+p_1 q+p_2 q^2+p_3 q^3$
+of $1-\cos(2\pi\sqrt q)$, with $q=rt_x(v)$, in the following table.
+The last column bounds $14\pi\sqrt r$ from above.
+\[
+ \begin{array}{c@{\quad}r@{\quad}r@{\quad}r@{\qquad}r}
+ \toprule
+ r\text{ interval}&p_1&p_2&p_3&\text{Allowance}\\
+ \midrule
+ {}[4/49,0.09]&19.69&-63.14&62.14&14\\
+ {}[0.09,0.18]&19.35&-57.65&43.83&19\\
+ {}[0.18,0.39]&16.2&-37.62&17.71&28\\
+ {}[0.39,0.55]&12.51&-24.46&8.71&33\\
+ {}[0.55,5/8]&10.76&-19.59&6.23&35\\
+ \bottomrule
+ \end{array}
+\]
+In each row, for the cubic in $t$ given by $p(rt)$, the right
+side of \eqref{cs} with $n=2107$ exceeds $e(z)$ plus the allowance.
+Its constant coefficient in the harmonic expansion is positive.
+It suffices to check these claims at $z=0,7.8,10.6$ since both sides
+are piecewise affine in $z$ with this subdivision. The polynomial
+checks are specified in Section~\ref{arith}.
+
+The same estimate holds for every representative of length $h$.
+For $0<|y|<h$ apply the estimate at $hy/|y|$ and scale down. Each
+term is multiplied by at least $|y|^2/h^2$, by monotonicity of
+$\sin(t)/t$ on $[0,\pi]$ and $h|x|<1$ on $Y$. The case $y=0$
+is immediate.
+\end{proof}
+
+\section{Eliminating conflicts by rank}\label{rank}
+
+For each $x\in Y$ choose a nearest dual vector $q_x$.
+Call the line good if
+\begin{equation}\label{good}
+ d(x)< h(1-2u_x/3),\qquad 4u_x+2\sqrt{1+u_x}\,d(x)<1.
+\end{equation}
+The second condition gives $x\cdot q_x=4$ by integrality.
+The first one is less restrictive near the minimum than the
+pairwise threshold $1/4$ used in \cite{lat}.
+
+\begin{lemma}\label{bad}
+The weight of all lines in $Y$ which are not good is at most $b$.
+\end{lemma}
+\begin{proof}
+For these lines $\min(1,d(x)^2/h^2)+9u_x/2\ge1$.
+Indeed failure of the first condition gives
+$d(x)^2/h^2\ge1-4u_x/3$. For the second use
+\[
+ (1-4u)^2\ge4h^2(1+u)(1-9u/2)
+\]
+by the negative discriminant of the difference, with $u=u_x<3/16$.
+Now sum using Lemma~\ref{characters} and $E=\sum_xw_x F(x)$.
+\end{proof}
+
+Form the skew-symmetric matrix $C$ on good lines with
+$C_{xy}=x\cdot q_y-q_x\cdot y$. Call a good line isolated if its
+row vanishes.
+
+\begin{lemma}\label{conflict}
+Each row of $C$ has at most seven nonzero entries. If the isolated
+lines span dimension $r$ then at most $14(16-r)$ rows are nonzero.
+\end{lemma}
+\begin{proof}
+Suppose a row has eight such entries. Choose the signs of the
+eight representatives $y_i$ and their $q_{y_i}$ so that
+\[
+  1\le C_{x y_i}=(x-q_x)\cdot y_i-x\cdot(y_i-q_{y_i}).
+\]
+Write $\bar y$ for their mean and $a$ for the mean of $u_{y_i}$.
+Using separation,
+\[
+ |\bar y|^2=\frac18\sum_i |y_i|^2-
+              \frac1{64}\sum_{i<j}|y_i-y_j|^2
+       \le \frac94+4a .
+\]
+Averaging the eight inequalities and using \eqref{good} yields
+\[
+ 1<h\big[(1-2u_x/3)(3/2+4a/3)+(2+u_x)(1-2a/3)\big]
+ \le 7h/2=1,
+\]
+a contradiction.
+
+The entries of $C$ are the pairings of $(x,q_x)$ in the standard
+symplectic form on $\R^{32}$. Choose $r$ isolated lines with
+independent first coordinates. Their pairs span an isotropic
+space $U_0$ of dimension $r$. All pairs belong to its symplectic
+orthogonal, so the matrix factors through the quotient
+$U_0^\perp/U_0$ of dimension $32-2r$. The supports of a basis of
+rows cover every nonzero column. Each has size at most seven.
+\end{proof}
+
+If $r\le14$, all isolated lines belong to the perpendicular of some
+plane. The weight outside is at most $b+224$, contradicting
+Lemma~\ref{project} and \eqref{compare}. If $r=15$, choose $v$
+perpendicular to the isolated lines. The sum for $A$ is at most
+$b+14$ since $A(0)=0$ and $A\le1$. This too is impossible by
+\eqref{compare} since $7k_0>14$. Thus $r=16$ and $C=0$.
+
+\begin{lemma}\label{generation}
+The good lines generate $L$.
+\end{lemma}
+\begin{proof}
+Their integral span $M$ has full rank. Suppose a nonzero $q\in M^*$
+has squared length $r\le U$, and use $v=q/|q|$.
+For a good line, $rt_x(v)s_x=(q\cdot x)^2$ is the square of an
+integer. Thus either $t_x(v)=0$ or $Ut_x(v)\ge1/s_x$.
+It follows that $A(t_x(v))\le k_0u_x$, using $t(1-t/4)\le1$.
+The other lines contribute at most $b$ in total, contradicting
+Lemma~\ref{project} by \eqref{compare}.
+
+If $M\ne L$ choose $q\in M^*\setminus L^*$. Its difference from
+any element of $L^*$ is nonzero in $M^*$, so $d(q)^2>U$.
+Proposition~\ref{scores} gives $F(q)>1220$, whereas the good lines
+contribute zero and the others give at most $2b<1220$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{perfect}]
+For a real relation $\sum c_x x=0$ among good representatives
+we have $(\sum c_x q_x)\cdot y=(\sum c_x x)\cdot q_y=0$ on all
+good $y$. They span, so $x\mapsto q_x$ on good lines extends to
+a linear operator $S$. Since $C=0$, $S$ is symmetric. By
+Lemma~\ref{generation}, $SL\subseteq L^*$ and $x\cdot Sx$ is even
+on $L$, since its values on generators are four.
+
+If $S-I$ has a unit eigenvector $v$ of eigenvalue of magnitude at
+least $1/2$, then on good lines $t_x(v)\le4d(x)^2$. Consequently
+$A(t_x(v))\le 4k_0d(x)^2=d(x)^2/h^2$. On other lines $A\le1$.
+The pointwise estimate in Lemma~\ref{bad} and the character bound
+therefore give $\sum_x w_x A(t_x(v))\le b$, a contradiction.
+On any shortest vector $x$, the even integer $x\cdot Sx$ now
+differs from four by less than two. Perfection implies $S=I$.
+
+We have obtained a rootless even lattice. Its Gram determinant
+is $D^2\le16.11^2<512$. The determinant gap and uniqueness
+theorem in \cite{gap} gives the claim.
+\end{proof}
+\section{Two estimates on Barnes--Wall contact directions}\label{direc}
+
+Let $\cS$ be the 4320 shortest vectors of $\BW$, now with both signs.
+We use two properties proved in \cite{stb} by counting with the
+binary code. The averages on $\cS$ agree with those on the sphere
+of radius two through degree seven. Also, for each $x\in\cS$,
+the link $\cS_x=\{y\in\cS:x\cdot y=2\}$ has size 280, and
+\begin{equation}\label{link}
+ \av_{y\in\cS_x}((y-x/2)\cdot v)^2
+    =\frac15\big(|v|^2-(x\cdot v)^2/4\big).
+\end{equation}
+In particular $\sum_{x\in\cS}xx^\top=1080 I$.
+
+\begin{lemma}\label{cone}
+Let $C$ be real symmetric with $a=\Tr C$. If $q(x)=x^\top Cx$
+is nonnegative on $\cS$, then
+\[
+ q(x)\le4a\quad(x\in\cS),\qquad \norm C_F\le\sqrt{17/2}\,a.
+\]
+\end{lemma}
+\begin{proof}
+Fix $x\in\cS$. The vectors $y\in\cS$ perpendicular to $x$ have
+second moment proportional to the orthogonal projection onto
+$x^\perp$. Indeed $x\cdot y$ takes only $0,\pm1,\pm2,\pm4$ by
+integrality and separation. Weight the shell by
+$((x\cdot y)^2-1)((x\cdot y)^2-4)$. Its weighted second moment
+is invariant under rotations fixing $x$ by the degree-six identity.
+Removing $\pm x$ preserves the invariance and leaves only the
+perpendicular vectors with weight four. There are such vectors,
+since the unweighted squared pairings sum to 4320 and the terms
+at $\pm x$ already exceed one each. Averaging $q$ on these
+perpendicular vectors gives
+$4(a-q(x)/4)/15\ge0$. This proves the first assertion. Now
+\[
+ 240\big(a^2+2\norm C_F^2\big)
+  =\sum_{x\in\cS} q(x)^2\le4a\sum_{x\in\cS}q(x)=4320a^2
+\]
+by the fourth and second moments.
+\end{proof}
+
+\begin{lemma}\label{korn}
+For every unitary character $\chi$ of $\BW$ and $v\in\R^{16}$,
+write $b_x=|1-\chi(x)|^2$. Then
+\[
+ \sum_{x\in\cS} b_x(x\cdot v)^2
+   \ge\frac{2}{23}|v|^2\sum_{x\in\cS} b_x.
+\]
+\end{lemma}
+\begin{proof}
+Use triples of shortest lines admitting orientations $x+y+z=0$.
+In their plane $P$ choose a complex vector $g$ with
+\[
+ g\cdot x=1-\chi(x),\qquad
+ g\cdot y=\chi(x)(1-\chi(y)).
+\]
+Then $g\cdot z=\chi(x)\chi(y)(1-\chi(z))$. Each of the three
+squared magnitudes is the corresponding $b_w$.
+For three vectors of length two at successive angles of $120^\circ$,
+the second and fourth moments give
+\begin{align*}
+ \sum_{w=x,y,z} b_w&=6|g|^2,\\
+ \sum_{w=x,y,z} b_w (w\cdot v)^2
+  &=6\big(|g|^2|\Proj_P v|^2+2|g\cdot v|^2\big).
+\end{align*}
+These identities follow by substitution of $(2,0),(-1,\sqrt3)$ and
+$(-1,-\sqrt3)$, adding the results for the real and imaginary parts
+of $g$. In particular the second sum is at least the first times
+$|\Proj_P v|^2$.
+
+Sum over the triples. Every line occurs in 140 of them since
+$y\in\cS_x$ and $x-y$ give the same triple in pairs. In their
+planes the average squared projection of $v$ is, by \eqref{link},
+\[
+ (x\cdot v)^2/4+
+   \tfrac1{15}\big(|v|^2-(x\cdot v)^2/4\big).
+\]
+Thus for $J=\sum b_x(x\cdot v)^2$ over both signs,
+$J\ge |v|^2\sum b_x/15+7J/30$, giving the result.
+\end{proof}
+
+By applying the lemma to both parts of a complex vector and using
+Parseval, for any finitely supported vector field $w$ on $\BW$
+we have
+\begin{equation}\label{motions}
+ \sum_{y\in\BW}\sum_{x\in\cS}
+     |x\cdot(w(y+x)-w(y))|^2
+ \ge \tfrac{2}{23}\sum_{y\in\BW}\sum_{x\in\cS}|w(y+x)-w(y)|^2.
+\end{equation}
+
+\section{Packings with vacancies}\label{vac}
+
+\begin{proof}[Proof of Theorem~\ref{stab}]
+Write $h=0.058$ in this section and $a=h^2/4=0.000841$.
+Let $u(y)$ be the displacement at an occupied site $y$ of $\Gamma$
+and zero at a vacant one. Thus $|u(y)|\le h/2$ everywhere.
+Let $D=\cov(\Gamma)$.
+
+Assume the upper density is at least $\Delta_B$. In a sequence of
+balls attaining the upper density write $\delta$ for the limiting
+vacancy fraction and $\langle\cdot\rangle$ for an average over all
+sites followed by a limit, taking subsequences when needed.
+The boundary layer of any fixed thickness is negligible by lattice
+counting. We consequently have
+\begin{equation}\label{vol}
+ D\le16(1-\delta),\qquad \delta<1/2,\qquad
+ \langle d_v\rangle=0,\quad d_v(y)=u(y+v)-u(y)
+\end{equation}
+for each fixed step $v\in\Gamma$. Since $\delta<1/2$, for every
+nonzero step some pair of sites at that step is occupied.
+This gives $|v|\ge2-h$, and the lattice theorem \cite{lat} yields
+$1-\delta\ge(1-h/2)^{16}>0.62$.
+
+\smallskip\noindent\textbf{Bounding the vacancy fraction.}
+Put $B_0=\langle u u^\top\rangle$ so $\Tr B_0\le a$.
+For each step with $0<|v|<2$, let $I_v$ indicate that both sites
+are occupied. By separation and Cauchy--Schwarz,
+\[
+ 4-|v|^2
+ \le h^2+2\frac{\langle I_v(v\cdot d_v)\rangle}{\langle I_v\rangle}
+ \le h^2+4\sqrt{\frac{v^\top B_0v}{1-2\delta}} .
+\]
+Indeed $\langle (v\cdot d_v)^2\rangle\le4v^\top B_0v$ by translation
+invariance. For $\epsilon=0.06$ use
+$4\sqrt t\le\epsilon+4t/\epsilon$. Thus in the metric
+$Q=I+4 B_0/(\epsilon\cdot0.24)$ all nonzero squared lengths
+are at least $4-h^2-\epsilon$. Applying the lattice theorem and
+$\det Q\le(\Tr Q/16)^{16}$ gives
+\[
+ 1-\delta
+ \ge\left(\frac{1-a-\epsilon/4}{1+4a/(16\epsilon\cdot0.24)}\right)^8
+ >0.78 .
+\]
+Hence $\delta<0.22$.
+
+On pairs with a vacancy, $|d_v|\le h/2$. By \eqref{vol} this implies
+$\langle I_v(v\cdot d_v)\rangle\le 2\delta h$ when $|v|<2$.
+Consequently the minimum squared length is at least $4(1-c)$ for
+\[
+ c=a+\frac{h\delta}{1-2\delta}.
+\]
+Applying the lattice theorem once more gives
+$(1-c)^8\le1-\delta$, hence $\delta\le8c$.
+In fact $\delta<0.013$. The inequality
+$(\delta-8a)(1-2\delta)\le8h\delta$ fails at $0.013$ and $0.22$,
+and the difference is concave. We may therefore replace $c$ by
+the slightly larger
+\[
+ c=a+0.06\delta<0.001622.
+\]
+It follows that $\Lambda=(1-c)^{-1/2}\Gamma$ has minimum at least
+two and
+\begin{equation}\label{scale}
+ \cov(\Lambda)\le16(1-\delta)/(1-c)^8
+       \le 16/(1-a)^8<16.11.
+\end{equation}
+The second inequality uses $(1-0.06\delta/(1-a))^8\ge1-\delta$.
+
+\smallskip\noindent\textbf{Deforming to a perfect lattice.}
+As in \cite{stb}, there is a positive definite metric $Q_1$ with
+$\Tr Q_1\le16$ such that $Q_1^{1/2}\Lambda$ is perfect of minimum
+length two. For clarity, start with the identity metric on $\Lambda$.
+If the dyads of the active vectors do not span, choose a nonzero
+symmetric direction orthogonal to them, with nonpositive trace.
+Follow it until a new vector becomes active. Its negative eigenvalue
+ensures a finite endpoint of positive definiteness. A new constraint
+must occur first since the covolume would otherwise tend to zero.
+Only finitely many constraints can approach equality on a compact
+segment inside the positive definite cone. The new dyad increases the
+rank, so this procedure terminates. The determinant of the final
+metric is at most one by its trace. Thus Theorem~\ref{perfect} and
+\eqref{scale} identify the perfect lattice as $\BW$.
+
+Write $\Gamma=T\BW$ and $B=T^\top T=I+R$, with
+$T=\sqrt{1-c}\,Q_1^{-1/2}O$ for some orthogonal $O$. In the remainder
+$R$ denotes a matrix. Set $t=\norm R_F$. We have
+\[
+ \Tr B^{-1}\le\frac{16}{1-c},\qquad \log\det B\le-2\delta.
+\]
+For each eigenvalue $\lambda$ of $B$,
+\[
+ 1/\lambda-1+\log\lambda\ge
+    (\lambda-1)^2/(2\max(1,\lambda)^2)
+\]
+by integrating the derivative. The sum of the left sides is at
+most $16c/(1-c)<0.0261$. This gives
+$0.771<\lambda<1.30$ and then $t<0.30$.
+Integrating the derivative of $\lambda-1-\log\lambda$ and using
+$\lambda>0.771$ yields
+\begin{equation}\label{tr}
+ \Tr R\le0.65t^2-2\delta.
+\end{equation}
+By the minimum bound on $\Gamma$, $R+cI$ is nonnegative on
+the directions in $\cS$. Lemma~\ref{cone} gives
+\[
+ t\le2.92(\Tr R+16c)+4c
+     \le 2.92(0.65t^2+16a)+4(0.001622).
+\]
+The right side is strictly smaller than $t$ at $0.055$ and $0.30$,
+hence throughout that interval by convexity. Thus $t<0.055$.
+Writing $r_x=x^\top R x$ for $x\in\cS$, the first part of the same
+lemma gives
+\[
+ -4c\le r_x\le4(\Tr R+15c)\le4(0.65t^2+15a)<0.059.
+\]
+
+\smallskip\noindent\textbf{Contact differences.}
+Set
+\[
+ A_1=\sum_{x\in\cS}\langle |d_{Tx}|^2\rangle,\qquad
+ J=\sum_{x\in\cS}\langle |Tx\cdot d_{Tx}|^2\rangle.
+\]
+Apply \eqref{motions} to $w(y)=T^\top u(Ty)$ with the field set
+to zero outside the inverse image of the averaging ball.
+The field is bounded, so the boundary contributions vanish after
+normalization. It follows that
+$J\ge(2/23)(0.945)A_1$ by the eigenvalue bound on $B$.
+For $e_x=r_x+2Tx\cdot d_{Tx}$ we get
+\begin{align*}
+ \sum_{x\in\cS}\langle e_x\rangle &=1080\Tr R,\\
+ \sum_{x\in\cS}\langle e_x^2\rangle
+   &=240((\Tr R)^2+2t^2)+4J\ge480t^2+0.328A_1 .
+\end{align*}
+We used the second and fourth shell moments and \eqref{vol}.
+
+Everywhere $e_x\le0.059+4\sqrt{1.055}h<0.30$.
+On occupied pairs $e_x\ge-|d_{Tx}|^2$, so convexity gives
+\[
+ e_x^2-0.30e_x\le(0.30+h^2)|d_{Tx}|^2 .
+\]
+With a vacancy, $e_x\ge-4c-2\sqrt{1.055}h>-0.126$.
+Then the left side is at most $0.126(0.126+0.30)<0.054$.
+The frequency of such pairs per step is at most $2\delta$.
+Combining these inequalities with \eqref{tr} gives
+\[
+ 480t^2+0.328A_1
+ \le 324(0.65t^2-2\delta)+0.304A_1+0.054\cdot8640\delta .
+\]
+This forces $t=A_1=\delta=0$, so $T$ is orthogonal and $D=16$.
+Under periodicity every site is occupied and every contact difference
+vanishes. Since the shortest steps generate $\BW$, the displacement
+is constant.
+\end{proof}
+\section{Arithmetic}\label{arith}
+
+The five records in Proposition~\ref{scores} are supplied in the
+directory \code{sparse/}, with one JSON file per label. Use the
+conventions of the finite verification section of \cite{lat}.
+Divide \code{price}, \code{z}, \code{b}, \code{G} and, when present,
+\code{plus} and \code{minus} by $10^{14}$. The first is $\lambda$.
+The list \code{z} specifies the radial polynomial, which for record
+\code{h} is $J$. \code{plus} and \code{minus} then specify $P$ and
+$M$. The list \code{b} comprises $B,\omega_0,\gamma$ and the four
+Bernstein coefficients of the cubic for $\omega$ in the cyclic
+criterion. The first block in \code{G} has order $k+1$ and the
+next $p$ have order $k$. The exponents in the short and long
+tapers are one and two, respectively. The fields \code{gap} and
+\code{harm} give $U$ for the shifted test and the coefficient of $Z$
+for the energy tests, without a divisor.
+
+The programs \code{check.py} and \code{crosscheck.py} apply the
+two implementations described in \cite{lat}. Both check positive
+semidefiniteness, rays to infinity and all single, pair and triangle
+inequalities. The extra ray tests for \code{h} are the signs of
+the polynomial parts of $J-P$ and $J-M$ from argument $32$,
+and those of the transforms of $P+M$ and $P-M$ from arguments
+zero and $\pi^2 U$ respectively, using a lower bound for $\pi$.
+The first program divides each triangle axis into sixteenths. It
+uses degree twelve Taylor approximations to the long terms with
+outward rounding in units of $2^{-38}$ for the polynomial
+comparison. For record \code{h} it uses degree sixteen and units
+of $2^{-42}$. The second divides each axis into twelfths with an
+additional cut at $19/16$. It uses exact rational substitutions.
+
+The programs \code{estimates.py} and \code{estimates\_cross.py}
+check the resulting bounds and the scalar estimates of
+Sections~\ref{mom} and \ref{rank}. For example, on $[0,4r_{\rm max}]$
+in each row of Lemma~\ref{characters}, use the Taylor polynomial
+for cosine through degree 48 in its argument as an upper bound.
+The omitted terms alternate and decrease in magnitude starting at
+the first omitted term. Substituting a lower bound for $\pi$ costs
+at most four times the width of the enclosing interval for $\pi$
+by the Lipschitz bound. The second program uses degree 44 with
+outward bounds on individual coefficients. To check a lower bound
+from \eqref{cs}, first check positivity after moving all terms
+except the square root to one side, then square. These are univariate
+polynomial tests by subdivision in the Bernstein basis. Finally
+\code{motion.py} checks the numerical comparisons in the last
+two sections using fractions. No optimization is needed for any
+of these checks.
+
+\begin{thebibliography}{3}
+\bibitem{lat} \emph{The lattice sphere packing problem in dimension
+sixteen}. Research draft, \code{lattice/lattice.pdf}.
+\bibitem{stb} \emph{Quantitative stability in dimension sixteen}.
+Research draft, \code{stability/stability.pdf}.
+\bibitem{gap} \emph{The first two determinants for even rootless
+lattices in rank sixteen}. Research draft, \code{gauss/mixed/gap.pdf}.
+\end{thebibliography}
+
+\end{document}

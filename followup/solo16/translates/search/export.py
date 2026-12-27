@@ -38,7 +38,7 @@ def export(src, dest, adjust=2.0e-11):
     print("Claim", claim, "PSD adjustment", fix)
     data = dict(
         beta=str(Q(str(v["beta"]))),
-        cut=str(Q(str(v["cut"]))),
+        cut=str(Q(str(v["beta"])) + int(round(float(v["cut"] - v["beta"])))),
         z=z,
         G=G,
         nf=int(v["nf"]),

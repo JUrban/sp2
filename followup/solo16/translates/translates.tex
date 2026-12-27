@@ -1,0 +1,488 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two translates and three layers in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TWO TRANSLATES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\Sph}{\mathcal S}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Prp}[1]{Proposition~\ref{#1}}
+\newcommand{\sh}{\mathrm{sh}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Two translates and three layers\\[4pt] in dimension sixteen\par}
+\vspace{10pt}
+{\large A packing bound using sums and differences of translated vectors\par}
+\vspace{10pt}
+{\small\sffamily\color{leaf}COMPUTER-ASSISTED RESEARCH DRAFT\quad / \quad FOR INDEPENDENT REVIEW}
+\end{center}
+
+\begin{abstract}
+Let $L$ be a lattice in $\R^{16}$ and $t\notin L$. We give a
+sphere packing bound on $L\cup(t+L)$ that depends on the distance
+from $2t$ to $L$. For two vectors from the translated copy we use
+both their difference, in $L$, and their sum, in $2t+L$. The sum
+is useful even when that third layer does not fit in the packing.
+We combine an angular inequality on the first two layers with
+Poisson summation on all three.
+\end{abstract}
+
+\section{Results}
+
+The balls have radius one. Let $L\subset\R^{16}$ be a full
+lattice of covolume $D$. Suppose $t\notin L$ and that
+\[
+  L\cup(t+L)
+\]
+is the set of centers of a packing. Put
+$\beta_*=\frac14\dist(2t,L)^2$. Write $\Delta_B=\pi^8/(8!\,16)$
+for the Barnes--Wall density.
+
+\begin{theorem}\label{main}
+For each row of the table, if $\beta_*\ge\beta$ then the density
+$2\pi^8/(8!\,D)$ is strictly below the indicated upper bound.
+\[
+ \begin{array}{crl}
+ \toprule
+ \beta&\text{Upper bound}&\text{Certificate}\\
+ \midrule
+0.92 & 0.014697274399178 & \code{pt92.json}\\
+0.93 & 0.014649135095358 & \code{pt93.json}\\
+1 & 0.013414556925697 & \code{full.json}\\
+ \bottomrule
+ \end{array}
+\]
+\end{theorem}
+
+Each of these bounds is strictly less than
+$\Delta_B=0.01470816439743\ldots$. The companion stability result
+\cite{stab} covers the opposite regime $\beta_*\le0.0004$, with
+an upper bound of $\Delta_B$ there. The intervening range remains
+open. For the upper bounds in this paper we do not need the lattice
+or stability theorems.
+
+\begin{cor}
+If $L$, $t+L$ and $2t+L$ are three distinct cosets forming a
+packing, then the density of their union is less than
+$0.0201218353885455$.
+\end{cor}
+\begin{proof}
+Apply the last row to the first two cosets and multiply by $3/2$.
+The distance from $2t$ to $L$ is at least two by hypothesis.
+\end{proof}
+
+\section{The geometric count}
+
+The word \emph{line} will mean one pair $\{\pm x\}$ of nonzero
+vectors. Multiples are counted separately. Consider the following
+three types of objects.
+\[
+\begin{array}{ccl}
+ \toprule
+ \text{Type}&\text{Layer}&\text{Objects}\\
+ \midrule
+ 0& L&\text{lines}\\
+ 1& t+L&\text{individual vectors}\\
+ 2& 2t+L&\text{individual vectors}\\
+ \bottomrule
+\end{array}
+\]
+The three lists are labelled. In particular possible coincidences
+between objects from different lists cause no identification. Fix
+$0<\beta\le1$ with $\beta_*\ge\beta$ and put $T=1+\beta$.
+For any vector $x$ use $s_x=|x|^2/4$. The minimum parameters
+for types zero and one are at least one, and that for type two is
+at least $\beta$. Call objects of types zero and one \emph{short}
+if $s_x<2$ and \emph{long} otherwise.
+
+We will use unordered pairs of distinct short objects. For two
+objects of the same type with representatives $x,y$ write
+$r=s_x$, $s=s_y$. For a mixed pair take $x$ of type zero.
+We use the following outputs.
+\begin{itemize}
+ \item[$\bullet$] Two lines give the lines of $x-y,x+y$.
+ A mixed pair gives the two vectors $y-x,y+x$ of type one.
+ In both cases put $a=\min(s_{x-y},s_{x+y})$, $b=2(r+s)-a$.
+ \item[$\bullet$] Two translated vectors of type one give the line
+ of $x-y$ and the vector $x+y$ of type two. Here always put
+ $a=s_{x-y}$ and $b=s_{x+y}=2(r+s)-a$, irrespective of their order.
+\end{itemize}
+In all cases $a\ge1$. For the first two kinds of pairs the
+outputs are distinct. If $a<2$ we have $b>2$.
+
+\begin{lemma}\label{tri}
+Pairs with $a<2$ are partitioned into triples of pairs, on three
+short objects of types $000$ or $011$. In each such triple the
+three pairs have as their $a$ output the third short object.
+\end{lemma}
+\begin{proof}
+For lines choose signs so that the shorter output is the line of
+$x-y$. The three lines of $x,y,x-y$ are distinct. Otherwise one
+representative would be zero or twice another, impossible for
+short lines. Any two recover the third as an output, necessarily
+the smaller one since the two output parameters sum to at least
+four. In the other case we have two distinct translated vectors
+$y,z$ and the line of $y-z$. For either mixed pair the other
+translated vector is an output and is the smaller one. Conversely
+this construction works starting at any of the three pairs, so
+the triples give a partition.
+\end{proof}
+
+\begin{lemma}\label{once}
+Mark the following objects for use with their respective pairs.
+\begin{enumerate}
+ \item For every pair with $a<2$ mark the $b$ output.
+ \item For a pair of translated vectors with $b<T$ mark the
+ $a$ output.
+\end{enumerate}
+Every mark is on a long object or an object of type two.
+No object receives two marks.
+\end{lemma}
+\begin{proof}
+For either type zero or type one, distinct objects in one class
+modulo $2L$ have parameters adding up to at least four.
+For lines this follows since the two half-sums $(x\pm y)/2$ are
+nonzero lattice vectors. For translated vectors, the half-difference
+is a nonzero lattice vector and the half-sum is in $t+L$.
+A class thus has at most one short object of its type.
+For lines the class does not depend on the representative.
+
+The two outputs of a line pair or mixed pair are in one class
+modulo $2L$. Knowing the longer marked output in rule 1 therefore
+determines the shorter output and the original pair by half-sum
+and half-difference. For a pair $x,y$ of translated vectors,
+the class of the difference $x-y$ is that of $x+y-2t$.
+So the marked sum $x+y$ in rule 1 also determines the short line
+and the unordered pair.
+
+For rule 2 we have $b<T\le2$, so $a>2$. Given the marked line
+in $L$, the possible sums in $2t+L$ are in a fixed class modulo
+$2L$. Distinct vectors in that class have parameters adding up to
+at least $2+2\beta$, since their half-difference is a nonzero
+lattice vector and their half-sum lies in $2t+L$. Thus the sum with
+$b<T$ is unique and the inverse pair is determined. Finally no
+short line in $L$ can be in the class of this marked line. Indeed
+its representative $w$ would satisfy
+$(x+y\pm w)/2\in t+L$, giving $b+s_w\ge4$. Hence the marked line
+cannot have been marked under rule 1.
+\end{proof}
+\section{An inequality for the three layers}
+Write $N=65535$. Here this is just a scaling factor. The data in a
+certificate consist of three real polynomials $P_i$ given in the
+normalized Laguerre basis, and a list of real symmetric positive
+semidefinite matrices $G_j$, $0\le j\le 2p$. Write
+\[
+ P_i(u)=\sum_{\ell=0}^d z_{i\ell}\frac{L_\ell^7(u)}{\binom{\ell+7}{7}},
+ \qquad
+ Q_i(u)=\sum_{\ell=0}^d (-1)^\ell z_{i\ell}
+    \frac{L_\ell^7(u)}{\binom{\ell+7}{7}},
+ \qquad S=\sum_{i=0}^2 Q_i(0).
+\]
+Set $f_i(x)=e^{-8s_x}P_i(16s_x)$ and define the radial terms by
+\[
+  H_0(s)=2N e^{-8s}P_0(16s),\qquad
+  H_i(s)=N e^{-8s}P_i(16s)\quad (i=1,2).
+\]
+Our first requirements are $S>0$ and
+\begin{align}
+ Q_0(u)+cQ_1(u)+(2c^2-1)Q_2(u)&\ge0
+       &&(u\ge0,\ -1\le c\le1),\label{dual}\\
+ H_0(s),H_1(s)&\le0 &&(s\ge2),\label{large}\\
+ H_2(s)&\le0 &&(s\ge\beta).\label{all}
+\end{align}
+
+\subsection{The angular terms}
+Use $U_j(t)=C_j^7(t)/C_j^7(1)$, the normalized Gegenbauer polynomials
+for the unit sphere in $\R^{16}$. Write
+\[
+ V(s)=(2-s)\big(T_0(2s-3),\ldots,T_{k-1}(2s-3)\big)^\top ,
+\]
+where $T_m(\cos\theta)=\cos(m\theta)$. At even degree $j$ the
+matrix has two groups of $k$ indices, in order of types zero and one.
+At degree zero it has one extra initial row and column, with initial
+entry $g$ and remaining first row $(c_0^\top,c_1^\top)$. At odd
+degrees the matrix has only the $k$ indices of type one. Write
+$G_j^{il}$ for the block with row type $i$ and column type $l$,
+and use zero for absent blocks. For $r,s\in[1,2]$ put
+\[
+ K_{il}(r,s,d')=
+  \sum_{j=0}^{2p} (rs)^{(j\bmod 2)/2}
+  V(r)^\top G_j^{il} V(s)\,
+  U_j\left(\frac{d'}{2\sqrt{rs}}\right).
+\]
+The third argument will be twice the cosine times $\sqrt{rs}$.
+Either sign of a representative of type zero gives the same value.
+Write $K_{il}^*$ for this formula with the factors $2-r,2-s$
+omitted. We require
+\begin{equation}\label{diag}
+ H_i(s)+D_i(s)\le0,\qquad
+ D_i(s)=c_i^\top V(s)+\tfrac12 K_{ii}(s,s,2s)
+ \quad(1\le s\le2,\ i=0,1).
+\end{equation}
+
+For $r,s,a\in[1,2]$ put
+\[
+ W_{ilh}(r,s,a)=K_{il}(r,s,r+s-a)+H_h(2(r+s)-a).
+\]
+The triangle conditions are
+\begin{align}
+ W_{000}(r,s,a)+W_{000}(a,r,s)+W_{000}(a,s,r)&\le0,\label{tri0}\\
+ W_{112}(r,s,a)+W_{011}(a,r,s)+W_{011}(a,s,r)&\le0.\label{tri1}
+\end{align}
+For $r,s\in[1,2]$ the remaining conditions are
+\begin{align}
+ K_{00}^*,K_{01}^*(r,s,d')&\le0 &&(0\le d'\le r+s-2),\label{plain}\\
+ K_{11}^*(r,s,d')&\le0 &&(T-r-s\le d'\le r+s-2),\label{plain1}\\
+ K_{11}^*(r,s,b-r-s)+H_0(2(r+s)-b)&\le0 &&(\beta\le b\le T).\label{charge}
+\end{align}
+In \eqref{plain} both kernels take arguments $(r,s,d')$.
+
+\begin{prop}\label{crit}
+Under these conditions the density of the two translates is at most
+\begin{equation}\label{val}
+  \frac{512}{8! S}\left(P_0(0)+\frac{g}{2N}\right).
+\end{equation}
+\end{prop}
+\begin{proof}
+With Fourier phase $-2\pi i x\cdot y$, the transform of $f_i$ is
+\[
+ \widehat f_i(y)=(\pi/2)^8 e^{-\pi^2 |y|^2/2} Q_i(\pi^2 |y|^2).
+\]
+The generating series of the unnormalized functions in
+$v$ is $(1-v)^{-8}\exp(-2|x|^2(1+v)/(1-v))$.
+Taking the Gaussian transform and comparing coefficients gives
+the stated formula. Poisson summation on the three layers and
+\eqref{dual}, with $c=\cos(2\pi y\cdot t)$ at $y\in L^*$, give
+\begin{equation}\label{poiss}
+ N P_0(0)+\sum_x H_{i_x}(s_x)
+   =N\sum_{i=0}^2\sum_{v\in L} f_i(v+it)
+   \ \ge\ \frac{N(\pi/2)^8}{D}S.
+\end{equation}
+The first sum runs over the three lists, excluding the origin on
+layer zero. The Gaussian factors justify all sums.
+
+Let $K(x,y)$ be the kernel on two short objects, with their types,
+length parameters and third argument $x\cdot y/2$. By the spherical
+harmonic addition theorem $U_j$ of a cosine is an inner product of
+unit feature vectors. Tensor these with $V(s)$ embedded in its type
+block, multiplying by $\sqrt{s}$ at odd degree and omitting type zero
+there. Sum over the short objects and use $G_j$ as the positive
+semidefinite form on the block indices. At degree zero also insert
+one in the extra coordinate. Expanding the resulting sum of
+nonnegative forms gives
+\[
+   0\le g/2+\sum_{x\ {\rm short}}D_{i_x}(s_x)
+                     +\sum_{\{x,y\}}K(x,y),
+\]
+after division by two. The last sum is over unordered pairs of
+distinct short objects.
+
+Add the right side to the left side of \eqref{poiss}. The short
+single-object terms are nonpositive by \eqref{diag}. Use the
+marks of \Lem{once} to group the other terms. For pairs in
+\Lem{tri}, \eqref{tri0} and \eqref{tri1} apply to the sum over
+each triple, including the three radial terms marked by rule 1.
+For the remaining pairs of types $00$ and $01$, orient the line
+representatives to make the third argument nonnegative and apply
+\eqref{plain}. For pairs of type $11$ with $a\ge2$ and $b\ge T$,
+apply \eqref{plain1}. For $b<T$, multiply \eqref{charge} by
+$(2-r)(2-s)\in[0,1]$. This uses at most the entire radial term
+of the mark in rule 2. All unspent terms are nonpositive by
+\eqref{large} and \eqref{all}. Thus $N(\pi/2)^8S/D\le NP_0(0)+g/2$,
+which yields \eqref{val}.
+\end{proof}
+\section{Certificates and verification}\label{verify}
+The accompanying directory \code{translates} contains the three
+JSON files of Theorem~\ref{main}. They are part of the proof.
+Read the rows of \code{z} in order from zero to two, with the
+lowest polynomial degree first. Read \code{G} in order of increasing
+harmonic degree with the block convention above. Divide every entry
+of these arrays by \code{unit}, which equals $10^{14}$. The fields
+\code{beta}, \code{cut} and \code{claim} give $\beta,T$ and the
+decimal upper bound, all read as rationals. The data have
+$d=59$, $k=p=6$ and a frequency subdivision count \code{nf}
+equal to six, four and four in table order.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The following exact tests verify the hypotheses of
+Proposition~\ref{crit} and that \eqref{val} is strictly below
+\code{claim} in each file. Both supplied implementations carry out
+the tests, using different polynomial arithmetic. Neither requires
+a numerical optimization library.
+
+\smallskip\noindent\textbf{Matrices and frequency checks.}
+Test positive leading principal minors for each matrix. Check $S$
+and the ratio using rational arithmetic. For \eqref{dual}, at fixed
+$u$ put
+\[
+  B(v,w)=Q_0(u)+\tfrac12(v+w)Q_1(u)+(2vw-1)Q_2(u).
+\]
+Check $B(-1,-1),B(1,1)$ and $B(v,w)$ for successive knots
+$v,w$ in the uniform subdivision of $[-1,1]$ into \code{nf}
+intervals. Each interior knot value $B(v,v)$ is the average with
+the second argument at its two neighbors. This proves nonnegativity
+throughout each square of two equal knot intervals by bilinear
+interpolation, in particular on the whole diagonal.
+
+\smallskip\noindent\textbf{Univariate checks.}
+These frequency tests and \eqref{large}, \eqref{all} after removal
+of positive factors reduce to showing polynomial nonnegativity on a
+ray. Translate and rescale to $[0,\infty)$. Accept nonnegative
+power coefficients. Otherwise recurse on $X/(2+X)$ and $1+2X$,
+clearing denominators with a positive factor. To check \eqref{diag}
+substitute both Taylor polynomials of $e^{-8s}$ through degrees
+152 and 153. They bracket the exponential by Taylor's theorem.
+Check both polynomial inequalities on $[1,2]$ by the same ray test
+with a fractional linear change of variable.
+
+\smallskip\noindent\textbf{Angular and triangle checks.}
+The factor for odd degree in $K$ ensures $(rs)^p K$ is polynomial
+in the three arguments. For \eqref{plain} and \eqref{plain1}
+multiply by $(rs)^p$ and parametrize each of $r,s,d'$ linearly
+over its indicated interval in that order. Check that the negated
+polynomial is nonnegative on the unit cube. In each coordinate
+use Bernstein coefficients of degree $n$ by replacing a power
+$X^j$ with the coefficient list
+$\binom{i}{j}/\binom{n}{j}$, $0\le i\le n$. Nonnegative
+coefficients suffice. If needed, subdivide at the midpoint by
+repeated averaging of adjacent coefficients, taking the successive
+left and right endpoints for the two halves.
+
+Use the cube $1\le r,s,a\le2$ for the three remaining tests
+\eqref{tri0}, \eqref{tri1} and \eqref{charge}. In the last test put
+$b=\beta+a-1$, so $a$ is now an auxiliary coordinate.
+Multiply by $(rsa)^p$. Split each axis into sixteen equal intervals
+and sort their indices under all permutations for \eqref{tri0} and
+under exchange of $r,s$ for the other two tests. This gives
+$816,2176,2176$ boxes. On a box where the purely angular sum
+has the required sign, the radial terms can be discarded since their
+arguments are at least two.
+
+For the other boxes use a polynomial upper bound for each radial
+term $H=e^{-8x}F_0(x)$ on its argument interval $[m-h,m+h]$,
+where $h=5/32$. In local coordinates $r,s,a$ vary by $v_i/32$,
+$|v_i|\le1$, about their centers. For $x=2(r+s)-a$ or its
+translate by $1-\beta$, put $B=2v_1+2v_2-v_3$. Thus $x=m+B/32$.
+Use permutations for the other two arguments. Set
+$F_{j+1}=(F_j'-8F_j)/(j+1)$. Through order twelve use coefficients
+$e^{-8m}F_j(m)/32^j$ of $B^j$, and add to the constant term
+\[
+ e^{-8(m-h)} h^{13}
+    \sum_\ell\left|[X^\ell]F_{13}(m+hX)\right|.
+\]
+This covers the remainder by Taylor's theorem. For the exponential
+use Taylor bounds through degrees 255 and 256, taking account of
+either sign of each coefficient. If a coefficient is rounded to a
+multiple of $2^{-96}$ add an upper bound on the absolute error
+times $5^j$ to the constant term, rounding the total error upwards.
+
+Now check the negated sum by Bernstein subdivision as before,
+using degree 18 in each variable. The implementation uses
+downward rounding for the lower Bernstein bounds. The two
+contributions (angular and radial) are separately scaled by $2^{41}$
+and rounded down with magnitude checked below $2^{60}$.
+The pair-only checks use a common positive rescaling and a bound
+$2^{59}$. Midpoint averages round down, so all bounds remain
+valid. The sums and differences of two values of magnitude
+at most $2^{61}$ fit in signed 64-bit arithmetic.
+
+\smallskip\noindent\textbf{Results.}
+For reproducibility, the numbers of final boxes for the three
+tests involving radial terms are as follows. The second program
+uses an eleven-way split per axis, integer changes of variables
+on each box and the reciprocal of a bounded positive exponential
+at the center. It does not discard radial terms on the basis of
+the angular sign.
+\[
+ \begin{array}{l@{\quad}rrr@{\quad}rrr}
+ \toprule
+ & \multicolumn{3}{c}{\code{check.py}}
+ & \multicolumn{3}{c}{\code{crosscheck.py}}\\
+ &\eqref{tri0}&\eqref{tri1}&\eqref{charge}
+ &\eqref{tri0}&\eqref{tri1}&\eqref{charge}\\
+ \midrule
+ \code{pt92} &1035&2387&2369&589&1064&954\\
+ \code{pt93} &1048&2369&2402&605&993&995\\
+ \code{full} &906&2370&2332&408&1045&879\\
+ \bottomrule
+ \end{array}
+\]
+Every final box passed. Thus the hypotheses and the ratio checks
+hold for each of the three certificates.
+\end{proof}
+
+From the directory \code{translates} use the following commands
+with Python, NumPy and python-flint. Keep the parent directory and
+the \code{cyclic} subdirectory for shared routines.
+\begin{Verbatim}[fontsize=\small]
+for f in pt92 pt93 full
+do
+    python -B check.py "$f.json" || exit 1
+    python -B crosscheck.py "$f.json" || exit 1
+done
+\end{Verbatim}
+The two checks were developed together with this proof. Independent
+review of the mathematical argument and the verifier code is invited.
+
+\begin{thebibliography}{9}
+\bibitem{stab}
+\emph{Quantitative stability in dimension sixteen}.
+Companion research draft, 27 December 2026.
+Local Git commit \code{65b7c03},
+\code{followup/solo16/stability/stability.pdf}.
+\end{thebibliography}
+\end{document}
+

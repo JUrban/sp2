@@ -1,0 +1,55 @@
+# Two translates and three layers
+
+Read the [six-page proof](translates.pdf). Work with minimum distance two and two distinct full translates $L$ and $t+L$. The parameter in the first column is a **lower bound** for $\operatorname{dist}(2t,L)^2/4$. Each entry bounds the density of the two translates.
+
+| Lower bound | Strict upper bound | Certificate |
+| ---: | ---: | --- |
+| 0.92 | 0.014697274399178 | [pt92.json](pt92.json) |
+| 0.93 | 0.014649135095358 | [pt93.json](pt93.json) |
+| 1 | 0.013414556925697 | [full.json](full.json) |
+
+Thus the union of **three** distinct translates $L,t+L,2t+L$ in a packing has density less than 0.0201218353885455. These conclusions use neither the lattice theorem nor the stability theorem.
+
+## Replay
+
+From this directory, with Python 3, python-flint and NumPy, run the following. Both scripts should finish successfully for each record. Keep the parent and sibling directories in place. The [first implementation](check.py) uses shared routines from the cyclic and parity checks. The [second](crosscheck.py) uses a separate set of cross-check routines. Both were written as part of this project and are open for review.
+
+~~~sh
+for f in pt92 pt93 full
+do
+    python -B check.py "$f.json" || exit 1
+    python -B crosscheck.py "$f.json" || exit 1
+done
+~~~
+
+Files with the same base name ending in .log and -cross.log contain the outputs. The earlier records large, near and one have weaker bounds and can be replayed the same way.
+
+## Search
+
+The proof needs only the JSON data. Recreate them from the saved solutions with NumPy as follows.
+
+~~~sh
+for f in pt92 pt93 full
+do
+    python -B search/export.py "search/$f" "$f-remake.json"
+    cmp "$f.json" "$f-remake.json" || exit 1
+done
+~~~
+
+To search from the saved grids, install SciPy, CVXPY and CVXOPT as well. This example starts at the last grid for 0.92 with degree 59 and block parameters 6 and 6. The grids were obtained by repeatedly adding points with near-maximal residuals. Use NF=4 for the other two final grids. The search tolerances and floating-point algorithm can vary. Any new proposal requires its own exact checks.
+
+~~~sh
+cd search
+export PYTHONPATH=$(cd ../.. && pwd):$(cd ../../cyclic/search && pwd)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1
+for f in tp tpfast ../../cyclic/search/kdy
+do
+    g++ -O3 -march=native -ffast-math -fPIC -shared "$f.cc" -o "$f.so" || exit 1
+done
+INIT=pt92 IT=3 DENSE=51 NF=6 TE=8.e-5 SE=7.e-6 RE=6.e-7 python -Bu bnew.py .92 59 6 6 fresh
+python -B export.py fresh fresh.json
+python -B ../check.py fresh.json
+python -B ../crosscheck.py fresh.json
+~~~
+
+See [the development notes](plan.md) for other exploratory variants.

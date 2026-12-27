@@ -78,7 +78,8 @@ class Test:
     def inner(self, test, cap):
         return test(cap, Q(1), 2 - self.tau)
 
-    def radial(self):
+    def radial(self, ray_scale=11):
+        require(ray_scale > 0)
         C, w0, h, c, G, k, tau, f, F = (
             self.C,
             self.w0,
@@ -95,7 +96,7 @@ class Test:
         print("Maximum number needed", n)
         for m in range(1, n + 1):
             require(m * w0 - comb(m, 2) * h <= C)
-        print("Rays", ray(F(11 * X)), ray(-f(2 + tau + 11 * X)))
+        print("Rays", ray(F(ray_scale * X)), ray(-f(2 + tau + ray_scale * X)))
         V = [v * (2 - X) ** self.e for v in cheb(2 * X - 3, k)]
         D = sum(a * v for a, v in zip(G[0][0][1:], V))
         for block in G:

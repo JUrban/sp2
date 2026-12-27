@@ -1,10 +1,14 @@
 # Sphere packing in dimension 16
 
+[One-page reading guide](highlights.pdf) with links to the public drafts at revision `1dc34bd`.
+
 **[The lattice sphere packing problem in dimension sixteen](lattice/lattice.pdf)** · [Source](lattice/lattice.tex) · [Verification guide](lattice/README.md). The research draft gives a computer-assisted proof of optimality and uniqueness of Barnes–Wall **among lattices**, with no restrictions on the lengths beyond the packing condition. The proposed optimum is $\pi^8/(8!\,16)=0.01470816439743\ldots$. The [first](lattice/check.py) and [second](lattice/crosscheck.py) arithmetic implementations both pass. Both were written as part of this project. The mathematics and code are open for independent scrutiny.
 
 For **arbitrary packings** the strongest upper bound in this directory is **[0.022477587950648](universal/README.md)**. The general sphere packing problem in dimension sixteen remains open.
 
 The proof combines [cyclic summation on triangles](cyclic/argument.md) and [rounding using characters](rounding/lemma.md). The earlier [four-test argument](rounding/README.md) is a longer version. The [initial counting argument](residue.md), [joint length and angle bound](partner.md), [weighted count](star.md), [four-vector transfer](quad.md) and [bound of 0.014743902978020](cyclic/README.md) are intermediate results. The paper includes the full argument and all coefficients.
+
+**[Weighted exceptions](annulus/weighted/weighted.pdf)** · [Source and checks](annulus/weighted/README.md). For unit balls the sharp bound follows if all squared distances below **11.942** are 4, 6, 8 or 10. The full result needs only the restriction to 4, 6 or 8 below 10, together with a test at centers with more than 3900 contacts. There the allowed mean weighted degree among contacts without opposites is 45, with a more generous condition through 4020 contacts. The weight decreases to zero as squared distance approaches 10 or 12.
 
 **[Mean exception counts](annulus/average/average.pdf)** · [Source and checks](annulus/average/README.md). For general packings require squared distances below 10 to belong to $\{4,6,8\}$. At any center with more than 3320 contacts join pairs of its contacts at squared distance strictly between 10 and 12. The proposed sharp density bound holds when the mean degree among contacts without an opposite is at most 32 at each such center. For 3321 to 4010 contacts the paper gives a weaker sufficient condition as well. Theorem 1 allows a small positive tolerance. The [maximum-degree version](annulus/defects/defects.pdf) and the [no-exception version](annulus/wide/wide.pdf) are earlier steps. See also the [comparison with dimension four and the four-center experiments](four/README.md).
 

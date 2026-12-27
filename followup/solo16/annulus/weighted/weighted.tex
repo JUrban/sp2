@@ -1,0 +1,704 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Weighted exceptions in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}WEIGHTED EXCEPTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.6pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sm}{\smallsetminus}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lead}{\mathcal L}
+\newcommand{\Proj}{\operatorname{proj}}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{E_8}
+\newcommand{\Const}{\mathsf K}
+\newcommand{\money}{\mathsf A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}{\mathsf m}
+\newcommand{\sphere}{\mathbb S^{15}}
+\newcommand{\direc}[1]{\widehat{#1}}
+\newcommand{\gam}{\gamma}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\bad}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\topH}{\mathcal H}
+\newcommand{\lowH}{\mathcal L}
+\newcommand{\avgY}[1]{\left\langle #1\right\rangle}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\elloss}{\mathsf L}
+\newcommand{\marknum}{M_{\rm bad}}
+\newcommand{\ci}{\mathcal I}
+\newcommand{\paired}{S^\circ}
+\newcommand{\loss}{\mathsf L}
+\newcommand{\ob}{\mathcal W}
+\newcommand{\un}{S^{\rm u}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\N}{\mathsf N}
+\newcommand{\bd}{\mathsf B}
+
+\newcommand{\perpcost}{\Pi}
+\newcommand{\charge}{\mathcal R}
+\newcommand{\fac}{\eta}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Weighted exceptions in dimension sixteen\par}
+\vspace{10pt}
+{\large Sharp density with a local test above 3900 contacts\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+For unit balls require squared center distances below ten to be
+four, six or eight. At centers with more than 3900 contacts
+we use a weighted count of pairs of contacts at squared distance
+between ten and twelve. The sharp Barnes--Wall density follows
+if the mean weighted degree among the contacts without opposites
+is at most 45 at each of these centers. This includes, for instance,
+all packings whose squared distances below 11.942 are four, six,
+eight or ten. The proof uses a mixed estimate for perpendicular
+pairs and compares the second shell and angular terms with one
+polynomial. This still leaves general sphere packing open.
+\end{abstract}
+
+\section{Results}
+
+Let $Y\subseteq\R^{16}$ have minimum separation at least two. Write
+\[
+ S_5(x)=\{v:0<|v|^2<5,\ x+v\in Y\},\quad n=|S_5(x)|,\qquad
+ \dens(Y)=\limsup_{R\to\infty}\sup_z\frac{\#(Y\cap B_R(z))}{\vol(B_R)}.
+\]
+Use the continuous weight and the two local counts
+\begin{align*}
+ a(t)&=\max(0,\min(1,2.6(t-1),5.3(2-t))),\\
+ \bd_\eps&=\sum_{v,w\in S_5(x)}\big(a(-v\cdot w)-6\eps\big)_+,\\
+ U'&=\#\{v\in S_5(x): |v+w|\ge1/2\ \text{for all }w\in S_5(x)\}.
+\end{align*}
+All pair counts are ordered.
+
+\begin{theorem}\label{main}
+There is $\eps>0$ with the following property. At every center $x$
+suppose that
+\begin{align}
+ 0<|x-y|^2<10 &\ \Longrightarrow\
+           \dist(|x-y|^2,2\Z)\le\eps\qquad (y\in Y),\label{short}\\
+ \bd_\eps&\ \le
+ \begin{cases}
+  45U' & n>4020,\\
+  (125+1.35(4020-n))n& 3900<n\le4020,\\
+  n^2 & n\le3900.
+ \end{cases}\label{weights}
+\end{align}
+Then $\dens(Y)\le1/16$, giving packing density at most
+$\pi^8/(16\cdot8!)$. Barnes--Wall attains this bound.
+The ball stability estimate and the periodic equality classification
+of \cite[Section 5]{segments} hold.
+\end{theorem}
+
+Take \eqref{short} at $\eps=0$ for the following corollaries.
+Now $S=S_5(x)$ consists of actual contact steps of length two.
+Write $\paired=S\cap(-S)$, $\un=S\smallsetminus \paired$ and
+$U=|\un|$. A contact in $\paired$ is paired. Products between
+distinct contacts belong to $[-4,-1]\cup\{0,1,2\}$. By considering
+both signs, paired steps have integral products with all steps.
+Thus all positive contributions to $\bd=\bd_0$ occur on $(\un)^2$.
+For a pair of contacts with $t=-v\cdot w$ its squared distance is
+$8+2t$. We use the word defect for $1<t<2$.
+
+\begin{cor}\label{simple}
+In the exact case of \eqref{short} the conclusion holds if at
+every center with $n>3900$ we have $\bd\le45U$. In particular
+one can use the same test with weight one on every defect.
+\end{cor}
+
+\begin{cor}\label{windows}
+In the exact case of \eqref{short}, at each center with $n>3900$
+choose one column of the following table. Suppose the number of ordered
+pairs of contacts with squared distance in the open interval $(s,t)$
+is at most $kU$. Then the conclusion of Theorem~\ref{main} holds.
+\[
+\begin{array}{c|ccccc}
+ s&10&10.010&10.020&10.033&10.010\\
+ t&11.942&11.960&11.980&12&11.990\\
+ k&0&1&3&0&24
+\end{array}
+\]
+\end{cor}
+For example, the middle column
+permits arbitrary contact pairs in $[10,10.02]$ and $[11.98,12]$
+in squared distance, with at most three exceptions on average
+in the gap. The first gives the assertion in the abstract. These
+statements concern packings without a periodicity hypothesis.
+
+\subsection{Plan}
+
+This is a supplement to \cite{average}. The falloff of $a$ at both
+endpoints comes from polynomial estimates on the contact set.
+Two new bounds control marked lines. For one of them we sum
+over perpendicular contacts against all contacts, retaining the
+information on paired contacts. For the other we use integrality
+of the products on a set before changing the origin. For centers with at most
+3900 contacts, we combine these terms with the second-shell estimate
+before imposing a sign condition. This saves the entire angle test
+in this range.
+
+\section{Contact moments}
+
+Use the exact case of \eqref{short} until the limiting argument.
+Set $\delta=4320-n$ and $d=\delta+U$, so $d$ is even. Use zonal
+polynomials $Z_j=Z_j^{16}$ normalized by $Z_j(1)=1$.
+Write $V_j$ for the sum of unit feature vectors over members
+of a set $V$ in degree $j$, using their directions.
+Define
+\begin{align*}
+ g(t)&=t(t^2-1)(t^2-4)/720,\qquad W_0(t)=720t g(t),\\
+ R(t)&=\tfrac3{172}(t+3)(t+40)\,720g(t)=1+\sum_{j=1}^7 b_j Z_j(t/4),\\
+ R_*(t)&=540(t+2.83)g(t)=1+\sum_{j=1}^6 b_j^*Z_j(t/4).
+\end{align*}
+Take $D,D_*$ to be the sums of these two polynomials over $S^2$
+less $n^2$. Both are nonnegative by the positive coefficients.
+The even parts agree, giving the same even contribution $D_e$
+to these moments. Write $\sum'$ for summation over \emph{ordered}
+pairs of distinct members of $\un$. We have
+\begin{align}
+ E&=\sum' W_0(v\cdot w)/360,\qquad
+ D_e=n\delta-2160U+270E\le D_*,\label{De}\\
+ D&=n\delta-R(-4)U+\sum' R(v\cdot w)
+              \le n\delta+3.4\bd,\label{D}\\
+ D_*&\le n\delta+3.34\bd.\label{Ds}
+\end{align}
+Indeed $R(4)+R(-4)=4320$ with $R(-4)=19440/43$.
+All the identities follow by summing on the diagonal, opposites,
+and the remaining products. In the upper estimates of
+\cite[Section 2]{defects} on products other than defects nothing
+changes. On $1\le t\le2$ we now have
+\[
+           R(-t)\le3.4a(t),\qquad R_*(-t)\le3.34a(t).
+\]
+
+\subsection{Large contact sets}
+
+Suppose $n>4020$. We first consider the relaxed bound
+\begin{equation}\label{loose}
+                 \bd\le (45+.009(-\delta)_+)U .
+\end{equation}
+For $X_*$ take the largest $t$ occurring as a negative product
+$-t$ with $2<t<4$, or two if none. By \cite[Section 2]{average},
+\begin{equation}\label{high}
+ X_*>3.70\ \Longrightarrow\ D_*>275n,\qquad
+ X_*>3.80\ \Longrightarrow\ D_*>454n .
+\end{equation}
+The second estimate uses the first three rows of
+\code{average/projections.json} with the stronger inequality
+$(4010\mu-8)^2>4010\cdot454L$ in the notation there.
+The proofs require no hypotheses on defect counts. As $3.34\cdot
+.009<1$ and $\delta<300$, \eqref{Ds} gives $D_*<454n$.
+Consequently $X_*\le3.80$. Hence $U'=U$ since every nonopposite
+pair has squared sum at least $.40$.
+
+For $X_*\le X$ the row estimate of \cite[Section 2]{defects} gives
+\begin{equation}\label{row}
+ D_*\le n\delta-270\left(8-5.66-\frac{16g(X)}{X+2.828}\right)U
+                    +3.34\bd .
+\end{equation}
+If $\delta\le0$, then $D_*<275n$, so $X_*\le3.70$.
+At $X=3.70$,
+\[
+           5.66+\frac{16g(X)}{X+2.828}+
+                   \frac{45\cdot3.34}{270}<8 .
+\]
+Thus \eqref{loose} and \eqref{row} imply $\delta=U=0$
+in this case. This proves $\delta\ge0$ everywhere and reduces
+\eqref{loose} to $\bd\le45U$.
+
+We record the remaining inequalities for $0<\delta<300$.
+The elementary bound
+\[
+       3.38\,a(-v\cdot w)\le 2-v\cdot w\qquad(v\ne w)
+\]
+follows by checking the linear pieces, since $3+1/2.6>3.38$.
+Summing on $\un$ gives $3.38\bd\le U(2U+2)$.
+Use the following tables of $(X,\rho,H)$ from the two
+earlier proofs, with the indicated additions to $\rho$ only.
+\[
+\begin{array}{c|c|c|c}
+ U& M &\text{table}&\text{addition}\\\hline
+ 0\text{--}66&40&\text{\cite[Section 2]{defects}}&.099\\
+ 67\text{--}73&44&\text{\cite[Section 2]{average}}&.149\\
+ 74\text{ and above}&45&\text{\cite[Section 2]{average}}&.161
+\end{array}
+\]
+Choose the smallest $X$ at least $X_*$. With $H_-$ the $H$ of
+the preceding row, zero in the first row, we have
+\begin{align}
+ \bd&\le U\min(M,(U-1)_+),\qquad
+ 270(8-\rho)U\le n(\delta-H_-),\label{rho}\\
+ \frac{8U(U-\delta)}d&\le E\le \rho U .\label{E}
+\end{align}
+In fact the first-moment bound gives the claimed values of $M$,
+and in every row
+\[
+            5.66+\frac{16g(X)}{X+2.828}+
+                    \frac{3.34 M}{270}\le\rho .
+\]
+Use \eqref{row}, \eqref{De} and the projection tests for
+$D_*\ge nH_-$. In the table for $U\le66$ retain the special
+$H=1.1$ at $X=3.18$ for $U\le30$. As in
+\cite[Section 2]{average}, at most $U-2$ other unpaired
+contacts can have nonintegral positive height for a tested pair,
+so the original height tests apply. We also use the three
+additional upper estimates on $E$ in \cite[Section 2]{defects}
+at $X=3.18,3.20$. All such estimates use only the product set
+and $U$. The lower bound on $E$ in \eqref{E} follows from the
+even moments of $\paired$ and $\un$ as there, and applies at
+\emph{every} positive deficit. The finite check in \Sec{final}
+shows already from these constraints that $U=1$ at $\delta=1$.
+
+\subsection{Checking the hypotheses for the corollaries}
+
+For Corollary~\ref{simple}, at $n>4020$ the argument under
+\eqref{loose} gives $U'=U$. The other cases are immediate.
+
+For each choice in Corollary~\ref{windows} take the corresponding
+row $(c_0,\ldots,c_7)$ of \code{windows.json} in units of
+$10^{-6}$. The coefficients are nonnegative. Put
+\[
+                 P(t)=c_0-\sum_{j=1}^7 c_j Z_j(t/4).
+\]
+We have $c_0\le.009$, $4320c_0+\sum_{j>0}c_j<45-k$.
+Also $P\ge0$ on $[-4,-1]\cup\{0,1,2\}$, and for distinct
+contacts $P(v\cdot w)\ge a(-v\cdot w)$ unless their squared
+distance belongs to the given open interval. Summing and
+using positivity of the zonal sums,
+\[
+ \bd\le kU+\sum'P(v\cdot w)\le
+             U\left(k+c_0(U-1)+\sum_{j>0}c_j\right).
+\]
+This implies \eqref{loose} at $n>4020$ and \eqref{weights}
+directly for $3900<n\le4020$.
+\section{Counting marked lines}\label{marks}
+
+At a center taken as origin write $\perpcost$ for the number of
+ordered pairs $(p,q)$ of contacts with $q\in\un$ and $p\cdot q=0$.
+Let
+\[
+ P_0(t)=(t^2-1)(t^2-4)(1/4-t^2/20-11t/80).
+\]
+For subsequent use define
+\[
+      K=(.35n+198)U+.02(n-U)d,\qquad
+      \charge=\sum'_{\ v\cdot w\in[-4,-1]} P_0(v\cdot w).
+\]
+
+\begin{lemma}\label{perp}
+One has $\perpcost\le K-\charge\le K+.8\bd$.
+\end{lemma}
+\begin{proof}
+Expand $P_0(t)=.35-\sum_{j=1}^6 a_j Z_j(t/4)$. Here $a_j\ge0$
+and $a_j\le.08 b_j$ at $j=2,4,6$. Sum on $S\times\un$.
+In odd degree the harmonic sums of $S$ and $\un$ are equal.
+In even degree use
+\[
+ -\ip{S_j}{(\un)_j}
+   =\tfrac14\|(\paired)_j\|^2-
+               \|(\un)_j+\tfrac12(\paired)_j\|^2 .
+\]
+Thus the sum is at most $.35nU+.02(n-U)d$, since
+$D_e$ on $\paired$ is $(n-U)d$ by \eqref{De}.
+On the other hand $P_0(4)=-198$, $P_0(0)=1$, and $P_0$ vanishes
+at $\pm1,\pm2$. Any product with a paired member and a member
+of $\un$ is among $0,\pm1,\pm2$. The sum therefore equals
+$-198U+\perpcost+\charge$. Finally $P_0$ is nonnegative on
+$[-4,-2]$ and $P_0(-t)\ge-.8a(t)$ for $1\le t\le2$.
+\end{proof}
+
+\subsection{Two projections after changing the origin}
+
+Use the integration notation $\avgY{\cdot}$ of \cite{average}
+for a finite positive measure on configurations rooted at a
+center, with origin reversal on steps of length at most eight
+and factor $\lambda=1+10^{-13}$. For a partner $w$ of squared
+length eight, let $\marknum(w)$ count lines of $\paired$ having
+nonintegral product with $w$. We use the function $J(d)$ from
+\cite[Section 4]{defects}, with $J(0)=0$.
+
+\begin{prop}\label{marked}
+With $\fac=.0002135$,
+\[
+       \frac{.00031}{2160}\avgY{\sum_{|w|^2=8}\marknum(w)}
+                      \le \avgY{J(d)+\fac\perpcost}.
+\]
+\end{prop}
+\begin{proof}
+The term $J(d)$ covers marks perpendicular to all members $u$
+of $\paired$ with $u\cdot w=4$, by the same variance estimate
+as in \cite[Section 4]{defects}. That estimate needs only
+\eqref{short} at zero tolerance, the paired steps and $d$.
+For each remaining mark choose such a $u$ and a step $v$ on
+the marked line with $k=u\cdot v\in\{1,2\}$. As in that proof
+$|w\cdot v|<1$ by considering both signs of $v$.
+At the new origin $u$ put
+\[
+             p=-u,\qquad q=w-u,\qquad r=v-u .
+\]
+Then $p,q$ are perpendicular contacts and $q\cdot r=w\cdot v-k$
+is nonintegral. Since $|r|^2=8-2k$ is four or six, this forces
+$q$ to be unpaired. In fact if both signs of $q$ were contacts,
+choosing the sign with positive product would give squared
+distance below ten and hence integral product. Thus $(p,q)$
+is counted in $\perpcost$ at the new origin.
+
+Fix $p,q$ and $k$. The old origin is fixed and all possible $v$
+are paired contacts at that same origin. Two distinct choices
+are never opposite since $u\cdot v=k>0$. Hence after projection
+$y=r-(4-k)p/4$ to $p^\perp$,
+\begin{align*}
+ |y|^2&=4-k^2/4,\qquad
+ y\cdot y'\in\{-2,-1,0,1,2\}-k^2/4\qquad (y\ne y'),\\
+ q\cdot y&\in(-1-k,1-k).
+\end{align*}
+The projection is injective for fixed $p,k$.
+
+\subsubsection*{Product one}
+
+For $k=1$ expand the polynomial
+\[
+ V(t)=c\prod_{i=-2}^2(t+1/4-i)
+            =\sum_{j=0}^5 c_j Z_j^{15}(4t/15)
+\]
+with $c$ chosen to make $c_0=1$. All $c_j$ are positive.
+For $N$ possible points let $Y_j$ be the sum of their unit feature
+vectors in dimension fifteen. Off the diagonal all values vanish,
+so
+\[
+             N^2+\sum_{j>0} c_j\|Y_j\|^2=NV(15/4).
+\]
+For $j=1,\ldots,5$ take
+\[
+ (a_j)=(-1.527446\sqrt{15},-10.927008,
+        -.779799\sqrt{15},16.389289,3.75864\sqrt{15}).
+\]
+On $[-2,0]$ we have $\sum_j a_j Z_j^{15}(t/\sqrt{15})>.9999$.
+Sum this at $t=q\cdot y$ and use Cauchy--Schwarz with the feature
+vectors at $q$. For $N>0$ this gives
+\[
+          N\le\frac{V(15/4)}
+                 {1+.9999^2/\sum_{j>0}(a_j^2/c_j)}<1344 .
+\]
+
+\subsubsection*{Product two}
+
+For $k=2$ take
+\[
+ V(t)=\frac{t(t^2-1)}{24}
+     =\tfrac5{68} Z_1^{15}(t/3)+\tfrac{63}{68} Z_3^{15}(t/3).
+\]
+Here $V(3)=1$ and $V$ is nonpositive on the off-diagonal
+products, so $\sum_{j=1,3} c_j\|Y_j\|^2\le N$ with these
+coefficients. On $[-3,-1]$ use
+\[
+ 1\le\frac{t^3-13t}{12}
+ =\sqrt{12}\left(-\tfrac{185}{204}Z_1^{15}(t/\sqrt{12})
+                     +\tfrac{14}{17}Z_3^{15}(t/\sqrt{12})\right).
+\]
+The same summation gives
+$N^2\le12N((185/204)^2/c_1+(14/17)^2/c_3)=143N$.
+
+These choices determine the original data. Including all choices
+and using origin reversal for the move to $u$ costs at most
+$\lambda\cdot.00031(1344+143)/2160<\fac$ per pair in
+$\perpcost$. This proves the proposition.
+\end{proof}
+\section{Energy comparison}\label{final}
+
+Retain the radial Schwartz pair $\widehat F=G$ from
+\cite[Section 3]{twelve} with $F(2)=\alpha=368/9+.71$,
+$F(\sqrt6)=1$, and $F(\sqrt{2j})=0$ at integers $j\ge4$.
+Use $\loss$ from \cite[Section 3]{defects}, so for $T$ the
+shell of squared length six and $m=|T|$ we have
+\[
+ \loss=m-61440-\kappa(C-B)-\ell(Z-A),\qquad
+ \ell=.00027,\quad\kappa=(480\ell-1)/72 .
+\]
+Here $C,B,Z,A$ count ordered pairs at products $1,3,4,2$
+in $S\times S$, $S\times T$, $T\times T$, $S\times T$
+respectively. Exactly as there,
+\[
+   |\avgY{m-61440-\loss}|\le.01\avgY{\delta},\qquad
+   \loss\le\begin{cases}0&\delta=0,\\13.2&\delta=1.\end{cases}
+\]
+Indeed $\delta=0,1$ imply $U=0,1$ respectively and $n\le4320$
+everywhere. These facts supply the same contact sets for the two
+small deficits.
+
+By the angular and endpoint estimates in \cite[Section 4]{average},
+using Proposition~\ref{marked} in place of its marked-line bound,
+\begin{multline}\label{tot}
+ \avgY{\sum_{y\in Y} F(|y|)-G(0)/16}
+ \ \le\ \bigg\langle \loss-(\alpha-.53)\delta+J(d)\\
+       +1.189U+\fac\perpcost
+                +\frac{6D_e+.62D}{4320}\bigg\rangle .
+\end{multline}
+This is strict if a positive measure of roots have a partner at
+squared distance outside $2\Z$. The coefficient $.53$ includes
+$.01$ above. The endpoint term $1.174U$ in that paper has an
+additional $\lambda\cdot.048/4320$ per \emph{unweighted}
+ordered defect. The degree-six polynomial in \cite[Section 1]{average}
+applied to $\un$ bounds this count by $(.29U+70)U$, so the
+additional term is at most $.015U$.
+All the other angular estimates use \eqref{short} at zero tolerance.
+
+We prove the right side is at most $-\tfrac12\avgY{\delta}$
+by pointwise comparison of the integrand. It suffices that
+\begin{equation}\label{pay}
+ \loss+.53\delta+J(d)+1.189U+\fac\perpcost+
+                 (6D_e+.62D)/4320\le(\alpha-.5)\delta .
+\end{equation}
+
+\subsection{More than 3900 contacts}
+
+Use $\perpcost\le K+.8\bd$ and \eqref{De}--\eqref{D}.
+For $\delta\ge2$ use each applicable estimate
+\begin{equation}\label{joint}
+     \loss\le s+q\delta+.006\delta^2+wU-pE+z\bd
+                           \qquad (X_*\le Y_0)
+\end{equation}
+from the six rows in \cite[Section 3]{defects} and the two
+additional rows of \cite[Section 3]{average}. To see the change
+to the weighted count, for the contact polynomial $f$ of each
+row we check
+\[
+     f(-t)+pW_0(t)/360\le z a(t)\qquad(1\le t\le2).
+\]
+This covers all defects and leaves every other term unchanged.
+
+If $0<\delta<300$, for each applicable $(X,\rho,H)$ impose
+\eqref{rho}--\eqref{E} and the additional small-set bounds.
+In \eqref{joint} use rows with $Y_0\ge X$ and take the least
+result. Use the upper or lower estimate on $E$ according to
+the sign of $.375-p$, since $6D_e/4320$ includes $.375E$.
+Enumerating $0\le U\le n$ with $d$ even gives $3502457$ cases.
+At $\delta=1$ all require $U=1$, so $E=0$ and we use $13.2$
+for $\loss$. Inequality \eqref{pay} holds with margin before
+subtracting $1/2$ greater than $.95$ per $\delta$. The least
+margin occurs at $\delta=5$, $U=71$, $X=3.26$.
+At $\delta=0$ all terms vanish or are nonpositive.
+
+If $300\le\delta<420$ use $\bd\le n(125+1.35(\delta-300))$
+and the row
+\[
+ (Y_0,q,s,w,p,z)=(4,-2.70,784.16,3.427,.426,.0059).
+\]
+Use the lower bound on $E$ in \eqref{E}. The result increases
+in $U$, since $J(d+1)-J(d)>-.09$, the derivative of
+$8U(U-\delta)/(U+\delta)$ is at most eight, and
+\[
+        3.427+1.189-3-8(.426-.375)-.02\fac\cdot8640>.09 .
+\]
+At $U=n$ all 120 cases pass with the same margin convention
+giving more than $.67$ per $\delta$.
+
+\subsection{At most 3900 contacts}
+
+Use \code{combined.json} to define the three polynomials $f,g_2,h_2$
+as in \cite[Section 3]{defects}, using the same linear system,
+normalization and checks on the matrices, $g_2,h_2$. With the
+notation used there, set
+\[
+       D_0=(f(4)+f(-4),h_2(6))^{\mathsf T},\qquad
+       \nu=(4320,61440)^{\mathsf T}
+\]
+and take $R_0$ to be the original constant matrix. The matrices are
+positive semidefinite after adding $.006$ to its upper left entry.
+For the original values,
+\begin{align*}
+ 2R_0\nu-D_0&=(q',1)^{\mathsf T},\qquad q'<-5.25,\\
+ \nu^{\mathsf T}(D_0-R_0\nu)&<2911,\qquad -f(-4)<4.392.
+\end{align*}
+Thus as in that proof we have
+\begin{equation}\label{new}
+ \loss\le2911-5.25\delta+.006\delta^2+4.392U+
+                  \sum'_{\ v\cdot w\in[-4,-1]} f(v\cdot w).
+\end{equation}
+Here we keep the negative arguments in the polynomial, including
+all the defects. Its values at $-2,-1,0,2$ vanish and
+$f(1)=\kappa$.
+
+For this comparison keep the identity for $D$ in \eqref{D}
+and the bound $\perpcost\le K-\charge$ in \Lem{perp}. Then
+the entire summand over negative arguments in the combined
+expression for the left side of \eqref{pay} is
+\[
+        A_0(t)=f(t)+.375 W_0(t)/360+.62 R(t)/4320-\fac P_0(t).
+\]
+The remaining distinct products on $\un$ are $0,1,2$ and
+give zero in this sum. Use the following coefficients in units
+of $10^{-8}$,
+\[
+       (c_0,\ldots,c_7)
+        =10^{-8}(6100,78298,265816,230067,4450404,0,9259332,0).
+\]
+For $G_1(t)=\sum_{j=1}^7 c_j Z_j(t/4)$ the signs are
+\[
+ A_0+G_1<c_0\quad\text{on }[-4,-1],\qquad
+                  G_1<c_0\quad\text{on }\{0,1,2\}.
+\]
+By summing on distinct members of $\un$ and using positivity
+of the full sums, the combined sum is at most
+$U(c_0(U-1)+G_1(4))$. It now suffices to check
+\begin{multline}\label{newtotal}
+ 2911-4.72\delta+.006\delta^2+J(d)+\fac K
+       +(4.392+1.189)U+U(c_0(U-1)+G_1(4))\\
+       +\frac{6.62 n\delta-(6\cdot2160+.62R(-4))U}{4320}
+                    \le(\alpha-.5)\delta .
+\end{multline}
+Again we may take $U=n$ by the same increment bound on $J$
+and $4.392+1.189-3-.62R(-4)/4320-c_0-.02\fac\cdot8640>.09$.
+All 3901 cases pass with margin greater than $.89$ per $\delta$
+before subtracting $1/2$. This proves \eqref{pay}.
+\section{Passage to density and positive tolerance}
+
+Apply \cite[Section 5]{segments} with \eqref{tot}--\eqref{pay}.
+In particular the strict inequality in the presence of a partner
+at squared distance outside $2\Z$ still applies to mass
+$e^{-|x|/H_0}$ on the rooted configurations $Y-x$ for
+$e^{9/H_0}<\lambda$. For $k=16F/G(0)$ and counting measure
+$\mu_Y$, the identity $k*\mu_Y=1$ under the exact hypotheses
+therefore forces all squared distances even. The same
+Schwartz square root of $k$ under convolution and the same
+two families of references apply.
+
+In the torus argument take \eqref{short}--\eqref{weights} at
+all nonexempt roots, with tolerances tending to zero. A local
+limit with exempt roots escaping to infinity satisfies \eqref{short}
+exactly by the strict cutoff. In particular no pair in the limit
+has squared distance five. Thus all $S_5(x)$ correspond bijectively
+under local convergence for sufficiently large indices at each
+root in the limit. The sum defining $\bd_\eps$ converges to $\bd$
+there by continuity. Every step excluded from $U'$ in the limit
+is eventually excluded along the sequence by the strict test
+$|v+w|<1/2$. Consequently \eqref{weights} holds in the limit at
+zero tolerance. This supplies both support assertions used in
+\cite[Section 5]{segments}. On returning to a ball exempt the
+centers within five of either cut as in \cite[Section 5]{average}.
+The local tests are unchanged elsewhere, and the number exempt
+is $O((1+R)^{15})$ for radius $R$. This proves the theorem.
+
+\section{Arithmetic verification}
+\small\parskip=0pt
+All displayed inequality parameters are exact. The SHA-256 digest
+of \code{combined.json} followed by \code{windows.json}, including
+each final newline, is
+\begin{Verbatim}[fontsize=\small]
+b1b8ad501c93161fa6708bb6de3e249d96dc328fa1f171dde848dd7b7dfb3a97
+\end{Verbatim}
+The supplied \code{replay.py} runs the checks as described in the
+README. The primary implementation uses \code{python-flint} 0.9.0.
+The second uses only the Python standard library. The numerical
+searches are optional.
+
+\begin{itemize}\itemsep=2pt\parsep=0pt
+\item[$\bullet$] In \code{weights.py} test each weighted bound
+on $[1,2]$ separately for the constant one and each of the two
+affine functions in the minimum. Divide out the corresponding
+endpoint factor before the strict Sturm test. For the projections
+use the Gegenbauer recurrence and triangular elimination.
+In \code{weights\_cross.py} use the finite formula for the
+zonal polynomials and Bernstein subdivision for signs.
+For the cost $454$ use the same two independent calculations
+of spherical norms as in \cite[Section 6]{average}.
+\item[$\bullet$] In \code{windows.py} and \code{windows\_cross.py}
+test nonnegativity on the entire product domain and each affine
+bound on the corresponding end interval.
+\item[$\bullet$] In \code{combined.py} and \code{combined\_cross.py}
+use the two methods of \cite[Section 6]{defects} on the new
+data and the stated polynomial sign checks. On mixed products
+use the lower endpoints $-4.899$ and $-4.89898$ respectively,
+both below $-\sqrt{24}$.
+\item[$\bullet$] In \code{energy.py} round $J(d)$ upwards in
+units $10^{-6}/4320$, the perpendicular term in units $10^{-6}$
+and the combined estimate on $\loss+.375 E$ in units $10^{-6}/d$.
+In \code{energy\_cross.py} use exact fractions. For $U\le66$
+and $\delta\le7$ check all admissible counts. For other cases
+in $0<\delta<300$ drop the extra small-set bounds on $E$ and
+take the largest allowed $U$ in each range, allowing for parity.
+Indeed, for each applicable comparison
+\[
+  w+1.189-3-8(p-.375)_+
+          +\fac(.35\cdot3900+198-.02\cdot8640)>.09 .
+\]
+This gives monotonicity of the upper estimate at fixed deficit.
+When $\rho\ge8$ keep the inequality with $H_-$ directly, as it
+can now impose a lower bound. The second check uses 8251 cases.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\raggedright\itemsep=1pt\parskip=0pt
+\bibitem{twelve} \emph{Four short distances in dimension sixteen},
+\code{annulus/twelve/twelve.pdf}.
+\bibitem{segments} \emph{Contact segments in dimension sixteen},
+\code{annulus/segments/segments.pdf}.
+\bibitem{defects} \emph{Exceptional angles in dimension sixteen},
+\code{annulus/defects/defects.pdf}.
+\bibitem{average} \emph{Mean exception counts in dimension sixteen},
+\code{annulus/average/average.pdf}.
+\end{thebibliography}
+\end{document}
+

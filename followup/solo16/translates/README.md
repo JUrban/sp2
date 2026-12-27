@@ -1,6 +1,6 @@
 # Two translates and three layers
 
-The [seven-page parity proof](allowance/allowance.pdf) and [verification guide](allowance/README.md) exclude improvement over Barnes–Wall when $\operatorname{dist}(2t,L)^2\ge 3.256$. For three translates in arithmetic progression they give the strict upper bound **0.0162271759331505**. No lattice optimality result is used.
+The [seven-page parity proof](allowance/allowance.pdf) and [verification guide](allowance/README.md) exclude improvement over Barnes–Wall when $\operatorname{dist}(2t,L)^2\ge 3.244$. For three translates in arithmetic progression they give the strict upper bound **0.0162233983908165**. No lattice optimality result is used.
 
 ## Earlier bounds
 

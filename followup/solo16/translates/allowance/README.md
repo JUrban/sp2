@@ -8,6 +8,7 @@ Use balls of radius one and distinct translates $L,t+L$. The first column is a *
 
 | Lower bound | Strict upper bound | Certificate | First check | Second check |
 | ---: | ---: | --- | --- | --- |
+| 0.811 | 0.014671399615390 | [ap811.json](ap811.json) | [log](ap811.log) | [log](ap811.cross.log) |
 | 0.814 | 0.014700743402737 | [ap814.json](ap814.json) | [log](ap814.log) | [log](ap814.cross.log) |
 | 0.815 | 0.014700977993485 | [ap815.json](ap815.json) | [log](ap815.log) | [log](ap815.cross.log) |
 | 0.815 | 0.014700983132482 | [ap815r.json](ap815r.json) | [log](ap815r.log) | [log](ap815r.cross.log) |
@@ -19,10 +20,11 @@ Use balls of radius one and distinct translates $L,t+L$. The first column is a *
 | 1 | 0.010913173899117 | [ap100r.json](ap100r.json) | [log](ap100r.log) | [log](ap100r.cross.log) |
 | 1 | 0.010859583783438 | [ap100c.json](ap100c.json) | [log](ap100c.log) | [log](ap100c.cross.log) |
 | 1 | 0.010818117288767 | [ap100e.json](ap100e.json) | [log](ap100e.log) | [log](ap100e.cross.log) |
+| 1 | 0.010815598927211 | [ap100g.json](ap100g.json) | [log](ap100g.log) | [log](ap100g.cross.log) |
 
 <!-- rows-end -->
 
-The first row excludes an improvement over Barnes–Wall when $\operatorname{dist}(2t,L)^2\ge 3.256$. When $L,t+L,2t+L$ are three distinct translates and together form a packing, the last row gives the strict upper bound **0.0162271759331505** for the three after multiplication by $3/2$. This leaves a gap to Barnes–Wall. The method makes no claim for arbitrary unions of three translates.
+The first row excludes an improvement over Barnes–Wall when $\operatorname{dist}(2t,L)^2\ge 3.244$. When $L,t+L,2t+L$ are three distinct translates and together form a packing, the last row gives the strict upper bound **0.0162233983908165** for the three after multiplication by $3/2$. This leaves a gap to Barnes–Wall. The method makes no claim for arbitrary unions of three translates.
 
 ## Reproduce the arithmetic
 

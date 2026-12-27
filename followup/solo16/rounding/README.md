@@ -69,3 +69,17 @@ The arithmetic follows the [cyclic verification guide](../cyclic/README.md) with
 * Split the radial interval at $1+h$. For the pair condition (3) check the regions where both inputs are below this threshold and where at least one is above, using symmetry. Clear denominators as before. In the first region $0\le d\le 4h$. An upper Taylor bound for $1-\cos(2\pi d)$ through degree 26 suffices. The series remainder after this positive term is nonpositive by alternation. Outside the active region of $W(r)W(s)$ there is no extra charge.
 * In the triangle check, $1+h$ is a grid boundary. The additional pair terms are polynomials after clearing $(rsa)^6$ and replacing the cosine cost by an upper bound. On a cell with $d=d_0+(3/16)v$, $|v|\le1$, use a Taylor polynomial through degree 14 in $v$. Reduce $d_0$ modulo one to $[-1/2,1/2]$. For the center coefficients compute sine and cosine to degree 32 at $2\pi_0 d_0$, $\pi_0=3.14159265358979$. The error in the degree-14 polynomial including truncation, rounding each coefficient down in absolute value to multiples of $10^{-18}$, and the change in $\pi$, is below $10^{-10}$. The check uses $(3\pi_0/8)^{15}/15!$ for the Taylor remainder and $4\cdot4^{33}/33!$ for the center errors. The degree-26 bound likewise includes rational allowances. The value used for $\pi$ is certified with Machin's identity.
 * The extra rounded Bernstein array in (4) has magnitude strictly below $2^{60}$. With up to four such arrays, their sums have magnitude strictly below $2^{62}$ and the required pairwise differences and sums fit signed 64-bit arithmetic. Subdivision uses downward rounding throughout.
+## Second arithmetic verification
+
+I implemented a second set of checks and ran them on every record. For this path also install SymPy and run
+
+~~~sh
+python -B ../cyclic/cross.py
+python -B weighted_cross.py
+python -B estimates_cross.py
+python -B ../even_cross.py
+~~~
+
+[weighted_cross.py](weighted_cross.py) uses the explicit Laguerre coefficients, Schur complements, a binomial formula for the spherical harmonics, and exact rational substitutions throughout. It uses a partition at the twelfths plus one additional breakpoint at $19/16$, giving 455 boxes. It approximates the cosine after translating the argument by a nearby multiple of $1/2$ and accounting for its sign. It uses degree 22 for a lower cosine polynomial and degree 20 for an upper one, on arguments of magnitude at most $\pi$. The allowance $10^{-12}$ covers coefficient rounding to multiples of $10^{-16}$ and the use of rational $\pi$ with error less than $10^{-14}$. See the logs for [n](n-cross.log), [r](r-cross.log), [e](e-cross.log) and [z](z-cross.log).
+
+[estimates_cross.py](estimates_cross.py) uses the standard library only. It starts with an explicit triangular matrix for the projections, verifies it against the binomial formula, and checks all the polynomial estimates directly with rational substitutions. It also checks the shifted and unshifted Poisson data, using exponential enclosures on the physical side. See the [projection and shift record](estimates-cross.log) and [even-lattice record](even-cross.log). These are independent implementations of the computations with the same mathematical argument and coefficients. They do not replace independent review of the proof.

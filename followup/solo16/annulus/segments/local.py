@@ -12,8 +12,9 @@ kap = (480 * ell - 1) / 72
 eps = Q(6, 1000)
 
 
-def reconstruct():
-    tab = json.loads(Path(__file__).with_name("joint.json").read_text())
+def reconstruct(tab=None):
+    if tab is None:
+        tab = json.loads(Path(__file__).with_name("joint.json").read_text())
     assert len(tab) == 23 and all(len(row) == 3 for row in tab)
     B = [basis(u, 22) for u in (16, 24, 36)]
     zeros = [[-2, -1, 0, 2], [-3, -2, -1, 0, 1], [-6, -4, -3, -2, -1, 0, 1, 2, 3]]

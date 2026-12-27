@@ -75,6 +75,9 @@ def nearest():
     assert len(cloud) == 512 and all(tuple(-t for t in u) in cloud for u in cloud)
     for i, j in product(range(16), repeat=2):
         assert sum(u[i] * u[j] for u in cloud) == 384 * (i == j)
+    for i, j in product(range(16), repeat=2):
+        assert sum(u[i]**2*u[j]**2 for u in cloud)==(768 if i==j else 256)
+    assert sum(u[0]**4*u[1]**2 for u in cloud)==256
     print("512 nearest centers, antipodes and second moments checked in the binary example.")
 
 

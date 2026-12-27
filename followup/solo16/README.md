@@ -6,11 +6,11 @@
 
 **[The lattice sphere packing problem in dimension sixteen](lattice/lattice.pdf)** · [Source](lattice/lattice.tex) · [Verification guide](lattice/README.md). The research draft gives a computer-assisted proof of optimality and uniqueness of Barnes–Wall **among lattices**, with no restrictions on the lengths beyond the packing condition. The proposed optimum is $\pi^8/(8!\,16)=0.01470816439743\ldots$. The [first](lattice/check.py) and [second](lattice/crosscheck.py) arithmetic implementations both pass. Both were written as part of this project. The mathematics and code are open for independent scrutiny.
 
-For **arbitrary packings** the strongest upper bound in this directory is **[0.022477587950648](universal/README.md)**. The general sphere packing problem in dimension sixteen remains open.
+For **arbitrary packings** the strongest upper bound in this directory is **[0.022472153949928](universal/README.md)**. The general sphere packing problem in dimension sixteen remains open.
 
 The proof combines [cyclic summation on triangles](cyclic/argument.md) and [rounding using characters](rounding/lemma.md). The earlier [four-test argument](rounding/README.md) is a longer version. The [initial counting argument](residue.md), [joint length and angle bound](partner.md), [weighted count](star.md), [four-vector transfer](quad.md) and [bound of 0.014743902978020](cyclic/README.md) are intermediate results. The paper includes the full argument and all coefficients.
 
-**[Integral kissing configurations](stars/stars.pdf)** · [Source and checks](stars/README.md). Two constructions describe all integral stars of size 4320. Each is infinitesimally jammed. If every center has such a star, all squared distances are even and the packing is periodic at Barnes–Wall density. More than $2.73\cdot10^{20}$ inequivalent local stars force a failure of that condition within three ball diameters. In the globally full class, squared radius eight determines the packing. Sixteen incongruent examples show why squared radius six is insufficient.
+**[Integral kissing configurations](stars/stars.pdf)** · [Source and checks](stars/README.md). Two constructions describe all integral stars of size 4320. Each is infinitesimally jammed. If every center has such a star, all squared distances are even and the packing is periodic at Barnes–Wall density. More than $2.73\cdot10^{20}$ inequivalent local stars force a failure of that condition within three ball diameters. In the globally full class, squared radius eight determines the packing. Sixteen incongruent examples show why squared radius six is insufficient. Fixing the 3840 mixed contacts in Section 11 leaves 4489 congruence classes. Exactly 256 can extend to a packing with full centers everywhere.
 
 **[Nearly opposite partners](annulus/partners/partners.pdf)** · [Source and checks](annulus/partners/README.md). The sharp bound holds in this draft if squared distances below **11.86** belong to $\{4,6,8,10\}$. The restriction above 10 is needed only for pairs touching the same ball when that ball has more than 3900 contacts. The local theorem bounds the contact count by 4320 and forces an integral antipodal spherical 7-design at equality. A convexity argument bypasses [a gap in the 11.89 attempt](annulus/marked/README.md).
 
@@ -28,7 +28,7 @@ The proof combines [cyclic summation on triangles](cyclic/argument.md) and [roun
 
 **[Five short distances](annulus/short/short.pdf)** · [Source and checks](annulus/short/README.md) · [Base paper](annulus/annulus.pdf) · [Modular kernel and stability](modular.pdf). Among arbitrary unit-ball packings with all squared distances below 14 sufficiently close to even integers, the proposed sharp bound is the Barnes–Wall density. There are no restrictions at or above 14. The proof controls long pairs by reflecting through contacts and comparing angular averages on three spheres. It gives a quantitative contact-deficit estimate for the exact distance condition. The allowed tolerance is positive and unspecified.
 
-**[Two translates and three layers](translates/translates.pdf)** · [Source and checks](translates/README.md). For unit balls and centers $L\cup(t+L)$ put $\beta_*=\operatorname{dist}(2t,L)^2/4$. The method gives density below $0.014675721062711$ for $\beta_*\ge0.862$ including the addendum. The [improved stability argument](sparse/sparse.pdf) covers $\beta_*\le0.003364$. For three distinct translates $L,t+L,2t+L$ the upper bound is $0.0166303640804055$. See also the [third-layer argument](translates/third.md).
+**[Three layers with parity classes](translates/allowance/allowance.pdf)** · [Source and checks](translates/allowance/README.md). For unit balls and centers $L\cup(t+L)$ put $\beta_*=\operatorname{dist}(2t,L)^2/4$. The method gives density below $0.014700743402737$ for $\beta_*\ge0.814$. The [improved stability argument](sparse/sparse.pdf) covers $\beta_*\le0.003364$. For three distinct translates $L,t+L,2t+L$ the upper bound is $0.0163697608486755$. See also the [third-layer argument](translates/third.md).
 
 ## Sharp results
 
@@ -97,6 +97,7 @@ The [previous work](../d16/README.md) includes the supplied Opus data, credits, 
 | Add new degree 20 and 21 kernels | 0.022656669686977 | [rerun](rerun.json) |
 | Refine the kernel selection and guard | 0.022648844545489 | [rerun2](rerun2.json) |
 | Sum over complete triangles and add a free vector at each projection site | 0.022477587950648 | [universal](universal/claim.json) |
+| Increase the radial basis and use a quadratic taper at the projection site | 0.022472153949928 | [quadratic](universal/quadratic/claim.json) |
 
 The last row has its own [proof](universal/criterion.md) and [verification guide](universal/README.md). For the preceding rows, read the argument in this order.
 

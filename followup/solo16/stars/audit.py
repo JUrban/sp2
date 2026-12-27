@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
-R = 24
+R = 22
 cut = {(a, b, d): p for a, b, d, p in json.loads((here / "cuts.json").read_text())}
 trace = json.loads((here / "transcript.json").read_text())
 removed = set()
@@ -128,16 +128,91 @@ def check_poly(a, b, d, h, N, H):
     print(a, b, d, "line sum", s)
 
 
+def check_eight():
+    # Project the sum of the eight exceptional vectors. Work only with integers.
+    det = 16 * 24 - 14**2
+
+    def bound(k, l):
+        return Fraction(16 * (3 * k) ** 2 + 2 * 14 * 3 * k * l + 24 * l * l, det)
+
+    demand(bound(16, 32) > 2 * 16 * 17)
+    demand(bound(8, 17) > 144)
+    demand([u for u in range(0, 145, 8) if u >= bound(8, 16)] == [144])
+    demand([n * (n * n - 1) * (n * n - 4) for n in (3, 4, 6)] == [120, 720, 6720])
+    demand(360 * 24**2 - 5 * 360 * 24 + 4 * 540 == 120 * 1386)
+    # Gram matrix on U,x,2w and the vector v=(1,4,-3).
+    G = [[144, -16, 24], [-16, 16, 14], [24, 14, 24]]
+    v = [1, 4, -3]
+    demand(sum(G[i][j] * v[i] * v[j] for i, j in product(range(3), repeat=2)) == 8)
+    demand(sum(G[2][j] * v[j] for j in range(3)) == 8)
+    demand(4 + 7 * 2 - 4 * 2 - 3 * 3 == 1)
+
+    # Recover counts at heights <=4 by interpolation on 0,1,4,9,16.
+    def lines(q, h, k):
+        t = list(range(4))
+        t.remove(k)
+        i, j, l = [z * z for z in t]
+        a, b, c, d = [C * q**r - h * 16**r for r, C in enumerate([2160, 540, 360, 360])]
+        return Fraction(
+            d - (i + j + l) * c + (i * j + i * l + j * l) * b - i * j * l * a,
+            (k * k - i) * (k * k - j) * (k * k - l),
+        )
+
+    # Count n=0 by interpolating at 0,4,16,36 after removing odds.
+    possible = set()
+    for N1 in range(56, 2161 - 8, 512):
+        a, b, c, d = [C * 24**r - N1 - 8 * 9**r for r, C in enumerate([2160, 540, 360, 360])]
+        zeros = Fraction(
+            4 * 16 * 36 * a - (4 * 16 + 4 * 36 + 16 * 36) * b + (4 + 16 + 36) * c - d, 4 * 16 * 36
+        )
+        if zeros >= 0:
+            possible.add(N1 + 8)
+    demand(possible == {64, 576})
+    for h in range(2):
+        demand(lines(4, h, 1) + lines(4, h, 3) not in possible)
+
+    # Moment sums with X=v and 2(X-Y)=2w. Here |Y|^2=8+6-2*4=6.
+    def mono(i, j):
+        return total(8, 6, 6, [int(pair == (i, j)) for pair in powers]) / 2**j
+
+    # In these products t is v.s and z is w.s.
+    def mixed(i, j):
+        return mono(i + 2, j + 2) - 4 * mono(i, j + 2) - mono(i + 2, j) / 4 + mono(i, j)
+
+    c2 = (mixed(2, 0) + 8 * 6) / 192
+    c3 = (mixed(1, 1) + 8 * 9) / 48
+    demand((c2, c3) == (Fraction(515, 4), Fraction(645, 2)))
+    candidates = []
+    for h in range(2161):
+        if lines(8, h, 1) + lines(8, h, 3) not in possible:
+            continue
+        m2 = c2 + Fraction(h, 4)
+        for m1 in range(-3 * h, 3 * h + 1):
+            m3 = c3 + Fraction(m1, 4)
+            if (m3 - m1) % 6 or m1 * m1 > h * m2 or 16 * h - 16 * m1 + 4 * m2 > 64:
+                continue
+            candidates.append((h, m1, m2, m3))
+    demand(candidates == [(29, 62, 136, 338)])
+    for h, m1, m2, m3 in candidates:
+        demand(m2 - 4 * m1 + 4 * h == m1 - 2 * h)
+        demand(8 * h + 19 * (m1 - 2 * h) != m3)
+    print("Eight exceptional contacts excluded.")
+
+
 def step(kind, a, b, d, *other):
     demand(a in range(4, R + 1, 2) and b in (6, 8) and 4 <= d <= 4 * R and state(a, b, d))
     h = max(0, (a + 4 - R) // 2)
     H = set(discrete(a, b, d, h))
-    if kind in ("strip", "cap"):
+    if kind in ("strip", "cap", "exceptional"):
         demand(h == 0 and d in (6, 8, 10, 12))
         demand(not marked(a, b, d))
         exceptions = [(m, n) for m, n in H if n > 1 and n % 2]
         if kind == "strip":
             demand(not exceptions)
+        elif kind == "exceptional":
+            demand((a, b, d) == (16, 8, 6))
+            demand(all(n == 3 and m <= -2 for m, n in exceptions))
+            check_eight()
         else:
             demand(exceptions and all(n == 3 for m, n in exceptions))
             # The signed support direction is fixed by the largest first

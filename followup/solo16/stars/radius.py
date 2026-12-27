@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import sys
 
-R2 = 24
+R2 = 22
 CORE = (6, 8)
 STRIP = (6, 8, 10, 12)
 RADII = range(4, R2 + 1, 2)
@@ -187,6 +187,12 @@ def eight(a, b, d, H):
     return 4 * (9 * a + 6 * p * low + 4 * d * low**2) > 9 * det
 
 
+def exceptional(t, H):
+    if t != (16, 8, 6):
+        return False
+    return all(abs(n) == 1 or n % 2 == 0 or abs(n) == 3 and m * n <= -6 for m, n in H)
+
+
 def prove(cuts, verbose=True, transcript=None):
     if transcript is None:
         transcript = []
@@ -216,6 +222,10 @@ def prove(cuts, verbose=True, transcript=None):
                     marked.add(t)
                     tally["congruence"] += 1
                     transcript.append(["cap", *t])
+                elif exceptional(t, H):
+                    marked.add(t)
+                    tally["exceptional"] += 1
+                    transcript.append(["exceptional", *t])
         for t in odds:
             k = key(*t)
             if k in ruled_out:

@@ -116,7 +116,7 @@ def joint():
     q = 2 * v1 - f(4) - p
     assert 2 * v2 - h(6) == 1
     s = 4320 * (f(4) + p - v1) + 61440 * (h(6) - v2)
-    assert s >= 0 and q + s / 2 < 37 and q + s - 53 * p / 12 < 39
+    assert s > 0 and q + s / 2 < 37 and q + s - 53 * p / 12 < Q(3854, 100)
     for name, value in [
         ("p", p),
         ("q", q),
@@ -132,6 +132,7 @@ def one():
     b = expansion(R, 4)
     assert b[0] == 1 and min(b) > 0
     a = expansion(x * (x + 2), 2)
+    assert 4319 * a[0] > 2
     assert (4319 * a[0] - 2) ** 2 > 4319 * sum(a[i] ** 2 / b[i] for i in range(1, 3))
     F = x * (x - 1) * (x - 2) * (x + Q(18, 7)) * (x + 1) ** 2
     assert (Q(18, 7)) ** 2 > 4 * Q(33, 20)

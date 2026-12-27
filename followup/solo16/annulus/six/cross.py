@@ -115,6 +115,8 @@ def sign(p, a, b, strict=False):
     while todo:
         r, d = todo.pop()
         assert d < 50 and min(r[0], r[-1]) >= 0
+        if strict:
+            assert min(r[0], r[-1]) > 0
         if min(r) >= 0 and max(r) > 0:
             count += 1
             continue

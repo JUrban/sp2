@@ -1,0 +1,760 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two short shells in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TWO SHORT SHELLS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sm}{\smallsetminus}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lead}{\mathcal L}
+\newcommand{\Proj}{\operatorname{proj}}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{E_8}
+\newcommand{\Const}{\mathsf K}
+\newcommand{\money}{\mathsf A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}{\mathsf m}
+\newcommand{\sphere}{\mathbb S^{15}}
+\newcommand{\direc}[1]{\widehat{#1}}
+\newcommand{\gam}{\gamma}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\bad}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Two short shells in dimension sixteen\par}
+\vspace{10pt}
+{\large An average bound at squared distances four and six\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+For a packing in dimension sixteen with four prescribed short distances
+we bound a linear combination of the average numbers of neighbors at
+the first two distances. The bound is attained by Barnes--Wall.
+The proof treats one complete set of contacts by its dual lattice, then
+handles a single missing contact using parity and a graph on the unpaired
+contacts. An angular inequality on two spheres finishes the other cases.
+We give the coefficients and two exact verification methods.
+The result makes no periodicity or lattice assumption on local configurations.
+It does not establish optimal density for unrestricted packings.
+\end{abstract}
+
+\section{The bound}
+
+Let $Y\subseteq\R^{16}$ be the centers of a packing of unit balls.
+Assume
+\begin{equation}\label{rule}
+  x,y\in Y,\quad 0<|x-y|^2<12
+     \quad\Longrightarrow\quad |x-y|^2\in\{4,6,8,10\}.
+\end{equation}
+At each center $x$ use the sets of steps
+\[
+ S_x=\{s:x+s\in Y,\ |s|^2=4\},\qquad
+ T_x=\{u:x+u\in Y,\ |u|^2=6\}.
+\]
+Write $n_x=|S_x|,\ m_x=|T_x|,\ \delta_x=4320-n_x$.
+
+\begin{theorem}\label{main}
+At every center $\delta_x\ge0$. For every finite packing satisfying
+\eqref{rule},
+\begin{equation}\label{sum}
+ \boxed{\displaystyle \sum_{x\in Y}(m_x-61440)
+           \ \le\ 38.54\sum_{x\in Y}\delta_x .}
+\end{equation}
+For a periodic packing the same bound holds with both sums taken over
+centers in one period. The periodic bound is sharp.
+\end{theorem}
+
+For example, the Barnes--Wall lattice in this scaling is
+$\sqrt2\bigcup_{c\in C}(D_{16}+c/2)$, where $D_{16}$ is the integer
+lattice of even coordinate sum and $C$ is the binary code of affine
+functions on $\F_2^4$. Its words have weights $0,8,16$ with
+multiplicities $1,30,1$. Pairwise intersections are even, so the union
+is closed under addition. Its squared distances are even and its
+minimum nonzero squared distance is four. The $480$ signed pairs of
+unit coordinates in $D_{16}$ and $30\cdot 128$ sign choices on supports
+of size eight give 4320 contacts after scaling. At squared distance six
+only words of weight eight contribute. The eight half coordinates have
+absolute value $1/2$ and exactly one of the other eight coordinates is
+$\pm 1$ before scaling. The count is $30\cdot128\cdot16=61440$.
+The same shell counts occur in nonlinear examples by \cite[Section 5]{layers}.
+
+\subsection{The local inequality}
+
+At a fixed center omit the subscript $x$. The following four counts
+refer to ordered pairs. In the mixed counts the first step is always in $S$.
+\[
+\begin{array}{c|c|c|c}
+ \text{count}&\text{pair}&\text{product}&\text{squared distance}\\\hline
+ C&S\times S&1&6\\
+ B&S\times T&3&4\\
+ Z&T\times T&4&4\\
+ A&S\times T&2&6
+\end{array}
+\]
+Put
+\[
+ \ell=\frac{23}{100000},\qquad
+ \kappa=\frac{480\ell-1}{72}<0 .
+\]
+We prove the stronger pointwise inequality
+\begin{equation}\label{local}
+ \boxed{\displaystyle m-61440
+     \ \le\ \kappa(C-B)+\ell(Z-A)+38.54\,\delta .}
+\end{equation}
+In counting $C$ change the origin from $x$ to $x+s$ for the first
+step $s$. The pair of steps becomes $-s,s'-s$ counted by $B$ at
+$x+s$. This is a bijection. The analogous change along the first
+step $u$ in counting $Z$ gives $u'-u,-u$ counted by $A$.
+The bijections also work modulo periods. This proves \eqref{sum}
+from \eqref{local}.
+
+The proof is divided according to the number of contacts.
+When $\delta=0$, a degree-eleven polynomial on $T$ uses the contact
+moments in degrees eight and ten. A separate argument on root classes
+pays for all the nonintegral products on $T$. When $\delta\ge2$,
+a degree-22 polynomial matrix gives the claim directly.
+The case $\delta=1$ will use both techniques.
+
+\subsection{A contact identity}
+
+Let $P_j$ be the normalized spherical zonal polynomials in dimension
+sixteen, with $P_0=1$, $P_1(z)=z$ and
+\[
+ (j+14)P_{j+1}(z)=(2j+14)zP_j(z)-jP_{j-1}(z).
+\]
+Write $e_j(w)$ for unit feature vectors of a nonzero $w$, with inner
+product $P_j$ of the angular cosine. They exist by the addition formula
+for spherical harmonics. Put $S_j=\sum_{s\in S}e_j(s)$ and
+$T_j=\sum_{u\in T}e_j(u)$. We use
+\[
+ R(t)=\frac3{172}(t+3)(t+40)t(t^2-1)(t^2-4)
+     =\sum_{j=0}^7 b_j P_j(t/4).
+\]
+All $b_j$ are positive with $b_0=1$. Distinct contacts have products
+in $[-4,-2]\cup\{-1,0,1,2\}$. In any row at $s$ the off-diagonal
+positive contributions to $R$ are at $s\cdot v=-3-t_v$ with $t_v>0$.
+If there are $k>0$ such products, Cauchy--Schwarz and separation give
+\begin{equation}\label{row}
+       \sum_v t_v\le \sqrt{8k(k+1)}-3k\le1 .
+\end{equation}
+Since $R(-3-t)/t$ increases on $(0,1]$ by its factors,
+the off-diagonal row sum is at most $R(-4)$, with equality only if
+$-s\in S$. Thus $n\le4320$ since $R(4)+R(-4)=4320$, and we have
+\begin{equation}\label{mom}
+ \sum_{j=1}^7 b_j\|S_j\|^2\le n\delta .
+\end{equation}
+For $n=4320$ every step is paired with its opposite and the set is
+a spherical $7$-design by the vanishing moments. Pairing also forces
+integer products on $S$.
+
+\section{A complete contact set}\label{sec:full}
+
+Let $n=4320$. We will prove the following statement also when $T$ is
+replaced by any set of steps of squared length six satisfying
+\eqref{rule} with each other and having integer products in $[-3,3]$
+with $S$. This product condition holds in our packing by applying
+\eqref{rule} to $u\pm s$ and using separation.
+\begin{prop}\label{lower}
+For a complete contact set and such $T$ one has
+\[
+ Z\ \ge\ 480\,m^2/61440-102m
+       \ \ge\ 378m+480(m-61440).
+\]
+\end{prop}
+
+Use $\X$ for a choice of one contact on each of the 2160 lines.
+For every $w$, with $q=|w|^2$, the design moments give
+\begin{equation}\label{design}
+ \sum_{s\in\X}(w\cdot s)^2=540q,\qquad
+ \sum_{s\in\X}(w\cdot s)^4=360q^2,\qquad
+ \sum_{s\in\X}(w\cdot s)^6=360q^3 .
+\end{equation}
+In particular the numbers of lines of absolute product $i$ with
+a fixed contact or a fixed step of $T$ are
+\begin{equation}\label{lines}
+\begin{array}{c|rrrrr}
+ i&0&1&2&3&4\\\hline
+ s\in S&855&1024&280&0&1\\
+ u\in T&630&1080&378&72&0
+\end{array}
+\end{equation}
+by solving the three equations. Hence
+$C=72\cdot61440,\ B=72m,\ A=378m$.
+Substitution of Proposition~\ref{lower} in \eqref{local} proves
+the complete case since $1+72\kappa=480\ell$.
+\subsection{The classes of the dual lattice}
+
+The integer span $L=\Z S$ is even, integral and of full rank. Here
+discreteness follows by the integral products with sixteen independent
+steps, which exist by \eqref{design}. No ambient lattice for the
+packing is assumed. The proof uses a property of the lattice generated
+by this single contact set.
+
+Let $Q(t)=t^2(t^2-1)(t^2-4)$. If $w\in L^*$ then
+\[
+ q(q-2)(q-3)=\sum_{s\in\X}Q(s\cdot w)/360
+\]
+is integral by \eqref{design}, since
+$Q(j)=360(\binom{j+3}6+\binom{j+2}6)$.
+The squared length $q$ is rational by the inverse Gram matrix.
+The displayed monic equation forces it to be an integer. Also $q=1$
+is impossible since the fourth moment would be smaller than the second.
+Polarizing the integrality of squared lengths on $L^*$ gives
+$2L^*\subseteq L$.
+
+On $L^*/L$ the squared length modulo two gives a nonsingular binary
+quadratic form with polar pairing $[u,v]=2u\cdot v\bmod 2$.
+Indeed a vector pairing to zero with every class belongs to $L$.
+A shortest representative in each nonzero class satisfies $|w\cdot s|\le2$
+by comparison with $w\pm s$. The last two moments give $q\le4$.
+Equality would require all products $0,\pm2$ in conflict with
+the second moment. Thus each nonzero \emph{singular} class (squared
+length even) contains a root, a vector of squared length two.
+
+We use two elementary frame facts of \cite[Sections 2--3]{ten}.
+First $L$ is contained in an even unimodular lattice. For clarity,
+if $L$ has a root we have a frame by the argument below. In the
+rootless case the argument of \cite[Lemma 2]{ten} counts classes
+of $L/2L$ to obtain an even extension containing a frame.
+In either case take coordinates of the frame $\sqrt2 e_i$.
+The lattice with frame corresponds to a doubly even binary code by
+reducing the scaled coordinates modulo two. It extends to
+$(C_0+2\Z^{16})/\sqrt2$ for a doubly even self-dual code $C_0$,
+as in \cite[Section 4]{ten}. The same extension works starting with
+\emph{any} even lattice containing a frame.
+
+Second, every root $r\in L^*$ belongs to a frame of 16 root lines
+in its own class, obtained from the 30 contact steps with product
+two with $r$. Indeed \eqref{design} gives the count 30, and the
+steps minus $r$ give roots in the even lattice $L+\Z r$, perpendicular
+to $r$ with pairwise nonpositive products. The equality case of
+the rank bound in dimension fifteen pairs them on orthogonal axes.
+Write $r_i$ for these axes, so $r\pm r_i\in S$. The relation between
+the root lines of $r,r_i$ is symmetric. Thus the uniform distribution
+on the root lines of a fixed class is the average of the uniform
+distributions on these frames. Each line occurs in 16 of the
+frames indexed by the chosen first line.
+
+The existence of a containing even unimodular lattice $M$ makes the
+form on $L^*/L$ split, since $M/L$ is totally singular and has size
+the square root of the group order. Write this order as $2^{2k}$.
+When $k\ge1$ put
+\[
+      N=(2^k-1)(2^{k-1}+1),\qquad d=2^{2k-2}.
+\]
+There are $N$ nonzero singular classes. For each of these, exactly
+$d$ singular classes pair to one with it. To see the first count,
+sum $(-1)^{|w|^2}$ over the classes. The sum is $2^k$, as every
+coset of $M/L$ except itself has cancelling signs by nonsingularity.
+The sum is unchanged on multiplying by $(-1)^{[w,u]}$ for singular
+$u$, by translating by $u$. This gives the second count for nonzero
+$u$ since exactly half of all classes pair to one with it.
+
+The number $R_*$ of root lines in each nonzero singular class
+is precisely $256/2^k$. For such a class $\alpha$, choose a root $r$
+and its frame. Extend $L+\Z r$ to an even unimodular lattice in that
+frame as before. There are 240 root lines in the extension.
+They are the 16 axes and eight lines on each of 28 supports of weight
+four in the code. For the latter count, complementation preserves
+the code, and any pair of coordinates is uniform since its dual
+has no word of weight one or two. The sum of squared deviations of
+weight from eight is therefore $256\cdot4$, giving 28 words of weight
+four by the five possible weights. On each support of weight four,
+changing one specified sign adds $\alpha$ in $L^*/L$ and permutes
+the eight lines. Thus the classes zero and $\alpha$ occur equally
+often on these supports. The latter class also has all 16 frame lines.
+This proves that all nonzero singular classes have the same count
+$R_*$, the zero class having $R_*-16$. Counting in a single extension
+gives $240=2^k R_*-16$. In particular $k\le4$.
+
+\subsection{Half-integral products}
+
+All $u\in T$ lie in $L^*$ since they pair integrally with $S$.
+Distinct vectors of $T$ have products in $\{-6,-5,\ldots,4\}$ or in
+$\{-4.5,-3.5,-2.5,-1.5,-.5\}$. In fact nonintegral products must be
+negative by \eqref{rule}, and $-5.5$ would give squared length one in
+$L^*$ by addition. Denote the number of ordered pairs of nonintegral
+product by $W$.
+
+\begin{lemma}
+$W\le164000\big(.044\|T_4\|^2+.152\|T_6\|^2\big)$.
+\end{lemma}
+\begin{proof}
+For $k=0$ the assertion is immediate. Otherwise let $b$ count
+$u\in T$ in nonzero classes. We have $W\le b^2$ since members of $L$
+have integral product with every $u\in T$.
+
+Let $\alpha$ run over nonzero singular classes.
+On the axes of a root frame in $\alpha$ the products with a fixed
+$u\in T$ are all integral or all half-odd-integral, with sum of
+squares 12. In the frame based at a given root $r$, the absolute
+products at $r$ and at any other axis sum to at most three because
+$r\pm r_i\in S$. In the integral case a product of absolute value three
+would force the others zero, impossible. In the fractional case a product
+of absolute value $5/2$ would give a sum of squares at most ten, again
+impossible. This applies to every root by taking it first. Therefore
+in the integral case $Q$ vanishes on all products. In the fractional
+case exactly four products have absolute value $3/2$, the others
+$1/2$, and the sum of $Q$ is $-45/4$.
+
+For $i=4,6$ put $V_i=(16/R_*)\sum_\alpha\sum_{r\in\alpha} e_i(r)$
+where the inner sum is over root lines. In the expansion
+$Q(\sqrt{12}\,z)=\sum q_i P_i(z)$ the constant is zero and degree
+two sums to zero over each frame. The remaining coefficients are
+$q_4=255,\ q_6=8721/11$. Averaging over frames in each class gives
+\[
+      -\frac{45}4 db=\sum_{i=4,6}q_i V_i\cdot T_i .
+\]
+For classes pairing to one, all interclass root products have
+absolute value $1/2$ since squared length one is impossible in $L^*$.
+For classes pairing to zero, distinct root lines have absolute product
+zero or one. Against any root, the sum of squared products over a class
+is $R_*/4$ by averaging frames. Within a class the identical line
+accounts for four in that sum. Define
+\[
+ A_i=16+240P_i(0),\quad B_i=64P_i(1/2)+192P_i(0),\quad
+ C_i=256P_i(1/4).
+\]
+Thus $\|V_i\|^2=N(16(A_i-B_i)/R_*+(N-d)B_i+dC_i)$.
+For $k=1,2,3,4$ the respective values of
+\[
+    \frac{q_4^2\|V_4\|^2/.044+q_6^2\|V_6\|^2/.152}{(45d/4)^2}
+\]
+are $16145920/99,\ 801720/11,\ 2246125/99,\ 0$.
+Cauchy--Schwarz proves the lemma.
+\end{proof}
+\subsection{The angular inequality}
+
+\begin{proof}[Proof of Proposition~\ref{lower}]
+We may assume $m>0$. Take
+\[
+  H(t)=\frac{3t-1}{1122}\binom{t+6}{10},
+  \qquad H(6z)=\sum_{j=0}^{11} h_j P_j(z).
+\]
+Thus $H(6)=1,\ H(4)=1/102$ and $H$ is zero on integers from $-6$
+through $3$. At the five possible fractional products its largest
+value is $299/53477376<.0000056$. The coefficients $h_j$ are
+positive, with $h_4>.044,\ h_6>.152$. For $j=8,10$ put
+$a_j=S_j\cdot T_j/m$ and $c_j=\|S_j\|^2$. The rows of
+\eqref{lines} determine both quantities. For $c_j$ multiply the
+first row by $8640$ and sum against $P_j(i/4)$, and for $a_j$
+multiply the second row by two and sum against $P_j(i/\sqrt{24})$.
+This gives
+\[
+\begin{array}{c|rr}
+ j&a_j&c_j\\\hline
+ 8&-520/969&3369600/323\\
+ 10&3640/22287&70761600/7429
+\end{array}
+\qquad h_0+\sum_{j=8,10} h_j a_j^2/c_j=1/13056.
+\]
+Using projection onto $S_j$ in the two degrees gives
+\begin{align*}
+ m+Z/102+.0000056W
+ &\ \ge\ \sum_{u,v\in T}H(u\cdot v)=\sum_{j=0}^{11} h_j\|T_j\|^2\\
+ &\ \ge\ m^2/13056+.044\|T_4\|^2+.152\|T_6\|^2.
+\end{align*}
+Since $.0000056\cdot164000<1$ the preceding lemma gives the
+quadratic bound. Its tangent at $m=61440$ gives the linear bound.
+\end{proof}
+
+\section{An inequality on two spheres}\label{sec:joint}
+
+We give exact data for a polynomial bound valid at every center.
+Use $f,g,h$ on products in $S\times S$, $S\times T$, $T\times T$
+respectively. Specifically set $\sigma_j=1$ for even $j$ and
+$\sigma_j=\sqrt{24}$ for odd $j$, and use
+\begin{align*}
+ f(t)&=\sum_{j=0}^{22}u_jP_j(t/4),\qquad
+ g(t)=\sum_{j=0}^{22}\sigma_j v_jP_j(t/\sqrt{24}),\\
+ h(t)&=\sum_{j=0}^{22}w_jP_j(t/6),\qquad
+ R_j=\begin{pmatrix}u_j&\sigma_j v_j\\ \sigma_j v_j&w_j\end{pmatrix}.
+\end{align*}
+In particular the three polynomial bases used here are rational.
+We will specify all entries using linear equations.
+With column vectors $D=(f(4)+p,h(6))^{\mathsf T}$ and
+$\nu=(4320,61440)^{\mathsf T}$ put
+\[
+ p=f(-4),\quad (q,1)^{\mathsf T}=2R_0\nu-D,\qquad
+ s_0=\nu^{\mathsf T}(D-R_0\nu).
+\]
+The condition that the second component be one is one equation.
+Another 28 are as follows. In the table $j$ ranges over integers.
+\[
+\begin{array}{l|l|l}
+ \text{zeros}&\text{derivative zeros}&\text{values}\\\hline
+ f(-2), f(-1), f(0), f(2)& & f(1)=\kappa\\
+ g(j),\ -3\le j\le1 & g'(-3),g'(-2)& g(2)=-\ell/2,\ g(3)=-\kappa/2\\
+ h(-6), h(j),\ -4\le j\le3&h'(j),\ -4\le j\le-1 & h(4)=\ell
+\end{array}
+\]
+Table~\ref{tab} fixes the remaining 40 degrees of freedom.
+
+\begin{lemma}\label{cert}
+There is a unique solution, each $R_j$ is positive definite, and
+\begin{equation}\label{cost}
+ p>0,\quad s_0>0,\quad q+s_0/2<37,\quad q+s_0-53p/12<38.54.
+\end{equation}
+Put $a_*=127/40$. We have
+\begin{align}
+  g(t)&\le0\quad (-\sqrt{24}\le t\le-1),\qquad
+  h(t)\le0\quad(-6\le t\le0),\label{signs}\\
+  f(t)&\le
+  \begin{cases}
+    0 & -3\le t\le-2,\\
+    p(-3-t)/3 & -a_*\le t\le -3,\\
+    p(-3-t) & -4\le t<-a_* .
+  \end{cases}\label{signf}
+\end{align}
+\end{lemma}
+The exact checks for this lemma and two further one-variable tests
+are described in \Sec{sec:check}. To indicate the size of the margins,
+the values of $p,q,s_0$ rounded down to six decimals are
+$2.774547$, $22.246528$, $28.547089$ respectively.
+\begin{table}[htbp]
+\centering
+\caption{Specified entries multiplied by $10^{10}$. A dot denotes
+an entry fixed by the 29 linear equations.}\label{tab}
+\small
+\begin{tabular}{rrrr}
+\toprule
+ $j$ & $10^{10}u_j$ & $10^{10}v_j$ & $10^{10}w_j$\\
+\midrule
+$0$ & $54061759$ & $\cdot$ & $\cdot$ \\
+$1$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+$2$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+$3$ & $23895096034$ & $\cdot$ & $\cdot$ \\
+$4$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+$5$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+$6$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+$7$ & $6923291396$ & $\cdot$ & $\cdot$ \\
+$8$ & $475063760$ & $\cdot$ & $\cdot$ \\
+$9$ & $103975916$ & $13294557$ & $\cdot$ \\
+$10$ & $25335860$ & $-24189307$ & $\cdot$ \\
+$11$ & $4939089955$ & $\cdot$ & $\cdot$ \\
+$12$ & $18$ & $0$ & $2$ \\
+$13$ & $4382$ & $0$ & $2$ \\
+$14$ & $35700$ & $-241599$ & $\cdot$ \\
+$15$ & $4896373292$ & $17326238$ & $1471452$ \\
+$16$ & $18$ & $0$ & $2$ \\
+$17$ & $4381$ & $0$ & $2$ \\
+$18$ & $18$ & $0$ & $\cdot$ \\
+$19$ & $1903148$ & $166835$ & $351143$ \\
+$20$ & $18$ & $0$ & $2$ \\
+$21$ & $730$ & $0$ & $2$ \\
+$22$ & $76626$ & $244093$ & $777741$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The cost of unpaired contacts}
+
+Let $U$ be the number of unpaired steps of $S$, those with opposite
+absent from $S$. For ordered pairs of unpaired steps with product
+$-3-t$ and $t>0$, sum $t/3$ if $t\le7/40$ and $t$ otherwise.
+Denote the total by $P$. The row estimate \eqref{row} gives $P\le U$.
+
+Consider the double sum
+\[
+  \Sigma=\sum_{a,b\in S} f(a\cdot b)
+   +2\sum_{a\in S,b\in T}g(a\cdot b)+\sum_{a,b\in T} h(a\cdot b).
+\]
+For each $j$ the contribution is
+$u_j\|S_j\|^2+2\sigma_j v_j S_j\cdot T_j+w_j\|T_j\|^2\ge0$.
+With $\eta=(n,m)^{\mathsf T}$ the constant term gives
+\[
+   \Sigma\ \ge\ \eta^{\mathsf T}R_0\eta
+       \ \ge\ \nu^{\mathsf T}R_0\nu+
+             2(\eta-\nu)^{\mathsf T}R_0\nu.
+\]
+Distinct products in the mixed sum are restricted to
+$[-\sqrt{24},-1]\cup\{0,1,2,3\}$, and the off-diagonal products
+on $T$ belong to $[-6,0]\cup\{1,2,3,4\}$ by \eqref{rule}.
+A product less than $-3$ on $S$ can only come from opposite steps
+or two unpaired steps since each paired step has its negative present.
+Thus \eqref{signs}--\eqref{signf} give
+\[
+ \Sigma\ \le\ \eta^{\mathsf T}D+\kappa(C-B)+\ell(Z-A)-p(U-P).
+\]
+Combining yields
+\begin{equation}\label{new}
+ m-61440\le\kappa(C-B)+\ell(Z-A)+q\delta+s_0-p(U-P).
+\end{equation}
+This proves \eqref{local} for $\delta\ge2$ by \eqref{cost}.
+
+\section{One missing contact}\label{sec:one}
+
+Suppose now that $n=4319$. In particular $U$ is odd.
+
+\begin{lemma}\label{negative}
+Two distinct contacts that are not opposites have product at least
+$-a_*=-127/40$.
+\end{lemma}
+\begin{proof}
+Suppose $h=u+v$ for two contacts of product less than $-a_*$, with
+$0<r=|h|^2<33/20$. For $w\in S$ put $z=h\cdot w/\sqrt r$.
+For $w\ne u,v$ a positive product $h\cdot w$ forces both
+$u\cdot w,v\cdot w>-2$ since both are at most two. Thus
+$h\cdot w$ is a positive integer, and it is at most two since
+$2\sqrt r<3$.
+
+For a polynomial $J(z)=\sum_{j=0}^6 a_j P_j(z/2)$,
+Cauchy--Schwarz and \eqref{mom} give
+\begin{equation}\label{penalty}
+ \sum_{w\in S}J(z)\ge 4319a_0-
+  \sqrt{4319\sum_{j=1}^6 a_j^2/b_j}.
+\end{equation}
+If $r<1/4$, positive products are impossible except at $u,v$,
+where $z=\sqrt r/2$. For $J(z)=z(z+2)$ the sum is therefore at
+most two. But the right side of \eqref{penalty} exceeds two.
+
+For $1/4\le r\le33/20$ take
+\[
+ F(x)=x(x-1)(x-2)(x+18/7)(x+1)^2,\qquad J(z)=F(\sqrt r\,z).
+\]
+Since $18/7>2\sqrt{33/20}$ all terms except at $u,v$ are nonpositive.
+The right side of \eqref{penalty} now exceeds $2F(r/2)$, again
+impossible. The polynomial checks appear in \Sec{sec:check}.
+\end{proof}
+
+\subsection{Three or more unpaired contacts}
+
+Join unpaired steps of product less than $-2$ in a graph.
+It has no triangle, by considering the squared length of a sum
+of three steps. If $(U+1)/2$ vertices are independent, keep
+those steps and their negatives together with all paired steps.
+The resulting set has size 4320 and satisfies the contact rule,
+since all distinct nonopposite products in it are integers of
+absolute value at most two. Thus it is a spherical $7$-design.
+
+For $U=3,5$ such an independent set is impossible. Indeed choose
+an omitted unpaired step $w$. On every original paired line it has
+integer product of absolute value at most two. On the added lines
+its absolute products are at most $a_*$ by \Lem{negative}.
+But the completed design requires $\sum_{s\in\X}Q(s\cdot w)=2880$
+by \eqref{design}, whereas the sum is at most $3Q(a_*)<2880$.
+Here $Q$ is increasing on $[2,\infty)$ and $|Q|\le48$ on $[-2,2]$.
+
+It follows that $U=3$ is impossible. For $U=5$ every degree is
+at most two because neighbors are independent, so there are at
+most five edges. We get $P\le10(7/40)/3=7/12$ and
+$U-P\ge53/12$. For $U\ge7$ we have $P\le U/3$ by
+\Lem{negative} and \eqref{row}, giving $U-P\ge14/3$.
+In both cases \eqref{new} and \eqref{cost} prove \eqref{local}.
+\subsection{One unpaired contact}
+
+Let $r$ be the missing opposite. We can complete $S$ by adding $r$
+since the other paired steps have integer products of absolute value
+at most two with $r$. Use the resulting design for \eqref{design}.
+For each $u\in T$ the product $u\cdot r$ is rational. Indeed the
+original paired steps span by the first moment in \eqref{design},
+as deleting one line loses at most $4|w|^2$. The Gram matrix
+of any basis selected from those steps and its products with $u,r$
+are integral. Also $(u\cdot r)^2$ is integral by the same moment,
+so $u\cdot r$ is integral. It is at least $-3$ by the presence of
+$-r$ and at most four by length.
+
+Divide $T$ into the set $T'$ having $u\cdot r\le3$ and the remaining
+$b$ steps of product four. For the latter, $u-r$ are roots perpendicular
+to $r$ with pairwise nonpositive products. Thus $b\le30$ by rank.
+Indeed the Gram matrix of their unit directions has trace $b$ and
+trace of its square at most $2b$ since $x^2\le-x$ for $-1\le x\le0$
+and the sum of all entries is nonnegative. For each of these steps
+the contact line counts at products of absolute value two and three
+are $406,64$, solving \eqref{design} with one line of absolute
+product four. The contribution per step to $A,B$ is thus $406,64$.
+
+There are at most 1558 steps of $T'$ with $u\cdot r=3$.
+Project these steps perpendicular to $r$ and normalize to unit
+vectors. Their off-diagonal products are $z=(4u\cdot v-9)/15$,
+hence at most $-9/15$ or equal to $(4j-9)/15$ for $j=1,2,3,4$.
+The polynomial
+\[
+             D_*(z)=\prod_{j=0}^4(15z+9-4j)
+\]
+is nonpositive on this set and has all coefficients positive
+in the normalized zonal basis for dimension fifteen.
+Summing over all ordered pairs and keeping the constant term
+$d_0$ bounds the number by $D_*(1)/d_0=104448/67<1559$.
+
+Apply the already proved complete case to $S\cup\{r\}$ and $T'$.
+On removing $r$ the count $C$ falls by 2048 by \eqref{lines},
+$B$ falls by at most 1558, and $A$ can only fall. On restoring
+the $b$ steps the count $Z$ can only rise. Since $\kappa<0$,
+\begin{align*}
+ m-61440-\kappa(C-B)-\ell(Z-A)
+ &\le(2048-1558)\kappa+b(1+64\kappa+406\ell)\\
+ &\le136103/45000<5 .
+\end{align*}
+This proves \eqref{local} in the last case and finishes
+Theorem~\ref{main}.
+
+\section{A weighted extension}\label{weighted}
+
+Let $\gamma$ be a finite positive measure on packings satisfying
+\eqref{rule} with a distinguished center at the origin. Write
+$\langle G\rangle=\int G(Y)\,d\gamma(Y)$. Use the Borel structure
+for local convergence of closed separated sets.
+Suppose that for all nonnegative Borel functions of a pointed
+packing and a second center we have
+\begin{equation}\label{transport}
+ \left\langle\sum_{v\in Y,\ |v|\le4}G(Y,v)\right\rangle
+ \ \le\ \lambda
+ \left\langle\sum_{v\in Y,\ |v|\le4}G(Y-v,-v)\right\rangle ,
+ \qquad 1\le\lambda\le1+10^{-13}.
+\end{equation}
+For instance one can use positive summable weights on the centers
+of one packing, taking each center as origin with its weight,
+provided the ratio of weights at distance at most four is bounded
+by $\lambda$.
+
+\begin{cor}\label{weight}
+Under \eqref{transport} one has
+\[
+       \langle m-61440\rangle\le38.55\langle\delta\rangle.
+\]
+\end{cor}
+\begin{proof}
+For $v\in S$ put $G_1(Y,v)=\#\{s\in S:s\cdot v=1\}-1024$.
+For $v\in T$ put $G_2(Y,v)=\#\{s\in S:s\cdot v=2\}-378$.
+Extend each by zero to other steps. Both vanish when $\delta=0$
+by \eqref{lines}, and both are bounded in absolute value by
+$4320\delta$. Summing $G_1(Y,v)-G_1(Y-v,-v)$ over steps
+gives $C-B$ by the triangle bijection. For $G_2$ it gives $A-Z$.
+By reversal, \eqref{transport} holds in both directions. Applied
+to the positive and negative parts, it bounds the absolute mean
+of each summed difference by $(\lambda-1)\langle\sum_v|G_i(Y,v)|\rangle$.
+We have $m\le(1+\sqrt6)^{16}\le4^{16}$ by disjoint unit balls.
+Thus in averaging \eqref{local} the correction is bounded by
+\[
+  (\lambda-1)4320\big(4320|\kappa|+4^{16}\ell\big)
+           \langle\delta\rangle < .01 \langle\delta\rangle
+\]
+when $\langle\delta\rangle>0$, and vanishes otherwise.
+\end{proof}
+\section{Exact checks}\label{sec:check}
+
+Here is one recipe to verify the polynomial claims by rational
+arithmetic. The corresponding files are \code{full.py} for
+\Sec{sec:full} and \code{verify.py} for Sections 3--4.
+The data file \code{table.json} is a copy of Table~\ref{tab}.
+A second implementation \code{cross.py} uses only the Python
+standard library and checks all three sections.
+
+For the expansions in \Sec{sec:full}, evaluate at $d+1$
+distinct rational points for degree $d$ and solve in the normalized
+zonal basis. For even degrees evaluated at $t/\sqrt{24}$ use
+the recurrence for $24^{j/2}P_j(t/\sqrt{24})$ before dividing.
+The residual arithmetic uses only rational numbers.
+
+For \Lem{cert} generate the three bases by the recurrence.
+Solve the 69 equations by elimination and check that all pivots
+are nonzero after row exchanges. For each degree test
+$u_j,w_j>0$, $u_j w_j>\sigma_j^2 v_j^2$. Substitute to check
+\eqref{cost}. For \eqref{signf} and \eqref{signs} use the following
+table. In each row divide the numerator by the displayed factor
+with zero remainder. The quotient has positive endpoint values and
+no real root on the indicated interval.
+\[
+\begin{array}{c|c|c|r}
+ \text{numerator}&\text{factor}&\text{interval}&\deg\\\hline
+ -f(t)&-t-2&[-3,-2]&21\\
+ p(-3-t)/3-f(t)&1&[-a_*,-3]&22\\
+ p(-3-t)-f(t)&t+4&[-4,-a_*]&21\\
+ -g(t)&(-t-1)(t+2)^2(t+3)^2&[-4.899,-1]&17\\
+ -h(t)&-t(t+6)\prod_{i=1}^4(t+i)^2&[-6,0]&12
+\end{array}
+\]
+To count roots, start with the polynomial and its derivative.
+Append the negative remainder of each successive pair until the
+remainder is zero. Count sign changes ignoring zeros at each
+endpoint. In every case the counts agree, proving the claim by
+Sturm's theorem.
+
+For \Lem{negative} first check $4319 a_0>2$ and
+$(4319a_0-2)^2>4319\sum_{j>0}a_j^2/b_j$ for $J(z)=z(z+2)$.
+For the second polynomial expand separately in each power of
+$\sqrt r$, so that $a_0$ and all $a_j^2$ are polynomials in $r$.
+On $[1/4,33/20]$ test the polynomials
+\[
+  I=4319a_0-2F(r/2),\qquad I^2-4319\sum_{j>0}a_j^2/b_j
+\]
+of degrees six and twelve respectively. Both pass the same
+positive endpoint and zero root count tests. The remaining cap
+calculation uses the recurrence with 14 replaced by 13.
+
+The second check uses the finite Gegenbauer sum for the bases,
+eliminates just the 29 unspecified entries and verifies signs using
+Bernstein coefficients. After cancelling the internal double roots
+of $g,h$, recursive bisection requires at most nine final intervals
+per polynomial. The search for Table~\ref{tab} used a numerical
+optimization, which plays no role in the verification.
+
+\begin{thebibliography}{9}
+\bibitem{ten} \emph{Integrality at squared distance ten},
+companion argument in \code{annulus/ten/ten.pdf}.
+\bibitem{layers} \emph{Rigidity of $E_8$ layers in dimension sixteen},
+companion argument in \code{layers/layers.pdf}.
+\end{thebibliography}
+\end{document}

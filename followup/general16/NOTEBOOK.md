@@ -91,3 +91,17 @@ The [partners proof](../solo16/annulus/partners/partners.pdf) reaches a sharp de
 The new part of the latter estimate uses seven spherical averages on spheres whose centers are shifted along an incomplete contact progression. They pay jointly for partners whose closest point is the endpoint and those whose closest point is the next one inward. A change to ten rows of an angular coefficient table reduces the charge on complete marked copies from 0.00031 to 0.000056. One side of a transition at squared length 16 was initially charged twice. [Two arithmetic checks](marks/README.md) now handle the limits separately.
 
 **Next test.** A projected kernel fit looks viable at a global cutoff of 11.80. Enforce the matrix signs and polynomial signs over the entire domains, including the boundary. Keep track of whether the result uses the global gap or just the test on contact sets. The energy comparison alone does not establish density or the required contact bound.
+### 22:00–22:15 · Projected partners
+
+[The new paper](cone/cone.pdf) has two different cutoffs.
+
+1. For a contact set on the sphere of radius two with all distinct products in $[-4,-15/8]\cup\{-1,0,1,2\}$, i.e. the 11.75 cutoff among those neighbors, $n\le4320$ and $n(4320-n)\ge4U$, with $U$ the number of unpaired contacts. At 4320 the set is antipodal, integral and a spherical 7-design. At 4319 it has just one unpaired member.
+2. With separation two, when squared distances below 11.80 are constrained to 4, 6, 8, 10 throughout the packing, the density bound is sharp. The argument admits a sufficiently small positive tolerance. At zero tolerance there is also a direct finite-ball estimate with a term for the number of lost contacts.
+
+The working construction used Chebyshev polynomials on the height interval and projected zonal kernels through degree four. In the numerical optimization I added violated Bernstein coefficients after each solve. Requiring a large uniform slack on the projected matrices can spoil the objective because many partners are close to the height cutoff. A slack on the order of $10^{-8}$ worked. Two exact checks after rounding gave the same margins on 16 rows. The primary method checked 90,446 off-diagonal coefficients and the second used adaptive subdivision and direct recurrence evaluation. [Replay instructions](cone/README.md). Revisions `2b09b4d`, `308db55`, `21fceae`, `71f0fdf`.
+
+**Decision.** This improves the global distance test. The older 11.86 theorem remains useful because its extra condition is only among neighbors at high-contact sites. Try to close the gap between the contact and density cutoffs. Further numerical changes to the projected degree alone look unlikely to reach 10. The next important test is to exploit additional restrictions on triples or differences of contacts.
+
+### 22:15–22:16 · Unrestricted bound
+
+Both full calculations for the base certificate in progress at 21:07 passed. The larger integer subdivision had 40,748,528 nodes. The final fit from retained samples reproduced the export byte for byte. After radial comparison we have **0.022454232096732** for arbitrary packings and, with a different radial replacement, a finite allocation exceeding **10.4804543849323** per center in radius $\sqrt3$. [Reproduction and assumptions](share/README.md). Revision `a016fb2`. This still leaves a factor of about 1.527 to prove.

@@ -2,7 +2,7 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 21:26 UTC, December 27. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 22:16 UTC, December 27. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## 1. Which ambient geometric hypotheses can be eliminated?
 
@@ -13,6 +13,8 @@ Last review at 21:26 UTC, December 27. The primary goal remains the general boun
 **Review.** In the new proof check the probability bound, treatment of an empty root component, the passage from periodic triangles to finite neighborhoods, and the use of reference Voronoi cells in the stress calculation. A simpler proof or a quantitative radius would help later applications.
 
 ## 2. Can density force the local tests?
+
+**Progress.** [The projected partners paper](cone/cone.pdf) reaches 11.80 with a global restriction and 11.75 for a single contact set. Prove a density result using only the local restriction at high-contact sites or with a shorter forbidden interval. Higher priority goes to a qualitative reduction in the distance conditions than to optimizing the last decimal.
 
 **Starting point.** The [partners theorem](../solo16/annulus/partners/partners.pdf) reduces one version of the problem to pair distances below 10 and tests only on large contact sets. The contact vectors have squared length four. In the gap problem their pairwise products can be in $[-4,-1]\cup\{0,1,2\}$. An unpaired vector can have nonintegral products only on the negative side. Exact antipodal pairs see integral products everywhere. The obstacle nearest to the known result is $-2<u\cdot v<-1$.
 

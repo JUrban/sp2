@@ -109,7 +109,7 @@ def check(rec, cost):
         need(g0 > 300 * 2544 * S, "dual mass")
     mx, n = max((A(i), i) for i in range(a, b + 1))
     print("upper at", n, float(mx / S), "dual mass lower", float(g0 / S))
-    need(mx < 300 * cost * S, "objective")
+    need(mx < (277 if cost else Q(-85, 100)) * S, "objective")
     # Radius 4 and 8 classes.
     U = sum(i * j for i, j in zip(u[:-1], cheb(2 * t / 3, 2 * len(u))[::2]))
     need(u[-1] > h12 / 2, "contact")

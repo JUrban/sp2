@@ -17,6 +17,7 @@ def parse(path):
         for key in ("z", "b", "u", "v"):
             require(len(rec[key]) >= 3 and all(type(c) is int for c in rec[key]))
         require(all(type(rec[k]) is int for k in ("q", "lam", "rho")))
+        require(rec["q"] > 0)
     return data
 
 

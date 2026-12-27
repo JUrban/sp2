@@ -1,0 +1,982 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Barnes--Wall optimality with a gap},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SHORT VECTORS AND DENSITY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{ink} Barnes--Wall optimality with a gap\par}
+\vspace{7pt}
+{\large From contact triangles to a generating set in dimension sixteen\par}
+\vspace{11pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+Let the minimum squared length of a lattice in $\R^{16}$ be four.
+We prove that if the next squared length is at least five, its
+covolume is at least sixteen, with equality only for the Barnes--Wall
+lattice. The proof combines Poisson summation on the lattice with a
+three-point inequality on its shortest vectors. The link is a count
+of common neighbors that measures how a sum of two shortest vectors
+can be represented in other ways. The resulting bound on the number
+of nonintegral inner products forces the shortest vectors to generate
+an even lattice. We give two computer verifications of the polynomial
+inequalities. The density problem without a gap remains open.
+\end{abstract}
+
+\section{The theorem}
+
+Write $\cov(L)$ for the volume of a fundamental region of a full-rank
+lattice $L$. With balls of radius one, density is $\pi^8/(8!\cov(L))$.
+
+\begin{theorem}\label{th:main}
+Suppose every nonzero $x$ in a lattice $L\subset\R^{16}$ satisfies
+\[
+ |x|^2=4\quad\text{or}\quad |x|^2\ge5.
+\]
+Then $\cov(L)\ge16$. Equality holds precisely for the Barnes--Wall
+lattice \eqref{eq:bw} up to isometry.
+\end{theorem}
+
+\begin{cor}\label{cor:robust}
+There exists $\epsilon>0$ such that the conclusion still holds with
+the hypothesis replaced by
+$|x|^2\in[4,4+\epsilon]\cup[5-\epsilon,\infty)$ for all nonzero $x$.
+\end{cor}
+
+There is no assumption on large lengths. In particular any lattice
+strictly denser than this one must put a vector inside a fixed closed
+subinterval of $(4,5)$ in squared length. The corollary follows by
+compactness and local strictness. It does not specify $\epsilon$.
+
+Most of the proof concerns lattices with minimum squared length four. If the minimum were
+at least five, scaling to minimum four could lose the gap. This case
+will instead be excluded directly by a radial inequality.
+The proof of the theorem will study a putative lattice with
+$\cov(L)\le16$. We show that it has between 2101 and 2160 opposite
+pairs of shortest vectors. We then bound the total
+\[
+ B+6000 Z<300000,
+\]
+where $B$ counts ordered pairs of shortest lines with nonintegral
+inner product and $Z$ is a nonnegative measure of the deviation from a
+spherical design. We show that the shortest vectors still generate $L$
+after removing any $m$ lines satisfying $m^2+6000Z\le300000$.
+Taking a row of the Gram matrix with the smallest positive number of
+nonintegral entries forces $B=0$. A short argument for even lattices
+then completes the proof.
+
+We use projected spherical harmonics as in Bachoc and Vallentin
+\cite{BV}. For other uses of triangle counts in lattices see
+\cite{BB}. Our approach also uses classes modulo $2L$, as in
+\href{https://arxiv.org/abs/2610.35830}{Zubrilina's lattice bounds}.
+Here the multiplicities of representations in those classes are
+coupled to contact triangles. We include the upper bound of the
+companion kissing argument in Sections~\ref{count}--\ref{kernel}.
+No result of the companion paper is required.
+
+\subsection*{Rational reduction}
+
+It suffices to treat lattices with rational Gram matrix in a lattice
+basis. Fix the squared lengths of \emph{all} vectors of squared
+length four or five by rational affine equations on the matrix.
+The other inequalities remain strict in a neighborhood in this affine
+space. Indeed nearby positive definite forms have a common lower
+eigenvalue bound, reducing the claim to finitely many inequalities.
+Rational points are dense in the affine space, so a smaller covolume
+would yield a rational counterexample. At an irrational equality case
+the affine space would have positive dimension. By strict concavity of
+log determinant on a nonconstant line through the form, one could
+decrease the covolume arbitrarily nearby, which reduces
+to the rational case.
+
+Henceforth assume a rational form with $\cov(L)\le16$ and the
+hypothesis of Theorem~\ref{th:main}. Write $S$ for the vectors of
+squared length four, possibly the empty set at this stage.
+\section{Counting triples of lines}\label{count}
+
+Put $\X=S/\{\pm1\}$ and $n=|\X|$. We use the same letter $x$ for a
+line and for either representative in $S$. Put
+\[
+ a=a_{xy}=\ip{x}{y}/2 .
+\]
+This is twice the cosine. For distinct lines $|a|\le1$ by the length
+bounds on $x\pm y$. Call $\{x,y\}$ a \emph{contact} if $|a|=1$.
+We tag that argument by $\ct$ or $-\ct$ according to its sign.
+Numerically $\ct=1$, but our functions can take a different value
+there from the limit through untagged arguments. A typical triple
+has arguments $(a,b,c)=(a_{xy},a_{xz},a_{yz})$.
+
+\begin{lemma}\label{geom}
+Every contact belongs to exactly one unordered triple of lines that
+can be oriented to satisfy $u+v+w=0$. All three edges of this triple
+are contacts. For any other triple with negative product $abc$,
+\begin{equation}\label{cut}
+ |a|+|b|+|c|\le2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose the signs so that $\ip{u}{v}=-2$. Then $w=-u-v$ has squared
+length four and belongs to $L$. The other relative sign would give
+squared length twelve. Conversely a vanishing sum forces all three
+inner products to be $-2$. When $abc<0$, orient the three lines so
+that all three arguments are negative. The squared length of their
+sum is $12-4(|a|+|b|+|c|)$, either zero or at least four.
+\end{proof}
+
+Call the vanishing triples \emph{exceptional triangles}. We use a
+symmetric function $\CT(a,b,c)$ invariant under simultaneous sign
+changes of any two arguments, including their tags. This makes $\CT$
+a function of unordered triples of lines. Let $q\ge \CT(\ct,\ct,-\ct)$.
+For real untagged variables set
+\begin{align}
+ G_\pm(a,b,c)&=-\CT(a,b,\pm c), \label{G}\\
+ J(a,b)&=-\CT(\ct,a,-b)-\CT(\ct,a,a+b)-\CT(\ct,b,a+b),\label{J}\\
+ \mathcal B(a)&=-2\CT(\ct,a,a-1)-\CT(\ct,\ct,a)-\CT(\ct,\ct,1-a),\label{B}\\
+ E&=-\CT(\ct,\ct,\ct)-3\CT(\ct,\ct,0).\label{E}
+\end{align}
+An argument written as an ordinary variable or an expression in those
+variables stays untagged even at a boundary value of $\pm1$.
+
+\begin{lemma}\label{sum}
+Suppose distinct lines satisfy $|a_{xy}|\le h$ or $|a_{xy}|=1$, with
+$1/2\le h\le1$. Assume
+\begin{enumerate}
+\item $G_+>0$ on $[0,h]^3$, and $G_->0$ on its part with $a+b+c\le2$,
+\item $J>0$ for $a,b\ge0$ and $a+b\le h$,
+\item $\mathcal B>0$ on $[1-h,1/2]$,
+\item $E>0$.
+\end{enumerate}
+For $Y\subseteq\X$ let $D(Y)$ be its number of ordered contact pairs.
+Then
+\begin{equation}\label{upper}
+ \sum_{x,y,z\in\X}^{\ne}\CT(a_{xy},a_{xz},a_{yz})\le qD(\X)
+\end{equation}
+where $\ne$ denotes pairwise distinct lines. The inequality is
+strict for $n\ge4$.
+\end{lemma}
+\begin{proof}
+First work with unordered triples. The triples without contacts have
+negative contribution by the first condition and Lemma~\ref{geom}.
+When one argument is zero we may take the other two nonnegative.
+
+For triples with at least one contact, set aside the exceptional
+triangles. Divide the contribution of any remaining triple equally
+among its contact edges. Each such edge determines its own exceptional
+triangle $T$ and the third line $z$ is outside $T$. Group these shares
+by $(T,z)$. Each group consists of three shares, one from each edge
+of $T$. This accounts for every share exactly once.
+
+Orient $T$ as $u+v+w=0$. The three signed arguments with $z$ sum
+to zero. After reordering and choosing the sign of $z$ they are
+$a,b,-(a+b)$ where $0\le a\le b$ and $a+b\le1$.
+The inner arguments of $T$ are $-\ct$. If $a+b<1$ each triple
+in the group has a single contact and the sum of shares is $-J(a,b)$.
+If $a+b=1$ and $a>0$, the three contact counts are $1,2,2$ and the
+sum is $-\mathcal B(a)/2$. At $(a,b)=(0,1)$ the counts are $2,2,3$ and
+the sum is $-E/3$. In particular an all-contact triangle of positive
+product is accounted for by its three shares.
+
+For the first case $a+b\le h$ and for the second $1-h\le a\le1/2$.
+Thus only exceptional triangles can contribute a positive total.
+There is one ordered exceptional triple for each ordered contact pair,
+by unique completion. This proves \eqref{upper} after multiplying the
+unordered sum by six. For $n\ge4$ there is a nonexceptional triple,
+since at most one third line can complete a given pair. It contributes
+strictly, on its own or in one of the groups.
+\end{proof}
+\section{A positive kernel with contact tags}\label{kernel}
+
+Let $P_j^{(d)}$ be the Gegenbauer polynomial for the sphere in
+$\R^d$, normalized by $P_j^{(d)}(1)=1$. Its first terms are $1,t$,
+and the recurrence is
+\begin{equation}\label{rec}
+ (j+d-2)P_{j+1}^{(d)}(t)
+ =(2j+d-2)tP_j^{(d)}(t)-jP_{j-1}^{(d)}(t)\qquad(j\ge1).
+\end{equation}
+We use the spherical harmonic addition theorem. For unit vectors
+$v,w$, the kernel $P_j^{(d)}(\ip{v}{w})$ is the inner product of
+the evaluation vectors $Y_j(v)$ and $Y_j(w)$ in an orthonormal basis
+of degree-$j$ spherical harmonics, divided by the dimension of that
+space. Here the basis is orthonormal for probability measure.
+We absorb the square root of this divisor into $Y_j$. In particular
+a zero sum of the kernel over all ordered pairs, including the
+diagonal, means that every degree-$j$ harmonic sums to zero.
+
+Choose a positive integer $r$. Write $\eta(a)=1$ on tagged arguments and $0$ on ordinary
+arguments. Let $T_i$ be the Chebyshev polynomials with $T_0=1$, $T_1(t)=t$
+and $T_{i+1}(t)=2tT_i(t)-T_{i-1}(t)$. Define
+\[
+ V_0(a)=(T_{2i}(a))_{i=0}^r,\qquad
+ W_0(a)=(T_{2i-1}(a))_{i=1}^r,\]
+\[
+ \overline T_k=\frac{855 T_k(0)+1024 T_k(1/2)+280}{2159}
+ \quad(k\text{ even}).
+\]
+Using concatenation of entries, set
+\begin{align*}
+ u_0(a)&=\big((T_{2i}(a)-\overline T_{2i})_{i=1}^r,\ 
+                 \eta(a)-280/2159\big),\\
+ u_1(a)&=u_3(a)=(1-\eta(a))W_0(a),\\
+ u_2(a)&=(V_0(a),\eta(a)),\\
+ u_4(a)&=\begin{cases}
+ V_0(a)&\text{if }\eta(a)=0,\\
+ 4V_0(1/2)-3V_0(0)&\text{if }\eta(a)=1.
+ \end{cases}
+\end{align*}
+The constants in $u_0$ center the functions at the desired distribution
+of absolute arguments. The special value in $u_4$ extrapolates affinely
+in $a^2$ from $0,1/4$ to $1$. These choices concern the search for
+a certificate. Positivity below only uses the dimensions and parity.
+
+Take the five symmetric matrices $M_0,\dots,M_4$ and the three scalars
+$b_1,b_2,b_3$ from the certificate under consideration. Define
+\begin{align}
+ v&=(1-a^2/4)(1-b^2/4),\nonumber\\
+ K(a,b,c)&=\sum_{j=0}^4 u_j(a)^{\mathsf T} M_j u_j(b)\,
+          v^{j/2}P_j^{(15)}\left(\frac{c/2-ab/4}{\sqrt v}\right),
+          \label{K}\\
+ F(a,b,c)&=\tfrac13\big(K(a,b,c)+K(b,c,a)+K(c,a,b)\big).\nonumber
+\end{align}
+In this formula $a,b$ are the arguments incident to the center line
+and $c$ is opposite it. The cosine in \eqref{K} comes from projecting
+the two other unit vectors orthogonally to the complement of the center
+line and normalizing. The expression with $v^{j/2}$ is a polynomial by
+\eqref{rec}. Each $u_j$ has parity $j$, so changing representatives
+does not affect $K$. Symmetry of the matrices implies symmetry of $F$
+in all three arguments.
+Write $t_{xy}=2|a_{xy}|=|\ip{x}{y}|$. Let $c_{xy}$ count common
+neighbors of $x$ and $y$ in the contact graph on $\X$. For functions
+$U,V$ of $t$, constants $q,\lambda$ and an integer $N>2$ define
+\begin{align}
+ A(a)&=K(a,a,2)+\sum_{i=1}^3 b_iP_{2i}^{(16)}(a/2)+q\eta(a)
+                  +U(2|a|)-\lambda,\label{A}\\
+ \CT(a,b,c)&=F(a,b,c)+
+ \sum_{\rm cyc}\left(\frac{A(a)}{3(N-2)}
+              +\frac{V(2|a|)}3\eta(b)\eta(c)\right).\label{C}
+\end{align}
+The argument $2$ of $K$ in \eqref{A} represents a line paired with
+itself. In the strict kissing test below, where $h=1$, the functions
+$U,V$ vanish identically.
+
+\begin{lemma}\label{lower}
+Suppose $M_j$ are positive semidefinite and $b_i\ge0$. For any
+$Y\subseteq\X$ of cardinality $N$, with $c_{xy}(Y)$ counting common
+neighbors within $Y$, we have
+\begin{align*}
+ \sum_{x,y,z\in Y}^{\ne}\CT(a_{xy},a_{xz},a_{yz})
+ \ \ge\ &qD(Y)-N\sum_{i=1}^3 b_i-N(N-1)\lambda\\
+ &+\sum_{x,y\in Y}^{\ne}\big(U(t_{xy})+V(t_{xy})c_{xy}(Y)\big).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Fix $x\in Y$. Sum $K(a_{xy},a_{xz},a_{yz})$ over $y,z\in Y\setminus\{x\}$,
+allowing $y=z$. Each term of degree $j$ gives a nonnegative sum by
+the addition theorem. Explicitly it is the squared norm of
+\[
+ \sum_{y\in Y\setminus\{x\}}(1-a_{xy}^2/4)^{j/2}
+ (M_j^{1/2}u_j(a_{xy}))\otimes Y_j(p_{xy})
+\]
+with $p_{xy}$ the unit projection of $y$ onto $x^\perp$.
+Sum over centers. On distinct triples we may replace $K$ by $F$,
+since the three centers give the same total. On pairs we get the
+diagonal term in \eqref{A}.
+Adding $\sum_i b_i\|\sum_{x\in Y}Y_{2i}(x/2)\|^2$ in dimension sixteen
+adds $N\sum_i b_i$ on the diagonal and the scalar kernels in
+\eqref{A} off it. In the triple sum, each ordered pair occurs $N-2$
+times in each argument position. Restricting the other two arguments
+to contacts gives exactly $c_{xy}(Y)$ choices of third line. Expanding
+\eqref{C} now gives the claim.
+\end{proof}
+
+\subsection*{Three angular certificates}
+
+Use the files in the accompanying data, as specified in
+Appendix~\ref{verify}. Each record supplies $r,M_0,\dots,M_4,b$.
+In record K, take
+\[
+ N=2161,\quad h=1,\quad U=V=0,\quad
+ \lambda=-\frac{\sum_i b_i}{N-1}.
+\]
+Determine $q$ by the equation $\CT(\ct,\ct,-\ct)=q$. This is a linear
+equation with coefficient $1-1/(N-2)$ on $q$ after collecting terms.
+The other two records L and H have $h=3/4$ and $N$ in
+$[1100,2100]$ and $[2101,2160]$ respectively. They supply
+$q,\lambda$ and two lists $u=(u_0,\ldots,u_p)$ and
+$v=(v_0,\ldots,v_w)$, distinguished from the vectors in \eqref{K}
+by their lack of an argument. Set
+\[
+ U(t)=\sum_{j=0}^{p-1}u_j T_{2j}(2t/3)\quad (0\le t\le3/2),
+ \qquad U(2)=u_p.
+\]
+Use $V(0)=v_w$, $V(2)=0$, and for $0<t\le3/2$ use
+\[
+ V(t)=v_1\operatorname{sgn}(t-1)+
+ \sum_{\substack{0\le j<w\\j\ne1}}v_jT_j(2t-2),
+ \qquad\operatorname{sgn}(0)=0.
+\]
+The jump matters in the pair bounds below. In the angular tests $V$
+enters only through $V(0)$ and $V(t)+V(2-t)$ for $1/2\le t\le1$.
+Thus all odd terms, including the jump, cancel there.
+
+\begin{lemma}[Angular checks]\label{angcheck}
+For each of K, L and H and every indicated $N$, the five matrices are
+positive definite, $b_i\ge0$, $q>0$ and $\CT(\ct,\ct,-\ct)\le q$.
+All the strict inequalities of Lemma~\ref{sum} hold.
+\end{lemma}
+
+The polynomial checks are described in Appendix~\ref{verify}. It
+suffices to check the endpoints of each $N$ interval, by affinity in
+$1/(N-2)$.
+
+\begin{prop}\label{ang}
+We have $n\le2160$. For $1100\le n\le2160$ use the corresponding
+record L or H. Then
+\begin{equation}\label{pair}
+ \sum_{x,y\in\X}^{\ne}\big(U(t_{xy})+V(t_{xy})c_{xy}\big)
+ \le n\sum_i b_i+n(n-1)\lambda .
+\end{equation}
+\end{prop}
+\begin{proof}
+Suppose $n\ge2161$ and use record K. Choose a uniform $N$-element
+subset $Y$. Let $p_i$ denote the probability that a given set of $i$
+distinct lines survives. Applying Lemma~\ref{lower} and taking
+expectations gives
+\[
+ p_2 qD(\X)
+ \le p_3\sum_{x,y,z\in\X}^{\ne}\CT(a_{xy},a_{xz},a_{yz})
+ < p_3 qD(\X)\le p_2 qD(\X)
+\]
+by Lemma~\ref{sum} on the full set, a contradiction.
+For L and H use $N=n$, $Y=\X$. Indeed, $8-2t_{xy}$ is a squared
+length, so $t_{xy}\le3/2$ or $t_{xy}=2$. The conclusion follows by
+comparing the same two lemmas.
+\end{proof}
+
+\section{Representations and common neighbors}\label{classes}
+
+Two nonzero vectors $a,b$ representing distinct opposite pairs in one
+class modulo $2L$ satisfy $|a\pm b|^2\ge16$, by taking half-sums.
+Consequently $|a|^2+|b|^2\ge16$. A line of squared length less than
+eight is unique in its class among such lines. A nonzero vector of
+the zero class has squared length at least sixteen.
+
+For each unordered pair of shortest lines, orient the representatives
+so that $x\cdot y=t\ge0$. The two outputs
+\[
+ a=x-y,\qquad b=x+y
+\]
+belong to one class and have squared lengths $8-2t$ and $8+2t$.
+For $t>0$ the line of $a$ is determined by the class. Let $m$ be
+the number of unordered input pairs producing this line. All have
+the same $t$. Write $a=x_i-y_i$, $b_i=x_i+y_i$ for these
+representations. The $b_i$ are distinct up to sign, since $a$ and
+the line of $b_i$ recover the unordered input by half-sums. They
+are perpendicular to $a$.
+
+\begin{lemma}\label{common}
+For $t=0$, let $k$ be the number of opposite pairs of squared length
+eight in the output class. Then $2\le k\le16$, exactly $\binom k2$
+unordered input pairs use this class, and $c_{xy}=4(k-2)$.
+
+For $0<t\le3/2$, the common neighbors of $x_i,y_i$ correspond
+bijectively to the indices $j\ne i$ for which $|b_i\cdot b_j|=2t$.
+Every remaining $j\ne i$ satisfies
+\[
+ t\ge1,\qquad |b_i\cdot b_j|\le 2(t-1).
+\]
+\end{lemma}
+\begin{proof}
+At $t=0$ the $k$ lines are mutually perpendicular by the two
+half-sum inequalities. Every two give an orthogonal input pair
+by taking the half-sums, proving the count. Orient a common neighbor
+$z$ so that $x\cdot z=2$, and write $y\cdot z=2\sigma$ with
+$\sigma=\pm1$. Then $2z-x-\sigma y$ has squared length eight, is
+perpendicular to $x,y$ and lies in the same class. Conversely for
+any of the $k-2$ other lines choose either sign $w$ and either
+$\sigma$. Then $(x+\sigma y+w)/2$ is a shortest vector with the
+required products. This gives exactly four choices per line.
+
+For $t>0$ two different representations have no input line in
+common. Indeed, orient the shared vector in the first position of
+one representation. In the other, putting it in the first position
+may require changing its sign. If the sign agrees, the two
+representations coincide. If it differs, the difference of the other
+two vectors has length four, forcing them to be opposite and the
+two lines in the input to coincide, which is impossible.
+The vectors $(b_i\pm b_j)/2$ are in $L$, of squared lengths
+\[
+ 4+t\ \pm\ b_i\cdot b_j/2 .
+\]
+They are nonzero. If neither is shortest, both squared lengths are at
+least five, giving the last assertion. If one is shortest, change
+the sign of $b_j$ so it is $z=(b_i-b_j)/2$. It has product two with
+both $x_i,y_i$, and $|b_i\cdot b_j|=2t$.
+Conversely a common neighbor with $x_i\cdot z=2$ must have
+$y_i\cdot z=2$, since the opposite sign would give
+$|a-z|^2=4-2t\in(0,4)$. Then $x_i-z,y_i-z$ are shortest vectors
+with difference $a$ and sum $b_i-2z$, giving the other representation
+uniquely. It differs from $i$ because $b_i-2z\ne\pm b_i$.
+\end{proof}
+Write $\bar c$ for the average of $c_{xy}$ over the $m$ input
+pairs of one class with $0<t\le3/2$.
+
+\begin{lemma}\label{types}
+The following are necessary conditions.
+\begin{enumerate}
+\item For $0<t<1/2$ we have $m=1$ and $\bar c=0$.
+\item For $1/2\le t<1$ we have $\bar c=m-1$ and $m\le15$,
+except that $m\le18$ at $t=1/2$ and $m\le21$ at $t=2/3$.
+\item For $1\le t\le3/2$ we have $m\le140$ and
+\begin{equation}\label{rank}
+ 15(m-1)t^2\ge(m-15)(4+t)^2.
+\end{equation}
+In particular $m\le36$ at $t=1$. Here $0\le\bar c\le m-1$ and
+\begin{equation}\label{crange}
+ \bar c\ge\frac{(4+t)^2(m/15-1)-(m-1)(t-1)^2}{2t-1}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $t<1$ every other representation gives a shortest output, leaving
+one output of squared length $4+2t$. If $t<1/2$ that length is
+excluded. In general normalize the $b_i$ to unit vectors in dimension
+fifteen. They have absolute inner products at most $r=t/(4+t)$,
+with equality for common neighbors. The squared Frobenius norm of
+their Gram matrix is at least $m^2/15$ by the trace inequality. Using
+the common upper bound $r$ gives \eqref{rank} for all $t$. Using the
+bound $(t-1)/(4+t)$ for nonneighbors when $t\ge1$ gives
+\[
+ m/15\le 1+\bar c\,r^2+
+             (m-1-\bar c)(t-1)^2/(4+t)^2,
+\]
+which yields \eqref{crange}.
+
+For $1/2\le t<1$ and $m\ge16$, multiply the Gram matrix by $1/r$.
+Its off-diagonal entries are $\pm1$. The determinant of the principal
+submatrix on sixteen indices vanishes. Viewed as a polynomial of the
+diagonal entry $1+4/t$ it is monic with integer coefficients.
+Rationality therefore makes $1+4/t$ an integer. It must be odd, since
+a zero diagonal modulo two would give the identity plus the all-ones
+matrix, whose square is the identity modulo two. Thus $1+4/t$ is
+seven or nine. Substitution in \eqref{rank} gives the stated bounds.
+
+Finally $p(s)=s^2(s^2-9/121)$ has nonnegative coefficients in
+$P_0^{(15)},P_2^{(15)},P_4^{(15)}$ by \eqref{rec}, with constant
+coefficient $p_0=1/85-9/(121\cdot15)$. It is nonpositive on the
+off-diagonal inner products since $r\le3/11$. Summing over the full
+Gram matrix gives $p_0m^2\le mp(1)$, implying $m\le140$.
+\end{proof}
+
+\section{Combining Poisson summation with the angular bound}\label{fourier}
+
+We use the Fourier transform with kernel $e^{-2\pi i x\cdot y}$,
+and write radial functions also as functions of radius. For records
+L and H take the radial function $f$ specified in
+Appendix~\ref{verify}. Define
+\[
+ H(s)=2f(\sqrt{s}),\quad g_0=\widehat f(0),\qquad
+ A_0(n)=f(0)-g_0/16+nH(4)+(65535-n)\rho .
+\]
+Here $\rho$ is supplied with the record. Use the following charge
+$R$ per ordered distinct pair of shortest lines, constant within
+each output class.
+\begin{equation}\label{R}
+ R=\begin{cases}
+ (kH(8)-\rho)/(k(k-1)),& t=0,\\[2pt]
+ (H(8-2t)-\rho)/(2m)+H(8+2t)/2,&0<t\le3/2,\\[2pt]
+ H(12)/2,&t=2.
+ \end{cases}
+\end{equation}
+
+\begin{lemma}\label{pois}
+If $g_0>0$, $\widehat f\ge0$, $\rho\ge0$, $H(s)\le\rho$ on $[5,8]$
+and $H(s)\le0$ on $[8,\infty)$, then
+\begin{equation}\label{spend}
+ g_0\left(\frac1{\cov(L)}-\frac1{16}\right)
+  \le A_0(n)+\sum_{x,y\in\X}^{\ne}R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Poisson summation bounds $\sum_{x\in L} f(x)$ below by $g_0/\cov(L)$.
+For the upper bound split into the $65536$ classes modulo $2L$.
+The zero class contributes at most $f(0)$. The $n$ classes of shortest
+lines have one contribution $H(4)$ each. Every input pair with $t=2$
+gives a further line of squared length twelve in such a class. These
+are all distinct by recovery from the two outputs. Allowing $H(12)/2$
+per ordered pair therefore gives an upper bound, since all other lines
+in these classes have nonpositive weights.
+
+Allow $\rho$ for each remaining class. An unused class contributes at
+most this since it has at most one line below eight. At $t=0$ the
+class has no shorter line and contributes at most $kH(8)$. The first
+charge in \eqref{R} corrects the allowance to this value, using
+Lemma~\ref{common}. At $0<t\le3/2$ each used class contributes at
+most $H(8-2t)+mH(8+2t)$, which gives the second charge. This proves
+\eqref{spend} after subtracting $g_0/16$.
+\end{proof}
+Write $H_j=\sum_{x\in\X}Y_j(x/2)$ for even degrees in dimension
+sixteen, and define
+\begin{align}
+ Z&=\alpha_2\|H_2\|^2+\alpha_4\|H_4\|^2+\alpha_6\|H_6\|^2,\qquad
+ (\alpha_2,\alpha_4,\alpha_6)=
+ \left(\frac{255}{11264},\frac{85}{384},\frac{323}{704}\right),\nonumber\\
+ D_0(t)&=t^2(t^2-1)(t^2-4)/4096 .\nonumber
+\end{align}
+By \eqref{rec},
+$D_0(t)=1/3072+\sum_{j=2,4,6}\alpha_jP_j^{(16)}(t/4)$.
+Since $D_0(4)=2160/3072$,
+\begin{equation}\label{Z}
+ Z=\frac{n(2160-n)}{3072}+\sum_{x,y\in\X}^{\ne}D_0(t_{xy}).
+\end{equation}
+Let $B$ be the number of ordered distinct pairs with noninteger
+$t_{xy}$. For L set $\kappa=0$ and $W(t)=0$. For H set $\kappa=6$
+and $W(t)=\ones_{\{t\notin\Z\}}/1000+6D_0(t)$.
+
+\begin{lemma}[Radial checks]\label{radial}
+Records L and H satisfy the hypotheses of Lemma~\ref{pois}. Moreover,
+for all cases of Lemmas~\ref{common} and \ref{types},
+\begin{equation}\label{cost}
+ W(t)+R\le U(t)+V(t)\bar c ,
+\end{equation}
+where $\bar c=4(k-2)$ at $t=0$ and $V(2)=0$ at $t=2$.
+For record L, $A_0(0)<0$ and $A_0(1100)<0$.
+Put
+\[
+ A_*(n)=A_0(n)+n\sum_i b_i+n(n-1)\lambda+
+                 \kappa n(2160-n)/3072 .
+\]
+Then $A_*(n)<0$ in record L and $A_*(n)<300$ in record H for each
+integer in the respective ranges. Record H also has $g_0>763200$.
+\end{lemma}
+
+The verification is given in Appendix~\ref{verify}.
+
+\begin{prop}\label{quant}
+The lattice satisfies
+\[
+ 2101\le n\le2160,\qquad \cov(L)>159/10,\qquad B+6000 Z<300000.
+\]
+\end{prop}
+\begin{proof}
+All charges $R$ are nonpositive. Record L in \eqref{spend} and
+affinity of $A_0$ rule out $0\le n\le1100$, including an empty
+shortest shell. Use Proposition~\ref{ang} for the upper bound.
+For the resulting range of $n$ apply the appropriate record in
+\eqref{spend}. Sum \eqref{cost} class by class, using both orders of
+each input pair. This replaces $\bar c$ by $c_{xy}$ in the total.
+By \eqref{pair},
+\[
+ 0\le g_0\left(\frac1{\cov(L)}-\frac1{16}\right)
+      +\sum_{x,y\in\X}^{\ne}W(t_{xy})+\kappa n(2160-n)/3072
+ \le A_*(n).
+\]
+Here the last two terms on the left sum to zero or $B/1000+6Z$ by
+\eqref{Z}. Thus record L excludes its full range. The claim follows
+from H since $10/159-1/16=1/2544$.
+\end{proof}
+
+\section{Generation after deletions}\label{gen}
+
+There is no gap assumption in this step.
+\begin{lemma}\label{delete}
+Let $L$ have minimum squared length four, $n\ge2101$ and
+$\cov(L)\ge159/10$. If $m^2+6000Z\le300000$, then after deleting
+any $m$ shortest lines the remaining representatives generate $L$.
+\end{lemma}
+\begin{proof}
+Let $M$ be the group generated by the remaining representatives. For
+a unit vector $u$ put $s=\ip{u}{x}/2$ and $y=18s^2/5$. Use the polynomial
+\begin{align*}
+ p(s)&=y(1-y)(1-s^2)\\
+ &=\tfrac{69}{800}-\tfrac{351}{8800}P_2^{(16)}(s)
+ -\tfrac{2397}{400}P_4^{(16)}(s)+\tfrac{26163}{4400}P_6^{(16)}(s).
+\end{align*}
+The sum of the squares of the three nonconstant coefficients divided by
+the respective $\alpha_j$ is less than $16^2$. By Cauchy--Schwarz,
+\[
+ \sum_{x\in\X}p(\ip{u}{x}/2)\ge n\cdot69/800-16\sqrt Z>m/4 ,
+\]
+using $(2101\cdot69/800)^2>300000(1/16+256/6000)$. Each deleted
+term contributes at most $1/4$. Thus every unit direction has a
+strictly positive term on the remaining lines, proving they span.
+Also the dual $M^*$ has minimum squared length greater than $9/10$.
+Otherwise take a nonzero dual vector $w$ of squared length at most
+$9/10$ and choose $u=w/|w|$. Then $y=0$ or $y\ge1$ on each
+remaining line, since $w\cdot x$ is integral.
+
+If $M$ is proper, $\cov(M)\ge159/5$. Use the radial function $f_1$
+of Appendix~\ref{verify}, satisfying
+\[
+ f_1(r)\ge0\ (r\ge2),\qquad \widehat f_1(r)\le0\ (r^2\ge9/10),
+ \qquad f_1(2)>0,\qquad\widehat f_1(0)>0,
+\]
+\[
+ \frac{(5/159)\widehat f_1(0)-f_1(0)}{2 f_1(2)}<1540.
+\]
+Poisson summation on $M$ gives
+\[
+ f_1(0)+2(n-m)f_1(2)\le\sum_{x\in M}f_1(x)
+ \le(5/159)\widehat f_1(0).
+\]
+This is impossible because $m\le547$, hence $n-m\ge1554$.
+\end{proof}
+
+\begin{prop}
+Under the hypotheses used in Proposition~\ref{quant}, $L$ is even.
+\end{prop}
+\begin{proof}
+If a nonintegral product exists, take a row $z$ of the Gram matrix of
+the shortest lines with the smallest positive number $m$ of
+nonintegral entries. Its $m$ partners each have at least $m$ such
+entries by symmetry, so $m^2\le B$. Proposition~\ref{quant} and
+Lemma~\ref{delete} show that the lines pairing integrally with $z$
+generate $L$, a contradiction. All entries are therefore integral.
+Using the lemma with $m=0$ shows that the shortest vectors generate
+$L$. Their squared lengths are even, proving the proposition.
+\end{proof}
+\section{An even-lattice estimate}\label{sec:even}
+
+The even-lattice certificate in Appendix~\ref{verify} gives a radial
+Schwartz function $f_2$ with $\widehat f_2\ge0$ such that
+\[
+ 0<32 f_2(\sqrt2)< f_2(0),\qquad
+ \widehat f_2(0)>\sqrt{255}\,f_2(0),\qquad
+ f_2(\sqrt{2m})\le0\qquad(m\ge2,\ m\in\Z).
+\]
+For any full-rank even lattice $M$ let $r(M)$ denote the number of roots,
+that is, vectors of squared length two. Applying Poisson summation on $M$ to
+$f_2$ gives
+\begin{equation}\label{eq:root}
+ \cov(M)(1+r(M)/32)>\sqrt{255}.
+\end{equation}
+In particular $\cov(L)^2>255$, since $L$ is rootless. This square is the
+determinant of an integral Gram matrix, so $\cov(L)=16$.
+
+\section{The equality lattice}\label{sec:eq}
+
+Suppose now that $L$ is even and rootless and $\cov(L)=16$.
+There exists an even lattice $M$ containing $L$ with index two.
+Indeed $L^*/L$ has order 256. If some element $z+L$ has order $2^a\ge8$,
+the class of $2^{a-1}z$ has order two and even squared norm, since
+$2^a|z|^2$ is integral. Otherwise the exponent is at most four, so the
+two-torsion space has dimension at least four over $\F_2$.
+On this space squared norm modulo one is additive with values in
+$\{0,1/2\}$ because twice each pairing is integral. On its kernel, of
+dimension at least three, squared norm modulo two is a quadratic form.
+It has a nonzero zero. If all nonzero values were one, its polar form
+would pair a fixed basis vector to one with each of two other basis
+vectors and also with their sum, a contradiction. Adjoin a representative
+of the resulting class to get $M$.
+
+Since $\cov(M)=8$, inequality~\eqref{eq:root} forces at least 32 roots.
+All lie in the same coset outside $L$. Two roots that are distinct up
+to sign have their sum and difference in $L$, both of squared length at
+least four. They must be orthogonal. Thus the roots are exactly a signed
+orthogonal frame, which we can take to be $\pm\sqrt2 e_i$ for
+$i=1,\ldots,16$.
+
+Consequently $\sqrt2\Z^{16}\subset M\subset\Z^{16}/\sqrt2$ by integrality,
+so $M=(C+2\Z^{16})/\sqrt2$ for a binary linear code $C$. Its size is
+$2^8/8=32$ by covolume. All weights are multiples of four by evenness,
+and weight four is absent because the frame accounts for all roots.
+The sum of the 31 nonzero weights lies between $31\cdot8$ and $16\cdot16$,
+and is a multiple of 16 since a nontrivial coordinate is one on 16 words.
+Hence it equals 256. The weights besides eight must be either a single
+sixteen or two twelves.
+
+Let the generator matrix have columns in $\F_2^5$ and denote by $w(a)$
+the weight of the codeword indexed by $a\in\F_2^5$. Character inversion
+gives the multiplicity of a column $u$ as
+\[
+ \frac1{32}\sum_{a\in\F_2^5}(16-2w(a))(-1)^{a\cdot u}.
+\]
+Two words of weight twelve would give multiplicity $1/2$ whenever
+their characters have opposite signs. Thus there is one word of weight
+sixteen, indexed by some $a_0$. Each column in $a_0\cdot u=1$ occurs
+once, and the others are absent. After a basis change and a coordinate
+permutation, $C$ consists of the evaluations of all affine linear
+functions on $\F_2^4$.
+
+The homomorphism $M\to M/L=\F_2$ takes the value one on each
+$\sqrt2 e_i$. Its value on $c/\sqrt2$ with $c\in C$ represented by
+zeros and ones is linear in $c$ over $\F_2$. Indeed binary addition
+introduces a correction of $\sqrt2$ times the intersection vector,
+whose coordinate sum is even because $C$ is doubly even. Any linear
+functional on $C$ is a dot product with a binary vector. Changing
+coordinate signs at its support preserves $M$ and cancels that
+functional. Thus $L$ is isometric to
+\begin{equation}\label{eq:bw}
+ \sqrt2\bigcup_{c\in C}(D_{16}+c/2),\qquad
+ D_{16}=\{z\in\Z^{16}:\sum_i z_i\in2\Z\}.
+\end{equation}
+This is the Barnes--Wall construction \cite{BW,CS}. Conversely the right side is a
+lattice by the even intersections just used. Its covolume is
+$2^8\cdot2/32=16$. The three possible weights $0,8,16$ show that the
+lattice is even and has minimum squared length four. This proves
+attainment and completes Theorem~\ref{th:main}.
+
+\section{Perturbing the first shell}
+
+We give details for Corollary~\ref{cor:robust}. The shell $S$ in
+\eqref{eq:bw} has $480+30\cdot128=4320$ vectors. The first term comes
+from the roots of $D_{16}$ before scaling. Each word of weight eight
+allows 128 choices of half-integral signs of the required parity.
+All inner products are integral, so $D_0$ vanishes at all off-diagonal
+absolute inner products by the length condition.
+Equation~\eqref{Z} gives $Z=n(2160-n)/3072=0$, so
+$H_2=H_4=H_6=0$. Hence averages over the unit vectors $S/2$ agree with sphere
+averages for polynomials of degree at most four, by harmonic decomposition
+and antipodality.
+
+It follows that \eqref{eq:bw} is a strict local minimum of covolume
+modulo isometries among lattices of minimum squared length at least four.
+Indeed suppose linear deformations $T_i\to I$ preserved the minimum
+separation and had $|\det T_i|\le1$ with $T_i^\top T_i\ne I$.
+Normalize $T_i^\top T_i-I$ to Frobenius norm one and pass to a limit
+$A$. The determinant condition implies $\Tr(A)\le0$ by first-order
+expansion. But $u^\top A u\ge0$ on $S/2$. Its average is $\Tr(A)/16$,
+so it vanishes there. The square then has zero sphere average,
+forcing $A=0$, a contradiction.
+
+If the corollary failed, a sequence violating it for $\epsilon\to0$
+would have covolumes bounded above by 16 and below by the volume of a
+unit ball. Mahler compactness, after rescaling to covolume one, gives a
+subsequence with convergent bases, whose unscaled limit remains a basis.
+Tracking each integer combination of basis vectors gives a limit lattice
+satisfying the exact gap. By Theorem~\ref{th:main} it must be
+\eqref{eq:bw} up to isometry. The basis deformations just considered give
+the contradiction.
+\appendix
+\section{Certificates and finite verification}\label{verify}
+
+The data files form part of the proof. Paths for records L and H
+and the generating-set test are relative to the \texttt{five}
+directory. Paths for other tests are relative to its parent.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Test & File & Data & Scaling divisor\\
+\midrule
+K & \texttt{kissing/lattice16.json} & $r=5$ & 1\\
+L & \texttt{joint.json} & first record, $r=3$ & $10^{20}$\\
+H & \texttt{joint.json} & second record, $r=4$ & $10^{20}$\\
+Generation & \texttt{generate.json} & $f_1$ & 1\\
+Even & \texttt{even.json} & $f_2$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Divide coefficients by the indicated positive divisor, leaving
+dimensions and index ranges unchanged. In a joint record the keys
+\texttt{M,b,u,v,q,lam,rho,z} give $M,b,u,v,q,\lambda,\rho,z$.
+Lists are in the order used above. The Fourier list $z$ starts at
+index zero.
+\subsection*{Fourier transform}
+
+For a positive scale $s$ use $f(x)=e^{-s|x|^2/2}P(s|x|^2)$ with
+the polynomials below, where $(8)_l=(7+l)!/7!$.
+\[
+ B_j(u)=\sum_{l=0}^j\binom jl\frac{(-u)^l}{(8)_l},\qquad
+ P=\sum_j z_jB_j,\quad Q=\sum_j(-1)^j z_jB_j .
+\]
+The normalized Laguerre polynomials $B_j$ satisfy
+\[
+ \sum_{j\ge0}\binom{7+j}j B_j(u)v^j
+  =(1-v)^{-8}\exp\left(-\frac{uv}{1-v}\right).
+\]
+Multiply the right side by $e^{-u/2}$ with $u=s|x|^2$ and take the
+Gaussian Fourier transform for $v$ near zero. The result replaces $v$
+by $-v$ and $u$ by $4\pi^2|y|^2/s$, with prefactor $(2\pi/s)^8$.
+Comparison of coefficients gives
+\[
+ \widehat f(y)=(2\pi/s)^8 e^{-2\pi^2|y|^2/s}Q(4\pi^2|y|^2/s).
+\]
+Take $s=4$ and degree 49 for L and H, $s=4$ and degree 15 for $f_1$,
+and $s=3$ and degree 57 for $f_2$.
+
+\subsection*{Verifying Lemma~\ref{angcheck}}
+
+Check all leading principal minors by exact arithmetic, then check
+the scalar signs and the two tagged tests at $\CT(\ct,\ct,-\ct)$
+and $E$. Use polynomial arithmetic in \eqref{rec} and \eqref{K},
+multiplying through by the indicated powers of $v$ to remove the
+square root. The only other potentially nonpolynomial term is the
+jump in $V$, which cancels as above.
+
+For $G_\pm$ sort the nonnegative arguments increasingly.
+Write $O=(0,0,0)$, $D=(0,0,h)$, $E'=(0,h,h)$ and $F'=(h,h,h)$.
+Use the simplex $ODE'F'$ for $G_+$. For $G_-$ clip by the plane
+$a+b+c=2$. At $h=3/4$ this truncates the vertex $F'$. The plane
+meets $E'F',DF',OF'$ at $R=(1/2,h,h)$, $T=(5/8,5/8,h)$ and
+$W=(2/3,2/3,2/3)$ respectively. Use $ODE'R$, $ODTR$, $ORTW$.
+This is the cone from $O$ over the triangulated face at $c=h$ and
+the cut face. At $h=1$ the same list works with $R=E'$,
+$T=(1/2,1/2,1)$, dropping the first simplex. For $J$ take the
+triangle with vertices $(0,0),(0,h),(h/2,h/2)$ by symmetry. For
+$\mathcal B$ use the indicated interval.
+
+In each simplex with barycentric coordinates $u_i$, substitute the
+affine combination of vertices and homogenize to the total degree
+$d$ by multiplying terms by powers of $\sum_i u_i$. Divide the
+coefficient of $\prod u_i^{j_i}$ by $d!/\prod j_i!$ to get a
+Bernstein coefficient. Positivity of every coefficient implies
+strict positivity. Otherwise split a longest edge, using midpoint
+averaging along the corresponding rows of coefficients to obtain
+the two children. Rescale by a common positive factor so that the
+largest initial absolute coefficient is $2^{60}$ and round each
+entry down, again rounding down at each midpoint average. This
+preserves lower bounds. The choice of edge can use approximate
+distances since each split covers the original simplex. All integers
+used in pairwise addition for this test have magnitude at most
+$2^{60}$. The strict test succeeds for each cell. The implementation
+uses \texttt{kissing/check.py} and \texttt{angles.py} with
+\texttt{kissing/simplex.cc}.
+
+The second angular verification uses \texttt{kissing/cross.py} and
+\texttt{angles\_cross.py}. It forms the kernel in cosines, with
+Gegenbauer factors in dimension fifteen expanded explicitly. It
+keeps the cube unsorted and uses rectangular parameters. For example
+with $h=3/4$ write $a=hX,b=hY,c=hZ$. The clipped cube requires
+$X+Y+Z\le8/3$. For $X\le2/3$ take a full slab. For larger $X$ split
+at $Y=5/3-X$, taking the upper bound on $Z$ to be either $1$ or
+$8/3-X-Y$. Affine scaling of the successive ranges reduces each chart
+to a unit box. The verification applies Bernstein bounds in each
+variable separately.
+
+\subsection*{Radial signs and scalar comparisons}
+
+For a polynomial $p(v)=\sum_{j=0}^d p_j v^j$ first shift the start of
+a ray to zero. Then $(1-u)^d p(64u/(1-u))$ has Bernstein coefficients
+$64^j p_j/\binom dj$ on $[0,1]$. Check nonnegativity by subdivision as
+above, now with exact fractions or scaled integers. For a finite
+interval map it from $[0,1]$ and take Bernstein coefficients
+$\sum_{j\le i} p_j\binom ij/\binom dj$ from the new ordinary
+coefficients.
+
+Check $Q(0)>0$ in all four radial tests. In L and H check $Q\ge0$
+on $[0,\infty)$ and $-P\ge0$ on $[32,\infty)$. The respective
+subdivision counts are $(86,61)$ and $(86,62)$. For generation
+check $P\ge0$ on $[16,\infty)$ and $-Q\ge0$ on $[4437/500,\infty)$
+using $4437/500<9\pi^2/10$. For the even test check $Q\ge0$ on the
+full ray, $P(6m)\le0$ at integers $2\le m<256$, and all Taylor
+coefficients at $6\cdot256$ nonpositive. Check the remaining
+scalar inequalities of Sections~\ref{gen} and~\ref{sec:even}
+directly. The generation quotient lies below $1539.25$.
+These tests use \texttt{generate.py} and \texttt{even\_check.py}.
+
+For scalar comparisons it suffices to enclose $\pi$ between
+$3.141592653589793$ and $355/113$ by Machin's formula and the
+alternating arctangent series, and $e^{-x}$ at $x=8,16,24$ by the
+Maclaurin sums through degrees $149,150$. For the even test one can
+use the weaker lower bound $\pi>3.1415926$ and a lower bound for
+$e^3$ from its positive series. In records L and H, check $A_*(n)$
+at each indicated integer, bounding $g_0$ below and $H(4)$ above.
+The upper bounds are less than $-0.85$ and $277$ respectively.
+
+\subsection*{Continuous pair tests in Lemma~\ref{radial}}
+
+The remaining checks in \texttt{radial.py} are as follows. Use the
+scalar bounds at $t=0,2$ for all $2\le k\le16$ and the contact charge.
+For $0\le t\le3/2$, let $l,u$ be the bounds just given for $e^{-16}$.
+For $H(8+2t)$ use the nonpositive sign of $P$ and replace
+$e^{-16-4t}$ by the lower bound $l\sum_{j=0}^{51}(-4t)^j/j!$.
+For $H(8-2t)$ put $p=\sum_{j=0}^{50}(4t)^j/j!$ and check both
+endpoint polynomials obtained by replacing $e^{-16+4t}$ by
+\[
+ lp,\qquad u\big(p+2(4t)^{51}/51!\big).
+\]
+These enclose the exponential since the ratio after the first omitted
+term is at most $6/52$. Check $H(8-2t)\le\rho$ on the full interval,
+then \eqref{cost} as follows.
+\begin{enumerate}
+\item Test $[0,1/2]$ with $m=1,\bar c=0$, and $[1/2,1]$
+with $m=1,\dots,15$ and $\bar c=m-1$. Use $v_1$ with a minus sign
+and count the product as nonintegral throughout. Add the isolated
+tests from Lemma~\ref{types} at $1/2,2/3$.
+\item Test $t=1$ separately for $1\le m\le36$, with the actual jump
+value and integral cost.
+\item Test $[1,3/2]$ for $1\le m\le36$, now using the positive side
+of the jump and nonintegral cost. For $37\le m\le140$ replace the
+left endpoint by
+\[
+ \left\lfloor10^5\frac4{\sqrt{15(m-1)/(m-15)}-1}\right\rfloor/10^5 .
+\]
+It suffices to check by integer arithmetic that this is at least one
+and satisfies the reverse weak inequality to \eqref{rank}.
+\end{enumerate}
+In the last two steps check $\bar c=m-1$ and the lower endpoint
+zero for $m\le16$, or the right side of \eqref{crange} for $m\ge17$.
+This covers the whole possible range by affinity. Multiply by $2t-1$
+when needed. There are 750 ordinary pair tests per record including
+both exponential endpoints. Counting the two $\rho$ tests as well,
+the numbers of accepted interval pieces are 762 and 800.
+
+An independent check in \texttt{radial\_cross.py} and
+\texttt{even\_cross.py} builds the Laguerre polynomials by recurrence
+and counts real roots on the rays by Sturm's method. On compact
+intervals the former translates and scales to $[-1,1]$, expanding the
+exponential through degree 24 about the midpoint and bounding the
+error for $e^{a+bu}$ by $e^{a+|b|}|b|^{25}/25!$. It uses ball
+arithmetic and subdivides until the constant coefficient dominates the
+sum of the absolute values of the other coefficients and the remainder.
+This gives 921 and 1058 pieces in the two records.
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{BV}
+C. Bachoc and F. Vallentin, \emph{New upper bounds for kissing numbers
+from semidefinite programming}, \arx{math/0608426}.
+\bibitem{BW}
+E. S. Barnes and G. E. Wall, \emph{Some extreme forms defined in terms
+of Abelian groups}, J. Austral. Math. Soc. \textbf{1} (1959), 47--63,
+\href{https://doi.org/10.1017/S1446788700025064}{doi:10.1017/S1446788700025064}.
+\bibitem{BB}
+F. Bertucci and J. Bonifacio, \emph{Bootstrapping Euclidean Lattices},
+\arx{2606.13771}.
+\bibitem{CS}
+J. H. Conway and N. J. A. Sloane, \emph{Sphere Packings, Lattices and
+Groups}, 3rd ed., Springer, 1999.
+\end{thebibliography}
+\end{document}

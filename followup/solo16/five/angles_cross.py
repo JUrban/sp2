@@ -31,6 +31,7 @@ def tests(w):
     v = w["v"]
     q = w["q"]
     lam = w["lam"]
+    ok(q > 0)
     ok(len(b) == 3 and min(b) >= 0 and all(type(i) is int for i in u + v + b + [q, lam]))
     # Add zero rows to the matrices to use the degree-ten kissing kernel.
     B = []

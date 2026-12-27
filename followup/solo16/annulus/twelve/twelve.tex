@@ -1,0 +1,1041 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Four short distances in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FOUR SHORT DISTANCES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sm}{\smallsetminus}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lead}{\mathcal L}
+\newcommand{\Proj}{\operatorname{proj}}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{E_8}
+\newcommand{\Const}{\mathsf K}
+\newcommand{\money}{\mathsf A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}{\mathsf m}
+\newcommand{\sphere}{\mathbb S^{15}}
+\newcommand{\direc}[1]{\widehat{#1}}
+\newcommand{\gam}{\gamma}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\bad}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\topH}{\mathcal H}
+\newcommand{\lowH}{\mathcal L}
+\newcommand{\avgY}[1]{\left\langle #1\right\rangle}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Four short distances in dimension sixteen\par}
+\vspace{10pt}
+{\large A sharp density bound by signed reflection and two shell counts\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+Let the centers of unit balls in a packing in dimension sixteen have
+squared distances in $\{4,6,8,10\}$ whenever the squared distance is
+less than $12$. We obtain the sharp upper density $\pi^8/(16\cdot8!)$,
+also allowing a sufficiently small positive tolerance. The proof
+combines two modular Fourier functions with the counts of neighbors
+at the first two distances. It uses a cancellation between squared
+distances $s$ and $28-s$ and a completion theorem for sets of
+4319 contacts. We include the polynomial certificates and two
+arithmetic checks. The density problem without restrictions on the
+short distances remains open.
+\end{abstract}
+
+\section{Results}
+
+A packing is a set $Y\subseteq\R^{16}$ with mutual distances at least
+two. We use upper number density
+\[
+ \dens(Y)=\limsup_{R\to\infty}\ \sup_{z\in\R^{16}}
+        \frac{\#(Y\cap B_R(z))}{\vol(B_R)}.
+\]
+The corresponding ball density is $(\pi^8/8!)\dens(Y)$.
+
+\begin{theorem}\label{main}
+There is $\eps>0$ such that if
+\begin{equation}\label{rule}
+ x,y\in Y,\quad 0<|x-y|^2<12
+     \quad\Longrightarrow\quad \dist(|x-y|^2,2\Z)\le\eps
+\end{equation}
+then $\dens(Y)\le1/16$. The bound is attained by the Barnes--Wall
+lattice. The periodic equality cases are the two families of
+\cite[Theorem 4]{comp}, and the stability estimate of
+\cite[Section 6]{ann} holds.
+\end{theorem}
+
+All lengths at least $\sqrt{12}$ are unrestricted in the hypothesis.
+We call the case $\eps=0$ the \emph{exact rule}. Our main new estimate
+is an energy bound in that case, uniform over finite packings and
+suitable averages of infinite ones. The strictly positive tolerance
+in the theorem is existential. The equality families, which include
+nonlattice examples, are described in \cite[Section 1]{ann}.
+
+We use the revised version of \cite{ann} throughout. That paper
+handles the cutoff 16 in squared distance, and \cite{short} handles
+14. In passing to 12 the obstruction is easy to see. With centers
+$-v,0,v,y$ where $|v|^2=4$ and $|y|^2=10$, the squared distances
+from $y$ to the endpoints add to 28. Both can now be exceptional,
+meaning outside $2\Z$. Reflecting one just gives the other. We keep
+the signs of their contributions and estimate the sum. A second
+Fourier function, positive at squared length six, gives the signs
+we need. We first prove the stronger shell estimates needed to use it.
+
+\subsection{Notation and change of origin}
+
+Use the normalized Gegenbauer polynomials in dimension sixteen,
+\[
+ Z_0=1,\quad Z_1(t)=t,\qquad
+ (j+14)Z_{j+1}(t)=(2j+14)t Z_j(t)-jZ_{j-1}(t).
+\]
+Write $e_j(w)$ for the values at $w/|w|$ of an orthonormal basis of
+degree-$j$ harmonics for spherical probability measure, divided by
+$\sqrt{h_j}$, where $h_j=\binom{j+15}{15}-\binom{j+13}{15}$.
+The addition formula gives the inner product of two such vectors as
+$Z_j$ of their angular cosine.
+
+Let $\avgY{\cdot}$ denote integration against a finite positive
+measure on packings with a center at zero satisfying the exact rule.
+Require for nonnegative Borel functions of such a packing and a second
+center that
+\begin{equation}\label{transport}
+ \avgY{\sum_{v\in Y,\ |v|\le4}A(Y,v)}
+ \le\lambda\avgY{\sum_{v\in Y,\ |v|\le4}A(Y-v,-v)},
+ \qquad \lambda=1+10^{-13}.
+\end{equation}
+We use the local topology of \cite[Section 5]{ann}. Examples are the
+counting measure on choices of origin in a finite packing or per
+period in a periodic one. Reversal is an involution. Hence for signed
+$A$ the right side can be replaced by the average of the sum of
+$A+(\lambda-1)|A|$ at the reversed pairs, by splitting into positive
+and negative parts. All functions below are Borel by local testing
+and exhaustion.
+
+At the origin let $S,T$ be the steps to centers at squared distances
+four and six, $n,m$ their cardinalities, $U$ the number of $v\in S$
+with $-v\notin S$, and $\delta=4320-n$. Write $S_j=\sum_{v\in S}e_j(v)$.
+The four ordered pair counts $C,B,Z,A$ used in \cite{six} are given by
+\[
+\begin{array}{c|rrrr}
+ \text{count}& C&B&Z&A\\\hline
+ \text{pair}&S\times S&S\times T&T\times T&S\times T\\
+ \text{inner product}&1&3&4&2
+\end{array}
+\]
+and we put
+\[
+ \ell=\frac{23}{100000},\qquad \kappa=\frac{480\ell-1}{72},\qquad
+ L=m-61440-\kappa(C-B)-\ell(Z-A).
+\]
+\section{The cost of a missing contact}
+
+\begin{prop}\label{local}
+Under the exact rule, at each center we have
+\[
+  \delta\ge0,\quad U\le19\delta,\qquad
+  L\le 24.65\delta,\qquad L\le3.03\ \text{if }\delta=1 .
+\]
+When $\delta=1$, precisely one step is unpaired. Adding its negative
+to $S$ gives a 4320-point spherical $7$-design after normalization.
+\end{prop}
+
+This is a statement about the set of contacts. Adding a center to
+the packing at that position could violate separation from other
+centers. By \cite[Section 5]{six} we also have
+\begin{equation}\label{avg}
+ \big|\avgY{m-61440-L}\big|\le .01\avgY{\delta}.
+\end{equation}
+Indeed, $C-B$ and $A-Z$ sum differences under reversal in
+\eqref{transport} of the counts at a marked step $v$ of contacts of
+product one with $v\in S$, or two with $v\in T$, respectively.
+Subtracting the full-set counts $1024$ and $378$ before differencing
+makes both vanish at $\delta=0$, so that even a small change of
+weight costs only a multiple of the deficit.
+
+\subsection{Unpaired steps}
+Expand
+\[
+ R(x)=\frac3{172}(x+3)(x+40)x(x^2-1)(x^2-4)
+     =1+\sum_{j=1}^7 b_j Z_j(x/4),\qquad \mu=R(-4)>452 .
+\]
+The coefficients $b_j$ are positive. As in \cite[Section 1]{six},
+distinct steps have products in $[-4,-2]\cup\{-1,0,1,2\}$, so
+\begin{equation}\label{harm}
+ D+\mu U\le n\delta+\sum R(-3-t),\qquad
+                D=\sum_{j=1}^7 b_j\|S_j\|^2 .
+\end{equation}
+The sum runs over ordered pairs with product $-3-t$ for $0<t<1$.
+Indeed $R(4)+\mu=4320$, and the terms discarded on $[-3,-2]$ are
+nonpositive. Both steps in each summand are unpaired. In any row
+with $k>0$ terms, the squared length of the sum of the $k$ partners
+is at most $4k+2k(k-1)$. Thus
+\begin{equation}\label{row}
+       \sum t\le\sqrt{8k(k+1)}-3k\le1 .
+\end{equation}
+As $R(-3-t)/t$ increases to $\mu$ by its factorization, we get
+$D\le n\delta$ and $\delta\ge0$.
+
+We show that $t\le.58$ if $\delta<230$. Otherwise, for such a pair
+$u,v$ let $h=u+v$ and $0<r=|h|^2<.84$. For $w\in S$ put
+$z=h\cdot w/\sqrt r$. If $w\ne u,v$ and $h\cdot w>0$ then both
+$u\cdot w$ and $v\cdot w$ exceed $-2$, hence are integers.
+So $h\cdot w$ is one or two by length. For
+$J(z)=\sum_{j=0}^6 a_j Z_j(z/2)$,
+\[
+   \sum_{w\in S} J(z)\ge n a_0-
+            \sqrt{n\delta\sum_{j=1}^6 a_j^2/b_j}.
+\]
+This follows by Cauchy--Schwarz from the bound on $D$.
+If $r<1/4$ take $J(z)=z(z+2)(z+1)^2$. Only $u,v$ can
+contribute positively, giving an upper bound $2J(1/4)$. On
+$1/4\le r\le.84$ use
+\[
+    J(z)=f_0(\sqrt r\,z),\qquad
+    f_0(x)=x(x-1)(x-2)(x+1.84)(x+.75)^2 .
+\]
+Since $2\sqrt{.84}<1.84$, the sum is at most $2f_0(r/2)$.
+In each case the lower bound is larger even for $n=4090$,
+$\delta=230$ (see \Sec{arith}). Dividing by $n$ gives the
+contradiction for all the $n$ considered.
+
+Now $R(-3-t)\le .525\mu t$, and the row total of $t$ is at
+most $.93$ by \eqref{row} for $k\ge2$ and $t\le.58$ for $k=1$.
+Thus $\mu(1-.525\cdot.93)U\le4320\delta$, giving $U\le19\delta$.
+For $\delta\ge230$ simply use $U\le n$.
+
+\subsection{Completion}
+
+If $\delta=1$ the stronger bound $t\le7/40$ holds by
+\cite[Section 4]{six}. Thus $R(-3-t)\le\mu t/4$, so
+$D+339 U\le4319$ and $U\le12$. For
+$x\in[-127/40,-2]\cup\{-1,0,1,2\}$ we have
+\[
+             Z_5(x/4)-.38 Z_3(x/4)\ge-.034 .
+\]
+The odd moments of the paired steps vanish. Summing the inequality
+over distinct ordered unpaired steps and using $\|S_3\|^2\ge0$ gives
+\[
+      \|S_5\|^2\ge (.62-.034(U-1))U.
+\]
+Since $b_5>1324$, this excludes $5\le U\le12$ by the bound on $D$.
+Also $U$ is odd. The case $U=3$ was excluded in
+\cite[Section 4.1]{six}. Briefly, two of the three steps have
+product at least $-2$ by the norm of their sum with the third.
+Keeping those two steps and adding their opposites, together with
+all paired steps, would give a 4320-point design. For the omitted
+step $w$, summing $x^2(x^2-1)(x^2-4)$ with $x=w\cdot v$ over one
+$v$ per line would have to give 2880, impossible since the original
+pairs contribute zero and the two new lines have $|x|\le127/40$.
+Thus $U=1$. The completion and $L\le136103/45000<3.03$ follow
+from \cite[Section 4.2]{six}.
+\subsection{Two or more missing contacts}
+
+For $\delta=0$, $L\le0$ by \cite[Section 2]{six}. For $\delta\ge2$
+use the two-sphere polynomials $f,g,h$ of \cite[Section 3]{six}.
+We describe the adjustment to that argument explicitly.
+In its notation the sum over $S\times S$, both mixed products and
+$T\times T$ has constant block bounded below by the tangent plane
+of $\eta^{\mathsf T}R_0\eta$ at $\eta=(4320,61440)^{\mathsf T}$
+as a function of $\eta=(n,m)^{\mathsf T}$. The other blocks are
+nonnegative. The upper bound from the diagonal, the opposite steps
+and the prescribed products is
+\[
+ n(f(4)+f(-4))+m h(6)+\kappa(C-B)+\ell(Z-A).
+\]
+This gives $L\le q\delta+s_0$ with $q<22.247$ and $0<s_0<28.548$.
+It suffices for $\delta\ge230$.
+
+For $2\le\delta<230$ replace only $f$ by $f_* = f-\beta R_6$ where
+\[
+ R_6(x)=\tfrac34(x+3)x(x^2-1)(x^2-4),\qquad \beta=.00275 .
+\]
+The changed blocks of degrees one to six remain positive definite.
+The constant coefficient of $R_6$ in the basis $Z_j(x/4)$ is one,
+so from the \emph{original} tangent bound subtract $\beta n^2$
+exactly. We have $f_*(-4)>0$, $f_*\le0$ on $[-3,-2]$ and
+$f_*(-3-t)\le t f_*(-4)$ for $0\le t\le.58$. Thus the upper
+bound holds with $f_*$ by \eqref{row}, since $f$ is unchanged at
+the five integers from $-2$ to $2$. This subtracts $4320\beta n$
+from it. Consequently
+\[
+   L/\delta\le q+s_0/\delta-\beta(4320-\delta)<24.65 .
+\]
+For the last inequality use convexity and check the endpoints
+$2,230$. This proves Proposition~\ref{local} subject to the
+arithmetic checks in \Sec{arith}.
+
+\subsection{Counts at fixed distances}\label{cap}
+For squared distances $j=4,6,8,10$ the number of partners at each
+center is bounded respectively by
+\begin{equation}\label{caps}
+ N_4=4320,\quad N_6=120000,\quad N_8=1200000,\quad N_{10}=6500000 .
+\end{equation}
+For $j>4$ the off-diagonal angular cosines belong to
+$[-1,1-6/j]\cup\{1-i/j:2\le i\le5,\ i\in\Z\}$. In each column of
+Table~\ref{captable} use the nonnegative coefficients in the $Z_i$
+basis. The polynomial is negative on that set. Summing over ordered
+pairs and retaining the constant coefficient gives the bound from
+the column sum divided by $10000$.
+
+\section{A modular Fourier pair with two positive shells}
+
+We take $\widehat F$ with the kernel $e^{-2\pi i x\cdot\xi}$,
+and also write radial functions as functions of radius. For
+\emph{squared} radius $s>0$ put
+\[
+    H(s)=2500000\,s^{-15/4} e^{-5.44\sqrt{s}} .
+\]
+The argument of $H$ here is the square of the argument in \cite{ann}.
+Table~\ref{flow} gives rows indexed by $i$ with intervals $I_i$
+of squared radii and signed coefficients $r_i$.
+
+\begin{lemma}\label{kernel}
+There is a real radial Schwartz pair $\widehat F=G$ on $\R^{16}$
+satisfying, with $\alpha=368/9+.71$,
+\begin{align*}
+ F(2)&=\alpha,\quad F(\sqrt6)=1,\quad
+ F(\sqrt{2j})=0\quad(j\in\Z,\ j\ge4),\\
+ G(0)&=16\big(F(0)+4320\alpha+61440\big).
+\end{align*}
+The function $G$ is positive except at the double zeros of squared
+radii $2,3,\ldots$. We have
+\begin{equation}\label{env}
+ F(\sqrt s)\le\begin{cases}
+ r_i H(s) & s\in I_i,\\
+ .48 H(s)& s\ge16 .
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\subsection{Construction}
+
+We use the contour transform in \cite[Section 2]{ann} with two
+choices of input. Recall the definitions with $q=e^{\pi i z}$,
+\[
+ a=\theta_2^4,\quad b=\theta_3^4,\quad c=\theta_4^4=b-a,\qquad
+ \Phi=\frac{a+b}{abc^2},\qquad \psi=-\Phi\log(a/b)-\frac2{abc}.
+\]
+The logarithm is holomorphic and real on the imaginary axis. Put
+$u=ab/c^2$, $\Phi_k=P_k(u)\Phi$, $\psi_k=P_k(u)\psi-R_k(u)/(abc)$,
+where the subscripts on these auxiliary polynomials denote the input,
+\[
+\begin{array}{c|cc}
+ k&P_k(u)&R_k(u)\\\hline
+ 1&u+1/10&1/6\\
+ 2&u^2+2u/9+1/126&u/6+11/540 .
+\end{array}
+\]
+The first case is exactly the pair of \cite{ann}. In both cases
+the transformation laws are
+\[
+ \psi_k(z+2)=\psi_k(z)-2\pi i\Phi_k(z),\qquad
+ (1-z)^6\psi_k(z/(1-z))=-\psi_k(z)
+\]
+since $u$ is invariant under both substitutions. For $z=it$ let
+$v=c/(a+b)\in(0,1)$, so $u=(v^{-2}-1)/4$. Expansion gives
+\[
+ \frac{\psi_2}{\Phi}=2P_2(u)(\operatorname{atanh}v-v)-vR_2(u)
+ =\sum_{m\ge3}\frac{4(m-2)(m-1)v^{2m+1}}
+ {63(2m+1)(2m+3)(2m+5)}>0 .
+\]
+At inversion $v$ becomes $a/(b+c)=O(q)$ and the inverted factor
+$z^6\Phi(-1/z)$ has a pole of order two. Thus
+$z^6\psi_2(-1/z)=O(q^5)$ as $\Im z\to\infty$.
+At the other cusp, as $t\to\infty$ with $q=e^{-\pi t}$,
+\begin{equation}\label{pole}
+ \psi_2(it)=\frac{(\pi t-\log16-2)/126-11/540}{16q}
+          +\left(\frac2{126}+\frac29\right)\pi t+O(1) .
+\end{equation}
+This follows from $a=16q+O(q^3)$ and $b,c=1\pm8q+O(q^2)$.
+Set $M_k=2^{6+8k}$, $p=2k+2$. Use the contour of
+\cite[Section 2.2]{ann} with $\psi_k$ in place of $\psi_*$ and
+normalization $M_k/\pi$, giving for $s>1$
+\[
+ G_k(\sqrt s)=\frac{4M_k}\pi\sin^2(\pi s)
+             \int_0^\infty \psi_k(it)e^{-\pi s t}\,dt .
+\]
+The transformation laws and the cusp estimates just checked are
+precisely what is needed to move the endpoint to infinity and obtain
+a Schwartz function. For $k=2$ subtract the first term of \eqref{pole}
+inside the integral and add back
+\[
+  \frac1{16\cdot126\pi}
+    \left(\frac1{(s-1)^2}
+       -\frac{\log16+2+77/30}{s-1}\right).
+\]
+This gives a positive value of $G_2(1)$ and a positive rational
+contribution before the sine factor on $0<s<1$.
+To see that the subtracted integrand is positive as well we need
+only treat $T=\pi t-\log16-2>77/30$, when $q<.002$.
+The product bounds of \cite[Section 2.2]{ann} give
+\[
+ u\ge16q,\qquad \psi>T/(16q),\qquad
+                  1/(abc)<(1+13q^2)/(16q).
+\]
+Thus $u((2/9)\psi-1/(6abc))>.4$ exceeds
+$(11/540)(1/(abc)-1/(16q))$. The limit at zero is given by the
+linear term of \eqref{pole},
+\[
+         G_2(0)/16=\frac{M_2}4(2/126+2/9)=5242880/21 .
+\]
+
+\subsection{The physical functions and their signs}
+
+In the inverted variable $w$, using the theta constants and $q$
+there and writing $x=bc/a^2$, put
+\begin{align*}
+ C_k(w)=w^6\psi_k(-1/w)
+   &=\frac{((b+c)\log(c/b)+2a)P_k(x)+aR_k(x)}{bca^2}
+                      =\sum c_j q^j,\\
+ D_k(w)=-2q^p w^6\Phi_k(-1/w)
+   &=\frac{2q^p(b+c)P_k(x)}{bca^2}=\sum d_j q^j .
+\end{align*}
+The $c_j,d_j$ depend on $k$ and are supported on odd and even
+indices respectively. Set
+\[
+ B_k(w)=C_k(w)+\pi i q^{-p}D_k(w),\qquad
+ K_k(t)=i B_k(1/2+it).
+\]
+Exactly as in \cite[Section 2.3]{ann}, Gaussian inversion and
+translation of one path by one unit give $F_k=\widehat G_k$ with
+\[
+ F_k(\sqrt s)=-\frac{2M_k}{\pi}\sin(\pi s/2)
+                         \int_0^\infty K_k(t)e^{-\pi s t}\,dt
+                   \qquad(s>p).
+\]
+In fact the integrand factors on the two paths starting at
+$\pm 1/2$ are $B_k(w)$ and $2C_k(w)-B_k(w)$ and the latter at
+$w-1$ is $-B_k(w)$ by the second transformation law. The path
+from infinity disappears for $s>p$. For even $s=0,2,\ldots,p$
+the term with $j=p-s$ in $D_k$ gives $F_k(\sqrt s)=M_k d_{p-s}$
+by continuation. The values in order are
+\[
+  (2976/5,168/5,1),\qquad
+  (243200/21,17540/21,368/9,1).
+\]
+Take $F=F_2+.71 F_1$ and likewise $G=G_2+.71 G_1$. With
+$G_1(0)=393216/5$ this proves the required equalities.
+
+The signs are $K_1<0$ by \cite[Section 5]{short}, $K_2>0$ as
+we now verify. Both signs for $0<t\le1/2$ also follow from
+\Sec{arith}. For $t\ge1/2$, at $1/2+it$ write
+$b=U+iV,\ c=U-iV,\ a=2iV,\ V>0$, and $\theta=\pi-\arg b$.
+Substitution as in \cite[Section 2.4]{ann} gives $K_2$ the sign of
+\[
+ P_2(x)(\sin\theta-\theta\cos\theta)+\tfrac12 R_2(x)\sin\theta,
+       \qquad x=-1/(4\sin^2\theta).
+\]
+Both $P_2(x)$ and $P_2(x)+R_2(x)/2$ are positive for $x\le-1/4$,
+settling $\theta\ge\pi/2$. Otherwise set $z=\tan\theta$.
+Dividing by $P_2(x)\cos\theta$ gives
+\[
+     z-\arctan z-\frac{7z^3(23z^2+45)}{15(15z^4+70z^2+63)} .
+\]
+It vanishes at zero and has derivative
+$64z^{10}/((1+z^2)(15z^4+70z^2+63)^2)>0$ for $z>0$.
+Consequently, for $s>6$,
+\begin{equation}\label{amp}
+ \begin{split}
+ A_k(s)&=\frac{2M_k}\pi
+        \int_0^\infty (-1)^k K_k(t)e^{-\pi s t}\,dt>0,\\
+ F(\sqrt s)&=\sin(\pi s/2)\big(.71 A_1(s)-A_2(s)\big).
+ \end{split}
+\end{equation}
+The arithmetic proof of \eqref{env} from this formula is given in
+\Sec{arith}.
+\section{Signed reflection}
+
+Throughout this section assume the exact rule. At the pointed
+center zero write $s=|y|^2$ for the squared distance to another
+center $y$, and $e=y/\sqrt{s}$. Split the exceptional partners,
+those with $s\notin 2\Z$, into $\lowH$ with $12<s<16$ and $\topH$
+with $s>16$. We claim
+\begin{equation}\label{signed}
+ \avgY{\sum_{y\in\lowH\cup\topH}F(|y|)}
+ \ \le\ 8\avgY{\delta}+15\avgY{\ones_{\delta>0}} .
+\end{equation}
+All infinite sums converge absolutely by separation and exponential
+decay. For $s\in(12,16)$ exceptional choose the row $i$ of
+Table~\ref{flow} containing $s$, in such a way that $28-s$ selects
+the paired row. At a shared endpoint choose the interval farther
+from 14. For a contact step $v\in S$ put
+\[
+ z=v\cdot e,\qquad m'=|y-v|^2=s+4-2z\sqrt s,\qquad
+ b'=|y-2v|^2=2m'+8-s .
+\]
+
+\subsection{High squared distances}
+
+Use $W,P$ of \cite[Section 4]{ann} with the threshold $.965$.
+We need the following properties from Sections 3--5 there.
+The spherical mean $p_0$ of $P(v\cdot e)$ is in $(.979,.981)$.
+For $J(e)=\sum_{v\in S}P(v\cdot e)-np_0$,
+\begin{align}
+  \sum_{y\in\topH}H(s)&\le41,\qquad
+  \sum_{y\in\topH}H(s)W(v\cdot e)\le 6.6\cdot41
+              \quad (|v|=2),\label{high}\\
+  \sum_{y\in\topH}H(s)J(e)^2&\le43\cdot41D .
+\end{align}
+These estimates apply to arbitrary packings and sets of steps.
+In particular the proof of the last one uses just the definition
+of $D$ and the addition formula. For $s\ge16$ write
+$t_j=|y-jv|^2$ for $j=1,2$. The reflection inequality is
+\begin{equation}\label{arrival}
+ H(s)(W(z)-P(z))\ \ge\
+ 1.0001\sum_{j=1,2:\ t_j\ge16} H(t_j)\,
+                 W\left(\frac{4j-v\cdot y}{\sqrt{t_j}}\right).
+\end{equation}
+
+Take $c_*=.55$. Start with each $y\in\topH$ and $v\in S$ and
+weight $c_* H(s)W(z)\ge0$. If $m'$ is exceptional move the origin
+to $v$. Otherwise, if $2v\in Y$ move the origin to $2v$.
+In this case $b'=2m'+8-s$ is exceptional. In the remaining case
+move the origin to $v$ and charge the weight to the unpaired step
+$-v$ there. This last total is bounded in average by
+\[
+      \lambda c_*\,6.6\cdot41\avgY{U}
+\]
+by \eqref{transport} and \eqref{high} at the uniquely determined
+former origin.
+
+For the other terms apply \eqref{transport} and now use $0,y,v$
+for the new origin, partner and reversed step. There is at most one
+previous origin $jv$ for each $j=1,2$. The previous step was $-v$,
+so its projection was $(4j-v\cdot y)/\sqrt{t_j}$. For $j=2$ the
+intermediate point is present and $m'$ must be even. In particular
+for $y\in\topH$ the incoming sum is bounded by the right side of
+\eqref{arrival} times $c_*$. For $y\in\lowH$, after division by
+$H(s)$ it is bounded by
+\begin{equation}\label{in}
+ \begin{split}
+ I(s,m')=\frac{.5501}{H(s)}\bigg(&
+ \ones_{m'\ge16} H(m') W\left(\frac{m'+4-s}{2\sqrt{m'}}\right)\\
+ &+\ones_{b'\ge16,\ m'\in2\Z}H(b') W\left(\frac{b'+4-m'}{2\sqrt{b'}}\right)
+ \bigg).
+ \end{split}
+\end{equation}
+Terms are evaluated only when included and $.5501>\lambda c_*$.
+Subtracting the high incoming estimate from the initial sum gives
+\begin{equation}\label{trans}
+ \avgY{\sum_{y\in\topH}c_* H(s)\sum_{v\in S}P(z)}
+ \le\lambda c_*\,6.6\cdot41\avgY{U}
+    +\avgY{\sum_{y\in\lowH} H(s)\sum_{v\in S}I(s,m')} .
+\end{equation}
+
+\subsection{Low squared distances}
+
+Each row $i$ specifies $P_i^*(z)=\sum_{j=0}^7 p_{ij} Z_j(z/2)$ and
+an upper bound $d_i$ for a signed contribution. For
+$z_m(s)=(s+4-m)/(2\sqrt s)$ we use the following inequalities on
+its interval $I_i$.
+\begin{align}
+ P_i^*(z)&\le-.35\qquad(-2\le z\le z_{12}(s)),\label{poly}\\
+ P_i^*(z_m(s))+I(s,m)&\le0\qquad(m=12,14),\label{isolated}\\
+ I(s,m)&\le .35\qquad(16\le m\le36).\label{far}
+\end{align}
+In particular $P_i^*(z)+I(s,m')\le0$ if $m'\ge12$. Indeed
+$m'\le(\sqrt s+2)^2\le36$, and between 12 and 16 only 12 and 14
+can give an incoming term. For $m'\le10$ both terms of \eqref{in}
+are absent since $s>12$. We have
+\begin{align}
+ |H(s)P_i^*(z_m(s))|&\le 10^{-6}c_m
+     &&(m=4,6,8,10),\label{absolute}\\
+ H(s)P_i^*(z_{10}(s))&\le d_i,\qquad d_i+d_{i'}\le4500\cdot10^{-9}
+     &&(i'\text{ paired with }i),\label{pair}\\
+ (c_4,c_6,c_8,c_{10})&=(4000,950,180,24).\nonumber
+\end{align}
+These bounds and the following two angular comparisons are verified
+in \Sec{arith}.
+Take $B(s)$ to be the mean of $(1-|x-y|^2/2)_+$ on $|x|=3.45$
+and $E(s)=H(s)/B(s)$. For $1\le j\le7$ put
+$\lambda_j=\min_{.9128\le u\le1} Z_j(u)>0$. We have
+\begin{equation}\label{risk}
+ p_{i0}E(s)\le400,\qquad
+ p_{i0}-r_i>\frac{E(s)}{16\cdot4320}
+                    \sum_{j=1}^7\frac{p_{ij}^2}{b_j h_j\lambda_j^2}.
+\end{equation}
+The Blichfeldt inequality $\sum_{y\in Y}(1-|x-y|^2/2)_+\le1$
+follows by the variance identity for the active points, as in
+\cite[Section 3]{ann}. Thus $\sum_{y\in\lowH} B(s)\le1$. Also
+\[
+ V(e)=\sum_{j=1}^7 b_j h_j\lambda_j^2\ip{S_j}{e_j(e)}^2
+       \quad\text{satisfies}\quad \sum_{y\in\lowH}B(s)V(e)\le D .
+\]
+Indeed multiply the Blichfeldt inequality by
+$\sum_j b_j h_j\ip{S_j}{e_j(x)}^2$ and average on that sphere.
+The right side gives $D$ by orthonormality. On each contributing
+cap the angular cosine $u$ with $y$ is at least
+$\sqrt{1-2/s}\ge\sqrt{5/6}>.9128$. At each such cosine the
+average of $e_j(x)$ is $Z_j(u)e_j(e)$ by rotational symmetry.
+Jensen's inequality gives the lower bound on the left.
+
+For $J_i(e)=\sum_{v\in S}P_i^*(v\cdot e)-np_{i0}$,
+Cauchy--Schwarz gives
+\[
+  J_i(e)^2\le V(e)\sum_{j=1}^7\frac{p_{ij}^2}{b_j h_j\lambda_j^2}.
+\]
+Thus \eqref{risk} and the arithmetic-geometric mean inequality give
+\[
+  H(s)|J_i(e)|\le 4320 H(s)(p_{i0}-r_i)+\frac{4 B(s)V(e)}{4320}.
+\]
+Summing, by \eqref{env} we get at each origin
+\begin{align}
+ 4320\sum_{y\in\lowH} F(|y|)&\le
+ \sum_{y\in\lowH}H(s)\sum_{v\in S}P_i^*(z)+400\delta+4D/4320 .
+ \label{lowsum}
+\end{align}
+Here the row $i$ always depends on $s$. For $y\in\topH$ use
+$c_*p_0-.48>.05$. The same square estimate with
+$c_*|J(e)|\le4320\cdot.05+c_*^2 J(e)^2/(4\cdot4320\cdot.05)$ gives
+\begin{align}
+ 4320\sum_{y\in\topH} F(|y|)&\le
+ \sum_{y\in\topH} c_* H(s)\sum_{v\in S}P(z)
+    +c_*41\delta+\frac{c_*^2\cdot43\cdot41}{4\cdot4320\cdot.05}D .
+ \label{highsum}
+\end{align}
+
+\subsection{Pairing the remaining terms}
+
+Average \eqref{lowsum} and \eqref{highsum} and use \eqref{trans}.
+By \eqref{poly}--\eqref{far} it remains to bound only terms
+$H(s)P_i^*(z)$ for $y\in\lowH$, $m'=4,6,8,10$.
+Change the origin to the intermediate center $v$ and write $u=-v$
+for the reversed step and $w=y-v$ for the partner there.
+The contribution with old squared distance $s=|w-u|^2$ may increase
+by at most $\lambda-1$ times its absolute value under
+\eqref{transport}.
+
+For each unpaired $u$ bound all contributions by their absolute
+values. Their total per unpaired step is at most
+$\lambda 10^{-6}\sum_m N_m c_m$ by \eqref{caps} and \eqref{absolute}.
+If $u$ is paired, $|w+u|^2=2m'+8-s$ is exceptional too. As both
+exceed 12 we must have $m'=10$, and $|w+u|^2=28-s\in(12,16)$.
+In this case both contributions, at $u$ and at $-u$, occur in
+the recentered sum. By \eqref{pair} their average is at most
+\[
+    2250\cdot10^{-9}+(\lambda-1)24\cdot10^{-6}
+                              <2.3\cdot10^{-6}.
+\]
+Moreover $w\cdot u$ is nonintegral. By \cite[Theorem 1]{ten}
+this requires $\delta>0$ at the intermediate center. There are at
+most $4320 N_{10}$ ordered choices there. After division by $4320$
+their cost is at most $15\avgY{\ones_{\delta>0}}$.
+
+Finally use $U\le19\delta$, $D\le4320\delta$. All remaining
+coefficients of $\avgY{\delta}$ after the same division total at most
+\[
+   4+\frac{c_*^2\cdot43\cdot41}{4\cdot4320\cdot.05}
+    +\frac{400+c_*41}{4320}
+    +\lambda\frac{19}{4320}
+       \left(c_*\,6.6\cdot41+10^{-6}\sum_m N_m c_m\right)<8 .
+\]
+This proves \eqref{signed}.
+
+\section{Density and stability}
+
+Combining Proposition~\ref{local}, \eqref{avg} and \eqref{signed}
+gives
+\begin{equation}\label{energy}
+   \avgY{\sum_{y\in Y} F(|y|)-G(0)/16}\le -\avgY{\delta}.
+\end{equation}
+Indeed, apart from the averaged error $.01\avgY{\delta}$ the
+upper bound is the average of $L-(\alpha-8)\delta+15\ones_{\delta>0}$.
+For $\delta\ge2$ use $24.65+8+.01+15/2+1<\alpha$, and for
+$\delta=1$ use $3.03+8+.01+15+1<\alpha$. The cost at $\delta=0$
+is nonpositive.
+Take the counting measure $\nu$ of the $N$ centers in a ball of
+radius $R$ under the exact rule. On this finite packing the left
+side of the energy inequality uses each center as origin. Hence
+$\iint F(x-y)\,d\nu(x)d\nu(y)\le NG(0)/16$. Use Cauchy--Schwarz
+for this positive semidefinite kernel with the volume measure of
+the concentric ball of radius $R+\sqrt R$. The mixed integral is
+$N(G(0)+o(1))$ uniformly by rapid decay, and the volume self-integral
+is $\vol(B_{R+\sqrt R})(G(0)+o(1))$ by dominated convergence of the
+normalized overlaps. This gives $\dens(Y)\le1/16$.
+Barnes--Wall attains it, see \cite[Section 1]{ann}. At periodic
+equality, Poisson summation with $G\ge0$ forces every deficit to
+vanish by \eqref{energy}. All distances then have even square by
+\cite[Corollary 2]{ten}, so the classification of \cite{comp} applies.
+
+For clarity we give the precise substitutions in the positive
+tolerance proof of \cite[Section 6]{ann}. Let $b(Y-x)$ be the minimum
+over reference packings of the uniform distance on $B_{20}(x)$
+between their clipped distance functions and that of $Y$, clipped
+at one. The stability assertion for suitable $a,C>0$ is
+\[
+  16\#(Y\cap B_R)+a\int_{B_R} b(Y-x)\,dx
+                \le\vol(B_R)+C(1+R)^{15}
+\]
+on every ball and on a period torus without boundary term.
+
+Use $k=16F/G(0)$ and the signed square root of $\widehat k$ as
+in that proof. The zero set, multiplicities and positivity are the
+same. The positive Laplace transform above squared radius one
+now has a positive linear combination of the two integrands, so
+the same derivative estimates give a Schwartz square root in
+frequency. The normalization is $\widehat k(0)=16$,
+$k(0)=1-4320k(2)-61440k(\sqrt6)$. The fields vanish on every
+reference by Poisson summation at equality. Thus the local volume
+and Fourier estimates of Sections 6.1--6.2 there apply unchanged.
+
+Limits with tolerance tending to zero satisfy the exact rule by
+the strict cutoff. The same bump supported on $(1.9,2.2)$ around
+the contact length isolates all contacts in the limit. The resulting
+deficit $\ell_Y$ is uniformly nonnegative for sufficiently small
+tolerance by compactness, since 4321 points surviving in that
+annulus would all be contacts in the limit. Choose the smoothing
+scale $H_0$ so $e^{5/H_0}<\lambda$. In Section 6.3 there the limiting
+measure satisfies \eqref{transport} by reversal on $|v|<5$.
+Use \eqref{energy} multiplied by $16/G(0)$ for this measure, giving
+the estimate there for the weighted sum of $(k*\mu_Y)(x)-1$ with
+coefficient $16/G(0)$ in place of $.17k(2)$ on the negative
+weighted deficit. This passage uses continuity of $k*\mu_Y$ and
+$\ell_Y$ on pointed configurations. In Section 6.4 the only
+further implication required is that if all deficits vanish in
+the limit, every squared distance is even. This is precisely
+\cite[Corollary 2]{ten}. The compactness argument for a local gain,
+the absorption of boundary errors, gluing and passage from tori
+to arbitrary balls now give the stated estimate and classification.
+This finishes Theorem~\ref{main} subject to the following computations.
+
+\section{Arithmetic verification}\label{arith}
+
+All decimal constants in inequalities are exact. Table~\ref{captable}
+and Table~\ref{flow} are reproduced in \code{caps.json} and
+\code{flow.json}. Along with the earlier polynomials of \cite{ann,six}
+these are the only stored input data for the checks. The four scripts
+\code{contacts.py}, \code{caps.py}, \code{flow.py}, \code{fourier.py}
+use rational arithmetic and Arb via \code{python-flint} 0.9.0. The
+corresponding files ending in \code{\_cross.py} use only the Python
+standard library. Run without optimization so assertions are enabled.
+
+\subsection{Polynomial tests}
+For Section 2 expand in $Z_j$ by the recurrence. For the separation
+test on $[1/4,.84]$ use the two polynomials
+\[
+ I=4090 a_0-2f_0(r/2),\qquad
+ I^2-4090\cdot230\sum_{j=1}^6 a_j^2/b_j .
+\]
+They are polynomials in $r$ by parity. Both are positive at the
+endpoints with no intervening real roots by Sturm's theorem. For
+$r<1/4$ use the corresponding scalar comparisons. The same Sturm
+test works for $Z_5-.38Z_3+.034$ in the scaled variable, and
+$-f_*(x)/(-x-2)$ on $[-3,-2]$ and $f_*(-4)(-3-x)-f_*(x)$ on
+$[-3.58,-3]$. Reconstruct $f,g,h$ by the linear equations of
+\cite[Section 3]{six} and test the modified diagonal entries and
+determinants directly. The second verification uses Bernstein
+coefficients as in \cite[Section 6]{six}. For the cap columns the
+first uses Bernstein coefficients after bisection into 12, 16 and
+17 final intervals, respectively. The other uses Sturm counts.
+
+\subsection{Vertical integrals}
+
+Use $y=e^{-\pi/(4t)}$ for $0<t\le1/2$. By inversion of $2-1/w$
+at $w=1/2+it$, as in \cite[Section 2.4]{ann},
+\[
+ (-1)^k K_k(t)=64 t^6\sum_{j\ {\rm odd}}
+                          (-1)^{1+k+(j-1)/2} c_j y^j .
+\]
+For $t\ge1/2$ use $y=e^{-\pi t}$. We have
+\[
+ (-1)^k K_k(t)y^p=
+ \sum_{j\ {\rm odd}}(-1)^{k+(j+1)/2} c_j y^{j+p}
+             +\pi\sum_{j\ {\rm even}}(-1)^{j/2} d_j y^j .
+\]
+In each case $y<\rho=.208$. On $|q|=.3$, the bounds of
+\cite[Section 2.4]{ann} give
+\[
+ .00038<|b|,|c|<12,\qquad 3<|a|<8,\qquad|\log(c/b)|<16.
+\]
+Thus $|x|\le16$, $|P_k(x)|\le260$, $|R_k(x)|\le3$ and
+$|C_k|,|D_k|<10^{12}$. Both series are analytic in the disk by
+the cusp cancellations and Jacobi products. Cauchy's bound gives
+\[
+ \sum_{j\ge208} j\max(|c_j|,|d_j|)\rho^{j-5}
+ \le10^{12}\rho^{-5}\sum_{j\ge208}j(\rho/.3)^j
+ <10^{-13}=:\tau .
+\]
+Use rational series through degree 207, retaining six additional
+terms before division by the factor of order $p$. In both cases
+the first term of $C_k$ occurs at $p-1$ and
+\[
+ -(p-1)c_{p-1}>\tau+\sum_{j=p}^{207}j|c_j|\rho^{j-p+1}.
+\]
+Thus for $0<t\le1/2$ the signed kernel is positive and increasing,
+by dominance of the first term after differentiation in $y$ and
+multiplication by $64t^6$. For $k=2$ absolute summation with these
+tail bounds gives $|K_2|\le260 t^6 y^5$ in the first range and
+$|K_2|\le.0001 y^{-6}$ in the second.
+
+For $s=d^2\ge36$ use these bounds and the corresponding ones
+$188 t^6 y^3$ and $.00075 y^{-4}$ of \cite[Section 2.4]{ann}.
+For clarity, with $a=p-1$, $h=\sqrt a/(2d)$ define
+\[
+ I_n=\frac{e^{-\pi\sqrt a d}}d\,h^n
+      \sum_{j=0}^n\frac{(n+j)!}{j!(n-j)!(2\pi\sqrt a d)^j}.
+\]
+Integrating as there, for $(c,e)=(188,.00075)$ or $(260,.0001)$
+respectively we get
+\[
+ A_k(s)\le\frac{2M_k}{\pi}\left(
+   \frac c2(h^{-1/2}I_7+h^{1/2} I_6)
+   + e\,\frac{\exp(-\pi(s-p)/2)}{\pi(s-p)}\right).
+\]
+After division by $H(s)$ the bound decreases for $d\ge6$ since
+$\pi\sqrt a>5.44$ and $\pi d>5.44+7.5/d$. At $d=6$ the bounds
+for $.71 A_1/H$ and $A_2/H$ are below $.456$ and $.076$,
+respectively. Their difference in absolute value is at most the
+larger bound.
+
+For $12\le s\le36$ use grid spacing $h=1/16$, extending by one
+node at either end. Enclose each $A_k$ at these nodes. On
+$0\le t\le1/2$ take 32768 equal subintervals. For the upper sum
+use the signed kernel at the right and the exponential at the left
+endpoint, reversing for the lower sum. The series error in the
+kernel is at most $64t^6\tau y^{p-1}$. On $t\ge1/2$ integrate the
+second series termwise, with error at most $5\tau$ before removing
+the factor $y^p$.
+
+The function $\log A_k$ is convex by H\"older's inequality.
+It lies below its chord on each grid interval and above the two
+adjacent secants extended to that interval. Thus the loss below the
+chord is bounded by half the larger of the endpoint second
+differences. Indeed at fractional position $u$ use the lesser of
+$u$ times the left difference and $(1-u)$ times the right one.
+As $0<(\log H)''\le1/16$ here, the upper bound for
+$\log(A_k/H)$ needs an addition of only $h^2/128$ to its chord.
+Evaluate the resulting intervals with \eqref{amp} on 32 equal
+subintervals per grid interval. The minimum slack in $r_i$
+exceeds $.014$ and the upper coefficient above 16 is below $.419$.
+This proves \eqref{env}.
+
+The other check forms $\theta_2^4$ directly and uses
+$\log(c/b)=-16\sum_{j>0,\ j\ {\rm odd}}q^j/(j(1-q^{2j}))$.
+It uses ordinary convexity of $A_k$ with upper chords and lower
+secant extensions, spacing $1/32$ up to 16 and $1/8$ thereafter,
+with 64 subdivisions of each interval. Elementary functions use
+outward rounding in units of $2^{-192}$, integer square roots,
+the alternating series for sine, Machin's identity for $\pi$ and
+80 squarings starting with $1-x\le e^{-x}\le1/(1+x)$ on $[0,1]$.
+The upper coefficient on $[16,36]$ is below $.422$.
+
+\subsection{Reflection tests}
+For \eqref{far} bisect the rectangle $[12,16]\times[16,36]$ in
+$s,m'$ and include both summands in \eqref{in} throughout.
+Each projection increases with $m'$ and decreases with $s$ by
+differentiation, while the ratios of $H$ move in the opposite
+directions. Use monotonicity of $W$ and bound each factor at its
+corresponding corner. Bisecting the longer interval, choosing the
+second in a tie, takes 1758 final boxes. Independently take
+$v=(2,0,\ldots,0)$ and $y_1=u/2$, so $v\cdot y=u$. For $m'\ge16$
+use $-8\le u\le2$. Now the old projections are
+$(4j-u)/\sqrt{s+4j^2-2ju}$. Bound numerator and denominator separately
+with the old squared distance at least 16. This takes 2338 boxes.
+
+For the other comparisons $z_m(s)$ increases with $s$. Bound
+the endpoints outward by rational numbers and use Bernstein
+coefficients on the indicated projection intervals, subdividing
+as needed. For \eqref{isolated} include only the second term and
+use the same corner bounds on 256 equal parts of each $I_i$.
+For \eqref{risk} calculate $b_j$ by triangular elimination and
+bound $\lambda_j$ below by the least Bernstein coefficient.
+With $R=3.45$, $d=\sqrt{s}$, $a=(2-(R-d)^2)/(2Rd)$ we use
+\[
+ B(s)\ge \frac{2^{20}\sqrt2\,Rd}{\pi\binom{14}7}
+   a^{17/2}\sum_{j=0}^3
+   \frac{\binom{13/2}j(-a/2)^j}{(15/2+j)(17/2+j)} .
+\]
+This follows from the cubic Taylor lower bound on
+$(1-u/2)^{13/2}$ in the spherical integral of \cite[Section 3]{short}.
+Enclose this lower bound on the same 256 parts using Arb.
+The second check uses Sturm's theorem in the projection variable,
+orthogonal projection to find $b_j$, and 128 equal parts for the
+remaining single variable comparisons. In particular it uses both
+endpoints for bounding the signed product in \eqref{pair}.
+This completes the arithmetic proof.
+\clearpage
+\begin{table}[!ht]
+\centering
+\caption{Coefficients for the three estimates in \Sec{cap}.
+Blank entries vanish.}\label{captable}
+\small\begin{tabular}{rrrr}
+\toprule
+$i$ & $j=6$ & $j=8$ & $j=10$ \\
+\midrule
+0 & 10000 & 10000 & 10000 \\
+1 & 137151 & 151934 & 155218 \\
+2 & 912376 & 1080417 & 1139132 \\
+3 & 4176956 & 5316360 & 5951506 \\
+4 & 14150125 & 19803638 & 23079193 \\
+5 & 38583318 & 60585988 & 76040995 \\
+6 & 83866070 & 154829932 & 206582740 \\
+7 & 152273332 & 341283837 & 504886774 \\
+8 & 217831022 & 649006860 & 1058310983 \\
+9 & 252714562 & 1080851565 & 2042494422 \\
+10 & 200334178 & 1556357714 & 3428028521 \\
+11 & 111419875 & 1941605377 & 5342579057 \\
+12 & 0 & 2023004257 & 7208780869 \\
+13 & 0 & 1738134720 & 9001059262 \\
+14 & 0 & 1092644189 & 9450466588 \\
+15 & 39953583 & 473785967 & 8990636757 \\
+16 &  & 0 & 6593305596 \\
+17 &  & 0 & 4041605212 \\
+18 &  & 0 & 1260874388 \\
+19 &  & 142369542 & 0 \\
+20 &  &  & 0 \\
+21 &  &  & 550547337 \\
+22 &  &  & 1479984177 \\
+23 &  &  & 1011418630 \\
+24 &  &  & 856812884 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{comp} \emph{A modular Fourier bound for sphere packing in
+dimension 16 with forbidden distances}, companion draft,
+\code{modular.pdf}.
+\bibitem{ann} \emph{Two diameters in dimension sixteen}, revised
+companion draft, \code{annulus/annulus.pdf}.
+\bibitem{short} \emph{Five short distances in dimension sixteen},
+revised companion draft, \code{annulus/short/short.pdf}.
+\bibitem{six} \emph{Two short shells in dimension sixteen}, companion
+draft, \code{annulus/six/six.pdf}.
+\bibitem{ten} \emph{Integrality at squared distance ten}, companion
+draft, \code{annulus/ten/ten.pdf}.
+\end{thebibliography}
+
+\clearpage
+\begin{table}[!ht]
+\centering
+\caption{Signed Fourier and projection bounds on $I_i=[l/32,h/32]$.
+Columns three and four are $10^3r_i$ and $10^9d_i$. Columns five to
+twelve are $10^4p_{ij}$ for $j=0,\ldots,7$. Rows are ordered in
+pairs exchanged by $s\mapsto28-s$.}\label{flow}
+\vspace{10pt}
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.43}
+\footnotesize
+\begin{tabular}{@{}rrrrrrrrrrrr@{}}
+\toprule
+$l$ & $h$ & $r$ & $d$ & $p_0$ & $p_1$ & $p_2$ & $p_3$ & $p_4$ & $p_5$ & $p_6$ & $p_7$ \\
+\midrule
+$448$ & $449$ & $151$ & $2330$ & $1760$ & $94592$ & $434335$ & $1780861$ & $3487347$ & $7410920$ & $6444238$ & $8097740$ \\
+$447$ & $448$ & $27$ & $1833$ & $517$ & $78915$ & $363662$ & $1525300$ & $2994437$ & $6480735$ & $5656282$ & $7228820$ \\
+\midrule
+$449$ & $450$ & $271$ & $2809$ & $2963$ & $110639$ & $507476$ & $2045707$ & $3996489$ & $8407791$ & $7330658$ & $9090400$ \\
+$446$ & $447$ & $-98$ & $1331$ & $-735$ & $62012$ & $290185$ & $1252998$ & $2484470$ & $5454663$ & $4793490$ & $6155123$ \\
+\midrule
+$450$ & $451$ & $388$ & $3276$ & $4137$ & $127275$ & $579533$ & $2320595$ & $4508582$ & $9469431$ & $8216864$ & $10229776$ \\
+$445$ & $446$ & $-226$ & $815$ & $-2017$ & $46105$ & $218823$ & $998679$ & $1995285$ & $4538212$ & $4012585$ & $5297186$ \\
+\midrule
+$451$ & $452$ & $502$ & $3729$ & $5280$ & $141385$ & $648652$ & $2552073$ & $5010312$ & $10299731$ & $9033251$ & $10963779$ \\
+$444$ & $445$ & $-356$ & $288$ & $-3318$ & $29636$ & $142998$ & $738775$ & $1476932$ & $3592085$ & $3131546$ & $4369708$ \\
+\midrule
+$452$ & $454$ & $718$ & $4732$ & $7449$ & $170360$ & $783332$ & $3045962$ & $5977743$ & $12159961$ & $10675017$ & $12738630$ \\
+$442$ & $444$ & $-488$ & $-239$ & $-4639$ & $13612$ & $72186$ & $489568$ & $1004564$ & $2708808$ & $2388070$ & $3542977$ \\
+\midrule
+$454$ & $456$ & $919$ & $5557$ & $9468$ & $198929$ & $911979$ & $3540266$ & $6928299$ & $14066883$ & $12280215$ & $14659372$ \\
+$440$ & $442$ & $-756$ & $-1289$ & $-7320$ & $-19822$ & $-75113$ & $-32165$ & $19599$ & $827866$ & $785700$ & $1706224$ \\
+\midrule
+$456$ & $458$ & $1103$ & $6315$ & $11319$ & $227170$ & $1040143$ & $4037594$ & $7879941$ & $16056861$ & $14023291$ & $16779017$ \\
+$438$ & $440$ & $-1028$ & $-2329$ & $-10038$ & $-53062$ & $-221355$ & $-543335$ & $-948653$ & $-990710$ & $-766318$ & $-48818$ \\
+\midrule
+$458$ & $460$ & $1269$ & $7007$ & $12988$ & $251665$ & $1158804$ & $4474427$ & $8805567$ & $17763912$ & $15634376$ & $18488749$ \\
+$436$ & $438$ & $-1301$ & $-3487$ & $-12767$ & $-24106$ & $-72823$ & $561591$ & $1278695$ & $5295686$ & $4689615$ & $8438481$ \\
+\midrule
+$460$ & $464$ & $1542$ & $8693$ & $15741$ & $298003$ & $1371967$ & $5345298$ & $10491285$ & $21356777$ & $18731329$ & $22331034$ \\
+$432$ & $436$ & $-1571$ & $-5168$ & $-15230$ & $247557$ & $1220112$ & $7865437$ & $15732047$ & $42625573$ & $37142211$ & $56480674$ \\
+\midrule
+$464$ & $472$ & $1847$ & $11648$ & $18832$ & $365008$ & $1698723$ & $6740619$ & $13326919$ & $27456095$ & $24261789$ & $29057560$ \\
+$424$ & $432$ & $-2096$ & $-9534$ & $-20429$ & $223698$ & $1214421$ & $8170753$ & $16956195$ & $45417499$ & $40615173$ & $59544415$ \\
+\midrule
+$472$ & $480$ & $1880$ & $12964$ & $19172$ & $374796$ & $1965221$ & $7492734$ & $16067805$ & $29955843$ & $28605099$ & $27654482$ \\
+$416$ & $424$ & $-2994$ & $-12723$ & $-29680$ & $-143376$ & $-356089$ & $81054$ & $1980013$ & $6435644$ & $8616397$ & $8825173$ \\
+\midrule
+$480$ & $488$ & $1839$ & $13726$ & $18795$ & $415606$ & $2191170$ & $8674912$ & $18616527$ & $36055607$ & $34422846$ & $35030202$ \\
+$408$ & $416$ & $-3538$ & $-13485$ & $-35126$ & $-113765$ & $-470363$ & $282998$ & $1015393$ & $4666114$ & $5593769$ & $1272022$ \\
+\midrule
+$488$ & $496$ & $1565$ & $13678$ & $16076$ & $433899$ & $2280264$ & $9476758$ & $20242004$ & $41058591$ & $38910969$ & $42352790$ \\
+$400$ & $408$ & $-2977$ & $-13437$ & $-29517$ & $-107665$ & $-374060$ & $142283$ & $756056$ & $3364375$ & $3388829$ & $346089$ \\
+\midrule
+$496$ & $504$ & $1109$ & $13172$ & $11532$ & $438579$ & $2262835$ & $10037334$ & $21164488$ & $45468216$ & $42295266$ & $50224292$ \\
+$392$ & $400$ & $-1750$ & $-12931$ & $-17252$ & $-63603$ & $-56133$ & $541180$ & $2226585$ & $4886565$ & $5697760$ & $4368240$ \\
+\midrule
+$504$ & $512$ & $565$ & $12707$ & $6113$ & $441045$ & $2228437$ & $10596925$ & $21983185$ & $50072231$ & $45715041$ & $58637430$ \\
+$384$ & $392$ & $28$ & $-12466$ & $646$ & $148062$ & $887260$ & $3807040$ & $8621593$ & $16917728$ & $16628902$ & $16424306$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent An example of the pairing is $s=14+1/64$ in the first
+row. The price for $m'=10$ is at most $2330\cdot10^{-9}$.
+The other squared distance $14-1/64$ is in the second row, with
+upper price $1833\cdot10^{-9}$. The average is below
+$2250\cdot10^{-9}$. In the last two rows the prices differ in sign,
+and bounding the contributions separately by their absolute values
+would lose the estimate.
+
+\end{document}

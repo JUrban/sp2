@@ -1,0 +1,574 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Parity classes for three layers in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THREE LAYERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\Sph}{\mathcal S}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Prp}[1]{Proposition~\ref{#1}}
+\newcommand{\sh}{\mathrm{sh}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Parity classes for three layers in dimension sixteen\par}
+\vspace{7pt}
+{\large Sphere packing bounds for two translates and for three in progression\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}COMPUTER-ASSISTED RESEARCH DRAFT\quad / \quad FOR INDEPENDENT REVIEW}
+\end{center}
+\begin{abstract}
+Let $L$ be a full lattice in $\R^{16}$ and $t\notin L$. We bound
+the density of $L\cup(t+L)$ in terms of the distance from $2t$ to
+$L$. We apply an angular inequality to vectors in all three cosets,
+including $2t+L$ even when it cannot be added to the packing.
+We group long vectors by parity together with short vectors in the
+same class. A pair of long vectors contributes a compensating term
+from its half-sum and half-difference. This permits positive radial
+values over part of the range where a pointwise test would require
+nonpositivity.
+\end{abstract}
+
+\section{Results}
+
+The balls have radius one. Let $D$ be the covolume of $L$ and
+suppose the minimum distance in $L\cup(t+L)$ is at least two.
+Write $\beta_*=\dist(2t,L)^2/4$ and
+$\Delta_B=\pi^8/(8!\,16)$ for the Barnes--Wall density.
+\begin{theorem}\label{main}
+If $\beta_*\ge\beta$ the density $2\pi^8/(8!\,D)$ of the two
+translates is strictly below the corresponding number in the table.
+\[
+ \begin{array}{crl}
+ \toprule
+ \beta&\text{Upper bound}&\text{Certificate}\\
+ \midrule
+% bound-start
+0.815 & 0.014700983132482 & \code{ap815r.json}\\
+1 & 0.010913173899117 & \code{ap100r.json}\\
+% bound-end
+ \bottomrule
+ \end{array}
+\]
+\end{theorem}
+Both numbers are strictly below $\Delta_B=0.01470816439743\ldots$.
+This leaves open the case of two translates at intermediate values
+of $\beta_*$. Neither result depends on the lattice optimality argument.
+
+\begin{cor}
+If $L$, $t+L$ and $2t+L$ are three distinct cosets forming a packing,
+their union has density less than $0.0163697608486755$.
+\end{cor}
+\begin{proof}
+The distance from $2t$ to $L$ is at least two, so we apply the
+last row to the first two cosets and multiply by $3/2$.
+\end{proof}
+
+\section{Three types of objects}
+
+Use the squared length parameter $s_x=|x|^2/4$. A \emph{line}
+means one pair $\{\pm x\}$ of nonzero vectors. Multiples are
+counted separately. Fix $0<\beta\le1$ with $\beta_*\ge\beta$.
+The objects have types $i$ and minimum parameters $\ell_i$ as follows.
+\[
+\begin{array}{cclc}
+\toprule
+ i&\text{Layer}&\text{Objects}&\ell_i\\\midrule
+ 0&L&\text{lines}&1\\
+ 1&t+L&\text{individual vectors}&1\\
+ 2&2t+L&\text{individual vectors}&\beta\\\bottomrule
+\end{array}
+\]
+Put $B_i=1+\ell_i$. An object is \emph{short} if $s_x<B_i$ and
+\emph{long} otherwise. We count unordered pairs of distinct short
+objects. Write $r=s_x,s=s_y$ for the input parameters and
+$d'=x\cdot y/2$. For input types $i\le j$ the outputs are
+\[
+\begin{array}{c|cc}
+ij&\text{difference, parameter }r+s-d'&\text{sum, parameter }r+s+d'\\\hline
+00&0&0\\
+01&1&1\\
+02&2&2\\
+11&0&2\\
+12&1&\text{unused}\\
+22&0&\text{unused}
+\end{array}
+\]
+Take $y-x$ for a translated difference. Either line representative
+gives the same pair of output objects. For $00$ the two outputs
+are distinct nonzero lines, since equality up to sign would force a
+zero input. Wherever both outputs are used, at most one is short.
+Indeed $2(r+s)$ is at least the sum of the two short thresholds.
+
+\subsection{The four triangles}
+
+If an output in the table is short, the input pair belongs to a
+triangle on three short objects. The three pairs of a triangle will
+be called its wedges. We use letters $x,y,z$ for its objects, with
+line signs chosen as needed. The last three columns give the types
+of the \emph{long} output at each wedge, in order of the object
+omitted. A dash means no such output is used.
+\[
+\begin{array}{c|c|ccc}
+\text{Types of }x,y,z &\text{Equation}&x&y&z\\\hline
+000&x-y=z&0&0&0\\
+110&x-y=z&1&1&2\\
+220&x-y=z&2&2&-\\
+112&x+y=z&-&-&0
+\end{array}
+\]
+For $000$, a pair giving a short line yields three distinct lines
+since a double cannot be short. Each pair recovers the third.
+For types $110,220$, the line of the difference and either translated
+input give the other translated input as a short output. Conversely
+a line and a translated input giving a short output recover just such
+a triangle. For $112$, the sum of the two type-one objects is the
+type-two object and subtracting either summand gives the other.
+The summands cannot coincide, since a double would have parameter
+at least four. Thus the triangles partition all pairs having a
+short output in the table. Call the other pairs \emph{residual}.
+
+\subsection{The parity classes}
+
+Write $N=2^{16}-1$. The class of an object $v$ of type $i$ is the
+pair
+\[
+              \big(i\bmod 2,\ v-it\bmod 2L\big).
+\]
+For a line this is independent of its sign. We call the first
+coordinate the family. For any two different objects in one class,
+consider their half-sum and half-difference. The types of these
+two new objects and the resulting lower bound for the sum of the
+original squared parameters are
+\[
+ \begin{array}{c|c|c}
+ \text{Original types}&\text{Half combinations}&\text{Lower bound}\\\hline
+ 00&00&4\\
+ 11&01&4\\
+ 02&11&4\\
+ 22&02&2+2\beta
+ \end{array}
+\]
+For types $02$ use $(v_2\pm v_0)/2$. For types $11,22$ use a line
+for the half-difference. Membership follows by reducing modulo $2L$.
+There are no zero objects, and when the two new types agree they
+are distinct since both originals are nonzero. The sum of the two
+new parameters is half the sum of the original parameters, proving
+the last column.
+
+In particular each class has at most one short object. The zero
+class in family zero contains only parameters at least four, since
+halving gives a nonzero lattice vector or an element of $t+L$.
+Thus we will use $N$ classes in family zero and $N+1$ in family one.
+
+Fix $0<\tau<7/8$. Call a long object \emph{active} if its parameter
+is less than $B_i+\tau$. For two objects in one class, both short
+or active, both half combinations are short. Indeed the sum of
+their parameters exceeds the sum of their minima by less than
+$\tau$, by the table and the upper bounds on the original parameters.
+\begin{lemma}\label{once}
+Mark the long outputs in the triangle table. No object receives
+two marks. In any class with a short object each active object is
+marked. Every pair of active objects in one class is the pair of
+outputs of a unique residual pair, and different such pairs of
+outputs use different residual pairs.
+\end{lemma}
+\begin{proof}
+Whenever there are two outputs they have the same class. The long
+output at a wedge therefore determines the missing short object.
+Taking the two half combinations recovers the inputs, up to line
+signs and order, as in the table. Conversely a short and an active
+object give two short inputs by the preceding observation. Their
+wedge marks the active object. In the case of two active objects,
+the two short inputs have only long outputs, hence form a residual
+pair. The output table and half combinations are inverse operations
+on these unordered pairs.
+\end{proof}
+\section{An inequality for the three layers}
+Write $N=65535$. We also use $N$ as a scaling factor. The data in a
+certificate consist of three real polynomials $P_i$ given in the
+normalized Laguerre basis, and a list of real symmetric positive
+semidefinite matrices $G_j$, $0\le j\le 2p$. Write
+\[
+ P_i(u)=\sum_{\ell=0}^d z_{i\ell}\frac{L_\ell^7(u)}{\binom{\ell+7}{7}},
+ \qquad
+ Q_i(u)=\sum_{\ell=0}^d (-1)^\ell z_{i\ell}
+    \frac{L_\ell^7(u)}{\binom{\ell+7}{7}},
+ \qquad S=\sum_{i=0}^2 Q_i(0).
+\]
+Set $f_i(x)=e^{-8s_x}P_i(16s_x)$ and define the radial terms by
+\[
+  H_0(s)=2N e^{-8s}P_0(16s),\qquad
+  H_i(s)=N e^{-8s}P_i(16s)\quad (i=1,2).
+\]
+Require $S>0$ and
+\begin{equation}\label{dual}
+ Q_0(u)+cQ_1(u)+(2c^2-1)Q_2(u)\ge0
+       \qquad(u\ge0,\ -1\le c\le1).
+\end{equation}
+\subsection{The angular terms}
+Use $U_j(t)=C_j^7(t)/C_j^7(1)$, the normalized Gegenbauer polynomials
+for the unit sphere in $\R^{16}$. Write
+\[
+ V_i(s)=(B_i-s)\big(T_0(v),\ldots,T_{k-1}(v)\big)^\top,\qquad
+ v=2(s-\ell_i)-1,\qquad T_m(\cos\theta)=\cos(m\theta).
+\]
+At even degree $j$ the matrix has three groups of $k$ indices, in
+order of types zero, one and two. At degree zero it has one extra
+initial row and column, with initial entry $g$ and remaining first
+row $(c_0^\top,c_1^\top,c_2^\top)$. At odd degrees the matrix has
+only the two groups for types one and two. Write $G_j^{il}$ for
+the block with row type $i$ and column type $l$, and use zero for
+absent blocks. For the two short parameter intervals put
+\[
+ K_{il}(r,s,d')=
+  \sum_{j=0}^{2p} (rs)^{(j\bmod 2)/2}
+  V_i(r)^\top G_j^{il} V_l(s)\,
+  U_j\left(\frac{d'}{2\sqrt{rs}}\right).
+\]
+A line sign makes no difference to the value. Write $K^*_{il}$
+for the same expression with the factors $B_i-r,B_l-s$ omitted.
+Define
+\[
+ D_i(s)=c_i^\top V_i(s)+\tfrac12 K_{ii}(s,s,2s),
+ \qquad J_i(s)=H_i(s)+D_i(s).
+\]
+
+\subsection{The class inequalities}
+For each family $e=0,1$ choose nonnegative $b_e,\gamma_e$.
+For each type $i$ choose a nonnegative $h_i$ and a nonnegative
+function $w_i$ on short arguments vanishing on $s\le B_i-\tau$.
+For long arguments put
+\[
+              \rho_i(s)=\max\{0,1-(s-B_i)/\tau\}^2.
+\]
+We require the following for $e=i\bmod 2$ and every integer $m\ge0$.
+\begin{align}
+ H_i(s)&\le h_i\rho_i(s)&& (s\ge B_i),\label{long}\\
+ m h_i-\tbinom m2\gamma_e&\le b_e,\label{bare}\\
+ J_i(s)+m w_i(s)-\tbinom m2\gamma_e&\le b_e
+                          &&(\ell_i\le s<B_i).\label{single}
+\end{align}
+
+\subsection{The pair inequalities}
+At a triangle wedge with inputs of types $i,l$ and parameters
+$r,s$, let $a$ be the missing short parameter, of type $v$.
+Use $d'=r+s-a$ except at the first two objects of $112$, where
+$d'=a-r-s$. If the triangle table gives a long output of
+type $h$, set $z=2(r+s)-a$. We use the expression
+\[
+ K_{il}(r,s,d')+\big[H_h(z)-w_v(a)\rho_h(z)\big],
+\]
+omitting the bracket at a dash. For each of the four triangles
+we require that the sum of these expressions over the three
+wedges be nonpositive.
+
+For a residual pair with parameters $r,s$ of types $i,l$,
+require $K_{il}^*(r,s,d')\le0$ on the following ranges.
+\[
+ \begin{array}{c|cc}
+ il&\text{lower end of }d'&\text{upper end of }d'\\\hline
+ 00,01&0&r+s-2\\
+ 02&0&r+s-1-\beta\\
+ 11&1+\beta-r-s&r+s-2\\
+ 12,22&-2\sqrt{rs}&r+s-2
+ \end{array}
+\]
+These bounds follow from the output table, orienting a line to
+make $d'\ge0$ and using Cauchy--Schwarz in the last row.
+When both outputs are used and active, say of types $v,h$ and
+parameters $a,z$, require also
+\begin{equation}\label{rebate}
+           K_{il}(r,s,d')+\gamma_e\rho_v(a)\rho_h(z)\le0
+          \qquad(e=v\bmod2=h\bmod2).
+\end{equation}
+
+\begin{prop}\label{crit}
+Under these conditions the density of the two translates is at most
+\begin{equation}\label{val}
+  \frac{512}{8! S}\left(P_0(0)+\frac{g}{2N}+b_0+\frac{N+1}{N}b_1\right).
+\end{equation}
+\end{prop}
+\begin{proof}
+With Fourier phase $-2\pi i x\cdot y$, the transform of $f_i$ is
+\[
+ \widehat f_i(y)=(\pi/2)^8 e^{-\pi^2 |y|^2/2} Q_i(\pi^2 |y|^2).
+\]
+The generating series of the unnormalized functions in
+$v$ is $(1-v)^{-8}\exp(-2|x|^2(1+v)/(1-v))$.
+Taking the Gaussian transform and comparing coefficients gives
+the stated formula. Poisson summation on the three layers and
+\eqref{dual}, with $c=\cos(2\pi y\cdot t)$ at $y\in L^*$, give
+\begin{equation}\label{poiss}
+ N P_0(0)+\sum_x H_{i_x}(s_x)
+   =N\sum_{i=0}^2\sum_{v\in L} f_i(v+it)
+   \ \ge\ \frac{N(\pi/2)^8}{D}S.
+\end{equation}
+The first sum runs over the three lists, excluding the origin on
+layer zero. The Gaussian factors justify all sums.
+
+Let $K(x,y)$ be the kernel on two short objects, with their types,
+length parameters and third argument $x\cdot y/2$. By the spherical
+harmonic addition theorem $U_j$ of a cosine is an inner product of
+unit feature vectors. Tensor these with $V_i(s)$ embedded in its type
+block, multiplying by $\sqrt{s}$ at odd degree and omitting type zero
+there. Sum over the short objects and use $G_j$ as the positive
+semidefinite form on the block indices. At degree zero also insert
+one in the extra coordinate. Expanding the resulting sum of
+nonnegative forms gives
+\[
+   0\le g/2+\sum_{x\ {\rm short}}D_{i_x}(s_x)
+                     +\sum_{\{x,y\}}K(x,y),
+\]
+after division by two. The last sum is over unordered pairs of
+distinct short objects.
+
+Add this last right side to the left side of \eqref{poiss}.
+Apply the triangle inequalities, using each marked radial term once
+by \Lem{once}. Use \eqref{rebate} on residual pairs with two active
+outputs and $K_{il}\le0$ on every other residual pair.
+Unmarked inactive long terms are nonpositive by \eqref{long}.
+It remains to bound each class.
+
+If there is a short object of type $i$ and parameter $s$, every
+active object has been marked against it. Index the active objects
+by $\nu$, writing $\rho_\nu$ for their weights.
+By \Lem{once}, all active pairs in the class contribute their
+subtractions in \eqref{rebate}. Thus the terms to bound in this
+class of family $e$ sum to at most
+\[
+          J_i(s)+w_i(s)\sum_\nu\rho_\nu
+                   -\gamma_e\sum_{\nu<\mu}\rho_\nu\rho_\mu.
+\]
+Independently retain each active object with probability $\rho_\nu$.
+The expression is the expectation of the left side of \eqref{single}
+for the resulting count $m$. It is at most $b_e$.
+If there is no short object, no active object has been marked.
+Omit $J_i$ and use the largest $h_i$ in that family in place of
+$w_i$ by \eqref{long}. The same argument with \eqref{bare} gives
+$b_e$ again. The zero class of family zero contains no short or
+active objects, so its contribution is nonpositive.
+
+Summing gives
+\[
+          N(\pi/2)^8 S/D
+        \le N P_0(0)+g/2+N b_0+(N+1)b_1 .
+\]
+This proves \eqref{val}.
+\end{proof}
+\section{Verification of the bounds}\label{verify}
+Read the three rows of \code{z} in order of increasing type, with
+lowest Laguerre degree first. Read \code{G} in order of increasing
+harmonic degree with the block convention above. The array
+\code{add} starts with
+\[
+             b_0,b_1,\gamma_0,\gamma_1,h_0,h_1,h_2
+\]
+followed by three lists of equal length $n$. Divide the entries of
+these arrays by \code{unit}, equal to $10^{18}$. Prepend a zero
+to each list to obtain the Bernstein coefficients of $w_i$ on
+$[B_i-\tau,B_i]$ in increasing order for the variable
+$1+(s-B_i)/\tau$. The omitted part of each $w_i$ is zero.
+The rational fields \code{beta}, \code{cut}, \code{tau} and
+\code{claim} give $\beta,B_2,\tau$ and the decimal upper bound.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The following exact tests check the hypotheses of Proposition~\ref{crit}
+and that \eqref{val} is less than \code{claim}. Both programs include
+these checks. No numerical optimization is needed for verification.
+
+\smallskip\noindent\textbf{Matrices and frequency checks.}
+Test positive leading principal minors for each matrix. Check $S$
+and the ratio using rational arithmetic. For \eqref{dual}, at fixed
+$u$ put
+\[
+  B(v,w)=Q_0(u)+\tfrac12(v+w)Q_1(u)+(2vw-1)Q_2(u).
+\]
+Check $B(-1,-1),B(1,1)$ and $B(v,w)$ for successive knots
+$v,w$ in the uniform subdivision of $[-1,1]$ into \code{nf}
+intervals. Each interior knot value $B(v,v)$ is the average with
+the second argument at its two neighbors. This proves nonnegativity
+throughout each square of two equal knot intervals by bilinear
+interpolation, in particular on the whole diagonal.
+
+\smallskip\noindent\textbf{Single-object checks.}
+Test nonnegativity of \code{add}. To bound the count in
+\eqref{bare}, \eqref{single}, take $M$ given by \code{cap} and
+check $h_i$ and every Bernstein coefficient of $w_i$ are at most
+$M\gamma_e$ for $e=i\bmod2$. The expressions are nonincreasing
+from $m=M$ on. Thus check just $m=0,\ldots,M$, splitting the
+short interval at $B_i-\tau$ and the long ray at $B_i+\tau$.
+On bounded intervals substitute both Taylor polynomials of
+$e^{-8s}$ through degrees 178 and 179, which bracket the
+exponential by Taylor's theorem. For $s\ge B_i+\tau$ remove
+the positive exponential. These tests and the frequency tests
+reduce to polynomial nonnegativity on rays. Translate and rescale
+the ray to $[0,\infty)$ or use a fractional linear change for a
+finite interval. Accept nonnegative power coefficients. Otherwise
+recurse on $X/(2+X)$ and $1+2X$, clearing positive denominators.
+
+\smallskip\noindent\textbf{Residual tests.}
+The odd-degree factor makes $(rs)^p K_{il}$ polynomial. For the
+tests of $K^*_{il}$ multiply by $(rs)^p$ and parametrize each of
+$r,s,d'$ linearly over the indicated interval in that order. For
+types $12,22$ use $\sqrt r,\sqrt s$ as the first two variables,
+enclosing the two intervals outward on a dyadic grid.
+For \eqref{rebate} put $u=a-B_v$, $v'=z-B_h$ and $Z=u+v'$.
+Take $a$ for the difference and $z$ for the sum, allowing both
+signs for line representatives. Then
+\[
+    r+s-\ell_i-\ell_l=(Z-\delta)/2,\qquad
+    \delta=\begin{cases}1-\beta&il=11,\\0&\text{otherwise}.\end{cases}
+\]
+Take $Z$ from $\delta$ to $2\tau$, splitting at $\tau$ if interior.
+Interpolate $u$ from $\max(0,Z-\tau)$ to $\min(Z,\tau)$ and split
+$(Z-\delta)/2$ freely between the two input excesses.
+Then $d'=r+s-a$. Test the negated left side times $(rs)^p$.
+
+For a polynomial on a unit cube, convert powers $X^j$ in each variable
+to the Bernstein coefficients $\binom{i}{j}/\binom{n'}{j}$ for
+$0\le i\le n'$ in degree $n'$. Nonnegative coefficients suffice.
+If needed, subdivide at the midpoint by repeated averaging of
+adjacent coefficients, taking the successive left and right
+endpoints for the two halves.
+
+\smallskip\noindent\textbf{Triangles.}
+Use the cube of the three short intervals including their endpoints.
+Multiply by the product of the three parameters to power $p$.
+Split each axis into sixteen equal intervals and sort their indices
+under all permutations for $000$ and under exchange of the first
+two objects otherwise. This gives $816,2176,2176,2176$ boxes.
+For each available long output the excess over its threshold is
+\[
+                1+2x+2y-z'+\eta,
+\]
+where $x,y,z'$ are the excesses of the inputs and the omitted
+short object over their respective minima. Here $\eta$ is zero
+or $1-\beta$ by the triangle table. Thus when the output is
+active the omitted short parameter is in the final interval of
+length $\tau$. The polynomial formula for $w_i$ there is valid.
+Check on each box that at most one wedge can give an active
+output. If none can, one may discard all radial terms whenever
+the angular sign already suffices. Otherwise include all marked
+radial terms. A successful test without subtracting the nonnegative
+$w_v\rho_h$ suffices. When it is needed, use both polynomials
+on their respective sides of the activation threshold, subdividing
+straddling boxes until resolved.
+
+Use a polynomial upper bound for each radial
+term $H=e^{-8x}F_0(x)$ on its argument interval $[m-h,m+h]$,
+where $h=5/32$. In local coordinates $r,s,a$ vary by $v_i/32$,
+$|v_i|\le1$, about their centers. For any output $x=2(r+s)-a$, put $B=2v_1+2v_2-v_3$. Thus $x=m+B/32$.
+Use permutations for the other two arguments. Set
+$F_{j+1}=(F_j'-8F_j)/(j+1)$. Through order twelve use coefficients
+$e^{-8m}F_j(m)/32^j$ of $B^j$, and add to the constant term
+\[
+ e^{-8(m-h)} h^{13}
+    \sum_\ell\left|[X^\ell]F_{13}(m+hX)\right|.
+\]
+This covers the remainder by Taylor's theorem. For the exponential
+use Taylor bounds through degrees 255 and 256, taking account of
+either sign of each coefficient. If a coefficient is rounded to a
+multiple of $2^{-96}$ add an upper bound on the absolute error
+times $5^j$ to the constant term, rounding the total error upwards.
+
+Check the negated sum by Bernstein subdivision as before,
+using degree $\max(2p+k,12+p,p+n+2)$ in each variable.
+The first program scales each of the angular, radial and price
+contributions separately by $2^{41}$ and rounds down with
+magnitude checked below $2^{60}$. Midpoint averages round down,
+so the lower bounds remain valid. With three contributions
+the sum of two entries or their difference still has magnitude
+below $6\cdot 2^{60}<2^{63}$. The pair-only tests use a common
+positive rescaling and a bound $2^{59}$.
+
+\smallskip\noindent\textbf{Second computation.}
+The other program uses Schur complements for the matrices,
+explicit Gegenbauer coefficients, a positive-exponential bound
+on bounded intervals and an independent count cutoff from the
+largest price divided by $\gamma_e$. It parametrizes the two
+output excesses separately, imposing $u+v'\ge\delta$.
+For the triangles it uses eleven equal intervals per axis, integer
+changes of variables on each box and the reciprocal of a bounded
+positive exponential at the center. All available radial terms
+are included.
+
+\smallskip\noindent\textbf{Results.}
+The terminal box counts for the four triangles, in table order, are
+\[
+\begin{array}{l@{\quad}rrrr@{\qquad}rrrr}
+\toprule
+&\multicolumn{4}{c}{\code{check\_charge.py}}
+&\multicolumn{4}{c}{\code{verify\_charge.py}}\\
+&000&110&220&112&000&110&220&112\\\midrule
+% boxes-start
+\code{ap815r}&1131&2506&2624&2318&553&1120&1118&931\\
+\code{ap100r}&1000&2428&2439&2321&486&1008&974&893\\
+% boxes-end
+\bottomrule
+\end{array}
+\]
+Both tests passed for each certificate. This proves the claimed bounds.
+\end{proof}
+
+From \code{translates/allowance} use Python with NumPy and
+python-flint to run
+\begin{Verbatim}[fontsize=\small]
+python -B replay.py
+\end{Verbatim}
+Keep the surrounding directories in place for shared routines.
+The two implementations were written within the same project.
+Independent review of the mathematics and verifier code is invited.
+\end{document}

@@ -15,10 +15,11 @@ Read the [six-page proof](translates.pdf). Work with minimum distance two and tw
 | 1 | 0.013135459590717 | [full69.json](full69.json) |
 | 1 | 0.011950629893852 | [act1.json](act1.json) |
 | 1 | 0.011414608773013 | [ac100.json](ac100.json) |
+| 1 | 0.011086909386937 | [ac100b.json](ac100b.json) |
 
 The rows with certificate names starting with ac use [angular inequalities on all three layers](third.md), checked by `python -B active.py act1.json` and `python -B active_cross.py act1.json`. Compare [the first result](act1.log) and [the other computation](act1-cross.log).
 
-Thus the union of **three** distinct translates $L,t+L,2t+L$ in a packing has density less than 0.0171219131595195. These conclusions use neither the lattice theorem nor the stability theorem.
+Thus the union of **three** distinct translates $L,t+L,2t+L$ in a packing has density less than 0.0166303640804055. These conclusions use neither the lattice theorem nor the stability theorem.
 
 The files pt91 and full69 use Proposition 5 unchanged and rerun the tests of Section 4 with $k=7$ and $p=6$. The former uses $d=65$ and six frequency intervals. The latter uses $d=69$ and eight frequency intervals. The Bernstein degree for the triangle tests in the first checker is 19. The three original rows remain for replay of the paper.
 
@@ -37,7 +38,7 @@ done
 For the angular extension use the following loop.
 
 ~~~sh
-for f in act1 ac89 ac878 ac875 ac862 ac100
+for f in act1 ac89 ac878 ac875 ac862 ac100 ac100b
 do
     python -B active.py "$f.json" || exit 1
     python -B active_cross.py "$f.json" || exit 1

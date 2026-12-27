@@ -1,0 +1,806 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Rigidity of E8 layers in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}EIGHT-DIMENSIONAL LAYERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sm}{\smallsetminus}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lead}{\mathcal L}
+\newcommand{\Proj}{\operatorname{proj}}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{E_8}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Rigidity of $E_8$ layers in dimension sixteen\par}
+\vspace{10pt}
+{\large From arbitrary placements to finite binary arrays\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad GEOMETRY OF EQUALITY}
+\end{center}
+
+\begin{abstract}
+Above each point of the $E_8$ lattice place a translated and rotated
+copy of $\sqrt2 E_8$ in the perpendicular eight-space. Suppose the
+resulting set in dimension sixteen has minimum distance two. We prove
+that all the layers lie in one common isometric copy of $E_8$ in
+the second factor, and that the placements repeat modulo $2E_8$
+in the first. We classify the resulting packings by finite arrays.
+The key is to average over sets of nine incompatible labels around
+a single base point. Every average is sharp, which forces antipodal
+pairing and leaves two possible multiplicities. We also show that all
+the resulting packings, and a second family built from binary perfect
+codes, have the same shell sizes as Barnes--Wall and spherical
+$7$-designs on every nonempty positive shell. No computer verification
+is required.
+\end{abstract}
+
+\section{Statements}
+
+Put $D_n=\{z\in\Z^n:\sum z_i\in2\Z\}$, $h_n=(1/2,\ldots,1/2)$
+and $E=\E=D_8\cup(h_8+D_8)$. The lattice $E$ has covolume one
+and shortest length $\sqrt2$. Write
+\[
+ V=E/2E,\qquad q(\bar x)=|x|^2/2\bmod 2,\qquad
+ B(\bar x,\bar y)=x\cdot y\bmod 2 .
+\]
+Here $B$ is the polar form of $q$. A \emph{flat} in this paper
+will mean a translate of a four-dimensional subspace on which $q$
+vanishes. Equivalently, it is a set of sixteen elements with
+$q(u+v)=0$ for every pair in the set. We justify this below.
+
+\begin{theorem}\label{main}
+Let
+\[
+ X=\bigcup_{a\in E}\{a\}\times Y_a\subset\R^8\oplus\R^8,
+ \qquad Y_a\text{ isometric to }\sqrt2 E .
+\]
+The following conditions are equivalent.
+\begin{enumerate}
+\item All distances between distinct points of $X$ are at least two.
+\item After one common isometry in the second factor there is a subset
+$\mathcal A\subset V\times V$ with every row and column a flat, such that
+\begin{equation}\label{array}
+ X=\{(a,b)\in E\oplus E:(\bar a,\bar b)\in\mathcal A\}.
+\end{equation}
+\end{enumerate}
+In particular the periods contain $2E\oplus2E$ in these coordinates,
+and every squared distance is even.
+\end{theorem}
+
+No hypothesis is made about how the placements vary from layer to
+layer. If the translation lattice of every $Y_a$ is the same, all rows
+are cosets of one fixed subspace. In that case the rule is simply
+a partition of the base quotient into sixteen flats and a bijection
+from the parts to these sixteen cosets. The flats in the partition
+may have different directions.
+
+\begin{cor}\label{density}
+Consider a packing of unit balls whose center set is the union
+of full layers as above over an arbitrary set $S\subset\R^8$.
+The orientations and shifts may vary independently subject to
+the packing constraint. The upper density is at most
+\[
+ \Delta_B=\frac{\pi^8}{8!\,16}.
+\]
+Among periodic packings in this class, equality holds precisely for
+the packings of Theorem~\ref{main} up to isometry.
+\end{cor}
+
+This is an equality problem suggested by the description of layers
+in Conway and Sloane \cite{CS}. The density estimate for a common
+translation lattice is Salmon's Theorem~16 \cite{Salmon}. His
+certificate uses Viazovska's eight-dimensional function and is
+independent of the shifts. The same projection argument works
+with rotations. The point here is that even the unrestricted choices
+of shifts and orientations on the full base are forced into the
+finite array \eqref{array}. The array also occurs in the classification
+for even squared distances in \cite{mod}. We do not assume those
+distances in Theorem~\ref{main}.
+
+Our second result concerns the geometry around each center. A
+\emph{shell} at $x\in X$ of squared radius $m>0$ is the set
+$\{y-x:y\in X,\ |y-x|^2=m\}$. It is a spherical $7$-design if
+the average of each polynomial of degree at most seven on it equals
+the average on the whole sphere with its uniform probability measure.
+We also use the packings
+\begin{equation}\label{codes}
+ X=(C_0+2\Z^{16})\ \cup\ (h_{16}+C_1+2\Z^{16}),
+\end{equation}
+where $C_i$ are arbitrary sets of 2048 even-weight binary words of
+length sixteen with minimum Hamming distance four. The two codes
+need not be linear or related. Indeed the minimum distance is at least
+two within each half by the code constraint and across halves by the
+sixteen half-integral coordinates. The number of centers per unit
+volume is $4096/2^{16}=1/16$.
+
+\begin{theorem}\label{shells}
+In every packing \eqref{array} or \eqref{codes}, at every center,
+each shell has the size of the corresponding Barnes--Wall shell.
+Each nonempty shell of positive radius is a spherical $7$-design.
+In particular every ball has exactly 4320 contacts.
+\end{theorem}
+
+The equality cases in these statements include nonlattice packings.
+The question whether a denser packing exists outside these classes
+remains open.
+
+\section{Eight-dimensional facts}\label{facts}
+
+The lattice $E$ is even and unimodular by its description above.
+Its roots, the vectors of squared length two, are the 112 signed
+two-coordinate vectors and the 128 all-half sign vectors with an
+even number of minus signs. They generate $E$ since the first group
+generates $D_8$ and the second contains $h_8$. Write $\cS$ for the
+roots. In the graph on $E$ we join points differing by a root.
+Distinct roots are adjacent just when their inner product is one.
+
+\begin{lemma}\label{cover}
+Every point of $\R^8$ is within distance one of $E$. The points at
+distance one, called deep holes, are precisely $x/2$ with
+$\bar x\ne0$ and $q(\bar x)=0$. Around each hole the nearest sites
+form eight orthogonal antipodal pairs.
+\end{lemma}
+\begin{proof}
+Round to the integers and let $a_i$ be the absolute rounding errors,
+$m=\max a_i$. If $\sum a_i\le2$, correcting the parity if needed
+costs at most $1-2m$ in squared distance, giving a total of at most
+$1-2m+\sum a_i^2\le1$. Otherwise use the same argument after
+subtracting $h_8$, when the errors become $1/2-a_i$.
+
+At a point at distance one the displacement vectors to the nearest
+sites positively span the space. Otherwise a nonzero direction
+with all scalar products nonpositive gives a small move increasing
+all the nearest distances, impossible by discreteness and the covering
+bound. The vectors have length one and their pairwise squared
+distances are two or four by evenness. Thus they form the stated
+frame, and the hole is half a lattice point by taking any opposite
+pair. Its doubled vector has nonzero singular class by subtracting
+twice a nearest site. Conversely, for any nonzero singular class
+every representative has squared length at least four.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{density} from Theorem~\ref{main}]
+The covering radius of each layer is $\sqrt2$, by Lemma~\ref{cover}.
+Consequently $S$ has separation at least $\sqrt2$. Viazovska's
+theorem \cite{Via} bounds its upper number density by one. For a
+uniform cube estimate repeat the points of any cube of side $t$
+with period $t+\sqrt2$ in each coordinate. Their number is at most
+$(t+\sqrt2)^8$. In every internal cube of side $t$ the count of
+any one layer is $t^8/16+O((1+t)^7)$ uniformly, by tiling with
+fundamental domains of bounded diameter. Multiplying bounds gives
+the stated density for cubes and hence also balls by subdividing
+into cubes growing more slowly than the radius.
+
+If $X$ is periodic then its periods project to a full-rank group
+of periods of $S$, discrete by separation. The number density of
+$X$ is exactly that of $S$ divided by sixteen. Equality therefore
+forces $S$ to be an isometric copy of $E$ by periodic uniqueness
+in dimension eight \cite{Via,CE}. Theorem~\ref{main} now applies.
+Every array as in that theorem has the required density.
+\end{proof}
+\subsection{Binary geometry of the layers}
+
+The polar form $B$ of $V$ is nondegenerate by unimodularity.
+A subspace on which $q$ vanishes is called totally singular. Its
+dimension is at most four, since it is contained in its own orthogonal
+complement. A set of pairwise singular differences translates into
+such a space by subtracting one member and taking the span. This
+proves the equivalence in the definition of a flat.
+
+There is a totally singular four-space. Label eight positions by
+$v\in\F_2^3$ and put
+\[
+ H_8=\left\{z\in\Z^8:\sum_v z_v=0\bmod2,\quad
+                              \sum_v z_v v=0\text{ in }\F_2^3\right\}.
+\]
+Modulo two the binary code here equals the evaluations of all affine
+linear functions on $\F_2^3$. Indeed such functions satisfy the
+checks, since products of two have even sum, and both spaces have
+dimension four. All weights are divisible by four. Thus
+$2E\subset H_8\subset E$ and $H_8/2E$ is totally singular of
+dimension four.
+
+For clarity, $H_8$ is isometric to $\sqrt2 E$. Pair the coordinates
+at $(0,v),(1,v)$ with $v\in\F_2^2$, and apply the orthogonal
+map $(x,y)\mapsto(x+y,x-y)/\sqrt2$ on each pair.
+If the affine word is constant along each pair, the image, after
+division by $\sqrt2$, is integral with even sum, since the four
+common bits have even sum. Otherwise every pair has opposite bits
+and the image after division is half-integral with even sum, by the
+same calculation on the four first bits. This gives containment
+in $E$ and covolumes give equality.
+
+In a nondegenerate binary quadratic space a nonzero singular $u$
+extends to a pair of singular vectors $u,v$ with $B(u,v)=1$.
+Choose a partner with that pairing and add $u$ to it if necessary.
+Their plane splits off orthogonally. If we start with a totally
+singular space containing $u$, its intersection with the orthogonal
+complement has codimension one in it. Repetition puts our form in
+the coordinates
+\begin{equation}\label{normal}
+ V=\F_2^4\oplus\F_2^4,\qquad q(u,v)=u\cdot v.
+\end{equation}
+In dimension $2j$ the analogous split form has
+$2^{2j-1}+2^{j-1}$ zeros, by counting the two cases for the first
+component. In general the sum of $(-1)^q$ over a nondegenerate space
+of dimension $2j$ has absolute value $2^j$. Square it, substitute
+one variable plus the other, and sum the polar character to see
+this. The sum is multiplicative on orthogonal direct sums. A positive
+sum gives the split form by the successive extraction of singular
+pairs just described. In particular any ordered singular pair of
+polar product one in $V$ has split orthogonal complement. Mapping
+adapted bases to each other proves transitivity on such pairs, and
+on nonzero singular elements.
+
+There are 120 nonsingular elements. These are precisely the 120
+opposite pairs of roots, as distinct root pairs are distinct modulo
+$2E$ by the length bound. Translation by a nonzero $v$ gives exactly
+56 common neighbors of zero and $v$ in the graph on $V$ with
+nonsingular differences as edges. Indeed replacing the two indicators
+by $(1-(-1)^q)/2$ gives $(256-16-16+0)/4=56$ after summing
+their product. The common neighbors of two adjacent points in the
+original graph on $E$ also number 56. For a root $r$, each class
+of a nonsingular neighbor of $\bar r$ that is nonsingular itself
+gives exactly one root $s$ with $r\cdot s=1$, since the scalar
+product is odd and $s\ne\pm r$.
+
+\begin{lemma}\label{lifts}
+The lifts of every flat to $E$ form a translated isometric copy of
+$\sqrt2 E$.
+\end{lemma}
+\begin{proof}
+It suffices to move any totally singular four-space $U$ to
+$H_8/2E$ by isometries induced by orthogonal transformations of $E$.
+If $U,W$ are distinct such spaces, take $w\in W\setminus U$.
+As $U^\perp=U$, there is $u\in U$ with $B(u,w)=1$.
+The nonsingular element $u+w$ is represented by a root $r$.
+Reflection in $r^\perp$ preserves $E$ and reduces to
+$x\mapsto x+B(x,u+w)(u+w)$. It sends $u$ to $w$ and fixes the
+intersection $U\cap W$. Iterating increases the intersection until
+the spaces agree.
+\end{proof}
+
+\subsection{Nine mutually incompatible labels}
+
+Write $D$ for the 135 nonzero singular elements of $V$. We call
+two of them incompatible if their polar product is one. An
+\emph{ovoid} here is a set of nine pairwise incompatible elements
+of $D$.
+
+\begin{lemma}\label{ovoid}
+Ovoids exist. A uniformly chosen ovoid contains a specified element
+$d$ of $D$ with probability $9/135$. Conditional on containing $d$,
+it contains any fixed incompatible $e$ with probability $1/8$.
+\end{lemma}
+\begin{proof}
+On a binary space with basis $b_1,\dots,b_8$, prescribe singular
+basis elements and polar product one off the diagonal. The polar
+matrix is invertible, and a vector of weight $k$ has quadratic
+value $\binom{k}{2}$ modulo two. The zero weights are $0,1,4,5,8$,
+giving 136 zeros. The space therefore has the form \eqref{normal}.
+Take the eight basis elements and their sum. The two probabilities
+follow by the transitivity proved above, since a fixed $d$ has 64
+incompatible elements. For this last count choose $d=(e_1,0)$ in
+\eqref{normal}. The second component has first bit one, and then
+the first component belongs to its orthogonal hyperplane.
+\end{proof}
+
+\section{An exact local alternative}\label{local}
+
+Fix a base point $a$. By an isometry of the second factor arrange
+that $Y_a=A=\sqrt2 E$. For every neighbor $a+r$, $r\in\cS$,
+the minimum internal distance between the layers is at least
+$\sqrt2$. Every point of either layer is therefore a deep hole of
+the other. In particular all their cross distances have even
+squares. Indeed, relative to $A$, a deep hole has the form
+$x/\sqrt2$ with $\bar x\in D$, and translating by $A$ does not
+change the class. The same evenness statement applies to any two
+adjacent layers, by changing coordinates.
+
+Use $(\tfrac12 A)/A=V$ by the above identification. For an internal
+site $z$ of class $d\in D$ put
+\[
+ R_z=\{r\in\cS:z\in Y_{a+r}\}.
+\]
+Two different roots of $R_z$ have nonpositive scalar product by
+separation. For $z,z'$ of incompatible classes, $|z-z'|^2$ is odd.
+Consequently $R_z,R_{z'}$ are disjoint and no root from one is
+adjacent to a root from the other. We used here both the evenness
+within any one fiber and the evenness across adjacent fibers.
+
+We will average over sites of a class. These averages are finite.
+Each neighbor fiber is a translate of a sublattice of $\tfrac12 A$
+of full rank, since all its points are there. The intersection of
+their translation lattices with $A$ has finite index in all of them.
+Use representatives modulo this common period. Each neighbor fiber
+has the same covolume as $A$, and therefore contributes a total of
+one to the sum over $d\in D$ of its occupied fractions in the classes.
+
+\begin{lemma}\label{antipodal}
+For each $d\in D$ the cardinality of $R_z$ is a constant $2m_d$
+over all sites of that class. Moreover $R_z$ is antipodal, and
+\begin{equation}\label{mass}
+ \sum_{d\in D} m_d=120,\qquad
+ m_d+\frac18\sum_{B(d,e)=1,\ e\in D}m_e=8 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take any ovoid and choose a site in each of its nine classes.
+The corresponding $R_z$ have disjoint union consisting of roots
+with pairwise nonpositive scalar products. Such a set has at most
+sixteen elements, with equality only at eight orthogonal antipodal
+pairs. To see this, normalize to unit vectors with Gram matrix $G$
+of order $n$. Then
+\[
+ n^2/8\le\Tr G^2
+  \le n-\sum_{i\ne j}G_{ij}\le 2n .
+\]
+Equality requires all off-diagonal entries to be zero or minus one
+and the vector sum to vanish, giving the assertion.
+
+Average the union size over ovoids and independent uniform choices
+in the classes. By the preceding covolume observation and
+Lemma~\ref{ovoid}, the average is $240\cdot9/135=16$. Thus
+equality holds for every choice. Varying one site proves constancy
+of the individual sizes. The total and conditional averages give
+\eqref{mass} on dividing by two.
+
+If $r\in R_z$ but $-r\notin R_z$, the other eight classes in
+\emph{every} ovoid through $d$ must supply $-r$ for every choice
+of their sites. In each such ovoid at least one of those classes
+must therefore lie entirely in $Y_{a-r}$. A whole class exhausts
+that fiber, since the two translates have the same covolume.
+It must then be the same class in every ovoid through $d$,
+contradicting Lemma~\ref{ovoid}. This proves antipodality.
+\end{proof}
+
+It follows already that $Y_{a+r}=Y_{a-r}$. Since $a$ was arbitrary
+and roots generate $E$, the layer placements are periodic modulo $2E$.
+\begin{lemma}\label{two}
+At the base point $a$ precisely one of the following descriptions
+holds.
+\begin{enumerate}
+\item All $m_d$ are zero or one. The 120 neighboring root lines
+occupy 120 distinct whole classes, one class per line.
+\item The supported labels are the fifteen nonzero points of a
+totally singular four-space, with $m_d=8$ on that support.
+Together with $Y_a$ the neighboring layers fill an isometric
+copy $\Omega_a$ of $E$. Each site in $\Omega_a\setminus Y_a$
+occurs above eight orthogonal root lines with both signs.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $T_d$ be the set of all root lines in $R_z$ as $z$ ranges over
+the class $d$. For incompatible $d,e$ the sets $T_d,T_e$ are disjoint
+and mutually orthogonal, since both signs occur and adjacency is
+forbidden. The total $\sum_{B(d,e)=1}m_e$ is bounded by the number
+of root lines orthogonal to all lines in $T_d$. Indeed it counts
+each such line by its occupied fractions over those classes, summing
+to at most one per line.
+
+Suppose $m=m_d\ge2$ and take $m$ orthogonal lines from one $R_z$.
+Their reductions in $V$ are distinct nonsingular elements spanning
+a subspace of dimension $j$ on which $B$ vanishes. The quadratic
+form is linear and nonzero there, so $m\le2^{j-1}$. On the
+orthogonal complement it is balanced, since translation by any of
+the chosen elements switches its value. This complement contains
+the $m$ elements and all classes contributing to the incompatible
+sum. By \eqref{mass},
+\[
+ 64-7m=m+\sum_{B(d,e)=1,\ e\in D} m_e\ \le\ 2^{7-j}.
+\]
+For $m=2,3,4,5,6,7$ the left sides are $50,43,36,29,22,15$ and
+the upper bounds on the right are $32,16,16,8,8,8$.
+Thus $m=8$.
+
+If $m_d=1$ the incompatible sum is 56. Two distinct root classes
+have at most 36 common orthogonal nonsingular classes. Indeed, if
+the polar product is zero the preceding balanced count gives 32.
+Otherwise the orthogonal complement is nondegenerate of dimension six,
+giving at most $(64+8)/2=36$. Thus $T_d$ is a single line, which
+must occur throughout this class.
+
+Now let $k$ count the labels with $m_d=8$. If $k=0$ we have the first
+case of the lemma. If $k>0$, each of these labels is orthogonal to
+all supported labels by \eqref{mass}. The support has size $120-7k$.
+The orthogonal complement of a single nonzero singular element
+contains only $135-64=71$ labels. Thus $k\ge7$, so the $k$ labels
+span a totally singular space of dimension at least three. In the
+orthogonal complement of such a three-space there are just 23
+labels, by taking a split plane as quotient by the three-space
+itself and counting $8\cdot3-1$ elements. Hence $k\ge14$,
+forcing dimension four. Its orthogonal complement equals itself,
+so $k=15$. The lifts of this space in $\tfrac12 A$ form a copy of
+$E$ by Lemma~\ref{lifts} and scaling. The individual $R_z$ have the
+claimed form by their size.
+\end{proof}
+
+\section{Propagation and the binary obstruction}\label{global}
+
+Suppose the second case of Lemma~\ref{two} holds at $a$.
+For any adjacent $b=a+r$ the internal set $\Omega_a$ satisfies
+\begin{equation}\label{window}
+ \Omega_a=Y_a\cup Y_b\cup
+       \bigcup_{\substack{s\in\cS\\s\cdot r=1}}Y_{a+s}.
+\end{equation}
+Indeed, for any of its sites outside the first two layers the
+sixteen roots of $R_z$ form a frame excluding $\pm r$.
+Thus $\sum_{s\in R_z}(s\cdot r)^2=8$ and every summand is zero
+or one. Exactly four roots have scalar product one, proving
+\eqref{window}. The union on the right is symmetric in the two
+endpoints, since the last 56 layers are their common neighbors.
+
+At $b$ the first case would make $Y_a$ and those 56 common
+neighbors 57 disjoint translates of the same lattice of covolume
+sixteen. Indeed their directions at $b$ belong to distinct root
+lines, since the common neighbors have inner product one with the
+direction toward $a$. They cannot all be contained in $\Omega_a$,
+which has only sixteen times their individual number density.
+Thus the second case holds at $b$ and \eqref{window} gives
+$\Omega_b=\Omega_a$. This argument works in the original coordinates,
+undoing the separate normalizations at each vertex.
+By connectedness the same copy of $E$ contains every fiber.
+
+\begin{lemma}\label{allone}
+The first case of Lemma~\ref{two} cannot hold everywhere.
+\end{lemma}
+\begin{proof}
+In that event the translation lattice of every fiber agrees with
+that of each neighbor, hence with one common $A=\sqrt2 E$ after
+normalization. Starting with $Y_0=A$, all shifts belong to
+$\tfrac12 A$ by addition along paths. Periodicity modulo $2E$
+then gives a map $F:V\to V$. If $q(x+y)=1$, the corresponding base
+classes differ by a root, so
+\[
+ F(x)\ne F(y),\qquad q(F(x)+F(y))=0 .
+\]
+At each $x$ the map is injective on its 120 neighbors by the first
+case of Lemma~\ref{two}. As every pair has a common neighbor,
+$F$ is bijective. Contraposition gives the same implication for
+$F^{-1}$.
+
+At any vertex, the fifteen nonzero singular labels missed by its
+neighbors are pairwise orthogonal. In fact for a missing $d$ the
+sum in \eqref{mass} is 64, so all incompatible labels occur.
+Appending zero gives a totally singular four-space. The same
+assertion holds for $F^{-1}$, since it too defines legal layers.
+Explicitly, assign to each base point the translate of $A$ specified
+by the inverse label. Root steps give deep-hole shifts and all longer
+steps already have length at least two in the base. Bijection
+forces the first case, as before.
+
+Join distinct $x,y$ when both $x+y$ and $F(x)+F(y)$ are singular.
+The fifteen neighbors of any vertex form a clique. Their image
+differences from its image are the missing labels just described,
+and their differences from the vertex itself are the missing ones
+for the inverse. This proves the clique assertion in both coordinates.
+Thus the graph is a union of sixteen cliques of size sixteen.
+
+Embed $x$ as $p_x=(x,F(x))$ in $V\oplus V$ with quadratic form
+$Q=q\oplus q$. Then $Q(p_x+p_y)$ is zero within a clique and one
+between cliques. Fix a clique. Differences within it span a totally
+singular space $U$ of dimension at least four, since it has sixteen
+points. Every such difference is orthogonal to every difference of
+the whole configuration. Indeed the polar product of
+$p_x+p_y$ and $p_z+p_w$ is the sum of the four cross values of $Q$,
+which cancel in pairs when $x,y$ are in the same clique.
+
+Take one representative from each clique and subtract the first.
+Their images in $U^\perp/U$, of dimension at most eight, have
+pairwise differences of quadratic value one. The fifteen nonzero
+images have polar matrix zero on the diagonal and one elsewhere.
+This matrix has rank fourteen over $\F_2$, a contradiction.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+We have proved the existence of a single internal $E$. The translation
+lattice $L$ of a fiber satisfies $L\subset E$ and $2L^*=L$,
+so $2E\subset L$. Its index in $E$ is sixteen. All squared lengths
+in $L$ are multiples of four, hence the fiber modulo $2E$ is a flat.
+This gives the rows in \eqref{array}. A column cannot contain a
+pair of nonsingular difference, since the corresponding classes admit
+a root step and the same internal site would occur at both endpoints.
+Thus each column has at most sixteen elements. The total size forces
+equality in every column, so the columns too are flats.
+
+Conversely, an array as stated has the required layers by
+Lemma~\ref{lifts}. Differences with both components nonzero already
+have squared length at least four. A difference with a zero component
+belongs to the differences of a row or column, so its nonzero squared
+length is a multiple of four. This proves the theorem.
+\end{proof}
+\subsection{An example with changing orientations}
+
+In the coordinates \eqref{normal} partition $V$ by the second
+component $v$. Replace the two parts $v=0,e_1$ by the two parts
+\[
+ v\in\{0,e_1\},\qquad u_1=c\quad(c=0,1).
+\]
+Each part is still a flat. Make this partition in both factors and
+choose any bijection between the sixteen parts. Occupy the product
+of each part with its partner. This gives an array of the theorem.
+The rows now have two distinct directions, and so do the columns.
+It cannot be a lattice translate, because all nonempty parallel
+slices of a lattice translate have the same translation lattice.
+This construction also illustrates why a common internal ambient
+lattice does not force the individual layers to be parallel translates
+of one another.
+
+\section{The geometry of all the shells}\label{geometry}
+
+\subsection{A common example}
+
+We use the Barnes--Wall normalization of \cite{BW,lat}. Label coordinates
+by $\F_2^4$ and let $C$ be the binary code of the affine functions,
+with bits lifted to zero or one. Then
+\[
+ \BW=\sqrt2\bigcup_{c\in C}(D_{16}+c/2).
+\]
+The following orthogonal model will be useful. Write
+\[
+ H=\left\{z\in\Z^{16}:\sum_i z_i=0\bmod2,\quad
+                       \sum_i z_i i=0\text{ in }\F_2^4\right\},
+       \qquad X_*=H\cup(h_{16}+H).
+\]
+Apply $(x,y)\mapsto(x+y,x-y)/\sqrt2$ to the coordinate pairs
+indexed by $(0,v),(1,v)$, $v\in\F_2^3$. For the input
+$\sqrt2(z+c/2)$, put $b(v)=c(0,v)$ and let
+$\delta=c(1,v)+c(0,v)\bmod 2$, independent of $v$.
+The image minus $\delta h_{16}$ has integer pairs
+\[
+ (z_{0v}+z_{1v}+(1-\delta)b(v),\
+   z_{0v}-z_{1v}+\delta(b(v)-1)).
+\]
+The parity sums in these pairs give the affine function
+$b(v)+\delta$ over $\F_2$. The total of the second entries is even
+by $z\in D_{16}$ and the even sum of $b$. Thus the result lies in
+$H$, using the checks for affine functions on three bits.
+Both sets have number density $1/16$, so the containment is equality.
+Here both are lattices, or one can use the common periods obtained
+from the displayed integer formulas.
+
+This exhibits $X_*$ as \eqref{codes}. Splitting along the first bit
+also gives \eqref{array}. In fact each projection of $H$ is $D_8$,
+since the two blocks must each have even sum and the same vector
+sum in $\F_2^3$. Every vector sum is attainable at even weight.
+The fibers in either direction are translates of $H_8$. Adding
+$h_{16}+H$ extends both projections to $E$ and keeps the fibers
+of the same kind. Thus $X_*$ is a common example.
+
+\subsection{An elementary design test}
+
+For a finite nonempty shell in $n=8$ or $16$ coordinates, suppose
+that all monomials of degree at most seven with any odd exponent
+average to zero and that the even monomial averages depend only
+on the unordered list of exponents. Suppose also the shell is
+preserved by an orthogonal transformation applying to disjoint
+blocks of four coordinates the Walsh matrix
+\[
+ \frac12\big((-1)^{u\cdot v}\big)_{u,v\in\F_2^2}.
+\]
+It is a spherical $7$-design. To check this write $M_{42}$ for
+the mean of $x_i^4 x_j^2$, $i\ne j$, and similarly for other
+patterns. Applying the transformation to the fourth power gives
+$16 M_4=4 M_4+36M_{22}$, hence $M_4=3M_{22}$.
+For the mixed sixth moments, take a squared coordinate in another
+block. Its transform has four squared terms of coefficient $1/4$,
+and all cross terms have zero mean against the transformed fourth
+power. Thus $M_{42}=3M_{222}$. The sixth power alone gives
+\[
+ 64M_6=4M_6+180M_{42}+360M_{222},
+ \qquad M_6=15M_{222}.
+\]
+These relations and the constant squared radius determine all
+moments in question by expanding powers of $\sum_i x_i^2$.
+The uniform sphere obeys the same relations.
+
+The test applies to every positive shell of $E$. Coordinate
+permutations and even sign changes give the first two conditions.
+For the Walsh operation, the two block sums of an integer vector
+in $D_8$ have the same parity. The outputs therefore all lie in
+$\Z$ or all in $\Z+1/2$, and their sum is even. The vector $h_8$
+maps to a signed two-coordinate root. This verifies invariance.
+
+The test applies also to $X_*$. Affine permutations of $\F_2^4$
+are transitive on ordered triples of distinct points. Sign changes
+on any set whose indicator word belongs to $H\bmod 2$ preserve $X_*$,
+since they shift $h_{16}$ by a member of $H$. The binary orthogonal
+complement of this code consists of affine words, all nonzero ones
+of weight at least eight. Thus every monomial at issue with a nonempty
+set of odd exponents has a sign change negating it.
+
+For the Walsh operation, group the labels as $(u,v)$ in
+$\F_2^2\oplus\F_2^2$ and transform in $u$.
+Generators of $X_*$ are $h_{16}$, the $2e_i$ and the indicators
+of affine two-planes. Indeed the binary code $H\bmod 2$ consists
+of evaluations of polynomials of degree at most two. These words
+satisfy all five checks since a monomial of degree at most three
+has even sum, and the eleven multilinear monomials of degree at
+most two are independent by evaluation on subsets of size at most
+two. The monomials are themselves sums of plane indicators.
+
+The Walsh operation sends $h_{16}$ to a plane indicator and $2e_i$
+to a signed plane indicator. Consider a plane whose projection to
+$v$ has dimension $j$. For $j=0$ its image is twice a coordinate
+vector. For $j=1$ the fibers over the two projected points are
+parallel affine lines, whose transforms are signed indicators on
+the same two frequencies. This gives a signed plane indicator.
+For $j=2$ the plane is the graph of an affine function $u=f(v)$.
+The output at $(w,v)$ is $(-1)^{w\cdot f(v)}/2$.
+The minus signs form a word of degree at most two, as required.
+This proves invariance and hence the design property of $\BW$.
+
+\subsection{Comparison for the arrays}
+
+We first check a fact about translates of $\sqrt2 E$ by deep holes.
+The shell sizes are the same for all holes, and every positive
+shell has the uniform moments through degree three. To see it
+before rescaling, place a hole at zero and use Lemma~\ref{cover}
+to take the nearest sites to $\pm e_i$. The translation lattice
+contains $D_8$ by differences, and is even and of covolume one.
+The only even index-two extensions of $D_8$ in these coordinates
+are $E$ and its image by changing one sign. Indeed elements of
+$D_8^*$ have all coordinates integral or all half-integral, with
+odd-sum integral vectors excluded by evenness. Up to signs the
+translated set is therefore $e_1+E$, invariant under permutations
+and even sign changes. This proves both assertions.
+
+Fix a center $(a_0,b_0)$ of \eqref{array}. At each $a\in E$
+the internal differences $Y_a-b_0$ form a centered copy of
+$\sqrt2 E$ if $b_0\in Y_a$, and otherwise a deep-hole translate.
+Indeed in the second case the distance to the internal sites is
+at least $\sqrt2$ since both belong to $E$, and covering gives
+the reverse inequality. The set of $a-a_0$ in the first case
+is itself a centered copy of $\sqrt2 E$, by the column condition.
+The same reasoning works interchanging the two factors.
+
+Fix a squared radius $m$ and a monomial of degree at most seven.
+In one of the factors its degree is at most three. Sum first in
+that factor, say the internal one. For each value $s=|a-a_0|^2$
+the inner sum at squared radius $m-s$ depends only on the two
+cases just described, by the low moments and shell counts. This
+also holds at zero by direct evaluation. The remaining sum is a
+linear combination of moments on shells of $E$ and $\sqrt2 E$,
+independent of their orientations by the design property of $E$.
+It follows that the answer is the same as for $X_*$. This includes
+the constant monomial. In particular at $m=4$ we have 240 contacts
+in each factor alone and $240\cdot16$ mixed contacts, giving 4320.
+\subsection{Comparison for the two binary codes}
+
+Translate a center of \eqref{codes} to zero, exchanging the halves
+if necessary. The integer code $C_0$ now contains zero and the
+other code $C_1$ is still even. This follows by subtraction modulo
+two, using the all-one word when changing $-h_{16}$ to $h_{16}$.
+
+For either code $C$ use the binary cube and write
+$\chi_S(x)=(-1)^{\sum_{i\in S}x_i}$. Write
+$\ones_C=\sum_S a_S\chi_S$. Every odd word has exactly one
+neighbor in $C$, by minimum distance and the count
+$2048\cdot16=2^{15}$. Even words have none. Thus the sum of
+$\ones_C$ over the sixteen neighbors of $x$ equals
+$(1-\chi_{[16]}(x))/2$. A character has eigenvalue $16-2|S|$
+for this neighbor sum. Consequently
+\begin{equation}\label{Walsh}
+ a_\varnothing=a_{[16]}=1/32,\qquad
+ a_S=0\quad\text{unless } |S|=0,8,16 .
+\end{equation}
+
+On the half-integral portion, fix all sixteen absolute coordinate
+values. Each choice of signs determines a unique binary word for
+the integer parts, with each sign change toggling one bit.
+The sum of a monomial on these choices is therefore determined by
+the size of $C_1$ if all exponents are even. It is zero if some
+are odd and the total degree is at most seven, by \eqref{Walsh}
+applied to the set of odd exponents.
+
+On the integer portion odd exponents give zero by independent sign
+changes. Consider an even monomial with support $T$ of size at most
+three. For each subset $J\subseteq T$,
+\[
+ \sum_{\substack{|S|=8\\ S\supseteq J}} a_S
+  =2^{-|J|}\sum_{I\subseteq J}(-1)^{|I|}
+     \left(\ones_{C_0}(\ones_I)
+             -\frac{1+(-1)^{|I|}}{32}\right).
+\]
+Here $\ones_I$ denotes the indicator word of $I$.
+This follows by expanding the test $J\subseteq S$ as a product of
+bit indicators and using \eqref{Walsh}. Since $0\in C_0$, the first
+term in parentheses is one for $I=\varnothing$ and zero otherwise
+by the minimum distance. Thus inclusion-exclusion determines the sum
+of $a_S$ for $|S|=8$ and any prescribed intersection $S\cap T$,
+independently of the code. On an integer sphere about zero the sum
+of our monomial times $\chi_S$ of the parity word depends only on
+$|S|$ and $S\cap T$, by permuting the other coordinates. Expanding
+$\ones_{C_0}$ now shows the full moment is the same as for $X_*$.
+
+Together with the array comparison, this proves Theorem~\ref{shells}.
+In particular radial pair counts and all these low moments agree
+even for the nonlattice examples. Any use of such data to prove
+optimality must allow equality for the whole family.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{BW}
+E. S. Barnes and G. E. Wall, \emph{Some extreme forms defined in terms
+of Abelian groups}, J. Austral. Math. Soc. \textbf{1} (1959), 47--63,
+\href{https://doi.org/10.1017/S1446788700025064}{doi:10.1017/S1446788700025064}.
+\bibitem{CE}
+H. Cohn and N. Elkies, \emph{New upper bounds on sphere packings I},
+\arx{math/0110009}.
+\bibitem{CS}
+J. H. Conway and N. J. A. Sloane, \emph{What are all the best sphere
+packings in low dimensions?}, Discrete Comput. Geom. \textbf{13}
+(1995), 383--403,
+\href{https://doi.org/10.1007/BF02574051}{doi:10.1007/BF02574051}.
+\bibitem{Salmon}
+A. Salmon, \emph{Linear programming bounds for fibered sphere packings},
+\arx{2607.25254}.
+\bibitem{Via}
+M. Viazovska, \emph{The sphere packing problem in dimension 8},
+\arx{1603.04246}.
+\bibitem{mod}
+\emph{A modular Fourier bound for sphere packing in dimension 16 with
+forbidden distances}. Companion research draft, \code{modular.pdf}.
+\bibitem{lat}
+\emph{The lattice sphere packing problem in dimension sixteen}.
+Companion research draft, \code{lattice/lattice.pdf}.
+\end{thebibliography}
+\end{document}

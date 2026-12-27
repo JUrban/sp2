@@ -10,6 +10,8 @@ The proof combines [cyclic summation on triangles](cyclic/argument.md) and [roun
 
 ## Sharp results
 
+* **[Rigidity of E8 layers](layers/layers.pdf)** · [Source and example](layers/README.md). Above an $E_8$ base, any arrangement of full rotated and translated $\sqrt2 E_8$ layers with minimum separation two must use a common finer $E_8$ in the second factor and repeat modulo $2E_8$ in both. The proof gives a finite array classification. These packings and the binary-code family in the modular paper have the Barnes–Wall shell counts and spherical 7-designs around every center. The argument requires no computer verification.
+
 * **[Rounding and stability, including vacancies](sparse/sparse.pdf)** · [Source and checks](sparse/README.md). For unit balls the Barnes–Wall bound holds for centers within **0.029** of a lattice of covolume greater than eight. The labelling lattice can have packing minimum below two, the occupied subset can be nonperiodic, and no bound on vacancy fraction is assumed. The proof isolates Barnes–Wall among perfect lattices of minimum length two through covolume **16.11**. For two or three translates in progression it covers displacements of the second or third multiple from the period lattice up to **0.116** or **0.087** respectively.
 
 * **[The first two determinants of even rootless lattices](gauss/mixed/gap.pdf)** · [Source and checks](gauss/mixed/README.md). In rank sixteen the proposed values are **256 and 512**. The first is unique up to isometry. The second is attained by [a two-layer construction](gauss/mixed/construction.md). The argument uses quadratic Gauss sums modulo two and three, orthogonal sections, and counts of roots in extensions.

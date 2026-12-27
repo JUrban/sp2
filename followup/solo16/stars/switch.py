@@ -41,6 +41,22 @@ def affine(f):
     return True
 
 
+def check_scores():
+    counts = Counter((x ^ y, pi[x] ^ pi[y]) for x in F for y in range(x))
+    r = [sum(counts[x, y] ** 2 for y in F) for x in F]
+    c = [sum(counts[x, y] ** 2 for x in F) for y in F]
+    w = [sum(r[a ^ b] * c[pi[a] ^ pi[b]] for b in F) for a in F]
+    assert 14 in r and 14 not in c
+    assert sum(w.count(t) == 1 for t in w) == 11
+    assert r == [0, 12, 12, 14, 12, 16, 12, 10, 16, 20, 10, 12, 16, 16, 14, 12]
+    assert c == [0, 16, 16, 10, 10, 16, 12, 16, 20, 16, 12, 10, 10, 12, 12, 16]
+    assert w == [
+        4 * t
+        for t in [700, 702, 696, 705, 710, 709, 700, 709, 700, 686, 713, 684, 699, 716, 711, 704]
+    ]
+    print("Verified the difference counts and the eleven singleton vertex scores.")
+
+
 def check_graph():
     assert sorted(pi) == list(F)
     assert len(span(16 * t + pi[t] for t in F)) == 256
@@ -116,4 +132,5 @@ def check_switches():
 
 if __name__ == "__main__":
     check_switches()
+    check_scores()
     check_graph()

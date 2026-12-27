@@ -19,7 +19,7 @@ def gh(s):
     return a * sign, -b * sign
 
 
-def mesh(n, dense, factors):
+def mesh(n, dense, factors, lo=10):
     # For every slope, only affine breakpoints and even squared distances matter.
     T = n * dense
     A1 = np.arange(0, 4 * T + 1)
@@ -49,9 +49,12 @@ def mesh(n, dense, factors):
         if not any(D):
             continue
         ok = np.ones(len(a), bool)
+        if lo > 10:
+            for k in range(3):
+                ok &= (t[k] >= lo * T) | (t[k] % (2 * T) == 0)
         for j in range(3):
             if D[j]:
-                ok &= (t[j] <= 16 * T) & (t[j] >= 10 * T)
+                ok &= (t[j] <= 16 * T) & (t[j] >= lo * T)
             else:
                 ok &= (t[j] >= 16 * T) | (t[j] % (2 * T) == 0)
                 if j and not D[j - 1]:
@@ -62,6 +65,9 @@ def mesh(n, dense, factors):
         row = np.arange(len(loc)) + sum(map(len, rhs))
         charge.append((a[loc] == 8 * T) * 1.0e-4)
         rhs.append(-0.275 * high[loc])
+        if lo > 10:
+            for k in range(3):
+                ok &= (t[k] >= lo * T) | (t[k] % (2 * T) == 0)
         for j in range(3):
             if D[j]:
                 v = t[j][loc] / dense - 10 * n
@@ -89,12 +95,12 @@ def cap(t, r):
     return 2160 * np.nan_to_num(blich(np.sqrt(t), r))
 
 
-def find(K=6.0, tol=0.061, markwt=1.35, n=16, rb=3.38, rho=0.71, top=3350):
+def find(K=6.0, tol=0.061, markwt=1.35, n=16, rb=3.38, rho=0.71, top=3350, lo=10):
     s = np.arange(10 * n, 16 * n + 1) / n
     g = gang(np.sqrt(4 / 5), 6)[2::2]
     factors = np.r_[1, np.sqrt(bj[2:7:2] * hj[1:6:2]) * g]
-    mat, rhs, ch = mesh(n, 1, factors)
-    full, target, cc = mesh(n, 16, factors)
+    mat, rhs, ch = mesh(n, 1, factors, lo)
+    full, target, cc = mesh(n, 16, factors, lo)
     E = H(s) / blich(np.sqrt(s), rb)
     x = cp.Variable((len(s), 4))
     a, b = gh(s)
@@ -105,8 +111,21 @@ def find(K=6.0, tol=0.061, markwt=1.35, n=16, rb=3.38, rho=0.71, top=3350):
     mark = cp.Variable(nonneg=True)
     qfar = near[0] + 2 * near[1]
     f = rho * a + b
+    if lo > 10:
+        low = [
+            x[s >= lo, 0]
+            >= f[s >= lo]
+            + cp.multiply(E[s >= lo] / (4 * K * 4320), cp.sum(cp.square(x[s >= lo, 1:]), axis=1))
+            + tol,
+            x[s < lo, :] == 0,
+        ]
+    else:
+        low = [
+            x[:, 0]
+            >= f + cp.multiply(E / (4 * K * 4320), cp.sum(cp.square(x[:, 1:]), axis=1)) + tol
+        ]
     C = [
-        x[:, 0] >= f + cp.multiply(E / (4 * K * 4320), cp.sum(cp.square(x[:, 1:]), axis=1)) + tol,
+        *low,
         cp.multiply(E, x[:, 0]) <= top,
         cp.abs(x[:, 1:]) <= 500,
     ]

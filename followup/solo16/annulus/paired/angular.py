@@ -106,13 +106,14 @@ def area(s):
     return value
 
 
-def certify(a, b):
+def certify(a, b, first=160, limit=2200 if wide else 2800):
+    assert 160 <= first < 256 and M % 16 == 0
     wt = weights()
     cs = [expansion(i) for i in range(96)]
     slack = A(1)
     large = A(0)
     parts = 64
-    for j in range(10 * M, 16 * M):
+    for j in range(first * M // 16, 16 * M):
 
         def fit(L):
             v = [L[j + t] for t in range(2)]
@@ -135,12 +136,16 @@ def certify(a, b):
             err = sum(z * q[i] ** 2 for i, z in wt.items())
             cost = q[0] / rad
             dif = q[0] - price - err / (24 * 4320 * rad)
-            assert cost < (2200 if wide else 2800), (j, k, cost)
+            assert cost < limit, (j, k, cost)
             assert dif > 0, (j, k, dif, q[0], price, err / (24 * 4320 * rad))
             slack = slack.min((dif / H(s)).lower())
             large = large.max(cost.upper())
     print("Minimum surplus / H", slack.str(8), "upper q0 / B", large.str(8))
-    print("Comparison with angular coefficients passed on", 6 * M * parts, "intervals")
+    print(
+        "Comparison with angular coefficients passed on",
+        (256 - first) * (M // 16) * parts,
+        "intervals",
+    )
 
 
 if __name__ == "__main__":

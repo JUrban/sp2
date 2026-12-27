@@ -71,7 +71,7 @@ def bound(f, t, m, l=Q(0), r=Q(1), depth=0):
     return bound(f, t, m, l, z, depth + 1) + bound(f, t, m, z, r, depth + 1)
 
 
-def verify(a, b):
+def verify(a, b, first, mark):
     half = Q(1, 2)
     if a(half) != 8 and not (10 <= a(half) <= 16):
         return 0
@@ -91,6 +91,11 @@ def verify(a, b):
     def options(j):
         s = T[j]
         mid = s(half)
+        if 16 * mid < first:
+            if mid not in (8, 10):
+                return []
+            assert s.degree() <= 0
+            return [0]
         if mid == 8:
             return [0]
         if mid > 16:
@@ -112,16 +117,25 @@ def verify(a, b):
             if j not in vals:
                 vals[j] = interp(T[j], b + 8 * j)
             f += vals[j]
-        m = 310000000 if a(half) == 8 else 0
+        terms = high_terms
+        if first > 160:
+            # At a limit with s=16 choose the high or low side once.
+            terms = [
+                (s, u)
+                for s, u in high_terms
+                if not (s == 16 and any(D[j + 1] == 1 and b + 8 * j == u for j in [-1, 1]))
+            ]
+        m = mark if a(half) == 8 else 0
         try:
-            n += bound(f, high_terms, m)
+            n += bound(f, terms, m)
         except AssertionError:
             print("failed at", a, b, D, flush=True)
             raise
     return n
 
 
-def main():
+def main(first=160, mark=310000000):
+    assert 160 <= first <= 192 and N == 16
     global deepest
     deepest = 0
     # Cover all segment interiors, then the end slopes separately.
@@ -130,7 +144,7 @@ def main():
         for j in range(8 * N + 1 - width):
             b = (X * width + j) / (2 * N)
             if j + width <= 4 * N:
-                tally += verify(P([8]), b)
+                tally += verify(P([8]), b, first, mark)
             seen = set()
             for step in (0, -1, 1):
                 for i in range(10 * N + min(0, 4 * step * N), 16 * N + max(0, 4 * step * N) + 1):
@@ -139,7 +153,7 @@ def main():
                         continue
                     key = tuple(a)
                     if key not in seen:
-                        tally += verify(a, b)
+                        tally += verify(a, b, first, mark)
                         seen.add(key)
         print(
             "Width", Q(width, 2 * N), "total", tally, "maximum bisection depth", deepest, flush=True

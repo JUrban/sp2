@@ -79,7 +79,8 @@ def coefficients():
     return pol, wt
 
 
-def check(curves):
+def check(curves, first=160, limit=2200 if wide else 2800):
+    assert 160 <= first < 256 and step % 16 == 0
     pol, wt = coefficients()
     sc = [sin_normalized(i, m) for i in range(m + 1)]
 
@@ -102,7 +103,7 @@ def check(curves):
 
     margin = 10**9
     cap = 0
-    for i in range(10 * step, 16 * step):
+    for i in range(first * step // 16, 16 * step):
         s = F(i, step)
         for j in range(split):
             left = i * split + j
@@ -129,14 +130,14 @@ def check(curves):
             low, high = span(q[0])
             total = sum(a * max(abs(v) for v in span(q[z])) ** 2 for z, a in wt.items())
             rad = area(r, t)
-            assert high < (2200 if wide else 2800) * rad
+            assert high < limit * rad
             dif = low - cost - total / (24 * 4320 * rad)
             assert dif > 0, (i, j, float(dif), float(cost))
             cap = max(cap, up((high / rad).numerator, (high / rad).denominator))
             plus = dif * 10**6 * B / H(r)[1]
             margin = min(margin, plus.numerator // plus.denominator)
     print("Maximum q0 / B rounded up", cap, "minimum surplus / H (millionths)", margin)
-    print("Direct angular check passed on", 6 * m, "intervals")
+    print("Direct angular check passed on", (256 - first) * (m // 16), "intervals")
 
 
 if __name__ == "__main__":

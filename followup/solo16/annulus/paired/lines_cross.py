@@ -82,7 +82,7 @@ def upper(pts, ids, L, table=table):
     return up((lead + rem) * 1000, den)
 
 
-def check(pts, L=32, depth=0, ids=None, old=None):
+def check(pts, first, mark, L=32, depth=0, ids=None, old=None):
     if ids is None:
         # Relatively open face. Flags are constant since grid diagonals are included.
         M = L * len(pts)
@@ -90,6 +90,8 @@ def check(pts, L=32, depth=0, ids=None, old=None):
         for j in (-1, 0, 1):
             sizes = [value(x, y, j, L) for x, y in pts]
             assert min(sizes) * 16 // L + 1 >= up(max(sizes) * 16, L)
+        if any(10 * M < r and 16 * r < first * M for r in s.values()):
+            return
         if s[0] % (2 * M) == 0 and (s[-1] % (2 * M) == 0 or s[1] % (2 * M) == 0):
             return
         ids = [j for j in (-1, 0, 1) if s[j] < 16 * M and s[j] % (2 * M)]
@@ -99,7 +101,7 @@ def check(pts, L=32, depth=0, ids=None, old=None):
         assert all(10 * M < s[j] < 16 * M for j in ids)
         old = [j for j in s if s[j] >= 16 * M]
         assert all(s[j] >= 16 * M for j in (-3, -2, 2, 3))
-    price = 310000000000 if pts[0][0] == 8 * L else 0
+    price = mark if pts[0][0] == 8 * L else 0
     paid = 2000 + upper(pts, ids, L)
     for j in old:
         low = min(value(x, y, j, L) for x, y in pts)
@@ -120,26 +122,27 @@ def check(pts, L=32, depth=0, ids=None, old=None):
     for z in [i, j]:
         a = [(2 * x, 2 * y) for x, y in pts]
         a[z] = tuple(sum(v) for v in zip(pts[i], pts[j]))
-        check(a, 2 * L, depth + 1, ids, old)
+        check(a, first, mark, 2 * L, depth + 1, ids, old)
 
 
-def main():
+def main(first=160, mark=310000000000):
+    assert 160 <= first <= 192
     edges = set()
     verts = set()
     for x in range(321, 512, 2):
         for y in range(1, 128, 2):
             c = [(x + u, y + v) for u, v in [(1, 1), (1, -1), (-1, -1), (-1, 1)]]
             for a, b in zip(c, c[1:] + c[:1]):
-                check([(x, y), a, b])
+                check([(x, y), a, b], first, mark)
                 edges.add(tuple(sorted((a, b))))
                 edges.add(tuple(sorted(((x, y), a))))
     for y in range(64):
         edges.add(((256, y), (256, y + 1)))
     for edge in sorted(edges):
         verts.update(edge)
-        check(edge)
+        check(edge, first, mark)
     for pt in sorted(verts):
-        check([pt])
+        check([pt], first, mark)
     print(
         "Partition with", len(verts), "vertices,", len(edges), "edges and", 96 * 64 * 4, "triangles"
     )

@@ -1,0 +1,144 @@
+"""Arithmetic audit of stars.tex. No optimization package or table of codes."""
+
+from fractions import Fraction as F
+from itertools import product, combinations_with_replacement
+from math import comb, isqrt
+
+
+def zonal(d, coeff):
+    # Multiply the current zonal series successively by the next linear factor.
+    c = [F(1)]
+    for root in coeff:
+        new = [F(0)] * (len(c) + 1)
+        for k, r in enumerate(c):
+            new[k] -= r * root
+            new[k + 1] += 4 * r * (k + d - 2) / (2 * k + d - 2)
+            if k:
+                new[k - 1] += 4 * r * k / (2 * k + d - 2)
+        c = new
+    return c
+
+
+def bounds():
+    for dim, roots, expected in [
+        (16, [-40, -3, -2, -1, 0, 1, 2], 4320),
+        (8, [-4, -2, -2, 0, 0, 2], 240),
+    ]:
+        c = zonal(dim, roots)
+        assert all(r > 0 for r in c)
+        ans = sum(c)
+        if dim == 16:
+            ans += sum((-1) ** i * r for i, r in enumerate(c))
+        assert ans == expected * c[0]
+        if dim == 16:
+            assert c[0] == F(172, 3)
+        print(f"Dimension {dim} coefficients", *(r / c[0] for r in c))
+    assert 65535 - 2160 - 2160 * 1024 // 72 == 32655
+    assert 2160 * 855 // 2 > 32655 * comb(8, 2)
+    for q in (4, 6, 8):
+        for d in [1] if q == 4 else [0] if q == 6 else range(31):
+            n = {
+                4: [1024, 280, 0, d],
+                6: [1080, 378, 72, d],
+                8: [1680 - 56 * d, 120 + 28 * d, 240 - 8 * d, d],
+            }[q]
+            assert [sum((i + 1) ** (2 * j) * x for i, x in enumerate(n)) for j in (1, 2, 3)] == [
+                540 * q,
+                360 * q * q,
+                360 * q**3,
+            ]
+            if q == 8:
+                assert n[0] + n[2] == 1920 - 64 * d
+                assert ((n[0] + n[2]) % 512 == 0 and n[0] + n[2] > 0) == (d in (6, 14, 22))
+    # Verify the spherical covering inequality.
+    assert F(1, 6) - F(6, 5) * F(1, 6) + F(21, 100) * F(1, 4) - F(1, 100) > 0
+    print("Line counts and covering test pass.")
+
+
+def rational():
+    # A and the other 15 entries are products against an orthogonal root frame.
+    for q in (6, 8, 10):
+        delta = F(13, 10) if q == 6 else F(1)
+        assert F(3 * q, 5) > delta**2
+        # A+x_i are in [2,q/2]. Enumerate their histograms. When 2A is not
+        # integral, every A-x_i lies strictly between 0 and delta.
+        for sig in combinations_with_replacement(range(2, q // 2 + 1), 15):
+            linear = sum(sig)
+            d = linear**2 - 16 * (sum(x * x for x in sig) - 2 * q)
+            if d < 0 or isqrt(d) ** 2 != d:
+                continue
+            for sign in (-1, 1):
+                a = F(linear + sign * isqrt(d), 16)
+                if a <= delta or (2 * a).denominator == 1:
+                    continue
+                assert not all(0 <= x - a <= a and 0 < 2 * a - x <= delta for x in sig)
+        assert all((j * j * (j * j - 1) * (j * j - 4)) % 360 == 0 for j in range(q // 2 + 1))
+        assert F(1, 4) * F(-3, 4) * F(-15, 4) / 360 == F(1, 512)
+    print("All rational non-half-integral frame cases excluded.")
+
+
+def mixed(a, q, p, i, j):
+    # (b+u w)^(2m) gives the mixed power sums by polarization.
+    m = (i + j) // 2
+    assert i + j == 2 * m and 1 <= m <= 3
+    c = [1]
+    for _ in range(m):
+        d = [0] * (len(c) + 2)
+        for l, v in enumerate(c):
+            for r, y in enumerate([a, 2 * p, q]):
+                d[l + r] += v * y
+        c = d
+    return F((540 if m == 1 else 360) * c[j], comb(i + j, i))
+
+
+def histograms(count, maximum, target, end):
+    # Each nonnegative height t contributes (t^2, 4t^3-t).
+    if target > count * maximum**2 or end > (4 * maximum) * target:
+        return 0
+    if maximum == 0:
+        return int(target == 0 and end == 0)
+    return sum(
+        histograms(
+            count - x, maximum - 1, target - x * maximum**2, end - x * (4 * maximum**3 - maximum)
+        )
+        for x in range(min(count, target // (maximum**2), end // (4 * maximum**3 - maximum)) + 1)
+    )
+
+
+def strips():
+    cases = 0
+    for q, a in product((6, 8, 10), (4, 8)):
+        for p in range(a // 4 % 2, isqrt(a * q) + 1, 2):
+
+            def moment(i, j):
+                return mixed(a, q, p, i, j)
+
+            for h in [0, 1] if a == 4 else [6, 14, 22]:
+                m2 = (moment(4, 2) - 4 * moment(2, 2) - moment(4, 0) / 4 + moment(2, 0)) / 192 + F(
+                    h, 4
+                )
+                end = (4 * moment(3, 3) - 16 * moment(1, 3) - moment(3, 1) + 4 * moment(1, 1)) / 48
+                if a == 4:
+                    assert m2 - h * p * p != 0
+                    assert m2 - F(h, 4) == p * p - 4 * q + F(15, 4)
+                else:
+                    assert m2 == 4 * q - F(15, 2) + F(h, 4) + 7 * p * p
+                    assert end == (24 * q - 15) * p + 12 * p**3
+                    assert m2.denominator == end.denominator == 1
+                    assert histograms(h, min(p, q // 2), int(m2), int(end)) == 0
+                cases += 1
+    for q in (6, 8, 10):
+        assert (4 * q + 106) ** 2 > 44 * (24 * q + 188)
+        assert (4 * q + 110) ** 2 > 52 * (24 * q + 190)
+        for p in (6, 8):
+            assert 16 * (4 * q - 6 + 7 * p * p) ** 3 > 22 * ((24 * q + 7) * p + 12 * p**3) ** 2
+    assert (F(37, 5) - 2) ** 2 < 4 * F(37, 5)
+    for q, r in [(6, 10), (8, 12), (10, 16)]:
+        assert (r + 4 - (q + 2)) ** 2 <= 4 * r
+    print(f"Polarization and {cases} short-representative cases pass.")
+
+
+if __name__ == "__main__":
+    bounds()
+    rational()
+    strips()

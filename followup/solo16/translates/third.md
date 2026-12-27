@@ -1,6 +1,6 @@
 # Including the third layer in the angular inequality
 
-This is an experimental extension of [the three-layer paper](translates.pdf). The code is for finding candidate inequalities. There are no conclusions from the floating-point outputs alone.
+This extends [the three-layer paper](translates.pdf) by including the second translate in the angular inequality. The optional fourth and fifth radial layers are only experimental. The numerical search by itself gives no conclusions.
 
 Let $E=2t+L$ have minimum squared length parameter at least $\beta$ with $0<\beta\le1$. Use $L$ lines, individual $C=t+L$ vectors and individual $E$ vectors. Their short ranges have respective left ends $l_i=1,1,\beta$ and right ends $B_i=2,2,1+\beta$. Include the left endpoints and exclude the right. Use the same kernels as in the paper with $s$ replaced by $1+s-l_i$ in the Chebyshev and taper factors. Keep the actual $s$ in the odd factors and the angles. The even blocks now use all three colors. Odd blocks use the latter two.
 
@@ -32,11 +32,15 @@ Require $H_i\le0$ on $[B_i,\infty)$ for the first three layers and on $[0,\infty
 | 00, 01 | $0$ | $r+s-2$ |
 | 11 | $1+\beta-r-s$ | $r+s-2$ |
 | 02 | $0$ | $r+s-1-\beta$ |
-| 12, 22 | $-r-s$ | $r+s-2$ |
+| 12, 22 | $-2\sqrt{rs}$ | $r+s-2$ |
 
-For 00, 01, 02 choose the orientation with nonnegative third argument. For 12 one may add a known lower bound on $s_{3t+v}$ for $v\in L$ to the left endpoint.
+For 00, 01, 02 choose the orientation with nonnegative third argument. The last row uses Cauchy–Schwarz. If a separate lower bound $g$ on the squared parameter of the sum is available, we may replace that left end by $\max(-2\sqrt{rs},g-r-s)$.
 
 If the optional layers are used, extend the frequency sum using $\cos(j\theta)$ with $\cos(\theta)=c$. The search imposes nonnegativity for each Bernstein coefficient on small intervals of $[-1,1]$. The density formula of Proposition 5 is unchanged with $S$ extended over the additional layers.
+
+## Arithmetic
+
+For the three radial layers, [active.py](active.py) uses the estimates and arithmetic of the paper. [active_cross.py](active_cross.py) uses positive-ray substitution, explicit zonal coefficients and a different partition. For each of the last two pair tests, write $R=\sqrt{r}$ and $S=\sqrt{s}$. Enclose each radius interval outward by dyadics, use the affine interpolation of the left and right ends in the table for the third argument, then check the resulting polynomial after multiplying by $(RS)^{2p}$. The first four tests use the parameters directly. In the triangle tests write $r=l_i+x,s=l_i+y,a=l_j+u$, with $x,y,u$ running independently in $[0,1]$. The order of the four cases is $(i,j)=(0,0),(1,0),(2,0),(1,2)$. Multiply the full sum by $(rsa)^p$. The usual argument of a radial term at the first wedge now shifts by $2(l_i-1)+2(l_i-1)-(l_j-1)$ and at each side wedge by $(l_i-1)+2(l_j-1)$. The only nonzero shifts used in the three-layer test are $\beta-1$ on the side wedges of 220 and $1-\beta$ on the first wedge of 112.
 
 ## Search
 
@@ -49,3 +53,6 @@ INIT=trial NZ=3 NF=4 IT=32 DENSE=39 python -Bu three.py .89 59 6 6 larger
 ~~~
 
 Each trial tests the C++ evaluation against Python at random points before fitting. The four triangle groups come first in the order of the table. The other six groups are in order 00, 01, 11, 02, 12, 22. The search uses the whole product of the three coordinate intervals, extending constraints to some geometrically infeasible triples as well. This can be particularly wasteful for small $\beta$.
+
+
+The programs [geom.py](search/geom.py) and [geom.cc](search/geom.cc) use the Cauchy–Schwarz endpoint and require positive leading signs separately. Earlier grid runs used [three.py](search/three.py) with the weaker endpoint $-r-s$. [The exporter](search/active_export.py) reads either format. Compile geom.cc to geom.so with the same flags as three.cc.

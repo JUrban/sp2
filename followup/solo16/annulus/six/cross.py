@@ -193,6 +193,7 @@ def certificate():
     assert val(4320, 61441) - val(4320, 61439) == 2
     assert c < 0 and q - c / 2 < 37 and q - c - R(53, 12) * p < R("38.54")
     print("Linear coefficients", float(q - c / 2), float(q - c - R(53, 12) * p))
+    return G
 
 
 def single():

@@ -88,6 +88,32 @@ Indeed scale to minimum distance one. For contributing centers the squared radiu
 \]
 Only polynomials giving strictly positive constant Gegenbauer coefficient are used. The ratios of that coefficient to the value at one are the terms in the maximum. All higher coefficients are nonnegative for a positive ratio. For the cubic the signs to check reduce to $2b-t\ge0$ and $b^2-2bt+3/17\ge0$. Indeed a positive constant requires $t<2b/(1+15b^2)\le1/\sqrt{15}$, with $2b>t$ and $b^2-2bt\ge-t^2$ when $t\ge0$. The dimension-15 spherical linear programming argument follows by summing the polynomial over ordered pairs including the diagonal and using the addition theorem. It bounds the count times each positive ratio by one.
 
+## A midpoint refinement and integer counts
+
+Files with `shares` equal to `integer` require $e\le1/100$ and replace $A(g(d))$ by
+\[
+  \min\left(1,\max\left\{ A(g(d)),\ D-6e^2,\
+     \max_{1\le n\le9}\min\left(\frac1n,32(D-e)-\frac{31}{n+1}\right)\right\}\right),
+  \qquad D=d/2-1 .
+\]
+Each candidate depends only on the edge. Thus, for each fixed edge, it suffices to prove the sum bound for any candidate which can attain the maximum. All use the same taper $(1-(v/e)^2)_+$ with $v=r+s-2$.
+
+Let $p_i$ be the displacement of center $i$ from the midpoint of the edge, still at minimum separation one, and write $v_i$ for its value of $v$. Then $2|p_i|^2=1-D+v_i$. For **any** nonempty subset of $m$ such centers we have
+\[
+ \binom m2\le\sum_{i<j}|p_i-p_j|^2
+  =m\sum_i |p_i|^2-\left|\sum_i p_i\right|^2,
+ \qquad\text{hence}\qquad \sum_i(D-v_i)\le1 .
+\]
+In particular $(D-v_i)_+$ can be charged to each center by choosing the subset where it is positive.
+
+Write $a=D-6e^2$. If $a\ge1/24$, then
+\[
+       D-v-a(1-v^2/e^2)=6e^2-v+av^2/e^2\ge0
+\]
+by the discriminant. This proves the sum bound in that case. Below $1/24$ the new candidate is already covered by $A(g)$. Indeed at $D=1/24+6e^2$ we have $g<0.97$, so $1/2-7g/15>1/24$. Its slope in $D$ is less than one, giving the comparison for all lower $D$.
+
+For the integer term let $m$ now count all centers with positive taper. If $D-e\le1/(n+1)$, the affine term is at most $D-e$, so it is bounded by $D-v_i$ whenever $v_i<e$. Otherwise the sum bound gives $m(D-e)<1$ when $m>0$. Hence $m\le n$ by integrality, and the cap $1/n$ suffices. The slopes 32 give continuous transitions, to simplify interval verification. No distributional or generic-position assumption enters this step.
+
 ## Required signs
 
 1. Require $H(r)+D(x)\le0$ on $1\le r\le T$ and $H(d)\le0$ on $d\ge T$.

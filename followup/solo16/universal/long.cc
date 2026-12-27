@@ -38,6 +38,15 @@ struct Clear{
             I b=I(i)/I(100),b2=square(b);
             v=vmax(v,(q+b2-g*((I(1)-I(2)*b)*q+b2))/square(I(1)+b));
         }
+#ifdef INTEGER_SHARES
+        // At fixed d every alternative uses the same nonnegative taper.
+        I D=d*I(.5)-I(1);
+        v=vmax(v,D-I(6)*square(eps));
+        for(int m=1;m<=9;++m){
+            I base=I(32)*(D-eps)-I(31)/I(m+1);
+            v=vmax(v,-vmax(-base,-(I(1)/I(m))));
+        }
+#endif
         double t=min(1.,v.l);
         if(t<=0||a.h>=1)return 0;
         I h=H.eval(J(d)).b*expneg(sigma*d*I(.5));

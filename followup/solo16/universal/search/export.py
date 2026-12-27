@@ -56,6 +56,8 @@ def export(src, dest):
     claim = "0.%015d" % (int(ratio * 10**15) + 1)
     print("Claim", claim, flush=True)
     data = dict(T=T, sigma=sigma, e=eps, h=int(a["h"]), z=z, G=G, caps=caps, unit=unit, claim=claim)
+    if "integer_shares" in a and int(a["integer_shares"]) == 1:
+        data["shares"] = "integer"
     Path(dest).write_text(json.dumps(data, separators=(",", ":"), sort_keys=True) + "\n")
 
 

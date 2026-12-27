@@ -162,12 +162,19 @@ def run(name):
     data = Path(name).read_bytes()
     print("Input", hashlib.sha256(data).hexdigest(), flush=True)
     obj = json.loads(data)
+    flags = []
+    if "shares" in obj:
+        need(obj["shares"] == "integer" and 100 * Q(obj["e"]) <= 1)
+        flags.append("-DINTEGER_SHARES")
+        print("Checking refined integer shares", flush=True)
     with TemporaryDirectory() as tmp:
         coeff = Path(tmp) / "data.bin"
         exe = Path(tmp) / "boxes"
         with coeff.open("wb") as file:
             emit(file, read(obj))
-        subprocess.run(["c++", "-std=c++20", "-O3", here / "integer.cc", "-o", exe], check=True)
+        subprocess.run(
+            ["c++", "-std=c++20", "-O3", *flags, here / "integer.cc", "-o", exe], check=True
+        )
         for test in (0, 1):
             result = subprocess.run(
                 [exe, coeff, str(test)], text=True, stdout=subprocess.PIPE, check=True

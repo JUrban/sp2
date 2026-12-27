@@ -17,6 +17,12 @@ def run(name):
     print("Input", hashlib.sha256(data).hexdigest(), flush=True)
     obj = json.loads(data)
     proof = ucore.Proof(obj)
+    ucore.need(obj.get("shares") in (None, "integer"))
+    flags = []
+    if obj.get("shares") == "integer":
+        ucore.need(ucore.Q(obj["e"]) <= ucore.Q(1, 100))
+        print("Integer shares and midpoint inequality", flush=True)
+        flags = ["-DINTEGER_SHARES"]
     with TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         ft = tmp / "triangle"
@@ -32,6 +38,7 @@ def run(name):
                     "g++",
                     "-std=c++20",
                     "-O3",
+                    *flags,
                     "-ffp-contract=off",
                     "-fno-fast-math",
                     here / (out.name + ".cc"),

@@ -260,6 +260,14 @@ struct Test{
             J b=J(j)/100;
             A=larger(A,(1+15*sq(b)-g*(1-2*b+15*sq(b)))/(15*sq(1+b)));
         }
+#ifdef INTEGER_SHARES
+        J deficit=(d-2)/2;
+        A=larger(A,deficit-6*sq(J(eps)));
+        for(int n=1;n<10;++n){
+            J ramp=32*(deficit-J(eps))-J(31)/(n+1);
+            A=larger(A,-larger(-ramp,J(-1)/n));
+        }
+#endif
         A=-larger(-1,-A);
         J p;
         for(auto it=H[n-24].rbegin();it!=H[n-24].rend();++it)p=p*dx+J(I::singleton(*it));

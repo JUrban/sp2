@@ -1,9 +1,11 @@
+"""Numerical search and coefficient reconstruction. Only the two verifiers prove bounds."""
+
 import numpy as np
-from math import *
+from math import comb, sqrt
 from scipy.optimize import linprog
 from numpy.polynomial import Polynomial as pol
 from scipy.special import roots_jacobi
-import scipy.sparse as sp, warnings
+import warnings, json
 
 warnings.filterwarnings("ignore")
 
@@ -112,6 +114,68 @@ def crit(
     return p, w
 
 
+def gegen(t, d):
+    M = [t * 0 + 1, t]
+    for i in range(1, d):
+        M.append(((2 * i + 14) * t * M[i] - i * M[i - 1]) / (i + 14))
+    return np.stack(M, axis=-1)
+
+
+def cap(a, w, d=12, n=400, q=15, gap=0.0003, kind=1, cl=0.935):
+    z = np.linspace(-2, 2, n + 1)
+    g = gegen(z / 2, d)[:, None, :] * gegen(np.linspace(cl, 1, q), d)[None, :, :]
+    T = np.repeat(pol([0] + list(w))(np.maximum(z - a, 0.0)), q)
+    scale = np.array(
+        [sqrt(comb(15 + i, 15) - (comb(13 + i, 15) if i >= 2 else 0)) for i in range(d + 1)]
+    )
+    A = -g.reshape(-1, d + 1) * scale
+    B = -T - gap
+    choices = np.arange(0, len(A), q * 6)
+    xx = np.zeros((0, d + 1))
+    yy = np.zeros(0)
+    for it in range(80):
+        xx = np.vstack([xx, A[choices]])
+        yy = np.r_[yy, B[choices]]
+        res = linprog(
+            np.eye(d + 1)[0],
+            A_ub=xx,
+            b_ub=yy,
+            bounds=(None, None),
+            options={
+                "threads": 1,
+                "primal_feasibility_tolerance": 1e-8,
+                "dual_feasibility_tolerance": 1e-9,
+            },
+        )
+        if not res.success:
+            print(res.message)
+            return
+        val = A @ res.x - B
+        if val.max() < 1.0e-7:
+            break
+        v = val.reshape(-1, q)
+        ch = v.argmax(axis=1) + np.arange(len(v)) * q
+        choices = ch[val[ch] > 1.0e-7]
+    T = res.x * scale
+    print(
+        "a", a, "d", d, "mean", round(res.fun, 4), np.round(T, 5) if kind == 1 else "", flush=True
+    )
+    return T
+
+
+def reconstruct():
+    a = 0.965
+    raw, weights = crit(a=a, n=240, nu=72)
+    p = np.rint(raw * 100000).astype(int).tolist()
+    p[0] -= 2000
+    w = [0] + np.rint(weights[:-1] * 10000).astype(int).tolist()
+    if abs(weights[-1]) > 0.00004:
+        raise ArithmeticError("unexpected leading term")
+    t = cap(a, np.array(w[1:]) / 10000, 10, n=2000, gap=0.02)
+    T = np.rint(t * 100000).astype(int).tolist()
+    T[0] = 600000
+    return {"a_1000": 965, "P_100000": p, "W_10000": w, "T_100000": T}
+
+
 if __name__ == "__main__":
-    for r in [0.94, 0.95, 0.955, 0.96, 0.965, 0.97, 0.972, 0.975, 0.98, 0.99, 1.0, 1.005, 1.01]:
-        crit(a=r, n=240, nu=72)
+    print(json.dumps(reconstruct()))

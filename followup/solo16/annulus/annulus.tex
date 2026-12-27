@@ -1,0 +1,1016 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two diameters in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THE TWO-DIAMETER BOUND}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sm}{\smallsetminus}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lead}{\mathcal L}
+\newcommand{\Proj}{\operatorname{proj}}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{E_8}
+\newcommand{\Const}{\mathsf K}
+\newcommand{\money}{\mathsf A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}{\mathsf m}
+\newcommand{\sphere}{\mathbb S^{15}}
+\newcommand{\direc}[1]{\widehat{#1}}
+\newcommand{\gam}{\gamma}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\bad}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{ink} Two diameters in dimension sixteen\par}
+\vspace{10pt}
+{\large Sphere packing by contact counts and modular Fourier analysis\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+For a packing of unit balls in $\R^{16}$ impose a condition only on
+centers at distance less than four. Suppose their squared distances
+are even integers. We prove that the Barnes--Wall density is sharp.
+The proof gives a weighted count of all violations of evenness at
+larger distances, bounded by 83 percent of the deficit in the number
+of contacts. It combines a modular function with a positive contact
+value, a spherical harmonic estimate and a reflection argument.
+We give all polynomial coefficients and two arithmetic verifiers.
+Using also the local rigidity and volume estimates of a companion
+paper, we show that a small positive tolerance is admissible and
+identify the periodic equality cases. The size of this tolerance is
+left unspecified.
+\end{abstract}
+
+\section{Results}
+
+A packing is a set $Y\subset\R^{16}$ with mutual distances at least
+two. We measure its upper number density by
+\[
+ \dens(Y)=\limsup_{R\to\infty}\ \sup_{x\in\R^{16}}
+       \frac{\#(Y\cap B_R(x))}{\vol(B_R)} .
+\]
+Multiply by $\pi^8/8!$ for the fraction of space occupied by unit balls.
+Set $\Delta_B=\pi^8/(16\cdot8!)$.
+
+\begin{theorem}\label{main}
+There is $\eps>0$ such that if $Y$ is a packing and
+\begin{equation}\label{local}
+     x,y\in Y,\quad 0<|x-y|<4
+     \quad\Longrightarrow\quad
+     \dist(|x-y|^2,2\Z)\le\eps ,
+\end{equation}
+then $\dens(Y)\le1/16$. The bound is attained. The periodic equality
+cases up to isometry are exactly the two families of \cite[Theorem 4]{comp}.
+\end{theorem}
+
+The condition at $\eps=0$ allows exactly $4,6,8,10,12,14$ as squared
+distances below $16$. All distances at least four are unrestricted.
+The hypothesis concerns every pair in the indicated range, whether
+or not its endpoints share a touching neighbor. Removing this
+hypothesis would settle the optimal packing density in dimension
+sixteen.
+
+The equality families include nonlinear choices. In one, take two
+extended binary perfect codes of length 16 in the even words. Lift
+one to all integral vectors reducing to these words modulo two. Lift
+the other in the same way, then add $(1/2,\ldots,1/2)$. Take the union.
+In the other family, work in $E_8\oplus E_8$ modulo twice this
+lattice. Each row and column of the selected array is a coset of a
+maximal totally singular subspace of $E_8/2E_8$ for the quadratic
+form $|x|^2/2\bmod 2$. Take all lifts. For the array description see
+also \cite{layers}.
+
+For an explicit example label coordinates by $\F_2^4$ and let $C$
+be the evaluations there of affine linear functions. The Barnes--Wall
+packing is
+\[
+  \sqrt2\bigcup_{c\in C}(D_{16}+c/2),\qquad
+  D_{16}=\{z\in\Z^{16}:\textstyle\sum_i z_i\in2\Z\}.
+\]
+The word weights are $0,8,16$ with multiplicities $1,30,1$. Counting
+half-integral positions in each difference shows that all squared
+distances are even and at least four for distinct points.
+The number density is $32/(2\cdot2^8)=1/16$.
+
+\subsection{The geometric estimate}
+
+For $x\in Y$ write $S_x=\{s:|s|=2,\ x+s\in Y\}$,
+$n_x=|S_x|$ and $\delta_x=4320-n_x$. Call $(x,y)$ an exceptional
+pair if $|x-y|^2\notin 2\Z$. Use the decreasing function
+\[
+  H(d)=2500000\,d^{-15/2}e^{-5.44d},\qquad d\ge4 .
+\]
+
+\begin{theorem}\label{reflection}
+If \eqref{local} holds with $\eps=0$, then every $\delta_x$ is
+nonnegative. On any finite packing or per period on a periodic one,
+\begin{equation}\label{expense}
+  \sum_{x\in Y}\ \sum_{y:\ (x,y)\ {\rm exceptional}} H(|x-y|)
+          \le .83\sum_{x\in Y}\delta_x .
+\end{equation}
+In a sum per period only $x$ is restricted to the period cell.
+For an infinite packing in which every $\delta_x$ vanishes, all
+squared distances are even.
+\end{theorem}
+
+A short explanation of the estimate will be useful. For an exceptional
+pair $x,y$ and a contact step $s$ at $x$, either $x+2s$ is absent or at
+least one of $x+s,x+2s$ forms an exceptional pair with $y$. This follows
+by a second difference of squared norm. We count the two possible
+reflections in reverse as well. A polynomial of degree seven bounds
+the difference of the two counts with suitable weights. The missing
+steps and the angular errors in using the polynomial share a single
+allowance $\delta_x$ at each center.
+
+The argument in dimensions eight and twenty-four
+\cite{via,ckmrv} uses the sign of a Fourier auxiliary function on
+every permitted radius. In sixteen dimensions an obstruction to
+the ordinary two-point bound is known \cite{ct}. Here the local
+geometry of the packing enters in the \emph{sum} of the values
+of the auxiliary function. We first construct this function, then
+prove Theorem~\ref{reflection}. The exact version of Theorem~\ref{main}
+will follow by the Fourier inequality on finite sets. Only the
+classification and the positive tolerance will use the companion
+results.
+
+\section{A modular function with a positive contact value}
+
+Our Fourier transform has kernel $e^{-2\pi i x\cdot \xi}$. Radial
+functions are also written as functions of radius.
+
+\begin{theorem}\label{kernel}
+There is a real radial Schwartz pair $\widehat F=G$ on $\R^{16}$
+satisfying
+\[
+ \begin{split}
+ F(0)&=2976/5,\quad F(2)=1,\quad F(\sqrt{2j})=0\quad(j\ge3),\\
+ G(0)&=393216/5=16(F(0)+4320).
+ \end{split}
+\]
+The function $G$ is positive except at the double zeros of squared
+radii $2,3,\ldots$. For $d\ge4$ we have $|F(d)|\le H(d)$.
+\end{theorem}
+
+\subsection{The choice of modular function}
+Use $q=e^{\pi i z}$ and the theta constants in the conventions of
+\cite{dlmf}. Write
+\[
+ a=\theta_2^4,\qquad b=\theta_3^4,\qquad c=\theta_4^4=b-a,\qquad
+ \ell=\log(a/b).
+\]
+Here the theta sums have terms $q^{(n+1/2)^2},q^{n^2},(-1)^n q^{n^2}$
+respectively. The logarithm is holomorphic in the upper half-plane
+and real on the imaginary axis. Put
+\[
+ \Phi=\frac{a+b}{abc^2},\qquad \psi=-\Phi\ell-\frac{2}{abc},
+ \qquad Y_0=\frac1{10}+\frac{ab}{c^2},\qquad
+ \Phi_*=Y_0\Phi,\quad \psi_*=Y_0\psi-\frac{1}{6abc}.
+\]
+This choice modifies the pair $\Phi,\psi$ of \cite{comp} so the
+first two terms in a small-argument expansion cancel. In exchange
+there is one more pole on the physical side.
+
+The Jacobi products give nonvanishing theta constants. Under
+$z\mapsto z+1$ and $z\mapsto-1/z$ the triple $(a,b,c)$ becomes
+$(-a,c,b)$ and $-z^2(c,b,a)$ respectively. For $Vz=z/(1-z)$ it
+becomes $(1-z)^2(b,a,-c)$. The logarithm increases by $2\pi i$
+under $z\mapsto z+2$ and changes sign under $V$. The first branch
+choice follows at infinity and the second by approach to zero along
+the imaginary axis, using $V(-1/w)=-1/(w+1)$. Thus
+\begin{equation}\label{laws}
+ \psi_*(z+2)=\psi_*(z)-2\pi i\Phi_*(z),\qquad
+ (1-z)^6\psi_*(Vz)=-\psi_*(z).
+\end{equation}
+For $z=it$, $v=c/(a+b)\in(0,1)$, direct expansion gives
+\begin{align}
+ \frac{\psi_*}{\Phi}
+ &=\left(\frac1{2v^2}-\frac3{10}\right)(\operatorname{atanh}v-v)
+    -\frac v6
+   =\sum_{m\ge2}\frac{2m-2}{5(2m+1)(2m+3)}v^{2m+1}>0 . \label{atanh}
+\end{align}
+In particular $\psi_*(it)=O(t^6 e^{-3\pi/t})$ at zero. More precisely
+the inversion gives
+\begin{equation}\label{C}
+ C(w)=w^6\psi_*(-1/w)
+ =\frac{((b+c)\log(c/b)+2a)(bc+a^2/10)+a^3/6}{bca^4}=O(q^3),
+\end{equation}
+with the theta constants and $q$ now evaluated at $w$. The logarithm
+tends to zero at infinity. In \eqref{atanh} the inverted $v$ is
+$a/(b+c)=O(q)$ and the inverted factor $w^6\Phi(-1/w)$ has a pole of
+order two. This yields the estimate uniformly in bounded vertical strips.
+At $z=it$, $t\to\infty$, put $L=\log 16$. Using
+$a=16q+64q^3+O(q^5)$ and $b,c=1\pm8q+24q^2+O(q^3)$ we get
+\begin{equation}\label{pole}
+ \psi_*(it)=\frac{\pi t-L-2-5/3}{160q}+\frac65\pi t+O(1).
+\end{equation}
+Indeed the coefficient of $\pi t$ in $Y_0\Phi$ after the pole is
+$2/10+1$ in the product with $-\ell$. The remaining terms after
+the constant term are $O((1+t)q)$.
+
+\subsection{The Fourier transform}
+We include the contour argument to specify all normalizations. Put
+\begin{align*}
+ g(\sqrt s)=i\bigg(&\int_2^i\psi_*(z-2)e^{\pi i s z}\,dz+
+     \int_{-2}^i\psi_*(z+2)e^{\pi i s z}\,dz
+      -2\int_0^i\psi_*(z)e^{\pi i s z}\,dz\bigg).
+\end{align*}
+Take paths in the upper half-plane starting vertically. The estimate
+\eqref{C} makes the Gaussian integrals Schwartz since each seminorm
+grows at most polynomially in inverse height. The common endpoint
+can be moved by \eqref{laws}. For $s>1$ let it tend to $i\infty$.
+The horizontal joins vanish by \eqref{pole} and the corresponding
+strip expansion, giving
+\begin{equation}\label{gs}
+ g(\sqrt s)=4\sin^2(\pi s)\int_0^\infty \psi_*(it)e^{-\pi s t}\,dt .
+\end{equation}
+For $s>0$ subtract the first term of \eqref{pole} in the integral
+and add its transform
+\[
+ \frac1{160\pi}\left(\frac1{(s-1)^2}
+                  -\frac{L+2+5/3}{s-1}\right).
+\]
+Analytic continuation after multiplication by the sine square gives
+$g(1)=\pi/40$, and \eqref{pole} gives $g(0)=24\pi/5$.
+
+For $0<s<1$ this rational expression is positive. We show the subtracted
+integrand is positive as well. This follows from \eqref{atanh} unless
+$\pi t>L+2+5/3$, when $q<.002$. The product formulas give
+\[
+ \frac ab=16q\prod_{m\ge1}
+    \left(\frac{1+q^{2m}}{1+q^{2m-1}}\right)^8<16q,\qquad
+ \frac{ac^2}{16q}
+ =\prod_{m\ge1}(1-q^{2m})^{12}(1+q^{2m})^8(1-q^{2m-1})^{16}<1 .
+\]
+Thus $\Phi>1/(16q)$ and
+$\psi=\Phi(-\ell-2v)>(\pi t-L-2)/(16q)$.
+Moreover $ab/c^2\ge16q$ and
+\[
+ \frac{abc}{16q}=\prod_{m\ge1}(1-q^{2m})^{12}
+ \ge1-\frac{12q^2}{1-q^2}.
+\]
+It follows that $(ab/c^2)\psi>5/3$ while
+$(1/(abc)-1/(16q))/6<13q/96$. This proves positivity and all
+claims about the zeros.
+
+\subsection{The physical function}
+
+Let $f=\widehat g$. Fourier transformation in dimension sixteen
+replaces a Gaussian parameter $z$ by $w=-1/z$ with prefactor $z^{-8}$.
+The three integrands after the substitution have factors
+\[
+ A(w)=w^6\psi_*(-1/w-2),\quad B(w)=w^6\psi_*(-1/w+2),
+ \quad C(w)=w^6\psi_*(-1/w).
+\]
+The starting points become $-1/2,1/2,i\infty$, respectively.
+By \eqref{laws}, $A+B=2C$ and $A(w-1)=-B(w)$, the latter by
+putting $z=2-1/w$ so $Vz=-1/(w-1)-2$. One can start vertically at
+the finite cusps. In the original variable this changes vertical
+approach by a horizontal error of order the square of the height.
+After translation and inversion the real parts stay bounded, so
+\eqref{C} makes the joining integrals tend to zero.
+Now $B=C-2\pi i w^6\Phi_*(-1/w)$, with
+\[
+ -2w^6\Phi_*(-1/w)
+ =\frac{2(b+c)(bc+a^2/10)}{bca^4}
+ =\frac{q^{-4}}{16384}+\frac{21q^{-2}}{10240}+\frac{93}{2560}+O(q^2).
+\]
+Consequently $K(t)=i B(1/2+it)$ is real and
+\[
+ K(t)=\pi\left(-\frac{e^{4\pi t}}{16384}
+                 +\frac{21e^{2\pi t}}{10240}-\frac{93}{2560}\right)
+                 +O(e^{-2\pi t}).
+\]
+Reality follows also from the vertical formulas below. Move the
+common endpoint to infinity for $s>4$ and combine the vertical paths
+using $A(w-1)=-B(w)$. This gives
+\begin{equation}\label{fs}
+ f(\sqrt s)=-2\sin(\pi s/2)\int_0^\infty K(t)e^{-\pi s t}\,dt .
+\end{equation}
+Subtracting the three displayed terms of $K$ yields a continuation
+with the integral's polar part
+\[
+ -\frac1{16384(s-4)}+\frac{21}{10240(s-2)}-\frac{93}{2560s}.
+\]
+Thus the pair $F=16384 f/\pi$, $G=16384 g/\pi$ has the asserted
+values, zeros and Fourier relation.
+
+\subsection{An explicit envelope}
+
+We give details of the only cusp bounds used in the proof. They give
+\begin{equation}\label{Kbd}
+ |K(t)|\le
+ \begin{cases}
+ 188\,t^6e^{-3\pi/(4t)}&0<t\le1/2,\\
+ .00075\,e^{4\pi t}&t\ge1/2.
+ \end{cases}
+\end{equation}
+For the first line put $w=1/2+it$ and $w'=-1/(2-1/w)=-1/2+i/(4t)$.
+Then $B(w)=(2it)^6 C(w')$ and $q_{w'}=-i p$ with
+$p=e^{-\pi/(4t)}<.208$. In $C=\sum c_j q^j$ all even coefficients
+vanish by \eqref{C}. We use the finite rational calculations
+\begin{equation}\label{coef}
+ c_3=-512/175,\quad c_5=-2048/225,\quad
+          \sum_{j=7}^{119}|c_j|(.208)^{j-5}<6.3 .
+\end{equation}
+The first two terms have opposite phases on this line. The first
+dominates the second and $6.3<2048/225$. Hence the truncation has
+absolute value at most $(512/175)p^3$.
+
+For completeness $C$ is analytic on $|q|<1$ by the theta products
+and the cancellation at zero. On $|q|=.3$, the series give
+$.00038<|b|,|c|<12$ and $3<|a|<8$. Indeed the deviations of
+$\theta_3,\theta_4$ from one are at most $6/7$ and that of
+$\theta_2/(2q^{1/4})$ is at most $.3^2/(1-.3^2)$. Thus
+$|\log(c/b)|\le8\log7<16$ by the log series. Formula \eqref{C}
+bounds $|C|$ by $10^{10}$ there. The Cauchy bound for the tail
+after division by $p^3$ is at most
+$10^{10}(.208)^{117}/(.3^{120}(1-.208/.3))<10^{-6}$.
+Multiplying by $64t^6$ proves the first line of \eqref{Kbd}.
+
+For the other line put $p=e^{-\pi t}<.208$ and take $b=U+iV$,
+$c=U-iV$, $a=2iV$ at $w=1/2+it$. We have $V>0$ by nonvanishing
+and the expansion of $a$. With $M=|b|^2$, $\alpha=\arg b\in(0,\pi)$,
+the logarithm in \eqref{C} is $-2i\alpha$ by continuity. Hence
+\[
+ K(t)=\left(\frac1{10}-\frac M{4V^2}\right)
+      \frac{V+U(\pi-\alpha)}{V^2M}+\frac1{12VM}.
+\]
+The fraction is positive, by $\tan(\pi-\alpha)>\pi-\alpha$
+when $U<0$. The two terms therefore have opposite signs and
+$|K|\le(\pi+1)|b|/(4V^4)$ by bounding each separately.
+The $\theta_2$ series and the even and odd parts of $\theta_3$ give
+\[
+ V\ge8p(1-p^2-p^6/(1-p^6))^4,\qquad
+ |b|\le\left((1+2p^4/(1-p^4))^2+(2p/(1-p^8))^2\right)^2 .
+\]
+The second line of \eqref{Kbd} follows at once.
+
+In \eqref{fs} at $s=d^2$ extend the first estimate to an integral
+over all positive $t$, and use
+\[
+  t^6\le\tfrac12(h^{-1/2} t^{13/2}+h^{1/2} t^{11/2}),
+  \qquad h=\sqrt3/(2d).
+\]
+For $n\ge0$ the Gaussian moments satisfy
+\begin{align*}
+ I_n&=\int_0^\infty t^{n-1/2}e^{-3\pi/(4t)-\pi d^2t}\,dt\\
+    &=\frac{e^{-\pi\sqrt3 d}}d\,h^n
+       \sum_{j=0}^n\frac{(n+j)!}{j!(n-j)!(2\pi\sqrt3 d)^j}.
+\end{align*}
+This follows by differentiation of the Gaussian integral at $n=0$
+or by integration by parts. The envelope before rounding up is
+\[
+ \frac{32768}{\pi}\left(94(h^{-1/2}I_7+h^{1/2}I_6)
+       +.00075\frac{e^{-\pi(d^2-4)/2}}{\pi(d^2-4)}\right).
+\]
+After division by $d^{-15/2}e^{-5.44d}$ each term decreases on
+$d\ge4$. For the last term use $4\pi-5.44>15/8$. Evaluation at
+four gives a coefficient below $2500000$. This proves
+Theorem~\ref{kernel}.
+\section{Contact moments and distant points}
+
+Use the normalized Gegenbauer polynomials in dimension sixteen,
+\[
+ Z_0=1,\quad Z_1(t)=t,\quad
+ (i+14)Z_{i+1}(t)=(2i+14)t Z_i(t)-iZ_{i-1}(t).
+\]
+On the unit sphere $\sphere$ with probability measure the space of
+harmonics of degree $i$ has dimension
+$h_i=\binom{15+i}{15}-\binom{13+i}{15}$.
+For clarity we record the two uses of the addition formula. Write
+$E_i(e)$ for the vector of values at $e$ of an orthonormal basis
+divided by $\sqrt{h_i}$. Its inner product with $E_i(f)$ is
+$Z_i(e\cdot f)$. Indeed the kernel is invariant under rotations,
+is zonal harmonic in either variable and has value one on the
+diagonal by integration. For $e'$ averaged uniformly at fixed
+$e\cdot e'=v$ one has
+\[
+  \operatorname{av}E_i(e')= Z_i(v) E_i(e).
+\]
+This follows from the one-dimensional space of zonal harmonics about
+$e$, evaluating by inner product with $E_i(e)$. The same formulas
+follow by restricting homogeneous harmonic polynomials to the sphere.
+
+\subsection{The cost of unpaired contacts}
+
+Suppose \eqref{local} holds with zero tolerance. At each $x$ let
+\[
+ U_x=\#\{s\in S_x:-s\notin S_x\},\qquad
+ M_{i,x}=\sum_{s\in S_x} E_i(s/2).
+\]
+Expand
+\[
+ R(t)=\frac3{172}(t+3)(t+40)t(t^2-1)(t^2-4)
+     =\sum_{i=0}^7 b_i Z_i(t/4).
+\]
+Here $b_0=1$ and all $b_i>0$ by the recurrence.
+The inner products of distinct contacts belong to
+$\{-4,-3,-2,-1,0,1,2\}$. This includes the case of distance four,
+whose square is already even. Except at $-4$, $R$ vanishes there.
+Also $R(-4)=\mu=540\cdot36/43$ and $R(-4)+R(4)=4320$.
+Summing $R$ over the ordered pairs of contact steps, including the
+diagonal, gives the identity
+\begin{equation}\label{D}
+   D_x+\mu U_x=n_x\delta_x,\qquad
+   D_x=\sum_{i=1}^7 b_i\|M_{i,x}\|^2 .
+\end{equation}
+In particular $\delta_x\ge0$. At equality the contacts are paired
+and form a spherical $7$-design.
+
+\subsection{Annular estimates}
+
+Put $M(r)=18(1+r^2/2)^8$. Every ball of radius $r$ contains at most
+$M(r)$ packing centers. To see this, use the function
+$\phi(z)=(1-|z|^2/2)_+$. The sum of its translates centered at the
+packing points is at most one. For the $m>0$ active points, the sum of
+their squared distances to the tested position is at least the sum to
+their centroid, which is at least $2(m-1)$ by separation and the
+variance identity. Each translate has integral $2^8\vol(B_1)/9$.
+Its half towards the origin for a center $y$ with $|y|\le r$ lies
+inside $B_{\sqrt{r^2+2}}$. Integration gives the estimate.
+
+Define
+\begin{equation}\label{ann}
+ \mathcal E=\int_4^\infty (-H'(r))M(r)\,dr
+ \ \le\ H(4)M(4)\frac{5.44+15/8}{5.44-17/8}<47 .
+\end{equation}
+Here $M(r)/M(4)\le(r/4)^{16}$, and after the power in $H$ we
+bound $(r/4)^{17/2}$ by $e^{17(r-4)/8}$.
+Layer integration of $H$ bounds its sum over centers of radius
+at least four by $\mathcal E$.
+
+We will also use this estimate for functions of the direction
+$e_y=y/|y|$. Let $B$ be a nonnegative function on $\sphere$ of
+spherical mean $\overline B$. Suppose $A(e)\ge0$ satisfies
+\[
+   A(e)\le \operatorname{av}_{e'\cdot e=v} B(e')
+                 \qquad(\sqrt{7/8}\le v\le1).
+\]
+Then for any packing
+\begin{equation}\label{annang}
+        \sum_{|y|\ge4} H(|y|) A(e_y)\le \mathcal E\,\overline B .
+\end{equation}
+Indeed restrict to $4\le|y|\le r$ and integrate as above on the
+inward halves with the extra factor $B$ of the direction of the
+integration point. On each half the angular cosine with $e_y$ is at
+least $\sqrt{1-2/|y|^2}\ge\sqrt{7/8}$ and the angular distribution
+is rotation invariant about $e_y$. The lower bound thus uses
+$A(e_y)$, and the upper bound gains the factor $\overline B$.
+Layer integration proves \eqref{annang}.
+
+\section{The polynomial inequalities}
+
+In this section put $a=.965$ and write $u_+=\max(u,0)$.
+Take $P(z)$ in ordinary powers of $z$, $W(z)$ in powers of $(z-a)_+$,
+and $T$ in the basis $Z_i$, with these integer numerators.
+\begin{center}
+\begin{tabular}{r r r r}
+\toprule
+$i$ & $10^5[z^i]P$ & $10^4[(z-a)_+^i]W$ & $10^5[Z_i]T$\\
+\midrule
+0& $-216052$ & $0$ & $600000$\\
+1& $-182377$ & $2899443$ & $6192095$\\
+2& $3374624$ & $16436355$ & $32610954$\\
+3& $2269457$ & $35947290$ & $111487007$\\
+4& $-17185665$ & $42820179$ & $280431489$\\
+5& $-9654439$ & $20467993$ & $534986228$\\
+6& $14008039$ & $10575892$ & $813868515$\\
+7& $8783724$ & & $951337733$\\
+8& & & $892471055$\\
+9& & & $564062998$\\
+10& & & $268370708$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Unlisted coefficients vanish. Put $\lambda=10001/10000$.
+We state together the needed inequalities. The arithmetic proof is in
+Section~\ref{check}.
+
+\begin{lemma}\label{poly}
+For $-2\le z\le2$ and $0\le u\le1/4$ put
+\[
+ l_j=\sqrt{1+2jzu+4j^2u^2},\quad
+ t_j=\frac{z+4ju}{l_j},\qquad
+ L_j=\frac{2jz+4j^2u}{1+l_j}\qquad(j=1,2).
+\]
+Use $t_j$ only when $l_j\ge4u$. Then
+\begin{equation}\label{transfer}
+ W(z)-\lambda\!\!\!\sum_{\substack{j=1,2\\l_j\ge4u}}
+           l_j^{-15/2} e^{-5.44L_j} W(t_j) \ \ge\ P(z).
+\end{equation}
+For $-2\le z\le2$, $.935\le v\le1$,
+\begin{equation}\label{major}
+     \sum_{i=0}^{10} [Z_i]T\, Z_i(z/2)Z_i(v)\ \ge\ W(z).
+\end{equation}
+Writing $P(z)=\sum p_i Z_i(z/2)$ and
+$\lambda_i=\min_{.935\le v\le1} Z_i(v)$, we have
+\begin{equation}\label{consts}
+ .979<p_0<.981,\quad \lambda_i>0\ (1\le i\le7),\qquad
+          \sum_{i=1}^7\frac{p_i^2}{b_i h_i\lambda_i^2}<36 .
+\end{equation}
+\end{lemma}
+
+There are two consequences of the angular estimates. First for a
+single length-two step $s$,
+\begin{equation}\label{W}
+   \sum_{|y|\ge4}H(|y|)W(s\cdot e_y) \le 6\mathcal E .
+\end{equation}
+In fact \eqref{major} at $v=1$ gives $T\ge0$, and the left side of
+\eqref{major} is the average of $T((s/2)\cdot e')$ at $e'\cdot e=v$
+when $s\cdot e=z$. Use \eqref{annang} with this function of $e'$,
+whose mean is six. Second, at any packing center $x$ write
+\[
+   J_x(e)=\sum_{s\in S_x}P(s\cdot e)-p_0 n_x
+          =\sum_{i=1}^7 p_i\ip{E_i(e)}{M_{i,x}} .
+\]
+Then
+\begin{equation}\label{J}
+  \sum_{y\in Y,\ |y-x|\ge4} H(|y-x|)\,J_x(e_{y-x})^2
+       \le 36\mathcal E\,D_x .
+\end{equation}
+For the $i$th harmonic use $B(e')=\ip{E_i(e')}{M_{i,x}}^2$.
+The mean is $\|M_{i,x}\|^2/h_i$ by orthonormality. Jensen's
+inequality at fixed cosine allows $A(e)=\lambda_i^2 B(e)$.
+Apply \eqref{annang}, the triangle inequality for the weighted
+square norm, and Cauchy--Schwarz in $i$ with \eqref{consts}.
+This proves \eqref{J}.
+\section{Reflection and density}
+
+\subsection{A weighted form of the reflection estimate}
+
+Use a finite positive measure $\gamma$ on packings with a center at
+the origin. Write $\langle A\rangle=\int A(Y)\,d\gamma(Y)$. We use
+the local topology of convergence of clipped distance functions
+$\min(1,\dist(z,Y))$ uniformly on bounded sets. The pointed space is
+compact by separation and local compactness of bounded closed balls.
+Suppose \eqref{local} holds with $\eps=0$ on its support and
+\begin{equation}\label{transport}
+ \left\langle \sum_{v\in Y,\ |v|\le4} A(Y,v)\right\rangle
+ \ \le\ \lambda
+ \left\langle \sum_{v\in Y,\ |v|\le4} A(Y-v,-v)\right\rangle
+\end{equation}
+for nonnegative Borel functions of a pointed packing and a
+distinguished center $v$. Examples are the counting measure of all
+choices of origin in a finite packing or one period of a periodic
+packing. The change of origin is simply reversal of ordered pairs.
+The same inequality holds if each choice has a positive weight whose
+ratio at any two centers at distance at most four is bounded by
+$\lambda$ and the total weight is finite.
+
+At the origin abbreviate $S=S_0$, $\delta=\delta_0$, $n=n_0$,
+$U=U_0$ and $D=D_0$. Write $\bad(Y)=\{y\in Y:|y|^2\notin2\Z\}$
+and
+\[
+  S_*=\left\langle\sum_{y\in\bad(Y)} H(|y|)\right\rangle.
+\]
+We prove $S_*\le .83\langle\delta\rangle$.
+
+For a pair $0,y$ with $y\in\bad(Y)$ and a step $s\in S$, let
+$d=|y|$ and $z=s\cdot e_y$. Give the step weight $H(d)W(z)$.
+If $2s\in Y$, at least one of $s,2s$ makes an exceptional pair with
+$y$. Indeed
+\[
+ |y|^2-2|y-s|^2+|y-2s|^2=2|s|^2=8 .
+\]
+Bound the weight by counting it once at each such exceptional pair.
+Change the origin to $js$ in the term so counted, using
+\eqref{transport} with $v=js$ and multiplying by at most $\lambda$.
+In the new coordinates the step is reversed. For $j=2$ this
+reversed step still ends at a center, namely the intermediate center.
+
+To see the resulting upper bound, fix the new origin and again name
+the exceptional partner $y$ and the reversed step $s$. For each
+$j=1,2$ there is at most one possible previous origin $js$.
+With $u=1/d$, $d=|y|$, $z=s\cdot e_y$, we have
+\[
+ |y-js|=dl_j,\qquad |y-js|-|y|=L_j,\qquad
+       (-s)\cdot e_{y-js}=t_j .
+\]
+The previous distance was at least four, so $l_j\ge4u$.
+The ratio of the previous $H$ to the current $H$ is
+$l_j^{-15/2}e^{-5.44L_j}$. Thus the sum subtracted in
+\eqref{transfer} bounds precisely the possible incoming terms
+after division by $H(d)$, allowing extra terms when a previous
+origin does not exist.
+
+If $2s\notin Y$, change the origin to $s$ instead. There the
+step $-s$ has no opposite. For every such unpaired step the old
+origin is determined, and the sum over its possible partners costs
+at most $6\mathcal E$ by \eqref{W} around that old origin.
+Integrating the original weights, applying the preceding bounds
+and subtracting the incoming terms by \eqref{transfer} therefore gives
+\begin{equation}\label{money}
+ \left\langle\sum_{y\in\bad(Y)}H(|y|)\sum_{s\in S}P(s\cdot e_y)
+ \right\rangle\le6\lambda\mathcal E\langle U\rangle.
+\end{equation}
+All these sums converge absolutely by \eqref{ann} and the contact
+bound. They are Borel since the local counts and steps can be
+tested on bounded sets and the sums taken by exhaustion.
+
+Replace the inner sum by $p_0(4320-\delta)+J_0(e_y)$.
+By \eqref{J} the error integrated against the exceptional pairs is at
+most $\sqrt{36\mathcal E\langle D\rangle S_*}$. Consequently
+\begin{align*}
+ 4320p_0 S_* &\le p_0\mathcal E\langle\delta\rangle+
+        6\lambda\mathcal E\langle U\rangle
+        +\sqrt{36\mathcal E\langle D\rangle S_*}\\
+ &\le 47\langle\delta\rangle+.63\mu\langle U\rangle
+       +.2\cdot4320 S_*+.5\langle D\rangle .
+\end{align*}
+For the last two terms use $36\cdot47/(4\cdot.2\cdot4320)<.5$.
+By \eqref{D}, $\mu U+D\le4320\delta$. Hence
+\[
+  S_*\le \frac{47/4320+.63}{.979-.2}\langle\delta\rangle
+       \le .83\langle\delta\rangle .
+\]
+This proves the finite and periodic claims of Theorem~\ref{reflection}.
+For the last claim weight each possible origin $x$ by
+$e^{-\sigma |x|}$ for $0<4\sigma<\log\lambda$. The measure is finite,
+so vanishing contact deficits force $S_*=0$. Every center has positive
+weight and the envelope is strictly positive. This finishes the proof.
+
+\subsection{The exact density bound}
+
+For finite $Y$ of size $N$ write $\nu$ for its counting measure.
+By Theorems~\ref{kernel} and \ref{reflection}, at zero tolerance
+\begin{equation}\label{ps}
+  \sum_{x,y\in Y} F(x-y)
+   \le N(F(0)+4320)-.17\sum_x\delta_x .
+\end{equation}
+The same estimate holds for sums per period.
+For $Y$ cut from a packing obeying the exact condition by a ball $B_R$ let $\sigma$ be
+volume measure on the concentric ball $B_{R+\sqrt R}$. Since
+$G\ge0$, the bilinear form with kernel $F$ is positive semidefinite.
+Its value on $\nu,\sigma$ is $N(G(0)+o(1))$ by the tail estimate.
+On $\sigma,\sigma$ it is $\vol(B_{R+\sqrt R})(G(0)+o(1))$ by
+dominated convergence of the normalized ball overlaps. Cauchy--Schwarz
+and \eqref{ps} give upper number density at most
+$(F(0)+4320)/G(0)=1/16$, uniformly in the center of the ball.
+
+For a periodic packing the zero Fourier coefficient gives the same
+bound by Poisson summation. At equality all $\delta_x=0$ and there
+are no exceptional pairs. The classification of \cite{comp} thus
+applies.
+\section{Stability and positive tolerance}
+
+Here we use the local volume identity and estimates of
+\cite[Sections 3--6]{comp}. The new point is that the reflection
+estimate applies to a limiting distribution of configurations around
+chosen centers. In particular no rate of convergence to integral angles
+is required.
+
+Let $\mathcal P$ be the family of isometric copies of the reference
+packings listed in Theorem~\ref{main}. With $d_Y(z)=\min(1,\dist(z,Y))$,
+define
+\[
+ b(Y-x)=\min_{X\in\mathcal P}\ \sup_{|z-x|\le20}|d_Y(z)-d_X(z)|.
+\]
+This is continuous in the local topology. We claim the stronger
+conclusion that under \eqref{local}, for some $\kappa>0$, $C_1<\infty$,
+\begin{equation}\label{stab}
+  16\#(Y\cap B_R)+\kappa\int_{B_R} b(Y-x)\,dx
+                \le\vol(B_R)+C_1(1+R)^{15}
+\end{equation}
+on every ball, and on a period torus without boundary term.
+
+\subsection{The Fourier energy and rigidity}
+
+Set $k=16F/G(0)$. Thus $\widehat k(0)=16$,
+$k(0)=1-4320k(2)$ and $k(2)>0$. As in \cite[Section 6.1]{comp}
+there is a real even radial Schwartz function $r$ with $r*r=k$
+and $\widehat r(0)=4$. Take the positive square root of $\widehat k$
+below squared radius two and alternate the sign across the double
+zeros. Indeed \eqref{gs} exhibits this choice above squared radius
+one by taking the square root of the positive Laplace transform
+and the signed sine. The derivative ratios of the Laplace transform
+are bounded for $s\ge2$ by the moments at $s=2$, since tilting by a
+decreasing exponential decreases all positive moments. Together
+with rapid decay from \eqref{C} this gives the Schwartz estimates.
+
+For the counting measure $\mu_Y$ set
+\[
+ \nu_Y=\mu_Y-dx/16,\qquad u_Y=r*\nu_Y,\qquad
+                   h_Y=k*\mu_Y-1 .
+\]
+On every reference $u_Y=0$ by Poisson summation at equality. If
+$u_Y=0$ and all squared distances are even, then $Y$ is a reference,
+even without a periodicity hypothesis. To see the connection with
+\cite[Section 3]{comp}, let $k_0$ be the normalized kernel there.
+Its Fourier transform has double zeros at the same squared radii
+as $\widehat k$. Since $\widehat r$ has only simple zeros,
+$\widehat k_0/\widehat r$ is smooth. By testing
+$\widehat r\,\widehat{\nu_Y}=0$ against compactly supported smooth
+functions times this quotient, we get $\widehat k_0\,\widehat{\nu_Y}=0$.
+This gives the identity $k_0*\mu_Y=1$ needed in that classification.
+
+Choose a continuous radial bump $\chi$ with values in $[0,1]$ equal
+to one near radius two and zero outside $(1.9,2.2)$, and put
+\[
+  \ell_Y(x)=4320-\sum_{y\in Y}\chi(y-x),\qquad x\in Y .
+\]
+On exact configurations this is $\delta_x$. It is nonnegative
+uniformly on all configurations satisfying \eqref{local} for
+sufficiently small tolerance. Otherwise take a sequence of pointed
+counterexamples with tolerances tending to zero. At least 4321
+points in the indicated annulus survive in the limit, all at radius
+two, a contradiction. Local limits obey the exact restriction because
+the cutoff in \eqref{local} is strict.
+
+\subsection{The local estimates used from the companion paper}
+
+Work on a period torus of volume $V$ and $N$ centers, enlarging the
+periods by passage to a sublattice as needed. Sums over neighbors use
+the periodic lift. Write $L=V-16N$ and $\cD=\int b(Y-x)\,dx$. Take a
+maximal 1-separated set of points with $b(Y-x)\ge\theta$ as in
+\cite[Section 6.2]{comp}, of cardinality $B$. Here $\theta$ is a
+sufficiently small fixed positive number. We recall two estimates
+in a form that specifies the dependence on the weight $w$.
+\begin{align}
+  \cD&\le C(L+C'B),\label{L1}\\
+  L&\ge16\int w u_Y^2-16\sum_{x\in Y} w(x)h_Y(x)
+                   -\frac C{H_0}(\cD+B).\label{L2}
+\end{align}
+In the second estimate take $H_0$ large and $0\le w\le1$ smooth,
+equal to one within $H_0$ of the separated set, with
+\begin{equation}\label{weights}
+ \|\partial^\alpha w\|_\infty\le C_\alpha H_0^{-|\alpha|},\qquad
+ \|\partial^\alpha w\|_1\le C_\alpha H_0^{16-|\alpha|} B
+       \qquad (0\le|\alpha|\le18).
+\end{equation}
+
+For precision, \eqref{L1} is (6.3) of \cite{comp}. For \eqref{L2}
+use the proof of (6.7) and the two following convolution comparisons
+there. Outside the $H_0$-neighborhood the local volume identity gives
+a nonnegative surplus plus a divergence for $1-16\eta*\mu_Y$, where
+$\eta$ is a smooth bump of mass one. Integrating against $1-w$
+costs $O((\cD+B)/H_0)$ by replacing $\nabla w$ by its convolution
+with the low-frequency cutoff of that proof. Against $w$ we may
+replace $1-16\eta*\mu_Y$ by $-h_Y$ to the same accuracy, since
+$k-16\eta$ has mass zero. The cutoff replacements use Taylor
+remainders bounded by \eqref{weights}. The $L^1$ estimates (6.4)
+of \cite{comp} use only rapid decay, local matching to the same
+references and vanishing of the tested fields on the references.
+In particular they give $\|u_Y\|_1\le C(\cD+B)$ with the present
+$r$. Finally
+\[
+ -\int w h_Y=16\int u_Y\,\big(r*(w\nu_Y)\big)
+                   -16\sum_{x\in Y} w(x)h_Y(x).
+\]
+Replacing $r*(w\nu_Y)$ by $wu_Y$ costs $O(1/H_0)$ in uniform norm
+by the first absolute moment and separation. This explains
+\eqref{L2} for the current normalization, including the diagonal
+contribution in $h_Y(x)$.
+
+We require also $w(x)\le e^{|x-x'|/H_0} w(x')$ for every pair.
+If $B=0$ take $w=0$. Otherwise, with $\rho$ the distance to the
+separated set, smooth
+$\exp(-(\rho-2H_0)_+/H_0)$ by convolution with a smooth probability
+bump of radius $H_0/2$ at that scale. The relative bound survives
+convolution. The unsmoothed function has integral at most
+$C H_0^{16}B$ by bounding it by the sum of the bump profiles about
+the individual points. Differentiating the smoothing bump gives
+\eqref{weights}. By separation, $\sum_{x\in Y} w(x)\le C H_0^{16}B$
+as well.
+
+\subsection{Passing the reflection estimate to a local limit}
+
+Choose $H_0$ large enough that $e^{5/H_0}<\lambda$. For fixed $H_0$
+and tolerances tending to zero we have, uniformly on periodic packings,
+\begin{equation}\label{limit}
+  \sum_{x\in Y} w(x) h_Y(x)
+   \le -.17 k(2)\sum_{x\in Y} w(x)\ell_Y(x)+o(1)H_0^{16}B .
+\end{equation}
+Indeed consider any sequence with $B>0$ and take a weakly convergent
+subsequence of the finite measures
+\[
+  \frac1{H_0^{16}B}\sum_{x\in Y} w(x)\delta_{Y-x}
+\]
+on the compact pointed space. Here $\delta_{Y-x}$ denotes a unit
+point mass. The masses are bounded as above, and every limit $\gamma$
+is supported on exact configurations. It satisfies \eqref{transport}.
+To check this, first use continuous nonnegative tests supported
+in $|v|<5$ with the sum over all centers. Before passage to the limit,
+change the origin by reversing each ordered pair. This costs a factor
+at most $e^{5/H_0}$. These tests against the pair measures pass to
+the limit by local convergence and separation. The resulting measure
+inequality therefore holds on Borel sets inside $|v|<5$, in particular
+for \eqref{transport}.
+
+Both $h_Y(0)$ and $\ell_Y(0)$ are continuous bounded functions of
+the pointed configuration, by separation and rapid decay.
+On the support of the limit,
+\[
+  h_Y(0)
+     \le k(2)\left(-\delta_0+\sum_{y\in\bad(Y)} H(|y|)\right).
+\]
+Apply the weighted reflection argument to $\gamma$ to obtain
+\eqref{limit}, since any sequence violating it by a fixed positive
+amount after normalization would give a contradicting limit.
+
+\subsection{Gain at each bad point}
+
+For some $A,c>0$ and sufficiently small tolerance, if $b(Y-z)\ge\theta$
+then
+\begin{equation}\label{gain}
+  \int_{B_A(z)} u_Y^2+\sum_{x\in Y\cap B_A(z)}\ell_Y(x)\ge c .
+\end{equation}
+If this failed, take $A\to\infty$, $c\to0$, $\eps\to0$ and a local
+limit around $z$. The Fourier fields converge locally uniformly.
+In the limit $u_Y=0$ everywhere and all contact deficits vanish.
+By Theorem~\ref{reflection} all squared distances are even, so the
+rigidity argument above yields a reference, violating the threshold.
+This proves \eqref{gain}.
+
+Use $H_0>A$ in \eqref{L2}. Bounded overlap about the separated points,
+\eqref{limit} and \eqref{gain} give
+\[
+ L\ge c' B-\frac C{H_0}(\cD+B)-o(1)H_0^{16}B
+\]
+with $c'>0$ independent of $H_0$. Apply \eqref{L1}, first fixing
+$H_0$ sufficiently large and then taking the tolerance sufficiently
+small. This gives $L\ge c''B$, hence $L\ge\kappa\cD$. At equality
+all radius-20 neighborhoods agree with references. They glue by
+the recognition argument of \cite[Section 5]{comp}.
+
+To pass to an arbitrary ball insert the centers in that ball in a
+large period cell of a reference, first deleting all reference
+centers within distance five of the ball. Choose the cell large
+enough to separate the inserted ball from its other copies.
+Condition \eqref{local} persists. The count removed differs from
+$\vol(B_R)/16$ by $O((1+R)^{15})$ by counting bounded period cells.
+The local test is unchanged in the ball of radius $R-22$ when
+$R>22$ and is bounded by one everywhere. The torus estimate therefore
+gives \eqref{stab}. This proves Theorem~\ref{main}.
+\section{Arithmetic verification}\label{check}
+
+This section gives the computational part of the proof, with two
+implementations. The only stored numerical input is the table of
+integers above and the threshold $a=965/1000$, in
+\code{coefficients.json}. Run \code{python verify.py} in this
+directory with \code{python-flint} 0.9.0. Alternatively run
+\code{python cross.py} with just the Python standard library.
+The checks raise exceptions on failure. No search routine or solver
+is needed for either check.
+
+\paragraph{Modular constants.}
+Expand \eqref{C} by ordinary series operations, retaining terms
+through degree 123 before division by the factor of order four.
+The primary check uses rational series for $\theta_3,\theta_4$ and
+the series logarithm. The second uses $\theta_2$ directly and the
+Jacobi product expansion
+$\log(c/b)=-16\sum_{j\ {\rm odd},\,j>0}q^j/(j(1-q^{2j}))$.
+This verifies \eqref{coef}. The second also checks the three polar
+coefficients of the physical transform. Both implementations check
+\eqref{Kbd}, the envelope and \eqref{ann}. One uses integration by
+parts on the Gaussian moments and Arb balls for elementary functions.
+The other uses the finite moment sums and rational estimates, including
+the alternating arctangent series in Machin's identity for $\pi$.
+
+\paragraph{Harmonic comparisons.}
+The recurrence gives $b_i$ and $p_i$ by triangular elimination.
+Bernstein coefficients on $[.935,1]$ give lower bounds for the
+$\lambda_i$. These prove \eqref{consts} with a bound below $34.07$
+on the last sum. Independently one can compute all coefficients by
+orthogonal projection using the even moments
+$\prod_{j=0}^{k-1}(2j+1)/(16+2j)$ of a unit coordinate and vanishing
+odd moments. The second implementation uses these and checks
+positivity of the Taylor coefficients of $Z_i$ at $.935$.
+
+\paragraph{The angular majorant.}
+Subtract $W$ in \eqref{major} and split at $z=a$. Convert both
+polynomials to tensor product Bernstein form on the rectangles and
+subdivide until all coefficients are nonnegative. For clarity,
+the degree-$m$ Bernstein coefficients on $[0,1]$ of $\sum c_i x^i$
+are $\sum_{i\le j} c_i\binom ji/\binom mi$ at index $j$. Their
+minimum is a lower bound. After affine substitution use this rule
+in each variable with $m=10$. The primary check needs 19 final
+rectangles. The other check substitutes $v=(.935+s)/(1+s)$,
+multiplies by $(1+s)^{10}$ and proves positivity of each coefficient
+of $s$ by Sturm's theorem in $z$ on each of the two intervals.
+
+\paragraph{The reflection inequality.}
+Again split at $z=a$. On a box $z\in[L,R]$, $u\in[v,y]$ use
+the least Bernstein coefficient for $W-P$ on $[L,R]$.
+For each $j=1,2$ drop the incoming term if
+\[
+  1+2jRv+(4j^2-16)v^2<0.
+\]
+Indeed at fixed $u$ the expression is maximal at $R$ and its
+nonnegative set for $u\ge0$ is an initial interval. Otherwise
+bound $l_j^2$ below by
+\[
+  \max\{16v^2,1+2Lm+4m^2\},\qquad
+       m=\min\{jy,\max\{jv,-L/4\}\}.
+\]
+The lower bound $16v^2$ is valid on the part where the term is
+included. Bound $t_j$ above by its value at $(R,y)$ and $L_j$ below
+by its value at $(L,v)$. Indeed the partials of $t_j$ with respect
+to $z$ and $ju$ have numerators $1+jzu$ and $4-z^2$ over $l_j^3$,
+both nonnegative. Also $L_j$ increases with $z$ and is a secant
+slope of a convex norm function of $u$. Use the continuous limit at
+$u=0$. The possible zero $l_j=0$ occurs only at the corner
+$z=-2$, $j=2$, $u=1/4$ and is excluded from the sum.
+Since $W$ is increasing, the bounds suffice.
+
+Certify a box when the lower bound for $W-P$ exceeds $\lambda$
+times the sum of incoming upper bounds. Otherwise bisect and repeat.
+Use the $z$ direction when the lower bound is nonpositive or the
+$z$ width exceeds four times the $u$ width. The primary check uses
+exact rational Bernstein coefficients, Arb intervals at 180 bits
+and 4774 final rectangles of maximum depth 31. This proves
+\eqref{transfer} and completes Lemma~\ref{poly}.
+
+The other check bounds $W-P$ by a Taylor expansion at $L$, retaining
+each negative term at the full interval width. It uses direct
+interval evaluation for $l_j^2,t_j,L_j$ and outward rounding in
+units of $10^{-28}$. Square roots use integer floor roots, and
+$e^x\le(1-x/2^{28})^{-2^{28}}$ when $x<2^{28}$ bounds the exponential
+from above by 28 rounded squarings. This decomposition uses
+12229 final rectangles of maximum depth 34. Both checks also verify
+the final scalar comparisons in the proof of Theorem~\ref{reflection}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{comp} JUrban/sp2 research repository,
+\emph{A modular Fourier bound for sphere packing in dimension 16
+with forbidden distances}, companion draft, 26 December 2026,
+\code{followup/solo16/modular.pdf}.
+\bibitem{layers} JUrban/sp2 research repository,
+\emph{Rigidity of $E_8$ layers in dimension sixteen}, companion draft,
+27 December 2026, \code{followup/solo16/layers/layers.pdf}.
+\bibitem{via} M. Viazovska,
+\href{https://arxiv.org/abs/1603.04246}{The sphere packing problem in dimension 8},
+arXiv:1603.04246.
+\bibitem{ckmrv} H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska,
+\href{https://arxiv.org/abs/1603.06518}{The sphere packing problem in dimension 24},
+arXiv:1603.06518.
+\bibitem{ct} H. Cohn and N. Triantafillou,
+\href{https://arxiv.org/abs/1909.04772}{Dual linear programming bounds for sphere packing via modular forms},
+arXiv:1909.04772.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/20.5}{Section 20.5, Infinite Products} and
+\href{https://dlmf.nist.gov/20.7}{Section 20.7, Identities}.
+\end{thebibliography}
+\end{document}

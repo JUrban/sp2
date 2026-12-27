@@ -1,5 +1,9 @@
 # Congruent ball packings
 
+**[27 December · The lattice sphere packing problem in dimension sixteen](followup/solo16/lattice/lattice.pdf)** · [Source](followup/solo16/lattice/lattice.tex) · [Verification guide](followup/solo16/lattice/README.md) · [All solo research](followup/solo16/README.md). The new research draft gives a computer-assisted proof that the Barnes–Wall lattice is the unique optimal packing lattice in dimension 16 up to similarity. Both arithmetic implementations pass. The argument and code await independent scrutiny.
+
+For **arbitrary packings** in dimension 16, the [solo follow-up](followup/solo16/README.md) improves the upper bound to **0.022648844545489**. Optimality for general packings remains open.
+
 **[16D follow-up](followup/d16/README.md)** · [Two-page PDF](followup/d16/note.pdf) · The review of the Opus certificate and the subsequent refit give a strict upper bound of **0.022860998147921**. The sprint reports and tables below preserve the earlier results.
 
 **[Reports and data](deliverables/README.md)** · [Public comparison in 90 dimensions](deliverables/comparison/README.md) · [Final PDF](deliverables/sprint-final/sphere-packing-report.pdf) · [All 65,530 tabulated bounds](deliverables/sprint-final/results.csv)

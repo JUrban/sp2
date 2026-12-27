@@ -1,0 +1,662 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Nearly opposite partners in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}NEARLY OPPOSITE PARTNERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.6pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sm}{\smallsetminus}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lead}{\mathcal L}
+\newcommand{\Proj}{\operatorname{proj}}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{E_8}
+\newcommand{\Const}{\mathsf K}
+\newcommand{\money}{\mathsf A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}{\mathsf m}
+\newcommand{\sphere}{\mathbb S^{15}}
+\newcommand{\direc}[1]{\widehat{#1}}
+\newcommand{\gam}{\gamma}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\bad}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\topH}{\mathcal H}
+\newcommand{\lowH}{\mathcal L}
+\newcommand{\avgY}[1]{\left\langle #1\right\rangle}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\elloss}{\mathsf L}
+\newcommand{\marknum}{M_{\rm bad}}
+\newcommand{\ci}{\mathcal I}
+\newcommand{\paired}{S^\circ}
+\newcommand{\loss}{\mathsf L}
+\newcommand{\ob}{\mathcal W}
+\newcommand{\un}{S^{\rm u}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\N}{\mathsf N}
+\newcommand{\bd}{\mathsf B}
+
+\newcommand{\perpcost}{\Pi}
+\newcommand{\charge}{\mathcal R}
+\newcommand{\fac}{\eta}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\Hset}{\mathcal Q}
+\newcommand{\Dset}{\mathcal D}
+\newcommand{\Eset}{\mathcal E}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Nearly opposite partners in dimension sixteen\par}
+\vspace{10pt}
+{\large An angular bound by convexity\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+\begin{abstract}
+Let the squared distances below $11.86$ between distinct centers
+of a packing of unit balls be four, six, eight or ten. We derive
+the sharp density bound $\pi^8/(16\cdot8!)$. In fact, above ten we
+only need to test pairs of contacts at centers with more than
+3900 contacts. We also obtain a bound of 4320 for the number of
+points on the sphere of radius two with distinct-point inner
+products in $[-4,-1.93]\cup\{-1,0,1,2\}$. The proof gives a common bound for
+the contributions of nearly opposite partners to two different
+moment estimates. It combines convexity in the squared inner
+product with a count of the unpaired contacts. The unrestricted
+density and kissing number questions remain open.
+\end{abstract}
+
+\section{Results}
+
+For a set $Y\subseteq\R^{16}$ of minimum separation at least two write
+\[
+  \dens(Y)=\limsup_{R\to\infty}\sup_z
+            \frac{\#(Y\cap B_R(z))}{\vol(B_R)},\qquad
+  S_5(x)=\{v:0<|v|^2<5,\ x+v\in Y\}.
+\]
+A contact step at $x\in Y$ is a vector $v$ of length two with $x+v\in Y$.
+
+\begin{theorem}\label{simple}
+Suppose all squared distances between distinct points of $Y$
+below ten belong to $\{4,6,8\}$. Whenever more than 3900 balls
+touch a ball, suppose that no two of their centers have squared
+distance in $(10,11.86)$. Then $\dens(Y)\le1/16$, with equality
+attained by Barnes--Wall.
+\end{theorem}
+In particular the hypothesis in the abstract suffices. Distances
+at the right endpoint are allowed. The previous cutoff in
+\cite[Corollary 3]{weighted} was $11.942$.
+
+\begin{theorem}\label{local}
+Let $c=193/100$. Suppose $S$ lies on the sphere of radius two in
+$\R^{16}$ and
+\begin{equation}\label{prod}
+              v\cdot w\in [-4,-c]\cup\{-1,0,1,2\}
+                       \qquad(v\ne w\in S).
+\end{equation}
+Then $|S|\le4320$. At equality $S$ is antipodal, has integral
+products and forms a spherical $7$-design. At $|S|=4319$ exactly
+one member lacks its opposite.
+\end{theorem}
+
+\subsection{Local alternatives and a tolerance}
+
+Use $n=|S_5(x)|$ at a given center and define
+\begin{align*}
+ a(t)&=\max(0,\min(1,2.6(t-1),5.3(2-t))),\\
+ \bd_\eps&=\sum_{v,w\in S_5(x)}\pos{a(-v\cdot w)-6\eps},\\
+ U'&=\#\{v\in S_5(x): |v+w|\ge1/2\ \text{for all }w\in S_5(x)\}.
+\end{align*}
+We count ordered pairs unless indicated otherwise.
+
+\begin{theorem}\label{main}
+There is $\eps>0$ with the following property. Suppose
+\begin{equation}\label{short}
+  0<|x-y|^2<10\ \Longrightarrow\
+           \dist(|x-y|^2,2\Z)\le\eps\qquad(x,y\in Y).
+\end{equation}
+At each $x$ with $n>3900$ impose at least one of the following
+two tests, with the choice allowed to vary from center to center.
+\begin{align}
+ & |v-w|^2\notin(10+\eps,11.86-\eps)\qquad(v,w\in S_5(x)),
+                                                   \label{window}\\
+ & \bd_\eps\le
+ \begin{cases}
+  45U' & n>4020,\\
+  (125+1.35(4020-n))n& 3900<n\le4020 .
+ \end{cases}\label{old}
+\end{align}
+Then $\dens(Y)\le1/16$. The periodic equality classification and
+ball stability estimate of \cite[Section 5]{segments} continue to hold.
+\end{theorem}
+
+This gives Theorem~\ref{simple}, since under its hypotheses
+$S_5(x)$ consists exactly of contact steps. The proofs below first
+use $\eps=0$. At centers satisfying \eqref{window}, the squared
+distance of two contacts is $8-2v\cdot w$, giving \eqref{prod}.
+The main new case consists of contact sets with $n>4020$ satisfying
+\eqref{prod} but failing the weighted test \eqref{old}. We retain
+the radial inequality and the angular estimates of \cite{weighted}.
+For this case we need sharper information about the nearly opposite
+pairs in a single contact set. The next two sections concern an abstract
+$S$ as in Theorem~\ref{local}, independently of whether it arises
+from a packing.
+
+\section{Moment bounds for the contact set}\label{mom}
+
+Set $n=|S|$, $\paired=S\cap(-S)$, $\un=S\smallsetminus \paired$,
+$U=|\un|$, $\delta=4320-n$ and $d=\delta+U$.
+Call a member of $\paired$ paired. By considering both signs,
+a paired step has integral products with every other step, with
+products in $\{-2,-1,0,1,2\}$ away from its own line. Let
+\[
+  \bd=\sum_{v,w\in S}a(-v\cdot w),\qquad
+  m=\bd/U\quad(U>0),\qquad m=0\quad(U=0).
+\]
+The only positive terms have $t=-v\cdot w\in[c,2)$ with
+$a(t)=5.3(2-t)\le .371$, and both members unpaired.
+In the exact packing setting $\bd=\bd_0$.
+
+Write $Z_j^r$ for the zonal polynomial of degree $j$ in dimension
+$r$, normalized at one. Use $Z_j=Z_j^{16}$ by default. Write $S_j$
+for the sum of unit feature vectors at $v/2$ for $v\in S$, with
+inner products $Z_j(v\cdot w/4)$. As in \cite[Section 2]{weighted},
+take
+\begin{align*}
+ g(t)&=t(t^2-1)(t^2-4)/720,\qquad W_0(t)=720t g(t),\\
+ R(t)&=\tfrac3{172}(t+3)(t+40)\,720g(t)=1+\sum_{j=1}^7 b_j^{\rm R}Z_j(t/4),\\
+ R_*(t)&=540(t+2.83)g(t)=1+\sum_{j=1}^6 b_j^*Z_j(t/4).
+\end{align*}
+Write $D,D_*$ for the respective sums on $S^2$ less $n^2$, hence
+$D_*=\sum_{j>0} b_j^*\|S_j\|^2$, and similarly for $D$.
+The coefficients are positive and the even parts agree. With $\sum'$
+over distinct members of $\un$, the even contribution $D_e$
+and the two totals satisfy
+\begin{align}
+ E&=\sum' W_0(v\cdot w)/360,\qquad
+ D_e=n\delta-2160U+270E\le\min(D,D_*),\label{De}\\
+ 0&\le D\le n\delta+3.4\bd,\qquad
+ 0\le D_*\le n\delta+3.34\bd .\label{Dm}
+\end{align}
+\subsection{Correction polynomials}
+
+For a row $A=(a_0,\dots,a_7)$ write
+\[
+  L_A(t)=\sum_{j=1}^7 a_j Z_j(-t/4)-a_0,\qquad
+  h_A(U)=a_0(U-1)+\sum_{j=1}^7 a_j .
+\]
+This choice of signs means that $t$ always denotes the
+\emph{negative} of the product. We use four rows, displayed as
+integers in units of $10^{-10}$. Each row wraps after index three.
+\begin{center}\small
+\begin{tabular}{c|rrrr}
+\toprule
+ & $0$ or $4$ & $1$ or $5$ & $2$ or $6$ & $3$ or $7$\\ \midrule
+$Y_0$&140810100&3004674900&0&33713449200\\
+ &62459648600&74310007000&191897303300&164443559800\\ \midrule
+$B_0$&382070000&7228974220&0&75734681910\\
+ &169576357370&135266266290&520996297950&0\\ \midrule
+$C_0$&100&22592490&99817727&180739918\\
+ &1613103766&0&3980385917&0\\ \midrule
+$E_0$&100&27614834&122007359&220918676\\
+ &1971699179&0&4865231741&0\\ \bottomrule
+\end{tabular}
+\end{center}
+For every row we check $L_A(t)\le0$ at $t=-2,-1,0,1$. Positivity
+of the full zonal sums on $\un$ gives
+\begin{equation}\label{correction}
+             -\sum' L_A(-v\cdot w)\le U h_A(U).
+\end{equation}
+For $A=Y_0$ we also have $L_A+a\le0$ on $[c,4]$. Hence
+\begin{equation}\label{mean}
+                   \bd\le U h_{Y_0}(U),\quad h_{Y_0}(4320)<115 .
+\end{equation}
+This implies the exact test \eqref{old} for $3900<n\le4020$.
+Moreover on any pair contributing to $\bd$ we have
+$2-v\cdot w\ge2+c$. Summing $2-v\cdot w$ over all distinct
+members of $\un$ gives at most $2U(U+1)$, so
+\begin{equation}\label{umin}
+            (2+c)\bd\le.371\cdot2U(U+1),\qquad
+               m>45\ \Longrightarrow\ U\ge235 .
+\end{equation}
+
+\subsection{Two marked directions}
+
+Put $X_*$ equal to the largest $t\in(2,4)$
+for which some product is $-t$, taking $X_*=2$ if there is none.
+The following table gives pairs $(X,H)$.
+\begin{center}\small
+\begin{tabular}{c|rrrrrrrrr}
+$X$ &3.15&3.20&3.25&3.28&3.30&3.32&3.33&3.34&3.35\\
+$H$ &.75&2.5&7.5&13.5&18.5&25.5&29.5&34&39\\ \midrule
+$X$ &3.36&3.37&3.38&3.39&3.40&3.41&3.42&3.43&3.44\\
+$H$ &44.5&50.5&57.5&65&73&82&92&102.5&114\\ \midrule
+$X$ &3.46&3.48&3.50&3.52&3.54&3.56&3.58&3.60&3.62\\
+$H$ &141&172&208&253&303&360&425&500&580\\ \midrule
+$X$ &3.64&3.66&3.68&3.72&3.75&3.80&3.85&&\\
+$H$ &670&700&700&700&700&700&700&&
+\end{tabular}
+\end{center}
+\begin{lemma}\label{height}
+For $n\ge4010$ each table entry satisfies
+$X_*>X\ \Longrightarrow\ D_*>nH$.
+\end{lemma}
+\begin{proof}
+Take $u,v\in S$ with $u\cdot v=-X_*$ for $X_*>3.15$.
+Write $s=|u+v|$, $r=s^2=8-2X_*$ and for $w\in S$ put
+\[
+    a=u\cdot w,\quad b=v\cdot w,\quad
+    z=(a+b)/s,\qquad y=(a-b)/\sqrt{16-r}.
+\]
+Thus $z,y$ are coordinates on orthogonal unit axes. For a polynomial
+$P$ in these coordinates of degree at most six, write $\mu_P$
+for its spherical mean and $P_j$ for its degree $j$ harmonic component
+on the sphere of radius two. Use probability measure for the norms.
+By Cauchy--Schwarz as in \cite[Section 2]{average},
+\begin{equation}\label{cost}
+    \sum_{w\in S} P(z,y)\ge n\mu_P-\sqrt{D_*L},\qquad
+    L=\sum_{j=1}^6 \frac{\dim(\HH_j)}{b_j^*}\|P_j\|_2^2 ,
+\end{equation}
+where $\HH_j$ is the space of degree $j$ spherical harmonics.
+Each row of \code{projections.json} defines a polynomial $J$ with
+coefficients in units $10^{-10}$. Order the monomials by exponents
+$(k-2i,2i)$ for $k=0,\ldots,6$, then $i=0,\ldots,\lfloor k/2\rfloor$.
+Write $N=4010$.
+
+For $s\in(0,.25]$ and $s\in[.25,.45]$ use respectively the first
+and second rows with $P(z,y)=J(z,y)$. For $w\notin\{u,v\}$,
+$|a+b|\le2s\le.9<c-1$. Thus up to exchange only $(0,0)$,
+$(1,-1)$ and $(2,b)$ can occur. We test $P\le0$ at the first
+two and for the last we test it on
+$-2\le z\le2$, $y=(sz-4)/\sqrt{16-r}$, using evenness in $y$.
+The marked points each have value at most four, by evaluating
+at $(s/2,\sqrt{16-r}/2)$. The checks
+\[
+        N\mu_P>8,\qquad (N\mu_P-8)^2>N\cdot700 L
+\]
+give $D_*>700n$ by \eqref{cost}, since
+$(n\mu_P-8)/\sqrt n$ is increasing.
+
+Use the remaining rows in table order for $X\le X_*\le X_{\rm next}$,
+taking $3.90$ as the final right endpoint. These intervals include
+$.2\le r\le1.7$ and overlap the preceding tests since $.45^2>.2$.
+Now take $P(z,y)=J(sz,\sqrt{16-r}\,y)$. Let $h=8-2X$ be the upper
+limit on $r$. Away from $u,v$, test $J(a+b,a-b)\le0$ on
+integers $a,b\in\{-1,0,1,2\}$ with $(a+b)^2\le4h$.
+The remaining possibilities up to exchange have $a\le-c$ and
+$b=0,1,2$ since $2\sqrt h<1+c$. Test the same inequality for
+\[
+  a\le-c,\qquad |a+b(1-h/8)|\le
+                \tfrac14\sqrt{h(16-h)(4-b^2/4)} .
+\]
+Indeed projection perpendicular to $v$ gives this interval
+with $r$ in place of $h$. The intervals are nested since the
+derivative of their half-width exceeds $b/8$ through $r=1.7$.
+For the marked pair each point gives $p=J(r/2,8-r/2)$. Test
+\[
+                 f>0,\quad f^2>NHL
+          \qquad(f=N\mu_P,\ N\mu_P-2p)
+\]
+throughout the row. This bounds the sum from above by
+$2\max(0,p)$ and gives $D_*>nH$ as before. The table prices
+are nondecreasing, proving the lemma.
+\end{proof}
+\section{Nearly opposite partners}\label{partner}
+
+For $3.15\le X\le3.66$ and a polynomial $P$, put
+\[
+  k=\left\lfloor\frac8{X^2-8}\right\rfloor,\quad
+  r=8-k(X^2-8),\qquad
+  T_X(P)= k\,P(X)_+ + P(\sqrt{8+r})_+ .
+\]
+Our upper bound will retain the integer $k$ and this last partial
+contribution. The same calculation will apply separately to a
+contact moment and to a comparison involving two shells.
+
+\begin{lemma}\label{convex}
+Suppose $X\ge X_*$. For an allowed negative-product parameter
+$t=-v\cdot w$ write $P_{\rm raw}(t)$ for a contribution, taken
+to be zero for $t\in\{-2,-1,0,1\}$. Suppose
+$P_{\rm raw}+L_A=P$ on $[c,X]$, where $A$ is one of the
+correction rows and
+\begin{equation}\label{signs}
+  P\le0\quad(c\le t\le\sqrt8),\qquad
+  P'\ge0,\quad tP''-P'\ge0\quad(\sqrt8\le t\le X).
+\end{equation}
+Then
+\[
+        \sum' P_{\rm raw}(-v\cdot w)
+              \le U\big(h_A(U)+T_X(P)\big).
+\]
+\end{lemma}
+\begin{proof}
+After \eqref{correction} we need only bound the contribution
+for a fixed unpaired $v$ from steps $w$ with $t_w=-v\cdot w>\sqrt8$.
+If there are $k_0$ of them and $M=\sum t_w^2$, then
+\[
+  M^2\le4\left|\sum t_w w\right|^2
+       \le 8M+8\left(\sum t_w\right)^2\le8(1+k_0)M .
+\]
+Here the middle inequality uses $w\cdot w'\le2$ for distinct
+partners. Thus $s_w=t_w^2-8$ satisfy
+\[
+                0<s_w\le X^2-8,\qquad \sum s_w\le8.
+\]
+By \eqref{signs}, $s\mapsto P(\sqrt{8+s})_+$ on $[0,X^2-8]$
+is nondecreasing and convex, with value zero at zero. Indeed
+before taking the positive part the second derivative is
+$(tP''-P')/(4t^3)$ at $t=\sqrt{8+s}$. One may add arguments
+to bring the sum to eight. For two interior arguments, increase
+the larger and decrease the smaller by the same amount until
+one reaches an endpoint. This does not decrease the sum of
+the function values. At the end there are $k$ full arguments
+and at most one nonzero remainder. This gives $T_X(P)$.
+\end{proof}
+
+\subsection{The contact moment}
+
+Apply \Lem{convex} with the row $B_0$ and
+\[
+           P_B(t)=R_*(-t)+L_{B_0}(t).
+\]
+We check \eqref{signs} through $3.66$. We have
+$R_*(4)+R_*(-4)=4320$ with $R_*(-4)=631.8$. Every off-diagonal
+nonopposite product involving a paired step gives zero in $R_*$.
+By \Lem{convex}, whenever $3.15\le X\le3.66$ and $X_*\le X$,
+\begin{equation}\label{bound}
+       D_*\le n\delta-U\big(631.8-h_{B_0}(U)-T_X(P_B)\big).
+\end{equation}
+The two numerical facts we need first are
+\[
+       631.8-h_{B_0}(4320)-T_{3.66}(P_B)>0,\qquad
+                  h_{B_0}(U+1)-h_{B_0}(U)=.038207 .
+\]
+
+Suppose $n>4020$. By \eqref{Dm} and \eqref{mean},
+\[
+        D_*/n\le\delta+3.34 h_{Y_0}(n)<700.
+\]
+Indeed $\delta\le299$ and $299+3.34\cdot115<700$.
+Above $n=4320$ the expression decreases since $3.34\cdot.01408101<1$.
+Thus $X_*\le3.66$ by \Lem{height}. If $\delta\le0$ then
+$h_{B_0}(U)\le h_{B_0}(4320)+.038207(-\delta)$. Taking $X=3.66$
+in \eqref{bound}, using $U\le n$ and $D_*\ge0$, forces $\delta=U=0$
+in this case. Then all products are integral and $D=0$, so $S_j=0$
+for degrees one through seven. This proves the size and equality
+claims in Theorem~\ref{local}.
+
+For $1\le\delta\le299$ we now have $D_*\le n\delta$ by the same
+bound and hence $X_*\le3.54$ by the price $303$. In all cases
+$n>4020$, a nonopposite pair has squared sum at least $.68$,
+so in the packing setting $U'=U$.
+
+Choose the smallest table entry $X\ge X_*$. Write $H_-$ for the
+preceding price, zero at $3.15$. By \Lem{height} and \eqref{bound},
+\begin{equation}\label{survive}
+        n(\delta-H_-)\ge U\big(631.8-h_{B_0}(U)-T_X(P_B)\big).
+\end{equation}
+For $m>45$ we have $235\le U\le n$ by \eqref{umin}.
+The check in \Sec{end} gives no such cases at $\delta=1$.
+If $m\le45$ the local calculation in \cite[Sections 2 and 4]{weighted}
+gives $U=1$ for $\delta=1$. That calculation for $U$ uses only
+the products in $S$. This completes Theorem~\ref{local}.
+
+\section{The density comparison}\label{end}
+We recall exactly which estimates from \cite{weighted} are used.
+Take $Y$ satisfying Theorem~\ref{main} at zero tolerance. At each
+center, $S=S_5(x)$ consists of actual contact steps. The preceding
+arguments and \cite[Section 2]{weighted} give $n\le4320$ everywhere,
+with $U=0,1$ at $\delta=0,1$ respectively. Define $T$ at the same
+root to be the steps of squared length six, and put
+\[
+ \loss=|T|-61440-\kappa(C-B)-\ell'(Z-A),\qquad
+ \ell'=.00027,\quad\kappa=(480\ell'-1)/72 .
+\]
+Here $C,B,Z,A$ count ordered pairs at products $1,3,4,2$
+in $S\times S$, $S\times T$, $T\times T$, $S\times T$ respectively.
+Let $\perpcost$ count ordered perpendicular pairs in $S\times\un$.
+Use $J(d)$ of \cite[Section 4]{defects}, $J(0)=0$,
+$\fac=.0002135$ and $\alpha=368/9+.71$.
+
+For Theorem~\ref{main} it suffices to check at each center that
+\begin{equation}\label{pay}
+ \loss+.53\delta+J(d)+1.189U+\fac\perpcost+
+                 (6D_e+.62D)/4320\le(\alpha-.5)\delta .
+\end{equation}
+Indeed, the derivation of the integrated inequality in
+\cite[Section 4]{weighted} uses the short distance hypothesis
+\eqref{short} at zero tolerance, the bounds just stated for the two
+small deficits and the contact bound everywhere. Its marked-line
+argument changes the origin but needs no extra angle condition
+there. In particular all these estimates permit the choice between
+\eqref{window} and \eqref{old} to vary with the center.
+
+The same reference gives \eqref{pay} at $n\le3900$ and wherever
+\eqref{old} holds. At the remaining roots we have \eqref{prod},
+$n>4020$, $m>45$ and $\delta\ge2$.
+\subsection{Two simultaneous estimates}
+
+Use the degree-22 polynomial construction of
+\cite[Section 3]{defects} on the following rows.
+\[
+ \begin{array}{c|rrrl}
+ A&q&s&w&\text{data}\\\hline
+ C_0 &-.65&625&1.087&\code{partners/combined.json}\\
+ E_0 &-.90&33.65&2.600&\code{segments/joint.json}
+ \end{array}
+\]
+Write $f_A,g_A,h_A^{(2)}$ for the three polynomials on $S\times S$,
+mixed pairs and $T\times T$ respectively. Each row gives
+\begin{equation}\label{shell}
+    \loss\le s+q\delta+.006\delta^2+wU+
+                     \sum'_{\ v\cdot w'\le-1}f_A(v\cdot w').
+\end{equation}
+For clarity, we use the same linear system, with $f_A(1)=\kappa$,
+$f_A$ zero at $-2,-1,0,2$ and the same mixed and second-shell
+values. All degree matrices are positive semidefinite after
+adding $.006$ to the first diagonal entry in degree zero.
+For $\nu=(4320,61440)^{\mathsf T}$,
+$D_0=(f_A(4)+f_A(-4),h_A^{(2)}(6))^{\mathsf T}$ and the original
+constant matrix $R_0$, the checks are
+\begin{gather*}
+ g_A\le0\ \text{on }[-\sqrt{24},0],\qquad h_A^{(2)}\le0\ \text{on }[-6,1],\\
+  2R_0\nu-D_0=(q',1)^{\mathsf T},\quad q'<q,\quad
+      \nu^{\mathsf T}(D_0-R_0\nu)<s,\quad -f_A(-4)<w .
+\end{gather*}
+This gives \eqref{shell} by the tangent comparison there, keeping
+the negative arguments of $f_A$ in the sum. In particular we
+do not need the earlier upper cutoff on $X_*$ for row $E_0$.
+
+As in \cite[Section 3]{weighted} put
+\[
+ P_0(t)=(t^2-1)(t^2-4)(1/4-t^2/20-11t/80),\qquad
+ K=(.35n+198)U+.02(n-U)d .
+\]
+We have
+\[
+   \perpcost\le K-\sum'_{\ v\cdot w'\le-1}P_0(v\cdot w'),\qquad
+       D=n\delta-R(-4)U+\sum' R(v\cdot w'),\quad R(-4)=19440/43 .
+\]
+Use these with \eqref{shell} and \eqref{De} in \eqref{pay}. On
+$t\ge c$ the polynomial after adding the correction is
+\begin{equation}\label{full}
+ P_A(t)=f_A(-t)+.375 W_0(t)/360+.62 R(-t)/4320
+                           -\fac P_0(-t)+L_A(t).
+\end{equation}
+Here $.375$ is the coefficient of $E$ from $6D_e/4320$.
+Both polynomials $P_{C_0}$ and $P_{E_0}$ satisfy \eqref{signs}
+through $3.66$. The uncorrected contributions at $t=-2,-1,0,1$
+are zero. In particular at $t=-1$ the term $f_A(1)$ has
+already been used in the definition of $\loss$, and at $t=0$
+the perpendicular count has been separated out.
+Therefore \Lem{convex} applies.
+
+\subsection{Finite comparison}
+
+It remains to check, for some row $A$ at each endpoint,
+\begin{multline}\label{final}
+  s+(q+.53)\delta+.006\delta^2+J(d)+\fac K+
+                     \frac{6.62 n\delta}{4320}\\
+  +U\left(w+h_A(U)+T_X(P_A)+1.189-3-\frac{.62R(-4)}{4320}\right)
+                 \le(\alpha-.5)\delta .
+\end{multline}
+This bounds the full left side of \eqref{pay}. For fixed
+$X,\delta$ the expression increases with $U$. Indeed the check
+of \cite[Section 4]{weighted} gives $J(d+1)-J(d)>-.09$ for
+positive $d<4320$, and we verify for both rows that
+\[
+ w+h_A(1)+T_X(P_A)+1.189-3-\frac{.62R(-4)}{4320}
+       +\fac(.35\cdot4020+198-.02\cdot8640)>.09 .
+\]
+Thus for each $1\le\delta\le299$ and each $X$ through $3.54$
+take the largest integer $U\in[235,n]$ satisfying \eqref{survive},
+if one exists. Use the rounded upper bounds for $T_X$ specified
+below. No parity restriction on $U$ is needed.
+
+Both calculations give 4918 retained endpoints, none for
+$\delta=1$. At each take the better of the two left sides in
+\eqref{final} and divide by $\delta$. The maximum is below $40.05$,
+at $X=3.46$, $\delta=185$, $U=4135$. Since
+$\alpha-.5>41.09$, this proves \eqref{pay}.
+\subsection{Passage to density}
+
+With the radial Schwartz pair $\widehat F=G$ from
+\cite[Section 3]{twelve}, the integrated bound from
+\cite[Section 4]{weighted} and \eqref{pay} now give
+\[
+  \avgY{\sum_{y\in Y}F(|y|)-G(0)/16}\le-\tfrac12\avgY{\delta}
+\]
+for finite positive measures on configurations rooted at a center
+satisfying the origin reversal inequality for moves of length at
+most eight with factor $1+10^{-13}$. The inequality is strict
+if a positive measure of roots have a partner at squared distance
+outside $2\Z$. Thus the rigidity argument of
+\cite[Section 5]{weighted} applies under the exact hypotheses.
+
+For the compactness step there, let tolerances tend to zero in
+\eqref{short}--\eqref{old}, allowing the same exempt roots.
+A local limit with such roots escaping satisfies \eqref{short} at
+zero by the strict cutoff. At every root in the limit the sets
+$S_5$ therefore correspond bijectively to the approximating sets
+eventually, since squared distance five is excluded. If $n>3900$,
+take a subsequence at that root on which the same test holds.
+For \eqref{window}, a violation in the limit would persist on the
+subsequence, as the forbidden interval is open. For \eqref{old},
+$\bd_\eps$ converges to $\bd$, and each contact excluded from $U'$
+in the limit is eventually excluded along the subsequence. Hence
+at least one of the tests holds at zero tolerance. This supplies
+the same support conditions as in \cite[Section 5]{weighted}.
+On returning to a ball one again exempts the roots within five
+of either cut, leaving all tests unchanged elsewhere. Therefore
+the passage of \cite[Section 5]{segments} gives positive tolerance,
+the density bound, stability and periodic equality as claimed.
+\section{Arithmetic verification}
+\small\parskip=0pt
+All decimals are exact unless a bound is specified. The SHA-256
+digest of \code{combined.json} followed by \code{projections.json},
+including each final newline, is
+\begin{Verbatim}[fontsize=\small]
+7834527cc0881674d17073dee065b817f94fbe7a6a681ae7d32e3b4f3c4fce8b
+\end{Verbatim}
+The primary checks use \code{python-flint} 0.9.0. The second
+implementation uses the Python standard library. See
+\code{replay.py} and the README. The numerical searches are optional.
+\begin{itemize}\itemsep=1pt\parsep=0pt
+\item[$\bullet$] In \code{heights.py} and \code{heights\_cross.py}
+use the independent spherical norm calculations of
+\cite[Section 6]{average}. Test the signs for the small $s$
+rectangles by Bernstein subdivision after multiplication by
+$(16-s^2)^3$. For the ordinary rows $\mu_P,L$ are polynomials
+in $r$. Test the univariate inequalities by Sturm counts or
+Bernstein subdivision, enclosing any product intervals outward.
+\item[$\bullet$] In \code{estimate.py} and
+\code{estimate\_cross.py} use the matrix checks of
+\cite[Section 6]{defects}. The mixed interval starts at
+$-4.899$ and $-4.89898$ respectively. Use the zonal recurrence
+and Sturm counts in the first, explicit zonal coefficients and
+Bernstein subdivision in the second. In \eqref{signs} enlarge the
+adjacent intervals to overlap around $\sqrt8$.
+\item[$\bullet$] In the primary check round the final argument
+$\sqrt{8+r}$ in $T_X$ upwards to the next multiple of $10^{-9}$
+and the coefficient $631.8-h_{B_0}(1)-T_X(P_B)$ down in units
+of $10^{-10}$. Find the largest admissible $U$ by enumeration,
+and round the resulting left side of \eqref{final} up in units
+of $10^{-7}$. In the second take a dyadic upper enclosure with
+denominator $2^{40}$ for the square root, and use exact fractions
+for the rest. If $U=n$ fails \eqref{survive}, locate the smaller
+root of the quadratic by rounding the square root of the
+discriminant down in units $2^{-36}$, then check the two adjacent
+integers. All upper enclosures for the arguments are within
+the interval of monotonicity.
+\end{itemize}
+\begin{thebibliography}{9}
+\raggedright\itemsep=0pt\parskip=0pt
+\bibitem{twelve} \emph{Four short distances in dimension sixteen},
+\code{annulus/twelve/twelve.pdf}.
+\bibitem{segments} \emph{Contact segments in dimension sixteen},
+\code{annulus/segments/segments.pdf}.
+\bibitem{defects} \emph{Exceptional angles in dimension sixteen},
+\code{annulus/defects/defects.pdf}.
+\bibitem{average} \emph{Mean exception counts in dimension sixteen},
+\code{annulus/average/average.pdf}.
+\bibitem{weighted} \emph{Weighted exceptions in dimension sixteen},
+\code{annulus/weighted/weighted.pdf}.
+\end{thebibliography}
+\end{document}

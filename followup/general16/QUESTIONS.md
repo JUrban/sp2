@@ -2,15 +2,15 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 21:07 UTC, December 27. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 21:26 UTC, December 27. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
-## 1. Can the sharp local argument tolerate missing or abnormal sites?
+## 1. Which ambient geometric hypotheses can be eliminated?
 
-**Starting point.** [The strain proof](strain/strain.pdf) controls a full neighborhood, including perturbations. For any finite family of marked sites in a packing $Y$ it pays a strictly positive amount per contact-boundary site from volume inside the marked union and outside all other unit balls. Its first-order gain is optimal.
+**Solved part.** The [vacancy paper](vacancy/vacancy.pdf) handles an arbitrary subset of sites in an ambient lattice, with small perturbations and even different lattices in different neighborhoods. Missing sites are harmless if the occupied sites fit the ambient coordinates. The [strain proof](strain/strain.pdf) has a much smaller test radius for neighborhoods matching a full configuration.
 
-**Test next.** Let the matching be one-sided in the other direction. Each actual nearby center should be close to a reference site, with some reference sites vacant. For a finite set of actual centers, one can cut off interpolation near missing labels. The errors at the cutoff should be small relative to the nominal volume lost through the vacancies. Check first whether this works using one globally fixed reference with arbitrary holes, then examine charts that need only agree where they overlap densely. An equality or rigidity statement requires separate attention to holes of zero density.
+**Next tests.** Can the local volume inequality be obtained from prescribed short distances alone, or with a substantially shorter test radius? Local integral Gram matrices need not have an embedding in a unimodular lattice. For a different method, the Fourier multiplier in the [unrestricted finite volume argument](volume/volume.pdf) cannot simply be made sharp. At a deepest hole of a full reference the periodization of a continuous auxiliary function nonpositive outside the covering radius is nonpositive. If its integral were positive and all nonconstant Fourier components of the periodization vanished at equality, this would be impossible. A discontinuous allocation or terms involving neighborhoods seem worth trying.
 
-**What could fail.** Where there are large holes the choice of reference need not be unique. Two assignments from different charts can overlap even with no displacement. The proof must pay for that overlap or prove compatibility from the occupied sites alone. A proof for small perturbations of a global subset only would still be a restricted theorem.
+**Review.** In the new proof check the probability bound, treatment of an empty root component, the passage from periodic triangles to finite neighborhoods, and the use of reference Voronoi cells in the stress calculation. A simpler proof or a quantitative radius would help later applications.
 
 ## 2. Can density force the local tests?
 

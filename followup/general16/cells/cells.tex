@@ -1,0 +1,652 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={An obstruction to sharp simplex inequalities in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SIMPLEX INEQUALITIES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\ang}{\omega}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dom}{\operatorname{diam}}
+\newcommand{\coef}{\mathcal W}
+\newcommand{\Gau}{\mathcal N}
+\newcommand{\bw}{\mathcal L}
+\newcommand{\crossp}[1]{C_{#1}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries\color{ink} An obstruction to sharp simplex\\[3pt]
+  inequalities in dimension sixteen\par}
+  \vspace{9pt}
+  {\small\sffamily\color{leaf} LOCAL VOLUME \quad / \quad DELAUNAY CELLS
+  \quad / \quad DIMENSION 16}
+\end{center}
+\begin{abstract}
+Can one prove the proposed sphere packing density in $\R^{16}$ by
+bounding the volume of every simplex in terms of vertex and edge
+angles, then bounding a weighted neighbor count? We give a negative
+answer for a precise class of such inequalities, even if one includes
+contributions from faces on up to fourteen vertices. Two packings
+with volume 16 per point force equalities at two different scales.
+A third test, the product of a cross polytope and an interval,
+contradicts these equalities. We also give an obstruction allowing
+signed weights on short edges. The general packing problem remains open.
+\end{abstract}
+
+\section{The form of the inequality}
+Take minimum separation two. The proposed density $\pi^8/(16\cdot8!)$
+for unit balls is equivalent to number density $1/16$.
+There are different periodic examples with this density.
+A proof must allow them all. In particular, the question of an upper
+bound is distinct from classification at equality.
+
+A model for our question is the recent dimension-four manuscript of
+Li~\cite{li}. There a volume estimate uses angles at vertices and edge
+midpoints of cells, together with a cubic weight on near neighbors.
+For another local approach in dimension four see Jaswal~\cite{jas}.
+The present argument uses neither manuscript as an assumption.
+
+For a full-dimensional convex polytope $P$ and a point $u\in P$ put
+\[
+  \ang(P,u)=\lim_{\delta\downarrow0}
+       \frac{\vol(P\cap B_\delta(u))}{\vol(B_\delta(u))}.
+\]
+It is the probability that a standard Gaussian direction enters the
+tangent cone at $u$. For a simplex face with vertex set $F$ use
+$\ang(P,F)$ at its barycenter. This includes a single vertex and the
+whole simplex. In general we will also use this notation for a face
+of a polytope at any relative interior point. We write $S$ both for a
+simplex and, in subset notation, for its set of vertices.
+
+Let $A$ be real and let $w(F)$ depend only on the congruence class of
+a finite affinely independent set of at least two points with mutual
+distances at least two. Consider the simplex test
+\begin{equation}\label{simplex}
+  |S|-A\sum_{p\in S}\ang(S,p)+
+    \sum_{\substack{F\subseteq S\\ |F|\ge2}} w(F)\ang(S,F)\ \ge\ 0
+\end{equation}
+on every $16$-simplex of minimum edge length at least two and
+circumradius $<\sqrt3$. Here $|S|$ in the first term means volume
+and $|F|$ under the sum means cardinality.
+
+For a periodic packing $X$ define the cost $\coef(X)$ by summing
+$w(F)$ over all such unordered subsets of $X$, once per orbit under
+a period lattice, and dividing by the number of sites per period.
+Assume absolute convergence on the packings in question. The
+corresponding counting test is
+\begin{equation}\label{budget}
+                     \coef(X)\le A-16.
+\end{equation}
+For an edge weight this is a bound on half the mean weighted degree.
+In particular one can allow the mean even if a single site's count
+might exceed it. The sum in \eqref{budget} includes sets that may be
+absent from a triangulation.
+
+\begin{theorem}\label{main}
+There are no $A$ and continuous nonnegative weights $w$ satisfying
+\eqref{simplex} and \eqref{budget} for all periodic packings if
+\begin{equation}\label{large}
+   w(F)=0\qquad\text{when}\qquad |F|\ge15
+                  \ \text{and}\ \dom(F)^2\ge8 .
+\end{equation}
+It suffices to impose \eqref{budget} on the two explicit packings
+in \Sec{examples}. In particular the obstruction applies to arbitrary
+continuous nonnegative weights through fourteen sites with no further
+diameter restriction.
+\end{theorem}
+
+\begin{theorem}\label{signed}
+For weights on edges alone, the same obstruction holds allowing either
+sign at lengths strictly below $\sqrt8$, with nonnegative weights at
+and above $\sqrt8$.
+\end{theorem}
+
+The statements concern the simultaneous tests \eqref{simplex}
+and \eqref{budget}. They leave open inequalities that compare
+adjacent cells, use the geometry outside a face to value that face,
+or count a suitably constrained family of incidences.
+
+\begin{lemma}\label{limit}
+The simplex test extends by continuity to circumradius $\sqrt3$.
+\end{lemma}
+\begin{proof}
+Let $\lambda_i$ be the barycentric coordinates of the circumcenter,
+and let $s_{ij}$ be squared edge lengths. Nearby squared lengths are
+free coordinates, by positive definiteness of the Gram matrix at a
+vertex. The squared circumradius equals
+$\sum_{i<j}\lambda_i\lambda_j s_{ij}$.
+The right side is stationary on $\sum_i\lambda_i=1$ at the stated
+coordinates, by the equal distances from the center to the vertices.
+Thus its derivative in $s_{ij}$ is $\lambda_i\lambda_j$.
+
+If the coordinates have mixed signs, increase an edge square with
+negative derivative. Otherwise two vertices of positive coordinate
+must have squared distance greater than four, since the value would
+be at most $2(1-\sum_i\lambda_i^2)<2$ if all such squares were four.
+Decrease such a square slightly. Both variations reduce the radius
+while preserving the allowed separation. For a nondegenerate simplex
+the angles are continuous, for example by convergence of the Gaussian
+indicators away from the boundary hyperplanes.
+\end{proof}
+\section{Two periodic examples}\label{examples}
+
+Index each of two blocks of eight coordinates by $0,\ldots,7$, also
+regarded as three-bit strings in $\F_2^3$. For two permutations
+$u,v$ of these labels let $C(u,v)$ be the binary code of even weight
+in each block with label sum zero across both blocks. The labels of
+the positions are $u_i$ in the first block and $v_j$ in the second.
+Label sums use addition in $\F_2^3$. Fix
+\[
+ b=(0,1,2,4,3,6,7,5),\qquad a=(0,6,4,2,7,1,3,5).
+\]
+Put $C=C(a,b)$, $K=C(b,a)$ and let $h$ denote the all-one-half
+vector in $\R^{16}$. For a code $D$ write $[D]=D+2\Z^{16}$. Take
+\[
+       X_0=[C]\cup(h+[C]),\qquad X_1=[C]\cup(h+[K]).
+\]
+Both codes are linear of dimension eleven. The two parity constraints
+are independent and every label sum occurs on even words in just one
+block. There is no weight-two word. Hence each integer part and each
+half-integer part has minimum separation at least two. Cross distances
+are at least two since all sixteen coordinates differ by at least
+one half. Each packing has $2^{12}$ points in volume $2^{16}$.
+Both codes contain the all-ones vector, so $X_0$ is a lattice.
+$X_1$ contains zero and $h$, and it contains the indicator of
+positions $0,1,2,3$ in the first block. The sum of that indicator
+and $h$ is absent, showing that $X_1$ is not a lattice.
+
+\newpage
+\begin{lemma}\label{cover}
+Both packings have covering radius at most $\sqrt3$.
+\end{lemma}
+\begin{proof}
+For the integer part let the coordinatewise distances to the nearest
+integer be $t_i\in[0,1/2]$, with $s=\sum t_i$.
+The five syndromes of either code can equivalently be described by
+total parity and a label sum in $\F_2^4$, by adding a bit for the
+block. All sixteen four-bit labels occur. At odd total parity one
+bit change suffices. At even parity with nonzero syndrome there are
+eight disjoint pairs of bits, each of which corrects it, by pairing
+labels that differ by that syndrome. Flipping bit $i$ costs $1-2t_i$
+in squared distance. By averaging over the pairs the distance squared
+to the integer part is at most
+\[
+      \sum t_i^2+\max(1,2-s/4).
+\]
+For $s\le4$ this is at most $s/2+2-s/4\le3$.
+For $s\ge4$ use the same argument for the other part with
+$1/2-t_i$ in place of $t_i$.
+\end{proof}
+
+Define the cross polytope
+$\crossp n(R)=\conv\{\pm R e_i:1\le i\le n\}$
+in an orthonormal frame. An empty sphere has no packing sites in
+its interior. The convex hull of all sites on an empty sphere is a
+Delaunay cell when it is full dimensional.
+
+\begin{lemma}\label{frames}
+In both packings a Delaunay cell is congruent to $\crossp{16}(\sqrt2)$.
+In $X_1$ a Delaunay cell contains $\crossp{16}(\sqrt3)$ with all
+32 vertices among the cell's vertices.
+\end{lemma}
+
+\begin{proof}
+Write $h_8$ for the eight-coordinate version of $h$. At $(0,h_8)$
+the least squared distance is two. The integer nearest sites have
+first block zero. Their second blocks are the sixteen codewords
+supported in that block, since the four constraints there are
+independent. They are closed under complementation and all nonzero
+nonconstant words have weight four. Hence the sixteen displacements
+give a signed orthogonal frame of squared length two in that block.
+The half-integer part gives the other block, with the same argument.
+
+For the larger cell put $p=(e_0,e_0+h_8)$ with indexing now from zero.
+Any integer site must differ by at least one unit in the first block
+by its parity there. The second block contributes at least two to the
+squared distance. For a half-integer site use the opposite order.
+Let $H$ have entries
+\[
+    H_{ij}=(-1)^{i\cdot j+[i=0]+[j=0]},
+\]
+with binary scalar product. This is the symmetric Walsh matrix with
+the initial row and column negated. Each row has an odd number of
+plus signs, and the sum of the $b_j$ at those signs is $a_i$, by
+direct substitution. The sixteen vectors
+\[
+      (e_i,H_{i,*}/2),\qquad (-H_{*,j}/2,e_j)
+\]
+are mutually orthogonal of square three since $HH^\top=8I$.
+In either sign, the first type added to $p$ belongs to $[C]$.
+Indeed each block has even parity and both label sums are $a_i$.
+Interchanging the blocks and subtracting $h$ gives the same test for
+the second type with code $K$. In these checks complementing the
+sign pattern does not change parity or label sum. Thus the empty
+sphere centered at $p$ contains the required frame on its boundary.
+\end{proof}
+
+\section{Equality forces local identities}\label{eq}
+
+We give details of the triangulation argument to account for the many
+ties on empty spheres. Delaunay cells of the packings in \Sec{examples}
+tile space face to face, with their full-dimensional cells having
+circumradii at most $\sqrt3$ by \Lem{cover}. Indeed the lower convex
+hull of $(p,|p|^2)$ for $p\in X$ projects to this subdivision. A
+support $t=2z\cdot x+\beta$ picks sites nearest $z$.
+To see why these cells suffice, consider the supremum of the following
+expression over $z$ for fixed $x$.
+\[
+             |x|^2-|x-z|^2+\dist(z,X)^2 .
+\]
+The supremum is attained by the covering bound. It is the maximum of the
+supporting plane heights there. At a maximizer, $x$ lies in the
+convex hull of the nearest sites, since otherwise a small move of
+$z$ in a separating direction increases the height. Only finitely
+many sites can intervene locally, and the projected faces have
+bounded diameter. This also proves coverage and local finiteness.
+
+On the vertices of each cell give a second set of heights periodic
+modulo $8\Z^{16}$, and use the lower hull in the cell to triangulate it.
+Heights can be taken generic since a cell has diameter at most
+$2\sqrt3<8$, so no two of its vertices get the same variable. There
+are only finitely many cells modulo the periods. Heights on a common
+face induce the same triangulation, since convex combinations giving
+points of an exposed face use vertices of that face alone.
+For the larger cell in \Lem{frames} we may require that its indicated
+cross polytope be a union of simplices. First give those vertices
+height zero and all others in that cell height one. Then take a
+sufficiently small generic perturbation. In fact any lower supporting
+plane through sixteen plus one independent cross polytope vertices
+stays below the other vertices of the cell by continuity.
+This triangulates the indicated cross polytope with its own vertices.
+
+\begin{lemma}\label{zero}
+For either theorem, suppose \eqref{simplex} and \eqref{budget} hold.
+In every such periodic triangulation all simplex scores in
+\eqref{simplex} are zero. Every subset charged in \eqref{budget} but
+absent as a simplex face has weight zero.
+\end{lemma}
+\begin{proof}
+In the signed case every pair of squared distance below eight is an
+edge of every triangulation. At its midpoint the endpoints are strictly
+closer than any other site, by averaging the squared distances to them
+from that site. This gives an exposed edge of the subdivision.
+
+Sum \eqref{simplex} over the full simplices modulo the periods,
+using \Lem{limit} at the boundary. All vertex angles around each
+site sum to one. At any face in the triangulation the angles of the
+incident simplices also sum to one, by taking a sufficiently small
+ball at its barycenter. This includes the case of a full simplex.
+After division by the number of sites per period the sum is therefore
+$16-A$ plus the cost of just the included faces. All omitted terms
+have nonnegative weight, so \eqref{budget} bounds the sum above by
+zero. Every simplex score and every omitted weight must vanish.
+\end{proof}
+\begin{lemma}\label{prism}
+Put
+\[
+  U=\crossp{16}(\sqrt2),\qquad D=\crossp{16}(\sqrt3),
+       \qquad P=\crossp{15}(\sqrt2)\times[-1,1].
+\]
+Under either theorem's hypotheses, any subset of the vertices of one
+of these polytopes eligible for a weight and having squared diameter
+at least eight has weight zero.
+\end{lemma}
+\begin{proof}
+For $U$ or $D$ such a set contains the endpoints of a diameter.
+The different diameters cross at their common midpoint. At most one
+diameter can be an edge in a triangulation. We can omit a chosen
+diameter by assigning greater second heights to its two endpoints
+than to the endpoints of another. No lower face can contain both of
+the former, since the midpoint would have a lower representation
+by the latter. This argument uses a common original Delaunay cell.
+It applies to any possible edge between the endpoints, since any
+original cell containing the pair meets the chosen cell on a face
+containing them both. The common face inherits the same subdivision.
+Now use \Lem{zero}.
+
+For $P$ it suffices by \eqref{large} to treat sets of at most
+fourteen vertices. They use at most fourteen coordinate axes of the
+cross polytope, so they embed in $\crossp{14}(\sqrt2)\times[-1,1]$
+on its vertices. This whole set of vertices occurs in $X_0$.
+In fact write the vertices of $U$ in $X_0$ as $z\pm u_i$ for
+$i=1,\ldots,16$. Take the first fourteen axes and translate a copy
+of these 28 vertices by $u_{15}-u_{16}$, a lattice vector of length
+two perpendicular to them.
+
+Every pair of vertices of this product with squared distance at
+least eight is a diagonal with another pair of equal midpoint. In
+one layer use a different diameter. Between layers with different
+base vertices use the other diagonal of the rectangle.
+If the chosen pair is in no original cell, it is absent already.
+Otherwise the two other endpoints also lie on the same empty
+sphere, since the sums of squared distances to any center are equal
+for the two diagonals. The second height argument again applies,
+so the given set has weight zero.
+\end{proof}
+
+\subsection{Three comparisons}
+
+Write $g(n,j)$ for the angle at a face spanned by $j$ nonopposite
+vertices of $\crossp n(R)$ on distinct axes, $1\le j\le n$. There
+are $2^j\binom n j$ such faces. Define
+\[
+ V_n(R)=\frac{2^n R^n}{n!\,2n g(n,1)},\qquad
+ M_{n,j}=\frac{2^j\binom n j g(n,j)}{2n g(n,1)},\qquad
+ V_n=V_n(\sqrt2).
+\]
+Thus $V_n(R)$ is volume divided by total vertex angle, and
+$M_{n,j}$ is total angle on these faces divided by total vertex angle.
+For $d=4,6$ write $b_{d,j}$ for the weight of the regular
+$(j-1)$-simplex of squared edge length $d$.
+
+Triangulate the two cells as above, including the indicated $D$
+as a union of simplices. On summing the zero scores from
+\Lem{zero} in $U$ and $D$ respectively, every contributing face
+is a true boundary face by \Lem{prism}. Every true boundary face
+is a simplex, appears intact, and receives its total angle from
+the incident simplices in the polytope. Dividing by total vertex
+angle gives
+\begin{align}
+ A &= V_{16}+\sum_{j=2}^{16} M_{16,j} b_{4,j},\label{small}\\
+ A &= (3/2)^8 V_{16}+\sum_{j=2}^{16} M_{16,j} b_{6,j}.\label{big}
+\end{align}
+
+Triangulate $P$ with its own vertices. Its minimum separation is two,
+and all vertices are on a sphere of radius $\sqrt3$. All full simplices
+therefore qualify by \Lem{limit}. The only possible contributions
+are faces in the two layers and edges of the interval factor, by
+\Lem{prism}. For a face in one layer its angle is half the angle
+in the base, by the product structure. The two copies restore the
+base total. The vertical edges have the base vertex angles and
+the volume is twice the base volume. Thus
+\begin{equation}\label{test}
+ A\ \le\ 2V_{15}+\sum_{j=2}^{15}
+         (M_{15,j}+[j=2]) b_{4,j}.
+\end{equation}
+
+\begin{lemma}\label{numbers}
+The volume terms and the angle ratios satisfy
+\[
+ V_{15}<11,\qquad V_{16}>8,\qquad 4300<M_{16,2}<6000,\qquad
+ \frac{M_{15,j}+[j=2]}{M_{16,j}}<\frac45\quad(2\le j\le15).
+\]
+\end{lemma}
+We give an elementary proof in \Sec{angles}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By \eqref{small}, \eqref{test}, nonnegativity and \Lem{numbers},
+\[
+          A < 22+\tfrac45(A-8),\qquad\text{so}\quad A<78.
+\]
+But \eqref{big} gives $A>8(3/2)^8>205$.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{signed}]
+The edge weights on squares $8$ and $12$ vanish by \Lem{prism}.
+A pair of square $10$ can be omitted from the triangulation of
+$X_0$ as well. Choose two contacts $r,s$ at zero with $r\cdot s=1$.
+For instance use $r=2e_0$ in the first block and $s=h$.
+Then $0,r+s$ cannot be on a common empty sphere, since the sum
+of their squared distances to any center exceeds the corresponding
+sum for $r,s$ by two. Longer edges than $2\sqrt3$ are absent.
+All these omitted pairs cost zero by \Lem{zero}.
+
+The first two shell sizes of $X_0$ are $4320$ and $61440$.
+Indeed $C$ has 140 words of weight four and 448 of weight six.
+Every triple of distinct four-bit labels has a unique completion
+to four labels of sum zero. Of the five-subsets, exactly $140\cdot12$
+have their sum among their labels. The others complete uniquely to
+six and each six-set arises six times. For squared length four
+the integer vectors thus give $32+16\cdot140$ and the half-integer
+vectors $2048$. For squared length six the counts are $64\cdot448$
+and $16\cdot2048$, the latter having one coordinate of magnitude
+$3/2$, the others of magnitude $1/2$. For any choice of this
+coordinate the residue word determines all signs.
+
+Since the sum of scores vanishes, with $M=M_{16,2}$,
+$V=V_{16}$ and $W=(3/2)^8 V$, we obtain
+\[
+ A=16+2160\,b_{4,2}+30720\,b_{6,2},\qquad
+        A=V+M b_{4,2}=W+M b_{6,2}.
+\]
+It follows that
+\[
+          (32880-M)(A-W)= M(W-16)-2160(W-V)>0
+\]
+by \Lem{numbers} and $W>205$. Hence $A>W$ and $b_{4,2}>0$.
+The same upper bound from \eqref{test} again contradicts $A>205$.
+\end{proof}
+\section{Angle estimates}\label{angles}
+
+At a relative interior point on a face using the first $j$ positive
+axes, a standard Gaussian direction $Z$ is inward if and only if
+\[
+           -\sum_{i=1}^j Z_i\ \ge\ \sum_{i=j+1}^n |Z_i|.
+\]
+Write $H_i$ for independent absolute values of standard normals,
+$S_l=H_1+\cdots+H_l$, and $Q(x)$ for the standard normal upper
+tail. Thus
+\[
+             g(n,j)=\EE Q(S_{n-j}/\sqrt j).
+\]
+
+\begin{lemma}
+For fixed $n$, $g(n,j)/g(n-1,j)$ is nondecreasing in $j$
+for $1\le j\le n-1$.
+\end{lemma}
+\begin{proof}
+A positive function $f$ on $[0,\infty)$ will be used with the
+property that $f(x+t)/f(x)$ is nonincreasing in $x$ for every
+$t\ge0$. This holds for $Q$, since the ratio is the mean of
+$\exp(-yt-t^2/2)$ under the normal distribution restricted to
+$y\ge x$. The property is preserved by
+$T_s f(x)=\EE f(x+sH_1)$ for $s>0$. Indeed the corresponding
+ratio for $T_s f$ is the mean of $f(y+t)/f(y)$ under the density
+proportional to
+\[
+           {\bf1}_{y\ge x} f(y) e^{-(y-x)^2/(2s^2)}.
+\]
+Increasing $x$ multiplies the old density by a nondecreasing
+factor before normalization, so the mean of the decreasing ratio
+cannot increase. This last assertion follows by taking two
+independent copies and multiplying the differences of the two
+functions.
+
+Also $(T_s f)(x)/(T_s f)(0)$ is nonincreasing in $s$, by the same
+argument applied to $f(y+x)/f(y)$ with density proportional to
+$f(y)e^{-y^2/(2s^2)}$ on $y\ge0$. In particular the ratio is at
+most $f(x)/f(0)$.
+
+The ratio in the lemma is the mean of $f(sH_1)/f(0)$ where
+$s=1/\sqrt j$ and $f=T_s^{\,n-1-j}Q$. Increasing $j$ by one
+removes one averaging operator and decreases the scale in all
+remaining operators. Since these commute, each such change
+increases the normalized function pointwise or keeps it fixed.
+The argument $sH_1$ also decreases and every function is decreasing.
+\end{proof}
+
+It follows that for $2\le j\le15$,
+\begin{equation}\label{ratio}
+ \frac{M_{15,j}}{M_{16,j}}
+ =\frac{16-j}{15}\,\frac{g(16,1)}{g(15,1)}
+        \frac{g(15,j)}{g(16,j)}
+ \ \le\ \frac{14}{15}\,\frac{g(16,1)}{g(15,1)}
+        \frac{g(15,2)}{g(16,2)}.
+\end{equation}
+Only four angle integrals are needed.
+
+\begin{proof}[Proof of \Lem{numbers}]
+Let $m=n-j+1$, take $(U_1,\ldots,U_m)$ uniform on the
+simplex of nonnegative coordinates of sum one, and put
+$Z=\sum_{i=1}^{m-1} U_i^2$. Direct integration gives
+\begin{equation}\label{dir}
+ g(n,j)=\frac{2^{m-2}\Gamma(m/2)\,j^{(m-1)/2}}
+              {\pi^{m/2}(m-1)!}\,
+               \EE(1+jZ)^{-m/2}.
+\end{equation}
+In fact, condition on $-\sum_{i\le j} Z_i=t>0$ in the Gaussian
+calculation and set the remaining absolute coordinates to
+$tU_i$ for $i<m$. The Jacobian contributes $t^{m-1}$, the sum
+constraint gives the simplex, and the Gaussian factor is
+$\exp(-t^2(1/j+Z)/2)$. Integrating $t$ gives \eqref{dir}.
+
+By monomial integration on the simplex,
+\[
+ \mu=\EE Z=\frac{2(m-1)}{m(m+1)},\qquad
+ \sigma^2=\operatorname{Var}(Z)
+    =\frac{(m-1)(24+4(m-2))}{m(m+1)(m+2)(m+3)}-\mu^2 .
+\]
+For $f(x)=(1+jx)^{-m/2}$ use the tangent line at $\mu$ and
+the interpolating quadratic agreeing at zero and doubly at $\mu$.
+Since $f''>0$ and $f'''<0$, the interpolation remainders give
+\[
+ f(\mu)\le\EE f(Z)\le
+   f(\mu)+\frac{1-f(\mu)+\mu f'(\mu)}{\mu^2}\,\sigma^2 .
+\]
+The following outward roundings follow by substitution. One can
+use $3.14159<\pi<3.14160$ and square positive quantities to check
+the bounds.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$&$j$& lower bound on $g(n,j)$& upper bound on $g(n,j)$\\
+\midrule
+15&1&$1.43\cdot10^{-8}$&$1.49\cdot10^{-8}$\\
+16&1&$2.88\cdot10^{-9}$&$3.00\cdot10^{-9}$\\
+15&2&$3.01\cdot10^{-6}$&$3.51\cdot10^{-6}$\\
+16&2&$8.70\cdot10^{-7}$&$1.01\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These imply both volume bounds and the stated bounds on
+$M_{16,2}=15g(16,2)/g(16,1)$. The right side of \eqref{ratio}
+plus $1/M_{16,2}$ is less than
+\[
+      \frac{14}{15}\frac{30}{143}\frac{351}{87}+\frac1{4300}
+             <\frac45 .
+\]
+\end{proof}
+
+\newpage
+\paragraph{Independent calculation.}
+The accompanying script \code{check.py} verifies all fourteen ratios
+directly by rational bounds. It uses
+\[
+ \EE Z^r =
+ \frac{(m-1)!\,r!}{(m+2r-1)!}\,
+ [x^r]\left(\sum_{i=0}^r\frac{(2i)!}{i!}x^i\right)^{m-1}.
+\]
+It expands the expectation in \eqref{dir} in positive powers of
+$\frac{j}{1+j}(1-Z)$ after taking out $(1+j)^{-m/2}$. From
+order $r$ onward the successive ratios are at most
+$\frac{j}{1+j}(r+m/2)/(r+1)$ for $m\ge2$, giving a geometric
+tail at $r=112$. For $m=1$ the angle is $1/2$. This gives
+$V_{15}<10.4$, $V_{16}>8.5$ and ratio less than $2/3$ even
+including the vertical edges. Thus the incompatible bounds in
+Theorem~\ref{main} can also be taken to be $A<45.4$ and $A>217$.
+
+\section{Implications for a density proof}
+
+The proof of the Kepler conjecture in three dimensions includes a
+classification of plane graphs encoding local configurations that
+could violate the bound \cite[Section~7]{hales}. The comparison here points
+to a reason for keeping such information. An isolated simplex cut
+from $P$ receives a score depending only on its own metric. A test
+allowing a deficit on that simplex and charging it to specified
+neighbors would have to check that those neighbors occur together.
+There is no assertion here that $P$ must occur in a denser packing.
+Indeed we needed no extension of $P$ to an infinite packing.
+
+The dimension-four manuscripts motivate asking for the same
+two-stage strategy of a local inequality and a neighbor count.
+Theorem~\ref{main} addresses one particularly direct version,
+including the full-dimensional simplex test with a vertex term
+and a nonnegative edge correction. The proof does not address every
+possible choice of cells. Even for simplices, retaining only a
+specially selected triangulation changes the problem. In particular
+the proof used freedom to make the frame at squared radius three
+into a union of simplices.
+
+In dimensions eight and twenty-four the Fourier linear programming
+bound is sharp \cite{via,ckmrv}. Its sign conditions work for all
+periodic packings, including unions of many translates. Such
+packings suffice to bound the general density, by cutting out large
+cubes and repeating them with separating gaps. In dimension sixteen
+the linear programming bound exceeds $1.7$ times the proposed
+density by a theorem of Cohn and Triantafillou
+\cite[Theorem~1.1]{ct}. The obstruction proved here concerns a
+different family of bounds. A combination which allows the Fourier
+and geometric terms to compensate each other, with no separate
+requirements \eqref{simplex} and \eqref{budget}, is still possible.
+
+\begin{thebibliography}{9}
+\bibitem{li} K.\ Li,
+\href{https://hexagonmath.org/pdf/2612.02146v1}{\emph{The sphere packing
+problem in dimension 4}}, manuscript, 2026.
+\bibitem{jas} M.\ Jaswal,
+\href{https://manvirjaswal.github.io/papers/sphere-packing-dimension-4/}{\emph{The sphere packing problem in dimension 4}}, manuscript, 2026.
+\bibitem{hales} T.\ Hales et al.,
+\emph{A formal proof of the Kepler conjecture}, \arx{1501.02155}.
+\bibitem{via} M.\ Viazovska,
+\href{https://annals.math.princeton.edu/2017/185-3/p07}{\emph{The sphere
+packing problem in dimension 8}}, Ann.\ of Math.\ 185 (2017), 991--1015.
+\bibitem{ckmrv} H.\ Cohn, A.\ Kumar, S.\ Miller, D.\ Radchenko and
+M.\ Viazovska,
+\href{https://annals.math.princeton.edu/2017/185-3/p08}{\emph{The sphere
+packing problem in dimension 24}}, Ann.\ of Math.\ 185 (2017), 1017--1033.
+\bibitem{ct} H.\ Cohn and N.\ Triantafillou,
+\emph{Dual linear programming bounds for sphere packing via modular
+forms}, \arx{1909.04772}.
+\end{thebibliography}
+\end{document}

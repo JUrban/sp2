@@ -2,6 +2,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[An obstruction to sharp simplex inequalities](cells/cells.pdf)** · [Source and checks](cells/README.md). Two examples of the proposed density and a prism rule out a direct extension of a local strategy from dimension four. The proof covers nonnegative face corrections involving up to fourteen sites, and a signed variant for edge weights.
+
 **[Updated unrestricted bound and finite volume](radial/README.md)** · The density of arbitrary packings is at most **0.022455112759**. Simultaneous disjoint allocation in radius $\sqrt3$ improves to more than **10.4800422696859** units per center. The new radial coefficients use the local inequalities from the earlier work.
 
 **[Finite volume at radius $\sqrt3$](volume/volume.pdf)** · [Source and checks](volume/README.md). Every center can simultaneously receive a disjoint region of volume 10.4800094644878 within this radius. Larger matching neighborhoods allow the sharp weight 16. The resulting unrestricted upper density bound is the same as the starting one.

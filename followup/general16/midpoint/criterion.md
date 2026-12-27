@@ -67,3 +67,15 @@ At $t=\pi^2|\xi|^2$ the Fourier matrix divided by $K$ is the congruence by $\ope
 Thus only polynomial positivity on rays is required. The normalization is $Q_A(0)=1$. All tests for fixed geometric and Gaussian parameters, $\rho,m$, are convex in the kernel coefficients.
 
 For $w(r)=(T-r)/(T-1)$ take $\phi(r)=((R-r)_+/(R-1))^l$ with integer $l\ge1$. In the short triangle test sort $r\le s\le d$ and divide by $w(r)w(s)$ as in the original criterion. In the $B$ terms only, one may replace that divisor by $\max(w(r)w(s),1/4)$. Indeed whenever $w(r)w(s)<1/4$, $w(s)<1/2$, so the other two parameters sum to at least $1+T$ if the positive mass is on $r$. If mass is on a different side we also need $s<R$, impossible when $R\le(1+T)/2$, which we assume for this simplification. In the long test both $B$ terms are nonpositive. When dividing by $w(r)w(s)$ we can discard the reciprocal factor corresponding to the other short edge on each such term. These changes strengthen the tests and keep their values bounded at the cutoff.
+## Retaining more of the center-to-midpoint terms
+
+A flexible version used in the search replaces the lower cutoff for the sign of $B$ by
+\[
+           4T-R-4(T-1)\epsilon,\qquad 0<\epsilon\le1/2.
+\]
+Use the preceding $w$, set $w_0=(T-R)/(T-1)$ and still take $R\le(1+T)/2$. The new cutoff suffices in test 1 because its only direct use in the proof is for triangles with at least two long sides. In those triangles the argument of $B$ is at least $4T-R$.
+
+* For short triangles replace the divisor $w(r)w(s)$ in the $B$ terms by $\max(w(r)w(s),w_0\epsilon)$. When $w(r)w(s)<w_0\epsilon$, both $s$ and $d$ are outside the support since $w_0\ge1/2$ and $r\le s\le d$. If $\phi(r)>0$, then $w(r)\ge w_0$ and $w(d)\le w(s)<\epsilon$. So $2(s+d)-r>4T-R-4(T-1)\epsilon$.
+* For a long opposite edge $d$, the term with mass on $r$ may use divisor $w(r)\max(w(s),2\epsilon)$. Indeed $w(s)<2\epsilon$ implies $2(s+d)-r>4T-R-4(T-1)\epsilon$ for positive mass. Use the other divisor with $r,s$ exchanged for mass on $s$.
+
+In both cases only a nonpositive term has its magnitude reduced.

@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Finite volume bounds for packings in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FINITE VOLUME}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\rad}{\sqrt3}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\mm}{m}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Finite volume bounds in dimension sixteen\par}
+\vspace{8pt}
+{\large A Fourier multiplier and the neighborhoods that attain volume sixteen\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}COMPUTER-ASSISTED RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+Let $Y$ be a nonempty finite set in dimension sixteen with mutual
+distances at least two. The volume of the union of closed balls
+of radius $\rad$ centered at $Y$ is greater than
+$10.4800094644878\,\#Y$. We use an upper bound on a quadratic
+energy and construct a second radial function whose Fourier
+transform squared is bounded by the Fourier transform of the
+energy kernel. The second function has a smaller last sign change.
+We also give a bound with two different weights, 16 at centers
+with large enough neighborhoods of a specified form and the same
+$10.4800094644878$ at all remaining centers. A bound of 16 at
+every center would settle the sphere packing problem in this
+dimension, which remains open.
+\end{abstract}
+
+\section{Statements}
+
+For $Y\subseteq\R^{16}$ with mutual distances at least two put
+\[
+  U_r(Y)=\bigcup_{y\in Y} B_r(y),\qquad \vv_r(Y)=\vol U_r(Y),
+  \qquad R=\rad,\quad V=\pi^8/8!.
+\]
+Here balls are closed. To specify the constant used throughout, set
+\[
+  b_*=\frac{4635543286045066718840082641}{206435250000000063621506776275},
+  \qquad m=V/b_* >10.4800094644878.
+\]
+Thus $b_*<0.022455192541221$ is the upper density ratio from the
+certificate in \cite{univ}.
+
+\begin{theorem}\label{vol}
+For every finite $Y$ as above,
+\[
+                 \vv_R(Y)\ge m\,\#Y .
+\]
+In any such packing, finite or infinite, one can assign to each
+center $y$ a measurable region in $B_R(y)$ of volume $m$, with all
+regions pairwise disjoint.
+\end{theorem}
+
+Taking the centers in any ball of radius $t$ gives an upper bound
+of $V(t+R)^{16}/m$ on their number. The corresponding limiting upper
+density for unit balls is $b_*$. The theorem extends that density
+bound to a finite volume comparison at a specific radius.
+For background on this formulation see Bezdek and L\'angi
+\cite{BL}. The recent dimension-four manuscript of Li \cite{Li}
+also takes a finite union of balls at the covering radius of the proposed
+optimum as the object to bound. Our argument uses harmonic analysis
+in the tradition of Cohn and Elkies \cite{CE} and
+Cohn, de Laat and Salmon \cite{CDLS}.
+
+Call a center \emph{full} if it has exactly 4320 neighbors at
+distance two and the vectors to those neighbors have integral
+mutual inner products. Let $\mathcal X$ denote the class of packings
+with every center full and at least one center. The Barnes--Wall
+example belongs to this class, as do certain nonlattice packings
+\cite{stars}. At each $y\in Y$ we can test agreement
+\begin{equation}\label{test}
+       Y\cap B_L(y)=X\cap B_L(y)\quad\text{for some }X\in\mathcal X.
+\end{equation}
+The comparison packing may vary from center to center.
+
+\begin{theorem}\label{mix}
+For every finite $Y$, let $G$ be any subset of its centers passing
+\eqref{test} with $L=78R$. Then
+\[
+          \vv_R(Y)\ \ge\ 16\,\#G + m\,\#(Y\setminus G).
+\]
+For an infinite packing $Y$ use the same test. If the limiting
+upper fraction of centers outside $G$ is at most $\epsilon$,
+the upper occupied fraction for unit balls satisfies
+\[
+       \Delta(Y)\le
+       \frac{\pi^8}{16\cdot8!}\,
+       \frac{1}{1-(1-m/16)\epsilon}.
+\]
+\end{theorem}
+
+The fraction and density here can use a limsup over balls of
+increasing radii with arbitrary centers. In particular at the
+Barnes--Wall value $\Delta_B=V/16$, the coefficient
+$1-m/16<0.345$ quantifies the possible gain from centers outside
+$G$. At $\epsilon=1$ the bound is $b_*$. Estimates with much
+smaller $L$ appear in Section~\ref{near}.
+We use two results from \cite[Theorems 8 and 9]{stars}. The
+radius-$2R$ agreement test allows volume 16 in $B_R(y)$ to
+be assigned disjointly to all passing centers, and every packing
+in $\mathcal X$ has covering radius at most $R$. These results
+are used only after Theorem~\ref{vol} is proved.
+\section{From energy to finite volume}
+
+Use $\widehat f(\xi)=\int f(x)e^{-2\pi i x\cdot\xi}\,dx$.
+We state a general lemma with a remainder, in any dimension.
+
+\begin{lemma}\label{transfer}
+Suppose $f,g$ are real even Schwartz functions such that
+$\widehat g(0)=1$, $\widehat g^2\le\widehat f$ and $g(x)\le0$
+for $|x|\ge R$. For $m>0$ assume
+\[
+            \sum_{x,y\in Y} f(x-y)\le \#Y/m.
+\]
+Write $S(z)=\sum_{y\in Y}g(z-y)$, $U=U_R(Y)$ and
+$A(\xi)=\sum_{y\in Y}e^{-2\pi i y\cdot\xi}$. Then
+\begin{align}
+ \vol U-m\,\#Y
+  &=
+ \int(\mathbf1_U-m S)^2 -2m\int_{U^c} S \label{rema}\\
+ &\quad +m^2\int |A|^2(\widehat f-\widehat g^2)
+  +m^2\left(\#Y/m-\sum_{x,y\in Y} f(x-y)\right)\ge0. \nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+Expand the square. Use $\int S=\#Y$,
+$\int S^2=\int |A|^2\widehat g^2$ by Plancherel, and
+$\sum f(x-y)=\int |A|^2\widehat f$ by inversion. All four terms
+are nonnegative since $S\le0$ off $U$.
+\end{proof}
+
+\subsection{The energy bound}
+
+Here are the normalizations needed from \cite{univ}. Set
+$N=65535$. Take the 78 integers $z_j$ and first constant
+matrix entry $M$ in the file
+\code{universal/weighted9/claim.json} there. These are the
+entries \code{z} and \code{G[0][0][0]} before division by the
+common integer denominator. Use the polynomials
+\begin{align*}
+ B_j(s)&=\sum_{i=0}^j\binom ji\frac{7!}{(7+i)!}(-s)^i,
+ &P(s)&=\sum_{j=0}^{77}z_j B_j(s),
+ &Q(s)&=\sum_{j=0}^{77}(-1)^j z_j B_j(s).
+\end{align*}
+Set
+\[
+ f(x)=(2/\pi)^8e^{-2|x|^2}P(4|x|^2)/Q(0).
+\]
+In particular $\widehat f(\xi)=e^{-t/2} Q(t)/Q(0)$,
+$t=\pi^2|\xi|^2$. Indeed for $\sigma>0$ the Fourier transform
+of $e^{-s/2}B_j(s)$, $s=\sigma|x|^2$, is
+\[
+  (2\pi/\sigma)^8(-1)^j e^{-u/2}B_j(u),
+  \qquad u=4\pi^2|\xi|^2/\sigma .
+\]
+This follows by multiplying by $\binom{7+j}j v^j$, summing over
+$j$ near $v=0$ and transforming
+$(1-v)^{-8}\exp(-s(1+v)/(2(1-v)))$.
+
+\begin{lemma}\label{finiteenergy}
+For these data $Q(0)>0$ and any finite $Y$ satisfies
+\[
+    \sum_{x,y\in Y}f(x-y)
+      \le (2/\pi)^8\frac{P(0)+M/(2N)}{Q(0)}\#Y=\#Y/m .
+\]
+\end{lemma}
+\begin{proof}
+We detail how the existing certificate is used. Write
+$r_{xy}=|x-y|^2/4$ and $H(r)=Ne^{-8r}P(16r)$, still in units
+before division by the common denominator. Call a distinct pair
+short if $r_{xy}<T=161/100$. We invoke the checked inequalities
+in \cite[Required signs]{univ} for these data. At each center
+the nonnegative angular expression has a constant $M/2$, a term
+$D(r)$ at each short neighbor and a term $K$ for each unordered
+pair of its short neighbors. Here $D(r)$ includes the projection
+corrections and uses normalized parameter $(r-1)/(T-1)$,
+and $K$ denotes the corrected kernel there including its two
+weight factors. All these terms use the same common scale as $H$.
+Nonnegativity follows by sums of squares on the neighbors at that
+center, so applies to the actual finite set with no boundary correction.
+
+Add these expressions to $\sum_{x\ne y}H(r_{xy})$, counting ordered pairs.
+The short terms satisfy $H+D\le0$. On a triangle with all three
+sides short the three terms $K$ sum to at most zero. On a triangle
+with just two short sides, its $K$ is at most $-2B H(d)$ where $d$
+is the parameter on the other edge, $H(d)\le0$ and $B\ge0$ is
+the share from \cite[Weighted projection]{univ}. The sum of
+these shares over all contributing centers at any fixed long edge
+is at most one by the separation condition. Hence all such terms
+at this edge are paid for by $2H(d)$ from the two orders of its
+ends. It follows that
+\[
+  \sum_{x\ne y}H(r_{xy})\le (M/2)\#Y.
+\]
+Restoring the diagonal gives the lemma. The identity with $m$
+and the sign of $Q(0)$ are rational checks before inserting the
+factor $\pi^8$.
+\end{proof}
+\subsection{The multiplier}
+
+Use the following list of integers $a_0,\ldots,a_{37}$, in row order.
+\begin{center}\small
+\begin{BVerbatim}
+  42727420    88982751    47858356   -41362975
+ -73111261   -12344885    57150454    30801034
+ -43036007   -30848866    36033235    25108361
+ -35826211   -13939122    35423934      257070
+ -31004259    11933008    23079910   -20183703
+ -18194045    40750898   -15095854   -33806390
+  53345580   -19266197   -42526766    83176189
+ -73622119    23503656    33342462   -67089872
+  69288688   -50672187    27708922   -11126454
+   3007413     -422170
+\end{BVerbatim}
+\end{center}
+For $A_0=\sum_j a_j=99999998$ put
+\[
+  D(s)=\frac{1}{A_0}\sum_j(-1)^j a_j B_j(s),\qquad
+  E(s)=\frac{1}{A_0}\sum_j a_j B_j(s),
+  \qquad
+  g(x)=(4/\pi)^8e^{-4|x|^2}D(8|x|^2).
+\]
+Thus $\widehat g(\xi)=e^{-t/4} E(t/2)$ and $\widehat g(0)=1$.
+We need the following two polynomial signs.
+\begin{equation}\label{both}
+       -D(24+x)\ge0,\qquad
+       Q(x)-Q(0)E(x/2)^2\ge0 \qquad(x\ge0).
+\end{equation}
+They give precisely $g\le0$ at distances at least $R$ and
+$\widehat f-\widehat g^2\ge0$. This particular ratio between the
+Gaussian scales makes the second test polynomial.
+
+Here is a short algorithm to verify \eqref{both}. Divide the
+second polynomial by $x$ after checking the constant cancels.
+Clear positive denominators. In each call with polynomial $p$,
+accept if all coefficients are nonnegative. Otherwise recurse on
+\[
+              p(1+2x),\qquad
+       (1+2x)^{\deg p}p(1/(1+2x)).
+\]
+Together the two substitutions test the whole ray, with zero
+included by continuity. There are 58 and 85 accepting leaves
+respectively. The script \code{check.py} implements this using
+integers. A second check in \code{cross.py} uses the polynomial
+recurrence and separates all roots from the two closed rays.
+The checks in this paper are in addition to the angular and
+radial checks in \cite{univ}. That proof's use of periodicity to
+bound density is unnecessary in Lemma~\ref{finiteenergy}.
+
+\begin{proof}[Proof of Theorem~\ref{vol}]
+Lemmas~\ref{transfer} and~\ref{finiteenergy} now give the volume
+inequality for every finite subset. For simultaneous assignment,
+partition the union into atoms by membership in the balls.
+Each atom can be divided measurably in any specified proportions.
+For finitely many balls take a network from a source to the centers
+with capacities $m$, from centers to their atoms with unlimited
+capacity and from atoms to a sink with capacities their volumes.
+The volume inequality applied to each subset is exactly the cut
+condition for a flow supplying $m$ to each center.
+
+In an infinite packing every bounded ball meets only finitely many of
+the balls being assigned. The atoms given by nonempty sets of memberships
+are still countable and each center uses only finitely many.
+Take feasible flows for increasing finite lists of centers, using
+the full atoms and extending all unused flows by zero. Pass to a
+diagonal convergent subsequence of the assigned amounts. At each
+center and at each atom the constraints pass to the limit because
+only finitely many terms occur. Divide each atom accordingly.
+\end{proof}
+\section{Combining the two volumes}
+
+\begin{proof}[Proof of Theorem~\ref{mix}]
+Suppose $G\ne\varnothing$ and write $W(t)=\vv_{tR}(G)$.
+First $W(1)\ge16\,\#G$ by the local assignment from
+\cite{stars}. Every center in $Y$ within distance $76R$ of $G$
+itself passes the test at radius $2R$, by using the comparison
+packing at a nearest member of $G$. Consequently, writing $H_1$
+for all such centers other than $G$, we have
+\[
+           16(\#G+\#H_1)\le W(77).
+\]
+Also $U_{75R}(G)\subset U_R(Y)$ by the covering radius and the
+agreement through $78R$. The balls of radius $R$ at the remaining
+centers $H_2=Y\setminus(G\cup H_1)$ are disjoint from $U_{75R}(G)$.
+
+For $1<u<v$ we have
+\begin{equation}\label{shell}
+  W(u)-W(1)\ \ge\ \frac{u^{16}-1}{v^{16}-1}(W(v)-W(1)).
+\end{equation}
+Indeed, use the Voronoi cells of the finite set $G$ and integrate
+along the rays in each cell. On a ray truncated at distance $hR$
+the comparison after the common radial factor is between
+$(\min(h,u)^{16}-1)_+$ and $(\min(h,v)^{16}-1)_+$. The ratio
+when defined is smallest at $h\ge v$.
+The same consequence holds with $16\,\#G$ in place of $W(1)$.
+Since
+\[
+      16\frac{75^{16}-1}{77^{16}-1}>10.50>m
+\]
+(the last comparison uses $\pi<3.142$), this gives
+\[
+         W(75)\ge 16\,\#G+m\,\#H_1 .
+\]
+Add Theorem~\ref{vol} on $H_2$ to conclude. For $G$ empty only
+that theorem is needed.
+
+In an infinite packing apply the result to the centers in any ball of
+radius $t$, retaining marks only up to radius $t-78R$. The omitted
+outer layer has $O(t^{15})$ centers uniformly by disjoint unit
+balls, and the total assigned volume is bounded by $V(t+R)^{16}$.
+Division by $Vt^{16}$ and the limiting fraction assumption give
+the assertion.
+\end{proof}
+
+\subsection{Smaller neighborhoods}\label{near}
+
+For integers $k\ge2$ write
+\[
+        L_k=2R+(k-1)\sqrt{10},\qquad
+        m_k=m\frac{1-(m/16)^{k-1}}{1-(m/16)^k}.
+\]
+\begin{theorem}\label{small}
+In any packing take $G$ to consist of centers passing \eqref{test}
+at radius $L_k$. One can simultaneously assign disjoint measurable
+regions inside distance $R$ of their respective centers, of volume
+16 at the members of $G$ and volume $m_k$ elsewhere.
+\end{theorem}
+\begin{proof}
+It suffices to prove the corresponding volume inequality for
+every finite subset $A$ of the centers, retaining the original
+marks throughout, by the flow argument of Theorem~\ref{vol}.
+Join two vertices in $A$ when their distance is strictly less
+than $2R$. Partition $A$ by graph distance from $A\cap G$, with
+layer 0 equal to $A\cap G$, allowing infinite distance.
+
+The vertices in layers $0,\ldots,k-1$ all pass \eqref{test}
+at radius $2R$ in the original packing. Indeed, along a shortest
+path starting at a marked center, each step has squared length
+at most ten. To see the induction, at the beginning of each step
+so far reached the original comparison packing still agrees through
+$2R$. Each possible step then has even squared length strictly
+below twelve, by \cite{stars}. The distance consumed by $j$ steps
+is at most $j\sqrt{10}$, as required.
+
+For any $1\le i\le k$ assign volume 16 in the layers strictly
+below $i$, and $m$ in the layers strictly above $i$. Use the
+local theorem of \cite{stars} and Theorem~\ref{vol} respectively.
+The two assignments have disjoint interiors up to null sets since
+there are no edges between the two groups. Leave layer $i$ unused.
+Average the resulting volume lower bounds for $U_R(A)$ with
+probabilities $p_i$ proportional to $(m/16)^{i-1}$.
+Layer 0 gets 16. The averaged coefficients on layers $1,\ldots,k$
+are equal since $16p_{i+1}=mp_i$, and their common value is
+$m(1-p_k)=m_k$. All further layers get $m$.
+\end{proof}
+
+For example, the following are sufficient radii and lower bounds,
+rounded outwards using the exact expressions.
+\[
+ \begin{array}{c|rrrrr}
+   k&2&3&5&10&20\\ \hline
+   \text{radius}&6.63&9.79&16.12&31.93&63.55\\
+   \text{volume elsewhere}&6.33&8.32&9.72&10.39&10.47
+ \end{array}
+\]
+The same upper density conclusion as in Theorem~\ref{mix}
+holds with $m_k$ for these tests.
+
+\subsection{Simultaneous assignment at the full coefficient}
+
+Theorem~\ref{mix} compares the volume of the whole union with a
+weighted count. To guarantee a simultaneous assignment with
+these weights, it suffices to make the test at a larger radius.
+\begin{cor}\label{large}
+In Theorem~\ref{small} one may use $m$ in place of $m_k$ for $k=250$.
+In particular the test radius can be taken to be 791.
+\end{cor}
+\begin{proof}
+Use the same finite $A$ and layers. Let $n_i$ denote the number
+of vertices in layer $i$. We need just one cut with
+\[
+           m n_i\le (16-m)\sum_{j=1}^{i-1}n_j,\qquad 1\le i\le250.
+\]
+Indeed, the surplus on layers 1 through $i-1$ pays for omitting
+layer $i$. If no cut works then $n_1>0$ and the partial sums
+starting at 1 increase by a factor greater than $16/m$ at
+each of the next 249 steps. Yet every center in these 250 layers
+is within $249\sqrt{10}$ of a member of layer 1, by the path
+argument. Applying Theorem~\ref{vol} to their union gives
+\[
+        m(16/m)^{249} n_1 <
+        m\sum_{j=1}^{250} n_j \le V(249\sqrt{10}+R)^{16} n_1 .
+\]
+This is impossible since $10.48(16/10.5)^{249}>0.236\cdot790^{16}$
+and $V<0.236$. The flow argument completes the proof.
+\end{proof}
+
+This last argument needs only the availability of the indicated
+assignments on the near layers and the bound on step lengths.
+For example one may take any packing, retaining only an arbitrary
+subset of a single model $X\in\mathcal X$ near a marked region,
+if the retained centers use the model's assignment and every step
+used for the bound on lengths stays inside that region. The
+estimates leave open how to obtain volume sixteen without any
+restriction on the local configurations.
+
+\begin{thebibliography}{10}\raggedright
+\bibitem{BL} K.\ Bezdek and Z.\ L\'angi,
+\emph{Density bounds for unit ball packings relative to their outer parallel domains},
+\arx{2401.00645}.
+\bibitem{CE} H.\ Cohn and N.\ Elkies,
+\emph{New upper bounds on sphere packings I}, \arx{math/0110009}.
+\bibitem{CDLS} H.\ Cohn, D.\ de Laat and A.\ Salmon,
+\emph{Three-point bounds for sphere packing}, \arx{2206.15373}.
+\bibitem{Li} K.\ Li,
+\href{https://hexagonmath.org/pdf/2612.02146v1}{\emph{The sphere packing problem in dimension 4}}, manuscript, 2026.
+\bibitem{stars} Project research draft,
+\emph{Integral kissing configurations in dimension sixteen},
+\code{followup/solo16/stars/stars.pdf}, revision \code{5237a8e}.
+\bibitem{univ} Project research draft,
+\emph{A projected three-neighbor term with a free vector at the projection site},
+\code{followup/solo16/universal/criterion.md} with \code{weighted9/claim.json},
+revision \code{5237a8e}. See \code{universal/README.md} for the two verification procedures.
+\end{thebibliography}
+\end{document}

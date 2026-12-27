@@ -71,3 +71,27 @@ It is for exploring alternative weights.
 * The remaining gap just above squared distance 10 is visible in the table.
   To close it one needs more than a few extra unmarked shells. Test marked
   configurations or bounds on the cost of extending each offending triangle.
+## Four-center experiment
+
+In [edge_moments.py](edge_moments.py) use up to the first three short shells. For a fixed edge take neighbors with prescribed distances to the two endpoints and project perpendicular to the edge. For each harmonic degree the moment matrix indexed by these distance pairs is positive semidefinite. Average over choices of the edge. Identify ordered tetrahedron counts related by all permutations of the vertices. In particular when a long edge is marked one must include tetrahedra with the opposite edge also long. Omitting these terms in an early experiment gave invalid results below 1. The script here includes them.
+
+~~~sh
+python edge_moments.py 2 2 21 9 41.599 1 1
+python edge_moments.py 2 2 21 9 41.599 2 1
+~~~
+
+The first numerical ratio is 1.12712 at spacing 1/2 in squared distance above 10. The next run includes contacts at one endpoint of a marked contact edge regardless of the distance to the other endpoint. This reduces the ratio to 1.09961. The corresponding restriction to a single contact set permits around 4807 contacts at mesh 1/4 in inner product. The gap cannot be explained solely by omitting the four-center constraints in the first experiment.
+
+## Sums of contact pairs
+
+At a center take two contacts $v,b$ for which $v+b$ is another contact. Then $v\cdot b=-2$. For any other contact $w$, the three products against $v,b,v+b$ belong to the allowed set and the first two sum to the third. For example $-2<v\cdot w<-1$ implies $b\cdot w\le0$. Use [closures.py](closures.py) to impose this on a grid, with 4320 contacts.
+
+The last two parameters are hypotheses for numerical testing. At an edge $(0,v)$ its common contacts $b$ project to $b-v/2$ of squared length 3. Distinct projected contacts have products in $[-3,-2]\cup\{-1,0,1\}$. Opposite projected contacts correspond to sums as above. The first parameter limits the mean number of products strictly between $-3$ and $-2$ at a projected contact. Five works by Cauchy–Schwarz since $4k^2<3(k^2+2k)$ for $k$ such partners at any vertex and $k>0$. The second parameter bounds the number of lines after deleting one endpoint for each such pair and counting opposite pairs just once. The general bound is 204 from the even polynomial $t^2(t^2-1)$ on the sphere of squared radius 3 in dimension 15.
+
+~~~sh
+python closures.py .25 9 -1 1 CLARABEL 5 204
+python closures.py .25 9 -1 1 CLARABEL 0 204
+python closures.py .25 9 -1 1 CLARABEL 0 140
+~~~
+
+Even with the first parameter set to zero, at 204 there are still about 475 nonintegral products per contact in the relaxation. With 140 the number appears to drop to zero. A general bound of 140 on the projected lines alone is **false**. The [Ericson–Zinoviev configuration](https://spherical-codes.org/code/15/320) in [Cohn's data](https://dspace.mit.edu/handle/1721.1/153543) has 320 points. In the [integer coordinates](https://spherical-codes.org/coordinates/15/320) divided by $\sqrt2$, the diagonal is three and the off-diagonal entries are $-3,-1,0,1$, giving 160 lines. Any use of 140 needs additional structure from the rest of the packing. All these optimization experiments use sampled variables, give no certificates and imply no constructions.

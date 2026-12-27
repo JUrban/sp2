@@ -14,7 +14,7 @@ def parse(path):
     beta = Q(*data["beta"])
     data = data["records"]
     require(Q(7, 10) <= beta < 1 and len(data) == 2)
-    for rec, (lo, hi) in zip(data, ((1100, 2100), (2101, 2160))):
+    for rec, (lo, hi) in zip(data, ((1100, 2020), (2021, 2160))):
         require((rec["n0"], rec["n1"]) == (lo, hi))
         for key in ("z", "b", "u", "v"):
             require(len(rec[key]) >= 3 and all(type(c) is int for c in rec[key]))

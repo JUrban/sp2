@@ -128,7 +128,7 @@ def main(path):
     beta = QQ(*D["beta"])
     ok(QQ(7, 10) <= beta < 1)
     D = D["records"]
-    ok([(i["n0"], i["n1"]) for i in D] == [(1100, 2100), (2101, 2160)])
+    ok([(i["n0"], i["n1"]) for i in D] == [(1100, 2020), (2021, 2160)])
     for d in D:
         for n, k, p in tests(d, 1 - beta / 4):
             print(n, k, verify(p), flush=True)

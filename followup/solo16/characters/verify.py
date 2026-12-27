@@ -12,8 +12,8 @@ from bridge_check import affine, asints, negexp, PI, atan, mul, partition
 from even_check import need, positive_ray, polynomials, evaluate
 
 A = [Q(255, 11264), Q(85, 384), Q(323, 704)]
-N = 2101
-T = 510000
+N = 2021
+T = 424000
 P = [row[::2] for row in zonals(16, 2)[::2]]
 
 
@@ -49,7 +49,7 @@ def moments():
     u = Q(224, 39)
     h = [0, u, -Q(9, 7) * u, Q(2, 7) * u]
     need([evaluate(h, Q(j * j, 4)) for j in range(4)] == [0, 1, 0, Q(-75, 13)])
-    criterion(expansion(h), Q(3, 2), Q(13, 20), Q(9, 10))
+    criterion(expansion(h), Q(3, 2), Q(13, 20), Q(19, 20))
 
 
 def radial(d, r, lim):
@@ -74,6 +74,6 @@ def radial(d, r, lim):
 
 if __name__ == "__main__":
     moments()
-    radial(2, Q(9, 10), 1516)
+    radial(2, Q(19, 20), 1479)
     radial(3, Q(13, 20), 1349)
     print("Support checks PASS")

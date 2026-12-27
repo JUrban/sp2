@@ -112,7 +112,7 @@ def check(rec, cost, beta):
     T = 2 - beta / 2
     xi = rec["xi"]
     need(type(xi) is int and Q(7, 10) <= beta < 1)
-    a, b = ((1100, 2100), (2101, 2160))[cost]
+    a, b = ((1100, 2020), (2021, 2160))[cost]
     need((rec["n0"], rec["n1"]) == (a, b))
     u, v, z = rec["u"], rec["v"], rec["z"]
     rho, lam = rec["rho"], rec["lam"]
@@ -142,10 +142,10 @@ def check(rec, cost, beta):
     if not cost:
         need(raw(0) < 0 and raw(1100) < 0, "naive bound")
     else:
-        need(g0 > 510 * 1264 * S, "dual mass")
+        need(g0 > 424 * 1264 * S, "dual mass")
     mx, n = max((A(i), i) for i in range(a, b + 1))
     print("upper at", n, float(mx / S), "dual mass lower", float(g0 / S))
-    need(mx < 510 * cost * S, "objective")
+    need(mx < 424 * cost * S, "objective")
     # Radius 4 and 8 classes.
     U = sum(i * j for i, j in zip(u[:-1], cheb(t / T, 2 * len(u))[::2]))
     need(u[-1] > h12 / 2, "contact")

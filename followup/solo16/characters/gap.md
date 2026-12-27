@@ -1,12 +1,12 @@
 # A shorter gap by counting four shortest lines
 
-**Theorem.** Suppose every nonzero vector in a 16-dimensional lattice has squared length four or at least $49/10$. Then the covolume is at least 16, with equality only for the Barnes–Wall lattice in the normalization of minimum squared length four.
+**Theorem.** Suppose every nonzero vector in a 16-dimensional lattice has squared length four or at least $97/20$. Then the covolume is at least 16, with equality only for the Barnes–Wall lattice in the normalization of minimum squared length four.
 
 This proof uses the notation, angular construction and Poisson summation in [Barnes–Wall optimality with a gap](../five/five.pdf). Here are all changes to that argument. The new numerical constants are in [joint.json](joint.json). They have the same scaling as in the paper. We replace the deletion lemma by the [character support lemma](support.md).
 
 ## Geometry
 
-Use $g=4+\beta$ with $\beta=9/10$, $T=2-\beta/2$ and $h=T/2$. In the rational reduction fix the lengths at four and $g$. For a distinct pair of shortest lines the absolute inner product $t$ belongs to $[0,T]\cup\{2\}$. In the angular certificates L and H replace the argument of the Chebyshev polynomials in $U$ by $t/T$ and in $V$ by $(t-1)/(T-1)$. The sign jump is unchanged. Record K needs no change. Both angular arguments on the two-contact orbit stay inside the new range, and all odd terms in $V$ still cancel. The proof of the angular bound is unchanged. We use its formula
+Use $g=4+\beta$ with $\beta=17/20$, $T=2-\beta/2$ and $h=T/2$. In the rational reduction fix the lengths at four and $g$. For a distinct pair of shortest lines the absolute inner product $t$ belongs to $[0,T]\cup\{2\}$. In the angular certificates L and H replace the argument of the Chebyshev polynomials in $U$ by $t/T$ and in $V$ by $(t-1)/(T-1)$. The sign jump is unchanged. Use record L for $1100\le n\le2020$ and H for $2021\le n\le2160$. Record K needs no change. Both angular arguments on the two-contact orbit stay inside the new range, and all odd terms in $V$ still cancel. The proof of the angular bound is unchanged. We use its formula
 \[
   \sum^\ne (U(t)+V(t)c_{xy})\le n\sum_i b_i+n(n-1)\lambda .
 \]
@@ -43,9 +43,9 @@ For $0<t\le T$ the two records now satisfy
 \[
  W(t)+R+\xi(t-4/3)(m-1-\bar c)\le U(t)+V(t)\bar c ,
 \]
-where $\xi$ is the coefficient recorded as xi and $W,R$ are as in Section 5 with the extended domain. For $t=0,2$ omit the extra term. Multiplication by $2m$ and summation over the classes with $0<t\le T$ cancels the new contributions by the transfer identity. Thus the same Poisson bound $A_*(n)$ holds. The tests give $A_0(0)<0$ and $A_0(1100)<0$ in record L, and the respective upper bounds for $A_*$ are below zero and 351. In record H, $\widehat f(0)>776000$. It suffices to check $A_*<510$ and $\widehat f(0)>510\cdot1264$.
+where $\xi$ is the coefficient recorded as xi and $W,R$ are as in Section 5 with the extended domain. For $t=0,2$ omit the extra term. Multiplication by $2m$ and summation over the classes with $0<t\le T$ cancels the new contributions by the transfer identity. Thus the same Poisson bound $A_*(n)$ holds. The tests give $A_0(0)<0$ and $A_0(1100)<0$ in record L, and the respective upper bounds for $A_*$ are below zero and 414. In record H, $\widehat f(0)>868000$. It suffices to check $A_*<424$ and $\widehat f(0)>424\cdot1264$.
 
-We conclude $2101\le n\le2160$, $B+6000 Z<510000$ and $\operatorname{covol}(L)>79/5$, since $5/79-1/16=1/1264$. The character support lemma proves evenness. Sections 7 and 8 of the cited paper now give the theorem. The compactness argument of Section 9 also applies with the new cutoff.
+We conclude $2021\le n\le2160$, $B+6000 Z<424000$ and $\operatorname{covol}(L)>79/5$, since $5/79-1/16=1/1264$. The character support lemma proves evenness. Sections 7 and 8 of the cited paper now give the theorem. The compactness argument of Section 9 also applies with the new cutoff.
 
 ## Reproducing the proof
 

@@ -52,13 +52,13 @@ def check(w, j, beta):
     if not j:
         ensure(upper(0) < 0 and upper(1100) < 0)
     if j:
-        ensure(g * (arb(5) / 79 - arb(1) / 16) > S * 510)
+        ensure(g * (arb(5) / 79 - arb(1) / 16) > S * 424)
     # Check the full quadratic, with scalar terms restored.
-    n0, n1 = [(1100, 2100), (2101, 2160)][j]
+    n0, n1 = [(1100, 2020), (2021, 2160)][j]
     ensure(n0 == w["n0"] and n1 == w["n1"])
     for n in range(n0, n1 + 1):
         a = upper(n) + n * (sum(w["b"]) + lam * (n - 1) + arb(j * S * 6 * (2160 - n)) / 3072)
-        ensure(a < 510 * S * j)
+        ensure(a < 424 * S * j)
     ensure(h(12) < 2 * u[-1])
     for m in range(2, 17):
         ensure(m * h(8) - rho < m * (m - 1) * (U(0) + 4 * (m - 2) * v[-1]))
@@ -133,7 +133,7 @@ def check(w, j, beta):
 def generation(d):
     z = json.loads((here / f"index{d}.json").read_text())
     p, h = polynomials(z)
-    r = sp.Rational(13, 20) if d == 3 else sp.Rational(9, 10)
+    r = sp.Rational(13, 20) if d == 3 else sp.Rational(19, 20)
     a = sp.Rational(493, 50) * r
     ensure(h.eval(a) < 0 and h.count_roots(a, sp.oo) == 0 and pi**2 * num(r) > num(a))
     ensure(p.eval(16) > 0 and p.count_roots(16, sp.oo) == 0)
@@ -142,7 +142,7 @@ def generation(d):
         k = (num(h.eval(0)) * (pi / 2) ** 8 * 5 / (79 * i) - num(p.eval(0))) / (
             2 * arb(-8).exp() * num(p.eval(16))
         )
-        ensure(k < 2101 if d != i else k < 2101 - isqrt(510000 if i == 3 else 340000))
+        ensure(k < 2021 if d != i else k < 2021 - isqrt(424000 if i == 3 else 282666))
         print("Index", i, "radial bound", k.str(22), flush=True)
 
 
@@ -178,10 +178,10 @@ def moments():
         d = cf.inv() * sp.Matrix([sp.expand(p).coeff(x, 2 * i) for i in range(4)])
         for f in (
             d[0],
-            (2101 * d[0]) ** 2
-            - 510000 * (1 / factor + sum(y * y / u for y, u in zip(d[1:], coefficients)) / 6000),
+            (2021 * d[0]) ** 2
+            - 424000 * (1 / factor + sum(y * y / u for y, u in zip(d[1:], coefficients)) / 6000),
         ):
-            pos(f, r, sp.Rational(13, 20), sp.Rational(9, 10))
+            pos(f, r, sp.Rational(13, 20), sp.Rational(19, 20))
 
 
 if __name__ == "__main__":

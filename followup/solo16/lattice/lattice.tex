@@ -1,0 +1,1444 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The lattice sphere packing problem in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}LATTICE PACKINGS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} The lattice sphere packing problem\\[4pt] in dimension sixteen\par}
+\vspace{10pt}
+{\large Parity classes, triangles and rounding a quadratic form\par}
+\vspace{10pt}
+{\small\sffamily\color{leaf}COMPUTER-ASSISTED RESEARCH DRAFT\quad / \quad FOR INDEPENDENT REVIEW}
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted proof that the Barnes--Wall lattice
+is the unique densest packing lattice in dimension sixteen up to
+similarity. We use a spherical harmonic kernel on all vectors whose
+squared length is less than twice the minimum squared length.
+A pair of these vectors gives two vectors in a common class modulo
+twice the lattice. When one output is short, an inequality can be
+summed over the three sides of a triangle, even when their lengths
+are different. This yields estimates for a weighted collection of
+nearly shortest vectors. We show that enough of them are close to
+the dual lattice to define a single even integral quadratic form.
+At an optimum, perfection identifies this form with the original
+metric. The finite inequalities are supplied as rational certificates
+with two implementations of the arithmetic checks.
+\end{abstract}
+
+\section{Statement and strategy}\label{intro}
+
+Write $\cov(L)$ for the volume of a fundamental region of a full
+lattice $L\subset\R^{16}$. We normalize the length of a shortest
+nonzero vector to be two. Each ball then has radius one. Let $C$
+denote the binary code of the evaluations of all affine linear
+functions $\F_2^4\to\F_2$, ordered by the sixteen input points.
+Using representatives with coordinates zero and one, put
+\begin{equation}\label{construction}
+  \BW=\sqrt2\bigcup_{c\in C}(D_{16}+c/2),\qquad
+  D_{16}=\{z\in\Z^{16}:\textstyle\sum_i z_i\in2\Z\}.
+\end{equation}
+This is the Barnes--Wall lattice \cite{BW,CS} in our normalization.
+
+\begin{theorem}\label{main}
+If every nonzero vector of a lattice $L\subset\R^{16}$ has length
+at least two, then $\cov(L)\ge16$. Equality holds if and only if $L$
+is an orthogonal image of \eqref{construction}. Thus the maximum
+lattice packing density in $\R^{16}$ is
+\[
+  \Delta_{16}^{\rm lat}=\frac{\pi^8}{8!\,16}
+     =0.01470816439743\ldots .
+\]
+\end{theorem}
+
+The problem for arbitrary sphere packings remains open.
+The argument uses both addition of centers and Poisson summation on
+sublattices. No gap between successive lengths is assumed.
+
+To check the construction, $C$ has dimension five and nonzero weights
+eight and sixteen. Supports of any two codewords meet in an even
+number of positions, by the weight formula for their sum. Consequently
+the union in \eqref{construction} is closed under addition and
+negation. The underlying sublattice $\sqrt2 D_{16}$ has covolume
+$2^8\cdot 2$ and the index is $32$. In a nonzero coset at least eight
+coordinates before scaling have magnitude at least $1/2$. This gives
+minimum squared length four, attained already on $\sqrt2 D_{16}$.
+
+\subsection*{Why an approximate estimate can suffice}
+
+Let $L$ be a minimizer of covolume subject to the hypothesis of
+Theorem~\ref{main}. Here is a compactness argument for existence.
+Take a minimizing sequence with covolumes bounded above by 16,
+and below by the volume of the unit ball by packing. For a fixed
+large $R$ some translate of $[-R,R]^{16}$ contains at least
+$(2R)^{16}/16$ lattice points by averaging over a fundamental
+region. If the differences of these points span a space of dimension
+at most fifteen then there are at most $(8R+1)^{15}$ points by
+packing unit balls within their affine span. For $R$ sufficiently
+large this is impossible. Thus we obtain matrices $B$ of sixteen
+independent vectors with bounded lengths. The index of $B\Z^{16}$
+is bounded, since $|\det B|$ is bounded above. Hence $B^{-1}L$
+ranges over finitely many groups containing $\Z^{16}$, each inside
+$\frac1j\Z^{16}$ for some bounded index $j$. Pass to a subsequence
+with this group fixed and the matrices converging. Their determinants
+are bounded away from zero, and all the length constraints pass to
+the limit. Our minimizer has minimum squared length four by scaling.
+
+The shortest vectors of $L$ determine its metric. More precisely $L$
+is \emph{perfect}, meaning that the matrices $xx^\top$ of its shortest
+vectors span the real symmetric matrices of order sixteen.
+Otherwise there is a nonzero symmetric matrix $T$ with
+$x^\top T x=0$ on all shortest vectors. Both metrics $I\pm\epsilon T$
+preserve the minimum for small $\epsilon>0$. This follows by the gap
+to the next length of this fixed discrete lattice and the uniform
+relative bound on the change of squared norms. The product of the
+two determinants is $\det(I-\epsilon^2T^2)<1$ for small $\epsilon$,
+so one of the metrics decreases covolume.
+
+The goal will be to construct a symmetric operator $A$ with
+\begin{equation}\label{target}
+ AL\subset L^*,\qquad x\cdot Ax\in2\Z\quad(x\in L),\qquad
+ \norm{A-I}_{\rm op}<1/2 ,
+\end{equation}
+where $L^*=\{y:y\cdot L\subset\Z\}$. Then on every shortest vector
+the even integer $x\cdot Ax$ differs from four by less than two.
+Thus $A=I$ by perfection. The remaining even-lattice problem can be
+solved by a short Fourier estimate and a binary code argument.
+
+We will obtain $A$ from a set of vectors near the first shell.
+There are two issues with rounding individual inner products. Their
+roundings might be inconsistent with linear relations, and the good
+vectors might generate only a proper sublattice. We instead round
+entire vectors to the dual lattice, using a bound on the average
+value of $1-\cos(2\pi x\cdot y)$, and show that a large set of
+successful roundings is symmetric in its pairings and generates $L$.
+
+The Fourier method of Cohn and Elkies \cite{CE} and semidefinite
+bounds such as \cite{CDLS} give background on packing upper bounds.
+The observation of Martinet \cite{Martinet} on short representatives
+modulo $2L$ is used in the recent lattice bounds of Zubrilina
+\cite{Zub}, whose Table~1 gives $0.0187461206$ in dimension sixteen.
+We use the same partition into classes. A further step is to treat
+the three ways a triangle of short vectors contributes to different
+classes in a single inequality. This permits estimates strong enough
+to apply \eqref{target}. For another use of triangles in lattice
+bounds see \cite{BB}.
+
+\section{Three quantitative estimates}\label{est}
+
+A \emph{line} will mean one pair $\{\pm x\}$ of nonzero lattice
+vectors. Multiples are counted separately. In sums over lines choose
+one sign for each. Set
+\[
+  s_x=|x|^2/4,\quad u_x=s_x-1,\quad \delta=3/16,\quad
+  W(s)=(1-(s-1)/\delta)_+\quad(s\ge1),\quad w_x=W(s_x).
+\]
+Call a line \emph{short} if $s_x<2$. The set $Y$ of lines with
+$w_x>0$ is a subset of the short lines.
+
+For the normalized Gegenbauer polynomials
+$P_j(t)=C_j^7(t)/C_j^7(1)$ let $Y_j(v)$ on the unit sphere be unit
+vectors with inner products $P_j(v\cdot v')$. Their existence follows
+from the addition theorem for spherical harmonics.
+In particular we can take a basis of spherical harmonics of degree $j$
+orthonormal with respect to normalized surface measure, evaluate it
+at $v$ and divide by the square root of the dimension. Use
+\[
+ (\alpha_2,\alpha_4,\alpha_6)=
+ \left(\frac{255}{11264},\frac{85}{384},\frac{323}{704}\right),
+ \qquad T(q)=\frac{q(q-1)(q-4)}{4096}-\frac1{3072}.
+\]
+The following identity follows by the Gegenbauer recurrence
+$P_0=1$, $P_1=t$,
+$(j+14)P_{j+1}=(2j+14)tP_j-jP_{j-1}$.
+\begin{equation}\label{harm}
+ T(16t^2)=\sum_{j=2,4,6}\alpha_j P_j(t).
+\end{equation}
+Define the weighted counts, energy and harmonic error
+\begin{align}
+ n&=\sum_x w_x,\qquad R=\sum_x w_x u_x,\label{nr}\\
+ E&=\sum_{x,y}w_xw_y \coscost(x\cdot y),\qquad
+       \coscost(d)=1-\cos(2\pi d),\label{energy}\\
+ Z&=\sum_{j=2,4,6}\alpha_j
+      \left\|\sum_x w_xY_j(x/|x|)\right\|^2.\label{z}
+\end{align}
+All sums are over lines and double sums use ordered pairs, including
+the diagonal. All terms are independent of sign choices.
+
+\begin{prop}[Weighted estimates]\label{bounds}
+Let the minimum squared length be four and let $D=\cov(L)\le16$.
+Then
+\begin{equation}\label{bounds1}
+ D>15.9,\qquad n\ge2130,\qquad R\le 7/2,\qquad E+6000 Z\le283000 .
+\end{equation}
+\end{prop}
+
+Sections~\ref{cyc} and \ref{apply} prove this proposition using the
+finite checks in \Sec{arith}. The bounds imply \eqref{target} by
+Sections~\ref{proj}--\ref{round}. In particular the quantity $n$
+can include vectors of many different lengths, and the result does
+not require a lower bound on the number of exactly shortest vectors.
+\section{An inequality summed over triangles}\label{cyc}
+
+We first give the general inequality behind all three records.
+Let $N=2^{16}-1$, the number of nonzero classes in $L/2L$, and fix
+$\tau=29/100$. We seek an upper bound on
+\begin{equation}\label{functional}
+ S=\sum_{x\ {\rm short}} L_1(s_x)
+    +\sum_{\{x,y\}\ {\rm short}} L_2(r,s,a).
+\end{equation}
+The second sum is over unordered pairs of distinct short lines, with
+$r=s_x$, $s=s_y$ and $a=\min(s_{x+y},s_{x-y})$. We take $L_2$ symmetric
+in $r,s$.
+
+\subsection{The output pair}
+
+If $x,y$ represent distinct lines in one class modulo $2L$, then
+$(x\pm y)/2$ are both nonzero lattice vectors. Consequently
+\begin{equation}\label{parity}
+ s_x+s_y\ge4,\qquad
+ \frac{|x\cdot y|}{|x|\,|y|}\le
+ \frac{s_x+s_y-4}{2\sqrt{s_xs_y}} .
+\end{equation}
+In particular each class has at most one short line. Long lines are
+those with $s_x\ge2$.
+
+For an unordered pair of distinct short lines, the two outputs are the
+lines of $x-y,x+y$. They are distinct, and independent as an unordered
+pair of the choices of signs and order. The two outputs are in one
+nonzero class since $x,y$ were in different classes. Their parameters
+in increasing order are
+\[
+ a=r+s-2\sqrt{rs}\,t,\qquad b=2(r+s)-a,
+ \qquad t=\frac{|x\cdot y|}{|x|\,|y|}.
+\]
+The output map is injective by taking half-sums and half-differences.
+Every pair of distinct lines in a class with parameters at most
+$2+\tau$ occurs as an output. Indeed the inverse pair has parameters
+adding up to at most $2+\tau<3$, and each is at least one.
+Crucially, among the pairs with $a<2$ any long output occurs at most
+once. Its companion is the unique short line of the class, even when
+$b$ is arbitrarily large.
+
+\begin{lemma}\label{triangles}
+The input pairs with $a<2$ are partitioned into triples of pairs.
+In a triple the three parameters $(r,s,a)$ are cyclically permuted,
+up to order of the first two.
+\end{lemma}
+\begin{proof}
+Choose signs so that $s_{x-y}=a$. The three lines of $x,y,x-y$ are
+short and distinct. A coincidence would force a vector to vanish or
+be twice another, both impossible. For each of the three pairs the
+third line is an output. It is the smaller output since the two output
+parameters add to at least four. Thus any one of the pairs recovers
+the same three lines, proving the partition.
+\end{proof}
+
+Note that the three smaller outputs are in three different classes.
+We shall use the freedom to transfer a contribution between those
+classes before estimating individual class sums.
+
+\subsection{Fourier and harmonic conventions}
+
+Use $\widehat f(y)=\int_{\R^{16}} f(x)e^{-2\pi i x\cdot y}\,dx$.
+For any finite coefficient list $z=(z_j)$ define
+\begin{equation}\label{lag}
+ B_j(t)=\sum_{k=0}^j\binom jk\frac{7!}{(7+k)!}(-t)^k,\qquad
+ P(t)=\sum_j z_j B_j(t),\qquad Q(t)=\sum_j(-1)^j z_j B_j(t).
+\end{equation}
+The unindexed $P$ here is separate from the zonal polynomials $P_j$.
+For a positive scale $\sigma$ we have
+\begin{equation}\label{ft}
+ f(x)=e^{-\sigma |x|^2/2}P(\sigma |x|^2),
+ \qquad
+ \widehat f(y)=(2\pi/\sigma)^8 e^{-2\pi^2|y|^2/\sigma}
+             Q(4\pi^2|y|^2/\sigma).
+\end{equation}
+Indeed the normalized Laguerre polynomials in \eqref{lag} satisfy
+\[
+ \sum_{j\ge0}\binom{7+j}j B_j(t)v^j
+  =(1-v)^{-8}\exp\left(-\frac{tv}{1-v}\right).
+\]
+Multiply by $e^{-t/2}$ at $t=\sigma|x|^2$ and transform the Gaussian
+near $v=0$. The right side with this factor acquires the prefactor
+$(2\pi/\sigma)^8$, with $v$ replaced by $-v$ and $t$ by
+$4\pi^2|y|^2/\sigma$. Compare coefficients.
+
+For this section take $\sigma=4$ and put
+\[
+ H(s)=2N e^{-8s}P(16s).
+\]
+Suppose $Q\ge0$ on $[0,\infty)$ and $Q(0)>0$. By Poisson summation,
+\begin{equation}\label{poisson1}
+ P(0)+\frac1N\sum_{\rm lines} H(s_x)=\sum_{x\in L} f(x)
+       \ge\frac{(\pi/2)^8}{D}Q(0).
+\end{equation}
+
+Take a column of real functions $\vs(s)$ on $[1,2]$ and positive
+semidefinite matrices
+\[
+ G_0=\begin{pmatrix}g&c^\top\\c&M_0\end{pmatrix},\qquad
+ M_1,\ldots,M_p.
+\]
+Define
+\begin{align}
+ K(r,s,t)&=\sum_{j=0}^p \vs(r)^\top M_j\vs(s)P_{2j}(t),\nonumber\\
+ D_0(s)&=c^\top\vs(s)+K(s,s,1)/2.\label{angular}
+\end{align}
+Then
+\begin{equation}\label{psdsum}
+ \sum_{\{x,y\}\ {\rm short}} K(r,s,t)+
+       \sum_{x\ {\rm short}}D_0(s_x)\ge-g/2.
+\end{equation}
+To see this, double the left side and add $g$. Apply $G_0$ to the
+column with top entry one and lower part $\sum_x\vs(s_x)$. The other
+terms are squared norms of $\sum_x M_j^{1/2}\vs(s_x)\otimes
+Y_{2j}(x/|x|)$, with sums over short lines.
+
+\subsection{A sufficient criterion}
+
+Let $\lambda>0$ and write
+\[
+ J(s)=H(s)+D_0(s)+\lambda L_1(s),\qquad
+ \mathcal K(r,s,a)=K\left(r,s,\frac{r+s-a}{2\sqrt{rs}}\right)
+                           +\lambda L_2(r,s,a).
+\]
+Set $\rho(b)=(1-(b-2)/\tau)_+^2$ for $b\ge2$. Use nonnegative numbers
+$B,\omega_0,\gamma$ and a nonnegative function $\omega$ on $[1,2]$
+which vanishes below $2-\tau$.
+
+\begin{prop}[Cyclic criterion]\label{criterion}
+In addition to the matrix and Fourier sign conditions above assume
+the following inequalities.
+
+\smallskip\noindent
+For $m=0,\ldots,21$ require
+\begin{align}
+ m\omega_0-\tbinom m2\gamma&\le B,\nonumber\\
+ J(a)+m\omega(a)-\tbinom m2\gamma&\le B\qquad (1\le a\le2),\label{single}\\
+ H(b)&\le\omega_0\rho(b)\qquad (b\ge2).\nonumber
+\end{align}
+For $1\le r,s\le2$ and $b=2(r+s)-a$ require
+\begin{align}
+ \mathcal K(r,s,a)+\gamma\rho(a)\rho(b)&\le0
+                                  &&(2\le a\le r+s),\label{long}\\
+ \sum_{\rm cyc}\big[\mathcal K(r,s,a)+H(b)-\omega(a)\rho(b)\big]&\le0
+                                  &&(1\le a\le2).\label{tricyc}
+\end{align}
+In \eqref{tricyc} cycle the three arguments $r,s,a$ and recompute
+$b$ in each summand. Then
+\begin{equation}\label{result}
+ \lambda S \le N\left(P(0)+B-\frac{(\pi/2)^8 Q(0)}{D}\right)+g/2 .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+There are at most 21 long lines through parameter $2+\tau$ in any
+one class. Indeed by \eqref{parity} the absolute normalized pairings
+are at most $\tau/(2+\tau)$, by increasing both parameters to
+$2+\tau$. For $m$ such lines their normalized Gram matrix has trace
+$m$, rank at most 16 and trace of its square at most
+$m+m(m-1)\ell$, where $\ell=(\tau/(2+\tau))^2$. Thus
+$m\le(16-16\ell)/(1-16\ell)<22$.
+
+Consider the sum of $J$ on short lines, $H$ on long lines and
+$\mathcal K$ on all input pairs. First group all the input pairs
+with $a<2$ by \Lem{triangles}. For each pair include the $H$ term
+of its longer output. There is no duplication by the output
+injectivity and uniqueness observation. Inequality \eqref{tricyc}
+bounds this part of the sum by the sum of the corresponding
+$\omega(a)\rho(b)$ terms. Allocate each of these new terms to the
+class of its outputs. Every remaining input pair contributes at most
+$-\gamma\rho(a)\rho(b)$ by \eqref{long}. These terms are also
+allocated to the output classes.
+
+Now fix a nonzero class. For each long line in the class with
+parameter $b_i\le2+\tau$, independently retain it with probability
+$p_i=\rho(b_i)$, and let $M$ be the number retained. Every pair of
+these long lines was an output pair. Their pair terms therefore
+contribute at most $-\gamma\sum_{i<j}p_ip_j=-\gamma\EE\binom M2$.
+All the other long-long pair terms have upper bound zero.
+
+If the class has no short line, \eqref{single} bounds its contribution
+by $\EE[M\omega_0-\binom M2\gamma]\le B$. If instead it has a short
+line of parameter $a$, every listed long line paired with it was
+already accounted for by \eqref{tricyc}. The bound becomes
+$J(a)+\EE[M\omega(a)-\binom M2\gamma]\le B$. In both cases unassigned
+$H$ terms beyond $2+\tau$ are nonpositive. This also handles the zero
+class, whose nonzero vectors have parameter at least four and which
+receives no output pairs.
+
+Thus the sum is at most $NB$. All rearrangements other than the
+initial absolutely convergent radial sum involve only finitely many
+terms. Applying \eqref{psdsum} and \eqref{poisson1} proves
+\eqref{result}.
+\end{proof}
+\section{Applying the cyclic criterion}\label{apply}
+
+Use $p=6$ and the six functions
+$\vs_j(s)=(2-s)T_j(2s-3)$ for $0\le j<6$, with $T_j$ the
+Chebyshev polynomials of the first kind. The use of $T_j$ is
+independent of the cubic $T$ in \eqref{harm}. The three records
+are labelled \code{n}, \code{r}, \code{z}. For the last record use
+\begin{equation}\label{paircost}
+ L_2^*(r,s,a)=2W(r)W(s)\left[\coscost(d)+6000\,T\left(\frac{d^2}{rs}\right)\right],
+ \qquad d=2(r+s-a).
+\end{equation}
+For an actual pair, $d=|x\cdot y|$ and $d^2/(rs)=16t^2$.
+
+\begin{lemma}[Three certificates]\label{cert1}
+For the following choices the hypotheses of
+Proposition~\ref{criterion} hold with the data specified in
+\Sec{arith}. The final column is a strict upper bound for
+\eqref{result} divided by $\lambda$ at $D=16$.
+\[
+\begin{array}{c@{\quad}r@{\quad}c@{\quad}c@{\quad}r}
+ \toprule
+ \text{Record} & \lambda & L_1(s)& L_2(r,s,a) & \text{Upper bound}\\
+ \midrule
+ \texttt{n}&6 & -W(s)& 0 & -2138.923\\
+ \texttt{r}&145 & W(s)(s-1)&0 & 3.382\\
+ \texttt{z}&0.003&6000\,W(s)^2 T(16)& L_2^*(r,s,a)&282309.827\\
+ \bottomrule
+\end{array}
+\]
+For \code{z} the expression on the right of \eqref{result} at
+$D=15.9$ is strictly negative.
+\end{lemma}
+
+The proof of this numerical lemma is given with the verification
+procedure in \Sec{arith}. All terminating decimals in this paper
+that occur in inequalities are exact rationals.
+
+\begin{proof}[Proof of Proposition~\ref{bounds}]
+The first two records bound $-n$ and $R$ respectively. Let $\EEo$
+be the sum in \eqref{energy} restricted to $x\ne y$.
+Since $T(16)=2159/3072$, the third record bounds
+$\EEo+6000 Z$ by \eqref{harm}. The factor two in
+\eqref{paircost} accounts for the two orders of a pair.
+In particular the functional is nonnegative, so $D>15.9$ by
+\Lem{cert1} and monotonicity of the right side of \eqref{result}.
+Finally $\cos(2\pi |x|^2)=\cos(8\pi u_x)$ and $w_x u_x\le\delta/4$.
+Consequently
+\[
+ 0\le E-\EEo\le 32\pi^2\sum_x w_x^2 u_x^2
+       \le 32\pi^2(\delta/4)R<100.
+\]
+Together the estimates give \eqref{bounds1}.
+\end{proof}
+
+\section{Projections of the weighted shell}\label{proj}
+
+From now on assume \eqref{bounds1}. Put $U=13/20$, $V=19/20$ and
+\[
+ A_0(t)=\frac{79}{25}t(1-Ut)(1-t/4),\qquad
+ B_0(t)=\frac{79}{25}t(1-4t/5)(1-t/4),
+\]
+\[
+ C_0(y)=\frac{y(1-y)(1-y/(4V))}{(1/4)(3/4)(1-1/(16V))}.
+\]
+Thus $A_0\le1$ on $[0,4]$, and $C_0$ increases from zero to one
+on $[0,1/4]$. We will bound character energy and the number of
+exceptions using the same harmonic error $Z$ as in \eqref{bounds1}.
+
+Take the first applicable row of Table~\ref{tab:z}. A row exists
+because $6000\cdot7^2>283000$. For these choices
+\begin{equation}\label{em}
+ E/e+5R<m.
+\end{equation}
+Indeed use $E\le283000-6000z_{\rm prev}^2$ with previous endpoint
+zero for the first row.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrr@{}}
+ \toprule
+ Upper endpoint $z$ for $\sqrt Z$& $e$ & $m$ & Upper bound on $E$\\
+ \midrule
+ $3.4$&474&615&283000\\
+ $5$&425&521&213640\\
+ $6$&390&359&133000\\
+ $7$&290&249&67000\\
+ \bottomrule
+\end{tabular}
+\caption{Larger harmonic error leaves less room for nonintegral pairings.}
+\label{tab:z}
+\end{table}
+
+For a unit vector $v$ write $t_x=(2v\cdot x/|x|)^2\in[0,4]$.
+For any polynomial $p$ of degree at most three, expand
+\[
+ p(t)=\sum_{j=0,2,4,6} a_jP_j(\sqrt t/2).
+\]
+Cauchy--Schwarz in the direct sum of the three positive-degree
+harmonic spaces gives
+\begin{equation}\label{cs}
+ \sum_x w_xp(t_x)\ge
+       n a_0-\sqrt{Z}\left(\sum_{j=2,4,6}a_j^2/\alpha_j\right)^{1/2}.
+\end{equation}
+
+\begin{lemma}[Projection estimates]\label{moment}
+For every such $v$,
+\begin{align}
+  \sum_x w_x A_0(t_x)&>m+4R,\label{testA}\\
+  \sum_x w_x B_0(t_x)&>4R,\label{testB}\\
+  \sum_x w_x C_0(rt_x)&>m+6R\qquad(U\le r\le V).\label{testC}
+\end{align}
+Furthermore, for $1/16\le r\le3/4$,
+\begin{equation}\label{testcos}
+ \sum_x w_x\big(1-\cos(2\pi\sqrt{rt_x})\big)> e+2\pi\sqrt r\, R.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \eqref{testcos} use the following minorants $p(y)$ of
+$1-\cos(2\pi\sqrt y)$, with $y=rt_x$.
+\[
+\begin{array}{c@{\quad}l@{\qquad}c}
+ \toprule
+ r\text{ interval}&p(y)&\text{allowance}\\
+ \midrule
+ {[1/16,1/8]}&19.73y-65y^2&8\\
+ {[1/8,3/8]}&-0.001+11.28y-21.2y^2+7.39y^3&14\\
+ {[3/8,3/4]}&-0.001+6.885y-10.948y^2+2.925y^3&20\\
+ \bottomrule
+\end{array}
+\]
+The first follows from $\cos b\le1-b^2/2+b^4/24$.
+For the others, if $r_1$ is the upper endpoint, the minorant is
+checked on $[0,4r_1]$ using the degree-48 upper Taylor polynomial for
+cosine. The remaining alternating terms decrease in magnitude over
+the arguments used. In each row the allowance bounds
+$2\pi\sqrt r\,(7/2)$ from above.
+
+For completeness the remaining comparisons in this lemma are just
+signs of polynomials of degree at most six. For $p(rt)$ the vector
+of coefficients $a_j$ in \eqref{cs} is
+\begin{equation}\label{momentmat}
+ \begin{pmatrix}
+ 1&1/4&1/6&1/6\\
+ 0&15/4&9/2&135/22\\
+ 0&0&34/3&85/3\\
+ 0&0&0&323/11
+ \end{pmatrix}
+ \begin{pmatrix}p_0\\p_1r\\p_2r^2\\p_3r^3\end{pmatrix},
+ \qquad p(y)=\sum_{i=0}^3p_i y^i.
+\end{equation}
+Use $r=1$ for $A_0,B_0$. For each of \eqref{testA}--\eqref{testC}
+take $b$ equal to the stated threshold with $R=7/2$, and for each
+minorant use $b=e$ plus the allowance. The checks are
+\[
+ 2130 a_0-b>0,\qquad
+ (2130a_0-b)^2-z^2\sum_{j=2,4,6}a_j^2/\alpha_j>0 .
+\]
+They hold on the entire indicated intervals, using all four rows of
+Table~\ref{tab:z}. The verification by rational subdivisions is
+described in \Sec{arith}. Now apply \eqref{cs}.
+\end{proof}
+
+\section{Distance to the dual lattice}\label{character}
+
+For $y\in\R^{16}$ set
+\[
+ d(y)=\dist(y,L^*),\qquad F(y)=\sum_x w_x\coscost(x\cdot y).
+\]
+This is the energy of the character $x\mapsto e^{2\pi i x\cdot y}$.
+We first obtain a dual minimum bound.
+
+\begin{lemma}\label{dualmin}
+Every nonzero vector of $L^*$ has squared length greater than $4/5$.
+\end{lemma}
+\begin{proof}
+Otherwise take $v$ in the direction of such a vector of squared
+length $r$. We have either $t_x=0$ or $rt_x s_x\ge1$ by integrality
+of the projection pairing. In the latter case
+$1-4t_x/5\le 1-1/s_x\le u_x$. Since $0\le t(1-t/4)\le1$ on $[0,4]$,
+we obtain $B_0(t_x)\le4u_x$ in both cases, contradicting
+\eqref{testB}.
+\end{proof}
+
+For the large-distance case we use the following two-function
+certificate. All signs and comparisons are verified in \Sec{arith}.
+\begin{lemma}[Shifted summation data]\label{shiftdata}
+The functions $f,g$ of \eqref{ft} with $\sigma=4$ and the two lists
+in \code{shift.json} satisfy
+\begin{align*}
+ \widehat f(y)&\le0\qquad(|y|^2\ge3/4),&
+ \widehat g(y)&\le0\qquad(|y|^2\ge4/5),\\
+ g(x)&\ge |f(x)-W(s_x)/2|\qquad(s_x\ge1),&
+ \widehat g(0)&>0,\\
+ 2130+f(0)&+g(0)-\widehat g(0)/15.9>480 .
+\end{align*}
+\end{lemma}
+
+\begin{prop}\label{characterprop}
+For all $y\in\R^{16}$,
+\begin{equation}\label{char}
+ F(y)\ge e\min\{1,16d(y)^2\}.
+\end{equation}
+\end{prop}
+\begin{proof}
+First subtract a nearest dual vector without changing $F$. Suppose
+$1/16\le r=|y|^2\le3/4$ and take $v=y/|y|$. The unsigned argument
+in the cosine is $2\pi\sqrt{rt_x s_x}$. Replacing $s_x$ by one
+changes the term per unit weight by at most
+$2\pi\sqrt r\,u_x$ since $\sqrt{1+u}-1\le u/2$ and $\sqrt{t_x}\le2$.
+Hence \eqref{testcos} gives $F(y)>e$.
+
+This estimate applies to \emph{every} vector of length $1/4$, since
+the calculation needs only the length of the chosen representative.
+If $0<|y|<1/4$, apply it to $y/(4|y|)$. Scaling back multiplies each
+term by at least $16|y|^2$ since $\sin t/t$ is positive and decreasing
+for $0<t<\pi$ and $\pi|x|/4<\pi$ for $x\in Y$. This proves \eqref{char}
+also in this case, and the zero case is immediate.
+
+Finally if $d(y)^2\ge3/4$, apply \Lem{shiftdata}. Pairing opposite
+vectors on the left and using Poisson summation on the right gives
+\begin{align*}
+ f(0)+g(0)+\sum_{\rm lines} w_x\cos(2\pi x\cdot y)
+ &\le \sum_{x\in L}\big(f(x)\cos(2\pi x\cdot y)+g(x)\big)\\
+ &=\frac1D\sum_{\xi\in L^*}\big(\widehat f(\xi-y)+\widehat g(\xi)\big)
+ \le\frac{\widehat g(0)}D .
+\end{align*}
+Indeed all the shifted terms are nonpositive and \Lem{dualmin}
+handles the unshifted ones away from zero. Since $D>15.9$ it follows
+that $F(y)>480$, exceeding every $e$ in Table~\ref{tab:z}.
+\end{proof}
+\section{Generation after rounding}\label{generate}
+
+For a line $x\in Y$ call it good if
+\begin{equation}\label{good}
+ d(x)<(1-u_x/2)/4,\qquad
+ 4u_x+2\sqrt{1+u_x}\,d(x)<1.
+\end{equation}
+The first condition ensures symmetry of the rounded pairings and
+the second controls the diagonal. Set $b_x=\min(1,16d(x)^2)$.
+
+\begin{lemma}\label{exception}
+For a line in $Y$ which is not good, $b_x+5u_x\ge1$. Consequently
+\begin{equation}\label{bad}
+ \sum_{x\in Y\ {\rm not\ good}} w_x
+ \ \le\ \sum_{x\in Y}w_x(b_x+5u_x)\le E/e+5R<m .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If the first inequality in \eqref{good} fails,
+$16d(x)^2\ge(1-u_x/2)^2\ge1-u_x$. If the second fails, use
+$u=u_x\le3/16$ to obtain
+\[
+ 16d(x)^2\ge\frac{4(1-4u)^2}{1+u}\ge 1-5u .
+\]
+The final inequality reduces to $3-28u+69u^2>0$. Now use
+Proposition~\ref{characterprop} and
+$\sum_x w_x F(x)=E$, followed by \eqref{em}.
+\end{proof}
+
+Let $M$ be the sublattice generated by the good lines. It has full
+rank, since otherwise \eqref{testA} in a direction perpendicular to
+$M$ would be impossible by $A_0(0)=0$, $A_0\le1$ and \eqref{bad}.
+
+\begin{lemma}\label{mindualM}
+Every nonzero vector in $M^*$ has squared length above $U$.
+If $[L:M]=2$ then every such length squared is above $V$.
+\end{lemma}
+\begin{proof}
+Suppose $q\in M^*$ has squared length $0<r\le U$ and take $v=q/|q|$.
+For good $x$ we have $(x\cdot q)^2=rt_xs_x$ the square of an integer.
+Either $t_x=0$ or $Ut_x\ge1/s_x$. Thus $A_0(t_x)\le4u_x$ on good
+lines, just as in \Lem{dualmin}. On the other lines $A_0\le1$.
+This contradicts \eqref{testA} by \eqref{bad}.
+
+Now suppose the index is two and $r\in[U,V]$. Then $2L\subset M$,
+so for $y=rt_x$ we have $ys_x\in\{0,1/4,1,9/4,\ldots\}$, with the
+value $1/4$ possible only on exceptional lines. If $ys_x=0$ then
+$C_0(y)=0$. If $ys_x=1$, then $C_0(y)\le6u_x$ since
+$C_0'(0)<6$ and $1-1/s_x\le u_x$. If $ys_x\ge9/4$, then
+$1<y\le4V$ on $Y$, giving $C_0(y)\le0$. Finally if $ys_x=1/4$ then
+$y\le1/4$ gives $C_0(y)\le1$. Thus \eqref{bad} contradicts
+\eqref{testC}.
+\end{proof}
+
+Use the following two univariate certificates from \Sec{arith}.
+For a radial function $f$ let $f[s]$ indicate the value at parameter
+$s=|x|^2/4$.
+\begin{lemma}[Sublattice data]\label{indexdata}
+Take $\sigma=4$ and the lists \code{index2.json} and
+\code{index3.json} for $f_2,f_3$ in \eqref{ft}. For $i=2,3$ set
+$r_2=V$, $r_3=U$, $a_2=1479$, $a_3=1349$. Then
+\begin{align*}
+ \widehat f_i(0)&>0,&
+ \widehat f_i(y)&\le0\qquad (|y|^2\ge r_i),\\
+ f_i[1]&>0,&
+ f_i[s]&\ge0\qquad(s\ge1),\\
+ f_i[1+u]&\ge f_i[1](1-8u)\quad(0\le u\le1/8),&
+ \frac{\widehat f_i(0)/(15.9i)-f_i(0)}{2 f_i[1]}&<a_i .
+\end{align*}
+\end{lemma}
+
+\begin{prop}\label{gen}
+The good lines generate $L$.
+\end{prop}
+\begin{proof}
+If $M$ were proper, take $i=2$ if its index is two and $i=3$
+otherwise. In both cases $\cov(M)\ge15.9i$ and \Lem{mindualM}
+gives the requisite dual minimum. By \Lem{indexdata}, on $Y$,
+\[
+ f_i[s_x]\ge f_i[1]w_x(1-8u_x).
+\]
+Indeed use the slope estimate and $w_x\le1$ for $u_x\le1/8$, and
+nonnegativity otherwise. In particular the error in this bound has
+the factor $w_x$. Poisson summation on $M$ gives
+\[
+ f_i(0)+2 f_i[1]\left(\sum_{x\ {\rm good}} w_x-8R\right)
+ \le\sum_{x\in M} f_i(x)
+ \le\frac{\widehat f_i(0)}{15.9i}.
+\]
+It follows that the weight of the good lines is less than
+$1479+8R\le1507$. By \eqref{bad} it exceeds $2130-620=1510$,
+a contradiction.
+\end{proof}
+
+\section{The even form}\label{round}
+
+Choose a nearest dual vector $q_x$ to the chosen representative of
+each good line $x$. If $x,y$ are good, then
+\begin{align*}
+ |q_x\cdot y-q_y\cdot x|&\le d(x)|y|+d(y)|x|\\
+ &<\tfrac12\big[(1-u_x/2)(1+u_y/2)+(1-u_y/2)(1+u_x/2)\big]\le1
+\end{align*}
+by \eqref{good} and $\sqrt{1+u}\le1+u/2$. These pairings are integers,
+so they are equal.
+
+For any real relation $\sum c_x x=0$ among good vectors we now have
+$(\sum c_x q_x)\cdot y=(\sum c_x x)\cdot q_y=0$ for every good $y$.
+Since the good lines span, the assignment $x\mapsto q_x$ extends to
+a well-defined linear map $A$ on $\R^{16}$, and it is symmetric.
+Proposition~\ref{gen} gives $AL\subset L^*$. On each good line the
+integer $x\cdot Ax$ equals four since
+\[
+ |x\cdot Ax-4|\le4u_x+2\sqrt{1+u_x}\,d(x)<1.
+\]
+It follows by integrality of cross terms and generation that
+$x\cdot Ax$ is even for all $x\in L$.
+
+\begin{prop}\label{evenform}
+This $A$ satisfies \eqref{target}.
+\end{prop}
+\begin{proof}
+It remains to show $\norm{A-I}_{\rm op}<1/2$. Otherwise let $v$ be
+a unit eigenvector of $A-I$ with eigenvalue of magnitude at least $1/2$.
+For each good $x$,
+\[
+ d(x)=|(A-I)x|\ge |x\cdot v|/2=\sqrt{s_x t_x}/2 .
+\]
+Thus $A_0(t_x)\le (79/25)t_x\le 16d(x)^2=b_x$ by the good-line
+threshold. On the other lines of $Y$, $A_0(t_x)\le1\le b_x+5u_x$.
+Summing contradicts \eqref{testA} and \eqref{bad}.
+\end{proof}
+
+In particular a perfect lattice satisfying the hypotheses of
+Proposition~\ref{bounds} is even by the argument of \Sec{intro}.
+Thus any minimizer in Theorem~\ref{main} is even.
+
+\section{Identification of the lattice}\label{equality}
+
+We include the last step so that no classification of optimal
+lattices is required. A root is a vector of squared length two.
+
+\begin{lemma}[Even-lattice data]\label{rootdata}
+The function $f$ in \eqref{ft} for $\sigma=3$ with the list in
+\code{even.json} has $\widehat f\ge0$ everywhere,
+\[
+ \widehat f(0)>\sqrt{255}\,f(0),\qquad
+ 0<32 f(x)<f(0)\quad (|x|^2=2),\qquad
+ f(x)\le0\quad (|x|^2\in\{4,6,8,\ldots\}).
+\]
+\end{lemma}
+
+For an even lattice $M$ of full rank and with $r(M)$ roots,
+Poisson summation and \Lem{rootdata} give
+\begin{equation}\label{eq:root}
+ \cov(M)(1+r(M)/32)>\sqrt{255}.
+\end{equation}
+The minimizer $L$ has no roots. Therefore $\cov(L)^2>255$.
+This is the determinant of an integral Gram matrix and is at most
+$256$, so it equals $256$.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+There exists an even lattice $M$ containing $L$ with index two.
+Indeed $L^*/L$ has order 256. If some element $z+L$ has order $2^a\ge8$,
+the class of $2^{a-1}z$ has order two and even squared norm, since
+$2^a|z|^2$ is integral. Otherwise the exponent is at most four, so the
+two-torsion space has dimension at least four over $\F_2$.
+On this space squared norm modulo one is additive with values in
+$\{0,1/2\}$ because twice each pairing is integral. On its kernel, of
+dimension at least three, squared norm modulo two is a quadratic form.
+It has a nonzero zero. If all nonzero values were one, its polar form
+would pair a fixed basis vector to one with each of two other basis
+vectors and also with their sum, a contradiction. Adjoin a representative
+of the resulting class to get $M$.
+
+Since $\cov(M)=8$, inequality~\eqref{eq:root} forces at least 32 roots.
+All lie in the same coset outside $L$. Two roots that are distinct up
+to sign have their sum and difference in $L$, both of squared length at
+least four. They must be orthogonal. Thus the roots are exactly a signed
+orthogonal frame, which we can take to be $\pm\sqrt2 e_i$ for
+$i=1,\ldots,16$.
+
+Consequently $\sqrt2\Z^{16}\subset M\subset\Z^{16}/\sqrt2$ by integrality,
+so $M=(C+2\Z^{16})/\sqrt2$ for a binary linear code $C$. Its size is
+$2^8/8=32$ by covolume. All weights are multiples of four by evenness,
+and weight four is absent because the frame accounts for all roots.
+The sum of the 31 nonzero weights lies between $31\cdot8$ and $16\cdot16$,
+and is a multiple of 16 since a nontrivial coordinate is one on 16 words.
+Hence it equals 256. The weights besides eight must be either a single
+sixteen or two twelves.
+
+Let the generator matrix have columns in $\F_2^5$ and denote by $w(a)$
+the weight of the codeword indexed by $a\in\F_2^5$. Character inversion
+gives the multiplicity of a column $u$ as
+\[
+ \frac1{32}\sum_{a\in\F_2^5}(16-2w(a))(-1)^{a\cdot u}.
+\]
+Two words of weight twelve would give multiplicity $1/2$ whenever
+their characters have opposite signs. Thus there is one word of weight
+sixteen, indexed by some $a_0$. Each column in $a_0\cdot u=1$ occurs
+once, and the others are absent. After a basis change and a coordinate
+permutation, $C$ consists of the evaluations of all affine linear
+functions on $\F_2^4$.
+
+The homomorphism $M\to M/L=\F_2$ takes the value one on each
+$\sqrt2 e_i$. Its value on $c/\sqrt2$ with $c\in C$ represented by
+zeros and ones is linear in $c$ over $\F_2$. Indeed binary addition
+introduces a correction of $\sqrt2$ times the intersection vector,
+whose coordinate sum is even because $C$ is doubly even. Any linear
+functional on $C$ is a dot product with a binary vector. Changing
+coordinate signs at its support preserves $M$ and cancels that
+functional. Thus $L$ is isometric to \eqref{construction}. Conversely
+\eqref{construction} attains the claimed density as checked in
+\Sec{intro}.
+\end{proof}
+\section{Finite verification}\label{arith}
+
+The appendix gives every coefficient used in the proof. The
+supplementary files include the same lists in machine-readable form,
+two implementations of the checks and the corresponding logs. This
+section specifies the verification, including the treatment of the
+continuous domains. The optimizations which suggested the coefficients
+play no role in the verification.
+
+\subsection{Data and normalization}
+
+For each of \code{n}, \code{r}, \code{z} in \Lem{cert1} take the lists
+from the corresponding file in \code{rounding/}. Divide the entries
+of \code{z}, \code{G}, \code{b} and \code{price} by $10^{14}$. The
+60 numbers in \code{z} give the coefficients in \eqref{lag}, starting
+at index zero. The first entry in \code{G} is the augmented block $G_0$
+of order seven. The next six entries are $M_1,\ldots,M_6$ of order six.
+The price is $\lambda$. The list \code{b} gives $B,\omega_0,\gamma$
+followed by four numbers $c_0,\ldots,c_3$. For $2-\tau\le a\le2$
+use
+\[
+  \omega(a)=\sum_{j=0}^3 c_j \binom3j v^j(1-v)^{3-j},
+  \qquad v=1+(a-2)/\tau .
+\]
+Below this interval take $\omega(a)=0$. The values of
+$\tau,\delta,\vs,\rho$ are as in Sections~\ref{est}--\ref{apply}.
+For the remaining data use the following conventions.
+\[
+\begin{array}{llrr}
+ \toprule
+ \text{Lemma}&\text{List or file}&\text{Divisor}&\sigma\\
+ \midrule
+ \ref{shiftdata}&\texttt{rounding/shift.json},\ \texttt{f},\texttt{g}
+   &10^{11}&4\\
+ \ref{indexdata}&\texttt{characters/index2.json},\
+       \texttt{characters/index3.json}&1&4\\
+ \ref{rootdata}&\texttt{even.json},\ \texttt{z}&1&3\\
+ \bottomrule
+\end{array}
+\]
+
+From the \code{lattice/} directory the main arithmetic check is
+\begin{center}\code{python -B check.py}\end{center}
+using NumPy and python-flint. A second check, which also uses SymPy,
+is \code{python -B crosscheck.py}. These scripts do not call an
+optimization solver. We describe both implementations for the parts
+with the largest checking cost. All polynomial sign decisions in
+these tests are made by integer or rational arithmetic.
+
+\subsection{Univariate signs}
+
+For a polynomial $p$ on $[0,\infty)$, nonnegative coefficients
+suffice. Otherwise one may apply the same check recursively to
+$p(1+X)$ and $(1+X)^d p(1/(1+X))$, $d=\deg p$. Equivalently map
+the ray to an interval and clear the denominator. On a closed
+interval first translate and scale to $[0,1]$. For
+$p(X)=\sum_{j=0}^d p_j X^j$ use the Bernstein coefficients
+\begin{equation}\label{bern}
+  \beta_i=\sum_{j=0}^i p_j\,\binom ij\big/\binom dj
+              \quad (0\le i\le d).
+\end{equation}
+The Bernstein basis $\binom di X^i(1-X)^{d-i}$ is nonnegative
+and sums to one. If necessary subdivide in halves, obtaining child
+coefficients from successive midpoint averages. In more variables use
+the tensor product and split in one coordinate at a time.
+Undecided cells at the depth limit cause failure.
+
+For the comparison constants one may take
+\[
+ 3.14159265358979<\pi<3.14159265358980,
+\]
+by the alternating series for $16\arctan(1/5)-4\arctan(1/239)$.
+For \Lem{moment}, check \eqref{momentmat} by the Gegenbauer
+recurrence. For each of the last two cosine minorants use the
+degree-48 cosine Taylor polynomial with $\pi$ replaced by the lower
+endpoint and add four times the width of the displayed enclosure.
+This bounds the change in cosine since $2\sqrt y\le4$. Apply
+\eqref{bern} to the resulting polynomial in $y$, and to the
+comparisons following \eqref{momentmat}. The auxiliary tests
+$A_0\le1$ and $C_0'\ge0$ on $[0,4]$ and $[0,1/4]$ respectively
+also pass. Formula \eqref{em} uses only Table~\ref{tab:z} and
+\eqref{bounds1}.
+
+For all radial records use \eqref{lag}. In \Lem{cert1} check $Q$
+on the positive ray and $-P(16s)$ for $s\ge2+\tau$. The signs in
+\eqref{single} on compact intervals are checked by replacing the
+negative exponential $e^{-8s}$ by both its degree-152 and degree-153
+Taylor polynomials. These bound it on opposite sides by the sign of
+the remainder. Split at $1+\delta$, $2-\tau$ and $2$, checking each
+closed piece, and all indicated integer counts. In particular use the
+radial bound with $m=0$ everywhere. The matrices are checked by
+positive leading principal minors. The signs in \eqref{result} at
+the test values of $D$ are direct comparisons using the lower endpoint
+for $\pi$.
+
+For \Lem{shiftdata} let $P_f,P_g$ be the physical polynomials of
+\eqref{lag}. After multiplying by $e^{8s}$ the two compact physical
+tests on $[1,1+\delta]$ are
+\[
+ P_g(16s)\pm P_f(16s)\mp W(s)e^{8s}/2\ge0.
+\]
+Use the Taylor polynomial through degree 109 for $e^{8s}$, with
+upper error $10^{110}/(110!(1-10/111))$. Beyond $1+\delta$ omit the
+last term and check both polynomials on the ray. In
+\Lem{indexdata}, writing $p(s)=P(16s)$, check $p$ on $[1,\infty)$,
+$p(1)>0$ and
+\[
+ p(1+u)\ge p(1)(1-32u^2)\quad (0\le u\le1/8).
+\]
+The latter test divides out $u$ after subtracting the two sides. This
+suffices since $(1-a)e^a\le1-a^2/2$ for $a\ge0$. Use the degree-99
+lower Taylor estimate for $e^{-8}$ in the final ratio. For each dual
+sign in these two lemmas use the ray starting at
+$9.86960440108$ times the squared length cutoff in the argument of
+$Q$. This starts slightly below the needed argument. The resulting
+lower bound in \Lem{shiftdata} is above 494.
+
+For \Lem{rootdata} check $Q\ge0$ on $[0,\infty)$, $P(6m)\le0$ for
+$2\le m<256$, and all the Taylor coefficients of $P$ at $6\cdot256$
+nonpositive. The $\sqrt{255}$ comparison is checked by squaring
+positive quantities. For the upper root weight use
+$32P(6)<P(0)\sum_{j=0}^{31}3^j/j!$.
+
+\subsection{The long-pair test}
+
+In \eqref{long} put $r,s\in[1,2]$, $a=2+(r+s-2)v$, $0\le v\le1$.
+Then $b=2+(r+s-2)(2-v)$. Clear the positive factor $(rs)^6$, since
+the angular polynomials are even and $T$ has degree three. First
+verify the inequality with the $\gamma$ term removed over the whole
+domain. Where $L_2=0$ one may cancel the nonnegative factor
+$(2-r)(2-s)$ from the angular term for this test.
+Then verify with $\gamma$ included on $b\le2+\tau$. On this part
+$r,s\le1+\tau$, and the two factors $\rho$ have polynomial formulas.
+Split each input range at $1+\delta$ when necessary.
+
+For record \code{z} with both inputs at most $1+\delta$,
+$d=2(r+s-a)\in[0,3/4]$. In the first implementation bound
+$\coscost(d)$ from above by the Taylor polynomial through degree 26
+with the lower value of $\pi$, adding twice the width of its enclosure.
+The omitted terms alternate and decrease in magnitude starting with
+a negative term. Round the 13 nonconstant coefficients towards zero
+to multiples of $10^{-18}$ and add $13\cdot10^{-18}$ to the bound.
+Use the tensor test \eqref{bern} on the negative of the resulting
+left side after clearing denominators. When $\gamma$ is included,
+a cell with $b\ge2+\tau$ throughout can be omitted since the previous
+test applies there.
+
+\subsection{The triangle test}
+
+In \eqref{tricyc} multiply by $S_0=(rsa)^6$. The angular part becomes
+a polynomial. Partition the three coordinates into sixteen equal
+intervals on $[1,2]$. It suffices to retain the 816 boxes with sorted
+labels $0\le i\le j\le k<16$. This uses the symmetry of the sum
+and does not require the coordinates to be sorted inside a box.
+The endpoint $1+\delta$ is a grid boundary. The only possible
+nonzero $\omega\rho$ term in a sorted box is the one with last
+argument in interval $k$. Indeed both other $b$ values are at
+least $3-1/16$. One can always omit the nonnegative allowance
+$\omega\rho$. If it is needed, use its polynomial formula on the
+side $b\le2+\tau$, subdividing across the threshold until one of
+the two bounds suffices.
+
+For each of the three radial terms write $s_i=1+(i+(1+v_i)/2)/16$
+locally with $|v_i|\le1$, using separate variables even if two labels
+coincide. With the last argument in interval $k$ we have
+\[
+ b=b_0+\frac{2v_i+2v_j-v_k}{32},
+ \qquad b_0=3+\frac{4i+4j-2k+3}{32}.
+\]
+Write $H^{(\ell)}(s)/\ell!=e^{-8s} f_\ell(s)$, where
+$f_0(s)=2N P(16s)$ and $f_{\ell+1}=(f_\ell'-8 f_\ell)/(\ell+1)$.
+Expand through degree 12 about $b_0$. With $h=5/32$, the absolute
+remainder is bounded by
+\[
+ h^{13} e^{-8(b_0-h)}\sum_{\nu}
+       \big|[X^\nu] f_{13}(b_0+hX)\big|.
+\]
+Bound the exponentials by the consecutive Taylor polynomials of
+degrees 255 and 256. For the polynomial in $2v_i+2v_j-v_k$ use
+multiples of $2^{-96}$ for the coefficients and add to the constant
+a bound for the remainder and the coefficient errors, multiplying
+the latter by $5^\ell$ for each degree $\ell$. This gives an upper
+bound before multiplication by $S_0$.
+
+For record \code{z} also bound each $\coscost(d)$ in the active
+region of the weights. On a cell $d=d_0+(3/16)v$, $|v|\le1$, with
+$d_0$ the value at the center. Reduce $d_0$ modulo one to
+$[-1/2,1/2]$. Taylor-expand in $v$ through degree 14 using the
+lower value of $\pi$. For the coefficients use sine and cosine of
+$2\pi d_0$ through degree 32 at the origin and round the resulting
+coefficients towards zero to multiples of $10^{-18}$. Add $10^{-10}$
+to the constant in the polynomial for $\coscost$. This covers
+the change in $\pi$, the rounding, the remainder
+$(3\pi/8)^{15}/15!$ and the errors at the center, at most
+$4\cdot4^{33}/33!$ in total for the latter.
+
+The first check uses \eqref{bern} at common degree 18 in each
+variable for \code{n} and \code{r}, and degree 21 for \code{z}.
+It bounds the negative of the left side in \eqref{tricyc} multiplied
+by $S_0$. It rounds Bernstein coefficients down to multiples of
+$2^{-42}$ and also rounds down after midpoint averaging. In these
+units each of the at most four arrays (angular, radial, optional
+pair cost and optional allowance) is checked to have magnitude
+strictly below $2^{60}$ before summation. Thus the array sum has
+magnitude below $2^{62}$ and the required sums and differences of
+two entries fit signed 64-bit arithmetic. Unrounded polynomial
+products and basis changes use arbitrary-precision integers or
+rational numbers.
+
+\subsection{Second verification}
+
+The second implementation uses integer power coefficients after
+clearing denominators, maps each interval $[l,h]$ to a ray by
+$t=(l+hX)/(1+X)$ and checks signs with exact subdivisions.
+It suffices in \eqref{single} to test up to
+$1+\lfloor\max(\omega_0,c_0,c_1,c_2,c_3)/\gamma\rfloor$
+when this is smaller than 21, since the increments beyond this
+point are nonpositive. This check uses the binomial formula for Gegenbauer polynomials, Schur
+complements for the matrices, and for triangles the grid at the
+twelfths with $19/16$ added. This gives 455 initial boxes.
+Each $b$ range has half-width at most $5/24$. About its midpoint,
+approximate the exponential using the reciprocal of a positive
+Taylor sum at the center through degree 184 and a degree-36
+Taylor polynomial in the displacement. Bound the reciprocal error
+using the geometric majorant for the positive Taylor tail and the
+Taylor remainder in the displacement using $e^2<9$. For the cosine
+costs, use a nearby half-integer $m/2$ with $|d-m/2|\le1/2$ and
+\[
+ \cos(2\pi d)=(-1)^m\cos(2\pi(d-m/2)).
+\]
+Use Taylor polynomials through degrees 22 and 20 for lower and upper
+bounds on the latter cosine. A $10^{-12}$ allowance covers the
+rational approximation to $\pi$ and rounding coefficients in
+$d-m/2$ to multiples of $10^{-16}$. The checks for projections and
+the shifted and sublattice estimates are separate rational calculations.
+The even-lattice check uses the Laguerre recurrence and Sturm
+counts on the rays.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+ \toprule
+ & \code{n} & \code{r} & \code{z}\\
+ \midrule
+ First implementation, long pairs &420&846&755\\
+ First implementation, triangles &1025&1218&1203\\
+ Second implementation, long pairs &446&930&815\\
+ Second implementation, triangles &754&901&820\\
+ \bottomrule
+\end{tabular}
+\caption{Terminal cells in the checks of \eqref{long} and
+\eqref{tricyc}. The long-pair totals include the check with the
+charge omitted.}
+\label{tab:cells}
+\end{table}
+
+All signs pass, with cell counts as in Table~\ref{tab:cells}.
+This verifies Lemmas~\ref{cert1}, \ref{moment}, \ref{shiftdata},
+\ref{indexdata} and \ref{rootdata}. The two checks use the same
+mathematical proof and coefficients. The argument and its
+implementation are offered for independent scrutiny.
+\subsection{Finding the coefficients}
+
+For fixed $\tau,\delta$, degrees and prices, all inequalities in
+Proposition~\ref{criterion} are linear in the unknown scalar and
+matrix entries apart from positive semidefiniteness. We minimized
+the resulting bound at $D=16$ in a sequence of sampled semidefinite
+programs. After each solve we searched for positive local maxima of
+the residuals on the intervals and cubes, and added points of large
+residual to the next problem. The coefficient $6000$ was chosen to
+control the full range of the projection estimates while keeping the
+combined energy small. The optimizer works in floating point.
+We rounded the resulting lists to integers with small allowances
+and subjected them to the global checks above. The shifted calculation
+is a linear program in two radial lists with an upper bound on the
+character sum as its objective. The software to repeat the search
+is included separately.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{BW}
+E. S. Barnes and G. E. Wall, \emph{Some extreme forms defined in terms
+of Abelian groups}, J. Austral. Math. Soc. \textbf{1} (1959), 47--63,
+\href{https://doi.org/10.1017/S1446788700025064}{doi:10.1017/S1446788700025064}.
+\bibitem{BB}
+F. Bertucci and J. Bonifacio, \emph{Bootstrapping Euclidean Lattices},
+\arx{2606.13771}.
+\bibitem{CE}
+H. Cohn and N. Elkies, \emph{New upper bounds on sphere packings I},
+\arx{math/0110009}.
+\bibitem{CDLS}
+H. Cohn, D. de Laat and A. Salmon, \emph{Three-point bounds for sphere packing},
+\arx{2206.15373}.
+\bibitem{CS}
+J. H. Conway and N. J. A. Sloane, \emph{Sphere Packings, Lattices and
+Groups}, 3rd ed., Springer, 1999.
+\bibitem{Martinet}
+J. Martinet, \emph{Reduction modulo 2 and 3 of Euclidean lattices},
+J. Algebra \textbf{251} (2002), 864--887,
+\href{https://doi.org/10.1006/jabr.2001.9018}{doi:10.1006/jabr.2001.9018}.
+\bibitem{Zub}
+N. Zubrilina, \emph{Improved lattice-packing bounds in small dimensions},
+\arx{2610.35830}.
+\end{thebibliography}
+\appendix
+\section{Integer coefficients}\label{lists}
+Each list is read across rows from left to right. Matrix lists give
+the lower triangle, including the diagonal, row by row. Fill the
+upper triangle by symmetry. For each of the next three records
+divide every integer by $10^{14}$. Indices of the Laguerre
+coefficients start at zero.
+\clearpage
+\subsection*{Record \code{n} for Lemma~\ref{cert1}}
+\begin{Verbatim}[fontsize=\footnotesize]
+price
+600000000000000
+b
+16125970376416  3583364580763   447920577159        4282343
+ 1198066552997  1729903678911  3135383873933
+z
+ 27750597068908  -5762840513866 -18253929141763   2150458673260  18665513486044
+ -9771196125725  -9550466322551  11466281158966    399980780008  -6627510307583
+  2243028759260   3039126935458  -2447959632007   -827488088266   1678642661099
+   -89310239436   -922874817410    336082456117    426390348314   -304399507009
+  -175198930659    226983230606     48746771927   -142261923347     -3909589551
+    85607357543     -7417989493    -54214068671     10408899594     35935238367
+   -11425816744    -23529271562     10987547146     14762014293     -9425449740
+    -8727467541      7362948649      4920085090     -5368561181     -2617853341
+     3717956323      1347791014     -2490752698      -641967841      1627974785
+      297284627     -1053396696      -107704371       675220246        37654880
+     -428492353        10691942       261914005       -13127422      -149978423
+       26485460        71981016       -12799003       -22795425        17686779
+G0
+1464118229029229312     -96524305791905          6627402413     209458939405298
+       -14179270079         30503226790    -110840424453601          7443932962
+       -15889438643          9878664547      93754679390668         -5533830073
+        12302100802         -8562907017          9877800692     -32133916353965
+         2019859498         -4365694869          3209023952         -3350825118
+         1225303483       4604019392846          -115463611           375155875
+         -425129548           977002541          -272908137           169866001
+M1
+  856572066670 -1394495837529  2424510787439   873267212913 -1432134708472
+ 1006171712409  -488094565946   871085535455  -651682686829   588034212767
+  101005798655  -168675714091   177809698859  -163421148783    67290518986
+  -17241546891    36667437761   -33076381306    53488974286    -8303903773
+   12616402968
+M2
+  7834385873919 -12229471338597  21076981414314   7403784489607 -11815083429606
+  8275707015934  -4037612416616   7091979810214  -5032344470938   4195511708640
+   375089582765   -570677164354   1188092146898   -894663036415    623810239888
+  -104484414339    397415251021    -96684828052    255607940834     84735973549
+   135001593695
+M3
+ 19898800541314 -29813580505287  53000127592267  18333621085811 -28648470839384
+ 22797679724207 -11264538230309  19787388797123 -13452724815669  10683422528162
+   821959300298  -1309908153463   4772185084784  -1976442213785   2944380475374
+ -1037341147750   3274662678329   -558221056213   1003484476449    529565710631
+  1010477891054
+M4
+ 4679006813223 -1038439307290  6658784081167     2720635406  5556491434575
+ 5283291593004 -1004531386706  2421887497030  2396788471582  2255603040709
+-2448575816563  4285718883005  3804493636391  2520610767369  4159515350966
+  545503838430  3236586448900  3309455263493   711646990364  2034998099997
+ 2871797535404
+M5
+1997348885609 1893937381105 2777068816792 1812452053211 3739101900051
+8929828204933  207829793425 2030435077932 5795490530964 4521021783676
+-122309924170 1345513956571 4705936948165 3777604256508 3229920451054
+1739347999250 1984935803777 4766515315786 2271853853143 1837820333420
+3625115660342
+M6
+ 468461902672  960386016125 1995038579032  990369496763 2200403143484
+3201985161432  608357007778 1542593452519 3211678453409 4135793690680
+ 518608216741 1235833971308 2221629009351 2628621232118 1716666442510
+ 408503260535  861382787279 1019370764363  801087698598  610370523362
+ 378144622410
+\end{Verbatim}
+
+\clearpage
+\subsection*{Record \code{r} for Lemma~\ref{cert1}}
+\begin{Verbatim}[fontsize=\footnotesize]
+price
+14500000000000000
+b
+70551973051096 15678032229046  1959754084562       16340031
+ 2210686476065  2580372496284 13718200743344
+z
+ 140210535246800   -8542106389668 -109508557200526     869428671519  113437550386551
+ -47649652069737  -68109355072347   71111017921323    6448137407442  -43558701919078
+  13476993850603   20547842446399  -16135957628947   -5517787733621   11264652646804
+   -799073848620   -6139078941790    2427670618465    2792832118798   -2188309063302
+  -1052230583733    1564273290475     270320782831    -997537130505      28102494214
+    608661862809    -111771651720    -366589141893     117202656335     223311591122
+    -98216589599    -137894913350      75190013389      86990123049     -54216657614
+    -55678688235      37600591483      36413482215     -25112900111     -24000089410
+     16374929400      16096741983     -10318071439     -10769429664       6359344258
+      7303747406      -3756933706      -4878437557       2130639418       3282685839
+     -1071000169      -2092196481        440502742       1287728660        -63354930
+      -632232418        -57002224        258047636         93031279         18805783
+G0
+11221461890503520256     -703293332025821          47701099621     1550100395936964
+       -103600827066         228418391831     -886300830821703          59775709411
+       -124731569017          84658670372      855366500249798         -47642442157
+        100949375688         -72848607103          90468096033     -291710490053229
+         18152372950         -36765481569          29024861295         -30183893984
+         11461364929       92578245908197          -3440799216           7998661748
+         -5646094954          12319234243          -3179342885           2425123572
+M1
+ 4837252850648 -7039731374539 11624468751094  4722569820824 -6456716528627
+ 5441350124253 -2699109535690  4341757606654 -3523298415908  4151439438953
+  270377711975  -202111140845   859319983805 -1015925986657   503649182286
+  -71464394363   151123766939  -123395579031   508711087089   -79739646998
+  141507470728
+M2
+ 45208625441132 -61573606984523 105669525354618  39411794816870 -49368086969146
+ 44350425561611 -23258132824931  38297700844684 -26848475691268  31025019740219
+ -2250177698146   6062338560761   4994426510175  -4883700328506   5346307170288
+ -1090378215862   3392060997036   -435210158868   3257029935764    431077816955
+  1308129473463
+M3
+ 118358075062924 -147414121985116  306965519263865   98815070577756 -109313291226777
+ 133210294795163  -67665105706640  126647431910784  -70318511181959   82869887575771
+  -8454309608680   21418043372440   29744260144336   -7532729305840   28129597578095
+ -11021493849023   29265764977698   -3668968140289   10252714339115    5498581138590
+   6692251612805
+M4
+ 49818107930640  28580123508026 133684996901822  16977086397796 105107025103267
+ 83610010163172   1423958361552  53020936909430  43534665229491  36209123698123
+-19963364559319  59892733972844  51559447749255  30316869882676  52063569236608
+ -4346375314353  31556909107359  26165798989477   5665644024801  23696740851926
+ 17668472543140
+M5
+ 41795260252116  70664438568543 133466448978471  48139036079642 112170690156391
+127523505135328  26741078641032  70375628346389  84886475407034  62734438704783
+  9795806641478  39833877431626  65690295322658  47185189815800  43366976444806
+  4361265078948  18090792325402  37359421062788  19514378544603  25295349467525
+ 26246694343483
+M6
+22751457970539 42326125459782 80982623244296 34680004261872 67827137333128
+65347980585457 24816842933747 47942012374131 52592769005107 47889749291373
+12048932494709 25703121388617 30959882250471 28114859258555 19085970372546
+ 2436868995673  7099810083313 10865217665947 10060763657452  8478457463770
+ 4686702377304
+\end{Verbatim}
+
+\clearpage
+\subsection*{Record \code{z} for Lemma~\ref{cert1}}
+\begin{Verbatim}[fontsize=\footnotesize]
+price
+300000000000
+b
+105804095855573  23509406039533   2938381877667   2829103037738
+   304349677140   6272577122224  20571053992351
+z
+ 205830847149473  -18600080513496 -151795677970553   -3934534484841  166567320232336
+ -67571545980056 -103115718431919  107264409526643    8764661312975  -65761176004724
+  21516585332570   30787353290379  -25568518555893   -7503450325727   17601737892346
+  -2086856424675   -9370282273851    4341062293257    4047973632627   -3725109057444
+  -1322926949795    2560068420932     166373793679   -1569243861626     221574561985
+    917024168355    -289678532393    -526888805436     254319084541     305281198588
+   -196185331774    -179556700262     142560455525     108626040197     -99379801545
+    -67254407062      67396073352      43012704383     -44463421071     -28019870755
+     28794654675      18757264853     -18263701093     -12616272282      11451433952
+      8697203566      -6937619263      -5905714123       4080898540       4037838250
+     -2235854999      -2627748280       1103182783       1652544239       -389728171
+      -832343671         66435576        341398827         67854828         13423136
+G0
+20281358256379109376    -1259295795817768          91602100913     2421908059767368
+       -177084269541         343981817625    -1549929338789629         113806031988
+       -215691793594         153517664638     1445345106464207         -85108350097
+        158539581963        -117672633928         119256297096     -547947303714922
+         31822441559         -58319822120          46512936496         -48101379609
+         19857385525      238836273801664         -11431193845          21154728392
+        -15448159269          20012319126          -8038606334           3899155316
+M1
+ 5778480987184 -7771435487240 11757487096704  4990800717649 -6311856384917
+ 5098302013885 -2504762506721  3324560450501 -3076737810143  3818136340758
+   15817329289   399991337986   577092372097 -1278427667905   734865761349
+  454412274928  -694280642458   234525026652   503851496728  -336933225771
+  246442332375
+M2
+ 56601257292319 -66593089508420  99969991846886  41478580494245 -44315246932884
+ 38240584346405 -18820125977574  21718391784331 -20354634615445  25047532454104
+ -5578790049851  13403418367306   1355698276040  -5645971671008   7114414712275
+  7190092477860  -9371354218051   4506940031806   2501066559629  -2264644887506
+  2561110763715
+M3
+ 189593990101358 -192965940165168  333739356455051  126991395531643 -131342181826518
+ 134946683756109  -57129184590235   82435096219220  -66702001517866   76522465942819
+ -23677032734397   37902217757170   22429314933377  -13649761731357   40132901666119
+  23116859213937  -16449197991823    6846719071225   14482826543900   -8962633737594
+  13456311821571
+M4
+177286145676598 -13828122056254 164301614546798  48013538149695  68698536909684
+ 68597582995601  17116619124479   1994139461904  35105127863670  41080986557970
+-63903105880452  65918384163588  36212070289076  26259269770706  78388371069428
+ 41513199671161 -17357708040927  22318535393475  23092960622506   -782092964585
+ 25554864813505
+M5
+138972187714520  95332189968472 142779267484906  49178062417318  85320084335422
+ 94644891650895  44069823755026  43555698673535  78116911816052  83407617292052
+-50450623299509  -1190095274578  48536816482284  44969708997933  78154181642440
+ 26201859544699    145598776517  29670018317207  45645766042902  16019040582039
+ 33366167994224
+M6
+ 54647660770198  69518221932361  88753517454676  44917009916282  54141301122939
+ 65288174864477  22876545461422  25142755078533  56253958118857  59016743761310
+ -9908480678862 -15620774137052  20391762936099  33523140233274  30500274308773
+ -2994405069977  -6244384399489  20572793264069  29154575543823  23712359391646
+ 18866635175808
+\end{Verbatim}
+\clearpage
+\subsection*{Shifted character and sublattice estimates}
+Divide the two lists for Lemma~\ref{shiftdata} by $10^{11}$. Use
+the other lists on this page as written. The scale $\sigma$ is four
+for the first four lists and three for the last.
+\begin{Verbatim}[fontsize=\footnotesize]
+shift f
+ -2938677064220 -54268236485492  34694531885927  25266868071515 -27894626445723
+-11002033633994  17321290135922   3923114852354  -9874879094161  -1512641471540
+  5544025241629    460258818560  -3148771477924   -156814031638   1812168678334
+    18388097066  -1058326688031     -4804597690    618744900209     -8162923269
+  -352659812427     -1237777873    190010318319     -4638085386    -86796648524
+     2252387619     29123122363     -8563597199
+shift g
+  1879975847280 -47758884751040  33838330020666  18607868791818 -30062575496403
+ -7659811985518  19377106001353   2340669741509 -11580347261423  -1094023042803
+  6645485496998    542872673229  -3746396588680   -374666211175   2094248738300
+   232055394471  -1149955348818   -151149109227    627412931268     77451185361
+  -328511748192    -37225198603    167193250699      5486181986    -72733544147
+     4237465698     26380974236     -9618846465
+index2
+  473407121 -2001671556   904871270   979670034  -872293901  -460511229
+  578258170   186321451  -345767815   -86859152   199426009    40148727
+ -114381629   -21545912    65781623    11581347   -37989762    -6939387
+   22074184     3972222   -12773137    -2426701     7356628     1296879
+   -4084179     -708517     2170353      235295     -979573      -45645
+     346380      -97348
+index3
+-14384587591 -68941105323  66255542038  19939688184 -49071869062  -2937421165
+ 29418595547  -3299727668 -16055718402   3494672344   8670498297  -2847954672
+ -4639756715   1956879215   2511477628  -1319745854  -1358980654    846866425
+   740932244   -546964711   -399676640    340945877    213869802   -213423674
+  -109467479    125368582     53322277    -71874958    -21925926     33986857
+     6992171    -13309875
+\end{Verbatim}
+\subsection*{Even lattices and roots}
+\begin{Verbatim}[fontsize=\footnotesize]
+even
+ 11790375833171660009111552  20078304273535715982180352   5847548301596539687534592
+-12183988896703677022076928  -7847564025019032710152192   7481186032653787822292992
+  7921623866700234951229440  -3356746906755031470440448  -5857193303616438872834048
+  1697805030533888605159424   4501480793152540167372800   -523503912099193921994752
+ -3146143173778099541114880    102162510816008512471040   2298782088088364926369792
+   192992569847307076370432  -1596931956288971784323072   -264015318200336494100480
+  1145804393127356175220736    310034865501313821573120   -790859483115475148210176
+  -286512596152068570349568    558475484289644967755776    264765250436753468162048
+  -381239844332940749176832   -225321098839368897921024    263162615725882817380352
+   193651668803001348259840   -173278286420646471663616   -158244900069754464632832
+   113152852849329117855744    129343420620696841093120    -69470477641407906447360
+  -102354193513682690899968     40657548576861292855296     81552934653275171454976
+   -19458427559424747896832    -62485427949045941272576      6348006042730187718656
+    46988306491932158197760      2254492587956883423232    -33807979334424030347264
+    -6848026329285982683136     23827370212144627843072      9324408953794692382720
+   -15562568070602931830784     -9561424811731531595776      9465851263208231272448
+     8684550208558076002304     -4672155576805736579072     -6709359741125488803840
+     1687143562874588233728      4671357533129804873728       148525405885039771648
+    -2516060776081232756736      -640901944174294204416       980276245378881552384
+      568300674856821063680
+\end{Verbatim}
+\end{document}

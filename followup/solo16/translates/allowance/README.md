@@ -67,3 +67,11 @@ python -B ../allowance/export.py trial trial.json
 python -B ../allowance/check_charge.py trial.json
 python -B ../allowance/verify_charge.py trial.json
 ~~~
+
+For the smallest squared double shift in the table, the [refined search](../search/fixallow.py) also checks a narrower range of negative cosines. After the same compiler steps, the following starts at the saved grid.
+
+~~~sh
+INIT=ap80865 IT=1 EDGE=.008 DENSE=45 NF=4 NZ=3 TAU=.248 NG=4 MC=12 \
+  TE=3.0e-5 RE=4.5e-7 SE=2.7e-6 REF=1 python -Bu fixallow.py .80865 65 6 6 again
+python -B ../allowance/export.py again again.json
+~~~

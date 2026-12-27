@@ -79,7 +79,7 @@ def run(name, jobs=1):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("input", type=Path, nargs="?", default=here / "quadratic" / "claim.json")
+    parser.add_argument("input", type=Path, nargs="?", default=here / "weighted9" / "claim.json")
     parser.add_argument(
         "--jobs", type=int, default=1, help="parallel workers for the triangle test"
     )

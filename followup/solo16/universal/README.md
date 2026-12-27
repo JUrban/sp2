@@ -1,17 +1,18 @@
 # An upper bound for arbitrary packings in dimension sixteen
 
-The [proof](criterion.md) and [certificate](quadratic/claim.json) give an upper bound of
-**0.022472153949928** on the volume fraction of congruent balls in sixteen dimensions. The mathematical reduction uses the three-point bound of [Cohn, de Laat and Salmon](https://arxiv.org/abs/2206.15373), an extra projected spherical term at the center and a bound on the number of short paths around a long edge. It requires no periodicity, common underlying lattice, or additional distance hypothesis.
+The [proof](criterion.md) and [certificate](weighted9/claim.json) give an upper bound of
+**0.022455192541221** on the volume fraction of congruent balls in sixteen dimensions. The mathematical reduction uses the three-point bound of [Cohn, de Laat and Salmon](https://arxiv.org/abs/2206.15373), an extra projected spherical term at the center and a bound on the number of short paths around a long edge. It requires no periodicity, common underlying lattice, or additional distance hypothesis. The final refinement uses integrality of a neighbor count and eight spherical inequalities that depend on the individual radii. See [the weight calculation](weights.log). This is an upper bound. Optimality for general packings is open.
 
 ## Check the bound
 
 Use Python with NumPy and python-flint, C11 and C++20 with 128-bit integer support, and a little-endian platform with IEEE binary64, gradual underflow and correctly rounded basic arithmetic and square root. Development used Linux x86-64. In a repository clone first extract the pinned verifier with `unzip -nq deliverables/replay-inputs.zip` at the repository root. The standalone ZIP already has the source and license in the needed location. From `followup/solo16/universal` run
 
 ~~~sh
-python -B verify.py
+python -B weights.py
+python -B verify.py --jobs 4
 ~~~
 
-Compare [the record](quadratic/verify.log). The check is independent of the searches. It uses exact rational and integer arithmetic for much of the proof and rigorous intervals for the remaining signs.
+The [weight check](weights.py) proves the elementary polynomial bounds used with the individual radii at a long edge. The primary check accepts `--jobs 1` for serial replay. The recorded parallel run took about an hour, with most of that time in one of the four triangle partitions. Compare [the record](weighted9/verify.log). The check is independent of the searches. It uses exact rational and integer arithmetic for much of the proof and rigorous intervals for the remaining signs.
 
 1. [ucore.py](ucore.py) tests the matrix minors and density quotient. The Fourier and tail tests use the substitutions $x\mapsto 1+2x$ and $x\mapsto 1/(1+2x)$ with positive denominators cleared, until all coefficients have the right sign. Finite intervals first map to a ray by an affine map and reciprocal. The short-edge test uses both partial sums of orders 181 and 182 of the exponential. Taylor's theorem bounds the true value between them, for either sign of the polynomial multiplier.
 2. The projected kernel is a degree-21 spherical certificate from the earlier work included in [rerun2.json](../rerun2.json). It is embedded in the input, with each hexadecimal summand interpreted exactly. The pinned Calistra Labs C11 checker from [Alexey Kravatskiy's repository](https://github.com/alexlegeartis/SpherePackings) verifies definiteness and the cyclic three-variable inequality. The input translation and use of the C11 results follow [the earlier checker](../../../sprint/a19/bv3/certificate.py). Only the PSD tests and the three-variable sign are used. The auxiliary pair test makes no contribution.
@@ -21,7 +22,7 @@ Compare [the record](quadratic/verify.log). The check is independent of the sear
 
 ## A different arithmetic check
 
-Run `python -B crosscheck.py` from the same directory. The [second record](quadratic/crosscheck.log) is for the same SHA-256 digest. Both implementations here are part of the same research project. They share the mathematical criterion.
+Run `python -B crosscheck.py` from the same directory. The [second record](weighted9/crosscheck.log) is for the same SHA-256 digest. Both implementations here are part of the same research project. They share the mathematical criterion.
 
 [The second implementation](crosscheck.py) uses the explicit Laguerre coefficients, Schur complements and positive-ray substitution from the earlier work. The short-edge test multiplies by $e^{8r}$ and bounds it by a polynomial and an explicit tail. The spherical projection is reconstructed from the homogeneous Gegenbauer formula and checked via 128-bit Bernstein subdivision using [the second BV3 implementation](../../../sprint/a28/bv3/independent.py).
 
@@ -31,12 +32,40 @@ For sorted triangles write the three radii as $\sqrt T-(\sqrt T-1)q$ with $q=u,u
 
 ## Numerical search
 
-The certificate above uses seven radial coordinates, angular degrees through 16, Laguerre degree 71 and a quadratic projection taper. The [saved fit](quadratic/fit.npz) can be [exported](search/export.py) from this directory. The [numerical log](quadratic/fit.log) records the cutting-plane iterations. To repeat rounding and compare bytes, use
+The certificate above uses nine radial coordinates, angular degrees through 16, Laguerre degree 77 and a cubic projection taper. The [saved fit](weighted9/fit.npz) can be [exported](search/export.py) from this directory. The [numerical log](weighted9/fit.log) records the cutting-plane iterations. To repeat rounding and compare bytes, use
 
 ~~~sh
-python -B search/export.py quadratic/fit saved.json
-cmp saved.json quadratic/claim.json
+python -B search/export.py weighted9/fit saved.json
+cmp saved.json weighted9/claim.json
 ~~~
+
+To solve once more on the saved grid, run the following in a fresh copy. The optional numerical search needs SciPy, CVXPY and CVXOPT. Changes of numerical libraries can change the output. Only the exact export above and the two sign checks are used to verify the result.
+
+~~~sh
+cd search
+export PYTHONPATH="$(cd ../.. && pwd)"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+g++ -O3 -march=native -ffast-math -fPIC -shared global.cc -o global.so
+g++ -O3 -march=native -ffast-math -fPIC -shared weight.cc -o weightscan.so
+INIT=../weighted9/fit EPS=.008 EDGE=.02 DENSE=45 TE=2.8e-5 RE=1.6e-7 \
+   SE=2.5e-6 REF=1 EIG=1.1e-8 IT=1 \
+   python -B weightcap.py 1.61 77 9 8 1 6:3:4:1.684 fresh
+python -B export.py fresh fresh.json
+~~~
+
+## Earlier certificates
+
+Each subdirectory below contains a claim, both check records and a saved fit. To replay any one, pass its relative path ending in `/claim.json` to both scripts.
+
+| Change | Strict density bound | Record |
+|---|---:|---|
+| Quadratic taper | 0.022472153949928 | [quadratic](quadratic/claim.json) |
+| Cubic taper | 0.022471767523084 | [cubic](cubic/claim.json) |
+| Integer count and midpoint | 0.022461698097630 | [integer](integer/claim.json) |
+| Eight radial coordinates | 0.022458294666718 | [integer8](integer8/claim.json) |
+| Weighted bounds, seven radial coordinates | 0.022458820819082 | [weighted7](weighted7/claim.json) |
+| Weighted bounds, eight radial coordinates | 0.022456542605946 | [weighted](weighted/claim.json) |
+| Weighted bounds, nine radial coordinates | **0.022455192541221** | [weighted9](weighted9/claim.json) |
 
 For the earlier **0.022477587950648** use `python -B verify.py claim.json` and `python -B crosscheck.py claim.json`. Its [data](claim.json), [primary log](verify.log) and [second log](crosscheck.log) are preserved.
 

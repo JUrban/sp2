@@ -1,0 +1,820 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The first two determinants for even rootless lattices in rank sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}EVEN LATTICES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\rd}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dd}{\operatorname{det}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\A}{\mathcal A}
+\newcommand{\size}{\operatorname{wt}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} The first two determinants for even\\[3pt]
+rootless lattices in rank sixteen\par}
+\vspace{11pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 27 DECEMBER 2026}
+\end{center}
+\begin{abstract}
+We give a computer-assisted proof that the two least Gram determinants
+of even integral lattices in dimension sixteen with minimum squared
+length at least four are $256$ and $512$. The lattice at $256$ is
+Barnes--Wall, uniquely up to isometry. We give a construction at
+$512$. We combine Poisson summation with quadratic Gauss sums modulo
+two and three and use the exact support of the transformed weights.
+The remaining exceptions are controlled by orthogonal sections and
+counts of roots in even extensions. Both the code for exact
+verification and a separate numerical search are provided.
+\end{abstract}
+
+\section{Statement and constructions}
+A lattice is \emph{even} if the squared length of every vector is an
+even integer. Its pairings are then integral by polarization. A
+\emph{root} is a vector of squared length two. We write $D(M)$ for
+the covolume of a lattice $M$ in its span, and $d(M)=D(M)^2$ for the
+determinant of its Gram matrix. All lattices here are Euclidean.
+
+\begin{theorem}\label{main}
+Let $L$ be an even lattice of rank sixteen without roots.
+If $d(L)<512$, then $d(L)=256$ and $L$ is isometric to the
+Barnes--Wall lattice $\BW$ of minimum squared length four.
+The value $512$ occurs.
+\end{theorem}
+
+Thus among these lattices the second largest density for unit balls
+is $1/\sqrt2$ times the largest. We make no assertion of uniqueness
+at the second determinant. Integrality matters. The density of a
+general lattice packing can be arbitrarily close to the Barnes--Wall
+density from below. The unrestricted packing problem in dimension
+sixteen remains open.
+
+Write $D_m=\{x\in\Z^m:\sum_i x_i\equiv0\bmod2\}$. In sixteen
+coordinates indexed by $\F_2^4$ let $C$ be the code of evaluations
+of affine linear forms. One realization of the Barnes--Wall lattice
+\cite{BW,CS} is
+\begin{equation}\label{barnes}
+       \BW=\sqrt2\bigcup_{c\in C}(D_{16}+c/2).
+\end{equation}
+Use zero-one representatives in this formula. All nonzero words have
+weight eight or sixteen and any two words have even intersection.
+Hence the union is a lattice, since the carry in binary addition
+belongs to $D_{16}$. Its squared norms are even and the minimum is
+four, using the minimum of $D_{16}$ and the count of half-integral
+entries in the other cosets. Its covolume is $2^8\cdot 2/32=16$.
+
+\subsection{The second determinant}
+Delete the origin from the coordinate labels and use just the
+linear forms. Call this code $C'$ and let
+\[
+  K=\sqrt2\bigcup_{c\in C'}(D_{15}+c/2).
+\]
+The same calculation gives an even rootless lattice with determinant
+$2^{15}(2/16)^2=512$. Decompose $\F_2^4$ into a direct sum of two
+planes, let $S$ consist of the six nonzero elements in those planes
+and put $u=\mathbf1_S/\sqrt2$. Then $2u\in K$, $|u|^2=3$ and
+$u\cdot K\subset\Z$, since a linear form is one at zero or two
+positions in each plane. The weight of $\mathbf1_S+c$ modulo two
+is at least six for every $c\in C'$, so every element of $u+K$ has
+squared length at least three. In dimension sixteen take
+\[
+    (K\times 2\Z)\ \cup\ ((u+K)\times(1+2\Z)).
+\]
+This is an even lattice of minimum squared norm four. Its determinant
+is $512$ because the extra coordinate of step two and the index-two
+extension cancel in covolume.
+
+\subsection{Outline}
+Suppose for the rest of the proof that $d(L)<512$. First we recall
+a short Fourier and coding argument for $d(L)\ge256$ and the equality
+case. The new estimates use the residues of the squared lengths and
+the radicals of the pairings modulo two and three. We give the
+general inequality and its computational data before doing the case
+analysis. An even extension of index two, when it exists, has all
+its roots in one coset and this places strong constraints on its
+determinant. Without such an extension the remaining possibilities
+are sparse. For two of the estimates we use short dual vectors to
+pass to dimension fifteen. The argument does not use a classification
+of perfect lattices or a theorem about general lattice density.
+
+\section{The first determinant}\label{first}
+
+In this section we use one auxiliary function from the lattice
+argument. For completeness we give all details including the
+computational test in \Sec{verification}. The Fourier normalization follows \cite{CE}, with kernel $e^{-2\pi i x\cdot y}$.
+\begin{lemma}\label{even}
+There is a radial Schwartz function $f$ in dimension sixteen with
+$\widehat f\ge0$, $\widehat f(0)>\sqrt{255} f(0)>0$,
+$0<32 f(x)<f(0)$ when $|x|^2=2$, and $f(x)\le0$ when
+$|x|^2=4,6,8,\ldots$.
+\end{lemma}
+For any even lattice $M$ of rank sixteen with $b$ roots, Poisson
+summation gives
+\begin{equation}\label{firstbound}
+ D(M)(1+b/32)>\sqrt{255}.
+\end{equation}
+Thus $d(L)\ge256$ by integrality. To treat equality we record an
+elementary observation.
+
+\begin{lemma}\label{extend}
+If $16\mid d(L)$, there is an even lattice $M$ containing $L$
+with index two.
+\end{lemma}
+
+\begin{proof}
+The dual quotient $L^*/L$ has order $d(L)$. If an element $z+L$ has
+order $2^j\ge8$, the class of $2^{j-1}z$ has order two and even
+squared length, since $2^j|z|^2$ is integral. Otherwise the exponent
+of the two-primary part divides four. Its subgroup killed by two has
+even dimension over $\F_2$, by the even rank of an alternating Gram
+matrix modulo two and Smith normal form.
+
+If this dimension is at least four, squared length modulo one is
+additive on the subgroup and takes values in $\{0,1/2\}$. On its kernel
+of dimension at least three, squared length modulo two is a quadratic
+form over $\F_2$. Its polar form is twice the pairing modulo two.
+It has a nonzero zero, since otherwise a fixed basis vector would
+pair to one with each of two other basis vectors and also with their
+sum. In the remaining case the two-primary group is
+$(\Z/4\Z)^2$. Its subgroup killed by two consists of doubles of
+classes of order dividing four. These doubles have integral squared
+lengths and pair integrally with one another. Squared length modulo
+two is therefore linear on the subgroup and again has a nonzero
+zero. Adjoining the resulting class proves the lemma.
+\end{proof}
+\begin{proof}[Identification at $d(L)=256$]
+Take $M$ as in \Lem{extend}.
+Since $D(M)=8$, inequality~\eqref{firstbound} forces at least 32 roots.
+All lie in the same coset outside $L$. Two roots that are distinct up
+to sign have their sum and difference in $L$, both of squared length at
+least four. They must be orthogonal. Thus the roots are exactly a signed
+orthogonal frame, which we can take to be $\pm\sqrt2 e_i$ for
+$i=1,\ldots,16$.
+
+Consequently $\sqrt2\Z^{16}\subset M\subset\Z^{16}/\sqrt2$ by integrality,
+so $M=(C+2\Z^{16})/\sqrt2$ for a binary linear code $C$. Its size is
+$2^8/8=32$ by covolume. All weights are multiples of four by evenness,
+and weight four is absent because the frame accounts for all roots.
+The sum of the 31 nonzero weights lies between $31\cdot8$ and $16\cdot16$,
+and is a multiple of 16 since a nontrivial coordinate is one on 16 words.
+Hence it equals 256. The weights besides eight must be either a single
+sixteen or two twelves.
+
+Let the generator matrix have columns in $\F_2^5$ and denote by $w(a)$
+the weight of the codeword indexed by $a\in\F_2^5$. Character inversion
+gives the multiplicity of a column $u$ as
+\[
+ \frac1{32}\sum_{a\in\F_2^5}(16-2w(a))(-1)^{a\cdot u}.
+\]
+Two words of weight twelve would give multiplicity $1/2$ whenever
+their characters have opposite signs. Thus there is one word of weight
+sixteen, indexed by some $a_0$. Each column in $a_0\cdot u=1$ occurs
+once, and the others are absent. After a basis change and a coordinate
+permutation, $C$ consists of the evaluations of all affine linear
+functions on $\F_2^4$.
+
+The homomorphism $M\to M/L=\F_2$ takes the value one on each
+$\sqrt2 e_i$. Its value on $c/\sqrt2$ with $c\in C$ represented by
+zeros and ones is linear in $c$ over $\F_2$. Indeed binary addition
+introduces a correction of $\sqrt2$ times the intersection vector,
+whose coordinate sum is even because $C$ is doubly even. Any linear
+functional on $C$ is a dot product with a binary vector. Changing
+coordinate signs at its support preserves $M$ and cancels that
+functional. Thus $L$ is isometric to \eqref{barnes}. Conversely
+\eqref{barnes} attains the claimed density as checked in
+the introduction.
+\end{proof}
+\section{Fourier inequalities from quadratic sums}\label{gauss}
+
+Let $M$ be even of rank $n=15$ or $16$, and set $D=D(M)$.
+For $p=2,3$ put $V_p=M/pM$ and $q(x)=|x|^2/2$. Let $R_p$ be the
+radical of the pairing on $V_p$ and write
+\[
+  r=\dim R_2,\qquad t=\dim R_3,\qquad
+  H_p=M^*\cap p^{-1}M.
+\]
+We have $H_p/M=R_p/p$, meaning precisely that division by $p$
+identifies $R_p$ with this quotient. In particular $[H_2:M]=2^r$,
+$[H_3:M]=3^t$. By Smith normal form $2^r3^t\mid d(M)$, and
+$r\equiv n\bmod 2$ by alternation. We use $p=3$ only in rank sixteen.
+
+For a real weight $C$ on $\F_p$, and $y\in M^*$, define
+\[
+  \rho_C(y)=p^{-n}\sum_{x\in V_p} C(q(x)) e^{2\pi i x\cdot y/p}.
+\]
+All these quantities are real by symmetry. A radial Schwartz
+function $F$ satisfies
+\begin{equation}\label{weighted}
+ D\sum_{x\in M} C(q(x))F(x)=
+   \sum_{y\in M^*}\rho_C(y)\widehat F(y/p)
+\end{equation}
+by applying Poisson summation on each coset of $pM$.
+
+\subsection{Binary weights}
+Take $C_2(m)=(-1)^m$. Write $\rho=\rho_{C_2}$ and set
+$K_2=2^{(n+r)/2}$. Squaring and summing first over pairs of given
+difference gives
+\[
+  \rho(y)^2=2^{-n}\sum_{v\in R_2}(-1)^{q(v)+v\cdot y}.
+\]
+The inner character sum for a difference outside $R_2$ vanishes.
+It follows that
+\begin{equation}\label{binary}
+  \rho(y)/K_2\le 2^{-n},\qquad
+  \rho(0)/K_2\le(1-a)2^{-n},
+\end{equation}
+where $a=0$ always works, $a=1$ is allowed if $\rho(0)\le0$, and
+$a=2$ if $\rho(0)<0$. Indeed the squared transform at zero is either
+zero or $2^{r-n}$, since $q$ is linear on $R_2$. In particular
+$\rho(0)\ne0$ implies $q|_{R_2}=0$. In that case $\rho$ is supported
+on $H_2^*$, since the character sum over $R_2$ vanishes unless $y$
+pairs integrally with $H_2$.
+
+\subsection{Ternary weights}
+Suppose $n=16$ and $t\le2$. On a complement to $R_3$ let $U$ denote
+the nonsingular part of the Gram matrix modulo three. Write
+$\chi$ for the quadratic character modulo three, and set
+\[
+  \gamma=\begin{cases}
+    \chi(\det U)&t=0,1,\\
+    -\chi(\det U)&t=2.
+  \end{cases}
+  \qquad K_3=3^{8+\lceil t/2\rceil}.
+\]
+In particular $\gamma=\chi(d(M))$ if $t=0$. Define three real
+weights, with subscripts of $T$ read modulo three, by
+\[
+  C_{3,j}(m)=\gamma T_{m-j},\quad j=0,1,2,\qquad
+  (T_0,T_1,T_2)=
+  \begin{cases}
+     (-2,1,1)&t=0,2,\\
+     (0,-1,1)&t=1.
+  \end{cases}
+\]
+They satisfy
+\begin{equation}\label{ternary}
+ \rho_{C_{3,j}}(y)/K_3\le 3^{-16},\qquad
+ \rho_{C_{3,0}}(0)/K_3=-2\cdot 3^{-16},
+\end{equation}
+and the three transforms are supported on $H_3^*$.
+
+Indeed put $\zeta=e^{2\pi i/3}$. The normalized transform of
+$\zeta^{q(x)}$ vanishes off $H_3^*$ by the sum over $R_3$. On $H_3^*$
+it is
+\[
+   3^{-8+t/2} i^t\chi(\det U)\,\zeta^{-q(w)},
+\]
+where $w$ satisfies $x\cdot w=x\cdot y\bmod3$ for all $x\in M$.
+Such $w$ exists on the nonsingular quotient. Shift the variable by
+$w$ and diagonalize $U$ to get the formula. Each nonzero diagonal
+entry $b$ contributes $1+2\zeta^{b/2}=-i\sqrt3\,\chi(b)$ before
+normalization, with division by two in $\F_3$.
+For even $t$ one has $T_m=2\Re(-\zeta^m)$, and for $t=1$ one has
+$T_m=2\Re(i\zeta^m/\sqrt3)$. Applying these formulas, the normalized
+transform divided by $K_3$ on $H_3^*$ is
+$-2\cdot3^{-16}\Re(\zeta^{-j-q(w)})$ in all three cases.
+This proves \eqref{ternary}.
+
+\subsection{Combining the weights}
+We use the binary weight and optionally all three ternary weights.
+In sums over the weights, let $p,C$ denote the modulus and weight.
+Associate a separate radial Schwartz function $F_C$ with each.
+Write $a_C=a$ for the binary weight, $a_C=3$ for $C_{3,0}$ and
+$a_C=0$ for the other two. For each modulus choose $J_p=M$ or
+$H_p$. The second choice is allowed when all the corresponding
+weight transforms are supported on $H_p^*$. Put $h_p=[J_p:M]$.
+For $\widehat F_C\ge0$, we have
+\begin{equation}\label{each}
+ D\left(\sum_{x\in J_p} F_C(px)
+       -\frac{h_p}{K_p}\sum_{x\in M}C(q(x))F_C(x)\right)
+ \ \ge\ h_p a_C p^{-n}\widehat F_C(0).
+\end{equation}
+In fact the first term after multiplication by $D$ is
+$h_p p^{-n}\sum_{y\in J_p^*}\widehat F_C(y/p)$.
+Apply \eqref{weighted}, \eqref{binary} and \eqref{ternary}.
+
+We enlarge at most one $J_p$ at a time. Let $J$ be the larger
+lattice or $M$ if there is no enlargement, with $h=[J:M]$.
+For auxiliary functions $Y,U$ with nonnegative transforms, Poisson
+summation gives
+\begin{equation}\label{free}
+ D\left(\sum_{x\in M}Y(x)+\frac1h\sum_{x\in J}(U(x)-Y(x))\right)
+ \ \ge\ \widehat U(0).
+\end{equation}
+Indeed this keeps $\widehat Y$ on $M^*\setminus J^*$ and
+$\widehat U$ on $J^*$. Here $U$ denotes a function and the Gram
+block in the ternary calculation is no longer needed.
+
+At squared length $s$ denote a radial function $V$ by $V[s]$.
+After adding \eqref{free} and the inequalities \eqref{each},
+write $A[s]$ and $B[s]$ for the summands on $M$ and
+$J\setminus M$ respectively, with the factor $D$ removed. Thus
+\begin{align}
+ A[s]&=(1-h^{-1})Y[s]+h^{-1}U[s]
+  +\sum_C\left(F_C[p^2s]-\frac{h_p}{K_p}C(s/2)F_C[s]\right),\label{mainA}\\
+ B[s]&=h^{-1}(U[s]-Y[s])+
+        \sum_{C:\,J_p\ne M}F_C[p^2s].\label{mainB}
+\end{align}
+The expression $B$ is used only when $h>1$.
+\begin{prop}\label{ratio}
+With all the transforms nonnegative, assume $M$ has at most $b$
+roots, $A[s]\le0$ at $s=4,6,8,\ldots$, and $B[s]\le0$ at every
+possible squared length in $J\setminus M$. If the numerator and
+denominator below are positive, then
+\begin{equation}\label{test}
+ d(M)\ \ge\
+ \left(\frac{\widehat U(0)+\sum_C h_p a_C p^{-n}\widehat F_C(0)}
+ {A[0]+b\max(0,A[2])}\right)^2 .
+\end{equation}
+\end{prop}
+\begin{proof}
+The left side of the summed inequalities is at most
+$D(A[0]+b\max(0,A[2]))$. Divide and square.
+\end{proof}
+\subsection{Data for the inequalities}\label{table}
+We state the finite data as a lemma. The verification by polynomial
+and exponential inequalities is given in \Sec{verification}.
+
+\begin{lemma}\label{data}
+Every row of Table~\ref{tab} gives functions meeting the sign and
+positivity requirements of Proposition~\ref{ratio} on the specified
+sets. The right side of \eqref{test} is strictly greater than $d_0$.
+\end{lemma}
+
+The columns $n,r,a,b$ have the meanings above. The parameter
+$c=0$ omits the ternary tests, while $c=\gamma(t+1)$ specifies their
+use. The column $p_*$ is zero for $J=M$ and $p$ for $J=H_p$.
+The start $s_*$ specifies the values on which $B$ has been tested.
+The row can be used if the squared lengths $s$ in $J\setminus M$
+all satisfy
+\begin{equation}\label{starting}
+   3s\in
+   \begin{cases}
+     s_*+6\Z_{\ge0}&s_*>0,\\
+     2+2\Z_{\ge0}&s_*=-2 .
+   \end{cases}
+\end{equation}
+This condition is vacuous for $J=M$. The value $s_*=-2$ works for
+$H_3$ without further assumptions, since for $x\in H_3$ the integer
+$3|x|^2$ is even by $3x\in M$ and $x\in M^*$. We will give separate
+arguments for the sharper sets. The column $k$ gives the maximum
+polynomial degree used, and the first column names the corresponding
+coefficient file without its extension.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+File & $n$ & $r$ & $a$ & $c$ & $p_*$ & $s_*$ & $b$ & $k$ & $d_0$\\
+\midrule
+\code{r0} & $16$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $57$ & $426$ \\
+\code{r2} & $16$ & $2$ & $0$ & $0$ & $0$ & $0$ & $0$ & $57$ & $380$ \\
+\code{section} & $15$ & $1$ & $0$ & $0$ & $0$ & $0$ & $0$ & $81$ & $508$ \\
+\code{section3} & $15$ & $3$ & $0$ & $0$ & $0$ & $0$ & $0$ & $47$ & $445$ \\
+\midrule
+\code{cap18} & $16$ & $0$ & $0$ & $0$ & $0$ & $0$ & $18$ & $57$ & $140$ \\
+\code{cap20} & $16$ & $2$ & $0$ & $0$ & $0$ & $0$ & $20$ & $57$ & $118$ \\
+\code{cap20z} & $16$ & $2$ & $1$ & $0$ & $0$ & $0$ & $20$ & $57$ & $127$ \\
+\code{r4m} & $16$ & $4$ & $0$ & $0$ & $0$ & $0$ & $24$ & $57$ & $92$ \\
+\code{r4zm} & $16$ & $4$ & $1$ & $0$ & $0$ & $0$ & $24$ & $57$ & $104$ \\
+\code{cap24} & $16$ & $4$ & $1$ & $1$ & $0$ & $0$ & $24$ & $47$ & $115$ \\
+\code{cap44n} & $16$ & $2$ & $1$ & $-1$ & $0$ & $0$ & $44$ & $47$ & $58$ \\
+\code{cap44p} & $16$ & $2$ & $1$ & $1$ & $0$ & $0$ & $44$ & $47$ & $58$ \\
+\midrule
+\code{e0p} & $16$ & $0$ & $0$ & $1$ & $0$ & $0$ & $0$ & $47$ & $526$ \\
+\code{e0n} & $16$ & $0$ & $0$ & $-1$ & $0$ & $0$ & $0$ & $55$ & $524$ \\
+\code{e1p} & $16$ & $0$ & $0$ & $2$ & $3$ & $-2$ & $0$ & $59$ & $476$ \\
+\code{e1n} & $16$ & $0$ & $0$ & $-2$ & $0$ & $0$ & $0$ & $57$ & $508$ \\
+\code{e1pz} & $16$ & $0$ & $2$ & $2$ & $3$ & $-2$ & $0$ & $57$ & $520$ \\
+\code{e14p} & $16$ & $0$ & $0$ & $2$ & $3$ & $4$ & $0$ & $57$ & $491$ \\
+\code{e2p} & $16$ & $0$ & $0$ & $3$ & $0$ & $0$ & $0$ & $47$ & $491$ \\
+\code{e2n} & $16$ & $0$ & $0$ & $-3$ & $0$ & $0$ & $0$ & $47$ & $477$ \\
+\midrule
+\code{o0p} & $16$ & $2$ & $0$ & $1$ & $2$ & $9$ & $0$ & $47$ & $547$ \\
+\code{o0n} & $16$ & $2$ & $0$ & $-1$ & $2$ & $9$ & $0$ & $47$ & $513$ \\
+\code{o1p} & $16$ & $2$ & $0$ & $2$ & $2$ & $9$ & $0$ & $47$ & $479$ \\
+\code{o1n} & $16$ & $2$ & $0$ & $-2$ & $2$ & $9$ & $0$ & $47$ & $492$ \\
+\code{o2p} & $16$ & $2$ & $0$ & $3$ & $2$ & $9$ & $0$ & $57$ & $544$ \\
+\code{o2n} & $16$ & $2$ & $0$ & $-3$ & $2$ & $9$ & $0$ & $53$ & $486$ \\
+\midrule
+\code{z0p} & $16$ & $2$ & $1$ & $1$ & $0$ & $0$ & $0$ & $57$ & $528$ \\
+\code{z0n} & $16$ & $2$ & $1$ & $-1$ & $0$ & $0$ & $0$ & $47$ & $512$ \\
+\code{z1p} & $16$ & $2$ & $1$ & $2$ & $0$ & $0$ & $0$ & $57$ & $455$ \\
+\code{z1n} & $16$ & $2$ & $1$ & $-2$ & $3$ & $-2$ & $0$ & $57$ & $511$ \\
+\code{z18p} & $16$ & $2$ & $1$ & $2$ & $3$ & $8$ & $0$ & $71$ & $496$ \\
+\code{z2p} & $16$ & $2$ & $1$ & $3$ & $3$ & $-2$ & $0$ & $57$ & $517$ \\
+\code{z2n} & $16$ & $2$ & $1$ & $-3$ & $3$ & $-2$ & $0$ & $57$ & $511$ \\
+\bottomrule
+\end{tabular}
+\caption{Strict lower bounds on Gram determinants. Each use of a
+row requires the indicated hypotheses on the lattice.}\label{tab}
+\end{table}
+
+\section{Congruences and sections}\label{congruences}
+We now assume $256<d=d(L)<512$ and derive a contradiction.
+The following facts are used also for other lattices of rank sixteen.
+
+\begin{lemma}\label{twocong}
+Let $M$ be even of rank sixteen, with $r,\rho$ as in \Sec{gauss}.
+Then
+\begin{align}
+  r=0\ &\Longrightarrow\
+  d(M)\equiv1\bmod4,\quad
+  \rho(0)<0\ \text{if }d(M)\equiv5\bmod8,\label{cong0}\\
+  \rho(0)>0\ &\Longrightarrow\
+  d(M)/2^r\equiv0\text{ or }1\bmod4.\label{cong1}
+\end{align}
+If $r=2$, $\rho(0)>0$ and there is no even extension of index two,
+then $d(M)\equiv20\bmod32$ and every element of $H_2\setminus M$
+has odd squared length.
+\end{lemma}
+
+\begin{proof}
+Work over the rationals with odd denominator. Split a Gram matrix
+as $W\perp 2B$ with $W$ even and nonsingular modulo two of order
+$16-r$. This can be done by splitting off binary blocks with odd
+off-diagonal entry whenever one exists. Their determinants are units,
+so all cross terms can be cleared. The last $r$ basis vectors span
+the radical modulo two. Since changes of basis multiply the
+determinant by a unit square, the congruence
+\[
+  d(M)/2^r\equiv\det W\det B\bmod8
+\]
+holds. If $\rho(0)\ne0$, then $q|_{R_2}=0$, so $B$ has even diagonal.
+
+An even binary block with diagonal $2h,2j$ and odd off-diagonal
+entry has determinant $4hj-1\bmod8$ and sum of $(-1)^q$ over its
+four binary vectors equal to $2(-1)^{hj}$. Thus for $r=0$ we have
+\eqref{cong0}. In general an even matrix of even order $m$ has
+determinant $(-1)^{m/2}$ modulo four when nonsingular modulo two,
+and zero modulo four otherwise by alternation. Applying this
+to $W,B$ when $\rho(0)>0$ proves \eqref{cong1}.
+
+Now suppose $r=2$ and $\rho(0)>0$. The product of the binary sums
+for the seven blocks of $W$ is positive, so $\det W\equiv-1\bmod8$.
+Squared lengths in $H_2$ are integral since $B$ is even.
+In the absence of an even extension of index two, all three nonzero
+classes must have odd squared length. In the last two coordinates this
+says $v^tBv\equiv2\bmod4$ for each nonzero binary $v$. One can
+lift all local basis vectors to integral vectors modulo eight for this
+calculation. Thus the two diagonal entries of $B$ are two modulo
+four, and its off-diagonal entry is odd. It follows that
+$\det B\equiv3\bmod8$ and $d(M)/4\equiv5\bmod8$.
+\end{proof}
+
+\begin{lemma}\label{threecong}
+Let $M$ be even of rank sixteen with $t=1$. If $3\mid d(M)$ but
+$9\nmid d(M)$, every $x\in H_3\setminus M$ satisfies
+\[
+                   3|x|^2\equiv\gamma\, d(M)/3\bmod3 .
+\]
+If $9\mid d(M)$ then $H_3$ is an even extension of index three.
+\end{lemma}
+\begin{proof}
+Over the rationals with denominator prime to three, split the Gram
+matrix as $U\perp (3b)$ with $U$ nonsingular modulo three of order
+fifteen. Such a split follows by lifting a basis of a complement
+to the radical and clearing the cross terms. Unit squares are one
+modulo three, so $d(M)/3\equiv b\det U\bmod3$. Also
+$\det U\equiv\gamma\bmod3$. A representative for either nonzero
+class in $H_3/M$ is one third of a lift of a generator of the radical.
+Thus $3|x|^2\equiv b\bmod3$. This is independent of the lift since
+the generator pairs to zero modulo three. If $b$ is divisible by
+three, all squared lengths in $H_3$ are even by the argument
+following \eqref{starting}.
+\end{proof}
+
+\begin{lemma}\label{sec}
+Suppose $r=2$ for $L$. There is no $y\in L^*$ of squared norm $2/3$.
+If $d\equiv20\bmod32$, the dual also contains no vector of squared
+norm one.
+\end{lemma}
+\begin{proof}
+For either hypothetical $y$, let $e\Z=y\cdot L$ with $e>0$.
+The section $N=L\cap y^\perp$ has rank fifteen and
+$d(N)=d|y|^2/e^2$, by the layer spacing $e/|y|$. The binary nullity
+of $N$ is at most three, since its basis extends to $L$ and the
+restriction to a hyperplane loses at most two in rank. It is odd.
+The \code{section} and \code{section3} rows of Table~\ref{tab} give
+$d(N)>445$, excluding $|y|^2=2/3$. For $|y|^2=1$ and
+$d\equiv20\bmod32$ the valuation at two of $d(N)$ is at most two.
+The nullity must therefore equal one, so $d(N)>508$ by the
+\code{section} row. This is impossible since $d(N)\le d\le508$.
+\end{proof}
+\section{Roots in even extensions}\label{extension}
+
+\begin{lemma}\label{no2}
+There is no even extension of $L$ of index two.
+\end{lemma}
+\begin{proof}
+Suppose $M$ is such an extension. Write $d'=d(M)=d/4$ and
+$r'$ for its binary nullity. Since $64<d'<128$, we have
+$r'\in\{0,2,4\}$. Every root of $M$ lies in its single coset
+outside $L$. Two distinct root lines are orthogonal, since both
+the sum and difference of representatives are nonzero in $L$.
+
+Let the $m$ root lines span a subspace $W$ and let $T$ be the
+lattice they generate. Its Gram matrix in the root basis is $2I_m$.
+Put $S=M\cap W$. Since $T\subset S\subset T^*$, $S/T$ is a binary
+code of some dimension $k$. Each word has weight divisible by four,
+and a word of weight four would give a further root by taking the
+half-sum of the corresponding basis vectors. Hence the minimum
+nonzero weight is at least eight.
+The group $S^*/S$ has order $2^{m-2k}$ and exponent dividing two,
+since $2S^*\subset 2T^*=T$. The binary Gram rank of $S$ therefore
+equals $2k$. Its basis extends to $M$, whose binary Gram rank is
+at most $2k+2(16-m)$. Thus
+\[
+           k\ge m-8-r'/2,\qquad
+           8(2^k-1)\le m\,2^{k-1}.
+\]
+The second inequality follows by summing codeword weights.
+For $m=16$ the first inequality gives $k\ge6$ and
+$d'=2^{16-2k}\le16$, impossible. For $0\le m\le15$ the two
+inequalities give
+\[
+\begin{array}{c|ccc}
+r'&0&2&4\\ \hline
+\text{upper bound on }m&9&10&12
+\end{array}
+\]
+by substitution, or by $(16-m)2^{m-8-r'/2}\le16$.
+
+For $r'=0$, \code{cap18} in Table~\ref{tab} gives $d'>140$.
+For $r'=2$, \code{cap20} gives $d'>118$, so divisibility by
+four leaves $120,124$. Both have $d'/4\equiv2$ or $3\bmod4$,
+hence $\rho_M(0)\le0$ by \eqref{cong1}. Now \code{cap20z} gives
+$d'>127$, also impossible.
+
+For $r'=4$ the candidates $80,96,112$ are multiples of sixteen.
+Row \code{r4m} excludes $80$. The other two give
+$\rho_M(0)\le0$ by \eqref{cong1}. Row \code{r4zm} excludes $96$.
+Finally $112\equiv1\bmod3$, so $t=0$ and $\gamma=1$ for $M$.
+Row \code{cap24} excludes $112$.
+\end{proof}
+
+\begin{lemma}\label{no3}
+If $d=468$ or $504$, $r=2$ and $\rho_L(0)\le0$, there is no
+even extension of $L$ of index three.
+\end{lemma}
+
+\begin{proof}
+Such an extension $M$ would have determinant $52$ or $56$.
+The inclusion of $L$ into $M$ gives an isomorphism modulo two
+respecting the quadratic forms, since the index is odd. Hence $M$
+also has binary nullity two and $\rho_M(0)\le0$.
+
+Orient each root line of $M$ by choosing the root in one fixed
+nonzero coset modulo $L$. Distinct representatives have inner product
+zero or $-1$, by the length bound on their difference and integrality.
+If $x\cdot y=-1$ then $-x-y$ is a third chosen root. Every other
+chosen root pairs nonpositively with all three, and hence is
+orthogonal to all three since their sum is zero. Consequently the
+root lattice is an orthogonal sum of $i$ copies of $A_2$ and $j$
+copies of $A_1$, with $3i+j$ root lines and rank $2i+j\le16$.
+
+If $3i+j\ge23$, then $(i,j)=(7,2)$ or $(8,0)$. In both cases
+the root lattice has full rank, so its determinant $3^i2^j$ is an
+integer multiple of $d(M)$. Neither $52$ nor $56$ divides it. Thus
+there are at most $44$ roots. Since $3\nmid d(M)$, one of
+\code{cap44p}, \code{cap44n} applies, according to the sign of
+$\chi(d(M))$. Both give $d(M)>58$, a contradiction.
+\end{proof}
+
+\section{Exhaustion of determinants}\label{cases}
+
+By Lemmas~\ref{extend} and \ref{no2} we have $16\nmid d$.
+Consequently the binary nullity $r$ of $L$ is zero or two.
+The rows \code{r0}, \code{r2} of Table~\ref{tab} respectively
+give $d>426$ or $d>380$.
+
+\subsection{Binary nullity zero}
+Here $d\equiv1\bmod4$ by \eqref{cong0}. No multiple of $27$
+in $427,\ldots,511$ is one modulo four, so $t\le2$. If $t=0$,
+the rows \code{e0p}, \code{e0n} give $d>512$ for both signs.
+If $t=2$, then $9\mid d$, leaving at most $477$ in this congruence
+class. The rows \code{e2p}, \code{e2n} exclude these values.
+
+For $t=1$ and $\gamma=-1$, \code{e1n} gives $d>508$, which
+is impossible for a multiple of three less than $512$ and equal
+to one modulo four. Suppose $\gamma=1$. If $d\equiv5\bmod8$,
+then $\rho(0)<0$ by \eqref{cong0} and row \code{e1pz} applies.
+Thus $d\equiv1\bmod8$. Row \code{e1p} gives $d>476$,
+leaving only $489$ by $3\mid d$. For this determinant
+$d/3=163\equiv1\bmod3$, so \Lem{threecong} gives
+$3|x|^2\equiv1\bmod3$ on $H_3\setminus L$. It is even,
+hence belongs to $4+6\Z_{\ge0}$. This is the sharper set in
+\code{e14p}, which gives $d>491$, impossible.
+
+\subsection{Binary nullity two and positive sum}
+Suppose $\rho(0)>0$. Lemmas~\ref{no2} and \ref{twocong} give
+$d\equiv20\bmod32$, leaving $404,436,468,500$. All squared
+lengths in $H_2\setminus L$ are odd, and \Lem{sec} excludes one.
+Thus $3|x|^2$ belongs to $9+6\Z_{\ge0}$ on this set.
+The transform of the binary weight is supported on $H_2^*$,
+as shown after \eqref{binary}. For $3\nmid d$, use the two rows
+\code{o0p}, \code{o0n} to get $d>512$. This leaves $468$, where
+$t=1$ or $2$. All four rows \code{o1p}, \code{o1n}, \code{o2p},
+\code{o2n} give $d>468$.
+
+\subsection{Binary nullity two and nonpositive sum}
+We may use $a=1$. Here $d$ is a multiple of four with $380<d<512$
+and $16\nmid d$. The only multiple of $108$ in this interval is
+$432$, divisible by sixteen, so $t\le2$. For $t=0$ or $2$, use
+\code{z0p}, \code{z0n}, \code{z2p}, \code{z2n}. All exclude the
+whole range. For $t=1$, \code{z1n} excludes $\gamma=-1$.
+For $\gamma=1$, \code{z1p} gives $d>455$. By divisibility by
+twelve and the exclusion of multiples of sixteen, we are left with
+\[
+                       d=456,468,492,504 .
+\]
+For $468,504$ there would be an even extension of index three
+by \Lem{threecong}, contrary to \Lem{no3}. For $456$ and $492$,
+$d/3\equiv2\bmod3$, so $3|x|^2\equiv2\bmod6$ on $H_3\setminus L$.
+The value two is excluded by \Lem{sec}. Thus $3|x|^2$ belongs to
+$8+6\Z_{\ge0}$. Row \code{z18p} gives $d>496$, excluding both.
+This completes the proof of Theorem~\ref{main} subject to the
+arithmetic in Lemmas~\ref{even} and \ref{data}.
+\section{Verification of the functions}\label{verification}
+
+We give details for reproducibility. The verification requires no
+floating-point optimization. The supplementary files contain signed
+integer coefficient lists, two implementations of the checks and the
+outputs. The constants for these two lemmas are the only computational
+inputs to the argument.
+
+\subsection{Polynomial representation}
+Put $\nu=n/2$, and use the Laguerre polynomials of index $\nu-1$
+normalized at zero,
+\[
+ L_j(X)=\sum_{i=0}^j\binom ji\frac{(-X)^i}{(\nu)_i},\qquad
+ (\nu)_i=\prod_{l=0}^{i-1}(\nu+l).
+\]
+For a list $z=(z_j)_{j=0}^k$ write $P=\sum z_jL_j$,
+$Q=\sum(-1)^j z_j L_j$. It specifies a function and its transform
+by
+\[
+ V(x)=e^{-3|x|^2/2}P(3|x|^2),\qquad
+ \widehat V(y)=(2\pi/3)^\nu e^{-2\pi^2|y|^2/3}Q(4\pi^2|y|^2/3).
+\]
+For example, multiply the generating function for the ordinary
+Laguerre polynomials,
+$(1-u)^{-\nu}\exp(-Xu/(1-u))$, by $e^{-X/2}$. Fourier transformation
+of this Gaussian replaces $u$ by $-u$, changes $X=3|x|^2$ to
+$4\pi^2|y|^2/3$ and contributes the displayed common factor.
+Normalization of each polynomial preserves this transform rule.
+
+The single list in \code{even.json} has degree 57. For
+Table~\ref{tab}, each file has an ordered array \code{Z}.
+When $p_*=0$ it starts with $U$ alone. Otherwise it starts with
+$Y,U$, in that order. Next comes the function for $C_2$, then,
+if $c\ne0$, the three functions for $C_{3,0},C_{3,1},C_{3,2}$,
+in that order. All lists in one row use the same degree bound.
+For the binary and ternary tests the functions always have the
+same dimension as the lattice tested.
+
+\subsection{First calculation}
+The primary calculation uses only Python integers and rational
+arithmetic. For \Lem{even} it clears $(8)_{57}$ in $P,Q$.
+For each row of Table~\ref{tab} the common denominator cleared is
+$2^k(\nu)_k$. A polynomial $Q(X)=\sum q_iX^i$ is shown nonnegative
+on $[0,\infty)$ by substituting $X=64u/(1-u)$ and multiplying by
+$(1-u)^k$. The Bernstein coefficients, scaled by $k!$, are then
+$q_i64^i i!(k-i)!$. Repeated midpoint subdivisions by exact averaging
+terminate on intervals with all coefficients nonnegative. This proves
+the required transform signs.
+
+For \Lem{even} check $P(6m)\le0$ at $2\le m<256$, and all
+Taylor coefficients of $P$ at $1536$ nonpositive. Check
+$P(0),Q(0),P(6)>0$ and $32P(6)<P(0)\sum_{j=0}^{31}3^j/j!$.
+The remaining comparison is
+$255P(0)^2<(2\pi/3)^{16}Q(0)^2$.
+
+For \Lem{data}, put $X=3s$ and remove the common exponential
+$e^{-X/2}$ from \eqref{mainA} and \eqref{mainB}. The resulting
+expressions take the form
+\begin{equation}\label{physical}
+   P_*(X)+e^{-3X/2}P_2(4X)+e^{-4X}P_3(9X).
+\end{equation}
+Here $P_*$ contains the undilated terms. For $A$ it depends on
+$s/2\bmod6$. The polynomial $P_p$ is the sum of the polynomials
+for the dilated terms at modulus $p$, omitting terms absent in
+the formula under test.
+Check \eqref{physical} by substitution up to $X<1536$, using the
+required discrete arguments. Enclose $e^{-1/2}$ by the Taylor
+polynomials of degrees 99 and 100 at zero, and evaluate its powers
+using multiplication and outward rounding to multiples of
+$2^{-1408}$. This also bounds the root contribution at $X=6$.
+From $1536$ onward test that all Taylor coefficients of $P_*$ at
+$1536$ are nonpositive for each choice of residue or extra coset.
+Use the same check for $P_p$ from $p^2\cdot1536$ onward.
+
+Finally use the rational lower bound
+$\pi>3.141592653589$ in \eqref{test}, whose factor from the Fourier
+formula after squaring is $(2\pi/3)^n$. The one-function comparison
+can use $\pi>3.1415926$. Both bounds follow by alternating series
+from $\pi=16\arctan(1/5)-4\arctan(1/239)$.
+Positive numerator and denominator and the stated thresholds are
+checked by rational comparisons.
+
+\subsection{Second calculation}
+The second implementation builds the polynomials by the recurrence
+\[
+   (\nu+j)L_{j+1}=(2j+\nu-X)L_j-jL_{j-1},
+   \qquad L_{-1}=0,\quad L_0=1 .
+\]
+For \Lem{even} it uses rational Sturm root counts, switching to the
+continuous tail at $X=600$. For Table~\ref{tab} it uses rational
+polynomials with the switch at $X=1050$ in \eqref{physical}.
+On each ray it checks the endpoint and either checks all shifted
+coefficients or encloses every complex root of the polynomial using
+Arb through python-flint. It verifies the degree count with
+multiplicity and that each enclosure misses the ray. It uses
+real ball arithmetic for the exponentials on the finite shells and
+for the comparison in \eqref{test}. Both calculations pass all
+rows and the separate test in \Lem{even}. They share the coefficient
+data and the mathematical argument. The draft and code are open
+for independent review.
+
+\subsection{Search}
+At fixed degree and fixed arithmetic parameters the inequalities
+are linear in the coefficients. To maximize the ratio with prescribed
+number of roots, normalize the numerator and minimize the denominator.
+In the searches with a positive root limit we used the full limit in
+the objective and checked the sign of the root term afterwards.
+Use a grid on the frequency ray, solve the linear program, search
+for local minima of the normalized frequency polynomials, add
+constraints there and repeat. Round the lists to integers after a
+common scaling. Only the exact checks enter the proof.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{BW}
+E. S. Barnes and G. E. Wall, \emph{Some extreme forms defined in terms
+of Abelian groups}, J. Austral. Math. Soc. \textbf{1} (1959), 47--63,
+\href{https://doi.org/10.1017/S1446788700025064}{doi:10.1017/S1446788700025064}.
+\bibitem{CE}
+H. Cohn and N. Elkies, \emph{New upper bounds on sphere packings I},
+Ann. of Math. \textbf{157} (2003), 689--714, \arx{math/0110009}.
+\bibitem{CS}
+J. H. Conway and N. J. A. Sloane, \emph{Sphere Packings, Lattices and
+Groups}, 3rd ed., Springer, 1999.
+\end{thebibliography}
+\end{document}

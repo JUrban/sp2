@@ -1,0 +1,474 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Integrality at squared distance ten},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}A LOCAL INTEGRALITY LEMMA}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sm}{\smallsetminus}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lead}{\mathcal L}
+\newcommand{\Proj}{\operatorname{proj}}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{E_8}
+\newcommand{\Const}{\mathsf K}
+\newcommand{\money}{\mathsf A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}{\mathsf m}
+\newcommand{\sphere}{\mathbb S^{15}}
+\newcommand{\direc}[1]{\widehat{#1}}
+\newcommand{\gam}{\gamma}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\bad}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Integrality at squared distance ten\par}
+\vspace{10pt}
+{\large A local consequence of 4320 contacts in dimension sixteen\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+Suppose a packing of unit balls has center set $Y\subseteq\R^{16}$ and
+obeys the following rule.
+\begin{equation}\label{rule}
+ x,y\in Y,\quad 0<|x-y|^2<12
+ \quad\Longrightarrow\quad |x-y|^2\in\{4,6,8,10\}.
+\end{equation}
+The borderline case of squared distance twelve is allowed too.
+A contact step at $z$ is a vector $s$ with $|s|^2=4$ and $z+s\in Y$.
+
+\begin{theorem}\label{main}
+There are at most 4320 contact steps at each center $z$.
+If there are 4320, then for every $y\in Y$ with $|y-z|^2\le10$ and
+every contact step $s$ at $z$,
+\[
+                 (y-z)\cdot s\in\Z .
+\]
+Thus all the squared distances from $y$ to the contacts of $z$ are even,
+including those above the cutoff. The assumption of 4320 contacts applies
+only to $z$.
+\end{theorem}
+
+\begin{cor}\label{all}
+If every center has 4320 contacts and \eqref{rule} holds then every squared
+distance is even. For a nonempty packing this implies periodicity and
+number density $1/16$, giving ball density $\pi^8/(16\cdot8!)$.
+\end{cor}
+
+This is a local rigidity result. The general upper bound under
+\eqref{rule} alone does not follow from these arguments. The proof of
+the theorem is elementary and uses no computer calculation. The key is
+to compare the moments of $y-z$ with those of a short representative of
+$2(y-z)$ modulo twice an auxiliary even lattice.
+
+\section{The contact set}
+Translate $z$ to zero and write $S$ for the contact steps and $n=|S|$.
+The inner products of distinct contacts belong to
+$[-4,-2]\cup\{-1,0,1,2\}$. Use the polynomial
+\[
+ R(t)=\frac3{172}(t+3)(t+40)t(t^2-1)(t^2-4).
+\]
+Its expansion in normalized spherical zonal polynomials
+$Z_i(t/4)$ in dimension sixteen has constant coefficient one and
+strictly positive coefficients for $1\le i\le7$. This follows by the
+recurrence in \cite[Section 4]{ann}. For completeness, the recurrence
+is $Z_0=1$, $Z_1(u)=u$,
+$(i+14)Z_{i+1}=(2i+14)uZ_i-iZ_{i-1}$.
+The addition formula gives
+\[
+ n^2\le\sum_{s,t\in S}R(s\cdot t)
+\]
+and equality requires vanishing harmonic moments through degree seven.
+
+For each $s$, positive off-diagonal terms occur only at $s\cdot t<-3$.
+If $k>0$ such steps $t$ occur, write $s\cdot t=-3-u_t$. Then
+\[
+ \sum_t u_t\le\sqrt{8k(k+1)}-3k\le1
+\]
+by Cauchy--Schwarz and $t\cdot t'\le2$. The second inequality follows
+from $(k-1)^2\ge0$. For $0<u\le1$,
+$R(-3-u)/u$ is positive and strictly increasing by its factorization.
+Thus the off-diagonal row sum is at most $R(-4)$, with equality only if
+$-s\in S$. As $R(4)+R(-4)=4320$, the bound follows.
+
+At equality $S$ is antipodal, hence integral since all absolute products
+between distinct lines are at most two and the nonnegative products
+are integers. Write $\X$ for a choice of one contact on each of its
+2160 lines. The design property gives for every $b\in\R^{16}$ and
+$a=|b|^2$
+\begin{equation}\label{m}
+ \sum_{s\in\X}(b\cdot s)^{2j}
+ =\begin{cases}
+ 540a&j=1,\\
+ 360a^2&j=2,\\
+ 360a^3&j=3.
+ \end{cases}
+\end{equation}
+These are the moments of the sphere of radius two multiplied by 2160.
+
+\section{Frames and half-integral products}
+
+\begin{lemma}\label{frames}
+There is an even lattice $M$ containing $S$ with an orthogonal frame
+of sixteen roots (vectors of squared length two). For every root $r$
+of $M$ there are fifteen mutually orthogonal roots $r_i$ perpendicular
+to $r$ such that $r\pm r_i\in S$. They account for every $s\in S$
+with $s\cdot r=2$.
+\end{lemma}
+\begin{proof}
+The even lattice $L=\Z S$ is full by \eqref{m} and discreteness follows
+by integrality using sixteen independent contacts. If $L$ has a root,
+take $M=L$ provisionally. If it has no roots, $S$ is the entire shell
+of squared length four since the shell satisfies the contact bound
+just proved. We recall the frame argument of \cite[Section 3]{kiss} to
+make the local result independent of the lattice kissing bound.
+
+For $b\in L$ of squared length $a=4,6,8$ the absolute products with
+contacts are integers at most four, using $|b\pm s|^2\ge4$ when nonzero.
+Let $A_i$ count lines of absolute product $i$, and put $d=A_4$.
+Solving \eqref{m} gives
+\begin{equation}\label{counts}
+\begin{array}{c|rrr}
+ a&A_1&A_2&A_3\\\hline
+ 4\ (d=1)&1024&280&0\\
+ 6\ (d=0)&1080&378&72\\
+ 8&1680-56d&120+28d&240-8d .
+\end{array}
+\end{equation}
+Two distinct lines represented in the same class of $L/2L$ have
+squared lengths summing to at least sixteen by taking half-sums and
+half-differences, with equality only for orthogonal lines.
+Thus the 2160 contact lines occupy separate classes. The
+$2160\cdot1024/2$ unordered pairs with absolute product one give lines
+of squared length six by adding with suitable signs. Each such line
+arises at most $72/2$ times by the second row, as each summand has
+product three with the sum and determines the other summand.
+So at least 30720 other classes are used. The zero class has no vector
+of squared length eight. At most $65535-2160-30720=32655$ classes
+remain for length squared eight.
+If $k$ denotes the number of lines of squared length eight in a class,
+then
+\[
+ \sum \binom k2=2160\cdot855/2>32655\binom82 .
+\]
+Indeed each orthogonal pair of contact lines gives the lines of their
+sum and difference in the same class. The inverse takes half-sums and
+half-differences. Each contact line has $855$ orthogonal contact lines
+by the first row. Choose a class with $k>8$ and let $b_i$ be its
+mutually orthogonal representatives. For each of them $d=2(k-1)$,
+as orienting a contact to have $b_i\cdot s=4$ amounts to
+$b_i-2s=\pm b_j$ with $j\ne i$. From the last row there are $128(16-k)$
+lines of odd product with any one $b_i$, the same set for every $i$.
+The $16(16-k)$ lines of absolute product three for each $i$ are disjoint
+across $i$, since a repeated line would have absolute product three
+with a contact $(b_i\pm b_j)/2$. Hence $k=16$ and all products are even.
+We may adjoin the roots $b_i/2$ to $L$, obtaining an even lattice $M$.
+
+In either case, for any root $r$ the absolute products are integers at
+most two. The first two moments give exactly 30 steps with $s\cdot r=2$.
+The vectors $s-r$ are roots in $r^\perp$, with nonpositive mutual
+products. Normalizing them to unit length gives a Gram matrix $G$ with
+\[
+ 60\le\operatorname{Tr}(G^2)
+ \le 30-\sum_{i\ne j}G_{ij}\le 60
+\]
+by rank at most fifteen and $G_{ij}^2\le-G_{ij}$ off the diagonal.
+Thus all off-diagonal entries are zero or minus one, and the roots form fifteen opposite pairs on orthogonal axes.
+This also supplies a frame in the case where $L$ had a root.
+\end{proof}
+
+Set $w=y-z$. With $|w|^2\le8$ the theorem follows at once, as after
+choosing the sign so $w\cdot s>0$ we have $|w-s|^2<12$.
+Henceforth $|w|^2=10$. We know
+\begin{equation}\label{strip}
+ v=w\cdot s\quad\Longrightarrow\quad
+ |v|\le1\ \text{or}\ v\in\Z,\qquad |v|\le5 .
+\end{equation}
+This follows by applying \eqref{rule} and separation to $w\pm s$.
+
+\begin{lemma}\label{half}
+There is a root frame in $M$ on which the products with $w$ are
+either all integers or all in $\frac12+\Z$.
+\end{lemma}
+\begin{proof}
+Choose a root $r$ maximizing $A=w\cdot r$. In its frame from
+Lemma~\ref{frames}, orient the other roots so $x_i=w\cdot r_i\ge0$.
+Then $A^2+\sum_i x_i^2=20$ and $0\le x_i\le A$, so $A>1$.
+By \eqref{strip}, $A+x_i$ is integral for every $i$.
+If $2A$ is integral we are done.
+
+Otherwise every $A-x_i$ lies in $[0,1)$, since any integral value would
+make $2A$ integral. So $A+x_i=\lfloor 2A\rfloor=k$ for every $i$.
+Write $B=k-A$ for their common $x_i$. Then $B>A-1$ and
+$A^2+15B^2=20$, which imply $A<2.1$, $B<1.2$. Thus $k=2$ or $3$.
+For $k=2$, $A<1.5$ and $B<1$ contradict the norm.
+For $k=3$ we obtain $A=(90-\sqrt{740})/32$ and $B>1$ irrational.
+Apply Lemma~\ref{frames} to $r_1$. Its frame contains the axis of $r$
+since $r_1+r\in S$. Another axis $u$ distinct from these two is orthogonal
+to $r$, and $w\cdot u=B\sum_i(r_i\cdot u)/2$ is a half-integer multiple
+of $B$. Then $B+|w\cdot u|$ is irrational and exceeds one, contrary to
+\eqref{strip} on $r_1\pm u$.
+\end{proof}
+
+\section{Short representatives}
+
+Use orthonormal coordinates in the last frame, whose roots are then
+$\sqrt2 e_i$. We have
+\[
+ M=(C+2\Z^{16})/\sqrt2
+\]
+for a binary code $C$ with weights divisible by four. Indeed $M$ contains
+the frame lattice and lies in its dual. Evenness gives the weight
+condition, thus self-orthogonality by taking intersections.
+We may enlarge $C$ to a doubly even self-dual code. For instance let
+$H$ be the direct sum of two codes of affine functions on $\F_2^3$,
+which has these properties. For $\dim C<8$ one has
+\[
+ \dim(H\cap C^\perp)=8-\dim C+\dim(C\cap H)>\dim(C\cap H).
+\]
+Adjoin any word of $H\cap C^\perp$ outside $C$ and iterate. Use $M,C$
+for the enlarged lattice and code. In particular $C$ contains the
+all-ones word. By Lemma~\ref{half} the vector $V=2w$ belongs to $M$,
+since the coordinates of $\sqrt2 V$ are integers of the same parity.
+
+\begin{lemma}\label{rep}
+The shortest representatives $b$ of $V+2M$ have squared length
+$a=0,4$ or $8$. Each has $p=b\cdot w\equiv a/4\pmod2$.
+\end{lemma}
+\begin{proof}
+If the coordinates of $\sqrt2 V$ are odd, reduce them modulo four to
+$\pm1$ to get a representative of squared length eight. If they are
+even, write $V=\sqrt2 t$ with $t\in\Z^{16}$. Modulo $2M$ we may add
+codewords to $t$ and reduce the coordinates modulo two. Every binary
+word is at distance at most four from $C$. Here is a short proof.
+On the binary cube let $A$ be the adjacency operator for Hamming
+distance one. On the character indexed by $u$ it has eigenvalue
+$16-2|u|$, where $|u|$ denotes Hamming weight. The indicator of $C$
+has Fourier support in $C^\perp=C$ by character orthogonality. Therefore
+\[
+       \prod_{i=1}^4(A-(16-8i)I)\ones_C
+\]
+is a nonzero constant, since all nonconstant terms vanish and the
+constant one survives. Its support is within four steps of $C$, as
+claimed. This gives a representative of squared length at most eight
+in both cases. Finally $b=V+2m$ gives
+$a=40+4V\cdot m+4|m|^2$ and $p=20+V\cdot m$.
+Thus $a$ is divisible by four. In the case $a=4$ this gives
+\emph{odd} $p$, and in the two other cases it gives even $p$.
+\end{proof}
+\section{Parity and the mixed moments}
+
+Choose $b$ among shortest representatives to maximize $p=b\cdot w$.
+For each line use
+\[
+           t=b\cdot s,\qquad v=w\cdot s.
+\]
+Then $t\equiv 2v\bmod 2$, since $M$ is integral. Thus $v$ is
+half-integral. On lines where $t$ is odd, \eqref{strip} forces
+$v=\pm1/2$. Let $N$ be their number. With $Q(x)=x^2(x^2-1)(x^2-4)$,
+\[
+   \sum_{\X}Q(v)=201600,\qquad Q(1/2)=45/64,\qquad
+   Q(j)\in360\Z\quad(j\in\Z).
+\]
+Here one can check $|j|\le5$ directly. Therefore $512\mid N$.
+Suppose $N>0$. We have $a>0$, and $|t|\le4$ by minimality of $b$
+compared with $b\pm2s$.
+
+For a polynomial averaged over the 2160 lines write $\EE$ for its
+mean, using only polynomials invariant under changing both signs.
+Polarizing \eqref{m} gives
+\[
+\begin{array}{lll}
+ \EE t^2=a/4,&\EE t^4=a^2/6,&
+ \EE t^2 v^2=(10a+2p^2)/18,\\
+ \EE tv=p/4,&\EE t^3 v=ap/6,&
+ \EE t^4 v^2=(10a^2+4ap^2)/30,\\
+ &\EE tv^3=10p/6,&\EE t^3 v^3=ap+p^3/15.
+\end{array}
+\]
+For example, compare coefficients of $h^2$ in
+$\EE(t+hv)^6=(a+2ph+10h^2)^3/6$.
+
+Orient the $d$ lines with $|t|=4$ so that $t=4$ and let $v_i$ be the
+corresponding products with $w$. They are integers. The factors
+$t(t^2-4)(v^2-1/4)$ vanish on all other lines. Hence
+\begin{align}
+ 192\sum_{i=1}^d(v_i^2-1/4)
+ &=2160\,\EE[t^2(t^2-4)(v^2-1/4)]\nonumber\\
+ &=2160\left(\frac{7a^2}{24}-\frac{71a}{36}
+             +\left(\frac{2a}{15}-\frac49\right)p^2\right).\label{second}
+\end{align}
+For $a=4$ the right side is $-6960+192p^2$. If $d=0$ this gives
+$p^2=145/4$, impossible. Otherwise $b$ is itself a contact, $d=1$
+and $v_1=p$, also impossible.
+
+Thus $a=8$. In this case $p$ is even with $0\le p\le8$ by
+Cauchy--Schwarz, and \eqref{counts} applies since $|t|\le4$. Hence
+\[
+ N=A_1+A_3=1920-64d,\qquad d\in\{6,14,22\}
+\]
+using positivity and divisibility by 512. Every $b-2s$ with $t=4$
+is another shortest representative. Maximality of $p$ and symmetry
+therefore give $|p-2v_i|\le p$, or $0\le v_i\le p$.
+
+Put $m_j=\sum_i v_i^j$. Using \eqref{second} and evaluating
+$2160\,\EE[t(t^2-4)(v^2-1/4)v]=48(m_3-m_1/4)$ gives
+\begin{equation}\label{last}
+ m_2=\frac{65}2+\frac d4+7p^2,\qquad
+ m_3=\frac{225}4p+3p^3+\frac14m_1 .
+\end{equation}
+We finish by elementary inequalities.
+\begin{itemize}
+\item[$\bullet$] For $p=0$ one has $m_2=0$, a contradiction.
+For $p=2$, $m_3\le2m_2\le132$ whereas $m_3\ge136.5$.
+\item[$\bullet$] For $p=6,8$, we have $m_2\ge286,482$, respectively,
+while $m_3\le 225p/4+3p^3+22p/4$. In both cases
+$m_2^3>22m_3^2$, contradicting the power mean inequality.
+\item[$\bullet$] For $p=4$, $m_3=417+m_1/4$. Since $6\mid m_3-m_1$,
+we obtain $m_1\equiv4\pmod8$. For $d\le14$,
+$m_1\le\sqrt{14\cdot148}<46$, so $m_1\le44$.
+This contradicts $146^2\le m_2^2\le m_1m_3\le44\cdot428$.
+For $d=22$, $m_2=150$, $m_1\le\sqrt{22\cdot150}<58$,
+so $m_1\le52$ and $150^2>52\cdot430$, again a contradiction.
+\end{itemize}
+This proves $N=0$ and Theorem~\ref{main}. \hfill$\square$
+
+\section{Propagation to larger distances}
+
+Suppose now that every center has 4320 contacts.
+For a unit vector $e$ and the contacts at any center, some $s$
+has $e\cdot s>1$. Indeed the average of
+$((e\cdot s)^2-1)((e\cdot s)^2-1/10)^2$ is positive by \eqref{m},
+and $S$ is antipodal.
+
+Take $x,y\in Y$ with $a=|x-y|^2\ge12$ and choose a contact step $s$
+at $x$ with $(y-x)\cdot s>\sqrt a$. The new center $z=x+s$ satisfies
+\[
+       |y-z|^2<a+4-2\sqrt a .
+\]
+For $12\le a\le16$ this is less than twelve, hence at most ten.
+Theorem~\ref{main} at $z$ with step $-s$ gives $a$ even.
+For $a>16$ the point $x+2s$ is present by antipodality at $z$,
+and both $z,x+2s$ are closer to $y$ than $x$ is. Therefore
+\[
+ a=2|z-y|^2+8-|x+2s-y|^2
+\]
+is even by induction. This induction is legitimate with $y$ fixed
+since bounded balls contain finitely many centers.
+\subsection*{Periodicity and density}
+
+If $Y$ is nonempty, translate it to contain zero. Now $L=\Z Y$ is
+even. It has full rank by the contact moments. If it has no roots, its
+whole shell of squared length four must equal $S$ at zero by the contact
+bound. Further $L=\Z S$. Indeed a shortest representative $b$ in any
+nonzero coset modulo $\Z S$ would have $|b\cdot s|\le2$ and $a=|b|^2\ge4$.
+The sixth moment is at most four times the fourth, giving $a=4$ and
+$b\in S$, a contradiction. Thus the frame construction of
+Lemma~\ref{frames} works for this $L$ too. If $L$ has a root already,
+the last paragraph of the same proof supplies a frame.
+Extend to $M$ with a doubly even self-dual binary code as before.
+In both cases $Y\subset M$.
+
+There are 480 roots in $M$. Indeed the 256 codewords have weights
+$0,4,8,12,16$ and are closed under complementation. Every pair of
+coordinates is uniform since the dual has minimum weight at least four.
+Thus the sum over words of the squared deviation of weight from eight
+is $256\cdot4$. This gives 28 words of weight four and $32+16\cdot28$
+roots. The elementary code argument of \cite[Section 3, identifying
+the unimodular lattice]{mod} now gives either $E_8\oplus E_8$
+or $D_{16}^+$.
+Here $D_n$ consists of the integral vectors of even coordinate sum,
+$D_n^+=D_n\cup(D_n+(\frac12,\ldots,\frac12))$ and $E_8=D_8^+$.
+
+In the graph of $M$ with edges along roots, every connected component
+contains a point of $Y$. For $E_8\oplus E_8$ the roots generate the
+lattice. For $D_{16}^+$ they generate $D_{16}$, but $S$ cannot be entirely
+integral in these coordinates. If it were, then $\sum_j s_j^4\ge4$
+for every contact, whereas the average is $16/6$ by \eqref{m}.
+
+For each $x\in Y$ and root $r$, the site $x+r$ is vacant.
+By Lemma~\ref{frames} its occupied neighbors include $x$ and the
+thirty points $x+r\pm r_i$. At $x+r+r_1$ use the same frame statement
+for $-r_1$. Since $x$ is a contact there, the axis of $r$ occurs,
+so $x+2r$ is present too. Thus $2r$ is a period. The 32 neighbors
+form a full root frame with both signs and there are no others by
+separation. Every adjacent site of such a vacancy is occupied or
+itself has an occupied neighbor. Indeed a root off the frame has
+product one with some signed frame root by integrality and spanning.
+Their difference is a root. By connectedness within each component,
+all vacancies have 32 occupied neighbors.
+
+The doubled roots give a full lattice of periods. Counting
+occupied--vacant edges per period gives the occupied fraction
+$32/(480+32)=1/16$ in $M$. It has covolume one, proving
+Corollary~\ref{all}. The equality patterns are therefore among those
+classified in \cite[Section 3]{mod}. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{ann} \emph{Two diameters in dimension sixteen},
+companion draft, \code{annulus/annulus.pdf}.
+\bibitem{kiss} \emph{The lattice kissing number in dimension sixteen},
+companion draft, \code{kissing/kiss.pdf}.
+\bibitem{mod} \emph{A modular Fourier bound for sphere packing
+in dimension 16 with forbidden distances}, companion argument in \code{modular.pdf}.
+\end{thebibliography}
+\end{document}

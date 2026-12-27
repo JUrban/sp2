@@ -2,6 +2,8 @@
 
 [Seven-page draft](stability.pdf) · [LaTeX source](stability.tex) · [Companion lattice argument](../lattice/lattice.pdf)
 
+For the stronger bounded-displacement result with cutoff 0.029 and the perfect lattice gap through 16.11 see the [new proof](../sparse/README.md).
+
 For unit balls, suppose every center is within 0.01 of some site of a lattice of covolume greater than 8. The proposed bound is the Barnes–Wall density even with vacancies and with no periodicity requirement. Theorem 1 allows displacements of sublinear growth if the change of displacement along every lattice step of length at most 2.1 is at most 0.02. The periodic equality statement requires the occupied labels and the displacements to have a common lattice of periods.
 
 Two further consequences are useful for ongoing work.

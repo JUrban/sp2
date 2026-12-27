@@ -23,6 +23,8 @@ Thus the union of **three** distinct translates $L,t+L,2t+L$ in a packing has de
 
 The files pt91 and full69 use Proposition 5 unchanged and rerun the tests of Section 4 with $k=7$ and $p=6$. The former uses $d=65$ and six frequency intervals. The latter uses $d=69$ and eight frequency intervals. The Bernstein degree for the triangle tests in the first checker is 19. The three original rows remain for replay of the paper.
 
+The [stability argument](../sparse/README.md) gives the sharp Barnes–Wall upper bound for two translates when $\operatorname{dist}(2t,L)\le0.116$, and for three translates in progression when $\operatorname{dist}(3t,L)\le0.087$.
+
 ## Replay
 
 From this directory, with Python 3, python-flint and NumPy, run the following. Both scripts should finish successfully for each record. Keep the parent and sibling directories in place. The [first implementation](check.py) uses shared routines from the cyclic and parity checks. The [second](crosscheck.py) uses a separate set of cross-check routines. Both were written as part of this project and are open for review.

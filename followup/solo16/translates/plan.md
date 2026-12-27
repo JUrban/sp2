@@ -3,7 +3,7 @@
 Let the centers be $L\cup C$ where $C=t+L$, $t\notin L$, with minimum distance two. Write $D=\operatorname{covol}(L)$, $s_x=|x|^2/4$, $E=2t+L$ and $\beta=\min_{x\in E}s_x$. We want $D\ge32$.
 
 * For $\beta=0$ the packing is a lattice.
-* For $\beta\le0.0004$ the [quantitative stability theorem](../stability/stability.pdf) applies.
+* For $\beta\le0.003364$ the [quantitative stability theorem](../sparse/sparse.pdf) applies.
 * For $\beta\ge0.862$ see the [verified bounds](translates.pdf) and [replay guide](README.md). The other programs described below are exploratory.
 
 ## Two types of short vectors

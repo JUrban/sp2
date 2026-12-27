@@ -57,6 +57,48 @@ def comparisons():
     print("New tables, mark costs and endpoints passed")
 
 
+def smaller():
+    c = D.values("0 1.7326 0 2.1049 26.3333 32.0657 7.6")[0]
+    f = D.plus(*(D.scale(v, D.zonal(16, j, 4, False)) for j, v in enumerate(c)))
+    assert sum(c) < 70 and max(at(f, x) for x in [0, 1, 2]) < R(".29")
+    for x in [-4, -3, -2]:
+        p = D.plus([R(".29") - int(x == -2)], D.scale(-1, f))
+        D.sign(p, x, x + 1, True)
+    p = invert(15, mul([3, 1], D.odd), 4)
+    l = 1 + R(1, 10**13)
+    ratio = 0
+    assert l * (
+        R(".501")
+        + R(".194")
+        + R(".1905")
+        + R(".1075")
+        + R(".0084")
+        + R("2.75") * R("6.6") * 41 / 4320
+    ) < R("1.174")
+    assert R("3.427") + R("1.174") - R("3.09") > R(".051") * 8
+    for d in range(310, 4321):
+        m = 4320 - d
+        defects = m * (R(5 * d - 1422, 4) if d < 1000 else R(29 * m + 7000, 100))
+        k = min(m, 5 * d + 1630)
+        if k < m:
+            assert p[0] * k * k > 5760 * k + R("5.1") * defects
+        _, q, s, w, f, z = D.costs[-1]
+        tot = (
+            s
+            + q * d
+            + R(".006") * d * d
+            + w * m
+            + z * defects
+            + (R(".375") - f) * m * (m - d) / 540
+        )
+        tot += R(".53") * d + R("1.174") * m
+        tot += l / 4320 * (R(".00062") * k * (1960 * m + defects) + R(".048") * defects)
+        tot += R(6 * m * (d - 2160), 4320) + R(".62") * (m * d + R("3.4") * defects) / 4320
+        ratio = max(ratio, tot / d)
+    assert ratio < R(368, 9) + R(".21")
+    print("Maximum cost ratio for 0 to 4010 contacts", ratio)
+
+
 def test():
     def marks(d):
         n = 4320 - d
@@ -72,16 +114,16 @@ def test():
     worst = R(0)
     count = 0
     prev = 0
-    for X, rho, next_h in limits:
-        h = prev if X < 4 else 0
+    for X, rho, next_h in limits[:-1]:
+        h = prev
         prev = next_h
-        for t in range(1 if X < 4 else 310, 310 if X < 4 else 4321):
+        for t in range(1, 310):
             n = 4320 - t
             hi = n
             if X < 4:
                 hi = min(hi, ((8 + rho) * t) // (8 - rho), ((t - h) * n) // (2160 - 270 * rho))
             u = hi - (hi + t) % 2
-            if u < (67 if X < 4 else 0):
+            if u < 67:
                 continue
             assert t > 1
             d = t + u
@@ -112,4 +154,5 @@ def test():
 
 if __name__ == "__main__":
     comparisons()
+    smaller()
     test()

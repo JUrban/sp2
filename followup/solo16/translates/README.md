@@ -4,6 +4,7 @@ Read the [six-page proof](translates.pdf). Work with minimum distance two and tw
 
 | Lower bound | Strict upper bound | Certificate |
 | ---: | ---: | --- |
+| 0.862 | 0.014675721062711 | [ac862.json](ac862.json) |
 | 0.875 | 0.014234574086883 | [ac875.json](ac875.json) |
 | 0.878 | 0.014340928143908 | [ac878.json](ac878.json) |
 | 0.89 | 0.014004574923074 | [ac89.json](ac89.json) |
@@ -36,7 +37,7 @@ done
 For the angular extension use the following loop.
 
 ~~~sh
-for f in act1 ac89 ac878 ac875 ac100
+for f in act1 ac89 ac878 ac875 ac862 ac100
 do
     python -B active.py "$f.json" || exit 1
     python -B active_cross.py "$f.json" || exit 1

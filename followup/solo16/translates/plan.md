@@ -4,7 +4,7 @@ Let the centers be $L\cup C$ where $C=t+L$, $t\notin L$, with minimum distance t
 
 * For $\beta=0$ the packing is a lattice.
 * For $\beta\le0.0004$ the [quantitative stability theorem](../stability/stability.pdf) applies.
-* For $\beta\ge0.92$ see the [verified bounds](translates.pdf) and [replay guide](README.md). The other programs described below are exploratory.
+* For $\beta\ge0.862$ see the [verified bounds](translates.pdf) and [replay guide](README.md). The other programs described below are exploratory.
 
 ## Two types of short vectors
 

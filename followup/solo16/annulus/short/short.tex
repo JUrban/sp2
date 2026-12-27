@@ -1,0 +1,460 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Short contact inequalities in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SQUARED CUTOFF FOURTEEN}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sm}{\smallsetminus}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lead}{\mathcal L}
+\newcommand{\Proj}{\operatorname{proj}}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{E_8}
+\newcommand{\Const}{\mathsf K}
+\newcommand{\money}{\mathsf A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}{\mathsf m}
+\newcommand{\sphere}{\mathbb S^{15}}
+\newcommand{\direc}[1]{\widehat{#1}}
+\newcommand{\gam}{\gamma}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\bad}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{ink} Five short distances in dimension sixteen\par}
+\vspace{10pt}
+{\large An extension of the two-diameter bound\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+We remove the last forbidden interval in the hypothesis of
+\emph{Two diameters in dimension sixteen}. A new difficulty is that
+the inner products among contact steps can be nonintegral. We control
+the resulting error by a graph argument using the covolumes of
+successive integral spans. We also replace a ball estimate by an
+average on three spheres and use the exact length of an intermediate
+step in the reflection argument.
+\end{abstract}
+
+\section{Statement}
+
+Throughout, [A] refers to the companion draft
+\emph{Two diameters in dimension sixteen}, included with this note.
+We keep its notation for the Fourier pair $F,G$ and the normalized
+Gegenbauer polynomials $Z_i$ in dimension sixteen. Set
+\[
+  D=\sqrt{14},\qquad H(d)=2500000\, d^{-15/2} e^{-5.44d}
+                  \quad (d\ge D).
+\]
+Thus we use the same expression on a larger domain. Write $Y$ for
+a packing of unit balls, identified with its centers, and $\delta_x$
+for $4320$ minus the number of contacts at $x$.
+
+\begin{theorem}\label{main}
+There is $\eps>0$ such that if every squared distance between distinct
+centers below 14 is within $\eps$ of $2\Z$, the upper density is at
+most $\pi^8/(16\cdot8!)$. The periodic equality cases and the
+stability estimate are as in [A]. For zero tolerance every
+$\delta_x$ is nonnegative, and on a finite packing or per period
+\begin{equation}\label{bad}
+ \sum_{x\in Y}\ \sum_{\substack{y\in Y\\|x-y|^2\notin2\Z}} H(|x-y|)
+ \ \le\ .96\sum_{x\in Y}\delta_x .
+\end{equation}
+\end{theorem}
+
+With zero tolerance the squared distances below 14 are drawn from
+$4,6,8,10,12$. The hypothesis allows every distance at least
+$\sqrt{14}$. For general packings we do not yet know how to dispose
+of the remaining restrictions.
+
+\section{The exceptional contact graph}
+
+Assume zero tolerance. At one center denote the length-two contact
+steps by $S$, write $n=|S|$, $\delta=4320-n$, and let $U$ count the
+unpaired steps, those $u\in S$ with $-u\notin S$. Among distinct
+steps the possible inner products are in
+$[-4,-3]\cup\{-2,-1,0,1,2\}$. As in [A] put
+\[
+ R(x)=\frac3{172}(x+3)(x+40)x(x^2-1)(x^2-4)
+     =1+\sum_{i=1}^7 b_i Z_i(x/4),\qquad
+ \mu=R(-4)=540\cdot36/43 .
+\]
+Join two steps if $u\cdot v=-3-t$ with $0<t<1$. Both steps must be
+unpaired, since $(-u)\cdot v>3$ would violate separation. Give this
+edge weight $r(t)=R(-3-t)/\mu$ and let $A$ be the sum of weights
+over \emph{ordered} edges. With $M_i$ the sum of unit feature vectors
+of degree $i$ over the normalized steps as in [A, Section 3], the
+contact identity becomes
+\begin{equation}\label{account}
+  \mathcal D+\mu(U-A)=n\delta,\qquad
+     \mathcal D=\sum_{i=1}^7 b_i\|M_i\|^2.
+\end{equation}
+Indeed, sum $R$ over the ordered pairs of steps, including the
+diagonal. The only other nonzero terms are from actual opposite
+pairs, and $R(4)+R(-4)=4320$.
+
+\begin{lemma}\label{graph}
+One has $A\le U$, $A\le167$ and $\delta\ge0$. If $\delta<80$ then
+$A\le .32 U$.
+\end{lemma}
+
+\begin{proof}
+At a vertex $u$ with $k$ neighbors $v_j$ in this graph, the incident
+parameters satisfy
+\[
+ \sum t_j=-u\cdot\sum v_j-3k\le\sqrt{8k(k+1)}-3k=:f(k).
+\]
+This follows from $v_i\cdot v_j\le2$ for distinct neighbors.
+In particular $k\le7$. The function $f$ decreases for $k\ge1$
+and $f(1)=1$. The ratio $r(t)/t$ increases to one on $(0,1]$,
+as is seen from its factors
+\[
+    \frac{(37-t)(3+t)((3+t)^2-1)((3+t)^2-4)}{36\cdot720}.
+\]
+Thus $A\le U$ and \eqref{account} gives $\delta\ge0$.
+
+While there are edges, choose a vertex of minimum positive degree
+$k$ and discard it and all its neighbors. The weight lost, counting
+each edge once, is at most $kf(k)\le2.6$ because each neighbor has
+degree at least $k$ in the remaining graph before the removal.
+The chosen vectors have pairwise integral products. At its selection
+each chosen vector lies outside the integer span of the earlier
+choices. Indeed a current neighbor pairs integrally with the earlier
+choices and nonintegrally with this vector.
+
+In its own span the lattice generated by the chosen vectors is
+integral, with covolume at least one by the Gram determinant.
+Discreteness follows by containment in the dual of the lattice on
+an independent subset spanning that space. Starting with covolume
+one in dimension zero, each rank increase multiplies the covolume
+by the perpendicular height, at most two. Each other step divides
+it by an integer at least two by strict inclusion. Hence at most
+32 choices occur. Counting both orientations gives $A\le 64\cdot
+2.6<167$.
+
+Suppose $\delta<80$ and some edge has $t>.4$. Write $h=u+v$,
+$q=|h|^2=2-2t\in(0,1.2)$. For any other step $w$, if its products
+with $u,v$ are integral, then $h\cdot w$ is an integer of absolute
+value at most two. Otherwise say $u\cdot w<-3$. Resolving along $u$
+gives
+\[
+ v\cdot w\ge \frac{3.4\cdot3}{4}-
+    \sqrt{(4-3.4^2/4)(4-3^2/4)}>1 .
+\]
+The only possible value is two, so $h\cdot w\in[-2,-1]$.
+For $Q(x)=x^2(x^2-1)(x^2-4)$ we conclude
+\[
+ \sum_{w\in S} Q(h\cdot w)/q\le 2Q(q/2)/q\le2q<3 .
+\]
+Expand $Q(\sqrt q\,z)/q=\sum_{i=0}^6 c_i(q)Z_i(z/2)$.
+The constant is $c_0(q)=(2-q)(3-q)/6$. On $[0,1.2]$ we have
+\begin{equation}\label{poly}
+ c_0(q)>3/4240,\qquad
+ 4240(c_0(q)-3/4240)^2 > 80\sum_{i=1}^6 c_i(q)^2/b_i .
+\end{equation}
+These degree-four comparisons are checked below.
+Apply the expansion with $z=h\cdot w/\sqrt q$. By Cauchy--Schwarz,
+\[
+ (n c_0(q)-3)^2\le\mathcal D\sum_{i=1}^6 c_i(q)^2/b_i
+ \le n\delta \sum_{i=1}^6 c_i(q)^2/b_i .
+\]
+This contradicts \eqref{poly} because $n>4240$. Thus $t\le.4$ on
+every edge. Now $r(t)/t\le .39$ and $\sum t_j\le\min(.4k,f(k))\le.8$.
+Summing at unpaired steps gives the last bound.
+\end{proof}
+
+\section{A comparison on three spheres}
+
+For an arbitrary packing and nonnegative angular functions $A_1,B_1$
+on $\sphere$ suppose
+\[
+ A_1(e)\le \operatorname{av}_{e'\cdot e=v} B_1(e')
+        \qquad(.925\le v\le1).
+\]
+If $B_1$ has spherical mean $\overline B_1$ we claim
+\begin{equation}\label{shell}
+   \sum_{y\in Y,\ |y|\ge D} H(|y|) A_1(y/|y|)
+                       \le 34\,\overline B_1 .
+\end{equation}
+In [A] the analogous constant is 47 even though the sum there
+starts only at four.
+
+For $\phi(z)=(1-|z|^2/2)_+$ we have
+$\sum_y\phi(z-y)\le1$ by the variance calculation of [A].
+At a fixed radius $R$ multiply by $B_1(z/|z|)$ and integrate over
+$|z|=R$ with probability measure. For each point $y$ with
+$d=|y|\ge D$, the support of the translate lies in a cone about
+$y$ with angular cosine at least $\sqrt{1-2/d^2}\ge\sqrt{6/7}>.925$.
+By invariance about the axis of $y$ its contribution is at least
+$A_1(y/d)B_R(d)$, where $B_R(d)$ is the spherical average of the
+translate. Using $v=1-(z\cdot y)/(Rd)$ gives
+\[
+ a=\frac{(2-(R-d)^2)_+}{2Rd},\qquad
+ B_R(d)=\frac{2^{14}Rd}{\pi\binom{14}7}
+              \int_0^a(a-v)(2v-v^2)^{13/2}\,dv .
+\]
+Here and below the radii in use have $a<2$.
+The key numerical comparison is
+\begin{equation}\label{radial}
+  32B_{3.52}(d)+1.5B_{4.3}(d)+.1 B_{5.03}(d)>H(d)
+                      \qquad(D\le d\le 5.5).
+\end{equation}
+The three weighted integrals thus suffice up to $5.5$.
+For the remaining radii use [A, Section 3.2], replacing its lower
+limit by $5.5$. The same layers with inward half-balls apply since
+the angular cosines are still above $.925$. They add a coefficient
+at most
+\[
+  H(5.5)\cdot18(1+5.5^2/2)^8
+  \frac{5.44+7.5/5.5}{5.44-8.5/5.5}<.11 .
+\]
+The total is below 34, proving \eqref{shell}.
+\section{Reflection with a marked intermediate point}
+
+Use the polynomials of [A, Section 4] with new coefficients.
+The threshold in $W$ is now $a=.94$. As before the columns give
+$P$ in powers of $z$, $W$ in powers of $(z-a)_+$ and $T$ in
+the normalized Gegenbauer basis.
+\begin{center}
+\begin{tabular}{r r r r}
+\toprule
+$i$ & $10^5[z^i]P$ & $10^4[(z-a)_+^i]W$ & $10^5[Z_i]T$\\
+\midrule
+0& $-236042$ & $0$ & $670000$\\
+1& $-263253$ & $2509747$ & $6920371$\\
+2& $3578408$ & $14669080$ & $36254600$\\
+3& $2758220$ & $33697024$ & $123237941$\\
+4& $-18347800$ & $38150041$ & $307631395$\\
+5& $-8899760$ & $24926323$ & $582263746$\\
+6& $14972439$ & $4432088$ & $876929178$\\
+7& $8510065$ & $2411616$ & $1015047692$\\
+8& & & $940062044$\\
+9& & & $587511478$\\
+10& & & $274628765$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Take $-2\le z\le2$, $0\le u\le1/D$ and $\lambda=1.0001$.
+Set
+\[
+  l_j=\sqrt{1+2jzu+4j^2u^2},\qquad
+  t_j=(z+4ju)/l_j,\qquad L_j=(2jz+4j^2u)/(1+l_j)
+\]
+for the terms in use. The set $I$ of incoming indices is defined
+by the following rules.
+\begin{enumerate}
+\item Include $1$ if $1+2zu\ge10u^2$.
+\item Include $2$ if $l_2^2\ge14u^2$ and either
+$1+2zu\ge10u^2$ or $1+2zu=8u^2$.
+\end{enumerate}
+The verified inequalities are
+\begin{align}
+  W(z)-\lambda\sum_{j\in I}l_j^{-15/2}e^{-5.44L_j}W(t_j)
+      &\ge P(z), \label{trans}\\
+   \sum_{i=0}^{10}[Z_i]T\,Z_i(z/2)Z_i(v)&\ge W(z)
+                      \qquad(.925\le v\le1).\label{ang}
+\end{align}
+With $P(z)=\sum p_i Z_i(z/2)$ and $\lambda_i=\min_{.925\le v\le1} Z_i(v)$,
+\begin{equation}\label{consts}
+ .959<p_0<.961,\qquad \lambda_i>0\quad(1\le i\le7),\qquad
+ \sum_{i=1}^7\frac{p_i^2}{b_i h_i\lambda_i^2}<46 ,
+\end{equation}
+where $h_i$ is the dimension of the degree-$i$ harmonics.
+
+\paragraph{Why the index set suffices.}
+Recall the reflection argument of [A, Section 5]. Start with an
+exceptional pair, meaning that its squared distance is not even.
+Move the first endpoint along a contact step by one or two steps.
+If the second step is present at least one of the resulting pairs
+is exceptional by the second difference. If absent, the step at
+the intermediate site is unpaired. When counting in reverse let
+the current pair be $0,y$, $d=|y|>D$, and let $s$ be the reversed step.
+Take $u=1/d$, $z=s\cdot y/d$. A previous origin $js$ has previous
+distance $d l_j$, whose square must exceed 14. For $j=1$ the
+condition $l_1^2\ge14u^2$ is the first rule above. For $j=2$,
+we know in addition that $s$ is an occupied site. Thus if
+$|s-y|^2<14$ it is even. A value at most ten is impossible, since
+\[
+       |2s-y|^2=2|s-y|^2+8-|y|^2 < 14 .
+\]
+This leaves only $|s-y|^2=12$, equivalently $1+2zu=8u^2$. The
+two exceptional squared distances in that case sum to 32. The two
+rules include all possible predecessors.
+
+\paragraph{Summation.}
+Use brackets for integration over pointed packings with a finite
+positive measure satisfying the change of origin inequality (5.1)
+of [A] with factor $\lambda$. The allowed change of origin still
+has length at most four. Let $S_*$ denote the left side of
+\eqref{bad} with the outer sum replaced by this integration at
+the distinguished center. By \eqref{shell}--\eqref{consts} the
+expense per unpaired step is at most $c=\lambda\cdot34\cdot6.7$,
+and the mean square angular estimate (4.5) of [A] now has factor
+$34\cdot46$ multiplying $\mathcal D$. Indeed use $T$ as majorant
+in \eqref{shell} for the first estimate, and for each harmonic
+square use Jensen's inequality at fixed cosine as in [A]. The
+incoming terms are covered by \eqref{trans}, so the argument
+of [A, Section 5.1] gives
+\begin{align*}
+ 4320p_0S_* &\le34\langle\delta\rangle+c\langle U\rangle
+             +\sqrt{34\cdot46\langle\mathcal D\rangle S_*}\\
+ &\le34\langle\delta\rangle+c\langle U\rangle+
+          .14\cdot4320 S_*+.65\langle\mathcal D\rangle .
+\end{align*}
+If $\delta<80$ then $cU\le .75\mu(U-A)$ by Lemma~\ref{graph}.
+Otherwise $cU\le .65\mu(U-A)+167c$. Use \eqref{account} and
+$.65+167c/(80\cdot4320)<.77$. In either case
+$cU+.65\mathcal D\le .77\cdot4320\delta$. Hence
+\[
+       S_*\le\frac{.77+34/4320}{.959-.14}\langle\delta\rangle
+               \le.96\langle\delta\rangle .
+\]
+This proves \eqref{bad} and the weighted version needed for stability.
+
+\section{The sign and the conclusion}
+
+For the additional interval $14<d^2<16$ we use $F(d)<0$.
+Here is a direct sign check in the notation of [A, Section 2].
+The vertical kernel $K(t)$ is negative. For $0<t\le1/2$ write
+$p=e^{-\pi/(4t)}$, $q=-ip$. Then
+$K(t)=-64it^6 C(-1/2+i/(4t))$. The bound for $C$ in [A] gives
+\[
+ \frac{iC}{p^3}\ge\frac{512}{175}
+      -\left(\frac{2048}{225}+6.3\right)(.208)^2-10^{-6}>0 .
+\]
+For $t\ge1/2$ put $p=e^{-\pi t}<.208$, $b=U+iV$ at $1/2+it$,
+$\alpha=\arg b$, $M=|b|^2$, as in [A]. It suffices to show
+\[
+ \left(\frac M{4V^2}-\frac1{10}\right)(V+U(\pi-\alpha))>V/12 .
+\]
+For $U\ge0$ this is immediate. Otherwise let $\beta=\pi-\alpha$
+so $0<\beta<\pi/2$ and put $z=\tan\beta$. The inequality reduces to
+\[
+    z-\arctan z-\frac{5z^3}{3(5+3z^2)}>0 .
+\]
+The expression vanishes at zero and its derivative is
+$4z^6/((1+z^2)(5+3z^2)^2)$. This proves the sign of $K$.
+Thus $F(d)$ has the sign of $\sin(\pi d^2/2)$ above squared radius
+four, proving the required inequality in the added interval.
+
+The same pair $F,G$ therefore suffices throughout, since only
+$F(d)\le H(d)$ is needed on exceptional pairs. Apply the density
+proof and stability argument of [A, Sections 5--6], replacing
+$.83,.17$ there by $.96,.04$. The hypothesis at zero tolerance
+is closed under local limits because the cutoff is strict.
+The count of contacts is still isolated from other short distances.
+If all contact deficits vanish, the weighted version of \eqref{bad}
+with exponentially decaying weights again gives evenness globally.
+The Fourier fields, classification and localization estimates in
+[A] are unchanged. This establishes Theorem~\ref{main}.
+
+\clearpage
+\section{Numerical checks}
+
+Run \code{verify.py} or \code{cross.py} here in addition to the
+corresponding check in the parent directory. The programs use the
+new \code{coefficients.json}. As before the first uses rational
+polynomials and Arb, the second only Python integers and fractions.
+The numerical search is optional.
+
+For \eqref{poly} the first verifier uses Bernstein coefficients
+on twelve subintervals of length $.1$, the other uses Sturm's theorem.
+For \eqref{radial} use the cubic Taylor lower bound at zero for
+$(1-v/2)^{13/2}$, valid by the sign of the fourth derivative. Thus
+in $B_R$ we can replace the integral by
+\[
+  2^{13/2} a^{17/2}\sum_{k=0}^3
+   \frac{\binom{13/2}k(-a/2)^k}{(15/2+k)(17/2+k)} .
+\]
+The first implementation encloses this expression in intervals
+of width $.0001$ in $d$ from $3.7416$ to $5.5$, allowing zero as
+a lower bound on an individual cap where needed. The other starts
+at $3.741$, uses intervals of width $.001$ and bounds $a$ below by
+its lesser endpoint value since the only interior critical point
+of the unclipped expression is a maximum. The integral with the
+cubic lower bound increases with $a$ on this range. Square roots
+are bounded by integer floor roots, and lower bounds for the
+positive exponential use Taylor sums. The two calculations also
+check the scalar comparisons.
+
+For \eqref{trans} the primary implementation follows [A, Section 7]
+on $0\le u\le.26727$, extending slightly past $1/\sqrt{14}$.
+On $[L,R]\times[v,y]$ the first condition is impossible if
+$1+2Rv-10v^2<0$. Equality to $8u^2$ in the second condition
+is impossible if $1+2Rv-8v^2<0$ or $1+2Ly-8y^2>0$. These follow
+by concavity and the value one at zero. The test for
+$l_2^2\ge14u^2$ uses convexity of $1+4Ru+2u^2$ and the endpoints.
+In bounding $t_j$ above at the upper corner first increase $z$
+to $R$ at fixed $u$. Its derivative has the sign of $1+jzu$,
+which is nonnegative wherever the term is included and remains
+so during this increase. Then increase $u$, using $4-R^2\ge0$
+in the derivative. The rest of the comparison is as before, with
+$14v^2$ replacing $16v^2$ as a lower bound for $l_j^2$ on the
+part where it occurs. There are 3556 final rectangles. The
+independent fixed-point check uses direct interval evaluation
+on 6971 final rectangles. For \eqref{ang} the two checks use
+19 Bernstein rectangles and 22 univariate Sturm tests, respectively.
+\end{document}

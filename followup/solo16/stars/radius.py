@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import sys
 
-R2 = 26
+R2 = 24
 CORE = (6, 8)
 STRIP = (6, 8, 10, 12)
 RADII = range(4, R2 + 1, 2)
@@ -106,8 +106,8 @@ def directional(a, b, d, H):
         B = i * i * a + 2 * i * j * (a - b + d) + 4 * j * j * d
         if B > 0 and 10**6 * val**2 <= 1037**2 * B:
             if all(10**6 * (i * m + j * n) ** 2 <= 1037**2 * B for m, n in H):
-                return True
-    return False
+                return (i, j)
+    return None
 
 
 def moments(a, b, d):
@@ -174,18 +174,22 @@ def separates(a, b, d, H, c):
     )
 
 
-def eight(t, H, c):
-    """The count at |n|=3 is divisible by eight when |n|<=3 on odd lines."""
-    assert len(c) <= 16 and all(type(x) is int for x in c)
+def eight(a, b, d, H):
+    """If the odd lines with |n|>=3 form a sufficiently small cap, mark."""
     if any(n % 2 and abs(n) > 3 for m, n in H):
         return False
-    if not all(dot(c, basis(m, n)) >= 0 for m, n in H):
+    # Orient every such line with n=+3.
+    low = min(-m * (n // 3) for m, n in H if abs(n) == 3)
+    p = a - b + d
+    det = 4 * a * d - p * p
+    if low < 0 or det <= 0 or p < 0:
         return False
-    g = min(dot(c, basis(m, n)) for m, n in H if abs(n) == 3)
-    return g > 0 and dot(c, moments(*t)) < 8 * g
+    return 4 * (9 * a + 6 * p * low + 4 * d * low**2) > 9 * det
 
 
-def prove(cuts, verbose=True):
+def prove(cuts, verbose=True, transcript=None):
+    if transcript is None:
+        transcript = []
     marked = {(a, b, d) for a in RADII for b in RADII for d in (0, 4)}
     ruled_out = set()
     tally = Counter()
@@ -207,20 +211,11 @@ def prove(cuts, verbose=True):
                 if all(n % 2 == 0 or abs(n) <= 1 for m, n in H):
                     marked.add(t)
                     tally["strip"] += 1
-                elif t in cuts and eight(t, H, cuts[t]):
+                    transcript.append(["strip", *t])
+                elif eight(*t, H):
                     marked.add(t)
                     tally["congruence"] += 1
-                    if verbose:
-                        print(
-                            "Mark",
-                            *t,
-                            "options",
-                            len(H),
-                            "moment sum",
-                            dot(cuts[t], moments(*t)),
-                            "minimum price",
-                            min(dot(cuts[t], basis(m, n)) for m, n in H if abs(n) == 3),
-                        )
+                    transcript.append(["cap", *t])
         for t in odds:
             k = key(*t)
             if k in ruled_out:
@@ -229,12 +224,15 @@ def prove(cuts, verbose=True):
             if seen.get(t) == len(H):
                 continue
             seen[t] = len(H)
-            if directional(*t, H):
+            ij = directional(*t, H)
+            if ij:
+                transcript.append(["direction", *t, *ij])
                 ruled_out.add(k)
                 tally["direction"] += 1
             elif t in cuts and separates(*t, H, cuts[t]):
                 ruled_out.add(k)
                 tally["polynomial"] += 1
+                transcript.append(["poly", *t])
                 if verbose:
                     print("Cut", *t, "options", len(H), "moment sum", dot(cuts[t], moments(*t)))
         if goals <= ruled_out or before == (len(ruled_out), len(marked)):
@@ -246,6 +244,9 @@ def prove(cuts, verbose=True):
 if __name__ == "__main__":
     data = json.loads(Path(__file__).with_name("cuts.json").read_text())
     cuts = {(a, b, d): c for a, b, d, c in data}
-    if not prove(cuts):
+    transcript = []
+    if not prove(cuts, transcript=transcript):
         sys.exit("inconclusive")
+    if sys.argv[1:] == ["--emit"]:
+        print("[\n  " + ",\n  ".join(map(json.dumps, transcript)) + "\n]", file=sys.stderr)
     print("PASS. Squared radius", R2, "gives an even lattice on the core.")

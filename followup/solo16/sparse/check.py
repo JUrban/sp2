@@ -39,7 +39,17 @@ from partner_check import X, Poly, cheb, comb, fac, interval, ray, radial
 from tests16 import profile
 
 
+def split_ray(p):
+    return interval(p, 0, Q(1, 16)) + ray(p(Q(1, 16) + X))
+
+
 class Shift(Extend):
+    order = 16
+
+    def fixed(self, P, d):
+        self.L = 2**42
+        return Functional.fixed(self, P, d)
+
     def score(self, obj):
         # J alone is used outside the short interval. The frequency test
         # concerns f=(P+M)/2 and g=(P-M)/2, not J.
@@ -64,14 +74,14 @@ class Shift(Extend):
         print(
             "Long rays",
             ray(-self.f(2 + self.tau + X)),
-            ray((self.f - self.plus)(2 + X)),
-            ray((self.f - self.minus)(2 + X)),
+            split_ray((self.f - self.plus)(2 + X)),
+            split_ray((self.f - self.minus)(2 + X)),
         )
         require(self.plusF(0) + self.minusF(0) > 0)
         print(
             "Frequency rays",
-            ray((self.plusF + self.minusF)(X)),
-            ray((self.plusF - self.minusF)(LO**2 * self.gap / 16 + X)),
+            ray((self.plusF + self.minusF)(11 * X)),
+            ray((self.plusF - self.minusF)(LO**2 * self.gap / 16 + 11 * X)),
         )
         V = [v * (2 - X) for v in cheb(2 * X - 3, self.k)]
         D = sum(a * v for a, v in zip(self.G[0][0][1:], V))
@@ -115,5 +125,5 @@ def run(label):
 
 
 if __name__ == "__main__":
-    for s in sys.argv[1:] or list("nrezk"):
+    for s in sys.argv[1:] or list("nrezh"):
         run(s)

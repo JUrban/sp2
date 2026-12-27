@@ -244,5 +244,5 @@ def check(label):
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or list("nrezk"):
+    for name in sys.argv[1:] or list("nrezh"):
         check(name)

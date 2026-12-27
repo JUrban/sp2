@@ -85,10 +85,11 @@ def joint():
 
 
 def count():
-    C1, C2 = json.loads(Path(__file__).with_name("caps.json").read_text())
+    C1, C2, C3 = json.loads(Path(__file__).with_name("caps.json").read_text())
     for col, d, hi, pts, m in [
         (C1, 16, Q(1, 6), [Q(i, 6) for i in [2, 3, 4]], 132000),
         (C2, 15, -Q(1, 3), [Q(i, 15) for i in [-1, 3, 7]], 2300),
+        (C3, 15, Q(3, 23), [Q(i, 23) for i in [7, 11, 15]], 55000),
     ]:
         assert col[0] == 10000 and min(col) >= 0
         f = sum(a * b for a, b in zip(col, basis(1, len(col) - 1, d)))

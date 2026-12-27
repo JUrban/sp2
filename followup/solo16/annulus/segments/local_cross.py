@@ -72,10 +72,11 @@ def shell():
 
 
 def cap():
-    a, b = json.loads(Path(__file__).with_name("caps.json").read_text())
+    a, b, c = json.loads(Path(__file__).with_name("caps.json").read_text())
     for d, r, m, u, pts in [
         (16, a, 132000, R(1, 6), [R(1, 3), R(1, 2), R(2, 3)]),
         (15, b, 2300, -R(1, 3), [R(i, 15) for i in [-1, 3, 7]]),
+        (15, c, 55000, R(3, 23), [R(i, 23) for i in [7, 11, 15]]),
     ]:
         f = plus(*(scale(v, zonal(d, j, 1)) for j, v in enumerate(r)))
         sign(scale(-1, f), -1, u, True)

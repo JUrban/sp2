@@ -15,8 +15,10 @@ def zonal(t, k, n):
 
 def cap(s, k, n):
     t = np.r_[np.linspace(-1, 1 - 5 / s, 20001), 1 - np.arange(2, 5) / s]
-    if n == 15:
+    if n == 15 and k == 7:
         t = np.r_[np.linspace(-1, -1 / 3, 20001), [-1 / 15, 3 / 15, 7 / 15]]
+    if n == 15 and k == 16:
+        t = np.r_[np.linspace(-1, 3 / 23, 20001), [7 / 23, 11 / 23, 15 / 23]]
     M = zonal(t, k, n)[:, 1:]
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -35,4 +37,4 @@ def cap(s, k, n):
 
 
 if __name__ == "__main__":
-    print(json.dumps([cap(6, 16, 16), cap(6, 7, 15)]))
+    print(json.dumps([cap(6, 16, 16), cap(6, 7, 15), cap(6, 16, 15)]))

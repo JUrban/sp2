@@ -175,6 +175,43 @@ def four():
     print("Radius four boundary inequalities and binary counts pass.")
 
 
+def volume():
+    """Verify the pattern lists and comparisons in Section 12."""
+
+    def patterns(total, length, values):
+        if not total:
+            return {()} if not length or 0 in values else set()
+        if total < 0 or not length or not values:
+            return set()
+        out = set()
+        for i, k in enumerate(values):
+            if k * k > total:
+                continue
+            for z in patterns(total - k * k, length - 1, values[i:]):
+                out.add(((k,) if k else ()) + z)
+        return out
+
+    # In D16+ a center has no weight-two residue in the integral part.
+    vals = patterns(10, 16, (3, 2, 1, 0))
+    assert {u for u in vals if sum(v % 2 for v in u) != 2} == {(1,) * 10, (2,) + (1,) * 6}
+    assert patterns(40, 16, (5, 3, 1)) == {(5,) + (1,) * 15, (3,) * 3 + (1,) * 13}
+    # The maxima of the two piecewise linear estimates occur at endpoints
+    # or intersections of the respective affine expressions.
+    for lines in (((2, 6), (6, -2)), ((3, 4), (F(11, 2), -1))):
+        (a, b), (c, d) = lines
+        t = F(c - a, b - d)
+        assert max(min(a + b * x, c + d * x) for x in (0, t, 1)) == 5
+    assert patterns(6, 8, (2, 1, 0)) == {(2, 1, 1), (1,) * 6}
+    assert patterns(24, 8, (3, 1)) == {(3, 3) + (1,) * 6}
+    assert patterns(8, 7, (2, 1, 0)) == {(2, 2), (2, 1, 1, 1, 1)}
+    assert patterns(3, 7, (1, 0)) == {(1, 1, 1)}
+    assert 77 < 9**2
+    # Volumes and mean squared radius.
+    assert 1 + F(480, 32) == 16
+    assert all(r**8 * (1 - F(16, 18) * r / 2) == w for r, w in [(1, F(5, 9)), (2, F(256, 9))])
+    print("Volume weights and bisector arithmetic pass.")
+
+
 def patch():
     c = F(1037, 1000)
     b = F(1, 8)
@@ -197,4 +234,5 @@ if __name__ == "__main__":
     strips()
     fourteen()
     four()
+    volume()
     patch()

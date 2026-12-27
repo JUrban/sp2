@@ -8,6 +8,9 @@ from math import comb
 from flint import fmpq as Q, fmpq_poly as P, arb as A, arb_poly as AP, ctx
 
 root = Path(__file__).resolve().parent
+wide = __name__ == "__main__" and sys.argv[1:] == ["--wide"]
+if wide:
+    root = root.parent / "wide"
 sys.path.insert(0, str(root.parent / "twelve"))
 from flow import g, controls, x
 import fourier as ft
@@ -132,7 +135,7 @@ def certify(a, b):
             err = sum(z * q[i] ** 2 for i, z in wt.items())
             cost = q[0] / rad
             dif = q[0] - price - err / (24 * 4320 * rad)
-            assert cost < 2800, (j, k, cost)
+            assert cost < (2200 if wide else 2800), (j, k, cost)
             assert dif > 0, (j, k, dif, q[0], price, err / (24 * 4320 * rad))
             slack = slack.min((dif / H(s)).lower())
             large = large.max(cost.upper())

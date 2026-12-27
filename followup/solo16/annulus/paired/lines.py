@@ -6,8 +6,12 @@ from itertools import product
 from pathlib import Path
 from math import comb
 import json
+import sys
 
 root = Path(__file__).resolve().parent
+wide = __name__ == "__main__" and sys.argv[1:] == ["--wide"]
+if wide:
+    root = root.parent / "wide"
 r = json.loads((root / "lines.json").read_text())
 N = r["n"]
 data = r["rows"]

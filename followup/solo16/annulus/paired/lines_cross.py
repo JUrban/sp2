@@ -10,6 +10,9 @@ from collections import Counter
 import json, sys
 
 root = Path(__file__).resolve().parent
+wide = __name__ == "__main__" and sys.argv[1:] == ["--wide"]
+if wide:
+    root = root.parent / "wide"
 sys.path.insert(0, str(root.parent / "twelve"))
 from scalar import F, H, B, up
 
@@ -49,7 +52,7 @@ def value(a, b, j, L):
     return a + j * b + 4 * j * j * L
 
 
-def upper(pts, ids, L):
+def upper(pts, ids, L, table=table):
     # Expand the exact sum as p(delta_b) + delta_a q(delta_b).
     x0, y0 = pts[0]
     den = L * (8 * L) ** 6

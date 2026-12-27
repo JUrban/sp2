@@ -165,6 +165,22 @@ the open ball of radius $\sqrt8$. These extensions are pairwise
 incongruent even allowing translations.
 \end{theorem}
 
+\begin{theorem}\label{pures}
+In Construction E one can fix all 3840 mixed contacts so that
+the $270^2$ choices for the pure contacts give 4489 stars up to
+congruence. Exactly 256 of these classes can occur in a packing
+with all centers full. In fixed coordinates the extension counts
+for these 256 stars are
+\[
+\begin{array}{c|rrr}
+\text{extensions}&1&2&16\\\hline
+\text{stars}&210&45&1 .
+\end{array}
+\]
+Every other choice forces a center that is not full within
+distance six of the central site.
+\end{theorem}
+
 Only the large count in Theorem~\ref{nonextend} imports exhaustive classifications
 \cite{SQS,OP,OPP}. For comparison, Takhanov \cite{Tak} counts
 $4\,072\,728\,621$ isometry classes in a family of infinitesimally
@@ -869,10 +885,9 @@ product one with some signed frame root by integrality and spanning.
 Their difference is a root. By connectedness within each component,
 all vacancies have 32 occupied neighbors.
 
-The doubled roots give a full lattice of periods. Counting
+The doubled roots give a period lattice. Counting
 occupied--vacant edges per period gives the occupied fraction
-$32/(480+32)=1/16$ in $M$. It has covolume one, proving
-Theorem~\ref{global}.\hfill$\square$
+$32/(480+32)=1/16$ in $M$. It has covolume one, proving Theorem~\ref{global}.\hfill$\square$
 \section{Which stars can extend?}\label{extension}
 
 Suppose the star at zero is given by Construction D and generates
@@ -1381,6 +1396,143 @@ $g(0)$ and the four basis values. Only $f$ the identity in the
 first test succeeds. The script \texttt{switch.py} also checks
 the binary span by successive addition and verifies all sixteen
 arrays directly.
+\section{Fixing 3840 contacts and testing the rest}\label{puresec}
+
+Use the permutation $\pi$ and notation of Section~\ref{algorithm}.
+Fix the mixed contacts to be all pairs of roots in classes
+\[
+                H_i\times H_{\pi(i)}\qquad (i\ne0).
+\]
+Write $X=\{(x,0)\}$ in each factor. We vary the two totally
+singular four-spaces $U,U'$ that prescribe the pure contacts.
+
+\subsection{The choice of ambient lattice and the orbit count}
+
+Every star in this family generates $M=\E\oplus\E$. As before,
+the pure contacts generate both copies of $2\E$. Differences of
+mixed contacts, keeping the second root fixed, give all classes
+$(x,0)$ with $x\cdot i=0$ on the first side for each $i\ne0$.
+This gives all of $X$ on that side and likewise on the other side.
+Modulo these two copies of $X$ we have the graph of $\pi$, which
+spans. Thus any extension must use this same $M$, by Theorem~\ref{global}
+and unimodularity.
+
+Let $W$ denote the projection of $U$ onto the second four coordinates
+of $V$, of dimension $k$. We have
+\[
+           U\cap X=\{(x,0):x\in W^\perp\},
+\]
+by polarity and dimension. For each $t\in W$ the set of possible $x$
+in $(x,t)\in U$ is a coset of $W^\perp$. Equivalently, on $W$ we are
+given the bilinear form taking $(t,s)$ to $x\cdot s$. This is
+well-defined and alternating since $x\cdot t=0$. Conversely every
+alternating form gives one such $U$ by this prescription. Hence the
+counts are
+\[
+\begin{array}{c|rrrrr|r}
+ k&0&1&2&3&4&\text{total}\\\hline
+ W&1&15&35&15&1&67\\
+ U&1&15&70&120&64&270 .
+\end{array}
+\]
+Here the number of two-spaces is $15\cdot14/(3\cdot2)$ and a
+$k$-space has $2^{\binom{k}{2}}$ alternating forms.
+
+We claim that the ordered pair $(W,W')$ is a complete invariant
+for congruence of these stars. An isometry fixes zero by antipodality,
+and acts on $M$ by two factor isometries, possibly with an exchange.
+On nonsingular indices the mixed relation is the disjoint union of
+fifteen complete bipartite graphs on eight plus eight vertices.
+Differences within their parts span $X$ in each factor, so the
+induced maps preserve the copies of $X$ up to the possible exchange.
+On the quotients by $X$ the graph check for $\pi$ forces the identity
+without exchange. This proves invariance.
+
+Conversely, an alternating form on $W$ extends to the full four-space
+by extending a basis. For its matrix $A$, the shear
+$(x,t)\mapsto(x+At,t)$ preserves every $H_i$ and adds the
+restricted form to the form of $U$. These shears lift to isometries
+of $\E$. Indeed it suffices to realize $A=rs^{\mathsf T}+sr^{\mathsf T}$
+for distinct basis vectors $r,s$. Regard them as elements of $X$.
+Choose $h=(z,t)$ with $t\ne0$ orthogonal to $r,s$ in four coordinates
+and $z\cdot t=1$. The four classes
+$h,h+r,h+s,h+r+s$ are nonsingular and pairwise polar-orthogonal.
+For each such $v$ reflection in a representing root reduces to
+$u\mapsto u+B(u,v)v$ with $B$ the polar form. Their product adds
+$r B(u,s)+s B(u,r)$ by expansion. This is the required shear.
+Applying the shears independently proves the claim. There are exactly
+$67^2=4489$ congruence classes.
+
+\subsection{An obstruction seen in the nonsingular columns}
+
+At any column in $H_{\pi(i)}$ the two candidate singular halves
+are $D_i$ and $B_i$. The one disjoint from $U$ is forced by
+Lemma~\ref{halfrow}. If $i\in W$, $D_i$ meets $U$ and $B_i$ is
+forced. Otherwise $D_i$ is forced.
+If $k\ge2$ choose $0\ne i\in W$. At most $2^{4-k}\le4$ of the
+eight indices of $D_i$ belong to $U$. A row at an index in
+$D_i\sm U$ has no nonsingular entries, since the only candidate
+half containing it was just ruled out. But such a row misses zero,
+and an affine totally singular four-space missing zero has exactly
+eight nonsingular entries. This contradiction proves $k\le1$,
+and similarly $k'\le1$.
+
+There are sixteen possible choices on each side. Label $U=X$ by
+$a=0$ and the other choices by the single nonzero $a\in W$.
+For $a\ne0$, $U=(X\sm B_a)\cup D_a$. Label the second choice by $b$.
+For $i\ne0$ put
+\[
+       P_i=\begin{cases}D_i&i\ne a,\\ B_i&i=a,\end{cases}
+       \qquad Q_i=(D_i\cup B_i)\sm P_i .
+\]
+Then $L_0=U$ and $L_i=H_i\cup P_i$ give a partition of $V$ into
+affine totally singular four-spaces. Use primes for the second
+partition with parameter $b$. Occupying the rectangles
+$L_i\times L'_{\pi(i)}$ gives a full packing realizing the chosen
+star by Section~\ref{patchsec}. This proves the extension criterion,
+with $16^2=256$ compatible classes, each represented by just one of
+the original choices. The radius assertion for the rest follows
+from Theorem~\ref{patch}.
+
+\subsection{Counting the possible completions}
+
+For $i\ne0$ let $j=\pi(i)$. Rows at $P_i$ must complete their
+nonsingular entries $H_j$ with either $P'_j$ or $Q'_j$. Similarly
+the columns at $P'_j$ choose $P_i$ or $Q_i$. The intersection
+$P_i\times P'_j$ forces a common decision for all these rows
+and columns. Say that $i$ changes if the second option is used.
+
+If $b\notin\{0,j\}$ then $Q'_j=B_j$ meets $P'_b=B_b$ in four indices.
+Changing $i$ would require a column there to contain all of $P_i$.
+Its two possible singular halves are $D_h,B_h$ for
+$h=\pi^{-1}(b)\ne i$. Neither contains $P_i$ since all these
+sets have size eight and the sets for distinct labels differ.
+The analogous row argument shows that a change requires
+\[
+                 a\in\{0,i\},\qquad b\in\{0,\pi(i)\}.
+\]
+Conversely, for each such label reverse occupancy of
+$(P_i\cup Q_i)\times(P'_j\cup Q'_j)$ in the partition array.
+Here $Q_i\subset U$ and $Q'_j\subset U'$. The rows at $P_i$
+now have entries $H_j\cup Q'_j$ and those at $Q_i$ have
+$(U'\sm Q'_j)\cup P'_j$, the other pure space with parameter
+zero or $j$. These are valid flats, and so are the columns.
+No nonsingular or zero index is changed.
+
+More than one label is eligible only when $a=b=0$ and in that
+case simultaneous changes were excluded in Section~\ref{algorithm}.
+Once these choices are made all remaining entries are forced by
+the linear span argument there. The zero pair therefore gives
+sixteen completions. Exactly one label is eligible for the
+$15+15+15$ pairs with one nonzero entry or two matching nonzero
+entries. The remaining $15\cdot14$ pairs admit no change. This
+proves Theorem~\ref{pures}.\hfill$\square$
+
+The script \texttt{pure.py} independently generates all totally
+singular four-spaces by adjoining mutually polar-orthogonal singular
+vectors. It checks the forced nonsingular columns and rows, the
+intersection tests for changes and all $210+2\cdot45+16=316$
+resulting arrays.
 \begin{thebibliography}{9}
 \bibitem{SQS} P. Kaski, P. R. J. \"Osterg{\aa}rd and O. Pottonen,
 \emph{The Steiner quadruple systems of order 16}, J. Combin. Theory

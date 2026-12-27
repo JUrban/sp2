@@ -19,3 +19,5 @@ The earlier [notes](plan.md) describe the path to the angular argument. The draf
 ## Correction, 27 December 2026
 
 Use the revised draft. The first PDF had a sign error in the formula for incoming weights in the reflection argument. For a reversed step $s$ at the current origin and $z=s\cdot y/|y|$, the previous origin $js$ has distance $|y-js|$ with square $|y|^2-2jz|y|+4j^2$. The new coefficients and both checkers use this formula, with a tighter radial estimate. The statement of the density bound and the factor 0.83 are unchanged. The additional script `coordinates.py` tests the geometry on actual vectors numerically and is separate from the rigorous checks.
+
+The later [four-distance paper](twelve/twelve.pdf) combines the contact estimates with a signed reflection argument to give a candidate sharp density bound with squared cutoff 12.

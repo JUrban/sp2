@@ -1,6 +1,6 @@
 # Two short shells in dimension sixteen
 
-Read [six.pdf](six.pdf) for a candidate proof. The hypothesis on the centers of unit balls is that every squared distance below 12 between distinct centers belongs to {4,6,8,10}. The bound is sharp for the average linear combination of shell counts at squared distances four and six. This leaves long distances uncontrolled.
+Read [six.pdf](six.pdf) for a candidate proof. The hypothesis on the centers of unit balls is that every squared distance below 12 between distinct centers belongs to {4,6,8,10}. The bound is sharp for the average linear combination of shell counts at squared distances four and six. The argument in this note treats just the first two shells.
 
 The proof uses the elementary frame argument of [ten.pdf](../ten/ten.pdf). The examples in [layers.pdf](../../layers/layers.pdf) are optional background.
 
@@ -17,3 +17,5 @@ The first two files cover the complete contact set and remaining cases respectiv
 The numerical search with affine reconstruction is optional. It uses python-flint, NumPy, SciPy and CVXPY. Run `python search.py` for one numerical solve. The final output line of `search.log` is the input table. Different solver versions can affect the search.
 
 The earlier [notes](full.md) and logs preserve the development of the argument.
+
+The later [four-distance paper](../twelve/twelve.pdf) combines the contact estimates with a signed reflection argument to give a candidate sharp density bound with squared cutoff 12.

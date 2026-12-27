@@ -2,6 +2,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[Finite volume at radius $\sqrt3$](volume/volume.pdf)** · [Source and checks](volume/README.md). Every center can simultaneously receive a disjoint region of volume 10.4800094644878 within this radius. Larger matching neighborhoods allow the sharp weight 16. The resulting unrestricted upper density bound is the same as the starting one.
+
 The question is whether every set of centers in $\mathbb R^{16}$ with mutual distances at least two has upper number density at most $1/16$. For unit balls this would give occupied fraction $\pi^8/(16\cdot8!)$. The earlier [lattice draft](../solo16/single/single.pdf) uses closure under addition. For arbitrary packings the starting upper bound is [0.022455192541221](../solo16/universal/README.md).
 
 ## Initial priorities

@@ -35,3 +35,19 @@ A stronger test lets both input vectors contribute their heights. For a harmonic
 \]
 Both are unchanged by reversal. Their Gram entries for two inputs are of degree at most two in the heights at fixed lengths and mutual angle. The sum over a triangle is a quadratic in two heights, since the signed vectors sum to zero. Maximize it on the hexagon, possibly degenerate,
 $|a|\le H_x,\ |b|\le H_y,\ |a+b|\le H_z$ given by the three height bounds. By homogeneity of the nonconstant part, one needs just the origin and the edge maxima. The univariate maxima on each edge take only the endpoints and possibly one critical point. These observations can be tested before building a rigorous multivariable sign verifier.
+## First experiment
+
+The centering step was also considered in the earlier [folded-lattice work](../../solo16/translates/plan.md). The search here combines the different threshold in each parity, separate radial functions, the varying heights above and the common height relation on triangles. It uses a second degree and the degree zero components evaluated on the axis. At a long line we can discard the nonpositive axial contribution. In the triangle calculation only the Gram terms then need the heights.
+
+The [script](tied.py) is exploratory. The [scanner](mark.cc) supplies candidate constraints. It uses the quadratic maximization in the heights at the given lengths, while the length variables are sampled and refined numerically. Use Python with NumPy, SciPy, CVXPY and CVXOPT, and run in this directory.
+
+~~~sh
+base=$(cd ../../solo16 && pwd)
+export PYTHONPATH=$base:$base/universal/search
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+g++ -O3 -march=native -ffast-math -fPIC -shared mark.cc -o mark.so
+COL=1 AX=1 E=1 DENSE=32 IT=12 python -B tied.py .003364 59 6 6 first
+COL=1 AX=1 E=1 DENSE=32 IT=14 INIT=first python -B tied.py .003364 59 6 6 second
+~~~
+
+Starting without saved cuts, the first twelve fits ended at 0.0143431 with remaining positive residuals. After eight more rounds adding constraints the objective reached 0.0147168, already above the target 0.0147081644. Other starts at $\beta=.02,.10,.35$ also overshot. Neither a proof of optimality nor an obstruction to better auxiliary functions follows from these experiments.

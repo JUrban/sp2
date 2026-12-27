@@ -8,7 +8,7 @@ import json
 
 D = json.loads(Path(__file__).with_name("marked.json").read_text())
 assert D["n"] == 3 and D["d"] == 6 and D["denom"] == 10**14
-assert D["target"] == 216093000 and D["price"] == 1000
+assert D["target"] == 216124000 and D["price"] == 1000
 A = D["M"]
 V = D["V"]
 K = D["denom"]
@@ -23,9 +23,9 @@ def schur(w, n):
 
 
 assert len(A) == 7
-schur([[216093 * K // 100] + V] + [[v] + row for v, row in zip(V, A[0])], 8)
+schur([[216124 * K // 100] + V] + [[v] + row for v, row in zip(V, A[0])], 9)
 for i in range(1, 7):
-    schur(A[i], 7 - i % 2)
+    schur(A[i], 8 - i % 2)
 
 # A polynomial dictionary is indexed by powers of the two arguments.
 one = {(0, 0): F(1)}
@@ -57,8 +57,9 @@ def mul(*args):
 
 def feature(p, a, j):
     if a >= 0:
-        return [one if i == a else {} for i in range(j % 2, 7)]
+        return [one if i == a else {} for i in range(j % 2, 8)]
     group = [
+        {},
         {},
         {},
         {},
@@ -147,21 +148,22 @@ def test(poly):
 
 def main():
     pieces = 0
-    for a in range(-1, 4):
+    for a in range(-1, 5):
         pieces += test(negative(a, a, 4))
-    for a, b in combinations_with_replacement(range(-1, 4), 2):
+    for a, b in combinations_with_replacement(range(-1, 5), 2):
         for d in range(-2, 3):
             if a == -1 and b == 3 and abs(d) == 2:
                 continue
-            if a == b == 3 and d == -2:
-                assert d - F(9, 8) < -(4 - F(9, 8))
+            if a == -1 and b == 4 and d:
+                continue
+            if a >= 0 and (d - F(a * b, 8)) ** 2 > (4 - F(a * a, 8)) * (4 - F(b * b, 8)):
                 continue
             pieces += test(negative(a, b, d))
     print("Explicit harmonic formula and Schur complements passed")
     print("Positive coefficients on", pieces, "substitution domains")
     for N in range(2161):
-        a = 216093 - 100 * N
-        assert a <= (93 if N == 2160 else 193 * (2160 - N))
+        a = 216124 - 100 * N
+        assert a <= (124 if N == 2160 else 224 * (2160 - N))
 
 
 if __name__ == "__main__":

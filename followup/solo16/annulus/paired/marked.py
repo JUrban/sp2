@@ -11,7 +11,7 @@ scale = rec["denom"]
 assert scale == 10**14 and rec["d"] == 6 and rec["n"] == 3
 price = Q(rec["price"], 10**5)
 total = Q(rec["target"], 10**5)
-assert price == Q(1, 100) and total == Q(216093, 100)
+assert price == Q(1, 100) and total == Q(216124, 100)
 M = [Matrix(m) / scale for m in rec["M"]]
 c = Matrix([rec["V"]]) / scale
 
@@ -23,11 +23,11 @@ def positive(A, n):
 
 
 def test_psd():
-    assert len(M) == 7 and c.ncols() == 7
-    H = Matrix([[total] + c.tolist()[0]] + [[c[0, i]] + M[0].tolist()[i] for i in range(7)])
-    positive(H, 8)
+    assert len(M) == 7 and c.ncols() == 8
+    H = Matrix([[total] + c.tolist()[0]] + [[c[0, i]] + M[0].tolist()[i] for i in range(8)])
+    positive(H, 9)
     for j in range(1, 7):
-        positive(M[j], 7 - j % 2)
+        positive(M[j], 8 - j % 2)
     print("Seven positive definite matrices including the augmented constant block")
 
 
@@ -35,9 +35,9 @@ def test_psd():
 def values(a, j, bad):
     r = j % 2
     if not bad:
-        return Matrix([[Q(i == a) for i in range(r, 7)]])
+        return Matrix([[Q(i == a) for i in range(r, 8)]])
     t = 2 * a * a - 1
-    return Matrix([[Q(0)] * (4 - r) + [a**r * v for v in [1, t, 2 * t * t - 1]]])
+    return Matrix([[Q(0)] * (5 - r) + [a**r * v for v in [1, t, 2 * t * t - 1]]])
 
 
 def L(a, b, t, ma, mb):
@@ -103,26 +103,26 @@ def check():
     test_psd()
     boxes = sign(lambda x: diag(x, 1), 20)
     singles = 0
-    for a0 in range(4):
+    for a0 in range(5):
         a = Q(a0)
         assert diag(a, 0) > 0
         for t in range(-2, 3):
-            for b0 in range(a0, 4):
+            for b0 in range(a0, 5):
                 b = Q(b0)
                 if (8 * t - a * b) ** 2 > (32 - a * a) * (32 - b * b):
                     continue
                 assert L(a, b, t, 0, 0) < 0
                 singles += 1
-            if a0 == 3 and abs(t) == 2:
+            if (a0 == 3 and abs(t) == 2) or (a0 == 4 and t):
                 continue
             boxes += sign(lambda x: -L(a, x, t, 0, 1), 10)
     for t in range(-2, 3):
         boxes += sign(lambda a, b: -L(a, b, t, 1, 1), 10, 2)
-    assert total - 2160 < 100 * price
-    assert total - 2159 <= 193 * price and 193 * price > 1
-    print(singles, "isolated off-diagonal signs and 4 diagonal signs")
+    assert total - 2160 < 125 * price
+    assert total - 2159 <= 224 * price and 224 * price > 1
+    print(singles, "isolated off-diagonal signs and 5 diagonal signs")
     print("Marked terms checked in", boxes, "Bernstein boxes")
-    print("At most 193 marked lines per missing line when at least one is missing")
+    print("At most 224 marked lines per missing line when at least one is missing")
 
 
 if __name__ == "__main__":

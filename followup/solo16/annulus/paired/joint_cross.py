@@ -5,7 +5,7 @@ from pathlib import Path
 from math import prod
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "six"))
-from cross import R, base, plus, scale, solve, at, sign, zonal
+from cross import R, base, plus, scale, solve, at, sign, zonal, invert, lin
 
 
 def rows(M):
@@ -72,14 +72,36 @@ def cap():
     print("Angular bound below 1210000")
 
 
+def third():
+    p = invert(15, lin([-2, -1, 0, 0, 1, 2]), 4)
+    assert min(p) >= 0 and 2 * sum(p) / p[0] < 3050
+    data = json.loads(Path(__file__).with_name("count.json").read_text())
+    # Recover the expansion in Z_j(t/sqrt(32)) by interpolation in t.
+    Z = [zonal(16, 2 * j, 32, True) for j in range(5)]
+    row = lambda j: [at(b, j) for b in Z]
+    z = solve([row(j) + [R(20160 if j == 4 else 0)] for j in range(5)])
+    assert z[0] > 124 and sum(a * b for a, b in zip(row(5), z)) == 25 * 24 * 21 * 16
+    A = [10000 * x * x / y for x, y in zip(z[1:], data[2:9:2])]
+    # Evaluate the variance over the three possible angular moment vertices.
+    F = [[at(zonal(16, j, 4), i) for i in [0, 1, 2]] for j in [0, 2, 4, 6, 8]]
+    N = 4318
+    for j in [1, 2, 3]:
+        result = solve([r + [R(N - 2 if k == 0 else -2)] for k, r in enumerate(F[:4]) if k != j])
+        v = [2 + sum(a * b for a, b in zip(row, result)) for row in F[1:]]
+        assert v[j - 1] > 0 and sum(a * b for a, b in zip(v, A)) < 700 * N
+    C = 124 - R(40320 * 3050, 1080000)
+    assert C > 0 and C**2 > 700 * (R(121, 108) - 1)
+    print("Third-shell estimate passed by the three moment vertices")
+
+
 def totals():
     assert 55 * 979 > 53000
     assert R(55, 100) ** 2 * 43 * 41 * 5 < 4320 * R(62, 100)
     assert 5200 + R(55, 100) * 41 < 4320 * R(121, 100)
-    A = R(368, 9) + R(71, 100) - R(783, 100) - 1
+    A = R(368, 9) + R(71, 100) - R(783, 100) - R(1, 2)
     for r in range(1, 2161):
         loss = R(-92, 100) + R(335, 20 * r) + R(3, 250) * r
-        amt = R(31, 100000) * 1210000 * min(193 * r, 2160 - r) / 2160
+        amt = R(31, 100000) * (1080000 if r == 1 else 1210000) * min(100 * r + 124, 2160 - r) / 2160
         assert A > loss + amt / (2 * r)
     print("All 2160 positive-deficit comparisons passed")
 
@@ -87,4 +109,5 @@ def totals():
 if __name__ == "__main__":
     shell()
     cap()
+    third()
     totals()

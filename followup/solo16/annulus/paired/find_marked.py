@@ -2,18 +2,18 @@ import numpy as np
 from itertools import product, combinations_with_replacement
 from time import time
 import cvxpy as cp
-import sys, json
+import json
 
 
 def Y(C, n, j):
-    k = n + 4
+    k = n + 5
     M = np.zeros((len(C), k))
-    # flagged values -1,-2,-3,-4 correspond to regulars 0,1,2,3
+    # flagged values -1 through -5 correspond to regulars 0 through 4
     bad = C >= 0
     regular = np.rint(-C[~bad] - 1).astype(int)
-    M[~bad, :4] = np.eye(4)[regular]
+    M[~bad, :5] = np.eye(5)[regular]
     z = C[bad]
-    M[bad, 4:] = np.polynomial.chebyshev.chebvander(2 * z * z - 1, n - 1) * (
+    M[bad, 5:] = np.polynomial.chebyshev.chebvander(2 * z * z - 1, n - 1) * (
         z[:, None] if j % 2 else 1.0
     )
     return M[:, (j % 2) :]
@@ -36,7 +36,7 @@ def mat(g, n, d):
 
 
 def grid(step):
-    pp = np.r_[-4, -3, -2, -1, np.linspace(0, 1, step + 1)]
+    pp = np.r_[-5, -4, -3, -2, -1, np.linspace(0, 1, step + 1)]
     pairs = []
     for a, b in combinations_with_replacement(pp, 2):
         x, y = np.where(np.array([a, b]) < 0, -1 - np.array([a, b]), [a, b])
@@ -44,6 +44,8 @@ def grid(step):
             if (8 * z - x * y) ** 2 > (32 - x * x) * (32 - y * y) + 1.0e-7:
                 continue
             if a == -4 and b >= 0 and abs(z) == 2:
+                continue
+            if a == -5 and b >= 0 and z:
                 continue
             pairs.append((a, b, z))
     single = [(u, u, 4) for u in pp]
@@ -58,14 +60,14 @@ def search(n=3, d=6, step=12, price=0.01, target=2161.0, reg=1.0e-6, out=None):
     W = []
     C = []
 
-    Z = cp.Variable((n + 5, n + 5), symmetric=True)
+    Z = cp.Variable((n + 6, n + 6), symmetric=True)
     wt = 2160
     slack = 0.08
-    C.append(Z >> reg * slack * np.eye(n + 5))
+    C.append(Z >> reg * slack * np.eye(n + 6))
     W.append(Z[1:, 1:] / wt)
     c = Z[0, 1:]
     for j in range(1, d + 1):
-        k = n + 4 - j % 2
+        k = n + 5 - j % 2
         m = cp.Variable((k, k), symmetric=True)
         C.append(m >> reg * slack * np.eye(k))
         W.append(m)
@@ -128,4 +130,4 @@ def search(n=3, d=6, step=12, price=0.01, target=2161.0, reg=1.0e-6, out=None):
 
 
 if __name__ == "__main__":
-    search(3, 6, 6, price=0.01, target=2160.93, out="marked")
+    search(3, 6, 6, price=0.01, target=2161.24, out="marked")

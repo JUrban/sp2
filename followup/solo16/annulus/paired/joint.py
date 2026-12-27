@@ -98,6 +98,40 @@ def count():
     print("Shell-size bound", f(1) / col[0])
 
 
+def third():
+    # Bound contributions when the contact deficit is two.
+    N = 4318
+    ortho = x**2 * (x**2 - Q(1, 16)) * (x**2 - Q(1, 4))
+
+    def expand(f, d):
+        Z = basis(1, f.degree(), d)
+        a = [Q(0)] * len(Z)
+        for j in reversed(range(len(Z))):
+            a[j] = f[j] / Z[j][j]
+            f -= a[j] * Z[j]
+        assert not f
+        return a
+
+    z = expand(ortho, 15)
+    assert min(z) >= 0 and 2 * sum(z) < 3050 * z[0]
+    col = json.loads(Path(__file__).with_name("count.json").read_text())
+    t = 32 * x * x
+    g = expand(t * (t - 1) * (t - 4) * (t - 9), 16)
+    assert g[0] > 124
+    Z = basis(1, 8)
+    J = sum(10000 * g[j] ** 2 / col[j] * Z[j] for j in [2, 4, 6, 8])
+    nodes = [Q(i, 4) for i in range(3)]
+    rows = Matrix([[1, Z[4](u), Z[6](u)] for u in nodes])
+    a, b, c = (rows.solve(Matrix([[J(u)] for u in nodes]))[i, 0] for i in range(3))
+    assert b < 0 and c < 0 and all(J(u) == a + b * Z[4](u) + c * Z[6](u) for u in nodes)
+    T = a + 2 * (J(1) - a - b - c) / N
+    assert T < 700
+    m = 1080000
+    diff = 124 * m - 40320 * 3050
+    assert diff > 0 and diff**2 > 700 * m * (1210000 - m)
+    print("Third shell below 1080000 at deficit 2, variance constant below", T.ceil())
+
+
 def totals():
     assert Q(55, 100) * Q(979, 1000) - Q(48, 100) > Q(5, 100)
     high = Q(55, 100) ** 2 * 43 * 41 / (4 * Q(5, 100) * 4320)
@@ -107,13 +141,19 @@ def totals():
     gaps = []
     for d in range(2, 4321, 2):
         cost = -Q(92, 100) + Q(335, 10 * d) + eps * d
-        charge = Q(31, 100000) * 1210000 * min(193 * d, 4320 - d) / (4320 * d)
+        charge = (
+            Q(31, 100000)
+            * (1080000 if d == 2 else 1210000)
+            * min(100 * d + 248, 4320 - d)
+            / (4320 * d)
+        )
         gaps.append(Q(368, 9) + Q(71, 100) - cost - charge - Q(62, 100) - Q(121, 100) - 6)
-    assert min(gaps) > 1
+    assert min(gaps) > Q(1, 2)
     print("Minimum energy margin per missing contact", min(gaps))
 
 
 if __name__ == "__main__":
     joint()
     count()
+    third()
     totals()

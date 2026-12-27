@@ -1,0 +1,617 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Quantitative stability in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}QUANTITATIVE STABILITY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sm}{\smallsetminus}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Quantitative stability in dimension sixteen\par}
+\vspace{10pt}
+{\large Sphere packings near an arbitrary lattice, with vacancies\par}
+\vspace{10pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad COMPANION TO THE LATTICE PROOF}
+\end{center}
+
+\begin{abstract}
+We extend the lattice density bound in dimension sixteen to packings
+that admit a labelling by a subset of a lattice of covolume greater
+than eight, with each center within $1/100$ of its label. Balls have
+radius one. No periodicity or packing condition on the labelling
+lattice is required. We give a stronger statement allowing
+displacements of sublinear growth and bound the changes along short
+steps instead. The proof uses a gap between the Barnes--Wall lattice
+and every other perfect packing lattice, followed by a uniform
+estimate for the directions of relative motions along contact edges.
+\end{abstract}
+
+\section{Results}
+
+All balls have radius one in $\R^{16}$, and $V=\pi^8/8!$ is their
+volume. Write $\Delta_B=V/16$, the density of the Barnes--Wall
+lattice $\BW$ with minimum squared length four. Density means upper
+density in expanding balls about the origin. For bounded
+displacements the conclusions also hold for the upper density
+computed using arbitrary translating balls.
+
+\begin{theorem}\label{main}
+Let $\Gamma$ be a full lattice of covolume greater than eight
+and $Y\subseteq\Gamma$. Suppose $u:\Gamma\to\R^{16}$ satisfies
+\[
+ |u(y)|=o(|y|)\quad (|y|\to\infty),\qquad
+ |u(y+v)-u(y)|\le 1/50\quad
+ (y,v\in\Gamma,\ |v|\le 21/10).
+\]
+If the points $y+u(y)$, $y\in Y$, are pairwise at distance at least
+two for distinct labels, then the packing has density at most
+$\Delta_B$. If equality holds, $\Gamma$ is an orthogonal image of
+$\BW$. If also $Y$ and $u$ are periodic under a common full
+sublattice, equality requires $Y=\Gamma$ and $u$ constant.
+\end{theorem}
+
+In particular suppose all centers of a packing are within $1/100$
+of $\Gamma$. Distinct centers must have distinct labels since they
+are at distance at least two. Set $u=0$ at unused sites and apply
+Theorem~\ref{main}. This permits arbitrary vacancies. The covolume
+condition prevents the use of arbitrarily fine grids to label an
+unrelated packing.
+
+\begin{cor}\label{twoper}
+Suppose $L\cup(t+L)$ is a packing of centers with $t\notin L$ and
+$\dist(2t,L)\le1/25$. Its density is at most $\Delta_B$, with
+equality only for the Barnes--Wall lattice up to isometry.
+\end{cor}
+\begin{proof}
+Choose $z\in L$ with $|t-z/2|\le1/50$. We have $z/2\notin L$
+since the cross distances are at least two. The lattice
+$\Gamma=L\cup(z/2+L)$ has minimum at least $2-1/50$. By the
+lattice theorem \cite{lat} applied after scaling, its covolume is
+at least $16(99/100)^{16}>8$. Use the two periodic displacements
+zero and $t-z/2$ on the respective cosets.
+\end{proof}
+
+The proof of Theorem~\ref{main} consists of three steps. We show
+that any lattice with minimum at least two and covolume at most
+$16.013$ can be made perfect while controlling the trace of the
+change of metric. We identify this perfect lattice by a small
+extension of the computer-assisted inequalities of \cite{lat}.
+Next we prove a lower bound for the sum of squared longitudinal
+differences of a vector field on $\BW$ in terms of all its squared
+differences along the shortest steps. Finally the packing condition
+bounds the same sum from above, even with missing sites.
+
+\section{A gap for perfect lattices}\label{gap}
+
+We use the accompanying paper \cite{lat} for the lattice theorem,
+the cyclic criterion, its three records and the rounding argument.
+All decimals in inequalities are exact rationals.
+
+\begin{prop}\label{perfect}
+Every perfect lattice with minimum squared length four and
+covolume $D\le16.013$ is isometric to $\BW$.
+\end{prop}
+\begin{proof}
+Recall that perfect means that the dyads $xx^\top$ of the shortest
+vectors span all real symmetric matrices of order sixteen.
+Use the definitions of $n,R,E,E^\circ,Z$ from \cite{lat}, summing
+over opposite pairs. With $s_x=|x|^2/4$, $u_x=s_x-1$ and
+$w_x=(1-16u_x/3)_+$, the first two are the sums of $w_x$ and
+$w_xu_x$. In addition to the three records \code{n}, \code{r},
+\code{z} in that paper we use a fourth record \code{e}. It has the
+same parameters and functional as \code{z} with the factor 6000 set
+to zero in both costs. Thus its functional is $E^\circ$. Its
+coefficients are supplied in the appendix.
+
+Here are strict upper bounds from the cyclic criterion at $D=16.013$.
+The right side is increasing with $D$, so these also hold below this
+threshold.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}r}
+ \toprule
+ \text{Record} & \text{Functional} &\text{Upper bound}\\
+ \midrule
+ \code{n} & -n & -2133\\
+ \code{r} & R & 4.23\\
+ \code{e} & E^\circ & 233380\\
+ \code{z} & E^\circ+6000 Z &347473\\
+ \bottomrule
+\end{array}
+\]
+As before, $E-E^\circ\le32\pi^2(3/64)R<100$.
+Consequently we can use
+\[
+ n\ge2130,\qquad R\le17/4,\qquad E\le234000,\qquad
+ E+6000 Z\le348000.
+\]
+We have $D\ge16$ by the lattice theorem.
+
+In the projection estimates of \cite{lat} replace the table of
+thresholds for $\sqrt Z$ by the following one. As there, choose the
+first applicable row. In each row the fourth column bounds $E$ by
+using the previous endpoint for $\sqrt Z$, or zero in the first
+row.
+\[
+\begin{array}{rrrr}
+ \toprule
+ z & e&m& \text{Upper bound on }E\\
+ \midrule
+ 4.65&445&548&234000\\
+ 4.95&436&522&218265\\
+ 5.25&430&489&200985\\
+ 5.65&420&457&182625\\
+ 6.10&408&405&156465\\
+ 6.60&370&359&124740\\
+ 7.10&323&290&86640\\
+ 7.65&274&188&45540\\
+ \bottomrule
+\end{array}
+\]
+Indeed $6000\cdot7.65^2>348000$ and $E/e+5R<m$ in each row.
+In the three cosine tests use the same minorants with allowances
+$10,17,24$ respectively. All other projection tests are unchanged
+apart from using $17/4$ in place of $7/2$ for the excess $R$.
+For clarity, for the functions $A_0,B_0,C_0$ and the three minorants
+of \cite{lat}, respectively, use
+\[
+ b=m+17,\quad17,\quad m+25.5,\quad e+10,\quad e+17,\quad e+24 .
+\]
+For each pair $(z,b)$ and the coefficients $a_j$ as defined by the
+moment matrix there, we check
+\[
+ 2130 a_0-b>0,\qquad
+ (2130a_0-b)^2-z^2\sum_{j=2,4,6}a_j^2/\alpha_j>0
+\]
+on the same intervals as in \cite{lat}.
+
+The shifted character and sublattice estimates apply without any
+change since $n\ge2130$, $D>15.9$ and $e<480$. For the generation
+step the crucial comparison becomes
+$2130-548>1479+8(17/4)$. The operator argument therefore still
+forces the lattice to be even. In particular $D^2$ is an integer,
+and $256\le D^2\le16.013^2<257$. The equality result of \cite{lat}
+now applies.
+
+In the directory \code{stability}, the programs
+\code{check.py} and \code{crosscheck.py}
+verify the scores, projection and threshold comparisons by the
+methods of \cite{lat}. The new record is checked by
+\code{rounding/weighted.py e} and \code{rounding/weighted\_cross.py e},
+using the two methods in that paper for record \code{z}.
+\end{proof}
+\begin{lemma}\label{deform}
+If a lattice $\Lambda$ has minimum at least two and covolume at
+most $16.013$, there is a positive definite $Q$ with
+$\Tr Q\le16$ such that $Q^{1/2}\Lambda$ is isometric to $\BW$.
+\end{lemma}
+\begin{proof}
+Begin with the identity metric on the fixed lattice $\Lambda$.
+While the vectors of squared length four for the current metric
+do not have spanning dyads, choose a nonzero real symmetric
+matrix $H$ orthogonal to their dyads. Choose its sign so that
+$\Tr H\le0$. Add $tH$ to the current metric with increasing $t$
+until a new constraint becomes tight.
+
+To justify the step, $H$ has a negative eigenvalue, so the positive
+definite ray ends at a finite parameter. Before reaching that endpoint
+we must acquire a new constraint. Otherwise the covolume would tend
+to zero, contradicting even the elementary packing bound. On a
+compact subinterval of positive definite metrics only finitely many
+vectors can approach length two. Hence a first new constraint exists
+and its dyad is independent of the preceding span, as its value was
+changing. The procedure stops after at most 136 steps. The trace has
+not increased, so the final matrix $Q$ has determinant at most one
+by the arithmetic and geometric mean inequality. The new lattice is
+perfect and Proposition~\ref{perfect} applies.
+\end{proof}
+
+\section{An estimate for the contact directions}\label{directions}
+
+Write $\cS$ for the 4320 shortest vectors of $\BW$, including both
+signs. In the coordinates of \cite{lat} they have the following
+two forms.
+\begin{itemize}
+\item[$\bullet$] $\sqrt2(\pm e_i\pm e_j)$ for $i<j$.
+\item[$\bullet$] Vectors supported on one of the 30 affine hyperplanes
+of $\F_2^4$, with coordinates $\pm1/\sqrt2$ on the support and
+an even number of minus signs.
+\end{itemize}
+Indeed the second type accounts for all vectors of squared length
+four in the cosets corresponding to codewords of weight eight.
+The codeword of weight sixteen has no such vectors.
+
+Averages over $\cS$ agree with averages over the sphere of radius
+two through degree seven. To see this, monomials with any odd
+exponent have zero average by the signs. For even powers on $k$
+distinct coordinates, with total degree $2j\le6$, the second type
+contributes
+\[
+  128\,(2^{5-k}-1)2^{-j}
+\]
+to the sum for $1\le k\le j$. Indeed the number of affine
+hyperplanes containing the $k$ points is $2^{5-k}-1$, since any
+three distinct points are affinely independent. The first type
+contributes $60\cdot2^j$ for $k=1$, $4\cdot2^j$ for $k=2$ and
+zero for $k=3$. The totals divided by 4320 agree with the
+spherical moments
+\[
+ \frac{4^j\prod_i(2j_i-1)!!}{16\cdot18\cdots(16+2j-2)}
+\]
+for the monomial with positive exponents $2j_i$.
+In particular for a real symmetric matrix $C$ and a unit vector
+$v$, writing $q(x)=x^\top Cx$, $a=\Tr C$, $b=v^\top Cv$, we have
+\begin{align}
+ \sum_{x\in\cS}xx^\top&=1080 I,&
+ \sum_{x\in\cS}q(x)^2&=240(a^2+2\norm C_F^2),\label{fourth}\\
+ \av_{x\in\cS} q(x)&=a/4,&
+ \av_{x\in\cS}q(x)(x\cdot v)^2&=(a+2b)/18,\nonumber\\
+ \av_{x\in\cS}q(x)(x\cdot v)^4&=(a+4b)/30 .\label{sixth}
+\end{align}
+The subscript $F$ denotes the Frobenius norm.
+
+\begin{lemma}\label{cone}
+If $q(x)\ge0$ on $\cS$ then $\norm C_F\le\sqrt{18}\,\Tr C$.
+\end{lemma}
+\begin{proof}
+We have $a\ge0$. Cauchy--Schwarz with weights $q(x)$ gives
+$10(a+2b)^2\le27a(a+4b)$, hence $b\le2a$. Thus $q(x)\le8a$
+on $\cS$. Now $\sum q(x)^2\le8a\sum q(x)=8640a^2$ and
+\eqref{fourth} gives the claim.
+\end{proof}
+
+For $x\in\cS$ put $\cS_x=\{y\in\cS:x\cdot y=2\}$.
+If $y\in\cS_x$ then $x-y\in\cS_x$. Each of these sets has
+280 elements, and
+\begin{equation}\label{links}
+ \av_{y\in\cS_x}(y\cdot v-x\cdot v/2)^2
+   =\frac15\big(|v|^2-(x\cdot v)^2/4\big).
+\end{equation}
+Indeed, by integrality and the minimum, $x\cdot y$ can take only
+$0,\pm1,\pm2,\pm4$, with $\pm4$ only at $\pm x$. Weight the shell
+by $p(x\cdot y)$, where $p(t)=t^2(t^2-1)/12$. The total weight is
+$(11520-4320)/12=600$ by the fourth and second moments.
+Removing the weight $20$ at each of $\pm x$ and dividing by two
+gives 280. The weighted second moment is invariant under every
+rotation fixing $x$ by the degree-six identity. Removing $\pm x$
+preserves this property, and the two links at $x$ and $-x$ have
+the same second moment. Each $y$ in the link has component $x/2$
+along $x$ and perpendicular component of squared norm three. These
+facts give \eqref{links}.
+
+\begin{lemma}\label{korn}
+Let $w:\BW\to\R^{16}$ have finite support. With
+$d_x(y)=w(y+x)-w(y)$ we have
+\begin{equation}\label{coercive}
+ \sum_{y\in\BW}\sum_{x\in\cS}|x\cdot d_x(y)|^2
+   \ \ge\ \frac1{24}\sum_{y\in\BW}\sum_{x\in\cS}|d_x(y)|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the Fourier transform on the lattice. By Parseval it suffices
+to show, for any unitary character $\chi$ and real vector $v$,
+\begin{equation}\label{chars}
+ \sum_{x\in\cS} b_x (x\cdot v)^2
+  \ge \frac{|v|^2}{24}\sum_{x\in\cS} b_x,\qquad
+ b_x=|1-\chi(x)|^2.
+\end{equation}
+The same follows for complex vectors by taking real and imaginary
+parts and using squared magnitudes.
+
+Fix $x$, take $y\in\cS_x$ and put $z=x-y$. Let
+$u=(y-x/2)\cdot v$ and $h=x\cdot v/2$. We have
+$\sqrt{b_x}\le\sqrt{b_y}+\sqrt{b_z}$.
+By Cauchy--Schwarz,
+\[
+ b_y (y\cdot v)^2+b_z (z\cdot v)^2
+ \ge b_x\frac{(u^2-h^2)^2}{2(u^2+h^2)}
+ \ge b_x\left(\frac{u^2}2-\frac{3h^2}2\right),
+\]
+taking the fraction as zero if both $u$ and $h$ vanish.
+The first bound follows by minimizing
+$b_y(u+h)^2+b_z(u-h)^2$ subject to the displayed constraint on
+the square roots. Average in $y$ using \eqref{links}, and sum over
+$x$. The left side becomes twice the left side of \eqref{chars},
+since the neighbor relation is symmetric and regular and
+$y\mapsto x-y$ permutes each link. The lower bound becomes
+\[
+ \sum_x b_x\left(\frac{|v|^2}{10}-\frac25(x\cdot v)^2\right).
+\]
+Rearrangement proves \eqref{chars}.
+\end{proof}
+\section{Packing constraints and vacancies}\label{end}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $D=\cov(\Gamma)$ and $h=1/50$. We may suppose the upper
+density is at least $\Delta_B$. Pass to expanding balls on which the
+fraction of vacant sites in $\Gamma$ tends to $\delta$ and
+\begin{equation}\label{density}
+ D\le16(1-\delta).
+\end{equation}
+Indeed, by sublinear growth the number of labels in the ball differs
+from the number whose images are in the ball by $o(1)$ times its
+volume. This follows by trapping the preimage between concentric
+balls with radii $(1+o(1))$ times the original radius. The lattice
+count is volume divided by $D$ up to lower order terms. For bounded
+$u$ the same comparison works for arbitrary translating balls.
+
+Write $\langle\cdot\rangle$ for an average over all lattice sites in
+these balls followed by a limit, taking subsequences for the finitely
+many bounded quantities used below. For each fixed short step
+$v\in\Gamma$, $|v|\le2.1$, put $d_v(y)=u(y+v)-u(y)$. Then
+$\langle d_v\rangle=0$. Shifting the sum leaves only a boundary
+layer of fixed thickness, on which the maximum of $|u|$ is
+$o(1)$ times the radius. Also $|d_v|\le h$.
+
+\smallskip\noindent\textbf{The underlying lattice.}
+Since $D>8$, \eqref{density} yields $\delta<1/2$. For any fixed
+step the fraction of pairs with a vacancy is at most $2\delta$ in
+the limit. Thus for every nonzero step of length less than two
+there exists a pair of occupied sites, giving $|v|\ge2-h$.
+By scaling and the lattice theorem,
+\[
+ 16(1-\delta)\ge D\ge16(1-h/2)^{16},
+ \qquad \delta<0.15 .
+\]
+On pairs of occupied sites at this step,
+$4-|v|^2\le2v\cdot d_v+h^2$. The average of $v\cdot d_v$ on all
+sites vanishes. The contribution from omitted pairs to this average
+has magnitude at most $2\delta |v|h$. Consequently
+\[
+ 4-|v|^2\le h^2+\frac{8\delta h}{1-2\delta}\le4c,\qquad
+ c=0.0001+0.06\delta.
+\]
+We have proved the minimum bound $2\sqrt{1-c}$ for $\Gamma$.
+
+Set $\Lambda=(1-c)^{-1/2}\Gamma$. Again using the lattice theorem,
+\[
+ (1-c)^8\le1-\delta,\qquad
+ \delta\le8c,\qquad \delta<0.0016,\qquad c<0.0002 .
+\]
+Moreover
+\[
+ \cov(\Lambda)\le\frac{16(1-\delta)}{(1-c)^8}
+  \le\frac{16}{(1-0.0001)^8}<16.013.
+\]
+The middle inequality follows from $(1-a)^8\ge1-8a$ at
+$a=0.06\delta/(1-0.0001)$.
+
+\smallskip\noindent\textbf{The change of metric.}
+By \Lem{deform} we can write $\Gamma=T\BW$ with
+$T=\sqrt{1-c}\,Q^{-1/2}O$ for an orthogonal matrix $O$. Put
+$B=T^\top T$, $R=B-I$ and $t=\norm R_F$. We have
+\[
+ \Tr B^{-1}\le\frac{16}{1-c},\qquad \det B\le(1-\delta)^2 .
+\]
+For an eigenvalue $\lambda$ of $B$ put
+$f(\lambda)=1/\lambda-1+\log\lambda$. Integration of its derivative
+gives
+\[
+ f(\lambda)\ge\frac{(\lambda-1)^2}{2\max(1,\lambda)^2},\qquad
+ \sum_\lambda f(\lambda)\le\frac{16c}{1-c}<0.00322.
+\]
+It follows first that $0.91<\lambda<1.09$, and then
+$t^2<2(1.09)^2\cdot0.00322$, so $t<0.09$.
+Integrating the derivative of $\lambda-1-\log\lambda$ and using
+$\lambda>0.91$ gives
+\begin{equation}\label{tr}
+ \Tr R\le0.55t^2-2\delta .
+\end{equation}
+For $x\in\cS$ the minimum bound on $\Gamma$ gives
+$x^\top(R+cI)x\ge0$. Therefore \Lem{cone} yields
+\[
+ t\le \sqrt{18}(\Tr R+16c)+4c
+ \le 4.25(0.55t^2+0.0016)+0.0008 .
+\]
+Here the coefficient of $\delta$ in $\Tr R+16c$ is bounded above
+by $-2+16\cdot0.06<0$. Substituting $t^2\le0.09t$ shows that
+$t<0.01$.
+
+\smallskip\noindent\textbf{Relative displacements.}
+For each $x\in\cS$ the step $v=Tx$ now has length at most
+$2\sqrt{1.01}<2.1$. Denote
+\[
+ A=\sum_{x\in\cS}\langle |d_{Tx}|^2\rangle,\qquad
+ J=\sum_{x\in\cS}\langle |Tx\cdot d_{Tx}|^2\rangle.
+\]
+We claim that
+\begin{equation}\label{motion}
+ J\ge(0.99/24)A .
+\end{equation}
+In \Lem{korn} use the field on $\BW$ given by
+$y\mapsto T^\top u(Ty)$ with a cutoff. For a ball of radius $r$
+in the averaging sequence the cutoff at $y$ equals one if $Ty$ lies
+inside the ball, tapers linearly to zero with distance from that
+ball and vanishes at distance $\eta r$, for a fixed $\eta>0$. Thus
+the field has finite support. Its differences in directions $x$ are
+bounded by $\norm T_{\rm op}h+o(1)$ as $r\to\infty$ for fixed $\eta$,
+since the additional term from the cutoff is bounded by
+$2.1\norm T_{\rm op}\sup|u|/(\eta r)=o(1)$ on the enlarged region.
+All terms differ from the desired ones only in a boundary layer,
+of relative volume $O(\eta)+o(1)$ for $0<\eta<1$. After division by
+the number of sites in the ball, take the limit and then let
+$\eta$ tend to zero. This proves \eqref{motion}, since
+$|T^\top d|^2\ge0.99|d|^2$.
+
+\smallskip\noindent\textbf{Counting the errors.}
+For each $x\in\cS$ set
+\[
+ r_x=x^\top R x,\qquad e_x(y)=r_x+2Tx\cdot d_{Tx}(y).
+\]
+Since $\langle d_{Tx}\rangle=0$, equations \eqref{fourth} and
+\eqref{motion} give
+\begin{equation}\label{squares}
+ \sum_x\langle e_x^2\rangle=\sum_x r_x^2+4J
+   \ge480t^2+(0.99/6)A,\qquad
+ \sum_x\langle e_x\rangle=1080\Tr R .
+\end{equation}
+At all sites $-4c\le r_x\le4t$ and
+$|2Tx\cdot d_{Tx}|\le4\sqrt{1.01}h<0.081$. In particular
+$-0.082\le e_x\le0.125$.
+
+If both sites are occupied, then $e_x\ge-|d_{Tx}|^2$ by the
+packing condition. Hence
+\[
+ e_x^2-0.125 e_x\le(0.125+h^2)|d_{Tx}|^2
+\]
+by checking the endpoints of the allowed interval. At any pair
+with a vacancy the left side is still at most
+$0.082(0.082+0.125)<0.017$. Summing, and using \eqref{tr} and
+\eqref{squares}, gives
+\[
+ 480t^2+0.165 A
+ \le135(0.55t^2-2\delta)+0.1254 A
+     +0.017\cdot4320\cdot 2\delta .
+\]
+All three nonnegative variables $t^2,A,\delta$ must vanish.
+In particular $T$ is orthogonal and $D=16$. This proves the bound
+and the assertion about the labelling lattice.
+
+Under periodicity, vanishing of the vacancy fraction and the mean
+squared differences implies that every site is occupied and every
+contact difference of $u$ vanishes. The shortest vectors generate
+$\BW$ since the first type generates $\sqrt2 D_{16}$ and the
+second type covers generators for the affine binary code. Thus
+$u$ is constant.
+\end{proof}
+
+There is no global uniqueness assertion for arbitrary fields at
+upper density equality. One can delete finitely many centers without
+changing that density. The proof does give zero vacancy fraction
+and zero mean squared relative motion along density-attaining
+sequences.
+
+\begin{thebibliography}{1}
+\bibitem{lat}
+\emph{The lattice sphere packing problem in dimension sixteen}.
+Companion research draft of 27 December 2026, revision
+\texttt{12df865}, \texttt{followup/solo16/lattice/lattice.pdf}.
+\end{thebibliography}
+\appendix
+\clearpage
+\section{The fourth record}
+Read the lists across rows. The matrices are specified by their
+lower triangles row by row. As for the record \code{z} in
+\cite{lat}, divide every integer below by $10^{14}$. Use
+\code{z} as the list of Laguerre coefficients, beginning at index
+zero, and the same conventions as in that paper for all the other
+lists. The multiplier 6000 of the harmonic error is replaced by zero.
+\begin{Verbatim}[fontsize=\scriptsize]
+price
+300000000000
+b
+72903765655298 16199535761454  2024802395614    15806334694
+ 5720211558161  3930803593462 14174701939110
+z
+ 138097514757790   -8083366646934 -102607920219736   -9678115354933  118532299491512
+ -43622854631811  -75591593822901   74586722916931    8475253302290  -46747692927659
+  13981327076227   22252623358714  -17303675874579   -5982154029921   12160815389577
+   -885162575180   -6635738021789    2655519229284    3012559796414   -2392357445288
+  -1124713411220    1707605233311     280248395228   -1088311153757      40918752813
+    663658457699    -130223540860    -398779827477     134594959570     241829501324
+   -112208035734    -148435328833      85554175052      93073416661     -61499405848
+    -59292504546      42551691523      38684372287     -28390421547     -25495682674
+     18501620461      17130792594     -11666915209     -11495338606       7196764871
+      7821836353      -4264252154      -5241664304       2427717181       3535193250
+     -1236771328      -2257743166        524817902       1390429449       -101807123
+      -685068403        -42437299        279789102         87932381         17229652
+G0
+13635200100699070464     -806894868660558          63599964495     1525765926900090
+       -118522689581         223854117281     -903199961070243          82160129488
+       -147709833108         119274662408      898889693021300         -53433333483
+         95902046782         -68584243487          69300454980     -327857870616442
+         22529452322         -39282244050          32256051867         -27276244962
+         11700407429      148272538956379          -1671609186           3901479794
+          2940435334           9807518771          -2225687677           4801725104
+M1
+ 5930502766557 -7906368447347 11622523646221  5797341301806 -7861363340055
+ 7031345616056 -2583705828860  3975132938756 -3318134523607  3954337739716
+  551273839706  -793663972793  1227773015197 -1416937926653   679302516904
+  327278514740  -242452402790   371813051360   893544339864  -289677175189
+  538038356398
+M2
+ 57398259601105 -68451589031265 101036822386822  49518744480774 -60099331311634
+ 56202526941634 -23154745594320  34435918765181 -25951773783837  31631930784243
+  2093522468818  -1059324522723   8339471712213  -8037663695861   5010869540814
+  2581166104888   -267227267218   3062060014332   7893399055882  -1537362710176
+  4679389265811
+M3
+ 184113196423030 -182336662796266  303849205496297  135016167632292 -143805937402538
+ 157645595716862  -59165897406309  103818833032266  -62997224966789   92098451108688
+  -4919689916016    8528273555171   29437774684909  -14223609269968   22746625862877
+   7956169389791    8705428890371    7042122757055   28822193506871   -2586576700478
+  15726706614177
+M4
+169212634159478  -5661266896649 134318671543447  45740993890811  71246802730718
+ 78301850083597  23794583042104  19950525946225  53756703502058  56236792673514
+-47441754656174  54587381551849  35110630909293  27284072394603  48461492947571
+ 23149900212694   2026503834097  30175349630739  33995657753498  11043293636740
+ 22304391493859
+M5
+128830947331729  87705455512831 138162250946284  40448912464028  81776078771222
+105672409107044  47564874749693  49260287478333  83621266301278  79797261315719
+-42351517557942   8417336491917  58158315701351  39352500431572  69261063773143
+ 17831155854970  -1178012947864  33323319070237  41677560461834  18241860724463
+ 29315476926691
+M6
+ 41351409246505  58607745340697  89849333301625  31357770706782  55098827804238
+ 56550511694232   8982968694736  25593738820767  45106973105420  46752244038829
+-10066557965984  -3513597848233  25344929493576  36354515112061  35638378181747
+ -5250610199248  -5500806501583  13365786951928  18672886099066  18700712510649
+ 13972308516147
+\end{Verbatim}
+\end{document}
+

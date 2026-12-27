@@ -1,0 +1,399 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Paired contacts in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PAIRED CONTACTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sm}{\smallsetminus}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lead}{\mathcal L}
+\newcommand{\Proj}{\operatorname{proj}}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{E_8}
+\newcommand{\Const}{\mathsf K}
+\newcommand{\money}{\mathsf A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}{\mathsf m}
+\newcommand{\sphere}{\mathbb S^{15}}
+\newcommand{\direc}[1]{\widehat{#1}}
+\newcommand{\gam}{\gamma}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\bad}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\topH}{\mathcal H}
+\newcommand{\lowH}{\mathcal L}
+\newcommand{\avgY}[1]{\left\langle #1\right\rangle}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\elloss}{\mathsf L}
+\newcommand{\marknum}{M_{\rm bad}}
+\newcommand{\ci}{\mathcal I}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Paired contacts in dimension sixteen\par}
+\vspace{10pt}
+{\large A sharp density bound with three prescribed short distances\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+Let the centers of a packing of unit balls in dimension sixteen have
+squared distances in $\{4,6,8\}$ below ten. Suppose that at every center
+each contact has an opposite. We obtain the sharp upper density
+$\pi^8/(16\cdot8!)$ and allow a sufficiently small positive tolerance
+in both conditions. Pairing lets us sum a signed Fourier comparison
+along whole lines of centers. The main cost is controlled by a local
+inequality for contact sets with a distinguished neighbor at squared
+distance eight. The conditions require neither a lattice nor a period.
+Optimality for general packings remains open.
+\end{abstract}
+
+\section{Statement}
+
+A packing is a set $Y\subseteq\R^{16}$ with mutual distances at least
+two. We use upper number density
+\[
+  \dens(Y)=\limsup_{R\to\infty}\ \sup_{z\in\R^{16}}
+        \frac{\#(Y\cap B_R(z))}{\vol(B_R)}.
+\]
+A contact step at $x\in Y$ is a vector $v$ of length two with $x+v\in Y$.
+
+\begin{theorem}\label{main}
+There is $\eps>0$ with the following property. For every $x,y\in Y$
+require
+\begin{align}
+ 0<|x-y|^2<10 &\ \Longrightarrow\
+           \dist(|x-y|^2,2\Z)\le\eps,\label{even}\\
+ 0<|x-y|^2<5 &\ \Longrightarrow\
+           \dist(2x-y,Y)\le\eps .\label{opp}
+\end{align}
+Then $\dens(Y)\le1/16$, attained by the Barnes--Wall lattice. The
+periodic equality cases are the two families of \cite[Theorem 4]{comp}.
+The local stability estimate of \cite[Section 6]{ann} holds.
+\end{theorem}
+
+For $\eps=0$ we call \eqref{even}--\eqref{opp} the exact rules.
+There is no condition on distances at least $\sqrt{10}$. In comparison
+with \cite{twelve} we lower the distance cutoff at the price of
+\eqref{opp}. We use the same two Fourier kernels as there. Instead
+of stopping a reflection at the first short pair, we collect all terms
+on the same line. We give an independent way to check the arithmetic
+alongside the main calculation in \Sec{arith}.
+
+\subsection{Local data and change of origin}
+
+Until \Sec{density} use the exact rules. Put the origin at a center.
+Let $S,T$ be the steps to centers at squared distances four and six,
+$n=|S|$, $m=|T|$ and $\delta=4320-n$. Write $N=n/2$ for the number
+of contact lines through the origin. Every contact step $v$ gives an
+entire progression $\Z v$ in $Y$ by successive applications of
+\eqref{opp}. Any pair of different contact lines has integral step
+products of absolute value at most two, by applying \eqref{even}
+after choosing signs to make the product nonnegative. Similarly
+$S\cdot T\subseteq\{-3,-2,\ldots,3\}$ since a positive product gives
+squared distance below ten. For $T$ against itself the off-diagonal
+products are in $[-6,1]\cup\{2,3,4\}$.
+
+Let $Z_j=Z_j^{16}$ be the normalized zonal harmonics with $Z_0=1$,
+$Z_1(t)=t$ and
+\[
+ (j+14)Z_{j+1}(t)=(2j+14)tZ_j(t)-jZ_{j-1}(t).
+\]
+Use unit vectors $e_j(w)$ of spherical harmonics at $w/|w|$,
+with inner product $Z_j$ of the angular cosine. Equivalently take
+an orthonormal basis for spherical probability measure and divide
+its values by $\sqrt{h_j}$, where $h_j=\binom{15+j}{15}-\binom{13+j}{15}$.
+Set $S_j=\sum_{v\in S} e_j(v)$. As in \cite[Section 1]{six} put
+\[
+ R(t)=\frac3{172}(t+3)(t+40)t(t^2-1)(t^2-4)
+     =1+\sum_{j=1}^7 b_j Z_j(t/4),\qquad D=\sum_{j=1}^7 b_j\|S_j\|^2 .
+\]
+All $b_j$ are positive. Only equal and opposite steps contribute
+to the sum of $R$ over $S\times S$, and $R(4)+R(-4)=4320$.
+Consequently
+\begin{equation}\label{design}
+ D=n\delta,\qquad \delta\ge0 .
+\end{equation}
+In particular $\delta=0$ gives a spherical $7$-design after scaling.
+
+Use $\avgY{\cdot}$ for integration against a finite positive measure
+on packings satisfying the exact rules with a center at zero. Require
+for all nonnegative Borel functions of such a packing and a second
+center
+\begin{equation}\label{tr}
+ \avgY{\sum_{v\in Y,\ |v|\le4} A(Y,v)}
+ \le\lambda\avgY{\sum_{v\in Y,\ |v|\le4} A(Y-v,-v)},
+ \qquad\lambda=1+10^{-13}.
+\end{equation}
+We use the local topology of \cite[Section 5]{ann}. Examples are the
+counting measure on origins per period and counting measure weighted
+at each $x\in Y$ by $\exp(-|x|/H_0)$ for $H_0$ sufficiently large.
+For signed functions the same upper bound holds with
+$A+(\lambda-1)|A|$ in the reversed sum and without the outside
+factor $\lambda$. Indeed reversal is an involution so use the lower
+factor $\lambda^{-1}$ for the negative part. All tests below are
+Borel by local testing and exhaustion.
+\section{A partner at squared distance eight}
+
+Let $w\in Y$ have $|w|^2=8$. In each contact line choose the step
+$v$ with $a=w\cdot v\ge0$, breaking ties arbitrarily. Separation
+and \eqref{even} give
+\[
+ a\in[0,1]\cup\{2,3,4\}.
+\]
+Mark the line if $a\notin\Z$, and let $\marknum(w)$ count the marks.
+The bound we need vanishes at a complete contact set.
+
+\begin{prop}\label{marked}
+At each center with a partner $w$ as above,
+\[
+   \marknum(w)\le\min(N,193(2160-N)).
+\]
+There are at most $1210000$ choices of $w$.
+\end{prop}
+
+Suppose there is a mark. The value four is impossible, since $w$
+would be the sum of two contacts and would pair integrally with $S$.
+There is a further restriction. If $w\cdot u=3$ for a contact $u$,
+then no marked $v$ has $|u\cdot v|=2$. Indeed choose $v'$ in its
+line with $u\cdot v'=2$. At $u$, the contact step $v'-u$ has integral
+product with $w-u$ of squared length six. This forces $w\cdot v'$
+integral, a contradiction.
+
+\subsection{Projection to fifteen dimensions}
+
+Use the four isolated levels $a=0,1,2,3$ and a separate interval
+$[0,1]$ for marked values, including the endpoints for the estimates.
+For $0\le j\le6$ put $r=j\bmod 2$. At an isolated level let $Y_j(a)$
+be the column of indicators of $a=i$ for $i=r,\ldots,3$ followed
+by three zeros. On the marked interval use $4-r$ zeros followed by
+\[
+        a^r(1,t,2t^2-1),\qquad t=2a^2-1 .
+\]
+For $v,v'$ of heights $a,b$ and product $p$, set
+\[
+ z=p/4-ab/32,\quad u=(1-a^2/32)(1-b^2/32),\qquad
+ G_j=u^{j/2} Z_j^{15}(z/\sqrt u).
+\]
+Here the recurrence uses $13$ in place of $14$. The matrix of
+$G_j$ is positive semidefinite by the addition formula on $w^\perp$,
+projecting $v/2$ and multiplying each feature vector by the $j$th
+power of the projected length.
+
+Use the matrices $M_j$ and column $V$ of \code{marked.json}, in
+units of $10^{-14}$. They have the following properties.
+\begin{align}
+ &\begin{pmatrix}2160.93 & V^{\mathsf T}\\V & M_0\end{pmatrix}\succ0,
+                \qquad M_j\succ0\quad(1\le j\le6),\label{psd}\\
+ &K(a,b,p)=\sum_{j=0}^6 G_j\,Y_j(a)^{\mathsf T} M_j Y_j(b)\le0
+                    \quad\text{for distinct lines},\label{kp}\\
+ &K(a,a,4)+2V^{\mathsf T}Y_0(a)\le-1-.01\ones_{\rm marked} .
+ \label{diag}
+\end{align}
+For \eqref{kp} use all integers $-2\le p\le2$, except for the
+restriction between marked values and level three just proved
+and the necessary condition $z^2\le u$. Section~\ref{arith} gives
+the finite checks.
+
+Sum \eqref{kp} and \eqref{diag} over all ordered pairs, including
+the linear term once per line, and add $2160.93$. The result is
+nonnegative by \eqref{psd}, using the augmented constant block at
+$(1,\sum_v Y_0(a))$ and tensor products in positive degree. Thus
+\[
+         N+.01\marknum(w)\le2160.93 .
+\]
+This proves the claim if $N\le2159$, and gives $\marknum(w)\le93$
+when $N=2160$.
+
+\subsection{Eliminating the last marks}
+
+Suppose $N=2160$. We use the frame lemma of \cite[Section 3]{ten}.
+Its hypotheses here are just an integral antipodal contact set
+of size 4320 with the design moments. In an even lattice containing
+$S$, take a root $r$ maximizing $A=w\cdot r$. In its root frame
+$r,r_1,\ldots,r_{15}$, where $r\pm r_i\in S$, choose signs with
+$x_i=w\cdot r_i\ge0$. The roots are orthogonal with squared length
+two. We have
+\[
+        A^2+\sum_i x_i^2=16,\qquad 0\le x_i\le A .
+\]
+If $A=1$ all $x_i=1$. Otherwise $A>1$ and all $A+x_i$ are
+integers. If $2A$ is nonintegral then every $A-x_i$ is nonintegral,
+hence lies in $(0,1)$. Thus all $A+x_i$ equal $\lfloor 2A\rfloor$,
+say $k$. With $B=k-A$ we have $B>A-1$ and $A^2+15 B^2=16$.
+It follows that $A<2$, $B<1$, hence $k=2$. The equation
+$A^2+15(2-A)^2=16$ has no solution with $1<A<2$.
+
+Consequently $2A$ is integral and all frame products are integers
+or all are half-odd-integers. For each $v\in S$ the vector of its
+products with the frame has integral coordinates and squared length
+eight, so its coordinate sum is even. Expanding $2w\cdot v$ in this
+frame gives an integer. In particular every marked height is $1/2$.
+For $Q(t)=t^2(t^2-1)(t^2-4)$ the design moments on a set $\X$ of one
+step per line give
+\[
+ \sum_{v\in\X}Q(w\cdot v)=360\cdot8\cdot6\cdot5 .
+\]
+As $Q$ is a multiple of $360$ at each integer from zero to four and
+$Q(1/2)=45/64$, we have $512\mid\marknum(w)$. The upper bound
+of 93 proves there are no marks.
+
+Finally the angular cosines for distinct partners of squared length
+eight are in $[-1,3/8]\cup\{4/8,5/8,6/8\}$. With the nonnegative
+coefficients of \code{count.json} in the $Z_j$ basis the polynomial
+is negative there, has constant coefficient $10000$ and value at one
+less than $1210000\cdot10000$. Summing over ordered pairs gives
+the last assertion of Proposition~\ref{marked}.
+\section{The cost of a missing contact}
+
+Use the ordered pair counts of \cite{six}, defined by the table
+\[
+\begin{array}{c|rrrr}
+ \text{count}& C&B&Z&A\\\hline
+ \text{pair}&S\times S&S\times T&T\times T&S\times T\\
+ \text{inner product}&1&3&4&2 .
+\end{array}
+\]
+Change the parameters to
+\[
+ \ell=.00027,\quad \kappa=(480\ell-1)/72,\qquad
+ \elloss=m-61440-\kappa(C-B)-\ell(Z-A).
+\]
+We claim
+\begin{align}
+ \elloss&\le
+ \begin{cases}
+ 0&\delta=0,\\
+ -.92\delta+33.5+.006\delta^2&\delta>0,
+ \end{cases}\label{shell}\\
+ \left|\avgY{m-61440-\elloss}\right|&\le .01\avgY{\delta} .\label{rew}
+\end{align}
+
+At $\delta=0$ use Section 2 of \cite{six}. The steps in $T$ still
+pair integrally with $S$ and lie in the dual of its integral span.
+The only change to that argument is that products in $T$ can now
+include $1/2$. Indeed these products are half-integral by the dual
+calculation there, and among new possibilities only $1/2$ occurs.
+The estimate on the number of fractional products uses their classes
+and applies without a sign condition. The polynomial
+$(3t-1)\binom{t+6}{10}/1122$ at $t=1/2$ is negative. Hence the same
+upper bound on the fractional terms holds, giving
+\[
+ Z\ge378m+480(m-61440),\quad C=72\cdot61440,\quad B=72m,\quad A=378m .
+\]
+This yields \eqref{shell} for the full set.
+
+For \eqref{rew} reverse the first step of a pair counted by $C$,
+obtaining a pair counted by $B$. Likewise reversing the first step in
+$Z$ and switching the order gives a pair counted by $A$. At the
+$C$ end for a fixed first step subtract $1024$ before differencing
+the counts, and at the $A$ end for a fixed $T$ step subtract $378$.
+The resulting functions vanish for $\delta=0$ by the contact
+moments in \cite[Section 2]{six}. Both have absolute value at most
+$4320$ since they count contact steps before subtraction. We have
+$m\le(1+\sqrt6)^{16}$ by volume. Thus \eqref{tr} gives the claimed
+error since
+\[
+    (\lambda-1)4320\big(4320|\kappa|+4^{16}\ell\big)<.01 .
+\]
+
+\subsection{Polynomial comparison for positive deficit}
+
+Use polynomials of degree at most 22,
+\begin{align*}
+ f(t)&=\sum u_j Z_j(t/4),\quad g(t)=\sum v_j Z_j(t/\sqrt{24}),
+       \quad h(t)=\sum w_j Z_j(t/6),\\
+ R_j&=\begin{pmatrix}u_j&v_j\\v_j&w_j\end{pmatrix},\qquad
+ \nu=\binom{4320}{61440},\quad D_0=\binom{2f(4)}{h(6)} .
+\end{align*}
+Require $u_j=v_j=0$ for odd $j$, the second coordinate of
+$2R_0\nu-D_0$ to be one and the following conditions, with integer
+indices in the indicated ranges.
+\[
+\begin{array}{l|l|l}
+ \text{zeros}&\text{derivative zeros}&\text{values}\\\hline
+ f(0),f(2)& & f(1)=\kappa/2\\
+ g(0),g(1)& & g(2)=-\ell/4,\ g(3)=-\kappa/4\\
+ h(-6),h(i),\ -4\le i\le3&h'(i),\ -4\le i\le0 & h(4)=\ell
+\end{array}
+\]
+Fix every non-null entry in the rows $(u_j,v_j,w_j)$ of
+\code{joint.json} in units of $10^{-13}$. The system has a unique
+solution. The matrices $R_j$ are positive semidefinite after adding
+$.006$ to $u_0$ only. For the unmodified data we have $h(t)\le0$
+on $[-6,1]$ and
+\[
+    2 R_0\nu-D_0=(q,1)^{\mathsf T},\quad q<-.92,\qquad
+          \nu^{\mathsf T}(D_0-R_0\nu)<33.5 .
+\]
+
+Sum $f,g,h$ on $S\times S$, both mixed products and $T\times T$.
+By the addition formula the result is at least
+$\eta^{\mathsf T}R_0\eta$ for $\eta=(n,m)^{\mathsf T}$. This in turn
+is at least
+\[
+  2\eta^{\mathsf T}R_0\nu-\nu^{\mathsf T}R_0\nu-.006\delta^2
+\]
+by the corrected constant block on $\eta-\nu$. The upper bound
+by the product conditions is $\eta^{\mathsf T}D_0+\kappa(C-B)+
+\ell(Z-A)$. Here the factors $1/2,1/4$ in the table use the
+opposite steps and both mixed orders. Subtracting gives the
+second case of \eqref{shell}.

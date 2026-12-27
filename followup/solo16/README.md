@@ -2,7 +2,7 @@
 
 **[The lattice sphere packing problem in dimension sixteen](lattice/lattice.pdf)** · [Source](lattice/lattice.tex) · [Verification guide](lattice/README.md). The research draft gives a computer-assisted proof of optimality and uniqueness of Barnes–Wall **among lattices**, with no restrictions on the lengths beyond the packing condition. The proposed optimum is $\pi^8/(8!\,16)=0.01470816439743\ldots$. The [first](lattice/check.py) and [second](lattice/crosscheck.py) arithmetic implementations both pass. Both were written as part of this project. The mathematics and code are open for independent scrutiny.
 
-For **arbitrary packings** the strongest upper bound in this directory is $0.022648844545489$. The general sphere packing problem in dimension sixteen remains open.
+For **arbitrary packings** the strongest upper bound in this directory is **[0.022477587950648](universal/README.md)**. The general sphere packing problem in dimension sixteen remains open.
 
 The proof combines [cyclic summation on triangles](cyclic/argument.md) and [rounding using characters](rounding/lemma.md). The earlier [four-test argument](rounding/README.md) is a longer version. The [initial counting argument](residue.md), [joint length and angle bound](partner.md), [weighted count](star.md), [four-vector transfer](quad.md) and [bound of 0.014743902978020](cyclic/README.md) are intermediate results. The paper includes the full argument and all coefficients.
 
@@ -55,7 +55,7 @@ pdflatex -halt-on-error sharp16.tex
 
 ## Unrestricted upper bounds
 
-The [previous work](../d16/README.md) includes the supplied Opus data, credits, and the proof up to 0.022860998147921. Each file below gives an upper bound on the occupied volume fraction. The improvement from that starting point to the last row is about 0.928 percent.
+The [previous work](../d16/README.md) includes the supplied Opus data, credits, and the proof up to 0.022860998147921. Each file below gives an upper bound on the occupied volume fraction. The improvement from that starting point to the last row is about 1.68 percent.
 
 | Change | Strict upper bound | Certificate |
 |---|---:|---|
@@ -68,8 +68,9 @@ The [previous work](../d16/README.md) includes the supplied Opus data, credits, 
 | Enlarge the angular search | 0.022660121925135 | [pooled](pooled.json) |
 | Add new degree 20 and 21 kernels | 0.022656669686977 | [rerun](rerun.json) |
 | Refine the kernel selection and guard | 0.022648844545489 | [rerun2](rerun2.json) |
+| Sum over complete triangles and add a free vector at each projection site | 0.022477587950648 | [universal](universal/claim.json) |
 
-Read the argument in this order.
+The last row has its own [proof](universal/criterion.md) and [verification guide](universal/README.md). For the preceding rows, read the argument in this order.
 
 1. [Local three-point inequality and common-neighbor charges](common-neighbors.md)
 2. [Mixed layers](layers.md) and [Gram vector shift](vector.md)

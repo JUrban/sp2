@@ -6,7 +6,12 @@ This is a sufficient criterion for a density bound in dimension 16. The numerica
 
 It suffices to bound periodic packings, by taking a large finite patch in a cube and repeating with a boundary allowance of two. To see the reduction for upper density in balls, partition a ball into cubes with side tending to infinity and small compared to its radius. Cubes intersecting the boundary have negligible total volume fraction and contain only a negligible fraction of the centers by separation. A full cube of at least the average asymptotic density therefore exists along a suitable sequence. Write $\lambda$ for the number of centers per unit volume of the periodic packing and use averages over centers in a fundamental domain.
 
-Use Laguerre polynomials $P,Q$ as in [the two-translate proof](../translates/translates.pdf) with one row of coefficients, and put $H(s)=Ne^{-\sigma s/2}P(\sigma s)$ for $\sigma>0$. Require $Q\ge0$ on $[0,\infty)$ and $Q(0)>0$. The usual periodic Poisson bound, obtained by summing squared absolute values of the structure factors at dual lattice vectors, gives
+Use the classical Laguerre polynomials
+\[
+ P(v)=\sum_j z_j\frac{L_j^7(v)}{\binom{7+j}{7}},\qquad
+ Q(v)=\sum_j(-1)^j z_j\frac{L_j^7(v)}{\binom{7+j}{7}} .
+\]
+The generating function $(1-u)^{-8}\exp(-vu/(1-u))$ shows, by Fourier transformation of the resulting Gaussian with the $e^{-2\pi i x\cdot y}$ convention, that $L_j^7(2\pi |x|^2)e^{-\pi |x|^2}$ has eigenvalue $(-1)^j$. Rescale $x$ by $\sqrt{\sigma/(8\pi)}$ and put $H(s)=Ne^{-\sigma s/2}P(\sigma s)$ for $\sigma>0$. Require $Q\ge0$ on $[0,\infty)$ and $Q(0)>0$. The usual periodic Poisson bound, obtained by summing squared absolute values of the structure factors at dual lattice vectors, gives
 \[
   NP(0)+\operatorname{av}_x\sum_{y\ne x} H(s_{y-x})
   \ \ge\ \lambda N(8\pi/\sigma)^8 Q(0).
@@ -30,7 +35,13 @@ One may add any number of the following corrections. Each uses a projected kerne
 \[
   F(u,v,t)+F(v,t,u)+F(t,u,v)\le -3b
 \]
-for three directions with pairwise cosines $u,v,t\le c_*$. Specifically use the stored positive semidefinite matrices $M_j$, with $F$ their sum of projected Gram kernels as in that proof, and $b=b_{11}$. The projection onto the orthogonal complement of a direction annihilates all positive harmonic degrees at the projection direction.
+for three directions with pairwise cosines $u,v,t\le c_*$. Specifically use the stored positive semidefinite matrices $M_j$, with $F$ their sum of projected Gram kernels as in that proof, and $b=b_{11}$. Explicitly, with $P_j^{15}$ the normalized dimension-15 Gegenbauer polynomial and $Y_j(u)$ the column of $C_i^{7+j}(u)$ through $i=D-j$, take
+\[
+ F(u,v,t)=\sum_{j=0}^D ((1-u^2)(1-v^2))^{j/2}
+ P_j^{15}\left(\frac{t-uv}{\sqrt{(1-u^2)(1-v^2)}}\right)
+ Y_j(u)^\top M_j Y_j(v)
+\]
+by polynomial continuation. The projection onto the orthogonal complement of a direction annihilates all positive harmonic degrees at the projection direction.
 
 Use a nonnegative weight $q(x)=w(x)l(x)$ with $l(x)=(1-fx)_+^m$ for $f>0$ and integer $m\ge2$. Require $1-1/(2B)\le c_*$, $B=1+(T-1)/\max(1,f)$. Two neighbors of positive weight have cosine at most $c_*$ by the law of cosines. Set
 \[

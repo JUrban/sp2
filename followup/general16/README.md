@@ -2,6 +2,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[Three incompatible simplices in one Delaunay cell](starcell/starcell.pdf)** · [Source and checks](starcell/README.md). A single non-lattice example now rules out the simplex and counting strategy with corrections of **all** face dimensions. This strengthens the earlier obstruction and gives a positive separation from sharpness for that particular method.
+
 **[A quadratic taper for the projection](taper/README.md)** · The unrestricted upper density bound improves to **0.022454809151424**. Both arithmetic checks pass.
 
 **[An obstruction to sharp simplex inequalities](cells/cells.pdf)** · [Source and checks](cells/README.md). Two examples of the proposed density and a prism rule out a direct extension of a local strategy from dimension four. The proof covers nonnegative face corrections involving up to fourteen sites, and a signed variant for edge weights.

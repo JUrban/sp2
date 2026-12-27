@@ -1,0 +1,591 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Three incompatible simplices in a single Delaunay cell},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ANGLES AND VOLUME}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ang}{\omega}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\classes}{\mathcal C}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Three incompatible simplices in a single\\[3pt]
+    Delaunay cell in dimension sixteen\par}
+  \vspace{9pt}
+  {\small\sffamily\color{leaf} LOCAL DENSITY \quad / \quad FACE ANGLES
+  \quad / \quad DIMENSION 16}
+\end{center}
+\begin{abstract}
+We exhibit an obstruction to proving the proposed packing density
+in dimension sixteen by separate simplex inequalities and a bound on
+the mean cost of subsets. It uses just one periodic non-lattice packing
+of the proposed density. Three simplices with vertices on a single
+empty sphere would all have to satisfy a volume identity using angles
+at vertices and at edges of length $\sqrt6$. They prescribe inconsistent
+coefficients. The obstruction allows corrections on faces of every
+dimension, even on the full simplex. The calculation uses rational
+bounds on moments of quadratic forms on simplices. The obstruction persists with positive slack in the counting bound.
+The sphere packing problem remains open.
+\end{abstract}
+
+\section{A class of local bounds}
+
+Normalize the separation to two, so the proposed occupied fraction
+$\pi^8/(16\cdot8!)$ means volume 16 per site. The dimension-four
+manuscripts of Li and Jaswal~\cite{li,jas} suggest pairing a local
+volume inequality with a bound on a weighted count of neighbors.
+We examine one specific extension to sixteen dimensions. It tests full
+simplices separately, with coefficients at faces depending only on the
+shape and size of the face. The argument here strengthens a previous
+obstruction~\cite{first} which imposed a support restriction for faces
+on fifteen or more vertices.
+
+For a nondegenerate $16$-simplex $S$ and a nonempty vertex subset
+$F$, let $\ang(S,F)$ be the fraction of a small ball about the
+barycenter of $F$ lying inside $S$. This fraction stabilizes as the
+radius shrinks. It equals one if $F$ consists of all the vertices.
+Let $A\in\R$ and give each affinely independent set of $2$ through
+$17$ sites a real weight $w(F)$ invariant under Euclidean congruence.
+In expressions such as $F\subseteq S$ we identify $S$ with its vertex set.
+The simplex inequality is
+\begin{equation}\label{simplex}
+ \vol(S)- A\sum_{x\in S}\ang(S,\{x\})+
+             \sum_{\substack{F\subseteq S\\|F|\ge2}} w(F)\ang(S,F)
+       \ \ge\ 0 .
+\end{equation}
+We will use only simplices with minimum edge length at least two
+and circumradius at most $\sqrt3$.
+
+Let $X$ be a periodic packing. Write $W(X)$ for the sum of $w(F)$
+on all eligible subsets of $X$ modulo a period lattice, divided by
+the number of sites per period. We assume absolute convergence.
+An unordered edge contributes once. The counting inequality is
+\begin{equation}\label{budget}
+                         W(X)\le A-16.
+\end{equation}
+For an edge weight alone, this asks for an upper bound on half the
+average weighted degree. The sum includes subsets which need not occur
+as faces of a triangulation.
+
+\begin{theorem}\label{main}
+There is a periodic packing $X\subset\R^{16}$ with separation two,
+covering radius $\sqrt3$ and volume $16$ per site for which
+\eqref{simplex} and \eqref{budget} are incompatible for all $A$ and
+all nonnegative weights. It suffices to test \eqref{simplex} on the
+nondegenerate simplices inscribed in full-dimensional Delaunay cells
+of $X$, using only their vertices.
+
+In fact the weights may have either sign on subsets which occur as
+faces in \emph{every} periodic triangulation refining the Delaunay
+subdivision without new vertices. In particular every edge shorter
+than $\sqrt8$ may have either sign.
+\end{theorem}
+
+A version testing circumradius strictly below $\sqrt3$ on all
+simplices of the stated separation also fails if the weights are
+continuous. We explain the limiting argument in \Sec{zero}.
+For the theorem as stated no continuity is needed.
+
+\section{The packing and the empty sphere}\label{example}
+
+Write eight positions in a block as $0,\ldots,7$, also regarded as
+vectors in $\F_2^3$. Use the permutations
+\[
+ a=(0,6,4,2,7,1,3,5),\qquad b=(0,1,2,4,3,6,7,5).
+\]
+Let $C(a,b)$ be the binary code of words on two blocks having
+even parity in each block and zero label sum across the two.
+The labels of position $i$ are $a_i$ and $b_i$ respectively.
+Label sums use vector addition in $\F_2^3$. Put $h_k=(1/2,\ldots,1/2)$
+in $\R^k$. Our packing is
+\[
+ X=\big(C(a,b)+2\Z^{16}\big)\ \cup\
+           \big(h_{16}+C(b,a)+2\Z^{16}\big).
+\]
+The constraints on each code are independent. Indeed all label
+sums are obtained on even words in one block. The codes have
+dimension eleven and minimum weight four, since no two positions
+in the same block have the same label. The cross distances are
+at least two by the half-integer differences in sixteen coordinates.
+There are $2^{12}$ sites per volume $2^{16}$. The indicator of
+positions $0,1,2,3$ in the first block belongs to $X$, as does
+$h_{16}$, but their sum does not. Thus $X$ is not a lattice.
+
+For the covering bound, let $t_i\in[0,1/2]$ be the distances to
+the nearest integers in the sixteen coordinates, $s=\sum t_i$.
+If $s>4$, subtract $h_{16}$ and use the second code instead, with
+distances $1/2-t_i$. We can therefore assume $s\le4$.
+Adding a block bit to each label gives all sixteen four-bit labels.
+The code conditions become total parity zero and four-bit label sum
+zero. An odd word can be corrected by one flip. An even word of
+nonzero label sum can be corrected by any of eight disjoint pairs
+of flips, pairing labels which differ by that sum. Flipping bit $i$
+costs $1-2t_i$ in squared distance. By averaging over pairs, the
+squared distance to $X$ is at most
+\[
+             \sum_i t_i^2 + 2-s/4 \le 2+s/4\le3.
+\]
+Take $p=(e_0,e_0+h_8)$, where the coordinate indices start at zero.
+Its squared distance to any integer site is at least three, by
+parity in the first block and the half-integer differences in
+the second. Interchange the blocks for a half-integer site.
+The following list of $512$ displacements $v_i$ of square three
+gives sites $p+v_i$ in $X$. It also fixes our numbering of the
+vertices, starting at zero.
+\begin{enumerate}
+\item For $i=0,\ldots,7$ in order, visit the integers $t=0,\ldots,255$
+in increasing order. Write $c_j$ for bit $j$ of $t$, with bit zero
+least significant. Keep $t$ if the bits have odd sum and the sum of
+$b_j$ on the set bits is $a_i$.
+\item Put $s_j=c_j-1/2$. For each retained pair $(i,t)$, first
+with $\epsilon=-1$ and then with $\epsilon=1$, append in order
+\[
+               (\epsilon e_i,s),\qquad (s,\epsilon e_i).
+\]
+\end{enumerate}
+Indeed in the first case the integer site has even parity in both
+blocks and the same label sum $a_i$ in each. In the second case
+subtract $h_{16}$ and interchange the blocks. Complementing the
+bits does not affect their parity or label sum. Each $i$ has
+sixteen choices of $t$ by independence of the four conditions.
+The full-dimensional cell containing these vertices will follow
+from the next calculation.
+
+\newpage
+\section{Equality and missing faces}\label{zero}
+
+Recall why periodic triangulations with the freedom we need exist.
+A Delaunay cell is the convex hull of all nearest sites to a point
+with an empty sphere through those sites. Use full-dimensional cells
+and their faces. These tile face to face, as seen by projecting the
+lower hull of the lifted sites $(x,\|x\|^2)$. In detail, the highest
+plane below the lifted sites with slope $2z$ has height at $y$ equal to
+\[
+               \|y\|^2-\|y-z\|^2+\dist(z,X)^2 .
+\]
+This has a maximizing $z$ by the covering bound. At such a $z$,
+$y$ lies in the convex hull of the nearest sites. Otherwise a move
+of $z$ in a separating direction increases all the active plane
+heights in the minimum over sites. Only finitely many sites
+intervene locally. Two projected lower faces meet along a common
+face since the planes give the same height on the intersection.
+All cells have diameter at most $2\sqrt3$.
+
+Use a second lift with height variables on the sites modulo
+$\Lambda=2(C(a,b)+2\Z^{16})$, triangulating each cell by its
+own lower hull. These are periods since $\Lambda\subseteq2\Z^{16}$.
+The minimum length in $\Lambda$ is four, so no two vertices of a
+cell receive the same variable. Generic heights
+suffice for triangulation since there are finitely many cells per
+period. On common faces the subdivisions agree, because convex
+combinations giving points of an exposed face use vertices of that
+face alone. In particular any one full simplex in a given cell
+can occur. Give its vertices height zero and the remaining vertices
+of that cell height one, then perturb slightly to generic heights.
+The plane through the lifted simplex still lies below the other
+vertices. We may choose a different triangulation for each simplex.
+
+\begin{lemma}\label{vanish}
+Under the assumptions in Theorem~\ref{main}, every full simplex with
+vertices in one cell gives equality in \eqref{simplex}. Every set
+omitted as a face by some such triangulation has weight zero.
+\end{lemma}
+\begin{proof}
+Sum \eqref{simplex} on a triangulation modulo the periods and divide
+by the number of sites per period. The volumes give 16. The incident
+angles at any face sum to one by partition of a small ball about
+its barycenter. This includes vertices and the full simplices.
+The result is therefore $16-A+W(X)$ minus the mean cost of the
+omitted sets. By \eqref{budget} and their nonnegative weights, this
+is at most zero. Thus every summand and every omitted weight is zero.
+
+To check the assertion in the theorem about short edges, at the
+midpoint of a pair of distance $d<\sqrt8$ any other site has squared
+distance at least $4-d^2/4>d^2/4$. The pair forms an exposed
+Delaunay edge and hence occurs in every refinement.
+\end{proof}
+
+We will use the following simple omission rule. If two disjoint
+sets of vertices of a cell have the same barycenter, any set
+containing the first can be omitted. Give the first set greater
+second heights than the other. The common barycenter prevents
+any lower face containing the first set. This also excludes the
+face from any neighboring cell by compatibility on common faces.
+All the strict inequalities persist under small perturbation.
+
+\paragraph{The radius endpoint.}
+If \eqref{simplex} is assumed only below radius $\sqrt3$, with
+continuous weights, consider a simplex at that radius. The squared
+lengths $d_{ij}$ of its edges are free local coordinates by positive
+definiteness of the Gram matrix at a vertex. For barycentric
+coordinates $\lambda_i$ of the circumcenter its squared radius is
+$\sum_{i<j}\lambda_i\lambda_j d_{ij}$. This expression is stationary
+in $\lambda$ subject to $\sum_i\lambda_i=1$ by equality of the
+distances to the vertices. Thus the derivative in $d_{ij}$ is
+$\lambda_i\lambda_j$. If the coordinates have mixed signs,
+increase a square having negative derivative. Otherwise two vertices
+of positive coordinate have squared distance greater than four,
+since with all those squares four the squared radius would be
+$2(1-\sum_i\lambda_i^2)<2$. Decrease such a square. Both changes
+preserve separation and reduce the radius for small variations.
+The angles vary continuously by convergence of the tangent cones
+away from the boundary hyperplanes.
+
+\newpage
+\section{The three simplices}\label{simplices}
+
+Use the following lists of indices in the construction at $p$.
+Write the displacements in the displayed order and form each
+Gram matrix. Within each group separated by a vertical bar,
+distinct vectors are orthogonal. Every vector has squared length
+three.
+\[
+\begin{array}{cl}
+ D & 2\mid60\mid86,142,230,258,362,434,474,63,107,179,219,319,343,399,487\\
+ T & 0\mid60,1,107,179,219,319,343,399,487\mid86,142,230,258,362,434,474\\
+ Z & 0\mid86\mid14\mid1,179,188,358,399,446,487\mid87,231,234,304,317,363,488
+\end{array}
+\]
+Numbering groups from one, all inner products between distinct
+groups are zero except for the following constant entries. The
+last column gives the absolute determinant of the sixteen differences
+from the first vertex, with all coordinates doubled.
+\[
+\begin{array}{cl r}
+\toprule
+ &\text{Nonzero products between groups}&\text{Determinant}\\
+\midrule
+ D & g_{12}=-3 & 859963392\\
+ T & g_{12}=-1 & 1719926784\\
+ Z & g_{13}=g_{23}=g_{14}=g_{25}=-1 & 1051066368\\
+\bottomrule
+\end{array}
+\]
+Thus all three lists give full simplices inscribed in the same cell.
+The arithmetic here and the next identities are checked directly by
+\code{frames.py}.
+
+For each pair with negative product there is a second pair with
+the same sum. For compactness $i+j$ below denotes $v_i+v_j$.
+For $D$ use $2+60=0+62$. The table includes all the others,
+listing a pair of indices for the alternate sum.
+\begin{center}
+\begin{tabular}{rr|rr|rr}
+\toprule
+ $0+i$ & other pair & $0+i$ & other pair & $86+i$ & other pair\\
+\midrule
+ $i=60$ & $4,56$ & $i=14$ & $2,12$ & $i=14$ & $6,94$\\
+ $1$ & $72,321$ & $188$ & $23,233$ & $87$ & $348,349$\\
+ $107$ & $35,322$ & $358$ & $4,354$ & $231$ & $156,357$\\
+ $179$ & $51,194$ & $446$ & $20,426$ & $234$ & $74,246$\\
+ $219$ & $27,130$ &&& $304$ & $82,308$\\
+ $319$ & $47,390$ &&& $317$ & $365,410$\\
+ $343$ & $23,74$ &&& $363$ & $28,41$\\
+ $399$ & $11,274$ &&& $488$ & $66,508$\\
+ $487$ & $7,482$ &&& &\\
+\bottomrule
+\end{tabular}
+\end{center}
+By the omission rule every subset of one of these simplices containing
+a negative-product pair has weight zero.
+Every remaining subset is a regular simplex of edge length $\sqrt6$
+and uses at most sixteen vertices. Deleting vertex $60$ from $D$
+gives sixteen orthogonal vectors. Three of these satisfy
+\[
+                       v_2+v_{86}+v_{142}=v_6+v_{74}+v_{150}.
+\]
+Thus for each size from three through sixteen there is a regular
+subset of that size which can be omitted by including these three
+vertices in the subset. By congruence invariance \emph{every}
+regular subset of that size and edge length $\sqrt6$ has zero
+weight. The only possible contributions in $D,T,Z$ are therefore
+the vertex term and a common coefficient $b$ on edges of length
+$\sqrt6$.
+
+\newpage
+\section{The angle comparison}\label{compare}
+
+We give details of the calculation, including a reproducible rational
+test for each bound. Fix one of the three simplices $S$. Use its
+displacements from $p$ as coordinates. Let $F$ consist of one vertex
+or two orthogonal vertices, put $j=|F|$ and $m=17-j$. Let $U$ be
+uniform on the simplex of $m$ nonnegative coordinates of sum one.
+For vertices $v_i$ outside $F$ put
+\[
+   y=\sum_{i\notin F} U_i v_i,\qquad
+   X_F=\frac j3\,\dist(y,\aff F)^2-1 .
+\]
+This is nonnegative. Indeed the center $c$ of $F$ has square $3/j$.
+If $\Pi$ is orthogonal projection off the space of differences
+of points in $F$, then $\Pi c=c$ and $y\cdot c\le0$. Hence
+$\|\Pi(y-c)\|^2\ge 3/j$.
+
+\begin{lemma}\label{angles}
+There are positive constants $k_1,k_2$ independent of $S,F$ such
+that
+\[
+  \frac{\ang(S,F)}{\vol(S)}
+            = k_j \EE(1+X_F)^{-m/2}.
+\]
+\end{lemma}
+\begin{proof}
+A standard Gaussian enters the tangent cone if and only if its
+projection is in the positive cone of the $m$ vectors
+$w_i=\Pi(v_i-c)$ for $i\notin F$. These form a basis. Their
+absolute determinant in the projected space is
+$16!\vol(S)/l_j$ with $l_1=1$, $l_2=\sqrt6$, by first taking the
+edge difference in $F$ when $j=2$. In the Gaussian integral write
+the coefficients of the $w_i$ as $t U_i$, $t\ge0$. This gives
+the radial factor $t^{m-1}$ times simplex measure of mass
+$1/(m-1)!$. Integration in $t$ gives the result with
+\[
+     k_j=\frac{16!\,\Gamma(m/2)}{2l_j\pi^{m/2}(m-1)!}
+                             \left(\frac j3\right)^{m/2}.
+\]
+\end{proof}
+
+Define $P_S$ as the sum of the expectations in \Lem{angles} on
+vertices, and $Q_S$ as their sum on orthogonal pairs. We claim the
+following enclosures, proved in \Sec{check}.
+\begin{equation}\label{boxes}
+\begin{array}{c rr}
+\toprule
+ S&1000 P_S &1000 Q_S\\
+\midrule
+ D &[7065,7068]&[26550,26570]\\
+ T &[6766,6769]&[24140,24170]\\
+ Z &[6226,6229]&[20150,20190]\\
+\bottomrule
+\end{array}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main} given \eqref{boxes}]
+By \Lem{vanish} and \Sec{simplices}, on dividing by volume,
+\[
+                 1=A k_1 P_S - b k_2 Q_S,\qquad S=D,T,Z .
+\]
+Thus the three points $(Q_S,P_S)$ must lie on a single line.
+The first coordinates are distinct. However
+\[
+  \frac{P_D-P_T}{Q_D-Q_T}
+       \le\frac{7068-6766}{26550-24170}<0.127,
+   \qquad
+  \frac{P_D-P_Z}{Q_D-Q_Z}
+       \ge\frac{7065-6229}{26570-20150}>0.130 .
+\]
+This is a contradiction even with unrestricted real $A,b$.
+\end{proof}
+
+\newpage
+\section{Rational verification of the angle bounds}\label{check}
+
+\paragraph{Moments.}
+Use $G$ for the Gram matrix of a list in \Sec{simplices}. The
+matrix $H$ such that $1+X_F=U^\top H U$ on the unit-sum simplex
+is the Gram matrix of the $w_i$ times $j/3$. Its entries for
+$i,k$ outside $F$ are
+\[
+ H_{ik}=1+\frac{j G_{ik}-\sum_{f\in F}(G_{if}+G_{kf})}{3}
+                  -\frac{\delta_i\delta_k}{9},
+\]
+where $\delta_i=0$ for a vertex and
+$\delta_i=G_{if}-G_{ig}$ for $F=\{f,g\}$. This follows by
+subtracting the squared projection along the edge in the latter
+case. The off-diagonal entries of a block of interchangeable
+vertices equal the diagonal entries less $j$.
+
+For a nonempty index set $I$ outside $F$, let $n=|I|$ and
+$M_I(r)$ be the expectation of $(U^\top H_I U-1)^r$ on the
+corresponding unit-sum simplex, using the principal submatrix
+$H_I$. Take $M_I(0)=1$. On a singleton take
+$M_{\{i\}}(r)=(H_{ii}-1)^r$. Otherwise define
+\[
+     v=(\ones^\top H_I^{-1}\ones)^{-1},
+                   \qquad z=vH_I^{-1}\ones .
+\]
+All these inverses exist by positive definiteness. For $r\ge1$ use
+\begin{equation}\label{mom}
+ (n-1+2r)M_I(r)=
+ (n-1)\sum_{i\in I}z_i M_{I\setminus\{i\}}(r)
+                      +2r(v-1)M_I(r-1).
+\end{equation}
+Indeed, in the unit-sum hyperplane apply the divergence theorem
+to the tangent vector field
+$(U-z)(U^\top H_I U-1)^r$. Differentiation uses
+$(U-z)^\top H_I U=U^\top H_I U-v$. On the facet $U_i=0$ the
+outward normal component of $U-z$ is $z_i$ times the corresponding
+altitude. Facet area times altitude is $n-1$ times simplex volume.
+This proves \eqref{mom} including the case of negative components
+of $z$.
+
+In the recursion only the remaining sizes of the groups in
+\Sec{simplices} matter. With $n_i$ remaining in group $i$, omit
+empty groups. To calculate $v$ and group totals of $z$, use the
+same formula with one row and column per group. Use $H_{ik}$ for
+distinct groups, and for each group diagonal use the diagonal entry less $j$, plus $j/n_i$. Indeed the unique minimizer of
+$U^\top H_I U$ on the entire affine hyperplane has equal coordinates
+within each group. This smaller matrix gives its quadratic form in
+the group totals.
+
+\paragraph{Interpolation.}
+Write $f(x)=(1+x)^{-m/2}$. Let $d$ be the sum of $-G_{ik}$ over
+$i\in F$ and $k\notin F$. Choose four integers from the following
+row and use $x=(1+r/100)^2-1$ for each such integer $r$.
+\[
+ \begin{array}{c|rrrr}
+    d\le2 & 5&12&22&38\\
+    3\le d\le6&9&17&28&42\\
+    d\ge7&17&25&35&48
+ \end{array}
+\]
+Interpolate $f$ and $f'$ at these four nodes by a polynomial of
+degree at most seven. For an upper estimate use the polynomial of
+degree at most eight satisfying the same conditions and agreeing
+with $f$ at zero. The first polynomial is a lower bound since the
+eighth derivative is positive and the interpolation product consists
+of squares. For the second, the ninth derivative is negative and the
+extra factor is nonnegative on $x\ge0$. All interpolation data
+are rational by the choice of nodes.
+Take expectations using \eqref{mom} through $r=8$ on the complement
+of $F$. Sum with the following multiplicities. For an original
+group of size $n_i$ take one representative vertex with multiplicity
+$n_i$ and a pair within the group with multiplicity $\binom{n_i}2$.
+For two orthogonal groups use one pair with multiplicity $n_i n_k$.
+There are respectively 135, 127 and 120 orthogonal pairs for
+$D,T,Z$. The resulting rational bounds, rounded out, give
+\eqref{boxes}. The script \code{angles.py} carries out these steps
+using fractions and divided differences.
+
+\newpage
+\paragraph{Independent calculation of the moments.}
+The script \code{direct.py} checks the same moments by expanding
+the polynomial and using monomial integration. It groups the
+coordinates and conditions on their totals. Within a group of
+size $n$ and total $u$, the sum of squares is $u^2 B$, where $B$
+is the sum of squared coordinates on a uniform unit-sum simplex
+of size $n$. The within-group proportions are independent of
+one another and of the group totals. These facts follow by
+normalizing independent mean-one exponential variables, or by
+rescaling the coordinates in each group. With $(n)_r$ the rising
+factorial, the calculation uses
+\[
+  \EE B^t=\frac{t!}{(n)_{2t}}[x^t]
+       \left(\sum_{k=0}^t\frac{(2k)!}{k!}x^k\right)^n,\qquad
+  \EE\prod_i u_i^{r_i}=
+          \frac{\prod_i(n_i)_{r_i}}{(\sum_i n_i)_{\sum_i r_i}} .
+\]
+It also solves the interpolation systems in monomial coefficients
+and compares the expectations exactly before rounding. All three
+scripts use only the Python standard library.
+
+\section{A positive gap}
+
+\begin{cor}
+Even replacing $A-16$ by $A-16+10^{-24}$ in \eqref{budget}
+is impossible under the same hypotheses.
+\end{cor}
+\begin{proof}
+Put $\eta=10^{-24}$. The index of $C(a,b)+2\Z^{16}$ in $\Z^{16}$
+is $32$, so the period lattice $\Lambda$ has covolume $2^{21}$.
+There are $N=2^{17}$ sites of $X$ per period. The proof of
+\Lem{vanish} bounds any individual simplex score and any
+individual omitted weight between zero and $N\eta$. In each
+of $D,T,Z$ every weight except the edge term $b$ is therefore in
+this interval, by the same omissions and congruences as before.
+There are fewer than $2^{17}$ such weights in a simplex, and each
+angle is at most one. By the determinant column in \Sec{simplices},
+the volumes are at least $859963392/(2^{16}\cdot16!)>6\cdot10^{-10}$.
+Hence for $\alpha=A k_1$, $\beta=-b k_2$,
+\[
+   |1-\alpha P_S-\beta Q_S|
+      \le \frac{2^{17}N\eta}{\vol(S)} < e,\qquad
+   e=3\cdot10^{-5}.
+\]
+Subtract the $T$ and $Z$ equations separately from the $D$ equation
+and divide by the respective differences in $Q$. For either slope
+$s$ in the proof of Theorem~\ref{main} we obtain
+$|\alpha s+\beta|\le 2e/|Q_D-Q_S|$ with $S=T$ or $Z$. Thus
+\[
+  0.003|\alpha|<2e\left(\frac1{2.38}+\frac1{6.36}\right),
+   \qquad |\alpha|<400e,\qquad
+   |\beta|<0.127\cdot400e+2e/2.38<52e .
+\]
+This contradicts $1-e\le |\alpha P_D+\beta Q_D|<4210e$.
+\end{proof}
+
+\paragraph{Scope.}
+The proof used several refinements of the same cell. It leaves open
+scores transferring deficits between simplices, restricting the
+refinements or using a whole neighborhood as in parts of the
+three-dimensional Kepler proof~\cite{hales}.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{li} K.\ Li,
+\href{https://hexagonmath.org/pdf/2612.02146v1}{\emph{The sphere packing
+problem in dimension 4}}, manuscript, 2026.
+\bibitem{jas} M.\ Jaswal,
+\href{https://manvirjaswal.github.io/papers/sphere-packing-dimension-4/}{\emph{The sphere packing problem in dimension 4}}, manuscript, 2026.
+\bibitem{first} \emph{An obstruction to sharp simplex inequalities
+in dimension sixteen}, companion note (2026).
+\bibitem{hales} T.\ Hales et al.,
+\emph{A formal proof of the Kepler conjecture}, \arx{1501.02155}.
+\end{thebibliography}
+\end{document}

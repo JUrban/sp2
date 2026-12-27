@@ -40,7 +40,7 @@ For $m=1,3$ set $t=x+ma$. Every center within eight of $t$ has even squared dist
 
 On a period torus take a maximal six-separated set $Z$ where $h\le-.025$, and use periodic lifts. For fixed $y$ any non-even partner within $r$ forces a point of $Z$ within $r+29$ by the previous argument. Thus the number of ordered non-even pairs at distance at most $r$ per period is at most $|Z|M(r+29)M(r)$. The sum of all positive off-diagonal terms is at most $.00015|Z|$. On the other hand $u=r_0*(\mu-dx/16)$ with $r_0*r_0=k$ satisfies $\int u^2\ge .025^2 |Z|/1.11$ by Bessel's inequality applied to translates of $r_0$. Their Gram matrix has absolute row sums at most $1.11$ by the tail estimate at six. The identity
 \[
- \operatorname{vol}(\text{torus})-16\#Y=256\left(\int u^2-\sum_{p\ne q} k(p-q)\right)
+ \operatorname{vol}(\text{torus})-16\#Y=16\left(\int u^2-\sum_{p\ne q} k(p-q)\right)
 \]
 proves the exact version, with strict surplus if $Z$ is nonempty. The sum is per period. At equality the shortening argument forces global evenness.
 

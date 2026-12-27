@@ -87,9 +87,9 @@ def check(name):
         (f[0] - (PI / 2) ** 8 * g[0] / 16) / scale + b[0] + Q(G[0][0][0], 131070)
     )
     value += 8354400
-    need(value < 350000)
+    need(value < 343328)
     less = value - (PI / 2) ** 8 * g[0] * Q(65535, scale * price) * (Q(25, 398) - Q(1, 16))
-    need(less < 0)
+    need(less < -49000)
     print("Covolume above 15.92")
     print("Coupled upper bound", int(1000 * value) + 1, "/ 1000")
     print(

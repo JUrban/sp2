@@ -1,0 +1,74 @@
+# Dimension 16 research notebook
+
+[Guide to results](README.md) · [Earlier proof index](../solo16/README.md) · [Earlier highlights](../solo16/highlights.pdf) · [Open questions and priorities](QUESTIONS.md)
+
+This is the running record of the solo work from revision `5237a8e` onward on the local branch `research/solo16`. Dates and times are UTC. The entries summarize findings and decisions. Proofs, hypotheses, certificates and replay commands stay with the individual papers. These are research drafts awaiting independent review. An arithmetic check here is an internal check. A fit on sampled data is only a lead.
+
+## The question that has to survive every reduction
+
+Normalize separation to two. The desired upper bound on the number of centers per unit volume is $1/16$, or an occupied fraction
+\[
+  \Delta_*=\frac{\pi^8}{16\cdot8!}=0.01470816439743082\ldots .
+\]
+A bound for **all periodic packings**, independent of period and number of translates, suffices by repeating large cubes with separating gaps. An upper bound for lattices alone leaves a large gap in the argument. Non-lattice packings already occur at the proposed optimum. See [the full contact configurations](../solo16/stars/stars.pdf) for examples. In dimension sixteen a proof that forced every equality case to be a lattice would be wrong.
+
+A stronger target, attractive because failures have finite witnesses, is
+\[
+   \left|\bigcup_{x\in A}B_{\sqrt3}(x)\right|\ \ge\ 16\#A
+\]
+for every finite separated set $A$. It would imply the density statement by containment in an enlarged ball. The converse has not been established. A failure at this radius would leave open a different radius or a density proof allowing boundary errors.
+
+## Results inherited on December 27
+
+| Scope | Read first | What is still missing |
+|---|---|---|
+| All lattices | [Single lattice proof](../solo16/single/single.pdf) | Addition and the classes modulo twice the lattice are used. Arbitrary periodic centers do not have these operations. |
+| All periodic examples with 4320 integral contacts at every site | [Stars](../solo16/stars/README.md) | No proof forces this local geometry in a hypothetical denser packing. |
+| Arbitrary centers under a distance condition | [Nearly opposite partners](../solo16/annulus/partners/README.md) | The sharp bound is available if squared distances below 11.86 are among 4, 6, 8, 10. Several weaker local tests also suffice. What forces such tests, or controls violations, is unknown. |
+| Arbitrary centers without extra hypotheses | [Three-point criterion and stronger local terms](../solo16/universal/criterion.md) | Starting upper bound 0.022455192541221. A large numerical gap remains. |
+
+## December 27, 2026
+
+### 19:19–19:32 · Replacing an asymptotic density estimate by a finite one
+
+The positive Fourier energy used in the starting bound also applies to a finite set. The missing ingredient was a second function $g$ of total mass one that is nonpositive beyond $\sqrt3$ and has $\widehat g^2\le\widehat f$. With the Gaussian scales matched, these become two polynomial signs. The square of the difference between the union indicator and a multiple of $\sum g(\cdot-x)$ gives a nonnegative remainder, useful if seeking stability.
+
+**Outcome.** The [finite volume paper](volume/volume.pdf) and [checks](volume/README.md) give 10.4800094644878 per center at the precise covering radius. Tests of the sharp geometry in larger neighborhoods allow simultaneous weights of 16 for good sites and a smaller universal weight elsewhere. The weighted statement has to work on arbitrary subsets with marks retained to yield disjoint assignments. Key revisions `105130c`, `97206dd`, `da2c33c`.
+
+### 19:41–20:11 · Two ways of retaining more geometry in Fourier bounds
+
+For two translates, round the shift to a half-period. The resulting lattice has a parity label. Sharp height bounds above its hyperplane of shortest odd vectors survive the rounding. [Details](center/README.md). The best tested height correction near the small-displacement endpoint missed the objective. Retain the centering, but further fits need a new geometric constraint.
+
+For arbitrary packings, place an extra measure at midpoints of short edges. There are useful separation conditions between a center and a midpoint and between two midpoints. A positive semidefinite two-by-two Fourier matrix can encode both. [Derivation](midpoint/criterion.md) and [nine numerical trials](midpoint/README.md). The fitted scalar midpoint terms lost most of their apparent value once new continuous-domain violations were cut off. The directional data of the edge were discarded. A future test should retain them. Revisions `787bd77`, `97299f2`, `50671be`, `d78995b`, `0003761`.
+
+### 20:08–20:09 · A small but reusable improvement
+
+In the criterion the positive share charged to a long edge requires $r+s<2+e$ in normalized squared distances. Thus that charge needs comparison with the old radial function only up to $4+2e$. Beyond this point a sign suffices. This permits an inexpensive linear optimization of just the radial polynomial against any verified local witness. [Proof and replay](radial/README.md). First results were 0.022455112759 unrestricted and 10.4800422696859 finite. Revisions `99db9a5`, `2ef2000`.
+
+### 20:16–20:49 · What can be carried over from dimensions 3, 4, 8 and 24?
+
+* In [dimension 3](https://arxiv.org/abs/1501.02155) configurations of a whole neighborhood enter the proof. A local deficit can depend on cells that are forced to sit together.
+* Two dimension-four manuscripts by [Li](https://hexagonmath.org/pdf/2612.02146v1) and [Jaswal](https://manvirjaswal.github.io/papers/sphere-packing-dimension-4/) motivate coupling cell-volume inequalities with neighbor counts. They are research references here. No result in this notebook assumes their correctness.
+* The sharp pair Fourier bounds in [dimension 8](https://annals.math.princeton.edu/2017/185-3/p07) and [dimension 24](https://annals.math.princeton.edu/2017/185-3/p08) treat arbitrary periodic unions. In dimension 16 [Cohn and Triantafillou, Theorem 1.1](https://arxiv.org/abs/1909.04772) put the ordinary linear programming bound above $1.7\Delta_*$. Any Fourier attack needs additional geometry.
+
+The direct simplex approach gave a useful negative result. At equality every admissible triangulation of an optimal example would force all its simplex inequalities to be exact. A subset absent in just one triangulation must have zero cost if all omitted costs are nonnegative. First, two differently scaled cross polytopes and a prism contradicted vertex and edge corrections and many higher face corrections. [First proof](cells/cells.pdf), revisions `7a19953`, `d10f72c`.
+
+The stronger example came from looking at the 512 nearest sites on one empty sphere in a non-lattice packing. Three inscribed simplices use only a vertex coefficient and a single edge coefficient after the omission argument, even when weights are allowed on faces of **every dimension**. Their normalized vertex and edge angle totals would have to be collinear. One slope is below 0.127 and another exceeds 0.130. Two rational moment calculations agree. There is also an explicit small positive gap for this proof strategy. [Stronger proof](starcell/starcell.pdf), [checks](starcell/README.md), revisions `931279f`, `46c9db4`.
+
+**Decision.** Stop trying to prove a sharp bound using a separate score on every simplex with a uniform vertex coefficient, congruence-invariant face coefficients and an all-subsets counting inequality as in that paper. Transfers between cells, selected incidences and proofs independent of a triangulation remain possible.
+
+### 20:43–20:55 · Quadratic taper
+
+A lighter taper on the projected three-neighbor term, followed by refitting the other coefficients, gives a checked bound of 0.022454809151424. Applying the radial comparison to this new base yields **0.022454729624861** and a finite weight of **10.4802196010269**. The unrestricted number is still about $1.527\Delta_*$. No reasonable extrapolation from such small improvements proves sharpness. [Inputs and arithmetic checks](taper/README.md), revisions `f72bfc1`, `600bce0`, `c5952a4`.
+
+### 20:55–21:04 · A way to let nearby cells compensate each other
+
+The [stress plan](strain/plan.md) replaces isolated simplex estimates by an integrated comparison on whole neighborhoods. Use squared contact-length excess $b_x$ summed over the original 4320 directions. The mean contact stress in each full reference packing is the identity after scaling. A periodic Poisson inverse writes its difference from the identity as two derivatives. Alternation cancels the third derivatives of the deformation, leaving quadratic interior errors. Neighboring reference charts need to agree on overlaps. They can have different physical orientations.
+
+**Outcome.** The [new local volume proof](strain/strain.pdf) gives at least $16+b_x/135-Cb_x^2$ inside radius $\sqrt3$ to each site matching a reference through radius seven with sufficiently small perturbations. Uniform scaling shows the linear coefficient is best possible. Unit balls of the other sites are retained. The unresolved constants include the allowed perturbation. The main dependencies are the [contact star paper](../solo16/stars/stars.pdf), especially infinitesimal jamming and the polyhedral partition, and the proof of determination from the radius-$\sqrt8$ neighborhood. Revisions `879537d`, `470b8ee`.
+
+### 21:07 · Current gap and test in progress
+
+The best finite weight above leaves a deficit of about 5.52 per arbitrary site. The stress argument gives a surplus only near recognized configurations. A crucial missing argument would show that an unrecognized site either has enough volume itself, is supported by nearby surplus, or is incompatible with a sufficiently dense configuration.
+
+A new numerical proposal changes the share width and the number of radial coordinates. The extra radial comparison has passed its polynomial tests. The base local checks are still running. In the independent checker an unused coefficient row exceeded its integer range, and for small width an expression for a constant derivative formed the square of a large reciprocal. The proposed changes remove the unused row and multiply by the interval reciprocal of the constant. The input inequalities are unchanged. Hold the density claim until the checks finish.

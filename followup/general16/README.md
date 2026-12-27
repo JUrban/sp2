@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Research notebook](NOTEBOOK.md)** · **[Open questions and priorities](QUESTIONS.md)**
+
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
 **[Sharp local volume for perturbed contact configurations](strain/strain.pdf)** · [Source and checks](strain/README.md). In arbitrary packings, assign volume 16 within radius $\sqrt3$ to each center locally close to a full reference through radius seven, allowing both lattice and non-lattice references. The extra volume for increased contact lengths has the best possible linear coefficient. The permitted perturbation is existential.

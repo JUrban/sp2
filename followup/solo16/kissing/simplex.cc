@@ -13,6 +13,8 @@
 using namespace std;
 using Z=int64_t;
 using Pt=array<double,4>;
+using Ipt=array<Z,3>;
+using Ivec=array<Ipt,4>;
 using Vec=array<Pt,4>;
 using Key=array<int,4>;
 struct Verify {
@@ -24,7 +26,11 @@ struct Verify {
     vector<vector<int>> chains[4][4];
     int minhead=0;
     Z minimum=int64_t(1)<<62;
-    void read() {
+    vector<Ipt> anchors;
+    Z radius=0;
+    long long special=0;
+    static constexpr Z den=Z(6)<<50;
+    void read(bool sharp) {
         cin>>m>>d>>n;
         if(!cin||m<2||m>4||d<1||d>100)throw invalid_argument("input");
         Key e{};
@@ -58,19 +64,45 @@ struct Verify {
             has[t]=1;
         }
         Vec p{};
-        for(int i=0;i<m;i++)for(int j=0;j<3;j++)cin>>p[i][j];
+        Ivec w{};
+        for(int i=0;i<m;i++)for(int j=0;j<3;j++){
+            if(!sharp) cin>>p[i][j];
+            else{
+                int a;
+                if(!(cin>>a)||a<0||a>6)throw invalid_argument("vertex");
+                w[i][j]=a*(den/6);p[i][j]=a/6.;
+            }
+        }
+        if(sharp) {
+            int k,e;
+            if(!(cin>>k>>e)||k<1||k>50||e<1||e>48)throw invalid_argument("local input");
+            radius=den>>e;
+            anchors.resize(k);
+            for(auto&v:anchors)for(auto&c:v){
+                int a;
+                if(!(cin>>a)||a<0||a>6)throw invalid_argument("local center");
+                c=a*(den/6);
+            }
+        }
         if(!cin)throw invalid_argument("point");
-        run(p,b,0);
+        run(p,b,0,w);
+        if(sharp)cout<<special<<" pieces covered by Taylor tests, ";
         cout<<m<<" vertices, degree "<<d<<", "<<leaves<<" pieces, depth "<<deep<<", smallest lower integer "<<minimum<<endl;
     }
-    void run(const Vec&p,const vector<Z>&b,int depth){
+    void run(const Vec&p,const vector<Z>&b,int depth,const Ivec&w){
         auto lo=*min_element(b.begin(),b.end());
         if (lo>0){
             minimum=min(minimum,lo);deep=max(deep,depth);
             ++leaves;return;
         }
         if(depth>100||leaves>10000000)throw runtime_error("subdivision limit");
-        for(int i=0;i<m;i++)if(b[ends[i]]<=0) {
+        for(auto&center:anchors){
+            bool hit=true;
+            for(int i=0;i<m;i++)for(int j=0;j<3;j++)
+                if(abs(w[i][j]-center[j])>radius)hit=false;
+            if(hit){special++;deep=max(deep,depth);return;}
+        }
+        for(int i=0;i<m;i++)if(b[ends[i]]<=0 && anchors.empty()) {
             cerr.precision(17);
             cerr<<"inconclusive at vertex "<<b[ends[i]]<<"   ";
             for(int j=0;j<3;j++)cerr<<p[i][j]<<" ";
@@ -100,11 +132,17 @@ struct Verify {
                 for(int i=0;i<k-1-j;i++)z[i]=(z[i]+z[i+1])>>1;
             }
         }
-        run(a,left,depth+1);
-        run(c,right,depth+1);
+        Ivec wa=w,wc=w;
+        for(int j=0;j<3;j++){
+            Z s=w[u][j]+w[v][j];
+            if(s%2)throw runtime_error("midpoint not representable");
+            wa[v][j]=wc[u][j]=s/2;
+        }
+        run(a,left,depth+1,wa);
+        run(c,right,depth+1,wc);
     }
 };
-int main(){
-    try{ Verify x;x.read(); }
+int main(int argc,char**argv){
+    try{ Verify x;x.read(argc==2 && string(argv[1])=="local"); }
     catch(const exception& e){ cerr<<e.what()<<endl;return 1;}
 }

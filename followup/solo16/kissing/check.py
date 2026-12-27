@@ -26,9 +26,10 @@ def pd(H):
         require(fmpz_mat([r[:i] for r in H[:i]]).det()>0,'bad minor',i)
 
 class Test:
+ n_required=2161
  def __init__(self,w):
     self.n=n=w['n'];self.r=r=w['r'];self.M=M=w['M'];self.b=b=w['b']
-    require(n==2161 and 2<=r<=12 and len(b)==3 and all(type(i)is int and i>=0 for i in b))
+    require(n==self.n_required and 2<=r<=12 and len(b)==3 and all(type(i)is int and i>=0 for i in b))
     require(len(M)==5)
     for H,m in zip(M,[r+1,r,r+2,r,r+1]):
         require(len(H)==m and all(len(row)==m and all(type(i)is int for i in row) for row in H))
@@ -68,13 +69,16 @@ class Test:
     T=(a,b,c)
     tags=tuple(int(i<k) for i in range(3))
     return self.F(T,tags)+sum(self.diag(t,i) for t,i in zip(T,tags))*Q(1,3*(self.n-2))
- def build(self):
+ def polys(self):
     C=self.C
     require((C(one,one,-one,3)-self.q).is_zero(),'exception')
     g=-C(x,y,z)
     a=-(C(one,x,-y,1)+C(one,x,x+y,1)+C(one,y,x+y,1))
     b=-(2*C(one,x,x-1,1)+C(one,one,x,2)+C(one,one,1-x,2))
     h=-(C(one,one,one,3)+3*C(one,one,0*one,2))
+    return g,a,b,h
+ def build(self):
+    g,a,b,h=self.polys()
     require(h.is_constant() and h(0,0,0)>0,'endpoint')
     print('Five Gram tests, extra triangle and two-contact endpoint pass',flush=True)
     return g,a,b
@@ -87,7 +91,7 @@ def regions(poly):
     return [(g,(o,d,e,f)),(r,(o,d,e,h)),(r,(o,e,h,k)),
        (a,(o,(0,1,0),(Q(1,2),Q(1,2),0))),(b,(o,(Q(1,2),0,0)))]
 
-def encode(p,V):
+def encode(p,V,local=False):
     # Homogeneous power coefficients times multi-index factorials.
     d=int(p.total_degree());m=len(V)
     hom=Context.get(('a','b','c','s'))
@@ -109,7 +113,8 @@ def encode(p,V):
         t=Q(2**60)*coef.get(i,0)/top
         b=int(t.numerator)//int(t.denominator)
         yield ' '.join(map(str,i+(b,)))
-    for v in V:yield ' '.join(str(float(t)) for t in v)
+    if not local:
+        for v in V:yield " ".join(str(float(t)) for t in v)
 
 def run(src):
     c=Test(json.loads(src.read_text()))

@@ -10,8 +10,9 @@ import json
 from pathlib import Path
 import sys
 
-R2 = 36
-CORE = (6, 8, 10, 12)
+R2 = 30
+CORE = (6, 8)
+STRIP = (6, 8, 10, 12)
 RADII = range(4, R2 + 1, 2)
 
 
@@ -138,7 +139,7 @@ def prove(cuts, verbose=True):
     tally = Counter()
     seen = {}
     cases = [(a, b) for a in RADII if a <= R2 - 4 for b in CORE]
-    evens = [(a, b, d) for a, b in cases for d in CORE if initial(a, b, d)]
+    evens = [(a, b, d) for a, b in cases for d in STRIP if initial(a, b, d)]
     odds = [(a, b, d) for d in range(5, 4 * R2, 2) for a, b in cases if initial(a, b, d)]
     goals = {key(a, b, d) for a, b, d in odds if a in CORE}
     while True:

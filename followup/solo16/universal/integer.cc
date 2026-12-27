@@ -252,7 +252,8 @@ struct Test{
         int n=clamp(int((dx.v.middle()+U/2)>>B),24,72);
         dx=dx-n;
         if(dx.v.mag()>U)throw Refine{estimate(rad,dx.grad)};
-        J a=h/J(eps);
+        // eps is independent of every box coordinate. Avoid forming its reciprocal squared.
+        J a=h*J(inverse(eps));
         J w=larger(0,1-sq(a));
         J g=(J(2)+J(eps)-d/2)/(1-sq(J(eps))/J(T));
         J A=larger(0,larger(1-g,(15-14*g)/30));

@@ -131,6 +131,10 @@ def emit(out, docs):
         # Side variables 32(R-1)-i, 32(S-1)-j. Angle variable 32t-k.
         # Each table is the full polynomial in these three shifted variables.
         h = 10 if not flag else 6
+        # At T <= 1.64 the shifted radius 32*(sqrt(T)-1) is below 9.
+        # Avoid an unused row at 10 with very large high-degree coefficients.
+        if n >= 20 and not flag and T <= Q(41, 25):
+            h = 9
         put(n, m, h)
         angle = M(
             [[p((k + x) / 32)[b] for k in range(-32, 23) for b in range(m)] for _, _, p in rows]

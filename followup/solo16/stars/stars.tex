@@ -68,8 +68,8 @@ from a local-to-global theorem. If every center has 4320 contacts
 and inner products within each contact set are integral, then every
 squared distance in the packing is even. The packing is periodic
 and has Barnes--Wall density. We also obtain a finite test for
-extension and a local version with explicit radii. The structural proofs require no
-computer search. Unrestricted density and kissing number remain open.
+extension and a local version with explicit radii. The uniqueness radius is sharp, as shown by sixteen incongruent
+packings which first differ at squared distance eight. Unrestricted density and kissing number remain open.
 \end{abstract}
 
 \section{Results}
@@ -156,7 +156,16 @@ In particular each of the nonextendible stars counted in
 Theorem~\ref{nonextend} forces a center that is not full within
 three ball diameters.
 
-Only the numerical count imports exhaustive classifications
+\begin{theorem}\label{extensionE}
+Two packings with all centers full and sharing the origin are
+identical if they agree in the closed ball of radius $\sqrt8$.
+The radius is sharp. One star generating $\E\oplus\E$ has exactly
+sixteen such extensions in fixed coordinates, all agreeing in
+the open ball of radius $\sqrt8$. These extensions are pairwise
+incongruent even allowing translations.
+\end{theorem}
+
+Only the large count in Theorem~\ref{nonextend} imports exhaustive classifications
 \cite{SQS,OP,OPP}. For comparison, Takhanov \cite{Tak} counts
 $4\,072\,728\,621$ isometry classes in a family of infinitesimally
 jammed quaternionic arrangements. We do not assume disjointness
@@ -1138,8 +1147,217 @@ Induction on distance to zero in the union proves agreement
 through radius $R$. The same argument for any two globally full
 packings agreeing through radius four proves uniqueness. This
 finishes Theorem~\ref{patch}.\hfill$\square$
+\section{Reconstructing an array from one star}\label{algorithm}
 
+Here we work in fixed coordinates of Construction E. By Section~7.1
+the doubled roots are periods of any extension in $M=\E\oplus\E$,
+and they generate $2M$. By Section~\ref{patchsec} the array on
+$V\times V$ must have each row and column an affine translate of a
+totally singular four-space, and this condition suffices.
+Write $U$ for the column through zero and $U'$ for the row through
+zero. These are prescribed by the pure stars. On the nonsingular
+indices on both sides, the array is prescribed by the mixed contacts
+after identifying opposite roots. There are 120 nonsingular indices
+on each side and eight neighbors per such row or column.
 
+\begin{lemma}\label{halfrow}
+Let $W$ be a totally singular four-space in $V$. Given the eight
+nonsingular classes $H$ of a root frame, exactly one affine
+translate of a totally singular four-space has nonsingular part $H$
+and is disjoint from $W$.
+\end{lemma}
+\begin{proof}
+The eight classes are pairwise orthogonal for the polar form and
+span a subspace of dimension at most four. The quadratic form
+restricts to a nonzero linear functional on this span, so dimension
+four is necessary. Write $H=t+T$ where $T$ is the three-dimensional
+kernel and $t\in T^\perp$ is nonsingular. The quotient $T^\perp/T$
+is a nondegenerate quadratic plane. The image of $W\cap T^\perp$
+is a singular line, since
+$\dim(W\cap T^\perp)=1+\dim(W\cap T)$ by $W^\perp=W$.
+Thus the plane has two singular lines and a unique nonsingular
+nonzero class $t+T$.
+
+The direction space of an affine completion must contain $T$,
+so is obtained by adjoining one of the two singular lines.
+The translate through $t$ has as its singular part the nonzero
+coset corresponding to the \emph{other} singular line. Exactly
+one such coset misses $W$, proving the lemma.
+\end{proof}
+
+For each nonsingular first index apply Lemma~\ref{halfrow} to
+its eight second indices with $W=U'$. Indeed the row must avoid
+$U'$ since any column through the first index zero is totally
+singular. Likewise fill the columns at nonsingular second indices
+using $U$. This determines the nonsingular part of every row and
+column. For singular indices the remaining entries may admit choices.
+\paragraph{The remaining choices.}
+Consider rows at singular indices outside $U$ and columns at
+singular indices outside $U'$. These lines of the array miss
+zero in their own coordinate. Check that the eight nonsingular
+entries required in each are present and are a frame. Each such
+line now has two possible completions, as in the proof of
+Lemma~\ref{halfrow} with the disjointness requirement removed.
+
+At their mutual crossings the row and column choices must agree
+on occupancy. These are constraints on individual bits and on
+sums of two bits over $\F_2$, since each entry is either constant
+or a bit plus a constant. There are at most $2^{15}$ choices
+after imposing these constraints. Indeed in any free component
+of the graph of two-bit equations, each row vertex has at least
+eight column neighbors. One of its two candidate singular halves
+misses $U'$ entirely and is disjoint from the other half. At each
+of these eight positions the column must also be variable for
+the component to be free. The reverse holds for columns.
+Since there are only 120 singular indices outside $U$ on one side,
+there are at most 15 free components.
+
+For each choice, a row at $x\in U$ contains zero and is a totally
+singular linear four-space. Its entries outside $U'$ are now
+known. If none occur the row is $U'$. Otherwise they span the row
+since the complement of a proper subspace spans the whole space.
+Thus fill these rows and check all row, column and initial conditions.
+This enumerates exactly the possible arrays for a fixed star in
+this ambient lattice.
+
+\paragraph{A general finite test.}
+For a full star $S$ let $L=\Z S$. A global extension lies in an
+even unimodular lattice by Section~7.1. All such containing lattices
+lie between $L$ and $L^*$, a finite quotient. For each of the two
+standard models there are only finitely many embeddings to test,
+since a basis of a containing lattice must be sent to vectors of
+prescribed lengths. One can equivalently map sixteen independent
+members of $S$ into the finite shell of squared length four of
+the model and check the remaining contacts. In the first model
+use the code test of Section~\ref{extension}. Its necessity only
+used generation to force the choice of ambient lattice. In the
+second use the array test above.
+
+\subsection{The radius of determination}
+
+For any packing $X$ with full centers everywhere and $0\in X$,
+\begin{equation}\label{generate}
+          \Z X=\Z (X\cap B_{\sqrt8}(0)).
+\end{equation}
+In the two-factor case each residue class modulo $2M$ has a
+representative of squared length at most eight, and the periods
+$2M$ are generated by twice the roots, themselves in the ball.
+In the sixteen-coordinate case the axis steps and half-sign
+contacts generate all the half-integral classes in \eqref{two}
+and the periods $2\Z^{16}$. They also generate the all-ones vector
+by doubling a half-sign contact and adjusting signs modulo two.
+The code $C$ is invariant under complementation. Indeed its even
+translation by any of its words is again an even extended perfect
+code, and the half-sign part of Construction D is antipodal for
+every such code by Theorem~\ref{classification}. Therefore every
+word of $C$ is of weight at most eight or the complement of
+such a word. This proves \eqref{generate}.
+
+If two packings agree in this ball, \eqref{generate} places both
+in one common $M$. In the two-factor case all occupied classes
+are seen in the ball. In the other case $K$ and the words of $C$
+of weight at most eight determine \eqref{two}. This proves
+uniqueness. We next show that the boundary of the ball is essential.
+
+\subsection{Sixteen extensions of the same star}
+
+Use coordinates $(x,t)\in\F_2^4\times\F_2^4$ on $V$ such that
+$q(x,t)=x\cdot t$ and $U=U'=\{(x,0)\}$. Such coordinates follow
+by choosing a basis for a totally singular four-space and an
+opposite dual basis. Explicitly, first choose polar-dual vectors
+to the four basis vectors. Add suitable original basis vectors
+to make their mutual polar products zero, one pair at a time,
+then add the corresponding basis vector to each nonsingular
+dual vector to make it singular.
+
+Let $\pi$ permute the sixteen indices fixing zero. Start with the
+array
+\[
+             ((x,t),(y,u))\in A_0\quad\Longleftrightarrow\quad
+                                  u=\pi(t).
+\]
+For $t\ne0$ define the sets of eight indices
+\[
+  H_t=\{(x,t):x\cdot t=1\},\quad
+  D_t=\{(x,t):x\cdot t=0\},\quad
+  B_t=\{(x,0):x\cdot t=1\}.
+\]
+Thus $H_t$ is nonsingular and $D_t,B_t$ are singular.
+Define $A_t$ by reversing occupancy of the rectangle
+\[
+                   (D_t\cup B_t)\times
+                   (D_{\pi(t)}\cup B_{\pi(t)})
+\]
+in $A_0$. The new rows and columns are still affine totally
+singular four-spaces. In the second coordinate, putting $s=\pi(t)$,
+a row in $D_t$ changes to $H_s\cup B_s$, an affine translate of
+$\{(y,0),(y,s):y\cdot s=0\}$. A row in $B_t$ becomes that linear
+space itself. The column argument is identical. Every changed
+pair consists of two nonzero singular classes, hence has minimum
+squared length eight.
+
+These are the only possible arrays extending the star at zero
+in this model. Indeed the nonsingular rows and columns are
+already determined by Lemma~\ref{halfrow}. A row in $D_t$ has
+nonsingular entries $H_s$ and must select $D_s$ or $B_s$ as its
+singular half. The corresponding column alternative applies
+to $D_s$. Agreement across $D_t\times D_s$ forces one common
+choice for this entire rectangle. At most one $t$ can use the
+changed choice. Otherwise at an index in $B_t\cap B_{t'}$, of
+size four for $t\ne t'$, the row would contain zero along with
+two disjoint sets of eight entries $D_{\pi(t)},D_{\pi(t')}$.
+The remaining entries are forced by the span argument above.
+
+\subsection{Distinguishing the sixteen packings}
+
+Identify four-bit vectors with $0,\ldots,15$ by binary expansion.
+In that order take
+\[
+       \pi=(0,8,13,11,1,6,5,4,15,2,3,7,14,9,12,10).
+\]
+The graph of $\pi$ spans $\F_2^4\times\F_2^4$, and no pair of
+affine bijections preserves this graph except the identity pair,
+even if exchanges of the two factors are allowed. A short exact
+check is described below.
+
+For this choice the star generates $M=\E\oplus\E$. In one factor
+the pure points generate the inverse image of $U$, since they
+represent every nonzero class of $U$ and their pair sums include
+twice every root by Lemma~\ref{affine}'s first paragraph of proof.
+Modulo these two inverse images, the mixed points give the nonzero
+pairs $(t,\pi(t))$, proving generation. Thus any extension with full
+centers lies in this same $M$ by unimodularity.
+
+Any Euclidean congruence between the packings has translation in
+$M$ and linear part preserving $M$, by the span of differences.
+Its action preserves the two factors or exchanges them. Indeed the
+roots in each form one connected component under nonorthogonality,
+since the signed coordinate pairs are connected and span.
+It induces affine maps on the two copies of $V$ up to exchange.
+The most frequent row direction is $U'$ and the most frequent
+column direction is $U$, each with multiplicity 256 in $A_0$
+and 240 otherwise. Thus the maps descend to affine maps on the
+two four-dimensional quotients. In the $16\times16$ cells of
+the array obtained by grouping indices by their quotient labels,
+the cells with more than 128 entries still trace exactly the graph
+of $\pi$. The changed diagonal cells on the graph have size
+192 instead of 256, and the two new cells have size 64. By the
+graph check the quotient action is the identity. The cells of
+size 192 then determine $t$ or show that no switch occurred.
+This proves pairwise incongruence, completing Theorem~\ref{extensionE}.
+
+\paragraph{Finite check.}
+Build a bijective linear map one basis image at a time, always
+outside the span of the earlier images, then add a translation.
+This gives $16\cdot15\cdot14\cdot12\cdot8=322560$ maps $f$.
+Test $\pi f\pi^{-1}$ and $\pi f\pi$ for affinity, corresponding
+respectively to preservation and exchange of factors.
+For a map $g$ test $g(x)+g(0)=g(b)+g(x+b)$ for the lowest nonzero
+bit $b$ of each nonzero $x$. This recurrence determines $g$ from
+$g(0)$ and the four basis values. Only $f$ the identity in the
+first test succeeds. The script \texttt{switch.py} also checks
+the binary span by successive addition and verifies all sixteen
+arrays directly.
 \begin{thebibliography}{9}
 \bibitem{SQS} P. Kaski, P. R. J. \"Osterg{\aa}rd and O. Pottonen,
 \emph{The Steiner quadruple systems of order 16}, J. Combin. Theory

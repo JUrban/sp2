@@ -64,7 +64,7 @@ def kernel(a,b,c,ga,gb,B):
     return sum(h*sum(x*sum(y*int(b) for b,y in zip(row,w)) for row,x in zip(A,r0))
                for A,h,r0,w in zip(B,f,u,v))
 
-def calculate(data):
+def calculate(data,N=2161):
     ok(data['n']==N and data['r']==5)
     B=data['M']
     b=data['b']
@@ -92,9 +92,13 @@ def calculate(data):
         z=tri(c,a,-L,mc,ma,1)/(mc+ma+1)
         return x+y+z
     end=cycle(R.zero,L,-L,0,1,1)
-    ok(end.is_ground and end[(0,0,0)]>0)
+    if N==2161:ok(end.is_ground and end[(0,0,0)]>0)
+    else:ok(N==2160 and not end)
     # The full product cube and two charts for its part with x+y+z <= 2.
     p=tri(X*L,Y*L,Z*L,0,0,0)
+    if N==2160:
+        return [p,p.compose({Z:-Z}),cycle(X*L,Y*L,-(X+Y)*L,0,0,0),
+                cycle(X*L,(1-X)*L,-L,0,0,1)]
     v=(1-X)*Y
     return [p,p.compose({Y:v,Z:-Z}),
             p.compose({X:1-X,Y:1-v,Z:-(X+v)*Z}),

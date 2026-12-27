@@ -57,8 +57,8 @@ def bounds():
 
 def rational():
     # A and the other 15 entries are products against an orthogonal root frame.
-    for q in (6, 8, 10, 12):
-        delta = F(13, 10) if q == 6 else F(1)
+    for q in (6, 8, 10, 12, 14):
+        delta = F(3, 2) if q == 6 else F(1)
         assert F(3 * q, 5) > delta**2
         # A+x_i are in [2,q/2]. Enumerate their histograms. When 2A is not
         # integral, every A-x_i lies strictly between 0 and delta.
@@ -71,7 +71,7 @@ def rational():
                 a = F(linear + sign * isqrt(d), 16)
                 if a <= delta or (2 * a).denominator == 1:
                     continue
-                assert not all(0 <= x - a <= a and 0 < 2 * a - x <= delta for x in sig)
+                assert not all(0 <= x - a <= a and 0 < 2 * a - x < delta for x in sig)
         assert all((j * j * (j * j - 1) * (j * j - 4)) % 360 == 0 for j in range(q // 2 + 1))
         assert F(1, 4) * F(-3, 4) * F(-15, 4) / 360 == F(1, 512)
     print("All rational non-half-integral frame cases excluded.")
@@ -107,7 +107,7 @@ def histograms(count, maximum, target, end):
 
 def strips():
     cases = 0
-    for q, a in product((6, 8, 10, 12), (4, 8)):
+    for q, a in product((6, 8, 10, 12, 14), (4, 8)):
         for p in range(a // 4 % 2, isqrt(a * q) + 1, 2):
 
             def moment(i, j):
@@ -142,6 +142,39 @@ def strips():
     print(f"Polarization and {cases} short-representative cases pass.")
 
 
+def fourteen():
+    # Keep every candidate under the inequalities in the text, independently
+    # of the preceding full enumeration of histograms.
+    out = []
+    for p, h in product(range(0, 11, 2), (6, 14, 22)):
+        m2 = 56 + (h - 30) // 4 + 7 * p * p
+        for m1 in range(1 + h * min(p, 7)):
+            m3 = F(321 * p + 12 * p**3 + m1, 4)
+            if (m3 - m1) % 6 or m1 * m1 > h * m2 or m2 * m2 > m1 * m3 or m2**3 > h * m3 * m3:
+                continue
+            out.append((p, h, m1, m2, m3))
+    assert out == [(2, 22, 38, 82, 194), (4, 22, 60, 166, 528), (6, 22, 82, 306, 1150)]
+    polys = [[0, -2, 3, -1], [24, -26, 9, -1], [0, 12, -7, 1]]
+    for (p, h, m1, m2, m3), coeff, value in zip(out, polys, [-24, -66, -8]):
+        assert all(sum(c * z**i for i, c in enumerate(coeff)) >= 0 for z in range(p + 1))
+        assert sum(c * x for c, x in zip(coeff, [h, m1, m2, m3])) == value
+    print("Three residual height patterns at squared length 14 excluded.")
+
+
+def four():
+    c = F(1037, 1000)
+    for d, cut in [(10, F(149, 20)), (F(149, 20), 6)]:
+        assert (d + 4 - cut) ** 2 < 4 * c * c * d
+    assert 4 < c * c * 6
+    for a, limit in [(14, 0), (16, F(135, 4))]:
+        assert 360 * (a**3 - 21 * a**2 + 126 * a - 384) > 2160 * limit
+    w = [1]
+    for j in range(1, 14, 2):
+        w.append(F(comb(16, j) - (17 - j) * w[-1], j + 1))
+    assert w == [1, 0, 140, 448, 870, 448, 140, 0] and sum(w) + 1 == 2048
+    print("Radius four boundary inequalities and binary counts pass.")
+
+
 def patch():
     c = F(1037, 1000)
     b = F(1, 8)
@@ -162,4 +195,6 @@ if __name__ == "__main__":
     bounds()
     rational()
     strips()
+    fourteen()
+    four()
     patch()

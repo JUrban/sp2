@@ -17,10 +17,11 @@ Use balls of radius one and distinct translates $L,t+L$. The first column is a *
 | 0.825 | 0.014565235313199 | [ap825.json](ap825.json) | [log](ap825.log) | [log](ap825.cross.log) |
 | 1 | 0.010942184344143 | [ap100.json](ap100.json) | [log](ap100.log) | [log](ap100.cross.log) |
 | 1 | 0.010913173899117 | [ap100r.json](ap100r.json) | [log](ap100r.log) | [log](ap100r.cross.log) |
+| 1 | 0.010859583783438 | [ap100c.json](ap100c.json) | [log](ap100c.log) | [log](ap100c.cross.log) |
 
 <!-- rows-end -->
 
-The first row excludes an improvement over Barnes–Wall when $\operatorname{dist}(2t,L)^2\ge 3.256$. When $L,t+L,2t+L$ are three distinct translates and together form a packing, the last row gives the strict upper bound **0.0163697608486755** for the three after multiplication by $3/2$. This leaves a gap to Barnes–Wall. The method makes no claim for arbitrary unions of three translates.
+The first row excludes an improvement over Barnes–Wall when $\operatorname{dist}(2t,L)^2\ge 3.256$. When $L,t+L,2t+L$ are three distinct translates and together form a packing, the last row gives the strict upper bound **0.0162893756751570** for the three after multiplication by $3/2$. This leaves a gap to Barnes–Wall. The method makes no claim for arbitrary unions of three translates.
 
 ## Reproduce the arithmetic
 

@@ -8,7 +8,7 @@ These are proposed theorems for review. The unrestricted 16-dimensional kissing 
 
 * **Theorems 1 and 2.** An integral star has at most 4320 points. At equality it is an antipodal spherical 7-design and is infinitesimally jammed. All equality cases arise in two constructions. In the first one, a Steiner quadruple system on 16 coordinates and an even extended perfect binary code may be chosen independently. The second uses a relation on pairs of $E_8$ roots with orthogonal frames as rows and columns. Isometries can give repeated descriptions.
 * **Theorem 3.** A packing with full centers everywhere has all squared distances even. It is periodic and has density $\pi^8/(16\cdot8!)$. No test of longer distances is assumed.
-* **Theorems 4 and 5.** At least 273,426,771,252,759,742,800 pairwise nonisometric integral stars of size 4320 force a center that is not full within distance six. More generally, if every center within distance $3\sqrt{12}$ of an occupied site is full, the entire patch agrees with a unique globally full packing. Six suffices if the central star generates a unimodular lattice.
+* **Theorems 4 and 5.** At least 273,426,771,252,759,742,800 pairwise nonisometric integral stars of size 4320 force a center that is not full within distance six. More generally, if every center within distance $2\sqrt{12}$ of an occupied site is full, the entire patch agrees with a unique globally full packing. Six suffices if the central star generates a unimodular lattice.
 * **Theorem 6.** Among globally full packings, the patch through squared radius eight about one center determines the entire packing. The threshold is sharp. Sixteen pairwise nonisometric examples have *identical* neighborhoods at squared radii four and six. Section 10 gives a finite test for which stars can extend.
 * **Theorem 7.** Fix 3840 mixed contacts in the second construction as in Section 11. The choices of the remaining 480 contacts give exactly 4489 congruence classes of stars. Only 256 can extend to a packing with every center full. The 210 unique, 45 double and one sixteenfold completion counts refer to fixed coordinates. This proof uses no published enumeration tables.
 
@@ -25,7 +25,7 @@ python -B switch.py
 python -B pure.py
 ~~~
 
-* [check.py](check.py) recomputes the zonal coefficients, the line counts and the polarization comparisons, including a separate enumeration of feasible height histograms. See [check.log](check.log).
+* [check.py](check.py) recomputes the zonal coefficients, the line counts and the polarization comparisons, including a separate enumeration of feasible height histograms and the arithmetic for moving the ball in Section 9. See [check.log](check.log).
 * [counts.py](counts.py) checks the count using published table entries. See [counts.log](counts.log). The inputs come from [Kaski, Östergård and Pottonen](https://pottonen.kapsi.fi/sqs16.pdf), [Östergård and Pottonen, Table I and Sections IV–V](https://arxiv.org/pdf/0806.2513) and [Östergård, Pottonen and Phelps, Table XI](https://arxiv.org/pdf/0903.2749). The script does not repeat those classifications.
 * [switch.py](switch.py) checks the 16 arrays, the quotient span and all 322,560 affine permutations in both orders of the two factors. See [switch.log](switch.log).
 * [pure.py](pure.py) generates the 270 choices on each side, tests the forced columns and elementary shears, and checks all 316 resulting arrays in the given coordinates. See [pure.log](pure.log).

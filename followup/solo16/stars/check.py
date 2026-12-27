@@ -57,7 +57,7 @@ def bounds():
 
 def rational():
     # A and the other 15 entries are products against an orthogonal root frame.
-    for q in (6, 8, 10):
+    for q in (6, 8, 10, 12):
         delta = F(13, 10) if q == 6 else F(1)
         assert F(3 * q, 5) > delta**2
         # A+x_i are in [2,q/2]. Enumerate their histograms. When 2A is not
@@ -107,7 +107,7 @@ def histograms(count, maximum, target, end):
 
 def strips():
     cases = 0
-    for q, a in product((6, 8, 10), (4, 8)):
+    for q, a in product((6, 8, 10, 12), (4, 8)):
         for p in range(a // 4 % 2, isqrt(a * q) + 1, 2):
 
             def moment(i, j):
@@ -127,18 +127,39 @@ def strips():
                     assert m2.denominator == end.denominator == 1
                     assert histograms(h, min(p, q // 2), int(m2), int(end)) == 0
                 cases += 1
-    for q in (6, 8, 10):
+    for q in (6, 8, 10, 12):
         assert (4 * q + 106) ** 2 > 44 * (24 * q + 188)
         assert (4 * q + 110) ** 2 > 52 * (24 * q + 190)
         for p in (6, 8):
-            assert 16 * (4 * q - 6 + 7 * p * p) ** 3 > 22 * ((24 * q + 7) * p + 12 * p**3) ** 2
+            for h in (6, 14, 22):
+                assert (
+                    16 * (4 * q + (h - 30) // 4 + 7 * p * p) ** 3
+                    > h * ((24 * q - 15 + h) * p + 12 * p**3) ** 2
+                )
     assert (F(37, 5) - 2) ** 2 < 4 * F(37, 5)
     for q, r in [(6, 10), (8, 12), (10, 16)]:
         assert (r + 4 - (q + 2)) ** 2 <= 4 * r
     print(f"Polarization and {cases} short-representative cases pass.")
 
 
+def patch():
+    c = F(1037, 1000)
+    b = F(1, 8)
+    value = 360 - 360 * (c * c + 2 * b) + 540 * (b * b + 2 * c * c * b) - 2160 * c * c * b * b
+    assert value == F(18577125, 10**8) > 0
+    r = F(386, 100)
+    t = F(7, 8)
+    assert c * r > 4 and r * r < (2 - t) ** 2 * 12
+    assert (r * r - 16 * t) / (1 - t) + 12 * t < 18
+    assert (F(37, 2) - r * r - (1 - t) ** 2 * 12) ** 2 > 4 * r * r * (1 - t) ** 2 * 12
+    assert (48 - 24 - 4) ** 2 > 4 * 24 * 4
+    a = F(37, 2)
+    assert (a + 4 - 14) ** 2 < 4 * a
+    print("Moving ball and directional tests pass.")
+
+
 if __name__ == "__main__":
     bounds()
     rational()
     strips()
+    patch()

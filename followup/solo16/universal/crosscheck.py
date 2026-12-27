@@ -1,0 +1,181 @@
+"""Independent check of the universal inequality with one projection.
+Exact construction of tensor Taylor tables for the box checker.
+"""
+
+from pathlib import Path
+import struct, sys, json, subprocess, hashlib
+from math import comb, factorial as fac
+from tempfile import TemporaryDirectory
+from fractions import Fraction
+from itertools import product
+from flint import fmpq as Q, fmpq_poly as P, fmpq_mat as M
+
+here = Path(__file__).resolve().parent
+top = here.parent
+sys.path[:0] = [str(top), str(top.parents[1] / "sprint/a28/bv3")]
+from partner_cross import x, gram, basis, quad, univar, long_value
+from even_check import need, polynomials, positive_ray
+from independent import build, triples, entry, gegen
+
+if not __debug__:
+    raise ValueError("enable assertions")
+U = 1 << 48
+
+
+def read(doc):
+    N = (1 << 16) - 1
+    z, G, s = doc["z"], doc["G"], doc["unit"]
+    T = Q(doc["T"])
+    eps = Q(doc["e"])
+    need(type(s) == int and s > 0 and Q(doc["sigma"]) == 16 and doc["h"] == 1)
+    need(1 < T < Q(7, 4) and 0 < eps < Q(1, 10) and all(type(v) == int for v in z))
+    p, k = len(G) // 2, len(G[-1])
+    need(k >= 2 and len(G) == 2 * p + 1)
+    for i, g in enumerate(G):
+        need(
+            len(g) == k + int(i == 0)
+            and all(len(r) == len(g) and all(type(v) == int for v in r) for r in g)
+        )
+        gram(g)
+    f, g = polynomials(z)
+    n = fac(len(z) + 6) // fac(7)
+    need(g[0] > 0)
+    ratio = Q(256, fac(8)) * (f[0] + Q(G[0][0][0] * n, 2 * N)) / g[0]
+    need(0 < ratio < Q(str(Fraction(doc["claim"]))))
+    print("Matrix checks", len(G), "upper ratio", ratio, flush=True)
+    H = P(f)(x * 16) * Q(N, n * s)
+    print(
+        "Rays",
+        positive_ray(g),
+        positive_ray([-int(v) for v in H(T + x).numer().coeffs()]),
+        flush=True,
+    )
+    (a,) = doc["caps"]
+    w = a["cap"]
+    need(w["dim"] == 16)
+    c, _, _, tri, diag, _ = build(w)
+    stats, depth = triples(tri, w["d_bv"], c)
+    print("Spherical projection", stats, "depth", depth, flush=True)
+    F, m = Q(a["f"]), a["m"]
+    need(type(m) == int and m >= 2 and F > 1)
+    end = 1 + (T - 1) / F
+    need(1 - Q(1, 2) / end <= c)
+    b = entry(w["b"]["b11"])
+    need(b >= 0)
+    B = [list(map(entry, r)) + [0] for r in w["G"][0]["entries"]]
+    B = M(B + [[0] * len(B) + [b]])
+    W = M(a["W"]) / s
+    rho = Q(a["rho"], s)
+    C = M(a["C"]) / s
+    need(rho > 0)
+    gram((C - (W * B * W.transpose()) / rho).tolist())
+    l = C.nrows()
+    Y = [gegen(16, i, x) for i in range(w["d_bv"] + 1)] + [P([1])]
+    V = [sum(a * b for a, b in zip(row, Y, strict=True)) for row in (W * B).tolist()]
+    # Short diagonal in the squared-radius variable.
+    cut = (T - x) / (T - 1)
+    L = ((end - x) / (end - 1)) ** m
+    A = basis(x, k, T - 1)
+    S = [p * cut for p in A]
+    D = (quad(G[0], [1] + S, [1] + S) - G[0][0][0]) / 2
+    for j, g in enumerate(G[1:], 1):
+        D += quad(g, S, S) * (x if j % 2 else 1) / 2
+    D = D / s
+    extra = basis(x, l, T - 1)
+    D2 = cut * L * quad(C.tolist(), extra, extra)
+    E = P([Q(8**j, fac(j)) for j in range(128)])
+    err = Q(16**128, fac(128)) / (1 - Q(16, 129))
+    for lo, hi, ds in [(1, end, D + D2), (end, T, D)]:
+        r = lo + (hi - lo) * x
+        v = ds(r)
+        print(
+            "Diagonal",
+            lo,
+            hi,
+            univar(-v * E(r) - H(r) - err * sum(abs(a) for a in v.coeffs())),
+            flush=True,
+        )
+    # Represent K as a sum of row(R) matrix row(S)' times angle(t).
+    terms = []
+    for j, g in enumerate(G):
+        d = [p(x * x) * x ** (j % 2) for p in A]
+        Z = M([row[-k:] for row in g[-k:]]) / s
+        terms.append((d, Z, gegen(16, j, x) / comb(13 + j, j)))
+    cap = []
+    v = [L(x * x), (cut * L**2)(x * x)]
+    sw = M([[0, 1], [1, 0]])
+    cap.append((v, sw, rho * (diag + b)))
+    for u, h in zip(extra, V, strict=True):
+        cap.append(([v[0], (u * L)(x * x)], sw, 2 * h))
+    return H, T, end, eps, terms, cap
+
+
+def emit(out, docs):
+    H, T, end, eps, terms, cap = docs
+
+    def put(*vals):
+        out.write(struct.pack("<%dq" % len(vals), *vals))
+
+    def fixed(q):
+        return int((U * q).floor())
+
+    put(*map(fixed, (T, end, eps)))
+    for j in range(24, 73):
+        # Polynomial upper bound in U-scaled units on |16d-j|<=1.
+        q = long_value(U * H, Q(j - 1, 16), Q(j + 1, 16))((1 + x) / 2)
+        need(all(c.q == 1 for c in q.coeffs()))
+        put(len(q.coeffs()), *map(int, q.coeffs()))
+    for flag, rows in enumerate([terms, terms + cap]):
+        n = 1 + max(v.degree() for vs, _, _ in rows for v in vs)
+        m = 1 + max(p.degree() for _, _, p in rows)
+        # Side variables 32(R-1)-i, 32(S-1)-j. Angle variable 32t-k.
+        # Each table is the full polynomial in these three shifted variables.
+        h = 10 if not flag else 6
+        put(n, m, h)
+        angle = M(
+            [[p((k + x) / 32)[b] for k in range(-32, 23) for b in range(m)] for _, _, p in rows]
+        )
+        J, denj = angle.numer_denom()
+        AA = []
+        for vs, Z, _ in rows:
+            a = []
+            for i in range(h + 1):
+                rr = 1 + (i + x) / 32
+                vec = [v(rr) for v in vs]
+                a.append(M([[v[b] for v in vec] for b in range(n)]))
+            AA.append([[(u * Z) * v.transpose() for v in a] for u in a])
+        for i in range(h + 1):
+            large = 0
+            for j in range(i, h + 1):
+                A = M([r[i][j].entries() for r in AA]).transpose()
+                K, denk = A.numer_denom()
+                # Pack floor(U*coefficient), upper bound larger by 1 unit.
+                den = int(denk * denj)
+                need(den > 0)
+                data = [(int(w) << 48) // den for w in (K * J).entries()]
+                large = max(large, max(map(abs, data)))
+                put(*data)
+            print("Table", flag, "row", i, "size", n, m, "largest", large / U, flush=True)
+
+
+def run(name):
+    data = Path(name).read_bytes()
+    print("Input", hashlib.sha256(data).hexdigest(), flush=True)
+    obj = json.loads(data)
+    with TemporaryDirectory() as tmp:
+        coeff = Path(tmp) / "data.bin"
+        exe = Path(tmp) / "boxes"
+        with coeff.open("wb") as file:
+            emit(file, read(obj))
+        subprocess.run(["c++", "-std=c++20", "-O3", here / "integer.cc", "-o", exe], check=True)
+        for test in (0, 1):
+            result = subprocess.run(
+                [exe, coeff, str(test)], text=True, stdout=subprocess.PIPE, check=True
+            )
+            print(result.stdout, end="", flush=True)
+            need(result.stdout.endswith("Integer case %d PASS\n" % test))
+    print("CROSS PASS 16D density <", obj["claim"])
+
+
+if __name__ == "__main__":
+    run(sys.argv[1] if len(sys.argv) > 1 else here / "claim.json")

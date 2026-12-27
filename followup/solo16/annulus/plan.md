@@ -49,3 +49,29 @@ using concavity of the square root. A tighter bound uses that both radii are at 
  \ \sup_x\sum_{|y-x|\ge D}H(|y-x|)\ \sum_z\delta_z.
 \]
 Use the annular packing estimate of the cutoff 32 argument. If the multiplier is less than one this proves sharpness by periodic Fourier summation. The same compactness argument as before may allow positive tolerance after replacing the discontinuous contact count by a continuous narrow weight and moving the small errors to the matching part of the proof.
+## A polynomial that includes the incoming terms
+
+Replace the threshold argument above by the following stronger calculation. It avoids any distinction between saturated and deficient sources. Try to take $D=4$ and $H(d)=A d^{-15/2}e^{-\pi\sqrt3d}$. Let $S$ sum $H$ over ordered pairs with non-even squared distance. At a given pair $x,y$ of length $d$ and a contact step $s$ at $x$ let $z=(y-x)\cdot s/d$. The possible predecessors with incoming step $-s$ have first points $x+js$, $j=1,2$. Set
+\[
+ u=1/d,\quad l_j=\sqrt{1+2jzu+4j^2u^2},\qquad
+ t_j=(z+4ju)/l_j .
+\]
+Thus $dl_j$ is the predecessor distance and $t_j$ is the argument of its forward weight. Look for an increasing nonnegative $W$ and a polynomial $P$ of degree seven with spherical mean close to one such that
+\[
+ W(z)-\sum_{j=1,2,\ l_j\ge4u}
+ l_j^{-15/2} e^{-\pi\sqrt3(2jz+4j^2u)/(1+l_j)} W(t_j)\ge P(z).
+\]
+The condition is local in $z,u$. If it holds, the sum of $H(d)P(z)$ over all bad pairs and their steps is bounded above by the charges where $x+2s$ is absent. Each corresponding step $-s$ at $x+s$ is unpaired. Its cost involves a single sum of $H(d) W(z)$ over $y$. This is the meaning of the objective of [the search](search.py) which minimizes the spherical mean of $W$. Search over $W=\sum c_i(z-a)_+^i$ with $c_i\ge0$. The finite samples play no role in the proof if one can verify the displayed inequality on the full rectangle.
+
+To control each missing step, choose a nonnegative polynomial $T$ majorizing $W$ even after angular averaging. Require $\sum T_i P_i^{16}(z/2)P_i^{16}(v)\ge W(z)$ on $v\in[\sqrt{7/8},1]$ in the basis used above. For a center at radius $d$, every direction in its Blichfeldt ball makes an angle with cosine at least $\sqrt{1-2/d^2}$ with the original direction. On the half-ball toward the origin take the spherical average with this angle fixed. Thus $H(d)W(z)$ summed over possible partners is at most the ordinary annular estimate $\mathcal E$ times the spherical mean of $T$, by positivity and layer integration.
+
+To control the left side take $R(t)=(t+3)(t+C)t(t^2-1)(t^2-4)$ with $C>4$, normalized by its spherical mean. Let $b_i$ be its positive Gegenbauer coefficients. For a contact cloud with $n=4320-\delta$ points, $U$ unpaired, write $M_i$ for the sum of its spherical feature vectors of degree $i$, normalized to unit lengths. Then
+\[
+ \sum_{i=1}^7 b_i\|M_i\|^2+540\frac{C-4}{C+3}U=n\delta.
+\]
+Write $P=\sum p_iP_i^{16}(z/2)$. The angular error from $p_0 n$ is a linear combination of the seven harmonic sums. Its square summed over partners with weights $H$ is bounded above by
+\[
+ \mathcal E\left(\sum_{i=1}^7\frac{p_i^2}{b_i h_i \lambda_i^2}\right)
+ \left(\sum_i b_i\|M_i\|^2\right),
+\]
+where $h_i$ is the dimension of harmonic polynomials and $\lambda_i=\min P_i^{16}(v)$ on $[\sqrt{7/8},1]$. Indeed average each square separately on the same inward half-balls by Jensen, and apply Cauchy--Schwarz to the sum of weighted norms. One final Cauchy--Schwarz over the bad pairs gives an error proportional to $\sqrt{S}$, with coefficient controlled by the unused part of the unpaired budget. This is a more favorable estimate than taking a maximum over angular errors. The desired conclusion is $S<\sum\delta$ when the latter is positive.

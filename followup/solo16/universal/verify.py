@@ -5,14 +5,16 @@ from tempfile import TemporaryDirectory
 import hashlib
 import json
 import subprocess
-import sys
+import argparse
+from concurrent.futures import ThreadPoolExecutor
 import ucore
 import ubasis
 
 here = Path(__file__).resolve().parent
 
 
-def run(name):
+def run(name, jobs=1):
+    ucore.need(1 <= jobs <= 64)
     data = Path(name).read_bytes()
     print("Input", hashlib.sha256(data).hexdigest(), flush=True)
     obj = json.loads(data)
@@ -51,10 +53,8 @@ def run(name):
                 ],
                 check=True,
             )
-        for cmd, flag in [
-            ([fl, ml], "Certified long-edge domain"),
-            ([ft, mt, "0"], "Certified domain 0"),
-        ]:
+
+        def check(cmd, flag):
             with subprocess.Popen(cmd, text=True, stdout=subprocess.PIPE) as p:
                 done = False
                 for line in p.stdout:
@@ -62,8 +62,26 @@ def run(name):
                     if flag == line.strip():
                         done = True
                 ucore.need(p.wait() == 0 and done, "failed domain", flag)
+
+        check([fl, ml], "Certified long-edge domain")
+        if jobs == 1:
+            check([ft, mt, "0"], "Certified domain 0")
+        else:
+
+            def part(n):
+                check([ft, mt, "0", str(n), str(jobs)], f"Certified part {n} of {jobs} in domain 0")
+
+            with ThreadPoolExecutor(max_workers=jobs) as pool:
+                list(pool.map(part, range(jobs)))
+            print("Certified domain 0")
     print("PASS 16D density <", obj["claim"])
 
 
 if __name__ == "__main__":
-    run(sys.argv[1] if len(sys.argv) > 1 else here / "quadratic" / "claim.json")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("input", type=Path, nargs="?", default=here / "quadratic" / "claim.json")
+    parser.add_argument(
+        "--jobs", type=int, default=1, help="parallel workers for the triangle test"
+    )
+    args = parser.parse_args()
+    run(args.input, args.jobs)

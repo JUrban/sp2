@@ -201,19 +201,22 @@ struct Search{
         red[axis].h=m;b[axis].l=m;
         visit(red,depth+1);visit(b,depth+1);
     }
-    void run(){
+    void run(int part,int total){
+        need(total>=1&&total<=64&&0<=part&&part<total);
         constexpr int N=8;
         auto at=[](int i){return I(double(i)/N,double(i+1)/N);};
-        for(int i=0;i<N;i++)for(int j=domain?i:0;j<N;j++)for(int k=0;k<N;k++)visit({at(i),at(j),at(k)});
+        for(int i=0;i<N;i++)for(int j=domain?i:0;j<N;j++)for(int k=0;k<N;k++)
+            if(((i*N+j)*N+k)%total==part)visit({at(i),at(j),at(k)});
         show();
         need(fetestexcept(FE_INVALID|FE_DIVBYZERO|FE_OVERFLOW)==0,"floating point exception");
-        printf("Certified domain %d\n",domain);
+        if(total==1)printf("Certified domain %d\n",domain);
+        else printf("Certified part %d of %d in domain %d\n",part,total,domain);
     }
 };
 }
 int main(int argc,char**argv){
     try{
-        need(argc==3);
+        need(argc==3||argc==5);
         need(fegetround()==FE_TONEAREST);
         volatile double low=numeric_limits<double>::denorm_min();
         need(low>0 && low+low==up(low),"requires gradual underflow");
@@ -222,6 +225,6 @@ int main(int argc,char**argv){
         int domain=atoi(argv[2]);
         need(domain==0||domain==1);
         Search test{b,domain};
-        test.run();
+        test.run(argc==5?atoi(argv[3]):0,argc==5?atoi(argv[4]):1);
     }catch(const exception &e){fprintf(stderr,"FAIL %s\n",e.what());return 1;}
 }

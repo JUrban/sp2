@@ -170,3 +170,32 @@ Add the nonnegative local expressions to the left side of the Poisson estimate. 
        \left(P(0)+\frac{g}{2N}\right).
 \]
 The $g$ in the final display is the first matrix entry.
+
+## Affine lower bound used in the primary verifier
+
+On a box in the variables $\sqrt r,\sqrt s,t$, where $t$ is the cosine,
+the primary verifier stores lower bounds on the tensor Bernstein coefficients
+of the negative kernel. The scalar credit from the opposite edge can vary
+rapidly where this kernel is nearly tight. The additional test in
+[long.cc](long.cc) incorporates the slope of the credit.
+
+Extend the credit $C$ over the whole box by taking the positive part of
+the negative radial factor, using the same continuous share and clipping
+the taper below at zero. This agrees on $d\ge T$ by the radial test.
+Let $z$ denote the box center, $h_i$ the half-widths, and $D_i$ interval
+enclosures of the partial derivatives on each smooth piece. For any
+chosen slopes $v_i$,
+\[
+ C(x)\ \ge\ C(z)+\sum_i v_i(x_i-z_i)
+               -\sum_i h_i\max_{u\in D_i}|u-v_i|.
+\]
+Integrate along the line segment from $z$ to $x$. At a maximum or
+minimum the derivative enclosure includes the active branches. A segment
+contained in a tie has the same tangential derivative from either branch.
+All functions are piecewise smooth with finitely many pieces along the
+segment. The coefficient at multi-index $j$ of this affine lower bound
+in tensor degrees $n_i$ is given by setting $x_i-z_i=h_i(2j_i/n_i-1)$.
+The constant and each of the three increments are independently rounded
+down after scaling. Their magnitudes are bounded by $2^{59}$ before
+addition to a kernel coefficient of magnitude at most $2^{60}$.
+Nonnegativity of every resulting sum certifies the box.

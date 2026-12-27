@@ -3,6 +3,7 @@
 namespace {
 using Z=int64_t;
 using Wide=__int128_t;
+J operator/(const J &a,const J &b){return a*inv(b);}
 using V=vector<Z>;
 using Box=array<I,3>;
 // Endpoints of the actual dyadic subdivision, enclosed separately.
@@ -64,6 +65,69 @@ struct Clear{
         need(isfinite(z)&&z>=0);
         return (Z)floor(min(z,double(Z(1)<<59)));
     }
+    // The affine lower enclosure of the credit is a degree-one polynomial.
+    // Test its coefficients in the same tensor basis as the kernel.
+    bool centered(const V &f,const Intervals &zbox)const {
+        J x[3];
+        for(int i=0;i<3;i++){
+            I center=(zbox[i].l+zbox[i].h)*I(.5);
+            x[i]=J(zbox[i].range(),center,i);
+        }
+        J r=square(x[0]),s=square(x[1]),a=(r+s-J(2))/J(eps);
+        if(a.b.l>=1)return false;
+        J d=r+s-J(2)*x[0]*x[1]*x[2];
+        if(d.b.h<T.l||d.b.l<1||d.b.h>5)return false;
+        J g=(J(2)+eps-d*J(.5))/(J(1)-square(eps)/T);
+        J q=J(1)/J(15),v=vmax(J(1)-g,J(.5)-J(7)*q*g);
+        for(int i:{25,33,40,50,75,100,200,400}){
+            J b=J(i)/J(100),b2=square(b);
+            v=vmax(v,(q+b2-g*((J(1)-J(2)*b)*q+b2))/square(J(1)+b));
+        }
+#ifdef INTEGER_SHARES
+        // At fixed d every alternative uses the same nonnegative taper.
+        J D=d*J(.5)-J(1);
+        v=vmax(v,D-J(6)*square(eps));
+        for(int m=1;m<=9;++m){
+            J base=J(32)*(D-eps)-J(31)/J(m+1);
+            v=vmax(v,-vmax(-base,-(J(1)/J(m))));
+        }
+#ifdef WEIGHTED_SHARES
+        for(int i:{33,40,50,60,75,100,125,150}){
+            J b=J(i)/J(100),b2=square(b);
+            J q0=(q+b2-(J(1)-D)*((J(1)-J(2)*b)*q+b2))/square(J(1)+b);
+            v=vmax(v,q0-J(1+(i>=100))*square(eps));
+        }
+#endif
+#endif
+
+        J credit=J(2)*clamp1(vmax(v,0))*vmax(1-square(a),0)
+                        *vmax(-H.eval(d),0)*expneg(J(sigma)*d*J(.5));
+        if(!credit.ok())return false;
+        // For each coordinate use one slope and subtract a uniform error
+        // from the interval variation of the derivative.
+        const I scale0=I(double(scale));
+        I base=credit.c*scale0;
+        Z part[3][120];
+        for(int j=0;j<3;j++){
+            I slope(credit.d[j].mid());
+            I width=(zbox[j].h-zbox[j].l)*I(.5);
+            I incr=width*scale0;
+            base=base-incr*I((credit.d[j]-slope).absmax());
+            for(int i=0;i<dims[j];i++){
+                I z=incr*slope*(I(2*i)/I(dims[j]-1)-I(1));
+                if(!z.ok()||z.absmax()>=double(Z(1)<<59))return false;
+                part[j][i]=Z(floor(z.l));
+            }
+        }
+        if(!base.ok()||base.absmax()>=double(Z(1)<<59))return false;
+        Z b=Z(floor(base.l));
+        int pos=0;
+        for(int i=0;i<dims[0];i++)for(int j=0;j<dims[1];j++){
+            Z s=b+part[0][i]+part[1][j];
+            for(int k=0;k<dims[2];k++)if(f[pos++]+s+part[2][k]<0)return false;
+        }
+        return true;
+    }
     // Prove f>=0 wherever phi>=0, with lower coefficients f and upper coefficients phi.
     bool constrained(const V &f,const V &phi,Z credit) const{
         Z num=0,den=1;
@@ -99,6 +163,7 @@ struct Clear{
         if(constrained(f,phi,0)){clipped++;return;}
         Z credit=price(b);
         if(credit&&constrained(f,phi,credit)){priced++;return;}
+        if(depth>=15&&centered(f,b)){priced++;return;}
         if(depth>=90){
             show();
             printf("Unresolved credit %lld\n",(long long)credit);

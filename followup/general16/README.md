@@ -2,6 +2,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[Updated unrestricted bound and finite volume](radial/README.md)** · The density of arbitrary packings is at most **0.022455112759**. Simultaneous disjoint allocation in radius $\sqrt3$ improves to more than **10.4800422696859** units per center. The new radial coefficients use the local inequalities from the earlier work.
+
 **[Finite volume at radius $\sqrt3$](volume/volume.pdf)** · [Source and checks](volume/README.md). Every center can simultaneously receive a disjoint region of volume 10.4800094644878 within this radius. Larger matching neighborhoods allow the sharp weight 16. The resulting unrestricted upper density bound is the same as the starting one.
 
 The question is whether every set of centers in $\mathbb R^{16}$ with mutual distances at least two has upper number density at most $1/16$. For unit balls this would give occupied fraction $\pi^8/(16\cdot8!)$. The earlier [lattice draft](../solo16/single/single.pdf) uses closure under addition. For arbitrary packings the starting upper bound is [0.022455192541221](../solo16/universal/README.md).
@@ -14,4 +16,5 @@ The question is whether every set of centers in $\mathbb R^{16}$ with mutual dis
 4. **Translates and stability.** Try to close the two-translate case by studying how far a shift can move away from a half-period without forcing lower density. This would give a restricted theorem. Use it to test ideas for arbitrary periodic packings.
 
 The priorities can change with evidence. Proofs should include reproducible checks and distinguish sampled searches from bounds. External references for the local approach include [the Kepler proof](https://arxiv.org/abs/1501.02155) and the recent dimension-four manuscripts by [Jaswal](https://manvirjaswal.github.io/papers/sphere-packing-dimension-4/) and [Li](https://hexagonmath.org/pdf/2612.02146v1). See also [Cohn, de Laat and Salmon](https://arxiv.org/abs/2206.15373) on three-point bounds and [Cohn and Triantafillou](https://arxiv.org/abs/1909.04772) for a limitation of the two-point linear program. I have not independently verified these works.
+
 See the [center and midpoint criterion](midpoint/criterion.md) for the matrix inequality and the [two-translate notes](center/README.md) for the labeled-lattice experiment.

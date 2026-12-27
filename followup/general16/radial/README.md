@@ -55,3 +55,12 @@ python -B cross.py
 [First check](check.py) · [Log](check.log). The Laguerre recurrence and the polynomial tests use rational arithmetic. The diagonal test uses the degree 133 and 134 Taylor polynomials bounding $\exp(-8r)$ by Taylor's theorem. For each fixed sign of $P$ one of the polynomials gives the upper bound. Both are tested. Nonnegative coefficients suffice on a ray. Otherwise split the ray at one and use $1+2x$ and $1/(1+2x)$, clearing denominators positively.
 
 [Second check](cross.py) · [Log](cross.log). It uses the binomial formula for both polynomial bases, multiplies the diagonal inequality through by $\exp(8r)$ and brackets it between the degree 108 Taylor polynomial and that polynomial plus a geometric bound on the tail at 16. All signs are proved by testing an endpoint and accounting for every complex root with certified enclosures. The multiplier comparison has a known factor $x$ which both checks remove. Both scripts multiply the diagonal inequality by the positive common denominator, so its entries are integers before the polynomial evaluation.
+## Sampled search
+
+The [optional script](search.py) uses the old numerical fit, NumPy, SciPy, CVXPY via the helper imports and a linear program with constraints added at candidate maxima. With one BLAS thread the [repeated search](search.log) reproduced both integer lists exactly on the development machine.
+
+~~~sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B search.py
+~~~
+
+An optional filename prefix saves new proposals. Only the exact checks determine acceptance.

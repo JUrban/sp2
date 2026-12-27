@@ -105,3 +105,12 @@ The working construction used Chebyshev polynomials on the height interval and p
 ### 22:15–22:16 · Unrestricted bound
 
 Both full calculations for the base certificate in progress at 21:07 passed. The larger integer subdivision had 40,748,528 nodes. The final fit from retained samples reproduced the export byte for byte. After radial comparison we have **0.022454232096732** for arbitrary packings and, with a different radial replacement, a finite allocation exceeding **10.4804543849323** per center in radius $\sqrt3$. [Reproduction and assumptions](share/README.md). Revision `a016fb2`. This still leaves a factor of about 1.527 to prove.
+### 22:20–22:39 · Near sums, even and odd comparisons
+
+The full cone replay with primary computations and tables, and the full partners replay with the earlier checks enabled, both passed. The proofs connecting the arithmetic to the theorems remain subject to review.
+
+The [triple experiment](link/README.md) at the weaker 11.75 cutoff found little gain even after hypothetically removing all near sums of the form $x+y=v$ among the contacts. In the numerical optimization most of the largest negative products occur in groups of about 14 partners per contact with product close to $-2.93$. Pairs within each such group seem strongly constrained to product two.
+
+For the energy comparison I tried retaining signed terms near the ends of contact progressions. A further improvement is to allow a degree-seven odd angular polynomial added to the existing degree-six even one. Opposite directions cancel the new part at every interior site. Its cost involves odd-degree discrepancies of the whole contact set. Sampled fits for endpoint costs at the low squared distances give around 0.39 for the signed even part alone and around 0.29 with both parts, compared with the rigorous 0.549 in the paper. There are also charges for the marks, the high partners and the discrepancies. An attempt to avoid all contact progressions by comparing only a single edge or two edges across an even middle term ran into infeasibility in several discretizations.
+
+**Next tests.** Try a new two-shell comparison, allowing slack on the integral products for the difficult case with mostly unpaired contacts. Test a pointwise bound on marks from the tighter angular restriction, and look for other costs of having many partners near $-2.93$. Optimize the whole comparison before certifying individual constants.

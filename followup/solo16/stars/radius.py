@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import sys
 
-R2 = 30
+R2 = 26
 CORE = (6, 8)
 STRIP = (6, 8, 10, 12)
 RADII = range(4, R2 + 1, 2)
@@ -42,11 +42,12 @@ def initial(a, b, d):
 @cache
 def options(a, b, d):
     """Orient each line u so m=x.u >=0. n=2(x-y).u may have either sign."""
-    assert 4 <= a <= R2 - 4 and 4 <= b <= R2
+    assert 4 <= a <= R2 and 4 <= b <= R2
     p = a - b + d
     out = {}
     bound = isqrt(16 * d)
-    for m in range(1 + isqrt(4 * a)):
+    h = max(0, (a + 4 - R2) // 2)
+    for m in range(h, 1 + isqrt(4 * a)):
         for n in range(-bound if m else 0, bound + 1):
             # determinant for (x,2(x-y),u)
             if (a * n - p * m) ** 2 > (4 * a - m * m) * (4 * a * d - p * p):
@@ -71,6 +72,14 @@ def options(a, b, d):
 
 
 def feasible(a, b, d, ruled_out, marked):
+    # When m<h neither contact is known to be full.  Include a
+    # rectangle even when some of it could fail the Gram conditions.
+    h = max(0, (a + 4 - R2) // 2)
+    if h:
+        N = isqrt(16 * d - 1) + 1
+        for m in (0, h):
+            for n in (-N, N):
+                yield m, n
     for (m, n), (odd, integral) in options(a, b, d).items():
         if ruled_out.isdisjoint(odd) and marked.isdisjoint(integral):
             yield m, n
@@ -128,9 +137,52 @@ def dot(c, v):
     return sum(x * y for x, y in zip(c, v))
 
 
+@cache
+def controls(z):
+    """60 times degree-six Bernstein coefficients of powers on [z, z+1]."""
+    return [
+        [
+            sum(
+                comb(j, k) * z ** (j - k) * comb(i, k) * (60 // comb(6, k))
+                for k in range(min(i, j) + 1)
+            )
+            for j in range(7)
+        ]
+        for i in range(7)
+    ]
+
+
+def rectangle(a, d, c):
+    h = max(0, (a + 4 - R2) // 2)
+    N = isqrt(16 * d - 1) + 1
+    for x in range(h):
+        for y in range(-N, N):
+            for u in controls(x):
+                for v in controls(y):
+                    values = [u[i] * v[j - i] for j in (0, 2, 4, 6) for i in range(j + 1)]
+                    if dot(c, values) < 0:
+                        return False
+    return True
+
+
 def separates(a, b, d, H, c):
     assert len(c) <= 16 and all(type(x) is int for x in c)
-    return dot(c, moments(a, b, d)) < 0 and all(dot(c, basis(m, n)) >= 0 for m, n in H)
+    return (
+        dot(c, moments(a, b, d)) < 0
+        and all(dot(c, basis(m, n)) >= 0 for m, n in H)
+        and rectangle(a, d, c)
+    )
+
+
+def eight(t, H, c):
+    """The count at |n|=3 is divisible by eight when |n|<=3 on odd lines."""
+    assert len(c) <= 16 and all(type(x) is int for x in c)
+    if any(n % 2 and abs(n) > 3 for m, n in H):
+        return False
+    if not all(dot(c, basis(m, n)) >= 0 for m, n in H):
+        return False
+    g = min(dot(c, basis(m, n)) for m, n in H if abs(n) == 3)
+    return g > 0 and dot(c, moments(*t)) < 8 * g
 
 
 def prove(cuts, verbose=True):
@@ -138,17 +190,37 @@ def prove(cuts, verbose=True):
     ruled_out = set()
     tally = Counter()
     seen = {}
-    cases = [(a, b) for a in RADII if a <= R2 - 4 for b in CORE]
-    evens = [(a, b, d) for a, b in cases for d in STRIP if initial(a, b, d)]
-    odds = [(a, b, d) for d in range(5, 4 * R2, 2) for a, b in cases if initial(a, b, d)]
+    cases = [(a, b) for a in RADII for b in CORE]
+    evens = [(a, b, d) for a, b in cases if a <= R2 - 4 for d in STRIP if initial(a, b, d)]
+    odds = [
+        (a, b, d)
+        for d in range(5, 4 * R2, 2)
+        for a, b in cases
+        if (a <= R2 - 4 or d <= 15) and initial(a, b, d)
+    ]
     goals = {key(a, b, d) for a, b, d in odds if a in CORE}
     while True:
         before = len(ruled_out), len(marked)
         for t in evens:
             if t not in marked:
-                if all(n % 2 == 0 or abs(n) <= 1 for m, n in feasible(*t, ruled_out, marked)):
+                H = list(feasible(*t, ruled_out, marked))
+                if all(n % 2 == 0 or abs(n) <= 1 for m, n in H):
                     marked.add(t)
                     tally["strip"] += 1
+                elif t in cuts and eight(t, H, cuts[t]):
+                    marked.add(t)
+                    tally["congruence"] += 1
+                    if verbose:
+                        print(
+                            "Mark",
+                            *t,
+                            "options",
+                            len(H),
+                            "moment sum",
+                            dot(cuts[t], moments(*t)),
+                            "minimum price",
+                            min(dot(cuts[t], basis(m, n)) for m, n in H if abs(n) == 3),
+                        )
         for t in odds:
             k = key(*t)
             if k in ruled_out:

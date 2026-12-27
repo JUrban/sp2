@@ -4,18 +4,21 @@ Read the [six-page proof](translates.pdf). Work with minimum distance two and tw
 
 | Lower bound | Strict upper bound | Certificate |
 | ---: | ---: | --- |
+| 0.878 | 0.014340928143908 | [ac878.json](ac878.json) |
+| 0.89 | 0.014004574923074 | [ac89.json](ac89.json) |
 | 0.91 | 0.014669344174468 | [pt91.json](pt91.json) |
 | 0.92 | 0.014697274399178 | [pt92.json](pt92.json) |
 | 0.93 | 0.014649135095358 | [pt93.json](pt93.json) |
 | 1 | 0.013414556925697 | [full.json](full.json) |
 | 1 | 0.013135459590717 | [full69.json](full69.json) |
 | 1 | 0.011950629893852 | [act1.json](act1.json) |
+| 1 | 0.011414608773013 | [ac100.json](ac100.json) |
 
-The last row uses [angular inequalities on all three layers](third.md), checked by `python -B active.py act1.json` and `python -B active_cross.py act1.json`. Compare [the first result](act1.log) and [the other computation](act1-cross.log).
+The rows with certificate names starting with ac use [angular inequalities on all three layers](third.md), checked by `python -B active.py act1.json` and `python -B active_cross.py act1.json`. Compare [the first result](act1.log) and [the other computation](act1-cross.log).
 
-Thus the union of **three** distinct translates $L,t+L,2t+L$ in a packing has density less than 0.017925944840778. These conclusions use neither the lattice theorem nor the stability theorem.
+Thus the union of **three** distinct translates $L,t+L,2t+L$ in a packing has density less than 0.0171219131595195. These conclusions use neither the lattice theorem nor the stability theorem.
 
-The first and last rows are improvements obtained after the six-page paper. The proof uses Proposition 5 unchanged and reruns the tests of Section 4 with $k=7$ and $p=6$. The first row uses $d=65$ and six frequency intervals. The last row uses $d=69$ and eight frequency intervals. The Bernstein degree for the triangle tests in the first checker is 19. The three original rows remain for replay of the paper.
+The files pt91 and full69 use Proposition 5 unchanged and rerun the tests of Section 4 with $k=7$ and $p=6$. The former uses $d=65$ and six frequency intervals. The latter uses $d=69$ and eight frequency intervals. The Bernstein degree for the triangle tests in the first checker is 19. The three original rows remain for replay of the paper.
 
 ## Replay
 
@@ -26,6 +29,18 @@ for f in pt91 pt92 pt93 full full69
 do
     python -B check.py "$f.json" || exit 1
     python -B crosscheck.py "$f.json" || exit 1
+done
+~~~
+
+For the angular extension use the following loop.
+
+~~~sh
+for f in act1 ac89 ac878 ac100
+do
+    python -B active.py "$f.json" || exit 1
+    python -B active_cross.py "$f.json" || exit 1
+    python -B search/active_export.py "search/$f" "$f-remake.json"
+    cmp "$f.json" "$f-remake.json" || exit 1
 done
 ~~~
 

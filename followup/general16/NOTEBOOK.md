@@ -114,3 +114,15 @@ The [triple experiment](link/README.md) at the weaker 11.75 cutoff found little 
 For the energy comparison I tried retaining signed terms near the ends of contact progressions. A further improvement is to allow a degree-seven odd angular polynomial added to the existing degree-six even one. Opposite directions cancel the new part at every interior site. Its cost involves odd-degree discrepancies of the whole contact set. Sampled fits for endpoint costs at the low squared distances give around 0.39 for the signed even part alone and around 0.29 with both parts, compared with the rigorous 0.549 in the paper. There are also charges for the marks, the high partners and the discrepancies. An attempt to avoid all contact progressions by comparing only a single edge or two edges across an even middle term ran into infeasibility in several discretizations.
 
 **Next tests.** Try a new two-shell comparison, allowing slack on the integral products for the difficult case with mostly unpaired contacts. Test a pointwise bound on marks from the tighter angular restriction, and look for other costs of having many partners near $-2.93$. Optimize the whole comparison before certifying individual constants.
+### 22:40–23:01 · Separate paired contacts from unpaired ones
+
+[This plan](directed/plan.md) combines three sets in the polynomial comparison, puts a price on a signed odd part of the angular table and restarts the radial tail at squared distance 22. In the first endpoint search I missed a case with only one odd term left. The corrected search gives about 0.133 on a coarse grid, with the angular estimate and endpoint calculation still to be certified.
+
+The three-set calculation gave a **local inequality**. Under the 11.75 rule take $2\le\delta\le4320$ and use $\ell=.0007$, $\kappa=(480\ell-1)/72$ in the triangle correction. Then
+\[
+  \mathcal L + .11\delta+.18 U+.009(n-U)+
+       (4D_e+2.05D)/4320\le 41.54\delta.
+\]
+[The primary check](directed/check_shell.py) passed, including 75,177 off-diagonal coefficients and the signs for degrees up to 22 in each of twelve rows. The smallest slack was 1.975 at zero unpaired contacts and deficit two. The row covering the most unpaired contacts at small heights needed degree five in both the heights and the projected zonal kernels. This is feasible because the shell that counts neighbors at squared distance six need only pay for the actual unpaired contacts on the near-opposite interval. The paired contacts use even polynomials with a different diagonal term. The new comparison only uses distances between members of the two shells at the one center.
+
+**Next steps.** Check the arithmetic independently, supply the two small-deficit arguments, then test the low angular estimate, the lines and endpoint costs on the continuous domains. If they fit their combined budget this gives a new conditional density result. Keep the distinction between that target and the unrestricted bound.

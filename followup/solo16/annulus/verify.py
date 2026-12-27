@@ -75,8 +75,8 @@ def kernel():
     amp = (first + second) * 32768 / pi * r**7 * r.sqrt()
     check(amp < target)
     e = target * (-alpha * r).exp() * 18 * (1 + r * r / 2) ** 8 / (r**7 * r.sqrt())
-    e *= (alpha + R(15) / 8) / (alpha - R(17) / 8)
-    check(e < 47)
+    e *= (alpha + R(15) / 8) / (alpha - R(121) / 72)
+    check(e < 41)
     print("Cusp amplitude", amp.str(12), "annular sum", e.str(12))
 
 
@@ -108,7 +108,7 @@ def positive(M, depth=0):
 
 def angular():
     check(a > 0 and w[0] == 0 and min(w.coeffs()) >= 0)
-    check(tc[0] == 6 and len(tc) == 11)
+    check(tc[0] == Q(66, 10) and len(tc) == 11)
     u = Q(187, 200)
     check(8 * u**2 < 7)
     v = [controls(f, u, 1, 10) for f in g]
@@ -146,11 +146,11 @@ def constants():
         check(min(c) > 0)
         size = comb(15 + i, 15) - comb(13 + i, 15)
         total += pz[i] ** 2 * b[0] / (size * b[i] * min(c) ** 2)
-    check(total < 36)
+    check(total < 43)
     print("p0", pz[0], "moment coefficient", R(total).str(12))
-    check(Q(47 * 36, 4 * 4320) * 5 < Q(1, 2))
-    check(Q(47 * 6 * 43, 540 * 36) * Q(10001, 10000) < Q(63, 100))
-    check((Q(63, 100) + Q(47, 4320)) / (Q(979, 1000) - Q(1, 5)) < Q(83, 100))
+    check(Q(41 * 43, 4 * 4320) * 5 < Q(55, 100))
+    check(Q(41 * 66 * 43, 5400 * 36) * Q(10001, 10000) < Q(63, 100))
+    check((Q(63, 100) + Q(41, 4320)) / (Q(979, 1000) - Q(1, 5)) < Q(83, 100))
 
 
 def angular_transfer():
@@ -162,6 +162,7 @@ def angular_transfer():
     pols = [-p, w(x - a) - p]
 
     def upper(j, l, r, v, y):
+        # l,r bound the NEGATIVE of the current dot product z, matching |y-js|.
         if 1 + 2 * j * r * v + (4 * j * j - 16) * v * v < 0:
             return R(0)
         t = j * y
@@ -186,8 +187,8 @@ def angular_transfer():
         check(depth < 60)
         if min(bern) > 0:
             l, r, v, y = map(R, [left, right, lo, hi])
-            i = upper(1, l, r, v, y)
-            j = upper(2, l, r, v, y)
+            i = upper(1, -r, -l, v, y)
+            j = upper(2, -r, -l, v, y)
             if i is not None and j is not None and 10001 * (i + j) < 10000 * R(min(bern)):
                 return 1, depth
         if right - left > 4 * (hi - lo) or min(bern) <= 0:

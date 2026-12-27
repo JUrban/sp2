@@ -16,3 +16,6 @@ Both scripts use [coefficients.json](coefficients.json). The first uses Python i
 [search.py](search.py) is optional. Its sampled linear programs suggest the coefficients of the polynomials P and W in the reflection inequality and T in the angular majorant. The last line of [search.log](search.log) reproduces the JSON input with Python 3.12, NumPy 2.5.5 and SciPy 1.18.1. Other solver versions may select different optima. The acceptance tests use the printed integers independently of the search.
 
 The earlier [notes](plan.md) describe the path to the angular argument. The draft supersedes the pilot estimates.
+## Correction, 27 December 2026
+
+Use the revised draft. The first PDF had a sign error in the formula for incoming weights in the reflection argument. For a reversed step $s$ at the current origin and $z=s\cdot y/|y|$, the previous origin $js$ has distance $|y-js|$ with square $|y|^2-2jz|y|+4j^2$. The new coefficients and both checkers use this formula, with a tighter radial estimate. The statement of the density bound and the factor 0.83 are unchanged. The additional script `coordinates.py` tests the geometry on actual vectors numerically and is separate from the rigorous checks.

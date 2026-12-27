@@ -27,8 +27,8 @@ The weighted sum dominates $H(d)$ between $D$ and $5.5$. For a lower bound take 
 
 ## Incoming terms
 
-For each reflected pair with new origin $0$ and step $s$, the center $s$ must be present in either type. If $|s-y|^2\ge14$, allow both incoming terms as before. If $|s-y|^2=12$ allow only the $j=2$ term. In that case the two squared lengths sum to 32. In all other cases neither term is possible, since $|2s-y|^2=2|s-y|^2+8-|y|^2<14$ if $|s-y|^2\le10$ and $|y|^2>14$. This extra restriction is essential. The new polynomial certificate should have $T_0=6.7$ and harmonic coefficient below 46.
+For each reflected pair with new origin $0$ and step $s$, the center $s$ must be present in either type. If $|s-y|^2\ge14$, allow both incoming terms as before. If $|s-y|^2=12$ allow only the $j=2$ term. In that case the two squared lengths sum to 32. In all other cases neither term is possible, since $|2s-y|^2=2|s-y|^2+8-|y|^2<14$ if $|s-y|^2\le10$ and $|y|^2>14$. This extra restriction is essential. The new polynomial certificate should have $T_0=6.96$ and harmonic coefficient below 51.
 
 ## Final comparison
 
-Take $\epsilon=.14$ for Young's inequality on the harmonic error. Its coefficient on $\mathcal D$ is at most $.65$, since $34\cdot46/(4\cdot4320\epsilon)<.65$. The unpaired cost is at most $34\cdot6.7\cdot1.0001\,U$. For $\delta<80$ this is at most $.75\mu(U-A)$. For larger $\delta$ use the absolute error 167 on replacing $U$ by $U-A$. These two costs together are then at most $.77\cdot4320\delta$. This leaves a strict margin for the rounding and reflection errors.
+Take $\epsilon=.15$ for Young's inequality on the harmonic error. Its coefficient on $\mathcal D$ is at most $.67$, since $34\cdot51/(4\cdot4320\epsilon)<.67$. The unpaired cost is at most $34\cdot6.96\cdot1.0001\,U$. For $\delta<80$ this is at most $.78\mu(U-A)$. For larger $\delta$ use the absolute error 167 on replacing $U$ by $U-A$. These two costs together are then at most $.785\cdot4320\delta$. This leaves a strict margin for the rounding and reflection errors.

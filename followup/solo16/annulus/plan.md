@@ -53,13 +53,13 @@ Use the annular packing estimate of the cutoff 32 argument. If the multiplier is
 
 Replace the threshold argument above by the following stronger calculation. It avoids any distinction between saturated and deficient sources. Try to take $D=4$ and $H(d)=A d^{-15/2}e^{-\pi\sqrt3d}$. Let $S$ sum $H$ over ordered pairs with non-even squared distance. At a given pair $x,y$ of length $d$ and a contact step $s$ at $x$ let $z=(y-x)\cdot s/d$. The possible predecessors with incoming step $-s$ have first points $x+js$, $j=1,2$. Set
 \[
- u=1/d,\quad l_j=\sqrt{1+2jzu+4j^2u^2},\qquad
- t_j=(z+4ju)/l_j .
+ u=1/d,\quad l_j=\sqrt{1-2jzu+4j^2u^2},\qquad
+ t_j=(-z+4ju)/l_j .
 \]
 Thus $dl_j$ is the predecessor distance and $t_j$ is the argument of its forward weight. Look for an increasing nonnegative $W$ and a polynomial $P$ of degree seven with spherical mean close to one such that
 \[
  W(z)-\sum_{j=1,2,\ l_j\ge4u}
- l_j^{-15/2} e^{-\pi\sqrt3(2jz+4j^2u)/(1+l_j)} W(t_j)\ge P(z).
+ l_j^{-15/2} e^{-\pi\sqrt3(-2jz+4j^2u)/(1+l_j)} W(t_j)\ge P(z).
 \]
 The condition is local in $z,u$. If it holds, the sum of $H(d)P(z)$ over all bad pairs and their steps is bounded above by the charges where $x+2s$ is absent. Each corresponding step $-s$ at $x+s$ is unpaired. Its cost involves a single sum of $H(d) W(z)$ over $y$. This is the meaning of the objective of [the search](search.py) which minimizes the spherical mean of $W$. Search over $W=\sum c_i(z-a)_+^i$ with $c_i\ge0$. The finite samples play no role in the proof if one can verify the displayed inequality on the full rectangle.
 

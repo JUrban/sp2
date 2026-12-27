@@ -30,8 +30,8 @@ def crit(
             np.linspace(-2, 2, 2 * n + 1),
             np.linspace(-1.075, -0.29, n + 1),
             -np.linspace(4 / D, 4 / D + 0.025, n // 4 + 1),
-            a,
-            np.linspace(a, a + 0.12, n // 4 + 1),
+            -a,
+            -np.linspace(a, a + 0.12, n // 4 + 1),
         ]
     )
     us = np.broadcast_to(u, (len(z), len(u[0])))
@@ -60,9 +60,10 @@ def crit(
         return V(np.minimum(w, 2.0)) * C[:, None]
 
     F = sum(f(j) for j in [1, 2])
-    X = np.stack([z**j for j in range(8)]).T
+    # Here z is the negative of the outgoing projection, so use -z in W and P.
+    X = np.stack([(-z) ** j for j in range(8)]).T
     mu = np.array([1.0, 0.0, 0.25, 0.0, 1 / 6, 0.0, 1 / 6, 0.0])
-    G = np.c_[X, F - V(z)]
+    G = np.c_[X, F - V(-z)]
     R = -(minslack + spike * np.sum(F, axis=1))
     # Keep largest constraints on first solve
     h, t = roots_jacobi(1024, 6.5, 6.5)
@@ -168,12 +169,10 @@ def reconstruct():
     raw, weights = crit(a=a, n=240, nu=72)
     p = np.rint(raw * 100000).astype(int).tolist()
     p[0] -= 2000
-    w = [0] + np.rint(weights[:-1] * 10000).astype(int).tolist()
-    if abs(weights[-1]) > 0.00004:
-        raise ArithmeticError("unexpected leading term")
+    w = [0] + np.rint(weights * 10000).astype(int).tolist()
     t = cap(a, np.array(w[1:]) / 10000, 10, n=2000, gap=0.02)
     T = np.rint(t * 100000).astype(int).tolist()
-    T[0] = 600000
+    T[0] = 660000
     return {"a_1000": 965, "P_100000": p, "W_10000": w, "T_100000": T}
 
 

@@ -165,9 +165,9 @@ def envelope():
     demand(4 * a - 6 * pi < 3 and F(10, 9) ** 30 < 24)
     k += F(".00075") * 24 / (12 * pi)
     demand(k * 32768 * 2**15 / pi < 2500000)
-    E = 2500000 * e_minus(4 * a) / 2**15 * 18 * 9**8 * (a + F(15, 8)) / (a - F(17, 8))
-    demand(E < 47)
-    print("Gaussian moments yield amplitude < 2500000 and annular sum < 47.")
+    E = 2500000 * e_minus(4 * a) / 2**15 * 18 * 9**8 * (a + F(15, 8)) / (a - F(121, 72))
+    demand(E < 41)
+    print("Gaussian moments yield amplitude < 2500000 and annular sum < 41.")
 
 
 def gegen(n):
@@ -207,12 +207,12 @@ def integrate():
         z = shift(g, F("0.935"))
         demand(b > 0 and min(z) > 0)
         total += q * q / (b * h * z[0] ** 2)
-    demand(total < 36 and F("0.935") ** 2 < F(7, 8))
+    demand(total < 43 and F("0.935") ** 2 < F(7, 8))
     # Norm bound, unpaired expense and surplus.
-    demand(36 * 47 < 4 * F(1, 5) * 4320 * F(1, 2))
-    demand(F(10001, 10000) * 6 * 47 < F(63, 100) * F(540 * 36, 43))
-    demand(F(47, 4320) + F(63, 100) < (p0 - F(1, 5)) * F(83, 100))
-    print("Spherical integrals give harmonic coefficient < 36 and expenditure < 83/100.")
+    demand(43 * 41 < 4 * F(1, 5) * 4320 * F(55, 100))
+    demand(F(10001, 10000) * F("6.6") * 41 < F(63, 100) * F(540 * 36, 43))
+    demand(F(41, 4320) + F(63, 100) < (p0 - F(1, 5)) * F(83, 100))
+    print("Spherical integrals give harmonic coefficient < 43 and expenditure < 83/100.")
 
 
 def trim(f):
@@ -256,7 +256,7 @@ def sturmpositive(f, lo, hi):
 
 
 def angle_test():
-    demand(len(T) == 11 and T[0] == 6 and w[0] == 0 and min(w) >= 0 and knee == F(".965"))
+    demand(len(T) == 11 and T[0] == F("6.6") and w[0] == 0 and min(w) >= 0 and knee == F(".965"))
 
     # v=(.935+s)/(1+s). Prove positivity coefficientwise for s>=0,
     # applying Sturm's theorem in the other variable.
@@ -358,8 +358,9 @@ def transfer():
             demand(n < 70 and r > l and y > v)
             slack = lower(l, r)
             if slack > 0:
-                u = term(1, l, r, v, y)
-                t = term(2, l, r, v, y)
+                # The previous origin at j*s approaches along -s.
+                u = term(1, -r, -l, v, y)
+                t = term(2, -r, -l, v, y)
                 if u is not None and t is not None and 10000 * slack > 10001 * (u + t):
                     total += 1
                     continue

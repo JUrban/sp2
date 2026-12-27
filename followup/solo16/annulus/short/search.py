@@ -32,22 +32,22 @@ def crit(
         np.r_[
             np.linspace(-2, 2, 2 * n + 1),
             np.linspace(-1.1, -0.28, n + 1),
-            a,
-            np.linspace(a, a + 0.12, n // 4 + 1),
+            -a,
+            -np.linspace(a, a + 0.12, n // 4 + 1),
         ]
     )
     k = np.array([4.0, 6.0, 8.0, 10.0, 12.0])
     z = np.c_[
         np.broadcast_to(z[None, :], (len(u), len(z))),
         (d * d - 10) / (2 * d),
-        (d * d + 4 - k) / (2 * d),
+        -(d * d + 4 - k) / (2 * d),
         (10 - d * d) / (2 * d),
         (8 - d * d) / (2 * d),
         (D * D - 16 - d * d) / (4 * d),
     ]
     u = np.broadcast_to(u, z.shape)
     d = np.broadcast_to(d, z.shape)
-    fwd = d * d + 4 - 2 * z * d
+    fwd = d * d + 4 + 2 * z * d
     ok = (
         (z >= -2)
         & (z <= 2)
@@ -75,9 +75,10 @@ def crit(
         return V(np.minimum(w, 2.0)) * C[:, None]
 
     F = sum(f(j) for j in [1, 2])
-    X = np.stack([z**j for j in range(8)]).T
+    # Here z is the negative of the outgoing projection, so use -z in W and P.
+    X = np.stack([(-z) ** j for j in range(8)]).T
     mu = np.array([1.0, 0.0, 0.25, 0.0, 1 / 6, 0.0, 1 / 6, 0.0])
-    G = np.c_[X, F - V(z)]
+    G = np.c_[X, F - V(-z)]
     R = -(minslack + spike * np.sum(F, axis=1))
     # Keep largest constraints on first solve
     h, t = roots_jacobi(1024, 6.5, 6.5)
@@ -184,11 +185,11 @@ def reconstruct():
     a = 0.94
     raw, weights = crit(a=a, n=180, nu=72)
     p = np.rint(raw * 100000).astype(int).tolist()
-    p[0] -= 4000
+    p[0] -= 2000
     w = [0] + np.rint(weights * 10000).astype(int).tolist()
     t = cap(a, np.array(w[1:]) / 10000, 10, n=2000, gap=0.02, cl=0.925)
     T = np.rint(t * 100000).astype(int).tolist()
-    T[0] = 670000
+    T[0] = 696000
     return {"a_1000": 940, "P_100000": p, "W_10000": w, "T_100000": T}
 
 

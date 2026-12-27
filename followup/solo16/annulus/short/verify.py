@@ -51,7 +51,7 @@ def positive(M, depth=0):
 
 def angular():
     check(a > 0 and w[0] == 0 and min(w.coeffs()) >= 0)
-    check(tc[0] == Q(67, 10) and len(tc) == 11)
+    check(tc[0] == Q(696, 100) and len(tc) == 11)
     u = Q(185, 200)
     check(7 * u**2 < 6)
     v = [controls(f, u, 1, 10) for f in g]
@@ -82,22 +82,22 @@ def constants():
     check(b[0] == Q(4 * 43, 3) and min(b) > 0)
     check(h(-4) / b[0] == Q(540 * 36, 43) and (h(4) + h(-4)) / b[0] == 4320)
     check(all(h(i) == 0 for i in range(-3, 3)))
-    check(Q(959, 1000) < pz[0] < Q(961, 1000))
+    check(Q(979, 1000) < pz[0] < Q(981, 1000))
     total = 0
     for i in range(1, 8):
         c = controls(g[i], Q(185, 200), 1, i)
         check(min(c) > 0)
         size = comb(15 + i, 15) - comb(13 + i, 15)
         total += pz[i] ** 2 * b[0] / (size * b[i] * min(c) ** 2)
-    check(total < 46)
+    check(total < 51)
     print("p0", pz[0], "moment coefficient", R(total).str(12))
 
-    check(Q(34 * 46 * 100, 4 * 4320 * 14) < Q(65, 100))
-    step = Q(10001, 10000) * 34 * Q(67, 10)
+    check(Q(34 * 51 * 100, 4 * 4320 * 15) < Q(67, 100))
+    step = Q(10001, 10000) * 34 * Q(696, 100)
     frac = step / Q(540 * 36, 43)
-    check(frac < Q(75, 100) * Q(68, 100))
-    check(Q(65, 100) + step * 167 / (4320 * 80) < Q(77, 100))
-    check((Q(77, 100) + Q(34, 4320)) / (Q(959, 1000) - Q(14, 100)) < Q(96, 100))
+    check(frac < Q(78, 100) * Q(68, 100))
+    check(Q(67, 100) + step * 167 / (4320 * 80) < Q(785, 1000))
+    check((Q(785, 1000) + Q(34, 4320)) / (Q(979, 1000) - Q(15, 100)) < Q(96, 100))
     check(14 * Q(26727, 100000) ** 2 > 1)
 
 
@@ -110,6 +110,7 @@ def angular_transfer():
     pols = [-p, w(x - a) - p]
 
     def upper(j, l, r, v, y):
+        # l,r bound the NEGATIVE of the current dot product z, matching |y-js|.
         far_possible = not (1 + 2 * r * v - 10 * v * v < 0)
         twelve_possible = j == 2 and not (
             1 + 2 * r * v - 8 * v * v < 0 or 1 + 2 * l * y - 8 * y * y > 0
@@ -140,8 +141,8 @@ def angular_transfer():
         check(depth < 60)
         if min(bern) > 0:
             l, r, v, y = map(R, [left, right, lo, hi])
-            i = upper(1, l, r, v, y)
-            j = upper(2, l, r, v, y)
+            i = upper(1, -r, -l, v, y)
+            j = upper(2, -r, -l, v, y)
             if i is not None and j is not None and 10001 * (i + j) < 10000 * R(min(bern)):
                 return 1, depth
         if right - left > 4 * (hi - lo) or min(bern) <= 0:

@@ -84,7 +84,7 @@ def integrate():
     Z = [q * 2**i for i, q in enumerate(p)]
     c0 = average(D)
     p0 = average(Z)
-    demand(c0 == F(172, 3) and F(".959") < p0 < F(".961"))
+    demand(c0 == F(172, 3) and F(".979") < p0 < F(".981"))
     demand(sum(D) + sum(D[::2]) - sum(D[1::2]) == 4320 * c0)
     demand(sum(D[::2]) - sum(D[1::2]) == F(540 * 36, 43) * c0)
     total = 0
@@ -97,14 +97,14 @@ def integrate():
         z = shift(g, F("0.925"))
         demand(b > 0 and min(z) > 0)
         total += q * q / (b * h * z[0] ** 2)
-    demand(total < 46 and F("0.925") ** 2 < F(6, 7))
+    demand(total < 51 and F("0.925") ** 2 < F(6, 7))
     # Norm bound, unpaired expense and surplus.
-    cov = F(34 * 46, 4 * 4320) / F(".14")
-    fee = F("6.7") * 34 * F("1.0001")
-    demand(cov < F(".65") and fee < F(".75") * F(".68") * F(540 * 36, 43))
-    demand(F(".65") + 167 * fee / (80 * 4320) < F(".77"))
-    demand((p0 - F(".14")) * F(".96") > F(".77") + F(34, 4320))
-    print("Harmonic moment bound 46 and total expense < .96.")
+    cov = F(34 * 51, 4 * 4320) / F(".15")
+    fee = F("6.96") * 34 * F("1.0001")
+    demand(cov < F(".67") and fee < F(".78") * F(".68") * F(540 * 36, 43))
+    demand(F(".67") + 167 * fee / (80 * 4320) < F(".785"))
+    demand((p0 - F(".15")) * F(".96") > F(".785") + F(34, 4320))
+    print("Harmonic moment bound 51 and total expense < .96.")
 
 
 def trim(f):
@@ -148,7 +148,7 @@ def sturmpositive(f, lo, hi):
 
 
 def angle_test():
-    demand(len(T) == 11 and T[0] == F("6.7") and w[0] == 0 and min(w) >= 0 and knee == F(".94"))
+    demand(len(T) == 11 and T[0] == F("6.96") and w[0] == 0 and min(w) >= 0 and knee == F(".94"))
 
     # v=(.925+s)/(1+s). Prove positivity coefficientwise for s>=0,
     # applying Sturm's theorem in the other variable.
@@ -255,8 +255,9 @@ def transfer():
             demand(n < 70 and r > l and y > v)
             slack = lower(l, r)
             if slack > 0:
-                u = term(1, l, r, v, y)
-                t = term(2, l, r, v, y)
+                # The previous origin at j*s approaches along -s.
+                u = term(1, -r, -l, v, y)
+                t = term(2, -r, -l, v, y)
                 if u is not None and t is not None and 10000 * slack > 10001 * (u + t):
                     total += 1
                     continue

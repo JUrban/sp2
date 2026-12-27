@@ -2,6 +2,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[Sharp local volume for perturbed contact configurations](strain/strain.pdf)** · [Source and checks](strain/README.md). In arbitrary packings, assign volume 16 within radius $\sqrt3$ to each center locally close to a full reference through radius seven, allowing both lattice and non-lattice references. The extra volume for increased contact lengths has the best possible linear coefficient. The permitted perturbation is existential.
+
 **[Three incompatible simplices in one Delaunay cell](starcell/starcell.pdf)** · [Source and checks](starcell/README.md). A single non-lattice example now rules out the simplex and counting strategy with corrections of **all** face dimensions. This strengthens the earlier obstruction and gives a positive separation from sharpness for that particular method.
 
 **[A quadratic taper and radial optimization](taper/README.md)** · The unrestricted upper density bound improves to **0.022454729624861**. The simultaneous volume allocation in radius $\sqrt3$ improves to more than **10.4802196010269** per site. Both checks pass for each result.

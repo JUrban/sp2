@@ -1,0 +1,847 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Sharp local volume for perturbed contact configurations in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT STRESS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\U}{\mathcal U}
+\newcommand{\ang}{\omega}
+\newcommand{\refg}{\mathcal S}
+\newcommand{\alls}{\mathcal X}
+\newcommand{\V}{V}
+\newcommand{\Qx}{Q}
+\newcommand{\real}{\ell}
+\newcommand{\vect}{\operatorname{vec}}
+\newcommand{\bad}{\partial}
+\newcommand{\err}{\mathcal E}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\D}{\mathrm D}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\tx}{\mathsf T}
+\newcommand{\meas}[1]{\left|#1\right|}
+\newcommand{\tens}{\mathcal R}
+\newcommand{\Fro}{\mathrm F}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\p}{\partial}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\Gr}{G}
+\newcommand{\Y}{Y}
+\newcommand{\mul}{\,\mathbin{:}\,}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Cov}{\mathrm{Cov}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Sharp local volume for perturbed contact\\[3pt]
+    configurations in dimension sixteen\par}
+  \vspace{9pt}
+  {\small\sffamily\color{leaf} SPHERE PACKING \quad / \quad LOCAL RIGIDITY
+  \quad / \quad VOLUME ALLOCATION}
+\end{center}
+\begin{abstract}
+Let the centers of a packing of unit balls be arbitrary. We assign a
+disjoint region of volume at least $16$ within distance $\sqrt3$
+of each center whose radius-seven neighborhood is a sufficiently
+small perturbation of a full reference packing. We give a positive
+bonus for contact lengths above two, with the optimal first-order
+coefficient, while keeping all the original unit balls. Different
+centers may use different references, including non-lattice packings.
+The proof compares volume change to contact lengths using a periodic
+divergence-free stress in local reference coordinates. It uses results
+on integral contact stars from an earlier research draft. General
+optimality is open.
+\end{abstract}
+
+\section{Statement}
+
+Throughout, $Y\subset\R^{16}$ has separation at least two. Write
+$R=\sqrt3$, $V=\pi^8/8!$ and $U_t(S)=\bigcup_{x\in S} B_t(x)$, with
+closed balls. The proposed sharp density $V/16$ corresponds to
+volume $16$ per center.
+
+Let $\alls$ be the class of nonempty packings of this separation
+in which the contact vectors at every site are $4320$ in number
+and have integral mutual inner products. Each has number density
+$1/16$ by \cite[Theorem 3]{stars}. There are both lattice and
+non-lattice examples. At $x\in Y$ the following is a local test
+with parameters $L$ and $\delta$. Choose $X\in\alls$ containing
+$x$, and a labeling
+\begin{equation}\label{match}
+ \real:X\cap B_L(x)\longrightarrow Y,\qquad
+ \real(x)=x,\qquad |\real(p)-p|\le\delta .
+\end{equation}
+We will use $L=7$ and sufficiently small $\delta>0$. No global
+labeling is required. A site may pass the test even if many other
+sites fail it.
+
+For a passing site put
+\[
+   N_x=\{y\in Y:0<|x-y|\le2.1\},\qquad
+   b_x=\sum_{y\in N_x} (|x-y|^2-4).
+\]
+Here $N_x$ consists of the labels of the $4320$ contacts in the
+reference, as checked below. For a finite set $S$ of passing sites
+put $\partial S=\{x\in S:N_x\not\subseteq S\}$.
+
+\begin{theorem}\label{main}
+There are absolute constants $C<\infty$ and $\delta,\beta>0$ such
+that every finite set $S\subseteq Y$ passing \eqref{match} at
+$L=7$ satisfies
+\begin{equation}\label{mainineq}
+ \Vol\big(U_R(S)\setminus U_1(Y\setminus S)\big)
+ \ \ge\ 16\# S+
+       \sum_{x\in S}\left(\frac{b_x}{135}-C b_x^2\right)
+           +\beta\#\partial S .
+\end{equation}
+The constants may be chosen so that $b_x/135-Cb_x^2\ge b_x/136$.
+\end{theorem}
+
+In particular let $G$ be any set of passing sites, possibly
+infinite. Put $\partial G=\{x\in G:N_x\not\subseteq G\}$ as before.
+We can simultaneously assign disjoint measurable regions inside
+$B_R(x)$ to each $x\in G$, each containing its own unit ball and
+of volume at least
+\begin{equation}\label{assigned}
+       16+b_x/135-Cb_x^2+\beta\,[x\in\partial G].
+\end{equation}
+All other unit balls are retained. Measure-zero boundaries may be
+discarded. We give the short allocation argument at the end.
+The constants are existential. The result at zero perturbation with
+no bonus is known from \cite[Theorem 8]{stars} even for $L=2R$.
+
+The coefficient $1/135$ cannot be increased. Dilate a reference
+packing by $1+t$ for small $t>0$. Every center passes the test
+using a reference translated to match that center. Now
+$b_x=17280((1+t)^2-1)$ while the available volume per center
+is $16(1+t)^{16}$. Divide the allocation inequality by the number
+of centers in a large ball and let its radius grow. Comparison of
+the derivatives at $t=0$ gives $256/34560=1/135$.
+
+\subsection{Idea of the proof}
+
+The contact segments of a reference packing carry a symmetric
+stress with zero divergence and mean the identity. Interpolate the
+displacements smoothly near each passing site. The integral of
+the strain against the stress measures expansion along the contacts.
+To first order this is the change in volume. For some care needed
+with that last step, consider how the references interact. We can
+identify them on overlaps, but there need not be a single choice of
+axes for a large set of sites. We use a tensor potential on each
+reference packing and perform two integrations by parts. The
+interior error is then quadratic in the local distortion, and
+derivatives of the local cutoffs cancel except near $\partial S$.
+Finally each boundary site has a small reserve of volume which
+absorbs the boundary costs. The argument does not require each
+simplex to carry a nonnegative score separately.
+\section{Reference packings and local identifications}\label{overlap}
+
+We record explicitly the results used from the companion paper
+\cite{stars}.
+\begin{enumerate}
+\item By Theorems 1--3, each $X\in\alls$ is periodic, all its
+squared distances are even integers, and each set of contact
+vectors $D_p$ is an antipodal spherical $7$-design on the sphere
+of radius two. In particular
+\begin{equation}\label{moment}
+       \sum_{q\in D_p} q q^\tx =1080\Id.
+\end{equation}
+The contact star is infinitesimally jammed. Velocities $u_q$
+tangent to this sphere satisfying
+$(q-r)\cdot(u_q-u_r)\ge0$ for all contacts $|q-r|=2$ come from
+one skew-symmetric map applied to all $q$.
+\item By Theorems 6 and 9, agreement through radius $\sqrt8$
+about a common site determines the entire member of $\alls$,
+and the covering radius is at most $R$.
+\item Section 12.1 gives a measurable partition of $\R^{16}$
+into regions of volume $16$ indexed by the sites $p$. Each
+contains $B_1(p)$ and is contained in $B_R(p)$ up to boundaries.
+The construction uses Voronoi cells of an ambient affine even
+unimodular lattice and finitely many planar cuts in each cell.
+\end{enumerate}
+
+These facts give uniformity needed below. There are finitely many
+pointed references up to isometry. Indeed there are finitely many
+possible distance matrices in a ball of radius $\sqrt8$, by
+separation and evenness. This proves the assertion by determination.
+All constants below can be taken uniformly over these possibilities.
+Write $O(t)$ for a quantity of absolute value or norm at most a
+fixed constant times $t$, independent of $S,Y$ and small $\delta$.
+
+We use a partition by functions $a_p$ equivariant under all
+isometries of pointed references. In the partition in item 3,
+average the indicator functions over all choices of the ambient
+lattice allowed by that construction. There are finitely many.
+In fact the integral span $L_0$ of differences of sites is of full
+rank by \eqref{moment}, and is integral by polarization. Any
+ambient difference lattice lies between $L_0$ and $L_0^*$.
+The construction in item 3 for a fixed choice assigns an occupied
+lattice cell to its site. A vacant lattice cell is divided among
+its occupied root neighbors by nearest distance, so it commutes
+with isometries of the pair. Thus
+\begin{equation}\label{part}
+  0\le a_p\le1,\quad \sum_{p\in X}a_p=1,\quad
+  \int a_p=16,\quad
+      \mathbf1_{B_1(p)}\le a_p\le\mathbf1_{B_R(p)}
+\end{equation}
+almost everywhere. The $a_p$ are locally constant off a locally
+finite union of pieces of hyperplanes.
+
+Two useful consequences of the design property are as follows.
+First, given any unit vector $e$, there is $q\in D_p$ with
+$e\cdot q>1$. Indeed the spherical average of
+$((e\cdot q)^2-1)((e\cdot q)^2-1/10)^2$ is $11/1200$. Use antipodality. Thus from any reference
+site $p$ one can reach a specified other site $x$ by contacts
+strictly decreasing distance to $x$. At distance $d>2$ the new
+squared distance is less than $d^2+4-2d$, and at distance two
+use the contact itself.
+
+Second, for two sites in contact, the common sites in their closed
+radius-two neighborhoods span the space affinely. Put one at zero
+and write $s$ for the other. The common neighbors have $s\cdot q=2$.
+To see that their projections span $s^\perp$, multiply
+\[
+           (s\cdot q+2)(s\cdot q+1)(s\cdot q)(s\cdot q-1)
+\]
+by $(v\cdot q)^2$ for a unit vector $v\perp s$, and sum over
+$q\in D_0$. All terms vanish except possibly when $s\cdot q=2$,
+since the two points with product $\pm4$ are parallel to $s$.
+The sum is independent of $v$ by the design property. It is
+positive, since there is some $q$ with product two. For this
+last assertion, the squared products sum to $4320$ by
+\eqref{moment}, and their fourth powers sum to $11520$ by
+spherical averaging. With only products $0,\pm1,\pm4$ the fourth
+sum could exceed the second by at most $480$. This proves the
+span assertion after including $0,s$.
+
+\begin{lemma}\label{compatible}
+Suppose $x,x'\in S$ and $|x-x'|\le4.05$. The two references are
+identified by a unique isometry matching their common labels.
+On sites where both labelings are defined under this identification
+they give the same point of $Y$. In particular corresponding
+contact stars and the partitions \eqref{part} agree.
+\end{lemma}
+\begin{proof}
+Use $\delta$ sufficiently small throughout. Every labeling is
+injective. Any $y\in Y$ within $7-R$ of the chart center is a label,
+since a reference site within $R$ of $y$ has a label at distance
+at most $R+\delta<2$ from $y$. This proves also the assertion
+about $N_x$, using the gap from two to $\sqrt6$ in the reference.
+
+In the chart at $x$ let $p$ have label $x'$. Its complete reference
+patch of radius $\sqrt8$ is available since $4.05+\delta+\sqrt8<7$.
+Its labels occur in the chart at $x'$ since they are within
+$\sqrt8+2\delta$ of $x'$. For two labels occurring in both charts
+the reference distances agree exactly. Their squares are even
+integers in a fixed bounded range, and the distances differ by
+at most $4\delta$. Hence the patch at $p$ embeds isometrically
+in the second reference, with $p$ going to $x'$. This gives
+a unique ambient isometry by \eqref{moment}.
+
+Here the one-sided inclusion of patches suffices. For precision,
+recall the proof of determination in \cite[Section 10]{stars}.
+Place the shared center at zero in both references. The patch of
+the first through $\sqrt8$ generates its whole integer span,
+so it puts the first packing in the ambient even unimodular lattice
+$M$ chosen for the second. In the case $M=E_8\oplus E_8$, both
+packings have $2M$ as periods and every occupied class of the
+first has a representative in this patch. In the case $M=D_{16}^+$,
+both have $2\Z^{16}$ as periods. All half-integral classes and
+integer classes of Hamming weight at most eight in the first
+are seen in this patch. The occupied integer classes in both are
+closed under complementation, so the inclusion holds for all
+occupied classes. These descriptions apply for either packing in
+the common $M$ by the counting argument of \cite[Sections 4,7,10]{stars}.
+In both cases inclusion and equal density imply equality.
+
+The isometry matches all common labels by distances to the affine
+basis. It moves every point within distance ten of $x$ by
+$O(\delta)$, since it does so on that basis and there are only
+finitely many shapes up to isometry. Thus on corresponding sites
+where both labelings are defined, the two actual labels are
+$O(\delta)$ apart and coincide by separation.
+\end{proof}
+\section{Smooth interpolation of the labels}\label{interp}
+
+Fix one chart at each $x\in S$, henceforth called the chart at $x$.
+When $p$ and its contacts are available in a chart, write
+\[
+ b(p)=\sum_{q\in D_p}(|\real(p+q)-\real(p)|^2-4).
+\]
+It is nonnegative and $O(\delta)$. If $p$ has label in $S$ and
+lies within distance four of the chart center, then $b(p)$ agrees
+with the value at that label in the theorem. Indeed all the local
+contacts are available in both charts, or one may use the distance
+gap directly.
+
+\begin{lemma}\label{rigid}
+For such a labeled star there is an orthogonal matrix $J_p$ with
+\[
+       \real(p+q)-\real(p)=J_p q+O(b(p))\quad(q\in D_p).
+\]
+We have $J_p=\Id+O(\delta)$. On adjacent stars,
+$J_p-J_{p'}=O(b(p)+b(p'))$.
+\end{lemma}
+\begin{proof}
+Minimize the Euclidean norm of the list of errors over orthogonal
+matrices. The identity gives error $O(\delta)$, and
+\eqref{moment} gives $J_p=\Id+O(\delta)$. Suppose along a sequence
+with $\delta\to0$ the minimum error $t>0$ has $b(p)/t\to0$.
+Pass to a fixed star up to isometry, apply $J_p^{-1}$ to the
+actual vectors and divide their differences from the corresponding
+$q$ by $t$. A subsequence converges to velocities of list norm one.
+Each squared-length excess is between zero and $b(p)$, so expansion
+of the squared lengths gives $q\cdot u_q=0$. Separation at neighboring
+pairs of the star likewise gives
+$(q-r)\cdot(u_q-u_r)\ge0$ whenever $|q-r|=2$.
+Infinitesimal jamming makes the list a rotation field. But minimality
+over orthogonal matrices gives orthogonality of the list to every
+rotation field by differentiation, a contradiction.
+
+For adjacent stars compare the two affine isometries
+$\real(p)+J_p(z-p)$ and $\real(p')+J_{p'}(z-p')$ on the affine
+basis in their intersection found in \Sec{overlap}. Their values
+differ by $O(b(p)+b(p'))$ there. Finiteness of shapes gives the
+same estimate on the linear parts.
+\end{proof}
+
+Define an affine map at each available site by
+\[
+   L_p(z)=\real(p)+B_p(z-p),\qquad
+   B_p=\frac{1}{1080}\sum_{q\in D_p}
+                       (\real(p+q)-\real(p))q^\tx .
+\]
+Then $B_p=J_p+O(b(p))$ by \eqref{moment}. Fix a smooth radial
+function $\theta$ positive inside the ball of radius $7/4$ and
+zero outside. For $z\in B_{2.1}(x)$ define
+\begin{equation}\label{f}
+              f(z)=\frac{\sum_{p\in X}\theta(z-p)L_p(z)}
+                           {\sum_{p\in X}\theta(z-p)} .
+\end{equation}
+This notation suppresses the choice of chart. Only sites within
+$3.85$ and their contacts are used. The denominator is bounded
+away from zero by the covering radius. Near each site $p$, for
+$|z-p|\le1/5$, the formula wherever defined is just $L_p(z)$.
+In particular it sends sites to their labels. The entire construction
+is equivariant in the reference coordinates. Wherever two charts
+identified by \Lem{compatible} both use \eqref{f}, the maps to
+actual space agree under that identification.
+
+Put
+\[
+       D(x)=\sum_{p\in X\cap B_4(x)} b(p),\qquad
+       E=\tfrac12\big((\D f)^\tx\D f-\Id\big).
+\]
+The following estimates hold on $B_{2.1}(x)$,
+\begin{align}
+  f(z)&=x+J_x(z-x)+O(D(x)) \quad\text{in } C^3,\label{close}\\
+  E,\ \D E,\ \D^2 f&=O(D(x)),\qquad
+  \det\D f=1+\Tr E+O(D(x)^2). \label{det}
+\end{align}
+Here the matrix $J_x$ denotes the rotation from \Lem{rigid}.
+Indeed, connect each contributing $p$ to $x$ by a distance-decreasing
+contact path in $B_4(x)$. The affine maps at consecutive sites
+differ by $O(D(x))$ on the ball by \Lem{rigid}, using the shared
+labels to compare their translations. There are boundedly many
+steps. Differentiating the weighted average gives \eqref{close}.
+Since $D(x)=O(\delta)$, $f$ is $C^1$ close to the identity and
+injective on this convex ball. Use
+$\det\D f=\sqrt{\det(\Id+2E)}$ to get \eqref{det}.
+
+We will use
+\begin{equation}\label{squares}
+        \sum_{x\in S}D(x)^2
+            =O\left(\sum_{x\in S}b_x^2+\delta^2\#\partial S\right).
+\end{equation}
+Sites in the sum for $D(x)$ whose labels belong to $S$ contribute
+with uniformly bounded multiplicity, by separation. If some label
+is outside $S$, the contact path from $x$ to it has a first edge
+leaving $S$. Its initial label belongs to $\partial S$ and is within
+$4+\delta$ of $x$. This again entails uniformly bounded multiplicity.
+The sums have boundedly many terms, proving \eqref{squares}.
+
+\section{Contact stress in a reference packing}\label{stress}
+
+Fix a nonnegative smooth radial function $\psi$ of integral one
+supported in the ball of radius $1/100$. In a full reference
+packing put
+\[
+ \sigma_p(z)=\frac{16}{1080}
+   \sum_{q\in D_p} q q^\tx\int_0^1\psi(z-p-tq)\,dt,\qquad
+ \sigma=\sum_{p\in X}\sigma_p .
+\]
+All tensor products and derivatives below use orthonormal coordinates.
+Write $A\mul B=\sum_{ij}A_{ij}B_{ij}$ for matrix contraction.
+The next estimate uses only a single chart for each $x$.
+\begin{lemma}\label{jensen}
+For every $x\in S$,
+\begin{equation}\label{segment}
+                   \int \sigma_x\mul E\ \ge\ b_x/135 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The integrand uses $E$ only within distance $2.01$ of $x$.
+On a segment with a fixed offset $h$ in the support of $\psi$,
+\[
+ \int_0^1|\D f(x+tq+h)q|^2\,dt
+          \ \ge\ |f(x+q+h)-f(x+h)|^2 .
+\]
+Average with weight $\psi(h)$. At both endpoints $f$ is affine
+in $h$, so by another application of Jensen's inequality the result
+is at least $|\real(x+q)-\real(x)|^2$. Subtract $|q|^2$ and
+sum with the factor $8/1080=1/135$ to get \eqref{segment}.
+\end{proof}
+\begin{lemma}\label{stresspotential}
+The smooth periodic field $\sigma$ is symmetric, divergence-free
+and has mean $\Id$. There is a bounded smooth periodic tensor
+$\tens_{ikjl}$, alternating in $i,k$ and in $j,l$, such that
+\begin{equation}\label{double}
+        \sigma_{ij}-\Id_{ij}=\sum_{k,l}\p_k\p_l\tens_{ikjl}.
+\end{equation}
+This tensor may be chosen equivariantly under all isometries of
+the reference packings.
+\end{lemma}
+\begin{proof}
+The divergence of one directed segment, before its constant
+factor, is $q(\psi(z-p)-\psi(z-p-q))$. The sum vanishes by
+antipodality at both ends. The mean is the identity by
+\eqref{moment} and the site density $1/16$.
+
+Solve $\Delta H=\sigma-\Id$ with periodic mean zero, entry by
+entry. On nonconstant Fourier modes of frequency $\xi$ use
+the multiplier $-1/(4\pi^2|\xi|^2)$. Smoothness and periodicity
+give convergence with all derivatives. Then $H$ is symmetric
+and divergence-free. Uniqueness gives equivariance, since one can
+use the full period group of each packing, which is discrete by
+separation. Define
+\[
+  \tens_{ikjl}=\delta_{kl}H_{ij}+\delta_{ij}H_{kl}
+                 -\delta_{kj}H_{il}-\delta_{il}H_{kj}.
+\]
+It has both antisymmetries, and \eqref{double} follows by
+differentiation. The bounds are uniform by finiteness of the
+reference types.
+\end{proof}
+
+For the particular $E$ in \eqref{det} this yields a quadratic
+remainder in the interior. With repeated indices summed,
+\begin{equation}\label{cancel}
+ \tens_{ikjl}\p_k\p_l E_{ij}
+            =\tfrac12\tens_{ikjl}\,
+                 \p_i\p_l f\cdot\p_j\p_k f
+            =O(D(x)^2).
+\end{equation}
+Indeed differentiate $2E_{ij}=\p_i f\cdot\p_j f-\delta_{ij}$
+twice. The third derivatives vanish after contraction, as does
+the term with $\p_i\p_k f$. This is where strain, which is
+unchanged by rotating the output of $f$, is useful.
+
+\section{Summing without a common global frame}\label{sum}
+
+Let $\chi_p=\psi*a_p$ on each reference. These functions are
+smooth, have sum one, and are supported within
+$R+1/100<7/4$ of their sites. We use the following cancellation
+principle. Suppose $H_p$ and $K_p$ are fields attached to a site
+of a reference, of support radii $r_H,r_K\le2.01$ with
+$r_H+r_K\le3.8$. Their values may be scalars or tensors. On
+the indicated supports, or just on their intersection for a
+product, suppose the fields are defined from the local data, and
+the contracted products agree in identified charts. If the
+products are $O(\delta)$ then
+\begin{equation}\label{sumrule}
+ \sum_{x\in S}\int H_x\mul\sum_{p\in X}K_p
+       =\sum_{x\in S}\int\left(\sum_{p\in X}H_p\right)\mul K_x
+                                       +O(\delta\#\partial S).
+\end{equation}
+Each integral uses the chart at its own $x$. To see this,
+expand both sums. Terms with $\real(p)=x'\in S$ agree in pairs
+after interchanging $x$ and $x'$ and applying the isometry of
+\Lem{compatible}. Indeed, nonzero products require reference
+distance at most $3.8$, so actual distance is below four.
+The integration domains on overlaps correspond, including their
+volume elements. A term with $\real(p)\notin S$ has $x$ within
+$4+\delta$ of $\partial S$ by the path argument for
+\eqref{squares}. There are boundedly many such terms per boundary
+site and each integrates over bounded volume. This proves
+\eqref{sumrule}. The same proof applies to products with a
+common equivariant factor depending on $z$, such as $E$ or
+$\D E$, evaluated on the overlap.
+
+We claim
+\begin{equation}\label{maincompare}
+ \sum_{x\in S}\int a_x\Tr E
+   = \sum_{x\in S}\int\sigma_x\mul E
+      +O\left(\sum_{x\in S} b_x^2+\delta\#\partial S\right).
+\end{equation}
+First replace $a_x$ by $\chi_x$ on the left using \eqref{sumrule},
+their two partitions of unity and the common factor $\Tr E$.
+Next use \eqref{double} to compare $\int\chi_x\Tr E$ with
+$\int\chi_x\sigma\mul E$. The difference, up to sign, is
+\[
+        \int \tens_{ikjl}\,\p_k\p_l(\chi_x E_{ij}) .
+\]
+This follows by two integrations by parts with compactly
+supported integrand. The term in which both derivatives act on
+$E$ is $O(D(x)^2)$ by \eqref{cancel}. Each other term contains
+a first or second derivative of $\chi_x$ and is $O(\delta)$.
+Upon summation replace the differentiated cutoff by the sum of
+all differentiated cutoffs, using \eqref{sumrule} with the other
+family $\chi_p$ summing to one. The resulting term vanishes by
+differentiation of this identity, at a cost $O(\delta\#\partial S)$.
+Finally apply \eqref{sumrule} to $\chi_x$ and $\sigma_p$ with
+the common factor $E$. This replaces $\chi_x\sigma$ by
+$\sigma_x$ in the sum of the integrals, giving \eqref{maincompare}
+by \eqref{squares}.
+
+Combining \eqref{part}, \eqref{det}, \eqref{segment} and
+\eqref{maincompare} gives
+\begin{equation}\label{before}
+ \sum_{x\in S}\int a_x\det\D f\ \ge\
+       16\# S+\frac1{135}\sum_{x\in S} b_x
+              -O\left(\sum_{x\in S}b_x^2+\delta\#\partial S\right).
+\end{equation}
+Every use of the summation rule above has sum of radii less than
+$7/4+2.01=3.76$.
+\section{Returning to actual balls}\label{boundary}
+
+We need two comparisons with the domain
+\[
+                        W=U_R(S)\setminus U_1(Y\setminus S).
+\]
+First transfer $a_x$ by the local map $f$ for the chart at $x$.
+This means giving the image of $z$ weight $a_x(z)$, zero elsewhere.
+Write $\rho$ for the sum of the transferred weights. Then
+\[
+       0\le \rho\le1\quad\text{a.e.},\qquad
+       \int\rho=\sum_{x\in S}\int a_x\det\D f .
+\]
+Indeed each local map is injective and orientation preserving.
+If the transferred supports meet, their centers have distance
+at most $2R+O(\delta)<4$. At any point belonging to several
+supports, fix a contributing chart. The preimages from all
+other contributing charts, mapped to this one, lie within
+$R+O(\delta)<2.1$ of its center since the isometries move points
+by $O(\delta)$. Formula \eqref{f} agrees on the overlaps and
+injectivity therefore gives just one preimage in the chosen chart.
+The weights there come from distinct sites of the same reference
+partition. This proves the bound by \eqref{part}. The integral
+formula follows by change of variables.
+
+\begin{lemma}\label{spill}
+The weight falling outside $W$ satisfies
+\[
+            \int_{W^c}\rho
+        =O\left(\sum_{x\in S} b_x^2+\delta\#\partial S\right).
+\]
+\end{lemma}
+\begin{proof}
+Call $x$ interior for this argument if all reference sites within
+four of $x$ have labels in $S$. The remaining $x$ are bounded
+in number by a constant times $\#\partial S$ as in \eqref{squares}.
+
+At an interior $x$ take $z\in B_R(x)$ and a nearest reference site
+$p$ to $z$. Its distance to $x$ is at most $2R$, so its label is
+in $S$. The distance from $f(z)$ to this label differs from
+$|z-p|$ by $O(D(x))$. Indeed \eqref{close} and the contact path
+estimate in its proof compare both $f(z)$ and $\real(p)$ to the
+same isometry at $x$. Also an outside unit ball cannot meet the
+image, since its center would have a label from within four of
+$x$. Thus the only possible loss comes from
+$\dist(z,X)\ge R-O(D(x))$.
+
+In any bounded reference patch the volume with
+$\dist(z,X)\ge R-t$ for $0\le t\le1/10$ is $O(t^8)$ uniformly
+in patches of fixed radius. To see this, use the Voronoi cells of
+$X$. Each is a polytope contained in a ball of radius $R$ about its
+site, and there are boundedly many vertices in the patch. In a cell
+translate the site to zero and write $z$ as a convex combination
+of its vertices $v_i$ with coefficients $\lambda_i$. Then
+\[
+   \sum_i\lambda_i |v_i-z|^2
+       =\sum_i\lambda_i|v_i|^2-|z|^2
+       \le R^2-(R-t)^2\le2Rt .
+\]
+Such $z$ lie within $\sqrt{2Rt}$ of a vertex, giving the asserted
+power in dimension sixteen. This bounds the interior loss by
+$O(D(x)^2)$ at $x$ for sufficiently small $\delta$.
+
+At any remaining $x$ we can lose coverage only within a shell of
+thickness $O(\delta)$ of radius $R$ about $x$. We can also lose
+volume to unit balls of outside sites. Any such site is a label
+of a reference site within four of $x$, whose reference unit ball
+the original $a_x$ avoids. Thus this second loss is also in shells
+of thickness $O(\delta)$ by \eqref{match} and \eqref{close}.
+There are boundedly many shells. The Jacobians are uniformly
+bounded, so \eqref{squares} proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{spare}
+There is a constant $\beta_0>0$ such that
+$\int_W(1-\rho)\ge\beta_0\#\partial S$.
+\end{lemma}
+\begin{proof}
+For $x\in\partial S$ select $p$ with $|p-x|=2$ and label outside
+$S$. There is an open ball $K$ whose closure lies strictly inside
+$B_R(x)$, is at distance greater than one from all reference
+sites, and on which $a_p=1$ almost everywhere. Indeed on the
+unit sphere about $p$ there is an open cap inside $B_R(x)$.
+Pick a point on it outside the finitely many local boundary
+hyperplanes of \eqref{part}. In a neighborhood the value of
+$a_p$ must be one, since this holds on the inner side of the
+sphere. The neighborhood avoids open unit balls at all other
+sites by \eqref{part}. Take a smaller ball in it on the outer
+side of the sphere. The volume and strict margins for these
+choices can be taken uniformly positive by finiteness of the
+pointed configurations.
+
+Now $f(K)$ lies in $W$ for sufficiently small $\delta$. Any
+interfering unit ball would be from a label in this chart, and
+the strict margins rule that out. Furthermore $\rho=0$ almost
+everywhere on $f(K)$. Any contributing chart centered at another
+member of $S$ would agree on this overlap as in the proof of
+$\rho\le1$. The site $p$ uses the entire reference weight there
+and its label is outside $S$. The images have volume bounded
+below, since $\det\D f$ is close to one. Each is contained in
+$B_R(x)$, and these balls have bounded multiplicity by separation.
+Adding the reserves proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use $\Vol W=\int\rho-\int_{W^c}\rho+\int_W(1-\rho)$ with
+\eqref{before} and Lemmas~\ref{spill} and~\ref{spare}.
+Reduce $\delta$ so that all losses on the boundary total at most
+$\beta_0\#\partial S/2$, and take $\beta=\beta_0/2$.
+The quadratic error constant is uniform, and $b_x=O(\delta)$,
+so a further reduction gives the last assertion of the theorem.
+\end{proof}
+
+\section{Allocation and recognition}\label{conclusions}
+
+To prove \eqref{assigned}, keep all the unit balls and allocate
+only the excess above $V$. For any finite $S\subset G$ the available
+volume in its radius-$R$ balls after removing $U_1(Y)$ is
+$\Vol W - V\#S$. Theorem~\ref{main} gives the required sum of
+excesses there, since $S\cap\partial G\subseteq\partial S$.
+These are exactly the cut inequalities for the finite allocation
+problem. In detail, partition the available set by memberships in
+the balls. Connect a source to each site with capacity its required
+excess, each site to its atoms with unlimited capacity and each atom
+to a sink with capacity its volume. The cut inequalities give a flow
+meeting all demands. For infinite $G$, use atoms for the full family
+and take a diagonal limit of flows satisfying increasing finite lists
+of demands. Each site and atom has finite incidence by separation,
+so all constraints pass to the limit. Divide the atoms measurably in
+the required amounts. This is the same allocation argument as in
+\cite[Section 2]{volume}.
+
+\begin{cor}\label{recognition}
+There is a $\tau>0$ such that the conclusion of Theorem~\ref{main}
+holds if, for each $x\in S$, every site $y\in Y\cap B_{7.1}(x)$
+has $4320$ distinct neighbors at distances in $[2,2+\tau]$ whose
+vectors from $y$ have pairwise inner products within $\tau$ of
+integers.
+\end{cor}
+\begin{proof}
+If these tests with $\tau\to0$ did not imply \eqref{match} for
+the chosen $\delta>0$, translate the failing centers to zero.
+Take a convergent subsequence of the finite configurations in
+$B_{10}(0)$, using separation to bound their size. Every limiting
+site at distance at most seven has an integral star of $4320$
+contacts, since the test applies with room to spare and all
+witnesses are inside the larger ball. No additional contact is
+possible. Its direction would have product at most two with
+every one of the $4320$ vectors, contrary to the directional
+consequence of the design property in \Sec{overlap}. Hence every
+such site is full. By \cite[Theorem 5]{stars}, the limiting
+configuration in the closed ball of radius seven coincides with
+a member of $\alls$ there. Its sites have labels in the original
+configurations converging to them, giving \eqref{match}.
+\end{proof}
+\subsection{Combining with a uniform lower volume}
+
+The previous finite result can be used along with the new one.
+Assume $10.48\le m\le10.5$ is such that
+$\Vol U_R(A)\ge m\#A$ for every finite packing $A$.
+One choice is $m=10.4802196010269$ from \cite{taper,volume}.
+This is the only use of a numerical packing certificate in this
+paper.
+
+\begin{cor}\label{mix}
+For an integer $k\ge2$ let the sites of $G\subseteq Y$ satisfy
+\eqref{match} with tolerance $\delta/2$ and
+$L=8+2(k-1)R$. All sites of $Y$ can simultaneously receive
+disjoint regions within distance $R$ of their respective centers
+of the following volumes,
+\[
+   16+b_x/135-Cb_x^2\quad(x\in G),\qquad
+   m_k=m\frac{1-(m/16)^{k-1}}{1-(m/16)^k}
+                               \quad(x\in Y\setminus G).
+\]
+For $k=250$ one can take $m$ itself in place of $m_k$.
+The test radius in this case can be rounded up to $871$.
+\end{cor}
+\begin{proof}
+Use the layer argument of \cite[Section 3]{volume}. In a finite
+set $A\subseteq Y$ join centers at distance less than $2R$.
+Group them into layers by graph distance from $A\cap G$, including
+a possible infinite layer. Each of the first $k$ layers numbered
+from zero passes the radius-seven test. Indeed each such center
+is within $2(k-1)R$ of an initial site, is covered by its labels
+by the covering bound, and can use the same reference translated
+by at most $\delta/2$ to align this center. The radius margin of
+one allows the restriction to radius seven.
+
+For $1\le i\le k$ use Theorem~\ref{main} on the layers strictly
+below $i$, and the uniform bound on those strictly above $i$.
+The two unions of radius-$R$ balls have disjoint interiors. The
+layers below $i$ receive at least $16$ per center, including
+the additional $b_x/135-Cb_x^2$ on layer zero. Average these
+lower bounds with probabilities $p_i$ proportional to
+$(m/16)^{i-1}$, leaving layer $i$ unused. The identity
+$16p_{i+1}=mp_i$ equalizes the coefficients on layers 1 through
+$k$, each becoming $m(1-p_k)=m_k$. This proves the required finite
+cut inequality, giving the assignment by the same flow argument
+as above with all the volume available.
+
+For $k=250$ let $n_i$ count layer $i$. We need only find a cut with
+\[
+           mn_i\le (16-m)\sum_{j=1}^{i-1}n_j.
+\]
+If none works, $n_1>0$ and the partial sums from 1 grow by a
+factor greater than $16/m$ at each step. But the radius-$R$ balls
+of these layers are covered by balls of radius $499R$ around
+layer 1. This gives
+\[
+  m(16/m)^{249} n_1 <
+           m\sum_{j=1}^{250} n_j\le V(499R)^{16}n_1 ,
+\]
+contrary to $10.48(16/10.5)^{249}>0.236\cdot865^{16}$.
+\end{proof}
+
+For instance, bounding the fraction of unmarked sites by $\epsilon$
+in the upper limit over growing balls gives upper density at most
+\[
+               \frac{V}{16-(16-m_k)\epsilon},
+\]
+with $m$ allowed at $k=250$. Indeed regions for sites in a ball of
+radius $t$ lie within the concentric ball of radius $t+R$.
+When the lower bound on the average of $b_x$ on marked sites is
+positive, the corresponding $b_x/136$ terms further increase the
+volume demand. The missing step toward general optimality is to
+control the sites outside the neighborhoods tested here.
+
+\section{A density consequence and equality}
+
+\begin{cor}
+Suppose every site of $Y$ admits $4320$ distinct neighbors at
+distances in $[2,2+\tau]$ with the near-integral inner products
+of Corollary~\ref{recognition}. The upper ball density is at
+most $V/16$, and
+\begin{equation}\label{balldensity}
+  16\,\#(Y\cap B_t(z))+
+    \tfrac1{136}\sum_{x\in Y\cap B_t(z)} b_x
+                      \le V(t+R)^{16}
+\end{equation}
+for all $z\in\R^{16}$ and $t>0$. Along any sequence of growing
+balls attaining the proposed density, the mean of $b_x$ tends
+to zero. Among periodic packings satisfying this hypothesis,
+equality holds exactly for the members of $\alls$.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{main} to $S=Y\cap B_t(z)$ and use the outer
+inclusion in $B_{t+R}(z)$. The limiting assertions follow by
+division by $Vt^{16}$. In a nonempty periodic equality case
+every $b_x$ vanishes by periodicity and nonnegativity. Each contact
+star is therefore exactly congruent to a model star by
+\Lem{rigid}, so is integral. Conversely all members of $\alls$
+satisfy the test and have the asserted density.
+\end{proof}
+
+This consequence only uses the results cited from the contact
+star paper. In particular it uses no Fourier density certificate.
+A sharp density estimate for sufficiently small perturbations by
+itself also follows from results on neighborhoods of prescribed
+distances in \cite{partners} when the corresponding tests hold.
+The main point of \eqref{mainineq} is that the volume is available
+locally, with a linear gain from stretched contacts, in a packing
+which may be arbitrary elsewhere.
+
+\paragraph{Checks.}
+The short script \code{check.py} verifies the scalar comparisons,
+including the contact moments and the last estimate in
+Corollary~\ref{mix}. It also expands the contraction in
+\eqref{cancel} on all $14400$ basis tensors alternating in the two
+pairs by comparing coefficients of products of partial derivatives.
+These checks use rational arithmetic. They do not determine the
+smallness threshold on $\delta$ or verify the arguments by
+compactness.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{stars} Project research draft,
+\emph{Integral kissing configurations in dimension sixteen},
+\code{followup/solo16/stars/stars.pdf}, revision \code{5237a8e}.
+\bibitem{volume} Project research draft,
+\emph{Finite volume bounds in dimension sixteen},
+\code{followup/general16/volume/volume.pdf}, revision \code{97206dd}.
+\bibitem{taper} Project proof and two arithmetic checks,
+\emph{Quadratic taper for the projection},
+\code{followup/general16/taper}, revision \code{600bce0}.
+\bibitem{partners} Project research draft,
+\emph{Nearly opposite partners in dimension sixteen},
+\code{followup/solo16/annulus/partners/partners.pdf},
+revision \code{5237a8e}.
+\end{thebibliography}
+\end{document}

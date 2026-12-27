@@ -57,9 +57,7 @@ def build(
     charge = cp.Variable(nonneg=True)
     t0 = cp.Variable(nonneg=True)
     coef = cp.Variable(7, nonneg=True)
-    z = np.unique(
-        np.r_[[1], np.linspace(1.93, 2, 101), np.linspace(2, h, 601),np.sqrt(8)]
-    )
+    z = np.unique(np.r_[[1], np.linspace(1.93, 2, 101), np.linspace(2, h, 601), np.sqrt(8)])
 
     def evalp(z):
         Wp = [f(-X) for f, g, h0 in cols]
@@ -78,19 +76,20 @@ def build(
         )
 
     w, u0, g, h0, e0 = evalp(z)
-    tail=cp.Variable(nonneg=True)
+    tail = cp.Variable(nonneg=True)
     p1 = gang(np.r_[0.0, 0.25, 0.5], 7)[:, 1:]
     C.extend(
         [
             p1 @ coef / 100 <= t0 * 0.0001 - 1e-8 * t,
-            w @ D - q3 * u0 + g @ coef / 100 + h0 - tail*np.maximum(0,(z*z-8)/8) <= t0 * 0.0001 + e0 * charge - 1e-7 * t,
+            w @ D - q3 * u0 + g @ coef / 100 + h0 - tail * np.maximum(0, (z * z - 8) / 8)
+            <= t0 * 0.0001 + e0 * charge - 1e-7 * t,
         ]
     )
     # Fix the signed moment to cancel the angular term.
     C.extend([t == tgt, cp.abs(q3) <= 4])
     C.extend([charge == 0, q3 == -0.375])
     cost0 = cp.sum(coef) / 100 + t0 * 0.0001 * (u * dlt - 1)
-    objective = q + s / dlt - u * p + abs(rho) * u * q3 + charge * u * M + u * (cost0+tail)
+    objective = q + s / dlt - u * p + abs(rho) * u * q3 + charge * u * M + u * (cost0 + tail)
     for j in range(m):
         a, b, c = F[:, j]
         if j == 0:
@@ -160,7 +159,9 @@ def build(
             dlt,
             h,
             lc,
-            "tail",tail.value,"obj",
+            "tail",
+            tail.value,
+            "obj",
             objective.value + shift * dlt,
             "q3",
             q3.value,
@@ -192,6 +193,6 @@ def build(
     )
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     tab, _, v = build()
-    Path("combined.json").write_text(json.dumps(tab)+"\n")
+    Path("combined.json").write_text(json.dumps(tab) + "\n")

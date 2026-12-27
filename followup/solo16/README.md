@@ -6,6 +6,8 @@ For **arbitrary packings** the strongest upper bound in this directory is $0.022
 
 The proof combines [cyclic summation on triangles](cyclic/argument.md) and [rounding using characters](rounding/lemma.md). The earlier [four-test argument](rounding/README.md) is a longer version. The [initial counting argument](residue.md), [joint length and angle bound](partner.md), [weighted count](star.md), [four-vector transfer](quad.md) and [bound of 0.014743902978020](cyclic/README.md) are intermediate results. The paper includes the full argument and all coefficients.
 
+**[Two translates and three layers](translates/translates.pdf)** · [Source and checks](translates/README.md). For unit balls and centers $L\cup(t+L)$ put $\beta_*=\operatorname{dist}(2t,L)^2/4$. The draft gives density below $0.014697274399178$ for $\beta_*\ge0.92$. The stability paper covers $\beta_*\le0.0004$. For three distinct translates $L,t+L,2t+L$ the upper bound is $0.0201218353885455$. See also the [ongoing third-layer search](translates/third.md).
+
 ## Sharp results
 
 * **[Quantitative stability, including vacancies](stability/stability.pdf)** · [Source and checks](stability/README.md). For unit balls the Barnes–Wall bound holds if the centers are within 0.01 of a lattice of covolume greater than 8. The lattice need not give a packing and the occupied subset can be nonperiodic. The proof gives a gap for perfect lattices through covolume 16.013 and a bound for two translates when twice the translation is within 0.04 of the lattice.

@@ -157,9 +157,9 @@ $Z_1(t)=t$ and
 \[
  (j+14)Z_{j+1}(t)=(2j+14)tZ_j(t)-jZ_{j-1}(t).
 \]
-Use unit vectors $e_j(w)$ of spherical harmonics at $w/|w|$,
-with inner product $Z_j$ of the angular cosine. Equivalently take
-an orthonormal basis for spherical probability measure and divide
+Use unit vectors $e_j(w)$ at $w/|w|$,
+with inner product $Z_j$ of the angular cosine. Take
+a degree-$j$ harmonic basis orthonormal for spherical probability and divide
 its values by $\sqrt{h_j}$, where $h_j=\binom{15+j}{15}-\binom{13+j}{15}$.
 Set $S_j=\sum_{v\in S} e_j(v)$. As in \cite[Section 1]{six} put
 \[
@@ -397,3 +397,467 @@ by the product conditions is $\eta^{\mathsf T}D_0+\kappa(C-B)+
 \ell(Z-A)$. Here the factors $1/2,1/4$ in the table use the
 opposite steps and both mixed orders. Subtracting gives the
 second case of \eqref{shell}.
+\section{Fourier comparison}
+
+Use the real radial Schwartz functions $F,G$ of \cite[Section 3]{twelve},
+where $\widehat F=G$ for the kernel $e^{-2\pi i x\cdot\xi}$. Write
+their arguments as radii. Recall
+\begin{align*}
+ F(2)&=\alpha=368/9+.71,\quad F(\sqrt6)=1,\quad
+ F(\sqrt{2j})=0\quad(j\in\Z,\ j\ge4),\\
+ G(0)&=16\big(F(0)+4320\alpha+61440\big).
+\end{align*}
+The function $G$ is positive except at double zeros at squared radii
+$2,3,\ldots$. For $s\ge16$ we have $F(\sqrt{s})\le.48H(s)$, where
+\[
+  H(s)=2500000\,s^{-15/4}\exp(-5.44\sqrt{s}).
+\]
+Call a partner $y$ exceptional if $s=|y|^2\notin2\Z$. Split these
+partners into the low set $\lowH$ with $10<s<16$ and the high set
+$\topH$ with $s>16$. Put $e=y/\sqrt{s}$ and $z=v\cdot e$ for
+$v\in S$. All sums below converge absolutely by exponential or
+Schwartz decay and separation.
+
+\subsection{High partners}
+
+Use the polynomials $P,W$ in the revised version of \cite[Section 4]{ann},
+so $W(z)$ is a polynomial with nonnegative coefficients in
+$(z-.965)_+$ and vanishes for $z\le.965$. Let $p_0$ be the spherical
+mean of $P(v\cdot e)$ and $J(e)=\sum_{v\in S}P(v\cdot e)-np_0$.
+We use the following bounds from \cite[Sections 3--5]{ann},
+with the argument of $H$ now a squared length.
+\begin{gather}
+ .979<p_0<.981,\quad \sum_{y\in\topH}H(s)\le41,\qquad
+ \sum_{y\in\topH}H(s)J(e)^2\le43\cdot41D,\label{high}\\
+ H(s)(W(z)-P(z))\ \ge\
+ 1.0001\sum_{i=1,2:\ t_i\ge16} H(t_i)\,
+                 W\left(\frac{4i-v\cdot y}{\sqrt{t_i}}\right),
+ \quad t_i=|y-iv|^2 .\label{arr}
+\end{gather}
+Take $c=.55$. Since $cp_0-.48>.05$, apply
+$c|J|\le4320\cdot.05+c^2J^2/(4\cdot4320\cdot.05)$ and \eqref{high}
+to get
+\begin{equation}\label{hi}
+ 4320\sum_{y\in\topH} F(|y|)\ \le\
+ \sum_{y\in\topH} c H(s)\sum_{v\in S}P(z)
+    +c\cdot41\delta+\frac{c^2\cdot43\cdot41}{4\cdot4320\cdot.05}D .
+\end{equation}
+This inequality is strict if there is any high partner.
+
+\subsection{Low partners}
+
+For $10\le s\le16$ define the even polynomial
+\begin{equation}\label{qpoly}
+ Q_s(u)=10^{-12}\sum_{h=0}^3 c_h(s)(u/8)^{2h},\qquad
+ Q_s(4\sqrt{s}\,x)=\sum_{j=0,2,4,6}q_j(s)Z_j(x).
+\end{equation}
+Use column $h$ of the rows of \code{lines.json} for $c_h(10+i/16)$,
+indexing from zero, and linear interpolation for intermediate values.
+For $R_*=3.38$ let $B(s)$ denote the mean of $(1-|x-y|^2/2)_+$ on
+the sphere $|x|=R_*$. For $j=2,4,6$ put
+$\lambda_j=Z_j(\sqrt{4/5})>0$, the minimum on $[\sqrt{4/5},1]$.
+The arithmetic conditions in this range are
+\begin{equation}\label{angular}
+ q_0(s)\le5200 B(s),\qquad
+ q_0(s)-F(\sqrt{s})>\frac{E(s)}{24\cdot4320B(s)},\qquad
+ E(s)=\sum_{j=2,4,6}\frac{q_j(s)^2}{b_j h_j\lambda_j^2}.
+\end{equation}
+
+Write $V(e)=\sum_{j=2,4,6} b_j h_j\lambda_j^2\ip{S_j}{e_j(e)}^2$.
+Then
+\[
+ \sum_{y\in\lowH} B(s)\le1,\qquad
+ \sum_{y\in\lowH} B(s)V(e)\le D .
+\]
+Indeed $\sum_{y\in Y}(1-|x-y|^2/2)_+\le1$ by the variance identity
+on the contributing points. Integrate on the sphere of radius $R_*$
+first directly, then against
+$\sum_{j=2,4,6} b_j h_j\ip{S_j}{e_j(x)}^2$. The latter weight has
+mean at most $D$ by orthonormality. On each contributing cap with
+$y\in\lowH$ the angular cosine $t$ with $y$ is at least
+$\sqrt{1-2/s}\ge\sqrt{4/5}$. At fixed cosine the mean of $e_j(x)$
+is $Z_j(t)e_j(e)$ by rotational symmetry. Jensen's inequality gives
+the stated lower bound on each cap integral.
+
+By Cauchy--Schwarz,
+\begin{align*}
+ \left|\sum_{v\in S}Q_s(2v\cdot y)-nq_0(s)\right|
+ &\le\sqrt{V(e)E(s)} \le 6B(s)V(e)+\frac{E(s)}{24B(s)} .
+\end{align*}
+Thus \eqref{angular} and $4320-n=\delta$ give
+\begin{equation}\label{low}
+ 4320\sum_{y\in\lowH}F(|y|)\ \le\
+ \sum_{y\in\lowH}\sum_{v\in S}Q_s(2v\cdot y)+5200\delta+6D ,
+\end{equation}
+strict if there is any low partner.
+\section{Summing along a contact line}
+
+For each high partner $y$ and step $v$ transfer a nonnegative amount
+$cH(s)W(z)$. Change the origin to $v$ if $t_1$ is exceptional and to
+$2v$ otherwise. Both points exist and the destination has an
+exceptional partner, since $t_2=2t_1+8-s$. Keep the identity of the
+contact line and the partner throughout.
+
+Apply \eqref{tr} to the transfer. At a new origin zero with partner
+$y$ and reversed step $v$, the former origin has the form $iv$ for
+$i=1,2$ and the former step was $-v$. Its projection on the former
+partner direction was $(4i-v\cdot y)/\sqrt{t_i}$. There is at most
+one such contribution for each $i$. In particular by \eqref{arr}
+and $\lambda<1.0001$ the incoming sum at high partners, with the
+factor $\lambda$, is paid for by $cH(s)(W(z)-P(z))$. Subtract
+this term from both sides of the comparison. Thus the average of
+the double sum with $cH(s)P(z)$ in \eqref{hi} is at most the average
+of the amounts arriving at low partners multiplied by $\lambda$.
+We keep just the actual arrivals at low partners, so a former origin,
+partner and direction give at most one arrival.
+
+\subsection{Collecting the low contributions}
+
+Combine the arrivals with the signed double sum in \eqref{low}.
+For each contact line and partner occurring in this sum or having
+an arrival, change the origin on that line to a closest point to
+the partner. Use lexicographic order to break ties, which is invariant
+under translation. Call the closest point $x_0$ and index the line
+by $x_j=x_0+jv$, choosing the sign so
+\begin{equation}\label{line}
+  s_j=|x_j-y|^2=a+bj+4j^2,\qquad 0\le b\le4,\qquad
+  u_j=2v\cdot(x_j-y)=b+8j .
+\end{equation}
+At $b=0$ choose either orientation consistently. If two consecutive
+values $s_j$ are even integers, all are, since the second difference
+is eight. The partner cannot lie in the progression. For $a=4,6$
+the value $s_{-1}\in[a,a+4]$ would be even. Thus either $a=8$ with
+$0<b<2$, or $10\le a<16$, since there is a low partner. In the first
+case the contact line at $x_0$ is marked for $y-x_0$.
+
+Only $j=-1,0,1$ can contribute a low term. Hence the new change
+of origin uses a displacement of length at most two and is covered
+by \eqref{tr}. For each resulting line and partner, all the old low
+terms are obtained by taking exactly the indices
+\[
+    \ci=\{j\in\{-1,0,1\}:s_j<16,\ s_j\notin 2\Z\}
+\]
+and both step orientations. We may apply \eqref{tr} to the sum
+grouped by the displacement and then expand the reversed sum.
+Each high origin sending to one of these positions has $1\le |j|\le3$.
+Only the orientation towards index zero can have nonzero $W$ and
+the corresponding projection is $|u_j|/(2\sqrt{s_j})$.
+
+Divide the contribution by two to count the two orientations of each
+low term together. The two applications of \eqref{tr} cost at most
+$\lambda^2$ on the arrivals, and $\lambda^2 c/2<.275001$. On the
+low terms the additive cost is at most $2\cdot10^{-12}$, since
+$|u_j|\le16$ here, the coefficient rows give $|Q_{s_j}(u_j)|<4$
+and $3\cdot4(\lambda-1)<2\cdot10^{-12}$. Our last numerical
+comparison, whenever $\ci$ is nonempty, is
+\begin{multline}\label{linebound}
+ 2\cdot10^{-12}+\sum_{j\in\ci} Q_{s_j}(u_j)
+ +.275001\sum_{\substack{1\le|j|\le3\\s_j\ge16}}
+        H(s_j) W\left(\frac{|u_j|}{2\sqrt{s_j}}\right)\\
+ \le .00031\ones_{a=8}.
+\end{multline}
+This includes all high indices in the indicated range, even if they
+send elsewhere or the squared distance is even. The signed low terms
+are present in full because every contact extends in both directions.
+
+Restore the factor two. By Proposition~\ref{marked} at the closest
+point, the averaged total for both double sums is at most
+\begin{equation}\label{charge}
+     .00031\cdot1210000\avgY{\min(193\delta,4320-\delta)} .
+\end{equation}
+Indeed when $a=8$ there are at most $1210000$ possible partners
+and for each partner at most $\min(193\delta,4320-\delta)/2$
+unoriented lines to charge.
+
+\subsection{Energy estimate}
+
+Combining \eqref{shell}, \eqref{rew}, \eqref{hi}, \eqref{low}
+and \eqref{charge} gives
+\begin{equation}\label{energy}
+ \boxed{\displaystyle
+ \avgY{\sum_{y\in Y} F(|y|)-G(0)/16}\le-.99\avgY{\delta} .}
+\end{equation}
+If a positive measure of origins has an exceptional partner the
+inequality is strict. Indeed after division by 4320 use $D\le4320\delta$
+and
+\[
+ \frac{c^2\cdot43\cdot41}{4\cdot4320\cdot.05}<.62,\qquad
+ \frac{5200+c\cdot41}{4320}<1.21 .
+\]
+The remaining upper bound is the average of
+\[
+ \elloss-(\alpha-6-.62-1.21-.01)\delta+
+          \frac{.00031\cdot1210000}{4320}\min(193\delta,4320-\delta).
+\]
+At $\delta=0$ this is nonpositive. At each even integer from 2 to
+4320 substitution of \eqref{shell} gives less than $-.99\delta$.
+
+In particular if $k=16F/G(0)$ and $k*\mu_Y=1$ everywhere for
+the counting measure $\mu_Y$ of a packing satisfying the exact
+rules, every squared distance is even. Use the exponential weights
+following \eqref{tr}. A single exceptional pair would give strict
+inequality in \eqref{energy}, which has zero left side.
+\section{Density, tolerance and the boundary}\label{density}
+
+Truncating a packing to a ball can break \eqref{opp}. We first
+explain the bound under the exact rules without truncating the
+configurations on which we use \eqref{energy}. Then we prove a
+version of the stability inequality allowing exceptional centers
+near a boundary.
+
+For balls of radii tending to infinity with positive limiting
+number density, average the full pointed configurations over
+centers in each ball. Pass to a weak limit on the compact pointed
+space. Local limits satisfy the exact rules. Reversing pairs of
+bounded length affects the average by $o(1)$ for bounded continuous
+tests, by the volume estimate in a boundary layer. Thus the limit
+has \eqref{tr}, first for continuous tests supported on $|v|<5$,
+then for Borel tests on $|v|\le4$ by comparison of the pair measures.
+The function $\sum_{y\in Y}F(|y|)$ is bounded continuous by separation
+and decay. Restricting this sum to partners in the original ball
+alters the average by $o(1)$, by the same boundary argument for
+each fixed range and a uniform tail estimate.
+
+Accordingly for the counting measure $\nu$ of the $N_0$ centers in
+the ball we have
+$\iint F(x-y)\,d\nu(x)d\nu(y)\le N_0(G(0)/16+o(1))$.
+Use Cauchy--Schwarz for this positive semidefinite kernel against
+volume measure on the concentric ball of radius $R+\sqrt R$.
+The mixed integral is $N_0(G(0)+o(1))$ by decay and the volume
+self-integral is $\vol(B_{R+\sqrt R})(G(0)+o(1))$ by normalized
+overlaps. This gives the bound.
+
+\subsection{Allowing exceptions on a period torus}
+
+Let $\cP$ consist of all isometric copies of the reference packings of
+\cite[Theorem 4]{comp}, described also in \cite[Section 1]{ann}.
+Write $d_Y(z)=\min(1,\dist(z,Y))$ and
+\[
+ b(Y-x)=\min_{X\in\cP}\ \sup_{|z-x|\le20}|d_Y(z)-d_X(z)|.
+\]
+These references have even squared distances, number density $1/16$
+and 4320 contacts at each center, hence satisfy \eqref{opp} by
+\cite[Section 2]{ten}. They include Barnes--Wall.
+
+On a period torus of volume $V$ put $L=V-16\#Y$, counting centers
+per period, and $\cD=\int b(Y-x)\,dx$. Test the rules on the periodic
+lift. Allow a designated set of $E_0$ exempt centers per period,
+requiring \eqref{even}--\eqref{opp} only when $x$ is not exempt.
+We claim that for some $a_0,C_0,\eps>0$ we have
+\begin{equation}\label{torus}
+             L\ge a_0\cD-C_0 E_0 .
+\end{equation}
+
+Here are the local estimates used from \cite[Section 6]{ann}.
+Take a real even Schwartz function $r$ with $r*r=k$ and
+$\widehat r(0)=4$, using the signed square root in frequency.
+It exists for this kernel by \cite[Section 5]{twelve}. Put
+\[
+ u_Y=r*(\mu_Y-dx/16),\qquad h_Y=k*\mu_Y-1=r*u_Y .
+\]
+The fields vanish on the references by Poisson summation at equality.
+Conversely if $u_Y=0$ under the exact rules, all squared distances
+are even by \eqref{energy}. The argument of \cite[Section 6.1]{ann}
+using the simple zeros of $\widehat r$ now shows $Y\in\cP$.
+
+Take a maximal $1$-separated set of points with $b(Y-x)\ge\theta$,
+of size $B_0$, for a fixed sufficiently small $\theta>0$ as there.
+The period torus can be enlarged to lift any fixed bounded
+neighborhood isometrically by passing to a sublattice of periods.
+We have on arbitrary periodic packings
+\begin{align}
+  \cD&\le C(L+C'B_0),\label{L1}\\
+  L&\ge16\int w u_Y^2-16\sum_{x\in Y} w(x)h_Y(x)
+                   -\frac C{H_0}(\cD+B_0).\label{L2}
+\end{align}
+For \eqref{L2}, $H_0$ is large and $w$ is the weight of
+\cite[Section 6.2]{ann} with $0\le w\le1$, equal to one within
+distance $H_0$ of the separated set, $w(x)\le e^{|x-x'|/H_0}w(x')$
+and $\sum_{x\in Y}w(x)\le C H_0^{16}B_0$. These inequalities rely
+only on the local volume estimate near the same references and the
+Schwartz fields vanishing on them. All sums use one period.
+
+Suppose \eqref{torus} fails for $a_0=1/i$, $C_0=i$, $\eps=1/i$
+along integers $i\to\infty$. Equation \eqref{L1} gives
+$B_0>0$, $\cD=O(B_0)$, $E_0=o(B_0)$ and $L\le o(B_0)$.
+For fixed $H_0$ with $e^{5/H_0}<\lambda$, we have
+\begin{equation}\label{lim}
+             \sum_{x\in Y} w(x)h_Y(x)\le o(B_0).
+\end{equation}
+Indeed consider subsequential weak limits of
+$B_0^{-1}\sum_{x\in Y}w(x)\delta_{Y-x}$ on the compact pointed
+space. At any fixed distance from an exempt center the total mass
+of such roots is $O(E_0/B_0)$ by separation. Thus limits are supported
+on packings satisfying the exact rules everywhere, by the strict
+cutoffs and local convergence. These measures satisfy \eqref{tr}
+by the relative weight bound and passage to the limit on continuous
+tests supported in $|v|<5$. Apply \eqref{energy} to the limit, using
+continuity of $h_Y(0)$, to obtain \eqref{lim}.
+
+For some fixed $A,c_0>0$ and all large $i$, every one of the
+$B_0$ points $z$ without an exempt center within distance $A$
+has $\int_{B_A(z)}u_Y^2\ge c_0$. Otherwise take a sequence of
+counterexamples with $A\to\infty$, $c_0\to0$, $i\to\infty$.
+A local limit around $z$ satisfies the exact rules, and the fields
+converge locally uniformly by rapid decay. Thus $u_Y=0$ in the limit,
+giving a reference, contrary to $b\ge\theta$. Only $O(E_0)$ points
+are lost. By bounded overlap, for $H_0>A$ the first term on the
+right of \eqref{L2} is at least $c_1B_0-o(B_0)$ with $c_1>0$
+independent of $H_0$. Taking $H_0$ sufficiently large and using
+\eqref{lim} gives a contradiction. This proves \eqref{torus}.
+
+\subsection{Returning to a ball}
+
+Insert the centers inside a ball of radius $R$ in a sufficiently
+large period cell of a reference, deleting reference centers within
+distance five of that ball. Exempt the retained centers within
+distance five of either cut. There are $O((1+R)^{15})$ of them by
+separation. Other centers keep the required local tests, taking
+$\eps<1$. The number of reference centers removed differs from
+$\vol(B_R)/16$ by $O((1+R)^{15})$ by counting bounded period cells.
+The integrand $b$ is unchanged in the interior at distance at least
+22 from the boundary. Since $0\le b\le1$, \eqref{torus} gives
+\[
+  16\#(Y\cap B_R)+a_0\int_{B_R} b(Y-x)\,dx
+                \le\vol(B_R)+C_2(1+R)^{15}
+\]
+on every ball. This proves the density bound for positive tolerance.
+At periodic equality use \eqref{torus} with $E_0=0$ to get $b=0$
+everywhere. The local matches glue by \cite[Section 5]{comp},
+proving the equality assertion.
+\section{Arithmetic verification}\label{arith}
+
+All decimals in the inequalities are exact. These are the SHA-256
+digests of the four additional data files supplied with the paper.
+\begin{Verbatim}[fontsize=\footnotesize]
+count.json    5841f969680ab9fce7ce2b3a9a6b4520894763f2d9bf022c60b8afa2e1e66475
+joint.json    ceb1ec22e777f9d2da71a11ff7c4d62d4d6d9080b276420a459130a046eb5a05
+lines.json    dbed859f445855ff0d2371215f616239d3dfa49db386d7d8a3beafa9f07e251c
+marked.json   00feb2b5a355f58ea8bb4b2bbc0f307265076814fe19ec50dc3fd9b268158aba
+\end{Verbatim}
+The primary files \code{marked.py}, \code{joint.py}, \code{angular.py}
+and \code{lines.py} use rational arithmetic and Arb via
+\code{python-flint} 0.9.0. The second versions ending in
+\code{\_cross.py} use only the Python standard library. The numerical
+searches are optional and play no role in the verification.
+
+\subsection{Local inequalities}
+
+For \eqref{psd} check leading principal minors. For
+\eqref{kp}--\eqref{diag} use the recurrence in $G_j$ with multipliers
+$z,u$ on the two preceding polynomials. Interpolate the negative
+off-diagonal polynomial on equally spaced nodes of $[0,1]$ in the
+Bernstein basis of degree ten in each marked variable. This suffices
+since $G_j$ has degree at most $j$ in each variable and each feature
+has degree at most $4+(j\bmod2)$. For the diagonal use degree twenty.
+Positive Bernstein coefficients certify the signs after bisection
+where needed. There are 49 isolated off-diagonal comparisons up to
+symmetry, four diagonal and 26 final boxes for the marked comparisons.
+The second calculation uses Schur complements, explicit binomial
+coefficients of the zonal harmonics and substitution of
+$(l+rt)/(1+t)$ on $[l,r]$, checking coefficients after clearing
+denominators.
+
+For the shell estimate solve the 69 equations and check the blocks
+by determinants. The polynomial
+\[
+  \frac{-h(t)}{(1-t)(t+6)\prod_{i=0}^4(t+i)^2}
+\]
+is strictly positive on $[-6,1]$ by Sturm's theorem. For
+\code{count.json} use the same test on $[-1,3/8]$ with the negative
+of the degree-thirty polynomial. The second calculation solves
+only for the null entries and tests signs by Bernstein coefficients.
+Both calculations test the 2160 positive values of $\delta$ in the
+final estimate.
+
+\subsection{Fourier comparison on the interval from 10 to 16}
+
+Compute the polynomials $q_j(s)$ by the triangular basis change in
+\eqref{qpoly}, expanding in powers of the displacement from the start
+of each row. Use the same change for $b_j$ and bound $Z_j(\sqrt t)$
+below by Bernstein coefficients on $[4/5,1]$ for $j=2,4,6$. For
+$d=\sqrt{s}$, $a=(2-(R_*-d)^2)/(2R_*d)$ use the cubic Taylor
+lower bound of \cite[Section 6]{twelve},
+\[
+ B(s)\ge \frac{2^{20}\sqrt2\,R_*d}{\pi\binom{14}7}
+   a^{17/2}\sum_{j=0}^3
+   \frac{\binom{13/2}j(-a/2)^j}{(15/2+j)(17/2+j)} .
+\]
+
+Use $F(\sqrt{s})=\sin(\pi s/2)(.71A_1(s)-A_2(s))$ from
+\cite[Section 3]{twelve}. Enclose both positive amplitudes as in
+Section 6 there, using the same two vertical series with 65536
+equal integration intervals below height $1/2$ and termwise
+integration above. The grid for $s$ has spacing $1/64$ with one
+extra node at each end. Use convexity of $\log A_k$ between nodes,
+lying below the chord and above it minus half the larger of the two
+adjacent second differences. Subdivide each such interval into
+64 equal pieces for all comparisons in \eqref{angular}. With Arb at
+130 bits the upper bound on $q_0(s)/B(s)$ is below 2759 and the
+surplus in the second comparison divided by $H(s)$ exceeds $.044$.
+
+The second check uses orthogonality instead of triangular elimination
+and the fixed point arithmetic of \cite[Section 6]{twelve} in units
+of $2^{-192}$. Bound $A_k$ directly using monotonicity and ordinary
+convexity with upper chords and lower extended secants. For the cap
+estimate bound $(R_*-d)^2$ from above by the larger endpoint bound.
+The upper ratio is then below 2771 and the relative surplus exceeds
+$.047$.
+
+\subsection{The line sum}
+
+For \eqref{linebound} first fix $b$ and vary $a$ on $[10,16]$.
+Break where $a+jb$ is a multiple of $1/16$ for $j=-1,0,1$.
+Within each resulting interval the low sum is affine and the high
+sum convex. Indeed for a fixed numerator the positive part in $W$
+is convex and decreasing as a function of $s_j$. The same holds
+after applying the nonnegative polynomial, and the product with $H$
+preserves these properties since both factors are nonnegative,
+decreasing and convex. Only $j=-1,0,1$ can reach or cross 16.
+Thus it suffices to check the endpoints and one-sided limits.
+
+Check $a=k/16-jb$ on these boundaries, as well as $a=8$ on
+$0\le b\le2$. Split $0\le b\le4$ at multiples of $1/32$,
+which include the intersections of the boundaries. Check the
+subintervals and the breakpoints separately. Allow a low term at
+an even value from 10 to 16 to be retained or omitted for the
+one-sided limits. Exclude simultaneous omissions at consecutive
+even values below 16 and require a nonempty low sum. Count a high
+term also at 16 if its index occurs in the high sum of
+\eqref{linebound}. These conventions cover all limits, since
+a pair of adjacent forced even values precludes an exceptional pair.
+The low sum has degree at most seven along each segment. Use its
+largest Bernstein coefficient as an upper bound and enclose each
+high term with the least squared length and greatest absolute
+numerator separately. Arb at 120 bits suffices. There are 37760
+segment comparisons and 19443 at individual slopes.
+
+The second calculation works directly in $(a,b)$. Split each square
+of side $1/16$ in $[10,16]\times[0,4]$ by both diagonals. Check the
+24576 open triangles, all open edges, and vertices, adding the line
+$a=8$ subdivided with spacing $1/32$. All inclusion flags are
+constant on each relatively open face. For each nonempty low sum,
+expand about a vertex as
+$p(\Delta b)+\Delta a\,q(\Delta b)$ with integral coefficients
+after scaling. Maximize the affine part on the vertices, and add
+absolute bounds for each higher monomial. Use separate numerator
+and denominator bounds for the high terms, rounding the resulting
+costs up in units of $10^{-15}$. Bisect the longest edge if needed.
+At most four levels of bisection suffice. This proves
+\eqref{linebound} and completes the arithmetic part of the proof.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{comp} \emph{A modular Fourier bound for sphere packing in
+dimension 16 with forbidden distances}, companion draft,
+\code{modular.pdf}.
+\bibitem{ann} \emph{Two diameters in dimension sixteen}, revised
+companion draft, \code{annulus/annulus.pdf}.
+\bibitem{six} \emph{Two short shells in dimension sixteen}, companion
+draft, \code{annulus/six/six.pdf}.
+\bibitem{ten} \emph{Integrality at squared distance ten}, companion
+draft, \code{annulus/ten/ten.pdf}.
+\bibitem{twelve} \emph{Four short distances in dimension sixteen},
+revised companion draft, \code{annulus/twelve/twelve.pdf}.
+\end{thebibliography}
+\end{document}

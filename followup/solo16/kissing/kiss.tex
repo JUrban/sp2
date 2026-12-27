@@ -1,0 +1,747 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The lattice kissing number in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}LATTICE KISSING}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 27 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{ink} The lattice kissing number in dimension sixteen\par}
+\vspace{7pt}
+{\large Contact triangles and the uniqueness of the Barnes--Wall lattice\par}
+\vspace{11pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted proof that the maximum number of shortest
+nonzero vectors of a lattice in $\R^{16}$ is $4320$, with equality only
+for the Barnes--Wall lattice up to similarity. The crucial observation
+is that each contact between two shortest lines completes to a unique
+triangle. We allow a three-point kernel to take positive values on
+individual triples and control the total by grouping triples around
+these triangles. Five small positive definite matrices suffice. The
+resulting polynomial inequalities force integral inner products and a
+spherical $7$-design at equality. Counting vectors modulo twice the
+lattice then produces an orthogonal frame and determines the lattice.
+We include all the integers of the certificate and two verification
+procedures. No gap after the shortest length is assumed.
+\end{abstract}
+
+\section{Main result}
+
+The kissing number of a lattice counts the balls touching a fixed ball
+when all balls have the same radius and the shortest distance between
+centers is a diameter. Write $S$ for the set of shortest nonzero vectors.
+
+\begin{theorem}\label{main}
+Let $L$ be a lattice in $\R^{16}$, scaled so that $\min_{0\ne x\in L}|x|^2=4$.
+Then $|S|\le4320$. Equality holds precisely when, in suitable orthonormal
+coordinates,
+\begin{equation}\label{BW}
+ L=\sqrt2\bigcup_{c\in C}(D_{16}+c/2),\qquad
+ D_{16}=\{z\in\Z^{16}:\textstyle\sum_i z_i\equiv0\pmod{2}\},
+\end{equation}
+where $C$ consists of the evaluations of all affine linear functions
+on $\F_2^4$, with the entries lifted to $\{0,1\}$.
+\end{theorem}
+
+Formula~\eqref{BW} is a standard construction of the Barnes--Wall lattice
+\cite{BW,CS}. The code has one word of weight zero, thirty of weight
+eight and one of weight sixteen. Intersections of supports have even
+size, since all weights are divisible by four. Thus binary addition
+changes the half-sum of two words by a vector of $D_{16}$, which gives
+closure under addition in \eqref{BW}. Negatives also belong to the set.
+In the zero coset there are $4\binom{16}{2}=480$ vectors of squared
+length four. Each weight-eight word gives $2^7$ more, with an even number
+of negative half-integer entries before scaling. All remaining nonzero
+vectors are longer. This gives $480+30\cdot128=4320$.
+
+The maximum kissing number among arbitrary configurations on the
+sphere is a different question. There are other configurations of $4320$
+points in this dimension \cite{Tak}. Theorem~\ref{main} also leaves
+open the maximum packing density among lattices. It does imply that a
+lattice packing denser than \eqref{BW} would have at most $4318$ contacts.
+
+Our starting point is positivity of projected spherical harmonics as
+in Bachoc and Vallentin \cite{BV}. Spectral identities for lattices
+give a related perspective on counts of triangles \cite{BB}. Here we
+exploit a special closure property of shortest vectors directly, before
+imposing any polynomial inequalities. Section~\ref{count} gives the
+counting argument. Section~\ref{kernel} constructs the kernel. The
+equality analysis in Section~\ref{class} uses no computer calculation.
+Section~\ref{verify} and Appendix~\ref{data} give the finite certificate.
+
+\section{Counting triples of lines}\label{count}
+
+Put $\X=S/\{\pm1\}$ and $n=|\X|$. We use the same letter $x$ for a
+line and for either representative in $S$. Put
+\[
+ a=a_{xy}=\ip{x}{y}/2 .
+\]
+This is twice the cosine. For distinct lines $|a|\le1$ by the length
+bounds on $x\pm y$. Call $\{x,y\}$ a \emph{contact} if $|a|=1$.
+We tag that argument by $\ct$ or $-\ct$ according to its sign.
+Numerically $\ct=1$, but our functions can take a different value
+there from the limit through untagged arguments. A typical triple
+has arguments $(a,b,c)=(a_{xy},a_{xz},a_{yz})$.
+
+\begin{lemma}\label{geom}
+Every contact belongs to exactly one unordered triple of lines that
+can be oriented to satisfy $u+v+w=0$. All three edges of this triple
+are contacts. For any other triple with negative product $abc$,
+\begin{equation}\label{cut}
+ |a|+|b|+|c|\le2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose the signs so that $\ip{u}{v}=-2$. Then $w=-u-v$ has squared
+length four and belongs to $L$. The other relative sign would give
+squared length twelve. Conversely a vanishing sum forces all three
+inner products to be $-2$. When $abc<0$, orient the three lines so
+that all three arguments are negative. The squared length of their
+sum is $12-4(|a|+|b|+|c|)$, either zero or at least four.
+\end{proof}
+
+Call the vanishing triples \emph{exceptional triangles}. We use a
+symmetric function $\CT(a,b,c)$ invariant under simultaneous sign
+changes of any two arguments, including their tags. This makes $\CT$
+a function of unordered triples of lines. Let $q=\CT(\ct,\ct,-\ct)$.
+For real untagged variables set
+\begin{align}
+ G_\pm(a,b,c)&=-\CT(a,b,\pm c), \label{G}\\
+ J(a,b)&=-\CT(\ct,a,-b)-\CT(\ct,a,a+b)-\CT(\ct,b,a+b),\label{J}\\
+ B(a)&=-2\CT(\ct,a,a-1)-\CT(\ct,\ct,a)-\CT(\ct,\ct,1-a),\label{B}\\
+ E&=-\CT(\ct,\ct,\ct)-3\CT(\ct,\ct,0).\label{E}
+\end{align}
+An argument written as an ordinary variable or an expression in those
+variables stays untagged even at a boundary value of $\pm1$.
+
+\begin{lemma}\label{sum}
+Assume the following inequalities.
+\begin{enumerate}
+\item $G_+\ge0$ on $[0,1]^3$, and $G_-\ge0$ on the part with
+$a+b+c\le2$. A zero requires $a,b,c\in\{0,1/2\}$.
+\item $J\ge0$ for $a,b\ge0$ and $a+b\le1$.
+A zero requires $(a,b)=(0,0),(0,1/2)$ or $(1/2,0)$.
+\item $B\ge0$ on $[0,1]$, with zeros allowed only at $1/2$.
+\item $E\ge0$.
+\end{enumerate}
+For $Y\subseteq\X$ let $D(Y)$ be its number of ordered contact pairs.
+Then
+\begin{equation}\label{upper}
+ \sum_{x,y,z\in\X}^{\ne}\CT(a_{xy},a_{xz},a_{yz})\le qD(\X)
+\end{equation}
+where the sum is over ordered triples of pairwise distinct lines.
+If $n\ge3$, equality requires all inner products on $S$ to be integers.
+\end{lemma}
+
+\begin{proof}
+First work with unordered triples. The triples without contacts have
+nonpositive contribution by the first condition and Lemma~\ref{geom}.
+When one argument is zero we may take the other two nonnegative.
+
+For triples with at least one contact, set aside the exceptional
+triangles. Divide the contribution of any remaining triple equally
+among its contact edges. Each such edge determines its own exceptional
+triangle $T$ and the third line $z$ is outside $T$. Group these shares
+by $(T,z)$. Each group consists of three shares, one from each edge
+of $T$. This accounts for every share exactly once.
+
+Orient $T$ as $u+v+w=0$. The three signed arguments with $z$ sum
+to zero. After reordering and choosing the sign of $z$ they are
+$a,b,-(a+b)$ where $0\le a\le b$ and $a+b\le1$.
+The inner arguments of $T$ are $-\ct$. If $a+b<1$ each triple
+in the group has a single contact and the sum of shares is $-J(a,b)$.
+If $a+b=1$ and $a>0$, the three contact counts are $1,2,2$ and the
+sum is $-B(a)/2$. At $(a,b)=(0,1)$ the counts are $2,2,3$ and
+the sum is $-E/3$. In particular an all-contact triangle of positive
+product is accounted for by its three shares.
+
+Thus only exceptional triangles can contribute a positive total.
+There is one ordered exceptional triple for each ordered contact pair,
+by unique completion. This proves \eqref{upper} after multiplying the
+unordered sum by six. If a pair has nonintegral inner product, take
+any third line. The triple is nonexceptional and either gives a strict
+inequality on its own or belongs to a group with strict inequality.
+\end{proof}
+\section{A positive kernel with contact tags}\label{kernel}
+
+Let $P_j^{(d)}$ be the Gegenbauer polynomial for the sphere in
+$\R^d$, normalized by $P_j^{(d)}(1)=1$. Its first terms are $1,t$,
+and the recurrence is
+\begin{equation}\label{rec}
+ (j+d-2)P_{j+1}^{(d)}(t)
+ =(2j+d-2)tP_j^{(d)}(t)-jP_{j-1}^{(d)}(t)\qquad(j\ge1).
+\end{equation}
+We use the spherical harmonic addition theorem. For unit vectors
+$v,w$, the kernel $P_j^{(d)}(\ip{v}{w})$ is the inner product of
+the evaluation vectors $Y_j(v)$ and $Y_j(w)$ in an orthonormal basis
+of degree-$j$ spherical harmonics, divided by the dimension of that
+space. Here the basis is orthonormal for probability measure.
+We absorb the square root of this divisor into $Y_j$. In particular
+a zero sum of the kernel over all ordered pairs, including the
+diagonal, means that every degree-$j$ harmonic sums to zero.
+
+Fix $N=2160$. Write $\eta(a)=1$ on tagged arguments and $0$ on ordinary
+arguments. Let $T_i$ be the Chebyshev polynomials with $T_0=1$, $T_1(t)=t$
+and $T_{i+1}(t)=2tT_i(t)-T_{i-1}(t)$. Define
+\[
+ V(a)=(T_{2i}(a))_{i=0}^5,\qquad
+ W(a)=(T_{2i-1}(a))_{i=1}^5,\]
+\[
+ \overline T_k=\frac{855 T_k(0)+1024 T_k(1/2)+280}{2159}
+ \quad(k\text{ even}).
+\]
+Using concatenation of entries, set
+\begin{align*}
+ u_0(a)&=\big((T_{2i}(a)-\overline T_{2i})_{i=1}^5,\ 
+                 \eta(a)-280/2159\big),\\
+ u_1(a)&=u_3(a)=(1-\eta(a))W(a),\\
+ u_2(a)&=(V(a),\eta(a)),\\
+ u_4(a)&=\begin{cases}
+ V(a)&\text{if }\eta(a)=0,\\
+ 4V(1/2)-3V(0)&\text{if }\eta(a)=1.
+ \end{cases}
+\end{align*}
+The constants in $u_0$ center the functions at the desired distribution
+of absolute arguments. The special value in $u_4$ extrapolates affinely
+in $a^2$ from $0,1/4$ to $1$. These choices concern the search for
+a certificate. Positivity below only uses the dimensions and parity.
+
+Take the five symmetric matrices $M_0,\dots,M_4$ and the three scalars
+$b_1,b_2,b_3$ from Appendix~\ref{data}. Define
+\begin{align}
+ v&=(1-a^2/4)(1-b^2/4),\nonumber\\
+ K(a,b,c)&=\sum_{j=0}^4 u_j(a)^{\mathsf T} M_j u_j(b)\,
+          v^{j/2}P_j^{(15)}\left(\frac{c/2-ab/4}{\sqrt v}\right),
+          \label{K}\\
+ F(a,b,c)&=\tfrac13\big(K(a,b,c)+K(b,c,a)+K(c,a,b)\big).\nonumber
+\end{align}
+In this formula $a,b$ are the arguments incident to the center line
+and $c$ is opposite it. The cosine in \eqref{K} comes from projecting
+the two other unit vectors orthogonally to the complement of the center
+line and normalizing. The expression with $v^{j/2}$ is a polynomial by
+\eqref{rec}. Each $u_j$ has parity $j$, so changing representatives
+does not affect $K$. Symmetry of the matrices implies symmetry of $F$
+in all three arguments.
+
+For coinciding outer lines the contribution at the center is
+\[
+ K(a,a,2)=\sum_{j=0}^4(1-a^2/4)^j u_j(a)^{\mathsf T} M_j u_j(a).
+\]
+The number $2$ here is the argument of a line with itself. Put
+\begin{align}
+ A(a)&=K(a,a,2)+\sum_{i=1}^3 b_i
+       \left(P_{2i}^{(16)}(a/2)+\frac{1}{N-1}\right), \label{A}\\
+ q&=\frac{(N-2)F(\ct,\ct,-\ct)+A(\ct)}{N-3},\qquad
+ R(a)=A(a)+q\eta(a),\label{charge}\\
+ \CT(a,b,c)&=F(a,b,c)+\frac{R(a)+R(b)+R(c)}{3(N-2)}.
+ \label{C}
+\end{align}
+In particular $\CT(\ct,\ct,-\ct)=q$ by \eqref{charge}.
+
+\begin{lemma}[Finite certificate]\label{finite}
+The matrices $M_j$ are positive definite, $b_i>0$ and $q=552129151587$.
+The function $\CT$ of \eqref{C} satisfies all four conditions in
+Lemma~\ref{sum}.
+\end{lemma}
+
+The proof by integer and rational arithmetic is in Section~\ref{verify}.
+
+\begin{lemma}\label{lower}
+On any subset $Y\subseteq\X$ of cardinality $N$ we have
+\begin{equation}\label{lbound}
+ \sum_{x,y,z\in Y}^{\ne}\CT(a_{xy},a_{xz},a_{yz})\ \ge\ qD(Y).
+\end{equation}
+In case of equality the $2N$ unit vectors $\{\pm x/2:x\in Y\}$
+form a spherical $7$-design.
+\end{lemma}
+
+\begin{proof}
+Fix $x\in Y$. Sum $K(a_{xy},a_{xz},a_{yz})$ over $y,z\in Y\setminus\{x\}$,
+allowing $y=z$. Each term of degree $j$ gives a nonnegative sum by
+the addition theorem. Explicitly it is the squared norm of
+\[
+ \sum_{y\in Y\setminus\{x\}}(1-a_{xy}^2/4)^{j/2}
+ (M_j^{1/2}u_j(a_{xy}))\otimes Y_j(p_{xy})
+\]
+with $p_{xy}$ the unit projection of $y$ onto $x^\perp$.
+Sum over centers. On distinct triples we may replace $K$ by $F$,
+since the three centers give the same total. On pairs we get the
+diagonal term in \eqref{A}.
+
+Now add $\sum_i b_i\|\sum_{x\in Y}Y_{2i}(x/2)\|^2$ in dimension
+sixteen. The diagonal contributes $N\sum_i b_i$, accounted for by
+$1/(N-1)$ on each ordered distinct pair. Thus the sum of all these
+nonnegative quantities is exactly
+\[
+ \sum_{x,y,z\in Y}^{\ne} F(a_{xy},a_{xz},a_{yz})
+ +\sum_{x,y\in Y}^{\ne} A(a_{xy}).
+\]
+Each pair occupies each argument position of an ordered triple in
+$N-2$ ways. Hence adding $qD(Y)$ gives the left side of \eqref{lbound}.
+At equality all three scalar harmonic sums vanish, since $b_i>0$.
+Antipodal symmetry handles odd degrees. By harmonic decomposition
+the average of every polynomial of degree at most seven now agrees
+with the sphere average.
+\end{proof}
+
+\begin{prop}\label{reduction}
+We have $n\le2160$. If $n=2160$, all inner products on $S$ are
+integral and $S/2$ is a spherical $7$-design.
+\end{prop}
+\begin{proof}
+Suppose $n\ge N$. Choose an $N$-element subset uniformly and let
+$p_i$ denote the probability that a given set of $i$ distinct lines
+survives. Then $0<p_3\le p_2$. Taking expectations in \eqref{lbound}
+and applying \eqref{upper} only on the full set gives
+\[
+ p_2 qD(\X)
+ \ \le\ p_3\sum_{x,y,z\in\X}^{\ne}\CT(a_{xy},a_{xz},a_{yz})
+ \ \le\ p_3 qD(\X)\ \le\ p_2 qD(\X).
+\]
+Thus equality holds throughout. Lemma~\ref{sum} gives integrality,
+and equality in \eqref{lbound} holds for every $N$-element subset,
+since every subset has positive probability. If $n>N$, compare two
+such subsets differing by a single line. Their second moments coincide
+by the design property, forcing the exchanged lines to have equal
+orthogonal projectors. This contradicts distinctness.
+\end{proof}
+\section{An integral shortest shell of size 4320}\label{class}
+
+Suppose now that $n=2160$. We give the classification in detail because
+the design property by itself prescribes only a few moments. The
+additional constraint that sums and differences belong to the same
+class modulo $2L$ forces an orthogonal frame.
+
+\subsection{Moments and generation}
+
+For $w\in\R^{16}$ put $s=|w|^2$. The moments on lines are
+\begin{equation}\label{mom}
+ \sum_{x\in\X}\ip{w}{x}^2=540s,\qquad
+ \sum_{x\in\X}\ip{w}{x}^4=360s^2,\qquad
+ \sum_{x\in\X}\ip{w}{x}^6=360s^3.
+\end{equation}
+Indeed, by Proposition~\ref{reduction} the moment of order $2j$ is
+$2160(4s)^j(2j-1)!!/(16\cdot18\cdots(16+2j-2))$ for $j=1,2,3$.
+The sphere formula follows, for example, by separating the radius
+of a standard Gaussian vector from its uniform direction.
+
+In particular $S$ spans $\R^{16}$. Let $L_0=\Z S$. If a coset of
+$L_0$ in $L$ is nonzero, choose a shortest $w$ in it. Then $s\ge4$
+and $|\ip{w}{x}|\le2$ for every $x\in S$, by considering $w\pm x$.
+Comparing the sixth and fourth moments gives $s\le4$, hence equality
+and all absolute products are $0$ or $2$. Comparing the fourth and
+second moments then gives $s=6$, a contradiction. Thus $L=L_0$.
+In particular $L$ is integral and even.
+
+For any $w\in L$ with $s=4,6,8$, all products with $S$ are integers of
+absolute value at most four. For $s=6,8$ this follows from $|w\pm x|^2\ge4$.
+Write $A_i(w)$ for the number of lines with absolute product $i$ and
+$d=A_4(w)$. Solving \eqref{mom} gives
+\begin{equation}\label{counts}
+\begin{array}{c|rrr}
+ s&A_1&A_2&A_3\\ \hline
+ 4\ (d=1)&1024&280&0\\
+ 6\ (d=0)&1080&378&72\\
+ 8&1680-56d&120+28d&240-8d
+\end{array}
+\end{equation}
+Each shortest line has $2160-1-1024-280=855$ orthogonal shortest
+lines.
+
+\subsection{Finding a frame modulo twice the lattice}
+
+There are $2^{16}-1=65535$ nonzero classes of $L/2L$. If $u,v$ belong
+to the same class and $u\ne\pm v$, then $(u\pm v)/2$ are both nonzero
+lattice vectors. Therefore
+\begin{equation}\label{parity}
+ |u|^2+|v|^2\ge16,
+ \qquad\text{with equality only when }\ip{u}{v}=0 .
+\end{equation}
+In particular the shortest lines occupy $2160$ classes. Distinct
+lines of squared length six also occupy separate classes. The zero
+class has no nonzero vector of squared length below sixteen.
+
+For a pair of shortest lines with absolute product one, choose signs
+so that $w=x+y$ has squared length six. A given such line $w$ can
+come from at most $72/2=36$ unordered pairs. Indeed the summands
+have product three with $w$, and after fixing $w$ either line of
+summands determines the other one uniquely. Hence at least
+\[
+ \frac{2160\cdot1024}{2\cdot36}=30720
+\]
+classes contain a line of squared length six. By \eqref{parity},
+at most $65535-2160-30720=32655$ classes remain for squared length
+eight.
+
+In one of these classes let $w_1,\dots,w_k$ represent all lines of
+squared length eight. They are mutually orthogonal by \eqref{parity},
+so $k\le16$. Each unordered pair of such lines gives an unordered
+orthogonal pair of shortest lines by taking $(w_i\pm w_j)/2$.
+Conversely an orthogonal pair of shortest lines $x,y$ produces
+the lines of $x+y$ and $x-y$ in the same class. The operations are
+inverse on unordered pairs of lines. Summing over classes gives
+\[
+ \sum\binom{k}{2}=\frac{2160\cdot855}{2}=923400
+ >32655\binom82=914340 .
+\]
+Thus some class has $k>8$.
+
+\begin{lemma}\label{frame}
+Any such class with $k>8$ has $k=16$, and
+$\ip{w_i}{x}$ is even for every $i$ and $x\in S$.
+\end{lemma}
+\begin{proof}
+For each $w_i$ the number $d$ in \eqref{counts} is $2(k-1)$.
+Indeed $|\ip{w_i}{x}|=4$ amounts, after orienting $x$, to
+$w_i-2x$ being another vector in the class of squared length eight.
+Each of the other $k-1$ lines gives two choices of sign and hence
+two distinct lines $x$.
+
+By integrality the parity of $\ip{w_i}{x}$ is independent of $i$.
+The last row of \eqref{counts} shows that there are $128(16-k)$
+shortest lines with odd product, of which $16(16-k)$ have absolute
+product three with a given $w_i$. The latter sets for different $i$
+are disjoint. Otherwise one of $(w_i\pm w_j)/2$ has absolute product
+three with $x$, impossible for two shortest vectors. Consequently
+\[
+ k\cdot16(16-k)\le128(16-k).
+\]
+Since $k>8$, this forces $k=16$ and no odd products.
+\end{proof}
+
+\subsection{The binary code}
+
+In orthonormal coordinates take $w_i/2=\sqrt2 e_i$. All
+$\sqrt2(e_i\pm e_j)$ for $i\ne j$ lie in $L$, and
+$\sqrt2 e_i$ pairs integrally with $L=\Z S$ by Lemma~\ref{frame}.
+Hence
+\[
+ \sqrt2 D_{16}\subseteq L\subseteq\Z^{16}/\sqrt2 .
+\]
+The lattice $M=L+\sqrt2\Z^{16}$ contains $L$ with index two,
+since $\sqrt2 e_1\notin L$ and $D_{16}$ has index two in $\Z^{16}$.
+It is even by the integral pairings. Therefore
+$M=(C+2\Z^{16})/\sqrt2$ for a binary linear code $C$ whose weights
+are divisible by four.
+
+The quotient map $\lambda:M\to M/L=\F_2$ takes the value one on
+each $\sqrt2 e_i$. The function $c\mapsto\lambda(c/\sqrt2)$ on $C$
+is linear, since binary addition introduces a correction of $\sqrt2$
+times an intersection vector with even coordinate sum. Extend the
+functional to the ambient binary space, where it is a dot product
+with a binary vector. Changing coordinate signs on the support of
+that vector preserves $M$ and cancels the functional. In these
+coordinates $L$ has exactly the form \eqref{BW} for this code.
+
+A word of weight four would give a vector of squared length two in
+$L$. Hence the minimum nonzero weight is at least eight. The count
+of shortest vectors in Section~1 now forces precisely thirty words of
+weight eight, so $|C|\ge32$. Restrict to words zero in one coordinate
+and delete that coordinate. The resulting code has size $m\ge|C|/2$
+and sum of weights at most $15m/2$ by linearity. Therefore
+$8(m-1)\le15m/2$, giving $m\le16$ and $|C|=32$.
+
+There is only one nonzero word left besides the thirty of weight
+eight. The total weight is a multiple of sixteen, so this last word
+has weight sixteen. Use it as the first generator. The columns of the
+other four generator rows are vectors of $\F_2^4$. Every nonzero
+linear functional is one on exactly eight columns, since each
+nontrivial combination of these four rows has weight eight. By
+character orthogonality the column multiplicities are constant,
+thus all one. This is precisely the code in \eqref{BW}, completing
+the classification.
+\section{Verification of the polynomial inequalities}\label{verify}
+
+We give details to allow reproduction without an optimizer. The two
+implementations use the integers of Appendix~\ref{data} as their only
+common input. The first verification suffices for Lemma~\ref{finite}.
+
+\subsection{Polynomial construction}
+
+Test the leading principal minors of every $M_j$ over $\Z$. All are
+positive. Test $b_i>0$ and substitute into \eqref{charge} and \eqref{E}
+to obtain $q=552129151587$ and $E=0$. Construct $G_+,G_-,J,B$ over
+$\Q$ using \eqref{K}--\eqref{C} and \eqref{G}--\eqref{B}. In \eqref{K}
+put $t=c/2-ab/4$. The projected factors start with $1,t$ and satisfy
+\[
+ h_{j+1}=\frac{(2j+13)t h_j-jv h_{j-1}}{j+13}.
+\]
+Each polynomial has total degree 28. Symmetry allows
+$0\le a\le b\le c$ for $G_\pm$, $a\le b$ for $J$ and $a\le1/2$ for $B$.
+
+Write $O=(0,0,0)$, $D=(0,0,1)$, $U=(0,1,1)$, $V=(1,1,1)$,
+$H=(1/2,1/2,1)$ and $W=(2/3,2/3,2/3)$. The ordered cube is the
+tetrahedron $ODUV$. Cutting by $a+b+c\le2$ keeps $O,D,U$ and
+introduces $H,W$ on $DV,OV$ respectively. The cut solid is the union
+of $ODUH$ and $OUHW$, as is seen by coning from $O$ over the two
+faces away from it. The other domains are the triangle with vertices
+$(0,0),(0,1),(1/2,1/2)$ and the interval $[0,1/2]$.
+
+\subsection{Isolated zeros}
+
+Use the following lists of centers for the four polynomials in the
+ordered domains:
+\begin{align*}
+ G_\pm&:\ (0,0,0),\ (0,0,1/2),\ (0,1/2,1/2),\ (1/2,1/2,1/2),\\
+ J&:\ (0,0),\ (0,1/2),\\
+ B&:\ 1/2 .
+\end{align*}
+For each polynomial $P$ and listed center $z$ expand over $\Q$. The
+constant and linear parts vanish. With $\rho=2^{-12}$, write
+\[
+ P(z+y)=y^{\mathsf T}Ay+\sum_{|\alpha|>2}c_\alpha y^\alpha,
+ \qquad T=\sum_{|\alpha|>2}|c_\alpha|\rho^{|\alpha|-2}.
+\]
+Use the symmetric matrix $A$, with half the coefficient on mixed
+monomials. The leading principal minors of $A-TI$ are all positive
+at each listed center. This proves strict positivity for
+$0<\|y\|_\infty\le\rho$, since the remainder is bounded in absolute
+value by $T\|y\|_2^2$.
+
+\subsection{The rest of the domain}
+
+For a simplex with vertices $v_1,\ldots,v_m$, let $\lambda_i$ be
+barycentric coordinates and $d=\deg P$. Form
+\[
+ (\textstyle\sum_i\lambda_i)^d
+ P\left(\frac{\sum_i\lambda_i v_i}{\sum_i\lambda_i}\right)
+   =\sum_{|\alpha|=d}c_\alpha\lambda^\alpha,\qquad
+ b_\alpha=c_\alpha\prod_i\alpha_i! .
+\]
+Then $b_\alpha/d!$ are the Bernstein coefficients. Positive coefficients
+imply strict positivity on the whole closed simplex. At each initial
+simplex use the integer lower bounds
+\[
+ L_\alpha=\left\lfloor
+       \frac{2^{60} b_\alpha}{\max_\beta|b_\beta|}
+       \right\rfloor ,
+\]
+where a missing coefficient is zero. This uses a common positive scale.
+
+If the lower bounds are all positive, accept the piece. Also accept
+if all vertices lie in a single cube about a center already checked
+by the local test. Otherwise bisect an edge, choosing a longest one
+to accelerate the procedure. For an edge $i,j$, hold the remaining
+indices fixed. This leaves a chain indexed by $\alpha_j=0,\ldots,h$,
+where $h=\alpha_i+\alpha_j$. Replace consecutive entries $u,v$ by
+$\lfloor(u+v)/2\rfloor$ until only one entry remains. From all stages,
+including the initial one, take the leftmost values in forward order
+for the first child and the rightmost values in reverse order for the
+second. This is the univariate midpoint subdivision of Bernstein
+coefficients along the edge, with rounding down. Indeed for fixed
+remaining indices the dependence on
+$\lambda_j/(\lambda_i+\lambda_j)$ is in the Bernstein basis of degree
+$h$, times a common factor. Every average preserves lower bounds.
+
+All entries have magnitude at most $2^{60}$, so additions are safe
+in signed 64-bit arithmetic. Vertex coordinates for the local test
+are stored with denominator $6\cdot2^{50}$ and checked exactly at
+each midpoint. Floating point is used only to choose which edge to
+bisect. The following counts are from the supplied run. The two
+leaf columns are disjoint.
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Polynomial & Initial region & Positive coefficients & Local test & Max.\ depth\\
+\midrule
+$G_+$ & $ODUV$ &829&27&36\\
+$G_-$ & $ODUH$ &402&13&36\\
+$G_-$ & $OUHW$ &537&18&37\\
+$J$ & triangle &103&5&23\\
+$B$ & interval &11&1&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus only the zeros specified in Lemma~\ref{sum} occur. This proves
+Lemma~\ref{finite} and finishes the proof of Theorem~\ref{main}.
+
+\subsection{Independent verification}
+
+The second implementation uses actual cosines as arguments of its
+kernel, explicit projected polynomials and a triangle with three
+negative inner products. It computes $-3(N-2)\CT$ on triples and
+sums the contact shares directly. Positive definiteness is checked by
+rational elimination. The verification uses the full unsorted cubes,
+discarding boxes whose minimum coordinate sum exceeds two for $G_-$
+or one for $J$. No such cut is made for $G_+$ or $B$.
+
+For an expansion at a zero write $A_0$ for the Hessian at the center.
+Use $\rho=2^{-15}$ and check that $A_0$ is positive definite and
+\[
+ \operatorname{tr}(A_0^{-1})
+ \sum_{|\alpha|>2}|\alpha|(|\alpha|-1)|c_\alpha|\rho^{|\alpha|-2}<1.
+\]
+The sum bounds the sum of absolute changes of all Hessian entries
+throughout the cube. Since the trace bounds the largest eigenvalue
+of $A_0^{-1}$, the Hessian stays positive definite. The value and
+gradient vanish at the center, so this gives strict positivity
+elsewhere in that cube.
+
+Convert the polynomials in each axis separately to the tensor Bernstein
+basis on $[0,1]$. In degree $d$ the conversion of $x^j$ gives the
+coefficient $\binom{i}{j}/\binom{d}{j}$ at index $i$. Use the same
+integer lower-bound principle and bisect one axis at a time. This
+gives the following check on the whole unsorted domains.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Polynomial & Outside & Positive coefficients & Local test & Max.\ depth\\
+\midrule
+$G_+$&0&1089&27&47\\
+$G_-$&16843&15867&27&47\\
+$J$&68&186&5&30\\
+$B$&0&28&2&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To reproduce the first check, run \texttt{python -B sharp.py} with
+\texttt{check.py}, \texttt{simplex.cc} and \texttt{equality.json}
+in the same directory. It uses Python-FLINT and a C++20 compiler.
+For the second, run \texttt{python -B sharp\_cross.py} with
+\texttt{cross.py} and the same JSON file. It uses SymPy and NumPy.
+The complete data follow so either test can also be implemented
+from the formulas in this paper.
+
+\subsection{How to find the integers}
+
+This subsection concerns discovery only. With the vectors $u_j$ fixed,
+the polynomial evaluations and their derivatives are linear in the
+independent matrix entries and the $b_i$. We first imposed the value
+and first derivative equations at the proposed zeros, including $E=0$.
+There are 14 independent equations among the 103 unknowns. For
+example it suffices to keep the value equations at all the indicated
+centers except the origin of $G_+$, identifying the two signs when an
+argument vanishes. The six remaining rows can be taken as
+\[
+ \partial_3G_+(0,0,\tfrac12),\
+ \partial_1G_+(0,\tfrac12,\tfrac12),\
+ \partial_2G_+(0,\tfrac12,\tfrac12),\
+ \partial_1G_\pm(\tfrac12,\tfrac12,\tfrac12),\
+ \partial_2J(0,\tfrac12).
+\]
+Here the entry with both signs contributes two rows. We optimized a
+positive margin by semidefinite programming on a grid, using
+$h(t)=t^2(t^2-1/4)^2$ to let the margin vanish quadratically. For
+example the constraint on $G_\pm$ used a margin proportional to
+$h(a)+h(b)+h(c)$. We repeatedly added points found by numerically
+maximizing violations. Finally we recomputed the linear equations
+exactly, took a reduced integer basis of their nullspace, and rounded
+the proposed solution in that basis after scaling by $2^{40}$. All
+numerical choices, including the predicted locations of zeros, can
+be discarded once the final integers are verified.
+
+\clearpage\appendix
+\section{Integer certificate}\label{data}
+
+The entries below are the upper triangles, by rows starting at the
+diagonal. Reflect them across the diagonal without changing the
+off-diagonal entries. Use these integers directly in \eqref{K}
+and \eqref{A}, with no relative rescaling.
+\[
+ (b_1,b_2,b_3)=(1147590,1176060,1162800).
+\]
+\begin{Verbatim}[fontsize=\footnotesize]
+M0  (6 x 6)
+    498176552    258544312     38877596    -27458412     10619494     77066288
+    572435004   -134557042     -3874185    -13608784    -41008205
+     63049518    -10004510      7460424     42063953
+      5051523      -944384    -11987336
+      1074308      5011499
+     37235277
+
+M1  (5 x 5)
+  14705403508   5796156811  -3078572794   -177796535   -167048021
+   2408341852  -1216506424     70405915   -132322382
+    656206412     -3850270     21630315
+    283129727    -24949320
+     56972255
+
+M2  (7 x 7)
+  26863911153  31215245817  17084436316   6223247804   2256649805   1265830067 -34772229783
+  37240397888  19736606058   8070725407   2447598113   1412160497 -41795092658
+  19045342451   3817607631    310130310    460948868 -14653328192
+   4785669581    298113000    536103473  -5689491167
+    955447542    339944250  -3710518260
+    169257919  -1435800157
+  58507276428
+
+M3  (5 x 5)
+  43222526395  10322048119  -7596286581   4343476384  -1971130547
+   9699652334  -1705534362   3540323442   -309855617
+   6293866995   3530454318   1521698198
+   4956935084    864599094
+    370978937
+
+M4  (6 x 6)
+ 332459636826 394315562688  79805687227  51089822862   6387426144   6067225310
+ 496480497186  87345656256  55536883996   8636786666   6537781239
+  23409179697  17454843769    333831486   1763502845
+  15107269146   -720760390   1276209690
+    522731169     37983297
+    133962010
+\end{Verbatim}
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{BV}
+C. Bachoc and F. Vallentin, \emph{New upper bounds for kissing numbers
+from semidefinite programming}, \arx{math/0608426}.
+\bibitem{BW}
+E. S. Barnes and G. E. Wall, \emph{Some extreme forms defined in terms
+of Abelian groups}, J. Austral. Math. Soc. \textbf{1} (1959), 47--63,
+\href{https://doi.org/10.1017/S1446788700025064}{doi:10.1017/S1446788700025064}.
+\bibitem{BB}
+F. Bertucci and J. Bonifacio, \emph{Bootstrapping Euclidean Lattices},
+\arx{2606.13771}.
+\bibitem{CS}
+J. H. Conway and N. J. A. Sloane, \emph{Sphere Packings, Lattices and
+Groups}, 3rd ed., Springer, 1999.
+\bibitem{Tak}
+R. Takhanov, \emph{Latin cubes of order $4$ and $4320$-point
+quaternionic constructions in $\R^{16}$}, \arx{2611.00927}.
+\end{thebibliography}
+\end{document}

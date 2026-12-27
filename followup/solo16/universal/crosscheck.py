@@ -164,8 +164,12 @@ def run(name):
     obj = json.loads(data)
     flags = []
     if "shares" in obj:
-        need(obj["shares"] == "integer" and 100 * Q(obj["e"]) <= 1)
+        need(obj["shares"] in ("integer", "weighted") and 100 * Q(obj["e"]) <= 1)
         flags.append("-DINTEGER_SHARES")
+        if obj["shares"] == "weighted":
+            need(5 * Q(obj["T"]) >= 8)
+            flags.append("-DWEIGHTED_SHARES")
+            print("Weighted Cauchy bound", flush=True)
         print("Checking refined integer shares", flush=True)
     with TemporaryDirectory() as tmp:
         coeff = Path(tmp) / "data.bin"

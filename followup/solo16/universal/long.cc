@@ -46,6 +46,13 @@ struct Clear{
             I base=I(32)*(D-eps)-I(31)/I(m+1);
             v=vmax(v,-vmax(-base,-(I(1)/I(m))));
         }
+#ifdef WEIGHTED_SHARES
+        for(int i:{33,40,50,60,75,100,125,150}){
+            I b=I(i)/I(100),b2=square(b);
+            I q0=(q+b2-(I(1)-D)*((I(1)-I(2)*b)*q+b2))/square(I(1)+b);
+            v=vmax(v,q0-I(1+(i>=100))*square(eps));
+        }
+#endif
 #endif
         double t=min(1.,v.l);
         if(t<=0||a.h>=1)return 0;

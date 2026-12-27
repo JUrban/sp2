@@ -114,6 +114,47 @@ by the discriminant. This proves the sum bound in that case. Below $1/24$ the ne
 
 For the integer term let $m$ now count all centers with positive taper. If $D-e\le1/(n+1)$, the affine term is at most $D-e$, so it is bounded by $D-v_i$ whenever $v_i<e$. Otherwise the sum bound gives $m(D-e)<1$ when $m>0$. Hence $m\le n$ by integrality, and the cap $1/n$ suffices. The slopes 32 give continuous transitions, to simplify interval verification. No distributional or generic-position assumption enters this step.
 
+## A weighted projection with the individual radii retained
+
+For the additional version with `shares` equal to `weighted`, require $T\ge8/5$ and $0<e\le1/100$. Keep all the candidates of the integer version and add the following to the maximum before clipping at one. Use $g_0=1-D=2-d/2$, and write
+\[
+  A_b(u)=\frac{1/15+b^2-u((1-2b)/15+b^2)}{(1+b)^2},\qquad
+  a_b=A_b(g_0)-h_b e^2.
+\]
+Use $b=0.33,0.4,0.5,0.6,0.75,1,1.25,1.5$ and $h_b=1$ below one, $h_b=2$ otherwise. We prove that the share using $a_b$ is valid whenever it maximizes the candidates.
+
+Here $g_0\le6/5$. For $g_0\le9/10$ the candidate $D-6e^2$ dominates each $a_b$, by comparing slopes and substituting $g_0=9/10$. In the remaining interval take the centers with $v_i<e$, and put $w_i=1-v_i^2/e^2$, $W=\sum w_i$. If there is at most one center the clip at one suffices. Otherwise project their displacements $p_i$ onto the perpendicular space of dimension 15. For a pair put $s=(v_i+v_j)/2$. The axial coordinates have magnitudes at most $v_i/(2\sqrt d)$ and $v_j/(2\sqrt d)$. Thus the projected squared separation is at least $1-s^2/d$. Each projected squared radius is bounded above by $(g_0+v_i)/2$ or $(g_0+v_j)/2$, hence at most $0.605$. Neither projection can be zero. The cosine of their directions satisfies
+\[
+ t_{ij}\le\frac{g_0-1+s+s^2/d}{\sqrt{(g_0+v_i)(g_0+v_j)}}
+ \le t_0+\frac{9s}{8g_0}<\frac9{50},
+ \qquad t_0=1-1/g_0 .
+\]
+The first bound uses monotonicity in the radii, since either squared radius is less than the squared separation. For the second the denominator lies between $g_0$ and $g_0+s$. The increase over $t_0$ is at most $(s/g_0)(1+s/d+(1-g_0)_+/g_0)$, and $10/9+1/160<9/8$.
+
+Apply the spherical addition formula on the projected directions with
+\[
+  F(t)=g_0(t-t_0)(t+b)^2/(1+b)^2 .
+\]
+It has $F(1)=1$, constant coefficient $A_b(g_0)$ and nonnegative higher coefficients. Indeed $t_0\le1/6$, $2b-t_0\ge0$ and $3/17+b^2-2bt_0>0$. Put $c_b=(9/8)((b+9/50)/(1+b))^2$. Off the diagonal $F(t_{ij})\le c_b(v_i+v_j)/2$, since one need only consider $t_{ij}>t_0\ge-1/9$. Hence
+\[
+ A_b(g_0) W^2\le\sum_i w_i^2+c_b W\sum_i w_i v_i .
+\]
+For $\mu=\sum_i w_i v_i/W$, Cauchy gives $\sum_i w_i^2\le W(1-\mu^2/e^2)$.
+
+When $a_b$ maximizes the candidates it satisfies $a_b>c_b^2/(4h_b)$. To see this, compare $A_b(g_0)$ with the preceding $A_{b'}(g_0)$ in the list. The costs $h_b$ are nondecreasing. Thus $g_0$ cannot exceed the crossing of the two affine functions, using $6/5$ at the first index. The eight upper endpoints are
+\[
+ 6/5,\quad435/373,\quad83/75,\quad16/15,\quad304/293,\quad
+ 90/89,\quad134/135,\quad53/54 .
+\]
+At each endpoint $u$ direct substitution gives $A_b(u)-h_b/10000>c_b^2/(4h_b)$, as checked in [weights.py](weights.py) with [exact comparisons](weights.log).
+
+If $a_b W>1$, divide the addition-formula estimate by $W^2$ to get
+\[
+ A_b(g_0)<a_b(1-\mu^2/e^2)+c_b\mu
+ \le a_b+c_b^2e^2/(4a_b)\le A_b(g_0),
+\]
+a contradiction. This proves the share bound.
+
 ## Required signs
 
 1. Require $H(r)+D(x)\le0$ on $1\le r\le T$ and $H(d)\le0$ on $d\ge T$.

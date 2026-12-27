@@ -58,6 +58,8 @@ def export(src, dest):
     data = dict(T=T, sigma=sigma, e=eps, h=int(a["h"]), z=z, G=G, caps=caps, unit=unit, claim=claim)
     if "integer_shares" in a and int(a["integer_shares"]) == 1:
         data["shares"] = "integer"
+    if "integer_shares" in a and int(a["integer_shares"]) == 2:
+        data["shares"] = "weighted"
     Path(dest).write_text(json.dumps(data, separators=(",", ":"), sort_keys=True) + "\n")
 
 

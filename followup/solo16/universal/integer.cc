@@ -267,6 +267,13 @@ struct Test{
             J ramp=32*(deficit-J(eps))-J(31)/(n+1);
             A=larger(A,-larger(-ramp,J(-1)/n));
         }
+#ifdef WEIGHTED_SHARES
+        for(int t:{33,40,50,60,75,100,125,150}){
+            J b=J(t)/100;
+            J B=(2*b+deficit*(1-2*b+15*sq(b)))/(15*sq(1+b));
+            A=larger(A,B-(t<100?1:2)*sq(J(eps)));
+        }
+#endif
 #endif
         A=-larger(-1,-A);
         J p;

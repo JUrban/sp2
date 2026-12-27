@@ -96,6 +96,7 @@ def shell(params, directory=here, original=False):
     sign(poly, -X, -2)
     sign(plus(poly, [z]), -2, -1, True)
     print("Both shell prices checked through", X)
+    return poly
 
 
 def charges():

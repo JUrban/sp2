@@ -14,7 +14,7 @@ from scipy import sparse
 from shellmix import gang
 
 
-def solve(c, X, d=7, n=4320, mode=0, hmin=0, pr=0, M=0, occ=1):
+def solve(c, X, d=7, n=4320, mode=0, hmin=0, pr=0, M=0, occ=1, disk=0):
     t = np.unique(
         np.r_[
             c,
@@ -75,6 +75,32 @@ def solve(c, X, d=7, n=4320, mode=0, hmin=0, pr=0, M=0, occ=1):
     z = cp.multiply(xnorm, x)
     w = cp.multiply(ynorm, y)
     C = []
+    high = ((a <= -2.90) & (a >= -2.95)).astype(float)
+    low = ((a <= -1.875) & (a >= -1.90)).astype(float)
+    hcount = high @ w
+    L = low @ w
+    H2 = hcount + ((high[r] * high[s]) @ z[col])
+    L2 = L + ((low[r] * low[s]) @ z[col])
+    HL = (high[r] * low[s]) @ z[col]
+    ip = np.arange(17.0)
+    if disk:
+        assert c >= 1.70  # ensure the disk theorem applies
+        probs = cp.Variable(17, nonneg=True)
+        lprob = cp.Variable(17, nonneg=True)
+        l2 = cp.Variable(17, nonneg=True)
+        C += [
+            cp.sum(probs) == 1.0,
+            ip @ probs == hcount,
+            (ip**2) @ probs == H2,
+            cp.sum(lprob) == L,
+            ip @ lprob == HL,
+            cp.sum(l2) == L2,
+        ]
+        C += [
+            lprob <= cp.multiply(np.where(ip < 14, n, disk), probs),
+            l2 <= cp.multiply(np.where(ip < 14, n, disk), lprob),
+        ]
+        C += [cp.SOC(l2 / 300**2 + probs, cp.vstack([l2 / 300**2 - probs, lprob / 150]), axis=0)]
     n0 = 1 + cp.sum(w)
     C.append(n0 <= n)
     mat = sparse.csr_matrix((np.ones(len(r)), (r, col)), shape=(m, e))
@@ -142,6 +168,19 @@ def solve(c, X, d=7, n=4320, mode=0, hmin=0, pr=0, M=0, occ=1):
     )
     if w.value is None:
         return
+    if disk:
+        print(
+            "disk",
+            disk,
+            "means",
+            hcount.value,
+            L.value,
+            "second moments",
+            H2.value,
+            L2.value,
+            HL.value,
+            flush=True,
+        )
     h = terms(-a)[0] @ w.value - 631.8 + 4320 - n0.value
     ix = np.where(w.value > 1.0e-3)[0]
     print(

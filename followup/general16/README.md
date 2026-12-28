@@ -32,6 +32,8 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 **[A sharp bound under the 11.75 condition](directed/directed.pdf)** · [Source and checks](directed/README.md). With separation two, assume squared distances strictly below 11.75 between distinct centers are in $\{4,6,8,10\}$. This suffices for the sharp density bound, even with a small positive tolerance. Applicability to non-lattice packings depends only on the distance rule.
 
+**[Two populations in an opposite cap](disk/disk.pdf)** · [Source and two checks](disk/README.md). Under the 11.40 condition, fourteen partners with products in $[-2.95,-2.90]$ limit the number with products in $[-1.90,-1.875]$ to 230. A numerical test shows the limitation for averages.
+
 **[A counterexample in a contact projection](link15/README.md)** · **[Excluding the extension](link15/patterns.pdf)** · [Opposite-pair version](link15/covering.pdf). A proposed bound of 204 lines fails with 220 lines. A new compatibility argument shows that these examples cannot occur inside a contact set larger than 3884 under a squared-distance rule below 11.40. The test can use as few as 88 projected points.
 
 **[Simultaneous large opposite caps](cluster/cluster.pdf)** · [Source and checks](cluster/README.md). In a single contact set under the distance rule below squared distance 11.58, at most sixteen directions can attain the maximal sum of opposite products with a group of nine to sixteen partners. At most eighteen can do so within $10^{-10}$. This is a geometric restriction on contact sets.

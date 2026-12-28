@@ -4,11 +4,10 @@ No floating-point filters. At every search node a rational inequality suffices.
 All coordinates of the planar projection of -v use scale S.
 """
 
-from functools import lru_cache
+import sys
+from collections import Counter, defaultdict
 from itertools import product
 from math import comb, isqrt
-from collections import defaultdict, Counter
-import sys
 
 K = 14
 S = 10**8

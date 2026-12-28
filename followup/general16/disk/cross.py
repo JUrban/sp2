@@ -2,10 +2,11 @@
 Requires Python 3.10+, sympy and networkx.
 """
 
-from functools import lru_cache
-from itertools import combinations_with_replacement, combinations, product
-from math import isqrt, comb
 import sys
+from functools import lru_cache
+from itertools import combinations, combinations_with_replacement, product
+from math import comb, isqrt
+
 import networkx as nx
 import sympy as sp
 

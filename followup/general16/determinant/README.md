@@ -2,6 +2,8 @@
 
 [Six-page proof](stable.pdf) · [LaTeX](stable.tex) · [Source checks](stable_check.py) · [Log](stable.log) · [Plan](plan.md)
 
+[Three intervals of angles](bands/README.md) gives a different estimate by a logarithmic determinant. It gives at most 77 common near contacts in one range, allowing intervals of squared distances. A 93-vertex graph passes all degrees of the specified spherical tests in the same angular ranges.
+
 In $\mathbb R^d$, prescribe two **squared** distances $a<b$. Larman, Rogers and Seidel's integrality condition is that $b/(b-a)$ be an integer. It holds for a set realizing these two distances when its size exceeds $2d+1$, by Neumaier. See [Nozaki](https://arxiv.org/abs/0912.2387) and [Yeh and Yu](https://arxiv.org/abs/2106.09582) for background and extensions in the exact problem.
 
 * Theorem 1 gives an explicit error bound at the same size threshold. Let $\eta$ be the root sum of squared deviations of the squared distances to their nearer target, counting ordered pairs and dividing by $b-a$. For $n\ge10$ and $2\eta<(2n)^{-4}$ the distance of the ratio to the integers is at most $\eta/\sqrt{n-1-2d}$. For smaller $n$ there is an additional inequality.

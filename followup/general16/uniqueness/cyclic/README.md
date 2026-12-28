@@ -8,7 +8,7 @@ At minimum distance two, the full Euclidean three-point bound $\Delta_{3,\mathbb
 
 This concerns the **strengthened** version that allows compensation between the three vertices of a triangle and has no truncation. It includes their Theorem 1.1 at every radius. Corollary 3 gives a quantitative bound for the corresponding compact packing graph on any region of positive volume, even with no translation symmetry of the kernel.
 
-This is a limitation on a method for upper bounds. The triangle data need not be realized by any packing. It leaves the optimal density of arbitrary packings open. In particular it says nothing definitive about methods using a fourth point, lattice closure, or constraints beyond these kernel tests.
+This is a limitation on a method for upper bounds. [A rigidity argument](../../round/rigid/README.md) now excludes this witness even as a weak limit of averaged packing data. It leaves the optimal density of arbitrary packings open. In particular it says nothing definitive about methods using a fourth point, lattice closure, or constraints beyond these kernel tests.
 
 ## Reproduce
 

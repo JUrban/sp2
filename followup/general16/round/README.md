@@ -16,3 +16,6 @@ python3 -B check.py
 ~~~
 
 This is a research proof for checking. The code checks numerical steps. [The subset theorem](missing/README.md) applies this to density and exact completion. It still requires a mechanism for obtaining good stars or charging for their absence.
+## A partial spectrum
+
+[The rigidity theorem](rigid/README.md) detects local rigidity of any nearly balanced configuration of unit directions, using only the inner products above a threshold. In particular it excludes the proposed three-point data from any actual distribution of contact configurations. A finite list of short distances can in this way force atomic mass at long distances.

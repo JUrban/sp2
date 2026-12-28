@@ -18,6 +18,13 @@ A line of label $i$, meaning a pair $\{\pm x\}$ counted once, satisfies $s\ge r_
 \[
              q\le (s-r_1)^2/(s b_-).
 \]
+A sharper condition used in the checker is the union of the following two domains for $b=b_-,b_+$,
+\[
+ s\ge 1-b/4,\quad 0\le q\le 1,\qquad
+ q\le \frac{(s-1+b/4)^2}{s b}.
+\]
+Indeed $s\ge1-\beta/4+\sqrt{\beta}\sqrt{sq}$. At fixed $sq$ the right side is concave in $\beta$ so for at least one endpoint the right side is no larger. Either endpoint domain implies the weaker displayed bound. The checker uses a rational splitting point close to $s=(1+\sqrt b/2)^2$. Below the split it drops $q\le1$ and above it drops the rational bound, so the split need not be exact.
+
 In each of the $N=65535$ nonzero classes modulo $2\Gamma$ at most one line is short, meaning $s<T_i$ for its label. In fact for distinct lines in one class the half-sum and half-difference are nonzero and have equal labels for class label zero, opposite labels for class label one. Their parameters sum to at least $T_i$. By the parallelogram law the original two parameters sum to at least $2T_i$.
 
 ## Fourier part

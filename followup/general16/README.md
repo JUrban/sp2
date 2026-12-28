@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[Five translates with reflection symmetry](reflectcode/five.pdf)** · [Hypotheses and checks](reflectcode/README.md). For an affine basis in a quotient of binary rank four, volume per site exceeds 16.03 in every metric. With the earlier lattice result this gives the sharp density bound in the reflection class for at most five sites per primitive cell, or when all short forbidden labels span dimension at most four.
+
 **[Joining pieces of a lattice](localcell/pieces/pieces.pdf)** · [Hypotheses and checks](localcell/pieces/README.md). Arbitrary subsets of different rotated and translated Barnes–Wall lattices obey the sharp density bound if sites from different pieces are at squared distance at least 6.8. Missing contacts give a quantitative surplus in the finite volume bound.
 
 **[Eight missing contacts](localcell/contacts/contacts.pdf)** · [Hypotheses and checks](localcell/contacts/README.md). Two touching sites each containing at least 4312 model contacts force a common orientation. A nonempty subset supporting these contacts within itself suffices for sharp density of the entire packing, with a sharp cost of thirty vacancies per replacement.

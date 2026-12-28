@@ -88,3 +88,90 @@ for a in (0, 12):
     assert less(a + 16, 8, Q(a, 6), ah)
 assert 4 + Q(1, 100000) - Q(18, 10) * 3 < 0
 print("HH through 12 and uniform covering test pass.")
+# Higher transition and terminal thresholds.
+assert aa == 16 and ah == 18
+for q in (16, 18):
+    aa = ah  # from reflection above 16
+    assert aa == q + 2
+    assert set(range(4, q, 2)) <= seen
+    terms = []
+    for m in range(3, q // 2 + 1):
+        t = 32 * q - 15 * m * m
+        if t < 0:
+            continue
+        terms.append(t)
+        if isqrt(t) ** 2 == t:
+            for sig in (-1, 1):
+                assert not 8 * m < 15 * m + sig * isqrt(t) < 8 * (m + 1)
+    assert Q(q, 5) - Q(1, 80) > (2 - Q(1, 4)) ** 2
+    # Link toward a missing step gives product >2 and hence reduces q.
+    assert aa >= q
+    print("q =", q, terms, "K", q)
+    if q == 16:
+        ah = 20
+        assert less(ah + 4, 4, Q(ah, 6), q + 2)
+        assert q + 4 <= ah  # J(16) after reflection promotion
+        seen.add(16)
+    else:
+        ah = 24
+        assert (ah + 4 - (q + 2)) ** 2 == 16 * Q(ah, 6)
+
+assert 4**2 * 16 == 16**2
+assert 8**2 * Q(24, 6) == 16**2
+assert 4 * Q(2, 6) > 1
+print("Transition to squared distance 24 and strict reflection thresholds pass.")
+
+
+def count_e8():
+    from itertools import combinations, product
+    from collections import Counter
+
+    # Double all coordinates. Even coordinate sum is now a multiple of four.
+    roots = set()
+    for i, j in combinations(range(8), 2):
+        for a, b in product((-2, 2), repeat=2):
+            r = [0] * 8
+            r[i], r[j] = a, b
+            roots.add(tuple(r))
+    roots.update(r for r in product((-1, 1), repeat=8) if sum(r) % 4 == 0)
+    assert len(roots) == 240
+    counts = Counter()
+    for x in roots:
+        for y in roots:
+            if sum(a * b for a, b in zip(x, y)) == 0:
+                v = tuple(a + b for a, b in zip(x, y))
+                counts[v, x[0] % 2] += 1
+    # Enumerate independently all three norm-four types.
+    shell = set()
+    for i in range(8):
+        for val in (-4, 4):
+            shell.add(tuple(val if j == i else 0 for j in range(8)))
+    for supp in combinations(range(8), 4):
+        for signs in product((-2, 2), repeat=4):
+            row = [0] * 8
+            for i, val in zip(supp, signs):
+                row[i] = val
+            shell.add(tuple(row))
+    for i in range(8):
+        for signs in product((-1, 1), repeat=8):
+            row = list(signs)
+            row[i] *= 3
+            if sum(row) % 4 == 0:
+                shell.add(tuple(row))
+    assert len(shell) == 2160 and {v for v, _ in counts} == shell
+    by_type = Counter()
+    for v in shell:
+        key = max(map(abs, v))
+        tallies = counts[v, 0], counts[v, 1]
+        assert tallies == {4: (14, 0), 2: (6, 8), 3: (7, 7)}[key]
+        by_type[tallies] += 1
+    print("E8 single-factor norm-four shell, decomposition counts:", sorted(by_type.items()))
+
+
+count_e8()
+assert 240 * 16 + 2 * 240 == 4320
+assert 4 * comb(16, 2) == 480
+assert comb(4, 2) == 6 and 480 * 28 == 2240 * 6
+assert 32 + 2240 + 2**15 // 16 == 4320
+assert Q(32, 480 + 32) == Q(1, 16)
+print("Both contact counts and occupied fraction pass.")

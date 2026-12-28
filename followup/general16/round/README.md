@@ -15,4 +15,4 @@ The [rational check](check.py) uses the Python standard library. Run with assert
 python3 -B check.py
 ~~~
 
-This is a research proof for checking. The code checks numerical steps. The application to packing density still requires a mechanism for obtaining good stars or charging for their absence.
+This is a research proof for checking. The code checks numerical steps. [The subset theorem](missing/README.md) applies this to density and exact completion. It still requires a mechanism for obtaining good stars or charging for their absence.

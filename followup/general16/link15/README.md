@@ -1,10 +1,29 @@
-# A 220-line counterexample in a contact projection
+# Projected lines and excluding their extensions
+
+[One-sided patterns and the 11.40 rule](patterns.pdf) · [LaTeX](patterns.tex) · [A shorter argument for full sign blocks at 11.58](covering.pdf) · [LaTeX](covering.tex)
+
+**Local exclusion.** Consider any contact $v$ and project the contacts with $v\cdot x=2$ perpendicular to $v$. In some orthonormal coordinates on that 15-dimensional space, take a family of six-element supports covering every coordinate. Require on each support the 22 sign words of weights 0, 2 and 5, or all 32 words of even weight, each scaled by $1/\sqrt2$. Arbitrary sign flips may be made independently on each support. Only a subset of the projections needs to have these coordinates.
+
+If squared distances below 11.40 among the contacts belong to $\{4,6,8,10\}$, the whole contact set has size **at most 3884**. In the example at the end of the paper it suffices to recognize 88 projected points without any projected opposite pair. This puts the example below the threshold of 3900 where the [weighted criterion](../../solo16/annulus/weighted/README.md) already handles a site. No general density or kissing claim follows.
+
+[Polynomial arithmetic](layers.py) · [Run](layers.log) · [Integer polyhedral test](cells.py) · [Run](cells.log) · [Other implementation](cells_cross.py) · [Run](cells_cross.log). From this directory use
+
+~~~sh
+python -B cube.py
+python -B layers.py
+python -B cells.py
+python -B cells_cross.py
+~~~
+
+The first three programs use just the Python standard library. The last uses pplpy 0.9.0 and python-flint 0.9.0. The coefficient rows and cell counts agree between implementations. The full sign block proof needs just the polynomial check and elementary geometry. Independent human review is still needed.
+
+## A 220-line counterexample in a contact projection
 
 [Standard library check](cube.py) · [Output](cube.log) · [Status of the old argument](../../solo16/annulus/marked/README.md)
 
 For a set of contacts around the origin in dimension 16 with squared distances between them in $\{4,6,8,10,12\}$, fix one contact $v$. Project every contact $x$ with $v\cdot x=2$ to $x-v/2$. Let $m$ count projected points and $\ell$ count their lines through the origin. A proposed shortcut was $\ell\le204$. **It is false even with no opposite pair among these points.** The [density proof at 11.75](../directed/README.md) does not use this shortcut.
 
-## Construction
+### Construction
 
 Identify fifteen coordinates with the nonzero binary vectors of length four. In the full space of sixteen binary vectors, take the six-element set $B$ defined by $x_1x_2+x_3x_4=1$ over the binary field. Take its ten translates avoiding zero. Distinct translates meet in two coordinates, directly verified in the script. Equivalently a nonzero translation changes the quadratic form by a nonconstant affine linear form, so the symmetric difference has size eight.
 
@@ -12,7 +31,7 @@ On each of the ten supports take entries $\pm1/\sqrt2$ and zeros elsewhere. Use 
 
 These give 220 points of squared norm three on **220 distinct lines**. Append a leading coordinate one and take $v=(2,0,\ldots,0)$. This realizes all the required contacts at the origin. All 220 projections survive the deletion rule for products strictly between $-3$ and $-2$. In fact none lie in that interval.
 
-## A sharp trade in this family
+### A sharp trade in this family
 
 Allow arbitrary sign selections with minimum Hamming distance two on each of the ten supports. Then
 

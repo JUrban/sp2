@@ -1,0 +1,446 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Space for two sites with Barnes-Wall shells},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TWO SHELLS AT TWO SITES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\F_2^4}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\ra}{\sqrt3}
+\newcommand{\ta}{\tfrac12}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries Space for two sites with Barnes--Wall shells\par}
+\medskip
+{\sffamily\color{leaf}\large Recovering volume across Voronoi faces\par}
+\bigskip
+
+\noindent
+Consider sites at mutual distances at least two in $\R^{16}$.
+Call a site \emph{marked} if it has all the neighbors in some
+oriented copy of the first two Barnes--Wall shells, at distances
+two and $\sqrt6$. The orientations at different sites may differ.
+At each marked site choose one such copy. Use its original
+lattice Voronoi cell as a proposed region of volume sixteen, even
+if the actual Voronoi cell is smaller \cite{small}.
+
+\section{Setting and a first result}
+
+Translate one marked site to zero. Write $L$ for the chosen
+lattice, $Q$ for its Voronoi cell and $S,T$ for its shells of
+squared lengths four and six. By the insertion theorem \cite{insert}
+every other site outside the two shells is at distance at least
+$1+\sqrt3$. Also $Q\subseteq B_{\sqrt3}(0)$ and $Q$ misses
+every open unit ball at any other site.
+
+\begin{theorem}\label{both}
+Suppose two marked sites $0,d$ have a common contact, that is,
+some site lies at distance two from both. Then
+\[
+                        v\cdot d\le |d|^2/2 \qquad(v\in Q).
+\]
+In particular the two proposed regions have disjoint interiors.
+\end{theorem}
+
+For $d\in S\cup T$ the assertion follows from the definition
+of $Q$, and for $|d|\ge2\sqrt3$ it follows by Cauchy--Schwarz.
+Throughout the proof assume
+\[
+ z=|d|^2/2,\qquad 2+h\le z<6,\qquad h=\sqrt3,\quad
+ \delta=h-1 .
+\]
+For every $s\in S$ and $t\in T$ we have
+\begin{equation}\label{gaps}
+ s\cdot d,\ t\cdot d-1\ \in\
+         (-\infty,z-h]\cup\{z-1,z\}.
+\end{equation}
+This applies \cite{insert} at $d$ to the distances from $s,t$.
+The common contact assumption is precisely $\max_{s\in S}s\cdot d=z$.
+We will need more than \eqref{gaps} in one exceptional case.
+The shared sites themselves must be represented in the second
+lattice.
+
+\newpage
+\section{A bound by three ordered sums}\label{major}
+
+Use the second frame of \cite{insert}, with coordinates indexed
+by $\V$. The lattice consists of integer vectors with odd support
+of even size and index sum zero, together with all these vectors
+shifted by $\ones/2$. Short vectors include the signed axes
+$2e_i$ and all signed indicators of affine planes of size four.
+Use the contact transitivity proved there to arrange a maximizing
+contact at $2e_0$. Write
+\[
+ d_0=a,\qquad y_i=|d_i|\ (i\ne0),\qquad
+ b=\max y_i,\qquad Y=\sum y_i,\qquad U=\text{sum of the top eight }y_i.
+\]
+We have $b\le a$. By a line we mean $\{i,j,i+j\}$ for distinct
+nonzero indices, always using binary addition of indices.
+
+\begin{lemma}\label{order}
+If $Y\le3z/2$ and $U\le z$, then $v\cdot d\le z$ for all $v\in Q$.
+\end{lemma}
+\begin{proof}
+Put $c=|v_0|\le1$ and $w_i=|v_i|/(2-c)$ for $i\ne0$.
+Each line has sum of $w$ at most one by the signed plane
+inequality with the extra index zero. We claim
+\[
+                        \sum w_i y_i\ \le\ \max(b,U/2,Y/3).
+\]
+Sort the $w_i$ in decreasing order, which gives the largest
+possible product sum if the $y_i$ are likewise sorted. Write
+$m=\max w_i$. For $m\le1/3$ the claim follows at once. The
+fourteen entries other than one maximum form seven pairs with
+pair sums at most $1-m$, by lines through that maximum.
+For $m\ge1/2$ the ordered list has all partial sums bounded
+by those of
+$(m,(1-m)^7,0^7)$, where superscripts denote repetitions.
+This follows from the individual upper bound $1-m$ and the
+total upper bound $m+7(1-m)$. The comparison list is a convex
+combination of $(1,0^{14})$ and $((1/2)^8,0^7)$.
+
+For $1/3\le m\le1/2$ use $(m^8,(1-2m)^7)$.
+For the first eight entries use the bound $m$. In a prefix of
+length $8+j$ at least $j$ complete pairs occur. Relative to
+the bound $m$ on each term, each complete pair saves at least
+$3m-1$. This gives the stated comparison, now a convex
+combination of $((1/2)^8,0^7)$ and $((1/3)^{15})$.
+Summation by parts against the decreasing list of $y_i$ proves
+the claim in both cases. Finally $b\le a\le z/2$, so
+\[
+                  v\cdot d\le ca+(2-c)z/2\le z .
+\]
+\end{proof}
+
+From now through \Sec{smallb} assume there is a common contact.
+Then $z=2a$ and $\sum y_i^2=4a-a^2$. If $U>2a$,
+Cauchy--Schwarz gives $a<8/3$. If $Y>3a$, it gives $a<5/2$.
+We argue by contradiction assuming one of these violations.
+
+\newpage
+\section{Seven pairs around the largest index}\label{pairs}
+
+Relabel so $y_1=b$. In a line through $1$ denote the two
+other entries by $u,v$ in decreasing order. For \emph{every}
+line with entries $r,s,t$, the signed plane inequalities give
+\begin{equation}\label{line}
+ |\pm r\pm s\pm t|\in[0,a-h]\cup\{a-1,a\}.
+\end{equation}
+Indeed use the sign at zero giving contribution $a$ in
+\eqref{gaps}. We also use the inequality for five distinct
+nonzero indices of binary sum zero,
+\begin{equation}\label{five}
+ \left|\sum_{i\text{ in the five}}\pm y_i\right|
+       \in [0,a+1-h]\cup\{a,a+1\}.
+\end{equation}
+Adjoin zero to these five to obtain a signed element of $T$.
+
+\subsection{A large entry}
+
+Put $B=a-b$. Then $u+v$ and $u-v$ must both lie in
+$\{B,B-1\}$ by \eqref{line} with the plus sign on $b$.
+Consequently the only possible pairs are
+\[
+ (B,0),\qquad (B-\tfrac12,\tfrac12),\qquad (B-1,0),
+\]
+with each entry required to be nonnegative and in order.
+The axis at $1$ gives $B=0,1/2$ or $B\ge h/2$.
+If $B=0$ there is no violation. If $B=1/2$, all pairs are
+$(1/2,0)$. The norm equation is
+$a^2+(a-1/2)^2+7/4=4a$, so $a=2$ since $a\ge1+h/2$.
+This case is handled in \Sec{exception}. For $h/2\le B<1$ every
+pair has squared norm $B^2$, hence the seven already exceed
+$4a-a^2\le4$.
+
+\paragraph{When $B=1$.}
+Pairs are $(1,0),(1/2,1/2),(0,0)$. A violation requires
+positive entries in two distinct pairs, since otherwise
+$Y\le b+1=a$. The line through two such entries has sum at
+least one, is disjoint from index $1$, and has half-integral
+sum. Since $a-h<1$, this forces $a=2$ or $5/2$.
+
+For $a=5/2$ the fourteen entries have squared sum
+$4a-a^2-b^2=3/2$, so their sum is at most three and
+$Y\le9/2<2a$. For $a=2$ the squared sum is three. If $n$ pairs
+are $(1,0)$ and $j$ pairs are $(1/2,1/2)$ then $2n+j=6$.
+No three half-units can form a line by \eqref{line}. Thus
+there are at most eight half-units, since a line-free set of
+indices is disjoint from its translate by any one of its members.
+This excludes $n=0$. If $n=3$ then $Y=4$ and there is no violation.
+
+\newpage
+If $n=2$, there are three entries equal to one, including $b$.
+Their indices must be independent by \eqref{line}. The four
+half-unit positions are invariant under translation by each of
+these three indices, since a line containing a one and a half-unit
+must have another half-unit. This would require at least eight
+positions.
+
+If $n=1$, the eight half-unit positions form a coset of an
+index-two subspace $D$, by the same translation argument as
+in \cite[Section 4]{insert}. The two unit positions are in $D$.
+Choose a vector of $T$ with entry $3/2$ at zero and half-units
+elsewhere matching the signs of $d$, except possibly for one
+half-unit position. This is possible as follows. Make the
+negative set on the coset even, changing at most one sign.
+Its index sum lies in $D$. There remain five free signs at
+zero entries of $d$ in $D$. They realize any prescribed parity
+and index sum in $D$, since five distinct points in the binary
+three-space affinely span it. Thus we can make the negative
+set together with index zero have even size and sum zero,
+as required for $T$. The product with $d$ is at least
+$3+1+2-1/2=11/2$, contradicting \eqref{gaps}.
+
+\paragraph{When $B>1$.}
+Write $p=B-1$, so $0<p<h-1$. At least one pair differs from
+$(B,0)$ by the norm bound. For $(p,0)$, changing the sign of
+$p$ in the line of sum $a-1$ gives $p\ge\delta/2$ by
+\eqref{line}. For $(p+1/2,1/2)$ change the sign of $p+1/2$
+in a line of sum $a$, again giving $p\ge\delta/2$.
+Now $(B,0)$ is impossible since it would require
+$a\ge2B\ge1+h>8/3$.
+
+Let $j$ be the number of $(p+1/2,1/2)$ pairs. The norm equation is
+\begin{equation}\label{circle}
+       a^2+(a-1-p)^2+7p^2+j(p+1/2)-4a=0 .
+\end{equation}
+If $j\ge1$, the largest-coordinate condition gives
+$a\ge2p+3/2$. The left side of \eqref{circle} is increasing
+in $a$ on this range. Its value at the lower endpoint is
+$12p^2+(j-1)p+(j-1)/2-3$.
+For $j\ge3$ this is positive even at $p=\delta/2$.
+For $j=1$ it forces $p\le1/2$, so
+\[
+                   U\le b+(p+1/2)+1/2+5p=a+5p\le2a .
+\]
+Also $Y=a+6p\le3a$.
+
+For $j=2$ we have $p\le5/12$ and $a<49/20$. For the latter
+bound, the left side at $a=49/20$ is increasing in $p\ge\delta/2$
+and positive at $p=\delta/2$. Of the seven pairs, the five of
+type $(p,0)$ include three forming a line in the quotient by
+$\{0,1\}$, since five exceeds half the order of the quotient.
+The line through two positive entries of these pairs has sum
+$2p$ or $3p$. Both exceed $a-h$ and both are less than $a-1$,
+contrary to \eqref{line}.
+\newpage
+\paragraph{Seven identical pairs.}
+It remains to consider $j=0$ in \eqref{circle}, so all pairs
+are $(p,0)$. Here $Y=U=a+6p-1$, hence $6p>a+1$ by the assumed
+violation. Take two entries $p$ in distinct pairs. Their line
+has sum $2p$ or $3p$. Both exceed $a-h$ because
+$(a+1)/3>a-h$. Since $b\ge p$, we have $a\ge 2p+1$.
+If the sum is $3p$, then $a=3p$ is impossible since $p<1$,
+and $a=3p+1$ would give $p>2/3$, hence $a>3$.
+Thus $a=2p+1$ and $b=p$. The following observation gives the
+contradiction. Indeed $6p>a+1$ gives $p>1/2$ and $p<5/6$
+follows from $a<8/3$.
+
+\begin{lemma}\label{four}
+Suppose $a=2p+1$ with $p=b$ and $1/2<p<5/6$ and at least five entries
+$y_i$ equal $p$. If $p=3/4$, assume also that no $y_i$ equals
+$1/2$. This contradicts \eqref{line} and \eqref{five}.
+\end{lemma}
+\begin{proof}
+These indices contain no line since $a-1<3p<a$. Some four
+have nonzero index sum, since the fourth index completing a
+fixed triple to zero is unique. Their sum is a fifth index
+distinct from all four, as they contain no line. Call its entry
+$r$. By \eqref{five} applied to $4p+r>a$, we have $4p+r=a+1$,
+so $r=2-2p$. Reversing this sign gives $6p-2$. It exceeds
+$a+1-h$ whenever $4p>4-h$. If $p\le (4-h)/4$, the formula
+$r=2-2p$ gives $r>p$. In the uses below $p=b$ rules this out.
+For larger $p$ the value $6p-2$ must be $a$, since it is less
+than $a+1$. This requires $p=3/4$ and $r=1/2$, also excluded.
+\end{proof}
+
+\section{The exceptional displacement}\label{exception}
+
+In the case $B=1/2$ we have $a=2$, $b=3/2$, and the other
+seven nonzero entries are $1/2$. The eight nonzero positions
+among the fifteen meet each line in zero or two.
+For lines through $1$ this follows from the pairs. For all
+others use \eqref{line} to exclude sums $1/2$ and $3/2$.
+Their indicator extended to be zero at zero is therefore a
+linear functional. Its support is the nontrivial coset of a
+subspace of order eight.
+
+If the number of negatives in this coset were even, one could
+match all signs of $d$ on the support by a half-unit contact
+positive at zero. The seven free signs in the subspace realize
+any parity and any index sum within the subspace. This would give
+product $7/2$, excluded by \eqref{gaps}. Thus the number is odd.
+By a linear permutation put the coset at the odd indices with
+$b$ still at $1$. A code sign change makes only $d_1$ negative
+on the support, again using the seven free signs. We arrive at
+\[
+             d=(2,-3/2,0,1/2,\ldots,0,1/2).
+\]
+\newpage
+Every site $u$ on either shell of the first center for which
+$|u-d|^2=4$ or $6$ must belong to the translated lattice at $d$,
+by \cite{insert}. In particular all sixteen rows of the following
+array, divided by two and translated by $-d$, belong to the
+second lattice.
+\[
+ \begin{array}{rrrrrrrrrrrrrrrr}
+3&-1&-1&-1&-1&-1&1&1&-1&1&1&-1&-1&1&-1&1\\
+2&0&0&0&0&2&0&0&0&0&0&2&0&0&-2&0\\
+2&-2&0&2&2&0&0&0&2&0&0&0&0&0&-2&0\\
+1&-3&1&1&1&1&1&1&1&1&1&1&1&1&1&1\\
+3&-1&1&1&-1&1&1&-1&1&-1&-1&1&-1&-1&1&1\\
+2&-2&0&2&0&0&2&0&0&0&0&-2&0&0&0&2\\
+1&-1&1&1&-1&1&1&1&-1&1&1&1&1&-1&1&1\\
+1&-1&1&-1&-1&1&-1&1&-1&1&-1&1&-1&1&-1&1\\
+2&-2&0&0&0&0&0&0&2&0&2&0&0&2&-2&0\\
+2&0&2&0&0&2&0&2&0&0&0&0&0&0&0&0\\
+3&-1&1&1&1&-1&-1&1&-1&-1&-1&-1&-1&1&-1&1\\
+2&0&0&0&2&2&0&2&0&0&0&2&0&2&0&0\\
+1&-3&1&1&1&1&1&1&1&-1&1&-1&-1&1&-1&1\\
+2&-2&0&0&0&2&-2&0&-2&0&2&0&0&0&0&0\\
+2&-2&2&0&0&2&0&0&0&0&0&2&0&-2&0&0\\
+1&-1&-1&1&1&-1&-1&1&1&1&1&1&1&1&1&1\\
+ \end{array}
+\]
+The checks are short. Each row divided by two satisfies the code
+and parity test and has squared length four or six. Subtracting
+$d$ again gives squared length four or six. But the determinant
+of the sixteen resulting vectors is $-8$. A nonsingular matrix
+with rows in a lattice of covolume sixteen has determinant a
+nonzero integer multiple of sixteen. This excludes the last
+exception from \Sec{pairs}. The script \code{determinant.py}
+checks the arithmetic over the rationals using \code{points.json}.
+
+\section{Small largest entry}\label{smallb}
+
+It remains to treat $b\le a-h$. Write $p=a-b-1\ge\delta$.
+Every remaining pair $u\ge v$ has $u+v\le p+1$. Both $u+v$
+and $u-v$ lie in
+\[
+                 [0,p-\delta]\cup\{p,p+1\}
+\]
+by \eqref{line} through index $1$. If $u+v=p+1$, changing
+one sign gives $2v\in\{0,1\}\cup[h,\infty)$. Since
+$u\le b<8/3-h<1$ and $p+1\ge h$, this forces
+$u,v\ge h/2$.
+
+First, $Y>3a$ would give $a<5/2$ and $b>a/5$. No pair
+of sum $p+1$ is then possible since it requires $a\ge3h/2$.
+Thus $Y\le b+7p=a+6p-1$ with $p<4a/5-1$, giving
+$Y<3a$ for $a<5/2$. We may therefore assume
+$U>2a$ and $b>a/4$. In particular $p<3a/4-1<1$.
+
+\newpage
+\paragraph{No pair has sum $p+1$.}
+If such a pair exists, $b$ and its two entries are at least
+$h/2$, and sum to $a$. Hence $a\ge3h/2$ and
+$p\le 8/3-h/2-1$. There cannot be a fourth entry at least
+$\delta$. Otherwise, for the eight largest entries, minimizing
+their sum of squares subject to three entries at least $h/2$,
+a fourth at least $\delta$, and total at least $3h$, gives
+\[
+  \sum y_i^2\ \ge\ 9/4+\delta^2+(1+h/2)^2/4
+          > 6h-27/4 \ \ge\ 4a-a^2 .
+\]
+For the minimum, put the first four at their specified lower
+bounds and equalize the remaining four. Their common value is
+less than each of those bounds, so transferring mass from them
+to the first four can only increase the sum of squares.
+
+Every other pair now has both entries at most $p-\delta/2$.
+Indeed a pair of sum $p$ either has difference at most
+$p-\delta$ or is $(p,0)$, and this last possibility would give
+a fourth large entry. A pair of smaller sum is immediate. Thus
+\[
+ U\le a+5(p-\delta/2)<2a
+\]
+using $a\ge3h/2$ and the upper bound on $p$. This contradiction
+excludes the pair of sum $p+1$.
+
+\paragraph{Counting large single entries.}
+Every pair is now $(p,0)$ or has largest entry at most
+$p-\delta/2$. If there are no pairs $(p,0)$, then
+\[
+ U\le b+7(p-\delta/2)
+  =a+6p-1-7\delta/2 <2a
+\]
+using $p<3a/4-1$ and $a<8/3$. Otherwise $b\ge p$ and
+$a\ge2p+1$, so $p<5/6$. If at most three pairs are $(p,0)$,
+then
+\[
+ U\le b+7p-4\delta/2 =a+6p-1-2\delta<2a
+\]
+since $4p<2h$. Thus at least four pairs are $(p,0)$.
+
+Take two of these positive entries and call the third entry on
+their line $r$. We have $2p+r>a-h$, since $2\delta>8/3-h$.
+It cannot equal $a$ since that would give $r=b+1-p>b$.
+Thus $r=b-p\le 8/3-1-2\delta<\delta/2$. Changing its sign
+in the sum $a-1$ shows $r=0$ by \eqref{line}. Hence $b=p$,
+and we have at least five entries equal to $p$. For $p=3/4$
+all other positive entries are at most $p-\delta/2<1/2$.
+\Lem{four} gives the final contradiction.
+
+This proves both ordered bounds in \Lem{order}, completing
+Theorem~\ref{both}.\hfill$\square$
+
+\begin{thebibliography}{2}
+\bibitem{small}\emph{A smaller Voronoi cell in dimension 16}, companion paper, \code{../localcell.pdf}.
+\bibitem{insert}\emph{The sharp insertion radius}, companion paper, \code{../insert/insert.pdf}.
+\end{thebibliography}
+\end{document}

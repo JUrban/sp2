@@ -21,7 +21,7 @@ g++ -std=c++20 -O3 check.cc -lgmpxx -lgmp -o /tmp/five16
 /tmp/five16
 ```
 
-A separate [coordinate calculation](replay.py) needs Python with NumPy, SciPy and python-flint. Run `python -B replay.py` in this directory.
+A separate [coordinate calculation](replay.py) needs Python with NumPy, SciPy and python-flint. Run `python -B replay.py` in this directory. The [full coordinate check](cross.log) obtained the same exact fraction.
 
 Both tests take only the three text inputs here and in the adjacent directory. The precise files used for the calculation have these SHA-256 digests.
 

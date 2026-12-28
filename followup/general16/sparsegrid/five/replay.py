@@ -250,47 +250,46 @@ class Geometry:
         check((u % 4 == 0).all())
         return self.index[self.color[x], lookup(u // 4)]
 
-
-def add(self, i, blocks, total):
-    lo, hi = off[i : i + 2]
-    width = int(hi - lo)
-    c = self.index[i] - lo
-    size = np.bincount(c)
-    occ = blocks[i, "OCC"]
-    vac = blocks[i, "VAC"]
-    u = occ - vac
-    total[0] += int(occ[0, 0])
-    triple = np.zeros(L, dtype=object)
-    pair = np.zeros(L, dtype=object)
-    allsites = np.arange(N, dtype=np.int32)
-    for j, x in enumerate(self.rep[lo:hi]):
-        m = int(size[j])
-        t = self.color[x]
-        total[0] += 2 * m * int(vac[0, j + 1])
-        total[self.C[self.D[t]]] += 2 * m * int(u[0, j + 1])
-        # Move the second argument forward by the path from the root to x.
-        z = x
-        path = []
-        while self.parent[z, 0] >= 0:
-            z, k = self.parent[z]
-            path.append(k)
-        check(z == self.roots[t])
-        p = allsites
-        for k in reversed(path):
-            p = self.p[k, p]
-        check(p[z] == x)
-        table = np.bincount(width * self.index[t] + c[p], minlength=L * width)
-        at = np.flatnonzero(table)
-        r, l = np.divmod(at, width)
-        values = table[at].astype(object)
-        for gram, coef in [(u, triple), (vac, pair)]:
-            row = np.array([m * int(gram[j + 1, k + 1]) for k in range(width)], dtype=object)
-            np.add.at(coef, r, values * row[l])
-        if (j + 1) % 100 == 0:
-            print("Summed", j + 1, "of", width, flush=True)
-    np.add.at(total, self.C, triple)
-    np.add.at(total, self.P, pair)
-    return int(vac[0, 0])
+    def add(self, i, blocks, total):
+        lo, hi = off[i : i + 2]
+        width = int(hi - lo)
+        c = self.index[i] - lo
+        size = np.bincount(c)
+        occ = blocks[i, "OCC"]
+        vac = blocks[i, "VAC"]
+        u = occ - vac
+        total[0] += int(occ[0, 0])
+        triple = np.zeros(L, dtype=object)
+        pair = np.zeros(L, dtype=object)
+        allsites = np.arange(N, dtype=np.int32)
+        for j, x in enumerate(self.rep[lo:hi]):
+            m = int(size[j])
+            t = self.color[x]
+            total[0] += 2 * m * int(vac[0, j + 1])
+            total[self.C[self.D[t]]] += 2 * m * int(u[0, j + 1])
+            # Move the second argument forward by the path from the root to x.
+            z = x
+            path = []
+            while self.parent[z, 0] >= 0:
+                z, k = self.parent[z]
+                path.append(k)
+            check(z == self.roots[t])
+            p = allsites
+            for k in reversed(path):
+                p = self.p[k, p]
+            check(p[z] == x)
+            table = np.bincount(width * self.index[t] + c[p], minlength=L * width)
+            at = np.flatnonzero(table)
+            r, l = np.divmod(at, width)
+            values = table[at].astype(object)
+            for gram, coef in [(u, triple), (vac, pair)]:
+                row = np.array([m * int(gram[j + 1, k + 1]) for k in range(width)], dtype=object)
+                np.add.at(coef, r, values * row[l])
+            if (j + 1) % 100 == 0:
+                print("Summed", j + 1, "of", width, flush=True)
+        np.add.at(total, self.C, triple)
+        np.add.at(total, self.P, pair)
+        return int(vac[0, 0])
 
 
 def verify():

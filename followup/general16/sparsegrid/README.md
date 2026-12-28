@@ -25,3 +25,4 @@ The program constructs the two forbidden shells and the full odd indicator. It t
 ## A local result without periods
 
 [The largest separated subset of the outer shell has size 512](star/README.md). An antipodal mark gives an exact four-point certificate. The mixed case involves the inner shell as well.
+[The two short shells](mixed/README.md) yield a sharp weight 528 under a coset hypothesis. Examples of weight greater than 512 show that a simple pointwise argument for density fails.

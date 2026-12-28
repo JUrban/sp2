@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[A sharp mixed-shell bound under a coset condition](sparsegrid/mixed/mixed.pdf)** · [Source and checks](sparsegrid/mixed/README.md). Around a grid site the natural weighted count can reach 528. This is sharp with all outer points in one Barnes–Wall coset. At least 30 inner points force weight at most 512 regardless of cosets.
+
 **[The second shell of Barnes–Wall has packing capacity 512](sparsegrid/star/star.pdf)** · [Source and two checks](sparsegrid/star/README.md). Among all 61,440 points of squared length six in Barnes–Wall of minimum length two, at most 512 can have pairwise distances at least $\sqrt8$. An example attains 512. The proof marks the antipodal pairs and imposes no closure on the selected set.
 
 **[Sharp density on a reciprocal grid with doubled Barnes–Wall periods](sparsegrid/torus.pdf)** · [Source and checks](sparsegrid/README.md). Arbitrary occupation of 16,777,216 potential sites gives at most 65,536 centers. A signed inequality controls the squared distances of odd parity. Small simultaneous deformations of the sites and periods are also allowed.

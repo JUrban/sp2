@@ -23,3 +23,4 @@ python -B cross.py
 ## Why this problem
 
 For a separated subset of the reciprocal grid with no periodicity assumptions, let $n_i$ count occupied sites at squared distance $i$ from a vacant site. If $16n_2+n_3\le512$ everywhere, direct counting proves sharp density on that grid. The present paper proves this when $n_2=0$. The inner shell has capacity 32 by the orthoplex bound. Both counts are needed when the two shells occur together.
+The [mixed shell paper](../mixed/README.md) gives configurations of weight 528 and two partial upper bounds. It rules out this particular pointwise approach.

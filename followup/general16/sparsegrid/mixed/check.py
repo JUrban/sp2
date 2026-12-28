@@ -1,4 +1,4 @@
-"""Small integer checks of both mixed examples, counts and singular components."""
+"""Small integer checks of the mixed examples, counts and singular components."""
 
 from collections import Counter
 from fractions import Fraction as F
@@ -130,7 +130,31 @@ def incidence():
             check(g >= 16 * k if k + l <= 28 else g > 16 * k - 4)
 
 
+def projections():
+    # For singular components of order four, delete the root with product -3/2.
+    # Three roots remain with product 1/2. M is twice their Gram matrix.
+    # The matrix determinant lemma computes 1^T M^-1 1 / 2.
+    for a, b, c, val in [(2, 0, 2, F(5, 4)), (2, 1, 1, F(7, 6))]:
+        M = [[4, -a, -b], [-a, 4, -c], [-b, -c, 4]]
+        N = [[v + 1 for v in row] for row in M]
+        check(F(det(N) - det(M), 2 * det(M)) == val)
+    for g, target in [(0, None), (F(-1, 2), 1), (-1, 10)]:
+        count = 0
+        for s, t in product([F(j, 2) for j in range(-3, 2)], repeat=2):
+            R = (2 * s * s - 2 * g * s * t + 2 * t * t) / (4 - g * g)
+            if R not in [3 - F(k, 8) for k in range(15)]:
+                continue
+            if g == 0:
+                check(min(s, t) == F(-3, 2))
+            else:
+                print("Independent pair", g, s, t, R, 2 // (R - 1))
+                count += 2 // (R - 1)
+        if target is not None:
+            check(count == target)
+
+
 if __name__ == "__main__":
     examples()
     components()
     incidence()
+    projections()

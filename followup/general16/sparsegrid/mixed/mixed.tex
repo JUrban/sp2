@@ -1,0 +1,465 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The two short shells of the reciprocal Barnes-Wall grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TWO SHORT SHELLS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\bs}{\mathcal B}
+\newcommand{\cmp}{\mathcal D}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} The two short shells of the reciprocal\\[2pt]
+Barnes--Wall grid}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 28 December 2026}
+\end{center}
+
+\begin{abstract}
+Let $G$ be the reciprocal of the Barnes--Wall lattice $L$ of
+minimum length two. For a subset of $G$ at minimum distance at least
+two let $m$ and $n$ count the points of squared lengths two and
+three. The individual maxima are $32$ and $512$. We show that
+$16m+n$ can reach $528$, even with all the points of the second
+shell in one coset of $L$, and prove $528$ is sharp under this
+coset condition. Without any coset hypothesis we prove
+$16m+n\le512$ for $m\ge30$. The examples rule out a local
+counting approach to density on the entire grid.
+\end{abstract}
+
+\section{Motivation and results}
+
+Index sixteen coordinates by $i\in\kk^4$. As in \cite{torus},
+write $G$ for the union of the translates of $D_{16}$ by half
+the binary affine functions of $i$, using real representatives
+zero and one. Here $D_{16}$ consists of integer vectors with even
+coordinate sum. Write $h$ for the all-half vector. The dual of $G$
+is the Barnes--Wall lattice
+\[
+  L=L_0\cup(h+L_0),\qquad
+  L_0=\{z\in D_{16}:\textstyle\sum_i z_i i=0\text{ in }\kk^4\}.
+\]
+It has minimum length two. We use $2G\subset L\subset G$ and
+$\cov(G)=1/16$, all immediate from the coordinates. Squared
+lengths in $G$ are integers. The first shells
+$S_j=\{x\in G:|x|^2=j\}$, for $j=2,3$, have sizes
+$4320,61440$.
+
+Let $P\subset S_2$, $Y\subset S_3$ and require $P\cup Y$ to
+have separation at least two. Write $m=|P|$, $n=|Y|$.
+The orthoplex bound gives $m\le32$ since the inner products
+in $P$ are nonpositive between distinct members. The second
+shell bound \cite{star} gives $n\le512$. If $16m+n\le512$
+always held, one would have the sharp packing density bound
+on $G$ without any period assumption. Indeed each occupied site
+could send weight one to itself and $1/32,1/512$ respectively
+to its translates by $S_2,S_3$. The total sent is $256$ and
+the total received at each site would be at most one. A count
+on expanding balls would then give upper number density
+$16/256=1/16$.
+
+\begin{theorem}\label{main}
+The following statements hold.
+\begin{enumerate}
+\item For $1\le u,v\le4$ there are examples with $m=u+v$ and
+$16m+n=512+uv$, with $Y$ contained in a single coset of $L$.
+\item Whenever $Y$ lies in one coset of $L$, we have
+$16m+n\le528$.
+\item For $m\ge30$ one has $16m+n\le512$ with no coset
+assumption.
+\end{enumerate}
+\end{theorem}
+The first example already gives a counterexample with $m=2$,
+$n=481$. These are finite configurations. Excess weight received
+at one site could be balanced by deficient sites elsewhere.
+
+\section{The coset and its moments}
+
+For a coset $c\in G/L$ having members in $S_3$, set
+$C=c\cap S_3$ using $c$ also for its preimage.
+Each such $c$ is specified by a nonzero binary linear form $a$
+and an index $b\in\kk^4$ with $a(b)=1$. Either level hyperplane
+$H$ of $a$ may occur as the positions of half-integer coordinates.
+On it take signs of magnitude $1/2$ with negative subset $U$ of
+odd size. Use a single unit entry of either sign outside $H$ at
+\[
+                       j=b+\sum_{i\in U}i .
+\]
+This lies outside $H$ because $a(b)=1$. All other entries are zero.
+
+Indeed the positions of half-integer coordinates must form a set of
+size eight since constant fractional parts give even squared length.
+After subtracting the positive half indicator of $H$, the index sum
+of the remaining integer vector is $b$. Changing $H$ to its
+complement changes the positive half indicator by a vector of
+$h+L_0$, since the index sum of an affine hyperplane is zero.
+Thus the description gives exactly the coset intersection and
+$|C|=2\cdot128\cdot2=512$.
+
+\begin{lemma}\label{mom}
+The set $C$ is antipodal. For real vectors $r,s$ one has
+\begin{align}
+ \sum_{z\in C}(z\cdot r)(z\cdot s)&=96\,r\cdot s,\\
+ \sum_{z\in C}(z\cdot r)^2(z\cdot s)^2
+    &=16\big(|r|^2|s|^2+2(r\cdot s)^2\big).
+\end{align}
+\end{lemma}
+\begin{proof}
+Antipodality follows from $2G\subset L$. For a uniform point of
+$C$, conditional on $H$ the eight signs are uniform subject to one
+parity condition. Any seven are independent. The unit position is
+uniform outside $H$ since the index sums of even subsets of $H$
+fill $\ker a$ (pairs already give all nonzero sums).
+Even after fixing $j$, two distinct signs have product of mean
+zero. We can toggle the four signs on an affine plane of $H$
+containing just one of these two indices. This preserves $j$ since
+the plane has zero index sum. The unit sign is independent.
+
+Consequently every degree two or four monomial with an odd
+coordinate exponent has mean zero. A coordinate has second moment
+$\tfrac12\cdot\tfrac14+\tfrac12\cdot\tfrac18=3/16$ and fourth
+moment $3/32$. For distinct coordinates the mean product of their
+squares is $1/32$. For two indices on the same side of $a$ this is
+$\tfrac12\cdot\tfrac1{16}$ and on opposite sides it is
+$\tfrac14\cdot\tfrac18$. Expanding yields the claims.
+\end{proof}
+\section{Counting exclusions}
+
+The quotient $G/L$ is a binary vector space, with alternating
+bilinear form
+\[
+           B(\bar r,\bar s)=2r\cdot s\pmod2 .
+\]
+This is well defined by duality and integrality of squared lengths.
+For $r\in P$ set $F_r=\{z\in C:z\cdot r>1/2\}$, precisely those
+points that must be omitted from $Y$ when $Y\subset C$.
+Write $P_0,P_1$ for the sets according as $B(\bar r,c)$ is zero
+or one, and put $k=|P_0|$ and $\ell=|P_1|$. For any $z\in C$,
+\[
+   z\cdot r\in
+   \begin{cases}
+     \{0,\pm1\},&r\in P_0,\\
+     \{\pm1/2,\pm3/2\},&r\in P_1 .
+   \end{cases}
+\]
+Indeed $z\pm r$ have squared length at least two.
+
+\begin{lemma}\label{overlap}
+A member of $P_0$ excludes 96 points and one of $P_1$ excludes 16.
+For distinct members $r,s$ put $d=r\cdot s$.
+\begin{enumerate}
+\item For $r,s\in P_0$ the intersection size
+$|F_r\cap F_s|$ is $16+8d^2+24d\le16$.
+\item For $r\in P_0,s\in P_1$ it is $2+4d^2+6d\le2$.
+\item For $r,s\in P_1$ the intersection is empty unless
+$\bar r+\bar s=c$, in which case it consists of $r+s$.
+No three members of $P_1$ have a common exclusion.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+With $u=z\cdot r$, the indicators for exclusion are respectively
+\[
+        f_0(u)=\frac{u^2+u}{2},\qquad
+        f_1(u)=\frac{u^2-1/4}{4}\left(1+\frac23u\right).
+\]
+Their sums follow from \Lem{mom}. For the first two intersection
+counts multiply and sum, using also
+$\sum_{z\in C}(z\cdot r)(z\cdot s)^3=96d$ by polarization.
+All odd moments vanish. Nonopposite distinct roots in $P$
+have $d\in\{0,-1/2,-1\}$ since $r+s$ has squared length at
+least two. Opposites have $d=-2$ and are in the same part.
+
+If $r,s\in P_1$ and both exclude $z$, then
+\[
+             |z-r-s|^2=1+2d\le1.
+\]
+Thus $z=r+s$ by the minimum of $G$. Conversely if the labels add
+to $c$, the product $d$ is half-integral but nonintegral since
+$B(\bar r,\bar s)=B(\bar r,c)=1$. Hence $d=-1/2$ and $r+s$ is in
+$C$ with both products $3/2$. This also proves the last assertion,
+since $z=r+s=r+s'$ forces $s=s'$.
+\end{proof}
+
+\subsection{The examples}
+
+Write indices in decimal with bit zero least significant. For
+each $h'\in\kk^2$ take a root $r_{h'}$ supported on the eight even
+indices, with entries there given by
+\[
+        r_{h'}(i)=\tfrac12(-1)^{h'\cdot (j(i)+j(12))},
+\]
+where $j(i)$ consists of bits two and three of the label $i$.
+As a second group take the four roots
+\[
+                s_{t,\pm}=-e_{12+2t}\pm e_{1+2t}
+                       \qquad(t=0,1).
+\]
+Each group consists of mutually orthogonal roots, by binary
+orthogonality for the first group. All products across groups
+are $-1/2$. The first group has one common label $a_0\in G/L$,
+since sign changes occur on sets of size zero or four with index
+sum zero. The second group has one common label $b_0$, since the
+two nonzero coordinates have index sum $13$ over $\kk$.
+
+Use $C=(a_0+b_0)\cap S_3$, which contains every cross sum.
+Take $u$ roots of the first group and $v$ of the second, and take
+$Y$ to be all points of $C$ not excluded. They have mutual distances
+at least two by the minimum of $L$. All selected roots are in $P_1$
+and there are exactly $uv$ intersections as in \Lem{overlap}.
+Thus
+\[
+                      n=512-16m+uv,
+\]
+proving part one of Theorem~\ref{main}.
+
+\section{How many exclusions can coincide?}
+
+\begin{lemma}\label{loss}
+The number $e$ of intersecting unordered pairs in $P_1$ is at
+most 16.
+\end{lemma}
+\begin{proof}
+Group the root labels by the involution $a\mapsto a+c$ and retain
+only the groups with both labels represented. For each such group
+let $A_i,B_i$ be the two populations, of sizes $p_i,q_i$ respectively.
+Then $e=\sum_i p_i q_i$. Let $D$ be the adjacency matrix on these
+roots for pairs whose labels have bilinear product one. On an edge
+the root product is $-1/2$ and off the edges the products of
+different roots are nonpositive. The Gram matrix is positive
+semidefinite, so for every nonnegative column $v$ we have
+\[
+                         v^\top Dv\le4\,v^\top v .
+\]
+Use the orthonormal nonnegative columns
+\[
+           u_i=\frac{\ind_{A_i}}{\sqrt{2p_i}}
+                       +\frac{\ind_{B_i}}{\sqrt{2q_i}} .
+\]
+The cross edges within a group are complete, giving
+$u_i^\top D u_i=\sqrt{p_i q_i}$. Between two groups the edges
+are complete on two matched pairs of populations, since adding
+$c$ to either label switches the bilinear product. Thus
+$u_i^\top D u_j$ is either
+$(\sqrt{p_i p_j}+\sqrt{q_i q_j})/2$ or
+$(\sqrt{p_i q_j}+\sqrt{q_i p_j})/2$. Both are at least
+$(p_iq_i p_jq_j)^{1/4}$. Set $v=\sum_i (p_iq_i)^{1/4}u_i$.
+It follows that $\sum_i\sqrt{p_i q_i}\le4$, proving the lemma.
+\end{proof}
+
+Now remove $U=\bigcup_{r\in P_1}F_r$ from $C$.
+The number removed is $16\ell-e$. Suppose $k>0$.
+Let $a(z)$ be the number of exclusions by $P_0$ and let $H$
+be its sum over the remaining points. By \Lem{overlap},
+\[
+  H\ge (96-2\ell)k,\qquad
+  \sum_{z\in C\setminus U} a(z)^2\le H+16k(k-1).
+\]
+Cauchy's inequality shows that at least
+\begin{equation}\label{more}
+   \frac{H^2}{H+16k(k-1)}
+              \ \ge\ \frac{(96-2\ell)^2 k}{80+16k-2\ell}
+\end{equation}
+further points are excluded. For $m\le28$ this is at least $16k$.
+Indeed
+\[
+    (96-2\ell)^2-16(80+16k-2\ell)
+         =4(\ell-12)^2+192+256(28-m).
+\]
+Thus $n+16m\le512+e\le528$ for $m\le28$, also valid for $k=0$.
+When $m=29$ the right side of the identity is at least $-64$,
+and \eqref{more} is greater than $16k-4$ because $80>2\ell$.
+We next bound $e$ more efficiently in this case.
+\section{Many inner points}
+
+Use the graph on $P$ defined by strictly negative inner products.
+Distinct connected components span orthogonal subspaces.
+For each component of size $s$ its Gram matrix has rank $s$ or
+$s-1$. Indeed the Gram matrix has the form $2I-A$ with $A$
+symmetric and nonnegative. For a connected component of size at
+least two, the top eigenvalue of $A$ is simple by Perron--Frobenius
+and is at most two. If the component is singular every proper
+subset is independent, by strict positivity of a null vector.
+An opposite pair forms a component by itself.
+
+Writing $r$ for the total rank, we have
+\begin{equation}\label{cost}
+   32-m=2(16-r)
+         +\sum_{\text{independent components}}s
+         +\sum_{\text{singular components}}(s-2).
+\end{equation}
+Only opposite pairs contribute zero among nonempty components.
+Every pair counted by $e$ in \Lem{loss} lies in a single component
+and has product $-1/2$. When $m=29$ each positive component cost in
+\eqref{cost} is $d\in\{1,2,3\}$. Such a component contains at most
+$\binom{d+2}{2}$ pairs. The partitions of a total at most three give
+at most $\max(10,6+3,3+3+3)=10$ pairs counted by $e$.
+Together with \eqref{more}, this gives $16m+n<512+10+4$ for
+$m=29$ in the single coset case. If $k=0$ we can omit the last
+four altogether.
+
+It remains to consider $m\ge30$. We now allow \emph{arbitrary}
+$Y\subset S_3$ subject to the separation condition. For each
+$w\in Y$ and $a\in P$ we have
+\begin{equation}\label{list}
+       w\cdot a\in\{-3/2,-1,-1/2,0,1/2\}.
+\end{equation}
+For an opposite pair $\pm a$ the squared length projected onto its
+line is therefore zero or $1/8$.
+
+\begin{lemma}\label{cap}
+For a unit direction $u$ and $b>1$, at most $2/(b^2-1)$ members
+of $Y$ have $w\cdot u\ge b$.
+\end{lemma}
+\begin{proof}
+For $t$ such members the squared length of their sum is at least
+$t^2b^2$ by projection and at most $t^2+2t$ since pairwise products
+are at most one.
+\end{proof}
+
+\subsection{Small singular components}
+
+In a singular component of size three all products are $-1$.
+Indeed $A$ has entries off the diagonal at most one, so equality
+in the bound two on its top eigenvalue requires both off-diagonal
+entries in each row to equal one. The three roots sum to zero.
+Thus the three products with $w$ sum to zero and are all at most
+$1/2$. The squared length projected onto the span is at most $1/2$.
+To see this, the three products have sum of squares at most
+$1+1/4+1/4$, by convexity on the triangle with vertices the
+permutations of $(-1,1/2,1/2)$. The Gram matrix acts by three
+on the zero-sum subspace.
+
+For a singular component of size four write twice the Gram matrix
+as $4I-D$ with zero diagonal in $D$. The six entries above the
+diagonal of $D$ are in $\{0,1,2\}$. The determinant check gives
+the following complete list when the determinant vanishes, with
+entries sorted.
+\[
+\begin{array}{c|c|c}
+ \text{entries of }D&\text{row sums of }4I-D&\text{count}\\ \hline
+ 0,0,0,2,2,2 &0,0,0,4&4\\
+ 0,0,2,2,2,2 &0,0,0,0&3\\
+ 1,1,1,1,2,2 &0,0,0,0&3
+\end{array}
+\]
+For replication, run over the $3^6=729$ assignments, reflecting
+each across the diagonal. Compute the determinant by summing
+$\operatorname{sgn}(\sigma)\prod_{i=1}^4(4I-D)_{i,\sigma(i)}$
+over the 24 permutations and count only zeros. The first row
+has an isolated vertex. The second describes a four-cycle of
+double edges, the third has double edges on a matching and single
+edges elsewhere.
+
+In either connected case the four roots sum to zero. Thus their
+products with $w$ belong to the simplex with vertices the
+permutations of $(-3/2,1/2,1/2,1/2)$. The squared length of the
+projection onto their span is convex in these products. At a vertex,
+use the three roots with product $1/2$ as a basis. For their
+Gram matrix $M$ the squared length is
+$\ones^\top M^{-1}\ones/4$, equal to $5/4$ for the four-cycle
+and $7/6$ in the remaining case.
+
+\subsection{Finishing the large inner counts}
+
+With 16 opposite pairs, $|w|^2\le16/8=2$ would be forced, so
+$Y$ is empty. With 15 pairs, each $w$ has squared projection at
+least $3-15/8=9/8$ on the remaining line. \Lem{cap} gives at
+most 16 points for each sign. If there is a further root on the
+line, one sign is ruled out by \eqref{list}.
+
+We can now suppose there are at most 14 pairs. A singular triple
+together with 14 pairs leaves no room for $w$ since
+$14/8+1/2<3$. A singular triple, 13 pairs and an independent
+singleton leave squared length at least $3-13/8-1/2=7/8$
+on the singleton line. The product with that root must be
+$-3/2$ by \eqref{list}. Hence $n\le16$ by \Lem{cap}.
+Two singular triples with 12 pairs give $12/8+1<3$, and a singular
+component of size four with 13 pairs gives $13/8+5/4<3$.
+
+By \eqref{cost} the only remaining case is 14 opposite pairs and two
+independent roots $a,b$ orthogonal to the pairs. Put $g=a\cdot b$
+and for $w\in Y$ put $(s,t)=(w\cdot a,w\cdot b)$. The squared
+projection onto the remaining plane is
+\[
+       R=\frac{2s^2-2gst+2t^2}{4-g^2}
+                      \in\{3-j/8:0\le j\le14,\ j\in\Z\}.
+\]
+For $g=0$, at least one of $s,t$ is $-3/2$ since otherwise
+$R\le1$. Each such condition allows at most 16 points by
+\Lem{cap}. For $g=-1/2$ the list \eqref{list} and the displayed
+test only allow $(-3/2,-3/2)$, with $R=3$. For $g=-1$ they allow
+$(-3/2,0),(0,-3/2),(-1,-1)$ with $R=3/2,3/2,2$ respectively.
+A given pair of products fixes the planar projection, so
+\Lem{cap} bounds its multiplicity by $2/(R-1)$. These cases
+therefore also give $n\le32$.
+
+This proves $16m+n\le512$ for $m\ge30$ and completes all parts
+of Theorem~\ref{main}. The script \code{check.py} in the accompanying
+directory verifies the examples by their coordinates, the determinant
+list, the small intersection formulas and the arithmetic in
+\eqref{more}. It needs only the Python standard library.
+
+\begin{thebibliography}{9}
+\bibitem{torus} JUrban/sp2 research repository,
+\emph{Packing on the reciprocal Barnes--Wall grid with doubled
+Barnes--Wall periods}, research draft,
+\code{followup/general16/sparsegrid/torus.pdf}.
+\bibitem{star} JUrban/sp2 research repository,
+\emph{A sharp packing bound on the second shell of the Barnes--Wall
+lattice}, research draft, \code{followup/general16/sparsegrid/star/star.pdf}.
+\end{thebibliography}
+\end{document}

@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[Joining pieces of a lattice](localcell/pieces/pieces.pdf)** · [Hypotheses and checks](localcell/pieces/README.md). Arbitrary subsets of different rotated and translated Barnes–Wall lattices obey the sharp density bound if sites from different pieces are at squared distance at least 6.8. Missing contacts give a quantitative surplus in the finite volume bound.
+
 **[Eight missing contacts](localcell/contacts/contacts.pdf)** · [Hypotheses and checks](localcell/contacts/README.md). Two touching sites each containing at least 4312 model contacts force a common orientation. A nonempty subset supporting these contacts within itself suffices for sharp density of the entire packing, with a sharp cost of thirty vacancies per replacement.
 
 **[A simultaneous assignment of volume sixteen after two shells](localcell/together/together.pdf)** · [Proof guide and verification](localcell/together/README.md). Mark sites containing both inner shells of Barnes–Wall, in any orientation at each site. Their original lattice cells have disjoint interiors and avoid all other open unit balls. This needs no agreement outside the given shells.

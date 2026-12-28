@@ -1,0 +1,571 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Joining pieces of the Barnes--Wall lattice},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PIECES OF A LATTICE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\UU}{\mathcal U}
+\newcommand{\N}{\mathcal N}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\deltaS}{\delta_S}
+\newcommand{\deltaT}{\delta_T}
+\newcommand{\stat}{\mathbf E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\len}{\ell}
+\renewcommand\labelitemi{$\bullet$}
+
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries Joining pieces of a lattice\par}
+\medskip
+{\sffamily\color{leaf}\large Sharp density in dimension sixteen with a separation between pieces\par}
+\bigskip
+
+\noindent
+Consider an arbitrary collection of pieces of the Barnes--Wall
+lattice. Allow a different rigid motion for each piece, with
+no restrictions on its shape or on which sites may be omitted.
+The density of the whole packing cannot exceed that of the
+lattice if centers in different pieces stay at squared distance
+at least $6.8$. Thus the separation required is about $2.608$.
+Assigning the original lattice cells and comparing only their
+covering radii would require about $3.464$.
+
+\section{Results}
+
+Write $L$ for the Barnes--Wall lattice in dimension sixteen,
+of minimum distance two and covolume sixteen. In a finite piece
+$A$ of a copy of $L$, let $\delta(A)$ be the number of ordered
+pairs from a site in $A$ to a site of that copy outside $A$ at
+distance two, divided by $4320$. Equivalently, sum over $A$
+the fractions of model contacts missing from the piece.
+
+\begin{theorem}\label{pieces}
+Suppose a finite set $X$ is partitioned into pieces $A$, each
+contained in an isometric copy of $L$. If
+\[
+  |x-y|^2\ge D=\frac{34}{5}\qquad
+       \text{whenever $x,y$ belong to different pieces},
+\]
+then
+\[
+ \vol\left(\bigcup_{x\in X} B_{\sqrt3}(x)\right)
+          \ \ge\ 16|X|+\frac{59}{100}\sum_A\delta(A).
+\]
+\end{theorem}
+
+\begin{cor}\label{density}
+Join sites at squared distance less than $6.8$ in an arbitrary
+packing of unit balls. If each connected component lies in
+some isometric copy of $L$, then the upper density is at most
+$\pi^8/(16\cdot8!)$. For periodic packings under this hypothesis
+equality forces a single copy of $L$.
+\end{cor}
+
+There is no hypothesis on the arrangement of the pieces beyond
+the stated separation. In particular intervals of distances,
+unrelated orientations and aperiodic choices are permitted
+between pieces. The condition within a component is substantial.
+We do not know how to impose it in an arbitrary packing.
+
+\newpage
+\section{Lattice facts}
+
+We give details of the geometric inputs. For coordinates and
+related results see \cite{smaller,insert,contacts}. Write
+$S,T$ for the shells of squared lengths four and six. One frame
+is
+\[
+ L=\{y/\sqrt2:y\in\Z^{16},\ y\bmod2\in C,\ 
+                         \textstyle\sum_i y_i\equiv0\pmod4\},
+\]
+where the positions are indexed by $\F_2^4$ and $C$ consists
+of binary affine functions. Its words are zero, the constant
+one and the thirty affine hyperplanes of size eight. The
+covolume is $2^{16-5}\cdot 2\cdot2^{-8}=16$. Squared lengths are
+even, and a single nonzero entry $\pm2$ cannot occur alone.
+In numerator coordinates the contacts are two signed twos, or
+eight signed ones on a hyperplane with an even number of minus
+signs. Hence $|S|=480+30\cdot128=4320$. For $T$ use eight
+signed ones with an odd number of minus signs on a hyperplane
+and a signed two outside it. Thus $|T|=30\cdot128\cdot16=61440$.
+
+\begin{lemma}\label{facts}
+The orthogonal symmetries of $L$ act transitively on $S$ and
+on $T$. The shell $S$ generates $L$. Every $v\in L$ is the
+sum of at most $|v|^2/3$ members of $S$. Also any specified
+member of $S$ can be written as the sum of two members of $T$.
+\end{lemma}
+\begin{proof}
+Affine permutations and sign changes in $C^\perp$ preserve the
+lattice. On a hyperplane and one extra index one may prescribe
+any signs subject only to even parity on the hyperplane. This
+follows by duality since the only nonzero word of $C$ on that
+support is the hyperplane. Thus $T$ is transitive, and the same
+holds within each contact type.
+
+For the step between types, split the positions into the four
+parallel affine planes of any fixed two-dimensional direction.
+On each plane use the four by four Hadamard matrix divided by
+two with rows indexed by linear characters on the plane, using
+the same position order on each translate. We detail a choice
+preserving $L$ below. It suffices that a contact consisting of
+two twos on different planes maps to the other type.
+
+A member of $T$ splits as the sum of a contact on its hyperplane
+and a contact of the two-index type. Reverse one of the eight
+signs for the first summand. Conversely two elements of $T$
+differing by two sign flips inside their hyperplane give a
+contact as their difference. For $|v|^2\ge8$ some $s\in S$
+has $v\cdot s\ge4$. Indeed take the two largest absolute
+numerator entries if their sum is at least four. Otherwise
+the only possibility at this length is sixteen signed ones.
+Some hyperplane has evenly many negative entries, by considering
+the kernel of the parity pairing on $C$. Use this hyperplane.
+Now $|v-s|^2\le |v|^2-4$, proving the step bound by induction.
+\end{proof}
+\newpage
+\paragraph{The four-coordinate change in the preceding proof.}
+Use coordinates $(i,j)\in\F_2^2\times\F_2^2$ and set
+\[
+           y'_{i,k}=\tfrac12\sum_j(-1)^{k\cdot j}y_{i,j}.
+\]
+Each block sum is even. The output parity at $(i,0)$ is affine
+in $i$, since the four such bits have even sum. The parity
+difference at $(i,k)$ from $(i,0)$ is the sum modulo two over
+$j$ with $k\cdot j=1$. This is linear in $k$ and independent of
+$i$ by the affine input parity. The total output sum is
+$2\sum_i y_{i,0}$, divisible by four. Thus the orthogonal
+involution preserves $L$.
+
+\begin{lemma}\label{radius}
+The convex hull of $S$ contains the ball of radius $2/\sqrt3$
+about zero. In particular the Voronoi cell $Q$ of $L$ at zero
+is contained in $B_{\sqrt3}(0)$.
+\end{lemma}
+\begin{proof}
+It suffices by polarity to bound $|v|^2$ by three when
+$\max_{s\in S}s\cdot v=2$. By transitivity take a maximizing
+contact of the first type and change orthonormal coordinates
+by replacing adjacent pairs of entries by their sum and
+difference divided by $\sqrt2$. Arrange the pairs along the last
+binary coordinate and take the maximizing contact to $2e_0$.
+
+Thus $v_0=1$. For any line $\{i,j,i+j\}$ of distinct nonzero
+binary indices the signed coordinate units on this triple and
+zero form a contact after the change of frame. To check this,
+project away the last binary bit. If there are two projected
+positions, undoing the change gives two signed twos in numerator
+coordinates. Otherwise the projection is an affine plane of size
+four. Undoing gives eight signed ones on its inverse image,
+an affine hyperplane. The number of negative entries is even
+since the last bits on the four selected positions sum to zero
+modulo two.
+
+Consequently $w_i=|v_i|$ for $i\ne0$ have sum at most one on
+each line. Let $m$ be their maximum. For $m\le1/3$ the sum of
+squares is at most $15/9$. Otherwise remove one maximum. The
+remaining fourteen entries pair up in seven pairs each of
+sum at most $1-m$. For $m\in[1/3,1/2]$, each pair has squared
+sum at most $m^2+(1-2m)^2$. Hence the fifteen have squared
+sum at most $8m^2+7(1-2m)^2\le2$. For $m\ge1/2$ use
+$m^2+7(1-m)^2\le2$. Both inequalities follow by convexity
+and evaluation at the endpoints. Adding $v_0^2$ proves the
+claim. The Voronoi inequalities include $s\cdot v\le2$.
+\end{proof}
+
+\newpage
+\section{The cost of a missing step}
+
+In one model lattice, translate and rotate to use $L$ itself.
+For a finite piece $A\subseteq L$ write
+\[
+       b(v)=\#\{x\in A:x+v\notin A\}\quad(v\in L),\qquad
+       b_S=\frac1{|S|}\sum_{s\in S} b(s)=\delta(A),\quad
+       b_T=\frac1{|T|}\sum_{t\in T}b(t).
+\]
+The triangle inequality $b(v+w)\le b(v)+b(w)$ follows by
+considering whether $x+v$ belongs to $A$. Let $\G$ be the
+orthogonal symmetry group of the lattice, which is finite
+since $S$ spans. Averaging the paths of \Lem{facts} gives
+\begin{equation}\label{paths}
+  b_S\le2b_T,\qquad
+  \frac1{|\G|}\sum_{U\in\G} b(Uv)
+                    \ \le\ \frac{|v|^2}{3}b_S .
+\end{equation}
+
+Write $H=249/125$, $R=\sqrt H$ and $D=34/5$. Let $p$ be
+relative to zero in the chosen model. Consider a possible
+competitor $y$ with
+\begin{equation}\label{comp}
+         |y|\ge\sqrt D,\qquad |p|\le\sqrt u,\qquad
+                  |p-y|\le\sqrt u,\qquad H\le u\le3 .
+\end{equation}
+For an actual site $x$ of the piece, such a competitor relative
+to $x$ forces a vacancy at every $x+v$ with $|v-y|<\sqrt D$.
+
+\begin{lemma}\label{loss}
+Let $E\subseteq B_{\sqrt u}(0)$ be a measurable
+$\G$-invariant set. Integrate over $p\in E$ the number of
+$x\in A$ with a competitor $x+y$ in a different piece
+satisfying \eqref{comp}. This integral is at most
+\[
+                 \vol(E)\,b_S\,C(u),
+\]
+where, setting $a=2/\sqrt3$, $h=\sqrt u-(D-4)/(4\sqrt u)$,
+\begin{equation}\label{coeff}
+  C(u)=\min\left\{
+       \frac{D(3+u)}{3(D-3-u)},\quad\frac{2-h}{a-h}
+                      \right\}.
+\end{equation}
+Omit the second choice when $h\ge a$.
+\end{lemma}
+
+The function $C$ is nondecreasing. We will apply the lemma
+on several disjoint parts of the lattice cell $Q$. The cost
+depends on the volume of each part, even in a piece with
+a large number of sites and very few vacancies.
+\newpage
+\begin{proof}[Proof of \Lem{loss}]
+For each $p$ use a probability distribution $\mu_p$ on
+a bounded set of model steps $v\in L$, chosen without knowing
+$y$. If $\mu_p\{|v-y|<\sqrt D\}\ge\eta>0$ whenever
+\eqref{comp} holds, the count at $p$ is bounded above by
+$\sum_v\mu_p(v)b(v)/\eta$. We may take the probabilities
+equivariant under $\G$ by finite averaging. Hence on integration
+over $E$ each $b(v)$ may be replaced by its group average.
+We use two choices.
+
+\paragraph{Interpolation with the lattice.}
+Choose mean $p$ and variance at most three. For existence,
+maximize over $z$ the function
+\[
+          \min_{v\in L}|z-v|^2-|z-p|^2.
+\]
+It tends to minus infinity by \Lem{radius}. At a maximizer
+the point $p$ belongs to the convex hull of the nearest lattice
+sites. Otherwise a separating direction increases every active
+affine function, and only finitely many can be active nearby.
+Use a convex combination of these sites. Their expected squared
+distance from $p$ equals the maximum just obtained, at most
+three. All are within $2\sqrt3$ of $p$. One can use the first
+simplex in a finite list with the stated properties, with
+barycentric weights, for a measurable choice. Now
+\[
+       \stat|v|^2\le3+u,\quad \stat|v-y|^2\le3+u,\quad
+                       \eta=1-(3+u)/D>0 .
+\]
+This gives the first term of \eqref{coeff} by \eqref{paths}.
+
+\paragraph{Interpolation with the contacts.}
+Take a distribution on $S$ of mean $ap/|p|$, possible by
+\Lem{radius}, with the same measurable selection procedure.
+There is no competitor for $p=0$. Put $d=|y|$ and
+$e=y/d$. We have
+\[
+ \frac{p}{|p|}\cdot e\ge
+    \frac{d^2+|p|^2-u}{2d|p|}
+       \ \ge\ \frac{d}{2\sqrt u}.
+\]
+Indeed $d^2\ge D>2u$. Write $A_0=1/\sqrt{3u}$ and
+$h_d=d/2-(D-4)/(2d)$. Since $s\cdot e\le2$ and its mean is
+at least $A_0d$, the fraction with $s\cdot e>h_d$ is at least
+$(A_0d-h_d)/(2-h_d)$. These are exactly the contacts too
+close to $y$.
+
+The lower bound decreases for $\sqrt D\le d\le2\sqrt u$.
+After clearing the positive squared denominator the derivative is
+\[
+  2A_0-1+(D-4)(A_0/d-1/d^2)
+  \ \le\ 2A_0-1+(D-4)A_0^2/4<0
+\]
+since $A_0\le41/100$. Thus for $h<a$ we can use
+$\eta=(a-h)/(2-h)$. The averaged cost of each contact is
+$b_S$. This proves the second bound.
+\end{proof}
+
+\newpage
+\section{Sharing volume between pieces}\label{sharing}
+
+At a test point $z$ put, for each piece in its own coordinates,
+\[
+ N(z)=\#\{v\in L:|z-v|<R\},\qquad
+ M(z)=\#\{v\in A:|z-v|<R\}.
+\]
+We omit null sets of ties, including the boundaries of balls.
+
+\begin{lemma}\label{single}
+At most two pieces can have positive $M$. If two do, each
+has $M=1$.
+\end{lemma}
+\begin{proof}
+Three sites in distinct pieces would have sum of squared
+distances at least $3D$ and at most $9H$ by the centroid
+identity, impossible. Suppose two sites of one piece and one
+of another were within $R$ of $z$. The midpoint of the first
+two is within $\sqrt{H-1}$ of $z$ since they are at least
+two apart. The average squared distance from them to the
+third is bounded above by
+\[
+                    2H+2\sqrt{H(H-1)}<D ,
+\]
+using the scalar product with their midpoint after translating
+$z$ to zero.
+\end{proof}
+
+Give equal shares to all pieces with positive $M$ if there
+are any. Otherwise give unit weight to the piece of the nearest
+actual site, provided the distance is at most $\sqrt3$. All
+weights are nonnegative and their sum integrates to the volume
+in Theorem~\ref{pieces}. Compare the share of one piece to
+the following reference weight:
+\[
+  \begin{cases}
+     M/N,& N>0,\\
+     1,& N=0\text{ and the nearest model site is in }A,\\
+     0,& \text{otherwise}.
+  \end{cases}
+\]
+This weight integrates to $16|A|$. Indeed in the full model
+it divides one unit among all sites closer than $R$, or gives
+it to the nearest model site if there is none. Each site's
+share is a translate of the share at zero. Summing translates
+and integrating over $Q$ gives sixteen per site.
+
+For $N\ge2$ put $g(N)=\min(1,(N-2)/2)$. The actual share
+minus this reference is at least
+\begin{equation}\label{extra}
+             g(N)\,\frac{M(N-M)}{N(N-1)} .
+\end{equation}
+This holds at $M=0$. A full share at $M>0$ suffices since
+$M\le N-1$ unless $N-M=0$. For a half share we have $M=1$
+by \Lem{single}, giving exactly the needed comparison.
+
+\newpage
+\section{Summing the gains and losses}
+
+Use $\stat$ for averaging $z$ on the lattice torus $Q$, with
+probability measure $dz/16$. For $u\in[H,3]$ write $N_u$
+for the count with squared radius $u$, so $N=N_H$. Put
+\[
+ m(u)=\stat N_u,\qquad f(u)=\stat[N_u(N_u-1)],\qquad
+ f_6(u)=\stat\#\{(x,y)\text{ in this count}: |x-y|^2=6\}.
+\]
+All pairs are ordered.
+
+\paragraph{The gain on $N\ge2$.}
+The numerator $M(N-M)$ in \eqref{extra} counts pairs with
+the first site in $A$ and the second outside. Such pairs must
+have squared distance four or six since $4H<8$. Integrating
+on all of space, each displacement $v$ contributes $b(v)$
+times the integral of $g(N)/(N(N-1))$ on the intersection
+of the radius $R$ balls at zero and $v$. By symmetry these
+integrals are constant on each of $S,T$.
+
+Write $P_4,P_6$ for the sums of those integrals over the
+respective shells. Summing lattice translates over $Q$ gives
+\[
+ P_4+P_6=16\stat[\ind_{\{N\ge2\}}g(N)],\qquad
+ P_6\le8 f_6(H).
+\]
+The second inequality uses $g(N)/(N(N-1))\le1/2$.
+Hence the total gain is at least
+\begin{equation}\label{plus}
+ P_4b_S+P_6 b_T\ \ge\
+     b_S\big(16\stat[\ind_{\{N\ge2\}}g(N)]-4 f_6(H)\big)
+\end{equation}
+by the two-step comparison \eqref{paths}.
+
+\paragraph{Losses.}
+Put $u_j=H+9j/500$ for $0\le j\le56$, so $u_{56}=3$, and set
+\[
+              c_j=\lceil 1000 C(u_j)\rceil/1000 .
+\]
+On $N=1$ a loss requires the unique model site $x$ to be
+in $A$, and another piece to be present in the same ball.
+The loss is then $1/2$. Apply \Lem{loss} with $u=H$ on
+$E=\{p\in Q:N(p)=1\}$. This set is invariant, and the count
+being integrated tests precisely the possibilities at $z=x+p$.
+Thus the loss is at most
+\[
+            \tfrac12 b_S c_0\cdot16\stat[\ind_{\{N=1\}}].
+\]
+On $N=0$ a loss requires the nearest model site $x$ to be
+in $A$. Put $p=z-x$. By \Lem{radius} we have $|p|\le\sqrt3$.
+A site in another piece must be at distance at most $|p|$
+from $z$, whether it lies inside the radius $R$ ball or wins
+the nearest-site comparison. Apply \Lem{loss} for $1\le j\le56$
+on $E_j=\{p\in Q:u_{j-1}<|p|^2\le u_j\}$.
+Thus the loss here is at most
+\[
+ b_S\sum_{j=1}^{56} c_j\vol(E_j)
+  =16 b_S\left(c_1\Pr(N=0)+
+         \sum_{j=1}^{55}(c_{j+1}-c_j)\Pr(N_{u_j}=0)\right).
+\]
+Here $\Pr$ also uses the normalized torus measure.
+
+\newpage
+\section{Two moments suffice}
+
+The first costs are $c_0=4.533$ and $c_1=4.665$.
+Combine the gain and the losses involving $N=N_H$. For all
+nonnegative integers $n$ one has
+\[
+ \ind_{\{n\ge2\}}g(n)-\tfrac12 c_0\ind_{\{n=1\}}
+                   -c_1\ind_{\{n=0\}}
+          \ \ge\ 1-(1+c_1)\frac{(n-4)(n-5)}{20}.
+\]
+Just check $0,1,2,3$ and use the sign at larger integers.
+Also for each integer $i\ge1$ we have
+$\ind_{\{n=0\}}\le(n-i)(n-i-1)/(i(i+1))$. Since the $c_j$
+are nondecreasing we may use the upper bound
+\begin{equation}\label{empty}
+ 16\Pr(N_u=0)\le B(u)=
+ 16\min_{1\le i\le150}\left(1+\frac{f(u)-2i\,m(u)}{i(i+1)}\right).
+\end{equation}
+
+Consequently the integrated share of the piece $A$ is at least
+$16|A|+b_S(J-K-W)$, where
+\begin{align}
+ J&=16\left(1-(1+c_1)\frac{20-8m(H)+f(H)}{20}\right),\notag\\
+ K&=4 f_6(H),\qquad
+ W=\sum_{j=1}^{55}(c_{j+1}-c_j)B(u_j). \label{constants}
+\end{align}
+The arithmetic below establishes
+\[
+                J>7.1313,\qquad K<1.3331,\qquad W<5.2001 .
+\]
+Summing over pieces proves Theorem~\ref{pieces}.
+
+\begin{proof}[Proof of Corollary~\ref{density}]
+Intersect the original components with a ball of radius $t$.
+The union in Theorem~\ref{pieces} lies in the ball of radius
+$t+\sqrt3$, giving the asserted upper density on taking
+$t\to\infty$, uniformly in the center of the ball.
+
+If a site of a periodic packing lacks any of the 4320 possible
+contacts, the translates of that site have positive lower
+number density. Each such translate contributes at least
+$1/4320$ to the sum of deficits when included. Hence equality
+requires every site to have all the contacts. In a component
+all contacts are necessarily in its model. Since the contacts
+generate the lattice, the component then fills its model,
+and \Lem{radius} leaves no room for any additional sites.
+\end{proof}
+
+The finite bound also has a consequence for arbitrary subsets
+of sites in an ambient packing. A subset admitting the partition
+in Theorem~\ref{pieces} or Corollary~\ref{density} has upper
+number density at most $1/16$, irrespective of the other sites.
+The finite result additionally bounds its total contact
+deficit in any window using the enlarged volume.
+\newpage
+\section{Arithmetic and independent checks}
+
+Write $V_d=\pi^{d/2}/\Gamma(1+d/2)$ and let $a_s$ be the
+number of model sites at squared distance $s$ from zero.
+For $s=4,6,8,10$ these counts are
+$4320,61440,522720,2211840$.
+They follow by summing the coefficient of $x^{2s}t^0$, with
+$t^4=1$, in
+\[
+ P_0^{16}+30P_0^8P_1^8+P_1^{16},\qquad
+ P_b=\sum_{\substack{|j|\le4\\ j\equiv b\bmod 2}} x^{j^2}t^j .
+\]
+Larger squared lengths give zero overlap in the needed range.
+For $s<4u$, let $x=1-s/(4u)$ and set
+\[
+ I(u,s)=2V_{15}u^8\int_{\sqrt{1-x}}^1(1-t^2)^{15/2}\,dt
+       =2V_{15}u^8\sum_{k\ge0}
+       \frac{\binom{2k}k x^{k+17/2}}{4^k(2k+17)} .
+\]
+Use zero otherwise. This is the volume common to two balls of
+radius $\sqrt u$ at squared separation $s$, obtained by slicing
+at right angles to the line of centers. Integration over $Q$
+and summing translates gives
+\[
+ m(u)=V_{16}u^8/16,\quad f(u)=\sum_s a_s I(u,s)/16,\quad
+                       f_6(u)=a_6 I(u,6)/16 .
+\]
+Use a lower bound for $m$ and upper bounds for the other two.
+In the series, $x\le2/3$. Terms from $k=96$ on are bounded
+above in total by $x^{96+17/2}/((2\cdot96+17)(1-x))$.
+
+The file \code{check.py} evaluates these bounds using rational
+arithmetic. Square roots are rounded upwards with error at most
+$10^{-30}$ and $\pi$ is enclosed by Machin's formula. The cost
+rounding uses the same upper bounds for $\sqrt u$ and $\sqrt3$
+in \eqref{coeff}, increasing the second candidate. The resulting
+rounded costs suffice even if a ceiling is overestimated,
+since the argument only needs nondecreasing upper bounds.
+The log prints the integer and upper bound in \eqref{empty}
+at each step. It gives $J>7.1313$, $K<1.3331$,
+$W\le5.200031727$ and $J-K-W>0.59835$.
+
+The separate \code{audit.py} uses the other coordinate frame
+of \cite{contacts}, interval arithmetic and the integral
+of $\sin^{16}$ by reduction in steps of two. It checks all
+costs and obtains $J-K-W$ between $0.5983594$ and $0.5983595$.
+The stated result uses only $0.59$.
+
+\small
+\begin{thebibliography}{3}
+\bibitem{smaller}\emph{A smaller Voronoi cell in dimension 16}, \code{../localcell.pdf}.
+\bibitem{insert}\emph{The sharp insertion radius}, \code{../insert/insert.pdf}.
+\bibitem{contacts}\emph{Eight missing contacts}, \code{../contacts/contacts.pdf}.
+\end{thebibliography}
+\end{document}

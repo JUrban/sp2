@@ -1,8 +1,8 @@
-"""Sampled two- and four-center moment relaxation without a distance cutoff. No proof."""
+"""Sampled two- and four-center moment relaxation for two short shells. No proof."""
 
 import numpy as np
 from itertools import permutations, product, combinations, combinations_with_replacement
-from math import sqrt, pi
+from math import sqrt
 from functools import lru_cache
 import sys
 import cvxpy as cp
@@ -45,6 +45,8 @@ def tetra(main=2, mesh=2, k=20, h=10, beta=41.599, extra=1, pr=0):
     assert cut in (4, 10)
     diff = [u / mesh for u in range(cut * mesh, 4 * max(short) * mesh + 1)]
     distances = sorted(set([4, 6, 8] + diff))
+    if os.getenv("SUB"):
+        distances = [float(j) for j in os.environ["SUB"].split(",")]
     triangles = {}
     tscale = []
     for a, b in combinations_with_replacement(short, 2):
@@ -61,6 +63,12 @@ def tetra(main=2, mesh=2, k=20, h=10, beta=41.599, extra=1, pr=0):
     T = cp.Variable(len(triangles), nonneg=True)
     Y = cp.multiply(np.array(tscale), T)
     C = []
+    save = os.environ.get("SAVE")
+    if save:
+        assert mesh == 1 and main == 2 and h >= 0 and extra >= 3 and cut == 4
+    eps = float(os.getenv("GAP", "2e-5")) if save else 0
+    cutoff = float(os.getenv("ANGLE", ".95")) if save else 2
+    bad = set()
 
     links = []
     for i, a in enumerate(short):
@@ -72,7 +80,7 @@ def tetra(main=2, mesh=2, k=20, h=10, beta=41.599, extra=1, pr=0):
                 u = prod2(a, b, c)
                 idx = triangles[l]
                 if c == 4 * a and a == b:
-                    C.append(Y[idx] / sizes[a] <= fx[i])
+                    C.append(T[idx] == 0 if save else Y[idx] / sizes[a] <= fx[i])
                 links.append((i * main + j, idx, u, 1 / sqrt(sizes[a] * sizes[b])))
     ii, jj, x, scale = map(np.array, zip(*links))
     Z = gang(x, k, 16)
@@ -83,7 +91,7 @@ def tetra(main=2, mesh=2, k=20, h=10, beta=41.599, extra=1, pr=0):
             R = cp.multiply(1 / np.sqrt(np.outer(W, W)), R)
             v = cp.reshape(fx, (main, 1), order="C")
             R = cp.bmat([[np.ones((1, 1)), v.T], [v, R]])
-        C.append(R >> 0)
+        C.append(R >> (eps * np.eye(R.shape[0]) if save else 0))
     quads = {}
     qscale = []
     marks = []
@@ -97,6 +105,8 @@ def tetra(main=2, mesh=2, k=20, h=10, beta=41.599, extra=1, pr=0):
             out += [(4, f) for f in distances if f not in short and f < 16]
             if extra >= 3:
                 out += [(f, 4) for f in distances if f not in short and f < 16]
+        if extra >= 4 and a in short:
+            out = [(b, c) for b in distances for c in distances if b in short or c in short]
         for b, c in out:
             t = tri(a, b, c)
             if t not in triangles:
@@ -118,7 +128,15 @@ def tetra(main=2, mesh=2, k=20, h=10, beta=41.599, extra=1, pr=0):
                     distances
                     if max(b, c, d, e) <= max(short) or (b == 4 and d == 4 or c == 4 and e == 4)
                     else distances
-                    + [v for v in (i / mesh for i in range(4 * max(short) * mesh + 1, 40 * mesh))]
+                    + [
+                        v
+                        for v in (
+                            i / mesh
+                            for i in range(
+                                4 * max(short) * mesh + 1, int(os.getenv("TS", "40")) * mesh
+                            )
+                        )
+                    ]
                 )
                 for f in tail:
                     h0 = (b + d - f - 2 * x * y) / (2 * sqrt(s * t))
@@ -133,6 +151,8 @@ def tetra(main=2, mesh=2, k=20, h=10, beta=41.599, extra=1, pr=0):
                         if f > max(short):
                             sc /= 2 * mesh
                         qscale.append(max(0.01 * v, sc))
+                    if abs(h0) > cutoff:
+                        bad.add(quads[l])
                     marks1.append((i * m + j, quads[l], h0, 1 / sqrt(tscale[ti] * tscale[tj])))
         if marks1:
             marks.append((a, types, np.array(sizes0), marks1))
@@ -140,6 +160,23 @@ def tetra(main=2, mesh=2, k=20, h=10, beta=41.599, extra=1, pr=0):
     if quads:
         Q = cp.Variable(len(quads), nonneg=True)
         U = cp.multiply(np.array(qscale), Q)
+        print("Forbidden quads", len(bad))
+        for u, l in quads.items():
+            if not save:
+                break
+            for i, j, r in ((0, 1, 3), (0, 2, 4), (1, 2, 5), (3, 4, 5)):
+                if tuple(sorted((u[i], u[j], u[r]))) in [(4, 4, 16), (6, 6, 24)]:
+                    bad.add(l)
+        if os.getenv("SUB"):
+            for u, qi in quads.items():
+                for i, j, r in ((0, 1, 3), (0, 2, 4), (1, 2, 5), (3, 4, 5)):
+                    if (
+                        sum(u[z] in short for z in (i, j, r)) >= 2
+                        and tuple(sorted((u[i], u[j], u[r]))) not in triangles
+                    ):
+                        bad.add(qi)
+        if bad:
+            C.append(Q[list(bad)] == 0)
         for a, types, sa, marks1 in marks:
             m = len(types)
             ti = [c[4] for c in types]
@@ -157,13 +194,47 @@ def tetra(main=2, mesh=2, k=20, h=10, beta=41.599, extra=1, pr=0):
                         r = cp.bmat(
                             [[cp.reshape(fx[short.index(a)], (1, 1), order="C"), v.T], [v, r]]
                         )
-                C.append(r >> 0)
+                if extra >= 3 and os.environ.get("SPLIT"):
+                    vecs = [(u[0], u[1]) for u in types]
+                    if not j and a in short:
+                        vecs = [(-1, -1)] + vecs
+                    for sign in [1, -1]:
+                        left, right, coeff = [], [], []
+                        for l, (v, w) in enumerate(vecs):
+                            if v > w or (v == w and sign < 0):
+                                continue
+                            k1 = vecs.index((w, v))
+                            if l != k1:
+                                left.append(l)
+                                right.append(k1)
+                                coeff.append(1 / sqrt(2))
+                            else:
+                                left.append(l)
+                                right.append(k1)
+                                coeff.append(0.5)
+                        if left:
+                            M = len(left)
+                            Uproj = sparse.csr_matrix(
+                                (
+                                    np.r_[coeff, sign * np.array(coeff)],
+                                    (np.tile(range(M), 2), left + right),
+                                ),
+                                shape=(M, len(vecs)),
+                            )
+                            C.append(Uproj @ r @ Uproj.T >> (eps * np.eye(M)))
+                else:
+                    C.append(r >> (eps * np.eye(r.shape[0]) if save else 0))
     if beta == -1:
         obj = fx[0]
     elif beta == -2:
         obj = fx[1]
     else:
         obj = (beta * X[0] + X[1]) / (beta * 4320 + 61440)
+    if beta == -3:
+        obj = cp.minimum(fx[0], fx[1])
+    if beta == -4:
+        C.append(fx[1] >= 1)
+        obj = fx[0]
     p = cp.Problem(cp.Maximize(obj), C)
     val = p.solve(
         solver="CLARABEL",
@@ -196,6 +267,30 @@ def tetra(main=2, mesh=2, k=20, h=10, beta=41.599, extra=1, pr=0):
         min(v.value.min() for v in p.variables()),
     )
     # Examine only non-vanishing mass in the objective shells.
+    if save and val and val > 0:
+        import json
+
+        base = 10**7
+
+        def encode(weights, variables, exclude):
+            result = []
+            for u, i in variables.items():
+                if i in exclude:
+                    continue
+                assert all(int(x) == x for x in u)
+                w = round(float(weights[i]) * base)
+                if w > 0:
+                    result.append(list(map(int, u)) + [w])
+            return result
+
+        zeros = {j for u, j in triangles.items() if u in [(4, 4, 16), (6, 6, 24)]}
+        d = dict(
+            base=base,
+            X=[int(round(x * base)) for x in X.value],
+            T=encode(Y.value, triangles, zeros),
+            Q=encode(U.value, quads, bad),
+        )
+        Path(save).write_text(json.dumps(d, separators=(",", ":")) + "\n")
     if pr:
         for (a, b, c), i in triangles.items():
             v = Y.value[i]

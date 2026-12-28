@@ -4,6 +4,10 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[An obstruction to sharpness of four-center tests](edge/barrier/barrier.pdf)** · [Equations, computations and replays](edge/README.md). Even with all harmonic degrees, the tested inequalities admit 1.347988 times a weighted reference count. A single rational array exceeds the reference for every nonzero choice of nonnegative weights on the first two shells.
+
+**[Sharp size for twenty three-block partitions](blocks/blocks.pdf)** · [Source and checks](blocks/README.md). With periods $2\mathbb Z^{16}$ and half steps by coordinate block, all triples of block sizes except $(4,4,8)$ have the sharp bound of 4096 points. Equality forces all squared distances even.
+
 **[An unrestricted bound of 0.022428351631302](flat/README.md)** · The weighted shared-neighbor count is at most 30 on both sides of a right angle. The [primary](flat/verify.log), [integer](flat/crosscheck.log) and radial checks passed. The volume bound at radius $\sqrt3$ is greater than 10.4925366418023 per center.
 
 **[How often can two regular simplices share a facet?](simplex/simplex.pdf)** · [Proof and tests](simplex/README.md). The number of long edges with sixteen shared near contacts obeys an inequality involving only pairs and triangles, with explicit costs for exceptions.

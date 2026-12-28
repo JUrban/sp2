@@ -5,6 +5,8 @@ from kernel import L, P, ROOT, UNIT, at, coeffs, leaves
 
 SCALE = 10**6
 TOP = 1414214
+CUTOFF = Q(0)
+START = 0
 
 
 def add(p, q):
@@ -41,7 +43,9 @@ def segments(n, a, b):
     if n == 4:
         # Only the closer point can count. For u>b/2 the deficit t(2u-t)
         # is strictly positive even with a=0, allowing p(0) as a lower bound.
-        cut = b / 2
+        if CUTOFF and not a:
+            return [(Q(0), hi, [])]
+        cut = b / 2 + (CUTOFF / (2 * a) if a else 0)
         if cut >= hi:
             return [(Q(0), hi, [])]
         return [(Q(0), cut, []), (cut, hi, [(-a * b, 2 * a)])]
@@ -50,19 +54,19 @@ def segments(n, a, b):
     terms = [(2 - b * b, 2 * a), (2 - b * b, -2 * b)]
     cuts = [Q(0), hi]
     for c, d in terms:
-        if d and 0 < -c / d < hi:
-            cuts.append(-c / d)
+        if d and 0 < (CUTOFF - c) / d < hi:
+            cuts.append((CUTOFF - c) / d)
     cuts.sort()
     out = []
     for lo, hi in zip(cuts, cuts[1:]):
         if lo < hi:
-            out.append((lo, hi, [(c, d) for c, d in terms if c + d * (lo + hi) / 2 > 0]))
+            out.append((lo, hi, [(c, d) for c, d in terms if c + d * (lo + hi) / 2 > CUTOFF]))
     return out
 
 
 def bounds(who, a, b, coefs):
     if who == "B":
-        assert len(coefs) == 4
+        assert len(coefs) == 4 and 4 - b * b > CUTOFF
         return [10 * at(P, 4 - b * b) + sum(u * v for u, v in zip(coefs, [2160, 540, 360, 360]))]
     assert who == "V" and len(coefs) == 7
     return [
@@ -90,10 +94,16 @@ def check(who, a, b, poly):
             total += leaves(coeffs(g, lo, hi))
             for u in [lo, hi]:
                 if n == 4:
-                    y = at(P, a * (2 * u - b)) if 2 * u > b else 0
+                    y = (
+                        at(P, a * (2 * u - b))
+                        if (a * (2 * u - b) > CUTOFF or (not CUTOFF and 2 * u > b))
+                        else 0
+                    )
                 else:
                     y = sum(
-                        at(P, z) for z in [2 - b * b + 2 * a * u, 2 - b * b - 2 * b * u] if z > 0
+                        at(P, z)
+                        for z in [2 - b * b + 2 * a * u, 2 - b * b - 2 * b * u]
+                        if z > CUTOFF
                     )
                 assert at(c, u) + 10 * y >= 0
     return total, min(vals)
@@ -102,7 +112,7 @@ def check(who, a, b, poly):
 def main():
     assert 2 * SCALE**2 < TOP**2
     for typ in ("B", "V"):
-        t = 0
+        t = START if typ == "B" else 0
         count = total = 0
         low = 2 * max(UNIT, L)
         for row in (ROOT / "moments.txt").read_text().splitlines():

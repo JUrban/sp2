@@ -4,6 +4,7 @@ import numpy as np
 from scipy.optimize import linprog
 from weight import check, TOP, SCALE, Q, P, segments, bounds, UNIT, at
 from math import floor
+import weight
 
 MINIMUM = 0.9802
 PENALTIES = (250, 1000, 4000, 16000, 64000)
@@ -43,7 +44,7 @@ def fit(who, l, r):
                     f = sum(
                         np.polynomial.polynomial.polyval(z, np.array(P, float)) * 1e-9
                         for z in [v + 2 * float(a) * u, v - 2 * float(b) * u]
-                        if z > 1e-12
+                        if z > float(weight.CUTOFF) + 1e-12
                     )
                 else:
                     f = (
@@ -51,7 +52,11 @@ def fit(who, l, r):
                             float(a) * (2 * u - float(b)), np.array(P, float)
                         )
                         * 1e-9
-                        if 2 * u - float(b) > 1e-12
+                        if (
+                            2 * u - float(b) > 1e-12
+                            if not weight.CUTOFF
+                            else float(a) * (2 * u - float(b)) > float(weight.CUTOFF) + 1e-12
+                        )
                         else 0.0
                     )
                 t = np.zeros((1, N + 1))

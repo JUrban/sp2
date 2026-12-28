@@ -221,7 +221,8 @@ struct Test{
     vector<vector<Z>> H;
     vector<Table> P;
     long long count=0,split=0,coarse=0,mono=0,depth=0;
-    int mode;
+    int mode,part=0,total=1;
+    int roots=0;
     double start=clock()/double(CLOCKS_PER_SEC);
     Test(Source &src,int which):T(src.real()),cap(src.real()),eps(src.real()),mode(which){
         Rmax=sqrt_i(T);capmax=sqrt_i(cap);D=Rmax-I(1);
@@ -372,6 +373,10 @@ struct Test{
         return v+coupon(r,s,r+s-2*R*S*t,rad);
     }
     void visit(Box b,int level){
+        // Each worker repeats exactly the levels above this cut. All
+        // decisions depend only on integer data at the node. Enumeration
+        // up to the cut is thus independent of the worker number.
+        if(level==12 && (roots++)%total!=part)return;
         ++count;if(count%100000==0)progress();
         if(level>depth)depth=level;
         Box rad;
@@ -415,15 +420,21 @@ struct Test{
         for(int i=0;i<M;i++)for(int j=mode?i:0;j<M;j++)
             for(int k=0;k<M;k++)visit({at(i),at(j),at(k)},0);
         progress();
-        printf("Integer case %d PASS\n",mode);
+        if(total==1)printf("Integer case %d PASS\n",mode);
+        else printf("Integer case %d part %d of %d PASS across %d roots\n",mode,part,total,roots);
     }
 };
 }
 int main(int argc,char **argv){
     try{
-        check(argc==3);
+        check(argc==3||argc==5);
         int domain=atoi(argv[2]);check(domain==0||domain==1);
-        Source input(argv[1]);Test test(input,domain);test.run();
+        Source input(argv[1]);Test test(input,domain);
+        if(argc==5){
+            test.part=atoi(argv[3]);test.total=atoi(argv[4]);
+            check(test.part>=0 && test.part<test.total && test.total<=64);
+        }
+        test.run();
     }catch(const exception &e){fprintf(stderr,"FAIL %s\n",e.what());return 2;}
     catch(...){fprintf(stderr,"FAIL range\n");return 2;}
 }

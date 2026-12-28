@@ -3,6 +3,8 @@ Exact construction of tensor Taylor tables for the box checker.
 """
 
 from pathlib import Path
+import argparse
+from concurrent.futures import ThreadPoolExecutor
 import struct, sys, json, subprocess, hashlib
 from math import comb, factorial as fac
 from tempfile import TemporaryDirectory
@@ -168,7 +170,8 @@ def emit(out, docs):
             print("Table", flag, "row", i, "size", n, m, "largest", large / U, flush=True)
 
 
-def run(name):
+def run(name, jobs=1):
+    need(1 <= jobs <= 64)
     data = Path(name).read_bytes()
     print("Input", hashlib.sha256(data).hexdigest(), flush=True)
     obj = json.loads(data)
@@ -215,17 +218,33 @@ def run(name):
         subprocess.run(
             ["c++", "-std=c++20", "-O3", *flags, here / "integer.cc", "-o", exe], check=True
         )
-        for test in (0, 1):
-            with subprocess.Popen(
-                [exe, coeff, str(test)], text=True, stdout=subprocess.PIPE
-            ) as runner:
+        def part(n):
+            cmd = [exe, coeff, str(test), str(n), str(jobs)]
+            with subprocess.Popen(cmd, text=True, stdout=subprocess.PIPE) as runner:
                 last = None
                 for line in runner.stdout:
                     print(line, end="", flush=True)
                     last = line
-                need(runner.wait() == 0 and last == "Integer case %d PASS\n" % test)
+                need(runner.wait() == 0 and last is not None)
+                if jobs == 1:
+                    need(last == "Integer case %d PASS\n" % test)
+                    return 0
+                total = int(last.split()[-2])
+                need(last == f"Integer case {test} part {n} of {jobs} PASS across {total} roots\n")
+                return total
+
+        for test in (0, 1):
+            with ThreadPoolExecutor(max_workers=jobs) as pool:
+                totals = list(pool.map(part, range(jobs)))
+            need(len(totals) == jobs and len(set(totals)) == 1)
+            if jobs > 1:
+                print(f"Integer case {test} PASS", flush=True)
     print("CROSS PASS 16D density <", obj["claim"])
 
 
 if __name__ == "__main__":
-    run(sys.argv[1] if len(sys.argv) > 1 else here / "weighted9" / "claim.json")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("input", type=Path, nargs="?", default=here / "weighted9" / "claim.json")
+    parser.add_argument("--jobs", type=int, default=1)
+    args = parser.parse_args()
+    run(args.input, args.jobs)

@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 05:13 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 05:45 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Near-term work.** Check [the centered interval method](center/axis/criterion.md) in Section 4 first. The most useful immediate result would move a proved endpoint, with exact comparisons and verifiers. In parallel think about a way to control the intermediate displacements.
+**Near-term work.** [Distant pairs](distant/README.md) shows that the directions and distances needing tests can be extremely sparse. What can one deduce with a small proportion of violations? Test a joint limit of two high-density patches with constrained cross distances, recording the linear and quadratic phases. Determine what survives when the translation varies faster than local convergence. Can we conclude that the violating pairs have positive density among all pairs?
 
 The [relative displacement theorem](roots/roots.pdf) needs labels, and the [perturbation theorem](korn/korn.pdf) needs a correspondence with the contacts of a model. The [four-step grid](quarter/quarter.pdf) needs fewer labels but still a discretization. In the next stage return to arbitrary center measures. Keep track of which statements require the statistics of actual point configurations. Two-point positivity alone has a known gap. Test new inequalities first on the extremal examples, sparse finite configurations and the numerical optimizers of weaker bounds.
 
@@ -56,7 +56,7 @@ The [relative displacement theorem](roots/roots.pdf) needs labels, and the [pert
 
 ## 4. Can the two-translate case be closed?
 
-For $L\cup(t+L)$ the outstanding interval in $\operatorname{dist}(2t,L)^2/4$ is $(0.003364,0.80865)$. Read the [centering experiment](center/README.md), [lower endpoint](../solo16/sparse/README.md) and [upper endpoint](../solo16/translates/allowance/README.md). The odd vectors close to the minimum lie in a thin strip, the even and odd populations have separate capacities, and differences of nearby odd vectors are even. A useful next test would couple these three facts. This case is a test of methods for periodic packings and does not settle general optimality.
+For $L\cup(t+L)$ the outstanding interval in $\operatorname{dist}(2t,L)^2/4$ is $(0.0068,0.80865)$. Read the [centering experiment](center/README.md), [lower endpoint](center/axis/README.md) and [upper endpoint](../solo16/translates/allowance/README.md). The odd vectors close to the minimum lie in a thin strip, the even and odd populations have separate capacities, and differences of nearby odd vectors are even. A useful next test would couple these three facts. This case is a test of methods for periodic packings and does not settle general optimality.
 
 ## Proof review
 

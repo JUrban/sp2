@@ -19,14 +19,17 @@ def run(name, jobs=1):
     print("Input", hashlib.sha256(data).hexdigest(), flush=True)
     obj = json.loads(data)
     proof = ucore.Proof(obj)
-    ucore.need(obj.get("shares") in (None, "integer", "weighted"))
+    ucore.need(obj.get("shares") in (None, "integer", "weighted", "obtuse"))
     flags = []
-    if obj.get("shares") in ("integer", "weighted"):
+    if obj.get("shares") in ("integer", "weighted", "obtuse"):
         ucore.need(ucore.Q(obj["e"]) <= ucore.Q(1, 100))
         print("Integer shares and midpoint inequality", flush=True)
         flags = ["-DINTEGER_SHARES"]
-        if obj["shares"] == "weighted":
+        if obj["shares"] in ("weighted", "obtuse"):
             ucore.need(ucore.Q(obj["T"]) >= ucore.Q(8, 5))
+            if obj["shares"] == "obtuse":
+                flags.append("-DOBTUSE_SHARES")
+                print("Obtuse projection and integer taper", flush=True)
             flags.append("-DWEIGHTED_SHARES")
             print("Weighted spherical correction", flush=True)
     with TemporaryDirectory() as tmp:

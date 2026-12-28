@@ -47,6 +47,17 @@ struct Clear{
             I base=I(32)*(D-eps)-I(31)/I(m+1);
             v=vmax(v,-vmax(-base,-(I(1)/I(m))));
         }
+#ifdef OBTUSE_SHARES
+        v=vmax(v,-vmax(-(I(8)*(D-I(eps)-square(I(eps)))),-I(1)/I(16)));
+        int n0=0;
+        for(int slope:{112,64,40,28,21,16,13,11,9,8,7,6,6,5,5}){
+            ++n0;
+            I p=I(1)/I(n0+1),q=I(slope);
+            I value=p+q*(D-p)-I(n0+1)*square(q*I(eps)*I(.5));
+            if(n0>9)value=vmax(value,I(32)*(D-I(eps))-I(31)*p);
+            v=vmax(v,-vmax(-value,-(I(1)/I(n0))));
+        }
+#endif
 #ifdef WEIGHTED_SHARES
         for(int i:{33,40,50,60,75,100,125,150}){
             I b=I(i)/I(100),b2=square(b);
@@ -91,6 +102,17 @@ struct Clear{
             J base=J(32)*(D-eps)-J(31)/J(m+1);
             v=vmax(v,-vmax(-base,-(J(1)/J(m))));
         }
+#ifdef OBTUSE_SHARES
+        v=vmax(v,-vmax(-(J(8)*(D-J(eps)-square(J(eps)))),-J(1)/J(16)));
+        int n0=0;
+        for(int slope:{112,64,40,28,21,16,13,11,9,8,7,6,6,5,5}){
+            ++n0;
+            J p=J(1)/J(n0+1),q=J(slope);
+            J value=p+q*(D-p)-J(n0+1)*square(q*J(eps)*J(.5));
+            if(n0>9)value=vmax(value,J(32)*(D-J(eps))-J(31)*p);
+            v=vmax(v,-vmax(-value,-(J(1)/J(n0))));
+        }
+#endif
 #ifdef WEIGHTED_SHARES
         for(int i:{33,40,50,60,75,100,125,150}){
             J b=J(i)/J(100),b2=square(b);

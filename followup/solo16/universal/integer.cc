@@ -268,6 +268,20 @@ struct Test{
             J ramp=32*(deficit-J(eps))-J(31)/(n+1);
             A=larger(A,-larger(-ramp,J(-1)/n));
         }
+#ifdef OBTUSE_SHARES
+        J rise=8*(deficit-J(eps)*(1+J(eps)));
+        A=larger(A,-larger(J(-1)/16,-rise));
+        constexpr int slopes[]={0,112,64,40,28,21,16,13,11,9,8,7,6,6,5,5};
+        for(int i=1;i<=15;i++){
+            int q=slopes[i];
+            J a=q*deficit+J(1-q)/(i+1)-sq(J(eps))*q*q*(i+1)/4;
+            A=larger(A,-larger(J(-1)/i,-a));
+            if(i>=10){
+                J b=32*(deficit-J(eps))-J(31)/(i+1);
+                A=larger(A,-larger(J(-1)/i,-b));
+            }
+        }
+#endif
 #ifdef WEIGHTED_SHARES
         for(int t:{33,40,50,60,75,100,125,150}){
             J b=J(t)/100;

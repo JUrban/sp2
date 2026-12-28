@@ -4,7 +4,9 @@
 
 Assume separation two and periods $2\mathbb Z^{16}$. Fix a partition into four blocks. Up to one common translation, each block of each site is either integral or integral plus one half in all coordinates. This choice may vary from one site to another.
 
-**Result.** For **27 of 34** unordered partitions into four blocks, including $(4,4,4,4)$, the largest number of words in a period cell is 4096. The maximal density is $\pi^8/(16\cdot8!)$. At equality all squared distances are even. The two arguments leave $(1,3,4,8)$, $(1,3,5,7)$, $(1,4,4,7)$, $(2,2,4,8)$, $(2,2,6,6)$, $(2,4,4,6)$ and $(3,4,4,5)$ open. General packings and the full half-step grid remain open. The papers are research drafts for review.
+**Update.** The [remaining seven cases](../mixed/README.md) have since been settled, completing the four-block theorem.
+
+**Result here.** For **27 of 34** unordered partitions into four blocks, including $(4,4,4,4)$, the largest number of words in a period cell is 4096. The maximal density is $\pi^8/(16\cdot8!)$. At equality all squared distances are even. The two arguments leave $(1,3,4,8)$, $(1,3,5,7)$, $(1,4,4,7)$, $(2,2,4,8)$, $(2,2,6,6)$, $(2,4,4,6)$ and $(3,4,4,5)$ open. General packings and the full half-step grid remain open. The papers are research drafts for review.
 
 * **Four equal blocks.** The pair program gives about 4331.84. A three-point test indexed by small tableaux limits the mean number of odd costs to 0.385 at 4096 sites. Isolated words in the graph of odd costs then determine a totally singular binary space. A separate pair calculation covers 3,600 subspaces. This uses the method and one-block definitions from the [three-block paper](../last/last.pdf).
 * **Twenty-six unequal partitions.** Pair functions suffice for the count. Two exceptional changes of sector are ruled out by puncturing. For $(2,2,2,10)$ a separate equality argument uses Fourier support in a binary ten-cube to recover parity from a local neighbor rule. This uses the [earlier results on three blocks](../README.md).

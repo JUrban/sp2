@@ -183,8 +183,8 @@ def main():
     g, w = build(data["g"], 3)
     print("matrix sizes", *[list(map(len, data[k])) for k in ["f", "g"]])
     assert data["g"][0][0][0] <= den
-    assert (data["lower"] - 200) * den > data["f"][0][0][0]
-    print("insertion cost exceeds 200")
+    assert (10 * data["lower"] - 2007) * den > 10 * data["f"][0][0][0]
+    print("insertion cost exceeds 200.7")
     degF, degG = max(i + 2 * j + k for i, j, k in f), max(i + 2 * j + k for i, j, k in g)
     assert max(i for i, j, k in h) <= degF and max(i for i, j, k in w) <= degG
     deg = max(degF, degG)

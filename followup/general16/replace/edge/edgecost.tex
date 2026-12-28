@@ -1,0 +1,442 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Contact counts for changes of Barnes-Wall},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CHANGES AND CONTACTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\Dplus}{D_{16}^+}
+\newcommand{\Epair}{E_8\oplus E_8}
+\newcommand{\pair}{\mathcal A}
+\newcommand{\sph}{\mathcal Z}
+\newcommand{\size}{\#}
+\newcommand{\close}{\mathcal N}
+\newcommand{\cost}{\gamma}
+\newcommand{\Rpl}{\cite{change}}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries How many deleted balls must touch?\par}
+\medskip
+{\sffamily\large\color{leaf}A comparison with Barnes--Wall that allows changes of any size\par}
+\bigskip
+
+\noindent
+To insert balls at genuinely new positions in the Barnes--Wall
+packing, one must remove some of the original balls. We show that
+the removed balls must include more than a hundred touching pairs
+per insertion, however large the change. The pairs are counted
+once over the whole change. We also obtain a bound when balls
+other than those removed can move a little.
+
+\section{Results}
+
+A packing in this paper consists of centers of unit balls in
+$\R^{16}$. Fix a reference packing $X$ of number density $1/16$
+that is periodic and contained, up to isometry, in $\Dplus$ or
+$\Epair$. As usual $D_j^+$ consists of the integer vectors of
+even coordinate sum and their translate by $\tfrac12\ones$, and
+$E_8=D_8^+$. These references include Barnes--Wall and nonlattice
+examples \Rpl. The other packing $Y$ is arbitrary.
+
+Write $\pair(D)$ for the number of \emph{ordered} pairs of
+distinct sites of $D$ at distance two. We use the constant
+$\cost=200.7$.
+
+\begin{theorem}\label{cost}
+Suppose $E$ is a finite packing disjoint from $X$. Set
+\[
+        D=\{d\in X:\dist(d,E)<2\}.
+\]
+Then $\pair(D)\ge\cost|E|$.
+Moreover if $\dist(x,X)\ge1/2$ for all $x\in E$, this holds even
+with the smaller set
+\[
+        D=\{d\in X:\dist(d,E)^2<4-1/40\}.
+\]
+\end{theorem}
+
+One can enlarge $D$ in the conclusion. For $\eta\ge0$ put
+$D_\eta=\{d\in X:\dist(d,Y)>\eta\}$. In particular
+$D_0=X\setminus Y$. Use $B_R$ for a ball of radius $R$, with
+enlargements taken about the same center.
+
+\begin{cor}\label{exact}
+For each $R>0$,
+\[
+ \#(Y\cap B_R)
+ \le \#(X\cap B_R)-\#(D_0\cap B_R)+\frac{\pair(D_0\cap B_{R+2})}{\cost}.
+\]
+Thus upper number density is at most $1/16$ if the mean degree
+within the deleted sites is at most $\cost$ asymptotically.
+\end{cor}
+
+\noindent
+Indeed apply Theorem~\ref{cost} to $(Y\setminus X)\cap B_R$.
+Every conflict is a deletion. For the density conclusion it suffices
+that $\pair(D_0\cap B_R)\le \cost\#(D_0\cap B_R)+o(R^{16})$.
+The number of reference sites in a fixed-width boundary layer is
+$O(R^{15})$ and each has 4320 contacts.
+
+\newpage
+\section{Moving the retained sites}
+
+The short-radius statement gives a second sufficient condition
+that allows small displacements. First, for any $Y$ we have
+\begin{equation}\label{moving}
+  \#(Y\cap B_R)\le
+   \#((X\setminus D_{1/2})\cap B_{R+1/2})+
+   \frac{\pair(D_{0.006}\cap B_{R+2})}{\cost}.
+\end{equation}
+Sites of $Y$ at distance at most $1/2$ from $X$ match injectively
+into $X\setminus D_{1/2}$. The others have all short-radius
+conflicts in $D_{0.006}$, since $\sqrt{4-1/40}+0.006<2$.
+This proves~\eqref{moving}.
+
+\begin{cor}\label{motion}
+Suppose that, among the reference sites with no point of $Y$
+within $0.001$, each has at most 200 neighbors at distance two
+in that same set. Then $Y$ has upper ball density at most
+$\pi^8/(16\cdot8!)$.
+More precisely
+\[
+ \#(Y\cap B_R)\le\#(X\cap B_{R+2})-
+       \frac{7}{2007}\#(D_{1/2}\cap B_{R+2}).
+\]
+\end{cor}
+
+\begin{proof}
+We claim that $D_{0.006}=D_{1/2}$. Otherwise take a site
+$d$ of $X$ with nearest $Y$ site $d+te$, where $|e|=1$ and
+$0.006<t\le1/2$. For a contact vector $v$ at $d$ satisfying
+$v\cdot e/2>0.17$,
+\[
+   |te-v|^2=4+t^2-2t\,v\cdot e < (2-0.001)^2.
+\]
+Indeed $t/4+0.001/t<0.17$ throughout the interval, by convexity
+and the two endpoint values. Moreover $|te-v|\ge1.5$.
+Thus $d+v\in D_{0.001}$ by separation.
+
+The reference contacts are an antipodal spherical $7$-design
+by \Rpl, Lemma~4. On their 2160 lines the random variable
+$z=(v\cdot e/2)^2$ has mean $1/16$ and second moment $1/96$.
+For $a=0.17^2$ the number of lines with $z>a$ is at least
+\[
+     2160\frac{(1/16-a)^2}{1/96-2a/16+a^2}>319
+\]
+by Cauchy--Schwarz on the positive part of $z-a$. Each such line
+has one qualifying sign, contradicting the degree assumption at
+$d$. The claim follows. Apply~\eqref{moving} and use degree at
+most 200 on $D_{1/2}$.
+\end{proof}
+
+No auxiliary bound on the number, displacement or orientation
+of the remaining inserted sites is assumed. The degree condition
+is local to missing sites of a single common reference. A large
+region completely cleared of reference sites would generally
+fail it.
+\newpage
+\section{One weight used twice}
+
+We use a function $\psi$ of squared distance to the midpoint of
+a deleted contact. It can take either sign. Let $S_x$ be the
+conflicts of $x$ in $X$, using the cutoff in the applicable part of
+Theorem~\ref{cost}. We will verify two properties.
+\begin{enumerate}
+\item For every finite packing $P$ in the closed ball of radius
+$\sqrt3$ about zero,
+\begin{equation}\label{high}
+                    \sum_{u\in P}\psi(|u|^2)\le1 .
+\end{equation}
+\item For each $x$ under consideration,
+\begin{equation}\label{low}
+ \sum_{\substack{d,d'\in S_x\\|d-d'|=2}}
+       \psi\left(\left|x-\frac{d+d'}2\right|^2\right)
+              \ \ge\cost .
+\end{equation}
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{cost} given these properties]
+Sum~\eqref{low} over $E$. Fix an ordered contact $d,d'$ in
+$D$ and sum only over those $x\in E$ for which $d,d'\in S_x$.
+Writing $s=|x-d|^2$ and $t=|x-d'|^2$, the squared distance to
+the midpoint is $(s+t)/2-1<3$. Thus the inner sum is at most
+one by~\eqref{high} translated to that midpoint. This proves
+the inequality with no error term.
+\end{proof}
+
+\paragraph{The amount of conflict weight at one site.}
+The next lemma uses the geometry proved in \Rpl, Sections~3--5,
+with different polynomial coefficients and two cutoffs. Let $p$
+have the following coefficients in ascending order divided by $10^9$,
+\begin{equation}\label{p}
+  (245616329,23,1057425494,2172620544,282019731,14,3,22981297).
+\end{equation}
+
+\begin{lemma}\label{weight}
+For either choice of $S_x$, with its respective hypothesis on $x$,
+\[
+                 \sum_{d\in S_x}p(4-|x-d|^2)\ge806 .
+\]
+\end{lemma}
+
+The remaining argument uses only this one scalar lower bound and
+the fact that between members of $S_x$ every nonzero squared
+distance is even and at least four. The insertions in~\eqref{high}
+need only ordinary separation. We give the matrix comparison
+first and the arithmetic for \Lem{weight} in \Sec{projection}.
+
+\newpage
+\section{Two positive semidefinite kernels}\label{matrices}
+
+In a ball of squared radius $R$, put $s=|u|^2$, $t=|v|^2$,
+$d=|u-v|^2$. Use zonal polynomials $Z_0=1$, $Z_1=w$,
+\[
+ Z_{j+1}=\frac{(2j+14)wZ_j-jyZ_{j-1}}{j+14},\qquad
+ w=\frac{s+t-d}{2R},\qquad y=\frac{st}{R^2}.
+\]
+Each gives a positive semidefinite kernel by the spherical harmonic
+addition formula. Indeed $Z_j$ is the normalized Gegenbauer
+polynomial of parameter seven at the cosine, multiplied by
+$(|u||v|/R)^j$. The polynomial form applies also at zero.
+
+For every degree $j$ choose a positive semidefinite matrix $A_j$,
+with just the first matrix written as
+\[
+             A_0=\begin{pmatrix} C & b^\top\\ b&B_0\end{pmatrix},
+ \qquad B_j=A_j\quad(j>0).
+\]
+Let $v_j(s)$ be the column of ordinary Chebyshev polynomials of
+the first kind at $2s/R-1$, starting with 1 and taking as many
+terms as the size of $B_j$. Define
+\begin{align}
+ K(s,t,d)&=\sum_{j} Z_j\,v_j(s)^\top B_j v_j(t),\label{K}\\
+ h(s)&=2b^\top v_0(s)-K(s,s,0).\label{h}
+\end{align}
+For any finite list of points in the ball, with squared norms
+$s_i$ and squared pair distances $d_{il}$, positivity gives
+\begin{equation}\label{master}
+       \sum_i h(s_i)\ \le C+\sum_{i\ne l}K(s_i,s_l,d_{il}).
+\end{equation}
+In degree zero apply $A_0$ to $(-1,\sum_i v_0(s_i))$. In the
+higher degrees use the tensor products of the zonal and radial
+kernels with coefficient one on each point. Adding the resulting
+nonnegative forms gives~\eqref{master}.
+
+\begin{lemma}\label{two}
+There are two such systems $(K_F,h_F,C_F)$ for $R=4$ and
+$(K_G,h_G,C_G)$ for $R=3$. They satisfy $C_G\le1$,
+$C_F<605.3$ and the following ball inequalities,
+\begin{align}
+ K_G(s,t,d)&\le0 &&(d\ge4),\label{upper}\\
+ h_F(s)&\ge p(4-s) &&(0\le s\le4),\label{radial}\\
+ K_F(s,t,4)&\le h_G((s+t)/2-1),\label{mixed}\\
+ K_F(s,t,d)&\le0 &&(d=6,8,10,12,14,16).\label{other}
+\end{align}
+Each inequality with two points is required only when the indicated
+squared lengths occur in its ball.
+\end{lemma}
+
+\newpage
+\begin{proof}[Proof of the two properties]
+Set $\psi=h_G$. Apply~\eqref{master} in the smaller ball using
+\eqref{upper} to get~\eqref{high}. In the larger ball take the list
+$d-x$ for $d\in S_x$. By \Lem{weight} and~\eqref{radial}, the left
+side of~\eqref{master} is at least 806. In the ordered sum on the
+right, use~\eqref{other} for noncontacts and~\eqref{mixed} for
+contacts. This gives~\eqref{low} since $806-C_F>200.7$.
+\end{proof}
+
+\section{Checking the matrix inequalities}\label{check}
+
+The file \code{factors.json} contains the entries of all $A_j$ as
+integers with a common denominator $10^{14}$. Keys \code{f} and
+\code{g} list matrices starting at degree zero. Their sizes are
+\[
+     F:\quad8,7,6,6,5,5,4,\qquad
+     G:\quad7,6,5,5,4,4,3,3.
+\]
+Use exact leading minors for positivity. We outline the polynomial
+tests in enough detail to specify the larger domains that are checked.
+
+Put $m=(s+t)/2$ and $z=(s-t)^2/4$. Each $K$ is polynomial
+in $m,z,d$ by symmetry. Its weighted degree with weights $1,2,1$
+is at most 13 for $F$ and 11 for $G$ by~\eqref{K}. For points
+in the ball the following bounds suffice,
+\[
+     d/4\le m\le R,\qquad 0\le z\le\min(m,R-m)^2 .
+\]
+We use the entire region defined by these bounds.
+Use $z=v\min(m,R-m)^2$, $0\le v\le1$. In~\eqref{upper} also
+put $d=4+4(m-1)w$ for $0\le w\le1$. Split the $m$ interval
+at $R/2$ if interior, then bisect each part. For~\eqref{upper}
+start at $m=1$ and also bisect the $w$ interval. For the univariate
+test~\eqref{radial} use the four unit intervals of $[0,4]$.
+
+Check nonnegative Bernstein coefficients of the margins, with
+degrees 13 in~\eqref{radial}, $(13,6)$ in $(m,v)$
+in~\eqref{mixed} and~\eqref{other}, and $(11,5,7)$
+in $(m,v,w)$ in~\eqref{upper}. A point interval can be checked
+as a constant in that variable. There are $56+1764+4608=6428$
+coefficients with repetitions.
+The primary checker expands in monomials and changes basis by
+integer binomial transforms. A second checker evaluates at
+rational parameters and interpolates each box with exact matrices.
+For the latter, Chebyshev factors at $m\pm\sqrt z$ are handled
+as conjugates. All coefficients in this check are strictly positive.
+\newpage
+\section{The projected inequalities}\label{projection}
+
+\begin{proof}[Proof of \Lem{weight}]
+Use the geometry of \Rpl, Lemmas~4--5 and equation~(4.1).
+Let $y$ be a nearest site of the ambient lattice to $x$ and
+$t=|x-y|\le\sqrt2$. If $t=0$ then $y$ is vacant and its 32
+occupied neighbors at squared distance two give $32p(2)>806$.
+Otherwise put $e=(x-y)/t$.
+
+Consider the following lists of opposite pairs $y\pm v$ in $X$.
+In case B, $y\in X$, use its contacts. In case V, $y\notin X$,
+use two lists. Write $s=|v|^2$, $u=|v\cdot e|$. The sums over
+pairs in the three lists are
+\[
+\begin{array}{cr|rrrr}
+    &s& 1&u^2&u^4&u^6\\\hline
+ B &4&2160&540&360&360\\
+ V &2&16&2&4\sigma&\text{unused}\\
+ V &4&1920&480&336-96\sigma&360-240\sigma .
+\end{array}
+\]
+Here $\sigma\in[1/16,1]$ is the sum of fourth powers of the
+coordinates of $e$ in the orthonormal frame of the second row.
+
+Write $\kappa=0$ or $1/40$ and $P(z)=p(z)$ for $z>\kappa$,
+zero otherwise. The contribution from a pair equals
+\[
+               P(4-s-t^2+2tu)+P(4-s-t^2-2tu).
+\]
+For $t\in[l,r]$, the choice of nearest site implies
+$0\le u\le\min(\rho_s,s/(2l))$, with $\rho_2=1.414214$,
+$\rho_4=2$ and no second constraint at $l=0$. Since $P$ is
+nondecreasing, lower bounds on the contribution are
+\begin{align*}
+ A_2(u)&=P(2-r^2+2lu)+P(2-r^2-2ru),\\
+ A_4(u)&=P(l(2u-r)).
+\end{align*}
+When $l=\kappa=0$, use $A_4(u)=p(0)$ for $2u>r$, since then
+$t(2u-t)>0$.
+
+For each row of the files specified overleaf check
+$Q_s(u^2)\le A_s(u)$ on the indicated interval for $u$.
+Split at the jumps, check polynomial differences by Bernstein
+subdivision, and check each endpoint separately, respecting the
+strict cutoff. Sum $Q_s$ by the table. In B add $p(4-r^2)$
+from $y$ itself. In V check the affine sum at $\sigma=1/16,1$.
+All other terms are nonnegative. Every resulting bound exceeds
+806 as recorded overleaf.
+\end{proof}
+\newpage
+\section{Reproducing the calculation}
+
+The files for this paper are in
+\href{https://github.com/JUrban/sp2/tree/research/solo16/followup/general16/replace/edge}{\code{followup/general16/replace/edge}}.
+Use \code{moments.txt} for $\kappa=0$ and \code{short/moments.txt}
+for $\kappa=1/40$. After the case letter, the two integers specify
+$l,r$ in units of $10^{-6}$. The remaining integers give polynomial
+coefficients in ascending order in units of $10^{-10}$. For B
+there are four coefficients of $Q_4$. For V there are three of
+$Q_2$ followed by four of $Q_4$. The intervals are contiguous up
+to $1.414214$.
+\[
+\begin{array}{clrrr}
+\toprule
+ \kappa & \text{case}&\text{first }l &\text{rows}&
+    \text{lower bound}\\
+\midrule
+ 0 & B & 0 &16&806.588\\
+ 0 & V & 0 &21&806.347\\
+ 1/40 & B &1/2 &11&827.864\\
+ 1/40 & V &0 &37&806.141\\
+\bottomrule
+\end{array}
+\]
+Run the following with ordinary Python 3 and assertions enabled,
+retaining the parent directory with \code{weight.py} and
+\code{kernel.py}.
+\begin{Verbatim}[fontsize=\small]
+python -ISB check.py
+python -ISB project_edge.py
+python -ISB project_edge.py --short
+\end{Verbatim}
+A separate \code{python audit.py} uses \code{python-flint} to
+check both parts. For the univariate projections it uses root
+counts on the pieces instead of Bernstein subdivision.
+
+\paragraph{Limit of this comparison.}
+Consider an insertion exactly at a vacancy of the ambient lattice.
+Its conflicts are the 32 occupied root neighbors. Each has 30
+contacts within this set, and every such contact has its midpoint
+at distance one from the insertion. So \eqref{low} requires
+$960\psi(1)\ge\cost$. Taking two antipodes of norm one
+in~\eqref{high} gives $2\psi(1)\le1$. Hence even optimizing
+$\psi$ without restriction on degree could give at most 480 in
+this argument. Using only the maximum possible degree 4320 of
+a deleted site would require a constant of 4320. The comparison
+needs additional information about the pattern of deletions.
+
+\begin{thebibliography}{1}
+\bibitem{change}
+\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/replace/replace.pdf}
+{\emph{Finite changes of Barnes--Wall}}, companion research draft,
+28 December 2026, Sections 3--5.
+\end{thebibliography}
+\end{document}

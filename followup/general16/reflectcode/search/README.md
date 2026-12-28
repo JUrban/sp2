@@ -35,3 +35,15 @@ python -ISB ../count.py .63 2.52
 ~~~
 
 The sample runs in [the log](smoke.log) test both implementations on a small mesh. The first mesh typically overestimates the volume bound considerably.
+## Reproducing the final witness
+
+The final [search script](polish.py) uses a second parameterization for extrema in the band and revisits all ten families of constraints after each step. With the environment and shared library above, run
+
+~~~sh
+QX=.63 CAP=276148 BMAX=2.52 RP=1e-6 TA=7e-7 AB=7.e-7 TR=1e-6 TE=1e-5 \
+  DENSE=83 INIT=sg3 ADD=ex3 IT=24 python -Bu polish.py 7 6 55 5 16 rerun
+python -B export.py rerun.npz candidate.json
+cmp candidate.json ../five.json
+~~~
+
+[Initial grids](sg3.npz) and [extra cuts](ex3.npz) are from previous iterations. Only the ten arrays of sampling locations and seven arrays of extra sampling locations enter the search. With these data, the [original run](p3.log) and [replay](replay.log) gave the same integers. Results from the numerical optimization may vary on other systems. To skip the optimizer and repeat the rounding, pass [p3.npz](p3.npz) as the first argument of export.py. The independent job of verifying the witness uses [the files one directory up](../README.md) and does not rely on any search code or sampled signs.

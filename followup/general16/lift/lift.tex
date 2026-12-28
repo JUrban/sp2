@@ -1,0 +1,768 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two Fourier tests obtained by lifting from dimension 16 to 24},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}LIFTING TO DIMENSION 24}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\E}{E_8}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\sA}{\mathsf A}
+\newcommand{\sB}{\mathsf B}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Tt}{\mathsf T}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Two Fourier tests obtained by lifting\\[2pt]
+ from dimension 16 to 24}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+We use the sharp auxiliary function in dimension 24 to obtain two
+sufficient conditions for the conjectural density bound in dimension 16.
+The first asks for two positive semidefinite matrices on each finite
+patch, using only two distance thresholds. It forces every periodic
+equality case to be a lattice. The second asks instead for two positive
+Fourier transforms of measures obtained by splitting the radial pair
+distribution. It admits a family of nonlattice equality cases.
+The distinction is necessary even if matrix entries may take fractional
+values and the matrices on different patches need not agree.
+A sparse example rules out universal splitting. A final reduction
+requires only one explicit scalar inequality on the radial pair
+distribution. We leave its validity in general open.
+\end{abstract}
+
+\section{The finite test}
+
+Use center separation two. We write density for the number of centers
+per unit volume, using a limsup over balls of increasing radius.
+The desired bound is $1/16$. For the fraction of space occupied by the
+unit balls this is $\pi^8/(16\cdot8!)$.
+
+\begin{definition}\label{test}
+Given a finite set $P$ of centers, put $d_{ij}=|x_i-x_j|^2$.
+Use three real symmetric entrywise nonnegative matrices $X,Y,Z$
+indexed by $P$, with $J$ the all-ones matrix. Require
+\begin{gather}
+ X+Y+Z=J,\qquad X_{ii}=1,\nonumber\\
+ X_{ij}=0\quad(0<d_{ij}<8),\qquad
+ Y_{ij}=0\quad(d_{ij}<6).
+ \label{near}
+\end{gather}
+The two positive semidefinite conditions are
+\begin{equation}
+ \sA=X-\tfrac1{15}Y+\tfrac7{135}Z\succeq0,\qquad
+ \sB=X+\tfrac1{15}Y-\tfrac1{15}Z\succeq0 .
+ \label{psd}
+\end{equation}
+Say that $P$ passes the finite test if such matrices exist.
+\end{definition}
+
+\begin{theorem}\label{main}
+If every finite subset of a packing passes this test, then its
+density is at most $1/16$. If the packing is periodic and has density
+$1/16$, it is a translate of a lattice. In that case the matrices can
+be chosen using ordinary labels in a set of size 256, consistently
+on the entire packing.
+\end{theorem}
+
+Only the comparisons in \eqref{near} are needed. Distances within
+each class may vary freely subject to packing. A regular simplex of
+seventeen centers at mutual distance two fails the test, since its
+matrix $\sB$ has constant off-diagonal entry $-1/15$ and a negative
+row sum. A more significant limitation is that the known nonlattice
+packings with density $1/16$ must fail on some finite subset. We give
+an explicit family in \Sec{examples} and show how the second test
+handles this problem.
+
+\section{The vertical lattice and the Fourier argument}\label{vertical}
+
+Let $E=\E=D_8\cup(\tfrac12\one+D_8)$, where $D_8$ consists of
+the integral vectors of even coordinate sum. This is even and
+unimodular by direct calculation. Write $V=E/2E$ with
+$q(a)=|a|^2/2\bmod 2$ and polar form $b(a,c)=a\cdot c\bmod 2$.
+The polar form is nonsingular. The classes of
+\[
+ 11110000,\quad 11001100,\quad 10101010,\quad 20000000
+\]
+span a totally singular four-space $U$. Indeed the first three have
+seven nonempty binary sums of weight four, and $2e_1\notin 2E$.
+All the displayed vectors have $q=0$ and their pairwise products
+are even. Thus $U^\perp=U$.
+
+Summing $(-1)^{q(a)}$ by cosets of $U$ gives 16, since only $U$
+contributes. There are 120 nonsingular elements, and 135 nonzero
+singular ones. For $c\ne0$, translation by $c$ gives
+\[
+ \sum_a (-1)^{q(a)+b(a,c)}=16(-1)^{q(c)},\qquad
+ \sum_a (-1)^{b(a,c)}=0 .
+\]
+Consequently the averages of $(-1)^{b(a,c)}$ over the three classes
+of $a$ are as follows.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & $a=0$ & $q(a)=1$ & $a\ne0,\ q(a)=0$\\
+\midrule
+$c=0$ & 1 & 1 & 1\\
+$c\ne0,\ q(c)=0$ & 1 & $-1/15$ & $7/135$\\
+$q(c)=1$ & 1 & $1/15$ & $-1/15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Give each pair $(i,j)$ a probability distribution $p_{ij}$ on $V$
+by distributing $X_{ij},Y_{ij},Z_{ij}$ uniformly within the three
+respective classes. Equations \eqref{psd} say exactly that the matrices
+\[
+ M_c=\left(\sum_a p_{ij}(a)(-1)^{b(a,c)}\right)_{ij}
+\]
+are positive semidefinite for every $c$. In particular, actual labels
+$a_i\in V$ suffice if $a_i-a_j$ is nonzero for $0<d_{ij}<8$ and
+singular for $d_{ij}<6$. Assign mass one to the class of this difference.
+For a fixed $c$, the matrix of characters evaluated on the differences
+has rank one and is positive semidefinite. Averaging over $c$ in a
+class gives precisely the corresponding matrix above.
+
+Let $F$ be the radial Schwartz function from Section~4 of
+\cite{leech}, normalized to $F(0)=\widehat F(0)=1$. Its Fourier
+transform in the $e^{-2\pi i x\cdot y}$ convention is nonnegative.
+We use
+\begin{equation}
+ F(x)\le 0\quad (|x|\ge2),\qquad
+ F(x)<0\quad (|x|>2,\ |x|^2\notin2\Z).
+ \label{zeros}
+\end{equation}
+
+Take a cube of side $L$ containing $P$ and repeat the points
+with period lattice $H=(L+3)\Z^{16}$. We may take $L>1$.
+For $n=|P|$ consider
+\begin{equation}
+ \sum_{i,j=1}^n\sum_{\ell\in H}\sum_{a\in V}p_{ij}(a)
+ \sum_{w\in a+2E}
+ F\left(\frac{x_i-x_j+\ell}{\sqrt2},\frac{w}{\sqrt2}\right).
+ \label{sum}
+\end{equation}
+If necessary, rotate the cube and its periods together.
+The gap between copies is at least $3>\sqrt8$.
+The minimum squared vertical contributions in the three classes are
+at least $0,1,2$ respectively. In the first class any nonzero vertical
+vector contributes at least four. Thus every term of positive weight
+except the $n$ copies of the origin has radius at least two by
+\eqref{near}, and \eqref{sum} is at most $n$.
+
+Apply Poisson summation on $(H/\sqrt2)\oplus(\sqrt2 E)$ of covolume
+$\cov(H)/16$. At each frequency $(\xi,\eta/\sqrt2)$ with $\eta\in E$,
+the factor multiplying $\widehat F$ apart from the reciprocal
+covolume is the quadratic form of $M_{\bar\eta}$ at the phases
+$\exp(2\pi i\,\xi\cdot x_j/\sqrt2)$. It is nonnegative and equals
+$n^2$ at zero. Thus
+\begin{equation}
+            16 n^2/(L+3)^{16}\le n .
+ \label{cube}
+\end{equation}
+This proves the density bound by partitioning space into cubes of
+side $L$, first sending the ball radius to infinity and then $L$ to
+infinity.
+
+\begin{lemma}\label{strict}
+In a periodic equality case, for every finite patch one can choose
+the matrices so that $d_{ij}$ is even and
+\[
+       Y_{ij}=\one_{\{d_{ij}\equiv2\bmod4\}} .
+\]
+\end{lemma}
+\begin{proof}
+For each pair keep the negative of the sum in \eqref{sum} with
+$\ell=0$ and that pair fixed, omitting the copies of the origin.
+It is a continuous nonnegative cost on the compact feasible set.
+The sum of these costs over pairs in any fixed patch has minimum
+zero. Indeed, a positive minimum would also apply to every occurrence
+of the patch in a large cube. A sublattice of the period lattice
+gives disjoint occurrences with positive asymptotic number per unit
+volume. This would give a loss proportional to $L^{16}$ on the
+right of \eqref{cube}, impossible since $n/(L+3)^{16}\to1/16$.
+Take a minimizer. Each vertical term with positive weight must
+vanish. By \eqref{zeros},
+$d_{ij}/2+|w|^2/2$ is even and the parity of the second summand is
+$q(\bar w)$. This proves both assertions.
+\end{proof}
+\section{An equality obstruction from the trace norm}
+
+Translate the periodic equality case $\cP$ so it contains zero.
+By \Lem{strict} and polarization, $\Gamma=\Z\cP$ is integral and even.
+It contains a full period lattice. Since $\Gamma\subseteq\Gamma^*$
+and the span is all of $\R^{16}$, it is discrete. Write
+$D=\cov(\Gamma)$, so $D\le16$ by density.
+
+Consider $G=\Gamma/2\Gamma$ with its quadratic form
+$Q(a)=|a|^2/2\bmod 2$. Its polar form is $B(a,c)=a\cdot c\bmod 2$.
+Write $R$ for the radical of $B$ and $r=|R|$. We have
+\begin{equation}
+ R=(\Gamma\cap2\Gamma^*)/2\Gamma,\qquad
+ r\le |\Gamma^*/\Gamma|=D^2
+ \label{radical}
+\end{equation}
+by the injection $a\mapsto a/2\bmod\Gamma$.
+Let $T\subseteq G$ be the classes occupied by $\cP$ and $n=|T|$.
+A whole class has density $1/(2^{16}D)$. Thus
+\begin{equation}
+                       n\ge4096D. \label{lower}
+\end{equation}
+Take one point in each occupied class, including zero.
+By \Lem{strict} use matrices for these representatives with
+\[
+ S=J-2Y,\qquad S_{ac}=(-1)^{Q(a-c)}\quad (a,c\in T).
+\]
+In this notation \eqref{psd} becomes
+\begin{equation}
+           16X\succeq S,\qquad 16X\succeq -S+J/8 .
+ \label{two}
+\end{equation}
+Indeed $15\sB=16X-S$ and $135\sA=128X+8S-J$.
+
+The operator norm of $S$ is at most $256\sqrt r$. To see this,
+extend it to the full group. Conjugation by the signs $(-1)^{Q(a)}$
+gives the matrix $((-1)^{B(a,c)})$. Its square is $2^{16}$ times
+the indicator of membership in the same coset of $R$, of operator
+norm $2^{16}r$.
+
+\begin{lemma}\label{trace}
+With $|S|=(S^2)^{1/2}$ one has
+\[
+ \frac{n^2}{256D}\ \le\ \frac{n^2}{256\sqrt r}\
+       \le\ \Tr|S|\ \le\ 16n .
+\]
+Equality holds throughout, and $16X=|S|$.
+\end{lemma}
+\begin{proof}
+The sum of the squares of the eigenvalues is $n^2$, so the bound
+on their absolute values gives the second inequality. Evaluate
+\eqref{two} in an orthonormal eigenbasis and discard $J/8\succeq0$.
+This gives the last inequality by $X_{aa}=1$. Together with
+\eqref{lower} these bounds force $n=4096D$ and equality throughout.
+On each eigenvector the difference between $16X$ and the appropriate
+choice of $S$ or $-S$ has zero quadratic form. A positive semidefinite
+matrix annihilates every such vector. This gives the identity.
+\end{proof}
+
+All nonzero eigenvalues of $|S|$ equal $256D$. Thus
+$X^2=16D X$. From \eqref{two} the matrix $X$ is positive semidefinite
+and is the Gram matrix of unit vectors. For each $a\in T$,
+\[
+                     \sum_c X_{ac}^2=16D .
+\]
+In fact $X$ is a union of all-ones blocks of size $16D$. For any
+connected component of its positive-entry graph, the corresponding
+block is a nonnegative irreducible matrix with a single possible
+nonzero eigenvalue $16D$. That eigenvalue is simple by
+Perron--Frobenius. The block has rank one, with all entries one by
+the diagonal and nonnegativity. Its trace gives the size.
+
+For $a,a'$ in the same block the respective columns of $X$ are equal.
+By \Lem{trace} the same holds for $S$. Comparison of those columns
+first at zero and then at every $c\in T$ gives
+\[
+                Q(a)=Q(a'),\qquad B(a-a',c)=0.
+\]
+By definition $T$ spans $G$. Each block therefore lies in a single
+coset of $R$. Now
+\[
+                  16D\le r\le D^2,\qquad D\le16
+\]
+forces $D=16$. The packing is a subset of $\Gamma$ with the density
+of $\Gamma$ and is periodic under a full sublattice of $\Gamma$.
+It equals $\Gamma$.
+
+To check the last assertion of Theorem~\ref{main}, now $T=G$ and
+the blocks are precisely the radical cosets. Since $Q$ is constant
+on each block it descends to a nonsingular quadratic space on
+$G/R$ of size 256. The row sum of its sign matrix is $\pm16$
+by squaring the character sum. The second inequality of \eqref{two}
+on the all-ones vector implies that the row sum is positive, since
+$X$ has row sum $256$ and $J$ has row sum $65536$ before taking
+the quotient.
+
+Thus $(G/R,Q)$ is isometric to $(V,q)$. For completeness, a
+nonsingular binary quadratic form of dimension $2m$ with sign sum
+$2^m$ is a sum of hyperbolic planes. In positive dimension it has a
+nonzero singular vector. Choose a vector pairing to one with it
+and add the first vector if necessary to make the second singular.
+The resulting plane has sign sum two, so its orthogonal complement
+has the required sign sum in dimension $2m-2$. This proves the
+assertion by induction. Use the quotient classes as labels.
+For a vector of squared norm four or six the class cannot be in
+$R$, since \eqref{near} rules out membership in the same block for
+such a pair whenever it is chosen among the representatives.
+Indeed a nonzero vector in $2\Gamma$ has squared norm at least 16,
+and one may choose the given vector as the representative of its
+class along with zero and repeat the proof. Thus the labels have all
+the required properties. This completes the proof of Theorem~\ref{main}.
+\qed
+
+\begin{remark}
+This proof of lattice structure uses only the sign theorem in
+dimension 24 and the finite test. In the terminology of the
+other papers here, identification of the lattice at covolume 16 as
+Barnes--Wall also follows from the earlier lattice result. The
+covolume and lifting argument above do not require that result.
+\end{remark}
+\section{A test on the radial pair distribution}\label{averaged}
+
+It is possible to average over the packing \emph{before} requiring
+positivity. This matters at equality.
+
+For a packing $\cP$ of positive upper density $\rho$, choose balls
+of radii $R_j\to\infty$ realizing the limsup. Let $P_j$ be the
+corresponding finite patches and take a vague subsequential limit
+\begin{equation}
+ \mu=\lim_{j\to\infty}\rad\left(
+       \frac1{|P_j|}\sum_{x,y\in P_j}\delta_{x-y}\right),
+ \label{pair}
+\end{equation}
+where $\rad$ averages over rotations in sixteen dimensions. Any such
+limit will do. In particular for periodic packings one may average
+the shells around the centers in a fundamental domain.
+
+A unit ball contains boundedly many points of any translate of the
+packing, by volume comparison. This gives a uniform local mass bound
+on the measures in \eqref{pair}, also after rotation averaging, and
+ensures existence of a subsequence and convergence on Schwartz
+functions. The limit has unit mass at zero, no mass in the punctured
+ball of radius two and a nonnegative Fourier transform. The last
+assertion follows by summing absolute squares for each finite patch,
+then using that every positive distribution is a measure. Moreover
+\begin{equation}
+                      \widehat\mu(\{0\})\ge\rho .
+ \label{dc}
+\end{equation}
+Indeed, take a smooth nonnegative radial function $\psi$ of integral
+one supported in a ball of radius $L$. Test the pair measures on
+$\psi*\psi$. The result is the integral of the square of the sum
+of the translates of $\psi$ by $P_j$, divided by $|P_j|$.
+By Cauchy--Schwarz it is at least $|P_j|/\vol(B_{R_j+L})$.
+Thus $\int|\widehat\psi|^2\,d\widehat\mu\ge\rho$.
+Now take dilates of one such function, preserving its integral,
+and let $L$ tend to infinity. A fixed rapidly decreasing majorant
+applies for expanding dilates, proving \eqref{dc}.
+
+\begin{theorem}\label{radial}
+Suppose some radial pair limit \eqref{pair} can be written
+$\mu=X+Y+Z$ with nonnegative radial measures and
+\begin{align}
+ &X(\{0\})=1,\quad
+   \supp(X-\delta_0)\subseteq\{|x|^2\ge8\},\quad
+   \supp Y\subseteq\{|x|^2\ge6\}, \nonumber\\
+ &\widehat{\sA}\ge0,\quad\widehat{\sB}\ge0,\qquad
+ \sA=X-\tfrac1{15}Y+\tfrac7{135}Z,\quad
+ \sB=X+\tfrac1{15}Y-\tfrac1{15}Z .
+ \label{rtest}
+\end{align}
+Then $\rho\le1/16$. At equality $\mu$ is supported on even
+squared lengths and $Y$ is exactly its restriction to squared lengths
+congruent to two modulo four.
+\end{theorem}
+\begin{proof}
+Let $\sigma$ denote pushforward under $x\mapsto x/\sqrt2$.
+For $a\in V$ define the comb $L_a=\sum_{w\in a+2E}\delta_{w/\sqrt2}$.
+Form the positive measure in dimension 24
+\[
+ \nu=(\sigma X)\otimes L_0+
+   (\sigma Y)\otimes\left(\tfrac1{120}\sum_{q(a)=1}L_a\right)
+  +(\sigma Z)\otimes\left(\tfrac1{135}\sum_{a\ne0,\ q(a)=0}L_a\right).
+\]
+Its support away from the single unit mass at zero has radius at
+least two. Poisson summation on the vertical combs gives
+\[
+ \widehat\nu=\tfrac1{16}\sum_{\eta\in E}
+       \widehat{\sigma M_{\bar\eta}}\otimes\delta_{\eta/\sqrt2},
+\]
+where $M_0=\mu$ and $M_c$ is $\sA$ or $\sB$ according as the
+nonzero class $c$ is singular or nonsingular. All these terms are
+nonnegative by \eqref{rtest} and \eqref{pair}. Scaling to
+$\sigma\mu$ multiplies the mass of its Fourier transform at zero
+by $2^8$. Hence
+\[
+ 1\ge\int F\,d\nu=\int\widehat F\,d\widehat\nu
+       \ge\widehat\nu(\{0\})\ge 16\rho .
+\]
+At equality the support of $\nu$ must be on the zero spheres of
+\eqref{zeros} and the origin. The same parity argument as in
+\Lem{strict} applies to each of the three product measures.
+\end{proof}
+
+If every finite patch passes the first test, then every radial pair
+limit satisfies \eqref{rtest}. In \eqref{pair} weight the summands
+by the three matrices and pass to simultaneous subsequences.
+Nonnegative Fourier transforms for the indicated two combinations
+follow from \eqref{psd} by applying the matrices to Fourier phases
+before averaging. The next examples show that the converse fails.
+
+\section{A family separating the tests}\label{examples}
+
+Use the four-space $U$ above and let $M$ be its preimage in $E$.
+Thus $M$ has minimum squared norm four and index 16. Denote by
+$\pi$ the quotient to $W=E/M$. Given \emph{any} permutation $\tau$
+of this sixteen-element set, put
+\[
+ \cP_\tau=\{(a,b)\in E\oplus E:\ \pi b=\tau(\pi a)\}.
+\]
+These are examples of the layered constructions studied in the
+companion paper on $E_8$ layers. We include all needed arguments.
+
+\begin{prop}\label{examplesprop}
+Every $\cP_\tau$ has separation two and density $1/16$, and
+satisfies Theorem~\ref{radial}. It passes the finite test on every
+patch only if $\tau$ is affine. The identity permutation gives an
+example with actual labels.
+\end{prop}
+\begin{proof}
+There are sixteen cosets of $M\oplus M$ and the covolume of
+$M\oplus M$ is $256$. Points in the same coset have the claimed
+separation. Between different cosets both coordinate differences are
+nonzero vectors of $E$, so their squared lengths add to at least four.
+
+First take the identity. Write $\Lambda=\cP_{\id}$ and
+\[
+ K=\{(a,b)\in M\oplus M:\ a-b\in2E\}.
+\]
+The lattice $K$ has minimum squared norm at least eight. If the
+common class in $V$ is nonzero, both components have squared norm
+at least four, and if zero any nonzero component contributes at
+least eight. The radical of the polar form modulo two on $\Lambda$
+is precisely $K$ before dividing by it. Indeed testing against
+$(x,x)$ for $x\in E$ gives $a+b\in2E$, while testing against
+$(m,0)$ and $(0,m)$ for $m\in M$ gives $a,b\in M$ by $U^\perp=U$.
+These vectors generate $\Lambda$. The quadratic form
+$|(a,b)|^2/2\bmod 2$ vanishes on $K$.
+Modulo $2E\oplus2E$, $\Lambda$ has $256\cdot16$ elements and
+$K$ has 16. The nonsingular quotient $\Lambda/K$ of size 256
+contains the totally singular four-space $(M\oplus M)/K$.
+It is isometric to $V$ by the sign-sum argument of
+Theorem~\ref{main}. Use the quotient classes as actual labels.
+Thus $\Lambda$ passes both tests.
+
+It remains to show that the radial pair measures are identical.
+All fifteen nonzero cosets of $M$ in $E$ have the same counts at
+every radius. To see this, the characters of $W$ are represented
+by $u\in U$ through $a\mapsto(-1)^{b(u,\bar a)}$.
+The sum of every nontrivial such character over a shell of $E$
+is independent of the character. Indeed all nonzero singular
+vectors in $V$ are conjugate under isometries of $E$.
+Here is a short verification. The roots are the 112 vectors
+$\pm e_i\pm e_j$ for $i<j$ and 128 half-sign vectors with an even
+number of minus signs. Their opposite pairs give distinct classes
+by the minimum squared norm eight of $2E$, and therefore exhaust the
+120 nonsingular classes. For two singular vectors pairing to one,
+reflection in a root representing their sum interchanges the classes.
+For two distinct nonzero singular vectors pairing to zero, choose
+a third vector pairing to one with each by nonsingularity.
+Adding the first vector if necessary makes the third singular,
+so two such reflections suffice. This proves the conjugacy.
+Fourier inversion on $W$ proves the assertion on coset counts.
+
+Now fix any center. The differences to its own coset give
+$M\oplus M$. Each other coset contributes a Cartesian product of
+two nonzero cosets, so the counts depend only on the radius.
+All the $\cP_\tau$ therefore have the pair measure of $\Lambda$.
+Finally if $\cP_\tau$ is a translate of a lattice then its image
+in $W\oplus W$ is an affine subspace. Being a graph of a permutation,
+it is the graph of an affine map. Theorem~\ref{main} gives the claim.
+\end{proof}
+
+For example, take $\tau$ to interchange two elements and fix the other
+fourteen. A nonidentity affine permutation has at most eight fixed
+points since its fixed set, if nonempty, is a proper affine subspace.
+This gives a periodic equality case that passes the radial test and
+fails the finite test.
+
+\section{Rigidity of the averaged equality data}\label{rigid}
+
+Write $D_a$ for pushforward of a measure under multiplication by $a>0$.
+There is stronger uniqueness in Theorem~\ref{radial} than the
+parity condition alone suggests.
+
+\begin{theorem}\label{rig}
+If \eqref{rtest} holds and $\rho=1/16$, then $\mu$ is the radial
+pair measure of the lattice $\Lambda$ of \Sec{examples}. Moreover
+\[
+  \widehat\mu=\tfrac1{16}D_{1/\sqrt2}\mu,\qquad
+  X=D_{\sqrt2}\mu .
+\]
+In particular the entire splitting is unique. The converse also
+holds for the existence of the splitting whenever the pair measure
+equals that of $\Lambda$.
+\end{theorem}
+
+We give details of the modular argument. Denote by $|S$ and $|T$
+the operators $f(z)\mapsto z^{-8}f(-1/z)$ and
+$f(z)\mapsto f(z+1)$ on the upper half-plane.
+
+\begin{lemma}\label{val}
+There is at most one radial positive tempered measure $M$ in
+dimension sixteen such that
+\begin{enumerate}
+\item $M$ has a unit atom at zero and the rest of its support
+has even squared length at least four,
+\item $\widehat M$ is a positive measure supported at integer squared
+lengths with mass $1/16$ at zero.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the difference $D$ of two such measures set
+$f(z)=\int e^{\pi i z|x|^2}\,dD(x)$. By Gaussian transformation,
+$g=f|S$ is the same integral for $\widehat D$. All series converge
+locally normally by temperedness. We have $f|T=f$, $g|T^2=g$,
+and $g|S=f$. Thus $f,g,g|T$ are permuted by $T$ and also by $S$.
+For the third function use $STS=T^{-1}ST^{-1}$ up to sign and the
+two periodicities. Their product is a full modular form of weight
+24. With $q_0=e^{2\pi i z}$ the first factor is $O(q_0^2)$
+and the other two are $O(q_0^{1/2})$ at infinity.
+Order at least three exceeds $24/12$ in the valence
+formula \cite{valence}. Thus the product vanishes identically.
+This gives $f=0$, so the mass on every sphere agrees and radiality
+gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rig}]
+At equality $\widehat\nu$ away from zero is supported on squared
+lengths $4,6,8,\ldots$. To make the strictness in this step explicit,
+the integral in (4.2) of \cite{leech} is positive for radii above
+$\sqrt2$ because $B$ there is nonnegative and eventually positive.
+Below $\sqrt2$ the separated leading term on page 1029 is
+strictly positive and the remainder is nonnegative by (4.5).
+At $\sqrt2$ the same leading term times the sine squared has
+positive limit. The only possible nonzero zeros are therefore the
+ones stated.
+
+First take the reciprocal vertical frequency zero. Then
+$\widehat\mu$ has mass $1/16$ at zero and all other squared lengths
+are integers at least two. This gives $\mu$ uniquely by \Lem{val},
+since the example $\Lambda$ also has equality.
+The measure $16D_{\sqrt2}\widehat\mu$ satisfies the same hypotheses,
+as its transform is $\tfrac1{16}D_{1/\sqrt2}\mu$. Hence it equals $\mu$.
+
+Next choose a nonzero singular vertical class of squared vertical
+length two and a nonsingular class of squared vertical length one,
+using the first displayed binary vector in \Sec{vertical} and a root,
+respectively. The squared horizontal lengths in the reciprocal sum
+are twice those for $\widehat{\sA}$ or $\widehat{\sB}$.
+Consequently the former measure has squared lengths in
+$\{1,2,\ldots\}$ and the latter in $\{3/2,5/2,\ldots\}$.
+Since
+\[
+                   256X=\mu+135\sA+120\sB ,
+\]
+the transform of $D_{1/\sqrt2}X$ is positive with mass $1/16$
+at zero and has integer squared lengths. On the physical side $X$
+has unit mass at zero and otherwise only squared lengths divisible
+by four and at least eight, by parity and \eqref{rtest}.
+Apply \Lem{val} again. The formula for $X$ and the earlier
+parity condition determine $Y,Z$. The converse follows from
+Proposition~\ref{examplesprop}.
+\end{proof}
+
+\section{A dual criterion and a counterexample}\label{dual}
+
+Let $a,b$ range over pairs of real radial Schwartz functions with
+nonnegative Fourier transforms. Form
+\[
+ P=a+b,\qquad Q=(b-a)/15,\qquad H=7a/135-b/15
+\]
+and, using $r=|x|^2$, put
+\[
+ W_{a,b}(x)=
+ \begin{cases}
+ P(x)&r=0,\\
+ H(x)&4\le r<6,\\
+ \max(Q(x),H(x))&6\le r<8,\\
+ \max(P(x),Q(x),H(x))&r\ge8 .
+ \end{cases}
+\]
+The remaining radii do not matter.
+
+\begin{prop}\label{dualtest}
+The splitting \eqref{rtest} exists if and only if
+$\int W_{a,b}\,d\mu\ge0$ for all such $a,b$.
+\end{prop}
+\begin{proof}
+The maximum of $\int a\,d\sA+\int b\,d\sB$ under the physical
+constraints is exactly this integral, by pointwise selection among
+the allowed choices. This proves necessity.
+For sufficiency, parameterize $X,Y,Z$ by their densities in
+$L^\infty(\mu)$. The physical constraints give a convex weak-star
+compact set, including the radial condition by invariance.
+Every requested linear inequality defines a closed half-space
+since the functions are integrable. If infeasible, already finitely
+many are infeasible. Their joint range is compact convex and
+disjoint from the nonnegative orthant. Strict separation gives a
+nonnegative linear combination with negative maximum. The
+corresponding sums of $a,b$ contradict the hypothesis.
+Finally the inequalities do give positive Fourier transforms,
+since one may test either transform against any nonnegative radial
+Schwartz function, and rotation averaging suffices for general tests.
+\end{proof}
+
+There is an obstruction even to the radial version. Repeat the
+seventeen vertices of a regular simplex of edge two with a sufficiently
+large cubical period. Take $a=0$ and let $b$ be a dilate of the
+autocorrelation of a real smooth radial bump, normalized at zero.
+It can have compact support and $b(2)>15/16$, by first choosing a
+large dilation. Choose the period so all inter-copy distances exceed
+its support. Then the integral is $1-16b(2)/15<0$.
+This sparse example rules out universal feasibility.
+
+\section{One explicit scalar test}\label{single}
+
+The entire family of inequalities in Proposition~\ref{dualtest}
+is stronger than needed for the density argument. Write
+\[
+  f_a(x)=\sum_{w\in a+2E}F(x/\sqrt2,w/\sqrt2)
+\]
+and let $F_0,F_1,F_2$ be the respective means of $f_a$ over the
+three classes in the table of \Sec{vertical}. These are radial
+Schwartz functions. Take
+\begin{align*}
+ k&=(F_0+120F_1+135F_2)/256,\\
+ a&=135(F_0-8F_1+7F_2)/256,\qquad
+ b=120(F_0+8F_1-9F_2)/256 .
+\end{align*}
+For this single pair $a,b$ use the same function $W=W_{a,b}$ as
+in \Sec{dual}.
+
+\begin{theorem}\label{one}
+Every pair limit \eqref{pair} obeys the identity
+\begin{equation}
+ 16\rho+\int W\,d\mu+
+       \int_{x\ne0} G(x)\,d\mu(x)+
+       \int_{\xi\ne0}\widehat k(\xi)\,d\widehat\mu(\xi)+
+       16(\widehat\mu(\{0\})-\rho)=1,
+ \label{defect}
+\end{equation}
+where $G=-W-k$ is nonnegative on $|x|\ge2$ and $\widehat k\ge0$.
+Consequently
+\[
+                  \int W\,d\mu\ge0
+                  \quad\Longrightarrow\quad\rho\le1/16 .
+\]
+Under this single inequality, equality in density forces the same
+radial pair measure as in Theorem~\ref{rig}.
+\end{theorem}
+\begin{proof}
+The partial Fourier transform and vertical Poisson formula give
+\[
+ \widehat f_a(\xi)=16\sum_{\eta\in E}
+       (-1)^{b(\bar a,\bar\eta)}
+          \widehat F(\sqrt2\xi,\eta/\sqrt2),
+\]
+where $b(\cdot,\cdot)$ in the exponent denotes the binary polar form.
+Thus the transforms of $k,a,b$ are the respective sums with the
+factor 16 over the three classes of $\bar\eta$, without signs. In
+particular they are nonnegative, and $\widehat k(0)=16$ since
+nonzero $\eta\in2E$ give zero terms at $\xi=0$. The summand at
+$\eta=0$ ensures strict positivity except possibly at squared
+lengths $2,3,\ldots$.
+
+The three possible values of $k$ plus the alternatives $P,Q,H$ in
+\Sec{dual} are exactly $F_0,F_1,F_2$. At zero the allowed value is
+$F_0(0)=1$. On $|x|\ge2$ all allowed values are nonpositive by
+\eqref{zeros}. Their maximum is strictly negative unless $|x|^2$
+is even, and it is zero at all even squared lengths at least four.
+For the latter claim take class two for squared length four, class one
+for squared length six or larger lengths congruent to two modulo
+four, and class zero for multiples of four starting at eight.
+This proves the assertion about $G$.
+
+Integrate and substitute $\int k\,d\mu=\int\widehat k\,d\widehat\mu$
+to obtain \eqref{defect}. If $\rho=1/16$ and the single test holds,
+both nonnegative integrals and the last term of \eqref{defect}
+vanish. The strict signs just proved give precisely the hypotheses
+of \Lem{val}, completing the proof.
+\end{proof}
+
+\subsection*{What remains}
+
+For a general packing, \eqref{rtest} is a feasibility question in
+one radial variable. It prescribes $Z$ throughout $0<|x|^2<6$,
+allows only $Y$ and $Z$ through the next interval up to eight, and
+constrains the Fourier transforms on the whole half-line.
+The two tests use the same coefficients but differ in the order
+of averaging and testing positivity. The finite obstruction in
+Theorem~\ref{main} shows why a proof of universal feasibility cannot proceed
+by assigning the three probabilities consistently on individual
+pairs. The counterexample of \Sec{dual} does not decide the single
+test in Theorem~\ref{one}. One could restrict the splitting
+problem to sufficiently dense packings under additional local
+optimality conditions, or try to prove the single test directly.
+For $|x|^2\ge8$ the value of $W$ is automatically nonnegative,
+since the weighted mean of $P,Q,H$ with weights $1,120,135$
+is zero. Only the two short intervals can have negative terms
+away from the origin. A proof must allow for exact cancellation
+on the entire shell distribution of $\Lambda$.
+
+\begin{thebibliography}{9}
+\bibitem{leech}
+H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko and M.~Viazovska,
+\href{https://doi.org/10.4007/annals.2017.185.3.8}{The sphere packing
+problem in dimension 24}, \emph{Annals of Mathematics} (2)
+\textbf{185} (2017), 1017--1033. \arx{1603.06518}.
+\bibitem{valence}
+L.~Rolen, \href{https://math.vanderbilt.edu/rolenl/ModularFormsLecture12.pdf}
+{Modular Forms, Lecture 12}, Theorem on the valence formula, p.~1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,482 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={One missing neighbor in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MISSING NEIGHBORS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\linkbase}{https://github.com/JUrban/sp2/blob/research/solo16/followup}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} One missing neighbor in dimension sixteen\par}
+\vspace{9pt}
+{\large From a subset of near contacts to a bound for the whole packing\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+\begin{abstract}
+Let a packing of unit balls in dimension sixteen contain a
+nonempty subset such that every site of the subset has $4319$
+contacts within it with integral mutual inner products.
+One neighbor may be missing at every such site. The entire
+packing has upper density at most $\pi^8/(16\cdot8!)$.
+This also holds with a sufficiently small positive tolerance.
+No assignment of sites to a common model is assumed.
+The geometric step is to recognize where all the other sites
+can be, using common neighbors to propagate a missing position.
+We derive even squared distances through twelve in the exact
+case. The sharp upper bound then uses the earlier four-distance
+theorem. The unrestricted problem remains open.
+\end{abstract}
+
+\section{Results}
+Write $Y\subseteq\R^{16}$ for any set of centers with minimum
+separation at least two. Suppose there is a nonempty $A\subseteq Y$
+with the following property. At each $x\in A$ take $4319$ distinct
+points of $A$ other than $x$, and write $v_i$ for their vectors
+from $x$. Require
+\begin{equation}\label{test}
+ 4\le |v_i|^2\le4+\eps,\qquad
+ \dist(v_i\cdot v_j,\Z)\le\eps \quad(i\ne j).
+\end{equation}
+All $4319$ points must be in $A$. There is no condition on the
+other sites of $Y$ except separation.
+\begin{theorem}\label{main}
+There is a constant $\eps>0$ such that \eqref{test} implies
+\[
+  \limsup_{R\to\infty}\ \sup_{p\in\R^{16}}
+    \frac{\#(Y\cap B_R(p))}{\vol(B_R)}\le \frac1{16}.
+\]
+Thus the upper ball density is at most $\pi^8/(16\cdot8!)$,
+sharply. The tolerance for this conclusion is existential.
+\end{theorem}
+
+Barnes--Wall attains the bound. Taking all its sites except the
+origin for $A$ illustrates the role of the extra sites. More
+generally take any of the globally full examples of \cite{stars}
+and remove from the test set any family of sites at mutual
+distances greater than four. Their positions can be independently
+occupied or left vacant.
+
+\begin{theorem}\label{exact}
+If \eqref{test} holds with $\eps=0$, all possible additional
+sites form a set $H$ such that
+\[
+                   A\subseteq Y\subseteq A\cup H .
+\]
+The entire set $A\cup H$ has minimum separation at least two.
+The following table gives ranges in which every squared distance
+is even. Endpoints are included.
+\[
+ \begin{array}{c|ccc}
+ \text{pair}& A,A&A,H&H,H\\\hline
+ \text{through squared distance}&16&18&12
+ \end{array}
+\]
+\end{theorem}
+
+We will call a site of $A$ an original site. A contact is a pair
+at distance two. A full star is a set of $4320$ vectors of length
+two with integral products and pairwise distances at least two.
+We use its design property, its root frame and a result on large
+inner products from \cite[Sections 2, 3 and 6]{stars}.
+We recall the precise statements at their use. We do not need a
+classification of which stars can occur throughout space.
+
+\section{Identifying a missing site}\label{vacancy}
+We work with $\eps=0$ until the last section. The local rounding
+theorem and the estimate for an untested neighbor
+\cite[Theorem 1 and Corollary 6]{round} give the following at each
+$x\in A$. The $4319$ selected contacts extend by a unique opposite
+to a full star $S_x$. Any additional contact of $x$ must use that
+position. In particular at least $4319$ of the positions $x+S_x$
+are in $A$, and they include all the original contacts of $x$.
+If there is a position missing from $A$ we say $x$ \emph{predicts}
+it. Take $H$ to be the union of these predictions.
+
+\subsection{Steps towards a specified point}
+Recall two properties from \cite[Section 6]{round}. A full star
+$S$ is an antipodal spherical $7$-design. For $s\in S$, the 280
+members $t$ with $s\cdot t=2$ have mean $s/2$. For any unit
+$u\perp s$, some such $t$ has $u\cdot t\ge1/\sqrt5$.
+In particular for $e$ a unit vector and $c=e\cdot s/2$, there
+is a $t$ in this list with
+\begin{equation}\label{support}
+                     e\cdot t\ge c+\sqrt{(1-c^2)/5}.
+\end{equation}
+
+\begin{lemma}\label{step}
+For each $x\in A$ and unit $e$, there is $s\in S_x$ with
+$x+s\in A$ and $e\cdot s\ge1$. Consequently every point in
+space is within distance two of $A$ and $Y\setminus A\subseteq H$.
+\end{lemma}
+\begin{proof}
+For a full star the maximum exceeds $1.037$ by the degree-six
+polynomial in \cite[Section 6]{round}. If only a missing position
+yields a value at least one, write $s$ for its step and $c=e\cdot s/2$.
+The sum of $(t^2-1.041)(t^2-0.12)^2$ over projections $t$ of the
+full star is greater than 18. Only the line of $s$ can contribute
+positively. It contributes less than 17 if $4c^2\le2.5$.
+Thus $c>0.79$, and \eqref{support} gives a remaining step
+of projection at least one since $c\ge2/3$. This proves the
+support assertion.
+For any $y$ with $a=|y-x|^2>4$, in the direction of $y-x$ we get
+an original contact $z=x+s$ of $x$ with
+\begin{equation}\label{descent}
+              |y-z|^2\le a+4-2\sqrt a<a .
+\end{equation}
+Apply this to a nearest original site to obtain the covering
+claim. Any further point of $Y$ has distance exactly two to $A$
+and hence is a prediction.
+\end{proof}
+\subsection{Propagation by a centroid}
+For $h\in H$ write $C_h$ for the original sites predicting $h$.
+These sets are nonempty and finite.
+\begin{lemma}\label{prediction}
+If $x\in C_h$, each of the 280 sites $u$ in $x+S_x$ at distance
+two from $h$ belongs to $C_h$. For any $y\in\R^{16}$ with
+$a=|y-h|^2$, some $x\in C_h$ satisfies
+\begin{equation}\label{predict}
+ |x-y|^2\le a+4-4\sqrt{a/6},\qquad
+ |(2x-h)-y|^2\le a+16-8\sqrt{a/6}.
+\end{equation}
+Moreover $2x-h\in A$.
+\end{lemma}
+\begin{proof}
+Put $s=h-x$. Each $u=x+t$, $t\cdot s=2$, $t\in S_x$, is
+original since only $h$ is missing. In the full star at $x$
+there are 280 positions that are common contacts of $x,u$,
+including $h$. Exactly 279 are original. These are all original
+common contacts. In the full star at $u$ there are also 280
+such positions, with exactly the same 279 original ones. Each
+list has mean $(x+u)/2$. The remaining positions must therefore
+agree. This gives $u\in C_h$.
+
+If $a>0$, set $e=(y-h)/\sqrt a$, and choose $x\in C_h$ maximizing
+$p=e\cdot(x-h)/2$. By \eqref{support} some step from $x$ to
+another member of $C_h$ has projection at least
+$-p+\sqrt{(1-p^2)/5}$. This is nonpositive by maximality, so
+$p\ge1/\sqrt6$. Expanding both squares gives \eqref{predict}.
+For $a=0$ the inequalities are equalities. The position $2x-h$
+is the opposite to $h$ at $x$ and hence original.
+\end{proof}
+
+\begin{lemma}\label{initial}
+All squared distances in $A$ through $7.4$ are even.
+For $h\in H$ and $y\in A$, $|h-y|\ge2$ with equality only if
+$y\in C_h$. Such mixed pairs also have even squared distances
+through $7.4$.
+\end{lemma}
+\begin{proof}
+Fix $y\in A$. If a non-even squared distance to $A$ occurs
+in $(4,6)$, take the least one, realized at $x$.
+By \eqref{descent} there is an original contact $z$ of $x$
+closer to $y$, necessarily at distance two. The integral star
+at $z$ forces $|x-y|^2$ even. Values in $(6,7.4]$ are excluded
+by the same argument since $7.4+4-2\sqrt{7.4}<6$.
+
+If $0<a=|h-y|^2\le4$, take $x$ from \Lem{prediction}.
+By convexity and the endpoint values in \eqref{predict},
+$|x-y|^2<6$. If $x=y$ we are done. Otherwise they are
+contacts, so $y$ and $h$ are two separate positions in the
+same full star at $x$. Thus $a\ge4$, and equality implies
+$y\in C_h$ by propagation. Now take $y$ in the first paragraph
+of this proof to be $h$ instead, still choosing $x,z$ among
+original sites. At a mixed contact $z,h$ the predicted position
+belongs to the full star at $z$ by the equality just proved.
+The argument therefore excludes the same intervals.
+\end{proof}
+
+\section{One exceptional line in a star}\label{single}
+We give the arithmetic observation needed to continue this
+argument. For a full star $S$ write $X$ for one representative
+of each of its 2160 lines. The design property gives for
+$a=|w|^2$
+\begin{equation}\label{mom}
+ \sum_{s\in X}(w\cdot s)^{2j}
+   =540a,\ 360a^2,\ 360a^3\quad\text{for }j=1,2,3
+   \text{ respectively}.
+\end{equation}
+
+The result of \cite[Lemma 14]{stars} is the following. Let
+$|w|^2=q\in\{6,8,10,12,14\}$ and assume
+\begin{equation}\label{strip}
+    |w\cdot s|\in [0,\delta_q]\cup\{2,3,\ldots,q/2\}
+                       \quad(s\in X)
+\end{equation}
+with $\delta_6=1.3$ and $\delta_q=1$ for $q\ge8$. Then all
+the products are integers. That result uses the root frame,
+a shortest representative in a coset of an even lattice and
+mixed moments.
+
+\begin{lemma}\label{exception}
+For $q=8,10,12,14$ the same conclusion holds when one line
+is allowed to have $1<|w\cdot s|<2$ in \eqref{strip}.
+\end{lemma}
+\begin{proof}
+By \cite[Lemmas 10 and 11]{stars} we can place $S$ in an
+even unimodular lattice $M$ containing roots, vectors of
+squared length two. For each root $r$ there are fifteen mutually
+orthogonal roots $r_i$ perpendicular to $r$ such that
+$r\pm r_i\in S$. This last assertion applies also to the
+unimodular extension, by the root count argument in the proof
+of that lemma for any root of a containing even lattice.
+
+The contacts with $|w\cdot s|\ge2$ span. Otherwise take a
+nonzero $b$ perpendicular to them. The ratio
+\[
+  \frac{\sum_X(b\cdot s)^2(w\cdot s)^4}
+       {\sum_X(b\cdot s)^2(w\cdot s)^2}
+  =\frac{3q}{5}\,
+  \frac{q|b|^2+4(b\cdot w)^2}{q|b|^2+2(b\cdot w)^2}
+\]
+by polarization of \eqref{mom} exceeds four, a contradiction.
+Thus $w$ has integral products with a real basis from $M$
+and therefore rational products with every element of $M$.
+This uses the inverse of the integral basis Gram matrix.
+
+Choose a root $r$ maximizing $B=w\cdot r$ and take a frame
+as above with signs chosen so $x_i=w\cdot r_i\ge0$. Then
+\[
+  0\le x_i\le B,\qquad B^2+\sum_i x_i^2=2q,\qquad B\ge1 .
+\]
+At $B=1$ all frame products are one. Suppose $B>1$.
+If $1<B<3/2$, then all $B+x_i\le2$ by \eqref{strip}
+with its exception. This gives $2q\le B^2+15(2-B)^2<16$.
+Consequently $B\ge3/2$. If some $B+x_i$ were exceptional,
+then $2>B+x_i\ge B-x_i>2B-2\ge1$, yielding two distinct
+exceptional lines. Hence all $B+x_i$ are integers.
+Assume $2B$ is nonintegral and put $m=\lfloor2B\rfloor$.
+Then all $B-x_i$ are nonintegral. At least fourteen are below
+one, forcing $B+x_i=m$ for these indices. The remaining value
+$B+x_i$ is $m-d$ with $d=0$ or $1$.
+The norm equation yields
+\begin{equation}\label{table}
+   (16B-15m+d)^2=32q-15m^2+2md-15d^2,\qquad
+           3\le m\le q/2,\quad m<2B<m+1 .
+\end{equation}
+Since $B$ is rational, the right side must be an integer square.
+Here are the pairs of right sides for $d=0,1$. Negative pairs
+are omitted.
+\[
+\begin{array}{c|rrr}
+ q\backslash m &3&4&5\\\hline
+ 8 &(121,112)&(16,9)&\\
+ 10&(185,176)&(80,73)&\\
+ 12&(249,240)&(144,137)&(9,4)\\
+ 14&(313,304)&(208,201)&(73,68)
+\end{array}
+\]
+Neither sign for the square root of any square in this table
+gives the required strict interval in \eqref{table}.
+Thus $2B$ is an integer.
+
+All sixteen frame products of $w$ are therefore integers or all
+are in $1/2+\Z$. For any $s\in S$, the products $s\cdot r$
+and $s\cdot r_i$ are integers with sum of squares $2|s|^2=8$.
+Their sum is even. Expanding $2w\cdot s$ in the orthogonal
+root frame shows it is an integer.
+Let $N$ be the number of lines on which $2w\cdot s$ is odd.
+By \eqref{mom} the sum of the fourth powers of $2w\cdot s$
+is divisible by sixteen, so $N\equiv0\bmod16$.
+
+If the exceptional line exists, it has $|w\cdot s|=3/2$.
+All the other odd cases have $|w\cdot s|=1/2$. For
+$Q(t)=t^2(t^2-1)(t^2-4)$,
+\[
+ \sum_X Q(w\cdot s)=360q(q-2)(q-3),\quad
+ Q(1/2)=45/64,\quad Q(3/2)=-7\cdot45/64 .
+\]
+On every integer $j$, $Q(j)$ is a multiple of 360.
+Indeed the five consecutive factors provide 120 and the extra
+middle factor or a second multiple of three supplies the other
+three. Subtracting these integer contributions gives
+$512\mid N-8$, impossible. This rules out the exception, so
+\cite[Lemma 14]{stars} applies.
+\end{proof}
+
+\section{Extending the distance ranges}
+Write $AA(T)$ if all squared distances within $A$ up to and
+including $T$ are even. Define $AH(T)$, $HH(T)$ analogously.
+Write $J(q)$ if, whenever $x,y\in A$ with $w=y-x$ and $|w|^2=q$,
+all products of $w$ with $S_x$ are integers.
+
+\begin{lemma}\label{raise}
+The following three steps hold.
+\begin{enumerate}
+\item $J(6)$ holds. For $q=8,10,12,14$, the two conditions
+$AA(q+2)$ and $AH(q)$ suffice for $J(q)$.
+\item Suppose $AA(q)$ and all $J(j)$ for even $6\le j\le q$
+hold. For even $T>q$, if $T+4-2\sqrt T\le q+2$, then $AA(T)$ holds.
+\item Assume $AA(q+2)$ and all $J(j)$ for even $6\le j\le q$.
+If
+$T\ge4$ and $T+4-4\sqrt{T/6}<q+2$, then $AH(T)$ holds.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first part take $x,y,w$ as in $J(q)$.
+Orient each contact line to have $b=w\cdot s\ge0$. Then
+\[
+                        |y-(x+s)|^2=q+4-2b .
+\]
+At $q=6$, values $b>1.3$ give squared distances below $7.4$
+and hence four or six by \Lem{initial}, whether $x+s$ is original
+or predicted. Use \eqref{strip}. For $q\ge8$, values $b>1$
+give squared distances below $q+2$, even and at least four
+for original positions. At most one such step leads to a prediction.
+For that step $b\ge2$ gives a squared distance at most $q$ and
+$AH(q)$ suffices. Thus only one line can have $1<b<2$.
+Apply \Lem{exception}.
+
+For the second part fix $y\in A$ and choose $x\in A$ with
+$a=|y-x|^2\le T$ non-even and minimal among such choices. By hypothesis $q<a<T$ since $T$ is even.
+Then \eqref{descent} supplies an original contact $z$ of $x$
+with $|y-z|^2<q+2$. By minimality, since $|y-z|^2<a$, this is even and at most
+$q$. The star at $z$
+or $J(|y-z|^2)$ gives integrality of $(x-z)\cdot(y-z)$,
+a contradiction.
+
+For the third part use \eqref{predict} for $y\in A$ and $h\in H$
+with $4\le a=|y-h|^2\le T$. We obtain $x\in C_h$ with
+$|y-x|^2<q+2$ by monotonicity on this range. If $x=y$ there is
+nothing to prove. Otherwise $|y-x|^2$ is even and at most $q$,
+so $(h-x)\cdot(y-x)$ is integral by the star at $x$ or by the
+appropriate $J(j)$. Thus $a$ is even.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{exact}]
+By \Lem{initial} we have $AA(7.4)$ and $AH(7.4)$.
+Apply \Lem{raise} in order from left to right in each row,
+starting at the top. Each entry is the new conclusion.
+\[
+ \begin{array}{c|c|c}
+  \text{part 1}&\text{part 2}&\text{part 3}\\\hline
+   J(6)&AA(10)&AH(8)\\
+   J(8)&AA(12)&AH(10)\\
+   J(10)&AA(16)&AH(14)\\
+   J(12)& &\\
+   J(14)& &AH(18)
+ \end{array}
+\]
+For part 2 the upper bounds before using $a<T$ are
+$14-2\sqrt{10}<8$, $16-2\sqrt{12}<10$ and $20-2\sqrt{16}=12$.
+For part 3 the four endpoint bounds are respectively less than
+$8,10,12,16$.
+
+Finally take distinct $h,h'\in H$ with $a=|h-h'|^2\le12$.
+Use \Lem{prediction} with $y=h'$. Both $|x-h'|^2$ and
+$|2x-h-h'|^2$ are at most 18. Indeed the two bounds in
+\eqref{predict} are convex in $a$, and at zero and twelve
+they satisfy this claim. By $AH(18)$ both are even. Hence so is
+\[
+             a=2|x-h'|^2+8-|2x-h-h'|^2 .
+\]
+This proves $HH(12)$. To exclude $a\le4$ use the first bound of
+\eqref{predict} again, now on $[0,4]$. It gives $|x-h'|^2<6$,
+forcing $x\in C_{h'}$ by \Lem{initial}. But $x$ predicts only
+$h$. This proves separation and completes the proof.
+\end{proof}
+\section{Small positive errors}
+\begin{proof}[Proof of Theorem~\ref{main}]
+We use \cite[Theorem 1]{twelve}. It provides a constant
+$\eta>0$ for which the desired upper density holds if every
+nonzero squared distance below twelve in $Y$ is within $\eta$
+of an even integer.
+
+For all sufficiently small $\eps$ in \eqref{test}, every point
+in space is within three of $A$. In fact, for any unit direction
+at any original site there is a tested vector with projection
+at least $0.9$. Otherwise pass to a limit of the $4319$ vectors
+and the direction along a sequence $\eps\to0$, contradicting
+the argument of \Lem{step} applied to those vectors (omit the
+extra opposite even if it is present). A nearest site at distance
+$d>3$ could therefore be improved by a tested step, since
+$4+\eps-1.8d<0$.
+
+If the criterion with this $\eta$ failed for arbitrarily small
+$\eps$, translate an offending pair in each example to put the
+first endpoint at zero. Pass to a local limit of the separated
+sets with the two types $A$ and $Y\setminus A$ distinguished.
+Such a subsequence exists by the uniform packing bound on the
+size of any fixed ball, finite-dimensional compactness and a
+diagonal argument on expanding balls. One can take limits on
+closed balls of integer radii, identifying them on the interiors
+of the smaller balls to avoid boundary issues. The uniform
+covering bound ensures a nonempty limiting original set.
+Each of its sites has $4319$ test contacts in that set, since
+all witnesses stay in a bounded ball around the site and remain
+distinct. Thus Theorem~\ref{exact} applies. The two endpoints
+limit to a pair with squared distance in $[4,12]$ at distance
+at least $\eta$ from $2\Z$, a contradiction.
+\end{proof}
+
+\paragraph{Scope and checks.}
+The count $4319$ is a local assumption on a subset. This proof
+does not show that such a subset exists at high density or that
+the predictions themselves have full stars. The script
+\texttt{check.py} verifies the new finite arithmetic. The
+density application also uses the mathematical arguments and
+certificates of \cite{twelve}.
+
+\begin{thebibliography}{3}
+\bibitem{round} \href{\linkbase/general16/round/round.pdf}
+{\emph{Rounding a contact star in dimension sixteen}}. Research draft.
+\bibitem{stars} \href{\linkbase/solo16/stars/stars.pdf}
+{\emph{Integral kissing configurations in dimension sixteen}}. Research draft.
+\bibitem{twelve} \href{\linkbase/solo16/annulus/twelve/twelve.pdf}
+{\emph{Four short distances in dimension sixteen}}. Research draft.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,636 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A strict gap for bounded-range corrections to the Fourier bound in dimension 16},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FOURIER UNIQUENESS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\smallavg}{\mathop{\mathrm{avg}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dlt}{\delta}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\cutoff}{R}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries A strict gap at every fixed radius\par}
+\medskip
+{\sffamily\color{leaf}\large How much can local counts add to the scalar Fourier bound?\par}
+\bigskip
+
+\noindent
+Consider sphere packings in dimension sixteen, with minimum
+separation two. A possible proof of the Barnes--Wall density bound
+would combine a positive Fourier comparison with a sharp bound on
+a weighted number of neighbors. We show a limitation that persists
+even if all local counts in the comparison are known exactly.
+
+Let $L$ be the Barnes--Wall lattice of covolume sixteen. Use
+$\widehat f(\xi)=\int f(x)e^{-2\pi\mathrm i x\cdot\xi}\,dx$.
+For any finite $R>0$ define
+\begin{equation}\label{objective}
+    D_R=\inf_f
+       \frac{\displaystyle\sum_{x\in L,\ |x|<R} f(x)}
+            {\widehat f(0)}
+\end{equation}
+over real radial Schwartz functions on $\R^{16}$ satisfying
+\[
+  \widehat f\ge0,\qquad \widehat f(0)>0,\qquad
+                   f(x)\le0\quad(|x|\ge R).
+\]
+Use of an open ball is convenient. Enlarging $R$ slightly covers
+a test on a closed ball.
+
+\begin{theorem}\label{main}
+For every finite $R>0$,
+\[
+                            D_R>1/16 .
+\]
+Nevertheless $D_R$ decreases to $1/16$ as $R$ tends to infinity.
+\end{theorem}
+
+For example, even a sharp inequality for a local weighted sum on
+the first two shells, including a proof covering every intermediate
+radius, could not by itself settle density by this route.
+Section~\ref{s:strategy} specifies the scope. The result gives
+no numerical lower estimate for the gap at a particular radius.
+
+\begin{theorem}\label{fake}
+For each $R>0$ there is a nonnegative radial tempered measure
+$\mu$ which agrees on $|x|<R$ with the rotational average of
+$\sum_{x\in L}\delta_x$. Its Fourier transform is a nonnegative
+measure and
+\[
+                       \widehat\mu(\{0\})=D_R.
+\]
+\end{theorem}
+
+Thus even the full radial pair distribution of $L$ out to any
+fixed distance is compatible, under these positivity conditions,
+with a strictly larger mass at zero in frequency. No realization
+by a packing is asserted. The obstruction uses the spacing of
+the squared lengths in $L$ and $L^*$ and a Fourier uniqueness
+argument for double zeros. We prove it without numerical optimization.
+
+\newpage
+\section{What kind of proof does the gap exclude?}\label{s:strategy}
+
+For a periodic point set $Y$ let $N$ be its number of points modulo
+a period lattice $\Lambda$, and $\rho=N/\cov(\Lambda)$.
+Let $\langle\,\cdot\,\rangle_x$ denote averaging over representatives
+of the points. For a test function in \eqref{objective}, Poisson
+summation gives
+\begin{align*}
+ \rho\widehat f(0)
+ &\le \frac{1}{N\cov(\Lambda)}
+ \sum_{v\in\Lambda^*}\widehat f(v)
+  \left|\sum_{x\in Y/\Lambda}e^{2\pi\mathrm i v\cdot x}\right|^2\\
+ &=\left\langle \sum_{y\in Y} f(y-x)\right\rangle_x
+ \le f(0)+\left\langle
+       \sum_{\substack{y\in Y\\0<|y-x|<R}} f(y-x)\right\rangle_x .
+\end{align*}
+Suppose geometry bounds the last average by $B$. For a proof valid
+for all periodic packings it must do so for $Y=L$. Hence
+\[
+             \frac{f(0)+B}{\widehat f(0)}\ \ge\ D_R .
+\]
+This holds regardless of how the local inequality is derived.
+It includes pointwise counts, averages with transfers between
+centers, or upper weights majorizing $f$ on the tested interval.
+It also covers nonradial real even comparisons if the estimate
+is required for all rotations of $L$. Average the functions over
+rotations. Positive sums of scalar comparisons on the same pair
+distribution reduce to one comparison.
+
+Two qualifications matter. First, the test drops the entire tail
+using its sign, and uses the Fourier side only through the constant
+term and positivity. The theorem leaves open estimates that charge
+long-range positive terms to other configurations, use additional
+information in frequency, or couple different point measures.
+Second, the geometric bound here has to supply a number $B$ for
+the displayed local average. A direct argument by cell volumes or
+one using additional terms depending on density need not have this
+form. The result does not preclude a proof of optimality.
+
+\subsection{The limit as the radius grows}
+
+Poisson for $L$ gives $D_R\ge1/16$. Enlarging $R$ and using the
+same function only adds nonpositive terms, so $D_R$ is nonincreasing.
+Take a real radial smooth bump of positive integral supported in
+the ball of radius $1/3$, and let $h$ be its convolution with itself.
+The function $h(x/R)$ is admissible and has no tail. Its quotient is
+\[
+ \frac1{16}\left(1+
+    \sum_{0\ne v\in L^*}\frac{\widehat h(Rv)}{\widehat h(0)}\right).
+\]
+The sum tends to zero faster than any inverse power, by Schwartz
+decay. For strictness at finite $R$ we need a uniqueness statement
+and a compactness argument.
+
+\newpage
+\section{Squared lengths and double zeros}\label{s:lengths}
+
+For reference, index sixteen coordinates by $\F_2^4$ and let $C$
+consist of the binary words of affine functions on this space. Put
+\[
+ L=\{y/\sqrt2:\ y\in\Z^{16},\ y\bmod2\in C,\ 
+                              \textstyle\sum_i y_i\equiv0\pmod4\}.
+\]
+This is the usual affine code model of Barnes--Wall. The five
+binary degrees of freedom give index $2^{11}$ before the sum
+condition, which doubles it as the words have even weight and one
+can add two to any coordinate. Scaling gives covolume $2^{12-8}=16$.
+Nonzero binary supports have size eight or sixteen. With empty
+support a single entry of absolute value two is excluded. Thus
+the minimum squared length is four, attained with two such entries.
+
+\begin{lemma}\label{shells}
+$L$ represents every even squared length at least four, and $L^*$
+represents every integer squared length at least two.
+\end{lemma}
+\begin{proof}
+For length square $4m$, take $y=2w$ where $|w|^2=2m$ by
+the four-square theorem. Its coordinate sum before doubling is
+even. For $4m+2$ with $m\ge1$, put eight entries $\pm1$ on an
+affine hyperplane. Outside that hyperplane use twice a four-square
+representation of $2m-1$. Adjust the sum modulo four by flipping
+one sign if needed.
+
+The dual contains $\sqrt2\Z^{16}$, giving all positive even squared
+lengths. It also contains $z/\sqrt2$ whenever $z\bmod2$ is orthogonal
+to $C$. Choose six distinct positions with binary sum zero, for
+instance the three nonzero vectors in each of two complementary
+two-spaces. Their incidence word is orthogonal to every affine
+function. Use ones there and twice a four-square representation
+of $m$ elsewhere to get squared length $3+2m$.
+\end{proof}
+
+\begin{theorem}[Fourier uniqueness]\label{uniq}
+Suppose $f,g=\widehat f$ are radial integrable functions on
+$\R^{16}$, using their continuous versions. Suppose that on all
+sufficiently large spheres
+\[
+     |x|^2=2n\ \text{for } f,\qquad
+     |\xi|^2=n\ \text{for }g,\qquad n\in\Z,
+\]
+the respective function and its radial derivative vanish.
+Then $f=g=0$.
+\end{theorem}
+
+By dilation we may take the two spacings equal to $h=\sqrt2$.
+Indeed $f(2^{1/4}x)$ has transform $2^{-4}g(2^{-1/4}\xi)$.
+We adapt the localization, moment and analytic continuation method
+of Kulikov, Nazarov and Sodin \cite[Sections 3 and 5]{KNS}.
+The extra gain we need comes from the two boundary conditions
+at each end of a radial interval.
+\newpage
+\section{A gain in the fourth moment}\label{s:gain}
+
+We work in the equally spaced squared-radius coordinates of
+Theorem~\ref{uniq}. The spherical average of
+$e^{2\pi\mathrm i t\omega_1}$ is
+\[
+  \Omega(t)=c\int_{-1}^1 e^{2\pi\mathrm i t u}
+            (1-u^2)^{13/2}\,du,\qquad \Omega(0)=1.
+\]
+For $0\le j\le 2$, four integrations by parts after differentiation
+give $|\Omega^{(j)}(t)|\le C(1+|t|)^{-4}$. In the radial inversion
+formula
+\[
+                     f(r)=\int g(\xi)\Omega(r|\xi|)\,d\xi
+\]
+this gives two continuous derivatives away from zero by dominated
+convergence. As $g$ is bounded and integrable,
+$\int |g(\xi)||\xi|^{-4}\,d\xi<\infty$ and $f(r)=O(r^{-4})$.
+In particular $\int |x|^4 |f(x)|^2\,dx<\infty$.
+The same holds for $g$, so both have two square-integrable weak
+derivatives by Plancherel.
+
+\begin{lemma}\label{beam}
+For $u\in C^2[0,1]$ with $u=u'=0$ at both ends,
+\[
+           \int_0^1 |u''|^2\ \ge\ \tfrac92\pi^4
+                         \int_0^1 |u|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Expand in sines $\sin(n\pi t)$ with coefficients $a_n$.
+By two integrations by parts the coefficients of $u''$ are
+$-n^2\pi^2 a_n$. Thus $\sum n^4|a_n|^2$ is finite, and the series
+for $u'$ converges absolutely and uniformly by Cauchy--Schwarz.
+Subtracting the endpoint equations for $u'$ gives
+$\sum_{n\ {\rm odd}} n a_n=0$. With $B=9/2$ this gives
+\[
+  |a_1|^2\le
+  \left(\sum_{\substack{n\ge3\\n\ {\rm odd}}}\frac{n^2}{n^4-B}\right)
+              \sum_{n\ge2}(n^4-B)|a_n|^2 .
+\]
+The factor in parentheses is at most
+$(18/17)(\pi^2/8-1)<(18/17)/4<1/(B-1)$.
+Apply Parseval.
+\end{proof}
+
+For a smooth window $w$ supported in the ball of radius $s$, write
+$u_z(x)=f(x)w(x-z)$. Fix
+\[
+             1<\gamma<\frac{(9/2)^{1/4}}{h}.
+\]
+This choice is possible since $h^4=4$. We claim that for a constant
+$C$ independent of $w,s,z$,
+\begin{equation}\label{localized}
+ \gamma^4 (|z|-s-C)_+^4\int |u_z(x)|^2\,dx
+             \ \le\ \int |\xi|^4|\widehat u_z(\xi)|^2\,d\xi ,
+\end{equation}
+where $t_+=\max(t,0)$. We can use the same constant for $g$.
+
+\newpage
+To prove \eqref{localized}, take $|z|-s$ sufficiently large. On
+every ray apply Lemma~\ref{beam} to $u_z$ on each successive
+interval $[a,b]=[\sqrt{hn},\sqrt{h(n+1)}]$ meeting its support.
+The endpoints are double zeros. We have
+\[
+ b-a=\frac h{a+b}\le\frac h{2a},\qquad
+ a\ge |z|-s-1
+\]
+for the intervals in question. Inserting radial weight $r^{15}$
+costs at most a factor $(b/a)^{15}$ tending uniformly to one.
+Thus on each such interval
+\[
+ \int_a^b |\partial_r^2 u_z|^2 r^{15}\,dr
+ \ \ge\ \left(\frac a b\right)^{15}
+          \frac92\pi^4 (2a/h)^4
+             \int_a^b |u_z|^2 r^{15}\,dr .
+\]
+Integrate in angle and use
+$|\partial_r^2 u_z|^2\le\sum_{i,j}|\partial_i\partial_j u_z|^2$.
+The space integral of the sum is $(2\pi)^4$ times the right hand
+side of \eqref{localized}. The slack in $\gamma$ permits the weight
+loss. Increase $C$ so that for smaller $|z|-s$ the left hand side
+is zero. This proves the claim.
+
+\section{From four moments to Gaussian decay}\label{s:decay}
+
+Let $\Phi$ be increasing and convex on $[0,\infty)$ with
+$\Phi(0)=0$. Applying Jensen's inequality to the probability
+density $|\widehat u_z|^2/\|u_z\|_2^2$ in \eqref{localized}
+and integrating over $z$ gives, for $\|w\|_2=1$,
+\begin{equation}\label{mom}
+ \begin{split}
+ \int \Phi\big(\gamma^4(|x|-2s-C)_+^4\big)|f(x)|^2\,dx
+   &\le \iint \Phi(|\xi+\eta|^4)
+          |g(\xi)|^2|\widehat w(\eta)|^2\,d\xi\,d\eta .
+ \end{split}
+\end{equation}
+Terms with $u_z=0$ contribute zero. On the left we used
+$|z|\ge |x|-s$ on the window. For the right side, Plancherel
+in the translation variable gives
+\[
+  \int |\widehat u_z(\lambda)|^2\,dz
+             =\int |g(\lambda-\eta)|^2|\widehat w(\eta)|^2\,d\eta .
+\]
+Indeed $\widehat u_z(\lambda)$ is the Fourier transform at $z$ of
+$g(\lambda-\eta)\widehat w(\eta)$ as a function of $\eta$.
+
+\subsection{No assumption of higher moments}
+
+Take one fixed smooth compactly supported window. For an integer
+$k\ge1$ let $\Phi$ agree with $t^k$ up to $T>0$ and continue it
+by the tangent line beyond $T$. Then \eqref{mom} is finite by the
+fourth moments. For $b\ge1$,
+\[
+                b\Phi(t)\le\Phi(bt)\le b^k\Phi(t).
+\]
+The lower bound follows from convexity and the upper bound follows
+from monotonic decrease of $\Phi(t)/t^k$.
+
+\newpage
+Choose $1<\gamma_0<\gamma$ and put
+$I_T(f)=\int\Phi(|x|^4)|f(x)|^2\,dx$. For all sufficiently large
+$|x|$, the argument of $\Phi$ on the left of \eqref{mom} is at
+least $\gamma_0^4|x|^4$. On the remaining bounded set use
+$\Phi(t)\le t^k$. For any $\epsilon>0$,
+\[
+ \Phi(|\xi+\eta|^4)\le
+ (1+\epsilon)^{4k}\Phi(|\xi|^4)+(1+1/\epsilon)^{4k}|\eta|^{4k}
+\]
+by distinguishing $|\eta|\le\epsilon|\xi|$ and its complement.
+Consequently
+\[
+      \gamma_0^4 I_T(f)
+        \le (1+\epsilon)^{4k} I_T(g)+O_{k,\epsilon}(1)
+\]
+uniformly in $T$. Choose $(1+\epsilon)^{4k}<\gamma_0^4$, add
+the reversed inequality, and let $T$ tend to infinity. Fatou's
+lemma proves finiteness of every moment on both sides.
+
+\subsection{Tracking the growth}
+
+Assume $f$ is nonzero and normalize $\|f\|_2=\|g\|_2=1$.
+For any $u$ of unit norm let
+\[
+                M_p(u)=\left(\int|x|^p|u(x)|^2\,dx\right)^{1/p}.
+\]
+For $p=4k$, \eqref{mom} with $\Phi(t)=t^k$ and Minkowski on
+the two probability spaces give
+\begin{equation}\label{pair}
+             \gamma M_p(f)\le
+       M_p(g)+M_p(\widehat w)+\gamma(2s+C).
+\end{equation}
+Here one uses $|x|\le (|x|-2s-C)_++2s+C$.
+
+We may choose a smooth window at each $p$ with
+$s+M_p(\widehat w)=O(\sqrt p)$. Take a nonnegative smooth
+probability density $\psi$ supported on the unit ball. Use the
+convolution of $p$ copies of the density of $X/\sqrt p$ when
+$X$ has density $\psi$, then normalize in $L^2$. The support
+has radius at most $\sqrt p$. Before normalization the Fourier
+transform is $\widehat\psi(\eta/\sqrt p)^p$, whose squared integral
+is bounded below by a positive constant on a fixed ball since
+$|\widehat\psi(t)|\ge1-C_1|t|^2$ near zero. Moreover
+\[
+ \int |\eta|^p|\widehat\psi(\eta/\sqrt p)|^{2p}\,d\eta
+ \le p^{p/2+8}\big(\sup_t |t||\widehat\psi(t)|\big)^p
+          \int|\widehat\psi(t)|^2\,dt
+\]
+since $p\ge4$ and $|\widehat\psi|\le1$. This proves the assertion.
+
+Adding \eqref{pair} to its reverse now gives
+$M_p(f)+M_p(g)=O(\sqrt p)$ since $\gamma>1$.
+Monotonicity of the moment roots extends this to all $p\ge4$.
+Expanding the exponential shows that
+$\int e^{c|x|^2}(|f(x)|^2+|g(x)|^2)\,dx<\infty$ for some $c>0$,
+using $m!\ge(m/e)^m$.
+\newpage
+\section{Using the zeros in a sector}\label{s:sector}
+
+By Cauchy--Schwarz the conclusion of Section~\ref{s:decay}
+gives $\int e^{\pi b|\xi|^2}|g(\xi)|\,d\xi<\infty$ for some
+$b>0$, and similarly for $f$. Fourier inversion on the first
+coordinate axis extends $F(t)=f(te_1)$ to an even entire function.
+For complex $t$,
+\begin{equation}\label{type}
+             |F(t)|\le C_b e^{\pi(\Im t)^2/b}
+\end{equation}
+by completing the square in the inversion integral.
+
+The entire function $H(z)=F(\sqrt z)$ satisfies
+\[
+             |H(z)|\le C_b
+             \exp\big(\pi(|z|-\Re z)/(2b)\big).
+\]
+Its zeros at all sufficiently large $hn$ are at least double.
+In the sector $|\arg z|\le\theta<\pi/2$ outside a sufficiently
+large disk, the quotient
+\[
+                         Q(z)=\frac{H(z)}{\sin^2(\pi z/h)}
+\]
+therefore has removable singularities only. It has at most
+exponential growth there. Indeed the denominator is bounded away
+from zero outside fixed small disks about $h\Z$, and the maximum
+principle fills the disks about the large positive zeros.
+Choose $0<\theta<\pi/2$. On the two rays of the sector,
+$|Q(z)|\le C e^{-\pi A\Re z}$ with
+\[
+      A=\frac2h\tan\theta-\frac{\sec\theta-1}{2b}.
+\]
+This follows from the exponential growth of $|\sin(\pi z/h)|$
+in $|\Im z|$. Apply Phragm\'en--Lindel\"of to $Q(z)e^{\pi A z}$.
+For clarity one can first multiply by $\exp(-\epsilon z^\alpha)$
+with $1<\alpha<\pi/(2\theta)$, use the maximum principle on
+annular sectors, then let $\epsilon$ decrease to zero.
+Thus the same bound holds on the positive ray. Taking
+$\tan\theta=4b/h$ and using $\sec\theta-1\le\tan^2\theta/2$
+gives $A\ge4b/h^2=2b$. It follows that
+\[
+                  |f(x)|\le C' e^{-2\pi b|x|^2}.
+\]
+In particular the weighted absolute integral for $f$ is finite at
+rate $3b/2$. Reverse the roles and repeat. Both functions have
+arbitrarily large Gaussian rates.
+
+To finish, take $b=2$ in \eqref{type}. The entire function
+$F(t)e^{\pi t^2}$ is bounded on the real axis. It is also bounded
+in closed angular neighborhoods of both imaginary rays because
+$\cos(2\varphi)+\sin^2(\varphi)/2<0$ near $\varphi=\pm\pi/2$.
+The remaining sectors have angle less than $\pi/2$ and the
+function grows at most as $e^{C|t|^2}$. The same sector argument,
+now with an exponent larger than two and coordinates along each
+bisector, makes it bounded everywhere. It tends to zero on the
+real axis, so Liouville gives $F=0$. This contradicts normalization
+and proves Theorem~\ref{uniq}.
+
+\newpage
+\section{Excluding approximation at fixed radius}\label{s:compact}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Only strictness remains. Suppose the quotient \eqref{objective}
+tends to $1/16$ along a sequence $f_j$, and put $g_j=\widehat f_j$.
+Normalize $f_j(0)=1$, possible since $\int g_j>0$. We have
+\[
+ \|g_j\|_1=1,\quad |f_j|\le1,\quad
+ 0<g_j(0)=\int f_j\le |B_R|,\quad
+ \|f_j\|_1\le2|B_R|.
+\]
+The last bound uses the sign outside $B_R$ and the positive integral.
+By Poisson summation the difference
+\begin{equation}\label{diff}
+ \sum_{\substack{x\in L\\|x|<R}} f_j(x)-\tfrac1{16}g_j(0)
+   = \tfrac1{16}\sum_{0\ne v\in L^*}g_j(v)
+      +\sum_{\substack{x\in L\\|x|\ge R}}(-f_j(x))
+\end{equation}
+tends to zero, since the denominator in \eqref{objective} is bounded.
+Every term on the right is nonnegative.
+
+The two families are uniformly bounded and equicontinuous on compact
+annuli. Indeed in the spherical integral formula of
+Section~\ref{s:gain} one has
+$|\xi||\Omega'(r|\xi|)|\le C/r$ uniformly, and both input norms
+in $L^1$ are bounded. Take a subsequence converging locally uniformly
+off zero on both sides. The limits $f,g$ are integrable by Fatou's
+lemma and form a Fourier pair by dominated convergence against
+Schwartz functions. Use their continuous versions. No convergence
+at zero was assumed.
+
+The signs pass to the limits off zero. Equations~\eqref{diff}
+and Lemma~\ref{shells} force the zeros in Theorem~\ref{uniq}.
+Every sufficiently large one is a local extremum in the radial
+variable, so the derivatives vanish too. The theorem gives
+$f=g=0$. But then
+\[
+             0<g_j(0)\le\int_{B_R}|f_j|\ \longrightarrow\ 0
+\]
+by dominated convergence. The finite sum on the left of
+\eqref{diff} tends to one since $f_j(0)=1$. This contradicts
+\eqref{diff}.
+\end{proof}
+
+The proof also works for continuous integrable Fourier pairs with
+both sides integrable if one has the nonnegative Poisson discrepancy
+in \eqref{diff}, or just the corresponding lower bound for each
+finite subsum on the right. The normalization and annular compactness
+are useful here. A formal double-zero argument with a smooth limiting
+function assumed in advance would leave a possible escape through
+nonsmooth limits.
+
+\newpage
+\section{The dual extension}\label{s:dual}
+
+\begin{proof}[Proof of Theorem~\ref{fake}]
+Let $\alpha$ be the rotation average of the finite measure
+$\sum_{x\in L,\ |x|<R}\delta_x$. Work first with real radial Schwartz
+functions. Put $c=D_R$. We have
+\[
+  \ell(f)=\alpha(f)-c\widehat f(0)\ \ge0
+     \quad\text{if}\quad -f\ge0\text{ on }|x|\ge R,\quad
+        \widehat f\ge0 .
+\]
+This follows from \eqref{objective} when $\widehat f(0)>0$, and
+from Poisson summation when $\widehat f(0)=0$.
+
+On pairs $(A,B)$ of real radial Schwartz functions use the order
+requiring the first component to be nonnegative on $|x|\ge R$
+and the second everywhere. Thus inequalities in the first component
+ignore the interior of the ball. Regard $\ell$ as a linear functional
+on the subspace $Jf=(-f,\widehat f)$. We first show that for every
+pair there exists $Jf\ge(A,B)$.
+
+Choose a real smooth radial bump supported inside $B_{R/3}$ with
+nonzero integral and let $q$ be its convolution with itself.
+We need a radial Schwartz function $H$ supported inside $B_R$ with
+$\widehat H\ge |B|+|\widehat A|$. As $\widehat q\ge0$ is bounded
+below by some $\delta>0$ on a neighborhood of zero, take a fine
+cubic lattice of frequencies whose centered fundamental cube lies
+in that neighborhood. For each lattice frequency $v$ take the
+supremum of $(|B|+|\widehat A|)/\delta$ over the cube translated
+by $v$. These coefficients decay faster than every power. With
+these coefficients the sum of translates $\widehat q(\cdot-v)$
+dominates $|B|+|\widehat A|$ and converges in Schwartz space.
+Its inverse transform is supported on the support of $q$ by
+modulation. Averaging over rotations gives $\widehat H$ as desired.
+Now $f=H-A$ works.
+
+Consequently
+\[
+          p(A,B)=\inf\{\ell(f):Jf\ge (A,B)\}
+\]
+is finite. The lower bound follows by majorizing $(-A,-B)$ and
+using positivity on the subspace. This sublinear functional equals
+$\ell$ on $Jf$. Hahn--Banach gives a linear extension bounded above
+by $p$ on all pairs. It is positive in the indicated order, since
+$p(-A,-B)\le0$ on positive pairs.
+
+Write the extension as $P(A)+Q(B)$. Extend $P,Q$ to all real
+Schwartz functions by first averaging over rotations. They are
+positive linear functionals. Moreover $P$ annihilates all functions
+supported in the open ball. We justify that these functionals are
+tempered measures on the next page.
+
+\newpage
+If a positive linear functional on Schwartz space were discontinuous,
+there would be a sequence $u_j$ with value at least one and
+$p_j(u_j)\le2^{-j}$ for an increasing defining sequence of Schwartz
+seminorms. There exists a nonnegative Schwartz majorant of
+$\sum_j |u_j|$. Indeed its supremum on successive unit cubes
+decays faster than any power by the seminorm bounds. Sum those
+suprema times translates of a fixed nonnegative smooth compactly
+supported function at least one on the unit cube. The resulting
+Schwartz function dominates every partial sum of the $u_j$, which
+contradicts positivity. This proves continuity. The usual
+representation of positive distributions by measures applies.
+
+Denote the two measures by $\beta,\nu$. Set $\mu=\alpha+\beta$.
+Since $\beta$ is supported on $|x|\ge R$, the local restriction is
+as asserted. The extension identity gives
+\[
+  \mu(f)=\alpha(f)+\beta(f)
+         =c\widehat f(0)+\nu(\widehat f).
+\]
+This identity extends to arbitrary Schwartz functions by rotation
+averaging and complex linearity. Thus $\widehat\mu=c\delta_0+\nu$,
+since the measures are even. Finally any such extension with
+$\widehat\mu(\{0\})=c'$ must satisfy
+\[
+        c'\widehat f(0)\ \le\ \mu(f)\ \le\ \alpha(f)
+\]
+for every admissible $f$ in \eqref{objective}. Hence $c'\le D_R$,
+giving equality.
+\end{proof}
+
+\section{Consequences for a search}
+
+The gap is present even with the true Barnes--Wall weights on
+every shell up to a fixed radius. Extra tests which the radialized
+local statistics of the actual lattice already satisfy cannot
+prevent the extension if the only constraint on the remaining
+pair data is nonnegativity in space and in frequency.
+For example one may supply the exact local higher correlations
+by rotating the actual lattice jointly. Conditions linking those
+local configurations to distant pairs are a different matter.
+
+One way around the theorem would be to estimate a Fourier
+comparison with positive contributions arbitrarily far away.
+The estimates must then use some additional information. Another
+would be to use local geometric tests that relate point counts
+directly to volume. Neither conclusion grants sharpness to these
+other approaches.
+
+\begin{thebibliography}{1}
+\bibitem{KNS}
+A.~Kulikov, F.~Nazarov and M.~Sodin,
+\emph{Fourier uniqueness and non-uniqueness pairs},
+J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{21} (2025), 84--130.
+\arx{2306.14013}.
+\end{thebibliography}
+\end{document}

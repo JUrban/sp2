@@ -79,6 +79,16 @@ At each marked site choose one such copy. Use its original
 lattice Voronoi cell as a proposed region of volume sixteen, even
 if the actual Voronoi cell is smaller \cite{small}.
 
+\textbf{Theorem~\ref{all}} shows that all these assignments
+can be made simultaneously. They avoid every other open unit
+ball, and they have disjoint interiors. The proof uses the sharp
+insertion theorem \cite{insert}, a case analysis on fifteen
+absolute coordinates, and a projected configuration of 36 lines.
+The extra requirement that shared neighbors belong to both
+translated lattices excludes cases that pass all the individual
+distance tests. The result gives a sharp bound on the density
+of the marked sites. General optimality remains open.
+
 \section{Setting and a first result}
 
 Translate one marked site to zero. Write $L$ for the chosen
@@ -192,7 +202,7 @@ Adjoin zero to these five to obtain a signed element of $T$.
 
 \subsection{A large entry}
 
-Put $B=a-b$. Then $u+v$ and $u-v$ must both lie in
+Assume $b>a-h$. Put $B=a-b$. Then $u+v$ and $u-v$ must both lie in
 $\{B,B-1\}$ by \eqref{line} with the plus sign on $b$.
 Consequently the only possible pairs are
 \[
@@ -304,7 +314,7 @@ distinct from all four, as they contain no line. Call its entry
 $r$. By \eqref{five} applied to $4p+r>a$, we have $4p+r=a+1$,
 so $r=2-2p$. Reversing this sign gives $6p-2$. It exceeds
 $a+1-h$ whenever $4p>4-h$. If $p\le (4-h)/4$, the formula
-$r=2-2p$ gives $r>p$. In the uses below $p=b$ rules this out.
+$r=2-2p$ gives $r>p$. This contradicts $p=b$.
 For larger $p$ the value $6p-2$ must be $a$, since it is less
 than $a+1$. This requires $p=3/4$ and $r=1/2$, also excluded.
 \end{proof}
@@ -438,9 +448,339 @@ all other positive entries are at most $p-\delta/2<1/2$.
 
 This proves both ordered bounds in \Lem{order}, completing
 Theorem~\ref{both}.\hfill$\square$
+\newpage
+\section{Simultaneous allocation}\label{allocate}
+
+\begin{theorem}\label{all}
+In an arbitrary unit-ball packing in $\R^{16}$, at every marked
+site $x$ choose an oriented copy $Q_x$ of the lattice cell as
+above. For any two marked sites $x,y$,
+\[
+                 |v-x|\le |v-y|\qquad(v\in Q_x).
+\]
+The regions $Q_x$ have disjoint interiors and each has volume
+sixteen, contains the unit ball at $x$ and lies in the ball of
+radius $\sqrt3$ there. They avoid the interiors of all other
+unit balls, marked or unmarked.
+\end{theorem}
+
+In particular one can assign a volume across a face of the actual
+Voronoi cell when it is cut short as in \cite{small}.
+The result only needs the \emph{presence} of both shells. There
+is no requirement on the intervening sites, the status of the
+neighbors, or the absence of other sites up to any specified
+distance. By comparison the earlier assignment of \cite[Theorem
+8]{stars} allows other periodic reference packings but requires
+agreement through distance $\sqrt{12}$.
+
+\begin{cor}\label{count}
+Let $E$ be any finite subset of the packing, of which $m$ are
+marked in the ambient packing. Writing $V=\pi^8/8!$, we have
+\[
+ \vol\left(\bigcup_{x\in E}B_{\sqrt3}(x)\right)
+                \ge16m+V(|E|-m).
+\]
+If the upper limiting fraction of unmarked sites in large
+windows is at most $\varepsilon$, the upper occupied fraction in
+those windows is at most
+\[
+       \frac{\Delta}{1-(1-\Delta)\varepsilon},
+                 \qquad \Delta=V/16,
+\]
+for ball windows with radii tending to infinity. In particular
+the marked sites alone have upper density at most $\Delta$.
+\end{cor}
+\begin{proof}
+For the union, use $Q_x$ for the marked sites in $E$ and the
+ordinary unit balls for the others. Take $E$ to be the centers in
+a ball of radius $R$ and bound the union by the ball with radius
+increased by $\sqrt3$. Divide by the window volume and pass to
+the limit. The possible error from unit balls crossing the
+boundary is bounded by the volume of an annulus of bounded
+width, negligible in the limit. The same argument applies to
+the marked sites by themselves.
+\end{proof}
+
+We prove Theorem~\ref{all} in the rest of the paper. Keep
+the notation of Section~1. It suffices to show $v\cdot d\le z$
+for $v\in Q$ with $2+h\le z<6$ and no common contact.
+Consequently $s\cdot d\le z-1$ for every $s\in S$. The two
+cases to consider are whether some $t\in T$ has $t\cdot d=z+1$.
+
+\newpage
+\section{No second neighbor touches the other site}\label{sums}
+
+Suppose $t\cdot d\le z$ for all $t\in T$. The maximum of
+$s\cdot d$ must equal $z-1$. Otherwise it is at most $z-h$.
+Then $\sqrt{3/(2z)}\,d$ would be strictly inside the polytope
+of \cite[Equation (2.1)]{insert}. In fact
+\[
+  \sqrt{3/(2z)}(z-h)< (6-h)/2<296/125,\qquad
+  \sqrt{3z/2}<3 .
+\]
+This is impossible for a vector of squared length three.
+
+In the frame of \Sec{major}, $z=2a+1$, $2a\le5$. We show
+the stronger inequality $Y\le z$, which suffices by
+\Lem{order}. Put $x=(a,y_1,\ldots,y_{15})$. Choose positions
+$1,2$ for the two largest remaining entries in decreasing order.
+As in \cite[Section 2]{insert}, record the parity $p$ and binary
+index sum $q$ of the negative entries of $d$. Here and only here
+in the proof of this case, $p,q$ refer to this sign data.
+It suffices to take $p\in\{0,1\}$, $q\in\{0,1,2,3,4\}$ using a
+linear relabeling fixing $1,2$. Let $G$ be the group fixing
+$1,2,q$ in $\mathrm{GL}(4,2)$. It acts by coordinate
+permutations fixing the last coordinate of $X=(x,1)^\top$.
+
+The data \code{sums.jsonl} give an identity for each case,
+\begin{equation}\label{sumid}
+ z-Y-m(|x|^2-2z)
+   =\frac1{|G|}\sum_{g\in G}\sum_k c_k(A_k gX)(B_k gX).
+\end{equation}
+Here $z$ means the linear expression $2a+1$, and $m,c_k$
+are specified rational numbers with $c_k>0$. The permitted
+factors are
+\begin{itemize}
+\item $1$, the coordinates of $x$, $5-2a$, and the nonnegative
+ordering differences $x_i-x_j$ for $i=1,2$ and $i<j\le15$,
+\item $2a-s\cdot d$ or $2a+1-t\cdot d$ for $s\in S$ or $t\in T$,
+written using the chosen signs, or twice such a function.
+\end{itemize}
+These are invariant as a list under the group since the sign
+patterns with the specified parity and index sum differ by a
+code sign change.
+
+Use \code{python -B sums.py} to check the identities by direct
+expansion. Each line contains $p,q,m$ and a list of triples
+$c_k,A_k,B_k$. For every group element the factors are tested
+against the actual shells obtained by the coordinate rotation.
+The proof check clears denominators and verifies each coefficient
+of a homogeneous quadratic in seventeen variables. As $|x|^2=2z$,
+\eqref{sumid} proves the assertion. This completes the case
+where no second neighbor touches $d$.
+
+\newpage
+\section{Contacts at a second neighbor}\label{frame}
+
+Suppose $t\in T$ satisfies $d\cdot t=z+1$. Put
+\[
+       u=(z-5)/2,\qquad M=1+u.
+\]
+We need some elementary finite geometry of the decompositions
+of $t$ into two contacts.
+
+\begin{lemma}\label{geometry}
+There are 72 vectors $s\in S$ with $s\cdot t=3$. They generate
+the index-three sublattice
+$\{w\in L:w\cdot t\equiv0\pmod3\}$. The 72 vectors $p=s-t/2$
+form 36 antipodal pairs in $t^\perp$ of squared length $5/2$.
+Distinct nonopposite vectors have product $\pm1/2$. Taking
+one from each pair gives
+\begin{equation}\label{frameeq}
+             \sum_p pp^\top=6(I-tt^\top/6).
+\end{equation}
+If two oriented vectors $p,q$ have product $-1/2$, there are
+sixteen vectors $r$ with $p\cdot r=q\cdot r=-1/2$. Write $G$
+for twice the Gram matrix of these sixteen vectors. Then
+\[
+ G\ones=8\ones,\qquad G^2=8G,
+ \qquad G\ell\ne 8\ell
+   \quad\text{for every indicator $\ell$ of six positions}.
+\]
+\end{lemma}
+\begin{proof}
+Return to the first coordinate model
+$L=\{y/\sqrt2:y\bmod2\text{ affine},\ \sum y_i\equiv0\pmod4\}$,
+with $y$ integral. The affine permutations and the sign changes
+on even sets with zero index sum preserve $L$. They act
+transitively on $T$. Indeed a numerator of $t$ consists of signed
+units on a hyperplane with an odd number negative, and one signed
+two outside. Use an affine index permutation to align the plane
+and the exceptional position. The required sign changes on the
+plane are even in number. The remaining seven positions on the
+parallel plane can complete the change to a code word whatever
+choice of sign was required at the exceptional position.
+This follows since they affinely span the parallel plane.
+
+The finite checks in \code{frame.py} therefore require just
+one $t$. The script uses units of $1/\sqrt8$ and finds the 72
+vectors by integer products. They are in the indicated sublattice
+and sixteen have determinant of absolute value 48, its covolume.
+The index is three because another contact has product one with
+$t$. Pairing $s$ with $t-s$ gives the antipodal assertion.
+The script checks all products and \eqref{frameeq} by summing
+the outer products over both signs. For all 1260 unordered
+negative pairs of oriented vectors it forms $G$ and verifies
+the first two identities. For the last check it suffices to
+count intersections with negative positions in each row.
+To have $G\ell=8\ell$ the count would be one on the six rows
+in the subset and three on every other row, since the diagonal
+is five. None of the $\binom{16}{6}=8008$ candidates passes
+in any case.
+\end{proof}
+\newpage
+\subsection{The range of the projections}
+
+Write $c_p=p\cdot d$. By \eqref{gaps} applied to $t/2\pm p$
+and the absence of a common contact, each line has
+\[
+ |c_p|=M\quad\text{or}\quad |c_p|\le M-\delta.
+\]
+Call a line in the first case active, orienting it so $c_p=M$.
+Use one representative for each of the 36 lines. By
+\eqref{frameeq},
+\begin{equation}\label{mass}
+ \sum c_p^2=6\left(2z-\frac{(z+1)^2}{6}\right)=24-4u^2 .
+\end{equation}
+In particular $36(1+u)^2\ge24-4u^2$. The range $2+h\le z<6$
+then gives
+\[
+                        -1/5<u<1/2 .
+\]
+
+\begin{lemma}\label{farcase}
+If $u\ge31/100$, then $d\cdot v\le z$ for all $v\in Q$.
+\end{lemma}
+\begin{proof}
+For $u\ge83/200$, $z\ge5.83>3+2\sqrt2$. Since $t\cdot v\le3$
+and $|v|\le\sqrt3$, subtracting $t/3$ gives
+\[
+ d\cdot v\le1+\sqrt3|d-t/3|=1+\sqrt{3(2z-2(z+1)/3+2/3)}
+             =1+2\sqrt z\le z.
+\]
+
+For $31/100\le u\le83/200$, at least five lines are active.
+Otherwise
+\[
+ 24-4u^2\le4(1+u)^2+32(u+0.268)^2,
+\]
+which fails even at the upper endpoint and hence throughout the
+interval. The decimal uses $2-h<0.268$. Choose five active
+vectors and let $A$ be the mean of the corresponding $s=t/2+p$.
+We have $A\cdot d=z-1$, $A\cdot t=3$, $A\cdot v\le2$ and
+$|A|^2\le12/5$, since distinct contacts have product at most two.
+Thus
+\[
+ d\cdot v\le15/8+\sqrt3\,|d-t/8-3A/4|.
+\]
+The right side is at most $z$ because
+\[
+ (z-15/8)^2-3\left(2z-(z+1)/4-3(z-1)/2+6/64+18/32+27/20\right)
+ \ge1651/40000.
+\]
+The left side is increasing for $z\ge5.62$ and the lower bound
+is its value at $5.62$.
+\end{proof}
+
+\newpage
+\subsection{A discrete constraint from a negative pair}
+
+Suppose now that $u<31/100$. There must be at least nine active
+lines. Otherwise \eqref{mass} gives
+\[
+ 24-4u^2\le8(1+u)^2+28(u+0.268)^2,
+\]
+which fails throughout $-1/5<u\le31/100$ by direct expansion.
+Among nine active vectors two have negative inner product.
+Indeed if all products were $1/2$, the Gram matrix on those
+nine vectors would have largest eigenvalue $2+9/2>6$,
+contradicting \eqref{frameeq}. Fix such a pair $p,q$ and use
+the sixteen vectors $r$ of \Lem{geometry}.
+
+The vector $t/2+p+q+r$ is in $L$, being the sum of three
+contacts minus $t$. Its squared length is
+$6/4+3(5/2)-3=6$. Applying \eqref{gaps} to this vector gives
+\[
+                    c_r\in(-\infty,1-u-h]\cup\{-u,1-u\}.
+\]
+For an inactive line we have $|c_r|\le u+2-h$, and
+$-(u+2-h)>1-u-h$. Thus the lower interval can contain only the
+negative active value $-1-u$. For all sixteen vectors put
+\[
+                   c_r=-u+\ell_r,\qquad
+                   \ell_r\in\{-1,0,1\}.
+\]
+
+The sum of these sixteen vectors is $-4(p+q)$.
+Apply \eqref{frameeq} to $p+q$. The two terms from $p,q$
+give $2(p+q)$. All other lines are perpendicular to $p+q$
+or represented by exactly one of the sixteen vectors contributing
+$-r$. Consequently,
+\begin{equation}\label{discrete}
+                       \sum_r\ell_r=-8+8u .
+\end{equation}
+Now the column of $c_r$ is in the image of its Gram matrix,
+so \Lem{geometry} gives $G\ell=8\ell$. Modulo two the matrix
+$G$ is all ones. Therefore $\sum\ell_r$ is even and $4u$ is
+integral. The only possible values are $u=0$ and $u=1/4$.
+
+If $u=1/4$, $1-u=3/4$ exceeds the inactive bound and differs
+from both active values. Thus $-\ell$ is a zero-one column.
+It has six ones by \eqref{discrete}, contradicting the last
+assertion of \Lem{geometry}. This leaves $u=0$, or equivalently
+$|d|^2=10$.
+
+\newpage
+\section{Excluding squared distance ten in this case}\label{ten}
+
+At $u=0$ exactly 24 of the 36 lines are active. Indeed the
+sum of squares is 24, and $23+13(2-h)^2<24$. The other twelve
+have product zero. In particular all 72 contacts in
+\Lem{geometry} have integral product with $d$.
+
+Put $b'=d-t$. This vector is perpendicular to $t$ and has
+squared length four. It pairs integrally with the index-three
+sublattice of \Lem{geometry}. The dual of that sublattice is
+$L^*+\Z t/3$, by inclusion and index. Writing
+$b'=w+k t/3$ for $w\in L^*$ gives
+\[
+                         |w|^2=4+2k^2/3 .
+\]
+Every dual squared length is integral \cite[Lemma 5]{small},
+so $3\mid k$ and $b'\in L^*$.
+
+The last finite check uses \code{ten.py} with the same $t$
+as in \code{frame.py}. The following details specify the
+enumeration and its verification.
+\begin{itemize}
+\item In the first coordinate model write
+$b'=(v+\eta\ones)/\sqrt2$, with $v\in\Z^{16}$, odd support of
+even size and index sum zero, and $\eta=0$ or $1/2$.
+The numerator has squared length eight. Integral numerators
+have two signed twos, a signed two and four signed units,
+or eight signed units. Half-integral numerators have two
+absolute entries $3/2$ and fourteen entries $1/2$.
+The two positions and the parity word determine all signs
+in this last case.
+\item Of these 522720 possibilities, 161910 are perpendicular
+to $t$. Retain those with $|s\cdot b'|\le1$ for every one
+of the 72 contacts, since $s\cdot b'=c_{s-t/2}$.
+This gives 7560 candidates for $d$.
+\item Take orbits by a list of signed permutations fixing $t$.
+Each permutation is checked to be affine and each sign change
+is checked to have even size and index sum zero. The program
+enumerates the full orbit of each representative under the
+chosen generators. It checks containment in the candidate set,
+disjointness and exhaustion. The sizes are
+\[
+                 224,1792,56,1344,336,448,672,1792,672,224.
+\]
+\item For each representative, 410 points of $S\cup T$ are at
+distance two or $\sqrt6$ from $d$. Every such point belongs to
+the translated lattice at $d$. The data \code{ten.json} specify
+the representative and sixteen indices into this list in the
+order of \code{coords.py}, starting at zero. Subtract $d$ from
+each selected point and take the determinant. In each of the
+ten cases the absolute value is eight. This contradicts
+covolume sixteen, just as in \Sec{exception}.
+\end{itemize}
+
+This excludes the last case and proves Theorem~\ref{all}.
+\hfill$\square$
 
 \begin{thebibliography}{2}
 \bibitem{small}\emph{A smaller Voronoi cell in dimension 16}, companion paper, \code{../localcell.pdf}.
 \bibitem{insert}\emph{The sharp insertion radius}, companion paper, \code{../insert/insert.pdf}.
+\bibitem{stars}\emph{Integral kissing configurations in dimension sixteen}, \code{followup/solo16/stars/stars.pdf}.
 \end{thebibliography}
 \end{document}

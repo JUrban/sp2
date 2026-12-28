@@ -1,0 +1,19 @@
+# Arbitrary occupation with doubled Barnes–Wall periods
+
+[Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
+
+Let $L$ be Barnes–Wall of minimum length two, $G=L^*$ the reciprocal grid. Any subset of $G$ at minimum distance at least two with periods containing $2L$ has number density at most $1/16$, with equality only on the [periodic equality list](../../solo16/modular.pdf). This is a sharp bound on **every** arrangement of up to $2^{24}$ possible sites under these periods. No linearity assumption on the occupied classes is needed. The question with arbitrary periods remains open here.
+
+* More precisely, if $m$ classes are occupied and $P$ ordered pairs between them have odd squared distance then $m^2+P\le65536m$. Equality in the bound on $m$ forces even squared distances.
+* The same density bound allows displacements of the sites by less than $(2-\sqrt3)/2$ for the given periods. The paper also treats small simultaneous affine deformation and individual movements and gives a rigidity statement. This last result uses [vacancies and strain](../holes/holes.pdf) and the [discrete Korn inequality](../korn/korn.pdf).
+
+## Verification
+
+The sign proof in the paper is analytic. For a separate verification, run from this directory with a C++20 compiler and 300 MB available memory.
+
+~~~sh
+g++ -std=c++20 -O3 check.cc -o /tmp/check16
+/tmp/check16
+~~~
+
+The program constructs the two forbidden shells and the full odd indicator. It transforms the resulting integer array by the direct product decomposition and checks every Fourier coefficient. See the last section of the paper for the coordinates and size bounds.

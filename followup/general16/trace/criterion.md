@@ -4,6 +4,8 @@ This gives additional choices in the [unrestricted criterion](../../solo16/unive
 
 ## A spherical count
 
+For background see Balla, [Small codes](https://doi.org/10.1112/blms.13019), and He, [Spherical codes with $2d+k$ points](https://hexagonmath.org/pdf/2612.02972), Lemma 2.1 of the December 2026 preprint. The latter uses a closely related nonnegative matrix and cubic trace. Here we set the diagonal to zero and keep finite bounds throughout.
+
 There are at most **30** unit vectors in $\mathbb R^{15}$ with pairwise inner products at most $c=.0252$. Equality in the count is possible by taking an orthonormal basis with its negatives.
 
 Suppose we have 31 and let $H$ be their Gram matrix. Write $J$ for the matrix of ones. Define

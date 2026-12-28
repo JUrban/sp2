@@ -36,3 +36,8 @@ python3 operator_check.py --workers 4
 The witness gives the same measure to all six orderings of a triangle. Beyond the seven inner spheres the radial profile is uniform. Take the product of the three side profiles with the geometric Jacobian and change only the 84 weights at triples of inner spheres. Positivity on functions on the exterior follows from Fourier positivity with margin. A trial function for each shell controls interaction with the exterior, and an exact residual estimate pays for the error in these trials.
 
 The [previous two-sphere argument](../allradii/README.md) is shorter and applies to the pointwise sign in Theorem 1.1. The proof here uses different data, catches the cyclic sum, and needs no input bound from the two-point literature.
+## Optional numerical discovery
+
+Run [discover.py](discover.py) in a fresh directory with NumPy, SciPy, CVXPY and Clarabel. First choose a radial measure at center density 0.06251 by a linear program with radii from 2 to 3.2 at spacing 0.04, seeking a Fourier transform near one. The seven sites emerge from that search. Holding those data fixed, sample an exterior operator on 90 nodes and optimize the symmetric corrections through degree 14 after subtracting 0.04 times the identity. The Schur complement has a negative eigenvalue below −0.29 before correction. With the corrections the sampled minimum is about 0.008. Scale all masses to raise the density to 0.0645 and round to the integers in the appendix.
+
+The discovery run reproduced data.txt byte for byte in the original environment. Different numerical libraries may give different answers. Only the subsequent exact and interval checks prove the inequalities.

@@ -2,9 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 18:54 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 19:09 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
+
+**Latest reduction.** Read [Counting short lines, Sections 6–8](reflectcode/sumfree/counting/counting.pdf) first. Throughout this paragraph rank means the dimension of the span of the short labels in the full quotient modulo twice the lattice. Above quarter occupancy the rank-nine case is covered, as are lengths 9, 11 and 13 with rank at most 10, 12 and 14 respectively. Any counterexample with odd length 5 needs rank at least 10 and 82 or more short lines. For length 7 the corresponding requirements are 10 and 47. In either case use both counts in Proposition 6 to rule out more combinations.
+
+**Next tests.** At rank ten the quotient intersection count is still too weak. Try counting the possible planes through pairs with one very short representative. In a plane the sum of the four squared lengths is at least twelve, so such pairs require longer partners. For odd lengths 11 and 13 first try three additional dimensions via the seven possible nonzero cosets. A bad row needs an actual short configuration with either small pair outputs or inconsistent orientations. Use the common outputs shared across all occurrences. For the general problem the main unresolved step is still obtaining any such global structure from density alone.
 
 **Common sums.** [The two new estimates](reflectcode/singleline/README.md) close the shortest odd lengths 15 and 17 and give sharpness above 793/2048 occupancy. Try the next length, 13. After fixing the circuit there are up to fifteen other cosets. A direct count of column pairs ceases to be effective. Can many columns have large overlapping supports? Every four-label sum zero forces a real signed relation, and all pairs with the same label sum have a common output vector up to sign. Use these constraints to reduce the number of columns or to get simultaneous orientations. At low occupancy the separate argument for the six-site case forces at least 27 four-set lines. Strengthen this by testing small clusters in each of the fifteen sublattices.
 

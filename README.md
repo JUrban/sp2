@@ -1,10 +1,10 @@
 # Congruent ball packings
 
-**[One-page guide to the 16-dimensional results](followup/solo16/highlights.pdf)** · [All solo research](followup/solo16/README.md)
+**[One-page guide to the 16-dimensional results](followup/solo16/highlights.pdf)** · [Lattice results and earlier work](followup/solo16/README.md) · [General packings](followup/general16/README.md) · [Notebook](followup/general16/NOTEBOOK.md) · [Open questions](followup/general16/QUESTIONS.md)
 
 **[Lattice packing in dimension sixteen](followup/solo16/single/single.pdf)** · [Standard Python checker and instructions](followup/solo16/single/README.md) · [Earlier 19-page version](followup/solo16/lattice/lattice.pdf). The 14-page research draft gives a computer-assisted argument that the Barnes–Wall lattice is the unique optimal packing lattice in dimension 16 up to similarity. The mathematics and software await independent review.
 
-For **arbitrary packings** in dimension 16, the [upper bound](followup/solo16/universal/README.md) is **0.022477587950648**. Optimality for general packings remains open.
+For **arbitrary packings** in dimension 16, the [verified upper bound](followup/general16/flat/README.md) is **0.022428351631302**. The target is $\pi^8/(16\cdot8!)=0.01470816439743\ldots$. The general problem remains open. See the [replay instructions](followup/general16/flat/README.md#reproduction) and [checks on a standalone copy](followup/general16/flat/replay/).
 
 **[16D follow-up](followup/d16/README.md)** · [Two-page PDF](followup/d16/note.pdf) · The review of the Opus certificate and the subsequent refit give a strict upper bound of **0.022860998147921**. The sprint reports and tables below preserve the earlier results.
 

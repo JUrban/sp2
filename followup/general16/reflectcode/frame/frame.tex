@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A short frame and a finite subgroup of the torus},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SHORT FRAMES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A short frame and a finite subgroup of the torus}\\[6pt]
+{\large\color{leaf} A sharp bound in dimension sixteen with applications to six translates}
+\end{center}
+\begin{abstract}
+Let a lattice in $\R^{16}$ contain no three distinct points at mutual
+distances strictly less than two. If it contains sixteen different
+antipodal pairs of vectors with squared lengths at most $305/152$,
+its covolume is at least eight. We classify equality and deduce the
+sharp Barnes--Wall upper density bound for arbitrary separated
+subsets of such a lattice. The key is a restriction on the orders
+in a finite subgroup of the torus. This also gives volume per site
+at least $64/3$ for a family of six independent translates in a
+binary quotient of rank five, without integrality of distances.
+The proof is elementary.
+\end{abstract}
+
+\section{Statements}
+
+For a full Euclidean lattice $N$ of dimension sixteen write $\cov N$
+for the volume of a fundamental region. The lattice is
+\emph{triangle-free below two} if no three distinct points have all
+three distances less than two, including collinear triples.
+A line here means a pair $\{x,-x\}$ of nonzero vectors.
+Let $\mathcal R$ denote the binary code of the truth tables of affine
+functions on $\F_2^4$ and put
+\[
+   N_*=\sqrt2(\Z^{16}+\mathcal R/2).
+\]
+We use binary representatives with entries zero and one.
+
+\begin{theorem}\label{main}
+Suppose $N$ is triangle-free below two and contains sixteen lines
+of squared length at most $305/152=2+1/152$. Then $\cov N\ge8$,
+with equality precisely for $N$ isometric to $N_*$.
+More generally, it suffices to have sixteen independent vectors
+$\sqrt2 T e_i$ in $N$ with $\norm T_{\rm op}^2\le20/19$, where
+$e_i$ are orthonormal. Under either hypothesis $|\det T|\ge1$
+for the indicated frame, and one of the following holds.
+\begin{enumerate}
+\item $\cov N\ge16$.
+\item After permuting the frame coordinates, $N=T N_*$.
+\end{enumerate}
+\end{theorem}
+
+\begin{cor}\label{sub}
+Under the hypotheses of Theorem~\ref{main}, any subset of $N$ at
+separation at least two has upper number density at most $1/16$.
+The corresponding occupied fraction of unit balls is at most
+$\pi^8/(16\cdot8!)$. No periodicity of the subset is required.
+\end{cor}
+
+Indeed a frame vector is shorter than two, so the subset and its
+translate by that vector are disjoint. Both are contained in $N$.
+Counting in balls enlarged by the fixed translation length gives
+the bound $1/(2\cov N)$, uniformly in the center as the radius
+grows. In $N_*$ one can occupy exactly half the sites at separation
+two, by requiring even coordinate sum of the integer part in the
+displayed representation. The only nonzero vectors shorter than
+two are the sixteen signed coordinate pairs of length $\sqrt2$,
+since the least nonzero weight of $\mathcal R$ is eight.
+These facts also show directly that $N_*$ has covolume eight and
+is triangle-free below two.
+
+\section{The frame}
+
+If $x_i$ are representatives of the sixteen short lines,
+then $|x_i\pm x_j|\ge2$ for $i\ne j$. Thus the Gram matrix
+$G=(x_i\cdot x_j/2)$ satisfies
+\[
+    2|G_{ij}|\le G_{ii}+G_{jj}-2,\qquad
+    G_{ii}\le1+1/304 .
+\]
+In particular $|G_{ij}|\le1/304$ for $i\ne j$ and
+$G_{ii}\ge1-1/304$. By the row sum bound
+$\norm{G-I}_{\rm op}\le16/304=1/19$.
+The vectors are independent, and writing $x_i=\sqrt2 T e_i$ gives
+the more general frame hypothesis.
+
+\begin{lemma}\label{det}
+Under that frame hypothesis, $|\det T|\ge1$ with equality only if
+$T$ is orthogonal.
+\end{lemma}
+\begin{proof}
+All frame vectors have length less than two. Thus
+$|T(e_i\pm e_j)/\sqrt2|\ge1$ for distinct $i,j$.
+Let $B=T^\top T-I$, $t=\Tr B$ and $Z=v^\top Bv$ for a uniformly
+chosen $v=(e_i\pm e_j)/\sqrt2$ with $i<j$. We have
+$0\le Z\le1/19$, $\EE Z=t/16$, and
+\[
+ \frac{\Tr(B^2)}{240}\le
+ \EE Z^2=
+ \frac{14\sum_i B_{ii}^2+t^2}{480}
+       +\frac{\sum_{i<j}B_{ij}^2}{120}
+ \le\frac{t}{16\cdot19}.
+\]
+In particular $t\ge0$. Every eigenvalue of $B$ is at least $-15/19$
+since the other fifteen are at most $1/19$. On this range
+\[
+        \log(1+s)\ge s-\tfrac{19}{15}s^2
+\]
+strictly away from zero. Indeed
+$(s-\log(1+s))/s^2=\int_0^1 y/(1+sy)\,dy$ decreases and the
+left endpoint check reduces to $\log(19/4)<30/19$. The first six
+terms of the exponential series already give $\exp(30/19)>19/4$.
+Consequently
+\[
+          2\log|\det T|\ge t-\tfrac{19}{15}\Tr(B^2)\ge0,
+\]
+with equality only when $B=0$.
+\end{proof}
+\section{The torus obstruction}
+
+Use the finite additive group
+\[
+           H=(\sqrt2 T)^{-1}N/\Z^{16}\ \subset\ (\R/\Z)^{16} .
+\]
+For $z\in H$ write $r_i$ for the distance of its $i$th coordinate
+to the nearest integer, $m=\max_i r_i$, and $d=\sum_i r_i^2$.
+For $z\ne0$, its nearest representative and the representative
+obtained by changing the rounding at a largest coordinate have
+squared lengths $d$ and $d+1-2m$. Their images under $\sqrt2 T$
+differ by a frame vector, and neither image is zero. At least one
+image has length at least two by the triangle hypothesis. Hence
+\begin{equation}\label{torus}
+           d+1-2m\ \ge\ 19/10 .
+\end{equation}
+This holds at ties too. It implies $d>3/2$. Indeed $2m\ge\sqrt d/2$
+and the convex function $d-\sqrt d/2$ is below $9/10$ at both
+endpoints of $[0,3/2]$.
+
+\begin{prop}\label{orders}
+Any finite subgroup $H$ of this torus satisfying \eqref{torus}
+at each nonzero element has size at most sixteen, or else it is
+$\mathcal R/2$ up to coordinate permutation.
+\end{prop}
+\begin{proof}
+\textbf{Odd part.}
+If the odd part has order $b\ge9$, average $d$ over it. In a
+coordinate with image of order $q$ the mean squared distance is
+$(1-q^{-2})/12$, by summing the squares of the residues from
+$-(q-1)/2$ to $(q-1)/2$ and dividing by $q^3$.
+Thus the mean over the nonzero elements is at most
+$16b/(12(b-1))\le3/2$, impossible.
+For an element of order $p=5$ or $7$, each nonzero multiple has
+$m=(p-1)/(2p)$, since the next smaller choice would give
+$d\le16((p-3)/(2p))^2<3/2$. By \eqref{torus} we need
+$d\ge9/10+(p-1)/p$, whereas the mean over nonzero multiples is at most
+$16(p+1)/(12p)$, strictly smaller in both cases.
+
+An element of order three has at least fifteen nonzero coordinates,
+since $d\ge9/10+2/3$. An element of order two has at least eight,
+since $d\ge19/10$. If both occur their sum has $d\le4/3$.
+In fact if their supports have sizes $a\ge8$ for order two and
+$b\ge15$ for order three, with intersection of size $c\ge a+b-16$,
+then
+\[
+       d=(a-c)/4+(b-c)/9+c/36\le4/3 .
+\]
+So if there is any odd part, $|H|\le3$.
+
+\medskip\noindent\textbf{Quarter coordinates.}
+Now $H$ is a $2$-group. For an element $x$ of order four let $s,t$
+count the coordinates of absolute residue $1/4,1/2$, respectively.
+The double gives $s\ge8$, and $t>0$ since otherwise $d\le1$.
+Thus $s/16+t/4\ge19/10$, which leaves exactly
+\begin{equation}\label{list}
+     (s,t)=(8,6),(8,7),(8,8),(9,6),(9,7),(10,6),(11,5).
+\end{equation}
+If $x=2y$ for an element $y$ of order eight, average $d$ at
+$y$ and $y+2x$. On the $s$ coordinates the absolute residues
+are $1/8$ and $3/8$ in some order. On the $t$ coordinates they
+are $1/4$. Thus the mean is at most
+\[
+        5s/64+t/16+(16-s-t)/4\le3/2
+\]
+by \eqref{list}, again impossible. This rules out every higher
+power of two as well.
+
+\medskip\noindent\textbf{Interaction with the binary subgroup.}
+Identify $H[2]$ with a binary linear code $K$ by doubling the
+residues $0,1/2$ as real numbers. Its minimum weight is at least
+eight. Suppose $x$ of order four exists. Let $S$ be the support of
+the binary word $u$ corresponding to $2x$, of size $s$ as above.
+For any $v\in K\setminus\{0,u\}$ let $w$ be its weight outside $S$.
+Then
+\[
+      s+2w=\operatorname{wt}(v)+\operatorname{wt}(v+u)\ge16 .
+\]
+On the other hand $x$ and $x+v/2$ have the same $s$ and have,
+outside $S$, binary patterns of halves with at most
+$2,1,0,0$ zeros for $s=8,9,10,11$ respectively. Their distance
+is $w$. Thus $s=8$ and $w=4$, and both $v$ and $v+u$ have weight eight.
+If $K$ had dimension at least three, take a three-dimensional subcode
+containing $u$. Its eight words all have weight eight except zero.
+Modulo $\langle u\rangle$ they yield four patterns of halves outside $S$
+upon addition to $x$ as above. These have at most two zeros and pairwise
+distance four. Their pairs of zeros are disjoint, hence partition the
+eight positions outside $S$. Thus the subcode is active in every position
+outside $S$, and $u$ covers $S$. Its total weight must be $4\cdot16$,
+contradicting $7\cdot8$. This proves $|H[2]|\le4$ in the presence of
+order four. Since $2H\subseteq H[2]$, we get $|H|\le16$.
+
+\medskip\noindent\textbf{The binary case.}
+If the exponent is at most two, put $k=\dim K$. When $k\ge1$ fix an
+active coordinate. The words vanishing there have total weight
+at least $8(2^{k-1}-1)$ and at most $15\cdot2^{k-2}$ by linearity.
+Thus $k\le5$. At equality no column of a generator matrix is zero
+or repeated, and every nonzero word vanishing somewhere has weight
+eight, by applying the equality argument at each coordinate.
+The total weight $16\cdot16$ then forces the all-ones word.
+Take it as the first generator row. The columns in the remaining
+four rows are all distinct, so they run through $\F_2^4$.
+This gives exactly $\mathcal R$.
+\end{proof}
+
+Since
+\[
+           \cov N=256|\det T|/|H|,
+\]
+Lemma~\ref{det} and Proposition~\ref{orders} prove Theorem~\ref{main}.
+
+\section{Binary packings}
+
+Let $\pi:M\to V$ be an onto binary labeling of a full lattice,
+and $C\subseteq V$ a set of occupied labels. Suppose $\pi^{-1}C$ has
+separation at least two. Write $D=\cov M$ so the volume per site is
+$D|V|/|C|$. The nonzero vectors shorter than two must have labels
+outside $C+C$. If $|C|>|V|/4$, then $M$ is triangle-free below two.
+Indeed a short triangle would give three distinct nonzero forbidden
+differences on a binary plane, allowing only one site per coset of
+the plane. Thus the frame test immediately applies in every rank
+at these occupancies. In particular with sixteen lines of square
+at most $305/152$ the volume per site is at least $128/5$ for five
+independent labels in rank four, and at least $256/9$ for nine
+labels in rank five.
+
+\begin{cor}\label{six}
+Let $C$ be an affine basis of six labels in binary rank five. Identify
+$V$ with the even subsets of $[6]$ by sending pairs to differences
+of the corresponding labels. Suppose for some $i$ there are sixteen
+lines of square at most $305/152$ whose labels are four-sets
+\emph{omitting} $i$. Then $D\ge4$ and the volume per site is at least
+$64/3$. The conclusion holds in particular if there are at least 47
+lines of square at most $305/152$ in $M$, regardless of labels.
+\end{cor}
+\begin{proof}
+The even subsets omitting $i$ form a hyperplane. Its preimage $N_i$
+has covolume $2D$. Five of the six occupied labels are in a common
+coset of this hyperplane, so after translation the restricted packing
+occupies $5/16$ in $N_i$. This lattice is triangle-free below two,
+and Theorem~\ref{main} gives $2D\ge8$.
+
+For the last assertion all short labels are four-sets or the full set.
+Represent each four-set by its complementary edge. Lines counted at
+vertex $i$ are those of incident edges, together with all lines of
+full label. For any two distinct lines counted there, both sum and
+difference have label zero or a pair. These sums and differences therefore have
+length at least two. The row estimate in Section~2 applied with
+seventeen representatives would give smallest Gram eigenvalue at least
+$1-17/304>0$ after normalization, impossible in dimension sixteen.
+Thus at most sixteen lines are counted at each vertex.
+If there are $l$ lines total, of which $f$ have full label, then
+$2l+4f\le96$. For $l\ge47$ this forces $f=0$, and some vertex has
+at least sixteen lines as required.
+\end{proof}
+
+Without full labels the last count needs only 46 lines. At the other
+extreme this argument gives no contradiction if there are few lines
+near squared length two. No general reduction to a frame is assumed.
+\end{document}
+

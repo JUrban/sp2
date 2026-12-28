@@ -6,6 +6,7 @@ import hashlib
 import json
 import subprocess
 import argparse
+import sys
 from concurrent.futures import ThreadPoolExecutor
 import ucore
 import ubasis
@@ -34,6 +35,15 @@ def run(name, jobs=1):
             print("Weighted spherical correction", flush=True)
     with TemporaryDirectory() as tmp:
         tmp = Path(tmp)
+        if "diamond" in obj:
+            folder = here.parents[1] / "general16" / "diamond"
+            outfile = tmp / "values.json"
+            subprocess.run([sys.executable, "-B", folder / "table.py", outfile], check=True)
+            ucore.need(outfile.read_bytes() == (folder / "table.json").read_bytes())
+            text = ",".join(str(x) for x in json.loads(outfile.read_text()))
+            (tmp / "diamond_knots.h").write_text("constexpr int knots[1511] = {" + text + "};\n")
+            flags.extend(["-I", str(tmp), "-DDIAMOND=" + str(obj["diamond"])])
+            print("Four-point price", obj["diamond"], flush=True)
         ft = tmp / "triangle"
         fl = tmp / "long"
         mt = tmp / "triangle.bin"

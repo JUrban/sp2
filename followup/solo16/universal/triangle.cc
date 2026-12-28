@@ -98,6 +98,9 @@ struct Correction {
         return a*b*M;
     }
 };
+#ifdef DIAMOND
+#include "diamond.h"
+#endif
 struct Bound{
     int k,p,h;
     I T,eps,sigma;
@@ -144,7 +147,11 @@ struct Bound{
             J r=1.+a*i,s=1.+a*j,d=1.+a*l;
             auto edge=[&](const J &i,const J &j,const J&r,const J&s,const J&d){
                 J w=rt(r*s),t=.5*(r+s-d)*inv(w);
-                return kernel(i,j,w,t);
+                J value=kernel(i,j,w,t);
+#ifdef DIAMOND
+                value=value+diamond(r,s,d,T);
+#endif
+                return value;
             };
             return edge(i,j,r,s,d)+power(y,h)*edge(i,l,r,d,s)+power(x*y,h)*edge(j,l,s,d,r);
         }

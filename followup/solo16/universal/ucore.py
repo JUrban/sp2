@@ -151,10 +151,18 @@ class Proof:
             rows.append(m)
         self.G = rows
         cuts = sorted(set([Q(0), Q(1)] + [1 / a.f for a in caps if a.f > 1]))
+        if "diamond" in obj:
+            g = obj["diamond"]
+            need(type(g) == int and 0 < g <= 10**9 and h == 1 and T >= Q(8, 5))
+            split = Q(9, 2000) / (T - 1)
+            extra = Q(g * 540**2, 10**15) * w * (1 - (X / split) ** 6)
+            cuts = sorted(set(cuts + [split]))
         E = P([Q((-1) ** i, math.factorial(i)) for i in range(183)])
         ex = [q(sigma * r / 2) for q in (E, E - E[182] * X**182)]
         for l, u in zip(cuts, cuts[1:]):
             J = D
+            if "diamond" in obj and u <= split:
+                J += extra
             for a in caps:
                 if u * a.f <= 1:
                     v = cheb(2 * X - 1, a.ell)

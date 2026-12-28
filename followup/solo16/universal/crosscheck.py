@@ -85,7 +85,13 @@ def read(doc):
     D2 = cut * L * quad(C.tolist(), extra, extra)
     E = P([Q(8**j, fac(j)) for j in range(128)])
     err = Q(16**128, fac(128)) / (1 - Q(16, 129))
-    for lo, hi, ds in [(1, end, D + D2), (end, T, D)]:
+    segs = [(1, end, D + D2), (end, T, D)]
+    if "diamond" in doc:
+        g = doc["diamond"]
+        need(type(g) == int and 0 < g <= 10**9 and 5 * T >= 8 and end > Q(2009, 2000))
+        v = Q(g, 10**15) * 540**2 * cut * (1 - ((x - 1) * Q(2000, 9)) ** 6)
+        segs[0:1] = [(1, Q(2009, 2000), D + D2 + v), (Q(2009, 2000), end, D + D2)]
+    for lo, hi, ds in segs:
         r = lo + (hi - lo) * x
         v = ds(r)
         print(
@@ -183,6 +189,16 @@ def run(name):
         exe = Path(tmp) / "boxes"
         with coeff.open("wb") as file:
             emit(file, read(obj))
+        if "diamond" in obj:
+            source = top.parent / "general16/diamond"
+            subprocess.run([sys.executable, "-B", source / "check.py"], check=True)
+            values = json.loads((source / "table.json").read_text())
+            need(len(values) == 1511 and all(type(x) == int and 0 <= x < 10**7 for x in values))
+            (Path(tmp) / "diamond_knots.h").write_text(
+                "constexpr int knots[]=" + str(values).replace("[", "{").replace("]", "}") + ";\n"
+            )
+            flags.extend(["-I", str(tmp), f"-DDIAMOND={obj['diamond']}"])
+            print("Verified overlap table and price", obj["diamond"], flush=True)
         subprocess.run(
             ["c++", "-std=c++20", "-O3", *flags, here / "integer.cc", "-o", exe], check=True
         )

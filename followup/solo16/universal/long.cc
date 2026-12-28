@@ -6,6 +6,9 @@ using Wide=__int128_t;
 J operator/(const J &a,const J &b){return a*inv(b);}
 using V=vector<Z>;
 using Box=array<I,3>;
+#ifdef DIAMOND
+#include "diamond.h"
+#endif
 // Endpoints of the actual dyadic subdivision, enclosed separately.
 struct Span{
     I l,h;
@@ -124,6 +127,9 @@ struct Clear{
 
         J credit=J(2)*clamp1(vmax(v,0))*vmax(1-square(a),0)
                         *vmax(-H.eval(d),0)*expneg(J(sigma)*d*J(.5));
+#ifdef DIAMOND
+        credit=credit-diamond(r,s,d,T);
+#endif
         if(!credit.ok())return false;
         // For each coordinate use one slope and subtract a uniform error
         // from the interval variation of the derivative.
@@ -181,10 +187,23 @@ struct Clear{
     void visit(const V &f,const V &phi,Intervals b,int depth=0){
         if(++n%100000==0)show();
         maxdepth=max(depth,maxdepth);
-        if(*min_element(f.begin(),f.end())>=0){signedbox++;return;}
-        if(constrained(f,phi,0)){clipped++;return;}
+        Z cost=0;
+#ifdef DIAMOND
+        I ln=max(b[0].range().l,b[1].range().l);
+        if(square(ln).l<=(I(2009)/I(2000)).h){
+            I x=b[0].range(),y=b[1].range();
+            I d=square(x)+square(y)-I(2)*x*y*b[2].range();
+            // The opposite length is at least T on the constrained set.
+            I fx=six_taper(J(square(x))).b,fy=six_taper(J(square(y))).b;
+            I bound=I(double(scale))*I(2)*diamond_gamma()*knot_range(d).first*fx*fy;
+            need(bound.ok()&&bound.h>=0&&bound.h<double(Z(1)<<58));
+            cost=Z(ceil(bound.h));
+        }
+#endif
+        if(*min_element(f.begin(),f.end())>=cost){signedbox++;return;}
+        if(constrained(f,phi,-cost)){clipped++;return;}
         Z credit=price(b);
-        if(credit&&constrained(f,phi,credit)){priced++;return;}
+        if(credit&&constrained(f,phi,credit-cost)){priced++;return;}
         if(depth>=15&&centered(f,b)){priced++;return;}
         if(depth>=90){
             show();

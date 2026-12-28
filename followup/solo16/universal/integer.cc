@@ -213,6 +213,9 @@ struct Table{
     }
 };
 // The regular part uses a local polynomial upper bound for H.
+#ifdef DIAMOND
+#include "diamond_fixed.h"
+#endif
 struct Test{
     I T,cap,eps,D,Rmax,capmax;
     vector<vector<Z>> H;
@@ -301,7 +304,11 @@ struct Test{
             J R=J(Rmax)-J(D)*x,S=J(Rmax)-J(D)*x*y,A=J(Rmax)-J(D)*x*y*z;
             auto edge=[&](const J &j,const J &k,const J &l){
                 J t=(sq(j)+sq(k)-sq(l))/(2*j*k);
-                return (J(Rmax)+j)*(J(Rmax)+k)*K(j,k,t,rad);
+                J a=K(j,k,t,rad);
+#ifdef DIAMOND
+                a=a+four_point(sq(j),sq(k),sq(l),T,rad);
+#endif
+                return (J(Rmax)+j)*(J(Rmax)+k)*a;
             };
             return edge(R,S,A)+z*edge(R,A,S)+y*z*edge(S,A,R);
         }
@@ -309,6 +316,9 @@ struct Test{
         J r=sq(R),s=sq(S);
         J t=(1+(r+s-J(T))/(2*R*S))*z-1;
         J v=K(R,S,t,rad);
+#ifdef DIAMOND
+        v=v+four_point(r,s,r+s-2*R*S*t,T,rad);
+#endif
         v.tighten(rad);
         if(v.v.b<=0)return v;
         return v+coupon(r,s,r+s-2*R*S*t,rad);

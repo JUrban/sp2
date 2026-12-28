@@ -174,13 +174,16 @@ def run(name):
     obj = json.loads(data)
     flags = []
     if "shares" in obj:
-        need(obj["shares"] in ("integer", "weighted", "obtuse") and 100 * Q(obj["e"]) <= 1)
+        need(obj["shares"] in ("integer", "weighted", "obtuse", "rank") and 100 * Q(obj["e"]) <= 1)
         flags.append("-DINTEGER_SHARES")
-        if obj["shares"] in ("weighted", "obtuse"):
+        if obj["shares"] in ("weighted", "obtuse", "rank"):
             need(5 * Q(obj["T"]) >= 8)
-            if obj["shares"] == "obtuse":
+            if obj["shares"] in ("obtuse", "rank"):
                 flags.append("-DOBTUSE_SHARES")
                 print("Obtuse projection and integer taper", flush=True)
+            if obj["shares"] == "rank":
+                flags.append("-DRANK_SHARES")
+                print("Affine dependencies and weighted lens counts", flush=True)
             flags.append("-DWEIGHTED_SHARES")
             print("Weighted Cauchy bound", flush=True)
         print("Checking refined integer shares", flush=True)

@@ -52,6 +52,14 @@ struct Clear{
         }
 #ifdef OBTUSE_SHARES
         v=vmax(v,-vmax(-(I(8)*(D-I(eps)-square(I(eps)))),-I(1)/I(16)));
+#ifdef RANK_SHARES
+        v=vmax(v,-vmax(-(I(16)*D-I(119)/I(2000)),-(I(1)/I(16))));
+        for(auto [n,q4]:{pair{3,12},{4,16},{4,32},{4,60},{15,3},{15,8},{15,12}}){
+            I p=I(1)/I(n+1),q=I(q4)/I(4);
+            auto value=p+q*(D-p)-I(n+1)*square(q*eps*I(.5));
+            v=vmax(v,-vmax(-value,-(I(1)/I(n))));
+        }
+#endif
         int n0=0;
         for(int slope:{112,64,40,28,21,16,13,11,9,8,7,6,6,5,5}){
             ++n0;
@@ -107,6 +115,14 @@ struct Clear{
         }
 #ifdef OBTUSE_SHARES
         v=vmax(v,-vmax(-(J(8)*(D-J(eps)-square(J(eps)))),-J(1)/J(16)));
+#ifdef RANK_SHARES
+        v=vmax(v,-vmax(-(J(16)*D-J(119)/J(2000)),-(J(1)/J(16))));
+        for(auto [n,q4]:{pair{3,12},{4,16},{4,32},{4,60},{15,3},{15,8},{15,12}}){
+            J p=J(1)/J(n+1),q=J(q4)/J(4);
+            auto value=p+q*(D-p)-J(n+1)*square(q*eps*J(.5));
+            v=vmax(v,-vmax(-value,-(J(1)/J(n))));
+        }
+#endif
         int n0=0;
         for(int slope:{112,64,40,28,21,16,13,11,9,8,7,6,6,5,5}){
             ++n0;

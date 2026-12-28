@@ -274,6 +274,16 @@ struct Test{
 #ifdef OBTUSE_SHARES
         J rise=8*(deficit-J(eps)*(1+J(eps)));
         A=larger(A,-larger(J(-1)/16,-rise));
+#ifdef RANK_SHARES
+        J proj=16*deficit-J(119)/2000;
+        A=larger(A,-larger(-proj,J(-1)/16));
+        const int extra[][2]={{3,12},{4,16},{4,32},{4,60},{15,3},{15,8},{15,12}};
+        for(auto [count,price]:extra){
+            J q=J(price)/4;
+            J val=q*deficit+(1-q)/(count+1)-(count+1)*sq(q*J(eps))/4;
+            A=larger(A,-larger(-val,J(-1)/count));
+        }
+#endif
         constexpr int slopes[]={0,112,64,40,28,21,16,13,11,9,8,7,6,6,5,5};
         for(int i=1;i<=15;i++){
             int q=slopes[i];

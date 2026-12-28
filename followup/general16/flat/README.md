@@ -60,3 +60,4 @@ python -B ../radial/round_bounds.py .
 ## Portable copy
 
 Run `python -B ../overlap/bundle.py /tmp/d16-flat.zip flat` to collect the proof and replay dependencies from a local commit. The builder includes the pinned C verifier with its license. For a minimal replay the samples, search and numerical exports are optional.
+A clean extraction of the archive at `dd5b74c` passed both full runs, the fraction comparisons, the table comparison and both radial checks without project paths in the Python search path. See the [primary](replay/primary.log), [integer](replay/secondary.log) and [other checks](replay/rest.log) transcripts. This was an internal test on the original machine.

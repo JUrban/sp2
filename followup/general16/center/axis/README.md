@@ -4,7 +4,7 @@
 
 ## Status
 
-For a packing $L\cup(t+L)$ by two distinct translates of a full lattice with separation two, set $\beta=\operatorname{dist}(2t,L)^2/4$. The [chain of twenty-three rational inputs and logs](chain/) gives **strictly smaller** density than Barnes–Wall on $0.003364\le\beta\le0.01243$. The largest upper bound in this chain is below 0.014707887. Together with [sparse stability](../../../solo16/sparse/sparse.pdf) this proves the sharp bound through $\operatorname{dist}(2t,L)\le\sqrt{.04972}$, with equality only on Barnes–Wall. Research draft, open for independent verification.
+For a packing $L\cup(t+L)$ by two distinct translates of a full lattice with separation two, set $\beta=\operatorname{dist}(2t,L)^2/4$. The [chain of twenty-four rational inputs and logs](chain/) gives **strictly smaller** density than Barnes–Wall on $0.003364\le\beta\le0.01256$. The largest upper bound in this chain is below 0.014707887. Together with [sparse stability](../../../solo16/sparse/sparse.pdf) this proves the sharp bound through $\operatorname{dist}(2t,L)\le\sqrt{.05024}$, with equality only on Barnes–Wall. Research draft, open for independent verification.
 
 The table reports upper bounds rounded outwards. Check all entries and the exact endpoints with `python -B replay.py`. The option `--jobs 3` allows three files to run at once.
 
@@ -33,6 +33,7 @@ The table reports upper bounds rounded outwards. Check all entries and the exact
 | [21](chain/21.log) | .0116 | .012 | .014705845 |
 | [22](chain/22.log) | .012 | .01225 | .014706449 |
 | [23](chain/23.log) | .01225 | .01243 | .014707243 |
+| [24](chain/24.log) | .01243 | .01256 | .014707874 |
 
 Inputs 10–19 use degree 99 for the radial polynomials and eight angular basis functions per label. Input 20 uses degree 99 and nine angular basis functions per label. In generating these inputs, any positive coefficient of index 98 in the axial series (option `--trim-axial` of [the exporter](export.py)) was set to zero before verification. A positive coefficient here would have the wrong sign on the infinite ray. Each displayed ratio and every check uses the final exported data.
 

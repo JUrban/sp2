@@ -56,7 +56,7 @@ The [relative displacement theorem](roots/roots.pdf) needs labels, and the [pert
 
 ## 4. Can the two-translate case be closed?
 
-For $L\cup(t+L)$ the outstanding interval in $\operatorname{dist}(2t,L)^2/4$ is $(0.01243,0.80865)$. Read the [centering experiment](center/README.md), [lower endpoint](center/axis/README.md) and [upper endpoint](../solo16/translates/allowance/README.md). The odd vectors close to the minimum lie in a thin strip, the even and odd populations have separate capacities, and differences of nearby odd vectors are even. A useful next test would couple these three facts. This case is a test of methods for periodic packings and does not settle general optimality.
+For $L\cup(t+L)$ the outstanding interval in $\operatorname{dist}(2t,L)^2/4$ is $(0.01256,0.80865)$. Read the [centering experiment](center/README.md), [lower endpoint](center/axis/README.md) and [upper endpoint](../solo16/translates/allowance/README.md). The odd vectors close to the minimum lie in a thin strip, the even and odd populations have separate capacities, and differences of nearby odd vectors are even. A useful next test would couple these three facts. This case is a test of methods for periodic packings and does not settle general optimality.
 
 ## Proof review
 

@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 19:23 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 19:47 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
+
+**Rounding.** [The first theorem](round/README.md) handles up to one missing neighbor with explicit tolerances. Next, identify the predicted vacancies and test whether the same stars can give a density bound when some sites are entirely missing. Use actual overlaps before returning to numerical searches.
 
 **Latest reduction.** Read [Counting short lines, Sections 6–8](reflectcode/sumfree/counting/counting.pdf) first. Throughout this paragraph rank means the dimension of the span of the short labels in the full quotient modulo twice the lattice. Above quarter occupancy the rank-nine case is covered, as are lengths 9, 11 and 13 with rank at most 10, 12 and 14 respectively. Any counterexample with odd length 5 needs rank at least 10 and 82 or more short lines. For length 7 the corresponding requirements are 10 and 47. In either case use both counts in Proposition 6 to rule out more combinations.
 

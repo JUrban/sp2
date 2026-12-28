@@ -41,3 +41,10 @@ Run **python3 -IS square.py** from this directory. The code only needs the adjac
 ## Next question
 
 Can a nonnegative symmetric multiplier on six lengths restore simultaneous positivity at every kind of marked edge? This test has to use all distances. Early numerical experiments at a touching edge that retained only the contact neighbors of its two ends had positive margins once the long edge ranges were sufficiently resolved.
+## A second failure outside the inner list
+
+Allow arbitrary modifications at tetrahedra with all six edges below $3.2$. The [next test](outside.py) still excludes the product elsewhere. At a marked pair at distance $3.201$ use scores $-100,1,1$ on classes $(1,1),(1,5),(5,1)$, respectively, and zero otherwise. The first moment is in $(163,164)$, but the predicted variance is below $-155$.
+
+The formulas are as above with the anchor length changed from $2$ to $3.201$, so the triangle factors involving both anchors are now one. Clip each cosine to $[-1,1]$ in the expression for $B$. The point masses vanish at the clipping endpoints. The exact check using **python3 -IS outside.py** imports the integer intervals of the [second three-point checker](../cyclic/plain.py).
+
+A single axis length in the continuous part has zero mass. However the triangle inequalities for each of the three classes hold strictly at $3.201$, and all the displayed moment functions are continuous there. Thus the violation persists on an interval of positive measure for the anchor. Equivalently take a centered square with the term at one anchor equal to the negative of the conditional mean, then integrate over that interval.

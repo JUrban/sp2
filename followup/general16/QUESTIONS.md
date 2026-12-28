@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 05:45 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 06:24 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Near-term work.** [Distant pairs](distant/README.md) shows that the directions and distances needing tests can be extremely sparse. What can one deduce with a small proportion of violations? Test a joint limit of two high-density patches with constrained cross distances, recording the linear and quadratic phases. Determine what survives when the translation varies faster than local convergence. Can we conclude that the violating pairs have positive density among all pairs?
+**Near-term work.** The [removal proof](removal/README.md) shows that the violating pairs must have positive density among all pairs and a fixed excess forces many violations at macroscopic distance even in narrow cones. Can the reciprocal grid $G=L^*$ support a denser packing without a prescribed period? The [first proof](sparsegrid/README.md) works for $2L$ periods. Test period $4G$ and identify what could escape a two-point obstruction. Also try discrete three-point estimates inside the second shell.
 
 The [relative displacement theorem](roots/roots.pdf) needs labels, and the [perturbation theorem](korn/korn.pdf) needs a correspondence with the contacts of a model. The [four-step grid](quarter/quarter.pdf) needs fewer labels but still a discretization. In the next stage return to arbitrary center measures. Keep track of which statements require the statistics of actual point configurations. Two-point positivity alone has a known gap. Test new inequalities first on the extremal examples, sparse finite configurations and the numerical optimizers of weaker bounds.
 
@@ -48,7 +48,7 @@ The [relative displacement theorem](roots/roots.pdf) needs labels, and the [pert
 
 **Starting point.** [The current criterion](../solo16/universal/criterion.md) keeps positive angular sums on whole stars and bounds positive payments for long edges by common-neighbor counts. The radial reoptimization is cheap once the local data pass. The largest numerical gap is geometric. The hypotheses do not enforce that independently extremal projected stars coexist.
 
-**Progress at 04:18.** The [affine dependence estimate](rank/criterion.md) uses all the dependencies in a projected group of points. It yields an [improved bound](rank/README.md). The variable width [linear taper](varying/criterion.md) has an improved numerical fit under verification. The next step is to identify constraints separating the new approximate optimizer, in particular on simultaneous angular and radial statistics about pairs of points.
+**Progress at 04:18.** The [affine dependence estimate](rank/criterion.md) uses all the dependencies in a projected group of points. It yields an [improved bound](rank/README.md). The variable width [linear taper](varying/criterion.md) has now passed both local implementations and two radial implementations. The next step is to identify constraints separating the new approximate optimizer, in particular on simultaneous angular and radial statistics about pairs of points.
 
 **Other tests.** Compare an optimized sampled dual solution with necessary properties of a realizable point pattern. An extra inequality is most promising when it demonstrably separates that dual solution. Try radial and angular dependence in projected kernels, then statistics of oriented edges. Require a favorable result after optimizing on the new sampled constraints and searching for violations away from the sample. Perform the expensive arithmetic certification after those tests.
 

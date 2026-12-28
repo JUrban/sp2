@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[A classification for intermediate periods](sparsegrid/periods/periods.pdf)** · [Source and checks](sparsegrid/periods/README.md). For 133,523 choices of periods between $4G$ and $2L$ the sharp number density on $G=L^*$ is $1/16$. Equality forces the periods $2L$. For the other choices the two-point linear program provably falls short.
+
 **[A sharp mixed-shell bound under a coset condition](sparsegrid/mixed/mixed.pdf)** · [Source and checks](sparsegrid/mixed/README.md). Around a grid site the natural weighted count can reach 528. This is sharp with all outer points in one Barnes–Wall coset. At least 30 inner points force weight at most 512 regardless of cosets.
 
 **[The second shell of Barnes–Wall has packing capacity 512](sparsegrid/star/star.pdf)** · [Source and two checks](sparsegrid/star/README.md). Among all 61,440 points of squared length six in Barnes–Wall of minimum length two, at most 512 can have pairwise distances at least $\sqrt8$. An example attains 512. The proof marks the antipodal pairs and imposes no closure on the selected set.

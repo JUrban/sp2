@@ -18,7 +18,11 @@ g++ -std=c++20 -O3 check.cc -o /tmp/check16
 
 The program constructs the two forbidden shells and the full odd indicator. It transforms the resulting integer array by the direct product decomposition and checks every Fourier coefficient. See the last section of the paper for the coordinates and size bounds.
 
-## Next larger period cell
+## Intermediate period cells
+
+[The classification](periods/README.md) proves the sharp bound for 133,523 period lattices between $4G$ and $2L$, and recovers $2L$ periods at equality. All other cases in this range admit a strict obstruction to the Fourier linear program.
+
+## Largest period cell in this range
 
 [The exact limit of two-point Fourier tests for periods $4G$](four/README.md) is $140288/623$ where 256 would be needed. This is a restriction on a proof method. No larger packing has been obtained.
 

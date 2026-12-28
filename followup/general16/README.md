@@ -4,6 +4,10 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[An unrestricted bound of 0.022431126838456](varying/README.md)** · [Edge-dependent widths](varying/criterion.md). The interval proof and two radial implementations have passed. A separate fixed-point replay is in progress. The finite volume bound is greater than 10.4912405805197 per point.
+
+**[Finitely many densities under a prescribed spectral exclusion](uniform/uniform.pdf)** · [Guide, example and checks](uniform/README.md). In every dimension with fixed separation and missing arc, only finitely many grid shapes and scales are needed. For rational input the exact attainable densities are decidable in principle.
+
 **[An unrestricted bound of 0.022439885553812](rank/README.md)** · [Weighted affine dependence inequality](rank/criterion.md). The interval proof and two radial implementations have passed. A separate fixed-point replay is in progress. The finite volume bound is now greater than 10.4871431016428 per point.
 
 **[A single missing arc at infinity](gap/gap.pdf)** · [Guide, source and arithmetic](gap/README.md). In every dimension, if the limiting squared frequencies fail to fill the circle modulo two, a separated set is a finite disjoint union of rational lattice translates. In 16D a suitable **finite** block of spectral exclusions suffices for sharp density, starting at **any** prescribed index. No explicit length is known.

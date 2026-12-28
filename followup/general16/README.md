@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[Removing exceptional squared distances](removal/removal.pdf)** · [Guide](removal/README.md). Deleting $O(\sqrt M)$ sites clears $M$ residue violations with any fixed margin. In 16D any fixed positive density excess would force a positive fraction of **all** pairs into the exceptional intervals, even at distances comparable to the sample radius in every prescribed cone of positive opening angle.
+
 **[Sharp density from tests on distant pairs](distant/distant.pdf)** · [Guide and dependencies](distant/README.md). Given **any** open displacement region containing arbitrarily large balls, checking suitable squared-distance exclusions on a bounded part suffices. One may use widely separated balls on a ray and leave every short distance unrestricted beyond separation. The size of the test is existential.
 
 **[Two translates through distance $\sqrt{17}/25$](center/axis/README.md)** · [Proof criterion](center/axis/criterion.md). Nine rational inputs extend the earlier bound of 0.116 for $\operatorname{dist}(2t,L)$, with equality only on Barnes–Wall. A gap to the large-distance case remains.

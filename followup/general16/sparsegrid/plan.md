@@ -1,0 +1,11 @@
+# Arbitrary occupation of the reciprocal Barnes–Wall lattice
+
+December 28, 2026 at 06:00 UTC. Exploratory proof attempt. Use the model $L$ consisting of integer vectors lifting $\mathrm{RM}(2,4)$ modulo two, together with the translate by the all-half vector. This is Barnes–Wall of minimum two and covolume 16. Its dual $G$ of covolume $1/16$ consists of vectors with coordinates in $\frac12\mathbb Z$, whose fractional parts are half an affine binary function and whose coordinate sum is even. A separated subset of $G$ must avoid squared distances two and three. The proposed optimal packing occupies a fraction $1/256$ of the sites.
+
+The problem occurs naturally in comparing distances between a sparse defect and a reference patch when the individual row and column phases are unknown. It also seems useful as a concrete intermediate problem with no periodicity or occupancy conditions.
+
+## Attempts
+
+* Every site in a nontrivial singular coset of $L$ has 32 closest $L$ points at squared distance two. Every site in a nonsingular coset has 512 at squared distance three. Assign equal fractions to these closest points. To succeed, an arbitrary packing in the two shells about one point would need $16n_2+n_3\le512$. For the outer shell alone the ordinary spherical linear program gives 672. Including the types of the cosets gives 640. Refinement of the relation classes on the 61,440 outer shell points gives 15 types, and the numerical program on those types still gives about 554.67.
+* Try a global Fourier inequality by summing positive quadratic forms over all translates of the two shells plus zero. Average by the natural coordinate group. Determine the full set of relation classes using a point stabilizer, and compute the finite multiplication table of the invariant algebra. A positive form on the neighborhood has a positive Fourier transform after summing, so only the sums of entries for each **difference** need satisfy the sign constraints. Equality at $L$ forces the sum of vectors in a Gram representation to agree in each of the 256 cosets. Also every nonzero displacement in $L$ must get coefficient zero. Try the semidefinite feasibility problem for an exact ratio of 256.
+* If it fails, look at the dual obstruction and test integrality or local counting beyond these quadratic forms.

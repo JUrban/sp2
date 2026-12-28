@@ -1,0 +1,11 @@
+# Arbitrary vacancies with a bound on relative displacements
+
+[Eight-page draft](roots.pdf) · [LaTeX source](roots.tex) · [Checks](check.py) · [Output](check.log)
+
+**Geometric hypothesis.** Use a subset of $M=D_{16}^+$ or $E_8\oplus E_8$ to label the centers of a packing of unit balls. After one overall alignment write the relative placement as $F(z)=z+g(z)$. Suppose $g$ can be defined also at unused sites so that $|g(z+r)-g(z)|\le\varepsilon$ on every root step of $M$. The proposed sharp density bound holds for $\varepsilon=1/400000$ in the first case and $1/6000000000$ in the second. A Lipschitz bound of $\varepsilon/6$ on the displacements of the labels actually used suffices, with no extension to check. Displacements can be unbounded, and there is no assumption of periodicity.
+
+**Method.** At a vacant site there are at most 32 occupied root neighbors. If full, they form a cross polytope. Between adjacent vacancies, the deficit from four common occupied neighbors sums exactly to 60 times the deficit from 32 full neighbors. This transfers the mean first-order contact change to a trace with a charge for the deficits. The local cross polytope controls a squared error relative to a skew matrix. The same shared neighbors transfer that error to root steps of the lattice. Root triangles control all displacements within each irreducible factor by Fourier analysis.
+
+In the product case, displacements in one factor can still depend on position in the other. We control second differences by moving to parallel steps that land on occupied labels. A comparison of finite differences to their least squares matrix and a rank-one Fourier estimate then control the full gradient. Passing to derivatives of rescaled limits transfers the periodic bound to all placements with the stated labeling hypothesis.
+
+**Verification.** The proof is analytic. Run `python -B check.py` in this directory with assertions enabled to enumerate every root and check the counts, second moments, projected frame sums, rational constants and 48 sample characters. The first draft of the test used an unsigned perpendicular projector in the checkerboard case. The corrected test handles both signs of a two-coordinate root and verifies the formulas in the paper. Independent review of the analytic steps is desirable.

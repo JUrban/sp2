@@ -1,0 +1,413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Common neighbors of long edges in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SHARED SIMPLICES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\J}{\mathcal J}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries Common neighbors of long edges\par}
+\medskip
+{\sffamily\color{leaf}\large Sixteen nearly unit sides at each end of an edge near squared length $17/8$\par}
+\bigskip
+
+\noindent
+Consider centers at separation one in $\R^{16}$. At squared distance $17/8$
+there can be sixteen shared contacts. They form a regular simplex between
+the two centers. Could this happen for a large fraction of the long edges?
+We give a constraint on the answer using only counts of pairs and triangles.
+It penalizes certain other distances that would have to occur.
+The proof is local and includes two short finite calculations.
+The result by itself gives no new optimal density.
+
+\section{Counts and statement}
+
+All distances in the counts below are \emph{squared}. Put
+\[
+ e=.0001,\quad h=.0008,\quad \tau=e/8,\quad T=17/8,\quad C=1\,478\,120 .
+\]
+Call a pair of different centers tight if its squared distance is at most
+$1+e$, and close if at most $1+h$. For the exceptional pairs use the
+following union $\J$ of closed intervals, chosen to include concentrations
+observed in a numerical bound. The theorem needs no assumption about
+their frequency in a packing.
+\[
+\begin{array}{lll}
+[1,1.0008]&[1.5892,1.6108]&[1.9992,2.0018]\\[1pt]
+[2.1242,2.1258]&[2.3992,2.4008]&[2.4992,2.5008]\\[1pt]
+[2.8092,2.8408]&[3.0992,3.1208]&[3.6792,4.0008]
+\end{array}
+\]
+
+Fix a center $O$ as origin. For a center $y$ with $d=|y|^2\ge T-\tau$
+let $S_y$ be the set of common tight neighbors of $O,y$. Call $y$ full at $O$
+if $|S_y|=16$ and
+\begin{equation}\label{full}
+ \sum_{x\in S_y} v_x+8(T-d)_+\le e,\qquad
+ v_x=|x|^2+|x-y|^2-2 .
+\end{equation}
+At $O$, count
+\begin{itemize}
+ \item $b$ full endpoints $y$,
+ \item $L$ unordered close pairs of tight neighbors of $O$,
+ \item $H$ unordered pairs of close neighbors of $O$ with mutual squared
+ distance outside $\J$. Call such a pair exceptional at $O$.
+\end{itemize}
+In a finite packing denote the means over all centers by $B,\Lambda,\HH$.
+In a periodic packing take these means over one cell of any full lattice
+of periods, using the whole packing in each count.
+
+\begin{theorem}\label{thm}
+For every such packing,
+\[
+ (240B)^2\ \le\ 2\Lambda(240B+C\HH),\qquad
+ 240 B\ \le\ \Lambda+\sqrt{\Lambda^2+2C\Lambda\HH}.
+\]
+In particular $120B\le\Lambda$ if $\HH=0$.
+\end{theorem}
+\newpage
+\section{A shared simplex}
+
+Write $m=|S_y|$ and $S_y=\{x_1,\ldots,x_m\}$. By separation,
+\begin{align}
+ \tbinom m2&\le \sum_{i<j}|x_i-x_j|^2
+  =m\sum_i |x_i-y/2|^2-\left|\sum_i(x_i-y/2)\right|^2,\label{mid}\\
+ |x_i-y/2|^2&=1+v_{x_i}/2-d/4\le 1+e-(T-\tau)/4 .
+\end{align}
+As $17(1+e-(T-\tau)/4)<8$, already $m=17$ is impossible.
+When $m=16$, \eqref{mid} gives
+\[
+ 0\le \sum_{i<j}(|x_i-x_j|^2-1)\le
+  8\sum_i v_{x_i}+64(T-d).
+\]
+Thus for a full endpoint $|d-T|\le\tau$ and all pairs in $S_y$ are close.
+When $d=T$ and $v_{x_i}=0$ for all $i$, we have two regular $16$-simplices
+on the same facet, with apices $O,y$.
+
+\begin{lemma}\label{outside}
+Let $y$ be full at $O$ and let $p$ be a tight neighbor of $O$ outside $S_y$.
+Suppose $p$ is close to at least two elements of $S_y$. Then at least one of
+the seventeen numbers $|p-y|^2, |p-x_i|^2$ lies outside $\J$.
+\end{lemma}
+
+\begin{proof}
+Take $X$ with columns $x_i$ and put $A=2X^\top X$, $G=I+\ones\ones^\top$,
+with $\ones$ the column of sixteen ones. Then
+\[
+ A-G=u\ones^\top+\ones u^\top-E,\qquad
+ u_i=|x_i|^2-1,\qquad E_{ij}=|x_i-x_j|^2-1\quad(i\ne j),
+ \qquad E_{ii}=0 .
+\]
+The vector $u$ has nonnegative entries of sum at most $e$. The nonnegative
+matrix $E$ has row sums at most $h$ with total at most $2h$, so
+$\norm{E}\le h$ and $\norm{E\ones}\le\sqrt2 h$ in Euclidean norms. Consequently
+\[
+ \norm{G^{-1/2}(A-G)G^{-1/2}}\le 2e\sqrt{16/17}+h\le g=.001 .
+\]
+Indeed $G^{-1}=I-\ones\ones^\top/17$. In particular $A\succeq(1-g)G$
+and $X$ is invertible. Define $t=2X^\top p$, $w=2X^\top y$ and $S=\sum_i t_i$.
+Since $t^\top A^{-1}t=2|p|^2$, comparison with $(1\pm g)G$ gives
+\begin{equation}\label{energy}
+ \left|\sum t_i^2-S^2/17-2\right|
+ \le 2g(1+e)+2e<.0023,\qquad
+ \norm{A^{-1}t}\le\sqrt{2(1+e)/(1-g)}<1.416 .
+\end{equation}
+Moreover $w_i=d+|x_i|^2-|x_i-y|^2$ and $G\ones/8=T\ones$. Hence
+\[
+ \norm{w-T\ones}\le 4\tau+e,\qquad
+ \norm{(A-G)\ones/8}\le 2e+e/2+\sqrt 2 h/8 .
+\]
+Using $2p\cdot y=t^\top A^{-1}w$ yields
+\begin{align}
+ \big| |p-y|^2-(3.125-S/8)\big|
+ &\le e+\tau+\norm{A^{-1}t}\norm{w-A\ones/8}\notag\\
+ &\le e+\tau+1.416(4\tau+e+2e+e/2+\sqrt 2h/8)<.001.\label{sum}
+\end{align}
+\newpage
+Suppose all seventeen numbers belong to $\J$. Since
+$t_i=|p|^2+|x_i|^2-|p-x_i|^2$, some band $[a_i,b_i]$ must give
+\begin{equation}\label{box}
+ t_i\in[2-b_i,2.0002-a_i].
+\end{equation}
+By reordering, use the first band for $i=1,2$.
+For some band $[a,b]$ at $y$, \eqref{sum} gives
+\[
+ 8(3.125-b-.001)\le S\le 8(3.125-a+.001).
+\]
+The following finite test contradicts \eqref{energy}.
+
+\paragraph{Rational exclusion.}
+There are $\binom{22}8=319770$ multisets of bands for the remaining
+fourteen entries. For each, take the sixteen intervals $[l_i,r_i]$ in
+\eqref{box}. First bound each $t_i^2$ on its own interval and $S^2$
+on $[\sum l_i,\sum r_i]$. Discard the multiset if the resulting interval
+for $\sum t_i^2-S^2/17$ misses $[1.9977,2.0023]$. There are 69 survivors.
+For each, intersect the sum interval with each of the nine possibilities
+from $y$. This leaves fifteen cases with nonempty intersection $[L_0,R_0]$.
+
+For each such case try the slopes $\lambda=l_i+r_i$ and
+$\lambda=(L_0+R_0)/17$. Bound each term independently in
+\[
+ \sum_i(t_i^2-\lambda t_i)+\lambda S-S^2/17
+\]
+on its stated interval, using both endpoints and the stationary point
+if included. At least one slope gives an interval missing
+$[1.9977,2.0023]$ in every case. The complete calculation is
+\code{scalar.py}. Units of $10^{-4}$ permit integer inputs throughout
+and rational endpoints in the slope tests.
+\end{proof}
+
+\subsection*{Independent calculation of the extrema}
+The program \code{second.py} generates multiplicities recursively.
+It intersects the sum intervals first, obtaining 99748 nonempty
+intersections, then uses the separate bounds as above. Eight cases
+remain. For these it computes both extrema on the box restricted
+by $L_0\le S\le R_0$.
+
+For a fixed feasible sum, the minimum of $\sum_i t_i^2$ occurs at
+$t_i=\min(r_i,\max(l_i,z))$ for some common $z$. In fact these choices
+minimize $\sum(t_i-z)^2$ over the whole box, and as $z$ increases
+their sum runs continuously through the whole feasible range.
+Between consecutive endpoints the minimizing vector has $k$ entries
+equal to $z$ and the others fixed with sum $s$ and sum of squares $q$.
+Minimize $17(q+kz^2)-(s+kz)^2$ over that piece, imposing the sum
+restriction. Pieces of constant sum are already covered at their ends.
+The maximum of the convex quadratic $17\sum_i t_i^2-S^2$ on the
+restricted box occurs at a vertex. There at most one entry can be
+strictly between its endpoints, since two such entries would permit
+a sum-preserving perturbation in both directions. Enumerating
+endpoint multiplicities and testing both ends of the last allowable
+interval suffices. All eight ranges again miss the target.
+\newpage
+\section{How many choices can share the same data?}
+
+We use the following elementary estimates. In each count the points
+vary over centers of the packing.
+\begin{lemma}\label{sizes}
+With $O$ fixed, two different full endpoints $y,z$ have at most four
+members in common between $S_y,S_z$. In addition the following bounds hold.
+\begin{enumerate}
+\item For distinct fixed $x,p$, at most 117 full $y$ at $O$ have
+$x,p\in S_y$.
+\item For distinct tight neighbors $p,q$ of $O$, at most 211 tight
+neighbors $x$ of $O$ are close to both $p,q$.
+\item Given a close pair $x,p$ and allowing $O$ to vary, at most
+580 centers $O$ are tight to both.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For specified $x_1,\ldots,x_k$ in $S_y$, put $c=T/(k+1)$. Then
+\begin{align}
+ \left|y-c\sum x_i\right|^2
+ &\le T+\tau-ck(T-\tau-e)
+       +c^2\left(k^2(1+e)-\tbinom k2\right)=:R_k .\label{r}
+\end{align}
+Here $2y\cdot x_i\ge T-\tau-e$, and we used pair separation among
+the $x_i$. As $4R_5<1$, two different endpoints cannot share five.
+
+For the first two counts project off two tight neighbors $a,b$ of $O$.
+In both cases $|a+b|^2>.99$. In the first they are close to each
+other. In the second, existence of one candidate $x$ gives
+$x\cdot(p+q)\ge1-h$ for $a=p,b=q$.
+By $|a-b|^2\ge1$ and the norm bounds, $|a\cdot b|\le.51$.
+The Gram matrix has least eigenvalue at least $.49$.
+Thus if two candidates differ in each inner product with $a,b$
+by at most $f$, projection decreases their squared distance by
+at most $2f^2/.49$.
+
+\begin{enumerate}
+\item Project $y$ off $x,p$. Equation~\eqref{r} gives projected squared
+norm at most $R_2$. Here $f=\tau+e/2$ works by
+$2x\cdot y=d+|x|^2-|x-y|^2$, and likewise for $p$.
+\item Project $x$ off $p,q$. Comparing with $(p+q)/3$ gives squared
+norm at most
+\[
+ 1+e-\tfrac23(1-h)+(3+4e)/9 .
+\]
+Indeed $|p+q|^2\le3+4e$ by separation. Here $f=(e+h)/2$ works.
+\item Place the origin at the midpoint of $x,p$ and project $O$
+perpendicular to their line. Before projection the squared norm
+is at most $.75+e$. The absolute difference of axial coordinates of
+any two candidates is at most $e/|x-p|\le e$.
+\end{enumerate}
+
+In all three cases the projected squared separations are at least
+$\delta=.999999$. If $A_0$ is the relevant squared radius bound then
+$A_0<\delta$. Hence a zero projection precludes any other candidate.
+Otherwise normalizing gives unit vectors of mutual cosine at most
+$1-\delta/(2A_0)$, since $(r^2+s^2-\delta)/(2rs)$ is increasing
+in both positive radii up to $\sqrt{A_0}$.
+\newpage
+Use the following polynomials $F$ for the three projections in their
+listed order. The table gives upper bounds $s$ for the cosines and
+the dimension $n$ after projection.
+\[
+\begin{array}{cclc}
+\toprule
+ n&s&F(t)&\lfloor F(1)/f_0\rfloor\\
+\midrule
+ 14&.194&(t-s)(t+.32)^2&117\\
+ 14&.251&(t-s)(t+.983)^2(t+.248)^2&211\\
+ 15&.334&(t-s)(t+.484)^2(t+.086)^2&580\\
+\bottomrule
+\end{array}
+\]
+Here $F=\sum_j f_j P_j$ for $P_0=1$, $P_1=t$ and
+\[
+ (j+n-2)P_{j+1}=(2j+n-2)tP_j-jP_{j-1}.
+\]
+All coefficients $f_j$ are positive. As a check, the constant
+coefficients in the three rows are
+\[
+ \frac{52463}{4375000},\quad
+ \frac{4737254136919}{218750000000000},\quad
+ \frac{1186948225447}{398437500000000}.
+\]
+The spherical harmonic addition formula expresses $P_j(u\cdot v)$
+as a positive multiple of the inner product of all degree $j$
+orthonormal harmonics evaluated at $u$ and at $v$.
+Summing $F$ over all ordered pairs of $M$ unit vectors therefore
+gives at least $f_0 M^2$, and at most $MF(1)$ by the off-diagonal
+sign. The exact comparisons, including the coefficients found by
+interpolation at the integers from zero to $\deg F$, are in
+\code{limits.py}.
+\end{proof}
+
+\section{Counting incidences}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+For each oriented tight edge $O,x$, let $W$ be the set of tight
+neighbors of $O$ close to $x$. For each full $y$ at $O$ with
+$x\in S_y$, take
+\[
+ A_y=S_y\setminus\{x\}\subset W,\qquad |A_y|=15,\qquad
+ m_p=\#\{y:p\in A_y\}\quad(p\in W).
+\]
+In particular $m_p\le117$. For different $y,z$ in this list write
+$r=|A_y\cap A_z|\le3$. We have
+\[
+ \sum_{p\in W}m_p(m_p-1)=\sum_{y\ne z}r
+ \ \le\ \frac14\sum_{\substack{y\ne z\\r>0}}(15-r)
+\]
+because $4r\le15-r$ for $r\le3$. Both sums over $y,z$ are ordered.
+
+For each summand on the right, count all $p\in A_z\setminus A_y$.
+Such a $p$ is close to $x$ and to any member of $A_z\cap A_y$.
+By \Lem{outside}, at least one of the following holds.
+\begin{enumerate}
+\item Some pair $p,q$ is exceptional at $O$ with $q\in A_y$.
+We used that $|p-x|^2$ belongs to the first band.
+\item The pair $p,y$ is exceptional at $x$, since both are close to $x$.
+\end{enumerate}
+\newpage
+Sum over $O$ and its tight neighbors $x$. In the periodic case
+count configurations up to simultaneous translation by periods.
+Since a configuration has a distinguished point, choosing it in a
+half-open period cell counts each orbit once, whether the point
+chosen is $O$ or $x$. Let $N$ be the number of centers counted.
+
+For the first alternative there are at most $2N\HH$ choices of
+$O$ with the ordered pair $p,q$. Both must be tight neighbors of
+$O$ to contribute. By \Lem{sizes} there are at most 211 choices of
+$x$ close to both and tight to $O$. Then there are at most 117
+choices for each of $y,z$, using $x,q$ and $x,p$ respectively.
+In the second alternative first choose $x$ with the ordered pair
+$p,y$ in at most $2N\HH$ ways. There are at most 580 choices
+for $O$ tight to both $x,p$, then at most 117 choices for $z$.
+Thus
+\begin{equation}
+ \frac1N\sum_{O,x}\sum_{p\in W}m_p(m_p-1)
+ \le\tfrac12(211\cdot117^2+580\cdot117)\HH\le C\HH .
+\end{equation}
+
+The sum of $|W|$ over $O,x$ is $2N\Lambda$ by the two orders of a
+close pair. The sum of $m_p$ over $O,x,p$ is $16\cdot15NB$ by the
+ordered choices of $x,p$ in each simplex. Cauchy--Schwarz gives
+\[
+  (240NB)^2\le 2N\Lambda\sum_{O,x}\sum_{p\in W}m_p^2
+       \le 2N^2\Lambda(240B+C\HH).
+\]
+Solving the quadratic gives the remaining assertion.
+\end{proof}
+
+\section{A test using pairs and triangles alone}
+
+For $d\ge T-\tau$, take a weight $0\le k(d)\le1$ of bounded support.
+Where it is positive take $0<a(d)\le e-8(T-d)_+$. For a center
+$y$ with this $d$ define
+\[
+ M_y=\sum_{x\ne O,y}\big(1-v_x/a(d)\big)_+ .
+\]
+Each contributing point is a common tight neighbor. If $M_y>15$
+there are sixteen such points and their costs sum to less than $a(d)$.
+In particular $y$ is full. Hence
+\[
+ U=\EE_O\sum_{y}k(d)(M_y-15)\ \le\ B ,
+\]
+where the sum is over eligible endpoints with positive weight.
+For every $u>1/2$ we obtain
+\begin{equation}
+ \boxed{\quad 240(2u-1)\,U\ \le\ 2u^2\Lambda+C\HH .\quad}
+\end{equation}
+Indeed, by the theorem $2u(240B)\le 2u^2\Lambda+240B+C\HH$.
+The displayed test therefore involves only pair and triangle counts
+with explicit weights. Every count has an interpretation on a
+finite packing with the same constants. No lattice operations on
+the centers enter the argument.
+
+\end{document}

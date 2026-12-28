@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Periodic models for integer spectral support in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}INTEGER SPECTRAL SUPPORT}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\sJ}{\mathcal J}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{E_8}
+\newcommand{\al}{\alpha}
+\newcommand{\fm}{\mathcal F}
+\newcommand{\ltwo}[1]{\norm{#1}_{2,w}}
+\newcommand{\Ball}{B}
+\newcommand{\Mod}{\mathcal M}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Periodic models for integer spectral support\\[2pt]
+ in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+Let the distributional Fourier transform of a packing of unit
+balls be supported on the spheres of integer squared radii,
+including zero. We prove that the number density belongs to a
+finite list and is at most $1/16$. For each fixed viewing radius
+and accuracy the volume of exceptional neighborhoods in a ball of
+radius $R$ is $O(R^{14})$. Outside this exceptional set the
+packing is locally close to one of finitely many periodic models
+of the same density, up to isometry. The argument works at every
+density and does not use a local stability theorem. It leaves open
+whether the exceptional set is always empty below the optimal
+density.
+\end{abstract}
+
+\section{Results}
+
+Let $X\subset\R^{16}$ be nonempty with separation at least two
+and $\mu_X=\sum_{p\in X}\delta_p$. Use the Fourier convention
+$e^{-2\pi i x\cdot u}$. We require
+\begin{equation}\label{spec}
+           \supp\widehat\mu_X\subseteq
+                         \{u\in\R^{16}:|u|^2\in\Z\}
+\end{equation}
+in the sense of distributions. A \emph{model} is a periodic packing
+satisfying \eqref{spec}. We allow all isometric copies of each.
+For a viewing radius $r>0$ define the distance at $x$ to another
+packing $Z$ by
+\[
+ D_r(X,Z;x)=\sup_{z\in B_r(x)}
+  |\min(1,\dist(z,X))-\min(1,\dist(z,Z))|.
+\]
+
+\begin{theorem}\label{full}
+There are only finitely many models up to isometry.
+For every packing satisfying \eqref{spec} the number density $\rho$
+exists uniformly over translates of growing balls, and
+\begin{equation}\label{quant}
+     \frac1{256}\le\rho\le\frac1{16},\qquad 8192\rho\in\Z .
+\end{equation}
+For each $r,\epsilon>0$ and all $R\ge1$ and $y\in\R^{16}$,
+\begin{equation}\label{exceptions}
+ \vol\{x\in B_R(y):\inf_{Z\in\Mod_\rho}D_r(X,Z;x)\ge\epsilon\}
+                 \le C_{r,\epsilon} R^{14},
+\end{equation}
+where $\Mod_\rho$ consists of the models of density $\rho$.
+In particular $\Mod_\rho$ is nonempty.
+\end{theorem}
+
+In \cite{vis} it was shown that a packing is itself a model if
+\eqref{spec} holds and $\widehat\mu_X$ is a tempered complex
+measure. In \cite{local} periodicity at density $1/16$ was proved
+under a weaker hypothesis on the distributional support, using
+a local volume inequality. Here we rely only on the exact Fourier
+identity and the elementary structural results of \cite{vis}.
+The distinction between support and annihilation matters because
+distributions on a sphere can include normal derivatives.
+
+\section{Quadratic decay of a local field}\label{decay}
+
+Let $w(x)=(1+|(x-y)/R|^2)^{-20}$ and
+$\ltwo f^2=\int |f|^2w$. In this section $T$ denotes convolution
+with a real even Schwartz function $J$.
+
+\begin{lemma}\label{nil}
+If $g$ is bounded and $T^N g=0$ for some positive integer $N$, then
+\[
+              \ltwo{Tg}\le \frac{C_J (N-1)}{R}\ltwo g
+                          \qquad(R\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $a_j=\ltwo{T^j g}$. For arbitrary bounded $v,u$ we have
+\[
+  \left|\int w v (Tu)-\int w (Tv)u\right|
+            \le\frac{C_J}{R}\ltwo v\ltwo u .
+\]
+Indeed the difference uses $w(x)-w(x-z)$ against the convolution
+kernel $J(z)$. The absolute difference of weights is bounded by
+\[
+ C R^{-1}|z|(1+|z|)^{80}\sqrt{w(x)w(x-z)}
+\]
+by differentiation and comparability of the weights at displacement
+$z$. Cauchy--Schwarz in $x$ and integration in $z$ give the claim.
+With $u=T^{j-1}g$, $v=\overline{T^j g}$ it gives
+\[
+          a_j^2\le a_{j-1}a_{j+1}+\frac{C_J}{R}a_{j-1}a_j .
+\]
+Thus $a_j/a_{j-1}\le a_{j+1}/a_j+C_J/R$ as long as $a_j>0$.
+Iterate back from the first vanishing power.
+\end{proof}
+Take $K$ from Section~2 of \cite{vis}, a real radial Schwartz
+function satisfying
+\[
+  \widehat K(u)=-\sin(\pi|u|^2)W(|u|^2),\qquad W(s)>0
+  \quad(s\ge0)
+\]
+with smooth $W$, and
+\[
+ K(0)=0,\qquad K(x)\ge0\quad(|x|\ge2),\qquad
+ K(x)=0\ \Longleftrightarrow\ |x|^2\in2\Z\quad(|x|\ge2).
+\]
+We claim the uniform estimate
+\begin{equation}\label{mean}
+                   \int_{B_R(y)} |K*\mu_X|^2\le C R^{14}.
+\end{equation}
+In fact this holds for any real even Schwartz function $K$ with
+$\widehat K$ vanishing on the set in \eqref{spec}.
+
+For a test function supported in a fixed compact set,
+$\widehat\mu_X$ has order at most 18. Indeed applying
+$(1-\Delta)^9$ to the test function bounds its Fourier transform
+by a constant times $(1+|x|^2)^{-9}$ times the supremum of its
+derivatives through order 18. This is summable on $X$ by separation.
+Consequently any real smooth function $t$ vanishing on
+$\supp\widehat\mu_X$ satisfies $t^{19}\widehat\mu_X=0$ locally.
+To see this multiply $t^{19}$ by a cutoff of the form
+$\chi(t/\delta)$ with $\chi$ compactly supported and one near zero.
+This does not change the distribution. On the fixed compact set
+the product and its derivatives through order 18 tend uniformly
+to zero as $\delta\to0$.
+
+Let $g$ be the convolution of $\mu_X$ with the inverse transform
+of $(1+4\pi^2|u|^2)^{-12}$. The latter kernel is bounded and
+rapidly decreasing by integration by parts since the symbol
+and all its derivatives are integrable. Thus $\norm g_\infty$
+is bounded uniformly. Set $J=(1-\Delta)^{12}K$. Now $Tg=K*\mu_X$,
+while $T^{19}g=0$ by the preceding observation with $t=\widehat J$.
+As $\ltwo g^2=O(R^{16})$, \Lem{nil} proves \eqref{mean}.
+
+\section{Recognizing the models}
+
+Choose a nonnegative Schwartz function $\eta$ of integral one
+whose transform is supported in $B_{1/2}(0)$, for instance by
+squaring and normalizing the inverse transform of a real even bump
+of sufficiently small support. For every $X$ as in \eqref{spec},
+$\eta*\mu_X$ is constant. Indeed its Fourier support is contained
+in the origin, hence it is a polynomial and is bounded by separation.
+Write $\rho$ for this constant, positive since $X$ is nonempty.
+Integrating on balls and using a boundary estimate gives
+\begin{equation}\label{uniform}
+        \#(X\cap B_R(y))=\rho\vol B_R+O((1+R)^{15}) .
+\end{equation}
+For a displacement $z$ the change in count is bounded by
+$C(1+|z|)(1+R)^{15}$, by counting in the boundary layer for
+$|z|\le R$ and using the separate bounds on the counts otherwise.
+Integrate with $\eta(z)$.
+
+\begin{lemma}\label{zero}
+If $K*\mu_X=0$ everywhere, $X$ is a model. After translating
+$X$ to contain zero let $\Gamma=\Z X$. It is a full-rank even
+lattice with
+\[
+     2\Gamma^*\subseteq X\subseteq\Gamma,\qquad
+       X+2\Gamma^*=X,\qquad |v|^2\in\Z\quad(v\in\Gamma^*).
+\]
+\end{lemma}
+\begin{proof}
+The argument is included to avoid requiring that the Fourier
+transform be a measure. Evaluating at the sites gives even
+squared distances by the sign of $K$. Thus $\Gamma$ is even
+and integral by polarization and is discrete in its span.
+The equation in frequency space gives
+$\sin(\pi|u|^2)\widehat\mu_X=0$ by local division by the smooth
+nonvanishing factor. With $Y=X/\sqrt2$, this yields
+$(e^{-\pi i|u|^2}-1)\widehat\mu_Y=0$ by scaling.
+Write $M$ for multiplication by $e^{\pi i |u|^2}$. The Gaussian
+transform in dimension sixteen gives
+$M\fm M=\fm^{-1}M^{-1}\fm$ on tempered distributions, since the
+integral kernel of the left side is $e^{\pi i |x-y|^2}$.
+Thus
+\[
+          \fm(M\mu_Y)=M^{-1}\mu_Y=M\mu_Y ,
+\]
+where the second equality uses integral squared lengths in $Y$.
+Every vector pairing integrally with $Y$ is a period of this
+signed comb. The span is full, since otherwise there would be a
+line of periods. Hence $\sqrt2\Gamma^*$ consists of periods of
+$Y$, all with even squared lengths since zero has weight one.
+Scaling gives the asserted relations, and periodicity follows.
+\end{proof}
+
+Conversely on every model $K*\mu_X=0$ by Poisson summation.
+From the relations in \Lem{zero} the order of $\Gamma^*/\Gamma$
+is at most $2^{16}$, since every class is killed by two.
+Hence $\cov\Gamma\le256$. This gives finiteness of possible
+$\Gamma$ up to isometry. Here are details. The Voronoi cell about
+zero contains the ball of radius $1/\sqrt2$. For any point in
+the cell take the cone with that point as vertex and base the
+central section of this ball perpendicular to the point. Its
+volume is bounded by the covolume, giving a uniform bound $R_*$ on
+the cell radius. The lattice is generated by its vectors of length
+at most $2R_*$. Indeed every longer vector splits into two shorter
+ones by taking a closest lattice site to its midpoint. Choose
+sixteen independent generators of bounded length. Their integral
+Gram matrix has bounded entries, so there are finitely many
+possibilities. The lattice containing their span over $\Z$ is
+contained in its dual, leaving finitely many choices. Finally
+the model is fixed by choosing a subset of the finite quotient
+$\Gamma/(2\Gamma^*)$.
+
+To prove approximation by these models, fix $r,\epsilon>0$.
+There are constants $A,a>0$ such that
+\begin{equation}\label{positive}
+     \inf_{Z\in\Mod_\rho}D_r(X,Z;x)\ge\epsilon
+              \quad\Longrightarrow\quad
+      \int_{B_A(x)} |K*\mu_X|^2\ge a .
+\end{equation}
+First consider a single fixed value of $\rho>0$. If this failed,
+translate the tested points to zero and take a sequence of
+counterexamples with $A\to\infty$, $a\to0$. Separated packings
+are compact in the topology of locally uniform convergence of the
+clipped distances, including the empty packing. This follows by
+equicontinuity and passage to a subsequence of nearest sites on
+each bounded set. The center measures converge on Schwartz tests,
+and Schwartz convolutions converge locally uniformly by separation.
+Thus the limit has $K*\mu=0$ and $\eta*\mu=\rho>0$.
+It is a model of density $\rho$ by \Lem{zero} and \eqref{uniform}.
+This contradicts the local distance at zero. This argument also
+works with the infimum over the empty set interpreted as infinity.
+
+Integrating \eqref{positive} over the tested points in $B_R(y)$
+and using Fubini with \eqref{mean} gives \eqref{exceptions}, for
+now with constants allowed to depend on $\rho$. The missing volume
+is strictly less than that of the ball for sufficiently large
+$R$, giving a model for each occurring $\rho$. Finiteness of
+models now makes the constants uniform.
+
+\section{Arithmetic of the contact counts}
+
+We finish \eqref{quant} using the contact formula of \cite{vis}.
+For every model, all centers have the same number
+\[
+                         N=224+65536\rho
+\]
+of contacts, and $1/256\le\rho\le1/16$ by Theorem~1 there.
+
+\begin{lemma}\label{frame}
+The contacts $u$ at the origin of a model satisfy
+\[
+                    \sum_{u} uu^\mathsf{T}=\frac N4 I_{16} .
+\]
+\end{lemma}
+\begin{proof}
+Again scale to $Y=X/\sqrt2$. For every homogeneous harmonic
+quadratic $P$ put
+$f(z)=\sum_{y\in Y}P(y)e^{\pi i z|y|^2}$.
+Use $f|S=z^{-10}f(-1/z)$ and $f|T(z)=f(z+1)$.
+Integral squared lengths give $f|T^2=f$. By the Fourier transform
+of a Gaussian times $P$ and periodic Poisson summation, $g=f|S$
+is a theta sum with even squared lengths, since the visible
+squared frequencies of $Y$ are even. Thus $g|T=g$.
+Both $f$ and $g$ have order at least one in $q=e^{2\pi i z}$
+at infinity, as the origin is killed by $P$ and both squared
+length gaps are at least two.
+The three functions $f,f|T,g$ are permuted by $T$ and by $S$,
+using $TST=ST^{-1}S$ up to sign. Their product is modular of
+weight 30 for the full group. Divide by the cube of the modular
+discriminant of weight twelve. This gives a holomorphic form of
+negative weight bounded at infinity, hence zero. Indeed, if
+nonzero, the modulus times $(\Im z)^{-3}$ has a positive maximum
+in the upper half-plane by the fundamental domain, whereas
+the logarithm has positive Laplacian there. Thus $f$ vanishes.
+The coefficient of $q$ gives zero sum on the contacts for all
+trace-free quadratic forms. Taking the trace determines the scalar
+multiple of the identity.
+\end{proof}
+
+The signed comb in the proof of \Lem{zero} equals its Fourier
+transform, hence is invariant under reflection in the origin.
+Thus contacts occur in opposite pairs. On taking one vector from
+each pair the sum in \Lem{frame} becomes $NI_{16}/8$. Pair either
+side with a basis vector of $\Gamma$ and its corresponding
+dual basis vector. The left side is integral since contacts are
+in $\Gamma$ and $\Gamma$ is integral. Thus $N$ is divisible by
+eight, giving $8192\rho\in\Z$. If $\Gamma$ is not unimodular,
+then $\Gamma^*$ has covolume below one so cannot be integral.
+Its pairings are half-integral by $2\Gamma^*\subseteq\Gamma$.
+Using two dual vectors with half-odd-integral product in the same
+argument gives divisibility by sixteen, or $4096\rho\in\Z$ in
+this case. This finishes Theorem~\ref{full}.
+\qed
+
+\subsection*{Limitations}
+The density list in \eqref{quant} is necessary. We do not claim
+that every entry occurs. The estimate \eqref{exceptions} controls
+the spatial frequency of deviations of a fixed size. It does not
+by itself exclude defects extending over an unbounded region of
+zero density. The rigidity statement at the upper endpoint depends
+on additional results from \cite{local}.
+
+\begin{thebibliography}{9}
+\bibitem{vis}JUrban/sp2 research repository,
+\emph{A spectral condition for sharp sphere packing in dimension
+sixteen}, research draft, \code{followup/general16/visible},
+Sections~2 to 4.
+\bibitem{local}JUrban/sp2 research repository,
+\emph{A local density bound from a finite spectral exclusion in
+dimension sixteen}, research draft, \code{followup/general16/aperture}.
+\end{thebibliography}
+\end{document}

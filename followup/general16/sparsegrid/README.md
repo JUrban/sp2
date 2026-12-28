@@ -21,3 +21,7 @@ The program constructs the two forbidden shells and the full odd indicator. It t
 ## Next larger period cell
 
 [The exact limit of two-point Fourier tests for periods $4G$](four/README.md) is $140288/623$ where 256 would be needed. This is a restriction on a proof method. No larger packing has been obtained.
+
+## A local result without periods
+
+[The largest separated subset of the outer shell has size 512](star/README.md). An antipodal mark gives an exact four-point certificate. The mixed case involves the inner shell as well.

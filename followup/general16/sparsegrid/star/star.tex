@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A sharp packing bound on the second shell of the Barnes-Wall lattice},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SECOND SHELL}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\sph}{\mathbb S}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\orbit}{\mathcal O}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A sharp packing bound on the second shell\\[3pt]
+of the Barnes--Wall lattice}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 28 December 2026}
+\end{center}
+
+\begin{abstract}
+Among the $61\,440$ vectors of squared length six in the
+sixteen-dimensional Barnes--Wall lattice of minimum length two, the
+largest subset with mutual distances at least $\sqrt8$ has size
+$512$. We give a computer-assisted proof by marking the antipodal
+pairs of a hypothetical subset of size $513$. The certificate is a
+sum of $948$ squared linear forms with integer coefficients, together
+with $23$ counting identities. The verification needs only a small
+part of the symmetry group. An equivalent result is the sharp
+capacity of one of two shells in a local approach to sphere packing
+on the reciprocal grid.
+\end{abstract}
+
+\section{The configuration}
+
+Use the normalization of \cite{torus}. Index sixteen coordinates
+by $j\in\kk^4$ and let $G$ be the reciprocal grid of Barnes--Wall.
+Explicitly, for the binary affine functions $c$ on these indices,
+taking values $0,1$ as real representatives, put
+\[
+ G=\bigcup_c\left(D_{16}+\tfrac12 c\right),\qquad
+ D_{16}=\{z\in\Z^{16}:\textstyle\sum_j z_j\in2\Z\}.
+\]
+It is a lattice since carries are indicators of intersections of
+two affine level sets, which all have even size. The covolume is
+$1/16$, and $L=G^*$ has covolume $16$. As checked directly in
+\cite[Section 1]{torus}, $L$ is a copy of $\sqrt2 G$ and is the
+usual Barnes--Wall lattice of minimum length two. For example,
+the sum and difference on each pair of coordinates differing in
+the last bit take $G$ to $L$.
+
+Put $S_i=\{v\in G:|v|^2=i\}$. The first two shells are $S_2$ and
+$S_3$, of sizes $4320$ and $61\,440$. A point of $S_3$ has
+eight coordinates of magnitude $1/2$ on an affine hyperplane
+and a single coordinate of magnitude one outside.
+Exactly an odd number of the eight signs are negative. Indeed the
+squared lengths for the constant affine functions are even, and on
+eight half-integer coordinates the cost is at least two with the
+first possible increase equal to two. Counting gives
+$30\cdot8\cdot2\cdot128=61\,440$.
+Write $\Omega=S_3$.
+
+\begin{theorem}\label{main}
+If $B\subset\Omega$ and $|x-y|\ge2$ for distinct $x,y\in B$, then
+$|B|\le512$. Equality is attained.
+\end{theorem}
+
+Scaling by $\sqrt2$ gives the formulation in the abstract. Equivalently
+the graph on the second shell in which two points are adjacent
+for squared distances four and six in the normalization of $L$
+has independence number $512$.
+
+\section{The example and the density question}
+
+Here is a direct lower bound. Let $a$ be any nonzero binary linear
+form and choose a label
+$b\in\kk^4$ with $a(b)=1$. On either of the two hyperplanes $H$
+of $a$ use half-integers of magnitude $1/2$, and write $U\subset H$
+for the positions with negative sign. Choose $U$ odd, an index
+$j\notin H$ for the unit coordinate, and either sign there. Impose
+\[
+                j+\sum_{i\in U}i=b \quad\text{in }\kk^4 .
+\]
+For each odd $U$ this determines a unique $j$ on the other hyperplane,
+giving $2\cdot128\cdot2=512$ possibilities.
+
+To check distances, write $h$ for the all-half vector and
+\[
+ L_0=\{z\in D_{16}:\textstyle\sum_j z_j j=0\text{ in }\kk^4\},
+ \qquad L=L_0\cup(h+L_0).
+\]
+This follows from the dual definition by first pairing with $D_{16}$
+and then with the half affine functions. Subtract the positive half
+indicator of the selected hyperplane from a constructed vector.
+The remaining integer vector has even coordinate sum and index sum
+$b$. The two choices of positive half indicator differ by a member
+of $h+L_0$ since a hyperplane has even size and index sum zero.
+Thus all constructed vectors lie in a single coset of $L$. Nonzero
+vectors of $L_0$ with some odd coordinates have at least four, since
+two distinct indices do not sum to zero. The other cases are
+immediate. Hence the minimum distance is at least two.
+
+For the motivation consider a packing $X\subset G$ of minimum
+distance two, with arbitrary occupations and no requirement of
+periodicity. At each $x\in X$ distribute mass one to itself,
+$1/32$ to each site of $x+S_2$ and $1/512$ to each site of
+$x+S_3$. This is a total of
+\[
+                  1+4320/32+61440/512=256 .
+\]
+If every site receives at most one unit, summing over a ball enlarged
+by $\sqrt3$ gives upper number density at most $16/256=1/16$ for
+$X$. Occupied sites already have the desired property. At a vacant
+site let $n_i$ count occupied neighbors in shell $S_i$. The needed
+inequality is
+\begin{equation}\label{mix}
+                      16 n_2+n_3\le512.
+\end{equation}
+The inner shell alone has capacity $32$ since pairwise products
+are nonpositive. Indeed for its normalized Gram matrix $A$, one
+has $\Tr A^2\le2n_2$ by $u^2\le -u$ for the off-diagonal entries
+and $\sum A_{ij}\ge0$. Use $\Tr A^2\ge n_2^2/16$.
+Theorem~\ref{main} gives \eqref{mix} when $n_2=0$. The mixed
+case requires additional work. No unrestricted density assertion
+follows from the two individual capacities alone.
+\section{A certificate with an antipodal mark}
+
+Assume $|B|\ge513$ and reduce to a subset of size $D=513$.
+Choose a finite group $K$ of orthogonal permutations of $\Omega$,
+transitive on $\Omega$. The particular choice is specified below.
+Send $B$ through a uniformly chosen member of $K$. Write $I_x$ for
+the resulting random indicator at $x$ and $p=D/|\Omega|$. Then
+$\EE I_x=p$ for all $x$. Define
+\begin{align}
+ T(x,y,z)&=\EE[I_x I_y I_z]/p, \\
+ Q(x,y,z)&=\EE[I_x I_{-x} I_y I_z]/p .
+\end{align}
+Repetitions are permitted throughout. Each variable belongs to
+$[0,1]$ since its numerator is at most $\EE I_x$. Both quantities
+are invariant under $K$, since the orthogonal action respects
+antipodes. The following identities will be used.
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{itemize}
+\item $T$ is symmetric in all arguments and $T(x,x,x)=1$.
+The quantity $Q$ is invariant under swapping $y,z$ or negating $x$.
+If $y=\pm x$ then $Q(x,y,z)=T(x,-x,z)$. If $z=\pm x$ or $z=y$
+then $Q(x,y,z)=T(x,-x,y)$.
+\item Whenever two distinct sites in a product are closer than
+two, its expectation is zero. This applies to all four sites of $Q$.
+\item For $A=T,Q$ we have
+\begin{equation}\label{row}
+             D A(x,y,y)-\sum_{z\in\Omega}A(x,y,z)=0 .
+\end{equation}
+This holds since the random set has size $D$ and $I_y^2=I_y$.
+\end{itemize}
+
+Fix $x$ and let $y,z$ index the rows and columns of three matrices
+\begin{align}
+ M^0(y,z)&=T(x,y,z)-Q(x,y,z),\\
+ M^1(y,z)&=T(y,y,z)-T(x,y,z),\\
+ M^2(y,z)&=Q(x,y,z).
+\end{align}
+Each is positive semidefinite. Indeed, for any real vector $u$
+on $\Omega$ the quadratic form is
+\begin{equation}\label{square}
+ \frac1p\EE\left[J
+   \left(\sum_{y\in\Omega}u_y I_y\right)^2\right],
+ \qquad
+ J=\begin{cases}
+ I_x(1-I_{-x})&\text{for } M^0,\\
+ 1-I_x&\text{for } M^1,\\
+ I_x I_{-x}&\text{for } M^2 .
+ \end{cases}
+\end{equation}
+Keeping the first and third tests separate retains information on
+the paired points of the original set, without requiring any of
+them to be paired.
+
+\subsection{Integer calculation}
+
+We add integer multiples of \eqref{row} to a sum of the forms
+\eqref{square}. The input \code{certificate.txt} specifies
+23 row terms and 948 forms. Collect the coefficients of $T,Q$
+using only the identities above and symmetry, leaving the coefficient
+at $T(x,x,x)=1$ as a constant. The integer calculation gives
+\[
+\begin{array}{lr}
+\toprule
+\text{constant}&-7\,729\,359\,513\,361\,798\,780\,613\,341\\
+\text{sum of all positive nonconstant coefficients}
+   & 3\,381\,326\,899\,185\,452\,683\,666\,057\\
+\midrule
+\text{upper bound}&-4\,348\,032\,614\,176\,346\,096\,947\,284\\
+\bottomrule
+\end{array}
+\]
+Indeed, every nonconstant variable is between zero and one. The
+resulting negative upper bound contradicts nonnegativity. This
+proves Theorem~\ref{main} subject to the integer computation. The
+rest of the paper gives the details of the calculation, so the input
+can also be checked without either of the supplied programs.
+
+\section{Constructing the classes}
+
+Number the points of $\Omega$ from zero as follows. Identify
+$\kk^4$ with the integers from $0$ to $15$, using bit $0$ for the
+first coordinate. Use the same convention for linear forms. Take
+the following parameters in the listed order, with the last varying
+fastest.
+\begin{enumerate}
+\item The hyperplane $\{j:h\cdot j=b\}$, with $h=1,\ldots,15$
+and $b=0,1$.
+\item The position of the unit coordinate in increasing order
+outside this hyperplane and its sign in the order $-,+$.
+\item The eight signs in increasing order of coordinate position,
+listed lexicographically with $-<+$ and only odd numbers of minus
+signs allowed.
+\end{enumerate}
+Hereafter $o$ denotes point number zero. Use the following generators
+of $K$ in this order.
+\begin{enumerate}
+\item Permute coordinate labels by adding one in the first bit over $\kk$.
+\item Rotate the four bits one position towards the higher indices,
+moving the highest bit to the lowest.
+\item Add bit zero to bit one over $\kk$.
+\item Reverse signs at coordinates with both low bits set.
+\item On each four coordinates with the same high two bits use the
+orthogonal matrix with entries $(-1)^{i\cdot j}/2$ indexed by the
+two low bits $i,j$.
+\end{enumerate}
+The first three send the coordinate \emph{at} the input label to
+the new position. These orthogonal maps are checked to permute the
+entire list and to generate a transitive action on it. The generated
+group is finite since it acts faithfully on this spanning list.
+Equivalently one can just use the permutation group on the list.
+
+\subsection{Trees of group elements}
+
+For a given ordered list of generators, obtain its orbits, numbered
+from zero in increasing order of their least elements. Starting at the
+least member $w$ of each orbit, do a breadth first traversal, testing
+the images under generators in the given order and adding each newly
+seen point at the end of the queue. Record the path $P_j$ reaching
+each $j$ in this orbit from $w$. The path is an orthogonal permutation
+taking $w$ to $j$.
+
+The file \code{trees.txt} specifies shorter lists of generators
+fixing particular points. Each line starts with a count and then
+that many pairs $(j,k)$, with points and generators numbered from
+zero. Given the starting generators $g_k$ and the paths just
+defined, take for each pair the action
+\[
+       P_j,\qquad g_k,\qquad P_{g_k(j)}^{-1}
+                  \quad\text{applied in that order}.
+\]
+It fixes $w$ provided $j$ lies in its orbit, which is checked.
+Read the first line for the starting generators of $K$ at $w=o$.
+This yields a subgroup $H$ fixing $o$, with 15 orbits on $\Omega$.
+Call their representatives $y_i$ in order. For each of these orbits
+$i=0,\ldots,14$, use the next line with the generators of $H$
+and $w=y_i$. The resulting subgroup $H_i$ fixes $o$ and $y_i$.
+Its orbits on $\Omega$ will be called cells $C_{ij}$ with
+representatives $z_{ij}$, using again the order of least elements.
+Here are their counts.
+\[
+\begin{array}{c|rrrrrrrr}
+ i&0&1&2&3&4&5&6&7\\ \hline
+ \# C_{ij}\text{ as }j\text{ varies}&15&130&87&757&259&87&757&130\\[2pt]
+ i&8&9&10&11&12&13&14\\ \hline
+ \# C_{ij}\text{ as }j\text{ varies}&15&1282&82&269&946&946&269
+\end{array}
+\]
+Only the actions of these subgroups are used. No assertion that
+they are the full stabilizers is necessary.
+\subsection{Representatives for the expectations}
+
+For any ordered triple $(x,y,z)$ apply the following reduction.
+\begin{enumerate}
+\item Use the inverse path to $x$ for $K$ on the whole triple,
+so its first entry becomes $o$.
+\item Use the inverse path to the new second entry for $H$,
+so the first two entries become $(o,y_i)$.
+\item Take the cell $C_{ij}$ of the current third entry. The
+resulting representative is $(o,y_i,z_{ij})$.
+\end{enumerate}
+The last step is valid by the action of $H_i$. Each reduction
+preserves the two expectations. The total number of representative
+triples is $6031$. If different representatives happen to be
+equivalent by further symmetries, the equalities used so far still
+hold. No completeness test is needed.
+
+For $T$ at each representative, identify with the representative
+obtained by interchanging arguments one and two, and that obtained
+by interchanging two and three. For $Q$ identify under swapping the
+last two arguments or negating the first. Also apply the identifications
+for repeated points and vanishing products in Section 3, reducing
+the resulting triples to representatives as needed. This leaves 959
+variables from $T$, including the constant, and 1211 additional
+variables from $Q$.
+
+\section{Format and verification of the certificate}
+
+In all records $x=o$. Here are the three kinds of records.
+\begin{itemize}
+\item \code{ROW} $t\ i\ w$ means $w$ times \eqref{row} with
+$y=y_i$, using $A=T$ for $t=0$ and $A=Q$ for $t=1$. Sum the row by
+weighting the representative of each $C_{ij}$ by the cell size.
+The integer $w$ may have either sign.
+\item \code{SOS} $t\ i\ h$ is followed by $h$ lines of integers.
+A line $u$ defines a vector on $\Omega$ with value $u_j$ on
+$C_{ij}$. Add its quadratic form for $M^t$ from \eqref{square}.
+Use $t\in\{0,1,2\}$.
+\item \code{END} finishes the input.
+\end{itemize}
+For clarity, the following contraction implements one \code{SOS}
+record. Let $D_{jk}$ be the integer dot product of columns $j,k$
+in the $h$ lines. Add
+\[
+  \sum_j |C_{ij}|
+      \sum_{w\in\Omega}
+         D_{j,k(w)} M^t(z_{ij},w),
+    \qquad w\in C_{i,k(w)}.
+\]
+Indeed both the matrix and the cell partition are invariant under
+$H_i$, so every point in cell $j$ contributes the same row sum.
+Reduce each occurrence of a triple in $M^t$ to a representative.
+In $M^1$ this includes the term $T(z_{ij},z_{ij},w)$.
+After combining all records, the coefficient at the constant
+and the sum of 120 positive nonconstant coefficients are the
+integers reported in Section 3.
+
+\subsection{Two implementations}
+
+The accompanying directory is
+\code{followup/general16/sparsegrid/star/}. Its \code{trees.txt}
+and \code{certificate.txt} are common inputs. In particular the
+SHA-256 digest of \code{certificate.txt} is
+\begin{center}
+\small\code{6d6a8fbb85c9111b1e1946c39cf73a80439ad12c8d1cef2d0f44ca2c7c69215f}.
+\end{center}
+The program \code{check.cc} works with permutations on all points,
+computes inverses of paths and merges the resulting identifications.
+It uses exact integers, checking for overflow at the accumulations
+and multiplications in signed 128-bit arithmetic and using GMP for
+the final sums. A product of two signed 64-bit inputs fits in signed
+128 bits. The program also constructs a set of size 512 and checks
+all its pair distances.
+
+A separate program \code{cross.py} uses scaled coordinate matrices
+for the symmetries, calculates representatives for all permutations
+of arguments of $T$, uses forward transport in the contraction and
+evaluates the Gram products with arbitrary precision. The matrices
+of the symmetry operations are stored multiplied by four, with
+entries bounded in absolute value by four. In composing two or
+three such matrices before dividing, even the bound
+$16^2\cdot4^3=16384$ on a sum of absolute products fits in signed
+16 bits. The shell lookup uses a base-five encoding of the doubled
+coordinates and explicitly compares the vectors. The final sums
+use Python integers. The two programs give the same total including
+the positive error.
+
+\newpage
+On a 64-bit Linux system with a recent GCC, GMP development
+files, Python, NumPy, SciPy and python-flint installed, run the
+following commands in the directory containing the inputs.
+\begin{Verbatim}[fontsize=\small]
+g++ -std=c++20 -O3 check.cc -lgmpxx -lgmp -o /tmp/star16
+/tmp/star16 trees.txt < certificate.txt
+python -B cross.py
+\end{Verbatim}
+
+\subsection{Discovery and scope}
+
+The integer input was obtained from a numerical semidefinite
+program. For each anchor the large matrices can be tested on
+subspaces of functions constant on cells of $H_i$. Further numerical
+decomposition gave 28 smaller blocks of sizes up to 30. A search
+with the three tests of \eqref{square} and the counting constraints
+produced approximate dual matrices. We factored them, lifted the
+factors back to functions on cells, and rounded after multiplying
+by $2^{46}$. The scalar multipliers have scale $2^{92}$. No
+accuracy estimate for this step is needed, since the final input
+has a direct proof. In particular, feasibility decisions by the
+numerical solver and the identification of all its symmetry blocks
+play no role in the bound.
+
+The use of an antipodal mark concerns the original binary indicators
+of the points. Even though the final verification evaluates only
+linear combinations of expectations, the terms with $Q$ involve
+four sites. They can test effects of the simultaneous presence of
+a particular pair that are invisible to a single average of pair
+counts.
+
+\begin{thebibliography}{9}
+\bibitem{torus}
+JUrban/sp2 research repository,
+\emph{Packing on the reciprocal Barnes--Wall grid with doubled
+Barnes--Wall periods}, research draft,
+\code{followup/general16/sparsegrid/torus.pdf}.
+\end{thebibliography}
+\end{document}

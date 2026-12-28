@@ -1,0 +1,411 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Stability of the integrality condition for few distances},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DISTANCE GEOMETRY}
+\fancyhead[R]{\small\sffamily\color{ink}FEW DISTANCES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Frob}[1]{\norm{#1}_{\rm F}}
+\newcommand{\de}{\delta}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\cent}{H}
+\newcommand{\Gram}{\mathcal G}
+\newcommand{\Poly}{\mathcal P}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\distz}[1]{\dist(#1,\Z)}
+\begin{document}
+
+{\sffamily\color{ink}\huge\bfseries Stability of the integrality condition\\[2pt]
+for few distances\par}
+\medskip
+{\sffamily\large\color{leaf}Bounds in terms of the total squared error\par}
+\bigskip
+
+\noindent
+The theorem of Larman, Rogers and Seidel \cite{lrs} forces a certain
+ratio to be integral for sufficiently large two-distance sets.
+Neumaier \cite{neum} gave the size condition $n>2d+1$ for $n$
+points in $\R^d$. We prove an explicit perturbation bound with
+the same size condition. We also obtain a bound without a smallness
+requirement that becomes more effective with more points.
+Both arguments work with errors measured on average over pairs.
+The results for several distances in Section~5 use Nozaki's
+polynomials \cite{noz}.
+
+\section{Two approximate distances}
+
+Let $d\ge1$. Choose $0<a<b$ as the two proposed \emph{squared}
+distances. Write $D_{ij}=|p_i-p_j|^2$ for the squared distances
+of $p_1,\ldots,p_n\in\R^d$. Set
+\[
+ t=\frac{b}{b-a},\qquad \delta=\distz{t},\qquad
+ \eta^2=\sum_{i\ne j}\frac{\dist(D_{ij},\{a,b\})^2}{(b-a)^2}.
+\]
+All sums of errors count both orders of a pair.
+
+\begin{theorem}\label{two}
+If $n>2d+1$ and
+\begin{equation}\label{small}
+  2\eta < (2n)^{-4},\qquad
+  (2\eta)^{n-d-2}n^n(2n)^{d+1}<1 ,
+\end{equation}
+then
+\[
+                      \delta\le\frac{\eta}{\sqrt{n-1-2d}} .
+\]
+The first condition in~\eqref{small} suffices for $n\ge10$.
+\end{theorem}
+
+Indeed $n-d-2\ge 2n/5$ for $n\ge10$ in the stated range,
+so the second condition follows. At zero error the strict
+size restriction matters. The five vertices of a regular
+pentagon in the plane give $t=(1+\sqrt5)/2$.
+
+\begin{theorem}\label{many}
+Put $r=d+2$, or $r=d+1$ if the points lie on one sphere.
+For $n>2r$ one has
+\begin{equation}\label{ratio}
+   \delta\le
+   \frac{\eta}{\sqrt{n-2r}}\left(1+\frac{2n(n-1)}r\right)^{r/(n-2r)} .
+\end{equation}
+\end{theorem}
+
+\newpage
+\section{The underlying matrices}
+
+We use the Frobenius norm $\Frob M^2=\sum_{i,j}|M_{ij}|^2$.
+For any real symmetric $U,V$ with eigenvalues in increasing
+order $u_i,v_i$ one has
+\begin{equation}\label{hw}
+        \sum_i (u_i-v_i)^2\le\Frob{U-V}^2 .
+\end{equation}
+Indeed, $\Tr(UV)=\sum_{ij}u_i v_j c_{ij}$ with $c_{ij}$
+the squared inner products of unit eigenvectors in two orthonormal
+bases. This matrix is doubly stochastic, so the trace is at most
+$\sum_i u_i v_i$ by rearrangement and the convex decomposition
+into permutations. Expanding proves~\eqref{hw}.
+
+\paragraph{Rounding the labels.}
+Write $J$ for the all-ones matrix. Define
+\[
+                       F=\frac{bJ-D}{b-a}.
+\]
+It has diagonal $t$. Round the off-diagonal entries to 0 or 1,
+choosing the label of the nearer proposed distance, with symmetric
+choices at ties. Use zero diagonal for the resulting integer
+matrix $A$. Then
+\begin{equation}\label{error}
+                   \Frob{F-tI-A}=\eta .
+\end{equation}
+Let $X$ have rows $p_i^\top$ after choosing the origin. Writing
+$q_i=|p_i|^2$, we have
+\[
+  (b-a)F=bJ-q\ones^\top-\ones q^\top+2XX^\top .
+\]
+Consequently $\rk F\le d+2$, with $\rk F\le d+1$ if $q$ is
+constant. For the orthogonal projection $\cent=I-J/n$ we have
+\begin{equation}\label{compress}
+   (b-a)\cent F\cent=2\cent XX^\top\cent,
+          \qquad \rk(\cent F\cent)\le d.
+\end{equation}
+
+The two theorems use different features of these formulas.
+Section~3 uses the reduced rank in~\eqref{compress}. The price
+is that the eigenvalues on $\ones^\perp$ of the compressed
+integer matrix $\cent A\cent$ may be rational without being integers.
+Section~4 stays with the full matrix $A$. It uses products of
+differences of conjugate eigenvalues and pays for the exceptional
+eigenvalues by their sum of squares.
+
+\paragraph{Discriminants.}
+If a degree $h$ polynomial with integer coefficients, positive
+leading coefficient $q$ and simple roots $\lambda_i$ is given,
+its discriminant
+\[
+                  q^{2h-2}\prod_{i<j}(\lambda_i-\lambda_j)^2
+\]
+is a nonzero integer. We use this only for real roots. For
+integrality one can take the resultant with the derivative,
+up to sign, and divide by $q$. The leading column of the
+Sylvester matrix is divisible by $q$.
+\newpage
+\section{Centering at the threshold}
+
+\begin{lemma}\label{compressedlemma}
+Suppose $A$ is a symmetric integer matrix of order $n$ and
+operator norm at most $n$. Suppose $F$ is real symmetric with
+$\Frob{F-tI-A}\le\eta$ and $\rk(\cent F\cent)\le d$, $d\ge1$.
+Then the size and error hypotheses of Theorem~\ref{two} imply
+its bound on $\delta$.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be the restriction of $\cent A\cent$ to $\ones^\perp$.
+Write $k=n-1-d$. By~\eqref{hw} and contraction of the Frobenius
+norm under compression, some $k$ eigenvalues of $C$, counted with
+multiplicity, satisfy
+\begin{equation}\label{near}
+              \sum_{i=1}^{k}|\lambda_i+t|^2\le\eta^2 .
+\end{equation}
+Use the interval $W=[-t-\eta,-t+\eta]$. The polynomial
+\[
+  P(z)=\ones^\top\operatorname{adj}(zI-A)\ones
+              =n\det(zI-C)
+\]
+has integer coefficients. The identity follows by using the first
+basis vector $\ones/\sqrt n$. Factor $P$ over the integers into
+primitive irreducible factors and a constant. Each positive
+leading coefficient is at most $n$.
+
+\paragraph{Rational roots.}
+No nonintegral rational root $u/v$ of $P$ in lowest terms with
+$v>0$ can belong to $W$. Otherwise $v\le n$, and
+$\det(uI-vA)$ is a nonzero integer, since the characteristic
+polynomial of $A$ is monic integral. By interlacing, at least
+$k-1$ eigenvalues of $A$ belong to $W$. All eigenvalues of
+both matrices have absolute value at most $n$, hence
+\[
+  |\det(uI-vA)|\le n^n(2\eta)^{k-1}(2n)^{n-k+1}<1 ,
+\]
+which is impossible.
+
+\paragraph{Nonlinear factors.}
+For each factor of degree $h\ge2$ at most half its roots lie in
+$W$. Otherwise let $l>h/2$ of them do so. Their mutual
+differences are at most $2\eta$ and all differences are at most
+$2n$. The discriminant is at most
+\[
+ n^{2h-2}(2\eta)^{l(l-1)}(2n)^{h(h-1)-l(l-1)}<1 ,
+\]
+since $(h-1)(h+2)\le5l(l-1)$ by $h\le 2l-1$ and $l\ge2$.
+This is again impossible.
+
+Consequently among the $k$ selected roots at least $2k-(n-1)$
+are integers. Indeed each selected noninteger requires a distinct
+unselected conjugate, counting repeated factors separately.
+Each integer costs at least $\delta^2$ in~\eqref{near}.
+This proves the lemma.
+\end{proof}
+\newpage
+Theorem~\ref{two} follows by~\eqref{error} and~\eqref{compress},
+since the norm of the zero-one matrix $A$ is at most $n$.
+
+\section{A product over conjugate pairs}
+
+\begin{lemma}\label{general}
+Let $A$ be any symmetric integer matrix of order $n$ and
+$F$ any real symmetric matrix of rank at most $r$ with
+$1\le r<n/2$. Suppose $\Frob{F-tI-A}\le\eta$. Then for every
+real $u$,
+\begin{equation}\label{prod}
+ \delta\le\frac{\eta}{\sqrt{n-2r}}
+    \left(1+\frac{2\Frob{A-uI}^2}{r}\right)^{r/(n-2r)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $k=n-r$ eigenvalues of $A$ satisfying~\eqref{near}, by
+\eqref{hw}. We construct a permutation $\sigma$ of all eigenvalue
+indices. On the integer eigenvalues fix the indices and put $w_i=1$.
+On each copy of each nonlinear irreducible factor of the monic
+characteristic polynomial, cyclically order its $h$ roots.
+Among the $h-1$ nonzero shifts there is one for which
+\[
+             \prod_i|\lambda_i-\lambda_{\sigma(i)}|\ge1
+\]
+on those indices. Indeed the product over all shifts is the absolute
+discriminant of the monic factor. Use this shift and put
+$w_i=|\lambda_i-\lambda_{\sigma(i)}|$ there. Thus $\prod_i w_i\ge1$.
+
+Assume $\delta>0$. At least $k-r=n-2r$ indices have both $i$ and
+$\sigma(i)$ selected. Keep exactly $m=n-2r$ of them in a set $S$.
+For $i\in S$,
+\[
+           w_i\le\frac{|\lambda_i+t|+|\lambda_{\sigma(i)}+t|}
+                              {2\delta}.
+\]
+This holds by $\delta\le1/2$ for the shifted indices, and by
+integrality at the fixed indices. Therefore
+$\sum_{i\in S}w_i^2\le\eta^2/\delta^2$. Outside $S$ use
+$w_i^2\le1+2(\lambda_i-u)^2+2(\lambda_{\sigma(i)}-u)^2$.
+Applying arithmetic-geometric mean to each group gives
+\[
+ 1\le\prod_i w_i^2\le
+ \left(\frac{\eta^2}{m\delta^2}\right)^m
+       \left(1+\frac{2\Frob{A-uI}^2}r\right)^{2r}.
+\]
+Rearrangement proves~\eqref{prod}.
+\end{proof}
+
+Take $u=0$ and use $\Frob A^2\le n(n-1)$ for the label matrix
+in Section~2. This proves Theorem~\ref{many}.
+\newpage
+\section{Several target distances}
+
+Let $s\ge2$ and let $a_1,\ldots,a_s$ be distinct positive target
+squared distances. Set $\ell=s-1$ and define
+\[
+  f_j(z)=\prod_{i\ne j}\frac{a_i-z}{a_i-a_j},\qquad
+  t_j=f_j(0),\qquad \delta_j=\distz{t_j}.
+\]
+Choose one label $L(p,q)\in\{1,\ldots,s\}$ per unordered pair
+of distinct indices and put
+\[
+ \eta_j^2=\sum_{p\ne q}
+     (f_j(D_{pq})-\mathbf1_{\{L(p,q)=j\}})^2 .
+\]
+This error can be estimated directly from the squared distances
+by the mean value theorem on each interval between $D_{pq}$ and
+its target. The labels can be arbitrary.
+
+\begin{cor}\label{multi}
+For each $j$ the bound~\eqref{ratio} holds for $\delta_j,\eta_j$
+when $n>2r$. Also, Theorem~\ref{two} applies with $\delta_j,\eta_j$
+and with $p$ replacing $d$ throughout the size and error tests
+and conclusion. Here the parameters are
+\[
+\begin{array}{c|cc}
+     & r &p \\\hline
+ \R^d & \binom{d+\ell}{\ell}+\binom{d+\ell-1}{\ell-1}& r-2\\[3pt]
+ \text{one sphere in }\R^d&
+   \binom{d+\ell-1}{\ell}+\binom{d+\ell-2}{\ell-1}& r-1.
+\end{array}
+\]
+\end{cor}
+
+\begin{proof}
+Take $F$ with entries $f_j(D_{uv})$ and $A$ the zero-diagonal
+adjacency matrix for label $j$. It suffices to bound the rank
+of $F$ by $r$ and the rank of $\cent F\cent$ by $p$.
+
+For fixed $y$ the polynomial $f_j(|x-y|^2)$ has degree at most
+$\ell$ in the variables $x$ and $w=|x|^2$ taken together.
+Replace $x_d^2$ by $w-\sum_{i<d}x_i^2$ until at most one factor
+$x_d$ remains in each term. The number of available monomials is
+at most $r$ as listed, since on a sphere about the origin one
+can take $w$ constant. Evaluating these monomials gives a
+spanning list for the columns. For the centered matrix one
+can drop the constant monomial. In the first row one can also
+drop $w^\ell$, since its coefficient is independent of $y$ and
+right multiplication by $\cent$ kills it. Now apply the lemmas.
+\end{proof}
+
+The polynomials and the exact integrality phenomenon are classical
+\cite{noz}. For other cardinality thresholds in the exact problem
+see also \cite{yy}. The question here is the size of the possible
+deviation in the presence of errors.
+\newpage
+\section{Average errors and common contacts}
+
+For either choice of $r$ in Theorem~\ref{many}, put
+$\ee=\eta/\sqrt{n(n-1)}$. If $2r<q\le n$, then
+\begin{equation}\label{sample}
+   \delta\le\ee\sqrt{\frac{q(q-1)}{q-2r}}\,
+          \left(1+\frac{2q(q-1)}r\right)^{r/(q-2r)}.
+\end{equation}
+Indeed, on a uniformly chosen subset of size $q$ the expected
+mean squared error is still $\ee^2$. Apply Theorem~\ref{many}
+to a subset with error at most this mean. The same applies with
+the parameters of Corollary~\ref{multi}.
+
+\paragraph{Dependence on dimension.}
+For $r\ge2$ put $L=\log(2r)$ and $q=2r+\lceil4rL\rceil$.
+Whenever $n\ge q$,
+\[
+                     \delta\le11\sqrt{rL}\,\ee .
+\]
+Indeed $q\le6rL$, so the square root in~\eqref{sample} is at most
+$3\sqrt{rL}$. Use $1+72rL^2\le(2r)^5$ to bound the remaining factor
+by $e^{5/4}$.
+
+\paragraph{Example in dimension sixteen.}
+Suppose two distinct packing centers share at least 90 contacts,
+so that all those other centers are at distance two from both.
+The common contacts lie on a sphere in a space of dimension fifteen.
+For their mutual squared distances take targets 4 and 6.44.
+Here $r=16$ and $(b-a)\delta=0.88$. Over \emph{all} ordered
+distinct pairs among these common contacts we have
+\[
+    \left(\operatorname{mean}\dist(D_{ij},\{4,6.44\})^2\right)^{1/2}
+          > 0.011 .
+\]
+This follows from~\eqref{sample} at $q=90$ since
+\[
+  0.88\sqrt{\frac{58}{90\cdot89}}
+   \left(1+\frac{2\cdot90\cdot89}{16}\right)^{-16/58}>0.011 .
+\]
+This is a local restriction. It allows defects concentrated in a
+few pairs and supplies no reason that a dense packing should have
+only two dominant distances in these sets.
+
+\begin{thebibliography}{4}
+\small
+\bibitem{lrs} D.~G.~Larman, C.~A.~Rogers and J.~J.~Seidel,
+\emph{On two-distance sets in Euclidean space},
+Bull.\ London Math.\ Soc.\ 9 (1977), 261--267.
+\bibitem{neum} A.~Neumaier,
+\emph{Distance matrices, dimension, and conference graphs},
+Indag.\ Math.\ 43 (1981), 385--391.
+\bibitem{noz} H.~Nozaki,
+\href{https://arxiv.org/abs/0912.2387}{\emph{A generalization of
+Larman--Rogers--Seidel's theorem}}, Discrete Math.\ 311 (2011),
+792--799.
+\bibitem{yy} C.-J.~Yeh and W.-H.~Yu,
+\href{https://arxiv.org/abs/2106.09582}{\emph{Improvement of
+generalization of Larman--Rogers--Seidel's theorem}}, 2021.
+\end{thebibliography}
+\end{document}

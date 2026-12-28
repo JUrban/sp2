@@ -1,0 +1,11 @@
+# A short frame and a finite subgroup of the torus
+
+[Four-page proof](frame.pdf) · [LaTeX](frame.tex) · [Optional arithmetic check](check.py) · [Log](check.log) · [Earlier triangle-free bound](../sumfree/README.md)
+
+**Theorem.** A full lattice in dimension sixteen with no three distinct points mutually closer than two has covolume at least eight if it contains sixteen antipodal pairs of squared length at most $305/152$. At equality it is isometric to $\sqrt2(\mathbb Z^{16}+\mathcal R/2)$, where $\mathcal R$ consists of the truth tables of affine functions on four bits. Without any periodicity assumption the upper number density of a subset at separation two is then at most $1/16$, since translation by a short vector gives a disjoint second copy. This bound is attained.
+
+More generally, the frame can consist of sixteen independent vectors whose Gram matrix has largest eigenvalue at most $40/19$. A determinant inequality handles the change of metric. In frame coordinates the lattice modulo the frame has at most sixteen elements, or it is exactly the affine binary code up to permutation. The proof uses the closest and second closest choices of representative in each coset, followed by constraints on elements of order three, four, five, seven and eight. It uses no lattice optimality result, classification theorem or computer-assisted inequality.
+
+**Six translates.** Use an affine basis of six occupied labels in a quotient of binary rank five. If the ambient lattice contains 47 antipodal pairs of squared length at most $305/152$, its covolume is at least four and volume per site at least $64/3$. It suffices to find sixteen such pairs in just one of six particular index-two sublattices. See Corollary 5 for the exact labels. In particular a counterexample to the six-site bound would have at most 46 of these pairs, and at most fifteen of four-set type omitting any given index. The earlier [band estimates](../bands/README.md) control longer vectors. Without the frame assumption the rank-five case in [the reduction](../twoextra/README.md) is still open.
+
+Run `python -ISB check.py` in this directory to repeat several short arithmetic checks. The argument includes everything needed on paper.

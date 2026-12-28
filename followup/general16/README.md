@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[Eight missing contacts](localcell/contacts/contacts.pdf)** · [Hypotheses and checks](localcell/contacts/README.md). Two touching sites each containing at least 4312 model contacts force a common orientation. A nonempty subset supporting these contacts within itself suffices for sharp density of the entire packing, with a sharp cost of thirty vacancies per replacement.
+
 **[A simultaneous assignment of volume sixteen after two shells](localcell/together/together.pdf)** · [Proof guide and verification](localcell/together/README.md). Mark sites containing both inner shells of Barnes–Wall, in any orientation at each site. Their original lattice cells have disjoint interiors and avoid all other open unit balls. This needs no agreement outside the given shells.
 
 **[The sharp insertion radius after two shells](localcell/insert/insert.pdf)** · [Rational identities and two checks](localcell/insert/README.md). Every further center is at distance at least $1+\sqrt3$, with exactly 61,440 possible positions at equality. The original lattice cell remains available to the center without entering any other open unit ball.

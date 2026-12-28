@@ -1,0 +1,722 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Eight missing contacts and a sharp cost for replacements},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}EIGHT MISSING CONTACTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\F_2^4}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\ta}{\tfrac12}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries Eight missing contacts\par}
+\medskip
+{\sffamily\color{leaf}\large Recovering Barnes--Wall orientations and the sharp cost of a replacement\par}
+\bigskip
+
+\noindent
+A Barnes--Wall sphere has 4320 contacts. We allow eight to be
+absent, and impose no restrictions on extra contacts or on
+longer distances. This suffices to propagate a common lattice
+across a contact edge. Eight is exactly the first number of
+deletions permitting a new contact in a single configuration.
+We determine the possible replacements and use them to bound the
+density of an ambient packing, including sites where the local
+hypothesis fails.
+
+\section{Results}
+
+All balls have radius one. Let $L$ be the Barnes--Wall lattice
+in dimension sixteen, of minimum distance two and covolume sixteen.
+Write $S=\{s\in L:|s|^2=4\}$ and $\Delta=\pi^8/(16\cdot8!)$.
+A packing is a set of sites at mutual distances at least two.
+A model at $x$ is $x+UL$ for an orthogonal map $U$. Its predicted
+contacts are $x+US$. The actual contacts are all sites at
+distance two.
+
+\begin{theorem}\label{agreement}
+Let $x,y$ be touching sites in a packing. At each choose a model
+with at least $4312$ of its predicted contacts present. Then
+the models coincide as subsets of space.
+\end{theorem}
+
+\begin{theorem}\label{packing}
+In a packing $X$, suppose there is a nonempty subset $A$ such
+that each $x\in A$ has a model with at least $4312$ of its
+predicted contacts in $A$. Then the upper density of $X$ is at
+most $\Delta$.
+
+More precisely, there is a single model $\Lambda$ containing $A$.
+For any finite $P\subset X\setminus\Lambda$ there are at least
+$30|P|$ distinct vacancies in $\Lambda\setminus X$ within
+distance $\sqrt2$ of $P$. The constant thirty is sharp, even
+for periodic examples in the limit of large windows.
+\end{theorem}
+
+The hypothesis concerns a subset which supports its own contacts.
+It does not require the other sites to have any specified neighbors.
+A periodic packing satisfying this test can attain $\Delta$ only
+if it is a Barnes--Wall lattice translate in some orientation.
+For arbitrary packings we do not know how to force the existence
+of such a subset. Also, other packings attaining $\Delta$ need
+not have Barnes--Wall contact sets.
+
+\newpage
+\section{The two frames}\label{models}
+
+Use the descriptions in \cite{small,insert}. Index coordinates
+by $\V$. The binary code $C$ of affine functions has dimension
+five. Its nonconstant words are the thirty affine hyperplanes,
+each of size eight. The dual binary code $H=C^\perp$ consists of
+even subsets with binary index sum zero. Write $M$ for the
+integer vectors with parity word in $H$. The two isometric
+frames for the lattice are
+\[
+ L_0=\{y/\sqrt2:y\in\Z^{16},\ y\bmod2\in C,\ 
+                        \textstyle\sum_i y_i\equiv0\pmod4\},\qquad
+ L_1=M\cup(\ones/2+M).
+\]
+Here $L_1=\sqrt2\,L_0^*$ and $L_1^*=L_0/\sqrt2$.
+The lattice $L$ in either frame is even and integral. Its dual
+has integer squared lengths, minimum squared length two and
+$2L^*\subset L$. Its 4320 vectors of squared length two are
+transitive under lattice automorphisms, by the scaled duality
+and contact transitivity \cite[Section 2]{insert}.
+Sign changes on a word of $H$ and affine permutations of the
+indices preserve both models.
+
+In frame $L_1$, $S$ consists of the signed axes $2e_i$, the
+signed units on any affine plane of size four, and the half-unit
+vectors with negative set in $H$. The shell generates $L_1$.
+Indeed the planes through zero span $H$, since a binary function
+summing to zero on every such plane is affine, by subtracting
+its value at zero and using additivity. The axes and the vector
+of all half-units finish the generation.
+
+\begin{lemma}\label{classes}
+Each nonzero class of even squared length in $L^*/L$ contains
+exactly 32 dual vectors of squared length two. They are the
+opposite pairs of an orthogonal frame.
+\end{lemma}
+\begin{proof}
+The quotient has order $16^2=256$ and exponent two. The function
+$Q(w)=|w|^2\bmod2$ descends to it and has nondegenerate polar
+form $2w\cdot w'\bmod2$. Indeed a vector pairing trivially
+with the whole dual is in $L$. The sum $g=\sum_w(-1)^{Q(w)}$
+satisfies $g^2=256$ by expanding with indices $w,w+u$ and
+summing first over $w$. Thus there are at most 136 zeroes
+including zero. Two nonopposite vectors of squared length two
+in a class are orthogonal, since both their sum and difference
+are nonzero in $L$. So each nonzero class accounts for at most
+32 such vectors. But $4320=135\cdot32$, proving the lemma.
+\end{proof}
+
+For the particular class of $w=\sqrt2e_0$ in frame $L_0$ the
+32 vectors are precisely $\pm\sqrt2e_i$. This will let us count
+vacancies in one fixed orientation.
+
+\newpage
+\section{The first possible new contact}
+
+\begin{theorem}\label{eight}
+For $|q|=2$, $q\notin S$, at least eight vectors $s\in S$
+satisfy $s\cdot q>2$. Equality holds exactly for the vectors
+of squared length four of $L^*$ outside $L$. At equality those
+eight have product three with $q$ and sum to $6q$.
+There are always more than eight vectors with $s\cdot q\ge2$,
+including when $q\in S$.
+\end{theorem}
+
+The strict inequality counts exactly the predicted contacts
+which would be too close to $q$. Therefore deleting at most seven
+can never permit a new contact, and deleting eight permits at
+most one, determined by the missing set.
+
+\subsection{Moments and the leading coordinate}
+
+The spherical averages of $Z=(s\cdot q)^2$ over $S$ are
+\[
+               \EE Z=1,\qquad \EE Z^2=8/3,\qquad \EE Z^3=32/3 .
+\]
+Here is a direct check. In $L_1$, signs in the half-unit part
+are uniform on any six coordinates by the minimum weight eight
+of $H^\perp=C$. In the plane part each coordinate lies in 35
+planes, each pair in seven and each triple in one. Signs are
+free. The sums of monomials with exponent patterns $2$, $4$,
+$22$, $6$, $42$, $222$ are therefore respectively
+$1080,720,240,720,144,48$. Mixed odd terms vanish. Expanding
+and using $|q|=2$ gives the formulas.
+
+Move a maximizing contact to $2e_0$ in frame $L_1$, and put
+$a=q_0$. If $a\le4/3$, test $(Z-4)(Z-1/2)^2$. Its average is
+$7/12$. Only $Z>4$ can contribute positively. Since the maximum
+of $Z$ is at most $64/9$, the number of opposite pairs with
+$Z>4$ is at least
+\[
+        \frac{2160(7/12)}{(64/9-4)(64/9-1/2)^2}>9.
+\]
+We may therefore suppose $4/3<a<2$. The upper endpoint would
+give $q\in S$.
+
+Write $c=2-a$, and for each nonzero index let $y_i=|q_i|/c$.
+Then
+\[
+                 R=\sum_{i\ne0} y_i^2=\frac{2+a}{2-a}>5 .
+\]
+The axis $2e_0$ already has product greater than two. We count
+more such contacts on planes through zero.
+
+\newpage
+\subsection{Seven lines}
+
+There are 35 lines $\{i,j,i+j\}$ on the fifteen nonzero
+indices. Call a line bad if its three $y_i$ sum to more than
+one. Each bad line supplies a further contact with product
+greater than two, by using the matching signs on its plane
+with zero. Every partition of the fifteen indices into five
+lines contains a bad line. Otherwise the squared sum on each
+line is at most one, contradicting $R>5$.
+
+There are such partitions, for example by viewing $\V$ as
+$\F_4^2$ and taking the punctured one-dimensional subspaces
+over $\F_4$. By symmetry each of the 35 lines belongs to a
+fraction $1/7$ of the partitions. Hence at least seven are
+bad. If there are precisely seven, no two are disjoint, since
+any two disjoint lines occur together in a partition by a
+binary linear change of basis. Seven pairwise intersecting
+lines either pass through one index or are the seven lines in
+a binary three-dimensional subspace. Indeed if three have no
+common point they span such a subspace, and a line outside
+cannot meet all three.
+
+Assume there are just eight products greater than two in total.
+Each bad line supplies exactly one. Thus on a bad line with
+entries $r\ge s\ge t$ we must have $r+s-t\le1$ by reversing
+the last sign. Consequently every $y_i\le1$.
+
+Suppose all seven lines pass through one index. Outside that
+index the other fourteen entries are grouped into seven pairs.
+Two entries in different pairs sum to at most one, by their
+good line. If the maximum $m$ among those fourteen is at most
+$1/2$, their squared sum is at most $14/4$. Otherwise the sum
+is at most $2m^2+12(1-m)^2$, again at most $14/4$ by convexity
+on $[1/2,1]$. Including the remaining index gives $R\le9/2$,
+a contradiction.
+
+Thus the seven lines form a plane in the projective space.
+Let $D\subset\V$ be the three-dimensional subspace they
+occupy, including zero. For $i\in D\setminus\{0\}$ put
+$d_i=1-y_i$ and $E=\max d_i$. For every $j$ outside $D$ the
+line containing $j$ and $i$ is good, so
+\begin{equation}\label{deficits}
+             y_j+y_{j+i}\le d_i .
+\end{equation}
+In particular if $m$ is the largest of the eight entries outside,
+then all seven entries in $D\setminus\{0\}$ and the other seven
+outside entries are at most $1-m$. This implies $m<1/4$.
+For $1/4\le m\le1/2$ use $R\le7(1-m)^2+8m^2<5$.
+For $1/2\le m\le1$ use $R\le14(1-m)^2+m^2<5$.
+Both estimates follow by checking the endpoints.
+
+Let $B=\sum_{j\notin D}y_j^2<1/2$ and $F=\sum d_i$. We have
+$R\le7-F+B$, hence $F<5/2$. By pairing in \eqref{deficits}
+at a smallest $d_i$ we have also $B\le4(\min d_i)^2$.
+\newpage
+\subsection{Finishing the equality case}
+
+A half-unit contact with positive entry at zero must have
+an even number of minus signs on $D$. Conversely any such
+choice extends to a contact, and the extension can be averaged
+so that every outside sign has mean zero. Indeed the parity and
+index sum conditions can be met on the complementary affine
+hyperplane, since they prescribe an even subset with a given
+index sum in $D$. Flipping all eight outside signs preserves
+the conditions.
+
+Match the signs of $q$ on $D$ except possibly at a smallest
+nonzero-index entry where the cost is $2(1-E)$ in the $y_i$.
+No half-unit contact can have product greater than two, since
+we have already accounted for eight. Averaging the extensions
+therefore gives
+\[
+ 7-F-2(1-E)\le\frac{4-a}{c}=\frac{R+3}2 .
+\]
+Substitute $R=7-2F+\sum d_i^2+B$ to obtain
+\[
+            4E\le\sum d_i^2+B\le EF+\tfrac47 EF .
+\]
+Since $F<5/2$, this requires $E=0$. Hence $B=0$ and $R=7$.
+We have $a=3/2$, and the seven entries on $D\setminus\{0\}$
+have magnitude $1/2$. The minus signs there are odd in number,
+since otherwise all signs on $D$ could be matched and the
+stronger inequality $7\le5$ would result.
+
+In particular $q\in L_0/\sqrt2=L_1^*$ by the parity and sum
+of $2q$. Conversely for any $q\in L^*\setminus L$ with
+$|q|^2=4$ the contact products are integers between $-3$ and
+$3$. The moment equations and antipodality give
+\begin{center}
+\begin{tabular}{c|rrrr}
+product & $0$ & $1$ & $2$ & $3$\\ \hline
+multiplicity & 1640 & 1080 & 252 & 8
+\end{tabular}
+\end{center}
+The negative counts equal the corresponding positive counts.
+At equality the eight contacts are the maximizing axis and
+the seven signed planes through zero inside $D$. Summing gives
+$6q$, as each nonzero position of $D$ occurs on three lines.
+This also gives actual examples since the displayed form of
+$q$ belongs to the dual but has mixed integral and nonintegral
+coordinates. For $q\in S$, the axis itself and its 280
+contact neighbors have product at least two with it.
+This proves Theorem~\ref{eight}.\hfill$\square$
+
+\begin{cor}\label{covering}
+If a nonempty subset $A$ of a packing meets the hypothesis of
+Theorem~\ref{packing}, then any component of its contact graph
+has covering radius at most two.
+\end{cor}
+\begin{proof}
+Take a nearest site $x$ of the component to an arbitrary point
+at distance $r>2$, with displacement $rq/2$ of norm $r$.
+By Theorem~\ref{eight} some retained contact $s$ at $x$ in
+the component satisfies $q\cdot s\ge2$ in model coordinates.
+Then $|rq/2-s|^2\le r^2+4-2r<r^2$, impossible.
+\end{proof}
+
+\newpage
+\section{An edge predicted at both ends}
+
+Translate one endpoint to zero and rotate to frame $L_1$, with
+the second site at $2e_0$. The 280 predicted common neighbors
+have entry one at zero and three independent signs on one line
+among the remaining indices. Denote the list by $B$. Here and
+below the lattice at the second endpoint is translated to have
+a site at zero when we know the edge is predicted there.
+
+\begin{lemma}\label{gen}
+The edge and the list $B$ generate $M$ even after deleting
+any 55 members of $B$.
+\end{lemma}
+\begin{proof}
+The full list and edge generate $M$, by differencing signs to
+obtain twice each coordinate vector and by the plane generation
+property of Section~2. If a surviving list failed to generate,
+some nonzero homomorphism $\phi:M\to\F_p$ for a prime $p$
+would vanish on it and on $2e_0$. This follows by taking a
+prime quotient of the nontrivial finitely generated abelian
+quotient. Write $w_i=\phi(2e_i)$.
+
+If $w_i\ne0$ then on each line through $i$ at least four of
+the eight choices have nonzero image, by flipping that sign.
+For three or more nonzero positions at least $3\cdot7-3=18$
+lines are hit, more than sufficient. For odd $p$, if only
+one or two positions are nonzero, every choice on a line
+containing exactly one of them has nonzero image, by doubling.
+There are respectively seven or twelve such lines, requiring
+at least 56 deletions. If $p=2$, the $w_i$ sum to zero on every
+plane through zero by doubling, so they form a binary linear
+function since $w_0=0$. It is zero or has weight eight.
+
+If all $w_i=0$, a nonzero map must factor through $H$, so $p=2$.
+Represent it by a function on the sixteen indices, adjusting by
+a constant to make its value at zero zero. It is not linear.
+On the 35 lines at least seven sums must be nonzero. For a
+direct verification, let $f$ be the function and let $m$ be its
+minimum Hamming distance to a linear function. For $m=1,2$ the
+numbers of offending lines are seven and twelve. Otherwise set
+$g=(-1)^f$ with normalized Walsh coefficients $\widehat g$.
+If there are $j$ offending lines, averaging
+$g(a)g(b)g(a+b)$ over ordered pairs gives
+\[
+  1-12j/256=\sum_\xi \widehat g(\xi)^3
+      \le \max_\xi\widehat g(\xi)=1-2m/16 .
+\]
+Here Parseval gives $\sum\widehat g^2=1$. Thus $j\ge8$
+for $m\ge3$. Every offending line costs eight deletions,
+which finishes the proof.
+\end{proof}
+
+\newpage
+\begin{lemma}\label{ordinary}
+Suppose an edge is predicted at both ends. If at least 225
+members of $B$ occur and are predicted at the second site,
+and the two models have fewer than 1024 missing contacts in
+total, then the models coincide.
+\end{lemma}
+\begin{proof}
+By \Lem{gen} the second lattice $L'$ contains $M$ at index
+two. Write $L'=M\cup(v+M)$, with $2v\in M$. The set of
+half-integral positions of $v$ is a word of $C$, since $v$ has
+integral product with every element of $M$.
+
+If there are no half-integral positions, a representative in
+$v+M$ has squared length at most two. Indeed an arbitrary binary
+parity and index sum can be prescribed by at most two positions,
+then even translations set all other entries to zero. If there
+are eight half-integral positions, choose a representative with
+absolute entries $1/2$ there and at most one unit elsewhere.
+The parity corrections available from the eight positions span
+a four-dimensional space of syndromes $(1,i)$ over $\F_2$,
+and one index outside the hyperplane completes the span.
+Thus one can realize the necessary parity changes modulo $M$.
+This gives squared length at most three. Both cases contradict
+the minimum.
+
+All positions must therefore be half-integral. The half-unit
+contacts in $L'$ have sign sets forming one coset $N+H$.
+If $N\notin H$, there is a set $F$ of size at most three in
+this coset containing index zero. For odd required parity and
+zero sum take just zero. For even parity and nonzero sum
+$q$ take $\{0,q\}$. For odd parity and nonzero sum $q$ take
+$\{0,i,i+q\}$ with $i$ different from zero and $q$.
+
+Take the 1024 half-unit contacts at the first site with positive
+entry at zero. For each, change the signs on $F$ and translate
+by $2e_0$. This gives 1024 distinct predicted neighbors of the
+other endpoint, each at squared distance $|F|$ from its partner.
+Their positions differ by one in absolute value at index zero
+and at the other flipped indices only. Every pair thus needs
+at least one omitted contact, impossible. Hence $N\in H$.
+\end{proof}
+
+In particular the conclusion holds for adjacent sites whose
+actual contact sets are subsets of the model sets, each missing
+at most 55 predicted contacts. We next remove that subset
+requirement for up to eight omissions at each site.
+\newpage
+\section{An edge outside the model}
+
+Suppose the site $q$ is a contact of zero outside its predicted
+set, with at most eight missing contacts at zero. By
+Theorem~\ref{eight} the actual contact set at zero is exactly
+$S$ minus the eight conflicting sites, plus $q$. There are
+precisely 252 sites common to the contacts of zero and $q$,
+namely
+\[
+                        B_q=\{s\in S:s\cdot q=2\}.
+\]
+Put $K=\{v\in L:v\cdot q\in2\Z\}$. This has index two by
+the presence of contacts with product one.
+
+\begin{lemma}\label{off}
+The list $B_q$ generates $K$, and the only even integral lattice of
+minimum squared length at least four containing $K$ at index
+two is $L$.
+\end{lemma}
+\begin{proof}
+In the normal form from Section~3 use a linear permutation and
+a code sign change so that
+\[
+       2q=(3,-1,1,1,1,1,1,1,0,0,0,0,0,0,0,0).
+\]
+The three-subspace can be placed at the first eight indices,
+and the sign change there is even and can be completed outside.
+Every member of $B_q$ lies in $K$. To exhibit sixteen generators
+take the following rows divided by two.
+\[
+ \begin{array}{rrrrrrrrrrrrrrrr}
+1&-1&1&1&1&-1&1&1&1&1&1&-1&1&1&1&-1\\
+1&1&1&1&1&1&1&1&1&1&1&1&-1&-1&-1&-1\\
+2&0&0&0&0&0&0&2&0&0&-2&0&0&-2&0&0\\
+1&-1&1&-1&1&1&1&1&1&-1&-1&1&-1&-1&1&1\\
+1&-1&1&1&1&-1&1&1&-1&1&-1&-1&1&-1&1&1\\
+2&0&0&2&0&0&0&0&0&0&0&0&0&2&2&0\\
+1&-1&1&1&1&1&-1&1&1&1&-1&1&-1&1&-1&-1\\
+2&0&0&0&0&0&0&2&0&2&0&0&0&0&-2&0\\
+1&-1&1&1&1&1&1&-1&-1&-1&-1&1&-1&1&-1&-1\\
+2&0&0&0&2&0&0&0&0&0&2&0&0&0&2&0\\
+1&1&1&1&1&1&1&1&-1&1&1&-1&1&-1&-1&1\\
+2&0&2&0&0&2&0&-2&0&0&0&0&0&0&0&0\\
+1&-1&1&1&1&-1&1&1&-1&-1&1&-1&-1&-1&1&-1\\
+2&-2&0&0&0&0&0&0&0&0&0&0&-2&2&0&0\\
+2&0&0&0&0&2&0&0&0&-2&0&0&2&0&0&0\\
+1&-1&1&1&1&-1&1&1&-1&-1&1&-1&1&1&-1&1\\
+ \end{array}
+\]
+They belong to $S$ and have product two with $q$. The
+determinant after division is $-32$, of absolute value the
+covolume of $K$. See \code{shared.json} and \code{check.py}.
+
+If $L'$ is a proposed extension, then
+$L'\subset K^*=L^*+\Z q/2$. The last equality follows by
+index two and the odd products with $q$. Any element of
+$q/2+L^*$ doubles to an element outside $L$, since $2L^*\subset L$
+and $q\notin L$. This is impossible in $L'$, so $L'\subset L^*$.
+
+\newpage
+Take $v\in L'\setminus K$. Then $2v\in K$, so $q\cdot v\in\Z$.
+If $v\notin L$, its class in $L^*/L$ is nonzero.
+By evenness of $L'$, \Lem{classes}
+gives 32 squared-length-two vectors in $v+L$. The products of
+$q$ with them are integers. They have both parities.
+Indeed, taking one from each opposite pair, the sum of squares
+of the products is $2|q|^2=8$. All odd would cost at least
+sixteen. All even would express $q$ as the signed sum of two
+of these vectors, by the orthogonal expansion, giving $q\in L$.
+Thus both classes modulo $K$ in $v+L$ contain vectors of squared
+length two. In particular $v+K$ does, a contradiction. It follows
+that $L'=L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{agreement}]
+For an edge predicted at both ends, at least $280-8=272$
+members of the first list $B$ are present. All are actual contacts
+of the second endpoint. At most one of them can be outside
+its model by Theorem~\ref{eight}. Thus \Lem{ordinary} applies.
+
+If the edge to $q$ is outside the first model it must also
+be outside the second, since a predicted edge at the second
+endpoint would require at least 272 common contacts in place of
+252. Reflect in the perpendicular bisector of $0,q$.
+This exchanges the endpoints and fixes the 252 shared sites.
+The reflection of the second model is now a lattice at zero
+containing $B_q$. These sites are all predicted at the second
+endpoint because the sole extra contact there is zero.
+By \Lem{off} the reflected model coincides with $L$.
+
+For any of the 1080 vectors $s\in S$ with $s\cdot q=1$ the
+reflected partner is at distance one, by the formula for
+reflection and $|q|=2$. These are distinct pairs of predicted
+neighbors. At most sixteen omissions in total cannot separate
+all these pairs. This proves the theorem.
+\end{proof}
+
+In particular the contact components under the hypotheses of
+Theorem~\ref{packing} each lie in a single model. By
+Corollary~\ref{covering} each nonempty component has covering
+radius at most two. If there were two components, any site of
+one would have a contact in the other, impossible. Write
+$\Lambda$ for the resulting lattice translate containing $A$.
+A site of $X\setminus\Lambda$ touches $A$, so in coordinates
+based at that contact it is an even dual vector by
+Theorem~\ref{eight}. Its class modulo $\Lambda$ is that of a
+dual vector of squared length two by \Lem{classes}.
+
+\newpage
+\section{Vacancies required by replacements}\label{cost}
+
+Let $p\in X\setminus\Lambda$ and translate a lattice point to
+zero. By dual transitivity use frame $L_0$ with
+$p\equiv\sqrt2 e_0\pmod{L_0}$. Its 32 nearest lattice sites
+\[
+                  H_p=\{p\pm\sqrt2 e_i:0\le i<16\}
+\]
+must all be absent from $X$. Call them vacancies of $p$.
+Write $F_p$ for the lattice sites at distance two from $p$.
+
+\begin{lemma}\label{forced}
+Every member of $F_p$ belongs to $A$. At such a site exactly
+eight predicted contacts are missing from $A$, all in $H_p$.
+\end{lemma}
+\begin{proof}
+The sites of $F_p$ relative to $p$ have numerator eight signed
+units on an affine hyperplane with an odd number of negative
+signs, in units of $1/\sqrt2$. Indeed these are precisely the
+squared-length-four vectors with affine parity and numerator
+sum two modulo four. Each touches eight vacancies in $H_p$,
+using the eight matching signs.
+
+The graph of contacts within $F_p$ is connected. On a given
+hyperplane change two signs at a time. Two distinct nonparallel
+hyperplanes meet in four positions, and choosing matching signs
+there gives an edge between the two supports. Parallel ones
+can be connected through a third hyperplane. Some site of $F_p$
+belongs to $A$ by the covering radius. At any such site the
+eight vacancies already use all eight possible omissions.
+Thus all its neighbors within $F_p$ are in $A$, proving the
+lemma by connectivity.
+\end{proof}
+
+\begin{lemma}\label{opposite}
+Two distinct replacement sites with a common vacancy must be
+opposite about that vacancy.
+\end{lemma}
+\begin{proof}
+Move the vacancy to zero, write $p=\sqrt2 e_0$ and let
+$p'=v/\sqrt2$ be the other replacement. A common lattice site
+at distance two from both would belong to $A$ by \Lem{forced}
+and have two extra contacts, contradicting Theorem~\ref{eight}.
+
+We construct such a common site unless $p'=-p$.
+Here $v_0=p\cdot p'\le0$ by separation. The squared-length-two
+vectors of the dual in this frame have numerators of three
+types. We seek a lattice contact $s=y/\sqrt2$ with $y$ on
+a hyperplane through zero, $y_0=1$, and $y\cdot v=2$.
+It then satisfies $s\cdot p=s\cdot p'=1$ as required.
+
+\newpage
+\begin{itemize}
+\item For $v=\pm2e_j$, $j\ne0$, include $j$ and match its
+sign. The remaining signs can ensure even parity.
+\item For four signed units on a plane, if it contains zero
+then $v_0=-1$. Include the plane and match the other three
+signs. If it misses zero choose a hyperplane through zero
+meeting the plane in two positions, by using a functional
+nonconstant on its direction space. Match those two signs.
+Again there are free signs for parity.
+\item For sixteen signed half-units we have $v_0=-1/2$ and
+the negative set lies in $H$. On any hyperplane through zero
+match all signs except at zero and one other index. This has
+even negative parity and product two in the numerators.
+\end{itemize}
+This exhausts the possibilities by the dual description in
+\cite{small}.
+\end{proof}
+
+\begin{lemma}\label{directions}
+At most four of the vacancies of $p$ can be shared with any
+other replacements.
+\end{lemma}
+\begin{proof}
+Suppose there were sharing along three distinct axes. Denote the
+three signed unit coordinate vectors by $u_1,u_2,u_3$. By
+\Lem{opposite} all $p_i=p+2\sqrt2u_i$ are replacement sites.
+Consider the lattice site
+\[
+                        x=p+\sqrt2(u_1+u_2+u_3).
+\]
+It lies in the lattice since, relative to a lattice site, its
+numerator is even with sum divisible by four. Take a hyperplane
+through the three indices and choose a site in $F_p$ with
+matching signs there. Its displacement from $p$ has product
+three with $x-p$, so it touches $x$. By \Lem{forced}, $x\in A$,
+since $x\notin H_p$.
+
+But $x$ touches the three vacancies $p+\sqrt2u_i$ and also the
+six vacancies $p_i+\sqrt2u_j$ for ordered distinct $i,j$.
+They are all different, violating the bound of eight omissions.
+Thus there are at most two axes and at most four shared vacancies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{packing} except for sharpness]
+Count the 32 vacancies for each member of $P$. By
+Lemmas~\ref{opposite} and \ref{directions}, at most four per
+replacement are counted twice and none more than twice, giving
+at least $30|P|$ distinct vacancies.
+
+For a ball of radius $R$ this gives
+\[
+ \#(X\cap B_R)+29\#((X\setminus\Lambda)\cap B_R)
+                 \ \le\ \#(\Lambda\cap B_{R+\sqrt2}).
+\]
+Dividing by volume and letting $R$ increase proves the bound,
+uniformly in the window center by lattice tiling. This also
+proves the asserted periodic rigidity. Let $\Gamma$ be a full-rank lattice of periods
+of $X$. If some $\gamma\in\Gamma$ fails to preserve $\Lambda$,
+at least one of $x,x+\gamma$ lies outside $\Lambda$, for every
+$x$ in a full $\Gamma$-orbit. Counting pairs in growing balls
+gives positive lower density outside $\Lambda$. Otherwise
+$X\setminus\Lambda$ and $\Lambda\setminus X$ are $\Gamma$-periodic.
+In either case equality requires $X=\Lambda$.
+\end{proof}
+
+\newpage
+\section{A periodic example with exactly thirty vacancies per replacement}
+
+Work in frame $L_0$. Let
+\[
+ \Gamma=2\sqrt2\,\Z^2\oplus6\sqrt2\,\Z^{14},
+ \qquad P=\sqrt2 e_0+\Gamma,\quad
+ A=L_0\setminus\bigcup_{p\in P}H_p,\quad X=A\cup P .
+\]
+This is a packing. Replacements have mutual distances at least
+$2\sqrt2$. Every squared distance between a replacement and
+a lattice site is even, and all squared distances two have
+been removed. The sets $H_p$ consist of 32 sites with exactly
+four shared, since only the first two axes have step $2\sqrt2$.
+The number of vacancies per period is therefore thirty per
+replacement. We verify the hypothesis on $A$.
+
+Fix $x\in A$ with a vacancy among its lattice contacts.
+All vacancies touching it come from one of the parallel planes
+of replacements, since $6\sqrt2>2(2+\sqrt2)$.
+Choose $p$ in that plane and use coordinates
+$v=(x-p)/\sqrt2$. The vacancies in these coordinates are the
+integer vectors $w$ with
+\[
+      m(w)=(w_0\bmod2)+(w_1\bmod2)+\sum_{i=2}^{15}|w_i|=1 ,
+\]
+where the two residues are zero or one. A lattice contact step
+in these units consists of two signed units or eight signed
+half-units on an affine hyperplane.
+
+If $v$ is integral, it has odd coordinate sum and $m(v)\ge3$.
+To reach a vacancy one needs $m(v)=3$ and two coordinates to
+decrease their contributions by one each. At most three
+coordinates are available. Each of the first two, if eligible,
+allows two signs, and each other eligible coordinate allows one.
+Thus there are at most $4+2+2=8$ choices.
+
+Otherwise $v$ has eight or sixteen half-integral positions.
+Sixteen cannot reach an integer site. For eight, an integer
+site at contact distance requires rounding each half-integral
+position in one of two ways, leaving all other positions fixed.
+The two costs in $m$ at each rounded position differ by one.
+If the minimum total is one, only the minimizing choice works.
+If it is zero, one must change exactly one of eight choices.
+This gives at most eight omissions in every case. The periodic
+example proves sharpness in Theorem~\ref{packing}.
+
+\small
+\begin{thebibliography}{2}
+\bibitem{small}\emph{A smaller Voronoi cell in dimension 16}, \code{../localcell.pdf}.
+\bibitem{insert}\emph{The sharp insertion radius}, \code{../insert/insert.pdf}.
+\end{thebibliography}
+\end{document}

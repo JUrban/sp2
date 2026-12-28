@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Four blocks of four coordinates in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FOUR EQUAL BLOCKS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\flip}{\ast}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\mult}{\operatorname{mult}}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries Four blocks of four coordinates\par}
+\medskip
+{\sffamily\color{leaf}\large Sharp size and even distances on a periodic grid in dimension sixteen\par}
+\bigskip
+
+\noindent
+Consider centers of separation two in $\R^{16}$ with all vectors of
+$2\Z^{16}$ as periods. Suppose the sixteen coordinates are grouped into
+four sets of four. After a common translation, the fractional parts in
+each set at each center are either all zero or all one half.
+
+\begin{theorem}\label{main}
+There are at most $4096$ centers in $[0,2)^{16}$. At equality all
+squared distances between centers are even integers. The maximal
+packing density is $\pi^8/(16\cdot8!)$ and is attained by lattice
+and nonlattice packings.
+\end{theorem}
+
+The earlier paper \emph{The last partition into three blocks}, below
+called the three-block paper, proves the analogous result for $4,4,8$.
+Here all four fractional parts may be chosen separately. This splits a
+block which was crucial to the parity argument. The number of ordered
+triangle types before permuting blocks increases from $480{,}000$
+to $6{,}250{,}000$. We give the additional computations in detail,
+including elementary integer tests for positivity that take advantage
+of the symmetry. No classification or lattice optimality result is needed.
+
+\section{Setup}
+
+In each block use the letter $(b,v)\in\bits\times\bits^4$ to encode the
+four coordinates $v+b\ones/2$ modulo two. For two letters in the same
+sector $b$, record the Hamming distance $i$ and use cost $i$. Across
+sectors record $i=5$ and use cost one. A word consists of four
+letters, and the total cost $c(s)$ of a pair is the sum of costs for
+the four entries of its type $s$. This is the least squared distance
+over lifts. All other squared distances differ by even integers.
+We seek the largest code with costs at least four on distinct pairs.
+An example with 4096 words uses an extended binary Hamming code of
+size 2048 in the all-zero sector pattern and its image under a
+coordinate permutation in the opposite pattern. Taking a transposition
+gives a nonlattice example, as in the three-block paper.
+
+Join words in the code at odd cost. The main computation of this paper
+gives the following bound.
+\begin{lemma}\label{cost}
+At size 4096 the mean degree of this graph is less than $0.385$.
+\end{lemma}
+
+\section{Elimination of the remaining odd costs}
+
+Label each word by eight bits, the sector bits $b_i$ and the parities
+$p_i$ of its four binary letters, in this order. The parity of the cost
+of two words is $q$ of their label difference, where
+\[
+ q(b,p)=\sum_{i=1}^4(b_i+p_i+b_i p_i)\quad\text{over }\bits .
+\]
+This simply counts the nonzero pairs $(b_i,p_i)$ modulo two.
+The polar form $B(x,y)=q(x+y)+q(x)+q(y)$ is nondegenerate.
+
+\begin{lemma}\label{parity}
+Let $T$ be a totally singular subspace of dimension two or three,
+so $q|_T=0$. At least one of the following holds.
+\begin{enumerate}
+\item Codes with all label differences in $T$ have size at most 2048.
+\item Codes with all label differences in $T^\perp$ have size at most
+4096, with only even costs at equality.
+\end{enumerate}
+In addition, a code with only even costs has size at most 4096.
+\end{lemma}
+
+\begin{proof}[Finite pair calculation]
+Use the functions $K^4_j$ of Section~3 of the three-block paper.
+For completeness, in increasing order these are the constant one,
+the four Krawtchouk sums
+$\sum_i(-1)^i\binom di\binom{4-d}{j-i}$ at ordinary types $d$
+and zero across sectors, and finally the function equal to one
+within a sector and minus one across sectors. Each is a positive
+semidefinite kernel, by summing products of Walsh characters.
+For an ordered type $s$ and 1296 weights $Y_a$ put
+$F(s)=\sum_aY_a\prod_{i=1}^4 K^4_{a_i}(s_i)$.
+Check $Y\ge0$, $Y_0>0$, $F(0)\le mY_0$ and $F(s)\le0$ on the
+allowed types of distinct pairs. Then the cardinality is at most
+$m$, and only zeros can occur at equality. This follows by summing
+the kernel over all ordered pairs and retaining its constant term.
+
+The array \code{even} in \code{table4.json} gives this test for
+$m=4096$ on all pairs with even cost at least four. Each item in
+\code{spaces} gives $T,m,Y$, with binary vectors stored as integers,
+first sector bit least significant. For $m=2048$ apply the test
+on label differences in $T$. For $m=4096$ apply it on differences
+in $T^\perp$ and check strict negativity at odd costs. Compatibility
+of type and difference specifies $b_i$ by whether $s_i=5$ and fixes
+$p_i=s_i\bmod 2$ where $s_i\ne5$.
+Permutations of blocks preserve the conclusions. So do substitutions
+$p_i\mapsto p_i+b_i$ in any subset of blocks, since they preserve
+$q$ and the compatibility rule. The 59 entries cover all the
+subspaces in the following counts.
+\[
+\begin{array}{c|rr|r}
+ \dim T & m=2048 & m=4096 & \text{total}\\ \hline
+ 2&1359&216&1575\\
+ 3&405&1620&2025
+\end{array}
+\]
+The checks in \code{pairs4.py} and \code{auditpair.py} enumerate
+the spaces independently, adjoining one generator at a time.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Lemma~\ref{cost}]
+In a code of size 4096 more than half of the words are isolated
+in the odd graph, since the total degree is less than half the
+size. Each label occurs at most $8^3\cdot2=1024$ times. Indeed the
+first three binary letters have fixed parities, and for each choice
+the last letters must differ in all four positions.
+Translate labels by that of one isolated word. Every label is then
+singular, and each isolated label is orthogonal to every label.
+The isolated labels span a totally singular space $T$ of dimension
+at least two and at most four. If its dimension is four then
+$T^\perp=T$ and every cost is even. Otherwise Lemma~\ref{parity}
+applies, and the isolated words exclude its first alternative.
+Thus every cost is even in all cases. A larger code would also
+have only even costs by applying this to each subset of 4096 words,
+contrary to the last assertion of Lemma~\ref{parity}.
+\end{proof}
+\newpage
+\section{Positive tests for equal blocks}
+
+We prove Lemma~\ref{cost}. Use the probability argument in the
+three-block paper with the extra symmetry of permuting all four blocks.
+We specify the resulting computation, including how the extra symmetry
+is used in testing the matrices.
+
+For a fixed code of size 4096 apply a uniform random isometry from
+the product of the four block groups extended by these permutations.
+The block group interchanges sectors and acts by independent binary
+cube isometries on the two sectors. Pair types are now multisets $s$ of
+four entries in $\{0,\ldots,5\}$, listed in nondecreasing order.
+A triangle type $\rho$ is a multiset of four triples $(a,b,c)$, each
+giving, in one block, the types from the origin to two letters and
+between them, in this order. The three global edge types alone
+need not determine $\rho$. These multisets specify ordered triangle
+orbits since one block triple specifies a block orbit. Write
+$(s,t,u)$ for the three global edge types of $\rho$.
+
+Let $x_s$ be the conditional probability of occupancy at a word of
+type $s$ from the origin given occupancy at the origin. Similarly let
+$p_\rho$ be the conditional probability of joint occupancy of the
+other two words. By the argument of Section~4 of the three-block paper
+the matrices indexed by the two further words with entries $p_\rho$
+and $x_u-p_\rho$ are positive semidefinite. The $p_\rho$ are invariant
+under simultaneous permutation of the three edges in every block.
+Let $m_s,w_\rho$ count instances at fixed origin. Each is the product
+of one-block counts times the number of distinct orderings of the
+multiset. For $\A$ the types of cost at least four, we have
+\[
+  \sum_{s\in\A}m_s x_s=4095,\qquad
+  \sum_{\rho\text{ with last type }u,\ s,t\in\A}w_\rho p_\rho
+       =4094\,m_u x_u\qquad(u\in\A).
+\]
+
+\subsection*{Local variables}
+
+Use the seven one-block lists of test functions from Section~5 of
+the three-block paper for $k=4$, in order $0,1,2,-1,-2,-3,-4$.
+Their lengths are $6,3,1,1,1,1,1$. For each level $l$ and row pair
+$i,j$ of its list make a formal variable $X_{lij}$, so there are
+50 variables. We will substitute
+\begin{equation}\label{block}
+     X_{lij}=\frac1{d_l}\sum_{a,b} f_{li}(a) f_{lj}(b)
+                           Z_{\tau(a,b)}
+\end{equation}
+where $f_{li}$ is function $i$ of list $l$, $a,b$ range over the
+32 letters, $\tau$ is the block triangle type at fixed origin and
+$d_l$ the positive divisor for that list. A monomial in four $Z$
+variables represents a multiset $\rho$.
+
+For a fixed list of four levels, take the matrix of the monomials
+$\prod_{i=1}^4 X_{l_i u_i v_i}$, with rows indexed by $u$ and columns
+by $v$. Substitute \eqref{block}, then evaluate $Z^\rho$ linearly
+as $p_\rho$. The result is positive semidefinite by testing the
+conditional matrix on the tensor products of the four lists,
+divided by the product of their positive divisors.
+This also holds for the second evaluation $Z^\rho\mapsto x_u-p_\rho$,
+where $u$ here denotes the last edge type.
+The next step compresses these tests.
+
+\subsection*{Alternating tensors}
+
+For $r$ consecutive copies of a level with list length $d$, choose
+a partition $\lambda$ of $r$ with at most $d$ parts. Use all fillings
+of its diagram by $0,\ldots,d-1$ that are weakly increasing along
+rows and strictly increasing down columns. Each filling $T$ supplies
+a vector in $(\R^d)^{\otimes r}$. In row order take the sum of the
+standard tensors over the distinct rearrangements within rows.
+Then alternate within columns, summing over column permutations
+with their signs. This operation only changes the test vectors.
+
+\newpage
+More explicitly, let $R(T)$ denote the set of row rearrangements
+written as strings, and $C$ the column permutation group on the $r$
+positions. In the compressed matrix the entry between $T$ and $S$ is
+the polynomial
+\begin{equation}\label{poly}
+   \sum_{a\in R(T),\,b\in R(S)}
+       \sum_{\sigma\in C}\operatorname{sgn}(\sigma)
+                    \prod_{i=1}^{r} X_{l,a_i,b_{\sigma(i)}}.
+\end{equation}
+This is the result of using both alternating vectors and dividing
+by $|C|$. Indeed in the double sum the simultaneous permutations
+cancel, leaving just the relative permutation with its sign.
+For different levels use the product of these entries. Thus the
+two evaluations above still give positive semidefinite matrices.
+We do not need to know that these tests exhaust the available
+inequalities.
+
+\section{The certificate}
+
+In \code{witness.json.xz}, decompressed as JSON, read the 284 pairs
+of integer matrices in \code{tests}. Their order is as follows.
+\begin{enumerate}
+\item Choose the multiplicities of the seven levels in lexicographic
+order among nonnegative tuples summing to four.
+\item In level order, for each positive multiplicity $r$ choose the
+partition used above, in decreasing lexicographic order, padded
+by zeros to length $d$. Take all combinations with the last
+choice changing fastest.
+\item Within a matrix the columns index tuples of fillings.
+Order each filling lexicographically by its row string, again
+with the last level changing fastest. An empty array has zero rows.
+\end{enumerate}
+For a pair of matrices $F_1,F_2$, multiply each polynomial entry of
+the corresponding compressed test by the same entry of $F_i^\top F_i$,
+and sum over entries and tests. Evaluate the first sum at $p_\rho$
+and the second at $x_u-p_\rho$. Their sum is nonnegative.
+
+Write $U_\rho$ for the coefficient of $p_\rho$ from both sums
+together and $V_\rho$ for that of $x_u$ from the second at this
+multiset. Put $D_s=\sum_{\rho:\,u=s} V_\rho$ at first. For each
+triangle with one or more zero edges add $U_\rho$ to the entry
+of $D$ at its repeated edge type. Its conditional probability is
+just the corresponding $x$. Forbidden terms vanish. For $L$ the
+array \code{phi}, use all orbits $O$ of valid distinct-vertex
+multisets under permutations of the three edges. Set
+\[
+ \delta=\max_O\left\lceil
+       \frac{\sum_{\rho\in O}(U_\rho-w_\rho L_u)}
+            {\sum_{\rho\in O}w_\rho}\right\rceil .
+\]
+Then each group's conditional probability is nonnegative and
+constant within the group. By the count identities we obtain
+\[
+       0\le D_0+\sum_{s\in\A}
+              \big[D_s+4094m_s(L_s+\delta)\big]x_s .
+\]
+
+\newpage
+Take $h>0$ from \code{odd} and the nonnegative coefficients $Y$
+from \code{fourier}, both $L$ and $Y$ indexed by the 126 sorted
+pair types in lexicographic order. Use the extra pair kernel
+\[
+ F(s)=\sum_a Y_a\sum_{\pi\in S_4}\prod_{i=1}^4 K^4_{a_{\pi(i)}}(s_i)
+\]
+including all 24 permutations even at repeated entries. Its average
+sum $F(0)+\sum_{s\in\A} m_s x_s F(s)$ is nonnegative. Put
+\[
+ b=\max_{s\in\A}\left(
+   \left\lceil D_s/m_s\right\rceil+4094(L_s+\delta)
+                +F(s)+h\odd(s)\right)
+\]
+with $\odd(s)=c(s)\bmod 2$. Adding the two inequalities gives
+$h\sum m_s x_s\odd(s)\le D_0+F(0)+4095b$. The exact calculation gives
+\[
+\begin{array}{rl}
+  \delta &=2335580459684295,\\
+  D_0+F(0)&=40980987686333181057141394666223,\\
+  b&=-10007527809043476477969628799,\\
+  h&=419384957076063642309361664 .
+\end{array}
+\]
+This bounds the mean degree by $0.384630630$, proving
+Lemma~\ref{cost}.
+
+\section{Two verification methods}
+
+The first program, \code{verify4.py}, expands \eqref{poly} over the
+integers and then substitutes \eqref{block} using the block counts
+in the three-block paper. It visits 292,825 multisets of four triples.
+For valid triangles on distinct vertices, sorting each multiset again
+after simultaneous permutations of the three edges gives 42,082 orbits.
+The two displayed maxima are then evaluated by integer division.
+
+The independent program \code{audit4.py} forms the full tensors,
+alternating in both arguments, and uses the actual values of the
+functions on letters. It clears the column group denominators with
+a common multiple of 24. Without rounding up in either maximum it
+obtains the rational upper bound
+\[
+              \frac{5285750379147423113475491293849}
+                   {13742406273468453431193163005952}.
+\]
+Neither verification uses the optimizer, floating point precision,
+or a claim about the full symmetry decomposition of a semidefinite
+program. The two pair verifiers of Section~2 are also separate from
+the optimization.
+\end{document}

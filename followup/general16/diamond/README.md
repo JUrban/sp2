@@ -82,3 +82,4 @@ For the [unrestricted criterion](../../solo16/universal/criterion.md) take $h(r)
    2\gamma f(r) f(s) [K(d)-(2C-243.05)h(d)] .
 \]
 These terms have nonnegative total at each center by (1). The factor two accounts for the unordered pair convention of the criterion.
+[Another test](check.py) uses python-flint. Run `python -B check.py`. It builds the zonal polynomials by the explicit Gegenbauer series. It optimizes $b$ as $(1+c)/(1+14c)$, takes the smaller of the two supplied endpoint values and checks the resulting inequalities after the substitution $t=(l+ru)/(1+u)$, $u\ge0$. Every coefficient after multiplication by $(1+u)^5$ has the required sign. Both tests passed on all 1510 bins and the unbounded tail.

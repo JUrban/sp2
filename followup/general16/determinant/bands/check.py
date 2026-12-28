@@ -64,6 +64,7 @@ def spectral():
     top = Q(".0099") + Q(".0882") - (n - 1) * Q(".00093")
     print("lower and upper", low, top)
     print("excess * 10^9 rounded down", int((low - top) / (n - 1) * 10**9))
+    assert low > Q(".02720") and top == Q(".02649")
     assert low - top > (n - 1) * Q(1, 120000)
 
 

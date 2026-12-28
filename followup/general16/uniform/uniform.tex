@@ -494,3 +494,155 @@ in density to an assertion about all points without an additional
 identity. The anchors in Proposition~\ref{cover} use the pointwise
 relation \eqref{point}. The approximation before rounding is
 uniform for the same reason.
+\section{Deciding feasibility with continuous orientations}
+
+\begin{proof}[Proof of Theorem~\ref{decide}]
+Use Theorem~\ref{list}, taking a rational arc disjoint from $F$
+in the second case. Enumerate the finitely many tuples of
+candidate grid types, with repetitions up to the bound.
+Choose for each a basis $B_i$ with real algebraic entries
+realizing its given Gram matrix. A grid can be written
+\[
+           t_i+\Lambda_i,\qquad
+           \Lambda_i=R_iB_i\Z^d,\qquad
+           t_i=R_iB_i u_i
+\]
+with $R_i$ orthogonal and $u_i\in[0,1]^d$. This is a compact
+space of parameters. We require separation also between all
+different grids so their union will be disjoint.
+All decisions on finite systems of polynomial equations and
+inequalities over the real algebraic numbers use effective
+quantifier elimination for the reals \cite{real}.
+
+\subsection*{A closed finite test for the spectral condition}
+
+For a sum of the candidate grid measures, every frequency
+with nonzero coefficient recurs with the same residue at
+arbitrarily large norms. The recurrence argument in \cite{gap}
+uses the nonzero sum of phases on a commensurability class
+and works unchanged for this sum. Alternatively one may apply
+that argument just with $j=1$. The finite residue set containing
+all possible residues is determined by the rational Gram
+matrices. Thus it suffices to set to zero the actual coefficients
+on the forbidden residues, either those in the arc or those
+outside $F$.
+
+On each dual lattice $\Lambda_i^*$ the mask of forbidden
+residues is periodic with period lattice $h\Lambda_i^*$ for
+a computable common integer $h$, by clearing the dual Gram
+denominators and a factor two. In coordinates the mask is
+independent of the orientations. Expand it by Fourier series
+on $(\Z/h\Z)^d$. Multiplication of the transformed grid measure
+by this mask corresponds in physical space to a finite weighted
+sum of translates of the original grid, with shifts by vectors
+of $h^{-1}\Lambda_i$ modulo $\Lambda_i$. All weights are fixed
+complex algebraic numbers from finite Fourier sums. At a shared
+frequency the masks agree since they depend only on the norm.
+The required condition is precisely that the sum of all these
+weighted grid measures vanish.
+
+The merging operation above makes this a finite disjunction
+of systems of closed polynomial conditions. Here are details
+to avoid making any assumption on commensurability of the
+unknown rotations. Enumerate possible merges, allowing any
+common sublattice of the two lattices of indices within the
+computed bounds. For a merge the two sublattices have finitely
+many choices in the current bases. Equality of their lattices
+can be imposed by matching their bases up to a unimodular
+integer matrix. Only finitely many such matrices can occur,
+by bounds on basis lengths and the least singular values of
+the basis matrices, given by their fixed Gram matrices.
+These are finite closed conditions. Pass to the matched
+sublattice, splitting into translates using fixed representatives
+of the finite quotients. The new shifts have uniformly bounded
+norm since only finitely many bounded choices were added.
+
+At any stage one can group coincident cosets of the same
+family by requiring differences of the shifts to be fixed
+integer combinations of the lattice basis. Again the possible
+integer coefficients are bounded by the shift and inverse basis
+bounds. Sum the weights in each group and drop zero weights.
+There is no need to test that ungrouped cosets are distinct.
+Accept a branch if it reduces the whole sum to zero this way.
+Every accepted branch proves vanishing, and whenever the sum
+vanishes the actual merging procedure gives one accepted branch.
+Indeed after all required merges each remaining coset has points
+outside the others and therefore must have zero weight.
+This proves the assertion about the finite test. In particular
+the allowed parameter set so far is compact.
+
+\subsection*{Two terminating alternatives for separation}
+
+Separation within each individual grid is a finite test by the
+basis bounds. For separation across grids we run two searches
+in parallel, advancing each in finite stages.
+
+First impose the physical inequalities
+\[
+       |t_i+R_iB_i n-t_j-R_jB_j m|^2\ge\delta^2
+               \qquad(i<j,\ n,m\in\Z^d)
+\]
+for larger and larger boxes of indices, checking feasibility
+together with the preceding conditions. If the full list is
+impossible some finite list is impossible, by compactness.
+
+For the other search note that
+\begin{equation}\label{annihilator}
+ \overline{\Lambda_i+\Lambda_j}
+     =\{x:\ w\cdot x\in\Z\text{ for every }
+                          w\in\Lambda_i^*\cap\Lambda_j^*\}.
+\end{equation}
+For an elementary proof, work modulo $\Lambda_i$.
+The distance to the closure of the image of $\Lambda_j$ is
+a continuous function invariant under $\Lambda_j$. Its nonzero
+Fourier coefficients can be only at the common characters.
+The same is true of its uniformly approximating Fej\'er sums.
+Consequently the right side in \eqref{annihilator} consists
+of periods of the distance function and lies in the left side.
+The converse is immediate.
+
+For each pair enumerate finite lists of linearly independent
+vectors $w_l$ in this intersection by prescribing their
+integer coordinates on both dual bases and imposing equality
+of the corresponding vectors. Write $W$ for the matrix of
+rows $w_l^\top$ and $t=t_i-t_j$. Impose
+\[
+              \dist(t,\{x:Wx\in\Z^r\})\ge\delta
+\]
+where $r$ is the list length, $1\le r\le d$. This suffices
+for separation for the pair. It is a finite real algebraic
+condition. For if $|x-t|<\delta$, each integer entry of $Wx$
+is bounded by $|w_l|(|t|+\delta)$, for which a bound is known.
+For each admissible integer vector $k$ require
+\[
+            (Wt-k)^\top(WW^\top)^{-1}(Wt-k)\ge\delta^2 .
+\]
+This is the squared distance to $Wx=k$. Independence makes
+the determinant in the denominator positive.
+
+If all separations hold for some parameters, a basis of the
+common dual subgroup for each pair supplies a successful
+choice in this search, by \eqref{annihilator}. Rank zero
+would preclude positive separation. Conversely every success
+gives actual separation. Thus one of the searches terminates
+with the correct decision, including for equality at the
+distance threshold. Keep the sum of reciprocal covolumes for
+each feasible tuple. This gives the asserted algorithm.
+\end{proof}
+
+All bounds in this procedure may be extremely large, even
+before elimination over the reals. In particular these results
+supply neither an efficient test for a new sharp bound in
+dimension sixteen nor a way of forcing a gap for arbitrary
+near-optimal packings.
+
+\begin{thebibliography}{9}
+\bibitem{gap}
+JUrban/sp2 research repository,
+\emph{A gap among the squared frequencies of a separated set},
+research draft, \code{followup/general16/gap}.
+\bibitem{real}
+S.~Basu, \emph{Algorithms in real algebraic geometry:
+a survey}, \arx{1409.1534}.
+\end{thebibliography}
+\end{document}

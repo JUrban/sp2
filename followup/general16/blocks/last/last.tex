@@ -1,0 +1,438 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The last partition into three blocks in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THREE BLOCKS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\flip}{\ast}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries The last partition into three blocks\par}
+\medskip
+{\sffamily\color{leaf}\large A sharp three-point bound and a parity argument in dimension sixteen\par}
+\bigskip
+
+\noindent
+Consider a packing of unit balls in $\R^{16}$ with all vectors of
+$2\Z^{16}$ as periods. After one common shift, suppose the
+coordinates of any center are integers or half-integers and have
+the same fractional part within each block of a fixed partition.
+Choices can differ from center to center and from block to block.
+Let $M$ count centers in $[0,2)^{16}$.
+
+\begin{theorem}\label{main}
+For blocks of sizes $4,4,8$,
+\[
+              M\le 4096,\qquad
+              \Delta\le\frac{\pi^8}{16\cdot8!}.
+\]
+Equality is possible, including for nonlattice packings.
+At equality all squared distances between centers are even integers.
+\end{theorem}
+
+Together with \emph{Half steps in coordinate blocks} this gives
+sharp density and even squared distances at equality for every
+partition into at most three blocks. The proof here is independent
+of the other cases. It uses no lattice optimality or classification
+theorem. The period and block assumptions remain essential in this
+argument.
+
+\section{Words and their costs}
+
+A block of length $k$ has alphabet $\bits\times\bits^k$.
+The letter $(b,v)$ represents $v+b\ones/2$ modulo two.
+The type of a pair of letters is their Hamming distance in the
+second coordinates if the first coordinates agree, and the extra
+symbol $\flip=k+1$ otherwise. Its cost is the type itself in the
+first case and $k/4$ in the second. A pair of words has type $s$
+in the set $\mathcal D$ of $6\cdot6\cdot10=360$ triples of block types.
+Write $c(s)$ for the sum of the three costs and $\odd(s)=c(s)\bmod 2$.
+
+The minimum squared distance of lifts of two words is $c(s)$.
+Every other squared distance differs by an even integer. Thus a packing
+is exactly a code with all distinct pairs of type in
+$\A=\{s:c(s)\ge4\}$. Distinct lifts of the same word have distance
+at least two. The density is $M\pi^8/(2^{16}8!)$.
+
+For an example take the even binary code $C$ of length 16 in which
+the sum in $\bits^4$ of the positions of all ones is zero, indexing
+the positions by this space. There are five independent checks, so
+$|C|=2048$. The minimum distance is at least four. Use its words
+with all fractional parts zero and a coordinate permutation of its
+words with all fractional parts $1/2$. Cross costs are four.
+A transposition changes the code, since an affine two-plane can
+contain just one transposed position and its indicator is in $C$.
+The packing then contains zero but fails closure under addition.
+
+\section{Reducing to a bound on the number of odd costs}
+
+Let the \emph{odd graph} on the words of a code join pairs at odd
+cost. Call an isolated vertex good. We first use the following
+computer-assisted lemma. Sections~\ref{sec:matrix}--\ref{sec:check}
+give the proof.
+
+\begin{lemma}\label{average}
+In a code of size 4096 the average degree of the odd graph is
+less than $0.821$.
+\end{lemma}
+
+Label a word by $z=(b_1,b_2,b_3,p_1,p_2,p_3)\in\bits^6$, with the
+three fractional bits first and then the three parities of the binary
+words. For a label difference $z$ define
+\[
+ q(z)=b_1+b_2+\sum_{j=1}^3(1+b_j)p_j,\qquad
+ B(z,w)=q(z+w)+q(z)+q(w).
+\]
+Here $q$ is precisely the parity of the cost. The polar form $B$
+is nondegenerate, with each fractional bit paired with the parity bit
+in the same block.
+
+\begin{lemma}\label{good}
+In a code of size 4096 more than 2048 words are good.
+Each single label occurs at most 1024 times.
+\end{lemma}
+\begin{proof}
+Each component containing an edge uses at least two labels. Words
+of the same label have the same neighbors, so a label on any edge
+occurs in only one such component. There are at most 32 components
+containing edges. Together they have at most 32 more vertices than
+edges. By Lemma~\ref{average} there are strictly fewer than
+$2048\cdot63/64=2016$ edges, as desired.
+
+At a fixed label there are $8^2$ choices for the words on the first
+two blocks. For each choice, the remaining eight-bit words have fixed
+parity and minimum distance four. Their sets of eight neighbors in
+the opposite parity are disjoint, giving at most $128/8=16$ words.
+\end{proof}
+
+Translate all labels by that of one good vertex. Then every occurring
+label $z$ has $q(z)=0$. Every good label $x$ is orthogonal under $B$
+to every occurring label, since $q(z+x)=0$ also. Let $T$ be the
+span of the good labels. Thus $q|_T=0$, all labels lie in $T^\perp$,
+and $2\le\dim T\le3$ by Lemma~\ref{good} and nondegeneracy.
+For dimension three, $T=T^\perp$ and all costs are even.
+For dimension two we use a small pair test.
+\section{Pair tests for the singular planes}\label{sec:pairs}
+
+Use block functions $K^k_j$ on the types. Take $K^k_0=1$, and let
+$K^k_{k+1}$ be $1$ within a sector of fixed $b$ and $-1$ across sectors.
+For $1\le j\le k$ take zero across sectors, and within a sector set
+\[
+        K^k_j(d)=\sum_{i=0}^j(-1)^i\binom di\binom{k-d}{j-i}.
+\]
+This is the sum of the products of Walsh characters of weight $j$ on
+a pair of binary words, with the two sectors given mutually orthogonal
+copies. Thus each function gives a positive semidefinite matrix.
+So does a product $K_a$ of the three block functions, indexed by
+$a\in\mathcal D$. For $F=\sum_a Y_a K_a$ with nonnegative
+coefficients and any code of size $m$ we have
+\begin{equation}\label{pair}
+             \sum_{x,y\ {\rm in\ code}} F(s(x,y))\ \ge\ m^2 Y_0,
+\end{equation}
+where $s(x,y)$ denotes the pair type and $0$ the all-zero type.
+
+For $H\subseteq\bits^6$, a type $s$ is compatible with $H$ if some
+$z\in H$ has $b_j=1$ exactly at the entries $\flip$ and has
+$p_j=s_j\bmod 2$ at the other entries. This is equivalent to being
+realizable with a label difference in $H$.
+
+\begin{lemma}\label{plane}
+For every plane $T\subset\bits^6$ with $q|_T=0$, at least one of
+the following conclusions holds.
+\begin{enumerate}
+\item Codes with all label differences in $T$ have size at most 2048.
+\item Codes with all label differences in $T^\perp$ have size at most
+4096, with only even costs at equality.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The 22 rows in \code{parity.json} give integers $(m_0,Y)$ with
+$m_0\in\{2048,4096\}$, $Y_0>0$, $Y_a\ge0$ and $F(0)\le m_0 Y_0$.
+In a row with $m_0=2048$ test $F(s)\le0$ on $s\in\A$ compatible
+with $T$. In a row with $m_0=4096$ use instead $T^\perp$ and
+require strict inequality at each such odd cost. Then
+\eqref{pair} gives the corresponding conclusion.
+To repeat the computation, enumerate all $0<x<y<x+y$ in the
+integer ordering of six bits, first bit least significant, with
+addition in the field vector space and $q(x)=q(y)=q(x+y)=0$.
+These give each plane once. Test rows in file order until one
+succeeds. The integer check in \code{parity.py} covers 24 planes by
+the first alternative and the remaining 81 by the second.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Lemma~\ref{average}]
+At size 4096 the dimension-two case left above satisfies the second
+alternative of Lemma~\ref{plane}, because the good words already
+contradict the first. Thus all costs are even in either dimension.
+For a larger code every pair belongs to a subcode of size 4096, so
+again all costs are even. Now all labels after translation lie in a
+totally singular space of dimension two or three. Take a plane $T$
+inside it. Of at most two cosets of $T$, one holds more than 2048
+words. This excludes the first alternative, and all differences
+belong to $T^\perp$. The second alternative contradicts the larger size.
+\end{proof}
+
+\section{Positive matrices from three words}\label{sec:matrix}
+
+Fix a code of size $M=4096$. Apply a uniform random isometry from
+the product of the following groups. In each block, independently
+permute coordinates and translate by binary words in each sector,
+and allow the two sectors to be interchanged. On ordered triples
+of words the orbits are specified by the types of their three edges.
+Indeed, for three letters in the same sector translate one to zero.
+The three weights of the two remaining letters and their difference
+specify the intersection size of the two supports. In two different
+sectors only the distance of the same-sector pair matters.
+
+Fix the all-zero origin $o$. Let $x_s$ be the conditional probability
+that a particular word of type $s$ from $o$ is in the random code
+given $o$ is in it. For words $y,z$ write
+\[
+       \rho=(s,t,u)=(s(o,y),s(o,z),s(y,z)),
+\]
+and let $p_\rho$ be the conditional probability that both belong,
+under the same conditioning. Let $m_s$ count words of type $s$
+from the origin, and $w_\rho$ count ordered pairs $(y,z)$ realizing
+$\rho$. In particular $x_0=1$, and the average odd degree equals
+$\sum_{s\in\A}m_s x_s\odd(s)$ by transitivity.
+The quantities $p_\rho$ are invariant under permutations of the
+three types, since the common denominator for conditioning is
+the probability of occupancy of one fixed word.
+If any edge is forbidden the corresponding probability vanishes.
+If one type is zero, the other two are equal, say to $u'$, and
+$p_\rho=x_{u'}$.
+
+\begin{lemma}
+The matrices indexed by $y,z$ with entries $p_\rho$ and
+$x_u-p_\rho$ are both positive semidefinite. Moreover
+\begin{equation}\label{mass}
+ \sum_{s\in\A}m_s x_s=4095,\qquad
+ \sum_{\rho=(s,t,u),\ s,t\in\A} w_\rho p_\rho
+                         =4094\,m_u x_u\qquad (u\in\A).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $I$ for the random indicator vector. Divide the expectations
+of $I_o II^\top$ and $(1-I_o)II^\top$ by the probability of $I_o=1$.
+These are exactly the stated matrices. For the second identity in
+\eqref{mass}, each oriented code pair at type $u$ has 4094 choices
+of a third distinct vertex. Count by the third vertex, then average
+over that vertex using transitivity. The first identity just counts
+the other codewords.
+\end{proof}
+\section{Integer tests of the two matrices}\label{sec:tests}
+
+We describe all the test vectors needed, without relying on a
+decomposition theorem. In one block put the origin in sector zero at
+binary word zero. Use the levels
+\[
+             0,1,\ldots,k/2,-1,-2,\ldots,-k
+\]
+in this order. A level supplies a list of real functions of the
+letter $(b,v)$ and a positive divisor.
+\begin{itemize}
+\item At level $\ell\ge0$ use the functions
+\[
+  \mathbf 1_{\{b=0,\ |v|=i\}}
+  \prod_{d=1}^\ell(v_{2d-1}-v_{2d}),\qquad \ell\le i\le k-\ell ,
+\]
+where $|v|$ is Hamming weight. At level zero append
+$\mathbf 1_{\{b=1\}}$ to this list. The divisor is $2^\ell$.
+\item At level $-j<0$ take just the function
+$\mathbf 1_{\{b=1\}}(-1)^{v_1+\cdots+v_j}$, with divisor $2^k$.
+\end{itemize}
+In the first formula the differences and products are real.
+For each triple of levels take all tensor products of the functions
+from its three lists. Let $R$ be the resulting matrix whose columns
+are indexed by words and whose rows are those functions, and let
+$d$ be the product of divisors. For this triple use the two integer
+matrices $F_1,F_2$ in the array \code{tests} of the certificate.
+An empty array means no rows. Put $J_i=F_i^\top F_i$.
+The sum over triples of levels of
+\begin{equation}\label{positive}
+\frac{1}{d}\sum_{y,z}\Big[
+(R^\top J_1 R)_{yz}\, p_\rho+
+(R^\top J_2 R)_{yz}\,(x_u-p_\rho)\Big]
+\end{equation}
+is nonnegative by the preceding lemma. The integer arrays need not
+satisfy any conditions besides their sizes. Every row of $F_iR$
+is a test vector for a positive matrix.
+
+Write $U_\rho$ for the coefficient of $p_\rho$ and $V_\rho$
+for that of $x_u$ from pairs of type $\rho$ in this sum.
+Here $U_\rho$ uses $J_1-J_2$, and $V_\rho$ uses $J_2$.
+To compute the coefficients take, in each block, the sum of the
+outer products of its function lists at the two letters over their
+ordered pairs with given three types, divided by the block divisor.
+Tensor the three resulting matrices, multiply entrywise by the
+appropriate $J_1-J_2$ or $J_2$, sum all entries and then sum over
+the level triples. This is simply expansion of \eqref{positive}.
+There are $50,50,192$ possible ordered types in the three blocks,
+respectively.
+
+\subsection*{Computing one block}
+
+For clarity, let $(a,b,c)$ be the types relative to the origin and
+between the two letters. The number of ordered pairs in the block
+is
+\[
+ w^k_{abc}=\binom ka\binom a h\binom{k-a}{b-h},
+ \qquad h=(a+b-c)/2
+\]
+for ordinary types with integral $h$ in range. For a permutation of
+$(i,\flip,\flip)$ it is $2^k\binom ki$. In other cases it is zero.
+The products of the counts give $w_\rho$, and the corresponding
+one-letter counts for $m_s$ are $\binom ki$ or $2^k$ for $\flip$.
+
+At level zero the only nonzero entry is $(a,b)$ with value $w^k_{abc}$.
+At negative level $-j$ only $a=b=\flip$ contributes, with value
+$\sum_i(-1)^i\binom ji\binom{k-j}{c-i}$. At positive level
+$\ell$ the only possible entry is $(a,b)$ with $a,b$ ordinary
+indices in the level list. Put $r=k-2\ell$, $x=a-\ell$ and $y=b-\ell$.
+The entry is
+\[
+ \sum_{\substack{p,z\\x+y-2p+2z=c}}
+    (-1)^z\binom{\ell}{z}\binom r x\binom x p\binom{r-x}{y-p}.
+\]
+Indeed each distinguished pair of positions contains one selected
+bit in each word. The first choices cancel the divisor $2^\ell$,
+and $z$ of the second choices disagree. The remaining intersection
+has size $p$.
+
+\section{Combining the inequalities}\label{sec:check}
+
+Define $D_s$ by first summing $V_\rho$ over all $\rho$ with last
+type $s$. Whenever a triangle has a zero edge type, add $U_\rho$
+to $D_{u'}$ for its repeated type $u'$, including zero for the
+constant triple. Drop forbidden terms as their probabilities
+vanish. It follows that
+\begin{equation}\label{DJ}
+    0\le D_0+\sum_{s\in\A}D_s x_s+
+             \sum_{\rho\in\A^3} U_\rho p_\rho .
+\end{equation}
+All sums over triangles are restricted to realizable types.
+
+Use the integer array $L$ named \code{phi} in the witness. Group the
+ordered types with all three edges in $\A$ by their unordered triples
+of types, retaining multiplicities. For these 65,659 groups $O$ form
+\[
+ \delta=\max_O\left\lceil
+     \frac{\sum_{\rho=(s,t,u)\in O}(U_\rho-w_\rho L_u)}
+          {\sum_{\rho\in O}w_\rho}
+             \right\rceil .
+\]
+The probabilities are constant on each group and nonnegative.
+By \eqref{mass}, the last sum in \eqref{DJ} is at most
+$4094\sum_{u\in\A}m_u x_u(L_u+\delta)$.
+
+Use also the nonnegative integer array $Y$ named \code{fourier}
+to form $F=\sum_aY_a K_a$ as in Section~\ref{sec:pairs}. By
+\eqref{pair}, $F(0)+\sum_{s\in\A}m_s x_s F(s)\ge0$. With the
+positive integer $h$ named \code{odd}, define
+\[
+ b=\max_{s\in\A}
+  \left(\left\lceil D_s/m_s\right\rceil+
+ 4094(L_s+\delta)+F(s)+h\odd(s)\right).
+\]
+Adding the pair expression to the upper bound in \eqref{DJ} gives
+\[
+      h\sum_{s\in\A}m_s x_s\odd(s)
+      \ \le\ G:=D_0+F(0)+4095 b .
+\]
+The integers computed in \code{verify.py} are
+\[
+\begin{array}{rl}
+ \delta &=2179138218534211,\\
+ D_0+F(0)&=41007120169310772808789081326649,\\
+ b&=-10013788611588219348368232809,\\
+ h&=799401733341479992704368640 .
+\end{array}
+\]
+They give $G/h<0.820369571$, proving Lemma~\ref{average}.
+
+\section{Verification details}
+
+All indices are in lexicographic order, last index fastest,
+with the ordinary indices increasing and $\flip$ last. Use the
+stated order of levels. The file \code{witness.json.xz} is compressed
+JSON. Its \code{scale} records the rounding used in discovery and
+is irrelevant to verification. The two matrices for each of the
+$7\cdot7\cdot13=637$ level triples are stored by rows. The longest
+row has 360 integers.
+
+The first check uses \code{parity.py} and \code{verify.py} for
+the two certificates. Multiplication of integer matrices can use
+either ordinary Python or python-flint. The independent program
+\code{cross.py} enumerates the letters and evaluates the functions
+of Section~\ref{sec:tests} directly. It contracts tensors one axis
+at a time, uses all six permutations of each triangle, and performs
+the last two maxima with rational numbers without ceiling operations.
+It also evaluates the pair functions directly with Walsh characters.
+The resulting mean degree bound is
+\[
+      \frac{2686176694331708297870662042009}
+           {3274349499766702050117093949440}.
+\]
+Neither check relies on the numerical search. The proof uses
+conditional positivity on a finite alphabet where every allowed
+pair participates in the tests. No truncation of distances in
+an unrestricted Euclidean packing is asserted.
+\end{document}

@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 06:24 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 06:49 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Near-term work.** The [removal proof](removal/README.md) shows that the violating pairs must have positive density among all pairs and a fixed excess forces many violations at macroscopic distance even in narrow cones. Can the reciprocal grid $G=L^*$ support a denser packing without a prescribed period? The [first proof](sparsegrid/README.md) works for $2L$ periods. Test period $4G$ and identify what could escape a two-point obstruction. Also try discrete three-point estimates inside the second shell.
+**Near-term work.** The [removal proof](removal/README.md) shows that the violating pairs must have positive density among all pairs and a fixed excess forces many violations at macroscopic distance even in narrow cones. Can the reciprocal grid $G=L^*$ support a denser packing without a prescribed period? The [first proof](sparsegrid/README.md) works for $2L$ periods. The [two-point barrier](sparsegrid/four/README.md) for period $4G$ is exact. The [outer shell theorem](sparsegrid/star/README.md) now gives a complete answer to one half of a local test. Can the weighted capacity $16n_2+n_3\le512$ be proved in the mixed case? Test the antipodal mark with two types of centers and a single weighted count. If the inequality fails, look for a mechanism to charge overfull sites against nearby holes.
 
 The [relative displacement theorem](roots/roots.pdf) needs labels, and the [perturbation theorem](korn/korn.pdf) needs a correspondence with the contacts of a model. The [four-step grid](quarter/quarter.pdf) needs fewer labels but still a discretization. In the next stage return to arbitrary center measures. Keep track of which statements require the statistics of actual point configurations. Two-point positivity alone has a known gap. Test new inequalities first on the extremal examples, sparse finite configurations and the numerical optimizers of weaker bounds.
 

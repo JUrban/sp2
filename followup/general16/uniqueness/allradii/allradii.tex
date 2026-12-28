@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A uniform gap for the three-point bound in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}A UNIFORM GAP}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\rd}{\mathop{}\!{\rm d}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf{1}}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}A uniform gap for the three-point sphere packing\\[3pt]
+bound of Cohn, de Laat and Salmon in dimension 16\par}
+
+\vspace{2mm}
+{\small\sffamily\color{leaf}POINTWISE TRIANGLE SIGN \quad / \quad EVERY TRUNCATION AND THE INFINITE RANGE}
+
+\medskip
+\noindent
+In dimension sixteen the three-point method of \cite[Theorem 1.1]{CDLS} cannot reach the density of the Barnes--Wall lattice, even as the truncation radius tends to infinity. We give one measure that works simultaneously against every choice of auxiliary functions. Its construction combines a two-sphere angular calculation with the two-point obstruction of Cohn and Triantafillou. We supply the finite certificate on the last page.
+
+\section{The result}
+Normalize the minimum distance to $2$. Write $V=\pi^8/8!$ for the volume of a unit ball and use $\widehat f(\xi)=\int f(x)e^{-2\pi i x\cdot\xi}\rd x$. The target number density of centers is $1/16$, corresponding to a packing density of $V/16$.
+
+\begin{theorem}\label{main}
+Let $2<R\le\infty$. Let $f$ be real, continuous and integrable on $\R^{16}$ with $\widehat f\ge0$ and $\widehat f(0)=1$. Let $K$ be a real symmetric positive semidefinite kernel on $\R^{16}$. Assume
+\begin{align}
+ f(x)+2K(0,x)+K(x,x)&\le0 &&(2\le |x|\le R),\label{vertex}\\
+ f(x)&\le0 &&(|x|\ge R),\label{outer}\\
+ K(x,y)&\le0 &&(2\le|x|,|y|\le R,\ |x-y|\ge2).\label{triangle}
+\end{align}
+Omit \eqref{outer} when $R=\infty$. Then
+\[
+ \boxed{\quad f(0)+K(0,0)>\frac{8}{125}=\frac{128}{125}\cdot\frac1{16}.\quad}
+\]
+\end{theorem}
+The conclusion is a lower bound on the output of a method for \emph{upper} bounds. It gives no construction of denser packings. We use \eqref{triangle} at each vertex separately. Allowing positive values compensated at other vertices changes the problem.
+
+The result includes nonsymmetric kernels with nonnegative quadratic forms if the cross term in \eqref{vertex} is written as $K(0,x)+K(x,0)$. In that case take the symmetric part of $K$. We require no continuity, measurability or invariance of $K$. Condition \eqref{triangle} is precisely the pointwise sign in \cite[(1.2)]{CDLS}.
+
+\paragraph{Strategy.}
+The measure $\nu$ of putative neighbors has two properties. First, the Fourier transform of $\delta_0+\nu$ is positive with mass above $8/125$ at zero, implying $f(0)+\int f\rd\nu>8/125$. Second, a quadratic inequality for vector fields implies $\int f\rd\nu\le K(0,0)$. For the latter we can mix measures and join separated pieces. This allows substantial masses at radii $2$ and $2.6$ together with a continuous background that is constant past radius $6$.
+\newpage
+\section{Testing a measure against an arbitrary kernel}
+
+Call a locally finite positive Borel measure $\lambda$ on $\R^{16}$ \emph{admissible} if
+\begin{equation}\label{test}
+ \left\|\int U\rd\lambda\right\|^2\le\int\|U\|^2\rd\lambda
+\end{equation}
+for every Borel simple function $U$ of bounded support into any finite-dimensional real Euclidean space such that
+\begin{equation}\label{pairs}
+ U(x)\cdot U(y)\le0\qquad (|x-y|\ge2).
+\end{equation}
+Convex combinations preserve \eqref{test} by convexity of the squared norm. Sums preserve it if the two supports are at distance at least $2$, since the cross term is nonpositive.
+
+\begin{lemma}\label{transfer}
+Suppose $\nu$ is admissible, supported on $|x|\ge2$, and
+\[
+ \delta_0+\nu=\rho\,\rd x+\eta,\qquad
+ \eta\ \text{a finite real signed measure with }\widehat\eta\ge0 .
+\]
+Then every pair in Theorem~\ref{main} satisfies $f(0)+K(0,0)\ge\rho$.
+\end{lemma}
+
+\begin{proof}
+The transform $\widehat f$ is integrable. Indeed, integrating against $e^{-\pi s|\xi|^2}$ and letting $s\downarrow0$ gives $f(0)$ by the Gaussian approximate identity and monotone convergence. Now $f$ is bounded, so it is integrable against $\nu$ in absolute value. Fourier inversion and Fubini give
+\begin{equation}\label{invert}
+ f(0)+\int f\rd\nu
+ = \rho+\int\widehat\eta(-\xi)\widehat f(\xi)\rd\xi\ge\rho .
+\end{equation}
+
+Fix $T>2$ and $0<h<1$. On the compact annulus $A=\{2\le |x|\le T\}$ choose a Borel map $x\mapsto z_x$ of finite image with $|z_x-(1+h)x|\le h/2$ using a finite net. Then $|z_x|>2$, and $|x-y|\ge2$ implies $|z_x-z_y|>2$. Represent the kernel on the finite set of samples and $0$ by Gram vectors $u_z$. Set $U(x)=u_{z_x}$ on $A$ when $|z_x|\le R$ and $U(x)=0$ otherwise, including outside $A$. This simple function satisfies \eqref{pairs} by \eqref{triangle}.
+
+Use \eqref{vertex} or \eqref{outer} at each $z_x$, then apply \eqref{test}. With $b=\int U\rd\nu$ this gives
+\[
+ \int_A f(z_x)\rd\nu(x)
+ \le -2u_0\cdot b-\int\|U\|^2\rd\nu
+ \le \|u_0\|^2-\|u_0+b\|^2\le K(0,0).
+\]
+Uniform continuity on a larger ball allows $h\downarrow0$. Absolute integrability allows $T\to\infty$. Combining with \eqref{invert} proves the lemma.
+\end{proof}
+
+The slight expansion in the sampling is useful at exact contacts and at a sphere of positive mass on the truncation boundary. The argument never integrates the original kernel.
+\newpage
+\section{Admissible components}
+
+\begin{lemma}\label{continuous}
+If $0\le h(x)\le c=17/160$ is Borel, then $h(x)\rd x$ is admissible.
+\end{lemma}
+\begin{proof}
+Put $W=hU$ and $g(z)=\int W(x)\cdot W(x+z)\rd x$. Thus $g$ is continuous by continuity of translations in $L^2$, compactly supported, and nonpositive for $|z|\ge2$. The transform $\widehat g=\sum_i|\widehat W_i|^2$ is nonnegative and integrable by Plancherel. If $\widehat g(0)>0$, then $g(0)>0$, and \cite[Theorem 1.1 and the definition following Theorem 1.2]{CT} gives
+\[
+ g(0)\ge c\,\widehat g(0).
+\]
+Indeed, their lower bound on the two-point linear programming bound in dimension $16$ is $1.7$ times $1/16$, and the distance parameter is $2$. If $\widehat g(0)=0$ the inequality is immediate. Therefore
+\[
+ c\left\|\int hU\,\rd x\right\|^2\le\int h^2\|U\|^2\rd x\le c\int h\|U\|^2\rd x.\qedhere
+\]
+\end{proof}
+
+Write $\sigma_r$ for probability surface measure on $|x|=r$. Let $Z_\ell$ be the normalized degree-$\ell$ zonal polynomial of the unit sphere in $\R^{16}$, given by $Z_0=1$, $Z_1=t$ and
+\begin{equation}\label{rec}
+ (\ell+14)Z_{\ell+1}=(2\ell+14)t Z_\ell-\ell Z_{\ell-1}.
+\end{equation}
+
+\begin{lemma}\label{angular}
+Fix radii $r_i>0$ and positive masses $m_i$ for finitely many indices $i$. Suppose there are finite positive measures $\tau_{ij}=\tau_{ji}$ on $[-1,1]$ supported on
+$r_i^2+r_j^2-2r_ir_jt\ge4$. For each $\ell\ge0$ form the matrix
+\[
+ B_\ell=\operatorname{diag}(m)+
+ \left(\int Z_\ell(t)\rd\tau_{ij}(t)\right)_{ij}.
+\]
+If $B_0\succeq mm^\top$ and $B_\ell\succeq0$ for every $\ell>0$, then $\sum_i m_i\sigma_{r_i}$ is admissible.
+\end{lemma}
+\begin{proof}
+Set $U_i(\theta)=U(r_i\theta)$. For given $t$, sample unit vectors $\theta,\phi$ with $\theta\cdot\phi=t$ by a joint uniform rotation. The expression
+\[
+ \sum_i m_i\EE\|U_i(\theta)\|^2
+ +\sum_{i,j}\int\EE_t[U_i(\theta)\cdot U_j(\phi)]\rd\tau_{ij}(t)
+\]
+is at most its first sum by \eqref{pairs}. Expand each component of the $U_i$ in the same orthonormal basis of spherical harmonics for probability measure. Conditional averaging at angle cosine $t$ multiplies a harmonic of degree $\ell$ by $Z_\ell(t)$. Thus each vector $a$ of coefficients across radii contributes $a^\top B_\ell a$. The expansion is valid in $L^2$ by contraction, uniformly in $t$, since both marginals are uniform. The constant terms alone give at least $\|\sum_i m_i\EE U_i\|^2$, as claimed.
+\end{proof}
+\newpage
+\section{The measure and its angular certificate}
+
+For clarity, the averaging fact used above follows by averaging a homogeneous harmonic of degree $\ell$ over rotations fixing the first axis. An invariant polynomial has the form $\sum_j a_j x_1^{\ell-2j}|x'|^{2j}$ with $x'\in\R^{15}$. Applying the Laplacian shows that
+\[
+ 2(j+1)(2j+15)a_{j+1}=-(\ell-2j)(\ell-2j-1)a_j.
+\]
+Thus the average is determined by its value $a_0$ at the first unit vector. For $a_0=1$, restricting to the unit sphere gives
+\[
+ Z_\ell(t)=\sum_{j=0}^{\lfloor\ell/2\rfloor}\binom{\ell}{2j}t^{\ell-2j}
+ (t^2-1)^j\prod_{i=0}^{j-1}\frac{2i+1}{2i+15}.
+\]
+This satisfies \eqref{rec} by substitution, or by the Gegenbauer recurrence. Rotating the first axis to $\theta$ proves the assertion. The harmonic expansion uses the usual orthogonal decomposition on the sphere, obtained by decomposing polynomials into harmonics and using density.
+
+\paragraph{The shell masses.}
+Take
+\[
+ r=(2,13/5),\qquad m=(8250,270000)^\top,\qquad
+ A=m_1\sigma_{r_1}+m_2\sigma_{r_2}.
+\]
+The three lists in Table~\ref{data} specify probability measures $q_{11},q_{12}=q_{21},q_{22}$ on the cosine variable. Put
+\[
+ \tau_{ij}=(m_i m_j-\delta_{ij}m_i)q_{ij}.
+\]
+Their maximum cosines $1/2,13/20,119/169$ respectively meet the separation requirement. Each list has total probability one, so $B_0=mm^\top$.
+
+\paragraph{All positive degrees.}
+For each $1\le\ell\le50$ the upper left entry and determinant of $B_\ell$ are strictly positive by rational calculation using \eqref{rec}. To check the tail, put
+\[
+ D_j(t)=Z_j(t)^2+\frac{(Z_{j+1}(t)-tZ_j(t))^2}{1-t^2}.
+\]
+All cosines lie strictly between $-1$ and $1$. Replacing $Z_{j+1}-t Z_j$ by $\frac{j}{j+14}(tZ_j-Z_{j-1})$ in this equation shows $D_j\le D_{j-1}$, since
+$D_{j-1}= Z_j^2+(t Z_j-Z_{j-1})^2/(1-t^2)$.
+With
+\[
+ E_{ij}=\int\frac{1+\lfloor 10^{20}\sqrt{D_{50}(t)}\rfloor}{10^{20}}\rd\tau_{ij}(t),
+\]
+the same two minor tests on $\operatorname{diag}(m)-E$ give strict positivity. This suffices since the form at $a$ for any higher degree is at least that of $\operatorname{diag}(m)-E$ at the vector of absolute values $|a|$. Lemma~\ref{angular} proves admissibility of $A$.
+\newpage
+\section{The continuous part and the Fourier certificate}
+
+Set $p=192420934587/500000000000$. The last two columns of Table~\ref{data} specify pairs $(a_i,b_i)$ in increasing radius order. Define $h(s)=0$ before $a_1=2$, and $h(s)=b_i/V$ on $[a_i,a_{i+1})$, with the last interval extending from $6$ to infinity. Put
+\[
+ \nu=pA+h(|x|)\rd x,\qquad \rho=b_{\rm last}/V .
+\]
+With $v=0.235330630358893204$ we have $v<V<v+10^{-18}$. For example, use the alternating series for $16\arctan(1/5)-4\arctan(1/239)=\pi$ with $20$ and $21$ terms for each arctangent. Direct comparison gives
+\[
+ \rho>8/125,\qquad 0\le h(s)\le
+ \begin{cases}
+ (1-p)c& s<23/5,\\
+ c&s\ge23/5.
+ \end{cases}
+\]
+To see admissibility, mix with weights $p,1-p$ the two measures
+\[
+ A+\ind_{|x|\ge23/5}h(|x|)\rd x,
+ \qquad
+ \left(\frac{\ind_{|x|<23/5}}{1-p}+\ind_{|x|\ge23/5}\right)h(|x|)\rd x.
+\]
+Use Lemma~\ref{continuous} and the distance $23/5-13/5=2$ between the supports in the first measure.
+
+\paragraph{The transform.}
+For positive integers $m$ put
+\[
+ \Omega_{2m}(s)=\sum_{j=0}^\infty
+ \frac{(m-1)!(-s^2/4)^j}{j!(m-1+j)!}
+ =(m-1)!\left(\frac{2}{s}\right)^{m-1}J_{m-1}(s),
+\]
+with $\Omega_{2m}(0)=1$. At $k=2\pi|\xi|$, the transform of $\sigma_a$ is $\Omega_{16}(ka)$ and that of uniform probability on the ball of radius $a$ is $\Omega_{18}(ka)$. Indeed the first-coordinate moments of order $2j$ on the unit sphere are $\prod_{i=0}^{j-1}(2i+1)/(16+2i)$ by slicing, and the ball contributes an additional factor $16/(16+2j)$. Expanding the exponential gives the formulas.
+
+With $b_0=0$ the measure $\eta=\delta_0+\nu-\rho\rd x$ is finite, since $h-\rho$ is a sum of ball indicators with coefficients $(b_{i-1}-b_i)/V$. Consequently
+\begin{equation}\label{fourier}
+ \widehat\eta(\xi)=G(k)=1+
+ p\sum_{\ell=1}^2 m_\ell\Omega_{16}(k r_\ell)+
+ \sum_i (b_{i-1}-b_i)a_i^{16}\Omega_{18}(k a_i).
+\end{equation}
+The signed changes in the level, including the final change, are essential here. We check the strict inequality $G(k)>1/1000$ on $[0,\infty)$ by a finite polynomial calculation.
+\newpage
+\section{Reproducing the signs}
+
+List the $45$ triples $(w,m,a)$ of coefficients, half dimensions and radii on the right of \eqref{fourier}, excluding the constant. Thus $G(k)-1=\sum w\Omega_{2m}(ka)$. Write $T=38$, $D=332$ and $\epsilon=1/1000$.
+
+\paragraph{Large frequencies.}
+For integer $j\ge0$, $|J_j(s)|\le1$ on the real axis by the integral of $\cos(j\theta-s\sin\theta)$ over $[0,\pi]$ divided by $\pi$. The table gives
+\[
+ \sum |w|(m-1)!\left(\frac{2}{Ta}\right)^{m-1}<1-\epsilon ,
+\]
+which suffices for $k\ge T$.
+
+\paragraph{The compact interval.}
+On $[0,1]$ we have $G(T\sqrt u)-\epsilon\ge P(u)$, where
+\[
+ P(u)=1-\epsilon+
+ \sum_{(w,m,a)} w\sum_{j=0}^{D-\ind_{w>0}}
+ \frac{(m-1)!}{j!(m-1+j)!}\bigl(-(Ta/2)^2 u\bigr)^j.
+\]
+The first omitted term is nonnegative, and each remaining series is alternating with decreasing absolute terms since $(Ta/2)^2<D(D+m-1)$. Write $P(u)=\sum_{i=0}^D c_i u^i$ and use the degree-$D$ Bernstein coefficients
+\[
+ d_j=\sum_{i=0}^j c_i \binom ji\big/\binom Di,\qquad 0\le j\le D.
+\]
+If all are positive, so is $P$. Otherwise halve the interval using successive adjacent averages. In the triangular array starting with $(d_0,\dots,d_D)$, the first entries of the rows give the left coefficients, and the last entries in reverse row order give the right ones. This follows by the binomial theorem in the Bernstein basis. Repeat on each child needing subdivision. This gives positive coefficients on $18$ leaves with maximum depth $10$. Thus $\widehat\eta>0$. Lemma~\ref{transfer} proves Theorem~\ref{main}.
+
+\paragraph{Replays.}
+The accompanying \code{check.py} verifies all comparisons and the two polynomial calculations using rational arithmetic. The optional \code{audit.py} uses harmonic monomials, an absolute moment bound from degree $48$, and an absolute series remainder at $T=44$ with degree $392$. It checks the second polynomial by mapping intervals to the positive half-line. Here the angular tail estimate follows from $Z_\ell(t)=\EE(t+i\sqrt{1-t^2}X)^\ell$ for $X$ the first coordinate on a uniform unit sphere in $\R^{15}$, by taking the absolute value inside the expectation and reducing the exponent to $48$. Neither program needs a solution of an optimization problem.
+
+\begin{thebibliography}{CDLS}\raggedright
+\bibitem[CDLS]{CDLS} H. Cohn, D. de Laat and A. Salmon, \emph{Three-point bounds for sphere packing}, \arx{2206.15373}.
+\bibitem[CT]{CT} H. Cohn and N. Triantafillou, \emph{Dual linear programming bounds for sphere packing via modular forms}, \arx{1909.04772}.
+\end{thebibliography}
+\newpage
+\section*{Certificate data}
+
+The left half gives the atoms of the three angular probability measures $q_{ij}$ at exact cosines $t$. The right half gives the new values of $Vh$ at successive radii. The lists are independent of one another. The mixture weight is $p=192420934587/500000000000$.
+\begin{table}[!ht]
+\centering
+\small
+\renewcommand\arraystretch{0.97}
+\begin{tabular}{@{}rrr@{\hspace{15mm}}rr@{}}
+\toprule
+$ij$ & $t$ & $10^9 q_{ij}(\{t\})$ & $40a_i$ & $10^{16}b_i$\\
+\cmidrule(r{3mm}){1-3}\cmidrule{4-5}
+11 & -39/40 & 120037 & 80 & 153813397616241 \\
+11 & -97/100 & 20674 & 89 & 132586523968345 \\
+11 & -113/200 & 198580 & 90 & 0 \\
+11 & -14/25 & 20006488 & 98 & 6308802676907 \\
+11 & -11/25 & 25331703 & 99 & 153813397616241 \\
+11 & -87/200 & 54343628 & 105 & 0 \\
+11 & -3/20 & 377748172 & 111 & 137826374052534 \\
+11 & -29/200 & 42266652 & 112 & 153813397616241 \\
+11 & 7/40 & 295098759 & 141 & 141118272994734 \\
+11 & 9/50 & 109893756 & 142 & 93270690249064 \\
+11 & 1/2 & 74971551 & 143 & 153813397616241 \\
+12 & -133/200 & 6327286 & 162 & 138948567617034 \\
+12 & -121/200 & 4404386 & 163 & 105315928104017 \\
+12 & -23/50 & 19288099 & 164 & 153813397616241 \\
+12 & -2/5 & 81651853 & 184 & 181627113690619 \\
+12 & -9/40 & 165954293 & 185 & 0 \\
+12 & -13/200 & 267306187 & 187 & 199337430850775 \\
+12 & 13/200 & 51140241 & 188 & 250038794756324 \\
+12 & 3/20 & 208300705 & 193 & 0 \\
+12 & 9/40 & 75212539 & 197 & 228554097754107 \\
+12 & 2/5 & 80040684 & 198 & 250038794756324 \\
+12 & 43/100 & 30141160 & 202 & 155563096057023 \\
+12 & 13/20 & 10232567 & 203 & 0 \\
+22 & -49/50 & 3751 & 204 & 90544237156929 \\
+22 & -47/50 & 1396 & 205 & 250038794756324 \\
+22 & -73/100 & 1026313 & 206 & 139983007795785 \\
+22 & -69/100 & 2007777 & 207 & 0 \\
+22 & -111/200 & 9568759 & 209 & 179199471684922 \\
+22 & -51/100 & 23366456 & 210 & 250038794756324 \\
+22 & -2/5 & 33454626 & 215 & 44964270134013 \\
+22 & -8/25 & 78920482 & 216 & 0 \\
+22 & -9/40 & 97852520 & 219 & 175817145464507 \\
+22 & -13/100 & 108539882 & 220 & 250038794756324 \\
+22 & -13/200 & 128273860 & 225 & 103844944068323 \\
+22 & 13/200 & 231490424 & 226 & 0 \\
+22 & 9/40 & 161760558 & 229 & 206089884502408 \\
+22 & 8/25 & 24818257 & 230 & 250038794756324 \\
+22 & 37/100 & 58444351 & 234 & 21817292386567 \\
+22 & 51/100 & 33248391 & 235 & 0 \\
+22 & 111/200 & 3934085 & 236 & 84639241139019 \\
+22 & 119/169 & 3288112 & 237 & 250038794756324 \\
+& & & 239 & 86565910051791 \\
+& & & 240 & 150613956735995 \\
+\bottomrule
+\end{tabular}
+\caption{Two-sphere angular probabilities and the radial step function.}\label{data}
+\end{table}
+\end{document}

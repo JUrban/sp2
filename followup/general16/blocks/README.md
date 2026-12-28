@@ -4,7 +4,9 @@
 
 In dimension 16 assume separation two and periods $2\mathbb Z^{16}$. Split the coordinates into one, two or three blocks. After a common translation, each block of each center may be integral or half-integral with the same fractional part throughout that block. Different centers may make different choices.
 
-For **all partitions except $(4,4,8)$** the maximum number of points per period cell is 4096. At equality the squared distances are even and at most four patterns of fractional parts occur. This includes 20 of the 21 partitions with exactly three nonempty blocks. The proof of evenness uses an elementary connectivity argument in the binary twelve-cube. The exceptional partition and general packings are open here.
+For **every partition into at most three blocks** the maximum number of points per period cell is 4096. All squared distances are even at equality. The [last partition](last/last.pdf) uses a three-point test followed by an argument with six parity bits. See its [proof guide and exact checks](last/README.md).
+
+The [first paper](blocks.pdf) covers every partition except $(4,4,8)$, including 20 of the 21 partitions with exactly three nonempty blocks. In those cases it also proves that at most four patterns of fractional parts occur at equality. The proof of evenness uses an elementary connectivity argument in the binary twelve-cube. The unrestricted problem remains open.
 
 ## Check the tables
 

@@ -6,6 +6,8 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
 
+**[All 21 partitions into three blocks](blocks/README.md)** · [Three-point certificate for 4+4+8](blocks/last/last.pdf) · [Earlier pair proof](blocks/blocks.pdf). With periods $2\mathbb Z^{16}$ and half steps by coordinate block, every partition into at most three blocks has the sharp bound of 4096 points. Equality forces all squared distances even. The last case uses an additional graph on the words and a check of 105 planes.
+
 **[Perfect forms for a fixed binary code](reflectcode/perfect/perfect.pdf)** · [Hypotheses and checks](reflectcode/perfect/README.md). Local minima are perfect and strictly eutactic on allowed contacts. The entire ambient metric need not be integral even at a global optimum. Two explicit codes have minimum ambient covolume one half using the lattice theorem, including one at $2013/2048$ of Barnes–Wall density.
 
 **[Ten short directions](reflectcode/ten/ten.pdf)** · [Proof and checks](reflectcode/ten/README.md). Ten antipodal pairs of squared length at most 2.0008 in a lattice without short triangles force covolume above 6.0281670014. This covers the remaining six-site case whenever one of its six slices has ten such pairs, in particular whenever the ambient lattice has at least 35 in total.
@@ -37,8 +39,6 @@ The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The t
 **[A strict gap for scalar Fourier comparisons at every fixed radius](uniqueness/fixed.pdf)** · [Scope and proof guide](uniqueness/README.md). Even the exact local pair counts of Barnes–Wall leave a positive gap when the comparison drops the tail by sign. The proof also gives a formal positive Fourier extension with larger mass at zero.
 
 **[An obstruction to sharpness of four-center tests](edge/barrier/barrier.pdf)** · [Equations, computations and replays](edge/README.md). Even with all harmonic degrees, the tested inequalities admit 1.347988 times a weighted reference count. A single rational array exceeds the reference for every nonzero choice of nonnegative weights on the first two shells.
-
-**[Sharp size for 20 partitions into three blocks](blocks/blocks.pdf)** · [Source and checks](blocks/README.md). With periods $2\mathbb Z^{16}$ and half steps by coordinate block, all triples of block sizes except $(4,4,8)$ have the sharp bound of 4096 points. Equality forces all squared distances even.
 
 **[An unrestricted bound of 0.022428351631302](flat/README.md)** · The weighted shared-neighbor count is at most 30 on both sides of a right angle. The [primary](flat/verify.log), [integer](flat/crosscheck.log) and radial checks passed. The volume bound at radius $\sqrt3$ is greater than 10.4925366418023 per center.
 

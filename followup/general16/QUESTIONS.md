@@ -2,7 +2,7 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 16:22 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 16:39 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
@@ -23,6 +23,8 @@ The [relative displacement theorem](roots/roots.pdf) needs labels, and the [pert
 **Fourier project.** The [gap theorem](gap/gap.pdf) answers the latest question. The [uniformity theorem](uniform/uniform.pdf) now gives a bounded list and an exact decision procedure. Return to paying for energy in the remaining intervals. One idea is to interpolate between physical and Fourier exclusions using a combination of the two modular kernels. Check the rates of decay before using any asymptotic sign condition.
 
 **Geometry project.** Try to lower the cost of the missing labeling step by recovering coordinates from contact patterns or by an inequality that does not require the labels. For arbitrary packings also seek an improvement to the four-point bound by detecting unrealizable stars. A different direction is an isolated result for an unrestricted number of translates of some family of period lattices.
+
+**Three-point grid tests.** The [exceptional partition](blocks/last/README.md) is now settled. How far can a three-point program followed by the singular plane argument be pushed? Try the larger grids via permutation symmetry, paying attention to the increase in orbit count. If larger cases stall, look for a local geometric analogue of the passage from few bad pairs to a dominant even subset.
 
 **Grid project.** The [sharp result of 40 under divisibility](slice/forty.pdf) blocks a proposed proof by slicing even for a very restricted distance set. Can the short triples in the full grid pay for the defect in the [finite Fourier bound](quarter/quarter.pdf)? Start with even parity and no pairs at squared grid distance ten. Watch whether excluding these severely affects the relaxation. If the effect is tiny, a larger semidefinite program of the same kind may have low priority.
 

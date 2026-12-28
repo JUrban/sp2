@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
 \usepackage[unicode,colorlinks]{hyperref}
@@ -13,7 +13,7 @@
 \fancyfoot[R]{\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength{\emergencystretch}{2em}
-\setlength{\parskip}{2pt}
+\setlength{\parskip}{1pt}
 \allowdisplaybreaks[1]
 \raggedbottom
 \newcommand{\R}{\mathbb R}
@@ -82,7 +82,9 @@ aligning the period deformation, then the density cannot increase,
 and equality requires a rigid motion. A local sum over the root
 neighbors of each vacant lattice site leaves an infinitesimal
 rotation undetected. A Fourier identity on the ambient lattice
-controls these rotations with a constant independent of the period.
+controls these rotations with a constant independent of the period. For arbitrary placements changing contact vectors by
+at most $1/10$ in fixed coordinates we also prove the upper density
+bound and rigidity in mean square at equality.
 \end{abstract}
 
 \section{Statement}
@@ -327,6 +329,327 @@ Average \eqref{endpoints} over these cross contacts, where
 $u$ is fixed. The first moment of $h$ is zero and the second
 is $|u|^2/4$, so $u=0$. This proves Theorem~\ref{main}.
 \qed
+\section{Placements with no periods}\label{arbitrary}
+
+We allow displacement fields that need not be bounded, even
+modulo an affine map. For a set $Y$ define upper number density
+using the limsup as $R\to\infty$ of the supremum over all balls
+of radius $R$ of the count divided by volume.
+
+\begin{theorem}\label{nonper}
+Suppose $X$ is a reference as in Section~1 and $F:X\to\R^{16}$
+satisfies
+\begin{align}
+  |F(q)-F(p)|&\ge2 &&(q\ne p),\nonumber\\
+  |F(q)-F(p)-(q-p)|&\le1/10 &&(|q-p|=2).
+                                                    \label{hyp}
+\end{align}
+Then the upper number density of $F(X)$ is at most $1/16$.
+There is no periodicity assumption on $F$.
+\end{theorem}
+
+A single overall orthogonal transformation can of course be
+applied to align the placements before \eqref{hyp}. The source
+labels and their contacts are important. This result gives no
+argument that a general competitor has such labels.
+
+\subsection{Directions in the references}
+
+We include the following details to establish the constant
+without requiring a further classification of contact sets.
+
+\begin{lemma}\label{width}
+For each unit vector $a$ some contact vector $v$ satisfies
+$|a\cdot v|\ge1$.
+\end{lemma}
+\begin{proof}
+First each site has 4320 contacts. In the $D_{16}^+$ case,
+32 are the signed double coordinate vectors and 2048 are in
+the opposite part, as in the equality argument. Each integral
+contact has 30 marks for a double coordinate vector and six
+for a vector with four unit entries, by counting roots $\alpha$
+with $\alpha\cdot v=2$. There are $480\cdot30$ marks out of
+each site, since every root neighbor is vacant. Thus the
+remaining count is $(480\cdot30-32\cdot30)/6=2240$.
+
+For $E_8\oplus E_8$, contacts within one factor have fourteen
+marks and mixed contacts have two. For the former count the
+types of a vector of squared length four in $E_8$ are, up to
+positions and signs,
+\[
+       (2,0^7),\quad (1^4,0^4),\quad (3/2,(1/2)^7).
+\]
+Counting integral and half-integral roots of product two gives
+$(14,0)$, $(6,8)$ and $(7,7)$ respectively. In the last case
+the half-root must mismatch one of the seven smaller entries,
+giving the required even parity of the root signs since the
+contact signs have odd parity of negatives. A mixed contact
+is a pair of roots, so either component gives a mark.
+At each root neighbor of a site the frame has eight axes in
+each factor. Thus fourteen outgoing marks there have both ends
+varying within a single factor and sixteen are mixed, giving
+$480(14/14+16/2)=4320$ contacts.
+
+At one site the contact set is antipodal. Inner products on
+different lines lie in $\{0,\pm1,\pm2\}$ by integrality and
+separation. The polynomial $t^2(t^2-1)(t^2-4)$ has coefficients
+\[
+           4/3,\quad 1020/11,\quad 2720/3,\quad 20672/11
+\]
+on the normalized Gegenbauer polynomials of degrees $0,2,4,6$
+in $t/4$, parameter seven. This follows by expansion, using
+$Z_0=1$, $Z_1(x)=x$ and
+$(j+14)Z_{j+1}(x)=(2j+14)xZ_j(x)-jZ_{j-1}(x)$.
+Each row sum of the polynomial on the contacts is twice its
+value at four, or $4320\cdot4/3$. Thus by the spherical harmonic
+addition formula all nonconstant even harmonic sums through
+degree six vanish. In particular the fourth and sixth moments
+of $a\cdot v$ have their spherical values, both $1/6$.
+This proves the claim.
+\end{proof}
+\subsection{Limits on cubes}
+
+Let $d=1/10$ for the rest of the proof.
+Consider cubes $Q_j$ of sides $L_j\to\infty$ in fixed orthogonal
+coordinates. Suppose for some matrix $A$ and translations $a_j$
+\begin{equation}\label{match}
+          \sup_{p\in X\cap Q_j}|F(p)-a_j-Ap|=o(L_j).
+\end{equation}
+We will prove
+\begin{equation}\label{jac}
+    \det A\ge1,\qquad
+    \det A=1 \ \Longrightarrow\ A\text{ is orthogonal}.
+\end{equation}
+
+Write $T=A-I$. By propagation along contact lines, for every
+contact vector $v$ we have $|Tv|\le d$. Indeed a translate of
+the contact by a period of $X$ starts within a bounded distance
+of the cube center. Sum the contact errors on a segment of
+$\lfloor L_j/8\rfloor$ steps and use \eqref{match} at its ends.
+Apply \Lem{width} to a right singular direction of $T$ of largest
+singular value. This gives $\norm T_\op\le d$. Factor
+$A=U(I+B)$ with $U$ orthogonal of determinant one, $B$ symmetric
+and $\norm B_\op\le d$, by the singular value bounds on $A$.
+
+Average over edges marked at vacancies inside $Q_j$ away from
+a boundary strip of width four. Choose the orientation of each
+edge by fixing one of $v,-v$ for each direction. Pass to a
+subsequence for the limiting averages in the following
+calculation, denoted again by $\EE$. All vector differences
+on contacts are bounded, and the frequencies of directions
+converge to their periodic values. On such edges put
+\[
+ e=F(q)-F(p)-v,\qquad
+ \xi=U^\Tt(e-Tv),\qquad u=Bv+\xi .
+\]
+Then $v+u=U^\Tt(F(q)-F(p))$, $|e|\le d$ and $|\xi|\le 2d$.
+In these averages
+\begin{equation}\label{avg}
+   \EE(e\mid v)=Tv,\quad \EE(\xi\mid v)=0,\quad
+          \EE(|\xi|^2\mid v)\le d^2,\qquad
+   \EE(v\cdot\xi)^2\ge\tfrac18\,\EE|\xi|^2 .
+\end{equation}
+
+Here are the boundary details for \eqref{avg}. On the infinite
+marked graph, the count for a given step $v$ into each site
+equals the count for this step out, by inversion. Sum the
+increments of $F(p)-a_j-Ap$ for this step inside the cube.
+Only $O(L_j^{15})$ boundary terms fail to cancel, each $o(L_j)$
+by \eqref{match}. This gives the first two identities. The third
+is the conditional variance bound since $|e|\le d$.
+For the last one multiply
+\[
+            w_j(p)=U^\Tt(F(p)-a_j-Ap)
+\]
+by a cutoff supported inside the cube, equal to one except in a
+strip of width $h_j=o(L_j)$, zero within distance four of the
+boundary and of Lipschitz constant $O(1/h_j)$. Choose $h_j$ tending
+to infinity and at least $\sup_{X\cap Q_j}|w_j|+10$.
+Increments of the product on contacts are uniformly bounded
+by the product rule and \eqref{hyp}. Apply \eqref{K} to this
+finitely supported field, by repeating it in a very large period.
+Only $o(L_j^{16})$ edge terms differ from the desired sums,
+at bounded cost per term. This gives \eqref{avg}.
+
+\subsection{Rotation in the comparison}
+
+A direct use of \eqref{endpoints} after rotation would lose
+precision, since $|u|$ can exceed $d$. Instead let
+$h=v\cdot u$ and
+\[
+           \ell=(|v+u|^2-4)/2=h+|u|^2/2 .
+\]
+Then $0\le\ell\le2d+d^2/2$ by \eqref{hyp}, and
+$\ell-|u|^2\le a=2d-d^2/2$. For the latter bound, use the
+upper bound on $\ell$ when $|u|\ge d$, and
+$2|u|-|u|^2/2$ otherwise. Consequently
+\begin{equation}\label{quad}
+           h^2=\ell(\ell-|u|^2)+|u|^4/4
+                    \le a\ell+|u|^4/4 .
+\end{equation}
+We claim that
+\begin{equation}\label{fourth}
+       \EE|u|^4\le d^2\left(18\EE|Bv|^2+8\EE|\xi|^2\right).
+\end{equation}
+Indeed, conditional on $v$, put $r=|Bv|/d\le2$ and
+$t=\EE(|\xi|^2\mid v)/d^2\le1$. The fourth moment divided by
+$d^4$ is at most $(2+r)^2(r^2+t)$ by the pointwise bound on
+$\xi$ and the mean square calculation in \eqref{avg}. This is
+at most $18r^2+8t$. It suffices to check $t=0,1$. At zero use
+$(2+r)^2\le16$, and at one the difference is
+$(2-r)(r^3+6r^2-r+2)\ge0$.
+Combining \eqref{avg}, \eqref{aff}, \eqref{quad} and
+\eqref{fourth}, with mixed terms zero by conditioning, gives
+\[
+  \frac a4 \Tr B
+    \ \ge\
+    \left(\frac4{15}-d-\frac{17d^2}4\right)\EE|Bv|^2
+       +\left(\frac18-d-\frac{7d^2}4\right)\EE|\xi|^2 .
+\]
+The two coefficients are $149/1200$ and $3/400$.
+Since $a=39/200$ and $\EE|Bv|^2=\norm B_\Fr^2/4$, we obtain
+\[
+       \log\det A\ge
+          \left(\frac{149}{234}-\frac7{12}\right)\norm B_\Fr^2
+                 +\frac{2}{13}\EE|\xi|^2 .
+\]
+Here we used the scalar logarithm estimate in \Lem{spectral}.
+This proves \eqref{jac}.
+
+\subsection{Passage to density}
+
+The contact graph of $X$ is connected, by the proof of equality
+in Theorem~\ref{main} including the cross contacts. We first
+give a large-scale bound for $G(p)=F(p)-p$.
+For any $p\in X$ and root $\alpha$, one can reach $p+2\alpha$
+in two contacts using the cross polytope at $p+\alpha$.
+In the $D_{16}^+$ case the roots include $\pm e_i\pm e_j$ in
+the standard coordinates. In the $E_8\oplus E_8$ case these
+steps are available within each block of eight. Thus from each
+point one can move by $\pm4 e_i$ in four contacts. In particular
+$4\Z^{16}$ consists of periods. For $p,q\in X$ rounding $q-p$
+coordinatewise to this period lattice leaves a bounded remainder,
+which takes only a bounded number of contacts by connectivity
+and periodicity. Hence
+\begin{equation}\label{coarse}
+        |G(q)-G(p)|\le d\big(|q-p|_1+C\big)
+                   \le 4d|q-p|+C'
+\end{equation}
+where $|\cdot|_1$ is the sum of absolute coordinates.
+
+Take any sequence of target balls of radii $R_j\to\infty$ meeting
+$F(X)$. Choose $p_j$ mapping into each ball. Center the source at
+$p_j$ and target at $F(p_j)$ and divide coordinates by $R_j$.
+By \eqref{coarse}, along a subsequence the rescaled placements
+converge uniformly on bounded sets of the rescaled sites to
+$H(x)=x+g(x)$ with $g$ Lipschitz of constant at most $4d$.
+Indeed the sites become uniformly dense, so one can pass to a
+limit on a countable dense set using nearest sites, then apply
+\eqref{coarse} on finite nets. Also take the rescaled target
+ball centers to converge to $y$.
+
+Since $4d<1$, $H$ is bi-Lipschitz onto its image. At every
+point of differentiability its derivative satisfies
+\eqref{jac}. To see this, take a rescaled cube centered at the
+point of side $\epsilon_j\to0$, tending to zero slowly enough
+that $\epsilon_j R_j\to\infty$ and the convergence error on a
+fixed neighborhood is $o(\epsilon_j)$. In original coordinates
+this gives \eqref{match} with $A$ the derivative.
+By Rademacher's theorem and the area formula, for any ball $B'$
+\[
+        \vol H^{-1}(B')
+          \le\int_{H^{-1}(B')}\det DH(x)\,dx
+          \le\vol B' .
+\]
+The rescaled preimages of the targets stay in a fixed bounded
+set by \eqref{coarse}, and eventually lie in
+$H^{-1}(\overline B_{1+\epsilon}(y))$ for each $\epsilon>0$.
+This set is compact and its boundary has measure zero, since
+the inverse is Lipschitz on the image and the target sphere is
+null. The number of rescaled sites in it divided by $R_j^{16}$
+converges to its volume divided by sixteen by periodicity of
+$X$. Letting $\epsilon\downarrow0$ proves Theorem~\ref{nonper}
+by taking a sequence attaining the upper density.
+\qed
+\section{Equality along a sequence of balls}
+
+\begin{cor}\label{stab}
+Under the hypotheses of Theorem~\ref{nonper}, let $B_j$ be balls
+of radii $R_j\to\infty$ and let $P_j=X\cap F^{-1}(B_j)$ satisfy
+$|P_j|/\vol B_j\to1/16$. Then
+\[
+  \min_{U\in SO(16)}
+    \frac1{|P_j|}\sum_{p\in P_j}\ 
+       \sum_{\substack{q\in X\\|q-p|=2}}
+             |F(q)-F(p)-U(q-p)|^2\ \longrightarrow\ 0 .
+\]
+\end{cor}
+
+\begin{proof}
+It suffices to find a further subsequence with the required limit
+in every subsequence. Use the convergence to $H$ and $y$ above.
+The map $H$ is onto, since solving $x=z-g(x)$ for fixed $z$ is
+a contraction problem. The preimage
+$V=H^{-1}(B_1^\circ(y))$ is connected, with null boundary.
+The rescaled source points over the targets differ from the
+rescaled sites in $V$ on $o(R_j^{16})$ sites, by the uniform
+convergence and periodicity, bounding the mismatch by the
+preimage of an arbitrarily thin spherical shell. Thus
+$\vol V=\vol B_1$.
+Equality in the area estimate gives $\det DH=1$ almost everywhere
+on $V$. By \eqref{jac} the derivative is orthogonal there.
+
+Consequently $H$ is a single rigid motion $x\mapsto Ux+c$ on $V$.
+Indeed the inverse is also locally Lipschitz with orthogonal
+derivative almost everywhere on the target ball, by the chain rule
+at differentiability points of both maps and preservation of null
+sets. Each map is $1$-Lipschitz on smaller balls by smoothing
+inside the domain and integrating the derivative along segments.
+Hence $H$ preserves distances locally. A distance-preserving map
+on a ball is determined by the images of an affine basis, and
+the local motions agree on overlaps. The bound on $T$ in the
+proof of \eqref{jac} gives $\norm{U-I}_\op\le1/10$.
+
+For every fixed closed cube in $V$ use the corresponding source
+cubes of sides proportional to $R_j$ in \eqref{match} with $A=U$.
+The bound at the end of the rotation calculation forces
+$\EE|\xi|^2=0$ on this cube, along every subsequence admitting
+the averages there. Here $|\xi|$ is precisely
+$|F(q)-F(p)-Uv|$. Approximate $V$ from within by a finite union of
+cubes of disjoint interiors. The omitted volume can be arbitrarily
+small, boundary strips in source coordinates cost $o(R_j^{16})$
+sites, and all errors are uniformly bounded. This proves the
+assertion for marked edges.
+
+For completeness, suppose that a positive fraction of sites
+over the targets have another contact with error at least
+$\epsilon>0$. By the marked-edge conclusion, for any fixed
+radius, all but $o(R_j^{16})$ sites have small marked errors
+through that radius. Here one may discard a strip of fixed
+width around the target sphere, by separation and
+\eqref{coarse}, and each bad edge is near only boundedly many
+sites. Take a sequence of sites witnessing the error with
+marked errors tending to zero in balls of radii tending to infinity.
+Translate source and target to center these sites. The centered
+source takes only finitely many values by periodicity. By
+\eqref{coarse} and passage to a subsequence on each finite patch,
+we obtain a limiting placement $F_*$ satisfying \eqref{hyp}
+with $F_*(p)-Up$ constant on each marked component, while the
+error at one contact persists.
+
+Only the two components of $D_{16}^+$ can cause this.
+After aligning by $U^\Tt$, their relative translation $u$ has
+length at most $1/10+2\norm{I-U}_\op\le3/10$ by a cross contact.
+The cross directions at a site are antipodal by inversion,
+and have second moment matrix $I/4$, as proved in Section~3.
+Thus some such $v$ satisfies $u\cdot v\le-|u|/2$.
+Separation $|u+v|\ge2$ implies $|u|=0$ or $|u|\ge1$.
+This contradicts the persistent error and proves the corollary.
+\end{proof}
+
+This conclusion controls the frequency of deviations in balls
+approaching equality. It does not assert that every individual
+contact in an arbitrary infinite placement must be exact.
 
 \begin{thebibliography}{9}
 \bibitem{mod} JUrban/sp2 research repository, \emph{A modular

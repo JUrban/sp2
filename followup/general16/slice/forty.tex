@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A sharp mixed slice bound in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}A MIXED SLICE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\EEight}{\mathcal E}
+\newcommand{\wtgt}{\operatorname{wt}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A sharp mixed slice bound in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 28 December 2026}
+\end{center}
+
+Write a word as $(i,x)$ in $(\Z/4\Z)\times\{0,1\}^{15}$. With $h$ the binary Hamming
+distance and $r$ the distance on a cycle of length four, put
+\[
+             s((i,x),(j,y))=r(i,j)^2+h(x,y).
+\]
+\begin{theorem}\label{main}
+If every pair of distinct words has $s\ge8$ and $4\mid s$, the largest possible size
+is \textbf{40}. Under the additional condition that the subset is a union of
+pairs $(0,x),(1,\bar x)$ and pairs $(2,y),(3,\bar y)$, with bars denoting
+complementation, the largest possible size is \textbf{32}.
+\end{theorem}
+
+The motivation is to bound the number of occupied sites in $(\Z/4\Z)^{16}$
+at minimum squared grid distance eight. This models packings of unit balls on
+the grid of step $1/\sqrt2$ with periods of four steps. Partitioning the last
+fifteen coordinates into adjacent pairs gives $2^{15}$ slices of the above form.
+The desired global bound of $2^{20}$ would follow from a local limit of 32.
+The example below prevents this approach even in the divisible case,
+where the global bound follows separately by finite Fourier analysis.
+
+\section{Changing coordinates and constructing forty words}
+
+Call $i$ the layer. In odd layers complement all fifteen bits. Adjoin a
+distinguished initial zero to every binary part, obtaining a length-sixteen
+word $u$. If $d$ is the Hamming distance between two such words, the exact
+rules for distinct sites are
+\begin{equation}\label{rule}
+\begin{array}{c|c|c}
+\text{layers}&s&\text{permitted }d\\\hline
+\text{same}&d&8,12\\
+\text{adjacent}&16-d&0,4,8\\
+\text{opposite}&4+d&4,8,12 .
+\end{array}
+\end{equation}
+
+For $b\in\{0,1\}$ and an even-weight seven-bit word $z$ take
+\[
+ u(b,z)=(0,b,\ z_1,z_1+b,\ z_2,z_2+b,\ldots,z_7,z_7+b),
+\]
+with binary addition. Distances between different values of $b$ are exactly
+eight, so the two choices can be used independently. Within a fixed $b$ the
+distance is twice that between the seven-bit words. Use the same table twice,
+with entries written as integers in binary, padding to seven bits.
+\[
+\begin{array}{c|rrrrr}
+ i&\multicolumn{5}{c}{z}\\\hline
+ 0&0&58&108&89&71\\
+ 1&92&105&53&114&10\\
+ 2&65&24&36&95&114\\
+ 3&66&20&43&108&113
+\end{array}
+\]
+Counting bits in the table gives 564, 196 and 20 unordered pairs at
+$s=8,12,16$ respectively, exhausting all $\binom{40}2$ pairs.
+For an example of size 32 with the additional pairing, take layers 0 and 1
+with the same sixteen $u$'s, the tables of all linear functions on $\F_2^4$
+ordered with the zero input first.
+\newpage
+
+\section{The reduction to two binary codes}
+
+Translate all $u$'s by any one of them using binary addition. The distinguished
+coordinate remains zero. By \eqref{rule} the resulting words have weights
+divisible by four and pairwise even intersections of supports. Thus they span
+a doubly even binary code, meaning that all weights are divisible by four.
+We include a counting proof of the small classification used here.
+
+\begin{lemma}\label{classes}
+Every doubly even binary code of length sixteen is contained, up to permuting
+coordinates, in one of the following two codes.
+\begin{enumerate}
+\item $\EEight\oplus\EEight$, where $\EEight$ consists of the value tables of
+the affine binary functions on $\F_2^3$.
+\item $\PP$, consisting of the words $(z_1,z_1,\ldots,z_8,z_8)$ for even
+$z$, together with their translates by $(0,1,\ldots,0,1)$.
+\end{enumerate}
+In length eight one can always use $\EEight$.
+\end{lemma}
+
+\begin{proof}
+Both displayed codes are doubly even of dimension eight, and $\EEight$ is
+doubly even of dimension four. In either length $n$, on the space of
+even-weight words modulo the all-ones word the function
+$q(x)=\wtgt(x)/2\bmod2$ is a well-defined quadratic form with nondegenerate
+polar form given by dot product. This space has dimension $2m=n-2$ and has
+a totally singular subspace of dimension $m$ by the examples.
+
+Here are the counting details. Given a nonzero singular vector $e$, choose $f$
+with polar product one with $e$, adding $e$ to $f$ if necessary to make $f$
+singular. Split off their hyperbolic plane. The complement identifies with
+$e^\perp/\langle e\rangle$ and still has a totally singular subspace of half its
+dimension, by projecting the part of the known subspace orthogonal to $e$.
+Induction shows that every totally singular subspace extends to one of
+dimension $m$ and that in suitable coordinates the form is $x\cdot y$ on
+$\F_2^m\oplus\F_2^m$. There are $(2^m-1)(2^{m-1}+1)$ nonzero singular
+vectors, by counting $y$ for each $x$. Counting incidences with maximal
+singular spaces gives their number
+\[
+           M_m=(2^{m-1}+1)M_{m-1},\qquad M_0=1 .
+\]
+Taking preimages gives all the maximal doubly even codes. In particular
+$M_3=30$ and $M_7=9\,845\,550$.
+
+The automorphism group of $\EEight$ is the affine group on eight points,
+of size $8\cdot7\cdot6\cdot4=1344$, since the three coordinate functions
+must go to affine functions. Thus $8!/1344=30$ labeled copies suffice.
+In the direct sum, the weight-four supports recover the two blocks as the
+components of the graph joining positions in a common such support.
+In $\PP$ this graph is connected, and the weight-four supports are
+exactly unions of two coordinate pairs. They recover the pairing by identical
+incidences. Any permutation of pairs is allowed, and the number of internal
+swaps must be even. Thus the two disjoint families account for
+\[
+    \frac{16!}{2\cdot1344^2}+\frac{16!}{2^7\cdot8!}
+       =5\,791\,500+4\,054\,050=M_7
+\]
+labeled codes, completing the proof.
+\end{proof}
+\newpage
+\section{Upper bounds}
+
+\paragraph{The direct sum.}
+Take the distinguished coordinate in the first block. The eight allowed first
+blocks have mutual distance four. Group the second blocks into eight
+complementary pairs $v,\bar v$. For one such pair, count occurrences of $v$
+in even layers together with occurrences of $\bar v$ in odd layers. Each
+layer contributes at most one by the same-layer rule. Two occurrences in
+opposite layers require distinct first blocks. But an occurrence on the other
+parity would require its first block to equal both of these, by the
+adjacent-layer rule. Thus the count is at most two. Interchanging $v,\bar v$
+gives a bound of four per pair, or 32 in total.
+
+\paragraph{The paired code.}
+Take the distinguished coordinate first in its pair. The allowed words then
+have exactly the form $u(b,z)$ of Section 1. Fix $b$. We have four sets
+$A,B,C,D$ of even seven-bit words, in cyclic order of the layers.
+Within a layer the distances are four or six, adjacent layers avoid distance
+six, and opposite layers are disjoint.
+
+We use a small matching observation. Every set of even seven-bit words at
+mutual distance four extends to such a set $H$ of size eight. Indeed,
+translate one word to zero, adjoin a zero coordinate, apply the length-eight
+part of Lemma~\ref{classes} to the span and use the eight words of
+$\EEight$ zero at the specified coordinate. Undo the translation. For the empty
+set just choose any such $H$. Each $x$ outside $H$ has a unique mate
+$\pi(x)\in H$ at distance six. In fact the seven distance-six neighbors
+of each $h\in H$ lie outside $H$ and are at pairwise distance two. The
+eight lists are disjoint and $8\cdot7=64-8$. Thus $\pi$ is injective on the
+exterior part of each layer.
+
+Rotate layers so $A$ has maximum size $m$. If $m\le5$ the total is at most
+20. Otherwise $A$ has at most one pair at distance six. To see this,
+translate such a pair to $0000000,1111110$. Every other word has weight
+four, with final bit one. Its other three ones form a triple among six
+positions. Two such triples meet in at most one position. If they were
+disjoint there would be no place for a third triple, contrary to $m\ge6$.
+Thus there is a subset of size at least $m-1$ at mutual distance four.
+Choose $H$ containing it, and put $t=|A\cap H|$.
+
+Count first $B,D$ inside $H$ and $C$ outside $H$. They total at most
+eight, since $B,D$ are disjoint and the mates of the exterior part of $C$
+avoid both. Now count $C$ inside $H$ and $B,D$ outside $H$. The former
+and the mates of the latter all avoid $A\cap H$. At a point occupied by
+$C$ neither kind of mate can occur, and otherwise each kind can occur
+at most once. This count is at most $2(8-t)$. Including $A$, the total is at most
+\[
+             m+8+2(8-t)\ \le\ 26-m\ \le\ 20 .
+\]
+
+With the prescribed pairing, $A=B$ and $C=D$ in the original order.
+Then $A$ has mutual distance four and extends to $H$. Members of $C$
+in $H$ avoid $A$, while the mates of those outside $H$ avoid both $A$ and
+$C$. Hence $|A|+|C|\le8$. Summing the respective bounds of 20 and 16 over
+both choices of $b$ proves Theorem~\ref{main}. \hfill$\square$
+\end{document}

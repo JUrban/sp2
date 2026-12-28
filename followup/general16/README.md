@@ -4,7 +4,7 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
-**[A 34-word slice on the four-step grid](slice/README.md)** · Two direct checks. This rules out a proposed maximum of 32 on a single mixed slice.
+**[A sharp 40-word mixed slice](slice/forty.pdf)** · [Source and checks](slice/README.md). With all squared grid lengths divisible by four the maximum is 40, dropping to 32 for prescribed complementary pairs. One slice can exceed the target mean by a quarter even in the divisible case.
 
 **[An unrestricted bound of 0.022431126838456](varying/README.md)** · [Edge-dependent widths](varying/criterion.md). The interval proof and two radial implementations have passed. A separate fixed-point replay is in progress. The finite volume bound is greater than 10.4912405805197 per point.
 

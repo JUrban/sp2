@@ -1,6 +1,10 @@
 # Can we count one mixed slice at a time?
 
-## Forty words, even with all squared lengths divisible by four
+## A sharp capacity of 40 with all squared lengths divisible by four
+
+[Proof in three pages](forty.pdf) · [Source](forty.tex)
+
+The proof uses the classification of doubly even binary codes of length sixteen and includes an elementary counting proof of the required classification. The maximum drops to 32 if every word occurs with its prescribed complementary partner as in the second construction below. The divisibility condition is used in both upper bounds. The general size question for one slice remains open here.
 
 [Construction and check](forty.py) · [Output](forty.log) · [Second calculation](forty_cross.py) · [Output](forty_cross.log)
 

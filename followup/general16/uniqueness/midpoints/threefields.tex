@@ -1,0 +1,347 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A strict Fourier gap for centers and two midpoint sets},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MARKED MIDPOINTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\cc}{\mathbf c}
+\newcommand{\HHH}{\widehat K}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries Centers and two sets of midpoints\par}
+\medskip
+{\sffamily\color{leaf}\large A strict gap for matrix Fourier comparisons with a fixed cutoff\par}
+\bigskip
+
+\noindent
+When one scalar comparison cannot be sharp, one can add a second
+point measure. For example, put auxiliary masses at the midpoints
+of short edges, and use the Fourier transform of a matrix of radial
+functions. The following obstruction applies to such a proposal in
+dimension sixteen. We allow two auxiliary measures with separate
+couplings for the two shortest shells.
+
+Let $L$ be the Barnes--Wall lattice at minimum distance two,
+of covolume sixteen. Mark the centers as type zero. Mark midpoints
+of all unordered pairs in $L$ at distance $2$ as type one, and at
+distance $\sqrt6$ as type two. For $i=0,1,2$ let $P_i$ contain one
+representative of each type $i$ site modulo $L$. In particular
+$P_0=\{0\}$. Their sizes form the vector $\dd=(1,2160,30720)^\top$.
+
+Take a real symmetric $3\times3$ matrix $K(x)$ of continuous
+integrable radial functions on $\R^{16}$ with
+\[
+  \HHH(\xi)\succeq 0,\qquad
+  \dd^\top\HHH(0)\dd>0,\qquad
+  K_{ij}(x)\le0\quad(|x|\ge R,\ \text{all }i,j).
+\]
+Use the entrywise transform with phase $-2\pi\mathrm i x\cdot\xi$.
+The tail sign is also entrywise.
+
+\begin{theorem}\label{main}
+For every finite $R>0$ the infimum over these $K$ satisfies
+\[
+ \inf_K
+ \frac{\displaystyle
+ \sum_{i,j=0}^2\sum_{a\in P_i,\ b\in P_j}
+       \sum_{\substack{x\in L\\|x+a-b|<R}}
+                          K_{ij}(x+a-b)}
+      {\dd^\top\HHH(0)\dd}
+                      >\frac1{16}.
+\]
+\end{theorem}
+
+This uses the exact local interactions on the reference example.
+It bounds the power of any proof which estimates these interactions
+for arbitrary packings and drops the remaining ones by sign.
+The ratio measures number density. Multiply by $\pi^8/8!$ for
+the occupied volume fraction. The proof uses the analytic uniqueness
+theorem in the companion note \cite{fixed}. It does not impose a
+restriction on how many local geometric inequalities one may use
+to bound the displayed numerator.
+
+\newpage
+\section{Midpoints in the affine code model}
+
+Index the coordinates by $\F_2^4$ and let $C$ be the space of
+binary words obtained by evaluating affine functions. Let $\HH$
+be the set of its thirty affine hyperplanes, namely the supports
+of its words of weight eight. Use
+\[
+  L=\{y/\sqrt2:\ y\in\Z^{16},\ y\bmod2\in C,\ 
+                              \textstyle\sum_i y_i\equiv0\pmod4\}.
+\]
+Write $S,T$ for its shells of squared lengths four and six. Before
+division by $\sqrt2$, the possible vectors are as follows.
+\begin{itemize}
+\item In $S$, either there are two signed entries $2$, or there
+are eight signed entries $1$ on a hyperplane, with an even number
+negative.
+\item In $T$ there are eight signed entries $1$ on a hyperplane,
+with an odd number negative, and one signed entry $2$ outside it.
+\end{itemize}
+Indeed the squared lengths before division are eight and twelve.
+For empty binary support the squared length after division must be
+a multiple of four by the sum condition. A hyperplane support
+consumes eight units before division and the only possible further
+cost is a single square four. Hence
+\[
+ |S|=4\binom{16}{2}+30\cdot128=4320,\qquad
+ |T|=30\cdot128\cdot16=61440.
+\]
+For each shell take one from each opposite pair and divide by two
+to get $P_1,P_2$. These representatives give all the required
+midpoints. There are no coincidences of sites among or within
+the three sets modulo $L$. A coincidence between midpoints for
+distinct lines $x,y$ would imply both $(x+y)/2,(x-y)/2$ belong
+to $L$ and are nonzero. Their squared lengths add to at most six,
+whereas they would add to at least eight. Half of a shell vector
+is too short to belong to $L$. This proves the claimed sizes.
+
+\begin{lemma}\label{phys}
+Within type zero the difference set represents all sufficiently
+large even squared lengths. Within each of types one and two it
+represents all sufficiently large integer squared lengths.
+\end{lemma}
+\begin{proof}
+Every type gives differences in $L$ by keeping the same representative.
+Every even squared length at least four occurs already in $L$
+with two specified coordinates zero. For $4m$, use twice a
+four-square representation of $2m$ before division by $\sqrt2$.
+For $4m+2$ use eight signs on a hyperplane avoiding both specified
+coordinates, and twice a four-square representation of $2m-1$
+on remaining coordinates. Flip one sign to enforce the sum rule if
+necessary.
+
+For two specified positions $i,j$ take the contact
+$v=\sqrt2(e_i-e_j)$. In each of $S,T$ two vectors can have
+difference $v$. Use an entry $2$ at $i$ or $j$ and the same other
+entries in the list above. The corresponding midpoint difference is
+$v/2$, of squared length one. Add a lattice vector with zeros at
+$i,j$ to get all sufficiently large odd squared lengths.
+\end{proof}
+
+\newpage
+\section{Equal frequencies with different character sums}
+
+For $\xi\in L^*$ put
+\[
+    \cc_i(\xi)=\sum_{a\in P_i}e^{2\pi\mathrm i a\cdot\xi}.
+\]
+These sums are real because twice each representative belongs to
+$L$. They are independent of sign choices and of representatives.
+
+\begin{lemma}\label{freq}
+At every odd squared length $n\ge3$ there exists a vector of $L^*$
+with character column $(1,0,0)^\top$. At every even squared length
+$n\ge6$ the character columns span $\R^3$.
+\end{lemma}
+\begin{proof}
+Use $\xi=z/\sqrt2$ with integral $z$. The set $A$ of odd positions
+of $z$ is to have even size and sum zero as a subset of $\F_2^4$.
+This makes its incidence word orthogonal to $C$, so $\xi\in L^*$.
+Put $k=|A|$. The signed pairs of entries $2$ contribute
+$(16-2k)^2-16$ to $\cc_1$. Indeed the contribution of the pair
+$i,j$ is $2(-1)^{z_i+z_j}$ after dividing the full shell sum by two.
+
+A hyperplane $H$ contributes only if $H\cap A=\varnothing$ or
+$H\subseteq A$. Otherwise flip one odd and one even position in
+$H$ to reverse the summand without changing the parity of the
+sign pattern. In the two surviving cases put
+$\tau_H=(-1)^{\sum_{i\in H}z_i/2}$ and let $p_H$ be zero in
+the disjoint case and one in the contained case. The contributions
+to $(\cc_1,\cc_2)$ are
+\[
+          \left(64\tau_H,\quad
+          128\tau_H(-1)^{p_H}\sum_{i\notin H}(-1)^{z_i}\right).
+\]
+In fact the phase for an unscaled shell vector $y$ is
+$\exp(\pi\mathrm i\, y\cdot z/2)$. The odd sign patterns in $T$
+supply the factor $(-1)^{p_H}$ and the extra position contributes
+its own parity.
+
+Identify coordinate positions with the binary representations of
+$0,\ldots,15$. In each construction the unspecified entries of
+$z$ are zero.
+
+\paragraph{Odd $n$.}
+Use ones at $A=\{1,2,3,4,8,12\}$ and twice a four-square
+representation of $(n-3)/2$ elsewhere. The binary sum is zero.
+The six positions span the affine space, since they are the
+nonzero points of two complementary planes and their affine span
+includes zero. No hyperplane is disjoint from them. The signed
+pairs contribute zero.
+
+\paragraph{Even $n$, first column.}
+Put $m=(n-4)/2$. Use ones at
+$A=\{0,1,2,3,4,5,12,13\}$ and twice a four-square representation
+of $m$ elsewhere. This set has binary sum zero and spans the affine
+space. Thus no hyperplane survives and the column is $(1,-16,0)^\top$.
+\newpage
+\paragraph{Even $n$, second column.}
+Put ones on the two-space $A=\{0,1,2,3\}$. In the three other
+parallel planes put twice four-square representations with squared
+norms before doubling given by
+\[
+  (p,0,0)\ \text{if $p$ is even},\qquad
+  (p-2,1,1)\ \text{if $p$ is odd},\qquad p=(n-2)/2.
+\]
+Here $p\ge2$ and the three integers have the same parity. A
+hyperplane disjoint from $A$ consists of two of these three planes.
+All three choices occur. Each $\tau_H$ is one, since the parity
+of a coordinate sum agrees with that of the squared norm. Moreover
+the complement has four odd and four even positions. This gives
+$\cc_1=48+3\cdot64=240$ and $\cc_2=0$.
+
+\paragraph{Even $n$, third column.}
+Take $A=\{0,\ldots,7\}$, put ones on it, flipping a single sign
+if $m$ is odd, and put twice a four-square representation of $m$
+on its complement. Exactly $A$ and its complement survive, both
+with $\tau_H=(-1)^m$. The third column is
+$(1,-16+128(-1)^m,-2048(-1)^m)^\top$. Each construction has
+$|z|^2=2n$. The three columns are independent.
+\end{proof}
+
+\section{Proof of strict separation}
+
+First suppose all entries are Schwartz functions. Put $N(K)$
+equal to the numerator in Theorem~\ref{main} and
+$D(K)=\dd^\top\HHH(0)\dd$. Applying Poisson to the shifted
+sums and separating zero in frequency gives
+\begin{equation}\label{difference}
+\begin{split}
+ N(K)-\frac{D(K)}{16}
+  &=\frac1{16}\sum_{0\ne v\in L^*}
+                \cc(v)^\top\HHH(v)\cc(v)\\
+  &\quad+\sum_{i,j}\sum_{a\in P_i,\ b\in P_j}
+        \sum_{\substack{x\in L\\|x+a-b|\ge R}} -K_{ij}(x+a-b).
+\end{split}
+\end{equation}
+All terms on the right are nonnegative. Assume the quotient tends
+to $1/16$ along a sequence $K^{(l)}$. Suppress the superscript
+in the following uniform bounds. Normalize $\tr K(0)=1$, possible
+since it equals the integral of the nonnegative trace of $\HHH$,
+which is a nonzero continuous function.
+
+Every entry of $\HHH$ has $L^1$ norm at most one by matrix
+positivity, so $|K_{ij}|\le1$. For the diagonal terms,
+$0\le\HHH_{ii}(0)\le |B_R|$ by the physical tail sign.
+This implies $|\HHH_{ij}(0)|\le |B_R|$ and hence
+$\|K_{ij}\|_1\le 3|B_R|$ since the integral of the positive
+part is at most $|B_R|$. Thus $D(K)$ stays bounded, and the
+left side of \eqref{difference} tends to zero.
+
+\newpage
+As in \cite[Sections 3 and 6]{fixed}, bounded $L^1$ norms on both
+sides give compactness on annuli. Take a subsequence converging
+locally uniformly off zero on both sides to a continuous integrable
+Fourier pair of matrices $F,\widehat F$, with convergence at
+zero left open. The argument is entrywise. Integrate first in
+angle in the Fourier integral. At radius $r>0$ the derivative
+of the angular average is bounded by $C/r$, independently of
+the input radius, by integration by parts. Fatou gives integrability
+and convergence against Schwartz functions identifies the transform.
+Continuous versions have radial derivatives away from zero.
+
+All terms on the right of \eqref{difference} individually tend to
+zero. By Lemma~\ref{phys}, $F_{00}$ vanishes on all sufficiently
+large even squared lengths, and $F_{11},F_{22}$ on all sufficiently
+large integer squared lengths. On the other side positivity gives
+\[
+                     \widehat F(v)\cc(v)=0
+                   \qquad(0\ne v\in L^*).
+\]
+Since the entries are radial, Lemma~\ref{freq} makes the whole
+Fourier matrix zero at every even squared frequency at least six.
+At odd squared frequencies at least three, its first column is zero.
+All the stated diagonal zeros sufficiently far out are double zeros
+by the signs.
+
+Theorem~4 of \cite{fixed} says that an integrable radial Fourier
+pair in dimension sixteen vanishes identically if it has double
+zeros at all sufficiently large even squared lengths on one side
+and all sufficiently large integer squared lengths on the other.
+Apply it to $F_{00}$ and then to $\widehat F_{11},\widehat F_{22}$
+with the roles reversed. Matrix positivity makes $\widehat F=0$,
+hence $F=0$.
+
+But $0\le\HHH_{ii}(0)\le\int_{B_R}|K_{ii}|$ tends to zero, so
+$D(K)\to0$. All nonzero arguments in the finite sum $N(K)$
+contribute a quantity tending to zero. At argument zero, the sites
+are distinct modulo $L$, and the contribution is
+\[
+       K_{00}(0)+2160 K_{11}(0)+30720 K_{22}(0)
+                           \ \ge\ \tr K(0)=1.
+\]
+This contradicts \eqref{difference} and proves strict separation
+for Schwartz matrices. The same infimum holds for continuous
+integrable entries. Dilate each entry by $1+\delta$, convolve
+with a common nonnegative smooth radial bump of integral one
+supported on $B_{\delta R/2}$ with nonnegative transform, and
+multiply by a common Gaussian $e^{-\pi\delta|x|^2}$. These
+operations preserve matrix Fourier positivity and the tail signs
+for $0<\delta<1$. They give the required approximation as in
+Corollary~6 of \cite{fixed}. This proves Theorem~\ref{main}.
+
+\begin{thebibliography}{1}
+\bibitem{fixed}
+\emph{A strict gap at every fixed radius},
+companion research draft, \code{../fixed.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,6 @@
 """Two integer inequalities for 1+3+5+7 and the counts in the projection argument."""
 
-import json, sys
+import json
 from itertools import product
 from pathlib import Path
 from math import comb
@@ -23,11 +23,11 @@ def char(k, j, d):
 
 
 def evaluate(V, row):
+    w, x, y, t = row
     return sum(
         z * char(1, a, w) * char(3, b, x) * char(5, c, y) * char(7, d, t)
         for (a, b, c, d), z in zip(types, V)
         if z
-        for w, x, y, t in [row]
     )
 
 
@@ -63,7 +63,7 @@ def projection():
         print(mask, "kept", keep, "required", need, "excluded sphere positions", holes)
         assert holes == (1 if mask == 15 else 4)
     for y in range(1, 196):
-        assert (21 * y) ** 2 < 400 * 256 * y
+        assert (20 * y) ** 2 < 361 * 256 * y
     print("All checks passed.")
 
 

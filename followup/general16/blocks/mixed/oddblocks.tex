@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Puncturing four odd blocks in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FOUR ODD BLOCKS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries Puncturing four odd blocks\par}
+\medskip
+{\sffamily\color{leaf}\large Two integer inequalities and a deficit in the Hamming bound\par}
+\bigskip
+
+Consider a packing of unit balls with periods $2\Z^{16}$. Split the
+coordinates into four blocks of lengths $1,3,5,7$ in that order. Suppose that
+within each block all entries of a center are integers or all are half-odd-integers,
+after a common translation. These choices may vary independently at each
+center. Call the pattern of choices its \emph{sector}.
+
+\begin{theorem}\label{main}
+There are at most $4096$ centers modulo $2\Z^{16}$ and the packing density
+is at most $\pi^8/(16\cdot8!)$. Both bounds are sharp. At equality, after
+one common translation, the fractional parts agree throughout each of
+two larger blocks, obtained by either grouping
+\[
+             (1+3,\ 5+7)\quad\text{or}\quad(1+7,\ 3+5).
+\]
+All squared distances in the packing are then even.
+\end{theorem}
+
+We prove the grouping directly, using two short lists of nonnegative
+integers and elementary counting. The assertion about evenness then
+uses the two-block theorem in \emph{Half steps in coordinate blocks}
+[1]. No lattice assumption or classification of codes is required.
+
+\section{The eight complementary pairs of sectors}
+
+A word represents a center modulo the periods. Each block of length
+$k$ consists of a bit $b_k$ specifying the sector and a binary string
+of length $k$, representing the entries of the string plus $b_k/2$.
+The least squared distance between lifts of two words is the sum of
+the following block costs. For equal sector bits the cost is the
+Hamming distance $r$ in the strings. For different bits it is $k/4$,
+and we assign the symbol $r=k+1$. We require cost at least four
+for each pair of distinct words. All other squared distances differ
+from this minimum by even integers.
+
+Identify sectors with binary masks $b_1+2b_3+4b_5+8b_7$ and use
+exclusive or for addition. Translating by a half in a block flips
+its sector bit, with a possible complementation of its strings.
+Write $[v]$ for the image of $v$ in $H=\F_2^4/\langle 15\rangle$, and
+put $a=[3]$, $b=[6]$, $c=a+b=[5]$. Work with a code of size $M=4096$.
+Count unordered pairs of words with sector difference in $H$ equal to
+$a$ or $b$ by $A$ or $B$, respectively. Let $D$ count the other
+nonzero differences in $H$. Our aim is to prove $D=0$, since
+the differences $a$ and $b$ cannot then both occur.
+
+\begin{lemma}\label{pair}
+The pair counts satisfy $20D\le A$ and $20D\le B$.
+\end{lemma}
+
+\begin{proof}
+For block length $k$ use the functions
+\[
+ K_{k,0}=1,\qquad K_{k,k+1}(r)=1-2\ones_{\{r=k+1\}},\qquad
+ K_{k,j}(r)=
+ \begin{cases}
+ \displaystyle\sum_{i=0}^j(-1)^i\binom ri\binom{k-r}{j-i}&r\le k,\\
+ 0&r=k+1
+ \end{cases}
+\]
+where the last formula applies for $1\le j\le k$. Each gives a
+positive semidefinite matrix on block letters. The last formula is
+the sum of products of Walsh signs on $j$ string positions, multiplied
+by the indicator of equal sectors. Equivalently, take separate copies
+of each sign function supported on the two sectors. The first two
+matrices are products of constant or sector signs.
+
+Take the product over the four blocks and sum with coefficients $Y_j\ge0$
+over all $945$ multi-indices $j$. Denote the resulting function of the
+four symbols by $F$. Its sum over ordered pairs, including the diagonal,
+is at least $M^2Y_0$ by the contribution of the constant product.
+Set $\tau=20$ on the differences counted by $D$, $\tau=-1$ on those
+counted by $A$ for the first test or by $B$ for the second, and
+$\tau=0$ elsewhere. For an integer $h>0$ put
+\[
+ e=\max_{\text{cost}\ge4}(F+h\tau),\qquad
+ R=M\big(F(0)-MY_0+(M-1)e\big).
+\]
+Summing yields $2h(20D-A)\le R$ in the first case, and the same
+inequality with $B$ in the second.
+
+\begin{center}\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Test & $F(0)-MY_0$ & $h$ & $e$ & $R$ \\
+\midrule
+$A$ &78286&27069073401719&924114&15500595675136\\
+$B$ &43301&24319046543525&202171&3391215804416\\
+\bottomrule
+\end{tabular}
+\end{center}
+For both rows $Y_0=10^{15}$. The attached \code{direct0.json} and
+\code{direct1.json} give the coefficients in lexicographic order
+($0\le j_k\le k+1$), followed by $h$. The table is a finite integer
+calculation. Reproduction instructions appear at the end. In each
+case $R<h$, which suffices by integrality.
+\end{proof}
+\section{Concentration}
+
+Assume $D>0$. We first show $AB\le M^2D$. Inside each coset of
+$\langle a,b\rangle$ write $p,q,r,s$ for the occupancies in order
+$0,a,b,c$ from a representative, with sum $N$. The product of its
+two contributions is
+\[
+ (pq+rs)(pr+qs)=(p^2+s^2)qr+(q^2+r^2)ps\le N^2(qr+ps).
+\]
+Here $qr+ps$ counts pairs of difference $c$. The cross terms from
+the two cosets are at most $2(N_1N_2)^2\le M^2N_1N_2$,
+and all $N_1N_2$ pairs across the cosets contribute to $D$.
+This proves the claim. By \Lem{pair} we have $A,B\le M^2/20$,
+$D\le M^2/400$. For the eight class counts $n_i$ we obtain
+\[
+ n=\max_i n_i\ge\sum_i n_i^2/M
+      =M-2(A+B+D)/M\ge 159M/200.
+\]
+Translate a largest class to $[0]$. Let $x,y$ be the counts in
+$a,b$ and let $r=M-n-x-y$ count all remaining words. Then
+\[
+ D\ge nr+xy,\qquad A\le nx+yr+r^2/4,\qquad B\le ny+xr+r^2/4.
+\]
+Indeed, addition of $a$ or $b$ pairs the classes in a matching.
+Among the $r$ remaining words each matching contributes at most
+$r^2/4$ pairs, by splitting its edges into two sides.
+Since $\max(x,y)+r/4<n$, the two bounds in \Lem{pair} imply
+\[
+              19nr+20xy\le n\min(x,y).
+\]
+If $x$ or $y$ vanishes then $r=0$ and $D=0$, a contradiction.
+Thus $20y\le n\le M-y$ and
+\begin{equation}\label{upper}
+ 1\le y\le195,\qquad
+ d=M-(n+x)=y+r\le20y/19.
+\end{equation}
+The number $d$ is the deficit in sectors $0,3,15,12$. To rule
+this out we count uncovered positions after deleting a coordinate.
+
+\section{Two punctured codes}
+
+Form one binary code from the sectors $(0,3)$, another from
+$(15,12)$. In each pair the first four coordinates are called
+internal and the remaining twelve the tail. Within one sector
+Hamming distances are at least four. Across the two sectors of
+a pair the internal block contributes one unit of squared distance
+and the tail Hamming distance must be at least three. In each
+sector delete any one internal bit. The resulting code for each
+pair has length fifteen and minimum Hamming distance at least three,
+even when the deleted coordinate is chosen separately in each
+sector. Thus closed Hamming balls of radius one about its words are
+disjoint. Call the uncovered positions holes. There are exactly
+\begin{equation}\label{total}
+         2\cdot 2^{15} - 16(n+x)=16d
+\end{equation}
+holes in the two cubes together.
+
+For a fixed tail $t$ in one cube, let $N_t$ count the words with
+tail $t$. The number of holes there is
+\begin{equation}\label{count}
+              8-4N_t-\sum_{\dist(t',t)=1}N_{t'}.
+\end{equation}
+This count is independent of which bits were deleted. Moreover,
+at a given tail only one of the two sectors can cover any positions,
+since every contributing word has tail within Hamming distance one
+of $t$. We may consequently bound the count separately for each
+tail, choosing a convenient deletion for whichever sector can
+cover positions there. No simultaneous choice is required.
+Write $Z$ for the words in sector $6$ and use subscripts for their
+strings of the indicated lengths. Put
+\[
+ p=\#\{z_7:z\in Z\},\qquad
+ n(u)=\#\{z_3:z\in Z,\ z_5=u\},\qquad
+ q=\sum_{u\in\{0,1\}^5}\min(2,n(u)).
+\]
+For each fixed pair of strings $(z_5,z_7)$ there are at most two
+possible internal words. If there are two, they must be antipodes
+in the four-cube and have distinct three-bit strings. Hence
+$y_6=|Z|\le pq$.
+
+\begin{lemma}\label{holes}
+In the first cube at a tail $(u,v)$ with $v\in\{z_7:z\in Z\}$ there
+are at least four holes. In the second cube at each tail $(u,v)$
+there are at least $\min(2,n(u))$ holes.
+\end{lemma}
+
+\begin{proof}
+Compare $z\in Z$ to a word of the indicated sector. The unchanged
+blocks must have the minimum Hamming distance in the third column,
+obtained by subtracting the changed block costs from four and
+rounding up. In each row puncture in the changed internal block.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Sector & Unchanged lengths & Required & Match in tail & Holes forced by $z$\\
+\midrule
+$0$  & $1,7$ & $2$ & $v=z_7$ & $4$\\
+$3$  & $3,7$ & $3$ & $v=z_7$ & $4$\\
+$15$ & $3,5$ & $2$ & $u=z_5$ & $1$\\
+$12$ & $1,5$ & $2$ & $u=z_5$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, in the second row, all three-bit positions within
+distance one of $z_3$ are excluded from coverage at this tail.
+A covering word would be at distance at most two on the unchanged
+blocks, by the triangle inequality. This gives four holes. In the
+first and fourth rows all four positions matching $z_1$ are
+excluded. In the third row the position $z_3$ is excluded, so at
+least $n(u)$ distinct holes are forced by all the words with $z_5=u$.
+Apply \eqref{count} with whichever sector contributes coverage.
+The same lower bounds hold if neither sector contributes.
+\end{proof}
+
+Define $p',q',y_9$ in the same manner for sector $9$. Flipping all
+sector bits interchanges the cubes, exchanges sectors $6,9$, and
+preserves the relevant string counts. Thus $y_9\le p'q'$ and
+\Lem{holes} applies with the cubes interchanged. We have
+$y=y_6+y_9$.
+
+\section{Combining the deficits}
+
+Write $P=p+q$, $Q=p'+q'$. By itself sector $6$ forces $4\cdot32p$
+holes in the first cube and $128q$ in the second. Likewise sector
+$9$ forces at least $128Q$ holes in total. Hence $8P,8Q\le d$.
+To combine the two estimates at a fixed tail take the maximum.
+In the first cube the loss compared with their sum is at most
+$pq'$ in total. Indeed it is at most the second requirement
+$\min(2,n'(u))$ on the $p$ choices of $v$ where the first is
+positive, and zero otherwise. In the other cube the loss is at most
+$p'q$. By \eqref{total},
+\[
+ d\ge 8(P+Q)-(pq'+p'q)/16\ge8(P+Q)-PQ/16 .
+\]
+By \eqref{upper}, $P,Q\le26$, on which rectangle the last expression
+increases in each argument. Substitute $P\ge2\sqrt{y_6}$,
+$Q\ge2\sqrt{y_9}$ to obtain
+\[
+          d\ge16(\sqrt{y_6}+\sqrt{y_9})-\tfrac14\sqrt{y_6y_9}
+            \ge 16\sqrt y.
+\]
+For the last inequality use
+\[
+ \sqrt{y_6}+\sqrt{y_9}-\sqrt y
+   =\frac{2\sqrt{y_6y_9}}{\sqrt{y_6}+\sqrt{y_9}+\sqrt y},
+ \qquad 3\sqrt{195}<128.
+\]
+This contradicts \eqref{upper}, since $20y/19<16\sqrt y$ for
+$1\le y\le195$. Thus $D=0$.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+After translating one occupied sector to zero the only possible
+sets of sectors are subsets of $\{0,3,12,15\}$ or $\{0,6,9,15\}$.
+Indeed any two words in the competing classes $a$ and $b$ would
+contribute to $D$. This proves the claimed grouping. It also
+applies to any larger code by considering subsets of size $4096$
+containing a fixed word and any two others. The two-block result
+[1] gives evenness and the size bound. The cell volume is $2^{16}$.
+For sharpness take the binary code with check columns $(1,v)$
+for all $v\in\F_2^4$ in each of sectors $0,15$. Each copy has size
+$2048$ and minimum distance four, and across the sectors the cost
+is four.
+\end{proof}
+
+\paragraph{Reproduction.}
+Run \code{python -ISB tilt.py} in \code{blocks/mixed}. It checks
+the two coefficient lists by the displayed binomial formula, and
+the local and final integer comparisons. A second calculation
+using actual Walsh signs is in \code{pairaudit.py}. The sector
+argument uses no floating-point computation.
+
+\smallskip
+\noindent [1] \emph{Half steps in coordinate blocks}, Theorem 1,
+companion draft, \code{blocks/blocks.pdf}.
+
+\end{document}

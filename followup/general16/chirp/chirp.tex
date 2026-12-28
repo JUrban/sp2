@@ -1,0 +1,529 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={From spectral shells to periodic packings},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SPECTRAL SHELLS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spar}{\mathcal S}
+\newcommand{\om}{\omega}
+\newcommand{\TT}{\R/\Z}
+\newcommand{\tb}{\mathrm{tb}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\ah}{\widehat\mu}
+\newcommand{\ch}{\mathcal U}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} From spectral shells to periodic packings}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+Let $X$ be a separated set in Euclidean space and $\mu$ its
+counting measure. Suppose every limit of $|\xi|^2\bmod 1$ along
+$\xi\in\supp\widehat\mu$ going to infinity is zero. Then the
+distribution $\widehat\mu$ is a translation bounded measure, and
+$|\xi|^2$ is integral at every point of its support. In dimension
+sixteen, with separation two, this forces periodicity at every
+density and the sharp Barnes--Wall upper density.
+The measure assertion holds more generally whenever the limit
+set misses some translate of itself. We obtain it by interpolating
+squared magnitudes of free Schr\"odinger evolutions of the
+smoothed measure. At each nonzero time a correlation estimate
+controls the Fourier transform, and at time zero we recover the
+atoms. The argument for exact shells in dimension sixteen requires
+no structure theorem for idempotent measures.
+\end{abstract}
+
+\section{An exclusion at infinity}
+
+Use $\widehat f(\xi)=\int f(x)e^{-2\pi i x\cdot\xi}\,dx$.
+A complex Radon measure $\nu$ on $\R^d$ is translation bounded if
+$\norm{\nu}_{\tb}=\sup_x|\nu|(B_1(x))<\infty$.
+For any translation bounded $\mu$ and $a>0$, set
+\[
+  E_a(\mu)=\bigcap_{R>0}\overline{
+       \{a|\xi|^2\bmod1:\xi\in\supp\widehat\mu,\ |\xi|\ge R\}}
+          \quad\subseteq\TT .
+\]
+The support is distributional. Even a distribution supported on
+a sphere need not be a measure.
+
+\begin{theorem}\label{general}
+If $E=E_a(\mu)$ satisfies $E-E\ne\TT$ for some $a>0$, then
+\[
+        \widehat{\sigma}\text{ is a translation bounded measure},
+   \qquad \sigma=\sum_{p\in\R^d}|\mu(\{p\})|^2\delta_p .
+\]
+Only atoms contribute to this sum. In particular for the
+counting measure of a separated set we have $\sigma=\mu$.
+\end{theorem}
+
+For example, the difference condition holds if $E$ is finite, or
+if $E$ is contained in an arc of length strictly less than $1/2$.
+The theorem also applies when that condition is checked after
+enlarging $E$ to a closed neighborhood with the same property.
+
+\begin{theorem}\label{sets}
+Let $X$ be a nonempty separated set in $\R^d$ and
+$\mu=\sum_{p\in X}\delta_p$. Suppose $E=E_a(\mu)$ satisfies the
+difference condition of Theorem~\ref{general}. Then $X$ is a finite
+disjoint union of translates of full-rank lattices, possibly
+different. Furthermore
+\begin{equation}\label{all}
+     a|\xi|^2\bmod1\in E\qquad(\xi\in\supp\widehat\mu).
+\end{equation}
+The set of residues in \eqref{all} is finite and rational.
+\end{theorem}
+
+\begin{cor}\label{sixteen}
+Suppose $d=16$ and $X$ has separation at least two. If
+$\dist(|\xi|^2,\Z)\to0$ as $\xi\in\supp\widehat\mu$ goes to
+infinity, then $X$ is periodic and all its squared distances
+are even. Its number density $\rho$ satisfies
+\[
+     \frac1{256}\le \rho\le\frac1{16},\qquad
+     8192\rho\in\Z .
+\]
+In particular the occupied fraction of the unit balls is at most
+$\pi^8/(16\cdot 8!)$. At every site the number of contacts is
+$224+65536\rho$.
+\end{cor}
+
+There is also a fixed $\delta>0$ such that
+$\limsup\dist(|\xi|^2,\Z)\le\delta$ at infinity suffices for the
+same upper bound and the classification at equality. These are
+conditional results. General sphere packing in dimension sixteen
+remains open.
+\section{Recovering time zero}
+
+Let $\phi\in C^\infty_c(\R^d)$ be real with $\int|\phi|^2=1$,
+$\phi_\e=\e^{-d}\phi(\cdot/\e)$, $0<\e\le1$. Define
+\[
+  \widehat{\ch_t f}(\xi)=e^{-\pi i t|\xi|^2}\widehat f(\xi),\qquad
+  f_{\e,t}=\ch_t(\phi_\e*\mu),\qquad
+  P_{\e,t}=\e^d|f_{\e,t}|^2 .
+\]
+The multiplier acts on tempered distributions. For fixed $\e,t$
+the function $f_{\e,t}$ is smooth and bounded, since it is the
+convolution of a Schwartz function with $\mu$.
+
+\begin{lemma}\label{timezero}
+As $\e\to0$, $P_{\e,0}\to\sigma$ in $\spar'(\R^d)$.
+\end{lemma}
+\begin{proof}
+Against a Schwartz test $v$, the integral is
+\[
+ \iint\left(\int v(p+\e z)\phi(z)
+          \overline{\phi(z+(p-q)/\e)}\,dz\right)
+                   d\mu(p)\,d\bar\mu(q).
+\]
+The inner expression is bounded by
+$C_v(1+|p|)^{-d-1}\mathbf1_{\{|p-q|\le C\}}$
+by compact support, integrable against the product of total
+variations. Its limit is $v(p)\mathbf1_{\{p=q\}}$.
+\end{proof}
+
+\begin{lemma}\label{corr}
+Fix $t_0>0$. For $|t|\ge t_0$ there is a measure $M_{\e,t}$
+with
+\[
+  \norm{M_{\e,t}}_{\tb}\le C(1+|t|)^d,\qquad
+  \left|\ip{\widehat P_{\e,t}-M_{\e,t}}{v}\right|
+          \le C_v\e(1+|t|)^d
+            \quad(v\in\spar(\R^d)).
+\]
+Constants may depend on $t_0,\phi,d,\norm\mu_{\tb}$.
+\end{lemma}
+
+\begin{proof}
+The inverse transform of $e^{-\pi i t|\xi|^2}$ is
+$c_t e^{\pi i |x|^2/t}$, with $|c_t|=|t|^{-d/2}$, by Gaussian
+regularization. Thus
+\begin{align*}
+ f_{\e,t}(x)&=c_t e^{\pi i |x|^2/t}
+      \int e^{\pi i |p|^2/t}e^{-2\pi i x\cdot p/t}
+                          A(x,p)\,d\mu(p),\\
+ A(x,p)&=\int\phi(z)
+       e^{\pi i \e^2|z|^2/t-2\pi i \e(x-p)\cdot z/t}\,dz .
+\end{align*}
+Here we convolve the chirp with $\phi_\e$ first. The resulting
+Schwartz function allows the outer integration. Replace $A(x,p)$
+by $B(p)=\widehat\phi(-\e p/t)$ and write
+$d\nu(p)=e^{\pi i |p|^2/t} B(p)\,d\mu(p)$. Our measure is
+\begin{equation}\label{measure}
+ M_{\e,t}=(\e/|t|)^d
+       \iint\delta_{(q-p)/t}\,d\nu(p)\,d\bar\nu(q).
+\end{equation}
+This is the Fourier transform of the scaled squared modulus after
+replacement. The two estimates
+\begin{align}
+  (\e/|t|)^d \int(1+|\e p/t|)^{-N}\,d|\mu|(p)&\le C_N,
+       \label{first}\\
+   \sup_y\int(1+|(q-y)/t|)^{-N}\,d|\mu|(q)&\le C_N(1+|t|)^d
+       \label{second}
+\end{align}
+hold for $N>d$ by covering balls with unit balls and summing
+dyadic annuli. They give the variation estimate, since $B$ has
+rapid decay in $\e p/t$, and a test of a unit ball centered at
+$u$ restricts $q$ to $B_{|t|}(p+tu)$.
+
+For any fixed finite range of orders $\alpha$ we have
+\begin{align*}
+ |\partial_x^\alpha(A(x,p)-B(p))|
+       &\le C_N\e(1+|x|)^{N+1}(1+|\e p/t|)^{-N},\\
+ |\partial_x^\alpha A(x,p)|+|B(p)|&\le C_N .
+\end{align*}
+Indeed take the Fourier transform in $z$ of
+$\phi(z)e^{\pi i \e^2|z|^2/t}$, a bounded family in Schwartz
+space differing from $\phi$ before transformation by $O(\e^2)$
+in all Schwartz seminorms. Changing the argument by $\e x/t$
+costs the stated bound by the mean value theorem. Each positive
+order derivative in $x$ supplies a factor $\e/t$.
+The same reasoning bounds $A$ itself by a polynomial in $|x|$
+times $(1+|\e p/t|)^{-N}$, justifying the test integrations by
+absolute convergence.
+
+Test the difference against $v$ in frequency space, hence against
+$\widehat v$ in physical space. In the expression for each pair
+$p,q$ integrate by parts in $x$ against
+$e^{2\pi i x\cdot(q-p)/t}$. The amplitude difference
+$A(x,p)\overline{A(x,q)}-B(p)\overline{B(q)}$ splits into
+two terms, each with a difference in one factor. Using the
+preceding bounds and rapid decay of $\widehat v$ gives a bound
+for the inner integral of
+\[
+ C_v\e(1+|(q-p)/t|)^{-N}
+    \left((1+|\e p/t|)^{-N}+(1+|\e q/t|)^{-N}\right)
+\]
+for a fixed even $N>d$. Apply \eqref{first} and \eqref{second},
+including the prefactor in \eqref{measure}. This proves the
+error bound.
+\end{proof}
+\section{Interpolation in time}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+Choose a closed neighborhood $F$ of $E$ in the circle so
+$F-F$ still misses an open interval. This is possible by
+compactness, also allowing $E$ empty. Choose a smooth function $b$
+supported in this interval with integral one, and write
+\[
+           b(u)=\sum_{n\in\Z} b_n e^{-2\pi i n u},
+                     \qquad b_0=1 .
+\]
+The coefficients decrease faster than any power.
+
+Split $\widehat\mu=\widehat\mu_l+\widehat\mu_h$ by a smooth cutoff
+at low frequencies, with $\widehat\mu_l$ compactly supported and
+$a|\xi|^2\bmod1\in F$ on $\supp\widehat\mu_h$. This uses the
+definition of $E$ and compactness of the circle. Use $f^l,f^h$
+and $P^l,P^h$ for the functions formed from the two parts.
+For each $\e,x$, with $t_n=2an$, we have
+\begin{equation}\label{interp}
+  \sum_{n\in\Z} b_n P^h_{\e,t_n}(x)=0 .
+\end{equation}
+Indeed after inserting the frequency representation of $f^h$
+and its conjugate, the tensor product of the two distributions
+is tested against
+\[
+  \e^d e^{2\pi i x\cdot(\xi-\eta)}
+       \widehat\phi(\e\xi)\overline{\widehat\phi(\e\eta)}
+       b\big(a(|\xi|^2-|\eta|^2)\big).
+\]
+The test vanishes on a neighborhood of the product support,
+and compact truncations converge in Schwartz space. The Fourier
+series converges there after multiplication by the displayed
+factors, since derivatives cost only powers of $n$ and polynomial
+weights in the two variables. This proves \eqref{interp}.
+
+We can replace $P^h$ by $P$ in \eqref{interp} at cost
+$o(1)$ in tempered distributions. The low part $f^l_{\e,t}$
+is bounded by $C(1+|t|+|x|)^k$ uniformly for $0<\e\le1$ by
+finite order on its compact frequency support. Against any
+nonnegative Schwartz weight, $P^l_{\e,t}$ thus has integral
+$O(\e^d(1+|t|)^{2k})$. Against the same weight $P_{\e,t_n}$
+has integral $O((1+|n|)^d)$ by Lemmas~\ref{timezero}
+and~\ref{corr}. Cauchy--Schwarz handles the mixed term, and
+$|b_n|$ absorbs every power of $|n|$. Here one can majorize
+the absolute value of any fixed Schwartz test by a nonnegative
+Schwartz function, using smooth cutoffs of consecutive annuli.
+
+Taking Fourier transforms, separating $n=0$, and applying both
+lemmas now gives
+\[
+          \widehat\sigma=
+             \lim_{\e\to0}\left(-\sum_{n\ne0}b_n M_{\e,t_n}\right)
+              \qquad\text{in }\spar' .
+\]
+The estimates are summable with bounds independent of $\e$.
+This limit is a measure with uniformly bounded variation on
+unit balls, by testing inside any such ball with the supremum
+norm bound.
+\end{proof}
+
+\paragraph{Finite residue case.}
+If the entire spectrum has $a|\xi|^2\bmod1$ in a finite set,
+the interpolation can instead use finitely many times.
+Take a polynomial with constant coefficient one vanishing to
+sufficient order at every
+$e^{-2\pi i(u-v)}$ for residues $u,v$ in that set, and evaluate
+it at $e^{-2\pi i a(|\xi|^2-|\eta|^2)}$. Its order of vanishing
+can be taken larger than the order of the tensor product
+distribution. To justify the last step locally, multiply the
+test by smooth cutoffs to width $h$ about those residues in the
+difference variable. The cutoffs equal one on a neighborhood of
+the support and their derivatives cost $O(h^{-1})$ per order.
+The test then tends to zero through the required order, giving
+\eqref{interp} with no low-frequency part.
+\section{Removing the exceptions at bounded frequencies}
+
+\begin{proof}[Proof of Theorem~\ref{sets}]
+Theorem~\ref{general} gives
+$|\widehat\mu|(B_R(0))=O((1+R)^d)$. We use the discrete
+coset theorem of Kolountzakis in the form of \cite[Theorem~4]{fav}
+in dimensions $d>1$, and the Meyer theorem in
+\cite[Theorem~1]{fav} for $d=1$. The hypotheses hold since
+$\mu$ is tempered with discrete support and every mass is one.
+It follows that $X$ is a finite union of discrete cosets with
+finitely many smaller-dimensional discrete cosets removed from
+each. By inclusion-exclusion $\mu$ is a finite integer combination
+of counting measures of translated lattices of ranks $0$ to $d$.
+Indeed a nonempty intersection of cosets is a translate of the
+intersection of their subgroups.
+
+\paragraph{Lower ranks.}
+By Poisson summation on the linear span of a rank $k$ lattice,
+the transformed term is carried on a locally finite family of
+parallel affine planes of dimension $d-k$. Its density there is
+a constant times the exponential for translation, relative to
+Euclidean measure on each plane. Combine densities on identical
+planes. If any positive-dimensional plane has nonzero density
+as an analytic function, choose one of largest dimension.
+On this plane, at arbitrarily large radii, there are relatively
+open patches where $a|\xi|^2\bmod1$ lies outside $F$ from the
+preceding proof. Indeed along a ray in the plane the quadratic
+takes every sufficiently large value. A smaller open patch
+can be chosen avoiding the remaining noncoincident planes by
+local finiteness and maximal dimension. There the density
+must vanish, contradicting analyticity. Thus the lower ranks
+cancel and Fourier inversion leaves only full-rank terms.
+
+Group commensurable lattices together, replacing each group by
+distinct translates of the common finite-index intersection
+with nonzero integer weights. Each such translate has points
+in none of the other translates, since intersections across
+groups lie in finitely many proper affine subspaces.
+Consequently all the weights are one and no intersections are
+possible. Write the result as
+\[
+  X=\coprod_j\coprod_{p\in P_j}(p+L_j),\qquad
+  \widehat\mu=\sum_j\sum_{v\in L_j^*}
+          \frac{A_j(v)}{\cov L_j}\,\delta_v,\qquad
+  A_j(v)=\sum_{p\in P_j}e^{-2\pi i p\cdot v}.
+\]
+The dual lattices for distinct groups are also pairwise
+incommensurable.
+
+\paragraph{Rationality.}
+Choose $v\in L_j^*$ outside the real spans of all the
+$L_j^*\cap L_i^*$ for $i\ne j$, and take $v\ne0$. All nonzero
+multiples of $v$ avoid the other groups. We claim
+$q=a|v|^2$ is rational. Otherwise one can take arbitrarily large
+positive integers $k$ with all $kp\cdot v\bmod1$ for $p\in P_j$
+close to zero and $k^2 q\bmod1$ in a fixed open interval
+disjoint from $F$. This would give $A_j(kv)\ne0$ at forbidden
+frequencies.
+
+To justify simultaneous approximation here, write $\alpha$ for
+the vector of $p\cdot v$ and take $H$ to be the compact group
+closure of $\Z\alpha$ on its torus. The pairs $(k\alpha,k^2q)$
+are equidistributed for Haar measure on $H\times(\R/\Z)$.
+Indeed for a character with zero last coefficient this follows
+by a geometric sum, and for nonzero last coefficient it follows
+from the irrational quadratic leading coefficient. In detail the
+mean of the latter exponential tends to zero by first replacing
+it by the average of its first $h$ shifts, changing the mean by
+$o(1)$ for fixed $h$. By Cauchy--Schwarz the squared limiting
+upper modulus is at most $1/h$, since each cross term has
+irrational linear coefficient and mean zero. Let $h\to\infty$.
+Approximation by trigonometric polynomials gives the assertion.
+
+Every $w\in L_j^*$ has $a|w|^2\in\Q$ as well, by applying the
+preceding claim to $w+kv$ for three distinct integers $k$
+outside a finite exceptional set and interpolating the quadratic.
+In a fixed lattice basis these rational squared values and
+polarization give a common denominator for the whole group.
+There are finitely many groups.
+
+\paragraph{Recurrence.}
+If $\xi\ne0$ is in $\supp\widehat\mu$, consider $k\xi$ with
+$k\equiv1$ modulo a common denominator as above. Enlarge the
+modulus by factors so membership in each $L_j^*$ is unchanged.
+This is possible since $\{k\in\Z:k\xi\in L_j^*\}$ is a subgroup
+of $\Z$. There are arbitrarily large such $k$ with every
+$(k-1)p\cdot\xi\bmod1$ as close as desired to zero by
+simultaneous approximation. The combined coefficient then stays
+nonzero, and the residue of $a|k\xi|^2$ equals that of
+$a|\xi|^2$. This proves \eqref{all} away from zero. The residue
+zero also occurs arbitrarily far out by taking multiples of
+a generic $v$ as above with $k$ divisible by the denominator
+and all phases close to one. This proves \eqref{all} everywhere.
+\end{proof}
+\section{Application in dimension sixteen}
+
+Here $d=16$ and $X$ has separation at least two. We prove
+Corollary~\ref{sixteen} as well as a one-sided variant.
+
+\begin{prop}\label{signed}
+The conclusions of Corollary~\ref{sixteen} also hold if
+$E_{1/2}(\mu)\subseteq[0,1/2]\bmod1$ and
+$E_{1/2}(\mu)-E_{1/2}(\mu)\ne\TT$.
+\end{prop}
+
+Use the real radial Schwartz function $K$ of \cite[Section~2]{vis},
+with
+\begin{align*}
+ &K(0)=0,\qquad K(x)\ge0\qquad (|x|\ge2),\\
+ &K(x)=0\ \Longleftrightarrow\ |x|^2\in 2\Z
+                                     \qquad(|x|\ge2),\\
+ &\widehat K(\xi)=-\sin(\pi|\xi|^2)W(|\xi|^2),
+                                  \qquad W(s)>0\quad(s\ge0).
+\end{align*}
+
+\begin{proof}[Proof of Corollary~\ref{sixteen} and Proposition~\ref{signed}]
+Theorem~\ref{sets} with $a=1$ gives integer squared frequencies
+under the hypothesis of Corollary~\ref{sixteen}. For the special
+case where all squared frequencies are known to be integers at
+the start, one needs just Theorem~\ref{general}, without any
+coset theorem. In both cases $\widehat K\widehat\mu=0$ since
+$\widehat\mu$ is a measure.
+
+Under the hypothesis of Proposition~\ref{signed}, apply
+Theorem~\ref{sets} with $a=1/2$. Every squared frequency is in
+$\bigcup_{j\ge0}[2j,2j+1]$. Write $c(\xi)$ for the combined
+mass at $\xi$ in $\widehat\mu$. The sum
+\[
+             (K*\mu)(x)=\sum_\xi \widehat K(\xi)c(\xi)
+                                    e^{2\pi i x\cdot \xi}
+\]
+converges absolutely and uniformly by translation boundedness.
+The mean over growing balls of
+$e^{2\pi i x\cdot \xi}\,d\mu(x)$, divided by ball volume, tends
+to $\overline{c(\xi)}$. This follows on each translated lattice
+by counting for dual frequencies and by translating the balls
+by a fixed lattice vector with nontrivial phase for all others.
+Thus
+\[
+     0\le\lim_{R\to\infty}
+        \frac1{\vol B_R}\int_{B_R}(K*\mu)\,d\mu
+       =\sum_\xi \widehat K(\xi)|c(\xi)|^2\le0 .
+\]
+The lower bound uses the pointwise sign on all center pairs.
+Each summand vanishes, proving $\widehat K\widehat\mu=0$
+also in this case.
+
+Consequently $K*\mu=0$ pointwise and every squared distance in
+$X$ is even. For clarity we recall the common-period argument
+from \cite{vis}. Translate to $0\in X$, take $Y=X/\sqrt2$ and
+let $\mu_Y$ be its counting measure. The squared norms in $Y$
+are integers, and the transformed measure is supported at even
+squared lengths. If $T$ multiplies by $e^{\pi i|x|^2}$ and
+$\mathcal F$ denotes the Fourier transform, then
+\[
+       T\mathcal F T=\mathcal F^{-1}T^{-1}\mathcal F
+\]
+in dimension sixteen by the Gaussian transform. Hence
+$\mathcal F(T\mu_Y)=T^{-1}\mu_Y=T\mu_Y$. The group $D=\Z Y$
+is discrete in its span, since all doubled pairings are integral.
+Every vector pairing integrally with $D$ gives a period of
+$\mathcal F(T\mu_Y)$, hence of $Y$. The span must be full since
+otherwise a line of periods would contradict separation.
+Thus $X$ is periodic.
+
+The contact identity and density bounds now follow from
+\cite[Theorem~1]{vis}, and the integrality of $8192\rho$ from
+\cite[Theorem~1]{models}. The asserted fixed tolerance version
+after Corollary~\ref{sixteen} follows from
+Theorem~\ref{sets} with $a=1$ and
+\cite[Corollary~2]{aperture}. Take $\delta<1/4$ at most
+the tolerance there, so all squared frequencies satisfy the
+same tolerance by \eqref{all}, and the origin is isolated in the
+spectrum by the finite union of dual lattices.
+\end{proof}
+
+The proof rules out the exceptional regions of volume $O(R^{14})$
+left in \cite{models} for exact integer spectral support. It does
+not prove Theorem~\ref{sets} for an entire closed semicircle.
+In that case the difference set fills the circle, so the gap
+used in \eqref{interp} is unavailable.
+
+\begin{thebibliography}{9}
+\bibitem{fav}
+S.~Yu. Favorov, \emph{Some properties of measures with discrete
+support}, Mat.\ Stud.\ 46 (2016), 189--195,
+\href{https://matstud.org.ua/texts/2016/46_2/189-195.pdf}{publisher PDF}.
+\bibitem{vis}JUrban/sp2 research repository,
+\emph{A spectral condition for sharp sphere packing in dimension
+sixteen}, research draft, \code{followup/general16/visible}.
+\bibitem{models}JUrban/sp2 research repository,
+\emph{Periodic models for integer spectral support in dimension
+sixteen}, research draft, \code{followup/general16/shells}.
+\bibitem{aperture}JUrban/sp2 research repository,
+\emph{A local density bound from a finite spectral exclusion in
+dimension sixteen}, research draft, \code{followup/general16/aperture}.
+\end{thebibliography}
+\end{document}
+

@@ -82,7 +82,7 @@ set. The square root is optimal. We prove a bipartite form allowing
 arbitrary additive labels at each point. Combined with a previous
 conditional stability bound in dimension sixteen, this gives a lower
 bound quadratic in the excess number of centers for the number of
-violations of an explicit type. A positive fixed density excess forces
+pairs in specified distance intervals, up to a boundary error. A positive fixed density excess forces
 a positive fraction of all pairs to violate the test.
 \end{abstract}
 
@@ -120,7 +120,7 @@ For $\epsilon>0$ let $M_\epsilon(A)$ count pairs $x,y\in A$ with
 
 \begin{theorem}\label{pack}
 There are constants $0<\epsilon<1$ and $\kappa,C>0$ such that
-every packing $X\subset\R^{16}$ with separation two and every ball
+every packing $X\subset\R^{16}$ with separation at least two and every ball
 $B=B_R(z)$, $R\ge1$, satisfy, for $A=X\cap B$,
 \begin{equation}\label{density}
   16\#A+\kappa\int_B b_X\le\vol(B)+C R^{15}+C\sqrt{M_\epsilon(A)} .
@@ -131,7 +131,7 @@ In particular the sharp density bound $\pi^8/(16\cdot8!)$ holds
 if the fraction of violations tends to zero on balls witnessing upper
 density. If the number density exceeds $1/16$ by a fixed positive
 amount in arbitrarily large balls, then a positive fraction of all
-pairs violate \eqref{intervals} there, even at distances comparable
+pairs satisfy \eqref{intervals} there, even at distances comparable
 to the ball radius. The constants are existential. We do not exclude
 the possibility of such an excess.
 
@@ -268,3 +268,227 @@ $|\ph([p,z])-1|\le4\eta\le1/2$ on $D$. Comparing the phases on $W$
 to the phase at one fixed member of $W$ gives Fourier sum of modulus
 at least $|W|/2$. Apply the second moment identity.
 \end{proof}
+\section{From individual coefficients to a common partition}
+
+Choose a real trigonometric polynomial
+$P(t)=\sum_{1\le|n|\le N} c_n\ph(nt)$, of mean zero and at least one
+on $J$. Such a polynomial exists by uniform approximation with Fej\'er
+means of a continuous mean-zero function larger than two on $J$, using
+the open complement. Set
+\[
+  \rho=\frac1{2(1+\|P\|_\infty)},\qquad
+  \alpha=\frac1{2\sum |c_n|}.
+\]
+For $W\subset B$ nonempty write
+\[
+ f_{W,n}(p)=|W|^{-1}\sum_{y\in W} \ph(nb(y)-[p,y]).
+\]
+Whenever $x$ has at most $\rho |W|$ violations in $W$, averaging
+$P(T(x,y))$ over $W$ gives at least $1/2$. Consequently
+\begin{equation}\label{high}
+          |f_{W,n}(nx)|\ge\alpha
+                  \quad\text{for some }1\le n\le N,
+\end{equation}
+using conjugates for negative frequencies. The same holds with the
+sides interchanged, exchanging the labels.
+
+\begin{lemma}\label{extract}
+If $\delta\le\rho/2$, there is $W\subset B$ with
+$|W|\ge c_0 |B|$ and $|W-W|\le K_0|W|$, with constants depending
+only on $J,K,d$. The same holds for $A$.
+\end{lemma}
+
+\begin{proof}
+At least half the columns have violation degree at most $\rho |A|$.
+Applying \eqref{high} in the opposite direction with test set $A$
+gives a set $B_0$ of $m\ge |B|/(2N)$ columns with a common $n$.
+Rotate the corresponding sums by unit scalars so they are positive.
+Cauchy--Schwarz on the average over $A$ of their sum, followed by
+expansion of the squared modulus, gives
+\[
+   \alpha^2 m^2\le
+   \sum_{y,y'\in B_0}\left|\frac1{|A|}
+                        \sum_{x\in A}\ph([x,n(y-y')])\right|.
+\]
+The common label factor cancels. At least $\alpha^2m^2/2$ terms
+have modulus at least $\alpha^2/2$. The differences for these pairs
+number at most
+\[
+        4 n^d |G|/(\alpha^4 |A|)=O(m),
+\]
+by the second moment and the kernel bound. Apply Lemma~\ref{paths}.
+\end{proof}
+
+\begin{lemma}\label{cover}
+Let $W\subset B$ have $|W|\ge c_0|B|$ and $|W-W|\le K_0|W|$.
+Let $A_1\subset A$ be any set for which every $x\in A_1$ satisfies
+\eqref{high} with test set $W$. Then
+\begin{enumerate}
+\item $|A_1-A_1|\le C |A|$.
+\item For every $t>0$, $A_1$ can be partitioned into at most $C_t$
+classes in each of which
+\[
+            \ttn{T(x,y)-T(x',y)}< t\qquad(y\in W)
+\]
+for every two $x,x'$ in that class.
+\end{enumerate}
+Constants may also depend on $c_0,K_0,J,K,d$.
+\end{lemma}
+
+\begin{proof}
+Take $0<\eta<\min(1/8,\alpha/(2N),t/4)$ and $P_0=P(W,\eta)$.
+For $x\in A_1$ choose $n$ in \eqref{high}. For each $p\in P_0$,
+\[
+                 |f_{W,n}(n(x+p))|\ge\alpha/2 .
+\]
+Indeed the extra phase differs from a constant unit scalar by at most
+$n\eta$ on $W$. The union $A_1+P_0$ thus has size at most
+$\sum_{n=1}^N 4n^d|G|/(\alpha^2 |W|)$ by the second moment.
+Lemma~\ref{polar} implies that a maximal collection of disjoint
+translates $x+P_0$ for $x\in A_1$ has bounded size. Hence $A_1$ lies
+in a bounded number of translates of $2P_0$, by symmetry.
+For the first conclusion take $\eta$ fixed independently of $t$,
+for instance using $t=1$. The differences then lie in boundedly
+many translates of $4P_0$, each of size at most
+$4|G|/|W|\le 4K|A|/c_0$.
+
+For the second, partition by a covering translate and subdivide by
+short arcs of length below $t/2$ for $T(x,y_0)$ at some fixed
+$y_0\in W$. For two members $x,x'$ of one class,
+$x-x'\in4P_0$. Thus $|\ph([x-x',y-y_0])-1|\le4\eta$ for all $y\in W$.
+Since $\ttn{u}\le |\ph(u)-1|/4$, the triangle inequality gives
+the desired bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Let $c_0\le1$ be as in Lemma~\ref{extract}. Choose
+$\lambda=\rho c_0/2$. If $\delta>\lambda/2$, delete everything,
+at a constant cost in units of $\sqrt\delta$. Otherwise, remove
+vertices with violation degree greater than $\lambda$ times the size
+of the opposite side, measured before deletion. Write $A_1,B_1$ for
+the surviving sets, of relative sizes at least $1-\delta/\lambda\ge1/2$.
+
+Use Lemma~\ref{extract} on the original sets. Against the resulting
+$W\subset B$, every member of $A_1$ has at most $\rho |W|$ violations,
+so satisfies \eqref{high}. The first conclusion of Lemma~\ref{cover}
+gives $|A_1-A_1|\le 2C|A_1|$. Interchanging sides gives
+$|B_1-B_1|\le 2C|B_1|$.
+
+Apply Lemma~\ref{cover} a second time with $W=B_1$, using the new
+constants. All members of $A_1$ still satisfy \eqref{high} against
+$B_1$ since $2\lambda\le\rho$. We get a bounded partition with row
+variation below $s/3$ on \emph{all} surviving columns. Interchanging
+sides gives a bounded partition with column variation below $s/3$
+on all surviving rows. Delete every class of size at most
+$\sqrt\delta$ times the original size of its side. A surviving pair
+at distance at least $s$ from $J$ would force its whole rectangle
+of classes outside $J$, accounting for more than $\delta|A||B|$
+violations. This is impossible. The total relative cost on each side
+is at most $\delta/\lambda+C_{s/3}\sqrt\delta$.
+\end{proof}
+\section{Rounding and consequences}
+
+\begin{proof}[Proof of Theorem~\ref{euclid}]
+The case $J=\Tor$ is immediate. Otherwise choose $\xi>0$ with
+$3\xi<s$ such that the closed $\xi$-neighborhood $J'$ of $J$ is
+proper. Put
+\[
+  L=\lceil H R^2\rceil,\qquad h=\sqrt{q/(2L)},\qquad
+  G=(\Z/L\Z)^d
+\]
+with a sufficiently large constant $H$ depending only on the fixed
+parameters. For each point $x$ take a nearest integer vector $p_x$
+to $x/h$. We have
+\[
+  |hp_x-x|\le h\sqrt d/2,\qquad
+  \left||hp_x-hp_y|^2-|x-y|^2\right|
+               \le h\sqrt d(4R+h\sqrt d).
+\]
+Choose $H$ so that $h\sqrt d<r$, $2R+h\sqrt d<hL$, and the last
+upper bound is less than $q\xi$. These choices work uniformly for
+$R\ge1$ since $hR\le\sqrt{q/(2H)}$ and $hL\ge R\sqrt{qH/2}$.
+Then $p_x\bmod L$ is injective within each set by separation and
+the bound on the diameter. Write $A,B$ for the images of $X,Y$.
+Use labels
+\[
+  a(p_x)=|p_x|^2/(2L)+u(x),\qquad
+  b(p_y)=|p_y|^2/(2L)+v(y)
+\]
+modulo one using the chosen integer lifts. These give
+$\ttn{T(p_x,p_y)-D(x,y)}<\xi$. The finite
+test with $J'$ therefore has at most $M$ violations. Also
+$|G|\le(H+1)^d R^{2d}\le (H+1)^d |A||B|/c^2$.
+
+Apply Theorem~\ref{finite} with $J'$ and tolerance $\xi$. Then
+$\dist(D(x,y),J)<3\xi<s$ on the retained sets. Each deletion count
+is at most a constant times $\sqrt M$ since $|A|/|B|$ and its
+reciprocal are bounded by the hypotheses and disjoint balls of
+radius $r/2$.
+\end{proof}
+
+\subsection{The square root can be necessary}
+
+Take $d=1$, $q=4$, $J=[0,1/2]\bmod1$, zero labels and $0<s<7/50$.
+For integers $1\le k\le n/3$ take one point in each position
+\[
+  10i+u_i,\qquad 1\le i\le n,\qquad
+  u_i\in\{0,\,4/5,\,-4/5\}
+\]
+using each nonzero displacement $k$ times. These sets have
+separation above two and lie in $B_{11n}$. The residues for equal
+displacements are zero, those for one zero and one nonzero are
+$4/25$, and those for opposite nonzero displacements are $16/25$.
+Thus $M=2k^2$ for the single-set problem. At least $k$ points
+must be removed to achieve the tolerance. Taking $k$ growing with
+$k/n\to0$ already gives this example. This concerns removal in
+Theorem~\ref{euclid} alone.
+
+\subsection{The packing estimate}
+
+\begin{proof}[Proof of Theorem~\ref{pack}]
+Use the stability theorem of \cite[Section 6]{mod}. It supplies
+$D_0,\epsilon_0,\kappa_0,C_0>0$ for which \eqref{density} holds
+without the square-root term, with coefficient $\kappa_0$ and boundary
+constant $C_0$, provided all nonzero distances through $D_0$ have
+squares within $\epsilon_0$ of
+$\bigcup_{m\ge1}[4m,4m+2]$.
+Take $\kappa=\min(\kappa_0,1/2)$. If $16\#A\le\vol(B)/2$, then
+\eqref{density} follows from $b_X\le1$. Otherwise the lower
+cardinality hypothesis in Theorem~\ref{euclid} holds for $A$
+translated into $B_R$ with $c=\vol(B_1)/32$.
+
+Set $0<\epsilon<\min(1,\epsilon_0/2)$ and
+$J=[-\epsilon/4,1/2+\epsilon/4]\bmod1$. Apply
+Theorem~\ref{euclid} to two copies of $A$ with $q=4$, zero labels,
+$r=2$ and $0<s<\epsilon/4$. The violation count is precisely
+$M_\epsilon(A)$ by separation. The remaining set $A_0$ satisfies
+the stability hypothesis, since $\epsilon+4s<\epsilon_0$ and
+separation enforces the lower endpoint at four. Therefore
+\[
+   16\#A_0+\kappa\int_B b_{A_0}\le\vol(B)+C_0 R^{15}.
+\]
+Inside $B$, removing all sites outside $B$ affects the integral only
+in a boundary layer of width 21, of volume $O(R^{15})$. Deleting
+one more point costs at most $\vol(B_{21})$ in that integral. The
+deletion count proves \eqref{density}.
+\end{proof}
+
+If $16\#A\ge(1+\lambda)\vol(B)$ for fixed $\lambda>0$, then
+\eqref{density} implies $M_\epsilon(A)\gg_\lambda R^{32}$ for large $R$.
+For $0<\alpha<1$ and $R\ge1/\alpha$ at most $C\alpha^{16}R^{32}$
+pairs have distance below $\alpha R$, by separation. Choosing $\alpha$
+small proves the assertion about comparable distances.
+
+\begin{thebibliography}{99}
+\bibitem{mod} JUrban/sp2 research repository,
+\emph{A modular Fourier bound for sphere packing in dimension
+16 with forbidden distances}, research draft,
+\code{followup/solo16/modular.pdf}.
+\bibitem{far} JUrban/sp2 research repository,
+\emph{A sharp density bound from distant pairs in dimension sixteen},
+research draft, \code{followup/general16/distant/distant.pdf}.
+\bibitem{gap} JUrban/sp2 research repository,
+\emph{A gap among the squared frequencies of a separated set},
+research draft, \code{followup/general16/gap/gap.pdf}.
+\end{thebibliography}
+\end{document}

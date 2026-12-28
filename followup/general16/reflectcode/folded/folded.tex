@@ -1,0 +1,664 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Short directions and odd binary relations in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ODD BINARY RELATIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RM}{\mathcal R}
+\newcommand{\wtc}{\operatorname{wt}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Short directions and odd binary relations}\\[6pt]
+{\large\color{leaf} Packing in dimension sixteen at arbitrary binary rank}
+\end{center}
+\begin{abstract}
+Let a packing in a lattice $M$ use whole residue classes modulo
+$2M$. We prove the Barnes--Wall upper density at every binary rank
+if the packing occupies more than a quarter of $M$ and $M$ has
+ten antipodal pairs of squared length at most $2.001$. Occupancy
+strictly above $26333/65536$ suffices by itself. In both results
+equality forces even squared distances. We use the companion lattice
+bound when the short labels lie in an affine hyperplane.
+The other case uses an eigenvalue count on a binary cube and a
+new covolume bound above $6.4382$. We also classify the periodic
+packings of half the sites in all $65535$ index-two extensions of
+Barnes--Wall, without restrictions on their period lattices.
+\end{abstract}
+
+\section{Statements and dependencies}
+
+Work in $\R^{16}$ with separation two and full lattices.
+Let $\pi:M\to V$ be a surjective homomorphism to a binary vector
+space. Thus $\dim V\le16$ and $2M\subseteq\ker\pi$. Let
+$C\subseteq V$ be nonempty and suppose $X=\pi^{-1}C$ has the required
+separation. Write
+\[
+  D=\cov M,\qquad \alpha=|C|/|V|,\qquad
+  S=\{\pi(x): x\in M,\ 0<|x|<2\}.
+\]
+Then $(C+C)\cap S=\varnothing$ and the volume per site is $D/\alpha$.
+A line means a pair $\{x,-x\}$ of nonzero vectors.
+
+\begin{theorem}\label{main}
+Assume the lattice bound and equality statement in \cite[Theorem 1]{lattice}.
+In either of the following situations $D/\alpha\ge16$.
+\begin{enumerate}
+\item $\alpha>26333/65536$.
+\item $\alpha>1/4$ and $M$ has ten lines of squared length at most $2.001$.
+\end{enumerate}
+In both situations equality forces all squared distances among
+the sites to be even. In the second situation, if no linear functional
+on $V$ is one on all of $S$, the stronger estimate
+$D/\alpha>16.02300824$ holds independently of \cite{lattice}.
+\end{theorem}
+
+The target $16$ is attained and gives upper ball density
+$\pi^8/(16\cdot8!)$. Taking $V=M/2M$ includes all subsets with periods
+$2M$. In particular, if reflection in every occupied point preserves
+the set, composing two such reflections gives all translations by
+twice site differences. Their integral span $2M$ is discrete by
+separation. After translating one site to zero, the sites belong to
+$M$ and have periods $2M$. Lower rank gives zero ambient density.
+The code may be nonlinear. The two alternatives leave many
+binary packings open.
+
+\begin{theorem}\label{geo}
+Suppose no three distinct points of $M$ have all distances less
+than two, including collinear triples. The following implications hold
+with no hypothesis on labels.
+\[
+\begin{array}{ccc}
+\toprule
+\text{Ten lines of squared length at most}&
+\text{Gram bound}&\text{Strict lower bound for }D\\
+\midrule
+ 2.001&2(1.005)&6.4382000152\\
+ 2.003&2(1.015)&6.0510647954\\
+\bottomrule
+\end{array}
+\]
+The middle condition means that ten independent vectors have
+Gram matrix with largest eigenvalue at most the indicated bound.
+\end{theorem}
+
+This strengthens the test of \cite{ten} using a quadratic instead of
+a linear polynomial in the mean cosine. The proof uses two sets of
+$42$ integers and univariate sign tests.
+
+\begin{theorem}\label{extend}
+Let $B$ be the Barnes--Wall lattice of minimum length two. For every
+index-two extension $N\supset B$, every separated subset of $N$ has
+upper number density at most $1/16$. For periodic equality there are
+the following possibilities, counted for the fixed, embedded $B$.
+\begin{enumerate}
+\item In $63240$ extensions only the two cosets of $B$ work.
+\item In $2160$ extensions one can also take either of the two cosets
+of a reflection of $B$ in a hyperplane through zero.
+\item In the remaining $135$ extensions, suitable orthonormal coordinates
+identify $N$ with $\sqrt2(\Z^{16}+\RM/2)$, where $\RM$ consists of
+the truth tables of affine functions on four bits. Choose one integer
+parity independently in each of the $32$ layers to obtain all
+$2^{32}$ periodic equality sets.
+\end{enumerate}
+Each equality set has all squared distances even.
+\end{theorem}
+Theorems~\ref{geo} and~\ref{extend} use no lattice optimization result.
+The last theorem has no assumption that $2N$ acts by periods.
+
+\section{An odd relation forces a loss of occupancy}
+
+\begin{lemma}\label{cube}
+If there is no linear functional taking the value one on all of $S$,
+there is an odd relation with distinct labels of minimal size $2k+1$
+where $1\le k\le8$, and
+\begin{equation}\label{frac}
+ \alpha\le\frac{2^{2k}-\binom{2k}{k}}{2^{2k+1}}
+       \le\frac{26333}{65536}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A functional assigning one on a basis from $S$ extends to the span.
+If it fails at a label, its expansion gives an odd relation. In a
+minimal odd relation every proper subset is independent, since a
+proper even dependence would leave a smaller odd one. As $0\notin S$,
+the size and rank follow.
+
+On a coset of this span, choose the first $2k$ labels as basis.
+Join words whose difference is a basis element or the all-one word.
+The occupied words are independent in this graph. The adjacency
+matrix has eigenvalues $2k-2j+(-1)^j$, with multiplicity
+$\binom{2k}{j}$ by the character basis. None is zero.
+The numbers of positive and negative eigenvalues are
+\[
+ \sum_{j<k}\binom{2k}j,\qquad
+ \sum_{j<k}\binom{2k}j+\binom{2k}k
+\]
+in some order. The subspace supported on an independent set has zero
+quadratic form and intersects each sign space trivially. Its dimension
+is at most the smaller count. Sum over cosets. Finally
+$\binom{2k}k/4^k$ decreases, so $k=8$ gives the last bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorems~\ref{geo} and~\ref{extend}]
+If $S$ is empty then $M$ itself is a packing lattice. The companion
+lattice result yields $D\ge16$. Equality in volume per site requires
+every label occupied and $M$ isometric to $B$.
+If $S$ is nonempty and a linear functional takes value one
+on all its labels, its kernel pulls back to an index-two packing lattice.
+Then $2D\ge16$ and $\alpha\le1/2$ by disjoint translation by any
+short label. Equality requires $\alpha=1/2$ and the index-two
+sublattice is isometric to $B$. Apply Theorem~\ref{extend}.
+
+In the remaining case only condition 2 is possible by Lemma~\ref{cube}.
+A triangle with all three distances below two would give the three
+nonzero labels of a binary plane in $S$. At most one word could lie
+in each coset of that plane, contrary to $\alpha>1/4$.
+Theorem~\ref{geo} now gives
+\[
+       D/\alpha>6.4382000152\cdot65536/26333>16.02300824.
+\]
+\end{proof}
+\section{Two short representatives of a shift}
+
+We prove Theorem~\ref{geo}. Write $L=1+\delta$, where
+$\delta=1/200$ or $3/200$. Take ten independent vectors $x_i$
+with Gram matrix $2G$, $G\le LI$. These vectors are shorter than
+two, hence $|x_i\pm x_j|\ge2$ for distinct indices.
+The first column of the theorem suffices. Indeed if ten distinct
+lines have $G_{ii}\le1+\delta/10$, then
+\[
+           2|G_{ij}|\le G_{ii}+G_{jj}-2 .
+\]
+This gives $G_{ii}\ge1-\delta/10$ and bounds every entry of $G-I$
+in absolute value by $\delta/10$. The operator norm is at most
+$\delta$, giving independence as well.
+
+\begin{lemma}
+For the Gram hypothesis we have $\det G\ge1$.
+\end{lemma}
+\begin{proof}
+Put $A=G-I$. Choose $u=(e_i\pm e_j)/\sqrt2$ uniformly, $i<j$.
+By the sum and difference inequalities $Z=u^\top Au$ lies in
+$[0,\delta]$. Directly,
+\[
+ \frac{\Tr(A^2)}{90}\le
+ \EE Z^2=
+ \frac{8\sum A_{ii}^2+(\Tr A)^2}{180}
+     +\frac{\sum_{i<j}A_{ij}^2}{45}
+ \le\delta\,\frac{\Tr A}{10}.
+\]
+Thus $\Tr A\ge0$ and all eigenvalues of $A$ lie in
+$[-9\delta,\delta]$. On this range $\log(1+t)\ge t-t^2$,
+so $\log\det G\ge(1-9\delta)\Tr A\ge0$.
+\end{proof}
+
+After rotation write $x_i=(\sqrt2 T e_i,0)$ where $T^\top T=G$.
+Use coordinates $(x,y)$ corresponding to $(\sqrt2 T x,\sqrt2 y)$.
+Reduce modulo the ten integer axes to obtain a discrete cocompact
+subgroup
+\[
+ \Gamma\subset(\R/\Z)^{10}\times\R^6,\qquad
+ \cov\Gamma=D/(256|\det T|)
+\]
+with each circle of measure one.
+For any nonzero $(x,y)\in\Gamma$ let
+\[
+   u_i=\dist(x_i,\Z),\quad m=\max_i u_i,\quad d=\sum u_i^2,
+   \qquad s=\frac{8|y|^2}{2-L},\qquad h=\frac{2-L}{L}.
+\]
+Here the subscript refers to a coordinate of the torus point.
+Lift by choosing the nearest integer in each coordinate, then make
+another lift changing the rounding at a largest coordinate.
+The two representatives have squared horizontal lengths $d$ and
+$d+1-2m$ before applying $\sqrt2 T$. They differ by a short frame
+step, so at least one original squared length is at least four.
+It follows that
+\[
+    L(d+1-2m)+|y|^2\ge2,\qquad d\ge2m+H,\quad H=h(1-s/8).
+\]
+
+\begin{lemma}\label{cosine}
+Write $Y=\tfrac1{10}\sum_i\cos(2\pi x_i)$ and
+$s_0=8(1-1/(13h))$. For nonzero classes we have $-1\le Y\le U(s)$
+with the following upper bounds.
+\[
+\begin{array}{c|c}
+\text{Interval}& U(s)\\\hline
+{}[0,s_0]&1/5-4H/5\\
+{}[s_0,8)&9/25-72H/25\\
+{}[8,\infty)&1
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Suppose $s<8$. Put $w(u)=\sin^2(\pi u)/4$,
+$W=\sum w(u_i)$, so $Y=1-4W/5$. The ratio $w(u)/u^2$
+decreases on $(0,1/2]$. If $m\ge1/4$, concavity of $w$ on
+$[1/4,1/2]$ gives $w(m)\ge m/2$. Consequently
+$W\ge d/(2m)\ge1+H$. Otherwise $W\ge2d$ and
+$10m^2\ge2m+H$, so $0<H<1/8$ and
+\[
+          W\ge\frac{(1+\sqrt{1+10H})^2}{5}
+                        \ge \tfrac45+\tfrac{18}{5}H .
+\]
+The last step uses the chord of this concave function.
+The two lower bounds intersect at $H=1/13$. Taking their
+minimum proves the table. At and beyond $s=8$ use $Y\le1$.
+\end{proof}
+
+\section{A quadratic test on the torus}
+
+For the array $p$ in each certificate put
+\[
+ P(s)=\sum_{j=0}^{13}p_j s^j/j!,\quad
+ P^*(v)=\sum_{j=0}^{13}p_j L_j^{(2)}(v),\qquad
+ [v^i]L_j^{(2)}=\frac{(-1)^i}{i!}\binom{j+2}{i+2}
+\]
+with the coefficient zero for $i>j$. Use $Q,R$ similarly from
+$q,r$. Consider the function
+\[
+            \Phi(x,y)=e^{-s}\big(P(s)+YQ(s)+Y^2R(s)\big).
+\]
+The integers in Section~\ref{numbers} satisfy
+\begin{align}
+  P^*+R^*/20,\ Q^*,\ R^*&>0 &&(v\ge0), \label{dual}\\
+  P+YQ+Y^2 R&<0 &&(-1\le Y\le U(s),\ s\ge0).\label{physical}
+\end{align}
+At $s=8$ we check the full interval as well as the one-sided
+upper bound. By Lemma~\ref{cosine}, $\Phi$ is nonpositive on
+$\Gamma$ off zero.
+
+For $b=8/(2-L)$ and $v=\pi^2|\xi|^2/b$, the Euclidean Fourier
+transform with phase $-2\pi y\cdot\xi$ sends $e^{-s}P(s)$ to
+$(\pi/b)^3e^{-v}P^*(v)$. To see this expand the transform of
+$e^{-(1-z)s}$ in powers of $z$ by the Laguerre generating function.
+The $20$ signed coordinate frequencies in $Y$ have coefficient $1/20$.
+Thus $Y^2$ has nonnegative coefficients and its constant coefficient
+is $1/20$. This constant term of the quadratic test increases the
+bound. The full transform is nonnegative by \eqref{dual}.
+
+Poisson summation on the product group gives
+\[
+ p_0+q_0+r_0\ \ge\ \sum_{\Gamma}\Phi\
+ \ge\ \frac{256|\det T|}{D}\left(\frac{\pi}{b}\right)^3
+             \left(P^*(0)+\frac{R^*(0)}{20}\right).
+\]
+Equivalently, the projection to the last six coordinates is a
+lattice since the horizontal space is spanned by lattice vectors.
+Each fiber is a translate of a finite subgroup in the torus.
+A horizontal character summed over a fiber vanishes or gives
+the group order times a character of the projected lattice.
+Ordinary Poisson summation with that character gives nonnegative
+contributions. Retain the origin for the constant character alone.
+The determinant lemma gives the lower bound
+\begin{equation}\label{D}
+ D\ge256\left(\frac{\pi(2-L)}8\right)^3
+       \frac{\sum_j\binom{j+2}{2}(p_j+r_j/20)}{p_0+q_0+r_0}.
+\end{equation}
+Using $\pi>3.14159$ gives the two strict numerical bounds in
+Theorem~\ref{geo}, pending the sign checks.
+\section{Half of an extension of Barnes--Wall}
+
+Use the model
+\[
+  B=\sqrt2(D_{16}+\RM/2),\qquad
+  D_{16}=\{z\in\Z^{16}:\textstyle\sum_i z_i\ \text{even}\}.
+\]
+It is even of minimum squared length four and covolume sixteen.
+Indeed $\RM$ has weights $0,8,16$ and all intersections have even
+size. The index-two extensions correspond to nonzero classes of
+$B/2B$ by adjoining half a representative.
+
+\begin{lemma}\label{table}
+In an extension $N$ put $A=\{v\in N:0<|v|<2\}$ and
+$\HH=\langle A-A\rangle_{\Z}\subseteq B$.
+The table gives the entire distribution. The entries under squared
+length count vectors with both signs included.
+\[
+\begin{array}{rrrrrr|r|r}
+\toprule
+ 1&3/2&2&5/2&3&7/2& [B:\HH]&\#N\\
+\midrule
+ 2&0&0&0&280&0&2&2160\\
+ 0&2&0&72&0&756&1&30720\\
+ 0&0&16&0&256&0&1&32400\\
+ 0&0&32&0&0&0&32&135\\
+ 0&0&0&0&512&0&1&120\\
+\bottomrule
+\end{array}
+\]
+In the index-$32$ row $A\subset B^*$. In the index-two row
+the unit vectors do not lie in $B^*$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{extend} assuming the table]
+All of $A$ lies in the other coset of $B$. For any separated
+$X\subseteq N$, translation by a fixed $v\in A$ gives a disjoint
+copy still in $N$. Count both copies in balls whose radii are
+enlarged by $|v|$. This gives the upper density bound since
+$\cov N=8$.
+
+For a periodic set at equality, translation by \emph{each} $v\in A$
+exchanges $X$ and its complement in $N$, by counting modulo its
+periods. Hence every element of $\HH$ is a period. If $\HH=B$
+this proves the first assertion. When $[B:\HH]=2$ take a unit
+$v\in A$. Every $w\in A$ has odd squared length, so
+$2v\cdot(w-v)=|w|^2-1-|w-v|^2$ is even. Therefore
+\[
+       \HH=\{b\in B:v\cdot b\in\Z\}
+\]
+since the right-hand subgroup is proper. Also $2v\in\HH$ by
+antipodality. In $N/\HH$ we must choose one member in each of
+two pairs differing by $v$. Besides the two cosets of $B$ this
+gives the two cosets of $B$ reflected orthogonally to $v$.
+Indeed $b\mapsto b-2(b\cdot v)v$ fixes the class of each $b\in\HH$
+modulo $\HH$, and adds $v$ modulo $\HH$ for $b\in B\setminus\HH$.
+Both possibilities have the required separation.
+
+Suppose now that $\HH$ has index $32$. Pairwise sums and differences
+from distinct lines of $A$ are nonzero elements of $B$. Thus the
+sixteen lines of squared length two are orthogonal. Since $A$ lies
+in $B^*$, $N=B+\Z v$ for $v\in A$ is itself even. In axes given by
+these lines we have
+$\sqrt2\Z^{16}\subset N\subset\Z^{16}/\sqrt2$ by integrality.
+The corresponding binary code has $32$ words by the covolume and
+weights divisible by four. A word of weight four would give a short
+vector outside the axes, so the minimum weight is at least eight.
+
+For completeness let $w$ denote codeword weight. Each nonzero
+column in a five-row generator matrix contributes $16$ to
+$\sum w$. The lower bound $31\cdot8$ forces all columns nonzero,
+so $\sum w=256$. Thus either there is a full word or there are
+two words of weight twelve and $29$ of weight eight. The latter
+would give $\sum w^2=2144$, whereas each pair of columns is
+simultaneously one at least eight times, giving
+$\sum w^2\ge256+16\cdot15\cdot8=2176$. In the former case
+$\sum w^2=2176$, so all columns are distinct. With the full word
+as the first row the columns are the sixteen possible vectors
+starting with one. This is $\RM$ after a permutation.
+The short steps now connect each layer of $\sqrt2\Z^{16}$
+as an ordinary integer grid. Translation by each such step
+must exchange the two colors. Either parity in each layer works,
+independently, since there are no other short steps.
+\end{proof}
+
+\subsection{Verification of the extension table}
+
+We give details to allow checking with standard Python in
+\code{extend.py}. Write a vector of $B$ as $(c+2a)/\sqrt2$ with
+$c\in\RM$ and $a\in D_{16}$. Its class modulo $2B$ has label
+\[
+    \left(c,\ p=(a\bmod 2)+\RM,\ \tau=\tfrac12\sum a_i\bmod2\right).
+\]
+Indeed the allowed changes in $a$ are exactly $\RM+2D_{16}$.
+All words in $\RM$ have weights divisible by four, giving both
+directions of this description. There are $32\cdot1024\cdot2$
+labels. Encode subsets of $0,\ldots,15$ by the sum of their
+corresponding powers of two, using the least integer for $p$.
+
+The following operations preserve $B$. Permute coordinates by
+flipping the first bit of the index, adding the second bit to the
+first, or cycling the four bits, starting with the low bit.
+Also allow a sign change on the four coordinates $E=\{0,1,2,3\}$.
+Their intersection with every affine support has even size.
+Writing $p$ also for its binary representative, this last
+operation sends the last two entries to
+\[
+       p+(c\cap E)+\RM,\qquad
+        \tau+|c\cap E|/2+|p\cap E|\pmod2.
+\]
+This follows by replacing $a_i$ on $E$ by $-a_i-c_i$.
+Close under these operations starting with the first unused label
+in lexicographic order. The twelve nonzero representatives give
+the table below. The row number refers to Lemma~\ref{table}.
+\[
+\begin{array}{rrr|rr@{\qquad}rrr|rr}
+\toprule
+c&p&\tau&\#&\text{row}&c&p&\tau&\#&\text{row}\\\midrule
+0&0&1&1&4&255&0&1&1920&3\\
+0&3&0&240&1&255&257&0&30720&2\\
+0&15&0&70&4&255&768&0&26880&3\\
+0&23&0&1680&3&65535&0&0&64&4\\
+0&854&0&56&5&65535&0&1&64&5\\
+255&0&0&1920&1&65535&3&0&1920&3\\
+\bottomrule
+\end{array}
+\]
+
+For each representative enumerate the integer vectors $t=c+2a$
+with $|t|^2<32$. In each coordinate use all integers from $-5$ to
+$5$ of residue $c_i+2p'_i$ modulo four, with $p'$ running over the
+coset $p$. Keep $\sum t_i-\wtc(c)\equiv4\tau\bmod8$. This gives
+exactly $A$ upon division by $2\sqrt2$. Take all rows
+$(t-t_0)/2$ for a fixed entry $t_0$. These generate $\sqrt2\HH$.
+By integral row operations reduce to a triangular basis, using
+Euclidean division in each column. The absolute product of pivots
+divided by $\cov(\sqrt2 B)=4096$ gives the index.
+For the dual claims test $t\cdot d\equiv0\bmod4$ for each
+$d\in\RM$ and $t_i+t_j\equiv0\bmod2$ for all $i,j$, exactly the
+pairings with the displayed generators of $B$.
+
+As an independent check, \code{recheck.py} constructs a row basis of
+$\sqrt2 B$ by Hermite normal form. It runs the permutations and
+sign change on binary basis coefficients and enumerates vectors
+of square below $32$ by triangular back substitution with prescribed
+coefficient parity. It checks the same indices by a second Hermite
+normal form. No result on the full automorphism group is needed.
+\section{Six independent translates}
+
+In the open case of \cite{rank} the labeling on an ambient lattice
+$M$ takes values in the even subsets of six indices, and the six
+occupied labels form an affine basis, identified so that the fifteen
+pairwise sums are the two-sets. Thus any nonzero vector shorter
+than two has label a four-set or the full set. For an index $i$
+take the index-two sublattice $M_i$ given by omitting $i$.
+The short vectors of $M_i$ have four-set labels on five indices.
+Two such labels sum to zero or a pair. This excludes every short
+triangle in $M_i$.
+
+\begin{cor}
+Count lines of $M$ of squared length at most $2.003$.
+Any of the following conditions implies volume per site strictly above
+$16.13617278$ without using \cite{lattice}.
+\begin{enumerate}
+\item Some $M_i$ contains at least ten counted lines.
+\item At least $28$ counted lines have four-set labels.
+\item At least $35$ lines are counted in all.
+\end{enumerate}
+With the cutoff $2.001$ the volume bound is $17.16853337$.
+\end{cor}
+\begin{proof}
+With ten lines in $M_i$ apply Theorem~\ref{geo} since the volume
+per site equals $(8/3)\cov M_i$. Otherwise, with $s$ four-set
+lines we have $2s\le54$ by counting omissions. For a fixed $i$
+adjoin the $f$ counted full-label lines to the counted lines in
+$M_i$. The sum and difference inequalities still hold since a
+four-set and the full set add to a pair. Any seventeen such lines
+would be independent by the Gram estimate of Section 3, since
+$17\cdot0.0015<1$. Summing the resulting dimension bounds gives
+$2s+6f\le96$. Hence $3(s+f)\le48+2s\le102$.
+\end{proof}
+The argument does not force any of these counts. In particular
+the six-translate problem remains open without further conditions.
+
+\section{Verifying the two polynomial tests}\label{numbers}
+
+The following tables are the entire numerical inputs to
+\eqref{dual}--\eqref{D}. They also appear in \code{case5.json}
+and \code{case15.json}. Scaling a whole table by a positive constant
+does not affect the test.
+\[
+\begin{array}{rrrr}
+\toprule
+\multicolumn{4}{c}{L=1.005}\\
+ j&p_j&q_j&r_j\\ \midrule
+0&346190746543&611719999580&42089253876\\
+1&59913288115&197552319758&16277236227\\
+2&52709705096&175452981831&13323596873\\
+3&-54606395821&-42752469002&-16162062828\\
+4&104024390136&196736798425&67640759375\\
+5&-289197650545&-430735787853&-182471295563\\
+6&531572378439&866881480280&395440660787\\
+7&-793861523001&-1533988605728&-693767289657\\
+8&934655987162&2114565302581&952379105363\\
+9&-815748786217&-2267376121590&-1019211776668\\
+10&514411214340&1766915706670&816611494933\\
+11&-227543064152&-899135277649&-465067389520\\
+12&64489898034&260358723401&168217388497\\
+13&-8871173709&-31936146186&-28742531568\\
+\bottomrule
+\end{array}
+\]
+\[
+\begin{array}{rrrr}
+\toprule
+\multicolumn{4}{c}{L=1.015}\\
+ j&p_j&q_j&r_j\\ \midrule
+0&340947116846&616953643817&42099239337\\
+1&55896580462&197671325854&16068894475\\
+2&56020633488&175980311197&13892135271\\
+3&-66971572684&-41860911360&-18812742106\\
+4&136374650183&189027428301&76410895475\\
+5&-363341650094&-406769693843&-206136349128\\
+6&672263728590&813286661448&446251302932\\
+7&-1004673627017&-1452739318969&-780536711088\\
+8&1178262378680&2031133418093&1069100450267\\
+9&-1024279375222&-2218152264488&-1140712501182\\
+10&639826148778&1766571968019&911477285700\\
+11&-276655086042&-922205044869&-517592873679\\
+12&75379743544&275797093874&186720793677\\
+13&-9834604317&-35404496376&-31864046739\\
+\bottomrule
+\end{array}
+\]
+
+\paragraph{First sign check.}
+On each of the three intervals of Lemma~\ref{cosine}, including both
+finite endpoints, divide $[-1,U(s)]$ into $n$ equal parts using
+$n=6,6,18$, respectively. For successive endpoints $a,b$,
+the three coefficients in the quadratic Bernstein basis in
+$(Y-a)/(b-a)$ are
+\[
+ P+aQ+a^2R,\qquad P+(a+b)Q/2+abR,\qquad P+bQ+b^2R .
+\]
+They must all be negative for the sufficient test used here.
+They are polynomials in $s$. For each table \code{check.py}
+tests the negatives of these polynomials and the three transforms
+in \eqref{dual}, giving $13+13+37+3=66$ univariate checks.
+It verifies strict positive signs at the two endpoints, using
+the leading coefficient at infinity, and equal Sturm variations
+at those endpoints. The log lists the variations for every check.
+All computations use integers or fractions.
+
+\paragraph{Second sign check.}
+The independent implementation \code{audit.py} constructs the
+transforms by the Laguerre recurrence. For the physical side it checks
+both endpoint values in $Y$ and that at each $s$ at least one of
+\[
+       R,\qquad -Q+2R,\qquad Q+2UR,\qquad 4PR-Q^2
+\]
+is strictly positive. These alternatives respectively give convexity,
+negative derivative at the left endpoint, positive derivative at the
+right endpoint, or negative maximum in the remaining concave case.
+Thus the endpoint checks suffice except when the vertex itself
+has been checked. To certify positivity on $[a,b]$ take positive
+coefficients of $(1+z)^d F((a+bz)/(1+z))$ for polynomials of degree
+$d$. On a ray use $F(a+z)$. Subdivide if needed, admitting any one
+alternative on each subinterval. This check also verifies both strict
+covolume bounds directly.
+
+\section{A local consequence for nonperiodic sets}
+
+There is also a stability interpretation of Theorem~\ref{extend}.
+Let $N$ be any one of the extensions, $X\subseteq N$ separated,
+and $E_0\subset N$ a fixed finite window. Pick any sequence of
+balls of radii tending to infinity along which the fraction of $N$
+occupied by $X$ tends to $\alpha$. For a uniformly random $x$ among
+the points of $N$ in such a ball, the probability that
+$(X-x)\cap E_0$ fails to agree on $E_0$ with one of the listed
+half-occupancy patterns has limit superior at most
+\[
+                        k(E_0)(1-2\alpha).
+\]
+Here $k(E_0)$ can be the number of edges in any fixed system of
+paths joining the points of $E_0$ in each connected component
+of the graph on $N$ with steps in $A$. The paths may leave $E_0$.
+
+Indeed the graph is bipartite, with the two cosets of $B$ as
+color classes. The vertices reachable from zero in an even
+number of steps are precisely $\HH$ by symmetry of $A$.
+Consequently all proper two-colorings are periodic and are
+exactly the patterns described in the proof of Theorem~\ref{extend}.
+A translated path edge has both endpoints empty with probability
+tending to $1-2\alpha$ by separation and negligible boundary for
+fixed translations. Otherwise its endpoints have opposite
+occupancies. If every selected edge has opposite occupancies,
+the window agrees with a proper coloring on each component.
+The union bound proves the assertion. This permits sparse defects
+at the upper density and does not imply a global classification
+of nonperiodic equality.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{lattice} Companion research draft on lattice optimality,
+\code{solo16/single/single.pdf}, Theorem~1.
+\bibitem{ten}\emph{Ten short directions in a lattice without short
+triangles}, companion draft, \code{general16/reflectcode/ten/ten.pdf}.
+\bibitem{rank} Companion reduction for five binary dimensions,
+\code{general16/reflectcode/rank5/README.md}, with the second case
+treated in \code{general16/reflectcode/twoextra/}.
+\end{thebibliography}
+\end{document}

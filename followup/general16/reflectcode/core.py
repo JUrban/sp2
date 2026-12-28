@@ -272,7 +272,7 @@ class Data:
         assert T(0) > 0 and z > 0
         vol = (PI / 2) ** 8 * T(0) / (5 * z)
         print("Blocks passed. Lower volume exceeds", Q(int(vol * 10**10), 10**10), flush=True)
-        assert vol > Q(1603, 100)
+        assert vol > Q(160315294609, 10**10)
 
         def ray(h, l=0):
             return nonnegative(h, l)

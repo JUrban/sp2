@@ -1,0 +1,779 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Five translates with reflection symmetry in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FIVE TRANSLATES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.5pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\bb}{\mathcal B}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Five translates with reflection symmetry}\\[5pt]
+{\large\color{ink} A strict volume gap for a binary affine basis in dimension sixteen}\\[9pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+\begin{abstract}
+Let $M$ be a full Euclidean lattice of dimension sixteen, with
+a surjective labeling by $\F_2^4$. Choose an affine basis of five labels
+and take the union of their fibers. If the separation is at least two,
+we prove by a computer-assisted argument that the volume per site
+exceeds $16.03$. There is no restriction on the metric.
+The proof groups pairs of lines by their sums and differences. One long
+output can belong to three pairs in the argument. We recover three
+vectors of excluded labels from such a coincidence and bound the
+number of costly coincidences by two trace estimates. Together
+with the lattice theorem in a companion draft, the result gives the
+sharp Barnes--Wall density bound for packings invariant under reflection
+about every site with at most five sites per primitive cell. It also
+gives the sharp bound when the quotient by periods has binary rank
+at most four. The general packing problem remains open.
+\end{abstract}
+
+\section{Results and scope}
+All balls have radius one. The volume per site of $m$ distinct translates
+of a lattice $\Lambda$ is $\cov(\Lambda)/m$, where $\cov$ denotes the
+volume of a fundamental region. The packing density is $\pi^8/8!$
+divided by this volume. Throughout, $M$ has rank sixteen and
+$\pi_0:M\to V$ is a surjective homomorphism to a binary vector space.
+Write $\Lambda=\ker\pi_0$ and call $\pi_0(v)$ the label of $v$.
+A subset $C\subset V$ gives the set of sites $\pi_0^{-1}(C)$.
+
+\begin{theorem}[Volume gap]\label{gap}
+Suppose $\dim V=4$ and $C$ consists of five affinely independent labels.
+If the sites have pairwise distances at least two, then
+\[
+  \frac{\cov(\Lambda)}{5}>16.03,\qquad
+  \cov(M)>5.009375.
+\]
+\end{theorem}
+Theorem~\ref{gap} is independent of the lattice optimality result.
+The second inequality follows by multiplying the first by $5/16$.
+Below we prove the first inequality from a list of finite arithmetic tests.
+The accompanying files include the integers and a verifier.
+
+\begin{theorem}[Sharp bound with a rank restriction]\label{rank4}
+Assume the lattice bound of \cite[Theorem~1]{lattice}.
+If $\pi_0^{-1}(C)$ is a packing with $C$ nonempty, its volume per site
+is at least sixteen under any one of the following conditions.
+\begin{enumerate}
+\item $|C|\le5$.
+\item $\dim V\le4$.
+\item The labels of the nonzero vectors of $M$ shorter than two span
+a subspace of dimension at most four.
+\end{enumerate}
+\end{theorem}
+The volume sixteen is attained by a lattice. In particular this gives the
+sharp density bound $\pi^8/(16\cdot8!)$ for each of the first two
+classes as a whole. We make no uniqueness assertion for these unions.
+
+To see the connection with reflection symmetry, let $X$ be a set of
+separation at least two with $2x-X=X$ for every $x\in X$. Translate
+one site to zero, and here take $M$ to be the integer span of $X$.
+Composition of reflections gives all periods in $2M$, so that
+$2M\subseteq X\subseteq M$. Thus $M$ is discrete. Lower rank
+gives zero density. In full rank the whole period group $\Lambda$
+lies between $2M$ and $M$, and $X$ is the inverse image of
+$C\subset M/\Lambda$. Conversely every such inverse image has these
+reflection symmetries since $-v$ and $v$ have the same label.
+The rank in the second condition is that of the binary quotient.
+The number of translates in the first condition may be taken over the
+full period group.
+
+\subsection{Reduction to the five-point case}
+Write $S$ for the labels of all nonzero vectors of length less than two.
+The packing test is precisely
+\begin{equation}\label{pack}
+  S\cap(C+C)=\emptyset .
+\end{equation}
+In particular $0\notin S$. If a subspace $H\subset V$ avoids $S$
+and $|H|\ge|C|$, then $\pi_0^{-1}(H)$ is a packing lattice with
+volume at most the original volume per site. This gives the desired
+bound by \cite{lattice}.
+
+\begin{proof}[Proof of Theorem~\ref{rank4} from Theorem~\ref{gap}]
+Translate $C$ so that it contains zero. If $|C|=1,2$ take $H=C$.
+For three or four labels the pair sums of any three already contain
+a plane of size four. For five labels the span has dimension at most
+four. We can replace $V$ by the span of $C$ and $M$ by its preimage,
+keeping $\Lambda$ and the packing.
+
+Thus for the first two cases we may now suppose $|C|\ge5$,
+$\dim V\le4$ and $C$ spans $V$. If $|C|>|V|/2$ then $C+C=V$
+by intersection with translates. Otherwise $\dim V=4$.
+Take five affinely independent labels in $C$. By translating by their
+sum, write them as
+\[
+ F=\{f_1,\ldots,f_5\},\qquad \sum_i f_i=0.
+\]
+They still span because their pair differences span. Thus this displayed
+relation is their only nonzero binary relation. The remaining labels
+are zero and
+\[
+ A_{ij}=f_i+f_j\qquad (1\le i<j\le5).
+\]
+Use Theorem~\ref{gap} if $C=F$. Any further label contributes
+at least one label of $F$ to $C+C$. Indeed $0+f_i=f_i$ and
+$A_{ij}+f_i=f_j$. If $f_i$ is so obtained, the functional with value
+zero on $f_i$ and one on the other four is well-defined. The eight
+elements of its kernel belong to $C+C$, so we can take this kernel for $H$.
+
+For the third case set $U=\langle S\rangle$. Take a most populated
+coset of $U$, translate the chosen slice of $C$ into $U$, and denote the
+result by $C'$. Choose a linear projection $p:V\to U$ fixing $U$
+pointwise. The labels of $S$ are unchanged and $C'+C'$ avoids $S$.
+Hence $(p\pi_0)^{-1}(C')$ is a packing occupying at least the fraction
+$|C|/|V|$ of $M$. Use the second case.
+\end{proof}
+
+The volume gap has a useful additional consequence. Suppose there
+is a surjection $p:V\to\F_2^4$ carrying $S$ into the five labels $F$.
+The packing $(p\pi_0)^{-1}(F)$ occupies $5/16$ of $M$, so the original
+volume per site exceeds $16.03$ whenever $|C|/|V|\le5/16$.
+This last hypothesis follows if $S$ itself contains five labels with
+only the one relation given by their sum. In any coset of their span,
+translate an occupied label to zero. The other occupied labels there
+must be edges $A_{ij}$ for those five generators, with no two disjoint
+edges since their sum would be a forbidden generator. Such a family
+is a star or a subfamily of a triangle and has at most four edges.
+
+For the rest of the proof take $V=\F_2^4$ and $C=F$. We call
+$0$ and the ten labels $A_{ij}$ \emph{allowed}. Every nonzero vector
+of allowed label has length at least two. The four-dimensional
+labeling makes a subspace argument insufficient with just the known allowed labels. Every hyperplane contains some $f_i$ since
+a functional cannot take value one on all five.
+\section{Lines in a parity class}\label{classes}
+For a vector $u\in M$ use $s_u=|u|^2/4$. For convenience in the
+geometric estimates put $(u,w)=u\cdot w/4$, so $s_u=(u,u)$.
+A \emph{line} means an antipodal pair $\{u,-u\}$ with $u\ne0$.
+Different lengths in the same direction give different lines. A line
+of allowed label is called \emph{short} if $s_u<2$ and \emph{long}
+otherwise. We have $s_u\ge1$ for every such line.
+
+Use all the classes of $M/2M$. Each of the sixteen labels corresponds
+to $2^{12}$ classes. Fix a representative $v$ of a class having label
+$d$. A line $u$ in this class determines a vertex
+\[
+  h_u=\pi_0((u-v)/2)\pmod{\langle d\rangle}
+     \ \in V/\langle d\rangle.
+\]
+Changing sign adds $d$ before passing to the quotient. Changing
+representative translates the vertex system. For two distinct lines
+$u,w$ the labels of $(u\pm w)/2$ are
+\[
+  h_u+h_w,\qquad h_u+h_w+d
+\]
+using arbitrary lifts, in some order. We call the vertices compatible
+if both labels are allowed. The two half combinations are nonzero.
+Compatibility gives
+\begin{equation}\label{parity}
+ s_u+s_w\ge4,\qquad |(u,w)|\le(s_u+s_w-4)/2 .
+\end{equation}
+In particular the short lines in a class have pairwise incompatible
+vertices.
+
+\begin{lemma}\label{cube}
+For $d=0$ there are at most two short lines in a class. A given long line
+is compatible with at most two short lines there.
+For $d=A_{12}$ the compatibility graph is a three-dimensional cube
+with a loop at each vertex. There are at most four short lines
+in a class, and a long line is compatible with at most three short
+lines there. For either label a short line at the same vertex as the
+long line rules out any other compatible short line.
+\end{lemma}
+\begin{proof}
+When $d=0$ the incompatible differences are $F$, and two distinct
+elements of $F$ sum to an allowed label. For $d=A_{12}$ use the basis
+\[
+  f_1+f_i\pmod{\langle d\rangle},\qquad i=3,4,5 .
+\]
+Indeed in this quotient $f_3+f_4+f_5=0$, and $f_1=f_2$ is independent
+of any two of $f_3,f_4,f_5$. A basis vector lifts to $A_{1i}$ or $A_{2i}$.
+A sum of two basis vectors lifts to an edge $A_{ij}$ or the unique
+$f_k$ with $\{i,j,k\}=\{3,4,5\}$. The sum of all three lifts to $f_1$
+or $f_2$. Thus compatible differences are zero and the three basis
+vectors. Four disjoint cube edges cover its eight vertices.
+The last assertion follows from pairwise incompatibility of the short lines.
+\end{proof}
+
+\subsection{Triples of pairs}
+Our input pairs are unordered pairs of distinct short lines whose
+labels have allowed sum. In particular two distinct edge labels as
+inputs must be incident. The outputs of $\{x,y\}$ are the two lines
+$x\pm y$, which have this common sum label and lie in the same
+class of $M/2M$. Their two vertices are compatible. With
+$r=s_x$, $s=s_y$ write their parameters as
+\[
+ a=r+s-2|(x,y)|,\qquad b=2(r+s)-a,\qquad a\le b .
+\]
+The output map is injective by taking half-sums and half-differences.
+The two outputs are always distinct. At most one is short.
+
+When $a<2$ choose signs to make $x-y$ the short output. The three
+lines $x,y,x-y$ are distinct. A coincidence would require vanishing or
+doubling an input, impossible for short lines. For each of the three
+pairs the third line is its short output and recovers the same triple.
+This partitions the pairs with $a<2$ into triples, cycling $(r,s,a)$.
+
+Call the short output a \emph{companion} of the long output. For the
+following table we count companions that arise from input pairs.
+For each fixed long output, only one row of the table can apply.
+In the first two rows the companion must be at the same vertex, so
+the last statement of \Lem{cube} applies. In the last row, three
+companions require all three cube neighbors.
+\begin{center}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Input labels & Output label & Maximum companions \\
+\midrule
+$0,0$ & $0$ & 1\\
+$0,A$ & $A$ & 1\\
+$A,A$ equal & $0$ & 2\\
+$A,A'$ incident & $A+A'$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two rows account for the difference between the present
+argument and the corresponding step for a single lattice.
+
+\section{A bound on three simultaneous companions}\label{collision}
+Use the constants
+\[
+ q=63/100,\qquad L=3-q,\qquad B=63/25,\qquad C_*=276148.
+\]
+Consider a long output $w$ in the last row with $b=s_w\in[L,B]$,
+having three companions $u_1,u_2,u_3$. Write
+\[
+  a_i=s_{u_i},\qquad z_i=a_i+b-4\ge0 .
+\]
+We are interested in the long outputs satisfying
+\begin{equation}\label{excess}
+  \sum_i z_i<2(b-L).
+\end{equation}
+
+\begin{prop}\label{count}
+There are at most $C_*$ such long lines in total, over all classes
+and all labels.
+\end{prop}
+
+\subsection{Recovering the three companions}
+Relabel so the label of $w$ is $d=A_{12}$. The three cube neighbors
+belong to one parity of the cube. Its even subspace lifts to
+\[
+ \{0,d+f_3,d+f_4,d+f_5\},
+\]
+a subspace consisting of allowed labels. Choose a translate of this lift
+above the parity of the three vertices. By changing the signs of the
+$u_i$, arrange that $\pi_0((u_i-v)/2)$ belongs to that translate.
+Consequently all the $(u_j-u_k)/2$ have allowed labels. For each
+complementary index take
+\[
+ x_i=(u_j+u_k)/2,\qquad \{i,j,k\}=\{1,2,3\}.
+\]
+Their labels are $f_3,f_4,f_5$ in some order, since the three pairwise
+differences of the vertices give all three nonzero even differences.
+By \eqref{excess},
+\begin{equation}\label{smallx}
+ s_{x_i}\le(a_j+a_k)/2-1\le 3-b+\tfrac12\sum_j z_j<q .
+\end{equation}
+Conversely an unordered signed triple of the $x_i$, up to overall
+negation, recovers $d$ from the missing two labels. It recovers the
+three companions by $u_i=x_j+x_k-x_i$. Thus it determines their common
+class, for which we may now choose any representative. Three vertices
+in one parity of a cube have a unique common neighbor in the other,
+since each vertex is adjacent to all except its opposite there. This
+determines the vertex of $w$.
+
+\subsection{Counting signed triples}
+List all $n$ lines in $M$ with labels in $F$ and $s\le q$. If $n<3$
+there is nothing to count. Write $r_i$ for their parameters and set
+\[
+ h=2q-1,\qquad \alpha=\frac{h}{2q},\qquad D_i=\frac{q-r_i}{h}.
+\]
+The sum and difference for distinct lines have allowed labels and
+are nonzero. Hence $r_i+r_j\ge1$ and the squared cosine of their angle
+is at most
+\[
+ \frac{(r_i+r_j-1)^2}{4r_i r_j}\le\alpha^2(1-D_i-D_j).
+\]
+In fact $t=2q-r_i-r_j\in[0,h]$ and $r_i r_j\ge q(q-t)$, so we can
+use $(h-t)/(q-t)\le h/q$. Apply Cauchy--Schwarz to the nonzero
+eigenvalues of the Gram matrix of \emph{unit} representatives. This gives
+\[
+ \frac{n^2}{16}\le n+\alpha^2(n-1)(n-2\sum_i D_i).
+\]
+It follows that
+\begin{equation}\label{dsum}
+ n\le\frac{1-\alpha^2}{1/16-\alpha^2}<49,\qquad
+ \sum_i D_i\le D(n)=\frac{n+n(1-n/16)/(\alpha^2(n-1))}{2}.
+\end{equation}
+
+At most $U=\lfloor10(n/5)^3\rfloor$ unordered triples have distinct
+labels. This follows by averaging the five counts in the third elementary
+symmetric function. Replacing two unequal counts by their mean
+cannot decrease that function. For a fixed triple there are four sign
+choices up to overall negation. There are also four signed sums of the
+three representatives up to overall negation, counted with multiplicity.
+Each sign choice for the $x_i$ tests three of these sums as companions,
+omitting the sum with all signs positive relative to the chosen signs.
+
+If two choices work, take the larger of the two long parameters $b$ and
+put $v=b-L$. The sum of the three tested parameters for that choice is
+less than $3(1+q)-v$ by \eqref{excess}. The omitted one is tested by the
+other choice with $v'\le v$, so it is less than $1+q+v'$ by nonnegativity
+of the other two $z_i$. Thus all four sum to less than $4(1+q)$.
+Their sum is four times the sum of the three $r_i$. Therefore the three
+$D_i$ sum to more than one.
+
+Each line belongs to at most $6((n-1)/4)^2$ of the unordered triples
+by averaging over the other four labels. By \eqref{dsum}, summing the
+three deficits over every triple bounds the number that can use two or
+more sign choices. The count of signed triples is at most
+\[
+ U+3\min\left(U,\left\lfloor6((n-1)/4)^2 D(n)\right\rfloor\right)
+ \le8908.
+\]
+The last comparison uses just $3\le n\le48$. The maximum occurs at 47.
+
+\subsection{Long lines per triple}
+The Gram matrix of $x_1,x_2,x_3$ dominates $(1-q)I$. Indeed the
+diagonal entry minus the sum of the absolute off-diagonal entries in
+row $i$ is at least
+\[
+ r_i-\sum_{j\ne i}(r_i+r_j-1)/2\ge 1-q .
+\]
+The transformation from the $x_i$ to the $u_i$ has eigenvalues $1,-2,-2$
+and is symmetric. The Gram matrix of the three companions has the same
+lower bound. Let $P$ denote projection onto their three-dimensional span.
+By \eqref{parity}, $|(w,u_i)|\le z_i/2$, so
+\[
+ \frac{s_{Pw}}b\le\frac{\sum_i z_i^2}{4b(1-q)}
+ \le\frac{(b-L)^2}{b(1-q)}
+ \le V_*=\frac{(B-L)^2}{B(1-q)} .
+\]
+Every long output for this triple has the same vertex. Thus every pair
+of them is compatible, and \eqref{parity} bounds the absolute cosine by
+$\ell=(B-2)/B$, by increasing both parameters to $B<4$.
+For $m$ such long lines, their normalized Gram matrix has squared
+Frobenius norm at most $m+m(m-1)\ell^2$. The Gram matrix obtained
+by projecting these unit representatives off the span is smaller in
+positive semidefinite order. Its squared Frobenius norm is no larger,
+its trace is at least $(1-V_*)m$ and its rank is at most thirteen.
+Thus
+\[
+ m\le\frac{1-\ell^2}{(1-V_*)^2/13-\ell^2}<32 .
+\]
+Since $31\cdot8908=276148$, this proves Proposition~\ref{count}.
+\section{A certificate criterion}\label{criteria}
+We give the analytic argument before describing the integer
+verification. Use $N=65535$ as a convenient normalizing factor.
+
+\subsection{The labeled Poisson inequality}
+Use the Fourier convention $\widehat f(y)=\int f(x)e^{-2\pi i x\cdot y}\,dx$.
+We take two lists of coefficients $z_{ij}$, indexed by $i=0,1$
+and $0\le j\le55$. The two indices $i$ refer respectively to label zero
+and to any one edge label. Set
+\[
+  B_j(t)=\sum_{k=0}^j\binom jk\frac{7!}{(7+k)!}(-t)^k,\qquad
+  P_i=\sum_j z_{ij} B_j,\qquad Q_i=\sum_j(-1)^j z_{ij} B_j.
+\]
+Our functions and their transforms are
+\begin{align*}
+ f_i(x)&=e^{-2|x|^2}P_i(4|x|^2),\\
+ \widehat f_i(y)&=(\pi/2)^8 e^{-\pi^2|y|^2/2} Q_i(\pi^2|y|^2).
+\end{align*}
+For example, multiply the generating function
+$\sum_j\binom{7+j}7 B_j(t)v^j=(1-v)^{-8}\exp(-tv/(1-v))$
+by $e^{-t/2}$ at $t=4|x|^2$. The Gaussian Fourier transform replaces
+$v$ by $-v$ and $t$ by $\pi^2|y|^2$, and contributes the factor
+$(\pi/2)^8$. Compare coefficients.
+
+Assume that on $[0,\infty)$ we have
+\begin{equation}\label{rays}
+ T=Q_0+10Q_1\ge0,\qquad Q_0-2Q_1\ge0,\qquad T(0)>0.
+\end{equation}
+This suffices for positivity in the labeled sum. Indeed a frequency
+of $\Lambda^*$ gives a character of $V$ evaluated on the translates
+of $\Lambda$. Its signs on $F$ have product one. When the number
+of minus signs is $0,2,4$, the sum of character values on the ten
+edges is respectively $10,-2,2$. Hence all the Fourier contributions
+after summing the fibers are nonnegative.
+
+Write $i(x)$ for the type of the allowed label of $x$. Poisson summation on the
+eleven fibers and retention of frequency zero give
+\begin{equation}\label{Poisson}
+ \frac{(\pi/2)^8 T(0)}{\cov(\Lambda)}
+ \le P_0(0)+\frac1N\sum_{x} H_{i(x)}(s_x),
+ \qquad H_i(s)=2N e^{-8s}P_i(16s),
+\end{equation}
+where the sum is over lines of allowed labels, short and long.
+
+\subsection{The angular inequality}
+Use the Chebyshev polynomials $T_j$ of the first kind and set
+\[
+ \vs(s)=(2-s)\left(1-\tfrac{11}{20}(s-1)\right)^4
+              \big(T_j(2s-3)\big)_{j=0}^6 .
+\]
+Regard $\vs$ as a column. For $0\le j\le6$ take positive semidefinite
+matrices $W_j$ of size seven and
+\[
+ M_j=\begin{pmatrix} U_j & R_j\\ R_j^\top& V_j\end{pmatrix}
+ \quad\text{of size fourteen}.
+\]
+For $j=0$ we require in addition that the enlarged matrix
+\[
+ G_0=\begin{pmatrix}g & c^\top\\ c & M_0\end{pmatrix}
+ \quad\text{be positive semidefinite},\qquad
+ c=\binom{c_0}{c_1}.
+\]
+For $j>0$ put $G_j=M_j$. The following table specifies a block
+$E_j(\lambda,\mu)$ for each pair of labels.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$\lambda,\mu$ & $E_j(\lambda,\mu)$\\
+\midrule
+$0,0$ & $U_j$\\
+$0,A$ or $A,0$ & $R_j$ or $R_j^\top$, respectively\\
+$A,A$ equal & $\tfrac52 V_j+W_j$\\
+$A,A'$ incident & $\tfrac54 V_j-\tfrac16 W_j$\\
+$A,A'$ disjoint & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $t=(r+s-a)/(2\sqrt{rs})$ define
+\[
+ K_{\lambda\mu}(r,s,a)=\sum_{j=0}^6
+   \vs(r)^\top E_j(\lambda,\mu)\vs(s)
+      \frac{C^{7}_{2j}(t)}{C^{7}_{2j}(1)}
+\]
+with the Gegenbauer polynomials $C^{7}_i$. Thus the third argument
+is a squared length divided by four. In particular
+$K_{\lambda\lambda}(s,s,0)$ uses $t=1$.
+
+The blocks of the labeled kernel are positive semidefinite at each
+degree, including the extra constant row and column at degree zero.
+For the contribution of $M_j$, tensor the Gram vectors of its first
+block with $\mathbf1/\sqrt5$ in $\R^5$, and the second block on edge
+$ab$ with $\sqrt5(e_a+e_b)/2$. Use $\mathbf1/\sqrt5$ also for
+the extra constant. This gives the factors in the table.
+The coefficients of $W_j$ on the edges form the Laplacian of the line
+graph of $K_5$ divided by six. This matrix is positive semidefinite
+by the sum of squared differences on incident pairs.
+
+For a short line $x$ write $\lambda_x=\pi_0(x)$.
+Put $D_i(s)=c_i^\top\vs(s)+K_{\lambda\lambda}(s,s,0)/2$
+where $\lambda$ has type $i$. The addition theorem for spherical
+harmonics gives
+\begin{equation}\label{anglebound}
+ \sum_{x\ {\rm short}}D_{i(x)}(s_x)
+   +\sum_{\{x,y\}\ {\rm input}}
+       K_{\lambda_x\lambda_y}(r,s,a)\ge-g/2.
+\end{equation}
+Indeed double the left side and add $g$. The result is a sum of
+squared norms, obtained by tensoring the labeled Gram vectors with
+the normalized harmonic evaluation vectors of the line directions
+and summing with coefficients $\vs$. Even degrees remove sign
+dependence. The omitted disjoint edge pairs have zero kernel.
+
+\subsection{Combining the two inequalities}
+Take nonnegative $b_0,b_1,\eta$. Require
+\begin{align}
+ H_i(s)+D_i(s)&\le b_i/(2+2i) &&(1\le s\le2),\label{single}\\
+ H_i(s)&\le0 &&(2\le s<\infty),\label{tail}\\
+ H_1(s)&\le-6\eta &&(L\le s\le B).\label{band}
+\end{align}
+For $L<b<B$ put
+\[
+ \Omega(a,b)=\min\{1,80(b-L),80(B-b)\}
+   \max\left\{-2,1-\frac{3(a+b-4)}{2(b-L)}\right\},
+\]
+and put $\Omega=0$ elsewhere. To an input pair of labels
+$\lambda,\mu$ with $a<2$ assign the price $J_{\lambda\mu}(a,b)$
+in the following table.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Input labels & Price\\
+\midrule
+$0,0$ & $H_0(b)$\\
+$0,A$ or $A,0$ & $H_1(b)$\\
+$A,A$ equal & $H_0(b)/2$\\
+$A,A'$ incident & $H_1(b)/3-\eta\Omega(a,b)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Our two final requirements concern pairs and triples. For inputs
+of the listed types require
+\begin{align}
+ K_{\lambda\mu}(r,s,a)&\le0
+   &&(1\le r,s\le2,\ 2\le a\le r+s),\label{pair}\\
+ \sum_{\rm cyc}\left[K_{\lambda\mu}(r,s,a)+
+          J_{\lambda\mu}(a,2(r+s)-a)\right]&\le0
+   &&(1\le r,s,a\le2).\label{cyc}
+\end{align}
+In \eqref{cyc} cycle the three labeled parameters
+$(\lambda,r),(\mu,s),(\lambda+\mu,a)$. Up to relabeling these
+are three zeros, two copies of one edge and a zero, or three edges
+of a triangle.
+
+\begin{prop}\label{criterion}
+Under \eqref{rays} and \eqref{single}--\eqref{cyc},
+\begin{equation}\label{final}
+ \frac{(\pi/2)^8 T(0)}{\cov(\Lambda)}
+ \le Z_* = P_0(0)+\frac{g}{2N}
+       +\frac{4096(b_0+10 b_1)+3\eta C_*}{N}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Sum $H_i$ over all lines of allowed labels, $D_i$ over short ones,
+and $K$ over input pairs. Equations \eqref{Poisson} and
+\eqref{anglebound} give a lower bound for this sum.
+For the upper bound, \Lem{cube} and \eqref{single} cap the short
+one-line terms by $4096(b_0+10b_1)$. Inputs with two long outputs
+are handled by \eqref{pair}. For the others group the pairs in triples
+as in \Sec{classes}. Equation \eqref{cyc} bounds their total kernel
+by the negative of the sum of the prices.
+
+We are left to bound the long terms less the prices. Fix one long line.
+With no companion, its term is nonpositive. In the first three rows
+of the price table, the total price for that line is at least its term
+by \eqref{tail} and the multiplicity bounds. In the last row this
+remains true for one or two companions since $\Omega\le1$ and
+\eqref{band} holds throughout the support. With three companions,
+the excess of the term over all its prices is
+$\eta\sum_i\Omega(a_i,b)$. If the sum is positive, the common
+multiplier is positive, and none of the maxima defining the three
+factors can equal $-2$, since the other two are at most one.
+Consequently
+\[
+ 0<3-\frac{3\sum_i z_i}{2(b-L)} .
+\]
+This is exactly \eqref{excess}. Proposition~\ref{count} now gives a
+total excess at most $3\eta C_*$. Combining the bounds gives
+\eqref{final}.
+\end{proof}
+\section{Finite verification}\label{arith}
+\begin{lemma}\label{cert}
+There are coefficients and matrices satisfying the hypotheses of
+Proposition~\ref{criterion} with $Z_*>0$ and
+\[
+  \frac{(\pi/2)^8 T(0)}{5 Z_*}>16.0315294609 .
+\]
+\end{lemma}
+Together with \eqref{final} this proves Theorem~\ref{gap}.
+
+\begin{proof}[Computer-assisted proof of \Lem{cert}]
+The file \code{five.json} contains the witness. Its SHA-256 digest is
+\begin{center}
+\footnotesize\code{2f6d46a6f405bbfc2d1613e6bea89a331945ee84a4820828c2e45ed3008e4c0b}.
+\end{center}
+Divide the entries of \code{G}, \code{W}, \code{b}, \code{z} and
+\code{eta} by $10^{14}$. Indices run from zero. These data are precisely
+$G_j,W_j,b_i,z_{ij},\eta$ in \Sec{criteria}. The other entries
+give dimensions, scale, $q,B,C_*$. All inequalities are homogeneous
+in the entries with this scale. The verifier uses the integers throughout
+most of the calculation. The required files and the command are
+\begin{center}
+\code{count.py}\quad \code{core.py}\quad \code{verify.py}\quad
+\code{five.json}\\[4pt]
+\code{python -B verify.py}
+\end{center}
+Use Python with assertions enabled, NumPy and python-flint.
+No numerical optimization is needed for verification.
+
+\paragraph{Scalar and matrix tests.}
+The short calculation in \code{count.py} checks the count in
+\Sec{collision}. Symmetric elimination over the rationals checks
+positive definiteness. For the ratio we use the rational lower bound
+$3.141592653589793$ on $\pi$, verified by the alternating sums
+for Machin's formula. The output floor at scale $10^{10}$ is
+$160315294609$. We check all the polynomial signs in \eqref{rays}
+and \eqref{tail} by expansion on the positive ray and subdivision
+until all coefficients are nonnegative. A bounded interval $[l,h]$
+can be mapped from that ray by $t\mapsto(l+ht)/(1+t)$, clearing
+a positive denominator. For the ray itself one splits at one, translating
+the right part and using reciprocal reversal and translation for the
+left. The same test applies to \eqref{single} and \eqref{band}
+after multiplying by $e^{8s}$. Replace this last exponential by
+both endpoints of its enclosure given by the series through degree
+$110$ and tail $24^{111}/(111!(1-24/112))$, valid for $s\le3$,
+$s\ge0$. Both endpoints are tested because the multiplier may have
+either sign.
+
+\paragraph{Polynomials in three variables.}
+For \eqref{pair} take $a=2+(r+s-2)u$ with $u\in[0,1]$.
+Drop the two nonnegative taper factors in $\vs$ and multiply by
+$(rs)^6$. This gives a sufficient polynomial sign test since the
+Gegenbauer degrees are even. For \eqref{cyc} multiply by $(rsa)^6$
+and retain the tapers. The only approximation needed now is an
+upper polynomial for each $H_i(b)$.
+
+Begin with intervals of width $1/8$ for $r,s,a$. On such a box
+write $b=m+ht$ with $h=5/16$ and $|t|\le1$. For the exponential
+enclosures set
+\[
+ A_n(x)=\sum_{j=0}^{n-1}x^j/j!,\qquad
+ E_n(x)=\frac{x^n}{n!(1-x/(n+1))}.
+\]
+Take $[A,D]$ enclosing $e^{8m}$ by the sum and this tail at $n=186$,
+and $[C,E]$ enclosing $e^{8h}$ at $n=47$. For
+$J(t)=2N P_i(16(m+ht))$, compute $J(t)A_{47}(-8ht)/A$.
+The uniform error is at most
+\[
+ \|\operatorname{coeff}J\|_1
+ \left((1/A-1/D)E+(E-C)/A\right).
+\]
+Truncate the coefficients toward zero to integers in the original
+file scale, charging one unit each. Discard degrees above seventeen,
+charging the absolute sum discarded. Add an integer strictly above
+the combined charges and error to the constant. This gives the
+required upper polynomial for each occurrence of $H_i$.
+
+\paragraph{The price on three incident edges.}
+In a triangle of three edge labels order the initial intervals
+by increasing lower endpoint. Then only $b=2(r+s)-a$, with $a$
+in the last interval, can meet $[L,B]$. The verifier checks this
+inequality for every box. Let $A$ now be the polynomial upper bound
+on the cyclic sum without the $\Omega$ term, after clearing denominators.
+Write
+\[
+ d=b-L,\quad e=B-b,\quad z=2(r+s-2),\quad
+ R=\eta(rsa)^6,\quad u=1/80 .
+\]
+Outside the band check $A\le0$. On each row of the table it suffices
+that the smaller of the two expressions be nonpositive.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Interval for $b$ & First expression & Second expression\\
+\midrule
+$[L,L+u]$ & $A+160dR$ & $A-80(d-3z/2)R$\\
+$[L+u,B-u]$ & $A+2R$ & $dA-(d-3z/2)R$\\
+$[B-u,B]$ & $A+160eR$ & $dA-80e(d-3z/2)R$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the two branches of the maximum in $\Omega$, with
+positive denominators cleared in the last two rows. At $d=0$ the
+first expression is $A$ and the second is at least $A$.
+
+\paragraph{Bernstein tests.}
+On $[l,h]$ the Bernstein coefficient of $x^j$ in degree $n$ at index
+$i$ is
+\[
+ \frac{1}{\binom ni}\sum_k\binom jk\binom{n-j}{i-k}l^{j-k}h^k .
+\]
+Apply these matrices along the three axes with integer arithmetic and
+common denominators. Round the resulting coefficients upward in
+units of $2^{-41}$ after dividing out the scale of the file. Split
+dyadically using de Casteljau averaging rounded upward. Initial
+integer magnitudes below $2^{61}$ ensure that the averages can be
+formed with signed 64-bit arithmetic. A nonpositive maximum coefficient
+certifies a box by the nonnegative Bernstein basis. Subdivision
+continues until every box is certified. Symmetries are only used
+on sets of initial intervals having interchangeable labels.
+
+There is an optional shortcut for the table. On a box intersecting
+$l\le b\le h$, with the two polynomials $A_1,A_2$ in a common
+Bernstein degree, it suffices to check a nonpositive upper coefficient
+bound on
+\[
+  vA_1+(T'-v)A_2+k(b-b_0),\qquad
+  0\le v\le T',\quad T'>0,\quad
+  b_0=\begin{cases}l&k\ge0,\\h&k<0.\end{cases}
+\]
+Indeed the last term is nonnegative on the required part of the box.
+The polynomials here are in the common rounded units.
+Floating point arithmetic only proposes the three integers.
+The linear term uses the exact values of an affine function at the
+Bernstein grid, rounded upward in three separate summands. The
+verifier checks that each such summand has magnitude below $2^{59}$
+and that the product of $T'$ with any input coefficient magnitude
+is at most $2^{59}$. Thus the final test uses integers with no overflow.
+Returning false throughout the function \code{affine} disables
+this shortcut.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Test & $0,0$ & $A,A$ equal & $A,A'$ incident & $0,A$\\
+\midrule
+Pair leaves & 360 & 321 & 289 & 692\\
+\midrule
+Test & $0,0,0$ & $A,A,0$ & Three edges & \\
+\midrule
+Triangle leaves & 638 & 904 & 1813 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The table gives the numbers of terminal boxes in the recorded run,
+including pruned parts of the bands. The three-edge test also passed
+using just subdivision, with $288824$ terminal boxes. The verifier
+returns the lower bound above and all sign tests pass.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{lattice}
+\emph{Barnes--Wall optimality among lattices in dimension sixteen.
+One inequality for the vectors near the first shell.}
+Companion research draft, Theorem~1 and Section~3.
+The source and arithmetic tests are in
+\href{https://github.com/JUrban/sp2/tree/research/solo16/followup/solo16/single}
+{\code{followup/solo16/single}}.
+\end{thebibliography}
+\end{document}

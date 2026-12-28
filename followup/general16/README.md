@@ -8,6 +8,8 @@ The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The t
 
 **[Perfect forms for a fixed binary code](reflectcode/perfect/perfect.pdf)** · [Hypotheses and checks](reflectcode/perfect/README.md). Local minima are perfect and strictly eutactic on allowed contacts. The entire ambient metric need not be integral even at a global optimum. Two explicit codes have minimum ambient covolume one half using the lattice theorem, including one at $2013/2048$ of Barnes–Wall density.
 
+**[Ten short directions](reflectcode/ten/ten.pdf)** · [Proof and checks](reflectcode/ten/README.md). Ten antipodal pairs of squared length at most 2.0008 in a lattice without short triangles force covolume above 6.0281670014. This covers the remaining six-site case whenever one of its six slices has ten such pairs, in particular whenever the ambient lattice has at least 35 in total.
+
 **[Thirteen short directions](reflectcode/layers/layers.pdf)** · [Proof and checks](reflectcode/layers/README.md) · [Distorted full frames](reflectcode/frame/frame.pdf). If a lattice has no triangle of three distances below two and has thirteen antipodal pairs of squared length at most two, its covolume is at least eight, sharply. This gives the desired bound for any separated subset. A projection to eight dimensions and a Fourier test on shifts and their doubles give the two cases.
 
 **[Deforming contact designs](stretch/stretch.pdf)** · [Hypotheses and checks](stretch/README.md). For every even-distance periodic equality model, a linear change with ratio of extreme singular values at most 1.86 cannot improve density. Ratio 1.80 works with errors of 0.01 on each contact, including nonperiodic placements.

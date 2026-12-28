@@ -1,5 +1,7 @@
 # Short vectors and a common direction of stretch
 
+**[Counting short lines](../sumfree/counting/README.md)**. The sharp bound holds above quarter occupancy when the short labels span at most nine dimensions in the full parity quotient. In this range the case with an odd relation has volume per site above 16.08. The new paper also gives geometric bounds without prescribed periods.
+
 [One short pair, six pages](singleline.pdf) · [Length fifteen, five pages](fifteen.pdf) · [Earlier criteria](../folded/README.md) · [Rank five](../rank5/README.md)
 
 A binary packing consists of whole cosets of $2M$ in a full lattice $M$ in dimension sixteen. This includes every full-dimensional packing preserved by reflection about each of its sites. The fraction $\alpha$ of the lattice sites that are occupied depends on the choice of $M$. The separation is two.

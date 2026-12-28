@@ -1,5 +1,7 @@
 # Five translates with reflection symmetry
 
+**[Counting short lines](sumfree/counting/README.md)**. The sharp bound holds above quarter occupancy when the short labels span at most nine dimensions in the full parity quotient. In this range the case with an odd relation has volume per site above 16.08. The new paper also gives geometric bounds without prescribed periods.
+
 **[New stretch argument](singleline/README.md)**. The sharp bound now holds above $793/2048$ occupancy at every binary rank. The last six-site case would require at least 27 short lines in the four-set classes to attain or improve on the target density.
 
 [Ten-page proof](five.pdf) · [LaTeX](five.tex) · [Integer witness](five.json) · [Verification log](verify.log) · [Lattice theorem](../../solo16/single/README.md)

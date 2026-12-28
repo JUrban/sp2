@@ -1,5 +1,7 @@
 # Lattices without short triangles
 
+**[Counting short lines](counting/README.md)**. The sharp bound holds above quarter occupancy when the short labels span at most nine dimensions in the full parity quotient. In this range the case with an odd relation has volume per site above 16.08. The new paper also gives geometric bounds without prescribed periods.
+
 [Six-page proof](sumfree.pdf) · [LaTeX](sumfree.tex) · [Exact verifier](check.py) · [Integers](cover.json) · [Numerical search](search/README.md)
 
 **Theorem.** A full Euclidean lattice of dimension sixteen in which no three distinct points have all mutual distances below two has covolume greater than **4.2811995996**. Include collinear triples. The proof does not depend on the result on lattice optimality or any restriction on the metric.

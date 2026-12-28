@@ -6,6 +6,8 @@
 
 For **arbitrary packings** in dimension 16, the [verified upper bound](followup/general16/flat/README.md) is **0.022428351631302**. The target is $\pi^8/(16\cdot8!)=0.01470816439743\ldots$. The general problem remains open. See the [replay instructions](followup/general16/flat/README.md#reproduction) and [checks on a standalone copy](followup/general16/flat/replay/).
 
+**[Short labels in dimension sixteen](followup/general16/reflectcode/sumfree/counting/README.md)** · [New seven-page draft](followup/general16/reflectcode/sumfree/counting/counting.pdf) · [A common stretch](followup/general16/reflectcode/singleline/fifteen.pdf). For binary packings the sharp bound holds above 793/2048 occupancy at every rank or above one quarter when the short labels have rank at most nine in the full parity quotient. See also the [sharp grid result for all 34 partitions into four blocks](followup/general16/blocks/mixed/README.md).
+
 **Selected extensions beyond lattices** include [independent displacements near linear images](followup/general16/stretch/stretch.pdf), [the 13-direction theorem](followup/general16/reflectcode/layers/layers.pdf), [sharp bounds for pieces in different orientations](followup/general16/localcell/pieces/pieces.pdf) and [nonintegral minimizing metrics for fixed codes](followup/general16/reflectcode/perfect/perfect.pdf). The [general guide](followup/general16/README.md) lists hypotheses and verification instructions.
 
 **[16D follow-up](followup/d16/README.md)** · [Two-page PDF](followup/d16/note.pdf) · The review of the Opus certificate and the subsequent refit give a strict upper bound of **0.022860998147921**. The sprint reports and tables below preserve the earlier results.

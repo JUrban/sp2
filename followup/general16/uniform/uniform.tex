@@ -314,3 +314,183 @@ The auxiliary $\kappa'$ does not enter the bound $\kappa$
 or the list of types. Iteration terminates in at most
 $1+\lfloor C/\kappa\rfloor$ steps.
 \end{proof}
+\section{Fourier means on one grid}
+
+For a grid $L=t+\Lambda$, $\Lambda=B\Z^d$, write
+\[
+  a_L(v)=M\big(\ones_L(p)\expo(-v\cdot(p-t))\big).
+\]
+Its modulus is bounded by the density of $X\cap L$ and it is
+periodic in $v$ with period lattice $\Lambda^*$.
+
+\begin{lemma}\label{high}
+If $L$ comes from a finite type list, then for every fixed
+$r>0$ the implication
+\[
+               |a_L(v)|\ge r\quad\Longrightarrow\quad
+                          v\in J^{-1}\Lambda
+\]
+holds for an integer $J\ge1$ computed from that list, $Q,C$
+and a positive rational lower bound on $r$.
+\end{lemma}
+
+\begin{proof}
+First we have
+\begin{equation}\label{average}
+ a_L(v)=\lim_{N\to\infty}\frac1{(2N+1)^d}
+       \sum_{z\in[-N,N]^d\cap\Z^d}
+                 \expo((v+w_z)\cdot t)c(v+w_z),
+              \qquad w_z=B^{-\top}z.
+\end{equation}
+Check the formula separately on each grid $u+\Gamma$ of the
+qualitative decomposition. If $\Gamma$ and $\Lambda$ are
+incommensurable, intersections on both sides have rank less
+than $d$. Indeed only $v+w_z\in\Gamma^*$ can contribute
+on the right, and commensurability of full lattices is equivalent
+to commensurability of their duals. Thus both sides vanish.
+Otherwise split $u+\Gamma$ into translates of
+$K=\Gamma\cap\Lambda$. For each piece $y+K$, either
+$v\notin K^*$ and both sides are zero, or $v\in K^*$ and
+the average of $\expo(w_z\cdot(t-y))$ on the right selects
+exactly the case $y\in L$. This proves \eqref{average}.
+
+For $|a_L(v)|\ge r$, a lower proportion at least $r/C$ of
+the summands must have $v+w_z\in S_X$. Choose $A$ so that
+$AQ|w_z|^2/2$ is integral for all $z$, by clearing the
+denominators of the dual types and a factor two. By \eqref{Q}
+all these indices solve
+\[
+       AQ(B^{-1}v)\cdot z\equiv -AQ|v|^2/2\pmod1.
+\]
+If one coordinate on the left has irrational coefficient, the
+equation has at most one solution on each corresponding line.
+For a rational coefficient of order $l$ the upper proportion
+on the lines is at most $1/l$ in the limit. Thus each
+coefficient is rational with denominator at most $C/r$.
+One can use $J=AQ\lceil C/r\rceil!$.
+\end{proof}
+
+We will use the observation that the intersection of several
+grids from a bounded collection, if of density at least $r>0$,
+is itself from a finite type list depending on $r$.
+Indeed its lattice is a sublattice of one of their lattices
+of covolume at most $1/r$, so its index is bounded. Sublattices
+of index at most $h$ can be enumerated by working modulo
+$h!$ times the original lattice. This argument also applies
+to a single grid.
+
+\begin{prop}\label{cover}
+All of $X$ is covered by a bounded collection of grids.
+\end{prop}
+
+\begin{proof}
+Take $b=\eta/2$ in \Lem{most} and let $k$ bound the number
+of grids there. Suppose $|c(v)|\ge\eta$. The contribution from
+uncovered points is at most $\eta/2$ in modulus. Inclusion-exclusion
+on the covered part shows that on some nonempty intersection
+$L$ the restricted mean has modulus at least $r=\eta/2^{k+1}$.
+In particular $L$ has density at least $r$, so the observation
+and \Lem{high} show that every such $v$ is on one of a bounded
+collection of lattices.
+
+Choose a maximal set of vertices without off-diagonal edges in
+the graph. Its size is at most $1/\tau$. Every point is adjacent
+to some one of these anchors $y$, so is of the form $y+Qv$
+with $|c(v)|\ge\eta$. This proves the proposition.
+\end{proof}
+
+\section{Returning to the indicator}
+
+A \emph{family} here consists of a lattice and a finite number
+of its distinct cosets with complex weights. Its function is
+the sum of the weighted indicators, so at most one coset of
+the family contributes at a point. We call data bounded when
+the number of families, types and cosets are controlled as
+above. We make no arithmetic assumption on the shifts or weights.
+
+\begin{lemma}\label{approx}
+There is a bound $m\ge1$ so that for any rational
+$\epsilon>0$, $\ones_X$ is approximated with uniform error
+less than $\epsilon$ on $\R^d$ by a sum of at most $m$ such
+families, with data bounded in terms also of $\epsilon$.
+The bound $m$ is fixed \emph{before} $\epsilon$ is chosen.
+\end{lemma}
+
+\begin{proof}
+Use the cover of Proposition~\ref{cover} within the mean in
+\eqref{point}. Inclusion-exclusion gives at most $m=2^k$
+signed terms if that cover uses at most $k$ grids. A lower
+rank intersection contributes zero. Ignore also intersections
+of density below $s=\epsilon/(3m|\alpha|)$, with total error
+at most $\epsilon/3$. Every remaining intersection $L=t+\Lambda$
+has one of finitely many types by the observation above.
+
+Write $y=x-t$. On $\Lambda$ the function
+$v\mapsto \expo(|v|^2/(2Q))$ has period lattice $D\Lambda$
+for an integer $D$ computable from $Q$ and these types, by the
+rational Gram condition. Write its finite Fourier expansion as
+\[
+          \sum_{\beta\in D^{-1}\Lambda^*/\Lambda^*}
+                    b_\beta\expo(\beta\cdot v),\qquad |b_\beta|\le1.
+\]
+The term from $L$ in \eqref{point} is therefore
+\begin{equation}\label{rebuild}
+     \pm\alpha\expo(|y|^2/(2Q))\sum_\beta b_\beta\,
+                             a_L(y/Q-\beta).
+\end{equation}
+The same formula proves that each required restricted mean
+of the quadratic phase exists. In the sum set $a_L$ to zero
+wherever its modulus is below $s/D^d$, for an additional
+error of at most $\epsilon/3$ over all the terms.
+After this change the sum over $\beta$ is still periodic
+in $y$ with period lattice $Q\Lambda^*$. By \Lem{high}
+it is supported on a bounded number of cosets of this lattice.
+Indeed its support lies in
+$Q(J^{-1}\Lambda+D^{-1}\Lambda^*)$, a lattice containing
+$Q\Lambda^*$ with bounded index since $\Lambda$ and $\Lambda^*$
+are commensurable by the rational Gram condition. Call this
+larger lattice $W$. Its Gram denominators are bounded, so
+$\expo(|y|^2/(2Q))$ on $W$ has period lattice $D'W$ for
+a computable integer $D'$. Thus the whole modified expression
+\eqref{rebuild} is a single family with lattice $D'Q\Lambda^*$,
+including the translation by $t$. This proves the lemma.
+\end{proof}
+
+\subsection{Combining families and rounding}
+
+Here is a finite operation on any such sum. Given $s$ cosets in
+total, if two families with lattices $\Lambda,\Gamma$ have
+\[
+  \min\{[\Lambda:\Lambda\cap\Gamma],
+           [\Gamma:\Lambda\cap\Gamma]\}\le s,
+\]
+merge the families on the common intersection, splitting their
+cosets accordingly. Combine weights on coincident cosets, omitting
+zero weights. Both indices in this operation are bounded, since
+their ratio is the ratio of two known covolumes in some order.
+It follows inductively that the bounds for types and coset counts
+are computable. The number of families drops by one. Repeat
+until there is no such pair.
+
+In the resulting representation each coset has points outside
+all the others. Indeed within its family the cosets are disjoint.
+Across families its intersection with each other coset has
+relative density zero or at most $1/(s+1)$, with $s$ now the
+final number of cosets. Thus the finite union of these
+intersections has relative density less than one.
+
+\begin{proof}[Proof of Theorem~\ref{list}]
+Use \Lem{approx} with $\epsilon=1/(2m+2)$ and apply the merging
+operation. Each weight is within $\epsilon$ of either zero or
+one by evaluating at a point outside the other cosets. Round
+each weight accordingly. At every point at most $m$ weights
+are present. The rounded sum differs from $\ones_X$ by less
+than $(m+1)\epsilon<1$ and is integral, so is exactly $\ones_X$.
+The cosets with rounded weight one must consequently be disjoint.
+\end{proof}
+
+In particular the argument avoids any step from an approximation
+in density to an assertion about all points without an additional
+identity. The anchors in Proposition~\ref{cover} use the pointwise
+relation \eqref{point}. The approximation before rounding is
+uniform for the same reason.

@@ -1,11 +1,11 @@
 # Unrestricted upper bound with an overlap correction
 
-For arbitrary packings of unit balls in sixteen dimensions the new candidate gives the upper density
+For arbitrary packings of unit balls in sixteen dimensions the new bound gives the upper density
 \[
   \frac{4632943884025473085937115718}{206437367434108037420956862925}
     <0.022442370495276.
 \]
-At the same time a different radial replacement gives a disjoint allocation of volume greater than 10.4859873350642 to each center inside distance $\sqrt3$. The [primary local verification](verify.log) and both radial verifications have passed. A second full local verification is in progress. These are research drafts subject to independent review.
+At the same time a different radial replacement gives a disjoint allocation of volume greater than 10.4859873350642 to each center inside distance $\sqrt3$. Both full local tests passed, with [interval subdivision](verify.log) and [fixed-point arithmetic](crosscheck.log), as did both radial comparisons. The fixed-point tests covered 2,614,999 nodes in case zero and 18,778,672 nodes in case one. These are research drafts subject to independent review.
 
 ## Certificate
 

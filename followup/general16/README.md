@@ -4,7 +4,15 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
-**[Unrestricted upper density of 0.022454232096732](share/README.md)** · Two full local checks and two radial comparisons. A second radial replacement gives a finite disjoint allocation of more than 10.4804543849323 within radius $\sqrt3$. The target volume is 16.
+**[Unrestricted upper density of 0.022442370495276](diamond/verification.md)** · Both arithmetic implementations and both radial comparisons passed. [Four-point inequality](diamond/README.md). An alternative radial choice gives a finite disjoint allocation of volume greater than 10.4859873350642 in radius $\sqrt3$ about each center. Independent review remains desirable.
+
+**[Sharp bound under a spectral condition](visible/visible.pdf)** · [Source](visible/visible.tex). Vanishing Fourier coefficients at squared frequencies in a finite initial list of intervals $(1,2),(3,4),\ldots$ suffice, by using the earlier stability theorem. For the full list the proof is independent and forces exact integrality and identical shell counts at every center. This condition permits cancellations between translates.
+
+**[Reciprocal integrality](dual/dual.pdf)** · [Source](dual/dual.tex). An embedding theorem for even lattices in rank sixteen and a description of all packings for which the entire reciprocal lattice has integral squared lengths. A check below squared length 12.5 suffices.
+
+**[Two Fourier tests obtained by lifting to dimension 24](lift/lift.pdf)** · [Source](lift/lift.tex). Averaging the tests allows nonlattice examples. A sparse simplex defeats a universal splitting. The last theorem gives a single scalar sufficient condition.
+
+**[Earlier unrestricted upper density of 0.022454232096732](share/README.md)** · Two full local checks and two radial comparisons. A second radial replacement gives a finite disjoint allocation of more than 10.4804543849323 within radius $\sqrt3$. The target volume is 16.
 
 **[A sharp bound under the 11.75 condition](directed/directed.pdf)** · [Source and checks](directed/README.md). With separation two, assume squared distances strictly below 11.75 between distinct centers are in $\{4,6,8,10\}$. This suffices for the sharp density bound, even with a small positive tolerance. Applicability to non-lattice packings depends only on the distance rule.
 

@@ -1,5 +1,7 @@
 # An overlap inequality in dimension sixteen
 
+**[Bound 0.022442370495276 and verification](verification.md)**
+
 This is a local four-point inequality for arbitrary packings. Use minimum separation one in this proof and put $\epsilon=9/2000$. Unlike the parameter $e$ in the [long-edge criterion](../obtuse/criterion.md), $\epsilon$ applies to every one of five of the six squared distances in a set of four centers.
 
 ## Statement

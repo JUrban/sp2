@@ -95,6 +95,13 @@ class Line(Forms):
         for i, F in enumerate(self.ray):
             print("Ray", i, nonnegative(F, 32 if i >= 2 else 0), flush=True)
 
+    def cases(self):
+        return [
+            (1, 1 / self.level, (X - 1) * Y / (1 - self.level), X, self.b),
+            (1 / self.level, 2, Y, constant(1), self.b),
+            (1, 2, constant(1), constant(1), self.e),
+        ]
+
     def diagonal(self, fine=False):
         k, p = self.k, self.p
         v = [taper(X) * t for t in basis(X, k)]
@@ -108,11 +115,7 @@ class Line(Forms):
         E = poly([Q(8**j, fac(j)) for j in range(deg)])
         rem = Q(16**deg, fac(deg)) / (1 - Q(16, deg + 1))
         count = 0
-        for a, b, u, w, h in [
-            (1, 1 / self.level, (X - 1) * Y / (1 - self.level), X, self.b),
-            (1 / self.level, 2, Y, constant(1), self.b),
-            (1, 2, constant(1), constant(1), self.e),
-        ]:
+        for a, b, u, w, h in self.cases():
             if a == b:
                 continue
             # q=u/w in each part. Clear w^p.

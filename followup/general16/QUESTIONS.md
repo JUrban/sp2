@@ -2,13 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 20:31 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 20:58 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
 
-**Three-point constraints.** [The pointwise version](uniqueness/allradii/README.md) has a uniform gap at all radii. To go further try a joint measure on all three sides invariant under changing vertices, with the angular inequalities at every root. Does requiring that measure to be symmetric force an upper bound on the atom at zero that the pointwise proof misses? This is a test of a method with a real prospect of use.
+**Three-point constraints.** [The symmetric construction](uniqueness/cyclic/README.md) excludes a proof by the full Euclidean three-point bound in dimension 16, even at infinite range. The next constraint has to see more. Test whether a fourth point excludes these data. Can four-point consistency force integral rounding, or do we need to use the geometry of larger local groups?
 
 **Rounding.** [The first theorem](round/README.md) handles up to one missing neighbor with explicit tolerances. [The subset proof](round/missing/README.md) now forces a unique periodic maximal extension in the exact case. Its near-contact version gives a sharp bound for the whole packing. The next step is to treat arbitrary failures of the star test. One cannot assume a nonempty qualifying subset in each near-optimal configuration, since a separated repetition of finite pieces need not have any. Try a volume bound that charges for scattered defects, together with a separate argument in regions where the test fails everywhere.
 

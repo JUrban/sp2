@@ -1,0 +1,520 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A uniform gap for the three-point sphere packing bound in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THREE-POINT BOUNDS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\rd}{\mathop{}\!{\rm d}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\me}{\mathcal M}
+\newcommand{\Br}{\mathcal K}
+\newcommand{\gam}{\gamma}
+\newcommand{\sigs}{\sigma}
+\newcommand{\gauss}{\mathcal G}
+\newcommand{\QF}{\mathfrak q}
+\newcommand{\Qmeasure}{\mathcal D}
+\newcommand{\smhead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}A uniform gap for the three-point sphere packing\\[3pt]
+bound in dimension sixteen\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}SYMMETRIC TRIANGLE DATA \quad / \quad NO TRUNCATION \quad / \quad FINITE CERTIFICATE}
+
+\medskip
+\noindent
+The Euclidean three-point bound of Cohn, de Laat and Salmon is at least $1.032$ times the density of the Barnes--Wall lattice in dimension sixteen. This applies to the strengthened bound using a sum over all three vertices, at unlimited range. We exhibit positive pair and triangle measures with the required symmetries. To check a family of integral operators we use a Fourier lower bound outside a ball, then polynomial trials with controlled error inside a finite interval. All parameters are printed in the paper.
+
+\section{Statement and scope}
+
+Write $V=\pi^8/8!$, $S=16V$ and $\widehat f(\xi)=\int f(x)e^{-2\pi i x\cdot\xi}\rd x$. Use minimum distance $2$. The packing density corresponding to number density $\rho$ is $V\rho$.
+
+\begin{theorem}\label{main}
+Let $f$ be real, continuous and integrable on $\R^{16}$ with $\widehat f(0)=1$ and $\widehat f\ge0$. Let $K$ be a symmetric real positive semidefinite kernel on $\R^{16}$. Suppose
+\begin{align}
+ f(x)+2K(0,x)+K(x,x)&\le0 &&(|x|\ge2),\label{pair}\\
+ K(x,y)+K(-x,y-x)+K(-y,x-y)&\le0
+ &&(\min(|x|,|y|,|x-y|)\ge2).\label{triple}
+\end{align}
+In \eqref{pair} it suffices to impose the inequality after averaging over $x,-x$. There is an absolute constant $\rho>129/2000$ such that
+\[
+ \boxed{\quad f(0)+K(0,0)\ \ge\ \rho\ >\ \frac{129}{2000}
+ =1.032\cdot \frac{1}{16}.\quad}
+\]
+In particular $\Delta_{3,\R^{16}}>1.032\,V/16$ in the notation of \cite[Definition 2.2]{CDLS}.
+\end{theorem}
+
+This is an obstruction to proving optimality with a specific family of upper bounds. The constructed data need not be realized by any packing. The optimal packing density in $\R^{16}$ remains undetermined here.
+
+The signs are those of \cite[(2.4), Theorem 2.4]{CDLS}. In Definition 2.2 take the translation-invariant empty-set kernel as $f(x-y)$ and the kernel anchored at $z$ as $K(x-z,y-z)$. Grouping terms on two and three distinct points gives exactly the averaged signs above. The normalized integral is one and positive definiteness gives $\widehat f\ge0$. We also allow discontinuous $K$. Extending the kernel of \cite[Theorem 1.1]{CDLS} by zero outside its pair of cutoff balls satisfies the hypotheses. Tests using additional four-point information are outside the theorem.
+\newpage
+\section{Sufficient conditions on two measures}
+
+Let $\nu$ be a positive locally finite Borel measure on $\R^{16}$, even and supported on $|x|\ge2$. Let $\tau$ be a positive locally finite Borel measure on pairs $(x,y)$ with $\min(|x|,|y|,|x-y|)\ge2$, invariant under the two maps
+\[
+ (x,y)\mapsto(y,x),\qquad (x,y)\mapsto(-x,y-x).
+\]
+The following conditions will suffice.
+\begin{align}
+ &\eta=\delta_0+\nu-\rho\,\rd x\ \text{is a finite signed measure with }\widehat\eta\ge0,
+ \label{pairpsd}\\
+ &\QF(u)=\int u(x)^2\rd\nu(x)+\int u(x)u(y)\rd\tau(x,y)
+                -\left(\int u\rd\nu\right)^2\ge0
+ \label{psd}
+\end{align}
+for every real Borel simple function $u$ with bounded support.
+
+\begin{lemma}\label{transfer}
+Conditions \eqref{pairpsd} and \eqref{psd} imply $f(0)+K(0,0)\ge\rho$ under the hypotheses of Theorem~\ref{main}.
+\end{lemma}
+\begin{proof}
+Integrating $\widehat f$ against $e^{-\pi s|\xi|^2}$ and letting $s\downarrow0$ shows $\int\widehat f=f(0)$ by the Gaussian approximate identity and monotone convergence. Now $f$ is bounded and $\nu$-integrable in absolute value. Fourier inversion gives
+\[
+ f(0)+\int f\rd\nu=\rho+\int\widehat f(\xi)\widehat\eta(-\xi)\rd\xi\ge\rho.
+\]
+We show $\int f\rd\nu\le K(0,0)$. For any kernel $L$ given by dot products of finite-dimensional simple vector fields of bounded support, \eqref{psd} and completion of the square give
+\begin{equation}\label{linear}
+ L(0,0)+\int(2L(0,x)+L(x,x))\rd\nu(x)+\int L(x,y)\rd\tau(x,y)\ge0 .
+\end{equation}
+We explain how to use this for $K$ without imposing any regularity.
+
+For a large centered cube $A$ multiply $K(x,y)$ by
+\[
+ w(x,y)=|A\cap(A-x)\cap(A-y)|/|A|.
+\]
+This is a positive kernel by integrating the products $\ind_A(z+x)\ind_A(z+y)$ over $z\in A$. The product kernel $K_A$ remains positive by tensor products, and vanishes if either argument is sufficiently large. It satisfies both signs with $f_A(x)=w(x,x)f(x)$, since $w(x,x)=w(0,x)$ is even and $w$ is invariant under the two maps above.
+
+For $0<h<1$ round to the grid $(h/16)\Z^{16}$ by taking the lower endpoint in each coordinate, writing $Q$ for this operation. For $z$ uniform in a single grid cell set
+\[
+ p_z(x)=Q(z+(1+h)x)-Q(z).
+\]
+Then $p_z(0)=0$ and $|p_z(x)-(1+h)x|\le h/4$. Thus every required separation of two persists. For fixed $z$ the kernel $L_z(x,y)=K_A(p_z(x),p_z(y))$ qualifies for \eqref{linear}, since only finitely many grid values with nonzero rows occur.
+\newpage
+Now average \eqref{linear} over $z$. The pair and triple inequalities hold for $\EE L_z$ with pair function $\EE f_A(p_z(x))$. Indeed, changing the vertex of a pair or triple commutes with rounding in distribution. For example
+\[
+ (-p_z(x),p_z(y)-p_z(x))
+ = (p_{z'}(-x),p_{z'}(y-x)),\qquad z'=z+(1+h)x,
+\]
+and $z'$ modulo the grid is again uniform. All integrals here are of bounded measurable functions for fixed $A,h$, with common bounded support. Symmetry of $\tau$ implies that the last integral in the averaged \eqref{linear} is nonpositive. Evenness of $\nu$ bounds the middle integral above by $-\int\EE f_A(p_z(x))\rd\nu(x)$.
+
+The functions $x\mapsto\EE f_A(p_z(x))$ converge uniformly to $f_A$ with common bounded support as $h\downarrow0$. This gives $\int f_A\rd\nu\le K(0,0)$. Let the cube grow and use dominated convergence to finish.
+\end{proof}
+
+\subsection*{A consequence for bounded regions}
+
+The same measures test kernels that depend on absolute position. Write $\Delta_3(D)$ for the continuous compact three-point bound of \cite[Section 2.2]{CDLS} on a compact $D\subset\R^{16}$ with minimum separation two. This bounds the number of points one can place in $D$.
+
+\begin{cor}\label{compact}
+If \eqref{psd} holds and \eqref{pairpsd} holds with $\widehat\eta\ge\gamma\ge0$, then for $|D|>0$,
+\[
+ \Delta_3(D)\ \ge\ 1+\frac{1}{|D|}\int |D\cap(D-x)|\rd\nu(x)
+ \ \ge\ \rho |D|+\gamma .
+\]
+Our construction has $\gamma=3/20$.
+\end{cor}
+\begin{proof}
+Let $J$ be the empty-set kernel and $K_z$ the kernel indexed by $\{z\}$. Denote the claimed upper bound by $M$. The singleton constraint says $J(z,z)+K_z(z,z)\le M-1$. Integrate \eqref{linear} for $L(x,y)=K_z(z+x,z+y)$ over $z\in D$, setting the kernel to zero if either point leaves $D$. This use of \eqref{linear} follows by approximating the two inputs in $D$ by a common finite-valued map fixing $z$, then using continuity. Also integrate $J(z,z+x)$ over $z,z+x\in D$ against $\rd z\,(\delta_0+\nu)(\rd x)$. The latter integral is nonnegative by positive definiteness and \eqref{pairpsd}, by applying Plancherel to the coordinates of a finite-rank Gram approximation of $J$ extended by zero.
+
+Add these inequalities. Changing the root preserves the measures on ordered pairs and triples. The three-point constraint makes the triple contribution nonpositive. The pair constraint bounds the terms from each unordered pair by $-2$, hence by $-1$ on average per ordering. Thus $0\le(M-1)|D|-\int |D\cap(D-x)|\rd\nu(x)$. For the second inequality apply Plancherel to $\ind_D$ with $\delta_0+\nu=\rho\,\rd x+\eta$.
+\end{proof}
+\newpage
+\section{The symmetric construction}
+
+Let $\sigma_a$ be the uniform probability measure on the sphere of radius $a$ in $\R^{16}$. We use seven radii $a_i$, masses $m_i$ and a symmetric array $w_{ijk}$ given in the appendix. Set
+\[
+ R=\frac{16}{5},\qquad d=\frac{242861210531}{10^{12}},
+ \qquad \rho=d/S,\qquad
+ \nu=\sum_{i=1}^7 m_i\sigma_{a_i}+\rho\ind_{|x|\ge R}\rd x.
+\]
+All $2\le a_i<R$, and $\rho>129/2000$. The radial pushforward of $\nu$ is
+\[
+ \lambda(\rd r)=\sum_i m_i\delta_{a_i}(\rd r)+d\ind_{r\ge R}r^{15}\rd r .
+\]
+
+\paragraph{The triangles.}
+For three side lengths $r,s,a$ satisfying the strict triangle inequalities write
+\[
+ t=t_a(r,s)=\frac{r^2+s^2-a^2}{2rs},\qquad
+ C=\frac{2^{14}}{\pi\binom{14}7}.
+\]
+Define $W(r,s,a)=1+w_{ijk}$ if $(r,s,a)=(a_i,a_j,a_k)$ and $W=1$ otherwise. The $84$ corrections, counted up to symmetry, all have absolute value less than one. Use the measure on lengths
+\begin{equation}\label{lengths}
+ W(r,s,a)\frac{C(1-t^2)^{13/2}}{d\,rs\,a^{14}}\,
+ \lambda(\rd r)\lambda(\rd s)\lambda(\rd a)
+\end{equation}
+on strict triangles, zero elsewhere. For each such triple choose $(x,y)$ by uniform rotation subject to $|x|=r$, $|y|=s$, $|x-y|=a$. This defines $\tau$. The expression is symmetric in all three lengths, since $(rs)^2(1-t^2)$ is four times the squared triangle area. A change of vertex carries each uniform distribution to the corresponding uniform distribution. Thus $\tau$ has the required symmetries and support. Local finiteness follows from local finiteness of the three factors, the lower bound on lengths and $a\le r+s$.
+
+\paragraph{Why this form works.}
+For independent uniform directions the cosine has density $C(1-t^2)^{13/2}$. Replacing $\lambda(\rd a)$ by $d\,a^{15}\rd a$ on all positive lengths and taking $W=1$ in \eqref{lengths} gives precisely $\nu\otimes\nu$ in the variables $x,y$, since $|\rd t|=a\,\rd a/(rs)$. Thus the difference from $\nu\otimes\nu$ is controlled by one finite signed radial measure on the opposite side and finitely many corrections at triples of atoms. Away from the atoms this difference becomes a convolution. It vanishes when $|r-s|\ge R$.
+
+The two requirements to be proved now are a scalar Fourier inequality and positivity of an operator with a seven-dimensional block in each spherical harmonic degree. We first treat the scalar inequality, which will also control the infinite exterior in the operator calculation.
+\newpage
+\section{The scalar Fourier bound}
+
+Put $k=2\pi|\xi|$ and use the even entire function
+\[
+ \Omega_{2m}(z)=\sum_{j=0}^\infty\frac{(m-1)!(-z^2/4)^j}{j!(m-1+j)!}
+ =(m-1)!(2/z)^{m-1}J_{m-1}(z).
+\]
+Since $\eta=\delta_0+\sum_i m_i\sigma_{a_i}-\rho\ind_{|x|<R}\rd x$, its transform equals
+\begin{equation}\label{fourier}
+ G(k)=1+\sum_i m_i\Omega_{16}(ka_i)-\frac{dR^{16}}{16}\Omega_{18}(kR).
+\end{equation}
+This follows by integrating the exponential series. The moments of the first coordinate of order $2j$ on the unit sphere are $\prod_{i=0}^{j-1}(2i+1)/(16+2i)$ by slicing, and uniform ball probability adds the factor $16/(16+2j)$.
+
+\begin{lemma}\label{G}
+For all $k\ge0$ one has $3/20\le G(k)\le2$. Moreover
+$\int_{80}^\infty |G(k)-1|\rd k<1/40000$.
+\end{lemma}
+\begin{proof}
+Write $G-1=\sum w\Omega_{2m}(ka)$ with eight signed terms as in \eqref{fourier}. For $k\ge30$ the integral representation of integer-order Bessel functions gives $|J_j(ka)|\le1$, and the rational sum $\sum|w|(m-1)!(2/(30a))^{m-1}$ is less than $17/20$.
+
+For $k=30\sqrt u$, $0\le u\le1$, use lower polynomials for $G-3/20$ and $2-G$. For each term after including its sign, stop the series at $j=179$ if its multiplier is positive and $j=180$ if negative. This gives a lower bound since the omitted tail starts with a nonnegative term and decreases in absolute term size. Indeed $(30a/2)^2<180(179+m)$. For a lower polynomial $\sum_i c_i u^i$ the Bernstein coefficients of degree $180$ are
+\[
+ b_j=\sum_{i=0}^j c_i\binom ji\big/\binom{180}i .
+\]
+When any coefficient is nonpositive halve the interval and repeat on the children. The two coefficient lists on a split are the two boundaries of the triangle of successive adjacent averages, ordered from left to right. This procedure gives strictly positive coefficients on $8$ and $5$ leaves respectively, both with maximum depth $7$.
+
+For the integral estimate set $Y(z)=\sqrt z J_j(z)$ with $j\ge1$. Then $Y''+qY=0$ for $q=1-(j^2-1/4)/z^2$. The energy $Y'^2+qY^2$ increases to $2/\pi$ by the large-argument asymptotics \cite{DLMF}, since its derivative is $q'Y^2$. Thus $|Y(z)|\le1$ when $z\ge 2j$. For $k\ge80$ this gives
+\[
+ |G(k)-1|\le k^{-15/2}
+ \sum |w|(m-1)!(2/a)^{m-1}a^{-1/2}80^{8-m}
+ <380000000\,k^{-15/2}.
+\]
+Integration yields the stated estimate. The finite comparisons use \code{certificate.py}.
+\end{proof}
+\newpage
+\section{Spherical harmonics and the seven-dimensional block}
+
+For $\alpha=7,8$ let $P_j^\alpha$ be the Gegenbauer polynomial for dimension $2\alpha+2$ normalized to be $1$ at $1$. Thus $P_0^\alpha=1$, $P_1^\alpha=t$ and
+\begin{equation}\label{gegen}
+ (j+2\alpha)P_{j+1}^\alpha=(2j+2\alpha)tP_j^\alpha-jP_{j-1}^\alpha .
+\end{equation}
+Use an orthonormal basis of real spherical harmonics for uniform probability. Given two uniform directions at fixed cosine $t$, conditioning on one direction averages a degree-$\ell$ harmonic on the other to $P_\ell^7(t)$ times its value on the first. Indeed, averaging over rotations fixing an axis gives an invariant harmonic. Its restriction $y(t)$ satisfies
+\[
+ (1-t^2)y''-15ty'+\ell(\ell+14)y=0
+\]
+by the spherical Laplacian. This determines the polynomial up to scale and its value at $1$ is the original value on the axis. The polynomial of \eqref{gegen} solves this equation. The averaging operator is a contraction in $L^2$, hence $|P_\ell^7|\le1$. The argument in dimension $18$ is identical with $15$ replaced by $17$ and $14$ by $16$.
+
+\paragraph{The kernel.}
+Write $Z=P_\ell^7$. Define $B_\ell(r,s)$ on $r,s\ge2$ by
+\begin{equation}\label{B}
+ \frac{B_\ell(r,s)}{C(rs)^{15/2}}
+ =
+ \sum_{i:\,|r-s|<a_i}
+ \frac{m_i W(r,s,a_i)}{rs\,a_i^{14}}
+ (1-t_{a_i}^2)^{13/2} Z(t_{a_i})
+ -d F_\ell(t_R),
+\end{equation}
+where $t_a=t_a(r,s)$, $F_\ell(t)=\int_t^1 (1-v^2)^{13/2} Z(v)\rd v$ for $-1<t<1$, and $F_\ell(t)=0$ for $t\ge1$. We always have $t_R>-1$. For $\ell>0$ the equation above yields
+\begin{equation}\label{cap}
+ F_\ell(t)=\frac{(1-t^2)^{15/2}}{15}P_{\ell-1}^8(t)\qquad(-1<t<1),
+\end{equation}
+by integrating the derivative of $(1-t^2)^{15/2}Z'(t)$ and normalizing the derivative at $1$.
+
+\paragraph{The radial space.}
+Put $b_i=m_i/(d a_i^{15})$ and
+\[
+ \omega=\sum_i b_i\delta_{a_i}+\ind_{r\ge R}\rd r,\qquad
+ \lambda(\rd r)=d r^{15}\omega(\rd r).
+\]
+For a single harmonic let $g(r)$ be its coefficient in $u$ and set $v(r)=\sqrt{d r^{15}}\,g(r)$. Its contribution to \eqref{psd} is
+\begin{equation}\label{radial}
+ \int v^2\rd\omega+\iint v(r)B_\ell(r,s)v(s)\rd\omega(r)\rd\omega(s).
+\end{equation}
+Indeed, subtracting $\nu\otimes\nu$ in \eqref{lengths} removes the uniform background on the opposite side. Its missing part $a<R$ gives precisely $-d F_\ell(t_R)$ in \eqref{B}.
+\newpage
+It suffices to check \eqref{radial} on each harmonic. For $r,s$ restricted to a compact interval the absolute weights on the right of \eqref{lengths}, integrated over $a$, are bounded relative to $\lambda(\rd r)\lambda(\rd s)$. Conditional averaging is a contraction at every cosine. Thus finite harmonic expansions pass to the limit by $L^2$ convergence on the bounded radial support. Completeness follows from polynomial density and harmonic decomposition.
+
+\paragraph{The exterior operator.}
+Identify $L^2(\omega)$ with $\R^7\oplus L^2([R,\infty),\rd r)$ by using coordinates $\sqrt{b_i}\,v(a_i)$ at the atoms. The operator of \eqref{radial} has the blocks
+\begin{equation}\label{blocks}
+ \begin{pmatrix}H&D^*\\ D&A\end{pmatrix},
+ \qquad
+ H_{ij}=\delta_{ij}+\sqrt{b_i b_j}B_\ell(a_i,a_j),
+ \qquad D_i(s)=\sqrt{b_i}B_\ell(a_i,s),
+\end{equation}
+where $D_i$ are the columns of $D$ and $A$ is the identity plus the kernel $B_\ell$ on the exterior. These depend on $\ell$. Each column is supported on $[R,2R]$.
+
+Write $B^0_\ell$ for \eqref{B} without any corrections, equal to $B_\ell$ whenever at least one argument is exterior. Then
+\begin{align}
+ A&\succeq\gamma I,\qquad \gamma=3/20,\label{outer}\\
+ B^0_\ell(r,s)&=\int_0^\infty (G(k)-1)Y_{\ell+7}(kr)Y_{\ell+7}(ks)\rd k,\qquad
+ Y_j(z)=\sqrt{z}\,J_j(z).\label{hankel}
+\end{align}
+
+To see this, convolve in $\R^{16}$ by $\eta-\delta_0$. Integrating over the angle between the input and output directions gives \eqref{B} with $W=1$ after conjugation to $\rd r$. Specifically each shell of mass $m_i$ on the difference contributes the radial delta at $|x-y|=a_i$ divided by $S a_i^{15}$, with angular Jacobian $a_i/(rs)$. The ball contributes $-\rho$ times the cap. The factor from the two polar coordinates after conjugation to $\rd r$ is $S(rs)^{15/2}$. These formulas also follow by approximating each sphere by thin annuli. Adding the identity and compressing to the exterior gives \eqref{outer} by Plancherel and Lemma~\ref{G}.
+
+For \eqref{hankel}, in radial wave number $k$ use the unitary Fourier transform with prefactor $(2\pi)^{-8}$. On one harmonic the conjugated kernel is $(-i)^\ell Y_{\ell+7}(kr)$. Indeed the uniform angular integral of the plane wave against the harmonic is the same harmonic at the frequency direction times
+\[
+ (-i)^\ell\,2^7\,7!\,(kr)^{-7}J_{\ell+7}(kr).
+\]
+One obtains this by applying the homogeneous harmonic polynomial in the frequency derivatives to $\Omega_{16}$. Terms contracting two derivatives vanish by harmonicity, leaving the $\ell$-fold radial derivative $(z^{-1}\partial_z)^\ell$ times the polynomial. Substitution of the series gives the displayed factor. Now $S\,2^7\,7!=(2\pi)^8$. Multiplication by $G-1$ gives \eqref{hankel}, initially on compactly supported test functions. Both kernels are continuous on $r,s\ge2$ by \eqref{B} and Lemma~\ref{G} with the Bessel estimate, hence agree pointwise.
+\newpage
+\section{All degrees from 48 onward}
+
+By \eqref{outer}, nonnegativity in \eqref{blocks} is equivalent to $H-D^*A^{-1}D\succeq0$. For $\ell\ge48$ we show that $\|H-I\|<1/10$ and $\|D\|<3/10$, sufficient since $1/10+(3/10)^2/\gamma<1$.
+
+\begin{lemma}\label{high}
+For $(j,\alpha)=(\ell,7)$ or $(\ell-1,8)$ with $\ell\ge48$, put
+\[
+ e_7=48,\quad e_8=46,\quad
+ E_\alpha=\frac{142}{100}\prod_{i=1,3,\dots,e_\alpha-1}\frac{i}{i+2\alpha},
+ \qquad h_\alpha=\frac{2\alpha(\alpha-1)}{55^2}.
+\]
+For $s=1-t^2$ with $|t|\le1$,
+\[
+ s^{\alpha-1/2}|P_j^\alpha(t)|\le E_\alpha s^3+h_\alpha^{\alpha-1}.
+\]
+\end{lemma}
+\begin{proof}
+For $s<h_\alpha$ use $|P_j^\alpha|\le1$. Otherwise by parity take $t=\cos\theta$ in $[0,1)$, and put $Y=\sin^\alpha\theta\,P_j^\alpha(\cos\theta)$. The Gegenbauer equation gives $Y''+qY=0$ with
+\[
+ q=(j+\alpha)^2-\alpha(\alpha-1)/\sin^2\theta.
+\]
+At this angle $q\ge(j+\alpha)^2/2$. The energy $Y'^2+qY^2$ increases up to $\theta=\pi/2$. For even $j$ its final value is at most $(j+\alpha)^2 |P_j^\alpha(0)|^2$. For odd $j$ it is $j^2|P_{j-1}^\alpha(0)|^2$ by the identity $(1-t^2)(P_j^\alpha)'=j(P_{j-1}^\alpha-tP_j^\alpha)$. At zero the absolute even values decrease by \eqref{gegen}. Hence $|Y|\le E_\alpha$ since $\sqrt2<1.42$. Multiplication by $s^{(\alpha-1)/2}\le s^3$ proves the claim.
+\end{proof}
+
+\paragraph{Rational comparison.}
+For a shell radius $x$ and $y\in[u,v]$ either a single shell radius or an exterior interval, put
+\[
+ U_a=\max\left(0,1-\left(\frac{(x^2+u^2-a^2)_+}{2xv}\right)^2\right),
+ \quad L_\alpha(a)=(xv)^{\alpha-1}\frac{x+v}{2}
+        (E_\alpha U_a^3+h_\alpha^{\alpha-1}).
+\]
+Here $z_+=\max(z,0)$. Equations \eqref{B}, \eqref{cap} and Lemma~\ref{high} give
+\[
+ |B_\ell(x,y)|\le1.53\left(\beta\sum_i m_i a_i^{-14} L_7(a_i)
+                  +\frac{d}{15}L_8(R)\right),
+\]
+where $\beta=2$ for two shells and $\beta=1$ on the exterior. We used $C<1.53$ and $\sqrt{xv}\le(x+v)/2$. Summing squares with weights $b_i b_j$ on the shells gives less than $1/100$. On $32$ equal intervals covering $[R,2R]$, weights $b_iR/32$ give less than $9/100$ in total. These Hilbert--Schmidt comparisons in \code{certificate.py} imply both norm bounds.
+\newpage
+\section{Replacing the continuous operator by finite tests}
+
+The remaining degrees satisfy $0\le\ell<48$. On each of the intervals
+\[
+ I=[R,9],\qquad J=[9,9+R]
+\]
+use polynomials of degree less than $N$ and $M$ respectively. Take $(N,M)=(320,200)$ or $(324,204)$. The shared endpoint is immaterial. We identify the polynomial spaces isometrically with Euclidean spaces by evaluating at the Gauss--Legendre nodes on each interval and multiplying by the square roots of the weights. This follows from exactness on products of two such polynomials.
+
+\begin{lemma}\label{interp}
+On $(I\cup J)\times I$ and $(I\cup J)\times\{a_i\}$ the unweighted kernel $B_\ell$ is uniformly approximated within $0.000026$ by polynomials of the above degrees separately in each continuous variable and on each interval.
+\end{lemma}
+\begin{proof}
+Here $B_\ell=B_\ell^0$. In \eqref{hankel} the part with $k\ge80$ contributes less than $1/40000$ in absolute value. Indeed $kr,ks\ge160>2(\ell+7)$, so use the estimate for $Y_j$ in Lemma~\ref{G}.
+
+For $0\le k\le80$ and $j=\ell+7$ approximate $Y_j(kz)$ on each interval by its Chebyshev expansion. Use the ellipse obtained by mapping $(w+w^{-1})/2$, $|w|=2$, affinely from the reference interval to the chosen one. Both ellipses lie in $\Re z>0$, with $|z|<14$. For half-length $h$ the maximum imaginary part in absolute value is $3h/4$. The integral representation gives $|J_j(kz)|\le e^{k|\Im z|}$, so the analytic function $Y_j(kz)$ has modulus at most $34 e^{60h}$ there. At $k=0$ use the zero function.
+
+The Chebyshev tail from index $n$ has sup norm at most $4\cdot34 e^{60h}2^{-n}$ by Laurent coefficient estimation on the circle. This is less than $10^{-14}$ for $(h,n)=(2.9,N)$ and $(1.6,M)$. On the real intervals and at the atoms each factor is at most $34$ in absolute value. Thus substituting the two polynomials where needed in the part of \eqref{hankel} up to $80$ gives a polynomial with error below $10^{-8}$ since $|G-1|\le1$. Adding the omitted tail proves the lemma.
+\end{proof}
+
+We will interpolate the actual kernel at the nodes. If a function on a rectangle of measure $m$ admits a uniform polynomial approximation to accuracy $e$ in the interpolation space, its interpolant has $L^2$ error at most $2e\sqrt m$. Indeed subtract that approximating polynomial. The residual and its interpolant each have norm at most $e\sqrt m$, the latter by the weighted evaluation isometry. The same applies on an interval and to the direct sum of pieces. No assertion about small pointwise errors of interpolation is needed.
+\newpage
+\subsection*{Matrices with rigorous operator error}
+
+Index the radii by the seven shells followed by the $N+M$ nodes on $I,J$. Assign each shell its weight $b_i$ and each node its quadrature weight, denoted collectively by $q_i$ at radii $r_i$. Form the rectangular array
+\[
+ \delta_{ij}+\sqrt{q_i q_j}\, B_\ell(r_i,r_j),
+ \qquad 1\le i\le7+N+M,\quad 1\le j\le7+N.
+\]
+Round within $10^{-9}$ per entry preserving symmetry of the square part. Denote the upper left $7\times7$ block by $\widetilde H$ and the remaining rows by $[\widetilde D\ \widetilde A]$. Interpret these latter matrices as maps into the two polynomial spaces on $I,J$, extended by zero to the rest of the exterior. The domain of $\widetilde A$ is the polynomial space on $I$.
+
+These matrices represent interpolated kernels, since integrating the products with input polynomials is exact by Gauss quadrature. The identity on $I$ is represented exactly before rounding. For inputs supported on $I$, $A$ has output supported on $I\cup J$, by the range $R$ in \eqref{B}. The same support bound holds for $D$. With $e=0.000026$, Lemma~\ref{interp} and the preceding norm comparison give
+\begin{align*}
+ \|H-\widetilde H\|&\le 7\cdot10^{-9}<10^{-8},\\
+ \|D-\widetilde D\|&\le2e\sqrt{9\sum b_i}+10^{-9}\sqrt{7(N+M)}<0.00025,\\
+ \|(A-\widetilde A)|_{\text{trial space}}\|
+ &\le2e\sqrt{9\cdot5.8}+10^{-9}\sqrt{N(N+M)}<0.0005.
+\end{align*}
+Here $\sum b_i<8/5$. We used the Hilbert--Schmidt norm as an upper bound on operator norm.
+
+\subsection*{The finite computation}
+
+For each degree from zero through $47$ the following tests succeed. Take a rational $N\times7$ trial matrix $X$, representing seven polynomials on $I$ extended by zero. Write $X_+$ for its zero padding on $J$, and $Z=\widetilde D-\widetilde A X$. The tests are
+\begin{align}
+ X^*X &\prec I_7,\qquad Z^*Z\prec(3/50)^2 I_7,\label{small}\\
+ \widetilde H-X_+^*\widetilde D-\widetilde D^* X_+
+       +X_+^*\widetilde A X-\gamma^{-1} Z^* Z &\succ \frac1{200}I_7.\label{maincheck}
+\end{align}
+In the verification code, trial matrices are obtained by approximately solving the first $N$ rows of $\widetilde A X=\widetilde D$ and rounding to multiples of $10^{-9}$. Only the resulting rational numbers enter the comparisons. All three are direct $7\times7$ integer positivity tests after clearing denominators. Section~\ref{verify} details two implementations.
+\newpage
+\subsection*{Returning to the exterior}
+
+Regard $X$ now as a map into $L^2([R,\infty))$, and let $E=D-AX$. By the preceding approximation bounds and \eqref{small} the norm of $E-Z$ is below $0.00075$. Completing the square gives
+\[
+ D^*A^{-1}D
+   =D^*X+X^*D-X^*AX+E^*A^{-1}E .
+\]
+As $A\succeq\gamma I$, the last summand is bounded above by $\gamma^{-1}E^*E$. Thus \eqref{maincheck} implies
+\[
+ \begin{gathered}
+ H-D^*A^{-1}D\succeq(1/200-\delta) I_7,\\
+ \delta=10^{-8}+2(0.00025)+0.0005+
+ \frac{0.00075(2\cdot0.06+0.00075)}{\gamma}<0.002.
+ \end{gathered}
+\]
+We used $\|E^*E-Z^*Z\|\le\|E-Z\|(\|E\|+\|Z\|)$. This proves positivity on the whole exterior with no restriction on the support of a test function there.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+All harmonic blocks in \eqref{blocks} are positive, proving \eqref{psd}. Lemma~\ref{G} verifies \eqref{pairpsd}, so Lemma~\ref{transfer} gives the claimed inequality. This also supplies both hypotheses of Corollary~\ref{compact}.
+\end{proof}
+
+\section{Verification}\label{verify}
+
+The only input data are the rational numbers at the end of this paper, also in \code{data.txt}. Two reproducible checks of \eqref{small}--\eqref{maincheck} use different quadrature orders. Either one suffices, together with the scalar and high-degree check.
+
+\smhead{Scalar and high degrees.}
+Run \code{python3 certificate.py}. This uses the standard library and local routines from \code{../allradii/check.py}. Bounds on $\pi$ come from Machin's identity with alternating series. Square roots of positive rationals in the Fourier tail estimate are bounded above by rounding up on a grid of width $10^{-20}$. The Bernstein subdivisions use integers.
+
+\smhead{First implementation.}
+Run \code{python3 operator\_check.py} in a Python environment with \code{python-flint} and NumPy. It uses $(N,M)=(320,200)$, $180$-bit Arb arithmetic for the node and entry enclosures and the recurrences \eqref{gegen} and \eqref{cap}. To evaluate $F_0(t)$ it integrates $\sin^{14}\theta$ from $0$ to $\arccos t$ by reduction of the exponent in steps of two. For every sampled matrix entry the scaled interval must lie within one unit of the proposed integer. NumPy suggests the trial columns, and integer determinants of the leading principal minors check the three inequalities.
+\newpage
+\smhead{Second implementation.}
+Run \code{python3 plain.py} using only the standard library. The quadrature orders are $324$ and $204$. A sign change for the Legendre polynomial in each of $n$ disjoint rational intervals of radius $2^{-380}$ verifies the $n$ required nodes for each order. The three-term recurrence uses scale $q=2^{1024}$, rounding down at each step. The accumulated error at step $j$ in integer units is at most $3^j$ since the multipliers have absolute values at most two and one. For a root $x$ of the ordinary Legendre polynomial $P_n$ the quadrature weight on $[-1,1]$ is
+\[
+ \frac{2(1-x^2)}{n^2 P_{n-1}(x)^2}.
+\]
+The bound $|P_{n-1}'|\le n^2$ from Markov's inequality controls variation in the bracket.
+
+The second calculation then uses integer intervals at scale $2^{224}$. It computes the angular moments in powers before conversion to Gegenbauer polynomials. For $A_j(t)=\int_t^1 u^j(1-u^2)^{13/2}\rd u$ integration by parts gives
+\[
+ A_1(t)=\frac{(1-t^2)^{15/2}}{15},\qquad
+ A_j(t)=\frac{t^{j-1}(1-t^2)^{15/2}+(j-1)A_{j-2}(t)}{j+14}
+ \quad(j\ge2).
+\]
+Here $A_0=F_0$ is obtained by the sine integral with angle halving and the alternating series for arctangent. The polynomial for conversion is
+\[
+ P_\ell^7(t)=\frac1{\binom{\ell+13}{13}}
+  \sum_{j=0}^{\lfloor\ell/2\rfloor}
+     (-1)^j\binom{\ell-j+6}{6}\binom{\ell-j}{j}(2t)^{\ell-2j},
+\]
+as follows by expanding $(1-2tu+u^2)^{-7}$ at $u=0$. Each weighted matrix entry is checked against its proposed integer. An approximate Cholesky solve suggests trial columns. Fraction-free elimination verifies the strict inequalities in integers.
+
+\smhead{Reproduction.}
+Run with assertions enabled in Python 3.10 or later. Each operator script accepts \code{--workers} followed by a positive integer. No numerical optimization is needed for either verification. Both implementations are part of this research project and remain subject to outside review.
+
+\begin{thebibliography}{CDLS}\raggedright
+\bibitem[CDLS]{CDLS}
+H. Cohn, D. de Laat and A. Salmon, \emph{Three-point bounds for sphere packing}, \arx{2206.15373}.
+\bibitem[DLMF]{DLMF}
+NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.9}{Section 10.9}
+and \href{https://dlmf.nist.gov/10.17}{Section 10.17}, integral representations and large-argument asymptotics of Bessel functions.
+\end{thebibliography}
+\newpage
+\appendix
+\section{Rational data}
+
+We use $R=16/5$ and $d=\rho S=242861210531/10^{12}$. The radial list gives the locations of the seven atoms and their masses.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$i$ & $25a_i$ & $10^6 m_i$\\
+\midrule
+1 & 50 & 4846075443 \\
+2 & 63 & 101465919070 \\
+3 & 64 & 17636148222 \\
+4 & 72 & 174008571218 \\
+5 & 73 & 507764649901 \\
+6 & 78 & 506974892554 \\
+7 & 79 & 522312000081 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table gives the symmetric correction at triangles of three atoms. For each $(i,j)$, $i\le j$, the entries are $10^{10}w_{ijk}$ in order of increasing $k$ from $j$ through $7$. The factor multiplying the triangle measure is $1+w_{ijk}$. For any other triangle the factor is one.
+
+\begin{center}
+\footnotesize
+\renewcommand\arraystretch{1.15}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$i$ & $j$ & $10^{10}w_{ijk}$ for $j\le k\le7$\\
+\midrule
+1 & 1 & 57624986\quad -35739758\quad 140037180\quad -52520585\quad 44561010\quad 108410841\quad -210686919 \\
+1 & 2 & 53249093\quad -310948146\quad 60039149\quad -36771491\quad -16648839\quad 47155254 \\
+1 & 3 & 1822064575\quad -244124657\quad 174571781\quad -226465510\quad 107079799 \\
+1 & 4 & -155549659\quad 27133271\quad 185680908\quad -158314202 \\
+1 & 5 & 8650331\quad -26617890\quad -352607 \\
+1 & 6 & -171535322\quad 123111056 \\
+1 & 7 & -75887956 \\
+2 & 2 & 30390195\quad -119635291\quad -87765417\quad 7318024\quad 60700473\quad -8646648 \\
+2 & 3 & 468308712\quad 237062824\quad -31357285\quad -149466741\quad 14210318 \\
+2 & 4 & 139061844\quad -4596403\quad -81058176\quad 58466504 \\
+2 & 5 & 24286059\quad -18150255\quad -54210404 \\
+2 & 6 & 68724616\quad -23205903 \\
+2 & 7 & 83296248 \\
+3 & 3 & 2926169157\quad 398644936\quad -230512651\quad 367020179\quad 424400290 \\
+3 & 4 & -243491603\quad -132531750\quad -31976994\quad 219772235 \\
+3 & 5 & 31361492\quad 120348125\quad -73174995 \\
+3 & 6 & -188493204\quad 78149168 \\
+3 & 7 & 211129971 \\
+4 & 4 & -136048536\quad 72979697\quad 44200081\quad -114300449 \\
+4 & 5 & -45709245\quad -57628057\quad 62810797 \\
+4 & 6 & 96680043\quad -4280981 \\
+4 & 7 & -30693098 \\
+5 & 5 & -5428967\quad 42438609\quad 44661838 \\
+5 & 6 & 33809581\quad -62978051 \\
+5 & 7 & -66678926 \\
+6 & 6 & -83902841\quad 20915509 \\
+6 & 7 & 91999640 \\
+7 & 7 & 96921381 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

@@ -72,10 +72,10 @@ class Cell:
         check(len(q) == 4320 + 61440 and q.min() > 0)
         return q
 
-    def read(self, name, physical):
+    def read(self, name, physical, directory=here):
         # Representatives are expanded by closure under the listed maps.
         # The proof will check every array entry independently of any symmetry.
-        head, data = (here / (name + ".txt")).read_text().strip().split("\n\n")
+        head, data = (directory / (name + ".txt")).read_text().strip().split("\n\n")
         kind, *maps = head.splitlines()
         check(kind == ("primal" if physical else "dual"))
         gen = [self.generator(digits(m).reshape(16, 16), physical) for m in maps]
@@ -110,14 +110,7 @@ class Cell:
         print(name, "support", support, "absolute sum", total, flush=True)
         return a.reshape(-1, size)
 
-    def verify(self, name, physical):
-        a = self.read(name, physical)
-        ix = self.short()
-        b = int(a[0, 0])
-        if physical:
-            check(np.count_nonzero(a > 0) == 1 + np.count_nonzero(a.ravel()[ix] > 0))
-        else:
-            check(a.min() == 0)
+    def transform(self, a, physical):
         # First, transform the high digits. Multiply by i to the product
         # of the low digits. Check that the imaginary part vanishes.
         t = np.empty(a.T.shape, dtype=np.int64)
@@ -131,6 +124,18 @@ class Cell:
         del a
         for start in range(0, len(t), 64):
             hadamard(t[start : start + 64])
+        return t
+
+    def verify(self, name, physical):
+        a = self.read(name, physical)
+        ix = self.short()
+        b = int(a[0, 0])
+        if physical:
+            check(np.count_nonzero(a > 0) == 1 + np.count_nonzero(a.ravel()[ix] > 0))
+        else:
+            check(a.min() == 0)
+        t = self.transform(a, physical)
+        del a
         check(t.min() >= 0)
         r = Fraction(int(t[0, 0]), b)
         check(r == ratios.get(name[:2], 256))

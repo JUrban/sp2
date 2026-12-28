@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A Voronoi cell smaller than the Barnes-Wall cell},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}A SMALLER CELL}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\oo}{\circ}
+\newcommand{\cutoff}{1+\sqrt3}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries A smaller Voronoi cell in dimension 16\par}
+\medskip
+{\sffamily\color{leaf}\large Keeping both inner shells of Barnes--Wall\par}
+\bigskip
+
+\noindent
+How much space does one sphere need in a dense packing? At
+minimum distance two, each Voronoi cell of the Barnes--Wall
+lattice has volume sixteen. We construct a smaller cell. Its
+center still sees the entire Barnes--Wall contact configuration
+and second shell. The construction also limits the possible
+weights for a sharp geometric count about one center.
+
+\section{Results}
+
+Write $L$ for the Barnes--Wall lattice in the normalization of
+\Sec{model} and $L_n=\{x\in L:|x|^2=n\}$. Put
+\[
+ S=L_4,\qquad T=L_6,\qquad W=\{w\in L^*: |w|^2=3\},
+ \qquad c_0=1+1/\sqrt3 .
+\]
+Here $L^*$ is the dual for integral inner products.
+Let $V(X)$ denote the closed Voronoi cell at zero of a set
+$X$ containing zero. All packings below have separation at least two.
+
+\begin{theorem}\label{main}
+For every $c\ge c_0$ the $127201$ sites
+\[
+ X(c)=\{0\}\cup S\cup T\cup cW
+\]
+form a packing. At $c=c_0$ the added shell has radius
+$\cutoff<\sqrt8$. With $t=(1-1/\sqrt3)/2$,
+\[
+ \vol V(X(c_0))\le16-61440\cdot8t^{16}<15.9999922241.
+\]
+The same conclusion holds for the cell at zero in a periodic
+packing, and one can also require saturation.
+\end{theorem}
+
+\begin{theorem}\label{weights}
+Let $h:[2,\infty)\to\R$ vanish on $[\sqrt{12},\infty)$.
+Suppose that every finite packing $X$ containing zero satisfies
+\[
+ \sum_{x\in X\setminus\{0\}}h(|x|)\ \le\
+ \sum_{x\in L\setminus\{0\}}h(|x|).
+\]
+Then for every $r\ge\cutoff$,
+\begin{equation}\label{necessary}
+ h(r)\ \le\ \frac{135}{16}\,h(\sqrt8).
+\end{equation}
+\end{theorem}
+
+\noindent
+In particular, for a nonnegative weight vanishing at $\sqrt8$,
+the whole interval $[\cutoff,\infty)$ must have weight zero.
+This includes the case of weights cutting off at $\sqrt8$.
+The volume theorem concerns individual cells. A sharp bound on
+average cell volume remains possible.
+
+\newpage
+\section{Coordinates and the central cell}\label{model}
+
+Index the coordinates by $\F_2^4$. Identify a binary word with
+its support. Let $C$ be the five-dimensional binary code of
+affine functions on this space. Its words are the empty set, the
+full set and the thirty affine hyperplanes $H$ of size eight. Use
+the following realization of Barnes--Wall:
+\[
+ L=\frac1{\sqrt2}\left\{y\in\Z^{16}:
+     y\bmod2\in C,\quad \sum_i y_i\equiv0\pmod4\right\}.
+\]
+It has covolume $2^{16-5}\cdot 2\cdot 2^{-8}=16$. It is even,
+since the squared coordinate sum before scaling is a multiple of
+four by the word weights. Polarization gives integral inner
+products. One nonzero entry $\pm2$ cannot occur alone.
+Consequently the minimum squared length is four.
+
+\begin{lemma}\label{first}
+There are $4320$ vectors in $S$ and $61440$ in $T$.
+The lattice cell $Q=V(L)$ equals $V(\{0\}\cup S\cup T)$.
+\end{lemma}
+\begin{proof}
+Describe the integer numerators $y$ before division by $\sqrt2$.
+For $S$ one can take two entries $\pm2$ in any distinct positions
+with either sign, or eight entries $\pm1$ on $H$ with an even
+number of minus signs. These give $480+30\cdot128=4320$ choices.
+For $T$ take eight entries $\pm1$ on $H$ with an odd number of
+minus signs and one $\pm2$ outside $H$. This gives
+$30\cdot128\cdot16=61440$. Three entries $\pm2$ cannot have
+sum divisible by four. These cases exhaust sums of squares eight
+and twelve.
+
+For any $v=y/\sqrt2\in L$ of squared length at least eight we
+can find $s\in S$ with $v\cdot s\ge4$. If the two largest
+absolute coordinates of $y$ sum to at least four, use the signed
+pair in those positions. Otherwise a largest entry of absolute
+value three forces all others to vanish. A largest entry of
+absolute value two permits at most eight additional ones by
+the allowed odd supports. Both possibilities give too small a
+squared length. The remaining case requires sixteen ones in
+absolute value. Some $H$ contains evenly many minus signs, since
+the kernel on $C$ of the parity pairing with the minus set has
+dimension at least four and hence contains a nonconstant word.
+Use the matching signs on $H$.
+
+Now $s$ and $v-s$ are shorter than $v$, and
+$s\cdot(v-s)\ge0$. Adding the two corresponding inequalities
+for $u\cdot s$ and $u\cdot(v-s)$ implies $u\cdot v\le|v|^2/2$.
+Induction proves the claim.
+\end{proof}
+
+\begin{lemma}\label{outerbound}
+The set $Q$ is centrally symmetric, has volume sixteen and
+lies inside the ball of radius $\sqrt6$ about zero.
+\end{lemma}
+\begin{proof}
+The first two assertions follow from the lattice description.
+For the last we only need the moments
+\[
+ \sum_{s\in S}(s\cdot u)^2=1080|u|^2,\qquad
+ \sum_{s\in S}(s\cdot u)^4=720|u|^4 .
+\]
+Signs of any four specified coordinates on a hyperplane are
+independent and uniform. A fixed coordinate belongs to fifteen
+hyperplanes, and a pair to seven. The two types in $S$ give
+$120+960$ for the second moment in one coordinate, $240+480$ for
+its fourth moment and $16+224$ for a product of two distinct
+coordinate squares. This proves both formulas. On $Q$ we have
+$|s\cdot u|\le2$, so the fourth moment is at most four times the
+second, as needed.
+\end{proof}
+
+\section{A shell in the dual}
+
+\begin{lemma}\label{dual}
+Every nonzero $w\in L^*$ has integral squared length at least
+two, and $2L^*\subseteq L$. There are $4320$ vectors of squared
+length two and $61440$ of squared length three in $L^*$.
+Every point of $W$ belongs to $Q$.
+\end{lemma}
+\begin{proof}
+Write $w=z/\sqrt2$. Pairing with the signed pairs in $S$
+forces all $z_i$ to be integers or all to be half-integers.
+More precisely
+\[
+ z=v+\delta\ones,\qquad v\in\Z^{16},\quad
+ \delta\in\{0,1/2\},\qquad v\bmod2\in C^\perp .
+\]
+Indeed the shift contributes an even integer to $z\cdot y$
+by the sum condition on $y$, and every word of $C$ lifts to
+a numerator $y$. The condition on $v$ is that the odd support
+has even size and the sum of its indices in $\F_2^4$ is zero.
+In particular its minimum nonzero size is four. These conditions
+give $2z\bmod 2\in C$ and $2\sum z_i\equiv0\pmod4$. They also give
+$|z|^2$ even, and at least four if nonzero. For the half-integer
+case use $|z|^2=4+\sum v_i(v_i+1)$.
+
+There are $\binom{16}{3}/4=140$ words of weight four in
+$C^\perp$, since every triple has a unique completion. Of the
+$\binom{16}{5}$ sets of size five, $140\cdot12$ contain such a
+four-set. None contains two because a triple determines its
+completion. The other five-sets each extend uniquely to a word
+of weight six, by adjoining the sum of their indices. Thus
+there are $(4368-1680)/6=448$ words of weight six.
+
+At $|z|^2=4$, one entry $\pm2$ gives $32$ choices, four entries
+$\pm1$ give $140\cdot16$, and sixteen half-units give
+$|C^\perp|=2048$. At $|z|^2=6$ the integral case requires six
+units, giving $448\cdot64$. One two and two units is forbidden by
+the odd support. In the half-integer case there is one entry
+$\pm3/2$ and fifteen entries $\pm1/2$. Once the exceptional
+position and $v\bmod2$ are chosen these signs are determined.
+This adds $16\cdot2048$ and proves both counts.
+
+Finally, for $w\in W$ and $x\in L$, $w-x$ is dual and
+$|w-x|^2$ is odd, by evenness of $L$. Hence $|w-x|^2\ge3=|w|^2$.
+This is the Voronoi condition.
+\end{proof}
+
+\section{Cutting off volume}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Distinct points of $cW$ have distance at least
+$c\sqrt2>2$ from each other. For $x\in\{0\}\cup S\cup T$,
+\Lem{dual} gives $w\cdot x\le |x|^2/2$. Hence
+\[
+ |cw-x|^2\ \ge\ 3c^2+(1-c)|x|^2
+ \ \ge\ 3(c-1)^2+3\ \ge\ 4 .
+\]
+At $c=c_0$ and for each $w\in W$ take the set
+\[
+ A_w=(1-t)w+t\{u\in Q: w\cdot u>0\},
+ \qquad t=1-c_0/2.
+\]
+It lies in $Q$ by convexity and has volume $8t^{16}$ by symmetry.
+Every $q\in A_w$ satisfies
+$q\cdot w>3(1-t)=3c_0/2$, so $q$ is closer to $c_0w$ than to zero.
+
+Each $A_w$ is within $t\sqrt6$ of $(1-t)w$ by \Lem{outerbound}.
+These balls are disjoint since $(1-t)/t=2+\sqrt3>2\sqrt3$
+and $|w-w'|\ge\sqrt2$ for distinct $w,w'\in W$.
+Subtracting the volumes from sixteen proves the bound. To check
+the displayed decimal one can substitute
+$1.7320508<\sqrt3$ in the expression for $t$.
+
+Take translates by $10\Z^{16}$ to make the example periodic.
+The inter-copy distances are at least $10-2(\cutoff)>2$.
+Continue adding periodic orbits while possible, which stops by
+the volume bound for disjoint unit balls in a period. Any
+further admissible single site could be added with its translates.
+This gives saturation, and the original central cell can only shrink.
+\end{proof}
+\newpage
+\section{A necessary test on the weights}
+
+\begin{proof}[Proof of Theorem~\ref{weights}]
+We first count $L_8$. In integer numerators of squared length
+sixteen, an empty odd support gives one $\pm4$ or four
+$\pm2$ entries. On a hyperplane one can increase a single unit
+to absolute value three or keep the units and place two entries
+$\pm2$ outside. In either case exactly half the sign choices on
+the hyperplane give the correct sum modulo four. Full odd support
+requires all units and evenly many minus signs. Thus
+\[
+ |L_8|=32+16\binom{16}{4}
+ +30\cdot128\left(8+4\binom82\right)+2^{15}=522720.
+\]
+We can retain $(2L^*)\cap L_8$ and all of $L_{10}$ alongside
+$X(c)$ for any $c\ge c_0$. To see this take $w\in W$.
+\begin{itemize}
+\item For $x\in (2L^*)\cap L_8$, equality $w\cdot x=4$ would give
+$|w-x/2|^2=1$ in the dual. Hence $w\cdot x\le3$ by \Lem{dual}
+and integrality.
+\item For $x\in L_{10}$, equality $w\cdot x=5$ would give
+$|2w-x|^2=2$ in $L$, again impossible. Thus $w\cdot x\le4$.
+\end{itemize}
+In the two cases the squared distance to $cw$ is at least
+$8-3^2/3=5$ or $10-4^2/3=14/3$, by minimizing a quadratic in
+$c$. The retained subset of $L_8$ has size $4320$ by \Lem{dual}.
+All retained lattice points are mutually separated.
+
+Take $c=r/\sqrt3$. Relative to the lattice we have added $61440$
+points at radius $r$ and removed $522720-4320=518400$ at radius
+$\sqrt8$ in the count. This gives
+$61440h(r)-518400h(\sqrt8)\le0$, proving~\eqref{necessary}.
+\end{proof}
+
+For instance $h(d)=(\sqrt8-d)_+^p$ fails the test for every
+$p>0$. At the longer cutoff $2\sqrt3$ the same conclusion
+holds for $p\ge16$, since
+\[
+ \left(\frac{\sqrt3-1}{2\sqrt3-\sqrt8}\right)^{16}
+ > (23/20)^{16} > 135/16 .
+\]
+Li's four-dimensional argument \cite{Li} combines a weighted
+count with a separate estimate for a union of enlarged balls.
+The individual Voronoi question in four dimensions is addressed
+by Aquila \cite{A}. Here a successful volume argument must
+allow for the compensation of a small cell by its neighbors.
+A weight supported on just the first two shells of $L$ can pass
+our test if its support ends early enough. We do not know a
+sharp geometric inequality of this kind giving the density bound.
+
+\small
+\begin{thebibliography}{2}
+\bibitem{Li} K.~Li, \emph{The sphere packing problem in dimension 4},
+\href{https://hexagonmath.org/2612.02146v2}{Hexagon 2612.02146v2}.
+\bibitem{A} W.~Aquila, \emph{The 24-cell conjecture for Voronoi cells of
+unit-ball packings},
+\href{https://hexagonmath.org/2612.04522v1}{Hexagon 2612.04522v1}.
+\end{thebibliography}
+\end{document}

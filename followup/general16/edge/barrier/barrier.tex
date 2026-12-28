@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A limit of four-center moment tests for the first two shells},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FOUR CENTERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sM}{\mathcal M}
+\newcommand{\sN}{\mathcal N}
+\newcommand{\ctt}{\mathcal I}
+\newcommand{\orb}{\operatorname{orb}}
+
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries Can four centers control two shells?\par}
+\medskip
+{\sffamily\color{leaf}\large Exact obstructions for a family of moment inequalities\par}
+\bigskip
+
+\noindent
+Place points at separation two in $\R^{16}$. Write $X_4,X_6$ for
+the mean numbers of neighbors at distances $2$ and $\sqrt6$.
+The Barnes--Wall reference values are $4320$ and $61440$. A local
+bound on a weighted sum could be useful for the density problem.
+It would have to be sharp on the reference example.
+
+We test a particular strategy. Record distributions of triangles
+and tetrahedra, identify all descriptions of the same ordered counts
+by relabeling, and use positive semidefinite zonal moment matrices
+about every center and every marked edge. One can try to make the
+bound sharp by adding more harmonic degrees and increasing the
+resolution of a numerical search. The following obstruction applies
+even with \emph{all} degrees and arbitrary real distance indices.
+
+\begin{theorem}\label{ob}
+In the relaxation $\sM$ of Section~\ref{s:relax}, for every
+$u,v\ge0$ with $u+v>0$ the supremum of
+\[
+             \frac{uX_4+vX_6}{4320u+61440v}
+\]
+is greater than $1.084624$. At $(u,v)=(41.599,1)$ it is greater
+than $1.347988$. For contacts alone it is greater than $1.491516$.
+\end{theorem}
+
+A single finite rational array proves the simultaneous bound for
+all weights. Two other arrays give the larger bounds. The table
+lists exact masses and uses a common denominator of $10^7$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+File stem & $10^7 X_4$ & $10^7 X_6$\\
+\midrule
+\code{balanced} & 49\,784\,863\,733 & 666\,393\,105\,199\\
+\code{weighted} & 64\,172\,545\,726 & 581\,129\,539\,264\\
+\code{contact}  & 64\,433\,495\,003 & 545\,967\,513\,455\\
+\code{second}   & 62\,435\,060\,647 & 614\,400\,026\,302\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last array shows that imposing $X_6\ge61440$ still allows
+$X_4>6243$. The certificates establish feasibility in a relaxation.
+They give no packings, no lower bound for the kissing number, and
+no disproof of the desired weighted inequality for actual point sets.
+A method involving more consistency conditions, other radii,
+or a direct geometric argument may succeed.
+
+\newpage
+\section{The relaxation}\label{s:relax}
+
+Throughout, distance indices are \emph{squared} distances.
+Set $U=\{4,6\}$ and call a side short if its index lies in $U$.
+The model uses nonnegative real variables. Each variable describes a mean count.
+\begin{itemize}
+\item $X_a$ records the mean number of neighbors of type $a\in U$.
+\item $T(a,b,c)$ records the number per center of ordered triples
+of distinct points, in edge order $01,02,12$, for triangles with
+at least two short sides.
+\item $Q(a,b,d,c,e,f)$ records the number per center of ordered
+quadruples of distinct points, in order $01,02,03,12,13,23$,
+for tetrahedra used in the tests below or their relabelings.
+\end{itemize}
+All indices are at least four. Require invariance under all
+permutations of the vertices and support on geometrically possible
+distance lists in Euclidean space, including degenerate ones.
+Require each recorded triangle occurring in a positive tetrahedron
+to have positive mass. Also require $T(b,b,4b)\le X_b$.
+It suffices to define the relaxation for finitely supported arrays
+on the real indices. Finite point sets and periodic packings yield
+such arrays. In the periodic case average over representatives of the
+first point modulo the periods and let the other points range over
+the whole packing. The tuples have bounded diameter, and relabeling
+followed by translation gives a bijection. In the finite case
+divide all counts by the number of points.
+
+Let $P_j^n$ be the degree $j$ spherical zonal polynomial for unit
+vectors in $\R^n$, normalized to one at one. Thus $P_0^n=1$,
+$P_1^n(t)=t$, and for $j\ge1$
+\begin{equation}\label{rec}
+ (j+n-2)P_{j+1}^n(t)=(2j+n-2)tP_j^n(t)-jP_{j-1}^n(t).
+\end{equation}
+For each $j\ge0$ impose positive semidefiniteness of
+\begin{equation}\label{center}
+ \diag(X)+
+ \left[\sum_c T(b,d,c)P_j^{16}
+       \left(\frac{b+d-c}{2\sqrt{bd}}\right)\right]_{b,d\in U}.
+\end{equation}
+At $j=0$ border the matrix by a first row $(1,X^\top)$ and
+its transpose. Here and below a border leaves all original entries
+unchanged.
+
+For a marked ordered pair at squared distance $a$ retain the rows
+$i=(b,c)$ in the following list, subject to $r_i>0$.
+\begin{align}
+ &b,c\in U,\quad\text{or}\quad a=4\ \text{and}\ (b=4\ \text{or}\ c=4),
+ \label{types}\\
+ &u_i=a+b-c,\qquad r_i=4ab-u_i^2,\qquad D_i=T(a,b,c).\nonumber
+\end{align}
+In particular the first alternative applies even if the marked edge is
+long. The second includes all contacts at either end of a marked
+contact, including intermediate values $4<c<6$ when $b=4$.
+
+\newpage
+For $i=(b,c)$ and $\ell=(d,e)$ set
+\[
+       h_{i\ell}(f)=2a(b+d-f)-u_i u_\ell .
+\]
+For every $j\ge0$ impose positive semidefiniteness of
+\begin{equation}\label{edge}
+ \diag(D)+\left[\sum_f Q(a,b,d,c,e,f) P_j^{15}
+          \left(\frac{h_{i\ell}(f)}{\sqrt{r_i r_\ell}}\right)
+        \right]_{i,\ell}.
+\end{equation}
+At $j=0$ and $a\in U$ border the matrix by a first row
+$(X_a,D^\top)$ and its transpose. These are all the constraints of
+$\sM$. Positive semidefiniteness is required on every finite set
+of rows. Additional pair masses for $a\notin U$ are absent.
+
+\begin{prop}
+Every nonempty finite configuration or periodic packing of the
+stated separation satisfies these tests.
+\end{prop}
+\begin{proof}
+For each $j,n$, take the vectors of evaluations of an orthonormal
+basis of real spherical harmonics of degree $j$ and divide by their
+common norm. Their inner product at two unit vectors with dot
+product $t$ is $P_j^n(t)$ by the addition theorem. At each center
+sum the evaluation vectors for the directions on each shell.
+Average their Gram matrices. Coincident choices supply the diagonal
+term in \eqref{center}. At degree zero include the constant one.
+
+Next mark the pair and take the orthogonal projection perpendicular to
+its axis. From the first endpoint a point of type $i$ has axial
+coordinate $u_i/(2\sqrt a)$ and squared projected norm $r_i/(4a)$.
+After normalizing the projected vectors, their dot product is exactly
+the argument in \eqref{edge}. Sum the Gram matrices by type at each
+marked pair, then divide by the number of centers. The diagonal
+now comes from a repeated third point. Including a constant one
+at degree zero gives the stated border when $a$ is short. Finally
+the antipode of a particular neighbor is unique.
+\end{proof}
+
+\section{Checking finite arrays}
+
+For each file the entries \code{X} are the two numerators in the
+table. In \code{T} and \code{Q} the last integer in each record is
+the numerator for \emph{each distinct labeling} of the preceding
+indices. Unlisted orbits have mass zero. The denominator is
+\code{base}. Each file specifies 46 triangle orbits and 1372
+tetrahedron orbits. Both checks expand the orbits. The first
+checks all triangle inequalities by the strict two-vector Gram
+test, then checks every tetrahedron in every ordering by
+$r_i,r_\ell>0$ and $h_{i\ell}^2<r_i r_\ell$. This last inequality
+makes the two-vector Gram matrix after projection positive definite.
+It also ensures the harmonic tail estimates below are available.
+\newpage
+\subsection{Integer recurrence and a uniform tail}
+
+We give details to make the certificates reproducible. Delete rows
+of mass zero. The support checks ensure that they only add zero rows
+and columns. For \eqref{center} use $r_i=2b$, $r_\ell=2d$,
+$h=b+d-c$, $D_i=X_b$. In \eqref{edge} take $h=h_{i\ell}(f)$.
+In either case set $R=r_i r_\ell$ and $t=h/\sqrt R$.
+Multiply the matrix by the common denominator of the masses.
+
+Put $d_0=d_1=1$ and $d_{k+1}=(k+n-2)d_k$ for $k\ge1$.
+Congruence by the diagonal with entries $r_i^{k/2}$ and
+multiplication by $d_k$ give an integer matrix. Indeed each
+mass numerator contributes with factor
+\[
+  B_k=d_k R^{k/2}P_k^n(t),\qquad B_0=1,\quad B_1=h,
+\]
+where \eqref{rec} becomes
+\[
+  B_{k+1}=(2k+n-2)h B_k-kR(d_k/d_{k-1})B_{k-1}.
+\]
+The diagonal contribution of a single type has factor $d_k r_i^k$.
+At degree zero keep any required border. For $0\le k\le28$ the
+program \code{test.py} uses fraction-free elimination to check that
+all leading principal minors are positive. As a direct description,
+replace the lower-right block $A$ in
+$\bigl(\begin{smallmatrix}p&v^\top\\v&A\end{smallmatrix}\bigr)$
+by $(pA-vv^\top)/p_{\rm prev}$, with initial previous pivot one.
+The determinantal identity for bordering a common leading block
+gives the successive minors as pivots. These matrices are strictly
+positive definite after the zero rows are removed.
+
+For larger $k$, abbreviate $P_k=P_k^n(t)$ and put
+\[
+ E_k=P_k^2-2tP_kP_{k-1}+P_{k-1}^2
+     =(1-t^2)P_k^2+(tP_k-P_{k-1})^2.
+\]
+Substitution of \eqref{rec} gives
+\[
+ E_{k+1}=(1-t^2)P_k^2+
+   \left(\frac{k}{k+n-2}\right)^2(tP_k-P_{k-1})^2\le E_k.
+\]
+Thus $P_k^2\le E_{28}/(1-t^2)$ for every $k\ge28$.
+The right hand side is rational. Write $q=B_{28}$ and
+$p=(d_{28}/d_{27}) B_{27}$. It equals
+\[
+      \frac{q^2-2hqp+Rp^2}{(R-h^2)d_{28}^2 R^{27}}.
+\]
+Normalize the original matrices by diagonal congruence with
+$D_i^{-1/2}$. The diagonal term becomes the identity. For every
+mass $w$ in a sum, bound its contribution by
+$w\sqrt{E_{28}/((1-t^2)D_iD_\ell)}$. Use integer square root to
+round each up to the next multiple of $10^{-9}$. The row sums of
+these upper bounds, including contributions on the diagonal, are
+less than one. This proves positivity in the entire tail.
+
+\newpage
+\subsection{Verification by a different formula}
+
+For a second computation let $V$ be the first coordinate of
+a random uniform unit vector in $\R^{n-1}$. Then
+\begin{equation}\label{integral}
+        P_k^n(t)=\EE\left[(t+\mathrm i\sqrt{1-t^2}\,V)^k\right].
+\end{equation}
+Indeed, for a unit vector $w$ perpendicular to the first axis the
+homogeneous polynomial $(x_1+\mathrm i\,w\cdot x)^k$ is harmonic.
+Its Laplacian vanishes since the coefficient vector has bilinear
+square zero. Averaging over $w$ gives the normalized zonal harmonic
+by invariance and evaluation at the first unit vector. Integrating
+the coordinate density, proportional to
+$(1-v^2)^{(n-4)/2}$ on $[-1,1]$, gives
+\[
+         \EE V^{2m}=\prod_{s=1}^m\frac{2s-1}{n+2s-3}.
+\]
+Odd moments vanish. In particular with $z=t^2$ the binomial sum
+for $P_k^n(t)$ after removing a factor of $t$ in odd degree is
+\[
+ \sum_{m=0}^{\lfloor k/2\rfloor}
+   \binom{k}{2m} z^{\lfloor k/2\rfloor-m}
+                   (z-1)^m \EE V^{2m}.
+\]
+The second program \code{cross.py} uses the squared projected lengths
+and inner products directly. In odd degree it applies a congruence
+by the projected lengths, so the omitted factor becomes the projected
+inner product. It removes any degree-zero border by a Schur
+complement and checks positive pivots by rational elimination
+for $k<28$. For all $k\ge28$, \eqref{integral} gives
+\[
+      |P_k^n(t)|\le \EE \bigl[z+(1-z)V^2\bigr]^{14}.
+\]
+Apply the same row sum test with this rational upper bound and
+round contributions up in units of $10^{-12}$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{ob}]
+The commands below perform the two tests in the directory containing
+the certificates. The first uses only standard Python, the second
+also requires \code{python-flint}. Use assertions throughout.
+\begin{Verbatim}[fontsize=\small]
+for s in balanced weighted contact second
+do
+    python3 -ISB test.py "$s.json" 3
+    python3 -B cross.py "$s.json" 3
+done
+\end{Verbatim}
+All tests pass. For the simultaneous bound, the ratio is a convex
+combination of $X_4/4320$ and $X_6/61440$. Both exceed $1.084624$
+in the first row. The next two claims follow by integer comparison
+using the second and third rows respectively.
+\end{proof}
+\end{document}

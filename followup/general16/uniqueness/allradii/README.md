@@ -6,6 +6,8 @@ In dimension 16 with minimum distance 2, the center density output of [Cohn, de 
 
 The [previous obstruction](../ranges/README.md) applies to a wider class of bounds at each fixed radius but has no uniform gap estimate. The new proof uses that the sign on $K(x,y)$ holds separately at one vertex of every triangle. A bound that sums over three vertices, as in the [unrestricted criterion](../../../solo16/universal/criterion.md), needs a different argument.
 
+**Update.** The [symmetric witness](../cyclic/README.md) now gives a 3.2% gap including the cyclic condition in Cohn, de Laat and Salmon, Definition 2.2. The shorter proof here can be read separately.
+
 ## Reproduce
 
 From this directory, run the following with assertions enabled.

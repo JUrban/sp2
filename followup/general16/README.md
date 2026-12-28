@@ -6,7 +6,7 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
 
-**[A uniform gap for the three-point bound](uniqueness/allradii/allradii.pdf)** · [Rational tables and two checks](uniqueness/allradii/README.md). Cohn, de Laat and Salmon's Theorem 1.1 cannot come within 2.4% of Barnes–Wall in dimension sixteen, even with no truncation. This uses their pointwise triangle sign. Bounds using a sum over the three vertices require a separate analysis.
+**[A uniform gap for the full three-point bound](uniqueness/cyclic/triples.pdf)** · [Rational input and two checks](uniqueness/cyclic/README.md). Even with cyclic sums and no radius cutoff, the Euclidean three-point bound of Cohn, de Laat and Salmon, Definition 2.2, exceeds 1.032 times the Barnes–Wall density. This limits a proof method. The witness need not come from any packing. A [shorter argument](uniqueness/allradii/allradii.pdf) gives a 2.4% gap under the pointwise sign in their Theorem 1.1.
 
 **[One missing neighbor in dimension sixteen](round/missing/missing.pdf)** · [Hypotheses and checks](round/missing/README.md). If a nonempty subset has 4319 contacts per site within it with integral products, all additional admissible sites fit simultaneously. Filling them gives the unique maximal extension, periodic with 4320 contacts at every site and number density $1/16$. For sufficiently small positive errors the entire packing still obeys the sharp upper bound.
 

@@ -6,6 +6,8 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 **[An unrestricted bound of 0.022428418940864](overlap/README.md)** · Combining the cubic trace and the four-point correction. The primary proof, [separate integer check](overlap/crosscheck.log) and both radial checks passed. The volume bound at radius $\sqrt3$ is greater than 10.4925051518822 per center.
 
+**[A bound of 129 near contacts when one endpoint is saturated and the nine bands hold](orbit/cap/caps.pdf)** · [Tests allowing exceptional pairs](orbit/cap/README.md). An inequality on pair and triangle counts excludes the statistics suggested by two numerical relaxations.
+
 **[Thirty shared contacts near a right angle](orbit/orbit.pdf)** · [Bands, proof and checks](orbit/README.md). Two families of thirty at one vertex require a squared distance outside nine specified bands. The counting inequalities allow exceptions and small perturbations.
 
 **[An unrestricted bound of 0.022428957171409](trace/README.md)** · [Weighted common-neighbor bound by a cubic trace](trace/criterion.md). The interval proof, [integer replay](trace/crosscheck.log) and both radial calculations passed. The finite volume bound is greater than 10.4922534912465 per center.

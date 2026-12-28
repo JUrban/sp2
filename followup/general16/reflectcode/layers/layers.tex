@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Thirteen short directions in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THIRTEEN DIRECTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Thirteen short directions in dimension sixteen}\\[7pt]
+{\large\color{leaf} Projection, doubling, and a three-dimensional Fourier inequality}
+\end{center}
+\begin{abstract}
+Let a lattice in dimension sixteen have no three points mutually
+closer than two. We prove that thirteen antipodal pairs of vectors
+of squared norm at most two force covolume at least eight, with
+equality only for the lattice from the affine code on four bits.
+A binary dependence among short directions suffices by itself,
+even with just eight directions. A projection reduces that case to
+classical lattice bounds in dimension at most eight. In the independent
+case the interaction of a shift with its double gives a Fourier
+bound on a product of a torus and three-dimensional space.
+\end{abstract}
+
+\section{Results}
+
+A lattice $N$ is \emph{triangle-free below two} if no three distinct
+points have all mutual distances less than two. Collinear triples are
+included. A line will mean a pair of nonzero vectors $\{x,-x\}$.
+Write $D=\cov N$ for the volume of a fundamental region.
+
+\begin{theorem}\label{main}
+Let $N$ be a full Euclidean lattice of dimension sixteen, triangle-free
+below two. If it contains at least thirteen lines of squared length at
+most two, then
+\[
+            D\ge8 .
+\]
+Equality holds precisely for the lattice
+$N_*=\sqrt2(\Z^{16}+\mathcal R/2)$ up to isometry, where
+$\mathcal R$ is the binary code of the truth tables of affine functions
+on four bits.
+\end{theorem}
+
+Choose representatives $x_i$ of such lines. Distinct indices satisfy
+$|x_i\pm x_j|\ge2$, so the parallelogram law forces all $|x_i|^2=2$
+and $x_i\cdot x_j=0$ whenever at least two lines occur. We call
+a nonempty subset of these vectors whose half-sum belongs to $N$
+a \emph{binary relation}. This is exactly dependence of the classes
+in $N/2N$, and the choice of signs is immaterial.
+
+\begin{theorem}\label{two}
+In the same setting, a binary relation among any number of orthogonal
+vectors of length $\sqrt2$ already implies $D\ge8$. A minimal
+relation has at least eight terms. Conversely, if thirteen such
+vectors have no binary relation among them, then $D>8.22$.
+\end{theorem}
+
+For any subset of $N$ at separation at least two, translation by
+a short vector gives a disjoint second copy. Thus in either case its
+upper number density is at most $1/(2D)\le1/16$, by counting in
+enlarged balls. This gives the sharp Barnes--Wall upper density
+$\pi^8/(16\cdot8!)$ for unit balls under the stated hypotheses, with
+no periodicity requirement on the subset. The hypotheses on $N$
+are essential to the argument. Section~\ref{six} gives an application
+to the six-site question.
+
+\section{Layer coordinates}\label{coord}
+
+Work with $L=N/\sqrt2$, of covolume $D/256$, and arrange for the
+chosen vectors in $L$ to be the first $r$ coordinate vectors.
+Write a point of $L$ as $(x,y)$ with $x\in\R^r$, $y\in\R^{16-r}$.
+For $x$ use the distances of the coordinates to the nearest integers,
+\[
+    u_i=\dist(x_i,\Z),\quad m=\max_i u_i,\quad
+    d(x)=\sum u_i^2,\quad t=|y|^2 .
+\]
+Here the subscripts on $x$ denote coordinates. Except for the zero
+class modulo the first $r$ integer axes we have
+\begin{equation}\label{pair}
+             d(x)-2m+t\ \ge\ 1 .
+\end{equation}
+Indeed, by adding integer steps take the nearest horizontal
+representative, then change the rounding at a largest coordinate.
+The two representatives have squared norms $d(x)+t$ and
+$d(x)+t+1-2m$. They are nonzero and differ by a unit step, so at
+least one squared norm is at least two in the scaled lattice.
+
+For $r\le15$ it follows that
+\begin{equation}\label{weak}
+           d(x)\ge \tfrac53(1-t)_+ .
+\end{equation}
+To see this when $t<1$, use $d-2\sqrt{d/15}\ge1-t$ and
+$0<1-t\le1$. Dividing by $1-t$ shows $d/(1-t)$ is at least
+the positive solution of $s-2\sqrt{s/15}=1$, namely $5/3$.
+
+\section{A relation reduces the dimension}\label{relation}
+
+Take the support of a minimal relation as the $r$ horizontal axes.
+The class $\ones/2$ occurs at height zero. By \eqref{pair}
+$r/4\ge2$, so $r\ge8$. If $r=16$ the elementary full frame theorem
+\cite{frame} applies. Assume $8\le r\le15$.
+The horizontal lattice is precisely
+\[
+        L_0=\Z^r+\Z(\ones/2).
+\]
+Indeed its quotient by $\Z^r$ is finite and has just one element
+of order two by minimality. An element of order four would have all
+absolute residues $1/4$, contradicting \eqref{weak}. No element of
+odd prime order $p$ exists. For $p=3$ we have $d\le r/9\le5/3$
+and $m=1/3$. Equality could occur at $r=15$, but adding the half
+word in that case gives absolute residues $1/6$ in all positions,
+contradicting \eqref{weak}. For $p\ge5$ the average of $d$ over
+nonzero multiples is at most $r(p+1)/(12p)\le3/2$, by averaging
+the squares of centered residues in each active coordinate.
+
+The vertical projection $P$ of $L$ is a full lattice because
+the horizontal subspace is spanned by lattice vectors. For
+$0\ne y\in P$ take a lift and choose between $x$ and $x+\ones/2$
+to make $\sum u_i\le r/4$. Then
+\[
+       d-2m\le m\left(\sum u_i-2\right)\le r/8-1 ,
+       \qquad |y|^2\ge(16-r)/8 .
+\]
+This choice of the better of two lifts is the point of using the
+relation. With $n=16-r$ and Hermite constant $\gamma_n$ we get
+\begin{equation}\label{project}
+      D=128\cov P\ \ge\ 128\left(\frac{n}{8\gamma_n}\right)^{n/2}.
+\end{equation}
+Using the classical values \cite{hermite}
+\[
+\begin{array}{c|rrrrrrrr}
+n&1&2&3&4&5&6&7&8\\\hline
+\gamma_n^n&1&4/3&2&4&8&64/3&64&256
+\end{array}
+\]
+gives $D\ge8$, strictly for $n<8$. At equality $P$ is
+$E_8/\sqrt2$ by the dimension-eight theorem and its equality
+case \cite{via}. This proves the first assertion of Theorem~\ref{two}.
+
+\section{Doubling without a relation}
+
+Now take $r=13$ and assume the thirteen directions have no
+binary relation. Every nonzero class of
+$\Gamma=L/(\Z^{13}\times\{0\})$ stays nonzero upon doubling.
+In particular \eqref{pair} and \eqref{weak} apply both to $(x,y)$
+and to $(2x,2y)$, with vertical squared lengths $t$ and $4t$.
+
+\begin{lemma}\label{sin}
+For every nonzero class in $\Gamma$ we have
+\[
+        W(x)=\sum_{j=1}^{13}\frac{\sin^2(\pi x_j)}4
+             \ \ge\ \frac73(1-t).
+\]
+\end{lemma}
+\begin{proof}
+Suppose $0\le t\le1$. Write $w(u)=\sin^2(\pi u)/4$ on
+$[0,1/2]$. If $m\le2/5$, then $w(u)\ge(7/5)u^2$ for all
+$u\le m$, by monotonicity of $\sin(\pi u)/u$ and
+$w(2/5)=(5+\sqrt5)/32$. Apply \eqref{weak}.
+
+For $2/5\le m\le1/2$ we claim
+\begin{equation}\label{scalar}
+        w(u)\ge (2-2m)u^2+\tfrac15\dist(2u,\Z)^2
+                  \qquad(0\le u\le m).
+\end{equation}
+On $[0,1/4]$ use $w(u)\ge2u^2$. On $[1/4,2/5]$ replace
+$2-2m$ by $6/5$. The difference is concave, and the endpoints
+suffice. On $[2/5,1/2]$ replace $m$ by $u$. The second derivative
+of the resulting difference is
+$\tfrac{\pi^2}2\cos(2\pi u)-(28/5-12u)<0$.
+Again the endpoints suffice, proving \eqref{scalar}. Thus
+\[
+ W(x)\ge(2-2m)(1+2m-t)+\tfrac13(1-4t)_+ .
+\]
+This is at least $\tfrac73(1-t)$ by concavity in $m$ and
+piecewise linearity in $t$, checking the two endpoints for $m$ and
+$t=0,1/4,1$. This proves the lemma.
+\end{proof}
+\paragraph{The Fourier test.}
+Put $a=7/3$, $R^2=1-13/(8a)=17/56$, and
+\[
+   g(s)=(1+\tfrac32s+\tfrac52s^2)e^{-4s},\qquad f(s)=(1-s)g(s).
+\]
+On $(\R/\Z)^{13}\times\R^3$ use the function
+\[
+  \Phi(x,y)=\big[a(1-|y|^2)-W(x)\big]g(|y|^2/R^2)
+  =aR^2 f(|y|^2/R^2)
+    +\frac18\sum_{j=1}^{13}\cos(2\pi x_j)\,g(|y|^2/R^2).
+\]
+It is nonpositive on $\Gamma$ off zero by Lemma~\ref{sin}.
+Its Fourier transform is nonnegative. Indeed with kernel
+$e^{-2\pi i\ip{y}{\xi}}$, the transforms in $\R^3$ of
+$g(|y|^2)$ and $f(|y|^2)$ respectively are $(\pi/4)^{3/2}e^{-s}$
+times the following polynomials, for $s=\pi^2|\xi|^2/4$,
+\[
+    \frac{20s^2-148s+275}{128},\qquad
+    \frac{40s^3-356s^2+602s+931}{1024}.
+\]
+Differentiate the Gaussian transform in its scale to obtain them.
+The quadratic numerator has negative discriminant. The cubic numerator
+has discriminant $-2059323392$ and a positive constant term, so
+its only real root is negative.
+
+The covolume of $\Gamma$ for torus volume one is $D/256$.
+Poisson summation therefore gives
+\[
+ a=\Phi(0,0)\ge\sum_{\Gamma}\Phi
+     \ge \frac{256}D\,aR^5(\pi/4)^{3/2}\frac{931}{1024}.
+\]
+One can also obtain the second inequality by ordinary Poisson
+summation in $\R^3$. For each vertical point the horizontal lifts
+form a coset of the same finite group. Summing a horizontal
+character over it gives either zero or its order times a character
+on the vertical lattice. The latter twists shift the dual lattice
+and give nonnegative sums. The constant character contributes at
+least the displayed term, since the vertical lattice covolume
+divided by the horizontal group order is $D/256$.
+We obtain
+\[
+ D\ge256(17/56)^{5/2}(\pi/4)^{3/2}\frac{931}{1024}>8.22
+\]
+using just $\pi>3.141$. This finishes Theorem~\ref{two}.
+
+\section{Equality with thirteen lines}\label{equality}
+
+By the strict inequality in the preceding section, equality in
+Theorem~\ref{main} requires a relation among the thirteen directions.
+By \eqref{project} a minimal one uses eight, and the projection
+is $P=E_8/\sqrt2$. We show the five remaining axes in $P$ force
+three more axes to lift with zero horizontal component.
+
+The horizontal part of a lift gives a homomorphism
+$\phi:P\to\R^8/L_0$. For any unit vector of $P$ the two lifts
+differing by $\ones/2$ satisfy $d(x)-2m\ge0$. If one has zero
+horizontal residue then $\phi$ vanishes there. Otherwise for
+each lift $\sum u_i\ge2$ by $d\le m\sum u_i$. The two sums add
+to four, so both equal two, and each $u_i$ is zero or $m$.
+Applied also to the complementary residues $1/2-u_i$, this gives
+either four halves and four zeros, or eight quarters, up to signs.
+In every case $2\phi$ vanishes on the unit vector.
+The unit vectors generate $P$, since the roots generate $E_8$.
+Thus $\phi$ factors through $P/2P$.
+Here are details on the relevant eight-dimensional binary space.
+On $E_8/2E_8$ the quadratic form $q(v)=|v|^2/2\bmod2$ has
+nondegenerate polar form given by the inner product modulo two,
+by unimodularity. There are exactly $120$ classes with $q=1$.
+Indeed in the usual model $D_8+\Z(\ones/2)$ take the three indicator
+vectors of the coordinate functions on the eight indices $\F_2^3$
+and the vector $2e_1$. They span a totally singular four-space by
+their norms and pairings. Their independence follows since each
+nontrivial binary sum of the three functions has weight four,
+whereas $2E_8$ has constant coordinate parity, and $e_1\notin E_8$.
+Off this four-space, exactly half of each of the fifteen other
+cosets has $q=1$ by nondegeneracy. All such classes are represented
+by root pairs. There are $112$ signed integral roots and $128$
+half-integral roots, and distinct pairs have distinct classes
+since a nonzero vector of $2E_8$ has square at least eight.
+These same roots include generators of $D_8$ and $\ones/2$.
+
+Identify $P/2P$ with this space by scaling. The five unit axes
+that already lift with zero horizontal component give five distinct
+classes of value one spanning a space isotropic for the polar form.
+Its dimension is at most four, and must be four since $q$ is linear
+there and takes value one at least five times. The eight classes
+of value one in that span thus all belong to $\ker\phi$. Their
+root representatives are pairwise orthogonal since the inner
+products are even and the pairs distinct. This gives eight
+orthogonal lifts with zero horizontal component, as desired.
+The full frame theorem \cite{frame} now implies $N\cong N_*$.
+Conversely $N_*$ has covolume eight, and its only vectors of
+length below two other than zero are the signed axes of length
+$\sqrt2$, by the code weights. This proves Theorem~\ref{main}.
+
+\section{Six independent translates}\label{six}
+
+Let $M$ be a full lattice labeled onto the binary space of even subsets
+of $[6]$ by a homomorphism. The six occupied labels form an affine
+basis, indexed so their differences are the pairs. The preimage has
+separation at least two. Every nonzero vector of length below two
+has label a four-set or the full set. For an index $i$ let $N_i$
+be the preimage of the hyperplane of subsets omitting $i$. It is
+triangle-free below two, since its possible short labels are four-sets
+within five indices, and two of these sum to zero or a pair.
+
+\begin{cor}\label{count}
+If for some $i$ at least thirteen lines of $M$ of square at most
+two have four-set labels omitting $i$, then $\cov M\ge4$ and the
+volume per site is at least $64/3$. A binary relation in $N_i$ among those lines
+also suffices, even with fewer than thirteen. In particular these
+bounds hold when there are at least $37$ four-set lines of square
+at most two.
+\end{cor}
+\begin{proof}
+Apply the theorems to $N_i$ of covolume $2\cov M$. A half-sum
+in the relation must belong to $N_i$. For the last claim each
+four-set omits two indices and $2\cdot37>6\cdot12$.
+The volume per site is $32\cov M/6$.
+\end{proof}
+
+\paragraph{Counting also the full label.}
+At least $41$ lines of squared length at most two suffice regardless
+of labels. Indeed let $s$ count four-set lines and $f$ count full
+ones. For each $i$, the lines of four-set label omitting $i$
+together with all the full lines are pairwise orthogonal. Their
+labels always sum to an allowed label. Thus $2s+6f\le96$ by
+counting the dimensions for all six indices. If $s\le36$ this gives
+\[
+           3(s+f)\le48+2s\le120 .
+\]
+Equivalently, any counterexample to the target of volume sixteen
+per site must have at most forty such lines. Also in each of the
+six index-two lattices there can be at most twelve of the specified
+lines and their classes must be independent modulo twice that
+index-two lattice.
+
+\paragraph{More than one quarter in any binary rank.}
+If the occupied labels of a binary labeling of a full lattice
+have fraction strictly above a quarter, the lattice itself is
+triangle-free below two. A short triangle would forbid all three
+nonzero differences of a binary plane, allowing only one occupied
+label per coset. Thus under either short direction hypothesis of
+the present paper the ambient covolume is at least eight.
+For five independent labels in binary rank four this gives volume
+per site at least $128/5$. For nine labels in binary rank five
+it gives at least $256/9$. These values and $64/3$ in the six-site
+case are all realized by the examples in \code{../primal/README.md}.
+
+\paragraph{The missing implication.}
+Nothing in these estimates forces a sufficiently dense configuration
+to have many vectors below the specified threshold. For example
+after a small dilation all the vectors of squared length two in
+the equality model leave the tested range. A bound for sixteen
+directions allowing some distortion is available in \cite{frame}.
+A test using fewer directions and allowing nonorthogonality would
+apply more broadly.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{frame} \emph{A short frame and a finite subgroup of the torus},
+companion elementary argument in \code{../frame/frame.pdf}, Theorem~1.
+\bibitem{hermite} T.~Watanabe,
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1200-7.pdf}{\emph{A survey on generalized Hermite constants}},
+RIMS K\^oky\^uroku 1200 (2001), 65--70, Section~1.
+\bibitem{via} M.~Viazovska,
+\href{https://arxiv.org/abs/1603.04246}{\emph{The sphere packing
+problem in dimension 8}}, Annals of Mathematics 185 (2017), 991--1015.
+\end{thebibliography}
+\end{document}
+

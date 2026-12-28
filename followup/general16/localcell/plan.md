@@ -1,0 +1,9 @@
+# Can the central Voronoi cell alone supply sixteen?
+
+28 December 2026, 10:59 UTC. Revisiting [Li's four-dimensional paper, version 2](https://hexagonmath.org/2612.02146v2) at the reader's suggestion. A direct Voronoi bound is a different possibility from Li's bound on the union of balls. The [four-dimensional 24-cell paper](https://hexagonmath.org/2612.04522v1) concerns this stronger question.
+
+**Proposed explicit counterexample in dimension sixteen.** Work at separation two. Write $L$ for Barnes–Wall of covolume sixteen. Take zero and its shells of squared lengths four and six. Their half-spaces determine the entire central Voronoi cell $Q$ by a short decomposition argument in the affine code model. Add the entire shell $W$ of norm square three from $L^*$, scaled by $c=1+1/\sqrt3$. All 61440 new points are at radius $1+\sqrt3<\sqrt8$. For any $w\in W$ and $x\in L$, $|w-x|^2$ is odd and at least three. This gives separation of the new points from the two old shells. Check mutual separation by the dual minimum.
+
+For $t=1-c/2$ and $u\in Q$ with $w\cdot u>0$, the point $(1-t)w+tu$ belongs to $Q$ and is cut off by $cw$. Each such set has volume $8t^{16}$. The 61440 sets are disjoint by $Q\subseteq B_{\sqrt6}$ using only the second and fourth moments of the contact vectors. Thus the loss in volume can be bounded explicitly. Varying $c$ upwards also gives counterexamples to a sharp local count with any extra positive weight between $1+\sqrt3$ and $\sqrt8$.
+
+This construction does not address the average of cell volumes. Neighbors which make one cell small might themselves need larger cells. Understand which transfers could pay for that. In particular test the geometry of the outer points at the smallest scale, how they interact with the second shell and the contacts they force their neighbors to lose.

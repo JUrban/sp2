@@ -2,9 +2,17 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 01:49 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 02:43 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
-## Current focus · What power can we get from the signed Fourier identity?
+## Current focus · How can we detect the hypothesis we need?
+
+The [relative displacement theorem](roots/roots.pdf) needs labels, and the [perturbation theorem](korn/korn.pdf) needs a correspondence with the contacts of a model. The [four-step grid](quarter/quarter.pdf) needs fewer labels but still a discretization. In the next stage return to arbitrary center measures. Keep track of which statements require the statistics of actual point configurations. Two-point positivity alone has a known gap. Test new inequalities first on the extremal examples, sparse finite configurations and the numerical optimizers of weaker bounds.
+
+**Fourier project.** Try to localize the sign of a Fourier multiplier when its square root has singularities at integer spheres. Examine whether a failure of a quantitative bound forces an infinite measure on defects with finite total local departure. A second approach is to interpolate between physical and Fourier exclusions using a combination of the two modular kernels. Check the rates of decay before using any asymptotic sign condition.
+
+**Geometry project.** Try to lower the cost of the missing labeling step by recovering coordinates from contact patterns or by an inequality that does not require the labels. For arbitrary packings also seek an improvement to the four-point bound by detecting unrealizable stars. A different direction is an isolated result for an unrestricted number of translates of some family of period lattices.
+
+### What power can we get from the signed Fourier identity?
 
 The [negative spectral intervals](visible/visible.pdf) and [frequency tolerance](aperture/aperture.pdf) are two different sufficient conditions. A stronger condition to aim for would forbid only finitely many compact subintervals strictly inside $(1,2),(3,4),\ldots$. To get that variant one has to handle linear losses near an endpoint. Directly bounding the multiplier by a small number loses even when the spatial error is very sparse.
 
@@ -15,6 +23,8 @@ The [negative spectral intervals](visible/visible.pdf) and [frequency tolerance]
 ## 1. Which ambient geometric hypotheses can be eliminated?
 
 **Solved part.** The [vacancy paper](vacancy/vacancy.pdf) handles an arbitrary subset of sites in an ambient lattice, with small perturbations and even different lattices in different neighborhoods. Missing sites are harmless if the occupied sites fit the ambient coordinates. The [strain proof](strain/strain.pdf) has a much smaller test radius for neighborhoods matching a full configuration.
+
+**Additional progress.** [Arbitrary vacancies under strain](holes/holes.pdf) and [local displacement differences](roots/roots.pdf) now give explicit bounds with common global labels. The latter tolerates unbounded deviations from every affine map.
 
 **Next tests.** Can the local volume inequality be obtained from prescribed short distances alone, or with a substantially shorter test radius? Local integral Gram matrices need not have an embedding in a unimodular lattice. For a different method, the Fourier multiplier in the [unrestricted finite volume argument](volume/volume.pdf) cannot simply be made sharp. At a deepest hole of a full reference the periodization of a continuous auxiliary function nonpositive outside the covering radius is nonpositive. If its integral were positive and all nonconstant Fourier components of the periodization vanished at equality, this would be impossible. A discontinuous allocation or terms involving neighborhoods seem worth trying.
 

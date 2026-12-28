@@ -6,7 +6,7 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 **[An unrestricted bound of 0.022428351631302](flat/README.md)** · The weighted shared-neighbor count is at most 30 on both sides of a right angle. The [primary](flat/verify.log), [integer](flat/crosscheck.log) and radial checks passed. The volume bound at radius $\sqrt3$ is greater than 10.4925366418023 per center.
 
-**[How often can two regular simplices share a facet?](simplex/simplex.pdf)** · The number of long edges with sixteen shared near contacts obeys an inequality involving only pairs and triangles, with explicit costs for exceptions.
+**[How often can two regular simplices share a facet?](simplex/simplex.pdf)** · [Proof and tests](simplex/README.md). The number of long edges with sixteen shared near contacts obeys an inequality involving only pairs and triangles, with explicit costs for exceptions.
 
 **[An unrestricted bound of 0.022428418940864](overlap/README.md)** · Combining the cubic trace and the four-point correction. The primary proof, [separate integer check](overlap/crosscheck.log) and both radial checks passed. The volume bound at radius $\sqrt3$ is greater than 10.4925051518822 per center.
 

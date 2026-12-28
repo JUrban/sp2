@@ -1,6 +1,6 @@
 # Counting short vectors in the full parity quotient
 
-[Six-page paper](counting.pdf) · [LaTeX](counting.tex) · [Common sums](../../singleline/README.md) · [Triangle-free criterion](../README.md)
+[Seven-page paper](counting.pdf) · [LaTeX](counting.tex) · [Common sums](../../singleline/README.md) · [Triangle-free criterion](../README.md)
 
 Let $M$ be a full lattice in dimension sixteen. Put a label on each vector by reduction modulo $2M$. Write $S$ for the labels of vectors of length strictly between zero and two. The rank $r$ in this theorem is the dimension of their span in **the full quotient** $M/2M$. Short lines are antipodal pairs, counted once.
 
@@ -49,3 +49,7 @@ cmp split.json trial2.json
 ~~~
 
 Omitting REPLAY starts iterative exchange. Use INIT=../search/wh6 DENSE=51 IT=24 REFINE=13 for a first search with one allowance, REFINE=12 with two. The output may depend on the numerical environment. All results of optimization need separate exact verification.
+
+## Without prescribed periods
+
+[Section 7](counting.pdf) proves that a lattice has no short triangle exactly when its short labels in the full parity quotient omit zero and are sum-free. The geometric bounds therefore do not need a binary code. For instance, if this triangle condition holds and the short labels have rank at most nine, any separated subset of upper occupancy at most $5.03894/16$ has density strictly below Barnes–Wall. For shortest odd length $7\le m\le15$ with $r\le m+1$, upper occupancy at most $12.652/32$ suffices. These are assertions about subsets of the indicated ambient lattices. They do not impose an occupancy bound on arbitrary packings.

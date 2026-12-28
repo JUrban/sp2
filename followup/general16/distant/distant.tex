@@ -1,0 +1,504 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A sharp density bound from distant pairs in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}DISTANT PAIRS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\Tor}{\R/\Z}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\RP}{\mathcal R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\M}{\mathcal M}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ph}{\operatorname{e}}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\eph}[1]{\ph\left(#1\right)}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ck}{\check}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A sharp density bound from distant pairs\\[2pt]
+in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 28 December 2026}
+\end{center}
+
+\begin{abstract}
+Fix any starting index $m_0\ge1$. For packings of unit balls in dimension
+sixteen it suffices to exclude a finite block of squared-distance intervals
+$(4m+2+\epsilon,4m+4-\epsilon)$ beginning at $m_0$ to obtain the sharp upper
+density $\pi^8/(16\cdot8!)$. Both the length of the block and the positive
+endpoint tolerance are existential. We use the modular Fourier pair and the
+local volume balance of earlier research drafts. Two new ingredients are a
+compactness property of squared distances modulo a period in every dimension
+and a mass assignment that detects sparse defects in the presence of
+arbitrarily large reference patches.
+\end{abstract}
+
+\section{The results}
+
+Use separation at least two. Write $B_t(y)$ for the open Euclidean ball
+and $\mu_X=\sum_{x\in X}\delta_x$. The references are all isometric copies of
+the periodic equality packings listed in \cite[Theorem 4]{mod}, including
+Barnes--Wall and nonlattice examples. Write $\RP$ for this compact family.
+Let $d_X$ denote distance to $X$ truncated above at one, and use
+\[
+ b(X)=\min_{Y\in\RP}\sup_{z\in B_{20}(0)}|d_X(z)-d_Y(z)|,
+ \qquad \trans_z X=X-z.
+\]
+
+\begin{theorem}\label{far}
+For every integer $m_0\ge1$ there are an integer $m_1\ge m_0$, numbers
+$0<\epsilon<1$ and $\kappa>0$, and $C<\infty$ with the following property.
+If $X\subset\R^{16}$ has separation at least two and
+\begin{equation}\label{block}
+  |x-y|^2\notin(4m+2+\epsilon,4m+4-\epsilon)
+  \qquad(x,y\in X,\quad m_0\le m\le m_1),
+\end{equation}
+then for all $t>0$ and all $y$,
+\begin{equation}\label{volume}
+ 16\mu_X(B_t(y))+\kappa\int_{B_t(y)} b(\trans_zX)\,dz
+    \ \le\ \vol(B_t)+C(1+t)^{15}.
+\end{equation}
+In particular the upper packing density is at most $\pi^8/(16\cdot8!)$.
+The periodic packings attaining this bound are precisely the references.
+\end{theorem}
+
+The earlier result \cite[Theorem 2]{mod} has $m_0=1$. The analogous
+freedom to move a block of spectral restrictions was obtained in \cite{gap}.
+Here \eqref{block} concerns the actual pairs. It allows arbitrary distances
+both below and above the block, subject to separation. Removing the block
+altogether is an open problem.
+
+For our second result let $X\subset\R^d$ be uniformly separated and $q>0$.
+On $\Tor$ use the usual circle distance $\|\cdot\|_{\Tor}$ and define
+\[
+ D(x,y)=|x-y|^2/q\bmod1,\qquad
+ E_X=\bigcap_{R>0}\overline{\{D(x,y):x,y\in X,\ |x-y|>R\}} .
+\]
+Positive upper density means
+$\limsup_{R\to\infty}\sup_a\mu_X(B_R(a))/\vol(B_R)>0$.
+
+\begin{theorem}\label{rows}
+Suppose $X$ has positive upper density and $E_X\ne\Tor$.
+Then every $kX-kX$ is locally finite. The rows $D(x,\cdot)$, $x\in X$,
+are totally bounded in the uniform circle metric. In particular for
+each $\eta>0$ there is a finite $F\subset X$ such that
+\begin{equation}\label{finite}
+      \dist(D(x,y),E_X)<\eta\qquad (x\in X\setminus F,\ y\in X).
+\end{equation}
+\end{theorem}
+
+Here $kX-kX$ denotes the set of sums of $k$ terms of $X$ minus sums
+of $k$ terms, allowing repetitions. The conclusion applies to nonperiodic
+sets. For example take the real numbers $a+b\sqrt2$ for integers $a,b$
+such that $|a-b\sqrt2|\le1/10$. They have positive upper density by
+irrational rotation, are separated by the nonzero integer norm of a
+difference, and have no period since a nonzero translation has an
+unbounded sequence of internal multiples. For $q=1$ the squared differences
+modulo one lie in the image of $[-1/25,0]$, by adding the square of the
+conjugate difference.
+
+The proof of Theorem~\ref{rows} uses exact large exponential sums. The
+first application of the missing arc produces a large set with few sums.
+This set lives in a translation limit, so we transport the original
+quadratic phases as additional marks. A second application, with the
+marked set as a set of test points, gives a common coordinate system for
+the original points. A third use gives uniform control of the rows.
+\section{Large coefficients and a translation limit}\label{high}
+
+Write $\ph(t)=e^{2\pi i t}$. Choose a closed proper subset $J$ of
+the circle containing all $D(x,y)$ for $|x-y|>R_0$, with $R_0$
+sufficiently large. This is possible by compactness, excluding a
+closed interval of positive length missed by $E_X$. Choose a real
+trigonometric polynomial
+\[
+ P(t)=\sum_{1\le|n|\le N} c_n\ph(nt)
+\]
+of mean zero with $P\ge1$ on $J$. For example approximate a continuous
+mean-zero function larger than two on $J$ by its Fej\'er means.
+Set $\alpha=1/\sum |c_n|>0$.
+
+\begin{lemma}\label{bohr}
+Let $B$ be separated, $B_j=B\cap B_{R_j}(a_j)$ with $R_j\to\infty$ and
+$|B_j|\ge cR_j^d$. For any weights $|v_j(z)|\le1$ the frequencies $h$ with
+\[
+ \liminf_j\left||B_j|^{-1}\sum_{z\in B_j}v_j(z)\ph(h\cdot z)\right|\ge\gamma>0
+\]
+number at most $C_\gamma(1+t)^d$ in every ball of radius $t$.
+\end{lemma}
+
+\begin{proof}
+It suffices to bound the number in a unit ball and consider any finite
+list of distinct such frequencies. Modulate the weights to recenter the
+ball. Smooth the weighted point masses by a fixed small, compactly
+supported smooth probability density with Fourier transform of modulus at
+least $1/2$ on the unit ball. The resulting function is uniformly bounded,
+supported in the ball of radius $R_j+O(1)$ and has Fourier integrals at
+the selected frequencies or their negatives of magnitude at least
+$\gamma |B_j|/4$ for large $j$. For probability volume on this enlarged
+ball the selected exponentials have Gram matrix tending to the identity
+by Fourier decay of the unit ball. Bessel's inequality, or the largest
+eigenvalue bound for that finite Gram matrix, bounds the list length
+independently of the list.
+\end{proof}
+
+Take $B=X$ in such a sequence and pass to limits of normalized
+exponential sums on any countable list needed below. For every $x\in X$
+some $1\le n\le N$ has
+\begin{equation}\label{amp}
+ \left|\lim_j |B_j|^{-1}\sum_{z\in B_j}
+    \ph(n|z|^2/q)\ph(-2n x\cdot z/q)\right|\ge\alpha.
+\end{equation}
+Indeed average $P(D(x,z))$ and use the uniform bound on the number of
+exceptions with $|x-z|\le R_0$. Negative indices give conjugates.
+
+For clarity we detail how to extract the finite sets needed for the
+translation limit. In $B_j$ take a subset $A$ of size $m\ge |B_j|/N$ using
+one common $n$ in \eqref{amp}. Distinguish the fixed finite $A$ from
+the growing averaging windows in \eqref{amp}. Write $a(h)$ for the
+ordinary, unweighted limiting coefficient on these windows. Multiplying
+the summands of \eqref{amp} for each $x\in A$ by a unit scalar, align
+their averages on the positive real axis. Cauchy--Schwarz on the average
+of the squared modulus of the sum gives
+\[
+  \sum_{x,y\in A} |a(2n(x-y)/q)|\ge\alpha^2m^2 .
+\]
+Thus at least $\alpha^2 m^2/2$ ordered pairs have modulus at least
+$\alpha^2/2$. Their exact differences lie in a set of size $O(R_j^d)=O(m)$
+by Lemma~\ref{bohr}.
+
+We use the finite counting argument in \cite[Section 3]{gap}. Its input
+is just this dense graph on two copies of $A$ with $O(m)$ edge differences.
+It produces $C_j\subset A$ of size $\gg R_j^d$ such that
+\begin{equation}\label{locally}
+ \#((k C_j-k C_j)\cap B_t(y))\le C_k (1+t)^d
+        \qquad(k\ge1,\ t>0).
+\end{equation}
+Briefly, selecting a common-neighborhood subset gives many paths of length
+four between every two retained vertices, so $|C_j-C_j|=O(|C_j|)$.
+The minimal subset growth argument then gives $|kC_j-kC_j|=O_k(|C_j|)$,
+and disjoint translations of the portion in one ball give \eqref{locally}.
+All constants here are independent of $j$.
+
+Mark each $z\in C_j$ by $\theta_z=|z|^2/q\bmod1$. Translate the
+marked set by $-t_j$ with $t_j$ uniform in $B_{2R_j}(a_j)$.
+Along a subsequence the laws converge on the compact space of marked
+separated sets, where locally the sites converge with their marks.
+The limiting law is translation invariant by the vanishing relative
+volume of boundary strips of bounded width. Its intensity is positive,
+by integrating a continuous probability density of compact support
+against the translated counting measures. For large $j$ the expectations
+are $|C_j|/\vol(B_{2R_j})$.
+
+Choose a realization $B$ in the support of this limiting law with
+positive upper density in centered balls. Such realizations have positive
+probability by applying reverse Fatou to the uniformly bounded normalized
+counts. We can approach the realization by translated marked sets with
+$|t_j|\to\infty$ since the probability of any bounded set of translations
+tends to zero. Pass further so that $2x\cdot t_j/q$ converges modulo
+one, to $\lambda_x$, for every $x\in X$. The underlying set $B$ has
+all $kB-kB$ locally finite by \eqref{locally}, since a finite list
+of distinct sums persists in slightly enlarged balls. Its marks satisfy
+\begin{equation}\label{marked}
+       \theta_z-2x\cdot z/q+|x|^2/q-\lambda_x\in J
+                 \qquad(z\in B,\ x\in X).
+\end{equation}
+Indeed a site approaching $z$ came from a point of $X$ tending to
+infinity, and the mark retained the original square. This step avoids
+multiplying a small error of positional convergence by a large translation.
+\section{Uniform recurrence of the rows}
+
+We recall a coordinate construction. For a finite-dimensional Euclidean
+space $V$ and a full lattice $\Lambda$ in $\R^d\times V$, let
+\[
+  S(\Lambda,C)=\{z:\text{some }(z,z')\in\Lambda\text{ has } |z'|\le C\}.
+\]
+All iterated sums and differences of this set are locally finite since
+a lattice is finite on bounded sets.
+
+\begin{lemma}\label{strip}
+If $B$ has positive upper density and each $kB-kB$ is locally finite,
+there are $V,\Lambda,C$ with $B-B\subset S(\Lambda,C)$.
+\end{lemma}
+
+\begin{proof}
+We give the argument of \cite[Section 5]{gap} also for moving averaging
+centers. Write $W=B-B$. The thickening of $B$ by a small ball has
+positive upper volume density by separation. A collection of pairwise
+disjoint translates of the thickening has bounded size, by considering
+any finite subcollection along a common sequence of averaging balls.
+A maximal collection shows $W$ is relatively dense. Between any two
+points of $W$ we can interpolate along a line segment by points of
+$W$ with bounded jumps. All jumps belong to a finite set by local
+finiteness of $W-W$.
+
+Thus $W$ generates a finitely generated torsion-free abelian group.
+In a basis write it as $M\Z^r$ for a linear map $M$ injective on
+$\Z^r$. Assign to $z\in\R^d$ the integer coordinates $A(z)$ of a
+nearest point of $W$. Then $A(z+w)-A(z)-A(w)$ is bounded, since
+its image under $M$ lies in a fixed bounded part of $W-W-W$.
+Summing the dyadic errors shows $Lz=\lim 2^{-j}A(2^jz)$ exists and
+differs from $A(z)$ by a bounded amount. It is additive and locally
+bounded, hence linear. Also $ML=I$. Take $V=\ker M$ and let $\Lambda$
+be the image of $\Z^r$ under $u\mapsto(Mu,u-LMu)$, an isomorphism
+with inverse $(z,z')\mapsto Lz+z'$. The asserted inclusion follows.
+\end{proof}
+
+\begin{lemma}\label{probe}
+Suppose $B-B\subset S(\Lambda,C)$ and use averaging windows as in
+Lemma~\ref{bohr}. All frequencies with lower amplitude at least
+$\gamma>0$ there lie in a finite union of translates of
+$S(\Lambda^*,1)$.
+\end{lemma}
+
+\begin{proof}
+Choose $0<\delta<1$ with $2\pi C\delta<\gamma/2$.
+The set $S(\Lambda^*,\delta)$ is relatively dense. To see it, subtract
+an element of $\Lambda^*$ from $(h,0)$ to get into a bounded fundamental
+domain. All possible internal parts of the subtracted elements are
+bounded, so choose a finite $\delta$-net from among them. Subtracting
+the corresponding net element of $\Lambda^*$ gives a lattice point with
+physical component within fixed distance of $h$ and internal component
+of length at most $\delta$.
+
+If $(p,p')\in\Lambda^*$ with $|p'|\le\delta$, the phase
+$\ph(p\cdot z)$ varies on $B$ by at most $2\pi C\delta$. Subtract such
+a $p$ from a large frequency to reach a fixed ball. The resulting
+frequency still has lower amplitude at least $\gamma/2$, so belongs
+to a fixed finite set by Lemma~\ref{bohr}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rows}]
+Apply Lemma~\ref{strip} to the marked set $B$ of Section~\ref{high}.
+By \eqref{marked} we can use $P$ again, averaging now on $B$ with
+weights $\ph(n\theta_z)$ and passing to a common subsequence of all
+the countably many means. Thus $X$ is covered by finitely many sets
+\begin{equation}\label{dualcover}
+      a+\frac{q}{2n}S(\Lambda^*,1),\qquad 1\le n\le N,
+\end{equation}
+by Lemma~\ref{probe}, using symmetry of the strips. Since the factors
+are rational multiples of one common number, every $kX-kX$ is locally
+finite. Indeed one can clear all $n$ by their least common multiple,
+enlarging the internal bound by a fixed factor for each $k$.
+
+Apply Lemma~\ref{strip} now to $X$ itself, writing $\Lambda,C$ for
+its new data. Apply Lemma~\ref{probe} directly to \eqref{amp}, to get
+a cover \eqref{dualcover} with this same $\Lambda$. For each $x$ fix
+one such translate, index $n$, and a lift $(p,p')\in\Lambda^*$ of the
+corresponding strip point. Partition by translate, index, residue of
+$(p,p')$ modulo $n\Lambda^*$, and small cells of the bounded internal
+coordinate $p'$. Subdivide also according to $D(x,y_0)$ for a fixed
+$y_0\in X$, using short arcs. For $x_1,x_2$ in one part,
+\[
+  \left(2(x_1-x_2)/q,\ (p'_1-p'_2)/n\right)\in\Lambda^* .
+\]
+Pairing with a lift of $y-y_0$ in $\Lambda$ gives
+\[
+ \|D(x_1,y)-D(x_2,y)\|_{\Tor}
+ \le \|D(x_1,y_0)-D(x_2,y_0)\|_{\Tor}
+             + C |p'_1-p'_2|/n
+\]
+uniformly on $X$. This is total boundedness. Make the right side at
+most $\eta/2$ and let $F$ consist of the finite parts of the partition.
+For any $x$ outside $F$ and any fixed $y$ compare with points tending
+to infinity from the same part and take a convergent subsequence of the
+residues. Its limit is in $E_X$, proving \eqref{finite}.
+\end{proof}
+\section{The half-circle and a reference in the orbit closure}\label{cross}
+
+Return to dimension sixteen, $q=4$. Let $\K$ be the space of packings
+with separation at least two including the empty packing, with local
+uniform convergence of clipped distances. This compact metric space carries
+the continuous translation action $\trans_z$. We use the following facts
+from \cite{mod}.
+\begin{enumerate}
+\item For suitable $D,\epsilon_0,\kappa_0>0$, with $\kappa_0\le1$,
+the estimate \eqref{volume} holds with coefficient $\kappa_0$ if
+all nonzero distances through $D$ have their squares within $\epsilon_0$
+of
+\[
+                     \mathcal I=\bigcup_{m\ge1}[4m,4m+2].
+\]
+Also $b(\trans_zX)=0$ for every $z$ implies $X\in\RP$.
+\item A reference, translated to have a point at zero, lies in an even
+unimodular lattice $M$ with $2M$ a lattice of periods. Up to isometry
+there are finitely many choices for the pair of reference and lattice
+in the list. The reference has number density $1/16$.
+\item There is a radial Schwartz function $k$ with
+$\widehat k\ge0$, $\widehat k(0)=16$, $k(0)=1$, $k(\sqrt2)=1/32$,
+and $k(\sqrt{2j})=0$ for every integer $j\ge2$.
+\end{enumerate}
+These inputs are respectively the stability theorem of Section 6 and
+local recognition, the equality list, and the modular pair divided by
+the value of its physical member at zero.
+
+For $m_0$ fixed let $\K_\infty$ be the closed invariant family
+satisfying \eqref{block} with zero tolerance and all $m\ge m_0$.
+Then $E_X\subset[0,1/2]\bmod1$ on this family. If $X$ has positive
+upper density, Theorem~\ref{rows} allows deletion of finitely many
+sites to ensure the hypothesis of the first input, by using
+$4\eta<\min(1,\epsilon_0)$. Here separation enforces the lower
+endpoint at four. A finite deletion changes the integral of $b$ by at
+most a constant times the number deleted, since $b$ sees only radius 21.
+Consequently
+\begin{equation}\label{pointwise}
+ \limsup_{t\to\infty}
+ \frac{16\mu_X(B_t(0))+\kappa_0\int_{B_t(0)} b(\trans_z X)\,dz}
+      {\vol(B_t)}\le1\qquad (X\in\K_\infty).
+\end{equation}
+This holds also at zero upper density since $b\le1$.
+It already gives the sharp asymptotic bound for the infinite tail.
+
+\begin{lemma}\label{compat}
+If $X\in\K_\infty$ has a reference in its translation orbit closure,
+there is a reference $Y$ such that
+\begin{equation}\label{comp}
+                |x-y|^2\in2\Z\qquad(x\in X,\ y\in Y).
+\end{equation}
+In coordinates where $0\in Y\subset M$ as above we have
+$X\subset\tfrac12 M$.
+\end{lemma}
+
+\begin{proof}
+A reference itself satisfies this. Otherwise a sequence of translates
+$\trans_{t_j}X$ tends to a reference $Y_0$ containing zero, where we
+may arrange $t_j\in X$ and $|t_j|\to\infty$. Such patches imply
+positive upper density. Since $X-X$ is locally finite by
+Theorem~\ref{rows}, for each $y\in Y_0$ the point $t_j+y$ belongs to
+$X$ for all sufficiently large $j$. In particular $2M\subset X-X$.
+
+Write $t_j=v_j+2m_j$ where $m_j\in M$ and $v_j$ stays bounded.
+For fixed $x_0\in X$ we have $v_j-x_0\in 2X-2X$, so after passing
+to a subsequence $v_j=v$ is constant. Translate $X$ by $-v$.
+We claim that $Y=Y_0$ works in these coordinates.
+
+Fix $x\in X$ and pass to a subsequence with $x\cdot m_j\bmod1$
+tending to $\lambda$. For any $y\in Y$ and $m\in M$ we have
+$2m_j+y+2m\in X$ eventually. Its squared distance from $x$, divided
+by four modulo one, gives
+\[
+         |x-y|^2/4-\lambda-x\cdot m\ \in\ [0,1/2]\bmod1 .
+\]
+Thus a translate of the closure of $x\cdot M\bmod1$ fits in a closed
+half-circle. This subgroup has order at most two, by the classification
+of closed subgroups of the circle or by their equal spacing.
+So $2x\in M^*=M$. If the order is one, $x\in M$ and \eqref{comp}
+follows by evenness. Otherwise the two values are the endpoints of
+the half-circle and $\lambda$ belongs to the subgroup. Thus
+$|x-y|^2/4\bmod1$ is also an endpoint.
+\end{proof}
+
+Call any packing and reference satisfying \eqref{comp} a compatible pair.
+The half-lattice containment holds for every compatible pair in the
+indicated coordinates, by subtracting the conditions at $y=0,2m$
+for $m\in M$.
+
+\begin{lemma}\label{transport}
+For any compatible pair $(X,Y)$ send one unit from each $x\in X$ to
+$Y$ by the following rule. If $x\in Y$, keep it there. Otherwise
+send $1/32$ to each $y\in Y$ at squared distance two. This sends
+exactly one unit and preserves the center of mass separately at each
+$x$. Every receiving site has capacity one. If every capacity is
+filled and $X\in\K_\infty$, then $X$ is a reference.
+\end{lemma}
+
+\begin{proof}
+On a reference $Y$ we have $k*\mu_Y=1$ everywhere. Indeed the
+average value at its sites is one by the even distances. In its
+periodic Fourier expansion the constant is already one. On averaging
+at the sites each nonconstant term contributes a nonnegative multiple
+of a squared structure factor, so all those Fourier coefficients
+vanish. Now \eqref{comp} and evaluation at $x\in X\setminus Y$
+give exactly 32 neighbors at squared distance two.
+
+Vectors to such neighbors are pairwise nonacute. In dimension sixteen
+there are at most 32 nonzero vectors with that property, with equality
+only on the positive and negative rays of an orthogonal frame. Indeed
+normalize them and write $G$ for their Gram matrix. For $n$ vectors,
+\[
+ n^2/16\le\Tr(G^2)\le n-\sum_{i\ne j}G_{ij}\le 2n .
+\]
+Equality forces all off-diagonal entries to be zero or minus one,
+and the sum of the vectors to vanish. This proves the center of mass
+assertion and by reversal also the capacity bound. An occupied receiver
+has no other contributors.
+
+Suppose all capacities are filled and $X\in\K_\infty$. Put $Y\subset M$ with $0\in Y$.
+For $x\in X\setminus Y$ and any neighbor $y=x+p\in Y$ at squared
+distance two, the receiver $y$ has a full frame of contributors. Hence
+$x+2p\in X\setminus Y$, and the full frame there shows $x+3p\in Y$.
+Continuing in both directions gives $x+2jp\in X\setminus Y$ for all
+integers $j$. Now $4p\in2M$ is a period of $Y$, so at $x+4p$ all
+original neighbor directions are available again. Repeating this argument
+shows $X\setminus Y$ contains the translate at $x$ of the lattice
+generated by four times its whole neighbor frame.
+
+Only finitely many frames can occur since $p\in\tfrac12 M$ has squared
+length two. Their generated period sublattices have full rank in $2M$.
+Thus $X\setminus Y$ is invariant under their common intersection.
+The set $Y\setminus X$ consists exactly of the receivers at squared
+distance two from $X\setminus Y$, so $X$ is periodic as well. This
+also holds if there are no extra sites. Its number density is $1/16$
+by counting on a common torus. For any nonzero difference vector $z$ of
+$X$ translate one endpoint by large multiples
+of twice a common period in $2M$. Since $z\in\tfrac12 M$ this preserves
+the squared distance modulo four. Thus every squared distance belongs to
+$\mathcal I$, and the periodic equality statement of \cite{mod} applies.
+\end{proof}

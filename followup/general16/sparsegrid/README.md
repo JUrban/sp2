@@ -2,6 +2,8 @@
 
 [Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
 
+**[A factor of 1.032946 without period assumptions on the reciprocal grid](five/five.pdf)** · [Source and checks](five/README.md). With all sites through squared radius five, the occupied and vacant tests can use the same three-point probabilities. The restriction on locations of centers remains.
+
 **[A factor of 1.047551 on the reciprocal grid](contact/contact.pdf)** · [Source and checks](contact/README.md). Identifying contact triangles with triples in the previous test reduces the gap on this grid by more than half. Arbitrary periods and nonperiodic choices are allowed.
 
 **[A bound with no period assumption on the reciprocal grid](mean/mean.pdf)** · [Source and checks](mean/README.md). Arbitrary subsets of $G=L^*$ have at most 1.109107 times the Barnes–Wall density at separation two. This goes below the exact scalar Fourier barrier of $623/548$.

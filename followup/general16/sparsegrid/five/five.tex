@@ -1,0 +1,353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Four shells on the reciprocal Barnes-Wall grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FOUR SHELLS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\kk}{\F_2}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\ih}{\mathrm i}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Four shells on the reciprocal Barnes--Wall grid}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 28 December 2026}
+\end{center}
+
+\begin{abstract}
+Let $G$ denote the reciprocal of the Barnes--Wall lattice $L$
+of minimum length two. For a packing of unit balls with centers
+on $G$, we prove an upper density of at most $1.032946$ times
+that of $L$, without periodicity or other restrictions on the
+choice of sites. The proof uses the same local tests around
+both an occupied point and a vacant point. In particular
+the sign of the three-point term is allowed to be negative in
+the second test. We give an integer certificate with 932 squares.
+\end{abstract}
+
+\section{Result and comparison}
+
+Use the grid $G=D_{16}+\tfrac12\mathrm{RM}(1,4)$ of
+\cite{mean}. The first lattice consists of integer vectors
+of even sum, and the second summand uses the values zero or
+one of binary affine functions on the sixteen coordinates
+indexed by $\kk^4$. Then $G$ has covolume $1/16$, has
+integer squared lengths, and $L=G^*\subset G$ has minimum
+length two. We use $S_j=\{x\in G:|x|^2=j\}$ and write
+\[
+             \sh=S_3\cup S_2,\qquad
+             U=\sh\cup S_4\cup S_5 .
+\]
+
+\begin{theorem}\label{main}
+Suppose $A\subset\R^{16}$ has mutual distances at least two,
+and each point of $A$ is within distance $W<(2-\sqrt3)/2$
+of the same isometric copy of $G$. Then the upper density
+of the packing of unit balls about $A$ is at most
+\[
+       R\,\frac{\pi^8}{16\cdot8!},
+ \qquad
+ R=\frac{159077808504477300040070301872}
+          {154004028830208051146757721859}
+          < 1.032946.
+\]
+We allow the centers of the sampling balls to vary with their
+radii.
+\end{theorem}
+
+Taking $A=L$ gives the same density with factor one. The gap
+to one is unresolved here, as is the passage to arbitrary centers
+without a proximity condition. For centers on $G$, absolutely
+summable scalar two-point Fourier tests face a barrier of $623/548$
+by \cite{four}. Earlier three-point tests gave factors $1.109107$
+using $\sh$ in \cite{mean}, then $1.047551$ by adding contact
+triangles in \cite{contact}. We impose moment
+inequalities out to $S_5$ for both possible states of the center.
+
+\section{The four-shell inequality}
+
+Rounding to the nearest grid sites is injective and preserves
+the separation requirement, since any shorter separation on
+the grid would be at most $\sqrt3$. This bounded displacement
+preserves the density by counting in balls enlarged and shrunk
+by $W$. We may take $A\subseteq G$.
+
+Let $\rho$ be the upper fraction of grid sites occupied by $A$,
+where we can assume $\rho>0$. We must prove $256\rho\le R$.
+As in \cite{mean}, consider the indicators $\xi_u=\ind_A(u+z)$,
+averaging over grid sites $z$ in balls realizing $\rho$ in the
+limit. Take simultaneous subsequential limits of all finite
+moments. A fixed translation of $z$ changes a vanishing fraction
+of terms, so these moments are translation invariant. Also
+average over the five-generator group $K$ of grid isometries
+of \cite[Section 4]{mean}. This keeps translation invariance.
+In particular $\EE \xi_u=\rho$ for all $u$. Put
+\begin{align*}
+ T(x,y,z)&=\EE(\xi_x\xi_y\xi_z)/\rho ,\\
+ P(u,v)&=T(u,u,v),\qquad C(u,v)=T(0,u,v),\\
+ \mu_u&=C(u,u),\qquad I=(1-\rho)/\rho .
+\end{align*}
+All the $T$ values are in $[0,1]$. They vanish for a pair of
+arguments at a forbidden difference, namely a member of $\sh$.
+In particular $C(u,v)=0$ if $u$ or $v$ belongs to $\sh$.
+
+\subsection{Three positive forms}
+
+First, for $x\in\sh$, the earlier local test is
+\begin{equation}\label{local}
+ \sum_{y,z\in\sh} b_y b_z T(x,y,z)
+      =\frac{1}{\rho}\EE\left[\xi_x
+              \left(\sum_{y\in\sh}b_y\xi_y\right)^2\right]\ge0 .
+\end{equation}
+For $h\in\R$ and $w$ a real vector on $U$, write
+$F=h+\sum_{u\in U}w_u \xi_u$. At an occupied origin we use
+\begin{equation}\label{occ}
+ \frac1\rho\EE(\xi_0 F^2)
+      =h^2+2h\sum_{u\in U}w_u\mu_u+
+                      \sum_{u,v\in U}w_uw_v C(u,v) \ge0 .
+\end{equation}
+At a vacant origin we get the complementary inequality
+\begin{equation}\label{vac}
+ \frac1\rho\EE\big((1-\xi_0) F^2\big)
+      =h^2 I+2h\sum_{u\in U}w_u(1-\mu_u)+
+              \sum_{u,v\in U}w_uw_v\big(P(u,v)-C(u,v)\big)\ge0 .
+\end{equation}
+The two choices of $F$ can differ. The coefficient $I$ in
+\eqref{vac} will give the density bound. The common variables
+in all three inequalities are important. For example, for
+$x,y,z\in\sh$ with $y-x,z-x\in U$, one has
+\[
+                   C(y-x,z-x)=T(x,y,z).
+\]
+Also $P(u,v)=P(u',v')$ whenever $v-u=v'-u'$.
+
+\subsection{The certificate}
+
+Add the 551 local, 179 occupied and 202 vacant forms specified
+in \code{certificate.txt}. Section~\ref{check} gives the
+integer calculation. Use symmetry, translations, the forced
+zeros and the constant $T(x,x,x)=1$. The sum is
+\[
+    A_0+B I+\sum_i a_i t_i,\qquad 0\le t_i\le1 ,
+\]
+where the $t_i$ are remaining three-point or two-point
+probabilities. The computed coefficients are
+\[
+\begin{array}{lr}
+ A_0 & -4908249036447106942950366318319\\
+ B   & 19884726063059662505008787734\\
+ E=\sum_i\max(a_i,0)&4839943508968759128006565\\ \hline
+ A_0+E & -4908244196503597974191238311754 .
+\end{array}
+\]
+There are 347 positive $a_i$. Since $0\le A_0+BI+E$, we get
+\[
+              256\rho\le\frac{256B}{B-A_0-E}=R .
+\]
+This proves Theorem~\ref{main} subject to the integer check.
+\newpage
+\section{Reproducing the calculation}\label{check}
+
+\subsection{The four shells}
+
+Store vectors with coordinates doubled. The orbit data are as
+follows, with indices starting at zero throughout.
+\[
+\begin{array}{c|c|r|r|l}
+  i&\text{shell}&\text{size}&\text{cells}&\text{representative}\\ \hline
+ 0&S_3&61440&89&\text{first of } S_3\text{ in \cite{mean}}\\
+ 1&S_2&4320&55&\text{first of } S_2\text{ in \cite{mean}}\\
+ 2&S_4&4320&48&(4,0,\ldots,0)\\
+ 3&S_4&518400&283&(-2,-2,-2,0,-2,0,\ldots,0)\\
+ 4&S_5&2211840&474&(-1,-2,-1,-2,-1,-2,-1,0,-1,0,-1,0,-1,0,1,0)
+\end{array}
+\]
+These representatives $r_i$ are the first five lines of
+\code{cells.txt}. Apply the five generators to check the orbit
+sizes. For comparison, \cite{mean,contact} describe $S_2,S_3,S_4$
+in coordinates. The odd entries of a doubled vector in $S_5$
+must occur on an affine hyperplane, since integral vectors of
+even sum have even squared length and the all-half shift also
+gives even squared lengths. There are two possibilities.
+All eight odd magnitudes can be one, with odd minus parity and
+three entries of magnitude two outside the hyperplane. Or one odd
+magnitude can be three and the other seven one, with even minus
+parity and one entry of magnitude two outside. Thus
+\[
+           |S_5|=30\cdot128\left(8\binom83+8\cdot16\right).
+\]
+
+For each orbit record paths $P_y$ from its representative
+to each point $y$ in breadth first order, trying generators
+in order and appending each newly reached point to the queue.
+For each $i=0,\ldots,4$, the next part of \code{cells.txt}
+gives 18 pairs $(y,k)$, where $y$ is a vector in orbit $i$
+and $k$ a generator index, preceded by the count. Use the
+subgroup $H_i$ generated by the maps
+\[
+                  P_{g_k(y)}^{-1}g_k P_y .
+\]
+They fix $r_i$. The orbits of $H_i$ on the whole of $U$
+are called cells. The file gives their count followed by
+one line $(z_j,t_j)$ per cell, where $z_j$ is a representative.
+Check that every cell occurs once. Use consecutive indices
+$j=0,\ldots,948$ across the five partitions, in file order.
+
+\subsection{Reduction of the variables}
+
+Label $(u,v)$ by the cell $\ell(u,v)$ of $P_u^{-1}v$ in
+the partition for the orbit of $u$. The two functions $P$ and $C$
+take their respective values at $(r_i,z_j)$ with $j=\ell(u,v)$
+and $i$ the orbit index of $u$. For each of these two functions
+also identify the labels of each representative pair and its
+reverse.
+
+For $\sh$ use the triple labels in \cite[Section 4]{mean} and
+their identifications there. For each of the 949 pairs apply
+the following rules.
+\begin{enumerate}
+\item On the diagonal $P=1$. If both arguments are in $\sh$,
+use the corresponding short triple $(u,u,v)$ for $P$.
+\item If either argument is in $\sh$, then $C=0$.
+\item A nonnegative $t_j$ specifies a representative triple
+$(x,y,z)$ from the short-shell test. Verify $y-x,z-x\in U$
+and $\ell(y-x,z-x)=j$. Identify $C$ at label $j$ with
+$T(x,y,z)$. There are 314 such links.
+\end{enumerate}
+The remaining lines of \code{cells.txt} give a count 499 and
+that many records $(j,l,u)$ of pair translations. For a pair
+$(r_i,z_j)$ check $u,u+z_j-r_i\in U$ and
+$\ell(u,u+z_j-r_i)=l$. This identifies the labels $j,l$
+of $P$. There are now 55 new pair variables and 232 new
+three-point variables in addition to the 1015 nonforced
+short-shell variables, which include one constant.
+
+\subsection{Reading and adding the forms}
+
+In \code{certificate.txt}, a \code{LOCAL} record with indices
+$a,i$ and row count $m$ specifies $m$ rows for \eqref{local}
+just as the \code{SOS} record with indices $a,3,i$ of
+\cite{mean}. These use the earlier short-shell partitions
+from \code{../mean/trees.txt}. An \code{OCC} or \code{VAC}
+record with index $k$ and count $m$ specifies $m$ rows
+for \eqref{occ} or \eqref{vac}, respectively. In either
+case each row begins with $h$, then gives the values $w_u$
+on the cells of $H_k$, in file order. The marker \code{END}
+finishes the input.
+
+Let $c(u)=\ell(r_k,u)$ and $n_j$ be the size
+of cell $j$ of $H_k$. Let $B'$ be the matrix of the $m$ rows
+omitting the $h$ entries, and index both axes of
+$M=(B')^{\mathsf T}B'$ by the cell indices. For the quadratic
+part of the record, add
+\[
+         \sum_j n_j\sum_{v\in U} M_{j,c(v)}\,D(z_j,v),
+ \qquad D=C\text{ or }P-C ,
+\]
+where $j$ runs over cells of $H_k$. Each member of a fixed
+cell has the same row sum by simultaneous invariance of $D$
+and of every cell under $H_k$. The linear and constant terms
+use only cell sizes and the values $\mu_{z_j}$.
+Thus all parts are exact integer sums, using only the verified
+identifications. Full stabilizers are unnecessary.
+
+\section{Verification and search}
+
+The directory \code{followup/general16/sparsegrid/five/}
+contains the inputs. Keep the adjacent \code{mean/} directory
+in place. With GCC on 64-bit Linux, GMP development files,
+Python, NumPy, SciPy and python-flint, the commands are
+\begin{Verbatim}[fontsize=\small]
+g++ -std=c++20 -O3 check.cc -lgmpxx -lgmp -o /tmp/five16
+/tmp/five16
+python -B replay.py
+\end{Verbatim}
+
+The C++ program generates $U$ by orbits. It uses inverse
+permutations to classify each row, a histogram to aggregate
+the column counts, signed 128-bit accumulations with overflow
+checking, and GMP integers for final sums. Products of two
+signed 64-bit inputs fit in 128 bits. The coordinate verifier
+enumerates $U$ directly and computes the subgroups by matrix
+multiplication. It uses forward transport in the row sums,
+integer Gram products and Python integers for the coefficients.
+
+For the discovery step, one can impose positive semidefiniteness
+of the forms on the indicated cells and minimize $I$. Splitting
+the resulting matrices using approximate invariant subspaces
+substantially reduces the numerical work. After factoring
+the dual matrices, small residuals in individual coefficients
+can matter because all the positive errors are charged at full
+weight. A few iterations of linearized least squares on the
+factors reduced these errors before rounding the rows at scale
+$2^{51}$. No estimate of the quality of this numerical search
+is used in the verification.
+
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{mean} JUrban/sp2 research repository,
+\emph{Packing on the reciprocal Barnes--Wall grid without period
+assumptions}, research draft,
+\code{followup/general16/sparsegrid/mean/mean.pdf}.
+\bibitem{four} JUrban/sp2 research repository,
+\emph{The exact two-point Fourier limit for the period group $4G$},
+research note, \code{followup/general16/sparsegrid/four/}.
+\bibitem{contact} JUrban/sp2 research repository,
+\emph{Using contact triangles to bound occupation of the reciprocal
+Barnes--Wall grid}, research draft,
+\code{followup/general16/sparsegrid/contact/contact.pdf}.
+\end{thebibliography}
+\end{document}

@@ -373,7 +373,9 @@ Z lift(I128 x) {
     return w;
 }
 
-void verify(const Classes& a, Identities& id, istream& in) {
+template<class Finish>
+void verify(const Classes& a, Identities& id, istream& in, Finish finish,
+            mpq_class target=mpq_class(111,100)) {
     // All terms are nonnegative in expectation. Subtract
     // rho/(1-rho) times denom from the linear form.
     int d=a.count;
@@ -435,6 +437,7 @@ void verify(const Classes& a, Identities& id, istream& in) {
         } else check(false,"unrecognized action");
     }
     cout<<"Inclusions "<<rows<<" squares "<<squares<<endl;
+    finish(term);
     Z upper=c[id.find(0)];
     int count=0;
     for (int j=0; j<2*d; ++j) {
@@ -450,15 +453,21 @@ void verify(const Classes& a, Identities& id, istream& in) {
     ratio.canonicalize();
     cout.precision(16);
     cout<<"Relative density "<<ratio<<" = "<<ratio.get_d()<<endl;
-    check(ratio<mpq_class(111,100),"target");
+    check(ratio<target,"target");
+    if (target!=mpq_class(111,100)) {
+        cout<<"PASS. The relative density is below "<<target<<"."<<endl;
+        return;
+    }
     cout<<"PASS. The relative density is below 1.11."<<endl;
 }
 
+#ifndef GRID_LIBRARY
 int main(int argc, char** argv) {
     check(argc==2,"pass the trees file as the sole argument");
     make_shell();
     ifstream f(argv[1]);
     Classes a(f);
     Identities id(a);
-    verify(a,id,cin);
+    verify(a,id,cin,[](auto){});
 }
+#endif

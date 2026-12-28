@@ -297,9 +297,9 @@ class Model:
                 np.add.at(self.coeff, self.Q if k == 2 else self.T, w)
         print("Verified", a, i, "cells", len(r), flush=True)
 
-    def verify(self):
+    def verify(self, path=root, finish=None, target=Fraction(111, 100)):
         groups = {}
-        with (root / "certificate.txt").open() as f:
+        with (path / "certificate.txt").open() as f:
             while True:
                 action, *fields = next(f).split()
                 if action == "END":
@@ -319,6 +319,8 @@ class Model:
                     g[k] = [list(map(int, next(f).split())) for _ in range(b)]
         for (a, i), b in groups.items():
             self.squares(a, i, b)
+        if finish is not None:
+            finish(self)
         constant = self.coeff[0]
         errors = sum(max(0, w) for w in self.coeff[1:-1])
         upper = constant + errors
@@ -327,7 +329,7 @@ class Model:
         ratio = Fraction(256 * upper, self.denom + upper)
         print("Vacancy coefficient", self.denom)
         print("Relative density", ratio, "=", float(ratio))
-        check(ratio < Fraction(111, 100))
+        check(ratio < target)
         print("Cross-check passed")
 
 

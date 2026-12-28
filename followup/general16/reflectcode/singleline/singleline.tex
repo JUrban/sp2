@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A lattice with one short pair in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ONE SHORT PAIR}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\sgn}{\mathrm{sgn}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A lattice with one short pair in dimension sixteen}\\[7pt]
+{\large\color{leaf} Covolume estimates and packings with binary periods}
+\end{center}
+\begin{abstract}
+A lattice with only one pair of opposite vectors below the separation
+threshold admits a stronger estimate than stretching just enough to
+make it a packing and applying lattice optimality. We retain the
+angular exclusion created by the stretch. Two integer certificates
+give lower bounds for the covolume. They apply to binary packings
+of arbitrary rank and give a multiplicity requirement in the last
+open case of our rank-five reduction.
+\end{abstract}
+
+\section{Results}
+
+A line is an unordered pair $\{x,-x\}$ of nonzero vectors. Its length
+is $|x|$. Call it short if $|x|<2$. All lattices are full in $\R^{16}$.
+
+\begin{theorem}\label{volume}
+Suppose $\Lambda$ has at most one short line. Each lower bound on
+the squared length of that line, if present, implies the indicated
+strict bound.
+\[
+\begin{array}{ccc}
+\toprule
+  |x|^2\text{ at least} & \cov\Lambda\text{ greater than} &
+       \text{Integer witness}\\
+\midrule
+  2 & 12.67543 & \code{half.json}\\
+  32/15 & 12.92165 & \code{single.json}\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+For the applications let $M$ be a lattice, $\pi:M\to V$ a surjective
+map of additive groups onto a binary vector space, $C\subseteq V$
+nonempty and $X=\pi^{-1}C$ a packing of minimum separation at least
+two. Put $D=\cov M$ and $\alpha=|C|/|V|$. The volume per site is
+$D/\alpha$. The target bound $D/\alpha\ge16$ is equivalent to ball
+density at most $\pi^8/(16\cdot8!)$.
+
+\begin{theorem}\label{app}
+Assume the companion lattice bound and equality statement \cite{lattice}.
+If $\alpha>1619/4096$, then $D/\alpha\ge16$ with only even squared
+distances at equality. The same holds for $\alpha>1/4$ if there
+are at most eight short lines in $M$.
+\end{theorem}
+
+The second threshold will follow from a count depending on the
+shortest odd relation. Section~\ref{binary} gives strict bounds
+without \cite{lattice} when such a relation exists and the count
+applies. Section~\ref{six} deals with the lower occupancy $6/32$.
+In particular, any six affinely independent translates in rank five
+at the target density or higher require at least $27$ short lines
+in fifteen specified classes.
+
+\section{Stretch along one direction}
+
+Fix $\eta=1/2$ or $8/15$ and assume $|x|^2\ge4\eta$ on the short
+line if present. Stretch along its unit direction $e$ by the factor
+$1/\sqrt\eta$, leaving the orthogonal complement fixed. In the
+absence of a short line choose any $e$. The result $L$ has minimum
+length at least two and $\cov\Lambda=\sqrt\eta\,\cov L$.
+For $u\in L\setminus\{0\}$ define
+\[
+  s=|u|^2/4,\qquad q=(u\cdot e)^2/|u|^2.
+\]
+At most one line is exceptional, with $q=1$. On every other line
+undoing the stretch gives
+\begin{equation}\label{rest}
+             s(1-(1-\eta)q)\ge1.
+\end{equation}
+The main point is to use this restriction on all lines near the
+minimum. We keep the original direction in the angular inequalities
+even in degrees higher than the angular degree of the Fourier test.
+
+\subsection{The Fourier test}
+Write $U_j^m(t)=L_j^{m-1}(t)/\binom{j+m-1}j$ in terms of generalized
+Laguerre polynomials. Use the polynomials
+\[
+ P=\sum_{j=0}^d z_j U_j^8,\qquad
+ R=\sum_{j=0}^{d-1} a_j U_j^{10},\qquad D_0(t)=P(t)+tR(t)/256.
+\]
+The superscript $\#$ on $D_0,R$ reverses the signs of odd-index
+coefficients in the respective $U^8,U^{10}$ expansions. Take
+\[
+ f(u)=e^{-8s}\big(P(16s)+sq R(16s)\big),\qquad f(0)=P(0).
+\]
+With phase $-2\pi i u\cdot\xi$, $w=\pi^2|\xi|^2$ and $q_\xi$ the
+squared direction cosine of $\xi$ to $e$, this gives
+\[
+ \widehat f(\xi)=(\pi/2)^8 e^{-w/2}
+ \left(D_0^\#(w)-(16q_\xi-1)\frac{w}{256}R^\#(w)\right).
+\]
+At zero use the continuous extension. Indeed split $sqR$ into its
+spherical mean and $H_2(u) R/64$ with
+$H_2(u)=16(u\cdot e)^2-|u|^2$ harmonic. For degree $\ell=0,2$,
+multiply the Laguerre generating function by $e^{-2|u|^2}H_\ell(u)$,
+where $H_0=1$. This gives
+\[
+ (1-z)^{-8-\ell}H_\ell(u)
+       \exp\big(-2|u|^2(1+z)/(1-z)\big).
+\]
+Transforming the Gaussian gives
+$(\pi/2)^8(-i\pi/2)^\ell H_\ell(\xi)$ times
+$(1+z)^{-8-\ell}\exp(-w(1-z)/(2(1+z)))$.
+Comparing coefficients proves the formula.
+
+Set $N=2^{16}-1$, $\HH(s,q)=2N f(u)$ and
+$H(s)=2N e^{-8s}P(16s)$. Require
+\begin{align}
+  D_0^\#(w)+wR^\#(w)/256,\quad D_0^\#(w)-15wR^\#(w)/256
+     &\ \ge 0 &&(w\ge0),\label{rays1}\\
+  P(t),\quad R(t)&\ \le 0 &&(t\ge32).\label{rays2}
+\end{align}
+The first gives $\widehat f\ge0$ by affinity in $q_\xi$, and the
+second gives $\HH(s,q)\le H(s)\le0$ on $s\ge2$.
+
+\subsection{Angular inequalities}
+Call lines of $L$ with $1\le s<2$ inputs. They occupy distinct
+nonzero classes modulo $2L$. In fact if two occupied the same class,
+both half-sums would be nonzero lattice vectors and their squared
+lengths would sum to less than eight. The zero class has no input
+since $L$ has minimum length at least two. There are at most $N$
+inputs.
+
+Let $T_i$ be the Chebyshev polynomial of the first kind and set
+\[
+ v(s)=(2-s)\left(1-\frac{11}{20}(s-1)\right)^4
+             \left(T_i(2s-3)\right)_{0\le i<k},\qquad
+ W_j(t)=C_{2j}^{7}(t)/C_{2j}^{7}(1)
+\]
+using Gegenbauer polynomials. Choose real positive semidefinite
+matrices and two nonnegative numbers $b,E$,
+\[
+ G_j=\begin{pmatrix}g_j&c_j^\top\\c_j&M_j\end{pmatrix}
+ \quad(0\le j\le p),\qquad M_j\in\R^{k\times k}.
+\]
+Define
+\begin{align*}
+ J(s,q)&=\HH(s,q)+\sum_{j=0}^p\big(
+       W_j(\sqrt q)c_j^\top v(s)+v(s)^\top M_j v(s)/2\big),\\
+ K(r,s,t)&=\sum_{j=0}^p W_j\left(\frac{r+s-t}{2\sqrt{rs}}\right)
+                           v(r)^\top M_j v(s).
+\end{align*}
+For two distinct inputs $x,y$ of parameters $r,s$, put
+$a=\min(|x+y|^2,|x-y|^2)/4$ and $d'=2(r+s)-a$. The argument
+of $W_j$ at $t=a$ is the absolute cosine. Thus
+\begin{equation}\label{psd}
+ \sum_{\text{inputs}}(J-\HH)+
+ \sum_{\text{unordered input pairs}}K(r,s,a)\ \ge\ -\tfrac12\sum_j g_j .
+\end{equation}
+Indeed, represent $W_j$ by inner products of unit vectors on the
+sphere via the spherical harmonic addition theorem. Tensor the first
+Gram vector of $G_j$ with the unit vector for $e$. To this add, for
+each input, the combination of the other Gram vectors with coefficients
+$v(s)$ tensored with the unit vector for the input direction. Sum
+half the squared norms over $j$. Even degrees remove sign choices.
+
+Require the following inequalities for $1\le r,s,t\le2$.
+\begin{align}
+ J(s,q)&\le b\quad(0\le q\le 1,\ \eqref{rest}\text{ holds}),&
+ J(s,1)&\le E,\label{axis}\\
+ K(r,s,a)&\le0\qquad(2\le a\le r+s),\label{long}\\
+ \sum_{\rm cyc}\big(K(r,s,t)&+H(2(r+s)-t)\big)\le0.\label{tri}
+\end{align}
+
+\begin{lemma}\label{sum}
+Under these conditions
+\[
+ \sum_{u\in L} f(u)\le C_0,\qquad
+ C_0=P(0)+\frac{\sum_jg_j}{2N}+b+\frac EN .
+\]
+\end{lemma}
+\begin{proof}
+For $a<2$ the shorter of the lines $x\pm y$ is a third input.
+It is distinct from the original two since a double has length at
+least four. The longer output has parameter $d'>2$. Each of the
+other two pairs in this triangle gives the remaining line as shorter
+output, since $2(r+s)-t>2$ for input parameters. Thus all pairs
+with $a<2$ partition into triples. Each longer output is used only
+once. Its class modulo $2L$ determines the shorter output uniquely,
+then half-sums and half-differences recover the unordered input pair.
+
+Use $\HH\le H$ on these longer outputs and drop unused nonpositive
+terms. Now \eqref{long} and \eqref{tri} give
+\[
+ \sum_{\text{pairs}}K+\sum_{\text{lines with }s\ge2}\HH\le0.
+\]
+Together with \eqref{psd} and $\sum_{\text{inputs}}J\le Nb+E$ from
+\eqref{axis}, this bounds the sum of $\HH$ over all lines by
+$Nb+E+\sum g_j/2$. Divide by $N$ to count vectors of both signs
+and add $f(0)$.
+\end{proof}
+By Poisson summation on $L$, if $C_0$ and $D_0^\#(0)$ are positive,
+\begin{equation}\label{claim}
+ \cov\Lambda\ \ge\
+ \sqrt\eta\,(\pi/2)^8 D_0^\#(0)/C_0 .
+\end{equation}
+
+\section{Exact verification of Theorem~\ref{volume}}\label{exact}
+The two JSON files are part of the proof. In both $p=6$ and $d=55$,
+with $k=8$ for $\eta=1/2$ and $k=7$ for $\eta=8/15$.
+The integer arrays \code{z}, \code{axial}, \code{G} specify
+$(z_j),(a_j),(G_j)$, respectively. The fields \code{b} and
+\code{exception} specify $b,E$. Use them all in the same units.
+The common scale cancels in \eqref{claim}. In the directory of
+this paper run with Python, NumPy and python-flint, assertions enabled,
+\begin{Verbatim}[fontsize=\small]
+python -B check.py half.json
+python -B check.py single.json
+\end{Verbatim}
+A second subdivision is selected by appending \code{--fine}.
+The program uses polynomial routines from \code{../core.py} and
+\code{../verify.py}. No numerical optimization is used in verification.
+
+\paragraph{Scalars.}
+Check positive definiteness by rational symmetric elimination,
+the Laguerre expansions by the three-term recurrence and the change
+of basis by a polynomial identity. Use
+$\pi>3.141592653589793$ from the alternating series for
+$16\arctan(1/5)-4\arctan(1/239)$. Check the squared bound
+\eqref{claim} by rational comparison. For \eqref{rays1} and
+\eqref{rays2} translate each ray to $[0,\infty)$ and scale by $32$.
+Nonnegative power coefficients suffice. Otherwise split by substituting
+$1+y$ and $1/(1+y)$, clearing the positive denominator and recursing
+on $y\ge0$.
+
+\paragraph{Axis.}
+In the first inequality of \eqref{axis} use $q=u/w$ with
+$(u,w)=((s-1)y/(1-\eta),s)$ up to $s=1/\eta$ and $(y,1)$ thereafter,
+where $0\le y\le1$. In the second use $u=w=1$. Multiply the residual
+by $w^p e^{8s}$, so it is polynomial apart from affine dependence
+on $e^{8s}$. Test both ends of the interval obtained from the degree
+$93$ Taylor sum for $e^{8s}$ at zero and the same sum increased by
+$16^{94}/(94!(1-16/95))$.
+\paragraph{Pairs and triples.}
+In \eqref{long} put $a=2+(r+s-2)y$ for $0\le y\le1$,
+remove both common nonnegative taper factors in $v$, and clear
+$(rs)^p$. For \eqref{tri} multiply by $(rst)^p$. Start with
+$120$ boxes of side $1/8$ up to permutation, with each argument
+in one of eight intervals. On each box $b'=2(r+s)-t$ lies in an
+interval $[2+i/8,2+(i+5)/8]$. Write $b'=m+5x/16$ with $m$ its
+midpoint and $|x|\le1$. Put $B(x)=2NP(16b')$.
+
+Obtain bounds $A\le e^{8m}\le A'$ and $F\le e^{5/2}\le F'$ from
+Taylor sums of degrees $185,46$ with first omitted term times a
+geometric factor for the tail. Replace $H(b')$ by
+\[
+  \frac{B(x)}{A}\sum_{j=0}^{46}\frac{(-5x/2)^j}{j!}.
+\]
+An absolute error bound is
+$\|B\|_1((1/A-1/A')F'+(F'-F)/A)$ using the sum of absolute
+coefficients. The program truncates each coefficient toward zero
+to an integer and drops terms of degree above $17$ ($19$ with
+\code{--fine}). Add to the error one unit per coefficient plus
+the sum of absolute dropped integers. Increase the constant term
+by an integer above this total error to obtain an upper polynomial.
+
+\paragraph{Subdivision.}
+Put each polynomial residual in tensor Bernstein form on its box.
+The basis is nonnegative and sums to one. The change of basis is
+exact over the rationals. After positive rescaling round coefficients
+up to multiples of $2^{-41}$. Store their numerators with absolute
+values less than $2^{61}$, so half subdivisions by repeated pairwise
+averaging with upward rounding fit in signed 64 bits. Recurse until
+the largest coefficient on every box is nonpositive. This suffices
+since each rounded subdivision bounds the corresponding exact
+one from above. The initial axis intervals in $s$ have width at
+most $1/8$ or $1/16$, the first two coordinates of the long-pair
+test start in fourths or sixths, and the finer triple test always
+makes at least one split. The numbers of final boxes were
+\[
+\begin{array}{llrrr}
+\toprule
+ \eta &\text{Run}& \eqref{axis} &\eqref{long}&\eqref{tri}\\
+\midrule
+ 1/2 &\text{First}&2618&714&701\\
+     &\text{Finer}&4454&1269&855\\
+ 8/15&\text{First}&1900&243&527\\
+     &\text{Finer}&3070&413&612\\
+\bottomrule
+\end{array}
+\]
+Together with \eqref{claim} this proves Theorem~\ref{volume}.
+
+\section{Odd relations at any binary rank}\label{binary}
+
+Use the full quotient $M/2M$ here, replacing $C$ by its preimage
+without changing $\alpha$. Let $S$ consist of the classes of all
+short lines of $M$. The occupied labels have no difference in $S$,
+so in particular $0\notin S$. Suppose throughout that $\alpha>1/4$.
+There is no binary plane with all three nonzero labels in $S$,
+since every coset would contain at most one occupied label.
+Consequently any distinct short lines, represented by $x,y$, satisfy
+\begin{equation}\label{ang}
+     |x|^2+|y|^2\ \ge\ 4+2|x\cdot y|.
+\end{equation}
+Indeed neither $x+y$ nor $x-y$ can be short, by the plane exclusion
+or the exclusion of zero. Further, no two short lines have the same
+class. Otherwise both $(x+y)/2,(x-y)/2$ would have squared lengths
+summing to less than four, so both would be short, as would their
+sum $x$, a contradiction. Thus $s_0=|S|$ counts the lines exactly.
+
+If $S$ is empty or some functional is one throughout $S$, the
+companion lattice theorem \cite{lattice} gives the target. For empty
+$S$, $M$ itself packs. For nonempty $S$, an index-two sublattice
+packs and $\alpha\le1/2$ by disjoint translation by any short label.
+At equality in the latter case the sublattice is Barnes--Wall
+and the classification of periodic half-occupancy sets in all its
+index-two extensions \cite[Theorem 3]{folded} gives the assertion
+on even squared distances.
+
+Otherwise $S$ admits an odd relation, a subset of odd cardinality
+summing to zero. Let $m=2k+1$ be the shortest such length. Every
+proper subset of a shortest relation is independent, since removing
+an even relation leaves an odd one. Thus $5\le m\le17$.
+On each coset of the span, the occupied labels form an independent
+set for the graph on $\F_2^{2k}$ with steps the basis vectors and
+their sum. The characters give eigenvalues $2k-2j+(-1)^j$ of
+multiplicity $\binom{2k}j$. The smaller sign space has dimension
+$\sum_{j<k}\binom{2k}j$ and no eigenvalue vanishes. The quadratic
+form is zero on the coordinate space of any independent set, so that
+space intersects the larger sign space trivially. Summing over
+cosets yields the increasing bounds
+\begin{equation}\label{inertia}
+ \alpha\le a_m=\frac{2^{2k}-\binom{2k}k}{2^{2k+1}},
+ \qquad a_{15}=\frac{1619}{4096},\qquad a_{17}=\frac{26333}{65536}.
+\end{equation}
+
+\begin{prop}\label{small}
+Assume $\alpha>1/4$ and $S$ has shortest odd relation of size $m$.
+The following bounds hold independently of \cite{lattice}.
+\[
+\begin{array}{ll}
+ m=17                       &D/\alpha>16.079,\\
+ m\le15,\quad s_0\le2m-2    &D/\alpha>16.034.
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+A label $i$ occurring in every odd relation is omitted by every even
+relation, by adding any odd one. Thus assigning zero to $i$ and one
+to the other labels respects all relations and extends to a functional.
+Its kernel pulls back to an index-two sublattice $\Lambda$ of
+covolume $2D$ having exactly the one short line with label $i$.
+
+For $m\le15$ choose a uniformly random odd relation. The choices form
+an affine space over the binary field, so each membership probability
+is zero, one half or one. If $h$ labels occur with probability one,
+the mean size gives $m\le(s_0+h)/2$. Thus $h\ge2$ under the stated
+count. By \eqref{ang} at most one short line has squared length below
+two. Choose any forced label whose squared length is at least two.
+Theorem~\ref{volume} gives $D/\alpha>12.67543/(2a_{15})>16.034$.
+
+For $m=17$ the relation spans the entire quotient.
+Every label has an even expression in the seventeen generators by
+complementation. For a further short label the expression cannot
+be empty, length $16$ would give an existing generator, and length
+at most $14$ would create an odd relation of size at most $15$.
+Thus $S$ is exactly the circuit, and every label is forced.
+If all squared lengths were less than $32/15$, \eqref{ang} would
+give absolute cosines strictly less than $1/16$. Indeed
+$(u+v-4)/(2\sqrt{uv})$ increases in each argument for $0<u,v<4$.
+For the Gram matrix $A$ of the seventeen unit directions this implies
+\[
+ \Tr(A^2)<17+17\cdot16/16^2=17^2/16,
+\]
+contrary to Cauchy--Schwarz on at most sixteen nonzero eigenvalues.
+Choose a label at or above $32/15$. Now Theorem~\ref{volume} gives
+$D/\alpha>12.92165/(2a_{17})>16.079$.
+\end{proof}
+This proves Theorem~\ref{app}. Indeed, \eqref{inertia} leaves only
+$m=17$ when $\alpha>1619/4096$, and $s_0\le8$ implies
+$s_0\le2m-2$ for every $m\ge5$.
+\section{The six-point affine basis}\label{six}
+Return to an arbitrary quotient $\pi:M\to V$. For any subspace
+$U\subset V$ the lattice $\pi^{-1}U$ has covolume $|V|D/|U|$.
+Consequently if this preimage has at most one short line and its
+squared length, if present, is at least two, Theorem~\ref{volume}
+gives
+\begin{equation}\label{slice}
+             D/\alpha>12.67543\,|U|/|C|.
+\end{equation}
+This holds at any occupancy.
+
+Suppose $\dim V=5$ and $C$ is an affine basis of six points.
+Identify the even subsets of the six indices with $V$ by summing
+the corresponding points. This map is linear and bijective by
+affine independence. The empty set and all pairs are in $C+C$,
+so none of these labels can occur on a short line.
+
+\begin{cor}\label{case}
+If $D/\alpha\le16$, at least $27$ short lines of $M$ carry four-set
+labels. Every four-set occurs. The complements of four-sets
+occurring exactly once form a matching.
+\end{cor}
+\begin{proof}
+For each four-set $f$, use as $U$ its eight even subsets. The only
+possible short label in $U$ is $f$. If $f$ occurs at most once,
+\eqref{slice} gives $D/\alpha>16.90$ unless it occurs exactly once
+on a line of squared length below two. Two such four-sets whose
+complements meet in one point add to a pair, an allowed label. Thus
+both the sum and the difference of the corresponding vectors have
+length at least two. This contradicts the parallelogram law. The
+complements form a matching of size at most three, giving at least
+$2\cdot15-3=27$ lines.
+\end{proof}
+
+All strict volume bounds for odd relations and for the individual
+four-sets use only the two certificates of this paper. The case
+of many representatives in all fifteen four-sets is still open.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{lattice} Companion research draft on lattice optimality,
+\code{solo16/single/single.pdf}, Theorem~1.
+\bibitem{folded} \emph{Short directions and odd binary relations},
+companion draft, \code{general16/reflectcode/folded/folded.pdf}.
+\end{thebibliography}
+\end{document}

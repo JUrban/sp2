@@ -1,0 +1,45 @@
+--- a/weightcap.py
++++ b/weightcap.py
+@@ -176,8 +176,11 @@
+             assert 0 < self.eps <= 0.01
+             D = 0.5 * d - 1.0
+             v = np.maximum(v, D - 6 * self.eps**2)
+-            for n in range(1, 10):
+-                v = np.maximum(v, np.minimum(1.0 / n, 32 * (D - self.eps) - 31.0 / (n + 1)))
++            for n, L in enumerate([112, 64, 40, 28, 21, 16, 13, 11, 9, 8, 7, 6, 6, 5, 5], 1):
++                r0 = 1/(n+1)
++                ramp = r0 + L*(D-r0) - (n+1)*self.eps**2*L**2/4
++                v = np.maximum(v, np.minimum(1.0 / n, ramp))
++            v = np.maximum(v, np.minimum(1.0 / 16, 8 * (D - self.eps - self.eps**2)))
+             assert self.r >= 1.6
+             for b0 in [0.33, 0.4, 0.5, 0.6, 0.75, 1.0, 1.25, 1.5]:
+                 av = ((1 / 15 + b0**2) - (1 - D) * ((1 - 2 * b0) / 15 + b0**2)) / (1 + b0) ** 2
+--- a/weightkink.py
++++ b/weightkink.py
+@@ -15,7 +15,9 @@
+     J = 1 - e**2 / m.r
+     terms = [(a + b * (1 + e) / J, -b / J, 1.0) for a, b in L if not (a == 1.0 and b == 0.0)]
+     terms.append((-6 * e**2, 1.0, 1.0))
+-    terms.extend([(-32 * e - 31.0 / (n + 1), 32.0, 1.0 / n) for n in range(1, 10)])
++    for n,L in enumerate([112, 64, 40, 28, 21, 16, 13, 11, 9, 8, 7, 6, 6, 5, 5],1):
++        terms.append(((1-L)/(n+1) - (n+1)*e**2*L**2/4, float(L),1./n))
++    terms.append((-8*(e+e**2),8.0,1.0/16))
+     for b in [0.33, 0.4, 0.5, 0.6, 0.75, 1.0, 1.25, 1.5]:
+         terms.append(
+             (
+--- a/weight.cc
++++ b/weight.cc
+@@ -30,7 +30,12 @@
+     }
+     double D=.5*s-1.;
+     v=std::max(v,D-6.*eps*eps);
+-    for(int n=1;n<=9;n++) v=std::max(v,std::min(1./n,32*(D-eps)-31./(n+1)));
++    int n=0;
++    for(double L:{112.,64.,40.,28.,21.,16.,13.,11.,9.,8.,7.,6.,6.,5.,5.}){
++        ++n;
++        v=std::max(v,std::min(1./n,L*D+(1-L)/(n+1)-(n+1)*eps*eps*L*L/4));
++    }
++    v=std::max(v,std::min(1./16.,8.*(D-eps-eps*eps)));
+     for(double b:{.33,.4,.5,.6,.75,1.,1.25,1.5}){
+         double av=((1./15.+b*b)-(1.-D)*((1-2*b)/15.+b*b))/((1+b)*(1+b));
+         v=std::max(v,av-(1+(b>=1.))*eps*eps);

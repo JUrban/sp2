@@ -1,6 +1,6 @@
 # No uniform gap when the subspace argument fails
 
-[Integer matrix](matrix.txt) · [Standard Python check](check.py) · [Log](check.log) · [Complementary result at equality](../sandwich/README.md)
+[Six-page proof, Section 4](../sandwich/sandwich.pdf) · [Integer matrix](matrix.txt) · [Standard Python check](check.py) · [Log](check.log) · [Complementary result at equality](../sandwich/README.md)
 
 **Proposition.** There is a fixed binary pattern of eight translates in dimension sixteen, of binary rank six and with no extra periods, having the following properties. It admits metrics giving separation exactly two and volume per site arbitrarily close to sixteen from above. In all these metrics the largest subspace avoiding the labels of vectors shorter than two has size four. At the limiting metric there is such a subspace of size eight. The labels of short vectors span dimension six throughout.
 

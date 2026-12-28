@@ -1,5 +1,7 @@
 # A packing lattice between the periods and span
 
+[Six-page proof](sandwich.pdf) · [LaTeX](sandwich.tex) · [The limit example](../limit/README.md)
+
 A reader asked if the known equality models all admit the shortcut by a subspace avoiding the labels of vectors shorter than two. The answer is affirmative for the [classified global examples](../../../solo16/equality.md). The lattice produced need not be a subset of the original sites. Its periods include every period of the original set, and it lies inside the additive span of the sites after moving one to zero. This also covers any larger binary labeling of the same model.
 
 In the $D_{16}^+$ construction, one needs a linear extended Hamming code between the translation kernel and the linear span of a perfect code through zero. The [classification](https://arxiv.org/abs/0806.2513) by Östergård and Pottonen counts 2165 extended classes. [Pottonen's public data](https://pottonen.kapsi.fi/codes/) use one representative per line. Our five parity checks per representative are in [checks.txt](checks.txt).

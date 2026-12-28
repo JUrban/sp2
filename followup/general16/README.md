@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[A packing lattice between periods and span](reflectcode/sandwich/sandwich.pdf)** · [Code verification](reflectcode/sandwich/README.md) · [Counterexample to a uniform gap](reflectcode/limit/README.md). Every classified periodic equality model for even squared distances passes the subspace test. A single rank-six code fails the test arbitrarily close to equality. The proof includes a relative linear complement for every sixteen-point tile of a finite binary vector space.
+
 **[Five translates with reflection symmetry](reflectcode/five.pdf)** · [Hypotheses and checks](reflectcode/README.md). For an affine basis in a quotient of binary rank four, volume per site exceeds 16.03 in every metric. With the earlier lattice result this gives the sharp density bound in the reflection class for at most five sites per primitive cell, or when all short forbidden labels span dimension at most four.
 
 **[Joining pieces of a lattice](localcell/pieces/pieces.pdf)** · [Hypotheses and checks](localcell/pieces/README.md). Arbitrary subsets of different rotated and translated Barnes–Wall lattices obey the sharp density bound if sites from different pieces are at squared distance at least 6.8. Missing contacts give a quantitative surplus in the finite volume bound.

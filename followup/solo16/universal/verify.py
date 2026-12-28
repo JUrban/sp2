@@ -20,14 +20,18 @@ def run(name, jobs=1):
     print("Input", hashlib.sha256(data).hexdigest(), flush=True)
     obj = json.loads(data)
     proof = ucore.Proof(obj)
-    ucore.need(obj.get("shares") in (None, "integer", "weighted", "obtuse", "rank", "adaptive"))
+    ucore.need(obj.get("shares") in (None, "integer", "weighted", "obtuse", "rank", "adaptive", "trace", "wide"))
     flags = []
-    if obj.get("shares") == "adaptive":
+    if obj.get("shares") in ("adaptive", "trace", "wide"):
         a = obj["neck"]
-        ucore.need(type(a) == int and 0 < a <= 9000)
+        ucore.need(type(a) == int and 0 < a <= (25000 if obj["shares"] == "wide" else 9000))
         ucore.need(ucore.Q(a, 10**6) <= ucore.Q(obj["e"]) <= ucore.Q(1, 25))
         ucore.need(ucore.Q(obj["T"]) >= ucore.Q(8, 5))
         flags.append(f"-DADAPTIVE={a}")
+        if obj["shares"] in ("trace", "wide"):
+            mode = 1 if obj["shares"] == "trace" else 2
+            flags.append(f"-DTRACE_SHARES={mode}")
+            print("Cubic trace bound", mode, flush=True)
         print("Linear taper with variable width", a, flush=True)
     elif obj.get("shares") in ("integer", "weighted", "obtuse", "rank"):
         ucore.need(ucore.Q(obj["e"]) <= ucore.Q(1, 100))

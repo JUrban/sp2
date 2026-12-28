@@ -10,13 +10,30 @@ using Box=array<I,3>;
 #include "diamond.h"
 #endif
 #ifdef ADAPTIVE
+#if TRACE_SHARES==2
+static_assert(0<ADAPTIVE && ADAPTIVE<=25000);
+#else
 static_assert(0<ADAPTIVE && ADAPTIVE<=9000);
+#endif
 template<class X>
 X adaptive(X u,X d,X e){
     X a=X(ADAPTIVE)/X(1000000),D=d*X(.5)-X(1);
+#if TRACE_SHARES==2
+    X f=vmax(X(0),(X(500)*vmax(D,-D)-X(13))/X(12));
+    X v=D;
+#else
     X f=vmax(X(0),X(25)*vmax(D,-D)-X(.25));
-    X E=a+(e-a)*(-vmax(X(-1),-f));
     X v=vmax(D,-vmax(X(-.0625),X(3)/X(160)-D/(X(8)*a)));
+#endif
+    X E=a+(e-a)*(-vmax(X(-1),-f));
+#ifdef TRACE_SHARES
+    X C=X(TRACE_SHARES==2?3014:3006)/X(100);
+    X K=X(TRACE_SHARES==2?219:247)/X(10);
+    for(int j:{16,18,22,26,30}){
+        X y=(X(2*j)-C+K*D/a)/X(j*j);
+        v=vmax(v,-vmax(X(-.0625),-y));
+    }
+#endif
     for(int n=1;n<=15;n++){
         X q=X(1)/X(n+1);
         v=vmax(v,-vmax(-X(1)/X(n),-(q+q*(D-q)/e)));

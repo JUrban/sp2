@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The rest of the contact shell in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT SHELL}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Ex}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} The rest of the contact shell}\\[5pt]
+{\large Local bounds in dimension sixteen using signed subsets}
+\end{center}
+\noindent
+This note continues \emph{Shared contacts in dimension sixteen}
+(hereafter SC, in \code{../orbit.pdf}). A pair of centers with 30
+shared near contacts constrains every extra near contact of either center.
+We show how to read a signed subset of fifteen coordinates from such
+a point. Six types are enough. Two points of these types can coexist
+in few relative positions if all relevant distances lie in nine bands.
+
+\section{Results}
+Use separation one in $\R^{16}$, translate a center to 0 and retain all
+centers at squared distance in $[1,1+\eps]$, $\eps=.00004$. Call this
+set $X$ and write $n=|X|$. An unordered pair of distinct points of $X$
+is exceptional if its squared distance falls outside $\I$, given by
+\begin{align*}
+ 10^4\I={}&[10000,10008]\cup[15892,16108]\cup[19992,20018]\\
+          &{}\cup[21242,21258]\cup[23992,24008]\cup[24992,25008]\\
+          &{}\cup[28092,28408]\cup[30992,31208]\cup[36792,40008].
+\end{align*}
+Thus the first band in SC is cut at the minimum distance.
+Let $H$ count the exceptional pairs. For another center $y$ with
+$|y|^2\ge1.99984$, set $S_y=\{x\in X:|x-y|^2\le 1+\eps\}$.
+By SC, $|S_y|\le30$. Call $y$ saturated if equality holds. Let $b$
+count saturated endpoints.
+
+\begin{theorem}\label{cap}
+For a saturated $y$ call $p\in X\setminus S_y$ compatible if no
+exceptional pair joins $p$ to $S_y$.
+There are at most 1463 compatible points. Among them any set without
+exceptional pairs has size at most 99. In particular
+\[
+ b>0\quad\Longrightarrow\quad n\le129+H.
+\]
+Without any assumptions on the distances one has
+\begin{equation}\label{linear}
+ b(n-1500)\le4000H,\qquad
+ b\le H+(n-7300)^2/100.
+\end{equation}
+\end{theorem}
+
+For example, if averages over centers give $\EE H\le540$ and
+$\EE(n-7300)^2\le600$, there are at most 546 saturated endpoints on
+average. For any finite window of eligible endpoints of size $N$, one
+has $\sum_y |S_y|\le29N+b$. The last bound in \eqref{linear} thus
+gives a linear inequality on pair and triangle counts, since
+$n^2=n+2\binom n2$. This applies to arbitrary packings. The nine bands
+are a choice motivated by a numerical optimization. We do not assume
+that an optimal packing actually uses these bands.
+\newpage
+\section{Six possible types}
+Take a saturated $y$. We recall the estimates of SC, Sections 2--3.
+Write $|y|^2=2+2D$, $e=y/|y|$. We have
+$-.00008\le D\le D_0=.000081$. Number the points of $S_y$ in pairs
+\[
+ x_j^\pm=y/2+\beta_j^\pm e+
+   \lambda_j^\pm(\pm a_j+f_j/2)/\sqrt2,\qquad 1\le j\le15 .
+\]
+Here $a_j,f_j\in e^\perp$, $a_j\perp f_j$, $|f_j|\le.00131$,
+$|a_j|^2=1-|f_j|^2/4$, $|\beta_j^\pm|<.000015$ and
+$|\lambda_j^\pm-1|\le D_0$. Introduce
+\[
+ Lp=v=(A-2,z_1,\ldots,z_{15}),\quad A=2-p\cdot y,\quad
+ z_j=\sqrt2\, p\cdot a_j,\quad I+B=LL^{\mathsf T}/2.
+\]
+Then $B$ has first entry $D$, other entries in its first row and column
+zero, and remaining block $(a_i\cdot a_j)-I$. By SC,
+$\norm B_{\op}\le g=.0024$, so $L$ is invertible. With $C=(I+B)^{-1}$,
+\begin{equation}\label{inner}
+    (Lp)^{\mathsf T}C(Lq)=2p\cdot q .
+\end{equation}
+
+Suppose $p$ is compatible. Number the bands $0,\ldots,8$ as on the
+first page. Each $A\mp z_j$ lies in the band of $|p-x_j^\pm|^2$
+enlarged by $.0012$ on each side. In band 0 we may round the left endpoint
+further down to $.998$. Write $\J$ for these enlarged bands.
+Also $0\le A\le3.42$ and $\big||v|^2-2\big|\le.006$.
+The table gives all surviving types. A pair $(a,b)^k$ means that $k$
+indices use bands $a,b$ for $A-|z_j|,A+|z_j|$, respectively. The
+first pair in the row specifies the marked subset. The last two columns
+are numerical choices for use below.
+\begin{center}
+\begin{tabular}{cclcc}
+\toprule
+$i$&$10^6 A$&Bands&$\alpha_i$&$h_i$\\
+\midrule
+0&$[2467070,2471830]$&$(3,6)^{15}$&.4694071&.018\\
+1&$[2610470,2613400]$&$(3,7)^5(4,6)^{10}$&.6110122&.0095\\
+2&$[2665160,2672010]$&$(1,8)^1(5,6)^{14}$&.6701606&.033\\
+3&$[2798650,2803230]$&$(5,7)^{15}$&.8009081&.018\\
+4&$[2807990,2812020]$&$(5,7)^{14}(6,6)^1$&.8098206&.018\\
+5&$[3112470,3117410]$&$(5,8)^2(7,7)^{13}$&1.1150483&.036\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are reproducible instructions for the reduction, implemented
+in \code{patterns.py}. Exclude the closed gaps between the six intervals
+and the two outer gaps by the first scalar test of SC using
+\code{../outside.py}. On each remaining interval $[l,r]$, if
+$A-|z_j|\in[a,b]$ and $A+|z_j|\in[c,d]$ for bands of $\J$, then
+\[
+ \max(0,l-b,c-r)\le |z_j|\le\min(r-a,d-l).
+\]
+Enumerate all multisets of 15 feasible band pairs. Add their squared
+intervals to $[(l-2)^2,(r-2)^2]$ and require intersection with
+$[1.994,2.006]$. Only the indicated multiset survives in each row.
+\newpage
+\section{An inequality allowing exceptions}
+The first bound in Theorem~\ref{cap} does not require the compatible
+points to have any prescribed distances between them.
+
+Consider type 0. Its fifteen $|z_j|$ are in $[.34007,.34883]$.
+Record the signs as a binary word. If two words differ in at most four
+positions, then
+\[
+ 2(1-g)|p-q|^2
+ \le |Lp-Lq|^2
+ \le .00476^2+4\cdot.69766^2+11\cdot.00876^2 < 2(1-g).
+\]
+Thus distinct points give a binary code of minimum distance at least
+five. Disjoint balls of radius two in the binary cube give at most
+$\lfloor 2^{15}/121\rfloor=270$ points.
+
+For all other types,
+\[
+  .43\le a=-e\cdot\widehat p=\frac{A-2}{|y||p|}\le.791 .
+\]
+For two such points, writing $b'$ for the analogous quantity for $q$,
+their directions projected onto $e^\perp$ and normalized have inner
+product at most
+\[
+ \frac{.5001-ab'}{\sqrt{(1-a^2)(1-b'^2)}}\le s=.389 .
+\]
+The first inequality uses separation. For the second, the derivative
+in $a$ has sign given by $.5001a-b'$. It suffices to check corners
+by applying the same argument to $b'$. The projected directions are
+therefore distinct. In dimension 15 take
+\[
+ F(t)=(t-s)(t+1)(t+.406)^2(t+.01)^2,\qquad F_0=\frac{1667795875537}{807500000000000}.
+\]
+In the basis of SC the zonal coefficients are positive, with constant term
+$F_0$ as displayed. The sum over ordered
+pairs of these directions, including the diagonal, is at least $F_0 m^2$
+for $m$ directions by the addition theorem, and at most $m F(1)$.
+Thus $m\le1193$. This proves the total bound $270+1193=1463$.
+The comparisons, including the expansion of $F$, are in \code{incidence.py}.
+
+For each saturated $y$, at least $n-1500$ points outside $S_y$ have an
+exceptional pair to $S_y$. By SC, Section 4, every point belongs to at most
+2000 such families. Counting both orientations of the exceptional pairs
+gives $b(n-1500)\le4000H$. Also $30b\le2000n$. Consequently
+\[
+ b-H\le b\frac{5500-n}{4000}\le\frac{n(5500-n)_+}{60}
+                       \le\frac{(n-7300)^2}{100} .
+\]
+The last comparison follows by completing the square, using
+$100\cdot5500^2<240\cdot7300\cdot1800$.
+
+\paragraph{Counting exceptions for a single family.}
+Assume the bound of 99 on a set of mutually compatible extra points,
+proved below. For fixed saturated $y$, delete an outside endpoint of
+every exceptional pair having any endpoint outside $S_y$. At most $H$
+points are deleted, so $n\le30+99+H$. More precisely, if $r$ compatible
+points have $h$ exceptional pairs between them, then $r^2\le99(r+2h)$.
+Indeed take a random order and retain the points preceding all their
+exceptional neighbors. The expected size of this independent set is
+$\sum_p 1/(1+\deg p)\ge r^2/(r+2h)$ when $r>0$.
+\newpage
+\section{Centering the coordinate errors}
+We now seek the bound of 99 under the additional assumption that
+the compatible points have no exceptional pairs between them.
+Assign to each point its type $i$, marked subset and fifteen signs
+$\sigma_j=\operatorname{sign}(z_j)$, taking either sign for zero.
+The following templates will be used to test a pair of labels.
+Write
+\begin{equation}\label{decomp}
+ v=P+h,\qquad h=(A-2-\alpha_i)S+d,\qquad |d_j|\le E_j .
+\end{equation}
+Set $(P_0,S_0,E_0)=(\alpha_i,1,0)$. For $1\le j\le15$ with different
+bands, let $b'$ be the midpoint of the lower band of $\I$ minus 2.
+Use
+\[
+   (P_j,S_j)=(\sigma_j(\alpha_i-b'+.00004),\sigma_j).
+\]
+Set $E_j=.00161$ for type 1, $.012$ for lower band 1 and $.002$
+otherwise. For equal bands set $P_j=S_j=0$, with $E_j=.0041$ for
+band 6 and $.0096$ for band 7. These last bounds follow from the
+coordinate intervals in Section 2.
+
+For different bands the lower distance is $|p-x_j^{\sigma_j}|^2$.
+Indeed the two enlarged bands are disjoint and the errors around
+$A\mp z_j$ are at most $.0012$. If the lower squared distance is
+$2+b'+\delta$, then
+\[
+ \sigma_j d_j=(|p|^2-1)+(|x_j^{\sigma_j}|^2-1)-.00004-\delta
+ -2p\cdot\left(x_j^{\sigma_j}-y/2-\sigma_j a_j/\sqrt2\right).
+\]
+The sum of the first three terms has absolute value at most $.00004$. The last vector has length
+below $.00054$ by SC. Since $|\delta|\le.0008$ except for band 1
+where it is at most $.0108$, this proves the required estimate outside
+type 1.
+
+\paragraph{The more precise estimate for type 1.}
+In SC the bound $c$ on the cross inner products of the unit vectors
+$\pm a_j+f_j/2$ can be reduced to $.000161$ since $-D\le.00008$ and
+\[
+ (.00008+.00008+2\cdot.000015^2)/(1-D_0-2\cdot.000015^2)<.000161 .
+\]
+Thus $|a_i\cdot a_j|\le c+.00131^2/4<.000162$ for $i\ne j$,
+and $|f_i\cdot a_j|\le2c+.00131^2/2<.000323$ by averaging the
+corresponding two inequalities for each sign. Here the index $i$
+on $a_i,f_i$ denotes a coordinate. This also bounds all entries of the
+lower block of $B$ by $.000162$ in absolute value.
+Using $f_j\cdot a_j=0$, $|z_k|\le.491$ for five indices and
+$|z_k|\le.216$ for the other ten, the frame estimate of SC gives
+\[
+ \frac{|p\cdot f_j|}{\sqrt2}\le
+ \frac{.000323}{2}(5\cdot.491+9\cdot.216)
+       +g\cdot.00131\cdot1.00002/1.414 .
+\]
+As $|p\cdot e|\le.614/1.414$, insertion of the decomposition of
+$x_j^{\sigma_j}$ gives
+\[
+ |d_j|\le .00084+2\cdot.000015\cdot.614/1.414
+       +D_0\cdot.491+(1+D_0)|p\cdot f_j|/\sqrt2 <.00161 .
+\]
+\newpage
+\paragraph{Vector error.}
+We have $\big||P|^2-2\big|<10^{-6}$ and $|h|\le h_i$, with $h_i$
+as in the table. The first bound follows by substitution. For the second,
+compare each coordinate with its interval in Section 2 and sum the
+squared maximum errors. This suffices except in type 1, where it gives
+$|h|<.018$. There $2|P\cdot h|\le.006+.018^2+10^{-6}<.0064$
+and $|d|\le\sqrt{15}\cdot .00161<.00624$. From \eqref{decomp},
+\[
+ h=\left(I-\frac{SP^{\mathsf T}}{P\cdot S}\right)d+
+   \frac{P\cdot h}{P\cdot S} S.
+\]
+The indicated projection onto $P^\perp$ along $S$ has norm
+$|S||P|/(P\cdot S)$, as one sees by restriction to their span.
+Use $|S|=4$, $|P|<1.415$ and $P\cdot S>5.15$ to get $|h|<.0095$.
+
+\section{Testing pairs of labels}
+Write $Q,k,T,d',E'$ for the analogous data of a second point $q$ of type
+$j$, so $Lq=Q+k$. With $M=1.415$ we have
+\begin{align*}
+ 2p\cdot q&=P\cdot Q+h\cdot Q+P\cdot k-P^{\mathsf T}B Q+R,\\
+ |R|&\le R_{ij}=(h_i+gM)(h_j+gM)/(1-g).
+\end{align*}
+Indeed expand $P+h=(I+B)P+(h-BP)$ and likewise for $Q+k$ in
+\eqref{inner}. The remainder is exactly
+$(h-BP)^{\mathsf T} C (k-BQ)$ and $\norm C_{\op}\le 1/(1-g)$.
+
+The same expansion for $p,p$ bounds
+$|2P\cdot h-P^{\mathsf T}BP|\le.000081+R_{ii}$ since
+$2\le2|p|^2\le 2.00008$. Define
+\[
+ \mu=\frac{S\cdot Q}{S\cdot P},\qquad \nu=\frac{T\cdot P}{T\cdot Q},
+ \qquad G=PQ^{\mathsf T}+QP^{\mathsf T}-\mu PP^{\mathsf T}-\nu QQ^{\mathsf T}.
+\]
+Subtract $\mu/2$ and $\nu/2$ times the two self expressions from
+$2p\cdot q-P\cdot Q$. The common shifts in \eqref{decomp} disappear.
+Consequently $|p-q|^2$ lies within distance
+\begin{align*}
+ \rho={}& .00008+R_{ij}+|\mu|(.000081+R_{ii})/2+|\nu|(.000081+R_{jj})/2\\
+   &+\sum_l (E_l|Q_l-\mu P_l|+E'_l|P_l-\nu Q_l|)\\
+   &+.000081 |G_{00}|/2+.000162\sum_{l,m=1}^{15}|G_{lm}|/2
+\end{align*}
+of $2-P\cdot Q$. The last line bounds $|\Tr(BG)|/2$. Reject any
+pair of labels whose interval misses $\I$.
+
+A relative position is specified by the two types, the size of the
+intersection of their marked subsets, and four sign disagreement
+counts on the cells $11,10,01,00$ defined by the two subsets. All
+choices with these data are equivalent under simultaneous coordinate
+permutations and sign changes in the last fifteen coordinates. Including
+repeated labels, there are 3036 choices up to exchange, of which
+306 pass the interval test. This calculation is in \code{patterns.py}.
+\newpage
+\section{An integer kernel on the labels}
+We construct a positive semidefinite kernel $K$ on all labels with
+negative values on every surviving relative position. For a label
+of type $i$ let $X\subset\{1,\ldots,15\}$ be its marked subset in this
+section and let $\sigma$ be its sign word. The data in \code{points.json}
+are integer matrices $R_{m,r,s}$. Column labels $(i,a)$ are ordered
+lexicographically with
+\[
+  r\le a\le m-r,\qquad s\le |X|-a\le15-m-s,\qquad
+  |X|=(15,5,1,15,14,2)_i.
+\]
+Use all nonnegative $m,r,s$ admitting such a column. For each
+$m$-subset $J$ take the column at $(i,|J\cap X|)$, or zero when absent.
+Multiply this vector by
+\[
+ \prod_{j\in J}\sigma_j
+ \prod_{\{u,v\}\in\mathcal D}(\ones_X(u)-\ones_X(v)).
+\]
+Here $\mathcal D$ runs through a list of $r$ disjoint unordered pairs
+in $J$ followed by $s$ disjoint unordered pairs outside $J$, ordered
+within each list. Use $u<v$ within each pair. Sum the Gram kernels of
+these vectors over all $J,\mathcal D,m,r,s$. This defines $K$ and
+proves its positivity.
+
+For clarity here is an efficient evaluation rule for two labels.
+For each of the four cells of sizes $n_c$ with $d_c$ sign disagreements,
+choose $j_c$ elements for $J$. The sum of sign products has factor
+\[
+ [z^{j_c}](1-z)^{d_c}(1+z)^{n_c-d_c}
+\]
+from that cell. The column indices are now fixed. For four cell
+counts $(a,b,c,d)$ inside $J$, the factor from ordered pair slots is
+\[
+ Q_r(a,b,c,d)=\sum_{\ell=0}^r(-1)^{r-\ell}\binom r\ell
+   (a)_\ell(d)_\ell(b)_{r-\ell}(c)_{r-\ell},
+\]
+using falling factorials. Indeed a pair contributes $+1$ on joining
+$11$ to $00$, $-1$ on joining $10$ to $01$, and zero otherwise. Use
+$Q_s$ on the complement. Multiply all factors by the inner product of
+the columns and sum over counts and blocks.
+
+The integer evaluation gives a maximum diagonal $A$ and maximum
+permitted off-diagonal $-B<0$ with
+\[
+ 1+A/B=\frac{497650494884421659382261729109}{4999999655783069911885635094}
+         <99.54.
+\]
+For $N$ compatible points with no exceptional pairs, summing $K$ gives
+$0\le NA-N(N-1)B$. Hence $N\le99$, proving Theorem~\ref{cap}.
+
+\paragraph{Checks.}
+Run \code{python -B check.py} here. The second program, run as
+\code{python -B recheck.py}, handles both orders of the labels,
+enlarges the radii, and counts the slots recursively by the first
+pair. Its 549 surviving ordered positions give the same ratio. The
+numerical search is used only to choose the integer columns.
+\end{document}

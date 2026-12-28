@@ -2,9 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 10:24 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 10:48 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
+
+**Method ruled out.** The [fixed-radius gap](uniqueness/README.md) persists even with exact local counts and the [two midpoint fields](uniqueness/midpoints/threefields.pdf). This excludes a sharp proof by one fixed-range neighbor inequality followed only by dropping the outer tail and using ordinary Fourier positivity. The whole modular function fails pointwise. Check angular resolution next, then focus on how neighboring stars constrain each other or on direct geometric volume. Any numerical search for a finite marked Fourier inequality needs an explicit reason that equality is possible on the reference lattice.
 
 **Near-term work.** The [reader's suggested experiment](edge/plan.md) produced [exact counterexamples](edge/barrier/) to sharpness of the original four-center constraints alone at all degrees. Try strengthening the types of marked triangles. Look for actual constraints on the weighted count, including structure of large sets of common neighbors, consistency across the two ends of an edge, and the possibility that the weighted count fails even for real configurations. Separate these questions from whether a local weighted count is sufficient for density. The latter also requires a global or cell-volume inequality. Prioritize a reduction in the hypotheses on which the sharp answer depends.
 

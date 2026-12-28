@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Removing exceptional squared distances},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PAIR REMOVAL}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\Tor}{\R/\Z}
+\newcommand{\ph}{\operatorname{e}}
+\newcommand{\co}{\mathcal C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\ttn}[1]{\left\|#1\right\|_{\Tor}}
+\newcommand{\pol}{\operatorname{Pol}}
+\newcommand{\bad}{\mathcal E}
+\newcommand{\mass}{\mathcal M}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Removing exceptional squared distances}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 28 December 2026}
+\end{center}
+
+\begin{abstract}
+Let $X$ be a separated set of $\gg R^d$ points in a ball of radius
+$R$ in $\R^d$. If $M$ pairs have squared distance outside a given
+closed set of residues modulo a fixed period, deletion of $O(\sqrt M)$
+points puts all residues within any fixed positive tolerance of that
+set. The square root is optimal. We prove a bipartite form allowing
+arbitrary additive labels at each point. Combined with a previous
+conditional stability bound in dimension sixteen, this gives a lower
+bound quadratic in the excess number of centers for the number of
+violations of an explicit type. A positive fixed density excess forces
+a positive fraction of all pairs to violate the test.
+\end{abstract}
+
+\section{Statements}
+
+Use the circle $\Tor$ with distance $\ttn{\cdot}$. Write $B_R$ for
+the open ball of radius $R$ about the origin. All pairs are ordered.
+
+\begin{theorem}\label{euclid}
+Fix $d\ge1$, $q,c,r,s>0$ and a closed nonempty $J\subset\Tor$.
+Let $X,Y\subset B_R\subset\R^d$, $R\ge1$, have separation at least
+$r$ within each set and at least $cR^d$ points each. Let
+$u:X\to\Tor$, $v:Y\to\Tor$ be arbitrary functions. Put
+\[
+  D(x,y)=|x-y|^2/q+u(x)+v(y)\bmod1,\qquad
+  M=\#\{(x,y)\in X\times Y:D(x,y)\notin J\}.
+\]
+One can remove at most $C\sqrt M$ points from each set so that
+$\dist(D(x,y),J)<s$ for every remaining pair. The constant depends
+only on the fixed parameters. For $X=Y$ one can use the same deletion,
+by taking the union of the two removed sets and doubling $C$.
+\end{theorem}
+
+For our application use separation two, $d=16$ and $q=4$. Let $\cP$
+be the reference packings of \cite[Theorem 4]{mod}, including
+Barnes--Wall and nonlattice examples. Write $d_X$ for distance to
+$X$ clipped at one, and put
+\[
+ b_X(z)=\min_{Z\in\cP}\sup_{w\in B_{20}(z)} |d_X(w)-d_Z(w)|.
+\]
+For $\epsilon>0$ let $M_\epsilon(A)$ count pairs $x,y\in A$ with
+\begin{equation}\label{intervals}
+   |x-y|^2\in\bigcup_{m\ge1}(4m+2+\epsilon,\,4m+4-\epsilon).
+\end{equation}
+
+\begin{theorem}\label{pack}
+There are constants $0<\epsilon<1$ and $\kappa,C>0$ such that
+every packing $X\subset\R^{16}$ with separation two and every ball
+$B=B_R(z)$, $R\ge1$, satisfy, for $A=X\cap B$,
+\begin{equation}\label{density}
+  16\#A+\kappa\int_B b_X\le\vol(B)+C R^{15}+C\sqrt{M_\epsilon(A)} .
+\end{equation}
+\end{theorem}
+
+In particular the sharp density bound $\pi^8/(16\cdot8!)$ holds
+if the fraction of violations tends to zero on balls witnessing upper
+density. If the number density exceeds $1/16$ by a fixed positive
+amount in arbitrarily large balls, then a positive fraction of all
+pairs violate \eqref{intervals} there, even at distances comparable
+to the ball radius. The constants are existential. We do not exclude
+the possibility of such an excess.
+
+The earlier argument in \cite{far} for a finite selection of distant
+tests gives a linear number of disjoint violating pairs under a fixed
+density excess, with extensive freedom to localize the displacements.
+Here we count across all distances. The proof uses a finite version
+of the uniform row bound in that argument. The key input is a large
+family of almost constant characters on a set with few differences.
+We first obtain such a set inside the data and then obtain the same
+property on all but the vertices of large violation degree.
+
+\section{A finite statement with row and column labels}
+
+Let $G=(\Z/L\Z)^d$ for any positive integer $L$, and
+$[x,y]=x\cdot y/L\bmod1$. We allow arbitrary labels
+$a:A\to\Tor$, $b:B\to\Tor$ on nonempty subsets $A,B$ of $G$. Set
+\[
+               T(x,y)=a(x)+b(y)-[x,y].
+\]
+
+\begin{theorem}\label{finite}
+Fix $d,K\ge1$, a nonempty proper closed $J\subset\Tor$ and $s>0$.
+Suppose
+\[
+            |G|\le K |A||B|,\qquad
+            \delta=\frac{\#\{(x,y)\in A\times B:T(x,y)\notin J\}}
+                                {|A||B|}.
+\]
+One can delete a fraction at most $C\sqrt\delta$ from each side so that
+every remaining pair has $\dist(T(x,y),J)<s$. The constant depends
+only on $d,K,J,s$.
+\end{theorem}
+
+We write $\ph(t)=e^{2\pi it}$. Fourier sums are unnormalized. We will
+use that the map $p\mapsto np$ of $G$ has kernel of size at most $n^d$
+for $n\ge1$.
+\subsection{Two counting facts}
+
+Write $mA$ for the sum of $m$ copies of $A$ when applied to sets.
+We include the finite arguments used in \cite[Section 3]{gap}.
+
+\begin{lemma}\label{paths}
+Suppose two copies of a set of $n$ elements of $G$ are joined by
+at least $\theta n^2$ edges, and the differences along these edges
+belong to a set $D$ of size at most $Kn$. Then the left side has a
+subset $W$ with $|W|\ge c_0 n$ and $|W-W|\le K_0|W|$, with constants
+depending only on $\theta,K$.
+\end{lemma}
+
+\begin{proof}
+A pair on the left is bad if its common neighborhood has size below
+$\theta^2n/256$. Take the neighborhood $S$ of a uniformly random
+right vertex and count ordered bad pairs $b(S)$ in it. We have
+$\EE|S|^2\ge\theta^2n^2$ and $\EE b(S)\le\theta^2n^2/256$.
+Choose $S$ with $|S|^2-128b(S)\ge\theta^2 n^2/2$. Remove vertices
+having more than $|S|/8$ bad partners within $S$. At least $|S|/2$
+remain, forming $W$. Two members of $W$ have at least $3|S|/4$
+members of $S$ good for both. Hence there are at least $c n^3$ walks
+of length four between any fixed endpoints in $W$. Their successive
+edge differences, oriented from left to right, determine the walk for
+given endpoints. Their alternating sum gives the endpoint difference.
+Counting one endpoint pair per difference gives
+$|W-W|cn^3\le |D|^4$.
+\end{proof}
+
+\begin{lemma}\label{growth}
+Let $W$ be nonempty with $|W-W|\le K|W|$, and put $D=W-W$.
+Then $|mD|\le C(1+m)^C|W|$ for every $m\ge1$, with $C$ depending
+only on $K$.
+\end{lemma}
+
+\begin{proof}
+Take a nonempty $U\subset W$ minimizing $\lambda=|U-W|/|U|\le K$.
+For any finite $F$ we have $|U-W+F|\le\lambda|U+F|$. Add translates
+by the elements of $F$ one at a time. If $U'$ consists of the members
+of $U$ already covered after this translation on the right, the
+corresponding translate of $U'-W$ is already covered on the left.
+At most $|U-W|-|U'-W|\le\lambda(|U|-|U'|)$ elements are added on the
+left. Iterating gives $|U-mW|\le K^m|U|$. Choose one representation
+of each element of $mD$ as a difference of two members of $mW$.
+Subtracting the same element of $U$ from both gives
+$|mD||U|\le|mW-U|^2$. Thus $|mD|\le K^{2m}|W|$.
+
+Choose $F\subset 2D$ maximal with the translates $f+W$, $f\in F$,
+pairwise disjoint. They lie in a translate of $3D$ so $|F|\le K^6$.
+Maximality gives $2D\subset F+D$. Thus $mD\subset(m-1)F+D$, and
+the number of possible multiplicity vectors of sums from $F$ is at
+most $(1+m)^{|F|}$.
+\end{proof}
+
+\subsection{Many almost constant characters}
+
+For $0<\eta<1$ define the symmetric set
+\[
+ P(W,\eta)=\{p\in G:\ |\ph([p,z])-1|\le\eta\quad(z\in W-W)\}.
+\]
+
+\begin{lemma}\label{polar}
+If $|W-W|\le K|W|$ for nonempty $W$, then
+\[
+            |P(W,\eta)|\ge c_{K,\eta}|G|/|W|
+            \qquad(c_{K,\eta}>0).
+\]
+For any nonempty $W$ and $\eta\le1/8$ we have
+$|4P(W,\eta)|\le 4|G|/|W|$.
+\end{lemma}
+
+\begin{proof}
+Let $D=W-W$ and use Lemma~\ref{growth} with exponent $C$.
+Fix $H>4^{C+1}$ and put $\gamma=(2H)^{-1/2}$.
+Choose a large integer $r_0$ with $2(H^{1/r_0}-1)\le\eta\gamma$.
+There exists $r=4^j r_0$ with $|4rD|\le H |rD|$, where $j$ is
+bounded solely in terms of $K,\eta$. Otherwise $H^j|W|$ would
+exceed the polynomial upper bound at a bounded step. Among
+$r\le m<2r$ choose one with $|(m+1)D|\le H^{1/r}|mD|$ by
+multiplication of the successive ratios.
+
+Put $S=mD$. Then $|S+S|\le H|S|$, $|S|\le C_{K,\eta}|W|$
+and $|(S+z)\mathbin\triangle S|\le\eta\gamma|S|$ for every $z\in D$.
+For $f(p)=\sum_{x\in S}\ph([p,x])$, orthogonality and Cauchy give
+\[
+ \sum_p |f(p)|^2=|G||S|,\qquad
+ \sum_p |f(p)|^4\ge |G||S|^4/|S+S|\ge |G||S|^3/H .
+\]
+The second inequality counts pairs of equal sums in $S+S$.
+Frequencies with $|f(p)|<\gamma|S|$ account for at most half the
+last lower bound. Thus at least $|G|/(2H|S|)$ frequencies have
+$|f(p)|\ge\gamma|S|$. Comparing the sum with its translate by each
+$z\in D$ puts all these frequencies in $P(W,\eta)$, as desired.
+
+For the upper bound each $p\in4P(W,\eta)$ has
+$|\ph([p,z])-1|\le4\eta\le1/2$ on $D$. Comparing the phases on $W$
+to the phase at one fixed member of $W$ gives Fourier sum of modulus
+at least $|W|/2$. Apply the second moment identity.
+\end{proof}

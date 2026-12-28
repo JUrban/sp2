@@ -1,0 +1,79 @@
+--- a/weightcap.py
++++ b/weightcap.py
+@@ -127,10 +127,13 @@
+         )
+ 
+ 
++import expr
+ class WithCap(General):
+     def __init__(self, T, d, k, p, h, spec):
+         super().__init__(T, d, k, p, h)
+         self.s = float(os.getenv("SIGMA", "16"))
++        self.gam = cp.Variable(nonneg=True)
++        self.gamma = 1.e-6*self.gam
+         self.caps = []
+         self.eps = float(os.getenv("EPS", ".024"))
+         for c in spec.split(","):
+@@ -187,7 +190,7 @@
+                 v = np.maximum(v, av - (1.0 + (b0 >= 1.0)) * self.eps**2)
+             price = np.clip(v, 0.0, 1.0) * np.maximum(0.0, 1 - (u / self.eps) ** 2)
+             val += (self.radial(d) * price[:, None]) @ self.z
+-        return val
++        return val + self.gamma*expr.term(self.T,q,i)
+ 
+     def solve(self, g):
+         t = time.time()
+@@ -196,7 +199,7 @@
+         cons = [self.sig @ self.z == 1] + [v >> eig * np.eye(v.shape[0]) for v in self.M]
+         V, D, R = self.dom(Y)
+         sc = np.maximum(1, np.max(abs(R), axis=1)) ** -0.5
+-        single = V @ self.aux + D @ self.G + R @ self.z
++        single = self.gamma*expr.row(self.T,Y) + V @ self.aux + D @ self.G + R @ self.z
+         for cap in self.caps:
+             single += cap.single(Y) @ vec(cap.C)
+             cons.append(cap.mat >> eig * np.eye(cap.mat.shape[0]))
+@@ -245,7 +248,7 @@
+             np.ascontiguousarray(x, dtype=float),
+             y,
+         )
+-        return y
++        return y + self.gamma.value*expr.term(self.T,x,i)
+ 
+     def separate2(self, g):
+         self.params = np.ascontiguousarray(self.G.value)
+@@ -257,7 +260,7 @@
+             val = V @ self.aux.value + D @ self.params + R @ z
+             for c in self.caps:
+                 val += c.single(x) @ c.C.value.ravel()
+-            return val
++            return val+self.gamma.value*expr.row(self.T,x)
+ 
+         x = peak(np.linspace(0.0, 1.0, 4501), f)
+ 
+@@ -268,7 +271,11 @@
+         hi = np.linspace(np.sqrt(self.s * self.r), np.sqrt(self.limit), self.d * 70) ** 2
+         u = np.r_[peak(lo, val), peak(hi, val)]
+         n = int(os.getenv("DENSE", "35"))
+-        return [tripeak.separate(self, i, n) for i in range(2)], [(x, f(x)), (u, val(u))]
++        def sep(i):
++            p,w=tripeak.separate(self,i,n)
++            v,y=expr.small(self,i)
++            return np.vstack([p,v]),np.r_[w,y]
++        return [sep(i) for i in range(2)], [(x, f(x)), (u, val(u))]
+ 
+     def testfit(self):
+         rng = np.random.default_rng(42)
+@@ -278,10 +285,13 @@
+             c.b.value = np.eye(c.ell)
+         self.z.value = rng.normal(size=self.z.shape)
+         self.params2()
++        self.gam.value=10.
+         super().testfit()
+ 
+     def data(self):
++        print("gamma",float(self.gamma.value),flush=True)
+         a = super().data()
++        a["gamma"]=self.gamma.value
+         a["integer_shares"] = 2
+         a["sigma"] = self.s
+         a["eps"] = self.eps

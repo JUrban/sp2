@@ -13,10 +13,11 @@ Run the commands below in this directory. Keep the two parent paths in the Pytho
 export PYTHONPATH=../..:../../last/search
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python run.py 4 4 60 100 test 0 warm test
-python powdr.py 4 4 4 100 300 3000 p100
+python powdr.py 4 4 4 100 300 2161 p100
 python s4.py p100.npz
 python save4.py p100.npz candidate.xz
 python fours.py 0 1
 ~~~
 
 This is research code. None of the numerical assertions are part of an exact proof.
+The archived four-equal-block matrix comes from iteration 2160 counting from zero, see [exp.log](exp.log). For the pair search, looping over all tasks in a single process can be slow. The unequal cases use the files in the fits directory numbered by concatenating block lengths. The 1,1,5,9 case used the HiGHS interior point option with optimality tolerance 1e-10. The 2,3,5,6 case used [a primal search and projection](minimal.py) instead. The last 59 tasks in the pair search are the subspace checks. Each uses the indicated representative in [the enumeration](planes.py).

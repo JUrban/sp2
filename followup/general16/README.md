@@ -6,6 +6,8 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
 
+**[Four coordinate blocks](blocks/symmetric/README.md)** · [Four equal blocks](blocks/symmetric/symmetric.pdf) · [26 unequal partitions](blocks/symmetric/splits.pdf). Sharp density and even distances at equality for 27 of the 34 partitions with periods $2\mathbb Z^{16}$ and half steps within blocks. The equal-block test uses alternating tensors. The partition into two, two, two and ten requires a separate neighbor argument in the ten-cube.
+
 **[All 21 partitions into three blocks](blocks/README.md)** · [Three-point certificate for 4+4+8](blocks/last/last.pdf) · [Earlier pair proof](blocks/blocks.pdf). With periods $2\mathbb Z^{16}$ and half steps by coordinate block, every partition into at most three blocks has the sharp bound of 4096 points. Equality forces all squared distances even. The last case uses an additional graph on the words and a check of 105 planes.
 
 **[Perfect forms for a fixed binary code](reflectcode/perfect/perfect.pdf)** · [Hypotheses and checks](reflectcode/perfect/README.md). Local minima are perfect and strictly eutactic on allowed contacts. The entire ambient metric need not be integral even at a global optimum. Two explicit codes have minimum ambient covolume one half using the lattice theorem, including one at $2013/2048$ of Barnes–Wall density.

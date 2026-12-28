@@ -2,7 +2,15 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 00:05 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 01:49 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+
+## Current focus · What power can we get from the signed Fourier identity?
+
+The [negative spectral intervals](visible/visible.pdf) and [frequency tolerance](aperture/aperture.pdf) are two different sufficient conditions. A stronger condition to aim for would forbid only finitely many compact subintervals strictly inside $(1,2),(3,4),\ldots$. To get that variant one has to handle linear losses near an endpoint. Directly bounding the multiplier by a small number loses even when the spatial error is very sparse.
+
+**Tests.** Seek an estimate for energy in the interior of allowed bands in terms of energy in the interior of forbidden bands and local departure from reference. Also test a spatial rigidity argument in the exact spectral case. Are the [exceptions of volume $O(R^{14})$](shells/shells.pdf) impossible even at lower densities? Caution applies to a jump from distributional support to simple annihilation.
+
+**Why this matters.** Reducing the forbidden region makes the remaining general problem more focused. Ultimately the objective is to pay for genuine energy in the forbidden bands by a density loss, or to change methods. The sharp upper bound remains unproved for arbitrary packings. The latest [unrestricted computation](diamond/verification.md) gives 0.022442370495276. The [24-dimensional lift](lift/lift.pdf) is a useful diagnostic. Sections 9 and 10 disprove two scalar reductions by a perturbation with 2160 fixed contacts.
 
 ## 1. Which ambient geometric hypotheses can be eliminated?
 

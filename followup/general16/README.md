@@ -6,6 +6,10 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 **[Unrestricted upper density of 0.022442370495276](diamond/verification.md)** · Both arithmetic implementations and both radial comparisons passed. [Four-point inequality](diamond/README.md). An alternative radial choice gives a finite disjoint allocation of volume greater than 10.4859873350642 in radius $\sqrt3$ about each center. Independent review remains desirable.
 
+**[A local density bound from a finite spectral exclusion](aperture/aperture.pdf)** · [Source](aperture/aperture.tex) · [Short version with boundary error](neargrid/neargrid.pdf) · [Source](neargrid/neargrid.tex). It suffices to keep the spectrum near integer squared lengths through a finite radius. Errors on both sides are allowed. At equality with the origin isolated in the spectrum, this forces a periodic equality pattern everywhere.
+
+**[Periodic models for integer spectral support](shells/shells.pdf)** · [Source](shells/shells.tex). Even for distributional support, the number density is a multiple of $1/8192$. At any fixed accuracy and viewing radius, the volume of neighborhoods in a radius $R$ ball failing to match a periodic model of the same density is $O(R^{14})$.
+
 **[Sharp bound under a spectral condition](visible/visible.pdf)** · [Source](visible/visible.tex). Vanishing Fourier coefficients at squared frequencies in a finite initial list of intervals $(1,2),(3,4),\ldots$ suffice, by using the earlier stability theorem. For the full list the proof is independent and forces exact integrality and identical shell counts at every center. This condition permits cancellations between translates.
 
 **[Reciprocal integrality](dual/dual.pdf)** · [Source](dual/dual.tex). An embedding theorem for even lattices in rank sixteen and a description of all packings for which the entire reciprocal lattice has integral squared lengths. A check below squared length 12.5 suffices.

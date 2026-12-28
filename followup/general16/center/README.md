@@ -51,3 +51,15 @@ COL=1 AX=1 E=1 DENSE=32 IT=14 INIT=first python -B tied.py .003364 59 6 6 second
 ~~~
 
 Starting without saved cuts, the first twelve fits ended at 0.0143431 with remaining positive residuals. After eight more rounds adding constraints the objective reached 0.0147168, already above the target 0.0147081644. Other starts at $\beta=.02,.10,.35$ also overshot. Neither a proof of optimality nor an obstruction to better auxiliary functions follows from these experiments.
+## Adding angular degrees on the axis
+
+Restart the last fit with more degrees for the axis entries of the angular Gram matrices. This does not alter the degree in the input heights of a two-vector term since the axis itself contributes only to one-vector terms. Run after the preceding experiment.
+
+~~~sh
+for count in 4 6
+do
+  COL=1 AX=$count E=1 DENSE=32 IT=7 INIT=second python -B tied.py .003364 59 6 6 ax$count
+done
+~~~
+
+Both fits crossed the target again by the fifth solve. After seven solves the objectives were 0.01471513 and 0.01471836 with unsatisfied constraints. These numbers reflect a finite cutting plane experiment. The sequence of cuts can vary with platform. Extending just these axis entries has low priority.

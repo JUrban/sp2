@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Finite lists of lattice shapes for a spectral exclusion},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FINITE LISTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\expo}{\mathrm e}
+\newcommand{\TT}{\R/\Z}
+\newcommand{\rh}{\operatorname{dens}}
+\newcommand{\GL}{\operatorname{GL}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Finite lists of lattice shapes\\[2pt]
+for a spectral exclusion}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+Fix the dimension, a minimum distance, and an open arc omitted
+among the limiting squared frequencies of a separated set.
+We show that the set is a disjoint union of a bounded number
+of translates of full lattices with only finitely many possible
+Gram matrices, up to choice of basis. In particular only finitely
+many number densities occur. Rotations and shifts can still vary.
+We also give a terminating procedure to determine the possible
+densities for rational input. There is no claim of practical
+complexity. The argument uses the qualitative dichotomy for the
+spectral support of a separated set in an earlier draft.
+\end{abstract}
+
+\section{Statements}
+
+Let $d\ge1$ and let $X\subset\R^d$ have minimum separation at
+least $\delta>0$. Use the counting measure $\mu_X$ and define
+\[
+  S_X=\supp\widehat\mu_X,\qquad
+  E_X=\bigcap_{R>0}\overline{
+  \{|\xi|^2/2\bmod 1:\xi\in S_X,\ |\xi|>R\}}\ \subset\TT.
+\]
+Use distributional support and the Fourier kernel $\expo(-x\cdot\xi)$
+where $\expo(t)=\exp(2\pi i t)$. A lattice in this paper has full
+rank unless otherwise indicated. A grid is a translate of a
+lattice. Its type is specified by a Gram matrix for some lattice
+basis, allowing any orthogonal map and any shift. The type
+includes the scale.
+
+\begin{theorem}\label{list}
+Fix $d,\delta$ and a nonempty open arc $I\subset\TT$. There are
+a finite list of positive definite rational Gram matrices and
+a constant $m$ such that every $X$ as above with $E_X\cap I$
+empty is a disjoint union of at most $m$ grids of the listed types.
+If $\delta$ and the endpoints of the arc are rational, a list
+and a bound can be computed from the data.
+\end{theorem}
+
+\begin{theorem}\label{decide}
+With rational input as in Theorem~\ref{list} the set of all
+attainable number densities under the stated conditions is finite
+and computable as a list of real algebraic numbers. The same
+conclusion holds with the arc hypothesis replaced by
+$E_X\subset F$ for a given finite subset $F\subset\Q/\Z$.
+\end{theorem}
+
+The number density is the uniform limit of point counts per
+unit volume in growing balls. This exists here by the grid
+description. It is the sum of the reciprocal square roots of
+the corresponding Gram determinants. We include the empty set
+with density zero. There is no uniform bound on the complexity
+of a \emph{common} period lattice. For instance in $\R^3$ put
+square grids of spacing one in the planes of integral third
+coordinate. Use identical grids on even layers and one other
+orientation on odd layers. All squared frequencies belong to
+$\tfrac14\Z$, and the separation is at least one. Rational
+rotation matrices can require arbitrarily large common period
+cells, and irrational rotations can prevent a common period lattice.
+
+In dimension sixteen with $\delta=2$, the proposed sharp number
+density is $1/16$. The unrestricted problem includes sets with
+$E_X=\TT$. Even among periodic packings there is no fixed arc
+that our argument lets us impose without proof.
+
+\section{One common time}
+
+The starting result from \cite[Theorem~1 and Section~8]{gap}
+is that $E_X\cap I=\varnothing$ implies a finite disjoint
+decomposition into grids of rational type, without uniform
+bounds. Moreover every actual frequency residue is in $E_X$
+and every residue in $E_X$ is rational and occurs with all
+its unit-square multiples. Thus
+\begin{equation}\label{Q}
+                 Q|\xi|^2/2\in\Z\qquad(\xi\in S_X)
+\end{equation}
+for an integer $Q\ge1$ depending only on the arc. We recall
+the effectivity of this last step.
+
+\begin{lemma}
+For a given nonempty open arc with rational endpoints one may
+compute $Q$ in \eqref{Q}.
+\end{lemma}
+
+\begin{proof}
+Choose a rational center $z$ and rational $0<a<1/2$ with
+$[z-a,z+a]$ modulo one inside the arc. For an integer $H>0$
+consider
+\[
+  \left(\frac{1+\cos(2\pi(t-z))}2\right)^H
+                    -\left(\frac{1+\cos(2\pi a)}2\right)^H .
+\]
+This is nonpositive off the arc. Choose $H$ making the
+subtracted term less than $1/(2(2H+1))$. The first term
+has Fourier coefficients with absolute values summing to
+one, the constant being $4^{-H}\binom{2H}H\ge 1/(2H+1)$.
+Averaging over the unit-square multiples of a reduced
+fraction $b/q$ missing the arc gives, for some $1\le h\le H$,
+\[
+   \left|\frac{1}{\varphi(q)}
+           \sum_{j\in(\Z/q\Z)^\times}\expo(hbj^2/q)\right|
+                  \ge \lambda=\frac{1}{2(2H+1)}.
+\]
+By the prime power calculation in \cite{gap} each odd prime
+$p$ dividing $q$ has exponent at most $1+\operatorname{ord}_p(h)$.
+The exponent at two is at most $3+\operatorname{ord}_2(h)$.
+For $p>H$, $p$ odd, the local bound $1/(\sqrt p-1)$ forces
+$p\le(1+1/\lambda)^2$. These bounds give a common multiple
+of all possible $q$.
+\end{proof}
+
+For the finite set version of Theorem~\ref{decide} one can
+take the least common multiple of the given denominators,
+using one for an empty list. We now need only \eqref{Q} and
+the existence of the initial decomposition. Arbitrary $\delta,I$
+in Theorem~\ref{list} can be reduced to the rational case by
+taking a smaller separation and a smaller arc.
+\subsection{The pointwise identity}
+
+For functions of $p\in X$ put
+\[
+  M(F)=\lim_{R\to\infty}R^{-d}\sum_{p\in X}e^{-\pi |p|^2/R^2}F(p).
+\]
+Write $\rho=M(1)$ and $c(v)=M(\expo(-v\cdot p))$.
+These limits exist by the qualitative decomposition and Poisson
+summation, with
+\[
+       \widehat\mu_X=\sum_{v\in S_X}c(v)\delta_v.
+\]
+Indeed a grid $u+\Gamma$ has coefficient
+$\expo(-v\cdot u)/\cov(\Gamma)$ for $v\in\Gamma^*$ and zero
+otherwise. Thus $|c(v)|\le\rho$ and $c(v)\ne0$ implies
+$Q|v|^2/2\in\Z$. For any grid $L$ the intersections of $X$
+with $L$ are finite unions of cosets of discrete subgroups.
+Terms of lower rank have zero density and zero means.
+All finite Boolean combinations of intersections inside $X$
+have well-defined uniform density, also in growing cubes.
+
+By \eqref{Q}, multiplication by $\expo(-Q|\xi|^2/2)$ preserves
+$\widehat\mu_X$, a measure. The Gaussian calculation of
+\cite[Lemma~2]{gap}, using the single time $Q$, gives
+\begin{equation}\label{point}
+  \ones_X(x)=\alpha M\big(\expo(|x-p|^2/(2Q))\big),\qquad
+                   \alpha=Q^{d/2}\expo(-d/8).
+\end{equation}
+Indeed use the multiplier $1-\expo(-Q|\xi|^2/2)$ in that
+calculation. This also proves existence of the mean.
+With a computable integer $C\ge1$ we have $\rho\le C$ by
+separation. We may choose $C$ large enough that every cube of
+side $R\ge1$ has at most $CR^d$ centers and every proper affine
+subspace has at most $CR^{d-1}$ of them in the cube. For example
+use the ceiling of $(1+2d/\delta)^d$, by packing disjoint
+relative balls of radius $\delta/2$ in the affine span.
+If $X$ is nonempty then $\rho\ge|\alpha|^{-1}$ by \eqref{point}.
+
+\section{Finding grids using many equalities}
+
+Make a graph on the centers by joining $x,y$ whenever
+\[
+              |c((x-y)/Q)|\ge\eta=\frac1{2C Q^d}.
+\]
+Include loops. In every finite nonempty subset of size $m$
+there are at least $\tau m^2$ ordered edges, with
+$\tau=\eta/C$. Indeed sum \eqref{point} over the subset and
+apply Cauchy--Schwarz to the Gaussian means. Expanding the
+mean square after factoring out the common quadratic phase
+in $p$ gives
+\[
+    m^2/Q^d\le \rho\sum_{x,y}|c((x-y)/Q)|.
+\]
+This proves the edge bound and in particular bounds the
+size of a set without off-diagonal edges by $1/\tau$.
+The key discrete condition from \eqref{Q} is
+\begin{equation}\label{edge}
+             |x-y|^2\in 2Q\Z\qquad\text{for every edge}.
+\end{equation}
+
+In what follows, a bounded number or finite list always means
+bounds computable from $d,\delta,Q$ and any further fixed
+parameters in the statement. A bounded collection of grids
+will mean a bounded number from a finite list of rational types.
+
+\begin{lemma}\label{most}
+For every rational $b>0$ there is a bounded collection of
+grids covering all but density at most $b$ of $X$.
+\end{lemma}
+
+\begin{proof}
+Suppose the uncovered set $Y$ after finitely many steps has
+density greater than $b$. We find one more grid that covers
+a fixed positive density of $Y$, with the type and the
+positive lower bound controlled by $b$ and the original data.
+
+Choose a large integer $R$ to be specified. In a sufficiently
+large cube of side $NR$ there are $m\ge b(NR)^d$ points of $Y$.
+Split it into $N^d$ half-open cubes of side $R$. Some small
+cube contains endpoints giving at least $\tau m^2/N^d\ge
+\tau bmR^d$ incidences with the $m$ points. At least
+$\tau bm/(2C)$ of the points thus have at least
+$\gamma R^d$ neighbors in that small cube, with $\gamma=\tau b/2$.
+
+Among those neighbors of each such point we can choose $d+1$
+affinely independent vertices forming a clique. In the current
+set choose a vertex adjacent to at least a fraction $\tau$,
+restrict to its neighbors in the set and remove the affine
+span of the vertices already chosen, including this vertex.
+Through the first $d$ choices the removal costs at most
+$CR^{d-1}$ points per step. Thus $\tau^d\gamma R^d>dCR^{d-1}$
+suffices, and we fix such an $R$. There are at most
+$(CR^d)^{d+1}$ ordered choices of this clique. One choice
+$u_0,\ldots,u_d$ must have at least
+\[
+            \kappa(NR)^d,\qquad
+       \kappa=\frac{\tau b^2}{2C(CR^d)^{d+1}},
+\]
+common neighbors in the large cube.
+
+Let $D$ be the lattice with basis $u_i-u_0$, $1\le i\le d$.
+By \eqref{edge} the Gram entries belong to $Q\Z$ and have
+magnitude at most $dR^2$. There are finitely many such
+matrices. Subtracting the squared distances to $u_i$ and
+$u_0$ puts every common neighbor in $u_0+QD^*$. Hence
+at least $\kappa(NR)^d$ points of $Y$ lie on a grid of
+one of finitely many types in the large cube.
+Here the grid might depend on $N$. To pass to a fixed grid,
+use only the \emph{existence} of the original finite decomposition
+of $X$. For infinitely many $N$, one fixed piece $t+\Gamma$
+supplies at least $\kappa'(NR)^d$ of the points on the selected
+grid for some $\kappa'>0$. Inside a subcube of bounded side
+depending on $\kappa'$ these points include $d+1$ affinely
+independent ones. Indeed tile by cubes of a fixed large side
+$A$ using at most $(2NR/A)^d$ cubes when $NR\ge A$, and take
+$A>2^dC/\kappa'$. Differences give $d$ independent vectors in
+$\Gamma$ of bounded length and hence finitely many choices.
+The lattice of the selected grid contains their span over
+$\Z$ with bounded index, by the covolume bounds for the
+finite type list. Only finitely many such superlattices exist.
+The shifts meeting $t+\Gamma$ also give only finitely many grids
+for these choices because the sublattice generated by the
+differences has finite index in $\Gamma$. Pass to a constant
+grid on an infinite subsequence. By existence of the densities
+this grid covers at least $\kappa$ of $Y$ in density.
+The auxiliary $\kappa'$ does not enter the bound $\kappa$
+or the list of types. Iteration terminates in at most
+$1+\lfloor C/\kappa\rfloor$ steps.
+\end{proof}

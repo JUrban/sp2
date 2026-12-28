@@ -30,6 +30,8 @@ The [primary checker](barrier/test.py) uses standard Python integer arithmetic. 
 | [contact](barrier/contact.json) | $X_4>6443$ | [log](barrier/contact.log) | [log](barrier/contact-cross.log) |
 | [second](barrier/second.json) | $X_4>6243$, $X_6>61440$ | [log](barrier/second.log) | [log](barrier/second-cross.log) |
 
+The four search commands below reproduced these inputs byte for byte. The two checkers reproduced all eight logs from a clean archive at `c0d3cf7`. For the relation to density see the subsequent [fixed-radius gap theorem](../uniqueness/README.md).
+
 ## Numerical comparisons
 
 These [experiment logs](experiments/) are exploratory. The finite grids omit admissible distances. The solver tolerances affect the values. Use the exact tests above to draw conclusions about the strength of the continuous relaxation.
@@ -39,14 +41,14 @@ The table divides the weighted count at $(41.599,1)$ by its reference value. Eac
 | Spacing | Center and triangle symmetry | All edges, common neighbors | Add contacts at one endpoint of a contact | Both endpoints |
 |---|---:|---:|---:|---:|
 | 1 | 1.457062 | 1.387648 | 1.352154 | 1.351973 |
-| 1/2 | 1.494412 | 1.423570 | 1.397844 | |
+| 1/2 | 1.494412 | 1.423570 | 1.397844 | 1.397713* |
 | 1/3 | | | 1.414769 | |
 | 1/4 | 1.506054 | 1.461889 | | |
 | 1/6 | 1.520017 | 1.491610 | | |
 | 1/8 | 1.534327 | | | |
 | 1/12 | 1.559069 | | | |
 
-On the 1/6 grid adding all common-neighbor constraints removes about 5.46% of the excess over one. A coincidental ratio close to the unrestricted density bound at that resolution does not persist on finer grids. At spacing 1/2 the increase from edge degree nine to fifteen in the second numerical column changes 1.423570 to 1.423359.
+The starred run ended with a solver accuracy warning. Its log shows a line of source changed during the solve. The code used is the script at commit `43050a4`. On the 1/6 grid adding all common-neighbor constraints removes about 5.46% of the excess over one. A coincidental ratio close to the unrestricted density bound at that resolution does not persist on finer grids. At spacing 1/2 the increase from edge degree nine to fifteen in the second numerical column changes 1.423570 to 1.423359.
 
 ## Reproduce the search
 

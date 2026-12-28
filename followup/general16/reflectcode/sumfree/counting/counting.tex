@@ -1,0 +1,480 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Counting short lines in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SHORT LABELS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Counting short lines in dimension sixteen}\\[7pt]
+{\large\color{leaf} A sharp result through rank nine for the short labels}
+\end{center}
+\begin{abstract}
+For a packing in a lattice $M$ with periods $2M$, we prove the
+Barnes--Wall bound above quarter occupancy when the classes of the
+short vectors span at most nine dimensions in $M/2M$. In the case
+of an odd relation the bound has a strict margin and uses no lattice
+optimality theorem. The main inputs are exclusion of seven vertices
+of a binary three-dimensional cube, a count of pair sums in a quotient
+and two integer certificates. A separate argument with simultaneous
+stretching also reaches the shortest odd lengths nine, eleven and
+thirteen when the span has at most two dimensions beyond the circuit.
+\end{abstract}
+
+\section{Main statements}
+Take a full lattice $M\subset\R^{16}$ with covolume $D$. A line
+means an unordered pair $\{x,-x\}$ of nonzero vectors. Call it short
+if $|x|<2$. Put $V=M/2M$ and take $S\subseteq V$ to consist of
+the labels of the short lines. Write
+\[
+  r=\dim\langle S\rangle,\qquad
+  n=\#\{\text{short lines}\},\qquad
+  l=\#\{\text{lines with }|x|^2<3\}.
+\]
+Suppose $X\subseteq M$ has periods $2M$ and separation at least
+two. Write $C\subset V$ for the occupied labels and
+$\alpha=|C|/|V|$ for the occupancy. The volume per site is $D/\alpha$.
+
+\begin{theorem}\label{main}
+Assume $\alpha>1/4$. Suppose $S$ admits an odd relation, an odd
+subset with sum zero, and let $m$ be its shortest length. Then
+\begin{enumerate}
+\item if $r\le9$ then $D/\alpha>16.08$,
+\item if $9\le m\le15$ and $r\le m+1$ then $D/\alpha>16.004$.
+\end{enumerate}
+\end{theorem}
+
+\begin{cor}\label{sharp}
+Assume the lattice bound and equality statement of \cite{lattice}.
+If $\alpha>1/4$ and $r\le9$, the density of unit balls is at most
+$\pi^8/(16\cdot8!)$. At equality all squared distances among the
+sites are even.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{main} when an odd relation exists.
+Otherwise, if there are short labels, a functional takes value
+one on every such label. Its kernel pulls back to an index-two
+packing lattice, so $2D\ge16$ by \cite{lattice}, and $\alpha\le1/2$
+by disjoint translation by any short label. Equality requires the
+packing lattice to be Barnes--Wall, when \cite[Theorem 3]{folded}
+gives even squared distances. If no short label exists, apply
+\cite{lattice} directly to $M$.
+\end{proof}
+
+The rank here is taken in the \emph{full} parity quotient. If one
+starts with cosets of a larger period lattice, distinct short vectors
+may have the same label in that presentation. In particular this
+result does not settle the six-site affine basis in binary rank five,
+whose occupancy is also below the quarter threshold.
+
+\section{Excluding seven labels in a cube}
+
+For the next three sections assume $\alpha>1/4$. No short vector
+has zero label, since $(C+C)\cap S=\varnothing$. The set $S$ is
+sum-free, since three nonzero labels of a plane would allow at most
+one occupied label per coset. Thus $M$ has no short triangle, meaning
+three distinct points with all distances below two, even if collinear.
+Each short label specifies exactly one line. Indeed, the half-sum
+and half-difference of two distinct short lines in the same class
+would be nonzero lattice vectors with squared lengths summing to
+less than four, giving a short triangle. In particular $n=|S|$.
+
+We use two facts from \cite[Lemmas 3 and 4]{fifteen}, both proved
+there using only $\alpha>1/4$. A relation on four distinct short
+labels forces a signed sum of the four short vectors to vanish.
+For all pairs of distinct short labels with a fixed sum $b$, their
+two output lines represented by the vector sum and difference share
+a common line $W_b$.
+
+\begin{lemma}\label{cube}
+No affine three-dimensional subspace has seven or more labels
+in $S$. Also the $l$ labels of squared length below three have
+distinct sums on unordered pairs of different labels.
+\end{lemma}
+\begin{proof}
+Consider a full affine plane of four short labels. Choose signs of
+their representatives $x_1,\ldots,x_4$ to have sum zero and set
+\[
+             u=x_1+x_2,\qquad v=x_1+x_3,\qquad w=x_1+x_4.
+\]
+These are the common outputs for the three nonzero differences in
+the plane. Indeed for each difference the two complementary pairs
+have this output in common, and two common outputs would recover
+identical input pairs. All three have length at least two.
+The four combinations $(\pm u\pm v\pm w)/2$ up to sign are exactly
+the four lines of the plane. Thus no signed sum of $u,v,w$ vanishes.
+Moreover
+\[
+            \sum_{i=1}^4 |x_i|^2=|u|^2+|v|^2+|w|^2\ge12.
+\]
+This proves the assertion about the $l$ labels since a repeated
+pair sum would give a plane.
+
+If three labels of another coset of the same plane direction were
+short, their three pairs would have these same common outputs.
+Orienting their representatives to realize all three common outputs
+as differences is impossible, since that gives a vanishing signed
+sum of $u,v,w$. They can therefore be oriented to realize all
+three as sums. Indeed the three required relative signs have
+negative product for the inconsistent differences, and reversing
+all three makes that product positive. Solving for the representatives
+then places all three on the original four lines, impossible.
+Seven vertices of a binary three-dimensional cube always include a
+plane and three vertices of a parallel plane.
+\end{proof}
+
+\section{A bound at rank nine}
+
+\begin{lemma}\label{rank}
+If $r\le9$ then $n\le103$ and $l\le32$.
+\end{lemma}
+\begin{proof}
+Embed $\langle S\rangle$ in $\F_2^9$ and work there. The second
+bound follows from $\binom{l}2\le511$ by Lemma~\ref{cube}.
+If $n\ge104$, choose a most frequent sum $b$ of two distinct short labels.
+By sum-freeness $b$ is nonzero and outside $S$. Its multiplicity satisfies
+\[
+           k\ \ge\ \binom n2/(511-n)>13
+\]
+for unordered pairs. Pass to the quotient by $\langle b\rangle$ of size $256$.
+Let $P$ be the image of $S$ and $T$ the elements of $P$ with
+both lifts in $S$. Then $|P|=n-k$, $|T|=k$ and $|P\setminus T|=n-2k$.
+
+Unordered pairs of distinct elements of $T$ have different sums, as a plane
+in $T$ would lift to a full cube. Moreover $T+P$ misses $P$.
+Otherwise lift a relation $t+p=p'$ by using both possible lifts
+of $t$, contrary to sum-freeness. Thus $T+T$ has $1+\binom k2$
+elements and $k\le23$.
+For $p\in P\setminus T$ the translate $p+T$ misses $T+T$ as well.
+An intersection would express $p$ as a sum of three distinct elements
+of $T$, giving at least seven short labels in their lifted cube.
+
+Consequently $h=n-2k\ge58$ sets $p+T$ of size $k$ lie in a space
+of size
+\[
+           B=256-(n-k)-1-\binom k2\le74 .
+\]
+Two sets intersect in at most two elements by the distinct pair
+sums property. Cauchy--Schwarz on the point multiplicities gives
+\[
+ (hk)^2\le B\left(hk+2h(h-1)\right),\qquad
+ B\ge\frac{hk^2}{k+2(h-1)}\ge\frac{58\cdot14^2}{14+114}>74.
+\]
+The lower bound increases in both $h$ and $k$ in this range. This
+contradiction proves the claim.
+\end{proof}
+\section{Columns from an odd relation}\label{cols}
+
+Fix a shortest odd relation $f_1,\ldots,f_m$. Every proper subset
+is independent, since otherwise it contains an odd relation or its
+removal leaves one. Thus $U=\langle f_i\rangle$ has dimension $m-1$.
+Sum-freeness gives $m\ge5$. Every element of $U$ has one odd and
+one even expression in the $f_i$, given by complementary sets of
+indices. No further short label belongs to $U$, since its even
+expression would have size at most $m-3$ and give a shorter odd
+relation. For two distinct short labels in the same other coset
+their sum has odd expression of size at least $m-2$, hence even
+expression of size two.
+
+\begin{lemma}\label{star}
+The short labels in each coset of $U$ can be written
+\[
+            b_a+\{f_i:i\in I_a\},\qquad I_a\subseteq\{1,\ldots,m\},
+\]
+with $b_a$ in the coset. In particular $n\le m\,2^{r-m+1}$.
+If $l_a$ counts lines of squared length below three in that coset,
+then $\sum_a\binom{l_a}2\le\binom m2$.
+\end{lemma}
+\begin{proof}
+Subtract one label in a nonempty coset. This leaves zero and
+two-element expressions. Any two of the latter meet, since
+their symmetric difference must have size two. If they share
+a common index, shifting by that generator gives the desired
+description. It also works for a single label. The only other
+possibility is all three edges of a triangle on indices $i,j,k$.
+In this case our coset contains a plane of direction
+$\langle f_i+f_j,f_i+f_k\rangle$, and the original $f_i,f_j,f_k$
+are in a parallel plane. This contradicts Lemma~\ref{cube}.
+There are $2^{r-m+1}$ cosets in the span of $S$. All pair sums
+counted by the last inequality are different by Lemma~\ref{cube}
+and are among the $\binom m2$ two-element expressions.
+\end{proof}
+
+We will use the occupancy estimate of \cite[Section 2]{folded}
+\begin{equation}\label{cap}
+       \alpha\le a_m=\frac{1-4^{-j}\binom{2j}{j}}{2},
+                 \qquad m=2j+1 .
+\end{equation}
+It follows by counting the positive and negative eigenvalues of
+the Cayley graph on $U$ with steps $f_i$, since the occupied
+labels are independent in every coset.
+
+\section{Two certificates with a cost for short lines}\label{cost}
+
+The next result only needs absence of short triangles in $M$,
+without any code or occupancy. Each row gives a strict bound if
+both indicated counts are at most the stated values.
+In particular one can constrain the short vectors without retaining
+their labels in the polynomial calculations. The first three rows
+will be applied at rank nine and the last three at arbitrary rank.
+\begin{prop}\label{two}
+In a lattice with no three distinct points mutually closer than
+two, including collinear triples, the following bounds hold.
+\[
+\begin{array}{rrrl}
+\toprule
+ n\le& l\le& D\text{ exceeds}&\text{Witness}\\
+\midrule
+103&32&5.03894&\code{split.json}\\
+56&22&5.52872&\code{split.json}\\
+18&18&5.95239&\code{split.json}\\
+\midrule
+81&81&5.00295&\code{counted.json}\\
+46&46&5.50221&\code{counted.json}\\
+27&27&5.81735&\code{counted.json}\\
+\bottomrule
+\end{array}
+\]
+\end{prop}
+\begin{proof}[Computer-assisted proof]
+Use the angular and Fourier criterion in Sections 2--4 of
+\cite{sumfree}. Retain its normalizations with $N=65535$,
+$r_x=|x|^2/4$, type zero for $1/4\le r_x<1$ and type one for
+$1\le r_x<3/2$. Shorter nonzero vectors are excluded by the triangle
+on $0,x,2x$. We make just one modification in the accounting of
+the single lines. Take nonnegative constants $b,a$. Replace the
+right sides of the two inequalities grouping a short line with
+its double by $b+a\mathbf1_{\{r_x<3/4\}}$. Equivalently subtract
+this allowance from $J_0(r_x)$ in that accounting. No test on
+pairs or triples changes, as type zero single-line terms are used
+only in this grouping.
+
+The sum of the unchanged single-line and pair terms in the
+accounting proposition of \cite{sumfree} is now at most $bn+al$.
+Using the original positive semidefinite forms and Poisson summation,
+the bound of its Proposition 5 becomes
+\begin{equation}\label{form}
+        D\ge
+   \frac{(2\pi/5)^8 Q(0)}
+   {P(0)+g/(2N)+(bn+al)/N}.
+\end{equation}
+In detail the harmonic squares give $\sum_x H(r_x)\le g/2+bn+al$
+over all lines. Here $P$ has the stored normalized Laguerre
+coefficients, $Q$ uses their alternating signs,
+$H(r)=2N e^{-10r}P(20r)$ and $g$ is the upper left entry of the
+degree-zero Gram matrix. This yields \eqref{form} with the
+denominator positive in both files.
+
+Use fields \code{price}, \code{low} for $b,a$, respectively, in
+the same integer units as \code{z} and \code{G}. The file
+\code{counted.json} has $a=0$. Each file has degrees and matrix
+sizes as in \cite{sumfree}. Run with Python, NumPy and python-flint,
+assertions enabled,
+\begin{Verbatim}[fontsize=\small]
+python -B verify_count.py split.json
+python -B verify_count.py counted.json
+\end{Verbatim}
+The program checks symmetric elimination and ray inequalities by
+the original rational calculations. It splits the short-line
+interval at $3/8$ for the double and $3/4$ for the allowance.
+On each closed subinterval the sum of polynomial upper estimates
+for $H(r),H(4r)$ and the angular terms, minus the stated allowance,
+is tested by rational polynomial subdivision. Both limiting tests
+are made at the breakpoints. The ten remaining tests use the original
+polynomials and tensor Bernstein subdivisions. They finish in
+$1431$ and $1493$ boxes respectively. Repeating with
+\code{--fine --full} and all orderings gives $2485$ and $2488$.
+All covolume comparisons use a rational lower bound on $\pi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 1]
+Since $m-1\le9$, we have $m=5,7,9$. For $m=5$ take
+$(n,l)\le(103,32)$ componentwise by Lemma~\ref{rank}. For $m=7$
+there are at most eight cosets and $n\le56$. Since
+$\binom t2\ge2t-3$ for nonnegative integers, Lemma~\ref{star}
+gives $2l-24\le21$, or $l\le22$. For $m=9$ there are at most two
+cosets and $l\le n\le18$. Divide the first three bounds of
+Proposition~\ref{two} by $5/16,11/32,93/256$, respectively,
+from \eqref{cap}. All three results exceed $16.08$.
+\end{proof}
+
+For arbitrary rank, the second set of bounds already suffices with
+at most $81,46,27$ short lines for $m=5,7,9$ respectively, giving
+a strict gap above sixteen.
+\section{At most two additional dimensions}\label{twoextra}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 2]
+Work in $\langle S\rangle$. By assumption there are at most three
+nonzero cosets of $U$. In Lemma~\ref{star} call each nonempty
+coset a column. Use column zero for the $f_i$ with $b_0=0$.
+Row $i$ consists of the labels $b_a+f_i$ present in these columns.
+Rows are disjoint. We seek a row meeting two conditions.
+\begin{enumerate}
+\item Some functional vanishes on the row and is one on all
+remaining short labels.
+\item Its short lines can be oriented with each squared length
+at least two and every pair sum of squared length at least eight.
+\end{enumerate}
+The functional extends to $V$. Its kernel pulls back to a
+sublattice with precisely those short lines. There are at most four,
+and all pair differences have squared length at least four.
+The common stretch \cite[Lemma 5]{fifteen} then gives $2D>12.652$.
+Since $\alpha\le a_{15}=1619/4096$, this suffices.
+
+\paragraph{Discarding rows.}
+Among candidate rows supported in column zero and a fixed set of
+$c$ further columns, at most $1+c^2$ fail the second condition.
+Indeed, discard at most one row with a short line below squared
+length two. For each of the $\binom{c+1}2$ column pairs, the
+corresponding label sum $b_a+b_{a'}$ is fixed. Orient to make
+the difference lie on its common output line, so the sum has
+squared length at least eight except on at most one row by
+\cite[Lemma 4]{fifteen}. Finally, for each triple through zero
+at most one row has inconsistent orientations by
+\cite[Lemma 7]{fifteen}. Discard these at most $\binom c2$ rows.
+Choosing signs first relative to column zero gives all required
+orientations on the remaining rows.
+
+Prescribe a functional $\phi_i$ on $U$ taking value one on all
+generators except $f_i$, where it takes zero. This respects the
+sole relation of odd length $m$. Prescribe zero on each outside
+column representative $b_a$. When there are at most two such
+columns the prescriptions are consistent by independence modulo
+$U$, so all $m\ge9$ rows satisfy the first condition and at most
+five are discarded.
+
+\paragraph{Three outside columns.}
+Write $b_1+b_2+b_3$ as the even expression $T$ in the $f_i$.
+Then every $i\notin T$ gives a consistent functional, since the
+only additional relation on the column representatives modulo $U$
+is their sum. For every $j_a\in I_a$, $a=1,2,3$, we have
+\begin{equation}\label{T}
+ \left|T\mathbin\triangle\{j_1\}\mathbin\triangle\{j_2\}
+                       \mathbin\triangle\{j_3\}\right|\le3 .
+\end{equation}
+Indeed this is the odd expression for the sum of the three chosen
+labels. Its complementary even expression must have size at least
+$m-3$, by minimality of the odd relation. In particular $|T|\le6$.
+
+If $T$ is empty then the three shifts sum to zero. Only three
+nonzero label sums occur on all pairs within rows. Thus we lose
+at most three rows for the pair tests. Every triple of columns
+has the same three common output lines, so at most one row in
+total can have an inconsistent triple. To see this, on any such
+triple reversing all relative signs makes the sums realize the
+common outputs. This puts its three lines among the same four
+possible signed half-sums, as in Lemma~\ref{cube}. Two bad rows
+would require six different lines. Together with the one possible
+line of squared length below two, the losses total at most five.
+
+Suppose $|T|=2$. There are at least seven indices outside $T$.
+If some outside column has no such index, apply the discard bound
+with $c=2$. Otherwise the three nonempty sets $I_a\setminus T$
+cannot have distinct representatives by \eqref{T}. By the marriage
+theorem either their union has size at most two or two of the
+sets are the same singleton. Removing at most two more indices
+therefore leaves at least five rows using at most one fixed
+outside column. Apply the discard bound with $c=1$.
+
+If $|T|=4$, one outside column must be supported entirely in $T$
+since three outside choices have nonempty symmetric difference
+disjoint from $T$. Fix a choice inside $T$ from this column.
+If both remaining columns have indices outside $T$, any two
+such indices must agree by \eqref{T}. Omitting that one index
+leaves at least four singleton rows. Otherwise at least five
+rows outside $T$ use at most one fixed outside column. Either
+case suffices.
+
+Finally if $|T|=6$, all three choices in \eqref{T} must be
+distinct members of $T$, so every row outside $T$ is a singleton.
+There are at least three, and at most one is discarded.
+\end{proof}
+
+\section{Remaining cases}
+
+Combining the two parts with the earlier results at lengths
+fifteen and seventeen \cite{fifteen,single}, any packing with
+$\alpha>1/4$, an odd relation and $D/\alpha\le16$ would have
+to satisfy one of the following necessary conditions.
+\[
+\begin{array}{c|cc}
+  m& r\text{ at least}&n\text{ at least}\\
+  \hline
+  5&10&82\\
+  7&10&47\\
+  9&11&28\\
+ 11&13&21\\
+ 13&15&25
+\end{array}
+\]
+The last two count bounds use the $2m-2$ criterion in \cite{single}.
+These results do not imply that every dense packing has the stated
+binary periods, or that a binary description must have high occupancy.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{lattice} Companion research draft on lattice optimality,
+\code{solo16/single/single.pdf}, Theorem~1.
+\bibitem{folded} \emph{Short directions and odd binary relations},
+\code{reflectcode/folded/folded.pdf}.
+\bibitem{fifteen} \emph{From four binary labels to a common stretch},
+\code{reflectcode/singleline/fifteen.pdf}.
+\bibitem{single} \emph{A lattice with one short pair in dimension
+sixteen}, \code{reflectcode/singleline/singleline.pdf}.
+\bibitem{sumfree} Companion paper on lattices without short triangles,
+\code{reflectcode/sumfree/sumfree.pdf}.
+\end{thebibliography}
+\end{document}

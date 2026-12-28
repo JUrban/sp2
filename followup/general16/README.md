@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[A partnership test beats the scalar Fourier limit](sparsegrid/partners/partner.pdf)** · [Source and checks](sparsegrid/partners/README.md). For 2025 choices of periods the new integer bound is 526,196 sites, down from 529,047. The construction has 524,288.
+
 **[A classification for intermediate periods](sparsegrid/periods/periods.pdf)** · [Source and checks](sparsegrid/periods/README.md). For 133,523 choices of periods between $4G$ and $2L$ the sharp number density on $G=L^*$ is $1/16$. Equality forces the periods $2L$. For the other choices the two-point linear program provably falls short.
 
 **[A sharp mixed-shell bound under a coset condition](sparsegrid/mixed/mixed.pdf)** · [Source and checks](sparsegrid/mixed/README.md). Around a grid site the natural weighted count can reach 528. This is sharp with all outer points in one Barnes–Wall coset. At least 30 inner points force weight at most 512 regardless of cosets.

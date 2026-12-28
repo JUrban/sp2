@@ -147,3 +147,20 @@ The three-set calculation gave a **local inequality**. Under the 11.75 rule take
 * This does not yet separate the [sampled solution](link/README.md). The distribution of products over all contacts need not give this precision in any individual cap.
 
 **Decision.** Seek an estimate stable on a substantially wider interval. First project the two sets of partners across a common edge to a fourteen-dimensional subspace. Compare the rank lower bound for the sum of squared cross products with the possible discrete distribution. Return to the missing volume for general packings after this test.
+### 23:41–23:49 · A false shortcut in the projected count
+
+**[Counterexample and a sharp trade in its family](link15/README.md)** · revision `5ca384e`. The two adjacent sets of projected partners admit cross angles outside the two most common numerical levels. A direct variance comparison does not yet rule them out. This suggested looking at the entire link through the contact being projected. For $v$ a contact, project all $x$ with $v\cdot x=2$ to $a=x-v/2$. Distinct projected products can include $-2$, the difficulty noted in the [old correction](../solo16/annulus/marked/README.md).
+
+Ten six-element supports in fifteen coordinates with all pairwise intersections two admit 22 sign words per support of weights 0, 2 and 5. This gives **220 distinct lines** and refutes the proposed 204 bound. Taking all even words on some supports gives a sharp trade between lines and points in the family. The construction also gives 280 points on 184 lines or 320 on 160 lines. No change to the sharp conditional density results is needed. They do not use the shortcut.
+
+## December 28, 2026
+
+### 23:49–00:05 · Excluding all eleven examples in a large star
+
+**[Paper for full sign blocks](link15/covering.pdf)** · **[One-sided extension](link15/patterns.pdf)** · [All arithmetic](link15/README.md) · revisions `ea4891e`, `8c1cd6a`, `2748b3f`.
+
+* Take any collection of the six-coordinate patterns, with signs chosen separately, on supports covering all fifteen coordinates. The squared-distance rule below 11.40 among contacts implies a bound of 3884 on the size of the whole contact set. It can suffice to recognize just 88 projected contacts. This is on the favorable side of the 3900 threshold in the [weighted criterion](../solo16/annulus/weighted/README.md).
+* In a full sign block, flipping two signs must preserve one of two residues. Two disjoint changes would require an element of order two. This pins down the projections of a prospective extra contact. The congruence method gives a short proof at 11.58. To handle the examples with no opposite pairs, split a sorted simplex times a height interval by each of the 22 sign restrictions. Two polyhedral computations with different word orders agree exactly on every count. Their tables also apply at 11.40.
+* Compatible restrictions leave all but at most eighteen other contacts in three layers. The middle layer has at most 3049. Each of the outer two has at most 408. The remaining exceptional contacts split into a very high cap and at most two contacts from the discrete alternatives.
+
+**Decision.** Return to the unrestricted problem. The missing step in the new exclusion is finding one of these patterns, or a more flexible substitute, in an arbitrary large star. The 220-line examples show that without extension constraints the local structure can be misleading. For unrestricted estimates, examine the dual weights of the full numerical search and look for missing relations between sharp local inequalities.

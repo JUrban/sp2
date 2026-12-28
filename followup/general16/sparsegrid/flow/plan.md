@@ -1,0 +1,10 @@
+# Can nearby sites pay for excess counts?
+
+28 December, 23:42 UTC. Return to the test problem of arbitrary occupation of $G=L^*$, with $L$ the Barnes–Wall lattice of minimum length two. This includes arbitrary nonperiodic choices of sites. Centres can even move within any fixed distance below $(2-\sqrt3)/2$ of the common grid, by rounding. The [four-shell bound](../five/README.md) is 3.3 percent high. The [pointwise charge](../mixed/README.md) can exceed its proposed limit. The question is whether nearby deficits must outweigh any excess. If successful, ask which part of the proof survives without a grid.
+
+## Initial tests
+
+* Write $m,n$ for the inner and outer populations around an empty site. In the example of weight $16m+n=528$ the excess is exactly the number of inner pairs at squared separation five. Each such pair occurs in **two** inner shells, **70** mixed shells and **336** outer shells, counting possible sites. Can a transfer among these sites correct the inequality? Separate odd pairs from even pairs since the equality cases can have no odd pairs.
+* Compute violations in the existing numerical moment vector before trying to certify any estimate. For the Gram matrix $I-B$ of the normalized inner points, $B$ has nonnegative entries. Its spectral radius is at most one. Test the resulting contraction on several functions, initially constants. Singular connected blocks cost at least one relation each, are orthogonal to the others and require a positive null vector. There are at least $m-16$ such blocks.
+* Investigate large patches built from the even unimodular grids. The even case is understood. Test for a price for switching between grids using the root and second-shell constraints. An estimate must also allow disjoint large finite equality patches in different orientations.
+* Priority is a sharp proof or a genuinely different mechanism. Reoptimize after adding constraints to see if the violation matters. Small numerical improvements alone are insufficient motivation for another large certificate.

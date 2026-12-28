@@ -20,16 +20,16 @@ def run(name, jobs=1):
     print("Input", hashlib.sha256(data).hexdigest(), flush=True)
     obj = json.loads(data)
     proof = ucore.Proof(obj)
-    ucore.need(obj.get("shares") in (None, "integer", "weighted", "obtuse", "rank", "adaptive", "trace", "wide"))
+    ucore.need(obj.get("shares") in (None, "integer", "weighted", "obtuse", "rank", "adaptive", "trace", "wide", "flat"))
     flags = []
-    if obj.get("shares") in ("adaptive", "trace", "wide"):
+    if obj.get("shares") in ("adaptive", "trace", "wide", "flat"):
         a = obj["neck"]
-        ucore.need(type(a) == int and 0 < a <= (25000 if obj["shares"] == "wide" else 9000))
+        ucore.need(type(a) == int and 0 < a <= (25000 if obj["shares"] in ("wide", "flat") else 9000))
         ucore.need(ucore.Q(a, 10**6) <= ucore.Q(obj["e"]) <= ucore.Q(1, 25))
         ucore.need(ucore.Q(obj["T"]) >= ucore.Q(8, 5))
         flags.append(f"-DADAPTIVE={a}")
-        if obj["shares"] in ("trace", "wide"):
-            mode = 1 if obj["shares"] == "trace" else 2
+        if obj["shares"] in ("trace", "wide", "flat"):
+            mode = {"trace": 1, "wide": 2, "flat": 3}[obj["shares"]]
             flags.append(f"-DTRACE_SHARES={mode}")
             print("Cubic trace bound", mode, flush=True)
         print("Linear taper with variable width", a, flush=True)

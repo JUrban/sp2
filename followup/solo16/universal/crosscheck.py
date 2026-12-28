@@ -176,13 +176,13 @@ def run(name, jobs=1):
     print("Input", hashlib.sha256(data).hexdigest(), flush=True)
     obj = json.loads(data)
     flags = []
-    if obj.get("shares") in ("adaptive", "trace", "wide"):
+    if obj.get("shares") in ("adaptive", "trace", "wide", "flat"):
         a = obj["neck"]
-        need(type(a) == int and 0 < a <= (25000 if obj["shares"] == "wide" else 9000))
+        need(type(a) == int and 0 < a <= (25000 if obj["shares"] in ("wide", "flat") else 9000))
         need(a <= 1000000 * Q(obj["e"]) <= 40000 and 5 * Q(obj["T"]) >= 8)
         flags.append(f"-DADAPTIVE={a}")
-        if obj["shares"] in ("trace", "wide"):
-            mode = 1 if obj["shares"] == "trace" else 2
+        if obj["shares"] in ("trace", "wide", "flat"):
+            mode = {"trace": 1, "wide": 2, "flat": 3}[obj["shares"]]
             flags.append(f"-DTRACE_SHARES={mode}")
             print("Cubic trace bound", mode, flush=True)
         print("Varying linear taper", a, flush=True)

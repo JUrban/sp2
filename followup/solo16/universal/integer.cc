@@ -258,7 +258,7 @@ struct Test{
         if(dx.v.mag()>U)throw Refine{estimate(rad,dx.grad)};
 #ifdef ADAPTIVE
         J D=(d-2)/2;
-#if TRACE_SHARES==2
+#if TRACE_SHARES>=2
         static_assert(0<ADAPTIVE && ADAPTIVE<=25000);
         J a=(J(ADAPTIVE/1000)+J(ADAPTIVE%1000)/1000)/1000;
         J f=-larger(-1,-larger(0,(larger(D,-D)-J(26)/1000)/(J(24)/1000)));
@@ -271,13 +271,19 @@ struct Test{
         // Keep the square of the reciprocal inside the arithmetic range.
         J w=larger(0,1-(100*h)/(100*E));
         J A=larger(0,D);
-#if TRACE_SHARES!=2
+#if TRACE_SHARES<2
         J rise=D*J(inverse(8*a.v))-J(3)/160;
         A=larger(A,-larger(-rise,J(-1)/16));
 #endif
 #ifdef TRACE_SHARES
+#if TRACE_SHARES==3
+        A=larger(A,-larger(J(-1)/30,-6*(D+J(63)/2500)));
+        J C=30;
+        J K=J(ADAPTIVE<=16000?233:218)/10;
+#else
         J C=30+J(TRACE_SHARES==1?3:7)/50;
         J K=J(TRACE_SHARES==1?247:219)/10;
+#endif
         for(int j:{30,26,22,18,16}){
             J t=(2*j-C)/j/j+(K/j/j)*J(inverse(a.v))*D;
             A=larger(A,-larger(-t,J(-1)/16));

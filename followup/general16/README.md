@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[Thirty shared contacts near a right angle](orbit/orbit.pdf)** · [Bands, proof and checks](orbit/README.md). Two families of thirty at one vertex require a squared distance outside nine specified bands. The counting inequalities allow exceptions and small perturbations.
+
 **[An unrestricted bound of 0.022428957171409](trace/README.md)** · [Weighted common-neighbor bound by a cubic trace](trace/criterion.md). The interval proof and both radial calculations passed. The finite volume bound is now greater than 10.4922534912465 per center.
 
 **[A factor of 1.032946 without period assumptions on the reciprocal grid](sparsegrid/five/five.pdf)** · [Source and checks](sparsegrid/five/README.md). With all sites through squared radius five, the occupied and vacant tests can use the same three-point probabilities. The restriction on locations of centers remains.

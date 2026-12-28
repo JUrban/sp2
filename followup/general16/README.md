@@ -14,7 +14,7 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 **[Sharp density from tests on distant pairs](distant/distant.pdf)** · [Guide and dependencies](distant/README.md). Given **any** open displacement region containing arbitrarily large balls, checking suitable squared-distance exclusions on a bounded part suffices. One may use widely separated balls on a ray and leave every short distance unrestricted beyond separation. The size of the test is existential.
 
-**[Two translates through distance 0.21908](center/axis/README.md)** · [Proof criterion](center/axis/criterion.md). Twenty-one rational inputs extend the earlier bound of 0.116 for $\operatorname{dist}(2t,L)$, with equality only on Barnes–Wall. A gap to the large-distance case remains.
+**[Two translates through distance 0.22297](center/axis/README.md)** · [Proof criterion](center/axis/criterion.md). Twenty-three rational inputs extend the earlier bound of 0.116 for $\operatorname{dist}(2t,L)$, with equality only on Barnes–Wall. A gap to the large-distance case remains.
 
 **[A sharp 40-word mixed slice](slice/forty.pdf)** · [Source and checks](slice/README.md). With all squared grid lengths divisible by four the maximum is 40, dropping to 32 for prescribed complementary pairs. One slice can exceed the target mean by a quarter even in the divisible case.
 

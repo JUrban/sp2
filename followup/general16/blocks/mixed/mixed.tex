@@ -1,0 +1,471 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Four blocks and the cost of splitting a sector},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FOUR BLOCKS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\bits}{\F_2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\flags}{\varepsilon}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries Four blocks and the cost of splitting a sector\par}
+\medskip
+{\sffamily\color{leaf}\large Sharp size and even squared distances for six partitions of sixteen\par}
+\bigskip
+
+Take unit balls in $\R^{16}$ with periods $2\Z^{16}$. Fix a partition
+of the coordinates into blocks. After a common translation, suppose
+that throughout each block the coordinates of a center are all
+integers, or all integers plus one half. The choice may vary with
+both the block and the center. Let $M$ count centers modulo the periods.
+
+\begin{theorem}\label{main}
+For each of the following six partitions,
+\[
+  (1,3,4,8),\quad (1,4,4,7),\quad (2,2,4,8),\quad
+  (2,4,4,6),\quad (3,4,4,5),\quad (2,2,6,6),
+\]
+we have $M\le4096$ and density at most $\pi^8/(16\cdot8!)$.
+Both bounds are sharp, including for nonlattice packings. At equality
+all squared distances are even. For each of the first five partitions,
+at equality we can translate the packing to merge the two blocks
+whose lengths are indivisible by four, obtaining the partition $(4,4,8)$.
+\end{theorem}
+
+\begin{cor}\label{all}
+The size, density and evenness conclusions hold for every partition of
+sixteen into at most four blocks.
+\end{cor}
+Indeed [1,2] cover all partitions into one, two or three blocks.
+For four blocks, [3] covers four equal parts, [4] covers 26 unequal
+partitions, and [5] covers $(1,3,5,7)$. The theorem supplies the
+remaining six of the 34 unordered partitions. In particular these
+results use no lattice optimality or rigidity theorem. The period
+and coordinate assumptions remain. They do not address all possible
+placements even on the full half-step grid.
+
+\section{Words and exceptional costs}
+
+For a block of length $k$, use letters $(b,v)\in\bits\times\bits^k$
+representing the string $v$ plus $b/2$ in each position. The bit
+$b$ determines the sector. The type of a pair of letters is their
+Hamming distance in the strings if their bits agree. If the bits
+differ, use type $k+1$. The cost of the type is its value for
+$0\le i\le k$, and $k/4$ for $i=k+1$. For a pair of words sum
+the four costs. The result is the minimum squared distance of lifts,
+and other values differ by even integers. Each set of distinct words
+with pair costs at least four therefore gives a packing by taking all
+its lifts. Its density is $M\pi^8/(2^{16}8!)$.
+
+For an example index the sixteen positions by $\bits^4$. Take all
+binary strings of even weight whose support sums to zero in $\bits^4$.
+There are five independent checks, so the code has size 2048.
+Nonzero words have weight at least four. Use this code with all
+sector bits zero, and an independently permuted copy with all sector
+bits one. The cross cost is four. A transposition of two
+coordinates changes the code, since an affine two-plane can contain
+just one of the two, and changing two entries of its indicator takes
+it out of the code. In this case the packing contains zero and is
+not closed under addition.
+
+Call a pair exceptional if its cost is nonintegral in the first
+five cases of Theorem~\ref{main}. In the last case call it
+exceptional if its cost is outside $2\Z$.
+
+\begin{lemma}\label{average}
+In a code of size 4096 the following are upper bounds for the mean
+number of exceptional partners of a word. The counts give the numbers of matrix pairs and legal triangle orbits.
+\[
+\begin{array}{crrr}
+\toprule
+  \text{Blocks}&\text{Matrix pairs}&\text{Triangles}&\text{Mean at most}\\
+\midrule
+ 1,3,4,8&910&392898&1.206384372\\
+ 1,4,4,7&660&241811&1.135062412\\
+ 2,2,4,8&1001&234440&1.315916855\\
+ 2,4,4,6&1200&339708&1.106617645\\
+ 3,4,4,5&1200&406854&1.084603196\\
+ 2,2,6,6&638&138229&0.004339409\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+
+The proof by integer tests is in Sections~\ref{matrix}--\ref{check}.
+For each of the first five partitions the two block sizes indivisible
+by four add to a multiple of four. Thus a pair is exceptional exactly
+when the sums modulo two of its two sector bits on those blocks
+differ between the words. If both sums occur, the exceptional
+pairs form a complete bipartite graph with mean degree at least
+$2\cdot4095/4096$, contradicting the table. The two bits consequently
+agree throughout the code after at most one common half shift on a
+block. Merge the blocks and apply [2]. The same conclusion holds
+for a larger code because any two words extend to a 4096-word
+subset. This proves all but the last case of Theorem~\ref{main}.
+\section{Four sector bits and three parity bits}
+
+Let $k=(2,2,6,6)$ and fix $M=4096$. A good word has no exceptional
+partner. The last row of Lemma~\ref{average} gives at most 17 words
+which are not good, by summing degrees. In particular there are more
+than 2048 good words. An integral cost is equivalent to changing
+an even number of sector bits. Thus relative to any good word all
+sector differences are even in weight.
+
+Use the label $(b,p)$ of a word consisting of its four sector bits
+and the four parities of its binary strings. Take differences from
+the label of a fixed good word. We can work in the six-dimensional space
+\[
+ V=\{b\in\bits^4: |b|\text{ even}\}\ \oplus\
+                \big(\bits^4/\langle\ones\rangle\big).
+\]
+Here and below $|b|$ is Hamming weight. The parity of the cost
+for a label difference $z=(b,p)$ is
+\begin{equation}\label{q}
+ q(z)=\frac14\sum_i k_i b_i+\sum_{i:b_i=0}p_i
+     = |b|/2+b_3+b_4+p\cdot(\ones+b)\pmod2 .
+\end{equation}
+This is well-defined since the number of zero bits of $b$ is even.
+It is quadratic since $|b|/2\bmod 2$ equals $\binom{|b|}{2}\bmod 2$
+for even weight. Its polar form $B(z,w)=q(z+w)+q(z)+q(w)$ is
+nondegenerate. A radical vector pairs trivially with every parity
+vector, so has zero sector component. Pairing with all even sectors
+then kills the remaining component in the quotient.
+
+Let $T$ be the span of the labels of the good words, with the
+translation just specified. They have $q=0$ and pair to zero with
+one another, so $q$ vanishes on $T$. Every word has label in $T^\perp$
+and has $q=0$, since it has even cost with every good word. We have
+$\dim T\le3$ because $T\subseteq T^\perp$. At dimension three these
+spaces coincide and all pairs have even cost. Dimension zero would
+put all good words in one sector. Deleting any one string position
+in a single sector gives a binary length-15 code of minimum distance
+at least three. Its disjoint balls of radius one give size at most
+$2^{15}/16=2048$, a contradiction.
+
+\begin{lemma}\label{spaces}
+For each totally singular $T\subset V$ of dimension one or two
+at least one of the following holds.
+\begin{enumerate}
+\item Codes with all label differences in $T$ have size at most 2048.
+\item Codes with all label differences in $T^\perp$ have size at most
+4096, with only even costs at equality.
+\end{enumerate}
+In addition, a code with all costs even has size at most 4096.
+\end{lemma}
+
+\begin{proof}
+These are pair tests. For a block of length $k$ use functions of the
+pair symbol $i$ given by
+\[
+ K_{k,0}=1,\qquad K_{k,k+1}(i)=1-2\ones_{\{i=k+1\}},\qquad
+ K_{k,j}(i)=\sum_{a=0}^j(-1)^a\binom ia\binom{k-i}{j-a}
+\]
+for $1\le j\le k$ and $0\le i\le k$ in the last expression.
+For these $j$ put $K_{k,j}(k+1)=0$. These kernels are positive
+semidefinite. For the last family take the Walsh signs on $j$ string
+positions, supported separately on each sector, and sum their
+outer products over the sectors and the choices of positions.
+
+Form a nonnegative integer combination $F$ of products of the four
+kernels, one per block, with coefficients $Y$ and $Y_0>0$ for the
+constant product. On any code of size $m$ its sum over ordered
+pairs including the diagonal is at least $m^2Y_0$. To prove a size
+bound $t$, check $F(0)\le tY_0$ and $F(s)\le0$ on all legal pair
+types $s$ compatible with the specified label differences. A
+strictly negative value excludes that type at equality. To test
+compatibility set $b_i=1$ for each changed sector and zero elsewhere.
+The parity differences where $b_i=0$ are the respective symbols
+modulo two. Try both choices where $b_i=1$.
+
+The file \code{table26.json} contains the all-even bound using all
+types of even cost at least four, and 16 representatives for the two
+alternatives. To reproduce the list, enumerate all nonzero singular
+vectors and all triples $v,w,v+w$ of distinct nonzero singular
+vectors. This gives 35 lines and 105 planes. Permute equal-length
+blocks and independently replace $p_i$ by $p_i+b_i$. The latter
+operation on differences is realized by flipping one string bit
+in sector one at that block. Both transformations preserve costs
+and the polar form. The numbers of distinct spaces in the tested
+orbits are
+\[
+\begin{array}{lcc}
+\toprule
+& \text{Alternative 1} & \text{Alternative 2}\\
+\midrule
+\text{Lines} &16,8,4,1,4,2&\text{none}\\
+\text{Planes}&32,16,16,8,2,1&4,8,16,2\\
+\bottomrule
+\end{array}
+\]
+Each representative has a list $Y$ in lexicographic order, with
+all four indices separate, and a target $t=2048$ or $4096$.
+In the latter rows check strict negativity for every compatible
+odd cost. The checks in \code{pairs26.py} and \code{pairaudit.py}
+also verify disjointness and exhaustion of the orbits.
+\end{proof}
+
+The good words alone preclude the first alternative for their span
+$T$. The second gives evenness for the entire code. For a larger code
+every pair again belongs to a subcode of size 4096, and the even-cost
+bound rules it out. This proves the last case, subject to
+Lemma~\ref{average}.
+\section{The three-word inequalities}\label{matrix}
+
+Here is the common proof of Lemma~\ref{average}. The two positive
+matrices and mass identities are those of [2]. We specify how to
+handle repeated block sizes.
+
+Fix $M=4096$ and a code of that size. Within any block we may
+independently permute and complement string positions in each
+sector, and may exchange the sectors. Also permute blocks of equal
+length. Apply a uniformly random element of this group to the code.
+Pair types $s$ are now the symbol tuples sorted within groups of equal
+lengths. Use $0$ for the diagonal, $\A$ for the types of cost at least
+four and $\flags_s$ for the indicator of an exceptional cost.
+Let $o$ be the zero word. For each type $s$ let $m_s$ count words of
+that type from $o$, and $x_s$ be the probability that a specified one
+of them lies in the random code conditional on $o$ being in it.
+
+For $o,y,z$ record in \emph{each block} the ordered triple of edge
+symbols in order $oy,oz,yz$. Take the multiset of these records
+among blocks of each equal length. Write $\rho$ for the result and
+$s,t,u$ for its global pair types. This keeps the matching of symbols
+across the three edges. It specifies an orbit of ordered triples.
+Indeed in one sector the three distances determine the intersection
+of the supports of two strings after translating the first to zero.
+When the two sectors occur only the distance of the two strings in
+the same sector matters.
+
+Write $w_\rho$ for the number of ordered pairs $y,z$ realizing $\rho$
+at $o$, and $p_\rho$ for the conditional probability of occupancy of
+both for a specified pair, again given occupancy of $o$. These values
+and the counts are invariant under permuting the vertices, by
+transitivity and reordering the three words. When one edge type
+is zero the other two are equal to some $a$ and $p_\rho=x_a$.
+A forbidden positive edge cost gives probability zero. The mass
+identities are
+\begin{equation}\label{mass}
+ x_0=1,\quad \sum_{s\in\A}m_s x_s=M-1,\qquad
+ \sum_{\substack{\rho:\ u=a\\s,t\in\A}} w_\rho p_\rho
+       =(M-2)m_a x_a \quad(a\in\A).
+\end{equation}
+For the last equality count each oriented pair of type $a$ in
+the code with each of $M-2$ choices for a third word. Average with
+that third word at the origin.
+
+For the indicator vector $I$ of the random code, the matrices
+\[
+  (p_\rho)_{y,z}=\frac{\EE[I_o II^\top]}{\EE I_o},
+ \qquad
+  (x_u-p_\rho)_{y,z}=\frac{\EE[(1-I_o)II^\top]}{\EE I_o}
+\]
+are positive semidefinite. Thus for any matrix $R$ of functions on
+words, positive divisor $d$, and two matrices $J_i=F_i^\top F_i$
+of the proper size, the expression
+\begin{equation}\label{psd}
+ \frac1d\sum_{y,z}
+ \big((R^\top J_1R)_{yz}p_\rho+
+            (R^\top J_2 R)_{yz}(x_u-p_\rho)\big)
+\end{equation}
+is nonnegative. The next section gives the exact choice of these
+objects from the stored data.
+
+Sum \eqref{psd} over the tests. Let $U_\rho$ be the coefficient
+of $p_\rho$ from all pairs realizing $\rho$, and $V_\rho$ the
+contribution to the coefficient of $x_u$ from those pairs. Thus
+$U$ uses $J_1-J_2$, and $V$ uses $J_2$. Start with
+$D_a=\sum_{\rho:u=a} V_\rho$. For each degenerate record $\rho$
+having a zero edge, add $U_\rho$ to $D_a$ for the repeated edge
+type $a$. This includes the all-zero record once.
+
+Use the array $L$ in the field \code{phi}. For ordered triples of
+distinct words having all three types in $\A$, compute
+\[
+ \delta=\max_\rho \left\lceil
+ \frac{\sum_{\pi\in S_3} U_{\pi\rho}
+     -2w_\rho(L_s+L_t+L_u)}{6w_\rho}
+ \right\rceil .
+\]
+All six permutations count, with repetitions when there is symmetry.
+By averaging over permutations and using $p_\rho\ge0$, the contribution
+from the distinct triples is at most
+\[
+ \sum_{\rho:\ s,t,u\in\A}w_\rho p_\rho(L_u+\delta)
+   =(M-2)\sum_{a\in\A}m_a x_a(L_a+\delta).
+\]
+This follows from \eqref{mass} and gives an upper bound on the sum
+of \eqref{psd} after including $\sum_a D_a x_a$.
+
+Use one additional pair function $F$ with nonnegative coefficients
+from \code{fourier}, now with indices sorted within equal lengths.
+Each product of the four kernels from Section 2 is summed over
+\emph{all} permutations preserving the lengths, including repetitions.
+As a sum of positive kernels, $F$ satisfies
+$\sum_a m_a x_a F(a)\ge0$ by averaging over ordered pairs in the code.
+With $h>0$ from \code{coefficient} calculate
+\begin{align*}
+ b&=\max_{a\in\A}
+ \left(\left\lceil\frac{D_a}{m_a}\right\rceil+
+       (M-2)(L_a+\delta)+F(a)+h\flags_a\right),\\
+ G&=D_0+F(0)+(M-1)b .
+\end{align*}
+Adding the pair inequality to the preceding upper estimate and
+using \eqref{mass} shows
+\[
+ 0\le G-h\sum_{a\in\A}m_a x_a\flags_a .
+\]
+The mean exceptional degree is therefore at most $G/h$.
+\section{Reproducing the integer tests}\label{check}
+
+For a block of length $k$, use levels ordered
+$0,1,\ldots,\lfloor k/2\rfloor,-1,\ldots,-k$. Each level supplies a
+list of functions on the letters and a positive divisor.
+\begin{itemize}
+\item At a nonnegative level $\ell$ take
+\[
+  \ones_{\{b=0,\ |v|=i\}}\prod_{j=1}^\ell(v_{2j-1}-v_{2j})
+                   \qquad(\ell\le i\le k-\ell),
+\]
+in increasing $i$, and append $\ones_{\{b=1\}}$ at level zero only.
+The divisor is $2^\ell$. The differences are real numbers.
+\item At level $-j$ use only $\ones_{\{b=1\}}(-1)^{v_1+\cdots+v_j}$
+with divisor $2^k$.
+\end{itemize}
+
+A length occurring once retains these choices. For a length occurring
+twice take the level pairs $a\le b$ in the list order above, traversing
+the pairs in reverse lexicographic order. Start with the product of
+the divisors. For different levels use all ordinary tensors of a row
+of level $a$ and a row of level $b$. For equal levels with row list
+$e_i$, use two successive choices.
+\begin{enumerate}
+\item The symmetric list $e_i\otimes e_j+e_j\otimes e_i$ for $i<j$
+and $e_i\otimes e_i$ for $i=j$, in lexicographic order of $i\le j$.
+\item The alternating list $e_i\otimes e_j-e_j\otimes e_i$ for $i<j$.
+For this list multiply the divisor by two. Skip an empty list.
+\end{enumerate}
+
+Take the product of choices across lengths in increasing order of
+length. For each choice take as $R$ all tensor products of the chosen
+rows, in lexicographic order, and as $d$ the product of the divisors.
+Each successive entry of \code{tests} gives the two integer matrices
+$F_1,F_2$ in \eqref{psd} by rows. An empty list means no rows.
+The arrays \code{phi} and \code{fourier} use lexicographic order of
+the sorted pair representatives.
+
+For clarity, the following are two ways to evaluate \eqref{psd}.
+For one level with functions $e_i$ and divisor $d_0$, build for
+each local record $(a,b,c)$ the matrix with entries
+\[
+ \frac1{d_0}\sum_{\substack{y,z\text{ letters}\\
+            (oy,oz,yz)\text{ of types }(a,b,c)}}e_i(y)e_j(z).
+\]
+Here $o$ denotes the origin in that block. Take tensor products over
+the four positions and sum the ordered records giving each $\rho$.
+The number $w_\rho$ is obtained in the same way using constants and
+divisor one. Apply the linear combinations for the symmetric or
+alternating lists on both sides, including the additional division
+by two for each alternating list. Take the entrywise inner product
+with $J_1-J_2$ for $U$ or $J_2$ for $V$. This describes a direct
+evaluation with individual binary letters, as in \code{independent.py},
+which carries the full ordered tensors and uses rational maxima.
+
+In \code{mixed.py} one can first sum in each pair of equal lengths
+over both orders of the records, counting just once for identical
+records. The matrix then commutes with the simultaneous exchange of
+the two positions. Alternating on the right alone gives the same
+contraction as alternating on both sides and dividing by two,
+since $(I-S)^2=2(I-S)$ for exchange $S$. Use the one-block binomial
+sums in [2], implemented in \code{last/verify.py}. For instance, for
+$\ell>0$ only the two row weights $a,b$ can contribute. On the first
+$\ell$ pairs of positions the entries of each string must differ
+within each pair. The orientations can be chosen in $2^\ell$ ways
+for the first string, canceling the divisor. Reversing $j$ of them
+for the second string contributes $(-1)^j\binom{\ell}{j}$ and
+distance $2j$. Count remaining strings of weights $a-\ell,b-\ell$
+and distance $c-2j$ by their intersection. This gives the local sum
+without listing letters. Both computations yield the ceilings in
+Lemma~\ref{average} to nine places.
+
+\paragraph{Data and commands.}
+In \code{blocks/mixed} take the six files with names obtained by
+concatenating the block lengths and adding \code{.json.xz}. Each
+decompresses to a JSON object. With assertions enabled run
+\begin{Verbatim}[fontsize=\small]
+python -SB pairs26.py
+python -B pairaudit.py
+for k in 1348 1447 2248 2446 3445 2266
+do
+    python -B mixed.py "$k.json.xz"
+    python -B independent.py "$k.json.xz"
+done
+\end{Verbatim}
+The fast checks use NumPy and python-flint. The main matrix check
+can also use standard Python with \code{slow} appended to the
+command. All certificate operations are exact. No optimizer or
+hypothesis of convergence of the numerical search is involved.
+
+\paragraph{Companion drafts.}
+References are relative to the \code{blocks} directory.
+\begin{enumerate}
+\item \emph{Half steps in coordinate blocks}. \code{blocks.pdf}.
+\item \emph{The last partition into three blocks}. \code{last/last.pdf}.
+\item \emph{Four blocks of four coordinates}. \code{symmetric/symmetric.pdf}.
+\item \emph{Twenty-six unequal partitions}. \code{symmetric/splits.pdf}.
+\item \emph{Puncturing four odd blocks}. \code{mixed/oddblocks.pdf}.
+\end{enumerate}
+\end{document}

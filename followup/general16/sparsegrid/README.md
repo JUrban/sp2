@@ -2,6 +2,8 @@
 
 [Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
 
+**[Squared separation eight in the same torus](eight/README.md)** has sharp size 256. In packing coordinates this allows arbitrary occupation of half Barnes–Wall with periods containing twice its dual. This extends the two comparable cases for binary grids.
+
 **[A factor of 1.032946 without period assumptions on the reciprocal grid](five/five.pdf)** · [Source and checks](five/README.md). With all sites through squared radius five, the occupied and vacant tests can use the same three-point probabilities. The restriction on locations of centers remains.
 
 **[A factor of 1.047551 on the reciprocal grid](contact/contact.pdf)** · [Source and checks](contact/README.md). Identifying contact triangles with triples in the previous test reduces the gap on this grid by more than half. Arbitrary periods and nonperiodic choices are allowed.

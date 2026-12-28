@@ -6,6 +6,10 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
 
+**[An all-rank binary criterion](reflectcode/folded/folded.pdf)** · [Hypotheses and checks](reflectcode/folded/README.md). Above $26333/65536$ occupancy, or above one quarter with ten lines of squared length at most 2.001, a binary packing satisfies the sharp bound and all equality distances have even squares. Uses the companion lattice result. The covolume bounds and the classification on all 65,535 index-two extensions of Barnes–Wall are independent of that result.
+
+**[A second sharp grid](sparsegrid/eight/eight.pdf)** · [Proof and checks](sparsegrid/eight/README.md). An arbitrary subset of half the Barnes–Wall lattice with twice-dual periods admits at most 256 sites per cell. The two-shell Fourier test gives a penalty for every pair whose squared distance fails to be even. A short Python calculation and the full transform on 16.8 million classes agree.
+
 **[Four coordinate blocks](blocks/symmetric/README.md)** · [Four equal blocks](blocks/symmetric/symmetric.pdf) · [26 unequal partitions](blocks/symmetric/splits.pdf). Sharp density and even distances at equality for 27 of the 34 partitions with periods $2\mathbb Z^{16}$ and half steps within blocks. The equal-block test uses alternating tensors. The partition into two, two, two and ten requires a separate neighbor argument in the ten-cube.
 
 **[All 21 partitions into three blocks](blocks/README.md)** · [Three-point certificate for 4+4+8](blocks/last/last.pdf) · [Earlier pair proof](blocks/blocks.pdf). With periods $2\mathbb Z^{16}$ and half steps by coordinate block, every partition into at most three blocks has the sharp bound of 4096 points. Equality forces all squared distances even. The last case uses an additional graph on the words and a check of 105 planes.

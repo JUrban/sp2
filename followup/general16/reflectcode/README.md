@@ -2,6 +2,8 @@
 
 [Ten-page proof](five.pdf) · [LaTeX](five.tex) · [Integer witness](five.json) · [Verification log](verify.log) · [Lattice theorem](../../solo16/single/README.md)
 
+**[An all-rank criterion and classification](folded/README.md)** uses the eigenvalues of a folded cube and the new covolume estimate of 6.4382. It also improves the six-translate result for ten directions in one slice to a cutoff of 2.003.
+
 **Further results.** The [rank-five reduction](rank5/README.md) and [two added translates](twoextra/README.md) leave a single case in binary rank five. Read [even examples](primal/README.md), [ten short directions](ten/README.md), [thirteen exact directions](layers/README.md), [triangle-free lattices](sumfree/README.md), [distorted frames](frame/README.md), [contact moments](../stretch/README.md) and [perfection and nonintegral minima](perfect/README.md) for what is known there and in higher ranks. At equality the [subspace theorem](sandwich/README.md) applies, but [a sequence in rank six](limit/README.md) rules out a uniform margin from that criterion alone.
 
 A reader suggested studying packings invariant under reflection about every site. With a site at the origin the integer span $M$ of the sites is discrete, and the periods include $2M$. In full rank the sites occupy a binary code $C$ in $V=M/\Lambda$, where $\Lambda$ is the period lattice. We also allow a chosen period sublattice containing $2M$.

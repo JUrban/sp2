@@ -2,7 +2,7 @@
 
 [Centering and notation](../README.md) · [Uncolored cyclic proof](../../../solo16/single/single.pdf)
 
-This is the criterion being tested. The formulas here do not assume any lower bound on the shortest dual vector.
+The [replay script](replay.py) checks this criterion on the supplied chain. The formulas here do not assume any lower bound on the shortest dual vector.
 
 ## Setting
 

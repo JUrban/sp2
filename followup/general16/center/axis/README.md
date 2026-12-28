@@ -4,7 +4,18 @@
 
 ## Status
 
-Numerical trials and arithmetic tests are in progress. A feasible fit on a finite sample does not imply a continuous bound. No change to the endpoints is claimed here yet.
+For a packing $L\cup(t+L)$ by two distinct translates of a full lattice with separation two, set $\beta=\operatorname{dist}(2t,L)^2/4$. The [chain of six rational inputs and logs](chain/) gives **strictly smaller** density than Barnes–Wall on $0.003364\le\beta\le0.00625$. The largest upper bound in this chain is below 0.014704. Together with [sparse stability](../../../solo16/sparse/sparse.pdf) this proves the sharp bound through $\operatorname{dist}(2t,L)\le1/\sqrt{40}$, with equality only on Barnes–Wall. Research draft, open for independent verification.
+
+The table reports upper bounds rounded outwards. Check all entries and the exact endpoints with `python -B replay.py`. The option `--jobs 3` allows three files to run at once.
+
+| Input | Lower $\beta$ | Upper $\beta$ | Density at most |
+|---|---:|---:|---:|
+| [01](chain/01.log) | .003364 | .004 | .014703705 |
+| [02](chain/02.log) | .004 | .0046 | .014703012 |
+| [03](chain/03.log) | .0046 | .0052 | .014703932 |
+| [04](chain/04.log) | .0052 | .0057 | .014703973 |
+| [05](chain/05.log) | .0057 | .006 | .014702798 |
+| [06](chain/06.log) | .006 | .00625 | .014703311 |
 
 ## Programs
 

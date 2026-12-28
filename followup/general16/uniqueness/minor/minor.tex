@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A determinant test for common contacts},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}COMMON CONTACTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\ABC}{\mathcal A}
+\newcommand{\zz}{\varepsilon}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\St}{\mathcal S}
+\newcommand{\nn}{\operatorname{n}}
+\newcommand{\bct}{\binom{578}{2}}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries A determinant test for common contacts\par}
+\medskip
+{\sffamily\large\color{leaf}A local restriction on the pair and triple counts of a packing\par}
+\bigskip
+
+\noindent
+Consider two unit balls with centers 2.52 units apart in dimension
+sixteen. How many other balls touch both? A distribution passing
+the full three-point test in \cite{three} asks for 66.26 on average.
+We show that its other distance data force at most 52. Reducing
+a distance matrix modulo 399 is the key step. The proof needs just
+one matrix of order 53 and no numerical optimization.
+
+\section{A bound at two prescribed centers}
+
+All packings have minimum separation two. Put
+\[
+  I=[6.35,6.56],\qquad
+  \St=\{2,2.52,2.56,2.88,2.92\}.
+\]
+Errors in this paper are in squared distances.
+
+\begin{theorem}\label{main}
+Fix centers $x,y$ with $|x-y|^2\in I$. Take centers $p_i$ with
+both squared distances to $x,y$ in $[4,4+\zz]$. Suppose that for
+each $i\ne j$ there is $a\in\St$ with
+\[
+                  \big|\,|p_i-p_j|^2-a^2\,\big|\le\zz .
+\]
+Then each row gives an upper bound on the number of $p_i$.
+\[
+ \begin{array}{c|ccc}
+ \zz &0\ \text{through}\ 10^{-75}&10^{-40}&10^{-19}\\ \hline
+ \text{upper bound}&52&57&66
+ \end{array}
+\]
+\end{theorem}
+
+For exact contacts every mutual distance is at most
+$\sqrt{16-|x-y|^2}\le\sqrt{9.65}<3.11$.
+Thus the first bound applies if distances below 3.11 are restricted
+to $\St$. There is no condition on larger distances.
+
+\paragraph{Proof idea.}
+The centers lie on or very near a sphere in an affine space of
+dimension fifteen. After clearing denominators the rounded squared
+distances give an integer matrix that should have rank at most
+sixteen in the exact case. Its residues permit a direct contradiction
+by a large minor. We also obtain a bound on the number of exceptions
+to the distance condition that would be needed to evade the test.
+Section~4 gives an inequality for \emph{arbitrary} packings using
+only continuous functions of the distances of pairs and triples.
+
+\newpage
+\section{Two ranks}
+
+\begin{lemma}\label{res}
+Let $B$ be an $n$ by $n$ integer matrix. Suppose the integer matrix
+$M$ satisfies $M\equiv uB\pmod q$ entry by entry with integers
+$u,q$, $q>1$. Let $H$ bound the squared length of every row
+of $M$. If $M\ne0$, then
+\begin{equation}\label{rank}
+  s=\rk M\ge\frac{(\Tr M)^2}{nH},
+ \qquad
+  q^{2(s-\rk B)}\le H^s .
+\end{equation}
+All ranks are over the reals.
+\end{lemma}
+
+\begin{proof}
+The trace in absolute value is at most the sum of singular values,
+which by Cauchy--Schwarz is at most $\sqrt{snH}$.
+Take a nonsingular $s$ by $s$ submatrix of $M$. If $s>\rk B$,
+its determinant is a multiple of $q^{s-\rk B}$. Indeed expand by
+columns using $M=uB+qA$ with $A$ integral. More than $\rk B$
+columns from $B$ give zero, and every remaining term contains
+the indicated power of $q$. Hadamard's inequality gives the upper
+bound $H^{s/2}$. The case $s\le\rk B$ is immediate.
+\end{proof}
+
+Define $B$ by $B_{ii}=2500$ and $B_{ij}=2500-625a^2$ using
+the indicated $a$ for each pair. The table gives $M$, using small
+representatives of $22B$ modulo 399.
+\[
+\begin{array}{c|r|rrrrr}
+ &i=j&2&2.52&2.56&2.88&2.92\\ \hline
+ B &2500&0&-1469&-1596&-2684&-2829\\
+ M &-62&0&1&0&4&6
+\end{array}
+\]
+
+\paragraph{Row bound.}
+Write $a_0=|x-y|$, $z_i=p_i-(x+y)/2$, $b=4-a_0^2/4$.
+Then $2.36\le b\le2.4125$ and $b\le |z_i|^2\le b+\zz$.
+The cosines between distinct $z_i$ are at most $0.18$, since
+$z_i\cdot z_j\le b+\zz-2$. In the last two columns of the
+table they are less than $-0.7$, by using
+$z_i\cdot z_j\le b+1.5\zz-2.88^2/2$.
+There are at most two such entries in each row. Otherwise the
+sum of three corresponding unit directions has length greater
+than $2.1$ by projection, yet its squared length is at most
+$3+6(0.18)=4.08$. Consequently we may use
+\[
+                   H=62^2+n-1+2(6^2-1)=3913+n.
+\]
+\newpage
+\section{Rank of the rounded matrix}
+
+Suppose there are more points than in one of the three conclusions
+of Theorem~\ref{main}. Keep just $n$ equal to the corresponding
+bound plus one. The following table gives lower bounds from
+Lemma~\ref{res}.
+\[
+\begin{array}{rcrrr}
+\toprule
+ n&\text{allowed error}&H& s_0\le \rk M& k\le\rk B\\
+\midrule
+ 53 & 10^{-75}&3966&52&17\\
+ 58 & 10^{-40}&3971&57&18\\
+ 67 & 10^{-19}&3980&65&21\\
+\bottomrule
+\end{array}
+\]
+For each row, check $n\cdot62^2>(s_0-1)H$ and
+\begin{equation}\label{arith}
+             399^{2(s_0-k+1)}>H^{s_0}.
+\end{equation}
+For instance $399^{72}>3966^{52}$ in the first case.
+Since $399^2>H$, \eqref{arith} continues to hold as $s_0$ increases.
+
+\paragraph{The geometric approximation.}
+Project the $z_i$ orthogonally to the space perpendicular to $x-y$,
+calling the projections $v_i$. The removed components have absolute
+length at most $\zz/(2a_0)$ by subtraction of the squared distances
+to the two centers. Define
+\[
+             L_{ij}=2500-1250 b +1250\,v_i\cdot v_j .
+\]
+This matrix has rank at most $1+15=16$. The difference between
+$B_{ij}$ and $2500-625|p_i-p_j|^2$ is at most $625\zz$.
+Replacing $|z_i|^2, |z_j|^2$ by $b$ costs at most $1250\zz$
+more and projecting costs at most $1250(\zz/(2a_0))^2$. Thus
+\begin{equation}\label{approx}
+                     |B_{ij}-L_{ij}|\le2000\zz .
+\end{equation}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+Take a nonsingular $k$ by $k$ minor of $B$. Expand by columns
+using $B=L+(B-L)$. At most 16 columns of $L$ can occur in any
+nonzero term. Entries of $L$ are below 3000 in absolute value
+by~\eqref{approx} and the table of entries. By Hadamard, the
+absolute determinant is at most
+\[
+            2^k(3000\sqrt k)^{16}
+                      (2000\sqrt k\,\zz)^{k-16}<1
+\]
+in all three cases, checked by squaring. This contradicts integrality.
+\end{proof}
+\newpage
+\section{A test using pairs and triples}
+
+The separation assumption can pay for exceptions to the list
+$\St$. Use any one row of Theorem~\ref{main} with $\zz>0$ and
+bound $K$. Write $d_{ij}=|p_i-p_j|^2$ for the squared distances
+of a finite packing. Let $w$ be continuous with values in $[0,1]$
+and support in $I$. Put
+\begin{align*}
+ g(t)&=(1-|t-4|/\zz)_+,\\
+ h(t)&=\min\left(1,\frac{\dist(t,\{a^2:a\in\St\})}{\zz}\right)
+              \min\left(1,\left(\frac{9.72-t}{0.05}\right)_+\right).
+\end{align*}
+
+\begin{cor}\label{continuous}
+For every finite packing
+\[
+ \sum_{i<j} w(d_{ij})\left(\sum_{k\ne i,j}g(d_{ik})g(d_{jk})-K\right)
+        \le \bct\sum_{k<l}h(d_{kl}).
+\]
+\end{cor}
+
+\begin{proof}
+At the pair $i,j$, when $w(d_{ij})>0$, take all $k$ with both
+$g$ factors positive. Every mutual squared distance among these
+candidates is at most $4(2.4125+\zz)<9.67$. For each pair where
+the distance condition fails, $h$ is one. Removing one endpoint
+per failure leaves at most $K$ candidates. Thus the positive part
+of the parenthesis is bounded by the sum of $h$ on candidate
+pairs.
+
+In reverse order, for each such pair $k,l$, the anchors $i,j$ are
+among their common near contacts. These number at most 578.
+Indeed the projection in Section~3 now has $1.58<b\le3$,
+$|v_i|^2\in[b-\zz^2,b+\zz]$, and
+$v_i\cdot v_j\le b+2\zz-2$. Thus the cosines are at most
+$10001/30000$. In dimension fifteen use
+\[
+      f(t)=(30000t-10001)(2t+1)^2(10t+1)^2 .
+\]
+Its coefficients in normalized Gegenbauer polynomials of parameter
+$13/2$ are positive. This follows by expansion using
+$(j+13)P_{j+1}=(2j+13)tP_j-jP_{j-1}$, with $P_0=1$, $P_1=t$.
+The ratio of $f(1)$ to its constant Gegenbauer coefficient is
+less than 579. Summing $f$ over all ordered pairs of unit directions
+and using positivity in each degree and the off-diagonal sign
+gives the claimed integer bound. This proves the corollary.
+\end{proof}
+\newpage
+\section{The seven-radius data}
+
+Here is the comparison with the test distribution of \cite{three}.
+It has pair distances supported on
+\[
+           \St\ \cup\ \{3.12,3.16\}\ \cup\ [3.2,\infty).
+\]
+In particular $h$ vanishes at every one of its squared distances.
+For the two values $a=2.52,2.56$, the pair measure has an atom
+at $a$. Conditional on a pair at this distance, the common
+contact count predicted by the triple measure is
+\begin{equation}\label{prediction}
+ \frac{2^{14}}{\pi\binom{14}{7}}\,
+ \frac{m^2(4-a^2/4)^{13/2}}{D\, a\,4^{14}}\,(1+c_a).
+\end{equation}
+Here $m=4846.075443$, $D=0.242861210531$,
+$c_{2.52}=-0.0035739758$ and $c_{2.56}=0.0140037180$.
+
+For clarity, fix the two sites at $0,ae_1$. Starting from the
+constant number intensity, use polar coordinates for the third
+site with axial coordinate $u$ and perpendicular radius $v$.
+The volume element after angular integration is
+$|S^{14}|v^{14}\,du\,dv$. The change to distances $r,t$ from
+the two sites gives $du\,dv=rt\,dr\,dt/(av)$. At each distance
+replace the radial law $D r^{15}\,dr$ by mass $m$ at 2, where
+$D$ is the intensity times $|S^{15}|$. The triangle correction
+is $1+c_a$. Using $v^2=4-a^2/4$ and the area ratio
+$|S^{14}|/|S^{15}|$ gives~\eqref{prediction}.
+
+The two predictions lie in $(66.26,66.27)$ and $(57.80,57.81)$.
+Choose $w$ supported sufficiently close to $a^2$, with $w(a^2)=1$.
+Then Corollary~\ref{continuous} is violated, even using $K=66$
+for the first distance and $K=57$ for the second. The inequality
+also applies in the limit to pair and triple counts per site or
+per volume, since the functions are continuous with bounded
+support in the relevant distances.
+
+This rules out a specific distribution as a limit of packing data.
+The three-point bound permits the distribution because it imposes
+only certain tests on the data. A different argument \cite{rigid}
+gives an obstruction even using just pairs of neighbors around
+a common center. Neither argument establishes the sharp packing
+density or rules out every conceivable four-point extension.
+
+\begin{thebibliography}{2}
+\bibitem{three}
+\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/uniqueness/cyclic/triples.pdf}
+{\emph{A uniform gap for the three-point sphere packing bound in dimension sixteen}},
+companion draft, December 2026.
+\bibitem{rigid}
+\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/round/rigid/rigid.pdf}
+{\emph{Rigidity of contact directions from short distances}},
+companion draft, December 2026.
+\end{thebibliography}
+\end{document}

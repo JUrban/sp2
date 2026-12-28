@@ -1,0 +1,542 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Rounding a contact star in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}LOCAL ROUNDING}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\st}{\mathcal S}
+\newcommand{\la}{\lambda}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\mean}{\operatorname{av}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Rounding a contact star in dimension sixteen\par}
+\vspace{9pt}
+{\large Balancing a short sum of signed neighbors\par}
+\vspace{9pt}
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+Suppose $4320$ unit balls nearly touch a common unit ball.
+If the squared lengths and mutual inner products of the neighbor
+vectors are integral to within $10^{-5}$, rounding gives a genuine
+integral contact configuration in the same dimension. With one
+neighbor missing we prove this for $5\cdot10^{-6}$ and recover
+the missing opposite. There is no arithmetic hypothesis on the
+other centers. The main issue is to rule out even one extra
+dimension in the rounded matrix. We balance signed columns in
+its row space and study short sums for a possibly indefinite form.
+\end{abstract}
+
+\section{Statement}
+The balls have disjoint interiors. Place the central site at zero.
+Select $n\ge4319$ other sites $v_i$ in $\R^{16}$ with
+\begin{equation}\label{test}
+ 4\le |v_i|^2\le4+\eps,\qquad
+ \dist(v_i\cdot v_j,\Z)\le\eps \quad(i\ne j).
+\end{equation}
+Let $V$ be the matrix with these columns and let $H$ be $V^\top V$
+rounded entrywise to the nearest integer.
+
+\begin{theorem}\label{main}
+Take $0<\eps\le10^{-5}$ and if $n=4319$ require
+$\eps\le 5\cdot10^{-6}$. Then $n\le4320$ and $H$ is
+positive semidefinite of rank sixteen. It is the Gram matrix of
+vectors $y_i$ of length two at mutual distances at least two,
+and they can be placed so that
+\[
+                       |v_i-y_i|\le 7\eps \quad(1\le i\le n).
+\]
+At $4320$ the rounded configuration is antipodal and a spherical
+$7$-design. At $4319$ it can be completed to such a configuration by
+adding the missing opposite.
+\end{theorem}
+
+Only the bound $H_{ij}\le2$ for $i\ne j$ will be needed from
+$|v_i-v_j|\ge2$. The proof uses the spherical harmonic addition
+formula and elementary arguments. It builds on the exact star
+estimates in \cite{stars,partners} without using their classifications
+or numerical certificates. Density close to the Barnes--Wall value
+has yet to be shown to force \eqref{test}.
+
+\paragraph{Strategy.}
+The rounded entries define a symmetric form on formal integer
+sums of the columns. For a sum of few terms it almost agrees with
+the Euclidean calculation. If the rounded rank were too large,
+one could choose a linear functional on these formal columns with
+absolute values at most one, such that signed columns of value one
+almost balance around the origin. A short sum of such terms then
+has value greater than half its formal squared length. Subtracting
+one term at a time maintains this strict inequality until the
+squared length is two. We will show that every such short sum of
+squared length two is a convex combination of the formal columns,
+up to the kernel of the form. This contradicts the strict inequality.
+
+\section{Angular estimates}\label{angular}
+Set $x_i=2v_i/|v_i|$. Write $Z_j$ for the zonal polynomial
+on the unit sphere in $\R^{16}$, normalized at one. Thus $Z_0=1$,
+$Z_1(t)=t$, and
+\[
+ (j+14)Z_{j+1}(t)=(2j+14)tZ_j(t)-jZ_{j-1}(t).
+\]
+
+Use the polynomials
+\[
+ R(t)=\tfrac34(t+3)t(t^2-1)(t^2-4),\qquad
+ P(t)=\tfrac12(R(t)+R(-t))=\tfrac34t^2(t^2-1)(t^2-4).
+\]
+Write $R(t)=\sum_{j=0}^6 a_jZ_j(t/4)$. Its coefficients are
+\[
+ (a_j)_{j=0}^6=\left(1,12,\frac{765}{11},\frac{3000}{11},
+ 680,\frac{14688}{11},\frac{15504}{11}\right).
+\]
+Let $t_{ij}=x_i\cdot x_j$, and use bars for averages over all
+$n^2$ ordered pairs including the diagonal. Set
+\[
+             D=\overline{R(t)}-1,\qquad E=\overline{P(t)}-1 .
+\]
+By the spherical harmonic addition formula $Z_j(u\cdot u')$ for
+unit vectors is an inner product of unit vectors of normalized
+harmonic evaluations. Thus $D$ is the sum with weights $a_j$,
+$j\ge1$, of the squared norms of their means over $x_i/2$.
+For $E$ keep just the even terms. In particular
+\begin{equation}\label{mean}
+ 0\le E\le D,\qquad
+ \overline{t^2}\le1+15 E/a_2,\qquad
+ \abs{\frac1n\sum_i p(e\cdot x_i/2)-b_0}
+ \le \sqrt E \left(\sum_{j=2,4,6} b_j^2/a_j\right)^{1/2}
+\end{equation}
+for any unit direction $e$ and even polynomial
+$p=\sum_{j=0}^6 b_jZ_j$. Here $Z_2(t/4)=(t^2-1)/15$ and the
+last estimate is Cauchy--Schwarz.
+
+\subsection{Forcing all the opposites}\label{pair}
+The off-diagonal entries of $H$ lie in
+$\{-4,-3,-2,-1,0,1,2\}$. An entry $-4$ pairs two columns.
+Indeed then $|v_i+v_j|\le 2\sqrt\eps$ and their rows of $H$
+sum to zero, since each entry of the sum has absolute value at
+most $2\sqrt\eps\sqrt{4+\eps}+2\eps<1$. In particular such a
+partner is unique. Let $k$ count the unpaired columns.
+An entry $-3$ must join two unpaired columns since the value
+$3$ is impossible. These edges form a triangle-free graph, as
+three such vectors would have a sum of negative squared length.
+Consequently the number $b$ of unordered edges is at most $k^2/4$.
+Indeed along an edge the degrees sum to at most $k$. Summing
+over edges and applying Cauchy--Schwarz gives $(2b)^2\le k^2 b$.
+
+For $h=H_{ij}$ the normalized product $t=t_{ij}$ is within
+$2\eps$ of $h$, since the multiplier for normalization lies in
+$[1-\eps/4,1]$. In addition $|t|\le |h|+\eps$. For off-diagonal entries with $h\ne-4$ we have
+\begin{align}
+ R(t)&\le(10+21t^2)\eps &&(-3\le h\le2),\label{rerr}\\
+ P(t)&\le 9.5 t^2\eps+4\eps^2 &&(-2\le h\le2),\label{perr}\\
+ P(t)&\le270+710\eps &&(h=-3).\label{p3}
+\end{align}
+These estimates follow by the mean value theorem. On the
+intervals of radius $0.00002$ at the integers from $-3$ through
+$2$, bounds on $|R'|$ in order are $91,19,10,10,19,91$.
+At $-3$ and $2$ the error yielding a positive contribution is
+at most $\eps$, at $1$ the error is at most $1.25\eps$, and
+at zero $|t|\le\eps$. For $P$ use derivative bounds $4.6,37,710$
+near $1,2,3$ and evenness. At two and three only an increase in
+absolute value can increase $P$. At zero use the factor $t^2$.
+
+Since $R(4)=3780$ and $R(-4)=540$ with $R(t)\le540$ for $t$
+near $-4$ in the range of interest, we obtain
+\begin{equation}\label{dcontrol}
+  n^2D+540k\le n(4320-n)+n^2\eps(10+21\overline{t^2}).
+\end{equation}
+It suffices to consider $4319\le n\le4321$, by taking a subset
+if necessary. Substitution of \eqref{mean} in \eqref{dcontrol}
+first gives $D<0.0006$, hence $\overline{t^2}<1.0002$.
+Using \eqref{dcontrol} again gives $k\le13$ for $n=4319$,
+and $k\le10$ for $n\ge4320$.
+
+Use now $P(\pm4)=2160$, \eqref{perr} and \eqref{p3}. We have
+\begin{equation}\label{pairedcount}
+ n^2 E+2160k-540b
+ \le n(4320-n)+n^2(9.5\eps\overline{t^2}+4\eps^2)
+                   +1420b\eps .
+\end{equation}
+For $n\ge4320$ the error after $n(4320-n)$ is below $1780$.
+This rules out $4321$ and forces $k=0$ at $4320$, since
+$2160k-135k^2\ge2025$ on $1\le k\le10$.
+For $n=4319$ the right side is below $5210$ and
+$2160k-135k^2\ge5265$ on $3\le k\le13$.
+Hence $k=1$ by parity.
+
+In this last case append the negative of the unpaired vector.
+Its rounded products with the other columns are in $[-2,2]$
+apart from the pairing just created. Thus the enlarged list still
+satisfies \eqref{test} with the required off-diagonal bound on
+$H$. From now on $n=4320$, all columns are paired in $H$, and
+\eqref{pairedcount} gives
+\begin{equation}\label{energy}
+ E\le9.51\eps,\qquad \sqrt E<0.0098.
+\end{equation}
+The actual vectors need not yet occur in opposite pairs.
+\begin{lemma}\label{direction}
+For any unit direction $e$ there is some $i$ with
+$|e\cdot v_i|>0.9$. Also $VV^\top\succeq 0.24 n I$.
+\end{lemma}
+\begin{proof}
+For $p(t)=(4t^2-0.81)(4t^2-0.1)^2$, the constant in \eqref{mean}
+is $997/30000$ and the factor multiplying $\sqrt E$ is less
+than $1.06$. Thus at least one summand is positive.
+For $p(t)=4t^2$ the constant is $1/4$ and the factor is
+$(15/4)/\sqrt{a_2}<0.46$. This gives the second claim as
+$|v_i|\ge2$.
+\end{proof}
+\section{Short sums in the rounded form}
+Write $e_i$ for the coordinate vectors in $\R^n$. For integer
+vectors $c,d$ set
+\[
+  L(c)=\sum_i |c_i|,\quad [c,d]=c^\top H d,\quad
+  q(c)=[c,c],\quad w(c)=Vc .
+\]
+Thus $L$ bounds the number of signed letters, and $q$ is even.
+Although we do not yet know the signature of $H$, we have
+\begin{equation}\label{err}
+   |[c,d]-w(c)\cdot w(d)|\le \eps L(c)L(d).
+\end{equation}
+In particular if $L(c)\le50$, then $q(c)\ge0$. If it is zero
+then $|w(c)|\le0.16$, so $|[c,e_i]|<1$ for every $i$ and
+$Hc=0$ by integrality.
+
+\begin{lemma}\label{reduce}
+If $L(c)\le24$ and $q(c)\ge4$, some signed letter $d=\pm e_i$
+satisfies $[c,d]\ge3$.
+\end{lemma}
+\begin{proof}
+Put $w=w(c)$. For $q(c)\ge6$, \Lem{direction} gives a product
+greater in absolute value than $0.9\sqrt{6-24^2\eps}$, which
+exceeds $2+24\eps$. Use \eqref{err} and integrality.
+
+For $q(c)=4$, suppose instead that every $[c,e_i]$ has absolute
+value at most two. Add $z=2w/|w|$ and $-z$ to the list of normalized
+vectors $x_i$. Each $x_i\cdot z$ differs from $[e_i,c]$ by
+less than $0.0018$. Indeed the error before normalization is
+at most $24\eps$ and the new multiplier is $4/(|w||v_i|)$,
+with $||w|^2-4|\le24^2\eps$. The same bound holds with signs
+reversed. On the intervals of radius $0.0018$ about the five integers
+from $-2$ to $2$ we have $|P'|<37$. Every new cross term is
+therefore at most $37\cdot0.0018$. The addition formula applied to this
+list gives
+\[
+ (n+2)^2\le4320(n+2)+9.51\eps n^2+4n\cdot37\cdot0.0018.
+\]
+This is impossible, since $n+2\ge4321$ and
+$9.51\eps n+148\cdot0.0018<1$.
+\end{proof}
+
+\subsection{Sums of squared length two}
+Suppose $q(c)=2$ and $L(c)\le24$. Put $w=w(c)$ and $a=|w|^2$.
+We have $|a-2|\le24^2\eps<0.0058$.
+Let $I_c=\{i:[c,e_i]=2\}$.
+
+\begin{lemma}\label{hits}
+There are at least twenty-four indices in $I_c$.
+\end{lemma}
+\begin{proof}
+
+Each $h_i=[c,e_i]$ is an integer of absolute value at most two by
+Cauchy--Schwarz and \eqref{err}. Also $|h_i-w\cdot x_i|<26\eps$.
+Since the columns of $H$ are paired, the counts of $2$ and $-2$
+are equal. Thus $|I_c|=\sum_i F(h_i)$ with
+\[
+          F(s)=s^2(s^2-1)/24 .
+\]
+Here $|F'|<1.18$ on $[-2.001,2.001]$. Use \eqref{mean} for
+$p(t)=F(2\sqrt a\,t)$ in direction $w/|w|$. Its coefficients are
+\[
+ b_0=(a^2/6-a/4)/24,\qquad
+ b_2=\frac{a(6a-5)}{32},\qquad b_4=\frac{17a^2}{36}.
+\]
+Thus $b_0\ge1/144-0.018\cdot0.0058$ and the factor multiplying
+$\sqrt E$ is less than $0.092$ for $|a-2|\le0.0058$.
+It follows that
+\[
+ |I_c|\ge n\left(\frac1{144}-0.018\cdot0.0058
+       -0.092\cdot0.0098-1.18\cdot26\eps\right)>24 .
+\]
+\end{proof}
+
+\begin{lemma}\label{root}
+For every $c$ with $L(c)\le24$ and $q(c)=2$, its image modulo
+$\ker H$ is the midpoint of the images of two distinct $e_i$,
+$i\in I_c$.
+\end{lemma}
+\begin{proof}
+Choose twenty-four indices from $I_c$. If some two have
+$H_{ij}\le0$, then $q(e_i+e_j-2c)=2H_{ij}\le0$.
+This sum has length at most 50, so the observation after
+\eqref{err} gives $H(e_i+e_j-2c)=0$, as required.
+
+Otherwise $H_{ij}\in\{1,2\}$ between distinct selected indices.
+Project their actual vectors $v_i$ to $w^\perp$ and let $G$ be
+the Gram matrix of these projections. Then
+\[
+  \abs{G_{ij}-(H_{ij}-2)}<\delta=0.007 .
+\]
+Indeed $G_{ij}=v_i\cdot v_j-(v_i\cdot w)(v_j\cdot w)/a$,
+and $|v_i\cdot w-2|\le24\eps$, $|a-2|<0.0058$.
+Thus the diagonal is within $\delta$ of two and each
+off-diagonal entry $t$ satisfies
+$t^2\le-t+\delta(1+\delta)$, since $-1-\delta\le t\le\delta$.
+By rank at most fifteen and nonnegativity of the sum of all
+entries,
+\[
+ \frac{24^2(2-\delta)^2}{15}
+ \le\Tr(G^2)
+ \le24\big((2+\delta)^2+2+\delta+23\delta(1+\delta)\big).
+\]
+The left side exceeds 152 and the right side is below 149.
+This proves the lemma.
+\end{proof}
+
+\clearpage\section{Balancing a functional}
+We now prove the rank assertion of Theorem~\ref{main}. Put
+\[
+           B=(VV^\top)^{-1}VH .
+\]
+This choice makes the rows of $B$ belong to the row space of $H$.
+By \Lem{direction}, for every column $B_i$ we have
+\[
+ |B_i-v_i|\le \frac{\eps\sqrt n}{\sqrt{0.24 n}}<3\eps.
+\]
+Also $\|H-V^\top V\|_{\op}\le n\eps$, so $H$ has at least
+sixteen positive eigenvalues.
+
+Suppose $\operatorname{rank} H>16$. Take a row in $\row H$
+outside $\row B$. Subtract its best approximation in $\row B$
+in the maximum norm, which exists in finite dimension. Divide
+the residual by its maximum norm and call this linear functional
+$f$. Thus $f$ vanishes on $\ker H$, $|f(e_i)|\le1$, and no
+subtraction from $\row B$ can lower the maximum norm.
+
+Among the signed letters $d=\pm e_i$ with $f(d)=1$, the images
+$Bd$ contain zero in their convex hull. Otherwise some linear
+functional is strictly positive on all those images. Subtracting
+a sufficiently small positive multiple of its composition with
+$B$ decreases every active absolute value, a contradiction.
+By Carath\'eodory's theorem we have signed letters $d_j$ and
+positive real numbers $p_j$, $1\le j\le k\le17$, with
+\[
+ f(d_j)=1,\qquad \sum_j p_j=1,\qquad \sum_j p_j Bd_j=0.
+\]
+Consequently $|\sum_j p_j Vd_j|\le3\eps$.
+
+
+Round each $11p_j$ independently to one of the two neighboring
+integers with its mean unchanged, calling the result $N_j$.
+For $c=\sum_j N_jd_j$ we have $L(c)=f(c)=\sum_j N_j$ since
+$f(d_j)=1$. By independence,
+\begin{align*}
+ \EE f(c)&=11,\qquad \EE(f(c)-11)^2=\sum_j\operatorname{Var}N_j,\\
+ \EE q(c)&=121\sum_{j,l}p_jp_l[d_j,d_l]+4\sum_j\operatorname{Var}N_j,\\
+ \EE\big(q(c)+(f(c)-11)^2\big)
+   &\le121(9\eps^2+\eps)+5\cdot17/4<22 .
+\end{align*}
+This uses \eqref{err} on pairs of letters and variances at most
+$1/4$. Thus some choice gives
+\[
+                  q(c)+(f(c)-11)^2<2f(c).
+\]
+In particular
+\begin{equation}\label{obstruct}
+                      f(c)>q(c)/2,\qquad L(c)+q(c)/2<24 ,
+\end{equation}
+since $2t-(t-11)^2/2\le24$ for all $t$. Initially $L(c)$
+is below $11+17=28$, so $q(c)$ is nonnegative.
+
+While $q(c)\ge4$ use \Lem{reduce} to replace $c$ by $c-d$.
+The squared length decreases by at least two, the value of $f$
+drops by at most one, and $L$ increases by at most one.
+Both strict inequalities \eqref{obstruct} persist. All vectors
+encountered have $L$ at most 24, by induction using
+nonnegativity of $q$ on words of length through 50.
+At zero squared length we would have $Hc=0$, so $f(c)=0$.
+At squared length two, \Lem{root} gives $f(c)\le1$. This excludes
+both ways the process can terminate, a contradiction.
+
+We conclude that $H$ has rank sixteen and its sixteen nonzero
+eigenvalues are positive. Write $H=Y^\top Y$ with $Y$ having sixteen rows.
+The columns have length two with pairwise distances at least two
+by the diagonal and off-diagonal bounds on $H$.
+
+\section{Displacements and completion}
+
+For the full rounded list the sum bound for $P$ is exact.
+All terms with $|H_{ij}|\le2$ vanish and every row has one
+opposite, so all even harmonic means through degree six vanish.
+Antipodality supplies the odd means, giving a spherical
+$7$-design. This also proves completion when the list was
+enlarged.
+
+For the displacement estimate, the rank proof and \Lem{direction}
+give
+$\lambda_{\min}(YY^\top)\ge (0.24-\eps)n$. Set
+$T=VY^\top(YY^\top)^{-1}$ and $M=V^\top V-H$. Then
+\[
+ T^\top V-Y=(YY^\top)^{-1}YM,\qquad
+ T^\top T-I=(YY^\top)^{-1}YMY^\top(YY^\top)^{-1}.
+\]
+Thus every column of $T^\top V-Y$ has norm at most
+$\eps/\sqrt{0.24-\eps}$ and
+$\|T^\top T-I\|_{\op}\le\eps/(0.24-\eps)$. In the polar
+decomposition $T=U(T^\top T)^{1/2}$ the orthogonal factor
+satisfies $\|T-U\|_{\op}<2.09\eps$ by taking square roots of
+the eigenvalue bounds. Therefore
+\[
+   |v_i-UYe_i|
+   \le 2.09\eps\sqrt{4+\eps}+\eps/\sqrt{0.24-\eps}<7\eps .
+\]
+This proves Theorem~\ref{main}.
+
+\section{An untested neighbor}\label{othersec}
+The next conclusion concerns arbitrary other sites of the original
+packing. There is no test of their inner products.
+
+\begin{cor}\label{extra}
+Under Theorem~\ref{main}, if $n=4320$, any other site different
+from the origin has distance greater than $2.07$ from it.
+If $n=4319$, let $s$ be the missing vector in the positioned
+completion. There is at most one other site $w$ different from
+the origin with $d=|w|\le2.04$, and it satisfies
+\[
+                        |w-s|\le4(d-2)+40\eps .
+\]
+In particular for exact input any additional contact must be
+the missing one.
+\end{cor}
+
+We use the following facts about a full rounded star $S$.
+For any $s\in S$, the set of contacts $y$ with $y\cdot s=2$
+has size 280. For uniform $y$ in this set and any unit
+$u\perp s$, the first three moments of $u\cdot y$ are
+$0,1/5,0$. Indeed on the products $y\cdot s$ other than the
+two extremes $\pm4$ the indicator of two is
+\[
+                   t(t+2)(t^2-1)/24 .
+\]
+Summing by the design property and correcting at the extremes
+gives 280. Multiplying by $(u\cdot y)^j$ for $j=1,2,3$ gives
+a polynomial of degree at most seven which vanishes at those
+extremes. By rotational invariance the moments are independent
+of $u$, the odd ones vanish, and the second is $3/15$ since
+$|y-s/2|^2=3$. In particular some $u\cdot y\ge1/\sqrt5$.
+For $b=1/\sqrt5$ the average of $(u\cdot y-b)(u\cdot y+b)^2$
+is zero, and not all values of $u\cdot y$ can equal $-b$.
+
+\begin{proof}[Proof of Corollary~\ref{extra}]
+Write $e=w/d$. By separation and Theorem~\ref{main},
+$e\cdot y_i\le d/2+8\eps$ for every tested site.
+On the full design the mean of a polynomial in $t=e\cdot y$
+uses second, fourth and sixth moments $1/4,1/6,1/6$. In particular
+the sum of $(t^2-1.037^2)(t^2-1/8)^2$ is positive. Thus at
+$n=4320$ some $t>1.037$ by antipodality, proving the first claim.
+
+Assume $n=4319$ and $d\le2.04$. Then
+$(d/2+8\eps)^2<1.041$. The sum of
+$(t^2-1.041)(t^2-0.12)^2$ is greater than 18. Only the line
+$\{\pm s\}$ can contribute positively. Its contribution would
+be below 17 if $(e\cdot s)^2\le2.5$. Since $-s$ is tested,
+$c=e\cdot s/2>0.79$.
+
+Write $h=\sqrt{1-c^2}$ and $\delta=(d-2)/2+8\eps\le0.02008$.
+The 280 neighbors of $s$ are tested. Applying the moment
+observation in the perpendicular direction of $e$ gives
+\[
+  1+\delta\ge c+h/\sqrt5,\qquad
+  h\left(1/\sqrt5-\sqrt{(1-c)/(1+c)}\right)\le\delta .
+\]
+These inequalities hold also for $h=0$. Starting at $c>0.79$
+gives $h<0.194$ and $c>0.98$. Repeating gives $h<0.058$
+and $c>0.998$. Using $h/(1+c)<0.058/1.998$ for the square
+root now gives $h\le2.4\delta$.
+Thus $|e-s/2|=h\sqrt{2/(1+c)}\le2.41\delta$.
+The triangle inequality gives the asserted bound. It permits
+at most one site by separation. The exact case follows by
+letting $\eps$ decrease to zero, or using the same inequalities
+with zero error.
+\end{proof}
+
+\paragraph{Scope.}
+The balancing step uses only the entries of the selected Gram
+matrix and the Euclidean dimension. There is no assumption that
+the integer sums used in the proof are sites in the packing.
+The theorem gives a concrete test at a single site. It does not
+by itself identify different stars on overlaps or give a lower
+bound on how often the test holds.
+
+\paragraph{Verification.}
+The companion script \texttt{check.py} verifies the polynomial
+coefficients and numerical inequalities with rational arithmetic.
+The logical arguments require separate review.
+
+\begin{thebibliography}{2}
+\bibitem{stars} \emph{Integral kissing configurations in dimension
+sixteen}. Research draft, \href{https://github.com/JUrban/sp2/blob/research/solo16/followup/solo16/stars/stars.pdf}{companion paper and checks}.
+\bibitem{partners} \emph{Nearly opposite partners in dimension sixteen}.
+Research draft, \href{https://github.com/JUrban/sp2/blob/research/solo16/followup/solo16/annulus/partners/partners.pdf}{companion paper and checks}.
+\end{thebibliography}
+\end{document}

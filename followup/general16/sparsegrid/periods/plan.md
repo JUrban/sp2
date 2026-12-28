@@ -1,0 +1,11 @@
+# Intermediate period cells
+
+28 December, 07:14 UTC. [The starting group](../README.md) is $G/2L$, where $G=L^*$ and $L$ is Barnes–Wall of minimum length two. The [end group](../four/README.md) is $G/4G$. At one end a signed function is sharp. At the other there is a gap which requires more than a two-point linear program.
+
+* Group the periods $4G\subseteq H\subseteq2L$ by their annihilator in $L/4L$ with character $i^{x\cdot y}$. This annihilator contains $2G/4L$. Modulo the latter it is a subspace $J$ of $L/2G$ of dimension $k$, and the cell size is $2^{24+k}$.
+* On $L/2G$ the quadratic form $|y|^2/2\bmod 2$ is well defined. A first observation is that every extra negative value for the original signed function with the odd term spread uniformly lies over a nonzero singular class. If there are no such classes, use the same test. If there is a singular class, allow negative values also on some translates of the short shells by elements of $2L/H$. Numerically this helps already at $k=1$.
+* Generate subspace orbits with the five automorphisms in the [fourth-period test](../four/check.py). On each representative take a few stabilizing words. Split the Fourier linear program using their action, solving first on the low bits and then on the high bits. A missed orbit or numerical tolerance must have no bearing on the final bound.
+* Numerical results so far at dimensions one and two of $J$ are consistent with sharpness in every case. At dimension three the totally singular type gives about 253.697 with target 256. At dimension four more types fail. Find the maximal positive and minimal negative cases under subspace inclusion. A positive test descends to subspaces by periodization and a negative conclusion about the method passes up to superspaces.
+* For exact verification, decompose both groups by their low bits, and use direct integer Walsh transforms on the high bits. Seek simple files of representative coefficients. In particular any claim about failure of a method needs the other side of the linear program. It would be interesting to know the first geometry of a cell where the signs alone fail.
+
+These are two-point tests only. No test below 256 supplies a larger packing.

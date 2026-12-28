@@ -2,15 +2,17 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 04:18 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 04:48 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 The [relative displacement theorem](roots/roots.pdf) needs labels, and the [perturbation theorem](korn/korn.pdf) needs a correspondence with the contacts of a model. The [four-step grid](quarter/quarter.pdf) needs fewer labels but still a discretization. In the next stage return to arbitrary center measures. Keep track of which statements require the statistics of actual point configurations. Two-point positivity alone has a known gap. Test new inequalities first on the extremal examples, sparse finite configurations and the numerical optimizers of weaker bounds.
 
-**Fourier project.** The [gap theorem](gap/gap.pdf) answers the latest question. Next try to [bound the size of the lattice list](uniform/plan.md), and check which finite feasibility tests are possible. Then return to paying for energy in the remaining intervals. One idea is to interpolate between physical and Fourier exclusions using a combination of the two modular kernels. Check the rates of decay before using any asymptotic sign condition.
+**Fourier project.** The [gap theorem](gap/gap.pdf) answers the latest question. The [uniformity theorem](uniform/uniform.pdf) now gives a bounded list and an exact decision procedure. Return to paying for energy in the remaining intervals. One idea is to interpolate between physical and Fourier exclusions using a combination of the two modular kernels. Check the rates of decay before using any asymptotic sign condition.
 
 **Geometry project.** Try to lower the cost of the missing labeling step by recovering coordinates from contact patterns or by an inequality that does not require the labels. For arbitrary packings also seek an improvement to the four-point bound by detecting unrealizable stars. A different direction is an isolated result for an unrestricted number of translates of some family of period lattices.
+
+**Grid project.** The [34-word example](slice/README.md) blocks a proposed proof by slicing. Can the short triples in the full grid pay for the defect in the [finite Fourier bound](quarter/quarter.pdf)? Start with even parity and no pairs at squared grid distance ten. Watch whether excluding these severely affects the relaxation. If the effect is tiny, a larger semidefinite program of the same kind may have low priority.
 
 ### What power can we get from the signed Fourier identity?
 

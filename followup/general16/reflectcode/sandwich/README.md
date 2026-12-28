@@ -21,3 +21,22 @@ cmp checks.txt produced.txt
 ~~~
 
 The data file is an external input. SHA-256 digest of the bzip2 file used here is `a68eeeb9b9dced1c7c257ebd596311163c54070e46d51b0abf84dfff563035e0`.
+## Checking coverage and repeating the test with punctured codes
+
+The [class check](classes.cc) verifies pairwise inequivalence. In conjunction with the published count of 2165 this checks coverage of the downloaded list. It uses only inequalities of invariants, so equal signatures of inequivalent objects could only make the check harder. The [run](classes.log) resolves six last pairs by marking the coordinate pairs in turn. Use a stack limit of at least 2 MiB.
+
+~~~sh
+g++ -std=c++17 -O3 classes.cc -o classes
+bzip2 -dc ext.bz2 | ./classes
+~~~
+
+The [second test](punctured.cc) uses all 5983 length-15 representatives from the same database. It searches afresh by Walsh transformation and uses none of the parity checks above. It finds four-dimensional spaces of constant nonzero weight eight between the characters taking maximum value and the span of the Fourier support. These inclusions are dual to the required ones. This run is additional validation. The coverage check uses the extended codes.
+
+~~~sh
+curl -fLSs https://pottonen.kapsi.fi/codes/15-2048-3.txt.bz2 -o perf.bz2
+sha256sum perf.bz2
+g++ -std=c++17 -O3 punctured.cc -o punctured
+bzip2 -dc perf.bz2 | ./punctured
+~~~
+
+[Second log with file digest](punctured.log). All scripts assume the file order and normalization at the cited source. The only external classification result required for the first route is the number of equivalence classes. No part of the proof assumes that a hash distinguishes unequal objects.

@@ -1,4 +1,6 @@
-# Two remaining cases in binary rank five
+# Reduction in binary rank five
+
+**Update.** The [two added translates theorem](../twoextra/README.md) resolves the second case below, with no restriction on the metric. Only the six-point affine basis with every four-set occurring as a short label remains. The [even ambient case](../primal/README.md) is solved for both.
 
 [Five-translate paper](../five.pdf) · [Enumeration](cases.py) · [Output](cases.log)
 

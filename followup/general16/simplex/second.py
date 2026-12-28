@@ -72,11 +72,12 @@ def walk(k, r, counts, A, B, C, D):
             if 17 * D - max(0, x, -y) ** 2 < target[0] or 17 * C - max(x * x, y * y) > target[1]:
                 continue
             a, b = optimum(counts, x, y)
-            assert b < target[0] or a > target[1], (counts, x, y, a, b)
+            if b >= target[0] and a <= target[1]:
+                left.append((counts, l, h))
             cases += 1
         return
     l, h = boxes[k]
-    for n in range(r if k == 8 else (2 if k == 0 else 0), r + 1):
+    for n in range(r if k + 1 == len(boxes) else (2 if k == 0 else 0), r + 1):
         walk(
             k + 1,
             r - n,
@@ -88,9 +89,21 @@ def walk(k, r, counts, A, B, C, D):
         )
 
 
-if __name__ == "__main__":
+def run():
+    global tests, live, cases, left
+    left = []
     tests = live = cases = 0
     walk(0, 16, [], 0, 0, 0, 0)
-    assert tests == comb(22, 14)
+    assert tests == comb(len(boxes) + 13, 14)
     print("Multisets", tests, "sum intersections", live, "exact extrema", cases)
-    print("PASS scalar exclusion")
+    print("Rows left", left)
+    return left
+
+
+if __name__ == "__main__":
+    assert run() == []
+    low = (10000, 10041, 15600) + low[2:]
+    high = (10008, 10049) + high[1:]
+    boxes = [(20000 - b, 20002 - a) for a, b in zip(low, high)]
+    assert run() == [([2, 0, 8, 3, 3, 0, 0, 0, 0, 0], 24992, 25008)]
+    print("PASS both interval systems")

@@ -92,3 +92,10 @@ assert (P, Q1, Q2) == (117, 211, 580)
 C = (Q1 * P**2 + Q2 * P) * Q(1, 2)
 assert C < Q(1478120)
 print("Incidence coefficient", C)
+# Six points in the remaining pattern cannot all meet the same two vertices.
+beta = T / 3 * (1 - h) + (T - dx - e) / 3 - T / 9 * (3 + 4 * e)
+a = 1 + e - Q(5, 12) - Q(2, 3) * (1 - h) + (3 + 4 * e) / 9
+upper = 1 + e + T + dx - Q("2.4992")
+assert upper < Q(".626") < 2 * beta
+assert (2 * beta - Q(".626")) ** 2 > 4 * a * radius(2)
+print("Six-point comparison passed")

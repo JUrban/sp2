@@ -1,6 +1,4 @@
-"""No point from the extra family can have all seventeen distances in the bands.
-Billions of possible ordered choices collapse to 319770 multisets and nine tests.
-"""
+"""Exclude all rows in the nine bands, classify surviving rows in ten bands."""
 
 from itertools import combinations_with_replacement
 from math import comb
@@ -23,9 +21,16 @@ bands = [
     (30992, 31208),
     (36792, 40008),
 ]
-t = [(20000 - b, 20002 - a) for a, b in bands]
+wide = bands[:1] + [(10041, 10049), (15600, 16108)] + bands[2:]
+
+
+def initialize(current):
+    global t, totals
+    t = [(20000 - b, 20002 - a) for a, b in current]
+    totals = [(8 * (31250 - b - 10), 8 * (31250 - a + 10)) for a, b in current]
+
+
 energy = (19977 * scale, 20023 * scale)
-totals = [(8 * (31250 - b - 10), 8 * (31250 - a + 10)) for a, b in bands]
 
 
 def exclude(row, L, H):
@@ -47,7 +52,9 @@ def exclude(row, L, H):
     return False
 
 
-def run():
+def run(current):
+    initialize(current)
+    left = []
     tested = live = cases = 0
     bounds = [(l, h, max(0, l, -h) ** 2, max(l * l, h * h)) for l, h in t]
     for v in combinations_with_replacement(range(len(t)), 14):
@@ -60,17 +67,23 @@ def run():
         ):
             continue
         live += 1
-        for u, w in totals:
+        for j, (u, w) in enumerate(totals):
             L = max(l, u)
             H = min(h, w)
             if L > H:
                 continue
             cases += 1
-            assert exclude(row, L, H), (row, L, H)
-    assert tested == comb(22, 8)
+            if not exclude(row, L, H):
+                left.append((row, current[j]))
+    assert tested == comb(len(current) + 13, 14)
+    expected = (
+        [((0, 0) + (2,) * 8 + (3,) * 3 + (4,) * 3, (24992, 25008))] if current == wide else []
+    )
+    assert left == expected, left
     print("Multisets", tested, "coarse survivors", live, "interval pairs tested", cases)
-    print("PASS scalar exclusion")
+    print("PASS. Rows left", left)
 
 
 if __name__ == "__main__":
-    run()
+    run(bands)
+    run(wide)

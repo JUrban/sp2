@@ -14,6 +14,7 @@ def main():
     parser.add_argument("--low")
     parser.add_argument("--tau", default="0.28")
     parser.add_argument("--digits", type=int, default=19)
+    parser.add_argument("--trim-axial", action="store_true", help="clip final axial entries at zero")
     args = parser.parse_args()
     with np.load(args.pilot) as z:
         hi = str(float(z["beta"]))
@@ -47,6 +48,9 @@ def main():
             prices=rnd(z["a"]),
             grams=gram,
         )
+        if args.trim_axial:
+            for a in doc["axial"]:
+                a[-1] = min(a[-1], 0)
         print("Numerical objective", z["val"], "from", args.pilot.name)
     args.out.write_text(json.dumps(doc, separators=(",", ":")) + "\n")
 

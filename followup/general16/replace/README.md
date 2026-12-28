@@ -10,6 +10,8 @@ In the terminology of [Fejes Tóth, Kuperberg and Kuperberg](https://arxiv.org/a
 * Pages 3–5 explain why the same calculation works simultaneously for the lattice and nonlattice cases. At a vacancy use its frame of 32 nearest neighbors. Conditioning the contact moments at one of these neighbors gives all the needed moments of the 3840 sites at squared distance four from the vacancy.
 * The single-site lower bound on page 6 discontinuously loses a positive weight at exact tangency. All endpoints are included in the verification. Pages 7 and 8 give the rational data. The positive definite kernel is a sum of eleven matrix multiples of spherical averages.
 
+[Arbitrarily many changes](edge/README.md) require at least 100.35 touching pairs of deleted balls per genuine insertion. This yields the sharp bound when the deleted sites have at most 200.7 deleted neighbors on average. A variant allows displacement of the retained sites by 0.001 with a maximum degree of 200 among the missing sites.
+
 ## Reproduction
 
 Run in this directory with Python 3.10 or later and assertions enabled. Both [coefficient files](data.txt) and [projection intervals](moments.txt) are read as integers. The first four programs need only the standard library.

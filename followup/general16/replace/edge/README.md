@@ -29,7 +29,7 @@ An independent [audit.py](audit.py) uses python-flint, checks all three inputs, 
 python audit.py | diff - audit.log
 ~~~
 
-To regenerate the two projection tables with SciPy, use one BLAS thread and run the following. Numerical search is optional.
+The optional [semidefinite search](search/README.md) regenerates the pair of systems from numerical input matrices. To regenerate the two projection tables with SciPy, use one BLAS thread and run the following. Numerical search is optional.
 
 ~~~sh
 python project_edge.py --find | diff - moments.txt

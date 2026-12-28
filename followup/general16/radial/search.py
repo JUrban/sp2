@@ -68,6 +68,14 @@ class L:
                 * np.maximum(0, (1 - x * a[b + "f"])) ** int(a[b + "m"])
                 * np.sum(v * (v @ C), axis=1)
             )
+        if "gamma" in a:
+            p += (
+                round(1.0e15 * float(a["gamma"]))
+                * 1.0e-15
+                * 540**2
+                * (1 - x)
+                * np.maximum(0, 1 - ((r - 1) / 0.0045) ** 6)
+            )
         return p
 
     def row(self, j, x):
@@ -125,6 +133,9 @@ class L:
                 return self.row(j, t) @ self.u
 
             p, w = peaks(x, f)
+            if j == 3 and "gamma" in self.a:
+                close, residual = peaks(np.linspace(16, 16 * 1.0045, 601), f)
+                p, w = np.r_[p, close], np.r_[w, residual]
             i = (p >= min(x)) & (p <= max(x))
             out.append((p[i], w[i]))
         return out

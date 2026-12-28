@@ -102,7 +102,15 @@ def run(filename):
     tail = Q(16**109, factorial(109)) / (1 - Q(16, 110))
     if T > 2 or not 1 < cut < T:
         raise ArithmeticError("domain")
-    for l, r, j in [(1, cut, E), (cut, T, D)]:
+    tests = [(1, cut, E), (cut, T, D)]
+    if "diamond" in doc:
+        point = Q("2009/2000")
+        if not point < cut or not 1 <= doc["diamond"] <= 10**9:
+            raise ArithmeticError("overlap price")
+        C = Q(291600, 10**15) * doc["unit"] * doc["diamond"]
+        boost = w * C * (1 - (Q(2000, 9) * (x - 1)) ** 6)
+        tests[0:1] = [(1, point, E + boost), (point, cut, E)]
+    for l, r, j in tests:
         check(-H - series * j, l, r)
         check(-H - (series + tail) * j, l, r)
     if filename == "finite.json":

@@ -95,7 +95,18 @@ def tests(z, doc, ceiling=claim):
     D2 = (1 - w) * (1 - f * w) ** a["m"] * quad(C, vec(w, len(C)))
     # c exp(-8r) is bounded between c times the two consecutive sums, in either order.
     terms = [Q((-8) ** i, factorial(i)) for i in range(135)]
-    for lo, hi, d in [(1, mark, D + D2), (mark, T, D)]:
+    segs = [(1, mark, D + D2), (mark, T, D)]
+    if "diamond" in doc:
+        cut = Q(2009, 2000)
+        need(cut < mark and 0 < doc["diamond"] <= 10**9)
+        add = (
+            Q(doc["diamond"] * doc["unit"], 10**15)
+            * 540**2
+            * (1 - w)
+            * (1 - ((x - 1) / (cut - 1)) ** 6)
+        )
+        segs[0:1] = [(1, cut, D + D2 + add), (cut, mark, D + D2)]
+    for lo, hi, d in segs:
         print("Diagonal", lo, hi, *[segment(-d - H * P(t), lo, hi) for t in (terms, terms[:-1])])
     print("PASS  density <", ceiling)
     return q, ratio

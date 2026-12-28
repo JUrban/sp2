@@ -16,7 +16,7 @@ Use the [unrestricted criterion](../../solo16/universal/criterion.md) with $T=1.
 \]
 Its nonnegative sum only uses the angular inequality for the weighted neighbor sets. The trace bound is a separate estimate for the long-edge shares. See the [earlier verification notes](../diamond/verification.md) for how to include both the overlap term and the credit on a long edge.
 
-The input has SHA-256 digest `ba07ac43c276592e10e68488bf7d3be4d57804e5d9e3eb15b863a5ec2ca5caa7`. The [interval check](verify.log) passed. The local upper bound before radial comparison is 0.022428498842159. The separate integer replay is in progress. These are research drafts awaiting external review.
+The input has SHA-256 digest `ba07ac43c276592e10e68488bf7d3be4d57804e5d9e3eb15b863a5ec2ca5caa7`. The [interval check](verify.log) passed. The local upper bound before radial comparison is 0.022428498842159. The [separate integer replay](crosscheck.log) also passed. These are research drafts awaiting external review.
 
 The two replacements from the [radial comparison](../radial/README.md) passed their [rational sign tests](checkrad.log) and [independent ball arithmetic](cross.log). A nonzero share still requires $d<4+2e$ since $E\le e$. The second replacement uses the [finite volume argument](../volume/README.md).
 

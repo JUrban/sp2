@@ -4,7 +4,7 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
-**[An unrestricted bound of 0.022428418940864](overlap/README.md)** · Combining the cubic trace and the four-point correction. Primary proof and both radial checks passed. The volume bound at radius $\sqrt3$ is greater than 10.4925051518822 per center.
+**[An unrestricted bound of 0.022428418940864](overlap/README.md)** · Combining the cubic trace and the four-point correction. The primary proof, [separate integer check](overlap/crosscheck.log) and both radial checks passed. The volume bound at radius $\sqrt3$ is greater than 10.4925051518822 per center.
 
 **[Thirty shared contacts near a right angle](orbit/orbit.pdf)** · [Bands, proof and checks](orbit/README.md). Two families of thirty at one vertex require a squared distance outside nine specified bands. The counting inequalities allow exceptions and small perturbations.
 

@@ -4,7 +4,9 @@ import numpy as np
 from scipy.optimize import linprog
 from weight import check, TOP, SCALE, Q, P, segments, bounds, UNIT, at
 from math import floor
-import sys
+
+MINIMUM = 0.9802
+PENALTIES = (250, 1000, 4000, 16000, 64000)
 
 
 def fit(who, l, r):
@@ -62,10 +64,10 @@ def fit(who, l, r):
     )
     if not res.success:
         raise RuntimeError(res.message)
-    if -res.fun < 0.9802:
+    if -res.fun < MINIMUM:
         return
     q = [floor(x * UNIT) for x in res.x[:-1]]
-    for penalty in [250, 1000, 4000, 16000, 64000]:
+    for penalty in PENALTIES:
         p = q.copy()
         p[0] -= penalty
         if who == "V":

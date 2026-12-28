@@ -104,7 +104,7 @@ def main():
     for typ in ("B", "V"):
         t = 0
         count = total = 0
-        low = 2 * UNIT
+        low = 2 * max(UNIT, L)
         for row in (ROOT / "moments.txt").read_text().splitlines():
             if row.split()[0] != typ:
                 continue

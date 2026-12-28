@@ -2,13 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 03:46 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 04:18 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 The [relative displacement theorem](roots/roots.pdf) needs labels, and the [perturbation theorem](korn/korn.pdf) needs a correspondence with the contacts of a model. The [four-step grid](quarter/quarter.pdf) needs fewer labels but still a discretization. In the next stage return to arbitrary center measures. Keep track of which statements require the statistics of actual point configurations. Two-point positivity alone has a known gap. Test new inequalities first on the extremal examples, sparse finite configurations and the numerical optimizers of weaker bounds.
 
-**Fourier project.** The [alternating interval proof](intervals/intervals.pdf) and [time interpolation paper](chirp/chirp.pdf) have resolved both questions from the last review. The next issue is how to pay for energy in the remaining intervals. One idea is to interpolate between physical and Fourier exclusions using a combination of the two modular kernels. Check the rates of decay before using any asymptotic sign condition. A second question is whether a high frequency condition alone forces periodic or arithmetic structure without assuming signs elsewhere. The amplitude identity would still provide large ordinary Fourier means. The step from there to finite rational grids needs a replacement.
+**Fourier project.** The [gap theorem](gap/gap.pdf) answers the latest question. Next try to [bound the size of the lattice list](uniform/plan.md), and check which finite feasibility tests are possible. Then return to paying for energy in the remaining intervals. One idea is to interpolate between physical and Fourier exclusions using a combination of the two modular kernels. Check the rates of decay before using any asymptotic sign condition.
 
 **Geometry project.** Try to lower the cost of the missing labeling step by recovering coordinates from contact patterns or by an inequality that does not require the labels. For arbitrary packings also seek an improvement to the four-point bound by detecting unrealizable stars. A different direction is an isolated result for an unrestricted number of translates of some family of period lattices.
 
@@ -44,7 +44,7 @@ The [relative displacement theorem](roots/roots.pdf) needs labels, and the [pert
 
 **Starting point.** [The current criterion](../solo16/universal/criterion.md) keeps positive angular sums on whole stars and bounds positive payments for long edges by common-neighbor counts. The radial reoptimization is cheap once the local data pass. The largest numerical gap is geometric. The hypotheses do not enforce that independently extremal projected stars coexist.
 
-**Progress at 03:46.** The [affine dependence estimate](rank/criterion.md) uses all the dependencies in a projected group of points. A new complete fit is in verification. Next vary the weight that penalizes radial excesses. The old weight was fixed at a narrow width, even for distant pairs with very small possible counts.
+**Progress at 04:18.** The [affine dependence estimate](rank/criterion.md) uses all the dependencies in a projected group of points. It yields an [improved bound](rank/README.md). The variable width [linear taper](varying/criterion.md) has an improved numerical fit under verification. The next step is to identify constraints separating the new approximate optimizer, in particular on simultaneous angular and radial statistics about pairs of points.
 
 **Other tests.** Compare an optimized sampled dual solution with necessary properties of a realizable point pattern. An extra inequality is most promising when it demonstrably separates that dual solution. Try radial and angular dependence in projected kernels, then statistics of oriented edges. Require a favorable result after optimizing on the new sampled constraints and searching for violations away from the sample. Perform the expensive arithmetic certification after those tests.
 

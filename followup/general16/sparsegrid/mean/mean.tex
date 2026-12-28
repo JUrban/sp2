@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Packing on the reciprocal Barnes-Wall grid without period assumptions},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}GRID OCCUPATION}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\kk}{\F_2}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\ih}{\mathrm i}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Packing on the reciprocal Barnes--Wall grid\\[2pt]
+without period assumptions}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 28 December 2026}
+\end{center}
+\begin{abstract}
+Let $G$ be the reciprocal of the Barnes--Wall lattice $L$ of
+minimum length two. For arbitrary choices of centers from $G$
+with mutual distances at least two we bound the upper density
+by $1.109107$ times that of $L$. This improves on the limit
+of absolutely summable two-point Fourier tests on this grid.
+We apply 551 integer squares to translated three-point
+probabilities and a variance inequality at a vacant site.
+Two implementations verify the integer calculation.
+\end{abstract}
+
+\section{Result and scope}
+
+Write $D_{16}$ for the lattice of integer vectors of even sum.
+With coordinates indexed by $\kk^4$, use the grid
+\[
+ G=\bigcup_{c\in C}(D_{16}+c/2)
+\]
+where $C$ consists of the 32 binary affine functions represented
+with entries zero and one. Then $G$ has covolume $1/16$, has
+integral squared lengths and its dual $L$ is Barnes--Wall of
+minimum length two. We use $L\subset G$. For elementary checks
+see \cite[Section 1]{torus}.
+
+\begin{theorem}\label{main}
+Suppose $A\subseteq G$ has minimum distance at least two. The
+upper density of the packing of unit balls about $A$ is at most
+\[
+        R\frac{\pi^8}{16\cdot8!},\qquad
+  R=\frac{1406561506411201270389824950016}
+          {1268193230933475905483428368911}
+          < 1.109107 .
+\]
+This holds also for the upper density obtained by allowing
+the centers of the sampling balls to vary with their radii.
+\end{theorem}
+
+Taking $A=L$ gives the same expression with $R=1$.
+For comparison, in \cite{four} the periodization of any absolutely
+summable scalar two-point test on $G$ gives an obstruction to
+obtaining a factor below $623/548=1.13686\ldots$ by that method.
+The theorem still leaves a gap to one. The restriction to sites of
+$G$ is important.
+
+The result also applies if every center lies within distance
+$W<(2-\sqrt3)/2$ of the same isometric copy of $G$. Indeed,
+the nearest sites are unique and distinct. Two of them
+at distance less than two would be at distance at most
+$\sqrt3$, contradicting the original separation. Rounding
+changes upper density by zero by bounded displacement and the
+boundary estimate for balls.
+
+\section{The local data}
+
+Let $S_j$ be the vectors of $G$ of squared length $j$. For clarity
+use the order
+\[
+   \sh=S_3\cup S_2,\qquad
+   (n_0,n_1)=(|S_3|,|S_2|)=(61440,4320).
+\]
+The only forbidden nonzero differences in the grid are in $\sh$.
+In $S_2$ we have signed pairs of coordinate vectors and half-signs
+on an affine hyperplane with an even number of minus signs.
+In $S_3$ we have half-signs on a hyperplane with an odd number of
+minus signs and one signed unit entry off it. These descriptions
+follow by inspecting the integral and fractional coordinates.
+In particular $S_2$ generates $G$. Its integral roots generate
+$D_{16}$ and the positive half-hyperplanes give the remaining
+generators.
+
+Let $\rho$ be the upper fraction of occupied sites, defined by
+counts on large balls. The number of grid sites per unit volume
+tends uniformly to 16, by tiling with a bounded fundamental region.
+The desired bound is $256\rho\le R$. We can assume $\rho>0$.
+Average the indicators $\xi_x=\ind_A(x+z)$ over grid sites $z$
+in balls realizing this upper fraction along a subsequence.
+By subsequence extraction take limits of the expectations of
+all finite products. A fixed translation of the sampling site
+only changes a negligible boundary fraction. Thus the limits are
+translation invariant. We may also average over the finite group
+of grid isometries fixing zero generated in Section~\ref{check}.
+This preserves translation invariance and $\EE \xi_x=\rho$.
+Also $\rho\le1/2$ by disjointness for a fixed forbidden difference.
+
+For $x,y,z\in\sh$ put
+\[
+        T(x,y,z)=\frac{\EE\,\xi_x\xi_y\xi_z}{\rho}.
+\]
+These values are in $[0,1]$ and $T(x,x,x)=1$. They vanish if
+distinct arguments differ by a forbidden difference. They are
+unchanged by permutation of the arguments, simultaneous isometry
+from the chosen group, and simultaneous translation whenever all
+three arguments stay in $\sh$. In particular $T(x,x,y)$ is a
+normalized two-point probability.
+
+\section{The inequality}
+
+For $w=(w_0,w_1)$ let $w_x=w_i$ on shell $i$ in the above order.
+Write $Z_w=\sum_{x\in\sh}w_x\xi_x$. When the sampling site is
+occupied we have $Z_w=0$. Hence Cauchy's inequality gives
+\[
+       (1-\rho)\EE Z_w^2\ge(\EE Z_w)^2
+            =\rho^2(n_0w_0+n_1w_1)^2 .
+\]
+All these expectation inequalities follow by taking limits
+of finite averages. Equivalently,
+\begin{equation}\label{var}
+      \sum_{x,y\in\sh}w_xw_y T(x,x,y)
+      \ \ge\ \frac{\rho}{1-\rho}(n_0w_0+n_1w_1)^2.
+\end{equation}
+Take the following two rows as weights.
+\[
+           \begin{pmatrix}
+              -1511861&103210\\
+              9009671775&131977893213
+           \end{pmatrix}
+\]
+The sum of the two squared factors on the right is
+\[
+                   D=1262698850049057150520968115200 .
+\]
+The second row has ratio $w_1/w_0$ about $14.65$. In contrast,
+the pointwise inequality with weights $1,16$ and proposed bound
+512 fails by the examples of \cite{mixed}.
+
+For each fixed $x\in\sh$ and each real row $b$ indexed by $\sh$,
+\begin{equation}\label{sos}
+      \sum_{y,z\in\sh} b_y b_z T(x,y,z)=
+       \frac1\rho\,\EE\left[\xi_x\left(\sum_{y\in\sh}b_y\xi_y\right)^2\right]
+              \ \ge\ 0 .
+\end{equation}
+To the sum of the two left sides of \eqref{var} add 551 expressions
+\eqref{sos} specified by the integer file \code{certificate.txt}.
+Group coefficients of equal $T$ values and drop the forced zeros.
+The verification below gives
+\[
+\begin{array}{lr}
+\text{coefficient at }1&5492050411407645644327084319\\
+\text{sum of positive coefficients elsewhere}&2330473011109318133169392\\\hline
+\text{upper bound }U&5494380884418754962460253711 .
+\end{array}
+\]
+Indeed there are 101 remaining positive coefficients, each
+multiplied by a probability at most one. Negative coefficients
+can be omitted for an upper bound. Thus
+\[
+          D\,\frac{\rho}{1-\rho}\le U,\qquad
+          256\rho\le\frac{256U}{D+U}=R.
+\]
+This proves Theorem~\ref{main} subject to the integer verification.
+\section{Reproducing the integer verification}\label{check}
+
+\subsection{Sites, isometries and ordering}
+
+Use zero-based indices throughout. Identify coordinate positions
+and binary forms with the integers from 0 to 15 via their four
+bits, starting with the low bit. Use lexicographic order, with
+$-<+$ for signs. Order the hyperplanes $h\cdot j=b$ by $(h,b)$,
+$1\le h\le15$ and $0\le b\le1$. In each list of half-signs
+use increasing order of coordinate positions in the hyperplane.
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{itemize}
+\item List $S_3$ by hyperplane, position of the off-plane unit
+entry, its sign, then the half-signs with the required parity.
+\item In $S_2$ list first the integral roots by positions $i<j$
+and then signs at $i,j$. Finish with the half-integral roots by
+hyperplane and signs of the required parity.
+\end{itemize}
+
+Use the group $K$ generated by the following five operations in
+order. First take three permutations of coordinate positions,
+each sending the entry at the input position to the output
+position. They flip bit zero, rotate the four bits one place towards
+higher indices with wraparound, or add bit zero to bit one,
+respectively. The fourth operation reverses signs at positions
+with both low bits set. The fifth uses the matrix with entries
+$(-1)^{i\cdot j}/2$ indexed by the two low bits, acting separately
+within each set of four positions with fixed high bits. These
+operations are orthogonal. We check that they permute $\sh$ and
+that their action has exactly the two shell orbits. This proves
+that they preserve $G$, since $S_2$ generates $G$. The action on
+this spanning set is faithful, so $K$ is finite.
+
+\subsection{Partitions of the shell list}
+
+For any generator list, use orbits ordered by their least members.
+For each orbit start at its least member $r$ and use a breadth
+first traversal in generator order. This gives a path $P_j$ to
+each point $j$ starting at $r$. Each line of \code{trees.txt}
+starts with a count, followed by that many pairs $(j,k)$.
+For a specified root $r$, each pair specifies the group element
+\[
+           P_{g_k(j)}^{-1}\circ g_k\circ P_j,
+\]
+where $g_k$ is generator $k$ of the current list. It fixes $r$,
+as we check that $j$ is in the orbit of $r$.
+
+For each shell $a=0,1$ in turn, use its least member $x_a$
+as root and the five generators to interpret one line, obtaining
+the generators of $H_a$ fixing $x_a$. With their orbits on $\sh$
+represented by $y_i$, read one line for each $i$ using the
+generators of $H_a$ and root $y_i$. This gives a group $H_{ai}$
+fixing both $x_a,y_i$. Denote its orbits on $\sh$ by $C_{aij}$
+with representatives $z_{aij}$. We obtain
+\[
+\begin{array}{c|r|r|r}
+ a&x_a\text{ index}&\#\{i\}&\#\{(i,j)\}\\ \hline
+ 0&0&22&8703\\
+ 1&61440&15&2095
+\end{array}
+\]
+
+To label an ordered triple, take its first argument back to
+$x_a$ using the inverse of its path for $K$, moving all three
+arguments together. Then take the new second argument back to
+$y_i$ by the analogous path for $H_a$, again moving the triple
+together. The last argument now lies in some $C_{aij}$.
+The triple thus has the same value of $T$ as
+$(x_a,y_i,z_{aij})$. These reductions work with any indicated
+subgroups of the stabilizers.
+
+\subsection{Translations and squares}
+
+Merge labels for permutations of each representative triple
+and mark those with a forbidden pair as zero. For each remaining
+representative $(x,y,z)$, test each $r\in\sh$ for membership
+of $r+y-x$ and $r+z-x$ in $\sh$. If both belong, identify the
+label of $(r,r+y-x,r+z-x)$ with that of $(x,y,z)$. These
+identifications leave 1015 triple variables including the
+constant one. The verifiers also index four-site products for
+use in other searches. These receive no weight here.
+
+The first line \code{COV} of \code{certificate.txt} gives the
+two rows of \eqref{var}. For each row, use the representative
+$x_a,y_i$ with multiplicity $n_a|H_a y_i|$ in that expression.
+Each subsequent record before \code{END} has the form
+\code{SOS} $a\ 3\ i\ h$ followed by $h$ integer rows. Mode 3
+specifies the unmodified form \eqref{sos} at $x=x_a$. Each
+row gives the value of $b$ on each cell $C_{aij}$ in order.
+Writing $B$ for the matrix of rows, $M=B^{\mathsf T}B$, the sum
+of their forms is
+\[
+   \sum_j |C_{aij}|\sum_{w\in\sh}
+          M_{j,k(w)} T(x_a,z_{aij},w),
+       \qquad w\in C_{ai,k(w)} .
+\]
+Indeed the row sum is the same at each point of $C_{aij}$,
+by simultaneously moving both indices under $H_{ai}$. In
+particular this step requires only invariance of $T$ and of the
+cells. Label and combine all terms as above to obtain $U$.
+
+\subsection{Files}
+
+The directory \code{followup/general16/sparsegrid/mean/}
+contains the inputs. The SHA-256 digest of \code{certificate.txt} is
+\begin{center}
+\small\code{25721dd97c92980b3015eb30b877fc3793f5d84391f246b0c610c900182fe5ea}.
+\end{center}
+With GCC on 64-bit Linux, GMP development files, Python, NumPy,
+SciPy and python-flint, the commands are
+\begin{Verbatim}[fontsize=\small]
+g++ -std=c++20 -O3 check.cc -lgmpxx -lgmp -o /tmp/mean16
+/tmp/mean16 trees.txt < certificate.txt
+python -B cross.py
+\end{Verbatim}
+The first program uses permutations and inverse transport on the
+list, signed 128-bit arithmetic with overflow checks on sums
+and scaling of the dot products, and GMP. The initial products of
+two signed 64-bit inputs fit in 128 bits. The second program uses
+scaled coordinate matrices, forward transport, integer Gram products
+and a graph of translation equalities. Both give the fraction in
+Theorem~\ref{main}. Numerical semidefinite optimization supplied
+the weights, with no numerical tolerances needed in the proof.
+
+\begin{thebibliography}{9}
+\bibitem{torus} JUrban/sp2 research repository,
+\emph{Packing on the reciprocal Barnes--Wall grid with doubled
+Barnes--Wall periods}, research draft,
+\code{followup/general16/sparsegrid/torus.pdf}.
+\bibitem{four} JUrban/sp2 research repository,
+\emph{The exact two-point Fourier limit for the period group $4G$},
+research note, \code{followup/general16/sparsegrid/four/}.
+\bibitem{mixed} JUrban/sp2 research repository,
+\emph{The two short shells of the reciprocal Barnes--Wall grid},
+research draft, \code{followup/general16/sparsegrid/mixed/mixed.pdf}.
+\end{thebibliography}
+\end{document}

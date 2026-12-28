@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[A bound with no period assumption on the reciprocal grid](sparsegrid/mean/mean.pdf)** · [Source and checks](sparsegrid/mean/README.md). Arbitrary subsets of $G=L^*$ have at most 1.109107 times the Barnes–Wall density at separation two. This goes below the exact scalar Fourier barrier of $623/548$.
+
 **[A partnership test beats the scalar Fourier limit](sparsegrid/partners/partner.pdf)** · [Source and checks](sparsegrid/partners/README.md). For 2025 choices of periods the new integer bound is 526,196 sites, down from 529,047. The construction has 524,288.
 
 **[A classification for intermediate periods](sparsegrid/periods/periods.pdf)** · [Source and checks](sparsegrid/periods/README.md). For 133,523 choices of periods between $4G$ and $2L$ the sharp number density on $G=L^*$ is $1/16$. Equality forces the periods $2L$. For the other choices the two-point linear program provably falls short.

@@ -203,11 +203,14 @@ def run(name):
             ["c++", "-std=c++20", "-O3", *flags, here / "integer.cc", "-o", exe], check=True
         )
         for test in (0, 1):
-            result = subprocess.run(
-                [exe, coeff, str(test)], text=True, stdout=subprocess.PIPE, check=True
-            )
-            print(result.stdout, end="", flush=True)
-            need(result.stdout.endswith("Integer case %d PASS\n" % test))
+            with subprocess.Popen(
+                [exe, coeff, str(test)], text=True, stdout=subprocess.PIPE
+            ) as runner:
+                last = None
+                for line in runner.stdout:
+                    print(line, end="", flush=True)
+                    last = line
+                need(runner.wait() == 0 and last == "Integer case %d PASS\n" % test)
     print("CROSS PASS 16D density <", obj["claim"])
 
 

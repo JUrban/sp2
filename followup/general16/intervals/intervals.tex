@@ -1,0 +1,657 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Alternating spectral intervals and rigidity in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ALTERNATING INTERVALS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spar}{\mathcal S}
+\newcommand{\om}{\omega}
+\newcommand{\TT}{\R/\Z}
+\newcommand{\tb}{\mathrm{tb}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\ah}{\widehat\mu}
+\newcommand{\ch}{\mathcal U}
+\newcommand{\J}{\mathcal J}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\te}{\mathrm e}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Alternating spectral intervals and rigidity\\[3pt]
+in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+Let $X$ be a packing of unit balls in dimension sixteen, identified
+with its centers. If the Fourier transform of its counting measure
+has distributional support at squared frequencies in
+$[0,1],[2,3],[4,5],\ldots$, then $X$ is periodic and all its
+squared distances are even. The sharp upper density bound still
+holds if only finitely many of the gaps between these intervals
+are excluded, each shortened at both ends by a fixed positive
+amount. To prove periodicity we use a signed Fourier identity
+first on translation-invariant probability measures, then a
+quadratic phase identity to recover all centers, including
+possible defects of density zero. The recovery uses a bound on
+large correlations and the idempotent theorem. The result on
+finite gaps uses earlier local stability estimates. No conclusion
+of optimality for unrestricted packings follows at present.
+\end{abstract}
+
+\section{Statements}
+
+For a nonempty set $X\subset\R^{16}$ with mutual distances at
+least two, put $\mu_X=\sum_{p\in X}\delta_p$. We use the
+Fourier transform with kernel $e^{-2\pi i x\cdot\xi}$ and write
+\[
+     \J=\bigcup_{j\ge0}[2j,2j+1],\qquad
+     \Omega=\{\xi:|\xi|^2\in\J\}.
+\]
+Spectrum always means the support of the transformed measure
+as a tempered distribution. Put $B_R=B_R(0)$ and let
+$\dens(X)$ denote the limsup as $R\to\infty$ of the supremum
+of $\#(X\cap B_R(y))/\vol B_R$ over $y$. The occupied fraction
+is $\pi^8\dens(X)/8!$.
+
+\begin{theorem}\label{exact}
+If $\supp\widehat\mu_X\subseteq\Omega$, then $X$ is periodic.
+Every spectral squared length is integral, and every squared
+distance in $X$ is even. The number density $\rho$ exists
+uniformly and satisfies
+\[
+         1/256\le\rho\le1/16,\qquad 8192\rho\in\Z .
+\]
+Each center has exactly $224+65536\rho$ contacts.
+\end{theorem}
+
+\begin{theorem}\label{finite}
+There are a positive integer $m$ and a number $0<\epsilon<1/2$
+such that
+\begin{equation}\label{exclusions}
+ \xi\in\supp\widehat\mu_X \quad\Longrightarrow\quad
+      |\xi|^2\notin\bigcup_{j=1}^m(2j-1+\epsilon,\,2j-\epsilon)
+\end{equation}
+implies
+\[
+           \dens(X)\le1/16,\qquad
+           \Delta(X)\le\pi^8/(16\cdot8!).
+\]
+Here $\Delta$ is the occupied fraction. If zero is isolated in
+the spectrum, equality requires a periodic equality pattern
+of \cite[Theorem~4]{mod}. All those patterns attain equality.
+\end{theorem}
+
+Neither theorem assumes periodicity, a common grid or a
+bound on the number of translates. The parameters in
+Theorem~\ref{finite} are existential. For a periodic packing
+the exclusion tests only frequencies with nonzero combined
+coefficient. The periodic version with unshortened gaps was
+proved in \cite{vis}. The result in \cite{aperture} permits
+two-sided errors about integer squares but excludes parts of
+the intervals in $\J$ as well.
+
+\paragraph{Strategy.}
+The signed pair test alone controls averages. It leaves open
+the possibility of exceptional centers invisible to every
+translation-invariant probability limit. Interpolating squared
+magnitudes at different times as in \cite{chirp} requires a gap
+in spectral differences modulo two. Here even the single
+interval $[0,1]$ has differences covering the circle of length
+two. We interpolate the complex amplitudes instead. This shows
+that every center gives a large correlation with one of finitely
+many quadratic phases. A bound on the number of nearly orthogonal
+vectors gives a large ordinary Fourier mean for a difference
+from one of finitely many anchors. The probability limits control
+these means and force a finite covering by grids. Only at this
+point do we use the idempotent theorem to recover a finite coset
+description.
+
+\section{Probability limits and exact models}
+
+Allow empty packings for compactness. Use the topology of
+locally uniform convergence of $d_Z(x)=\min(1,\dist(x,Z))$,
+with $d_\varnothing=1$. Compactness follows by the Lipschitz
+bound and convergence of nearest points on bounded sets.
+Convolution with any fixed Schwartz function is continuous in
+this topology locally uniformly, by separation and uniform
+tail bounds. Thus the spectrum condition is closed and
+translation invariant.
+
+Take the real even radial Schwartz function $K$ constructed in
+\cite[Section~2]{vis}. Its properties are
+\begin{align}
+  & K(0)=0,\qquad K(x)\ge0\qquad(|x|\ge2),\nonumber\\
+  & K(x)=0\ \Longleftrightarrow\ |x|^2\in2\Z
+                    \qquad(|x|\ge2),\label{signs}\\
+  & \widehat K(\xi)=-\sin(\pi|\xi|^2)W(|\xi|^2),
+                          \qquad W(s)>0\quad(s\ge0),\nonumber
+\end{align}
+where $W$ is smooth. In particular $\widehat K$ is nonpositive
+on $\Omega$.
+Call a packing a model if $K*\mu_Z=0$ everywhere, including
+the empty packing. For a nonempty model put
+$\Gamma_Z=\Z(Z-Z)$. We recall that $\Gamma_Z$ is an even
+integral lattice of full rank and $2\Gamma_Z^*$ consists of
+periods of $Z$. In particular the spectrum of the model is
+contained in $\Gamma_Z/2$.
+
+Indeed evaluation at each center in \eqref{signs} forces
+even squared distances. Translate to include zero, so
+$\Gamma_Z=\Z Z$ is integral by polarization and discrete in
+its span. Local division by $W$ yields
+$\sin(\pi|\xi|^2)\widehat\mu_Z=0$. For $Y=Z/\sqrt2$ this gives
+\[
+           (e^{-\pi i|\xi|^2}-1)\widehat\mu_Y=0 .
+\]
+With $T$ multiplication by $e^{\pi i|x|^2}$ and $\mathcal F$
+the Fourier transform, the Gaussian transform gives
+$T\mathcal F T=\mathcal F^{-1}T^{-1}\mathcal F$ in dimension
+sixteen. Therefore
+$\mathcal F(T\mu_Y)=T^{-1}\mu_Y=T\mu_Y$ by integral squared
+lengths in $Y$. Every vector pairing integrally with $Y$ is a
+period of the transformed signed comb, hence of $Y$. A proper
+span would give a line of periods, which contradicts separation.
+Scaling back gives the asserted periods. This is the argument
+of \cite{vis,models} and uses the stronger fact of annihilation on the integer squares.
+
+\begin{lemma}\label{prob}
+Let $\PP$ be a translation-invariant probability measure on
+packings with spectrum in $\Omega$. Then $\PP$-almost every
+packing is a model.
+\end{lemma}
+
+\begin{proof}
+For a nonnegative smooth compactly supported $\psi$ of integral
+one define a translation bounded measure $\gamma$ by
+\[
+  \gamma(f)=\int\sum_{p,q\in Z}\psi(p)f(q-p)\,d\PP(Z).
+\]
+More generally the mean of the sum of $g(p,q-p)$ over ordered
+pairs is $\int g(x,z)\,dx\,d\gamma(z)$. This follows first for
+tensor products by translation invariance in the first variable,
+then for general compactly supported continuous $g$ by density
+and for Schwartz $g$ by decay. Consequently
+\[
+    \gamma(f*\widetilde f)
+       =\int \left|\int f\,d\mu_Z\right|^2 d\PP(Z),
+       \qquad \widetilde f(x)=\overline{f(-x)} .
+\]
+In particular $\widehat\gamma$ is a positive tempered measure.
+Indeed it is nonnegative on squares $|v|^2$ of Schwartz functions,
+which gives positivity on any nonnegative smooth test of
+compact support by adding a small positive constant before taking
+a square root and multiplying by a cutoff. And
+$\supp\widehat\gamma\subseteq\Omega$, since for smooth $v$
+supported off $\Omega$ the square test vanishes by the spectrum
+of each $Z$ (take $f=\widehat v$).
+
+Now $0\le\gamma(K)=\widehat\gamma(\widehat K)\le0$ by
+\eqref{signs}. Thus $\widehat K$ vanishes almost everywhere
+for $\widehat\gamma$, and
+\[
+    \int |(K*\mu_Z)(0)|^2\,d\PP(Z)=\widehat\gamma(|\widehat K|^2)=0 .
+\]
+Translation invariance, a countable dense set and continuity
+give the assertion.
+\end{proof}
+\section{An identity at every point}
+
+Fix $X$ as in Theorem~\ref{exact}. For a test function $g$ on
+the centers write
+\[
+     M_R(g)= R^{-16}\sum_{p\in X} e^{-\pi |p|^2/R^2}g(p)
+          \quad(R\ge1).
+\]
+In particular $M_R(1)\le C$ uniformly by separation. Choose a
+smooth function $b$ on $\TT$ with integral one supported in
+$(1/2,1)$, and write
+\[
+        b(u)=\sum_{n\in\Z} b_n e^{-2\pi i n u},\qquad b_0=1 .
+\]
+Then $b(|\xi|^2/2)\widehat\mu_X=0$ as distributions, since the
+multiplier vanishes on a neighborhood of the support. The
+coefficients decrease faster than any power.
+
+\begin{lemma}\label{atom}
+For every $x\in\R^{16}$,
+\begin{equation}\label{atomid}
+ \ones_X(x)=-\lim_{\e\downarrow0}\sum_{n\ne0} b_n |n|^8
+         M_{|n|/\e}\big(e^{\pi i |x-p|^2/n}\big).
+\end{equation}
+The argument of $M_R$ denotes a function of $p$. All tails of
+this series are bounded uniformly in $x$ and $0<\e\le1$ by
+$C\sum_{|n|>N}|b_n||n|^8$ for truncation at $N$.
+\end{lemma}
+
+\begin{proof}
+Put $\widehat{\ch_n f}(\xi)=e^{-\pi i n|\xi|^2}\widehat f(\xi)$
+and $\phi_\e(z)=e^{-\pi |z|^2/\e^2}$, of height one.
+Then
+\[
+             \sum_n b_n(\ch_n\phi_\e *\mu_X)(x)=0.
+\]
+Indeed the multiplier series against a Schwartz test converges
+in Schwartz space, since derivatives cost only powers of $n$
+and polynomial weights in $\xi$. The term $n=0$ converges to
+$\ones_X(x)$ by separation.
+
+For $n\ne0$ the Gaussian transform in dimension sixteen gives
+the convolution kernel $|n|^{-8}e^{\pi i |z|^2/n}$ of $\ch_n$.
+Convolving first with the Gaussian yields
+\[
+ (\ch_n\phi_\e)(z)= \e^{16}|n|^{-8}
+      e^{\pi i |z|^2/n}
+      A_{\e,n}(\e z/n),\qquad
+ A_{\e,n}(u)=\int e^{-\pi|y|^2}e^{\pi i\e^2|y|^2/n}
+                               e^{-2\pi i u\cdot y}\,dy .
+\]
+The family $A_{\e,n}$ differs from $e^{-\pi|u|^2}$ by $O(\e^2)$
+in Schwartz space uniformly for $|n|\ge1$, by differentiating
+the integrand. At $z=x-p$ one can replace $A_{\e,n}(\e z/n)$
+by $e^{-\pi|\e p/n|^2}$ with error at most
+$C_x\e(1+|\e p/n|)^{-20}$ by the mean value theorem.
+The sum of this error with the prefactor over $p\in X$ is
+$O_x(\e |n|^8)$ by separation. Multiplication by $b_n$ and
+summation prove \eqref{atomid}. The tail assertion follows
+directly from the bound on $M_R(1)$.
+\end{proof}
+\section{Covering all centers by finitely many grids}
+
+Choose $N$ large enough that the tail in Lemma~\ref{atom}
+is less than $1/2$. For each $n$ with $1\le|n|\le N$ write
+$R_n=|n|/\e$. Along a common sequence $\e\downarrow0$ we may
+suppose the limits
+\begin{align*}
+ A_n(x)&=\lim M_{R_n}\big(e^{\pi i |p|^2/n}
+                                e^{-2\pi i x\cdot p/n}\big)
+                           &&(x\in X),\\
+ c_n(v)&=\lim M_{R_n}\big(e^{-2\pi i v\cdot p}\big)
+                          &&(v\in(X-X)/n)
+\end{align*}
+exist, using boundedness and countability. We may also suppose
+the probability laws of $X-y$ for $y$ distributed with density
+$R_n^{-16}e^{-\pi |y|^2/R_n^2}$ converge weakly to $\PP_n$
+for each such $n$, by compactness. These laws in the limit are
+translation invariant since translating the Gaussian density by
+a fixed vector changes it by $o(1)$ in $L^1$. They give full
+measure to the closed spectrum condition and thus to models by
+Lemma~\ref{prob}. By \eqref{atomid}, for some fixed $\delta>0$,
+\begin{equation}\label{large}
+               X=\bigcup_{1\le|n|\le N} X_n,\qquad
+       X_n=\{x\in X:|A_n(x)|\ge\delta\}.
+\end{equation}
+For example one may take
+$\delta=(2\sum_{1\le|n|\le N}|b_n||n|^8)^{-1}$.
+
+\begin{lemma}\label{bessel}
+There is $\eta>0$ and for each $n$ as in \eqref{large} a
+finite subset $D_n\subset X_n$ such that
+\[
+        x\in X_n\quad\Longrightarrow\quad
+     |c_n((x-z)/n)|>\eta\quad\text{for some }z\in D_n.
+\]
+\end{lemma}
+
+\begin{proof}
+Work with the positive inner product given by the Gaussian mean
+$M_{R_n}$ on functions of $p$. All the functions
+$e^{2\pi i x\cdot p/n}$ and $e^{\pi i |p|^2/n}$ have squared norm
+at most $C$. Suppose $k$ distinct centers in $X_n$ have
+$|c_n((x-z)/n)|\le\eta$ for every two different ones.
+The $k$ linear phases have Gram matrix of limiting operator
+norm at most $C+(k-1)\eta$ by the row sum bound.
+The sum of squared inner products with the quadratic phase
+is bounded above by the operator norm times its squared norm.
+Passing to the limit gives
+\[
+              k\delta^2\le C(C+(k-1)\eta).
+\]
+Choose $0<\eta<\delta^2/(2C)$. The number of such centers is
+bounded, so take a maximal collection as $D_n$. Each member
+also satisfies $c_n(0)\ge\delta>\eta$, using $\delta\le C$.
+\end{proof}
+
+\begin{lemma}\label{grids}
+For a fixed $n$ as in \eqref{large}, all
+$v\in(X-X)/n$ with $|c_n(v)|>\eta$ lie in a finite union of
+lattices of the form $\Gamma_Z/2$ for nonempty models $Z$.
+\end{lemma}
+
+\begin{proof}
+We first prove, with an absolute constant $C_1$,
+\begin{equation}\label{largec}
+           |c_n(v)|\le C_1\PP_n\{Z\ne\varnothing,\
+                                       v\in\Gamma_Z/2\}.
+\end{equation}
+For $L\ge1$ put $\phi_L(u)=L^{-16}e^{-\pi |u|^2/L^2}$.
+In the mean defining $c_n(v)$ replace the weight
+$\phi_{R_n}(p)$ by $(\phi_{R_n}*\phi_L)(p)$. For fixed $L$
+this changes the mean by $o(1)$ since the new weight is the
+Gaussian of scale $(R_n^2+L^2)^{1/2}$. The sum over $X$ of the
+absolute difference tends to zero by scaling and separation.
+Integrate first over $y$ with weight $\phi_{R_n}(y)$, take
+absolute values, and pass to the limit to get
+\[
+ |c_n(v)|\le\int\left|\sum_{q\in Z}\phi_L(q)e^{-2\pi i v\cdot q}
+                             \right|\,d\PP_n(Z).
+\]
+The integrand is continuous for fixed $L$ and bounded uniformly
+for $L\ge1$. On a nonempty model it tends to zero as
+$L\to\infty$ unless $v\in\Gamma_Z/2$, by Poisson summation on
+the period lattice $2\Gamma_Z^*$. Dominated convergence gives
+\eqref{largec}.
+
+To select finitely many grids, let $G$ be the countable
+additive group generated by $(X-X)/n$. For a nonempty model
+$Z$ the group $G\cap(\Gamma_Z/2)$ is a subgroup of a
+finitely generated free abelian group, hence finitely generated.
+There are only countably many possibilities, since all its
+generators are in $G$. The events are measurable, since membership
+of a fixed vector in $\Gamma_Z/2$ can be expressed using
+countably many finite integer combinations of differences of
+sites in bounded closed balls. For fixed bounds and coefficients
+the relation is closed by compactness. Treat the empty model
+as a separate outcome. Choose finitely many outcomes omitting
+probability less than $\eta/C_1$. For each selected nonempty
+outcome choose one representing model $Z$. By \eqref{largec}
+every $v$ in question must belong to at least one of the
+resulting lattices.
+\end{proof}
+
+Combining the two lemmas gives a finite covering
+\begin{equation}\label{cover}
+      X\subseteq\bigcup_j(x_j+H_j),\qquad
+      H_j=n_j\Gamma_{Z_j}/2,\qquad
+      4u\cdot v\in\Z\quad(u,v\in H_j).
+\end{equation}
+Only inclusion has been proved. A priori any pattern of
+vacancies could remain on these grids.
+\section{Eliminating arbitrary subsets of the grids}
+
+\begin{lemma}\label{cosets}
+The measure $\mu_X$ is a finite integer combination of
+counting measures of translates of discrete subgroups.
+\end{lemma}
+\begin{proof}
+Fix one grid $x_0+H$ from \eqref{cover}. Regard $H$ as a
+discrete group with compact dual torus $\widehat H$.
+We show that $h\mapsto\ones_X(x_0+h)$ is the Fourier transform
+on $H$ of a finite complex measure on $\widehat H$.
+
+For each $n\ne0$, before passing to the limit in
+\eqref{atomid}, split the summand without $b_n|n|^8$ at
+$x=x_0+h$ into
+\[
+ e^{\pi i |h|^2/n}\, e^{2\pi i x_0\cdot h/n}
+       M_{|n|/\e}\left(e^{\pi i |x_0-p|^2/n}
+                                e^{-2\pi i h\cdot p/n}\right).
+\]
+The mean is a weighted sum of characters of $H$ with total
+absolute weight at most $C$. The middle factor is a character.
+The first factor has period subgroup $8|n|H$ since
+$4u\cdot v\in\Z$ on $H$. Its finite Fourier expansion has sum
+of absolute coefficients at most $(8|n|)^{16}$ by bounding
+each normalized coefficient by one. Thus the product represents
+the transform of a measure of variation at most $C(8|n|)^{16}$.
+Summing with coefficients $-b_n|n|^8$ costs a bounded total
+variation uniformly in $\e$. Take a weak-* limit along a
+subsequence. Testing each character and using \eqref{atomid}
+gives the claimed transform.
+
+Cohen's idempotent theorem \cite[Theorem~2]{fav} now gives
+$\{h\in H:x_0+h\in X\}$ in the coset ring of $H$, since all
+coefficients are zero or one. Equivalently its indicator is
+a finite integer combination of indicators of cosets of
+subgroups of $H$. Indeed this representation is closed under
+products, complements in $H$ and finite unions. Translate back
+and extend by zero off the grid. Finally combine the finitely
+many grids by inclusion-exclusion. Nonempty intersections of
+discrete cosets are translates of discrete subgroups, as needed.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{exact}]
+The lower-rank terms cancel in Lemma~\ref{cosets}. We include
+the details since the grids in \eqref{cover} may be
+incommensurable. For a discrete subgroup of rank $k$ use
+Poisson summation in its span. The transformed term for a
+translated coset is carried on a locally finite family of
+parallel affine planes of dimension $16-k$ with exponential
+densities relative to Euclidean measure. Combine the analytic
+densities on coincident planes. If a positive-dimensional
+plane has a nonzero combined density, take one of largest
+such dimension. It contains relatively open patches outside
+$\Omega$ since $|\xi|^2$ along a ray takes all sufficiently
+large values. By local finiteness we can shrink such a patch
+to avoid all other noncoincident contributing planes.
+The density must vanish there by the support condition, a
+contradiction to analyticity.
+
+The remaining finitely many full-rank terms give a translation
+bounded pure point measure $\widehat\mu_X$ on a finite union of
+dual lattices. Write $c(\xi)$ for each combined mass. For any
+$\xi$ the mean of $e^{2\pi i x\cdot\xi}\,d\mu_X(x)$ on growing
+balls divided by volume is $\overline{c(\xi)}$. This follows
+for each translated lattice by counting at dual frequencies
+and by a fixed lattice translation with nontrivial phase for
+all others. Absolute uniform convergence of the Fourier series
+for $K*\mu_X$ now gives
+\[
+  0\le\lim_{R\to\infty}
+       \frac1{\vol B_R}\int_{B_R}(K*\mu_X)\,d\mu_X
+            =\sum_\xi \widehat K(\xi)|c(\xi)|^2\le0
+\]
+by \eqref{signs}. Each summand vanishes and $K*\mu_X=0$
+identically. The model argument of Section~2 gives periodicity
+and both integrality statements. Apply \cite[Theorem~1]{vis}
+for the density and contact count, and \cite[Theorem~1]{models}
+for the density quantization.
+\end{proof}
+\section{A finite test inside the forbidden intervals}
+
+We give the local form of Theorem~\ref{finite}. As in
+\cite{aperture}, use all isometric copies of the periodic
+equality patterns of \cite[Theorem~4]{mod} as references, and
+let
+\[
+ b_X(x)=\inf_{Y\text{ reference}}\sup_{z\in B_{20}(x)}
+              |d_X(z)-d_Y(z)|,\qquad
+ w_R(x)=cR^{-16}(1+|x|^2/R^2)^{-20},\qquad \int w_R=1 .
+\]
+The continuous nonnegative function $b_X$ is at most one,
+and vanishes identically only for a reference by the local
+recognition in \cite{mod}. Let $\tau$ be a nonnegative radial
+Schwartz probability density with $\supp\widehat\tau\subset
+B_{1/4}(0)$.
+
+\begin{prop}\label{weighted}
+There are positive constants $C,\kappa,R_0$ and a real radial
+Schwartz function $U$ with
+$\supp\widehat U$ compact and disjoint from $\Omega$ such that
+for every packing, pointwise for $R\ge R_0$,
+\begin{equation}\label{weightedineq}
+  16w_R*\tau*\mu_X+\kappa w_R*b_X
+                     \le1+Cw_R*|U*\mu_X|^2 .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Put $\ell=1-16\tau*\mu_X$.
+For any packing with spectrum in $\Omega$, $\ell$ is a
+nonnegative constant by Theorem~\ref{exact}. Indeed all visible
+nonzero frequencies then have length at least one.
+Equality $\ell=0$ forces a reference by \cite{mod}, since the
+squared distances are even. For the empty packing $\ell=1$.
+
+We recall the local estimates of \cite[Section~2]{aperture}
+to specify precisely where the new result enters. Fix the
+point $y$ and write $w(x)=w_R(y-x)$,
+$D=\int wb_X$, $L=\int w\ell$. Fix sufficiently small
+$\theta>0$ as there, and take a maximal $1$-separated
+subset $S$ of $\{b_X\ge\theta\}$. Write
+$B=\sum_{s\in S}w(s)$ and $S_j=\bigcup_{s\in S}B_j(s)$.
+The estimates in that section give for all large $R$
+\begin{align}
+  &\int_{S_j}w\le C(1+j)^{56} B\quad(j\ge1),\qquad
+       L\ge c_0 D-C_0B,\label{input}\\
+  &\ell=\tau*a+\mathrm{div}\,V+\tau*e,\qquad
+      a\ge0,\quad\int w|V|\le C D,\quad
+      |e|\le C\ones_{S_{j_0}}\label{fields}
+\end{align}
+for some fixed $j_0$ and $c_0>0$. These statements hold
+without any spectral assumption. They use the local volume
+estimate near references and comparison of overlapping
+neighborhoods in \cite{mod}.
+
+By compactness and Theorem~\ref{exact}, whenever the spectrum
+is in $\Omega$ and $b_X(0)\ge\theta/2$, we have
+$\ell(0)>2c_1$ for some fixed $c_1>0$. Take any $\alpha>0$.
+There are a finite radius $J$, a constant $C_\alpha$ and a
+real radial Schwartz function $U$ with compact transform support
+in $\R^{16}\setminus\Omega$ such that for every packing
+\begin{equation}\label{newcompact}
+  \ell(x)\ge c_1\ones_{\{b_X(x)\ge\theta/2\}}
+                 -\alpha-C_\alpha\int_{B_J(x)}|U*\mu_X|^2 .
+\end{equation}
+In detail, exhaust the open complement of $\Omega$ by nested
+compact radial sets whose interiors cover it. Choose a smooth
+radial multiplier positive on each successive set and supported
+in the complement, of compact support. On the compact family
+where $\ell(0)\le-\alpha$ or where both $b_X(0)\ge\theta/2$
+and $\ell(0)\le c_1-\alpha$, every spectrum meets the complement.
+By compactness, one stage suffices for all of them. Indeed the
+condition of meeting an open set is open by distributional
+convergence, testing against functions supported there.
+With $U$ the inverse transform of that multiplier,
+$U*\mu_X$ cannot vanish identically on this family. By a
+second compactness argument a fixed ball suffices and the
+integral there has a positive minimum. Boundedness of $\ell$
+and translation give \eqref{newcompact}. An empty exceptional
+family requires no error term.
+
+For completeness take $H>2j_0+2$ and a smooth cutoff $m$
+between zero and one equal to one on $S_H$, zero off $S_{3H}$
+and of gradient $O(1/H)$, by smoothing $\ones_{S_{2H}}$.
+Integrating \eqref{fields} against $w(1-m)$ gives
+\[
+  \int w(1-m)\ell
+        \ge -C(R^{-1}+H^{-1})D-C H^{-2}B .
+\]
+Here $|\nabla w|\le Cw/R$ and the error supported near $S$
+uses only the Schwartz tail of $\tau$ past $H-j_0$, with
+$w(x+z)\le C(1+|z|)^{40}w(x)$. Integrating
+\eqref{newcompact} against $wm$ gives
+\[
+  \int wm\ell\ge (c_2-C(1+H)^{56}\alpha)B
+                           -C'_\alpha\int w|U*\mu_X|^2 ,
+\]
+using disjoint balls of a fixed small radius about $S$ for the
+gain $c_2B$ by the Lipschitz bound on $b_X$. Add these
+estimates and a small positive multiple of \eqref{input}
+so the cost on $B$ of the latter is less than $c_2/4$.
+Choose $H$ large, then $\alpha$ sufficiently small and
+finally $R$ sufficiently large. Absorb the errors to obtain
+\eqref{weightedineq}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+By compactness of $\supp\widehat U$, one can choose $m,\epsilon$
+in \eqref{exclusions} such that it implies $U*\mu_X=0$ as a
+distribution and hence pointwise. Averaging \eqref{weightedineq}
+on growing balls at any fixed $R\ge R_0$ proves the bound, since
+the smoothing kernel has integral one and finite first moment.
+Indeed the count difference from translating a ball of radius
+$t\ge1$ by $z$ is at most $C t^{15}(1+|z|)$ by separation,
+counting the boundary layer for $|z|\le t$ and using the whole
+ball bound otherwise.
+
+If the origin is isolated in the spectrum, convolve again with a
+nonnegative Schwartz probability density supported in frequency
+inside that gap about zero. This changes the smoothed counting
+measure into a constant, since it is bounded with Fourier
+support at most the origin, and the same averaging identifies
+the constant as the density. At equality the further smoothing
+of $w_R*b_X$ must vanish, forcing $b_X=0$ everywhere by strict
+positivity of $w_R$. Conversely all references have visible
+squared lengths integral by equality in the modular Fourier
+bound \cite{mod}, so they pass every stated exclusion.
+\end{proof}
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{mod}JUrban/sp2 research repository,
+\emph{A modular Fourier bound for sphere packing in dimension
+16 with forbidden distances}, research draft,
+\code{followup/solo16/modular.pdf}.
+\bibitem{chirp}JUrban/sp2 research repository,
+\emph{From spectral shells to periodic packings}, research
+draft, \code{followup/general16/chirp}.
+
+\bibitem{fav}
+S.~Yu. Favorov, \emph{Some properties of measures with discrete
+support}, Mat.\ Stud.\ 46 (2016), 189--195,
+\href{https://matstud.org.ua/texts/2016/46_2/189-195.pdf}{publisher PDF}.
+\bibitem{vis}JUrban/sp2 research repository,
+\emph{A spectral condition for sharp sphere packing in dimension
+sixteen}, research draft, \code{followup/general16/visible}.
+\bibitem{models}JUrban/sp2 research repository,
+\emph{Periodic models for integer spectral support in dimension
+sixteen}, research draft, \code{followup/general16/shells}.
+\bibitem{aperture}JUrban/sp2 research repository,
+\emph{A local density bound from a finite spectral exclusion in
+dimension sixteen}, research draft, \code{followup/general16/aperture}.
+\end{thebibliography}
+\end{document}
+

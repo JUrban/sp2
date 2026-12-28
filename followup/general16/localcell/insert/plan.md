@@ -1,0 +1,9 @@
+# Can we keep a ball of radius one away from the original lattice cell?
+
+28 December 2026, 11:09 UTC. Goal for the construction in [the paper](../localcell.pdf) is a positive statement. Given only the presence of the contact and second shells of Barnes–Wall at a single center in an arbitrary packing, how close can the next site be? The construction attains $1+\sqrt3$. Among 1000 numerical maximizations using successively updated linear objectives I found no closer point.
+
+At a hypothetical site $z$ with $r=|z|\le 1+\sqrt3$ put $u=\sqrt3 z/r$. Separation bounds the products with $S$ by $(3+\sqrt3)/2$ and with $T$ by 3. Prove that the resulting polytope has squared radius at most three and determine all equality cases. This would imply that even when the original cell is cut short by closer bisectors, it is still available for an assignment which leaves every other unit ball intact.
+
+Rotate the lattice by pairwise Hadamard blocks to give $2e_i$ as contacts. Move the maximizing contact to $2e_0$. With $a$ the leading coordinate and $y_i$ the absolute values, the next two largest entries can be placed at 1 and 2. Record the sign pattern modulo the extended Hamming code, giving ten cases up to the remaining symmetry. The constraints on absolute entries are linear. Use products of these nonnegative affine functions and average over binary linear permutations fixing the distinguished indices. Initial numerical optimization produced ten candidate quadratic identities at $a\le148/125$. Check them over the rationals. A penalty on deviations of the first four values from $(1,1/2,1/2,0)$ should give rigidity at equality.
+
+If successful, try to prove that the original cells at two centers with these shells are disjoint up to measure zero. That requires more than the exclusion of other unit balls. Use the extra condition that every distance from a site on one of the shells to the other center must be zero, two, $\sqrt6$ or at least $1+\sqrt3$.

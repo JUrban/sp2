@@ -10,7 +10,7 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 **[Reciprocal integrality](dual/dual.pdf)** · [Source](dual/dual.tex). An embedding theorem for even lattices in rank sixteen and a description of all packings for which the entire reciprocal lattice has integral squared lengths. A check below squared length 12.5 suffices.
 
-**[Two Fourier tests obtained by lifting to dimension 24](lift/lift.pdf)** · [Source](lift/lift.tex). Averaging the tests allows nonlattice examples. A sparse simplex defeats a universal splitting. The last theorem gives a single scalar sufficient condition.
+**[Two Fourier tests obtained by lifting to dimension 24](lift/lift.pdf)** · [Source](lift/lift.tex). Averaging the tests allows nonlattice examples. A sparse simplex defeats a universal splitting. The scalar sufficient condition also fails arbitrarily close to optimal examples by a directional compression.
 
 **[Earlier unrestricted upper density of 0.022454232096732](share/README.md)** · Two full local checks and two radial comparisons. A second radial replacement gives a finite disjoint allocation of more than 10.4804543849323 within radius $\sqrt3$. The target volume is 16.
 

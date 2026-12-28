@@ -7,7 +7,7 @@ from pathlib import Path
 w = np.load(sys.argv[1])
 l, a, k, p, d, s, e, delta = w["base"]
 a, k, p, d = map(int, (a, k, p, d))
-assert l == 8 / 15 and a <= p and s == 16 and e == 4 and delta == 0.55
+assert l in (8 / 15, 0.5) and a <= p and s == 16 and e == 4 and delta == 0.55
 scale = 10**17
 
 
@@ -26,6 +26,7 @@ for j in range(p + 1):
         M[0, 0] = 1.0e-6
     G.append([row(r) for r in M])
 result = dict(
+    level="8/15" if l == 8 / 15 else "1/2",
     k=k,
     p=p,
     d=d,

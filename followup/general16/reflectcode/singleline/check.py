@@ -1,7 +1,7 @@
 """Covolume with one short line. Exact rational and integer checks."""
 
 from pathlib import Path
-import sys, json, time
+import sys, json
 from itertools import combinations_with_replacement
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -44,6 +44,8 @@ def laguerre(v, m):
 class Line(Forms):
     def __init__(self, fn):
         c = json.loads(Path(fn).read_text())
+        self.level = Q(c["level"])
+        assert self.level in (Q(1, 2), Q(8, 15))
         self.k = k = c["k"]
         self.p = p = c["p"]
         self.d = d = c["d"]
@@ -84,12 +86,12 @@ class Line(Forms):
     def scalar(self):
         assert self.c > 0 and self.q > 0
         bound = (PI / 2) ** 8 * self.q / self.c
-        assert 8 * bound**2 > 15 * Q("12.86") ** 2
+        assert self.level * bound**2 > Q("12.92165" if self.level == Q(8, 15) else "12.67543") ** 2
         floor = 0
         for d in range(10, -11, -1):
-            while 15 * (floor + Q(10) ** d) ** 2 < 8 * bound**2:
+            while (floor + Q(10) ** d) ** 2 < self.level * bound**2:
                 floor += Q(10) ** d
-        print("Volume exceeds", floor, flush=True)
+        print("Level", self.level, "volume exceeds", floor, flush=True)
         for i, F in enumerate(self.ray):
             print("Ray", i, nonnegative(F, 32 if i >= 2 else 0), flush=True)
 
@@ -107,10 +109,12 @@ class Line(Forms):
         rem = Q(16**deg, fac(deg)) / (1 - Q(16, deg + 1))
         count = 0
         for a, b, u, w, h in [
-            (1, Q(15, 8), Q(15, 7) * (X - 1) * Y, X, self.b),
-            (Q(15, 8), 2, Y, constant(1), self.b),
+            (1, 1 / self.level, (X - 1) * Y / (1 - self.level), X, self.b),
+            (1 / self.level, 2, Y, constant(1), self.b),
             (1, 2, constant(1), constant(1), self.e),
         ]:
+            if a == b:
+                continue
             # q=u/w in each part. Clear w^p.
             T = (D - h) * w**p
             for j, (A, F) in enumerate(axis):

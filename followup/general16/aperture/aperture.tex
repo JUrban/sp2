@@ -1,0 +1,550 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A local density bound from a finite spectral exclusion in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}LOCAL DENSITY AND FREQUENCY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\sJ}{\mathcal J}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Disc}{\mathcal D}
+\newcommand{\E}{E_8}
+\newcommand{\al}{\alpha}
+\newcommand{\ferr}{\mathcal E}
+\newcommand{\fm}{\mathcal F}
+\newcommand{\lone}[1]{\norm{#1}_{1,w}}
+\newcommand{\ltwo}[1]{\norm{#1}_{2,w}}
+\newcommand{\Ball}{B}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A local density bound from a finite spectral\\[2pt]
+ exclusion in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+We obtain a bound without boundary error on a smoothed center
+count about every point. It gives the sharp density bound when
+the Fourier transform of the set of centers is supported, through
+a sufficiently large fixed frequency, near the spheres of integer
+squared radii. The support may be taken in the sense of distributions.
+If the origin is isolated in the spectrum, equality forces a
+periodic reference packing everywhere. In particular there can be
+no isolated defects in this setting. We use a local comparison
+with reference packings and a weighted estimate transferring
+the error to a smooth multiplier supported strictly away from
+all integer spheres.
+\end{abstract}
+
+\section{The local inequality}
+
+Use unit balls and the Fourier convention $e^{-2\pi i x\cdot u}$.
+Let $X\subset\R^{16}$ have minimum separation at least two and write
+$\mu=\sum_{p\in X}\delta_p$. All assertions about the support of
+$\widehat\mu$ allow arbitrary tempered distributions.
+
+The references are the isometric copies of the periodic equality
+patterns in Theorem~4 of \cite{mod}. They have number density
+$1/16$, and include the Barnes--Wall lattice and nonlattice
+packings. Put $d_X(z)=\min(1,\dist(z,X))$. Let $b_{X,r}(x)$
+be the minimum over references $Z$ of the uniform distance
+between $d_X$ and $d_Z$ on $B_r(x)$. Write $b=b_{X,20}$.
+It is a continuous local function, bounded by one, and
+$b\equiv0$ forces $X$ to be a reference by the recognition argument
+in \cite{mod}. Write
+\[
+  w_R(z)=c R^{-16}(1+|z/R|^2)^{-20},\qquad \int w_R=1 .
+\]
+
+\begin{theorem}\label{weighted}
+Let $\tau$ be a nonnegative radial Schwartz function of integral
+one whose Fourier transform has support in $B_{1/4}(0)$.
+There are constants $\kappa,C>0$, $R_1<\infty$ and a real
+radial Schwartz function $U$ with
+\begin{equation}\label{away}
+  \supp\widehat U\subseteq
+     \{u: |u|<M,\ \dist(|u|^2,\Z)>\epsilon\}
+                 \qquad(M<\infty,\ \epsilon>0)
+\end{equation}
+such that every packing satisfies, pointwise for $R\ge R_1$,
+\begin{equation}\label{estimate}
+  16 w_R*\tau*\mu+\kappa w_R*b
+             \ \le\ 1+C w_R*|U*\mu|^2 .
+\end{equation}
+\end{theorem}
+
+A choice of $\tau$ can be obtained by squaring and normalizing the
+inverse transform of a real radial smooth bump supported in
+$B_{1/9}(0)$. The constants may depend on this choice. We obtain
+existence only, without an effective size for $R_1,M,\epsilon$.
+
+\begin{cor}\label{rigid}
+Suppose every point $u\in\supp\widehat\mu$ with $|u|\le M$
+satisfies $\dist(|u|^2,\Z)\le\epsilon$. The upper number
+density of $X$ is at most $1/16$. If the spectrum has no points in
+some punctured neighborhood of zero, equality holds only for
+a reference, even without assuming periodicity. In particular
+this conclusion holds when the distributional spectrum lies on
+the integer squared radii.
+\end{cor}
+
+\begin{proof}
+By \eqref{away}, $U*\mu=0$. At any fixed $R$, replacing
+$\mu$ by $w_R*\tau*\mu$ preserves the limsup over growing
+balls of the mass divided by volume, with arbitrary translates. Indeed, it is a probability kernel with finite first moment,
+and a translation by $z$ changes the count in a ball of radius $t$
+by at most $C(1+t)^{15}(1+|z|)$ by separation and a boundary layer
+estimate. This proves the density assertion.
+For $|z|\ge t$ the separate bounds on the two counts suffice.
+
+In the second case convolve \eqref{estimate} again with a nonnegative
+Schwartz probability density $\sigma$ supported in frequency in
+the gap about zero. The function $\sigma*\mu$ is constant since
+it is bounded with distributional Fourier support at the origin. Its value is the
+density by the preceding averaging argument. At equality this
+forces the further smoothing of $w_R*b$ to vanish identically.
+Since $w_R$ is strictly positive and $b$ continuous and nonnegative,
+$b=0$ everywhere. Conversely each reference has only integer
+squared frequencies by the equality argument of \cite{mod}.
+\end{proof}
+\section{Fields and weights}
+
+Fix the point of evaluation $y$ and abbreviate $w(x)=w_R(y-x)$.
+Write $\norm{\cdot}_{p,w}$ for the $L^p$ norm with weight $w$,
+$\Disc=\int wb$, $\ell=1-16\tau*\mu$ and $L=\int w\ell$.
+For $R\ge1$ we will use
+\begin{align}
+  w(x+z)&\le C(1+|z|)^{40}w(x),\qquad
+                  |\nabla w(x)|\le C R^{-1}w(x),\nonumber\\
+ |w(x+z)-w(x)|&\le C R^{-1}(1+|z|)^{41}w(x).
+ \label{weight}
+\end{align}
+These follow by the triangle inequality and differentiation.
+Thus any fixed Schwartz convolution is bounded on $L^1(w)$ and
+$L^2(w)$ with bounds independent of $R,y$. In particular, if
+$T$ is such a convolution and $m$ is a smooth cutoff with
+$0\le m\le1$ and Lipschitz constant $A$, then
+\begin{equation}\label{comm}
+ \norm{T(wm h)-wm T h}_1
+            \le C_T (R^{-1}+A)\lone h .
+\end{equation}
+The left norm is unweighted. This follows by integrating the
+absolute kernel times the difference of the two weights $wm$.
+
+\subsection{Local inputs}
+
+We specify the inputs from the local analysis in Sections 5 and 6
+of \cite{mod}. All are statements about fixed neighborhoods, or
+follow there from comparing overlapping neighborhoods. Hence they
+apply on an arbitrary packing by repeating a sufficiently large
+patch whenever needed.
+
+Choose a fixed sufficiently small $\theta>0$. Take a maximal
+$1$-separated subset $S$ of the points $x$ with $b(x)\ge\theta$.
+Use
+\[
+           B=\sum_{s\in S}w(s),\qquad S_j=\bigcup_{s\in S} B_j(s).
+\]
+Since $b$ is $2$-Lipschitz, disjoint small balls about $S$ give
+\begin{equation}\label{B}
+                 B\le C\Disc,\qquad
+                 \int_{S_j}w\le C(1+j)^{56} B
+                      \quad(j\ge1)
+\end{equation}
+by \eqref{weight}. All sets and integrals associated with $S$
+are empty or zero when there are no such points.
+
+There are bounded fields $F$ and $a\ge0$, a smooth radial
+probability density $\eta$ supported in the unit ball, and a
+fixed $j_0$, such that
+\begin{equation}\label{volume}
+           1-16\eta*\mu=a+\operatorname{div}F+e,
+               \qquad |e|\le C\mathbf1_{S_{j_0}},\qquad
+           \Disc\le C\left(B+\int wa\right).
+\end{equation}
+We recall how this form follows from (6.2) of \cite{mod}.
+Outside a fixed neighborhood of $S$ the packing is close to
+references on the required patches, for $\theta$ sufficiently
+small. There the local fields obey the first identity with zero
+error, and $a$ is the smoothing by $\eta$ of nonnegative surpluses
+on the sites. Each surplus bounds a fixed positive multiple of
+the local fitting error at that site. In a deeper interior, the
+nearest site is within seven and its fitting error controls $b$
+at the given point. Each site is nearest on a set of bounded
+volume there, and the weights at distances through eight are
+uniformly comparable. This proves the integral estimate, counting
+the omitted region by \eqref{B}. To extend the fields multiply
+by a smooth cutoff zero on a sufficiently large fixed neighborhood
+of $S$ and one outside a slightly larger neighborhood, of bounded
+gradient. Such a cutoff is obtained by smoothing an indicator.
+The extended fields remain bounded and the error in the identity
+is bounded in the intervening region, as asserted in \eqref{volume}.
+On a reference the field $F$ is periodic of mean zero and has
+no frequencies in $B_{1/4}(0)$, by the period box of side $2\sqrt2$.
+In matched neighborhoods its dependence on the sites is locally
+Lipschitz with uniform constants.
+
+The other input is (6.5) from \cite{mod}, including its proof
+with a single reference $Z$ chosen at $x$. For $r\ge20$,
+\begin{equation}\label{cmp}
+   \sup_{z\in B_r(x)} |d_X(z)-d_Z(z)|
+         \le C(1+r)\int_{B_{r+5}(x)} b .
+\end{equation}
+The reference can be taken from the comparison in radius 18 at $x$.
+This uses local recognition to transport it along chains of
+overlapping neighborhoods with well-controlled changes of
+rigid motion.
+\subsection{Smoothing the local balance}
+
+If $J$ is a Schwartz function such that $J*\mu_Z=0$ on every
+reference $Z$, then
+\begin{equation}\label{L1}
+                \lone{J*\mu}+\ltwo{J*\mu}^2\le C_J\Disc .
+\end{equation}
+The constant can be taken uniformly on a bounded set in Schwartz
+space. Indeed, split the kernel with a smooth partition into
+bounded-width annuli indexed by $j\ge0$, with uniformly bounded
+cutoff derivatives. Compare at $x$ to the single reference of
+\eqref{cmp}. Each piece involves $O((1+j)^{16})$ sites, each
+matched to within the clipped error on radius $j+24$ if that error
+is less than $1/4$. For larger errors an absolute estimate suffices.
+Using a bound $C(1+j)^{-100}$ on kernel and first derivatives,
+the piece of the difference is bounded by
+\[
+                    C(1+j)^{17-100}\int_{B_{j+29}(x)} b .
+\]
+Integrating with $w$ costs a further factor $O((1+j)^{56})$
+by \eqref{weight}. This proves the $L^1(w)$ bound, and the
+$L^2(w)$ assertion follows by uniform boundedness. The same
+calculation gives
+\[
+                         \lone{\tau*F}\le C\Disc.
+\]
+Use the local Lipschitz comparison of $F$ to the chosen reference
+with the annuli enlarged by a fixed radius. The cutoff on $F$
+can introduce an additional bounded error within $S_{j_0}$,
+whose weighted integral after smoothing is $O(B)$ by
+\eqref{weight} and \eqref{B}.
+
+To rewrite \eqref{volume} use a real Schwartz vector field $J$ with
+$\operatorname{div}J=16\tau*(\eta-\delta_0)$ and
+$\supp\widehat J\subseteq B_{1/4}(0)$, $\widehat J(0)=0$.
+In frequency space take
+$16\widehat\tau(\widehat\eta-1)u/(2\pi i |u|^2)$,
+which is smooth at zero by radiality. Then
+\begin{equation}\label{smooth}
+ \ell=\tau*a+\operatorname{div}V+\tau*e,\qquad
+ V=\tau*F+J*\mu,\qquad \lone V\le C\Disc.
+\end{equation}
+Indeed $J$ annihilates the references. Since $\tau$ is nonnegative
+and $w$ is comparable on translates by bounded distances,
+$\int w(\tau*a)$ bounds a fixed positive multiple of $\int wa$.
+The divergence costs at most $C\Disc/R$ upon integration against
+$w$ by \eqref{weight}, and the last term costs $O(B)$.
+We conclude
+\begin{equation}\label{basic}
+                   L\ge c_0\Disc-C_0B-C_0 R^{-1}\Disc
+                 \qquad(c_0>0).
+\end{equation}
+All integrations by parts can be justified by first cutting off
+at a growing radius, using boundedness and weight decay.
+
+\section{Recognizing a packing by a Fourier test}
+
+Use the real radial Schwartz function $K$ from Section~2 of
+\cite{vis}. It satisfies
+\begin{gather}
+ K(0)=0,\qquad K(x)\ge0\quad(|x|\ge2),\qquad
+ K(x)>0\quad(|x|\ge2,\ |x|^2\notin2\Z),\nonumber\\
+                  \widehat K(u)=-\sin(\pi|u|^2)W(|u|^2)
+                       \qquad(W>0).
+ \label{pair}
+\end{gather}
+Here $W$ is smooth on $[0,\infty)$ by its Laplace integral.
+
+\begin{lemma}\label{zero}
+If $K*\mu=0$ identically, then $\ell$ is a nonnegative constant,
+strictly positive unless $X$ is a reference.
+\end{lemma}
+
+\begin{proof}
+For the empty packing $\ell=1$. Otherwise use
+$\widehat K\,\widehat\mu=0$. Multiplying locally by the reciprocal
+of the smooth positive factor gives
+$\sin(\pi|u|^2)\widehat\mu=0$ as distributions on compactly supported tests, hence also as tempered
+distributions. Evaluating
+$K*\mu$ at the sites shows that all squared distances are even.
+Translate and scale $Y=X/\sqrt2$ to contain zero. The squared
+distances in $Y$ are integers, and
+\[
+       (e^{-\pi i|u|^2}-1)\widehat\mu_Y=0 .
+\]
+The last statement follows by scaling the sine equation and
+multiplying by an exponential, with no inference about the order
+of the distribution from its support alone.
+For completeness, write $M$ for multiplication by $e^{\pi i|u|^2}$
+and $\fm$ for the Fourier transform. In dimension sixteen
+$M\fm M=\fm^{-1}M^{-1}\fm$, since the kernel on the left is
+$e^{\pi i|x-y|^2}$ and the Fourier transform of
+$e^{\pi i|x|^2}$ is $e^{-\pi i|u|^2}$ by Gaussian regularization.
+Thus $\fm(M\mu_Y)=M^{-1}\mu_Y=M\mu_Y$. This signed comb is
+supported on $Y$. The group $D=\Z Y$ has integral doubled
+pairings by polarization, so is discrete in its span. Each vector
+pairing integrally with $D$ is a period of $\fm(M\mu_Y)$, hence
+of $Y$. It follows that $D$ spans, since otherwise a whole line
+would consist of periods. Thus $X$ is periodic and now has visible
+frequencies only at integer squared lengths. The upper density
+bound follows by Theorem~1 of \cite{vis} and equality forces a
+reference by the even distances and Theorem~4 of \cite{mod}.
+Finally $\ell=1-16\rho$ by the support of $\widehat\tau$, where
+$\rho$ is the number density.
+\end{proof}
+
+\subsection{Detecting exceptional neighborhoods}
+
+The space of packings, including the empty packing, is compact
+for locally uniform convergence of the clipped distances. This
+follows by the Lipschitz bound and taking nearest points on
+bounded sets in a converging subsequence. Convolution of the
+center measure with any fixed Schwartz function is continuous
+in this topology on compact subsets, by separation and uniform
+tail bounds.
+
+By \Lem{zero} and compactness there is a $c_1>0$ such that
+$\ell(0)>2c_1$ when $b(0)\ge\theta/2$ and $K*\mu=0$ everywhere.
+If this set of packings is empty any $c_1>0$ works.
+Fix for now any $\delta>0$. There is a fixed radius $J_1$ and
+an $a_1>0$ such that
+\begin{equation}\label{test}
+  \int_{B_{J_1}(x)} |K*\mu|^2<a_1
+    \quad\Longrightarrow\quad
+  \ell(x)\ge-\delta,\qquad
+  \ell(x)\ge c_1\quad\text{if }b(x)\ge\theta/2.
+\end{equation}
+Otherwise translate to the tested point and pass to a limit with
+radii tending to infinity and bounds tending to zero. This
+contradicts \Lem{zero} or the choice of $c_1$.
+
+We may replace $K$ in \eqref{test} by $K_0$ with
+$\widehat K_0=\chi\widehat K$, for a fixed smooth radial compactly
+supported cutoff $\chi$ equal to one on a sufficiently large ball,
+and replace $a_1$ by $a_1/4$. Indeed such Fourier truncations
+converge in Schwartz space, so the change of the convolution is
+uniformly small on all packings. Denote $K_0*\mu$ by $h$.
+By uniform boundedness of $\ell$ we obtain the pointwise inequality
+\begin{equation}\label{compact}
+  \ell(x)\ge c_1\mathbf1_{\{b(x)\ge\theta/2\}}
+                  -\delta-C_\delta\int_{B_{J_1}(x)}|h|^2 .
+\end{equation}
+Here $J_1,\chi$ can depend on $\delta$.
+We have $\lone h+\ltwo h^2\le C\Disc$ by \eqref{L1}.
+
+\subsection{Combining the two regions}
+
+Choose a large constant $H>2j_0+2$. Let $0\le m\le1$ be one on
+$S_H$ and zero outside $S_{3H}$, of Lipschitz constant $O(1/H)$.
+This can be obtained by smoothing $\mathbf1_{S_{2H}}$ with a
+probability density at scale $H$. For $S$ empty take $m=0$.
+Integrating \eqref{smooth} against $w(1-m)$ gives
+\[
+  \int w(1-m)\ell\ge
+          -C(R^{-1}+H^{-1})\Disc-C H^{-2}B .
+\]
+Indeed $\tau*a\ge0$, the divergence is handled as before,
+and $\tau*e$ outside $S_H$ uses only the tail of $\tau$ beyond
+$H-j_0$. Its weighted integral there is $O(H^{-2} B)$ by
+\eqref{weight} and rapid decay.
+Integrating \eqref{compact} against $wm$ gives
+\[
+  \int wm\ell\ge c_2 B-C(1+H)^{56}\delta B-C'_\delta\ltwo h^2
+      \qquad(c_2>0).
+\]
+Here fixed disjoint balls about $S$ give the first term, the second
+uses \eqref{B}, and the last uses \eqref{weight} and Fubini.
+Adding, we obtain
+\[
+  L\ge \big(c_2-C H^{-2}-C(1+H)^{56}\delta\big) B
+            -C(R^{-1}+H^{-1})\Disc-C'_\delta\ltwo h^2 .
+\]
+Combine with a small fixed positive multiple of \eqref{basic}
+such that the loss on $B$ is below $c_2/4$. Choose $H$ large
+enough to absorb the $H^{-1},H^{-2}$ errors, then $\delta$ small
+enough, and finally $R$ sufficiently large. All cutoffs in
+\eqref{compact} are now fixed. This proves for some fixed
+$\kappa_1>0,C_1$ that
+\begin{equation}\label{base}
+                    L\ge\kappa_1\Disc-C_1\ltwo h^2 .
+\end{equation}
+
+\section{Moving the error away from integer spheres}
+
+It remains to remove the frequencies very near integer squares
+from the error in \eqref{base}. Simply bounding their multiplier
+by a small constant would give an absolute error. We need the
+error to be small compared with $\Disc$.
+
+Let $T$ be convolution with the Schwartz function having transform
+$t(u)=\psi(u)\sin(\pi|u|^2)$, with $\psi$ a smooth real radial
+cutoff of compact support agreeing with one on $\supp\chi$.
+By \eqref{pair}
+\[
+                      h=Tf,\qquad
+ f=f_0*\mu,\qquad \widehat f_0(u)=-\chi(u)W(|u|^2).
+\]
+The three functions $h,\nabla h,f$ are uniformly bounded on all
+packings. In particular $f$ need not be small near a reference.
+
+\begin{lemma}\label{transfer}
+For every $\gamma>0$ and all $R$ sufficiently large in terms of
+$\gamma$,
+\[
+                 \ltwo h^2\le\gamma\Disc+C_\gamma\ltwo{Th}^2 .
+\]
+\end{lemma}
+\begin{proof}
+Fix $a_2>0$ small and let $E=\{x: |h(x)|\ge a_2\}$.
+On its complement $\int w|h|^2\le a_2\lone h\le C a_2\Disc$.
+For any $H'>1$ choose $m'$ between zero and one equal to one
+on $E$, supported within $3H'$ of $E$, with Lipschitz constant
+$O(1/H')$. We have
+\[
+                     \ltwo{m'}^2\le C_{a_2,H'}\Disc .
+\]
+Indeed use a maximal 1-separated subset of $E$. Each such
+point has a disjoint ball of fixed sufficiently small radius on
+which $|h|\ge a_2/2$ by the gradient bound. Their total weight
+is controlled by $\lone h$, so their enlarged balls give the
+claim by \eqref{weight}.
+
+Using $h=Tf$, symmetry and \eqref{comm}, we get
+\begin{align*}
+ \int wm' h^2
+    &=\int f\,T(wm'h)\\
+    &\le C_{a_2,H'}\sqrt{\Disc}\ltwo{Th}
+               + C(R^{-1}+1/H')\Disc .
+\end{align*}
+All integrals converge by boundedness and the weights.
+Choose $a_2$ small, then $H'$ and $R$ large, so the two error
+bounds together cost less than $\gamma\Disc/2$.
+The product inequality proves the lemma.
+\end{proof}
+Take $\gamma$ small enough to absorb the first term of
+\Lem{transfer} in \eqref{base}. It follows that
+\begin{equation}\label{base2}
+                  L\ge\tfrac12\kappa_1\Disc-C_2\ltwo{Th}^2 .
+\end{equation}
+For $0<\epsilon<1/8$ choose a smooth radial $0\le\zeta\le1$ equal
+to zero for $\dist(|u|^2,\Z)\le3\epsilon/2$ and to one for
+$\dist(|u|^2,\Z)\ge2\epsilon$.
+Define the desired multiplier by
+\[
+           \widehat U(u)=\zeta(u)t(u)\widehat K_0(u).
+\]
+Then \eqref{away} holds for any $M$ beyond the support radius of
+$\chi$. We have $Th=U*\mu+Ph$, with $P$ the multiplier
+$p=(1-\zeta)t$. Its supremum is at most $c_3\epsilon$ for
+a constant independent of $\epsilon$.
+
+We justify the corresponding weighted estimate.
+Choose a smooth radial compactly supported cutoff $\lambda$ equal
+to one on $\supp\chi$. Let $Q$ have symbol
+\[
+               \lambda(u)\sqrt{4c_3^2\epsilon^2-p(u)^2}.
+\]
+It is smooth since the expression under the root is strictly
+positive. As an identity of smooth functions
+\[
+                P^2h+Q^2h=4c_3^2\epsilon^2 h .
+\]
+This follows by multiplication on the distributional Fourier
+transform, taking $\lambda=1$ on a neighborhood of $\supp\chi$.
+Using \eqref{comm} with $m=1$ and the even real kernels gives
+\[
+ \ltwo{Ph}^2+\ltwo{Qh}^2
+       \le 4c_3^2\epsilon^2\ltwo h^2+C_\epsilon R^{-1}\Disc .
+\]
+Indeed, for the first term compare $\int h\,P(wPh)$ with
+$\int wh\,P^2h$ by \eqref{comm} with $Ph$ in place of $h$,
+using $\lone{Ph}\le C_\epsilon\Disc$ and boundedness of $h$.
+The same reasoning applies to $Q$.
+Consequently
+\[
+          \ltwo{Th}^2
+        \le 2\ltwo{U*\mu}^2+
+                        (C\epsilon^2+C_\epsilon R^{-1})\Disc .
+\]
+In \eqref{base2} choose $\epsilon$ sufficiently small and
+then increase the lower threshold $R_1$ for $R$. This proves
+\eqref{estimate} at the arbitrary point $y$ and finishes the proof.
+\qed
+
+\subsection*{Scope}
+The spectral error can be needed even when the point count
+averaged over all space is small. The result is a local bound at
+the smoothing scale shown, and the conclusion about isolated
+defects in Corollary~\ref{rigid} uses a gap around zero frequency.
+The proof gives no vanishing of the error for unrestricted packings.
+
+\begin{thebibliography}{9}
+\bibitem{mod}JUrban/sp2 research repository,
+\href{https://github.com/JUrban/sp2/blob/fcd0bc3c296585ddc7fef96cf3494a0a5e305a58/followup/solo16/modular.pdf}
+{A modular Fourier bound for sphere packing in dimension 16 with
+forbidden distances}, research draft, Theorems~3 and 4 and
+Sections~5 and 6.
+\bibitem{vis}JUrban/sp2 research repository,
+\emph{A spectral condition for sharp sphere packing in dimension
+sixteen}, research draft, \code{followup/general16/visible},
+Sections~2 to 4.
+\end{thebibliography}
+\end{document}

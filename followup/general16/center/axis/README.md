@@ -4,7 +4,7 @@
 
 ## Status
 
-For a packing $L\cup(t+L)$ by two distinct translates of a full lattice with separation two, set $\beta=\operatorname{dist}(2t,L)^2/4$. The [chain of nine rational inputs and logs](chain/) gives **strictly smaller** density than Barnes–Wall on $0.003364\le\beta\le0.0068$. The largest upper bound in this chain is below 0.014706184. Together with [sparse stability](../../../solo16/sparse/sparse.pdf) this proves the sharp bound through $\operatorname{dist}(2t,L)\le\sqrt{17}/25$, with equality only on Barnes–Wall. Research draft, open for independent verification.
+For a packing $L\cup(t+L)$ by two distinct translates of a full lattice with separation two, set $\beta=\operatorname{dist}(2t,L)^2/4$. The [chain of sixteen rational inputs and logs](chain/) gives **strictly smaller** density than Barnes–Wall on $0.003364\le\beta\le0.01$. The largest upper bound in this chain is below 0.014706184. Together with [sparse stability](../../../solo16/sparse/sparse.pdf) this proves the sharp bound through $\operatorname{dist}(2t,L)\le0.2$, with equality only on Barnes–Wall. Research draft, open for independent verification.
 
 The table reports upper bounds rounded outwards. Check all entries and the exact endpoints with `python -B replay.py`. The option `--jobs 3` allows three files to run at once.
 
@@ -19,6 +19,15 @@ The table reports upper bounds rounded outwards. Check all entries and the exact
 | [07](chain/07.log) | .00625 | .00645 | .014704747 |
 | [08](chain/08.log) | .00645 | .00665 | .014705757 |
 | [09](chain/09.log) | .00665 | .0068 | .014706184 |
+| [10](chain/10.log) | .0068 | .0075 | .014696889 |
+| [11](chain/11.log) | .0075 | .008 | .014696490 |
+| [12](chain/12.log) | .008 | .0086 | .014699529 |
+| [13](chain/13.log) | .0086 | .0092 | .014701949 |
+| [14](chain/14.log) | .0092 | .0096 | .014701971 |
+| [15](chain/15.log) | .0096 | .0098 | .014701265 |
+| [16](chain/16.log) | .0098 | .01 | .014702195 |
+
+Inputs from number 10 use degree 99 for the radial polynomials and eight angular basis functions per label. In generating these inputs, any positive coefficient of index 98 in the axial series was set to zero before verification. A positive coefficient here would have the wrong sign on the infinite ray. Each displayed ratio and every check uses the final exported data.
 
 ## Programs
 

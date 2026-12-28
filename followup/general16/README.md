@@ -6,6 +6,8 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 **[Unrestricted upper density of 0.022442370495276](diamond/verification.md)** · Both arithmetic implementations and both radial comparisons passed. [Four-point inequality](diamond/README.md). An alternative radial choice gives a finite disjoint allocation of volume greater than 10.4859873350642 in radius $\sqrt3$ about each center. Independent review remains desirable.
 
+**[A discrete Korn inequality for the candidates](korn/korn.pdf)** · [Source and checks](korn/README.md). Deforming every original contact vector by less than $1/8$ after aligning a period deformation precludes a density increase, and equality requires a rigid motion. A bound of $1/10$ on the vector changes suffices for arbitrary placements without periods, with mean-square rigidity at equality.
+
 **[A local density bound from a finite spectral exclusion](aperture/aperture.pdf)** · [Source](aperture/aperture.tex) · [Short version with boundary error](neargrid/neargrid.pdf) · [Source](neargrid/neargrid.tex). It suffices to keep the spectrum near integer squared lengths through a finite radius. Errors on both sides are allowed. At equality with the origin isolated in the spectrum, this forces a periodic equality pattern everywhere.
 
 **[Periodic models for integer spectral support](shells/shells.pdf)** · [Source](shells/shells.tex). Even for distributional support, the number density is a multiple of $1/8192$. At any fixed accuracy and viewing radius, the volume of neighborhoods in a radius $R$ ball failing to match a periodic model of the same density is $O(R^{14})$.

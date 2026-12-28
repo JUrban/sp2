@@ -188,6 +188,8 @@ class Model:
         result = np.empty_like(x)
         for j, g in enumerate(self.blocks):
             I = np.flatnonzero((x >= bound) == j)
+            if not len(I):
+                continue
             w = image((g.u[y[I]] @ v[z[I], :, None])[:, :, 0])
             r = g.color[y[I]]
             result[I] = g.off[r] + g.cell[r, w]

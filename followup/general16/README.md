@@ -6,6 +6,8 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
 
+**[A uniform gap for the three-point bound](uniqueness/allradii/allradii.pdf)** · [Rational tables and two checks](uniqueness/allradii/README.md). Cohn, de Laat and Salmon's Theorem 1.1 cannot come within 2.4% of Barnes–Wall in dimension sixteen, even with no truncation. This uses their pointwise triangle sign. Bounds using a sum over the three vertices require a separate analysis.
+
 **[One missing neighbor in dimension sixteen](round/missing/missing.pdf)** · [Hypotheses and checks](round/missing/README.md). If a nonempty subset has 4319 contacts per site within it with integral products, all additional admissible sites fit simultaneously. Filling them gives the unique maximal extension, periodic with 4320 contacts at every site and number density $1/16$. For sufficiently small positive errors the entire packing still obeys the sharp upper bound.
 
 **[Quantitative rounding at one center](round/round.pdf)** · [Scope and rational checks](round/README.md). With 4320 neighbors, squared radii within $10^{-5}$ of four and mutual products within $10^{-5}$ of integers, the rounded Gram matrix is realized by a spherical 7-design. For 4319 half the tolerance suffices and the missing opposite completes it. No period assumption.

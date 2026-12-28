@@ -18,6 +18,15 @@ def verify_other():
             assert Y[Q.index((0, 0, 0, k[3] + 1))] > 0
             x, y, u = (5, 6, 3) if k[1] == 1 else (3, 5, 6)
             allowable = {0, 15, x, y, 15 ^ x, 15 ^ y, u}
+        if k == (2, 2, 2, 10):
+            assert Y[Q.index((0, 0, 0, 11))] > 0
+            for row, y in zip(Q, Y):
+                if y:
+                    continue
+                a, b, c = sorted(i % 3 for i in row[:3])
+                r = row[3] % 11
+                if b == 1 and (a == 1 or c == 1):
+                    assert r == {(0, 1, 1): 6, (1, 1, 1): 5, (1, 1, 2): 4}[a, b, c]
         masks = set()
         for v, q in zip(V, Q):
             flips = sum(n for i, n in zip(q, k) if i > n)
@@ -29,6 +38,8 @@ def verify_other():
                 continue
             mask = sum((i > n) << j for j, (i, n) in enumerate(zip(q, k)))
             masks.add(mask)
+            if k == (2, 2, 2, 10) and flips == 12:
+                assert ordinary % 2 == 1
             if special:
                 assert mask in allowable
                 if flips == 12:

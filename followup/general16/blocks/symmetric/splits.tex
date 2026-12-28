@@ -1,0 +1,390 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Twenty-six unequal partitions into four blocks},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}UNEQUAL BLOCKS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\flip}{\ast}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\odd}{\operatorname{odd}}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries Twenty-six unequal partitions\par}
+\medskip
+{\sffamily\color{leaf}\large Sharp size and even distances for four blocks of coordinates\par}
+\bigskip
+
+\noindent
+Use unit balls in $\R^{16}$ with all vectors of $2\Z^{16}$ as periods.
+Partition the coordinates into four nonempty blocks. After a common
+translation, assume that within each block of each center either all
+coordinates are integral or all are integral plus one half.
+Write $M$ for the number of centers in $[0,2)^{16}$.
+
+\begin{theorem}\label{main}
+For every unordered partition into four blocks except the following
+eight, $M\le4096$ and at equality all squared distances are even.
+\[
+ \begin{array}{cccc}
+ (1,3,4,8)& (1,3,5,7)&(1,4,4,7)&(2,2,4,8)\\
+ (2,2,6,6)& (2,4,4,6)&(3,4,4,5)&(4,4,4,4)
+ \end{array}
+\]
+The bound is attained, with maximal density $\pi^8/(16\cdot8!)$.
+\end{theorem}
+
+The separate paper \emph{Four blocks of four coordinates} proves
+the same conclusion in the last case in the array. Thus 27 of the
+34 partitions are covered by these two arguments. This paper uses
+the earlier results for at most three blocks, including the $4,4,8$
+case. For the last equality argument below we use the geometry of the
+ten-cube, starting from a Fourier restriction in a binary six-cube.
+
+\section{Finite pair tests}
+
+Represent a point modulo its periods by the four sector bits
+$b_i$ and four binary words $v_i$ of lengths $k_i$. A letter
+$(b_i,v_i)$ stands for $v_i+b_i\ones/2$. For a pair of words of
+this alphabet, call the set $S$ of blocks with changed sector bits
+its mask. Encode such sets as integers by taking the first bit least
+significant. Addition of masks is binary symmetric difference.
+Put $w(S)=\sum_{i\in S}k_i$. The type $s$ lists the Hamming
+distances on unchanged blocks and $\flip=k_i+1$ on changed blocks.
+The least squared distance between lifts is
+\[
+           c(s)=w(S)/4+\sum_{i\notin S}s_i .
+\]
+All other lifts change it by even integers. Require $c(s)\ge4$
+for distinct words. Each pattern of sector bits specifies a cell,
+and the last sector bit specifies a column of cells.
+
+The product kernel of \emph{Half steps in coordinate blocks},
+Section~2, applies to four blocks without change. For clarity write
+\[
+         F(s)=\sum_a Y_a\prod_{i=1}^4 K^{k_i}_{a_i}(s_i)
+\]
+where $K^k_0=1$, $K^k_{k+1}$ equals one on unchanged sectors and
+minus one across sectors, and for $1\le j\le k$ the function
+$K^k_j$ vanishes across sectors and is
+$\sum_l(-1)^l\binom dl\binom{k-d}{j-l}$ at ordinary distance $d$.
+These are positive semidefinite kernels by the Walsh character
+expansion. If
+\begin{equation}\label{test}
+ Y\ge0,\quad Y_0>0,\quad F(0)\le4096Y_0,\qquad
+                  F(s)\le0\quad(c(s)\ge4)
+\end{equation}
+then $M^2Y_0\le\sum_{x,y}F(s(x,y))\le4096M Y_0$. An extended
+Hamming code of length sixteen and its copy in the opposite sectors
+give $M=4096$, as in the earlier paper. Equality requires every
+distinct pair to give a kernel zero.
+
+\newpage
+A positive coefficient with a nonconstant index also forces
+vanishing of each corresponding character sum. The two pure indices
+$0,k+1$ use the constant and sector signs. A word index $j$ uses
+all Walsh characters on supports of size $j$, both with and without
+the sector sign, with a factor $1/2$ on the two copies. This follows
+by expanding the indicator that sectors agree. In particular if a
+nonempty binary support gives positive coefficients for every choice
+of pure indices on its unused blocks, its character sums to zero
+\emph{in every cell}. Indeed all 16 sector modulations have zero sum.
+
+\begin{lemma}\label{numerical}
+The 26 rows of \code{splits.json} satisfy \eqref{test} for the
+partitions of Theorem~\ref{main}. At allowed zeros $w(S)$ is divisible
+by four except possibly in these two cases, with allowed masks
+contained in the indicated sets.
+\[
+\begin{array}{c|c|c|c}
+ k& X&Y'&\text{possible masks}\\ \hline
+ (1,1,3,11)&5&6&0,3,5,6,9,10,15\\
+ (1,3,3,9)&3&5&0,3,5,6,10,12,15
+\end{array}
+\]
+For these two partitions and for $(2,2,2,10)$ the pure sign of
+the last sector has positive coefficient. At an allowed zero changing
+twelve coordinates, the ordinary Hamming distance is odd.
+
+For $(2,2,2,10)$, take a character index using word supports
+of sizes $a,b,c,h$, with pure indices counted as size zero.
+If at least two of $a,b,c$ equal one, its coefficient is positive
+unless $a+b+c+h=8$.
+\end{lemma}
+
+\begin{proof}[Finite calculation]
+Read each row as $(k,4096,Y)$ in lexicographic index order, last
+index fastest. The program \code{splits.py} substitutes the binomial
+formula along the four axes, testing the claims on the full product
+of type sets. The program \code{checkmore.py} uses Walsh sums on
+actual binary words for the same calculations. Both use integers.
+\end{proof}
+
+\section{Two exceptional changes of sector}
+
+Here and below assume $M=4096$. For the three specific partitions in
+Lemma~\ref{numerical} each column has size 2048 by the last sector
+sign. Changing twelve coordinates fixes the parity of the four
+common bits within each of the two cells, by comparison with one
+word in the other cell.
+
+In a binary code of size 2048 and length 15 with minimum distance
+three the balls of radius one partition the cube, by counting.
+Every four-bit parity sign then sums to zero on the code since
+its sum on each ball is $1+11-4=8$ times its value at the center.
+The conclusion holds also at length sixteen with minimum distance
+four, by deleting a coordinate outside the four.
+
+\begin{lemma}\label{cut}
+Consider a column of size 2048 with exactly two occupied cells,
+differing in the mask $U$ with $w(U)<8$. Suppose one cell has
+a fixed parity on a set $X$ of four bit positions. If $U$ meets
+$X$ and also has a position outside $X$, this is impossible.
+Here a mask also denotes the corresponding set of positions.
+\end{lemma}
+\begin{proof}
+Delete one bit in $U$ outside $X$ and forget the sector bits.
+Within each cell the minimum Hamming distance is still at least
+three. Across the two cells the Hamming distance on the unchanged
+positions is at least three since $w(U)/4<2$. Thus the result is
+a binary code to which the preceding argument applies.
+Invert one bit from $U\cap X$ in just the specified cell.
+The same reasoning applies to the new code. But subtracting
+the two zero sums forces the specified cell alone to have zero
+sum on its fixed parity, a contradiction.
+\end{proof}
+
+\newpage
+Apply the table to either of its two rows. The only possible change
+in a number of positions not divisible by four is $U=X+Y'$.
+Suppose this occurs. Translate the sector patterns to put $0,U$
+in the first column. In the other column only $15+X,15+Y'$ are
+possible, since $15+U$ is missing. If just one occurs it would
+give an optimal binary code of length sixteen with fixed parity
+on four positions by comparison with cell zero. Hence both occur.
+This excludes $X,Y'$ from the first column, again because $15+U$
+is missing. In cell zero the parity on $X$ is fixed, contradicting
+Lemma~\ref{cut}.
+
+\section{When two blocks merge}
+
+We now have $w(S)$ divisible by four for every difference.
+Translate one sector pattern to zero. Their binary span $H$ still
+has every weight divisible by four. Indeed all pairwise intersections
+have even size by the formula for weight of a sum, so this follows
+by bilinearity modulo two and induction.
+
+If two coordinate functionals on $H$ agree, merge their blocks.
+If the original patterns were translated, realize this translation by
+shifting the required blocks by one half. The three-block result
+then gives even distances. If $\dim H\le2$ and the four functionals
+are all distinct, one is zero. When $\dim H=2$, the three nonzero
+functionals are distinct, with every pair of their block sizes
+summing to a multiple of four. We address this possibility below.
+Three positive block sizes with all pair sums divisible by four
+must be congruent modulo four, all even. The fourth size is then
+congruent to them too since the total is sixteen.
+
+If $\dim H=3$, write $H$ as the kernel of one nonzero functional.
+When its support has size one, the other three block sizes are
+multiples of four, so all four are. Support size two gives an
+immediate merge. For size three the corresponding three block sizes
+have all pair sums divisible by four and the same reasoning as above
+applies. For size four this holds for every pair. For $\dim H=4$
+every block size is divisible by four directly.
+Thus, if there is no merge, either all block sizes are multiples of
+four or all are two modulo four. Of the partitions in the theorem this
+leaves only $(2,2,2,10)$.
+
+\section{A ten-cube argument for two, two, two and ten}
+
+All sector differences now have even weight in the four sector
+bits. Translate patterns to make the same true of the patterns
+themselves. Index the cells of column zero by $i\in\{0,3,5,6\}$
+and those of column one by their complementary patterns $15+i$.
+Between columns the same index gives complementary patterns,
+and different indices $i,j$ share exactly the two short blocks
+of the mask $i+j$. The parity on these four common bits is fixed
+in either cell. Costs between columns are even.
+
+If one column uses just one cell its binary code of size 2048
+prevents any different index in the other column, by the four-bit
+parity test. If a column uses exactly two indices $i,k$, any index
+$j$ in the other column outside those two gives the impossible
+configuration of Lemma~\ref{cut} with $U=i+k$ and $X=i+j$.
+Thus both columns use at most the same two indices. These patterns
+merge the two blocks of $i+k$ after translation, proving the claim
+in this case too.
+
+Suppose then that both columns have at least three indices.
+In every occupied cell there are at least two different fixed
+four-bit parities on pairs of short blocks, so all three such
+parities are fixed by addition. We work in a single column.
+For a ten-bit word $y$, a \emph{fiber} consists of the words at
+that $y$. It can meet only one cell since different cells at the
+same $y$ have cost at most $1+2=3$. The triple of parities of
+the short blocks has two possible values in a given cell, differing
+by $111$ in binary notation. In a fiber at most one occurs since
+opposite parities in all three blocks give cost three.
+
+\newpage
+\begin{lemma}\label{four}
+Every nonempty fiber has four words. In each of the three short
+blocks both alternatives of the prescribed parity occur. With the
+three parities fixed, the four words form one parity class in the
+three bits given by the first bit of each short block.
+\end{lemma}
+\begin{proof}
+Consider a Walsh character using one bit from each of two short
+blocks, none from the third, and $h$ of the last ten bits.
+By the final assertion of Lemma~\ref{numerical} its sum in each
+cell vanishes unless $h=6$. Multiply it by a parity sign on
+the third short block and one of the first two. This sign is
+constant in the cell. The new support sizes in the three blocks
+are $1,1,2$ in some order, so its sum vanishes unless $h=4$.
+Thus both sums always vanish. Fourier inversion on the last ten
+bits proves vanishing in each fiber.
+
+Take as signs the three first bits in the short blocks, using
+$(-1)^\text{bit}$. Their vectors over the fiber are pairwise
+orthogonal by the vanishing just proved. Multiplying all three
+by the first makes one constant, with the other two balanced
+and mutually orthogonal. The four combinations occur equally
+often, giving at least four words. On the other hand the three
+bits have minimum Hamming distance two since changing one of
+them changes two original bits. This gives at most four words,
+and at equality they are a parity class. Indeed an independent
+set of half the vertices in a regular connected bipartite graph
+is a whole part, by counting edges. This proves all assertions.
+\end{proof}
+
+Exactly 512 vertices of the ten-cube now have occupied fibers.
+In each cell write the triple of parities of an occupied fiber
+as $p_i+\sigma(y)111$, fixing one reference vector $p_i$ per
+index. All equations involving $\sigma$ are over $\bits$.
+Call $(i,\sigma)$ a class.
+
+\begin{lemma}\label{neighbors}
+An occupied ten-cube vertex has two occupied neighbors, both of
+its own index and opposite $\sigma$. An unoccupied vertex has
+eight occupied neighbors, two for each of the four indices,
+with just one $\sigma$ for each index.
+\end{lemma}
+\begin{proof}
+For each class form a function supported on its occupied vertices,
+equal there to the sign of the sum of the three first bits from
+Lemma~\ref{four}. Its Fourier support in the ten-cube has weight
+five. Indeed the character on these three bits has sizes $1,1,1$
+and its cell sums against the final ten bits vanish except at
+weight five, by Lemma~\ref{numerical}. Multiplying by the parity
+sign of one short block leaves sizes $1,1,1$ and separates the
+two classes of that cell by adding and subtracting the sums.
+Divide by the fiber size four. Since ten-cube adjacency has
+eigenvalue $10-2h$ at weight $h$ by summing single-bit flips,
+every vertex has neighbor sum zero for each such function.
+
+Two occupied neighbors of any vertex differ in two of the last
+ten bits. In the same class they must have opposite signs, since
+otherwise the two fibers have identical short words. Thus every
+class occurs among the neighbors either zero or twice. For different
+indices $i,j$, the two fibers must have opposite parity on their
+single common short block. Otherwise we could choose identical
+short words on that block by Lemma~\ref{four}, giving cost
+$2+1=3$. In particular both classes of one index cannot occur
+with another index, giving an upper bound of eight neighbors.
+
+At adjacent occupied vertices different indices are impossible.
+Even with opposite common parity we can choose words at distance
+one in that block, giving cost $1+1+1=3$. In the same class the
+two three-bit parity classes have representatives at distance at
+most one, so the cost can again be at most three. This leaves
+only the opposite class of the same index, giving at most two
+occupied neighbors. Summing these upper bounds over the cube gives
+$512(2+8)=5120$, exactly ten times the number of occupied vertices.
+Hence equality holds throughout.
+\end{proof}
+
+\newpage
+In particular all four indices occur. At each unoccupied vertex $v$
+let $\sigma_i(v)$ be the class bit of its neighbors of index $i$.
+The sum $\sigma_i(v)+\sigma_j(v)$ for $i\ne j$ is fixed independently
+of $v$, since the parities on the common block must be opposite.
+Choose constants $\gamma_i$ equal to the four class bits at one
+unoccupied vertex. At any unoccupied vertex $v$ we then have
+$\sigma_i(v)=\gamma_i+t(v)$ for a common bit $t(v)$.
+
+Define a bit on the entire ten-cube by
+\[
+  e(v)=
+   \begin{cases}
+     \sigma(v)+\gamma_i,&v\text{ occupied at index }i,\\
+     1+t(v),&v\text{ unoccupied}.
+   \end{cases}
+\]
+It changes across every edge. This follows immediately from
+Lemma~\ref{neighbors} for edges meeting an occupied vertex.
+At adjacent unoccupied vertices, at least six coordinate directions
+lead to occupied neighbors from both. The two neighbors in any one
+such direction are adjacent, hence have the same index and opposite
+class bits. This proves the change on the remaining edges. Thus $e$
+is the parity of the ten bits up to one common constant.
+
+For two occupied fibers of the same index the parity of the cost
+in the first six bits is the change of $\sigma$, hence the change
+of $e$. For different indices the common short block has parity
+difference $1+e(v)+e(w)$ by the defining relation for $\gamma$.
+The two changed blocks contribute one, again giving parity
+$e(v)+e(w)$ in the first six bits. The last ten bits cancel this
+parity in both cases. This finishes the proof of Theorem~\ref{main}.
+\end{document}

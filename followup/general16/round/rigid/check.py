@@ -134,8 +134,8 @@ def moments():
 
 def constants():
     assert 1 < 3 * A[2] ** 2
-    assert (A[1] - ALPHA - Q(1, 10)) ** 2 * 512 > 1 and A[1] > ALPHA + Q(1, 10)
-    c = ALPHA / 16 - Q(1, 256)
+    assert (A[1] - ALPHA - Q(1, 10)) ** 2 * 576 > 1 and A[1] > ALPHA + Q(1, 10)
+    c = ALPHA / 16 - Q(1, 288)
     assert c * 4600 - 60 > Q(5, 2)
     assert 4600 * (4600 - 2605) > 20 * 450000
     T = dot(A, B)

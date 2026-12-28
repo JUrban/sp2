@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Sharp packings with half steps in coordinate blocks},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}HALF STEPS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\lab}{\epsilon}
+\newcommand{\flp}{\star}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\Cube}{\{0,1\}}
+\renewcommand\labelitemi{$\bullet$}
+
+\begin{document}
+
+{\sffamily\color{ink}\huge\bfseries Half steps in coordinate blocks\par}
+\medskip
+{\sffamily\color{leaf}\large Sharp size and even squared distances in dimension sixteen\par}
+\bigskip
+
+\noindent
+Consider centers at separation two in $\R^{16}$ with periods
+$2\Z^{16}$. We impose the following extra restriction on their
+positions, after one common translation. Fix a partition of the
+coordinates into blocks. At each center and in each block, either
+all coordinates are integers, or all coordinates are integers plus
+one half. These choices may vary independently with the block and
+the center. Write $M$ for the number of centers in $[0,2)^{16}$.
+
+\begin{theorem}\label{main}
+With one or two blocks, or with three blocks of any sizes other than
+$4,4,8$, we have
+\[
+             M\le 4096,\qquad
+             \Delta\le\frac{\pi^8}{16\cdot8!}.
+\]
+Both bounds are sharp. At equality every squared distance between
+centers is even. At most four patterns of fractional parts occur.
+\end{theorem}
+
+There are 21 unordered triples of positive sizes summing to sixteen.
+For twenty of them the size bound follows by finite Fourier analysis.
+The equality problem is subtler. Some of the functions in that proof
+vanish at pairs of odd squared distance. To exclude such pairs we
+first reduce to two blocks. For the split $4+12$ the argument then
+needs a connectivity property of a set of 1024 vertices of the
+binary twelve-cube. We give an elementary proof.
+
+\section{Examples and normalization}
+
+Use the binary linear code $C$ of length 16 with a parity check
+matrix whose columns are $(1,a)$ for all $a\in\bits^4$. Its size is
+$2^{11}$ since the matrix has rank five. Its minimum Hamming
+distance is at least four, since the columns are distinct and all
+words have even weight. For $h=(1/2,\ldots,1/2)$ and any coordinate
+permutation $\pi$, take
+\[
+      (C+2\Z^{16})\ \cup\ (h+\pi C+2\Z^{16}).
+\]
+Inside either part separation follows from the Hamming distance
+and the period lattice. Between the parts each squared distance
+is at least $16/4$. The packing therefore has $M=4096$, giving
+the stated density since the unit ball has volume $\pi^8/8!$.
+It works for every partition. Taking $\pi$ to interchange two
+coordinates changes $C$, since there exists a word differing on
+those positions and the difference with its image has weight two.
+For example choose an affine two-plane containing just one of the
+positions in $\bits^4$ and use its indicator. The displayed packing
+contains zero, yet is not closed under addition in this case.
+\newpage
+\section{The finite Fourier test}
+
+A block of size $k$ has a label $b\in\bits$ and a binary word
+$v\in\bits^k$, representing the coordinates $v+b\ones/2$ modulo two.
+For a pair of centers record the block type $q$, the Hamming
+distance between the words if the labels agree and the extra
+symbol $\flp=k+1$ otherwise. On the quotient by $2\Z^{16}$, the
+squared distance between the two centers is
+\begin{equation}\label{cost}
+       s(q)=\sum_{j:q_j\ne\flp} q_j+
+       \frac14\sum_{j:q_j=\flp} k_j .
+\end{equation}
+Indeed, every changed coordinate has distance $1/2$ modulo the
+period and each remaining coordinate has distance zero or one.
+Thus we need $s(q)\ge4$ for each distinct pair. All other lifts
+of any pair change its squared distance by an even integer,
+since $(x+2a)^2-x^2=4a(x+a)$ for $a\in\Z$ and $2x\in\Z$.
+
+For harmonic analysis use the binary group on the labels and
+words. This is simply a way of indexing the sites. The Euclidean
+sum of two representatives need not agree with the group sum.
+For one block define $P_i(q)$ by
+\[
+ P_0(q)=1,\qquad P_\flp(q)=(-1)^{[q=\flp]},
+ \qquad
+ P_i(q)=
+ \begin{cases}
+  [z^i](1-z)^q(1+z)^{k-q}&q\ne\flp,\\
+  0&q=\flp
+ \end{cases}
+ \quad (1\le i\le k).
+\]
+Here $[z^i]$ denotes a coefficient, and a condition in brackets
+denotes its indicator. The first two functions come from the
+constant and label characters. For $1\le i\le k$, take the sum
+of all word characters with support of size $i$, and average
+over multiplying them by the label character or leaving them
+unchanged. This gives exactly $P_i$ on differences.
+
+With nonnegative integer coefficients $a_t$ indexed by the
+product of block alphabets and $a_0>0$ form
+\[
+                F(q)=\sum_t a_t\prod_j P_{t_j}(q_j).
+\]
+For a set of $M$ sites, summing $F$ over all ordered pairs,
+including the diagonal, gives at least $a_0 M^2$. Every character
+contributes a nonnegative multiple of the square of its sum.
+Consequently the two checks
+\begin{equation}\label{two}
+    F(0)=4096a_0,\qquad F(q)\le0\quad(s(q)\ge4)
+\end{equation}
+give $a_0 M^2\le4096a_0 M$ by separation. At equality,
+\begin{enumerate}
+\item the type of every distinct pair must be a zero of $F$,
+\item each nonconstant character occurring in a term with $a_t>0$
+must have zero sum on the set.
+\end{enumerate}
+When a word character has nonempty support the second assertion
+applies with \emph{both} choices of the label character for that
+block.
+\newpage
+\section{Exact checks and reduction to two blocks}
+
+\begin{lemma}\label{computed}
+For all twenty triples of sizes in Theorem~\ref{main} there
+are coefficients satisfying \eqref{two}. For $s(q)\ge4$ with
+$F(q)=0$, the total number of coordinates in changed blocks is
+divisible by four. There are also functions satisfying \eqref{two}
+for the following two partitions, with these extra properties.
+\begin{enumerate}
+\item For $8+8$, $a_{\flp,0}$ and $a_{0,\flp}$ are positive.
+At any allowed zero changing exactly one label, the other block
+has Hamming distance $2,4$ or $6$.
+\item For $4+12$, $a_{0,\flp}>0$. If $i\in\{1,3\}$, then
+$a_{i,j}>0$ for every $j$ except possibly $8-i$.
+At any allowed zero changing only the second label, the first
+block has Hamming distance $1$ or $3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Finite calculation]
+Use \code{tables.json}. Each entry consists of the ordered block
+sizes $k$ followed by the integers $a_t$ in lexicographic order,
+last index fastest, $\flp$ last in each block. The test in
+\code{check.py} enumerates all the specified partitions, checks
+the coefficients and evaluates the function for all $q$ with
+$s(q)\ge4$ and at zero, using
+\[
+ [z^i](1-z)^q(1+z)^{k-q}
+    =\sum_{b=0}^i(-1)^b\binom qb\binom{k-q}{i-b}.
+\]
+It checks the indicated properties at all the zeros on the test
+set. The largest table has $7\cdot7\cdot8=392$ entries.
+
+The second check, \code{cross.py}, expands the character classes
+in the actual binary groups. It uses a Walsh transform on one
+block at a time, checking constancy on each type before forming
+the product. To clear halves, multiply each one-block function
+by two. Thus each character gets weight one in a nonempty
+word class, and weight two for a constant or pure label class.
+The inverse calculation reconstructs all the input weights up
+to the group order. Both checks use only integers.
+\end{proof}
+
+Every partition into one or two blocks admits a refinement to
+one of the twenty triples. To see this, split off a singleton
+from a nonsingleton block, twice if necessary. Thus the size
+bound follows in all cases. For equality translate one center
+to zero. Every other fractional pattern is supported on a union
+of blocks of size divisible by four. In an allowed triple at
+most one individual block has size divisible by four. Indeed
+two such blocks would force all three to have this property.
+Thus the only possible proper nonempty supports are this block
+and its complement. In particular there are at most four patterns.
+By merging blocks we are left with one block, $8+8$ or $4+12$.
+In the last two cases apply \Lem{computed} again to the merged
+partition.
+\newpage
+\section{Binary codes and two blocks}
+
+\begin{lemma}\label{perfect}
+A binary code of length sixteen and minimum Hamming distance
+at least four has at most 2048 words. At equality the words all
+have the same parity of total weight, and the sum of the bits
+in any fixed four coordinates is equally often even and odd.
+\end{lemma}
+
+\begin{proof}
+Delete one coordinate. The resulting length-fifteen code has
+minimum distance at least three, so the Hamming balls of radius
+one are disjoint. They have size sixteen, giving the bound.
+At equality these balls partition the cube, which is connected
+under single-bit changes. Thus their centers are connected under
+steps of distance three, since two balls with adjacent vertices
+have centers at distance at most three. On each such step the
+deleted bit must change. This proves the total parity assertion.
+
+Choose the deleted coordinate outside the four specified ones.
+The sign character on these four sums to zero over the cube.
+Its sum in each ball is $1+11-4=8$ times its value at the center.
+The parity assertion on the four coordinates follows.
+\end{proof}
+
+A cell will mean the words with a fixed pattern of labels.
+Suppose $M=4096$. With just one block both cells have size
+2048. Within a cell the squared distances are even by
+\Lem{perfect}. Between them $s=4$ and the lift observation
+after \eqref{cost} applies.
+
+\subsection*{Two blocks of size eight}
+
+Write $i,j$ for the labels. By the first part of \Lem{computed},
+the two pure label characters sum to zero. Both row sums and
+both column sums of the cell sizes are therefore 2048. If any
+cell is empty the two occupied cells have complementary patterns
+and we are back in the one-block case, after a translation.
+
+Suppose all four cells occur. On changing either label while
+fixing the other, the words in the unchanged block have even
+Hamming distance by the same lemma. In particular every word
+in a given cell has the same parity in that block, by comparison
+with any one word in its neighboring cell. This works for each
+block. The squared distances are therefore even within a cell,
+and also between cells by the allowed Hamming distances and
+the cost two for each changed label.
+
+\subsection*{One block of size four and one of size twelve}
+
+Again write $i,j$ for the labels, in that order. Each column
+$j$ contains 2048 words by the pure label character for the
+second block. If some cell is empty, the opposite cell in that
+column contains an optimal binary code. It cannot coexist with
+any word in its row in the other column. Indeed changing only
+$j$ requires odd Hamming distance on the four bits, which would
+fix their parity in the optimal code, contradicting
+\Lem{perfect}. This leaves the one-block case.
+\newpage
+\section{Four plus twelve with all four cells present}
+
+We first establish the following structural properties.
+\begin{enumerate}
+\item In each cell the four-bit word has constant parity.
+\item With each $(x,y)$ in a cell, where $x$ is the four-bit
+word, the pair $(x+\ones,y)$ belongs to that cell as well.
+\end{enumerate}
+For the first assertion use the odd Hamming distances on
+changing just $j$, comparing with any one word in the other cell.
+
+To see the second assertion, fix a word character whose support
+in the first block is an odd set of size $a$, and in the second
+a set of size $b$. Unless $b=8-a$, the character multiplied by
+\emph{any} choice of label characters has zero sum on the whole
+packing by \Lem{computed}. This includes $b=0$, since both the
+constant and label indices of the second block are covered.
+By summing with the signs of the four label characters this
+gives zero sum on each cell separately. In a fixed cell, replacing
+the first support by its complement multiplies the character
+by a constant sign by the first assertion. Since $8-a$ and
+$8-(4-a)$ are different, at least one of these two character
+sums is known to vanish. Hence they both vanish. Fourier inversion
+in the sixteen bits now proves the second assertion, since
+adding $\ones$ on the first four changes only characters of
+odd first degree.
+
+Fix a column $j$. For $i=0,1$ let $S_i$ be the set of twelve-bit
+words $y$ occurring in cell $(i,j)$, and set $S=S_0\cup S_1$.
+Between the two sets the Hamming distance is at least three, since
+the differing first label contributes just one in \eqref{cost}.
+For any $y\in S$, there are exactly two associated first words,
+a complementary pair by property 2 and the minimum distance four.
+In particular $|S|=1024$. No two members of $S$ can be adjacent
+in the twelve-cube. Within one cell two complementary pairs admit
+a choice of first words at Hamming distance at most two.
+
+Delete one of the first four coordinates of each binary word in
+the column and forget its first label. The resulting 2048 words
+are distinct with minimum Hamming distance at least three.
+This follows within cells by deletion and between cells by the
+distance between $S_0$ and $S_1$. Thus once again the radius-one
+balls partition the fifteen-cube. For $y\notin S$ each of the
+eight words with last twelve bits $y$ must be covered by changing
+one of those bits. Each neighbor of $y$ in $S$ covers exactly
+two of the eight words. We have proved
+\begin{equation}\label{balance}
+    A\ones_S=4-4\ones_S ,
+\end{equation}
+where $A$ sums over the twelve adjacent vertices.
+
+There is a classification of sets with this property
+\cite{arrays}. We need only the connectivity assertion below
+and prove it directly. It also applies without any assumption
+on lifts to sixteen coordinates.
+\newpage
+\begin{lemma}\label{components}
+If $S$ in the twelve-cube satisfies \eqref{balance}, the graph on
+$S$ joining words at distance two has precisely two components,
+the two parity classes. Each has 512 words.
+\end{lemma}
+
+\begin{proof}
+Binary characters of weight $r$ are eigenvectors of $A$ with
+eigenvalue $12-2r$. Thus $\ones_S$ has constant coefficient $1/4$
+and all other coefficients vanish outside weight eight. Weight
+twelve is absent so the two parities occur equally. Each
+five-dimensional face contains eight words of $S$, because
+every character of weight eight varies on that face.
+
+At $u\in S$ put a graph on the twelve coordinates, joining $i,j$
+if flipping them both stays in $S$. This graph is cubic. Indeed
+flipping $i$ alone leaves $S$, so there are three ways besides
+flipping back to return to $S$ in the next step.
+
+Suppose two components of the same parity exist. Choose a closest
+pair $u,v$ across them, with difference set $D$ of size $d$.
+Then $d\ge4$ is even. The set $D$ is independent in both coordinate
+graphs by minimality. Counting edges out of $D$ gives $d\le6$.
+
+If $d=6$, all edges of both cubic graphs cross the cut $D$.
+Choose a coordinate $k$ outside $D$, and neighbors $i$ at $u$ and
+$j$ at $v$ of this $k$, with $i\ne j$. Flipping $i,k$ at $u$ and
+$j,k$ at $v$ leaves two words in the respective components at
+distance four. This contradicts minimality.
+
+If $d=4$, the face on $D$ through $u$ contains just $u,v$ from
+$S$. The odd steps from $u$ would be adjacent to one of them
+and the two-bit steps are excluded by independence of $D$.
+Take an edge $i,k$ of the coordinate graph at $u$ with
+$i\in D$, $k\notin D$. The parallel four-face obtained by
+flipping $k$ contains six members of $S$ by the five-face count.
+Label its vertices by subsets of $D$ relative to $u$ with $k$
+already flipped. The singleton $\{i\}$ belongs to $S$. At most
+four of the six can avoid $i$, since they would form an independent
+set in a three-cube. So another member contains $i$. It must be
+a triple, since pairs containing $i$ are adjacent to the singleton,
+and $D$ itself is adjacent to $v$. The singleton and the triple
+give a path of two-bit steps from $u$ to $v$, again a contradiction.
+\end{proof}
+
+Since $S_0,S_1$ are nonempty and separated by at least three, they
+are precisely the two parity classes. Within a cell both blocks
+therefore have fixed parity. Changing only the first label costs
+one and gives odd distance on the second block. Changing only
+the second costs three and gives odd distance on the first block.
+Changing both costs four. This proves evenness in every case and
+completes Theorem~\ref{main}.
+
+\begin{thebibliography}{1}
+\bibitem{arrays}
+D.\,S.~Krotov and K.\,V.~Vorob'ev,
+\emph{On unbalanced Boolean functions with best correlation immunity},
+Electron.\ J.\ Combin.\ \textbf{27} (2020), P1.45.
+\arx{1812.02166}.
+\end{thebibliography}
+\end{document}

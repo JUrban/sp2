@@ -1,0 +1,600 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The period cells between 4G and 2L in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}INTERMEDIATE PERIODS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\kk}{\F_2}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\loc}{\mathcal A}
+\newcommand{\chk}{\code{check.py}}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\ih}{\mathrm i}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} The period cells between $4G$ and $2L$\\[3pt]
+in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 28 December 2026}
+\end{center}
+
+\begin{abstract}
+Let $L$ be Barnes--Wall of minimum length two, $G=L^*$ and
+$4G\subseteq H\subseteq 2L$. We classify exactly when the two-point
+Fourier linear program proves the sharp packing density on $G$
+with periods $H$. There are $133\,523$ such $H$ among $417\,199$.
+In these cases we prove that equality forces the extra periods
+$2L$, and bound the number of site changes needed to recover those
+periods near equality. In the other cases we give strict upper
+bounds on the power of the method. The proof uses nine small
+files of integers and direct Fourier transforms.
+\end{abstract}
+
+\section{The classification}
+
+Use separation at least two throughout. Let $G$ have the coordinate
+model of \cite{torus}. For the binary affine code $C_0$ on $\kk^4$,
+with entries zero and one represented over the reals, put
+\[
+  G=\bigcup_{c\in C_0}(D_{16}+c/2),\qquad
+  L=G^*,\qquad 2G\subset L\subset G .
+\]
+Here $D_{16}$ is the lattice of integer vectors of even sum.
+The covolumes of $G,L$ are $1/16,16$ respectively.
+In $G$ squared lengths are integral with minimum two.
+In $L$ they are even with minimum four. See \cite[Section 1]{torus}
+for direct checks and the isometry of $L$ with $\sqrt2 G$.
+
+On $G/4G$ the characters are $\ih^{x\cdot y}$ with $y\in L/4L$.
+A period lattice $H$ in the indicated range is specified by the
+subspace
+\begin{equation}\label{space}
+ J=\{y+2G:y\in L,\ y\cdot H\subseteq4\Z\}
+           \ \subseteq\ L/2G\simeq\kk^8 .
+\end{equation}
+Indeed $2G/4L$ annihilates $2L$, and taking annihilators gives
+the bijection. The quadratic form
+\[
+                     Q(y+2G)=|y|^2/2\bmod 2
+\]
+is well defined by duality and integrality of squared lengths in $G$.
+Write $k=\dim J$ and $s=\#\{j\in J:Q(j)=1\}$. We will use the condition
+\begin{equation}\label{class}
+ \boxed{\quad k\le2\qquad\text{or}\qquad
+   k=3,\ s>0\qquad\text{or}\qquad k=4,\ s>8 .\quad}
+\end{equation}
+
+Set $r=2^k=[2L:H]$, $M=65536r$, and $X=G/H$. We have
+$|X|=256M$ and $\cov(H)=16M$. An $H$-periodic packing with
+centers in $G$ corresponds to a subset $A\subseteq X$ for which
+$(A-A)\cap\sh=\varnothing$, where $\sh$ consists of the classes
+of vectors of squared length two or three. Their representatives
+are unique because $H$ has minimum length at least four.
+Call such an $A$ admissible. No closure under addition is assumed.
+
+\begin{theorem}\label{main}
+If \eqref{class} holds, the maximum size of $A$ is $M$, giving
+the sharp density $\pi^8/(16\cdot 8!)$. At equality the lifts
+are $2L$-periodic with all squared distances even. For $m=|A|\le M$
+one can obtain a $2L$-periodic packing by changing the occupation of
+at most $644(M-m)$ classes in $X$.
+\end{theorem}
+
+\begin{theorem}\label{limit}
+The two-point Fourier linear program on $X$ is sharp for the
+bound $M$ if and only if \eqref{class} holds.
+\end{theorem}
+
+Thus Theorem~\ref{main} holds for every period lattice in the first
+two doublings from $2L$ and for some lattices up to four doublings,
+with as many as $268\,435\,456$ possible sites. Equality cases
+are on the periodic list in \cite[Theorem 4]{mod}, subject to the
+grid and period conditions. Theorem~\ref{limit} leaves the actual
+packing problem open in the other cells. In particular it gives no
+packings denser than Barnes--Wall.
+
+\section{Two-point tests}
+
+Use the unnormalized Fourier transform with the above characters.
+A primal test on $X$ is a real function $f$ with
+\[
+ f(0)=1,\qquad f\le0\ \text{off }\{0\}\cup\sh,\qquad
+ \widehat f\ge0 .
+\]
+Maximize $\widehat f(0)$. For any admissible set,
+\begin{equation}\label{double}
+ m\ \ge\ \sum_{a,b\in A}f(a-b)
+ =\frac{1}{|X|}\sum_{y\in\widehat X}
+   \widehat f(y)|\widehat{\ind_A}(y)|^2
+ \ \ge\ \frac{m^2}{|X|}\widehat f(0).
+\end{equation}
+The example $A=L/H$ has size $M$. Hence $\widehat f(0)\le256$,
+and 256 is exactly the target.
+
+A dual test is a real function $g$ on $\widehat X$ with
+\[
+ g(0)=1,\qquad g\ge0,\qquad \widehat g\ge0,\qquad
+                     \widehat g=0\text{ on }\sh .
+\]
+Then $\widehat f(0)\le\sum_y\widehat f(y)g(y)
+=\sum_x f(x)\widehat g(x)\le\widehat g(0)$.
+We provide explicit tests in both directions. No theorem about
+numerical optimization is used.
+
+If $J'\subseteq J$, its period lattice $H'$ contains $H$.
+A primal test of positive value for $J$ gives one for $J'$
+by summing over the fibers of $G/H\to G/H'$ and normalizing at
+zero. More precisely, the sum on the zero fiber is at most one,
+and it is positive for positive objective by Fourier positivity
+on the smaller group. Thus the value after normalization can only
+increase, and at 256 it stays 256. In particular the transform
+on the retained frequencies is then unchanged. Conversely, a
+dual test for $J'$ extends by zero to the larger frequency set,
+and its transform is pulled back. This preserves the required signs,
+zeros and value.
+\section{Subspace types and certificates}\label{sub}
+
+We give the finite data of the proof here. Sections~\ref{orbits}
+and \ref{check} specify the enumeration and the exact checks.
+The names in the table distinguish orbits under five specified
+isometries of $G$. No assertion about generating all isometries
+is needed. The labels for a basis are integers between 0 and 255,
+defined in Section~\ref{orbits}. The last column lists the types
+of the codimension one subspaces, without multiplicities.
+
+\begin{center}
+\small
+\begin{tabular}{crrll}
+\toprule
+Type & Number & $s$ & Basis labels & Hyperplane types\\
+\midrule
+0a & 1 & 0 & & \\
+1a & 135&0& 1&0a \\
+1b & 120&1& 24&0a \\
+2a & 1575&0& 1,2&1a \\
+2b & 3780&2& 1,24&1a, 1b \\
+2c & 4320&1& 1,128&1a, 1b \\
+2d & 1120&3& 24,44&1b \\
+\textbf{3a} & 2025&0& 1,2,4&2a \\
+3b & 9450&4& 1,2,24&2a, 2b \\
+\textbf{3c} & 37800&2& 1,2,64&2a, 2b, 2c \\
+3d & 7560&6& 1,24,44&2b, 2d \\
+3e & 40320&4& 1,24,128&2b, 2c, 2d \\
+4a & 135&0& 1,2,4,8&3a \\
+4b & 135&0& 1,2,4,16&3a \\
+4c & 2025&8& 1,2,4,24&3a, 3b \\
+4d & 28350&4& 1,2,4,32&3a, 3b, 3c \\
+\textbf{4e} & 3150&12& 1,2,24,44&3b, 3d \\
+\textbf{4f} & 75600&8& 1,2,24,64&3b, 3c, 3d, 3e \\
+\textbf{4g} & 67200&6& 1,2,64,128&3c, 3e \\
+\textbf{4h} & 24192&10& 1,24,44,128&3d, 3e \\
+5a & 2025&8& 1,2,4,8,16&4a, 4b, 4c, 4d \\
+5b & 9450&16& 1,2,4,24,32&4c, 4d, 4e, 4f \\
+5c & 37800&12& 1,2,4,32,64&4d, 4f, 4g \\
+5d & 7560&20& 1,2,24,44,64&4e, 4f, 4h \\
+5e & 40320&16& 1,2,24,64,128&4f, 4g, 4h \\
+6a & 1575&24& 1,2,4,8,16,32&5a, 5b, 5c \\
+6b & 3780&32& 1,2,4,24,32,64&5b, 5c, 5d, 5e \\
+6c & 4320&28& 1,2,4,32,64,128&5c, 5e \\
+6d & 1120&36& 1,2,24,44,64,128&5d, 5e \\
+7a & 135&56& 1,2,4,8,16,32,64&6a, 6b, 6c \\
+7b & 120&64& 1,2,4,24,32,64,128&6b, 6c, 6d \\
+8a & 1&120& 1,2,4,8,16,32,64,128&7a, 7b \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We need direct tests only for the six bold rows. In the first
+table below each primal test has value 256. We call a frequency
+\emph{additional} if its image in $J$ is nonzero and give the
+least value of the transform there. In the second table we give
+matching primal and dual values.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+Type & Primal support & Minimum on additional frequencies\\
+\midrule
+3c & 2592289 & $2408205/773507096$\\
+4e & 7080289 & $234/6125$\\
+4h & 2306401 & $3043/148992$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{crrr}
+\toprule
+Type & Primal support & Dual support & Common value \\
+\midrule
+3a & 2918332 & 5805768 & $769156173824/3031790369$\\
+4f & 2685698 & 4605784 & $49215727616/193060157$\\
+4g & 2772103 & 5379112 & $5521982464/21729157$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Taking hyperplanes repeatedly from 3c, 4e and 4h gives exactly
+\[
+  \text{0a, 1a, 1b, 2a, 2b, 2c, 2d, 3b, 3c, 3d, 3e, 4e, 4h}.
+\]
+These are exactly the rows satisfying \eqref{class}.
+Every other row contains one of 3a, 4f, 4g and hence admits a
+dual value strictly below 256. Isometries in our enumeration
+preserve the forbidden shells and act on the two paired groups,
+so existence of a test holds throughout its orbit. This proves
+Theorem~\ref{limit}, subject to the finite checks. The number of
+sharp cells is
+\[
+  1+255+10795+(97155-2025)+(3150+24192)=133523 .
+\]
+
+\section{Recovering the smaller periods}\label{recover}
+
+Let \eqref{class} hold and choose a primal test as above, passing
+to a smaller $J$ if necessary. Its transform is at least
+$\eta=1/322$ on all additional frequencies. If $k=4$ we can take
+$\eta=1/50$. Write $b_z$ for the number of occupied sites over
+$z\in G/2L$, and put
+\[
+       D=m-\sum_z b_z^2/r=\sum_z b_z(1-b_z/r).
+\]
+Averaging $\ind_A$ over $2L/H$ keeps just the old frequencies
+$2G/4L$. Its squared norm in counting measure is $\sum_z b_z^2/r$.
+Thus the contribution to Parseval's identity of the additional
+frequencies is exactly $D$. Keeping their contribution in
+\eqref{double} gives
+\begin{equation}\label{extra}
+           m^2+\eta M D\le Mm .
+\end{equation}
+This proves the size bound and gives $D=0$ at equality.
+Consequently every fiber is full or empty at equality.
+
+Take the new set consisting of all fibers with $b_z>r/2$.
+The number of changes is
+$\sum_z\min(b_z,r-b_z)\le2D\le644(M-m)$.
+If two selected fibers have base difference represented by a
+forbidden vector, translation by that vector gives a bijection
+between the fibers. Their two strict majorities would meet under
+the bijection, contradicting admissibility. No forbidden vector
+projects to zero. This proves the claimed approximation by
+a $2L$-periodic packing.
+
+\subsection{Control of odd squared distances}
+
+Let $P$ count ordered pairs in $A$ of odd squared distance. With
+$d=M-m$ we have
+\begin{equation}\label{odd}
+                 P\le md+\tfrac74 MD
+                     \le\left(1+\tfrac{7}{4\eta}\right)md .
+\end{equation}
+In particular equality in the size bound forces all squared
+distances even, completing Theorem~\ref{main}.
+
+Indeed let $S_i$ denote the classes of squared length $i$ for
+$i=2,3$ and $\OO$ all classes of odd squared length. Consider on
+$X$ the function
+\[
+            f_0=\ind_{\{0\}}+\ind_{S_2}/32+\ind_{S_3}/256
+                    -\ind_{\OO}/M .
+\]
+On the old frequencies the Fourier transform equals the one
+of \cite[Section 2]{torus}, hence is nonnegative with value 256
+at zero. This follows also by summing $f_0$ over the fibers,
+since parity is well defined modulo $L$.
+On the additional frequencies the last term vanishes. The check
+in Section~\ref{check} gives a lower bound of $-7/4$ on the
+other terms together. The analogue of \eqref{double} gives
+\[
+              m-P/M\ge m^2/M-\tfrac74 D ,
+\]
+proving \eqref{odd}.
+\section{Moving the sites and periods}\label{deform}
+
+\begin{cor}\label{motion}
+Assume \eqref{class}. Let $T$ have singular values in $[1-t,1+t]$
+for $t\ge0$. Suppose a packing of separation at least two is
+invariant under $TH$ and every center is within $W$ of the same
+translate of $TG$. Its number density is at most $1/16$ in either
+of the following regimes.
+\begin{enumerate}
+\item $T$ is orthogonal and $2W<2-\sqrt3$.
+\item $\sqrt2\,t+W\le1/3200000$.
+\end{enumerate}
+In the first regime equality forces the rounded sites to be
+a $2L$-periodic reference in the original coordinates. In the
+second, equality forces $T$ orthogonal and the actual centers
+to be such a reference up to isometry.
+\end{cor}
+
+\begin{proof}
+After translating and rotating, take $T=I+E$ symmetric positive
+definite. In the first regime take $t=0$. Since
+$2W<\sqrt2(1-t)$, each center has a unique nearest site, and no
+two centers share a label. The labels are separated by at least
+two since $\sqrt3(1+t)+2W<2$. The set of labels and the
+displacements from their images under $T$ are $H$-periodic.
+Theorem~\ref{main} now applies to the labels modulo $H$ and proves
+the first claim.
+
+In the second regime put $U=1/3200000$ and suppose the density
+is at least $1/16$. We have
+\[
+  1-\delta=m/M\ge\det T\ge(1-t)^{16}\ge1-16t,\qquad
+                  0\le\delta\le 5\cdot10^{-6}.
+\]
+We apply the odd-pair deletion and vacancy arguments from
+\cite[Section 4]{torus}. We spell out the dependence on the
+size of the period here. By \eqref{odd}, $P\le cmd$ with
+$c=565$ for $k\le3$ and $c=89$ for $k=4$.
+
+Project the labels to $G/L$, retaining multiplicity. First discard
+the odd-distance neighbors of a label with at most $cd$ such
+neighbors. Translate by this label. All remaining labels have
+quadratic form zero for $|x|^2\bmod 2$ on $G/L$. As shown in
+\cite[Section 4]{torus}, one can discard at most
+$2\sqrt{3P}$ more to obtain a subset of a translate of an even
+unimodular lattice $N$ containing $L$. Indeed at each of at most
+four steps one extends a totally singular space by a remaining
+label outside it, deleting the conflicts of this label. With more
+than $\sqrt{3P}$ eligible labels one can delete at most
+$\sqrt{P/3}$ at a step. With fewer or equally many one discards
+these and finishes. At four extensions all remaining labels are
+already in the space. If $P=0$ no deletion is needed.
+
+Write $m'$ for the remaining size, $\delta'=1-m'/M$. Thus
+\[
+   \delta'\le(1+c)\delta+\tfrac72\sqrt{c\delta}
+          \le566\delta+84\sqrt\delta<0.191 .
+\]
+Also $\delta'\le61500\delta$. If $\delta>0$ then
+$\sqrt\delta\le\sqrt M\delta$, and we use
+$566+84\sqrt{2^{19}}<61500$ for $k\le3$ and
+$90+34\sqrt{2^{20}}<61500$ for $k=4$.
+
+The vacancy inequality in \cite[Section 4]{torus} gives
+\[
+       \log\det T\ge \|E\|_{\mathrm F}^2
+                         -41 U \frac{\delta'}{1-\delta'} .
+\]
+Here $H\subseteq L\subset N$ and a period contains $16M$ sites
+of $N$. The argument uses the two root moments of $N$, with
+480 roots of squared length two and second moment $60I$.
+The total vacancy deficit in that argument becomes
+$32(16M-m')-480m'=512(M-m')$. The same constants apply because
+for $a=4U-2U^2$ we have
+\[
+   \frac{240}{1800a}-\frac7{12}>1,\qquad
+   \frac{512(96a+192U)}{1800a}<41.
+\]
+Now $41U\cdot61500/(1-0.191)<1$. Comparing with
+$\log\det T\le\log(1-\delta)\le-\delta$ gives $\delta=0$, $E=0$.
+The labels are an equality reference. Contact vectors move by
+at most $2W<1/8$, so periodic rigidity \cite[Theorem 1]{korn}
+gives a common translation.
+\end{proof}
+
+\section{Enumerating the subspaces}\label{orbits}
+
+Use a basis matrix $B$ with rows generating $G$. Specifically
+$2B^\top$ is the column Hermite normal form of the array of
+generators of $2G$, consisting of the columns
+\[
+   4e_i,\quad \mathbf1,\quad 2(e_i+e_{15})\ (i<15),
+     \quad (\text{bit }j\text{ of }i)_{i=0}^{15}\ (0\le j<4).
+\]
+Here the first family uses all 16 indices and bit zero is least
+significant. These vectors generate the stated lattice by the
+definition of $G$. Coordinates are rows. Physical sites have
+form $xB$ and frequencies $yB^{-\top}$. The pairing in the
+character is $xy^\top\bmod4$.
+Set $C=B^{-\top}B^{-1}$, an integral matrix since $L\subset G$.
+Then the class of a frequency modulo $2G$ is specified by
+$yC\bmod 2$. Read each binary word $v$ as $\sum_i v_i2^i$.
+The 256 distinct words $yC\bmod 2$ are assigned labels 0 to 255
+in increasing order. The check verifies that the labels add by
+bitwise exclusive or. Compute $Q$ using $yCy^\top/2\bmod 2$.
+
+Use the five isometries of \cite{four}, checked in its file
+\chk. They consist of three coordinate permutations, a sign change,
+and four identical normalized Walsh matrices of size four in
+diagonal blocks. The permutations on indices flip bit zero,
+rotate the four bits, and add bit zero to bit one. The sign
+is changed where both low bits are one. For each matrix $R$
+we check orthogonality and integrality of $BRB^{-1}$. On
+frequency coordinates use $(BRB^{-1})^{-\top}$.
+
+The script \code{space.py} starts with the zero space. Extend
+each representative by one new vector in all possible ways.
+Process the resulting spaces in lexicographic order of their
+sorted label lists. Whenever a space has not been reached, name
+a new type and enumerate its orbit by closure under the five
+permutations of the labels. Every space occurs since it has a
+hyperplane of a previously enumerated type. We also check that the
+count at each dimension is
+\[
+            \prod_{i=0}^{k-1}\frac{256-2^i}{2^k-2^i} .
+\]
+For each new type, enumerate its hyperplanes as kernels of the
+nonzero binary functionals in a basis and look up their types.
+The output is \code{space.log}. The last two columns in the
+classification table suffice to reproduce the inclusion argument
+together with the names of the six tested types.
+\section{Direct verification of the signs}\label{check}
+
+The files for this paper are in
+\code{followup/general16/sparsegrid/periods}. Only NumPy, SymPy
+and the Python standard library are needed. Run in that directory
+\begin{Verbatim}[fontsize=\small]
+python -B space.py
+python -B lift.py
+python -B check.py
+\end{Verbatim}
+The programs import the basis, short-vector enumeration,
+isometries and several array operations from \code{../four/check.py}.
+The main verification also runs the subspace and inclusion checks.
+
+\subsection{The signed function on additional frequencies}
+
+Use the full group $G/4G$ and hence all $y\in L/4L$. All additional
+frequencies of every cell occur this way. In the coordinates
+of $B$ write $y=b+2v$ with $b,v$ binary. On the additional
+frequencies $bC$ has nonzero reduction modulo two. For each orbit
+of such $b$ under the five isometries, we need only one representative
+with all $65536$ choices of $v$, since the shells are invariant.
+For a fixed $b$, accumulate the terms
+\[
+            \ih^{xb^\top}\left(256\ind_{\{0\}}(x)
+                         +8\ind_{S_2}(x)+\ind_{S_3}(x)\right)
+\]
+by the low part $x\bmod 2$. The remaining transform is binary
+Walsh in that part. The program \code{lift.py} gives
+\[
+\begin{array}{c|rrr}
+  b\text{ as integer}&1&2&14\\\hline
+  \text{orbit size}&30720&2160&32400\\
+  \min_v 256\widehat f_0(b+2v)&32&-448&-128 .
+\end{array}
+\]
+The three sizes add to $65536-256$.
+This proves the assertion used for \eqref{odd}.
+
+\subsection{Coordinates in a period cell}
+
+The nine remaining files in \code{data/} are checked by direct
+transforms on the \emph{whole} groups. No constancy on orbits is
+needed. For the subspace representative $J$ from the table, let
+$W$ be the binary space of the $b$ for which the label of $bC$
+belongs to $J$. Then $|W|=2^{8+k}$. Write $Y$ for the matrix of
+an ordered binary basis of $W$. Choose it so that $b=zY$ in binary
+arithmetic indexes $W$ in increasing order as the integer for $z$
+increases. The program checks this directly. Now use the addresses
+\begin{align*}
+ \text{physical}\quad x=a+2u &\longleftrightarrow (a,l),&
+              l&=uY^\top\bmod 2,\\
+ \text{frequency}\quad y=b+2v &\longleftrightarrow (z,v),&
+              b&=zY\bmod 2 .
+\end{align*}
+Here $a,u,b,v$ are binary 16-tuples, and $z,l$ have $8+k$ bits.
+The pairings are exactly
+\begin{equation}\label{phase}
+      \ih^{ab^\top}(-1)^{lz^\top+av^\top} ,
+\end{equation}
+where the first product is over the integers using entries zero
+and one. This proves that the physical addresses distinguish
+precisely the classes in $X$. To represent a given $l$ take the
+first $u$ in binary order giving this label.
+
+\subsection{Expanding and testing the integers}
+
+For type \code{3a}, for example, the primal file is \code{3a.txt}
+and the dual one \code{3a-dual.txt}. In each file the first line
+specifies the side. The next lines until a blank line are
+$16$-by-$16$ matrices of residues modulo four in row-major order.
+The remaining lines contain a 16-digit representative modulo four,
+a nonzero signed integer weight and the size of its part.
+
+Start with zero weights. For each line, take the indicated address,
+put the weight there and close under the listed matrices, acting
+on rows by right multiplication. At each step take the canonical
+representative just described, apply a matrix modulo four, convert
+to an address and add any as yet unassigned addresses with the same
+weight. The size of the added part is checked. These instructions
+just specify a compressed function. In particular there is no
+need to verify a claim about a generated group.
+For speed the program uses separate tables for low and high
+parts. The high part contributes only to the high digits of the
+image and can be added there by exclusive or.
+
+Apply the binary Walsh transform in the second coordinate of the
+input, multiply by the first factor of \eqref{phase}, transpose
+and apply the binary Walsh transform again in the new second
+coordinate. This works in both directions. At multiplication by
+the phase, verify that every entry requiring an imaginary phase
+is zero. Each binary stage replaces disjoint pairs $(p,q)$ by
+$(p+q,p-q)$, one digit at a time. Every partial sum is bounded by
+the sum of absolute input weights, checked to be below $2^{62}$.
+Thus signed 64-bit arithmetic suffices. The digit calculations
+use small integer matrices, and the flattened addresses are below
+$2^{28}$.
+
+The program checks all the signs on input and output and the
+value at zero. The exceptional set $\sh$ is generated by the
+coordinates in \cite[Section 2]{torus}, giving $4320+61440$
+different nonzero addresses. A primal file allows positive entries
+only there and at zero. A dual file requires zeros there in the
+transform. All values in Section~\ref{sub} divide by the positive
+integer at zero on input. The output log gives counts of zeros
+as well. Together the checks establish the tables and complete
+the proof.
+
+\begin{thebibliography}{9}
+\bibitem{torus} JUrban/sp2 research repository,
+\emph{Packing on the reciprocal Barnes--Wall grid with doubled
+Barnes--Wall periods}, research draft,
+\code{followup/general16/sparsegrid/torus.pdf}.
+\bibitem{four} JUrban/sp2 research repository,
+\emph{The exact two-point Fourier limit for the period group $4G$},
+research note, \code{followup/general16/sparsegrid/four/}.
+\bibitem{mod} JUrban/sp2 research repository,
+\emph{A modular Fourier bound for sphere packing in dimension
+16 with forbidden distances}, research draft,
+\code{followup/solo16/modular.pdf}.
+\bibitem{korn} JUrban/sp2 research repository,
+\emph{A discrete Korn inequality for optimal candidates
+in dimension sixteen}, research draft,
+\code{followup/general16/korn/korn.pdf}.
+\end{thebibliography}
+\end{document}

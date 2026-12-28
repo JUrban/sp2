@@ -2,9 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 04:48 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 05:13 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
+
+**Near-term work.** Check [the centered interval method](center/axis/criterion.md) in Section 4 first. The most useful immediate result would move a proved endpoint, with exact comparisons and verifiers. In parallel think about a way to control the intermediate displacements.
 
 The [relative displacement theorem](roots/roots.pdf) needs labels, and the [perturbation theorem](korn/korn.pdf) needs a correspondence with the contacts of a model. The [four-step grid](quarter/quarter.pdf) needs fewer labels but still a discretization. In the next stage return to arbitrary center measures. Keep track of which statements require the statistics of actual point configurations. Two-point positivity alone has a known gap. Test new inequalities first on the extremal examples, sparse finite configurations and the numerical optimizers of weaker bounds.
 
@@ -12,13 +14,13 @@ The [relative displacement theorem](roots/roots.pdf) needs labels, and the [pert
 
 **Geometry project.** Try to lower the cost of the missing labeling step by recovering coordinates from contact patterns or by an inequality that does not require the labels. For arbitrary packings also seek an improvement to the four-point bound by detecting unrealizable stars. A different direction is an isolated result for an unrestricted number of translates of some family of period lattices.
 
-**Grid project.** The [34-word example](slice/README.md) blocks a proposed proof by slicing. Can the short triples in the full grid pay for the defect in the [finite Fourier bound](quarter/quarter.pdf)? Start with even parity and no pairs at squared grid distance ten. Watch whether excluding these severely affects the relaxation. If the effect is tiny, a larger semidefinite program of the same kind may have low priority.
+**Grid project.** The [sharp result of 40 under divisibility](slice/forty.pdf) blocks a proposed proof by slicing even for a very restricted distance set. Can the short triples in the full grid pay for the defect in the [finite Fourier bound](quarter/quarter.pdf)? Start with even parity and no pairs at squared grid distance ten. Watch whether excluding these severely affects the relaxation. If the effect is tiny, a larger semidefinite program of the same kind may have low priority.
 
 ### What power can we get from the signed Fourier identity?
 
 **Resolved at 03:00.** Exclusion of only finitely many compact subintervals strictly inside $(1,2),(3,4),\ldots$ does suffice for the sharp upper density bound. For the full alternating intervals, the distributional support condition even forces periodicity. The [earlier possible exceptions of volume $O(R^{14})$](shells/shells.pdf) are impossible. The new argument recovers sparse defects one at a time by their quadratic phase correlations. See the [proof audit](intervals/README.md).
 
-**Why this matters.** Reducing the forbidden region makes the remaining general problem more focused. Ultimately the objective is to pay for genuine energy in the forbidden bands by a density loss, or to change methods. The sharp upper bound remains unproved for arbitrary packings. The latest [unrestricted computation](diamond/verification.md) gives 0.022442370495276. The [24-dimensional lift](lift/lift.pdf) is a useful diagnostic. Sections 9 and 10 disprove two scalar reductions by a perturbation with 2160 fixed contacts.
+**Why this matters.** Reducing the forbidden region makes the remaining general problem more focused. Ultimately the objective is to pay for genuine energy in the forbidden bands by a density loss, or to change methods. The sharp upper bound remains unproved for arbitrary packings. The latest [unrestricted computation](varying/README.md) gives 0.022431126838456. The [24-dimensional lift](lift/lift.pdf) is a useful diagnostic. Sections 9 and 10 disprove two scalar reductions by a perturbation with 2160 fixed contacts.
 
 ## 1. Which ambient geometric hypotheses can be eliminated?
 

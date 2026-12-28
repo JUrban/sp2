@@ -3,10 +3,11 @@
 Run python check.py. Standard library only, no optimization. See allradii.pdf.
 """
 
+import itertools
+import sys
 from fractions import Fraction as Q
 from math import comb, factorial, isqrt, lcm
 from pathlib import Path
-import sys
 
 HERE = Path(__file__).resolve().parent
 M, N = 8250, 270000
@@ -41,7 +42,7 @@ def angular(L):
     lines = (HERE / "angles.txt").read_text().splitlines()
     for line in lines:
         index, point, part = line.split()
-        i, t, a = int(index), Q(point), Q(int(part), 10**15)
+        i, t, a = int(index), Q(point), Q(int(part), 10**9)
         assert i in (0, 1, 2) and -1 < t <= limits[i] and a >= 0
         z = [Q(1), t]
         for j in range(1, L + 1):
@@ -75,7 +76,7 @@ def profile():
     for line in lines[1:]:
         idx, amt = map(int, line.split())
         x = Q(idx, 40)
-        level = Q(amt, 10**18)
+        level = Q(amt, 10**16)
         assert x > r and x >= 2
         cap = vlo * Q(17, 160) * (1 - p if x < RADII[1] + 2 else 1)
         assert 0 <= level <= cap
@@ -124,7 +125,7 @@ def check_positive(b, depth=0):
     while b:
         left.append(b[0] << (len(b) - 1))
         right.append(b[-1] << (len(b) - 1))
-        b = [x + y for x, y in zip(b, b[1:])]
+        b = [x + y for x, y in itertools.pairwise(b)]
     n1, d1 = check_positive(left, depth + 1)
     n2, d2 = check_positive(right[::-1], depth + 1)
     return n1 + n2, max(d1, d2)

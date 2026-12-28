@@ -19,6 +19,11 @@ def git(*args):
 
 if __name__ == "__main__":
     path = Path(sys.argv[1]).absolute()
+    section = "overlap" if len(sys.argv) < 3 else sys.argv[2]
+    if section == "flat":
+        parts.append(base + section)
+    elif section != "overlap":
+        raise ValueError(section)
     rev = git("rev-parse", "HEAD").decode("ascii").strip()
     git("archive", "--prefix=sp2/", "-o", str(path), rev, "--", *parts)
     with zipfile.ZipFile(root / "deliverables/replay-inputs.zip") as src:
@@ -27,7 +32,7 @@ if __name__ == "__main__":
                 out.writestr("sp2/" + source + name, src.read(source + name))
             out.writestr(
                 "sp2/START-HERE.txt",
-                "Read followup/general16/overlap/README.md\n"
+                f"Read followup/general16/{section}/README.md\n"
                 "The pinned C verifier is already unpacked.\nCommit " + rev + "\n",
             )
     print(path, rev)

@@ -22,7 +22,7 @@ def cubic(m, pmax, u):
 a = Q(".025")
 t = Q(".0252")
 d = 2 - 2 * t
-delta = a * a / 4
+delta = a * a / (2 * d)
 assert d > Q("1.94")
 assert (a + t + delta) / (1 - delta) < Q(".051")
 c = Q(".051")

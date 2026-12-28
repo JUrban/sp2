@@ -28,7 +28,7 @@ Retain the $m$ centers with $v_i<a$. Take $\beta_i$ to be their signed coordinat
  G_{ii}=1-D+v_i-2\beta_i^2,\qquad
  G_{ij}\le(v_i+v_j)/2-D-2\beta_i\beta_j\quad(i\ne j).
 \]
-With $D\in[-.0252,0]$ this bounds the normalized off-diagonal entries by $(.025+.0252+.025^2/4)/(1-.025^2/4)<.051$. If 35 points contribute, apply the preceding calculation to any 35, with $B=I+(.051J-G')/(1-.051)$ using their normalized Gram matrix $G'$ and the matrix of ones $J$. On $\ker G'$ the form of $B$ is at least the identity. On the orthogonal complement of the ones it is at most the identity. The min-max principle gives $u=0$ and $P=1+35\cdot.051/(1-.051)$. This is impossible by the cubic test.
+With $D\in[-.0252,0]$ this bounds the normalized off-diagonal entries by $(.025+.0252+\epsilon)/(1-\epsilon)<.051$ with $\epsilon=.025^2/(2\cdot1.9496)$ since $d\ge1.9496$. If 35 points contribute, apply the preceding calculation to any 35, with $B=I+(.051J-G')/(1-.051)$ using their normalized Gram matrix $G'$ and the matrix of ones $J$. On $\ker G'$ the form of $B$ is at least the identity. On the orthogonal complement of the ones it is at most the identity. The min-max principle gives $u=0$ and $P=1+35\cdot.051/(1-.051)$. This is impossible by the cubic test.
 
 Suppose now that $W>30$. Then $31\le m\le34$ and $\sum v_i<a(m-30)$. This time use the matrix with diagonal zero and off-diagonal entries equal to the squared distances between the retained centers minus one. Write $\mathbf1$ for the column of ones, $\delta=-D$ and $t=\max(\delta,.01)$. We have
 \[

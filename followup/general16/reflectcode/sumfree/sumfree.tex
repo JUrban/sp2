@@ -1,0 +1,510 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Lattices without short triangles in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SHORT TRIANGLES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\shorts}{\mathcal X}
+\newcommand{\med}{\mathcal Y}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\J}{\mathcal J}
+\newcommand{\vv}{\mathbf v}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Lattices without short triangles in dimension sixteen}\\[5pt]
+{\large\color{ink} A covolume bound with applications to sphere packing}\\[9pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+\begin{abstract}
+Let $M$ be a full Euclidean lattice of dimension sixteen. Suppose no
+three distinct lattice points have all three pairwise distances less
+than two. We prove that $\cov(M)>4.28119$ by a computer-assisted
+argument. The proof uses two ranges of vector lengths, a positive
+semidefinite angular kernel and an assignment of terms to triples
+of lines. It does not assume any integrality of the metric or any
+theorem on optimal lattice packings. A consequence is a strict
+Barnes--Wall density bound on binary packings occupying more than
+one quarter and at most $107/400$ of the labels, in every binary
+rank. We also obtain a geometric restriction on six independent
+translates. General optimality in dimension sixteen remains open.
+\end{abstract}
+
+\section{Results and applications}
+In the graph on a Euclidean lattice $M$ join distinct points at distance
+strictly below two. We call a triple of pairwise adjacent vertices
+a short triangle. This includes collinear triples. The graph can
+have edges even when it has no triangles. For example, take a cubic
+lattice with step $\sqrt2$.
+
+\begin{theorem}\label{main}
+If $M$ has rank sixteen in $\R^{16}$ and has no short triangle, then
+\[
+  \cov(M)>B,\qquad B=4.2811995996 .
+\]
+\end{theorem}
+Here $\cov(M)$ denotes the volume of a fundamental region.
+The graph hypothesis concerns all sites of $M$ whether or not they
+carry balls. We first give applications, then prove the theorem.
+
+For an arbitrary subset $P$ of such a lattice, let $\alpha$ be its
+upper fraction of occupied sites, taking the limsup over growing
+balls with arbitrary centers. Its upper number density is
+$\alpha/\cov(M)$, by the uniform asymptotic count of lattice sites.
+Hence if distinct points of $P$ have separation at least two and
+$\alpha\le107/400$, the upper packing density of unit balls is at most
+\[
+ \frac{\pi^8}{8!}\frac{107}{400B}<\frac{\pi^8}{16\cdot8!}.
+\]
+This assertion on subsets needs no periodicity.
+
+\begin{cor}\label{binary}
+Let $\pi_0:M\to V$ be a surjective homomorphism to a binary vector
+space. For a nonempty $C\subset V$ put $\alpha=|C|/|V|$.
+If $\pi_0^{-1}(C)$ has separation at least two and
+\[
+   \frac14<\alpha\le\frac{107}{400},
+\]
+its volume per site exceeds $B/\alpha>16$. This holds in every
+binary rank with arbitrary metric.
+\end{cor}
+\begin{proof}
+A nonzero vector shorter than two has label outside $C+C$.
+Translate a hypothetical short triangle to $0,x,y$.
+The three labels of $x,y,x-y$ are nonzero and distinct and form
+the nonzero elements of a plane. At most one label in each coset
+of this plane is occupied, contrary to $\alpha>1/4$.
+Now apply Theorem~\ref{main}.
+\end{proof}
+The conclusion also holds for $1/4<\alpha\le B/16$.
+At the exact threshold $1/4$ the plane argument does not apply.
+The binary setup includes packings invariant under reflection about
+every site. After translating one site to zero, composition of the
+reflections gives all periods in $2M$, where $M$ is the integer
+span of the sites. It follows that $M$ is discrete, and in full rank
+one can use the quotient by the period group.
+
+\paragraph{A restriction on short triangles.}
+More generally take any lattice $M$ of covolume $D$ in this dimension.
+Choose a collection of antipodal pairs of nonzero vectors shorter
+than two which contains at least one edge vector up to sign from
+every short triangle.
+In order of length, greedily take real linearly independent
+representatives $v_1,\ldots,v_r$ from this collection. Then
+\begin{equation}\label{stretch}
+ D>B\prod_{i=1}^r \frac{|v_i|}{2}.
+\end{equation}
+
+In fact stretch orthogonal directions adapted to the flag of successive
+spans by the factors $2/|v_i|$ in order and leave the complement
+unchanged. Each selected pair, including the dependent ones, reaches
+length at least two. To see this, take the first span containing it.
+Its old length is at least that of the corresponding representative
+and the entire span is stretched by at least the required factor.
+No distances decrease, so apply Theorem~\ref{main} after stretching.
+
+For example, consider the six-point affine basis in a quotient
+of rank five. Identify its labels of differences with the even subsets
+of six indices by sending an even subset to the sum of the indexed
+basis points. All pairs and zero are allowed.
+The possible labels of vectors shorter than two are four-sets
+and the full set. A short triangle must use three four-sets
+whose complementary edges form a perfect matching. Indeed adding
+the full set to a four-set gives an allowed pair, and two different
+four-sets with incident complementary edges also sum to a pair.
+Thus for each fixed index one can select just the vectors used by
+short triangles whose complementary edge contains that index.
+If the volume per site were below sixteen, then $32D/6<16$.
+For every one of these six selections \eqref{stretch} then requires
+\[
+   \prod_{i=1}^r \frac{|v_i|^2}{4} < (3/B)^2 .
+\]
+This tests actual triangles even when many short labels occur
+outside them. It does not decide the six-point case.
+
+\section{Assigning the terms}
+Assume henceforth that $M$ has no short triangle.
+Use $s_x=|x|^2/4$. A line means the unordered antipodal pair
+$\{x,-x\}$ for one nonzero vector, so it specifies the length as well
+as the direction. Each nonzero vector has $s_x\ge1/4$, since otherwise
+$0,x,2x$ would make a short triangle. Put
+\[
+ h=3/2,\qquad
+ \shorts=\{x:1/4\le s_x<1\},\qquad
+ \med=\{x:1\le s_x<h\},
+\]
+where the last two sets consist of lines.
+Two distinct lines $x,y$ in $\shorts$ satisfy $s_{x\pm y}\ge1$
+by the triangle hypothesis. For any two distinct input lines,
+the two output lines $x\pm y$ are nonzero and distinct. They
+recover the unordered input pair by taking half-sums and half-differences.
+For input parameters $r,s$ their ordered output parameters satisfy
+\begin{equation}\label{pair}
+  u\le r+s,\qquad v=2(r+s)-u\ge r+s .
+\end{equation}
+Calling one output the smaller always refers to its parameter.
+For equal lengths break ties in any fixed way.
+
+\begin{lemma}\label{unique}
+Among the outputs of pairs of distinct $\shorts$ lines mark an output
+if the other output has parameter below two. A line is marked at
+most once. No double $2x$, $x\in\shorts$, is an output of such a pair.
+\end{lemma}
+\begin{proof}
+Fix an output $w$. Suppose the other outputs in two occurrences
+are $z,z'$. If they give the same line the input pairs coincide.
+Otherwise both half combinations $(z\pm z')/2$ are nonzero
+differences or sums of representatives of $\shorts$ lines, as seen
+by subtracting $(w\pm z')/2$ from $(w+z)/2$.
+They have parameter at least one, also when a combination is a double.
+Consequently $s_z+s_{z'}\ge4$, which precludes two marks.
+
+For the other assertion, if $2x=y+z$ for distinct lines in
+$\shorts$, then $(y-z)/2=x-z$ belongs to $M$.
+Its parameter is $(s_y+s_z)/2-s_x<1$. But it is a nonzero
+difference of representatives of $\shorts$ lines, impossible.
+\end{proof}
+
+We give a criterion using one-line terms $J_0$ on $\shorts$, $J_1$
+on $\med$ and $H$ on all remaining lines, and pair terms
+$K_{ij}(r,s,t)$ between lines of types $i,j$ from $\shorts,\med$,
+respectively. The argument $t$ is either output parameter. We require
+symmetry under swapping the inputs with their types, and invariance
+under $t\mapsto2(r+s)-t$. Extend all functions to the closed
+parameter intervals, using the indicated type at each endpoint.
+The extensions need not agree there.
+
+\paragraph{Single lines.}
+Assume $H(s)\le0$ for $s\ge h$ and $J_1(s)\le0$ on $[1,h]$.
+For $x\in\shorts$ with parameter $r$ group its double with it. Require
+\begin{align}
+ J_0(r)+J_1(4r)+K_{01}(r,4r,r)&\le0
+   &&(1/4\le r\le3/8),\label{small}\\
+ J_0(r)+H(4r)&\le0 &&(3/8\le r\le1).\label{double}
+\end{align}
+
+\paragraph{Pairs in $\shorts$.}
+With the two input parameters $r,s\in[1/4,1]$ put
+\[
+  L(t)=K_{01}(r,t,s)+K_{01}(s,t,r),\qquad v=2(r+s)-u.
+\]
+To $K_{00}(r,s,u)$ add the following terms, requiring the result
+to be nonpositive in each row. We number rows as in the verifier.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Test & $u$ & $v$ & Terms to add\\
+\midrule
+4 & $[1,h]$ & $[1,h]$ & $L(u)+L(v)+J_1(u)+J_1(v)$\\
+5 & $[1,h]$ & $[h,2]$ & $L(u)+J_1(u)+H(v)$\\
+6 & $[h,2]$ & $[h,2]$ & $H(u)+H(v)$\\
+7 & $[1,h]$ & $[2,3]$ & $L(u)+H(v)$\\
+8 & $[h,2]$ & $[2,3]$ & $H(v)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $u\ge1$, $u\le r+s<2$ and $v<3$ for actual pairs.
+At an endpoint use the row dictated by the half-open line types and
+the strict marking rule. In each row the single-line terms are
+exactly those of marked outputs. The $L$ terms use the two mixed
+pairs formed with each output in $\med$.
+\paragraph{Remaining tests.}
+For inputs of types $i,1$ with $i=0,1$ require
+\begin{equation}\label{left}
+ K_{i1}(r,s,t)\le0\qquad (h\le t\le r+s),
+\end{equation}
+on their respective parameter intervals.
+For $1\le r,s,t\le h$ require
+\begin{equation}\label{yyy}
+  K_{11}(r,s,t)+K_{11}(r,t,s)+K_{11}(s,t,r)\le0 .
+\end{equation}
+Finally, use $1/4\le r\le1$ and $1\le s,t\le h$ in
+\begin{align}
+ K_{11}(s,t,r)+K_{01}(r,t,s)+K_{01}(r,s,t)&\le0
+   &&(|s-t|\le r),\label{xyy}\\
+ K_{11}(s,t,r)+K_{01}(r,t,s)&\le0 &&(t\ge r+s).\label{drop}
+\end{align}
+At $t=r+s$ both tests are required.
+
+\begin{prop}\label{account}
+Under the preceding sign conditions the sum of all the one-line
+terms and all unordered pair terms on distinct lines of
+$\shorts\cup\med$ is nonpositive, assuming absolute convergence.
+\end{prop}
+\begin{proof}
+Use \eqref{small}--\eqref{double} and then the five rows for pairs in
+$\shorts$. By Lemma~\ref{unique} these do not reuse any single-line
+term. The unused single-line terms are nonpositive.
+We detail the pair accounting to justify the remaining tests.
+
+A mixed pair from $\shorts,\med$ with an output in $\shorts$ has
+only one such output, since the two output parameters have mean
+at least $1+1/4$. If this output is its input of type zero, up to sign,
+then the other input must be its double. This is the pair in
+\eqref{small}. Otherwise the type zero input and output recover
+a unique pair in $\shorts$ whose output is the type one input.
+This accounts exactly for the $L$ terms in the table.
+All other mixed pairs with smaller output of parameter at least $h$
+are covered by \eqref{left}. Assign each remaining mixed pair
+to the pair in $\med$ formed by its input and its smaller output
+of type one. These are distinct lines since a double of a type one
+line cannot be of type zero.
+
+Now take a pair in $\med$. Its larger output has parameter at least
+two. If the smaller output has parameter at least $h$, apply
+\eqref{left}. If it is in $\med$, the three type one lines are
+distinct and each two produce the third as their smaller output.
+Thus \eqref{yyy} groups these pairs in triples. Neither case can
+receive a mixed pair since such an assignment requires a type
+zero output.
+
+In the last case let the smaller output be in $\shorts$ with
+parameter $r$, and the two inputs in $\med$ have parameters $s\le t$.
+The mixed pair of parameters $r,t$ gives $s$ as its smaller output
+since $s<r+t$. The other mixed pair gives $t$ as the designated
+smaller output if $t<r+s$ and does not if $t>r+s$. At equality
+the tie choice decides this assignment. Thus exactly the required
+terms are covered by \eqref{xyy} or \eqref{drop}.
+\end{proof}
+
+\section{The lower bound}
+Here are the Fourier and angular hypotheses that complement the
+preceding upper estimate. Use $N=65535$ and coefficients $z_j$ for
+$0\le j\le49$. Set
+\[
+  B_j(t)=\sum_{m=0}^j\binom jm\frac{7!}{(7+m)!}(-t)^m,\qquad
+  P=\sum_j z_j B_j,\qquad Q=\sum_j (-1)^j z_j B_j.
+\]
+We require $Q\ge0$ on $[0,\infty)$ and $Q(0)>0$.
+With the Fourier convention using $e^{-2\pi i x\cdot y}$,
+\[
+ f(x)=e^{-5|x|^2/2}P(5|x|^2),\qquad
+ \widehat f(y)=(2\pi/5)^8e^{-2\pi^2|y|^2/5}Q(4\pi^2|y|^2/5).
+\]
+Indeed $\sum_j\binom{7+j}7 B_j(t)v^j=(1-v)^{-8}\exp(-tv/(1-v))$.
+Multiply by $e^{-t/2}$ at $t=5|x|^2$ and transform the Gaussian.
+This changes $v$ to $-v$ and $t$ to $4\pi^2|y|^2/5$ and contributes
+the displayed constant. Compare coefficients.
+Use $H(s)=2N e^{-10s} P(20s)$ for \emph{all} parameters $s$.
+Poisson summation on $M$ gives
+\begin{equation}\label{pois}
+ \frac{(2\pi/5)^8Q(0)}{\cov(M)}
+       \le P(0)+\frac1N\sum_{x\ {\rm line}}H(s_x).
+\end{equation}
+
+Write $T_j$ for the Chebyshev polynomials of the first kind.
+Use the column vectors
+\[
+ \vv_0(r)=\left(1-\frac{4r-1}8\right)^8
+       \big(T_j((8r-5)/3)\big)_{j=0}^5,\qquad
+ \vv_1(s)=\left(1-\frac{4(s-1)}5\right)^4
+       \big(T_j(4s-5)\big)_{j=0}^3 .
+\]
+For $0\le j\le6$ take positive semidefinite matrices $G_j$
+with blocks $M_{il}^{(j)}$ indexed by the two types, in that order,
+of sizes six and four. At $j=0$ add a first row and column with entries
+$g,c_0^\top,c_1^\top$ in that row. The enlarged matrix is required
+to be positive semidefinite. With $C^7_m$ the Gegenbauer polynomials,
+set
+\begin{align*}
+ K_{il}(r,s,t)&=\sum_{j=0}^6
+   \vv_i(r)^\top M^{(j)}_{il}\vv_l(s)
+   \frac{C_{2j}^7((r+s-t)/(2\sqrt{rs}))}{C_{2j}^7(1)},\\
+ J_i(s)&=H(s)+c_i^\top\vv_i(s)+K_{ii}(s,s,0)/2.
+\end{align*}
+The even degrees give the required invariance on interchanging
+the outputs. The addition theorem for spherical harmonics gives
+\begin{equation}\label{positive}
+ \sum_{x\in\shorts\cup\med}\big(J_{i(x)}(s_x)-H(s_x)\big)
+   + \sum_{\{x,y\}\subset\shorts\cup\med}K_{i(x)i(y)}(s_x,s_y,s_{x-y})
+     \ge-g/2 ,
+\end{equation}
+where $i(x)$ is the type of the line and the second sum takes distinct
+lines. In detail, at each degree use Gram vectors from $G_j$
+with coefficients from the appropriate $\vv_i$. Tensor each resulting
+vector with the normalized degree $2j$ harmonic evaluation vector at
+the direction of its line. Sum over lines, adding the extra Gram
+vector once at degree zero. The squared norms summed over degrees
+give twice the left hand side plus $g$.
+
+\begin{prop}\label{criterion}
+If these data satisfy the hypotheses of Proposition~\ref{account},
+then
+\[
+ \frac{(2\pi/5)^8 Q(0)}{\cov(M)}\le Z=P(0)+g/(2N).
+\]
+\end{prop}
+\begin{proof}
+Add the sum of $H$ over all lines to the left side of \eqref{positive}.
+By Proposition~\ref{account} this gives at most zero. Thus
+$\sum_x H(s_x)\le g/2$ and \eqref{pois} proves the assertion.
+\end{proof}
+\section{Arithmetic of the certificate}
+\begin{lemma}
+The hypotheses of Proposition~\ref{criterion} hold with
+$Z>0$ and $(2\pi/5)^8Q(0)/Z>B$.
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+Use the arrays \code{z} and \code{G} of \code{cover.json} for
+$z_j,G_j$ respectively, with indices beginning at zero.
+Divide by the common scale $10^{16}$, or keep it throughout by
+homogeneity. The SHA-256 digest of the file is
+\begin{center}\footnotesize
+\code{1a086fbfe8f49f881411c63f3f9b3fda4960418f4b76002925d6b04bfc791f7b}.
+\end{center}
+Run the following command using Python with assertions enabled,
+NumPy and python-flint.
+\begin{center}
+  \code{python -B check.py cover.json}
+\end{center}
+Place \code{base.py}, \code{forms.py} and \code{check.py} with
+the witness. The files \code{core.py}, \code{verify.py} and
+\code{count.py} from the five-translate calculation go in the parent
+directory. Only arithmetic routines are reused, independently of
+the result about five translates.
+The verifier needs no numerical optimization.
+Here are details of the sign checks.
+
+\paragraph{Rays and ratio.}
+Check $G_j$ by symmetric elimination with positive rational pivots.
+Use the lower bound $3.141592653589793$ on $\pi$, verified by alternating
+sums in Machin's formula. The floor of the resulting ratio times
+$10^{10}$ is $42811995996$.
+Test $Q(t)\ge0$ for $t\ge0$ and $-P(t)\ge0$ for $t\ge30$
+by shifting and rescaling to the nonnegative ray.
+Nonnegative coefficients suffice. Otherwise subdivide at one, translating
+the right part and using reciprocal reversal and translation on
+the left. On a bounded interval $[l,h']$ use the same test with the
+substitution $(l+h't)/(1+t)$ after clearing denominators.
+
+\paragraph{Polynomial upper approximations.}
+Use the following rule for $H$ on each required bounded interval
+$[l,h']$. Write $s=m+\delta t$ with $m=(l+h')/2$,
+$\delta=(h'-l)/2$, $|t|\le1$. Denote the first $k$ terms of the
+exponential series by $A_k$. For $0\le x<k+1$ an upper bound on the
+remainder is $x^k/(k!(1-x/(k+1)))$. Use the sum and this bound to
+obtain $[a,b]$ enclosing $e^{10m}$ with $205$ terms, and $[c,e]$
+enclosing $e^{10\delta}$ with $142$ terms. For
+$J(t)=2N P(20(m+\delta t))$, start with
+$J(t)A_{142}(-10\delta t)/a$. The uniform error is at most
+\[
+  \|\operatorname{coeff}J\|_1
+    \big((1/a-1/b)e+(e-c)/a\big).
+\]
+Here the absolute Taylor tail for the second exponential is bounded
+by its tail at $10\delta$. Truncate each coefficient toward zero
+to an integer in the file scale and charge one unit each.
+Convert exactly to the Chebyshev basis by
+\[
+  t^j=2^{-j}\sum_{k=0}^j\binom jk T_{|j-2k|}(t).
+\]
+Discard small trailing coefficients and charge their sum in absolute
+value. Truncate the remaining Chebyshev coefficients to integers
+toward zero, charging one unit each. This suffices since
+$|T_i|\le1$ on $[-1,1]$. Add an integer strictly above the combined
+errors to the constant. This gives a polynomial upper bound in $s$.
+All occurrences of $H$ have positive sign.
+
+\paragraph{Diagonal and pair tests.}
+Use the univariate test on $J_1$, \eqref{small} and \eqref{double}
+with these upper polynomials. In \eqref{small} the mixed Gegenbauer
+argument is one. For three variables we clear positive denominators
+using the even degrees. In tests 0 and 1, corresponding to
+\eqref{left}, use $t=h+(r+s-h)w$ with $0\le w\le1$ and
+$r+s\ge h$. Multiply by $(rs)^6$. Tests 2, 3 and 12 are
+\eqref{xyy}, \eqref{yyy} and \eqref{drop}, multiplied by $(rst)^6$.
+In rows 4 through 8 use parameters $r,s,u$ and impose the interval
+for $v$ by two linear inequalities. In the equal-interval rows
+one can test both orders of $u,v$. Multiply by $(rs)^6$ and also by
+$u^6$ or $v^6$ for each of $u,v$ used in an $L$ term.
+This gives a sufficient polynomial inequality on each domain.
+
+\paragraph{Boxes intersecting linear constraints.}
+Begin with side $1/4$ in each variable and skip boxes disjoint from
+a required half-space. Transform to tensor Bernstein coefficients
+exactly using the coefficient of $x^j$ at index $i$ in degree $d$
+on $[l,h']$,
+\[
+ \binom di^{-1}\sum_{k=0}^j\binom jk\binom{d-j}{i-k}
+       l^{j-k}(h')^k .
+\]
+Drop a common positive denominator. Scale down by a common power of
+two, rounding upward to integers of magnitude at most $2^{60}$.
+Split dyadically as needed by de Casteljau averaging rounded upward.
+All these averages fit in signed 64-bit arithmetic. A nonpositive
+maximum suffices by the nonnegative Bernstein basis.
+
+For a box crossing the boundary of a condition $\ell\ge0$ with
+$\ell$ affine, one can also try adding a nonnegative multiple of
+$\ell$. Its Bernstein coefficients are its values at the Bernstein
+grid. Scale these coefficients by a common positive denominator to
+obtain integers $q_i$, checking by absolute sums that all the
+partial sums fit in $2^{60}$ in magnitude. For current integer upper
+coefficients $a_i$, it suffices to find an integer $c\ge0$ with
+$a_i+cq_i\le0$ at every index. Test that all positive $a_i$ have
+$q_i<0$, then take the largest $\lceil a_i/(-q_i)\rceil$ over
+those entries. Check the upper bounds $\lfloor-a_i/q_i\rfloor$
+for $q_i>0$ by division. Thus no large products are needed.
+
+The run takes $87$ initial boxes after exclusions and symmetry, and
+$5172$ final boxes. Adding \code{--fine --full} starts with side
+$1/8$ and omits the symmetry reductions, giving $757$ initial boxes
+and $9295$ final boxes. Both runs pass. 
+\end{proof}
+Proposition~\ref{criterion} and the lemma give Theorem~\ref{main}.
+
+\end{document}

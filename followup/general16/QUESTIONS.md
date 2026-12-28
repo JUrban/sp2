@@ -2,21 +2,19 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 02:43 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 03:01 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 The [relative displacement theorem](roots/roots.pdf) needs labels, and the [perturbation theorem](korn/korn.pdf) needs a correspondence with the contacts of a model. The [four-step grid](quarter/quarter.pdf) needs fewer labels but still a discretization. In the next stage return to arbitrary center measures. Keep track of which statements require the statistics of actual point configurations. Two-point positivity alone has a known gap. Test new inequalities first on the extremal examples, sparse finite configurations and the numerical optimizers of weaker bounds.
 
-**Fourier project.** Try to localize the sign of a Fourier multiplier when its square root has singularities at integer spheres. Examine whether a failure of a quantitative bound forces an infinite measure on defects with finite total local departure. A second approach is to interpolate between physical and Fourier exclusions using a combination of the two modular kernels. Check the rates of decay before using any asymptotic sign condition.
+**Fourier project.** The [alternating interval proof](intervals/intervals.pdf) and [time interpolation paper](chirp/chirp.pdf) have resolved both questions from the last review. The next issue is how to pay for energy in the remaining intervals. One idea is to interpolate between physical and Fourier exclusions using a combination of the two modular kernels. Check the rates of decay before using any asymptotic sign condition. A second question is whether a high frequency condition alone forces periodic or arithmetic structure without assuming signs elsewhere. The amplitude identity would still provide large ordinary Fourier means. The step from there to finite rational grids needs a replacement.
 
 **Geometry project.** Try to lower the cost of the missing labeling step by recovering coordinates from contact patterns or by an inequality that does not require the labels. For arbitrary packings also seek an improvement to the four-point bound by detecting unrealizable stars. A different direction is an isolated result for an unrestricted number of translates of some family of period lattices.
 
 ### What power can we get from the signed Fourier identity?
 
-The [negative spectral intervals](visible/visible.pdf) and [frequency tolerance](aperture/aperture.pdf) are two different sufficient conditions. A stronger condition to aim for would forbid only finitely many compact subintervals strictly inside $(1,2),(3,4),\ldots$. To get that variant one has to handle linear losses near an endpoint. Directly bounding the multiplier by a small number loses even when the spatial error is very sparse.
-
-**Tests.** Seek an estimate for energy in the interior of allowed bands in terms of energy in the interior of forbidden bands and local departure from reference. Also test a spatial rigidity argument in the exact spectral case. Are the [exceptions of volume $O(R^{14})$](shells/shells.pdf) impossible even at lower densities? Caution applies to a jump from distributional support to simple annihilation.
+**Resolved at 03:00.** Exclusion of only finitely many compact subintervals strictly inside $(1,2),(3,4),\ldots$ does suffice for the sharp upper density bound. For the full alternating intervals, the distributional support condition even forces periodicity. The [earlier possible exceptions of volume $O(R^{14})$](shells/shells.pdf) are impossible. The new argument recovers sparse defects one at a time by their quadratic phase correlations. See the [proof audit](intervals/README.md).
 
 **Why this matters.** Reducing the forbidden region makes the remaining general problem more focused. Ultimately the objective is to pay for genuine energy in the forbidden bands by a density loss, or to change methods. The sharp upper bound remains unproved for arbitrary packings. The latest [unrestricted computation](diamond/verification.md) gives 0.022442370495276. The [24-dimensional lift](lift/lift.pdf) is a useful diagnostic. Sections 9 and 10 disprove two scalar reductions by a perturbation with 2160 fixed contacts.
 

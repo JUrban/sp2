@@ -6,6 +6,10 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 **[Unrestricted upper density of 0.022442370495276](diamond/verification.md)** · Both arithmetic implementations and both radial comparisons passed. [Four-point inequality](diamond/README.md). An alternative radial choice gives a finite disjoint allocation of volume greater than 10.4859873350642 in radius $\sqrt3$ about each center. Independent review remains desirable.
 
+**[Alternating spectral intervals](intervals/intervals.pdf)** · [Source and exact tests](intervals/README.md). Distributional spectral support at squared frequencies in $[0,1],[2,3],\ldots$ forces periodicity at every density, including possible sparse defects. The sharp upper bound follows with only finitely many of the excluded intervals, each shortened at both ends. This extends the visible frequency and aperture results.
+
+**[From spectral shells to periodic packings](chirp/chirp.pdf)** · [Source and guide](chirp/README.md). Squared frequencies tending to the integers at infinity imply exact periodicity in dimension sixteen. Interpolation of squared Fresnel transforms gives a more general statement for translation bounded measures in every dimension.
+
 **[A bound on relative displacements with arbitrary vacancies](roots/roots.pdf)** · [Source and checks](roots/README.md). A small explicit bound on relative motion along root steps suffices. Actual displacements need not be bounded, even modulo affine maps. The proof allows arbitrary holes and nonperiodic placements.
 
 **[Vacancies in a strained lattice](holes/holes.pdf)** · [Source and checks](holes/README.md). Allow independent errors up to $W$ about a single affine image of either even unimodular lattice. Singular values within $t$ of one and $\sqrt2\,t+W\le1/50$ suffice. No occupation pattern is prescribed.
@@ -16,7 +20,7 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 **[A local density bound from a finite spectral exclusion](aperture/aperture.pdf)** · [Source](aperture/aperture.tex) · [Short version with boundary error](neargrid/neargrid.pdf) · [Source](neargrid/neargrid.tex). It suffices to keep the spectrum near integer squared lengths through a finite radius. Errors on both sides are allowed. At equality with the origin isolated in the spectrum, this forces a periodic equality pattern everywhere.
 
-**[Periodic models for integer spectral support](shells/shells.pdf)** · [Source](shells/shells.tex). Even for distributional support, the number density is a multiple of $1/8192$. At any fixed accuracy and viewing radius, the volume of neighborhoods in a radius $R$ ball failing to match a periodic model of the same density is $O(R^{14})$.
+**[Periodic models for integer spectral support](shells/shells.pdf)** · [Source](shells/shells.tex). Even for distributional support, the number density is a multiple of $1/8192$. At any fixed accuracy and viewing radius, the volume of neighborhoods in a radius $R$ ball failing to match a periodic model of the same density is $O(R^{14})$. The [later proof](chirp/chirp.pdf) eliminates these exceptions entirely.
 
 **[Sharp bound under a spectral condition](visible/visible.pdf)** · [Source](visible/visible.tex). Vanishing Fourier coefficients at squared frequencies in a finite initial list of intervals $(1,2),(3,4),\ldots$ suffice, by using the earlier stability theorem. For the full list the proof is independent and forces exact integrality and identical shell counts at every center. This condition permits cancellations between translates.
 

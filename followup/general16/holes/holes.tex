@@ -1,0 +1,447 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Affine strain, vacancies and independent displacements in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}VACANCIES AND STRAIN}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Tt}{\mathsf T}
+\newcommand{\Ro}{\mathcal R}
+\newcommand{\WW}{W}
+\newcommand{\spac}{\mathcal V}
+\newcommand{\aff}{\mathcal A}
+\newcommand{\dd}{\delta}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Affine strain, vacancies and independent\\[2pt]
+ displacements in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+Let the centers of a packing of unit balls be within $W$ of
+a fixed affine image of either even unimodular lattice of rank
+sixteen, with all singular values of the linear part within $t$
+of one. When $\sqrt2\,t+W\le1/50$, its upper number density
+is at most $1/16$, with no assumptions on which sites are used.
+For periodic displacements we bound the loss in log density
+below by terms measuring the affine strain, the shortage of
+occupied sites and the mean square changes at certain contacts.
+We extend a discrete Korn estimate to partially occupied
+neighborhoods by charging the errors to missing root neighbors.
+\end{abstract}
+
+\section{The geometric condition}
+
+Write $D_j$ for the vectors in $\Z^j$ with even coordinate sum,
+$D_j^+=D_j\cup(\tfrac12\ones+D_j)$, and $E_8=D_8^+$.
+Let $M$ be $D_{16}^+$ or $E_8\oplus E_8$. These lattices are even,
+integral and of covolume one, by the definitions.
+
+\begin{theorem}\label{general}
+Let $Y\subset\R^{16}$ have minimum separation at least two.
+Suppose every site of $Y$ lies within $W$ of the same
+affine lattice $p_0+AM$.
+Here $A$ is a linear map with singular values in $[1-t,1+t]$
+and
+\begin{equation}\label{radius}
+                   \sqrt2\,t+W\le U,\qquad U=1/50 .
+\end{equation}
+Then $Y$ has upper number density at most $1/16$, so the occupied
+fraction is at most $\pi^8/(16\cdot8!)$. For positive upper number
+density $\rho$ we have more precisely
+\begin{equation}\label{affine}
+        \log\frac1{16\rho}\ge
+                  \sum_{j=1}^{16}(\sigma_j(A)-1)^2
+                  +\frac{1-16|\det A|\rho}{40} ,
+                      \qquad 16|\det A|\rho\le1 .
+\end{equation}
+\end{theorem}
+We take the limsup over balls with arbitrary centers and radii
+tending to infinity. The bound is attained, for example by
+Barnes--Wall in appropriate coordinates \cite{mod}.
+The statement is conditional on a common affine lattice.
+There is no requirement to match any prescribed occupation pattern.
+
+By polar decomposition, translation and rotation we may assume
+$A=I+B$, with $B$ symmetric and $\norm B_\op\le t$. Choose a label
+in $M$ for each site. Distinct sites have distinct labels since
+$2W<2$. Thus
+\begin{equation}\label{place}
+         Y=\{(I+B)p+w(p):p\in X\},\qquad
+                   X\subseteq M,\quad |w|\le W .
+\end{equation}
+No two labels can differ by a root, a vector of squared length
+two in $M$, since $\sqrt2(1+t)+2W<2$.
+Hence $X$ itself has separation at least two.
+The set $\Ro$ of roots satisfies
+\[
+  |\Ro|=480,\qquad \sum_{\alpha\in\Ro}\alpha=0,\qquad
+                 \sum_{\alpha\in\Ro}\alpha\alpha^\Tt=60I .
+\]
+Indeed the roots in each checkerboard are the signed two-coordinate
+vectors. In $E_8$ include also all half signs of even parity.
+The moment identity follows by signed permutations with an even
+number of sign changes in each block, and trace.
+
+\section{A periodic inequality}
+
+Suppose $X\ne\varnothing$ and $w$ repeat under a common full-rank
+period lattice $P\subset M$ preserving $X$. Set
+\[
+ N=|M/P|,\quad m=|X/P|,\quad V=N-m,\qquad
+                   \dd=1-\frac{16m}N .
+\]
+At a vacancy $z\in M\setminus X$ take all its occupied root
+neighbors $p_i=z+\alpha_i$. Mark all unordered pairs on this list
+with $\alpha_i\cdot\alpha_j=0$. Such pairs are contacts of $X$.
+In all sums take one vacancy of each class and retain every
+mark, including multiple marks of the same edge.
+For a marked pair write
+\[
+   v=p_i-p_j,\qquad u=Bv+w(p_i)-w(p_j),\qquad h=v\cdot u .
+\]
+Set $D=\sum |u|^2$, $Q=\sum h^2$, $L=\sum h$ over all marks.
+
+\begin{theorem}\label{loss}
+In the periodic setting above $\dd\ge0$ and
+\begin{equation}\label{claim}
+   \log\frac{\det(I+B)}{16m/N}
+     \ \ge\ \norm B_\Fr^2+\frac{\dd}{40}
+                             +\frac{D}{1700m}.
+\end{equation}
+Here $\Fr$ denotes the Frobenius norm. Equality of the packing
+density with the proposed optimum forces $B=0$, a reference
+occupation pattern in the sense of \cite{mod}, and a common
+translation for the displacements.
+\end{theorem}
+The log ratio on the left of \eqref{claim} is the log of the
+target density divided by the actual density. This theorem uses
+ideas of \cite{korn} but the estimate is proved directly below.
+\subsection{The cost of incomplete frames}
+
+At a vacancy let $k$ be the number of occupied root neighbors.
+Define
+\[
+  r=32-k,\qquad s=\sum_i\alpha_i,\qquad
+                  S=\sum_i\alpha_i\alpha_i^\Tt .
+\]
+Let $b$ count unpaired vectors, those for which the opposite
+is absent, and $j$ the number of unordered pairs with product
+$-1$.
+
+\begin{lemma}\label{geometry}
+At every vacancy
+\begin{equation}\label{deficits}
+ r\ge0,\quad j\le b\le3r,\quad |s|^2\le2r,\quad
+          0\preceq S\preceq4I,\quad \Tr(4I-S)=2r .
+\end{equation}
+If $r=1$ the possibilities for $(b,j)$ are $(1,0)$ and $(3,3)$.
+\end{lemma}
+\begin{proof}
+Off-diagonal products are $0,-1,-2$ by separation and integrality.
+The Gram matrix is $2I-H$ with $H$ symmetric nonnegative.
+Since the Gram matrix is positive semidefinite, the largest
+eigenvalue of $H$ is at most two and hence so is its spectral
+radius. This proves the bounds on $S$, including $r\ge0$ by
+trace. Opposite pairs are orthogonal to the rest and contribute
+one rank per pair, with zero sum.
+
+The remaining graph has edges for product $-1$. Each connected
+component of size $l$ has rank $a\ge l-1$, by simplicity of the
+largest eigenvalue of its adjacency matrix. For $l=1,2$ it has
+full rank, so always $l\le3(2a-l)$. The squared norm of the
+sum in this component is $2l$ minus twice its number of edges,
+at most two by connectivity, hence at most $2(2a-l)$.
+Summing proves $b\le3r$ and the bound on $s$, since the ranks
+add and unused dimensions can only increase $r$.
+Also $|s|^2=2b-2j$. For $r=1$ there must be just one such
+component, a single vertex or a singular triple. Only the triangle
+is singular among connected triples.
+\end{proof}
+
+Set $R=\sum r$ over the vacancies in a period. Counting from
+each occupied site gives
+\begin{equation}\label{R}
+           R=32V-480m=32N\dd .
+\end{equation}
+Thus $\dd\ge0$ and $V\ge15m$.
+
+\section{First and second moments of the changes}
+
+At one vacancy put $u_i=B\alpha_i+w(p_i)$ so $|u_i|\le U$
+and $u=u_i-u_j$ on a marked pair. We will prove
+\begin{align}
+  L&\le1800m\Tr B+96RU, \label{first}\\
+  Q&\ge D/8+16V\norm B_\Fr^2-192RU^2 . \label{second}
+\end{align}
+In particular the errors vanish if all vacant sites have full
+frames. The two estimates control the changes without needing to
+complete a partial frame or infer missing sites from a lattice code.
+
+\subsection{Linear term}
+
+For all unordered pairs on a list, the sum of
+$(\alpha_i-\alpha_j)\cdot(u_i-u_j)$ is
+$k\sum_i\alpha_i\cdot u_i-s\cdot\sum_i u_i$.
+Each opposite pair contributes twice the sum of the two individual
+$\alpha_i\cdot u_i$. The $j$ pairs with product $-1$ have contributions
+of modulus at most $2\sqrt6\,U$. Thus the marked sum differs
+from $30\sum_i\alpha_i\cdot u_i$ by at most
+\begin{equation}\label{single}
+           U\big(\sqrt2\,rk+2\sqrt2\,b+k|s|+2\sqrt6\,j\big)
+                          \le96rU .
+\end{equation}
+For $r=0$ the terms vanish. For $r=1$ use the two cases of
+\Lem{geometry}. Otherwise $k\le30$, $|s|\le r$ and
+$36\sqrt2+30+6\sqrt6<96$.
+In the sum over all vacancies every occupied $p$ occurs once for
+each root, so its contribution to the leading term is
+$30\cdot60\Tr B$. This proves \eqref{first}.
+
+\subsection{A local quadratic inequality}
+
+Let $D_z,Q_z$ denote the terms from one vacancy. Set
+$G=\sum u_i\alpha_i^\Tt$. We claim
+\begin{equation}\label{local}
+     Q_z\ge D_z/8+\Tr(G^2)-172rU^2 .
+\end{equation}
+The trace here is of the square and need not be nonnegative.
+For $k<16$, $\Tr(G^2)\le\norm G_\Fr^2\le4kU^2$ by $S\preceq4I$,
+and $D_z\le k^2 U^2$ by summing over all pairs. Thus the
+right side is nonpositive.
+
+For $k\ge16$ write $\bar u,\bar\alpha$ for the means and set
+\[
+     y_i=u_i-\bar u,\qquad x_i=\alpha_i-\bar\alpha,\qquad
+     S_c=S-ss^\Tt/k,\qquad G_c=G-\bar u s^\Tt .
+\]
+These last two matrices equal $\sum x_i x_i^\Tt$ and
+$\sum y_i x_i^\Tt$, respectively.
+Expanding over all unordered pairs gives
+\begin{align}
+ \sum_{i<l}\big((x_i-x_l)\cdot(y_i-y_l)\big)^2
+    ={}&k\sum_i(x_i\cdot y_i)^2+(\Tr G_c)^2\nonumber\\
+       &+\sum_i y_i^\Tt S_c y_i+\Tr(G_c^2) .
+                                                    \label{all}
+\end{align}
+Indeed the terms mixing $x_i\cdot y_i$ and $x_i\cdot y_l$
+sum to zero in the full ordered expansion by centering.
+Write $J=\sum|y_i|^2\le k U^2$, so $D_z\le kJ$. From
+\eqref{deficits} and the definitions,
+\begin{align*}
+ \sum_i y_i^\Tt S_c y_i
+   &\ge4J-(2r+2r/k)J
+                   \ge D_z/8-64rU^2,\\
+ \Tr(G_c^2)&\ge\Tr(G^2)-(4\sqrt{2kr}+2r)U^2
+                   \ge \Tr(G^2)-34rU^2 .
+\end{align*}
+In the first estimate use $k\le31$ when $r>0$.
+In the second expand $G=G_c+\bar u s^\Tt$ and use
+$\norm{G_c}_\op\le2\sqrt{k}\,U$.
+
+To restrict \eqref{all} to marks, deleting the opposite pairs
+costs at most
+\[
+  8\sum_i(\alpha_i\cdot y_i)^2
+    \le16\sum_i(x_i\cdot y_i)^2+16|\bar\alpha|^2 J
+    \le k\sum_i(x_i\cdot y_i)^2+2r U^2 .
+\]
+Indeed an opposite pair gives the square of twice the sum of
+the corresponding two $\alpha_i\cdot y_i$.
+Deleting the $j$ pairs with product $-1$ costs at most
+$24j U^2\le72r U^2$. The four error coefficients
+$64,34,2,72$ sum to 172, proving \eqref{local}.
+
+\subsection{The Fourier sum}
+
+At each vacancy write $G=BS+H$,
+$H=\sum w(p_i)\alpha_i^\Tt$. Extend $w$ by zero to $M$.
+Then
+\[
+      H(z)=\sum_{\alpha\in\Ro}w(z+\alpha)\alpha^\Tt
+\]
+is also defined at occupied sites, where it is zero.
+Over $M/P$ we have $\sum H=0$ and
+\begin{equation}\label{four}
+                 \sum \Tr(H^2)=\sum(\Tr H)^2\ge0 .
+\end{equation}
+For the latter identity, each Fourier coefficient has the form
+$h k^\Tt$ for the transform $h$ of $w$ and a vector $k$ of root
+multipliers. The vector $k$ is purely imaginary since the roots
+come in opposite pairs. Thus
+\[
+  \Tr\big((h k^\Tt)\overline{(h k^\Tt)}\big)
+        =|\Tr(h k^\Tt)|^2
+\]
+and \eqref{four} follows by finite Fourier inversion. The bar is
+entrywise conjugation.
+
+Put $J_0=4I-S$. Since $J_0\succeq0$ with trace $2r$,
+\begin{align*}
+  \Tr(BSBS)&=16\norm B_\Fr^2-8\Tr(B^2 J_0)+\Tr(BJ_0BJ_0)\\
+            &\ge16\norm B_\Fr^2-16r t^2,\\
+   2\Tr(BSH)&\ge8\Tr(BH)-4r t\norm H_\op .
+\end{align*}
+The last term in the first line is nonnegative by inserting
+square roots of $J_0$ and using symmetry. Moreover
+$\norm H_\op\le2\sqrt{k}\,W$ as for $G$ above. Thus the sum
+of the errors is at most
+$r(16t^2+32\sqrt2\,tW)\le16r U^2$ by \eqref{radius}.
+Summing \eqref{local} and using \eqref{four} proves
+\eqref{second}, with room in the constant.
+
+\section{Density and equality}
+
+Put $d=2U=1/25$ and $a=2d-d^2/2=99/1250$.
+On a marked edge $|u|\le d$, and
+$-|u|^2/2\le h\le2|u|$ by separation and Cauchy--Schwarz.
+Hence
+\[
+             h^2-a h\le d|u|^2 .
+\]
+Indeed the convex quadratic attains its maximum at an endpoint,
+where the two checks are $|u|^2/4+a/2\le d$ and
+$(4-d)|u|\le2a$. Summation and \eqref{first}--\eqref{second} give
+\begin{equation}\label{combine}
+ 1800ma\Tr B\ \ge\
+    16V\norm B_\Fr^2+(1/8-d)D-(96aU+192U^2)R .
+\end{equation}
+The eigenvalues $\lambda$ of $B$ satisfy
+$\lambda-\log(1+\lambda)\le7\lambda^2/12$
+by summing the power series for $|\lambda|\le1/5$.
+Use $V\ge15m$ and
+$R/m=512\dd/(1-\dd)$ to obtain
+\begin{equation}\label{almost}
+      \log\det(I+B)\ge\norm B_\Fr^2+\frac{D}{1700m}
+                                  -\frac{33\dd}{40(1-\dd)} .
+\end{equation}
+For the arithmetic,
+\[
+  \frac{240}{1800a}-\frac7{12}>1,\qquad
+  \frac{1/8-d}{1800a}>\frac1{1700},\qquad
+   \frac{512(96aU+192U^2)}{1800a}<\frac{33}{40} .
+\]
+For $0\le\dd\le1/4$ use $-\log(1-\dd)\ge\dd+\dd^2/2$ and
+\[
+           1+\dd/2-\frac{33}{40(1-\dd)}\ge\frac1{40}
+\]
+by concavity and checking the endpoints. This proves
+\eqref{claim} in this range. If $\dd\ge1/4$ then
+$\det(I+B)\ge1-16t>77/100$. Thus
+\[
+     \log\det(I+B)-\log(1-\dd)-\dd/40
+         >\log(77/75)-1/160\ge 2/77-1/160 .
+\]
+This is more than $\norm B_\Fr^2+D/(1700m)$ since
+$\norm B_\Fr^2\le16t^2\le8U^2$, at most $480\cdot31/2$ marks
+per site on average are possible, and $|u|\le2U$.
+This finishes the inequality.
+
+At the proposed optimum $\dd=0$ and $B=0$. Then $X$ is periodic
+of number density $1/16$ with even squared distances.
+The classification of \cite{mod} applies. The changes of all
+contact vectors are at most $2W\le1/25$, so Theorem~1 of
+\cite{korn} at unchanged periods gives a common translation.
+These two references are used only for the equality description.
+This proves Theorem~\ref{loss}.
+\qed
+
+\subsection{Removing periods}
+
+Consider an arbitrary placement \eqref{place}. Take the labels
+in any half-open cube of side $l$ in the coordinates defining
+$M$ and repeat them and their displacements with cubic period
+$2\lceil(l+6)/2\rceil$. This period preserves $M$. The
+separation between labels from different copies is at least six,
+hence after the affine change and displacements it is still
+greater than two. The count divided by $l^{16}$ thus satisfies
+the periodic bound on the label density, up to a uniform factor
+$1+O(1/l)$.
+
+In detail, for any limit $p>0$ of such label densities as
+$l\to\infty$ the repeated densities have the same limit and
+Theorem~\ref{loss} gives
+\[
+  p\le1/16,\qquad
+  \log\frac{\det(I+B)}{16p}
+          \ge\norm B_\Fr^2+(1-16p)/40 .
+\]
+A target ball of radius $R$ pulls back inside the inverse affine
+image of the ball of radius $R+W$. Cover this ellipsoid by the
+cubes of a mesh of side $\sqrt R$ meeting it. Their total volume
+is at most the volume of the original ball divided by
+$\det(I+B)$ times $1+O(R^{-1/2})$, by enlarging the target radius
+by another $4(1+t)\sqrt R$. Using the supremum count per cube
+shows $\rho\det(I+B)$ is at most the limsup of the label densities
+over cubes. The displayed inequalities for $p$ pass to every
+smaller positive argument, since the derivative of the left
+side minus the right side is $-1/p+16/40<0$. This gives
+\eqref{affine} and proves Theorem~\ref{general}.
+\qed
+
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{mod} JUrban/sp2 research repository, \emph{A modular
+Fourier bound in dimension 16}, \code{followup/solo16/modular},
+Theorem~4.
+\bibitem{korn} Same repository, \emph{A discrete Korn inequality
+for optimal candidates in dimension sixteen},
+\code{followup/general16/korn}, Theorem~1.
+\end{thebibliography}
+\end{document}
+

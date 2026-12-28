@@ -2,14 +2,14 @@
 
 [Local lemma](criterion.md) · [Input](claim.json) · [Previous unrestricted bound](../varying/README.md)
 
-**Verification in progress.** The current candidates are an upper density of
+**The unrestricted upper density bound is**
 \[
   \frac{926025990759572127449484799}{41287072942473522724577668770}
    <0.022428957171409
 \]
-for arbitrary packings in dimension sixteen, and a disjoint allocation of volume greater than 10.4922534912465 per center inside radius $\sqrt3$ at separation two. The targets are $\pi^8/(16\cdot8!)$ and 16.
+for arbitrary packings in dimension sixteen. At separation two a disjoint allocation inside radius $\sqrt3$ gives more than 10.4922534912465 volume per center. The targets are $\pi^8/(16\cdot8!)$ and 16.
 
-Use the [unrestricted criterion](../../solo16/universal/criterion.md) with $T=1.61$, $a=.016$, $e=.025$ and the second row of the [trace bound](criterion.md). The [constant checks](check.log) passed. The input has SHA-256 digest `91e29a83e86b2bb201e317edb41962dc77aa33edffa0b39946cef5535a19d767`. The proposed local upper bound before radial comparison is 0.022429037425370.
+Use the [unrestricted criterion](../../solo16/universal/criterion.md) with $T=1.61$, $a=.016$, $e=.025$ and the second row of the [trace bound](criterion.md). The [constant checks](check.log) passed. The input has SHA-256 digest `91e29a83e86b2bb201e317edb41962dc77aa33edffa0b39946cef5535a19d767`. The [interval check](verify.log) passed. The local upper bound before radial comparison is 0.022429037425370. The separate integer replay is in progress. These are research drafts awaiting external review.
 
 The two replacements from the [radial comparison](../radial/README.md) passed their [rational sign tests](checkrad.log) and [independent ball arithmetic](cross.log). A nonzero share still requires $d<4+2e$ since $E\le e$. The second replacement uses the [finite volume argument](../volume/README.md).
 

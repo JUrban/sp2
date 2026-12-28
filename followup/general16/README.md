@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[An unrestricted bound of 0.022428957171409](trace/README.md)** · [Weighted common-neighbor bound by a cubic trace](trace/criterion.md). The interval proof and both radial calculations passed. The finite volume bound is now greater than 10.4922534912465 per center.
+
 **[A factor of 1.032946 without period assumptions on the reciprocal grid](sparsegrid/five/five.pdf)** · [Source and checks](sparsegrid/five/README.md). With all sites through squared radius five, the occupied and vacant tests can use the same three-point probabilities. The restriction on locations of centers remains.
 
 **[A factor of 1.047551 on the reciprocal grid](sparsegrid/contact/contact.pdf)** · [Source and checks](sparsegrid/contact/README.md). Identifying contact triangles with triples in the previous test reduces the gap on this grid by more than half. Arbitrary periods and nonperiodic choices are allowed.

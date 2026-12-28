@@ -4,6 +4,18 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
+
+**[Perfect forms for a fixed binary code](reflectcode/perfect/perfect.pdf)** · [Hypotheses and checks](reflectcode/perfect/README.md). Local minima are perfect and strictly eutactic on allowed contacts. The entire ambient metric need not be integral even at a global optimum. Two explicit codes have minimum ambient covolume one half using the lattice theorem, including one at $2013/2048$ of Barnes–Wall density.
+
+**[Thirteen short directions](reflectcode/layers/layers.pdf)** · [Proof and checks](reflectcode/layers/README.md) · [Distorted full frames](reflectcode/frame/frame.pdf). If a lattice has no triangle of three distances below two and has thirteen antipodal pairs of squared length at most two, its covolume is at least eight, sharply. This gives the desired bound for any separated subset. A projection to eight dimensions and a Fourier test on shifts and their doubles give the two cases.
+
+**[Deforming contact designs](stretch/stretch.pdf)** · [Hypotheses and checks](stretch/README.md). For every even-distance periodic equality model, a linear change with ratio of extreme singular values at most 1.86 cannot improve density. Ratio 1.80 works with errors of 0.01 on each contact, including nonperiodic placements.
+
+**[Lattices without short triangles](reflectcode/sumfree/sumfree.pdf)** · [Proof and checks](reflectcode/sumfree/README.md). Without the thirteen short directions, covolume still exceeds 4.2811995996. This handles every binary rank for occupancy in $(1/4,4.2811995996/16]$.
+
+**[Two added translates](reflectcode/twoextra/twoextra.pdf)** · [Proof and checks](reflectcode/twoextra/README.md) · [Rank-five reduction](reflectcode/rank5/README.md) · [Even optima](reflectcode/primal/README.md). Seven plus two has volume per site above 16.19. Only a six-element affine basis remains in binary rank five. There are now restrictions on its [short vectors](reflectcode/bands/README.md) and [deformations](stretch/README.md).
+
 **[A packing lattice between periods and span](reflectcode/sandwich/sandwich.pdf)** · [Code verification](reflectcode/sandwich/README.md) · [Counterexample to a uniform gap](reflectcode/limit/README.md). Every classified periodic equality model for even squared distances passes the subspace test. A single rank-six code fails the test arbitrarily close to equality. The proof includes a relative linear complement for every sixteen-point tile of a finite binary vector space.
 
 **[Five translates with reflection symmetry](reflectcode/five.pdf)** · [Hypotheses and checks](reflectcode/README.md). For an affine basis in a quotient of binary rank four, volume per site exceeds 16.03 in every metric. With the earlier lattice result this gives the sharp density bound in the reflection class for at most five sites per primitive cell, or when all short forbidden labels span dimension at most four.

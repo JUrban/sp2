@@ -6,6 +6,8 @@
 
 For **arbitrary packings** in dimension 16, the [verified upper bound](followup/general16/flat/README.md) is **0.022428351631302**. The target is $\pi^8/(16\cdot8!)=0.01470816439743\ldots$. The general problem remains open. See the [replay instructions](followup/general16/flat/README.md#reproduction) and [checks on a standalone copy](followup/general16/flat/replay/).
 
+**Selected extensions beyond lattices** include [independent displacements near linear images](followup/general16/stretch/stretch.pdf), [the 13-direction theorem](followup/general16/reflectcode/layers/layers.pdf), [sharp bounds for pieces in different orientations](followup/general16/localcell/pieces/pieces.pdf) and [nonintegral minimizing metrics for fixed codes](followup/general16/reflectcode/perfect/perfect.pdf). The [general guide](followup/general16/README.md) lists hypotheses and verification instructions.
+
 **[16D follow-up](followup/d16/README.md)** · [Two-page PDF](followup/d16/note.pdf) · The review of the Opus certificate and the subsequent refit give a strict upper bound of **0.022860998147921**. The sprint reports and tables below preserve the earlier results.
 
 **[Reports and data](deliverables/README.md)** · [Public comparison in 90 dimensions](deliverables/comparison/README.md) · [Final PDF](deliverables/sprint-final/sphere-packing-report.pdf) · [All 65,530 tabulated bounds](deliverables/sprint-final/results.csv)

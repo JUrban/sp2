@@ -1,0 +1,31 @@
+# Interval checks for a pair of translates
+
+[Mathematical criterion](criterion.md) · [Initial centering experiment](../README.md) · [Related incidence inequality](../link/criterion.md)
+
+## Status
+
+Numerical trials and arithmetic tests are in progress. A feasible fit on a finite sample does not imply a continuous bound. No change to the endpoints is claimed here yet.
+
+## Programs
+
+Run in this directory with NumPy and python-flint. Keep the existing tree through the [earlier cyclic verifier](../../../solo16/cyclic/README.md) in place. The scripts need neither a solver nor any numerical fit to check an exported input.
+
+* [Scalar conditions](scalar.py) check the Gram matrices by leading minors, reconstruct the radial and degree-two parts of the Fourier transforms, and certify signs on full rays by positive coefficients after splitting. The radial intervals with variable height are checked by bivariate Bernstein coefficients. The auxiliary polynomial in the height squared has degree at most the highest index of a block with an extra row, or one if that is larger. For a varying rational height bound, multiply by that power of the squared length parameter before converting to polynomials. To clear the exponential use both ends of a Taylor enclosure of $e^{8s}$ on $0\le 8s\le19$. For the discrete charge count check through $1+\lfloor\max(w_i,\max\operatorname{coeff}\omega_i)/\gamma_i\rfloor$. The remaining quadratics are nonincreasing by the bound on Bernstein coefficients.
+* [Pairs](pairs.py) use the earlier angular proof on an entire cube for each choice of two labels. Clear the power of $rs$ in the denominator after writing the absolute cosine as $(1-u)(r+s-T_\ell)/(2\sqrt{rs})$ for $0\le u\le1$. In the uncharged test, remove the two nonnegative tapers. For a charge the large output has to be below $T_\ell+\tau$, forcing both inputs within $\tau$ of their minima. Restore the tapers. Check on that reduced cube, skipping boxes only if the charge is identically zero or the sign is proved.
+* [Triangles](triangles.py) clear $(rsa)^p$ for angular indices $0$ through $p$ and check each of the two label patterns on a cube. Subdivide each length interval into sixteen equal parts. Keep the order among indices of like label. Evaluate a polynomial majorant for the radial term opposite each vertex on the resulting boxes. In local coordinates in $[-1,1]^3$, that argument varies from its central value by at most $5/32$. The derivatives after removal of the Gaussian are polynomials given by exact first-order recurrences. Use twelve Taylor terms after the constant. Bound the remainder by the maximum exponential and the sum of absolute coefficients of the normalized thirteenth derivative polynomial after recentering on the whole interval. Use orders 255 and 256 for the exponential at rational arguments. Round each monomial coefficient of the local degree-twelve polynomial down in units $2^{-96}$ and add the absolute uncertainty to the constant. Sum the three majorants, multiply by the cleared denominator and convert by three exact integer matrix products. When a charge can apply, bisect boxes straddling its threshold and test both polynomials. A box can also pass if the uncharged test passes since the extra price is nonnegative.
+
+For the Bernstein tests the initial arrays are rounded **down** with exact integer operations. In the triangle tests the angular terms, the negative radial majorants and the optional charge are separately rounded down in units $2^{-39}$ after division by the file scale. Each array has magnitude below $2^{60}$ before adding, so addition and the doubled entries used in midpoint subdivision stay within signed 64 bits. All subsequent halvings also round down. Failed sign attempts can be inconclusive because of the one-sided errors.
+
+## Control case
+
+[Generate an example](example.py) from an earlier uncolored input. The transformation repeats the vector basis in two blocks, adds one unit to the diagonal in file units, discards the first Bernstein control point of the price profile by setting it to zero, and copies the radial data with zero axial terms. Use a small positive parameter $\beta=10^{-9}$. This tests nearly the same bound as the original input with extra domains. The example is deliberately above the target. For this control, omit the final comparison in the scalar program by calling the component checks explicitly.
+
+~~~sh
+python -B test_scalar.py
+python -B example.py /tmp/center-control.json
+python -B -c 'from scalar import Input; m=Input("/tmp/center-control.json"); m.rays(); m.singles()'
+python -B pairs.py /tmp/center-control.json
+python -B triangles.py /tmp/center-control.json
+~~~
+
+The [control log](control.log) gives a density bound of 0.01474390297801917 to the indicated precision. The tests passed on 816 and 2176 initial triangle boxes.

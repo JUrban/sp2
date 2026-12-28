@@ -1,6 +1,6 @@
 # Replacing two translates by a labeled lattice
 
-Let $Y=L\cup(t+L)$ have minimum distance two, and suppose its number density is at least $1/16$, so the lattice $L$ has covolume at most 32. The earlier [stability argument](../../solo16/sparse/sparse.pdf) handles $\beta=\operatorname{dist}(2t,L)^2/4\le.003364$. The [three-layer certificate](../../solo16/translates/allowance/allowance.pdf) handles $\beta\ge.80865$. This note records an approach to the gap. The [rational certificate chain](axis/README.md) now extends the lower end through $\beta=.01256$.
+Let $Y=L\cup(t+L)$ have minimum distance two, and suppose its number density is at least $1/16$, so the lattice $L$ has covolume at most 32. The earlier [stability argument](../../solo16/sparse/sparse.pdf) handles $\beta=\operatorname{dist}(2t,L)^2/4\le.003364$. The [three-layer certificate](../../solo16/translates/allowance/allowance.pdf) handles $\beta\ge.80865$. This note records an approach to the gap. The [rational certificate chain](axis/README.md) now extends the lower end through $\beta=.01355$.
 
 ## Centering
 

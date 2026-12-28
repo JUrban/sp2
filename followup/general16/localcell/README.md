@@ -1,6 +1,6 @@
 # A smaller Voronoi cell in dimension sixteen
 
-[Four-page proof](localcell.pdf) · [LaTeX](localcell.tex) · [Plan](plan.md) · [The insertion question](insert/plan.md)
+[Four-page proof](localcell.pdf) · [LaTeX](localcell.tex) · [Plan](plan.md) · [Sharp insertion radius](insert/README.md)
 
 A periodic saturated packing of unit balls can have an individual Voronoi cell of volume **less than 15.9999922241** even with the two innermost Barnes–Wall shells intact. An explicit finite core has 127201 centers. There is also a necessary condition on any local neighbor weight $h$ supported below $\sqrt{12}$ that is to attain its maximum at Barnes–Wall. For all $r\ge1+\sqrt3$ it must satisfy $16 h(r)\le135 h(\sqrt8)$.
 

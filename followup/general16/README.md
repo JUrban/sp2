@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[The sharp insertion radius after two shells](localcell/insert/insert.pdf)** · [Rational identities and two checks](localcell/insert/README.md). Every further center is at distance at least $1+\sqrt3$, with exactly 61,440 possible positions at equality. The original lattice cell remains available to the center without entering any other open unit ball.
+
 **[A Voronoi cell smaller than sixteen](localcell/localcell.pdf)** · [Coordinates and checks](localcell/README.md) · [Reading Li's four-dimensional proof](LI.md). Adding 61,440 sites to the two innermost Barnes–Wall shells gives a periodic example and a necessary ratio for weighted neighbor counts.
 
 **[What the fixed-radius gap covers](uniqueness/ranges/ranges.pdf)** · [Applications](uniqueness/ranges/README.md) · [Centers and two sets of midpoints](uniqueness/midpoints/README.md). This includes both the truncated three-point theorem and our unrestricted density criterion at every fixed cutoff.

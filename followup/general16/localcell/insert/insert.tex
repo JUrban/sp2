@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The sharp insertion radius after two shells of Barnes-Wall},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}INSERTION RADIUS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bbV}{\mathbb F_2^4}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ccell}{\mathcal V}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries The sharp insertion radius\par}
+\medskip
+{\sffamily\color{leaf}\large How much space do two shells of Barnes--Wall protect?\par}
+\bigskip
+
+\noindent
+The Voronoi cell of one site in a unit-ball packing can have
+volume less than sixteen even when the first two Barnes--Wall
+shells about it are present \cite{small}. We show that the
+\emph{original} lattice cell remains available to that site in a
+precise sense. No other unit ball can reach into its interior.
+We determine all possible new centers at the first available
+radius and give a quantitative estimate on the leading coordinates
+of a competing direction.
+
+\section{Main result}
+
+Let $L$ be the Barnes--Wall lattice normalized to minimum distance
+two. We use the notation
+\[
+ S=\{s\in L:|s|^2=4\},\quad T=\{t\in L:|t|^2=6\},\quad
+ W=\{w\in L^*:|w|^2=3\}.
+\]
+The three sizes are $4320,61440,61440$. Write $Q$ for the
+Voronoi cell of zero in $L$, of volume sixteen. The coordinate
+description and counts are given in \cite[Sections 2--3]{small}.
+
+\begin{theorem}\label{ins}
+If a set of sites $X\subset\R^{16}$ has separation at least two
+and contains $\{0\}\cup S\cup T$, every other site $z$ satisfies
+\[
+ |z|\ge1+\sqrt3 .
+\]
+The complete set of possible positions at equality is
+$(1+1/\sqrt3) W$. All of them can be used simultaneously.
+\end{theorem}
+
+\begin{cor}\label{ball}
+In these coordinates $Q\subseteq B_{\sqrt3}(0)$ and $Q$
+misses every open unit ball centered in $X\setminus\{0\}$.
+In particular $\vol(\bigcup_{x\in X} B_{\sqrt3}(x))\ge
+16+(|X|-1)\pi^8/8!$ for finite $X$ with the stated patch.
+\end{cor}
+
+There is no a priori agreement with $L$ required outside the
+two given shells. No periodicity or consistency condition is
+imposed at the other centers. For several centers with the two
+shells, disjointness of all the proposed volume-sixteen regions
+is a separate issue.
+
+The proof is by ten quadratic polynomial identities. Each is a
+short sum of averages of products of two nonnegative linear or
+affine functions. The data and a check using just integer and
+rational arithmetic are supplied.
+
+\newpage
+\section{A polytope and convenient coordinates}
+
+We prove the slightly stronger geometric assertion
+\begin{equation}\label{poly}
+\begin{aligned}
+ P&=\{u\in\R^{16}: s\cdot u\le296/125\ (s\in S),\
+                                     t\cdot u\le3\ (t\in T)\},\\
+ P&\subseteq B_{\sqrt3}(0),\qquad
+ P\cap\partial B_{\sqrt3}(0)=W .
+\end{aligned}
+\end{equation}
+
+\begin{proof}[Deduction of the results from \eqref{poly}]
+Take $r=|z|\le1+\sqrt3$ and put $u=\sqrt3 z/r$.
+Separation from the center and the two shells gives $r\ge2$ and
+\[
+ s\cdot u\le \sqrt3\,r/2\le(3+\sqrt3)/2<296/125,\qquad
+ t\cdot u\le\sqrt3\,(r/2+1/r)\le3 .
+\]
+Both bounds are strictly increasing in $r$ in this interval.
+If $r<1+\sqrt3$ a small radial increase of $u$ remains in $P$,
+which is impossible. At equality $u\in W$. Conversely the
+simultaneous insertion of all these sites was proved in
+\cite[Theorem 1]{small}, using dual minimum squared length two
+and $w\cdot x\le |x|^2/2$ for all $w\in W$, $x\in L$.
+
+For Corollary~\ref{ball}, $Q\subset P$ by the lattice
+inequalities. Its points have distance at least one from the
+sites in $S\cup T$ by the bisectors. The triangle inequality and
+Theorem~\ref{ins} prove the assertion about every other open
+ball. Add the volumes.
+\end{proof}
+
+\subsection{Changing coordinates}
+Let $C$ be the binary code of affine functions on $\bbV$. Its
+dual $H=C^\perp$ consists of even subsets whose sum of indices
+is zero. In the coordinates of \cite{small} the lattice is
+\[
+ L_0=\{y/\sqrt2:y\in\Z^{16},\ y\bmod2\in C,\ 
+                        \textstyle\sum_i y_i\equiv0\pmod4\}.
+\]
+For this proof we use instead
+\[
+ L=\{v+\delta\ones:v\in\Z^{16},\ v\bmod2\in H,\
+                      \delta\in\{0,1/2\}\}=\sqrt2\,L_0^* .
+\]
+Indeed split the index space as $\F_2\oplus\F_2^3$. For each
+$j\in\F_2^3$ apply the normalized two-by-two Hadamard matrix
+to the pair with second index $j$. The resulting coordinates
+are $(y_{0j}+y_{1j})/2$ and $(y_{0j}-y_{1j})/2$. They are
+uniformly integers or uniformly half-integers by affinity of
+the parities. The total sum $\sum_j y_{0j}$ and the sum over
+the first-bit-one half $\sum_j(y_{0j}-y_{1j})/2$ are both even.
+A sum over any other bit-one half is the sum of an affine parity
+over four positions and is even as well. Removing a common
+half-shift preserves these tests. This proves inclusion, hence
+equality by covolumes.
+
+\newpage
+\subsection{Moving a maximizing contact}
+
+The elements of $S$ in the new coordinates are the signed axes
+$2e_i$, signed units on affine two-planes, and all signed
+half-units whose negative set lies in $H$. This follows
+immediately by counting squares. Every four-set of index sum
+zero is an affine two-plane.
+
+\begin{lemma}
+An orthogonal automorphism of $L$ can carry any $s\in S$ to $2e_0$.
+\end{lemma}
+\begin{proof}
+Affine permutations of indices preserve $L$, as do sign changes
+on any word of $H$. Every pattern on four specified positions
+occurs as the restriction of a word of $H$, since a linear
+obstruction would be a nonzero word of $C$ of weight at most four.
+Thus it suffices to handle a positive two-plane and the vector
+of all half-units.
+
+Write $\bbV=U\oplus V$ as two binary planes. Use the orthogonal
+map with matrix $((-1)^{a\cdot b}/2)_{a,b\in U}$ along $U$ on
+each coset, after identifying $U$ with $\F_2^2$. It takes the
+indicator of $U$ to $2e_0$ and the half-unit vector to the
+indicator of $V$.
+
+To check that the map preserves $L$, generators are $2e_i$,
+plane indicators, and $\ones/2$. Indeed $H$ is spanned by plane
+indicators since any function summing to zero on every plane is
+affine, by subtracting its value at zero and using planes through
+zero. The axes go to signed plane indicators. A plane parallel
+to $U$ maps to a signed axis. A plane meeting the cosets of
+$U$ in two parallel lines maps to a signed plane indicator.
+The transform of either line is supported on the same pair of
+frequencies orthogonal to the line direction. Finally a plane
+meeting each coset once is the graph of an affine map
+$b:V\to U$. Its image has half-units with signs
+$(-1)^{a\cdot b(j)}$ at $(a,j)$. The exponent is a binary
+polynomial of degree at most two and hence belongs to $H$,
+since every monomial of degree at most three sums to zero over
+the sixteen positions in binary arithmetic. This proves the
+claim on generators. The map is an involution.
+\end{proof}
+
+For $u\in P$ take a maximizing contact to $2e_0$. Write
+$x_i=|u_i|$ in this frame, so $u_0=x_0$ and
+\[
+  \max_{s\in S}s\cdot u=2x_0,\qquad 125x_0\le148.
+\]
+Use indices $0,\ldots,15$ regarded as four-bit strings.
+By a linear change of indices put the largest two remaining
+absolute values in order at $1,2$. This works since any two
+distinct nonzero indices are independent. Ties are arbitrary.
+Let $N$ be the set of negative entries of $u$ and set
+\[
+ p=|N|\bmod2,\qquad q=\sum_{i\in N}i\quad\text{in }\bbV.
+\]
+A further linear permutation fixing $1,2$ can put $q$ at $4$
+if it is outside their span. Thus $p\in\{0,1\}$ and
+$q\in\{0,1,2,3,4\}$ suffice.
+\newpage
+\section{The ten identities}
+
+In the chosen orthant put $X=(x_0,\dots,x_{15},1)^\top$.
+Let $G$ be the group of binary linear permutations of the
+indices fixing $1,2,q$, extended to fix the constant coordinate.
+For every case we use the identity
+\begin{equation}\label{identity}
+\begin{split}
+ 3-\sum_{i=0}^{15}x_i^2
+ -\frac{x_0^2-2x_0+1+(x_1-\frac12)^2+(x_2-\frac12)^2+x_3^2}{50}
+ \\[2pt]
+ =\frac1{|G|}\sum_{g\in G}\sum_k c_k(A_k gX)(B_k gX).
+\end{split}
+\end{equation}
+All $c_k$ are positive rationals. The row vectors $A_k,B_k$
+give functions from the following list.
+\begin{itemize}
+\item $1,\ x_i,\ 148-125x_0$, and $x_i-x_j$ for $i=1,2$ and
+$i<j<16$.
+\item $2x_0-v\cdot x$ or $3-v\cdot x$, possibly multiplied by
+two, where $v$ is a contact or second neighbor respectively
+after changing signs on $N$.
+\end{itemize}
+For an integral $v$ this sign change preserves lattice membership.
+For a half-integral $v$, membership after changing signs is
+equivalent to
+\[
+  \left(|J|\bmod2,\ \sum_{i\in J}i\right)=(p,q),\qquad
+  J=\{i:2v_i\equiv3\pmod4\}.
+\]
+Indeed a sign change toggles the parity of the integer part in
+the description $v_i=m_i+1/2$. This proves that the list is
+invariant under $G$, so every factor on the right of
+\eqref{identity} is nonnegative.
+
+\subsection{Data and exact verification}
+
+Each line of \code{products.jsonl} contains
+$[p,q,c_k,A_k,B_k]$ with a rational string and two integer rows
+of length seventeen. The following counts are before averaging.
+\[
+\begin{array}{c|rrrrr}
+ &q=0&q=1&q=2&q=3&q=4\\ \hline
+ p=0&25&24&23&23&57\\
+ p=1&23&23&23&24&58\\
+ |G|&96&96&96&96&8
+\end{array}
+\]
+To reproduce the proof run \code{python -B check.py} with
+assertions enabled in the directory containing the data. The
+checker tests the list above, including the squared lengths and
+parities of the implied shell vectors. Form the matrix
+$M=\sum_k c_k A_k^\top B_k$ and subtract the matrix of the left
+side of \eqref{identity}. The left side is invariant. Thus it
+suffices to check that the sum of coefficients on each orbit
+of unordered monomials is zero. Count $M_{ii}$ once and use
+$M_{ij}+M_{ji}$ for $i<j$. The checker enumerates the group by
+extending the identity on the fixed subspace to a basis map.
+There are 25 orbits for $q\ne4$ and 62 for $q=4$. This verifies
+every coefficient over $\Q$. No optimizer is used in verification.
+
+\newpage
+\section{Equality}
+
+Equation~\eqref{identity} gives $|u|^2\le3$ for all $u\in P$.
+At equality,
+\[
+ x_0=1,\quad x_1=x_2=1/2,\quad x_3=0,\qquad
+ \sum_{i\ne0}x_i^2=2 .
+\]
+For each pair $\{i,i+1\}$ outside the index set $\{0,1\}$
+the four indices $0,1,i,i+1$ form a plane. Here the addition
+is in $\bbV$. Use its signed indicator with signs matching $u$.
+The maximizing contact condition gives
+$x_i+x_{i+1}\le1/2$. Summing over the seven pairs gives
+$\sum_{i\ne0}x_i\le4$. Together with $x_i\le1/2$ for $i\ne0$ this
+forces every such entry to be zero or $1/2$. Exactly eight are
+nonzero.
+
+Let $F$ be these eight indices. It contains no $i,j,i+j$, since
+the plane with zero would give a product $1+3/2>2$.
+For any $i\in F$ the translate $F+i$ is therefore the complement
+of $F$. It follows that $F$ is a coset of an index-two subspace.
+Indeed the eight sums of one fixed member of $F$ with all its
+members stabilize $F$, and a stabilizer with more than eight
+elements would be the whole space. Put $D=\bbV\setminus F$,
+the subspace of order eight.
+
+The number of negative entries on $F$ must be odd. Otherwise
+their index sum belongs to $D$. Form a potential second neighbor
+with entry $3/2$ at zero, half-units matching the signs on $F$,
+and half-units of still free signs on $D\setminus\{0\}$. To be
+in $L$ we need the negative indices among these last seven to be
+odd in number and to sum to the index sum of the negatives on
+$F$. Any nonzero value is realized by a singleton, and zero by
+three distinct indices on a plane through the origin with zero
+removed, namely $i,j,i+j$ for independent $i,j\in D$. The
+resulting vector has squared length six and product
+$3/2+8/4=7/2$ with $u$. This contradicts $u\in P$.
+
+With odd parity on $F$ we have $u\in L_0/\sqrt2=L^*$.
+Indeed $2u$ consists of a signed two outside an affine
+hyperplane and eight signed units on it with sum congruent to
+two modulo four. Thus $u\in W$. Conversely every point of
+$W$ lies in $Q$ by the dual parity argument of \cite{small}.
+The rotations of the lattice used to arrange the coordinates
+preserve its dual as well. This completes \eqref{poly} and the
+proof of both results.
+
+\begin{thebibliography}{1}
+\bibitem{small} \emph{A smaller Voronoi cell in dimension 16},
+companion paper, \code{../localcell.pdf}.
+\end{thebibliography}
+\end{document}

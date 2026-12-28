@@ -7,7 +7,7 @@ The local lemma applies in any dimension. Its application here strengthens the c
   \frac{514714546437816522376932623}{22937485362993716560994954250}
          <0.022439885553812.
 \]
-The second gives a volume per center greater than 10.4871431016428 in the union of balls of radius $\sqrt3$. The redundant 48-bit fixed-point check of the local tests is still in progress. This is a computer-assisted research result pending independent review.
+The second gives a volume per center greater than 10.4871431016428 in the union of balls of radius $\sqrt3$. The redundant [48-bit fixed-point check](crosscheck.log) also passed the local tests on the base certificate. This is a computer-assisted research result pending independent review.
 
 ## Search and a failed fit
 

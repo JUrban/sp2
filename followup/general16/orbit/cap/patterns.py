@@ -123,7 +123,7 @@ def geometric_cost():
 
 
 def remainder(i, j):
-    return H[i] * H[j] + g * M * (H[i] + H[j]) + g**2 * M**2
+    return (H[i] + g * M) * (H[j] + g * M) / (1 - g)
 
 
 def cells(i, j, k):

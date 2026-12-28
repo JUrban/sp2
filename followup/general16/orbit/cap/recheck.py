@@ -69,7 +69,9 @@ def keep(i, j, x, y, t):
     def gap(r, s):
         return abs((w * q[r] - m * p[r]) * p[s] + (w * p[r] - n * q[r]) * q[s])
 
-    err *= U
+    # Each quadratic remainder carries the inverse norm factor 1/(1-g).
+    # Add a little extra by widening the entire interval with 1.003.
+    err = 1003 * err * (U // 1000)
     err += 810 * gap(0, 0) + 1620 * sum(gap(r, s) for r in range(1, 16) for s in range(1, 16))
     val = 2 * w * U * (2 * U**2 - dot(p, q))
     scale = 2 * w * U * U * 1000

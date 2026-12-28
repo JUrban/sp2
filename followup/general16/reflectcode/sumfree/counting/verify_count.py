@@ -39,6 +39,7 @@ class Count(Forms):
         return (2 * PI / 5) ** 8 * self.Q(0) / C
 
     def summary(self):
+        # The shared scalar check reports the value at zero counts.
         self.basic()
         self.diagonal()
         for m, v in [(5, 5), (7, Q(11, 2)), (9, Q(93, 16)), (11, Q(193, 32)), (13, Q(793, 128))]:
@@ -49,8 +50,12 @@ class Count(Forms):
                 k += 1
             print("Circuit", m, "lines", k, "lower bound x 10^10", int(self.bound(k, k) * 10**10))
         if self.a:
-            for n, l in [(103, 32), (56, 22), (18, 18)]:
+            for n, l, d in [(103, 32, 503894), (56, 22, 552872), (18, 18, 595239)]:
+                assert self.bound(n, l) > Q(d, 100000)
                 print("Counts", n, l, "bound x 10^10", int(self.bound(n, l) * 10**10))
+        else:
+            for n, d in [(81, 500295), (46, 550221), (27, 581735)]:
+                assert self.bound(n, n) > Q(d, 100000)
 
 
 if __name__ == "__main__":

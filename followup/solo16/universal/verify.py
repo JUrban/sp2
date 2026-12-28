@@ -20,9 +20,16 @@ def run(name, jobs=1):
     print("Input", hashlib.sha256(data).hexdigest(), flush=True)
     obj = json.loads(data)
     proof = ucore.Proof(obj)
-    ucore.need(obj.get("shares") in (None, "integer", "weighted", "obtuse", "rank"))
+    ucore.need(obj.get("shares") in (None, "integer", "weighted", "obtuse", "rank", "adaptive"))
     flags = []
-    if obj.get("shares") in ("integer", "weighted", "obtuse", "rank"):
+    if obj.get("shares") == "adaptive":
+        a = obj["neck"]
+        ucore.need(type(a) == int and 0 < a <= 9000)
+        ucore.need(ucore.Q(a, 10**6) <= ucore.Q(obj["e"]) <= ucore.Q(1, 25))
+        ucore.need(ucore.Q(obj["T"]) >= ucore.Q(8, 5))
+        flags.append(f"-DADAPTIVE={a}")
+        print("Linear taper with variable width", a, flush=True)
+    elif obj.get("shares") in ("integer", "weighted", "obtuse", "rank"):
         ucore.need(ucore.Q(obj["e"]) <= ucore.Q(1, 100))
         print("Integer shares and midpoint inequality", flush=True)
         flags = ["-DINTEGER_SHARES"]

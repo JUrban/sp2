@@ -9,6 +9,25 @@ using Box=array<I,3>;
 #ifdef DIAMOND
 #include "diamond.h"
 #endif
+#ifdef ADAPTIVE
+static_assert(0<ADAPTIVE && ADAPTIVE<=9000);
+template<class X>
+X adaptive(X u,X d,X e){
+    X a=X(ADAPTIVE)/X(1000000),D=d*X(.5)-X(1);
+    X f=vmax(X(0),X(25)*vmax(D,-D)-X(.25));
+    X E=a+(e-a)*(-vmax(X(-1),-f));
+    X v=vmax(D,-vmax(X(-.0625),X(3)/X(160)-D/(X(8)*a)));
+    for(int n=1;n<=15;n++){
+        X q=X(1)/X(n+1);
+        v=vmax(v,-vmax(-X(1)/X(n),-(q+q*(D-q)/e)));
+    }
+    for(int i:{33,40,50,60,75,100,125,150}){
+        X b=X(i)/X(100);
+        v=vmax(v,(X(2)*b/X(15)+D*((X(1)-X(2)*b)/X(15)+square(b)))/square(X(1)+b));
+    }
+    return -vmax(X(-1),-vmax(v,X(0)))*vmax(X(0),X(1)-u/E);
+}
+#endif
 // Endpoints of the actual dyadic subdivision, enclosed separately.
 struct Span{
     I l,h;
@@ -36,6 +55,10 @@ struct Clear{
         I d=r+s-I(2)*b[0]*b[1]*b[2];
         if(d.h<T.l)return 0;
         d.l=max(d.l,T.l);
+#ifdef ADAPTIVE
+        I v=adaptive(r+s-I(2),d,eps);
+        a=I(0);
+#else
         I g=(I(2)+eps-d*I(.5))/(I(1)-square(eps)/T);
         I q=I(1)/I(15),v=vmax(I(1)-g,I(.5)-I(7)*q*g);
         for(int i:{25,33,40,50,75,100,200,400}){
@@ -77,6 +100,7 @@ struct Clear{
         }
 #endif
 #endif
+#endif
         double t=min(1.,v.l);
         if(t<=0||a.h>=1)return 0;
         I h=H.eval(J(d)).b*expneg(sigma*d*I(.5));
@@ -99,6 +123,10 @@ struct Clear{
         if(a.b.l>=1)return false;
         J d=r+s-J(2)*x[0]*x[1]*x[2];
         if(d.b.h<T.l||d.b.l<1||d.b.h>5)return false;
+#ifdef ADAPTIVE
+        J v=adaptive(r+s-J(2),d,J(eps));
+        a=J(0);
+#else
         J g=(J(2)+eps-d*J(.5))/(J(1)-square(eps)/T);
         J q=J(1)/J(15),v=vmax(J(1)-g,J(.5)-J(7)*q*g);
         for(int i:{25,33,40,50,75,100,200,400}){
@@ -141,6 +169,7 @@ struct Clear{
 #endif
 #endif
 
+#endif
         J credit=J(2)*clamp1(vmax(v,0))*vmax(1-square(a),0)
                         *vmax(-H.eval(d),0)*expneg(J(sigma)*d*J(.5));
 #ifdef DIAMOND

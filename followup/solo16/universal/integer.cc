@@ -255,6 +255,26 @@ struct Test{
         int n=clamp(int((dx.v.middle()+U/2)>>B),24,72);
         dx=dx-n;
         if(dx.v.mag()>U)throw Refine{estimate(rad,dx.grad)};
+#ifdef ADAPTIVE
+        static_assert(0<ADAPTIVE && ADAPTIVE<=9000);
+        J a=J(ADAPTIVE)/1000/1000;
+        J D=(d-2)/2;
+        J f=-larger(-1,-larger(0,(100*larger(D,-D)-1)/4));
+        J E=a+f*(J(eps)-a);
+        // Keep the square of the reciprocal inside the arithmetic range.
+        J w=larger(0,1-(100*h)/(100*E));
+        J rise=D*J(inverse(8*a.v))-J(3)/160;
+        J A=larger(0,larger(D,-larger(-rise,J(-1)/16)));
+        for(int i=1;i<=15;i++){
+            J t=(1+(D-J(1)/(i+1))*J(inverse(eps)))/(i+1);
+            A=larger(A,-larger(-t,J(-1)/i));
+        }
+        for(int j:{33,40,50,60,75,100,125,150}){
+            J b=J(j)/100;
+            J k=(1+15*sq(b)-(1-D)*(1-2*b+15*sq(b)))/(15*sq(1+b));
+            A=larger(A,k);
+        }
+#else
         // eps is independent of every box coordinate. Avoid forming its reciprocal squared.
         J a=h*J(inverse(eps));
         J w=larger(0,1-sq(a));
@@ -301,6 +321,7 @@ struct Test{
             J B=(2*b+deficit*(1-2*b+15*sq(b)))/(15*sq(1+b));
             A=larger(A,B-(t<100?1:2)*sq(J(eps)));
         }
+#endif
 #endif
 #endif
         A=-larger(-1,-A);

@@ -1,0 +1,80 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=16mm,top=15mm,bottom=15mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,booktabs,array,hyperref}
+\definecolor{ink}{HTML}{14314E}
+\definecolor{green}{HTML}{006955}
+\definecolor{slate}{HTML}{445B6E}
+\hypersetup{pdftitle={Dimension 16 / A map of the sphere packing arguments},colorlinks,urlcolor=green}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\rooturl}{https://github.com/JUrban/sp2/blob/research/solo16/followup}
+\newcommand{\G}[2]{\href{\rooturl/general16/#1}{#2}}
+\newcommand{\Pp}[2]{\href{\rooturl/solo16/#1}{#2}}
+\newcommand{\secname}[1]{\par\vspace{7pt}{\large\sffamily\bfseries\color{ink}#1}\par\vspace{3pt}}
+\newcommand{\htext}[1]{{\sffamily\bfseries\color{slate}#1}}
+\newcommand{\lead}[1]{\textsf{\textbf{#1}}\par}
+\newcommand{\row}[3]{#1&#2&#3\\\addlinespace[5pt]}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1\linewidth}}
+\begin{document}
+{\small\sffamily\bfseries\color{green}DIMENSION 16\quad / \quad RESEARCH DRAFTS\hfill 28 DECEMBER 2026}
+\vspace{7pt}
+
+{\fontsize{24.88}{28}\selectfont\bfseries\color{ink}What would prove optimality?}\par
+\vspace{4pt}
+For unit balls, Barnes--Wall uses 16 units of volume per site. Proving this minimum for
+\emph{every finite union of translates of a common lattice}, with no limit on the number, would settle
+all packings by repeating large cubes. The unrestricted problem is open.
+\vspace{6pt}
+
+\begingroup\setlength{\fboxsep}{7pt}
+\colorbox{ink!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\htext{Target ball density}\quad $\displaystyle\frac{\pi^8}{16\cdot8!}=0.0147081644\ldots$
+\hfill\G{flat/README.md}{\textsf{\textbf{Unrestricted upper bound}}}\quad
+$0.022428351631302$}}\endgroup
+
+\secname{Where the sharp bound holds}
+Each row gives a sufficient condition for the sharp bound. Green links lead to the arguments or their checks.
+The results and their computer-assisted proofs await independent review.\par\vspace{5pt}
+\begingroup\setlength{\tabcolsep}{0.012\linewidth}
+\begin{tabular}{@{}L{.33}L{.291}L{.33}@{}}
+\htext{Scope and assumptions}&\htext{How the proof works}&\htext{What remains}\\
+\midrule
+\row{\lead{\Pp{single/single.pdf}{All lattices}}Arbitrary real metric. No arithmetic assumption.}
+{Short triangles, Poisson summation and rounding the metric at a minimum.}
+{General differences lack lattice addition and closure under taking half-sums in a parity class.}
+\row{\lead{\G{directed/directed.pdf}{Local distances}}No periods. Nonzero squared distances below $11.75$ are $4,6,8,10$, up to a small tolerance.}
+{Project near-opposite neighbors and sum directed angular inequalities along contact lines.}
+{Establish or compensate for violations. The tolerance is existential. Contact angles alone miss pairs outside the star.}
+\row{\lead{\G{localcell/together/together.pdf}{Two shells at a site}}Every center carries both inner Barnes--Wall shells. Their orientations may differ.}
+{Allocate each such center its own cell of volume 16. The interiors are disjoint.}
+{Pay for sites lacking a shell. Other equality examples need different local tests. See \Pp{stars/stars.pdf}{integral contact stars}.}
+\row{\lead{\G{localcell/pieces/pieces.pdf}{Separate lattice pieces}}No minimum contact count. Each component under squared distances $<6.8$ lies in its own copy of Barnes--Wall.}
+{Share volume between pieces. Count missing contacts to control losses at their boundaries.}
+{Infer the pieces from the packing or bound the number of unclassified sites by the available volume surplus.}
+\row{\lead{\G{stretch/stretch.pdf}{Moving equality models}}Even-distance periodic reference. New sites may be nonperiodic, with unbounded displacements.}
+{Contact moments and a discrete Korn inequality control the volume change.}
+{Need a correspondence. Contact vectors must agree to $0.01$ with a common linear map of condition number $\le1.80$.}
+\row{\lead{\G{blocks/mixed/README.md}{Coordinate grids}}Arbitrary subsets with periods $2\mathbb Z^{16}$ and half steps constant on each of at most four blocks.}
+{Integer three-point bounds, parity and puncturing. All 34 four-block partitions close.}
+{More blocks, free periods and real coordinates. A \G{sparsegrid/eight/eight.pdf}{second grid} uses half Barnes--Wall and twice-dual periods.}
+\row{\lead{\G{reflectcode/sumfree/counting/counting.pdf}{Binary periods}}Sites in $M$ with periods $2M$. Occupancy $>793/2048$, or $>1/4$ with short-label rank $\le9$.}
+{Odd relations, \G{reflectcode/singleline/fifteen.pdf}{a common stretch} and short-line counts. One case uses the lattice theorem.}
+{Rank uses vectors shorter than two modulo $2M$. Sparse codes and larger ranks remain. Density alone does not supply the periods.}
+\row{\lead{\G{intervals/intervals.pdf}{Spectral exclusion}}No periods. Keep squared frequencies out of a fixed finite set of bands inside $(2j-1,2j)$.}
+{Signed Fourier identity and a local estimate for deviations from the model.}
+{Control energy in those bands. \G{removal/removal.pdf}{Removal} treats sparse violations in physical space. A fixed density excess forces many.}
+\end{tabular}
+\endgroup
+
+\secname{Two tests for the next argument}
+\textbf{Local rounding.} Test whether near contacts admit compatible integral Gram matrices. Allow
+nonlattice \Pp{equality.md}{equality models}. A single positive Fourier test at fixed radius with the outer tail
+discarded by sign has a \G{uniqueness/ranges/ranges.pdf}{strict gap}, even with exact local lattice data.\par\vspace{4pt}
+\textbf{Sparse codes.} Compare a code with a packing sublattice in its differences. The
+\G{reflectcode/limit/README.md}{eight-site example} approaches equality with a largest such subspace of
+size four. \G{reflectcode/perfect/perfect.pdf}{Ambient integrality} can fail even at a true minimum.
+\par\vfill
+{\small\sffamily\color{slate}Research branch \texttt{research/solo16}\hfill
+\G{README.md}{Proof index}\quad\G{NOTEBOOK.md}{Notebook}\quad\G{QUESTIONS.md}{Open questions}}
+\end{document}

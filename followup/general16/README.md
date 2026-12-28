@@ -1,6 +1,6 @@
 # General sphere packing in dimension sixteen
 
-**[Research notebook](NOTEBOOK.md)** · **[Open questions and priorities](QUESTIONS.md)**
+**[One-page map of results and hypotheses](map.pdf)** · **[Research notebook](NOTEBOOK.md)** · **[Open questions and priorities](QUESTIONS.md)**
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 

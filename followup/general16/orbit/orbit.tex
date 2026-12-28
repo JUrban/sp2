@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Shared contacts in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SHARED CONTACTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}
+\newcommand{\K}{\mathcal K}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Shared contacts in dimension sixteen}\\[5pt]
+{\large Two nearly regular cross-polytopes at one vertex}
+\end{center}
+\noindent
+Two centers at distance $\sqrt2$ in a packing of separation one can have
+30 common contacts. We ask how often this can happen around one center
+if the squared distances between its contacts lie in a small set of bands.
+The answer for the bands below is \emph{once}, even allowing small errors in
+the lengths. The result gives inequalities on local statistics for arbitrary
+packings. Its use for a global density bound would require further work.
+
+\section{Statement}
+Fix a set $\cP\subset\R^{16}$ with mutual distances at least one.
+Translate a point of $\cP$ to zero and put $\eps=.00004$. Define
+\begin{align*}
+ X&=\{x\in\cP:1\le |x|^2\le 1+\eps\},\\
+ S_y&=\{x\in X:|x-y|^2\le 1+\eps\}
+           \qquad (y\in\cP,\ |y|^2\ge 1.99984),\\
+ Y&=\{y\in\cP: |y|^2\ge 1.99984,\ |S_y|=30\},\qquad b=|Y|.
+\end{align*}
+Here and below decimals are exact. The nine closed intervals making up
+$\J$ are specified by
+\begin{align*}
+ 1000\J={}&[998,1002]\cup[1588,1612]\cup[1998,2003]\\
+          &{}\cup[2123,2127]\cup[2398,2402]\cup[2498,2502]\\
+          &{}\cup[2808,2842]\cup[3098,3122]\cup[3678,4002].
+\end{align*}
+Move each left endpoint of $\J$ up by $.0012$ and each right endpoint
+down by $.0012$ to obtain $\I$. Call a pair of distinct points of $X$
+\emph{exceptional} if their squared distance lies outside $\I$. Let $H$
+count unordered exceptional pairs. The bands were chosen to include
+concentrations in a numerical relaxation. They impose no conditions on
+the packing in the following theorem.
+
+\begin{theorem}\label{main}
+All $S_y$ have size at most $30$. For any two different $y,z\in Y$ there
+is an exceptional pair with one member in $S_y$ and one in $S_z$.
+With $T=2000$ we have
+\[
+ b(b-1)\le 2T^2H,\qquad
+ 9b^2\le 30Tb+2T^2H .
+\]
+\end{theorem}
+
+In particular $H=0$ implies $b\le1$. Equality occurs at any vertex of
+the regular cross-polytope $\{\pm e_i/\sqrt2:1\le i\le16\}$. The
+inequalities also hold for averages of $b,H$ over centers, by convexity.
+For example $\EE H\le1000$ implies $\EE b\le100000/3$. For a finite
+set of $N$ eligible endpoints $y$, the number of ordered incidences
+$(x,y)$ with $x\in S_y$ is at most $29N+b$.
+\newpage
+\section{Thirty points force fifteen pairs}
+Write $d=|y|^2$, $D=d/2-1\ge-.00008$, $e=y/\sqrt d$. For $x_i\in S_y$
+write $r_i=|x_i|^2$, $s_i=|x_i-y|^2$, $v_i=r_i+s_i-2$ and decompose
+\[
+ x_i=y/2+\beta_i e+q_i/\sqrt2,\qquad
+ q_i\perp e,\qquad
+ \beta_i=\frac{r_i-s_i}{2\sqrt d},\qquad |\beta_i|<.000015 .
+\]
+Expanding the two squared distances and using separation gives
+\[
+ |q_i|^2=1-D+v_i-2\beta_i^2,\qquad
+ q_i\cdot q_j\le(v_i+v_j)/2-D-2\beta_i\beta_j\quad(i\ne j).
+\]
+If $D>D_0=.000081$, the off-diagonal bounds are strictly negative.
+There is no affine dependence, since two equal convex combinations
+on disjoint nonempty supports would have negative inner product.
+Hence $|S_y|\le16$. Otherwise $|D|\le D_0$. Write $\lambda_i=|q_i|$,
+$u_i=q_i/\lambda_i$. From $0\le v_i\le 2\eps$,
+\begin{equation}\label{cap}
+ |\lambda_i-1|\le D_0,\qquad u_i\cdot u_j\le c=.00017\quad(i\ne j).
+\end{equation}
+
+\paragraph{A cubic trace.}
+For background on this size of spherical code see Balla~\cite{balla}.
+He~\cite[Lemma 2.1]{he} uses a closely related nonnegative matrix
+and cubic trace. We use zero diagonal and explicit finite estimates.
+For a subset of $m$ directions let $G$ be its Gram matrix, $J$ the
+matrix of ones and
+\[
+ B=I+\frac{cJ-G}{1-c}.
+\]
+It is symmetric, entrywise nonnegative and has trace zero, so
+$\Tr B^3\ge0$. At least $m-15$ eigenvalues are at least one, by
+restricting the quadratic form to $\ker G$. At most one exceeds one,
+by restricting to $\ones^\perp$. The largest, $p$, satisfies
+$p\le1+mc/(1-c)$.
+
+If $m=31$ the positive eigenvalues sum to $s\ge p+15$, while at most
+15 negative eigenvalues sum to $-s$. Since $1\le p<1.01$, convexity
+and the fact that $s-s^3/225$ decreases on $[16,\infty)$ give
+\[
+ 0\le\Tr B^3\le p^3+s-p-s^3/225\le 1.01^3+15-16^3/225<0 .
+\]
+This proves the upper bound of 30.
+
+Now let $m=30$. The spectrum consists of $p<1.0052$, fourteen
+copies of 1, and $-1+\delta_j$, $1\le j\le15$, with $\delta_j\le2$.
+Since $\sum\delta_j=1-p$ we have
+\[
+ 0\le\Tr B^3=(p-1)^2(p+2)-\sum_j\delta_j^2(3-\delta_j).
+\]
+Consequently $\sum\delta_j^2\le(p-1)^2(p+2)<.01^2$, and the Frobenius
+norm satisfies
+\[
+ \norm{B^2-I}_F^2\le(p^2-1)^2+2.01^2(p-1)^2(p+2)<.021^2.
+\]
+Also $G=(1-c)(I-B)+cJ$ has fifteen eigenvalues at least
+$(1-c)(2-.01)>1.98$. Thus the $u_i$ span $e^\perp$, with
+$\sum_i(u_i\cdot v)^2\ge 1.98|v|^2$ for all $v\in e^\perp$.
+\newpage
+\paragraph{Recovering the pairs.}
+For each row of $B$ put $h_i=(B^2)_{ii}\in[.979,1.021]$.
+Nonnegativity implies
+\[
+ h_i^2-h_i\max_j B_{ij}^2\le
+ \sum_{j\ne k} B_{ij}^2B_{ik}^2\le\sum_{j\ne k}(B^2)_{jk}^2<.021^2.
+\]
+Thus some $B_{ij}^2\ge h_i-.021^2/h_i>.989^2$. Two such entries
+cannot fit in the row. Symmetry gives a pairing. Label the directions
+$u_i^+,u_i^-$ for $1\le i\le15$ and put
+\[
+ f_i=u_i^++u_i^-,\quad L=\max_i|f_i|,\quad
+ a_i=(u_i^+-u_i^-)/2.
+\]
+Initially $L^2\le2+2(c-(1-c)\cdot .989)<.16^2$.
+For $j\ne i$, we have $f_i\cdot u_j^\pm\le2c$ by \eqref{cap}, and
+$f_i\cdot u_j^\pm=f_i\cdot f_j-f_i\cdot u_j^\mp\ge-L^2-2c$.
+Also $f_i\cdot u_i^\pm=|f_i|^2/2$. Apply the frame bound on the
+previous page to a longest $f_i$ to get
+\[
+             1.98 L^2\le L^4/2+28(2c+L^2)^2.
+\]
+Successive upper bounds for $L$ from this inequality are
+$.10,.04,.008,.0016,.00131$. In particular two distinct directions
+from different pairs have inner product at least $-3c-L^2$.
+
+\paragraph{Coordinates.}
+We have $|a_i|^2=1-|f_i|^2/4$.
+Adding the two same-sign bounds of \eqref{cap}, and then the two
+opposite-sign bounds, gives $|a_i\cdot a_j|\le c+L^2/4$ for $i\ne j$.
+Hence
+\begin{equation}\label{frame}
+ \left\|\sum_i a_i a_i^{\mathsf T}-I_{e^\perp}\right\|_{\op}
+       \le14c+15L^2/4<g=.0024 .
+\end{equation}
+Indeed, the frame and Gram matrices on this 15-dimensional space have
+the same spectrum, and the Gram estimate follows by absolute row sums.
+The points in $S_y$ have the form
+\begin{equation}\label{coordinates}
+     x_i^\pm=y/2\pm a_i/\sqrt2+E_i^\pm,\qquad
+     |E_i^\pm|\le .000015+(D_0+L/2)/\sqrt2<\eta=.00054 .
+\end{equation}
+A pair of centers cannot occur as a matched pair for two distinct
+$y,z\in Y$. Its sum would be within $2\eta$ of both, contrary to
+separation.
+
+For unit directions $\widehat x=x/|x|$, any distinct $x,x'\in X$ satisfy
+$\widehat x\cdot\widehat x'\le .5+\eps<.5001$ by separation. In the
+same $S_y$ we have
+\begin{equation}\label{angles}
+ \widehat x\cdot\widehat x'\in
+ \begin{cases}
+ [-.00016,.00016]&\text{for matched pairs},\\
+ [.4995,.5001]&\text{for other distinct pairs}.
+ \end{cases}
+\end{equation}
+In fact $x\cdot x'$ differs from $(1+u\cdot u')/2$ by at most
+$D_0/2+1.415\cdot.000015+.000015^2+D_0(2+D_0)/2<.00015$,
+by the first decomposition. Use $1+u\cdot u'=|f_i|^2/2$ for a matched
+pair, the bound $u\cdot u'\ge -3c-L^2$ otherwise, and $1\le |x||x'|
+\le 1+\eps$.
+\newpage
+\section{The same scalar test in two roles}
+Define a set $\K$ by
+\begin{align*}
+1000\K={}&[2460,2480]\cup[2600,2620]\cup[2660,2680]\\
+         &{}\cup[2790,2820]\cup[3110,3120].
+\end{align*}
+Use $\K^+$ for this set enlarged by $.001$ on each side.
+
+\begin{lemma}\label{test}
+Given a union $U$ of closed intervals, consider $t$ and fifteen real
+numbers $w_i$ satisfying
+\begin{equation}\label{scalar}
+  t\pm w_i\in U\quad\text{for both signs},\qquad
+  \left|(t-2)^2+\sum_i w_i^2-N\right|\le\tau .
+\end{equation}
+The following are exact implications.
+\[
+ \begin{array}{cccccl}
+ \toprule
+  t\text{ range}&U&N&\tau&&\text{conclusion}\\
+ \midrule
+  {[0,3.42]}&\J&2&.006&&t\in\K\\
+  {[0,3.1]}&\K^+&1&.003&&\text{impossible}\\
+ \bottomrule
+ \end{array}
+\]
+\end{lemma}
+
+\begin{proof}[Finite verification]
+Assume $w_i\ge0$. If $t-w_i$ and $t+w_i$ lie in ordered bands
+$[a,b]$ and $[c,d]$, possibly the same, then
+\begin{equation}\label{lines}
+ \max(0,t-b,c-t)\le w_i\le\min(t-a,d-t).
+\end{equation}
+The following procedure uses only rational arithmetic. For the first
+row take the six closed gaps left by $\K$ in $[0,3.42]$, including gap
+endpoints. For the second row take the entire stated range.
+
+Split each domain interval at every crossing of any two of the five
+lines in \eqref{lines} for a fixed band pair, over all such pairs.
+On each open piece, the active lower and upper lines and feasibility
+are constant choices. Include every partition point as its own piece.
+On each piece enumerate multisets of 15 feasible band pairs. For each
+multiset, add $(t-2)^2$ to the sum of squares of the active lower lines,
+and likewise for the upper lines. Minimize the first quadratic and
+maximize the second on the closure using the endpoints and, for the
+minimum, the vertex if interior. The minimum exceeds $N+\tau$ or the
+maximum falls below $N-\tau$ in every case. The counts including
+singletons are 3661 and 292. See \code{cross.py}.
+
+A second implementation, \code{outside.py}, bisects closed intervals
+$[l,r]$. Enclose each $w_i$ in
+$[\max(0,l-b,c-r),\min(r-a,d-l)]$, discarding empty intervals and
+impossible sums $2t$. Take the union of the squared intervals and add
+it to itself 15 times in total, merging overlapping intervals after each
+addition. Add the range of $(t-2)^2$. Discard the piece if the result
+misses $[N-\tau,N+\tau]$. In the first row the surviving pieces of width
+at most $31\cdot10^{-6}$ lie in $\K$. The second row is fully excluded
+in 17 pieces.
+\end{proof}
+\newpage
+\paragraph{One further neighbor.}
+Suppose $y\in Y$ and $p\in X\setminus S_y$ with no exceptional pair
+between $p$ and $S_y$. Set
+\[
+ A(p)=2-p\cdot y,\qquad z_i=\sqrt2\, p\cdot a_i .
+\]
+Then $0\le A(p)\le3.42$. By \eqref{coordinates}, the squared distances
+$|p-x_i^\pm|^2$ differ from $A(p)\mp z_i$ by at most
+$2\eps+2\sqrt{1+\eps}\,\eta<.0012$. Thus $A(p)\pm z_i\in\J$.
+By \eqref{frame}, $\sum_i z_i^2$ differs from
+$2(|p|^2-(p\cdot e)^2)$ by at most $2g|p|^2$. Since
+$(A(p)-2)^2=2(1+D)(p\cdot e)^2$,
+\[
+ \left|(A(p)-2)^2+\sum_i z_i^2-2\right|
+       \le 2\eps+2(g+D_0)(1+\eps)<.006 .
+\]
+The first part of \Lem{test} implies
+\begin{equation}\label{outside}
+          A(p)\in\K,\qquad p\cdot y<-.45 .
+\end{equation}
+
+\paragraph{Two families sharing a point.}
+Suppose $y,z\in Y$ are distinct and no exceptional pair runs between
+$S_y$ and $S_z$. First suppose $x\in S_y\cap S_z$. Since
+$|x-y|^2\le1+\eps$,
+\[
+ y\cdot\widehat x\ge (1-D_0-\eps/2)/\sqrt{1+\eps}>.9998 .
+\]
+For each of the 28 points $p$ from the other fourteen pairs of $S_z$,
+$p\cdot\widehat x\ge.4995$ by \eqref{angles}. Resolving along
+$\widehat x$ gives
+\[
+ p\cdot y\ge.4995\cdot.9998-
+     \sqrt{1+\eps-.4995^2}\sqrt{2+2D_0-.9998^2}>-.45.
+\]
+Thus \eqref{outside} forces all 28 into $S_y$. The intersection has
+at least 29 points, including a complete matched pair of $S_z$.
+By \eqref{angles} this pair must also be matched in $S_y$, which
+\eqref{coordinates} precludes.
+
+\paragraph{Disjoint families.}
+Now suppose $S_y\cap S_z=\varnothing$. Apply \eqref{outside} to
+each of the 30 points $p_i^\pm=z/2\pm a'_i/\sqrt2+E_i'{}^\pm$ of
+$S_z$, with primed quantities from \eqref{coordinates} for $z$.
+Put
+\[
+ M=2-y\cdot z/2,\qquad w_i=y\cdot a'_i/\sqrt2 .
+\]
+Then $0\le M\le3.1$ and $M\mp w_i$ differs from $A(p_i^\pm)$
+by less than $1.415\eta<.001$. Hence $M\pm w_i\in\K^+$.
+As before, $(M-2)^2=|z|^2(y\cdot\widehat z)^2/4$, and
+\eqref{frame} applied in $z^\perp$ gives
+\[
+ \left|(M-2)^2+\sum_i w_i^2-1\right|
+       \le D_0+(g+D_0)|y|^2/2<.003 .
+\]
+This contradicts the second part of \Lem{test}, proving the assertion
+on exceptional pairs.
+\newpage
+\section{Multiplicity and counting}
+For $x\in X$ put $t_x=\#\{y\in Y:x\in S_y\}$. Take all distinct
+points $p$ from the other fourteen pairs of every $S_y$ containing
+$x$. Normalize their projections onto $x^\perp$ to obtain $n$ unit
+directions in dimension 15. For two of them the inner product is
+\[
+ t=\frac{\widehat p\cdot\widehat q-\alpha\beta}
+         {\sqrt{(1-\alpha^2)(1-\beta^2)}},\qquad
+ \alpha=\widehat x\cdot\widehat p,\quad \beta=\widehat x\cdot\widehat q.
+\]
+By \eqref{angles}, $\alpha,\beta\in[.4995,.5001]$. Thus $t\le
+s=.3345$, with $t\in[-.335,-.331]$ for matched pairs. All projections
+are distinct after normalization and there are $14t_x$ different
+unordered matched pairs, by \eqref{coordinates}.
+
+Consider
+\[
+ F(t)=(t-s)(t+.73)^2(t+.03)^2,\quad
+ k=(s+.331)\cdot .395^2\cdot .301^2 .
+\]
+This polynomial is nonpositive on off-diagonal entries and at most
+$-k$ on matched pairs. The coefficients in the zonal basis
+$P_0=1$, $P_1=t$, $(j+13)P_{j+1}=(2j+13)tP_j-jP_{j-1}$ are all
+positive, with $F_0=7305271547/3400000000000$. By the spherical harmonic
+addition formula each $P_j$ gives a positive semidefinite matrix.
+Summing $F$ over ordered pairs including the diagonal yields
+\[
+ F_0 n^2\le nF(1)-28t_x k,\qquad
+ t_x\le F(1)^2/(112F_0 k)<T .
+\]
+The file \code{limits.py} verifies the coefficients and numerical
+comparisons throughout the proof over the rationals.
+
+We have $\sum_x t_x=30b$. Each ordered pair of distinct $y,z\in Y$
+has an exceptional pair between its two families. Each orientation
+of such a pair accounts for at most $T^2$ choices, proving the first
+inequality of Theorem~\ref{main}. For the second set $V=\sum_{y\in Y}y$.
+Summing \eqref{coordinates} gives $\sum_x t_x x=15V+E$ with
+$|E|\le30\eta b$. By \eqref{outside}, $x\cdot y<-.45$ unless
+$x\in S_y$ or there is an exceptional pair from $x$ to $S_y$. Always
+$x\cdot y\le(1+\eps+2+2D_0-1)/2<1.001$. Hence
+\[
+ -\frac{(30\eta b)^2}{60}
+ \le 15|V|^2+E\cdot V=\sum_{x\in X,y\in Y} t_x\, x\cdot y
+ \le -13.5 b^2+1.451\left(\sum_x t_x^2+2T^2H\right).
+\]
+Here the weighted count from exceptional pairs is at most
+$\sum_{(x,p)}t_xt_p$ over oriented exceptional pairs. Use
+$\sum_x t_x^2\le30Tb$ and $13.5-(30\eta)^2/60>9\cdot1.451$.
+\hfill$\square$
+
+{\small
+\begin{thebibliography}{2}
+\bibitem{balla} I.~Balla, \href{https://doi.org/10.1112/blms.13019}{Small codes},
+\emph{Bull. London Math. Soc.} \textbf{56} (2024), 1680--1686.
+\bibitem{he} J.~He, \href{https://hexagonmath.org/pdf/2612.02972}{Spherical codes with $2d+k$ points}, preprint, 16 December 2026.
+\end{thebibliography}}
+\end{document}

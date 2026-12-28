@@ -84,7 +84,10 @@ if __name__ == "__main__":
     cover = hulls(cover)
     assert cover[0][0] > 2450 * (UNIT // 1000)
     print("Cover for A /", UNIT, cover)
-    T = hulls((l - UNIT // 1000, h + UNIT // 1000) for l, h in cover)
+    K = [(2460, 2480), (2600, 2620), (2660, 2680), (2790, 2820), (3110, 3120)]
+    U = UNIT // 1000
+    assert all(any(a * U <= l <= h <= b * U for a, b in K) for l, h in cover)
+    T = [((a - 1) * U, (b + 1) * U) for a, b in K]
     n, w = visit(0, 3100 * (UNIT // 1000), T, UNIT**2, 3 * UNIT**2 // 1000)
     print("Second pass", n, "closed intervals, narrowest width", w, "/", UNIT)
     print("No M in [0,3.1]")

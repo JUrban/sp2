@@ -1,0 +1,555 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Fixed cutoffs for three-point bounds in dimensions 4, 12 and 16},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSIONS 4, 12, 16}
+\fancyhead[R]{\small\sffamily\color{ink}FIXED CUTOFF}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\N}{\mathbb N}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\EEis}{\mathcal E}
+\newcommand{\bbH}{\mathbb H}
+\newcommand{\card}{\operatorname{card}}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries Fixed cutoffs for three-point bounds\par}
+\medskip
+{\sffamily\color{leaf}\large A spacing test in dimensions 4, 12 and 16\par}
+\bigskip
+
+\noindent
+The truncated three-point bound of Cohn, de Laat and Salmon
+\cite[Theorem 1.1]{CDLS} improves numerical upper bounds for
+sphere packing. We show that at any fixed cutoff its infimum
+strictly exceeds the density of $D_4$, Coxeter--Todd or Barnes--Wall
+in the respective dimension. This does not assume optimality of
+any of the three lattices. The obstruction also applies to a
+different bound using shared charges for edges across a triangle.
+We specify what happens when the estimate depends on density.
+
+\section{The spacing test}
+
+For a full lattice $L\subset\R^d$ let $\rho_L=1/\cov(L)$,
+let $L^*$ be its reciprocal with integral pairings, and write
+$\widehat f(\xi)=\int f(x)e^{-2\pi\mathrm i x\cdot\xi}\,dx$.
+For $R>0$ define
+\[
+  D_R(L)=\inf_f \frac{\displaystyle
+                  \sum_{x\in L,\ |x|< R}f(x)}{\widehat f(0)}
+\]
+over real radial continuous integrable functions with
+$\widehat f(0)>0$, $\widehat f\ge0$, and $f(x)\le0$ for $|x|\ge R$.
+
+\begin{theorem}\label{space}
+Suppose $d\ge2$ and $a,b>0$ satisfy $ab\le2$. Assume that
+for every sufficiently large integer $n$, $L$ represents squared
+length $an$ and $L^*$ represents squared length $bn$.
+Then $D_R(L)>\rho_L$ for every finite $R>0$.
+\end{theorem}
+
+The product is invariant under scaling. We give a sufficient
+condition only. The proof uses the localization estimate of
+\cite{fixed} with a separate argument in low dimension for the
+regularity of limits. A spacing count alone would not prove the
+claim about an infimum.
+
+\begin{cor}\label{modular}
+Suppose $L$ is even integral, represents all sufficiently large
+even integers, and $L^*$ is isometric to $L/\sqrt q$ with $q>1$.
+Then Theorem~\ref{space} applies.
+\end{cor}
+\begin{proof}
+Since $L\subseteq L^*$, $qn$ is an integer for all sufficiently
+large integers $n$, so $q$ is an integer. Take $a=2,b=2/q$.
+\end{proof}
+
+\newpage
+\section{Applications to density bounds}\label{s:apps}
+
+Let the minimum distance of $L$ be $r$. Multiply a bound on
+number density by the volume of the ball of radius $r/2$ to
+compare occupied volume fractions.
+
+\subsection{Truncated three-point theorem}
+
+\begin{prop}\label{cdls}
+Let $L$ satisfy Theorem~\ref{space}. For $R_0>r$ and any finite
+$R>R_0$, every pair $f_2,f_3$ feasible in
+\cite[Theorem 1.1]{CDLS} with separation $r$ and cutoff $R_0$
+satisfies
+\[
+                f_2(0)+f_3(0,0)\ \ge\ D_R(L)>\rho_L.
+\]
+The same gap works simultaneously for every cutoff in $(r,R_0]$.
+\end{prop}
+\begin{proof}
+Use the normalization $\widehat f_2(0)=1$. For any rotation of
+$L$ let $S$ be its nonzero points in the closed ball of radius
+$R_0$. Positivity of the kernel $f_3$ on $S\cup\{0\}$ and its sign
+on distinct members of $S$ give
+\[
+ 0\le \sum_{x,y\in S\cup\{0\}} f_3(x,y)
+ \le f_3(0,0)+\sum_{x\in S}
+                 \big(f_3(x,0)+f_3(0,x)+f_3(x,x)\big).
+\]
+The one-neighbor sign condition bounds the last sum by
+$-\sum_{x\in S} f_2(x)$. This is precisely the local step in
+\cite[Section 2, equations (2.2)--(2.3)]{CDLS}.
+Adding the points with $R_0<|x|<R$ does not increase the sum of
+$f_2$ because $f_2\le0$ there. Include the origin separately.
+Average this inequality over rotations. Only the continuous
+integrable $f_2$ has to be averaged. Its average is admissible
+for $D_R(L)$ since $\widehat f_2\ge0$. This proves the claim,
+and the same proof with any smaller cutoff uses the same $R$.
+\end{proof}
+
+No degree restriction is involved, and no continuity of $f_3$ is
+required. The statement concerns the truncated theorem for arbitrary
+packings. The lattice-specific Theorem~1.4 of \cite{CDLS} uses
+additional structure. Also, the argument gives no fixed positive
+gap when the cutoff is allowed to grow without bound. Indeed
+$D_R(L)$ itself tends to $\rho_L$ by testing dilates of a compactly
+supported smooth autocorrelation \cite[Section 1]{fixed}.
+
+\subsection{A density term in a local estimate}
+
+Write $G=\widehat f(0)>0$. For number density $\rho$, assume a
+comparison first bounds $\rho G$ by the local sum including the
+origin, averaged over centers. Suppose this sum in turn is at most
+$A+B\rho$. Assume that last estimate applies also on $L$, including
+its rotations when the function needs to be averaged.
+
+\newpage
+If $G>B$, the resulting upper bound $U=A/(G-B)$ satisfies
+\begin{equation}\label{affine}
+ U-\rho_L\ \ge\ \frac{G}{G-B}\big(D_R(L)-\rho_L\big).
+\end{equation}
+In fact $A+B\rho_L\ge GD_R(L)$. Thus each instance has a strict
+gap, and the gap is uniform at fixed $R$ for a family with $B/G$
+bounded below. This includes $B\ge0$. If ratios $B/G$ can tend
+to $-\infty$, this calculation alone gives no uniform separation.
+If the local estimate is established only for densities strictly
+above $\rho_L$, testing it on $L$ requires a further justification.
+
+\subsection{The unrestricted criterion in dimension sixteen}
+
+In the repository criterion \cite{criterion} let
+$s_x=|x|^2/4$, $1<T<2$, and
+\[
+ f(x)=H(s_x)=N e^{-\sigma s_x/2}P(\sigma s_x),\qquad
+ G=N(8\pi/\sigma)^8 Q(0)>0.
+\]
+The Laguerre sign test gives $\widehat f\ge0$. The local argument
+uses a nonnegative expression whose constant is $g/2$ per center,
+with $g$ the top entry of the degree-zero matrix. The other terms
+are single neighbors and triangles with at least two short sides.
+The projected correction also uses only short neighbors.
+Single charges and complete short triangles have the required signs.
+A triangle with two short sides may use a share of the negative
+interaction $H(d)$ on its remaining side. One must retain that
+interaction in the sum. But that side has length less than
+$4\sqrt T$, by the triangle inequality. The sum of shares on
+each such edge is at most one.
+
+Consequently, on any periodic packing the local argument gives
+\[
+  \left\langle \sum_{|y-x|<R} f(y-x)\right\rangle_x
+      \le NP(0)+g/2\qquad(R\ge4\sqrt T),
+\]
+where the sum includes the center. All discarded interactions are
+nonpositive. Thus the density quotient in the criterion is subject
+to Theorem~\ref{space}. Even if $T$ varies throughout $(1,2)$,
+$R=4\sqrt2$ works uniformly. In the variant \cite{flat} the
+overlap correction is local to the same neighbor sets. At
+$T=1.61$ and $e=.025$ the share test actually needs only
+$d<4+2e$, hence $R=2\sqrt{4.05}$ suffices. The radial replacements
+keep the nonpositive tail and all these local signs. This applies
+to the proof giving the upper fraction $0.022428351631302$.
+It does not estimate how far this number can still be improved.
+
+\section{The limiting Fourier pair}
+
+We now prove Theorem~\ref{space}. The infimum is unchanged by
+requiring Schwartz tests. As in \cite[Corollary 6]{fixed}, dilate
+the argument by $1+\delta$, convolve with the self-convolution
+of a nonnegative smooth radial probability bump of support radius
+$\delta R/4$, and multiply by $e^{-\pi\delta|x|^2}$.
+\newpage
+For $0<\delta<1$ these operations preserve Fourier positivity
+and the tail sign since $(1+\delta)(1-\delta/2)\ge1$. The tests
+converge in $L^1$ and locally uniformly as $\delta\to0$, giving
+convergence of the quotients. The smoothed functions have bounded
+derivatives of all orders before multiplication by the Gaussian.
+
+Poisson summation on $L$ gives $D_R(L)\ge\rho_L$. Suppose equality
+holds. Let $f_j$ be a sequence of Schwartz tests with quotients
+tending to $\rho_L$. Normalize $f_j(0)=1$ and set $g_j=\widehat f_j$.
+Then
+\[
+  \|g_j\|_1=1,\quad |f_j|\le1,\quad
+      0<g_j(0)\le |B_R|,\quad \|f_j\|_1\le 2|B_R|.
+\]
+As in \cite[Section 6]{fixed},
+\begin{equation}\label{err}
+ \sum_{x\in L,\ |x|<R} f_j(x)-\rho_L g_j(0)
+   =\rho_L\sum_{0\ne v\in L^*}g_j(v)
+      +\sum_{x\in L,\ |x|\ge R}(-f_j(x)) \longrightarrow 0.
+\end{equation}
+All terms on the right are nonnegative.
+
+Let $\Omega_d(t)$ be the average of $e^{2\pi\mathrm i t\omega_1}$
+on the unit sphere. In $d\ge2$ it is continuous and tends to zero
+at infinity by Riemann--Lebesgue, using the integrable coordinate
+density proportional to $(1-u^2)^{(d-3)/2}$ on $[-1,1]$.
+As a result, $r\mapsto\Omega_d(tr)$ for $t\ge0$ form an
+equicontinuous family on every compact subinterval of $(0,\infty)$.
+For large $t$ all the values are small and for bounded $t$ use
+uniform continuity. Applying this to the angular integrals on each
+side gives compactness of $f_j,g_j$ on annuli. Take a subsequence
+converging locally uniformly off zero on both sides, with
+$g_j(0)\to w$. The limits $f,g$ are integrable by Fatou's lemma
+and satisfy $g=\widehat f$ by convergence against Schwartz functions.
+Use the continuous versions given by inversion.
+
+In particular $|f|\le1$, $f(x)\le0$ for $|x|\ge R$, and $g\ge0$.
+Equation~\eqref{err} gives
+\[
+       f(x)=0\quad(x\in L,\ |x|\ge R),\qquad
+       g(v)=0\quad(0\ne v\in L^*).
+\]
+Put $S=\{x\in L:|x|<R\}$, including zero.
+The integral of $f$ is at least $w$ by the tail sign and Fatou's
+lemma, or by first integrating on a large fixed ball and then
+enlarging that ball. Hence
+\begin{equation}\label{oneway}
+     \sum_{x\in S} f(x)\le 1+\sum_{x\in S\setminus\{0\}} f(x)
+                         =\rho_L w\le\rho_L g(0).
+\end{equation}
+We need enough regularity to exploit the zeros. For small $d$ the
+decay estimate used for dimension sixteen in \cite{fixed} is not
+available. We obtain the required moments from the signs.
+
+\newpage
+\section{Regularity from two periodizations}
+
+Since $f$ is integrable, its periodization on $L$ converges
+absolutely almost everywhere and belongs to $L^1(\R^d/L)$.
+Its Fourier coefficients are $\rho_L g(v)$ for $v\in L^*$.
+Thus the periodization equals $\rho_Lg(0)$ almost everywhere.
+Let $S'$ be the closed radius-$R$ lattice ball. For sufficiently
+small $t\in\R^d$, all points of $L$ outside $S'$ still have length
+at least $R$ after translation by $t$. Dropping those terms gives
+\[
+              \rho_Lg(0)\le\sum_{x\in S'} f(x+t).
+\]
+This holds first almost everywhere and then everywhere near zero
+by continuity of the finite sum. At zero its right side equals
+$\sum_{x\in S} f(x)$, since the lattice points on the boundary
+are zeros. Hence throughout \eqref{oneway} there is equality. In
+particular $f(0)=1$ and the finite sum has a local minimum at zero.
+
+Subtract its value at a small translation from its value at zero.
+Average over translations of length $s$, use Fourier inversion, and
+integrate in angle in the frequency variable. This gives
+\begin{equation}\label{second}
+ \int g(\xi)(1-\Omega_d(s|\xi|))\,W(|\xi|)\,d\xi\le0,\qquad
+       W(r)=\sum_{x\in S'}\Omega_d(r|x|).
+\end{equation}
+Here $W(r)\to1$ thanks to the summand $x=0$. Choose $M$ so
+$W(r)\ge1/2$ for $r\ge M$. On $|\xi|\le M$ the absolute integral
+in \eqref{second} is $O(s^2)$ by the cosine bound. As $g\ge0$,
+we obtain
+\[
+       \int_{|\xi|\ge M} g(\xi)(1-\Omega_d(s|\xi|))\,d\xi
+                          \le C s^2 .
+\]
+Divide by $s^2$ and apply Fatou's lemma, using
+$(1-\Omega_d(u))/u^2\to2\pi^2/d$. This proves
+$\int |\xi|^2g(\xi)\,d\xi<\infty$.
+
+Conversely, periodize $g$ on $L^*$. Its Fourier series is finite
+since $f$ vanishes on $L\setminus S$. By positivity and continuity,
+\[
+ g(t)\le\rho_L^{-1}\sum_{x\in S} f(x)e^{2\pi\mathrm i x\cdot t}
+                    \quad\text{for all }t .
+\]
+Again equality holds at zero. The right side is even, giving
+$g(t)-g(0)\le C|t|^2$ near zero. Averaging at $|t|=s$ expresses
+the left side as
+$-\int f(x)(1-\Omega_d(s|x|))\,dx$. The region $|x|\le R$
+contributes $O(s^2)$, and the remaining integrand is nonnegative.
+The same Fatou argument yields $\int|x|^2|f(x)|\,dx<\infty$.
+
+\newpage
+Both functions now have bounded continuous second derivatives.
+All sufficiently large prescribed zeros are double zeros by the
+signs. Two successive radii $\sqrt{an}$ and $\sqrt{a(n+1)}$ are
+$O(1/r)$ apart at radius $r$. Taylor's theorem therefore gives
+$f(r)=O(r^{-2})$ and likewise $g(r)=O(r^{-2})$. Combining this
+with the two second absolute moments proves
+\begin{equation}\label{fourth}
+       \int |x|^4\big(|f(x)|^2+|g(x)|^2\big)\,dx<\infty .
+\end{equation}
+
+\section{Finishing the spacing test}
+
+Here is the precise use of the uniqueness argument of
+\cite[Sections 3--5]{fixed}, which adapts the method of Kulikov,
+Nazarov and Sodin \cite{KNS}. Dilation of the physical argument
+by $(a/b)^{1/4}$ makes both squared spacings $h=\sqrt{ab}$.
+In the following we rename the dilated pair $f,g$.
+
+Use Lemma~5 of \cite{fixed} on each radial interval between
+successive double zeros of the product $u_z(x)=f(x)w_0(x-z)$,
+where $w_0$ is smooth, of unit $L^2$ norm and supported on a ball
+of radius $s$ about zero. The squared second derivative norm on
+a clamped unit interval is at least $(9/2)\pi^4$ times the squared
+norm. With
+\[
+         1<\gamma< (9/2)^{1/4}/h
+\]
+this gives
+\[
+  \gamma^4(|z|-s-C)_+^4\|u_z\|_2^2
+               \le\int|\xi|^4|\widehat u_z(\xi)|^2\,d\xi .
+\]
+The only change in that step is that the weight on a ray is
+$r^{d-1}$, whose ratio between the endpoints tends uniformly to
+one at large radii. Equation~\eqref{fourth} makes Plancherel for
+the Hessian applicable.
+
+The convex tangent truncation in \cite[Section 4.1]{fixed}
+uses only this inequality and \eqref{fourth}. For the moment
+of order $p=4k$, the convolution window of \cite[Section 4.2]{fixed}
+has the same bounds with $p^{p/2+8}$ replaced by $p^{p/2+d/2}$.
+Thus $f$ and $g$ have Gaussian decay in weighted $L^2$.
+Finally the sector argument of \cite[Section 5]{fixed} with
+$\sin^2(\pi z/h)$ improves a Gaussian rate $c$ of absolute
+integrability on one side to a pointwise rate $4c/h^2\ge2c$
+on the other. Iteration and the final Liouville argument give
+$f=0$, contradicting $f(0)=1$. This proves Theorem~\ref{space}.
+
+The result uses exact arithmetic progressions in squared radius
+and multiplicity two, allowing arbitrary finite initial omissions.
+Interpolation from the spheres of radii $\sqrt n$ in
+\cite{Sto,RS} and the perturbations in \cite{RS} have different
+sampling assumptions. Here one of the two sequences may omit
+all odd squared radii even after the initial range.
+\newpage
+\section{Examples}\label{s:examples}
+
+The table lists convenient scales. The last column indicates
+applicability of Theorem~\ref{space}, regardless of any claim
+of optimality.
+\begin{center}
+\begin{tabular}{lrrrrl}
+\toprule
+$L$ & $d$ & $\cov(L)$ & $a$ & $b$ & Test\\
+\midrule
+$D_4$ & 4 & 2 & 2 & 1 & Strict gap\\
+$E_8$ & 8 & 1 & 2 & 2 & Inconclusive\\
+Coxeter--Todd & 12 & 27 & 2 & $2/3$ & Strict gap\\
+Barnes--Wall & 16 & 16 & 2 & 1 & Strict gap\\
+Leech & 24 & 1 & 2 & 2 & Inconclusive\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $D_4$ take integer four-tuples of even sum. The four-square
+theorem represents every even positive integer on this lattice,
+and every positive integer on $\Z^4\subset D_4^*$. Scaling by
+$\sqrt2$ gives separation two and covolume eight. Thus at any
+fixed cutoff the truncated bound of \cite{CDLS} has infimum
+strictly above $\pi^2/16$ in occupied fraction. A finite-radius
+volume argument as in \cite{Li} does not pass through the scalar
+comparison of Proposition~\ref{cdls}.
+
+For Barnes--Wall the two progressions follow from
+\cite[Lemma 3]{fixed}. For $E_8$ and Leech, both even unimodular,
+any such progression has step at least two by evenness on both
+sides. In particular no dilation can meet the test. The sharp
+scalar Fourier bounds in those dimensions \cite{V,CKMRV} are
+consistent with this distinction. The theorem makes no general
+assertion about the interval $2<ab<4$.
+
+\subsection{Coxeter--Todd}
+
+We give details to avoid inferring a progression from a finite
+theta series. Use the hexacode construction of the Coxeter--Todd
+lattice \cite{CS}. Write $\omega=e^{2\pi\mathrm i/3}$,
+$\EEis=\Z[\omega]$, so that $\EEis/2\EEis=\F_4$. In this field
+use the same symbol $\omega$ for its residue and conjugation
+$z\mapsto z^2$. The code $C$ is spanned by the rows of
+\[
+  \left(\begin{array}{ccc|ccc}
+   1&0&0&1&1&1\\
+   0&1&0&1&\omega&\omega^2\\
+   0&0&1&1&\omega^2&\omega
+  \end{array}\right).
+\]
+Its rows are orthogonal with respect to the Hermitian product,
+including self-pairings. Every word has even weight, and no
+nonzero word has weight two. For this last assertion one input
+position gives a word of weight four and the right block is
+invertible, excluding a word supported only on the input side.
+
+\newpage
+Take $K=\{x\in\EEis^6:x\bmod2\in C\}$ with the ordinary real
+Euclidean metric on $\mathbb C^6$. Its covolume is
+$4^3(\sqrt3/2)^6=27$. It is even since the norm modulo two is
+the weight parity. Minimum squared length four follows from the
+minimum weight and from $2\EEis^6\subset K$.
+For $x,y\in K$, the complex Hermitian product belongs to $2\EEis$.
+Since $\Re(2\EEis/\sqrt{-3})\subset\Z$, this gives
+$K/\sqrt{-3}\subseteq K^*$, with equality by covolumes.
+
+All squared lengths $4m$, $m\ge1$, occur already in $2\EEis^6$
+by four squares. For $4m+2$ with $m\ge1$ lift the first row
+with three entries one and the fourth nonzero entry $\sqrt{-3}=
+1+2\omega$ of norm three. This costs six. The other two positions
+can contribute $4(m-1)$ by the following fact.
+
+\begin{lemma}
+Every nonnegative integer is a sum of two norms in $\EEis$.
+\end{lemma}
+\begin{proof}
+Use the quaternions $\alpha+\beta j$ with $\alpha,\beta\in\EEis$
+and $j^2=-1$, $j\alpha=\overline\alpha j$. They form a ring,
+closed under quaternion conjugation, with multiplicative norm
+$|\alpha|^2+|\beta|^2$. This ring admits Euclidean division on
+either side. Indeed either quotient in the real quaternions can
+be approximated with norm error at most $2/3<1$, by rounding
+both complex components to their nearest Eisenstein integer.
+The triangular lattice has covering radius $1/\sqrt3$ by its
+unit equilateral triangulation.
+
+It suffices to realize primes. Two is the norm of $1+j$. For
+an odd prime $p$, choose $a,b\in\Z$ with
+$a^2+b^2\equiv-3\pmod p$, possible by intersecting two sets of
+$(p+1)/2$ residues. The quaternion $u=a+\sqrt{-3}+bj$ has norm
+divisible by $p$, but is nonzero modulo $p$ because the coefficient
+of $\omega$ is two. Take a nonzero element $w$ of least norm in
+the left ideal generated by $p,u$. Division shows it generates
+the ideal. Modulo $p$ every member of this ideal has zero norm,
+by multiplicativity. Thus $p$ divides the norm of $w$, which
+in turn divides $p^2$ since $p$ is a left multiple of $w$.
+Equality with $p^2$ would give $p=vw$ for a unit $v$ and hence
+$u\equiv0\pmod p$. The norm is therefore $p$.
+\end{proof}
+
+This proves all the required progressions. The sharp number
+density target for this comparison is $1/27$ in the given scale,
+without assuming that Coxeter--Todd is optimal for packings.
+
+\newpage
+\section{Scope and further tests}
+
+A fixed cutoff in this result concerns the last use of a
+possibly nonzero two-point interaction. The support radius of
+a three-point kernel alone can underestimate the required cutoff
+when negative interactions are shared. The proof in
+Section~\ref{s:apps} retains the opposite edges so that every
+estimate used locally remains valid on the reference example.
+
+The step in \cite[Section 2]{CDLS} with truncated kernel positivity
+is a pointwise test on the star about a center. It does not impose
+compatibility of the auxiliary local description at different
+centers. If one studies that same sign strategy without truncation,
+then every finite set of neighbors still gives the bound
+$\sum f_2(x)\le f_3(0,0)$. Keeping just the neighbors where
+$f_2$ is positive shows that the sum of the positive part is
+bounded as well. This extra requirement is absent from an argument
+which only needs a bound on average after transfers across edges.
+It is also absent from direct estimates on volume.
+
+In particular, for a sharp comparison with the untruncated signs
+and Schwartz $f_2$, $f_2(x)$ must be nonnegative for all
+$x\in L\setminus\{0\}$, since deleting a negative term would contradict
+sharpness on the entire lattice. If only finitely many of the
+lattice values were nonzero, a far point at positive value would
+violate the local bound. There must be such positive values
+arbitrarily far away by Theorem~\ref{space} and equality in the
+Poisson comparison. This rules out that specific choice of
+untruncated two-point term. A general untruncated obstruction
+does not follow from the fixed-radius gap.
+
+\begin{thebibliography}{11}
+\small\raggedright
+\bibitem{CDLS} H.~Cohn, D.~de Laat and A.~Salmon,
+\emph{Three-point bounds for sphere packing}, \arx{2206.15373}.
+\bibitem{CS} J.~H.~Conway and N.~J.~A.~Sloane,
+\emph{The Coxeter--Todd lattice, the Mitchell group, and related
+sphere packings}, \href{https://doi.org/10.1017/S0305004100060746}{Math.\ Proc.\ Cambridge Philos.\ Soc.\ 93 (1983), 421--440}.
+\bibitem{KNS} A.~Kulikov, F.~Nazarov and M.~Sodin,
+\emph{Fourier uniqueness and non-uniqueness pairs}, \arx{2306.14013}.
+\bibitem{Sto} M.~Stoller, \emph{Fourier interpolation from spheres},
+\arx{2002.11627}.
+\bibitem{RS} J.~P.~G.~Ramos and M.~Stoller,
+\emph{Perturbed Fourier uniqueness and interpolation results in higher dimensions},
+\arx{2103.12015}.
+\bibitem{V} M.~Viazovska, \emph{The sphere packing problem in dimension 8}, \arx{1603.04246}.
+\bibitem{CKMRV} H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko and M.~Viazovska,
+\emph{The sphere packing problem in dimension 24}, \arx{1603.06518}.
+\bibitem{Li} K.~Li, \emph{The sphere packing problem in dimension 4},
+\href{https://hexagonmath.org/2612.02146v2}{Hexagon 2612.02146v2}.
+\bibitem{fixed} \emph{A strict gap at every fixed radius},
+companion proof, \code{../fixed.pdf}.
+\bibitem{criterion} \emph{A projected three-neighbor term with a free vector at the projection site},
+\code{followup/solo16/universal/criterion.md}.
+\bibitem{flat} \emph{An unrestricted bound using both sides of the right angle},
+\code{followup/general16/flat/README.md}.
+\end{thebibliography}
+\end{document}

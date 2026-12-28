@@ -1,5 +1,7 @@
 # Five translates with reflection symmetry
 
+**[New stretch argument](singleline/README.md)**. The sharp bound now holds above $793/2048$ occupancy at every binary rank. The last six-site case would require at least 27 short lines in the four-set classes to attain or improve on the target density.
+
 [Ten-page proof](five.pdf) · [LaTeX](five.tex) · [Integer witness](five.json) · [Verification log](verify.log) · [Lattice theorem](../../solo16/single/README.md)
 
 **[An all-rank criterion and classification](folded/README.md)** uses the eigenvalues of a folded cube and the new covolume estimate of 6.4382. It also improves the six-translate result for ten directions in one slice to a cutoff of 2.003.

@@ -1,5 +1,7 @@
 # Short directions and odd binary relations
 
+**[New stretch argument](../singleline/README.md)**. The sharp bound now holds above $793/2048$ occupancy at every binary rank. The last six-site case would require at least 27 short lines in the four-set classes to attain or improve on the target density.
+
 [Eight-page draft](folded.pdf) · [LaTeX](folded.tex) · [Polynomial tests](check.py) · [Index-two extensions](extend.py)
 
 Consider a dimension-sixteen lattice $M$ with a surjective binary labeling and an arbitrary set of occupied labels at separation two. Let $\alpha$ be the occupied fraction of the labels. Here are two sufficient conditions for the sharp upper density $\pi^8/(16\cdot8!)$ and even squared distances at equality, in any binary rank.

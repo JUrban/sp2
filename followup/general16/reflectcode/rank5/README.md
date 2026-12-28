@@ -1,5 +1,7 @@
 # Reduction in binary rank five
 
+**[New stretch argument](../singleline/README.md)**. The sharp bound now holds above $793/2048$ occupancy at every binary rank. The last six-site case would require at least 27 short lines in the four-set classes to attain or improve on the target density.
+
 **Update.** The [two added translates theorem](../twoextra/README.md) resolves the second case below, with no restriction on the metric. Only the six-point affine basis with every four-set occurring as a short label remains. The [even ambient case](../primal/README.md) is solved for both.
 
 [Five-translate paper](../five.pdf) · [Enumeration](cases.py) · [Output](cases.log)

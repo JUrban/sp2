@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A discrete Korn inequality for optimal candidates in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT DEFORMATIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\sy}{\operatorname{sym}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Fr}{\mathrm F}
+\newcommand{\Tt}{\mathsf T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Ev}{\mathcal E}
+\newcommand{\Rw}{\mathcal R}
+\newcommand{\dw}{\delta w}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A discrete Korn inequality for optimal candidates\\[2pt]
+ in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+We give a quantitative deformation bound for Barnes--Wall and
+the other periodic packings of unit balls with even squared
+distances and number density $1/16$. We allow an arbitrary
+period cell and simultaneous motion of all sites and periods.
+If the change in each contact vector is less than $1/8$ after
+aligning the period deformation, then the density cannot increase,
+and equality requires a rigid motion. A local sum over the root
+neighbors of each vacant lattice site leaves an infinitesimal
+rotation undetected. A Fourier identity on the ambient lattice
+controls these rotations with a constant independent of the period.
+\end{abstract}
+
+\section{Statement}
+
+Use the reference packings $X$ of Theorem~4 of \cite{mod}.
+These include all periodic packings with separation two,
+even squared distances and number density $1/16$.
+We recall precisely what we use. In appropriate coordinates $X$
+is a subset of one of
+\[
+  M=D_{16}^+\quad\text{or}\quad M=E_8\oplus E_8,\qquad
+  D_j^+=D_j\cup\big(\tfrac12\ones+D_j\big),\quad E_8=D_8^+ ,
+\]
+where $D_j$ consists of the integer vectors of even coordinate sum.
+Both $M$ have covolume one. In either case $2M$ consists of
+periods of $X$. Call vectors of $M$ of squared length two roots.
+For every $z\in M\setminus X$ the occupied root neighbors are
+\[
+              z\pm r_i,\qquad r_i=\sqrt2\,e_i,\quad
+              1\le i\le16 ,
+\]
+for an orthonormal basis depending on $z$.
+In the $D_{16}^+$ case each of the two parts of $X$ is all
+lifts modulo two of a binary code of size 2048 and minimum
+distance four, after removing the half shift on the second part.
+All codewords have even weight. These facts can also be taken
+as hypotheses, dispensing with the classification in \cite{mod}.
+
+A contact joins two points at distance two. In sums we mark
+contacts at each vacancy $z$ by taking the unordered pairs of
+its occupied root neighbors on different axes. A contact may
+be counted at several vacancies or at none. Work modulo any
+full period lattice $P$ of $X$ under which the displacement
+field $w$ below is also periodic. We may replace $P$ by a
+sublattice of large minimum to avoid identifications. It lies
+in $M$ since $X$ is nonempty. Use one copy of each vacancy
+modulo $P$, and let $\Ev$ denote its marked edges together
+with those of the other vacancies, retaining multiplicities.
+Write $\EE$ for the average over $\Ev$.
+\begin{theorem}\label{main}
+Consider a placement of the sites
+\[
+             F(p)=(I+B)p+w(p),\qquad p\in X ,
+\]
+where $I+B$ is symmetric positive definite and $w$ is $P$-periodic.
+This allows any nonsingular deformation of the periods by first
+applying the orthogonal factor of the polar decomposition in
+reverse. Suppose distinct sites remain at distance at least two.
+Write $v=q-p$ and $\dw=w(q)-w(p)$ on a contact. If for some
+$0<d\le1/8$
+\[
+           |Bv+\dw|\le d
+                  \qquad\text{on every contact,}
+\]
+then
+\begin{equation}\label{answer}
+  \log\det(I+B)\ \ge\
+    \left(\frac{4/15-d}{a}-\frac7{12}\right)\norm B_\Fr^2
+       +\frac{4(1/8-d)}{a}\,\EE|\dw|^2 ,
+          \qquad a=2d-d^2/2 .
+\end{equation}
+In particular the number density is at most $1/16$, and for
+$d<1/8$ equality forces $B=0$ and $w$ constant.
+\end{theorem}
+
+Here $\norm{\cdot}_\Fr$ is the Frobenius norm. The first coefficient
+in \eqref{answer} is positive throughout the range, since at
+$1/8$ the quotient is $272/465>7/12$ and it decreases with $d$.
+Only the marked contacts require the bound on motion for
+\eqref{answer} itself. At fixed periods the criterion for rigidity
+includes moving each site by less than $1/16$ in any supercell.
+The displacement from a single rigid motion can also be large,
+as long as contact vectors change little.
+
+\section{The linear estimate}
+
+\begin{lemma}\label{korn}
+Under the geometric and periodicity conventions above, for any
+periodic $w$,
+\begin{equation}\label{K}
+        \EE(v\cdot\dw)^2\ \ge\ \tfrac18\,\EE|\dw|^2 .
+\end{equation}
+For a symmetric matrix $B$ one has
+\begin{equation}\label{aff}
+        \EE(v\cdot Bv)^2\ \ge\ \tfrac4{15}\,\EE|Bv|^2,\qquad
+        \EE vv^\Tt=\tfrac14 I .
+\end{equation}
+Both mixed terms in the expansions of
+$\EE|Bv+\dw|^2$ and $\EE(v\cdot(Bv+\dw))^2$ vanish.
+Also $\EE v\cdot\dw=0$.
+\end{lemma}
+
+\begin{proof}
+At a vacancy $z$ write $w(z+s r_i)=b_i+s c_i$ for
+$s=\pm1$, and put
+\[
+  \bar b=\tfrac1{16}\sum_i b_i,\qquad
+  H=\sum_i |b_i-\bar b|^2,\qquad
+  C=\sum_i c_i e_i^\Tt .
+\]
+Let $D_z,Q_z$ denote respectively the sums of $|\dw|^2$ and
+$(v\cdot\dw)^2$ over the marked edges at $z$. Summing first
+over the four sign choices on each pair of axes gives
+\begin{align}
+ D_z &=4\big(16H+15\norm C_\Fr^2\big),\label{D}\\
+ Q_z/8
+   &=\sum_{i\ne j}\big(e_i\cdot(b_i-b_j)\big)^2
+    +\sum_{i<j}\big((C_{ii}+C_{jj})^2+(C_{ij}+C_{ji})^2\big)
+           \label{Q}\\
+   &\ge H+2\norm{\sy C}_\Fr^2 .\nonumber
+\end{align}
+The matrix entries here use the basis $e_i$, and
+$\sy C=(C+C^\Tt)/2$.
+Indeed, for the pair with signs $s,t$ the longitudinal product
+divided by $\sqrt2$ is the sum of
+\[
+  C_{ii}+C_{jj},\qquad -st(C_{ij}+C_{ji}),\qquad
+              (s e_i-t e_j)\cdot(b_i-b_j) .
+\]
+The first sum in \eqref{Q} is $H+16\sum_i(e_i\cdot(b_i-\bar b))^2$.
+The sum of the diagonal squares $(C_{ii}+C_{jj})^2$ is
+$14\sum_i C_{ii}^2+(\Tr C)^2$.
+The remaining step is to control the skew part globally.
+Extend $w$ by zero on the vacancies in $M$.
+Define at every $z\in M$
+\[
+            G(z)=\sum_{\alpha\text{ root}} w(z+\alpha)\alpha^\Tt .
+\]
+This is zero on $X$ by separation. At each vacancy it equals
+$2\sqrt2\,C$, in common ambient coordinates.
+For each character of $M/P$ the Fourier coefficient of $G$
+is of the form $h k^\Tt$ for complex vectors $h,k$, since all
+columns are scalar convolutions of the same field $w$.
+For any such matrix
+\[
+       \norm{\sy(h k^\Tt)}_\Fr^2
+       =\tfrac12\big(|h|^2|k|^2+|h^*k|^2\big)
+       \ge\tfrac12\norm{h k^\Tt}_\Fr^2 ,
+\]
+where $h^*$ denotes conjugate transpose.
+Parseval thus gives $\sum_z\norm{\sy C}_\Fr^2\ge
+\frac12\sum_z\norm C_\Fr^2$ over vacancies. Together with
+\eqref{D} and \eqref{Q} this gives \eqref{K}.
+
+For the affine field $x\mapsto Bx$ the same local calculation
+has $H=0$ and $C=\sqrt2\,B$, already symmetric. This gives
+the first estimate of \eqref{aff} at each vacancy. The second
+follows by averaging all edges of a cross polytope, since
+$|v|^2=4$ and the axes are orthonormal.
+
+Inversion about each occupied site preserves both $M$ and $X$
+since $2M$ consists of periods. Hence the marked edges out of
+any site occur in opposite pairs with equal multiplicity.
+Summing the coefficient of $w$ at that site gives zero in
+each of the three expressions with one factor of $\dw$.
+This proves the remaining statements.
+\end{proof}
+
+\section{From separation to a determinant bound}
+
+On a contact put $u=Bv+\dw$, $h=v\cdot u$. Then
+\[
+           -|u|^2/2\le h\le2|u|
+\]
+by separation and Cauchy--Schwarz. For $|u|\le d$ we claim
+\begin{equation}\label{endpoints}
+               h^2-a h\le d|u|^2 .
+\end{equation}
+By convexity it suffices to check the two endpoints. At the
+lower endpoint use $|u|^2/4+a/2\le d$ and at the upper one
+use $(4-d)|u|\le2a$. Thus both checks are sharp at $|u|=d$.
+
+Average \eqref{endpoints} and use \Lem{korn} to get
+\begin{equation}\label{trace}
+     \frac a4 \Tr B
+       \ \ge\ \frac{4/15-d}{4}\norm B_\Fr^2
+                  +(1/8-d)\,\EE|\dw|^2 .
+\end{equation}
+To pass from trace to logarithmic determinant we need a bound
+on the operator norm. We record details so this step will also
+apply to limits of large patches.
+
+\begin{lemma}\label{spectral}
+Suppose every marked direction $v$ satisfies $|Bv|\le d\le1/8$,
+where $B$ is symmetric. Then $\norm B_\op\le\sqrt2\,d<1/5$
+and
+\[
+          \log\det(I+B)\ge \Tr B-\tfrac7{12}\norm B_\Fr^2 .
+\]
+\end{lemma}
+\begin{proof}
+For a unit eigenvector of an eigenvalue of maximum modulus use
+the frame of any vacancy. Its largest and second largest absolute
+coordinates $s,t$ have $s+t\ge1/2$. Indeed,
+$1\le s^2+15t^2\le4(s+t)^2$ since $s\ge t$.
+An edge $v$ in this frame has absolute product $\sqrt2(s+t)$
+with the eigenvector. The asserted norm bound follows.
+For $|\lambda|\le1/5$ one has
+\[
+   \lambda-\log(1+\lambda)\le
+      \lambda^2\left(\tfrac12+\frac{|\lambda|}{3(1-|\lambda|)}\right)
+           \le\tfrac7{12}\lambda^2
+\]
+by the power series. Sum over the eigenvalues.
+\end{proof}
+
+Marked edges propagate along their line by inversion successively
+in the endpoints. Summing the increments along any number of steps,
+dividing by that number and using boundedness of $w$ gives
+$|Bv|\le d$. Apply \Lem{spectral} to \eqref{trace}, obtaining
+\eqref{answer}. The placement has period lattice $(I+B)P$
+with the same number of sites per cell, proving the density bound.
+\subsection*{Equality}
+
+If the density is $1/16$ and $d<1/8$, \eqref{answer} gives $B=0$
+and $\dw=0$ on all marked edges. The graph of these edges
+connects all occupied points in each component of the root
+graph of $M$. Indeed, all occupied neighbors of a vacancy belong
+to one connected cross polytope. Two root-adjacent vacancies
+have a common occupied neighbor. Their root step $\alpha$ lies
+off the frame of the first vacancy and pairs to one with some
+signed frame vector $r$ by spanning and integrality. Then
+$r-\alpha$ is a root. This proves connectivity by following
+paths of root steps, as no two occupied points are root-adjacent.
+
+The roots generate $E_8$ since they include the generators of
+$D_8$ and $\frac12\ones$. For $D_{16}^+$ they generate $D_{16}$.
+Only in this latter case can two different constants remain.
+Let $u$ be their difference. At any occupied point in the first
+part the contacts in the second part have vectors
+$v\in\{\pm1/2\}^{16}$, one for each of the 2048 words of the
+other code. The signs in each coordinate depend on that word's
+bit, up to fixed sign changes. They have mean zero and pairwise
+zero correlations. To see this, flipping each word in all sixteen
+single coordinates gives each odd word exactly once, by minimum
+distance and counting. A product of $j=1,2$ signs sums to zero
+on odd words by flipping one coordinate inside and one outside
+the product. Its sum there is also $16-2j$ times its sum on the
+code. This proves the assertion.
+
+Average \eqref{endpoints} over these cross contacts, where
+$u$ is fixed. The first moment of $h$ is zero and the second
+is $|u|^2/4$, so $u=0$. This proves Theorem~\ref{main}.
+\qed
+
+\begin{thebibliography}{9}
+\bibitem{mod} JUrban/sp2 research repository, \emph{A modular
+Fourier bound in dimension 16}, earlier
+research draft, \code{followup/solo16/modular}, Theorem~4.
+\end{thebibliography}
+\end{document}
+

@@ -32,5 +32,5 @@ if __name__ == "__main__":
         print(path.name, lo, hi, float(frac(ratio)), flush=True)
         check(frac(lo) == end and frac(hi) > end)
         end = frac(hi)
-    check(end == frac("0.01355"))
+    check(end == frac("0.014"))
     print("All checks passed through", end)

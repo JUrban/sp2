@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A stable frequency test for packings in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SPECTRAL STABILITY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\sJ}{\mathcal J}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Disc}{\mathcal D}
+\newcommand{\E}{E_8}
+\newcommand{\fM}{\mathfrak M}
+\newcommand{\fN}{\mathfrak N}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\al}{\alpha}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A stable frequency test for packings\\[2pt]
+ in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\begin{abstract}
+We show that the sharp density bound in dimension sixteen holds
+under a finite set of restrictions on the spectrum, with a positive
+tolerance in each. Small departures of the visible squared
+frequencies from integers are allowed in either direction.
+The error term for a general packing is a nonnegative spectral
+energy supported away from the integer squared lengths.
+The proof uses the theta identity and spatial stability of two
+earlier drafts. Localizing to centers with a bad pair allows
+the error near the integer spheres to be absorbed even if the
+bad centers have arbitrarily small positive density.
+\end{abstract}
+
+\section{Statement}
+
+Let $X\subset\R^{16}$ have minimum separation at least two,
+and use the Fourier convention $e^{-2\pi i x\cdot u}$.
+For a period lattice $L$ of covolume $V$ and representatives $P$
+of $X/L$, write
+\[
+ c_X(u)=V^{-1}\sum_{p\in P} e^{-2\pi i p\cdot u}
+      \quad(u\in L^*),\qquad \rho=c_X(0).
+\]
+Call a frequency visible if $c_X(u)\ne0$. All results on periodic
+packings are independent of the choice of period lattice.
+
+\begin{theorem}\label{main}
+There are $R_0<\infty$ and $\epsilon>0$ such that a periodic
+packing satisfies $\rho\le1/16$ if
+\begin{equation}\label{hyp}
+ \dist(|u|^2,\Z)\le\epsilon\qquad
+       \text{for all visible frequencies with } |u|\le R_0 .
+\end{equation}
+Equality holds exactly for the references in Theorem~4 of \cite{mod}.
+\end{theorem}
+
+This gives occupied fraction at most $\pi^8/(16\cdot 8!)$
+for unit balls. In \cite{vis} we instead allowed the whole
+intervals $[0,1],[2,3],[4,5],\ldots$ in a finite range of squared
+frequencies. Here a neighborhood of each endpoint is allowed,
+including small errors on the previously excluded side.
+Neither restriction implies the other as a pointwise test.
+The constants in Theorem~\ref{main} are not explicit.
+
+Use the stability function of \cite{mod}.
+Set $d_X(z)=\min(1,\dist(z,X))$. Let $b_{X,r}(z)$ be the minimum
+over all isometric copies of all references $Z$ of the uniform
+distance between $d_X$ and $d_Z$ on $B_r(z)$. Put $b_X=b_{X,20}$.
+The references are periodic, with number density $1/16$ and only
+integral squared lengths at visible frequencies. A packing with
+$b_X=0$ everywhere is a reference.
+
+\begin{theorem}\label{estimate}
+For some $\kappa,C>0$ there is a radial nonnegative
+$\omega\in C^\infty_c(\R^{16})$ with
+\[
+ \supp\omega\subseteq
+ \{u: |u|<R_0,\ \dist(|u|^2,\Z)>\epsilon\}
+\]
+giving the following estimate for every packing. For $A=B_R(y)$
+write $P=X\cap A$ and $S_P(u)=\sum_{p\in P}e^{-2\pi i p\cdot u}$.
+Then
+\begin{equation}\label{goal}
+ 16\#P+\kappa\int_A b_X
+ \le \vol A+C(1+R)^{15}
+              +C\int_{\R^{16}}\omega(u)|S_P(u)|^2\,du.
+\end{equation}
+For periodic packings, writing $A$ for a fundamental region and
+$P$ for representatives, the estimate becomes
+\begin{equation}\label{per}
+ 16\rho+\frac\kappa V\int_A b_X
+                \le1+C\sum_{u\in L^*}\omega(u)|c_X(u)|^2.
+\end{equation}
+\end{theorem}
+
+In particular the error in \eqref{per} vanishes under \eqref{hyp},
+so Theorem~\ref{estimate} implies Theorem~\ref{main}. The continuity
+of $b_X$ gives the equality conclusion. For an arbitrary packing
+\eqref{goal} gives the same density bound if the integral on
+the right is $o(\vol A)$ along a sequence of balls realizing the
+upper density.
+\section{Defective centers and a bandlimited field}
+
+We prove \eqref{goal}, using three inputs from the two earlier
+drafts. Denote the number of centers in $P$ by $N$, and write
+\[
+           \Disc=\int_A b_X,\qquad J=(1+R)^{15}.
+\]
+All implied constants below are uniform in the packing and ball.
+
+By Theorem~8 of \cite{mod} there are constants $D_0,\epsilon_0,\kappa_0>0$
+giving the spatial version of \eqref{goal}, without the spectral
+term, if all squared distances of pairs through distance $D_0$
+are within $\epsilon_0$ of $\bigcup_{j\ge1}[4j,4j+2]$.
+Mark a center $p\in P$ if it belongs to a pair of points in $P$
+violating this condition. Let $B$ be the number of marked centers.
+Applying the result to $P$ after deleting all marked centers gives
+\begin{equation}\label{delete}
+           16N+\kappa_0\Disc\le \vol A+C_0(J+B).
+\end{equation}
+Indeed, deleting one site changes $b$ by at most one in radius 21
+and has no effect outside. Restricting $X$ to $P$ affects the
+integral of $b$ only in a boundary layer of volume $O(J)$.
+
+The second input is the estimate (6.5) from \cite{mod}, valid
+without extra distance hypotheses,
+\begin{equation}\label{large}
+ b_{X,r}(x)\le C(1+r)\int_{B_{r+5}(x)} b_X,\qquad r\ge20 .
+\end{equation}
+The argument there is local. For a finite ball it also follows by
+repeating the required patch with sufficiently large periods.
+
+Finally, Section~2 of \cite{vis} supplies a radial Schwartz function
+$K$ with
+\begin{gather}
+ K(0)=0,\qquad K(x)\ge0\quad(|x|\ge2),\qquad
+ K(x)>0\quad(|x|\ge2,\ |x|^2\notin 2\Z),\nonumber\\
+                  \widehat K(u)=-\sin(\pi|u|^2)W(|u|^2).
+ \label{pair}
+\end{gather}
+The function $W$ is smooth on $[0,\infty)$ by its Laplace integral.
+By compactness the cost of each violating pair is at least some
+$3a>0$. Thus for $\mu_P=\sum_{p\in P}\delta_p$ the field
+$K*\mu_P$ has value at least $3a$ at every marked center.
+
+Choose a smooth radial compactly supported cutoff $\chi$ equal
+to one on a sufficiently large ball, and write
+\[
+ \widehat K_0=\chi\widehat K,\quad h=K_0*\mu_P,\qquad
+ \widehat f_0(u)=-\chi(u)W(|u|^2),\quad f=f_0*\mu_P .
+\]
+Cutoffs obtained by dilating one fixed cutoff give $K_0\to K$
+in Schwartz space. Separation bounds convolution of any Schwartz
+function against $\mu_P$ in supremum norm by a fixed Schwartz
+seminorm. We can therefore fix $\chi$ so that $h(p)\ge2a$
+for every marked center uniformly in the packing. Also
+\begin{equation}\label{bounds}
+                   \norm{h}_\infty+\norm{\nabla h}_\infty+
+                           \norm f_\infty\le C .
+\end{equation}
+Let $T$ be convolution with the real even Schwartz function whose
+transform is $\psi(u)\sin(\pi|u|^2)$, with $\psi$ a smooth radial
+compactly supported cutoff equal to one on $\supp\chi$. Then
+\begin{equation}\label{factor}
+                              h=Tf .
+\end{equation}
+
+\begin{lemma}\label{L1}
+Over the entire space,
+$\norm h_1+\norm h_2^2\le C(\Disc+J)$.
+\end{lemma}
+\begin{proof}
+Every reference $Z$ satisfies $K_0*\mu_Z=0$ everywhere by Poisson
+summation, since all its visible squared frequencies are integral.
+At $x\in A$ first compare $K_0*\mu_X$ to this zero convolution.
+Use the proof of \eqref{large} as in Section~6.3 of \cite{mod},
+which gives one reference $Z$ at $x$ with error on every
+$B_r(x)$ bounded by the right side of \eqref{large}. The common
+choice follows there by carrying a reference at $x$ along chains
+of overlapping balls. Equivalently, one can fix a minimizer for
+the comparison on $B_{18}(x)$ and use that argument separately
+for every $r$.
+Split $K_0$ by a smooth partition of unity in radial annuli
+indexed by $j\ge0$, of bounded width and uniformly bounded
+cutoff derivatives. In the $j$th piece there are $O((1+j)^{16})$
+points in either packing. The error for $r=j+24$ bounds the
+movement of matched sites if less than $1/4$. For larger errors
+use the uniform counting bound. Thus by rapid decay of $K_0$
+and its first derivatives,
+\[
+  |(K_0*\mu_X)(x)|
+     \le C\sum_{j\ge0}(1+j)^{-60+17}
+                           \int_{B_{j+29}(x)} b_X .
+\]
+Integrating on $A$ gives $O(\Disc+J)$ by Fubini, since
+$\int_{B_{R+j+29}(y)} b_X\le\Disc+C(1+j)^{16}J$.
+
+The $L^1$ error on $A$ from restricting the centers to $P$,
+and the $L^1$ norm of $h$ outside $A$, are both $O(J)$.
+Indeed for displacements at most $j+2$ crossing the boundary,
+the centers are in a layer containing at most $C(1+j)^{16}J$
+sites by separation. Multiply by the absolute integral of the
+kernel piece and sum over $j$. Together with \eqref{bounds}
+this proves the lemma.
+\end{proof}
+
+\section{Absorbing the contribution near the integer spheres}
+
+For a large fixed $H>2$ choose $0\le w\le1$ equal to one within
+distance one of the marked centers, vanishing outside distance
+$3H$ from them and satisfying $\norm{\nabla w}_\infty\le C/H$.
+One may convolve the indicator of their $2H$-neighborhood with
+a smooth probability density supported on the ball of radius $H$
+and obtained by dilation. When $B=0$ take $w=0$.
+Then $\norm w_2\le C H^8\sqrt{B}$. By \eqref{bounds} each marked
+center has a ball of fixed positive radius at most one where
+$h\ge a$. These balls have disjoint interiors. Consequently
+\begin{align}
+ cB\le\int w h^2
+   &= \int f\, T(wh) \nonumber\\
+   &\le C H^8\sqrt{B}\,\norm{Th}_2+
+                              C H^{-1}(\Disc+J) .
+ \label{local}
+\end{align}
+The identity uses \eqref{factor} and self-adjointness.
+For the bound write $T(wh)=wTh+[T,w]h$.
+The kernel of the difference has the factor $w(y)-w(x)$.
+Using its Lipschitz bound and the finite first absolute moment
+of the convolution kernel gives
+\[
+            \norm{[T,w]h}_1\le C H^{-1}\norm h_1 .
+\]
+Now use \Lem{L1} and boundedness of $f$. In particular this error
+has no factor measuring the volume of the support of $w$.
+
+By the elementary product inequality, \eqref{local} implies
+\[
+                B\le C H^{16}\norm{Th}_2^2+
+                             C H^{-1}(\Disc+J).
+\]
+Choose $H$ large enough to absorb the last multiple of $\Disc$
+upon substitution in \eqref{delete}. With $H$ fixed this gives
+\begin{equation}\label{fourth}
+      16N+\tfrac12\kappa_0\Disc
+         \le\vol A+C J+C_2\norm{Th}_2^2 .
+\end{equation}
+By Plancherel this last squared norm is the energy with weight
+$\sin^2(\pi |u|^2)|\widehat K_0(u)|^2$. Both factors vanish
+on the integer spheres. For $0<\epsilon<1/8$ choose a smooth
+radial $0\le\zeta\le1$ equal to zero when
+$\dist(|u|^2,\Z)\le3\epsilon/2$ and equal to one when
+$\dist(|u|^2,\Z)\ge2\epsilon$. Put
+\[
+              \omega(u)=\zeta(u)\sin^2(\pi|u|^2)
+                                      |\widehat K_0(u)|^2 .
+\]
+Then
+\[
+  \norm{Th}_2^2\le
+       \int\omega(u)|S_P(u)|^2\,du+
+                    4\pi^2\epsilon^2\norm h_2^2 .
+\]
+By \Lem{L1} the last term can be absorbed in \eqref{fourth}
+by choosing $\epsilon$ sufficiently small. Take $R_0$ larger
+than the outer radius of $\supp\chi$. This proves \eqref{goal}.
+The argument uses no upper bound on the number of sites or on
+the period.
+
+For a periodic packing take balls tending to infinity and divide
+\eqref{goal} by their volume. The normalized energy converges
+to the sum in \eqref{per}. Indeed one can write the energy as a
+pair sum with the inverse transform of $\omega$, which is Schwartz.
+Replacing the inner sum by one over the whole packing costs only
+$O(J)$ by the boundary layer estimate above. Period averaging
+and Poisson summation now give \eqref{per}. This proves
+Theorem~\ref{estimate}.
+\qed
+
+\subsection*{Limit of the argument}
+
+The proof uses smallness of the sine on the permitted part of the
+spectrum. Its square loses the distinction between the signs on
+consecutive intervals. The signed inequality of \cite{vis} retains
+that distinction but has a simple zero at each positive integer
+squared length. Whether one can allow both the full intervals
+$[2j,2j+1]$ and a positive tolerance remains open here.
+
+\begin{thebibliography}{9}
+\bibitem{mod}JUrban/sp2 research repository,
+\href{https://github.com/JUrban/sp2/blob/fcd0bc3c296585ddc7fef96cf3494a0a5e305a58/followup/solo16/modular.pdf}
+{A modular Fourier bound for sphere packing in dimension 16 with
+forbidden distances}, research draft, Theorems~4 and 8 and
+Section~6.3.
+\bibitem{vis}JUrban/sp2 research repository,
+\emph{A spectral condition for sharp sphere packing in dimension
+sixteen}, research draft, \code{followup/general16/visible},
+Section~2.
+\end{thebibliography}
+\end{document}

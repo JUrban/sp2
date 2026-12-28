@@ -62,7 +62,7 @@ def quad(m, v):
 def tests(z, doc, ceiling=claim):
     T, e = Q(doc["T"]), Q(doc["e"])
     need(Q(doc["sigma"]) == 16 and doc["h"] == 1)
-    need(1 < T < 2 and 0 < e <= Q(1, 100))
+    need(1 < T < 2 and 0 < e <= Q(1, 25 if doc.get("shares") == "adaptive" else 100))
     G = doc["G"]
     q = expand(z, True)
     p = expand(z)

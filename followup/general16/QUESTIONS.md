@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 21:30 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 22:26 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
+
+**Finite changes.** [The finite comparison](replace/README.md) reduces a strict gain to a large connected conflict graph. The key issue is the transition to unbounded sizes. Try to use the geometry of the boundary, or look at many references. A fixed positive charge applied independently at each vertex must handle conflict rows of very different sizes. In an exact large-scale comparison, a translate of Barnes–Wall in a large box must have negligible average deficit for every translation, including the shallow and deep holes. Use this as a test before improving any one size cutoff.
 
 **Three-point constraints.** [The symmetric construction](uniqueness/cyclic/README.md) excludes a proof by the full Euclidean three-point bound in dimension 16, even at infinite range. [Direct product extensions](uniqueness/four/README.md) fail at four points. More general four-point data remain open. The [rigidity test](round/rigid/README.md) excludes realization as a distribution of actual contact configurations. Can that mechanism force a quantitative rounding of the missing angles when only short distances are known?
 

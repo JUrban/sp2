@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Packing on the reciprocal Barnes-Wall grid with doubled Barnes-Wall periods},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}RECIPROCAL GRID}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\LL}{L}
+\newcommand{\charac}{\chi}
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\GG}{G}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Packing on the reciprocal Barnes--Wall grid\\[2pt]
+with doubled Barnes--Wall periods}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 28 December 2026}
+\end{center}
+
+\begin{abstract}
+Let $L$ be the sixteen-dimensional Barnes--Wall lattice of minimum
+length two. In the finite group $L^*/2L$ of order $2^{24}$ the
+largest number of classes with no difference represented by a vector
+of squared length two or three is $2^{16}$. We give a nonnegative
+Fourier transform certificate whose sign follows by summing products
+over affine hyperplanes in four binary dimensions. Equality forces all
+squared distances to be even. In particular we get the sharp density
+$\pi^8/(16\cdot8!)$ for arbitrary occupation of the reciprocal grid
+with these periods. No lattice assumption on the occupied classes
+is needed.
+\end{abstract}
+
+\section{The packing problem}
+
+Label sixteen coordinates by $i\in\ff^4$. Let $C$ be the binary code
+of evaluations of all affine linear functions in these labels,
+and $D_{16}$ the integer vectors of even coordinate sum. For binary
+vectors use the real representatives with entries zero or one. Set
+\[
+  G=\bigcup_{c\in C}(D_{16}+c/2),\qquad L=G^* .
+\]
+The 32 words of $C$ have weights $0,8,16$ and pairwise even
+intersection. Hence $G$ is closed under addition, and
+$\cov(G)=2/32=1/16$. It has integral squared lengths and minimum
+squared length two. Writing $h$ for the all-half vector, we have
+\begin{equation}\label{L}
+  L=L_0\cup(h+L_0),\qquad
+  L_0=\{z\in D_{16}: \textstyle\sum_i z_i i=0\text{ in }\ff^4\}.
+\end{equation}
+Indeed $D_{16}^*=\Z^{16}\cup(h+\Z^{16})$, and $h$ pairs integrally
+with each $c/2$. The remaining conditions are orthogonality to $C$
+modulo two. Thus $L\subset G$, $2G\subset L$ and $\cov(L)=16$.
+Nonzero binary words orthogonal to $C$ have weight at least four
+by the two checks in \eqref{L}. Thus $L$ has minimum squared length
+four. It is even since vectors of $L_0$ have even coordinate sum.
+
+Here $L$ is isometric to the usual Barnes--Wall model $\sqrt2 G$,
+used for example in \cite[Section 2]{mod}. For a direct check write
+$i=(j,b)$, $b\in\ff$, and send the two coordinates of $y\in G$
+on each pair to $y_{j,0}+y_{j,1}$ and $y_{j,0}-y_{j,1}$. These
+are either all integral or all half-integral by affinity. The sum
+on any binary coordinate half-space $j_k=1$ is even since
+$2\sum_{j_k=1}y_{j,0}$ is even by the weights of affine functions
+in two variables. The full sum is even by the same argument in
+three variables. On the half-space $b=1$ the sum is even since
+$\sum_j y_{j,0}-\sum_j y_{j,1}$ is even. Subtracting $h$ when
+necessary preserves these checks. This map scales by $\sqrt2$ and
+lands in $L$, giving equality by covolume.
+
+Use the finite group
+\[
+               A=G/2L,\qquad |A|=2^{24}.
+\]
+It has exponent four. Let $S_j$ be the set of classes represented
+by vectors of squared length $j$ for $j=2,3$, and $\OO$ the
+classes of odd squared length. Parity is well defined modulo $L$,
+since the cross term with $L$ is even. Short representatives in
+$S_2\cup S_3$ are unique since $2L$ has minimum length four.
+
+\begin{theorem}\label{main}
+Let $B\subset A$ satisfy $(B-B)\cap (S_2\cup S_3)=\varnothing$.
+Write $m=|B|$ and let $P$ count ordered pairs $u,v\in B$ with
+$u-v\in\OO$. Then
+\begin{equation}\label{bound}
+                   m^2+P\le 65536\,m .
+\end{equation}
+In particular the maximum is $65536$, attained by $L/2L$.
+At equality in the cardinality bound all squared distances among
+the lifts are even.
+\end{theorem}
+
+The lifts of $B$ give exactly the packings of unit balls with centers
+in $G$ invariant under $2L$, since squared lengths in $G$ are
+integers with nonzero minimum two. The period covolume is
+$2^{16}\cdot16$, giving the sharp density in the abstract. By evenness
+and \cite[Theorem 4]{mod}, all equality cases are on the earlier
+periodic equality list, restricted to these grid and period conditions.
+A proof of the bound and evenness below is independent of that list.
+No conclusion for arbitrary occupation without these periods is claimed.
+
+\section{A finite Fourier certificate}
+
+For $x\in G$ define a character on $A$ by
+$\charac_x(y)=\exp(\pi i\, x\cdot y)$. Its kernel as a function
+of the parameter $x$ for the whole family is $2G^*=2L$, giving
+all characters once as $x$ runs over $A$. For any set $S\subset A$
+write $\widehat S(x)=\sum_{y\in S}\charac_x(y)$. Consider
+\begin{equation}\label{cert}
+  f=\ind_{\{0\}}+\frac1{32}\ind_{S_2}
+                   +\frac1{256}\ind_{S_3}-\frac1{65536}\ind_{\OO}.
+\end{equation}
+We will show $\widehat f(0)=256$ and $\widehat f(x)\ge0$ everywhere.
+This suffices since
+\[
+ \frac{256m^2}{2^{24}}
+ \ \le\ \frac{1}{|A|}\sum_{x\in A}\widehat f(x)|\widehat B(x)|^2
+   = \sum_{u,v\in B}f(u-v)=m-\frac{P}{65536}.
+\]
+
+\subsection{The odd classes}
+
+The quotient $G/L$ has size 256. A coset is specified by
+$a,b\in\ff^4$ by representing it as
+$z+(\,a\cdot i\,)_i/2$ with $z\in D_{16}$ and $b=\sum_i z_i i$.
+One can remove an affine constant term by subtracting $h$, also
+subtracting the binary linear word from $z$ if necessary, which
+does not change $b$. These labels are unique by \eqref{L}.
+The parity of the squared length is $a\cdot b$.
+Thus there are $15\cdot8=120$ odd cosets of $L$.
+
+The squared length two shell consists of the 480 signed pairs of
+distinct coordinate unit vectors, and half-signs on a binary affine
+hyperplane of eight points with an even number of minus signs.
+There are 30 hyperplanes, so $|S_2|=480+30\cdot128=4320$.
+Length squared three requires half-signs on a hyperplane with
+an odd number of minus signs and a single additional entry $\pm1$
+outside. For a fixed odd coset take either level hyperplane of $a$
+and an odd set $N$ of negative half-signs. The additional position
+is forced to be $b+\sum_{i\in N}i$ and lies outside that hyperplane
+since $a\cdot b=1$. Both signs work. Thus each odd coset contains
+$2\cdot128\cdot2=512$ of these vectors, giving $|S_3|=61440$.
+Each odd coset has $65536$ elements in $A$.
+
+For $x\in2G$ its character is constant on each coset of $L$.
+Otherwise the sum on each coset is zero. Consequently
+\begin{equation}\label{reduce}
+  \widehat f(x)=1+\frac{\widehat S_2(x)}{32}
+       +\frac{\beta\,\widehat S_3(x)}{256},\qquad
+   \beta=\begin{cases}1/2&x\in2G,\\1&x\notin2G.\end{cases}
+\end{equation}
+In particular $\widehat f(0)=1+135+120=256$.

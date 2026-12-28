@@ -4,7 +4,7 @@
 
 ## Status
 
-For a packing $L\cup(t+L)$ by two distinct translates of a full lattice with separation two, set $\beta=\operatorname{dist}(2t,L)^2/4$. The [chain of thirty-one rational inputs and logs](chain/) gives **strictly smaller** density than Barnes–Wall on $0.003364\le\beta\le0.01535$. The largest upper bound in this chain is below 0.014708075. Together with [sparse stability](../../../solo16/sparse/sparse.pdf) this proves the sharp bound through $\operatorname{dist}(2t,L)\le\sqrt{.0614}$, with equality only on Barnes–Wall. Research draft, open for independent verification.
+For a packing $L\cup(t+L)$ by two distinct translates of a full lattice with separation two, set $\beta=\operatorname{dist}(2t,L)^2/4$. The [chain of thirty-two rational inputs and logs](chain/) gives **strictly smaller** density than Barnes–Wall on $0.003364\le\beta\le0.01549$. The largest upper bound in this chain is below 0.014708075. Together with [sparse stability](../../../solo16/sparse/sparse.pdf) this proves the sharp bound through $\operatorname{dist}(2t,L)\le\sqrt{.06196}$, with equality only on Barnes–Wall. Research draft, open for independent verification.
 
 The table reports upper bounds rounded outwards. Check all entries and the exact endpoints with `python -B replay.py`. The option `--jobs 3` allows three files to run at once.
 
@@ -41,8 +41,9 @@ The table reports upper bounds rounded outwards. Check all entries and the exact
 | [29](chain/29.log) | .01422 | .0146 | .014704689 |
 | [30](chain/30.log) | .0146 | .015 | .014706644 |
 | [31](chain/31.log) | .015 | .01535 | .014707758 |
+| [32](chain/32.log) | .01535 | .01549 | .014707293 |
 
-Inputs 10–19 use degree 99 for the radial polynomials and eight angular basis functions per label. Inputs 20–24 use nine angular basis functions per label. Inputs 25–28 use degree 99 and ten angular basis functions per label. Inputs 29–31 use eleven angular basis functions per label, with radial degree 99 for input 29 and 109 for inputs 30 and 31. In generating these inputs, any positive coefficient at the final index of the axial series (option `--trim-axial` of [the exporter](export.py)) was set to zero before verification. A positive coefficient here would have the wrong sign on the infinite ray. Each displayed ratio and every check uses the final exported data.
+Inputs 10–19 use degree 99 for the radial polynomials and eight angular basis functions per label. Inputs 20–24 use nine angular basis functions per label. Inputs 25–28 use degree 99 and ten angular basis functions per label. Inputs 29–32 use eleven angular basis functions per label, with radial degree 99 for input 29, 109 for inputs 30 and 31, and 129 for input 32. In generating these inputs, any positive coefficient at the final index of the axial series (option `--trim-axial` of [the exporter](export.py)) was set to zero before verification. A positive coefficient here would have the wrong sign on the infinite ray. Each displayed ratio and every check uses the final exported data.
 
 ## Programs
 

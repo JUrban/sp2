@@ -59,3 +59,4 @@ python -B ../radial/round_bounds.py .
 ## Rejected input
 
 The [failed search](rejected.log) had SHA-256 digest `2f9fcefcd0d904cad4e47e7e1638ce20c7274805fca8b25de8a9d3f85df6eaac`. At the short-triangle coordinates $x=y=1$, $z=.99163818359375$ of the integer verifier, the largest squared distance parameter is $(1+(\sqrt{1.61}-1)(1-z))^2$, about 1.00450133. The expression was positive. Re-optimization explicitly sampled the support boundary $1.0045$.
+To collect a standalone archive from a repository checkout run `python -B bundle.py /tmp/d16-overlap.zip`. This copies the files from the local HEAD and includes the pinned C verifier with its license.

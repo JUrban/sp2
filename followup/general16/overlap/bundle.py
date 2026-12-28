@@ -1,0 +1,33 @@
+"""Build a standalone ZIP for the density check from a local commit."""
+
+from pathlib import Path
+import subprocess
+import sys
+import zipfile
+
+root = Path(__file__).resolve().parents[3]
+base = "followup/general16/"
+source = "external/alexlegeartis_SpherePackings/research/nested_counts_37_20261225/calistra/"
+parts = [
+    base + name for name in "overlap trace diamond varying rank obtuse volume radial".split()
+] + ["followup/solo16/universal", "followup/solo16/*.py", "sprint/a19/bv3", "sprint/a28/bv3"]
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=root)
+
+
+if __name__ == "__main__":
+    path = Path(sys.argv[1]).absolute()
+    rev = git("rev-parse", "HEAD").decode("ascii").strip()
+    git("archive", "--prefix=sp2/", "-o", str(path), rev, "--", *parts)
+    with zipfile.ZipFile(root / "deliverables/replay-inputs.zip") as src:
+        with zipfile.ZipFile(path, "a", compression=zipfile.ZIP_DEFLATED) as out:
+            for name in ("bv3_c11_verifier.c", "LICENSE"):
+                out.writestr("sp2/" + source + name, src.read(source + name))
+            out.writestr(
+                "sp2/START-HERE.txt",
+                "Read followup/general16/overlap/README.md\n"
+                "The pinned C verifier is already unpacked.\nCommit " + rev + "\n",
+            )
+    print(path, rev)

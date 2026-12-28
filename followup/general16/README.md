@@ -4,6 +4,8 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[A factor of 1.047551 on the reciprocal grid](sparsegrid/contact/contact.pdf)** · [Source and checks](sparsegrid/contact/README.md). Identifying contact triangles with triples in the previous test reduces the gap on this grid by more than half. Arbitrary periods and nonperiodic choices are allowed.
+
 **[A bound with no period assumption on the reciprocal grid](sparsegrid/mean/mean.pdf)** · [Source and checks](sparsegrid/mean/README.md). Arbitrary subsets of $G=L^*$ have at most 1.109107 times the Barnes–Wall density at separation two. This goes below the exact scalar Fourier barrier of $623/548$.
 
 **[A partnership test beats the scalar Fourier limit](sparsegrid/partners/partner.pdf)** · [Source and checks](sparsegrid/partners/README.md). For 2025 choices of periods the new integer bound is 526,196 sites, down from 529,047. The construction has 524,288.

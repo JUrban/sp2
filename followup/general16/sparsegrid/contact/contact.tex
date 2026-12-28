@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Using contact triangles to bound occupation of the reciprocal Barnes-Wall grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT TRIANGLES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\kk}{\F_2}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\ih}{\mathrm i}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Using contact triangles to bound occupation\\[2pt]
+of the reciprocal Barnes--Wall grid}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 28 December 2026}
+\end{center}
+
+\begin{abstract}
+A three-point test for arbitrary occupation of the reciprocal
+Barnes--Wall grid gave a factor $1.109107$ relative to the density
+of Barnes--Wall. We improve this factor to $1.047551$ by requiring
+the same statistics to be realizable on the contact sphere of
+an occupied site. The additional test consists of 61 integer
+squares on 522720 possible contact vectors. Of the 141 types
+of ordered contact pairs in our calculation, 83 are directly
+identified with triples in the previous test.
+\end{abstract}
+
+\section{Statement}
+
+As in \cite{mean}, put $G=D_{16}+\tfrac12\mathrm{RM}(1,4)$
+using binary representatives of affine functions on $\kk^4$.
+Here $D_{16}$ denotes the integer vectors of even sum.
+Then $G$ is a lattice of covolume $1/16$, with integer squared
+lengths, and $L=G^*\subset G$ is Barnes--Wall of minimum length
+two and covolume $16$. Use $S_j=\{x\in G:|x|^2=j\}$ and
+$\sh=S_3\cup S_2$, consisting of the 61440 and 4320 forbidden
+nonzero differences, respectively.
+
+\begin{theorem}\label{main}
+Let $A$ be a set in $\R^{16}$ with mutual distances at least two.
+Suppose each point lies within distance $W<(2-\sqrt3)/2$
+of the same isometric copy of $G$. Then the upper density of
+unit balls about $A$ is at most
+\[
+ R\,\frac{\pi^8}{16\cdot8!},
+ \qquad
+ R=\frac{10625400991597467278733789662464}
+         {10143096248498186739091921673869}
+ <1.047551 .
+\]
+This holds uniformly over translations of the sampling balls.
+There is no period assumption.
+\end{theorem}
+
+The construction $A=L$ has factor one. The restriction
+on $A$ is essential to this argument and the gap to one is
+unresolved. For comparison, absolutely summable scalar
+two-point Fourier tests on this grid have a factor at least
+$623/548$ by \cite{four}.
+
+Rounding to the nearest grid sites is injective and preserves
+the separation requirement, since any shorter separation on
+the grid would be at most $\sqrt3$. This bounded displacement
+preserves the density by counting in balls enlarged and shrunk
+by $W$. Thus we may assume $A\subseteq G$.
+
+\section{Combining contact and vacancy statistics}
+
+We recall the setup of \cite{mean}. The aim is to bound
+$256\rho$, where $\rho$ is the upper fraction of occupied
+grid sites. We can assume $0<\rho\le1/2$, the upper bound
+following from disjointness for a forbidden shift.
+Average the translated indicators $\xi_x=\ind_A(x+z)$ over
+grid sites $z$ on a sequence of balls realizing $\rho$.
+Take simultaneous subsequential limits of all finite moments
+and average over the finite group $K$ generated in
+\cite[Section 4]{mean}. It consists of grid isometries fixing
+zero. We have translation and $K$ invariance of the resulting
+moments. A fixed translation only changes a vanishing fraction
+of the terms. Let
+\[
+             T(x,y,z)=\frac{\EE\,\xi_x\xi_y\xi_z}{\rho}
+                  \in [0,1] \qquad (x,y,z\in G).
+\]
+At coincident arguments this is one. If any two arguments
+differ by a member of $\sh$ it vanishes.
+
+\subsection{The vacancy test}
+
+For weights $w_0,w_1$ on $S_3,S_2$ in that order, write
+$w_x$ for the weight at $x$. Since all these sites are empty
+whenever the origin is occupied, Cauchy's inequality gives
+\[
+   \sum_{x,y\in\sh}w_xw_y T(x,x,y)
+      \ \ge\ \frac{\rho}{1-\rho}(61440w_0+4320w_1)^2 .
+\]
+Use the two rows of
+\[
+  \begin{pmatrix}
+     -7313852&538335\\
+     37415546287&508329572638
+  \end{pmatrix}
+\]
+and add 551 forms
+$\sum_{y,z\in\sh} b_y b_z T(x,y,z)$ at specified $x\in\sh$.
+Each form is the expectation of a square conditional on
+$\xi_x=1$. The rows $b$ are given by \code{certificate.txt}
+of this paper with the partition data \code{trees.txt} of
+\cite{mean}. Use the same convention as in \cite[Section 4]{mean},
+including the identification of triples by isometries,
+permutations and translations. These are new integer weights.
+
+\subsection{The contact test}
+
+A point $u\in S_4$ is a possible neighbor in contact with an
+occupied origin. Write
+\[
+             C(u,v)=T(0,u,v).
+\]
+For any real vector $a$ on $S_4$ we have
+\begin{equation}\label{contact}
+    \sum_{u,v\in S_4} a_u a_v C(u,v)
+       =\frac{1}{\rho}\EE\left[\xi_0
+             \left(\sum_{u\in S_4} a_u\xi_u\right)^2\right]\ge0 .
+\end{equation}
+The link between these tests is particularly simple. Whenever
+$x,y,z\in\sh$ and $|y-x|=|z-x|=2$, we have
+\begin{equation}\label{join}
+             C(y-x,z-x)=T(x,y,z).
+\end{equation}
+The diameter of a triangle in the contact test can be four,
+so some variables need separate treatment. For those we
+use symmetry and the bounds $0\le C(u,v)\le1$.
+
+\subsection{The sum}
+
+Add 61 forms \eqref{contact} from \code{squares.txt}.
+The integer calculation in Section~\ref{check} gives
+\[
+\begin{array}{lr}
+\text{constant before bounding errors}&82991610181780767880595909666\\
+\text{positive terms in unlinked contact variables}&798861926715135553935416\\
+\text{other positive nonconstant terms}&18536203147730098957886656\\ \hline
+\text{upper bound }U&83010945246855213115107731738\\
+\text{vacancy coefficient }D&20203181551749518265068735616000 .
+\end{array}
+\]
+Here $D$ is the sum of the squares on the right of the two
+vacancy tests, apart from the common factor $\rho/(1-\rho)$.
+All remaining terms with negative coefficient are nonpositive.
+We get
+\[
+             D\frac{\rho}{1-\rho}\le U,
+          \qquad 256\rho\le\frac{256U}{D+U}=R ,
+\]
+which proves Theorem~\ref{main} subject to the integer check.
+
+\section{Checking the contact data}\label{check}
+
+\subsection{Two orbits and their cells}
+
+As in \cite{mean}, store every vector with coordinates doubled
+and use indices starting at zero. Our two contact representatives
+in this convention are
+\[
+       r_0=(4,0,\ldots,0),\qquad
+       r_1=(-2,-2,-2,0,-2,0,\ldots,0).
+\]
+They have physical length two. Generate their orbits on $S_4$
+with the five generators of $K$ in the order of \cite{mean}.
+The two lists are disjoint and have lengths 4320 and 518400.
+For independent enumeration, integral vectors in physical
+coordinates have either a single entry of absolute value two
+or four signed units. With sixteen half-integral coordinates,
+all entries have magnitude $1/2$ and the number of minus signs
+is even. With a hyperplane of eight half-integral coordinates,
+either there are two signed units off it and all eight magnitudes
+are $1/2$, or there is one magnitude $3/2$, seven of $1/2$
+and zeros off the hyperplane. The sign parity on the hyperplane
+is even in the first case, odd in the second. These counts give
+\[
+   32+16\binom{16}{4}+2^{15}+
+          30\cdot128\left(4\binom82+8\right)=522720 .
+\]
+
+Record the first path $P_y$ from the appropriate representative
+to each contact vector $y$ in breadth first order. The first
+two lines of \code{cells.txt} specify $r_0,r_1$. For each
+representative in turn, the file gives a count 28 followed
+by that many lines $y,k$, where $y$ is a contact vector
+in the orbit and $k$ a generator index. Form the subgroup
+generated by
+\[
+             P_{g_k(y)}^{-1}g_k P_y .
+\]
+This fixes the representative. The next count and lines
+$z_i,t_i$ in the file give one representative per orbit of the
+subgroup on the entire contact sphere, in the chosen order.
+Call these orbits cells. We check that the representatives give
+all cells without repetition. They have indices $0,\ldots,23$
+for the first subgroup and $24,\ldots,140$ for the second.
+
+\subsection{Identifying contact variables}
+
+Let $\ell(u,v)$ be the cell index of $P_u^{-1}v$ for the
+subgroup belonging to the orbit of $u$. If $\ell(u,v)=i$
+then $C(u,v)=C(r_a,z_i)$, where $r_a$ is the corresponding
+representative. The index $t_i=-1$ means there is no supplied
+link. Otherwise $t_i$ indexes a representative triple
+$(x,y,z)$ of \cite[Section 4]{mean} in lexicographic order
+of its shell, pair and cell indices. Verify directly
+\[
+      y-x,z-x\in S_4,\qquad \ell(y-x,z-x)=i .
+\]
+Thus \eqref{join} justifies the substitution. For the unlinked
+variables merge $i$ with $\ell(z_i,r_a)$ by symmetry. It suffices
+that all identifications used are valid, independently of whether
+the subgroups are full stabilizers.
+
+\subsection{Adding the squares}
+
+The first entry of \code{squares.txt} is the number of rows
+of an integer matrix $B$ of width 117. A row is extended to
+$S_4$ by assigning its entries to the cells of the second
+subgroup, in file order. Write $c(w)=\ell(r_1,w)$, let
+$m_j$ denote the size of cell $j$ and index both axes of
+$M=B^{\mathsf T}B$ starting at 24. Sum the 61 forms
+\eqref{contact} as
+\[
+            \sum_{j=24}^{140}m_j
+             \sum_{w\in S_4} M_{j,c(w)} C(z_j,w).
+\]
+The inner row sum for every vector in a fixed cell is the
+same by a simultaneous change of variables under the second
+subgroup. Combine terms using $\ell$ and the preceding
+identifications. For the unlinked variables add the sum of
+positive coefficients to the constant. This gives
+$82992409043707483016149845082$ in the logs. There are
+61 remaining positive coefficients apart from that constant.
+
+\subsection{Two implementations}
+
+Use the directory \code{followup/general16/sparsegrid/contact/}
+with \code{../mean/} present. The commands for 64-bit Linux
+with GCC, GMP development files, Python, NumPy, SciPy and
+python-flint are
+\begin{Verbatim}[fontsize=\small]
+g++ -std=c++20 -O3 check.cc -lgmpxx -lgmp -o /tmp/contact16
+/tmp/contact16
+python -B replay.py
+\end{Verbatim}
+The first implementation constructs the two orbits by applying
+generators and looking up the results by base-nine keys. It sums
+the contact terms via forward permutations and checked signed
+128-bit accumulations. The second enumerates the shell directly
+and acts on the entire shell by scaled coordinate matrices,
+using inverse transport in the final sums. It uses arbitrary
+precision Gram products and Python integers to combine the
+coefficients. The short-shell calculations use the respective
+implementations of \cite{mean} with the new weights. All inputs
+to the checks are integers. No numerical optimization is needed
+for the proof.
+
+\begin{thebibliography}{9}
+\bibitem{mean} JUrban/sp2 research repository,
+\emph{Packing on the reciprocal Barnes--Wall grid without period
+assumptions}, research draft,
+\code{followup/general16/sparsegrid/mean/mean.pdf}.
+\bibitem{four} JUrban/sp2 research repository,
+\emph{The exact two-point Fourier limit for the period group $4G$},
+research note, \code{followup/general16/sparsegrid/four/}.
+\end{thebibliography}
+\end{document}

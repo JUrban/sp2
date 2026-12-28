@@ -2,6 +2,8 @@
 
 [Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
 
+**[A factor of 1.047551 on the reciprocal grid](contact/contact.pdf)** · [Source and checks](contact/README.md). Identifying contact triangles with triples in the previous test reduces the gap on this grid by more than half. Arbitrary periods and nonperiodic choices are allowed.
+
 **[A bound with no period assumption on the reciprocal grid](mean/mean.pdf)** · [Source and checks](mean/README.md). Arbitrary subsets of $G=L^*$ have at most 1.109107 times the Barnes–Wall density at separation two. This goes below the exact scalar Fourier barrier of $623/548$.
 
 Let $L$ be Barnes–Wall of minimum length two, $G=L^*$ the reciprocal grid. Any subset of $G$ at minimum distance at least two with periods containing $2L$ has number density at most $1/16$, with equality only on the [periodic equality list](../../solo16/modular.pdf). This is a sharp bound on **every** arrangement of up to $2^{24}$ possible sites under these periods. No linearity assumption on the occupied classes is needed. The question with arbitrary periods remains open here.

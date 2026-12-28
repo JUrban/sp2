@@ -1,8 +1,13 @@
 # An affine dependence inequality for arbitrary packings
 
-[Local proof](criterion.md) · [Constants](check.py) · [Search modifications](rank.patch) · [Proposed certificate](claim.json)
+[Local proof](criterion.md) · [Constants](check.py) · [Search modifications](rank.patch) · [Certificate](claim.json)
 
-The local lemma applies in any dimension. Its application here strengthens the common-neighbor count from the [last unrestricted result](../diamond/verification.md). The new base proposal uses the same $T=1.61$, $e=.01$, the same overlap table with $\gamma=93017/10^{15}$ and the new options in the [criterion](criterion.md). The density proposal is in verification. The two radial comparisons pass conditional on this base.
+The local lemma applies in any dimension. Its application here strengthens the common-neighbor count from the [last unrestricted result](../diamond/verification.md). The base certificate uses the same $T=1.61$, $e=.01$, the same overlap table with $\gamma=93017/10^{15}$ and the new options in the [criterion](criterion.md). The [interval verification](verify.log) passed for the base density bound 0.022439965615252. Two radial replacements passed [direct sign checks](checkrad.log) and [independent ball arithmetic](cross.log). The first gives the unrestricted density bound
+\[
+  \frac{514714546437816522376932623}{22937485362993716560994954250}
+         <0.022439885553812.
+\]
+The second gives a volume per center greater than 10.4871431016428 in the union of balls of radius $\sqrt3$. The redundant 48-bit fixed-point check of the local tests is still in progress. This is a computer-assisted research result pending independent review.
 
 ## Search and a failed fit
 

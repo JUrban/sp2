@@ -4,6 +4,10 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[An unrestricted bound of 0.022439885553812](rank/README.md)** · [Weighted affine dependence inequality](rank/criterion.md). The interval proof and two radial implementations have passed. A separate fixed-point replay is in progress. The finite volume bound is now greater than 10.4871431016428 per point.
+
+**[A single missing arc at infinity](gap/gap.pdf)** · [Guide, source and arithmetic](gap/README.md). In every dimension, if the limiting squared frequencies fail to fill the circle modulo two, a separated set is a finite disjoint union of rational lattice translates. In 16D a suitable **finite** block of spectral exclusions suffices for sharp density, starting at **any** prescribed index. No explicit length is known.
+
 **[Unrestricted upper density of 0.022442370495276](diamond/verification.md)** · Both arithmetic implementations and both radial comparisons passed. [Four-point inequality](diamond/README.md). An alternative radial choice gives a finite disjoint allocation of volume greater than 10.4859873350642 in radius $\sqrt3$ about each center. Independent review remains desirable.
 
 **[Alternating spectral intervals](intervals/intervals.pdf)** · [Source and exact tests](intervals/README.md). Distributional spectral support at squared frequencies in $[0,1],[2,3],\ldots$ forces periodicity at every density, including possible sparse defects. The sharp upper bound follows with only finitely many of the excluded intervals, each shortened at both ends. This extends the visible frequency and aperture results.

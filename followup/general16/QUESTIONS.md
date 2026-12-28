@@ -2,7 +2,7 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 03:01 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 03:46 UTC, December 28. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
@@ -44,7 +44,9 @@ The [relative displacement theorem](roots/roots.pdf) needs labels, and the [pert
 
 **Starting point.** [The current criterion](../solo16/universal/criterion.md) keeps positive angular sums on whole stars and bounds positive payments for long edges by common-neighbor counts. The radial reoptimization is cheap once the local data pass. The largest numerical gap is geometric. The hypotheses do not enforce that independently extremal projected stars coexist.
 
-**Test next.** Compare an optimized sampled dual solution with necessary properties of a realizable point pattern. An extra inequality is most promising when it demonstrably separates that dual solution. Try radial and angular dependence in projected kernels, then statistics of oriented edges. Require a favorable result after optimizing on the new sampled constraints and searching for violations away from the sample. Perform the expensive arithmetic certification after those tests.
+**Progress at 03:46.** The [affine dependence estimate](rank/criterion.md) uses all the dependencies in a projected group of points. A new complete fit is in verification. Next vary the weight that penalizes radial excesses. The old weight was fixed at a narrow width, even for distant pairs with very small possible counts.
+
+**Other tests.** Compare an optimized sampled dual solution with necessary properties of a realizable point pattern. An extra inequality is most promising when it demonstrably separates that dual solution. Try radial and angular dependence in projected kernels, then statistics of oriented edges. Require a favorable result after optimizing on the new sampled constraints and searching for violations away from the sample. Perform the expensive arithmetic certification after those tests.
 
 **What could fail.** Residuals near a sampled optimum can overwhelm a tiny improvement. A price computed against a single approximate dual solution is a diagnostic only. The [midpoint experiments](midpoint/README.md) are an example of this issue. A large gap to sharpness after increasing polynomial degree calls for new constraints.
 

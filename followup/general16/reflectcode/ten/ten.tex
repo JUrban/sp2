@@ -1,0 +1,355 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Ten short directions in a lattice without short triangles},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TEN SHORT DIRECTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 28 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.5pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Ten short directions in a lattice}\\[4pt]
+{\LARGE\bfseries\color{ink} without short triangles}\\[6pt]
+{\large\color{leaf} A Fourier test on ten circles and six real coordinates}
+\end{center}
+\begin{abstract}
+Let a full lattice in dimension sixteen contain no three distinct
+points at mutual distances below two. If it contains ten antipodal
+pairs of squared length at most $2.0008$, its covolume is greater
+than $6.0281670014$. This gives a strict volume bound for six
+independent translates when one of the six five-site slices
+contains these pairs. The certificate consists of two polynomials
+of degree fifteen and six univariate sign tests. No lattice
+packing optimality result is used.
+\end{abstract}
+
+\section{The geometric input}
+
+Throughout, a line means a pair $\{x,-x\}$ of nonzero vectors.
+A lattice is \emph{triangle-free below two} if no three distinct
+points have all three distances less than two. This includes
+collinear triples.
+
+\begin{theorem}\label{main}
+Let $N$ be a full Euclidean lattice of dimension sixteen,
+triangle-free below two. Suppose there are ten independent
+vectors whose Gram matrix has largest eigenvalue at most $2L$,
+where $L=251/250$. Then
+\[
+             D=\cov N>6.0281670014 .
+\]
+It suffices that $N$ contain ten lines of squared length at most
+$2+1/1250$.
+\end{theorem}
+
+For the sufficient condition take any representatives $x_i$ of the
+ten lines. Each $|x_i|<2$ so $|x_i\pm x_j|\ge2$ for distinct
+indices. With $G_{ij}=x_i\cdot x_j/2$ this gives
+\[
+         2|G_{ij}|\le G_{ii}+G_{jj}-2,\qquad
+                  G_{ii}\le1+1/2500.
+\]
+Every entry of $G-I$ therefore has absolute value at most $1/2500$,
+so its operator norm is at most $1/250$.
+
+Under the general hypothesis write the ten vectors after rotation
+as $(\sqrt2 T e_i,0)\in\R^{10}\times\R^6$ with $T^\top T=G$ and
+$\norm T_{\rm op}^2\le L$. All ten lengths are still less than two.
+We need the following volume estimate.
+
+\begin{lemma}
+$|\det T|\ge1$.
+\end{lemma}
+\begin{proof}
+Put $B=G-I$ and choose $v=(e_i\pm e_j)/\sqrt2$ uniformly for
+$i<j$, with both signs. Then $Z=v^\top Bv$ belongs to $[0,1/250]$
+by the sum and difference inequalities. Hence
+\[
+ \frac{\Tr(B^2)}{90}\le
+ \EE Z^2=
+ \frac{8\sum B_{ii}^2+(\Tr B)^2}{180}
+     +\frac{\sum_{i<j}B_{ij}^2}{45}
+ \le\frac{\EE Z}{250}=\frac{\Tr B}{2500}.
+\]
+All eigenvalues of $B$ are at least $-9/250$ since they sum to
+a nonnegative number. Apply $\log(1+s)\ge s-s^2$ on this range
+to get $2\log|\det T|\ge\Tr B-\Tr(B^2)\ge0$.
+\end{proof}
+
+\section{Two representatives of each shift}
+
+Change coordinates so that $(x,y)$ corresponds to $(\sqrt2 T x,\sqrt2 y)$
+in the original lattice. The new lattice contains
+$\Z^{10}\times\{0\}$. Reduce by this subgroup to obtain
+\[
+ \Gamma\subset(\R/\Z)^{10}\times\R^6,\qquad
+         \cov\Gamma=\frac{D}{256|\det T|}
+\]
+with each circle of measure one.
+For any nonzero $(x,y)\in\Gamma$ let
+\[
+    u_i=\dist(x_i,\Z),\quad m=\max_i u_i,\quad d=\sum u_i^2,
+    \quad t=|y|^2 .
+\]
+Choose a lift with all horizontal absolute coordinates $u_i$,
+then another by changing the rounding at a largest coordinate.
+In the horizontal space before applying $T$ these representatives
+have squared lengths $d$ and $d+1-2m$. In the original lattice
+their difference is a short frame step, forcing one squared
+length to be at least four. Thus
+\[
+              L(d+1-2m)+t\ge2 .
+\]
+Use the variables
+\[
+       s=\frac{10t}{2-L},\qquad
+       H(s)=\frac{249}{251}(1-s/10).
+\]
+When $s<10$, we have $d\ge2m+H(s)$ with $H(s)>0$.
+
+\begin{lemma}\label{W}
+Write $Y=\tfrac1{10}\sum_{i=1}^{10}\cos(2\pi x_i)$.
+For $s<10$,
+\begin{equation}\label{upper}
+ Y\le\max\left\{U(s),V(s)\right\},\qquad
+ U(s)=\tfrac15-\tfrac45H(s),\quad
+ V(s)=\tfrac9{25}-\tfrac{72}{25}H(s).
+\end{equation}
+Only $U$ is needed for $s<15/2$.
+\end{lemma}
+\begin{proof}
+Put $w(u)=\sin^2(\pi u)/4$ for $0\le u\le1/2$, and
+$W=\sum w(u_i)$, so $Y=1-4W/5$. The ratio $w(u)/u^2$ decreases
+for positive $u$ in this interval. If $m\ge1/4$, concavity of
+$w$ on $[1/4,1/2]$ gives $w(m)\ge m/2$. Consequently
+\[
+            W\ge d/(2m)\ge 1+H(s).
+\]
+Otherwise $W\ge2d$. Also $10m^2\ge d\ge2m+H(s)$,
+so $0<H(s)<1/8$ and in particular $s>15/2$. We obtain
+\[
+      W\ge 2d\ge\frac{(1+\sqrt{1+10H(s)})^2}{5}
+                        \ge \tfrac45+\tfrac{18}{5}H(s).
+\]
+The last step uses the chord of the concave function between
+zero and $1/8$. The two estimates yield \eqref{upper}.
+\end{proof}
+
+\section{Fourier certificate}
+
+For an array $p=(p_0,\ldots,p_{15})$ define
+\[
+     P(s)=\sum_{j=0}^{15}p_j\frac{s^j}{j!},\qquad
+     P^*(v)=\sum_{j=0}^{15}p_j L_j^{(2)}(v).
+\]
+Here $[v^i]L_j^{(2)}=(-1)^i\binom{j+2}{i+2}/i!$ for $i\le j$.
+Define $Q,Q^*$ similarly from $q$. Use on the product group
+\[
+           \Phi(x,y)=e^{-s}\big(P(s)+YQ(s)\big).
+\]
+The small integer arrays in the next section satisfy
+\begin{alignat*}{3}
+    P^*,Q^*&>0 &&\qquad (v\ge0),\\
+    P-Q&<0 &&\qquad (s\ge0),\\
+    P+Q&<0 &&\qquad (s\ge10),\\
+    P+UQ&<0 &&\qquad (0\le s\le10),\\
+    P+VQ&<0 &&\qquad (15/2\le s\le10).
+\end{alignat*}
+The last four inequalities and Lemma~\ref{W} give
+$\Phi\le0$ on $\Gamma$ off zero, by linearity in $Y$.
+In particular no sign assumption on the physical polynomial $Q$
+is required.
+
+For $b=10/(2-L)$ and $v=\pi^2|\xi|^2/b$, the Fourier transform
+of $e^{-b|y|^2}P(b|y|^2)$ with phase $-2\pi y\cdot\xi$ is
+$(\pi/b)^3e^{-v}P^*(v)$. This follows by expanding the transform
+of $\exp(-(1-z)b|y|^2)$ in $z$ using the Laguerre generating
+function. Since the only horizontal frequencies of $\Phi$ are
+zero and the signed coordinate directions and the latter have
+multiplier $1/20$, the full transform is nonnegative.
+
+Poisson summation on the product yields
+\[
+       p_0+q_0\ \ge\ \sum_{\Gamma}\Phi
+              \ \ge\ \frac{256|\det T|}{D}
+                        (\pi/b)^3 P^*(0).
+\]
+Equivalently, project onto the last six coordinates. This projection
+is a lattice since the horizontal space is spanned by lattice
+vectors. Every fiber is a translate of the same finite group in
+the torus. A horizontal character summed in the fibers therefore
+vanishes or gives the group order times a character of the projected
+lattice. Ordinary Poisson summation with that character gives a
+nonnegative contribution. The trivial character alone gives the
+displayed lower bound by retaining the dual origin.
+We conclude
+\[
+    D\ge256(\pi/b)^3
+        \frac{\sum_j \binom{j+2}{2}p_j}{p_0+q_0}>6.0281670014
+\]
+using $\pi>3.14159$ and the determinant lemma.
+\section{Integers and verification}
+
+The following entries, in ascending order, are also in
+\code{ten.json}. The common normalization is $p_0+q_0=10^{11}$.
+\[
+ \begin{array}{rrr}
+ \toprule j&p_j&q_j\\ \midrule
+ 0&33967040117&66032959883\\
+ 1&13279724340&18990769779\\
+ 2&6941219981&32494720694\\
+ 3&-7530643419&-22155214433\\
+ 4&32801119756&75532967862\\
+ 5&-103723086251&-148390303249\\
+ 6&259947392342&261852777625\\
+ 7&-536434248205&-354365793471\\
+ 8&894641729444&342443107350\\
+ 9&-1201625501726&-203540794365\\
+ 10&1281505405180&22942937660\\
+ 11&-1060603280076&59776108922\\
+ 12&656986625865&-29405607936\\
+ 13&-286235925154&-11238463655\\
+ 14&77993021788&13054335521\\
+ 15&-9970289936&-3098574486\\
+ \bottomrule
+ \end{array}
+\]
+
+The standard Python program \code{check.py} constructs the two
+transforms by the binomial formula. For each sign test, take
+the polynomial with the sign giving positivity. Form its Sturm
+sequence by starting with the polynomial and its derivative and
+repeatedly adjoining the negative remainder until the next
+remainder is zero. At each stage clear denominators and divide by
+the positive content. The polynomials are strictly positive at
+both endpoints of their test intervals, using the leading coefficient
+at positive infinity. In order of display above, listing the two
+transforms separately, the numbers of sign changes at the two
+endpoints are
+\[
+           (7,7),\ (7,7),\ (7,7),\ (7,7),\ (8,8),\ (9,9).
+\]
+Thus there are no roots on the tested intervals.
+
+The separate program \code{cross.py} constructs the transforms by
+the three-term Laguerre recurrence. It subdivides the test intervals
+and proves positivity by coefficients after mapping each interval
+to the nonnegative ray. For a finite interval $[a,b]$ and polynomial
+$F$ of degree $k$ use
+\[
+   (1+z)^k F\left(a+\frac{(b-a)z}{1+z}\right),\qquad z\ge0,
+\]
+and for $[a,\infty)$ use $F(a+z)$. The terminal interval counts
+are $29,30,22,14,10,1$. Either check suffices. The linear program
+used to discover the arrays is independent of the verification.
+
+\section{Consequences for binary packings}
+
+Let a lattice $M$ have labels in $V=\F_2^r$ under a surjective
+homomorphism, and use as sites all preimages of $C\subset V$.
+Assume separation at least two and write $\alpha=|C|/|V|$.
+The volume per site is $\cov M/\alpha$.
+
+\begin{cor}
+Suppose $\alpha>1/4$ and $M$ has ten lines of squared length at most
+$2.0008$. Then $\cov M>6.0281670014$. In particular the volume
+per site is strictly above sixteen for $\alpha\le3/8$ under these
+hypotheses.
+\end{cor}
+\begin{proof}
+A triangle with all three distances below two would give the
+three nonzero forbidden differences of a binary plane. At most
+one label could be occupied in each coset of that plane.
+Apply Theorem~\ref{main}.
+\end{proof}
+
+\begin{cor}
+Suppose $C$ is an affine basis of six points in binary rank five.
+Identify the quotient with the even subsets of six indices, sending
+pairs to differences of the corresponding code points. Count lines
+of $M$ with squared length at most $2.0008$. The volume per site
+is strictly above $16.0751120038$ under any one of these conditions.
+\begin{enumerate}
+ \item Some index is omitted by at least ten counted four-set labels,
+ with lines counted separately even if their labels agree.
+ \item At least 28 counted lines have four-set labels.
+ \item At least 35 lines are counted in all.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Every counted label is a four-set or the full set, since zero
+and pairs are allowed differences. The even subsets omitting one
+index form a hyperplane. Its preimage $N$ has covolume $2\cov M$.
+It is triangle-free below two since any two four-sets omitting this
+index add to zero or a pair. The first condition therefore gives
+volume per site
+\[
+        \frac{32}6\cov M=\tfrac83\cov N>16.0751120038
+\]
+using the unrounded lower bound of Section~3.
+
+If there are $s$ four-set lines and no index with ten, then
+$2s\le6\cdot9$, so $s\le27$. For any given index, the lines
+omitting it and \emph{all} $f$ lines of full label have the pairwise
+sum and difference inequalities of Section~1, because the sums
+of labels are zero or pairs. There are at most sixteen such lines.
+Indeed the row bound applied to any seventeen would give seventeen
+independent vectors since $17/2500<1$. Summing gives $2s+6f\le96$,
+so $3(s+f)\le48+2s\le102$. This proves both remaining claims.
+\end{proof}
+
+These are restrictions on a possible denser packing. The argument
+does not show that every metric for the six-site code has the
+specified short lines.
+\end{document}
+

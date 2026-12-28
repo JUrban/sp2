@@ -86,7 +86,8 @@ A sparse example rules out universal splitting. A final reduction
 requires only one explicit scalar inequality on the radial pair
 distribution. We disprove that inequality for arbitrarily small
 deformations of both lattice and nonlattice examples at the
-proposed optimal density.
+proposed optimal density. A second deformation imposes a necessary
+condition on the rates charged for two types of stretched pairs.
 \end{abstract}
 
 \section{The finite test}
@@ -816,8 +817,127 @@ from zero by any measurable $\widetilde G(x)$ with
 $0\le\widetilde G(x)\le G(x)$ and adding $G-\widetilde G$ to $W$
 there. For example, on $4\le s<6$ one can take
 $\widetilde G=(6-s)^2 G/4$ and leave the other intervals unchanged.
-This removes the jump. Whether the resulting inequality holds
-for arbitrary packings remains open.
+This removes the jump. We next show that this change alone does
+not suffice.
+
+
+\section{An obstruction that survives removing the jump}\label{rates}
+
+The continuous change just described still fails. We give a
+necessary inequality on two derivatives that also applies to
+other proposed proofs. For a cost $g(s)$ the argument $s$ is
+squared distance in the original coordinates.
+
+\begin{theorem}\label{ratesbound}
+Suppose $g$ is nonnegative on $[4,\infty)$ and vanishes at
+the even integers there, with right derivatives $\alpha,\beta$
+at $4,6$ respectively. If every lattice packing $D$ of number
+density $\rho$ sufficiently near the Barnes--Wall example satisfies
+\begin{equation}\label{gcost}
+                 16\rho+\sum_{v\in D\setminus\{0\}}g(|v|^2)\le1 ,
+\end{equation}
+then
+\[
+                       1080\alpha+25380\beta\le\tfrac12 .
+\]
+In particular, changing $G$ only on the open interval of squared
+lengths $(4,6)$, continuously tapering it to zero at six while
+preserving its right derivative at four, cannot make the scalar
+inequality universal.
+\end{theorem}
+
+\begin{proof}
+Use the following description of Barnes--Wall. Label the coordinates
+by $0,\ldots,15$ regarded as four-bit vectors. Let $\cB$ be the
+lattice of $w/\sqrt2$ for $w\in\Z^{16}$ with $w\bmod 2$ an affine
+linear function of the labels and $\sum_j w_j\equiv0\bmod4$.
+Its covolume is $16$ since there are $32$ binary words and for
+each the sum condition selects half the lifts. Each squared norm
+is even by the word weights $0,8,16$, and the minimum is four.
+
+Split $w=(a,b)$ by taking the even indices in increasing order for
+$a$ and the odd ones for $b$. Define $C$ by the rows below, using
+signs for entries $1,-1$, and put
+\[
+ C=\begin{pmatrix}
+ +&-&-&+&-&+&-&-\\
+ -&-&+&+&-&-&-&+\\
+ -&-&-&-&+&+&-&+\\
+ -&+&-&+&+&-&-&-\\
+ +&-&+&-&+&-&-&-\\
+ +&+&-&-&-&-&-&+\\
+ -&+&+&-&-&+&-&-\\
+ +&+&+&+&+&+&-&+
+ \end{pmatrix},
+ \qquad
+ A=\frac1{16}
+ \begin{pmatrix} 2I&C\\ C^\mathsf{T}&0\end{pmatrix}.
+\]
+Thus $\Tr A=1$ and $Q(w/\sqrt2)=(|a|^2+a^\mathsf{T}Cb)/16$
+is the quadratic form of $A$.
+The complete counts by initial squared length $s$ and $Q$ are
+\[
+\begin{array}{c|rr|rrrrr}
+s&4&4&6&6&6&6&6\\ \hline
+Q&0&1/2&-3/4&-1/4&1/4&3/4&5/4\\
+\#&2160&2160&240&8640&30240&20160&2160
+\end{array}
+\]
+For reproducibility, here is the full enumeration rule.
+Start the table at zero. For each of the following $w$ add one
+in column $(|w|^2/2,(|a|^2+a^\mathsf{T}Cb)/16)$.
+\begin{enumerate}
+\item Choose two indices and place $\pm2$ on each, independently,
+with all other entries zero.
+\item On the support of each of the thirty nonconstant affine words
+place all $2^8$ choices of signs. If their sum is zero modulo four,
+take the other entries zero. Otherwise place either $2$ or $-2$
+at each possible single index outside that support, with zeros
+at the remaining indices.
+\end{enumerate}
+These exhaust the possibilities by the squared length budget
+$|w|^2\le12$ and the sum condition. The all-ones word cannot occur.
+The companion program \code{strain.py} implements precisely this
+integer calculation.
+
+For $t>0$ small, take $D_t=(I+tA)^{1/2}\cB$. The squared length
+of each vector changes by exactly $tQ$. No contact shortens and
+the uniform spectral lower bound on $I+tA$ keeps all other
+vectors above the minimum. We have
+\[
+      16\rho_t=1-t/2+O(t^2),\quad
+      \sum_{|v|^2=4} Q(v)=1080,\qquad
+      \sum_{|v|^2=6}\max(0,Q(v))=25380 .
+\]
+Retain in \eqref{gcost} just these two shells of the original
+lattice and only positive slopes. Divide by $t$ after subtracting
+the density term, and pass to the limit to get the claimed inequality.
+
+For $g(s)=G(\sqrt s)$ we compute the two right derivatives.
+At four the active alternative is $F_2$, with sixteen vertical
+vectors of square four on average, since $E$ has $2160$ such
+vectors in $135$ nonzero singular classes. At six it is $F_1$,
+with two roots on average. For the first count in $E$ there
+are $16$ doubled coordinate vectors, $16\binom84$ signed vectors
+on four coordinates and $8\cdot128$ half-integral vectors with
+one entry of absolute value $3/2$. Each term reaching radius two
+contributes $1/(8\cdot16380)$ to the derivative of the negative
+of the alternative, since $F'(2)=-1/16380$ by \cite{leech},
+Section~4. All terms beyond two are at double zeros. Termwise
+differentiation is legitimate by Schwartz decay. We obtain
+\[
+              \alpha=\frac1{8190},\qquad \beta=\frac1{65520},
+           \qquad \tfrac12-1080\alpha-25380\beta=-\frac1{52} .
+\]
+Any modification preserving both right derivatives therefore fails.
+Indeed the scalar condition in Theorem~\ref{one} would imply
+\eqref{gcost} by dropping nonnegative terms. For the modification
+at the end of \Sec{jump}, the right derivative at four is unchanged.
+\end{proof}
+
+Keeping the rate $\alpha$ forces a reduction of the rate $\beta$
+to at most $134/141$ of its value above. This is only a necessary
+bound. We have not proved that this deformation is the worst one.
 
 \begin{thebibliography}{9}
 \bibitem{leech}

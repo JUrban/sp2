@@ -4,6 +4,10 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
+**[A Voronoi cell smaller than sixteen](localcell/localcell.pdf)** · [Coordinates and checks](localcell/README.md) · [Reading Li's four-dimensional proof](LI.md). Adding 61,440 sites to the two innermost Barnes–Wall shells gives a periodic example and a necessary ratio for weighted neighbor counts.
+
+**[What the fixed-radius gap covers](uniqueness/ranges/ranges.pdf)** · [Applications](uniqueness/ranges/README.md) · [Centers and two sets of midpoints](uniqueness/midpoints/README.md). This includes both the truncated three-point theorem and our unrestricted density criterion at every fixed cutoff.
+
 **[A strict gap for scalar Fourier comparisons at every fixed radius](uniqueness/fixed.pdf)** · [Scope and proof guide](uniqueness/README.md). Even the exact local pair counts of Barnes–Wall leave a positive gap when the comparison drops the tail by sign. The proof also gives a formal positive Fourier extension with larger mass at zero.
 
 **[An obstruction to sharpness of four-center tests](edge/barrier/barrier.pdf)** · [Equations, computations and replays](edge/README.md). Even with all harmonic degrees, the tested inequalities admit 1.347988 times a weighted reference count. A single rational array exceeds the reference for every nonzero choice of nonnegative weights on the first two shells.

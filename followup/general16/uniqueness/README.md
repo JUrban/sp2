@@ -29,3 +29,7 @@ This still allows localized volume proofs, comparisons using marked measures, or
 * Section 7 proves the dual by a positive extension argument. The local agreement in this theorem is for the rotational average. An orientation fixed in advance presents a different question.
 
 This is an analytic proof draft. No computer certificate or external tables are required. The source compiles by two runs of `pdflatex fixed.tex`.
+## Extensions
+
+* [Fixed cutoffs for three-point bounds](ranges/README.md) checks the reduction for the truncated theorem of Cohn, de Laat and Salmon, our unrestricted estimates, and affine-in-density local bounds. The spacing criterion covers $D_4$, Coxeter–Todd and Barnes–Wall.
+* [Centers and two sets of midpoints](midpoints/README.md) uses three measures and a matrix of radial functions. The span of the character columns on reciprocal shells and the location of extra double zeros in physical space rule out equality and approximation at a fixed cutoff.

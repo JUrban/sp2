@@ -1,0 +1,12 @@
+# Can unbounded radii close the gap?
+
+December 28, 20:16 UTC. Test [Cohn, de Laat and Salmon, Theorem 1.1](https://arxiv.org/abs/2206.15373), specifically the pointwise sign on the three-point kernel. The [fixed-radius theorem](../ranges/README.md) leaves open both $R=\infty$ and a sequence of arbitrarily large cutoffs.
+
+## Proposed construction
+
+1. Given the positive kernel $K$, write $U(x)$ for Gram vectors. Any positive local measure $\nu$ for which
+$\|\int U\,d\nu\|^2\le\int\|U\|^2\,d\nu$ and the analogous estimates on restrictions hold yields $\int f\,d\nu\le K(0,0)$ by completing a square. Drop the part above the cutoff by sign. Handle possibly discontinuous kernels by discretization.
+2. On regions with density at most $c=0.1062$ relative to Lebesgue measure the estimate follows by averaging $K(x,y)$ over translations to give a two-point test and using the lower bound in [Cohn and Triantafillou, Table 6.1](https://arxiv.org/abs/1909.04772). This has no cutoff in the averaging region. Alternatively use their dual measure. A second local measure may be added free if separated by two. Convex mixtures and thinning are allowed.
+3. Build a local measure on shells $2$ and $2.6$ with weights close to $8100,200000$ using a nonnegative distribution of angular products on each pair of shells making every Gegenbauer moment matrix positive semidefinite. This is feasible on finite samples through degree forty. Need exact signs at every degree. Put weight $p$ near $0.4$ on this measure, allowing it a continuous component of density up to $c$ beyond $4.6$. Put weight $1-p$ on a pure continuous measure with density up to $c$ from two onward. This allows combined continuous density up to $(1-p)c$ before $4.6$ and up to $c$ beyond.
+4. Choose the radial profile, constant beyond some radius, such that $\delta_0+\nu$ has nonnegative Fourier transform with atom at zero strictly greater than $1/16$. The first two-radius numerical trial attained positive sampled margin. Check the entire Bessel inequality, including every frequency beyond the finite interval. Verify the dependence on earlier results, assumptions on transforms and regularity, and the precise range of applicability.
+5. The stronger cyclic signs used in the lattice proof would need permutation symmetry of the triple distribution. This construction ignores that requirement. If successful, investigate the missing constraints before drawing conclusions on more general approaches.

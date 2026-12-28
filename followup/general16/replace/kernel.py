@@ -106,7 +106,7 @@ def main():
     assert F * d == f[0] and H * d == h[0]
     assert 320 * at(P, 2) >= L
     print("F H A B C L", F, H, A, B, C, L)
-    for m in [1, 100, 1000, 2000, 3000, 4000, 4320, 5000, 5500]:
+    for m in [1, 100, 1000, 2000, 3000, 4000, 4320, 4321, 5000, 5500, 5521]:
         assert L > m * B
         u = (L - m * B) ** 2 - A * m * (H + (m - 1) * C)
         v = (F - A) * (H + (m - 1) * C)

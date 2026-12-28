@@ -1,6 +1,6 @@
 # Finite comparison by three radial functions
 
-**In progress.** Take three radial functions $f,g,h$ of the squared distance with the matrix kernel
+**Search notes.** The [finished draft](replace.pdf) gives the result also for nonlattice references. Take three radial functions $f,g,h$ of the squared distance with the matrix kernel
 $$
 \begin{pmatrix} f& g\\g& h\end{pmatrix}
 $$

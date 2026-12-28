@@ -12,7 +12,7 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 **[A sharp 40-word mixed slice](slice/forty.pdf)** · [Source and checks](slice/README.md). With all squared grid lengths divisible by four the maximum is 40, dropping to 32 for prescribed complementary pairs. One slice can exceed the target mean by a quarter even in the divisible case.
 
-**[An unrestricted bound of 0.022431126838456](varying/README.md)** · [Edge-dependent widths](varying/criterion.md). The interval proof and two radial implementations have passed. A separate fixed-point replay is in progress. The finite volume bound is greater than 10.4912405805197 per point.
+**[An unrestricted bound of 0.022431126838456](varying/README.md)** · [Edge-dependent widths](varying/criterion.md). The interval proof and two radial implementations have passed. The [separate fixed-point replay](varying/crosscheck.log) also passed. The finite volume bound is greater than 10.4912405805197 per point.
 
 **[Finitely many densities under a prescribed spectral exclusion](uniform/uniform.pdf)** · [Guide, example and checks](uniform/README.md). In every dimension with fixed separation and missing arc, only finitely many grid shapes and scales are needed. For rational input the exact attainable densities are decidable in principle.
 

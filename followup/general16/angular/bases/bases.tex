@@ -1,0 +1,737 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A moment bound and stability for 288 centers in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}288 CENTERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\sM}{\mathcal M}
+\newcommand{\sQ}{\mathcal Q}
+\newcommand{\sR}{\mathcal R}
+\newcommand{\e}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\RR}{\mathcal E}
+\newcommand{\nF}{\mathrm{F}}
+\newcommand{\smallest}{\underset{\vphantom{1}}{\min}}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\noindent\color{leaf}\sffamily\bfseries RESEARCH DRAFT\quad / \quad FINITE SPHERE PACKING}\par
+\vspace{6pt}
+{\noindent\LARGE\bfseries\color{ink}A moment bound and stability for\\[3pt]
+288 centers in dimension sixteen\par}
+\vspace{6pt}
+For a finite set $P$ of centers at minimum separation two, write
+$\bar p$ for its centroid and $I(P)=\sum_{p\in P}|p-\bar p|^2$.
+Two orthonormal bases in $\R^{16}$ are \emph{unbiased} if every
+scalar product between them has absolute value $1/4$.
+A \emph{reference} below has nine such bases, unbiased in
+pairs, and their negatives, scaled to radius $\sqrt{8/3}$.
+The separation is two.
+
+\begin{theorem}\label{main}
+If $P\subset\R^{16}$ has 288 centers and is centrally symmetric,
+then
+\[
+           \boxed{\qquad I(P)\ \ge\ 768.\qquad}
+\]
+Equality holds precisely for the references up to translation.
+The same result holds if one can partition $P$ into pairs
+whose midpoints lie within $10^{-10}$ of the centroid.
+\end{theorem}
+
+The radii are free. Cohn, de Laat and Leijenhorst
+\cite[Theorem 1.1]{CDL} proved optimality, uniqueness and universal
+optimality of the 288 points \emph{on the sphere}. In particular
+the references are all isometric to the Nordstrom--Robinson
+spherical code after rescaling. We need none of that work for the
+moment inequality or the description by bases. This paper leaves
+the unrestricted minimum over 288 centers open.
+
+\paragraph{Strategy.}
+A quartic in the cosine is sharp for 144 lines at one radius.
+Varying the radii introduces an error involving the second moment
+of the directions with new weights. We control this term by the
+actual fourth moment tensor. A separate estimate for short vectors
+uses the number of lines inside each smaller ball. All scalar
+inequalities reduce to polynomial expansions of degree at most
+twelve.
+
+The last part uses a different argument. A pair is allowed to
+break symmetry in any direction. The linearized contact equations
+control both the midpoint motion and the change in the two
+radii. This gives linear stability even when no pair stays
+antipodal.
+\newpage
+\section{Normalization and precise stability}
+
+Subtract the centroid and multiply all positions by $\sqrt{3/8}$.
+Henceforth the minimum squared distance is at least $3/2$. Label
+the normalized points $b_i\pm a_i$, $1\le i\le144$, so
+$\sum b_i=0$. Define
+\[
+  \theta=\sum_i(|a_i|^2+|b_i|^2)-144
+         =\frac{3}{16}\big(I(P)-768\big).
+\]
+In this normalization take one unit vector $v_i$ per reference
+line. For any orthogonal alignment of such vectors write
+\[
+  r^2=\sum_i |a_i-v_i|^2+\sum_i |b_i|^2 .
+\]
+Thus $2r^2$ is the squared error summed over all positions.
+
+\begin{theorem}\label{stable}
+In normalized coordinates the following hold.
+\begin{enumerate}
+\item If $|b_i|\le10^{-10}$ for each $i$ and $\theta\le10^{-17}$,
+then for some reference with labeling and alignment,
+\[
+                     r\le 5232\,\theta .
+\]
+\item Without any symmetry assumption, if there is already
+a reference and labeling with $r\le1/32000$, there is an
+orthogonal realignment of the same reference for which
+$r\le5232\,\theta$.
+\end{enumerate}
+\end{theorem}
+
+In particular a negative $\theta$ in Theorem~\ref{main} is impossible.
+All tolerances here are chosen for ease of verification.
+
+\paragraph{An example.}
+Use the sixteen vectors $4 e_i$ and the 128 sign vectors
+indexed by $(q,y)$ with entries
+\[
+  (-1)^{x\cdot y+\sum_{j=0}^5 q_j m_j(x)},\qquad x\in\F_2^4 .
+\]
+Here $y\in\F_2^4$, $m_j$ are the six square-free monomials of
+degree two in lexicographic order of index pairs and $q_j$ are
+the bits, least significant first, of
+\[
+                     q\in\{0,12,22,27,39,41,53,58\}.
+\]
+Divide these vectors by four and include their negatives.
+Within each block for fixed $q$ we get an orthonormal basis by
+orthogonality of characters. Between blocks the products have
+absolute value $1/4$, checked by direct summation in
+\code{check.py}. This gives a normalized reference.
+The same example motivates the test of a positive allocation
+in the accompanying notes.
+\newpage
+\section{An angular estimate with variable radii}
+
+First suppose $b_i=0$. Let $z_i=|a_i|^2-1$ and
+$u_i=a_i/|a_i|$. Each $|a_i|>0$ by separation from $-a_i$.
+We will prove the following statement separately.
+\begin{prop}\label{antipodal}
+For these antipodal configurations $\theta=\sum z_i\ge0$.
+When $\theta\le10^{-12}$, after labeling and alignment the
+positions are within $2600\sqrt\theta$ of a normalized reference
+point by point. The alignment can be chosen by the polar
+decomposition on the sixteen positions in the first basis.
+\end{prop}
+
+For the inequality it suffices to rule out equality with any
+unequal radii when $\theta=0$. Indeed if $\theta<0$, dilate until
+$\theta=0$. All distances are then strictly above the required
+minimum, impossible in an equality example. We work with
+$0\le\theta\le 1/100$ until rounding.
+
+For $i\ne j$ put $t_{ij}=u_i\cdot u_j$, and put $t_{ii}=1$.
+Both signs in the distance conditions give
+\begin{equation}\label{angular}
+  z_i+z_j\ge-1/2,\qquad
+  |t_{ij}|\le\frac{1+2z_i+2z_j}{4\sqrt{(1+z_i)(1+z_j)}} .
+\end{equation}
+At most one $z_i<-1/4$. The least $z_i$ is at least $-51/100$,
+since $\theta\ge -143/2-142\min z_i$.
+
+\begin{lemma}\label{negative}
+One has $\sum_i (-z_i)_+<11$.
+\end{lemma}
+\begin{proof}
+For $0<x\le1/4$ let $N$ count $z_i\le-x$. Their distinct
+directions have absolute inner products at most
+$l=(1-4x)/(4-4x)$ by \eqref{angular}, since the bound increases
+in either variable when the other is below $1/2$. Apply
+Cauchy--Schwarz to the eigenvalues of their Gram matrix.
+Then $N^2/16\le N+N(N-1)l^2$, hence
+\[
+  N\le\frac{1-l^2}{1/16-l^2}
+       =\frac{5-8x}{x(2-5x)}=\frac{5}{2x}+\frac{9/2}{2-5x}.
+\]
+Integrate the trivial 144 up to $1/50$, this bound from
+$1/50$ to $1/4$ and one thereafter up to $51/100$. This gives
+\[
+  \sum_i(-z_i)_+\le \frac{144}{50}+
+   \frac52\log\frac{25}2+\frac9{10}\log\frac{38}{15}
+      +\frac{26}{100}<11
+\]
+using $\log(25/2)<8/3$ and $\log(38/15)<1$ by the exponential
+series.
+\end{proof}
+\newpage
+\section{How the fourth moment controls a marked sum}
+
+Use the Euclidean tensor inner product and its norm, the
+Frobenius norm for matrices. For a unit vector $u$, let
+\[
+  R(u)=uu^t-I/16,\qquad
+  F(u)=u^{\otimes4}
+    -\frac1{20}\sum_{\text{six}} uu^t\otimes I
+    +\frac1{360}\sum_{\text{three}} I\otimes I .
+\]
+The sums place the entries on all distinct sets of indices.
+For example the middle sum places $u_i u_j$ on any two slots and
+a Kronecker delta on the remaining two. The last sum is over
+the three partitions into pairs. These tensors are symmetric and
+traceless by contraction. For $t=u\cdot v$ one gets
+\begin{align}
+  \ip{R(u)}{R(v)}&=t^2-1/16,\label{second}\\
+  \ip{F(u)}{F(v)}&=t^4-3t^2/10+1/120 .\label{fourth}
+\end{align}
+Indeed tracelessness allows replacing the second argument on
+the left by the pure tensor power of $v$.
+
+For any weights $w_i\ge0$ use the notation
+\[
+  [f]=\sum_i w_i f_i,\quad W=[1],\quad
+  Q_f=\sum_i w_i f_i R(u_i),\quad Q=Q_1,\quad
+  F=\sum_i w_i F(u_i).
+\]
+Here $f$ is any real list. Often $f_i$ is a function of $z_i$.
+
+\begin{lemma}\label{marks}
+For every such $f$,
+\[
+   \norm{Q_f}^2\le
+   \left(\frac{W}{144}+\frac{\norm Q}{5}+\norm F\right)[f^2].
+\]
+\end{lemma}
+\begin{proof}
+Test against any symmetric traceless $B$ of norm one.
+Contract $F$ with $B\otimes B$ and use $\Tr(B^2)=1$.
+Of the six terms with one delta, four survive, and of the
+three with two deltas, two survive. Hence
+\[
+  \sum_i w_i(u_i^t B u_i)^2
+    =\frac{W}{144}+\frac{\ip{Q}{B^2}}5+\ip{F}{B\otimes B}.
+\]
+This is at most the parenthetical quantity in the lemma since
+$\norm{B^2}\le1$. Apply Cauchy--Schwarz to
+$\sum_i w_i f_i u_i^t B u_i$ and take the supremum over $B$.
+\end{proof}
+The term $W/144$ equals one at the reference with unit weights.
+This estimate lets the fourth moment pay for radial variation
+through the second moment.
+\newpage
+\section{The weighted angular inequality}
+
+At a single radius $z=0$, the quartic $t^2(t^2-1/16)$ is
+nonpositive on all allowed inner products between distinct
+lines. It is zero at all products that occur. We vary the roots
+by the two radii, and put additional weight on short rows.
+
+For a real $z\ge-51/100$ put
+\[
+  x=\max(z,-1/4),\quad b=\frac{x^2}{1+x},\quad
+  q=3x+b,\qquad p=x-5b.
+\]
+Use the following two nonnegative weights
+\[
+ w=\frac{(1+x)(1-2x)_+(6x+5)}{8x+5},\qquad
+ h=\frac{(-1/20-x)_+}4+\frac34(x-z).
+\]
+Here $b$ is a scalar function, independent of the midpoint
+vectors used in Section 1. Subscripts mean evaluation at $z_i$.
+Define
+\begin{align}
+ U_{ij}
+ &=\frac{(1+2x_i+2x_j)^2}{16(1+x_i)(1+x_j)}
+   =\frac{1+q_i+q_j+p_i p_j-16 b_i b_j}{16},
+ \label{split}\\
+ d_i&=1-U_{ii}=1-\left(\frac{1+4x_i}{4+4x_i}\right)^2 .
+ \label{diagonal}
+\end{align}
+The second expression in \eqref{split} follows by multiplication.
+If $w_iw_j>0$, then both $z_i,z_j<1/2$. Replacing $z$ by $x$
+in \eqref{angular} can only increase its upper bound. In particular
+the following sum over ordered distinct pairs is nonnegative,
+\[
+  \RR=\sum_{i\ne j} w_i w_j
+       (U_{ij}-t_{ij}^2)(t_{ij}^2+h_i).
+\]
+
+\paragraph{Exact expansion.}
+Insert the diagonal and use \eqref{second}--\eqref{fourth}.
+This gives $0=\RR+\mathcal A+\mathcal B$ with
+\begin{align*}
+ \mathcal A={}&\norm F^2+\frac{19}{80}\norm Q^2
+    -\ip Q{Q_{q/8-h}}-\frac1{16}\norm{Q_p}^2+\norm{Q_b}^2,\\
+ \mathcal B={}&\frac{W^2}{96}-
+     \frac{W^2+2W[q]+[p]^2-16[b]^2}{256}\\
+ &-\frac{W[hq]+[q][h]+[p][hp]-16[b][hb]}{16}
+      -[wd(1+h)] .
+\end{align*}
+Indeed expand $(t^2-U_{ij})(t^2+h_i)$ before summing.
+The diagonal contributes $[wd(1+h)]$, and the constant part of
+$t^4$ after removing both harmonics is $1/96$.
+\newpage
+\section{Removing dependence on the angles}
+
+For the harmonic part set
+\[
+  D(z)=w\left(\frac{10}{7}(q/8-h)^2+\frac{p^2}{16}\right),\qquad
+  D=\sum_i D(z_i).
+\]
+Keep $\norm Q^2/16$ in $\mathcal A$ and complete a square with
+the remaining coefficient $7/40$. Discard $\norm{Q_b}^2\ge0$.
+Lemma~\ref{marks} applied to $q/8-h$ and $p$ gives
+\[
+ \mathcal A\ge\norm F^2+\norm Q^2/16
+                  -D\big(W/144+\norm Q/5+\norm F\big).
+\]
+Complete two more squares. With $M=144-W$ we obtain
+\begin{align}
+ \mathcal A &\ge
+    J-D-\frac{41}{100}\left(D-\frac{25 M}{2952}\right)^2,
+ \label{angles}\\
+ J&=(\norm F-D/2)^2+(\norm Q/4-2D/5)^2.\notag
+\end{align}
+In this step $-41D^2/100+MD/144$ is bounded below by the
+negative square.
+
+\paragraph{The scalar part.}
+Put $A=-[x]$, $B=[b]$, so that $[p]=-A-5B$, $[q]=-3A+B$.
+The first line of $\mathcal B$ equals
+\[
+ \frac5{768}(W-3[q]/5)^2-\frac{2A^2+2AB+3B^2}{80}.
+\]
+Use the tangent to the square at $W-3[q]/5=144$. In the second
+line write $W=144-M$. Collect the resulting terms with a single
+index using
+\begin{equation}\label{local}
+ \sR(z)=\frac{15-9q}{8}w-w^2 d-\frac{15}{16}
+              +3z+wh(-9q-wd)-D(z).
+\end{equation}
+The choice of $w$ maximizes $(15-9q)w/8-w^2d$ on $w\ge0$.
+The term $3z$ cancels the linear part at zero. We get
+\begin{align}
+ \mathcal B-D\ \ge\ &
+   \sum_i\sR(z_i)-3\theta-\frac{2A^2+2AB+3B^2}{80}
+     +\frac1{16}[h\,C],\label{scal}\\
+ C_i={}&M q_i+(3A-B)+(A+5B)p_i+16 B b_i.\notag
+\end{align}
+It remains to pay for the few products of sums that occur
+in \eqref{angles} and \eqref{scal}. A direct inequality for
+each of these sums separately would lose too much near zero.
+\newpage
+\section{A scalar inequality in each row}
+
+Use the five intervals with endpoints
+\[
+           -51/100,\quad-1/4,\quad-1/20,\quad0,\quad1/2,\quad+\infty .
+\]
+When a rule is ambiguous at a shared endpoint either adjacent
+rule below will suffice. Write
+\[
+  a=z-wx,\qquad B_0=wb,\qquad m=1-7z/5-w,\qquad V=wh .
+\]
+Define two functions by the following table.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+ \toprule
+ Interval & $k$ & $T$\\
+ \midrule
+ $[-51/100,-1/4]$ & $(2m-7a)/3+3B_0$ & $9/100$\\
+ $[-1/4,-1/20]$ and $[-1/20,0]$ & $(2m-7a)/3+3B_0$ & $-11z/200$\\
+ $[0,1/2]$ & $z^2$ & $z/40$\\
+ $[1/2,\infty)$ & $0$ & $z/40$\\
+ \bottomrule
+\end{tabular}
+\end{center}
+On $\R^6$ use the positive semidefinite quadratic form
+\begin{equation}\label{L}
+ L(a,B_0,m,D_0,k,V)=
+ \frac{2a^2+2aB_0+3B_0^2}{80}
+ +\frac{41}{100}\left(D_0-\frac{25m}{2952}\right)^2
+ +\frac{k^2/4+4V^2}{32}.
+\end{equation}
+Use $\ell(z)=(a,B_0,m,D(z),k,V)$.
+
+\begin{lemma}\label{scalarlem}
+On the entire range $z\ge-51/100$,
+\begin{align*}
+ a+5B_0&\ge0,\quad 5a+9B_0\ge0,\quad
+ k\ge\max\left(0,\frac{2m_+-7a}{3}+3B_0\right),\\
+ \sR(z)&\ge
+  \begin{cases}
+     z^2/4& z\le1/2,\\
+     z/4& z>1/2,
+  \end{cases}
+ & L(\ell(z))&\le T(z)\sR(z).
+\end{align*}
+\end{lemma}
+
+The proof by polynomial expansion is given in Section~\ref{expansion}.
+At $1/2$ only the weaker of the two lower bounds on $\sR$
+is written, and both hold. The normalization $m$ in the table
+uses $w'(0)=-7/5$. These subtractions make the entries of $\ell$
+at least second order near $z=0$, so $T(0)=0$ costs nothing.
+\newpage
+\section{Summing the row estimates}
+
+Use the identities
+\[
+  A=\sum_i a(z_i)-\theta,\quad B=\sum_i B_0(z_i),\quad
+  M=\sum_i m(z_i)+7\theta/5 .
+\]
+For a row with $h_i>0$ we have $-1/4\le x_i<0$,
+$0\le b_i\le1/12$, $-2/3\le q_i\le0$. In $C_i$ of
+\eqref{scal}, the contribution of the terms in $\theta$ is
+$\theta(7q_i/5-3-p_i)\ge-4\theta$, since $p_i\le0$.
+The contribution of one entry $(a,B_0,m)$ in the three sums is
+\begin{align*}
+ &m q_i + 3a-B_0+(a+5B_0)x_i-(5a+9B_0)b_i\\
+ &\hspace{12mm}\ge -2m_+/3+7a/3-3B_0\ \ge\ - k
+\end{align*}
+by Lemma~\ref{scalarlem}. Thus $[h\,C]\ge-(4\theta+\sum k_i)[h]$.
+For any $u,v$ we have $uv/16\le(u^2/4+4v^2)/32$.
+In particular, putting
+\[
+  \ell_*=(-\theta,0,7\theta/5,0,4\theta,0),
+\]
+the expansion $0=\RR+\mathcal A+\mathcal B$ and
+\eqref{angles}, \eqref{scal} give
+\begin{equation}\label{balance}
+    \RR+J+\sum_i \sR(z_i)
+      \le 3\theta+L\Big(\ell_*+\sum_i \ell(z_i)\Big).
+\end{equation}
+
+Assign $\ell_*$ weight $1/100$ and $\ell(z_i)$ weight $T(z_i)$,
+using the smaller choice at overlapping endpoints. Omit zero
+weights, as those entries vanish. Since at most one $z_i<-1/4$,
+Lemma~\ref{negative} gives
+\[
+   \frac1{100}+\sum_i T(z_i)
+      \le\frac1{100}+\frac9{100}
+          +\frac{11\cdot11}{200}+\frac{11+\theta}{40}
+      <\frac{99}{100}.
+\]
+Apply weighted Cauchy--Schwarz to the sum inside $L$. By the
+scalar lemma and $L(\ell_*)\le0.16\theta^2$, its value is at most
+$0.99(\sum_i \sR(z_i)+16\theta^2)$. We obtain
+\begin{equation}\label{paid}
+       \boxed{\qquad \RR+J+\frac1{100}\sum_i\sR(z_i)
+                           \le 4\theta .\qquad}
+\end{equation}
+In particular $\theta=0$ forces $z_i=0$ and all distinct products
+$t_{ij}$ in $\{0,\pm1/4\}$. With a positive but small $\theta$
+we can recover an exact reference as follows.
+\newpage
+\section{Rounding to nine bases}
+
+Let $0\le\theta\le10^{-12}$ and write $e=\sqrt\theta$.
+From \eqref{paid} all $z_i<1/2$ and $\sum z_i^2\le1600\theta$.
+For $|z|\le40e$ direct substitution gives $h=0$,
+$|w-1|\le2|z|$, $D(z)\le z^2$, and
+$|U_{ij}-1/16|\le20e$ by taking both arguments at the endpoints
+$\pm40e$ by monotonicity. Thus $D\le1600\theta$ and
+$J\le4\theta$ gives $\norm Q\le8e+8D/5\le9e$. In particular
+\[
+  \left\|\sum_i u_i u_i^t-9 I\right\|
+     \le9e+2\sum_i |z_i|<1000 e
+\]
+for $e>0$, with zero error for $e=0$.
+
+For $i\ne j$ one has $(U_{ij}-t_{ij}^2)t_{ij}^2\le5\theta$
+from $\RR\le4\theta$. Since $U_{ij}\ge1/20$, the smaller factor
+is at most $200\theta$. Hence $t_{ij}$ is within $100e$ of
+$0$ or $\pm1/4$. Round to those values, leaving the diagonal
+at one, to get $G$. Then
+\[
+   |(G^2-9G)_{ij}|\le
+   1000e+(288+9)\,100 e<1/16 .
+\]
+Here the unrounded error is obtained by testing the preceding
+matrix estimate on $u_i,u_j$. The entries are multiples of
+$1/16$ after forming $G^2-9G$. Thus $G^2=9G$ and $G$ is a
+positive semidefinite Gram matrix of rank 16.
+
+Choose unit vectors $v_i$ with Gram matrix $G$. The Gram matrix
+$P$ of $R(v_i)$ has trace $135$ and rank at most $135$.
+Each row of $G$ has exactly $128$ nonzero off-diagonal entries by
+the diagonal of $G^2$. Thus each row of $P$ has diagonal $15/16$
+and fifteen entries $-1/16$, all others zero. Hence $\Tr(P^2)=135$
+and $P$ is a projection by Cauchy--Schwarz. In $I-P$ each row
+has sixteen entries $1/16$. Rows with positive inner product
+are identical since $I-P$ is a projection. Its blocks are the
+nine required bases.
+
+Finally let $Y$ have as columns the actual $a_i$ on one such
+basis. Identify the corresponding $v_i$ with coordinate vectors.
+The Gram matrix $Y^tY$ differs from $I$ entrywise by at most
+$101e$, so the orthogonal polar factor $O$ is within $1616e$
+of $Y$ in operator norm by singular values. For all $j$,
+$Y^t u_j$ differs from $v_j$ entrywise by at most $141e$ by
+rescaling the original products. Therefore
+$|a_j-Ov_j|\le(40+1616+4\cdot141)e\le2600e$.
+This proves Proposition~\ref{antipodal}, including the exclusion
+of $\theta<0$ by dilation.
+\newpage
+\section{Moving the midpoints}
+
+We allow both points in each pair to move freely. Start with
+any normalized reference, one $v_i$ per line. Use its contact
+graph on lines with signs. For every unordered pair $\{i,j\}$
+from distinct bases, called an edge, put
+\[
+  g_{ij}=v_i\cdot v_j,\qquad s_{ij}=4g_{ij}=\pm1,\qquad
+  c_{ij}=v_i-s_{ij}v_j .
+\]
+An orientation may be chosen either way since we use squares.
+
+\begin{lemma}\label{motion}
+For midpoint displacements $b_i\in\R^{16}$ with $\sum b_i=0$,
+\[
+   \sum_{\{i,j\}\ \rm edge}
+       \big(c_{ij}\cdot (b_i-b_j)\big)^2
+     \ \ge\ 4\sum_i |b_i|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Put $h_i=v_i\cdot b_i$. For each of the nine bases $A$ put
+$H_A=\sum_{i\in A}h_i v_i$, $B_A=\sum_{i\in A} b_i$.
+Let $T=\sum_i v_i\otimes v_i\otimes b_i$, and let $\pi$ swap
+the last two tensor slots. For fixed $i$ summing $c_{ij}c_{ij}^t$
+over all neighbors gives $64v_i v_i^t+8I$. Indeed each
+other basis contributes $8v_i v_i^t+I$.
+
+To compute the cross terms extend $g_{ij}=v_i\cdot v_j$ to
+all indices, and sum
+\[
+ b_i^t\big(v_i v_i^t+v_jv_j^t
+             -4g_{ij}(v_i v_j^t+v_j v_i^t)\big)b_j
+\]
+over all ordered pairs including the diagonal. The first two terms
+sum to zero. The result is
+$-4|\sum h_i v_i|^2-4\ip T{\pi T}$.
+For the ordered pairs in a common basis $A$ alone the sum is
+$2H_A\cdot B_A-8\sum_{i\in A} h_i^2$.
+Thus the left side in the lemma equals
+\[
+ 8\sum |b_i|^2+56\sum h_i^2+4\big|\sum h_i v_i\big|^2
+       +4\ip T{\pi T}+2\sum_A H_A\cdot B_A.
+\]
+Using $g_{ij}^2=1/16$ between bases and $\sum b_i=0$ yields
+$\norm T^2=\sum|b_i|^2-\sum_A |B_A|^2/16$.
+Use $\ip T{\pi T}\ge-\norm T^2$ and
+$|B_A|^2/4+2H_A\cdot B_A\ge-4|H_A|^2$.
+Finally $\sum_A|H_A|^2=\sum_i h_i^2$, which proves the claim.
+\end{proof}
+\newpage
+\section{Linear stability from the contact equations}
+
+Use an alignment for which the position map $v_i\mapsto a_i$
+on the first basis is symmetric positive semidefinite. Write
+$E_i=a_i-v_i$. Assume $r\le1/4500$ in this alignment.
+The two squared distances on an edge give
+\begin{align}
+  d_{ij}&=|a_i-s_{ij}a_j|^2+|b_i-b_j|^2-3/2\notag\\
+        &\ge 2\big|(a_i-s_{ij}a_j)\cdot(b_i-b_j)\big|.
+        \label{edge}
+\end{align}
+Let $D$ now denote the sum of the $d_{ij}$ over unordered edges.
+With $G$ the Gram matrix of the $v_i$, the signed graph Laplacian
+is $132I-4G$. It equals $96I+36(I-G/9)$, with $I-G/9$ a
+projection killing the rows of the reference coordinate matrix.
+The unused pairs within each basis have no edges. The number of
+edges is $144\cdot128/2$ and $\sum_{i<j}|b_i-b_j|^2=144\sum |b_i|^2$.
+Consequently
+\begin{equation}\label{Dsum}
+  D\le 96\theta+36\sum|E_i|^2+48\sum|b_i|^2\le96\theta+48r^2 .
+\end{equation}
+By Lemma~\ref{motion}, \eqref{edge} and the triangle inequality
+in the space of edge lists,
+\[
+   2\left(\sum|b_i|^2\right)^{1/2}
+      \le D/2+2r\left(\sum_{i<j}|b_i-b_j|^2\right)^{1/2}
+      \le D/2+24r^2 .
+\]
+
+\paragraph{The vectors within each pair.}
+Let $E_A$ be the linear map $v_i\mapsto E_i$ on basis $A$.
+Set $z_i=|a_i|^2-1$ and let $Z_A$ be diagonal in basis $A$
+with entries $z_i$. Write $J_A=E_A-2Z_A$.
+For any two distinct bases we have
+\begin{equation}\label{linear}
+    \norm{J_A^t+J_B}_{\op}\le D/2+17r^2=:\sigma.
+\end{equation}
+Indeed, for $i\in A,j\in B$, the $v_i,v_j$ entry of
+$J_A^t+J_B+E_A^t E_B$ is
+\[
+  a_i\cdot a_j-g_{ij}-2g_{ij}(z_i+z_j)
+    =\frac{s_{ij}}{2}\big(|b_i-b_j|^2-d_{ij}\big).
+\]
+The sum of absolute entries bounds the operator norm. In this
+block $\sum|b_i-b_j|^2\le32r^2$ by the triangle inequality
+squared, and $\norm{E_A^t E_B}_{\op}\le r^2$.
+\newpage
+For distinct bases $A,B,C$ use
+\[
+  J_A^t+J_A=(J_A^t+J_B)-(J_C^t+J_B)+(J_C^t+J_A).
+\]
+Its operator norm is at most $3\sigma$. Since $J_A$ is symmetric
+on choosing $A$ the first basis, \eqref{linear} gives
+$\norm{J_B}_{\op}\le5\sigma/2$ for every basis.
+The $i$th diagonal entry of $J_B^t+J_B$ in basis $B$ equals
+$-3z_i-|E_i|^2$. Thus $|z_i|\le\sigma+r^2/3$ and
+$\norm{E_B}_{\op}\le 9\sigma/2+r^2$. It follows that
+\begin{align*}
+ r &\le D/4+12r^2+12(9\sigma/2+r^2)\\
+   &=109D/4+942r^2\\
+   &\le2616\theta+2250r^2 .
+\end{align*}
+For $r\le1/4500$ we conclude $r\le5232\theta$, including
+the implication $\theta\ge0$.
+
+\paragraph{Choice of alignment.}
+For part 2 of Theorem~\ref{stable}, start with $r_0\le1/32000$.
+Realign the reference by the orthogonal polar factor of the
+position map on the first basis. It is the nearest orthogonal
+matrix to this map in Frobenius norm by singular value
+decomposition. Its Frobenius distance from the identity is
+therefore at most $2r_0$. The change across all nine bases has
+norm at most $6r_0$. Thus $r\le7r_0\le1/4500$ and we are done.
+
+\paragraph{Approximate antipodes.}
+In part 1 put $\delta=8\cdot10^{-20}/3$. Each pair of vectors
+$a_i\pm a_j$ for $i\ne j$ satisfies
+\[
+  |a_i\pm a_j|^2\ge3/2-|b_i-b_j|^2\ge(3/2)(1-\delta)
+\]
+by averaging opposite squared distances. Also $|2a_i|^2\ge3/2$.
+Thus the points $\pm a_i/\sqrt{1-\delta}$ satisfy the antipodal
+hypotheses and their parameter obeys
+\[
+  0\le\theta'\le\frac{\theta+144\delta}{1-\delta}
+                     <1.4\cdot10^{-17}.
+\]
+Apply Proposition~\ref{antipodal}. Its alignment makes the first
+basis map symmetric positive semidefinite also before scaling.
+Returning to the given configuration gives
+\[
+  r\le 12\big(2600\sqrt{\theta'}+\delta+10^{-10}\big)<1/4500 .
+\]
+This completes the proof of Theorems~\ref{stable} and \ref{main}.
+\newpage
+\section{Checking the scalar lemma}\label{expansion}
+
+Here are full replication instructions for the finite arithmetic
+of Lemma~\ref{scalarlem}. They are also implemented by
+\code{check.py} with rational arithmetic and \code{symbolic.py}
+with symbolic polynomials. On each closed interval
+$[\alpha,\beta]$ use
+\[
+  z=(\alpha+\beta t)/(1+t),\quad u=1+t,\quad
+  g=(1+x)(8x+5).
+\]
+On the last ray use $z=1/2+t$, $u=g=1$.
+Use $t\ge0$. Use the appropriate fixed expression on each
+interval for $x,w,h,k,T$, including its limits at both ends.
+With $P(z)=z^2/4$ on the four finite intervals and $z/4$ on the
+ray, expand
+\begin{align*}
+    u^6 g\,(\sR-P),\qquad u^{12}g^2(T\sR-L(\ell)),\\
+    u^4(8x+5)\,f,\qquad
+    f\in\{a+5B_0,5a+9B_0,k,k+7a/3-3B_0,
+                          k+(7a-2m)/3-3B_0\}.
+\end{align*}
+All coefficients are nonnegative. These are polynomials by
+$w=(1+x)(1-2x)(6x+5)/(8x+5)$ on $x\le1/2$ and
+$wd=(15-9q)/16$ there. In particular $g\sR$ has degree at most
+six in $z$ on each finite interval, and $g^2(T\sR-L)$ at most
+twelve. The maximum degree needed for the last line is four.
+On the ray $w=h=0$ and all the checks have degree at most two.
+
+As a record, the following lists the full range of strictly
+positive coefficients for two of the expansions. Coefficients
+outside the indicated ranges vanish.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+ \toprule
+ Interval & $u^6g\sR$ & $u^{12}g^2(T\sR-L)$\\
+ \midrule
+ $[-51/100,-1/4]$ & $0$--$6$ & $0$--$12$\\
+ $[-1/4,-1/20]$ & $0$--$6$ & $0$--$12$\\
+ $[-1/20,0]$ & $0$--$4$ & $0$--$9$\\
+ $[0,1/2]$ & $2$--$6$ & $3$--$12$\\
+ $[1/2,\infty)$ & $0$--$1$ & $0$--$2$\\
+ \bottomrule
+\end{tabular}
+\end{center}
+For example, one can evaluate each cleared expression $f(t)$
+at $0,1,\ldots,12$ and expand
+$\sum_{j=0}^{12}\Delta^j f(0)\binom tj$ in ordinary powers,
+where $\Delta f(t)=f(t+1)-f(t)$. This proves the lemma including
+finite endpoints by continuity on each piece.
+
+\begin{thebibliography}{CDL}\raggedright
+\bibitem[CDL]{CDL}
+H. Cohn, D. de Laat and N. Leijenhorst,
+\emph{Optimality of spherical codes via exact semidefinite
+programming bounds}, \arx{2403.16874}.
+\end{thebibliography}
+\end{document}

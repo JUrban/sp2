@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Sharp density from tests on large contact sets},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}AXIAL AVERAGES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\Ua}{\mathcal U}
+\newcommand{\Pa}{\mathcal P}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\pair}{\sum{}'}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\noindent{\Large\bfseries\color{ink}Sharp density from tests on large contact sets\par}
+\medskip
+{\sffamily\color{leaf}Axial averages, shared witnesses and binary rank\par}
+\bigskip
+
+We retain a restriction on squared distances below ten. Above
+ten it suffices to test pairs of neighbors touching a common ball
+with more than $3900$ contacts. We allow all integer squared
+distances in each such contact set. The test can also vary from
+one center to the next. No lattice, periodicity, global arithmetic
+or common orientation is required. The unrestricted problem is open.
+
+\section{Results}
+
+Let $Y\subseteq\R^{16}$ have minimum separation at least two.
+Define the contacts at $x\in Y$ by
+$S(x)=\{v: |v|=2,\ x+v\in Y\}$. Write
+\[
+  \dens(Y)=\limsup_{R\to\infty}\ \sup_z
+            \frac{\#(Y\cap B_R(z))}{\vol(B_R)}
+\]
+for the upper number density.
+\begin{theorem}\label{simple}
+Assume the following two conditions.
+\begin{enumerate}
+\item Every squared distance strictly below ten between distinct
+centers in $Y$ belongs to $\{4,6,8\}$.
+\item At each $x$ with $|S(x)|>3900$, all squared distances among
+the vectors in $S(x)$ are integers.
+\end{enumerate}
+Then
+\[
+             \dens(Y)\le\frac1{16},\qquad
+  \text{upper unit-ball density}\le\frac{\pi^8}{16\cdot8!}.
+\]
+Barnes--Wall attains equality.
+\end{theorem}
+
+In particular the extra test on the squared distances
+between ten and sixteen now concerns only pairs having a
+common contact with a large contact set. The earlier theorem
+\cite{odd} allowing eleven required tests on many other pairs
+in that interval. The test in \cite{short} allowed a continuum
+of distances in a large contact set and excluded eleven.
+The next result allows independent choices between these two
+types of conditions. It also permits the weighted test of
+\cite{weighted}.
+
+For each $x\in Y$ put $S_5=\{v:0<|v|^2<5,\ x+v\in Y\}$,
+$n=|S_5|$ and
+\begin{align*}
+ a(t)&=\max(0,\min(1,2.6(t-1),5.3(2-t))),\\
+ W_\epsilon&=\sum_{v,w\in S_5}\max(0,a(-v\cdot w)-6\epsilon),\\
+ U'&=\#\{v\in S_5:|v+w|\ge1/2\ \text{for all }w\in S_5\}.
+\end{align*}
+\newpage
+\begin{theorem}\label{mixed}
+There exists $\epsilon>0$ with the following property.
+Require $\dist(|x-y|^2,2\Z)\le\epsilon$ whenever
+$x,y\in Y$ and $0<|x-y|^2<10$. At each $x$ with $n>3900$
+require at least one of
+\begin{align}
+ & \dist(|v-w|^2,\Z)\le\epsilon\qquad(v,w\in S_5),\label{int}\\
+ & |v-w|^2\notin(10+\epsilon,11.6-\epsilon)
+                          \qquad(v,w\in S_5),\label{gap}\\
+ & W_\epsilon\le
+ \begin{cases}
+ 45U' & n>4020,\\
+ n(125+1.35(4020-n))&3900<n\le4020.
+ \end{cases}\label{wt}
+\end{align}
+Then the sharp bounds of Theorem~\ref{simple} hold, with the
+periodic equality classification and stability estimate on
+balls in \cite[Theorem 2]{odd}.
+\end{theorem}
+
+The value of $\epsilon$ is existential. We first use zero
+tolerance, so that $S_5=S(x)$. The proof will also give the
+hypotheses needed for the passage to positive tolerance.
+
+\subsection*{Proof idea}
+
+The Fourier argument in \cite{odd} prices a missing contact,
+which can truncate a sum along a line of centers. Its small
+cost there used integrality tests off the contact sphere.
+Three changes allow us to drop those tests.
+\begin{itemize}
+\item Average the Blichfeldt inequality on spheres perpendicular
+to a missing step. Their centers can move along the line.
+The same $21$ spheres cover two different types of endpoint
+charges, since a given partner is charged for at most one type.
+\item For distant partners use two spherical means to improve
+the constant $41$ in the earlier weighted annulus comparison
+to $14$. This part applies to arbitrary packings.
+\item For a marked line the old estimate either used a
+dimension bound or charged every witness. Sample a fraction of
+the witnesses without replacement. This gives another trade
+between the dimension bound and the cost of changing origin.
+\end{itemize}
+We then combine these changes with the positive kernels on
+contact sets from \cite{binary}, and show that the other two
+local tests remain sufficient with the new prices.
+
+\section{The comparison}\label{comparison}
+
+Use the notation and averaging conventions of \cite[Section 2]{odd},
+recalled here. A finite positive measure on configurations rooted at
+a center satisfies, for nonnegative Borel functions $A$,
+\begin{equation}\label{rev}
+ \av{\sum_{v\in Y,\ |v|\le8} A(Y,v)}
+ \le\lambda\av{\sum_{v\in Y,\ |v|\le8}A(Y-v,-v)},
+         \qquad\lambda=1+10^{-13}.
+\end{equation}
+We will use this assumption for configurations obeying the exact
+rules of Theorem~\ref{mixed}.
+At the root taken as zero let $S$ be the set of contacts and
+$T$ the shell of squared radius six. Put
+\[
+ \delta=4320-n,\qquad \Pa=S\cap(-S),\quad\Ua=S\setminus\Pa,
+       \quad U=|\Ua|,\quad d=\delta+U .
+\]
+By \cite[Theorem 1]{binary}, \cite[Theorem 2]{short} and
+\cite[Section 2]{weighted}, according to which test is used,
+$n\le4320$. At deficit zero or one, $U=\delta$ and restoring
+the missing opposite if necessary gives an integral contact
+set which rescales to a spherical $7$-design.
+
+Let $C,B,Z,A$ count ordered pairs with products $1,3,4,2$
+in $S^2,S\times T,T^2,S\times T$ respectively. Define
+\begin{gather*}
+ \ell=.00027,\quad\kappa=(480\ell-1)/72,\quad
+ \loss=|T|-61440-\kappa(C-B)-\ell(Z-A),\\
+ g_0(w)=w(w^2-1)(w^2-4),\quad
+ R_e(w)=\tfrac34 w g_0(w),\quad R_7(w)=\tfrac3{172}(w+3)(w+40)g_0(w).
+\end{gather*}
+Use a prime for ordered distinct pairs in $\Ua$ and write
+$t=-v\cdot w$ on such a pair. For $i=e,7$ the addition formula
+as in \cite{binary} gives
+\[
+ 0\le D_i:=\sum_{v,w\in S}R_i(v\cdot w)-n^2
+       =n\delta-R_i(-4)U+\pair R_i(-t).
+\]
+Here products involving a paired vector, away from coincidence
+or opposition, belong to $\{0,\pm1,\pm2\}$ by the rule below ten.
+Let $\Pi$ count perpendicular pairs in $S\times\Ua$. We have
+\begin{align}
+  |\av{|T|-61440-\loss}|&\le .01\av{\delta},\qquad
+       \loss\le\begin{cases}0&\delta=0,\\13.2&\delta=1,\end{cases}
+           \label{def}\\
+ \Pi&\le(.35n+198)U+.02(n-U)d
+                 -\pair_{t>1} V(t),\label{pi}\\
+ V(t)&=(t^2-1)(t^2-4)(.25-t^2/20+11t/80).\nonumber
+\end{align}
+These are \cite[Section 2]{segments} and \cite[Section 3]{weighted}.
+They only need the rule below ten, the contact bound and the
+stated description at deficits zero and one.
+
+Use the real radial Schwartz function $F$ of \cite[Section 3]{twelve},
+also used in \cite{odd}, with Fourier transform $G\ge0$. It satisfies
+\begin{gather*}
+  F(2)=\alpha=368/9+.71,\quad F(\sqrt6)=1,\quad
+  F(\sqrt{2j})=0\quad(j\in\Z,\ j\ge4),\\
+  G(0)=16(F(0)+4320\alpha+61440)>0 .
+\end{gather*}
+With $\eta=.72\cdot.0002135=.00015372$ and $J_1$ defined in
+Section~\ref{mark}, we will prove
+\begin{align}
+ \av{\sum_{y\in Y} F(|y|)-G(0)/16}
+    &\le\av{\mathcal D-\alpha\delta},\label{energy}\\
+ \mathcal D&=\loss+.53\delta+.823U+J_1(d)+\eta\Pi
+                       +(6D_e+.182D_7)/4320,\nonumber\\
+ \mathcal D&\le41.48\delta\le(\alpha-.1)\delta.\label{pay}
+\end{align}
+The first inequality is strict if a positive measure of
+roots have a partner at squared distance outside $2\Z$.
+Decimals in these estimates are exact.
+
+\section{Distant partners}\label{high}
+
+Let $s=|y|^2$ and $H(s)=2500000s^{-15/4}\exp(-5.44\sqrt{s})$.
+For any packing we improve the weighted estimate of
+\cite[Section 4]{ann}. Suppose nonnegative angular functions
+$A,B$ on the unit sphere satisfy
+\[
+  A(e)\le\operatorname{av}_{e'\cdot e=v} B(e')
+                  \qquad(\sqrt{7/8}\le v\le1).
+\]
+Then, writing $\bar B$ for the spherical mean,
+\begin{equation}\label{highestimate}
+          \sum_{|y|\ge4} H(s) A(y/|y|)\ \le\ 14\bar B .
+\end{equation}
+
+Indeed let $\cB(s,R)$ be the mean of
+$\phi(x-y)=(1-|x-y|^2/2)_+$ on $|x|=R$. For each $x$ we have
+$\sum_y\phi(x-y)\le1$ by the variance identity and separation.
+Multiply by $B(x/|x|)$ and integrate over this sphere with
+normalized measure. When $s\ge16$ the contributing angles
+have cosine at least $\sqrt{1-2/s}\ge\sqrt{7/8}$ and the
+weight at fixed cosine is constant. Thus
+\[
+              \sum_{|y|\ge4}\cB(s,R) A(y/|y|)\le\bar B .
+\]
+We verify
+\begin{equation}\label{radial}
+ H(s)\le13.1\cB(s,3.8)+.55\cB(s,4.65)
+                         \quad(4\le\sqrt{s}\le5.4).
+\end{equation}
+This costs $13.65\bar B$. On the rest use the same tail
+integral as in \cite[Section 4]{ann}. That proof gives
+$\sum_{4\le|y|\le r} A(y/|y|)\le18(1+r^2/2)^8\bar B$
+by integrating over the ball of radius $\sqrt{r^2+2}$.
+For $r\ge4$ the logarithmic derivative of
+$(1+r^2/2)^8r^{-15/2}$ is at most $121/72$.
+Writing $H_*(r)=H(r^2)$, one obtains
+\[
+ \int_{5.4}^\infty (-H_*'(r))18(1+r^2/2)^8\,dr
+    <41\exp(-(5.44-121/72)1.4)<.35 .
+\]
+Here $41$ bounds
+$18\cdot9^8 H_*(4)(5.44+15/8)/(5.44-121/72)$.
+Layer integration proves \eqref{highestimate}.
+\subsection{The angular comparison}
+
+Call $y$ exceptional if $s\notin2\Z$. Split the exceptional
+partners into low ($10<s<16$) and high ($s>16$). Let $P,W$
+be as in \cite[Section 4]{ann} with coefficients from
+\code{annulus/coefficients.json}. Use the angular polynomials
+of \cite[Section 4]{wide},
+\[
+ Q_s(u)=10^{-12}\sum_{j=0}^3 c_j(s)(u/8)^{2j},
+\]
+interpolating the four columns of \code{wide/lines.json}
+linearly at knots $s=10+k/16$ for $0\le k\le96$.
+In actual sums take zero outside the low set, including at the
+even integers. Put
+\[
+ \mathcal A=\sum_{y\ {\rm low}}\sum_{v\in S} Q_s(2v\cdot y)
+      +.55\sum_{y\ {\rm high}}H(s)\sum_{v\in S}P(v\cdot y/\sqrt s).
+\]
+Then
+\begin{equation}\label{angle}
+ 4320\sum_{y\ {\rm exceptional}}F(|y|)
+       \le\mathcal A+4320\cdot.52\delta+6D_e+.182D_7 ,
+\end{equation}
+strictly for a nonempty exceptional set. Retain the low proof
+with cost $2200\delta+6D_e$ in \cite{wide}. For the high proof
+in \cite[Section 4]{paired} use \eqref{highestimate} in both
+weighted sums. Explicitly let $p_0$ be the spherical mean of
+$P(v\cdot e)$ and $J_e=\sum_{v\in S}P(v\cdot e)-np_0$.
+There $p_0\in(.979,.981)$, $F(\sqrt{s})<.48H(s)$ for high
+partners, and now
+\[
+ \sum_{y\ {\rm high}} H(s)\le14,\qquad
+ \sum_{y\ {\rm high}} H(s)J_{y/|y|}^2\le43\cdot14D_7 .
+\]
+Since $.55p_0-.48>.058$, bounding $.55|J_e|$ by
+$4320\cdot.058+.55^2 J_e^2/(4\cdot4320\cdot.058)$
+gives cost at most $.55\cdot14\delta+.182 D_7$.
+This proves \eqref{angle}. For any fixed step of length two
+we also have
+\begin{equation}\label{highstep}
+   \sum_{|y|\ge4} H(s)W(v\cdot y/|y|)\le6.6\cdot14
+\end{equation}
+by the same majorant in \cite[Section 4]{ann}.
+
+\section{Sharing witnesses}\label{mark}
+
+For each $w\in Y$ with $|w|^2=8$, let $M(w)$ count unoriented
+lines of $\Pa$ having nonintegral product with $w$. Set
+$n'=|\Pa|=4320-d$. Let $H_w=\{p\in\Pa:p\cdot w=4\}$ and
+$h=|H_w|$. For $k=0,\ldots,16$ take the bounds from
+\cite[Section 3.1]{wide} on the number of paired lines in
+dimension $k$,
+\[
+ (N_k)=(0,1,3,6,12,21,36,63,120,179,262,378,540,765,1080,1524,2160).
+\]
+Extend to zero for negative arguments and linearly interpolate
+between integer arguments. Let $\tau=.72$. When $0<d<4320$, put
+\begin{align*}
+ \omega_h&=(1-330h/n')_+,\qquad
+ b=\max_{h=0,\ldots,23}\{N_{16-\tau h}-2160\omega_h^2\},\\
+ J_1(d)&=\frac{.00031\cdot1210000}{2160}
+      \min\{n'/2,\ b+2160(2501/n'-.566)\}.
+\end{align*}
+Use $J_1(0)=J_1(4320)=0$.
+
+\begin{lemma}\label{random}
+For measures satisfying \eqref{rev} we have
+\begin{align}
+  \frac{.00031}{2160}\av{\sum_{|w|^2=8}M(w)}
+      &\le\av{J_1(d)+\eta\Pi},\label{lines}\\
+ J_1(d)+.02\eta n'd&\le17+.125d .\label{linear}
+\end{align}
+\end{lemma}
+\begin{proof}
+At $d=0$ there is no mark by \cite[Section 3.1]{segments}.
+At $n'=0$ there is no paired line. In other cases the immediate
+bound per $w$ is $n'/2$. We give the other estimate.
+
+Select a uniformly random subset of $H_w$ of size $\lfloor\tau h\rfloor$
+or $\lceil\tau h\rceil$, with probabilities giving mean $\tau h$.
+Each member is selected with probability $\tau$ when $h>0$.
+For any chosen subset of size $j$, the number of marks perpendicular
+to every member of this subset is at most $N_{16-j}$. Indeed if any
+such mark exists then $w$ is outside the span of the chosen vectors.
+The vectors $p-w/2$ have nonpositive mutual products. A dependence
+among them yields one with nonnegative coefficients by moving
+negative terms to the other side and taking the product of the
+equal sums. This would put $w$ in the span. Thus the projected
+vectors are independent and so are the original ones. The
+perpendicular bound follows.
+
+Every remaining mark has a witness among the selected vectors
+with nonzero product on its line. Counting all such witnesses
+and taking expectation gives the pointwise estimate
+\[
+ M(w)\le N_{16-\tau h}+\tau
+   \#\{(\text{marked line},p):p\in H_w,\ p\text{ not perpendicular to it}\}.
+\]
+This is a finite averaging argument, so no measurable choice of
+subsets across configurations is needed.
+The first term is at most $b+2160\omega_h^2$ since $b\ge0$
+and $16-\tau h\le0$ for $h\ge23$. By the variance proof
+in \cite[Section 4]{defects},
+\[
+ \#\{w:|w|^2=8\}\le1210000,\qquad
+ \sum_{|w|^2=8}\omega_h^2\le1210000(2501/n'-.566).
+\]
+The latter proof uses $n'>0$, the integral paired subset and
+the shell bound. Its Cauchy--Schwarz estimate is unchanged
+for $d>1600$.
+
+For the witnesses apply the change of origin to $p$ in
+\cite[Section 3]{weighted}. The vectors $-p,w-p$ are perpendicular
+contacts there and the second is unpaired. For each such pair
+there are at most $1344+143$ choices in the original witness
+count by the two projections there. This uses only the rule below
+ten and the products on the old paired lines. As
+$\lambda\tau\cdot.00031(1344+143)/2160<\eta$, this proves
+\eqref{lines}. The minimum is taken for the first term alone
+since the witness term is nonnegative. Substitution for every
+integer $d$ gives \eqref{linear}.
+\end{proof}

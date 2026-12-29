@@ -18,3 +18,5 @@ python3 -ISB check.py | diff -u check.log -
 The script generates both short shells needed in the count and checks the eight incidences for every external contact candidate, the planar and higher rank numerical comparisons and the pair on page 5. The proof uses the elementary packing estimate obtained by summing a quadratic weight on a ball. No earlier packing theorem is needed.
 
 [First question](plan.md) · [Earlier argument by labels and the rank idea](defect.md). The paper supersedes the exploratory argument.
+
+[Exploratory mixed-shell and Fourier calculations](search/README.md) test whether this count can pay for neighbors at squared distance five.

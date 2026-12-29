@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 12:09 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 12:56 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
+
+**Round cells and interfaces.** [The new paper](replace/tiles/README.md) proves optimal packing of a family of convex bodies near the Voronoi cell, even with independent orientations. Its key estimate is on the signed volume crossing each facet. Can that idea be used with cells defined by the packing, without assuming the existence of approximate Voronoi placements? Merely continuing the rounding parameter to the sphere would need a way to exclude transitions to other optimizing configurations. In particular known nonlattice unit-ball examples at the target density cannot satisfy the small-rounding hypothesis. [The second-nearest argument](replace/line/README.md) applies to arbitrarily many changes with explicit tolerances when one angular test holds among the new sites. Can changes of direction at collisions or failure of that test be counted against definite local volume?
 
 **Positive matching.** [Confinement](replace/hull/README.md) proves that each demand can be split among conflicts with the correct first moment. The [two-copy paper](replace/match/README.md) gives exact mass balance on both sides when the relative rotation is small and excludes finite ties without a cardinality limit. The [reflection proof](replace/mirror/README.md) solves all one-dimensional phases uniformly. For $A$ orthogonal, in the phase space parallel to the image of $A-I$, seek a partition by pieces inside the radius-two balls about sites $s$ that remains a partition after rotating each piece by $A$ about its own site. Look at two-dimensional phases first. Fractional partitions suffice. A local count on a compactly supported weight could control approximate but unbalanced assignments. A separate [path allocation experiment](defect/cardinal/path/README.md) failed on one deep direction with contact steps only.
 

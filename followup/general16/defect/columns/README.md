@@ -2,6 +2,8 @@
 
 **[Proof, eight pages](binary.pdf)** · [Source](binary.tex)
 
+See also the [density theorem](odd/README.md), which uses this result at every site.
+
 Take vectors of norm two in dimension sixteen. Allow all integer squared distances between distinct vectors from four through sixteen except five, seven and nine. The size $n$ is at most 4320 and
 
 $$n(4320-n)\ge 150\,\#\{x:-x\text{ is missing}\}.$$

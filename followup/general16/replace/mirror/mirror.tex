@@ -1,0 +1,455 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Matching Barnes--Wall to any reflected copy},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ARBITRARY REFLECTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\axis}{\mathcal P}
+\newcommand{\bb}{\mathcal D}
+\newcommand{\shift}{\Phi}
+\newcommand{\Min}{\mathcal S}
+\newcommand{\dd}{d_L}
+\newcommand{\hit}{\mathcal E}
+\newcommand{\signset}{\mathcal A}
+\newcommand{\unit}{\mathbb S}
+\begin{document}
+\noindent{\sffamily\color{ink}\huge\bfseries Matching Barnes--Wall to any\\[2pt]
+reflected copy\par}
+\vspace{2mm}
+\noindent{\sffamily\color{leaf}AN INTERVAL TILING, A UNIFORM MARGIN AND STRICT LOSS}
+\medskip
+
+Let $L$ be the Barnes--Wall lattice in dimension sixteen, scaled to
+minimum length two. Fix any unit vector $v$, the hyperplane reflection
+$R=I-2vv^{\mathsf T}$ and any $t\in\R^{16}$. Write $Y=t+RL$.
+We consider two copies even when some sites coincide.
+
+\begin{theorem}\label{pack}
+Let $\eta=10^{-16}$.
+\begin{enumerate}
+\item Every packing of unit balls with centers within distance $\eta$
+of $L\cup Y$ has upper number density at most $1/16$, hence occupied
+fraction at most $\pi^8/(16\cdot8!)$. Arbitrary subsets of each copy
+may be used.
+\item Delete any finite set $D\subset L$. Insert a nonempty finite set
+$E$ disjoint from $L$, with each insertion within distance $\eta$ of
+$L\cup Y$. If $(L\setminus D)\cup E$ still has minimum distance at
+least two, then $\#E<\#D$.
+\end{enumerate}
+\end{theorem}
+
+There is no bound on the number of changes, no rationality condition
+on the normal, and no restriction on the translation, which may
+include a component along the reflecting hyperplane. This extends
+the comparison of two copies in \cite{match} to a different family
+of relative orientations. Composing with an orthogonal symmetry of
+$L$ changes neither conclusion.
+
+Here is the matching assertion behind the theorem. All margins are
+in distance, in the normalization stated above. Put
+\[
+          \delta=10^{-9},\qquad h=10^{-15}.
+\]
+
+\begin{theorem}\label{pair}
+The two copies admit a perfect matching with all edges of length at
+most $2-h$. One may prescribe any one edge of length less than
+$2-\delta$. Let $\hit$ be the union of the edges of \emph{all}
+perfect matchings with length bound $2-h$. In the graph $\hit$,
+every vertex at distance at least $\delta$ from the opposite
+copy belongs to an infinite component.
+\end{theorem}
+
+The use of $\hit$ is important. The infinite paths we need can
+use edges longer than $2-\delta$. Each individual step must be
+possible in a matching with the stated length bound. The proof uses the convex hull estimate
+of \cite{hull}, including its finite checks, and the 7-design property
+of the contacts. The small constants merely keep track of the
+estimates. Ruling out finite improvements with completely arbitrary
+insertions would settle the general problem \cite{rep}. The
+restriction to two models is essential to the argument here.
+\section{Matching by intervals on a single line}
+
+For any point $p$ introduce the phase
+\[
+       \shift(p)=R(p-t)-p=-Rt-2(p\cdot v)v ,
+       \qquad \ell=-Rt+\R v .
+\]
+Thus all phases lie on the same line $\ell$. On either copy
+$\dd(\shift(p))=\dist(\shift(p),L)$ equals the distance to the
+opposite copy. For $p\in L$ use the isometry $R$ and translate
+by $p$, and for $p\in Y$ use $R(p-t)\in L$.
+
+Give the edge between $x\in L$ and $y\in Y$ the label
+$s=R(y-t)-x\in L$. At \emph{either} endpoint each label occurs
+once, since the maps to the opposite copy are
+\[
+           x\longmapsto t+R(x+s),\qquad y\longmapsto R(y-t)-s.
+\]
+Write $p$ for the current endpoint and $q$ for the other. Then
+\begin{align}
+  |q-p|&=|s-\shift(p)|,\qquad
+              (p-q)\cdot v=(s-\shift(p))\cdot v,\label{edge}\\
+  \shift(q)&=\shift(p)+2\big((s-\shift(p))\cdot v\big)v.\label{step}
+\end{align}
+Indeed $s-\shift(x)=R(y-x)$ and $s-\shift(y)=y-x$.
+On $\ell$, \eqref{step} is reflection about the orthogonal
+projection of $s$ onto the line.
+
+Orient $\ell$ by $v$. An interval with label $s\in L$ will be
+called admissible if it has positive finite length, is centered
+at that projection, and both endpoints are within $2-h$ of $s$.
+The whole interval then lies within $2-h$ of $s$.
+\begin{lemma}\label{tile}
+Any locally finite tiling of $\ell$ by admissible closed intervals
+with disjoint interiors gives a perfect matching with length
+bound $2-h$. At an endpoint of an interval, one may choose the
+right interval on the $L$ side and the left one on the $Y$ side,
+or the reverse convention.
+\end{lemma}
+\begin{proof}
+At each vertex choose the label of the interval containing its
+phase, with the specified convention at endpoints. Match along
+that edge. By \eqref{step} an interior phase goes to an interior
+phase of the same interval. A left endpoint goes to a right
+endpoint of that interval, and vice versa. Since the side
+also switches, the choices are reciprocal. The length bound
+follows from \eqref{edge}.
+\end{proof}
+
+We will grow such a tiling in both directions. The only possible
+difficulty is that a boundary too close to a site of $L$ could
+lack the next interval with a uniform length margin. The next
+two sections prevent this.
+\section{Choosing a contact away from a return}
+
+Write $\Min$ for the 4320 length-two vectors of $L$, and $\EE$
+for uniform average over $s\in\Min$. We use that $L$ is even
+integral and $\Min$ is a spherical 7-design \cite[Lemma 3]{hull}.
+Here and below the design averages are normalized on the sphere
+of radius two.
+
+\begin{lemma}\label{avoid}
+If $u,v$ are unit vectors and $u\cdot v\ge0$, there is an $s\in\Min$
+satisfying
+\[
+  s\cdot u>10^{-5},\qquad s\cdot v>10^{-5},\qquad
+                  \dd(2(s\cdot v)v)>10^{-4}.
+\]
+\end{lemma}
+\begin{proof}
+Put $\gamma=10^{-4}$. The nonzero lattice points within
+$\gamma$ of the segment $[0,4v]$ are collinear. Indeed the
+squared area spanned by two independent lattice vectors is a
+positive integer by integrality. But writing the two vectors as
+elements of the segment plus errors gives area at most
+$8\gamma+\gamma^2<1$.
+
+If there are such points, take a primitive vector $r\in L$ on
+their line in the positive direction, $b=|r|$ and $B=b^2/4$.
+Every such point is $r$ or $2r$, as $b\ge2$. The latter requires
+$b=2$ by evenness. When there are no such points take $B=1$.
+Define
+\[
+ c=u\cdot v,\quad z=s\cdot v,\quad w=s\cdot u,\quad
+ F(z)=z(1-z^2/B)^2,\quad
+ W=\EE[\ones_{\{z>0,w>0\}} F(z)w].
+\]
+The following moment computations use only degrees through six.
+By antipodality,
+\begin{align*}
+ W&\ge\tfrac12\EE[F(z)w]
+     =\tfrac c2\left(\tfrac14-\tfrac1{3B}+\tfrac1{6B^2}\right)
+     \ge c/24,\\
+ W&\ge\tfrac14\EE|F(z)w|.
+\end{align*}
+Here $\EE z^2=1/4$ and $\EE z^4=\EE z^6=1/6$.
+If $c\le1/100$, use $|zw|\le4$ and Cauchy--Schwarz to get
+\begin{align*}
+ W&\ge \tfrac1{16}\EE[z^2w^2(1-z^2/B)^2]\\
+  &\ge \frac{\EE z^2w^2}{16}
+      \left(1-\frac{\EE z^4w^2}{B\,\EE z^2w^2}\right)^2
+    > 1/2000 .
+\end{align*}
+Indeed $\EE z^2w^2=(1+2c^2)/18$ and
+$\EE z^4w^2=(1+4c^2)/30$, with ratio below $0.61$ for the
+latter over the former. The inequality for the degree-eight
+expression needs no design identity in that degree.
+
+We bound the contribution of the unwanted contacts to $W$.
+When $0<\min(z,w)\le10^{-5}$ and both are positive,
+$F(z)w\le18\cdot10^{-5}$ since $B\ge1$ and $z,w\le2$.
+If $2zv$ is within $\gamma$ of zero the product is at most
+$\gamma$. If within $\gamma$ of $r$, then $|2z-b|\le\gamma$
+so $|1-z^2/B|\le 3\gamma$ and $F(z)w\le36\gamma^2$.
+
+The only other possibility is $|2zv-2r|\le\gamma$, with $b=2$.
+Then $2-z\le\gamma/2$ and $|zv-r|\le\gamma/2$.
+Since $|s-zv|^2=4-z^2\le2\gamma$, separation implies $s=r$.
+Thus at most one contact contributes here. For it
+$w\le2c+\gamma$, $F(z)\le18$. If every contact failed, we would
+have
+\[
+         W\le18\cdot10^{-5}+\frac{2c+\gamma}{240}.
+\]
+For $c\ge1/100$ this is less than $c/24$ and for smaller $c$
+it is less than $1/2000$. This proves the lemma.
+\end{proof}
+\section{Extending an interval tiling}
+
+\begin{lemma}\label{forward}
+Start at any point $p$ on a line of unit direction $v$ with
+$\dd(p)\ge\delta$. One can tile the forward ray by admissible
+intervals. Every successive endpoint has distance at least
+$\delta$ from $L$. The same holds for the backward ray.
+\end{lemma}
+\begin{proof}
+Put $d=\dd(p)$. To take a step, choose $s\in L$ within $2-h$
+of $p$, with $(s-p)\cdot v>0$. The endpoint
+\[
+                        p'=p+2((s-p)\cdot v)v
+\]
+is at the same distance from $s$ as $p$.
+
+Suppose first $d\ge10^{-6}$. The hull estimate of \cite{hull}
+gives an $s$ with
+\[
+             |s-p|^2<4-d/100,\qquad (s-p)\cdot v>d/100.
+\]
+Indeed the convex hull of all sites satisfying the first
+inequality contains the closed ball of radius $d/100$ about
+$p$ in its interior. Thus $|s-p|<2-d/400$. By separation $p'$
+is farther than $d/400$ from every site other than $s$.
+Since $|s-p'|\ge d$, the new endpoint meets the requirement.
+
+If $\delta\le d<10^{-6}$ translate the nearest site to zero
+and write $p=du$ with $u$ unit. For $u\cdot v<0$ take $s=0$.
+This step preserves $d$ and reverses the sign of the projection.
+Otherwise use Lemma~\ref{avoid}. We get
+\begin{align*}
+ |s-p|^2&<4-2\cdot10^{-5}d+d^2 < 4-10^{-5}d,\\
+ (s-p)\cdot v&>9\cdot10^{-6},\\
+ \dd(p')&>10^{-4}-d .
+\end{align*}
+For the last inequality, $p'=2(s\cdot v)v+Rp$ in these
+coordinates. In particular $2-|s-p|>10^{-5}d/4>h$.
+
+Every step except a reflection using zero in the small ball
+advances by at least $2\cdot10^{-8}$. That exception cannot
+occur twice consecutively. Repetition therefore covers the
+whole ray and is locally finite. Replace $v$ by $-v$ for the
+other ray.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pair}]
+Start at a phase on $\ell$ at distance at least $\delta$ from
+$L$. Such a phase exists since the disjoint closed $\delta$-balls
+are separated by at least $2-2\delta$. Use Lemma~\ref{forward}
+in both directions and apply Lemma~\ref{tile}.
+
+For a prescribed edge of length less than $2-\delta$, the phases
+of its endpoints are symmetric about the projection of its label
+$s$ onto the line. Start instead with a closed interval centered
+at that projection, containing both phases strictly inside and
+with endpoints at a common distance in $(\delta,2-\delta)$
+from $s$. This is possible by increasing the half-length from
+the one determined by those phases. The endpoints have distance
+at least $\delta$ from every lattice site by separation. Extend
+outward as before. Both conventions match the prescribed edge.
+
+Finally, start the tiling at the phase of a vertex at distance at
+least $\delta$ from the opposite copy. Every step forward from
+that phase corresponds to a graph edge by \eqref{step}. Each
+of these edges belongs to one of the two matchings given by
+Lemma~\ref{tile}, using the same tiling with opposite endpoint
+conventions. Following the steps therefore gives a path in $\hit$
+along which physical projection on $v$ decreases without bound by
+\eqref{edge}. This proves the infinite-component assertion.
+\end{proof}
+
+\section{Counting and excluding ties}
+
+We give a quantitative version of the short rigidity argument
+from \cite[Lemma 8]{match}. The explicit value is included to
+make the displacement allowance in Theorem~\ref{pack} independent
+of a compactness argument.
+
+\begin{lemma}\label{rigid}
+A finitely supported displacement $u:L\to\R^{16}$ with
+$\|u\|_\infty\le 2\delta$ which keeps all contact distances
+at least two is identically zero.
+\end{lemma}
+\begin{proof}
+For a character $\lambda$ on $L$ consider the weights
+$m_s=|\lambda(s)-1|^2$ on the contacts. Normalize their maximum
+to one if nonzero, and take $s$ with $m_s=1$. For any real
+unit vector $z$ put $A=\sum_{t\in\Min}m_t(z\cdot t)^2$.
+For any $t\in\Min$ with $s\cdot t=2$ we have $s-t\in\Min$,
+and $m_t+m_{s-t}\ge1/2$ by the triangle inequality. If
+$m_t\ge1/4$ then $(z\cdot t)^2\le4A$. Otherwise use
+$t=s-(s-t)$ to get
+\[
+ (z\cdot t)^2\le 2\big((z\cdot s)^2+(z\cdot(s-t))^2\big)\le8A.
+\]
+Over these $t$ the mean of $(z\cdot t)^2$ is at least $1/5$.
+Indeed the projection onto $s^\perp$ has length $\sqrt3$
+and isotropic second moment there, and mean zero. To see the
+moment assertion directly, the possible inner products are
+$0,\pm1,\pm2,\pm4$. Select $2$ by the degree-five polynomial
+vanishing at $0,\pm1,-2,-4$, normalized at $2$. At $4$ the
+perpendicular projection vanishes. The 7-design then gives
+rotationally invariant projected moments through degree two.
+There are 280 such $t$, by subtracting the second moment
+of $s\cdot t$ from the fourth and accounting for $t=\pm s$.
+The component along $s$ has constant length one with fixed sign,
+giving the claimed lower bound.
+
+It follows that $A\ge1/40$ and hence
+$A\ge \sum m_t/172800$, valid also for the original weights
+including the zero case. Multiply by the squared lengths of
+the real and imaginary parts of the Fourier series of $u$,
+taking their respective directions as $z$, and integrate on
+the character torus. By orthogonality, for
+$\Delta_s u(p)=u(p+s)-u(p)$,
+\[
+ \sum_{p,s}|s\cdot\Delta_s u(p)|^2
+       \ge\frac1{172800}\sum_{p,s}|\Delta_s u(p)|^2.
+\]
+On the other hand $e=s\cdot\Delta_s u(p)\ge-|\Delta_s u(p)|^2/2$
+by separation, and the sum of $e$ is zero by finite support.
+Thus $\sum |e|\le\sum|\Delta_s u(p)|^2$. Multiplying by
+$\max|e|\le 8\delta<1/172800$ forces all contact differences
+to vanish, which gives $u=0$ by finite support.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{pack}]
+In a ball of radius $T$ assign each packing center to a site of
+$L$ or $Y$ within $\eta$. No one site is used twice. Two assigned
+sites cannot be joined by an edge of $\hit$, since the actual
+distance would be at most $2-h+2\eta<2$. Choose one matching
+from Theorem~\ref{pair}. Replace each assigned $Y$-site by its
+partner in $L$, leaving all assigned $L$-sites unchanged. We
+obtain distinct sites in a concentric ball of radius $T+2+\eta$.
+Counting with a bounded fundamental cell of volume sixteen gives
+the upper bound
+\[
+           \frac{\vol B_T}{16}+O((1+T)^{15})
+\]
+uniformly over the center of the ball.
+
+For the finite changes, assign every inserted center as above.
+The assignments to $L$ are necessarily to deleted sites. Treat
+those sites as retained with displacements at most $\eta$,
+and denote the remaining deletions by $D'$. Write $Z$ for the
+assigned sites on the $Y$ side. All $\hit$-neighbors of $Z$
+lie in $D'$. Thus $\#Z\le\#D'$ by using one matching, proving
+$\#E\le\#D$.
+
+Suppose equality held. Every matching in Theorem~\ref{pair}
+pairs $Z$ onto all of $D'$. Hence $D'\cup Z$ consists of finite
+components of $\hit$. Every site of $Z$ lies at distance less
+than $\delta$ from $L$. The corresponding inserted centers are
+therefore within $\delta+\eta$ of unique lattice sites, distinct
+by separation. Each of these sites must be in $D'$ since any
+retained site moved by at most $\eta$. They exhaust $D'$ by
+equality of the counts. We have obtained a finitely supported
+displacement of $L$ of norm less than $2\delta$. This contradicts
+Lemma~\ref{rigid} since at least one new position lies outside
+$L$.
+\end{proof}
+
+\paragraph{Other lattices.}
+There is a simple version with zero displacement tolerance in
+any dimension. Suppose $L$ has minimum length two, and every
+$p\notin L$ lies in the interior of the convex hull of lattice
+points strictly within two. With the strict inequality $<2$ as
+the matching requirement, the same tiling works. At a nonlattice
+endpoint take a site strictly within two maximizing the forward
+projection, which is positive. The new endpoint cannot be a
+lattice point, since it is strictly within two of the chosen
+site and distinct from it. Steps cannot accumulate at a finite
+point. At a nonlattice limit one forward choice works throughout
+a neighborhood with uniformly positive advance. At a lattice
+limit the limit point itself is an available choice whose step
+would pass the limit. Once again one can force any edge and start
+an infinite path at every noncoincidence. Thus a packing selected
+from the two exact copies has upper number density at most
+$1/\cov(L)$, and a finite change with genuine new positions
+strictly loses sites. The design is used in this paper for a
+uniform margin and for rigidity under perturbations.
+
+\paragraph{Higher-dimensional phases.}
+For a general orthogonal map $A$ the same phase
+$A^{-1}(p-t)-p$ ranges over a translate of
+$\operatorname{im}(A^{-1}-I)$. The map between phases from
+the $L$ side to the other side with label $s$ is now
+$z\mapsto s+A(z-s)$. On a line the interval construction
+provides a partition which is carried to itself by these
+local reflections. With several moving directions even a
+partition carried to a \emph{different} partition by these
+maps would suffice. Existence for every orthogonal $A$ is
+open here.
+
+\begin{thebibliography}{3}
+\raggedright
+\bibitem{hull} \emph{Where new centers can go in a packing of dimension
+sixteen}. Research draft, \texttt{replace/hull/hull.pdf}.
+\bibitem{match} \emph{Matching two close orientations of Barnes--Wall}.
+Research draft, \texttt{replace/match/match.pdf}.
+\bibitem{rep} \emph{Finite changes of Barnes--Wall}.
+Research draft, \texttt{replace/replace.pdf}.
+\end{thebibliography}
+\end{document}

@@ -8,7 +8,7 @@ Run the following to reproduce the uncompressed input bytes from each saved floa
 bash rebuild.sh
 ~~~
 
-[Smoke test](smoke.log) also exercises the numerical search for one step on a small mesh when run with the flag `--smoke`. Its last line concerns a trial update on a reduced mesh. All five certificates are compared before this trial.
+[Smoke test](smoke.log) also exercises the numerical search for one step on a small mesh when run with the flag `--smoke`. Its last line concerns a trial update on a reduced mesh. All six certificates are compared before this trial.
 
 ## Methods and attribution
 
@@ -32,3 +32,9 @@ The [next continuation](continue.sh) uses the same objective and exact allowance
 ## The 7037 witness
 
 Start from [the last large step](start7037.npz) after 900 iterations at target 7027. This intermediate iterate has large violations. Run [the continuation](continue7037.sh) with target 7038 to try to reproduce the fit from there. The [short steps](trial7037.log) gave negative sampled residuals. The diagnostic still found 198342 boxes with a refined maximum near 684. The first correction left a maximum near 27. The second passed, as documented in the [repair log](repair7037.log) and the [finished fit](f7037.npz). Small numerical variations may affect the search. Only the integer proof input is required.
+
+## The 7034 witness
+
+Start from [the saved checkpoint](start7034.npz). This comes from the same large-step search at target 7027 with further updates using a local second derivative estimate. For each degree take the second derivatives of the trial function with respect to a column of the matrix factor, averaged with the preceding active multipliers. In the coordinates used to penalize the column updates, diagonalize this matrix and shrink the trial steps by a factor of $1/\sqrt{1+1.35\max(0,\lambda)}$ on an eigendirection of eigenvalue $\lambda$. This reduces oscillations from changing the factors close to the boundary.
+
+[Continue the search](continue7034.sh) at target 7035. [Short-step log](trial7034.log). The input for the first diagnostic uses step 23, since that had better sampled margin than step 24. From 205661 candidate cells, local optimization finds a maximum of 33.64. One correction leaves about 0.086 on the later diagnostic, the next leaves a fully negative range. [Corrections](repair7034.log) and [saved parameters](f7034.npz). Both exact checks passed. The floating point diagnostics enter neither proof.

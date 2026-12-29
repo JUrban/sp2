@@ -1,0 +1,15 @@
+# A signed partition of unity and local oscillations
+
+[Six-page proof](cardinal.pdf) · [TeX](cardinal.tex) · [matching plan](plan.md)
+
+For a packing $P$ of minimum distance two write $V_P(x)=\sum_{p\in P} C(x-p)$ with the real radial Schwartz function of Proposition 3. Its mass is 16. It is positive before distance two, is nonpositive thereafter, and has Fourier transform vanishing at squared frequencies $2,3,\ldots$ with simple zeros. The transform changes sign.
+
+* **Exact recognition.** For nonempty $P$, constancy of $V_P$, the inequality $V_P\ge1$ throughout space, and membership in the [known periodic even equality families](../../../solo16/modular.pdf) are equivalent. At every center the field is at most one. For each of these equality cases it equals one everywhere.
+* **Sharp bound with an error term.** There are fixed $A,\epsilon>0$ and $0<\lambda<1$. In every ball of radius $R\ge1$, sixteen times the center count is at most the volume plus $\lambda$ times the integral of $(V_P-1-\epsilon)_+$ on points where $V_P$ also falls below $1-\epsilon$ within distance $A$, up to $O(R^{15})$. This even pays for an integrated local fitting error. There is no boundary cost on a period torus.
+* **Consequences.** Either one-sided bound on the field with that tolerance implies sharpness. One can truncate the diagnostic at a fixed radius after halving the tolerance. A positive fractional density excess requires nearby peaks and dips on a positive fraction of space. The tolerances are existential. We have no general bound controlling the peaks.
+
+The estimates use the local volume identity and low-frequency estimates of [the modular paper, Section 6](../../../solo16/modular.pdf). Their hypotheses at the stage used here require only two-separation. The signs in Proposition 3 use the analytic pairs from [the two-color argument](../color/color.pdf) and [the visible spectrum argument](../../visible/visible.pdf). The independent issue for Hall's condition is the negative part of the signed matrix on two references.
+
+## Reproduce the normalization check
+
+Run `python card.py` here with the numerical environment of [theta_check.py](../../../solo16/theta_check.py). [Sample output](card.log) checks both directions of the radial Fourier transform with the rescaling $D(x)=\widehat C(x/\sqrt2)/16$. The differences were below $10^{-15}$. The proof uses no numerical tests.

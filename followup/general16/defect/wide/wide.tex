@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A linear bound for the half-circle distance test},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}HALF-CIRCLE TEST}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TT}{\R/\Z}
+\newcommand{\eph}[1]{\|#1\|_{\TT}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\vtx}{\mathcal V}
+\newcommand{\pa}{\emph{A modular Fourier bound in dimension 16}}
+\newcommand{\pb}{\emph{Removing exceptional squared distances}}
+\newcommand{\pc}{\emph{A linear bound for exceptional pairs in sixteen dimensions}}
+\newcommand{\pd}{\emph{Stability on the even part of the reciprocal grid}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A linear bound for the half-circle distance test}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+\begin{abstract}
+For a packing in dimension sixteen count the fraction of pairs with squared distances between $4j+2+\eps$ and $4j+4-\eps$. The density excess above Barnes--Wall is bounded linearly by this fraction up to a boundary error, for some fixed positive $\eps$. If each site has only a sufficiently small fraction of exceptions the boundary error alone suffices. Near or above the target density this latter hypothesis gives a single rigid motion fitting all sites to a common grid to within a constant divided by the ball radius. The main step forces the endpoints of the allowed arcs by comparing two distant patches of a periodic equality pattern.
+\end{abstract}
+
+\section{Statements}
+
+Use center separation at least two in $\R^{16}$. Let $B$ be an open ball of radius $R\ge1$ and $X$ a packing of $n>0$ sites in $B$. For $\eps>0$ call $(x,y)$ exceptional if
+\begin{equation}\label{test}
+           |x-y|^2\in\bigcup_{j\ge1}(4j+2+\eps,\ 4j+4-\eps).
+\end{equation}
+Let $d_\eps(x)$ count such $y$ and $m_\eps=\sum_{x\in X}d_\eps(x)$. Put $h_X(z)=\min(1,\dist(z,X))$. Let $\rr$ denote all periodic packings of number density $1/16$ having even squared distances, in any position and orientation. Define
+\[
+ b_X(z)=\min_{Y\in\rr}\sup_{w\in B_{20}(z)} |h_X(w)-h_Y(w)|.
+\]
+\begin{theorem}\label{main}
+There are absolute constants $\eps,\delta,\kappa,C>0$ such that
+\begin{equation}\label{bound}
+ 16n+\kappa\int_B b_X\le \vol(B)+C R^{15}
+                   +C\,\#\{x\in X:d_\eps(x)>\delta n\}.
+\end{equation}
+In particular the last term can be replaced by $(C/\delta)m_\eps/n$.
+\end{theorem}
+The constants are existential. This gives the sharp asymptotic upper density of unit balls $\pi^8/(16\cdot8!)$ under a condition on exceptional pairs. We have no argument excluding many exceptional pairs from an arbitrary packing.
+\newpage
+\section{Structure behind the estimate}\label{statement}
+
+Let $L$ be the Barnes--Wall lattice of minimum length two. Set
+\[
+               \E=\{x\in L^*: |x|^2\in2\Z\}.
+\]
+It is the union of 136 of the 256 classes modulo $L$ in the dual. Its points have integer squared distances to each other, possibly odd.
+\begin{theorem}\label{structure}
+Given $\lambda>0$, there exist $\eps,\delta,\eta>0$ and $R_0<\infty$ with the following property. Suppose
+\[
+ R\ge R_0,\qquad 16n\ge(1-\eta)\vol(B),\qquad
+                  d_\eps(x)\le\delta n\quad(x\in X).
+\]
+There are a single rigid motion $U$ and a packing of distinct labels $p_x\in\E$ with
+\[
+                  |Ux-p_x|\le\lambda/R\quad(x\in X).
+\]
+Moreover for any prescribed $\alpha>0$ we can require that each label have at most $\alpha n$ labels at odd squared distance, by letting the parameters depend also on $\alpha$.
+\end{theorem}
+
+The earlier \pb\ gives a square-root error under the test~\eqref{test}. The error in the earlier \pc\ is linear, with the stronger requirement that squared distances outside small neighborhoods of \emph{both} endpoints count as exceptions. The new argument recovers the stronger hypothesis at every site in the high-density regime, then uses the stability theorem of \pd.
+
+\paragraph{Strategy.}
+Take sequences approaching the hypotheses with $\eps,\delta,\eta$ tending to zero. The square-root estimate implies convergence locally to the family $\rr$ at most sites. This alone gives no control at a particular site. We also have a bounded partition into classes of sites with close rows in the entire matrix of squared distances modulo four.
+
+Fix one site and suppose a positive fraction of its distances miss both endpoints. Choose large but bounded reference patches at many of these exceptions, requiring close row classes at corresponding sites. Between two such patches the phases are close to endpoints. Their signs balance exactly by a finite Fourier identity. This forces the errors to tend to zero. As there are many copies, we can improve all errors in fixed affine relations within one patch to $o(1/R)$. Its distances to the original site then have phases given by a quadratic form and a character. This will give the contradiction.
+
+We detail the sequential argument to keep the separate uses of uniformity clear. No effective size of a partition or radius of a patch will be required.
+\newpage
+\section{A sign balance for every reference}\label{balance}
+
+By \pa, Theorem 4, every $Y\in\rr$ through zero can be placed in an even unimodular lattice $M$ with periods $2M$. There are finitely many such rooted configurations up to isometry. Write $V=M/2M$, $C=Y/2M$. Thus $|V|=2^{16}$ and $|C|=4096$. With representatives in $M$ let
+\[
+                  \sigma(x)=(-1)^{|x|^2/2}\quad(x\in V).
+\]
+The characters of $V$ are $(-1)^{x\cdot t}$, $t\in V$, by unimodularity.
+\begin{lemma}\label{sign}
+For every $u\in V$ we have
+\[
+                \sum_{v\in C}\sigma(u-v)=g\,\ones_C(u),
+        \qquad g=\sum_{v\in V}\sigma(v),\qquad |g|=256 .
+\]
+\end{lemma}
+\begin{proof}
+The unnormalized Fourier transform of $\sigma$ is $g\sigma$ by translating the variable by $t$. Squaring the transform operator gives $|V|I$, proving the magnitude. If $\widehat{\ones_C}(t)\ne0$, then $\sigma(t)=1$. Indeed the corresponding Fourier sum on $Y$ with periods $2M$ at $t/2$ is nonzero. The Fourier test of \pa, Theorem 3, is an equality on $Y$ since it has even squared distances, separation two and density $1/16$. In its normalization $k(0)=1$ the constant term contributes $\widehat k(0)/16=1$. By Poisson summation any other nonzero Fourier sum occurs only at squared radii $2,3,\ldots$. Thus $|t/2|^2$ is integral. Fourier inversion proves the claim.
+\end{proof}
+
+Use the circle $\TT$ with metric $\eph{x-y}$, write $J=[0,1/2]$ modulo one and $D(x,y)=|x-y|^2/4\bmod1$. The endpoints of $J$ are denoted by $\partial J$.
+\begin{lemma}\label{character}
+Let $c\in\TT$, $b\in\R^{16}$. If
+\[
+                  c+|v|^2/4-b\cdot v/2\ \in J
+                       \qquad(v\in Y)
+\]
+modulo one, then $c\in\partial J$.
+\end{lemma}
+\begin{proof}
+At $v\in2M$ this puts $c+b\cdot M$ in $J$. A nontrivial subgroup of the circle with a translate in a closed semicircle has order two, and that translate consists of the endpoints. Indeed an infinite subgroup is dense, and three or more equally spaced points do not fit. Otherwise $b\in M^*=M$. Now the offsets from $c$ take both values $0,1/2$ by \Lem{sign} with $u=b\bmod2M$, since $|g|<|C|$. This again forces the endpoints.
+\end{proof}
+\newpage
+\section{Comparison of two finite patches}\label{cross}
+
+Fix $\beta>0$. For each of the rooted references take a finite sample $S\subset Y$ containing zero and twice a basis of $M$, such that the hypothesis of \Lem{character} on $S$ already implies $\dist(c,\partial J)<\beta$. This is possible by compactness of $(c,b)$ modulo $\Z\times2M$. On the compact subset where $\dist(c,\partial J)\ge\beta$ the open failure sets cover. Enlarge $S$ so that every label in $C$ occurs equally often and the vectors over each label add to zero. Use opposite pairs and arbitrary extra opposite pairs as needed. For the zero label, which contains the origin, the parity of the count can be adjusted by adding a triple $v,2v,-3v$ in $2M$ disjoint from the previous points. Equivalently one can use a common even count after this adjustment.
+
+There is a positive $\rho$ such that for any orthogonal maps $U,V'$ with $\|U-V'\|_{\mathrm{op}}<\rho$ and any $u,v\in S$,
+\[
+                     |(Uu)\cdot(V'v)-u\cdot v|<1/8.
+\]
+We can take the same $\rho$ across the finitely many samples.
+
+\begin{lemma}\label{matrix}
+Consider sequences of pairs of patches indexed by $S$ with
+\[
+  x_u=x_0+Uu+o(1),\qquad y_v=y_0+V'v+o(1),
+                   \qquad \|U-V'\|_{\mathrm{op}}<\rho .
+\]
+The maps may vary. Suppose for all $u,v\in S$ that
+\[
+ \eph{D(x_u,y_v)-D(u,v)}<1/32,\qquad
+                   \dist(D(x_u,y_v),J)=o(1).
+\]
+Then the first difference tends to zero modulo one.
+\end{lemma}
+\begin{proof}
+Write $d_{uv}$ for the real representative of the first difference in $(-1/32,1/32)$. Then
+\[
+ d_{uv}-d_{u0}-d_{0v}+d_{00}
+      =\tfrac12\big(u\cdot v-(Uu)\cdot(V'v)\big)+o(1)
+\]
+as real numbers. Polarization gives this modulo one and both sides stay below $1/4$ in absolute value. No error involving $|x_0-y_0|$ enters.
+
+Set $A_{uv}=\sigma(u-v)-g/|C|$. Every row and column sums to zero by \Lem{sign}. Also $A$ is constant over each pair of labels, so the centered lifts give $\sum A_{uv}uv^\top=0$. Hence $\sum A_{uv}d_{uv}=o(1)$. Now $\sigma(u-v)$ equals $+1$ at the left endpoint and $-1$ at the right. Thus $\sigma(u-v)d_{uv}\ge-o(1)$ by the second hypothesis. Since $A_{uv}$ has this same sign and magnitude at least $15/16$, every $d_{uv}=o(1)$.
+\end{proof}
+\newpage
+\section{What the earlier removal proof supplies}\label{use}
+
+For the next sections take sequences $R\to\infty$ and $\eps\to0^+$ with
+\begin{equation}\label{seq}
+             16n\ge(1-o(1))\vol(B),\qquad
+             \max_{x\in X}d_\eps(x)=o(n).
+\end{equation}
+In particular $n$ is comparable to $R^{16}$ by separation. A pair passing the test has $\dist(D(x,y),J)\le\eps/4$, including on the diagonal.
+
+\begin{lemma}\label{setup}
+The following assertions hold along these sequences.
+\begin{enumerate}
+\item For every fixed choice of finite samples, one per rooted reference as above, all but $o(n)$ sites $x$ admit a sample of distinct sites $x_u$ of $X$ with
+\[
+           x_0=x,\qquad x_u=x+Uu+o(1)\qquad (u\in S)
+\]
+for some orthogonal $U$ and one of the samples $S$.
+\item For each fixed $\tau>0$ the sites can be partitioned into boundedly many classes, uniformly in the sequence, with
+\[
+   \eph{D(x,y)-D(x',y)}<\tau\qquad(y\in X)
+\]
+whenever $x,x'$ are in the same class. This holds for all sufficiently large indices, with no sites deleted.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Theorem 2 of \pb\ gives $\int_B b_X=o(n)$, since eventually $\eps$ is below its fixed tolerance, $m_\eps=o(n^2)$ and~\eqref{seq} holds. For any fixed $H$ it follows that all but $o(n)$ sites have $B_H(x)\subset B$ and $\int_{B_H(x)} b_X=o(1)$, by the boundary count and the bounded overlap of such balls. Take $H$ larger by 40 than all sample radii.
+
+If the first assertion failed, recenter at sites with these vanishing integrals but a fixed positive matching error. Pass to a local limit by compactness of the clipped distances. By continuity, $b=0$ throughout the radius-$H$ ball in the limit. The resulting exact matches agree on overlaps along a chain of steps of length one or less. Indeed two references agreeing on a radius-nine ball agree everywhere, by the short orthogonal periods as in \pa, Section 5. Thus the limit agrees with one rooted reference on the required ball, a contradiction.
+
+For the second assertion use the rounding in Section 4 of \pb\ with period four and fixed small phase error $\xi<\min(1/100,\tau/10)$. Test the rounded phases in the closed $2\xi$-neighborhood of $J$, a proper subset. Their maximum exceptional degree is still $o(n)$. In the proof of Theorem 3 there, the first deletion at a fixed positive degree threshold is empty. The second application of Lemma 8 thus gives the partition on the entire set, before any deletion of small classes. Use row tolerance $\tau/2$ and return to the original phases.
+\end{proof}
+\newpage
+\section{From one exceptional row to many comparable patches}
+
+\begin{prop}\label{endpoints}
+Under~\eqref{seq}, for each fixed $\beta>0$ one has
+\[
+  \max_{z\in X}\#\{x\in X:\dist(D(z,x),\partial J)\ge\beta\}=o(n).
+\]
+\end{prop}
+\begin{proof}
+Suppose instead, passing to a subsequence, that some $z\in X$ has at least $\gamma n$ such $x$, with $\gamma>0$ fixed. Use the samples of \Sec{cross} with this $\beta$. By \Lem{setup} all but $o(n)$ of these $x$ carry approximately matching patches. We can retain a fixed positive fraction of $n$ patches with the following properties.
+\begin{enumerate}
+\item They are disjoint and every site of each patch passes the test with $z$.
+\item They use the same sample $S$, the orthogonal maps have pairwise difference below $\rho$ in operator norm, and for each $u\in S$ the corresponding sites of all patches belong to one row class for $\tau=1/100$.
+\end{enumerate}
+Indeed, use a greedy selection of disjoint patches first. Every choice removes only boundedly many patches by separation and fixed radius. At most $o(n)$ disjoint patches meet an exception of $z$. Then use the finite list of samples, a finite cover of the orthogonal group and the bounded number of tuples of row classes. Pass to a subsequence with the same $S$.
+
+Take any one of the selected patches $(x_u)_{u\in S}$. All but $o(n)$ of the selected patches $(y_v)_{v\in S}$ pass every cross test with this one, by the maximum degree condition and disjointness. For each of these other patches
+\[
+ \eph{D(x_u,y_v)-D(u,v)}
+ \le \eph{D(x_u,y_v)-D(x_u,x_v)}+\eph{D(x_u,x_v)-D(u,v)}
+ <1/100+o(1).
+\]
+Thus \Lem{matrix} gives
+\begin{equation}\label{compare}
+             D(x_u,y_0)= D(u,0)+o(1)\pmod1\qquad (u\in S)
+\end{equation}
+for a fixed positive fraction of $n$ distinct $y_0$. The error is uniform since otherwise a subsequence of offending pairs of patches would contradict the lemma.
+
+We now upgrade the precision of the affine relations of the first patch. This is essential because the tested site $z$ can be far from it, even when the patch itself converges to a fixed finite set.
+\newpage
+\subsection*{Accuracy at the inverse radius scale}
+
+Let $a_u$ be any fixed integers indexed by $S$ with $\sum a_u=0$ and $\sum a_uu=0$. Then $w=\sum a_ux_u$ satisfies $w=o(1)$ by local convergence. Fix one of the comparison sites $y_*$ among the $y_0$ in~\eqref{compare}. Subtracting the relations for $y_0$ and $y_*$ and taking the integer combination gives
+\[
+                     \eph{w\cdot(y_0-y_*)/2}=o(1).
+\]
+In fact $R|w|=o(1)$. For clarity put $s=|w|/2$ and let $t=o(1)$ bound the preceding errors. If $s>0$, the disjoint unit balls about the comparison sites lie in $O(1+Rs)$ slabs of thickness $2(t+s)/s$ inside a ball of radius $R+1$. Volume comparison gives
+\[
+     1\ll \frac{(1+Rs)(t+s)}{Rs}
+          =\frac{t}{Rs}+\frac1R+t+s .
+\]
+This excludes any subsequence with $Rs$ bounded below by a positive constant.
+
+Let $F$ be the linear map sending twice each basis vector of $M$ in our sample to the corresponding $x_u-x_0$. Every $u\in S$ is a rational combination of these basis points. Clearing denominators and applying the preceding estimate to these finitely many relations gives
+\[
+                     x_u=x_0+Fu+o(1/R)\qquad(u\in S).
+\]
+In operator norm $F=U+o(1)$ for the orthogonal map of the local match. Expanding the squared distances to $z$ and using $|z-x_0|\le2R$ now gives
+\[
+ D(z,x_u)=D(z,x_0)+|u|^2/4-
+                          \tfrac12 F^\top(z-x_0)\cdot u+o(1)\pmod1 .
+\]
+Take limits of $D(z,x_0)$ and of $F^\top(z-x_0)$ modulo $2M$, passing to a subsequence by compactness, and call them $c$ and $b$. Every $x_u$ passes the test with $z$. Therefore
+\[
+                    c+|u|^2/4-b\cdot u/2\ \in J\quad(u\in S).
+\]
+The finite sample property gives $\dist(c,\partial J)<\beta$, contradicting the choice of the center $x_0$ of this patch. This proves Proposition~\ref{endpoints}.
+\end{proof}
+\newpage
+\section{Recovering one grid}\label{recover}
+
+\begin{proof}[Proof of Theorem~\ref{structure}]
+We continue with the sequences~\eqref{seq}. By Proposition~\ref{endpoints} and a diagonal choice of tolerances $t\to0^+$,
+\[
+ \max_{z\in X}\#\{x:\dist(|x-z|^2,2\Z)>t\}=o(n),
+\]
+since the squared-distance error is four times the phase error. Apply Theorem 3 of \pc\ with $d=16$ and $\nu=1/256$. Indeed $\vol(B_1)>1/8$, so the lower bound on $n$ holds, and eventually both the maximum degree fraction and $t$ are below the required constants.
+
+After a single rigid motion this gives labels $p_x$ at separation at least two with
+\[
+  \max_x|p_x-x|=o(1/R),\qquad
+  p_x\in N^*,\qquad
+  \max_x\#\{y:|p_x-p_y|^2\notin 2\Z\}=o(n),
+\]
+where $N$ is an even full-rank lattice of bounded covering radius. Here we write $x$ for the moved points. The last assertion follows from the preservation of every pair passing the near-even test.
+
+All but $o(n)$ labels in fact have even squared distance to \emph{every} label. Indeed the relation depends only on the two classes modulo $N$. The number of classes $|N^*/N|=\cov(N)^2$ is bounded independently of the sequence, since a Voronoi cell lies in a fixed ball. Take the union of the exceptions for one representative of each occupied class. Call the labels outside that union the core.
+
+For each rooted reference $Y$ fix a finite generating patch $S$ containing zero. Such a patch exists since $Y$ contains the period lattice $2M$ and only finitely many of its cosets occur. Apply \Lem{setup} with these samples. Some matching patch consists entirely of core labels after rounding, since one excluded site can spoil only boundedly many patches. The squared distances of its labels are even and converge uniformly to the corresponding even squared distances on $S$. They are therefore exactly equal for all sufficiently large indices.
+
+An isometry takes these labels to $S$, by equality of the Gram matrices after anchoring at zero. Every label has even squared distance from every member of $S$. Hence it has even squared norm and pairs integrally with the entire span over $\Z$ of $Y$. By Proposition 6 of \pd\ this span contains a copy of $L$, so all labels can be put in $\E$ by a common motion. Apply the same isometries to the sites. This proves the claimed conclusion along every sequence~\eqref{seq}. Failure for any prescribed $\lambda,\alpha$ would provide a contrary sequence by taking $\eps,\delta,\eta\le1/i$ and $R_0=i$.
+\end{proof}
+\newpage
+\section{Linear cost and consequences}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix parameters $\eps,\delta_0,\eta,R_0$ in Theorem~\ref{structure} for $\lambda=1$. First suppose the maximum degree is at most $\delta_0 n$. For $R<R_0$ the assertion follows with a large boundary constant by separation. When $16n<(1-\eta)\vol(B)$ take $\kappa\le\eta$ and use $b_X\le1$.
+
+Otherwise take the packing of labels in $\E$ from Theorem~\ref{structure}. Its clipped distance function differs from that of the moved sites uniformly by at most $1/R$, so the same error bounds the difference of the two local defects. Apply Theorem 1 of \pd\ to the labels on the concentric ball of radius $R+1$ after the motion. Decrease $\kappa$ to at most its stability constant. This gives
+\[
+           16n+\kappa\int_B b_X\le\vol(B)+O(R^{15}),
+\]
+since the integrated error and the extra volume are $O(R^{15})$.
+
+In general take $\delta=\delta_0/2$ and delete the sites with $d_\eps(x)>\delta n$. If at least $n/2$ are deleted the result follows using $b_X\le1$, $\kappa\le1$ and $C\ge32$. Otherwise the remaining packing satisfies the maximum degree hypothesis. Each deletion changes $b_X$ by at most one within radius 21 and has no effect outside. Restoring the sites now proves~\eqref{bound}.
+\end{proof}
+
+\begin{cor}\label{far}
+In Theorem~\ref{main} and Theorem~\ref{structure} one may ignore all pairs at distance below $cR$ for a sufficiently small fixed $c>0$, changing the constants.
+\end{cor}
+\begin{proof}
+For sufficiently large $R$ and $16n\ge\vol(B)/2$, there are at most $(cR+1)^{16}$ such partners at each site by disjoint unit balls. Take $c$ small enough to use at most half the degree allowance, and use the other half for the restricted test. The low-density and bounded-radius cases of Theorem~\ref{main} are immediate as above, and one may take $\eta\le1/2$ in Theorem~\ref{structure}.
+\end{proof}
+
+\begin{cor}
+If an infinite packing meets the hypotheses of Theorem~\ref{structure} for $\lambda=1$ on a sequence of balls containing every fixed bounded set eventually, then it lies exactly in an isometric copy of $\E$.
+\end{cor}
+\begin{proof}
+Compose the motions with translations in $L$ to put the image of the origin in a bounded set. Pass to a convergent subsequence and use closedness of $\E$ for each site.
+\end{proof}
+\end{document}

@@ -74,6 +74,12 @@ def compute(strict):
     grid = 5 if strict else 4
     s0 = arb(0)
     print("Cusp series", n, "inner nodes", len(F), "outer", len(nodes) * 24 * grid, flush=True)
+    if not strict:
+        assert len(F) == 1120
+    for b, sign in ((122623103583766, 1), (122623103583767, -1)):
+        value = h_value(-arb(b) / 10**14, F, G) + arb(0, arb("1e-24"))
+        print("H at", -b, "/ 10^14", value.str(9), flush=True)
+        assert value * sign > arb("3e-13")
     assert h_value(s0, F, G).contains(1)
     assert h_value(arb(1), F, G).contains(arb(1) / 32)
     M = [[arb(0)] * 5 for n in targets]

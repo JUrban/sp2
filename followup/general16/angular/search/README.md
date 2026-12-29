@@ -8,7 +8,7 @@ Run the following to reproduce the uncompressed input bytes from each saved floa
 bash rebuild.sh
 ~~~
 
-[Smoke test](smoke.log) also exercises the numerical search for one step on a small mesh when run with the flag `--smoke`. Its last line concerns a trial update on a reduced mesh. All four certificates are compared before this trial.
+[Smoke test](smoke.log) also exercises the numerical search for one step on a small mesh when run with the flag `--smoke`. Its last line concerns a trial update on a reduced mesh. All five certificates are compared before this trial.
 
 ## Methods and attribution
 
@@ -29,3 +29,6 @@ The [smaller steps at 7058](rank2.log) produced a trial with negative sampled re
 ## The 7044 witness
 
 The [next continuation](continue.sh) uses the same objective and exact allowance as 7057 with [different initial parameters](start7044.npz). The [large steps](continuation.log) at target 7047 gradually moved the main peaks while leaving some severe violations. The [small steps](trial7044.log) at 7045 reduced the numerical maximum. At that stage the diagnostic found 411,230 boxes and local optimization found a violation near 1833. A [three-stage repair](repair7044.log) used new diagnostic boxes at each stage while remembering the earlier offending triples. The resulting [fit](f7044.npz) is sufficient to reconstruct the proof input. Diagnostic counts at depth 39 can remain large even for a valid bound. Only the full verification determines the sign.
+## The 7037 witness
+
+Start from [the last large step](start7037.npz) after 900 iterations at target 7027. This intermediate iterate has large violations. Run [the continuation](continue7037.sh) with target 7038 to try to reproduce the fit from there. The [short steps](trial7037.log) gave negative sampled residuals. The diagnostic still found 198342 boxes with a refined maximum near 684. The first correction left a maximum near 27. The second passed, as documented in the [repair log](repair7037.log) and the [finished fit](f7037.npz). Small numerical variations may affect the search. Only the integer proof input is required.

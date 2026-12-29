@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Twenty-one separated points in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FINITE PACKINGS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\mainproof}{\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/angular/cluster/cluster.pdf}{the earlier proof}}
+\newcommand{\supp}[1]{\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/angular/cluster/more/#1}{\texttt{#1}}}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\noindent{\color{leaf}\sffamily\small FINITE PACKINGS\quad / \quad RESEARCH DRAFT}
+\par\medskip
+\noindent{\color{ink}\sffamily\LARGE\bfseries Twenty-one separated points\\[2pt] in dimension sixteen\par}
+\bigskip
+
+Take 21 points $x_i$ of $\R^{16}$ with mutual distances at least $\sqrt2$, and write $\bar x$ for their centroid. Set
+\[
+ M=\sum_i |x_i-\bar x|^2,\quad
+ B_{ii}=0,\quad B_{ij}=|x_i-x_j|^2/2-1\quad(i\ne j),\quad s=\sum_{i<j}B_{ij}.
+\]
+
+\begin{theorem}\label{th:main}
+One has $s\ge5$, or equivalently
+\[
+ \boxed{\quad M\ \ge\ 21-\frac{11}{21}.\quad}
+\]
+Equality holds precisely for the set
+\[
+ \{\pm e_1,\ldots,\pm e_5,e_6,\ldots,e_{16}\}
+\]
+up to isometry, in an orthonormal basis. Moreover, if $\epsilon=(s-5)_+\le1/1000$, then for some adjacency matrix $B_*$ of a matching of size five,
+\[
+ \sum_{i<j}|B_{ij}-(B_*)_{ij}|\le68\epsilon .
+\]
+\end{theorem}
+
+For unit balls (minimum distance two) double the bound on $M$. The result concerns a finite packing. The density problem for infinite packings remains open.
+
+\paragraph{The difficulty at 21.}
+For 22 through 32 points \mainproof{} rounds an orthogonal projection to a matching. Its unmatched weight is below one. At 21 points that proof would allow $22/21$ even at equality. A single residual edge of that size could invalidate the matrix test. Here a short alternating path gives both a cap on each residual edge and a bound on the two matched weights it joins. The trace argument uses both bounds.
+
+\paragraph{Dependencies and checks.}
+We use only the matching lemma from \mainproof{} (page 3), which uses Edmonds' matching polytope theorem. For the finite tests below run \code{python3 -ISB check.py} on \supp{check.py}. A second implementation \supp{cross.py} uses python-flint. The argument and both checks await independent review.
+
+\newpage
+\section{The cost of exchanging an edge}
+Translate the centroid to zero and let $X$ have rows $x_i^T$. Put $m=21$ and write $H_0=I-\ones\ones^T/m$. Expanding the distances gives
+\[
+ 2s=m(M-m+1),\qquad XX^T=H_0(I-B)H_0 .
+\]
+This proves the equivalence in the theorem and shows that $B$ determines the centered configuration up to isometry.
+
+Suppose $\epsilon\le1/1000$ and put $g=(5-s)_+$. Take any rank-five orthogonal projection $Q$ with range contained in $\ker X^T$ and containing $\ones$. Then $P=Q-\ones\ones^T/m$ satisfies $PBP=P$. As $Q_{ij}\le1/2$ off the diagonal, the nonnegative losses $B_{ij}(1-2Q_{ij})$ have sum
+\begin{equation}\label{eq:cost}
+ E=s-\Tr(QB)=\frac{11}{21}+\frac{19}{21}(\epsilon-g)\le\frac{21}{40}.
+\end{equation}
+Use a maximum-weight matching of five edges, with weights $b_i$ for $1\le i\le5$. All other edges are called residual, and their total weight is $L$. By the matching lemma of \mainproof{}, the entries $(4Q_{ij}-1)_+$ for $i<j$ form a convex combination of matchings of size at most five. Pad each matching to size five. By maximality and \eqref{eq:cost},
+\begin{equation}\label{eq:budget}
+ L\le\sum_{i<j}B_{ij}\big(1-(4Q_{ij}-1)_+\big)\le2E,
+ \qquad L+\frac95g\le\frac{21}{20}.
+\end{equation}
+
+\begin{lemma}\label{lem:cap}
+Every residual weight $x$ is at most $9/10$. If $x\ge3/4$ joins two matched pairs $i,j$, then $b_i+b_j\le5/4$.
+\end{lemma}
+\begin{proof}
+If both endpoints are singletons then $x\le\min_i b_i$ by maximality, so $6x\le s$. Otherwise let $T$ be the sum of the one or two matched weights incident to the endpoints. Replacing these by the given edge, padding if needed, gives $T\ge x$.
+
+The given edge and those matched edges form a path with weights $a,x,b$ where $a+b=T$, allowing one of $a,b$ to be zero. Its adjacency matrix $U$ (zero elsewhere) has sum of positive eigenvalues $\sqrt{x^2+T^2}$. Indeed their sum equals the sum of both singular values of $\left(\begin{smallmatrix}a&0\\x&b\end{smallmatrix}\right)$, whose squares sum to $a^2+x^2+b^2$ and whose product is $ab$. Thus
+\[
+ E\ge x+T-\Tr(QU)\ge x+T-\sqrt{x^2+T^2}.
+\]
+This lower bound is nondecreasing in each argument. At $(9/10,9/10)$ and at $(3/4,5/4)$ it exceeds $21/40$. Both assertions follow.
+\end{proof}
+\newpage
+\section{Compression onto matched pairs}
+Write
+\[
+ \delta_i=1-b_i+\epsilon/5,\quad D=\sum_i\delta_i=L+g.
+\]
+Let $w$ be the total weight joining different matched pairs, and $\ell_i$ the amount of this incident to pair $i$. Thus $\sum_i\ell_i=2w$ and $0\le w\le L$. All residual sums below are over unordered residual edges $kl$.
+
+Consider $I-B$ as a form on $\ones^\perp$. It is positive semidefinite of rank at most 16 by the Gram identity. Split the space orthogonally into the following blocks.
+\begin{itemize}
+ \item $\CC$ consists of vectors taking value $y_i/\sqrt2$ on the $i$th matched pair and zero on singletons, where $y\in\R^5$ has sum zero. This parametrization is isometric. Put $y(k)=y_i$ on pair $i$ and $y(k)=0$ on singletons.
+ \item $\HH$ consists of vectors $h$ taking values $u\pm v_i$ on the $i$th pair and values $z_j$ on the eleven singletons, with $10u+\sum z_j=0$.
+\end{itemize}
+
+On $\CC$ add $\epsilon/5$ times the identity to the restricted form, giving
+\[
+ F(y)=\sum_i\delta_i y_i^2-\sum_{kl}B_{kl}y(k)y(l).
+\]
+Write $R=I-\ones\ones^T/5$ in dimension five. Direct evaluation gives
+\[
+ \Tr F=A/5,\qquad A=4D+w,\qquad
+ 5F(Re_i)=3\delta_i+(D-w)/5+\ell_i .
+\]
+Indeed $\sum_i(Re_i)(Re_i)^T=R$. If $A=0$, then $D=L=g=0$ and all $F(Re_i)=0$, giving $\delta_i=0$. Since $F\ge(\epsilon/5)I$ we have $\epsilon=0$ and the theorem follows in this case. Otherwise, by positivity $F(Re_i)\le |Re_i|^2\Tr F$. Hence
+\begin{equation}\label{eq:omega}
+ 3\delta_i=A\omega_i-(D-w)/5-\ell_i,\qquad 0\le\omega_i\le4/5,\quad\sum_i\omega_i=1 .
+\end{equation}
+The cross term $K$ (the off-diagonal block) and the complementary block $H$ before any addition are
+\begin{align*}
+ \sqrt2 K(y,h)&=2u\sum_i\delta_i y_i-\sum_{kl} B_{kl}\big(y(k)h_l+y(l)h_k\big),\\
+ H(h)&=2(D-\epsilon)u^2+2\sum_i(2-\delta_i+\epsilon/5)v_i^2
+      +\sum_j z_j^2-2\sum_{kl}B_{kl}h_k h_l.
+\end{align*}
+Use the lower form
+\[
+ H_-(h)=2(D-1/1000)u^2+2\sum_i(2-\delta_i)v_i^2
+      +\sum_j z_j^2-2\sum_{kl}B_{kl}h_k h_l .
+\]
+
+\newpage
+\section{The corrected trace inequality}
+\begin{lemma}\label{lem:test}
+For data as above,
+\[
+ H_-\succ0,\qquad
+ \Tr(KH_-^{-1}K^T)\le\frac{19}{20}\cdot\frac A5 .
+\]
+Here the trace is in orthonormal coordinates on $\CC$. Any basis of $\HH$ can be used.
+\end{lemma}
+\begin{proof}[Proof of Theorem~\ref{th:main} given the lemma]
+Since $H\ge H_-$ is positive definite of order 16, the Schur complement of $H$ vanishes by the rank bound. Consequently
+\[
+ \frac A5-\frac45\epsilon=\Tr(KH^{-1}K^T)
+ \le \Tr(KH_-^{-1}K^T)\le\frac{19}{20}\cdot\frac A5.
+\]
+Thus $A\le80\epsilon$ and $D\le20\epsilon$. Equation~\eqref{eq:omega} gives
+\[
+ \sum_i|\delta_i|\le(A+D-w+2w)/3\le7D/3 .
+\]
+So the sum of errors against the matching is at most $L+7D/3+\epsilon\le68\epsilon$. In particular, if $s\le5$ we have the exact matching, and hence $s=5$. The stated configurations realize that matrix.
+\end{proof}
+
+\begin{proof}[Proof of \Lem{lem:test}]
+Use \eqref{eq:omega} to define the $\delta_i$ and split the domain in \eqref{eq:budget} as follows. In both cases the variables $g$ and all residual weights are nonnegative.
+\begin{enumerate}
+\item All residual weights are at most $3/4$. Set $c=0$.
+\item A designated residual edge has weight $x\in[3/4,9/10]$. If it joins two pairs $i,j$, set
+\[
+ c=(\delta_i+\delta_j-3/4)/16 .
+\]
+Otherwise set $c=0$.
+\end{enumerate}
+At the actual data $c\ge0$ by \Lem{lem:cap}. For each of these domains we prove positivity of $H_-$ and
+\begin{equation}\label{eq:charge}
+ \Tr(KH_-^{-1}K^T)+c\le\frac{19}{20}\cdot\frac A5 .
+\end{equation}
+The sign of $c$ need not persist on the enlarged domains. In fact allowing $c<0$ at some vertices is useful.
+
+For fixed $\omega$ all matrices and $c,A$ are affine in the weights and $g$. They are also affine in $\omega$ with the other variables fixed. The trace is jointly convex in $K,H_-$ on $H_-\succ0$, as it is the supremum of $2\Tr(KV^T)-\Tr(VH_-V^T)$ over $V$ of the same size as $K$. Thus we need only test vertices in each group of variables.
+\newpage
+The vertices in $\omega$ are permutations of $(4/5,1/5,0,0,0)$. For the other variables the budget is $21/20$, with $g$ charged at rate $9/5$.
+\begin{itemize}
+\item In case 1 we have the origin, the vertex spending all on $g$, and the vertices with a first edge at $3/4$. For the latter, leave the rest unspent or spend it all on $g$ or on a single other edge. Indeed, at most one edge reaches its upper bound, and at most one variable away from its bounds can occur, requiring a tight budget.
+\item In case 2 put the designated edge at either endpoint $3/4$ or $9/10$ and handle the remainder as before. If that edge were strictly between endpoints it could vary, since the total budget exceeds $9/10$ and any other positive variable could compensate its change on a tight budget.
+\end{itemize}
+At the origin $K=0$ and $H_-\succ0$ since $\sum z_j^2\ge100u^2/11$. Otherwise the checks below verify positivity and \eqref{eq:charge} at all listed vertices. This proves the lemma.
+\end{proof}
+
+\section{Exact tests}
+By relabeling we can put the first edge at a fixed representative of each type (zero, one or two endpoints on matched pairs). Keep all 204 choices of second edge and all 20 placements of the two nonzero entries of $\omega$. At $x=3/4$ the only additional tests in case 2 are the ones with a correction. With the origin handled separately the counts are
+\[
+ 20+3\cdot206\cdot20+206\cdot20+3\cdot206\cdot20=28860 .
+\]
+
+\paragraph{Reduced test in \supp{check.py}.}
+Only differences $v_i$ and singles $z_j$ touched by the residual edges are needed along with $u$. Unused differences contribute positive squares (the test verifies $\delta_i<2$). For unused singletons the minimizing values are equal, contributing $(10u+\sum_{\rm used}z_j)^2/r$ for $r$ unused singletons. These eliminations preserve the inverse in the trace by the Schur complement, since $K$ ignores the eliminated coordinates.
+
+With $T=9000$, form $S=rT H_-$ in these coordinates and let $Y$ be the five-row coefficient matrix for $T\sqrt2 K$ before centering. Put $G=5Y^T RY$. Check positive leading principal minors of $S$. Writing $d,e$ for the constant and linear terms of $\det(S+tG)$ gives
+\[
+ \Tr(KH_-^{-1}K^T)=\frac{r}{10T}\Tr(S^{-1}G)=\frac{re}{10Td}.
+\]
+Test \eqref{eq:charge} by integer arithmetic. The smallest value of $1-5(\Tr(KH_-^{-1}K^T)+c)/A$ is $467931152/8887713345>1/20$.
+
+\paragraph{Cross-check in \supp{cross.py}.}
+Build the full $I-B$ with $b_i=1-\delta_i$, using a separate solve for the $\delta_i$ from $F(Re_i)$. Form the blocks by basis changes, subtract $2u^2/1000$ in the second block and use a rational inverse. Both implementations give the same four minima, in \supp{check.log} and \supp{cross.log}.
+\end{document}

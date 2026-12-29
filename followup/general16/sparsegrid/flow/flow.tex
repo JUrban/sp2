@@ -1,0 +1,427 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A signed four-set bound and 928 admissible parity classes in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SIGNED FOUR-SETS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\EEH}{\mathcal H}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\parity}{\operatorname{par}}
+\newcommand{\diam}{\operatorname{diam}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}A signed four-set bound and 928 admissible\\[3pt]
+parity classes in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+
+\begin{abstract}
+Let the coordinates of $\Z^{16}$ be indexed by $\F_2^4$.
+Allow every point whose parity vector is an affine function or a
+bent function of the index. Under squared separation eight the sharp
+upper number density is $1/4096$, without any period assumption.
+We give a finite inequality that also counts missing neighbors.
+At periodic equality either every occupied parity is bent or all
+32 affine parities occur, each on one full checkerboard.
+The finite calculation needed for the proof is a clique test
+on signed subsets of size four in fourteen coordinates.
+\end{abstract}
+
+\section{Packing statement}
+
+Let $\A$ be the 32 binary words of the form
+$a_i=u\cdot i+b$ for $u\in\F_2^4$ and $b\in\F_2$.
+Let $\D$ be the words $w$ with $\wtb(w+a)\in\{6,10\}$ for every
+$a\in\A$. This is the bent condition, equivalently that every
+Walsh coefficient $\sum_i (-1)^{w_i+u\cdot i}$ has absolute value four.
+Write $\parity(x)$ for reduction modulo two of an integer vector.
+Our set of allowed sites is
+\[
+  \mathcal S=\{x\in\Z^{16}:\parity(x)\in\A\cup\D\}.
+\]
+It is easy to choose 32 classes of sites at relative occupation $1/2$
+in each. For every $a\in\A$, lift $a$ to its zero-one vector $\tilde a$
+and choose an arbitrary $\epsilon_a\in\{0,1\}$. Take
+\begin{equation}\label{construct}
+ \bigcup_{a\in\A}
+ \left\{\tilde a+2z:z\in\Z^{16},\ \sum_i z_i\equiv\epsilon_a\pmod2\right\}.
+\end{equation}
+Within a single part the squared separation is at least eight.
+Between parts the Hamming distance gives the same bound.
+When all choices are zero this is $2G$, where $G=D_{16}+\A/2$
+is the reciprocal Barnes--Wall grid in the usual minimum-two
+normalization of Barnes--Wall. Here $\A/2$ uses the zero-one lifts
+and $D_{16}$ consists of the integer vectors of even sum.
+
+\begin{theorem}\label{density}
+For $X\subset\mathcal S$ with squared separation at least eight,
+\[
+  \limsup_{R\to\infty}\ \sup_{t\in\R^{16}}
+    \frac{\#(X\cap B_R(t))}{\vol B_R}\le\frac{1}{4096}.
+\]
+At equality for a periodic $X$, either $X$ is of the form
+\eqref{construct} or every occupied word is bent.
+\end{theorem}
+
+On scaling by $1/\sqrt2$ we obtain the sharp number density
+$1/16$, hence the sharp density $\pi^8/(16\cdot8!)$ for unit balls
+under this site restriction. This bound also applies when all centers
+are within any fixed distance $W<(2-\sqrt3)/2$ of the scaled sites,
+in one common coordinate system. Indeed rounding preserves distinctness
+and separation two since squared distances on the scaled sites are
+integral. The change in the counting radius is bounded.
+
+\newpage
+\section{Binary labels and a lower-dimensional problem}
+
+Every word in $\A$ has even weight and zero sum of its supporting
+indices. Write $\EEH$ for all words with these two properties. It has
+size $2^{11}$ by independence of the five binary conditions.
+
+\begin{lemma}\label{bent}
+The set $\D$ consists exactly of the words of weights six or ten in
+$\EEH$. It has size 896. Each $b\in\D$ has sixteen words of $\A$
+at distance six.
+\end{lemma}
+\begin{proof}
+For a support of size six, the distances to the words of weight
+eight belong to $\{6,10\}$ precisely when each affine hyperplane
+meets the support in two or four points. In particular every
+nonzero linear function sums to zero there over $\F_2$, giving
+zero index sum. Conversely, zero index sum forces each intersection
+size to be even. A hyperplane cannot contain the whole support
+since its two remaining indices would sum to zero. The same applies
+to the complement. This proves the equivalence in weight six.
+Complementation gives weight ten, and all other weights are
+excluded by the zero word.
+
+Count the weight-six supports of zero index sum by averaging the
+sixth elementary symmetric function of the signs $(-1)^{u\cdot i}$
+over $u\in\F_2^4$. The answer is
+\[
+ \frac1{16}\left(\binom{16}{6}+15[t^6](1-t^2)^8\right)=448 .
+\]
+Finally each pair of complementary words in $\A$ gives exactly
+one distance six to $b$.
+\end{proof}
+
+A signed subset is a vector with entries $\pm1$ on that subset and
+zero elsewhere. Its index sum refers to the unsigned support, with
+addition in $\F_2^4$.
+
+\begin{theorem}\label{four}
+Fix a nonzero $p\in\F_2^4$. On the fourteen indices other than
+$0,p$ take signed four-sets of index sum $p$. At most sixteen can
+have pairwise nonpositive inner products. Sixteen is attained.
+\end{theorem}
+
+\begin{cor}\label{five}
+On the fifteen nonzero indices at most 96 signed five-sets of index
+sum zero can have pairwise inner products at most one.
+This is sharp. At equality every index occurs with each sign sixteen
+times.
+\end{cor}
+\begin{proof}
+Fix an index $p$ and a sign and keep only the vectors with that
+entry. Deleting the entry gives the problem in Theorem~\ref{four}.
+Thus five times the size of the family is at most $30\cdot16$.
+To attain equality take all sixteen even sign patterns on each of
+the following supports. Use binary notation for the labels, printed
+here as integers.
+\[
+\begin{array}{lllll@{\qquad}lllll}
+1&2&4&8&15 &1&3&5&9&14\\
+2&3&6&10&13 &4&5&6&11&12\\
+7&8&9&12&14 &7&10&11&13&15
+\end{array}
+\]
+Every pair of supports meets in one position. On a common support
+the signs differ in at least two positions. This also proves
+attainment in Theorem~\ref{four} by fixing an entry.
+\end{proof}
+\newpage
+\section{The four finite searches}
+
+We prove the upper bound in Theorem~\ref{four}. Each support
+$\{a,b,c,d\}$ is a basis. A dependence would have size three and
+the remaining index would have to be $p$. Conversely all bases
+summing to $p$ are allowed. There are 56 such supports since
+the $(15\cdot14\cdot12\cdot8)/24$ unordered bases have their sums
+equally distributed over the fifteen nonzero labels.
+Hence the number of signed four-sets is $56\cdot16=896$.
+
+Different supports cannot meet in three indices. In a family of the
+asserted type all off-diagonal products therefore belong to
+$\{0,-1,-2,-4\}$. An invertible linear change of indices fixing $p$
+and arbitrary sign changes can send the first vector of any pair
+to the all-positive vector on a fixed basis $(a,b,c,d)$.
+The residual permutations include every permutation of that basis.
+
+First consider an opposite pair. Its two positions in the list of
+896 candidates can be fixed by symmetry. A family of size seventeen
+containing them requires a clique of size fifteen in their common
+neighborhood, where adjacency means nonpositive inner product.
+The first search excludes such a clique. Hence for all subsequent
+searches we forbid product $-4$ everywhere.
+
+Next consider a pair with product $-2$. If the supports coincide
+there is one orbit, with three reversed signs. Otherwise the two
+shared entries, say $a,b$, have reversed signs. The two remaining
+indices of the second vector have sum $c+d$. They are neither zero,
+$p$, nor basis elements. In the fixed basis each has weight two
+or three and the two differ by toggling $c,d$. They must contain
+exactly one of $c,d$ apiece, using the same nonempty subset of
+$\{a,b\}$. There are two possibilities up to symmetry. The signs
+on these two extra indices can be made positive.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Second vector & Product & Common neighbors & Search nodes\\
+\midrule
+All four signs reversed & $-4$ &358&19,180,812\\
+Three signs reversed & $-2$ &406&12,173,145\\
+Extra labels $a+b+c,a+b+d$ & $-2$ &374&504,038\\
+Extra labels $a+c,a+d$ & $-2$ &382&7,777,401\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The three further clique searches exclude all these pairs in a family
+of seventeen. The remaining Gram matrix would be $4I-M$ with $M$ the
+adjacency matrix of a simple graph. Its nullity must be at least
+three since the vectors are in dimension fourteen. Each connected
+component contributes at most one by simplicity of the largest
+eigenvalue and positive semidefiniteness of the Gram matrix.
+A component contributing one needs at least five vertices since its
+spectral radius is four. With exactly five it must be complete, and
+its five vectors would sum to zero. This would give each coordinate
+even multiplicity, contrary to the sum $5p=p$ of their index sums.
+Three contributing components thus require at least eighteen vertices.
+This proves Theorem~\ref{four}.
+
+\newpage
+\section{A finite inequality with missing neighbors}
+
+For $a\in\A$ and distinct indices $i,j$ consider the set of sites
+\[
+  \JJ_{a,ij}=\{z\in\Z^{16}:\parity(z)=a+e_i+e_j\}.
+\]
+The 3840 sets for different $a$ and unordered pairs are disjoint by
+the minimum distance of $\A$. Write $\JJ$ for their union.
+The following two types of centers of $X$ send weight to
+$z\in\JJ_{a,ij}$.
+\begin{enumerate}
+\item A center differing from $z$ by a signed pair on $i,j$ sends
+$1/2$. Such centers have parity $a$. At most two occur and if
+there are two the signed pairs are opposite.
+\item A center differing by a signed four-set avoiding $i,j$ sends
+$1/16$, provided its parity belongs to $\D$. The support of this
+four-set has index sum $i+j$ by \Lem{bent}. Translate the labels
+by $i$ so the omitted labels become $0,i+j$ and the index sum is
+unchanged. Pairwise products are nonpositive by separation eight
+in squared distance. Theorem~\ref{four} gives at most sixteen.
+\end{enumerate}
+The types cannot coexist, since vectors of the two kinds have
+disjoint supports and their squared difference would be six.
+Thus the total received at $z$ is at most one.
+
+An affine center sends $4\binom{16}{2}/2=240$ in total.
+A bent center of parity $b$ has sixteen choices of $a\in\A$ with
+$\wtb(a+b)=6$. Each such choice permits fifteen choices of the
+pair $i,j$ among the six positions, followed by sixteen sign
+choices on the remaining four. These are all the contributions
+from the center. Its total is also $16\cdot15\cdot16/16=240$.
+
+For finite $X$ and an affine center $x$, let $m(x)$ count the
+missing neighbors of $x$ of the form
+$x+2s e_i+2t e_j$ with $i\ne j$ and $s,t\in\{\pm1\}$.
+Each missing neighbor gives a distinct midpoint in $\JJ$
+receiving only half a unit. Thus
+\begin{equation}\label{finite}
+ 240|X|+\tfrac12\sum_{\parity(x)\in\A,\ x\in X}m(x)
+      \ \le\ \#\{z\in\JJ:\dist(z,X)\le2\}.
+\end{equation}
+For $X$ restricted to a ball of radius $R$, the right side is at
+most $3840\,\vol(B_R)/65536+O((1+R)^{15})$, uniformly in the
+center, by counting in translates of $2\Z^{16}$. This proves
+the density part of Theorem~\ref{density}.
+
+\paragraph{A mixed count at one site.}
+Suppose relative to a site of parity $a\in\A$ there are $m$ centers
+on vectors $\pm2e_i$ and $n$ on signed six-sets of index sum zero.
+Then $16m+n\le512$. Indeed each of the 32 signed coordinates can
+hold at most 96 six-sets by Corollary~\ref{five} after deleting the
+specified entry and translating the remaining indices by $i$.
+The translation adds $5i$ to the sum $i$. An axial center rules out
+its own signed coordinate, so $6n\le96(32-m)$.
+\newpage
+\section{What full charges force}
+
+Call $z\in\JJ$ full if it receives one. Call a site $v$ of affine
+parity covered if $v$ or at least one of the $v\pm2e_i$ belongs
+to $X$. When all $v+s e_i+t e_j$ with $i\ne j$ and $s,t\in\{\pm1\}$
+are full, a covered $v$ is either occupied or has \emph{all} 32
+axial neighbors occupied. Indeed, if $v+2s e_i$ is occupied, the
+other type of center is impossible at $v+s e_i+t e_j$ and the
+opposite center $v+2t e_j$ must occur. A second such step permits
+the remaining direction as well.
+
+\begin{lemma}\label{local}
+Let $x\in X$ have affine parity and suppose every site of $\JJ$
+within distance $\sqrt{14}$ of $x$ is full. For any affine
+hyperplane $H$ and any signed vector $u$ on $H$, the site $v=x+u$
+is covered. In particular no center of bent parity is at squared
+distance ten from $x$.
+\end{lemma}
+
+\begin{proof}
+Suppose $v$ is uncovered. Each of the 480 sites
+$z=v+s e_i+t e_j$ is full and receives weight only from bent
+centers. Indeed $|z-x|^2\le14$ and neither $v$, nor a single axial
+neighbor, is occupied. A contribution from $v+2s e_i+2t e_j$
+would require $v$ as its opposite. Thus sixteen bent centers
+contribute at each $z$.
+
+These centers are $v+y$ with $y$ a signed six-set and
+$y_i=s,y_j=t$. Conversely each such bent center occurs for all
+fifteen pairs from its support. It follows that there are 512
+distinct $y$ and every index occurs in 192 of them, by counting
+$15\cdot4\cdot16$ incidences at a given index and dividing by five.
+Each support meets $H$ in two or four positions by \Lem{bent}
+applied to the difference of the bent and affine parities. The
+average intersection is $8\cdot192/512=3$, so some support meets
+$H$ in four.
+
+Starting at $x$, flip signs of $x-v$ on $H$ to agree with this $y$
+on the intersection. At most four flips are needed including one
+extra outside the intersection if needed for parity. Make them in
+pairs. The midpoints of successive moves belong to $\JJ$ and have
+squared distances two and, if needed, ten from $x$. Fullness forces
+the new center after each move. The final center is at squared
+distance six from $v+y$, impossible. This proves coverage.
+
+Now let $x'$ of bent parity satisfy $|x'-x|^2=10$. The difference
+has either ten unit entries, or six unit entries and one entry of
+absolute value two. Indeed its parity has weight ten or six.
+In the first case choose $H$ meeting the ten indices in six.
+In the second choose $H$ through the double entry and meeting the
+six unit indices in four. These choices exist since the intersections
+in question have sizes four or six in the first case and two or
+four in the second, with respective means five and $6\cdot7/15$
+over the indicated hyperplanes.
+Choose signs in $u$ agreeing with $x'-x$ on the common support.
+Then $x'-v$ is a signed six-set. Neither $v$ nor all its axial
+neighbors can be occupied, contrary to the conclusion above.
+\end{proof}
+\newpage
+\section{Periodic equality and scope}
+
+For periodic $X$ giving equality all $z\in\JJ$ are full. Indeed
+$X$ and the charging rule have a common full-rank lattice of periods
+by doubling integer periods, and any positive deficit then contributes
+a fixed loss in the density estimate.
+
+Suppose an affine class $a$ occurs. The midpoint rule forces all
+neighbors $x+2s e_i+2t e_j$ of each occupied site in this class.
+Their displacements generate $2D_{16}$, so this gives an entire
+checkerboard in that class. There can be no points in the other
+checkerboard because of the axial separation. By \Lem{local} all
+classes at Hamming distance eight from $a$ are also represented,
+and applying the same conclusion to any such class gives the
+complement of $a$. Thus every affine class has a full checkerboard.
+These already attain density $1/4096$, so no further classes occur.
+This completes the proof of Theorem~\ref{density}.
+
+\paragraph{Consequences and limitations.}
+The alternatives are both attained. For a bent word $b$, translating
+\eqref{construct} by $\tilde b$ gives an example in the second
+alternative. Among examples in the first alternative one may choose
+$\epsilon_0=0$ and $\epsilon_a=1$ for just one nonzero $a$, with
+all other values zero. This includes zero and is not closed under
+addition. Indeed $a$ is a sum of two different nonzero words of
+$\A$ other than $a$. The correction from adding their lifts is
+supported on an intersection of even size.
+
+The ambient lattice $\{x\in\Z^{16}:\parity(x)\in\EEH\}$
+has a further 1120 parity classes. The argument does not bound
+arbitrary occupation of this lattice sharply. A word from a missing
+class has distance four to some affine word and sends no weight
+under the present rule. Nor do we classify all equality cases using
+bent words. The unrestricted packing problem remains open.
+
+\paragraph{Verification.}
+The proof of Theorem~\ref{four} uses the attached \code{link/check.cc}.
+The clique procedure partitions the candidates greedily into independent
+sets and lists the sets consecutively. A clique whose last vertex
+lies in set $j$ has size at most $j$. For each possible last vertex,
+the procedure recurses on its earlier neighbors. This is exhaustive,
+and every test is integral.
+
+The audit \code{link/audit.py} with \code{link/clique.c} uses $p=15$
+instead of $p=1$. It generates the pair orbits by all permutations of
+the basis and all relevant sign changes. It also checks the remaining
+product $-1$ directly after excluding products $-4,-2$. A family with
+no negative pairs would be orthogonal. For each recursive target $k$
+the audit covers part of the candidates by $k-1$ independent sets and
+branches on the uncovered vertices. Both checks are internal to this
+project. The script \code{test.py} gives independent small counts for
+the words and the signed five-set example.
+
+\end{document}

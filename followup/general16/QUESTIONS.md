@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 18:44 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 20:44 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
+
+**Pricing the positive pairs.** The [spectrum comparison](defect/cardinal/prob/README.md) gives both an integrated derivative estimate and [sampling on arbitrary separated sets](defect/cardinal/prob/sites/README.md). [All center values](defect/cardinal/prob/sites/frame/README.md) are insufficient to pay for positive pairs even among saturated packings just below target density when using the first weight alone. The examples can be shortened by whole layers. Can we impose a necessary condition on collective motion that will preclude such an imbalance? Since the sharp target concerns a density maximum, try to pass first to a maximizer subject to the given number of periodic orbits, or to a packing with no profitable finite replacement. A constraint enforced at all centers may require a separate treatment of movable sites, including isolated points in tight cages.
 
 **How far can rank constraints reach?** The [finite range](angular/finite/README.md) now has explicit stability at every size through twice the dimension. The induction adds the nonnegative top eigenvector to affine dependencies. A plain affine weight in squared radius does not expose the intermediate minima. At a much larger scale, is there a comparable quantity involving the projection onto dependencies of polynomials on a contact shell, for which the rank constraint has not already been captured by pair or triple averaging? On the small scale, study stability of the matching in a codimension-one slice where heights vary, as occurs for common neighbors. [Opposite diagonal sums](angular/opposite/README.md) had very limited impact in a numerical trial, so do not simply add more such sums one at a time.
 

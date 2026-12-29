@@ -1,0 +1,9 @@
+# Can we charge deficits at centers?
+
+December 29, 20:22 UTC. The [modular pair sum estimate](../README.md) controls a weighted integral over space. Try evaluating at an arbitrary separated set of actual points, allowing the points to depend on the packing. In particular evaluate at the centers, where $V\le1$ and the deficits have a definite sign. An estimate of this form is nonlinear in pair data.
+
+Write $\mathcal R_i$ for the ratios of the normalized spectra on page 2. Need a kernel $J$ with $\widehat J\ge1/\mathcal R_i$ and $J\le0$ at distances at least two. The last condition applies to the Gram estimate because the test weights for the same sign of excursion are nonnegative. Taking weights proportional to $(1-V)_+$ or $(V-1)_+$ would give the same estimate, with the integral of the derivatives replaced by the sum of those squared excursions divided by $J(0)$. A sum over arbitrary signs would lose a factor of two. Constant signs permit nearly optimal coefficients. Numerical sampling suggests $\int 1/\mathcal R_1\simeq0.693$ and the best small basis of kernels gives $J(0)$ close to $0.740$. Aim below $3/4$, also below $25/2$ on the marked version.
+
+For the compact check the Laplace masses of the earlier estimate permit fast interpolation. Take a convex upper bound by the secant of the log transform for the third law and a lower tangent for one of the first two laws. Discretize the measures down or up with step $1/2048$ or smaller, so a generating polynomial evaluated at $e^{-s h}$ is already an upper or lower transform. Add a small rational spectral tail to a Laguerre expansion to prevent loss at large $s$. Verify signs by polynomial inequalities.
+
+The estimate alone is unlikely to suffice. The defect $1-V$ is tiny at distances in the positive bands. Try price tests using other evaluations or the spectrum of the unmarked pair sum applied to signed deletions.

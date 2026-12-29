@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Sixteen points at a signed axis},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SIGNED AXES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\Site}{\mathcal X}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\codeDir}{\code{followup/general16/sparsegrid/halves/axis}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Sixteen points at a signed axis}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+
+\begin{abstract}
+A set of 1920 vectors in dimension fifteen arises from the second shell of the reciprocal Barnes--Wall grid. At most sixteen can be chosen with pairwise nonpositive inner products. A variant charges an extra unit for certain pairs of negative signs. Together these results remove the distance restriction between outer points in a mixed count on the grid. The computations use graph coloring and integer linear inequalities.
+\end{abstract}
+
+\section{A finite spherical code}
+
+Index fifteen coordinates by the nonzero elements of $\ff^4$, written as the integers $1,\ldots,15$ using their bits. For each nonzero linear functional $f$ put $H_f=\{i:f(i)=1\}$. Define $\Res$ to consist of vectors with entries $\pm1/2$ on one $H_f$, zero elsewhere and an odd number of negative signs. These $15\cdot128=1920$ vectors have squared norm two.
+
+\begin{theorem}\label{cap}
+Let $Z\subset\Res$ have pairwise nonpositive products between distinct members. Then $|Z|\le16$, with equality possible. Fix two different coordinates. If the sum of those two entries never belongs to $\{0,1\}$, let $h$ count members of $Z$ with two negative entries there. Then
+\[
+                             |Z|+h\le16.
+\]
+\end{theorem}
+
+For attainability, take the eight rows of the order-eight Walsh matrix and their negatives, scaled by a half, on one support. Flip one column to make all sign parities odd. The resulting vectors lie on eight orthogonal lines.
+
+A maximum set can also have nonzero vector sum. The example in \code{counter.py} has sum $-e_{10}+e_{13}$. Thus the vector identity used in the earlier mixed proof with a distance exclusion does not extend to all sets in this theorem.
+\newpage
+\section{A small set of starting triples}
+
+Give $r\in\Res$ the label $(f,b)$ where $H_f$ is its support and $b$ is the binary sum of the positions of its negative signs. Each label occurs on eight orthogonal lines, with both directions on each line. Indeed two words on the same support with the same label differ on a subset of even size with index sum zero. Neither size two nor size six is possible, since the sum of all eight indices is zero. Thus distinct words with that label are orthogonal or opposite. The sixteen words consisting of one negative sign at $b$ with arbitrary multiplication of the signs by affine characters on $H_f$ are distinct and have the same label. We use $b\in H_f$, a consequence of odd parity.
+
+\begin{lemma}
+If seventeen members have pairwise nonpositive products, some three of them are mutually orthogonal and their labels are not all equal.
+\end{lemma}
+\begin{proof}
+Join vertices with strictly negative product by an edge. On every subset of $l$ vertices the number of edges is at most $2l$, since each negative product is at most $-1/2$ and the squared norm of the sum is nonnegative. Choose $v$ of degree at most four. The set $T$ of its orthogonal neighbors has size $l\ge12$.
+
+Suppose every orthogonal triple has constant label. Each member of $T$ of label different from $v$ must have negative product with every other member of $T$. Three such vertices would force $3l-6>2l$ edges. Hence at least ten members of $T$ have the label of $v$. These lie on seven lines perpendicular to $v$ and contain at least two antipodal pairs on different lines. A member of $T$ of different label cannot have negative product with both signs of a line. Thus all of $T$ has the label of $v$.
+
+Now every vertex outside $T$ is orthogonal to both antipodal pairs, by nonpositivity against both directions. These two lines complete the vertex to an orthogonal triple, so the vertex has the same label. This would give seventeen members of a label of size sixteen, a contradiction.
+\end{proof}
+
+Linear index permutations and sign changes on a set with binary index sum zero preserve $\Res$ and equality of labels. Indeed the sign change meets every $H_f$ evenly and changes $b$ by an amount depending only on $f$. These operations are transitive on $\Res$. After taking one support to another, change the differing signs on the target support and, if their binary index sum is nonzero, also change the sign at that sum, which is outside the support.
+\newpage
+\section{Finite extensions}\label{extension}
+
+Here and below use zero-based vector indices. Order the supports by their normals $1,\ldots,15$ under the bit pairing, then order the negative sign masks by increasing value, with the low bit at the smallest position of the support. All inner products in the verifier use twice the vectors, so are multiplied by four.
+
+\subsection*{Ordinary count}
+
+Fix vertex zero. The program \code{check.cpp} enumerates the 194544 ordered pairs completing it to an orthogonal triple of nonconstant label. Ten triples suffice up to isometry and permutation of the triple. The table gives the last two indices, the number of available extensions by one vertex, and the number of search nodes to exclude an extension by fourteen vertices.
+\begin{center}
+\begin{tabular}{rr@{\qquad}rr}
+\toprule
+Second&Third&Candidates&Nodes\\\midrule
+7&26&658&21612090\\
+7&145&669&32102176\\
+7&901&674&44364724\\
+7&1025&666&37507176\\
+11&22&610&2927304\\
+11&657&621&6204598\\
+133&403&629&9260998\\
+133&449&625&7735000\\
+133&947&634&15422760\\
+133&964&626&11956513\\\bottomrule
+\end{tabular}
+\end{center}
+
+To check coverage use a four-bit cycle, an elementary shear, and changing the signs at positions $4,5,6,7$. A traversal first produces maps $g_i$ taking vertex zero to every vertex $i$. Use a list of stabilizer elements $g_{s(i)}^{-1} s g_i$ for the three generators $s$. For the traversal of triples, also interchange the last two vertices and use
+\[
+        (0,i,j)\longmapsto (0,g_i^{-1}(0),g_i^{-1}(j)).
+\]
+Testing that every required triple is reached removes any need to identify the full symmetry group.
+
+For each triple, the candidates are the members of $\Res$ having nonpositive products with all three. Join two candidates when their product is nonpositive. The clique test on page~\pageref{color} gives no clique of size fourteen in any of these ten graphs. With the lemma this proves the first assertion of Theorem~\ref{cap}.
+\newpage
+\subsection*{Count with two marked positions}
+
+Take positions $1,2$ by a linear index permutation. Allow entry sums $1/2,-1/2,-1$, with weights $1,1,2$ respectively. If there is no member of weight two, the first assertion suffices. Otherwise fix a member of weight two. By isometry we can use vertex 259. Indeed the normal takes value one on both marked positions. An invertible linear change fixing them can take it to normal 3 by choosing the remaining two basis vectors in its kernel. Then adjust the signs as at the end of Section 2. The two marked signs already agree, so neither is changed.
+
+There are 744 remaining candidates with nonpositive product with 259 and permitted entry sum. The program \code{charge.cpp} uses signed permutations fixing the chosen vertex and preserving weights. It checks the images of every member of $\Res$ under each permutation. For a representative $i$, first exclude a completion with weight at least seventeen containing both 259 and $i$, using all currently remaining candidates. Then remove the entire orbit of $i$. By induction the discarded orbits cannot contribute to any counterexample. Here are the representatives in order, with orbit sizes.
+\[
+ \begin{array}{c|rrrrrrrrr}
+ i&9&8&1&40&41&285&301&381&795\\\hline
+ \text{size}&192&192&192&64&64&3&12&1&24
+ \end{array}
+\]
+
+To test a completion, take the candidates with nonpositive product with $i$. Replace each candidate of weight two by two adjacent copies with identical external edges. Then the maximum clique size equals the maximum weight. The test excludes clique size $15-w(i)$, where $w(i)$ is the weight of $i$. Thus the second assertion follows.
+
+\subsection*{Clique test}\label{color}
+
+At each node seek a clique of size $k$ inside the remaining vertex set. Greedily group its vertices into independent sets in the compatibility graph. List the sets in order with colors $1,2,\ldots$. Visit the vertices in reverse list order. In the prefix ending at a vertex of color $c$, a clique has at most $c$ members. If $c<k$, stop the entire node. Otherwise, when including this vertex, seek $k-1$ members among its earlier neighbors. Skip a branch with fewer than $k-1$ such neighbors. A visited vertex suffices at $k=1$. After testing inclusion, remove the vertex and continue. Every possible clique has a last vertex in the list, which proves completeness. These searches use no optimizer or floating-point comparison.
+\newpage
+\section{Consequences on the reciprocal Barnes--Wall grid}
+
+Restore coordinate zero and write
+\[
+  G=\bigcup_c (D_{16}+c/2)
+\]
+for the grid, with $c$ ranging over the affine binary functions of the index and $D_{16}$ the integers with even coordinate sum. This is the reciprocal of Barnes--Wall of minimum length two. Write $S_j$ for the vectors of squared norm $j$ in $G$. Take $P\subset S_2$, $Y\subset S_3$, with separation at least two throughout their union.
+
+\begin{theorem}\label{mixed}
+We have
+\[
+                        16|P|+|Y|\le512
+\]
+under either of the following assumptions.
+\begin{enumerate}
+\item Some orthogonal automorphism of $G$ takes all of $P$ to integral vectors.
+\item No pair involving a member of $P$ has squared distance five.
+\end{enumerate}
+In particular the bound $|Y|\le512$ holds without any additional assumption. In both tests squared distances within $Y$ are restricted only by separation and grid membership.
+\end{theorem}
+
+\begin{proof}
+Each outer point $y$ has one signed unit entry $a$ and eight half signs of odd parity on an affine hyperplane missing that entry \cite[Section 2]{one}. For the group of points with a given $a$, remove that entry. Translate the indices so that its position becomes zero. The resulting residuals are members of $\Res$, with pairwise nonpositive products by separation. Theorem~\ref{cap} gives the capacity sixteen for this group.
+
+An integral root with endpoint $a$ has the form $a+b$ for a perpendicular signed unit vector $b$. It forces $b\cdot y=-1/2$ throughout the group. For $d$ residuals, the squared norm of their sum is at most $2d$ and at least $d^2/4$, giving $d\le8$. Two roots at $a$ force opposite other endpoints by nonpositivity and then the group is empty. Thus the group size is at most $16-8k_a$ with $k_a$ the number of incident integral roots. If all roots are integral, summing over the 32 signed entries proves the result.
+
+Suppose now the second assumption holds. The labels of $P$ span a totally singular binary space $W$ of dimension at most four \cite[Section 3]{one}. The straightening lemma in \cite[Section 3]{halves} therefore settles the case unless $W$ has dimension four and odd projection rank. Use the two blocks of \cite[Sections 3 and 5]{one} for the exceptional case.
+\newpage
+\subsection*{Changes in the projected count}
+
+In each block count the inner points supported there and assign to it the outer points whose projection there has squared norm two. The other projection has squared norm one. The proof in \cite{one} uses the absence of squared distance five within the outer set only to obtain inequalities at a signed axis. Here are all inequalities needed for a new check, with no such exclusion. Restrict a group to the assigned outer points and let $d$ be its size.
+
+\begin{enumerate}
+\item Always use $d\le16-8k_a$, proved above.
+\item Only when $k_a=1$, with the root $a+b$, use
+\[
+        2\left|\left(\sum_{y}(y-a)+4b\right)_j\right|\le 8-d
+\]
+for each coordinate $j$. Indeed the single forced group has a common half sign. Off that entry the squared sum is at most $d(8-d)/4$ and the doubled sum has affine parity pattern. The cases $d=5,6,7$ are checked in \cite[page 6]{one}. That argument uses the shared sign and separation only.
+\item Only when $k_a=0$, take an integral root $p$ of this block with $p\cdot a=0$. Then
+\[
+                d+|\{y:p\cdot y=-1\}|\le16 .
+\]
+In fact $p$ marks two positions different from that of $a$. By changing signs we can use positive signs for both. In residual coordinates these changes can be extended by a linear sign mask taking the prescribed values at the two positions, since they are distinct nonzero indices. By separation and the second assumption, $p\cdot y$ is $1/2,-1/2$ or $-1$. Apply Theorem~\ref{cap}.
+\end{enumerate}
+
+In particular the earlier first moment at $k_a=0$ and the earlier charge against a half root are both omitted. The examples in \code{counter.py} exhibit failures of the respective unrestricted versions for the full group at a signed axis.
+
+The remaining inputs in \cite{one} still hold. A larger projection occurs at most twice by separation. The cross test $4p\cdot y\in\{2,-2,-4,-6\}$ is unchanged for the inner roots. The empty-block argument, the reduction to disjoint pairs, and the rank-four enumeration use these facts and the first capacity above. This gives the same 2086 tests. The new certificates, using 42653 rows, give the bound 256 per block with weight sixteen on each root. The two block bounds prove the result.
+\end{proof}
+\newpage
+\section{Finite estimates and verification}
+
+\begin{cor}
+For any finite $\Site\subset G$ of separation at least two inside a ball of radius $r$, let $E_5$ count its unordered pairs at squared distance five. For the concentric ball of radius $r+\sqrt3$,
+\begin{equation}\label{global}
+  131072|\Site|\ \le\ 512\,|G\cap B_{r+\sqrt3}|+102\,E_5.
+\end{equation}
+\end{cor}
+\begin{proof}
+As in \cite[Section 2]{one}, the weight received by a grid site $u$ is $512\ones_\Site(u)+16|P|+|Y|$ for the two shells about $u$. Each occupied site sends $131072$ units. At a vacant site delete an inner endpoint for every inner pair at squared distance five, then an outer endpoint for each cross pair at that distance. The remaining set satisfies Theorem~\ref{mixed}. No outer pair requires a deletion. Every pair at squared distance five occurs twice as an inner pair and seventy times across the shells \cite[Section 5]{halves}. Its total cost is therefore at most $2\cdot16+70=102$.
+\end{proof}
+
+The sharp density bound $\pi^8/(16\cdot8!)$ follows for arbitrary subsets of $G$ of separation two or more with a vanishing density of such pairs. The earlier finite estimate charged $102 E_5+\min(336 E_5,2 E_7)$. The unrestricted density problem remains open even on the full grid.
+
+\subsection*{Files}
+
+Run \code{bash replay.sh} in \codeDir. The first two programs \code{charge.cpp} and \code{check.cpp} implement the graph searches. The third uses \code{../one/check.cpp} compiled with \code{-DAXIS}. It uses the two coordinate files from that directory and the new local \code{witness.xz}. The record format and integer comparison are as in \cite[pages 9--10]{one}, with the following changes. The first moment rows require one incident root. Types $15+j$ now select integral root $j$ with zero entry on this axis, require no incident root and add one when four times the cross product equals $-4$. The last program checks the examples. These replays need a C++20 compiler, \code{xz} and Python 3.10 or later.
+
+\begingroup\small
+\begin{thebibliography}{9}\raggedright
+\bibitem{one} \emph{One forbidden distance on the reciprocal Barnes--Wall grid}, research draft, \code{../one/one.pdf}.
+\bibitem{halves} \emph{Two forbidden distances on the reciprocal Barnes--Wall grid}, research draft, \code{../halves.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

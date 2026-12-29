@@ -6,6 +6,8 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
 
+**[A maximum of sixteen at a signed axis](sparsegrid/halves/axis/axis.pdf)** · [Hypotheses and checks](sparsegrid/halves/axis/README.md). The mixed count on the reciprocal grid now allows all distances among the outer points. In finite sets, the maximum charge per pair at squared distance five drops from 438 to 102, in units of 131072 per center.
+
 **[One forbidden distance on the reciprocal grid](sparsegrid/halves/one/one.pdf)** · [Hypotheses and checks](sparsegrid/halves/one/README.md). Arbitrary occupancy without periods is sharp when squared distance five is absent, or its pairs have vanishing density. The last exceptional case of the two-distance proof splits into two blocks. Integer certificates resolve all 2086 tests.
 
 **[Paying for mixed shell excess](sparsegrid/transfer/transfer.pdf)** · [Hypotheses and checks](sparsegrid/transfer/README.md). Each pair at squared distance five counts twice as an inner pair and seventy times across the inner and outer shells. This gives a sharp bound on the reciprocal grid under a local coset condition.

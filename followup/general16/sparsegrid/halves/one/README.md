@@ -4,6 +4,8 @@
 
 **Theorem.** Unit balls with centers on the reciprocal of the minimum-length-two Barnes–Wall lattice have upper number density at most $1/16$ if no two centers are at squared distance five. There is no periodicity assumption. Barnes–Wall itself attains the bound. The [earlier result](../README.md) also excluded squared distance seven in certain neighborhoods. The present theorem allows it everywhere. The full reciprocal grid without this last exclusion at five is open here, as is the unrestricted packing problem.
 
+The [new signed axis count](../axis/README.md) removes the restriction on distances among the outer points. It reduces the maximum charge in the finite version below to 102. Both verifications remain available.
+
 * [Page 2](one.pdf#page=2) gives the finite-window version with a price of 438 per pair at squared distance five, in units of 131072 per site. In particular a vanishing density of such pairs suffices.
 * [Pages 3–4](one.pdf#page=3) put the last exceptional family in two blocks of eight coordinates. Assign each outer point to the block where its squared projection norm is two. In each block the count of these outer points plus sixteen per inner point is at most 256. The other projection has unit length, limiting multiplicity to two.
 * [Pages 5–7](one.pdf#page=5) bound both the signed first moments and a count of negative products using the same loss in a capacity inequality. The [preliminary four-root calculation](../rank4/notes.md) suggested these extra rows. That certificate is superseded and is independent of this replay.

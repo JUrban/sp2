@@ -92,7 +92,8 @@ def main(m, order):
     gamma = -8 * (c0 - arb(4320) / 6144) / 4320
     base = gamma / 8 - arb(1) / 3072
     print("contact lower before costs", base, "slope", gamma)
-    require(base > arb(140) / 10**6, gamma > arb(37) / 10000)
+    require(base > arb(140) / 10**6, base)
+    require(gamma > arb(37) / 10000, gamma)
     print("PASS")
 
 

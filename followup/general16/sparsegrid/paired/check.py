@@ -7,7 +7,6 @@ from operator import xor
 
 FULL = 65535
 WT = int.bit_count
-M = 1 << 14
 TARGET = 1 << 20
 N = 1 << 27
 DIRECTIONS = [a for a in range(16) if a not in (0, 1, 2, 4, 8)]
@@ -42,10 +41,10 @@ def size(s, b):
     return WT(s) + 4 * WT(b)
 
 
-def physical(perms):
+def physical(perms, file, M, loss):
     entries = []
     seen = set()
-    for line in open("weights.txt", encoding="ascii"):
+    for line in open(file, encoding="ascii"):
         s, b, a, c, d = map(int, line.split())
         assert s & b == 0 and hamming(s)
         o = orbit((s, b), perms)
@@ -62,7 +61,7 @@ def physical(perms):
         if s == 0 and b in (0, FULL):
             assert d == M // 2
             if not b:
-                assert a == M - 4
+                assert a == M - loss
         entries.append((o, (a, c, d)))
     assert {(0, 0), (0, FULL)} <= seen
     scale = lcm(*(len(o) for o, v in entries))
@@ -71,7 +70,7 @@ def physical(perms):
     return entries, scale
 
 
-def fourier(entries, scale, perms):
+def fourier(entries, scale, perms, M, kappa2):
     C = [s for s in range(FULL + 1) if hamming(s)]
     assert len(C) == 2048
     # Codeword is uniquely determined by the eleven positions off 0,1,2,4,8.
@@ -111,11 +110,15 @@ def fourier(entries, scale, perms):
                         v[j] = a + b
                         v[j + h] = a - b
                 h *= 2
+        offset = 0 if hamming(k) else scale * kappa2 // 2
         for u, (a, b, c) in enumerate(zip(*tab)):
             if u == k == 0:
                 a -= scale * M * (N // TARGET)
                 b -= scale * M * (N // TARGET)
                 c -= scale * M * (N // TARGET)
+            a -= offset
+            b -= offset
+            c -= offset
             counts["characters"] += len(ko)
             counts["tested"] += 1
             assert a > 0
@@ -145,5 +148,7 @@ if __name__ == "__main__":
         linear([(2 * i) % 16 + (i >> 3) for i in range(16)]),
         linear([i ^ (i & 1) * 2 for i in range(16)]),
     ]
-    table, factor = physical(perms)
-    fourier(table, factor, perms)
+    for file, M, loss, kappa2 in [("weights.txt", 16384, 4, 1), ("affine.txt", 32768, 0, 8)]:
+        print(file)
+        table, factor = physical(perms, file, M, loss)
+        fourier(table, factor, perms, M, kappa2)

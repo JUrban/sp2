@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Stability on the even part of the reciprocal grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}GRID STABILITY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\pa}{\emph{A modular Fourier bound in dimension 16}}
+\newcommand{\pb}{\emph{Packing on the reciprocal Barnes--Wall grid with doubled Barnes--Wall periods}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\signs}{\mathcal S}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Stability on the even part of the reciprocal grid}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+\begin{abstract}
+Let $L$ be the Barnes--Wall lattice in dimension sixteen with minimum length two. Take the 136 classes of $L$ in its dual with even squared norms. We give a sharp bound for packings on their union without any periodicity assumption. There is a local stability term, and all periodic equality cases have even squared distances. The main step works on the full dual under a condition on correlations between classes. The proof uses two Fourier inequalities, one on the average over translations by $2L$ and the other on the part left over. We also show that every periodic equality pattern with even squared distances generates a lattice containing a copy of $L$.
+\end{abstract}
+
+\section{The geometric result}
+
+Put $G=L^*$ and $\E=\{x\in G:|x|^2\in2\Z\}$. By a packing we mean its center set, of minimum separation at least two. Let $\rr$ be the references, namely all periodic packings of number density $1/16$ having even squared distances. These are classified in \pa, Theorem 4, up to isometry. For a packing $X$ put
+\[
+ d_X(w)=\min(1,\dist(w,X)),\qquad
+ b_X(z)=\min_{Y\in\rr}\sup_{w\in B_{20}(z)} |d_X(w)-d_Y(w)|.
+\]
+We allow any translate of the reference. Write $B_R(z)$ for an open ball, omitting the center at zero.
+\begin{theorem}\label{main}
+There are constants $\kappa,C>0$ such that for every packing $X\subset\E$, every ball $B$ of radius $R\ge1$ satisfies
+\[
+   16\#(X\cap B)+\kappa\int_B b_X(z)\,dz\ \le\ \vol(B)+C R^{15}.
+\]
+In fact one can replace $b_X$ by the indicator that no reference agrees exactly on the ball of radius 21. If $X$ is periodic and has number density $1/16$, it belongs to $\rr$ and has periods $2L$.
+\end{theorem}
+
+Thus the unit balls have upper density at most $\pi^8/(16\cdot8!)$, attained on $L$. A set in $\E$ may have odd squared distances. Any subset of the full dual $G$ can be split according to its labels in $G/L$. The missing 120 labels are outside the scope of this theorem. The full grid problem remains open.
+\newpage
+\section{Grid facts and Fourier inputs}
+
+We use the following description from Sections 1--3 of \pb. In coordinates indexed by $\F_2^4$ let $A$ be the 32 binary words of affine functions. With $D_n$ the integer vectors of even sum, one model is
+\[
+ G=D_{16}+\tfrac12 A,\qquad
+ L=H\cup(h+H),\qquad h=(1/2,\ldots,1/2),
+\]
+where $H$ consists of the members of $D_{16}$ whose odd positions add to zero in $\F_2^4$. Then $L$ is isometric to $\sqrt2 G$, the usual Barnes--Wall model. The two lattices have covolumes $1/16$ for $G$ and 16 for $L$. We have $2G\subset L\subset G$. All squared norms in $G$ are integers, with parity constant on each of the 256 classes modulo $L$. The zero class has minimum nonzero squared norm four. The 135 other even classes each have 32 vectors of squared norm two, in 16 orthogonal opposite pairs. Indeed the sum and difference of two of them belong to $L$, giving orthogonality for different lines. We call such a set of 32 vectors a frame. The 120 odd classes have no vectors shorter than $\sqrt3$. We give the specific Fourier facts from the previous papers to make the dependencies precise.
+
+\paragraph{Finite test.}
+Let $\signs_j=\{z\in G:|z|^2=j\}$ and also denote its image in $\A=G/2L$ by $\signs_j$, for $j=2,3$. Projection is injective on their union since $2L$ has minimum length four. Let $\Om$ be the odd classes in $\A$. Section 2 of \pb\ proves that
+\[
+       f=\ones_{\{0\}}+\frac1{32}\ones_{\signs_2}
+            +\frac1{256}\ones_{\signs_3}-\frac1{65536}\ones_{\Om}
+\]
+has nonnegative Fourier transform with $\widehat f(0)=256$ on this group of order $2^{24}$. In particular for any real $u$ on $\A$,
+\begin{equation}\label{torus}
+  \sum_{x,y\in\A}u(x)u(y) f(x-y)\ge \frac1{65536}
+                     \left(\sum_{x\in\A}u(x)\right)^2 .
+\end{equation}
+
+\paragraph{Euclidean test.}
+Use the real radial Schwartz function $k$ of \pa, Theorem 3, normalized by $k(0)=1$. Its Fourier transform with phase $-2\pi i x\cdot \xi$ has value 16 at zero and is positive except at squared radii $2,3,\ldots$, where it vanishes. On even squared norms the function $k$ itself satisfies
+\[
+                 k(x)=\ones_{\{0\}}(x)+\tfrac1{32}\ones_{\{|x|^2=2\}} .
+\]
+In particular its periodization by any full-rank lattice gives a positive semidefinite kernel, by Poisson summation.
+\newpage
+\section{Separating the mean and the fluctuations}\label{fluct}
+
+Consider a periodic packing in $G$. Choose a full lattice of periods $P\subset 2L$, possible by intersecting the periods with $2L$. Let $q=[2L:P]$ and let $a$ be the indicator of the packing on $G/P$. Write $m=\sum a$ and let $J$ count ordered pairs of occupied classes there with odd squared difference. Define
+\[
+ u(x)=\frac1q\sum_{t\in2L/P}a(x+t),\qquad v=a-u,\qquad
+ C_v(h)=\sum_{x\in G/P}v(x)v(x+h)\quad(h\in G).
+\]
+In particular $u$ descends to $\A$, and $v$ sums to zero over each fiber.
+\begin{prop}\label{combine}
+For every such packing one has
+\begin{equation}\label{ineq}
+ \frac{m^2+J}{65536q}\ \le\ m+
+ \sum_{\substack{h\in G\\ |h|^2\ {\rm odd}}}
+ \left(k(h)-\frac{\ones_{\signs_3}(h)}{256}\right) C_v(h) .
+\end{equation}
+Here $\signs_3$ denotes the actual shell in $G$. If all the correlations in this sum vanish, the number density is at most $1/16$, and equality implies that the packing belongs to $\rr$ with periods $2L$.
+\end{prop}
+\begin{proof}
+Set $F=\ones_{\{0\}}+\ones_{\signs_2}/32+\ones_{\signs_3}/256$ on $G$. Define $C_a,C_u$ in the same way as $C_v$. The mixed correlations vanish by averaging, hence $C_a=C_u+C_v$. Separation gives $\sum_{h\in G}F(h)C_a(h)=m$.
+
+Apply~\eqref{torus} to $u$ on $\A$ and multiply by $q$. Since $\sum_\A u=m/q$ and the odd count for $u$ on $\A$ is $J/q^2$, we obtain
+\[
+ \sum_{h\in G}F(h)C_u(h)\ \ge\ (m^2+J)/(65536q).
+\]
+By the Euclidean test $\sum_{h\in G}k(h)C_v(h)\ge0$. This sum converges absolutely and uses the periodization by $P$. The difference $F-k$ vanishes for even squared norms. Adding the two estimates proves~\eqref{ineq}.
+
+When the correlations vanish as stated we get $m\le65536q$ and $J=0$ at equality. The volume of a period cell is $16\cdot65536q$. At equality $\sum_{h\in G} k(h)C_a(h)=m$, entirely accounted for by the constant term $16m^2/\cov(P)$ in Poisson summation. Thus each nonzero Fourier sum of the packing at $\xi\in P^*$ requires $|\xi|^2$ integral. The same holds at $\xi+w$ for every $w\in L$, since the sites are in $G$. Therefore $2\xi\cdot w$ is integral. Fourier inversion gives all periods $2L$.
+\end{proof}
+\newpage
+\section{Two frames from classes of odd difference}\label{frames}
+
+For each nonzero even label $s\in G/L$ let $V_s$ be its frame and let $K_s$ be the integer span of $2V_s$. Thus $K_s\subset L$. For a label $s$ write $X_s$ for the part of $X$ in that class.
+\begin{lemma}\label{two}
+We have $4L\subset K_s$. If $s,t$ are even and $s-t$ is odd, then
+\[
+                        2L\subset K_s+K_t .
+\]
+\end{lemma}
+\begin{proof}
+Both labels in the second assertion must be nonzero. Use the basis $v_1,\ldots,v_{16}$ given by representatives of the lines of $V_s$. Its Gram matrix is $2I$. In these coordinates $L$ lies in $\tfrac12\Z^{16}$ by duality, proving the first assertion. Moreover $L$ contains $D_{16}$ in these coordinates since $v_i\pm v_j\in L$ for $i\ne j$. The index of this copy of $D_{16}$ in $L$ is $2(\sqrt2)^{16}/16=32$.
+
+Each $w\in V_t$ has products with the $v_i$ in $\Z+1/2$ by the parity of the difference. Their squared sum is $2|w|^2=4$, so each product is $\pm1/2$. Thus $w$ has coordinates $\pm1/4$. Fix $w_0\in V_t$. The 32 differences $w-w_0$ all belong to $L$, and represent distinct cosets of this $D_{16}$. Indeed the difference of distinct $w$'s has a nonintegral coordinate. Therefore $V_s\cup V_t$ generates a group containing $L$, as required.
+\end{proof}
+
+\begin{cor}\label{class}
+Suppose $X\subset\E$ is periodic and each $X_s$ for $s\ne0$ has periods $K_s$. Then $m^2+J\le65536qm$ in the notation of \Sec{fluct}.
+\end{cor}
+\begin{proof}
+For odd $|h|^2$ split $C_v(h)$ according to the label $s$ of $x$ and $t$ of $x+h$. Both must be even to contribute, hence nonzero. The restriction of the fluctuation $v$ to label $s$, extended by zero, is invariant under $K_s$ because the averaging operator commutes with translations. The same holds for $t$ with $K_t$. Consequently their correlation as a function of the shift is invariant under $K_s+K_t$. By \Lem{two} averaging the shift over $2L/P$ leaves this value unchanged. But the average is zero since both restrictions sum to zero over each fiber. This proves the hypothesis of Proposition~\ref{combine}.
+\end{proof}
+\newpage
+\section{Local accounting and stability}
+
+For $X\subset\E$ a packing and $y\in L$ put
+\[
+  w_X(y)=\ones_X(y)+\frac1{32}\#\{x\in X:|x-y|^2=2\}.
+\]
+Each $x$ sends exactly one unit of weight in total. This uses the frame count at nonzero labels. At each $y$ at most one unit is received. In fact if $y$ is occupied this is clear. Otherwise the neighbor vectors normalized to unit length have nonpositive mutual products. For their Gram matrix $B$ of order $l$,
+\[
+   l^2/16\le\Tr(B^2)\le l-\sum_{i\ne j}B_{ij}\le 2l .
+\]
+In case $l=32$ the entries off the diagonal are zero or $-1$ and the vectors form 16 opposite pairs, by the dimension bound on orthogonal lines.
+
+\begin{lemma}\label{full}
+If $w_X(y)=1$ everywhere on $L$, then $X$ is in $\rr$ with periods $2L$.
+\end{lemma}
+\begin{proof}
+For $x\in X_s$ and $v\in V_s$ the point $y=x-v\in L$ is vacant, so $x-2v$ must be occupied by the opposite-pair condition. Hence $X_s$ has periods $K_s$. By \Lem{two} all nonzero classes have periods $4L$. The equation $w_X=1$ now determines membership on $L$ with the same periods. Counting weight modulo $4L$ gives density $1/16$. Apply Corollary~\ref{class} and Proposition~\ref{combine}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At periodic equality all sites of $L$ must receive one unit by counting over common periods. This proves the last assertion. For arbitrary $X$, there is a constant $a$ such that if no reference agrees on $B_{21}(z)$, some $y\in L\cap B_a(z)$ has $w_X(y)<1$. Otherwise translate by members of $L$ to put the centers in a bounded region. Take a sequence with $a$ tending to infinity and a subsequence stabilizing on every bounded set of the discrete grid. The limit has full weight everywhere. By \Lem{full} the limit itself is a reference, a contradiction.
+
+For a ball $B$ of radius $R$, let $j$ be the number of deficient $y$ in the concentric ball $B'$ of radius $R+a+2$. Then $\int_B b_X\le j\vol(B_a)$ even with the indicated replacement by an indicator. Each deficient $y$ loses at least $1/32$. All weight from $X\cap B$ reaches $B'$, giving
+\[
+ \#(X\cap B)+j/32\le \#(L\cap B')\le \vol(B)/16+O(R^{15})
+\]
+by boundedness of the cells of $L$. This proves the result.
+\end{proof}
+\newpage
+\section{Finding a Barnes--Wall lattice in a reference span}\label{span}
+
+Here is a useful link to the geometric theorem. It avoids any enumeration of perfect codes. It does not impose a period condition on the lattice being constructed.
+
+\begin{prop}\label{contain}
+If $Y\in\rr$ contains zero, then its integer span contains a rotated or reflected copy of $L$. Consequently, after alignment, every point at even squared distance from every site of $Y$ belongs to $\E$.
+\end{prop}
+\begin{proof}
+By the classification in \pa, Theorem 4, we can assume $Y\subset U$ with periods $2U$, where $U$ is $D_{16}^+$ or $E_8\oplus E_8$. Here $D_j^+=D_j\cup((1/2,\ldots,1/2)+D_j)$ and $E_8=D_8^+$. These two choices of $U$ are even unimodular.
+
+In the first case the integer part of $Y$ consists of all integer lifts of 2048 even words forming a binary code $B$ of minimum distance four through zero. The half-integer part contains some $h+u$ with $u\in D_{16}$. The orthogonal complement $B^\perp$ consists of the constants and words of weight eight. Indeed every odd word has exactly one code neighbor by disjointness and counting. Thus the adjacency operator of the binary cube sends $\ones_B$ to the indicator of odd words, which has Fourier support at the constants. Its eigenvalue at a character indexed by a word of weight $j$ is $16-2j$, and the Fourier coefficient of $\ones_B$ is nonzero on $B^\perp$.
+
+Complete the all-ones word to a basis of $B^\perp$ using $k$ further rows. Every nontrivial combination of these $k$ rows is balanced. Thus all $2^k$ columns in $\F_2^k$ occur equally often, by Fourier inversion. In particular $k\le4$ and we may subdivide each fiber to label the coordinates bijectively by $\F_2^4$ with those $k$ bits first. Now $B^\perp\subset A$ in the notation of Section 2. Hence $A^\perp\subset\operatorname{span} B$, and all lifts in $H$ belong to the integer span of $Y$ since it contains $2\Z^{16}$. Together with $h+u$ this gives a copy of $L$ by changing signs of the coordinates where $u$ is odd.
+
+In the second case write $V=E_8/2E_8$ with the nondegenerate pairing induced by the inner product and the quadratic form $Q(x)=|x|^2/2\bmod2$. Let $W$ be the orthogonal complement of the image of $Y$ modulo $2U$ in $V\oplus V$. For $t\in W$ nonzero, every representative $w$ has $|w|^2\ge8$. Indeed at $w/2$ the Fourier sum on $Y$ is the full number of occupied classes. As in Proposition~\ref{combine}, equality for the Euclidean test requires the transform to vanish there.
+\newpage
+\subsection*{Extending the subspace in the two factors}
+
+Each nonzero member of $V$ has a representative of squared norm two or four. To see this, there are $4\binom82+128=240$ roots of $E_8$, giving 120 distinct classes since only opposite roots can differ by a nonzero vector in $2E_8$. All have $Q=1$. The number of vectors of squared norm four is
+\[
+           16+16\binom84+8\cdot128=2160,
+\]
+from a single two, four ones or a single coordinate of absolute value $3/2$ with seven of absolute value $1/2$, allowing signs. These represent nonzero classes with $Q=0$. Within a class their mutual distances are at least $\sqrt8$, so there are at most 16 by the Gram argument of Section 5 in dimension eight. They require at least 135 classes. Together with zero and the 120 root classes this exhausts $V$.
+
+It follows that each nonzero member of $W$ projects to a nonzero singular vector in each factor. Both projections are thus injective, their images totally singular. Each image extends to a totally singular four-space. Indeed $\sum_{x\in V}(-1)^{Q(x)}=16$ by the count. Given a totally singular $T$ of dimension less than four, summing over cosets of $T$ cancels all contributions outside $T^\perp$. The sum over $T^\perp$ thus exceeds $|T|$, so a singular vector outside $T$ can be adjoined.
+
+Extend the isomorphism between the two images defined by $W$ to an isomorphism between the two four-spaces, by completing bases. Denote its graph by $W'$. The inverse image
+\[
+                  L'=\{z\in U:z\bmod 2U\in(W')^\perp\}
+\]
+is an even lattice of covolume 16 in the integer span of $Y$, since $W\subset W'$ and $Y$ contains $2U$. No root of $U$ is in $L'$. A root is supported in just one factor and is nonsingular there, whereas the orthogonal complement of the corresponding four-space in $V$ is that four-space itself.
+
+We finish by identifying this lattice. The following argument applies to \emph{any} even lattice of covolume 16 without roots in dimension sixteen. It uses only the Fourier input of Section 2 and elementary Euclidean geometry. In particular it uses no optimality claim about unrestricted lattices.
+\newpage
+\subsection*{The rootless lattice}
+
+For $L'$ as just described, periodize $k$ on $L'$. The value at zero is one and the constant term is one, so by positivity the periodization is identically one. Thus $G'=(L')^*$ has integral squared norms with every nonzero squared norm at least two. By polarization $2G'\subset L'$. On $G'/L'$ the parity of the squared norm is a binary quadratic form on eight dimensions. It has a nonzero singular vector. Indeed if all nonzero vectors had value one, any two distinct nonzero vectors would pair to one in the associated bilinear form, contradicting additivity on three independent vectors.
+
+Evaluate the constant periodization on a representative of this class. All squared norms in the class are even, and zero does not occur. Hence there are 32 vectors of squared norm two. The sums and differences of distinct nonopposite vectors have squared norm at least four, so these form a frame. Take one of each opposite pair as the basis as in \Lem{two}. In these coordinates
+\[
+                D_{16}\subset L'\subset\tfrac12\Z^{16}.
+\]
+There are no odd-sum integer members, since subtracting a member of $D_{16}$ would then give a root. Thus reducing the doubled coordinates modulo two gives a binary linear code of size 32 by the index calculation in \Lem{two}.
+
+The code has weights divisible by four by evenness in the original metric. A word of weight four would give a root by lifting to entries $0,\pm1/2$. Either parity of the integer correction is possible by choosing one sign, and all lifts in the required parity are available. Thus the minimum weight is at least eight. Sending each word $c$ to the vector $((-1)^{c_i})_{i=1}^{16}$ gives 32 vectors with nonpositive mutual products. They are an orthoplex by Section 5. Thus the code contains the all-ones vector and every nonconstant word has weight eight. As in the first case, labeling by four independent rows modulo the constants identifies the code with $A$.
+
+For a word $c$ use representatives $0,1$ in the expression $c/2+z\in L'$ with $z$ integral. The parity of the sum of $z$ is a linear function of $c$ since the overlap of any two words is even by divisibility of the weights by four. Any linear function on $A$ is the product modulo two with some binary vector, so changing signs in those positions makes all these parities zero. Restoring the physical scale now gives $\sqrt2 G$, as required.
+
+Finally a point at even squared distance from every site of $Y$ has even squared norm and pairs integrally with $Y$ by polarization. In particular it pairs integrally with the copy of $L$. This proves Proposition~\ref{contain}.
+\end{proof}
+\end{document}

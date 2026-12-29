@@ -1,0 +1,542 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Local averaging and two arrays of parallel lines in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}LOCAL AVERAGING}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RM}{\mathcal R}
+\newcommand{\VV}{\mathbb F_2^4}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\wtc}{\operatorname{wt}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\err}{\operatorname{err}}
+\begin{document}
+\noindent{\sffamily\color{ink}\huge\bfseries Local averaging and two arrays\\[2pt]
+of parallel lines in dimension sixteen\par}
+\vspace{2mm}
+{\sffamily\color{leaf}ALLOWING DIFFERENT MODEL SETS IN DIFFERENT BALLS}
+\medskip
+
+A packing here is a set of points of mutual distance at least
+two. We prove a sharp bound for packings in $\R^{16}$ tested
+only in large balls of a fixed size. Within each ball the model
+can consist of two arrays of lines, the copies chosen independently
+and without any requirement on how the lines are occupied.
+
+\begin{theorem}\label{main}
+There are constants $T<\infty$ and $\eps>0$ with the following
+property. In each ball of radius $T$ suppose that all centers
+of a packing $P$ are within $\eps$ of the union of two isometric
+copies of
+\[
+                        \Z^{15}\times\R.
+\]
+There are no restrictions on the relative position or orientation
+of the copies. All choices can change with the ball.
+Then the upper number density is at most $1/16$, and hence
+the upper packing density at most $\pi^8/(16\cdot8!)$.
+Barnes--Wall attains equality. Every periodic packing attaining
+equality has even squared distances.
+\end{theorem}
+
+Write $B$ for Barnes--Wall of minimum two. In the next result
+$\cU(H)=\{z:\dist(z,H)\ge2\}$ denotes the deepest holes of
+an index-two sublattice $H\subset B$.
+\begin{theorem}\label{other}
+In any of the test balls one may substitute either of the
+following conditions.
+\begin{enumerate}
+\item All centers in the ball are within $\eps$ of an isometric
+copy of $H\cup\cU(H)$, with arbitrary vacancies.
+\item For some isometric copy of $H$, every site of the copy
+in the ball has a packing center within $\eps$. All further
+centers are unrestricted.
+\end{enumerate}
+Each such choice, including the sublattice itself, is local
+to the ball.
+\end{theorem}
+
+There is also a finite-volume bound with stability and an allowance
+for balls failing all the tests. The tolerances here are existential.
+For a fixed $H$ throughout space and the second condition the
+earlier paper \cite{half} gives the explicit tolerance $1/500$.
+
+\paragraph{Strategy.}
+A sharp count inside a box implies a density bound when one
+system of boxes works globally. Changing the system from ball
+to ball raises a boundary problem. We construct a single positive
+radial weight dominated by all the counting arguments in the
+sense of Theorem~\ref{common} below. At exact saturation sliding a
+box through a single line array forces synchronization of heights.
+The second array must then occupy half-integer holes of the first.
+\newpage
+\section{Saturation on one array}
+Call a subset $C\subset\F_2^{16}$ of size $2048$ and minimum
+Hamming distance four an extended perfect code. Its lift means
+$C+2\Z^{16}$.
+\begin{lemma}\label{binary}
+A binary code of length fifteen and distance at least four
+has size at most $1024$. At equality all its words have the same
+weight parity and each coordinate is balanced.
+\end{lemma}
+\begin{proof}
+Use a function $a$ of Hamming weight on $\F_2^{15}$. In order
+of weights zero through fifteen take
+\[
+ (17920,3577,2816,761,0,-7,0,-7,0,-7,0,-7,0,-7,-1792,-1799).
+\]
+Its sums against the binary characters, divided by $8192$, in
+order of character weight are
+\[
+       (70,63,36,25,10,6,0,0,0,1,4,3,6,0,0,0).
+\]
+This follows by applying to the first list the coefficients of
+$(1-z)^j(1+z)^{15-j}$ for each $j=0,\ldots,15$.
+On a code of size $m$ the sum of $a$ on ordered differences
+is between $70\cdot8192\,m^2/2^{15}$ and $17920\,m$ by
+character orthogonality and the sign off the diagonal.
+At equality odd distances cannot occur, and every weight-one
+character sums to zero.
+\end{proof}
+
+We will use the following equality fact on the integer lattice.
+A packing in $\Z^{16}$ with exactly $2048$ points in every cube
+$z+\{0,1\}^{16}$, $z\in\Z^{16}$, is the lift of an extended
+perfect code. The same holds for a periodic packing in
+$\Z^{16}$ of density $1/32$. Indeed every such cube holds at most
+$2048$ points by puncturing a coordinate, since the radius-one
+balls of the punctured words are disjoint. At periodic equality
+every cube is full by averaging.
+
+In each full cube every set of the following form lying in it
+contains exactly one point,
+\[
+   w+\{0,a\}+\big(\{0\}\cup\{b_j:j\ne\mathrm{axis}(a)\}\big),
+\]
+where $a$ is a signed coordinate unit and the $b_j$ are signed
+units on each other axis. It has diameter $\sqrt3$ and size $32$,
+and averaging over the binary translations of this set in the
+cube gives one. Reversing $b_j$ across a coordinate plane and
+subtracting the two counts gives, for the occupancy $f$,
+\[
+        f(x)+f(x+a)=f(x+2e_j)+f(x+2e_j+a)
+\]
+for every $x$ and $a$ on a different axis. At $f(x)=1$, this
+forces $f(x+2e_j)=1$, since otherwise two different axes for
+$a$ give points too close. The reverse implication follows
+by reflection. Thus all $2e_j$ are periods as claimed.
+
+All the words of an extended perfect code have the same parity.
+Puncture as above. The disjoint balls now fill the cube of dimension
+fifteen. Their adjacency graph is connected, and adjacent balls
+have centers at distance three. The corresponding unpunctured words
+have distance four, proving the assertion.
+\newpage
+\begin{lemma}\label{line}
+Let $X$ be a packing in $\Z^{15}\times\R$. Every half-open
+translate of $[0,2)^{15}\times[0,1)$ contains at most $1024$
+points. If almost every translate has $1024$ points then $X$ is
+a translate of the lift of an extended perfect code.
+\end{lemma}
+\begin{proof}
+The first fifteen coordinates form a binary cube in this box,
+and the height differences are less than one. The projected
+points are distinct and have Hamming distance at least four.
+Apply Lemma~\ref{binary}.
+
+Fix any horizontal binary cube. It occurs on a positive-measure
+set of horizontal translations, so at saturation almost every
+strip $[h,h+1)$ on it has $1024$ points. At any occupied height
+$h$, moving the lower boundary through $h$ removes some points and
+adds equally many at height $h+1$. This follows by comparing
+small generic shifts on both sides, since the list of heights
+is locally finite. In fact \emph{all} the old points leave.
+If some remain, the parity of the projected code is unchanged.
+Every entering point differs from each departing one in at
+least three coordinates, by separation and the unit height
+difference. With unchanged parity this requires four, so adding
+an entering point to the old code contradicts its maximal size.
+Thus the whole strip is replaced at once. The same argument
+applies downwards. Heights in this cube form a translate of
+$\Z$, with $1024$ points at each height.
+
+Two neighboring horizontal cubes share points, by coordinate
+balance on either side. Hence the height translates agree
+throughout. After a common vertical translation $X$ lies in
+$\Z^{16}$ with $2048$ points in every binary cube. Apply the
+preceding argument.
+\end{proof}
+
+\begin{lemma}\label{holes}
+Let $X$ be the lift of any extended perfect code.
+The points at distance at least two from $X$ are exactly
+$\Z^{16}+\ones/2$. More precisely, with $r_i$ the coordinate
+distances of $z$ to integers,
+\begin{equation}\label{cover}
+  \dist(z,X)^2\le 4-\sum_i d_i(3/5-d_i),\qquad d_i=1/2-r_i.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Round to nearest integers. Toggling a bit of their parity word
+$w$ costs $1-2r_i$ in squared distance. Every word of parity
+opposite to the code has exactly one codeword at distance one,
+by puncturing and using the parity and the perfect covering.
+If $w$ has the code parity but is outside the code, each of its
+sixteen one-bit neighbors thus gives a correcting pair, and
+these pairs partition the coordinates. The mean cost is
+$\tfrac18\sum(1-2r_i)$.
+
+If $w$ has the opposite parity, let it differ from a codeword
+in position $j$. For any fixed codeword, its sets of four changes
+leading to other codewords cover every triple exactly once.
+Indeed after three changes there is a unique one-bit correction,
+which must be at a fourth position. Thus the four-sets
+containing $j$ leave $35$ correcting triples for $w$, using each
+position other than $j$ seven times.
+\newpage
+The mean cost is at most $\tfrac15\sum(1-2r_i)$. This bound
+on the least correction holds in all cases. Add $\sum r_i^2$ and
+substitute $r_i=1/2-d_i$ to prove~\eqref{cover}.
+Every half-integer point has distance at least two from the
+whole integer grid.
+\end{proof}
+
+\begin{cor}\label{fixed}
+Suppose every site of the lift of an extended perfect code in
+dimension sixteen is within $1/80$ of a center. Then the packing
+has upper number density at most $1/16$, with arbitrary further
+sites. No linearity assumption on the code is needed.
+\end{cor}
+\begin{proof}
+After uniquely matching those sites, each remaining center
+has distance at least $2-1/80$ from the lift.
+By~\eqref{cover} the sum of $d_i(3/5-d_i)$ is at most
+$4-(2-1/80)^2<1/20$. Since $0\le d_i\le1/2$ each $d_i<1/10$.
+It follows that $\sum_i d_i<1/10$, so the center is within
+$1/10$ of the half-integer grid. Round these centers onto that grid.
+Separation is preserved because $2-2/10>\sqrt3$.
+Counting in integer cubes as on page 2 bounds their upper number
+density by $1/32$, and the prescribed sites contribute $1/32$.
+\end{proof}
+
+\section{A common positive weight}
+Write $\mu_X$ for counting measure. We give a rule in arbitrary
+dimension $n$ to combine upper bounds of the form
+$\mu_X*\nu\le \rho\,dx$ obtained from different convolutions.
+The inequality is between measures. Norms of measures below
+are total variation.
+\begin{theorem}\label{common}
+Fix $A\ge1$. There is a strictly positive radial function $G$
+of integral one on $\R^n$, with bounded derivatives through order
+one decaying as $O((1+|x|)^{-n-4})$, with the following property.
+For every finite real signed measure $\nu$ of mass one, supported
+in the radius-$A$ ball and of norm at most $A$, there is a strictly
+positive continuous $G_\nu$ of integral one with the same decay and
+\[
+                        G=\nu*G_\nu.
+\]
+Thus, for any separated set $X$ with $\mu_X*\nu\le \rho\, dx$,
+\begin{equation}\label{cap}
+                 (G*\mu_X)(z)\le \rho \qquad(z\in\R^n).
+\end{equation}
+Equality even at one point implies $\mu_X*\nu=\rho\,dx$.
+\end{theorem}
+\begin{proof}
+Choose an even, real, radial smooth compactly supported nonzero
+function in frequency space, and let $\chi$ be the squared modulus
+of its inverse Fourier transform, normalized to integral one.
+Thus $\chi$ is nonnegative Schwartz with smooth compactly
+supported Fourier transform. Use
+$U(x)=c(1+|x|^2)^{-(n+4)/2}$ of integral one.
+For a large fixed $L$ write $\nu_L$ for the image of $\nu$
+under division by $L$. On and near the support of $\widehat\chi$
+we have $\widehat\nu_L=1+O_A(L^{-1})$ in each fixed smooth norm,
+by the mass, support and variation bounds.
+\newpage
+Hence $\widehat\chi/\widehat\nu_L$, extended by zero, is
+the transform of a real Schwartz function $\chi_\nu$ of mass one
+with $\chi_\nu-\chi=O_A(L^{-1})$ in each fixed Schwartz seminorm.
+Now $U*\chi\ge c_0 U$ for some $c_0>0$, by integrating over
+a fixed ball. Also
+\[
+             |U*(\chi_\nu-\chi)|\le C_A L^{-1} U
+\]
+since $U(x-y)\le C(1+|y|)^{n+4}U(x)$. The same convolution estimate
+applies to first derivatives. Thus $U*\chi_\nu$ is positive
+for $L$ sufficiently large, uniformly in $\nu$. Take $G$ and
+$G_\nu$ to be $U*\chi$ and $U*\chi_\nu$ respectively dilated by
+$L$ preserving integrals. The factorization follows by Fourier
+transformation. For~\eqref{cap} convolve the nonnegative defect
+measure with $G_\nu$. All convolutions converge absolutely
+by separation and decay, and strict positivity gives the equality
+assertion.
+\end{proof}
+
+\subsection{The global configurations to be used in the limit}
+In dimension sixteen let $\cM$ consist of packings of any of the
+following forms, allowing arbitrary isometric copies.
+\begin{enumerate}
+\item Subsets of two line arrays as in Theorem~\ref{main}. Split
+an overlap arbitrarily between the two arrays.
+\item Subsets of $B+\Z v$ for $v\in B^*$ of square two.
+\end{enumerate}
+These include all subsets of $H\cup\cU(H)$ in Theorem~\ref{other}.
+Indeed for the $135$ exceptional sublattices use two integer grids
+with the second shifted by $\ones/2$. For the $2160$ use the
+second case. For the other $63240$ the union is $B$.
+
+\begin{lemma}\label{exact}
+One radial $G$ as in Theorem~\ref{common} gives
+\[
+          V_X(z):=16(G*\mu_X)(z)\le1
+                  \qquad(X\in\cM,\ z\in\R^{16}).
+\]
+Equality anywhere forces $X$ to be a periodic packing with even
+squared distances and number density $1/16$, called a reference.
+\end{lemma}
+\begin{proof}
+For each of the two arrays take $\nu$ uniform on a centered box
+of sides $2,\ldots,2,1$ in its own coordinates. By Lemma~\ref{line}
+we may take $\rho=1024/2^{15}=1/32$ for each. If both bounds
+saturate, each set is a lift of an extended perfect code up to
+isometry. Use coordinates of the first. By Lemma~\ref{holes}
+the second lies in $\Z^{16}+\ones/2$. Its periods are thus integral
+in these coordinates. It has density $1/32$, so the argument on
+page 2 places it on an extended perfect code in these coordinates
+too, after subtracting the half shift.
+\newpage
+The union is periodic and all squared distances are even. Within
+each set this follows by code parity and between the sets by
+summing $(m+1/2)^2=m(m+1)+1/4$ in sixteen coordinates.
+
+In the second case, choose coordinates as in \cite[Section 1]{half}
+so $v=\sqrt2\,e_1$ by transitivity on reciprocal minima. Then
+\[
+    \Lambda=B+\Z v=\sqrt2(\Z^{16}+\RM/2)
+\]
+is an even lattice of covolume eight, with $\RM$ the affine code.
+For $X\subset\Lambda$, the sets $X$ and $X+r$ are disjoint for
+each $r$ in the set $S$ of the $32$ signed axes of length
+$\sqrt2$. Take
+\[
+    \nu=\tfrac12\left(\delta_0+\tfrac1{32}\sum_{r\in S}\delta_r\right)
+                    *\frac{\ind_F\,dx}{8}
+\]
+with $F$ a bounded fundamental cell for $\Lambda$. Then
+$\mu_X*\nu\le dx/16$, including after translating the lattice.
+At saturation the paired occupancy is one at every lattice position
+for every $r$. Thus all $2r$ are periods, and the density is $1/16$.
+Take $A$ large enough for both constructions and apply
+Theorem~\ref{common}.
+\end{proof}
+
+\section{How to localize a pointwise test}
+For a packing $P$ put
+\[
+  D_P(z)=\min(1,\dist(z,P)),\qquad
+  b_P(x)=\min_{X\ \mathrm{reference}}\ 
+          \sup_{z\in B_{20}(x)} |D_P(z)-D_X(z)|.
+\]
+We allow the empty packing, with $D_\emptyset=1$.
+References include all isometries of the periodic equality patterns
+of \cite[Theorem 4]{mod}. They form a compact family in local
+convergence of the clipped distances. The error $b_P$ is at
+most one and is Lipschitz with constant two.
+
+Here is the analytic input from the local volume argument. We
+include its hypotheses and the change of kernel.
+On a period torus, with all counts and integrals over a period, write
+\[
+ D=\int b_P,\qquad L_0=\vol(\text{torus})-16\#P.
+\]
+At a fixed sufficiently small threshold $\theta>0$ take a maximal
+$1$-separated set $S_0$ where $b_P\ge\theta$ and write $m=\#S_0$.
+Use periods large enough for all fixed neighborhoods to embed,
+by passing to a cover.
+\begin{lemma}\label{local}
+With $G$ from Lemma~\ref{exact}, for all sufficiently large $H_0$
+one has
+\begin{align}
+  L_0&\ge c_0 D-C_0 m,\label{good}\\
+  L_0&\ge \int w(1-V_P)-\frac{C_1}{H_0}(D+m),\label{cut}
+\end{align}
+where $0\le w\le1$ equals one within $H_0$ of $S_0$ and zero
+beyond $2H_0$. Constants are independent of $P,H_0$. These
+assertions apply to every periodic packing.
+\end{lemma}
+\newpage
+\begin{proof}
+Use \cite[Section 6, Local defects and Estimates for convolutions]{mod}
+as in \cite[Section 3]{card}. We recall the inputs used before
+any assumption on allowed distances. The estimate
+$D\le C(L_0+C'm)$ from the local volume identity gives
+\eqref{good}. Let $\eta$ be the even unit-mass bump there, and
+let $\tau$ be a real even Schwartz function with transform supported
+in the ball of radius $1/4$ and equal to one near zero. With
+$\nu=\mu_P-dx/16$ the cited estimates give
+\[
+  \|\tau*\nu\|_1\le C(D+m),\qquad
+  \int(1-w)(1-16\eta*\mu_P)\ge-C H_0^{-1}(D+m).
+\]
+Here $w$ is a smoothing of the indicator of the
+$3H_0/2$-neighborhood of $S_0$ by a probability bump of radius
+$H_0/3$, using zero if $m=0$. Its derivatives of order $j$
+have uniform bound $C_j H_0^{-j}$ and $L^1$ bound
+$C_j H_0^{16-j}m$.
+
+For clarity the replacement inside the cutoff needs no
+Schwartz estimate on $G$. Set $M=16(G-\eta)$, with zero
+integral and finite first absolute moment. The difference
+$V_P-16\eta*\mu_P=M*\nu$ is uniformly bounded by decay and
+separation. Pair it against $w$. Replacing $w$ by $\tau*w$ costs
+$O(H_0^{-2}m)$ by Taylor expansion through order seventeen
+and the vanishing moments of $\tau$ above order zero.
+For the remainder use the integral bound on the eighteenth
+derivatives of $w$ and the eighteenth absolute moment of $\tau$.
+The new pairing is bounded by
+$\|w*M\|_\infty\|\tau*\nu\|_1=O(H_0^{-1})(D+m)$
+using the gradient bound on $w$. This proves~\eqref{cut}
+since the full integral of $1-16\eta*\mu_P$ is $L_0$.
+\end{proof}
+
+For $T,\eps$ as yet unspecified let $E_P$ be the set of centers
+of test balls where none of the three options of
+Theorems~\ref{main} and~\ref{other} works. Balls here can be taken
+open with distances to the test sets at most $\eps$. These tests
+are measurable. For a converging sequence of ball centers with
+successful tests take a subsequence with the same option and
+convergent placements. Rotations are compact and translations can
+be chosen in bounded period boxes, including modulo the continuous
+translation direction of a line array. The test persists on the
+open ball by closedness of the distance conditions.
+\begin{theorem}\label{volume}
+For some constants $T<\infty$, $\eps,\kappa>0$ and $C<\infty$,
+every packing satisfies in every ball $U$ of radius $R\ge1$
+\begin{equation}\label{bound}
+       16\#(P\cap U)+\kappa\int_U b_P
+          \le \vol(U)+ C\,\vol(U\cap E_P)+O(R^{15}).
+\end{equation}
+On a period torus the same assertion holds with no boundary error.
+\end{theorem}
+\newpage
+\begin{proof}
+There exists $\delta>0$ such that for any sufficiently small
+$\alpha>0$ we can take $T$ large and $\eps>0$ small enough to have,
+whenever $x\notin E_P$,
+\begin{equation}\label{bounds}
+   V_P(x)\le 1+\alpha,\qquad
+   V_P(x)\le1-\delta\quad\text{if }b_P(x)\ge\theta/2 .
+\end{equation}
+Indeed, translate such a point to the origin and pass to a limit
+with $T\to\infty$, $\eps\to0$. The space of packings is compact
+for local convergence of the clipped distances by separation
+and compactness on bounded sets. The fields $V_P$ converge by
+uniformly summable tails, and $b_P(0)$ is continuous.
+Take convergent placements as above. The limit lies in $\cM$
+for the line test or the first hole test. In the remaining case
+every site of a limiting $H$ is present, so all additional sites
+are in its holes, again giving membership in $\cM$.
+Thus Lemma~\ref{exact} proves both bounds by contradiction,
+including a fixed $\delta$ for the second.
+
+On a period torus, each ball of radius $r=\min(1/4,\theta/4)$
+about $S_0$ has $w=1$ and $b_P\ge\theta/2$, and the balls are
+disjoint. The support of $w$ has volume $O(H_0^{16}m)$.
+Thus, using a uniform bound on $V_P$ elsewhere,
+\[
+   \int w(1-V_P)\ge \delta\vol(B_r)m
+               -C_2\alpha H_0^{16}m-C_3\vol(E_P).
+\]
+Take a small fixed positive weight on~\eqref{good} and the
+complementary weight on~\eqref{cut}, small enough on the first
+that the $\delta\vol(B_r)m$ gain covers twice the cost $C_0m$
+after weighting. Choose $H_0$ sufficiently large and then $\alpha$
+sufficiently small. The result gives $L_0\ge\kappa D-C\vol(E_P)$
+with $\kappa>0$. Divide from any larger period cover.
+
+For $U$ in Euclidean space keep $P\cap U$ and fill the exterior
+of the concentric ball of radius $R+3$ by Barnes--Wall.
+Repeat in a sufficiently large period box of that lattice with
+the modified region well inside. The count in one box has
+increased over the reference lattice by
+$\#(P\cap U)-\vol(U)/16+O(R^{15})$. Both $b_P$ and test failure
+are unchanged in the interior at distances greater than $T+22$
+from the boundary. In the new period outside the enlarged ball
+by this margin the lattice passes the tests and has zero error.
+The remaining volume costs $O(R^{15})$, proving~\eqref{bound}.
+\end{proof}
+
+This proves both initial theorems. At periodic equality $b_P=0$
+everywhere, so $P$ is a reference by the local recognition
+in \cite[Section 5]{mod}. The lattice attains equality by its
+integer and half-integer description. The proof leaves open how
+to control the failures in~\eqref{bound} for general packings.
+
+\begin{thebibliography}{3}
+\small\raggedright
+\bibitem{half} \emph{Keeping half of Barnes--Wall in a sphere packing}, \code{../backbone/half.pdf}.
+\bibitem{mod} \emph{A modular Fourier bound for sphere packing in dimension 16 with forbidden distances},
+\code{../../../solo16/modular.pdf}.
+\bibitem{card} \emph{A signed partition of unity and local oscillations in dimension sixteen},
+\code{../../defect/cardinal/cardinal.pdf}.
+\end{thebibliography}
+\end{document}

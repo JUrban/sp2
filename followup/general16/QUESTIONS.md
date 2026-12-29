@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 23:07 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 23:38 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
+
+**What can one do with the same statistics?** The [variance bound](uniqueness/probe/README.md) separates the first obstruction model using only pairs and triples. A second model with unchanged pair data passes a strong projected version. Numerical tests with the original quadratic allocation and up to 48 radial basis functions in angular degrees 0 to 4 do not seem to exclude it by the full inequality. Any method based only on the radial projection will have to distinguish another statistic. Can a stronger allocation do it? A weight close to the sharp total mass would be especially useful.
 
 **A positive weight.** The [smoothing theorem](defect/cardinal/mean/README.md) gives a positive $U$ with $U*Y=1$ for every reference. For arbitrary two-separated $P$, write $W=U*P$ and take $p\in P$. Any of the following individual bounds would suffice to prove the sharp density. The first implies the second and the second implies the third.
 $$

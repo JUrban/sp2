@@ -77,3 +77,23 @@ planes = [P, P ^ 255, R, R ^ (255 << 8)]
 check(all(w in sides for w in planes))
 check(all(a & b == 0 for a, b in combinations(planes, 2)))
 print("four disjoint supports", *planes, "signed orthoplex size", 32)
+# All-direction check for the term C of equation (5.1).
+total = Counter()
+for w in H:
+    if w.bit_count() != 8:
+        continue
+    charges = 0
+    directions = 0
+    for s in range(1, 16):
+        # Represent the quotient on a linear complement.
+        highs = [i for i in range(4) if (s >> i) & 1]
+        Q = [u for u in range(16) if not u & (1 << highs[0])]
+        if not all(((w >> i) ^ (w >> (i ^ s))) & 1 for i in Q):
+            continue
+        directions += 1
+        g0 = mask(k for k, u in enumerate(Q) if (w >> u) & 1)
+        check(g0.bit_count() % 2 == 0)
+        charges += sum((g0 & affine(j, 0)).bit_count() % 2 for j in range(8))
+    check((directions, charges) == ((8, 0) if w in A else (2, 8)))
+    total[directions, charges] += 1
+print("transversal direction and test counts", sorted(total.items()))

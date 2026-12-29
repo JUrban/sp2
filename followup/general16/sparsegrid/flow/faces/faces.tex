@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A local contact test for the extended Hamming grid in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}COMPLEMENTARY PLANES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hx}{\widehat x}
+\newcommand{\wtb}{\operatorname{wt}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}A local contact test for the extended Hamming grid\\[3pt]
+in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+
+\begin{abstract}
+We bound the density of packings on the integer lifts of the extended
+Hamming code of length sixteen by the Barnes--Wall density plus a
+term counting certain contacts. This gives a sharp bound under a
+local contact exclusion. It also gives many choices of 1152 of
+the 2048 parity words on which arbitrary occupation is allowed.
+No periodicity or additive structure is assumed. The finite step
+uses a signed subset problem with a restriction on complementary
+affine planes.
+\end{abstract}
+
+\section{Setting and a first consequence}
+
+Index the coordinates by $V=\F_2^4$. For an integer vector $x$
+let $w_x=x\bmod 2$ and let $\sigma(x)=\sum_{j\in V} w_x(j)\,j$
+in $V$. Put
+\[
+  \LL=\left\{x\in\Z^{16}:\sum_jx_j\equiv0\pmod2,\ \sigma(x)=0\right\}.
+\]
+There are 2048 possible parity words. We use squared separation eight
+on $\LL$, so a \emph{contact} is a pair at squared distance eight.
+After dividing all coordinates by $\sqrt2$, the sharp number density
+$1/4096$ obtained below becomes $1/16$, giving packing density
+$\pi^8/(16\cdot8!)$ for unit balls.
+
+\begin{theorem}\label{simple}
+Fix $0\ne s\in V$. Suppose every center $x$ of a packing on $\LL$
+has at least one of the following properties.
+\begin{enumerate}
+\item $w_x(j)+w_x(j+s)$ in $\F_2$ is constant in $j$.
+\item $w_x$ has weight six or ten.
+\end{enumerate}
+Then the upper number density is at most $1/4096$, sharp.
+The two tests allow 256 and 896 disjoint words, respectively.
+\end{theorem}
+
+All affine words satisfy the first test. Thus this result extends
+the 928-class theorem of \cite{signed}. To see sharpness take all
+integer lifts of the 32 affine words $a$ of the form
+$x=\tilde a+2v$ with $v\in D_{16}$, where $\tilde a$ is the zero-one
+lift and $D_{16}$ consists of integer vectors of even sum. The
+separation follows from the minimum distance eight of the affine
+words and the minimum squared length two of $D_{16}$.
+
+All density statements use the limsup over balls of increasing
+radius with arbitrary centers. As in \cite{signed}, rounding also
+gives the bound for perturbations within any fixed distance below
+$(2-\sqrt3)/2$ on the scaled grid, when the rounded sites satisfy
+the hypotheses. The squared distances on that grid are integral.
+
+\newpage
+\section{Which contacts to count}
+
+Choose linear coordinates $(u,t)\in\F_2^3\times\F_2$ on $V$ such
+that $s=(0,1)$. For any integer vector write
+\[
+ w_x(u,t)=g_x(u)+t f_x(u),\qquad h_x=\sum_u f_x(u)g_x(u)\in\F_2.
+\]
+We omit the subscript $x$ when referring to a parity word.
+For $x\in\LL$, $g_x$ has even weight and $f_x$ is affine.
+Indeed $\sum_u f_x(u)=0$ and $\sum_u u f_x(u)=0$, which give four
+independent conditions satisfied by the four-dimensional space
+of affine functions. The last coordinate of $\sigma(x)$ gives
+$\sum_u(g_x(u)+f_x(u))=0$. Conversely all such $g_x,f_x$ are
+possible. The same computation for $\sigma(x)=s$ and even total
+sum gives odd $g_x$ and affine $f_x$.
+
+For a fixed nonconstant $f$ there are 64 choices of even $g$ of
+each type $h=0,1$. There are four pairs with $f=1$, contributing
+four to $\wtb(w)$, and four other pairs, contributing twice the
+weight of $g$ on $\{f=0\}$. Thus $h=1$ is exactly the case of
+weight six or ten. Constant $f$ gives $h=0$ and the weight is a
+multiple of four. This proves the word counts of Theorem~\ref{simple}.
+
+\begin{definition}
+Call a contact $\{x,y\}$ exceptional for this choice of coordinates
+if $f_x$ is nonconstant, $f_y=1+f_x$ and $h_y\ne h_x$.
+For a finite packing $X$ on $\LL$ write $P(X)$ for their number,
+counting each pair once. Define the set of test sites
+\[
+ \JJ=\left\{z\in\Z^{16}:\sum_j z_j\equiv 0\pmod2,\quad
+      \sigma(z)=s,\quad f_z\text{ is constant}\right\}.
+\]
+\end{definition}
+
+\begin{theorem}\label{local}
+Every finite $X\subset\LL$ of squared separation at least eight satisfies
+\[
+ 16|X|\ \le\ \#\{z\in\JJ:\dist(z,X)\le 2\}+\tfrac18 P(X).
+\]
+In particular the sharp number density bound $1/4096$ holds if
+there are no exceptional contacts. It suffices that their count
+in each ball of radius $R$ be $o(R^{16})$ uniformly in its center.
+\end{theorem}
+
+Indeed $\JJ$ has $2\cdot128=256$ parities and density $1/256$.
+Apply the inequality to each ball, counting test sites in the ball
+of radius enlarged by two. This implies Theorem~\ref{simple}.
+More generally, include both constant derivatives. For each of
+the seven unordered pairs $\{f,1+f\}$ of nonconstant affine
+functions choose either all $g$ for just one of $f,1+f$, or one
+common value of $h$ for both. These independent choices give
+$4^7$ sets of 1152 parity words.
+\newpage
+\section{Four-sets with no complementary planes}
+
+Let a signed four-set be a vector with entries $\pm1$ on four
+indices and zero elsewhere. If its index sum is $s$, it uses four
+different pairs in direction $s$. Indeed if it used both members
+of one pair the other two indices would have sum zero. Its four
+positions $u$ in the quotient $\F_2^3$ sum to zero and so form
+an affine plane. Conversely on each plane there are eight lifts
+of the four positions with an odd number of last bits one,
+exactly the supports of index sum $s$.
+
+\begin{lemma}\label{four}
+Consider signed four-sets of index sum $s$ with pairwise
+nonpositive inner products. If no two of their projected planes
+are complementary, there are at most sixteen vectors.
+\end{lemma}
+
+\begin{proof}
+Choose one of the two planes with each nonzero normal $a$ in
+$\F_2^3$ containing all the allowed supports of that direction
+after projection. Write its equation as $a\cdot u=b_a$.
+The 128 strings $b$ are covered by the balls of Hamming radius one
+around the sixteen strings $(a\cdot u_0+c)_{a\ne0}$. These balls
+are disjoint since the minimum distance is three, and each has
+eight elements. Translating by $u_0$ and changing basis leaves
+four cases. All right sides are constant, or all are constant
+except at the first normal.
+
+If $b_a=1$ throughout, every support avoids both indices of the
+pair over zero. The fourteen-coordinate bound of \cite[Theorem 3]{signed}
+applies. If $b_a=0$ throughout, every support meets that pair in
+one index. For a fixed signed entry there the remaining vectors
+have squared norm three and pairwise products at most $-1$.
+There are at most four, by expanding the squared norm of their sum.
+The two indices and two signs give the result.
+
+In the two remaining cases we use a finite calculation. There are
+$7\cdot8\cdot16=896$ vertices per case. Graphs are defined by a
+lower limit $d$ on the inner product in addition to the upper
+limit zero. A family of seventeen cannot be orthogonal. Since
+supports cannot meet in three positions, the minimum product
+is one of $-4,-2,-1$. Fix a pair attaining that minimum and
+look for a clique of fifteen in its common neighborhood, using
+the same $d$ throughout. The following table gives totals from
+the attached checks. Section~\ref{compute} describes the reduction
+including all possibilities for the relative signs.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Minimum & Cases & Nodes, first search & Nodes, second search\\
+\midrule
+$-4$ &4&170,843,569&398,218,606\\
+$-2$ &24&291,123,904&840,080,043\\
+$-1$ &9&400,449&657,205\\
+\bottomrule
+\end{tabular}
+\end{center}
+None of the graphs has the required clique. This proves the lemma.
+\end{proof}
+\newpage
+\section{Proof of the local test}
+
+Each $x\in X$ with constant $f_x$ sends weight $1/2$ to every
+$z\in\JJ$ at squared distance two. These differences are signed
+pairs in direction $s$ and all $8\cdot4=32$ choices work.
+Each $x$ with nonconstant $f_x$ sends weight $1/16$ to every
+$z\in\JJ$ at squared distance four. A difference with a single
+entry $\pm2$ cannot have index sum $s$. The signed four-sets
+that work project onto $\{f_x=1\}$ or its complement, with
+eight lifts and sixteen sign choices on each plane. Thus the
+weight sent is sixteen in both cases.
+
+Fix $z\in\JJ$. Let $m$ count the signed pairs and $n$ the signed
+four-sets received there. Two signed pairs must be opposite since
+their squared separation is at least eight. If both are present,
+the four-sets are impossible. If one pair is present, every
+four-set must have product at most $-1$ with it. It therefore
+uses one of the two entries with the opposite sign. The same
+three-coordinate sum argument as in \Lem{four} bounds each group
+by four. Consequently $8m+n\le16$ whenever $m>0$.
+
+For $m=0$ the four-sets have pairwise nonpositive products.
+For each complementary pair of planes with respective populations
+$p,q$, discard the smaller group. By \Lem{four},
+\[
+ n\le16+\sum\min(p,q)\ \le\ 16+\sum pq .
+\]
+Each pair counted in the last sum consists of two disjoint supports,
+hence gives a contact. The two derivatives are complementary and
+nonconstant. To finish we show that precisely the exceptional
+contacts occur this way, each at two test sites.
+
+Let $x,y$ be in contact with $f_x=f$ nonconstant and $f_y=1+f$.
+The parity of $x-y$ has one entry in each pair. The squared length
+eight forces $x-y$ to be a signed transversal of all eight pairs.
+For each plane $T=\{f=1\}$ or $T=\{f=0\}$, take $z$ equal to $y$
+on the pairs above $T$ and equal to $x$ on the rest. These are
+the only two possible test sites counting this contact. Their
+derivatives are constant, and $\sigma(z)$ belongs to $\{0,s\}$.
+The parity of the number of last bits one in the four-set over
+$T$ is
+\[
+  \sum_{u\in T}(1+g_x(u)+g_y(u))
+  =\sum_{u} f(u)(g_x(u)+g_y(u))=h_x+h_y
+   \quad\text{in }\F_2 .
+\]
+Here both $g$'s have even weight. Hence both sites are counted
+if the contact is exceptional, and neither otherwise. Summing
+the received weights gives $16|X|\le\#\{z\in\JJ:\dist(z,X)\le2\}
++2P(X)/16$, as claimed.
+
+\paragraph{Why a restriction remains.}
+Four disjoint supports of sum $s$ are possible. Take two
+complementary planes, on each taking both lifts of one odd-parity
+choice related by flipping all four bits. Eight mutually
+nonpositive sign vectors on each support give $n=32$ at one site.
+\newpage
+\section{An inequality summed over all directions}\label{global}
+
+There are fifteen choices of $s$ and, for each one, eight choices
+for the test class of $f_z$ modulo constants. To use the class $c$,
+an affine function on $\F_2^3$ modulo constants, translate the
+packing first by an element of $\LL$ with derivative $c$. This
+is possible by Section 2. In the original coordinates we then have
+$f_z\in\{c,c+1\}$. The 120 sets of test sites partition the integer
+sites of even sum with nonzero index sum. Denote their union by $J$.
+
+For a finite packing $X\subset\LL$, let $A,B,C$ count \emph{ordered}
+contacts, according to the following types of their differences.
+\begin{itemize}
+\item[$A$] Two entries of absolute value two.
+\item[$B$] One of absolute value two and four of absolute value one.
+\item[$C$] Eight unit entries whose support is not an affine hyperplane.
+\end{itemize}
+Then
+\begin{equation}\label{all}
+ 2160|X|\ \le\ \#\{z\in J:\dist(z,X)\le2\}+
+      \tfrac14(2A+B+2C).
+\end{equation}
+In particular the sharp density bound follows if $2A+B+2C\le960|X|$
+for restrictions to arbitrarily large balls, uniformly in the center
+and up to subvolume error. Indeed $J$ has density $15/32$.
+
+To prove this, each center sends $120\cdot16$ in total.
+There are $480|X|$ incidences of signed pairs. Exactly $A$ of those
+are at sites with $m=2$. At the remaining $480|X|-A$ sites the
+deficit below one is $(8-n)/16$. The sum of $n$ there is $4B$.
+Indeed a pair and a four-set share just one index with opposite
+signs. Conversely, for a contact of type $B$, use the doubled index
+and any one of the four other indices of the difference for the
+signed pair from the first center. Its signs are forced. Subtracting
+that pair leaves a signed four-set of index sum $s$ and so of the
+required projected type. Thus the total deficit used is
+$240|X|-A/2-B/4$.
+
+For each choice of $s$, a contact with complementary derivatives
+has parity difference $w$ supported on a transversal. Write
+$w(u,t)=g_w(u)+t$. The test for visibility from Section 4 is the
+binary dot product of $g_w$ with $f_x+c$. This is independent of
+the lift of $c$. It is always zero if $w$ is affine. Otherwise
+$g_w$ is even and nonaffine, hence pairs nontrivially with the
+affine functions in three variables, by the four conditions of
+Section 2. Exactly four classes count this contact.
+
+Finally a nonaffine word $w$ of weight eight in our grid is a
+transversal for exactly two $s$. Indeed the binary words of $\LL$
+are precisely the functions of degree at most two, by the eleven
+monomials and the five checks. The nonzero alternating form
+$w(u+v)+w(u)+w(v)+w(0)$ has radical of dimension zero or two.
+Constant derivatives occur exactly on the radical, and give a
+linear functional there. Since $w$ is balanced,
+\[
+ 0=\left(\sum_{u\in V}(-1)^{w(u)}\right)^2
+   =16\sum_{s\text{ in the radical}}(-1)^{w(s)+w(0)} .
+\]
+Thus the radical has dimension two with nontrivial functional.
+Each unordered contact of type $C$ contributes $2\cdot4/8=1$
+to the total excess allowance. This proves \eqref{all}.
+\newpage
+\section{Verification of the signed subset bound}\label{compute}
+
+The programs use indices $2u+t$ for $0\le u<8$ and $0\le t<2$.
+For the two remaining cases the right sides of the plane equations
+are all zero or all one except for the normal with integer label one.
+In each case there are 56 supports. The input to a search consists
+of an unordered pair of supports $S,T$ and a subset $R$ of
+$S\cap T$ on which the signs differ. Encode subsets of the sixteen
+indices by the sums of the corresponding powers of two. Independent
+flips of the coordinate signs allow us to normalize the first vector
+to be positive throughout $S$, the second negative exactly on $R$.
+Thus the product is $|S\cap T|-2|R|$.
+
+The program \code{cases.cc} identifies pairs by the transformations
+\[
+           (u,t)\longmapsto (Lu+v,\ t+\ell(u)),
+\]
+where $L$ is invertible, $\ell$ is affine and the transformation
+preserves the set of 56 supports. It enumerates these transformations
+by trying all ordered bases, translations and affine functions, then
+testing preservation directly. It marks triples $(S,T,R)$ as covered
+only when given by a transformation of a tested triple or its
+interchange. For coincident supports the choice of three differing
+signs is included in the enumeration. We do not assume all four
+possibilities are equivalent.
+
+For each remaining triple of negative product $d$, list the
+vertices having products in $[d,0]$ with both chosen vertices.
+There are between 326 and 438 of them. Join two when their product
+also lies in $[d,0]$. The program searches for a clique of size
+fifteen by a greedy coloring. Each candidate set is listed in
+independent groups. A clique ending in the $i$th group has at most
+$i$ vertices. For each possible last vertex recurse on the earlier
+neighbors until the bound suffices or the target is reached.
+
+The second check uses \code{audit.py} and the C program of
+\cite{signed}. It starts from all permutations of the eight
+positions and retains those preserving the planes. It tries
+all binary flips at the eight positions subject to even parity on
+each chosen plane. It lists actual signed vectors against a positive
+first vector and then reduces the pairs. The C check seeks a clique
+of size $k$ by covering as many candidates as it can in $k-1$
+independent sets and branching over the uncovered part. Both
+calculations use integers and give the same numbers of cases
+of each size for each value of $d$. The script \code{test.py}
+separately checks the parity counts, the two charges and the
+multiplicity of exceptional pairs on the parity words.
+
+The programs are internal checks. External review of the
+mathematical reduction and the finite calculations is desirable.
+
+\begin{thebibliography}{1}
+\bibitem{signed}
+\emph{A signed four-set bound and 928 admissible parity classes in
+dimension sixteen}. Companion draft, 29 December 2026.
+See the parent directory, \code{flow.pdf}, and the checks under
+\code{link/}.
+\end{thebibliography}
+\end{document}

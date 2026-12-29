@@ -2,13 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 10:36 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 10:46 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
 
-**Positive matching.** [Confinement](replace/hull/README.md) proves that each demand can be split among conflicts with the correct first moment. The [new two-copy approach](replace/match/plan.md) should even give exact mass balance on both sides when the relative rotation is small. Check small singular values, the chart around the common phase, the Laurent polynomial identities and strict loss via infinite paths. If successful, look first for methods generalizing the comparison without alignment. A separate [path allocation experiment](defect/cardinal/path/README.md) failed on one deep direction with contact steps only.
+**Positive matching.** [Confinement](replace/hull/README.md) proves that each demand can be split among conflicts with the correct first moment. The [two-copy paper](replace/match/README.md) gives exact mass balance on both sides when the relative rotation is small and excludes finite ties without a cardinality limit. Can one separate the comparison into a near-alignment argument and a complementary case where no long nearly invariant direction exists? Seek uniform Hall estimates for arbitrary alignment first. A local count on a compactly supported weight could control approximate but unbalanced assignments. A separate [path allocation experiment](defect/cardinal/path/README.md) failed on one deep direction with contact steps only.
 
 **Local oscillations.** The [signed function](defect/cardinal/cardinal.pdf) is now rigorous. Any excessive density forces extensive peaks with nearby dips. How much negative cross energy can the dips pay for? A useful estimate would survive arbitrary small translations and rotations of dense regions. It should charge the total imbalance, since the oscillations by themselves are easily produced by missing sites.
 

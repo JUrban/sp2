@@ -2,7 +2,7 @@
 
 **[Proof, eight pages](binary.pdf)** · [Source](binary.tex)
 
-See also the [density theorem](odd/README.md), which uses this result at every site.
+See also the [density theorem](odd/README.md), which uses this result at every site, and [the extension to mixed tests](axial/README.md), which confines the extra checks above ten to pairs in large contact sets.
 
 Take vectors of norm two in dimension sixteen. Allow all integer squared distances between distinct vectors from four through sixteen except five, seven and nine. The size $n$ is at most 4320 and
 

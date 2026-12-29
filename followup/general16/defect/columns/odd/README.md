@@ -6,6 +6,8 @@ At minimum separation two the sharp upper density $\pi^8/(16\cdot8!)$ holds if s
 
 In particular this proves the sharp bound for separated subsets of any lattice with integer squared norms avoiding 5, 7 and 9. Inner products can be half-integral. The [11.6 paper](../../shorter/shorter.pdf) excluded 11 at large contact sets and allowed many real distances in other ranges. Neither result implies the other. The lattice packing theorem plays no role here. The restriction below ten is still a major obstacle to a general bound.
 
+**[The next result](../axial/README.md)** permits dropping the extra tests on squared distances of at least ten except for pairs in a common contact set of size above 3900. It uses this paper in its proof.
+
 ## How to check it
 
 Run in this directory with Python 3.11 or later and assertions enabled. Use the complete directory layout from the repository or the review archive.

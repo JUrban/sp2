@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The second moment of d+4 points in dimensions four through sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FINITE PACKINGS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\mainproof}{\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/angular/cluster/cluster.pdf}{the matching proof}}
+\newcommand{\prevproof}{\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/angular/stress/three.pdf}{the $d+3$ theorem}}
+\newcommand{\supp}[1]{\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/angular/cluster/twenty/#1}{\texttt{#1}}}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\noindent{\color{leaf}\sffamily\small FINITE PACKINGS\quad / \quad RESEARCH DRAFT}
+\par\medskip
+\noindent{\color{ink}\sffamily\LARGE\bfseries The second moment of $d+4$ points\\[2pt] in dimensions four through sixteen\par}
+\bigskip
+
+Consider $m$ points $x_i$ of $\R^d$ with $|x_i-x_j|\ge\sqrt2$ whenever $i\ne j$. Write $\bar x$ for their centroid and put
+\[
+ M=\sum_i |x_i-\bar x|^2,\quad
+ B_{ii}=0,\quad B_{ij}=|x_i-x_j|^2/2-1\quad(i\ne j),\quad s=\sum_{i<j}B_{ij}.
+\]
+
+\begin{theorem}\label{th:main}
+For $4\le d\le16$ and $m=d+4$, one has $s\ge4$, or equivalently
+\[
+ \boxed{\quad M\ \ge\ m-\frac{d-4}{m}.\quad}
+\]
+The only minimizer, up to isometry, is
+\[
+ \{\pm e_1,\ldots,\pm e_4,e_5,\ldots,e_d\}
+\]
+in an orthonormal basis. Moreover, if $\epsilon=(s-4)_+\le1/1000$, then for some adjacency matrix $B_*$ of a matching of size four,
+\[
+ \sum_{i<j}|B_{ij}-(B_*)_{ij}|\le109\epsilon .
+\]
+\end{theorem}
+
+For twenty unit balls in dimension sixteen the minimum sum of squared distances to the centroid is $194/5$. This doubles the value for separation $\sqrt2$. It is a finite packing result. The optimal density for infinite packings in dimension sixteen remains open.
+
+\paragraph{Strategy and dependencies.}
+Apply \prevproof{} after deleting a point. This puts a useful upper bound on the weight of each pair. The projection lemma on page 3 of \mainproof{} gives four disjoint pairs carrying most of the weight. The new argument sorts the deficits of the four pairs. When there is no large weight left outside them, the key is to test the rank condition with extra weight on the weakest pair. This deals with the last missing size through 32 in our dimension-sixteen calculations.
+
+\paragraph{Verification.}
+The last step is a finite list of rational inequalities. A standard-library checker \supp{check.py} enumerates the vertices and uses integer matrices. A second calculation \supp{cross.py} uses pplpy and python-flint. This paper, its two dependencies and the checks are drafts awaiting independent review.
+
+\newpage
+\section{Deletion and matching}
+We prove the theorem under $\epsilon\le1/1000$. Translate the centroid to zero, let $X$ have rows $x_i^T$ and let $H_0=I-\ones\ones^T/m$. Expanding the distances gives
+\[
+ 2s=m(M-m+1),\qquad XX^T=H_0(I-B)H_0 .
+\]
+In particular $B$ determines the centered configuration up to isometry.
+
+\begin{lemma}\label{lem:del}
+Every weighted degree $t_i=\sum_j B_{ij}$ is at most $1.49$ and each $B_{ij}$ is at most $1.16$.
+\end{lemma}
+\begin{proof}
+Delete point $i$. By \prevproof{},
+\[
+ s-t_i\ge b(d)=\min\left(3,2+\frac8d+\frac4{d^2}\right).
+\]
+Since $b(d)\ge161/64$, the first bound follows. Evaluate the Gram identity on $e_i+e_j$ for $i\ne j$ to get
+\begin{align*}
+ 0&\le2-4/m-2B_{ij}+4(t_i+t_j)/m-8s/m^2,\\
+ B_{ij}&\le1+\frac{4(s-b(d))-2}m-\frac{4s}{m^2}.
+\end{align*}
+The right side is increasing in $s$. Substituting $4.001$ for $s$ gives at most $1.16$ for all thirteen values of $d$. This direct check is also in \supp{check.py}.
+\end{proof}
+
+\paragraph{The four pairs.}
+Take a rank-four orthogonal projection $Q$ with range contained in $\ker X^T$ and containing $\ones$. With $P=Q-\ones\ones^T/m$, the Gram identity gives $PBP=P$. Hence
+\[
+ \sum_{i<j}B_{ij}(1-2Q_{ij})=(1-2/m)s-3 .
+\]
+Here $Q_{ij}\le1/2$ off the diagonal. Choose a maximum-weight matching of size four, allowing zero weight. Write $b_i$ for the weight of matched pair $i$, and call all other edges residual. By the projection lemma of \mainproof{}, the entries $(4Q_{ij}-1)_+$ above the diagonal are a convex combination of matchings of size at most four. Pad to size four and use maximality. Thus the residual weight $L$ satisfies
+\[
+ L\le\sum_{i<j}B_{ij}(1-(4Q_{ij}-1)_+)\le2(1-2/m)s-6.
+\]
+Write $g=(4-s)_+$ and set
+\begin{equation}\label{eq:D}
+ \delta_i=1-b_i+\epsilon/4,\qquad
+ D=\sum_i\delta_i=L+g.
+\end{equation}
+By $8\le m\le20$ and \Lem{lem:del},
+\[
+ 0\le L\le D\le1.202,\qquad -0.16\le\delta_i\le1.001.
+\]
+Indeed the bound on $D$ is at most $2(1-2/m)(4+\epsilon)-6$, since $2(1-2/m)\ge1$.
+\newpage
+\section{A weighted trace}
+Consider $I-B$ as a form on $\ones^\perp$, positive semidefinite of rank at most $d$. Split the space orthogonally into the following blocks.
+\begin{itemize}
+ \item $\CC$ consists of vectors taking value $y_i/\sqrt2$ on the $i$th matched pair and zero on singletons, where $y\in\R^4$ has sum zero. This parametrization is isometric. Put $y(k)=y_i$ on pair $i$ and $y(k)=0$ on singletons.
+ \item $\HH$ consists of vectors $h$ taking values $u\pm v_i$ on the $i$th pair and values $z_j$ on the $d-4$ singletons, with $8u+\sum z_j=0$. Its dimension is $d$.
+\end{itemize}
+Write $w$ for the total weight joining different matched pairs and $\ell_i$ for the portion incident to pair $i$. Use sums over unordered residual edges $kl$ only. On $\CC$ add $\epsilon/4$ times the identity to the restricted form, giving
+\[
+ F(y)=\sum_i\delta_i y_i^2-\sum_{kl}B_{kl}y(k)y(l).
+\]
+With $R=I-\ones\ones^T/4$ in dimension four, direct evaluation gives
+\[
+ \Tr F=(3D+w)/4,\qquad
+ 4F(Re_i)=2\delta_i+(D-w)/4+\ell_i .
+\]
+In particular $0\le 4F(Re_i)\le3\Tr F$. Since $\ell_i\le w\le D$ it follows that
+\begin{equation}\label{eq:caps}
+ -D/2\le\delta_i\le3D/2 .
+\end{equation}
+The cross term $K$ (the off-diagonal block) and the complementary block $H$ before any addition are
+\begin{align*}
+ \sqrt2 K(y,h)&=2u\sum_i\delta_i y_i-\sum_{kl} B_{kl}\big(y(k)h_l+y(l)h_k\big),\\
+ H(h)&=2(D-\epsilon)u^2+2\sum_i(2-\delta_i+\epsilon/4)v_i^2
+      +\sum_j z_j^2-2\sum_{kl}B_{kl}h_k h_l.
+\end{align*}
+Use the lower form
+\[
+ H_-(h)=2(D-1/1000)u^2+2\sum_i(2-\delta_i)v_i^2
+      +\sum_j z_j^2-2\sum_{kl}B_{kl}h_k h_l .
+\]
+
+\paragraph{Choice of trace.}
+Call an edge large if its weight exceeds $0.601$. When there is no large residual edge sort the pairs by $\delta_1\le\cdots\le\delta_4$ and put $\alpha=2$. In the presence of a large residual edge put $\alpha=0$. Use the functional
+\[
+ \tau(Y)=\Tr Y+\alpha Y(Re_4)
+\]
+on forms on $\CC$. In the first case this gives more weight to the direction of the largest deficit, which will help in the finite tests.
+
+\newpage
+\section{Using the rank bound}
+\begin{lemma}\label{lem:test}
+With these choices,
+\[
+ H_-\succ0,\qquad
+ \tau(KH_-^{-1}K^T)\le\frac{23}{24}\tau(F).
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} given the lemma]
+Now $H\ge H_-$ is positive definite of order $d$. The Schur complement of $H$ must vanish by the rank bound, so
+\[
+ \tau(F)-\frac{\epsilon}4(3+3\alpha/4)
+ =\tau(KH^{-1}K^T)\le\tau(KH_-^{-1}K^T)\le\frac{23}{24}\tau(F).
+\]
+For $\alpha=2$ we have $\delta_4\ge D/4$ and hence $F(Re_4)\ge D/8$. Thus $\tau(F)\ge D$, giving $D\le27\epsilon$. For $\alpha=0$ we have $\tau(F)\ge3D/4$, giving $D\le24\epsilon$. Since $\sum_i\ell_i=2w$,
+\[
+ 2\sum_i|\delta_i|\le4\sum_i F(Re_i)+D-w+2w=4D+2w\le6D .
+\]
+The total error in the distances as recorded in $B$ is at most $L+\sum_i|\delta_i|+\epsilon\le109\epsilon$. In particular, if $s\le4$ then $B$ equals the matching and $s=4$. The stated configurations realize that matrix.
+\end{proof}
+
+\paragraph{Extending the complementary space.}
+To prove \Lem{lem:test}, we can use twelve singletons throughout by adding unused singletons with zero residual weights. This leaves $K$ on the old variables and $F$ unchanged. It enlarges the space of $h$. Setting the additional singleton entries equal to zero gives precisely the old space and forms. This works even for $d=4$, where the old constraint is $u=0$.
+
+For clarity, for each fixed $y$ and $H_-\succ0$,
+\[
+ (KH_-^{-1}K^T)(y)=\sup_h\big(2K(y,h)-H_-(h)\big).
+\]
+Enlarging the space increases this value weakly. Also the expression is convex in $K,H_-$. By summing over an orthonormal basis and adding the extra term we obtain the same two properties for $\tau(KH_-^{-1}K^T)$. Consequently the tests in the lemma suffice in the enlarged space. Since $H_-,K,F$ are affine in the deficits and the residual weights, we can test vertices on each of the polytopes below.
+\newpage
+\section{Five polytopes}
+\begin{proof}[Proof of \Lem{lem:test}]
+Use four variables $\delta_i$ and, for the last three polytopes, one more variable $x$. Retain throughout
+\[
+ -0.16\le\delta_i\le1.001,\qquad D=\sum_i\delta_i\le1.202 .
+\]
+
+\paragraph{No large residual edge.}
+Use $\alpha=2$, sorted deficits and \eqref{eq:caps}. Split into the two polytopes
+\[
+ (-2)\quad D\le0.601,\qquad\qquad (-1)\quad D\ge0.601.
+\]
+At fixed deficits we need only consider residual weights in $[0,0.601]$ of sum at most $D$. The possibilities at vertices are
+\begin{itemize}
+\item no weight at all,
+\item a single edge of weight $\min(D,0.601)$,
+\item for $D\ge0.601$, two distinct edges of weights $0.601,D-0.601$.
+\end{itemize}
+Indeed at most one variable can be strictly between bounds and then the budget must be tight. Two at the upper bound already exhaust the maximum budget. Each pattern is affine in the deficits on each of the two domains where it is used. It therefore suffices to test each pattern on the vertices of the corresponding deficit polytope.
+
+\paragraph{A large residual edge.}
+Use $\alpha=0$. Choose a residual edge with weight $x\ge0.601$ and let $k$ be the number of matched pairs it touches. Number these first, sorting the deficits within the first $k$ and within the remaining $4-k$ separately. Take $0.601\le x\le D$. In addition to these conditions use exactly the following bounds in each case.
+\begin{align*}
+ (0)\quad &x+\delta_i\le1.001\quad(1\le i\le4),\\
+ (1)\quad &x\le0.5+\delta_1,\qquad x+\delta_1\le1.001,\\
+ (2)\quad &x\le0.5+\delta_i\quad(i=1,2),\qquad x+\delta_1+\delta_2\le2.001 .
+\end{align*}
+Indeed at a touched pair we have $x+b_i\le1.49$ by \Lem{lem:del}. For the other conditions, an edge joining two singles can replace any matched edge, one touching a single pair can replace the corresponding edge and one touching two pairs can replace both edges with padding. Apply maximality and \eqref{eq:D}.
+
+Allow all remaining residual weights to be nonnegative of sum at most $D-x$. Their vertices are zero or this entire remainder placed on any one other residual edge. These choices too are affine in the variables on the stated domains.
+
+The exact tests in the next section verify both inequalities in the lemma on this full list of vertex cases. This proves the lemma by convexity.
+\end{proof}
+
+\newpage
+\section{Exact verification}
+Run \code{python3 -ISB check.py} on \supp{check.py}. The checker uses only the Python standard library. The results in \supp{check.log} are summarized below. The relative slack for $D>0$ is $1-\tau(KH_-^{-1}K^T)/\tau(F)$. Bounds in the last column are rounded down.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Domain & Vertices & Tests & Minimum relative slack\\
+\midrule
+$-2$ & 11 & 121 & $>0.162$\\
+$-1$ & 15 & 18495 & $>0.046$\\
+$0$  & 14 & 1124 & $>0.745$\\
+$1$  & 24 & 2799 & $>0.195$\\
+$2$  & 28 & 3728 & $>0.288$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use all choices of as many tight inequalities as variables. Keep the unique solutions satisfying all constraints. Pair flips and permutations of the twelve singles allow us to place the first edge at one representative for each choice of touched pairs. Without a designated edge there are $1+4+6=11$ choices. With a designated edge and $k$ specified we need only one. When the second weight is nonzero use all 185 choices of a distinct residual edge.
+
+\paragraph{Integer matrices.}
+Keep $u$ and the differences and singles touched by a residual edge. Unused differences contribute positive squares and can be dropped. Minimizing over the $r$ unused singles with the given sum adds $(8u+\sum_{\rm used} z_j)^2/r$ to the complementary form. Since $K$ ignores the eliminated variables, this preserves the supremum on page 4 and accounts for all directions in the positivity test.
+
+Take a common denominator $T$ clearing the data and $1/1000$. Write $S=rT H_-$ after elimination, and let $Y$ be the four-row coefficient array for $T\sqrt2 K$ before centering. With $a=4Re_4$ form
+\[
+ G=16Y^T RY+\alpha Y^Taa^TY.
+\]
+Check positive leading principal minors of $S$. Writing $d_0,d_1$ for the constant and linear terms of $\det(S+tG)$ gives
+\[
+ \tau(KH_-^{-1}K^T)=\frac{r}{32T}\Tr(S^{-1}G)=\frac{rd_1}{32Td_0}.
+\]
+Compare with $\tau(F)$ by clearing denominators. The origin has $K=F=0$.
+
+\paragraph{Second calculation.}
+Run \code{python3 -B cross.py} on \supp{cross.py}. This uses the Parma Polyhedra Library to enumerate the vertices and python-flint for rational matrix inverses. It builds $I-B$ in twenty coordinates with matched weights $1-\delta_i$, changes basis and subtracts $2u^2/1000$ in the second block. Both implementations give the same five rational minima. See \supp{cross.log}.
+\end{document}

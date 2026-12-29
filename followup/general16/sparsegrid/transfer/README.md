@@ -14,3 +14,4 @@ In particular this permits neighborhoods where the earlier [two-shell bound](../
 
 The mixed inequality with arbitrary occupation of both shells is open. The density problem with arbitrary sites of the reciprocal grid also remains open.
 [Numerical test](search/README.md). The joint moment relaxation allows numerical excess already with one inner point. This does not constitute a counterexample to the inequality.
+The [individual signed axes](../halves/stabilizer/README.md) have a fractional obstruction even in the two-inner case. A [pair of centers at squared distance five](../kiss/chord/README.md) also has a lower bound on the number of common contacts when their contact stars are near full. Neither computation resolves the general local question.

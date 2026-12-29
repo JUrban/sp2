@@ -28,3 +28,4 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B ../axis/refit.py > /tmp/axis
 g++ -std=c++20 -O3 -march=native -DAXIS check.cpp -o /tmp/axis16
 /tmp/axis16 < /tmp/axis16.txt
 ~~~
+[A fractional obstruction](../stabilizer/README.md) now shows that even the exact convex hulls for every individual signed axis, with common one-point marginals, can fail in the two-inner case.

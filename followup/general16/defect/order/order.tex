@@ -166,4 +166,271 @@ balls of radius $\sigma/(2b)$ there and compare volumes.
 One may apply the proposition to any initial segment, choosing the
 length in advance. The error estimate depends on how far the diagonal multiples
 stay from the integers.
+\section{An allowance from paired contacts}
+
+Let $S$ be a set of vectors of norm two in $\R^{16}$ with
+\begin{equation}\label{rule}
+  v\cdot w\in[-4,-c]\cup\{-1,0,1,2\}\qquad(v\ne w),
+      \qquad c=9/5 .
+\end{equation}
+Let $\Pa=S\cap(-S)$, $\Ua=S\setminus\Pa$, $p=|\Pa|/2$ and $U=|\Ua|$.
+Every member of $\Pa$ has integral products with all of $S$, by
+using both signs in \eqref{rule}. Put $t(v,w)=-v\cdot w$.
+In any ordering of $\Ua$, mark a row $v$ when there is a column $w$
+with $c\le t(v,w)<2$ and all earlier entries of this column integral.
+Write $M$ for the number of marked rows. By Theorem~\ref{ordered},
+$M\le45$. We refine this bound as $p$ grows.
+
+For $0\le j\le16$ define
+\[
+ (b_0,\dots,b_{16})=
+ (0,1,3,8,16,29,49,78,120,179,262,378,540,765,1080,1524,2160).
+\]
+\begin{lemma}\label{lines}
+At most $b_j$ lines from $\Pa$ lie in a space of dimension $j$.
+\end{lemma}
+\begin{proof}
+For $j\le1$ this is immediate. Otherwise take one vector on each
+line in the space. The polynomial $f(x)=(4x)^2((4x)^2-1)((4x)^2-4)$
+vanishes on all distinct pairs of their directions. In the expansion
+in normalized zonal polynomials of dimension $j$ the nonconstant
+coefficients are nonnegative. One can verify this in degrees
+$2,4,6$ by the recurrence
+\[
+ Z_0=1,\quad Z_1=x,\quad
+ (k+j-2)Z_{k+1}=(2k+j-2)xZ_k-kZ_{k-1}.
+\]
+The constant is
+\[
+ f_0=\frac{61440}{j(j+2)(j+4)}-\frac{3840}{j(j+2)}+\frac{64}{j}>0.
+\]
+By the spherical harmonic addition formula the sum on $l$ directions
+is at least $f_0 l^2$, and here it equals $2880l$.
+Taking the floor of $2880/f_0$ gives the list.
+\end{proof}
+
+\begin{prop}\label{paired}
+For each $r\in[0,16]\cap\Z$ with $b_j<p$ for all $0\le j<r$,
+\begin{equation}\label{rankbound}
+ 5^{M-2(16-r)}\ \le\
+ 4^{16}\prod_{j=0}^{r-1}\frac{16-j}{16}\frac{p}{p-b_j}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Take one vector from each of the $p$ lines. There are at least
+$\prod_{j<r}(p-b_j)$ ordered independent $r$-tuples. By Cauchy--Binet
+the sum of their Gram determinants equals $r!$ times the elementary
+symmetric function of degree $r$ of the sixteen eigenvalues of
+$\sum v v^{\mathsf T}$. These have sum $4p$. By averaging two
+eigenvalues at a time the sum of determinants is at most
+$r!\binom{16}{r}(4p/16)^r$. Use a tuple with determinant at most
+the resulting average, and take for $P$ its integer span in
+\eqref{limit}. This proves \eqref{rankbound}, including the
+empty product case directly.
+\end{proof}
+\section{Choosing the order by height}
+
+For a triple of distinct members $x,y,z$ of $\Ua$ write
+$t=t(x,y),u=t(x,z),s=y\cdot z$. We call $[c,2)$ low and $[2,4]$
+high. Define a function $F(t,u,s)$, symmetric in its first two
+arguments, by either of the following rows. It is zero unless both
+$t,u$ are low (LL), or one is low and the other high (LH).
+In the table $s$ takes its actual sign. All entries except $C$
+are in units of $10^{-10}$.
+\[
+\begin{array}{c|rrrr|rrr}
+ &\multicolumn{4}{c|}{\mathrm{LL}}&\multicolumn{3}{c}{\mathrm{LH}}\\
+ C & 2&1&0&\le-1 &2&1&\le0\\\midrule
+ 3200&56900000&1000000&20000&100&5300000&300&10\\
+ 4400&39000000&680000&34000&100&3200000&30&10
+\end{array}
+\]
+
+\begin{theorem}\label{triples}
+Let $L$ be the number of ordered pairs $x,y$ in $\Ua$ for which
+$t(x,y)$ is low. Suppose every ordering of $\Ua$ marks at most
+$M_0$ rows. For either row of the table,
+\begin{equation}\label{LP}
+ L\le C M_0+\sum_{x,y,z} F(t(x,y),t(x,z),y\cdot z),
+\end{equation}
+where the sum uses ordered distinct triples of $\Ua$.
+\end{theorem}
+
+For example, consider the second row. Suppose for each ordered low
+pair $x,y$ there are at most $100$ choices of $z$ with $u$ low
+and $s=2$, and at most $40$ with $u$ high and $s=2$. If for that
+pair there are at most $400$ additional choices of either type,
+then the triple sum is at most
+$(.39+.0256+.0272)L$. In counting LH with a fixed first pair low
+we include a factor of two. With $M_0=45$ this gives
+$L<356000$, allowing fewer than $89$ low partners on average
+when $U\ge4000$.
+
+\begin{proof}[Proof of Theorem~\ref{triples}]
+Take a uniform random unit vector $e$ and order by decreasing
+$e\cdot x$. Ties have probability zero. For a fixed $x$, condition
+on $h=e\cdot x$ and write $e=h x/4+\sqrt{1-h^2/4}\,\omega$.
+Here $\omega$ is uniform on the unit sphere of $x^\perp$. At
+selected heights we specify a threshold $a=a(h)>0$ and a positive
+integer $k=k(h)$. An ordered low pair $x,y$ scores if
+\[
+  \omega\cdot (y+tx/4) \ \ge\ a\sqrt{Q(t)},
+  \qquad Q(t)=4-t^2/4 .
+\]
+Let $J$ count scores for $x$. Count one loss for each such score
+and each $z$ with $t(y,z)\ge c$ preceding $x$. Write $I$ for the
+total losses at $x$. A score with no loss marks $x$ by \eqref{rule}.
+Overcounting losses at integral products is harmless.
+At selected heights the mark indicator is at least
+\[
+  \frac{2(J-I)}{k+1}-\frac{J(J-1)}{k(k+1)}.
+\]
+Indeed without a mark $I\ge J$. With a mark use
+$(J-k)(J-k-1)\ge0$. At other heights use just zero.
+
+Write $T(a)$ for a cap probability at threshold $a$ on the unit
+sphere in $\R^{15}$ and $K(a,b,\rho)$ for the probability of the
+intersection of two such caps at thresholds $a,b$ with cosine
+$\rho$ between the axes. Put
+\[
+  d\nu=\frac{g_{16}(h/2)}{k+1}\,dh,\qquad
+  g_d(x)=\frac{\Gamma(d/2)}{\sqrt\pi\,\Gamma((d-1)/2)}
+              (1-x^2)^{(d-3)/2},
+\]
+on the selected heights. The height density is $g_{16}(h/2)/2$.
+The score term supplies $A L$, with $A=\int T(a)\,d\nu$.
+
+The $J(J-1)$ term is a cost for LL triples. For fixed $s$ it is
+\begin{align*}
+ B_s(t,u)&=\int K(a,a,\rho_B)\frac{d\nu}{2k},&
+ \rho_B&=\frac{s-tu/4}{\sqrt{Q(t)Q(u)}} .
+\end{align*}
+For the loss term relabel the triple around the column vector.
+In our notation for $x,y,z$, the row of the score is now $y$, its
+column is $x$, and the competitor is $z$. Thus $t$ is low, $u\ge c$,
+and $h=e\cdot y$. The second cap imposes $e\cdot z\ge h$.
+The cost for this order is
+\begin{align*}
+ D_s(t,u)&=\int K(a,b_s,\rho_D)\,d\nu,&
+ \rho_D&=\frac{-u+ts/4}{\sqrt{Q(t)Q(s)}},&
+ b_s&=\frac h{\sqrt{4-h^2}}\sqrt{\frac{4-s}{4+s}}.
+\end{align*}
+These cosines follow by subtracting the components along the
+scored row. Distinct members of $\Ua$ cannot be antipodes.
+A threshold greater than one gives probability zero.
+
+Summing the mark inequality, averaging and symmetrizing in $y,z$
+gives $A L\le M_0+\sum G(t,u,s)$. Here
+\[
+ G(t,u,s)=
+ \begin{cases}
+ B_s(t,u)+\tfrac12(D_s(t,u)+D_s(u,t))&\text{LL},\\
+ \tfrac12 D_s(t,u)& t\text{ low},\ u\text{ high},\\
+ \tfrac12 D_s(u,t)& u\text{ low},\ t\text{ high},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+The checks in the next section give $1/A\le C$ and $G/A\le F$,
+which proves \eqref{LP}.
+\end{proof}
+\section{Verification of the two rows}
+
+The file \code{scores.json} contains two lists in table order.
+Within each list the entries $[1000a,k]$ correspond in order to
+$h/2\in [i/200,(i+1)/200)$ for $10\le i<185$. No other heights
+are used. All decimal comparisons are exact.
+
+\subsection{Finite reduction}
+
+At positive thresholds the cap intersection probability increases
+weakly with the cosine. This follows by conditioning on the length
+of the projection to the two-axis plane. On each circle the arcs
+have fixed lengths less than a semicircle and the separation
+of their midpoints decreases.
+
+The cosine for $B$ decreases in each low argument and increases
+with $s$, as is seen by differentiating. For $D$, increasing $u$
+decreases the cosine, and changing $t$ gives derivative with sign
+$s-tu/4$. For $s\le0$ we can increase $s$ to zero in $D$, since
+the derivative in $s$ has sign $t-us/4$ and $b_s$ decreases.
+These comparisons give the following bounds.
+\begin{itemize}
+\item In the LL case with $s=2$ take $t\le u$, and subdivide
+$[c,2]$ into $24$ equal subintervals. If $u\in[l,r]$, use
+\[
+  B_2(c,l)+\tfrac12\big(D_2(l,l)+D_2(r,c)\big).
+\]
+Indeed $D_2(t,u)\le D_2(u,u)\le D_2(l,l)$.
+\item In other LL cases take $B_s(c,c)$ with $s$ increased to
+$-1$ if necessary. Bound either $D$ by $D_1(2,c)$ for $s=1$
+and by $D_0(c,c)$ for $s\le0$.
+\item For LH, the loss with the low argument first is at most
+$D_s(2,2)$ for $s=1,2$ and $D_0(c,2)$ otherwise. For this
+comparison first reduce the high argument to two.
+\end{itemize}
+In these upper bounds the functions are extended by continuity
+to the endpoints of the indicated intervals.
+
+\subsection{Two summations}
+For both calculations use the exact polynomial integral
+$T(a)=\tfrac{3003}{2048}\int_a^1(1-x^2)^6\,dx$. Each height bin
+is subdivided uniformly. Use the smaller value of the height
+density in the lower sum for $A$, the larger for $B,D$, and
+the smaller $b_s$ in $D$.
+
+The calculation in \code{caps.py} uses eight subdivisions per
+bin. For $\rho\le0$ or equal thresholds use
+\begin{equation}\label{polar}
+ K(a,b,\rho)=\int_{-1}^{\rho}
+ \left(1-\frac{a^2+b^2-2vab}{1-v^2}\right)_+^{13/2}
+ \frac{dv}{2\pi\sqrt{1-v^2}} .
+\end{equation}
+Indeed, for projected length $r\ge\max(a,b)$ on the two-axis
+plane, let $\alpha=\arccos(a/r)$ and $\beta=\arccos(b/r)$.
+In this range of cosines $\arccos v\ge|\alpha-\beta|$.
+The overlap length in radians is
+$(\alpha+\beta-\arccos v)_+$. Its derivative in $v$ is
+$1/\sqrt{1-v^2}$ where the overlap is positive. Positivity
+is equivalent to $r^2>(a^2+b^2-2vab)/(1-v^2)$, up to endpoints,
+by the cosine addition formula. The probability of $r^2>z$
+for $z\in[0,1]$ is $(1-z)^{13/2}$ by spherical integration.
+Integrating the derivative and averaging gives \eqref{polar}.
+Round the upper limit to the right on a mesh of width $1/4000$.
+On each interval take the positive part in \eqref{polar} at the
+right endpoint, where it is largest, and the factor
+$1/\sqrt{1-v^2}$ at the endpoint of larger absolute value. The
+first interval has zero contribution. This calculation uses
+integer square roots and rounds outwards, with scale $10^{18}$
+for probabilities. It bounds $\pi$ by the alternating series for
+$16\arctan(1/5)-4\arctan(1/239)$.
+
+The calculation in \code{slices.py} uses twelve subdivisions per
+bin. Put $T_{14}(z)=\int_z^1g_{14}(w)\,dw$ for $0\le z\le1$,
+zero for $z>1$. Given first coordinate $x$, the normalized
+orthogonal component is uniform on the sphere in $\R^{14}$.
+Thus for the loss terms use
+\[
+ K(a,b,\rho)=\int_a^1 g_{15}(x)
+    T_{14}\left(\frac{b-\rho x}{\sqrt{(1-\rho^2)(1-x^2)}}\right)dx.
+\]
+For equal thresholds in the double score terms integrate twice
+over the part where the second coordinate along its cap axis
+is at least the first. Replace $b$ by $x$ in this integral and
+multiply by two. The argument of $T_{14}$ is nonnegative and
+increasing in both calculations, since $\rho<0$ in the first
+and the replacement gives a positive multiple of
+$x/\sqrt{1-x^2}$ in the second. Use left sums of step $1/5000$
+in $x$, rounding the argument of $T_{14}$ down on the mesh of
+width $1/60000$, with left sums on that mesh for $T_{14}$.
+This calculation rounds outwards using scale $10^{14}$ and
+$333/106<\pi<355/113$.
+
+\medskip
+Both checks give the bounds of Theorem~\ref{triples}. Run with
+Python 3.11 or later and assertions enabled. No external Python
+packages are needed. The scripts print upper bounds for $1/A$
+and for the seven entries in table order in units of $10^{-10}$.
+These inequalities are necessary conditions on local data. To use
+them for a density bound requires further control of the triples
+and a condition giving \eqref{rule}.
 \end{document}

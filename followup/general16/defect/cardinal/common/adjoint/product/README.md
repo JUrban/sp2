@@ -20,6 +20,6 @@ OMP_NUM_THREADS=10 /tmp/d16-product
 python -B differentiate.py --jobs 10
 ~~~
 
-[Direct checker](check.cc) · [Log](check.log) · [Independent coefficient implementation](differentiate.py)
+[Direct checker](check.cc) · [Log](check.log) · [Independent coefficient implementation](differentiate.py) · [Log](differentiate.log)
 
-The first checker takes derivatives before clearing denominators and uses fraction-free symmetric elimination. It verifies all 16,780,500 matrix tests and the three corresponding scalar estimates. The second takes derivatives on the cleared polynomial coefficients and checks the signs of characteristic polynomials. These are internal checks of the finite computation. The analytic proofs still need outside review.
+The first checker takes derivatives before clearing denominators and uses fraction-free symmetric elimination. It verifies all 16,780,500 matrix tests and the three corresponding scalar estimates. The second takes derivatives on the cleared polynomial coefficients and checks the signs of characteristic polynomials. It also passed all 16,780,500 matrix tests and the scalar estimates. These are internal checks of the finite computation. The analytic proofs still need outside review.

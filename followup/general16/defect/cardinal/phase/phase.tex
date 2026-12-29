@@ -1,0 +1,945 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A signed energy for independently perturbed lattice subsets},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PERTURBED SUBSETS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\eps}{\epsilon}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\W}{\mathcal W}
+\newcommand{\parc}{\mathcal K}
+\newcommand{\grad}{\nabla}
+\newcommand{\vv}{\mathsf T}
+\newcommand{\gr}{\operatorname{grad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\RM}{\mathcal R}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\DD}{\mathcal D}
+\begin{document}
+\noindent{\sffamily\color{ink}\huge\bfseries A signed energy for independently\\[2pt]
+perturbed lattice subsets\par}
+\vspace{2mm}
+{\sffamily\color{leaf}SPHERE PACKING IN DIMENSION SIXTEEN}
+\medskip
+
+Let $L$ be the Barnes--Wall lattice of minimum distance two in
+$\R^{16}$. We use the signed partition of unity $C$ of
+\cite[Proposition 3]{card}. It is radial and Schwartz, and
+\[
+ C(0)=1,\quad C|_{L\setminus\{0\}}=0,\quad
+ C(z)>0\ \Longleftrightarrow\ |z|<2,\quad
+ \sum_{x\in L}C(x+z)=1 .
+\]
+For a real signed measure $\mu$ of finite support consider
+\begin{equation}\label{energy}
+ Q(\mu)=\iint C(z-w)\,d\mu(z)d\mu(w)
+                 -\sum_{x\in L}|(C*\mu)(x)|^2 .
+\end{equation}
+Nonnegativity on the counting measures of all finite packings
+would give the general sphere packing conjecture in this
+dimension. Indeed for centers at mutual distances at least two
+the first term is at most the number $N$ of centers. The samples
+in the second sum add to $N$. By Cauchy--Schwarz at least $N$
+are positive, hence in the union of open balls of radius two.
+Counting in large balls proves upper number density at most $1/16$.
+We do not know the general sign.
+
+\begin{theorem}\label{main}
+There is a constant $\eps>0$ with the following property.
+Let $a\in L^*$ be any reciprocal lattice point. Use any finite
+subset $J\subset L$ and any positions
+\[
+                 z_x=x+a+d_x,\quad |d_x|\le\eps
+                            \quad (x\in J)
+\]
+of mutual distances at least two. Then
+\[
+             Q\Big(\sum_{x\in J} f_x\delta_{z_x}\Big)\ge0
+              \quad\text{for every real vector }(f_x)_{x\in J}.
+\]
+Equality requires every site of nonzero weight to lie in $L$.
+\end{theorem}
+
+A single shift $a$ works throughout the set. Neither the
+weights nor the movements must come from a global motion.
+The fixed sampling lattice in \eqref{energy} is important.
+Translating the input alone changes the inequality. Previously
+\cite{bend} handled small movements about $L$ with unit weights,
+and arbitrary weights for small movements by isometries.
+The new step uses the openings of contacts of the packing.
+\newpage
+\section{The three kinds of shift}
+Write $S$ for the 4320 contacts of $L$, and put $c(n)=C(\sqrt n)$,
+with the radial convention. We recall the following facts from
+\cite{card,bend,grid}. The squared argument is important.
+\begin{align*}
+ c(2)&=1/32, &c'(4)&=-1/6144,\\
+ c(2k)&=c'(2k)=0\quad(k\ge3),&
+ c(2k+1)&<0\quad(k\ge2),\\
+ \widehat C(\xi)&=0\quad(|\xi|^2=2,3,\ldots),&
+ \widehat C(0)&=16 .
+\end{align*}
+Use $e^{-2\pi i x\cdot\xi}$ in the Fourier transform on Euclidean space.
+The quotient $L^*/L$ has the zero class, 135 classes with
+minimum squared norm two (shallow), and 120 with minimum
+squared norm three (deep). Norm parity is constant on a class.
+The contact set generates $L$, and every nonempty positive-radius
+shell of $L$ is a spherical 7-design, as recalled on page 9.
+For a shallow shift one can choose coordinates in which
+\begin{equation}\label{coord}
+ P=\sqrt2 D_{16},\qquad a=\sqrt2 e_1,\qquad
+ L=P+\RM/\sqrt2 ,
+\end{equation}
+where $D_{16}$ is the even-sum integer lattice and $\RM$ consists
+of the 32 binary affine functions on the coordinate index set
+$\ff_2^4$. Here and below we freely relabel to change $a$ by a
+lattice point. For \eqref{coord} see \cite[Section 1]{half}.
+
+\paragraph{Quantitative statements.}
+Set $d_x=f_x=0$ outside $J$, and $g_x=f_x d_x$ throughout $L$.
+For $R=L$ or $P$ put $S_R=R\cap S$. For any scalar or vector
+field $w$ supported on $J$ write $\Delta_p w_x=w_{x+p}-w_x$ and
+\begin{align*}
+ \E_R(w)&=\tfrac12\sum_{x\in L,\,s\in S_R}|\Delta_s w_x|^2,\\
+ \Op_R(w)&=\sum_{s\in S_R,\,x,x+s\in J}
+                   |w_x|^2(s\cdot\Delta_s d_x)_+,\qquad
+ D_R(w)=\E_R(w)+\Op_R(w).
+\end{align*}
+Thus only actual openings in the longitudinal direction earn
+credit, and each coset of $R$ is tested separately.
+
+For sufficiently small $\eps$ the lower bounds we prove on $Q$
+are positive constants times the following expressions.
+\[
+ \begin{array}{c|c}
+ a\pmod L &\text{expression}\\\hline
+ 0&D_L(g)\\
+ \text{deep}&D_L(f)\\
+ \text{shallow}&D_P(f)+D_L(g)
+ \end{array}
+\]
+A finitely supported field of zero difference energy vanishes.
+This yields the equality assertion in Theorem~\ref{main}.
+\newpage
+\section{An estimate using the openings}
+All constants below are uniform in finite supports. Both $L$ and
+$P$ are generated by their respective contacts. Write $h(p)$
+for a bound decreasing faster than any power of $1+|p|$, which
+may change. The following two estimates will control all errors.
+
+\begin{lemma}\label{weighted}
+For $R=L$ or $P$, $p\in R$ and small enough $\eps$ one has
+\begin{align}
+  \W_R(w)&:=\sum_{x\in L,\,s\in S_R}
+       |w_x|^2|\Delta_s d_x|^2
+       \le C_0\big(\eps\Op_R(w)+\eps^2\E_R(w)\big),\label{W}\\
+  \|\Delta_p w\|_2&\le C_1|p|\E_R(w)^{1/2},\qquad
+  \|\,|w|\,|\Delta_p d|\,\|_2\le C_1(1+|p|)^2
+            \big(\W_R(w)^{1/2}+\eps\E_R(w)^{1/2}\big)
+                                .\label{long}
+\end{align}
+\end{lemma}
+\begin{proof}
+The unweighted estimate for a vector field $v$ is
+\[
+  \sum_{x,s}|\Delta_s v_x|^2\le8\sum_{x,s}|s\cdot\Delta_s v_x|^2
+                     \qquad(s\in S_R).
+\]
+Indeed the directional bound of \cite[Lemma 4]{bend} applies to the
+full $4320$ contacts and also to the $480$ signed pairs generating
+$P$, as proved there before averaging. Integrate the character
+inequality on the torus. Apply this estimate to $v_x=w_{x,j}d_x$
+for each component of $w$ and sum. Expanding one difference,
+and using $|d_x|\le\eps$, gives
+\[
+ \W_R(w)\ll \sum_{x,s}|w_x|^2|s\cdot\Delta_s d_x|^2
+                                  +\eps^2\E_R(w).
+\]
+Terms with $x+s\notin J$ cost $O(\eps^2\E_R(w))$ since
+$w_{x+s}=0$. On a contact with both endpoints in $J$,
+$s\cdot\Delta_s d_x\ge-|\Delta_s d_x|^2/2$ by separation.
+The squares of negative parts therefore cost at most
+$\eps^2\W_R(w)$ before the implied constant. The squares of
+positive parts cost at most $4\eps\Op_R(w)$. Absorb to get~\eqref{W}.
+
+For~\eqref{long}, write $p$ as a sum of $O(|p|)$ contacts.
+One can expand a fixed basis of $R$ this way first. Telescope
+along these steps and use the triangle inequality. For the second
+estimate replace $w_x$ at each step by its value there, paying
+at most $2\eps$ times the first estimate for the partial shift.
+\end{proof}
+
+All estimates with a fixed translate of $w$ in the second
+norm of~\eqref{long} also hold, for translation in $R$, with
+at most a further polynomial factor in the translation length.
+This follows by subtracting $w$ and using $|\Delta_p d|\le2\eps$.
+
+\newpage
+\subsection{The first moment of a kernel}
+
+Let $\parc_R$ be the closed cone generated by $ss^\vv$ for
+$s\in S_R$ in the space of real symmetric matrices.
+It has interior since even the $480$ contacts span this space
+by their outer products. In fact their sum is a positive multiple
+of the identity.
+
+We use a smooth family of symmetric matrices $A_p(u,v)$ on
+the target space of the field $w$, for $p\in R$ and $u,v$
+near zero in $\R^{16}$. Assume the matrices and their derivatives
+are bounded by $h(p)$ there, and
+\begin{equation}\label{cond}
+ A_p(u,v)=A_{-p}(v,u),\qquad
+                  \sum_{p\in R} A_p(u,u)=0.
+\end{equation}
+For a vector $z$ in the target space define
+\[
+   M(u,z)=\sum_{p\in R}
+       \big(\nabla_v(z^\vv A_p(u,v)z)|_{v=u}\big)p^\vv.
+\]
+
+\begin{lemma}\label{force}
+Assume $M(u,z)$ is symmetric for all small $u$ and
+$M(0,z)\in\operatorname{int}\parc_R$ for every unit $z$.
+For some $\lambda>0$, all sufficiently small $\eps$ give
+\begin{align}
+ &\sum_{x\in L,p\in R} w_x^\vv
+       \big(A_p(d_x,d_{x+p})-A_p(0,0)\big)w_{x+p}
+  \ \ge\ \lambda\Op_R(w)-O(\sqrt\eps\,D_R(w)).\label{stress}
+\end{align}
+\end{lemma}
+\begin{proof}
+Taylor expand at $v=d_x$ with $u=d_x$.
+Put $B_p(u)=A_p(u,u)-A_p(0,0)$. Its contribution on the left
+of~\eqref{stress} is
+\[
+  \sum_{x,p} w_x^\vv B_p(d_x)\Delta_p w_x
+    =-\tfrac12\sum_{x,p}
+          \Delta_p(w^\vv B_p(d))_x\,\Delta_p w_x .
+\]
+We used the zero sum to introduce the first difference.
+The displayed equality uses $B_{-p}=B_p$.
+This costs $O(\sqrt\eps\,D_R(w))$ by Lemma~\ref{weighted},
+since $\|B_p(u)\|\le\eps h(p)$ and the derivative is bounded by
+$h(p)$. For the term linear in $\Delta_p d_x$ we can replace
+$w_{x+p}$ by $w_x$ at that same cost. The quadratic remainder
+is $O(\eps D_R(w))$ by~\eqref{long}, applying
+$2|w_x||w_{x+p}|\le |w_x|^2+|w_{x+p}|^2$.
+\newpage
+We are left with
+\[
+           \sum_{x,p} F_p(d_x,w_x)\cdot\Delta_p d_x ,
+      \qquad F_p(u,z)=\nabla_v(z^\vv A_p(u,v)z)|_{v=u}.
+\]
+Write $M(u,z)=\sum_{s\in S_R}a_s(u,z)ss^\vv$,
+with $a_s$ smooth near the unit sphere and homogeneous of degree
+two in $z$, satisfying
+\[
+        \lambda |z|^2\le a_s(u,z)\le C_2|z|^2 .
+\]
+Indeed an interior point admits a representation positive on
+every generator by subtracting a small multiple of their sum.
+Use a linear right inverse for small changes and a smooth
+partition of unity on the compact sphere. Extend by zero at $z=0$.
+The resulting functions have first derivatives in $z$ bounded by
+$C_3|z|$ and in $u$ by $C_3|z|^2$.
+
+Subtract $a_s s$ from $F_s$ at each contact. The subtracted part
+contributes at least $\lambda\Op_R(w)-O(\eps D_R(w))$ by the
+separation inequality used in Lemma~\ref{weighted}. The boundary
+with $x+s\notin J$ costs at most $O(\eps\E_R(w))$.
+The remaining vector coefficients $G_p$ satisfy
+$\sum_p G_p(u,z)p^\vv=0$.
+
+Here are details on using this cancellation. Choose a basis
+$b_1,\ldots,b_{16}$ of $R$, and write $p=\sum n_j b_j$.
+In the remaining sum replace $\Delta_p$ by
+$\Delta_p-\sum n_j\Delta_{b_j}$. This is a sum of
+$O((1+|p|)^2)$ translated second differences
+$\pm\Delta_{b_j}\Delta_{b_k}$ at shifts of length $O(1+|p|)$.
+Indeed telescope along signed basis steps, replacing a negative
+step by minus the positive one translated back, then telescope
+each translation minus the identity.
+
+Move one difference onto $G_p(d,w)$ by summation by parts.
+For a fixed basis step with endpoints $x,y$ its difference is
+bounded by
+\[
+ h(p)\left[
+    (|w_x|+|w_y|)|w_y-w_x|
+      +(|w_x|^2+|w_y|^2)|d_y-d_x|\right] .
+\]
+This follows from the derivative bounds above, enlarging $h$
+at the finitely many contact steps. Multiply by the shifted
+difference of $d$ and sum using Cauchy--Schwarz,
+\eqref{W} and~\eqref{long}, including the translated version.
+The result is $O(\sqrt\eps D_R(w))$, since fixed polynomial
+factors in $1+|p|$ are summable against $h(p)$. This proves
+\eqref{stress}.
+\end{proof}
+\newpage
+\section{Two tests for a translation}
+For $a\in\R^{16}$ set
+\begin{align*}
+ T_a(t)&=\sum_{p\in L}C(p+a)e^{it\cdot p},\qquad
+ m(t)=\sum_{s\in S}(1-\cos t\cdot s),\\
+ J(a)&=\sum_{p\in L}\nabla C(p)p^\vv
+                -\sum_{y\in L+a}\nabla C(y)y^\vv .
+\end{align*}
+Consider the following strict tests for this one $a$,
+\begin{equation}\label{test}
+ 1-|T_a(t)|^2\ge c_0 m(t)\quad(t\in\R^{16}),\qquad
+            J(a)\in\operatorname{int}\parc_L
+\end{equation}
+for some $c_0>0$.
+\begin{theorem}\label{fixed}
+If~\eqref{test} holds then $Q(\mu)\gg D_L(f)$ under the hypotheses
+of Theorem~\ref{main} with this fixed $a$, allowing $\eps$ to depend
+on $a$ and dropping $a\in L^*$. Conversely, if $Q(\mu)\ge0$ for
+all such data then $|T_a|\le1$ and $J(a)\in\parc_L$.
+\end{theorem}
+\begin{proof}
+Use $R=L$ and the scalar kernel
+\[
+ A_p(u,v)=C(p+v-u)-\sum_{y\in L+a} C(y+u)C(y+p+v).
+\]
+Its quadratic sum on $f$ is $Q(\mu)$. The identities~\eqref{cond}
+follow by translation and the partition of unity. At $(0,0)$
+the Fourier multiplier of this kernel on $L$ is $1-|T_a|^2$.
+The moment $M(u,1)$ is $J(a+u)$. Indeed in the second term
+of the differentiated sum write $p=(y+p+u)-(y+u)$ and use
+$\sum_p\nabla C(y+p+u)=0$. Both matrices in $J$ are symmetric
+by radiality. Apply Lemma~\ref{force} and integrate~\eqref{test}
+on the torus to prove sufficiency.
+
+For necessity take $d=0$ to obtain the first weak test by Fourier
+series and continuity. If the second fails, separation of cones
+gives a real symmetric $B$ with
+\[
+     s^\vv B s\ge0\quad(s\in S),\qquad \Tr(BJ(a))<0 .
+\]
+Choose a nonzero real smooth cutoff $\psi$ supported in the unit
+ball. Take $f_x=\psi(x/r)$, $d_x=\delta Bx/r$ on its support.
+Use a small fixed $\delta>0$ and let $r$ increase. These movements
+are sufficiently small and preserve separation, since contact
+lengths do not decrease and the next possible length is $\sqrt6$.
+\newpage
+In this calculation we may extend the linear formula for $d$
+beyond the support, with a smooth truncation to zero between
+radii $2r$ and $3r$. Then $|\Delta_p d|\ll \delta|p|/r$.
+The frozen term with $A_p(d_x,d_x)$ costs $O(r^{14})$ by the
+summation by parts on page 4, since both differences there
+gain a power of $r^{-1}$ and $O(r^{16})$ sites contribute per
+shift. The Taylor remainder and replacement of $f_{x+p}$ by $f_x$
+in the linear term also cost $O(r^{14})$. On the support and
+for $|p|\le r$ we have $\Delta_p d_x=\delta Bp/r$. Longer steps
+cost less than any inverse power by rapid decay. Thus
+\[
+       Q(\mu)=\frac{\delta}{r}\sum_x f_x^2
+                      \Tr(BJ(a+d_x))+O(r^{14}).
+\]
+Take $\delta$ small enough to keep the trace uniformly negative.
+Since $\sum f_x^2$ grows as a positive constant times $r^{16}$,
+this contradicts nonnegativity.
+\end{proof}
+This test at a continuum of translated copies is necessary for
+the assertion with arbitrary weights. Failure would not by itself
+disprove the conjectured energy inequality for counting measures.
+
+\section{The deep shifts}
+Take a class $L+a$ of minimum squared norm three in $L^*$.
+Write $U$ for its 512 shortest vectors. We need some symmetries
+of one class, which we recall using the first model of \cite{grid}.
+For this paragraph the coordinates differ from~\eqref{coord}.
+Let $H$ consist of integer vectors whose odd positions have
+even cardinality and binary index sum zero, and
+$L=H\cup(H+\mathbf1/2)$. Then $L^*=D_{16}+\RM/2$.
+Write the class representative as $z+\ones_A/2$, where $A$
+is a binary hyperplane and $z\in D_{16}$. The class is specified
+by the unordered pair $A,A^c$ and the binary sum $b$ of the
+indices of odd entries of $z$. The linear part of $\ones_A$
+has value one at $b$.
+
+The vectors of $U$ have half signs on $A$ or $A^c$, with an odd
+set of minus signs, and one additional signed unit on the other
+side. Its position is $b$ plus the sum of the minus-sign indices.
+This counts $2\cdot128\cdot2=512$. The lattice symmetries are
+transitive on the entire shell of norm squared three in $L^*$.
+Indeed affine permutations match a hyperplane and an outside
+position. To match signs, extend the required changes to an even
+set of index sum zero on the sixteen positions. The seven unused
+outside positions affinely span their hyperplane, so this is
+possible since the prescribed changes on the half entries
+have even size. Such sign changes preserve $L$. In particular
+the stabilizer of the class is transitive on $U$.
+\newpage
+Every shell of this class has scalar second moment. Index
+translations preserve $b$ and act transitively on positions.
+Sign changes on a binary plane inside $A$ or inside $A^c$
+preserve the class, and can flip exactly one of any two given
+positions. Also $U$ is a spherical 4-design. Here are details.
+For a uniform vector $y\in U$,
+\[
+   \EE y_i^4=3/32,\qquad \EE y_i^2 y_j^2=1/32\quad(i\ne j).
+\]
+The extra position is uniform on the opposite side by the formula
+for its index. These moments now follow by conditioning on which
+side has half signs. Monomials with just two odd exponents vanish
+by the sign changes, and those with four distinct odd positions
+vanish by the free sign on the additional unit or by uniformity
+of any four half signs. Odd degrees vanish by central symmetry.
+This gives the required moments.
+
+\begin{lemma}\label{decomp}
+Every contact in $S$ is a sum of two elements of $U$. Every
+vector of odd squared norm $n\ge5$ in $L+a$ is a sum of an odd
+number of elements of $U$, at most $n-2$.
+\end{lemma}
+\begin{proof}
+For $v\in S$ or $v\in L+a$ the products $v\cdot y$, $y\in U$,
+are integers since $a\in L^*$ and $|a|^2$ is integral.
+The ratio of fourth to second moments is
+$3\cdot3|v|^2/18=|v|^2/2$.
+Thus for $|v|^2\ge4$ some $y$ has $v\cdot y\ge2$.
+If $v$ is a contact then $v-y$ is in the odd class of minimum
+square three, and has square at most three. This proves the
+first assertion.
+
+For $v$ of square $n\ge5$ in the class, $v-y$ is a lattice
+vector of even square $m\le n-1$. Any nonzero lattice vector
+of square $m$ is a sum of at most $m/2-1$ contacts.
+Indeed for $m>4$ some contact has product at least three with it.
+Use the ratio $5\cdot4m/20=m$ of sixth to fourth moments
+from the design on $S$, then integrality. Subtraction reduces
+the square by at least two, giving induction from $m=4$.
+Now use two elements of $U$ per contact and include $y$.
+\end{proof}
+
+Denote by $N_n$ the shell count at odd square $n$ in the class.
+The arithmetic in the last section proves
+\begin{align}
+ \sum_{n\ge5}N_n(n-2)^2 |c(n)|&<0.94,\label{pathcost}\\
+ c'(3)<-0.004,\qquad
+       \sum_{n\ge5}N_n n c'(n)/8&<0.22.\label{deepslope}
+\end{align}
+These sums use only odd $n$.
+\newpage
+\begin{prop}\label{deep}
+Both strict tests~\eqref{test} hold at every deep shift.
+\end{prop}
+\begin{proof}
+Write $Z=e^{it\cdot a}T_a(t)$. It is real by the symmetry of
+$L+a$. For either $\sigma=1$ or $-1$ put
+$h_\sigma(v)=1-\sigma\cos(t\cdot v)$ and denote averages over
+a shell by an overline with subscript $n$. Since the sum of
+the interpolation coefficients is one,
+\[
+     1-\sigma Z
+        =512c(3)\overline h_{\sigma,3}
+             -\sum_{n\ge5} N_n |c(n)|\overline h_{\sigma,n}.
+\]
+In Lemma~\ref{decomp} choose a uniform shortest representation
+of a uniform shell vector $v$. The distribution of a uniformly
+chosen step $y$ on its path is uniform on $U$ by transitivity.
+Since the number of steps $k$ is odd, $\sigma e^{it\cdot v}$
+is the product of their $\sigma e^{it\cdot y}$. The triangle
+inequality followed by Cauchy--Schwarz gives
+$h_\sigma(v)\le k\sum h_\sigma(y)$. Thus
+$\overline h_{\sigma,n}\le(n-2)^2\overline h_{\sigma,3}$.
+As $512c(3)\ge1$, \eqref{pathcost} gives
+\[
+           1-\sigma Z\ge0.06\,\overline h_{\sigma,3}.
+\]
+For each contact its two-step representation similarly bounds
+$1-\cos t\cdot s$ by twice the sum of $h_\sigma$ at its two
+steps. Hence $1-|Z|^2\ge 1-|Z|\gg m(t)$.
+
+For the other test, $\sum_{p\in L}\nabla C(p)p^\vv
+=-(1080/3072)I$. The corresponding moment at $a$ is scalar
+by the shell symmetries with coefficient
+$\sum N_n n c'(n)/8$. Its first term is $192 c'(3)$, so
+\eqref{deepslope} puts this coefficient below $-0.548$.
+Thus $J(a)$ is a positive multiple of the identity.
+\end{proof}
+This proves the deep case of Theorem~\ref{main}. The first
+test fails at the other two kinds of reciprocal shifts.
+At zero $T_0=1$, and at a shallow shift $|T_a|=1$ on all
+characters trivial on $P$. The second variation with respect
+to the displacements will handle both cases.
+
+\paragraph{Shell designs used in the proof.}
+We include the short argument for all shells of $L$.
+In the coordinates of page 7 use the symmetries proved in
+\cite[Section 1]{tiles}. These include arbitrary signs on any
+specified seven coordinates, affine index permutations and
+an orthogonal map with first row equal to one half on four
+positions and zero elsewhere. The index permutations are
+triply transitive. Write $m_{ij\cdots}$ for the average on a
+shell of the product of those powers of distinct coordinates.
+Odd exponents vanish through degree seven. Invariance of the
+fourth and sixth moments on one axis under the stated map gives
+\[
+ 16m_4=4m_4+36m_{22},\qquad
+ 64m_6=4m_6+180m_{42}+360m_{222}.
+\]
+Multiply the fourth-moment identity $m_4=3m_{22}$ by the
+constant squared radius to get $m_6+15m_{42}=6m_{42}+42m_{222}$.
+Thus $m_6=5m_{42}=15m_{222}$. Together with the radius
+these are precisely the spherical moments.
+\newpage
+\section{Moving weighted points off their labels}
+Let
+\[
+  \sigma=\sum_x f_x(\delta_{x+d_x}-\delta_x),\qquad
+  I(\sigma)=\iint C(z-w)d\sigma(z)d\sigma(w).
+\]
+Here and below $x$ ranges over $L$ unless specified otherwise.
+Set $H_2=D^2 C$ and $(\DD g)_x=\sum_{p\in L}\nabla C(p)\cdot g_{x+p}$.
+We use the following quadratic form estimate, proved in
+\cite[Proposition 3]{bend} for every finitely supported vector field,
+\begin{equation}\label{bend}
+     -\sum_{x,p}g_x^\vv H_2(p)g_{x+p}
+              \ge \|\DD g\|_2^2+5\cdot10^{-6}\E_L(g).
+\end{equation}
+We also have $\|\DD g\|_2\ll \E_L(g)^{1/2}$ by the zero sum
+of the gradients and~\eqref{long}.
+
+\begin{prop}\label{dip}
+Under the separation and small movement assumptions,
+\[
+      I(\sigma)\ge \|\DD g\|_2^2+c_1 D_L(g),\qquad
+                         Q(\sigma)\ge c_2 D_L(g)
+\]
+for fixed positive $c_1,c_2$.
+\end{prop}
+\begin{proof}
+For the first expression use $R=L$ in Lemma~\ref{force} with
+\[
+ A_p(u,v)=-\int_0^1\int_0^1 H_2(p+t v-r u)\,dt\,dr ,
+               \qquad w=g .
+\]
+The mixed difference formula gives
+$I(\sigma)=\sum_{x,p} g_x^\vv A_p(d_x,d_{x+p})g_{x+p}$.
+The partition identity, differentiated twice, gives the zero
+sum in~\eqref{cond}. The other symmetry follows by interchanging
+$t,r$ and using evenness. To see the required symmetry of
+$M(u,z)$, the matrix $\sum_p\nabla C(p+y)p^\vv$ is symmetric
+for all $y$. Indeed $\sum_p\nabla C(p+y)=0$ allows replacing
+$p^\vv$ by $(p+y)^\vv$. Differentiate twice in direction $z$,
+put $y=(t-r)u$, and integrate with weight $-t$.
+
+Denote the number of lattice vectors of squared length $n$ by
+$B_n$. Differentiating $H_2(p)=2c'(n)I+4c''(n)pp^\vv$
+and using the spherical second and fourth moments on the shells gives
+\begin{equation}\label{cubic}
+ M(0,z)=b(|z|^2 I+2zz^\vv),\qquad
+ b=-\sum_{n\ge4} B_n
+           \left(\frac n8 c''(n)+\frac{n^2}{72}c'''(n)\right).
+\end{equation}
+The last section proves $b>0$. These sums use even $n$.
+\newpage
+For unit $z$, $I+2zz^\vv$ is proportional with positive factor
+to $\sum_{s\in S}(s\cdot z)^2ss^\vv$. It is an interior point
+of $\parc_L$. Otherwise there would be a nonzero symmetric $B$
+such that $s^\vv Bs\ge0$ on $S$ and the pairing with this
+matrix vanishes. Then
+\[
+          \sum_{s\in S}(s\cdot z)^2(s^\vv Bs)^2=0 ,
+\]
+which is impossible by the spherical 6-design property since
+the same polynomial has strictly positive spherical integral.
+Apply Lemma~\ref{force} and~\eqref{bend} and reduce $\eps$
+to get the first assertion.
+
+For the sampled term we give an estimate valid also for the
+next case. Write $\sigma_a$ for $\sigma$ translated by $a$ and
+\[
+ (\DD_a g)_x=\sum_{p\in L}\nabla C(p+a)\cdot g_{x+p} .
+\]
+Then, for fixed $a$,
+\begin{equation}\label{sample}
+   \|(C*\sigma_a)|_L-\DD_a g\|_2
+       \ll \sqrt\eps\,D_L(g)^{1/2} .
+\end{equation}
+Indeed use evenness and integrate
+$\nabla C(p+a+t d_{x+p})\cdot g_{x+p}$ in $0\le t\le1$.
+Replacing $d_{x+p}$ by $d_x$ costs the bound on the right by
+Lemma~\ref{weighted} and rapid decay, using the reversed shift.
+Subtract the result with $d_x=0$. The coefficient difference sums
+to zero over $p$, so replace $g_{x+p}$ by $\Delta_p g_x$,
+giving $O(\eps\E_L(g)^{1/2})$. This proves~\eqref{sample}.
+Taking $a=0$ gives the second assertion after reducing $\eps$.
+\end{proof}
+
+Since $C$ is cardinal on $L$, adding an arbitrary finite linear
+combination of masses on $L$ does not change $Q$. This follows
+by expanding both terms of~\eqref{energy}. Thus Proposition~\ref{dip}
+settles the zero case of Theorem~\ref{main}. In particular
+the sign here allows arbitrary directions of movement and
+arbitrary real weights at the same time. This is the step for
+which we use separation in addition to the second variation
+from \cite{bend}.
+
+\section{The shallow shifts}
+Use~\eqref{coord} throughout this section. Put
+$\nu=\sum_x f_x\delta_{x+a}$, so our measure is
+$\mu=\nu+\sigma_a$. We will bound the two pure terms first.
+\newpage
+On $a+L$ the nonzero interpolation coefficients are precisely
+$1/32$ at the vectors $u=\pm\sqrt2 e_j$. Denote their set by $U$.
+The averaged squared difference identity gives
+\[
+  Q(\nu)=\frac1{2\cdot32^2}\sum_{u,v\in U}
+                   \|\Delta_{u-v} f\|_2^2\gg\E_P(f)
+\]
+since all generators in $S_P$ occur as differences.
+Moreover
+\begin{equation}\label{pure}
+          Q(\sigma_a)\ge c_3 D_L(g)-O(\eps D_P(f)).
+\end{equation}
+In fact the first term $I(\sigma)$ does not change under
+translation. The linear part $\DD_a$ in~\eqref{sample} satisfies
+$\|\DD_a g\|_2^2\ll \E_P(g)$ since the gradients sum to zero
+on each class $a+r+P$, $r\in L$, by central symmetry.
+Here $2a\in P$ and $2L\subset P$. Thus~\eqref{long} applies
+after subtracting one value of $g$ in each class. Finally
+\begin{equation}\label{P}
+     \E_P(g)\ll \eps^2\E_P(f)+\W_P(f)\ll\eps D_P(f)
+\end{equation}
+by the product rule and~\eqref{W}. This proves~\eqref{pure}
+using Proposition~\ref{dip}.
+
+\subsection{Cancellation on each class}
+
+Expand the cross term $Q(\mu)-Q(\nu)-Q(\sigma_a)$ as
+\begin{equation}\label{cross}
+     2\sum_{x\in L,p\in L} f_{x-p}\, g_x\cdot B_p(d_x),
+\quad B_p(v)=\int_0^1\nabla F_p(t v)\,dt ,
+\end{equation}
+where
+\[
+ F_p(v)=C(p+v)-\frac1{32}\sum_{u\in U}C(p+u+v).
+\]
+Indeed $C$ sampled from the unchanged endpoint is supported
+on its 32 neighbors in $U$, and
+$v\cdot B_p(v)=F_p(v)-F_p(0)$.
+For each class $r+P$ in $L$ one has the exact identity
+\begin{equation}\label{period}
+        \sum_{p\in r+P} F_p(v)=0\qquad(v\in\R^{16}).
+\end{equation}
+All $u\in U$ agree modulo $P$, so this is equality of two
+periodizations. The only possible distinguishing frequencies
+in $P^*$ have all coordinates in $(\Z+1/2)/\sqrt2$.
+Their squared norms are integers at least two, where
+$\widehat C$ vanishes. This proves~\eqref{period} by Poisson
+summation. In particular $B_p(v)$ sums to zero on every class.
+\newpage
+A companion first-moment cancellation is
+\begin{equation}\label{class}
+                \sum_{p\in r+P} B_p(0)p^\vv=0\qquad(r\notin P).
+\end{equation}
+In the term with $u\in U$ we can replace $p^\vv$ by $(p+u)^\vv$
+since the gradients sum to zero over the shifted class.
+Thus we compare the sums of $\nabla C(p)p^\vv$ on $r+P$
+and $r+a+P$. The class $r$ has at least eight half coordinates
+in units of $\sqrt2$. Flipping a single one of those coordinates
+interchanges the two lists. Flipping two preserves each list
+and shows all off-diagonal entries vanish. The diagonals
+agree, proving~\eqref{class}.
+
+On the other hand
+\begin{equation}\label{shallowstress}
+       \sum_{p\in L} B_p(0)p^\vv=J(a)
+             =\left(-1080/3072-8c'(2)-1920c'(4)\right) I .
+\end{equation}
+Indeed on $a+L$ the shell of squared norm four consists
+of half signs in units of $\sqrt2$ on one of 30 affine
+hyperplanes, with odd parity of minus signs. It has 3840
+members. The two shells of squared norms two and four have
+scalar second moments. The last section gives
+$c'(2)=1/256-(\log16+2)/64$, so~\eqref{shallowstress} is
+a positive multiple of $I$.
+
+\subsection{A comparison of movements across classes}
+We will use the following estimate when translating the
+coefficients of~\eqref{cross} into the same class. It addresses
+the possibility of very different weights on different classes.
+
+\begin{lemma}\label{ratio}
+For each fixed $r\in L$ and any smooth matrix function $B$
+with $B(0)=0$ and first derivative bounded by one near zero,
+\[
+       \|\Delta_r(B(d)g)\|_2
+            \ll_r \eps\big(\E_L(g)^{1/2}+\eps\E_P(f)^{1/2}\big).
+\]
+\end{lemma}
+\begin{proof}
+We detail a local argument. In the quotient $L/P$ the classes
+are the affine words. Fix one of the sixteen positions $j$.
+The size-eight words containing $j$ generate the quotient.
+Indeed, writing $j$ as zero, their functions are $1+\ell$ for
+all nonzero linear forms $\ell$. Three with linear forms summing
+to zero give the constant one, and then one gets the linear forms.
+\newpage
+In each such class the vectors with half signs of even parity
+on the support are contacts. For a unit vector $z$ with
+$|z_j|\ge1/4$, one can choose such a contact $s$ with
+$|s\cdot z|\ge1/(4\sqrt2)$ by averaging its squared projection
+over the signs. Hence $x$ can be joined to $x+r$ by a bounded
+number of these steps followed by one bounded step in $P$,
+with bounds depending only on $r$. There are finitely many
+possible paths, allowing all choices of $j$ and signs.
+
+Use a fixed finite neighborhood of $x$ containing all these
+paths and at each contact step $y\to y+s$ also the point $y-s$.
+Let $G$ be the maximum variation of $g$ between any two points
+of this neighborhood and $H$ the maximum variation of $f$
+between points in the same class there. Then as functions of $x$,
+$\|G\|_2\ll_r\E_L(g)^{1/2}$ and $\|H\|_2\ll_r\E_P(f)^{1/2}$
+by~\eqref{long}.
+
+Put $m=|g_x|$. If $G\ge m/2$, the desired difference at $x$
+is $O(\eps G)$. Otherwise all points in the neighborhood have
+nonzero weights and belong to $J$. Put $z=g_x/m$, choose $j$
+with $|z_j|\ge1/4$ and use a path as above.
+Write $\alpha_y=m/f_y$ on the neighborhood. Then
+\[
+    |\alpha_y|\le2\eps,\quad
+    |d_y-\alpha_y z|\le2\eps G/m,\quad
+    |\alpha_y-\alpha_{y'}|\le4\eps^2 H/m
+                     \quad(y-y'\in P).
+\]
+In each contact step the last bound applies to $y+s,y-s$
+since $2s\in P$. Therefore the two displacements from $d_y$
+to $d_{y+s},d_{y-s}$ are both
+$(\alpha_{y+s}-\alpha_y)z+O((\eps G+\eps^2 H)/m)$.
+Use the separation inequalities at the two opposite steps.
+For $l=|\alpha_{y+s}-\alpha_y|$ they give
+\[
+        l/(4\sqrt2)\ \le\ O((\eps G+\eps^2 H)/m)+O(\eps l).
+\]
+Here the squared displacement errors are at most $2\eps$ times
+the corresponding lengths. Absorb for small $\eps$ and sum on
+the path including the last step within $P$. This gives
+$m|d_{x+r}-d_x|\ll_r\eps G+\eps^2 H$. Now use the Lipschitz
+bound on $B$ and sum squares.
+\end{proof}
+\newpage
+\subsection{Combining the classes}
+
+Choose representatives $r$ for $L/P$ including zero. For
+$p=q+r$, $q\in P$, shift $x$ to $x+r$ in~\eqref{cross}.
+It now reads
+\[
+      2\sum_{x,q,r} f_{x-q}\,g_{x+r}\cdot B_{q+r}(d_{x+r}).
+\]
+We claim we can replace both translated fields $g_{x+r},d_{x+r}$
+by $g_x,d_x$ with total error
+\begin{equation}\label{crosscost}
+       O\big(\sqrt\eps(D_P(f)+D_L(g))\big).
+\end{equation}
+First consider the term involving $B_{q+r}(d)-B_{q+r}(0)$.
+By~\eqref{period} its coefficients sum to zero over $q$
+both before and after the replacement. Subtract $f_x$ from
+$f_{x-q}$. Apply Lemma~\ref{ratio} with the derivative bound
+$h(q)$ by scaling, then Cauchy--Schwarz and~\eqref{long}.
+This gives~\eqref{crosscost}.
+
+For $B_{q+r}(0)$ we need the second cancellation~\eqref{class}.
+Indeed, $r=0$ requires no replacement, and for $r\ne0$
+we have both $\sum_{q\in P} B_{q+r}(0)=0$ and
+$\sum_{q\in P} B_{q+r}(0) q^\vv=0$.
+Thus $\sum_q B_{q+r}(0) f_{x-q}$ is a sum of translated second
+differences in $P$ with absolutely summable coefficients, by
+the basis expansion on page 5. Move one difference onto
+$g_{x+r}$ or $g_x$. The resulting bound is
+$O(\E_P(f)^{1/2}\E_P(g)^{1/2})$, as needed by~\eqref{P}.
+
+After the replacement we have $2\sum_{x,q} f_{x-q}f_x R_q(d_x)$
+where
+\[
+        R_q(v)=\sum_r\big(F_{q+r}(v)-F_{q+r}(0)\big).
+\]
+Use Lemma~\ref{force} with $R=P$, $w=f$ and
+$A_q(u,v)=R_{-q}(u)+R_q(v)$, whose total quadratic sum is
+exactly this expression. The conditions~\eqref{cond} hold
+by~\eqref{period}. The moment at $(u,1)$ is
+\[
+       \sum_{q\in P}\nabla R_q(u)q^\vv
+         =\sum_{p\in L}\nabla F_p(u)p^\vv=J(a+u)-J(u).
+\]
+Indeed the subtracted representatives cancel by~\eqref{period},
+and the last identity uses the zero sum of all gradients.
+It is symmetric, and at zero is interior by~\eqref{shallowstress}.
+The lemma bounds the cross term below by $\lambda\Op_P(f)$
+less~\eqref{crosscost}. Using the bounds on the two pure terms
+and reducing $\eps$ proves the desired estimate with
+$D_P(f)+D_L(g)$. This completes the structural proof of
+Theorem~\ref{main}.
+\newpage
+\section{Radial estimates and reproducibility}
+This section supplies~\eqref{pathcost}, \eqref{deepslope},
+the slope in~\eqref{shallowstress} and the sign in~\eqref{cubic}.
+As in \cite[Section 1]{card} and \cite[Section 3]{bend}, write
+$A,B,D$ for $\theta_2^4,\theta_3^4,\theta_4^4$ at $it$ with
+nome $e^{-\pi t}$. Use
+\[
+ R(t)=\frac{D}{6A^2B^2}
+       -\frac{(A+B)\log(B/A)-2D}{ABD^2},\qquad
+ N(t)=e^{2\pi t}/1536-R(t).
+\]
+Here $R$ is positive increasing and $N>0$. We use
+$R(t)\le900 t^6 e^{-3\pi/t}$ for $0<t\le1/2$ from \cite{bend}.
+For $s>4$ one has
+\[
+   c(s)=-\frac{\sin^2(\pi s/2)}{2\pi}
+           \int_0^\infty R(t)e^{-\pi st/2}\,dt .
+\]
+For $s>2$, continue by replacing $-R$ by $N$ and adding
+$-\sin^2(\pi s/2)/(1536\pi^2(s-4))$ outside the integral.
+The leading expansion of $N(t)$ at infinity from \cite{card} is
+\[
+        e^{\pi t}\left(\frac{\pi t-\log16-2}{16}
+                               +\frac1{64}\right)+O(1+t).
+\]
+Integrating the two polar terms gives
+$c'(2)=1/256-(\log16+2)/64$.
+
+Put $I_j(s;V)=\int_0^\infty t^j V(t)e^{-\pi st/2}\,dt$.
+The formulas needed for the computation are
+\begin{align*}
+ c'(3)&=1/(1536\pi^2)-I_1(3;N)/4,\\
+ c'''(4)&=\pi^2/12288-(3\pi^2/8) I_1(4;N),\\
+ -c(n)&= I_0(n;R)/(2\pi),\quad
+ c'(n)=I_1(n;R)/4 &&(n\ge5\ \text{odd}),\\
+ c'''(n)&=(3\pi^2/8)I_1(n;R) &&(n\ge6\ \text{even}).
+\end{align*}
+In particular the contact third derivative includes a contribution
+from the simple pole.
+
+For $n\ge100$ the bound on $R$ up to $1/2$ and $N>0$ thereafter
+give, with $b_n=\pi(n-4)/2$,
+\[
+ I_0(n;R)+I_1(n;R)
+ \le\frac{1350}{7\cdot128}e^{-\pi\sqrt{6n}}+
+ \frac{1.5+1/b_n}{1536 b_n}e^{-b_n/2}
+ \le2e^{-7.5\sqrt n} .
+\]
+Use $nt/2+3/t\ge\sqrt{6n}$ for the first term.
+\newpage
+Either shell count $B_n,N_n$ is bounded by
+$(1+\sqrt n)^{16}\le5n^8$ here by disjoint unit balls.
+Thus all three tails in~\eqref{pathcost}, \eqref{deepslope}
+and $\sum_{n\ge6} B_n n^2 c'''(n)/72$ are bounded separately by
+\[
+ 40\sum_{n\ge100}n^{10}e^{-7.5\sqrt n}<10^{-8}.
+\]
+Indeed add the first term to the integral and use
+$r^{21}\le10^{21}e^{2.1(r-10)}$ for $r\ge10$.
+
+\paragraph{Finite calculation.}
+Run \code{python -B bounds.py} and repeat with
+\code{--independent} using python-flint. The shell counts are
+computed from the two coordinate descriptions on page 7,
+using $L$ similar to $\sqrt2 L^*$. Divide the odd shells by 120.
+In the $D_{16}+\RM/2$ description use alternating signs on
+integer entries to project onto even sum. The alternating term
+on any half coordinate cancels in pairs. The limits in the
+integer loops include every coordinate contributing through
+the requested degrees.
+
+The interval calculations follow \cite[Section 3]{bend}.
+Use right endpoints for $R$ and $t$ and left endpoints for
+$e^{-\pi nt/2}$ when bounding $I_j(n;R)$ from above.
+Use one interval up to $1/8$, then step $1/512$ up to ten,
+then integrate $t^j e^{-b_n t}/1536$. For lower bounds on
+$I_1(n;N)$ use only $[1/8,4]$, subtract the right-endpoint
+$R$ from the left-endpoint exponential divided by 1536,
+discard nonpositive lower bounds, then multiply by left
+$t$ and the right-endpoint decreasing exponential.
+Invert the theta functions if $t<1$ and bound each omitted series
+by twice its first absolute term after pairing signs.
+The first run uses 11 indices starting at zero and 256 bits.
+The second halves the mesh and uses 14 indices and 336 bits.
+Both give the upper bounds
+\[
+\begin{array}{c|c|c|c|c}
+ \sum_{5\le n\le99}N_n(n-2)^2 |c(n)|&
+ \sum_{5\le n\le99}N_n n c'(n)/8&c'(3)&c'''(4)&
+ \sum_{6\le n\le98}B_n n^2 c'''(n)/72\\\hline
+ 0.93 &0.21 &-0.004&-0.003&0.4
+\end{array}
+\]
+with odd indices for $N_n$ and even for $B_n$.
+
+Finally $c''(4)<0.001$ by the trace identity in \cite{bend}.
+There $4c''(4)\le\gamma+15 T_0/16$ since $k_n\ge2$,
+with $\gamma<0.00375$ and $T_0<0.000134$.
+As $c''(n)\le0$ at the remaining even squares, \eqref{cubic}
+gives
+\[
+  b\ >\ 4320\left(-0.001/2+16\cdot0.003/72\right)-0.41>0 .
+\]
+\begin{thebibliography}{5}
+\small\raggedright
+\bibitem{card} \emph{A signed partition of unity and local oscillations in dimension sixteen}, \code{../cardinal.pdf}.
+\bibitem{bend} \emph{Positivity of the signed interpolation energy near Barnes--Wall}, \code{../bend/bend.pdf}.
+\bibitem{grid} \emph{Packing on the reciprocal Barnes--Wall grid with doubled Barnes--Wall periods}, \code{../../../sparsegrid/torus.pdf}.
+\bibitem{half} \emph{Keeping half of Barnes--Wall in a sphere packing}, \code{../../../replace/backbone/half.pdf}.
+\bibitem{tiles} \emph{Packing the rounded Voronoi cell of Barnes--Wall}, \code{../../../replace/tiles/tiles.pdf}.
+\end{thebibliography}
+\end{document}

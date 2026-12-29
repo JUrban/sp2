@@ -1,5 +1,7 @@
 # Paying for mixed shell excess by counting the same pair at other sites
 
+Updates for outer points with even squared distances to each other are [one and two roots with arbitrary cross distances](words/README.md) and [arbitrary inner configurations with even cross distances](triples/README.md).
+
 [Research draft](transfer.pdf) · [LaTeX](transfer.tex) · [Plan](plan.md) · [Related theorem](../halves/README.md)
 
 Let $L$ be Barnes–Wall of minimum length two. For a packing using $G=L^*$ the theorem gives the sharp density bound with arbitrary periods or none if the following condition holds. At a vacant site let $m$ be the number of centers at squared distance two. The outer centers are those at squared distance three. **Whenever $1\le m\le29$ and an inner center has a partner among these two shells at squared distance five or seven, the outer centers must lie in one coset of $L$.** The coset may vary between sites. Exceptions of zero frequency are allowed.

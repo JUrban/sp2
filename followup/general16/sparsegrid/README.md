@@ -2,6 +2,8 @@
 
 [Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
 
+**[Fourwise uniform lifts](columns/columns.pdf)** · [Hypotheses and checks](columns/README.md). Eight-step periods on the Hamming grid suffice if each fiber over a position modulo four has uniform projections on four bits. This includes all period subspaces with dual minimum distance at least five. Equality recovers all four-step translations. Two separate contact inequalities and an estimate for the exceptional Fourier modes also hold beyond this class.
+
 **[4320 contacts on the reciprocal grid](kiss/README.md)** for arbitrary occupancy without periods, with first and second moment rigidity even at deficit one.
 
 **[Sixteen at a signed axis](halves/axis/README.md)** removes the restriction on outer distances in the mixed count. The maximum finite charge for a pair at squared distance five is now 102 in units of 131072 per center.

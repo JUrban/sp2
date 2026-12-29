@@ -2,6 +2,8 @@
 
 [Nine-page proof](paired.pdf) · [LaTeX source](paired.tex) · [Plan](plan.md)
 
+**[Fourwise uniform lifts](../columns/columns.pdf)** · [Hypotheses and checks](../columns/README.md). Eight-step periods on the Hamming grid suffice if each fiber over a position modulo four has uniform projections on four bits. This includes all period subspaces with dual minimum distance at least five. Equality recovers all four-step translations. Two separate contact inequalities and an estimate for the exceptional Fourier modes also hold beyond this class.
+
 With squared separation eight, choose arbitrary classes from $H/4\mathbb Z^{16}$ for $H$ the integer lifts of the extended Hamming code. The exact maximum is **1,048,576 of 134,217,728 sites**. Dividing coordinates by $\sqrt2$ gives the proposed optimum $\pi^8/(16\cdot8!)$ for unit balls under these restrictions.
 
 * [Page 1](paired.pdf#page=1) gives two inequalities. Equality in the density bound forces every squared distance to be even in unit ball coordinates and every translation by twice an affine word to be a period in integer coordinates.

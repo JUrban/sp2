@@ -33,3 +33,4 @@ cd "$tmp"
 OPENBLAS_NUM_THREADS=1 python3 -B refit.py | xz > tables.xz
 python3 -IS check.py
 ~~~
+A fresh refit followed by the exact check reproduced all 1444 records on 29 December 2026. SHA-256 of the uncompressed table was `195cea74f270b774cea9089faf6a528d9e23ec719e917b59b26c123fffa0e8ff`.

@@ -1,0 +1,7 @@
+# Can we forget one of the coordinates?
+
+29 December, 12:23 UTC. The [reflection proof](../mirror/README.md) uses a perfect matching of two copies of a lattice. It is enough to match projected lattices if each fiber in both copies has spacing two. If horizontal distance is strictly below $\sqrt3$, any two vertical fibers admit a perfect matching at distance below two. This allows an unrelated vertical shift on each fiber. It also allows reflection in two perpendicular directions when one is a contact.
+
+Take $L$ to be Barnes–Wall and $v$ a contact of length two. The projection $D$ onto $v^\perp$ has covolume eight and minimum squared norm three. Check at every $p\notin D$ if the projected points within $\sqrt3$ contain $p$ in the interior of their convex hull. Then try the reflection construction and see whether the margin and rigidity arguments carry over. The search in 5000 random positions and some special directions suggested feasibility. Random points have about 178 neighbors in the test. The first three projected shells have 280, 2048 and 1710 points.
+
+Use shell moment matrices computed directly by symmetries fixing $v$. Enrich the test by extra shells, and compare the required moment orders to those available. In a negative result look for a concrete missing half-space, and check whether it obstructs matching or only this method. The objective remains arbitrary changes of the full packing. This test considers how to pass from a rigid reference to many independent shifts, keeping enough structure for counting.

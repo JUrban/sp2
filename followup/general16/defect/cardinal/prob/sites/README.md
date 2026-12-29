@@ -26,3 +26,6 @@ Use fewer workers if appropriate. Both checks use [the probability laws](../chec
 ## Diagnostic only
 
 The script `screen.py` uses NumPy, SciPy and mpmath to estimate the first term on the [formal three-point measures](../../../../uniqueness/cyclic/triples.pdf). It computes the average and variance of $1-V(p)$ by radial quadrature using the full third-side measure and the 84 corrections. See [screen.log](screen.log). The charge per center is about $0.0000193$ against $5.16$ available. The first term by itself is weak on this test. The higher terms cannot be read from those measures. No theorem relies on this calculation.
+## Limit of all the center charges
+
+[Interpolation with the exact multiplier](frame/README.md) shows that the entire series on the centers improves this first term by a factor at most $9/8$, or $25/24$ with marks. In some periodic examples arbitrarily close to the target density from below even that much is insufficient. In the unmarked case one can require saturation.

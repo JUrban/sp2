@@ -1,0 +1,525 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={What the center values can certify in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CENTER VALUES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\cost}{\mathcal I}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\pred}{\mathcal D}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\cs}{\mathscr C}
+\newcommand{\lum}{\mathcal U}
+\begin{document}
+{\noindent\color{leaf}\sffamily\bfseries RESEARCH DRAFT\quad / \quad MODULAR BOUNDS}\par
+\vspace{6pt}
+{\noindent\LARGE\bfseries\color{ink}What the center values can certify\\[2pt]
+in dimension sixteen\par}
+\vspace{5pt}
+\section{The interpolation problem}
+
+Use Fourier kernel $e^{-2\pi i x\cdot\xi}$ and $s=|\xi|^2$.
+The two weights $\Rr_i$ from \cite[Theorem 2]{price} are positive
+on $[0,\infty)$. For a real function $W$ on $\R^{16}$ set
+\[
+  \E_i(W)=\int\Rr_i(s)|\widehat W(\xi)|^2\,d\xi .
+\]
+On a period torus use the sum over dual frequencies times the
+period volume, with Fourier coefficients defined by normalized
+volume. In either case use the Hilbert space of functions of
+finite energy, with the continuous representative specified by
+Fourier inversion.
+
+For a finite set $Z$ of sites separated by at least two define
+\[
+    \cost_i(Z,d)=\min_{W(z)=d_z,\ z\in Z}\E_i(W).
+\]
+On the torus the separation condition applies to the full periodic
+extension. The constants for the two weights are
+\[
+ (b_1,c_1)=(2/3,3/4),\qquad (b_2,c_2)=(12,25/2).
+\]
+
+\begin{theorem}\label{sampling}
+In both settings, for any real data,
+\[
+  \frac{\sum_z d_z^2}{2c_i-b_i}\le\cost_i(Z,d)\le
+               \frac{\sum_z d_z^2}{b_i}.
+\]
+For data of one weak sign the lower bound improves to
+$\sum_z d_z^2/c_i$. Thus on such data the best lower bound
+on the energy from the values alone improves the scalar estimate
+of \cite{sites} by a factor at most $9/8$ or $25/24$, respectively.
+\end{theorem}
+
+For a packing of unit balls the signed field $V$ of
+\cite{card} has $V(p)-1\le0$ at the centers. We give examples
+where even the exact interpolation cost on all centers is much
+smaller than the modular pair sum one would like to pay for.
+In the unmarked case the examples can be saturated. Our assertion
+concerns interpolation with unrestricted $W$. Other information
+about a packing can give additional constraints on $V-1$.
+
+\newpage
+\section{The precise comparison for packings}
+
+For a periodic set $Y$ with minimum separation two let $P$ be
+its $N$ representatives in a period of volume $v$. Use the three
+radial Schwartz functions $F_1=f/(8\pi)$, $F_2=k/(8\pi)$,
+$C$ of \cite{color,card,price}. We recall
+\[
+ F_1(0)=1/16,\quad \int F_i=1,\quad
+ C(0)=1,\quad \int C=16,\quad
+ \Rr_i(|\xi|^2)\widehat C(\xi)^2=256\widehat F_i(\xi).
+\]
+Set $V(x)=\sum_{y\in Y}C(x-y)$ and $d_p=V(p)-1$. For $n>4$,
+$C(\sqrt n)$ is negative except at even integers where it has
+double zeros. Also $C(2)=0$. Define
+\begin{align*}
+ \BB_1&=16\sum_{p,q}' F_1(p-q),\\
+ \BB_2&=16\min_{u_p}\sum_{p,q}'
+     \big(F_2+\ip{u_p}{u_q}(F_1-F_2)\big)(p-q).
+\end{align*}
+Here $p\in P$, $q\in Y\setminus\{p\}$, and the $u_p$ are
+periodically repeated real unit vectors. The first function
+$F_1$ is positive in the allowed range precisely at squared
+distances in $(6,8),(10,12),\ldots$. By \cite[Section 3]{price},
+\begin{equation}\label{target}
+  \cost_i(P,d)\le \E_i(V-1)\le v-16N+16\BB_i
+\end{equation}
+with equality on the right for $i=1$. Thus
+$16\BB_i\le\cost_i(P,d)$ would suffice for the desired
+number density bound $N/v\le1/16$.
+
+\begin{theorem}\label{failure}
+For any $\epsilon>0$ and $M>0$ there is a periodic packing with
+\[
+     \frac{1-\epsilon}{16}<\frac Nv<\frac1{16},\qquad
+     16\BB_i>M\cost_i(P,d)\qquad(i=1,2).
+\]
+If one only requires the last inequality for $i=1$, the packing
+may be taken saturated, meaning that no further unit ball fits.
+The unmarked inequality also holds on a family of saturated
+lattices with $N/v$ tending to $1/\sqrt{1536}$.
+\end{theorem}
+
+These constructions approach the target density from below using
+large regions with different local densities. They leave open
+arguments assuming higher density or testing local improvements.
+Section~\ref{boxes} gives the construction with both indices,
+and Sections~\ref{layers}--\ref{integral} treat saturation.
+
+\newpage
+\section{Proof of the interpolation bounds}
+
+Let $A_i$ be the inverse Fourier transform of $1/\Rr_i(s)$.
+This transform is Schwartz. Indeed by \cite[Theorems 2 and 3]{price}
+we have $1/\Rr_i=L_3^2/L_i$ for probability Laplace transforms
+with finite moments of all orders, with exponential decay of the
+ratio in $\sqrt s$. Each $|L_j^{(m)}|/L_j$ is bounded by its
+value at zero by negative covariance of $x^m$ and $e^{-sx}$.
+Differentiating the ratio repeatedly proves the claim. In
+particular Fourier inversion and Cauchy--Schwarz give bounded
+point evaluations on the indicated Hilbert spaces.
+
+Use the same notation $A_i$ for the matrix on $Z$ with entries
+$A_i(z-z')$, periodizing the function on the torus. This is the
+Gram matrix of the evaluation representers, the translates of
+the kernel. We will prove
+\begin{equation}\label{frame}
+ b_i I\ord A_i\ord (2c_i-b_i)I .
+\end{equation}
+Then $\cost_i(Z,d)=d^t A_i^{-1}d$ by taking the linear combination
+of the representers with coefficients $A_i^{-1}d$. This interpolant
+is orthogonal to every function vanishing on $Z$.
+
+\begin{lemma}\label{sandwich}
+There are real radial Schwartz kernels $K,Q$, depending on $i$,
+with
+\[
+ \widehat Q\le\widehat K\le1/\Rr_i,\qquad
+ K(x)\le0\le Q(x)\quad(|x|\ge2),\qquad Q(0)>b_i .
+\]
+\end{lemma}
+
+The construction follows on the next page. For real weights $w$,
+using the same matrix convention for $K,Q$ and writing $|w|$
+for coordinatewise absolute values, we have
+\[
+ w^t A_i w\ge w^t K w\ge |w|^t K|w|\ge |w|^t Q|w|
+              \ge b_i\|w\|^2 .
+\]
+The two Fourier comparisons give the first and third inequalities,
+and the signs give the others even after periodizing. For the upper
+bound use the majorant $J_i$ from \cite[Lemma 2]{sites}.
+Then $A_i\ord J_i$, $w^t J_i w+|w|^t J_i|w|\le 2c_i\|w\|^2$,
+and $J_i\succeq b_i I$. This proves \eqref{frame}. Finally, if
+$d$ has one weak sign, $d^t A_i d\le d^t J_i d\le c_i\|d\|^2$.
+Cauchy--Schwarz gives the sharper lower bound in
+Theorem~\ref{sampling}.
+
+\newpage
+\section{Proof of Lemma~\ref{sandwich}}
+
+Take $\alpha=16/5$ or $5/2$, respectively. Divide the 24 integers in
+row $i$ of \code{data.txt} by $10^{15}$. Use the first twelve as
+coefficients of $\widehat K$ and the others of $\widehat Q$ in the basis
+\[
+ e^{-\alpha s}\frac{L_j^7(2\alpha s)}{\binom{7+j}j},
+       \quad j=0,\ldots,11.
+\]
+Here $L_j^7$ is a Laguerre polynomial. In physical space replace
+$\alpha s$ by $\pi^2|x|^2/\alpha$ and multiply by
+$(-1)^j(\pi/\alpha)^8$ as in \cite[Section 4]{sites}. We obtain
+$0.6778<Q(0)<0.6779$ and $12.08<Q(0)<12.09$ respectively.
+The spatial signs and the order $\widehat Q\le\widehat K$ reduce to
+polynomial signs on rays after removing a common Gaussian.
+
+Write $\widehat K=e^{-\alpha s}p(s)$. In the third probability law
+round the variable up to a multiple of $1/m$ and discard values
+beyond $T$, giving a lower transform $H\le L_3$. In law $i$ round
+down and cap at $T$ for $G\ge L_i$. Use the distribution functions
+in \cite[Sections 4--6]{price}. On each interval $[u,v]$ of width
+$1/\ell$ take
+\[
+ D(s)=\alpha s+2\log H(u)+2(s-u)(\log H)'(u)
+                -\operatorname{sec}_{[u,v]}(\log G)(s).
+\]
+Here $\operatorname{sec}$ is the affine interpolant at the endpoints.
+Log-convexity gives $e^{\alpha s}/\Rr_i(s)\ge e^{D(s)}$.
+The checker verifies that the tangent to the last exponential
+at the midpoint is greater than $p$ throughout the interval.
+
+For $s=S+x$, $x\ge0$, use monotonicity of $G$ and the tangent
+to $\log H$ at $S$. With $r=\alpha+2(\log H)'(S)>0$ this gives
+\[
+ \frac{e^{\alpha s}}{\Rr_i(s)}
+ \ \ge\ \frac{e^{\alpha S}H(S)^2}{G(S)}\sum_{j=0}^{14}
+                  \frac{(rx)^j}{j!}\ >\ p(S+x).
+\]
+The last comparison is again polynomial. The script \code{lower.py}
+uses partial sums of coefficients after subdivision and polynomial
+reversal for rays as in \cite[Section 5]{sites}. Both checks passed.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Run & Bits & Series terms & $m$ & $T$ & $\ell$ & $S$\\
+\midrule
+Default & 230 & 248 & 2048 & 20 & 50 & 32\\
+Strict & 300 & 300 & 3072 & 25 & 64 & 36\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\section{Mixtures and the two marked points}\label{boxes}
+
+Here is a useful way to exploit the uniform upper estimate for
+$\cost_i$. In two parallel slabs of a cube of side $T$, of
+respective volume fractions $1-\eta,\eta$ with $0<\eta<1$, use
+Barnes--Wall and a second periodic packing $Y'$ of smaller number
+density $\rho'>0$. Leave width three along every boundary,
+including the exterior, and extend with periods $T\Z^{16}$.
+As $T\to\infty$ the number density tends to
+\[
+           (1-\eta)/16+\eta\rho'.
+\]
+For fixed $0<\eta<\min(1,\epsilon)$ this is strictly between the
+claimed bounds. If $Y'$ is saturated, saturate the result by adding
+one point at a time on the period torus until no point can be added.
+Take $T>4$. The algorithm stops by the volume bound. Both original
+regions were covered by open radius-two balls away from the boundary
+strips, so all additions are in strips of bounded width. Here we
+use the covering property for Barnes--Wall, recalled for example
+in \cite[Section 1]{hull}.
+
+Each sum of squared center deficits and the unmarked pair sum
+on the new packing equal the corresponding weighted sums per
+volume of the two ingredients times $T^{16}$, up to $O(T^{15})$.
+Indeed a site at depth $r$ in one region has error
+$O((1+r)^{-2})$ in each convolution by rapid decay and separation.
+All values are bounded. Count the sites in unit layers using
+separation, and use full period cells for each bulk sum. For the
+unmarked quantities the Barnes--Wall contributions vanish.
+
+For $\BB_2$ a lower bound uniform in the marks suffices. Pairs
+crossing between slabs or copies of the cube have total cost
+$O(T^{15})$ in absolute value by the same argument. The
+Barnes--Wall piece alone has marked sum at least $-O(T^{15})$.
+In fact the estimate $\E_2\ge0$ in \cite[Section 3]{price},
+there written as $\vol B-16N+16\BB_2\ge-O(T^{15})$, applies
+in a rectangular box too. Its proof uses only the unit layer
+estimates. The box here has volume $16N+O(T^{15})$.
+
+For $Y'$ take pairs at squared separation $8-t$ repeated on
+$t^{-1}\Z^{16}$ for small $t>0$. By the sign formulas of
+\cite{color}, $F_1(\sqrt{8-t})$ is positive of order $t$
+and $F_2(\sqrt{8-t})$ tends to a strictly positive constant.
+Thus constant marks minimize the cost on each pair. The other
+pairs cost $O(t^k)$ per site for any fixed $k$ in absolute
+value. Each squared deficit is $O(t^4)$ since $C$ has a double
+zero. Thus per site the signed sums for either index are bounded
+below by a positive constant times $t$, uniformly up to the
+surface error for cut pairs. By Theorem~\ref{sampling}, choosing
+$t$ sufficiently small and then $T$ sufficiently large proves
+the first assertion of Theorem~\ref{failure}.
+
+\newpage
+\section{A saturated lattice family}\label{layers}
+
+Index fifteen coordinates by the nonzero elements of $\F_2^4$.
+Let $E$ consist of the sixteen evaluation words of linear forms
+on those elements, and let $w$ indicate the six nonzero elements
+of the union of two complementary coordinate planes. Regard
+words as zero-one vectors when forming
+\[
+ K=\sqrt2\bigcup_{c\in E}(D_{15}+c/2),\quad u=w/\sqrt2,\qquad
+ D_{15}=\{z\in\Z^{15}:\textstyle\sum z_i\in2\Z\}.
+\]
+This is the horizontal construction of \cite{stack}. The nonzero
+words of $E$ have weight eight. All pairwise intersections, including
+with $w$, have even size. Hence $K$ is a lattice, $2u\in K$, and
+$K$ is even of minimum squared norm four and covolume $\sqrt{512}$.
+In $w+E$ there are ten words of weight six and six of weight ten.
+Thus $u+K$ has odd squared norms at least three. In dimension
+sixteen put
+\[
+    Y_t=\bigcup_{j\in\Z}(K+ju)\times\{j\sqrt{3+t}\}.
+\]
+This is a lattice of minimum separation two for $0\le t<1/8$.
+Its covolume is $\sqrt{512(3+t)}$.
+
+\begin{lemma}\label{cover}
+For $0\le t<1/8$, $Y_t$ is saturated.
+\end{lemma}
+\begin{proof}
+Given a horizontal position $x$, round $\sqrt2 x$ coordinatewise
+to an integer vector with parities $b$ and absolute errors
+$r_i\le1/2$. For a label $c\in E$, let $S$ be the set of mismatches
+between $b$ and $c$, $m=|S|$. If $m>0$ the squared distance to
+$\sqrt2(D_{15}+c/2)$ is at most
+\[
+ \frac12\left(m+\frac12\sum_i r_i+
+             (-2+4/m)\sum_{i\in S}r_i\right).
+\]
+Indeed use the nearer sign for each unit correction in $S$ and
+if necessary reverse one to meet the sum condition. Reversal
+costs $4r_i$ before scaling, so one may charge the average.
+Also $r_i^2\le r_i/2$. For $m=0$ the corresponding bound is
+$\tfrac12(4+(\tfrac12-4/15)\sum_i r_i)$ by changing one coordinate
+by two if needed. The same bounds apply to $u+K$ using labels
+$w+E$, since an even overlap preserves the sum condition.
+
+\newpage
+For each of the two sets of labels average the bounds over all
+$m$ at most a cutoff $j$. For clarity, this assigns equal weight
+to each qualifying word. Take the maximum of that affine bound
+on $[0,1/2]^{15}$, then the least result for $0\le j\le7$ with
+at least one label. The check \code{layers/cover.py} uses rational
+arithmetic. The two bounds on squared distances, in increasing
+order, are at most
+\[
+             (25/8,25/8)\quad\text{or}\quad (23/8,7/2)
+\]
+coordinatewise for all $2^{15}$ parity words. The resulting two
+open vertical intervals covered by radius-two balls about nearest
+sites extend toward each other by a total at least $5/\sqrt8$.
+This exceeds the layer spacing. Since neighboring layers are
+translates of these two, every point lies strictly within distance
+two of a center.
+\end{proof}
+
+Set $\ff(n)=f(\sqrt n)$ and let
+\[
+            P(t)=\sum_{y\in Y_t\setminus\{0\}}\ff(|y|^2).
+\]
+All squared norms are even at $t=0$, so $P(0)=0$.
+We prove below that $P'(0)>10^{-4}$. Meanwhile, the in-layer
+distances are constant and every other squared distance at zero
+is at least six. Thus $1-V(0)=O(t^2)$ by the double zeros of $C$.
+These differentiations under the sums follow by uniform comparability
+of the norms and rapid decay of the functions and their derivatives.
+It follows that
+\[
+   \BB_1/N=(2/\pi)P(t)\gg t,\qquad
+   \cost_1(P_{\rm sites},d)/N=O(t^4)
+\]
+on any period of this family for small $t>0$. Here $P_{\rm sites}$
+denotes the representatives. This proves the lattice assertion of
+Theorem~\ref{failure}. Using this family as the second packing of
+Section~\ref{boxes}, then saturating the interface, proves the remaining
+assertion.
+
+\paragraph{Limit of the example.}
+The shortfall of the cost based on center values persists even
+after requiring saturation. These layers have no contacts between
+different heights. They can be compressed vertically. We have
+only used saturation in the sense of adding one sphere without
+moving any existing ones. In particular this argument does not
+test packings locally optimal under collective motion. It also
+gives no marked obstruction under saturation.
+\newpage
+\section{Sign of the variation}\label{integral}
+
+We detail the interval check of $P'(0)$. Write $q=e^{-\pi z}$
+for $z>0$. By the physical sign formula of \cite{color},
+\[
+    \ff'(n)=-\pi\cos(\pi n/2)
+          \int_0^\infty K_-(z)q^n\,dz\qquad (n=4,6,8,\ldots).
+\]
+Here $K_->0$. The kernel has the following expression. For
+$r=e^{-\pi/(4z)}$ put
+\[
+  U+iW=\left(1+2\sum_{m\ge1,\ m\ {\rm even}}r^{m^2}
+                 +2i\sum_{m\ge1,\ m\ {\rm odd}}r^{m^2}\right)^4.
+\]
+Then $W>0$, $\alpha=\arg(U+iW)\in(0,\pi)$, and
+\[
+             K_-(z)=64z^6\frac{W-U\alpha}{W^2(U^2+W^2)}.
+\]
+For the layer sums write
+\[
+ a=\sum_{m\in\Z}q^{2(m+1/2)^2},\quad
+ b=\sum_{m\in\Z}q^{2m^2},\quad c=\sum_{m\in\Z}(-1)^m q^{2m^2}.
+\]
+Define
+\[
+ E_0=(b^{15}+c^{15}+15a^8c^7)/2,\quad
+ E_1=(10a^6c^9-6a^{10}c^5)/2,\quad
+ T_\ell=\sum_{\substack{j\ge1\\ j\equiv\ell\bmod 2}}j^2q^{3j^2}.
+\]
+We claim
+\begin{equation}\label{sign}
+       P'(0)=2\pi\int_0^\infty K_-(z)(T_1 E_1-T_0 E_0)\,dz .
+\end{equation}
+Indeed on layer $j$ the squared distance changes at rate $j^2$.
+Use phase $e^{i\pi n/2}$ at each squared distance $n$. An integer
+coordinate in units of $\sqrt2$ contributes $c$, a half-integer
+coordinate contributes $e^{i\pi/4}a$. The even sum condition is
+enforced by averaging with an additional factor $(-1)^m$ on each
+coordinate. That second product vanishes in the presence of a
+half-integer by the involution $m\mapsto-1-m$. Otherwise it gives
+$b^{15}$. The odd layers have additional vertical phase $-i$ and
+the even layers have phase one. Using the word counts gives
+\eqref{sign} including the minus sign from differentiation.
+Absolute interchange follows since each integral without its cosine
+factor equals $|\ff'(n)|/\pi$ at these norms, rapidly decreasing.
+
+\newpage
+\section{Tails and replay}
+
+For $z\ge1$ we have $q<1/20$, so summing by geometric bounds gives
+$2\sqrt q\le a\le2.01\sqrt q$, $0.99<c\le1$ and $b<1.01$.
+Consequently $E_1>270q^3$ and $E_0<3$. Also $T_1\ge q^3$
+and $T_0\le5q^{12}$ by bounding successive ratios. The tail
+in \eqref{sign} is positive and can be dropped.
+
+For $0<z\le1/64$, $r\le e^{-16\pi}$, so $U>1/2$ and $W<16r$,
+directly by geometric majorization of the defining series.
+For $U>0$ we have
+\[
+ \frac{W-U\alpha}{W^2}=\frac W{U^2}
+       \int_0^1\frac{x^2}{1+(Wx/U)^2}\,dx.
+\]
+Thus $K_-(z)\le6000 z^6 r$. The absolute theta sums are at
+most $2/\sqrt z$ by comparison to the Gaussian integral. Also
+$T_0+T_1\le z^{-3/2}$ by $j^2q^{2j^2}\le1/z$ and the same comparison.
+The absolute integral here is bounded by
+\[
+ 2\pi\cdot6000\cdot16\cdot2^{15}\int_0^{1/64}
+       z^{-3} e^{-\pi/(4z)}\,dz<10^{-8}.
+\]
+
+The script \code{layers/pressure.py} encloses the integrand on each
+full interval of length $1/m$ on $[1/64,1]$ using ball arithmetic.
+At $z<1/6$ with $U>0$ certified it can use the last identity
+and the partial geometric sums through powers seven and eight
+of $-(Wx/U)^2$, integrating these terms exactly. Otherwise use
+the argument directly. Each theta or vertical series tail is
+bounded by $4N^2e^{-\pi N^2/32}$ since omitted indices are at
+least $N$ and the majorants $2j^2 e^{-\pi j^2/32}$ decrease by a
+factor of at least two. Both checks prove $P'(0)>10^{-4}$.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Run & Bits & $N$ & $m$ & Compact contribution\\
+\midrule
+Default & 128 & 38 & 16384 & $(0.000258,0.000417)$\\
+Strict & 185 & 46 & 32768 & $(0.000298,0.000378)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{6}
+\footnotesize\raggedright
+\bibitem{price}\emph{The modular pair sum and the signed field in
+dimension sixteen}, \code{../../prob.pdf}.
+\bibitem{sites}\emph{Sampling the signed field in dimension sixteen},
+\code{../sites.pdf}.
+\bibitem{card}\emph{A signed partition of unity and local oscillations
+in dimension sixteen}, \code{../../../cardinal.pdf}.
+\bibitem{color}\emph{Parity and marked packings in dimension sixteen},
+\code{../../../../color/color.pdf}.
+\bibitem{hull}\emph{Where new centers can go in a packing of dimension
+sixteen}, \code{../../../../../replace/hull/hull.pdf}.
+\bibitem{stack}\emph{A rootless even lattice of determinant 512},
+\code{../../../../../../solo16/gauss/mixed/construction.md}.
+\end{thebibliography}
+\end{document}

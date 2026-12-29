@@ -19,3 +19,4 @@ A coordinate permutation followed by an integer translation on page 1 gives a di
 * Sections 13 and 14 transfer the quadratic term to $X$, where [the earlier Hessian inequality](../bend/README.md) applies. Other dependencies are the [modular proof](../../../../solo16/modular.pdf) on the equality patterns and periodic motions, plus [the two radial derivatives](../phase/phase.pdf).
 
 Run `python -B moments.py` here with NumPy to check Lemma 8 on all 65,536 sign characters of each grid. The proof in the paper does not need this test. All 12,870 zeros in the first case and 18,225 in the second gave second moments $-4I$ and $120I$ on the first two shells. This is an internal check on one calculation. The analytic argument awaits independent review.
+**Update.** [Moving shared sites](adjoint/README.md) now handles all sixteen cosets simultaneously in the $D_{16}^+$ case, including moving the shared sites. The corresponding matrix test is open here for $E_8\oplus E_8$.

@@ -5,7 +5,7 @@
 \usepackage[unicode,colorlinks]{hyperref}
 \definecolor{ink}{HTML}{153348}
 \definecolor{leaf}{HTML}{096858}
-\hypersetup{pdftitle={An upper bound of 7091 for the kissing number in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\hypersetup{pdftitle={An upper bound of 7057 for the kissing number in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
 \fancyhead[R]{\small\sffamily\color{ink}KISSING NUMBER}
@@ -57,8 +57,8 @@
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 
 
-\newcommand{\points}{7092}
-\newcommand{\bound}{7091}
+\newcommand{\points}{7058}
+\newcommand{\bound}{7057}
 \newcommand{\PP}[2]{P^{(#1)}_{#2}}
 \newcommand{\Kurl}{https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/}
 \newcommand{\kr}[2]{\href{\Kurl#1}{#2}}
@@ -80,16 +80,16 @@ The benchmark of $7117$ and the method are due to Alexey Kravatskiy. We use his
 \kr{COUPLED.md}{coupled inequality},
 \kr{BISECTORS.md}{bisector estimates} and
 \kr{ADAPTIVE.md}{adaptive charges}.
-Starting from his \kr{neighbors_16.json.xz}{certificate}, a numerical search with refined sampling of the angular maxima, changes of target population and repair of surviving boxes yielded a different certificate. The data are checked both by his program with a larger visit limit and by a second implementation. The latter uses a simple test for changes of slope in the interior of a box. We also prove a sharper bisector estimate in all dimensions, sharp for every $-1\le t\le0$ in dimensions at least three. The bound of \bound\ uses only the original allowances.
+Starting from his \kr{neighbors_16.json.xz}{certificate}, we prove and use a sharper positive-bisector allowance, exact for every $-1\le t\le0$ in dimensions at least three. We refit the polynomial and prices by repeated sampling and repair of surviving boxes. One verifier is Kravatskiy's with the new allowance and a higher visit limit. A second implementation includes an additional test for changes of slope inside a box.
 
 \paragraph{Proof in outline.}
 Take a subset of size $N=\points$ and put $m=N-1$. A function of the inner products of three distinct members of this subset must have nonnegative mean by two arguments. First, the polynomial part is a sum of contributions from positive semidefinite kernels. Second, fix two points. The other $N-2$ points have a limited total weight near the bisectors of this pair. Subtract the individual weights and add back the allowances. The certificate makes the resulting sum strictly negative at every geometrically feasible triple.
 
 \paragraph{Files.}
-The directory \code{followup/general16/angular/record} on branch \code{research/solo16} contains the proof data and both checkers. See the \here{record/README.md}{guide} and the \here{record/7091/neighbors_16.json.xz}{compressed certificate}. Either of the following commands checks the full claim. Use Python 3.10 or later and a C++20 compiler supporting OpenMP and signed 128-bit integers.
+The directory \code{followup/general16/angular/record} on branch \code{research/solo16} contains the proof data and both checkers. See the \here{record/README.md}{guide} and the \here{record/7057/neighbors_16.json.xz}{compressed certificate}. Either of the following commands checks the full claim. Use Python 3.10 or later and a C++20 compiler supporting OpenMP and signed 128-bit integers.
 \begin{Verbatim}[fontsize=\small]
-bash cover.sh 7091 8
-python3 -SB check.py --bound 7091 --jobs 8
+bash cover.sh 7057 8
+KISSING_FULL_DEGREE=1 python3 -SB check.py --bound 7057 --jobs 8
 \end{Verbatim}
 The integer 8 specifies the thread count. No numerical package, optimization or network connection is required. The comparison is with the benchmark above. This draft and the accompanying files await independent review.
 
@@ -165,7 +165,7 @@ Choose $a=x+y,-x-y$ or $\pm(x-y)$, respectively, and put $s=a\cdot z$ and $L=\no
 \end{equation}
 The first inequality projects onto $a$. The second uses the separation of two different candidates for $z$ with $x,y$ fixed. Thus $H-kL\le L$.
 
-For $Q_+$ the support has $t\le0$. Use $\min(A,-16t)$ when $d=16$ and $\min(A,-15t+31/10000)$ when $d=64$. Both follow from the stronger bound in Proposition~\ref{rank}. These are the original allowances of the benchmark calculation.
+For $Q_+$ the support has $t\le0$. Use $\min(A,-15t)$ on both meshes, by Proposition~\ref{rank}. The earlier certificates for $7091$ and $7099$ used $\min(A,-16t)$ at $d=16$ and $\min(A,-15t+31/10000)$ at $d=64$.
 
 \paragraph{Integer thresholds.}
 For each $r$ the charge and allowance are
@@ -206,7 +206,7 @@ For $j<16$ put $k=j+1$ and require $(k-1/e)^2>B_0k(k+1)$. For $\ell$ positive te
 This concave function has $h(j)\ge j$ by the choice of $j$ and $h(k)<j$ by the slope test. Hence $h(\ell)<j$ for all integers $\ell\ge k$. This finishes the proof of~\eqref{allow}.
 \newpage
 \section{An exact bisector maximum}
-The following estimate sharpens the allowances used in Section 2. It also shows how much one can hope to gain with this particular weight before considering interactions between different pairs.
+The following estimate justifies the positive-sum allowance used in Section 2. It also shows how much one can hope to gain with this particular weight before considering interactions between different pairs.
 
 \begin{prop}\label{rank}
 Fix two unit vectors $x,y$ in $\R^n$, $n\ge3$, with $-1\le t=x\cdot y\le0$. Among spherical codes $X$ containing $x,y$ with products of distinct vectors at most $1/2$, the maximum of
@@ -244,9 +244,9 @@ For $n=2$ the same upper bound holds. When $-1<t\le-1/2$ take just the unit vect
 
 \newpage
 \section{Continuum verification}\label{check}
-The complete input has 674546 bytes after decompression. Its SHA-256 digest is
+The complete input has 672066 bytes after decompression. Its SHA-256 digest is
 \begin{Verbatim}[fontsize=\small]
-766fac6950c8a519725b0912aa2f089b8e03786506bf94b0e9ff13b69620de64
+5551c7d36fc76f5024cf849d6254414597de959e6bbce4edd1855b87ec09963a
 \end{Verbatim}
 The 37 matrices (upper triangles) and 72 pair coefficients are integers divided by $2^{232}$. Prices are integers divided by $2^{42}$. There are no further terms.
 
@@ -284,5 +284,5 @@ Use the limiting interpretation at infinity. Intersect the intervals by integer 
 A further test adds a nonnegative multiple of an upper polynomial for $G$ to the first upper polynomial. This only increases the value on the feasible region. Compute degree-$d$ ordinates of the identity and square by substitution at the box endpoints. Use products of the identity ordinates for the mixed term. Round the scaled ordinates of $G$ up. Again a single ratio must work for all ordinates. A box passing none of the tests is subdivided. A surviving terminal box means failure.
 
 \paragraph{Result.}
-Both integer reconstructions gave identical lists of 51468 integers. The second program passed at 3326551 box visits, with 7211 successes by mixing and 206 by the Gram test. Kravatskiy's program with the visit limit raised from three to ten million passed at 8559989 visits. Thus~\eqref{end} holds, proving Theorem~\ref{t}. These checks use the same mathematical reduction. The \here{record/verification.md}{verification notes} detail the integer ranges and the \here{search/README.md}{search log} documents the numerical fits. In particular sampled negativity was insufficient for the first candidate. Only the exact checks enter the proof.
+Both integer reconstructions gave identical lists of 51468 integers. The second program passed at 4144684 box visits, with 6861 successes by mixing and 504 by the Gram test. Kravatskiy's program with the new allowance and a higher visit limit passed at 5709933 visits using full degree throughout. Thus~\eqref{end} holds, proving Theorem~\ref{t}. These checks use the same mathematical reduction. The \here{record/verification.md}{verification notes} detail the integer ranges and the \here{search/README.md}{search log} documents the numerical fits. In particular sampled negativity was insufficient for the first candidate. Only the exact checks enter the proof.
 \end{document}

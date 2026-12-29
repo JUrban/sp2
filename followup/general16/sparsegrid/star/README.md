@@ -6,6 +6,8 @@ Of the 61,440 Barnes–Wall vectors of squared length six, at most **512** can b
 
 The key extra variable records whether the antipode of a chosen point also belongs to the subset. The proof combines 948 squared linear forms and 23 counting identities with integer coefficients. Two implementations give the same strictly negative upper bound on this nonnegative quantity for any putative subset of size 513. They were written in the same project. External review remains desirable.
 
+[Classification at equality](maximum/README.md) includes every system of 256 real lines with absolute cosines at most a third, even without any lattice hypothesis.
+
 ## Verification
 
 Run the following commands from this directory. The programs read the same [tree choices](trees.txt) and [integer certificate](certificate.txt). The numerical optimization is unnecessary for verification.

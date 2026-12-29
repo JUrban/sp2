@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Optimal line systems and the second shell of Barnes-Wall},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THE SECOND SHELL}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Dir}{\texttt{followup/general16/}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Optimal line systems and the second shell\\[3pt]
+of the Barnes--Wall lattice}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+
+\begin{abstract}
+A maximum selection of vectors of squared norm six in Barnes--Wall, at squared separation eight, has 512 members. We show that every such selection is antipodal, is a spherical 5-design and can be described up to isometry by two independent partitions of binary words of length eight. Every such selection extends up to isometry to a periodic packing of Barnes--Wall density. An integer certificate forces antipodality on the shell. Without any grid hypothesis, we show that the same list describes all sets of 256 real lines through zero in dimension sixteen with absolute cosines at most a third. The classification also yields a two-shell bound under a local parity hypothesis and a vector identity at equality.
+\end{abstract}
+
+\section{The configuration}
+
+Use the normalization of the reciprocal grid in \cite{shell}. Index sixteen orthogonal coordinates by $\F_2^4$. For a positive integer $d$ put $D_d=\{z\in\Z^d:\sum z_i\in2\Z\}$ and $h_d=(1/2,\ldots,1/2)$. Write
+\[
+ G=\bigcup_{c}\left(D_{16}+\tfrac12 c\right),\qquad S_j=\{z\in G: |z|^2=j\},
+\]
+using all affine binary functions $c$ of the index, with values zero and one. The lattice $L=G^*$ is isometric to $\sqrt2 G$ and is Barnes--Wall with minimum length two. The shells $S_2,S_3$ have sizes $4320,61440$. Write $P\subset S_2$, $Y\subset S_3$, $m=|P|$ and $n=|Y|$. Always assume every two distinct points of $P\cup Y$ are at distance at least two.
+
+\begin{theorem}\label{full}
+The maximum of $n$ is 512. At equality $Y$ is an antipodal spherical $5$-design with all distinct nonopposite inner products in $\{0,1,-1\}$. Up to orthogonal maps the entire list is as follows.
+
+Split the coordinates into two groups of eight. In each group independently, partition the 128 odd binary words of length eight into eight codes of minimum Hamming distance four. Label the codes bijectively by the eight axes of the other group. For every word take the half-sign vector it encodes in its own group and add a signed unit vector on the indicated axis, using both signs.
+\end{theorem}
+
+Each code necessarily has size 16. The construction permits repetitions up to isometry. The orthogonal map realizing this description need not be specified as a symmetry of the original lattice. For attainment within $G$, take the groups to be the two levels of a nonzero binary linear form. An example of a partition results from labeling eight coordinates by $\F_2^3$ and grouping odd words by the binary sum of their selected labels.
+\newpage
+\section{An antipodal mark at equality}
+
+The upper bound $512$ is proved in \cite{shell}. Here we exclude a set of size $D=512$ with a missing antipode. The supporting integer files are in \Dir\code{sparsegrid/star/maximum}. We describe the calculation including the changes to the earlier test.
+
+Randomize the set by a uniformly chosen member of a finite group of orthogonal permutations transitive on $S_3$. Let $I_x$ indicate inclusion and put $p=D/61440$. Use
+\[
+ T(x,y,z)=\frac{\EE I_x I_y I_z}{p},\qquad
+ Q(x,y,z)=\frac{\EE I_x I_{-x} I_y I_z}{p}.
+\]
+Each variable is in $[0,1]$. For $A=T,Q$ we use
+\[
+ D A(x,y,y)-\sum_{z\in S_3} A(x,y,z)=0.
+\]
+We have $T(x,x,x)=1$. Both expectations are invariant under the group and under permutation of the factors. Products with a conflict vanish and repetitions can be removed. In particular $Q(x,\pm x,z)=T(x,-x,z)$. For fixed $x$, take rows and columns indexed by $y,z$. The matrices with entries
+\[
+ T(x,y,z)-Q(x,y,z),\qquad T(y,y,z)-T(x,y,z),\qquad Q(x,y,z)
+\]
+are positive semidefinite. They are expectations of the matrix with entries $I_y I_z$, multiplied before averaging by $I_x(1-I_{-x})/p$, $(1-I_x)/p$ and $I_x I_{-x}/p$ respectively.
+
+Add two inequalities. First, $T(x,y,z)-Q(x,y,z)\ge0$ entrywise. Second, if the set is not antipodal, at most 510 of its members have their opposite present. Indeed their count must be even. By transitivity $T(x,x,-x)$ equals this fraction of members, so
+\begin{equation}\label{unpaired}
+                       255-256T(x,x,-x)\ \ge\ 0.
+\end{equation}
+This counting step uses the full set size.
+
+The computation uses exactly the group and representative scheme of \cite[Sections 3 and 4]{shell}, with the same \code{trees.txt}. The coordinate generators act by translation of indices by one in binary, a cyclic shift and a transvection on the four bits, a sign change on indices congruent to three modulo four, and the order-four Walsh matrix divided by two on each successive block of four coordinates. Both implementations check the permutations. They group triples into 6031 classes by transporting a first point to a base point, a second point to one of 15 representatives under a subgroup fixing the base point, and the third to a cell of a subgroup fixing both. Only invariance on the resulting classes is necessary.
+\newpage
+\subsection*{Replaying the contradiction}
+
+In \code{certificate.txt}, \code{ROW} gives an integer multiple of a row identity and \code{SOS} gives vectors for the quadratic forms above. Each entry of such a vector is repeated on a full cell. The \code{SUB} and \code{SINGLE} lines give nonnegative integer multiples of the entrywise difference and \eqref{unpaired}. The sum is nonnegative. Collect coefficients after the group, permutation, repetition and conflict identities. The calculation uses 23 rows, 948 quadratic forms, 2245 entrywise differences and one missing-antipode term. It gives
+\[
+\begin{array}{lr}
+\text{Constant}&-3713626104523113542821711\\
+\text{Sum of all positive nonconstant coefficients}&1845153263482335318678793\\ \hline
+\text{Upper bound}&-1868472841040778224142918
+\end{array}
+\]
+by bounding each variable separately between zero and one. This is the required contradiction.
+
+\begin{Verbatim}[fontsize=\small]
+g++ -std=c++20 -O3 check.cc -lgmpxx -lgmp -o /tmp/max16
+/tmp/max16 ../trees.txt < certificate.txt
+python -B cross.py
+\end{Verbatim}
+The first implementation uses permutations, checked integer arithmetic and GMP. The second uses coordinate actions, NumPy, SciPy and python-flint. Each verifies the contradiction separately. The SHA-256 digest of \code{certificate.txt} is
+\begin{Verbatim}[fontsize=\small]
+fa3757f5a81c2c5225a1075d9ed2889dbf1e89aec8e8c5c98a4b6df22be95af1
+\end{Verbatim}
+
+\section{Integral products and design strength}
+
+For antipodal $Y$ the inner product $t$ of distinct nonopposite members satisfies $|t|\le1$. Use $F(t)=t^4-t^2$. The sphere of radius $\sqrt3$ gives moments $9/16$ and $243/(16\cdot18)$ in degrees two and four against a point of the sphere. More explicitly
+\[
+ F(t)=
+ \left(t^4-\frac{54}{20}t^2+\frac{243}{18\cdot20}\right)
+   +\frac{17}{10}\left(t^2-\frac9{16}\right)+\frac9{32}.
+\]
+The two brackets are positive multiples of the degree-four and degree-two zonal polynomials by the Gegenbauer recurrence. Thus the sum of $F$ over $Y^2$ is at least $9n^2/32$. It is at most $144n$ from the diagonal and the antipodes. At $512$ equality holds throughout. Every other product is $0$ or $\pm1$, and the addition formula gives vanishing harmonic sums in degrees two and four. Antipodality handles the odd degrees, proving the design assertion.
+\newpage
+\section{No grid hypothesis for lines}\label{linesec}
+
+\begin{theorem}\label{lines}
+Let a set of real lines through zero in $\R^{16}$ have absolute cosines at most $1/3$ between distinct lines. There are at most $256$. For equality take both directions of every line at length $\sqrt3$. Up to isometry the resulting sets are exactly those of Theorem~\ref{full}.
+\end{theorem}
+
+The number is the relative bound, with several constructions known \cite[Example 2.22]{bi}. We give a converse. This part uses no finite certificate.
+
+Take both signs, as in the statement. Section 3 applies directly and gives the bound. At equality the 512 vectors $Y$ have integral products and form a spherical $5$-design. Write $M=\operatorname{span}_{\Z}(Y-Y)$. It is a full even lattice, since it contains $2Y$, the second moment has full rank, and the products are integral with even squared lengths on the generators. Also $Y\subset M^*$.
+
+For $w\in M^*$ put $t=|w|^2$. The products $u=w\cdot y$ are congruent modulo one and $2u$ is integral. Summing over one representative per line, the design gives
+\[
+              \sum u^2=48t,\qquad \sum u^4=24t^2 .
+\]
+In particular $t$ is rational. If the products are integers, then
+\[
+            24t(t-2)=\sum u^2(u^2-1)\ \in\ 12\Z_{\ge0}.
+\]
+Indeed $u^2(u^2-1)$ is a multiple of twelve by divisibility by three and four. The reduced denominator of $t$ has square dividing two. Thus $t$ is integral and is at least two for $w\ne0$. For products in $\Z+1/2$ we have
+\[
+ 24(t^2-5t+6)=\sum (u^2-1/4)(u^2-9/4)\ \in\ 24\Z
+\]
+by four consecutive integers. Again $t$ is integral and $48t\ge256/4$ shows that $t\ge2$.
+
+\subsection*{Embedding the difference lattice}
+
+Here are details of the short Gauss sum argument we need. By polarization $2M^*\subset M$. Hence $A=M^*/M$ is a binary space with quadratic form $q(w)=|w|^2\bmod 2$ and nondegenerate polar form $2w\cdot v\bmod 2$. With $\Delta=\cov M$ we have
+\begin{equation}\label{gsum}
+                \sum_{a\in A}(-1)^{q(a)}=\Delta=\sqrt{|A|}.
+\end{equation}
+\newpage
+Indeed put $\theta_N(z)=\sum_{x\in N}\exp(-\pi z|x|^2)$ for $\Re z>0$. As $s\downarrow0$, the limit of $s^8\theta_{M^*}(s-i)$ is the left side of \eqref{gsum} divided by $\Delta$, by summing on cosets. Each shifted Gaussian sum after multiplication by $s^8$ tends to $1/\Delta$ by Riemann sums. On the other hand Poisson summation twice gives
+\begin{align*}
+ \theta_{M^*}(s-i)
+ &=\Delta(s-i)^{-8}\theta_M\left(i+\frac{s}{1+is}\right)\\
+ &=s^{-8}\theta_{M^*}(1/s+i)
+\end{align*}
+using evenness of $M$ and $(-i)^{-8}=1$. The Gaussian identity used here on a lattice $N$ is $\theta_N(z)=z^{-8}\theta_{N^*}(1/z)/\cov N$, valid throughout $\Re z>0$ by analytic continuation. The last theta function in the display tends to one, proving \eqref{gsum}.
+
+Choose a maximal totally singular subspace $T$ of $A$. Summing the signs in \eqref{gsum} on each coset of $T$, the sums vanish outside $T^\perp$. In $T^\perp$ only $T$ itself contributes positively, by maximality. Thus $|T|\ge\sqrt{|A|}$, and the reverse follows from $T\subset T^\perp$. The preimage $U$ of $T$ in $M^*$ is then even and unimodular.
+
+By Witt's theorem \cite[Section 5.2]{witt}, $U$ is isometric to $D_{16}^+$ or $E_8\oplus E_8$. For $x_0\in Y$ we have
+\[
+   Y\subset x_0+U\subset M^*,\qquad 2x_0\in U,\qquad x_0\notin U ,
+\]
+the last assertion by odd squared norm. Hence the coset has minimum squared norm at least two. The two models in the following proof, with $P$ empty, now apply. The notation $D_d^+$ means $D_d\cup(h_d+D_d)$, and $E_8=D_8^+$. They give the claimed partitions. The converse is checked at the end of Section 5.
+\newpage
+\section{The parity case of the mixed problem}
+
+\begin{prop}\label{mixed}
+If all squared distances within $P\cup Y$ are even, then
+\[
+ 16m+n\le512.
+\]
+At equality $12\sum_{x\in P}x+\sum_{y\in Y}y=0$. If $n=512$, then $P$ is empty and the construction of Theorem~\ref{full} gives all possibilities up to orthogonal transformations.
+\end{prop}
+
+\begin{proof}
+Suppose the union is nonempty and contains $x_0$. The quotient $G/L$ has the form $\F_2^4\oplus\F_2^4$ with quadratic form $q(a,b)=a\cdot b$ given by squared norm modulo two \cite[Section 2]{grid}. Each of its 135 nonzero singular classes gives 32 roots of squared norm two forming a frame, by \cite[Section 2]{even}. The differences from $x_0$ have singular labels, as do all sums of two of those labels. They therefore generate a totally singular space. This lies in a totally singular four-space. Indeed there is a fixed totally singular four-space $H=\{(a,0)\}$, and for a smaller totally singular $V$ the dimension of $H\cap V^\perp$ is $4-\dim V+\dim(H\cap V)$, so one can adjoin a vector.
+
+Take the inverse image $U$ of such a four-space. It is an even lattice of covolume one with 480 roots including a frame. Thus $U$ is isometric to $D_{16}^+=D_{16}\cup(h_{16}+D_{16})$ or $E_8\oplus E_8$, where $E_8=D_8^+$. The elementary proof in the subsection \emph{Identifying the unimodular lattice} in \cite{mod} applies directly. In frame coordinates the lattice is given by a doubly even self-dual binary code with 28 tetrads. The proof splits the code into one or two blocks and rotates paired coordinates in each.
+
+Our configuration lies in $x_0+U$. If $x_0\in U$, then $n=0$, and $m\le32$ since the distinct inner products are nonpositive. Indeed the Gram matrix $D$ of the unit directions has $\Tr D^2\le2m$ from $d^2\le-d$ for off-diagonal entries $d$ and nonnegativity of the sum of all entries. The rank bound gives $m^2\le16\Tr D^2$. At equality the vector sum vanishes.
+
+In the remaining case $x_0\notin U$, all points of its coset have squared norm at least two by the minimum of $G$. Also $2x_0\in L\subset U$. We use only these properties of the coset and separation in the two models below. Thus the same argument applies to the coset in Section~\ref{linesec}.
+\newpage
+\subsection*{The model in one block}
+
+First suppose $U=D_{16}^+$. If $x_0$ has all coordinates odd quarters then a nearest integer choice adjusted in at most one coordinate to have even sum has squared distance at most $(15+9)/16$, impossible. Otherwise each coordinate is integral or half-integral. If the count $j$ of nonintegers is zero or sixteen, the coset contains a point of squared norm one. For $1\le j\le15$ the minimum squared norm is at most $\min(j,16-j)/4$, since one can choose signs of half-entries to achieve either parity. Thus $j=8$.
+
+Use these eight positions and the other eight as two blocks. For each of the two choices of block for the half-entries, members of $P$ are half-sign words on that block of some fixed parity. Members of $Y$ have a half-sign word of the opposite parity there and a signed unit vector on the other block. No larger half-entry can occur since increasing a magnitude from $1/2$ to $3/2$ costs two in squared length.
+
+Within this choice of block the $P$ words are at Hamming distance at least four. Each one excludes its eight Hamming neighbors from use in $Y$, and those exclusions are disjoint. Each remaining word can be used at most twice, then necessarily with opposite signs on a single axis. Thus, writing $m_i,n_i$ for the populations with half-entries on block $i$,
+\[
+                 8m_i+n_i/2\le128.
+\]
+At equality the signed axes cancel. All 128 half-sign words of the parity for $Y$ sum to zero. The eight words excluded by $x\in P$ sum to $6x$, so altogether the sum in $Y$ is minus twelve times that in $P$.
+
+\subsection*{The model in two blocks}
+
+For $U=E_8\oplus E_8$, recall that every coset of $2E_8$ in $E_8$ has a representative of squared norm at most four, and each coset of minimum four contains sixteen vectors of that norm forming a frame. For completeness, the 240 roots give 120 classes since only opposites can coincide. The 2160 vectors of squared norm four (one signed two, four signed ones, or one magnitude $3/2$ and seven of $1/2$) lie in other nonzero classes by parity of the half squared norm. There are at most sixteen per class by the same Gram argument in dimension eight, since mutual squared distances are at least eight. This accounts for all $1+120+135$ classes and forces frames.
+
+Thus both components of $x_0+U$ have minimum squared norm one. Use the resulting two unit frames as coordinate systems. In one component every vector of squared norm two has products of the form $\Z+1/2$ with the unit frame since their differences have even squared norm. All eight coordinates must then have magnitude $1/2$, and the words lie in a single parity by the same evenness.
+\newpage
+In particular members of $P$ are pairs of signed axes $(a,b)$. In $Y$ we have one signed axis and a half-sign word in the other block, since the norms squared in each component are integers. Fix the axis $a$ with its sign in the first block. The number $k_a$ of $P$ partners is at most two and two partners are opposite. The $Y$ partners have minimum Hamming distance four. Each $P$ partner $b$ requires a $Y$ partner $w$ to have $b\cdot w=-1/2$.
+
+Consequently there are at most $16-8k_a$ slots for $Y$ partners. For $k_a=0$ this is the orthoplex bound in eight dimensions. With two partners the sign requirements conflict. With just one the remaining seven signs have minimum distance four, so there are at most eight words. Indeed the sign vectors have squared norm seven, pairwise products at most minus one and nonnegative squared norm of their sum.
+
+Summing over the sixteen signed axes and then reversing the two blocks gives
+\[
+                  n\le2(256-8m).
+\]
+At equality each group with $a$ fixed sums to
+\[
+            \left((16-8k_a)a,\ -4\sum_{b:(a,b)\in P} b\right),
+\]
+since in the one-partner case the seven signs balance at size eight and in the zero-partner case the full frame sums to zero. Adding these expressions and those with the blocks reversed gives the asserted vector identity.
+
+\subsection*{Finishing the classification}
+
+When $n=512$ there is no inner point. In either model a half-sign word occurs at most twice, then with both signs of one axis. Therefore every word of the chosen parity must occur twice. The words assigned to any fixed axis have minimum distance four, giving at most sixteen by the orthoplex bound. All eight codes must have that size. A change of sign on one coordinate of either block permits the parity convention in Theorem~\ref{full} without affecting the opposite pairs of axes. This proves the proposition.
+\end{proof}
+
+To finish Theorem~\ref{full}, apply the proposition with $P$ empty using the integral products from Section 3. Conversely the two partitions produce a separated configuration. For the same half block, the signed axes are opposite, equal with words at Hamming distance at least four, or on distinct coordinates with words at distance at least two. For different half blocks the inner product is at most one. Each code has sixteen words by summing the orthoplex bound over its partition. In equality in the Gram argument above, every off-diagonal entry is zero or minus one and each row sums to zero. Thus every word has its complement in the same code, proving antipodality directly. Every vector belongs to $S_3$ when using the indicated coordinate split in $G$. This finishes the proofs of Theorems~\ref{full} and \ref{lines}.
+\newpage
+\section{Extending every maximum to a packing}
+
+\begin{cor}
+Every configuration of 512 vectors in Theorem~\ref{full} or \ref{lines} can be realized, up to isometry, as the full set of nearest centers at distance $\sqrt3$ from the origin in a periodic packing of number density $1/16$ in $G$.
+\end{cor}
+\begin{proof}
+Use the two blocks $H,K$ in the construction, with each identified with $\F_2^3$. For odd words on $K$ take the auxiliary partition by the sum of their labels. The class with label $j$ contains the unit word at $j$, has size sixteen and has minimum distance four. Indeed the parity and three label tests are independent and two distinct coordinates cannot sum to zero. Use the same auxiliary partition on $H$.
+
+Let $y$ be the vector with entries $1/2$ on $H$ and zero on $K$. For each half-sign word on $H$ in the first given partition, use the bit one on its \emph{positive} signs. This complements the bits if the original convention uses negative signs. Match each resulting word with all sixteen auxiliary words on $K$ of the class indicated by its assigned axis. The resulting length-sixteen code $C_1$ has 2048 even words. When two words use different classes both halves differ in at least two positions. Within one class a differing half has distance at least four. Thus the minimum distance is at least four. Make $C_2$ with the blocks reversed, now encoding \emph{negative} half-signs by ones.
+
+Use the packing
+\[
+  \big((C_1+2\Z^{16})\ \cup\ (h_{16}+C_2+2\Z^{16})\big)-y .
+\]
+It lies in $G$. Within each part separation follows from the minimum distance, and across the two parts all sixteen coordinates differ by at least $1/2$. The population per period gives number density $4096/2^{16}=1/16$. In each part there are eight half-integer coordinates and the integer block has odd sum, so squared norm is at least three. Equality uses a signed unit vector in the integer block, giving exactly the indicated axis and both signs. The signs in the other block are those prescribed by the word. This proves the claim without any global optimality assumption.
+\end{proof}
+
+\newpage
+\section{Which maxima fit a lattice packing?}
+
+\begin{prop}
+In the normalization of $G$, the group $M=\operatorname{span}_{\Z}(Y-Y)$ at $n=512$ has covolume $2,4,8$ or $16$, and all four values occur. A translate of a lattice of minimum at least two contains $Y$ if and only if this covolume is $16$. Then $M$ is isometric to Barnes--Wall and $Y$ is unique up to isometry.
+\end{prop}
+\begin{proof}
+Use the two blocks of Theorem~\ref{full}. We have $2\Z^{16}\subset M$ from the opposite signs on each axis. The differences with the same half block are integral. The other differences form one additional coset modulo their span. In fact any such difference differs, up to sign, from a fixed one $d$ by same-block differences. The residue of $2d$ modulo two is the pair of all-ones words. Each of these words separately occurs among same-block differences modulo two, since each size-sixteen code gives an orthoplex of signs and so contains complementary words.
+
+The integer part of $M$ thus corresponds to a linear code $C\subset E\oplus E$, where $E$ is the seven-dimensional space of even words of length eight. Each projection of $C$ is onto $E$ since all half-sign words of the chosen parity occur. Each kernel has dimension at least four, from differences of sixteen words with the same assigned axis. Thus $11\le r=\dim C\le14$ and $\cov(M)=2^{15-r}$, using the extra coset of $d$.
+
+If $r>11$, a projection kernel has more than sixteen words. It contains a weight-two word by the orthoplex bound. Hence $M$ has a root and no lattice of minimum at least two containing $M$ is possible. If $r=11$, each kernel consists exactly of the differences from one fixed word in a single code of the partition, so has no weight-two word. A word of weight two in $C$ would be in a kernel. Half-integer vectors in the additional coset have squared norm at least four. Thus $M$ gives the required packing. It is even because all squared distances within $Y$ are even. We identify this case directly below.
+
+Finally take label sums on both blocks as in Section 6. On the first block compose the assignment with an invertible linear map $A$ of $\F_2^3$. Under the pair of label-sum maps on $E\oplus E$, the image of $C$ is the sum of the two graphs $(a,Aa)$ and $(b,b)$. The entire eight-dimensional kernel belongs to $C$, by taking differences in individual classes on each block. Hence $r=11+\operatorname{rank}(A-I)$. Use unipotent Jordan blocks of sizes one, two or three, completed by identity blocks, to realize ranks zero to two. The companion matrix of $X^3+X+1$ gives rank three.
+\end{proof}
+\newpage
+\subsection*{An intrinsic test and the unique lattice case}
+
+Write $s=14-r$. By projecting modulo the two kernels of the subdirect product $C$, there are surjections $\alpha,\beta:E\longrightarrow\F_2^s$ with
+\[
+        C=\{(a,b)\in E\oplus E:\alpha(a)=\beta(b)\}.
+\]
+Indeed the image of $C$ in the two quotients is the graph of an isomorphism. Extend both maps to all words by assigning label zero to one coordinate in each block. This labels each coordinate by the image of its unit word. In either block, every nonzero linear combination of the label bits has weight four. To see this, that combination is nonconstant, and as a functional on words it is constant on each of the size-sixteen codes in the corresponding partition, by the definition of $C$. Those codes are antipodal orthoplexes. They are also cosets of self-dual binary codes. In fact, translate by a member. Every resulting weight is $0,4$ or $8$, so pairwise binary products vanish. The span has dimension at most four and cardinality at least sixteen, proving the assertion. Thus the label bit combination belongs to a self-dual code. Its weight is four because it is nonconstant.
+
+It follows by character orthogonality that each label occurs $2^{3-s}$ times per block. The norm-two vectors of $M$ are exactly signed pairs on coordinates of equal label in a common block. For $s=0,1,2$ their root systems are respectively $D_8^2,D_4^4,D_2^8$. For $s=3$ there are none and all labels are distinct within each block.
+
+In this last case, the coordinate $k$ assigned to an odd word $v$ on the first block satisfies $\beta(e_k)=\alpha(v)+c$ with $c$ constant, by taking differences. The reverse rule has another constant. Flipping an even set of signs in either block changes its own constant arbitrarily without affecting the other rule. Take both constants zero. This proves uniqueness up to isometry. Index positions by their block bit and three-bit label. The integer part of $M$ is then the set of even-sum integer vectors whose odd positions add to zero in $\F_2^4$. Subtracting $h_{16}$ from a difference between the two half-block types gives such a vector, since the two assigned labels cancel the two word sums. Thus $M=L$ in the coordinates of \cite[Section 2]{even}.
+\newpage
+\begingroup\small
+\begin{thebibliography}{9}\raggedright
+\bibitem{bi} M.~Ganzhinov and F.~Sz\"oll\H osi,
+\href{https://doi.org/10.1007/s00454-021-00276-6}{\emph{Biangular Lines Revisited}}, Discrete Comput.\ Geom.\ 66 (2021), 1113--1142.
+\bibitem{witt} A.~Heimendahl, A.~Marafioti, A.~Thiemeyer, F.~Vallentin and M.~C.~Zimmermann,
+\emph{Critical even unimodular lattices in the Gaussian core model}, \arx{2105.07868}.
+\bibitem{shell} \emph{A sharp packing bound on the second shell of the Barnes--Wall lattice}, research draft, \code{general16/sparsegrid/star/star.pdf}.
+\bibitem{grid} \emph{Packing on the reciprocal Barnes--Wall grid with doubled Barnes--Wall periods}, research draft, \code{general16/sparsegrid/torus.pdf}.
+\bibitem{even} \emph{Stability on the even part of the reciprocal grid}, research draft, \code{general16/sparsegrid/even/even.pdf}.
+\bibitem{mod} \emph{A modular Fourier bound in dimension 16}, research draft, \code{solo16/modular.pdf}. All paths in these references start at \code{followup/}.
+\end{thebibliography}
+\endgroup
+\end{document}

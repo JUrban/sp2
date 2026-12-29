@@ -1,0 +1,12 @@
+# Can we transfer the overcount?
+
+December 29, 03:31 UTC. In the [two-shell problem](../mixed/README.md), for a receiving site in $G=L^*$ write $m,n$ for the numbers of occupied sites with squared distances two and three from it. Let $a,b,c$ count **unordered** pairs of occupied sites at mutual squared distance five among the inner sites, across the two shells, and among the outer sites, respectively. Test the inequality
+
+$$
+ 16m+n-a+b/35\le512.
+$$
+
+* If true everywhere, this suffices for the sharp density bound on the **entire** reciprocal grid with no periods. Each pair at squared distance five has two receiving sites for $a$, seventy for $b$ and 336 for $c$. Check the transitivity and counts by coordinates. Each recipient is necessarily vacant. Accordingly one may instead charge $\alpha b+\beta c$ for $35\alpha+168\beta=1$. At squared distance seven the ratio across the shells and in the outer shell is one to sixteen. Other transfers are possible too.
+* In the examples of excess as large as 16, $a$ covers the entire excess, with equality. When the outer sites belong to one coset $C$ of $L$, split the inner roots into $k$ with integral inner products against $C$ and $\ell$ with nonintegral products. The former give charges for $b$. For the union $U$ excluded by the latter use the exclusion moments in [the earlier calculation](../mixed/mixed.pdf). For $m\le29$ improve the second moment bound by removing at least $(\sum_U h)^2/|U|$ for the count $h$ of exclusions of the first type. The case $m\ge30$ needs extra care at the end of the earlier argument to accommodate $b/35$.
+* For many cosets, test the mixed inequality before proceeding. There are 2095 and 8703 classes of ordered pairs in the neighborhood of a fixed inner or outer point, respectively. Join triple variables under permutation, and impose positivity also conditional on whether the opposite of the fixed point is occupied. First test $m=1$. Try to bound $n$ and $b$ under that condition. The [outer-only SDP](../star/README.md) tolerates mean degree at distance five of about 18.3 at $n=506$ and 29.6 at $n=496$. The local argument charging $c/168$ alone would need at most 3.99 and 10.84 respectively. Thus the cross term is the first target.
+* Current status is exploratory. The same [one-coset weight](../mixed/README.md) is not known to work in general. Even success on this problem would still assume a grid. Try to identify which features might survive without it.

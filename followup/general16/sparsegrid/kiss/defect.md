@@ -31,3 +31,38 @@ $$
              \sum e_p f(\bar p)\in 2G .
 $$
 Use representatives zero and one. The term $6p$ vanishes modulo $2G$ and the coefficient on each selected $q$ is even by the three-flat property.
+## Eight labels
+
+Now all eight values $d_p$ equal one on their support. The quadratic polynomials on a binary affine three-space include indicators of arbitrary pairs, since each pair is a line. Thus all eight $e_p$ are congruent modulo $2G$. Two such vectors of norm two must be equal, opposite or orthogonal since the sum and difference, if nonzero, have squared norm at least eight.
+
+Take a representative $q$ of a direction among them. By $6\Delta q\in 3G$ and $e_p\cdot q\in\{0,4,-4\}$ we have
+$$
+          \sum_{e_p=\pm q}\pm p\in3G\cap L=3L
+$$
+using matching signs. This sum is nonzero by its product with $q$. If $k$ terms occur its squared norm is at most $2k(k+1)$ since distinct terms have product at most two. Hence $k\ge4$. For $k=4$ the third of the sum would be of squared norm four in $L$, with product four with $q$, impossible since $q\notin L$. Therefore there is only one direction.
+
+The eight $p$ are then all the neighbors $p_j=q-v_j$ of $q$ in $L$ with some signs $\epsilon_j$. Distinct labels force one choice from each opposite pair. Thus
+$$
+ 196 |S|^2=\left|\sum_j\epsilon_j(2q-v_j)\right|^2=12\left(\sum_j\epsilon_j\right)^2+16.
+$$
+Only eight identical signs give divisibility by 196. So $S$ is an external candidate and $\Delta=SS^t$. The eight missing slots are precisely those of $S$. To add $S$ to the packing one must still check its distances to all chosen contacts. The incidence condition alone does not immediately exclude a pair of squared distance three with no shared neighbor.
+
+## One label
+
+All deficit positions are on one set of orthogonal axes with both signs. Combine each opposite pair, writing $d=d_p+d_{-p}$ and $E=e_p-e_{-p}$ with missing terms set to zero. Then $6\Delta p=4E$ and $E/3\in G$. Put $z=E/3$. The norm and projection estimates above give
+$$
+        z\cdot p=d,\quad d^2/4\le |z|^2\le(2d^2+4d)/9 .
+$$
+For $d=1,2$ this contradicts the minimum of $G$. For $d=3$ we need $|z|^2=3$ and $|z-p|^2=1$, again impossible. Thus either one axis has $d=8$ or two have $d=4$. For $d=8$ we must have $z=2p$, and for $d=4$ we need $z=p$, since otherwise the corresponding squared difference would be one.
+
+Two axes $p,r$ give $\Delta=(pp^t+rr^t)/2$. For $l\in L$, its quadratic value is congruent to $p\cdot l$ modulo two since $(p\pm r)/2\in G$. Hence $S\equiv p\bmod 2G$ and $|S|\ge 2$. But the vector formula bounds
+$$
+       |S|\le\frac{\sqrt{128}}8+\frac{4\sqrt3}{14}<2
+$$
+using the triangle inequality for the four errors and concavity of $\sqrt{d(8-d)}$. Contradiction.
+
+For one axis with $d=8$, $\Delta=pp^t$ and $S\equiv p\bmod 2G$. Its projection satisfies $S\cdot p=d_p-4$, and its squared component off that axis is at most $d_p(8-d_p)/196$. Integrality of $|S|^2$ implies the projection product is even and the orthogonal component zero. Thus $S=\pm p$ and both cannot occur as deficit sites. This missing contact of $L$ can be inserted since $k_S=0$.
+
+## Remaining
+
+Need the cases of two and four labels. A useful further congruence is to regard $6\Delta=\sum p e_p^t$ modulo three, using the duality of $L$ and $G$. In the four-label case the multiplicity two at a label cannot be concentrated at one $p$. That would give $e_p\in2G$ but $0<|p-e_p/2|^2\le1$. Thus each such label has two distinct positions. If orthogonal, their associated $e$ vectors are orthogonal too. If opposite, their $e$ vectors are opposite. Use reduction of small ternary relations between the $p$'s and $e$'s.

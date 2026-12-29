@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A linear bound for exceptional pairs in sixteen dimensions},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}EXCEPTIONAL PAIRS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tZ}[1]{\dist(#1,\Z)}
+\newcommand{\even}[1]{\dist(#1,2\Z)}
+\newcommand{\B}{\mathbb B}
+\newcommand{\dualgrid}{\mathcal E}
+\newcommand{\sym}{\mathcal S}
+\newcommand{\net}{\mathcal P}
+\newcommand{\disc}{\mathcal D}
+\newcommand{\hats}[1]{\widehat{#1}}
+\newcommand{\op}{\rm op}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\refpaper}{\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/solo16/modular.pdf}{A modular Fourier bound in dimension 16}}
+\newcommand{\prevpaper}{\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/removal/removal.pdf}{Removing exceptional squared distances}}
+\begin{document}
+{\color{leaf}\sffamily\small FINITE PACKINGS\quad / \quad STABILITY\quad / \quad NO PERIOD HYPOTHESIS}
+\par\medskip
+{\color{ink}\sffamily\LARGE\bfseries A linear bound for exceptional pairs\\[3pt] in sixteen dimensions\par}
+\bigskip
+Let $B_R$ be a ball of radius $R$ in $\R^{16}$. We consider the centers of a packing of unit balls. For a finite set $X$ of centers put
+\[
+ m_\eps(X)=\#\{(x,y)\in X^2:\even{|x-y|^2}>\eps\}.
+\]
+Pairs are ordered. We obtain a volume estimate in which the error per site is linear in the \emph{fraction} of exceptional pairs.
+
+\begin{theorem}\label{main}
+There are absolute constants $\eps_0>0$, $b$ and $C$ such that for every $R\ge0$ and every nonempty $X\subset B_R$ of minimum separation two, writing $n=|X|$,
+\begin{equation}\label{linear}
+           16 n\ \le\ \vol(B_{R+b})+ C\,m_{\eps_0}(X)/n .
+\end{equation}
+One may take the explicit constants in Section~\ref{parameters}.
+\end{theorem}
+
+For example, if in balls of radii tending to infinity the number density is at least $(1+\gamma)/16$ for some $\gamma>0$, the limiting lower fraction of exceptional pairs there is at least $16\gamma/(C(1+\gamma))$. The constants of this argument are extremely conservative. It supplies no reason why the fraction of exceptional pairs must be small for an arbitrary packing. The sharp upper density $\pi^8/(16\cdot8!)$ remains a conjecture in that generality.
+
+The earlier \prevpaper\ gives a square-root error under a more permissive test, allowing the entire interval $[0,2]$ modulo four. Here there is a stronger structural conclusion under the present hypotheses. After deleting $O(m_{\eps_0}/n)$ sites, a sufficiently dense configuration in a large ball is within $O(\eps_0/R)$ of one grid after a single rigid motion. A majority of its labels lie in one even lattice. Extra labels may have non-even squared distances to each other. A counting argument pays for those sites in full.
+
+The rounding argument works in any dimension. We use repeated differences to construct bounded steps between distant parts of the packing. Inner products with these steps determine integral labels. Because every partial sum stays close to an integer, the labels remain consistent all the way across the ball. In the last step, specific to dimension sixteen, we use only the Fourier pair of \refpaper, Theorem 3. No classification or stability theorem for the extremal models is needed.
+
+\newpage
+\section{The counting argument on the recovered grid}\label{count}
+
+A full-rank lattice $M\subset\R^d$ is even if $|x|^2\in2\Z$ on $M$. By polarization $M\subseteq M^*$, where the dual consists of vectors pairing integrally with $M$. Write
+\[
+ \dualgrid(M)=\{z\in M^*:|z|^2\in2\Z\}.
+\]
+This is exactly the set of points at even squared distance from every point of $M$. It need not be a lattice.
+
+\begin{prop}\label{grid}
+Suppose $d=16$ and $M$ is even with covering radius at most $a$. Let $P$ be a finite subset of $\dualgrid(M)$ with minimum separation two, contained in a ball of radius $r$. If at least half the points of $P$ belong to $M$, then
+\[
+ 16\,\#P\le \vol(B_{r+\sqrt2+a}).
+\]
+\end{prop}
+\begin{proof}
+Use the real radial Schwartz function $k$ of the cited Fourier pair, normalized by $k(0)=1$. Its transform with phase $-2\pi i x\cdot\xi$ is nonnegative, with $\widehat k(0)=16$. The other needed values are $k(\sqrt2)=1/32$ and $k(\sqrt{2j})=0$ for integers $j\ge2$.
+
+Let $\Delta$ be the covolume of $M$ and set $P_M(x)=\sum_{y\in M}k(x-y)$. By Poisson summation, the constant term is $16/\Delta$ and all Fourier coefficients are nonnegative. Pairing opposite frequencies gives
+\[
+ P_M(0)\ge16/\Delta,\qquad P_M(x)+P_M(0)\ge32/\Delta .
+\]
+Pair each point outside $M$ with a different point in $M$ among the members of $P$. The sum of $P_M$ over $P$ is therefore at least $16\,\#P/\Delta$.
+
+Now sum in the other order. At $y\in M$ the contribution is one if $y\in P$. Otherwise it equals $1/32$ times the number of points of $P$ at distance $\sqrt2$ from $y$. The corresponding unit directions have nonpositive mutual products by separation. There are at most 32 of them. Indeed for their Gram matrix $G$ of order $l$ one has $\Tr(G^2)\le l-\sum_{i\ne j}G_{ij}\le 2l$, while $\Tr(G^2)\ge l^2/16$. Thus each $y$ receives at most one. Only lattice points within the enlarged ball of radius $r+\sqrt2$ contribute. Their Voronoi cells have volume $\Delta$ and are contained in the ball of radius $r+\sqrt2+a$. This proves the proposition.
+\end{proof}
+
+If $P_M(0)=16/\Delta$, the lattice membership requirement drops out. In this case $P_M$ is constant by nonnegativity of its Fourier coefficients. In particular this applies to $M$ equal to Barnes--Wall of minimum two and covolume 16, since then $P_M(0)=1$.
+\newpage
+\section{Parameters and a rounding theorem}\label{parameters}
+
+Let $d\ge1$ be an integer and $0<\nu\le1$. Use the following parameters throughout the rounding argument,
+\begin{align*}
+ L&=10^6d/\nu, &K&=\left\lceil4(32L)^d/\nu\right\rceil,\qquad
+ T=10dK,\\
+ D&=(2T^2)^d, &H&=1000LK^2,\qquad
+ \eps_0=(10^4dDH)^{-1}.
+\end{align*}
+All are independent of the radius. In particular $2+\log_2 D<K$ by these choices. In Theorem~\ref{main} take $d=16$, $\nu=1/256$ and
+\[
+ b=1000T,\qquad C=6400K .
+\]
+
+\begin{theorem}\label{round}
+Suppose $X\subset B_R\subset\R^d$ has separation at least two, $R\ge100T$ and $N=\# X\ge\nu R^d$. Take $0\le\eps\le\eps_0$. Suppose for each $x\in X$ there are at most $N/(100K)$ points $y\in X$ with $\even{|x-y|^2}>\eps$. Then there is a rigid motion after which each point $x$ has a distinct label $z_x$ with
+\[
+ |x-z_x|\le 100dH\eps/R .
+\]
+The labels belong to $\dualgrid(M)$ for one full-rank even lattice $M$ of covering radius at most $dT$. At least half the labels lie in $M$. If $\even{|x-y|^2}\le\eps$, then $|z_x-z_y|^2\in2\Z$. The labels have minimum separation at least two.
+\end{theorem}
+
+The symmetry of the distance test is important. Its hypothesis is a maximum degree bound on the violations. This accounts for the linear error in Theorem~\ref{main}.
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+The result for $R<100T$ follows from $n\le(R+1)^{16}$ by disjoint unit balls and $\vol(B_1)>1/8$. Assume $16n>\vol(B_R)$ since otherwise there is nothing to prove. Delete the centers with more than $n/(200K)$ violations. There are at most $200K m_{\eps_0}/n$ such centers. If more than half are deleted, the exceptional term alone suffices. Otherwise the remaining $N$ sites satisfy
+\[
+ N\ge n/2>\vol(B_R)/32\ge \nu R^{16}.
+\]
+Each has at most $N/(100K)$ remaining violations. Apply Theorem~\ref{round} and Proposition~\ref{grid} with $r=R+1$. As $1+\sqrt2+16T<b$, we obtain $16N\le\vol(B_{R+b})$. Restoring the deleted sites proves~\eqref{linear}.
+\end{proof}
+
+We prove Theorem~\ref{round} in the remaining sections. The argument includes $\eps=0$, when the labels agree exactly with the sites after the motion.
+
+\newpage
+\section{When displacements are close they almost coincide}\label{slab}
+
+Call a pair good if $\even{|x-y|^2}\le\eps$, allowing the diagonal. All points hereafter are as in Theorem~\ref{round}. In particular each point has at most $N/(100K)$ exceptions. We write $v_j$ for the volume of the unit ball in $\R^j$, with $v_0=1$.
+
+\begin{lemma}\label{small}
+Suppose $|w|\le 1/L$, $0\le t\le 1/L$, and $\tZ{w\cdot(z-z_0)}\le t$ for at least $N/2$ points $z\in X$ with the same $z_0$. Then $R|w|\le Lt$.
+\end{lemma}
+\begin{proof}
+Take $s=|w|>0$. The disjoint open unit balls about the indicated points lie in a ball of radius $R+1$. They also lie in slabs on which $w\cdot(z-z_0)$ is within $t+s$ of an integer. A slab has width $2(t+s)/s$. At most $4Rs+3$ slabs meet the ball since $2(R+1)s+2(t+s)+1\le4Rs+3$. Comparing volumes gives
+\[
+ \nu R^dv_d/2\le
+ v_{d-1}(R+1)^{d-1}(4Rs+3)\,2(t+s)/s .
+\]
+Using $v_{d-1}/v_d\le d$ (the two unit-height cones on the central section suffice) and $(1+1/R)^{d-1}\le3$, we get
+\[
+ \nu/2\le 6d\big(4(t+s)+3t/(Rs)+3/R\big).
+\]
+If $Rs>Lt$, the right side is at most $84d/L$, a contradiction.
+\end{proof}
+
+For two ordered pairs $(a,b),(c,e)$ of sites with the four cross pairs good, polarization gives
+\begin{equation}\label{polar}
+ \tZ{(a-b)\cdot(c-e)}\le 2\eps .
+\end{equation}
+There is no need to test either ordered pair itself.
+
+\begin{cor}\label{collapse}
+If $v,v'$ are displacements between members of $X$ and $|v-v'|\le1/L$, then
+\[
+                |v-v'|\le4L\eps/R .
+\]
+\end{cor}
+\begin{proof}
+Keep all $z\in X$ good with the four endpoints and choose $z_0$ among these. More than half the points remain. Apply~\eqref{polar} twice and then Lemma~\ref{small} with $w=v-v'$ and $t=4\eps$.
+\end{proof}
+
+In particular the bound is independent of the lengths of the two displacements. The gain of $1/R$ compensates for a possible factor of $R$ in taking a product with another displacement.
+\newpage
+\section{Frequently repeated differences}
+
+Call a displacement $h$ frequent if there is a list of at least $N/K$ ordered pairs $(a_i,b_i)$ in $X^2$ with all $a_i$ distinct, all $b_i$ distinct and
+\[
+ |b_i-a_i-h|\le1/L .
+\]
+Here $h$ itself is a displacement of sites. The zero vector qualifies. By Corollary~\ref{collapse} every displayed difference from $h$ is at most $4L\eps/R$.
+
+\begin{lemma}\label{freq}
+For a frequent displacement $h$ one has
+\[
+ \even{|h|^2}\le 100L\eps,\qquad
+ \tZ{h\cdot(x-y)}\le10L\eps\qquad (x,y\in X).
+\]
+\end{lemma}
+\begin{proof}
+For the second assertion, choose a pair in the list good across to both $x,y$. This excludes at most $4N/(100K)$ pairs. Apply~\eqref{polar} and allow an error of $2R\cdot 4L\eps/R$.
+
+For the first assertion, choose three pairs in the list with all cross pairs between different choices good. Each previous choice excludes at most $4N/(100K)$ indices by the two distinctness conditions. Repeated choices are allowed. A repeated pair automatically passes its internal test, since its endpoints are then cross pairs. Write $d_{ij}=a_i-a_j$. For $i\ne j$ subtract the good squares $|b_i-a_j|^2$ and $|a_i-a_j|^2$. Replacing $b_i-a_i$ by $h$ costs at most $8R\cdot4L\eps/R$, so
+\[
+ \even{2d_{ij}\cdot h+|h|^2}\le(2+32L)\eps .
+\]
+Use the relations for $12$ and $23$ and subtract that for $13$. The terms with $d_{ij}$ cancel and $3(2+32L)\le100L$.
+\end{proof}
+
+Define $\net$ to consist of sums of at most $K$ frequent displacements having resultant norm at most $2R+2K$. In particular $0\in\net$. Set
+\[
+ \zeta=H\eps,\qquad
+ \sym=\{p-q:p,q\in\net,\ |p-q|\le 2T\}.
+\]
+Translate all sites so that $0\in X$, keeping the original ball's radius and allowing its center to move. Thus $|x|\le2R$ for every $x\in X$. Write
+\[
+ \mathcal W=\{x-p:x\in X,\ p\in\net,\ |x-p|\le2K\}.
+\]
+We will use products between the sets on this page. In the next section we first show that each $x$ has at least one representation giving an element of $\mathcal W$.
+
+\newpage
+\section{Reaching the whole ball}\label{reach}
+\begin{lemma}\label{cover}
+Every vector of length at most $2R$ is within $2K$ of $\net$. Each point in $\net$ can be reached from zero by a finite sequence of points of $\net$ with consecutive changes in $\sym$.
+\end{lemma}
+\begin{proof}
+Take $r_0=1/(8L)$ and let $U$ be the union of open balls of radius $r_0$ about $X$. Its volume is $Nv_dr_0^d$. For $|u|\le2R$, all the translates $U+u$ lie in a common ball of radius $4R$, taken about the original ball center after translation. Each covers at least the fraction $\nu(32L)^{-d}\ge4/K$ of that ball.
+
+Say two translations are linked if their translates intersect in volume at least $\vol(U)/K$. There cannot be $K$ pairwise unlinked translations. Indeed the integral of the square of the sum of their indicators is at least $4K\vol(U)$ by Cauchy--Schwarz, while diagonal and off-diagonal terms together give less than $2K\vol(U)$.
+
+For linked $u_i,u_j$ the displacement $u_j-u_i$ is within $2r_0$ of a frequent displacement. An intersection of component balls gives sites $a,b$ with $|b-a-(u_j-u_i)|<2r_0$. Each component can meet only one on the other side by separation, and at least $N/K$ pairs are needed. Take any one displacement $b-a$. All the others differ from it by less than $4r_0$.
+
+Now walk along a segment from zero to the desired vector using steps of length at most one. From the current position jump to the last position in the remaining walk linked to it, possibly itself. If this reaches the end, stop. Otherwise take one ordinary step and repeat. The starting positions of the jumps are pairwise unlinked, so there are at most $K$ jumps. Replace each jump by a frequent displacement and omit the ordinary steps. The error is at most $K(1+2r_0)\le2K$. The resulting sum belongs to $\net$.
+
+To reach any $p\in\net$, walk along the segment to $p$, stopping first at radius $2R$ if necessary. Replace each position by a point of $\net$ within $2K$, starting at zero, and append $p$. All changes have norm at most $4K+1\le 2T$.
+\end{proof}
+
+The following bounds follow by expansion from Lemma~\ref{freq}. For $p,q\in\net$, $u,v\in\sym\cup\mathcal W$, $s\in\sym$ and $x\in X$,
+\begin{align}
+ \tZ{p\cdot q},\quad\tZ{p\cdot x},\quad
+ \tZ{s\cdot u},\quad \tZ{s\cdot x},\quad
+ \tZ{p\cdot u} &\le\zeta,\label{near}\\
+ \even{|s|^2},\quad\even{|p|^2}&\le\zeta.\label{neareven}
+\end{align}
+For example, $s$ uses at most $2K$ signed summands. Its square costs at most $(200K+40K^2)L\eps$. For $u=x-p$, $v=y-q$ with $(x,y)$ good we also have
+$\even{|u-v|^2}\le\zeta$, by expanding $|(x-y)-(p-q)|^2$ and applying Lemma~\ref{freq} directly.
+\newpage
+\section{Rounding the short steps}\label{steps}
+For $1\le i\le d$ choose $u_i\in\net$ within $2K$ of $Te_i$ by Lemma~\ref{cover}. These vectors belong to $\sym$. Let $B$ have columns $u_i$. Since $\|B-TI\|_{\op}\le 2K\sqrt d\le T/5$, all singular values are between $4T/5$ and $6T/5$.
+
+Let $G=B^\tr B$, and round each entry to the nearest integer to obtain $G_0$. By~\eqref{near}--\eqref{neareven} its diagonal is even and the operator error is at most $d\zeta$. Thus $G,G_0$ both have spectra in $[T^2/2,2T^2]$. In particular $G_0$ is positive definite with integer determinant at most $D$. Choose $B_0$ with $B_0^\tr B_0=G_0$. For any $v\in\sym\cup\mathcal W\cup\net\cup X$ let
+\[
+ c_v=\operatorname{round}(B^\tr v),\qquad \hats v=B_0^{-\tr}c_v .
+\]
+Each coordinate rounded here has error at most $\zeta$. In particular $\hats u_i=B_0e_i$. For any additive relation $v+w=y$ between three of these vectors the same relation holds on labels, since the total possible rounding error is at most $3\zeta<1$.
+
+\begin{lemma}\label{exact}
+For $s\in\sym$ and $v\in\sym\cup\mathcal W$, $\hats s\cdot\hats v$ is the nearest integer to $s\cdot v$, and $|\hats s|^2$ is even. For $w=x-p,w'=y-q$ in $\mathcal W$ from a good pair $(x,y)$, the squared distance between $\hats w$ and $\hats w'$ is even.
+\end{lemma}
+\begin{proof}
+For $v,w\in\sym\cup\mathcal W$ the rounded product is $c_v^\tr G_0^{-1}c_w$, of denominator dividing $\det G_0$. Both $|B^\tr v|$ and $|c_v|$ are at most $3T^2$, and their vector difference has norm at most $\sqrt d\,\zeta$. The same bounds hold for $w$. Since
+\[
+ \|G_0^{-1}-G^{-1}\|_{\op}\le 4d\zeta/T^4 ,
+\]
+substitution of the rounded vectors and the new inverse changes the product by at most $(36d+12\sqrt d)\zeta\le50d\zeta$. For a squared distance the error is at most $200d\zeta$. Together with the preceding estimates for the unrounded quantities this is less than $1/D$ from the required integer in every case. The common denominator proves equality.
+\end{proof}
+
+Let $\Lambda$ be the integer span of the $\hats s$ for $s\in\sym$. It is a full-rank even lattice containing $B_0\Z^d$. The labels of $\mathcal W$ belong to $\Lambda^*$. By the paths of Lemma~\ref{cover} and additivity, all $\hats p$ with $p\in\net$ belong to $\Lambda$. Hence every site label belongs to $\Lambda^*$. A good pair has even squared distance between its labels since adding a member of $\Lambda$ to a vector in $\Lambda^*$ preserves its norm square modulo two.
+
+\newpage
+\section{A single motion on the entire ball}\label{motion}
+For a real number $b$ write $[b]$ for the nearest integer when it is unique. The next step is needed because multiplying two labels of size $R$ could otherwise produce a large absolute error.
+
+\begin{lemma}\label{unwind}
+For $p\in\net$ and $v\in\net\cup X$ one has
+\[
+                 \hats p\cdot\hats v=[p\cdot v].
+\]
+\end{lemma}
+\begin{proof}
+First fix $s\in\sym$ and walk from zero to $p$ along the path of Lemma~\ref{cover}. At each position $q$ we have $\tZ{q\cdot s}\le\zeta$. On a step of size vector $h$ the nearest integer changes by exactly $[h\cdot s]$, since the three errors sum to less than one. By Lemma~\ref{exact} this integer increment equals $\hats h\cdot\hats s$. Summing gives $\hats p\cdot\hats s=[p\cdot s]$.
+
+Thus for $v\in\net$ and $h\in\sym$ we have $\hats v\cdot\hats h=[v\cdot h]$. For $v\in X$ write $v=q+w$ with $q\in\net$ and $w\in\mathcal W$. The same conclusion follows from Lemma~\ref{exact} and the three errors bound. Finally walk from zero to $p$ again, taking products with $v$. All partial products are within $\zeta$ of integers by~\eqref{near}, and each integer increment is the product of the corresponding labels. This proves the lemma.
+\end{proof}
+
+Choose $d$ longer vectors $p_i\in\net$ within $2K$ of $Re_i$. Let $P$ have these columns and $\hats P$ their labels. The singular values of $P$ are between $4R/5$ and $6R/5$ since $R\ge100T$. Lemma~\ref{unwind} gives
+\[
+ \|P^\tr P-\hats P^\tr\hats P\|_{\op}\le d\zeta,\qquad
+ |P^\tr x-\hats P^\tr\hats x|\le \sqrt d\,\zeta \quad(x\in X).
+\]
+In particular $\|\hats P^{-1}\|_{\op}\le2/R$. Set $F=P\hats P^{-1}$. Multiplication by the inverse gives
+\[
+ \|F^\tr F-I\|_{\op}\le4d\zeta/R^2,\qquad
+ |F^\tr x-\hats x|\le 2\sqrt d\,\zeta/R .
+\]
+Let $U$ be the orthogonal polar factor of $F$. Comparing singular values with one gives $\|F-U\|_{\op}\le4d\zeta/R^2$. Thus
+\begin{equation}\label{motionbound}
+                 |U^\tr x-\hats x|\le10d\zeta/R
+\end{equation}
+since $|x|\le2R$. The error in any squared distance is at most $100d\zeta<1/D$. The squared distance of two labels has denominator dividing $\det G_0$, so no value below four can occur between distinct sites. In particular all labels are distinct.
+\newpage
+\section{Finding one lattice containing a majority}\label{dominant}
+It remains to pass from the labels in $\Lambda^*$ to the grid in Theorem~\ref{round}. In the finite group $A=\Lambda^*/\Lambda$ the function
+\[
+ q(t)=|t|^2/2\bmod1
+\]
+is well defined. Its associated bilinear form is $\langle u,v\rangle=u\cdot v\bmod1$. Here we use arbitrary representatives of the classes. The group has order $\cov(\Lambda)^2\le\det G_0\le D$ by inclusion of $B_0\Z^d$ in $\Lambda$.
+
+For an occupied label class $a$ let
+\[
+             F_a=\{t\in A:q(t-a)=0\}.
+\]
+Each $F_a$ misses at most $N/(100K)$ site labels, counting all multiplicities, since all good pairs became even. We claim the intersection of the $F_a$ is already determined by at most $2+\log_2 D$ of them. Indeed, fix one $a_0$. Under the condition $q(t-a_0)=0$ each other condition reduces to the affine equation
+\[
+        \langle t,a-a_0\rangle=q(a)-q(a_0).
+\]
+Start with the entire group and impose these affine equations. Each strict decrease before reaching the empty set passes to a coset of a proper subgroup and costs a factor of at least two in cardinality. At most one extra equation makes the set empty. Including the first quadratic condition proves the claim.
+
+Thus more than half of all site labels have even squared distance to \emph{every} label. Call them the core. Translate by a core label, applying the same translation to the rotated sites. Take $M$ to be the integer span of $\Lambda$ and the translated core labels. All core norms squared and all core squared distances are even. The labels pair integrally with $\Lambda$. It follows that $M$ is an even full-rank lattice. Each translated label has even squared norm and pairs integrally with the core, so belongs to $\dualgrid(M)$. The covering radius of $M$ is at most that of $B_0\Z^d$, which is at most $dT$ by rounding in its basis. Together with~\eqref{motionbound} this proves Theorem~\ref{round} and completes the proof of Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Scope.}
+The core is needed for the volume comparison in Proposition~\ref{grid}. A pair of labels outside it need not have an even squared distance. The argument does not assert that deletion of $O(m_\eps/n)$ sites makes all remaining pair distances even after rounding. It bounds the density while keeping those extra sites. The threshold on $\eps$ is positive but far too small for a useful numerical estimate in the unrestricted problem.
+
+\paragraph{Dependencies.}
+The only special input about dimension sixteen in these arguments is the Fourier pair in Proposition~\ref{grid}. Its analytic construction is given in Section 2 of \refpaper. The present proof uses its values and Fourier positivity. It is independent of the prior removal theorem, the lattice optimality proof and the numerical certificates for the unrestricted packing and kissing number bounds.
+\end{document}

@@ -1,0 +1,52 @@
+# An upper bound of 7099 for the 16-dimensional kissing number
+
+**Claim for review, December 29, 2026.** There do not exist $7100$ points on the unit sphere in $\mathbb R^{16}$ with inner products at most $1/2$ between distinct points. This includes arbitrary kissing configurations. A larger code would contain such a subset.
+
+[Certificate](7099/neighbors_16.json.xz) · [Replay](check.py) · [Log](7099/check.log) · [Attribution](kr/README.md)
+
+From this directory with Python 3.10+ and a C++17 compiler with signed 128-bit integers
+
+~~~sh
+python3 -SB check.py --jobs 8
+~~~
+
+The main result is the certificate. No numerical optimization, external download or third-party Python package is needed to verify it. The SHA-256 digest of the decompressed bytes is `73967924c76fa57290680ccb60dda2665af4dab5017f822ce64b52927d84c0d6`. The verifier checks 37 positive definite matrices, 72 nonnegative pair coefficients, 436 nonnegative prices and the sign over the continuum of triples. The [first replay from the saved file](7099/check.log) passed on 1,929,210 boxes. Compare the [prior benchmark of 7117](../plan.md). The argument here uses exactly Alexey Kravatskiy's [coupled test](https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/COUPLED.md), [bisector inequalities](https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/BISECTORS.md) and [adaptive charges](https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/ADAPTIVE.md). His checker is included unchanged under its MIT license. The improved numerical witness uses his published witness for 7117 as a starting point. I make no claim of priority over any results I have not seen.
+
+## What the proof checks
+
+For a putative code of $N=7100$ points let $m=N-1$ and let $u,v,t$ be the three pairwise inner products on an ordered triple of distinct points. Write $P_k^{(n)}$ for the normalized Gegenbauer polynomial in dimension $n$. Define
+
+$$
+W(u,v,t)=\sum_{k=0}^{36}Z_k(u,v)R^kP_k^{(15)}((t-uv)/R),
+\qquad R^2=(1-u^2)(1-v^2).
+$$
+
+The expression at $R=0$ uses polynomial extension. Each $Z_k$ has the stored positive definite coefficient matrix in monomial degrees 0 to $36-k$. For a fixed root of a triple, the other points project to the orthogonal complement of the root. The addition formula there and the Schur product theorem show that $W$ is positive semidefinite on these points. The factors $R^k$ scale its rows and columns. Put $D(a)=W(a,a,1)$, $B(a)=\sum b_iP_i^{(16)}(a)$ and let $S$ be the average of $W$ over the three choices of root. Averaging over all ordered triples of distinct points gives nonnegative mean to
+
+$$
+ F=\frac{m-1}{m} S + \overline B+
+     \frac{\overline D+B(1)}{m},
+$$
+
+where bars mean averaging over the three edges. Indeed, the diagonal $D$ comes from summing $W$ over the $m^2$ ordered pairs at each root. The $B$ terms sum over all pairs including the diagonal.
+
+Each edge $t=x\cdot y$ also contributes a sum of the form
+
+$$
+ C(t,u,v)=\sum_i p_i H_i(t)\left(K_i(t)-(N-2)J_i(t,u,v)\right),
+ \quad u=x\cdot z,\quad v=y\cdot z.
+$$
+
+Here $H_i$ are nonnegative piecewise linear hats, $p_i$ are the stored nonnegative prices divided by $2^{42}$, and the previous links specify the allowances $K_i$ and charges $J_i$. Each allowance bounds the sum of its charge over the other $N-2$ points. This is where the proof uses the separation of two different candidates for $z$ with $x,y$ fixed. The resulting sum over ordered triples is nonnegative.
+
+The verifier establishes
+
+$$
+ F+C(t,u,v)+C(u,v,t)+C(v,t,u)+2^{-30}\le0
+$$
+
+on $[-1,1/2]^3$ subject to $1+2uvt\ge u^2+v^2+t^2$. The stored prices already absorb the factor $1/3$. Every triple in the code lies in this domain, so averaging gives a contradiction.
+
+## Scope
+
+This improves a local upper bound. The Barnes–Wall construction has 4320 neighbors. No sharp kissing number or packing density follows. The [transfer experiment](../plan.md) indicates that even a large gain on a weighted analogue would leave substantial work for the density problem.

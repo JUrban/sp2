@@ -1,0 +1,529 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Where new centers can go in a packing of dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONVEX HULLS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathbb H}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\hull}{\operatorname{conv}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\noindent{\sffamily\color{ink}\huge\bfseries Where new centers can go\\[2pt]
+in a packing of dimension sixteen\par}
+\vspace{2mm}
+\noindent{\sffamily\color{leaf}A CONVEX HULL BOUND FOR ARBITRARILY MANY REPLACEMENTS}
+\medskip
+
+Take unit balls. A \emph{reference} is a periodic packing in
+$\R^{16}$ with number density $1/16$ and even squared distances.
+We identify it with its set of centers $X$. This includes the
+Barnes--Wall lattice with minimum distance two and all the
+nonlattice examples in \cite[Section 3]{mod}. We allow all
+isometric copies. Write $B_s(x)$ for a closed ball.
+
+\begin{theorem}\label{main}
+Let $x\notin X$, put $\delta=\dist(x,X)$ and let
+\[
+  \cS(x)=\{p\in X: |p-x|^2<4-\delta/100\}.
+\]
+Then
+\begin{equation}\label{ball}
+  B_{\delta/100}(x)\ \subset\ \operatorname{int}\hull\cS(x).
+\end{equation}
+\end{theorem}
+
+\begin{cor}\label{replace}
+Remove any set $D\subset X$ of old centers and insert any set of
+new centers $E$ disjoint from $X$, with separation at least two
+in $(X\setminus D)\cup E$. Then every $x\in E$ satisfies
+\[
+ B_{\dist(x,X)/100}(x)
+       \subset \operatorname{int}\hull(D\cap B_2(x)).
+\]
+In particular no new center can lie on a supporting hyperplane
+of $D$. Even a slab of width $3/100$ cannot contain all the
+deleted centers within distance two of an insertion.
+\end{cor}
+\begin{proof}
+All the centers of $\cS(x)$ conflict with the new one and must
+have been removed. Theorem~\ref{main} applies separately at each
+new center. For the width claim use Proposition~\ref{thin} below.
+\end{proof}
+
+All conclusions are local and allow infinitely many changes.
+A finite improvement would require, in particular, a deleted
+set whose convex hull has inradius greater than $1/100$.
+Indeed distinct new centers less than one away from $X$ have
+distinct nearest old centers, all deleted. At least one new center
+would therefore be at distance at least one from $X$.
+
+The pointwise estimate \eqref{ball} gives a little more. Any new
+site is a weighted mean of old sites with which it conflicts.
+The weights can be chosen strictly positive on all of $\cS(x)$.
+For example choose a small equal mass at each of those sites.
+The residual mean required after this choice is still in their
+convex hull. Up to 17 sites suffice if zero weights are allowed.
+To prove the general density bound by matching, one would have to
+limit the total demand at each old site from all new ones to one.
+The finite comparison of \cite{rep} excludes improvements through
+5521 deletions. Confinement alone leaves larger changes open.
+
+\paragraph{Strategy.}
+A separating direction would leave an empty part of the ball
+about $x$. Move a short distance in that direction before taking
+a nearest old center. This gives another inequality on each of
+the shells of squared radii $4,6,8$ about that center. Modular
+identities constrain their moments in the plane of the two
+directions through degree fourteen. We exhibit polynomials whose
+three shell averages sum to zero but which have strictly negative
+values on the remaining planar domains. The polynomial inequalities
+are verified by exact integer calculations, with a second
+implementation using only the Python standard library.
+
+\section{Choosing the center of the test}
+
+We use three properties of the references, all independent of
+the lattice optimality problem. As in \cite[Section 3]{mod},
+inversion about any site preserves $X$. Its counting measure
+has no visible nonzero frequencies except at integer squared
+radii at least two, by equality in the periodic modular bound.
+Finally, $X$ has covering radius at most $\sqrt3$
+\cite{stars}. To recall the last argument, $X$ is contained in
+$D_{16}^+$ or $E_8\oplus E_8$ up to isometry. The ambient
+lattice has covering radius at most $\sqrt2$, and a vacant
+site has a frame of 32 occupied neighbors at distance $\sqrt2$.
+At distance $t\le\sqrt2$ from such a site, the largest scalar
+product of the displacement with a frame vector is at least
+$t/\sqrt8$. Some neighbor is thus within squared distance
+$2+t^2-2t/\sqrt8\le3$.
+
+Set $\kappa=1/100$ and $\beta=1/4$. Suppose \eqref{ball} fails.
+Then there is a unit vector $v$ for which
+\begin{equation}\label{sep}
+          v\cdot(q-x)\le\kappa\delta\qquad(q\in\cS(x)).
+\end{equation}
+Take $p\in X$ nearest to $x+\beta v$. We have
+\[
+ |p-x|^2\le(\sqrt3+\beta)^2<4-\kappa\sqrt3
+             \le4-\kappa\delta ,
+\]
+so $p\in\cS(x)$. Write
+\[
+  x-p=r e,\qquad v=c e+d z,\quad c^2+d^2=1,\quad d\ge0
+\]
+for orthonormal $e,z$, allowing an arbitrary perpendicular $z$
+in case of collinearity. Then
+\begin{equation}\label{shift}
+ 0<\delta\le r\le\sqrt3+\beta,\qquad c\ge-\kappa,\qquad
+ r^2+2\beta rc+\beta^2\le3.
+\end{equation}
+Indeed $-rc\le\kappa\delta$ gives the middle estimate.
+In particular $r<7/4$ since $r^2\le3-\beta^2+4\beta\kappa$.
+Write $S_m=\{s\in X-p:|s|^2=2m\}$ for $m=2,3,4$.
+Every $s\in S_m$ gives a point $(a,b)=(e\cdot s,z\cdot s)$ with
+\begin{align}
+ a^2+b^2&\le2m,\qquad ra+\beta(ca+db)\le m,\label{near}\\
+ a&\le h_m(r):=\frac{m-2}{r}+\frac r2+\frac{\kappa}{2}
+ \quad\text{or}\quad ca+db\le r(c+\kappa).
+ \label{exclude}
+\end{align}
+Indeed the second inequality of \eqref{near} compares $p+s$
+with $p$ at the shifted point. If $a>h_m(r)$ then
+$|p+s-x|^2<4-\kappa r\le4-\kappa\delta$.
+Now \eqref{sep} gives \eqref{exclude}. We test only polynomials
+invariant under $(a,b)\mapsto(-a,-b)$. For their values we
+may restrict to $a\ge0$, applying these inequalities to the
+appropriate one of $s,-s$.
+
+\section{Relations between the first three shells}
+
+\begin{lemma}\label{harm}
+The shell sizes are $(4320,61440,522720)$ in increasing order.
+For every homogeneous harmonic polynomial $H$ of even degree
+$\ell$ from 2 through 14, the vector of its \emph{sums} over
+$S_2,S_3,S_4$ is orthogonal to each row in the corresponding line
+of the following table.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$\ell$&Rows\\
+\midrule
+$2,4,6$&$(1,0,0),\ (0,1,0),\ (0,0,1)$\\
+$8$&$(16,1,0),\ (-88,0,1)$\\
+$10$&$(-8,1,0),\ (272,0,1)$\\
+$12$&$(-200,8,1)$\\
+$14$&$(160,-16,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+Include also $H=1$ at $\ell=0$ and let $k=8+\ell$. Write
+$q=e^{2\pi i w}$, $Q=e^{\pi i w}$ for $w\in\HH$ and put
+\[
+ f(w)=\sum_{s\in X-p} H(s)e^{\pi i w |s|^2}.
+\]
+Use weight-$k$ slash notation,
+$f|T(w)=f(w+1)$ and $f|S(w)=w^{-k}f(-1/w)$.
+Then $f|T=f$ by even squared distances.
+By periodic Poisson summation, $g=f|S$ is a theta sum on the
+visible frequencies, with $H$ evaluated there, times a fixed
+phase depending only on the degree. This follows by transforming
+the Gaussian times $H$, or by applying its differential operator
+to the Gaussian transform. All trace terms vanish by harmonicity.
+The constant phase is one in degree zero.
+Consequently $g|T^2=g$. Both $f$ in the variable $q$ and
+$g$ in $Q$ have no linear term. For $\ell>0$ the two constant
+terms vanish as well. For $H=1$ the constant terms are one
+and $1/16$, respectively.
+
+Here is the small order bound we need. For any holomorphic $f$
+with these two transformation rules and holomorphic expansions
+in $q$ and $Q$, let the respective orders be $i,j$.
+If $f$ is nonzero then
+\begin{equation}\label{val}
+                  i+j\le k/4 .
+\end{equation}
+In fact $f,g,g|T$ are permuted by $S,T$ since
+$STS=T^{-1}ST^{-1}$ up to sign and the weight is even.
+Their product has weight $3k$ for the full modular group and
+order $i+j$ in $q$. Divide it by $\Delta^{i+j}$, where $\Delta$
+is the modular discriminant of weight twelve and order one,
+nonvanishing on $\HH$. This quotient is bounded at the cusp
+and cannot have negative weight. Indeed for such a nonzero form $A$
+of weight $w_0<0$, the invariant $|A(w)|(\Im w)^{w_0/2}$
+would attain a positive maximum in $\HH$ by the fundamental
+domain. Its logarithm has positive Laplacian there.
+
+To identify the needed expansions, write $A,B,C$ for the fourth
+powers of $\theta_2,\theta_3,\theta_4$ at nome $Q$. Use the
+classical transformations under $T$ and $S$ in weight two
+\cite[Section 2]{mod},
+\[
+ (A,B,C)|T=(-A,C,B),\qquad (A,B,C)|S=(-C,-B,-A).
+\]
+Thus
+\[
+ U=(B+C)/2,\qquad Z=A^2/256,\qquad E=A^2BC/256
+\]
+have weights $2,4,8$, respectively, and the same transformation
+rules as $f$ above. The Jacobi series give
+\begin{align*}
+ U&=1+24q+24q^2+96q^3+24q^4+O(q^5),\\
+ Z&=q+8q^2+O(q^3),\\
+ E&=q-8q^2+12q^3+64q^4+O(q^5),\\
+ U|S&=-1/2-12Q+O(Q^2),\qquad E|S=Q/16+O(Q^2).
+\end{align*}
+Now $U^4-96E$ agrees with the degree-zero series at the two
+constant and two linear terms. By \eqref{val} their difference
+vanishes, giving the shell sizes.
+At positive degree we have $i,j\ge2$ if the form is nonzero.
+Thus \eqref{val} already gives vanishing through degree six.
+For $\ell=8,10$ subtract a multiple of
+$E^2 U^{(\ell-8)/2}$ matching the $q^2$ term. For $\ell=12,14$
+do the same and then match $q^3$ by a multiple of
+$E^2 Z U^{(\ell-12)/2}$. These subtractions preserve order at
+least two in $Q$ after $S$. The remainder vanishes by \eqref{val}.
+In degrees $8,10,12,14$ the first comparison form has coefficients
+of $q^2,q^3,q^4$ respectively
+\[
+  (1,-16,88),\quad (1,8,-272),\quad (1,32,-56),
+                \quad (1,56,736).
+\]
+The two additional triples in the last two degrees are
+$(0,1,-8)$ and $(0,1,16)$. Taking orthogonal complements proves
+the lemma.
+\end{proof}
+
+\section{The planar inequality}
+
+Use rational parameters
+\[
+ c=c(t)=\frac{2t}{1+t^2},\qquad d=d(t)=\frac{1-t^2}{1+t^2},
+ \qquad -1/192\le t\le1.
+\]
+This covers all directions allowed by \eqref{shift}. For the
+finite test we relax the lower bound on $c$ to this range while
+retaining $c\ge-\kappa$ when bounding $r(c+\kappa)$.
+The relevant parameter rectangle is
+$[0,7/4]\times[-1/192,1]$ in $(r,t)$.
+
+\begin{lemma}\label{compute}
+This rectangle is covered by 77 closed rectangles. Eight violate
+the last inequality in \eqref{shift}. On each of the others
+there are three even polynomials $P_m(a,b)$ of degree at most 14
+with the following properties.
+\begin{enumerate}
+\item The sum of their three shell \emph{averages} vanishes
+for every reference, site and orthonormal pair $e,z$.
+\item Each $P_m$ is strictly negative wherever $a\ge0$ and
+\eqref{near}, \eqref{exclude} hold for the parameters in question.
+\end{enumerate}
+\end{lemma}
+
+Theorem~\ref{main} follows immediately. Central symmetry makes
+every term of each shell average strictly negative under the
+assumption \eqref{sep}, contradicting the vanishing sum.
+\subsection{Integer coefficients and zero averages}
+
+We specify the certificates for Lemma~\ref{compute}.
+Each line of \code{data.jsonl} begins with the four rational
+endpoints $l,R,u,v_1$ of a rectangle. Its remaining entries are
+either \code{outside} or $J,h,D_0$ and a list of integers.
+Here $J$ is 6 or 8, $h$ is the initial horizontal subdivision
+count and $D_0=4$ the vertical count. The first two integers
+$k_1,k_2$ in the list give the three constant terms
+$(-k_1-k_2,k_1,k_2)$ before adding the harmonic terms.
+
+Define the polynomials
+\[
+ V_i(s,L;\lambda)=i!\,L^{i/2} C_i^\lambda(s/\sqrt L)
+\]
+using Gegenbauer polynomials, with values at $L=0$ understood
+by polynomial continuation. The initial terms are $1,2\lambda s$
+and the recurrence is
+\[
+ V_i=(2i+2\lambda-2)s V_{i-1}
+      -(i-1)(i+2\lambda-2)L V_{i-2}.
+\]
+For $\ell=2,4,\ldots,14$, for each row $R'$ of
+Lemma~\ref{harm} in order from left to right, then for
+$j=0,\ldots,\min(J-1,\ell)$ in order, read one integer $k'$.
+Add to each $P_m$ the term
+\begin{equation}\label{add}
+ k'|S_m|R'_m V_{\ell-j}(a,2m;7+j)\,
+              V_j(b,2m-a^2;13/2),
+\end{equation}
+where $R'_m$ is the entry for that shell. The product of the
+two $V$'s is the restriction of a homogeneous harmonic polynomial
+of degree $\ell$. To check this by direct arithmetic replace
+$2m$ by $L=|s|^2$. The Laplacian of $a^i b^j L^k$ is the sum
+of the two ordinary second derivatives holding $L$ fixed and
+\[
+             k(32+4(i+j+k-1)) a^i b^j L^{k-1}.
+\]
+The check gives zero coefficient by coefficient for every
+product used. Thus \eqref{add} gives zero in the combined
+average by Lemma~\ref{harm}, including the stated factor of
+the shell size. This proves part 1.
+
+\subsection{Rational domains}
+Both programs check coverage of the parameter rectangle, one
+by area and disjoint interiors, the other by sections. A skipped
+box has $l^2+\beta^2+2\beta\min(lc(u),Rc(u))>3$.
+For any remaining box put
+\[
+ H=\max(h_m(l),h_m(R)),\quad g=l+\beta c(u).
+\]
+Use the limiting value for $m=2,l=0$ and infinity for $m>2,l=0$.
+This bounds $h_m$ above by convexity.
+Write $d_-,d_+$ for the minimum and maximum of $d$ on
+$[u,v_1]$. Compute them at the endpoints and zero when included.
+In \eqref{near} we may use the upper bound
+\[
+ b\le\frac{m-ga}{\beta d_*},\qquad
+ d_*=\begin{cases}d_-& m\ge ga,\\d_+&m<ga.\end{cases}
+\]
+Omit the bound if the denominator is zero. When $a>H$, also
+use the larger of the two bounds at the endpoints, namely
+\[
+ b\le\max_{t\in\{u,v_1\}}
+             \frac{R\kappa+(R-a)c(t)}{d(t)} .
+\]
+Indeed $r(c+\kappa)\le R(c+\kappa)$ for the true parameter.
+As a function of $c$ the derivative of the last quotient on
+$(-1,1)$ has the sign of $R-a+R\kappa c$, so its maximum is at
+an endpoint. For $v_1=1$ omit this additional bound when
+$a\le R(1+\kappa)$ and use only the endpoint $u$ otherwise.
+This also covers the case $d=0$.
+
+To enclose the disk use $0\le a\le A$ with $A$ the next
+multiple of $10^{-8}$ above $\sqrt{2m}$. Divide into $h$ equal
+intervals. Split further at $H$ and at changes of the displayed
+linear bounds, using the less restrictive side to include any
+points of discontinuity. On each interval $[x,y]$ of midpoint $w$,
+enclose the disk by
+\[
+       |b|\le \frac{2m-wa}{\sqrt{2m-w^2}}
+\]
+with the denominator rounded down to a multiple of $10^{-8}$.
+This follows from Cauchy--Schwarz. If $2m-wy\le0$ instead bound
+$|b|$ by $\sqrt{2m-x^2}$ rounded up.
+The bounds are affine in $a$ on each piece. Splitting at their
+intersections gives closed trapezoids with an affine bottom
+and top, possibly degenerating to a point or segment.
+
+\subsection{Integer sign checks}
+
+On a trapezoid use the unit square parameters
+\[
+ a=x+(y-x)t,\qquad
+ b=(1-z)B_0(a)+z B_1(a)
+\]
+for the affine bottom and top $B_0,B_1$. The degree in $t$
+is at most 14, and that in $z$ is at most $J-1$. Divide $z$
+into $D_0$ equal intervals and rescale each to $[0,1]$.
+For the resulting polynomial $p$ check that \emph{all}
+coefficients of
+\[
+ (1+T)^{14}(1+Z)^{J-1}
+       p\left(\frac{T}{1+T},\frac{Z}{1+Z}\right)
+\]
+are strictly negative. Clearing a common positive denominator
+reduces this to integer arithmetic. These are positive multiples
+of the tensor Bernstein coefficients, so the sign holds throughout
+the closed square.
+The file \code{check.py} with \code{cover.py} carries this
+out, giving 3000 trapezoids and 1,212,600 strictly negative
+coefficients. The result uses 49 lists with $J=6$ and 20 with
+$J=8$. Together with the eight excluded rectangles this proves
+part 2 of Lemma~\ref{compute} and finishes the proof.
+\hfill$\square$
+
+\paragraph{Independent calculation.}
+The program \code{independent.py} shares only the data file.
+It expands the $V_i$ by their binomial sums and computes the
+relations from the expansions of the modular forms. It starts
+with Bernstein coefficients on $[0,3]\times[-3,3]$ and bisects
+rectangles with exact integers. Discard a rectangle only if
+its lower bound on squared length exceeds $2m$, its lower bound
+on the tilted scalar product exceeds $m$, or $a>H$ throughout
+and both endpoint tests in \eqref{exclude} fail strictly.
+For the last test the scalar products of $(a-R,b)$ with the
+two unit endpoint directions must exceed $R\kappa$.
+They then exceed that positive value throughout the short arc,
+by taking normalized positive combinations of those endpoints.
+Otherwise verify all Bernstein coefficients are negative or
+bisect again. The replay visited 4,033,743 rectangles with maximum
+depth 45.
+
+\paragraph{Reproduction.}
+The command \code{python -B check.py} uses python-flint.
+For the second calculation run \code{python3 -IS independent.py}
+with Python 3.12, optionally appending a process count.
+The numerical fit \code{search.py} plays no part in either
+verification.
+
+\section{Width and small shifts of the retained sites}
+
+The radius of a ball centered at $x$ in \eqref{ball} must
+tend to zero as $x$ approaches an old center $p$. In fact all
+other sites of $\cS(x)$ have positive projection along $x-p$
+relative to $p$, by separation from $p$. The directional width behaves
+differently. Here width in direction $v$ is the range of
+scalar products with the unit vector $v$.
+
+\begin{prop}\label{thin}
+For every $x\notin X$, the set $\cS(x)$ has width strictly
+greater than $3/100$ in every direction.
+\end{prop}
+\begin{proof}
+For $\delta\ge3/2$ this follows from the interior inclusion
+\eqref{ball}. Suppose $\delta<3/2$. Let $p$ now be a nearest
+site to $x$ itself, so $p\in\cS(x)$, and set $e=(x-p)/\delta$.
+For a contact $s$ at $p$ put $a=e\cdot s$ and $b=v\cdot s$.
+Whenever $|a|>h=151/200$ one of $p\pm s$ belongs to $\cS(x)$,
+since $h>\delta/2+1/200$. Hence $|b|\le W$ then, where $W$
+is the width in direction $v$.
+
+Average over the 4320 contacts. By Lemma~\ref{harm} these
+averages through degree six are the same as for the uniform
+sphere of radius two, by harmonic decomposition. For
+$\gamma=e\cdot v$, the spherical moments give
+\begin{align*}
+ \frac{W^2}{6}
+  &=W^2\EE a^4
+   \ \ge\ \EE (a^4-h^2a^2)b^2\\
+  &=\frac{1+4\gamma^2}{30}-h^2\frac{1+2\gamma^2}{18}
+      \ \ge\ \frac{1}{30}-\frac{h^2}{18}
+       \ >\ \frac{(9/100)^2}{6}.
+\end{align*}
+This suffices.
+\end{proof}
+
+\begin{cor}
+Let $D\subset X$. Move every retained site of $X\setminus D$
+by at most $0\le\eta<1/400$ and insert additional sites $E$,
+maintaining separation two. Suppose for each $x\in E$
+the set $D\cap B_2(x)$ lies in some slab of width $3/100$,
+which may depend on $x$. Then every $x\in E$ can be assigned
+to a distinct $p\in D$ with $|p-x|\le400\eta$.
+In particular the upper number density is at most $1/16$.
+\end{cor}
+\begin{proof}
+If $\delta=\dist(x,X)>400\eta$, each point in $\cS(x)$ is
+at squared distance less than $4-4\eta\le(2-\eta)^2$.
+Thus all are deleted, contradicting Proposition~\ref{thin}.
+Hence there is an old site at distance at most $400\eta<1$.
+It cannot have been retained, since $401\eta<2$.
+No two inserted sites can use the same old site by separation.
+For the density assertion compare counts to $X$ in balls with
+radius enlarged by one.
+\end{proof}
+
+\begin{thebibliography}{3}
+\raggedright
+\bibitem{mod} \emph{A modular Fourier bound for sphere packing in
+dimension 16 with forbidden distances}, \code{../../../solo16/modular.pdf}.
+\bibitem{stars} \emph{Integral kissing configurations in dimension sixteen},
+\code{../../../solo16/stars/stars.pdf}.
+\bibitem{rep} \emph{Finite changes of Barnes--Wall},
+\code{../replace.pdf}.
+\end{thebibliography}
+\end{document}

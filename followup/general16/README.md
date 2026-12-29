@@ -6,6 +6,10 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
 
+**[Keeping half of Barnes–Wall](replace/backbone/half.pdf)** · [Hypotheses and two checks](replace/backbone/README.md). Every index-two sublattice has covering radius two. The deepest holes form 1, 2 or 32 cosets, fully classified. The sharp upper bound holds if every site of one such sublattice is within $1/500$ of a center. There is no condition on the additional centers.
+
+**[Interpolation on the equality patterns](defect/cardinal/jet/jet.pdf)** · [Review notes](defect/cardinal/jet/README.md). A complete characterization of compatible first derivatives on any periodic even equality example with zero sums on all examples in every position and orientation. The [signed energy paper](defect/cardinal/bend/bend.pdf) with [two rigorous enclosures](defect/cardinal/bend/README.md) proves local contraction on Barnes–Wall. Extending the sign to all finite separated sets would prove the general theorem.
+
 **[A second-neighbor argument for finite changes](replace/line/slots.pdf)** · [Tests and proofs](replace/line/README.md). Keep arbitrary sites of Barnes–Wall. With either of two angular tests on the insertions alone, every nontrivial finite change strictly loses sites. The sum of the movement tolerances on both lists can be $1/250$. One test permits arbitrary heights on a set of columns.
 
 **[Packing the rounded Voronoi cell of Barnes–Wall](replace/tiles/tiles.pdf)** · [Hypotheses and review guide](replace/tiles/README.md). Arbitrary orientations are allowed, and a fixed positive rounding has the sharp density. For unit balls the sharp bound holds if every sufficiently large test window admits simultaneous placements of slightly smaller cells with independent orientations. There is no numerical rounding threshold.

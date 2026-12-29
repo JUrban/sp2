@@ -1,0 +1,645 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Moving shared sites in the signed interpolation inequality},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MOVING SHARED SITES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\eps}{\epsilon}
+\newcommand{\vv}{\mathsf T}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\E}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\El}{\mathfrak E}
+\newcommand{\err}{O(\sqrt\eps\,\El)}
+\newcommand{\nm}[1]{\left\|#1\right\|_2}
+\newcommand{\phiT}{\phi_2}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\diag}{\operatorname{diag}}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\noindent\color{leaf}\sffamily\bfseries RESEARCH DRAFT\quad / \quad SIGNED ENERGY}\par
+\vspace{6pt}
+{\noindent\LARGE\bfseries\color{ink}Moving shared sites in the signed\\[4pt]interpolation inequality\par}
+\vspace{6pt}
+
+\section{Result and scope}
+
+Write $D_{16}^+$ for the even-sum integer lattice and its translate
+by $(1/2,\ldots,1/2)$ together. Fix any minimum-two Barnes--Wall
+lattice $X\subset D_{16}^+$. Use the radial Schwartz function $C$
+of \cite[Proposition 3]{card}. For any finite signed combination of
+point masses consider
+\[
+   Q(\mu)=\iint C(z-w)d\mu(z)d\mu(w)
+                          -\sum_{x\in X}|(C*\mu)(x)|^2 .
+\]
+\begin{theorem}\label{main}
+There is a constant $\eps_0>0$ with the following property.
+Let $Y$ be any finite subset of $D_{16}^+$ and move each site
+$y$ to $y+d_y$ with $|d_y|\le\eps_0$. Require only that the new
+positions are at mutual distances at least two. For every real
+weight vector $f$,
+\[
+           Q\left(\sum_{y\in Y} f_y\delta_{y+d_y}\right)\ge0 .
+\]
+Equality holds exactly when every site with nonzero weight
+lies in $X$ after the move.
+\end{theorem}
+
+This removes the exclusion of moving sites initially shared
+with $X$ in the $D_{16}^+$ case of \cite{common}. For instance,
+start with two copies of Barnes--Wall related by an arbitrary
+permutation of the sixteen coordinates in the extended Hamming
+code construction. One can now move the second copy by any
+sufficiently small translation, with no exception at coincidences.
+The signed sampling matrix from the second copy to the first
+contracts on square sums. The tolerance is existential.
+
+A sign test on counting measures of all finite packings would
+give the general number density bound $1/16$, as explained
+in \cite{common}. We still require labels in the indicated grid.
+The new content is the sign of the energy. The density bound
+for small perturbations of this grid already follows by other
+methods. No optimality assumption for lattices is needed.
+\newpage
+\section{A sufficient matrix inequality}\label{criteria}
+
+We give the reduction also for $M=E_8\oplus E_8$, conditional
+on a matrix inequality. In either case let $X\subset M$ and
+use
+\[
+  \phi_j(t)=\sum_{p\in M,\ |p|^2=j}\cos(p\cdot t),\qquad
+  K=1+\phi_2/32,\qquad F=480+30\phi_2+\phi_4.
+\]
+We use symbols also for their convolution operators, with
+exponent $e^{i p\cdot t}$ for the step from $y$ to $y+p$.
+Define
+\[
+ \begin{split}
+   G&=4800 K-F,\qquad U=1080 K I+\nabla^2 F,\\
+   W&= U-G I/8+6\big(-\nabla^2\phi_2-\phi_2 I/8\big).
+ \end{split}
+\]
+The term with coefficient six has frequencies only on the roots
+of $M$. It will disappear on restriction to $X$. The condition is
+\begin{equation}\label{matrix}
+         \begin{pmatrix}
+            30000 K & -(\nabla F)^\vv\\
+             -\nabla F & W
+          \end{pmatrix}\succeq 0\qquad(t\in\R^{16}) .
+\end{equation}
+We will prove \eqref{matrix} for $D_{16}^+$ in the last sections.
+
+Let $J(p)=p(\ones_{\{|p|^2=4\}}+30\ones_{\{|p|^2=2\}})$ and
+$\jj r(y)=\sum_p J(p) r(y+p)$. Its symbol is $-i\nabla F$.
+By unitary change of phase, Fourier series and scaling,
+\eqref{matrix} gives for any finite real fields $r,b$ on $M$
+with $b$ vector-valued
+\[
+ |\langle b,\jj r\rangle|^2
+    \le 30000 \langle r,K r\rangle\langle b,W b\rangle .
+\]
+Suppose $b$ is supported on $X$ and $(K r)|_X=0$. For any
+scalar field $q$ supported on $X$, $K$ restricts to the identity
+there and so
+$\langle r+q,K(r+q)\rangle=\langle r,Kr\rangle+\nm q^2$.
+Use the estimate on $r+q$ with arbitrary $q$ and arbitrary
+multiple of $r$, then take the dual norm. For $A=\langle r,Kr\rangle$,
+\begin{equation}\label{budget}
+   \frac{|\langle b,\jj r\rangle|^2}{3072^2 A}+
+          \nm{\DD b}^2\ \le\ \frac{30000}{3072^2}\langle b,W b\rangle ,
+\end{equation}
+where $\DD b(x)=\sum_{s\in X}\nabla C(s)\cdot b_{x+s}$ on $X$.
+Indeed $\jj^* b$ there equals $3072\,\DD b$, since the nonzero
+gradients on $X$ are $-s/3072$ at contacts. Use zero for the
+fraction if $A=0$, when its numerator vanishes.
+\section{Strengthened curvature on the sampling lattice}
+
+For $b$ supported on $X$ put
+$\E(b)=\tfrac12\sum_{x\in X,\ s\in X,\ |s|=2}|b_{x+s}-b_x|^2$.
+Write $H_2$ for convolution by the sampled Hessian of $C$.
+The earlier curvature argument gives
+\begin{equation}\label{curvature}
+   -\langle b,H_2 b\rangle\ge
+             \frac{30100}{3072^2}\langle b,W b\rangle
+                      + 5\cdot10^{-6}\E(b).
+\end{equation}
+For precision we explain the change of constants.
+Restrict the kernels to $X$, where $\phi_2$ has no terms.
+At a character $e^{it\cdot x}$ of $X$ and for a unit vector $z$
+write
+\[
+  m=\sum_{s\in X,\ |s|=2}(1-\cos t\cdot s),\qquad
+  m\rho=\sum_{s\in X,\ |s|=2}(1-\cos t\cdot s)(s\cdot z)^2.
+\]
+There are 4320 contacts and their dyads sum to $1080 I$.
+Thus $m$ is the symbol of the difference energy and $W$
+restricts to the symbol with value $m(\rho-1/8)$ in this
+direction. When $m>0$ the directional estimate and far-shell
+estimates in \cite[Sections 3--5]{bend} give $\rho\ge1/8$ and
+a lower bound on the negative Hessian symbol of
+\[
+   m\left(\gamma\rho-1/3072-0.000134\max(1,15\rho/4)\right),
+ \quad \gamma>0.0037,\quad
+       \gamma/8-1/3072>0.000140 .
+\]
+This is the bound there before paying for the gradient samples.
+At $1/8$ the coefficient exceeds $6\cdot10^{-6}$ and the
+smallest slope is larger than
+$0.0037-15\cdot0.000134/4=0.0031975>30100/3072^2$.
+At the trivial character all symbols are zero. Integration
+proves \eqref{curvature}.
+
+Consequently, under \eqref{matrix} and the hypotheses of
+\eqref{budget},
+\begin{align}
+ A+\frac2{3072}\langle b,\jj r\rangle
+       -\langle b,H_2 b\rangle-\nm{\DD b}^2
+  &\ \ge\ \frac{A}{301}+5\cdot10^{-6}\E(b).\label{complete}
+\end{align}
+Indeed \eqref{curvature} pays for $301/300$ times the left
+side of \eqref{budget}. Complete the square.
+\section{Including shared sites in the component argument}
+
+We use the notation and estimates of \cite{common}. We specify
+the changes in detail because the previous theorem required
+that precisely the sites needing \eqref{complete} were absent.
+Assume $M$ satisfies \eqref{matrix}, and set
+$\eps=\max_y|d_y|$ with zero-weight sites discarded. For small
+enough $\eps$ the original labels have separation two or more
+by evenness. All fields are extended by zero.
+
+Write $Y_1=Y\setminus X$ and $Y_0=Y\cap X$. For any field $w$
+on $Y$ put $Tw=(K w)|_X$, $A_w=\nm w^2-\nm{Tw}^2$ and
+\[
+   a=T f,\quad r=f-a,\quad g_y=f_y d_y,\quad b=Tg,\quad r_g=g-b .
+\]
+A shared site has no root neighbors in $Y$. At it the value
+of $Tw$ is the original value. Thus $A_w$ depends only on
+$w|_{Y_1}$, and is the variance \cite[(2.1)]{common} for
+the graph between $Y_1$ and $X$. Also $r,r_g$ are unchanged
+if we remove $Y_0$ and recompute. In particular
+\[
+             (K r)|_X=0,\qquad A_f=\langle r,K r\rangle .
+\]
+
+Keep the labels $j$ of complete components assigned on $Y_1$
+by \cite[Lemma 4]{common}. Write $U_j,V_j$ for their input
+and sampling sides. Denote by $\Op$ the sum of
+$|f_y|^2(s\cdot(d_{y+s}-d_y))_+$ over oriented contacts between
+two vertices carrying the same label. The estimates on these
+components are unchanged. In particular
+\[
+               A_g\ll\eps\Op+\eps^2 A_f .
+\]
+Take period cells of $P=2M$ as in \cite{common}. Use every
+periodic reference $B$ of density $1/16$ in $M$, now including
+$X$. The part $B\setminus X$ gives complete components,
+since at any site of $X\setminus B$ the frame from $B$ lies
+entirely in $B\setminus X$. Thus a reference has a fixed
+pattern of labels including the shared status. Write $\chi_B(n)$
+for exact agreement with this pattern throughout the cell
+$n$, locations and labels included.
+\section{Local agreement and the two kinds of cells}
+
+Put $D_* = A_f+\Op+\E(b)$. The local error field $H(n)$ from
+\cite[Section 8]{common} still has $\sum H^2\ll D_*$ and
+gives the following conclusions on any fixed window around
+$n$, reducing the observation window from a larger fixed one
+where necessary.
+\begin{itemize}
+\item All $b_x$ and all $g_y$ present agree to $O(H(n))$.
+Within any one label, differences of $f_y$ are $O(H(n))$.
+\item Unless all these $b,g$ are $O(H(n))$, the pattern and
+labels agree with one reference throughout the window.
+\end{itemize}
+Indeed use the variance, tag and connected path estimates of
+that section for $Y_1$, with $g=b$ at shared sites.
+At an $x\in X$ outside $Y_0$ an incomplete star still charges
+$|b_x|^2$. If the vectors are large relative to $H(n)$,
+every sampling site in a fixed neighborhood is therefore
+shared or has a full star. A global configuration with that
+property is a reference. Each nonsingleton component is
+complete and periodic by \cite[Lemma 2]{common}, there are
+only finitely many of them, and all remaining sampling sites
+are shared. Exchange the complete components to see the density.
+Compactness gives the local statement as in that proof.
+In particular jumps of any $\chi_B$ between nearby cells cost
+$O(D_*)$ in the sum of squares of all nearby $b,g$.
+
+Let $g^0,d^0$ be the fields retained on the sites in cells
+with $\chi_X=1$, extended by zero to the rest of $X$. Set
+\[
+  \Op_0=\sum_{\substack{x,x+s\text{ retained}\\ |s|=2}}
+         |g^0_x|^2(s\cdot\Delta_s d^0_x)_+,\qquad
+                  \El=D_*+\Op_0 .
+\]
+Then $\E(g^0)\ll D_*$ by the jump bound and $g=b$ there.
+By the weighted Korn estimate of \cite[Lemma 2]{phase} on $X$,
+\begin{equation}\label{weighted}
+    \sum_{x\in X,\ s\in X,\ |s|=2}|g^0_x|^2|\Delta_s d^0_x|^2
+             \ll\eps\Op_0+\eps^2\E(g^0) .
+\end{equation}
+This holds also for any fixed shifts and a fixed step in $X$
+in place of contacts, by taking paths. Throughout the proof
+all constants are independent of the finite support and weights.
+
+\section{A directed walk for mixed references}
+Suppose $B\ne X$ and $\chi_B(n)=1$. Choose any one
+component $j$ of $B\setminus X$ and its representative $n+i_j$.
+Write $F_j,D_j,G_j$ for the values of $f,d,g$ there, using
+the fields retained at that label in the notation of
+\cite[Section 7]{common}. We need
+\begin{equation}\label{ratio}
+   |G_j(n)|\,|d_y-D_j(n)|\ll\eps H(n)
+           \qquad(y\in B\text{ in the cell}).
+\end{equation}
+This includes shared $y$, where differences of $f$ are
+uncontrolled. Assume the local maximum $m$ of the lengths
+of $g,b$ is large relative to $H(n)$, since otherwise the
+claim follows directly. We may use agreement on a sufficiently
+large fixed window. For a common unit direction $z$,
+\[
+  g_y=mz+O(H(n)),\qquad \alpha_y=m/f_y,\qquad
+  |\alpha_y|\le2\eps,\quad d_y=\alpha_y z+O(\eps H(n)/m).
+\]
+Choose the graph on $B/P$ of contact steps $s$ with
+$s\cdot z\ge c>0$. Ignoring directions it is connected for
+small fixed $c$, uniformly by compactness, since a disconnected
+graph with all nonzero projections would give a nonconstant
+periodic infinitesimal motion along $z$. This uses the rigidity
+of references \cite[Section 4]{mod}. Each vertex has equal
+in- and out-degree, counting steps, since $2s\in P$ gives
+both opposite contacts. A finite connected balanced directed
+graph is strongly connected by considering any source component.
+
+Take a directed walk starting at the class of $i_j$, going
+through the class of $y$ and returning to the start.
+Lift it so that it visits the actual $y$. Its two endpoints
+are translates of $n+i_j$ by bounded periods. At any step
+$a\to a+s$ the separation condition implies
+\[
+   (\alpha_a-\alpha_{a+s})_+\ll \eps H(n)/m .
+\]
+Indeed in case of a decrease, use
+$s\cdot\Delta_s d_a\ge-|\Delta_s d_a|^2/2$ and absorb
+$O(\eps)$ times the decrease on the right. At the ends,
+both amplitudes differ from $\alpha_{n+i_j}$ by
+$O(\eps^2 H(n)/m)$ by the difference bound on $f$ within label
+$j$. The total possible decrease along the bounded walk
+bounds both deviations at $y$. This proves \eqref{ratio}.
+\section{Changes in the cell estimates}
+
+The bilinear summation lemma \cite[Lemma 7]{common} expands
+a field $w$ on cells as $\sum_i u_i a_i(n)+e$ with fixed
+periodic columns $u_i$. Its cost bounds the sum of $\nm e$
+and the norms of the first differences of all $a_i$ on
+basis steps in $P$. If a kernel $N(p)$ kills the respective
+columns on both sides, the resulting bilinear pairing equals
+the sum of
+\[
+       \sum_n a_i(n)\partial_{m_{ij}} b_j(n),\qquad
+       m_{ij}=\sum_{q\in M/P,\ p\in M} (u_i)_q N(p)(v_j)_{q+p}\,p
+\]
+over pairs of columns, up to a constant times the product of
+the costs. Here $v_j,b_j$ are the columns and fields on the
+other side and $\partial_p$ uses first differences in a basis
+with multipliers the coordinates of $p$ in that basis.
+This is applied entry by entry with smooth displacement
+parameters separated by Fourier series. Let $S_B=\ones_B$ and
+$R_j=\ones_{U_j}-\ones_{V_j}$ as columns.
+\begin{itemize}
+\item The expansions of $r,r_g$ on $R_j$ with coefficients
+$F_j,G_j$ and respective costs $O(\sqrt{A_f}),O(\sqrt{\eps\El})$
+are unchanged since shared sites cancel.
+\item The field $b$ has an expansion on $S_X$ with cost
+$O(\sqrt\El)$ using one representative, by paths in $X$.
+\item For $g h(d)$ with smooth $h$, keep
+$S_B \chi_B G_j h(D_j)$ for $B\ne X$, $j\in B$, as before.
+For $B=X$ use $S_X$ with coefficient $g^0_n h(d^0_n)$,
+choosing zero as representative. The cost is $O(\sqrt\El)$.
+If $h(0)=0$ the cost is $O(\sqrt{\eps\El})$.
+\end{itemize}
+Indeed for $B\ne X$ apply \eqref{ratio} as in
+\cite[(9.6)]{common}, and for $X$ use \eqref{weighted},
+$|h(u)|\ll\eps$ when $h(0)=0$, and the product rule.
+Cells without any agreement cost $O(\sqrt{D_*})$ in norm,
+or $O(\eps\sqrt{D_*})$ for a vanishing factor. These statements
+also hold on retaining only $g^0 h(d^0)$ or only the rest, with
+the corresponding columns. Terms involving a change of choice
+use the same jump bound as above.
+
+All nonconstant derivatives of the translated kernels $C$
+used in \cite[Sections 10--14]{common} kill the columns on
+which they are paired. In fact every positive-order derivative
+kills all $S_B,R_j$, by constant periodization. Undifferentiated
+translates kill $R_j$.
+\section{Finishing the reduction}
+
+Use $\sigma=\sum_y f_y(\delta_{y+d_y}-\delta_y)$ and
+$I(\mu,\nu)=\iint C(z-w)d\mu(z)d\nu(w)$. The exact expansion
+is
+\[
+ Q(f+\sigma)=A_f+2 I(\sigma,r)+I(\sigma,\sigma)
+                        -\nm{(C*\sigma)|_X}^2
+\]
+with $f,r$ identified with the measures on the original labels.
+We give details of which estimates persist.
+
+\paragraph{The mixed term.}
+The term linear in the movements is now bounded below by
+\[
+        c_0\Op+\frac{1}{3072}\langle b,\jj r\rangle-\err ,
+               \qquad c_0>0 .
+\]
+Indeed use the gradient decomposition of
+\cite[Section 11]{common}. The root part uses only $Y_1$, since
+the support of $r$ has no root neighbors at shared sites.
+Apply the unchanged star argument there. For the other part,
+$\langle g-b,\jj r\rangle=\err$ by the expansions of $r_g,r$
+and the exact moment cancellation \cite[Lemma 8]{common}.
+This leaves the indicated pairing with $b$.
+
+In the nonlinear remainder use \cite[Section 12]{common}.
+The product-of-costs error is still $\err$ because one factor
+vanishes at displacement zero. For $B=X$ paired with any label
+$j$ the first-difference term costs $O(\eps\El)$ by the jump
+estimate. Indeed $F_j$ vanishes throughout the $X$ cells, so
+a difference at such a cell requires a change, and the vanishing
+factor times $g^0$ is bounded there by $O(\eps H(n))$. For
+$B\ne X$ the terms with $j\notin B$ have the same bound,
+and the ones with $j\in B$ are exactly the sums in
+\cite[(12.2)]{common}, bounded there using the comparison of
+forces within the label and the jump estimate. Thus the
+lower bound on the linear term also holds for $I(\sigma,r)$
+with a change in the error constant.
+\paragraph{The moving masses.}
+We claim
+\[
+ I(\sigma,\sigma)\ge-\langle b,H_2 b\rangle+c_1\Op_0-\err
+                              \qquad(c_1>0).
+\]
+The term quadratic in displacements is $-\langle g,H_2 g\rangle$.
+Replace $g$ by $b$ with error $\err$ as in
+\cite[Section 13]{common}, using the cost for $r_g$ and zero
+first moments by evenness.
+
+For clarity, the higher-order part has kernel on $g_y,g_{y+p}$
+equal to $A_p(d_y,d_{y+p})-A_p(0,0)$ where
+\[
+        A_p(u,v)=-\int_0^1\int_0^1 D^2 C(p+t v-s u)\,dt\,ds .
+\]
+First take this higher-order form just on $g^0,d^0$.
+Apply \cite[Lemma 3 and proof of Proposition 7]{phase} on $X$.
+It gives $c_1\Op_0-O(\sqrt\eps\,(\Op_0+\E(g^0)))$ as a lower
+bound. The hypotheses here use only sites of the retained set,
+whose movements satisfy separation. This is the one place
+where the cubic stress in that argument is needed.
+
+For the remaining terms, apply the bilinear lemma to
+$g^0$ against the rest in either order and to the rest against
+itself. A factor vanishing at zero gives the required error
+bound. Between distinct reference choices the first-difference
+terms occur only at jumps, where both fields have the local
+bound $O(H(n))$ and one has the extra factor $O(\eps)$.
+Within one choice $B\ne X$ take a common label $j$ in that
+choice on both sides. The expression is the one bounded in
+\cite[Section 13]{common}, since the physical moment over
+$B$ is symmetric in the required indices by constant
+periodization, and the estimates on $F_j,D_j,G_j$ and
+$\chi_B$ hold. This gives the claim.
+
+\paragraph{Sampling.}
+As in \cite[Section 14]{common}, use the norm bound in the
+bilinear lemma to get
+\[
+             \nm{(C*\sigma)|_X-\DD b}\ll\sqrt{\eps\El} .
+\]
+It uses $r_g$ for the linear difference and a factor vanishing
+at zero in the remaining terms. Since $\nm{\DD b}\ll\sqrt{\E(b)}$,
+the error in the square is $\err$.
+
+Now \eqref{complete} gives
+\[
+ Q(f+\sigma)\ge A_f/301+5\cdot10^{-6}\E(b)
+                    +2c_0\Op+c_1\Op_0-\err .
+\]
+Reduce $\eps_0$ to absorb the error. Equality forces $A_f=0$,
+so there is no nonzero weight on $Y_1$, by the last argument
+of \cite{common}. Then $b=g$ and $\E(b)=0$ implies $b=0$ by
+connectedness and finite support. Thus no site of nonzero
+weight moved. Conversely $C$ is one at zero and zero on $X\setminus\{0\}$, giving equality for any masses on $X$.
+This proves the entire reduction to \eqref{matrix}.
+\section{Polynomial certificate for \texorpdfstring{$D_{16}^+$}{D16+}}
+
+Here is a finite test proving \eqref{matrix} for the first
+grid. Write $c_i=\cos(t_i/2)$, $h_i=\sin(t_i/2)$,
+$u_i=\cos t_i$, $w_i=\sin t_i$, and $e_j$ for elementary
+symmetric polynomials in the $u_i$. Fold each coordinate into
+$[0,\pi]$ by translating by multiples of $2\pi$ and changing
+sign. The sign changes act by orthogonal conjugation on the
+matrix. From the signed pairs, doubled axes, signed
+four-coordinate vectors and half-sign vectors of even parity
+we get the formulas on the folded box
+\begin{align}
+  \phi_2&=4e_2,\notag\\
+  \phi_4&=4\sum_i u_i^2-32+16e_4+
+                    32768\left(\eta\prod_i c_i+\tau\prod_i h_i\right)
+                    \label{fold}
+\end{align}
+with $\eta,\tau\in\{1,-1\}$. It suffices to check \eqref{matrix}
+for all four signs using derivatives in the folded coordinates.
+Indeed on each open region of the fold the signs are fixed
+and the boundaries follow by continuity.
+
+First subtract the following positive semidefinite matrices.
+These remove some cancellations that would be lost in a direct
+coefficient test.
+\begin{enumerate}
+\item From the bottom block subtract $16 r r^\vv$, with
+$r_i=2(u_i-c_i+h_i)$.
+\item For $\eta=1$ use $A=\prod_i c_i$ and
+$B_i=\tfrac12 w_i\prod_{k\ne i}c_k$. Subtract
+\[
+  \begin{pmatrix}
+    100000 A^2&34560 A B^\vv\\
+     34560 A B&14336 B B^\vv
+  \end{pmatrix}.
+\]
+\item For $\tau=1$ repeat the second subtraction using the
+$h_i$ in place of the $c_i$ and changing 34560 to $-34560$.
+\end{enumerate}
+These subtractions are valid since $34560^2<100000\cdot14336$.
+Call the resulting matrix $L$.
+
+Use $\tan(t_i/4)=x_i/(1+x_i)$ with $x_i\ge0$. This gives
+\[
+  d(x)=1+2x+2x^2,\quad c_i=\frac{1+2x_i}{d(x_i)},\quad
+  h_i=\frac{2x_i+2x_i^2}{d(x_i)} .
+\]
+Then
+\[
+       P(x)=L\prod_i d(x_i)^4=\sum_\alpha P_\alpha x^\alpha
+\]
+is a real symmetric matrix polynomial of degree at most eight
+in each coordinate. It suffices to show positivity on the
+nonnegative orthant. The missing endpoint $\pi$ follows
+by continuity of the trigonometric expression.
+
+\section{The coefficient test}
+
+Permuting coordinates simultaneously permutes the bottom rows
+and columns. Thus the exponent multiplicities
+$n=(n_0,\ldots,n_8)$, $\sum n_i=16$, suffice for testing
+$P_\alpha$. Put
+\[
+  D_i=[x^i]d(x)^4,\quad D(n)=\prod_i D_i^{n_i},\quad
+  m(n)=16!/\prod_i n_i!,\quad w(n)=m(n)D(n).
+\]
+Begin with $\lambda(n)=0$. Read 103 rows $(n,k,v)$ of
+\code{trans.txt}. Each has $1\le k\le7$, $n_k\ge2$ and $v>0$.
+Replace a pair of exponents $k,k$ by $k-1,k+1$, giving
+multiplicities $n'$. Make the changes
+\[
+     \lambda(n)\gets\lambda(n)-v,\qquad
+     \lambda(n')\gets\lambda(n')+v\,w(n)/w(n').
+\]
+Then
+\begin{equation}\label{positive}
+     \sum_\alpha \lambda(n(\alpha))D(n(\alpha)) x^\alpha\ge0 .
+\end{equation}
+Indeed, for each row this is a positive multiple of a difference
+of two permutation averages. The average with the spread pair is
+at least the other by $a^{k-1}b^{k+1}+a^{k+1}b^{k-1}
+\ge 2a^k b^k$ for nonnegative $a,b$.
+
+The finite checks, detailed below, give
+\begin{equation}\label{test}
+           P_\alpha-\lambda(n)D(n) I_{17}\succeq 0
+\end{equation}
+on all $\binom{24}8=735471$ multiplicity vectors for all four
+sign choices. Summing with weights $x^\alpha$ and using
+\eqref{positive} proves the matrix inequality. This completes
+Theorem~\ref{main} subject to the integer checks.
+\section{Reproducing the integer checks}
+
+The two implementations share the 103 rows. Neither reads
+values of eigenvalues, tolerances or numerical certificates.
+
+\paragraph{Direct derivatives.}
+The C++17 file \code{check.cc} uses GMP. The table columns
+are coefficients after multiplication by $d^4$ in one coordinate,
+in the order
+\[
+  1,\ c,\ h,\ u,\ w,\ \cos(2t),\ \sin(2t),\ r^2,\ cw,\ hw .
+\]
+For the integer-coordinate contribution to $F$, the negative
+first derivative in direction $i$ is $w_i P_i+4\sin(2t_i)$
+where $P_i=120 e_1^{(i)}+16e_3^{(i)}$ and the superscript
+deletes a variable. The Hessian has diagonal
+$-u_iP_i-8\cos(2t_i)$ and off-diagonal entries
+$w_i w_j(120+16e_2^{(ij)})$. The code combines these with the
+root correction and the two product terms and carries a scale
+factor of eight. For example $6(-\nabla^2\phi_2-\phi_2 I/8)$
+contributes $6(4u_i e_1^{(i)}-e_2/2)$ on the diagonal and
+$-24 w_i w_j$ off the diagonal. The first entry of the full
+scaled matrix before subtractions is
+$15000(16+2e_2)$ times the common denominator.
+
+For each group of identical exponents, the subspace of
+coordinate contrasts has eigenvalue diagonal minus off-diagonal
+entry. On its orthogonal complement use the group indicators
+and the top coordinate. The reduced matrix is tested by
+fraction-free symmetric elimination. A zero pivot must have
+the rest of its row zero. Run, for example,
+\begin{Verbatim}[fontsize=\small]
+g++ -O3 -std=c++17 -fopenmp check.cc -lgmpxx -lgmp -o check
+OMP_NUM_THREADS=10 ./check
+\end{Verbatim}
+
+\paragraph{Scalar coefficients first.}
+The Python file \code{differentiate.py} uses python-flint.
+It first forms scalar coefficients for $1,\phi_2$ and the
+three parts of $F$ directly from \eqref{fold}, with common
+denominator cleared. In each variable apply the exact identity
+\[
+     4d^4\frac{\partial}{\partial t}\left(\frac{p(x)}{d^4}\right)
+                 =d p'(x)-4d'(x)p(x)
+\]
+once or twice as needed, since $dt/dx=4/d$. These operations
+preserve degree at most eight. The checker uses scale sixteen
+and computes $\det(t I+Q)$ for each full $17$ by $17$ matrix
+$Q$ in \eqref{test} after positive scaling to clear denominators.
+All coefficients are nonnegative, excluding positive roots
+and hence negative eigenvalues. Run on Linux with
+\begin{Verbatim}[fontsize=\small]
+python -B differentiate.py --jobs 10
+\end{Verbatim}
+
+Both implementations verified all 2941884 cases. The separate
+logs are \code{check.log} and \code{differentiate.log}. This is
+internal replication of the finite part only.
+
+\begin{thebibliography}{5}
+\small\raggedright
+\bibitem{card}\emph{A signed partition of unity and local oscillations in dimension sixteen}, \code{../../cardinal.pdf}.
+\bibitem{common}\emph{Signed interpolation across an even lattice in dimension sixteen}, \code{../common.pdf}.
+\bibitem{phase}\emph{A signed energy for independently perturbed lattice subsets}, \code{../../phase/phase.pdf}.
+\bibitem{mod}\emph{A modular Fourier bound for sphere packing in dimension 16 with forbidden distances}, \code{../../../../../solo16/modular.pdf}.
+\bibitem{bend}\emph{Positivity of the signed interpolation energy near Barnes--Wall}, \code{../../bend/bend.pdf}.
+\end{thebibliography}
+\end{document}

@@ -2,6 +2,8 @@
 
 [Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
 
+**[A sharp result on all 136 even classes of the dual](even/even.pdf)** · [Hypotheses and checks](even/README.md). No periods required. Equality for a periodic packing forces periods $2L$ and even squared distances. There is a local stability term and an inequality on all 256 classes with an error depending on correlations.
+
 **[A sharp bound on all 2048 parities with four-step periods](paired/paired.pdf)** · [Hypotheses and checks](paired/README.md). Arbitrary occupation allows at most 1,048,576 of 134,217,728 sites. Equality forces all 31 translations by twice an affine word in integer coordinates, and all squared distances even in unit ball coordinates. The scalar Fourier bound on this group leaves a strict gap. The proof now permits the doubled cell with periods $4D_{16}$, recovering the original periods at equality.
 
 **[A sharp result on 1152 parity classes and a contact test on all 2048](flow/faces/README.md)** uses the signed subsets of the earlier argument and two new orientations. It needs no period assumption.

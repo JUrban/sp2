@@ -50,6 +50,8 @@ The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The t
 
 **[Robust bounds for first exceptional products](defect/pivots/pivots.pdf)** · [Constants and proof guide](defect/pivots/README.md). The bound of 64 rows survives approximate agreement with integers in the earlier rows of each witness column. For general norm-bounded lists the exponent in the tolerance is best possible.
 
+**[A sharp contact bound allowing eleven](defect/columns/binary.pdf)** · [Tests and hypotheses](defect/columns/README.md). With integer squared distances among contacts and only even squared distances below ten, there are at most 4320 contacts. At size 4319 there is exactly one way to add a contact. The argument trades two binary ranks against one another and estimates how many independent rows appear at the top of a random ordering.
+
 **[A local distance test through 11.6](defect/shorter/shorter.pdf)** · [Hypotheses and checks](defect/shorter/README.md) · [First nonintegral products](defect/order/order.pdf). The sharp bound holds with squared distances below ten restricted to four, six and eight, and the gap $(10,11.6)$ imposed only between contacts at roots with more than 3900 contacts. In a contact set with products in $[-4,-1.8]\cup\{-1,0,1,2\}$ there are at most 4320 contacts and at most $n(4320-n)/150$ without opposites.
 
 **[A maximum of sixteen at a signed axis](sparsegrid/halves/axis/axis.pdf)** · [Hypotheses and checks](sparsegrid/halves/axis/README.md). The mixed count on the reciprocal grid now allows all distances among the outer points. In finite sets, the maximum charge per pair at squared distance five drops from 438 to 102, in units of 131072 per center.

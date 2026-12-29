@@ -1,0 +1,528 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Contact forces and a determinant criterion for sphere packing},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT FORCES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rs}{\rho_*}
+\newcommand{\sy}{\operatorname{Sym}}
+\newcommand{\bG}{\mathcal G}
+\newcommand{\bE}{\mathcal E}
+\newcommand{\bU}{\mathcal U}
+\newcommand{\bT}{\mathcal T}
+\newcommand{\imp}{\mathbf P}
+\newcommand{\bC}{\mathscr C}
+\newcommand{\sa}{\mathsf a}
+\newcommand{\ga}{\mathsf g}
+\newcommand{\un}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\RZ}{\mathbb R^{16}}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\noindent\color{leaf}\sffamily\bfseries RESEARCH DRAFT\quad / \quad GENERAL PACKINGS}\par
+\vspace{6pt}
+{\noindent\LARGE\bfseries\color{ink}Contact forces and a determinant criterion\\[2pt]
+for sphere packing\par}
+\vspace{5pt}
+\section{An equivalent inequality on finite graphs}
+
+Let $\rs$ be the supremum of upper number densities of sets in
+$\R^{16}$ with mutual distances at least two. Consider a packing
+with periods $B\Z^{16}$ and representatives $x_1,\ldots,x_m$,
+where $B$ is a real invertible matrix. Record each orbit of
+contact edges once, with either orientation, as
+\[
+ e=(i,j,n_e),\qquad n_e\in\Z^{16},\qquad
+ v_e=x_j-x_i+B n_e,\qquad |v_e|=2.
+\]
+We allow any subset of these edges. Keep all $m$ vertices, even
+isolated ones. Given nonnegative edge weights of sum one, define
+the matrix $D$ by
+\begin{equation}\label{voltage}
+ z^tDz=\min_{u\in\R^m}\sum_e w_e(z\cdot n_e+u_j-u_i)^2
+ \qquad(z\in\R^{16}).
+\end{equation}
+Only the labeled graph and weights enter this computation.
+
+\begin{theorem}\label{main}
+Over these finite weighted graphs,
+\[
+   \sup m^2\det D=4^{-16}\rs^2.
+\]
+Consequently the sharp density bound $\pi^8/(16\cdot 8!)$
+is equivalent to
+\[
+              \boxed{\quad m^2\det D\le2^{-40}.\quad}
+\]
+The supremum is unchanged if one tests only simple graphs with
+$n_e\in\{-1,0,1\}^{16}$, positive rational weights and at most
+$16m+120$ edges, and requires periods of arbitrarily large
+minimum length.
+\end{theorem}
+
+The condition that the graph comes from a packing is essential.
+All pairs, including nonedges and all period images, must
+obey separation. We have no proof of the boxed inequality.
+The integer version in Section~\ref{trees} involves sums of weights
+of forests and of sets with sixteen extra edges. We also give
+a different sparse reduction preserving rigidity at every distance
+threshold simultaneously.
+
+\newpage
+\section{A selection near the supremum}\label{choice}
+
+Here and through Section~\ref{sparse} the dimension is sixteen.
+Let $L$ be a large real number, and choose positive orientation
+for the period matrix. For the physical pressure matrix $\imp$
+below the normalization is chosen so that the limit is the identity.
+Use $\|\cdot\|$ for the Euclidean operator norm.
+
+\begin{theorem}\label{select}
+For every sufficiently large $L$ there is a packing with $m$ orbits
+and periods $B\Z^{16}$ as follows.
+\begin{enumerate}
+\item Its number density is at least $\rs(1-2/L)^{16}$ and
+$\|BB^t/L^2-I\|=O(L^{-1/2})$. No change on the period torus can
+increase the number of sites. In particular it is saturated.
+\item Fix any $2\le t\le4$. Join sites at distances at most $t$
+on the torus. The only first-order motions with fixed periods
+that do not shorten any of these edges are independent
+translations of the components.
+\item On this graph there are strictly positive weights $a_e$
+satisfying
+\begin{equation}\label{force}
+ \sum_e a_e v_e(u_j-u_i)=0\quad(u\in\R^m),\qquad
+ \sum_e a_e v_ev_e^t=\imp=\tfrac34 I+\tfrac14 BB^t/L^2 .
+\end{equation}
+The first identity means the forces balance at every vertex.
+Weights can depend on $t$.
+\item Every split of the $m$ sites into two nonempty parts has
+at least seventeen shortest edges across it. Oriented from the
+first part to the second, these shortest vectors have zero
+in the interior of their convex hull. At every site, including
+any site without actual contacts, the nearest other sites are at
+distance less than three and their directions have this property.
+\end{enumerate}
+\end{theorem}
+
+The requirement on every split concerns the finite period torus.
+It does not assert rigidity under arbitrary changes in a larger
+period. Ball packings and periodic rigidity have a substantial
+literature. In particular the force and rigidity conditions for
+strict jamming are classical \cite[Theorems 4.3--4.6]{css}.
+See also \cite{sch,sch2,ak} for periodic extremality. Our aim is
+to have usable conditions \emph{without} assuming strict jamming,
+even when some of the sites do not touch any others.
+
+\newpage
+\section{Optimizing the periods and the list of distances}
+
+First note that a cube of side $L-2$ can contain at least
+$\rs(L-2)^{16}$ sites. Indeed average the count in translates
+over a ball approaching upper density for any given packing.
+The loss in a boundary layer of fixed width is of surface order
+by separation. Pass to the supremum and use integrality. Repeating
+a closed cube of side $L-2$ with periods $L\Z^{16}$ gives the
+required lower bound on the number density before selection.
+
+For $G=BB^t/L^2$ put
+\[
+  \phi(G)=(\Tr G-\log\det G-16)/8,\qquad
+  \Phi(B)=\log\det B+\phi(G).
+\]
+Maximize $\log m-\Phi(B)$ over $B$, the positive integer $m$
+and the representatives. The cube test and the definition of
+$\rs$ imply, on the relevant upper level set,
+\begin{equation}\label{loss}
+ 0\le \phi(G)\le -16\log(1-2/L).
+\end{equation}
+Indeed $x-\log x-1\ge0$ for every eigenvalue and vanishes
+only at one. This bounds all singular values above and away from
+zero for fixed $L$ and gives $\|G-I\|=O(L^{-1/2})$ as $L$ grows.
+The number of sites is bounded by the volume bound, and their
+representatives in basis coordinates can be taken in $[0,1]^{16}$.
+The separation conditions are closed, so a maximum exists.
+Its density satisfies part 1 of Theorem~\ref{select}.
+Any increase in count at fixed periods would increase the
+objective.
+
+Among maximizers, take the lexicographically greatest sorted
+list of pair distances on the torus, shortest first. One may
+fix any maximizing $m$ before making this choice. It exists
+by successive maximization of continuous functions on compact
+sets. The minimum over period images is continuous here since
+only finitely many images need be tested uniformly. For large
+$L$ the shortest nonzero period exceeds eight. Hence every
+pair up to distance four has a unique shortest image and no loop
+occurs in this range.
+
+Consider the straight motion
+\[
+ B(s)=(I+sH)B,\qquad x_i(s)=(I+sH)x_i+s y_i,\qquad H=H^t.
+\]
+The first derivative of $\Phi$ is $\Tr(\imp H)$. For $H\ne0$
+its second derivative at zero is strictly negative. Indeed
+up to a constant
+$\Phi=\tfrac34\log\det B+\Tr G/8$, and the derivative of
+order two equals
+\[
+        -\tfrac34\Tr H^2+\tfrac14\Tr(HGH)<0 .
+\]
+
+\newpage
+\section{Why every threshold has a pressure}\label{cone}
+
+Let $E_t$ be the edges at distances at most $t$. Write
+\[
+ \ell_e(H,y)=v_e\cdot(Hv_e+y_j-y_i),\qquad
+ p(H,y)=\Tr(\imp H).
+\]
+Suppose $\ell_e(H,y)\ge0$ on $E_t$ and $p(H,y)\le0$.
+Along the straight motion the squared lengths have nonnegative
+linear and quadratic terms. Thus for small positive $s$ no
+separation constraint fails. If $H\ne0$ the objective strictly
+improves, impossible. With $H=0$ the periods are fixed. Every
+edge of $E_t$ preserves or increases its length. Any edge with
+$y_i\ne y_j$ strictly increases it, even when the linear term
+vanishes. Later distances stay greater than $t$ for short enough
+time, so the first change in the sorted list would be an increase.
+Thus $y$ is constant on components.
+
+Factor out these independent translations, and let $c_t$ be
+the number of components, counting singletons. The dimension is
+\begin{equation}\label{rank}
+     k_t=136+16(m-c_t).
+\end{equation}
+The preceding argument shows the $\ell_e$ span the dual space
+and $p$ is in the interior of their positive cone. Indeed a
+separating or supporting hyperplane at $p$ otherwise supplies a
+nonzero $(H,y)$ with the prohibited inequalities. Subtract a
+sufficiently small positive multiple of $\sum_{E_t}\ell_e$
+from $p$ before representing the remainder in the cone. This
+gives a representation with every coefficient strictly positive,
+which is exactly \eqref{force}. This proves parts 2 and 3.
+
+For a split, the shortest crossing distance is below four since
+the open balls of radius two cover the connected torus. Use this
+distance as $t$. Translate one part rigidly. The shortest
+crossing vectors must positively span by part 2 and separation
+of convex sets. This proves the claim of at least seventeen.
+For a singleton cut the nearest other site must be closer than
+three. Otherwise remove this one sphere and insert two with
+centers one unit from its old center in opposite directions.
+All other centers are at distance at least two and period
+images are harmless. This proves Theorem~\ref{select}.
+
+\paragraph{Finite replacements.}
+More generally any proposed finite change with all affected old
+and new positions in a set of diameter smaller than the shortest
+period minus two can be repeated throughout the torus.
+Different copies do not conflict. No such change increases the
+count, and among ties no change improves the sorted list at
+the chosen period.
+\newpage
+\section{Winding and sparse graphs}\label{sparse}
+
+\begin{prop}\label{winding}
+In a nontrivial component of $E_t$, the sums of integer jumps
+around cycles span $\R^{16}$. If the shortest nonzero period
+has length $h$, such a component has at least $h/t$ vertices.
+At $t=3$ there are no isolated vertices, and the graph has at
+least $16m-O(m/L)$ edges.
+\end{prop}
+\begin{proof}
+If a nonzero vector $z$ annihilates the physical cycle sums, the
+scalar increments $z\cdot v_e$ are differences of potentials
+on the component. In the first identity of \eqref{force} set $u$
+equal to such a potential there, zero elsewhere, and dot with $z$.
+Thus every such increment vanishes. Moving one vertex in direction
+$z$ contradicts part 2 of Theorem~\ref{select}. A spanning tree
+and one additional edge now give a cycle of nonzero winding and
+length at most $t$ times the size of the component. At $t=3$ use
+part 4 for the absence of singletons and \eqref{rank} for the
+edge count.
+\end{proof}
+
+\begin{theorem}\label{thin}
+For each selected packing, a \emph{single} subset of at most
+$32m+240$ edges suffices to retain the components, first-order
+properties and strictly positive pressure representation for
+every threshold $2\le t\le4$ simultaneously. Every split retains
+its original shortest crossing distance and positively spanning
+directions among the retained shortest links.
+\end{theorem}
+\begin{proof}
+Regard the edge functionals as elements of one ambient dual space.
+At $t=2$ select a basis of $k_2$ of them. Subtract a small
+positive multiple of their sum from $p$, then express the
+remainder with at most $k_2$ positive coefficients by conic
+Carathéodory. At a later edge length, project the new functionals
+modulo the earlier span. The images positively span a space of
+dimension $q$ equal to the rank increase, since $p$ was interior
+in the old span and is interior in the new one. Choose a basis of
+$q$ images and represent the negative of its sum by at most $q$
+others. This gives a positive combination of the selected new
+functionals in the old span. Subtract a small multiple of it from
+$p$ and use interiority on the old selection. The resulting
+positive representation spans the new space. If $q=0$, add nothing.
+At most $2k_4=32m+240$ edges are used. Equality of spans gives
+the same nullspaces and hence the same components. The same
+one-part translation test proves the last assertion.
+\end{proof}
+
+\newpage
+\section{Proof of the determinant criterion}
+
+For an arbitrary contact graph in Section 1 the minimum in
+\eqref{voltage} is the squared norm after orthogonal projection
+off a fixed subspace, so $D$ exists and is positive semidefinite.
+For $z=B^t b$ insert $u_i=b\cdot x_i$. This gives
+\[
+           B D B^t\preccurlyeq\sum_e w_e v_ev_e^t,\qquad
+           \Tr(B D B^t)\le4 .
+\]
+By the arithmetic-geometric mean inequality
+\[
+          m^2\det D\le 4^{-16}\big(m/|\det B|\big)^2
+                  \le4^{-16}\rs^2 .
+\]
+For the opposite inequality take Theorem~\ref{select} at $t=2$.
+Normalize the weights in \eqref{force} by $w_e=4a_e/\Tr\imp$,
+using $|v_e|=2$. The inserted potentials now solve the least
+squares problem by the first identity there. Hence
+\begin{equation}\label{value}
+  B D B^t=\frac{4\imp}{\Tr\imp},\qquad
+  m^2\det D=4^{-16}\big(m/\det B\big)^2
+                  \frac{\det\imp}{(\Tr\imp/16)^{16}} .
+\end{equation}
+The last factor approaches one. Before normalizing one may
+represent $p$ by at most $k_2\le16m+120$ edge functionals with
+positive coefficients, retaining \eqref{force} on those edges.
+This time we need only the representation, so we may lose rank
+in the space of edge functionals. With the support fixed the
+least squares matrix varies continuously for positive weights,
+as is also evident from Section~\ref{trees}. Approximate the
+normalized weights by positive rational weights.
+
+Take representatives in $B[0,1)^{16}$. Since $\|B^{-1}\|=O(1/L)$,
+all jumps have coordinates $0,\pm1$. The graphs are simple.
+Together with the limit of \eqref{value} this proves
+Theorem~\ref{main}. If the stronger properties of
+Theorem~\ref{thin} are desired, take its support and real
+pressures in \eqref{value}.
+
+\paragraph{A geometric interpretation.}
+Suppose $\imp=I$ exactly in \eqref{force} on the contacts. Among
+all layouts with these edge labels and all their lengths at most
+two, the given period volume is maximal. Indeed the trace test
+with any other period matrix and representatives still gives
+$\Tr(B' D (B')^t)\le4$, hence $|\det B'|\le|\det B|$. The new
+layout need not satisfy any separation conditions. With $\imp$
+as in Theorem~\ref{select} the same statement holds up to the
+inverse square root of the last factor in \eqref{value}.
+
+\newpage
+\section{A test using only integer sums}\label{trees}
+
+Clear denominators by using positive integer weights $s_e$ on
+the selected support. Put $S=\sum s_e$ and $w_e=s_e/S$. Denote
+the component count on this support by $c$, let $k=m-c$, and
+let $C$ be the edge by vertex incidence matrix with one vertex
+column omitted per component. Use rows with $-1$ at the tail
+and $1$ at the head, adding them for a loop. Write $Z$ for the
+matrix with rows $n_e^t$. Define
+\begin{align*}
+ \bT&=\sum_F\prod_{e\in F}s_e,\\
+ \bU&=\sum_{|J|=k+16}\det([C\ Z]_J)^2\prod_{e\in J}s_e .
+\end{align*}
+The first sum is over forests containing a spanning tree of
+each component, the second over edge subsets with the indicated
+size, restricting the matrix to their rows.
+Then the criterion of Theorem~\ref{main} is
+\[
+              \boxed{\quad 2^{40}m^2 \bU\le S^{16}\bT .\quad}
+\]
+To see this, put $W=\diag(s_e)$, writing $\diag$ for a diagonal
+matrix. The upper left block and the full matrix in
+\[
+  \begin{pmatrix}
+    C^tWC&C^tWZ\\ Z^tWC&Z^tWZ
+  \end{pmatrix}
+\]
+have determinants $\bT$ and $\bU$ by Cauchy--Binet. The full
+size minors of $C$ are zero except on such forests, where
+successive leaf removal gives absolute determinant one. The
+Schur complement of $C^tWC$ is $SD$ by completing the square.
+Use determinant one for the empty matrix. This proves the
+formula including disconnected supports.
+
+A term in $\bU$ vanishes unless $J$ contains a forest of the
+above kind. Choose one and use its rows to clear the incidence
+entries on the sixteen other edges. The remaining sixteen
+integer rows are the jumps around the fundamental cycles.
+Their absolute determinant is the index of the group they
+generate in the full period coordinates when they span. This
+also shows directly why changing representative lifts or a
+basis of periods preserves the test.
+
+\paragraph{Scope.}
+The integer calculation needs no coordinates once the graph
+is given. Which graphs can be so realized remains the difficulty.
+The next two examples illustrate different ways in which ignoring
+geometric information can fail.
+\newpage
+\section{Pressure alone can be supported on sixteen lines}
+
+\begin{prop}\label{cycles}
+The supremum of Theorem~\ref{main} is unchanged even on
+connected graphs consisting of sixteen cycles meeting at one
+vertex and arbitrary trees attached to the resulting graph.
+Separation at all pairs of sites is still required.
+\end{prop}
+\begin{proof}
+Use periods $2n I$ for a large integer $n$. On each coordinate
+axis take the $n$ points $2j e_i$ modulo the periods,
+$j=0,\ldots,n-1$. Their union has $16(n-1)+1$ vertices.
+Different axes meet only at zero, and nonzero points on different
+axes are at distance at least $2\sqrt2$. Take all $16n$ cycle
+edges with equal weights, ignoring other sites for the moment.
+At each vertex the contributions of opposite edges cancel, and
+the normalized second moment is $I/4$. Thus $D=I/(16n^2)$ even
+if the packing has additional sites of zero load.
+
+Start with a packing on this torus of number density at least
+$\rs(1-1/n)^{16}$ as in Section 3. Delete every site within
+distance two of the indicated axis sites and insert the axis
+sites. The number deleted is $O(n)$ by separation. The resulting
+number density still tends to $\rs$.
+
+If the contact graph is disconnected, translate a component
+disjoint from the axes up to its first contact with another.
+For instance follow a translation that would superpose a chosen
+site of each component, stopping when any contact is made.
+Separation within the translated component is unchanged.
+This strictly decreases the component count. Repeat until
+connected, and extend the axis subgraph by tree edges to span
+all the vertices. Use weight $(1-\epsilon)/(16n)$ on each axis
+edge and distribute the remaining $\epsilon>0$ among the tree
+edges, taking rational weights. Tree increments can all be set
+to zero in \eqref{voltage} by extending the potentials, so the
+new matrix is $(1-\epsilon)I/(16n^2)$. With no extra vertices
+take $\epsilon=0$. Now take $\epsilon\to0$, $n\to\infty$.
+\end{proof}
+
+This reduction illustrates the weakness of requiring only a sparse
+support. The attached trees need not balance positive forces.
+They disappear entirely from the effective quadratic form except
+for the weight normalization. Their geometry and the positions
+available for their vertices remain important. The full rank and
+positive stress conclusions of Theorem~\ref{thin} avoid this
+particular degeneration.
+
+\newpage
+\section{Sharp examples and a failed coefficient comparison}
+
+One might try to prove the integer inequality by expanding
+$S^{16}\bT-2^{40}m^2\bU$ and showing each coefficient
+nonnegative. This fails on admissible graphs. Keep only the
+cycles of Proposition~\ref{cycles} and include as isolated
+vertices the remaining sites of a period-$2nI$ Barnes--Wall
+packing in the coordinates below. There are $m=4096 n^{16}$
+sites. The graph has exactly $k+16=16n$ edges and the
+coefficient of the product of all edge variables in $\bU$ is one.
+In $S^{16}\bT$ it is $16!\,n^{16}$ since one deletes one edge
+in each cycle to obtain a tree. This is less than $2^{40}m^2$.
+Yet the inequality holds with equality at the uniform weights.
+
+\paragraph{Four orbits, with and without a lattice.}
+Index sixteen coordinates by $\F_2^4$ and let $E$ be the
+extended Hamming code, given by even weight and zero sum of
+the labels of the support. Write $E'$ for the result of interchanging
+coordinates zero and one. Put $h=(1/2,\ldots,1/2)$ and
+$X(A)=\{x\in\Z^{16}:x\bmod2\in A\}$. Use
+\[
+           X(E)\ \cup\ \big(h+X(A)\big),\qquad A=E,\ E'.
+\]
+These are the Barnes--Wall and nonlattice examples from
+\cite[Section 3]{mod}. The codes have size 2048 and minimum
+distance four. Pairs in different layers have every coordinate
+a half-integer. Thus both examples have separation two and
+number density $1/16$. For $A=E'$ translation by $h$ fails
+because the codes are distinct.
+
+The common period lattice $X(E\cap E')$ has covolume 64, so each
+packing has four orbits. The script \code{graph.py} constructs its
+integer basis, enumerates all 8640 unoriented contact edges,
+verifies the first and second moments at each site and checks the
+determinant identity $m^2\det D=2^{-40}$ by integer arithmetic.
+It separately expands both sums for a small graph in two dimensions.
+Run \code{python -ISB graph.py} with Python 3.10+ and compare to
+\code{graph.log}.
+
+\begin{thebibliography}{5}
+\footnotesize\raggedright
+\bibitem{css} R.~Connelly, J.~D.~Shen and A.~D.~Smith,
+\emph{Ball Packings with Periodic Constraints}, \arx{1301.0664}.
+\bibitem{sch} A.~Schürmann,
+\emph{Perfect, strongly eutactic lattices are periodic extreme}, \arx{0808.2013}.
+\bibitem{sch2} A.~Schürmann,
+\emph{Strict Periodic Extreme Lattices}, \arx{1211.5534}.
+\bibitem{ak} A.~Andreanov and Y.~Kallus,
+\emph{Locally optimal 2-periodic sphere packings}, \arx{1704.08156}.
+\bibitem{mod} \emph{A modular Fourier bound for sphere packing in dimension 16 with forbidden distances},
+see \code{../../solo16/modular.pdf}.
+\end{thebibliography}
+\end{document}

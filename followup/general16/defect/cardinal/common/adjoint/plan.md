@@ -21,3 +21,11 @@ $$
  \tfrac23s^4+\tfrac43s^2+4bs^2+2b^2-\tfrac{16}3ds-4e.
 $$
 Add $2^{15}(\prod\cos(t_i/2)+\prod\sin(t_i/2))$ for the remaining part.
+## First reduction for $D_{16}^+$, 19:26 UTC
+
+A trace-free root term may be added to the lower block since its frequencies disappear on restriction to $X$. Write $\Psi=-\nabla^2\phi_2$ and add $6(\Psi-\phi_2 I/8)$ to $U-GI/8$. The block matrix with top $32000K$ and coupling $-\nabla F$ should now have a finite polynomial proof. Fold each angle into $[0,\pi]$, allowing either sign on each of the two half-angle products. With $c_i=\cos(t_i/2), h_i=\sin(t_i/2), u_i=\cos t_i, w_i=\sin t_i$ subtract the following positive blocks.
+
+* In the lower block use $16 r r^T$ where $r_i=2(u_i-c_i+h_i)$.
+* When the cosine product has sign plus, use the dyadic block on $A=\prod c_i$ and $B_i=(w_i/2)\prod_{j\ne i}c_j$ with constants 100000, 34560, 14336. For a positive sine product use $h_i$ in place of $c_i$ and reverse the sign of the coupling.
+
+Write $\tan(t_i/4)=x_i/(1+x_i)$ with $x_i\ge0$. Clear the denominators $\prod_i(1+2x_i+2x_i^2)^4$. Out of 735471 possible multisets of exponents only 103 needed a correction in a numerical trial. Use a scalar multiple of the identity and the elementary inequality replacing two equal exponents $k,k$ by $k-1,k+1$, averaged over permutations. The remaining matrix coefficients are predicted to be positive semidefinite. The exact test is next.

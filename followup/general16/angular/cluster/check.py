@@ -15,9 +15,9 @@ def require(condition):
 def table(p, j, h, k, use_L, use_g):
     """Multiply the forms through by T, assemble them from individual evaluations."""
     r = 2 * p - 1
-    T = p * (p - 2) * (4 * p - 1) * (4 * p - 3) * (r - 2 + j)
+    T = 20 * p * (p - 2) * (4 * p - 1) * (4 * p - 3) * (r - 2 + j)
     # From here D, L, w, delta have all been multiplied by T.
-    L = use_L * (2 * r) * (T // (4 * p - 1))
+    L = use_L * (5 * (4 * p - 1) - 4) * (T // (5 * (4 * p - 1)))
     D = L + use_g * r * (T // (4 * p - 3))
     w = L if j == 2 else 0
     A = (p - 1) * D + w
@@ -34,7 +34,7 @@ def table(p, j, h, k, use_L, use_g):
     def form(z):
         u, b, c = z
         special = [b, c]
-        result = 2 * D * u**2
+        result = 2 * (D - T // (10 * (4 * p - 1))) * u**2
         total = 2 * p * u
         for i in range(2):
             if i < j:
@@ -76,12 +76,12 @@ def table(p, j, h, k, use_L, use_g):
         tr += u * (
             C[0][i] * H[1][l] * H[2][n] + H[0][i] * C[1][l] * H[2][n] + H[0][i] * H[1][l] * C[2][n]
         )
-    return H[0][0], H[0][0] * H[1][1] - H[0][1] ** 2, d3, 2 * A * d3 - tr
+    return H[0][0], H[0][0] * H[1][1] - H[0][1] ** 2, d3, 2 * (10 * p - 1) * A * d3 - 10 * p * tr
 
 
 def coefficients(row):
     """Forward differences, expanding binomial(x,i) in powers of x."""
-    degree = 24
+    degree = 25
     f = [F(0)] * (degree + 1)
     g = [1]
     for i in range(degree + 1):
@@ -115,7 +115,7 @@ def main():
         totals = [x + y for x, y in zip(cols, totals)]
     print(count, "configurations with relabelings")
     print("positive coefficients by test", *totals)
-    print("All principal minors and strict trace comparisons passed for p >= 5.")
+    print("Leading principal minors and strict trace comparisons passed for p >= 5.")
 
 
 if __name__ == "__main__":

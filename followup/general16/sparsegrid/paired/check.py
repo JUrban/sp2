@@ -148,7 +148,11 @@ if __name__ == "__main__":
         linear([(2 * i) % 16 + (i >> 3) for i in range(16)]),
         linear([i ^ (i & 1) * 2 for i in range(16)]),
     ]
-    for file, M, loss, kappa2 in [("weights.txt", 16384, 4, 1), ("affine.txt", 32768, 0, 8)]:
+    for file, M, loss, kappa2 in [("weights.txt", 16384, 4, 1), ("affine.txt", 32768, 0, 32)]:
+        c = (1024, 256, 1) if file == "weights.txt" else (2048, 0, 16)
+        assert TARGET * c[0] == M * 65536
+        assert TARGET * loss == M * c[1]
+        assert TARGET * kappa2 == M * c[2] * 64
         print(file)
         table, factor = physical(perms, file, M, loss)
         fourier(table, factor, perms, M, kappa2)

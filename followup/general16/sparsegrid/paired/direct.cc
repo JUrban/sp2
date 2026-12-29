@@ -203,5 +203,5 @@ int main() {
     direct(16384,1);
     cout<<"affine.txt\n";
     prepare("affine.txt",32768,0);
-    direct(32768,8);
+    direct(32768,32);
 }

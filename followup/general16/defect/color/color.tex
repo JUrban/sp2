@@ -1,0 +1,505 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Parity and marked packings in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MARKED PACKINGS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathbb H}
+\newcommand{\even}{\mathcal I}
+\newcommand{\odd}{\mathcal J}
+\newcommand{\res}{\mathcal E}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\bas}{\mathfrak b}
+\newcommand{\be}{\varepsilon}
+\newcommand{\sq}[1]{\sqrt{#1}}
+\newcommand{\bk}{\overline{k}}
+\newcommand{\bfz}{\overline{f}}
+\newcommand{\cQ}{\mathcal Q}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\Large\bfseries\color{ink}Parity and marked packings in dimension sixteen\par}
+\medskip
+{\sffamily\color{leaf}A sharp bound for arbitrary subsets of integral lattices\par}
+\bigskip
+
+We prove the sharp sphere packing bound in dimension sixteen when
+the centers lie in a translate of any integral lattice. The lattice
+may have vectors shorter than the minimum separation, and occupancy
+may be arbitrary. The proof uses two modular Fourier pairs. The
+first, from \cite{mod}, has a sine in its physical sign formula.
+Changing the sign in a modular transformation produces a second pair
+with a cosine. The spectral difference is nonnegative.
+
+The two physical functions can be used within and between color
+classes, with no bound on their number. We also obtain a local
+version with a positive tolerance and a stability term. Even the
+colors on overlapping neighborhoods need not agree. The results
+are conditional on geometry. The unrestricted problem remains open.
+
+\section{Main theorem}
+
+Use unit balls, so centers have mutual distances at least two. Write
+\[
+  \dens(Y)=\limsup_{R\to\infty}\ \sup_{z\in\R^{16}}
+    \frac{\#(Y\cap B_R(z))}{\vol(B_R)}
+\]
+for upper number density. All tests below use \emph{squared} distances.
+Set
+\[
+ \even=\bigcup_{m\ge1}[4m,4m+2],\qquad
+ \odd=\bigcup_{m\ge1}[4m+1,4m+3].
+\]
+\begin{theorem}\label{simple}
+Partition a packing $Y$ into any number of colors. Suppose the
+squared distance between distinct centers belongs to $\even$ within
+each color, and to $\odd$ between colors. Then
+\[
+  \boxed{\dens(Y)\le 1/16},\qquad
+  \text{upper packing density}\ \le\ \frac{\pi^8}{16\cdot8!}.
+\]
+Barnes--Wall attains the bound. At periodic equality the underlying
+packing is one of the patterns in \cite[Theorem 4]{mod}, and all
+centers have the same color. Periodicity is required only of the
+underlying packing in this equality assertion.
+\end{theorem}
+\begin{cor}\label{integral}
+The sharp bound holds for every packing contained in a translate
+of an integral lattice in $\R^{16}$. In particular this covers all
+packings for which, after subtracting one center, all inner products
+are integers.
+\end{cor}
+\begin{proof}
+After translating, color $x$ by $|x|^2\bmod 2$.
+The identity $|x-y|^2=|x|^2+|y|^2-2x\cdot y$ gives an even integer
+within a color and an odd integer between colors. The first possible
+values are four and five respectively. The same proof works directly
+under the inner product condition.
+\end{proof}
+\section{How to combine the functions}
+
+Use the Fourier kernel $e^{-2\pi i x\cdot u}$. We give the analytic
+construction in Sections~\ref{theta}--\ref{phys}.
+
+\begin{theorem}\label{fourier}
+There are real radial Schwartz functions $f,k$ on $\R^{16}$ with
+Fourier transforms $g,h$ respectively, satisfying
+\[
+ f(0)=\pi/2,\qquad g(0)=h(0)=8\pi,\qquad 0\le h\le g.
+\]
+At positive squared radii $s=2,3,\ldots$ both $h$ and $g-h$ have
+double zeros. Elsewhere at positive radii both are strictly positive.
+At zero $g-h$ has a simple zero as a function of $s$. For $s>2$
+the sign of $f(\sqrt{s})$ is that of $-\sin(\pi s/2)$.
+For $s>3$ the sign of $k(\sqrt{s})$ is that of $\cos(\pi s/2)$.
+\end{theorem}
+
+Give each center $p$ a unit vector $v_p$ in a real inner product
+space. Finite tests may use any number of dimensions. Define
+\begin{equation}\label{pair}
+ W(p,q)=k(p-q)+(v_p\cdot v_q)(f-k)(p-q).
+\end{equation}
+In particular distinct orthogonal marks for different colors give
+$f$ within a color and $k$ between colors.
+
+\begin{prop}\label{global}
+If $W(p,q)\le0$ at every pair of distinct centers, the number
+density bound of Theorem~\ref{simple} holds. More generally, for
+$P=Y\cap B_R(z)$ with $N=\#P$, and arbitrary marks on $P$,
+\begin{equation}\label{unconditional}
+  8\pi\,N^2/\vol(B_{R+\sqrt R})\le
+   N\big(\pi/2+o(1)\big)+\sum_{p,q\in P,\ p\ne q}W(p,q)
+\end{equation}
+uniformly as $R\to\infty$.
+\end{prop}
+\begin{proof}
+The sum of the second term in \eqref{pair} over all ordered pairs,
+diagonal included, is nonnegative. It is the integral of $g-h$ times
+the squared norm of $\sum_{p\in P}v_p e^{2\pi i p\cdot u}$.
+Use Cauchy--Schwarz for the positive semidefinite form
+$[\mu,\nu]=\iint k(x-y)\,d\mu(x)\,d\nu(y)$.
+For $\mu$ the counting measure of $P$ and $\nu$ volume on
+$B_{R+\sqrt R}(z)$, we have
+\[
+ [\mu,\nu]=N(8\pi+o(1)),\qquad
+ [\nu,\nu]=\vol(B_{R+\sqrt R})(8\pi+o(1))
+\]
+by rapid decay and integration of translated ball overlaps. Thus
+the sum of $W$ including the diagonal is at least
+$(8\pi+o(1))N^2/\vol(B_{R+\sqrt R})$. Separation gives $N=O(R^{16})$.
+Subtract the diagonal $Nf(0)$.
+\end{proof}
+
+This proves the upper bound in Theorem~\ref{simple}. Barnes--Wall
+has even squared distances and number density $1/16$ in this
+normalization, as also checked in \cite[Section 2]{mod}. Use just
+one color. We prove the equality assertion below without any
+period assumption on the marks.
+\section{Two modular transformations with opposite signs}\label{theta}
+
+For $z\in\HH$, let $q=e^{\pi i z}$ and let $a,b,c$ be the fourth
+powers of $\theta_2,\theta_3,\theta_4$ at zero. Thus their fourth
+roots are the sums over $n\in\Z$ of $q^{(n+1/2)^2},q^{n^2}$ and
+$(-1)^n q^{n^2}$ respectively. We use the Jacobi identities
+\cite{theta}
+\begin{align*}
+ &c=b-a,\qquad abc=16q\prod_{m\ge1}(1-q^{2m})^{12},\\
+ &(a,b,c)(z+1)=(-a,c,b)(z),\qquad
+ (a,b,c)(-1/z)=-z^2(c,b,a)(z).
+\end{align*}
+All three are nonzero. Put $\tau=-\log(a/b)$ with the branch real
+on the positive imaginary axis. Let $Vz=z/(1-z)$. Then
+\[
+ (a,b,c)(Vz)=(1-z)^2(b,a,-c)(z),\qquad
+ \tau(Vz)=-\tau(z),\qquad \tau(z+2)=\tau(z)-2\pi i .
+\]
+For the middle identity the sum of the two branches is a constant
+multiple of $2\pi i$. It tends to zero as $z=-1/w$ with
+$w\to i\infty$, since $V(-1/w)=-1/(w+1)$ and
+$\tau(-1/w)=-\log(c(w)/b(w))$. For the last identity expand at infinity.
+
+Use
+\begin{equation}\label{psiform}
+ \psi_-=\frac{(a+b)\tau-2c}{abc^2},\qquad
+ \psi_+=\frac{(a^2+4ab+b^2)\tau-3(b^2-a^2)}{3abc^3}.
+\end{equation}
+The first kernel is the one in \cite{mod}. In the second the
+interchange of $a,b$ reverses the numerator and the denominator.
+Writing $\Phi_\sigma$ for the coefficient of $\tau$,
+$\sigma\in\{-,+\}$, we obtain
+\begin{equation}\label{laws}
+ \psi_\sigma(z+2)=\psi_\sigma(z)-2\pi i\Phi_\sigma(z),\qquad
+ (1-z)^6\psi_\sigma(Vz)=\sigma\,\psi_\sigma(z),
+\end{equation}
+where $\sigma$ has its indicated numerical sign.
+
+To compare the kernels put $u=1-a/b$ and remove the common
+denominator $abc\,u^2$. The numerators for $\psi_-$ and
+$3\psi_+$ are respectively
+\begin{align*}
+ N_- &=(2u-u^2)(-\log(1-u))-2u^2
+   =\sum_{n\ge4}\frac{n-3}{(n-1)(n-2)}u^n,\\
+ N_+ &=(6-6u+u^2)(-\log(1-u))-6u+3u^2
+   =\sum_{n\ge4}\frac{n-4}{n}\frac{n-3}{(n-1)(n-2)}u^n.
+\end{align*}
+For $z=it$, $t>0$, we have $0<u<1$. In particular
+\begin{equation}\label{positive}
+            0<3\psi_+(it)<\psi_-(it).
+\end{equation}
+At $z=-1/w$ we have $u=a(w)/b(w)$, so for $w\to i\infty$
+in a bounded strip
+\begin{equation}\label{cusp}
+ C_\sigma(w)=w^6\psi_\sigma(-1/w)=O(e^{-\pi\operatorname{Im}w}).
+\end{equation}
+This exponential decay absorbs the Gaussian seminorms used below.
+\section{Positive spectral functions}\label{spec}
+
+Write $G_-=g,G_+=h$ and put
+\[
+ G_\sigma(\sqrt{s})=i\left(
+  \int_{2}^{i}\psi_\sigma(z-2)e^{\pi i sz}\,dz+
+  \int_{-2}^{i}\psi_\sigma(z+2)e^{\pi i sz}\,dz-
+  2\int_0^{i}\psi_\sigma(z)e^{\pi i sz}\,dz
+  \right).
+\]
+Use paths in the upper half-plane starting vertically. By
+\eqref{cusp} the radial functions so obtained are Schwartz. Indeed
+all Gaussian seminorms have at most polynomial growth in the
+reciprocal height near these endpoints. Conjugation and reflection
+about the imaginary axis show that the values are real. The first
+law of \eqref{laws} makes the sum independent of the common endpoint.
+
+For the other cusp set $T=\pi t-\log16$. As $t\to\infty$ we have
+$\tau(it)=T+8q+O(q^2)$ and $a/c=16q+O(q^2)$.
+Substitution in \eqref{psiform} gives
+\begin{align}
+ \psi_-(it)&=\frac{T-2}{16q}+2T+\frac12+O((1+t)q),\nonumber\\
+ \psi_+(it)&=\frac{T-3}{48q}+2T-\frac{11}{6}+O((1+t)q).
+ \label{laurent}
+\end{align}
+The analogous growth bound holds in bounded strips. For $s>1$
+we can therefore move the common endpoint to $i\infty$.
+The horizontal joins vanish, giving
+\begin{equation}\label{sin2}
+  G_\sigma(\sqrt{s})=4\sin^2(\pi s)
+        \int_0^\infty \psi_\sigma(it)e^{-\pi st}\,dt .
+\end{equation}
+This proves the claimed spectral inequalities there by
+\eqref{positive}. At squared frequency one the pole of order two in
+the Laplace transform cancels the double zero. In fact
+$g(1)=\pi/4,\ h(1)=\pi/12$.
+
+\begin{lemma}\label{pos}
+The functions $h$ and $g-h$ are strictly positive at squared
+frequencies in $(0,1)$, and
+\[
+ g(0)=h(0)=8\pi,\qquad
+ (g-h)(\sqrt{s})=\tfrac{28\pi}3 s+O(s^2)\quad(s\to0).
+\]
+\end{lemma}
+\begin{proof}
+For $\psi=\psi_+$ and $\psi=\psi_- -\psi_+$ respectively, the
+pole terms from \eqref{laurent} are
+\[
+ P(t)=\frac{T-A}{Bq},\qquad (A,B)=(3,48),\ (3/2,24).
+\]
+We claim $\psi(it)>P(t)$ for all $t>0$. This follows from
+\eqref{positive} for $T\le A$. Otherwise use
+$\tau>T$ by the Jacobi product
+\[
+  \frac{a}{b}=16q\prod_{m\ge1}
+       \left(\frac{1+q^{2m}}{1+q^{2m-1}}\right)^8<16q,
+ \qquad 0<abc<16q.
+\]
+Write $r=a/c=1/(e^\tau-1)$. For the two cases respectively
+\begin{align*}
+ 3abc\,\psi_+&=\tau-3+6r(\tau-1)+6r^2\tau,\\
+ 3abc\,(\psi_- -\psi_+)&=2\tau-3+6r(1-r\tau).
+\end{align*}
+In the first case $\tau>3$, and in the second $r\tau<1$.
+These give the desired comparison.
+
+Subtract $P(t)$ inside the transform and add back its continuation
+\[
+   \frac1{B\pi}\left(\frac1{(s-1)^2}
+                   -\frac{\log16+A}{s-1}\right).
+\]
+Both the integral of the remainder and this expression are positive
+for $0<s<1$. This continuation agrees with the contour formula by
+analyticity on the positive real axis. At zero the slope $2\pi t$
+in each of \eqref{laurent} gives $8\pi$ after multiplication by
+$4\sin^2(\pi s)$. For the difference the constant $7/3$ gives
+the stated linear term. Terms exponentially small at infinity have
+analytic Laplace transforms near zero.
+\end{proof}
+\section{Physical signs}\label{phys}
+
+Let $F_-=f$, $F_+=k$ be the Fourier transforms of the $G_\sigma$,
+respectively. They are their inverse transforms too. The transform
+of the Gaussian replaces $z$ by $w=-1/z$ with prefactor $z^{-8}$.
+After including the differential, the three kernels are
+\[
+ A_\sigma(w)=w^6\psi_\sigma(-1/w-2),\qquad
+ B_\sigma(w)=w^6\psi_\sigma(-1/w+2),\qquad C_\sigma(w)
+\]
+with initial endpoints $-1/2,1/2,i\infty$ respectively. Hence
+\begin{equation}\label{ab}
+ A_\sigma+B_\sigma=2C_\sigma,\qquad
+ A_\sigma(w-1)=\sigma B_\sigma(w).
+\end{equation}
+The second identity follows by using $z=2-1/w$ in \eqref{laws},
+since $Vz=-1/(w-1)-2$. Vertical approaches at the two finite endpoints
+are legitimate. Under inversion they differ from vertical approaches
+at $\pm2$ by horizontal errors of order the square of the height.
+Thus \eqref{cusp} still applies and the short connecting integrals
+vanish.
+
+For the growth at $i\infty$, write $q=e^{\pi i w}$. The first
+identity of \eqref{laws} gives
+\[
+ B_\sigma=C_\sigma-2\pi i w^6\Phi_\sigma(-1/w).
+\]
+Using $a,b,c$ now at $w$,
+\begin{align*}
+ -w^6\Phi_-(-1/w)&=\frac{b+c}{bca^2}
+       =\frac{1}{128q^2}+\frac14+O(q^2),\\
+ -w^6\Phi_+(-1/w)&=\frac{2}{a^3}+\frac{1}{3abc}
+       =\frac{1}{2048q^3}+\frac{23}{1536q}+O(q).
+\end{align*}
+Define $K_-(t)=iB_-(1/2+it)$ and
+$K_+(t)=-B_+(1/2+it)$. Thus as $t\to\infty$,
+\begin{align}
+ K_-(t)&=\frac{\pi}{64}e^{2\pi t}-\frac{\pi}{2}+O(e^{-\pi t}),\nonumber\\
+ K_+(t)&=\frac{\pi}{1024}e^{3\pi t}-\frac{23\pi}{768}e^{\pi t}
+                  +O(e^{-\pi t}).
+ \label{heads}
+\end{align}
+Move the common endpoint to $i\infty$ where the integrals converge.
+By \eqref{ab} the remaining two vertical integrals give
+\begin{align}
+ f(\sqrt{s})&=-2\sin(\pi s/2)
+          \int_0^\infty K_-(t)e^{-\pi st}\,dt &&(s>2),\nonumber\\
+ k(\sqrt{s})&=\phantom{-}2\cos(\pi s/2)
+          \int_0^\infty K_+(t)e^{-\pi st}\,dt &&(s>3).
+ \label{physical}
+\end{align}
+For $f$, the polar part of the integral is
+$1/(64(s-2))-1/(2s)$ by \eqref{heads}, giving $f(0)=\pi/2$
+and $f(\sqrt2)=\pi/64$. Likewise $k(1)=23\pi/768$ and
+$k(\sqrt3)=\pi/1024$.
+
+\begin{lemma}
+Both $K_-$ and $K_+$ are strictly positive on $0<t<\infty$.
+\end{lemma}
+\begin{proof}
+For $w=1/2+it$, put $w'=-1/(2-1/w)=-1/2+i/(4t)$, so
+$B_\sigma(w)=(2it)^6 C_\sigma(w')$. At $w'$ we have
+\[
+ b=U-iV,\qquad c=U+iV,\qquad a=-2iV,
+ \qquad \alpha=\arg(U+iV)\in(0,\pi).
+\]
+Indeed $b,c$ are complex conjugates. The sign $V>0$ follows from
+nonvanishing of $a$ and the leading term at high imaginary argument.
+The branch of $\log(c/b)$ equals $2i\alpha$ by continuity from
+that cusp. Substitution gives
+\begin{align*}
+ K_- &=64t^6\,\frac{V-U\alpha}{V^2(U^2+V^2)},\\
+ K_+ &=\frac{32}{3}t^6\,
+       \frac{(3U^2+V^2)\alpha-3UV}{V^3(U^2+V^2)}.
+\end{align*}
+When $U\le0$ both numerators are positive. Otherwise set $r=V/U$.
+Then $r>\arctan r=\alpha$ and $(3+r^2)\arctan r-3r>0$.
+The latter function vanishes at zero and has derivative
+$2r(\arctan r-r/(1+r^2))>0$.
+\end{proof}
+This proves Theorem~\ref{fourier}.
+\section{Equality and detection of a defect}\label{detection}
+
+For the equality and stability conclusions we use the following
+earlier results. A \emph{reference} means one of the isometric
+copies of the periodic equality patterns listed in
+\cite[Theorem 4]{mod}. All have minimum separation two. Let
+$\mu$ denote the counting measure of a packing $Y$.
+\begin{itemize}
+\item By \cite[Section 2]{vis} there is a radial Schwartz function
+$J$ with $J(0)=0$, nonnegative at distances at least two with
+zeros there exactly at even squared distances.
+Its transform vanishes at every nonnegative integral squared radius.
+\item The proof of \cite[Theorem 4]{mod} shows that if all squared
+distances are even and $f*\mu=\pi/2$, the packing is a reference,
+without assuming periodicity. Every reference has connected contact
+graph by \cite[Section 5, finite identities]{mod}.
+\end{itemize}
+
+Suppose first $Y$ is periodic and satisfies Proposition~\ref{global}
+with nonpositive off-diagonal entries and $\dens(Y)=1/16$. The
+mean sum of $k$ over all neighbors including self is at most
+$f(0)$ by the same positive semidefinite comparison on balls,
+then dividing by the count and taking the limit. The limit gives
+the periodic average by rapid decay. For a period lattice $P$,
+representatives $Y_0$ and $N_0=\#Y_0$, this says
+\[
+ \frac{1}{N_0\cov P}\sum_{\xi\in P^*}
+   h(\xi)\left|\sum_{x\in Y_0} e^{2\pi i x\cdot\xi}\right|^2
+       \le \pi/2
+\]
+by Poisson summation. The term at zero gives $\pi/2$ already.
+Hence all nonzero frequencies with nonzero amplitude have squared
+norms $2,3,\dots$. Therefore $J*\mu=0$ and $f*\mu=\pi/2$.
+Evaluating the former at the centers gives even squared distances
+throughout. Thus $Y$ is a reference. Since $f(2)=0$ and $k(2)>0$,
+marks agree on every contact. Connectedness finishes the proof of
+Theorem~\ref{simple}.
+
+\subsection{Two square roots}
+
+Normalize $F=f/f(0)$, $K=k/f(0)$ and $D=F-K$.
+There are a real even Schwartz function $r$ and a vector of real
+odd Schwartz functions $S=(S_1,\ldots,S_{16})$ with
+\[
+ K=\widetilde r*r,\qquad
+ D=\sum_{j=1}^{16}\widetilde S_j*S_j,\qquad
+ \widehat r(0)=4,
+\]
+where $\widetilde A(x)=A(-x)$.
+For $s=|\xi|^2$ take the positive square roots of $h/f(0)$ and
+$(g-h)/f(0)$ up to $s=2$, and thereafter change sign at each
+successive integer. The first is $\widehat r$.
+For the second multiply by $i\xi_j/\sqrt{s}$ to obtain
+$\widehat S_j$. This extends smoothly through zero by Lemma~\ref{pos}.
+
+To see smoothness at the positive zeros and rapid decay, on $s>1$
+the signed roots have the form $-2\sin(\pi s)\sqrt{L(s)}$, where
+$L$ is the Laplace transform in \eqref{sin2} with a positive
+kernel, scaled by $1/f(0)$. That kernel is flat at zero by
+\eqref{cusp}. Thus $L$ decays faster than any power.
+All ratios $|L^{(j)}|/L$ are bounded for $s\ge2$ since they are
+expectations of $(\pi t)^j$ under the normalized positive integrand,
+decreasing in $s$ by nonnegative covariance of increasing functions.
+This gives rapid decay with all derivatives for both roots.
+In particular $\widehat r$ has only simple zeros as a function
+of $s$, at $2,3,\ldots$.
+
+\begin{lemma}\label{detect}
+With $\nu=\mu-dx/16$, put $u=r*\nu$.
+Then $u=0$ identically if and only if $Y$ is a reference.
+\end{lemma}
+\begin{proof}
+Suppose $u=0$. Locally in frequency space, $\widehat J$ and
+$\widehat f$ are smooth multiples of $\widehat r$. This follows
+by division at each simple zero, since the functions are radial
+and both numerators vanish there. Hence both annihilate
+$\widehat\nu$ as distributions, by testing on compactly supported
+smooth functions. This argument works even if $\widehat\mu$ is
+not a measure. We obtain $J*\mu=0$ and $f*\mu=\pi/2$, and proceed
+as above. Conversely the nonconstant visible frequencies of a
+reference lie on the zero spheres by Poisson summation. Thus $u=0$
+and also $S*\mu=0$ on every reference.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{theta}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/20.5}{Section 20.5, Infinite Products}
+and \href{https://dlmf.nist.gov/20.7}{Section 20.7, Identities}.
+\bibitem{mod}
+JUrban/sp2, \href{https://github.com/JUrban/sp2/blob/research/solo16/followup/solo16/modular.pdf}{A modular Fourier bound for sphere packing in dimension 16 with forbidden distances},
+\code{followup/solo16/modular.pdf}. Research draft.
+\bibitem{vis}
+JUrban/sp2, \href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/visible/visible.pdf}{Intervals of visible frequencies},
+\code{followup/general16/visible/visible.pdf}. Research draft.
+\end{thebibliography}
+\end{document}

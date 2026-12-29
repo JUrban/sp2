@@ -13,3 +13,7 @@ The estimates use the local volume identity and low-frequency estimates of [the 
 ## Reproduce the normalization check
 
 Run `python card.py` here with the numerical environment of [theta_check.py](../../../solo16/theta_check.py). [Sample output](card.log) checks both directions of the radial Fourier transform with the rescaling $D(x)=\widehat C(x/\sqrt2)/16$. The differences were below $10^{-15}$. The proof uses no numerical tests.
+## Further results
+
+* [Interpolation of values and first derivatives](jet/README.md) characterizes exactly the rapidly decreasing data on any reference obtained from functions with zero sums on all references through spherical Fourier zeros. This solves the first-order conditions for a proposed matching inequality.
+* [Local contraction](bend/README.md) proves the second variation bound for a different sufficient condition. It gives the sign on small translations and more generally for arbitrary tests whose supports undergo small movements. Neither result proves the sign for all relative positions.

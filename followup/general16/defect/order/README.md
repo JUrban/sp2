@@ -2,7 +2,7 @@
 
 [Five-page paper](order.pdf) · [TeX](order.tex) · [Initial plan](plan.md)
 
-Order the vectors in any list of radius-two vectors in $\mathbb R^{16}$. In each column of the Gram matrix find the first nonintegral entry. There are at most **64 different rows** containing such entries, with at most **45** containing first entries in $(-2,-1.8]$. Theorem 1 works in arbitrary dimension on rectangular arrays of inner products. Proposition 2 gives a weaker bound with explicit tolerances.
+Order the vectors in any list of radius-two vectors in $\mathbb R^{16}$. In each column of the Gram matrix find the first nonintegral entry. There are at most **64 different rows** containing such entries, with at most **45** containing first entries in $(-2,-1.8]$. Theorem 1 works in arbitrary dimension on rectangular arrays of inner products. Proposition 2 gives a weaker bound with explicit tolerances. The [rightmost pivot proof](../pivots/README.md) now gives the same row limits with explicit tolerances.
 
 Theorem 5 turns the bound into inequalities on triples of contacts with a spacing assumption on products. The key is to choose the order by height and use an extra cap for selecting first entries. One cost counts scores that collide at the same row. The second counts competitors for the same column. Distinguishing those events matters.
 

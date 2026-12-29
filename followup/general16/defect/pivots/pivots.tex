@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Robust bounds for first exceptional inner products},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ORDERED PRODUCTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\fr}[1]{\dist(#1,\Z)}
+\newcommand{\err}{\epsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+{\Large\bfseries\color{ink}Robust bounds for first exceptional inner products\par}
+\medskip
+{\sffamily\color{leaf}Rightmost pivots, integer indices and a sharp exponent\par}
+\bigskip
+
+Consider any rectangular array of inner products of vectors of norm at most
+two in $\R^{16}$. In each column find the first entry more than $\err$
+from the integers. Retain that entry only if its distance is at least
+$\eta$. For $0<\eta\le1/2$ and
+\[
+  0\le \err\le 0.0095(2\eta)^{65/49}
+\]
+at most \textbf{64 rows} can contain retained entries. Even when
+$\eta=1/10$ one may take $\err=0.0011$. This gives the same row
+bound as the exact integrality test in \cite{order}, with a power
+law in the size of the first deviation. We show that the exponent
+cannot be decreased for general lists of norm-bounded vectors.
+No assumptions on the entries following the first exception are needed.
+
+\section{The general statement}
+
+All arrays are over $\R$. We write $[z]=\dist(z,\Z)$ for distance
+to the integers. Let $q\ge2$ and $N,d\ge1$ be integers, $L\ge1$,
+$0<\eta\le1/q$. We use the constants
+\[
+ p=\frac{N}{N-d},\qquad M=\max\{d+1,N/\sqrt{N-d}\},
+ \qquad N>2d+d\log_q L .
+\]
+\begin{theorem}\label{main}
+Let $x_1,\ldots,x_m$ and $y_1,\ldots,y_m$ be vectors in $\R^d$
+of norms at most $a,b$ respectively, with $ab=L$. Assume
+\begin{equation}\label{rule}
+ [x_i\cdot y_j]\le\err\quad(i<j),\qquad
+ [k x_i\cdot y_i]\ge\eta\quad(1\le k<q,\ k\in\Z).
+\end{equation}
+Suppose $K>0$ satisfies
+\begin{equation}\label{simple}
+ (L+\sqrt d\,K)^d<q^{N-2d},\qquad e\,M q^2 K\le1.
+\end{equation}
+If $\err\le K(q\eta)^p$ then $m<N$.
+
+More generally, include $j$ auxiliary rows and $j$ auxiliary columns
+of inner products, respecting the same norm bounds. Suppose all entries
+in those rows or columns are within $\err$ of integers and the
+$j$ by $j$ intersection is nonsingular after rounding to these integers.
+Then $m+2j<N$.
+
+Both conclusions hold if we keep the first inequality in \eqref{simple}
+and replace the second by the finite test
+\begin{equation}\label{finite}
+ (L+\sqrt d\,K)^d (1+s/d)^d
+ \left(\frac{q^2(d+s) K}{\sqrt s}\right)^s < q^{N-2d}
+ \qquad (s=1,\ldots,N-d).
+\end{equation}
+\end{theorem}
+\section{Two minors from a partial integer matrix}
+
+Arrange the auxiliary rows first and the auxiliary columns last. The
+middle labels $1,\ldots,m$ refer only to the ordinary rows and columns.
+Round to integers in all auxiliary entries and in the strict upper
+triangle of the ordinary square, leaving all other entries unchanged.
+Write $A$ for the resulting matrix and $\beta_i=A_{ii}$ for the
+ordinary diagonal entries. The following lemma does not use small
+error or low rank.
+
+\begin{lemma}\label{minors}
+Assume $[k\beta_i]\ge\eta$ for $1\le k<q$ and the auxiliary
+intersection in $A$ is nonsingular. There exist integers
+$r\ge j$ and $\ell\ge0$ with $r+\ell\le m+j$ such that $A$ has
+minors of orders $r$ and $r+\ell$ with respective absolute values
+at least
+\[
+ q^{m+2j-2r-\ell}
+ \qquad\text{and}\qquad
+ q^{m+2j-2r-\ell}\eta^\ell .
+\]
+An empty determinant has value one.
+\end{lemma}
+
+\begin{proof}
+Reduce the rows successively by earlier pivot rows. The pivot of a
+reduced row is its rightmost nonzero entry, when this is in the part
+of the row used for pivoting. First reduce the auxiliary rows using
+just the last $j$ columns, recording all $j$ pivots.
+
+At ordinary row $i$, use the suffix consisting of columns strictly
+after $i$, including the auxiliary columns. Earlier pivots in this
+suffix are called active. Clear their columns in decreasing order
+by subtracting multiples of the corresponding reduced rows. All row
+operations act on the whole row. If the reduced suffix is nonzero,
+record its rightmost nonzero entry as a new pivot. Otherwise record
+no pivot. The pivot columns are distinct. Every reduced pivot row
+vanishes to the right of its pivot, and a row without a pivot vanishes
+on its entire suffix.
+
+Let $r$ be the final number of pivots and $\Delta$ the product of their
+absolute values. This is the absolute determinant on the pivot rows
+and columns. Indeed only earlier pivot rows were subtracted, and sorting
+the reduced rows by pivot column gives a triangular matrix.
+
+\medskip
+\noindent\textit{Track a lattice of integer coordinates.}
+At each stage restrict the original rows already processed to the
+current suffix. They have integer entries there. The reduced rows
+with active pivots form a real basis of their span, by triangularity
+and vanishing of every other reduced row on this suffix. Consequently
+projection to the set $S$ of active pivot columns is an isomorphism
+on this span. The original rows projected to $S$ generate a full
+rank lattice in $\Z^S$. Track its index $D$ in $\Z^S$, initially
+one before processing any rows.
+Use the entire column set while processing auxiliary rows. Before
+ordinary row $i$, discard column $i$. If it is outside $S$ nothing
+changes in the coordinate lattice. If it is in $S$, the new lattice
+is the coordinate projection of the old one. Its index cannot increase,
+by surjectivity of the induced map of quotient groups.
+
+On adding a pivot with value $\lambda$, index $D$ is multiplied by
+$|\lambda|$. To see this, take a basis of the previous coordinate
+lattice and extend each basis vector by the new pivot coordinate,
+which is determined linearly on the old span. Adjoin the new row
+to form a basis of the enlarged lattice. Subtracting the unique
+linear combination clearing the old coordinates leaves last entry
+$\lambda$, so the determinant has the stated factor.
+On adding a row without a pivot, $D$ is divided by a positive integer
+$k_i$, the order of its coordinate vector modulo the previous lattice.
+As the final index is at least one,
+\begin{equation}\label{charge}
+ \Delta\ge \prod_{\text{rows without a pivot}} k_i .
+\end{equation}
+
+\medskip
+\noindent\textit{Recover diagonal entries.}
+Call an ordinary step regular if neither the row nor the discarded
+column is a pivot. There are at least $m-2(r-j)$ regular steps.
+Split them into $\ell$ steps with $k_i<q$ and $g$ with $k_i\ge q$.
+The pivot minor is at least $q^g$ by \eqref{charge}.
+
+At a regular step the discarded coordinate $i$ was a real linear
+function $\phi$ of the active coordinates on the previous span,
+integer-valued on the previous coordinate lattice. Let $z$ be the
+new row in the active coordinates before elimination. Since $k_i z$
+belongs to that lattice, $k_i\phi(z)\in\Z$. The same pivot rows that
+clear $z$ therefore leave diagonal entry $\beta_i-\phi(z)$.
+For $k_i<q$ this has absolute value at least $\eta/k_i$.
+
+Add the $\ell$ such rows and their diagonal columns to the pivot minor.
+None of these columns can be used as pivots later, since the suffix
+has passed them. All the previous row operations still take place
+within this minor, since only pivot rows were subtracted. Each new
+row vanishes strictly to the right of its diagonal. Sorting by these
+and the original pivots proves that the enlarged determinant has
+absolute value at least
+\[
+  \Delta\prod_{\substack{\text{regular }i\\ k_i<q}}
+       \frac{\eta}{k_i}\ \ge\ q^g\eta^\ell .
+\]
+This concludes the proof since $g\ge m+2j-2r-\ell$.
+\end{proof}
+\section{How far can a determinant grow?}
+
+\begin{lemma}\label{upper}
+Under the norm and error hypotheses of Theorem~\ref{main} every
+minor of $A$ of order $n>0$ has absolute value at most
+\begin{equation}\label{upperbound}
+ B(n)=
+ \left(\frac{n}{h}(L+\sqrt h\,\err)\right)^h
+ \left(\frac{n\err}{\sqrt{n-h}}\right)^{n-h},
+ \qquad h=\min(n,d),
+\end{equation}
+where the last factor is one for $n=h$. Put $B(0)=1$.
+\end{lemma}
+\begin{proof}
+Before rounding the submatrix is $XY^{\mathsf T}$ with rows of
+$X,Y$ of norms at most $a,b$ respectively. Apply orthogonal
+transformations on both sides to diagonalize it with its singular
+values in the first $h$ positions. Their sum is bounded by the
+product of the Frobenius norms of $X,Y$, at most $nL$, by
+Cauchy--Schwarz on the transformed factors. The rounding error has
+Frobenius norm at most $n\err$ before and after the transformations.
+The sum of the first $h$ row norms is therefore at most
+$nL+\sqrt h\,n\err$, and the sum of squares of the remaining row
+norms is at most $(n\err)^2$. Apply the arithmetic--geometric mean
+inequality to the two groups separately in Hadamard's inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First, \eqref{simple} implies \eqref{finite}. For $1\le s\le N-d$,
+\[
+ (1+s/d)^{d/s}\le e,\qquad
+ (d+s)/\sqrt s\le M,
+\]
+the latter by taking the larger endpoint value of $d/t+t$ on the
+interval for $t=\sqrt s$.
+
+Suppose $m+2j\ge N$. We can assume $m+j\le N$ while keeping
+$m+2j\ge N$. If $j<N/2$ retain only $N-2j$ ordinary indices.
+Otherwise use no ordinary rows and columns and retain a nonsingular
+minor of the rounded auxiliary intersection of order $\lceil N/2\rceil$.
+The two lemmata give
+\begin{equation}\label{two}
+ q^{N-2r-\ell}\le B(r),\qquad
+ q^{N-2r-\ell}\eta^\ell\le B(r+\ell).
+\end{equation}
+
+Write $s=r+\ell-d$. We claim $s>0$ and $\ell\le ps$. This is
+immediate for $r>d$. For $r\le d$ use
+\[
+ q^{N-2r-\ell}\le (L+\sqrt d\, K)^r\le q^{(N-2d)r/d}
+\]
+with strict last inequality for $r>0$. Thus $\ell\ge N(1-r/d)$,
+strictly if $r>0$. In particular $s>0$, and multiplying the
+inequality by $d$ and rearranging gives $\ell\le ps$.
+
+In the second comparison in \eqref{two} we now have
+\[
+ q^{N-2r-\ell}\eta^\ell
+   =q^{N-2d-2s}(q\eta)^\ell
+   \ge q^{N-2d-2s}(q\eta)^{ps}.
+\]
+At the same time \eqref{upperbound} and the hypothesis on $\err$
+give
+\[
+ B(d+s)\le (L+\sqrt d\,K)^d
+  (1+s/d)^d\left(\frac{(d+s)K}{\sqrt s}\right)^s (q\eta)^{ps}.
+\]
+These two bounds contradict \eqref{finite}, since $s\le N-d$.
+\end{proof}
+\newpage
+\section{Sharpness of the power of the deviation}
+
+There is a matching construction at the level of powers of $\eta$.
+It uses only upper entries close to zero. It works also when
+$N/d$ is not an integer.
+
+\begin{prop}\label{construct}
+Given integers $N>d\ge1$ and $0<\err<1$, there exist lists of $N$
+vectors each, of norms at most one in $\R^d$, for which
+\[
+ |x_i\cdot y_j|\le\err\quad(i<j),\qquad
+ x_i\cdot y_i = \eta = \err\sqrt{\err^{-2d/N}-1}.
+\]
+\end{prop}
+\begin{proof}
+Put $H=\err^{-2}$ and $T=\sqrt{H^{d/N}-1}$. We first produce
+rank-one updates
+\[
+ I=A_0,\qquad A_i=A_{i-1}+v_iv_i^{\mathsf T}\quad(1\le i\le N),
+ \qquad A_N=HI ,
+\]
+each multiplying the determinant by $1+T^2$. Prescribe the
+eigenvalues of $A_i$ in decreasing order as
+\[
+ H^{\min(1,\max(0,id/N-k+1))},\qquad 1\le k\le d.
+\]
+The exponents sum to $id/N$. At each step either just one eigenvalue
+grows, for which a rank-one update suffices, or two entries $(a,1)$
+must change to $(H,c)$ with $1<c<a<H$. In the latter case use a
+vector supported in those two eigendirections with squared coordinates
+\[
+  \frac{(H-a)(a-c)}{a-1},\qquad
+  \frac{(H-1)(c-1)}{a-1}.
+\]
+The new trace and determinant on that plane are $H+c$ and $Hc$.
+This gives all updates, working in an eigenbasis at each step.
+
+By the determinant identity for a rank-one update,
+$v_i^{\mathsf T}A_{i-1}^{-1}v_i=T^2$. Now take
+\[
+ x_i=\err v_i,\qquad y_i=A_{i-1}^{-1}v_i/T .
+\]
+The first vector has norm at most one because $v_iv_i^{\mathsf T}
+\preceq HI$. The required diagonal follows immediately. Moreover
+\[
+ 1=y_i^{\mathsf T}A_{i-1}y_i
+    = |y_i|^2+\err^{-2}\sum_{h<i} (x_h\cdot y_i)^2.
+\]
+This gives all remaining bounds.
+\end{proof}
+
+For fixed $q$ and sufficiently small $\err$, we have $\eta\le1/q$
+and $[k\eta]\ge\eta$ for $1\le k<q$. Also
+$\eta\sim\err^{(N-d)/N}$. Thus no positive constant times
+$\eta^{p'}$ with $p'<N/(N-d)$ in place of $K(q\eta)^p$ can
+exclude length $N$ in Theorem~\ref{main}. This holds for any $a,b$
+with $ab\ge1$, by rescaling the two lists inversely.
+The construction uses arbitrary norm-bounded lists. For actual
+contacts in a packing there are extra length and separation conditions.
+\section{Weighted counts and deletion}
+
+Here are some choices for $d=16$ and $L=4$. For each $q$ we take
+the smallest admissible $N$, so the number of rows allowed is $N-1$
+before any auxiliary rows. All constants pass the finite test. For
+instance, writing $K=k/10^6$, square both sides of \eqref{finite}
+and clear $s^s$ and the remaining denominators. The short script
+\code{constants.py} checks these integer comparisons.
+\[
+\begin{array}{c|rrrrrrrr}
+ q&2&3&4&5&6&7&8&16\\ \midrule
+ N-1&64&52&48&45&44&43&42&40\\
+ 10^6K&9500&5000&3500&1200&1450&1090&670&280
+\end{array}
+\]
+
+In a rectangular array as in the introduction, order the rows
+arbitrarily. For $q=2$ take the first entry in each column with
+$[x\cdot y]>\err$, retaining it only when $[x\cdot y]\ge\eta$.
+For general $q$ require in addition that all multiples in
+\eqref{rule} pass. Select one retained entry per row containing one,
+reading the rows in order. With those rows and the corresponding
+columns, \eqref{rule} holds. This proves the assertion in the introduction.
+For $q=5$ we can use the 45-row bound if we retain only entries in
+$[-2+\eta,-1.8]$, $0<\eta\le1/5$, taking
+$\err\le0.0012(5\eta)^{46/30}$. Indeed all four multiples of such
+an entry are at distance at least $\eta$ from the integers.
+
+\begin{cor}\label{weighted}
+Let $W$ denote the entries with $[x\cdot y]>\err$, and let $S$
+be any subset of $W$ satisfying the diagonal condition in \eqref{rule}.
+Use the constants of Theorem~\ref{main}. Give the rows arbitrary
+positive weights $\mu_x$ and put $b_y=\sum_{x\colon (x,y)\in W}\mu_x$.
+Then
+\[
+  \sum_x \max_{y\colon (x,y)\in S} \frac{\mu_x}{b_y}
+       \le N-1 ,
+\]
+where an empty maximum is zero. In particular any matching in $S$
+has size at most $\sqrt{(N-1)|W|}$.
+\end{cor}
+\begin{proof}
+Choose a maximizing column for each eligible row. Give each row
+an independent exponential time of rate $\mu_x$, and process rows
+in increasing order of time. Its probability of being first in $W$
+in its chosen column is $\mu_x/b_y$, by integrating the density
+$\mu_x\exp(-b_y t)$ from zero to infinity. Count the expected
+number of successful rows. For the matching assertion use unit
+weights and Cauchy--Schwarz, since the sum of $b_y$ over distinct
+columns is at most $|W|$.
+\end{proof}
+
+For a symmetric Gram array with integral diagonal, take a maximal
+matching of unordered exceptional pairs in the symmetric set $S$.
+Using both directions gives a matching as in Corollary~\ref{weighted}.
+Deleting its endpoints leaves no pair in $S$, so at most
+$\sqrt{(N-1)|W|}$ vertices need be deleted, counting $W$ as
+ordered. This uses no separation condition.
+\begin{thebibliography}{1}
+\bibitem{order}
+\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/defect/order/order.pdf}{First nonintegral products in an ordered Gram matrix}.
+Research draft, 29 December 2026, adjacent directory \code{order}.
+\end{thebibliography}
+\end{document}

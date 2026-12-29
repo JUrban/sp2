@@ -2,7 +2,7 @@
 
 [Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
 
-**[A sharp bound on all 2048 parities with four-step periods](paired/paired.pdf)** · [Hypotheses and checks](paired/README.md). Arbitrary occupation allows at most 1,048,576 of 134,217,728 sites. Equality forces all 31 translations by twice an affine word in integer coordinates, and all squared distances even in unit ball coordinates. The scalar Fourier bound on this group leaves a strict gap.
+**[A sharp bound on all 2048 parities with four-step periods](paired/paired.pdf)** · [Hypotheses and checks](paired/README.md). Arbitrary occupation allows at most 1,048,576 of 134,217,728 sites. Equality forces all 31 translations by twice an affine word in integer coordinates, and all squared distances even in unit ball coordinates. The scalar Fourier bound on this group leaves a strict gap. The proof now permits the doubled cell with periods $4D_{16}$, recovering the original periods at equality.
 
 **[A sharp result on 1152 parity classes and a contact test on all 2048](flow/faces/README.md)** uses the signed subsets of the earlier argument and two new orientations. It needs no period assumption.
 

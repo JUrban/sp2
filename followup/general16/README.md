@@ -6,7 +6,7 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
 
-**[A sharp bound on all 2048 parities with four-step periods](sparsegrid/paired/paired.pdf)** · [Hypotheses and checks](sparsegrid/paired/README.md). Arbitrary occupation allows at most 1,048,576 of 134,217,728 sites. Equality forces all 31 translations by twice an affine word in integer coordinates, and all squared distances even in unit ball coordinates. The scalar Fourier bound on this group leaves a strict gap.
+**[A sharp bound on all 2048 parities with four-step periods](sparsegrid/paired/paired.pdf)** · [Hypotheses and checks](sparsegrid/paired/README.md). Arbitrary occupation allows at most 1,048,576 of 134,217,728 sites. Equality forces all 31 translations by twice an affine word in integer coordinates, and all squared distances even in unit ball coordinates. The scalar Fourier bound on this group leaves a strict gap. The proof now permits the doubled cell with periods $4D_{16}$, recovering the original periods at equality.
 
 **[A contact test on all 2048 parity words](sparsegrid/flow/faces/faces.pdf)** · [Hypotheses and checks](sparsegrid/flow/faces/README.md). With no periods required, this proves a sharp bound for arbitrary occupation over 1152 parity words. With all 2048 allowed, any excess in density is bounded by the abundance of certain contacts.
 

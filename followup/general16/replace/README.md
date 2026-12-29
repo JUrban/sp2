@@ -12,6 +12,8 @@ In the terminology of [Fejes Tóth, Kuperberg and Kuperberg](https://arxiv.org/a
 
 [Arbitrarily many changes](edge/README.md) require at least 100.35 touching pairs of deleted balls per genuine insertion. This yields the sharp bound when the deleted sites have at most 200.7 deleted neighbors on average. A variant allows displacement of the retained sites by 0.001 with a maximum degree of 200 among the missing sites.
 
+[Matching two close orientations](match/README.md) removes the cardinality limit when the reference is Barnes–Wall and each insertion lies sufficiently close to it or to a second copy, with an arbitrary translation and a sufficiently small relative rotation. The loss is strict for every nontrivial finite change. [Confinement](hull/README.md) applies to arbitrary insertions without giving the full count.
+
 ## Reproduction
 
 Run in this directory with Python 3.10 or later and assertions enabled. Both [coefficient files](data.txt) and [projection intervals](moments.txt) are read as integers. The first four programs need only the standard library.

@@ -1,0 +1,982 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Signed interpolation across an even lattice in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CHANGING ORIENTATION}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\eps}{\epsilon}
+\newcommand{\vv}{\mathsf T}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\E}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\El}{\mathfrak E}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\gG}{\mathfrak g}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\err}{O(\sqrt\eps\,\El)}
+\newcommand{\cc}{\mathscr C}
+\newcommand{\DF}{\mathfrak a}
+\newcommand{\nm}[1]{\left\|#1\right\|_2}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\color{leaf}\sffamily\bfseries RESEARCH DRAFT\quad / \quad SIGNED ENERGY}\par
+\vspace{6pt}
+{\LARGE\bfseries\color{ink}Signed interpolation across an even lattice in dimension sixteen\par}
+\vspace{6pt}
+\section{The inequality}
+
+Fix a Barnes--Wall lattice $X$ of minimum distance two. In the
+coordinates used below $M$ is $D_{16}^+$ or $E_8\oplus E_8$,
+and $X\subset M$. The lattice $X$ has covolume sixteen.
+Use the radial Schwartz function $C$ of \cite[Proposition 3]{card}.
+For a finite real linear combination of point masses put
+\[
+ Q(\mu)=\iint C(z-w)\,d\mu(z)d\mu(w)
+                  -\sum_{x\in X}|(C*\mu)(x)|^2 .
+\]
+This sign test has a direct application to sphere packing.
+At mutual distances at least two the first term for unit weights
+is at most the number $N$ of points. The samples in the second
+term sum to $N$. Thus $Q\ge0$ requires at least $N$ positive samples
+by Cauchy--Schwarz. Each is at distance strictly below two from
+some point. If this holds for all finite packings, counting in
+large balls gives upper number density $1/16$.
+
+\begin{theorem}\label{main}
+There is an $\eps_0>0$ with the following property.
+Let $Y$ be any finite subset of $M\setminus X$, and move each $y\in Y$
+to $y+d_y$ with $|d_y|\le\eps_0$. Suppose the moved sites have
+mutual distances at least two. Then
+\[
+        Q\left(\sum_{y\in Y} f_y\delta_{y+d_y}\right)>0
+\]
+for every real weight vector $f\ne0$.
+\end{theorem}
+
+The earlier result \cite{phase} allows labels in any one
+translate of $X$ in $X^*$. Here as many as fifteen different
+cosets of $X$ in $M$ may be used together. In particular a
+different lattice orientation is possible. The movements can
+depend on the site and on the weights. Our tolerance is existential.
+The exclusion of shared labels matters in the argument. We do
+not settle the sign for all choices in $M$, for arbitrary relative
+orientations or for arbitrary finite packings.
+
+\paragraph{Example.}
+Index sixteen coordinates by $\F_2^4$. Take $X$ to be the
+integer lifts of the extended Hamming code (even weight and
+zero sum of the indices of the ones), and those lifts plus
+$h_{16}$. Transpose the indices $0,a$, $a\ne0$, obtaining
+a different lattice. Its integer layer has index sums in
+$\{0,a\}$. Translate by an even-sum integer vector of index
+sum outside that pair. The resulting packing is disjoint from
+$X$, is contained in $D_{16}^+$, and meets two different
+cosets of $X$. To see both sums occur, use the zero word
+and an affine plane through zero avoiding $a$ before the
+transposition. Arbitrary finite subsets qualify in Theorem~\ref{main}.
+
+\newpage
+\section{The graph at the original positions}
+
+Take $0<\eps\le\eps_0$ as displacement bound and reduce
+$\eps_0$ finitely often. We can suppose $Y=\supp f$.
+Then $Y$ itself has separation at least two, since $M$ is
+even. Call a vector of squared length two a root. Two sites in
+$M$ at this distance will be called neighbors. A contact has
+length two. Write $h_n=(1/2,\ldots,1/2)$ and $D_n$ for the
+even-sum integers. Thus $D_n^+=D_n\cup(h_n+D_n)$ and
+$E_8=D_8^+$. There are 480 roots in $M$.
+
+Call any periodic packing $B\subset M$ of separation two
+and density $1/16$ a reference. Here and below density counts
+centers. We recall these facts from \cite[Sections 3 and 4]{mod}.
+Every site in $M\setminus B$ has 32 neighbors in $B$ forming
+a frame, meaning the opposite pairs on sixteen orthogonal axes.
+Indeed the maximum of 32 follows by the Gram matrix bound for
+nonacute sets, with this equality case. Counting incidences over
+a period forces the maximum at each vacancy. Opposites give
+periods twice every root, and $2M$ consists of periods as
+proved there. Every periodic motion preserving all contacts to
+first order is constant.
+
+In particular $X$ is a reference. A field on any subset of $M$
+is extended by zero. Define
+\[
+ (K w)(z)=w_z+\tfrac1{32}\sum_{p\ \mathrm{root}}w_{z+p},
+ \qquad T w=(K w)|_X,\qquad A_w=\nm w^2-\nm{Tw}^2
+\]
+for scalar or vector fields $w$ supported on $Y$. Put $x\sim y$
+for an edge in the bipartite graph on $X,Y$ at root distance.
+Writing $m_x$ for the degree on the $X$ side, one has
+\begin{equation}\label{variance}
+ 32 A_w=\sum_{x\sim y}|w_y-(Tw)_x|^2
+              +\sum_{x\in X}(32-m_x)|(Tw)_x|^2 .
+\end{equation}
+Indeed each $y$ has 32 neighbors, while $m_x\le32$.
+In particular $T$ contracts. The original energy is $A_f$,
+since the samples of $C$ on $M$ are exactly the kernel of $K$.
+
+We will track the cost of incomplete stars by \eqref{variance}.
+When all nearby stars are full, extra contacts follow from a
+replacement argument. These contacts are used only when both
+endpoints are present or a corresponding difference cost is paid.
+\newpage
+\section{Exchanging one connected component}
+
+Allow an infinite separated subset of $M\setminus X$ for this
+section. A connected component $j$ of the bipartite graph in
+which all degrees are 32 will be called complete. Write $U_j$
+for its input side and $V_j\subset X$ for its other side.
+
+\begin{lemma}\label{comp}
+Both $U_j$ and $V_j$ have periods $P=2M$, and
+$B_j=(X\setminus V_j)\cup U_j$ is a reference. There are
+only finitely many possible $j$, including their locations
+modulo $P$.
+\end{lemma}
+\begin{proof}
+Fix $y\in U_j$ and take the frame of steps $\alpha$ to neighboring
+sites of $X$. Since $X$ is a lattice, $2\alpha\in X$ for each such
+step. The full star at $y+\alpha$ contains $y+2\alpha$.
+That site has the very same frame of steps to $X$, so all
+translates of $y$ by the lattice generated by the $2\alpha$ are
+in $U_j$. Only finitely many frames are possible. Intersect
+their full rank period lattices to get periods of $U_j$, hence
+also of $V_j$ by adjacency. Counting edges shows equal density.
+All root neighbors of $U_j$ in $X$ were removed, giving
+the asserted reference. Use its periods $P$ and those of $X$
+to get the claimed periods of both sides, since the sets are
+their two differences. This gives finiteness.
+\end{proof}
+
+All contacts within $U=U_j$ will be useful, including those
+outside the stars about $V=V_j$. In fact, for any $y\in U$ and
+any root $\gamma$, at $z=y+\gamma$ there are at least four
+opposite pairs from $U$. If $z\in X$ we have sixteen pairs.
+Otherwise $z$ is vacant in both $X$ and $B_j$, so
+the two frames there have equally many members in $V$ and $U$
+respectively. In the frame of roots $\alpha$ from $y$ to $V$,
+exactly four have $\alpha\cdot\gamma=1$, by integrality and
+Parseval since none is $\pm\gamma$. Then both $y+\alpha$ and
+$y+2\gamma-\alpha$ are neighbors of $z$ in $V$, using periods $P$.
+This gives eight distinct neighbors. The corresponding neighbors
+in $U$ occur in opposite pairs by the same periods.
+
+\newpage
+\section{Rigidity of the input side}
+For $u$ on $U$ use all oriented contacts $y,y+s\in U$.
+\begin{prop}\label{korn}
+There is a constant independent of the complete component such
+that every finitely supported vector field satisfies
+\[
+       \sum_{y,s}|u_{y+s}-u_y|^2
+             \ll\sum_{y,s}|s\cdot(u_{y+s}-u_y)|^2 .
+\]
+\end{prop}
+\begin{proof}
+First study exact solutions of the homogeneous equations on
+the right, with $u_{y+t}=\chi(t)u_y$ for $t\in P$ and a unitary
+character $\chi$. We allow complex values.
+By the opposite pairs on page 3 we have
+\begin{equation}\label{axis}
+       \gamma\cdot(u_{y+2\gamma}-u_y)=0
+                   \quad\text{for every root $\gamma$}.
+\end{equation}
+Indeed, for three or more orthogonal pairs, sum the four
+contact equations between two axes. The two longitudinal
+changes of opposite pairs add to zero. This forces each to
+vanish by using a third axis.
+
+In $D_{16}$ or either $E_8$, if any doubled root has
+nontrivial character, the roots with that property span the
+whole factor. To see it, reflect a selected root in any root
+with trivial doubled character. The image is still selected.
+Reflections in selected roots also preserve the span.
+The root system is irreducible since its nonorthogonality graph
+is connected. This follows at once on the signed two-coordinate
+roots, and each half-integral root of $E_8$ has nonzero product
+with some such root. Reflecting a vector in the span in a
+nonorthogonal root puts that root in the span too.
+Thus \eqref{axis} kills that whole factor of the field.
+
+If all doubled roots have trivial character, the two values on
+each opposite pair of every full star about $V$ agree. For
+two axes the contact equations with both signs show that the
+difference of their values is perpendicular to both axes.
+Comparing to every third axis shows the values agree in every
+coordinate. Connectivity gives a constant field. This deals
+also with characters of $2D_{16}^+$ trivial on $2D_{16}$.
+\newpage
+In the product case suppose the character kills the first
+component of the field as above. At $x\in V$, consider its
+neighbors from $U$ differing from it only in the first factor.
+Their velocities agree. Indeed compare two of them with the
+same neighbor along an axis of the second factor and subtract
+the two contact equations. Their second components have
+identical projections onto every such axis.
+
+Within each fixed slice of the first factor, consider the graph
+between $U,V$ using only first-factor steps. Both degrees are
+16 since the full frames split in half. Each connected
+component in this slice has all $2E_8$ periods of the first
+factor. Here are details. The slice of $X$ has density $1/16$
+by counting root neighbors there, which number 16 at every
+vacancy. It is a lattice translate and has periods $2E_8$.
+For any one component in the slice repeat the frame-translation
+argument of Lemma~\ref{comp} in eight dimensions. Exchange its
+two sides in that slice of $X$. This gives a periodic separated
+set of the same density. It has 16 neighbors at every vacancy
+by counting, since the nonacute bound in dimension eight is 16
+and there are 240 roots. This gives periods twice each root by
+antipodality. The roots generate $E_8$, proving the claim by
+taking differences of sets. The field is constant on the input
+vertices of each such component, so the nontrivial character
+on its periods forces it to vanish. Interchanging the factors
+deals with the other case.
+
+For the uniform estimate, apply Fourier series in $P$. The
+contact graph on $U$ is connected since every star is connected
+by its own edges. Away from the trivial character the result
+now follows by compactness of the finite matrices. Near it,
+write $\chi(t)=e^{i\xi\cdot t}$, $u_y=e^{i\xi\cdot y}(b+v_y)$
+with $v$ periodic of mean zero. The first-order edge map on
+$(A,v)$ is
+\[
+           s\cdot(A s+v_{y+s}-v_y),
+                   \qquad A=i b\,\xi^\vv .
+\]
+Its kernel for arbitrary $A$ consists of skew matrices and $v=0$.
+Indeed $2s\in P$ so adding the next edge equation gives
+$s^\vv A s=0$. The dyads of one full star span the symmetric
+matrices, by the two signs on every pair of axes. Then use
+the constant-field conclusion. Hence the norm of the linear
+part controls $|\xi||b|+\|v\|$ since the symmetric part of a
+rank-one matrix here has norm at least $|b||\xi|/\sqrt2$.
+The higher terms are $O(|\xi|)$ times that bound. The full
+differences satisfy the reverse estimate. Integration proves
+the proposition.
+\end{proof}
+\newpage
+\section{Assigning labels in a finite packing}
+Return to the finite graph. We describe a local rule giving each
+$y\in Y$ the label of a possible complete component $j$ through it
+or no label. The rule has a radius fixed independently of $Y$.
+Write $f^j$ for $f$ retained at sites labeled $j$, extended by
+zero on $U_j$. Denote by $E_j$ the sum of squared differences
+over all oriented contacts within $U_j$.
+\begin{lemma}\label{tag}
+With an appropriate rule,
+\[
+   \sum_{\text{unlabeled } y}|f_y|^2+\sum_j E_j(f^j)
+            \ll A_f .
+\]
+At a star incident to a labeled vertex the star is full, agrees
+with the component, and every other labeled vertex of the
+star has the same label. The rule agrees with the actual
+components in any configuration with all stars of positive
+degree full.
+\end{lemma}
+\begin{proof}
+Work modulo translations by $P$. There are finitely many
+complete components by Lemma~\ref{comp}. Connected rooted
+neighborhoods of some fixed graph radius distinguish them
+at any common root, by finiteness. Enlarge the radius by four.
+If no incomplete star is reached out to some larger fixed
+radius, the component at the root agrees at least to the
+enlarged distinguishing radius with a complete one. Otherwise
+pass to a limit of configurations agreeing on successively
+larger balls, with the same root after a period translation.
+The limiting component is complete, contradicting disagreement
+on the fixed ball. Use the resulting unique label whenever
+this test applies, and no label otherwise. The extra four steps
+ensure the consistency at stars.
+
+A bounded path to an incomplete star bounds the squared weight
+by a constant times surrounding costs in \eqref{variance},
+by telescoping to the average at that star. Summing costs has
+bounded multiplicity. For each label, differences between
+members of one full star in $U_j$ are controlled by that star's
+variance, plus the same bound on unlabeled vertices when
+values were set to zero. A star with no member carrying the
+label has zero differences. For any contact of $U_j$ choose
+a path in the complete component. There are finitely many
+types modulo $P$, so the lengths and multiplicities can be
+kept bounded. This proves the claimed estimate.
+\end{proof}
+\newpage
+\section{Paying for movements}
+Use the following fields and nonnegative numbers.
+\[
+ \begin{gathered}
+     a=T f,\quad g_y=f_y d_y,\quad b=T g,\quad
+     r=f-a,\quad r_g=g-b,\\
+     \E(b)=\tfrac12\sum_{x\in X,\ s\in X,\ |s|=2}|b_{x+s}-b_x|^2,\\
+     \Op=\sum_{j}\sum_{\substack{y,y+s\ \mathrm{labeled}\ j\\|s|=2}}
+             |f_y|^2\big(s\cdot(d_{y+s}-d_y)\big)_+,\qquad
+     \El=A_f+\Op+\E(b).
+ \end{gathered}
+\]
+On each $U_j$ denote the corresponding retained fields by
+$g^j=f^j d^j$ with $d^j=0$ off the sites labeled $j$.
+Differences are $\Delta_p w(y)=w(y+p)-w(y)$.
+With the next sums over contacts in $U_j$, we have
+\begin{equation}\label{weighted}
+   W:=\sum_{j,y,s}|f^j_y|^2|\Delta_s d^j_y|^2
+       \ll \eps\Op+\eps^2 A_f,\qquad
+     A_g+\sum_j E_j(g^j)\ll\eps\El .
+\end{equation}
+Indeed, apply Proposition~\ref{korn} to $g^j$ and expand one
+difference by the product rule. With Lemma~\ref{tag} this gives
+\[
+  W\ll \eps^2 A_f+\sum_{j,y,s}|f^j_y|^2|s\cdot\Delta_s d^j_y|^2 .
+\]
+When the second endpoint has no such label, the cost is
+$O(\eps^2 A_f)$ using differences of $f^j$. Otherwise separation
+gives
+\[
+          s\cdot\Delta_s d^j_y\ge-|\Delta_s d^j_y|^2/2 .
+\]
+Thus the squares of the negative parts cost $O(\eps^2 W)$
+and can be absorbed. The positive parts cost $O(\eps\Op)$.
+This proves the first inequality and bounds $E_j(g^j)$ by the
+product rule. To get $A_g$, first remove unlabeled sites at
+a cost $O(\eps^2 A_f)$ in squared norm. Use the triangle
+inequality for the seminorm $\sqrt{A_g}$. For a single label
+the graph for $U_j,V_j$ is regular on both sides. The variance
+of the retained field on a full star is bounded by the squared
+contact differences there, since its edge graph is connected.
+The same $T$ on these sites is used in either graph. Summing
+proves \eqref{weighted}.
+
+\newpage
+\section{A comparison of forces}\label{stress}
+Fix a basis $t_1,\ldots,t_{16}$ of $P$ and representatives
+$i$ for $M/P$. We write sites as $n+i$, $n\in P$. All sums
+over $n$ are over $P$. For every $j$ choose a representative
+$i_j$ in $U_j$ and write
+\[
+         F_j(n)=f^j_{n+i_j},\qquad D_j(n)=d^j_{n+i_j},
+                      \qquad G_j=F_j D_j .
+\]
+For any fixed $p$ joining representatives or their translates
+in the same $U_j$,
+\begin{equation}\label{localbounds}
+ \nm{\Delta_p f^j}\ll\sqrt{A_f},\quad
+ \nm{f^j\Delta_p d^j}+\nm{\Delta_p g^j}\ll\sqrt{\eps\El},
+\end{equation}
+with the starting points restricted to that one coset.
+The constants can grow polynomially in $1+|p|$, by concatenating
+paths for basis periods and for the finitely many representatives.
+Use \eqref{weighted}, replacing $f^j$ at a step by its value
+at the beginning at a cost bounded with $|\Delta d^j|\le 2\eps$.
+One can also shift the weight in the middle norm separately,
+at polynomial cost. With $\partial_p=\sum_l p_l\Delta_{t_l}$
+for $p=\sum_l p_l t_l$, write $\nabla_P D$ for the matrix
+mapping $p$ to $\partial_p D$.
+
+For contact dyads we use the trace inner product $A:B$.
+Two estimates will be needed. In the first sum count each edge
+of each full star within a complete component once per star,
+with multiplicity across stars. Orient each such edge periodically
+in any way.
+\begin{lemma}\label{stresslemma}
+For some $\lambda>0$,
+\begin{equation}\label{shared}
+ \sum_{j,\ \mathrm{star\ edges}\ (y,y+s)}
+         |f^j_y|^2 s\cdot\Delta_s d^j_y
+           \ \ge\ \lambda\Op-\err .
+\end{equation}
+For a smooth symmetric matrix $Z(u)=O(|u|^2)$ and any indicator
+$\chi$ on cells such that $\sum_{\Delta_{t_l}\chi\ne0}
+(|G_j(n)|^2+|G_j(n+t_l)|^2)\ll\El$ for each $l$, we have
+\begin{equation}\label{smallstress}
+      \sum_n \chi F_j^2 Z(D_j):\nabla_P D_j=\err .
+\end{equation}
+\end{lemma}
+\newpage
+\begin{proof}
+Drop $j$ in this proof. For a fixed oriented contact from the
+representative $i$ to $i+s$, the rule is
+\begin{align}
+ &\sum_n h(n) F(n)^2\,s\cdot
+                 (d_{n+i+s}-d_{n+i})
+       \ =\ \sum_n h(n) F(n)^2\,s\cdot\partial_s D(n)
+                    +\err \label{pairrule}
+\end{align}
+when averaged with the contact in the same direction from
+$i+s$ to $i+2s$. Here $d$ is the retained field on $U$,
+and $h$ is constant or $\chi(n)z(D(n))$ for smooth
+$z=O(|u|^2)$. The second contact occurs since $2s\in P$.
+In the rule one can take the starting weight at the actual
+site on the left instead of $F$, and translate the whole edge
+by a fixed period. Indeed the change of squared weights costs
+$\err$ by \eqref{localbounds} and Cauchy--Schwarz. The averaged
+difference is $\tfrac12\Delta_{2s}d$ at $n+i$.
+Changing the representative to $i_j$ and replacing
+$\Delta_{2s}/2$ by $\partial_s$ cost the same error.
+For the first change move $\Delta_{2s}$ to the coefficient
+by summation by parts. For the second, the difference of the
+operators is a finite sum of translated second differences
+in basis directions by telescoping, so move one difference
+to the coefficient.
+
+To check these assertions, differences of $F^2$ paired with
+a difference of $d$ cost $\err$ by \eqref{localbounds}.
+Differences of $z(D)$ cost $O(\eps)$ times differences of $D$,
+so the bound follows from the same weighted estimate twice.
+For a jump of $\chi$ keep both factors $F^2 z(D)$ together,
+of size $O(|G|^2)$, and use $|\Delta d|\le 2\eps$.
+For any fixed shifts the same jump estimate follows by paths
+and the bound on differences of $G$. This also allows the
+origin of the edge to be translated in the rule.
+
+The sum of dyads on the star edges modulo periods is a positive
+multiple of the identity, and they span the symmetric matrices.
+We can represent that same sum with strictly positive weights
+on \emph{all} oriented contacts of $U$ modulo $P$, since it
+is interior to their cone. On either list the weights may be
+made equal for the two successive steps of \eqref{pairrule}
+and for both orientations. For star edges these operations
+preserve multiplicities by translation by $2s$ and reversal.
+Consequently the two force sums for $h=1$ agree to the stated
+error. A change of edge orientation changes only the chosen
+weight, with the same error. Unlabeled second endpoints cost
+$O(\eps A_f)$ and negative parts on present edges cost $O(W)$.
+This proves \eqref{shared} by finiteness. For \eqref{smallstress}
+expand $Z$ by a fixed linear right inverse for the dyads and
+symmetrize in the same way. All coefficients are $O(\eps^2)$
+on our displacements. The rule and the same bounds on edge
+terms, now in absolute value with positive parts priced by
+$\Op$, prove the assertion.
+\end{proof}
+\section{Period cells and the energy scale}
+The following description of low variation will allow different
+local choices of complete components. We use a nonnegative
+cell field $H(n)$ with $\sum H^2\ll\El$. In a fixed neighborhood
+of $n$ it bounds the following quantities.
+\begin{itemize}
+ \item All edge errors and missing-mass errors of
+ \eqref{variance} for $f$ and $g$, and $|f_y|,|g_y|$ at
+ unlabeled sites.
+ \item Differences of $b$ at any two nearby points of $X$.
+ \item Differences of $f^j$ between nearby sites in $U_j$.
+\end{itemize}
+Here and later any fixed enlargements of the neighborhood are
+allowed with a change of constant. To obtain $H$ take sums of
+absolute values, using Lemma~\ref{tag}, \eqref{weighted},
+\eqref{localbounds} and the contact paths in $X$, whose
+contacts generate it.
+
+It follows that all nearby $g_y$, $y\in Y$, and all nearby $b_x$,
+$x\in X$, agree to $O(H(n))$. If the local maximum $m$ of their
+lengths exceeds a sufficiently large multiple of $H(n)$,
+then every nearby star about $X$ is full by \eqref{variance},
+and all nearby input sites have labels. Locally the packing
+therefore agrees with a periodic reference $B$ disjoint from
+$X$, including the labels of its components. Indeed on a
+global configuration with every star full this follows by
+Lemma~\ref{comp} and counting, and a sufficiently large finite
+window suffices for agreement on any fixed smaller window.
+Use compactness on increasing balls as in Lemma~\ref{tag}.
+For each reference $B$ disjoint from $X$ let $\chi_B(n)$ be
+one when the input sites and their labels on the cell $n$
+agree exactly with $B$ and its labels, zero otherwise.
+These choices are disjoint since one cell distinguishes the
+references. Write $j\in B$ for one of its complete components.
+If the choice changes in one basis step, all nearby $g,b$
+are $O(H(n))$ by the preceding argument with a window containing
+both cells. This checks the jump hypothesis in \eqref{smallstress}
+for any $\chi_B$. In a cell with no choice the same smallness holds.
+
+\begin{lemma}\label{ratio}
+For $j\in B$, on cells with $\chi_B(n)=1$, every $y$ of $B$
+in the cell satisfies
+\[
+ |g_y-G_j(n)|\ll H(n),\qquad |G_j(n)|\,|d_y-D_j(n)|\ll\eps H(n).
+\]
+\end{lemma}
+\begin{proof}
+Only the second bound needs proof, and we may assume $m$
+large relative to $H(n)$. Enlarge the agreement window by
+a fixed amount as needed. Set $z$ equal to one of the vectors
+of size $m$ divided by $m$. Put $\alpha_y=m/f_y$ on the window.
+There
+\[
+ |\alpha_y|\le2\eps,\quad
+ d_y=\alpha_y z+O(\eps H(n)/m),\qquad
+ |\alpha_y-\alpha_{y'}|\ll\eps^2 H(n)/m\quad(y-y'\in P),
+\]
+the last inequality using identical labels at period steps.
+On the classes $B/P$ use contact steps $s$ with $|s\cdot z|>0$.
+This graph is connected, since otherwise the periodic velocity
+$z$ on just one component preserves all contacts to first order,
+contrary to rigidity. By compactness and finiteness we can
+require $|s\cdot z|\ge c>0$ uniformly while keeping connectivity.
+Paths between representatives thus use boundedly many
+contact and period steps in a fixed window.
+
+At a contact step use both $y+s$ and $y-s$, present since
+$2s\in P$. Both changes of displacement from $y$ equal
+$(\alpha_{y+s}-\alpha_y)z+O(\eps H(n)/m)$.
+Writing $l=|\alpha_{y+s}-\alpha_y|$ the two separation
+inequalities give
+\[
+           c l\ll\eps H(n)/m+\eps l
+\]
+since each squared change is at most $2\eps$ times its length.
+Absorb for small $\eps$ and follow the paths.
+\end{proof}
+\section{Bilinear sums on cells}\label{cells}
+
+For a periodic column $u$ on $M/P$ and a field $a$ on
+$P$, write $ua$ for the array with $(ua)_{n+i}=u_i a(n)$.
+Say that $w$ has an expansion with cost $L$ when
+\begin{equation}\label{exp}
+ w=\sum_j u_j a_j+e,\qquad
+       \nm e+\sum_{j,l}\nm{\Delta_{t_l}a_j}\ll L .
+\end{equation}
+All lists of real or complex columns used here are fixed and
+finite. Scalars suffice by working entry by entry with bilinear
+pairings. Define
+\[
+ [w,N,v]=\sum_{y\in M,\ p\in M} w_y N(p) v_{y+p}
+\]
+for a rapidly decreasing scalar kernel $N$. A column is killed
+on the right if $\sum_p N(p)u_{i+p}=0$ at every $i$, and on
+the left with $p$ replaced by $-p$.
+
+\begin{lemma}\label{bilinear}
+If $v$ has cost $L'$ with columns killed on the right, the
+field $\sum_p N(p)v_{y+p}$ has norm $O(L')$. If $w$ has
+cost $L$ with columns killed on the left too, then
+\begin{align}
+  [w,N,v]&=\sum_{i,j,n} a_i(n)\,\partial_{m_{ij}} b_j(n)
+                      +O(LL'),\label{cellsum}\\
+  m_{ij}&=\sum_{q\in M/P,\ p\in M} (u_i)_q N(p)(v_j)_{q+p}\,p .
+\end{align}
+Here $a_i,b_j$ are the coefficient fields of $w,v$ and
+$u_i,v_j$ their columns. Expand the directional difference
+complex linearly if needed. The implied constants use only a
+fixed rapidly decreasing bound with finite polynomial moments.
+\end{lemma}
+\begin{proof}
+For the first assertion take out $e$ by the convolution norm
+bound. Replace each other coefficient by its difference from
+the one at the starting cell, using annihilation. Telescope
+along a basis path of length $O(1+|p|)$. This proves the norm
+bound and allows dropping the errors in both expansions in
+the second assertion. The actual change of cell for a step
+$p$ starting at $q$ is $t=p+q-q'$ where $q'$ represents $q+p$.
+Replace $\Delta_t$ by $\partial_t$ by moving one difference
+of each second difference to the other field. Telescoping
+uses $O((1+|p|)^2)$ terms. The $q$ and $q'$ corrections to
+the moment cancel by right and left annihilation respectively.
+\end{proof}
+
+We give the expansions to be used. Write
+$R_j=\ones_{U_j}-\ones_{V_j}$ and $S_B=\ones_B$. Then
+\begin{align}
+ r&=\sum_j R_j F_j+e,\qquad &&\text{cost }O(\sqrt{A_f}),\label{rexp}\\
+ r_g&=\sum_j R_j G_j+e', &&\text{cost }O(\sqrt{\eps\El}).
+\end{align}
+Indeed \eqref{localbounds} compares the retained values to
+those at a single representative, and $T$ uses averages over
+full stars of each complete component. The unlabeled sites
+are paid by Lemma~\ref{tag}. Both $g$ and $b$ separately have
+cost $O(\sqrt\El)$ using all coordinate columns, since the
+basis-period differences are controlled by \eqref{localbounds}
+and the bound on the unlabeled sites for $g$, and by contact
+paths for $b$.
+
+For a smooth scalar $h$ on a fixed neighborhood of zero with
+bounded first derivatives and bounded values,
+\begin{equation}\label{gexp}
+          g h(d)=\sum_B S_B\,\chi_B G_{j(B)} h(D_{j(B)})+e_h,
+         \qquad \text{cost }O(\sqrt\El) ,
+\end{equation}
+where $j(B)$ can be any component in $B$. Fields on the left
+are zero off $Y$. If $h(0)=0$ the cost is $O(\eps\sqrt\El)$.
+Indeed Lemma~\ref{ratio} proves the error bound, also in
+cells with no choice by smallness there. For differences of
+the coefficients use \eqref{localbounds} and the jump bound.
+When $h(0)=0$ use also $|G_j|\le\eps |F_j|$.
+The cost constants scale with the $C^1$ norm of $h$.
+
+Smooth displacement parameters in our kernels can be separated
+exactly by multiplying by a fixed smooth cutoff equal to one
+near zero and taking Fourier series on a larger box. The scalar
+factors $h$ are characters of the displacement variables.
+Their first derivatives grow at most linearly in the frequency.
+Kernel coefficients have arbitrarily fast joint decay in
+the frequencies and in $p$, by integration by parts.
+Thus \eqref{cellsum} and the estimates with the indicated costs
+may be summed absolutely. If a family vanishes at zero use a
+difference $h(u)-h(0)$, or for two variables split
+$h(u)k(v)-h(0)k(0)$ into two terms with one such difference
+each. Any linear annihilations valid for the family hold for
+the Fourier coefficients.
+\section{An exact cancellation at order two}\label{alias}
+
+Use $S_X$ also for the indicator of the sampling lattice.
+For any reference $B$ we have $\sum_{x\in B} C(x+z)=1$
+for every $z$ by \cite{card}. Since $R_j=S_{B_j}-S_X$,
+every translated $C$ kills the columns $R_j$, and every
+positive-order derivative at any translate kills all columns
+$S_B,R_j$ on either side. An even kernel has zero first
+moment between \emph{any} two columns since $2p\in P$.
+For the same reason an odd kernel kills every column.
+The next assertion is stronger.
+
+\begin{lemma}\label{flat}
+For $p\in M$ write
+\[
+  R(p)=p\,\ones_{\{|p|^2=2\}},\qquad
+  J(p)=p\,\ones_{\{|p|^2=4\}}+30 R(p).
+\]
+For every $j$ and $q\in M$ we have
+$\sum_p J(p)p^\vv R_j(q+p)=0$.
+\end{lemma}
+\begin{proof}
+Expand $R_j$ into characters $p\mapsto e^{2\pi i\theta\cdot p}$
+of $M/P$ with $2\theta\in M$. Only characters killed by $K$
+occur. Indeed $K S_B=1$ for each reference. We check that
+at every such character the character-weighted second moments
+on the two shells of squared lengths two and four are scalar.
+Their character sums are $-32$ and $480$, respectively.
+Consequently the weighted second moments are $-4I$ and $120I$,
+which suffices.
+
+In $D_{16}^+$ set $a_i=\cos(2\pi\theta_i)$. The multiplier of
+$K$ is
+\[
+        \big((\textstyle\sum_i a_i)^2+\sum_i(1-a_i^2)\big)/16
+\]
+from the signed pairs. At a zero there are eight of each sign.
+On the integer shells, independent sign changes and permutations
+within the two groups give the scalar property, using also
+interchange of the groups since the coordinate sum is even.
+The length-two integer shell contributes 32 from doubled axes
+and $16\binom82$ from signed four-coordinate vectors, by the
+coefficient of $t^4$ in $(1-t^2)^8$. On the half-integral shell,
+the sign vectors have even parity of minus signs. Weighting by
+the character on eight positions kills every monomial of degree
+at most two by sign orthogonality.
+
+In $E_8$, a nonzero class modulo $2E_8$ has either two roots or
+sixteen vectors of squared length four as shortest vectors.
+Indeed there are 240 roots and 2160 vectors of squared length
+four. Distinct representatives of equal square two in a class
+are opposite by the parallelogram identity. For square four,
+distinct nonopposite representatives must be orthogonal since
+both half-sums and half-differences have square at least two.
+The two types are disjoint by squared norm modulo four, and
+$1+120+135=256$ exhausts the classes, forcing the counts.
+Roots and square-four vectors are each transitive under
+permutations, even sign changes and reflections in half-integral
+roots. For roots reflect $e_1+e_2$ in $h_8$. For square four
+reflect $2e_1$ in $h_8$ and reflect $e_1+\cdots+e_4$ in a
+half-root with just one minus sign on those four positions.
+Both images have one entry of magnitude $3/2$ and seven of
+magnitude $1/2$, a single orbit under the signed permutations
+preserving $E_8$.
+
+Thus in each factor we may take $\theta$ modulo $E_8$ equal to
+zero, $(e_1+e_2)/2$ or $e_1$. The root sums are $240,16,-16$,
+respectively. For the middle case the integer roots contribute
+$4(1+15-12)=16$ and the half-integral roots sum to zero.
+Both factors must use $e_1$ for the total $-32$. The signs
+are then positive on integer and negative on half-integral
+vectors. Even sign changes and permutations in each factor
+and interchange of factors give scalar second moments.
+The square-four sum in each factor is
+$16+16\binom84-1024=112$ from the three types above. On the
+product it is $2\cdot112+(-16)^2=480$ as claimed.
+\end{proof}
+\section{Expansion of the energy}
+For a field write also $f=\sum_y f_y\delta_y$ when it acts as
+a measure. Put
+\[
+  \sigma=\sum_y f_y(\delta_{y+d_y}-\delta_y),\qquad
+  I(\mu,\nu)=\iint C(z-w)\,d\mu(z)d\nu(w).
+\]
+Since $C$ is cardinal on $X$, $Q$ is unchanged by adding
+masses there. Also $Tr=0$, with $T$ now applied to arbitrary
+fields on $M$. Consequently
+\begin{equation}\label{decomp}
+ Q(f+\sigma)=A_f+2 I(\sigma,r)+I(\sigma,\sigma)
+                       -\nm{(C*\sigma)|_X}^2 .
+\end{equation}
+We first treat the part linear in $d$ in $I(\sigma,r)$,
+using the convention that $p$ goes from the first site to
+the second. The facts about $C$ from \cite{card,phase} give
+\begin{align*}
+ \nabla C(p)&=-\kappa R(p)-J(p)/3072,\qquad
+ \kappa=-2c'(2)-30/3072>0,\\
+ c(s)&=C(\sqrt{s}),\quad
+ c'(2)=1/256-(\log 16+2)/64,\quad c'(4)=-1/6144 ,
+\end{align*}
+where the other even squares starting at six are double
+zeros. Gradients vanish at zero. By Lemmas~\ref{bilinear}
+and \ref{flat}, summing the $J$ term costs only $\err$.
+Indeed $g$ uses coordinate columns with cost
+$O(\sqrt{\eps\El})$ by \eqref{localbounds} for $g^j$ and
+the unlabeled bound, and $r$ uses \eqref{rexp}. The odd kernel
+kills every column. For $R$, no two sites of $Y$ are neighbors.
+The term linear in $d$ thus equals
+\begin{align}
+  -[g,\nabla C,r]
+   &=\kappa\sum_{x\sim y} a_x f_y\, (y-x)\cdot d_y+\err \notag\\
+   &=\tfrac{\kappa}2\sum_{m_x=32}a_x^2
+               \sum_{y\sim x}(y-x)\cdot d_y+\err .\label{expandroot}
+\end{align}
+Use $2a_x f_y=a_x^2+f_y^2-(a_x-f_y)^2$. The middle
+term cancels by the frame about $y$ and the squared difference
+costs $O(\eps A_f)$. Incomplete stars cost the same by
+\eqref{variance}.
+
+On a full star the inner sum in \eqref{expandroot} is $1/30$
+times the sum of $(y-z)\cdot(d_y-d_z)$ over its unoriented
+edges. Indeed a vertex has thirty adjacent vertices with
+centroid $x$. We can retain just the stars with all members
+labeled. At any full star having an unlabeled site, the sum of
+the squares of its member weights and its squared average are
+bounded by a constant times the squared weight at that site and
+the star variance. Thus all omitted terms cost $O(\eps A_f)$.
+The same reasoning allows restoring all star edges in the
+complete components with retained weights $f^j$.
+On a fully labeled star replace $a_x^2$ by $|f_y^j|^2$ at
+one endpoint. The change costs
+$O(\sqrt{A_f W}+\eps A_f)$ by \eqref{variance}, since
+$|a_x^2-f_y^2|\le 2|f_y||a_x-f_y|+|a_x-f_y|^2$.
+Lemma~\ref{stresslemma} gives
+\begin{equation}\label{gain}
+             -[g,\nabla C,r]\ge c_0\Op-\err
+                      \qquad(c_0>0).
+\end{equation}
+
+\section{The nonlinear part of the mixed term}
+
+The remaining term in $I(\sigma,r)$ is
+\begin{equation}\label{mixed2}
+ \sum_{y,p} g_y\cdot N(p,d_y)r_{y+p},\quad
+ N(p,u)=\int_0^1\big(\nabla C(p)-\nabla C(p-tu)\big)\,dt .
+\end{equation}
+Use Lemma~\ref{bilinear} with \eqref{gexp} on the left and
+\eqref{rexp} on the right, separating parameters as on page
+\pageref{cells}. These kernels kill the columns on both sides.
+Since $N(p,0)=0$, the error is $O(\eps\El)$. For the pairing
+of $B$ and $j$, if $j\notin B$ the first moment term costs
+$O(\eps\El)$ too. Indeed when $\chi_B(n)=1$, either the
+neighboring basis cells have the same choice and their
+$F_j$ vanish along with $F_j(n)$, or all the local $g$ are
+$O(H(n))$. In the latter case the left coefficient has size
+$O(\eps H(n))$ after extracting a factor vanishing at zero.
+Pair with the differences of $F_j$ by Cauchy--Schwarz.
+
+For $j\in B$, choose $j(B)=j$ in this pairing.
+Write $F,D,G,\chi$ for $F_j,D_j,G_j,\chi_B$. The first
+moment is exactly
+\begin{equation}\label{mixedsum}
+       \sum_n \chi F\,\partial_{h(D)} F,\qquad
+ h(u)=\sum_{q\in B/P,\ p\in M} R_j(q+p)
+      \big(C(p-u)-C(p)+\nabla C(p)\cdot u\big)p .
+\end{equation}
+Here $u\cdot N(p,u)$ is the scalar factor in parentheses.
+By parity of $p$ within each period class, $h(u)=O(|u|^3)$.
+The Jacobian $Dh$ is symmetric. Indeed the gradient sum with
+coefficients $R_j(q+p)$ is zero at each shift. We may
+therefore replace $p$ in the shifted term of the differentiated
+sum by $p-u$, and use radiality. This applies also at zero.
+Use $F\Delta_t F=\tfrac12\Delta_t(F^2)-\tfrac12(\Delta_t F)^2$
+in \eqref{mixedsum}. Move the first difference to $\chi h(D)$.
+To within $\err$ the result is
+\[
+              -\tfrac12\sum_n\chi F^2 Dh(D):\nabla_P D .
+\]
+In detail, for a basis step $t$ one can keep the shifted
+$F(n+t)^2$ from summation by parts until Taylor expansion of
+$h(D(n+t))$. At a jump use $|h(D)|\ll\eps |D|^2$ and the
+jump bound on $G$, replacing one shifted $F$ by its value on
+the other side using \eqref{localbounds}. The error from the
+quadratic Taylor remainder costs $O(\eps\sum F(n+t)^2
+|\Delta_t D|^2)$, and changing the remaining shifted square
+back costs $O(\eps^2\sqrt{A_f\eps\El})$ by
+\eqref{localbounds}. This proves the claimed formula, with
+basis coordinates of $h$ paired with the corresponding
+basis differences. Since $Dh=O(|D|^2)$ is symmetric, apply
+\eqref{smallstress}. Combining with \eqref{gain} gives
+\begin{equation}\label{mixedok}
+        I(\sigma,r)\ge c_0\Op-\err .
+\end{equation}
+
+\section{The cost of moving the masses}
+
+Put $H_2=D^2 C$. The mixed difference formula gives
+\begin{align}
+ I(\sigma,\sigma)&=\sum_{y,p}g_y^\vv A_p(d_y,d_{y+p})g_{y+p},\\
+ A_p(u,v)&=-\int_0^1\int_0^1 H_2(p+t v-s u)\,dt\,ds .
+\end{align}
+First take $A_p(0,0)=-H_2(p)$. Then
+\begin{equation}\label{transfer}
+           [g,H_2,g]=[b,H_2,b]+\err .
+\end{equation}
+Indeed, telescope the difference to have $r_g=g-b$ on one
+side. This uses columns $R_j$ with cost $O(\sqrt{\eps\El})$.
+The other side uses \eqref{gexp} with $h=1$ or the column
+$S_X$ with coefficient $b_n$ after choosing zero as representative,
+at cost $O(\sqrt\El)$ since contact paths in $X$ control
+all local variations. Apply Lemma~\ref{bilinear} with zero
+first moments by evenness.
+
+It remains to show that replacing $A_p(0,0)$ by $A_p(u,v)$
+costs $\err$. Apply \eqref{cellsum} to the difference using
+\eqref{gexp} on each side, treating $u,v$ as separate
+parameters. All columns are killed on the respective sides.
+The error is $O(\eps\El)$ since one factor can always be
+taken to vanish at displacement zero. Terms of first order
+in cell differences between distinct choices of $B$ cost
+$O(\eps\El)$ by the jump bound, since the two indicators
+cannot both be one on a cell. Within a single choice, take
+the same $j\in B$ on both sides. Terms in which the right
+indicator changes at the step also cost $O(\eps\El)$.
+One may thus keep the common factor $\chi_B(n)$ outside the
+cell difference. This replacement costs the same error.
+Write $p=\sum_l p_l t_l$ and
+\[
+  M_l(u,v)=\sum_{q\in B/P,\ p\in M} S_B(q+p)\,p_l
+                              (A_p(u,v)-A_p(0,0)).
+\]
+We have $M_l(u,u)=0$, since interchanging $s,t$ in the
+integral makes $A_p(u,u)$ even in $p$. Summing back the
+separated parameters, the remaining first moment terms for
+this choice are
+\[
+ \sum_{n,l}\chi_B(n) G(n)^\vv
+            M_l(D(n),D(n+t_l))G(n+t_l)
+\]
+with $D=D_j,G=G_j$. Replace the last $G$ by $G(n)$ and
+Taylor expand $M_l$ in its second variable at $D(n)$. The
+total error is bounded by a constant times
+\[
+    \sum_{n,l} |G||\Delta_{t_l}G||\Delta_{t_l}D|
+                   +|G|^2|\Delta_{t_l}D|^2
+             \ \ll\ \eps^2\El ,
+\]
+using \eqref{localbounds} and $|G|\le\eps |F_j|$.
+The resulting sum is $\sum_n\chi_B F_j^2 Z(D):\nabla_P D$
+with
+\[
+ Z(u)=\sum_{q\in B/P,\ p\in M} S_B(q+p)
+         \left(\nabla_v(u^\vv A_p(u,v)u)\big|_{v=u}\right)p^\vv .
+\]
+This is $O(|u|^2)$ and symmetric. Indeed the matrix
+$\sum_p S_B(q+p)\nabla C(p+w)p^\vv$ is symmetric at all shifts
+by the zero sum of the gradient and radiality. Differentiate
+twice in direction $u$, put $w=(t-s)u$ and integrate with
+weight $-t$. Thus \eqref{smallstress} applies again, proving
+\begin{equation}\label{dip}
+             I(\sigma,\sigma)=-[b,H_2,b]+\err .
+\end{equation}
+
+\section{Sampling and the conclusion}
+
+For a vector field on $X$ put
+$(\DD b)_x=\sum_{p\in X}\nabla C(p)\cdot b_{x+p}$.
+The same reasoning as above, this time using only the norm
+estimate of Lemma~\ref{bilinear}, gives
+\begin{equation}
+         \nm{(C*\sigma)|_X-\DD b}\ll\sqrt{\eps\El}
+\end{equation}
+with the sign corresponding to $C(y+d_y-x)$.
+Indeed the linear term in the samples is the restriction
+to $X$ of $\sum_{p\in M}\nabla C(p)\cdot g_{x+p}$.
+For $g-b$ use \eqref{rexp} and the expansion following it.
+The rest pairs $g_y$ with
+$\int_0^1(\nabla C(y-x+t d_y)-\nabla C(y-x))dt$.
+Use \eqref{gexp} with one vanishing factor to get norm
+$O(\eps\sqrt\El)$. Both estimates use the annihilations
+at the start of Section~\ref{alias}. Also
+$\nm{\DD b}\ll\sqrt{\E(b)}$ by the zero sum of gradients
+and their support on contacts in $X$.
+
+We use the quadratic form estimate of
+\cite[Proposition 3]{bend}, for every finitely supported
+vector field on $X$,
+\[
+            -[b,H_2,b]\ \ge\ \nm{\DD b}^2
+                              +5\cdot10^{-6}\E(b).
+\]
+Using this together with \eqref{mixedok} and \eqref{dip}
+in \eqref{decomp} gives
+\[
+ Q(f+\sigma)\ge A_f+2c_0\Op+5\cdot10^{-6}\E(b)-\err .
+\]
+Reduce $\eps_0>0$ to absorb the error. A nonzero finitely
+supported $f$ has $A_f>0$. Indeed zero variance in
+\eqref{variance} would propagate a common nonzero value over
+a complete component, which is infinite by Lemma~\ref{comp}.
+This proves Theorem~\ref{main}. The constants are uniform
+since $X$ lies between $2M$ and $M$, leaving only finitely
+many choices in the two coordinate systems.
+\begin{thebibliography}{5}
+\small\raggedright
+\bibitem{card} \emph{A signed partition of unity and local oscillations in dimension sixteen}, \code{../cardinal.pdf}.
+\bibitem{phase} \emph{A signed energy for independently perturbed lattice subsets}, \code{../phase/phase.pdf}.
+\bibitem{mod} \emph{Sphere packing in dimension sixteen with a restriction on short distances}, \code{../../../../solo16/modular.pdf}.
+\bibitem{bend} \emph{Positivity of the signed interpolation energy near Barnes--Wall}, \code{../bend/bend.pdf}.
+\end{thebibliography}
+\end{document}

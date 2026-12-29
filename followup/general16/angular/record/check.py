@@ -32,6 +32,9 @@ def positive_allowance(header):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument(
+        "--combine", action="store_true", help="try a common dyadic blend on crossed hinges"
+    )
     parser.add_argument("--bound", type=int, choices=sorted(DIGEST), default=min(DIGEST))
     args = parser.parse_args()
     if not 1 <= args.jobs <= 20:
@@ -46,7 +49,7 @@ def main():
         exe = Path(tmp) / "triple"
         if args.bound in {7044, 7057, 7091}:
             # This input needs more than the default three million boxes.
-            limit = 24000000 if args.bound in {7044, 7057} else 10000000
+            limit = {7044: 180000000, 7057: 24000000, 7091: 10000000}[args.bound]
             print("Raising visit limit to", limit)
             files = verifier.HERE
             for header in files.glob("*.hpp"):
@@ -59,6 +62,11 @@ def main():
             if cpp.count(old) != 1:
                 raise ArithmeticError("Unexpected upstream source")
             (Path(tmp) / "triple.cpp").write_text(cpp.replace(old, f"{limit} : 1000000"))
+            if args.combine:
+                from combine import combine
+
+                print("Allow a common dyadic blend on crossed hinges")
+                combine(Path(tmp))
             verifier.HERE = Path(tmp)
         verifier.compile_checker(exe)
         # Prior value is used only for the preliminary index range check.

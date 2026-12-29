@@ -8,7 +8,7 @@ Run the following to reproduce the uncompressed input bytes from each saved floa
 bash rebuild.sh
 ~~~
 
-[Smoke test](smoke.log) also exercises the numerical search for one step on a small mesh when run with the flag `--smoke`. Its last line concerns a trial update on a reduced mesh. All three certificates are compared before this trial.
+[Smoke test](smoke.log) also exercises the numerical search for one step on a small mesh when run with the flag `--smoke`. Its last line concerns a trial update on a reduced mesh. All four certificates are compared before this trial.
 
 ## Methods and attribution
 

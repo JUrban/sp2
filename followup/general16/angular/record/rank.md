@@ -1,6 +1,6 @@
 # A sharp rank allowance for positive bisectors
 
-This strengthens one estimate in [Kravatskiy's adaptive method](https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/ADAPTIVE.md#finer-mesh). The [$7057$ certificate](README.md) uses this estimate on both positive meshes. The two earlier certificates use the original allowances.
+This strengthens one estimate in [Kravatskiy's adaptive method](https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/ADAPTIVE.md#finer-mesh). The [$7044$ and $7057$ certificates](README.md) use this estimate on both positive meshes. The two earlier certificates use the original allowances.
 
 **Proposition.** Let $X$ be a spherical code in $\mathbb R^n$, $n\ge 2$, with all distinct inner products at most $1/2$. Fix distinct $x,y$ with $t=x\cdot y\in[-1,0]$, put $L=1+t$ and $s_z=(x+y)\cdot z$. Write $q_z=((s_z)_+^2-L)_+$. Then
 

@@ -356,6 +356,31 @@ def compact(slope, values, S, steps):
     )
 
 
+def derivative_bound(i, m, steps):
+    """Deduce the polynomial weight (1+s/a)^32."""
+    a = 5 * (i + 1)
+    _, _, beta, power, d, k = constants(i, m)
+    u = ratio(1, 16)
+    assert power / (6 + u) + beta / (2 * (d**2 + u).sqrt()) > ratio(32, a)
+    assert beta**2 * 121**2 > 64**2 * (121 + d**2)
+    start = u
+    inc = ratio(steps + 1, steps)
+    n = 0
+    while start < 121:
+        end = start * inc
+        v = (
+            power * (1 + start / 6).log()
+            + beta * start / ((start + d**2).sqrt() + d)
+            + k * (1 - (5 / (5 + start)).sqrt()) ** 2
+        )
+        w = 32 * (1 + end / a).log()
+        assert v > w, (i, start, v, w)
+        start = end
+        n += 1
+    assert start >= 121
+    print("Index", i, "32 derivatives with a =", a, "checked", n, "intervals plus ends", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--strict", action="store_true", help="higher precision and finer grids")
@@ -374,6 +399,7 @@ def main():
     slopes = test_small(mom, L)
     for i in (1, 2):
         ends(i, slopes[i - 1], S)
+        derivative_bound(i, slopes[i - 1], steps)
     compact(slopes, val, S, steps)
     print("PASS")
 

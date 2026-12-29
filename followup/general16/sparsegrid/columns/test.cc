@@ -141,6 +141,8 @@ void measure(int u, int k, int mult) {
     least[group] = std::min(least[group], x);
     I threshold = U == 0 ? 4 * den : U < 5 ? -147 * den : 5 * den / 4;
     assert(!(x < Number{threshold, 0}));
+    if (!x.negative())
+      assert(!(x < Number{13 * den / 25, 0}));
     if (x.negative()) {
       neg += mult;
       count++;

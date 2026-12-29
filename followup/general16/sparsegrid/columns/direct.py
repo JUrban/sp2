@@ -163,6 +163,7 @@ def main():
         else:
             assert np.all(sign(p + 147 * scale, r) >= 0)
             bad = sign(p, r) < 0
+            assert np.all((sign(p - 13 * scale // 25, r) >= 0) | bad)
             if bad.any():
                 errors += 1
                 nerror += count

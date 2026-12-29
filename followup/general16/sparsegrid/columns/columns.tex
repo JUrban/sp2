@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Fourwise uniform lifts and packing on the Hamming grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}UNIFORM LIFTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\AAf}{\mathcal A}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\w}{\operatorname{wt}}
+\newcommand{\pd}{\mathcal D}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Fourwise uniform lifts and packing\\[2pt]
+on the Hamming grid in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+
+Index coordinates by the sixteen points of $V=\F_2^4$.
+Let $\AAf\subset\F_2^{16}$ be the 32 affine functions on $V$ and
+$\HH=\AAf^\perp$ the extended Hamming code. Its 2048 supports
+have even size and sum to zero in $V$. Put
+\[
+ H=\{x\in\Z^{16}:x\bmod2\in\HH\},\qquad
+ G=H/8\Z^{16}.
+\]
+Thus $|G|=2^{43}$. Use shortest lifts for distances. At each $y$
+in $H$ modulo four, choose a representative and write
+\[
+ F_y=\{b\in\F_2^{16}: y+4b\in X\},\qquad X\subseteq G.
+\]
+We say $F_y$ is \emph{fourwise uniform} if on every four positions
+each of the sixteen bit patterns occurs equally often.
+This includes the empty fiber. Changing representative adds a
+fixed bit vector, which preserves the condition.
+
+\begin{theorem}\label{main}
+Suppose $X$ has squared separation at least eight and every
+$F_y$ is fourwise uniform. Then
+\[
+                             |X|\le 2^{36}.
+\]
+Equality is possible. It forces all translations by $4\Z^{16}$
+and by $2a$ for $a\in\AAf$ as periods. All squared distances at equality
+are divisible by four. If the count is $d$ below the maximum,
+changing at most $12288d$ memberships in $G$ gives these periods
+while retaining separation.
+\end{theorem}
+
+For attainability take $\AAf+2D_{16}$, with zero-one lifts and
+$D_{16}$ the integers of even coordinate sum. Distinct parities
+differ on at least eight positions. On one parity the shortest
+difference has squared length eight. There are $2^{31}$ classes
+per parity for $2D_{16}$ modulo eight, and every nonempty fiber is full.
+Divide the coordinates by $\sqrt2$ and lift periodically to obtain
+unit ball packings. The period volume is $2^{40}$, so the sharp
+number density here is $1/16$, giving packing density
+$\pi^8/(16\cdot8!)$. The symmetry assumption is weaker than imposing
+four-step periods from the outset. The result does not cover every
+subset of $G$. Section~\ref{energy} gives a test for arbitrary subsets.
+
+The additional input beyond a scalar Fourier estimate is a pair
+of contact bounds with different prices. They hold without
+any period assumption. Their sum recovers a bound of $4320$
+contacts at one center on $H$. Keeping the two prices separate
+allows us to change the weight at the two new types of
+displacements used on page~4.
+\newpage
+\section{An interpretation by periods and the two counts}
+
+For any binary subspace $Q$ with $Q^\perp$ of minimum nonzero
+weight at least five, $4Q$ periods in $G$ suffice. Indeed $Q$
+then projects onto every four positions, and each $F_y$ is a union
+of $Q$-cosets. Different fibers can use different subspaces. No
+linearity of the fibers is needed.
+
+For example, identify $V$ additively with the field of order sixteen.
+Use the space $Q$ whose generator matrix has columns $(1,t,t^3)$
+in binary coordinates. Then $\dim Q\le9$. No one to four columns
+sum to zero. For four distinct columns a zero sum would give
+indices $x,x+a,x+b,x+a+b$, whose cubes sum to $ab(a+b)\ne0$.
+This permits a common period cell at least $128$ times the size
+of the cell with four-step periods. For four-step periods alone
+see also \cite{paired}, which uses two types of centers.
+
+\paragraph{Counting contacts without any periods.}
+At a center of a packing on $H$ count the following types of
+squared length eight, allowing all signs.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Count&Nonzero absolute entries\\\midrule
+$A$&Two twos\\
+$B$&One two and four ones on an affine plane off that position\\
+$C$&Eight ones whose support is not an affine hyperplane\\
+$D$&Eight ones on an affine hyperplane\\
+\bottomrule
+\end{tabular}
+\end{center}
+These exhaust the possibilities by the two conditions defining $\HH$.
+
+\begin{lemma}\label{contacts}
+At every center
+\[
+           A+\tfrac12 B\le 480,\qquad
+           C+D+\tfrac12 B\le3840 .
+\]
+\end{lemma}
+
+\begin{proof}
+First fix one of 32 signed positions and take all contacts having
+entry two there with that sign. Delete this coordinate. The $m$
+remaining vectors have squared length four, mutual products
+nonpositive and dimension fifteen. For their unit normalizations with
+products $t_{ij}$,
+\[
+  m^2/15\le\sum_{i,j}(t_{ij}^2+t_{ij})\le2m .
+\]
+Indeed the sum of squares is bounded below by the trace inequality,
+and the linear sum is a squared norm. Hence $m\le30$.
+Summing gives $2A+B\le960$. At equality each projection consists
+of fifteen orthogonal antipodal pairs, since every off-diagonal
+product in the normalization must be zero or minus one.
+\newpage
+The second argument uses a part of the contact count in
+\cite{contacts}. Take as reference the $30\cdot128=3840$
+positions of type $D$ with even sign parity. For each present contact
+of type $B,C$ or odd $D$, count respectively $4,8,8$ missing
+reference positions having product six with that contact.
+Their squared distance from it is four.
+
+For $B$, the five positions span a unique affine hyperplane.
+Use matching signs there and complete with even parity. For odd $D$
+change one sign. For $C$, every affine hyperplane meets its
+support in an even number of points by membership in $\HH$.
+The fifteen sums of nonconstant binary linear characters over that
+support therefore take values $0,\pm4$. Their squares total
+$16\cdot8-8^2=64$ by orthogonality. Thus four hyperplanes meet the
+support in six points. Each gives two sign choices.
+
+At a missing reference position $p$ let $k$ count the assignments to it.
+The displacements of the associated contacts from $p$ have squared
+length four, product $-2$ with $p$ and mutual products at most zero.
+Projecting their sum on $p$ shows that its squared length lies
+between $k^2/2$ and $4k$. Hence $k\le8$, proving the second count.
+\end{proof}
+\section{The scalar test}\label{weights}
+
+Use the constants
+\[
+             L=6144,\qquad a=2/5,\qquad b=193/200.
+\]
+We define a real even function $f$ on $G$. First sum the weights
+in this table over the indicated integer vectors reducing to
+a given residue. A signed set has entries $\pm1$ on that set.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Vector&Number&Weight per vector\\\midrule
+Zero&1&$L-480a-3840b$\\
+Signed doubled axis&32&$867/10$\\
+Signed affine plane&2240&$4149/50$\\
+Signed six-set in $\HH$&28672&12\\
+Type $A$&480&$a$\\
+Type $B$&53760&$(a+b)/2$\\
+Types $C,D$&222720&$b$\\
+Seven twos with signs in an affine hyperplane&30720&$-7/640$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last row choose a hyperplane and omit one position.
+Two distinct hyperplanes meet in at most four positions.
+The counts of supports of sizes four, six, eight in $\HH$
+are $140,448,870$, also checked in Section~\ref{check}.
+\newpage
+Add to the table two weighted differences of probability distributions.
+Both choices in each difference use the same random vector.
+\begin{enumerate}
+\item Add 240 times the law of a uniform signed doubled axis
+minus 240 times its law after adding a four on each of the other
+three positions of a uniform affine plane through the axis.
+\item Add 3760 times the law of a uniform signed six-set in $\HH$
+minus 3760 times its law after tripling one uniform entry on its support.
+\end{enumerate}
+This completes $f$. All added positive weights have forbidden
+separations. The new negative terms have squared lengths 52 and 14.
+The table gives
+\[
+                            \sum_{z\in G} f(z)=128L .
+\]
+
+Let $\mathcal O$ consist of all residues in $G$ with squared norm
+congruent to two modulo four. These have parity of weight six or ten,
+so $|\mathcal O|=896\cdot 4^{16}$. To count such pairs explicitly
+also set
+\[
+ f_+= f+\frac1{50}\left(\mu_6-\frac{\ones_{\mathcal O}}{|\mathcal O|}\right),
+\]
+where $\mu_6$ is the signed six-set law above. For $X\subseteq G$
+with squared separation eight or more, let $m=|X|$ and
+$P=\#\{(x,y)\in X^2:x-y\in\mathcal O\}$. Define
+\[
+ J=\sum_{x\in X}\left[a(480-A_x-B_x/2)+
+              b(3840-C_x-D_x-B_x/2)\right]\ge0,
+\]
+where subscripts denote counts at the given site.
+By \Lem{contacts} applied to the periodic lift,
+\begin{equation}\label{upper}
+          \sum_{x,y\in X} f_+(x-y)
+          \le Lm-J-\frac{P}{50|\mathcal O|}.
+\end{equation}
+The test can put positive weight at contacts precisely because
+we have the two bounds in that lemma.
+
+\paragraph{Frequencies.}
+Characters are given by $h\in(\Z/8)^{16}$ with angles
+$\theta_j=\pi h_j/4$. Two indices represent the same character
+on $G$ exactly when they differ by $4\AAf$. Indeed the annihilator
+has size 32. Write
+\[
+ U=\{j:h_j\ \text{odd}\},\qquad K=\{j:h_j\equiv2\bmod4\}.
+\]
+These are well-defined disjoint sets. Use the Fourier transform
+$\widehat f(h)=\sum_{x\in G} f(x)\exp(i\theta\cdot x)$.
+\newpage
+\section{An inequality for all occupations}\label{energy}
+
+Let $\pd=4\Z^{16}+2\AAf$ modulo eight. Its annihilator consists
+of the characters with $U$ empty and $K\in\HH$.
+The next lemma is a finite calculation, detailed in
+Section~\ref{check}.
+
+\begin{lemma}\label{tab}
+For $U=\varnothing$, $\widehat f$ is zero or at least four.
+All zeros there are in $\pd^\perp$, and at them $\widehat f_+=0$ as well.
+For $|U|\ge5$, $\widehat f\ge5/4$.
+For $1\le|U|\le4$, the value is either at least $13/25$
+or in $[-147,0)$. Negative values occur on eighteen types of
+pairs $(U,K)$ up to affine permutations.
+\end{lemma}
+
+The extra term in $\widehat f_+$ has absolute value at most
+$1/50$ for $(U,K)\ne(\varnothing,\varnothing)$,
+since the uniform law on $\mathcal O$ averages over $2\Z^{16}$
+modulo eight. In general it is at most $2/50$.
+At the origin $\widehat f_+(0)=128L$.
+
+Put $M=2^{36}$, and for $X$ as above use
+\[
+ e_h=|\widehat{\ones_X}(h)|^2/|G|,\qquad
+ E=\sum_{h\notin\pd^\perp}e_h,\qquad
+ R=\sum_{1\le |U|\le4}e_h,\qquad
+ T=\sum_{\widehat f(h)<0} e_h .
+\]
+Each index is counted only once as a character of $G$.
+
+\begin{prop}\label{quant}
+For all such $X$, without a uniformity hypothesis,
+\begin{equation}\label{ineq}
+  Lm(1-m/M)\ \ge\
+ J+\frac{P}{50|\mathcal O|}+
+ \max\{E-149R,\ E/2-148T\}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Fourier inversion writes the left side of \eqref{upper}
+as $\sum_h e_h\widehat f_+(h)$. The trivial character contributes
+$Lm^2/M$. All others in $\pd^\perp$ have nonnegative coefficient.
+Outside $\pd^\perp$ the coefficient is at least one except possibly
+for $1\le |U|\le4$, where it is at least $-148$. It is at least
+$1/2$ outside $\pd^\perp$ except where $\widehat f<0$, where
+it is at least $-147-1/50$. These give the two bounds.
+\end{proof}
+
+In particular a counterexample to the desired bound on this grid
+must have $E>0$, $R>E/149$ and $T>E/296$. The negative modes are
+listed by pair type in \code{test.log}. The sign of $\widehat f$,
+which can also depend on the remaining bits, is used in $T$.
+
+The simpler quantity $R$ only uses the individual fibers. In fact
+\[
+ R=2^{-16}\sum_y\sum_{1\le |U|\le4}
+       \left|\sum_{b\in F_y}(-1)^{\sum_{j\in U}b_j}\right|^2
+\]
+by Parseval on the quotient modulo four for each fixed $U$.
+Consequently the bound holds even if uniformity fails, provided
+these squared imbalances sum to at most $2^{16}E/149$. The value
+of $E$ can likewise be read off from occupancies, as shown on
+the next page.
+\newpage
+\section{Recovery of periods and parity}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At fixed $y$ the lift bit factor of a character is
+$(-1)^{\sum_{j\in U}b_j}$. All frequencies with this
+$U$ arise by varying the character by the characters of the
+quotient modulo four. This proves the formula for $R$ and shows
+that $R=0$ exactly when
+\[
+             \sum_{b\in F_y}(-1)^{\sum_{j\in U}b_j}=0
+             \qquad(1\le|U|\le4)
+\]
+for each $y$. This is equivalent to fourwise uniformity by binary
+Fourier inversion on each four positions.
+
+With $R=0$ we obtain $m\le M$ and $E\le L(M-m)$ from
+\eqref{ineq}. At equality $P=0$, which gives divisibility by four
+for every squared distance. Also $E=0$, so the occupation is invariant
+under $\pd$. Both contact counts are saturated at every site.
+
+For the quantitative assertion average $\ones_X$ over each coset of
+$\pd$. This projects onto the frequencies in $\pd^\perp$.
+Parseval gives
+\[
+                     E=\sum_{\text{cosets}} r(1-r/|\pd|),
+\]
+where $r$ is the number of occupied sites in the coset. Fill each
+coset with a strict majority and empty the others. This changes
+at most $2E$ sites. Within one coset every nonzero difference has
+squared length at least 16, since a difference not divisible by
+four has two modulo four on at least eight positions. If there
+were a forbidden difference between two filled cosets, translation
+by that difference would match their members bijectively and
+the two original majorities would collide. Thus separation holds.
+\end{proof}
+
+\paragraph{Rounding to the grid.}
+The number bound also applies to unit ball packings with periods
+$4\sqrt2\Z^{16}$ in which each center is at distance strictly below
+$(2-\sqrt3)/2$ from $H/\sqrt2$, provided the rounded classes obey
+the fiber hypothesis. Indeed the rounded distances are greater
+than $\sqrt3$. Their squares are integers by the parity condition
+on $H$, so separation two holds after rounding. Rounding is unique
+and preserves the stated periods. The conclusions on equality
+here concern the rounded packing.
+
+The extra periods recovered at exact equality reduce the density
+question to a four-step cell. The proof of the bound did not
+require a classification in that cell or a lattice optimality result.
+\newpage
+\section{Exact verification of Lemma~\ref{tab}}\label{check}
+
+For a sum over signs use $2\cos\theta_i$ at each single entry
+and $z_i=2\cos(2\theta_i)$ at a double. Thus $z_i=0,-2,2$
+on $U,K$ and their complement, respectively. A support of singles
+$S$ contributes zero if it meets $K$. Otherwise its factor is
+\[
+ (-1)^{|S\cap D'|} 2^{|S|} 2^{-|S\cap U|/2},
+\]
+where $D'$ records negative cosines. Use all linear characters
+of $\HH$ for these signs. Values on the eleven coordinates
+outside any affine basis determine each word in $\HH$.
+This gives 2048 character sums. Every sign choice tested can
+be realized on the coordinates outside $K$.
+
+In the first modification on page 4 the factor for adding the
+three fours is minus one exactly when an odd number lie in $U$.
+The axis itself is off $U$ in each nonzero term. Thus for each plane
+$S$ with $|S\cap U|$ odd add
+$2\cdot(3/14)\sum_{j\in S} z_j$, using $240/(32\cdot35)=3/14$.
+Tripling one single entry changes its cosine sign just on $U$
+where the factor is nonzero. Hence add $235|S\cap U|/5376$
+to the signed six-set weight on $S$, using $3760/(3\cdot28672)=235/5376$.
+
+The program \code{test.cc} takes one representative of each of 996
+orbits of disjoint $(U,K)$, explicitly marking all $3^{16}$ pairs
+under three affine permutations. It uses binary Walsh transforms.
+With denominator 134400 each entry has numerator $a+b\sqrt2$,
+compared by signs and integer squares. Absolute coefficient sums
+before scaling are below $2^{20}$, so 64 bits suffice for the sums
+and 128 for the squares.
+
+The second check \code{direct.py} generates all 322560 affine
+permutations, decomposes first by $U$ and then by its stabilizer,
+and sums directly with a different basis. It scales the individual
+terms by 268800. For sign decisions it brackets $\sqrt2$ between
+$1414213/10^6$ and $1414214/10^6$, checking agreement.
+Even the scaled comparisons fit signed 64 bits. Both programs
+check 2039808 rows and find 6471 zero rows for empty $U$.
+The second also checks at each such zero that the extra term vanishes.
+The uniform odd law transforms to zero unless $K$ too is empty,
+in which case use the six-sets and their complements with equal mass.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{paired} \emph{A sharp bound on the four-step Hamming grid
+in dimension sixteen}, \code{../paired/paired.pdf}.
+\bibitem{contacts} \emph{Contact stars on the reciprocal Barnes--Wall
+grid}, \code{../kiss/contacts.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

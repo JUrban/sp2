@@ -1,0 +1,11 @@
+# Two local constraints from the signed unit position
+
+29 December, 04:08 UTC.
+
+The joint moment relaxation has substantial slack even for one root. The following direct argument gets a sharp result if squared distances 5 and 7 are absent, and a partial result with just 5 absent. It does not need a period assumption.
+
+* If the root labels are totally singular in $G/L$, move them all to the integer part of $G$. One can do this for rank at most three and also one family of rank four. Every root then has two signed unit endpoints. Each outer point has one signed unit coordinate and half signs on an affine hyperplane.
+* Fix a signed unit $a$ and collect the outer points using it. If all roots have even squared distances to them, the linear part $f$ of the half support satisfies $f(i+j)=1$ for every root supported on $i,j$. Thus all those outer points have a second common nonzero coordinate. Even if only squared distance five is forbidden **among outer points**, the same conclusion follows. Any two outer points using $a$ have inner product at least $-1$. The only strictly half-integer product possible with their half supports distinct is $1/2$. Indeed these supports meet in four positions. So the labels of the group have pairwise zero polar products. No sum of an odd number of these labels can have zero first projection.
+* Splitting at the shared coordinate gives two groups of capacity eight by a projection. Each root using $a$ removes one such group, even if its second endpoint is at a different position. Every root costs two endpoints. This proves $16m+n\le512$, with $12\sum P+\sum Y=0$ at equality.
+* The remaining family of maximal totally singular spaces gives all squared distances even when there are no 5 and 7. Use the parity case in [the maximum paper](../star/maximum/maximum.pdf). With 5 alone excluded it is the first unresolved case. Trial models use the same anchored triple data as [the transfer test](../transfer/plan.md) and zero every triple containing distance squared five.
+* These are statements on one grid. The underlying idea is to recover a shared coordinate from pairwise integrality. Look for an analogue on arbitrary packings and try weakening the two exclusions.

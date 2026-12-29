@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Second moments and quadratic weights on spherical caps},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad FINITE CONFIGURATIONS}
+\fancyhead[R]{\small\sffamily\color{ink}SECOND MOMENTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\ds}{\displaystyle}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\N}[1]{\left|#1\right|}
+\begin{document}
+\noindent{\color{leaf}\sffamily\small FINITE PACKINGS\quad / \quad REVIEW COPY}
+\par\medskip
+\noindent{\color{ink}\sffamily\LARGE\bfseries Second moments and quadratic weights\\[3pt]
+on spherical caps\par}
+\bigskip
+For $m$ points $x_i$ of mutual distances at least $\sqrt2$ in $\R^d$ put
+$M=\sum_i |x_i|^2$. The origin may be chosen anywhere. Throughout this note $d\ge3$ unless otherwise specified. The two bounds below meet at $m=2d$. One proof uses the orthogonal projection onto affine dependencies. The other gives an identity with nonnegative terms, by dividing each row and column of a Gram matrix by the length of the corresponding vector.
+
+\begin{theorem}\label{th:main}
+For every such packing,
+\[
+ M\ \ge\ \frac{d(m-2)}{d-1},\qquad
+ M\ \ge\ m-1+\frac{2(m-d-1)}{m-2}\quad (m\ge d+1).
+\]
+In the first inequality equality requires a centered regular simplex of $d+1$ points or a centered regular cross-polytope of $2d$ points, in each case of edge length $\sqrt2$. For the second, the only additional equality case has $m=d+2$. It consists of a centered regular simplex of $d$ points of edge length $\sqrt2$ together with the two points of length $\sqrt{1+1/d}$ on the line normal to its span.
+\end{theorem}
+
+For equal unit balls, multiply the points by $\sqrt2$ and the bounds by two. With $d=16$ the exact minima of the sum of squared distances to the centroid at $m=18$ and $32$ are respectively $34.25$ and $64$. The configurations are unique up to isometry. The familiar bound $M\ge m-1$ follows by summing the separation inequalities.
+
+\paragraph{Consequences.}
+Section~3 gives explicit linear stability at $2d$ points. Section~4 applies the same identity to weighted counts. For example, for any kissing configuration $X$ of unit directions in $\R^{16}$ and any unit vector $e$,
+\[
+ \sum_{x\in X}\pos{2(e\cdot x)_+^2-13/14}\ \le\ 15/7 .
+\]
+This is sharp with either sixteen or thirty contributing points. Section~5 returns to the common neighbors of a pair of centers in an arbitrary packing.
+
+\paragraph{Scope.}
+The minimization of the second moment is the finite cluster problem studied in three dimensions by \href{https://doi.org/10.1007/BF02570704}{Sloane and coauthors}. The equal-radius comparison is related to \href{https://doi.org/10.1017/S2040618500033219}{Rankin's spherical cap bounds}. We give self-contained proofs and make no priority claim. An optimal finite cluster or cap does not by itself prove a sharp density bound.
+
+\newpage
+\section{An identity for the second moment}
+Write $u_i=|x_i|^2$, $q_{ij}=x_i\cdot x_j$, $D_{ij}=|x_i-x_j|^2-2$. Assume $m>0$ and all $u_i>0$. Put
+\[
+ W=\sum_i1/u_i,\qquad
+ A=\sum_i \frac{x_i x_i^T}{u_i},\qquad b=\sum_i\frac{x_i}{u_i}.
+\]
+
+\begin{lemma}\label{lem:id}
+For any nonzero vectors in $\R^d$, even without separation,
+\begin{align}
+ W\left(\frac{d-1}{d}M-m+2\right)
+ &= \frac{d-2}{2d}(MW-m^2)+\|A-(m/d)I\|_F^2+|b|^2\notag\\
+ &\quad+\sum_{i\ne j}\frac{|x_i+x_j|^2D_{ij}}{4u_i u_j} .\label{eq:id}
+\end{align}
+The subscript $F$ denotes the Frobenius norm. Sums over $i\ne j$ are ordered.
+\end{lemma}
+
+\begin{proof}
+With $h=(u_i+u_j)/2$, expand
+\[
+ h^2-h-q_{ij}^2-q_{ij}
+ =(h+q_{ij})(h-q_{ij}-1)
+ =|x_i+x_j|^2D_{ij}/4 .
+\]
+Divide by $u_i u_j$ and sum over all $i,j$. The left side sums to
+\[
+ (MW+m^2)/2-mW-\Tr(A^2)-|b|^2 .
+\]
+On the right the diagonal gives $-2W$. Now use $\Tr A=m$ and collect terms.
+\end{proof}
+
+All terms on the right of \eqref{eq:id} are nonnegative for a separated set, since
+\begin{equation}\label{eq:var}
+ MW-m^2=\sum_{i<j}\frac{(u_i-u_j)^2}{u_i u_j}.
+\end{equation}
+This proves the first inequality of Theorem~\ref{th:main}. If the origin is a point, $M\ge 2(m-1)>d(m-2)/(d-1)$. The empty set gives strict inequality too.
+
+\paragraph{Equality.}
+All the $u_i$ agree, $A$ is a scalar matrix, $\sum_i x_i=0$, and each distinct pair is at distance $\sqrt2$ or consists of opposites. The vectors span $\R^d$. If all pairs are at distance $\sqrt2$, they form a full regular simplex centered at zero. Otherwise, a third point is at distance $\sqrt2$ from both members of an opposite pair. Thus all radii equal one and every two nonparallel vectors are orthogonal. Centering forces both signs on each axis. Both configurations give equality.
+
+\paragraph{Low dimension.}
+The identity still proves $M\ge 2(m-2)$ for $d=2$. In that case equality need not give equal radii. For example a rhombus of side $\sqrt2$ centered at zero with both diagonals at least $\sqrt2$ gives equality.
+\newpage
+\section{An affine dependence bound}
+Assume $m\ge d+1$. Center the points at their centroid, which only decreases $M$, strictly if the centroid was nonzero. Let $X$ have the points as columns, let $J$ have all entries one, and let $P$ be the orthogonal projection onto
+\[
+ \{z\in\R^m:Xz=0,\ \ones^T z=0\}.
+\]
+It has rank at least $m-d-1$. Define $B$ by $B_{ij}=D_{ij}/2$ for $i\ne j$ and $B_{ii}=0$. Then
+\[
+ B=I-J+\tfrac12(u\ones^T+\ones u^T)-X^T X,\qquad
+ \sum_{i,j}B_{ij}=m(M-m+1).
+\]
+In particular $PBP=P$. For $i\ne j$ one has
+\[
+ 4P_{ij}=|P(e_i+e_j)|^2-|P(e_i-e_j)|^2\le2-4/m,
+\]
+by projecting first onto the orthogonal complement of the ones. Since $B$ has nonnegative entries,
+\[
+ m-d-1\le\Tr P=\Tr(PB)\le(1/2-1/m)m(M-m+1).
+\]
+This is the second bound of Theorem~\ref{th:main}.
+
+\paragraph{Long pairs.}
+At equality the points span $\R^d$. For every pair with $B_{ij}>0$,
+$e_i+e_j-(2/m)\ones$ belongs to the range of $P$. Thus $x_i+x_j=0$. Each point belongs to at most one such pair. We may assume at least one exists since otherwise we have the simplex. Call the remaining unpaired points singles.
+
+If singles occur, they are centered. With $r$ singles they form a regular simplex of squared radius $1-1/r$ (zero when $r=1$). The axes of the long pairs are orthogonal to the span of the singles. Their endpoints all have squared radius $1+1/r$, by the two distances to a single. Two such pairs would have orthogonal axes and squared radii summing to two, impossible. With just one pair we have $d=r$ by full span. This gives exactly the configuration of $d+2$ points in the theorem. Its moment is $d-1+2(1+1/d)$, as required.
+
+In the absence of singles, all long pairs are on mutually orthogonal axes. Full span requires $d$ pairs. Since $d\ge3$ and any two squared radii sum to two, every radius equals one. This completes the proof.
+
+\paragraph{Comparison.}
+The affine bound exceeds the first bound of the theorem by
+\[
+ \frac{(m-d-1)(2d-m)}{(m-2)(d-1)} .
+\]
+Thus the identity is especially useful for large populations. Neither argument here identifies the minimizing configuration for every $m$.
+
+\newpage
+\section{Linear stability of the cross-polytope}
+\begin{theorem}\label{th:stab}
+Suppose $m=2d$, $\sum x_i=0$, and $|x_i-x_j|\ge\sqrt2$ for $i\ne j$. Write $\delta=M-2d$. If $\delta\le1/(1000d)$, then for an orthonormal basis $e'_1,\dots,e'_d$ the points can be labeled $x_i^\pm$ so that
+\[
+ \max_{i,\pm}|x_i^\pm-(\pm e'_i)|\le 2d\delta .
+\]
+\end{theorem}
+
+\begin{proof}
+For each $i$, $m u_i+M=\sum_j |x_i-x_j|^2\ge 2(m-1)$. Thus $u_i\ge1-(2+\delta)/m>1/2$, so $W\le2m$. In \eqref{eq:id} the left side is at most $4d\delta$. This gives $MW-m^2\le24d\delta$ and, with $p=M/m$,
+\[
+ \sum_i (u_i-p)^2/u_i=p(MW-m^2)/m\le13\delta.
+\]
+Hence $.9<u_i<1.1$ (substitution at either endpoint gives a larger individual term), and $\sum (u_i-1)^2\le15\delta$.
+
+Call a pair long if $D_{ij}>1$. Since $|x_i+x_j|^2=2(u_i+u_j)-2-D_{ij}$, each short pair has $|x_i+x_j|^2\ge.6$. The last sum in \eqref{eq:id} therefore gives
+\[
+ \sum_{\rm short}D_{ij}\le33d\delta,\qquad
+ \sum_{\rm long}|x_i+x_j|^2\le20d\delta
+\]
+over ordered distinct pairs. A point has at most one long partner by separation. The short pairs contribute less than one to $\Tr(A^2)$. Indeed,
+\[
+ q_{ij}^2\le (u_i-1)^2+(u_j-1)^2+D_{ij}^2/2,
+\]
+so the sum of $q_{ij}^2/(u_i u_j)$ on them is at most $(30m+16.5d)\delta/.81$. Since $\Tr(A^2)\ge4d$, with $2d$ on the diagonal and at most one per ordered long pair, there are $d$ unordered long pairs.
+
+\medskip
+Write these pairs as $c_i\pm v_i$ and put $\eta_i=|v_i|^2-1$,
+$C=\sum |c_i|^2$. Thus $\sum c_i=0$, $C\le(5/2)d\delta$ and $\sum\eta_i=\delta/2-C$. For $i<j$ the mean of the four squared distance excesses between the pairs is
+\[
+ r_{ij}=\eta_i+\eta_j+|c_i-c_j|^2,\qquad
+ R=\sum_{i<j} r_{ij}=(d-1)\delta/2+C\le 3d\delta .
+\]
+Taking signed averages of those four nonnegative excesses shows
+\[
+ 2|v_i\cdot v_j|,\quad 2|v_i\cdot(c_i-c_j)|,\quad 2|v_j\cdot(c_i-c_j)|\ \le r_{ij}.
+\]
+\newpage
+For the matrix $V$ of columns $v_i$, the diagonal of $V^TV$ is at least $.9-C$ and the off-diagonal absolute row sums are at most $R/2$. Consequently $VV^T\succeq .89I$. By centering,
+\[
+ .89 C \le\sum_{i,j}(v_i\cdot c_j)^2
+ \le\sum_{i,j}\big(v_i\cdot(c_i-c_j)\big)^2
+ \le R^2/2 .
+\]
+It follows that $C\le R^2$ and $R\le .51d\delta$, since $R\le .003$. For distinct indices $|\eta_i+\eta_j|\le R+2C$. Using three distinct indices gives $|\eta_i|\le1.51R$ and $\|V^TV-I\|_{\rm op}\le2.01R$. The orthogonal factor of $V$ differs from $V$ by at most $2.01R/(1+\sqrt{.89})$ in operator norm, by the singular values. Taking its columns for the desired basis and adding $\sqrt C\le R$ proves the assertion.
+\end{proof}
+\section{Quadratic weights in balls and caps}
+For a packing in $\R^d$ of separation $\sqrt2$, apply Theorem~\ref{th:main} to just the points with $|x_i|^2<d/(d-1)$. It gives the local bound
+\begin{equation}\label{eq:gauge}
+ \sum_i\pos{1-\frac{d-1}{d}|x_i|^2}\le 2 .
+\end{equation}
+The test point can be arbitrary. The positive terms at equality form one of the two centered configurations in the first assertion. This is a quadratic weight in the spirit of Blichfeldt's method. Direct integration yields only a weak density bound.
+
+\begin{theorem}\label{th:lift}
+Inequality \eqref{eq:gauge} and its equality description still hold when the points of mutual separation $\sqrt2$ or more are $(x_i,z_i)\in\R^d\times\R^\ell$, and one measures only the projected radii $u_i=|x_i|^2$, provided that among the positive terms
+\begin{equation}\label{eq:cost}
+ |z_i-z_j|^2\le L(u_i-u_j)^2,\qquad
+ L=\frac{(d-1)(d-2)}{2d(d+1)} .
+\end{equation}
+At equality the contributing $z_i$ all agree.
+\end{theorem}
+
+\begin{proof}
+Keep only positive terms. Write $U=d/(d-1)$. If one $x_i$ vanishes then any other point has squared distance less than $U+LU^2<2$ from it, impossible. Consider the last sum in \eqref{eq:id}. Each $D_{ij}$ is at least $-|z_i-z_j|^2$. If negative,
+\[
+ |x_i+x_j|^2
+ \le 2(u_i+u_j)-2+L(u_i-u_j)^2 <4U-2,
+\]
+because $LU<2$ and $0<u_i,u_j<U$. Thus the possible loss is at most
+\[
+ (2U-1)L(MW-m^2)=\frac{d-2}{2d}(MW-m^2)
+\]
+by \eqref{eq:var}, strictly less if two radii differ. This is paid exactly by the first term in \eqref{eq:id}. At equality the common radius and \eqref{eq:cost} imply actual separation in the projection. Apply the equality statement of Theorem~\ref{th:main}.
+\end{proof}
+\newpage
+\begin{cor}\label{cor:cap}
+Suppose $X\subset S^{n-1}$ has distinct inner products at most $1/2$, and $e$ is a unit vector. For $n\ge9$ put $a=(n-3)/(n-2)$. Then
+\begin{equation}\label{eq:cap}
+ \sum_{x\in X}\pos{2(e\cdot x)_+^2-a}\le \frac{2(n-1)}{n-2}.
+\end{equation}
+The contributing points at equality have one of the following forms.
+\begin{enumerate}
+\item They are $n$ points with all distinct inner products $1/2$, at common height $\sqrt{(n+1)/(2n)}$. The axis is the direction of their sum.
+\item They are $(e\pm e_j)/\sqrt2$ for an orthonormal basis $e_j$ of $e^\perp$.
+\end{enumerate}
+Both attain the bound. There may be further points of zero weight.
+\end{cor}
+
+\begin{proof}
+Set $d=n-1$. Decompose the scaled points $\sqrt2 x$ into transverse component and height $z_i$ along $e$. On the cap $z_i>\sqrt a$ the projected squared radius is $u_i=2-z_i^2<U$, and
+\[
+ |z_i-z_j|^2=\frac{(u_i-u_j)^2}{(z_i+z_j)^2}\le\frac{(u_i-u_j)^2}{4a}.
+\]
+The condition $1/(4a)\le L$ is equivalent to $(d-1)(d-8)\ge0$. Multiply \eqref{eq:gauge} by $U$. The two configurations follow from their transverse projections.
+\end{proof}
+
+\paragraph{A range of sharp weights.}
+Replace $a$ on the left of \eqref{eq:cap} by any $\tau\in[a,1]$. The sharp upper bound becomes $1+n(1-\tau)$. Indeed at $\tau=1$ the projected squared radii of the contributors are below one. Their vectors before projection are at distance at least $\sqrt2$ from one another. Put $s_i=\sqrt2\,e\cdot x_i>1$ and $S=\sum s_i^2$. Then
+\[
+ S^2\le 2\left|\sum_i s_i x_i\right|^2
+ \le S+\left(\sum_i s_i\right)^2\le (m+1)S
+\]
+for $m$ such points. This proves the claimed bound at one. Use convexity in $\tau$ and the first equality example. For $a<\tau<1$ that is the only contributing configuration at equality, since equality is needed at both endpoints.
+
+\paragraph{Further radii.}
+More generally take separation $\sqrt2$ on a sphere of squared radius $B$ in dimension $d+1$. The sum of $(z_{i,+}^2-(B-U))_+$ is at most $2U$ if $B-U\ge 1/(4L)$. This follows by the same height calculation with $z_i^2=B-u_i$.
+\newpage
+\section{The weighted count near a pair in dimension sixteen}
+Here use \textbf{minimum separation one}. Fix two centers at squared distance $t=2+2D$ with $D\ge0$. For any other center with squared distances $r_i,s_i$ to them let $v_i=r_i+s_i-2$.
+
+\begin{theorem}\label{th:edge}
+For $0<a\le 1/28$,
+\begin{equation}\label{eq:edge}
+ W_a=\sum_i\pos{1-v_i/a}
+ \le\max\{16,\ 30-(30-40a)D/a\}.
+\end{equation}
+The coefficient of $D/a$ approaches the best possible value as $a$ tends to zero.
+\end{theorem}
+
+For example, at $a=.016$ the coefficient is $29.36$, compared with $23.3$ in the \href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/flat/criterion.md}{earlier estimate}. This holds throughout the stated half-line. The negative side of the earlier estimate is separate. This local improvement alone gives no new numerical density bound.
+
+\begin{proof}
+Keep the $m$ centers with $v_i<a$, and write $S=\sum v_i$ on them. Relative to the midpoint, multiply these vectors by $\sqrt2$, and write $x_i=(y_i,z_i)$ with $z_i$ the coordinate along the line of the pair. Then
+\[
+ |x_i|^2=u_i=1-D+v_i,\qquad
+ |z_i|\le v_i/\sqrt{2t}\le v_i/2,\qquad
+ |x_i-x_j|\ge\sqrt2.
+\]
+Let $G$ be the Gram matrix of the $y_i$ in dimension fifteen. Put
+$e_i=(1+a/4)v_i-D$ and $\eta=a+a^2/4-D$. We have
+\begin{align}
+  G_{ij}&\le(e_i+e_j)/2<\eta \quad(i\ne j),\notag\\
+  1+e_i-a^2/2&\le G_{ii}\le 1+e_i .\label{eq:e}
+\end{align}
+Indeed $-z_i z_j\le v_i v_j/4\le a(v_i+v_j)/8$.
+If $\eta\le0$, no affine dependence is possible since the two equal convex combinations it would give have strictly negative mutual inner product. Thus $m\le16$. Assume from now on that $\eta>0$ and $m>16$. In particular $D<.037$.
+
+\paragraph{At least thirty contributors.}
+Take $A,W,M$ as in Lemma~\ref{lem:id} in dimension sixteen, and write $Z=\sum z_i^2/u_i$. The transverse block of $A$ has trace $m-Z$ and rank at most fifteen. Consequently
+\[
+ \Tr(A^2)\ge(m-Z)^2/15\ge m^2/15-2mZ/15 .
+\]
+In \eqref{eq:id} this allows us to use dimension fifteen at cost $2mZ/15$. More explicitly, on moving the radius variation and scalar matrix terms across, for any $d$ the identity reads
+\newpage
+\[
+ W\left(\frac{d-1}{d}M-m+2\right)
+ =\frac{d-2}{2d}(MW-m^2)+\Tr(A^2)-m^2/d+|b|^2
+ +\sum_{i\ne j}\frac{|x_i+x_j|^2D_{ij}}{4u_i u_j}.
+\]
+Take $d=15$ and use $W\ge m/(1+a)$, $Z\le a S/(4(1-D))$ to obtain
+\[
+ (1+c)S\ge (m-30)/14 +mD,\qquad
+ c=\frac{a(1+a)}{28(1-D)}< a/24 .
+\]
+Since $a(1+c)<1/14$, for $m\ge30$ this yields
+\[
+ W_a=m-S/a\le 30-\frac{30D}{a(1+c)} ,
+\]
+which suffices.
+
+\paragraph{Seventeen to twenty-nine contributors.}
+Let $P$ project onto the affine dependencies among the $y_i$. We first bound each diagonal entry. Put
+\[
+ T_0=2-5a/2,\qquad
+ B=2-a^2/2+(1/27-\eta)T_0^2 .
+\]
+We claim $P_{ii}\le1/B$. When $P_{ii}>0$ put $w=Pe_i^{\,*}/P_{ii}$, where $e_i^{\,*}$ is the $i$th standard coordinate vector. Then $w_i=1$, and $|w|^2=1/P_{ii}$. Write $I,J$ for the sets of positive and negative coordinates of $w$ and put
+\[
+ T=\sum_{j\in I}w_j=\sum_{j\in J}|w_j|,\qquad
+ Y=\sum_{j\in J}|w_j|y_j,\qquad
+ V=\sum_{j\in I\setminus\{i\}}w_j y_j=Y-y_i .
+\]
+With $l=1-D-a^2/4,\ h=1-D+a$, we have $l\le G_{ii}\le h$ and
+\[
+ G_{ii}=y_i\cdot(Y-V)\le T\eta+(T-1)\sqrt{hG_{ii}} .
+\]
+Thus, by monotonicity in $G_{ii}$,
+\[
+ T\ge 1+\frac{l-\eta}{\sqrt{hl}+\eta}
+ \ge 1+\frac{1-a-a^2/2}{1+3a/2+a^2/4}\ge T_0>1 .
+\]
+For the middle step use $\sqrt{hl}\le(h+l)/2$.
+
+Using \eqref{eq:e} in $|V|^2$ in its two representations gives
+\[
+ \sum_{j\in I\setminus\{i\}}w_j^2+(T-1)\sum_{j\in I\setminus\{i\}} w_j e_j
+ \ \ge\ |V|^2
+ \ \ge\ 1-a^2/2-(T-1)e_i-\sum_{j\in J}|w_j|e_j .
+\]
+\newpage
+Hence $\sum_{j\in I\setminus\{i\}}w_j^2\ge 1-a^2/2-\eta T^2$.
+Since $|I|\ge2$, Cauchy's inequality gives $\sum_{j\in J}w_j^2\ge T^2/(m-2)$.
+Adding $w_i^2=1$ proves the claim, using $m\le29$ and $1/27-\eta>0$.
+
+For any affine dependence $w$, take the inner product of the two vector sums given by its positive and negative parts. The sums are equal, so \eqref{eq:e} gives
+\[
+  \sum_i |w_i|e_i\ge0 .
+\]
+In particular, take $w$ to be the projection by $P$ of a standard Gaussian vector. The mean absolute values are $\sqrt{2P_{ii}/\pi}$. It follows that
+\[
+ \frac{(1+a/4)S}{\sqrt B}
+ \ge (1+a/4)\sum_i \sqrt{P_{ii}}v_i
+ \ge D\sum_i\sqrt{P_{ii}}
+ \ge D\sqrt B(m-16).
+\]
+Here the last step uses $\sqrt{P_{ii}}\ge\sqrt B\,P_{ii}$. It remains to compare
+\[
+ W_a\le m-(m-16)\frac{BD}{a(1+a/4)}
+\]
+with \eqref{eq:edge}.
+
+\paragraph{The constants.}
+Put $K=30-40a$ and $x=D/a$. Write $B=B_0+T_0^2 a x$. At $x=14/K$ one has $14B\ge K(1+a/4)$. Indeed replace $x$ in $B$ by $14/30$ to lower the left side. After subtraction the resulting polynomial is
+\[
+ \frac{2}{27}-\frac{689a}{270}+\frac{3613a^2}{54}
+        -\frac{35a^3}{3}-\frac{175a^4}{8}>0 ,
+\]
+as the last three terms sum to at least $66a^2$ here and the remaining quadratic has negative discriminant.
+For $x\ge14/K$, monotonicity therefore gives $W_a\le16$. For $0<x\le14/K$ it suffices by affinity in $m$ to consider $16$ and $29$. At $29$ we need
+\[
+  \frac1x+\frac{13(B_0+T_0^2 ax)}{1+a/4}\ge K.
+\]
+The left side decreases on the interval, since $x<1/2$ and $13T_0^2a<2$. The endpoint was just checked. At $x=0$ the assertion follows from $m\le29$.
+\end{proof}
+
+\paragraph{Sharp limiting slope.}
+Use the thirty points $\pm e_j/\sqrt2$ about the midpoint on axes normal to the pair. They are at mutual distances at least one, each has $v_i=D$, and the endpoint distances are valid. For small positive $D/a$ the count is $30-30D/a$, so no coefficient above thirty can hold.
+\end{document}

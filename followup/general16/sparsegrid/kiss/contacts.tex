@@ -1,0 +1,426 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Contact stars on the reciprocal Barnes-Wall grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT STARS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\dd}{\Delta}
+\newcommand{\Sh}{\mathcal A}
+\newcommand{\com}{\mathcal C}
+\newcommand{\Ff}{\mathbb F_2}
+\newcommand{\qf}[2]{#1[#2]}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Contact stars on the reciprocal Barnes--Wall grid}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+
+Let $L$ be the Barnes--Wall lattice in dimension sixteen, scaled to
+minimum length two, and let $G=L^*$. A \emph{contact star} on $G$
+is a set $\com$ of vectors in $G$ of length two with pairwise
+distances at least two. This allows all cosets of $L$, including
+pairs of contacts with nonintegral inner product. The occupation
+of more distant sites is immaterial.
+
+\begin{theorem}\label{main}
+Every such star has size at most $4320$, attained by $L$. Put
+\[
+  h=4320-|\com|,\quad S=-\sum_{x\in\com}x,\qquad
+  \dd=1080I-\sum_{x\in\com}xx^t .
+\]
+Then $|S|\le 16h/7$ and the sum of absolute eigenvalues of $\dd$
+is at most $16h/3$. In particular every maximum star is a
+spherical $2$-design.
+\end{theorem}
+
+\begin{theorem}\label{missing}
+For $4319$ contacts,
+\[
+                     |S|^2=4,\qquad \dd=SS^t.
+\]
+Thus a single direction accounts for both missing moments.
+The vector $S$ is distinct from every contact and has squared
+distance at least three from each. If $S\in L$, or if no squared
+distance three occurs from $S$, it gives the unique extension to
+$4320$ contacts on $G$.
+\end{theorem}
+
+Section~1 gives a short proof of the sharp count.
+For the second theorem, low rank and a determinant bound for a
+lattice of small dimension force the missing moments to come
+from a single vector. The proof leaves open whether the candidate
+can fail separation. We give a necessary condition on such a failure.
+
+These results address a local question. They neither assume nor
+prove optimality for all packings on $G$. No optimality result
+on lattices or computational certificate is needed.
+
+\section{The count via orthogonal frames}\label{count}
+
+Here is a coordinate description including the facts about
+$G$ we need. Index coordinates by $V=\Ff^4$, let $D$ be the integer
+vectors of even coordinate sum, and write $C$ for the 32 binary
+words given by affine functions on $V$. Use zero-one lifts. Then
+\[
+ G=D+C/2,\qquad L=H\cup(H+\tfrac12\ones),\qquad
+ H=\{z\in D:\textstyle\sum_{i\in V} z_i i=0\text{ in }V\}.
+\]
+Indeed $G$ is closed under addition since affine supports meet
+evenly. Pairing with $D$ forces integral or all half-integral
+coordinates. The all-half vector pairs integrally with $G$.
+On integers the remaining conditions are exactly those for $H$.
+Also $2G\subset L\subset G$. All squared lengths in $G$ are integers
+and the minimum squared length is two. In $L$ it is four.
+
+Write $\Sh=\{p\in L:|p|^2=4\}$. In $H$ these are the 32 signed
+doubled axes and the signed indicators of the 140 affine planes
+in $V$. For the latter, any three distinct positions determine
+the fourth by addition. In the half-translate there are $2^{11}$
+choices of half signs by the five independent binary conditions
+on negative positions. Thus $|\Sh|=32+16\cdot140+2048=4320$.
+Its sum vanishes and its matrix sum is $1080I$ by coordinate
+transitivity and sign changes on any affine plane. Such changes
+preserve both lattices and can separate any two coordinates.
+
+Call a member of $G$ of squared norm two a root. Each nonzero
+even-norm coset of $L$ in $G$ has 32 roots forming sixteen
+orthogonal pairs of opposites. We verify this below.
+
+\paragraph{Frames in the even cosets.}
+For $z+c/2\in G$ put $f$ equal to the linear part of $c$ and
+$b=\sum_i z_i i$. These are additive labels since the sum of indices
+in the intersection of two affine supports is zero. They map onto
+$V^*\oplus V$ with kernel $L$ and squared norm parity $f(b)$.
+There are $15+15\cdot8=135$ nonzero even labels. In a single
+label, different root lines are orthogonal since the sum and
+difference lie in $L$, so there are at most 32 roots. In all we have
+480 signed pairs of unit entries and $30\cdot128$ half sign vectors
+on hyperplanes with even sign parity. This gives $135\cdot32$
+roots and proves the assertion.
+
+\paragraph{Counting.}
+Take $q\in\com\setminus L$ and this frame in $q+L$. The product
+$q\cdot v$ with a frame root is integral since $q-v\in L$, and
+has absolute value at most one since $q\pm v$ are nonzero in $L$.
+Its squares sum to eight using one root from each pair. Exactly
+eight signed roots therefore give $q\cdot v=1$. Each gives a missing
+$p=q-v$ in $\Sh$, since $|p-q|^2=2$.
+
+At one missing $p$ let $k$ count the contacts so assigned.
+The displacements $q-p$ have squared norm two, product $-1$ with
+$p$ and mutual products at most zero. Their sum has squared norm
+between $k^2/4$ and $2k$, so $k\le8$. Double counting proves
+$|\com\setminus L|\le|\Sh\setminus\com|$, as claimed.
+
+\section{Moment identities}
+
+Use $M=\Sh\setminus\com$ and $X=\com\setminus L$. Write $p\sim q$
+for $p\in M$, $q\in X$ with $p\cdot q=3$, exactly the incidences
+above. For each $q$ we have $\sum_{p\sim q}p=6q$, since its eight
+roots $v=q-p$ are orthogonal and sum to $2q$ by the frame expansion.
+At $p\in M$ put
+\[
+  k_p=\#\{q:q\sim p\},\quad d_p=8-k_p,\qquad
+  e_p=6p-\sum_{q\sim p}q .
+\]
+Then $\sum_M d_p=8h$. Writing $d=d_p$, projection along $p$ gives
+\begin{equation}\label{err}
+ e_p\cdot p=3d,\quad
+ \left|e_p-\tfrac34 d p\right|^2\le d(8-d)/4,\quad
+ |e_p|\le\sqrt{2d(d+1)}\le2d.
+\end{equation}
+Indeed, for the middle inequality subtract the squared axial component
+$k_p^2/4$ from the bound $2k_p$ on the squared sum of the displacements.
+If $d=1$, then $p-e_p$ has squared norm at most two and is nonzero
+by its product with $p$. Hence it is a root and $|e_p|^2=4$.
+
+Two counts, using first the sums and then the outer products, give
+\begin{equation}\label{mom}
+                 14S=\sum_M(d_pp+e_p),\qquad
+                 6\dd=\sum_M p e_p^t.
+\end{equation}
+For the first, the terms with $d_p$ sum to $8\sum_M p-6\sum_X q$
+and the others to $6\sum_M p-8\sum_X q$. For the second,
+$\sum_{p\sim q}pq^t=6\sum_X qq^t$ with the left sum over all edges.
+The triangle inequality now proves Theorem~\ref{main}, using the
+nuclear norm for matrices and $\|p e_p^t\|_*=2|e_p|$.
+
+\section{The possible vector sums for one missing contact}
+
+For the rest of the proof let $h=1$. The sum $S$ belongs to $G$
+and $|S|^2\le (16/7)^2$, so the possibilities are $0,2,3,4,5$.
+Test \eqref{mom} against $S$.
+
+If $|S|^2=5$, then $p\cdot S\le3$ by integrality and minimum
+squared length two. Hence $70\le 8(3+2\sqrt5)$, impossible.
+For $|S|^2=3$ we have $p\cdot S\le2$. At $d_p=1$ the vector
+$e_p$ has squared norm four and $e_p\cdot S\le5/2$. For
+$d_p\ge2$ use $|e_p|\le\sqrt3\,d_p$. Thus $42\le8(2+3)$,
+also impossible.
+
+\newpage
+\begin{lemma}\label{root}
+For any root $z$, $\dd[z]=z^t\dd z\le6$. If $S$ is a root
+then $\dd[S]<6$.
+\end{lemma}
+\begin{proof}
+We have $|p\cdot z|\le2$ by integrality and Cauchy--Schwarz.
+With $d=d_p$, at $d=1$ use $|e_p\cdot z|\le2$ since $e_p\pm z$
+are nonzero in $G$. For $d\ge2$ the product is half-integral and
+\[
+  |e_p\cdot z|\le2\sqrt{d(d+1)}<2d+1,\qquad
+  |e_p\cdot z|\le2d+1/2\le 9d/4 .
+\]
+Now $6\dd[z]\le\sum_M 2\cdot9d_p/4=36$.
+Equality for $z=S$ would require four nonzero $d_p$, all two,
+each contributing products $p\cdot S=\pm2$ and $e_p\cdot S=\pm9/2$
+with matching signs. Four terms of $\pm17/2$ cannot sum to
+$14|S|^2=28$.
+\end{proof}
+
+We will exclude both zero and two for $|S|^2$ by an integral
+rank argument. The matrix $\dd$ has trace four and rank at most
+eight by \eqref{mom}. Its negative eigenvalues have total absolute
+value at most $2/3$ by Theorem~\ref{main}. Also
+\begin{equation}\label{diag}
+       \dd l\in G,\qquad \dd[l]\equiv S\cdot l\pmod{2}
+                                      \quad(l\in L).
+\end{equation}
+Use $\dd=\sum_M pp^t-\sum_X qq^t$ and that an integer and its
+square have the same parity.
+
+\section{Small rank}
+
+Let $r$ be the rank of $\dd$. Its image is spanned by lattice
+vectors since $\dd L\subset G$. Let $B$ be the matrix of a basis
+for the intersection of this image with $G$. Then
+\begin{equation}\label{factor}
+             \dd=B K B^t,\qquad K=K^t\in\Z^{r\times r}.
+\end{equation}
+Indeed, extend the primitive basis to one of $G$. The entries of
+$\dd$ paired on both sides with the dual basis in $L$ are integral.
+The rows and columns beyond $r$ vanish by the choice of image.
+
+Write $D=\det(B^t B)$. The absolute product $J$ of nonzero
+eigenvalues is $D|\det K|\ge D$, by restriction to the image.
+
+\begin{lemma}\label{mindet}
+For $r=2$ we have $D\ge3$ and for $r=3$ we have $D\ge4$.
+In all ranks
+\begin{equation}\label{weight}
+          D\ \ge\ \left(\frac{\pi^{r/2}}{\Gamma(2+r/2)}\right)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a lattice of minimum at least $\sqrt2$, the translates of
+$(1-|x|^2)_+$ sum to at most one. For $m$ contributing vectors
+$y_i$ of length below one, the sum of squared pairwise differences
+over unordered pairs is at least $m(m-1)$ and at most
+$m\sum_i |y_i|^2$. Integrate over a fundamental region for
+\eqref{weight}.
+
+In dimension two a planar lattice of least squared length $a$ has
+Gram determinant at least $3a^2/4$, by reducing a second basis vector
+along a shortest. In rank three, if the least square is at least
+three, scale by $\sqrt{2/3}$ and use \eqref{weight}.
+Otherwise project off a shortest vector $b$ with $|b|^2=2$.
+The projected minimum square is at least $3/2$ by reduction
+along $b$. If strictly larger it is at least $15/8$, as the
+reduced lift has integral squared length and product
+$0,\pm1/2$ or $\pm1$ with $b$. The planar bound then suffices.
+
+In the remaining case we have two roots with product one up to sign.
+Their span in the lattice is primitive by the planar bound.
+Its triangular tiling has covering radius $\sqrt{2/3}$ by
+circumcenters. Any lattice vector off the plane has squared height
+at least $2-2/3$, giving $D\ge3\cdot4/3$.
+\end{proof}
+
+\newpage
+\begin{lemma}\label{rank}
+We have $r\le2$.
+\end{lemma}
+\begin{proof}
+For ranks five through eight the lower bound \eqref{weight} exceeds
+the upper bound $(16/(3r))^r$ by the nuclear norm. For example
+the lower bounds exceed $2,3/2,1,3/5$ respectively. All these
+comparisons follow with $\pi>3.14$.
+
+For $r=3,4$ the respective upper bounds on $J$, according to the
+number $j$ of negative eigenvalues, are
+\[
+\begin{array}{c|cc}
+ j &r=3&r=4\\ \hline
+ 0 &(4/3)^3 &1\\
+ 1 &(2/3)(7/3)^2 &(2/3)(14/9)^3\\
+ 2 &(1/3)^2(14/3) &(1/3)^2(7/3)^2\\
+ 3 &\text{---} &(2/9)^3(14/3)
+\end{array}
+\]
+by separate arithmetic-geometric mean inequalities with negative
+and positive totals at most $2/3$ and $14/3$. These are strictly
+smaller than the respective lower bounds $4,\pi^4/36$.
+\end{proof}
+
+\section{Excluding small vector sums}
+
+Assume $|S|^2\le2$. If $u\in G$ has $|u|^2\le4$ and
+$S\equiv u\bmod 2G$, then $S=\pm u$. Otherwise both
+$S\pm u$ have squared length at least eight, contrary to the
+parallelogram identity.
+
+\paragraph{Rank one.}
+In \eqref{factor} write $\dd=k aa^t$. We have $k|a|^2=4$ and
+$|a|^2\ge2$ integral. If $k=2$ then $\dd[a]=8$ at a root, violating
+\Lem{root}. Otherwise $k=1$ and \eqref{diag} gives
+$S\equiv a\bmod 2G$. This is impossible since $|a|^2=4$.
+
+\paragraph{Positive rank two.}
+The product of eigenvalues is at most four, so \Lem{mindet}
+gives $\det K=1$. A positive integral binary matrix of determinant
+one is congruent to the identity. Indeed its minimum is at most
+$2/\sqrt3$ by the planar bound, so an integral vector of norm one
+splits off. After changing basis, $\dd=aa^t+bb^t$ with $a,b$
+roots by the trace. Now $S\equiv a\pm b\bmod 2G$. Using the shorter
+sign forces $S$ to be a root equal up to sign to that sum. Thus
+$|a\cdot b|=1$ and $\dd[S]=6$, contrary to \Lem{root}.
+
+\paragraph{Indefinite rank two.}
+Here $J\le(2/3)(14/3)$. As $D$ is a multiple of $1/4$,
+we have $D=3$ and $\det K=-1$. Equality in the planar bound gives
+a basis $a,b$ of roots with product one. Write
+\[
+           K=\begin{pmatrix}u&v\\v&w\end{pmatrix}.
+\]
+Thus $u+v+w=2$ and $uw-v^2=-1$.
+Up to interchanging $u,w$ the only triples are
+$(0,-1,3),(0,1,1),(1,-2,3)$. Indeed $(u-w)^2=8-4v-3v^2$
+must be a nonnegative square. In the first two cases $\dd[b]=8$
+and in the last $\dd[a-b]=8$. All violate \Lem{root}.
+This finishes the proof that $|S|^2=4$.
+
+\section{The eight missing incidences}
+
+If $S\in L$, its product with a member $p\in M$ different from
+$S$ is at most two. In the equation
+\[
+              56=\sum_M(d_p\,p\cdot S+e_p\cdot S)
+\]
+each such term is at most $6d_p$, and the term at $p=S$,
+if present, equals $7d_p$. Since $\sum d_p=8$ we must have
+$S\in M$, $d_S=8$ and $e_S=6S$. Thus $\dd=SS^t$ and
+$S$ has no neighbors in $X$ at squared distance two. Squared
+distances from $S$ to $G$ of even squared norm are even, so $S$
+is admissible.
+
+If $S\notin L$, then $p\cdot S\le3$ for all $p\in M$.
+Each contribution is at most $7d_p$ and equality is required.
+For every $d_p>0$, $p\cdot S=3$ and $e_p=d_p S$. By \eqref{err}
+this forces $d_p=1$. The eight positions are precisely the eight
+neighbors of $S$ in $\Sh$. At each, the seven actual displacements
+$v=q-p$ together with $S-p$ form eight orthogonal roots.
+Indeed $S-p=-2p-\sum v$. Its squared norm two forces equality
+in the bound $|\sum v|^2\le14$, so the seven are orthogonal,
+and then the eighth is orthogonal to them. In particular $S$
+is not already present. Also $\sum_{p\sim S}p=6S$ by the frame
+calculation, so \eqref{mom} gives $\dd=SS^t$ again.
+
+
+\section{A remaining separation question}
+
+Suppose $S\notin L$. A member $x$ of $\com$ at squared distance
+two or three from $S$ must be external. Moreover $x$ cannot share
+a neighbor $p\in\Sh$ with $S$, since at such $p$ their displacements
+would be orthogonal, giving squared distance four.
+
+Let $v_1,\ldots,v_8$ be the orthogonal roots giving the eight
+neighbors $S-v_j$. Write $z=S-x$. Then
+\[
+ (S-v_j)\cdot x=3-|z|^2/2+v_j\cdot z,\qquad
+                          \sum_j v_j\cdot z=2S\cdot z=|z|^2.
+\]
+The product on the left is integral and at most two since there
+is no shared neighbor. For $|z|^2=2$ this would give $v_j\cdot z\le0$
+throughout, impossible. This proves Theorem~\ref{missing}, since any
+extension must add $S$ by the zero-sum conclusion of Theorem~\ref{main}.
+
+For $|z|^2=3$ we need exactly seven products $1/2$ and one
+$-1/2$ by half-integrality with odd numerator. This is equivalent
+to seven of the neighbor products on the left being two and the
+last one being one. Interchanging $x$ and $S$ gives the same
+condition using the frame for $x$.
+
+These conditions can occur for a pair in isolation. For instance
+take the following doubled coordinates, in binary index order from
+zero to fifteen.
+\begin{Verbatim}[fontsize=\small]
+2S = (0,0,0,0,0,0,0,0, 1,-1,-1,-1,-1,-1,-1,-3)
+2x = (1,0,0,-1,0,-1,-1,-2, 1,0,0,-1,0,-1,-1,-2)
+\end{Verbatim}
+The vectors lie in $G$ by the affine fractional parts and even
+coordinate sums. Their squared norms are four and their product
+is $5/2$. Checking the eight neighbors of either against the other
+gives the indicated products. Whether such a pair can occur with
+all the incidences required by a star of size $4319$ remains open
+here.
+
+\paragraph{Small checks.}
+The accompanying \code{check.py} verifies the frame counts,
+the numerical comparisons and this example in integer and rational
+arithmetic. The coordinate definitions in Section~1 suffice to
+reconstruct all the objects. The sharp upper bound and moment
+identities do not depend on these checks.
+\end{document}

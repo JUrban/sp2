@@ -207,34 +207,43 @@ struct Search {
     }
     return false;
   }
-  void run(int a, int b) {
-    vector<int> candidates;
-    for (int i = 0; i < N; i++)
-      if (prod[0][i] <= 0 && prod[a][i] <= 0 && prod[b][i] <= 0)
-        candidates.push_back(i);
-    int n = candidates.size();
-    need(n <= limit);
+  void exclude(vector<int> const &candidates, int want, bool weighted = false) {
+    // When weighted, insert a second, mutually adjacent copy of every
+    // vertex with both marked signs negative.
     vector<pair<int, int>> sorted;
     for (int i : candidates) {
       int d = 0;
       for (int j : candidates)
         d += prod[i][j] <= 0;
       sorted.emplace_back(-d, i);
+      if (weighted && R[i][1] + R[i][2] == -2)
+        sorted.emplace_back(-d, i);
     }
     sort(sorted.begin(), sorted.end());
+    int n = sorted.size();
+    need(n <= limit);
     Bits all;
     for (int i = 0; i < n; i++) {
       all.set(i);
       for (int j = 0; j < n; j++)
-        if (prod[sorted[i].second][sorted[j].second] <= 0)
+        if (i != j &&
+            (sorted[i].second == sorted[j].second || prod[sorted[i].second][sorted[j].second] <= 0))
           neighbor[i].set(j);
     }
-    bool result = find(all, 14);
-    cout << a << " " << b << " candidates " << n << " nodes " << nodes << " extension " << result
-         << endl;
+    bool result = find(all, want);
+    cout << " candidates " << n << " nodes " << nodes << " extension " << result << endl;
     need(!result);
   }
+  void run(int a, int b) {
+    vector<int> candidates;
+    for (int i = 0; i < N; i++)
+      if (prod[0][i] <= 0 && prod[a][i] <= 0 && prod[b][i] <= 0)
+        candidates.push_back(i);
+    cout << a << " " << b;
+    exclude(candidates, 14);
+  }
 };
+#ifndef CHARGED
 int main() {
   initialize();
   triples();
@@ -242,3 +251,4 @@ int main() {
     Search{}.run(a, b);
   cout << "PASS. No nonconstant orthogonal triple extends to 17." << endl;
 }
+#endif

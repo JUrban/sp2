@@ -382,6 +382,7 @@ set<uint32_t> pairsDone;
 set<Key> halfDone;
 set<Case> exactDone;
 int64_t rows = 0;
+// The AXIS variant uses the extra lemmas in ../axis/.
 void replay() {
   for (int test = 0; test < 2086; test++) {
     int m = get(cin, 1, 16);
@@ -404,22 +405,34 @@ void replay() {
       int id = get(cin, 0, 240 * 32 - 1), a = id / 32, k = id % 32;
       int64_t w = get(cin, 1, 1000000000);
       int b = -1;
+      int count = 0;
+      for (int i : p)
+        count += rv[a][i] == 2;
       if (k >= 1 && k <= 14) {
+#ifdef AXIS
+        need(count == 1);
+#endif
         int cur = 0;
         for (int t = 0; t < 16; t++)
           if (t % 8 != a % 8 && ++cur == k)
             b = a / 16 * 16 + t;
         need(b >= 0);
       } else if (k >= 15) {
-        need(k - 15 < m && rv[a][p[k - 15]] == 1);
+        need(k - 15 < m);
+#ifdef AXIS
+        int j = p[k - 15], units = 0;
+        for (int t = 0; t < 16; t++)
+          units += rv[16 * (a / 16) + t][j] == 2;
+        need(count == 0 && units == 2 && rv[a][j] == 0);
+#else
+        need(rv[a][p[k - 15]] == 1);
+#endif
       }
-      int cap = 16;
-      for (int i : p)
-        if (rv[a][i] == 2) {
-          cap -= 8;
-          if (b >= 0)
+      int cap = 16 - 8 * count;
+      if (b >= 0)
+        for (int i : p)
+          if (rv[a][i] == 2)
             cap -= 4 * rv[b][i];
-        }
       need(0 <= cap && cap <= 16);
       cost += w * cap;
       for (int h = 0; h < 1920; h++)
@@ -427,8 +440,13 @@ void replay() {
           int v = 1;
           if (b >= 0)
             v += xv[b][h];
-          if (k >= 15)
+          if (k >= 15) {
+#ifdef AXIS
+            v += (val[p[k - 15]][h] == -4);
+#else
             v += (val[p[k - 15]][h] == -2);
+#endif
+          }
           need(0 <= v && v <= 2);
           score[h] += w * v;
         }

@@ -10,6 +10,8 @@ the least sum of squared distances to the centroid is $m-(2d-m)/m$. Its only min
 
 For unit balls (minimum distance two) double the answer. In dimension sixteen this covers $22\le m\le32$. A [sharper exchange argument](more/README.md) handles $m=21$ as well. The [earlier bounds](../cap/README.md) include $m=d+2$, with a different answer. [Two affine relations](../stress/README.md) handles $m=d+3$. None of these results asserts optimal density for infinite packings.
 
+The [combined theorem](../finite/README.md) now includes the intermediate sizes and gives a shorter proof by deletion above $d+4$ for $d\le16$. See especially [the twenty-point case](twenty/README.md).
+
 The main calculation uses a matching obtained by rounding the projection onto linear dependencies. On the orthogonal complement of the ones, the centered Gram matrix has rank at most $d$. A Schur complement must vanish. Convexity reduces the resulting inequality to 41 tests in one parameter $p=m-d$, for all $p\ge5$ at once. The proof uses [Edmonds' matching polytope theorem](https://www.epfl.ch/labs/disopt/wp-content/uploads/2018/09/matching_polytope.pdf).
 
 **Reproduce the calculation** with the Python standard library.

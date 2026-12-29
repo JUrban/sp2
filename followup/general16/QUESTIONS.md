@@ -2,11 +2,19 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 22:51 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 23:07 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
+
+**A positive weight.** The [smoothing theorem](defect/cardinal/mean/README.md) gives a positive $U$ with $U*Y=1$ for every reference. For arbitrary two-separated $P$, write $W=U*P$ and take $p\in P$. Any of the following individual bounds would suffice to prove the sharp density. The first implies the second and the second implies the third.
+$$
+   \int U(x-p)W(x)\,dx\le16,\qquad
+   \int U(x-p)\log W(x)\,dx\le0,\qquad
+   \int U(x-p)/W(x)\,dx\ge16 .
+$$
+The last condition gives a fractional volume at each site. Test the strength of the scalar inequalities and see whether an averaged statement can exploit the equation $(1-\Delta/(4\pi^2 a))W=V$. Finite derivative tests on $C$ in place of smoothing violate the first bound, so the positive tails matter. Before investing in a conditional proof look for actual configurations violating the proposed inequality.
 
 **Can the local rule pay for itself?** The [axial averages](defect/columns/axial/README.md) work. Above ten the hypotheses are confined to contact spheres of size greater than 3900. Below ten there remains a very strong rule. Can bad pairs amortize themselves? First return to the general problem. Look for necessary inequalities for a density maximum that fail on the witness to the three-point obstruction. A global product rule alone is too strong for pieces separated by gaps.
 

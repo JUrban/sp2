@@ -11,6 +11,8 @@
 * Theorem 8 also allows unit-vector marks in any dimension subject to a finite semidefinite test. [Section 8](color.pdf#page=10) gives a simpler graph test for the color version. For integer squared distances, connect pairs with squared distance divisible by four. Require that within each component no pair have squared distance congruent to three modulo four.
 * [Proposition 10](color.pdf#page=11) is a signed inequality for arbitrary packings. A density excess forces an extensive positive sum even after optimizing the mark matrix. A single pair with squared distance in $(7,8)$ shows why the sum can be positive. The unrestricted density question remains open.
 
+**[Extension to pieces and low counts](cross/README.md).** One can now use different colors on components at finite separation and delete sites with a small enough weighted degree, even locally.
+
 ## Review order
 
 1. **Global upper bound.** Sections 1–5 give the full argument. The new modular kernel changes the sign in a cusp transformation. This shifts a sine to a cosine in space. On the frequency side the new function is positive away from the zero spheres and is dominated by the earlier one. Check both the factor three in the kernel and the continuation to squared frequencies below one. The difference vanishes at zero and is positive right above it.

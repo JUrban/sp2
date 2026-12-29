@@ -1,0 +1,732 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Matching two close orientations of Barnes--Wall},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TWO ORIENTATIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\interior}{\operatorname{int}}
+\newcommand{\Pper}{\operatorname{Per}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\q}{\mathcal Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\mL}{\mathcal L}
+\newcommand{\Lin}{\mathcal L_{\mathrm{in}}}
+\newcommand{\ta}{\tau}
+\begin{document}
+\noindent{\sffamily\color{ink}\huge\bfseries Matching two close orientations\\[2pt]
+of Barnes--Wall\par}
+\vspace{2mm}
+\noindent{\sffamily\color{leaf}AN EXACT COMMON PARTITION AND STRICT LOSS FOR FINITE CHANGES}
+\medskip
+
+Let $L$ be the Barnes--Wall lattice in dimension sixteen, scaled to
+minimum distance two. Write $Y=t+AL$ for a second copy, with $A$
+orthogonal. There is no restriction on the translation $t$.
+In particular no choice of common periods is assumed.
+
+\begin{theorem}\label{pack}
+There are constants $\epsilon,\eta>0$ with the following
+properties whenever $\|A-I\|_{\op}<\epsilon$.
+\begin{enumerate}
+\item Every packing with separation two and all its centers
+within distance $\eta$ of $L\cup Y$ has upper number density
+at most $1/16$, hence occupied fraction at most $\pi^8/(16\cdot8!)$.
+Arbitrary subsets can be used on each side.
+\item Delete any finite set $D\subset L$. Insert a nonempty finite
+set $E$ disjoint from $L$, each point within distance $\eta$ of
+$L\cup Y$, such that $(L\setminus D)\cup E$ has separation two. Then
+\[
+                        \#E<\#D .
+\]
+There is no upper limit on the size of the change.
+\end{enumerate}
+\end{theorem}
+
+A small change of orientation allows an unbounded change in
+position far from the origin. We prove the first conclusion
+by distributing the mass of each site in $Y$ among nearby
+sites in $L$, with total mass one received at each site of $L$.
+This also prevents a finite increase in the second part.
+We rule out a tie by tracing paths in the
+support of the distribution and using rigidity for small
+displacements in the remaining region.
+
+The input specific to dimension sixteen is the convex hull
+theorem of \cite{hull}, including its finite polynomial check,
+and elementary properties of the contacts. Our constants are
+existential. Allowing arbitrary insertions with no second model
+would be enough to prove the general sphere packing conjecture in
+this dimension \cite{rep}. That problem remains open.
+\section{A matching criterion in any dimension}
+
+For a full lattice $L\subset\R^n$, $n\ge2$, write
+$\Pper_L f(v)=\sum_{s\in L} f(v-s)$.
+Fix $R>0$ and assume
+\begin{equation}\label{hull}
+ v\in\interior\conv\q(v)
+ \quad(v\notin L),\qquad
+ \q(v)=\{s\in L:|v-s|<R\}.
+\end{equation}
+The interior is taken in $\R^n$. We refer to a point modulo $L$
+as a phase and write $d_L(v)=\dist(v,L)$.
+
+\begin{theorem}\label{partition}
+Under \eqref{hull}, fix any sufficiently small $a>0$. There are
+$\epsilon,h,c>0$ depending only on $L,R,a$ such that for every
+orthogonal $A$ with $\|A-I\|_{\op}<\epsilon$ there is a smooth
+nonnegative function $K$ with
+\begin{equation}\label{common}
+ \supp K\subset B_{R-h}(0),\qquad
+               \Pper_L K=\Pper_{AL} K=1.
+\end{equation}
+For $Y=t+AL$ put an edge between $x\in L$ and $y\in Y$ if
+$K(y-x)>0$, regarding the two sides as distinct even at
+coincidences. For every vertex $p$ at distance at least $a$
+from the opposite lattice translate, the convex hull of its
+neighbors contains $B_c(p)$.
+\end{theorem}
+
+Thus the matrix of the weights $K(y-x)$ has all row and column
+sums one. In particular every finite set on either side has
+at least as many neighbors as elements. The graph is locally
+finite, so it admits a perfect matching. For instance, for
+finitely many prescribed vertices on both sides, use finite
+Hall matchings separately to cover each side's prescribed
+vertices. Their union has degree at most two and alternating
+paths and cycles allow a matching covering all the prescribed
+vertices. Indeed on a path of even length both ends are on the
+same side, so at least one is not prescribed, while odd paths
+and cycles have perfect matchings. Pass to a limit along an
+exhaustion. We only need the weighted statement.
+
+\paragraph{Outline.}
+The common period sums are easy without the radius requirement.
+We first construct a signed common partition which has the right
+support and sign near phases of coincidence. The main difficulty
+is that the available labels can collapse to just one there.
+Away from coincidence use \eqref{hull} to interpolate at the
+correct first moment. A finite translation identity then gives
+an exact correction for the rotation. The proof uses the real
+affine span in \eqref{hull}. The differences of nearby labels
+need not generate the full lattice as an integer group.
+\section{Coordinates and a starting partition}
+
+Put
+\[
+           B=(A-I)(A+I)^{-1},\qquad M_\pm=I\pm B .
+\]
+Then $B$ is skew, $M_- A=M_+$ and $|M_-u|\ge |u|$.
+In these coordinates the lattices are $M_\pm L$, of equal
+covolume. We will obtain a common partition $P_B$ supported
+strictly inside the radius-$R$ ball, with a uniform margin.
+Taking $K(u)=P_B(M_-u)$ will give \eqref{common}.
+All smallness statements are for $B\to0$, allowing arbitrary
+kernels of the skew map. The construction at $B=0$ gives the
+limiting function as well.
+
+Fix a centered fundamental parallelepiped $D$ of $L$ and a
+smooth even probability bump $\psi$ of compact support. Put
+\begin{equation}\label{base}
+ f_B=\frac{\ones_{M_+D}*\ones_{M_-D}*\psi}{\vol(M_+D)} .
+\end{equation}
+This is smooth with common compact support for small $B$ and
+tends to $f_0$ with all derivatives. Indeed one can integrate
+the translated bump on two fixed copies of $D$ after linear
+changes of variables. It sums to one over each of $M_\pm L$,
+by periodizing the corresponding parallelepiped before smoothing.
+Moreover
+\begin{equation}\label{moment}
+                       \sum_{s\in L}s f_0(v-s)=v .
+\end{equation}
+The Fourier transform of $f_0$ vanishes to order at least two
+at each nonzero dual vector because of the two parallelepiped
+factors. Its gradient vanishes at zero by evenness. Thus the
+periodization of $u f_0(u)$ vanishes identically, giving
+\eqref{moment}.
+
+\paragraph{Local changes.}
+A family of functions $g_s(v)$, $s\in L$, with finitely many
+nonzero terms, contributes the single function
+\[
+                 \mL g(u)=\sum_s g_s(u+s).
+\]
+Here $s$ is the label for the displacement $v-s$ in local phase
+coordinates $v$. Define $T_s g(v)=g(v+Bs)$ for a scalar function
+$g$. Reindexing by $q-s$ in the period sum over $q\in L$ gives
+\begin{equation}\label{local}
+ \Pper_{M_\pm L}(\mL g)(u)
+   =\sum_{k\in L}\left(\sum_s T_{\mp s}g_s\right)(u-M_\pm k).
+\end{equation}
+We will preserve both inner sums pointwise for each local change.
+This suffices even where the images of their supports overlap.
+All functions being summed are compactly supported.
+\section{A uniform local extension for skew maps}
+
+The following elementary observation lets us adjust the first
+moment near phase zero. A bound uniform in $B$ matters here.
+Inverting $B$ on its image could cost an arbitrarily large factor.
+
+\begin{lemma}\label{extension}
+Fix $\rho>0$. Suppose a smooth vector field $E$ on $B_{20\rho}(0)$
+satisfies $\divg(BE)=0$. There is a smooth vector field $F$
+compactly supported in the interior of this ball which agrees
+with $E$ on $B_{6\rho}(0)$, has $\divg(BF)=0$, and satisfies
+\[
+           \|F\|_\infty\le C_{n,\rho}\|E\|_{C^1}.
+\]
+\end{lemma}
+\begin{proof}
+For $B=0$ use a cutoff. Otherwise divide $B$ by its operator
+norm and choose orthogonal coordinates $(z,w)$ so that the
+normalized map is $J\oplus C$. Here $J$ is a quarter turn on a
+two-plane, $\|C\|_{\op}\le1$. This uses the real orthogonal
+normal form of a skew map. Write $E=(E_1,E_2)$.
+
+Take smooth cutoffs $\chi(z),\theta(w)$ equal to one for norms
+at most $7\rho$ and supported inside the respective balls of
+radius $10\rho$. Let $\phi(z)$ be a probability bump in the
+annulus $8\rho<|z|<9\rho$. Begin with
+\[
+ U_1=\chi\theta E_1,\qquad
+ U_2=\theta(w)\left(\chi(z) E_2(z,w)
+      -\phi(z)\int_{\R^2}\chi(y)E_2(y,w)\,dy\right).
+\]
+In dimension two omit the second component and set $\theta=1$.
+Define $g=\divg(J U_1,C U_2)$, meaning the ordinary divergence
+of this vector field. At each $w$ the planar integral of $g$
+is zero, by construction of $U_2$. Also $g=0$ on
+$|z|,|w|\le7\rho$ and $\|g\|_\infty\le C_{n,\rho}\|E\|_{C^1}$.
+
+We need a compactly supported planar field $V(z,w)$ with
+$\divg_z V=g$, zero on $B_{6\rho}(0)$. Write $(r,\alpha)$ for
+polar coordinates of $z$, suppressing $w$. Put
+\[
+ G(\alpha)=\int_0^\infty g(t,\alpha)t\,dt
+\]
+and take a smooth function $\gamma$ in $8\rho<r<9\rho$ with
+$\int_0^\infty r\gamma(r)\,dr=1$.
+Take the radial and tangential components
+\[
+ V_r=\frac1r\int_0^r \big(g(t,\alpha)-\gamma(t)G(\alpha)\big)t\,dt,
+ \qquad
+ V_\alpha=r\gamma(r)\int_0^\alpha G(\omega)\,d\omega .
+\]
+The latter is periodic since $\int G=0$ on the circle. The
+divergence is $g$. Near $z=0$ the vector is
+$z\int_0^1 g(tz,w)t\,dt$, so it is smooth. It vanishes for
+$|z|\ge10\rho$ and for $|w|\ge10\rho$, and also on the inner
+ball as required. Its norm is at most a fixed multiple of
+$\|g\|_\infty$. Now take $F=(U_1-J^{-1}V,U_2)$.
+\end{proof}
+
+\section{Barycentric weights away from zero}
+
+Take $0<20\rho<a/2$, with $a$ less than one tenth of both $R$
+and the shortest nonzero lattice length. We use open coordinate
+balls in $\R^n/L$ with chosen bounded lifts to $\R^n$ on which
+the quotient map is one-to-one.
+
+On the compact set $d_L(v)\ge 5\rho/2$ of phases choose finitely
+many coordinate balls with compact closures inside larger such
+balls in $d_L(v)>2\rho$. Choose a smooth nonnegative partition
+subordinate to these balls with sum one on that compact set and
+with support compactly inside the respective larger balls.
+On each larger ball choose fixed labels
+\[
+                       q_0,\ldots,q_n\in L
+\]
+forming a real affine basis and satisfying $|v-q_j|<R$ with
+uniform slack on its closure in the chosen lift. This is possible
+by \eqref{hull}, shrinking the balls before taking a finite
+cover. These bases will be used only for the last correction.
+
+\begin{lemma}\label{weights}
+There is a smooth nonnegative function $w$ supported in
+$B_{R-h_0}(0)$ for some $h_0>0$, satisfying
+\begin{equation}\label{bary}
+   \sum_s w(v-s)=1,\qquad \sum_s s\,w(v-s)=v
+                     \quad\text{for }d_L(v)\ge\rho/2.
+\end{equation}
+At each such phase, the labels of its positive weights contain
+$v$ in the interior of their convex hull. In each larger ball
+all the chosen basis labels have weights bounded below by
+a positive constant. Also $w(v)$ is bounded below away from
+zero for $\rho/2\le |v|\le6\rho$.
+\end{lemma}
+\begin{proof}
+The strict interior inclusion persists with $R$ replaced by
+$R-h_0$ on $d_L(v)\ge\rho/3$ for some $h_0>0$. Indeed at each
+phase it is witnessed by finitely many labels at distances
+strictly below $R$, and it persists nearby. Use compactness.
+Shrink $h_0$ to include the specified basis labels and the
+zeroth label near zero with strict slack.
+
+Take a smooth bump $\phi(u)$ positive precisely on
+$|u|<R-h_0$ and zero elsewhere. For each phase in
+$d_L(v)>\rho/3$ minimize over $z\in\R^n$
+\[
+                \sum_{s\in L}\phi(v-s)e^{z\cdot(v-s)} .
+\]
+This is coercive by the interior property and has positive
+definite Hessian. The unique minimizing $z$ is periodic and
+smooth in $v$ by the implicit function theorem. Normalize the
+summands there to have sum one. Their first centered moment
+vanishes by stationarity. They depend on $v-s$ alone because
+$z$ and the denominator are periodic. Extend by a smooth periodic
+cutoff equal to one for $d_L(v)\ge\rho/2$ and supported in
+$d_L(v)>\rho/3$. Compactness gives the stated positive lower
+bounds.
+\end{proof}
+
+\section{Making the central part nonnegative}
+
+For $s\in L$ write
+\[
+      D_s h(v)=\frac12\int_{-1}^1 h(v+tBs)\,dt .
+\]
+These segment averages commute, preserve positivity and satisfy
+\begin{equation}\label{diff}
+             T_s-T_{-s}=2D_s (Bs\cdot\nabla).
+\end{equation}
+Only finitely many labels occur in the following construction.
+Choose a finite set $I\subset L\setminus\{0\}$ including a
+lattice basis and all nonzero $s$ with $|s|\le21\rho+C$,
+where $C$ bounds the support radii of $f_B$ and $w$ for
+all sufficiently small $B$. Fix this set before further
+shrinking the allowed norm of $B$. Put
+\[
+ \A=\prod_{s\in I}D_s,\quad \A_s=\prod_{j\in I\setminus\{s\}} D_j,
+ \qquad H_s(v)=D_s\big[f_B(\,\cdot-s)\big](v),\quad
+ G(v)=\sum_{s\in I}s H_s(v).
+\]
+In the ball of radius $20\rho$, $G\to v$ in $C^1$ by
+\eqref{moment}. Moreover
+\begin{equation}\label{div}
+ \divg(BG)=\tfrac12\sum_{s\in I}
+        \big[f_B(v-s+Bs)-f_B(v-s-Bs)\big]=0
+\end{equation}
+by the two period sums. Indeed the missing label zero cancels
+and no other labels contribute there for small $B$, since
+$M_\pm$ do not contract lengths and the supports are bounded.
+By Lemma~\ref{extension} applied to $v-G(v)$ there exists a
+smooth correction $F$, supported inside the ball of radius
+$20\rho$, with $\|F\|_\infty=o(1)$ and $\divg(BF)=0$, such that
+$G+F=v$ on $B_{6\rho}$. Here $\divg(Bv)=\Tr B=0$.
+Distribute $F$ over a fixed basis in $I$ by its real coordinates.
+This adds $O(\|F\|_\infty)$ to the scalar fields $H_s$, giving
+fields $H'_s$ with $\sum sH'_s=G+F$.
+
+Choose smooth radial cutoffs $0\le\chi,\zeta\le1$ with
+\[
+ \chi(v)=
+ \begin{cases}1&|v|\le4\rho,\\0&|v|\ge5\rho,\end{cases}
+ \qquad
+ \zeta(v)=
+ \begin{cases}0&|v|\le\rho,\\1&|v|\ge2\rho.\end{cases}
+\]
+For $s\in I$ set
+\[
+       b_s(v)=(1-\chi(v))H'_s(v)+\chi(v)\zeta(v)w(v-s),
+       \qquad \Delta_s=b_s-H_s .
+\]
+The $\Delta_s$ have compact support inside $B_{20\rho}$.
+Their first moment satisfies
+\begin{equation}\label{delt}
+  \sum_{s\in I}s\Delta_s(v)=F(v)+(\zeta(v)-1)v,\qquad
+    \divg\left(B\sum_{s\in I}s\Delta_s\right)=0 .
+\end{equation}
+For the first identity use \eqref{bary} where $\chi\zeta$ is
+nonzero, and $G+F=v$ on the support of $\chi$. The second
+follows since a radial multiple of $Bv$ has zero divergence.
+
+To obtain an exact partition define
+\begin{equation}\label{exact}
+ g_s=\A_s\Delta_s\quad(s\in I),\qquad
+ g_0=-\sum_{s\in I}T_s g_s,\qquad
+ p_B=\A f_B+\mL g ,
+\end{equation}
+using zero for all other labels. The sum $\sum_{s\in L}T_sg_s$
+vanishes by definition. By \eqref{diff} and \eqref{delt},
+\[
+          \sum_{s\in I}(T_s-T_{-s})g_s
+             =2\A\,\divg\left(B\sum_{s\in I}s\Delta_s\right)=0.
+\]
+Thus $\sum_{s\in L}T_{-s}g_s$ vanishes as well. By
+\eqref{local}, $p_B$ sums to one over both lattices.
+\begin{lemma}\label{inner}
+The functions $p_B$ are smooth with common compact support and
+converge uniformly to $p_0$. The following properties hold.
+\begin{enumerate}
+\item On $d_L(v)\ge2\rho$ one has
+$\sum_s s\,p_0(v-s)=v$.
+\item On $|v|\le3\rho$ all $p_B(v-s)$ are nonnegative, vanishing
+unless $|v-s|\le R-h_1$ for some $h_1>0$ uniform in small $B$.
+For $2\rho\le |v|\le3\rho$ one has $p_0(v-s)=w(v-s)$
+for every $s\in L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Uniform convergence follows from the finite formulas. Even if
+the plane in the extension lemma varies with $B$, the added term
+tends uniformly to zero, and translations and averages over
+shrinking segments tend uniformly to the identity on the fixed
+smooth functions. At $B=0$ take $F=0$.
+In the local ball, the contribution at each label to $\mL g$
+can only be its own $g_s$, since the changes are supported
+in $B_{21\rho}$ in local coordinates and $42\rho$ is smaller
+than the lattice minimum. At $B=0$ formula \eqref{delt}
+therefore gives the first assertion there by \eqref{moment}.
+Outside this chart there is no change. The assertion is
+equivariant on translating the chart by a lattice vector since
+the mass at $B=0$ is one.
+
+For $|v|\le3\rho$ and $s\in I$, exact cancellation in
+\eqref{exact} gives
+\[
+        p_B(v-s)=\A_s b_s(v)
+               =\A_s[\zeta(\cdot)w(\cdot-s)](v)
+\]
+for small $B$, since the translated arguments remain in
+$B_{4\rho}$. This proves nonnegativity and the radius margin
+for nonzero labels, using the fixed support of $w$.
+Nonzero labels outside $I$ give zero here. At $B=0$ the zeroth
+label has weight $1-\zeta(v)+\zeta(v)w(v)$ by the period sum
+and \eqref{bary}, with weight one at $\zeta=0$.
+This has a uniform positive minimum by Lemma~\ref{weights}.
+Uniform convergence proves positivity there also for small $B$.
+\end{proof}
+\section{Moving the remaining terms onto allowed labels}
+
+We give the finite translation identity needed here in detail.
+
+\begin{lemma}\label{reloc}
+Fix a real affine basis $q_0,\ldots,q_n$ from $L$ and a label
+$s\in L$. There is a positive average $D$ of finitely many
+translations $T_r$, and there are finite real linear combinations
+$W_j$ of such translations, independent of the function $f$,
+for which
+\begin{equation}\label{move}
+      \sum_{j=0}^n T_{\pm q_j} W_j f=T_{\pm s}D f
+\end{equation}
+for both choices of sign. The coefficients and labels of all
+translations can be fixed independently of $B$. At $B=0$,
+$W_j$ is multiplication by the affine coordinate of $s$ at
+$q_j$ relative to this basis.
+\end{lemma}
+\begin{proof}
+The coordinates are rational since the labels are lattice
+vectors. Choose integers $k\ge1,n_1,\ldots,n_n$ with
+$k(s-q_0)=\sum_{j=1}^n n_j(q_j-q_0)$.
+Use
+\[
+           D=\frac1k\sum_{i=0}^{k-1}T_{2i(s-q_0)}.
+\]
+There are finite translation operators $P_j$ such that
+\[
+ (T_{2(s-q_0)}-I)D
+  =\frac{T_{2k(s-q_0)}-I}{k}
+  =\sum_{j=1}^n (T_{2(q_j-q_0)}-I)P_j.
+\]
+Simply telescope along the steps $2(q_j-q_0)$ with the indicated
+integer multiplicities and signs. A negative step uses
+$T_{-r}-I=-(T_r-I)T_{-r}$. Thus $P_j$ reduces to $n_j/k$ at
+$B=0$. Put $P_0=D-\sum_{j\ge1}P_j$ and
+$W_j=T_{q_j-s}P_j$. Then the minus identity follows from
+$\sum P_j=D$ and the plus identity from
+$\sum T_{2q_j}P_j=T_{2s}D$.
+\end{proof}
+
+We apply Lemma~\ref{reloc} only away from the zero phase.
+Choose a smooth $L$-periodic cutoff $0\le\tau\le1$ equal to zero
+on $d_L(v)\le5\rho/2$ and to one on $d_L(v)\ge3\rho$.
+Split
+\[
+      p_B=p_B^{\rm good}+r_B,\qquad
+      p_B^{\rm good}=(1-\tau)p_B+\tau w,\qquad
+      r_B=\tau(p_B-w).
+\]
+By Lemma~\ref{inner}, $p_B^{\rm good}$ is nonnegative, smooth
+and supported in a fixed ball of radius less than $R$. It need
+not have the required period sums. Its limit $p_0^{\rm good}$
+agrees with $w$ everywhere on $d_L(v)\ge2\rho$.
+
+Use the fixed phase partition from Section 4, with functions
+$\chi_i$ in their chosen lifts and bases $q_{i0},\ldots,q_{in}$.
+Set
+\[
+           r_{is}(v)=\chi_i(v)r_B(v-s),
+           \qquad r_B=\sum_i\mL(r_{i\bullet}),
+\]
+where each product in the first equation is extended by zero
+outside the lift. The second follows since the translates of
+the partition functions sum to one on the support of $r_B$.
+Only a fixed finite set of pairs $(i,s)$ is needed. At $B=0$,
+for each $i$ we have pointwise
+\begin{equation}\label{vanish}
+       \sum_s r_{is}(v)=0,\qquad \sum_s s\,r_{is}(v)=0
+\end{equation}
+by the periodicity of $\tau$, \eqref{bary} and Lemma~\ref{inner}.
+
+Apply Lemma~\ref{reloc} for each pair, with operators $D_{is}$
+and $W_{isj}$. Form the product $\D=\prod_{i,s} D_{is}$ over
+\emph{all} the pairs, and write $\D'_{is}$ for the product
+omitting the indicated factor. Take
+\begin{equation}\label{finish}
+ b_{ij}=\sum_s W_{isj}\D'_{is} r_{is},\qquad
+ P_B(u)=\D p_B^{\rm good}(u)+\sum_i\sum_{j=0}^n b_{ij}(u+q_{ij}).
+\end{equation}
+In both local sums in \eqref{local}, by \eqref{move} and
+commutation, the effect of replacing label $s$ by these basis
+labels is exactly the same as retaining label $s$ and applying
+$\D$ to its function. Thus $P_B$ has the period sums of $\D p_B$,
+which are one.
+
+Each $b_{ij}$ tends uniformly to zero. Indeed all translations
+tend to the identity on the fixed limiting functions, the
+$r_{is}$ converge uniformly, and the limiting coefficients in
+$W_{isj}$ are affine in $s$. Both terms of an affine function
+are annihilated by \eqref{vanish}. Also $b_{ij}(\cdot+q_{ij})$
+is supported in a shrinking neighborhood of
+$\supp\chi_i-q_{ij}$. There $p^{\rm good}_0=w$ has a uniform
+positive lower bound, and we have a fixed margin below radius
+$R$. The first term of $P_B$ is nonnegative and tends uniformly
+to $p_0^{\rm good}$. Since there are only finitely many
+corrections, $P_B$ is nonnegative for sufficiently small $B$,
+with support uniformly inside radius $R$.
+
+\begin{proof}[Conclusion of Theorem~\ref{partition}]
+Take $K(u)=P_B(M_-u)$ as planned in Section 2. This gives
+\eqref{common} and uniform convergence to $p_0^{\rm good}$.
+For $y\in Y$, write $y-x=v-s$ with $v$ a bounded representative
+of $y$ modulo $L$ and $s$ ranging over $L$ as $x$ varies.
+For a fixed $x$ instead, write $y-x=v-As$ with $v$ a bounded
+representative of $t-x$ modulo $AL$.
+
+If the vertex is at distance at least $a$ from the opposite
+side, any limiting representative as $A\to I$ has
+$d_L(v)\ge a$. At the limit the positive labels for $w(v-s)$
+have displacements enclosing the origin in the interior of
+their convex hull, by Lemma~\ref{weights}. Those finitely many
+labels stay positive nearby, and a smaller ball still lies
+in the displacement hull. Reversing all displacements makes no
+difference. Passing to convergent subsequences proves the uniform
+claim for some $c>0$ after reducing $\epsilon$.
+\end{proof}
+\section{Finite components are close to coincidences}
+
+\begin{lemma}\label{paths}
+In Theorem~\ref{partition}, decrease $\epsilon$ further if
+necessary. Any vertex at distance at least $4a$ from the
+opposite side belongs to an infinite component.
+\end{lemma}
+\begin{proof}
+Define the affine function
+\[
+       \Phi(p)=A^{-1}(p-t)-p,\qquad H=A^{-1}-I .
+\]
+On either side of the graph, $d_L(\Phi(p))$ is exactly the
+distance to the opposite side. We first construct a continuous
+unbounded path in physical space beginning at the given vertex
+and satisfying $d_L(\Phi)\ge2a$ along its length.
+
+If $A=I$, use any ray. Otherwise $H$ acts by a scaled isometry
+on a two-plane $U$ preserved by $A$, with scale
+$\sigma=\|H\|_{\op}$. Indeed take a plane of maximum rotation
+angle in the real orthogonal normal form, using $\|A-I\|_{\op}<2$
+to exclude eigenvalue $-1$. In the affine plane $\Phi(p)+U$ the
+open balls of radius $2a$ about lattice points cut out disks
+with disjoint closures, in a locally finite family. Follow a ray
+from $\Phi(p)$, replacing its intervals inside the disks by
+boundary arcs. The path is still unbounded. Lift it to $p+U$
+by inverting $H$ on $U$ after translation.
+
+Take successive waypoints along the physical path, beginning
+at $p$, no more than one unit apart, and reaching arbitrarily
+far. Put $K_*=1+R^2/(2c)$. Starting with a graph vertex within
+$K_*$ of the current waypoint, move toward the next waypoint
+until within $K_*$ of it. Throughout, the distance to the latter
+is at most $K_*+1$, so $d_L(\Phi)\ge a$ if
+$\sigma(K_*+1)\le a$. Indeed this holds initially, and as long
+as the distance $d$ to the target is above $K_*$, one can take
+an edge with projection at least $c$ toward it by
+Theorem~\ref{partition}. The squared distance decreases by
+at least $2cd-R^2\ge2c$. Each waypoint is therefore reached
+within tolerance in finitely many steps. The component
+contains vertices arbitrarily far away.
+\end{proof}
+
+\section{Rigidity of finite changes near Barnes--Wall}
+
+Use $L=\BW$ from now on. Its set $S$ of 4320 vectors of length
+two forms a spherical 7-design, so averages of polynomials of
+degree at most seven agree with averages over that sphere
+\cite[Lemma 3]{hull}. Inner products within $S$ are integral.
+
+\begin{lemma}\label{rigid}
+There is a constant $\alpha>0$ such that if $u:L\to\R^{16}$
+has finite support, $\|u\|_\infty<\alpha/4$, and all the
+distances $|(p+s+u(p+s))-(p+u(p))|$ for $p\in L$, $s\in S$
+are at least two, then $u=0$.
+\end{lemma}
+\begin{proof}
+Write $\Delta_s u(p)=u(p+s)-u(p)$. First we prove
+\begin{equation}\label{korn}
+ \sum_{p,s}|s\cdot\Delta_s u(p)|^2
+       \ \ge\ \alpha\sum_{p,s}|\Delta_s u(p)|^2 .
+\end{equation}
+For a unitary character $\lambda$ of $L$, set
+$m_s=|\lambda(s)-1|^2$. If some weight is nonzero, rescale to
+$\max_s m_s=1$. Then
+\[
+            m_s\le2(m_t+m_{s-t})\qquad(s,t\in S,\ s\cdot t=2),
+\]
+since $s-t\in S$. The entire set of nonnegative normalized
+weights satisfying these inequalities is compact.
+
+For any such weights, the vectors of positive weight span.
+Indeed if a real unit vector $z$ is perpendicular to all of
+them, take an active $s$. Whenever $s\cdot t=2$, at least one of
+$t$ and $s-t$ is active, so $z\cdot t=0$ in either case. By
+symmetry the latter holds also for $s\cdot t=-2$. The remaining
+possibilities are $0,\pm1,\pm4$, since distinct nonopposite
+contacts have absolute inner product at most two. We would get
+\[
+  0=\EE_{t\in S}(z\cdot t)^2\big((s\cdot t)^4-(s\cdot t)^2\big)
+           =\frac{16}{30}-\frac4{18}>0 ,
+\]
+where the sphere moments use $|s|=2$, $s\perp z$.
+Compactness gives $\sum m_s(s\cdot z)^2\ge\alpha\sum m_s$
+for all real unit $z$, with $\alpha>0$ independent of the
+weights. This homogeneous inequality holds for the original
+weights as well, including the zero case. Apply it to real and
+imaginary parts of the Fourier series of $u$ on the character
+torus and integrate to obtain \eqref{korn} by orthogonality.
+
+For $e=s\cdot\Delta_s u(p)$ we have
+$e\ge-|\Delta_s u(p)|^2/2$ by separation. The sum of $e$
+over all pairs is zero by finite support. Thus
+\[
+       \sum |e|\le\sum|\Delta_s u(p)|^2,\qquad
+       \sum e^2\le4\|u\|_\infty\sum|\Delta_s u(p)|^2 .
+\]
+By \eqref{korn}, all contact differences vanish. Constancy along
+even one nonzero contact direction and finite support imply $u=0$.
+\end{proof}
+\section{Counting sites and proving strict loss}
+
+\begin{proof}[Proof of Theorem~\ref{pack}]
+Use the convex hull theorem of \cite{hull}, which gives
+\eqref{hull} for $L=\BW$ with $R=2$. Choose
+\[
+  0<a<\min(1/10,\alpha/24)
+\]
+for the constant of Lemma~\ref{rigid}. Take $\epsilon,h$ from
+Theorem~\ref{partition} and Lemma~\ref{paths}. Take
+$0<\eta<\min(a,h/3)$.
+
+For the first part, assign each center in a ball of radius $T$
+to a site on either side within $\eta$. No site can be used
+twice. Let $X\subset L$ and $Z\subset Y$ be the assigned
+sites. No positive edge can join $X$ and $Z$ since its length
+would be less than $2-h$ and separation requires at least
+$2-2\eta$. The neighbors of $Z$ in $L$ thus avoid $X$ and
+there are at least $\#Z$ of them. They lie in the concentric
+ball of radius $T+\eta+2$. Counting lattice points there gives
+\[
+       \#X+\#Z\le\frac{\vol B_T}{16}+O((1+T)^{15}),
+\]
+uniformly in the center of the ball, by covering with fundamental
+cells. This gives the claimed upper density.
+
+First consider the second part when every insertion is near $Y$.
+Assign the insertions to distinct sites $Z\subset Y$. All neighbors of $Z$ in $L$ lie in $D$ by
+separation. Thus $\#E=\#Z\le\#D$. In case of equality the
+total weight sent to $D$ from $Z$ equals the entire capacity
+of $D$, so every neighbor of $D$ must belong to $Z$ as well.
+Hence $D$ and $Z$ together form a finite union of finite
+components. By Lemma~\ref{paths} each site in $Z$ lies within
+$4a$ of $L$. Consequently each insertion lies within
+$4a+\eta<\min(1,\alpha/4)$ of a unique site of $L$. Such a site
+must belong to $D$, and distinct insertions require distinct
+sites. These sites exhaust $D$. This gives a finite displacement
+of $L$ forbidden by Lemma~\ref{rigid}, since the insertions are
+nonempty and outside $L$.
+
+In the full second part, assign the insertion sites to $L\cup Y$.
+Each assignment to $L$ must use a distinct member of $D$.
+Treat that member as retained with its
+small displacement. The same separation estimate excludes all
+edges to the remaining insertions, and in a tie the resulting
+finite displacement is again covered by Lemma~\ref{rigid}.
+\end{proof}
+
+The main remaining restriction is the single second orientation.
+A general finite replacement may use many distinct relative
+positions in the same region.
+
+\begin{thebibliography}{2}
+\bibitem{hull} \emph{Where new centers can go in a packing of
+dimension sixteen}. Research draft, 29 December 2026.
+See \texttt{replace/hull/hull.pdf} and the two accompanying
+finite checks.
+\bibitem{rep} \emph{Finite changes of Barnes--Wall}.
+Research draft. See \texttt{replace/replace.pdf}.
+\end{thebibliography}
+\end{document}

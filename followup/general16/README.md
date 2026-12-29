@@ -6,6 +6,8 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
 
+**[Weighted energy under independent movements](defect/cardinal/phase/phase.pdf)** · [Hypotheses and checks](defect/cardinal/phase/README.md). Arbitrary real weights on a finite packing near one translate of Barnes–Wall in its reciprocal lattice give nonnegative signed energy. There are also two necessary tests on any real translation. Nonnegativity even for unit weights on every packing would give the general theorem.
+
 **[Two arrays of parallel lines](replace/windows/windows.pdf)** · [Local tests and proof guide](replace/windows/README.md). The sharp bound holds if every sufficiently large test ball admits two independently placed copies of $\mathbb Z^{15}\times\mathbb R$ near all its centers. Heights are free. The same proof allows either of two tests using half of Barnes–Wall in any of the balls. Theorem 7 gives a general method for combining different convolution estimates.
 
 **[Keeping half of Barnes–Wall](replace/backbone/half.pdf)** · [Hypotheses and two checks](replace/backbone/README.md). Every index-two sublattice has covering radius two. The deepest holes form 1, 2 or 32 cosets, fully classified. The sharp upper bound holds if every site of one such sublattice is within $1/500$ of a center. There is no condition on the additional centers.

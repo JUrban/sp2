@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Interpolation on the equality patterns in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FIRST DERIVATIVES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathbb H}
+\newcommand{\M}{\mathcal M}
+\newcommand{\V}{\mathcal V}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\hz}{\widehat h}
+\newcommand{\grad}{\nabla}
+\newcommand{\spn}{\operatorname{span}}
+\begin{document}
+\noindent{\sffamily\color{ink}\huge\bfseries Interpolation on the equality patterns\\[2pt]
+in dimension sixteen\par}
+\vspace{2mm}
+{\sffamily\color{leaf}PRESCRIBING VALUES AND FIRST DERIVATIVES}
+\medskip
+
+Call a periodic unit-ball packing in $\R^{16}$ with even squared
+distances and number density $1/16$ a \emph{reference}.
+These include Barnes--Wall and nonlattice examples.
+Use the Fourier convention $e^{-2\pi i x\cdot\xi}$.
+Consider the space $\V$ of Schwartz functions $h$ with
+\begin{equation}\label{four}
+       \hz(0)=0,\qquad
+       \hz(\xi)=0\quad\text{if}\quad |\xi|^2=2,3,\ldots .
+\end{equation}
+Every such function sums to zero over \emph{every} reference,
+in every orientation and position. Indeed those squared frequencies
+include the entire nonconstant visible spectrum of each reference,
+by equality in the modular inequality of \cite[Section 3]{mod}.
+Now use Poisson summation.
+
+\begin{theorem}\label{main}
+Fix a reference $Y$. Let $a_y\in\R$ and $v_y\in\R^{16}$ be rapidly
+decreasing data on $Y$. There exists a real $h\in\V$ such that
+\[
+             h(y)=a_y,\qquad \nabla h(y)=v_y\qquad (y\in Y)
+\]
+if and only if
+\begin{equation}\label{balance}
+    \sum_y a_y=0,\qquad \sum_y v_y=0,\qquad
+               \sum_y v_y y^{\mathsf T}\text{ is symmetric}.
+\end{equation}
+For exponentially decreasing data one may require exponential
+decay of $h$ and all its derivatives.
+\end{theorem}
+
+Necessity follows on summing over $Y$, translating it, and
+rotating it, differentiating the latter two identities at the
+identity motion. The trace pairing with every skew matrix gives
+the symmetry assertion. The rapid decay justifies differentiation.
+The content of the theorem is that these are all the constraints,
+even though we impose zeros on complete spheres.
+
+We use a new theta quotient in dimension twenty to produce one
+family of angular functions in sixteen dimensions. It gives the
+symmetric part of the linear data in the proof. A matrix on the
+period torus handles all other modes. We end with an application
+to signed matching, explaining the sign condition still missing.
+\newpage
+\section{Three functions}
+Write $S_y=\{p\in Y-y:|p|^2=4\}$.
+We record the geometric inputs. The set $Y-y$ is invariant under
+negation for every $y\in Y$ by \cite[Theorem 4]{mod}. The matrices
+$pp^{\mathsf T}$ with $p$ ranging over all the $S_y$ span the
+symmetric matrices. Indeed if a symmetric matrix $D$ is orthogonal
+to all of them, the field $y\mapsto Dy$ preserves every contact
+to first order, so $D=0$ by \cite[Section 4]{mod}. Alternatively,
+each star has $4320$ contacts by \cite[Theorem 1]{vis} and is a
+spherical $7$-design by \cite[Theorem 1]{round}. The fourth
+moment of $p^{\mathsf T}Dp$ in the coordinates, that is, the
+average of $(p^{\mathsf T}Dp)^2$, vanishes only for $D=0$.
+
+\begin{lemma}\label{three}
+There is a real radial Schwartz function $A$ such that
+$A(0)=1$, $\widehat A(0)=16$ and $\widehat A$ vanishes at
+the nonzero frequencies of~\eqref{four}. For every $w\ne0$
+with $|w|^2=4,6,8,\ldots$ one has
+\[
+       A(w)=0,\quad \grad A(w)=0,\quad
+       D^2 A(w)=\lambda_w ww^{\mathsf T},\qquad \lambda_w>0.
+\]
+Also, for each symmetric $D$ there is $T_D\in\V$ vanishing at
+zero and all these $w$, with
+\begin{equation}\label{angular}
+  \nabla T_D(0)=0,\qquad
+  \nabla T_D(w)=\ones_{\{|w|^2=4\}}w(w^{\mathsf T}D w).
+\end{equation}
+All these functions can be chosen real and exponentially decreasing
+with all derivatives.
+\end{lemma}
+\begin{proof}
+Use $A(x)=g(x/\sqrt2)/(8\pi)$ from \cite[Sections 3 and 4]{color}.
+There the physical formula for $g$ has strictly positive Laplace
+factor multiplying $\sin^2(\pi |x|^2/2)$ after scaling, for $|x|^2>2$.
+Thus the zeros are double with strictly positive second derivative
+in the squared radius. The Fourier transform is $256 f(\sqrt2\,\xi)/(8\pi)$,
+giving the required normalization and zeros.
+
+Write $D=d I+D_0$ with $\Tr D_0=0$.
+For $d I$ take $(512d/\pi)K$ with $K$ from \cite[Section 2]{vis}.
+Indeed $K$ vanishes at zero and the required radii, and
+$\widehat K$ vanishes at all integral squared radii.
+The derivative of $K(\sqrt n)$ at $n=4$ is $\pi/256$
+by the leading $q^{-2}/256$ of the quotient $c/(a^2 b^2)$
+in that construction. At the remaining radii above four
+the derivative is zero. This proves~\eqref{angular} for the
+scalar part.
+\paragraph{The angular part.}
+Put $q=e^{\pi i z}$ for $z$ in the upper half-plane and let
+$a,b,c$ denote the Jacobi theta constants $\theta_2^4,\theta_3^4,\theta_4^4$
+at zero. Use $\tau=\log(b/a)$ real on the imaginary axis. Define
+\[
+  \Psi(z)=\frac{(b^2-a^2)/2-ab\tau}{a^2 b^2 c^2},\qquad
+  \Phi(z)=-\frac{1}{abc^2}.
+\]
+\newpage
+By the Jacobi identities in \cite[Section 2]{color},
+$c=b-a$, the constants do not vanish, and
+\begin{align*}
+ \Psi(z+2)&=\Psi(z)-2\pi i\Phi(z),&
+ (1-z)^8\Psi(z/(1-z))&=-\Psi(z).
+\end{align*}
+Indeed under the latter substitution $(a,b,c)$ acquires the common
+factor $(1-z)^2$ and becomes $(b,a,-c)$, and $\tau$ changes sign.
+Under $z\mapsto z+2$ only $\tau$ changes, by $-2\pi i$.
+For $u=c/b$ the numerator divided by $b^2$ is
+$u-u^2/2+(1-u)\log(1-u)=O(u^3)$ as $u\to0$.
+Inversion acts on the three theta constants by
+$-w^2(c,b,a)$, so $u(-1/w)=a(w)/b(w)$. It follows that
+\begin{align*}
+  w^8\Psi(-1/w)&=O(e^{-\pi\Im w}),\\
+  \Psi(w)&=q_w^{-2}/512+O((1+|w|)e^{\pi\Im w})
+\end{align*}
+as $\Im w\to\infty$ in bounded real strips, with $q_w=e^{\pi i w}$.
+Here $a=16q_w+O(q_w^3)$ and $b,c=1+O(q_w)$ at infinity.
+
+Define the radial function $U$ on $\R^{20}$ by
+\[
+ U(y)=i\left(
+  \int_{2}^{i}\Psi(z-2)e^{\pi i |y|^2 z}\,dz+
+  \int_{-2}^{i}\Psi(z+2)e^{\pi i |y|^2 z}\,dz-
+  2\int_0^{i}\Psi(z)e^{\pi i |y|^2 z}\,dz\right)
+\]
+with vertical approaches at the starting points.
+It is real by conjugation and reflection in the imaginary axis.
+The first cusp estimate gives exponential decay, also after
+differentiation. Near a starting point at height $t$, the bound
+has exponential factor $e^{-\pi/t-\pi t |y|^2}$. The same
+reasoning applies to $A$ and $K$ on the contours of \cite{color,vis}.
+The common endpoint may be moved since the sum of the three
+integrands vanishes. At $s=|y|^2>2$ moving it to $i\infty$ gives
+\[
+         U(y)=4\sin^2(\pi s)\int_0^\infty \Psi(it)e^{-\pi s t}\,dt .
+\]
+Thus $U(x/\sqrt2)$ as a function of $n=|x|^2$ vanishes for
+$n=4,6,\ldots$, with derivative $\pi/256$ at four and zero
+at the other listed values. At four one uses the polar term
+$1/(512\pi(s-2))$ in the integral.
+
+In the Fourier transform the Gaussian contributes $-z^{-10}$.
+With $w=-1/z$ the transformed kernels apart from a common
+factor $-i$ are $A_1=w^8\Psi(-1/w-2)$, $B_1=w^8\Psi(-1/w+2)$
+and $-2C_1=-2w^8\Psi(-1/w)$, with starting points
+$-1/2,1/2,i\infty$, respectively. We have
+\[
+ A_1+B_1=2C_1,\qquad A_1(w-1)=-B_1(w).
+\]
+The second identity uses $z=2-1/w$ in the transformation of
+$\Psi$. Also $B_1=C_1-2\pi i w^8\Phi(-1/w)$ grows at most
+as $e^{2\pi\Im w}$ by the inversion law.
+\newpage
+For squared frequency $s>2$, again take the common endpoint
+to $i\infty$. The approaches at $\pm1/2$ can be taken vertical,
+since their inverted curves approach $\mp 2$ with horizontal
+deviation of order the square of the height and the cusp estimate
+still applies. Thus the two remaining integrals cancel when $s$
+is even, by the shift identity. This proves $\widehat U(\sqrt s)=0$
+for $s=4,6,\ldots$.
+
+Now take
+\[
+          T_{D_0}(x)=\frac{128}{\pi}\,
+                 (x^{\mathsf T} D_0 x)\,U(|x|/\sqrt2)
+                      \qquad(x\in\R^{16}).
+\]
+We use the same letter for a radial function and its profile.
+The Fourier transform of $(x^{\mathsf T}D_0x)u(|x|)$ in
+sixteen dimensions is $-(\xi^{\mathsf T}D_0\xi)\widehat u_{20}(|\xi|)$,
+where the last transform uses the radial profile in dimension
+twenty. For the Gaussians here this follows by differentiating
+the sixteen-dimensional Gaussian transform twice, using $\Tr D_0=0$.
+Integration over the contours gives the claimed rule.
+The transform of the scaled profile in twenty dimensions vanishes
+for squared radii $2,3,\ldots$ by the result for $U$. The quadratic
+factor gives the zero at the origin. The derivatives in
+\eqref{angular} follow by the product rule. Add the two constructions.
+\end{proof}
+\section{An elementary factorization on a torus}
+Use a period lattice $P$ of $Y$ with basis $p_j$ and dual basis
+$p_j^*$. Put $Y=\bigcup_{i=1}^{m}(r_i+P)$, disjointly.
+On $\R^{16}/P^*$ write
+\[
+  Z_j(t)=e^{2\pi i p_j\cdot t}-1,\qquad
+  W(t)=\sum_j p_j^* Z_j(t).
+\]
+Thus $W$ vanishes only at the origin and $W'(0)=2\pi i I$.
+For a vector field $v$ on $Y$ use the Fourier series
+\[
+  g_i(t)=\sum_{\ell\in P}v_{r_i+\ell}\,e^{2\pi i\ell\cdot t}.
+\]
+Change the first component by the invertible transformation
+\[
+  b_1=g_1+\sum_{i=2}^{m}\big(1+(r_i-r_1)\cdot W\big)g_i,\qquad
+  b_i=g_i\quad(i>1).
+\]
+The two conditions on $v$ in~\eqref{balance} become $b_1(0)=0$
+and symmetry of $b'_1(0)$ since differentiation measures moments
+about $r_1$.
+
+\begin{lemma}\label{factor}
+For vector functions $b$ with those conditions there is a
+factorization
+\[
+      b(t)=J(t)d(t),\qquad
+      J(t)(D,u_2,\ldots,u_m)=(D W(t),u_2,\ldots,u_m),
+\]
+with $D$ symmetric. Smooth data admit smooth $d$, and data
+analytic on the torus admit analytic $d$. At zero the value
+of $d$ is unique and equals $(b'_1(0)/(2\pi i), b_2(0),\ldots,b_m(0))$.
+\end{lemma}
+\newpage
+\begin{proof}
+After subtracting $b'_1(0) W/(2\pi i)$, every entry of $b_1$
+vanishes to second order at zero. It is a sum of $W_jW_k$ times
+functions of the same regularity, where $W_j$ denotes a
+Cartesian coordinate. Indeed view periodic functions as functions
+of the circle variables $1+Z_j$. Subtract their values with the
+variables set to $1$ successively. Each difference divides by
+the corresponding $Z_j$ with a removable singularity, and the
+quotients vanish at zero if the first derivatives did. Repeat the
+division once more and use the invertible linear change from $Z$
+to $W$. Smooth division follows by ordinary one-variable integration
+in the angle coordinate. Finally, with $E_{ij}=e_ie_j^{\mathsf T}
++e_je_i^{\mathsf T}$,
+\[
+  2 e_i W_j W_k=(E_{ij}W)W_k+(E_{ik}W)W_j-(E_{jk}W)W_i .
+\]
+This gives a symmetric matrix multiplying $W$. Differentiation
+proves uniqueness at zero.
+\end{proof}
+\section{Construction on the reference}
+\begin{proof}[Proof of Theorem~\ref{main}, sufficiency]
+First interpolate $a$ by $\sum_{y\in Y} a_y A(\cdot-y)$.
+This lies in $\V$ because $\sum_y a_y=0$. Its sampled gradients
+are zero. To prescribe $v$ we use all period translates of a finite
+list of functions in $\V$, each zero on $Y$. The first list is
+\[
+                \partial_j A(\cdot-r_i)
+                       \qquad(1\le i\le m,\ 1\le j\le16).
+\]
+The second list is $\sum_i T_D(\cdot-r_i)$ for a basis of
+symmetric matrices $D$. Form the matrix $B(t)$ whose columns
+are the series of their sampled gradients after the change
+$g\mapsto b$ above. The entries are analytic. By necessity already
+proved each column has the factorization of Lemma~\ref{factor}.
+Write $B=JE$ with $E$ analytic.
+
+\paragraph{The first list.}
+Before the change of components its matrix is the Fourier
+symbol of the Hessian array $D^2 A(y-x)$ for $x,y\in Y$.
+This array has zero row sums, by differentiating
+$\sum_{x\in Y} A(z-x)=1$, which follows from Poisson summation.
+For a column test $u=(u_i)$ extend $u$ to the sites by
+$u(r_i+\ell)=u_i e^{-2\pi i\ell\cdot t}$. The negative of the
+Hermitian quadratic form of the symbol is
+\[
+       \tfrac12\sum_{i=1}^m\sum_{y\in Y\setminus\{r_i\}}
+       \lambda_{y-r_i}|(y-r_i)\cdot (u(y)-u_i)|^2 .
+\]
+This follows by expansion, reversing each ordered pair with
+a period shift. If it vanishes, all pair lengths are preserved
+to first order, since every $\lambda$ is positive. Hence $u$
+is an infinitesimal isometry. Indeed fit an affine map on an
+affine basis of sites. The edges of that simplex force its
+linear part to be skew, and distances to the basis force the
+remaining velocities, over $\mathbb C$ as well as over $\R$.
+\newpage
+Boundedness makes the map constant. A nonzero constant is possible
+only at $t=0$. Thus $B(t)$ has full row rank for $t\ne0$, and the
+first list at zero before the change spans the fields of zero sum
+on the period representatives. It supplies all $m-1$ lower
+components of $E(0)$.
+
+\paragraph{The second list.}
+Each column has $g_i(0)=0$ for every $i$. To see this, evaluate
+the sum of gradients at $r_i+\ell$ over all $\ell$ and reverse
+the displacements. The result vanishes by inversion symmetry about
+$r_i$ and~\eqref{angular}. The first component of its lift at
+zero is
+\[
+       \sum_{i=1}^m\sum_{p\in S_{r_i}}
+                     pp^{\mathsf T}(p^{\mathsf T}D p).
+\]
+Indeed this is the total first moment about $r_1$, with the
+contribution from each source equally evaluated about that source
+since its total gradient is zero. This linear map of $D$ is
+invertible, by pairing with $D$ and using the contact span.
+It follows that $E(0)$ has full row rank.
+
+\paragraph{Choosing coefficients.}
+To handle possible kernels of $J(t)$ away from zero, put
+\[
+  N=\det(JJ^*) I-J^*\operatorname{adj}(JJ^*)J,\qquad
+  R=(E\ \ N).
+\]
+Then $JN=0$. For $t\ne0$ the map $D\mapsto DW$ is onto, since
+a nonzero coordinate of $W$ permits solving for the corresponding
+column and row of $D$ after setting the complementary block to zero.
+Thus $N$ has image $\ker J$ there. Since $JE$ is onto at those
+points, $R$ has full row rank everywhere. For the prescribed
+column $b=Jd$ use
+\[
+             \binom{\gamma}{\eta}=R^*(RR^*)^{-1}d .
+\]
+We have $B\gamma=b$. The coefficient functions $\gamma$ are smooth,
+and real analytic for analytic data. The adjoints used here are
+taken on the real torus and preserve real analyticity.
+
+Use their Fourier coefficients as multipliers of period translates
+of the original lists. Multiplication of series is exactly this
+translation sum on sampled gradients. Smooth series have rapidly
+decreasing coefficients and analytic ones have exponentially
+decreasing coefficients by compactness and a complex contour
+shift. Thus the series of functions converges in Schwartz space
+and has the asserted decay in the exponential case. Its real part
+is an interpolant, since the prescribed data are real.
+\end{proof}
+\newpage
+\section{An application to matching}
+Let $X,Y$ be references in arbitrary relative position.
+Write $c_y(z)=C(z-y)$ using \cite[Proposition 3]{card}. We use
+$\sum_{y\in Y}c_y(z)=\sum_{x\in X}c_y(x)=1$, and $c_y(z)>0$
+exactly for $|z-y|<2$. The value of $c_y(w)$ for $w\in Y$ is
+$\ones_{\{y=w\}}$. The gradient there vanishes except at a
+contact $w=y+p$, where it is $-p/3072$.
+
+Assign functions $b_{yt}=b_{ty}\in\V$ to distinct sites of $Y$.
+One sufficient test for the matching inequality is, for every
+finite $S\subset Y$,
+\begin{equation}\label{match}
+   \sum_{y\in S,t\notin S} b_{yt}(z)\le\min(v(z),1-v(z)),
+                \qquad v=\sum_{y\in S}c_y .
+\end{equation}
+We require absolute convergence, also on summing over any $X$
+and for first derivatives locally. Indeed add $v$ and sum on $X$.
+The right side after addition is at most one, and nonpositive
+outside the union of open balls of radius two about $S$. This
+would prove $\#\{x\in X:\dist(x,S)<2\}\ge|S|$, and hence sharp
+density for separated unions of subsets of the two references
+by counting in balls enlarged by two.
+
+\begin{cor}
+The values and first derivatives required by~\eqref{match} at
+all points of $Y$ can be attained simultaneously with only
+contact edges and with exponentially decreasing functions of
+position relative to the edges.
+\end{cor}
+\begin{proof}
+Sum~\eqref{match} on $Y$. Equality is forced at every point.
+Applying this to singletons and pairs shows every $b_{yt}$ vanishes
+on $Y$. At each $w\in Y$ the right side is smooth near $w$ with
+gradient $\nabla v(w)$ if $w\notin S$ and $-\nabla v(w)$ otherwise.
+Subtracting the gradient identity for a pair from the two
+singleton identities gives, with $p=t-y$,
+\[
+   \nabla b_{yt}(w)=\ones_{\{|p|^2=4\}}\frac{p}{3072}
+                         \big(\ones_{\{w=y\}}-\ones_{\{w=t\}}\big).
+\]
+Conversely these gradients give the required sum for every cut
+since the gradients of all $c_y$ sum to zero. For each of the
+finitely many contact orbits under periods, prescribe this field
+with zero values. Its sum vanishes and its first moment is a
+scalar multiple of $pp^{\mathsf T}$. Apply Theorem~\ref{main},
+translate and take all other edge functions zero.
+\end{proof}
+
+This leaves the inequalities away from the sample points open.
+In particular no matching or unrestricted density conclusion follows.
+
+\begin{thebibliography}{5}
+\small\raggedright
+\bibitem{mod} \emph{A modular Fourier bound for sphere packing in dimension 16 with forbidden distances},
+\code{../../../../solo16/modular.pdf}.
+\bibitem{vis} \emph{A spectral condition for sharp sphere packing in dimension sixteen},
+\code{../../../visible/visible.pdf}.
+\bibitem{round} \emph{Rounding a contact star in dimension sixteen}, \code{../../../round/round.pdf}.
+\bibitem{color} \emph{Parity and marked packings in dimension sixteen}, \code{../../color/color.pdf}.
+\bibitem{card} \emph{A signed partition of unity and local oscillations in dimension sixteen},
+\code{../cardinal.pdf}.
+\end{thebibliography}
+\end{document}

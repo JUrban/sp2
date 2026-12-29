@@ -2,6 +2,8 @@
 
 [Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
 
+**[Pair charges between short shells](transfer/README.md)** prove the sharp bound when mixed neighborhoods with local odd distances obey a coset condition. This includes neighborhoods with weight up to 528.
+
 **[A sharp bound without squared distances five and seven](halves/README.md)** uses arbitrary sites on the grid with no period assumption. It gives a quantitative bound for violations. Allowing seven leaves one family of mixed neighborhoods to settle.
 
 **[A sharp result on all 136 even classes of the dual](even/even.pdf)** · [Hypotheses and checks](even/README.md). No periods required. Equality for a periodic packing forces periods $2L$ and even squared distances. There is a local stability term and an inequality on all 256 classes with an error depending on correlations.

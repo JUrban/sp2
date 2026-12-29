@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Pair charges between short shells of the Barnes-Wall grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TRANSFERRING PAIR CHARGES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Pair charges between short shells\\[3pt]
+of the Barnes--Wall grid}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+
+\begin{abstract}
+Local populations on the reciprocal Barnes--Wall grid can exceed the threshold for sharp density. We compensate each excess by transferring a charge for the same pair between different sites. This proves sharp density with no periods under a condition on the mixed neighborhoods, with a strict penalty for pairs at squared distances five and seven. We leave the general mixed inequality open.
+\end{abstract}
+
+\section{The local claim}
+
+Use the normalization and grid of \cite{half}. Thus $G=L^*$ with $L$ Barnes--Wall of minimum length two. Put $S_i=\{x\in G:|x|^2=i\}$. Take a separated set $P\cup Y$ with $P\subset S_2$, $Y\subset S_3$, writing $m,n$ for their sizes. Separation means minimum distance at least two. Let $a$ count unordered pairs within $P$ at squared distance five and $b_d$ count pairs across the two sets at squared distance $d$. Put $b=b_5+b_7$.
+
+\begin{theorem}\label{local}
+The estimate
+\begin{equation}\label{cap}
+              16m+n-a+\frac{b}{32}\le512
+\end{equation}
+holds if any of the following conditions is met.
+\begin{enumerate}
+\item $Y$ is contained in a single coset of $L$.
+\item $m=0$ or $m\ge30$.
+\item $a=b=0$.
+\end{enumerate}
+\end{theorem}
+
+For $m=0$ the assertion follows from \cite{shell}. With $a=b=0$ and $m>0$ this is Theorem 2 of \cite{half}. The examples of \cite[Section 3]{mixed} have $m=u+v$, $n=512-16m+uv$, $a=uv$, $b=0$ for any $1\le u,v\le4$. Thus the negative term is necessary even in the first case.
+\newpage
+\section{The transfer}
+
+For a packing $X\subset G$, apply the local statement at each $w\in G$ with $P=(X-w)\cap S_2$ and $Y=(X-w)\cap S_3$. In particular both sets are empty at an occupied site.
+
+\begin{theorem}\label{global}
+Suppose every site satisfies at least one of the conditions of Theorem~\ref{local}, allowing the condition to vary from site to site. Write $E_d(r)$ for the number of unordered pairs at squared distance $d$ with both endpoints in $X\cap B_r$, for any ball of radius $r$. Then
+\begin{equation}\label{globalcost}
+ 131072\,|X\cap B_r|+\frac{3E_5(r)+E_7(r)}{16}
+      \le512\,|G\cap B_r|+O((1+r)^{15}).
+\end{equation}
+Hence the upper number density is at most $1/16$, sharp. Periodic equality forces no pairs at squared distances five and seven.
+\end{theorem}
+
+\begin{proof}
+Sum \eqref{cap} with $512\ones_X(w)$ added on the left over receivers $w\in G\cap B_r$. All contributions come from bounded distances and all populations are uniformly bounded. Thus replacing sums by counts based on contributing sites or pairs inside the ball costs only $O((1+r)^{15})$ from a fixed-width boundary layer. The main terms are as in \cite[Section 5]{half}, including
+\[
+  \sum a=2E_5,\qquad
+  \sum b_5=70E_5,\qquad \sum b_7=2E_7,
+\]
+up to this error. The last multiplicity uses existence proved below. Thus each pair at squared distance five contributes $-2+70/32=3/16$, and each at seven contributes $2/32=1/16$. This proves \eqref{globalcost}. The covolume of $G$ is $1/16$. Equality is attained by $L$, and in a periodic configuration any pair present occurs with positive frequency.
+\end{proof}
+
+The same proof works with $o(r^{16})$ exceptions among receivers in $B_r$, adding $o(r^{16})$ to the right. It also works without the structural conditions at any receiver where \eqref{cap} can be proved by other means.
+\newpage
+\subsection*{Two receivers at squared distance seven}
+
+Let $|v|^2=7$, $v\in G$. We need an $x\in S_2$ with $v\cdot x=3$, giving $v-x\in S_3$. It is unique by \cite[Proposition 5]{half}, and the other orientation gives the second receiver. In the coordinates
+\[
+  G=\bigcup_c (D_{16}+c/2)
+\]
+of \cite{half}, $c$ runs over binary affine words on $\F_2^4$ and $D_{16}$ is the set of integral vectors with even sum. The half positions of $v$ form an affine hyperplane $H$. If there are two magnitudes $3/2$, take the signed pair at these coordinates agreeing with their signs. If there are magnitudes two and one outside $H$, take that pair in the same way.
+
+In the remaining cases the support outside $H$ consists of three or five unit entries. With three there is one magnitude $3/2$ inside $H$. Take the affine hyperplane through these four positions, which are affinely independent. It meets $H$ in four indices and contains a zero entry of $v$ outside $H$. Take the root with half entries on this hyperplane aligned in sign with $v$ wherever nonzero. The sign at the zero permits even sign parity. The product is $(3/2+3/2+3)/2=3$.
+
+With five units, the complementary three indices outside $H$ lie in an affine plane. Its parallel complement in the same three-space is a plane of four units. There are two ways to extend it to an affine hyperplane other than the complement of $H$, meeting $H$ in complementary planes. On those two planes of $H$ the negative sign counts differ in parity, since there is an odd number of negative half entries in $v$. One extension therefore permits an aligned root with even sign parity. Its product is $(4+4/2)/2=3$. This proves existence in every case.
+
+\section{One outer coset}
+
+Assume $1\le m\le29$ and $Y\ne\varnothing$ lies in one coset $c$ of $L$. Put $C=c\cap S_3$, so $|C|=512$. Split $P=P_0\cup P_1$ according as products with $C$ are integral or strictly half-integral. This is well defined by duality. Write $k=|P_0|$ and $\ell=|P_1|$. All pairs from $P_0$ to $Y$ have squared distance five or seven and none from $P_1$ do, so
+\[
+                             b=kn.
+\]
+\newpage
+For $x\in P$ set $F_x=\{z\in C:x\cdot z>1/2\}$, the points excluded by $x$. Write
+\[
+ U=\bigcup_{x\in P_1}F_x,\qquad
+ h(z)=\sum_{x\in P_0}\ones_{F_x}(z),\qquad H=\sum_{z\in U}h(z).
+\]
+Here are the facts used from \cite[Sections 3--5]{mixed}. We have $|U|=16\ell-e$, where $e$ counts intersections of pairs of exclusions in $P_1$. Each such intersection consists of one point, its defining roots have product $-1/2$, and the root labels are paired by the involution of adding $c$ in $G/L$. Thus $e\le a$ and $e\le\lfloor\ell^2/4\rfloor$. The Gram bounds there give $e\le16$, and $e\le10$ for $m=29$. Also
+\[
+     \sum_C h=96k,\qquad
+     \sum_C h^2\le80k+16k^2,\qquad H\le2k\ell
+\]
+since different $P_0$ exclusions intersect in at most sixteen and a cross intersection has at most two elements.
+
+For $k=0$ we are done. Otherwise let $s$ count the further exclusions in $C\setminus U$. Applying Cauchy's inequality on $U$ first, then on these further exclusions, gives
+\[
+ s\ \ge\ \frac{(96k-H)^2}{80k+16k^2-H^2/(16\ell)}
+   \ \ge\ \frac{k(96-2\ell)^2}{80+16k-k\ell/4},
+\]
+omitting the $H$ terms when $\ell=0$. The fraction decreases on $0\le H\le2k\ell$ since $(96k)H/(16\ell)\le12k^2<80k+16k^2$, and the denominator stays positive. For $1\le k\le m\le29$ the check below gives
+\[
+        \frac{(96-2\ell)^2}{80+16k-k\ell/4}
+        >16+\frac{512-16m+e}{32+k}.
+\]
+Indeed substitute $\ell=m-k$ and $e=\min(\lfloor\ell^2/4\rfloor,16)$, capping $e$ at ten for $m=29$. Of the 435 rational comparisons the smallest difference is $289/21249$ at $m=29,k=22$. The accompanying \code{check.py} verifies this directly. Now
+\[
+ n\le512-16\ell+e-s<\frac{32(512-16m+e)}{32+k}.
+\]
+Together with $b=kn$ and $e\le a$ this proves the required estimate.
+\newpage
+\section{Thirty or more inner points}
+
+Now $Y$ may occupy any number of cosets. Since $m\le32$ by the orthoplex bound, the possibilities for $P$ are limited. We use the reduction in \cite[Section 5]{mixed}. For clarity, form the graph on $P$ of strictly negative products. Its components span mutually orthogonal spaces. For a component with $s$ roots the rank is $s$ or $s-1$, by the simplicity of the least Gram eigenvalue for a connected component. Thus if $r$ is the total rank,
+\[
+  32-m=2(16-r)+\sum_{\text{independent}}s
+                        +\sum_{\text{singular}}(s-2).
+\]
+An opposite pair contributes zero. As proved there by projection on each type of component with positive cost at most two, the following list suffices.
+\begin{enumerate}
+\item Sixteen opposite pairs force $n=0$.
+\item With fifteen pairs there may be one additional root on the remaining line.
+\item In the remaining cases either $n=0$, or $m=30$ and $n\le16$, or there are fourteen pairs and two mutually orthogonal single roots.
+\end{enumerate}
+Indeed a singular triple with fourteen pairs, two singular triples with twelve pairs, or a singular four-set with thirteen pairs forces $Y$ empty. A singular triple with thirteen pairs and a singleton forces the projection on the singleton line to have squared norm at least $7/8$, giving $n\le16$. For two nonorthogonal single roots with fourteen pairs, the projection possibilities in the last paragraph of \cite[Section 5]{mixed} give at most ten outer points.
+
+The cases with $n=0$ or $m=30$, $n\le16$ are immediate since $b\le mn$. We treat the other two cases below. We use
+\[
+           y\cdot x\in\{-3/2,-1,-1/2,0,1/2\},
+              \quad y\in Y,\quad x\in P,
+\]
+by separation and the lower bound two for $|y+x|^2$. The integral products in this list count exactly $b$. For a paired root the product has magnitude zero or $1/2$. Consequently each paired line uses either zero or $1/8$ of the squared norm of $y$.
+\newpage
+\subsection*{Fifteen pairs}
+
+If $h_y$ counts the paired lines on which $y$ has zero projection, its remaining projection has squared length $9/8+h_y/8$. With an additional singleton root the product must be $-3/2$, forcing $h_y=0$. Thus $b=0$ and $n\le16$ by projecting onto the remaining line.
+
+Otherwise split $Y$ by sign on this line. Put $u=\sqrt{9/8}$ and $\delta=(\sqrt3-u)/15$. In a group of size $p$ the sum of the unsigned projections is at least $pu+\delta\sum h_y$ by the chord bound for the square root on $[9/8,3]$. But the squared norm of the sum of the vectors is at most $p^2+2p$. For $p>0$ this gives
+\[
+             2u\delta \sum h_y\le\frac{16-p}{8},
+             \qquad p+\frac{2\sum h_y}{32}\le16,
+\]
+since $16u\delta>1/16$. The last bound is immediate also for an empty group. Every zero projection costs two in $b$, so adding both groups suffices.
+
+\subsection*{Fourteen pairs and orthogonal singletons}
+
+Let $x,z$ be the two single roots. The paired lines use at most $14/8$ of each squared norm. Hence at least one of $y\cdot x,y\cdot z$ is $-3/2$ since otherwise the remaining plane would contribute at most one. Let $A$ and $B$ be the two possibly overlapping groups for these equalities respectively.
+
+Suppose $y\in A$. If $y\cdot z=\pm1/2$ there are no zero projections and the contribution to $b$ is zero. For $y\cdot z=-1$ there are three zero projections so this contribution is seven. The value zero is impossible as it gives too little projected length. For $y\in A\cap B$ there are eight zero projections so the contribution is sixteen. Let $T_A$ count the points of the second kind in $A$, and use $T_B$ with the roles reversed. We prove
+\begin{equation}\label{special}
+                     |A|+\frac7{32}T_A\le16
+\end{equation}
+and the same for $B$. Adding those two inequalities more than pays for the points counted twice, since $16/32\le1$.
+\newpage
+To prove \eqref{special} put $p=|A|$. The Gram matrix after projecting off $x$ is
+\[
+               D=2I-J/8-E
+\]
+where $J$ is the all-ones matrix and $E$ has diagonal zero and off-diagonal entries $1-y\cdot y'\ge0$. Since $\ones^\top D\ones\ge0$, we have $p\le16$ and $\sum E_{ij}\le p(16-p)/8$. Each row sum of $E$ is at most half that total by symmetry, so
+\[
+ \lambda_{\max}(D)\le 2+\|E\|_{\rm op}\le 2+p(16-p)/16.
+\]
+Using $z\perp x$ and $|z|^2=2$ gives
+\[
+      (p+3T_A)/4\le\sum_{y\in A}(z\cdot y)^2
+            \le 4+p(16-p)/8 .
+\]
+For $p\le13$ use $7T_A\le7p\le32(16-p)$. For $p=14,15,16$ the display gives $T_A\le5,2,0$ respectively, proving \eqref{special}. This completes Theorem~\ref{local}.
+
+\section{What remains}
+
+In particular the bound holds with no local exclusions if every mixed site of inner count below thirty has all its outer points in a single coset, even a different one for each such site. The restriction need only hold at the sites with $a+b>0$. By Theorem~\ref{global} and \cite[Section 5]{half} periodic equality in this class gives both the scalar and vector equations at every site. The general local inequality \eqref{cap} is open in this work. Its failure at one site would still leave open compensation by other sites or other weights.
+
+\begingroup\small
+\begin{thebibliography}{9}\raggedright
+\bibitem{half} \emph{Two forbidden distances on the reciprocal Barnes--Wall grid}, research draft, \code{halves/halves.pdf}.
+\bibitem{mixed} \emph{The two short shells of the reciprocal Barnes--Wall grid}, research draft, \code{mixed/mixed.pdf}.
+\bibitem{shell} \emph{A sharp packing bound on the second shell of the Barnes--Wall lattice}, research draft, \code{star/star.pdf}. All paths start at \code{followup/general16/sparsegrid/}.
+\end{thebibliography}
+\endgroup
+\end{document}

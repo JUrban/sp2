@@ -59,3 +59,12 @@ python3 -SB independent.py 7099/neighbors_16.json.xz --compare
 ~~~
 
 This recomputes positive definiteness by taking Schur complements from the opposite end of the matrices. It uses the explicit sum for each Gegenbauer polynomial and multiplies out $(t-uv)^a(1-u^2)^b(1-v^2)^b$ directly. The diagonal is constructed separately. Substitution of $3x/2-1$ followed by degree elevation gives the Bernstein tables. The rational bounds for projected codes use an independent expansion of the cubic, and a short search recomputes the adaptive slopes. All 51,468 input integers agree with the first reader. This checks the inputs to the box subdivision. The comparison itself does not test the C++ subdivision.
+## Replay at full degree
+
+The [complete-degree replay](7099/full.log) from a clean Git archive also passed, using 1,879,832 boxes with the same strict margin. This removes the optional reduction to quintics. Both replays use the same subdivision code.
+
+~~~sh
+KISSING_FULL_DEGREE=1 python3 -SB check.py --jobs 8
+~~~
+
+[Further work](rank.md) gives a sharper positive-bisector inequality. The file for 7099 uses only the original inequalities.

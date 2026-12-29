@@ -9,6 +9,7 @@ from kr.upper_bounds import __main__ as verifier
 
 HERE = Path(__file__).resolve().parent
 DIGEST = {
+    6999: "ec962c2dc1f3e00bd9238e83a94704e920edeedef247ee4916c1dd530c3701a2",
     7026: "2a80982bbb9e6f185fb2cb0ff5559d9468e11a3fe68ae30a9ddd345f2499204d",
     7032: "a59dea8526063e44f206b106367b66b9244ab720ef01c4f05012329ad4b20d02",
     7034: "3ec68045055e026d704cb9127e033a991789b4fc39d2f519a866170b80c61d85",
@@ -51,14 +52,14 @@ def main():
     )
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / "triple"
-        if args.bound in {7026, 7032, 7034, 7037, 7044, 7057, 7091}:
+        if args.bound in {6999, 7026, 7032, 7034, 7037, 7044, 7057, 7091}:
             # This input needs more than the default three million boxes.
-            limit = {7026: 180000000, 7032: 180000000, 7034: 180000000, 7037: 180000000, 7044: 180000000, 7057: 24000000, 7091: 10000000}[args.bound]
+            limit = {6999: 180000000, 7026: 180000000, 7032: 180000000, 7034: 180000000, 7037: 180000000, 7044: 180000000, 7057: 24000000, 7091: 10000000}[args.bound]
             print("Raising visit limit to", limit)
             files = verifier.HERE
             for header in files.glob("*.hpp"):
                 shutil.copyfile(header, Path(tmp) / header.name)
-            if args.bound in {7026, 7032, 7034, 7037, 7044, 7057}:
+            if args.bound in {6999, 7026, 7032, 7034, 7037, 7044, 7057}:
                 print("Both positive meshes use min(1+t,-15t), dimension 16")
                 positive_allowance(Path(tmp) / "bisectors.hpp")
             cpp = (files / "triple.cpp").read_text()
@@ -71,6 +72,11 @@ def main():
 
                 print("Allow a common dyadic blend on crossed hinges")
                 combine(Path(tmp))
+            if args.bound < 7026:
+                from tilt import tilted
+
+                print("Add the tilted direction list in the last input block.")
+                tilted(Path(tmp), verifier, args.combine)
             verifier.HERE = Path(tmp)
         verifier.compile_checker(exe)
         # Prior value is used only for the preliminary index range check.

@@ -19,7 +19,11 @@ struct Input {
 struct Weight {
   double K = 0, Kt = 0;
   double rates[10]{}, deriv[10]{};
-  int r = 0;
+  int r = 0, z = 0;
+  struct Tilt {
+    double p, q, L, rate, dr;
+  };
+  Tilt tilts[32];
   double e[64], a[64], da[64];
   void prepare(double t, Input q) {
     for (int j = 0; j < q.count; j++) {
@@ -32,6 +36,15 @@ struct Weight {
         continue;
       double rate = price * (1. - abs(delta)), dr = -price * copysign(rj.mesh, delta);
       int f = int(rj.kind);
+      if (f == 14) {
+        double p = rj.slope, q = rj.allowance;
+        double L = (p * p + q * q) * .5 + p * q * t;
+        assert(z < 32);
+        tilts[z++] = {p, q, L, rate, dr};
+        K += rate * L;
+        Kt += dr * L + rate * p * q;
+        continue;
+      }
       if (f == 12) {
         double h = rj.allowance;
         K += rate * h;
@@ -125,6 +138,26 @@ struct Weight {
           g[2] -= b;
         }
       }
+    }
+    for (int j = 0; j < z; j++) {
+      const Tilt &a = tilts[j];
+      auto add = [&](double p, double q) {
+        double T = p * u + q * v;
+        if (T <= 0)
+          return;
+        double h = T * T - a.L;
+        if (h <= 0)
+          return;
+        sum += a.rate * h * .5;
+        if constexpr (grad) {
+          g[0] -= .5 * m * (a.dr * h - a.rate * p * q);
+          double y = m * T * a.rate;
+          g[1] -= y * p;
+          g[2] -= y * q;
+        }
+      };
+      add(a.p, a.q);
+      add(a.q, a.p);
     }
     return K - m * sum;
   }

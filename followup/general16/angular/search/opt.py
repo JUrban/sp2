@@ -93,7 +93,7 @@ def rates(obj, step):
     bs = np.minimum([dimension(16, j) for j in range(1, len(obj.b) + 1)], size) * u * step / size**2
     fr = np.full_like(obj.fees, 120 * u * step / size**2)
     fr[obj.rules[:, 2] == 12] *= 0.06
-    fr[obj.rules[:, 2] > 2] *= 1.0
+    fr[np.logical_and(obj.rules[:, 2] == 14, obj.rules[:, 3] > 0)] *= 5.0
     return bs, fr
 
 

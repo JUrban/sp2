@@ -43,6 +43,15 @@ def costs(x, rows, size):
         idx = np.flatnonzero(rows[:, 2] == k)
         rr = rows[idx]
         a = np.maximum(0, 1 - np.abs(t[:, None] * rr[:, 0] - rr[:, 1]))
+        if k == 14:
+            p, q = rr[:, 3], rr[:, 4]
+            L = (p * p + q * q) * 0.5 + p * q * t[:, None]
+
+            def phi(p, q):
+                return np.maximum(0.0, np.maximum(0.0, u[:, None] * p + v[:, None] * q) ** 2 - L)
+
+            C[:, idx] = a * (L - (size - 2) * 0.5 * (phi(p, q) + phi(q, p)))
+            continue
         if k == 12:
             C[:, idx] = a * (
                 rr[:, 4] - (size - 2) * np.maximum(0.0, 1 + (s[:, None] - 1) * rr[:, 3])

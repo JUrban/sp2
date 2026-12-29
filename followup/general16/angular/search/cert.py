@@ -10,7 +10,7 @@ def build(fit, exp=42):
         scale //= 2
     assert scale >= 512
     T = partial(eb.coefficients, jacobi=True)
-    return dict(
+    data = dict(
         n=16,
         N=fit.size,
         bits=232,
@@ -20,6 +20,18 @@ def build(fit, exp=42):
         prices=[round(float(t) * scale * 2**exp) for t in fit.fees],
         local=[],
     )
+    tilt = []
+    for row, w in zip(fit.rules[436:], data["prices"][436:]):
+        if not w:
+            continue
+        mesh, i, k, a, b = row
+        vals = [int(mesh), int(i), int(64 * a), int(64 * b), w]
+        assert k == 14 and vals[:4] == [mesh, i, 64 * a, 64 * b]
+        tilt.append(vals)
+    data["prices"] = data["prices"][:436]
+    if tilt:
+        data["tilt"] = tilt
+    return data
 
 
 def convert(src, dest=None):
@@ -39,6 +51,10 @@ def write(data, path):
         print(len(data["Y"]) - 1, file=f)
         for a in [v, e, b, extra]:
             print(*a, file=f)
+        if "tilt" in data:
+            print(len(data["tilt"]), file=f)
+            for row in data["tilt"]:
+                print(*row, file=f)
         print(0, file=f)
 
 

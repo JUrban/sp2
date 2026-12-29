@@ -38,3 +38,6 @@ python project.py | diff - moments.txt
 ~~~
 
 The search is unnecessary for the proof. The checks apply only to the listed finite calculations. This is a research draft for independent mathematical review.
+## Any number of changes
+
+The [convex hull theorem](hull/README.md) confines every genuine insertion to the interior of the convex hull of the deletions within distance two of it. Any thin-layer change within width 0.03 gives the sharp upper bound even for shifts of the retained sites by less than $1/400$.

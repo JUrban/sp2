@@ -1,0 +1,7 @@
+# Can isolated positive pairs be replaced by a saturated example?
+
+Use the fifteen-dimensional $K$ and $u$ from the [determinant 512 construction](../../../../../../../solo16/gauss/mixed/construction.md) but change the layer spacing from one to $\sqrt{3+t}$. At $t=0$ all squared distances are even. All contacts remain in the same layer and do not change. At the centers $1-V$ should be $O(t^2)$ even after summing and hence the exact inverse charge per site is $O(t^4)$.
+
+A truncation gives derivative about $0.0003632$ for the sum of the unnormalized $f$ per site. Prove it is positive by integrating a signed sum of theta products against the positive physical kernel. To get saturation, use a nearest binary word on the half grid. The parity cost can be averaged among differing coordinates or among all coordinates if no differences. Averaging over the first one or two weight classes looks sufficient. Aim to cover every point between layers by open balls for all layer heights below $5/\sqrt8$.
+
+This concerns $f$ alone. The odd layers have negative sum of the companion $k$ at zero displacement, numerically. Parity marks are a serious difference. To get a saturated example near the target density, use large boxes of this lattice and of Barnes–Wall with a bounded interface. Greedily saturate that interface. Its effect on the pair costs and the squared deficits is at most proportional to surface area by rapid decay. No such mixture will in itself test local optimality.

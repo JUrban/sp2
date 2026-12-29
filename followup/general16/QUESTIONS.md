@@ -2,13 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 17:56 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 18:44 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
 
-**How far can rank constraints reach?** The [matching lemma and its application](angular/cluster/README.md) force discrete structure at equality in an unrestricted local packing problem. At a much larger scale, is there a comparable quantity involving the projection onto dependencies of polynomials on a contact shell, for which the rank constraint has not already been captured by pair or triple averaging? On the small scale, study stability of the matching in a codimension-one slice where heights vary, as occurs for common neighbors. [Opposite diagonal sums](angular/opposite/README.md) had very limited impact in a numerical trial, so do not simply add more such sums one at a time.
+**How far can rank constraints reach?** The [finite range](angular/finite/README.md) now has explicit stability at every size through twice the dimension. The induction adds the nonnegative top eigenvector to affine dependencies. A plain affine weight in squared radius does not expose the intermediate minima. At a much larger scale, is there a comparable quantity involving the projection onto dependencies of polynomials on a contact shell, for which the rank constraint has not already been captured by pair or triple averaging? On the small scale, study stability of the matching in a codimension-one slice where heights vary, as occurs for common neighbors. [Opposite diagonal sums](angular/opposite/README.md) had very limited impact in a numerical trial, so do not simply add more such sums one at a time.
 
 **Can we control the failures?** The [common averaging theorem](replace/windows/README.md) lets several sharp local rules coexist even when testing near copies in overlapping balls. The ball radius and allowed errors are fixed. The remaining term is proportional to the volume of failures. Is there a universal weighting rule for which large values of the weighted count at bad windows can be charged to small values at other bad windows? One option would be a contraction associated to the signed cardinal function below. First screen for obstructions at equality and test sharpness of the quadratic inequalities.
 

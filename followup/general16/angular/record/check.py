@@ -9,6 +9,7 @@ from kr.upper_bounds import __main__ as verifier
 
 HERE = Path(__file__).resolve().parent
 DIGEST = {
+    7044: "80bf8f4385fa6577bdaf9cfa82e034d0d9472aafa04b28d7e90863c944610cb6",
     7057: "5551c7d36fc76f5024cf849d6254414597de959e6bbce4edd1855b87ec09963a",
     7091: "766fac6950c8a519725b0912aa2f089b8e03786506bf94b0e9ff13b69620de64",
     7099: "73967924c76fa57290680ccb60dda2665af4dab5017f822ce64b52927d84c0d6",
@@ -43,14 +44,14 @@ def main():
     )
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / "triple"
-        if args.bound in {7057, 7091}:
+        if args.bound in {7044, 7057, 7091}:
             # This input needs more than the default three million boxes.
-            limit = 24000000 if args.bound == 7057 else 10000000
+            limit = 24000000 if args.bound in {7044, 7057} else 10000000
             print("Raising visit limit to", limit)
             files = verifier.HERE
             for header in files.glob("*.hpp"):
                 shutil.copyfile(header, Path(tmp) / header.name)
-            if args.bound == 7057:
+            if args.bound in {7044, 7057}:
                 print("Both positive meshes use min(1+t,-15t), dimension 16")
                 positive_allowance(Path(tmp) / "bisectors.hpp")
             cpp = (files / "triple.cpp").read_text()

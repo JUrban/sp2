@@ -2,13 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 22:01 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 22:26 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
-**Can the local rule pay for itself?** The [integer contact theorem](defect/columns/README.md) permits squared distance eleven and bounds the cost of missing opposites. The [energy comparison](defect/shorter/shorter.pdf) needs more at intermediate unpaired counts. Optimize the marks and endpoint costs. Test the stronger condition of integer squared distances through sixteen as a fallback. The main open task remains imposing any rule of this kind from density alone.
 
+**Can the local rule pay for itself?** The [integer contact theorem](defect/columns/README.md) and [the new density theorem](defect/columns/odd/README.md) now allow eleven at nearest neighbors on the same sphere. Can we remove the condition beyond ten from all pairs except two contacts of the same center? Try averaging the Blichfeldt inequality around the actual line of a missing step. This should also sharpen the high transfer terms. The main issue remains deriving restrictions from density. A global product rule alone is too strong for pieces separated by gaps.
 
 **Pricing the positive pairs.** The [spectrum comparison](defect/cardinal/prob/README.md) gives both an integrated derivative estimate and [sampling on arbitrary separated sets](defect/cardinal/prob/sites/README.md). [All center values](defect/cardinal/prob/sites/frame/README.md) are insufficient to pay for positive pairs even among saturated packings just below target density when using the first weight alone. The examples can be shortened by whole layers. Can we impose a necessary condition on collective motion that will preclude such an imbalance? Since the sharp target concerns a density maximum, try to pass first to a maximizer subject to the given number of periodic orbits, or to a packing with no profitable finite replacement. The [pressure selection](forces/README.md) now gives such a maximizer with strong conditions at all thresholds, including the first time a site joins the short-edge graph. The determinant criterion is exact, but a sparse contact stress can ignore most of the sites. How can we use the simultaneous conditions or local replacement to capture long-range coherence?
 

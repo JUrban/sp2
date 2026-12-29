@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Cube matchings and four dimensional frames on the reciprocal grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}EVEN OUTER DISTANCES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\codeDir}{\code{followup/general16/sparsegrid/transfer/triples}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Cube matchings and four-dimensional frames\\[3pt]
+on the reciprocal Barnes--Wall grid}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+
+\begin{abstract}
+Let $G$ be the reciprocal of Barnes--Wall of minimum length two. For a set of points of $G$ with squared norms two and three at mutual distances at least two, suppose all squared distances involving the outer shell are even. We prove that the outer count plus sixteen times the inner count is at most 512 plus the number of inner pairs at squared distance five. The inner points can have arbitrary mutual distances subject to separation. The result is sharp. Two cases reduce to a matching problem in a six-dimensional cube and a weighted covering problem on triples of signed axes.
+\end{abstract}
+
+\section{Statement}
+
+Use the coordinates and terminology of \cite{words}. Let $P$ and $Y$ denote respectively the inner and outer sets, with $m,n$ elements. Each two distinct points of $P\cup Y$ have distance at least two. Write $a$ for the number of unordered pairs in $P$ at squared distance five.
+
+\begin{theorem}\label{main}
+If all squared distances between a member of $Y$ and any member of $P\cup Y$ are even, then
+\begin{equation}\label{goal}
+                        16m+n-a\le512.
+\end{equation}
+\end{theorem}
+
+Examples with $m=u+v$, $n=512-16m+uv$ and $a=uv$ exist for all $1\le u,v\le4$ \cite[Section 2]{mixed}. In particular the coefficient of $a$ cannot be reduced. With $a=0$, a different proof works even with no restrictions on distances within $Y$ \cite{half}.
+
+For arbitrary packings on $G$, \eqref{goal} is part of the transfer method of \cite{transfer}. The present theorem addresses local excess at a site. Other sites must still pay for that excess. The resulting density theorem is conditional, as explained in Section~\ref{application}.
+
+\newpage
+\section{Labels and signed axes}\label{labels}
+
+Write $V=\ff^4$ and index sixteen coordinates by $V$. Put $G=\bigcup_c (D_{16}+c/2)$ over binary affine functions $c$, with $D_{16}$ the integers of even sum. The label of $g=z+c/2$ modulo $L=G^*$ is $(f,d)$ where $f$ is the linear part of $c$ and $d=\sum_i z_i i$ in $V$. This gives the quotient $G/L=V^*\oplus V$ with quadratic form $q(f,d)=f(d)=|g|^2\bmod 2$ and polar form $B(\bar g,\bar h)=2g\cdot h\bmod2$. We use the coordinate lemma of \cite[Section 3]{half} as in \cite[Section 3]{words}.
+
+If $Y$ is empty then $m\le32$ by the orthoplex bound. Otherwise the labels of $Y$ have affine span $c_0+T$ with $q(c_0)=1$, $T$ totally singular of dimension $t\le3$ and $B(c_0,T)=0$. Indeed these labels span a space on which $B=0$ and $q$ is a nonzero linear functional. We can move $T$ into the integer part of the label space by a grid automorphism. Write $c_0=(f,d)$, so $f(d)=1$. All outer points use the same two blocks of eight coordinates, the level sets of $f$. An outer point is a half word on one block with an odd number of minus signs, and a signed unit vector on the other block.
+
+Enlarge the candidate set of outer points to all vectors of squared norm three labeled in $c_0+T$. Denote this set by $U$. For any odd half word with negative index set $I$, the unit may be at any of the indices
+\[
+                          d+\sum_{i\in I}i+T ,
+\]
+using either sign. Here $T$ is identified with a subspace of $\ker f$. For every $p\in P$ we have $B(\bar p,c_0+T)=1$ pointwise by affine linearity, since this holds on all labels actually present. Thus
+\begin{equation}\label{cross}
+           p\cdot y\in\{-3/2,-1/2,1/2,3/2\}\qquad(y\in U).
+\end{equation}
+Indeed $|p\pm y|^2$ is at least two in the grid. A candidate is forbidden by $p$ exactly when the value is $3/2$.
+
+For $t=0$ the theorem follows from \cite[Theorem 1]{transfer}, or directly by counting the sixteen exclusions per root in one coset. At $t=3$ use \cite[Proposition 3]{words}. We treat $t=1,2$ below.
+\newpage
+\section{Six-dimensional cubes for \texorpdfstring{$t=1$}{t=1}}
+
+Partition each block of eight into its four pairs modulo $T$. Choose the block of the half word and in each of its four pairs fix whether the two signs agree. There must be an odd number of disagreements. This yields $2\cdot8=16$ parts of $U$. In each part the unit position ranges over a fixed pair in the opposite block. Indeed $\sum_{i\in I}i$ modulo $T$ depends only on the four sign parities.
+
+Each part consists of the 64 vertices of a six-cube. The four pairs with fixed sign parities give four orthogonal components of length $1/\sqrt2$ with free sign. The four signed unit choices give two further such components by taking orthonormal sum and difference axes in their plane. We can therefore write its points as
+\[
+                        y=\sum_{i=1}^6 \epsilon_i b_i/2 ,
+         \qquad b_i\perp b_j\ (i\ne j),\quad |b_i|^2=2,
+\]
+with arbitrary signs. The $b_i$ are differences of adjacent candidates. Adjacency in this cube violates separation, so $Y$ uses an independent set in each cube.
+
+For a root $p$ the six numbers $p\cdot b_i$ are integers by \eqref{cross}. The sum of their absolute values is odd and at most three. The sum of their squares is at most four by orthogonality. Thus either there is a single nonzero entry $\pm1$ or there are three entries $\pm1$. In the first case there are no forbidden vertices. In the second the forbidden vertices comprise a three-dimensional face, obtained by specifying the signs on those three coordinates.
+
+For the total contribution of each root, a uniform member $y$ of $U$ satisfies $\EE yy^{\mathsf T}=(3/16)\operatorname{Id}$. Indeed all odd words in a given block are equally likely, with pairwise independent signs. The signed unit is uniform on the other block by translation of the odd word indices and choice of sign. The two blocks occur equally often in each role. Thus $\EE(p\cdot y)^2=3/8$. By \eqref{cross} and central symmetry the proportion of forbidden vertices is $1/32$, or 32 vertices. Each root therefore contributes four faces.
+
+If two different roots $p,p'$ forbid the same vertex $y$, then
+\[
+                    |y-p-p'|^2=1+2p\cdot p'\le1.
+\]
+It follows from $y-p-p'\in G$ that $y=p+p'$ and $p\cdot p'=-1/2$. Thus two forbidden faces meet in at most one vertex. Each meeting can use a distinct pair counted by $a$, even over all sixteen cubes.
+\newpage
+\begin{lemma}\label{match}
+Delete $r$ three-dimensional faces of a six-cube, with any two meeting in at most one vertex. The graph on surviving vertices contains a matching of size at least $32-4r$.
+\end{lemma}
+
+\begin{proof}
+This is a finite matching check. There are $\binom63 2^3=160$ faces. Use coordinates numbered from zero. At $r\ge8$ there is nothing to check. Otherwise for $r>0$ put the first face at the three initial coordinates fixed to zero, by permuting and flipping coordinates. Keep the 288 symmetries permuting the two triples of positions separately and flipping any subset of the last three bits. The program \code{cube.py} lists faces by lexicographic triples of positions and then lexicographic assignments. Starting with face zero it extends an increasing list by one compatible face, retaining only lists minimal among their sorted images under the 288 symmetries. Every prefix of a minimal list is minimal, since a smaller image of a prefix would also make the sorted image of the whole list smaller. This proves coverage.
+
+The program seeks a matching by extending paths from even to odd vertices. It checks the resulting edges directly for adjacency, survival and disjointness. It checks the empty list separately. The counts at sizes one through seven are
+\[
+                      1,\ 7,\ 59,\ 353,\ 1138,\ 1592,\ 1031.
+\]
+\end{proof}
+
+In a cube with $r$ faces let $e$ count intersecting pairs. At most $64-8r+e$ vertices survive by the first two inclusion-exclusion terms. Each edge of a matching costs at least one survivor in an independent set. The population in the cube is therefore at most $32-4r+e$. Summing gives $n\le512-16m+a$. No relation between the choices in different cubes was used, apart from counting the forbidden faces.
+\newpage
+\section{Four groups for \texorpdfstring{$t=2$}{t=2}}
+
+The cosets of $T$ in $V$ give four groups of four coordinates, two in each block. In a group use the following three signed orthonormal bases, each consisting of four orthogonal lines with both unit directions.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$I$ & signed coordinate units\\
+$E$ & half signs of even parity\\
+$O$ & half signs of odd parity\\
+\bottomrule
+\end{tabular}
+\end{center}
+Products between different bases are $\pm1/2$. In each candidate outer point one group is omitted, the opposite group of that block supplies a member of $I$, and the groups on the other block supply one member each of $E,O$. The missing group determines which has odd parity by the position formula in Section~\ref{labels}. Indeed in $V/T$ the index sum of negatives equals the group of odd parity. All $8^3$ combinations are possible in each layer of fixed omitted group. Write $S_{i,k}$ for the basis used at $i$ in the layer omitting $k$. For each $i$ all three bases occur as $k$ varies.
+
+Every root uses exactly two groups, say $i,j$, with a signed basis vector in each. For an integer root this follows because a single group would be missed by one layer, contradicting \eqref{cross}. A half root has support an affine hyperplane whose linear part annihilates $T$, by $B(\bar p,T)=0$. This support is a union of two groups.
+
+Put $\{k,l\}$ equal to the remaining groups. In the layer omitting $j$, the root projection at $i$ must have strictly half-integral products against $S_{i,j}$. Thus it belongs to either $S_{i,k}$ or $S_{i,l}$. The same statement with $i,j$ exchanged holds at $j$. When both groups occur, the total product must be strictly half-integral again. So, naming $k,l$ appropriately,
+\[
+                         p_i\in S_{i,k},\qquad p_j\in S_{j,l}.
+\]
+This root affects only the two layers omitting $k,l$. In the first it prescribes an arrow $i\to j$. If the symbol at $i$ equals $p_i$, the symbol at $j$ must have product $-1/2$ with $p_j$. There is no restriction for the seven other symbols at $i$. In the second layer the arrow is reversed.
+\newpage
+\section{A directed problem on triples}
+
+Consider one layer. Number the three groups by $0,1,2$ and take $S_{i,k}$ for the layer's omitted $k$ to be the coordinate basis at $i$. In this basis the other two bases are the two parity classes of half signs, since each consists of eight half words with all products integral. We may choose signs of the coordinate axes independently in each group. Arrange that an arrow from $i$ to $i+1$ uses $E$ at its head, and an arrow from $i$ to $i-1$ uses $O$, with indices modulo three. Indeed for a fixed head the two possible tails use different other bases, as they have different remaining groups $l$.
+
+An arrow has zero component on the third group. The arrows in a layer are pairwise nonpositive as vectors in the three groups since they are the original roots. A triple is permitted if its product with each arrow is at most $1/2$. A selection of triples has the following restriction. With two symbols fixed the choices for the remaining one are contained in an opposite pair. Indeed with two equal symbols in two different triples the other product must be at most $-1$ for separation.
+
+\begin{lemma}\label{arrows}
+Take $r$ such arrows. Let $c$ count unordered pairs using different unordered pairs of groups whose common group is not a tail of both. For any selection of permitted triples subject to the restriction above, its size $M$ satisfies
+\[
+                               M\le128-8r+c.
+\]
+If all three groups occur as tails this inequality is strict.
+\end{lemma}
+
+Before proving the lemma, note that each pair in $c$ consists of roots with product $-1/2$. At the common group one is a head and one a tail, or both are heads using different bases. There is no other contribution and positive products are excluded. The two roots appear together in this layer only, since together they use three of the four groups. Thus the sum of $c$ over the layers is at most $a$. Each root supplies two arrows in total. The lemma gives $n\le512-16m+a$, completing the $t=2$ case of Theorem~\ref{main}.
+
+\subsection*{Direct count}
+
+Let $m_{ij}$ count arrows from $i$ to $j$. Fix one group $k$ and call the other two $i,j$. Start with two places in each of the 64 cells indexed by the symbols in groups $i,j$. Temporarily ignore all arrows whose tail is $k$.
+\newpage
+Each $i\to j$ arrow deletes four cells, losing eight places. Two such arrows with the same tail symbol have opposite head symbols by nonpositivity, so their deletions are disjoint. The same holds for $j\to i$. Opposite directions cannot delete the same cell, since both shared products would be positive.
+
+An arrow $i\to k$ costs at least one place at each of the eight cells in its row. The half sign restriction at $k$ prohibits an opposite pair. Two such arrows in the row have opposite head symbols and together leave no places. This row meets no earlier deletions. An $i\to j$ arrow cannot have the same tail symbol, since the total product would be one. A $j\to i$ deletion there would require a positive product at their only common group. The corresponding column argument holds for $j\to k$. At a row and column intersection with $s,t$ of these new arrows we lose at least $\max(s,t)\ge s+t-st$ places. Therefore
+\begin{equation}\label{simple}
+       M\le128-8r+e_k,\qquad
+       e_k=8\sum_{j\ne k}m_{kj}+m_{ik}m_{jk}.
+\end{equation}
+This proves the lemma if some tail is absent, by using that group as $k$, since $c\ge m_{ik}m_{jk}$. It also proves strictness whenever $\min_k e_k<c$.
+
+\subsection*{Remaining cases}
+
+Use the file \code{check.py} with \code{tables.xz}. The following gives the finite argument including the reduction of the search. Choose one arrow with tail in each group. Up to permutation of the groups the targets are either $(1,2,0)$ or $(1,0,0)$. For an odd permutation change one coordinate sign in each group to exchange $E,O$. This restores the prescribed parity rule. In each group permute the coordinates and use even sign changes to put the chosen tail at the first positive axis. This preserves $E,O$.
+
+For an arrow with tail $i$, head $j=i+1+p\bmod3$ and symbols numbered $u,v$ in their respective bases, use number
+\[
+                            128i+64p+8u+v,\qquad p=0,1.
+\]
+Use positive axes before negatives, and signs in lexicographic order with $+$ first in each parity class. All indices begin at zero. Enumerate the $8^3$ head choices for each direction pattern. Keep pairwise nonpositive sets. The 24 local signed permutations fixing the chosen tail and preserving sign parity act on the incoming arrows in that group. Minimize their list of head indices in tail order independently in each group. This leaves four possible starting triples.
+\newpage
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Start & Group size & Pool & Extensions & Need covers & Tables\\
+\midrule
+$0,196,263$ & 864&76&29916&21954&287\\
+$4,132,260$ & 216&75&13549&9337&313\\
+$4,192,261$ & 288&80&40024&31126&727\\
+$4,196,263$ & 864&52&9597&8235&117\\
+\bottomrule
+\end{tabular}
+\end{center}
+The pool contains the arrows having nonpositive product with each starting arrow. The group is the product over the three groups of coordinates of the local symmetries fixing those starting arrows. The verifier enumerates all pairwise nonpositive subsets of the pool, including the empty set, by adding members in increasing order and filtering later choices. Check~\eqref{simple} first. Each extension with $\min_k e_k\ge c$ must occur among the images of one of the recorded tables. No assumption of one table per orbit is needed.
+
+\subsection*{Weighted covers}
+
+Fix any two symbols at their two groups. Take one of each pair of opposite symbols in the remaining group. At most one of the four triples so specified can be selected. Hence any list of nonnegative integer prices on these sets whose total price is at least $d>0$ at every permitted triple gives
+\[
+                      M\le \frac{\text{sum of all prices}}{d}.
+\]
+The verifier checks every table against all 512 triples with integers. Each such upper bound is strictly less than $128-8r+c$. This proves Lemma~\ref{arrows}.
+
+Each line gives $r$, the $r$ arrow numbers with the starting three first, the denominator $d$, the number of terms and the pairs of set indices and prices. Order the sets first by the group $i$ with four choices, then by the fixed symbols in groups $i+1,i+2$ modulo three in lexicographic order. Finally use the masks $0,\ldots,15$ for the signs chosen at $i$, where a set bit chooses the negative and bit zero corresponds to the first coordinate. Run
+\begin{Verbatim}[fontsize=\small]
+python3 -IS cube.py
+python3 -IS check.py
+\end{Verbatim}
+in \codeDir. The 1444 tables use 403404 nonzero prices. The SHA-256 digest after decompression is
+\begin{Verbatim}[fontsize=\small]
+195cea74f270b774cea9089faf6a528d9e23ec719e917b59b26c123fffa0e8ff
+\end{Verbatim}
+\newpage
+\section{What this gives for density}\label{application}
+
+At a vacant site of $G$ count occupied points of a unit ball packing on $G$ in its two short shells. Let $b$ count pairs across the shells at squared distance five or seven. The transfer method requires
+\[
+                        16m+n-a+b/32\le512.
+\]
+The new theorem proves this at every site with $b=0$ and all squared distances within $Y$ even. Indeed the only possible odd squared distances across the shells are five and seven by separation and the lower bound on $|p+y|^2$.
+
+\begin{cor}
+Suppose every vacant site satisfies at least one of the following conditions, with exceptions of zero upper density allowed.
+\begin{enumerate}
+\item All squared distances within $Y$ are even, and either $b=0$ or $m\le2$.
+\item The points of $Y$ lie in a single coset of $L$.
+\item $m=0$, or $m\ge30$, or $a=b=0$.
+\end{enumerate}
+Then the packing has upper number density at most $1/16$, sharp.
+\end{cor}
+\begin{proof}
+Use Theorem~\ref{main} for the first alternative with $b=0$ and \cite[Theorem 1]{words} for $m\le2$. The remaining alternatives are from \cite[Theorem 1]{transfer}. Apply the counting proof of \cite[Corollary 2]{words} to the resulting estimates. In particular, a pair at squared distance five appears twice in the inner count and seventy times across the shells, giving a net penalty $70/32-2>0$. Barnes--Wall attains equality.
+\end{proof}
+
+This leaves two distinct local issues. One is allowing odd squared distances within $Y$ when a charge is needed. The other, even with no such distances, is to control the cross term when $3\le m\le29$ and more than one outer label occurs.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{half} \emph{Two forbidden distances on the reciprocal Barnes--Wall grid}, research draft, \code{../../halves/halves.pdf}.
+\bibitem{mixed} \emph{The two short shells of the reciprocal Barnes--Wall grid}, research draft, \code{../../mixed/mixed.pdf}.
+\bibitem{transfer} \emph{Pair charges between short shells of the Barnes--Wall grid}, research draft, \code{../transfer.pdf}.
+\bibitem{words} \emph{Counting a pair from more than one site on the reciprocal Barnes--Wall grid}, research draft, \code{../words/words.pdf}.
+\end{thebibliography}
+\end{document}

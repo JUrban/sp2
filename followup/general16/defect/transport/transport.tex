@@ -1,0 +1,745 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Pairing errors modulo one},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PAIRING ERRORS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\remm}{\operatorname{rem}}
+\newcommand{\toro}[1]{\|#1\|_{\R/\Z}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\fr}{\mathrm{F}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\begin{document}
+{\Large\bfseries\color{ink}Pairing errors modulo one\par}
+\medskip
+{\sffamily\color{leaf}A scale-independent estimate for dense separated sets\par}
+\bigskip
+
+Given two lists of vectors in a ball, suppose most cross inner
+products are close to integers. How far from integers can they
+be under an adversarial pairing? For separated sets of positive
+density we bound the mean error in \emph{every} pairing by a
+constant times the root mean square under independent sampling.
+The constant is uniform in the size of the ball and the size of
+the errors. Arbitrary offsets on the rows and columns are allowed.
+
+In particular the bound applies to squared distances from matched
+pairs of centers of a sphere packing. We deduce a finite estimate
+for the packing problem using the root mean square deviation of inner products
+of two differences from integers. Section~\ref{exp} relates the best exponent in that estimate to the reciprocal Barnes--Wall grid. We have no argument making this
+deviation small in a putative counterexample.
+
+\section{Main statements}
+
+Write $\toro{t}=\min_{m\in\Z}|t-m|$.
+The two lists may overlap or coincide.
+\begin{theorem}\label{d16}
+Let $R\ge1$. Let $u_1,\ldots,u_n$ and $x_1,\ldots,x_n$ be lists in
+$\R^{16}$, each contained in a ball of radius $R$ with separation
+at least two within that list. Suppose $n\ge R^{16}/1024$.
+Set $d_{ij}=\toro{u_i\cdot x_j+b_i+c_j}$ with arbitrary real
+$b_i,c_j$. Then
+\[
+  \boxed{\quad\max_{\pi\in S_n}\frac1n\sum_i d_{i,\pi(i)}
+     \ \le\ 1024\left(\frac1{n^2}\sum_{i,j} d_{ij}^2\right)^{1/2}.\quad}
+\]
+There are nonnegative $s_i,t_j$ with $d_{ij}\le s_i+t_j$
+simultaneously for all pairs, and with $\frac1n(\sum_i s_i+\sum_j t_j)$
+at most the same right hand side.
+\end{theorem}
+
+Taking $u_i$ equal to the negative of a center and $x_j$ a center,
+and adding half the squared norms, gives the distance of half the
+squared separation to an integer. In the case of one set and a
+symmetric cost we can use $s_i=t_i$ by averaging. This controls
+local errors even if the matching favors edges that occur very
+rarely among uniformly sampled pairs.
+
+\begin{theorem}\label{all}
+Consider an arbitrary coupling of two finitely supported random
+variables $(U,B)\in\R^d\times\R$ and $(X,C)\in\R^d\times\R$,
+with $d\ge1$. Their vector parts have norms at most $a,b$
+respectively, $a,b\ge1$. Write $\mu,\nu$ for the marginal laws
+of the vector parts. Set
+\[
+ \kappa_\mu=\sup_{z\in\R^d}\mu(B_1^\circ(z)),\qquad
+ \kappa_\nu=\sup_{z\in\R^d}\nu(B_1^\circ(z)),\qquad
+ K=(ab)^d\kappa_\mu\kappa_\nu
+\]
+using open unit balls. For $D=\toro{U\cdot X+B+C}$ let
+$W=\E D$ in the given coupling, and
+$\sigma^2=\E_{\mathrm{ind}}D^2$ under independent marginals.
+If an even integer $m\ge\max(512,32d)$ satisfies
+\begin{equation}\label{m}
+        2^{m/2}>\big(256(\sqrt m+d)\big)^d K ,
+\end{equation}
+then $W^2\le2048m\,\sigma^2$.
+\end{theorem}
+
+One can take $m=O(d\log(2d)+\log(2+K))$, by bounding
+$d\log(1+m/d)$ by an arbitrarily small constant times $m$
+plus $O(d)$. For fixed dimension the logarithmic order in
+$K$ is necessary, even for one set of separated sites
+(Section~\ref{sparse}). For Theorem~\ref{d16}, center the balls
+independently, absorbing the changes in the offsets. With uniform
+marginals $K\le2^{20}$ and $m=512$ suffices since
+$256(\sqrt{512}+16)<2^{14}$. The second assertion follows by
+duality for the assignment problem, equivalently by linear
+programming duality on the doubly stochastic matrices and their
+decomposition into permutation matrices. Add a constant to the
+row variables and subtract it from the columns to make the minimum
+row variable zero. Nonnegativity of the costs then gives
+nonnegative column variables.
+
+\section{A biased sample}\label{sample}
+
+Suppose $W>0$ and $W^2\ge2048m\sigma^2$.
+Use $\remm$ for a centered representative modulo one, fixing
+either rule at ties. Sample $m$ pairs
+$(u_i,b_i;x_i,c_i)$ independently from the given coupling with
+bias proportional to $D\mathbf1_{\{D\ge W/4\}}$. The normalizing
+sum is $M\ge3W/4$. Set
+\[
+  F_{ij}=s_i\remm(u_i\cdot x_j+b_i+c_j),\qquad
+  D_0=\operatorname{diag}(F_{11},\ldots,F_{mm}),\qquad
+  G=D_0^{-1/2}F D_0^{-1/2}-I ,
+\]
+where $s_i=\pm1$ is chosen to make $F_{ii}>0$.
+Here $W/4\le F_{ii}\le1/2$.
+For independent fresh draws of a row and a column define
+\[
+  e_i(X,C)=s_i\remm(u_i\cdot X+b_i+C),\qquad
+  f_i(U,B)=\remm(U\cdot x_i+B+c_i).
+\]
+Write $L=\E\|D_0^{-1/2}e(X,C)\|^2$ and $J=\E\|f(U,B)\|^2$
+conditional on the fixed sample. All vector norms are Euclidean.
+
+We may fix a sample with
+\begin{equation}\label{good}
+       \|G\|_{\fr}^2\le m/768,\qquad L\le W/160,\qquad J\le1/512 ,
+\end{equation}
+where $\fr$ denotes the Frobenius norm. Indeed on a nondiagonal
+entry of $G$ both bias factors cancel after squaring, leaving an
+upper bound $\sigma^2/M^2$ on the expectation. For $L$ one factor
+cancels, and for $J$ bound the uncancelled numerator by $1/2$.
+Thus
+\[
+   \E\|G\|_{\fr}^2\le\frac{16m}{9\cdot2048},\qquad
+   \E L\le\frac{4W}{3\cdot2048},\qquad
+   \E J\le\frac1{3\cdot2048}
+\]
+where the last inequality uses $W\le1/2$.
+Markov's inequality and a union bound give failure probability
+at most $41/48$.
+\section{Sums with many distinguishable signs}\label{sums}
+
+Take $\beta$ uniform among vectors with $m/2$ entries $1/2$
+and $m/2$ entries $-1/2$. Take $(X,C)$ independently from
+the column marginal. Our sum is
+\[
+           Z=X+\sum_i\beta_i x_i .
+\]
+Call an outcome good when the following conditions hold, with a
+fresh row $(U,B)$ in each expectation:
+\begin{align}
+  \|D_0^{-1/2} e(X,C)\|^2&\le W/80,\qquad
+       \E_{U,B}\toro{U\cdot X+B+C}^2\le 10^{-4},\label{xgood}\\
+  \|(F-D_0)\beta\|^2&\le m/3072,\qquad
+       \E_{U,B}|\beta\cdot f(U,B)|^2\le1/256,\label{bgood}\\
+  \Big|\sum_i\beta_i x_i\Big|&\le \sqrt m\,b .\label{sumgood}
+\end{align}
+Then
+\begin{equation}\label{positive}
+                 \Prob(\mathrm{good})>1/8.
+\end{equation}
+For \eqref{xgood} failure probability is at most
+$1/2+10^4/(4\cdot2048m)$ by \eqref{good} and the hypothesis
+on $\sigma$. For the last three conditions use
+$\E\beta\beta^\top\preceq mI/(4(m-1))\preceq0.251 I$,
+since the signs sum to zero. Also
+$\|F-D_0\|_{\fr}^2\le \|G\|_{\fr}^2/4$.
+The failure probability for those three conditions is at most
+$0.251(3072/(4\cdot768)+256/512+1)$. Now use independence
+of the conditions on $(X,C)$ and on $\beta$.
+
+\subsection{How many signs can produce a given observation?}
+
+Let $h=1/(32a)$.
+Fix $z\in\R^d$. We claim that at most
+\begin{equation}\label{list}
+                        16\cdot2^{0.42m}
+\end{equation}
+different sign vectors can occur in good outcomes with $|Z-z|\le h$.
+The point of the argument is that very small diagonal entries do
+not increase this count.
+
+Write $u_i\cdot x_j+b_i+c_j=s_i F_{ij}+M_{ij}$ for integers
+$M_{ij}$. Up to integers, approximate $C+\sum_j\beta_j c_j$
+within $1/32$ by one of the sixteen multiples of $1/16$ in $[0,1)$.
+For a fixed choice $t$ of that multiple the following vector is
+determined by $z$ and the sample:
+\[
+    v_i=\remm\left(s_i\left(u_i\cdot z+b_i+t+
+                               \tfrac12\sum_j M_{ij}\right)\right).
+\]
+Since $\sum_j\beta_j=0$ and each $\beta_j$ is congruent to
+$-1/2$ modulo one, for any of the outcomes using this choice
+\[
+    v=F\beta+e(X,C)+w-k,\qquad k\in\Z^m .
+\]
+The perturbation $w$ has sup norm at most $1/16$. It lies in
+a fixed subspace of dimension at most $d+1$, generated by
+the signed rows applied to changes of position and intercept.
+
+The integer correction $k$ has support of size at most $m/80$.
+Indeed each nonzero coordinate requires absolute value at least
+$3/16$ in $(F-D_0)\beta+e$, since $\|D_0\beta\|_\infty\le1/4$.
+But $\|e\|^2\le W/160\le1/320$ and
+\[
+      \left(\sqrt{m/3072}+\sqrt{1/320}\right)^2
+                  < (3/16)^2\,m/80 .
+\]
+
+By the singular value decomposition and \eqref{good}, write
+$G=G_0+G_1$ with $\|G_0\|_{\op}\le1/2$ and
+$\operatorname{rank}G_1\le m/192$. Put
+\[
+           T=D_0^{-1/2}(I+G_0)^{-1}D_0^{-1/2}.
+\]
+Thus $Tv$ is the sum of $\beta$, the vector $Te$, and a vector in
+the image under $T$ of the sum of the subspace for $w$, the
+coordinate space for the support of $k$, and the column space of
+$D_0^{1/2}G_1$. With the support fixed, $Tv$ minus this sum of
+transformed subspaces is an affine space of dimension at most
+\[
+          d+1+m/80+m/192 < m/18 .
+\]
+It contains $\beta+Te$. By \eqref{xgood},
+$\|Te\|^2\le (4/W)\cdot4\cdot W/80<1/4$, so $\beta+Te$ has
+exactly the strict signs of $\beta$.
+
+An affine space of dimension $r$ in $\R^m$ realizes at most
+$\sum_{j\le r}\binom mj$ strict sign patterns. Intersect with the
+coordinate hyperplanes and induct on their number, counting each
+split region by the induced arrangement on the last hyperplane.
+Use the same binomial sum with $r=m/80$ for possible supports.
+The standard bound $\sum_{j\le pm}\binom mj\le 2^{mH_2(p)}$ for
+$0<p\le1/2$ follows by multiplying each summand by
+$p^j(1-p)^{m-j}\ge2^{-mH_2(p)}$. Here $H_2$ is binary entropy.
+Since $H_2(1/18)+H_2(1/80)<0.42$, summing over the sixteen
+choices proves \eqref{list}. In particular
+\begin{equation}\label{small}
+  \Prob(\mathrm{good},\ |Z-z|\le h)
+     \le 16(m+1)2^{-0.58m}\,\kappa_\nu .
+\end{equation}
+Indeed, for each fixed $\beta$ the possible $X$ lie in a translate
+of a closed ball of radius $h<1$, and there are at least
+$2^m/(m+1)$ equally probable choices of $\beta$.
+\subsection{The good observations occupy little volume}
+
+The Fourier transform of $\mu$ uses the kernel
+$e^{-2\pi i z\cdot u}$. Fix a single good outcome $Z_*$
+with signs $\beta_*$, column $(X_*,C_*)$. For every good
+outcome and $|z-Z|\le h$ we claim
+\begin{equation}\label{four}
+                 |\widehat\mu(z-Z_*)|>1/4 .
+\end{equation}
+For an independent row $(U,B)$ one has
+\[
+  U\cdot Z+B+C+\sum_i\beta_i c_i
+  \equiv \remm(U\cdot X+B+C)+\sum_i\beta_i f_i(U,B)
+                  -\tfrac12\sum_i M_i(U,B)\pmod1 ,
+\]
+where $M_i(U,B)=U\cdot x_i+B+c_i-f_i(U,B)$.
+The half sum is the same for all outcomes. Subtract the analogous
+formula at $Z_*$. Up to a constant independent of $(U,B)$, the
+phase $U\cdot(z-Z_*)$ is congruent to a real variable of root mean
+square at most
+\[
+            2(1/100+1/16)+1/32 ,
+\]
+by \eqref{xgood} and \eqref{bgood} and $a h=1/32$.
+Use $\cos(2\pi t)\ge1-2\pi^2t^2$ to obtain \eqref{four}.
+
+Every such $z$ is within $S=3\sqrt m\,b$ of $Z_*$ by
+\eqref{sumgood}. Put $L_*=\max(\sqrt d,\sqrt{2\pi/d}\,S)$.
+The Gaussian integral identity gives
+\begin{align}
+  \int_{|y|\le S}|\widehat\mu(y)|^2\,dy
+   &\le e^{d/2} L_*^d
+       \iint e^{-\pi L_*^2 |u-u'|^2}\,d\mu(u)d\mu(u')
+    \ \le\ 2e^{d/2} L_*^d\,\kappa_\mu . \label{gauss}
+\end{align}
+For the second inequality bound the contribution at distances
+below one first. For $k\le |u-u'|<k+1$, $k\ge1$ integral,
+a ball of radius $k+1$ can be covered by at most
+$(3k+4)^d$ open unit balls. Use a maximal $0.9$-separated net
+and compare volumes. Then
+$\sum_{k\ge1}(3k+4)^d e^{-\pi d k^2}<1$
+since $3k+4\le7^k$ and $e^\pi>20$.
+
+Write $v_d=\vol(B_1)$. Integrate \eqref{four} squared against
+the probability of a good outcome within $h$ of $z$. By
+\eqref{positive}, \eqref{small} and \eqref{gauss},
+\[
+  \frac{v_d h^d}{128}
+   \ \le\ \int |\widehat\mu(z-Z_*)|^2
+             \Prob(\mathrm{good},\ |Z-z|\le h)\,dz
+   \ \le\ 32(m+1)2^{-0.58m}\,\kappa_\mu\kappa_\nu e^{d/2} L_*^d .
+\]
+The inscribed cube gives $v_d\ge (2/\sqrt d)^d$, so
+\[
+ \frac{e^{d/2}L_*^d}{v_d h^d}
+   \le \left(16\sqrt e\,a\max(d,3\sqrt{2\pi m}\,b)\right)^d
+   \le \left(256(\sqrt m+d)ab\right)^d .
+\]
+Here $e$ under the square root is Euler's number.
+For $m\ge512$, $4096(m+1)<2^{0.08m}$. These inequalities
+contradict \eqref{m}, proving Theorem~\ref{all}.
+
+\section{A sparse obstruction}\label{sparse}
+
+The logarithm in Theorem~\ref{all} cannot in general be omitted.
+For $j=3,\dots,l+2$ take
+\[
+        p_j=(2^j,0),\qquad q_j=(2^j+2^{-j-1},3).
+\]
+Use these $2l$ points in both lists, with cost
+$\toro{|x-y|^2/2}$. Negate one list and add the two half squared
+norms as offsets. The points are separated by at least two,
+and matching $p_j$ to $q_j$ and vice versa gives individual costs
+$1/2-2^{-2j-3}$. In contrast the independent mean square is $O(1/l)$.
+Indeed for $i<j$, comparing either site of index $i$ to either site
+of index $j$, the cost is at most
+\[
+                    2^{i-j-1}+2^{-2i-3}.
+\]
+To see this, write the point of index $i$ as
+$(2^i+\epsilon_i 2^{-i-1},3\epsilon_i)$ with
+$\epsilon_i\in\{0,1\}$, and likewise at $j$.
+The half-integer parts of the linear cross terms cancel with
+$9(\epsilon_i-\epsilon_j)^2/2$. One remaining term is integral,
+the other has absolute value at most $2^{i-j-1}$. The square of
+the difference of the small coordinates divided by two is at most
+$2^{-2i-3}$. Summing squares gives $O(l)$, including equal indices.
+Here $a=b=2^{l+3}$ suffice, so $\log K$ has order $l$ in any fixed
+dimension at least two.
+\newpage
+\section{A shorter estimate for bounded vectors}
+
+When only products of bounded displacements are involved, a
+determinant argument needs no density assumption. This gives
+smaller constants for triangles.
+
+\begin{theorem}\label{short}
+Take any two finitely supported random vectors $x,y\in\R^d$ in
+a given coupling. Suppose their marginal norm bounds are $a,b$
+and $ab\le4\cdot2^k$, with $k$ a nonnegative integer. Then
+\[
+  \left(\E\,\toro{x\cdot y}\right)^2
+       \le (64+12k)d\,\E_{\mathrm{ind}}\toro{x\cdot y}^2 .
+\]
+\end{theorem}
+\begin{proof}
+Write $W$ and $\sigma$ for the mean and independent root mean
+square as before. Suppose $W>0$ and $W^2\ge(64+12k)d\,\sigma^2$.
+Put $t=22+4k$, $m=td$. Sample $m$ pairs independently with bias
+proportional to the paired error, now without a cutoff.
+Negate row vectors if necessary and choose nearest integer
+representatives so that the residual matrix $F$ of
+$P=(x_i\cdot y_j)$ has positive diagonal $D_0$.
+Thus $B=P-F$ is integral. With
+$A=D_0^{-1/2}F D_0^{-1/2}$, there is a realization with
+\[
+   \|A\|_{\fr}^2\le m+m(m-1)\sigma^2/W^2\le m f,
+   \qquad f=43/32 ,
+\]
+again by bias cancellation. Since $\Tr A=m$, the trace bound
+by the sum of singular values and Cauchy--Schwarz give
+$\operatorname{rank}F\ge m/f$.
+
+Write $r=\operatorname{rank}B\ge m/f-d$. The product of its
+$r$ nonzero singular values is at least one, since a nonzero
+$r$-rowed minor is a nonzero integer. The sum of the first $d$
+singular values is at most
+\[
+        mab+\sqrt{dmf}/2 .
+\]
+Indeed the nuclear norm of $P$ is at most the product of the
+Frobenius norms of the two vector lists, and
+$\|F\|_{\fr}^2\le mf/4$. The sum of squares of the remaining
+singular values is at most $mf/4$, since $P$ has rank at most $d$.
+Arithmetic and geometric means, followed by a $d$th root, give
+\[
+  1\le \left(tab+\frac{\sqrt{tf}}2\right)
+          \left(\frac{tf}{4p}\right)^{p/2},\qquad
+             p=(r-d)/d\ge t/f-2.
+\]
+But $tf/(4p)\le103/200$ by the last bound, and
+$p\ge14+11k/4$. This upper bound for the product is therefore at most
+\[
+      (91+17k)2^k (103/200)^{7+11k/8}<1 .
+\]
+It starts below one and the ratio of successive values is at most
+$(216/91)(103/200)^{11/8}<1$. This proves the theorem.
+\end{proof}
+
+The order in $d,k$ is necessary. For each of the $d$ orthogonal
+coordinate directions $v$ take pairs $2^j v,\,2^{-j-1}v$ for
+$0\le j<k+4$, all with equal mass. Here $ab=4\cdot2^k$ and
+$W=1/2$. Entries from different directions have zero cost.
+In any block the sum of squared costs per row is at most
+$\sum_{j\ge0}4^{-j-1}=1/3$. Thus
+$W^2/\sigma^2\ge3d(k+4)/4$.
+
+\section{Consequences for packings in dimension sixteen}\label{appl}
+
+Let $P$ be a nonempty finite set of centers, and set
+\[
+ \delta(P)=\left(\frac{1}{|P|^4}\sum_{p,q,r,s\in P}
+            \toro{(p-q)\cdot(r-s)}^2\right)^{1/2}.
+\]
+It vanishes exactly for integral inner products after translation
+by a center. Both even and odd squared distances are possible then.
+
+\begin{cor}\label{triangles}
+Let $p,q,r,s$ have arbitrary joint law with each of the four
+marginals uniform on $P$. If $|p-q|,|r-s|\le2$, then
+\[
+              \E\,\toro{(p-q)\cdot(r-s)}\le128\,\delta(P).
+\]
+In particular this bounds the mean error in matched contacts,
+including triangles with $p=r$.
+\end{cor}
+\begin{proof}
+Use Theorem~\ref{short} with $k=0$. Under independent sampling of
+the two edges, insert two additional independent uniform centers
+$u,v$. Expand the product as
+\[
+ (p-u)\cdot(r-v)-(q-u)\cdot(r-v)
+       -(p-u)\cdot(s-v)+(q-u)\cdot(s-v).
+\]
+Each term has root mean square distance $\delta(P)$ from integers.
+Use the triangle inequality, then $4\sqrt{64\cdot16}=128$.
+\end{proof}
+\begin{theorem}\label{weights}
+Suppose $P\subset B_R$, $R\ge1$, with separation at least two
+and $|P|\ge R^{16}/1024$. There exist $o\in P$ and numbers
+$a_p\ge0$ of mean at most $2048\,\delta(P)$ such that
+\begin{equation}\label{near}
+         \toro{(p-o)\cdot(q-o)}\le a_p+a_q
+                              \qquad(p,q\in P).
+\end{equation}
+Thus one can give each site a color in $\Z/2\Z$ so that
+\[
+  \dist\left(|p-q|^2,\,2\Z+\operatorname{color}(p)
+                   -\operatorname{color}(q)\right)
+             \le4(a_p+a_q).
+\]
+\end{theorem}
+\begin{proof}
+Fix $u,v\in P$ such that the root mean square distance of
+$(p-u)\cdot(q-v)$ to integers over $p,q$ is at most $\delta(P)$.
+Apply Theorem~\ref{d16} using the two lists of differences.
+Take $o$ minimizing $s_o+t_o$. Double differencing the products
+at row and column $o$ gives the left side in \eqref{near}
+bounded by $2s_p+2t_q+2(s_o+t_o)$. Average with $p,q$ interchanged
+to obtain \eqref{near} with $a_p=s_p+t_p+s_o+t_o$.
+Use the parity of the nearest integer to $|p-o|^2$ for the color.
+The identity for squared distance in terms of these two squared
+norms and their inner product gives the assertion.
+\end{proof}
+
+\begin{cor}\label{packing}
+Let $Y$ be any packing of unit balls and $P=Y\cap B_R(z)$,
+$R\ge1$. With $\delta(\varnothing)=0$,
+\begin{equation}\label{bound}
+       16|P|+\kappa\int_{B_R(z)} b(x)\,dx
+       \le \vol(B_R)+C R^{15}+C|P|\,\delta(P)
+\end{equation}
+for absolute constants $C<\infty$ and $\kappa>0$.
+Here $b(x)$ is the discrepancy on $B_{20}(x)$ from the nearest
+reference of \cite{color}, measured in the sup norm on distance
+functions clipped at one.
+\end{cor}
+\begin{proof}
+When $|P|<R^{16}/1024$, take $\kappa$ small and use $b\le1$ and
+$\vol(B_1)=\pi^8/8!$. Otherwise take the colors just constructed,
+with orthogonal unit marks for different colors. By
+\cite[Proposition 10]{color} it suffices to bound the ordered
+off-diagonal sum of $f(p-q)/f(0)$ for equal colors and of
+$k(p-q)/f(0)$ for different colors by $C|P|\delta(P)$.
+Here $f,k$ are the Schwartz functions of that paper.
+At squared distances at least four the first vanishes at even
+integers, the second at odd integers. Thus a summand is bounded
+in absolute value by
+\[
+            C(1+|p-q|)^{-20}(a_p+a_q).
+\]
+Indeed use the derivative along the interval to a nearest integer
+of the appropriate parity when the error is less than one,
+and the function bound itself otherwise. Summing by separation
+and applying Theorem~\ref{weights} proves \eqref{bound}.
+\end{proof}
+
+If upper number density exceeds $1/16$, on any sequence of
+balls witnessing that excess the quantity $\delta(P)$ stays
+bounded away from zero. Equivalently a definite fraction of the
+quadruples have products of differences a definite distance from
+integers. This is weaker than a general upper bound. In particular,
+a large global error can coexist with locally good geometry.
+
+\newpage
+\section{What would a better exponent prove?}\label{exp}
+
+Let $L$ be Barnes--Wall of minimum two, and $G=L^*$.
+There is an exact equivalence between a density question on this
+one grid and improving the exponent in \eqref{bound}, without
+the stability term. We first prove the geometric step, which
+does not assume any upper bound on the grid.
+
+For $P\subset B_R(z)$ with $n=|P|>0$ define
+\[
+  \Delta_p(P)=\frac{1}{n^3}
+             \sum_{q,r,s\in P}\toro{(p-q)\cdot(r-s)}^2 .
+\]
+Thus $\delta(P)^2$ is the mean of $\Delta_p(P)$.
+
+\begin{theorem}\label{embed}
+Given $\eta>0$, there exist $\tau>0$ and $R_0<\infty$ such that
+for $R\ge R_0$, the following two conditions on a set $P$ of
+separation two imply a common rigid motion taking every site to
+within $\eta$ of $G$:
+\[
+       16n\ge(1-\tau)\vol(B_R),\qquad
+                   \max_{p\in P}\Delta_p(P)\le\tau .
+\]
+\end{theorem}
+\begin{proof}
+It suffices to prove a fit with error $o(1)$ along any sequence
+with $R\to\infty$, $\tau\to0$. By Theorem~\ref{weights},
+after deleting $o(n)$ points we have a set $S\subset P$ containing
+$o$ and satisfying
+\[
+        \max_{r,s\in S}\toro{(r-o)\cdot(s-o)}=o(1).
+\]
+Indeed discard the sites with $a_p$ larger than the square root
+of the mean, keeping the minimizer. If necessary ignore finitely
+many initial configurations. The hypotheses on $S$ still hold
+with errors tending to zero. In particular \eqref{bound} applied
+to $S$ alone gives
+\[
+                \int_{B_R(z)} b_S(x)\,dx=o(R^{16}).
+\]
+
+We use two precise facts proved elsewhere in this project.
+\begin{enumerate}
+\item By the rounding theorem \cite[Theorem 3]{linear}, after
+a rigid motion the sites $s\in S$ have labels $y_s$ in
+$M^*/\sqrt2$ for a full-rank even lattice $M$ of uniformly
+bounded covering radius, with $|s-y_s|=o(1/R)$.
+To see this, apply that theorem to $\sqrt2 S$ in a ball of
+radius $\sqrt2 R$, with density parameter $2^{-18}$.
+The product condition makes all squared distances on the
+scaled set within $o(1)$ of even integers. Its separation
+is at least two, and $|S|\ge R^{16}/1024$ for large $R$.
+Divide the result by $\sqrt2$. Apply the same rigid motion
+to $P$ as well.
+\item By \cite[Proposition 6]{even}, for each
+reference rooted at a site the integer span of its differences
+from that site contains an isometric copy of $L$. Hence a
+finite patch about that site suffices. There are finitely many
+rooted types up to isometry by periodicity and the classification
+in \cite{mod}.
+\end{enumerate}
+
+We claim there are at least $c n$ ordered patches
+$(s_0,\dots,s_j)$ in $S$, with distinct initial sites and bounded
+diameter, for which the tuple
+\begin{equation}\label{template}
+           (y_{s_1}-y_{s_0},\dots,y_{s_j}-y_{s_0})
+\end{equation}
+is identical and its integer span contains one rotated or
+reflected copy of $L$. Here $c>0$ is fixed.
+Indeed, at all but $o(n)$ sites any prescribed fixed-radius
+neighborhood agrees up to $o(1)$ with a rooted reference
+neighborhood, allowing a unit margin at the boundary. To verify
+this consequence of the integral estimate, for each fixed $A$
+the mean over sites away from the boundary of the integral
+of $b_S$ on their radius-$A$ balls tends to zero by bounded
+overlap. The fixed-width boundary has $O_A(R^{15})$ sites.
+Any sequence of rooted counterexamples with these integrals
+tending to zero for every fixed $A$ has a locally convergent
+subsequence, by compactness of the clipped distance functions.
+Its limit has $b=0$ everywhere, hence is a reference by the
+local agreement result in \cite[Sections 5--6]{mod}.
+A diagonal choice gives the asserted $o(1)$ approximation.
+
+Use patches big enough for item 2, matching the finite tuples in
+those patches. Their label Gram matrices differ by $o(1)$ from
+the corresponding exact ones. These matrices must eventually
+agree exactly. Indeed $M$ has bounded covolume by the covering
+radius bound, and any product in $M^*/\sqrt2$ has denominator
+dividing $2(\cov M)^2$, a bounded positive integer by the
+inverse Gram formula. The reference products are integral.
+Also the minimum of $M^*$ is bounded below, since the covering
+radius of $M$ is at least $1/(2|v|)$ for any nonzero $v\in M^*$,
+by the spacing of the parallel hyperplanes. Thus within each
+configuration there are uniformly boundedly many possible
+tuples \eqref{template}. Choose a most frequent one.
+The Gram identity identifies it up to an orthogonal map with
+the corresponding reference tuple, proving the claim.
+
+Finally fix any $p\in P$, including a deleted point.
+Choose $q\in S$ and $s\in S$ so that for all but $o(n)$
+points $r\in S$,
+\[
+                 \toro{(p-q)\cdot(r-s)}=o(1).
+\]
+This follows uniformly by averaging the hypothesis on $\Delta_p$.
+The product condition on $S$ allows replacing $q$ by $o$.
+Among the $cn$ patches there is one with no exceptional site,
+by separation, bounded patch diameter and distinct initial sites.
+Subtract the relation at its initial site. Thus products of $p-o$
+with each member of \eqref{template} are within $o(1)$ of integers.
+Here using the rounded differences costs $o(1)$, since
+$|p-o|\le2R$. A basis of the copy of $L$ consists of bounded
+integer combinations of the tuple, by the finite choice of rooted
+templates. Hence $p-o$ lies within $o(1)$ of the dual of the
+same copy for every $p$, as required.
+\end{proof}
+
+\begin{theorem}\label{equiv}
+The following are equivalent.
+\begin{enumerate}
+\item Every subset of $G$ of separation two has upper number
+density at most $1/16$.
+\item For every finite $P$ of separation two as above and $R\ge1$,
+\[
+     16|P|\le\vol(B_R)+C R^{15}+C|P|\,\delta(P)^2
+\]
+with a universal finite $C$.
+\item The preceding estimate holds with $\delta(P)^2$ replaced
+by some nonnegative $h(\delta(P))$ with $h(t)=o(t)$ at zero
+and $h(0)=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose the first statement holds. Any packing on $G$ inside
+a ball of radius $R$ has size at most $\vol(B_R)/16+O(R^{15})$.
+Indeed substitute it for the sites of $L$ in the concentric
+radius-$(R+3)$ ball, repeating on a sufficiently large period
+sublattice of $L$. Here $L\subset G$. An excess over the number
+of removed sites would contradict the first statement.
+
+Choose $\eta<(2-\sqrt3)/2$ in Theorem~\ref{embed}.
+For $\max_p\Delta_p(P)\le\tau$, the second estimate follows
+with just a boundary error. Only near or above the target density
+and large $R$ requires proof. Move to the nearest grid points
+after the common isometry. Distances are greater than $\sqrt3$
+and squared distances on $G$ are integers, so separation two
+is preserved. The radius increases by at most $\eta$.
+For general $P$, remove points with $\Delta_p(P)>\tau/8$.
+At most $8|P|\delta(P)^2/\tau$ are removed. If at least half the
+points remain, their maximum after renormalization is at most
+$\tau$. Otherwise the error term alone suffices.
+This proves the second statement, which implies the third.
+
+Conversely suppose the first fails, with a fixed positive density
+excess along balls of arbitrarily large radii $r$. For $0<t<1/2$
+use such a packing inside one of these balls, then use $L$ in
+the annulus from $r+3$ to $R=t^{-1/16}r$ with the same center.
+The resulting $P$ has
+\[
+  16|P|-\vol(B_R)\ge c\,t R^{16}-O(R^{15})
+\]
+with $c>0$ independent of $t$. All points are on $G$. Every product
+of differences used in $\delta$ is integral if at most one
+participating index is from the inner ball. Indeed in this case
+at least one difference belongs to $L$. The inner fraction is
+$O(t)$ by separation, so $\delta(P)=O(t)$, uniformly as
+$r\to\infty$ for fixed $t$. The third statement would bound
+the normalized excess by $o(t)$ after taking $r\to\infty$
+and then $t\to0$. This is a contradiction.
+\end{proof}
+
+Thus even a small uniform improvement in the dependence on
+$\delta(P)$ would settle the full reciprocal-grid question.
+The equivalence itself leaves both assertions open.
+
+\paragraph{Verification.}
+The proof is analytic. The optional program \code{constants.py}
+checks the arithmetic including both entropy terms using rational
+numbers and integer powers. The packing estimates from Corollary~\ref{packing} on use the earlier research drafts as indicated.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{color} JUrban/sp2,
+\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/defect/color/color.pdf}{Parity and marked packings in dimension sixteen}.
+Research draft, \code{followup/general16/defect/color/color.pdf}.
+\bibitem{linear} JUrban/sp2,
+\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/defect/linear/linear.pdf}{A linear cost for exceptional pairs}.
+Research draft, \code{followup/general16/defect/linear/linear.pdf}.
+\bibitem{even} JUrban/sp2,
+\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/sparsegrid/even/even.pdf}{The even part of the reciprocal grid}.
+Research draft, \code{followup/general16/sparsegrid/even/even.pdf}.
+\bibitem{mod} JUrban/sp2,
+\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/solo16/modular.pdf}{A modular Fourier bound for sphere packing in dimension 16 with forbidden distances}.
+Research draft, \code{followup/solo16/modular.pdf}.
+\end{thebibliography}
+\end{document}

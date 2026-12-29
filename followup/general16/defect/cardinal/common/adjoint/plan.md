@@ -29,3 +29,11 @@ A trace-free root term may be added to the lower block since its frequencies dis
 * When the cosine product has sign plus, use the dyadic block on $A=\prod c_i$ and $B_i=(w_i/2)\prod_{j\ne i}c_j$ with constants 100000, 34560, 14336. For a positive sine product use $h_i$ in place of $c_i$ and reverse the sign of the coupling.
 
 Write $\tan(t_i/4)=x_i/(1+x_i)$ with $x_i\ge0$. Clear the denominators $\prod_i(1+2x_i+2x_i^2)^4$. Out of 735471 possible multisets of exponents only 103 needed a correction in a numerical trial. Use a scalar multiple of the identity and the elementary inequality replacing two equal exponents $k,k$ by $k-1,k+1$, averaged over permutations. The remaining matrix coefficients are predicted to be positive semidefinite. The exact test is next.
+## Nonlinear issue at 19:31 UTC
+
+The exact test also passed with top coefficient 30000 in the $D_{16}^+$ case (8830f40). This is small enough to use the original curvature inequalities with room to spare. Another check is running on the full polynomial matrices.
+
+Two changes should handle the nonlinear terms with shared sites.
+
+1. In a reference containing a nontrivial exchange, orient contacts by positive component along the common vector of weights times movements. The undirected graph on classes modulo $2M$ is connected by rigidity, and the orientation is balanced by opposites. Hence it is strongly connected. Start and end a directed walk at one **nonshared** site class. The amplitudes $m/f$ may decrease only slightly at any step by separation, and they agree approximately at the ends. This proves the ratio bound at the shared sites too, with no bound on differences of $f$ there.
+2. On cells occupied just as in $X$, retain the movements there as a separate field on $X$. Its contact differences cost a bounded multiple of the energy scale by the jump estimates. Use the first-moment lemma of the [earlier argument](../../phase/phase.pdf) to control the nonlinear part within this field by openings weighted by the squared length of $g$. For interactions with other cells, the weighted Korn estimate on the retained field gives the required expansion with cost $\sqrt\epsilon$ times the energy norm when there is a vanishing factor. All cross terms with other cell choices occur at jumps or use the second-difference error of the cell expansion.

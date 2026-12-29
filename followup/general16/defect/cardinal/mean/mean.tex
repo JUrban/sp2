@@ -1,0 +1,652 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Positive smoothing and the failure of individual derivative tests},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SAMPLING AT ONE CENTER}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vct}{\mathcal J}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\aaast}{a_*}
+\newcommand{\scr}{\mathcal S}
+\newcommand{\Four}{\mathcal F}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\sinc}{\mathrm{sinc}}
+\newcommand{\om}{\Omega}
+\begin{document}
+{\noindent\color{leaf}\sffamily\bfseries RESEARCH DRAFT\quad / \quad UNIT BALLS IN SIXTEEN DIMENSIONS}\par
+\vspace{6pt}
+{\noindent\LARGE\bfseries\color{ink}A positive partition of unity and the failure\\[3pt]
+of individual derivative tests\par}
+\vspace{7pt}
+We study one possible way to prove a sharp density bound by counting
+neighbors at \emph{all} distances. There is a way to make the
+weights strictly positive. A second approach, allowing arbitrarily
+many derivatives of the original field, fails even on saturated
+periodic packings close to the target density.
+
+\section{Positive smoothing}
+
+Use Fourier kernel $e^{-2\pi i x\cdot\xi}$. Let $L$ be Barnes--Wall
+with minimum distance two and covolume sixteen. Let $C$ be the
+real radial Schwartz function of \cite[Proposition 3]{card}. We recall
+\begin{equation}\label{properties}
+ C(0)=1,\quad \int_{\R^{16}} C=16,\quad
+ C(x)>0\ \ (|x|<2),\qquad C(x)\le 0\ \ (|x|\ge2).
+\end{equation}
+Its only zeros are at squared lengths $4,6,8,\ldots$.
+It sums to one over every translate of $L$, and likewise for every
+periodic packing of number density $1/16$ with even squared distances.
+Call these packings \emph{references}. Write $\widehat C(\xi)=16H(|\xi|^2)$.
+The zeros of $H$ on $[0,\infty)$ are exactly $2,3,\ldots$, all simple.
+
+\begin{theorem}\label{positive}
+There is a unique zero $-\aaast$ of $H$ on $(-3/2,0)$ and
+\[
+  1.22623103583766<\aaast<1.22623103583767 .
+\]
+For $a>0$ let $U_a$ be the Schwartz solution of
+\begin{equation}\label{pde}
+       (1-\Delta/(4\pi^2 a))\,U_a=C .
+\end{equation}
+It is strictly positive on all of $\R^{16}$ for
+$0<a\le\aaast$. For $a>\aaast$ it is strictly negative at all
+sufficiently large radii. It sums to one over each reference
+in every position.
+\end{theorem}
+
+For $0<a\le\aaast$ set $B_a=U_a*U_a/16$. This is a strictly
+positive Schwartz function with nonnegative Fourier transform,
+integral sixteen and sum one over every reference. Therefore
+a sufficient condition for the sharp packing bound is
+\begin{equation}\label{open}
+        \sum_{q\in P} B_a(p-q)\le 1
+        \qquad(p\in P)
+\end{equation}
+for every finite two-separated set $P$, for any one such $a$.
+It would also suffice to prove the sum over $p$ of these inequalities.
+\textbf{Both problems are open.}
+\newpage
+\section{Why try a positive weight?}
+
+Let $J$ be the column of partial derivatives of $C$ through some
+order $d$, one entry $\partial^\alpha C$ per multi-index $\alpha$,
+including the value. For any isometric copy $X$ of $L$ and any
+real symmetric positive semidefinite matrix $A$ on the entries put
+\[
+   S_{A,X}(p,q)=\sum_{x\in X}J(x-p)^t A J(x-q).
+\]
+We allow any probability mixture of such pairs $(A,X)$ with
+$\Tr A=1$ and denote its kernel by $S$. Write $m$ for the mean
+of $A_{00}$. With fixed $A$ and uniformly distributed translation
+of $X$, this is simply the integral in $x$ with measure $dx/16$.
+Using values only gives $T=C*C/16$. All the kernels satisfy
+\begin{equation}\label{row}
+       \sum_{q\in Y} S(p,q)=m
+       \qquad(Y\ \text{any reference},\ p\in\R^{16})
+\end{equation}
+by the two partitions of unity and differentiation.
+
+\begin{theorem}\label{against}
+For every finite $d$ and $\eps>0$ there is a saturated periodic
+packing $P$ of number density in $(1/16-\eps,1/16)$ such that
+for \emph{every} such mixture, even chosen after seeing $P$,
+\begin{equation}\label{violate}
+          \sum_{q\in P} S(p,q)>m
+                 \quad\text{for some }p\in P .
+\end{equation}
+There is also a finite packing with this property. Saturation
+means that no further unit ball fits.
+\end{theorem}
+
+Here is the motivation. If $P$ is finite, then
+$\sum_{p,q\in P} S_{A,X}(p,q)$ is a sum of squares. If $P$ is
+in a ball of radius $R$, test these squares against the constant
+vector $A^{1/2}e_0$ on $X$ in that ball. The number of test
+points is $\vol(B_R)/16+O(R^{15})$. The cross term before
+doubling is $A_{00}|P|+O_d(R^{15})$ by summation on the whole
+of $X$ and rapid decay. Thus
+\[
+  \sum_{p,q\in P} S(p,q)\ \ge\
+       2m|P|-m\,\vol(B_R)/16-O_d(R^{15}).
+\]
+A bound by $m|P|$ for one fixed mixture with $m>0$ would suffice.
+The same proof with $U_a$ in place of $C$ and a uniform translation
+proves the assertion following \eqref{open}. Theorem~\ref{against}
+concerns \emph{individual} estimates only. It also excludes bounding
+the row by $m\sum_{q\in P} C(p-q)$, a stronger requirement in view
+of \eqref{properties}. The corresponding total energy inequality
+of \cite{phase} remains a possibility.
+
+Even for one fixed derivative order, testing only on an undamaged
+reference misses the difficulty. We will use references with
+one site deleted. The positive weights in \eqref{open} pass this
+test and in fact pass on arbitrary subsets of references.
+\newpage
+\section{The imaginary zero and the sign of the solution}\label{decay}
+
+Let $\gamma=\pi\sqrt6$. Write $C(r)$ for the value at length $r$.
+We need the following tail description, with some constant $c>0$.
+For $r>2$,
+\begin{equation}\label{amp}
+ C(r)=(\cos\pi r^2-1)\,D(r),\qquad
+ D(r)\sim c\,r^{-15/2} e^{-\gamma r},\qquad
+ D^{(j)}(r)=O_j(r^{-15/2} e^{-\gamma r})\quad(r\to\infty).
+\end{equation}
+Indeed, by \cite[Section 3]{bend},
+\[
+ D(r)=\frac1{4\pi}\int_0^\infty R(t)e^{-\pi r^2 t/2}\,dt,
+ \qquad 0<R(t)\le e^{2\pi t}/1536,\qquad
+ R(t)\sim\frac{16^3}{60}t^6 e^{-3\pi/t}\quad(t\downarrow0).
+\]
+For the last equivalent use the first term $u^2/60$ in $R/J$
+there, with $J\sim16t^6e^{-\pi/t}$ and $u\sim16 e^{-\pi/t}$
+by theta inversion. Substitute $t=z/r$. The exponent is
+$-\pi r(z/2+3/z)$ with unique nondegenerate maximum at
+$z=\sqrt6$. The factor $r^{-7}$ and a Gaussian integral of
+width $r^{-1/2}$ give \eqref{amp}. In detail, restrict first
+to $t$ below a small fixed constant. After scaling, outside
+any fixed neighborhood of $\sqrt6$ the integral is exponentially
+smaller, also with any fixed powers of $z$. Inside, set
+$u=\sqrt r(z-\sqrt6)$ and use Gaussian domination. The rest
+in $t$ is $O(e^{-c' r^2})$ for some $c'>0$.
+Each fixed derivative before scaling only adds a polynomial in
+$rt,t$, which gives the same order bound.
+
+For $b>0$ define $\Phi_b(r)$ to be the mean of $e^{br\theta_1}$
+for $\theta$ uniform on the unit sphere. This positive function
+solves $\Delta\Phi_b=b^2\Phi_b$. As $r\to\infty$ it is asymptotic
+to a positive constant times $e^{br}r^{-15/2}$. Indeed use density
+proportional to $(1-t^2)^{13/2}$ for $t=\theta_1$, then scale
+$1-t$ by $r$. Consequently
+\begin{equation}\label{imaginary}
+  16 H(-b^2/(4\pi^2))=
+       \int_{\R^{16}} C(x)\Phi_b(|x|)\,dx
+       \qquad(0<b<\gamma)
+\end{equation}
+by analytic continuation. The integral tends to minus infinity
+as $b\uparrow\gamma$. At the endpoint the radial volume factor
+cancels the two factors $r^{-15/2}$, and $1-\cos\pi r^2$ has
+divergent integral.
+
+For $b'>b$, $\Phi_{b'}/\Phi_b$ is strictly increasing on $r>0$.
+This follows by pairing powers in the two series with positive
+coefficients in $(br)^2$. Equivalently differentiate their quotient.
+Thus after division by $\Phi_b(2)$ the right side of
+\eqref{imaginary} decreases strictly from sixteen, by the two
+signs in \eqref{properties}. This proves existence and uniqueness.
+Section~\ref{numerical} encloses the root.
+
+\newpage
+\paragraph{The sign test.}
+Take $b=2\pi\sqrt a$. The multiplier $a/(a+|\xi|^2)$
+gives existence and uniqueness in Schwartz space, radiality
+and preservation of each partition of unity. By the radial
+equation,
+\begin{equation}\label{wronsk}
+  r^{15}\Phi_b(r)^2\left(\frac{U_a(r)}{\Phi_b(r)}\right)'
+       =-b^2\int_0^r t^{15}\Phi_b(t) C(t)\,dt .
+\end{equation}
+For $a\le\aaast$ the integral on the right is strictly positive
+for every $r>0$. It increases up to two, then decreases to a
+nonnegative limit. Thus $U_a/\Phi_b$ strictly decreases to zero.
+For $a>\aaast$ the integral is eventually strictly negative,
+including when $b\ge\gamma$ by \eqref{amp}. Then $U_a/\Phi_b$
+eventually strictly increases to zero. This proves the sign
+assertions of Theorem~\ref{positive}.
+
+The threshold also gives a restriction on any attempt to smooth
+$C$ by a different kernel. No compactly supported distribution
+$K$ can make $C*K$ nonnegative and nonzero. Its integral against
+$e^{2\pi\sqrt{\aaast}x_1}$ would be positive and also zero by
+\eqref{imaginary}. Interchanging the distribution and integral
+is justified by \eqref{amp} and its derivative bounds.
+The same is true with $C*C$ in place of $C$.
+
+\section{The radial obstruction}\label{criterion}
+
+Write
+\[
+  \mathcal D=-\frac{\Delta}{4\pi^2},\qquad
+  T=C*C/16,\qquad T_w=w(\mathcal D)T .
+\]
+Thus $\widehat T_w(\xi)=16 w(|\xi|^2)H(|\xi|^2)^2$.
+\begin{theorem}\label{radial}
+For every nonzero real polynomial $w$ with $w(0)\ge0$,
+some even $n\ge4$ satisfies $T_w(\sqrt n)<0$.
+For $\deg w\le4$ one can take $n$ in $\{8,10,12,14,16\}$,
+and if also $w(0)=1$ then $T_w(\sqrt n)<-1/(530\cdot10^9)$
+for one of those five values. For $\deg w\ge5$ the signs
+alternate at all sufficiently large consecutive even $n$.
+\end{theorem}
+
+Every such $n$ occurs as a squared length in $L$, by
+\cite[Section 2]{fixed}. The sum of $T_w$
+over $L$ is $w(0)$ since $T$ sums to one on every translate.
+Deleting a site of squared norm $n$ therefore makes the row at
+the origin strictly larger than $w(0)$. We next give the
+asymptotic argument and then explain the uniform passage to
+sampling before giving the finite calculations.
+\newpage
+\section{Oscillation after taking five Laplacians}
+
+Smoothly cut $D$ off to zero near the origin, using it only
+for $r>5/2$ and leaving it unchanged for $r\ge3$. Then
+\[
+  C(x)=A(x)+\tfrac12 E(x)+\tfrac12\overline{E(x)},\qquad
+  E(x)=D(|x|) e^{i\pi |x|^2}.
+\]
+All derivatives of $A$ and of the cut-off amplitude $D$ are
+bounded by constant multiples of
+$g(x)=(1+|x|)^{-15/2}e^{-\gamma |x|}$ by \eqref{amp}.
+In this section let $r=|v|\ge1$. We use
+\begin{equation}\label{cross}
+           (g*g)(v)=O(r^{-13/2} e^{-\gamma r}) .
+\end{equation}
+Indeed, writing $y=|x|,z=|v-x|$ and using transverse radius
+$\rho$ about the line of $v$, the volume element after angular
+integration is a constant times $\rho^{13}yz\,dy\,dz/r$.
+For $t=y+z-r$ we have
+\[
+ \rho^2=\frac{t(2r+t)(r^2-(y-z)^2)}{4r^2}
+                      \le\frac{t(2+t/r)yz}{r}.
+\]
+After division by $(1+y)^{15/2}(1+z)^{15/2}$ the density in
+$y,t$ is at most a constant times $r^{-15/2}(t(2+t))^{13/2}$.
+The range of $y$ has length at most $r+t$, proving \eqref{cross}.
+Additional factors $(1+y+z)^j$ cost $O_j(r^j)$.
+
+In $w(\mathcal D)(C*C)$ all terms involving $A$ satisfy
+\eqref{cross} with constants depending on $w$, by putting all
+derivatives on $A$. For $E*\overline E$ the phase is linear in
+$x$ with gradient $2\pi v$ up to sign. Differentiate first and
+integrate by parts in the direction of $v$ arbitrarily many
+times. Each such integration gains $O(1/r)$, with the remaining
+amplitudes bounded by the same products times a polynomial of
+fixed degree. Thus this term is negligible relative to
+$r^{-N}e^{-\gamma r}$ for every $N$.
+
+For the other convolution write
+\[
+ E*E(v)= e^{i\pi r^2/2}\,I(v),\qquad
+ I(v)=\int e^{2\pi i |u|^2}
+         D(|v/2+u|)D(|v/2-u|)\,du .
+\]
+We claim for every fixed multi-index $\alpha$
+\begin{equation}\label{fresnel}
+  \partial_v^\alpha I=O_\alpha(r^{-15}e^{-\gamma r}),\qquad
+    I(v)\sim 2^{-8}\,c^2(r/2)^{-15}e^{-\gamma r}.
+\end{equation}
+On the region $|u|\le r/3$, every mixed derivative of the
+amplitude is $O(r^{-15}e^{-\gamma r})$. On fixed balls the
+undifferentiated amplitude divided by $c^2(r/2)^{-15}e^{-\gamma r}$
+converges uniformly to one by \eqref{amp} and
+$|v/2+u|+|v/2-u|=r+O(|u|^2/r)$.
+
+\newpage
+To control the rest, use a smooth cutoff equal to one on the
+ball of radius $M\ge1$ and zero beyond $2M$, scaled from a fixed
+one. Work on its complement with $r>8M$, splitting again by a
+smooth cutoff between $r/4$ and $r/3$. Integrate by parts using
+$(u\cdot\nabla_u)/(4\pi i |u|^2)$ on the phase. Each transpose
+differentiates the amplitude at most once and gains at least
+one power of $1/|u|$. After $N>16$ integrations the part within
+$r/3$ costs $O_N(M^{16-N}r^{-15} e^{-\gamma r})$.
+The part outside $r/4$ costs $O_N(r^{-N-13/2}e^{-\gamma r})$
+by \eqref{cross}. This works also after fixed derivatives in
+$v$ taken before the cutoffs. Let $r$, then $M$, tend to
+infinity. The limiting integral with smooth cutoffs is $2^{-8}$
+by inserting $e^{-\delta |u|^2}$ and using
+$(\pi/(\delta-2\pi i))^8$ as $\delta\downarrow0$. The same
+integration by parts bounds the tail uniformly in $\delta$
+since the derivatives of the damping factor are bounded there.
+This proves \eqref{fresnel}.
+
+If $w(s)$ has degree $k\ge5$ and leading coefficient $b$, the
+main contribution differentiates only the phase $e^{i\pi r^2/2}$,
+taking one gradient of its exponent per derivative. Thus
+\[
+   T_w(v)=
+     \frac{b}{32}\left(\frac{r^2}{4}\right)^k
+       2^{-8} c^2 (r/2)^{-15}e^{-\gamma r}
+               \big(\cos(\pi r^2/2)+o(1)\big).
+\]
+Here $2k-15>-13/2$, and the factor $1/32$ includes both
+conjugate terms and division by sixteen. This settles the
+high degrees in Theorem~\ref{radial}.
+
+\section{One packing against all sampling choices}
+
+\paragraph{Averaging a missing term.}
+Normalize $A$ by $\Tr A=1$. Fix $p=0$, a vector $v\in L$
+and $q=Rv$ where $R$ is a rotation. Average $S_{A,X}(0,Rv)$
+over translations of $X$ and then over $R$. By Fourier
+inversion the answer is
+\begin{equation}\label{poly}
+ T_{w_A}(v),\qquad
+ w_A(s)=\int_{\mathbb S^{15}} z(\sqrt s\,\theta)^* A
+         z(\sqrt s\,\theta)\,d\sigma(\theta),
+ \qquad z(\xi)_\alpha=(2\pi i\xi)^\alpha
+\end{equation}
+with normalized surface measure. Indeed the translation average
+turns the sum into an integral divided by sixteen. Taking the
+Fourier transform of the resulting correlation gives
+$16 H^2 z^*Az$. The rotation integral gives \eqref{poly}.
+Odd degrees disappear, so $w_A$ is a polynomial of degree at
+most $d$. It is nonnegative, has constant $A_{00}$ and cannot
+be identically zero. Otherwise $A^{1/2}z(\xi)$ would vanish
+identically, impossible by monomial independence.
+\newpage
+Apply Theorem~\ref{radial} to each such polynomial. Compactness
+of the matrix set gives a finite list $V\subset L$ of vectors
+of square at least eight and $\eta>0$ such that
+\begin{equation}\label{list}
+     \min_{v\in V} T_{w_A}(v)<-6\eta\qquad\text{for all }A .
+\end{equation}
+This holds in particular at the mean matrix of any mixture.
+
+\paragraph{Finite patches with saturation.}
+Let the model for $v$ be $L\setminus\{v\}$ with distinguished
+point zero. By \eqref{row} its row at zero in excess of $A_{00}$
+is precisely $-S_{A,X}(0,v)$. We will approximate that row
+uniformly, allowing translations and rotations of the model.
+
+Here are details on keeping the vacancy from being filled.
+The lattice has covering radius $\sqrt3$, and its contacts form
+a spherical 7-design and contain a signed orthogonal frame
+$\{\pm 2 e_j\}$ in suitable coordinates. See \cite{stars,phase}.
+For the frame one may use directly the coordinate model
+$H\cup(H+\ones/2)$ from \cite[Section 4]{phase} with
+$2\Z^{16}\subset H$. Dilate the punctured lattice by
+$1+\delta$, with $\delta>0$ small. Relative to the missing site
+move each point of this frame radially to length $2-\delta$.
+The frame points are still more than two apart. For a frame
+point $u$ of original length two and any original unit-ball
+contact $u+h$ other than the vacancy, $u\cdot h\ge-2$ since
+$|u+h|\ge2$. The new squared distance to that unmoved
+scaled neighbor is at least
+\[
+  4(1+\delta)^2-6(1+\delta)\delta+9\delta^2>4.
+\]
+Other pairs of original distance at least $\sqrt6$ are
+unproblematic by the displacement bound $3\delta$.
+
+To check covering, at every point some original site after
+dilation is within $(1+\delta)\sqrt3$. If that site remains,
+even a further displacement $3\delta$ is harmless. Otherwise
+let $t$ be the distance to the vacancy. For $0\le t\le1$ one
+of the signed axes has projection at least $1/4$ on the
+direction, so some new squared distance is at most
+\[
+  (2-\delta)^2+t^2-\tfrac12(2-\delta)t<4
+\]
+by checking both endpoints. For $1\le t\le (1+\delta)\sqrt3$
+some original contact has projection at least one. Indeed
+the ratio of the sixth to fourth moments of these projections
+is $5\cdot4/(16+4)=1$, and both signs occur. At $\delta=0$
+the resulting bound is $4+t^2-2t$, strictly below four
+uniformly for $1\le t\le1.8$. Small $\delta$ preserves the
+strict inequality. This proves saturation.
+
+The distinguished point is unchanged. For all $N$ we have
+$|S_{A,X}(p,q)|\le C_{d,N}(1+|p-q|)^{-N}$ uniformly,
+by splitting the sum according to which distance is larger
+and using separation of $X$. Thus for small enough $\delta$ the
+new row differs by less than $\eta$ from the original, by
+uniform continuity on bounded regions and uniform tail control.
+\newpage
+Fix one sufficiently large radius $D$. Take just the patch
+of this saturated packing inside $B_D(0)$. Any packing
+containing the patch has the prescribed sites in $B_{D-2}(0)$
+with no possible addition there. By the same tail bound we
+may assume its row differs by less than $2\eta$ from that of the
+punctured model. All estimates are uniform over $V$, positions
+and orientations.
+
+\paragraph{One finite set of positions.}
+Write $X=O(L+t)$, with $O$ orthogonal and $t\in\R^{16}/L$.
+Use a finite list of rotations $R$ with equal weights approximating
+the rotation integral in \eqref{poly} to within $\eta$, for
+all $v\in V$ and all $A$. This is possible by continuity and
+compactness, allowing repetitions. For each $(v,R)$ put
+copies of the rotated patch with centers at
+\[
+          y+b j,\qquad j\in\{1,\ldots,M\}^{16},
+\]
+where $b>2D+4$, $b^2$ irrational and $y$ is any common offset.
+Average the missing term $S_{A,X}(p,p+Rv)$ over these sites $p$.
+This approximates the translation average within $\eta$ for
+large enough $M$, uniformly even in $y,O,t,A$.
+
+Indeed position $p$ replaces $t$ by $t-O^t p$. Approximate
+the continuous function of this phase uniformly by a finite
+Fourier sum with continuous coefficients in the remaining
+compact parameters, for instance by Fej\'er means.
+For every nonzero dual vector $\xi$ the average of its mode
+contains a product of geometric means with frequencies the
+coordinates of $bO\xi$. The sphere of radius $b|\xi|$ is
+disjoint from $\Z^{16}$ since $|\xi|^2$ is a positive integer.
+Thus some coordinate is uniformly away from integers, and
+the product tends uniformly to zero.
+
+Place the finitely many groups far enough apart for separation.
+The row excess averaged over all marked centers for a given $v$
+differs from $-T_{w_A}(v)$ by at most $4\eta$. The estimates
+survive integration in the mixture. Choose $v$ by \eqref{list}
+at its mean matrix. Some marked center therefore has excess
+greater than $2\eta$, even after arbitrary additions.
+
+\paragraph{Completion.}
+For a periodic example, put all groups inside a fixed ball on a
+very large flat torus with periods $M'(1+\delta)L$ for an
+integer $M'$. Fill outside a slightly larger ball with
+$(1+\delta)L$, leaving clearance of at least two. Saturate
+by adding points as long as possible. This terminates by
+volume and alters the count relative to the dilated lattice
+by only $O(1)$ as $M'\to\infty$, since the exterior is covered
+with strict slack by the dilated lattice. Choose $\delta$
+small enough also for $(1+\delta)^{-16}/16>1/16-\eps$,
+then $M'$ large. This proves Theorem~\ref{against}.
+\newpage
+\section{Five shell values and the zero enclosure}\label{numerical}
+
+The only numerical assertions are the interval for $\aaast$ and
+the low degrees of Theorem~\ref{radial}. Here are the details to
+reproduce them with \code{check.py}. Use Python with assertions
+and \code{python-flint}. The script uses the series routine in
+\code{../prob/check.py}. For $n=8,10,12,14,16$ and $0\le j\le4$
+evaluate $M_{nj}=(\mathcal D^j T)(\sqrt n)$ by
+\begin{equation}\label{hankel}
+ M_{nj}=\frac{16\pi^8}{7!}\int_0^\infty
+      s^{7+j}H(s)^2\Omega(\pi\sqrt{ns})\,ds,\qquad
+ \Omega(z)=7!\frac{J_7(2z)}{z^7}.
+\end{equation}
+This is Fourier inversion in polar coordinates with $s=|\xi|^2$.
+Equivalently $\Omega(z)$ is the spherical average of $e^{2i z\theta_1}$.
+
+With the errors given below, the matrix is nonsingular and the
+solution to $M^t u=(-1,0,0,0,0)^t$ has the following enclosures.
+\[
+\begin{array}{c|c|c}
+ n&M_{n0}& u_n\\\hline
+  8&(1.027,1.029)\,10^{-7}&(1.276,1.277)\,10^7\\
+ 10&(-5.503,-5.502)\,10^{-9}&(1.020,1.021)\,10^8\\
+ 12&(-3.554,-3.553)\,10^{-10}&(4.283,4.284)\,10^9\\
+ 14&(-6.540,-6.539)\,10^{-12}&(2.150,2.151)\,10^{10}\\
+ 16&(-1.761,-1.760)\,10^{-13}&(4.972,4.973)\,10^{11}
+\end{array}
+\]
+The script scales the rows by $10^7,10^8,\ldots,10^{11}$ before
+transposing and uses interval linear solution. The printed
+enclosures use more figures. Thus
+\[
+  \sum_n u_n T_w(\sqrt n)=-w(0)\qquad(\deg w\le4),\qquad
+  \sum_n u_n<530\cdot 10^9.
+\]
+If $w(0)=0$ and all five values were nonnegative, they would all
+be zero, impossible for a nonzero polynomial. This completes the
+low-degree proof.
+
+\paragraph{The radial integral.}
+By \cite[Theorem 2]{prob} one has
+$H(s)^2\le G_1(s)/(1+s/10)^{32}$ on $s\ge0$, with
+$G_1\ge0$ and $16\int_{\R^{16}} G_1(|\xi|^2)\,d\xi=1$.
+Since $|J_7|\le1$ on the real axis by its circle integral,
+each tail $s\ge24$ costs at most
+\[
+       \frac{24^4}{(1+24/10)^{32}}\,
+          \frac{7!}{(\pi\sqrt{8\cdot24})^7}<6\cdot10^{-20}.
+\]
+\newpage
+On each interval of length $1/4$ in $[0,24]$ use 48-point
+Gauss--Legendre. Recall that for an analytic integrand bounded
+by $M$ in the complex disc of radius $R$ about the midpoint
+of an interval of half-length $h<R$, a positive rule on the
+interval exact through degree $k-1$ incurs error at most
+\[
+       2(2h)M (h/R)^k/(1-h/R).
+\]
+Subtract the Taylor polynomial and use the Cauchy bound.
+On the discs of radius $1/2$ we have
+\[
+  |H(s)|\le 500\cdot 2e^{\pi/2},\qquad
+  |\Omega(\pi\sqrt{ns})|\le e^{2\pi\sqrt{n/2}} .
+\]
+Indeed $H(s)=(\sinc s+\sinc(s-1))L_3(s)$ with
+$\sinc s=\sin(\pi s)/(\pi s)$. The Laplace law of
+\cite[Sections 4--6]{prob} has tail at most $200x e^{-x}$
+for $x\ge\pi$, so $L_3(-1/2)<500$ by parts. Use also
+the integral for sinc and $|\Im\sqrt{s}|\le\sqrt{1/2}$
+on these discs. The composed $\Omega$ is entire in $s$.
+We may take $M=10^{33}$ including the prefactor in
+\eqref{hankel}. With $h/R=1/4$, $k=96$, the quadrature
+error over all panels is below $2\cdot10^{-23}$. The script
+adds $10^{-19}$ each way after interval evaluation.
+
+\paragraph{The inner quadrature.}
+Use the two power series $J(q),T_0(q)$ called $J,T$ for the
+third law in \cite[Section 5]{prob}, with respective leading
+terms $1-32q$ and $(1024/15)q^2$. Define
+\[
+ Q(x)=\begin{cases}
+ (x/\pi)^6q^{-1/2}T_0(q),\quad q=e^{-\pi^2/x},&x\le\pi,\\
+ (\pi/64)q^{-1}J(q)+q^{-1/2}T_0(q),\quad q=e^{-x},&x\ge\pi.
+ \end{cases}
+\]
+For $s>1$, $H(s)=-(2/\pi^2)\sin(\pi s)\int_0^\infty
+Q(x)e^{-sx}\,dx$.
+Integrating the second series termwise, the contributions of
+$J_0,J_1$ to $H$ sum to
+\[
+        e^{-\pi s}(32\sinc s+e^\pi\sinc(s-1))/32 .
+\]
+For $j\ge2$ add, before multiplying by $-(2/\pi^2)\sin(\pi s)$,
+\[
+   \frac{\pi J_j}{64}\frac{e^{-\pi(s+j-1)}}{s+j-1}
+       +(T_0)_j\frac{e^{-\pi(s+j-1/2)}}{s+j-1/2}.
+\]
+These formulas extend to the negative arguments tested here
+by analytic continuation. The apparent pole at $s=-1$ is
+removable after multiplication.
+\newpage
+All coefficients of index $j$ are bounded by $10^{12}9^j$
+as in \cite[Section 5]{prob}. Truncate both series before
+$j=160$. On either real part of the integral, $9q<0.39$.
+For the small side the omitted series in $Q$ is bounded by
+$10^{12}e^{\pi/2}(0.39)^{160}/0.61$, maximizing the
+combined powers of $q$ at $e^{-\pi}$. For the large side
+after integration the same bound works with $e^\pi$ in
+place of $e^{\pi/2}$ and a factor $2 e^{5\pi/4}$, since
+$s\ge-5/4$ and the omitted denominators exceed one.
+Both total truncation costs are below $10^{-44}$ including
+$e^{-\pi s}$ where needed.
+
+Discard $0<x<1/8$ at cost below $10^{-35}$ since there
+\[
+  |T_0(q)q^{-1/2}|\le
+           10^{12}\cdot81 e^{-12\pi^2}/0.61 .
+\]
+On $[1/8,\pi]$ use successive panels of endpoint ratio
+$9/8$, shortened at the end. Use 40-point Gauss--Legendre.
+For midpoint $c$ use disc radius $c/4$, giving $h/R<1/4$.
+There $\Re(1/x)\ge 1/(1.25c)$, so $|q|\le e^{-0.8\pi}$
+and $9|q|<0.73$. The coefficient bound, starting at index
+two, gives $|Q(x)|<10^{14}$. For $s\ge0$ the additional
+factor $e^{-sx}$ has modulus at most one, and for
+$-5/4\le s<0$ it is at most $e^{25\pi/16}$. Consequently
+the error on $H(s)$ is below $10^{-30}$ at nonnegative nodes
+and below $10^{-24}$ at the two negative arguments, by the
+rule above with $k=80$. The two enclosing values of $H$ at
+the negatives of the printed endpoints in Theorem~\ref{positive}
+are in $(7.67,7.68)\,10^{-13}$ and $(-3.47,-3.46)\,10^{-13}$
+respectively.
+
+Run \code{python -B check.py} and repeat with \code{--strict}.
+The first run uses 144 bits. The second uses 205 bits, 188
+series terms, 44 and 52 nodes in the two rules and $1/5$
+for the outer panel width. These are two runs of the same
+implementation. The mathematical arguments require review.
+
+\begin{thebibliography}{6}
+\small\raggedright
+\bibitem{card} \emph{A signed partition of unity and local oscillations in dimension sixteen}, \code{../cardinal.pdf}.
+\bibitem{prob} \emph{The modular pair sum and the signed field in dimension sixteen}, \code{../prob/prob.pdf}.
+\bibitem{bend} \emph{Positivity of the signed interpolation energy near Barnes--Wall}, \code{../bend/bend.pdf}.
+\bibitem{phase} \emph{A signed energy for independently perturbed lattice subsets}, \code{../phase/phase.pdf}.
+\bibitem{fixed} \emph{A strict gap for bounded-range corrections to the Fourier bound in dimension 16}, \code{../../../uniqueness/fixed.pdf}.
+\bibitem{stars} \emph{Integral kissing configurations in dimension sixteen}, \code{../../../../solo16/stars/stars.pdf}.
+\end{thebibliography}
+\end{document}

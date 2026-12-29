@@ -1,20 +1,21 @@
-# An upper bound of 7099 for the 16-dimensional kissing number
+# An upper bound of 7091 for the 16-dimensional kissing number
 
-**Claim for review, December 29, 2026.** There do not exist $7100$ points on the unit sphere in $\mathbb R^{16}$ with inner products at most $1/2$ between distinct points. This includes arbitrary kissing configurations. A larger code would contain such a subset.
+**Claim for review, December 29, 2026.** There do not exist $7092$ points on the unit sphere in $\mathbb R^{16}$ with inner products at most $1/2$ between distinct points. This includes arbitrary kissing configurations. A larger code would contain such a subset.
 
-[Certificate](7099/neighbors_16.json.xz) · [Replay](check.py) · [Log](7099/check.log) · [Attribution](kr/README.md)
+[Certificate](7091/neighbors_16.json.xz) · [Replay](check.py) · [First log](7091/calculation.log) · [Second log](7091/second.log) · [Attribution](kr/README.md)
 
-From this directory with Python 3.10+ and a C++17 compiler with signed 128-bit integers
+Run either check from this directory. The first uses Python 3.10+ and a C++20 compiler with OpenMP and signed 128-bit integers. The second uses Python 3.10+ and a C++17 compiler with signed 128-bit integers.
 
 ~~~sh
-python3 -SB check.py --jobs 8
+bash cover.sh 7091 8
+python3 -SB check.py --bound 7091 --jobs 8
 ~~~
 
-The main result is the certificate. No numerical optimization, external download or third-party Python package is needed to verify it. The SHA-256 digest of the decompressed bytes is `73967924c76fa57290680ccb60dda2665af4dab5017f822ce64b52927d84c0d6`. The verifier checks 37 positive definite matrices, 72 nonnegative pair coefficients, 436 nonnegative prices and the sign over the continuum of triples. The [first replay from the saved file](7099/check.log) passed on 1,929,210 boxes. Compare the [prior benchmark of 7117](../plan.md). The argument here uses exactly Alexey Kravatskiy's [coupled test](https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/COUPLED.md), [bisector inequalities](https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/BISECTORS.md) and [adaptive charges](https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/ADAPTIVE.md). His checker is included unchanged under its MIT license. The improved numerical witness uses his published witness for 7117 as a starting point. I make no claim of priority over any results I have not seen.
+The main result is the certificate. No numerical optimization, external download or third-party Python package is needed to verify it. The SHA-256 digest of the decompressed bytes is `766fac6950c8a519725b0912aa2f089b8e03786506bf94b0e9ff13b69620de64`. The verifier checks 37 positive definite matrices, 72 nonnegative pair coefficients, 436 nonnegative prices and the sign over the continuum of triples. The [standalone subdivision](verification.md) passed on 3,326,551 boxes. The [upstream subdivision](kr/upper_bounds/triple.cpp) passed on 8,559,989 boxes with its visit limit increased from three to ten million. Compare the [prior benchmark of 7117](../plan.md). The argument here uses exactly Alexey Kravatskiy's [coupled test](https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/COUPLED.md), [bisector inequalities](https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/BISECTORS.md) and [adaptive charges](https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/ADAPTIVE.md). His source files are included unchanged under the MIT license. The driver raises the visit limit for 7091 on a temporary copy. The improved numerical witness uses his published witness for 7117 as a starting point. I make no claim of priority over any results I have not seen.
 
 ## What the proof checks
 
-For a putative code of $N=7100$ points let $m=N-1$ and let $u,v,t$ be the three pairwise inner products on an ordered triple of distinct points. Write $P_k^{(n)}$ for the normalized Gegenbauer polynomial in dimension $n$. Define
+For a putative code of $N=7092$ points let $m=N-1$ and let $u,v,t$ be the three pairwise inner products on an ordered triple of distinct points. Write $P_k^{(n)}$ for the normalized Gegenbauer polynomial in dimension $n$. Define
 
 $$
 W(u,v,t)=\sum_{k=0}^{36}Z_k(u,v)R^kP_k^{(15)}((t-uv)/R),
@@ -52,19 +53,20 @@ on $[-1,1/2]^3$ subject to $1+2uvt\ge u^2+v^2+t^2$. The stored prices already ab
 This improves a local upper bound. The Barnes–Wall construction has 4320 neighbors. No sharp kissing number or packing density follows. The [transfer experiment](../plan.md) indicates that even a large gain on a weighted analogue would leave substantial work for the density problem.
 ## Independent reconstruction
 
-[Second reader](independent.py) · [Comparison](7099/rebuilt.log)
+[Second reader](independent.py) · [Comparison](7091/rebuilt.log)
 
 ~~~sh
-python3 -SB independent.py 7099/neighbors_16.json.xz --compare
+python3 -SB independent.py 7091/neighbors_16.json.xz --compare
 ~~~
 
-This recomputes positive definiteness by taking Schur complements from the opposite end of the matrices. It uses the explicit sum for each Gegenbauer polynomial and multiplies out $(t-uv)^a(1-u^2)^b(1-v^2)^b$ directly. The diagonal is constructed separately. Substitution of $3x/2-1$ followed by degree elevation gives the Bernstein tables. The rational bounds for projected codes use an independent expansion of the cubic, and a short search recomputes the adaptive slopes. All 51,468 input integers agree with the first reader. This checks the inputs to the box subdivision. The comparison itself does not test the C++ subdivision.
-## Replay at full degree
+This recomputes positive definiteness by taking Schur complements from the opposite end of the matrices. It uses the explicit sum for each Gegenbauer polynomial and multiplies out $(t-uv)^a(1-u^2)^b(1-v^2)^b$ directly. The diagonal is constructed separately. Substitution of $3x/2-1$ followed by degree elevation gives the Bernstein tables. The rational bounds for projected codes use an independent expansion of the cubic, and a short search recomputes the adaptive slopes. All 51,468 input integers agree with the first reader. The [standalone verifier](cover.cpp) also checks the continuum inequality from this second reconstruction. It includes a test combining two upper polynomials at a change of slope.
 
-The [complete-degree replay](7099/full.log) from a clean Git archive also passed, using 1,879,832 boxes with the same strict margin. This removes the optional reduction to quintics. Both replays use the same subdivision code.
+## Earlier certificate for 7099
+
+The [7099 certificate](7099/neighbors_16.json.xz) passes without raising the visit limit. See the [original](7099/check.log), [full-degree](7099/full.log) and [standalone](7099/second.log) logs. The full-degree replay from a clean Git archive used 1,879,832 boxes with the same strict margin. It removes the optional reduction to quintics.
 
 ~~~sh
-KISSING_FULL_DEGREE=1 python3 -SB check.py --jobs 8
+KISSING_FULL_DEGREE=1 python3 -SB check.py --bound 7099 --jobs 8
 ~~~
 
-[Further work](rank.md) gives a sharper positive-bisector inequality. The file for 7099 uses only the original inequalities.
+[Further work](rank.md) gives a sharper positive-bisector inequality. The file for 7091 uses only the original inequalities.

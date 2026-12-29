@@ -10,6 +10,8 @@ This concerns the **strengthened** version that allows compensation between the 
 
 This is a limitation on a method for upper bounds. [A rigidity argument](../../round/rigid/README.md) excludes this witness even as a weak limit of averaged packing data. A shorter [determinant argument](../minor/README.md) proves a bound of 52 on common contacts under the pair restrictions. The two counts requested by this witness exceed 66 and 57. It leaves the optimal density of arbitrary packings open. In particular it says nothing definitive about methods using a fourth point, lattice closure, or constraints beyond these kernel tests.
 
+**A test beyond this program.** [The variance inequality](../probe/README.md) rules out this particular witness using just pair and triangle data, even with smooth functions. A refit passes the checks here and the projection of that test onto arbitrary radial neighbor counts below 3.2.
+
 ## Reproduce
 
 From this directory use Python 3.10+ without optimization flags. The following combination needs only the Python standard library. The scalar script imports arithmetic routines from [the neighboring directory](../allradii/check.py).

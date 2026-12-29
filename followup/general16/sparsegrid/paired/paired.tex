@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A sharp bound on the four-step Hamming grid in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}AFFINE TRANSLATIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\val}{\operatorname{wt}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A sharp bound on the four-step Hamming grid\\[3pt]
+in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+
+\begin{abstract}
+We allow arbitrary occupation in the period cell of the integer lifts
+of the extended binary Hamming code, with four steps along each axis.
+At squared separation eight the sharp size is $2^{20}$ among $2^{27}$
+positions. Equality forces all 31 translations by twice a nonzero affine
+word and excludes odd squared distances after scaling to unit balls.
+A scalar Fourier bound leaves a gap. Separating the sites into two types
+using a single partner relation closes it. Two integer calculations check
+the resulting matrix inequalities.
+\end{abstract}
+
+\section{Statement}
+
+Label the coordinates by $\F_2^4$, writing them as integers $0$ to $15$
+in binary order. Let $A$ be the 32 binary words given by affine functions
+of this index. Its binary orthogonal complement $C$ consists of words
+of even weight with sum of the indices on their support equal to zero
+in $\F_2^4$. Thus $C$ has dimension eleven, contains $A$, and has
+minimum nonzero weight four. Put
+\[
+ H=\{x\in\Z^{16}:x\bmod 2\in C\},\qquad U=H/4\Z^{16}.
+\]
+We measure distances modulo the periods by taking the shortest lift.
+For $X\subset U$ write $m=|X|$, and put
+\[
+ s_a=|\{x\in X:x+2a\notin X\}|,\quad
+ D=\sum_{a\in A}s_a,\quad
+ P=|\{(x,y)\in X^2:\|x-y\|^2\equiv 2\pmod 4\}|.
+\]
+All lifts give the same residue. We use $s=s_{\ones}$, where $\ones$ is the constant word of ones. The count $P$ uses ordered pairs.
+
+\begin{theorem}\label{main}
+At squared separation at least eight,
+\begin{align}
+  m^2+2^{-10}P+256s+D &\le 2^{20}m, \label{one}\\
+  m^2+2^{-11}P+16D &\le 2^{20}m. \label{all}
+\end{align}
+In particular the maximum is $2^{20}$. It is attained by the image
+of $A+2D_{16}$, where $D_{16}$ consists of integer vectors of even sum.
+\end{theorem}
+
+Indeed, this example uses $2^{15}$ positions on each of 32 parities.
+Distinct parities differ on at least eight coordinates, and a nonzero
+difference on a fixed parity has at least two twos. For the upper bound
+we give a complete finite certificate in Sections~\ref{proof}--\ref{check}.
+The argument uses both the restriction to $H$ and the four-step periods.
+On the whole integer grid the earlier four-step bound requires a separate
+condition on the numbers of neighbors at two distances \cite{quarter}.
+Here no such condition is needed.
+
+\newpage
+\section{Consequences}
+
+\paragraph{Unit balls.}
+Lift all the occupied classes and divide coordinates by $\sqrt2$.
+The volume per period cell is $2^{24}$, so the number density is at
+most $1/16$ and the occupied fraction is at most $\pi^8/(16\cdot8!)$.
+At equality $P=0$, so every squared distance is even in these units.
+In particular, the periodic classification of \cite[Theorem~4]{mod}
+then applies. This use of that classification is separate from the proof
+of the upper bound and the forced translations.
+
+The number bound remains valid for any unit ball packing with
+periods $2\sqrt2\Z^{16}$ for which every center lies at distance
+strictly below $(2-\sqrt3)/2$ from $H/\sqrt2$, after choosing an
+origin. Rounding is unique since the grid separation is $\sqrt2$.
+The rounded distances between distinct centers are greater than $\sqrt3$.
+Their squares are integers, so separation two holds. The rounding
+commutes with the periods. At displacements below $1/16$, equality
+also implies that the packing is a translate of the rounded one, by
+\cite[Theorem~1]{korn} applied with unchanged periods and contact changes
+less than $1/8$.
+
+\paragraph{Correcting the periods.}
+Theorem~\ref{main} gives a quantitative assertion even when some
+affine translates are missing.
+\begin{prop}
+If $d=2^{20}-m$, one can change at most $4096d$ sites in $U$
+to make every $2a$, $a\in A$, a period while retaining separation.
+\end{prop}
+\begin{proof}
+A coset of $2A$ with $r$ occupied positions contributes $r(32-r)$
+to $D$. Fill it if $r>16$ and empty it otherwise. This costs
+$\min(r,32-r)\le r(32-r)/16$ changes. Differences within $2A$
+are safe since every nonzero affine word has weight at least eight.
+If two filled cosets had an unsafe difference, translation by that
+difference would match their members bijectively. Their two original
+majorities would collide under this matching. Thus the new set is
+admissible. The number of changes is at most $D/16\le md/256$
+by \eqref{all}, as asserted.
+\end{proof}
+
+\paragraph{One mark forces 31 periods.}
+We only check whether a center is paired under
+$T=2\ones$. This gives two types of centers. The other
+translations enter through Fourier energy. The argument does not
+assume invariance under any nonzero member of $2A$.
+The partner test in the related problem \cite{partner} left a gap.
+The scalar obstruction in Section~\ref{scalar} explains the use of
+the mark here.
+\newpage
+\section{The two types of centers}\label{proof}
+
+Write $V=\{x\in X:x+T\in X\}$ for the paired sites and $S=X\setminus V$
+for the single sites. Thus $|S|=s$ and $V+T=V$. Let
+$w(x)$ be the minimum squared length of a lift of $x$ and
+$O(x)=1_{w(x)\equiv 2\bmod 4}$. Set $N=|U|=2^{27}$.
+For a real symmetric matrix function $F$ of size two with
+$F(-x)=F(x)$, take its transform entrywise as
+$\widehat F(\chi)=\sum_{x\in U}F(x)\chi(x)$.
+Use $J$ for the matrix of ones. Fix a row of the parameter table
+\[
+\begin{array}{c|rrr}
+ & M & \ell & \kappa\\\hline
+ \eqref{one}&16384&4&1/2\\
+ \eqref{all}&32768&0&4
+\end{array}
+\]
+
+We give $F$ below. Put $B(x)=F(x)+2^{-16}O(x)J$. It has
+$B_{11}(0)=M-\ell$ and $B_{22}(0)=B_{22}(T)=M/2$, and satisfies
+\begin{align*}
+ B_{11}(x)&\le0 &&\text{if }w(x)\ge8,\ x\ne T,\\
+ B_{12}(x),\ B_{22}(x)&\le0 &&\text{if }w(x),w(x+T)\ge8.
+\end{align*}
+For the second sign, take a pair with at least one member in $V$.
+Either the pair has difference $0$ or $T$, in which case both belong to
+$V$, or the presence of the partner gives both lower bounds on $w$.
+Two members of $S$ cannot differ by $T$. Thus for
+$u=(1_S,1_V)^t$ we have
+\begin{equation}\label{phys}
+ \sum_{x,y\in U} u(x)^t F(x-y)u(y)\le Mm-\ell s-2^{-16}P .
+\end{equation}
+
+Write $e(\chi)=1$ if $\chi$ is nontrivial on $2A$, zero otherwise.
+The residual matrices
+\[
+ Q(\chi)=\widehat F(\chi)-
+          \big(128 M 1_{\chi=1}+\kappa e(\chi)\big)J
+\]
+are positive semidefinite for $\chi(T)=1$. For $\chi(T)=-1$,
+$Q_{11}(\chi)\ge0$ suffices since $\widehat{1_V}(\chi)=0$.
+Consequently by Fourier inversion the sum on the left of \eqref{phys}
+is at least
+\[
+ \frac{128 M}{N}m^2+\frac{\kappa}{N}
+       \sum_{\chi}e(\chi)|\widehat{1_X}(\chi)|^2
+       =\frac{M}{2^{20}}m^2+\frac{\kappa}{32}D.
+\]
+Indeed averaging the translates by $2a$ projects onto $e=0$,
+and the inner product of $1_X$ with its translate is $m-s_a$.
+Combining the bounds gives Theorem~\ref{main} once the signs
+and residual matrices are checked.
+\newpage
+\section{Certificate and verification}\label{check}
+
+Represent a set of indices $p$ by the integer $\sum_{j\in p}2^j$.
+For $x\in U$ let $p$ be its odd positions and $b$ its positions equal
+to two. These sets are disjoint, $p\in C$, and
+$w(x)=|p|+4|b|$. Act on $(p,b)$ by the permutations generated by
+\begin{equation}\label{gen}
+ j\mapsto j\mathbin{\mathrm{xor}}1,\quad
+ j\mapsto (2j\bmod16)+\lfloor j/8\rfloor,\quad
+ j\mapsto j\mathbin{\mathrm{xor}}\big(2(j\bmod2)\big).
+\end{equation}
+These affine maps preserve $C$. Also allow all sign changes
+on the odd positions. For each orbit $\Omega$ of pairs, the
+table gives the \emph{total} matrix mass of $B$ as $(11,12,22)$.
+Divide by $|\Omega|2^{|p|}$ for the value at one point.
+Unlisted orbits have mass zero.
+
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rr|rrr|rrr}
+\toprule
+&&\multicolumn{3}{c|}{For \eqref{one}}&
+\multicolumn{3}{c}{For \eqref{all}}\\
+$p$&$b$&11&12&22&11&12&22\\
+\midrule
+0 & 0 & 16380 & 8192 & 8192 & 32768 & 16384 & 16384 \\
+0 & 1 & 19864 & 10000 & 10374 & 39736 & 19998 & 20744 \\
+0 & 7 & -1624 & 0 & 0 & -3252 & 0 & 0 \\
+0 & 127 & -1850 & -1808 & -2182 & -3704 & -3614 & -4360 \\
+0 & 511 & 0 & -1808 & -2182 & 0 & -3614 & -4360 \\
+0 & 16383 & -926 & 0 & 0 & -1854 & 0 & 0 \\
+0 & 32767 & 0 & 10000 & 10374 & 0 & 19998 & 20744 \\
+0 & 65535 & 938 & 8192 & 8192 & 1868 & 16384 & 16384 \\
+15 & 0 & 1150502 & 576891 & 579497 & 2300894 & 1153353 & 1158304 \\
+15 & 240 & -3616 & -264 & 0 & -7126 & -486 & 0 \\
+15 & 4080 & 0 & -264 & 0 & 0 & -486 & 0 \\
+15 & 13104 & 0 & -6374 & -12114 & 0 & -11974 & -22848 \\
+15 & 65520 & 0 & 576891 & 579497 & 0 & 1153353 & 1158304 \\
+854 & 0 & 1593008 & 831350 & 856624 & 3186064 & 1662258 & 1712244 \\
+854 & 1 & -208472 & -139774 & -160820 & -415052 & -279336 & -321008 \\
+854 & 5160 & -10748 & 0 & 0 & -22718 & 0 & 0 \\
+854 & 31913 & 0 & -139774 & -160820 & 0 & -279336 & -321008 \\
+854 & 64681 & 0 & 830454 & 855728 & 0 & 1661362 & 1711348 \\
+6014 & 0 & -455384 & -231928 & -236156 & -912382 & -464522 & -472836 \\
+6014 & 59521 & 0 & -231928 & -236156 & 0 & -464522 & -472836 \\
+65535 & 0 & -12 & 0 & 0 & -22 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Translation by $T$ replaces $b$ by the complement of $p\cup b$.
+This verifies the sign conditions by inspection of the representatives.
+
+\paragraph{Fourier calculation.}
+Use $\chi(x)=i^{(k+2l)\cdot x}$, $i^2=-1$, now interpreting sets
+$k,l$ as binary vectors. The character is trivial precisely for
+$k=0$ and $l\in A$. Indeed the elements $2e_j$ first force $k=0$.
+We have $\chi(T)=(-1)^{|k|}$ and $e(\chi)=1_{k\notin C}$.
+The average of this character over the orbit with all sign choices is
+\begin{equation}\label{avg}
+ t_{\Omega}(k,l)=\frac{1}{|\Omega|}\sum_{\substack{(p,b)\in\Omega\\p\cap k=\varnothing}}
+      (-1)^{|b\cap k|+|p\cap l|}.
+\end{equation}
+An odd frequency on an odd position cancels the two signs.
+\newpage
+Multiply each matrix mass in the table by \eqref{avg} and sum
+to get $\widehat B(\chi)$. To obtain $\widehat F(\chi)$ subtract
+\[
+ 1_{k=0}\ J \sum_{\substack{p\in C\\ |p|\equiv 2\bmod 4}}(-1)^{|p\cap l|}.
+\]
+Indeed the $2^{16}$ points on a fixed parity form a coset of
+the group of all twos vectors. The odd indicator selects 896 parities.
+
+\paragraph{Finite verification rule.}
+Generate orbits of mask pairs by closing each listed pair under
+\eqref{gen}. Check disjointness. Their sizes in order are
+\[
+\begin{gathered}
+ 1,16,560,240,240,120,16,1,\ 140,420,420,3360,140,\\
+ 448,4480,6720,4480,448,\ 448,448,1 .
+\end{gathered}
+\]
+The least common multiple is $L=13440$.
+Take one $k$ from each orbit on the 65536 masks by the same
+generators. For each of the 32 resulting masks take every $l$
+supported off $0,1,2,4,8$. This gives one representative of
+each class of $l$ modulo $A$, since an affine function is
+determined freely on those five positions. Form $LQ$ as above.
+Check that the top left entry is positive. For $|k|$ even, check
+that either the bottom right and off-diagonal entries are both
+zero or the determinant is positive. These tests are exhaustive
+by the invariance under \eqref{gen}. The minima are
+\[
+\begin{array}{c|rr}
+ & (LQ)_{11} & \det(LQ)>0\text{ on the even part}\\\hline
+ \eqref{one}&1920&53905235456\\
+ \eqref{all}&26880&569941132800
+\end{array}
+\]
+For each table exactly 934792 characters on the even part have
+zero bottom right entry, counting the trivial character. This
+completes the verification.
+
+\paragraph{Two implementations.}
+The standard Python program \code{check.py} uses unbounded integers.
+For fixed $k$ it accumulates the summands of \eqref{avg} by the
+eleven free bits of $p$ and uses an eleven-bit Walsh transform
+to vary $l$. The C++20 program \code{direct.cc} instead takes
+all $l$ disjoint from $k$. Bits in $l\cap k$ do not affect
+\eqref{avg}. It adds the terms directly for 141487 choices of
+$(k,l)$, including redundancy modulo $A$. With multiplicities this
+covers $4^{16}$ ambient characters, each character of $U$ occurring
+32 times. Even bounding all 21 masses individually by four million
+gives absolute sums below $2^{41}$ after multiplying by $L$,
+including all subtractions. Signed 64-bit sums and 128-bit
+determinants suffice. Both programs read the first table from
+\code{weights.txt} and the second from \code{affine.txt}.
+
+\newpage
+\section{Why the single type leaves a gap}\label{scalar}
+
+Consider a scalar real function $f$ on $U$ satisfying
+$f(0)=1$, $f(x)\le 0$ at $w(x)\ge8$, and
+$\widehat f(\chi)\ge0$ at every character. The standard
+Fourier argument gives $m\le N/\widehat f(1)$ for a positive
+denominator. Sharpness would require $\widehat f(1)\ge128$.
+
+\begin{prop}
+For every such $f$ one has
+$\widehat f(1)\le1097856/8645<128$.
+\end{prop}
+\begin{proof}
+Average $f$ over the permutations \eqref{gen} and all coordinate
+sign changes. This preserves the conditions and the objective.
+Use the following eight characters and positive integer weights $y$.
+\[
+\begin{array}{rrr|rrr}
+ k&l&y&k&l&y\\\hline
+ 0&15&36995&854&1057&159744\\
+ 0&23&69432&863&1056&110592\\
+ 3&84&73728&4095&4096&236800\\
+ 23&5888&188928&32767&0&212992
+\end{array}
+\]
+For every orbit $\Omega$ of disjoint mask pairs $(p,b)$, $p\in C$,
+compute
+\[
+ R_{\Omega}=8645+\sum_{k,l}y\,t_{\Omega}(k,l).
+\]
+These values are nonnegative, vanish at $0<w(x)<8$, and have
+value 1097856 at the origin. A full integer check is the first
+part of \code{direct.cc}. Enumerate $p$ by testing the five parity
+checks, then all subsets $b$ of its complement. At each new pair
+close under \eqref{gen}, marking the pairs visited. Sum
+$8645+\sum_{k,l:\,k\cap p=\varnothing} y(-1)^{|b\cap k|+|p\cap l|}$
+over this orbit and test the sign and vanishing conditions.
+There are 1351361 mask pairs, 130 orbits and three short nonzero
+orbits. With $\Omega(x)$ the orbit containing the pair for $x$,
+\[
+ 8645\,\widehat f(1)
+ \ \le\ 8645\,\widehat f(1)+\sum_{k,l} y\,\widehat f(\chi_{k,l})
+   =\sum_{x\in U}f(x)R_{\Omega(x)}\ \le\ 1097856 .
+\]
+\end{proof}
+
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{mod} JUrban/sp2 research repository,
+\emph{A modular Fourier bound in dimension 16},
+\code{followup/solo16/modular.pdf}.
+\bibitem{korn} Same repository, deformation estimate,
+\code{followup/general16/korn/korn.pdf}.
+\bibitem{partner} Same repository, partner bound in period type 3a,
+\code{followup/general16/sparsegrid/partners/partner.pdf}.
+\bibitem{quarter} Same repository, a finite Fourier inequality,
+\code{followup/general16/quarter/quarter.pdf}.
+\end{thebibliography}
+\end{document}

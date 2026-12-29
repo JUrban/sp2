@@ -2,6 +2,8 @@
 
 [Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
 
+**[4320 contacts on the reciprocal grid](kiss/README.md)** for arbitrary occupancy without periods, with first and second moment rigidity even at deficit one.
+
 **[Sixteen at a signed axis](halves/axis/README.md)** removes the restriction on outer distances in the mixed count. The maximum finite charge for a pair at squared distance five is now 102 in units of 131072 per center.
 
 **[Pair charges between short shells](transfer/README.md)** prove the sharp bound when mixed neighborhoods with local odd distances obey a coset condition. This includes neighborhoods with weight up to 528.

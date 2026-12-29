@@ -2,13 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 01:15 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 02:02 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
 
-**Unrestricted angular information.** [The December 29 plan](angular/plan.md) starts from the new upper bound of 7117 on the kissing number. Test a weighted analogue in the actual density program. Evaluate new estimates for four directions in a star. Keep the distinction between an unrestricted improvement and a route to sharpness.
+**Unrestricted angular information.** [The new 7091 certificate](angular/record/README.md) is below the comparison value 7117. [The weighted test](angular/plan.md) suggests a very limited density improvement, even assuming a weighted count as strong as 4320. For a structural gain try using simultaneous equality of many [positive-bisector estimates](angular/record/rank.md) or consistency of counts seen at the two diagonals of an ordered quadrilateral. This must provide geometric information beyond a sharper scalar count. Prioritize unrestricted packings.
 
 **Unrestricted occupation on the reciprocal grid.** [The signed subset proof](sparsegrid/flow/flow.pdf) works for all affine and bent parity words in the integer representation, with no hypothesis on how lifts vary across space. [The contact test](sparsegrid/flow/faces/README.md) extends this to 1152 parity words and allows all 2048 with a charge for three kinds of contacts. Can one compensate for this charge? The [new matrix theorem](sparsegrid/paired/README.md) holds on all 2048 with the four-step periods assumed and no contact restriction. Adding the half-integer layer reopened a significant numerical gap. The doubled cell with periods four times the checkerboard works by marking singles a second time, but the numerical transfer to other index-two subgroups already fails for functions invariant under the original group. Pause further special cases until there is an argument handling many cells at once. The main problem is to avoid imposing a grid in the first place.
 

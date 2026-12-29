@@ -1,0 +1,584 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Every index-two sublattice of Barnes--Wall and its deepest holes},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}KEEPING HALF THE LATTICE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RM}{\mathcal R}
+\newcommand{\VV}{\mathbb F_2^4}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\w}{\operatorname{wt}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Holes}{\mathcal U}
+\begin{document}
+\noindent{\sffamily\color{ink}\huge\bfseries Keeping half of Barnes--Wall\\[3pt]
+in a sphere packing\par}
+\vspace{2mm}
+{\sffamily\color{leaf}EVERY INDEX-TWO SUBLATTICE AND ITS DEEPEST HOLES}
+\medskip
+
+Let $B$ be the Barnes--Wall lattice in dimension sixteen, scaled
+to minimum distance two and covolume sixteen. Let $H$ be
+\emph{any} sublattice of index two in $B$. Write
+\[
+           \Holes(H)=\{z:\dist(z,H)\ge 2\}.
+\]
+\begin{theorem}\label{pack}
+Let $P$ have minimum separation two. Suppose every point of
+$H$ is within $1/500$ of a point of $P$. There is no condition
+on the other points. Then uniformly in balls of radius $R\ge1$,
+\[
+           16\,\#(P\cap B_R)\le \vol(B_R)+O(R^{15}).
+\]
+Thus the upper packing density is at most $\pi^8/(16\cdot8!)$,
+with equality attained by $B$. If $P$ is periodic and attains
+equality, a single translation makes $P$ contain $H$ exactly,
+and all squared distances in $P$ are even integers.
+\end{theorem}
+
+For $v\in B^*$ write $H_v=\{b\in B:v\cdot b\in2\Z\}$. In the
+next theorem use coordinates indexed by $\VV$ and write $\HH$
+for the binary code of even words with index sum zero.
+
+\begin{theorem}\label{holes}
+Every $H$ has covering radius two. The complete list is
+\[
+\begin{array}{lrrl}
+\toprule
+ H&\text{count}&\#(\Holes(H)/H)&\Holes(H)\\
+\midrule
+ H_p,\ p\in B,\ |p|^2=4&135&32&\Z^{16}+\ones/2\\
+ H_v,\ v\in B^*,\ |v|^2=2&2160&2&
+       (B\setminus H)+\{0,v\}\\
+ \text{all others}&63240&1&B\setminus H\\
+\bottomrule
+\end{array}
+\]
+In the first row choose coordinates so that
+$H=\{z\in\Z^{16}:z\bmod 2\in\HH\}$ and
+$B=H+\Z\ones/2$. In particular $2\Holes(H)\subset H$ in
+every case. If $\dist(x,H)\ge 2-1/500$ then
+$\dist(x,\Holes(H))<1/40$.
+\end{theorem}
+
+The main step is turning the continuous distance constraints
+into a sum of sixteen nonnegative defects. For this we use
+$110$ short integer identities with two computer checks.
+The covering and counting bounds are independent of any
+optimality theorem. The rigidity assertion with movement uses
+the earlier discrete Korn inequality.
+\newpage
+\section{Coordinates and parity}
+Write $\RM$ for the $32$ affine binary words on $\VV$,
+and use their $0,1$ lifts in real formulas. Addition of binary
+words is denoted by $\xor$. Set
+\[
+ D=\{a\in\Z^{16}:\textstyle\sum_i a_i\in2\Z\},\qquad
+ A_0=\{a\in\Z^{16}:a\bmod2\in\HH\},\qquad
+ A=A_0+\Z\ones/2 .
+\]
+We use the two isometric models
+\[
+       B=\sqrt2(D+\RM/2),\qquad A=A_0
+                             \cup(A_0+\ones/2) .
+\]
+In the first formula the union is a lattice by the even
+intersections of affine words, and has covolume $16$. Directly,
+$B^*=A/\sqrt2$. Indeed pairing with $\sqrt2 D$ leaves the
+numerator integral or all half-integral. Pairing with the
+remaining generators gives the checks in $\HH=\RM^\perp$
+on its integral part, since affine weights are multiples of
+four. Both lattices $A,B$ are even. For $A$ use the even
+coordinate sum in $A_0$. The orthogonal map from $B$ to $A$
+applies the matrix
+$2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$
+on each pair of indices differing in the last bit.
+Indeed split a word $c$ into pairs $c_{j0},c_{j1}$ with
+$j\in\F_2^3$. Their binary differences have constant bit $b$.
+The image of $\sqrt2(a+c/2)$ is integral after subtracting
+$b\ones/2$. The new coordinate sum is even. Each pair has
+sum of parity $c_{j0}\xor b$, giving the first three index
+checks since an affine word on $\F_2^3$ is orthogonal to the
+linear ones. The sum of the second entries is even since
+$\sum a_i$ and $\sum_j c_{j0}$ are even. Thus the image is in
+$A$ and the covolumes agree.
+
+We recall two elementary symmetries from \cite[Section 1]{tiles}.
+The isometries of $A$ act transitively on its $4320$ contacts.
+Also, for any split $\VV=U\oplus U'$ into planes we may apply
+the order-four Walsh matrix
+$((-1)^{a\cdot b}/2)_{a,b\in U}$ along $U$ on every coset.
+In particular these maps preserve the dual model $B$ too,
+since $B=\sqrt2 A^*$. Sign changes in $\HH$ and affine
+permutations of indices preserve $A$.
+
+\begin{lemma}\label{normal}
+Up to symmetry each $H$ has the form $H_{\lambda/\sqrt2}$ for an
+integer $\lambda$ with $\lambda\bmod 2\in\HH$ of nonempty
+proper support $I$.
+\end{lemma}
+\begin{proof}
+Every index-two kernel has a representative $\lambda\in A$
+modulo $2A$, since a binary homomorphism on a lattice lifts by
+choosing values on a basis. For $\lambda=h+\ones/2$ with
+$h\in A_0$, choose a binary plane $U$ whose cosets all have
+even sums of $h$. Indeed for any $U$ the four coset parities
+are equal by the even sum and index checks projected onto
+$\VV/U$. Some plane through zero has even parity, since the
+symmetric difference of two planes meeting in a line is an
+affine plane, which has the parity of the plane parallel to it.
+\newpage
+The Walsh map along this $U$ takes $\lambda$ to an integer vector
+since all signed sums of $h$ on the cosets are even and the
+constant half-vector maps to an integer vector.
+If the parity is constant, subtract $\ones\in2A$ if needed
+to get $\lambda=2a$ with $a$ integral. Now $a\notin A_0$.
+Choose $U$ with unequal coset parities of $a$. If $\sum a_i$
+is odd any $U$ works. Otherwise choose a plane not containing
+the nonzero binary index sum of $a$, so the four projected
+parities cannot be equal. The Walsh map sends $2a$ to an
+integer vector of the desired parity.
+\end{proof}
+
+From now on $I$ is this support and $J$ its complement.
+For a block $K$ write $\sum_K$ for a sum over its indices.
+Set $q(c)=\lambda\cdot c/2\bmod 2$, well defined as
+$\ind_I\in\HH$. Then
+\begin{equation}\label{cosets}
+ \frac1{\sqrt2}H=
+  \bigcup_{c\in\RM}\{a+c/2:a\in\Z^{16},\
+             \sum_I a_i\equiv \sum_J a_i\equiv q(c)\pmod2\}.
+\end{equation}
+Both parities can be corrected independently.
+
+\section{The rounding inequality}
+For a proposed center $x=\sqrt2 y$, put
+$s_i=1-4\dist(y_i,\Z)\in[-1,1]$.
+For $c\in\RM$ write $u_i=(-1)^{c_i}s_i$. Then the nearest
+integer to $y_i-c_i/2$ is at distance $r_i=(1-u_i)/4$.
+When the parity in a block is wrong, changing the choice at
+a coordinate $j$ costs $1-2r_j=(1+u_j)/2$ in squared
+distance. Thus for \emph{every} $c$, $j\in I$, $k\in J$ we have
+\[
+  \frac{\dist(x,H)^2}{2}\ \le\
+   \sum_i r_i^2 + \frac{1+u_j}{2}+\frac{1+u_k}{2}
+    =2+\frac{\sum s_i^2-2(\sum_i u_i-4u_j-4u_k)}{16}.
+\]
+Define
+\[
+    N(s)=\max_{c\in\RM,j\in I,k\in J}
+              \big(\sum_i u_i-4u_j-4u_k\big).
+\]
+\begin{lemma}\label{lin}
+For all real $s$ one has $\sum_i |s_i|\le2N(s)$.
+If $s\ne0$ has entries in $\{0,1,-1\}$ and gives equality,
+the following restrictions hold.
+\begin{enumerate}
+\item If $\ind_I\notin\RM$, there are no zero entries.
+The word of negative entries lies in $\RM$ or, only when
+one block is a plane $K$, in $\ind_K\xor\RM$.
+\item If $\ind_I\in\RM$, then on each block the entries are
+identically zero or the signs of an affine word on that block.
+\end{enumerate}
+\end{lemma}
+\newpage
+\begin{proof}
+Suppose $\ind_I\in\RM$. Both blocks are parallel affine
+hyperplanes of size eight. Fix $c$ and use also the three words
+obtained by reversing signs independently on the two blocks.
+Thus $N(s)$ is at least the sum over blocks $K$ of
+\[
+        \max_{j\in K}\left|\sum_{i\in K}u_i-4u_j\right|
+       \ \ge\ \frac{4}{\sqrt8}\|u_K\|_2
+       \ \ge\ \tfrac12\sum_{i\in K}|u_i|.
+\]
+For the first inequality the matrix of all ones minus four
+times the identity has square $16$ times the identity.
+At equality all moduli in a block agree. For a nonzero ternary
+block, the sum of its signed entries must be zero or the signs
+all agree, since the corrected sums all have modulus four.
+This holds for every $c$. The restrictions give all affine words
+on the block, so by orthogonality at least one of these sums
+is nonzero. This gives the second assertion.
+
+For the other masks we give an integer certificate, explained
+in full on the last page. For each sign word $w$, the vector
+$((-1)^{w_i})_i$ is a nonnegative linear combination of the
+coefficient vectors of $N$, of total coefficient at most two.
+The total is strictly smaller except possibly for the words
+listed in part 1. This proves the inequality by maximizing over
+$w$. When $s\ne0$, $N(s)>0$, so at equality \emph{every}
+completion of its signs on zero entries must belong to that list.
+All listed words have even weight. Hence no entry can be zero.
+\end{proof}
+
+\begin{cor}\label{round}
+The covering radius of $H$ is two. All points of $\Holes(H)$
+have $y\in\frac14\Z^{16}$ with the ternary patterns of
+Lemma~\ref{lin} or $s=0$. Every $x$ within the distance threshold
+of Theorem~\ref{holes} is within $1/40$ of a point of $\Holes(H)$.
+\end{cor}
+\begin{proof}
+We have
+\[
+    \dist(x,H)^2\ \le\
+          4-\tfrac18\sum_i |s_i|(1-|s_i|).
+\]
+The bound is attained at every point of $B\setminus H$, by
+separation in $B$. Equality requires a ternary $s$ and equality
+in Lemma~\ref{lin}. For $\dist(x,H)\ge 2-1/500$ the defect sum
+is at most $0.064$. Thus each $d_i=\min(|s_i|,1-|s_i|)$
+is below $0.07$ and $\sum d_i\le0.064/0.93$.
+Rounding $y$ to the nearest quarter grid gives $x'$ with
+\[
+        |x-x'|\le\frac{\sqrt2}4\sum_i d_i < 1/40 .
+\]
+The squared distance of $x'$ from $H$ is a multiple of $1/8$,
+and $2-1/500-1/40>\sqrt{31/8}$. This forces distance two.
+\end{proof}
+\newpage
+\section{Which kernels admit additional holes?}
+First separate the special kernels in Theorem~\ref{holes}.
+Two representatives in $B^*$ give the same binary character
+exactly when their difference is in $2B^*\subset B$.
+The characters of the $4320$ vectors of square two in $B^*$
+are nontrivial, with equality only on opposite pairs by the
+minimum of $2B^*$. Their kernels cannot also be given by a
+representative in $B$.
+
+For a contact $p\in B$, use the isometric model $A$ and set
+$p=2e_0$ by transitivity. Then $H_p=A_0$.
+There are exactly $32$ contacts giving this same character,
+the signed axes. Indeed $A^*=D+\RM/2$, so an equivalent
+contact divided by two must differ from $e_0$ by an element
+of this set. This holds for the axes. Half a signed unit vector
+on an affine plane has just four half-integral entries, and
+half a contact of half-units has quarter coordinates. Neither works.
+There are therefore $135$ such kernels.
+
+\begin{lemma}\label{axis}
+The holes of $A_0$ are exactly $\Z^{16}+\ones/2$.
+\end{lemma}
+\begin{proof}
+Round to nearest integers with coordinate errors $r_i\in[0,1/2]$
+in absolute value and put $a_i=1-2r_i$. To change the parity
+at $i$ costs $a_i$. For even total parity and nonzero binary
+index sum $j$, the eight pairs of indices differing by $j$ each
+correct the checks. The mean cost is $\sum a_i/8$. For odd
+parity and index sum $j$, take the $35$ triples of distinct
+indices summing to $j$. They exclude $j$, and each other position
+occurs seven times, by translating $j$ to zero. The mean cost
+is at most $\sum a_i/5$. Thus in all cases
+\[
+  \dist(x,A_0)^2\le\sum_i r_i^2+\tfrac15\sum_i a_i
+                  \le4-\tfrac1{20}\sum_i a_i .
+\]
+When all entries are half-integral the distance is two.
+\end{proof}
+
+We now return to~\eqref{cosets}. A block will be called
+\emph{wrong} for $c$ if the nearest integers to $y-c/2$
+there are unique but have the wrong parity. We use this only
+when every coordinate on the block has distance zero or $1/4$
+from the nearest integer. When some coordinate has distance
+$1/2$ we can freely adjust the parity.
+Suppose $x$ is a hole. If all $s_i$ are nonzero and the word
+$e$ of negative entries lies in $\RM$, write $y=z+e/2$ with
+$z\in\Z^{16}$. At $c=e$ the unconstrained squared distance in
+$y$ coordinates is zero. Both blocks must be wrong to bring it
+up to two. Thus $z$ has even sum and $x\in B\setminus H$.
+\newpage
+\begin{lemma}\label{quarter}
+If $s=0$, then $\ind_I\in\RM$.
+\end{lemma}
+\begin{proof}
+All the nearest-coordinate errors have modulus $1/4$ for
+every $c$, so both blocks must be wrong for every $c$.
+On a fixed block the parity of the nearest integers is an affine
+function of $c$, since the choice in each position depends only
+on the bit there. Therefore $q$ is linear on $\RM$ as $q(0)=0$.
+But
+\[
+          q(c\xor d)-q(c)-q(d)=\sum_{i\in I}c_i d_i\pmod2 .
+\]
+Thus $\ind_I$ is orthogonal to the span of products of two affine
+functions, the eleven-dimensional space of polynomials of degree
+at most two. The squarefree monomials are independent by
+evaluation on subsets in order of increasing size. This space
+is orthogonal to the affine words since monomials of degree at
+most three have even sums, so its orthogonal complement is $\RM$.
+\end{proof}
+
+\begin{lemma}\label{affine}
+If $\ind_I\in\RM$ and a hole outside $B$ exists, then $H=H_p$
+for some contact $p$.
+\end{lemma}
+\begin{proof}
+Here $q$ is linear. We show $q(\ind_I)=q(\ind_J)=0$.
+When $s=0$, both blocks must always be wrong. Changing $c$
+on one whole block leaves the other nearest integers unchanged,
+so it also leaves $q(c)$ unchanged.
+
+Suppose $s$ vanishes on $J$ alone. The negative word on $I$
+is affine there. For $c$ agreeing with that word on $I$, the
+unconstrained squared distance is $1/2$, all on $J$.
+Both blocks must be wrong since the available corrections cost
+one and $1/2$. Reversing $J$ proves $q(\ind_J)=0$.
+For $c$ disagreeing in four positions on $I$, the unconstrained
+squared distance is $3/2$, and the parity on $I$ can be adjusted
+for free. Thus $J$ must be wrong. This remains true on reversing
+$I$, giving $q(\ind_I)=0$. Interchanging blocks covers the
+opposite case.
+
+Finally, if neither block vanishes, the negative word is affine
+on each block but is not globally affine, by the observation on
+page 5. The two linear parts on the parallel hyperplanes are
+different. Choose $c$ agreeing on $I$. On $J$ there must be
+four disagreements, giving unconstrained squared distance one
+with free parity adjustment on $J$. Thus $I$ is wrong also
+after reversing $J$, proving $q(\ind_J)=0$. Exchange blocks.
+
+Write $\lambda=\ind_I+2a$. The two block sums of $a$ are even.
+Its binary index sum lies in the linear subspace parallel to $I$
+since the sums on both blocks are even. Choose a binary $b$
+supported on zero or two positions in $I$ with this same index
+sum. Then $a+b\in A_0$ and $\lambda$ agrees modulo $2A$
+with $\ind_I-2b$. Thus $p=(\ind_I-2b)/\sqrt2$ is the promised
+contact in $B$, giving the same character.
+\end{proof}
+\newpage
+\begin{lemma}\label{other}
+If $\ind_I\notin\RM$ and a hole outside $B$ exists, then
+$H=H_v$ with $v\in B^*$ of square two, and there is at most
+one coset of additional holes modulo $H$.
+\end{lemma}
+\begin{proof}
+Lemmas~\ref{lin} and~\ref{quarter} leave only the case where
+one block is an affine plane and the negative word differs from
+an affine word by that plane. Use this block for $I$, subtracting
+$\ones$ from $\lambda$ to exchange blocks if necessary.
+By~\eqref{cosets} we may translate the hole by $H$ to arrange
+\[
+           y=z+\ind_I/2,\qquad z\in\Z^{16}.
+\]
+Indeed every affine word occurs as a half-step in $H/\sqrt2$.
+At $c=0$ the unconstrained squared distance is one, with free
+parity adjustment on $I$, so $J$ is wrong. Take any of the
+three affine hyperplanes containing $I$ as the word $c$. The
+four disagreements now occur on $J$, so $I$ is wrong. These
+conditions fix both block parities of $z$, hence at most one
+coset is possible.
+
+Write $\lambda=\ind_I+2a$. For those three choices of $c$
+the nearest integers on $I$ are the same, forcing the three
+values of $q(c)$ to agree. Subtracting them shows that the
+binary reduction of $a$ is orthogonal to every affine word
+vanishing on $I$. Indeed the three pairwise differences are
+exactly the nonzero such words, and only the terms off $I$
+vary in $\lambda\cdot c/2$. Consequently some binary word
+$b$ supported on $I$ agrees with $a$ as a linear functional
+on $\RM$. This follows by factoring that functional through
+restriction to $I$ and extending linearly. Thus $a+b\in A_0$,
+and $v=(\ind_I-2b)/\sqrt2\in B^*$ represents the same character
+and has square two.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{holes}]
+For every $v\in B^*$ of square two, $v+(B\setminus H_v)$
+indeed consists of holes of $H_v$. The extension $B+\Z v$ is even
+and $2v\in B$. A vector $w=v+b$ of square two in $v+B$ is either
+$\pm v$ or orthogonal to $v$, since otherwise the lengths of
+both $w\pm v$ cannot be at least two when both are nonzero.
+Thus $v\cdot b$ is even and $b\in H_v$. No vector shorter
+than two occurs in $v+(B\setminus H_v)$, which is invariant
+under addition of $H_v$. This proves the assertion. The two
+types of special kernels are disjoint, so the lemmas prove
+the whole table. There are $2^{16}-1$ nonzero binary characters.
+Finally $2v\in H_v$ and $2(\Z^{16}+\ones/2)\subset A_0$,
+so the assertion on doubling holds. Corollary~\ref{round}
+gives the tolerance.
+\end{proof}
+\newpage
+\section{Arbitrary extra sites}
+\begin{proof}[Proof of Theorem~\ref{pack}]
+Match each $h\in H$ to the site of $P$ within $1/500$ of $h$.
+These choices are unique and distinct. Every remaining center
+has distance at least $2-1/500$ from $H$. By
+Theorem~\ref{holes} it is within $1/40$ of a hole.
+Replace the matched sites by their labels in $H$ and these
+remaining centers by the respective holes. The resulting set
+$X$ still has minimum separation two. Indeed distances decrease
+by at most $1/20$, and the squared distances between holes are
+integers in every row of the table. In particular there are
+no coincidences. Counts in balls transfer with bounded enlargement.
+
+The points of $H$ have number density $1/32$, with surface error.
+In the last row there is at most one more coset. In the middle row
+the two possible cosets are paired at distance $\sqrt2$ by
+translation by $v$, so at most one site per pair can occur.
+Moreover all squared distances are even in these two cases by
+the description and the evenness of $B+\Z v$ in the middle one.
+
+In the first row write the additional sites as $Y+\ones/2$
+for $Y\subseteq\Z^{16}$. For a fixed signed coordinate step $a$
+and one signed unit step $b_j$ on each other axis, the set
+\[
+        \{0,a\}+\big(\{0\}\cup\{b_j:j\ne\mathrm{axis}(a)\}\big)
+\]
+has size $32$ and diameter $\sqrt3$. All the corresponding
+translates of $Y$ are disjoint. Counting in enlarged balls
+bounds $Y$ by another $1/32$ with surface error. This proves
+the density result.
+
+\paragraph{Periodic equality.}
+The rounded set has full-rank periods in common with $P$.
+Indeed all labels lie in a lattice $\Gamma$ of minimum length at
+least $1/2$. Take $\Gamma=\frac12\Z^{16}$ for the first row and
+the indicated even lattice otherwise. Every period of $P$ is
+within $1/20$ of a vector of $\Gamma$, by taking differences of
+sites. These vectors add under addition of periods since
+$3/20<1/2$. Thus the approximation is exact by taking multiples,
+and the label of a translated site must be its translated label.
+We can further pass to common periods with $H$.
+
+In the first row, every translate in $\Z^{16}$ of every displayed
+$32$-set must now contain exactly one point of $Y$, by periodic
+averaging. Varying the sign on axis $j$ and subtracting gives
+for $f=\ones_Y$, every $x\in\Z^{16}$ and signed unit $a$ on
+a different axis,
+\[
+           f(x)+f(x+a)=f(x+2e_j)+f(x+2e_j+a).
+\]
+If $f(x)=1$, we must have $f(x+2e_j)=1$, since otherwise two
+different choices of $a$ on different axes violate separation.
+This gives all periods $2e_j$.
+\newpage
+Thus $Y$ is the lift of a length-sixteen binary code of size
+$2048$ and minimum distance four. Puncturing one position gives
+disjoint radius-one binary balls of size $16$ filling all
+$2^{15}$ words. Their adjacency graph is connected, by that of
+the binary cube. Adjacent balls have centers at distance three,
+so the corresponding full words have distance four. Hence all
+full words have the same weight parity. Squared distances in
+$Y$ are even, and from any half-integer site to an integer
+site the squared distance is even by summing
+$(n+1/2)^2=n(n+1)+1/4$ in sixteen coordinates.
+
+In all cases $X$ is a periodic packing with even squared distances
+and number density $1/16$, and hence a reference of \cite{mod}.
+The original sites differ by periodic displacements of size
+at most $1/40$. Contact vectors differ by at most $1/20<1/8$.
+The fixed-period case of \cite[Theorem 1]{korn} gives constant
+displacement. This proves the last assertion of Theorem~\ref{pack}.
+\end{proof}
+
+\section{Integer certificate for Lemma~\ref{lin}}
+Index coordinates by integers from zero to fifteen in binary.
+A set of indices is encoded by the sum of $2^i$ over its members.
+Affine permutations preserve the test, as does exchange of the
+two blocks. For the nonaffine masks the checks use the table
+\[
+\begin{array}{rrrrl}
+\toprule
+ I&|I|&\text{affine images}&\text{sign tests}
+                 &\text{possible ties among representatives}\\
+\midrule
+ 15&4&140&30&0,15\\
+ 831&8&840&48&0\\
+ 854&6&448&32&0\\
+\bottomrule
+\end{array}
+\]
+The three orbits and their complements together with the $32$
+affine words exhaust $\HH$.
+
+For each mask \code{rows.json} gives affine permutations preserving
+it and then triples $(w,d,L)$ with $d$ a positive integer.
+Order the terms of $N$ by $(b,a,j,k)$ lexicographically with
+$c_i=b+a\cdot i$ over $\F_2$, $b=0,1$, $0\le a\le15$,
+$j\in I$, $k\notin I$. Number from zero and let $T_\ell$ be
+the coefficient vector of term $\ell$. Each list $L$ consists
+of pairs $(\ell,p)$ of indices and positive integers. The checks are
+\[
+            \sum_{(\ell,p)\in L}pT_\ell
+                    =d\,((-1)^{w_i})_{i=0}^{15},\qquad
+                  \sum_{(\ell,p)\in L}p\le 2d .
+\]
+They apply to the entire orbit of $w$ under the listed
+permutations and addition of affine words, since these operations
+permute the terms with the corresponding coordinate permutations
+and sign changes. All $65536$ signs are covered per mask. The
+only representatives with equality in the last sum are those
+in the table, as required. The largest sum is $672$.
+
+The verifier \code{check.py} uses standard Python integer arithmetic.
+The separate \code{audit.py} ignores the given permutations
+and takes the full stabilizer from all $322560$ affine permutations.
+Both include the checks on the masks and the indicated possible ties.
+\begin{thebibliography}{3}
+\small\raggedright
+\bibitem{tiles} \emph{Packing the rounded Voronoi cell of Barnes--Wall},
+\code{../tiles/tiles.pdf}.
+\bibitem{mod} \emph{A modular Fourier bound for sphere packing in dimension 16 with forbidden distances},
+\code{../../../solo16/modular.pdf}.
+\bibitem{korn} \emph{A discrete Korn inequality for optimal candidates in dimension sixteen},
+\code{../../korn/korn.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={What the first shell of Barnes-Wall pays for},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THE FIRST SHELL}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\VV}{\mathbb F_2^4}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries What the first shell of Barnes--Wall\\[3pt]
+pays for\par}
+\vspace{2mm}
+{\sffamily\color{leaf}CONTACT COMPONENTS AND A WEIGHTED DENSITY BOUND}
+\medskip
+
+Consider any packing of unit balls in $\R^{16}$. Mark a center if it
+has a rotated copy of the $4320$ Barnes--Wall contacts. No condition
+is imposed on its other neighbors or on the stars at these contacts.
+
+\begin{theorem}\label{main}
+In a ball of radius $R\ge1$ let $m$ and $u$ count marked and
+unmarked centers respectively. Uniformly in the packing and ball,
+\[
+                     16m+\tfrac8{25}u\le \vol B_R+O(R^{15}).
+\]
+In particular the marked centers have upper number density at most
+$1/16$, attained in Barnes--Wall.
+\end{theorem}
+
+This credits $0.32$ volume to each unmarked center, exceeding its
+unit ball volume $\pi^8/8!$. With two shells one can give the marked
+centers disjoint cells avoiding all other open balls \cite{two}.
+There is an immediate obstacle to using the same cells here. Take a
+vertex $w$ in the dual lattice at squared distance three. Its product
+with each contact is at most two \cite{cell}. Hence $4w/3$ can be
+added to the center and first shell. Its open ball contains $w$.
+We instead prove a compatibility property of touching stars and
+use a Fourier inequality from \cite{cross}. Giving the full sixteen
+to every unmarked center remains open.
+
+\section{A gap using contacts alone}
+
+Index coordinates by $\VV$. Let $H$ be the binary code of even words
+whose support has index sum zero. Use the model
+\[
+ L_0=\{v\in\Z^{16}: v\bmod2\in H\},\qquad
+ L=L_0+\Z\ones/2,\qquad S=\{v\in L:|v|^2=4\}.
+\]
+The checks defining $H$ have rank five, so $L_0,L$ have covolumes
+$32,16$. The lattice $L$ is even of minimum squared length four.
+The contacts are the signed axes $2e_i$, signed units on affine
+binary planes, and all signed half-units with negatives in $H$.
+Their counts are $32,2240,2048$. We use the elementary transitivity
+of $S$ under automorphisms of $L$, verified on the next page.
+
+\begin{lemma}\label{gap}
+If a center contains $S$ around it, every further center has
+squared distance at least $16/3$.
+\end{lemma}
+\begin{proof}
+The polytope cut out by $s\cdot v\le2$ for $s\in S$ has radius
+at most $\sqrt3$. Indeed at a boundary point put an active contact
+at $2e_0$. Then $v_0=1$, and $y_i=|v_i|$ for $i\ne0$ satisfy
+\[
+             y_i+y_j+y_{i+j}\le1 \qquad(i\ne j,\ i,j\ne0)
+\]
+by the signed planes through zero.
+Write $b=\max y_i$. For $b\le1/3$ the sum of the fifteen squares is
+at most $15/9$. Otherwise group the other fourteen entries into
+seven pairs by addition of a maximizing index. Each pair has sum
+at most $1-b$. Thus
+\[
+  \sum y_i^2\le
+ \begin{cases}
+ b^2+7(b^2+(1-2b)^2),&1/3\le b\le1/2,\\
+ b^2+7(1-b)^2,&1/2\le b\le1 .
+ \end{cases}
+\]
+The right sides are at most two by convexity and the endpoint
+values. This proves the radius assertion. A further center $x$
+relative to the marked center has $x\cdot s\le |x|^2/2$ for all
+$s\in S$, so $4x/|x|^2$ belongs to the polytope.
+\end{proof}
+
+\newpage
+\section{Compatibility across an edge}
+
+\paragraph{The coordinate change.}
+Here is the transitivity argument from \cite[Section 2]{insert}.
+Affine permutations and sign changes in $H$ preserve $L$. The
+latter give any signs on four positions, as each nonzero word of
+$H^\perp$ has weight at least eight. Write the index space as
+$U\oplus V$ for two binary planes and apply the orthogonal matrix
+$((-1)^{a\cdot b}/2)_{a,b\in U}$ along $U$ on each coset.
+It takes the indicator of $U$ to $2e_0$ and $\ones/2$ to the
+indicator of $V$.
+
+To check lattice preservation, the axes go to signed plane
+indicators. An affine plane parallel to $U$ goes to a signed axis.
+One meeting two cosets in lines goes to a signed plane, as the
+two lines give the same pair of frequencies. One meeting all
+four cosets is a graph of an affine map $b:V\to U$. Its image
+has half-units with signs $(-1)^{a\cdot b(j)}$ at $(a,j)$.
+This exponent belongs to $H$ since every binary monomial of
+degree at most three sums to zero over the sixteen indices.
+The axes, planes and $\ones/2$ generate $L$ as follows also from
+the proof below. This verifies the involution and the reduction
+of any contact to $2e_0$.
+
+
+\begin{lemma}\label{align}
+If two marked centers touch, their translated copies of $L$ are
+identical.
+\end{lemma}
+\begin{proof}
+Put the centers at $0,s=2e_0$. By \Lem{gap} there are no other
+contacts beyond the prescribed stars. Thus the lattice $L'$ at
+the second center contains $0$, and also every
+\[
+           e_0\pm e_i\pm e_j\pm e_{i+j}
+           \qquad(i\ne j,\ i,j\ne0)
+\]
+because each touches both centers. Together with $s$ these generate
+$L_0$. Signs give $2e_i$ and modulo two the vectors span $H$.
+Indeed a word orthogonal to them becomes additive on subtracting
+its value at zero, so is affine. These are precisely the five
+independent checks and their combinations.
+
+Both $L$ and $L'$ therefore contain $L_0$ with index two.
+For a representative of the extra coset of $L'$ all coordinates
+are integers or half-integers. Its set of nonintegral coordinates
+is orthogonal to $H$ by integrality. Hence this set is empty,
+an affine hyperplane, or the whole space.
+
+For integer vectors write $\sigma$ for the five binary checks
+taken together, so $\sigma(e_i)=(1,i)$. Every syndrome occurs
+on at most two coordinates. An integral extra coset would
+therefore violate the minimum. If the set is a hyperplane $D$,
+write the representative as $\ones_D/2+v$ with $v$ integral.
+The columns $\sigma(e_i)$ on $D$ span a space of dimension four.
+Flipping signs of half-units on $D$ and optionally adding one
+unit outside it realizes any syndrome for the integer offset.
+This gives a representative of squared length at most three,
+again impossible.
+
+It remains to consider $\ones/2+v$ with nonzero syndrome
+$\sigma(v)=(a,k)$. Choose a set $B$ containing zero of size at
+most three with $\sigma(\ones_B)=(a,k)$. For $a=0$ take $\{0,k\}$.
+For $a=1,k=0$ take $\{0\}$. Otherwise take $\{0,i,i+k\}$ with
+$i\notin\{0,k\}$. Now $\ones/2$ belongs to the first star and
+$s+\ones/2-\ones_B$ to the second. Their squared distance is
+$|B|$, a contradiction.
+\end{proof}
+\newpage
+\section{Two angular estimates}
+
+Use the normalized Gegenbauer polynomials $P_j=C_j^7/C_j^7(1)$.
+A polynomial with nonnegative $P_j$ coefficients sums over all
+ordered pairs of a spherical code in $S^{15}$ to at least its
+constant coefficient times the square of the code size. Indeed
+the matrix for each $P_j$ is positive semidefinite by the spherical
+harmonic addition formula.
+
+\begin{lemma}\label{outside}
+Take any finite set of marked centers. Join touching ones and
+partition them by components. Among those touching a given
+unmarked center, at most $2631$ are outside the largest group
+from a single component.
+\end{lemma}
+\begin{proof}
+Normalize the directions to these $n$ neighbors to unit length.
+Between groups the products are at most $1/3$ by \Lem{gap}.
+Within a group the unmarked center and the neighbors lie in
+one translated $L$ by \Lem{align}. Thus off the diagonal
+the products belong to
+\[
+                  I=\{-1,-1/2,-1/4,0,1/4,1/2\}.
+\]
+Indeed $-3/4$ would give a sum of two contacts of squared length
+two.
+
+For a polynomial $f$ with positive constant coefficient in the
+$P_j$ basis, write $[f]$ for its normalization to constant
+coefficient one. Put
+\[
+       f(t)=[(t-1/3)(t+1/2)^2(t+26/100)^2(t-35/1000)^2].
+\]
+Define $h=\sum_{j=3}^6c_jP_j$ by $f+h=1$ at the four arguments $-1,-1/2,1/4,1/2$. Rational expansion gives
+\[
+ \begin{gathered}
+   40<c_3<41,\quad184<c_4<185,\quad
+   557<c_5<558,\quad530<c_6<531,\\
+     f+h\le1\quad\text{on } I,\qquad
+                   f(1)+h(1)-1<2632.
+ \end{gathered}
+\]
+All coefficients of $f$ in the $P_j$ basis are nonnegative.
+Apply positivity of $f$ globally and of $h$ in each group. Since
+$f\le0$ on $[-1,1/3]$, the sizes $n_i$ of the groups satisfy
+\[
+      n^2\le n(f(1)+h(1)-1)+\sum_i n_i^2.
+\]
+Use $\sum_i n_i^2\le n\max_i n_i$ and integrality for $n>0$.
+\end{proof}
+
+\paragraph{Interpretation.}
+If the unmarked center touches $n$ marked ones, a single piece
+can always take responsibility for at least $n-2631$ of those
+contacts. This estimate uses ordinary scalar products of
+directions at the unmarked center. No integrality assumption on its
+own star is required.
+
+\newpage
+Define the weight for $n\ge4$ by
+\[
+          \Phi(n)=e^{-3(n-4)/2}(41-8n)_+/9 .
+\]
+\begin{lemma}\label{shell}
+At any center $p$ in any packing,
+$\sum_{q\ne p}\Phi(|p-q|^2)<22774$.
+\end{lemma}
+\begin{proof}
+Up to squared radius $v/8$ with $v\le41$, distinct directions
+have products at most $1-16/v$. The cosine bound from separation,
+$(a^2+b^2-4)/(2ab)$ for radii $a,b$, increases in each variable
+throughout this range. Use the polynomials
+\[
+        g_v(t)=\left[(t-1+16/v)(t+1)^d
+                \prod_{i\in J}(t+i/1000)^2\right].
+\]
+The following choices give nonnegative Gegenbauer coefficients
+and $g_v(1)<N_j$. Thus there are fewer than $N_j$ centers in this
+range other than $p$, by positivity.
+\begin{center}
+\begin{tabular}{rrrlr}
+\toprule
+$j$&$v$&$d$& $J$ & $N_j$\\
+\midrule
+0&34&0&$653,381,84,-225$&13106\\
+1&36&0&$619,339,40,-262$&21773\\
+2&38&1&$572,289,-6,-298$&33877\\
+3&40&0&$706,474,214,-60,-334$&48600\\
+4&41&0&$688,451,192,-79,-350$&59286\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use decreasing weights and $N_{-1}=0$. The score is at most
+\[
+ \sum_{j=0}^4 (N_j-N_{j-1})
+     \frac{1-2j/9}{\sum_{k=0}^{10}(3j/8)^k/k!}<22774
+\]
+by bounding $\Phi(4+j/4)$ from above.
+The file \code{angle.py} checks this arithmetic and both polynomial
+tests exactly, using $C_j^7(1)=\binom{13+j}j$.
+\end{proof}
+
+\section{Paying for both kinds of site}
+
+We recall exactly which analytic estimates are needed.
+Use the first row of the short-edge inequality \cite{cross}.
+There is a radial Schwartz function $z$ with nonnegative Fourier
+transform, $\widehat z(0)=1$, and the following two properties.
+\begin{enumerate}
+\item For $n\ge4$,
+\[
+                 16z(\sqrt n)\le H_*\Phi(n),\qquad
+                   H_*=\frac{16\cdot0.04548}{3000}.
+\]
+In the physical strip check of \cite{cross} the upper estimate
+$z_+$ at zero lies between $0.01702$ and $0.01704$.
+The envelope actually verified there uses
+$(1/16-z_+)/3000$ for $z$.
+\item On a finite subset $A$ of one translated and rotated
+copy of $L$, and for any nonnegative weights $w_p$,
+\[
+                  16\sum_{p,q\in A}w_pw_q z(p-q)
+                          \le\sum_{p\in A} w_p^2 .
+\]
+Indeed $\widehat z\le\widehat F$ for the one-color function of
+\cite{cross}. Replacing $z$ by $F$ increases the sum weakly by
+positive definiteness of $F-z$. Here $F(0)=1/16$ and $F$ vanishes
+on nonzero differences in $A$.
+\end{enumerate}
+\newpage
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take all centers in $B_R$ with their marks determined in the
+original packing. Give the marked centers weight one and the
+others weight $e=11/200$. Partition the marked centers into
+contact components. Each component lies in a single copy of $L$
+by \Lem{align}. Assign each unmarked center that touches a marked
+one in the window to the component containing the largest number
+of its marked contacts. This is possible even in case of a tie.
+It lies in the same lattice as its chosen component by
+\Lem{gap}. Keep all other unmarked centers as singleton pieces.
+
+Write $E=\sum_{p,q}w_pw_qz(p-q)$ with the sum over centers in the
+ball. The within-piece contribution to $16E$ is at most $m+ue^2$.
+For pairs between pieces with at least one mark, \Lem{gap}
+leaves only contacts. These can only be between the two kinds
+of site. By \Lem{outside}, for each unmarked site at most $2631$
+such pairs remain, counted without order. For the unmarked pairs
+use \Lem{shell} at each unmarked site. This proves
+\[
+           16E\le m+ue^2+uH_*(2\cdot2631e+22774e^2).
+\]
+
+For completeness take a real even smooth frequency cutoff with
+compact support very near zero, equal to one at zero and bounded
+in absolute value by one. Multiply it by $\sqrt{\widehat z}$
+there and let $\psi$ be the inverse transform of this smooth
+function. With $W=\sum_p w_p\psi(\cdot-p)$,
+\[
+ \int W^2\le E,\qquad
+ \int_{B_R}W=m+ue+O(R^{15}).
+\]
+The first follows by Plancherel, the second by $\int\psi=1$
+and summing the rapidly decreasing tails over unit layers from
+the boundary. Each layer has $O(R^{15})$ centers by separation.
+Integrating $(1-16W)^2\ge0$ over the ball now gives
+\[
+ \frac{\vol B_R}{16}
+    \ge 2(m+ue)-16E-O(R^{15})
+    \ge m+u\left(2e(1-2631H_*)-e^2(1+22774H_*)\right)-O(R^{15}).
+\]
+The coefficient of $u$ is $627044517/31250000000>1/50$.
+\end{proof}
+
+This is an average estimate. No disjoint regions are being
+asserted for one-shell marks. A next question is how much of
+the payment can be retained for centers with incomplete or
+perturbed stars.
+
+\begin{thebibliography}{4}
+\bibitem{cell} \emph{A smaller Voronoi cell in dimension sixteen},
+\code{../localcell.pdf}.
+\bibitem{insert} \emph{The sharp insertion radius},
+\code{../insert/insert.pdf}.
+\bibitem{two} \emph{Simultaneous volume allocation after two shells},
+\code{../together/together.pdf}.
+\bibitem{cross} \emph{Short edges and the cost of deleting centers},
+\code{../../defect/color/cross/cross.pdf}. See the first case
+of \code{audit.py} and the recorded enclosure in \code{audit.log}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,593 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A variance bound from fractional volume and two triangle models},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FRACTIONAL VOLUME}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\rd}{\mathop{}\!{\rm d}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PD}{\mathcal Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\bfh}{\mathbf h}
+\newcommand{\dd}{\mathcal D}
+\begin{document}
+{\noindent\color{leaf}\sffamily\bfseries RESEARCH DRAFT\quad / \quad PAIRS AND TRIANGLES IN DIMENSION 16}\par
+\vspace{6pt}
+{\noindent\LARGE\bfseries\color{ink}A variance bound from fractional volume\\[3pt]
+and two triangle models\par}
+\vspace{6pt}
+The three-point obstruction in \cite{three} concerns a specific
+family of inequalities. Here we give a different inequality using
+only pair and triangle statistics. It rules out the example in that
+paper by a large margin. Changing 84 numbers produces another
+example at the same density passing a whole family of the new tests.
+
+\section{A test on a packing}
+
+Take a stationary packing $P$ of minimum separation two and intensity
+$\rho>0$. It suffices to think of an arbitrary periodic packing
+randomly translated. Write $\EEo$ for averaging with the origin
+at a typical center, so the origin itself belongs to the packing
+under $\EEo$. For a real Schwartz function $g$ put
+\[
+  X_g(x)=\sum_{p\in P}g(x-p)-\rho\int_{\R^{16}} g,\qquad
+  V(g)=\rho^{-1}\EE X_g(0)^2 .
+\]
+Let $h\ge0$ be a fractional allocation, meaning
+$\sum_{p\in P} h(x-p)\le1$ almost everywhere on every such packing.
+We assume measurability throughout. One choice is
+\begin{equation}\label{cone}
+       h(x)=(1-|x|^2/2)_+,\qquad H=\int h=256\,\frac{\pi^8}{9\cdot8!}.
+\end{equation}
+Indeed, for $m$ contributing centers $p_i$,
+$m\sum_i|p_i-x|^2\ge\sum_{i<j}|p_i-p_j|^2\ge 2m(m-1)$.
+Averaging the allocation inequality weighted by $X_g(x)^2$ gives
+\begin{equation}\label{direct}
+         \boxed{\quad\int h(z)\EEo X_g(z)^2\,dz\le V(g).\quad}
+\end{equation}
+Only triples appear on the left. The usual positive kernel test
+at a center gives a \emph{lower} bound of zero on such squares.
+
+\begin{theorem}\label{reject}
+For the formal pair and triangle measures of \cite[Appendix A]{three},
+\eqref{direct} with \eqref{cone} fails by a factor exceeding
+$1.065$ for the single smooth function
+\[
+         g(x)=(4|x|^4-33|x|^2+56)e^{-|x|^2} .
+\]
+The ratio exceeds $1.495$ for some radial Schwartz $g$ with
+Fourier support in $1<2\pi|\xi|<8$.
+\end{theorem}
+
+No exact distance tests occur in \eqref{direct}. In particular
+the Gaussian example excludes convergence of packing statistics
+to these measures even without assuming exact shells.
+\newpage
+\section{Projection onto neighbor counts}
+
+For real bounded compactly supported neighbor functions $f_i$ let
+\[
+  Z_i=\sum_{q\in P\setminus\{0\}} f_i(q)
+       -\EEo\sum_{q\in P\setminus\{0\}} f_i(q),
+  \qquad A=\EEo ZZ^t,\qquad b_g(z)=\EEo[Z X_g(z)] .
+\]
+For every measurable vector field $v$ with $\int h|v|^2<\infty$,
+Cauchy--Schwarz and \eqref{direct} give
+\begin{equation}\label{project}
+ \boxed{\quad
+   \left|\int h(z)v(z)^t b_g(z)\,dz\right|^2
+       \le V(g)\int h(z) v(z)^t A v(z)\,dz .
+ \quad}
+\end{equation}
+The ratio in \eqref{project} is a lower bound on the ratio in
+\eqref{direct}, with nonzero denominators. At each position $z$
+this amounts to keeping only the orthogonal projection of $X_g(z)$
+onto the centered neighbor counts. Theorem~\ref{reject} uses
+just seven counts and a constant $v$ for each of the two violations.
+
+\begin{theorem}\label{accept}
+There is a second set of pair and triangle data with the following
+properties.
+\begin{enumerate}
+\item They have the same pair measure and intensity
+$\rho>129/2000=1.032/16$ as the example in \cite{three}.
+They still meet all hypotheses in Section 2 of that paper, including
+the full positive kernel test at a center.
+\item They satisfy \eqref{project} simultaneously for all real
+Schwartz functions $g$, all allocations $h$, arbitrary $v$ and
+any finite list of radial $f_i$ supported at distances below
+$16/5$. In fact the right side can be multiplied by $0.83$,
+and one may allow any $0\le h\le1$ with $\int h\le16$.
+\end{enumerate}
+\end{theorem}
+
+The support in part 2 concerns only the functions defining the
+centered counts. There is no range bound on the test field
+$X_g$. The hypothesis on $h$ in the extension holds for
+allocations by applying the definition to one point and to
+Barnes--Wall and integrating on a period cell. There is no
+radiality requirement on $g,h$ or $v$.
+
+We do not claim the second model passes the full
+\eqref{direct}, nor that it comes from a packing. It remains
+subject to the geometric obstructions of \cite{minor} as
+discussed below. Neither model is evidence for a packing
+denser than Barnes--Wall. Theorems~\ref{reject} and \ref{accept}
+distinguish the three-point tests of \cite{three}, which give an
+obstruction for \cite[Definition 2.2]{CDLS}, from two tests using
+an allocation. They leave the sharp bound for arbitrary packings
+open.
+\newpage
+\section{What the statistics mean}
+
+Write $\nu,\tau$ for the expected counting measures in the frame
+of a typical center, on single neighbors and on ordered pairs
+of distinct neighbors. The origin is excluded in both. The
+identity used in \eqref{direct} is
+\[
+  \EE\sum_{p\in P} h(-p) X_g(0)^2
+    =\rho\int h(z)\EEo X_g(z)^2\,dz.
+\]
+It follows from stationarity by disintegrating the joint measure
+of a center $p$ and the configuration recentered at $p$.
+Indeed translation affects only the first coordinate, whose
+marginal is $\rho\,dp$. Similarly, writing $\check g(x)=g(-x)$,
+\begin{align}
+  V(g)&=\int(g*\check g)\,d\eta,\qquad
+       \eta=\delta_0+\nu-\rho\,dx,\label{V}\\
+  \PD(f,u)&=\nu(fu)+\tau(f\otimes u)-\nu(f)\nu(u).\label{Q}
+\end{align}
+Here $\PD$ is covariance of neighbor sums. The left integrand in
+\eqref{direct} apart from $h$ is
+$\PD(g_z,g_z)+(\eta*g)(z)^2$ for $g_z(x)=g(z-x)$.
+These formulas also define the tests on formal data. In particular
+the projection bound on the ratio follows from $\PD\succeq0$
+alone by Cauchy--Schwarz, without a realization.
+
+For compactly supported $h$ such as \eqref{cone}, the two sides
+of \eqref{direct} for fixed Schwartz $g$ are continuous in
+$\rho$ and vague convergence of $\nu,\tau$ along packing data.
+Indeed disjoint unit balls bound the counts in a centered ball
+of radius $r$ by $(1+r)^{16}$. For two neighbors use the product
+of the bounds. Thus one may first truncate $g$ at arbitrarily
+small uniform cost. The remaining integrands after integration
+in $z$ are continuous with compact support.
+
+\paragraph{The two models.}
+Set $S=2\pi^8/7!$, $d=242861210531/10^{12}=\rho S$,
+$R=16/5$. Let $\nu$ have uniform directions and radial law
+\[
+  \lambda=\sum_{i=1}^7 m_i\delta_{a_i}
+            +d\,\ind_{[R,\infty)}(r)r^{15}\,dr .
+\]
+For $\tau$ choose lengths $p,q,r$ of the two radii and their
+opposite edge on strict triangles with measure
+\[
+  W(p,q,r)\,\frac{c(1-t_r^2)^{13/2}}{dpqr^{14}}\,
+      \lambda(dp)\lambda(dq)\lambda(dr),\qquad
+  t_r=\frac{p^2+q^2-r^2}{2pq},\quad
+  c=\frac{2^{14}}{\pi\binom{14}7}.
+\]
+Then use uniform orientation. This is symmetric in the lengths,
+since $p^2 q^2(1-t_r^2)$ is four times the squared area and $W$
+is symmetric. Only the values of $W$ on triples of atoms change
+between the models.
+\newpage
+\section{Covariances of the seven counts}
+
+Use the files \code{cyclic/data.txt} and \code{probe/adjusted.txt}.
+The first fifteen integers $10^{12}d$, $(25a_i)$, $(10^6 m_i)$ are
+identical. The remaining 84 integers give $10^{10}(W(a_i,a_j,a_k)-1)$
+in lexicographic order $i\le j\le k$. Elsewhere $W=1$.
+For both inputs $0<W<2$. The scalar and operator checks
+of \cite{three}, run with each input, give
+\begin{equation}\label{old}
+  3/20\le\widehat\eta(\xi)=G(2\pi|\xi|)\le2,\qquad
+  \PD\succeq0,\qquad
+  \PD(f,f)\le 2\rho\int f^2 \quad(f=0\text{ on }|x|<R).
+\end{equation}
+In detail the scalar calculation is unchanged. The exterior
+compression is convolution by $\eta$ with measure factor $\rho$,
+giving the last inequality. In the high degrees the corrections
+enter only by $|W|\le2$. In degrees $0$ through $47$ the shell
+blocks are recomputed, with the same exterior and mixed blocks.
+All checks pass. This proves part 1 of Theorem~\ref{accept}.
+Positivity extends to Schwartz inputs by truncation, using the
+polynomial growth of the total mass on compact sets in both models
+directly from the length formula.
+
+Let $f_i$ indicate the sphere of radius $a_i$, and write
+$\Gamma_i(u)=\PD(f_i,u)$. Thus $b_{g,i}=\Gamma_i*g$ and the
+matrix entries $A_{ij}$ are $\Gamma_i(f_j)$. For radial functions
+on $[0,R)$ the seven counts suffice since $\lambda$ has only
+seven atoms there. Put
+\[
+  B(t)=c\int_t^1 (1-s^2)_+^{13/2}\,ds\quad(t\le1),\qquad
+  B(t)=0\quad(t>1).
+\]
+Using $t_r=t_r(p,q)$, define
+\[
+  K(p,q)=-B(t_R)
+   +\sum_l m_l W(p,q,a_l)\frac{c(1-t_{a_l}^2)_+^{13/2}}{dpq a_l^{14}}.
+\]
+Then each $\Gamma_i$ is radial, supported in $|x|\le2R$, with
+\begin{align}
+ A_{ij}&=m_i\delta_{ij}+m_i m_j K(a_i,a_j),\label{A}\\
+ \Gamma_i^{\rm ext}(dq)&=m_i\,d q^{15} K(a_i,q)\,\rd q\quad(q\ge R).
+ \label{ext}
+\end{align}
+Indeed the subtraction of the product measure in \eqref{Q}
+removes the continuous law on the opposite edge extended to all
+$r>0$, by $|\rd t_r|=r\,\rd r/(pq)$. Its part below $R$ is
+the cap $B(t_R)$. For errors below we use
+$\|\Gamma_i\|_{\rm TV}<10^{28}$, from $\sum m_i<2\cdot10^6$,
+$|K|\le10^8$ and \eqref{A}--\eqref{ext}.
+\newpage
+\section{Moments in two coordinate systems}
+
+For $p=a_i$ we need the integral of $|y|^{2j}$ against the
+exterior measure \eqref{ext} divided by $m_i$. On radial inputs
+this measure is the restriction to $|y|\ge R$ of
+\begin{equation}\label{shift}
+   \sum_l m_l\sigma_{a_l}(dy-pe)
+      -\rho\ind_{|y-pe|<R}\,dy ,
+\end{equation}
+where $\sigma_q$ is the spherical probability and $e$ a fixed
+unit vector. This follows by the same Jacobian as for $K$ with
+$W=1$.
+
+\paragraph{Integration by parts in squared distance.}
+For $q=a_l$ or $R$ put $L=(p-q)^2,\ U=(p+q)^2$,
+$F(x)=(U-x)(x-L)$ and
+\[
+  I_j(p,q)=\int_{R^2}^U x^j F(x)^{13/2}\,dx,\qquad
+  u=\frac{R^2-p^2-q^2}{2pq}.
+\]
+Here $|u|<1$. Substituting $x=p^2+q^2+2pqt$ gives
+$I_0=(2pq)^{14} B(u)/c$. Integrating the derivative of
+$x^j F^{15/2}$ gives, with zero last term at $j=0$,
+\[
+ (j+15) I_{j+1}= R^{2j}F(R^2)^{15/2}
+    +(j+15/2)(U+L)I_j-jUL I_{j-1}.
+\]
+With $n=16+2j$ and $z=c/(2p)^{14}$ the required moment is
+\begin{equation}\label{mom}
+ z\sum_l m_l\frac{I_j(p,a_l)}{a_l^{14}}+
+ \frac{d}{n}\left[R^n B\Big(\frac p{2R}\Big)
+ -\frac z2\Big(I_{j+1}(p,R)+(R^2-p^2)I_j(p,R)\Big)\right].
+\end{equation}
+The first term uses the same substitution as $I_0$. For the
+removed ball integrate the cap $B((p^2+r^2-R^2)/(2pr))$
+against $r^{n-1}\,dr$ by parts, then set $x=r^2$.
+
+\paragraph{Direct angular integration.}
+Alternatively let $J_j(p,q)$ be the expectation of
+$(p^2+q^2+2pqt)^j \ind_{t\ge u}$ in the cosine law.
+Compute it by the binomial theorem using the clipped moments
+\[
+  C_0=B(u),\qquad (j+15)C_{j+1}=c\,u^j(1-u^2)^{15/2}+j C_{j-1}
+\]
+by differentiation of $t^j(1-t^2)^{15/2}$. Replace
+$z I_j(p,q)/q^{14}$ by $J_j(p,q)$ in \eqref{mom}.
+The second implementation derives the bracket by the divergence
+theorem applied to $y|y|^{2j}/n$ in the removed region.
+The normal components of $y$ at $|y|=R$ and $|y-pe|=R$
+are $-R$ and $(|y|^2+R^2-p^2)/(2R)$, respectively.
+The two cap routines integrate $\sin^{14}$ up to $\arccos u$
+by recurrence and by a finite cosine sum.
+\newpage
+\section{A single smooth test}
+
+Take the first model. Write $\Gamma_v=\sum v_i\Gamma_i$ for a
+constant vector $v$. The ratio in \eqref{project} with \eqref{cone} is
+\begin{equation}\label{gauss}
+   \frac{\rho H D^2}{(v^t A v)\,\rho V(g)},\qquad
+   D=\frac1H\int h(x)\,(g*\Gamma_v)(x)\,dx .
+\end{equation}
+For $v=(-12,2,1,3,2,1,1)^t$ and
+$g(x)=(4s^2-33s+56)e^{-s}$ with $s=|x|^2$,
+we compute this ratio directly.
+
+\paragraph{The numerator.}
+Let $\mu_j=\Gamma_v(|y|^{2j})$ and let $(b)_j$ denote a rising
+factorial. For $x$ with law $h/H$, $|x|^2/2$ has beta law with
+parameters $8,2$, hence $\EE |x|^{2j}=2^j(8)_j/(10)_j$.
+Averaging $|x-y|^{2j}$ over its angle gives
+\[
+  \sum_{l=0}^j \binom jl \frac{(8)_j}{(8)_l(8)_{j-l}}
+          |y|^{2l}|x|^{2j-2l}.
+\]
+Indeed the average is a radial polynomial in $y$. Take the
+$l$-fold Laplacian at zero and use
+$\Delta |y|^{2j}=4j(j+7)|y|^{2j-2}$ to identify the coefficient.
+Thus $D$ is the sum over $0\le j\le N$ of
+\[
+  (-1)^j(4j(j-1)+33j+56)(8)_j
+       \sum_{l=0}^j\frac{\mu_l\, 2^{j-l}}{l!(8)_l (j-l)!(10)_{j-l}}
+\]
+up to error below $10^{-32}$ for $N\ge340$. In fact
+$|x-y|^2\le(2R+\sqrt2)^2<62$. The exponential remainder for
+each of the three monomials is bounded by
+$62^{N-1}/(N-1)!<10^{-70}$ before multiplying by the monomial.
+Use $\|\Gamma_v\|_{\rm TV}<10^{30}$.
+
+\paragraph{The denominator.}
+In \eqref{V}, completing the square gives
+\[
+  (g*g)(x)=(\pi/2)^8 e^{-s/2}
+      \big(178-69s/4+121s^2/16-5s^3/8+s^4/16\big).
+\]
+For example, multiply the two polynomials at $|Z\pm x/2|^2$
+using independent centered normal coordinates of $Z$ of variance
+$1/4$. The moments $\EE |Z|^{2j}Z_1^{2l}$ equal
+$(8)_{j+l}(1/2)_l/(2^{j+l}(8)_l)$. Integrate in the ball part
+of $\eta$ by parts with $s/2$ as variable.
+The interval calculation in \code{gauss.py} yields $158474<D<158475$,
+$297.39<\rho V(g)<297.40$ and a ratio in $(1.06531,1.06532)$.
+\newpage
+\section{Optimizing the Fourier coefficients on intervals}
+
+Keep the first model and use the Fourier transform with phase
+$-2\pi i x\cdot\xi$. For $k=2\pi|\xi|$ put
+\[
+  \Omega_{2b}(t)=\sum_{j=0}^\infty\frac{(-t^2/4)^j}{j!(b)_j},
+   \quad \chi_i(k)=\widehat\Gamma_i(\xi),\quad C_*=\frac{S}{(2\pi)^{16}} .
+\]
+The spherical average of the plane wave at radius $r$ in
+dimension $2b$ is $\Omega_{2b}(kr)$ by even moments of the
+cosine. Thus $\chi_i(k)=\int\Omega_{16}(k|y|)\,d\Gamma_i(y)$ and
+\begin{align*}
+ G(k)&=1+\sum_l m_l\Omega_{16}(ka_l)
+        -\frac{d R^{16}}{16}\Omega_{18}(kR),\\
+ V(g)&=\int G(k)|\widehat g(\xi)|^2\,d\xi,\qquad
+ \widehat h(\xi)=H\Omega_{20}(\sqrt2 k)
+\end{align*}
+by \eqref{V}, Plancherel, and the same beta moments as before.
+
+Take $v=(100,-2,-28,-27,-9,-14,4)^t$. Divide $[1,8]$
+into $m$ equal intervals $I$. If $\widehat g$ is a real
+constant on each and zero elsewhere, the maximum ratio in
+\eqref{gauss} using these Fourier expressions is
+\begin{equation}\label{four}
+  \frac{C_* H}{v^t A v}\sum_I
+   \frac{\left(\int_I k^{15}\Omega_{20}(\sqrt2 k)
+                     v^t\chi(k)\,dk\right)^2}
+        {\int_I k^{15}G(k)\,dk}.
+\end{equation}
+This is weighted Cauchy--Schwarz, attained with constants equal
+to the respective unsquared integrals divided by the denominators.
+Smooth radial transforms supported strictly in the annulus
+approximate this choice in $L^2$. Both expressions are continuous
+there and the denominator stays positive near the chosen function.
+
+\paragraph{Finite calculation.}
+Integrate polynomial products in $k^2$ against $k^{15}\,dk$.
+Using \eqref{mom} and the terms $0\le j<N$ of $\Omega$ with
+$N=180$ and $208$, \code{moment.py} gives
+\[
+ \begin{array}{c|ccc}
+       m & 14&112&224\\ \hline
+ \text{lower bound on \eqref{four}} &1.2570&1.4921&1.4954
+ \end{array}
+\]
+The largest argument is $8\cdot2R=51.2$. The alternating
+remainder is bounded by $25.6^{2N}/(N!)^2<10^{-130}$.
+The exact spherical averages have absolute value at most one.
+Using $\|\eta\|_{\rm TV}<10^7$ and
+$\|\Gamma_v\|_{\rm TV}<10^{31}$ gives error below $10^{-70}$
+in each integral, included before taking the quotient. This
+proves Theorem~\ref{reject}.
+\newpage
+\section{Arbitrary spatial coefficients in the second model}
+
+Now use \code{adjusted.txt}. Since $\int h\le16$ and $0\le h\le1$,
+the vector field $hv$ is integrable and square integrable.
+By Plancherel, $\widehat b_g=\chi\widehat g$. Cauchy--Schwarz
+bounds the left side in \eqref{project} by
+\[
+ V(g)\int\frac{|\widehat{(hv)}(\xi)^t\chi(k)|^2}{G(k)}\,d\xi .
+\]
+For a fixed $k$ expand the square and average over direction.
+Writing $u(x)=v(x)^t\chi(k)$ gives
+\[
+  \iint h(x)h(y) u(x)u(y)\Omega_{16}(k|x-y|)\,dx\,dy
+  \le D_*(k)\int h(x)u(x)^2\,dx
+\]
+whenever $\int h(y)|\Omega_{16}(k|x-y|)|\,dy\le D_*(k)$
+for every $x$. This uses $2|u(x)u(y)|\le u(x)^2+u(y)^2$.
+After radial integration, it therefore suffices to show
+\begin{equation}\label{full}
+  C_*\int_0^\infty k^{15}\frac{D_*(k)}{G(k)}
+             \chi(k)\chi(k)^t\,dk \ \preceq\ 0.83 A .
+\end{equation}
+
+\paragraph{Choice of $D_*$.}
+For $t\ge0$, with $a=2^7\,7!=645120$,
+\begin{equation}\label{omega}
+ |\Omega_{16}(t)|\le\min(1,e^{-t^2/32}+1/40,a t^{-7}).
+\end{equation}
+The last term follows from $\Omega_{16}(t)=a J_7(t)t^{-7}$
+and the integral representation of $J_7$. Put $Y=\Omega_{16}$.
+Its equation $(t^{15}Y')'=-t^{15} Y$ follows by the series.
+On $[0,10]$ the series through $j=37$ is a lower bound with
+strictly positive Bernstein coefficients as a polynomial of
+$t^2/100$, checked by \code{upper.py}. Thus $Y$ decreases there,
+and integrating the equation gives $-Y'(t)\ge tY(t)/16$.
+Thereafter $Y^2+(Y')^2$ decreases, and its value at ten is
+below $1/40^2$, using $Y'=-aJ_8(t)t^{-7}$.
+
+Each decreasing majorant integrates to most its integral over
+the ball about $x$ of volume 16, by filling from the center
+outwards. Its radius exceeds $1.3$, so the average only increases
+if computed at radius $1.3$. This allows
+\[
+ D_*(k)=16\min\left(1,\frac1{40}+
+      \int_0^1 16r^{15} e^{-(1.3kr)^2/32}\,dr,\
+      \frac{16a}{9(1.3k)^7}\right).
+\]
+\newpage
+\section{Certifying the seven-dimensional matrix inequality}
+
+For $k\ge32$ use $|\Omega_{16}(t)|\le a t^{-15/2}$ at $t\ge14$,
+from the Bessel energy argument in \cite[Section 4]{three}.
+For $z\in\R^7$, set
+\[
+  b=\sum_{i,j}\frac{|A_{ij}|}{(a_i a_j)^{15/2}}.
+\]
+We have
+\[
+ |z^t\chi(k)|\le \sqrt{z^t A z}\ a k^{-15/2}
+                  \big(\sqrt b+\sqrt{2dR}\big).
+\]
+In fact the shell part is $z^t A u$ for $u_i=\Omega_{16}(ka_i)$.
+Apply Cauchy--Schwarz for $A$ and bound $u^t A u$ term by term.
+For the exterior apply Cauchy--Schwarz for $\PD$, pairing the
+shell combination with $f(y)=\ind_{[R,2R]}(|y|)\Omega_{16}(k|y|)$.
+Then $\PD(f,f)\le 2d R\,a^2 k^{-15}$ by \eqref{old}.
+Thus the tail of \eqref{full} is bounded by $A$ times
+\[
+ C_* a^2 (\sqrt b+\sqrt{2dR})^2
+       \frac{256a}{9(1.3)^7}\frac{20}{3}\frac{1}{6\cdot32^6}
+    <0.028 .
+\]
+
+\paragraph{Finite part.}
+Bound $D_*/G$ from above on intervals of width $1/M$ in $[0,32]$,
+using $D_*$ at the left endpoint. For $G$ take the larger of
+$3/20$ and a lower bound from its fifth degree Taylor expansion
+at the midpoint, subtracting absolute contributions for all
+nonconstant terms. With $\delta=1/(2M)$ the remainder is at most
+$10^7(R\delta)^6/6!$ by the exponential integral for the transform
+and the support and total variation of $\eta$.
+
+Use the first $N$ terms of each spherical series for $G$ and
+$\chi$. At arguments up to $32\cdot2R$ the tail is bounded in
+first term by $102.4^{2N}/(N!)^2<10^{-125}$. For the Taylor
+coefficients of $G$ multiplied by $\delta^t$, $0\le t\le5$,
+the extra factors on term $j$ are at most $(2j)^5$ for $j\ge N$
+since the midpoint is at least $\delta$. The resulting tails
+decrease geometrically with ratio below $1/2$. Allow $10^{-80}$
+extra in the lower bound. Integrate the approximations for
+$\chi_i\chi_j$ exactly as polynomials with the upper step weight.
+This replacement of the weight works in matrix order before
+approximating $\chi$. Errors below $10^{-32}$ per matrix entry
+suffice by the variation bound $10^{28}$, the weight bound $107$
+and $\int_0^{32} k^{15}\,dk=32^{16}/16$.
+\newpage
+\paragraph{Conclusion.}
+Subtract the resulting matrix bound on $[0,32]$ from $0.8 A$,
+including entrywise error intervals. All successive diagonal
+pivots in ordinary symmetric elimination are positive.
+The following are lower bounds rounded down in \code{upper.py}.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+ \toprule
+ $(N,M,\text{precision in bits})$ & $(412,48,1024)$ & $(448,96,1320)$\\
+ \midrule
+ First pivot  &574 &583\\
+ Second       &438433 &439982\\
+ Third        &21707 &21935\\
+ Fourth       &2129159 &2141537\\
+ Fifth        &272346 &274624\\
+ Sixth        &1682091 &1690958\\
+ Seventh      &122060 &122280\\
+ \bottomrule
+\end{tabular}
+\end{center}
+This proves \eqref{full}, including the tail. It proves part 2
+of Theorem~\ref{accept} since every finite list of radial counts
+in the inner region consists of linear combinations of the seven
+counts. Test coefficients need only be measurable with the stated
+integrability. Neither the Fourier argument nor the reduction to
+seven counts uses continuity of those coefficients.
+
+\section{Scope and reproduction}
+
+Both models fail a separate configuration test. For a pair at
+distance $2.52$ the first model asks for more than $66.26$
+common contacts on average by \cite{minor}. The second multiplies
+this number by
+\[
+  \frac{10^{10}-24023472}{10^{10}-35739758}>1
+\]
+since the only altered parameter in this count is $W(2,2,2.52)$.
+The pair support restricts mutual distances among these contacts
+to $2,2.52,2.56,2.88,2.92$, since the diameter of the intersection
+of the two contact spheres is below $3.12$. Under this restriction
+the upper bound is $52$ by \cite{minor}.
+
+Run \code{python replay.py --earlier} in \code{probe/} with Python
+3.10 or later, NumPy and python-flint. Keep the neighboring
+\code{cyclic/}, \code{minor/} and \code{allradii/} directories.
+The earlier scripts check both sets of data in temporary
+directories. Discovery and fitting play no role in the proof.
+All calculations are research checks awaiting independent review.
+
+\begin{thebibliography}{CDLS}\raggedright
+\bibitem[CDLS]{CDLS}
+H. Cohn, D. de Laat and A. Salmon, \emph{Three-point bounds for
+sphere packing}, \arx{2206.15373}.
+\bibitem[T]{three}
+\emph{A uniform gap for the three-point sphere packing bound in
+dimension sixteen}, accompanying draft, \code{cyclic/triples.pdf}.
+\bibitem[M]{minor}
+\emph{A determinant test for common contacts}, accompanying draft,
+\code{minor/minor.pdf}.
+\end{thebibliography}
+\end{document}

@@ -2,13 +2,15 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 09:26 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 09:52 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
 
-**Global matching.** [The signed function](defect/cardinal/plan.md) may let us use a packing as a collection of demands on a full reference in an arbitrary orientation. First test two copies. Can the negative part be replaced by local paths? A single negative entry between two simultaneously absent sites is a problem, even though no adverse sign occurs at a conflicting pair.
+**Local oscillations.** The [signed function](defect/cardinal/cardinal.pdf) is now rigorous. Any excessive density forces extensive peaks with nearby dips. How much negative cross energy can the dips pay for? A useful estimate would survive arbitrary small translations and rotations of dense regions. It should charge the total imbalance, since the oscillations by themselves are easily produced by missing sites.
+
+**Global matching.** [Hall's condition](defect/cardinal/plan.md) treats a packing as a collection of demands on a full reference in an arbitrary orientation. First test two copies. Can the negative part be replaced by local paths? A single negative entry between two simultaneously absent sites is a problem, even though no adverse sign occurs at a conflicting pair.
 
 **Charging for failures.** The [first-shell paper](localcell/first/README.md) removes the second shell assumption at marked sites in a global estimate. The [matrix approach](defect/color/block/README.md) gives volume 0.8 per other site, or four per other site given one marked subset with even squared distances. Try to recognize more sites or improve the loss by charging an interface. The mixed kernel uses simple zeros where earlier approaches needed double zeros. This permits charging something to every extra site, including far from the marked ones. The deficit in a whole unmarked region remains a fundamental obstacle.
 

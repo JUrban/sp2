@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A range of optimal finite sphere packings for the second moment},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad FINITE CONFIGURATIONS}
+\fancyhead[R]{\small\sffamily\color{ink}OPTIMAL CLUSTERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\cell}{\mathrm{H}}
+\newcommand{\row}{\mathrm{C}}
+\newcommand{\clu}[2]{\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/angular/cluster/#1}{#2}}
+\begin{document}
+\noindent{\color{leaf}\sffamily\small FINITE PACKINGS\quad / \quad RESEARCH DRAFT}
+\par\medskip
+\noindent{\color{ink}\sffamily\LARGE\bfseries A range of optimal finite sphere packings\\[3pt]
+for the second moment\par}
+\bigskip
+
+Consider $m$ points $x_i$ in dimension $d$ with $|x_i-x_j|\ge\sqrt2$ for distinct indices. Translate their centroid to zero and put $M=\sum_i |x_i|^2$. No restriction is imposed on the individual radii.
+
+\begin{theorem}\label{th:main}
+Suppose
+\[
+ \frac{4d}3<m\le 2d,\qquad m\ge d+5.
+\]
+Write $p=m-d$, $r=2d-m$, so that $m=2p+r$. Then
+\[
+ \boxed{\quad M\ \ge\ m-\frac{r}{m}.\quad}
+\]
+Equality holds exactly for the following configuration, up to isometry. Take opposite pairs on $p$ axes and one point on each of the $r$ remaining axes from the regular cross-polytope $\{\pm e_i:1\le i\le d\}$. Recenter the result.
+\end{theorem}
+
+\paragraph{Unit balls in dimension sixteen.}
+For each $m=22,\ldots,32$ the least sum of squared distances to the centroid at separation two is $2m-2(32-m)/m$. For example with $22$ balls the minimum is $44-10/11$. The result concerns a finite packing problem. It leaves the optimal density of infinite packings open.
+
+\paragraph{Background.}
+Compare the three-dimensional cluster problem of \href{https://doi.org/10.1007/BF02570704}{Sloane, Hardin, Duff and Conway}, and \href{https://codes.se/packings/}{Erik Agrell's database} for the normalized second moment $M/(2m)$. For instance the theorem proves the optimality of the values shown, to the tabulated precision, for \href{https://codes.se/packings/8.htm}{thirteen through sixteen points in dimension eight}. The configurations are elementary. We make no priority claim. An \href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/angular/cap/heights.pdf}{earlier argument} proves the cases $m=d+2,2d$ for $d\ge3$ by two different formulas.
+
+\paragraph{How to check the proof.}
+A matching lemma rounds an arbitrary orthogonal projection. It uses \href{https://www.epfl.ch/labs/disopt/wp-content/uploads/2018/09/matching_polytope.pdf}{Edmonds' matching polytope theorem}. A rank condition then requires a trace equality, and a convexity argument reduces the contradiction to signs for $3$ by $3$ matrices. Only polynomial arithmetic in one variable remains. Run
+\code{python3 -ISB check.py} on \clu{check.py}{the elementary checker}. Section~\ref{sec:checks} gives an alternative implementation and the details of the tests. The proof and both implementations await independent review.
+
+\newpage
+\section{Edge weights and a quantitative statement}
+Define a symmetric matrix $B$ of order $m$ by
+\[
+ B_{ii}=0,\qquad B_{ij}=|x_i-x_j|^2/2-1\quad (i\ne j).
+\]
+Its entries are nonnegative. Let $s=\sum_{i<j}B_{ij}$, using unordered pairs throughout. Then
+\begin{equation}\label{eq:m}
+ 2s=m(M-m+1),\qquad M=m-r/m+2(s-p)/m.
+\end{equation}
+The proposed configuration has $B$ equal to the adjacency matrix of a matching of size $p$, meaning $p$ disjoint pairs, with $r$ vertices left over. Conversely that matrix determines the centered configuration up to an orthogonal transformation, since the distances determine the centered Gram matrix.
+
+\begin{theorem}\label{th:stab}
+In the range of Theorem~\ref{th:main}, set
+\[
+ \epsilon=\max(0,s-p),\qquad \epsilon_0=1/(10(4p-1)).
+\]
+If $\epsilon\le\epsilon_0$, there is a matching of $p$ pairs with adjacency matrix $B_*$ such that
+\begin{equation}\label{eq:stability}
+ \sum_{i<j}|B_{ij}-(B_*)_{ij}|\le34p\epsilon .
+\end{equation}
+\end{theorem}
+
+This implies Theorem~\ref{th:main}, since $s\le p$ would give $B=B_*$ and $s=p$. It also controls configurations close to equality by their actual distance errors. For comparison, a bound with $s\ge p$ would fail without a restriction on the parameters. At $m=d+2$ one may use two regular simplices sharing a facet, obtaining $s=m/(m-2)<2$ when $d>2$.
+
+\paragraph{The rank condition.}
+Let $\ones$ denote the vector of all ones. The restriction as a quadratic form
+\[
+  U=(I-B)|_{\ones^\perp}
+\]
+is positive semidefinite of rank at most $d$. In fact it is the Gram form of the $x_i$ on that subspace, by expanding the distances. Choose an orthogonal projection $Q$ of rank $p$ onto a subspace of the linear dependencies of the $x_i$, containing $\ones$. This is possible even if the span has dimension below $d$. Write $P=Q-\ones\ones^T/m$. Then $PBP=P$, and
+\begin{equation}\label{eq:loss}
+ \sum_{i<j}B_{ij}(1-2Q_{ij})
+   =s-\Tr(QB)= (1-2/m)s-(p-1).
+\end{equation}
+The left side is nonnegative, since $Q_{ij}\le 1/2$ for $i\ne j$.
+
+\newpage
+\section{Rounding an orthogonal projection}
+\begin{lemma}\label{lem:matching}
+For any orthogonal projection $Q$ of rank $p$ on $\R^m$, the edge weights
+$f_{ij}=(4Q_{ij}-1)_+$, $i<j$, are a convex combination of matchings of size at most $p$.
+\end{lemma}
+
+\begin{proof}
+Put $q=Q_{ii}$. Then $\sum_{j\ne i}Q_{ij}^2=q(1-q)\le1/4$. Thus $Q_{ij}\le1/2$ and $f_{ij}\le4Q_{ij}^2$, so the incident sum is at most one. For any collection of $k$ positive incident entries their sum is at most
+\[
+ 4\sqrt{kq(1-q)}-k\le2\sqrt k-k .
+\]
+
+\paragraph{Odd sets.}
+On an odd set of $h$ vertices the sum on internal edges is at most $(h-1)/2$. For a singleton this is clear. If a vertex has at most one positive neighbor inside the set, remove the vertex and that neighbor (any other vertex if none). The loss is at most one, so apply induction. Otherwise each incident sum inside the set is at most $2\sqrt2-2<5/6$. This suffices at $h\ge7$. At $h=5$ it suffices if any degree is at least three, by using $2\sqrt3-3$ there. The cases left are a triangle and a five-cycle. For their adjacency matrix $A$, extended by zeros, the desired sum equals $2\Tr(QA)-h$. The trace is at most the sum of the positive eigenvalues, respectively $2$ and $1+\sqrt5$, which suffices.
+
+\paragraph{Size.}
+We show $\sum_{i<j}f_{ij}\le\Tr Q=p$. For an isolated edge of the support graph, $f_{ij}\le 2Q_{ij}\le Q_{ii}+Q_{jj}$. For a vertex of degree $k\ge2$ its incident sum is at most $2q$, since $(k+2q)^2\ge16kq(1-q)$ by the discriminant. Charge each edge between two such vertices equally to its endpoints. For an edge to a leaf $j$, pay up to $Q_{jj}$ from the leaf, charging the rest to $i$. If $q\le1/2$ this charges at most half the edge to $i$ because
+\[
+ Q_{jj}\ge Q_{ij}^2/q\ge f_{ij}/(4q).
+\]
+If $q>1/2$, the total charged to $i$ is at most $1-1/(4q)\le q$ by the vertex bound of one. This proves the size inequality.
+
+\paragraph{Convex hull.}
+By Edmonds' theorem the vertex and odd set inequalities suffice for membership in the matching polytope. Cutting it by the upper bound $p$ on total mass preserves integrality. Any new vertex would have to cut an edge. Adjacent matchings differ in size by at most one, since otherwise their symmetric difference contains at least two alternating paths. Swapping one component gives another pair of matchings with the same midpoint. A segment that is an edge cannot have this property. Thus no new vertex arises at integer $p$.
+\end{proof}
+\newpage
+\section{Matching the large distances}
+Use \Lem{lem:matching} on $Q$ from Section~1, and pad every matching to size $p$ using $m\ge2p$. By averaging, some such matching leaves total weight
+\begin{equation}\label{eq:L}
+ L\le \sum_{i<j} B_{ij}(1-f_{ij})
+ \le 2\sum_{i<j}B_{ij}(1-2Q_{ij})\le2r/m+2\epsilon .
+\end{equation}
+Write $b_i$ for the weight on the $i$th matched pair, $1\le i\le p$. Call every unmatched edge a residual edge and put $g=(p-s)_+$. The bounds in \eqref{eq:loss} and \eqref{eq:L}, together with $r\le 2p-1$ and $\epsilon\le\epsilon_0$, imply
+\[
+ 0\le L\le\bar L=1-\frac4{5(4p-1)},\qquad
+ 0\le g\le \frac r{m-2}\le\bar g=\frac{2p-1}{4p-3}.
+\]
+It will be helpful to distribute the excess $\epsilon$ equally. Define
+\[
+ \delta_i=1-b_i+\epsilon/p,\qquad D=\sum_i\delta_i=L+g.
+\]
+Let $\lambda$ be the total weight of edges joining two different matched pairs and let $\ell_i$ be the weight of such edges incident to the $i$th pair. Thus $\sum_i\ell_i=2\lambda$ and $0\le\lambda\le L$.
+
+\paragraph{Splitting the space.}
+Decompose $\ones^\perp=\CT\oplus\Prj$ orthogonally. A vector of $\CT$ has entries $y_i/\sqrt2$ on the $i$th pair and zero on singletons, where $y\in\R^p$ has sum zero. This parametrization is isometric. Write $y(k)$ for $y_i$ when vertex $k$ lies in pair $i$, and zero otherwise. A vector $h$ in $\Prj$ has entries $\xi+v_i,\xi-v_i$ on pair $i$ and $z_l$ on singleton $l$. The single relation is $2p\xi+\sum_l z_l=0$, so $\dim\Prj=p+r=d$.
+
+\paragraph{The first block.}
+On $\CT$, add $(\epsilon/p)I$ to the restriction of $U$. The resulting positive semidefinite form is
+\[
+ F(y)=\sum_i\delta_i y_i^2-\sum_{\{k,l\}\ {\rm residual}}B_{kl}y(k)y(l).
+\]
+Write $J$ for a matrix of ones and $R=I-J/p$ on $\R^p$. Direct evaluation gives
+\[
+ \Tr F=A/p,\qquad A=(p-1)D+\lambda,\qquad
+ pF(Re_i)=(p-2)\delta_i+(D-\lambda)/p+\ell_i .
+\]
+Indeed $\sum_i (Re_i)(Re_i)^T=R$, so the trace on the centered space is the sum of these evaluations before multiplying by $p$.
+
+\newpage
+\section{A trace inequality}
+If $A=0$, then $D=L=g=\lambda=0$ and all $F(Re_i)=0$, giving $\delta_i=0$. The trace of the actual first block is $-(p-1)\epsilon/p$ so $\epsilon=0$ and the theorem follows. Hence assume $A>0$. By positivity,
+$F(Re_i)\le |Re_i|^2\Tr F$. Thus the deficits satisfy
+\begin{equation}\label{eq:omega}
+ (p-2)\delta_i=A\omega_i-\frac{D-\lambda}p-\ell_i,\quad
+ 0\le\omega_i\le1-1/p,\quad\sum_i\omega_i=1.
+\end{equation}
+
+The mixed block and the block on $\Prj$ of $U$ are
+\begin{align*}
+ \sqrt2 K(y,h)&=2\xi\sum_i\delta_i y_i
+ -\sum_{\{k,l\}\ {\rm residual}}B_{kl}\big(y(k)h_l+y(l)h_k\big),\\
+ H(h)&=2(D-\epsilon)\xi^2+2\sum_i(1+b_i)v_i^2
+       +\sum_l z_l^2-2\sum_{\{k,l\}\ {\rm residual}}B_{kl}h_k h_l.
+\end{align*}
+Here $h_k$ denotes the entry at vertex $k$. As $b_i\ge0$, we have $2(1+b_i)\ge3-\delta_i$. A lower bound for $H$ is therefore
+\[
+ H_-(h)=2(D-\epsilon_0)\xi^2+\sum_i(3-\delta_i)v_i^2
+       +\sum_l z_l^2-2\sum_{\{k,l\}\ {\rm residual}}B_{kl}h_k h_l.
+\]
+\begin{lemma}\label{lem:trace}
+Under the bounds $0\le L\le\bar L$, $0\le g\le\bar g$ and \eqref{eq:omega}, for any nonnegative distribution of residual weights of total $L$, we have
+\[
+ H_-\succ0,\qquad
+ \Tr(KH_-^{-1}K^T)\le\left(1-\frac1{10p}\right)\frac A p .
+\]
+The trace uses orthonormal coordinates on $\CT$. Any basis works on $\Prj$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{th:stab} assuming the lemma]
+Now $H$ is positive definite of order $d$. Since the rank of $U$ is at most $d$, the Schur complement of $H$ must be zero. Thus
+\[
+ \frac A p-\frac{p-1}p\epsilon=\Tr(KH^{-1}K^T)
+ \le \Tr(KH_-^{-1}K^T)\le\frac A p-\frac{A}{10p^2}.
+\]
+As $A\ge(p-1)D$ this gives $D\le10p\epsilon$. By \eqref{eq:omega},
+$\sum|\delta_i|\le (pD+2\lambda)/(p-2)\le7D/3$. Hence the error in \eqref{eq:stability} is at most $L+7D/3+\epsilon\le34p\epsilon$.
+\end{proof}
+\newpage
+\section{Reducing the trace test to three variables}
+\paragraph{Convexity.}
+The condition of \Lem{lem:trace} is convex in $(H_-,K,A)$. Indeed for an orthonormal basis of the centered $y$-space its left trace is the sum over basis elements of
+\[
+  \sup_{h\in\Prj}\{2K(y,h)-H_-(h)\}.
+\]
+Write the residual weights as $L$ times a probability vector. All of $H_-,K,A$ are affine in each of $L,g$, that probability vector and $\omega$ separately, by \eqref{eq:omega}. Thus it suffices to check their values at combinations of vertices of the four parameter sets, even if the combination need not arise from an actual packing. At a vertex of the set of $\omega$, at most one coordinate can be strictly between the two bounds. So $\omega$ has entries $(p-1)/p,1/p$ at two distinct indices and vanishes elsewhere.
+
+If $L=g=0$ we have $\delta_i=0$, $K=0$ and $H_-\succ0$ by $\sum z_l^2\ge 4p^2\xi^2/r$ for $r>0$, with $\xi=0$ for $r=0$. Otherwise take $L=0$ or $\bar L$ and $g=0$ or $\bar g$, with all residual weight on a single edge.
+
+\paragraph{Padding and eliminating variables.}
+Let $j$ be the number of endpoints on matched pairs. Order the endpoints so these are the first $j$ and label the pairs involved $1,\ldots,j$. For $L=0$ use two dummy singleton endpoints and $j=0$. Choose signs so the endpoint on a pair has entry $\xi+v_i$. We may enlarge the number of singletons to $r_0=2p-1$ by padding vectors with zeros, using two of the available singletons in the dummy case. The mean condition is preserved, and enlargement can only increase the suprema. Positivity on the enlarged space implies positivity on the original one.
+
+The other contrasts $v_i$ are absent from $K$ and give separate positive squares in $H_-$, since \eqref{eq:omega} gives
+\[
+ \delta_i\le \frac{(p-1)(1+9/17)+1}{p-2}<3\qquad (p\ge5).
+\]
+For a fixed sum the unused singleton entries minimize their sum of squares when equal. Differences from their mean again contribute separate positive squares. Thus only three variables are needed. Write $a=(\xi,c_1,c_2)^T$, where $c_i=v_i$ for $i\le j$ and $c_i$ is the singleton entry at endpoint $i$ otherwise. Put $E_i=c_i+\xi\mathbf1_{\{i\le j\}}$.
+
+\newpage
+\section{The remaining polynomial comparisons}\label{sec:checks}
+Define $H_3$ and $N$ by
+\begin{align*}
+ a^TH_3a&=2(D-\epsilon_0)\xi^2+\sum_{i\le j}(3-\delta_i)c_i^2
+       +\sum_{j<i\le2}c_i^2
+       +\frac{(2p\xi+\sum_{j<i\le2}c_i)^2}{n}-2LE_1E_2,\\
+ Na&=2\xi\delta-L\sum_{i\le j} E_{3-i}e_i,\qquad n=2p-3+j .
+\end{align*}
+These give the reduced forms $H_-$ and $\sqrt2 K(y,h)=y^TNa$. Here $\lambda=L$ if $j=2$ and zero otherwise, with $\ell_i=\lambda$ at $i=1,2$ and zero elsewhere. With $C=N^T(pI-J)N$ the trace is $\Tr(H_3^{-1}C)/(2p)$. It suffices to show positivity of the three leading principal minors of $H_3$ and of
+\begin{equation}\label{eq:margin}
+ 2(10p-1)A\det H_3-10p\Tr\big(\operatorname{adj}(H_3) C\big).
+\end{equation}
+We check this strict version at every remaining vertex.
+
+\paragraph{Elementary check.}
+Set $S=10p(p-2)(4p-1)(4p-3)$ and $T=2nS$. Run \clu{check.py}{\code{check.py}}. It replaces $(H_3,N,A)$ by $(TH_3,TN,TA)$, clearing all denominators. When $L>0$, choose the two distinguished indices of $\omega$ in order among the first $j+2$ pairs, covering all cases by relabeling. Both choices of $g$ are used. With one case for $L=0$ there are $1+2(2+6+12)=41$ tests.
+
+The scaled entries of $H_3,N,A$ are polynomials of degrees at most $6,5,6$ in $p$, respectively, by the displayed formulas. The scaled $C$ has degree at most $12$ since all but the first four rows of $N$ coincide and can be counted with multiplicity $p-4$. Hence even for \eqref{eq:margin} the degree is at most $25$. For each of the four signs expand the polynomial in $x=p-5$ by forward differences at $x=0,\ldots,25$, checking also $x=26,27$. Its constant coefficient is positive and all others nonnegative. This proves \Lem{lem:trace} and completes the proof.
+
+\paragraph{Second implementation.}
+Run \clu{cross.py}{\code{cross.py}} with \code{python-flint}. It works directly with integer polynomials in the coordinates $(\xi,E_1,E_2)$, using pairwise row differences for $C$. Its margin is \eqref{eq:margin} multiplied by $S^4n^3/p$. The two implementations also agree after rescaling in \clu{compare.py}{\code{compare.py}}, which makes $328$ exact comparisons.
+\end{document}

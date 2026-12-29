@@ -1,0 +1,24 @@
+--- a/weightcap.py
++++ b/shell.py
+@@ -195,6 +195,12 @@
+         V, D, R = self.dom(Y)
+         sc = np.maximum(1, np.max(abs(R), axis=1)) ** -0.5
+         single = self.gamma*expr.row(self.T,Y) + V @ self.aux + D @ self.G + R @ self.z
++        self.ampl=cp.Variable(nonneg=True)
++        if self.slope<0:
++            pen=np.maximum(0,(self.u+self.b*self.T*Y))
++        else:
++            pen=np.maximum(0.,1.-self.T*Y/self.width)**self.slope
++        single-=self.ampl*pen
+         for cap in self.caps:
+             single += cap.single(Y) @ vec(cap.C)
+             cons.append(cap.mat >> eig * np.eye(cap.mat.shape[0]))
+@@ -207,7 +213,7 @@
+                 else 0.0
+             )
+             cons.append(self.block(x, i) * 100 <= -float(os.getenv("TE", "2e-5")) - guard)
+-        prob = cp.Problem(cp.Minimize(cp.sum(self.z) + self.G0 / (2 * N)), cons)
++        prob = cp.Problem(cp.Minimize(cp.sum(self.z) + self.G0 / (2 * N)+self.ampl*self.u/N), cons)
+         sol = prob.solve(
+             solver="CVXOPT",
+             kktsolver=blkcvx.setup,

@@ -1,0 +1,797 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Short edges and the cost of deleting centers},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SHORT EDGES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\even}{\mathcal E}
+\newcommand{\odd}{\mathcal O}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ex}{\varepsilon}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\cost}{\Phi_R}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\Large\bfseries\color{ink}Short edges and the cost of deleting centers\par}
+\medskip
+{\sffamily\color{leaf}Combining distinct pieces of a packing in dimension sixteen\par}
+\bigskip
+
+Use unit balls. All distances in the tests below are \emph{squared}.
+A set of centers can be divided into pieces with different geometry.
+We give sufficient conditions for the sharp upper bound even when
+the pieces fit no common lattice. Low counts of short edges provide
+an alternative to structural assumptions. The two conditions can
+also be combined locally, using a separate choice on each large ball.
+
+\section{Five tests}
+
+Fix one row of the table. Use the same row throughout.
+For squared distance $n\ge4$ give an edge the weight
+\[
+  \boxed{\quad\cost(n)=e^{-3(n-4)/2}\,\frac{(R-n)_+}{R-4}.\quad}
+\]
+Thus a contact has weight one. An edge of positive weight is called short.
+Weights on sets count \emph{ordered} pairs of distinct centers.
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$R$ & $N$ & $\alpha$ & Colors allowed & Example of an admissible piece\\
+\midrule
+$5.125$ & $3000$ & $0$   & $1$ & Even squared distances\\
+$5.3$   & $3300$ & $1/2$ & $2$ & Subset of an integral lattice\\
+$5.6$   & $3800$ & $1$   & Any & Interval rule below\\
+$6$     & $4220$ & $1$   & Any & Interval rule below\\
+$6.125$ & $4320$ & $1$   & Any & Interval rule below\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \textbf{interval rule} on a piece assigns at most the indicated
+number of colors. Within one color squared distances must belong to
+$\even=\bigcup_{m\ge1}[4m,4m+2]$. Between colors they must belong
+to $\odd=\bigcup_{m\ge1}[4m+1,4m+3]$. A piece admitting this rule
+is admissible. For points of an integral lattice one can use the parity
+of squared norm. Pieces can be oriented and translated independently.
+
+\begin{theorem}\label{simple}
+Take the components of the graph of short edges in a packing $Y$.
+If every component is admissible, the upper number density is at
+most $1/16$, and the upper packing density is at most
+$\pi^8/(16\cdot8!)$. In particular, arbitrary subsets of rotated and
+translated copies of Barnes--Wall suffice with squared separation
+$5.125$ between pieces.
+\end{theorem}
+
+The bound is attained by Barnes--Wall. For comparison, a previous
+test for pieces of this lattice used squared separation $6.8$
+\cite{pieces}. There is no upper bound here on the number, size,
+or diameters of the pieces. The proof uses a different Fourier
+function for the interactions between pieces. We certify its
+inequalities on continuous domains.
+\newpage
+\subsection{Deletion and a finite obstruction}
+
+For finite $P$ put
+\[
+    e(P)=\sum_{p,q\in P,\ p\ne q}\cost(|p-q|^2)-N|P|.
+\]
+Say a nonempty finite set $P$ passes the \emph{count threshold}
+if $e(P)>e(U)$ for \emph{every} proper subset $U\subset P$.
+In particular its average weighted degree exceeds $N$.
+Every vertex has weighted degree greater than $N/2$, by deleting
+just that vertex.
+
+\begin{theorem}\label{peel}
+The same sharp upper bound holds if every finite connected subset
+of $Y$ passing the count threshold is admissible. It also holds if
+each finite subset can be partitioned into admissible pieces and
+a set $D$ of deleted centers, with
+\begin{equation}\label{budget}
+ \sum_{\text{ordered pairs outside the individual pieces}}
+    \cost(|p-q|^2)\ \le\ N |D|.
+\end{equation}
+This sum includes every distinct pair meeting $D$.
+\end{theorem}
+
+Thus one can remove sites of weighted degree at most $N/2$,
+one at a time, or delete entire groups whose incident weight
+fits the same budget. One need only recognize the components
+left over. Alternatively it suffices to check a single average
+per large window without deleting points individually.
+For example, with $R=6$ put the whole window in $D$.
+In the absence of distances squared strictly between four and six,
+an average of at most 4220 contacts suffices. For arbitrary distances
+the indicated weighted count applies instead. The last row uses 4320
+but charges a positive price for squared distance six.
+
+\begin{theorem}\label{loc}
+There are $T<\infty$ and $\ex>0$ depending only on the row such that
+the following local test suffices. On each ball of radius $T$,
+inspect only the centers in that ball. Every finite connected subset
+passing the count threshold must satisfy the interval rule with
+tolerance $\ex$, meaning distance at most $\ex$ from the prescribed
+set of squared distances. Choices in different balls are independent.
+The sharp density bound follows with a stability term
+\eqref{localbd} below. At periodic equality the packing is one of
+the references of \cite{mod}.
+\end{theorem}
+
+These two constants are existential. The global deletion theorem
+uses only explicit tests. Neither result proves general optimality.
+For a denser packing, the last two rows force connected finite sets
+with many short edges and with a definite failure of the interval
+rule somewhere inside. We do not know how to exclude such sets.
+
+\section{The cost of cross interactions}\label{combine}
+
+Use the Fourier kernel $e^{-2\pi i x\cdot\xi}$. Write $F=f/(8\pi)$,
+$K=k/(8\pi)$ and $G=g/(8\pi)$, $H=h/(8\pi)$ for the modular pairs
+of \cite{color}. In this paper a radial function can take a
+vector or a radius as argument. We have
+\[
+ \widehat F=G,\quad \widehat K=H,\quad
+ F(0)=1/16,\quad G(0)=H(0)=1,\quad 0\le H\le G .
+\]
+The sign of $F(\sqrt n)$ for $n>2$ is that of $-\sin(\pi n/2)$,
+and that of $K(\sqrt n)$ for $n>3$ is that of $\cos(\pi n/2)$.
+In particular $F$ is nonpositive on the first set of squared
+distances and $K$ on the second. Put
+\[
+       A=(1-\alpha)F+\alpha K .
+\]
+\newpage
+\begin{lemma}\label{weights}
+For each row there is a real radial Schwartz function $z$ with
+$Z=\widehat z$ and
+\begin{align}
+ Z(0)&=1,\qquad 0\le Z\le \widehat A,\qquad b_0=1/16-z(0)>0,
+       \label{sbound}\\
+ z(\sqrt n)&<\frac{b_0}N\,\cost(n)\qquad(n\ge4).\label{xbound}
+\end{align}
+At $s=|\xi|^2>0$ both $Z$ and $\widehat A-Z$ are positive
+apart from double zeros at the integers $s\ge2$.
+The difference $\widehat A-Z$ has a simple zero at $s=0$.
+\end{lemma}
+We give the construction and directed checks in
+Sections~\ref{construction}--\ref{proofcheck}.
+
+For any admissible piece $U$ choose unit marks $v_p$. For one color
+use the same vector everywhere, for two colors use two opposite
+vectors, and for unrestricted colors use orthogonal vectors for
+distinct colors. Then
+\[
+   A(p-q)+(F-A)(p-q)\ip{v_p}{v_q}
+\]
+is $F$ within a color and $K$ between colors, for the respective
+rows. Its diagonal is $1/16$. As $\widehat A-Z$ and
+$\widehat F-\widehat A$ are nonnegative, summing over the piece
+gives
+\begin{equation}\label{inside}
+ \sum_{p,q\in U}z(p-q)
+ \ \le\ \sum_{p,q\in U}
+    \left(A(p-q)+(F-A)(p-q)\ip{v_p}{v_q}\right)
+ \ \le\ |U|/16 .
+\end{equation}
+Here and below such unweighted finite sums require $U$ finite.
+The first inequality follows by integrating squared absolute
+Fourier sums, with the squared norm of the vector sum for the
+marked term.
+
+For a finite set $P$ as in \eqref{budget}, use \eqref{inside} on
+each piece separately, add $|D|z(0)$ and apply \eqref{xbound} on
+the remaining ordered pairs. We get
+\begin{equation}\label{zsum}
+       \sum_{p,q\in P}z(p-q)\le |P|/16 .
+\end{equation}
+For Theorem~\ref{simple}, restrict the components to $P$ and take
+$D=\varnothing$. For the first assertion of Theorem~\ref{peel}, take
+a subset $S\subset P$ maximizing $e(S)$, of smallest possible
+cardinality among maximizers. Each component of $S$ passes the
+threshold, by additivity on components. Take them as the pieces
+and $D=P\setminus S$. Then \eqref{budget} is $e(P)\le e(S)$.
+
+For clarity, \eqref{zsum} on all finite subsets gives the assertion
+even for the upper density defined using a supremum over ball centers
+before taking the limit superior. Take a smooth real even frequency
+cutoff $a$ with $a(0)=1$, compactly supported near zero, such that
+$a^2\le Z$. This is possible by taking $\sqrt Z$ times a smooth
+cutoff there. Put $P=Y\cap B_L(y)$, $L\ge1$, and $\lambda$ the sum
+of its point masses. The integral of $\check a*\lambda$ over that
+ball is $|P|+O(L^{15})$. Indeed the error from a point at depth $j$
+is $O((1+j)^{-2})$ by rapid decay, and each unit layer contains
+$O(L^{15})$ points. Cauchy--Schwarz and Plancherel give
+\[
+  |P|\le \sqrt{\vol(B_L)\sum_{p,q\in P}z(p-q)}+O(L^{15}).
+\]
+This proves the asserted density bounds, including if
+\eqref{budget} holds on large ball windows up to $o(\vol(B_L))$
+uniformly. This last assertion follows by adding the corresponding
+error to \eqref{zsum}.
+\newpage
+\section{The five functions}\label{construction}
+
+Use $s=|\xi|^2$, $n=|x|^2$, $a=8/5$, $\gamma=1/4$. The file
+\code{data.json} contains the row parameters $1000R,2\alpha,N$
+and twelve signed integers. Divide those integers by $10^{13}$ to
+obtain $c_1,c_2,c_3,B,p_1,\ldots,p_8$ in order. Set
+\[
+  (t_1,\ldots,t_8)=(0.9,1,1.15,1.32,1.7,2,2.5,3.8).
+\]
+With $q(s)=s^2(s-1)^2$, define
+\begin{align}
+  Z(\sqrt s)&=\left(\frac{\sinc s}{s-1}\right)^2 D(s),
+      \qquad \sinc s=\frac{\sin(\pi s)}{\pi s},\label{Z}\\
+ D(s)&=e^{-\pi as}\left((1+c_1s)(s-1)^2+
+         \big(c_2+c_3(s-1)\big)s^2-\frac{4\pi B q(s)}{s+\gamma}\right)
+              \nonumber\\
+ &\hspace{12mm}+4\pi^2 q(s)\sum_j p_j e^{-\pi t_js}.\label{D}
+\end{align}
+Fill removable singularities by continuity. In particular $Z(0)=1$.
+This is Schwartz, as is its inverse transform $z$.
+
+\subsection{The inverse transform}
+
+Write $J_n(v)=v^{-8}e^{-\pi n/v}$ for $\Re v>0$.
+This is the inverse Fourier transform of $e^{-\pi vs}$.
+Set
+\[
+  \varphi(v)=\frac14\left(v+\frac{c_1}{\pi}
+          +\left(c_2v+\frac{c_3}\pi\right)e^{\pi v}\right)
+          -B e^{-\pi v/4}.
+\]
+The physical formula is
+\begin{align}
+ z(\sqrt n)
+ &=2\Re \int_{a}^{a+2i}\!\!\!\varphi(v-2i-a) J_n(v)\,dv
+    -2B\int_a^\infty e^{-\pi(t-a)/4}J_n(t)\,dt
+       \nonumber\\
+ &\quad +2\sum_j p_j\left(J_n(t_j)-\Re J_n(t_j-2i)\right).
+ \label{space}
+\end{align}
+Indeed, for $s>1$ the part of $Z$ without the $p_j$ equals
+\[
+   4\sin^2(\pi s)\int_a^\infty \varphi(t-a)e^{-\pi st}\,dt .
+\]
+Expand the sine factor as $2-e^{2\pi i s}-e^{-2\pi i s}$ and
+move the two shifted rays back to the real axis. Only the last
+term of $\varphi$ has a nonzero second difference with step $2i$.
+The resulting vertical intervals and the remaining ray give the
+first line of \eqref{space}, initially with $e^{-\pi sv}$ in place
+of $J_n(v)$. The identity in frequency space extends analytically
+to $s>0$ and continuously to zero. Now transform the convergent
+expressions, using absolute integrability of the Gaussians with
+these weights. The last line follows directly from the same
+sine expansion. The negative ray integral is useful at infinity.
+
+\subsection{A lower bound for the spectral cap}
+
+We need only an elementary exponential polynomial minorant.
+With $\psi_-,\psi_+$ as in \cite[Sections 3--4]{color}, put
+$\Psi(t)=(1-\alpha)\psi_-(it)+\alpha\psi_+(it)$. Thus for $s>1$
+\[
+   \widehat A(\sqrt s)
+   =\left(\frac{\sinc s}{s-1}\right)^2
+            \frac\pi2 q(s)\int_0^\infty \Psi(t)e^{-\pi st}\,dt.
+\]
+We give details to ensure a valid comparison also for $0<s<1$.
+Write $r=e^{-\pi t}$, $L=\log 16$, $T=\pi t-L$,
+$A_2=\theta_2^4$, $A_3=\theta_3^4$, $A_4=\theta_4^4$ evaluated
+at $it$. Use $u=A_4/A_3$, $\tau=-\log(1-u)$, $d=A_2/A_4$,
+$M=A_2 A_3 A_4$. By the Jacobi products, $M<16r$,
+$0<u<1$, $d\ge16r$ and
+\[
+ \tau-T=8\sum_{j\ge1}\log\frac{1+r^{2j-1}}{1+r^{2j}} .
+\]
+For $t\ge2$ the first summand gives
+$\tau-T\ge 8(r-3r^2/2)>7r$. Here $T>3$, and from the two
+formulas
+\[
+  M\psi_-=\tau-2+2d\tau,\qquad
+  3M\psi_+=\tau-3+6d(\tau-1)+6d^2\tau
+\]
+we obtain, with $\beta=1-2\alpha/3$,
+\begin{align}
+ \Psi(t)&\ge \sum_{j=0}^1 (A_j'\pi t+B_j')e^{\pi jt},
+ \label{tail}\\
+ A_0'&=2,\qquad B_0'=-2L-2\alpha+7\beta/16,\nonumber\\
+ A_1'&=\beta/16,\qquad
+ B_1'=-\big((1-\alpha)(L+2)+\alpha(L+3)/3\big)/16.\nonumber
+\end{align}
+In particular the exponentially growing term has its exact
+coefficients. The difference of the two sides in \eqref{tail}
+is $O(1)$ as $t\to\infty$ by the cusp expansions of \cite{color}.
+
+On $1/2\le t\le2$, set $m=80$ and use the intervals with left
+endpoints $l=j/m$, $m/2\le j<2m$, of width $1/m$.
+On such an interval put $r_l=e^{-\pi l}$ and
+\[
+   u_l=\left(\frac{1-2r_l}{1+2r_l/(1-r_l^3)}\right)^4\le u.
+\]
+This follows from the alternating series for $\theta_4$ and a
+geometric upper bound for $\theta_3$.
+For $v\in(0,1)$ let
+\[
+  g_1(v)=(2/v-1)\log\frac1{1-v}-2,\quad
+  h_1(v)=(6/v^2-6/v+1)\log\frac1{1-v}-6/v+3 .
+\]
+They are positive increasing by the positive power series in
+\cite[Section 3]{color}. Their values at $u$ equal $M\psi_-$
+and $3M\psi_+$ respectively. Thus
+\[
+     \Psi(t)\ge V_l=
+      \frac{(1-\alpha)g_1(u_l)+\alpha h_1(u_l)/3}{16r_l}.
+\]
+Use Jensen's inequality for the exponential on each interval
+and ignore the positive part below $1/2$. Integrating
+\eqref{tail} separately gives the function
+\begin{align}
+ U(s)&=\frac{\pi q(s)}{2m}\sum_l V_l e^{-\pi s(l+1/(2m))}
+            \nonumber\\
+ &\quad+\frac12\sum_{j=0}^1 (s-1+j)^2
+    e^{-2\pi(s-j)} \left(A'_j+(2\pi A'_j+B'_j)(s-j)\right).
+ \label{U}
+\end{align}
+This satisfies $\widehat A(\sqrt s)\ge (\sinc s/(s-1))^2 U(s)$
+for every $s\ge0$. Indeed after subtracting the right hand side of
+\eqref{tail} on $[2,\infty)$, the nonnegative remainder has a
+convergent Laplace transform for all $s>0$. The added-back
+expression in \eqref{U} is the analytic continuation of the
+integrated terms after multiplication by the polynomial.
+Jensen's comparison on the remaining intervals still applies.
+Use continuity at the endpoints and at $s=1$.
+\newpage
+\section{Continuous verification}\label{proofcheck}
+
+The numerical part of the proof of Lemma~\ref{weights} is
+\code{audit.py}. Run \code{python audit.py} in the directory of
+this paper, with \code{python-flint} installed. We used version
+0.9.0. The optional switch \code{--strict} changes all subdivisions,
+precision, quadrature order and Taylor degree. Both runs pass for
+all rows. Computations use Arb real and complex balls, with comparisons
+required to hold on the entire enclosure. The data are fixed rational
+numbers. Neither a quadrature guess nor an optimizer is needed for replay.
+
+\subsection{Polynomial test on a strip}
+
+On $[u,u+h]$ write the variable as $u+hy$, $0\le y\le1$.
+For any exponent $\lambda$ used below, $\Re\lambda>0$.
+Replace $e^{-\lambda hy}$ by its Taylor polynomial through degree
+$D_0$, incurring an error at most
+\[
+           y^{D_0+1}\frac{|\lambda h|^{D_0+1}}{(D_0+1)!}
+\]
+by the integral remainder. Sum the errors in absolute value after
+multiplication by the initial exponential and a bound on the
+polynomial coefficient. For a polynomial estimate $\sum c_jy^j$ with
+uniform error $E$, require every prefix sum $\sum_{j=0}^k c_j>E$.
+This suffices by summation by parts. Where necessary bisect the interval
+using affine substitution in the polynomial, keeping the original
+uniform error. Default and strict degrees are 30 and 34 respectively.
+
+\subsection{Spectrum}
+
+We check strict positivity of
+\[
+       (s+\gamma)D(s),\qquad (s+\gamma)(U(s)-D(s))
+\]
+on $(0,32]$ by the polynomial test. Use 128 equal starting intervals,
+160 in the second run. Take the sum of absolute power coefficients
+to bound a polynomial on $[0,1]$. At zero the second expression
+vanishes exactly by \eqref{D} and \eqref{U}. On its first interval,
+remove the zero constant term and check the polynomial divided by
+$y$. The same error bound holds after division by the displayed
+remainder estimate, and positivity at $y=0$ after division gives
+strict positivity of the derivative.
+
+For $s\ge32$, after multiplication by $s+\gamma$ every term is
+a polynomial of degree at most five times an exponential.
+Use the $t_1$ term as a lower bound before subtracting the absolute
+values of all other terms of the first polynomial sum.
+For the second test, retain just the first $V_l$ term from
+\eqref{U}, subtracting the absolute values from \eqref{D}.
+The other terms of \eqref{U} are nonnegative on this ray.
+In each case the chosen positive term is
+$C(s+\gamma)q(s)e^{-\lambda_0s}$, hence at least
+$C(31/32)^2 s^5 e^{-\lambda_0 s}$. For every subtracted monomial
+$\eta s^j e^{-\lambda s}$ we have $\lambda>\lambda_0$.
+Compare the sum of
+$|\eta|32^{j-5} e^{-32(\lambda-\lambda_0)}$ with $C(31/32)^2$.
+This proves the spectral conclusions, including the precise
+orders of all zeros by \eqref{Z} and the modular formulas.
+
+\newpage
+\subsection{Physical test}
+
+In \eqref{space} truncate the negative ray integral at $16a$
+to obtain an \emph{upper} bound. Use Gauss--Legendre on two unit
+intervals for the imaginary coordinate of the vertical segment and
+on $[t,2t]$, $t=a,2a,4a,8a$, for the ray.
+Nodes and weights are enclosed by \code{arb.legendre\_p\_root}.
+The order $m_0$ is 72 or 80. For each interval take a complex disk about
+its midpoint of radius $3/2$ on the vertical part and $5t/4$ on
+the horizontal part. The half-width to radius ratios are at most
+$2/5$. The absolute integrand, including the factor two, is bounded
+by $10^{13}$ on these disks for all $n\ge0$. Indeed on the vertical
+disks $\Re v\ge1/10$, $|v-2i-a|\le3$,
+$|e^{\pi(v-2i-a)}|\le e^{3\pi/2}$ and
+$|e^{-\pi(v-2i-a)/4}|\le e^{3\pi/8}$. Use
+$|c_1|<3$, $|c_2|,|c_3|<2$, $0<B<1/5$.
+On a horizontal disk $\Re v\ge t/4\ge2/5$.
+Throughout $|e^{-\pi n/v}|\le1$.
+By Cauchy's estimate, exactness through degree $2m_0-1$, positive
+weights and total contour length 26, the quadrature error is at most
+\[
+  \Delta=2\cdot26\cdot10^{13}\frac{(2/5)^{2m_0}}{1-2/5}
+        <10^{-40}.
+\]
+Denote by $P(n)$ the real part of the resulting finite exponential
+sum including the Gaussian corrections. Thus $z(\sqrt n)\le
+P(n)+\Delta$ and $0<P(0)+\Delta<1/16$.
+Test strict positivity of
+\[
+     \frac{1/16-P(0)-\Delta}N\,\cost(n)-P(n)-\Delta
+\]
+on $[4,R]$ and $[R,104]$ using the same polynomial test with
+16 and 250 equal starting intervals, or 20 and 330 in the second run.
+On the first segment bound the linear factor $R-n$ by its value
+at each left endpoint. On the second the first term vanishes.
+
+For $n\ge104$ set $b(t)=t/(t^2+4)$. Bound the positive contributions
+in \eqref{space} above by
+\begin{align*}
+ &\big(2+|c_1|/\pi+2|c_2|+|c_3|/\pi+4B\big)
+           a^{-8}e^{-\pi nb(a)}\\
+ &\qquad +2\sum_j|p_j|\left(t_j^{-8}e^{-\pi n/t_j}
+                    +(t_j^2+4)^{-4}e^{-\pi nb(t_j)}\right).
+\end{align*}
+The negative contribution restricted to $[10,11]$ has magnitude at
+least $2B\,11^{-8}e^{-\pi((11-a)/4+n/10)}$.
+The checker verifies strict domination at 104. Each positive
+majorant decays faster than this lower bound, completing
+Lemma~\ref{weights}.
+\newpage
+\section{Independent tests on balls}\label{locproof}
+
+We prove Theorem~\ref{loc}. This part uses the stability argument
+of \cite{mod} and its formulation in \cite{color}.
+References are the finite list of optimal patterns up to isometry
+from \cite[Theorem 4]{mod}, with all isometric copies included.
+Let $d_Y(x)=\min(1,\dist(x,Y))$,
+\[
+ b_r(x)=\min_{X\text{ reference}}\sup_{t\in B_r(x)}
+                |d_Y(t)-d_X(t)|,\qquad b=b_{20}.
+\]
+The asserted estimate, with constants depending only on the row, is
+\begin{equation}\label{localbd}
+ 16\#(Y\cap B_L(y))+\kappa\int_{B_L(y)} b(x)\,dx
+                \le\vol(B_L)+C(1+L)^{15},\qquad \kappa>0 .
+\end{equation}
+On a period torus it holds over a full period without boundary error.
+The main issue is how to handle the deleted sites. Near a reference,
+deleting even a single site from an optimal choice of components
+would force the deleted set to grow exponentially with radius.
+
+\subsection{Deletion in a finite window}
+
+Let $P$ be the set in a given ball. Take a maximizing subset $S$ of
+smallest cardinality as in Section~\ref{combine}, and write
+$D=P\setminus S$. Use $\phi_{pq}=\cost(|p-q|^2)$ for distinct
+centers and $\phi_{pp}=0$. For any $U\subset D$, maximality against
+$S\cup U$ gives
+\begin{equation}\label{pay}
+    \sum_{p,q\in U}\phi_{pq}
+          +2\sum_{p\in U,q\in S}\phi_{pq}\le N|U|.
+\end{equation}
+For any nonnegative numbers $a_p$, apply this to $U=\{p\in D:a_p>t\}$
+and integrate over $t\ge0$. This gives
+\begin{equation}\label{paid}
+ \sum_{p,q\in D}\min(a_p,a_q)\phi_{pq}
+       +2\sum_{p\in D,q\in S}a_p\phi_{pq}
+       \le N\sum_{p\in D}a_p .
+\end{equation}
+
+\begin{lemma}\label{absence}
+There are $Q<\infty$ and $\eta>0$ depending only on the row such that
+a deleted center $p$ at depth at least $Q$ in the ball has
+$b_Q(p)\ge\eta$.
+\end{lemma}
+\begin{proof}
+For each reference $X$, $z*\sum_{q\in X}\delta_q=1/16$.
+Indeed all spectral lines of nonzero amplitude off the origin are
+on the zero spheres of $Z$, as in \cite{color}.
+By \eqref{xbound} the sum of $\phi$ on edges from each center exceeds
+$N$. There is uniform slack by periodicity and the finite list.
+Consequently for a small fixed $\eta$, if $b_Q(p)<\eta$ then every
+center in $B_{Q-4}(p)$ has weighted degree at least $N+\eta$
+in $P$. Use separation to match all neighbors to their counterparts
+on a reference, continuity of the weight and $\sqrt R<3$.
+
+Write $D_t=D\cap B_t(p)$. Summing this degree estimate for
+$U=D_t$ and using \eqref{pay} gives, for $t\le Q-4$,
+\[
+        \eta |D_t|\le\sum_{q\in D_t,\ r\in D_{t+3}\setminus D_t}
+                                     \phi_{qr}
+                  \le C |D_{t+3}\setminus D_t|.
+\]
+The last step uses a uniform bound on the number of short
+neighbors by separation. Starting at $p$ this gives exponential
+growth in steps of three, contrary to $|D_t|\le C(1+t)^{16}$
+for large enough $Q$.
+\end{proof}
+
+\subsection{Fourier factors and estimates on a torus}
+
+Use a period torus large enough that all balls of fixed radii
+needed in local constructions embed, enlarging the period by
+repetition. Use periodic lifts for all neighbor sums.
+Let $\mu$ be the counting measure of the centers,
+$\nu=\mu-dx/16$, and put
+\[
+  L_0=\vol(\text{torus})-16\#Y,\qquad \cD=\int b .
+\]
+Use the three spatial kernels
+\[
+     Z_0=16z,\qquad D_1=16(A-z),\qquad D_2=16(F-A).
+\]
+The factor 16 ensures $\int Z_0=16$ and $Z_0(0)+D_1(0)+D_2(0)=1$.
+There are real Schwartz factors
+\[
+ Z_0=\widetilde r*r,\qquad
+ D_j=\sum_{\ell=1}^{16}\widetilde S_{j,\ell}*S_{j,\ell},\qquad
+             \widetilde r(x)=r(-x),
+\]
+with $\widehat r(0)=4$ and $\widehat S_{j,\ell}(0)=0$.
+Omit $D_2$ when zero. Use signed spectral square roots as in
+\cite{color}, reversing sign at every positive zero of the
+radial functions. For $D_j$ multiply the root by
+$i\xi_\ell/|\xi|$ to extend smoothly through the origin.
+Lemma~\ref{weights} supplies the order of the zeros for $Z_0,D_1$.
+For rapid decay of the root of $Z_0$, after removing $\sin^2(\pi s)$
+at large $s$ the leading term is a positive constant times
+$e^{-0.9\pi s}$. For $D_1$ the corresponding modular factor is
+a positive Laplace transform with all derivative ratios bounded,
+as in \cite{color}. It dominates $c e^{-0.6\pi s}$ by using a fixed
+interval in $(0,0.6)$. Thus subtraction of the Gaussian terms
+preserves the bounds on the derivative ratios at infinity.
+This proves rapid decay of all derivatives of the roots.
+
+Here are the unmarked estimates used below. Put $u=r*\nu$.
+Then $u=0$ identically exactly for a reference, even on nonperiodic
+packings. This follows from the same assertion of \cite{color}
+since $\widehat r$ has exactly the same simple zeros as its
+scalar factor. The ratio in either direction is smooth locally
+in frequency and one can test on compactly supported smooth
+functions. Also $S_{j,\ell}*\mu=0$ on references.
+Take a maximal 1-separated collection of points where $b\ge\theta$
+for small fixed $\theta>0$, and let $B_*$ be its size.
+Let $w$ be the cutoff from \cite{color}, one within distance $H_0$
+of this collection and zero beyond $2H_0$, with values in $[0,1]$
+and Lipschitz constant $C/H_0$. Here $H_0$ is a sufficiently large
+parameter. Then
+\begin{align}
+ \cD&\le C(L_0+C'B_*),\qquad
+     \int b_t\le C(1+t)^{17}\cD\quad(t\ge20),\label{prior}\\
+ \|u\|_1+\sum_{j,\ell}\|S_{j,\ell}*\mu\|_1&\le C\cD,\qquad
+     \int w|u|^2\ge c B_* ,\label{gain}\\
+ L_0&\ge-\int w(Z_0*\nu)\,dx-C H_0^{-1}(\cD+B_*).\label{replace}
+\end{align}
+These are the estimates in the unmarked part of the local test in
+\cite{color}. There \eqref{prior} is geometric, the first part of
+\eqref{gain} uses Schwartz decay and vanishing on references,
+and its second part uses compactness and detection by $u$. Specifically
+a defect with $b\ge\theta$ forces a fixed positive square integral
+of $u$ on some fixed ball, since otherwise a local limit would have
+$u=0$ everywhere. Use bounded overlap of those balls.
+Replacement of the scalar kernel in \eqref{replace} uses only its
+mass 16 and Schwartz decay.
+\subsection{Combining the local choices}
+
+Use a maximal $T/4$-separated net of points and the nonnegative
+Lipschitz functions $\chi_i$ of \cite{color}, supported on the
+corresponding radius-$T/2$ balls. They have
+\[
+  \sum_i\chi_i^2=1,\qquad
+  \sum_i|\chi_i(p)-\chi_i(q)|^2\le C|p-q|^2/T^2 .
+\]
+They can be taken as linear tent functions of distance normalized
+to have sum of squares one. Overlap is bounded independently of $T$.
+
+Use the test in the larger ball of radius $T$ with the same center.
+There take $S_i,D_i'$ from the finite maximization above.
+Each component of $S_i$ admits the interval rule with tolerance
+$\ex$. Give a retained site two unit marks $v_{1,i},v_{2,i}$.
+The first is a distinct orthonormal vector per component. The
+second is the color mark of Section~\ref{combine}, using orthogonal
+spaces for different components. Both marks are zero at deleted
+sites. Put $v_j(p)=\bigoplus_i\chi_i(p)v_{j,i}(p)$ and set
+$\rho_j(p,q)=\ip{v_j(p)}{v_j(q)}$. These marks have norm at most
+one. If both endpoints use a given ball, they use its consistent
+lift for pairs of length at most $T/4$.
+
+Two consequences of Lemma~\ref{absence} will be useful. First,
+\begin{equation}\label{Dt}
+ \sum_i \#\{p\in D_i'\text{ within }3\text{ of }\operatorname{supp}\chi_i\}
+                 \le C\cD .
+\end{equation}
+Indeed, for $T$ sufficiently large a counted site $p$ has
+$b_Q(p)\ge\eta$, so $b_{Q+20}\ge\eta$ throughout its unit ball.
+Use separation, bounded overlap of the supports enlarged by three,
+and \eqref{prior}. Second, for $p,q\in Y\cap B_t(x)$, $t\ge1$,
+\begin{equation}\label{rho}
+  |1-\rho_j(p,q)|\le C(1+t)^2
+            \left(T^{-2}+b_{C'(1+t)}(x)\right).
+\end{equation}
+This holds trivially if $t$ is at least a suitably small fixed
+fraction of $T$ or if the enlarged discrepancy is above a small
+fixed constant. Otherwise compare with one reference on the enlarged
+ball. Its corresponding sites are joined by $O(1+t)$ contacts in a
+ball of radius $O(1+t)$, by the connected periodic contact graphs
+\cite{color}. Fix $C'$ large enough to include this ball and all
+radius-$Q$ neighborhoods of the path. For sufficiently small
+discrepancy the path lifts to $Y$ with squared lengths close to
+four. In each common contributing ball its vertices have depth at
+least $Q$, so none were deleted. All these edges are short and force
+the same color for $\ex<1/4$. Thus both marks agree along the path
+within every contributing ball. The remaining error is
+$\tfrac12\sum_i|\chi_i(p)-\chi_i(q)|^2$, proving \eqref{rho}.
+This includes the diagonal.
+
+\subsection{Paying for deleted sites}
+
+Write
+\[
+ W_{pq}=Z_0(p-q)+\sum_{j=1}^2D_j(p-q)\rho_j(p,q),
+ \qquad P_w=\sum_p w(p)\left(\sum_q W_{pq}-1\right).
+\]
+Here the base site $p$ uses one period, the inner sum the full lift.
+Take $3<T_0<T/4$. We claim that
+\begin{equation}\label{cost}
+ P_w\le C(H_0^{-1}+T^{-1})\cD+
+ C H_0^{16}B_*\left((1+T_0)^{16}\ex+T_0^2/T^2+T_0^{-2}\right).
+\end{equation}
+Indeed terms at lengths beyond $T_0$ cost at most $C T_0^{-2}$
+per site by Schwartz decay and $\sum_p w(p)\le C H_0^{16}B_*$.
+On shorter pairs the expression is the sum of local expressions
+with weights $\chi_i(p)\chi_i(q)$, plus $Z_0$ times the missing
+weight $O(T_0^2/T^2)$. Sum the latter by absolute decay. On local
+off-diagonal pairs within a retained component the cost is at most
+$C\ex$ per pair by the sign tests and smoothness. Across retained
+components it is strictly negative. Local diagonal entries equal
+one at retained sites and $1-16b_0$ at deleted sites.
+
+What remains are short pairs meeting a deleted site locally. All
+other distinct pairs meeting such a site have nonpositive local cost.
+Put $a_p=w(p)\chi_i(p)^2$. On a pair from $D_i'$ to $S_i$ the two
+orders together have weight
+$(w(p)+w(q))\chi_i(p)\chi_i(q)$, differing from $2a_p$ by at
+most $C(H_0^{-1}+T^{-1})$. When both are deleted, compare this
+same weight with $2\min(a_p,a_q)$ with the same error.
+Multiply by the upper bound $16 b_0\phi_{pq}/N$ from
+\eqref{xbound}. The main terms are at most
+$16b_0\sum_{p\in D_i'}a_p$ by \eqref{paid}, cancelling the
+diagonal loss. Errors occur only near the supports in \eqref{Dt},
+with bounded short degree, giving the first term of \eqref{cost}.
+
+\subsection{Completing the localized estimate}
+
+With $\lambda_j=\sum_p v_j(p)\delta_p$, the diagonal included in
+$P_w$ gives the identity
+\begin{align*}
+ -\int w(Z_0*\nu)\,dx
+   &=16\left(\int w(Z_0*\nu)\,d\nu
+         +\sum_j\int w\ip{D_j*\lambda_j}{d\lambda_j}-P_w\right).
+\end{align*}
+The first term in parentheses is at least
+$\int w|u|^2-C H_0^{-1}\cD$.
+Commute $w$ past one factor $r$ at cost $C/H_0$ pointwise by the
+first absolute moment and separation, then use \eqref{gain}.
+The marked terms are each at least
+\[
+        -C H_0^{-1}\cD-C T^{-2}H_0^{16} B_* .
+\]
+For completeness, subtract the nonnegative integral
+$\int w |S_j*\lambda_j|^2$, with squares summed over both vector
+indices. The remainder is
+\[
+ \int\sum_{p,q}(w(p)-w(x))\rho_j(p,q)
+                     S_j(x-p)\cdot S_j(x-q)\,dx .
+\]
+With $\rho_j$ replaced by one this is $O(H_0^{-1}\cD)$ as in the
+scalar estimate. For the difference group by
+$k-1\le\max(|p-x|,|q-x|)<k$. The sum of absolute kernel products
+in each group is $O_m((1+k)^{-m})$ for any $m$, uniformly in $x$.
+Use \eqref{rho} with $t=k$. For the enlarged discrepancy term take
+$|w(p)-w(x)|\le Ck/H_0$ and use \eqref{prior}. For the $T^{-2}$
+term use $w(p)+w(x)$, integrating over a period with
+$\sum_p w(p)+\int w\le C H_0^{16}B_*$. In the part weighted by
+$w(p)$ one can shift the period to sum first over base sites $p$,
+and use the same rapid decay after integration over $x$.
+The stated bounds follow by summation.
+
+Combining \eqref{gain}, \eqref{replace} and \eqref{cost} gives
+\[
+ L_0\ge c B_*-C(H_0^{-1}+T^{-1})(\cD+B_*)-
+        C H_0^{16} B_*\left((1+T_0)^{16}\ex+
+                 (1+T_0)^2/T^2+T_0^{-2}\right).
+\]
+Use \eqref{prior}. First choose $H_0$ large enough, then $T_0$,
+then $T$, and finally $\ex$ sufficiently small.
+Absorbing the errors gives $L_0\ge c'B_*$ and hence
+$L_0\ge\kappa\cD$. At equality $b$ vanishes everywhere by continuity,
+so the packing is a reference by \cite{mod}.
+
+To pass to an arbitrary ball of radius $L$, replace the portion of a
+reference in a concentric ball of radius $L+2T+3$ by the given
+centers in the smaller ball. Repeat in a sufficiently large period
+cell of the reference. No radius-$T$ test ball sees both types, and
+the connected-subset test is hereditary. Reference sites removed
+number $\vol(B_L)/16+O((1+L)^{15})$. The integral of $b$ is unchanged
+inside radius $L-22$ for $L\ge22$. Bounding the remaining layer
+by its volume proves \eqref{localbd}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{color} JUrban/sp2,
+\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/defect/color/color.pdf}{Parity and marked packings in dimension sixteen}.
+Research draft, \code{defect/color/color.pdf}.
+\bibitem{mod} JUrban/sp2,
+\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/solo16/modular.pdf}{A modular Fourier bound for sphere packing in dimension 16 with forbidden distances}.
+Research draft, \code{followup/solo16/modular.pdf}.
+\bibitem{pieces} JUrban/sp2,
+\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/localcell/pieces/pieces.pdf}{Joining pieces of a lattice}.
+Research draft, \code{localcell/pieces/pieces.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,673 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Counting first nonintegral products in the local sphere packing problem},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SHORTER DISTANCE TEST}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\Ua}{\mathcal U}
+\newcommand{\Pa}{\mathcal P}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\vf}{\varphi}
+\newcommand{\ang}{\mathcal A}
+\newcommand{\cll}{\mathcal C}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\Large\bfseries\color{ink}A shorter distance test in dimension sixteen\par}
+\medskip
+{\sffamily\color{leaf}Using the first nonintegral products in a contact set\par}
+\bigskip
+
+In a packing of unit balls suppose the squared distances between
+distinct centers below ten are four, six or eight. We prove the
+sharp density bound if, among the neighbors touching any ball with
+more than $3900$ contacts, no two centers have squared distance
+in $(10,11.6)$. The previous local condition in \cite{partners}
+used $11.86$, and the global condition in \cite{directed} used
+$11.75$. The new ingredient is an inequality on triples from
+\cite{order}. It uses integrality of inner products in an ordered
+part of a Gram matrix. We combine it with positive kernels using
+all three choices of the central vector in a triple. The
+unrestricted optimality problem remains open.
+
+\section{Results}
+
+Normalize the minimum separation to two, and write $\dens(Y)$ for
+the upper number density $\limsup_{R\to\infty}\sup_z
+\#(Y\cap B_R(z))/\vol(B_R)$ of a set of centers $Y\subseteq\R^{16}$.
+A contact vector at $x\in Y$ is a vector $v$ of length two with
+$x+v\in Y$.
+
+\begin{theorem}\label{simple}
+Suppose every squared distance below ten between distinct centers
+in $Y$ belongs to $\{4,6,8\}$. At any center with more than
+$3900$ contact vectors require
+\[
+ |v-w|^2\notin(10,11.6)
+ \qquad\text{for all contact vectors $v,w$ there.}
+\]
+Then $\dens(Y)\le1/16$, so the upper packing density is at most
+$\pi^8/(16\cdot8!)$. Barnes--Wall attains the bound.
+\end{theorem}
+
+\begin{theorem}\label{star}
+Let $S\subset\R^{16}$ be a set of $n$ vectors of norm two satisfying
+\begin{equation}\label{rule}
+  v\cdot w\in [-4,-c]\cup\{-1,0,1,2\}\quad(v\ne w),
+      \qquad c=9/5 .
+\end{equation}
+Put $\delta=4320-n$ and $U=\#\{v\in S:-v\notin S\}$.
+Then $n\le4320$ and $n\delta\ge150U$. At $n=4320$ the set is
+antipodal with integral products and forms a spherical $7$-design
+after rescaling. At $n=4319$ it has a unique completion of size $4320$
+satisfying \eqref{rule}.
+\end{theorem}
+
+In particular the bound on $U$ is quantitative even without any
+information away from a single sphere. The coefficient from
+\cite{cone} under a narrower range of negative products was four.
+Neither assertion bounds all kissing configurations by $4320$.
+\subsection{Local alternatives and a tolerance}
+
+At $x\in Y$ set $S_5(x)=\{v:0<|v|^2<5,\ x+v\in Y\}$,
+$n=|S_5(x)|$ and
+\begin{align*}
+ a(t)&=\max(0,\min(1,2.6(t-1),5.3(2-t))),\\
+ W_\epsilon&=\sum_{v,w\in S_5(x)}
+              \max(0,a(-v\cdot w)-6\epsilon),\\
+ U'&=\#\{v\in S_5(x): |v+w|\ge1/2\ \text{for all }w\in S_5(x)\}.
+\end{align*}
+\begin{theorem}\label{tolerant}
+There is $\epsilon>0$ such that the following conditions suffice for
+the conclusion of Theorem~\ref{simple}, with the periodic equality
+classification and ball stability estimate of \cite[Section 5]{segments}.
+For $x,y\in Y$ require
+\begin{equation}\label{short}
+ 0<|x-y|^2<10\quad\Longrightarrow\quad
+      \dist(|x-y|^2,2\Z)\le\epsilon.
+\end{equation}
+At each $x$ with $n>3900$ require at least one of
+\begin{align}
+ & |v-w|^2\notin(10+\epsilon,11.6-\epsilon)
+                     \qquad(v,w\in S_5(x)),\label{gap}\\
+ & W_\epsilon\le
+ \begin{cases}
+  45U' & n>4020,\\
+  n(125+1.35(4020-n))&3900<n\le4020.
+ \end{cases}\label{weighted}
+\end{align}
+\end{theorem}
+We first prove the assertions with zero tolerance, so $S_5(x)$
+consists exactly of contact vectors. At a center satisfying
+\eqref{gap}, the squared distance between the corresponding
+neighbors is $8-2v\cdot w$. Thus \eqref{short} and \eqref{gap}
+give \eqref{rule}. In particular the interval $(10,11.6)$ here
+imposes no conditions on pairs of centers without such a common
+neighbor.
+
+\section{Contact moments}
+
+For now take an abstract $S$ satisfying \eqref{rule} with
+$3900\le n\le4320$. Put $\Pa=S\cap(-S)$, $\Ua=S\setminus\Pa$,
+$U=|\Ua|$ and $t(v,w)=-v\cdot w$. Use a prime on a sum for
+ordered distinct pairs of $\Ua$. The parameter $X_*$ is the largest
+$t(v,w)$ on such pairs, increased to two if smaller or if there
+are no such pairs.
+
+Use the three polynomials of \cite[Section 2]{cone},
+\begin{align*}
+ g(x)&=x(x^2-1)(x^2-4),&
+ R_*(x)&=\tfrac34(x+2.83)g(x),\\
+ R_e(x)&=\tfrac34 xg(x),&
+ R(x)&=\tfrac3{172}(x+3)(x+40)g(x).
+\end{align*}
+For $R_i$ in the order $R_*,R_e,R$ put $D_i=\sum_{v,w\in S}
+R_i(v\cdot w)-n^2$, writing $D$ for the last.
+The zonal expansions of $R_i(4x)$ in dimension sixteen have
+constant one and nonnegative higher coefficients, strictly
+positive through degree seven for $R$. Write $Z_j^d$ for the
+degree $j$ zonal polynomial normalized to equal one at one.
+All products involving $\Pa$ are integral by using both signs.
+Since $R_i(4)+R_i(-4)=4320$, we have
+\begin{equation}\label{D}
+ 0\le D_i=n\delta-U r_i+\sum' R_i(-t),\qquad
+     r=(R_i(-4))_i=(631.8,2160,19440/43).
+\end{equation}
+\begin{lemma}\label{height}
+In each column $X_*>X$ implies $D_*>nH$.
+\[
+ \begin{array}{c|rrrrrrrr}
+ 100X&330&332&334&336&338&340&342&344\\
+ H&10&14&20&27&36&48&62&78\\\midrule
+ 100X&346&348&350&352&354&356&358&360\\
+ H&98&122&149&184&222&260&318&376\\\midrule
+ 100X&362&365&370&375&380&385&390&392\\
+ H&441&540&700&700&700&700&700&700
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+We detail the changes to the projection proof of \cite{cone}.
+For $X_*\ge3.30$ take $u,v$ with $u\cdot v=-X_*$, set
+$s=|u+v|$, $r=s^2=8-2X_*$, and for $w\in S$ use coordinates
+\[
+ a=u\cdot w,\quad b=v\cdot w,\qquad
+ z=(a+b)/s,\quad y=(a-b)/\sqrt{16-r}.
+\]
+For a polynomial $P(z,y)$ of degree at most six decompose on the
+radius-two sphere as $\mu+\sum_{j=1}^6P_j$ into mean and harmonics
+using probability measure. Put
+\[
+ R_*(4x)=1+\sum_{j=1}^6 b_j^* Z_j^{16}(x),
+ \qquad L=\sum_{j=1}^6\frac{\dim\mathcal H_j}{b_j^*}\|P_j\|_2^2
+\]
+where $\mathcal H_j$ is the degree $j$ space. The coefficients
+$b_j^*$ are positive. By Cauchy--Schwarz and the addition formula,
+$\sum_{w\in S}P(z,y)\ge n\mu-\sqrt{D_*L}$.
+
+Each row in \code{planes.json} gives a polynomial $J$ with
+coefficients in units $10^{-10}$. Order monomials by exponents
+$(k-2i,2i)$ for $k=0,\dots,6$, and within that by increasing
+$0\le i\le\lfloor k/2\rfloor$. Use $N=3900$.
+The first two rows use $P=J$ for $0<s\le.25$ and
+$.25\le s\le.39$. Off the pair, $|a+b|\le2s\le.78<c-1$.
+Up to exchange there are only $(0,0),(1,-1)$ or $(2,b)$.
+Test $P\le0$ at the first two and at $-2\le z\le2$,
+$y=(sz-4)/\sqrt{16-r}$ for the third, using evenness in $y$.
+Check $P(s/2,\sqrt{16-r}/2)\le4$, $N\mu>8$ and
+$(N\mu-8)^2>700NL$. This gives $D_*>700n$ since
+$(n\mu-8)/\sqrt n$ is increasing.
+
+Use the remaining rows in table order on $X\le X_*\le X_{\rm next}$,
+ending at $3.93$, since $.39^2>.14$. Take
+$P(z,y)=J(sz,\sqrt{16-r}\,y)$ and write $h=8-2X\le1.4$.
+Away from $u,v$ test $J(a+b,a-b)<0$ at integers
+$a,b\in\{-1,0,1,2\}$ with $(a+b)^2\le4h$.
+Since $2\sqrt h<1+c$, the other cases up to exchange use
+$b=0,1,2$ and $a\le-c$. Test the same sign on these intervals
+cut down by
+\[
+   |a+b(1-h/8)|\le\tfrac14\sqrt{h(16-h)(4-b^2/4)}.
+\]
+Projection perpendicular to $v$ gives this with $r$ in place
+of $h$. The intervals expand since the derivative of the
+half-width exceeds $b/8$ through $r=1.4$. For the marked pair
+each value is $p=J(r/2,8-r/2)$. Check $f>0$ and $f^2>NHL$
+for both $f=N\mu$ and $f=N\mu-2p$ throughout each interval.
+Now use $2\max(0,p)$ in place of eight. Monotonicity of the
+table prices proves the claim.
+\end{proof}
+\section{A cyclic comparison using first entries}
+
+Fix $X\ge X_*$ with $X\ge3.30$ and use a lower bound
+$D_*\ge nH$, allowing $H=0$. Define
+\[
+  I=\{-2,-1,0,1\}\cup[c,X],\qquad \chi(t)=\mathbf1_{[c,2)}(t).
+\]
+We work with unpaired vectors. In particular $t=4$ does not
+occur between them. The estimates include the endpoint if
+$X=4$. For an ordered triple of distinct unpaired vectors write
+$t,u,v$ for the three negative products with $t,u$ incident
+at the first vector. Write $\sum''$ for the sum over such triples.
+
+Let $F_i,C_i$ be the two functions and constants from
+\cite[Theorem 5]{order}, with $C_1=3200,C_2=4400$.
+Choose $M_0$ bounding the number of rows containing a first
+nonintegral product in $(-2,-c]$ in any ordering. Then
+\begin{equation}\label{first}
+   \sum'\chi(t)\le C_i M_0+\sum'' F_i(t,u,-v)
+       \qquad(i=1,2).
+\end{equation}
+The minus sign in the third argument matters. The estimate orders
+the vectors by a random height. For the upper bound on the number
+of first entries it projects the integer span of a prefix of rows
+onto the span of a suffix of columns. An index of at least five
+is gained except for changes of dimension. This gives $M_0=45$.
+The common integral vectors $\Pa$ allow a smaller bound as follows.
+Let $V$ be the upper end of the range of $U$, and
+$p=\max(0,(3900-V)/2)$. For any $0\le r\le16$ such that all
+$b_j<p$ for $0\le j<r$ use the test
+\begin{equation}\label{rank}
+ 5^{M_0+1-2(16-r)}>
+   4^{16}\prod_{j=0}^{r-1}\frac{16-j}{16}\frac{p}{p-b_j}.
+\end{equation}
+Here $b_j$ in order starting at $j=0$ are
+\[
+    0,1,3,8,16,29,49,78,120,179,262,378,540,765,1080,1524 .
+\]
+This test suffices by \cite[Proposition 4]{order} since
+$|\Pa|/2\ge p$ and each factor is nonincreasing with $p$.
+
+\subsection{Positive kernels}
+Use $Q(t)=4-t^2/4$, $P=-(v+tu/4)/2.5$ and
+$B=Q(t)Q(u)/2.5^2$. Define
+\[
+ H_0=1,\quad H_1=P,\qquad
+ (j+13)H_{j+1}=(2j+13)P H_j-j B H_{j-1}.
+\]
+For a fixed member of $\Ua$, project all other members to its
+orthogonal complement. The squared lengths are $Q(t)$ and the
+products are $-v-tu/4$. Thus $H_j$ is a positive semidefinite
+kernel by the addition formula in dimension fifteen, with the
+length factors and a constant scale.
+
+Let $T_j$ be the Chebyshev polynomials of the first kind.
+Use a column $\vf(t)$ of length ten. In order its entries are
+\begin{itemize}
+\item $T_j((2t-c-X)/(X-c))$ for $0\le j\le4$ on $[c,X]$,
+zero elsewhere,
+\item $\chi(t)$,
+\item the four indicators of $-2,-1,0,1$ multiplied respectively
+by $.4,.16,.16,.16$.
+\end{itemize}
+Take six positive semidefinite matrices, writing
+$M_0^{\rm mat}=\left(\begin{smallmatrix}m&l^{\mathsf T}\\l&A_0
+\end{smallmatrix}\right)$ for the first and $A_1,\dots,A_5$ for
+the others. Put
+\[
+ K(t,u,v)=\sum_{j=0}^5 H_j(t,u,v)\,\vf(t)^{\mathsf T}A_j\vf(u),
+ \qquad K_d(t)=2l^{\mathsf T}\vf(t)+K(t,t,-4).
+\]
+Summing first at each fixed member, with the constant term of
+the first matrix included once there, gives
+\begin{equation}\label{positive}
+        0\le Um+\sum' K_d(t)+\sum'' K(t,u,v).
+\end{equation}
+This follows by the Schur product theorem for $j>0$, and applying
+the first matrix to the vector with entries one and the sum of
+the feature columns for $j=0$.
+\subsection{The comparison}
+For $a_0,\dots,a_7\ge0$ put
+$A(t)=\sum_{j=1}^7a_jZ_j^{16}(-t/4)-a_0$.
+Choose nonnegative triples $h=(h_*,h_e,h_R)$ and nonnegative
+pairs $\theta=(\theta_1,\theta_2)$. Use
+\[
+ b(U)=m+\sum_{j=1}^7 a_j+(U-1)a_0-h\cdot r,\quad
+ d_0=M_0\sum_i C_i\theta_i-3900 h_* H .
+\]
+
+\begin{lemma}\label{comp}
+Suppose $f$ on $I$ satisfies
+\begin{align}
+ &\sum_{\rm cyc}\left(K(t,u,v)+\sum_i\theta_i F_i(t,u,-v)\right)
+           \le0,\label{cyc}\\
+ & f(t)+\sum_j h_jR_j(-t)+A(t)+K_d(t)
+               -\sum_i\theta_i\chi(t)\le0.\label{diag}
+\end{align}
+In \eqref{cyc} use all triples in $I^3$ with feasible Gram matrix.
+Then
+\begin{equation}\label{cl}
+       \sum'f(t)\le d_0+U b(U)+n\delta\sum_j h_j.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Sum \eqref{cyc} and use permutation invariance in \eqref{positive}.
+Then \eqref{first} gives
+\[
+  \sum' \left(\sum_i\theta_i\chi(t)-K_d(t)\right)
+    \le M_0\sum_i C_i\theta_i+Um .
+\]
+Sum \eqref{diag}, using
+$-\sum'A(t)\le U(\sum_{j>0}a_j+(U-1)a_0)$ by the addition
+formula on $\Ua$. By \eqref{D}, $\sum_i h_iD_i\ge3900h_*H$.
+Rearranging gives \eqref{cl}.
+\end{proof}
+
+\section{The contact bound}
+
+In \code{kernels.json} the first seven rows use $f=0$.
+Take the first $X\ge X_*$ in this table and the row for $U$
+between successive right endpoints, starting at one. Use the
+given $H$ by Lemma~\ref{height}.
+\[
+ \begin{array}{c|c|l|l}
+ X&H &\text{right endpoints of }U& M_0\\\midrule
+ 3.38&0&967,\ 2827,\ 4320&11,\ 19,\ 45\\
+ 3.50&36&2774,\ 4320&18,\ 45\\
+ 3.65&149&4320&45\\
+ 4&540&4320&45
+ \end{array}
+\]
+The checks in Section~\ref{checks} give \eqref{rank},
+\eqref{cyc} and \eqref{diag}, with $\sum h_j>0$, and
+\begin{equation}\label{kprice}
+            d_0+U b(U)<-150U\sum h_j.
+\end{equation}
+Only the two ends of each interval need checking for
+\eqref{kprice} by convexity. Thus \eqref{cl} gives
+$n\delta>150U$ when $U>0$ and $3900\le n\le4320$.
+At $n=4320$ we must have $U=0$. A larger set would have
+a subset of $4320$ containing a fixed member but omitting
+its opposite. This proves the size bound. At $n<3900$ we have
+$\delta>420$ so $n\delta\ge150U$ as well.
+At size $4320$ the product claim and \eqref{D} give $D=0$.
+Strict positivity of the zonal coefficients of $R$ through degree
+seven gives the design assertion.
+Write $W=\sum'a(t)$. By \eqref{rule} its positive terms have
+$t\in[c,2)$. Positivity of the squared vector sum on $\Ua$ gives
+\[
+  (2+c)W\le\sum'(2+t)\le2U(U+1),
+     \qquad U\le80\ \Longrightarrow\ W\le45U .
+\]
+When $n=4319$ we have $U\le28$. The deficit-one argument of
+\cite[Section 2]{weighted} uses only the contact product rule
+$v\cdot w\in[-4,-1]\cup\{0,1,2\}$ and $W\le45U$ at this size.
+It gives $U=1$. The missing opposite can be added since all
+other vectors are paired. Antipodality at $4320$ forces that
+choice. This proves Theorem~\ref{star}.
+
+\section{The packing comparison}
+
+Use the exact case of Theorem~\ref{tolerant}. At each center let
+$S$ be the contact vectors and $T$ the steps of squared length
+six. Theorem~\ref{star} and \cite[Section 2]{weighted} give
+$n\le4320$ and $U=0,1$ at $\delta=0,1$ respectively.
+In the notation of \cite[Section 4]{partners}, let
+$C,B,Z,A$ count ordered pairs at products $1,3,4,2$
+in $S^2,S\times T,T^2,S\times T$ respectively. Define
+\begin{gather*}
+ \ell=.00027,\quad\kappa=(480\ell-1)/72,\qquad
+ \loss=|T|-61440-\kappa(C-B)-\ell(Z-A),\\
+ d=\delta+U,\qquad \eta=.0002135,\qquad \alpha=368/9+.71.
+\end{gather*}
+Let $\Pi$ count ordered perpendicular pairs in $S\times\Ua$
+and use $J(d)$ of \cite[Section 4]{defects}, with $J(0)=0$.
+
+\subsection{The inherited comparison}
+
+By \cite[Section 4]{weighted} it suffices to prove
+\begin{equation}\label{pay}
+ \loss+.53\delta+J(d)+1.189U+\eta\Pi+
+        (6D_e+.62D)/4320\le(\alpha-.5)\delta
+\end{equation}
+at each center. For precision about the hypotheses, the radial
+Schwartz function $F$ of \cite[Section 3]{twelve} has
+$\widehat F=G\ge0$, $F(2)=\alpha$, $F(\sqrt6)=1$,
+$F(\sqrt{2j})=0$ at integers $j\ge4$ and
+$G(0)=16(F(0)+4320\alpha+61440)$. Under \eqref{short} at zero
+tolerance, the contact bound and the stated conclusions at
+$\delta=0,1$, the angular and endpoint comparison in
+\cite[Section 4]{weighted} gives
+\begin{multline}\label{energy}
+ \av{\sum_{y\in Y} F(|y|)-G(0)/16}\\
+ \le\av{\loss-(\alpha-.53)\delta+J(d)+1.189U+
+                      \eta\Pi+(6D_e+.62D)/4320}.
+\end{multline}
+This uses the origin reversal inequality there for finite positive
+measures on packings rooted at a center. It is strict if a positive
+measure of roots have a partner at squared distance outside $2\Z$.
+The marked-line estimate changing the origin in that comparison
+requires only \eqref{short} at zero tolerance, as in
+\cite[Section 4]{partners}. The added hypotheses \eqref{gap}
+and \eqref{weighted} are used locally to bound the integrand.
+
+For $n\le3900$ and for centers satisfying \eqref{weighted}
+the cited work already proves \eqref{pay}. This includes $U\le80$
+at any center satisfying \eqref{gap}. Indeed then $W\le45U$,
+and for $n>4020$ this implies $U=U'$ by
+\cite[Section 2]{weighted}. For $3900<n\le4020$ the second
+threshold in \eqref{weighted} is larger. Thus it remains to
+consider $n>3900$, $\delta\ge2$ and $U\ge80$ under \eqref{rule}.
+\subsection{Two shells}
+
+Use the degree-$22$ polynomials $f_0,f_1$ on $S\times S$
+from \cite[Section 4]{partners}, rows $C_0,E_0$ respectively.
+With indices $i=0,1$ their simultaneous two-shell comparisons give
+\begin{gather}
+ \loss\le s_i+q_i\delta+.006\delta^2+w_iU+
+                      \sum'_{t\ge c} f_i(-t),\label{shell}\\
+ \begin{array}{c|rrr}
+  i&s_i&q_i&w_i\\\midrule
+  0&625&-.65&1.087\\
+  1&33.65&-.90&2.600
+ \end{array}\nonumber
+\end{gather}
+Here $f_i(-1)=0$ and all the continuous range of contact products
+is retained, so the shorter cutoff is permitted. Likewise for
+$V(t)=(t^2-1)(t^2-4)(1/4-t^2/20-11t/80)$,
+\cite[Section 3]{weighted} gives
+\[
+  \Pi\le(.35n+198)U+.02(n-U)d-\sum'_{t\ge c} V(-t).
+\]
+Use the arithmetic estimate
+\begin{equation}\label{simplearith}
+    J(d)+.02\eta\cdot4320d\le.18d\qquad (80\le d\le4320).
+\end{equation}
+
+Take the remaining fourteen rows of \code{kernels.json}. Use
+the first $X\ge X_*$, the indicated $H$ by Lemma~\ref{height},
+and consecutive ranges of $U$ beginning at $80$.
+\[
+ \begin{array}{c|c|l|l|l}
+ X&H &\text{right endpoints of }U& M_0&i\\\midrule
+ 3.30&0&582,\ 1473,\ 3529,\ 4320&8,\ 11,\ 26,\ 45&1,0,0,0\\
+ 3.38&10&793,\ 2329,\ 3862,\ 4320&9,\ 16,\ 36,\ 45&1,0,0,0\\
+ 3.56&36&882,\ 2301,\ 3729,\ 4320&10,\ 15,\ 30,\ 45&1,0,0,0\\
+ 3.65&260&4320&45&0\\
+ 4&540&4320&45&0
+ \end{array}
+\]
+Apply Lemma~\ref{comp} to $f(t)$ zero off $[c,X]$ and given on
+that interval by
+\[
+ f(t)=f_i(-t)+(6R_e(-t)+.62R(-t))/4320-\eta V(-t).
+\]
+For every row \eqref{rank}, \eqref{cyc}, \eqref{diag} hold,
+$\sum h_j\le.0079625$, and
+\begin{multline}\label{shellprice}
+ s_i+d_0+U\left(b(U)+w_i+1.189+.18+1710\eta
+                       -3-.62R(-4)/4320\right)\\
+                          <-.06U .
+\end{multline}
+As in \eqref{kprice}, it suffices to check this at the two ends.
+
+Indeed by \eqref{D}, \eqref{cl}, \eqref{shell} and \eqref{simplearith}
+the left side of \eqref{pay} minus $41.098\delta$ is bounded
+above by the left side of \eqref{shellprice} plus
+\[
+ \delta\left(q_i+.53+.18-41.098+.006\delta+
+                  n(.0079625+6.62/4320)\right).
+\]
+Here $.35n+198\le1710$ and $6R_e(-4)/4320=3$.
+The coefficient of $\delta$ is negative since $q_i\le-.65$,
+$n=4320-\delta$ and $.006<.0079625+6.62/4320$.
+This proves \eqref{pay} since $41.098<\alpha-.5$.
+\subsection{Passage to density}
+
+There is a direct verification for Theorem~\ref{simple}. Its
+hypotheses are inherited by subsets. In a ball $B$ of radius
+$R_0$ take the counting measure $\mu$ of $Y\cap B$, of mass $N$.
+Place unit mass on each of the rooted configurations
+$(Y\cap B)-x$ for $x\in Y\cap B$. Origin reversal is exact by
+exchange of the two centers. Thus \eqref{energy} and \eqref{pay}
+give
+\[
+  \int F*\mu\,d\mu\le G(0)N/16-\tfrac12\sum_{x\in Y\cap B}\delta_B(x)
+\]
+where the deficits are for the points inside $B$.
+The $F$-energy of $\mu-\ones_B\,dx/16$ is nonnegative by
+$\widehat F\ge0$. Expanding gives
+\[
+ 16N+\frac{128}{G(0)}\sum_{x\in Y\cap B}\delta_B(x)
+      \le\vol B+O((1+R_0)^{15}).
+\]
+Indeed $F*\ones_B$ differs from $G(0)$ inside $B$ by at most
+$C(1+\dist(x,\partial B))^{-3}$ by Schwartz decay, and each
+unit layer in the ball has volume and center count
+$O((1+R_0)^{15})$ by separation. The implied constants are
+uniform in the center of the ball. This proves Theorem~\ref{simple}.
+
+For Theorem~\ref{tolerant} use the compactness argument of
+\cite[Section 5]{segments}, as in \cite[Section 5]{weighted}.
+We recall the needed rigidity and closure conditions. By
+\eqref{energy} and \eqref{pay}, for measures satisfying origin
+reversal for moves up to eight with factor $1+10^{-13}$ we
+have an upper bound $-\frac12\av\delta$ on the left side of
+\eqref{energy}, with the same strictness condition. In particular
+if $k=16F/G(0)$ and $k*\mu_Y=1$ everywhere for the counting measure
+on an exact configuration, all its squared distances are even.
+Indeed place masses $e^{-|x|/H_0}$ on $Y-x$ for $x\in Y$, with
+$e^{9/H_0}<1+10^{-13}$. These have finite sum by separation
+and satisfy the reversal condition. Any non-even squared
+distance would make the bound strict. This supplies the rigidity
+input for the same convolution square root and reference families.
+
+In a local limit with tolerances tending to zero and the exempt
+roots of the torus argument escaping to infinity, \eqref{short}
+holds at zero tolerance because of the strict cutoff. In particular
+no squared distance equals five. Thus the finite sets $S_5$ at each
+root in the limit eventually correspond bijectively to those at
+the approximating roots. For $n>3900$ take a subsequence at the
+root with fixed choice of test. A violation of \eqref{gap} in
+the limit persists by openness. In \eqref{weighted},
+$W_\epsilon$ converges to $W_0$ and every step excluded from
+$U'$ in the limit is eventually excluded along the sequence by
+the strict test $|v+w|<1/2$. This gives the required support
+conditions. On passing back to a ball one again exempts the
+roots within five of either cut, leaving the tests unchanged
+elsewhere. The rest of the passage in \cite{segments} is
+unaltered. This proves the claimed tolerance, stability and
+classification.
+
+\section{Exact calculations}\label{checks}
+\small\parskip=1pt
+
+All comparisons use exact decimals. The SHA-256 digests of
+\code{planes.json} and \code{kernels.json} respectively are
+\begin{Verbatim}[fontsize=\small]
+95b4c58cbf254107a276a510f8add4bfbbd17e414832f7d30e9bc400db1281a6
+8c6c64091de49c0beffd7b8e32f35b638ddc0683e3a10b3ff8de4cb987bba41a
+\end{Verbatim}
+Use the directory \code{general16/defect/shorter}. Each kernel
+row lists $100X,H$, lower and upper $U$, $M_0$, the mode
+($2$ for the contact test, otherwise $i$), the Chebyshev and
+projected degrees $4,5$, the number of low indicators $1$, the
+subdivision count $5$ and a search parameter. The arrays
+\code{h}, \code{lam}, \code{theta} and \code{matrices} give
+$h,a,\theta$ and the six matrices, in units of $10^{-14}$.
+The extra field \code{fit} identifies a numerical search. It has
+no role in verification.
+
+In \code{plane.py} apply both implementations of the computations
+of \cite[Section 5]{partners} with the new cutoff, minimum size,
+height table and small-$s$ endpoint in Lemma~\ref{height}.
+They use Sturm counts or Bernstein subdivision for the signs,
+with rational outward bounds for endpoints involving square roots.
+The same earlier papers provide the two reconstructions of the
+shell polynomials.
+
+For the cyclic test split the domain into the four individual
+values $-2,-1,0,1$ and the low and high intervals.
+On each interval include both endpoints for its polynomial
+extension. For instance at $t=2$ test both the low continuation
+and the actual high branch. The Gram determinant for three
+negative products $t,u,v$ is $64-4(t^2+u^2+v^2)-2tuv$.
+When $t,u$ are in the continuous range and $v$ is discrete use
+$(t+u)^2\le32-8v$ by projecting onto the sum of the two
+corresponding contacts. With all three in the continuous range
+use $t+u+v\le6$ by nonnegativity of the squared vector sum.
+In particular each is at most $6-2c$.
+
+\begin{itemize}
+\item In \code{test\_rows.py} check positive definiteness by
+leading principal minors. Use rational power expansions,
+including the zonal coefficients in dimension fifteen. Check
+\eqref{diag} by direct evaluation and Sturm counts. In
+\eqref{cyc}, with one continuous argument, round the positive
+Gram root up by rounding its square root up to a multiple of
+$10^{-6}$ before division by four. Use a Sturm count or test the
+single endpoint. For two continuous arguments use Bernstein
+coefficients on rectangles with five equal subdivisions of the
+high interval and none of the low. Skip only rectangles strictly
+excluded by the sum bound. For three use the entire boxes in
+$[c,6-2c]^3$ split at two. There are $295540$ off-diagonal
+tests including scalar and univariate cases.
+\item In \code{cross\_rows.py} check matrices by successive Schur
+complements. Use the recurrence for the projected kernels on
+rational grids and interpolate in Bernstein form. The degrees
+are at most nine in each variable and $22$ on the diagonal.
+Split adaptively at midpoints on intervals and rectangles,
+checking the determinant restriction directly at the lower end
+in the one-variable test. Use the entire boxes for three
+continuous arguments as above. The second verification also
+checks every integer $U$ individually for the prices and coverage.
+\end{itemize}
+In each calculation check \eqref{simplearith} for every integer
+in the indicated range. The two verifications of the constants
+in \eqref{first} are in \cite{order}. All programs require
+assertions enabled. The primary tests use \code{python-flint}
+and the other tests use only the Python standard library.
+
+\begin{thebibliography}{9}\footnotesize
+\raggedright\itemsep=1pt\parsep=0pt
+\bibitem{twelve}\emph{Four short distances in dimension sixteen},
+\code{solo16/annulus/twelve/twelve.pdf}.
+\bibitem{segments}\emph{Contact segments in dimension sixteen},
+\code{solo16/annulus/segments/segments.pdf}.
+\bibitem{defects}\emph{Exceptional angles in dimension sixteen},
+\code{solo16/annulus/defects/defects.pdf}.
+\bibitem{weighted}\emph{Weighted exceptions in dimension sixteen},
+\code{solo16/annulus/weighted/weighted.pdf}.
+\bibitem{partners}\emph{Nearly opposite partners in dimension sixteen},
+\code{solo16/annulus/partners/partners.pdf}.
+\bibitem{cone}\emph{Projected partners and a shorter distance cutoff},
+\code{general16/cone/cone.pdf}.
+\bibitem{directed}\emph{Directed angular comparison},
+\code{general16/directed/directed.pdf}.
+\bibitem{order}\emph{First nonintegral products in an ordered Gram matrix},
+\code{general16/defect/order/order.pdf}.
+\end{thebibliography}
+\end{document}

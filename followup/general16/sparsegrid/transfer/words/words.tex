@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two shell transfers by sign words},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}WORD CAPACITIES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\codeDir}{\code{followup/general16/sparsegrid/transfer/words}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Counting a pair from more than one site\\[3pt]
+on the reciprocal Barnes--Wall grid}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+
+\begin{abstract}
+A site of the reciprocal grid can receive too much weight from two surrounding shells for a direct counting proof of sharp packing density. To compensate, a pair with squared distance five pays a positive charge at some receivers and receives a credit at others. We prove the required local inequality when there are at most two inner points and the outer points have even squared distances to each other. We also give two arguments for larger inner populations under conditions on their positions. The remaining cases for the full grid include those with odd squared distances among the outer points.
+\end{abstract}
+
+\section{The local inequality}
+
+Take $L$ to be Barnes--Wall of minimum length two. On its reciprocal grid $G=L^*$ write $S_j=\{z\in G: |z|^2=j\}$. Around the origin take $P\subset S_2,\ Y\subset S_3$, requiring mutual distances at least two throughout $P\cup Y$. Put
+\[
+  m=|P|,\qquad n=|Y|,\qquad
+  a=\#\{\{p,p'\}\subset P:|p-p'|^2=5\}.
+\]
+Write $b_d$ for the number of pairs $(p,y)\in P\times Y$ at squared distance $d$, and $b=b_5+b_7$. This counts precisely the integral cross products $p\cdot y$, since $p+y$ has squared norm at least two.
+
+\begin{theorem}\label{two}
+Suppose all squared distances within $Y$ are even. If $m\le2$, then
+\begin{equation}\label{goal}
+                       16m+n-a+b/32\le512.
+\end{equation}
+\end{theorem}
+
+Two roots and 481 outer points can attain equality with $a=1$ and $b=0$ \cite[Section 2]{mixed}. The count before transfers can therefore exceed 512 even at a site with only two inner points. The result with $Y$ in one coset of $L$, for any $m$, was proved in \cite{transfer}. Here as many as eight cosets can occur. The proofs for larger $m$ in Sections~\ref{first} and~\ref{second} require additional structure.
+\newpage
+
+\section{The global consequence}
+
+For a unit ball packing with centers $X\subset G$ let each center send 512 to itself, sixteen to every site at squared distance two and one to every site at squared distance three. Each sends $512+16\cdot4320+61440=131072$. At an occupied site all receipts come from that site. At a vacant site apply \eqref{goal} with this site as origin, whenever the local hypotheses permit.
+
+\begin{cor}\label{global}
+Suppose that, except possibly for a set of grid sites of upper density zero, every vacant site satisfies at least one of the following conditions.
+\begin{enumerate}
+\item $m\le2$ and the squared distances within $Y$ are even.
+\item Within $Y$ the squared distances are even. In one of the block systems of Section~\ref{geometry}, all roots are of types $A,B$, or all are of types $A,D$ and $b=0$.
+\item $Y$ is in one coset of $L$, or $m=0$, or $m\ge30$, or $a=b=0$.
+\end{enumerate}
+Then the upper number density is at most $1/16$, sharp.
+\end{cor}
+
+\begin{proof}
+The last alternatives follow from \cite[Theorem 1]{transfer}. For a ball of radius $R$ let $N$ count centers in it and $E_j$ unordered pairs of these centers at squared distance $j$. For any site such a pair belongs to at most one of the three counts $a,b_5,b_7$. Over all sites it occurs twice in $a$ and seventy times in $b_5$ for $j=5$, and twice in $b_7$ for $j=7$ \cite[Section 2]{transfer}. Thus
+\[
+   131072N+\tfrac3{16}E_5+\tfrac1{16}E_7
+         \ \le\ 512\,|G\cap B_R|+O((1+R)^{15})+o(R^{16}).
+\]
+Here $B_R$ denotes the original ball. Apply the full local estimates inside $B_{R-\sqrt3}$. Boundary and exceptional sites cost only a bounded amount per site, since the shells are finite. The grid count is $16\vol B_R+O((1+R)^{15})$. This proves the assertion, including the claim for upper densities using a uniform zero-density assumption if ball centers may vary. Equality is attained by $L$.
+\end{proof}
+
+Multiplication by $\pi^8/8!$ gives the ball density bound. In the periodic case without exceptions equality precludes both squared distances five and seven. The corollary allows the local hypothesis to vary between sites. The unrestricted grid problem is still open here.
+\newpage
+\section{Choosing the blocks}\label{geometry}
+
+Index sixteen orthogonal coordinates by $V=\ff^4$ and write
+\[
+  G=\bigcup_{c}\left(D_{16}+\tfrac12 c\right),\qquad
+  D_{16}=\{z\in\Z^{16}:\textstyle\sum_i z_i\in2\Z\}
+\]
+over all binary affine functions of the index. The label of $g=z+c/2$ modulo $L$ is
+\[
+       \bar g=(f,d)\in V^*\oplus V,\qquad
+       f=\text{linear part of }c,\quad d=\sum_i z_i i
+\]
+using binary addition. Squared norm modulo two is $q(f,d)=f(d)$ and the polar form is $B(\bar g,\bar h)=2g\cdot h\bmod2$. We use the coordinate lemma of \cite[Section 3]{half}. Any totally singular subspace of dimension at most three can be moved into $0\oplus V$ by a grid automorphism.
+
+Assume $Y\ne\varnothing$ and that its squared distances are even. Its labels have $q=1$ and pairwise zero polar products. They span a space of dimension at most four by nondegeneracy of $B$. The restriction of $q$ is a nonzero linear functional there. Thus the labels have the form $c_0+T$ or a subset thereof, with $q(c_0)=1$ and $T$ totally singular of dimension at most three, orthogonal to $c_0$. Here and below take $T$ to be the span of differences.
+
+Move $T$ to the integer part. All outer points now have a common nonzero linear part. Its two level sets are the blocks. A linear permutation of indices makes them indices zero through seven and eight through fifteen. A member of $Y$ has an odd word of eight half signs on one block, meaning an odd number of minus signs, and a signed unit vector on the other block. Indeed integer vectors have even squared norm, all halves cost at least four, and with eight half entries the remaining squared norm is one.
+
+Call the elements of $P$ roots. They have one of four forms.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Type&Form\\\midrule
+$A$&Even half word on one block\\
+$B$&One signed unit entry on each block\\
+$C$&Two signed unit entries on a single block\\
+$D$&Four half signs on each block, with even total parity\\\bottomrule
+\end{tabular}
+\end{center}
+Type $D$ has support an affine hyperplane. This list follows from the same norm argument. We may assume $Y\ne\varnothing$ throughout since $m\le32$ by the orthoplex bound. Indeed distinct roots have nonpositive products.
+\newpage
+
+\section{The cost of a shared coordinate}\label{first}
+
+\begin{prop}\label{AB}
+Suppose every root has type $A$ or $B$ in the coordinates of \Sec{geometry}. Then \eqref{goal} holds. In particular this covers $b=0$ when the labels of $Y$ have affine dimension three.
+\end{prop}
+\begin{proof}
+Every such root has half-integral products outside $\Z$ with $Y$, giving $b=0$. Conversely if $b=0$ then every root label is perpendicular to $T$. When $\dim T=3$ in the chosen coordinates, its annihilator in $V^*$ is the line of the common linear part of $Y$. Thus a half root has type $A$, and among the integer roots only type $B$ has half-integral products outside $\Z$.
+
+Fix a block. Count only those outer points with half signs on this block. Write $u$ for the number of $A$ roots on this block and $v$ for the total number of $B$ roots. We claim the count is at most
+\begin{equation}\label{row}
+                     256-16u-8v+uv.
+\end{equation}
+Each $A$ root on this block has product $-1/2$ with each $B$ root by separation. These are all the pairs counted by $a$ after taking both blocks. Thus adding the two bounds proves the result.
+
+The 128 odd words have capacity two each. Indeed a repeated word requires opposite signed unit entries in the other block. Each of the $u$ even words excludes its eight Hamming neighbors by separation. Those exclusions are disjoint since the even words are at Hamming distance at least four. Thus we lose $16u$ places. This suffices if $v=0$.
+
+For a fixed signed axis in the other block the chosen odd words have pairwise Hamming distances at least four. There are at most sixteen by the orthoplex bound. With one sign prescribed there are at most eight, since the seven remaining signs have mutual products at most minus one and the squared norm of their sum is nonnegative. If a $B$ root uses this signed axis it prescribes the opposite sign at its position on the word block. With two such roots the prescriptions conflict, since nonpositivity forces their entries there to be opposite. These bounds prove \eqref{row} if $u=0$.
+
+Assume $u,v>0$. At each position on the word block used by $B$, all the $A$ words must have the same sign, opposite to that of the corresponding $B$ roots. We separate two cases according to how many such positions occur.
+\newpage
+\subsection*{One position}
+There are $64-u$ available odd words with the sign of the $B$ entry here. Each $A$ word has removed exactly one of the original 64, by flipping at this position. All $B$ roots use the same signed position here. Thus $v$ is at most two and two partners in the other block would be opposite.
+
+For $v=1$, among these $64-u$ words a repeated word can use only one of seven remaining unsigned axes. Each such axis can support at most eight repeated words with this fixed sign. Hence compared with two copies of each available word we lose at least
+\[
+                            64-u-7\cdot8=8-u
+\]
+additional places. For $v=2$ both signs of a single axis are excluded. There are at most $14\cdot8$ occurrences and we lose at least $2(64-u)-112=16-2u$. This proves \eqref{row}.
+
+\subsection*{At least two positions}
+All $A$ words agree in two positions, so they have distance four or six from one another. We show that on any one signed axis at most $16-u$ odd words are possible.
+
+If all distances are four, extend the $A$ words to a code of sixteen even words with minimum Hamming distance four. To see the extension, first make one word all positive. We have $u\le4$ by projecting the $u$ orthogonal sign vectors of squared norm eight on the two shared positions. Explicitly the square norm of their sum is $8u\ge2u^2$. The remaining at most three negative sets have size four with pairwise intersection two. They are level sets of affine linear forms after labeling the positions by $\ff^3$. For one or two sets this follows by counting the patterns. For three, if the triple intersection has size one, every membership pattern occurs once. If it has size zero or two, four patterns of one parity occur twice, so use two bits and their sum up to a constant. All sixteen affine forms give the claimed extension. Its single-bit neighborhoods partition the odd words. Each neighborhood contributes at most one word on the signed axis, and $u$ contribute none.
+
+If two words have distance six, they disagree everywhere off the two shared positions, so no third word is possible. Any fifteen odd words of minimum distance four extend to sixteen, as proved below. Such a set of sixteen meets the single-bit neighborhood of each even word once. The removed word would have to be a neighbor of both words at distance six, impossible. This proves the claimed bound in both cases.
+\newpage
+On an axis with one $B$ prescription the earlier bound of eight loses at least $8-u$ more from $16-u$. Two prescriptions lose all $16-u\ge2(8-u)$. Summation over the sixteen signed axes proves \eqref{row}.
+\end{proof}
+
+\begin{lemma}
+Fifteen odd sign words of length eight and minimum distance four extend to sixteen.
+\end{lemma}
+\begin{proof}
+Use unit vectors. Remove all antipodal pairs, say $k$ of them. Every remaining vector is perpendicular to all removed lines. Put $d=8-k$. The $2d-1$ remaining vectors in dimension at most $d$ have off-diagonal products zero or $-1/2$. In their Gram matrix the sum of off-diagonal magnitudes is at most $2d-1$ by nonnegativity on the all-ones vector. Its squared Frobenius norm is at most $\tfrac32(2d-1)$, so its rank is at least $2(2d-1)/3$ by the trace inequality. Hence $d\le2$. At $d=2$ equality forces the three remaining vectors to sum to zero. This is impossible in each original sign coordinate. Thus $d=1$ and the remaining singleton can be paired.
+\end{proof}
+
+\section{Charging by words alone}\label{second}
+
+\begin{prop}\label{AD}
+Suppose every root has type $A$ or $D$. Assume there is an outer label $c_0$ with the common linear part of $Y$ such that $B(c_0,\bar p)=1$ for every $D$ root $p$. Then
+\[
+                            16m+n-a\le512.
+\]
+In particular, for roots of these types and $b=0$, take the label of any member of $Y$ to obtain \eqref{goal}.
+\end{prop}
+\begin{proof}
+Continue to count two places per odd word in each block. Each $A$ root still costs two places on each of eight words of its own block. Each $D$ root marks, in each block, the eight words agreeing on all four of its nonzero positions. This costs at least one place per marked word. Indeed the product on that block is one. To keep the total product at most $1/2$, the other entry must be a signed axis where the root has the opposite half sign. Only one sign of a fixed axis can work.
+
+No marked word can be among the exclusions by $A$, since agreement off one position would make the product between the two roots at least $1/2$. We check that the marks may be added, allowing a credit of one per inner pair at squared distance five.
+\newpage
+\subsection*{Several marks at a word}
+
+Fix an odd word $w$ in the first block. Adjoin a positive unit in the second block at the unique position $j$ making the resulting outer point have label $c_0$. To see existence, write $c_0=(f,d)$. The position is $j=d+\sum_{i\in U}i$, with $U$ the odd set of negative positions of $w$. Since $f(d)=1$, this index is on the other block. The point need not be occupied.
+
+Each marking root has a half sign at $j$, as its product on the first block is one and its total product with this auxiliary point must be strictly half-integral. Group the marks by their sign at $j$.
+
+Consider two different marking roots. In the first block their supports are affine planes, and their signs agree on the intersection. If the supports are identical, the product there is one. The second projections of squared norm one must be opposite by separation. If the planes have different directions, they meet in two positions, contributing $1/2$. Their second supports also meet in two positions since their restrictions to either block have the same respective normals. The signs in those two positions must be opposite. In either case the marks have different signs at $j$, and no point with word $w$ can be used, since a surviving signed axis would need agreement of signs at some common position in the second block.
+
+The remaining possibility is disjoint parallel planes. The second supports are parallel too, and coincide since both contain $j$. The first two sets of signs together have odd parity, so the second two sets have opposite parities by evenness of each root. The product in the second block, and hence the total product, is $-1/2$ by separation. Such a pair accounts for one unit of $a$. It occurs at just one word, fixed on both disjoint planes. The pair cannot mark the same word in the other block, since the signs there differ.
+
+Thus each sign group contains at most two roots and can spend one unit of $a$ if there are two. If no place survives at the word, the two lost places together with these credits pay all marks. If one place survives, every pair of marks must be of the disjoint kind. There are at most two marks in total, and the same credit suffices. These arguments work in both blocks without reusing credits. The total cost is at least $16m-a$, as claimed.
+\end{proof}
+\newpage
+\section{Arbitrary positions of one or two roots}\label{table}
+
+We finish the proof of Theorem~\ref{two}. With no roots the two blocks give $2\cdot128\cdot2=512$. If there is a $C$ root, the 32 odd words on its block with both entries aligned are excluded. This gives $n\le448$. Even allowing $b\le2n$ we obtain $16m+n+b/32\le508$. If there are only $A,B$ roots use Proposition~\ref{AB}. It remains to consider one $D$ root with possibly a second root of type $A,B$ or $D$.
+
+\subsection*{Charging a word and a signed axis}
+
+Use one block for the odd words $w$ and the other for the signed axes $j$. Let $y(w,j)$ be the corresponding vector. Allow a choice only if
+\[
+             p\cdot y(w,j)\le1/2\qquad (p\in P),
+\]
+and give this choice weight
+\[
+           g(w,j)=1+\frac1{32}\#\{p\in P:p\cdot y(w,j)\in\{0,-1\}\}.
+\]
+Thus the full sum is $n+b/32$. For any nonnegative prices $z(w,j)$ the portion from this block is at most
+\begin{equation}\label{prices}
+ \sum_w \max_{j}\big(z(w,j)+z(w,-j)\big)
+        +\sum_j \max_F\sum_{w\in F}\big(g(w,j)-z(w,j)\big).
+\end{equation}
+Here $F$ ranges over sets of permitted words for $j$ with mutual Hamming distances at least four, including the empty set. Indeed a word uses at most two opposite axes and each individual axis must satisfy this code condition. This proof ignores all further constraints on the two assignments.
+
+Thus it is enough to give a table of prices in each order of the blocks such that the sum of \eqref{prices} is at most $512-16m+a$. Unallowed choices, and those whose difference in the second sum is negative, may be assigned residual zero. Each maximum is a weighted clique problem on at most 128 vertices.
+
+\subsection*{Representatives}
+Independent coordinate permutations and sign changes of even size in each block preserve the word, axis and product tests in this calculation. These operations need not preserve $G$. Interchanging the blocks or the two roots is also allowed.
+\newpage
+We may put the support of the first $D$ root on the first four positions of both blocks. Indeed on a block indexed by $\ff^3$ its support is a level set of a nonzero form. A common invertible change in the low three bits and translations in these bits separately on the two blocks give the required affine permutation of $\ff^4$. The checker enumerates all 128 sign choices there. As possible second roots we have $30\cdot128$ half words and $16\cdot16$ choices of type $B$. Retaining nonpositive products gives 366976 ordered pairs.
+
+To group these pairs, write $p,q$ for the roots in doubled coordinates with $q=0$ in the single-root case. At index $i$ encode the two entries by $5p_i+q_i$. This is injective on the allowed entries and commutes with negation. On each block sort the eight absolute values and retain the parity of the number of negative codes, taking parity zero if any code is zero. Equal records permit a matching signed permutation, since a zero can absorb a change of parity. Use the least concatenated record over the two exchanges. The combined list has 23 types, all met exactly once by the tables.
+
+\subsection*{Computing the maxima}
+
+Connect two odd words when their Hamming distance is at least four. In any permuted labeling of the eight positions by $\ff^3$, the sixteen affine words give a partition of the odd words by their unique Hamming neighbor among these sixteen. A clique takes at most one word per part. The program finds thirty such partitions by fixing the first label and permuting the others.
+
+Use integer residuals and omit all zeros. At a search node the sum of the largest remaining weight per part, taking zero on empty parts, bounds the additional weight. Use the smallest of the thirty sums. If the bound plus the current weight does not improve the incumbent, stop. Otherwise choose a smallest nonempty part of the minimizing partition. Branch on taking one word from it, in decreasing weight order, or none. When including a word retain only its neighbors. The contributions from all other parts remain bounded by the initial sum minus the chosen part's original maximum. This gives another stopping test during the loop. Each clique is covered by this recursion.
+
+The resulting 213 integer searches visit 3942424 nodes. At every representative the sum of \eqref{prices} over the two orders is at most $512-16m+a$. This finishes the proof of Theorem~\ref{two}.
+\newpage
+\section{Replaying the computation}
+
+In \codeDir{} run
+\begin{Verbatim}[fontsize=\small]
+g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror check.cpp -o /tmp/w16
+xz -dc prices.xz | /tmp/w16 | diff - check.log
+\end{Verbatim}
+The proof inputs are \code{check.cpp} and \code{prices.xz}. The decompressed SHA-256 digest is
+\begin{Verbatim}[fontsize=\small]
+0ba1b865a4988df26f05295d0e7fe447916199ec17eb0d4098cc8ae6687413fe
+\end{Verbatim}
+The integer stream starts with the number of cases. Each gives $m$ and the $16m$ entries of the roots, row by row, in doubled coordinates. For the listed coordinate order and then the fully reversed coordinate order, read a positive denominator $d$ divisible by 32 and 2048 numerators $d\,z(w,j)$. Use odd sign patterns in lexicographic order with $+$ before $-$, then the eight positive axes in order followed by the eight negative axes. The verifier checks the budgets by integer cross multiplication. With $d\le10^8$ and prices at most four in real units, the residual of one word in integer units is at most $2d$ and a word charge is at most $8d$. These sums fit signed 64 bits. The final products use signed 128 bits.
+
+The direction of every bound in the price proof permits choosing prices by numerical optimization. Rounding them requires a new integer check on both blocks. No solver output or optimality of the prices is assumed.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{half} \emph{Two forbidden distances on the reciprocal Barnes--Wall grid}, research draft, \code{../../halves/halves.pdf}.
+\bibitem{mixed} \emph{The two short shells of the reciprocal Barnes--Wall grid}, research draft, \code{../../mixed/mixed.pdf}.
+\bibitem{transfer} \emph{Pair charges between short shells of the Barnes--Wall grid}, research draft, \code{../transfer.pdf}.
+\end{thebibliography}
+\end{document}

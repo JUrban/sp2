@@ -4,7 +4,7 @@
 
 [Certificate](7091/neighbors_16.json.xz) · [Replay](check.py) · [First log](7091/calculation.log) · [Second log](7091/second.log) · [Attribution](kr/README.md)
 
-Run either check from this directory. The first uses Python 3.10+ and a C++20 compiler with OpenMP and signed 128-bit integers. The second uses Python 3.10+ and a C++17 compiler with signed 128-bit integers.
+Run either check from this directory. The first uses Python 3.10+ and a C++20 compiler with OpenMP and signed 128-bit integers. The second uses Python 3.10+ and a C++20 compiler with OpenMP and signed 128-bit integers.
 
 ~~~sh
 bash cover.sh 7091 8

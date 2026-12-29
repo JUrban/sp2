@@ -63,7 +63,7 @@ def powers(data):
     require(data["bits"] == 232 and data["n"] == 16 and data["local"] == [])
     d = len(data["Y"]) - 1
     m = data["N"] - 1
-    require(2 <= d <= 52 and 3 <= data["N"] <= 10000 and type(m) is int)
+    require(10 <= d <= 52 and 3 <= data["N"] <= 10000 and type(m) is int)
     require(len(data["b"]) == 2 * d and all(type(t) is int and t >= 0 for t in data["b"]))
     P = [poly(15, k) for k in range(d + 1)]
     H = [poly(16, k) for k in range(2 * d + 1)]
@@ -141,7 +141,8 @@ def construct(data):
                 s[j : j + span : stride] = [sum(x * y for x, y in zip(row, a)) for row in T]
     e = [sum(x * y for x, y in zip(row, e)) for row in U]
     q = data["grid"]
-    require(type(q) is int and 0 <= q <= 55)
+    # The C++ price computation uses this fixed scale for every input.
+    require(type(q) is int and q == 42)
     return ([-((-x << q) // (den * c**3)) for x in s], [-((-x << q) // (den * f)) for x in e])
 
 

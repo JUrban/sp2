@@ -1,0 +1,23 @@
+# Numerical search for the kissing witnesses
+
+[Proof and replay](../record/README.md) · [Search logs](first.log) · [Second fit](approach.log)
+
+Run the following to reproduce the uncompressed input bytes from each saved floating point fit. Use Python with NumPy and SciPy and a compiler with OpenMP.
+
+~~~sh
+bash rebuild.sh
+~~~
+
+[Smoke test](smoke.log) also exercises the numerical search for one step on a small mesh when run with the flag `--smoke`. Its last line concerns a trial update on a reduced mesh. The two certificates are matched before this trial.
+
+## Methods and attribution
+
+Start with [Kravatskiy's published data](../record/kr/upper_bounds/neighbors_16.json.xz) under the [MIT license](../record/kr/LICENSE). The code uses his numerical routines for factoring the dyadic matrices, evaluating the smooth part of the polynomial, differentiating, solving the quadratic programs and converting factors to dyadic blocks. His ideas of alternating maximization with minimax steps, grouping diagonal contributions, adjusting prices to the target population and returning the centers of problematic boxes to the numerical solver are essential here. [Sources and version](../record/kr/README.md).
+
+The new search scans nonuniform grids of inner products with extra samples for hats and nearly touching points. It reuses polynomial pair products across all triples and skips intervals outside the Gram domain. It gathers numerical local maxima, refines them with constrained simplex steps in angles, and forms a first-order model including the 436 prices. There is a trust penalty, a changing set of trial maximizers, and a separate active set for positivity of prices and pair coefficients. After a step it scans again. A negative sampled maximum is insufficient, as shown by the first trial at 7100.
+
+* [First pass](first.log) and [repairs](first2.log) at 7100. Refinement of a diagnostic list of 25,598 cells found a substantial violation near a coplanar triple. The saved repaired fit is [f7099](f7099.npz).
+* [Intermediate target of 7070](bridge.log) and [return to 7092](approach.log) with larger steps. This deliberate overreach changed the set of active points.
+* [Stabilization](again.log) and [repairs](again2.log) at 7092. Here the diagnostic list had 69,282 cells. The saved fit is [f7091](f7091.npz).
+
+The [search script](search.sh) records the route to both fits. Numerical trajectories depend on the machine, BLAS, compiler and the order in which cells return from the parallel diagnostics. A new search may require further rounds. Only the exact checks in the sibling directory determine validity. The diagnostic version of the upstream checker in this directory deliberately stops branches at depth 39 to propose sample points and cannot prove a result.

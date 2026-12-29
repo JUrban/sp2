@@ -1,0 +1,173 @@
+from pk import *
+from upper_bounds import refine_9 as r9
+import ctypes as ct, os, time
+from numpy.ctypeslib import ndpointer
+from functools import partial
+
+basis = partial(eb.evaluate, jacobi=True)
+
+
+def rules(size):
+    rows = []
+    for d, starts, ends in [
+        (16, [-15, -15, 1, -9, -6, -5, -4, -3, -3, -2], [-1, 8, 8, -5, -3, -3, -2, -2, -2, -1]),
+        (64, [-37, -63, 1], [-1, 4, 32]),
+    ]:
+        if d == 64:
+            for e in [16, 64, 256]:
+                for j in range(-30, 23):
+                    rows.append([64, j, 12, e, common.capacity(e, j, 16, size - 2)])
+            for j, (e, c) in zip(
+                range(-75, -3), np.array(list(neighbors.adaptive(16))).reshape(-1, 2)
+            ):
+                rows.append([128, j, 12, e, c])
+        for k, (l, h) in enumerate(zip(starts, ends)):
+            for j in range(l, h + 1):
+                rows.append([d, j, k or 10 + (d == 64), 0, 0])
+    a = np.array(rows, float)
+    if os.getenv("RANK", "0") == "1":
+        a[np.isin(a[:, 2], [10, 11]), 2] = 13
+    return a
+
+
+def costs(x, rows, size):
+    # Group the active terms by edge, with k representing the quadratic price family.
+    t = x.ravel()
+    u = x[:, [1, 2, 0]].ravel()
+    v = x[:, [2, 0, 1]].ravel()
+    C = np.zeros((len(t), len(rows)))
+    h = 1 + t
+    s = u + v
+    g = u - v
+    for k in np.unique(rows[:, 2]).astype(int):
+        idx = np.flatnonzero(rows[:, 2] == k)
+        rr = rows[idx]
+        a = np.maximum(0, 1 - np.abs(t[:, None] * rr[:, 0] - rr[:, 1]))
+        if k == 12:
+            C[:, idx] = a * (
+                rr[:, 4] - (size - 2) * np.maximum(0.0, 1 + (s[:, None] - 1) * rr[:, 3])
+            )
+            continue
+        if k == 1:
+            J = h
+            Y = np.maximum(0, np.minimum(s, 0.0) ** 2 - h)
+        elif k == 2:
+            J = 2 * (1 - t)
+            Y = np.maximum(0, g * g - 1 + t)
+        elif k in (10, 11, 13):
+            J = np.minimum(h, -16 * t if k == 10 else (0.0031 if k == 11 else 0) - 15 * t)
+            Y = np.maximum(0, np.maximum(s, 0.0) ** 2 - h)
+        else:
+            J = (k - 2) * np.maximum(0, k - 1 - k * h)
+            Y = np.maximum(0, (k - 1) * np.maximum(s, 0.0) ** 2 - k * h)
+        C[:, idx] = a * (J - (size - 2) * Y)[:, None]
+    return C.reshape(len(x), 3, -1).sum(axis=1)
+
+
+lib = ct.CDLL("./p.so")
+real = ndpointer(dtype=np.float64, flags="C_CONTIGUOUS")
+i = ct.c_int
+d = ct.c_double
+lib.scan.argtypes = [i, i, d, i, real, real, i, real, real, real, real, i, real]
+lib.scan.restype = i
+lib.maximize_prices.argtypes = [i, i, d, i, real, real, real, real, i, real, real, i, d]
+lib.maximize_prices.restype = None
+
+
+class Fit:
+    def __init__(self, size=N, b=b, F=F, fees=prices):
+        self.size = size
+        self.rules = rules(size)
+        self.b = b
+        self.F = F
+        self.fees = fees
+
+    def arg(self):
+        return (16, len(self.F) - 1, self.size, len(self.rules), self.rules, self.fees)
+
+    def linear(self, t, changes=(), full=False):
+        v, pair, scale, D = r9.linearize(
+            t, self.F, self.b, changes, n=16, size=self.size, basis_fn=basis
+        )
+        f = costs(t, self.rules, self.size)
+        v += f @ self.fees
+        unit = (self.size - 1) ** 2 / np.clip(scale, 0.4, 30.0)
+        if not full:
+            return v * unit
+        return v, unit, pair, f, D
+
+    def grid(self, L=128, extra=(), maximum=2000):
+        a = np.arange(-L, L // 2 + 1) / L
+        x = np.unique(
+            np.r_[
+                a,
+                extra,
+                [
+                    -1.0,
+                    -0.875,
+                    -0.75,
+                    -0.5,
+                    -0.25,
+                    -1 / 6,
+                    -0.125,
+                    -0.0625,
+                    0.5 - 1 / 64,
+                    0.5 - 1 / 256,
+                    0.5,
+                ],
+            ]
+        )
+        s = self.b.sum()
+        p = np.ones_like(x)
+        q = x
+        diag = np.full_like(x, s)
+        pair = 0.0
+        for j, u in enumerate(self.b, 1):
+            pair += u * q
+            p, q = q, ((2 * j + 14) * x * q - j * p) / (14 + j)
+        Y = np.empty((len(x), len(x), len(self.F)))
+        for k, g in enumerate(self.F):
+            v = basis(x, len(g) - 1, k) @ g
+            Y[:, :, k] = v @ v.T
+            diag += (1 - x * x) ** k * np.sum(v * v, axis=1)
+        pair += diag / (self.size - 1)
+        ans = np.empty((maximum, 4))
+        count = lib.scan(*self.arg(), len(x), x, pair, Y, diag, maximum, ans)
+        return ans[:count]
+
+    def refine(self, x, it=75, eps=0.0007):
+        y = np.empty((len(x), 4))
+        lib.maximize_prices(
+            *self.arg(),
+            self.b,
+            np.concatenate([u.ravel() for u in self.F]),
+            len(x),
+            np.ascontiguousarray(x[:, :3]),
+            y,
+            it,
+            eps,
+        )
+        return y
+
+
+if __name__ == "__main__":
+    fit = Fit()
+    st = time.time()
+    z = fit.grid(int(sys.argv[1]) if len(sys.argv) > 1 else 128)
+    print("grid", len(z), time.time() - st)
+    print(z[:10])
+    x = z[:, :3]
+    t = fit.linear(x)
+    print("discrepancy", np.max(abs(t - z[:, 3])), z[np.argmax(abs(t - z[:, 3]))])
+    a = fit.refine(x, 0)
+    A = fit.linear(x, full=True)[0]
+    print("eval3 discrepancy", max(abs(A - a[:, 3])))
+    st = time.time()
+    z0 = fit.refine(x)
+    print("refined", time.time() - st)
+    y = z0[:, :3]
+    v = fit.linear(y)
+    j = v.argsort()[::-1]
+    np.savez("grid", x=x, y=y[j], v=v[j])
+    print(np.c_[y[j[:25]], v[j[:25]]])
+    print("counts", [(u, int(sum(v > -u))) for u in [1, 5, 20, 50, 100, 200, 500]])

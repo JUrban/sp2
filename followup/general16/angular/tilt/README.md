@@ -32,3 +32,8 @@ The [regression test](test.cpp) tries 25000 boxes on all three supported meshes,
 g++ -std=c++20 -O2 -Wall -Wextra -fopenmp -fsanitize=undefined -fno-sanitize-recover=all test.cpp -lgmpxx -lgmp -o /tmp/angular-tilt
 /tmp/angular-tilt
 ~~~
+## Equivalent input as a regression check
+
+Take the 7026 certificate. Use price indices starting at zero. Move nonzero prices from indices 2 through 6 to directions $(64,64)$ on mesh 16 at the original knots. The original positive allowance there is $1+t$ throughout those hats. Move indices 15 through 38 to directions $(-64,-64)$, and indices 39 through 46 to directions $(-64,64)$ with twice the price since the original difference terms added the two signs. This gives 37 additional entries in the test. The numerical search is not used. Both readers agreed on the exact integer reconstruction and both continuum checks passed for this rearrangement.
+
+[Input comparison](split.read) · [Full-degree test](split.log) · [Separate replay](split.cover)

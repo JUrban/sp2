@@ -2,14 +2,14 @@
 
 [Statement and replay](README.md) · [Second reader](independent.py) · [Second subdivision algorithm](cover.cpp) · [Driver](cover.sh)
 
-These checks concern the 7034, 7037, 7044, 7057, 7091 and 7099 upper bounds for the kissing number. All use the same domain and degree $d=36$. The two verifier implementations use many of the same mathematical ideas. All work here is internal to the project. Outside review is welcome.
+These checks concern the 7032, 7034, 7037, 7044, 7057, 7091 and 7099 upper bounds for the kissing number. All use the same domain and degree $d=36$. The two verifier implementations use many of the same mathematical ideas. All work here is internal to the project. Outside review is welcome.
 
 ## What must be verified
 
-For 7034, 7037, 7044 and 7057 the [exact positive allowance](rank.md) applies on both meshes, enabled by rank mode 1. The earlier witnesses use mode 0. The statement and the first implementation are described in the [guide](README.md). In addition to that implementation the script below uses the new reader without importing the upstream library and performs a separate check on the whole domain. Set the environment variable SANITIZE to 1 to request the compiler's undefined behavior checks.
+For 7032, 7034, 7037, 7044 and 7057 the [exact positive allowance](rank.md) applies on both meshes, enabled by rank mode 1. The earlier witnesses use mode 0. The statement and the first implementation are described in the [guide](README.md). In addition to that implementation the script below uses the new reader without importing the upstream library and performs a separate check on the whole domain. Set the environment variable SANITIZE to 1 to request the compiler's undefined behavior checks.
 
 ~~~sh
-bash cover.sh 7034 8
+bash cover.sh 7032 8
 ~~~
 
 First check every Gram matrix and reconstruct the two polynomial parts in the monomial basis. For explicit formulas write $(a)_j=a(a+1)\cdots(a+j-1)$. The coefficient of $X^{k-2i}$ in $P_k^{(n)}(X)$ is

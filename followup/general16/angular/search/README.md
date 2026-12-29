@@ -8,7 +8,7 @@ Run the following to reproduce the uncompressed input bytes from each saved floa
 bash rebuild.sh
 ~~~
 
-[Smoke test](smoke.log) also exercises the numerical search for one step on a small mesh when run with the flag `--smoke`. Its last line concerns a trial update on a reduced mesh. All six certificates are compared before this trial.
+[Smoke test](smoke.log) also exercises the numerical search for one step on a small mesh when run with the flag `--smoke`. Its last line concerns a trial update on a reduced mesh. All seven certificates are compared before this trial.
 
 ## Methods and attribution
 
@@ -38,3 +38,6 @@ Start from [the last large step](start7037.npz) after 900 iterations at target 7
 Start from [the saved checkpoint](start7034.npz). This comes from the same large-step search at target 7027 with further updates using a local second derivative estimate. For each degree take the second derivatives of the trial function with respect to a column of the matrix factor, averaged with the preceding active multipliers. In the coordinates used to penalize the column updates, diagonalize this matrix and shrink the trial steps by a factor of $1/\sqrt{1+1.35\max(0,\lambda)}$ on an eigendirection of eigenvalue $\lambda$. This reduces oscillations from changing the factors close to the boundary.
 
 [Continue the search](continue7034.sh) at target 7035. [Short-step log](trial7034.log). The input for the first diagnostic uses step 23, since that had better sampled margin than step 24. From 205661 candidate cells, local optimization finds a maximum of 33.64. One correction leaves about 0.086 on the later diagnostic, the next leaves a fully negative range. [Corrections](repair7034.log) and [saved parameters](f7034.npz). Both exact checks passed. The floating point diagnostics enter neither proof.
+## 7032
+
+[Final continuation](continue7032.sh) at target 7033 using the [checkpoint](start7032.npz) after 376 steps of the regularized continuation at target 7027, starting step numbers at zero. Use step 29 in the [short-step log](trial7032.log). After one [repair](repair7032.log) from 207225 candidate cells the [saved parameters](f7032.npz) produce the new certificate. The diagnostic on 202669 remaining cells gave a maximum near −0.469. This last number is exploratory. The exact proofs are the two replays under [7032](../record/7032).

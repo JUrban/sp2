@@ -1,0 +1,32 @@
+--- a/weightcap.py
++++ b/extended.py
+@@ -1,3 +1,4 @@
++from joint import Quad
+ """Cyclic and projected inequalities for arbitrary packings. Numerical search."""
+ 
+ from general import *
+@@ -195,6 +196,8 @@
+         V, D, R = self.dom(Y)
+         sc = np.maximum(1, np.max(abs(R), axis=1)) ** -0.5
+         single = self.gamma*expr.row(self.T,Y) + V @ self.aux + D @ self.G + R @ self.z
++        self.quad=Quad(self.T,cons)
++        single += self.quad.row(Y)
+         for cap in self.caps:
+             single += cap.single(Y) @ vec(cap.C)
+             cons.append(cap.mat >> eig * np.eye(cap.mat.shape[0]))
+@@ -206,13 +209,13 @@
+                 if i
+                 else 0.0
+             )
+-            cons.append(self.block(x, i) * 100 <= -float(os.getenv("TE", "2e-5")) - guard)
++            cons.append((self.block(x, i)+self.quad.term(x,i)) * 100 <= -float(os.getenv("TE", "2e-5")) - guard)
+         prob = cp.Problem(cp.Minimize(cp.sum(self.z) + self.G0 / (2 * N)), cons)
+         sol = prob.solve(
+             solver="CVXOPT",
+             kktsolver=blkcvx.setup,
+             verbose=bool(int(os.getenv("DEBUG", "0"))),
+-            max_iters=100,
++            max_iters=210,
+             feastol=float(os.getenv("TOL", ".01")),
+             abstol=float(os.getenv("ABS", "1.e-7")),
+             reltol=5.0e-8,

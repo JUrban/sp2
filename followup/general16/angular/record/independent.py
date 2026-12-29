@@ -197,7 +197,18 @@ def charges(data):
     require(all(type(x) is int and 0 <= x <= 2**40 and m * x <= 2**53 for x in prices))
     cap = [projected(e, i, m) for e in (16, 64, 256) for i in range(-30, 23)]
     extra = [v for i in range(-75, -3) for v in slope(i)]
-    return [m, 16] + prices[:227] + cap, prices[227:299] + extra + prices[299:] + [0]
+    additional = prices[227:299] + extra + prices[299:] + [0]
+    if "tilt" in data:
+        rows = data["tilt"]
+        require(type(rows) is list and 0 < len(rows) <= 1024)
+        additional.append(len(rows))
+        for mesh, i, a, b, p in rows:
+            require(all(type(v) is int for v in (mesh, i, a, b, p)))
+            require(mesh in (16, 64, 128) and -mesh <= i <= mesh // 2)
+            require(1 <= abs(a) <= 96 and 1 <= abs(b) <= 96)
+            require(0 < p <= 2**40 and m * p <= 2**53)
+            additional.extend((mesh, i, a, b, p))
+    return [m, 16] + prices[:227] + cap, additional
 
 
 def compare(data, result):
@@ -206,6 +217,10 @@ def compare(data, result):
     w, u, bits, _ = external.coupled(16, data["N"], data)
     a, b, c = external.bisector_grid({**data, "prices": data["prices"][:227]}, bits, w, u)
     g = external.neighbors.corrections(data, None)
+    if "tilt" in data:
+        from tilt import extra_terms
+
+        g = [*g, *extra_terms(data)]
     for name, i, j in zip(("tensor", "edge", "coarse", "additional"), result, (a, b, c, g)):
         require(i == list(j))
         print("All", len(i), name, "integers agree.")

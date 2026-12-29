@@ -59,7 +59,8 @@ Z big() {
 struct Price {
   I mesh, pos, p, kind, e, limit;
   // Square positive sum (0), negative sum (1), signed difference (2,3),
-  // integer strengthening for r=1..7 (4..10), linear ramp (11).
+  // integer strengthening for r=1..7 (4..10), linear ramp (11),
+  // tilted projection (12) with e,limit the signed coefficients in units of 1/64.
 };
 vector<Price> charges;
 void read_prices() {
@@ -107,7 +108,20 @@ void read_prices() {
   row(64, -37, -1, 0);
   row(64, -63, 4, 1);
   row(64, 1, 32, 2);
-  check(integer() == 0 && integer() == 0);
+  check(integer() == 0);
+  if (mode == 2) {
+    I count = integer();
+    check(count > 0 && count <= 1024);
+    for (I idx = 0; idx < count; ++idx) {
+      I d = integer(), v = integer(), p = integer(), q = integer(), w = integer();
+      check((d == 16 || d == 64 || d == 128) && v >= -d && v <= d / 2);
+      check(-96 <= p && p <= 96 && -96 <= q && q <= 96 && p && q);
+      check(w > 0 && w <= (I(1) << 40) && w * other <= (I(1) << 53));
+      charges.push_back({d, v, w, 12, p, q});
+      charges.push_back({d, v, w, 12, q, p});
+    }
+  }
+  check(integer() == 0);
   string end;
   check(!(cin >> end));
 }
@@ -130,14 +144,18 @@ Plane allowance(const Rect &box, bool &crossing, bool invert = false) {
   for (int i = 0; i < 3; i++) {
     auto [a, b] = box[i];
     int j = (i + 1) % 3, k = (i + 2) % 3;
-    I uj = box[j].second - box[j].first, uk = box[k].second - box[k].first;
     for (auto R : charges) {
       I center = (U / R.mesh) * R.pos, step = U / R.mesh;
       if (a >= center + step || b <= center - step)
         continue;
       I kind = R.kind;
-      bool revj = kind == 1 || kind == 3, revk = kind == 1 || kind == 2;
-      I s0 = (revj ? -box[j].second : box[j].first) + (revk ? -box[k].second : box[k].first);
+      bool tilt = kind == 12;
+      I wj = tilt ? abs(R.e) : 1, wk = tilt ? abs(R.limit) : 1;
+      bool revj = kind == 1 || kind == 3 || (tilt && R.e < 0);
+      bool revk = kind == 1 || kind == 2 || (tilt && R.limit < 0);
+      I uj = wj * (box[j].second - box[j].first), uk = wk * (box[k].second - box[k].first);
+      I s0 =
+          wj * (revj ? -box[j].second : box[j].first) + wk * (revk ? -box[k].second : box[k].first);
       I s1 = s0 + uj + uk;
       I r = (kind >= 4 && kind <= 10) ? kind - 3 : 0;
       I A = r + 1, B = r ? r + 2 : 1, sign = (kind == 2 || kind == 3) ? -1 : 1;
@@ -147,15 +165,19 @@ Plane allowance(const Rect &box, bool &crossing, bool invert = false) {
       I t0 = (a + b) / 2;
       Z p = max(I(0), (s0 + s1) / 2);
       bool ramp = kind == 11;
-      bool choose =
-          ramp ? U + R.e * ((s0 + s1) / 2 - U) > 0 : A * p * p > B * Z(U) * (U + sign * t0);
+      if (tilt)
+        sign = R.e * R.limit;
+      auto square = [&](I t) -> Z {
+        return tilt ? (Z(wj * wj + wk * wk) * U * U) / 2 + Z(sign) * t * U : Z(U) * (U + sign * t);
+      };
+      bool choose = ramp ? U + R.e * ((s0 + s1) / 2 - U) > 0 : A * p * p > B * square(t0);
       bool uncertain;
       if (ramp) {
         uncertain = U + R.e * (s0 - U) <= 0 && U + R.e * (s1 - U) > 0;
       } else {
         Z mx = max(I(0), s1), mn = max(I(0), s0);
-        uncertain = A * mx * mx > B * Z(U) * (U + (sign > 0 ? a : -b)) &&
-                    A * mn * mn <= B * Z(U) * (U + (sign > 0 ? b : -a));
+        uncertain = A * mx * mx > B * square(sign > 0 ? a : b) &&
+                    A * mn * mn <= B * square(sign > 0 ? b : a);
       }
       if (uncertain) {
         crossing = true;
@@ -171,7 +193,7 @@ Plane allowance(const Rect &box, bool &crossing, bool invert = false) {
         I h = U - R.mesh * abs(at - center);
         if (h <= 0)
           return 0;
-        Z H = Z(U) * (U + sign * t);
+        Z H = square(t);
         Z q = ramp  ? R.limit * Z(U) * U
               : cut ? extra - rank * Z(t) * U
               : r   ? r * max(Z(0), A * Z(U) * U - B * H)
@@ -180,7 +202,9 @@ Plane allowance(const Rect &box, bool &crossing, bool invert = false) {
           Z fee = ramp ? Z(U) * (U + R.e * (s - U)) : A * p * (2 * s - p) - B * H;
           q -= other * fee;
         }
-        Z scaled = (q + (Z(1) << 24) - 1) >> 24;
+        // Tilted directions have scale 64 and we average two orders.
+        int shift = tilt ? 37 : 24;
+        Z scaled = (q + (Z(1) << shift) - 1) >> shift;
         return (scaled * R.p * h + (Z(1) << 63) - 1) >> 63;
       };
       Z f0 = vertex(a, a, s0), f1 = vertex(a, a, s1), g0 = vertex(b, b, s0), g1 = vertex(b, b, s1);
@@ -550,7 +574,8 @@ void initial(Tensor &t, const Tile &box) {
 }
 int main(int argc, char **argv) {
   // Mode 0 uses the original rank allowances. Mode 1 uses the paired bound.
-  check(argc == 2 && (string(argv[1]) == "0" || string(argv[1]) == "1"));
+  // Mode 2 adds an arbitrary list of tilted directions to mode 1.
+  check(argc == 2 && (string(argv[1]) == "0" || string(argv[1]) == "1" || string(argv[1]) == "2"));
   mode = atoi(argv[1]);
   diagnose = getenv("SHOW_CELLS");
   if (getenv("KEEP_DEGREE"))

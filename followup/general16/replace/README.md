@@ -12,6 +12,8 @@ In the terminology of [Fejes Tóth, Kuperberg and Kuperberg](https://arxiv.org/a
 
 [Arbitrarily many changes](edge/README.md) require at least 100.35 touching pairs of deleted balls per genuine insertion. This yields the sharp bound when the deleted sites have at most 200.7 deleted neighbors on average. A variant allows displacement of the retained sites by 0.001 with a maximum degree of 200 among the missing sites.
 
+[Two angular tests](line/README.md) apply only to the insertion list. The second allows arbitrary heights in each column and the sum of movement tolerances can reach 0.004 for strict loss. [Approximate placements of Voronoi cells](tiles/README.md) give sharpness with independent orientations on all sites, including a family of convex bodies with rounded edges.
+
 [Any hyperplane reflection](mirror/README.md) allows a different set of orientations at all relative translations with explicit displacement tolerance $10^{-16}$. The perfect matching is obtained from a tiling of a line.
 
 [Matching two close orientations](match/README.md) removes the cardinality limit when the reference is Barnes–Wall and each insertion lies sufficiently close to it or to a second copy, with an arbitrary translation and a sufficiently small relative rotation. The loss is strict for every nontrivial finite change. [Confinement](hull/README.md) applies to arbitrary insertions without giving the full count.

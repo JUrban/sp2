@@ -11,3 +11,4 @@ In particular this permits neighborhoods where the earlier [two-shell bound](../
 * [Pages 5–7](transfer.pdf#page=5) handle at least thirty inner sites with arbitrary outer points. With no inner sites use the [outer-only theorem](../star/README.md). The geometric reductions and overlap estimates are in [the two-shell paper](../mixed/mixed.pdf).
 
 The mixed inequality with arbitrary occupation of both shells is open. The density problem with arbitrary sites of the reciprocal grid also remains open.
+[Numerical test](search/README.md). The joint moment relaxation allows numerical excess already with one inner point. This does not constitute a counterexample to the inequality.

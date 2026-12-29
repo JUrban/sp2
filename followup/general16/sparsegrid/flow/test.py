@@ -1,5 +1,7 @@
 """Independent finite counts. Use Python 3.10+ without third-party modules."""
 
+import re
+from pathlib import Path
 from collections import Counter
 from itertools import combinations, product
 from functools import reduce
@@ -56,6 +58,12 @@ def simplex():
     T = [s for s in combinations(range(1, 16), 5) if reduce(xor, s) == 0]
     check(len(T) == 168)
     U = [T[i] for i in (0, 21, 66, 123, 160, 167)]
+    # Read the six supports from the displayed array, not just the generator.
+    paper = Path(__file__).with_name("flow.tex").read_text(encoding="utf-8")
+    table = paper.split(r"\begin{array}{lllll@{\qquad}lllll}")[1].split(r"\end{array}")[0]
+    entries = [int(x) for x in re.findall(r"\d+", table)]
+    check([tuple(entries[i : i + 5]) for i in range(0, len(entries), 5)] == U)
+    print("checked six displayed supports", U)
     check(all(len(set(a) & set(b)) == 1 for a, b in combinations(U, 2)))
     E = [signed(s, v) for s in U for v in product((1, -1), repeat=5) if v.count(-1) % 2 == 0]
     check(

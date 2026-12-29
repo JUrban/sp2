@@ -22,3 +22,4 @@ python3 -ISB test.py
 ~~~
 
 Compare [first log](link/check.log), [second log](link/audit.log) and [small counts](test.log). The first check uses the rank argument from page 3. The audit regenerates all negative-pair orbits from the four basis elements and also covers the case with products zero and minus one by search. Both use integers. In testing, the 15-clique control caught a missing complement in the audit search. It has been corrected. The two checks were written in the same project and external review is welcome.
+**Correction, December 29 at 14:17 UTC.** Two entries in the last row of the signed five-set example on page 2 were transcribed incorrectly. The last two supports are $(7,8,9,10,12)$ and $(7,11,13,14,15)$. The generator in the original check already used these supports. The checker now also reads and compares the six sets printed in the LaTeX source. The upper bounds do not depend on this construction.

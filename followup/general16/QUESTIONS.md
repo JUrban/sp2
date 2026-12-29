@@ -2,13 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 02:51 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 03:11 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
 
-**Pair tests.** [The linear estimate](defect/linear/README.md) now gives a proportional error with a near-even test. It tolerates a tiny constant fraction of errors at *every* site at zero asymptotic cost. Can one obtain this for wider intervals or for a test on directional pairs alone? The main target is to allow a macroscopic fraction of failures. In particular evaluate the scope of the majority argument in Section 2 for arbitrary occupation in a dual lattice. Any sharp general argument along this line needs a way to dispense with the grid hypothesis.
+**Pair tests.** [The linear estimate](defect/linear/README.md) now gives a proportional error with a near-even test. It tolerates a tiny constant fraction of errors at *every* site at zero asymptotic cost. [The wider test](defect/wide/README.md) using the whole half-circle has now succeeded, with a stability term. [Directional plan](defect/cone/plan.md) for identifying an adequate grid from three separated sets. Test whether a similar argument over many translated windows gives a density estimate for a sparse set of distances or a condition on an average over the phases. At present no reason forces a general packing to have few exceptions. On the full dual [Proposition 2](sparsegrid/even/even.pdf#page=3) identifies a single correlation term on odd squared distances. Can it be bounded from separation?
 
 **Unrestricted angular information.** [The new 7091 certificate](angular/record/README.md) is below the comparison value 7117. [The weighted test](angular/plan.md) suggests a very limited density improvement, even assuming a weighted count as strong as 4320. For a structural gain try using simultaneous equality of many [positive-bisector estimates](angular/record/rank.md) or consistency of counts seen at the two diagonals of an ordered quadrilateral. This must provide geometric information beyond a sharper scalar count. Prioritize unrestricted packings.
 

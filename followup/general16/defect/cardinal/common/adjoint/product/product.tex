@@ -1,0 +1,360 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The signed energy on the product grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PRODUCT GRID}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\vv}{\mathsf T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ve}{\mathbf e}
+\begin{document}
+{\noindent\color{leaf}\sffamily\bfseries RESEARCH DRAFT\quad / \quad SIGNED ENERGY}\par
+\vspace{6pt}
+{\noindent\LARGE\bfseries\color{ink}The signed energy on the product grid\par}
+\vspace{6pt}
+
+\section{An extension to the second grid}
+
+Write $M=E_8\oplus E_8$, with minimum squared norm two.
+Let $X\subset M$ be any copy of Barnes--Wall of minimum
+squared norm four. Use the signed radial Schwartz function $C$
+of \cite[Proposition 3]{card}. We prove the following
+counterpart of \cite[Theorem 1]{adj}.
+
+\begin{theorem}\label{main}
+There is a constant $\eps_0>0$ with the following property.
+Let $Y$ be any finite subset of $M$ and move each $y\in Y$
+to $z_y$ within distance $\eps_0$ of $y$, keeping mutual
+distances at least two. Then for arbitrary real weights $f_y$,
+\[
+  \sum_{y,w\in Y} f_y f_w C(z_y-z_w)
+    \ \ge\  \sum_{x\in X}\left(\sum_{y\in Y} f_y C(x-z_y)\right)^2 .
+\]
+Equality holds exactly when $z_y\in X$ for all $y$ with $f_y\ne0$.
+\end{theorem}
+
+This includes independent motions of sites in all sixteen
+cosets of $X$ in $M$ together. For sites outside $X$ this
+was proved in \cite{common}. The tolerance is existential.
+The same sign just for unit weights on \emph{arbitrary} finite
+sets of mutual distances at least two would imply the general
+number density bound $1/16$, by \cite{common}. Our hypothesis
+on the initial grid is restrictive. The density conclusion in
+this regime is already available by other methods.
+
+\paragraph{Reduction from the preceding paper.}
+For $t\in\R^{16}$ set
+\[
+  \phi_a(t)=\sum_{v\in M,\ |v|^2=a}\cos(v\cdot t),\quad
+  K=1+\phi_2/32,\quad F=480+30\phi_2+\phi_4 .
+\]
+By the argument in \cite{adj} starting at (2.1), it is sufficient
+to prove, for all $t$,
+\begin{equation}\label{mainmat}
+  \begin{pmatrix}
+    30000 K & -(\nabla F)^\vv\\
+     -\nabla F & \nabla^2(F-4\phi_2)+
+     (480 K+F/8-\phi_2/2)I
+  \end{pmatrix}\succeq 0 .
+\end{equation}
+Indeed, here the correction $-\nabla^2\phi_2-\phi_2 I/8$ has
+coefficient four in place of six. In the estimate on the
+sampling lattice the vector field is supported on $X$.
+Every correction term vanishes there because the roots of $M$
+are absent from $X-X$. In particular the curvature estimate
+of \cite{adj} has unchanged constants.
+
+\newpage
+\section{Splitting the matrix into two factors}
+
+Write $\phi$ and $\psi$ for the sums on $E_8$ alone, at squared
+norms two and four respectively. Use
+\[
+   k=16+\phi,\quad h=112+14\phi+\psi,\quad
+   \ell=\nabla k,\quad j=\nabla h,\quad U=\nabla^2k,\quad V=\nabla^2 h.
+\]
+Use primes for the quantities at the second argument of
+$t\in\R^8\oplus\R^8$. The shell decomposition gives
+\[
+   32K=k+k',\quad F=h+h'+kk',\qquad \nabla F=(j+k'\ell,j'+k\ell').
+\]
+Define $L(p)=\max(-8p,52p-7680)$.
+
+\begin{lemma}\label{one}
+On one factor $0\le k\le256$, $h\ge L(k)$ and for $p=0,128,256$
+\begin{equation}\label{factor}
+ A_p=
+ \begin{pmatrix}
+   768 k&0&j^\vv\\
+   0&pk&p\ell^\vv\\
+   j&p\ell& V+(p-4)U+\lambda I
+ \end{pmatrix}\succeq0,\qquad
+ \lambda=\frac{29}{2}(k+p)+16+\frac{h+pk+L(p)}8.
+\end{equation}
+\end{lemma}
+
+We prove the lemma in Sections 3--5. First we finish the reduction.
+By affine interpolation on each side of the breakpoint $128$,
+\eqref{factor} holds on $0\le p\le256$.
+
+\begin{proof}[Proof of Theorem~\ref{main} from Lemma~\ref{one}]
+Assume $k,k'>0$. By real analyticity and $k(0)=256$ such arguments
+are dense. Take $p=k'$ in \eqref{factor} and increase $L(k')$ to
+$h'$. Also use the corresponding inequality with primes reversed.
+In each take the Schur complement of the middle scalar entry, then
+embed them with a common top coordinate and separate lower blocks.
+The sum has top value $768(k+k')$ and coupling $(j,j')$.
+
+The lower diagonal blocks are those in \eqref{mainmat}, with
+$(k'/k)\ell\ell^\vv$ and $(k/k')\ell'(\ell')^\vv$ subtracted.
+To restore both blocks and obtain the cross Hessian
+$\ell(\ell')^\vv$, add the outer square of
+\[
+            \big(\sqrt{kk'},\ \sqrt{k'/k}\,\ell,\ \sqrt{k/k'}\,\ell'\big).
+\]
+This also gives exactly the desired coupling after a sign change
+of the top coordinate. Its top cost is
+$kk'\le128(k+k')$, and $768+128<30000/32$.
+Adding the remaining diagonal term proves \eqref{mainmat}.
+Continuity removes the positivity restriction.
+\end{proof}
+\newpage
+\section{A cover by six boxes}
+
+Use the representation $E_8=D_8\cup(D_8+(\tfrac12,\ldots,\tfrac12))$.
+Translate the argument by $2\pi E_8$ to minimize its length.
+This preserves all quantities in \eqref{factor}. Take a vector
+of squared norm four maximizing the inner product with the new
+argument. By a symmetry of $E_8$ send it to $2\ve_1$. This only
+changes the matrices by orthogonal conjugation. For transitivity,
+reflect $2\ve_1$ in the all-positive half root. Reflect
+$\ve_1+\cdots+\ve_4$ in a half root with just one negative
+entry on that support. Each image has one absolute entry $3/2$
+and the others $1/2$. Such vectors in $E_8$ have an odd number
+of negative entries, so form a single orbit under permutations
+and even sign changes.
+
+Let $a$ be the first coordinate of the argument, with the remaining
+absolute coordinates $\theta_2\ge\cdots\ge\theta_8$ after sorting.
+Projection on the doubled axes gives $a\ge\theta_2$.
+Comparison with translations by $2\pi$ times roots and projection
+on the other squared-norm-four vectors give
+\[
+ a+\theta_2\le2\pi,\qquad
+ a\ge\theta_2+\theta_3+\theta_4,\qquad
+ a\ge\theta_2+\cdots+\theta_7-\theta_8 .
+\]
+In the last test put $3/2$ in the first position and align the
+other signs, reversing the last one if necessary.
+
+Set $\theta_1=\min(a,2\pi-a)$, still the largest folded coordinate.
+Write $r=4\arctan(1/3)>2\pi/5$ since
+$\tan^2(\pi/10)=1-2/\sqrt5<1/9$. We have
+$2\pi\ge a+\theta_2\ge 5\theta_5$. Thus at most four angles
+exceed $r$. If four do, $2\pi\ge a+\theta_2>2\theta_2+2r$ gives
+$\theta_2<\pi-r=4\arctan(1/2)$.
+Consequently in the variables $\tan(\theta_i/4)$ the following
+boxes suffice up to permutation, with $A=[0,1/3]$, $B=[1/3,1]$,
+$H=[1/3,1/2]$, $J=[1/2,1]$,
+\begin{equation}\label{boxes}
+        A^{8-m}B^m\quad(0\le m\le3),\qquad A^4H^4,\qquad A^4H^3 J .
+\end{equation}
+
+Write $c_i=\cos(\theta_i/2)$, $s_i=\sin(\theta_i/2)$,
+$u_i=\cos\theta_i$, $w_i=\sin\theta_i$. Let $e_m$ be the elementary
+symmetric functions of $u$. For suitable signs $\eta,\tau$ the
+folded sums are
+\begin{align}
+  \phi&=4e_2+128\left(\eta\prod_i c_i+\tau\prod_i s_i\right),\notag\\
+  \psi&=16e_4+2\sum_i\cos(2\theta_i)\notag\\
+    &\quad+128\left(\eta\sum_i\cos(3\theta_i/2)\prod_{j\ne i}c_j
+             -\tau\sum_i\sin(3\theta_i/2)\prod_{j\ne i}s_j\right).
+             \label{fold}
+\end{align}
+The minus in the last term comes from odd sign parity on the
+half-integral vectors of square four. A negative coordinate
+changes the sine product sign. Replacing $a$ by $2\pi-a$ changes
+the cosine product sign. Derivatives transform by the corresponding
+coordinate reflections. It suffices to check all four choices
+of signs in every box, differentiating the folded formulas.
+\newpage
+\section{Polynomial certificate}
+
+The bound $k\le256$ follows at once from the 240 roots. We check
+the nonnegativity of the three scalars
+$k,\ h+8k,\ h-52k+7680$ and positive semidefiniteness of
+\eqref{factor} at all three parameters. At $p=0$ we can omit
+the second row and column.
+
+\paragraph{Positive terms removed on the first box.}
+On $A^8$ alone, write
+\[
+  Z=\prod_i c_i^2,\qquad b_i=w_i\prod_{j\ne i}c_j^2 .
+\]
+Before testing $A_p$, subtract the following matrices when the
+indicated conditions apply. For $\eta=1$, $p=256$, subtract
+\[
+ \begin{pmatrix}
+ 196608Z^2&0&-1920Z b^\vv\\
+ 0&65536 Z^2&-15360Z b^\vv\\
+ -1920 Z b&-15360 Z b&3624 b b^\vv
+ \end{pmatrix}.
+\]
+It is positive semidefinite since
+$1920^2/196608+15360^2/65536\le3624$.
+For $\eta=-1$ and $p=0$ subtract $8bb^\vv$ from the bottom block.
+For $\eta=-1$ and $p>0$ subtract from the last nine rows and columns
+\[
+   p\begin{pmatrix}
+          3|b|^2/2&4Z b^\vv\\4Zb&(32/3)Z^2I
+      \end{pmatrix},
+\]
+positive semidefinite by Cauchy--Schwarz.
+
+\paragraph{Change of variables.}
+If the interval has endpoints $a/c,b/d$ in lowest terms, set
+\[
+ \tan(\theta/4)=\frac{a+bx}{c+dx},\qquad
+ D(x)=(a+bx)^2+(c+dx)^2,\qquad 0\le x<\infty .
+\]
+Upper endpoints follow by continuity. Clear the common
+denominator $\mathcal D=\prod_i D_i(x_i)^4$ in all six tests.
+Indeed $\exp(i\theta/2)=(c+dx+i(a+bx))^2/D(x)$.
+The expressions use frequencies at most two per coordinate, also
+after differentiation and in all subtracted terms. We thus have
+polynomials of degree at most eight in each variable.
+
+\paragraph{Symmetric adjustments.}
+Write $d_n=[x^n]\mathcal D$ for an unnormalized coefficient.
+Within a group of equal intervals take an exponent tuple $n$
+with two equal entries $q,q$. Let $n'$ replace them by
+$q-1,q+1$. Let $O_n,O_{n'}$ be the respective orbits under
+permutations preserving the intervals. With $z>0$ add
+$z d_n$ to the coefficient at each member of $O_n$, and subtract
+$z d_n |O_n|/|O_{n'}|$ at each member of $O_{n'}$. Use multiples
+of the identity in the matrix case. This only decreases the
+polynomial on the nonnegative orthant. Indeed the orbit mean of
+$x^{n'}$ dominates that of $x^n$ by averaging the two orders of
+the changed entries and using the arithmetic-geometric mean inequality.
+\newpage
+\section{Finite verification}
+
+Use precisely the following adjustments from Section 4 in all
+tests, for both signs independently.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Box & Exponents $n$ by interval & Replaced pair & $z$\\
+\midrule
+$A^8$ & $0^{8-j}1^j$, $j=6,7,8$ & $1,1$ & $1/32$\\
+$A^5 B^3$ & $8^5\mid 2^3$ & $2,2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The superscripts denote repetition. No other adjustments are used.
+Afterwards test each coefficient separately. A permutation within
+a group only conjugates the matrix by the same permutation in
+the last eight coordinates. Hence the number of exponent tuples
+required on a box with group sizes $m_i$ is $\prod_i\binom{8+m_i}8$.
+The counts in the order of \eqref{boxes} are
+\[
+       12870,\quad 57915,\quad 135135,\quad 212355,\quad
+          245025,\quad735075 .
+\]
+All scalar coefficients are nonnegative and all $16780500$
+matrix coefficients are positive semidefinite. Since the variables
+are nonnegative, this proves Lemma~\ref{one}.
+
+\paragraph{Reproduction.}
+The C++17 file \code{check.cc} uses the values and the first two
+derivatives of the one-dimensional trigonometric terms, combining
+them via the product rule in \eqref{fold}. It tests the resulting
+matrix coefficients by fraction-free symmetric elimination with
+GMP integers. A zero pivot requires all remaining entries in
+its row to vanish. At $p=0$ the omitted diagonal is filled with
+$k$ and tested as well. In the univariate polynomial stage,
+the absolute coefficient sum of $D$ and each numerator for
+the half angle is at most $29$. At most four such factors
+are multiplied, well within signed 64-bit arithmetic including
+the real and imaginary expansions and derivative factors.
+
+The second checker \code{differentiate.py} forms only the scalar
+polynomials initially. It uses $\cos(3\theta/2)=(2\cos\theta-1)
+\cos(\theta/2)$ and $\sin(3\theta/2)=(2\cos\theta+1)\sin(\theta/2)$.
+On cleared coefficients it applies
+\[
+  4(bc-ad) D^4\frac{\partial}{\partial\theta}\left(\frac{P}{D^4}\right)
+                 = DP'-4D'P
+\]
+once or twice in the relevant variables. It checks all signs
+of $\det(tI+T)$ for each symmetric matrix $T$ after positive
+integer scaling. Nonnegative coefficients exclude positive
+roots, hence negative eigenvalues.
+
+\begin{Verbatim}[fontsize=\small]
+g++ -O3 -std=c++17 -fopenmp check.cc -lgmpxx -lgmp -o verify
+OMP_NUM_THREADS=10 ./verify
+python -B differentiate.py --jobs 10
+\end{Verbatim}
+
+\begin{thebibliography}{4}
+\small\raggedright
+\bibitem{card}\emph{A signed partition of unity and local oscillations in dimension sixteen}, \code{../../../cardinal.pdf}.
+\bibitem{adj}\emph{Moving shared sites in the signed interpolation inequality}, \code{../adjoint.pdf}.
+\bibitem{common}\emph{Signed interpolation across an even lattice in dimension sixteen}, \code{../../common.pdf}.
+\end{thebibliography}
+\end{document}

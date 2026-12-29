@@ -4,7 +4,7 @@
 
 Theorem 1 proves the [signed interpolation inequality](../../README.md) near **any subset** of $D_{16}^+$, including all sixteen cosets of the sampling lattice $X$ together. Here $X$ is any Barnes–Wall lattice of minimum two in $D_{16}^+$. Each site can move independently within a sufficiently small fixed tolerance, under the requirement that the selected final positions have separation at least two. We allow arbitrary real weights. Equality requires the entire weighted support in $X$. This extends the [earlier result](../README.md) to moving shared sites. The sign for all finite separated sets would prove the general density bound. The present grid hypothesis is restrictive and already leads to the sharp density bound by earlier methods.
 
-The proof also gives a sufficient condition for the other even unimodular lattice $E_8\oplus E_8$. Equation (2.1) is verified here only on $D_{16}^+$. In the reduction the term with coefficient six can be changed to any scalar multiple since the root shell disappears on restriction to $X$.
+The proof also gives a sufficient condition for the other even unimodular lattice $E_8\oplus E_8$. Equation (2.1) is verified here on $D_{16}^+$. The [product-grid paper](product/README.md) proves the necessary estimate also for $E_8\oplus E_8$, completing this case. In the reduction the term with coefficient six can be changed to any scalar multiple since the root shell disappears on restriction to $X$.
 
 ## Structure of the proof
 

@@ -9,7 +9,7 @@ $$
 $$
 for arbitrary nonzero real weight vectors, with the [signed interpolation function](../README.md). In addition one can put any masses at the exact sites of $X$, which do not change the difference. The tolerance is existential.
 
-A coordinate permutation followed by an integer translation on page 1 gives a different orientation for which the theorem applies. This extends the [one-translate estimate](../phase/README.md) in one direction. Moving sites of $X$ in the same packing, arbitrary relative orientations and the sign for all finite separated sets are still open. The sign of this energy on counting measures would suffice for the general density bound. The present input hypotheses already give the sharp density bound by earlier results.
+A coordinate permutation followed by an integer translation on page 1 gives a different orientation for which the theorem applies. This extends the [one-translate estimate](../phase/README.md) in one direction. The simultaneous motion of sites in $X$ is treated in the follow-ups below. Arbitrary relative orientations and the sign for all finite separated sets are still open. The sign of this energy on counting measures would suffice for the general density bound. The present input hypotheses already give the sharp density bound by earlier results.
 
 ## Review points
 
@@ -19,4 +19,5 @@ A coordinate permutation followed by an integer translation on page 1 gives a di
 * Sections 13 and 14 transfer the quadratic term to $X$, where [the earlier Hessian inequality](../bend/README.md) applies. Other dependencies are the [modular proof](../../../../solo16/modular.pdf) on the equality patterns and periodic motions, plus [the two radial derivatives](../phase/phase.pdf).
 
 Run `python -B moments.py` here with NumPy to check Lemma 8 on all 65,536 sign characters of each grid. The proof in the paper does not need this test. All 12,870 zeros in the first case and 18,225 in the second gave second moments $-4I$ and $120I$ on the first two shells. This is an internal check on one calculation. The analytic argument awaits independent review.
-**Update.** [Moving shared sites](adjoint/README.md) now handles all sixteen cosets simultaneously in the $D_{16}^+$ case, including moving the shared sites. The corresponding matrix test is open here for $E_8\oplus E_8$.
+**Update.** [Moving shared sites](adjoint/README.md) now handles all sixteen cosets simultaneously in the $D_{16}^+$ case, including moving the shared sites.
+The [product-grid paper](adjoint/product/README.md) supplies the matrix estimate for $E_8\oplus E_8$, with a different coefficient on the root correction.

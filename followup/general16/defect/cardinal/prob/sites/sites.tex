@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Sampling the signed field in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SAMPLING}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+{\noindent\color{leaf}\sffamily\bfseries RESEARCH DRAFT\quad / \quad ARBITRARY PACKINGS}\par
+\vspace{6pt}
+{\noindent\LARGE\bfseries\color{ink}Sampling the signed field in dimension sixteen\par}
+\vspace{5pt}
+\section{A charge at the centers}
+
+Let $Y\subset\R^{16}$ have minimum separation at least two. Use
+the modular functions $F_1,F_2,C$ specified in \cite[Sections 1, 2 and 4]{price}.
+Thus $F_1(0)=1/16$, $\int F_i=1$, and $F_1$ is positive
+at allowed squared distances precisely in $(6,8),(10,12),\ldots$.
+The signed field is
+\[
+ V(x)=\sum_{y\in Y}C(x-y),\qquad C(0)=1,\qquad
+ \int C=16,\qquad C(z)\le0\quad(|z|\ge2).
+\]
+In particular $V(y)\le1$ at every center. On the Barnes--Wall
+packing $V$ is identically one throughout space.
+
+Let $B$ be a ball of radius $R\ge1$, $P=Y\cap B$, $N=\#P$. Put
+\[
+\begin{aligned}
+ \BB_1&=16\sum_{p\ne q\in P} F_1(p-q),\\
+ \BB_2&=16\min_{v_p}\sum_{p\ne q\in P}
+   \big(F_2+\ip{v_p}{v_q}(F_1-F_2)\big)(p-q).
+\end{aligned}
+\]
+Count both orders, and minimize over arbitrary real unit vectors.
+Define $\E_i=\vol B-16N+16\BB_i$, $c_1=3/4$, $c_2=25/2$.
+
+\begin{theorem}\label{simple}
+For every finite $Z\subset B$ of minimum separation at least two
+and either choice of sign, writing $a_+=\max(a,0)$,
+\[
+  \boxed{\displaystyle
+   c_i^{-1}\sum_{z\in Z}\big(\pm(V(z)-1)\big)_+^2
+       \le \E_i+O(R^{15})\qquad(i=1,2).}
+\]
+In particular $\tfrac43\sum_{p\in P}(1-V(p))^2\le\E_1+O(R^{15})$.
+The constants are uniform. The sites may depend on $Y$ and need no
+separation from $Y$.
+\end{theorem}
+
+On a period torus the same assertions hold with no boundary error.
+The period volume replaces $\vol B$. Use the centers and test sites
+in one period, with their full periodic extensions separately
+two-separated. The second index in the pair sums ranges over the
+full packing, omitting only the identical point, with marks repeated
+periodically. We assume a nonempty periodic packing.
+
+\newpage
+\section{All lengths of chains}
+
+We use the Fourier kernel $e^{-2\pi i x\cdot\xi}$ and write $s=|\xi|^2$.
+Put $\Rr_i(s)=\widehat F_i(\xi)/(\widehat C(\xi)/16)^2$ with the
+positive continuous extensions in \cite[Theorem 2]{price}.
+
+\begin{lemma}\label{maj}
+There exist continuous real radial functions $J_i$ of rapid decay,
+given in Section~\ref{formula}, with
+\[
+ J_i(0)<c_i,\qquad J_i(x)<0\quad(|x|\ge2),\qquad
+ \widehat J_i(\xi)\ge1/\Rr_i(s).
+\]
+Their transforms are positive, continuous and comparable with
+$(1+s)^{-16}$ up to positive constants.
+\end{lemma}
+
+For a nonempty set $Z$ as above write $A=(J_i(z-z'))_{z,z'\in Z}$
+using the periodization of $J_i$ in the torus case. Put $D=I-A/c_i$,
+$d_z=V(z)-1$.
+\begin{theorem}\label{whole}
+The matrix $A$ is strictly positive definite. The entries of $D$ are
+nonnegative, its spectral radius is less than one, and
+\begin{equation}\label{inverse}
+  c_i^{-1}\sum_{m=0}^\infty d^t D^m d
+       = d^t A^{-1}d \ \le\ \E_i+O(R^{15}).
+\end{equation}
+The torus version is exact as in Theorem~\ref{simple}.
+\end{theorem}
+
+To get Theorem~\ref{simple} keep only sites where $d$ has one weak
+sign and take $m=0$. All terms are nonnegative on this subset.
+For $Z=P$ the term with $m=1$ includes the explicit correction
+\[
+   \frac1{c_i^2}\sum_{p\ne q\in P}
+       (-J_i(p-q))(1-V(p))(1-V(q))
+\]
+in a ball. Expanding each deficit as
+$\sum_{y\in Y\setminus\{p\}}(-C(p-y))$ gives terms involving
+up to four distinct centers. The term for length $m$ uses up to
+$m+3$ centers. Coincidences are allowed. The sum over all lengths
+requires no bound on the number of centers in the window.
+
+\paragraph{Scope.}
+The estimates charge a definite cost to excursions of the field
+from its value on Barnes--Wall. To deduce the sharp density bound
+one would still need to cover the signed pair sum $16\BB_i$ by such
+charges or another argument. We do not have this step.
+
+\newpage
+\section{The inverse estimate, including the boundary}
+
+\begin{proof}[Proof of Theorem~\ref{whole} assuming Lemma~\ref{maj}]
+Suppress $i$ on $J$. Its positive integrable Fourier transform gives
+strict positive definiteness on distinct sites by uniqueness of the
+Fourier transform of finite measures. The same proof works by Fourier
+series on the torus. All period images in $A$ except the unshifted
+diagonal contribute negatively. Hence $D$ is entrywise nonnegative.
+Its largest eigenvalue is less than one and bounds all the absolute
+eigenvalues by applying the Rayleigh quotient to coordinatewise
+absolute values. This proves the series identity.
+
+In Euclidean space we need a uniform bound on the absolute row sums
+of $A^{-1}$. Choose a real, even smooth function $b$ supported in
+the open ball of radius two with $b(0)=1$. By Lemma~\ref{maj} and
+rapid decay of $\widehat b$, there is a constant $\delta>0$ with
+$\widehat J\ge\delta\widehat b$. On the sites this gives
+$A\ge\delta I$ in quadratic form order. For each coordinate $j$
+use $X=\diag(z_j)_{z\in Z}$ and the derivation $T(M)=XM-MX$.
+Then $T^k(A)$ has entries $(z_j-z'_j)^k J(z-z')$. Separation
+and rapid decay bound its absolute row and column sums uniformly
+for $0\le k\le10$. Thus its Euclidean operator norm is uniformly
+bounded. The identity
+\[
+ T(A^{-1})=-A^{-1}T(A)A^{-1}
+\]
+and the product rule give the same operator bounds for $T^k(A^{-1})$
+by induction from $\|A^{-1}\|\le1/\delta$. Bounding the Euclidean
+norms of the rows for $k=0,10$ and summing over coordinates gives
+\[
+ \sup_{z\in Z}\sum_{z'\in Z}
+       (1+|z-z'|)^{20}|(A^{-1})_{zz'}|^2=O(1).
+\]
+Cauchy--Schwarz and separation now give the required row bounds
+since $20>16$.
+
+Let $\mu$ count $P$ and $\nu$ be volume restricted to $B$.
+For $U=C*(\mu-\nu/16)$ the comparison before the polynomial
+lower bound in \cite[Section 3]{price} gives
+\[
+ \int \Rr_i(s)|\widehat U|^2
+  =256\int\widehat F_i\,|\widehat\mu-\widehat\nu/16|^2
+       \le \E_i+O(R^{15}).
+\]
+For details, positivity of $\widehat F_1-\widehat F_2$ on the vector
+measure with weights $v_p$ gives $16\int\widehat F_i|\widehat\mu|^2
+\le N+\BB_i$. Replacing one $\nu$ by unrestricted volume in each
+remaining term costs $O(R^{15})$ by rapid decay and separation.
+The two contributions then equal $-32N$ and $\vol B$.
+\newpage
+For arbitrary real $w$ let $\lambda=\sum_{z\in Z}w_z\delta_z$.
+Fourier inversion and completion of squares give
+\[
+ 2\sum_z w_z U(z)-w^t A w
+  =\int \left(2\operatorname{Re}(\overline{\widehat\lambda}
+       \,\widehat U)-\widehat J|\widehat\lambda|^2\right)
+  \le \int\Rr_i(s)|\widehat U|^2 .
+\]
+Set $w=A^{-1}d$. This vector is uniformly bounded in maximum norm
+by the row estimate and boundedness of $V$. At depth $t$ in $B$
+one has $|U(z)-d_z|=O((1+t)^{-2})$ by rapid decay of $C$. Each
+unit layer contains $O(R^{15})$ sites, so replacing $U(z)$ by $d_z$
+costs $O(R^{15})$ in total. The left side becomes $d^t A^{-1}d$.
+
+On a torus use sums over dual frequencies divided by the period
+volume, taking Fourier transforms of measures by integration over
+one period. The same identities hold with $U=V-1$ and no boundary
+errors. This also avoids the need for the row estimate on a torus.
+\end{proof}
+
+\section{Explicit majorants}\label{formula}
+
+For index $i$ let $\alpha=16/5$ or $12/5$, respectively.
+Read the $i$-th line of \code{data.txt}, dividing all integers by
+$10^{13}$, as $v_0,\ldots,v_k,t$ with $k=21$ or $9$. Set
+\[
+ p(z)=\sum_{j=0}^k v_j\frac{L_j^7(2z)}{\binom{7+j}j},
+ \qquad q(z)=\sum_{j=0}^k(-1)^j v_j\frac{L_j^7(2z)}{\binom{7+j}j}
+\]
+using generalized Laguerre polynomials. Write
+\[
+ Y_s=1+s/6,\qquad
+ T(s)=Y_s^2-\frac{32}{6\pi^2}Y_s+\frac{16\cdot17s}{4\pi^2\cdot36}.
+\]
+Define $J=J_i$ by
+\[
+ \widehat J(\xi)=p(\alpha s)e^{-\alpha s}+t T(s)Y_s^{-18}.
+\]
+For $n=|x|^2$ its inverse transform is
+\[
+ J(x)=(\pi/\alpha)^8 q(\pi^2 n/\alpha)e^{-\pi^2 n/\alpha}
+          +t(1-n/4)h(x),\qquad \widehat h(\xi)=Y_s^{-16}.
+\]
+Indeed the Laguerre generating function times $e^{-\alpha s}$
+is $(1-z)^{-8}\exp(-\alpha s(1+z)/(1-z))$ before binomial
+normalization. Inverting the Gaussian replaces $z$ by $-z$ and
+$\alpha$ by $\pi^2/\alpha$, up to $(\pi/\alpha)^8$. The second
+term follows by applying $1+\Delta_\xi/(16\pi^2)$ to $Y_s^{-16}$.
+
+\newpage
+\section{Proof and verification of Lemma~\ref{maj}}
+
+The function $h$ is positive by writing $Y_s^{-16}$ as the
+average of $e^{-us/6}$ for $u$ with density $u^{15}e^{-u}/15!$.
+This gives $h(0)=(6\pi)^8\,7!/15!$. The derivatives of every
+order of $Y_s^{-16}$ in $\xi$ are integrable, giving rapid decay
+of $h$ by integration by parts. The checks below give
+\[
+ 0.74502<J_1(0)<0.74504,\qquad
+ 12.4439<J_2(0)<12.4440,\qquad q(\pi^2 n/\alpha)<0\quad(n\ge4).
+\]
+Thus both kernels have the required spatial signs.
+
+For $s\ge32$ the checker verifies $p(\alpha s)>0$. We have
+$T(s)\ge T(0)Y_s^2$ and $t,T(0)>0$. For $a=5+5i$, it verifies
+\[
+   t T(0)Y_s^{-16}>(1+s/a)^{-32}
+\]
+at $s=32$. The ratio of the two sides increases thereafter since
+$12+s>a$. This proves the required comparison on the ray by
+\cite[Theorem 2]{price}. The leading tail and continuity give
+the asserted comparability once positivity on the compact part follows.
+
+\paragraph{Compact interval.}
+Use $\Rr_i=L_i/L_3^2$ with probability laws from
+\cite[Sections 4--6]{price}, where $L_j$ now denotes a Laplace
+transform. Round the third law down to a multiple of $1/m$ and cap
+it at $b$, giving an upper transform $H\ge L_3$. Round law $i$ up
+to such multiples, discarding the tail beyond $b$, to obtain a
+lower transform $0<G\le L_i$. Both are polynomials in $e^{-s/m}$
+with nonnegative coefficients obtained by differencing distribution
+functions. The logarithms are convex by Cauchy--Schwarz.
+
+On $[u,v]$ of width $1/\ell$ take the affine upper bound
+\[
+ A(s)=\alpha s+2\,\operatorname{sec}_{[u,v]}(\log H)(s)
+             -\log G(u)-(s-u)(\log G)'(u)
+   \ \ge\ \alpha s-\log\Rr_i(s).
+\]
+Here $\operatorname{sec}$ denotes the affine interpolant at the
+endpoints. It suffices to check polynomial positivity of
+\[
+ p(\alpha s)+t e^{\alpha u}T(u)Y_u^{-18}
+   \left[1+\left(\alpha-\frac{18}{6+u}\right)(s-u)\right]
+       -\operatorname{sec}_{[u,v]}(e^A)(s).
+\]
+Indeed $T$ increases and the positive log-convex function
+$e^{\alpha s}Y_s^{-18}$ dominates its tangent. The exponential
+of $A$ lies below its secant. This gives
+$\widehat J>1/\Rr_i$ on $[0,32]$.
+
+\newpage
+\paragraph{Checking the signs.}
+Change variables to $[0,1]$ in each interval. For a polynomial
+$\sum_{j=0}^r a_j x^j$ with partial sums $b_j=\sum_{k\le j}a_k$,
+use
+\[
+ \sum a_j x^j=(1-x)\sum_{j=0}^{r-1}b_j x^j+b_r x^r.
+\]
+Certify strict positivity when all $b_j>0$, bisecting if needed.
+For a ray translate its endpoint to zero and test both the
+polynomial and its reversal on $[0,1]$. This covers $[0,\infty)$.
+The tests above all pass. This proves Lemma~\ref{maj}.
+\hfill$\square$
+
+\paragraph{Replays.}
+The script \code{verify.py} uses Python 3.10+ and python-flint
+on Linux, with the series and distribution functions from
+\code{../check.py}. These runs vary precision, series length
+$N_0$, discretization of the probability laws and the spectral
+intervals. Each uses the same implementation.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Run & Bits & $N_0$ & $m$ & $b$ & $\ell$ & Intervals per index\\
+\midrule
+Default & 230 & 248 & 2048 & 20 & 50 & 1600\\
+Strict & 300 & 300 & 3072 & 25 & 64 & 2048\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{Verbatim}[fontsize=\small]
+python -B verify.py --jobs 12
+python -B verify.py --jobs 12 --strict
+\end{Verbatim}
+
+\paragraph{Numerical diagnostic only.}
+We tried the $m=0$ term of \eqref{inverse} for $Z=P$ on the formal
+pair and triple measures of \cite{cyclic}. The mean of $1-V(p)$
+there is about $0.003809$, with variance about $1.63\cdot10^{-9}$.
+Thus the estimated charge per center in Theorem~\ref{simple}
+for $i=1$ is about $0.0000193$ against $\E_1/N$ about $5.16$.
+The script \code{screen.py} evaluates these integrals numerically
+at three truncations. This test offers little encouragement for
+the first term alone. The higher terms require information absent
+from those formal measures.
+
+\begin{thebibliography}{2}
+\small\raggedright
+\bibitem{price}\emph{The modular pair sum and the signed field in
+dimension sixteen}, \code{../prob.pdf}.
+\bibitem{cyclic}\emph{A uniform gap for the three-point sphere packing bound in dimension sixteen},
+see \code{../../../../uniqueness/cyclic/triples.pdf}.
+\end{thebibliography}
+\end{document}

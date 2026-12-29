@@ -30,3 +30,6 @@ python -B sample.py
 [Checker](check.py) · [Log](check.log) · [Alternate grid](strict.log) · [Numerical test](sample.py) · [Test log](sample.log)
 
 Both interval calculations use the same code. The exact series, normalization of the two expansions, uniform tails, inequalities on Laplace transforms, and moment enclosures are detailed in Sections 5–9. The moment comparison separates the two signs before removing the last exponential within each bin. The diagnostic recomputes 39 distribution and density pairs through direct numerical differentiation of the original theta sums. No proof depends on this last test. All checks are internal. Independent review is needed.
+## Sampling as an alternative to the integral
+
+The [sampling estimate](sites/README.md) instead controls the values on an arbitrary two-separated set by an inverse matrix. Evaluating at packing centers gives a nonnegative series involving all lengths of chains and the explicit first charge $\tfrac43\sum(1-V(p))^2$.

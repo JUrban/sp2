@@ -1,6 +1,6 @@
 # Additional projection directions
 
-[Plan](plan.md) · [General verification notes](../record/verification.md) · [Existing 7026 certificate](../record/README.md)
+[Plan](plan.md) · [General verification notes](../record/verification.md) · [6999 certificate](../record/README.md)
 
 ## Rule
 

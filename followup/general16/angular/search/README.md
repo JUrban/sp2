@@ -8,7 +8,7 @@ Run the following to reproduce the uncompressed input bytes from each saved floa
 bash rebuild.sh
 ~~~
 
-[Smoke test](smoke.log) also exercises the numerical search for one step on a small mesh when run with the flag `--smoke`. Its last line concerns a trial update on a reduced mesh. All eight certificates are compared before this trial.
+[Smoke test](smoke.log) also exercises the numerical search for one step on a small mesh when run with the flag `--smoke`. Its last line concerns a trial update on a reduced mesh. All nine certificates are compared before this trial.
 
 ## Methods and attribution
 
@@ -44,3 +44,6 @@ Start from [the saved checkpoint](start7034.npz). This comes from the same large
 ## 7026
 
 [Final continuation](continue7026.sh) at target 7027 from [step 305](start7026.npz) on a longer continuation, also at target 7027. Take step 28 in the [short-step log](trial7026.log). One [repair](repair7026.log) using 309471 diagnostic cells gives the [saved parameters](f7026.npz). On a second list of 113309 cells the largest sampled residual was about −0.583. Neither number is needed for either [exact replay](../record/7026).
+## 6999
+
+A first fit at size 7000 stalled above zero. The [extra directions](../tilt/README.md) give additional variables. Keep the active directions, prune the rest, and restart on a smaller list. The [checkpoint](start6999.npz) at step 124 has large violations. The [continuation](continue6999.sh) uses 33 short steps. Take step 30 in the [log](trial6999.log), with a negative predicted maximum near −1.10. The diagnostic left 473218 boxes. The initial local search on them found a positive maximum near 247. One [repair](repair6999.log) gives the [saved fit](f6999.npz). A second diagnostic left 541838 boxes with an estimated maximum near −0.66. The two exact runs [in full degree](../record/6999/full.log) and [with degree reduction](../record/6999/cover.log) separately covered every box.

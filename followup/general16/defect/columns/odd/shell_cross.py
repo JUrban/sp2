@@ -10,8 +10,13 @@ from local_cross import rows
 from cross import R, base, plus, scale, solve, at, sign, zonal
 
 
-def shell():
-    data = json.loads(Path(__file__).with_name("shell.json").read_text())
+def shell(small=False):
+    path = (
+        Path(__file__).resolve().parents[4] / "solo16/annulus/segments/joint.json"
+        if small
+        else Path(__file__).with_name("shell.json")
+    )
+    data = json.loads(path.read_text())
     assert len(data) == 23 and all(len(r) == 3 for r in data)
     missing = [(i, j) for i in range(3) for j in range(23) if data[j][i] is None]
     M = [[R(t or 0, 10**13) for t in col] for col in zip(*data)]
@@ -43,19 +48,24 @@ def shell():
         sign(scale(-1, g), a, b)
     f, g, h = M
     f4 = sum(f[::2]) - sum(f[1::2])
-    assert f4 > -R(404, 1000)
+    assert f4 > -(R(13, 5) if small else R(404, 1000))
     q = 2 * (4320 * f[0] + 61440 * g[0]) - sum(f) - f4
     s = (
         4320 * (sum(f) + f4)
         + 61440 * sum(h)
         - (4320**2 * f[0] + 2 * 4320 * 61440 * g[0] + 61440**2 * h[0])
     )
-    assert q < R(1931, 1000) and s < 125
+    if small:
+        assert q < R("-.90") and s < R("33.65")
+        table = [19399, -133013, -454608, -1047568]
+    else:
+        assert q < R(1931, 1000) and s < 125
+        table = [16731, -92319, -258290, -390345]
     print("Both tangent coefficients, the opposite cost and the constant-block shift passed")
 
     poly = plus(*(scale(u, p) for u, p in zip(f, base[0], strict=True)))
     prices = []
-    for z, b in zip([3, 5, 6, 7], [16731, -92319, -258290, -390345], strict=True):
+    for z, b in zip([3, 5, 6, 7], table, strict=True):
         price = at(poly, -R(z, 2)) * 10**6
         prices.append(1 + price.numerator // price.denominator)
         assert price < b
@@ -65,3 +75,4 @@ def shell():
 if __name__ == "__main__":
     assert __debug__
     shell()
+    shell(True)

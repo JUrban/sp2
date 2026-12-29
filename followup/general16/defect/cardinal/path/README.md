@@ -21,3 +21,6 @@ where $S$ is one set of 4320 contacts and $w$ is extended by zero at and beyond 
 Using $w=c$ within squared distance four gave sampled loads up to 0.194 and a coupling fraction as low as 0.284. The third column $w=c/(1+30c)$ reduced the high load to 0.152 while the lowest sampled coupling fraction increased to 0.516. Neither sampled extremum is a rigorous bound.
 
 **Exception.** In a deep direction $h\in X^*$ of squared norm three the largest projection of a contact on the unit direction is $2/\sqrt3$. This follows from integrality and $|h-s|^2\ge3$, with examples attaining the bound. Taking $d$ on this ray with $|d|^2\ge16/3$ gives no contact step with $|d-s|<2$. The next shell has additional options. Contacts by themselves cannot solve even the first test.
+## Unrestricted steps still fail
+
+[Proof](three.md) · [Rational check](cap.py) · [Output](cap.log). For a whole interval of negative entries a pair of orientations leaves **no** three-edge path, even if the steps on the two sides can be as long as needed. This is stronger than the failure of contact steps alone.

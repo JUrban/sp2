@@ -9,6 +9,7 @@ from kr.upper_bounds import __main__ as verifier
 
 HERE = Path(__file__).resolve().parent
 DIGEST = {
+    7032: "a59dea8526063e44f206b106367b66b9244ab720ef01c4f05012329ad4b20d02",
     7034: "3ec68045055e026d704cb9127e033a991789b4fc39d2f519a866170b80c61d85",
     7037: "492992b4c884a607bbf207d5e0462c6efd7c9e6f6d61c265af9b1ff218768c46",
     7044: "80bf8f4385fa6577bdaf9cfa82e034d0d9472aafa04b28d7e90863c944610cb6",
@@ -49,14 +50,14 @@ def main():
     )
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / "triple"
-        if args.bound in {7034, 7037, 7044, 7057, 7091}:
+        if args.bound in {7032, 7034, 7037, 7044, 7057, 7091}:
             # This input needs more than the default three million boxes.
-            limit = {7034: 180000000, 7037: 180000000, 7044: 180000000, 7057: 24000000, 7091: 10000000}[args.bound]
+            limit = {7032: 180000000, 7034: 180000000, 7037: 180000000, 7044: 180000000, 7057: 24000000, 7091: 10000000}[args.bound]
             print("Raising visit limit to", limit)
             files = verifier.HERE
             for header in files.glob("*.hpp"):
                 shutil.copyfile(header, Path(tmp) / header.name)
-            if args.bound in {7034, 7037, 7044, 7057}:
+            if args.bound in {7032, 7034, 7037, 7044, 7057}:
                 print("Both positive meshes use min(1+t,-15t), dimension 16")
                 positive_allowance(Path(tmp) / "bisectors.hpp")
             cpp = (files / "triple.cpp").read_text()

@@ -6,6 +6,8 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
 
+**[A sharp grid theorem without squared distances five and seven](sparsegrid/halves/halves.pdf)** · [Hypotheses and checks](sparsegrid/halves/README.md). All sites on the reciprocal Barnes–Wall grid are available with no periods required. A shared coordinate gives a sharp count. The proof quantifies the price of exceptional pairs and permits seven outside one family of local configurations.
+
 **[Optimal systems of 256 real lines](sparsegrid/star/maximum/maximum.pdf)** · [Hypotheses and checks](sparsegrid/star/maximum/README.md). Every system with absolute cosines at most one third comes from a pair of partitions of binary words. Every one occurs at a hole of a periodic packing of Barnes–Wall density, and only one type fits in any lattice packing. The same list classifies maximum separated subsets of the second shell of Barnes–Wall.
 
 **[A linear estimate with sparse directions and scales](defect/cone/cone.pdf)** · [Hypotheses and proof guide](defect/cone/README.md). One may test the alternating intervals below using only a finite number of bands of lengths comparable to the window radius in an arbitrarily narrow cone. The conclusion includes a common grid with dyadic squared distances when each site has few failures and density is near or above the target.

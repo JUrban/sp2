@@ -13,13 +13,13 @@ mark = (100, -2, -28, -27, -9, -14, 4)
 here = Path(__file__).resolve().parent
 
 
-def setup(prec):
+def setup(prec, name=None):
     global pi, C, d, a, m, W, R
     ctx.prec = prec
     pi = arb.pi()
     C = 2**14 / (pi * comb(14, 7))
     R = arb(16) / 5
-    lines = (here.parent / "cyclic" / "data.txt").read_text().splitlines()
+    lines = (name or here.parent / "cyclic" / "data.txt").read_text().splitlines()
     d = arb(int(lines[0])) / 10**12
     a = [arb(int(v)) / 25 for v in lines[1].split()]
     m = [arb(int(v)) / 10**6 for v in lines[2].split()]
@@ -69,7 +69,7 @@ def interval_moments(p, q, N):
     return out
 
 
-def shell(N):
+def shell(N, print=print):
     # Diagonal and inner.
     single = [sum(mark[i] * A(i, j) for i in range(7)) for j in range(7)]
     var = sum(s * x for s, x in zip(mark, single))
@@ -78,6 +78,8 @@ def shell(N):
     moments = [sum(s * b ** (2 * j) for s, b in zip(single, a)) for j in range(N)]
     # Exterior from the atoms and the cap. The covariance density vanishes beyond R+p.
     for i, p in enumerate(a):
+        if mark[i] == 0:
+            continue
         u = [interval_moments(p, b, N) for b in a]
         y = interval_moments(p, R, N)
         f = cap(p / (2 * R))

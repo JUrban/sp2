@@ -6,6 +6,8 @@
 
 For **arbitrary packings** in dimension 16, the [verified upper bound](followup/general16/flat/README.md) is **0.022428351631302**. The target is $\pi^8/(16\cdot8!)=0.01470816439743\ldots$. The general problem remains open. See the [replay instructions](followup/general16/flat/README.md#reproduction) and [checks on a standalone copy](followup/general16/flat/replay/).
 
+**[Packing rounded copies of the Barnes–Wall Voronoi cell](followup/general16/replace/tiles/tiles.pdf)** · [Conditions and review notes](followup/general16/replace/tiles/README.md). The sharp density holds for all congruent copies, with a fixed positive amount of rounding. This leaves the sphere case open.
+
 **[Arbitrary subsets of integral lattices](followup/general16/defect/color/color.pdf)** · [Conditions and review notes](followup/general16/defect/color/README.md). The analytic upper bound is sharp for arbitrary occupancy on any lattice with integral inner products at separation two. It also permits colors or unit-vector marks chosen locally.
 
 **[Kissing number at most 6999 in dimension sixteen](followup/general16/angular/record/kiss.pdf)** · [Input and two exact replays](followup/general16/angular/record/README.md). This bound applies to all kissing configurations. The proof builds on Alexey Kravatskiy's method and uses a sharper allowance for points near a bisector together with 195 additional projection terms.

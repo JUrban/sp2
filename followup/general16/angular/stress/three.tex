@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The second moment of d+3 separated points},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FINITE PACKINGS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{range}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\bu}{\mathbf{1}}
+\newcommand{\rr}{\mathsf{r}}
+\newcommand{\ep}{\varepsilon}
+\begin{document}
+\noindent{\color{leaf}\sffamily\small FINITE PACKINGS\quad / \quad RESEARCH DRAFT}
+\par\medskip
+\noindent{\color{ink}\sffamily\LARGE\bfseries The second moment of $d+3$ separated points\par}
+\bigskip
+
+Consider $m$ points $x_i$ of $\R^d$ with $|x_i-x_j|\ge\sqrt2$ whenever $i\ne j$. Write $\bar x$ for their centroid and $M=\sum_i |x_i-\bar x|^2$. There is no restriction on the individual radii.
+
+\begin{theorem}\label{th:main}
+For $d\ge3$ and $m=d+3$ one has
+\[
+ \boxed{\quad M\ \ge\ m-1+\frac2m\min\left\{3,\ 2+\frac8d+\frac4{d^2}\right\}.\quad}
+\]
+The minimizer is unique up to isometry and permutation.
+\begin{enumerate}
+\item For $3\le d\le8$ take $\{\pm e_1,\pm e_2,\pm e_3,e_4,\ldots,e_d\}$ in an orthonormal basis.
+\item For $d\ge9$ keep all the vertices of a regular simplex of edge length $\sqrt2$. Add the reflections of any two of its vertices through their respective opposite facets.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Unit balls in dimension sixteen.}
+At minimum distance two the result doubles. For nineteen such points one gets
+\[
+ \sum_i |x_i-\bar x|^2\ \ge\ 36+\frac{161}{304}.
+\]
+This is a finite packing result. It leaves the optimal density of infinite packings open.
+
+\paragraph{Idea.}
+Consider the graph joining pairs at \emph{greater} than minimum distance. A second order test for a local minimum forces maximum degree two when there are two independent affine relations. In the case left after a spectral bound, we show that a large component would support a motion violating the same test. A four-vertex path survives, and removing its internal vertices exposes a simplex.
+
+\paragraph{Context.}
+See \href{https://neilsloane.com/cluster/index.html}{Sloane's collection of minimum-energy clusters} and \href{https://codes.se/packings/}{Agrell's tables} for the finite packing question. For other ranges see our arguments for \href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/angular/cap/heights.pdf}{$d+2$ points} and \href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/angular/cluster/cluster.pdf}{a range ending at $2d$}. The argument below is self-contained apart from standard linear algebra and a theorem of alternatives. It is a draft for review. We make no priority claim.
+
+\newpage
+\section{The distance matrix and two candidates}
+Let $X$ have rows $x_i^T$ and let $H=I-\bu\bu^T/m$ be the centering projection. We translate the points so that $HX=X$. Define
+\[
+ B_{ii}=0,\qquad B_{ij}=|x_i-x_j|^2/2-1\quad (i\ne j),\qquad
+ D_i=\sum_j B_{ij},\qquad s=\sum_{i<j}B_{ij}.
+\]
+Call a pair a \emph{contact} if its distance is $\sqrt2$. Our graph has the remaining pairs as edges, with weights $B_{ij}>0$. Expanding the distances gives
+\begin{equation}\label{eq:basic}
+ M=m-1+2s/m,\qquad XX^T=H(I-B)H .
+\end{equation}
+In particular the weights determine the centered configuration up to isometry.
+
+On the first configuration of Theorem~\ref{th:main} the graph is a matching of three edges, all with weight one. On the second configuration write the original simplex with center zero as $v_1,\ldots,v_{d+1}$. Its Gram matrix is $I-\bu\bu^T/(d+1)$. The opposite facet has center $-v_i/d$, so the reflection of $v_i$ is $-t v_i$, $t=1+2/d$. Each added point contacts all the original vertices except its mate, giving weight $t$ on the exceptional pair. The two new points give weight $t^2-1$ between them. The graph is therefore a path with successive weights
+\[
+ t,\quad t^2-1,\quad t,\qquad\text{of sum}\quad 2+8/d+4/d^2 ,
+\]
+together with isolated vertices. The two sums cross strictly between dimensions eight and nine.
+
+\paragraph{Reduction to full span.}
+A minimum exists by compactness of centered sublevel sets. Write $q=m-1-\operatorname{rank}X$ and let $Z$ have orthonormal columns spanning
+\[
+ \mathcal D=\ker X^T\cap\bu^\perp .
+\]
+Thus $Z$ has $q$ columns. Set $Q=ZZ^T+\bu\bu^T/m$. By \eqref{eq:basic}, $Z^TBZ=I$. Since $Q$ is a projection, $Q_{ij}\le1/2$ off the diagonal, for example by applying the contraction $2Q-I$ to $e_j$. Hence
+\begin{equation}\label{eq:loss}
+ q+2s/m=\Tr(QB)=2\sum_{i<j}Q_{ij}B_{ij}\le s .
+\end{equation}
+In Theorem~\ref{th:main}, $s\le3$ at a minimum, so $q=2$ and $\operatorname{rank}X=d$. If $m=6$, equality in \eqref{eq:loss} forces the graph to be a matching, as the columns of $2Q-I$ have norm one. We will see that a matching necessarily gives the first configuration.
+\newpage
+\section{Stress at a local minimum}
+For this section $q$ is arbitrary. Let a velocity $V$ have rows $v_i^T$, and say that it preserves contacts to first order if
+\[
+ (x_i-x_j)^T(v_i-v_j)=0\qquad\text{for all contacts }ij .
+\]
+For nonnegative multipliers $\lambda_{ij}$ on unordered contacts put
+\[
+ L=\sum_{ij\ \mathrm{contact}}\lambda_{ij}(e_i-e_j)(e_i-e_j)^T .
+\]
+We call $W=m(L-H)$ a stress if $LX=X$. In particular,
+\begin{equation}\label{eq:stress}
+ W\bu=0,\quad WX=0,\quad W=ZAZ^T\ \text{for some }A=A^T,\quad
+ W_{ij}\le1\ (i\ne j),\quad W_{ij}=1\ \text{on edges}.
+\end{equation}
+
+\begin{lemma}\label{lem:stress}
+At a local minimum of $M$, for each velocity preserving contacts to first order there exists a stress with
+\begin{equation}\label{eq:motion}
+ \Tr(V^T W V)\le0 .
+\end{equation}
+This includes $V=0$. The choice of stress may depend on the velocity.
+\end{lemma}
+\begin{proof}
+The first derivative of $M/2$ vanishes for this velocity. Otherwise choose the sign giving a decrease, and add a small positive multiple of $X$ to the velocity. This makes all contact derivatives strictly positive while still decreasing the objective, an impossibility.
+
+Consider accelerations $U$ with rows $u_i^T$ for the curve $X+tV+t^2 U/2$. For the curve to be improving and feasible for small positive $t$, it would suffice to have
+\begin{align*}
+ \Tr(X^TU)+\Tr(V^THV)&<0 ,\\
+ (x_i-x_j)^T(u_i-u_j)+|v_i-v_j|^2&>0\quad\text{on all contacts}.
+\end{align*}
+There is no such $U$. By the alternative for strict affine inequalities, after negating the first row some nonzero nonnegative combination has zero linear part and nonpositive constant. Indeed one can separate the affine image from the open positive orthant. The multiplier on the first row must be positive, as $U=X$ pairs strictly positively with all the contact linear forms. Normalize it to one and call the other multipliers $\lambda_{ij}$. The linear part gives $LX=X$, and the constant is $\Tr(V^T(L-H)V)$.
+\end{proof}
+
+\paragraph{The diagonal entries.}
+By \eqref{eq:basic} and \eqref{eq:stress}, $W(I-B)=r\bu^T$ with $r_i=W_{ii}-D_i$. On any edge $ij$, evaluating entry $ij$ and using $W_{ik}\le1$ for $k\ne i$ yields
+\[
+ W_{ii}-D_i=1-B_{ij}W_{ii}-\sum_{k\ne i}B_{kj}W_{ik}
+ \ \ge\ 1-B_{ij}W_{ii}-D_j+B_{ij}.
+\]
+Thus every stress satisfies
+\begin{equation}\label{eq:diag}
+ \boxed{\quad W_{ii}\ge1+\frac{D_i-D_j}{1+B_{ij}}\qquad(ij\text{ an edge}).\quad}
+\end{equation}
+
+\newpage
+\section{Two kinds of motion}
+We continue at a local minimum and assume $\operatorname{rank}X=d$. First consider a single point with many noncontacts.
+
+\begin{lemma}\label{lem:degree}
+If vertex $i$ has more than $q$ neighbors in the graph, some stress has $W_{ii}\le0$ and $W_{jj}\ge2$ for every neighbor $j$ of $i$. For $q=2$ the graph has maximum degree at most two.
+\end{lemma}
+\begin{proof}
+The point has fewer than $d$ contacts. Move just this point with a nonzero velocity orthogonal to the contact differences there. Apply \Lem{lem:stress}. We have $W_{ii}\le0$, hence $D_j-D_i\ge1+B_{ij}$ by \eqref{eq:diag}. Applying the same inequality in reverse gives $W_{jj}\ge2$.
+
+For $q=2$ the rows of $W$ lie in a space of dimension at most two. The rows at the neighbors of $i$ all have entry $i$ equal to one, so they lie in an affine space of dimension at most one. Each such row is the unique maximizer of its own diagonal coordinate among these rows, by \eqref{eq:stress}. This is impossible for three or more rows.
+\end{proof}
+
+Next allow all points to move. With $F$ symmetric, zero on the diagonal and supported on graph edges, impose
+\begin{equation}\label{eq:lin}
+ Z^TFZ=0.
+\end{equation}
+These are at most $q(q+1)/2$ homogeneous linear conditions on edge variations.
+
+\begin{lemma}\label{lem:motion}
+For each such $F$ there is a stress $W$ for which $HFWFH$ is either zero or not positive semidefinite.
+\end{lemma}
+\begin{proof}
+On $\bu^\perp=\ran X\oplus\ran Z$, the symmetric matrix $-HFH$ has vanishing second diagonal block by \eqref{eq:lin}. Therefore
+\[
+ -HFH=XV^T+VX^T
+\]
+for a centered $V$. Indeed, let $X=ER$ with $E$ orthonormal and $R$ invertible. If the blocks of $-HFH$ in $(E,Z)$ coordinates are $(S,T^T;T,0)$, take $V=(ES/2+ZT)R^{-T}$. Evaluating on $e_i-e_j$ gives $(x_i-x_j)^T(v_i-v_j)=F_{ij}$, zero on contacts. Take $W$ from \Lem{lem:stress}. Then
+\[
+ HFWFH=XV^TWVX^T.
+\]
+If this were positive semidefinite and nonzero, the same would hold for $V^TWV$ by the full column rank of $X$, contradicting \eqref{eq:motion}.
+\end{proof}
+
+We will often prove that every stress is positive definite on $\mathcal D$. In that case \Lem{lem:motion} requires $HFZ=0$, since $W=ZAZ^T$ with $A$ positive definite.
+\newpage
+\section{The large component}
+Return to $m=d+3$, at a global minimum. We have $s\le3$ and $q=2$. The form $I-B$ on $\bu^\perp$ is positive semidefinite of nullity two. Thus $B$ has at most one eigenvalue above one and at least two eigenvalues at least one, counting multiplicity.
+
+\paragraph{Largest eigenvalue at most one.}
+In this case $\mathcal D\subseteq\ker(I-B)$ because $I-B$ is positive semidefinite on the whole space. A component with largest eigenvalue one has a positive eigenvector there and this eigenvalue is simple by Perron--Frobenius. The positive eigenvector is not orthogonal to $\bu$, so at least three components have largest eigenvalue one. Each costs at least one in $s$, since the largest eigenvalue is bounded by the maximum weighted degree. The budget $s\le3$ forces three components of weight one and all remaining vertices isolated. Each component of weight one has all its weighted degrees equal to one, by summing the positive eigenvector equation and using $D_i\le1$. Hence each consists of a single edge. This gives the first configuration.
+
+\paragraph{Largest eigenvalue greater than one.}
+Let $C$ be its component. All other components have largest eigenvalue strictly below one. Otherwise two positive component eigenvectors would give a linear combination in $\bu^\perp$ with Rayleigh quotient greater than one. Thus $C$ also has second largest eigenvalue one. In particular it has at least four vertices, since a connected weighted graph on at most three vertices with positive edge weights has at most one positive eigenvalue. For a triangle this follows from positive determinant and zero trace, and for paths of order two and three it is immediate.
+
+This already excludes a matching and so covers $m=6$ by Section~1. Hence assume $m\ge7$. By \Lem{lem:degree}, $C$ is a path or a cycle.
+
+\begin{lemma}\label{lem:pd}
+If $C$ is a path, or a cycle with nonconstant weighted degrees, every stress is positive definite on $\mathcal D$.
+\end{lemma}
+\begin{proof}
+Fix a stress. Since $\dim\mathcal D=2$, it suffices to find two directions on which $W$ restricts to a positive definite form. In particular this holds on the endpoints of any edge $ij$ with
+\[
+ W_{ii},W_{jj}\ge1,\qquad \max(W_{ii},W_{jj})>1 ,
+\]
+since $W_{ij}=1$.
+
+On a cycle write $b_i=B_{i,i+1}$ with cyclic indices. Some orbit of the step $i\mapsto i+2$ has nonconstant $b_i$, since otherwise all $D_i=b_{i-1}+b_i$ are equal. In that orbit choose a maximum $b_i$ with $b_i>b_{i-2}$. Then $D_i>D_{i-1}$ and $D_{i+1}\ge D_{i+2}$. By \eqref{eq:diag} the endpoints of $b_i$ work.
+\newpage
+On a path every internal vertex $i$ has $W_{ii}>0$. If $W_{ii}\le0$, then for each of its two neighbors $j$,
+\[
+ D_j-B_{ij}\ge1+D_i>1
+\]
+by \eqref{eq:diag}. Deleting $i$ would leave two disjoint components each with an edge of weight greater than one, giving a two-dimensional space of Rayleigh quotients greater than one. This is impossible even after restriction to the coordinates other than $i$.
+
+If every internal vertex has $W_{ii}\ge1$, use the first two internal vertices. At the first one the inequality is strict by comparison with the endpoint. Otherwise take an internal vertex $i$ with $0<W_{ii}<1$. Both neighbors $j,k$ have $D_j,D_k>D_i$, so $W_{jj},W_{kk}>1$. Now $e_i$ and $e_j-e_k$ are orthogonal for the form $W$, with positive values $W_{ii}$ and $W_{jj}+W_{kk}-2W_{jk}$. This proves the lemma.
+\end{proof}
+
+\paragraph{Consequences for the number of edges.}
+In the cases of \Lem{lem:pd}, if $C$ has at least five vertices, take four successive edges of $C$. If $C$ is a path on four vertices and any other edge exists, take its three edges and one more. In either case these four edges form a forest on at most six nonisolated vertices. There is a nonzero $F$ on them satisfying \eqref{eq:lin}, since there are only three equations. By \Lem{lem:motion} and \Lem{lem:pd}, $HFZ=0$. As $m\ge7$, some row of $F$ vanishes and hence $FZ=0$. But at a leaf of the support of $F$, the row of $FZ$ is a nonzero multiple of the corresponding neighbor's row of $Z$. That row is nonzero by \eqref{eq:stress}, since it is incident to an edge. This contradiction rules out both cases.
+
+If $C$ is a four-cycle and \Lem{lem:pd} applies, use its four edges instead. Again $FZ=0$, so no leaf is possible and $F$ uses all four edges. The rows of $Z$ at opposite vertices must be proportional. They are in fact equal since their entries after multiplication by $AZ^T$ agree at a shared neighbor, both giving one. This forces $W_{ii}\le1$ at every vertex of $C$ by comparison with the opposite vertex. It contradicts \eqref{eq:diag} on an edge of unequal weighted degrees.
+
+Thus the only survivor of \Lem{lem:pd} is a four-vertex path together with isolated vertices.
+
+\newpage
+\section{The exceptional cycle and conclusion}
+It remains to exclude a cycle $C$ of constant weighted degree $h$. Its largest eigenvalue is $h>1$. If it has $k$ vertices, its weight is $kh/2\le3$, giving $k\le5$. For $k=5$ every edge has weight $h/2$. Its second eigenvalue is $h\cos(2\pi/5)<1$, by $h\le6/5$, which is impossible.
+
+For $k=4$ the two alternating weights $a\ge b>0$ give eigenvalues $\pm(a+b)$ and $\pm(a-b)$, so $a-b=1$. Label the edges of weight $a$ by $12,34$ and the others by $23,41$. On $C$ the rows of $Z$ agree in pairs,
+\[
+ Z_1=Z_2,\qquad Z_3=Z_4 .
+\]
+Indeed $(I-B)Z$ has constant columns by \eqref{eq:basic}. The subspace on $C$ of vectors constant on each of the two pairs carries the eigenvalues $a+b$ and $a-b$. Its orthogonal complement on $C$ carries the two negative eigenvalues. Projecting the constant columns onto that complement proves the assertion.
+
+Take $F$ with entries $F_{23}=F_{32}=1$, $F_{41}=F_{14}=-1$ and all others zero. Then $Z^TFZ=0$. Yet every stress has
+\[
+ W_{C,C}=\bu\bu^T ,
+\]
+since the equalities of rows within pairs pass to $W$, and all edges have stress entry one. Therefore
+\[
+ HFWFH=(HF\bu)(HF\bu)^T\ne0,
+\]
+as the row sums of $F$ are not constant. This contradicts \Lem{lem:motion}.
+
+\paragraph{Recovering the geometry.}
+Only the path on four vertices remains when the largest eigenvalue exceeds one. Remove both internal vertices. The remaining $d+1$ points are pairwise at distance $\sqrt2$, and hence form a regular simplex. Each removed point must be at distance $\sqrt2$ from all vertices of the simplex except for the corresponding endpoint of the path. The locus of points equidistant from the $d$ prescribed vertices is the line perpendicular to their facet through its center. The two choices at distance $\sqrt2$ are the exceptional endpoint itself and its reflection. Separation forces the latter. This gives exactly the second configuration.
+
+Together with the two sums in Section~1, the classification proves Theorem~\ref{th:main}.\hfill$\square$
+
+\end{document}

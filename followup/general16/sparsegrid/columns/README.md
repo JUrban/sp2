@@ -2,6 +2,8 @@
 
 [Seven-page draft](columns.pdf) · [LaTeX source](columns.tex) · [Contact inequalities and plan](plan.md) · [First test](weights.md) · [Earlier four-step proof](../paired/README.md)
 
+**[The full eight-step cell](eighth/eighth.pdf)** · [Tests and proofs](eighth/README.md). With this grid and these periods the density is at most 1.022662 times the target for arbitrary occupation. The sharp bound follows if sufficiently few of the squared-distance-ten pairs occur alongside certain contact triangles. The local part needs no periods. It uses two projected shell counts and a separate determinant argument for odd products.
+
 Consider arbitrary occupied sites of the Hamming grid $H$ modulo eight steps in each coordinate, with squared separation eight. Over each site modulo four, use sixteen bits to say which coordinates get another four. The condition on each occupied fiber is that its choices restricted to **any four positions** have the same number of occurrences for all sixteen patterns.
 
 * The sharp bound is $2^{36}$ out of $2^{43}$ sites. Equality forces all four-step translations, all translations by twice affine words and all squared distances divisible by four. There is also a stability estimate. Divide the coordinates by $\sqrt2$ to obtain unit ball packings with sharp density $\pi^8/(16\cdot8!)$ under these conditions.

@@ -2,6 +2,8 @@
 
 [Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
 
+**[The full eight-step cell](columns/eighth/eighth.pdf)** · [Tests and proofs](columns/eighth/README.md). With this grid and these periods the density is at most 1.022662 times the target for arbitrary occupation. The sharp bound follows if sufficiently few of the squared-distance-ten pairs occur alongside certain contact triangles. The local part needs no periods. It uses two projected shell counts and a separate determinant argument for odd products.
+
 **[Fourwise uniform lifts](columns/columns.pdf)** · [Hypotheses and checks](columns/README.md). Eight-step periods on the Hamming grid suffice if each fiber over a position modulo four has uniform projections on four bits. This includes all period subspaces with dual minimum distance at least five. Equality recovers all four-step translations. Two separate contact inequalities and an estimate for the exceptional Fourier modes also hold beyond this class.
 
 **[4320 contacts on the reciprocal grid](kiss/README.md)** for arbitrary occupancy without periods, with first and second moment rigidity even at deficit one.

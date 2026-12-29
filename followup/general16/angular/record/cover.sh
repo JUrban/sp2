@@ -4,9 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-bound=${1:-7037}
+bound=${1:-7034}
 case "$bound" in
-  7037|7044|7057) mode=1 ;;
+  7034|7037|7044|7057) mode=1 ;;
   7091|7099) mode=0 ;;
   *) echo "Unexpected bound" >&2; exit 1 ;;
 esac

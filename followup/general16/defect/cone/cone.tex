@@ -1,0 +1,308 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A linear bound from sparse directions and scales},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SPARSE DISTANCE TESTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TT}{\R/\Z}
+\newcommand{\eph}[1]{\|#1\|_{\TT}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\vtx}{\mathcal V}
+\newcommand{\pa}{\emph{A modular Fourier bound in dimension 16}}
+\newcommand{\pb}{\emph{Removing exceptional squared distances}}
+\newcommand{\pc}{\emph{A linear bound for exceptional pairs in sixteen dimensions}}
+\newcommand{\pd}{\emph{Stability on the even part of the reciprocal grid}}
+\newcommand{\pe}{\emph{A linear bound for the half-circle distance test}}
+\newcommand{\Om}{\Omega}
+\newcommand{\diameter}{\operatorname{diam}}
+\newcommand{\llg}{\mathcal G}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cD}{\mathcal D}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A linear bound from sparse directions and scales}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+\begin{abstract}
+Choose open sets of normalized displacements converging to zero. A finite selection, bounded away from zero, suffices for a sharp conditional bound on sphere packing in dimension sixteen. We require visibility of the boundary from the interior. This permits an arbitrarily narrow cone and arbitrarily thin open bands of lengths within it. In a ball of radius $R$ only distances comparable to $R$ are tested. The error in the number density is linear in the fraction of failures, up to $O(1/R)$. At high density, few failures at each site suffice to put all sites within $O(1/R)$ of one grid with dyadic squared distances.
+\end{abstract}
+
+\section{Tests at the scale of a window}
+
+Let $\Om\subset\R^{16}$ be the open unit ball or the open unit cube. Let $U\subset\R^{16}\setminus\{0\}$ be open, symmetric under negation and subject to
+\begin{equation}\label{vis}
+  0\in\overline U,\qquad
+        (x+U)\cap\Om\ne\varnothing\quad (x\in\overline\Om).
+\end{equation}
+The second condition is automatic in the interior. Given $R\ge1$, let $X$ consist of $n>0$ sites of separation at least two in $R\Om$. For a test set $V\subset U$ a failure is a pair $x,y\in X$ with
+\begin{equation}\label{failure}
+ (y-x)/R\in V,\qquad |x-y|^2\in\bigcup_{j\ge1}(4j+2+\eps,\ 4j+4-\eps).
+\end{equation}
+Write $d(x)$ for the number of such partners. Write $\rr$ for the periodic packings of number density $1/16$ having even squared distances, in all positions and orientations. Use the local defect
+\[
+ b_X(z)=\min_{Y\in\rr}\sup_{w\in B_{20}(z)}
+         |\min(1,\dist(w,X))-\min(1,\dist(w,Y))|.
+\]
+
+\begin{theorem}\label{main}
+There are a symmetric finite union of open balls $V$ with $\overline V\subset U$ and constants $\eps,\delta,\kappa,C>0$ depending only on $\Om,U$ such that
+\[
+  16n+\kappa\int_{R\Om} b_X
+ \le R^{16}\vol(\Om)+C R^{15}+C\#\{x\in X:d(x)>\delta n\}.
+\]
+\end{theorem}
+\newpage
+\section{Consequences and structure}
+
+Writing $p=\sum_x d(x)/n^2$, the last term is at most $(C/\delta)pn$. If each site has at most $\delta n$ failures, the upper density in growing windows is at most $\pi^8/(16\cdot8!)$ for unit balls, and local deviations from $\rr$ have a proportional cost. Barnes--Wall attains the limiting bound with no failures. We have no proof that an arbitrary packing has to pass these tests.
+
+\paragraph{Examples of the allowed displacements.}
+For a ball take any fixed open double cone and within it the lengths in any union of open intervals accumulating at zero. Every boundary point sees the interior by some strictly inward direction in the double cone, at all sufficiently small lengths. For a cube take the union of balls of arbitrary positive radii about $\pm t_j e_1$, $t_j\downarrow0$, removing zero. From a boundary point one can move a small amount along the first axis to bring that coordinate into the open interval, then adjust the other coordinates inward by arbitrarily small amounts. Thus~\eqref{vis} holds even if the radii shrink faster than every power of $t_j$. In both cases the tests of Theorem~\ref{main} use only finitely many of the open sets, by compactness.
+
+\paragraph{The recovered grids.}
+Let $L$ be Barnes--Wall of minimum length two, $G=L^*$ and $\E=\{x\in G:|x|^2\in2\Z\}$. Recall that $G$ has integral squared norms, $2G\subset L\subset G$, and $\E$ consists of 136 classes modulo $L$.
+\begin{theorem}\label{align}
+There is a fixed cover of $\overline\Om$ by $k$ open balls $A_j$ such that the following holds for any given $\lambda>0$. There exist $V$ as in Theorem~\ref{main} and $\eps,\delta,\eta>0$, $R_0<\infty$ such that if
+\begin{equation}\label{assume}
+ R\ge R_0,\qquad 16n\ge (1-\eta)R^{16}\vol(\Om),\qquad
+                   d(x)\le\delta n\quad(x\in X),
+\end{equation}
+then a single rigid motion fits all sites of $X$ to distinct labels in $4^{1-k}G$ within $\lambda/R$. On each $RA_j$ the labels are in a single isometric copy of $\E$. The entire label set has separation at least two.
+\end{theorem}
+
+In particular every squared distance between labels is a multiple of $16^{1-k}$. In an infinite packing tested on windows exhausting space under the same hypotheses, the entire packing lies in an isometric copy of $4^{1-k}G$. Indeed compose the motions with translations in the grid to bound the image of the origin and pass to a limit. The windows may be translated. In fact the infinite packing then lies in one copy of $\E$. A fixed positive Lebesgue number for the cover allows every bounded region to fit into one $RA_j$ eventually. Use these local placements on growing bounded regions, translating by $L$ for compactness.
+\newpage
+\section{Sequences and three visible sets}\label{setup}
+
+Fix an increasing exhaustion of $U$ by symmetric finite unions $V_i$ of open balls with $\overline{V_i}\subset U$. For instance use a countable base of balls with rational data and their opposites. Compact subsets eventually lie in $V_i$. Throughout the proof of Theorem~\ref{align} work with arbitrary sequences
+\begin{equation}\label{seq}
+ V=V_i,\quad R\to\infty,\quad \eps\to0^+,\quad
+ 16n\ge (1-o(1))R^{16}\vol(\Om),\qquad \max d(x)=o(n) .
+\end{equation}
+Thus $n\asymp R^{16}$. We can pass to subsequences throughout. We will obtain errors $o(1/R)$ on a subsequence, which suffices by contradiction using $\eps=\eta=\delta=1/i$, $R_0=i$ in~\eqref{assume}.
+
+For regions $A,B$ in normalized coordinates say they are linked if $\overline B-\overline A$ is a compact subset of $U$. Between sites in $RA$ and $RB$ all displacements are then tested for sufficiently large indices. Put
+\[
+        D(x,y)=|x-y|^2/4\bmod1,\qquad J=[0,1/2]\subset\TT.
+\]
+Write $\eph{t}$ for circle distance to zero. A passing pair has $\dist(D(x,y),J)\le\eps/4$.
+
+\begin{lemma}\label{rows}
+For three pairwise linked bounded regions each carrying at least $c R^{16}$ sites, $c>0$ fixed, the sites of the first region have a partition into boundedly many classes with
+\[
+           \eph{D(x,y)-D(x',y)}<s
+\]
+for $x,x'$ of one class and every $y$ in the first region. Here and below a site of a normalized region $A$ means a member of $X\cap RA$. One can prescribe any fixed $s>0$.
+\end{lemma}
+\begin{proof}
+This is Lemma 10 of \pb, using the fixed closed $1/16$-neighborhood of $J$ as allowed set there. Each site has only $o(R^{16})$ exceptions in each of the other regions. The ambient ball can have any fixed multiple of $R$ as radius, changing the density parameter accordingly.
+\end{proof}
+
+We will repeatedly use weak limits of measures giving mass $R^{-16}$ to the normalized points of a subset of $X$. By compactness such limits exist along subsequences, and by separation they have bounded density with respect to Lebesgue measure. Indeed the mass in a ball of radius $r$ is at most $(r+1/R)^{16}$. Boundaries of balls and cubes therefore have zero limiting mass.
+\newpage
+\section{Finding the equality patterns locally}\label{local}
+
+If a subsequence of subsets has positive limiting mass, one can find three pairwise linked open balls in $\Om$, each of positive limiting mass for that subset. To see this take a positive measure set $S$ of interior points in the support of the limit. By continuity of translations in $L^1$, $S\cap(S-u)\cap(S-v)$ has positive measure for all sufficiently small $u,v$. Choose small $u\in U$, then a much smaller $v\in U$ with $u-v\in U$ by openness. Small balls about the corresponding triple work. These balls may also be taken inside any specified open region carrying positive mass, by restricting $S$.
+
+\begin{lemma}\label{locallemma}
+The normalized sites converge in the sense above to Lebesgue measure on $\Om$ divided by 16, and
+\[
+                     \int_{R\Om} b_X=o(R^{16}).
+\]
+\end{lemma}
+\begin{proof}
+Use the constants $D_0,\epsilon_0$ of the local stability theorem in Section 6 of \pa. Call a pair locally bad if its distance is at most $D_0$ and its squared distance is farther than $\epsilon_0$ from $\bigcup_{j\ge1}[4j,4j+2]$. Suppose there is a matching of such pairs with size at least $c R^{16}$ for fixed $c>0$ on a subsequence. Choose one start of each pair. The preceding observation gives three linked balls of positive limiting mass of starts. Shrink the first ball slightly while keeping positive mass, so the partners there belong to the original first ball for large $R$.
+
+Apply \Lem{rows} on the original balls with $s<\epsilon_0/8$. Take a class containing a positive fraction of starts in the smaller ball, and pass to another weak limit on these starts. Again choose two linked balls carrying positive mass of this class. For each start $x$ in the first of these and $x'$ in the second, the displacement between $x'$ and the partner $y$ of $x$ is tested for large $R$ by compact containment and $D_0/R\to0$. But $D(x',y)$ differs by less than $s$ from $D(x,y)$, whose distance from $J$ exceeds $\epsilon_0/4$ by separation. This gives a positive fraction of failures at $y$, a contradiction.
+
+Delete the endpoints of a maximal such matching at cost $o(R^{16})$. Then local stability applies on every ball to the remaining finite packing, with boundary error $O((1+r)^{15})$ for a ball of radius $r$. Each deletion changes $b_X$ by at most one on a ball of radius 21 and nowhere else. Thus in any weak limit of the original site measures plus a fixed positive multiple of the normalized defect measures $b_X(Rz)\,dz$, the density on $\Om$ is at most $1/16$, by applying the estimate to each fixed rescaled interior ball. There is no boundary mass. Condition~\eqref{seq} gives the assertion.
+\end{proof}
+\newpage
+\section{An endpoint test between linked regions}\label{end}
+
+By \Lem{locallemma}, all but $o(n)$ sites have arbitrarily accurate copies of fixed reference samples about them. More precisely choose any one finite sample containing zero for each of the finitely many rooted references through zero up to orthogonal maps. All but $o(n)$ sites $x$ admit a sample of distinct sites $x_u=x+Fu+o(1)$ with $x_0=x$, $F$ orthogonal. This follows by the local compactness argument of \pe, Lemma 6, using only the vanishing normalized integral there. The boundary layer of fixed width costs $O(R^{15})$ sites for either window.
+
+\begin{lemma}\label{endpoints}
+Let $A,B$ be linked bounded regions with $B$ an open ball in $\Om$. For each fixed $\beta>0$,
+\[
+ \max_{z\in X\cap RA}
+     \#\{x\in X\cap RB:\dist(|x-z|^2,2\Z)\ge\beta\}=o(n),
+\]
+taking zero if the first region has no sites.
+\end{lemma}
+\begin{proof}
+Suppose some $z$ has a positive fraction of such exceptions along a subsequence. Use the finite samples of Section 4 of \pe\ with phase tolerance $\beta/4$. Choose a positive fraction of disjoint matching patches about the exceptions by separation and fixed radius. Discard patches meeting failures with $z$. This costs $o(n)$ since the displacements to the patches are tested by compact containment, also for sites within a fixed distance of $RB$.
+
+Take three linked balls of positive limiting mass of patch centers inside $B$. In the first one use \Lem{rows} with $s=1/100$. Retain a positive fraction of the patches there, lying fully inside that ball after a slight restriction on their centers, with one sample, the same row class at each corresponding index, and orthogonal maps close as prescribed in Section 4 of \pe. This uses only boundedly many choices.
+
+For these retained centers take two more linked balls of positive limiting mass, both inside the first ball. Fix a patch in one. All cross tests pass with a positive fraction of the patches in the other, since each site of the fixed patch has $o(n)$ failures and the other patches are disjoint. The comparison and affine-relation argument in Sections 6--7 of \pe\ now applies. Indeed each cross phase is within $1/100+o(1)$ of the corresponding internal phase by the row partition. The balanced signs force convergence to those endpoints. Consequently all fixed affine relations have residual $o(1/R)$ in the chosen patch by comparison with the other centers. The tests with $z$ then force $\dist(D(z,x_0),\partial J)<\beta/4$ at its center for large indices, a contradiction.
+\end{proof}
+\newpage
+\section{A region with three separated sets of labels}\label{coarse}
+
+Fix a target ball $A$ and a linked open ball $B$ with $\overline B\subset\Om$. We will fit \emph{all} sites of $A$ to an isometric copy of $\E$ with error $o(1/R)$. To begin, use only sites inside $B$.
+
+Take any three small pairwise linked balls inside $B$, possible since $U$ is open and accumulates at zero. Apply \Lem{rows} on the first with $s>0$ to be fixed shortly. Pass to weak limits of the bounded list of classes there, padding with empty classes if necessary. Write $f_j$ for their limiting densities. Choose a common Lebesgue point $p$ inside the first ball at which $\sum_j f_j(p)=1/16$, possible by \Lem{locallemma}. Keep the classes with $f_j(p)>0$. For a sufficiently small fixed radius $r>0$ the ball $D=B_r(p)$ lies inside the first ball and has
+\[
+  \lim_i R^{-16}\#\{\text{discarded sites in }D\}
+                          \le \theta\vol(D).
+\]
+Here $\theta>0$ may be prescribed as small as needed. Moreover the set inside $D$ where all kept densities are at least $(1-\theta)$ times their values at $p$ has positive measure by differentiation.
+
+Using two small translations of this last set as in \Sec{local}, obtain three pairwise linked open balls $D_1,D_2,D_3$ inside $D$ such that every kept class has positive limiting mass in each. Take the centers at density points of the set and the radii sufficiently small that the limiting fraction of discarded sites in each ball is below $2\theta$. Thus by \Lem{endpoints} every pair of kept classes, including repetitions, has a pair of sites with squared distance within $s$ of an even integer. Use the first and second balls for those two sites. The row partition twice then gives
+\[
+             \dist(|x-y|^2,2\Z)\le 9s
+        \qquad\text{for all kept sites of }D.
+\]
+
+Apply Theorem 3 of \pc\ on the ball $RD$ of radius $rR$. For $\theta<1/100$ the count there is at least $(rR)^{16}/256$ eventually. Choose $s$ before the partition, small enough for that theorem with this density parameter and to give rounding error at most $1/(100rR)$. Thus after an isometry, all kept sites of $D$ have distinct labels with even squared distances to each other. We can apply the inverse isometry to the labels and write them in the original coordinates as $p_x$. For any two of these sites
+\begin{equation}\label{coarsebound}
+ \big||x-y|^2-|p_x-p_y|^2\big|<1/4 .
+\end{equation}
+The small fixed $s$ here is independent of $r$. In particular the error in position is measured against the radius of $RD$, which could be much smaller than the radius of the original window.
+\newpage
+\section{Improving the fit using long differences}\label{alignsec}
+
+We next show that on the first small ball the label errors can be made $o(1/R)$ after dropping $o(n)$ sites and adjusting the isometry. By \Lem{endpoints} and a diagonal choice of tolerances tending to zero, each site in one $D_j$ has only $o(n)$ exceptions in each other $D_l$ to the near-even test with those tolerances. Among the kept sites, all passing cross pairs therefore satisfy
+\begin{equation}\label{real}
+                   |x-y|^2-|p_x-p_y|^2=o(1)
+\end{equation}
+as real numbers, by~\eqref{coarsebound} and the even squared distances of the labels. Here and below these errors are uniform on the specified sets.
+
+In each $D_j$ choose 17 kept sites $a_{j,0},\ldots,a_{j,16}$ so that all pairs between choices in different balls satisfy~\eqref{real} and the matrices
+\[
+ X_j=(a_{j,l}-a_{j,0})_{l=1}^{16}
+\]
+with these columns have $\|X_j^{-1}\|_{\op}=O(1/R)$. Indeed the limiting kept measures in each ball have bounded densities and positive mass, so in each support one can choose 17 affinely independent points. Use small disjoint neighborhoods of them. At each choice the preceding ones in other balls exclude only $o(n)$ sites. Set $P_j$ to be the corresponding label difference matrix and $F_j=P_jX_j^{-1}$.
+
+Polarizing~\eqref{real} gives $P_j^\top P_l-X_j^\top X_l=o(1)$ entrywise for $j\ne l$. Therefore
+\[
+                  F_j^\top F_l=I+o(R^{-2})\qquad (j\ne l).
+\]
+Since $F_j=I+O(R^{-2})$ by the initial fit, comparison with a common third index gives $F_j-F_l=o(R^{-2})$ and $F_j^\top F_j=I+o(R^{-2})$. There is an orthogonal $U_0$ with $F_j=U_0+o(R^{-2})$ for all three by polar decomposition.
+
+Now let $x$ range over kept sites in $D_1$ satisfying~\eqref{real} with all 17 chosen sites of $D_2$. Put $a=a_{2,0}$. Since $P_2=U_0X_2+o(1/R)$, the squared lengths of corresponding columns differ by $o(1)$. Subtracting the relations for $a$ from those for the other 16 sites gives
+\[
+           P_2^\top(p_x-p_a)=X_2^\top(x-a)+o(1).
+\]
+Thus $p_x=p_a+U_0(x-a)+o(1/R)$. Move all labels by the inverse of this last isometry. On the resulting set $H$ of sites in $D_1$ we have
+\[
+     |x-p_x|=o(1/R),\qquad
+     |p_x-p_y|^2\in 2\Z\quad(x,y\in H),
+\]
+and the fraction omitted in $D_1$ has upper limit at most $2\theta$.
+\newpage
+\section{Labeling all sites in the target ball}\label{extension}
+
+Choose finite samples of the rooted references generating their full integer spans, including the origin. They exist by periodicity. The spans contain a copy of $L$ by Proposition 6 of \pd. We claim there is a fixed positive fraction of $n$ copies of one such sample among the labels of $H$, identical up to translation.
+
+Indeed almost all sites in $D_1$ have approximately matching samples by \Sec{end}, and the fixed-width boundary layer is negligible. Each omitted site can spoil at most a fixed number $K$ of samples since all sample diameters are bounded and the centers are separated. Take $\theta<1/(10K)$ in \Sec{coarse}. A positive fraction of samples survive, and after rounding in $H$ are exact by the even squared distances, as the errors tend to zero. To see finiteness of their orientations relative to each other, put the origin at any one of these sample centers and let $N_0$ be its rounded integer span. Every label in $H$ belongs to $N_0^*$ by polarization. All sample difference vectors have bounded length in this lattice. There are uniformly boundedly many possibilities since $N_0$ is one of finitely many lattices up to rotation. This proves the claim.
+
+Write $N$ for the integer span of the common sample after subtracting its own center. Its copies may now have different centers, but the differences between any two labels in $H$ belong to $N^*$ by polarization. Keep a positive fraction of disjoint copies with centers in one class modulo $N$, possible as $[N^*:N]$ is bounded. Translate positions and labels together to put one of these centers at zero. Thus all the chosen centers belong to $N$.
+
+For any site $z$ in the target $A$, all but $o(n)$ of these copies satisfy
+\[
+                        \dist(|z-p_x|^2,2\Z)=o(1)
+\]
+for every one of their labels. This follows from \Lem{endpoints} for $A,B$ and the $o(1/R)$ errors in $H$. Subtract the relation at a passing center from those at its sample points. Since this center belongs to the even lattice $N$, the products of $z$ with all generators of $N$ differ from integers by $o(1)$. Expressing a basis by fixed integer combinations gives $z'=z+o(1)\in N^*$.
+
+For the positive fraction of passing centers $c$, subtract the relation at one $c_0$ from that at $c$. This gives
+$\eph{(z-z')\cdot(c-c_0)}=o(1)$.
+The slab argument of \pe, Section 6, implies $|z-z'|=o(1/R)$. Indeed for $s=|z-z'|>0$ and error $t=o(1)$ the disjoint unit balls about these centers give $1\ll(1+Rs)(s+t)/(Rs)$. Now $|z'|^2$ is within $o(1)$ of an even integer by any passing center. The possible squared norms in $N^*$ have bounded denominator, so $|z'|^2$ is even. This puts $z'$ in the even part of the dual of the copy of $L$ in $N$, as claimed.
+\newpage
+\section{Joining the local grids}\label{join}
+
+\begin{proof}[Proof of Theorem~\ref{align}]
+By~\eqref{vis}, for each point of $\overline\Om$ there is an open ball $A$ about it and an open ball $B$ with $\overline B\subset\Om$ linked to $A$. Take a fixed finite subcover by $k$ such target balls $A_j$. Apply Sections 6--8 to each, passing to subsequences. In the original coordinates every site in $RA_j$ now has a label within $o(1/R)$ in a fixed isometric copy of $\E$ for that region and index. These estimates are uniform since the conclusions of \Lem{endpoints} were uniform and the slab estimate works along any subsequence of chosen sites.
+
+Join two balls if their intersection inside $\Om$ is nonempty. This graph is connected by connectedness of $\Om$. Start at one ball and align placements along a spanning tree. Suppose the parent has its current placement with all errors $o(1/R)$. In the overlap with its child select a fixed-size generating reference sample as in \Sec{extension}. It exists because the overlap contains an interior ball, and \Sec{end} gives an approximate sample. Both sets of labels on the sample have integral squared distances, so these agree with the exact reference distances for large $R$.
+
+There is an exact isometry taking the child's labels on the sample to the parent's labels. Its displacement at the sample is $o(1/R)$, so its linear part differs from the identity by $o(1/R)$ using an affine basis in this bounded sample. Consequently it moves all labels by $o(1)$ over the rescaled window. Apply this isometry. With one sample point as origin, let $G_1,G_2$ be the two rotated copies of $G$. Both contain the sample span and hence a copy $L'$ of $L$. Therefore
+\[
+        2G_2\subset G_2^*\subset (L')^*,\qquad
+                   4G_2\subset L'\subset G_1 .
+\]
+All labels in the overlap agree exactly, since discrepancies are $o(1)$ in the common discrete grid $G_1/4$ (scalar division). Thus the isometry moved these labels by only $o(1/R)$. The overlap contains an affine basis on scale $R$ by \Lem{locallemma}, with inverse difference matrix of norm $O(1/R)$. The linear part consequently differs from the identity by $o(R^{-2})$. All errors in the new child placement are $o(1/R)$.
+
+Using one root label as origin, this procedure puts all labels in the root grid divided by $4^{k-1}$. On any remaining overlaps the labels agree by discreteness. All squared distances differ from the original ones by $o(1)$ and are multiples of $16^{1-k}$, so distinct sites keep separation two. This proves the sequential assertion and Theorem~\ref{align}.
+\end{proof}
+\newpage
+\section{Volume and stability}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the parameters of Theorem~\ref{align} for $\lambda=1$ and denote its degree constant by $\delta_0$. Suppose first the maximum degree is at most $\delta_0 n$. If the window is too small, separation suffices with a large boundary constant. If the count is below the threshold of~\eqref{assume}, take $\kappa\le\eta$ and use $b_X\le1$.
+
+Otherwise take the packing of labels in Theorem~\ref{align}, undoing the global motion to place them within $1/R$ of the original sites. Divide $\Om$ into a fixed finite collection of pieces, each contained in one $A_j$. One can intersect with a sufficiently fine cubic mesh using a Lebesgue number for this cover, with any consistent assignment of shared faces. Each piece has a boundary contained in finitely many planes and possibly a sphere. The volume within any fixed distance of that boundary after rescaling by $R$ is $O(R^{15})$.
+
+Apply the stability bound on $\E$ from Theorem 1 of \pd\ to the labels for each piece separately in the placement guaranteed there. The bound holds with the volume of the rescaled piece and boundary error $O(R^{15})$, also when sites are displaced at most one outside that piece. Indeed in the proof of that theorem, take all lattice receivers within distance $a+3$ of the piece, where $a$ is the fixed radius for detecting deficient receivers. This includes all receivers for the labels. Their number is at most the scaled volume divided by 16 plus $O(R^{15})$ by the bounded lattice cells. Each position in the piece failing the reference test still has a deficient receiver within distance $a$.
+
+In the interior farther than 22 from the rescaled boundary the local defect of the piece's labels differs from $b_X$ by at most $1/R$, by the uniform distance error and the use of clipped distances. On the boundary layer it is enough to use $b_X\le1$. Summing these bounds proves
+\[
+           16n+\kappa\int_{R\Om} b_X
+                   \le R^{16}\vol(\Om)+O(R^{15})
+\]
+with $\kappa$ decreased if necessary.
+
+Finally delete sites with degree exceeding $\delta n$ for $\delta=\delta_0/2$. If fewer than half remain use $b_X\le1$, $\kappa\le1$ and $C\ge32$. Otherwise the remaining sites satisfy the maximum degree bound. Each deleted site affects the defect only within distance 21. Restoring them proves the theorem.
+\end{proof}
+
+\paragraph{Dependencies.}
+The proof uses the classification and stability in \pa, the three-region lemma in \pb, quantitative rounding from \pc, grid stability and the reference span in \pd, and the balanced comparison of \pe. All are companion research drafts. The proof does not use a lattice optimality theorem or numerical certificates.
+\end{document}

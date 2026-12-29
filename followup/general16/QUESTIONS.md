@@ -2,13 +2,15 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 08:52 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 09:26 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
 
-**A geometric alternative.** With only the 4320 Barnes–Wall contacts present, a point at distance $4/\sqrt3$ toward a deep hole avoids the contacts and cuts into the original cell even with its open unit ball. Is there another way to pay sixteen per such center? Try transport of surplus from adjacent centers which are missing contacts, and take account of how several stars can sit together. The [two-shell version](localcell/together/README.md) has neither obstruction.
+**Global matching.** [The signed function](defect/cardinal/plan.md) may let us use a packing as a collection of demands on a full reference in an arbitrary orientation. First test two copies. Can the negative part be replaced by local paths? A single negative entry between two simultaneously absent sites is a problem, even though no adverse sign occurs at a conflicting pair.
+
+**Charging for failures.** The [first-shell paper](localcell/first/README.md) removes the second shell assumption at marked sites in a global estimate. The [matrix approach](defect/color/block/README.md) gives volume 0.8 per other site, or four per other site given one marked subset with even squared distances. Try to recognize more sites or improve the loss by charging an interface. The mixed kernel uses simple zeros where earlier approaches needed double zeros. This permits charging something to every extra site, including far from the marked ones. The deficit in a whole unmarked region remains a fundamental obstacle.
 
 **Pairing and grid occupancy.** The [pairing theorem](defect/transport/README.md) shows that the optimal density bound on the full reciprocal grid is the exact threshold for any improvement in the linear error term in the estimate via four independent centers. Work on this and on how to force small errors. [The 4320 contacts](sparsegrid/kiss/README.md) are now an exact ceiling for every site. The initial numerical tests on the next shell still leave a gap even for periods $4G$. Can a second moment defect at a lost contact force a deficit at sites around an exceptional pair? Any global method needs a way to control the regions where the errors stay large. Test ideas on unrelated regions of high or low density, including small isolated defects inside a large piece of Barnes–Wall.
 

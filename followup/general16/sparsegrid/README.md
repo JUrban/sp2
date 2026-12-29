@@ -2,6 +2,8 @@
 
 [Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
 
+**[A sharp bound on all 2048 parities with four-step periods](paired/paired.pdf)** · [Hypotheses and checks](paired/README.md). Arbitrary occupation allows at most 1,048,576 of 134,217,728 sites. Equality forces all 31 translations by twice an affine word in integer coordinates, and all squared distances even in unit ball coordinates. The scalar Fourier bound on this group leaves a strict gap.
+
 **[A sharp result on 1152 parity classes and a contact test on all 2048](flow/faces/README.md)** uses the signed subsets of the earlier argument and two new orientations. It needs no period assumption.
 
 **[A sharp result without period assumptions on 928 parity classes](flow/README.md)** uses the coordinates of the extended Hamming code, divided by $\sqrt2$. Arbitrary affine and bent parity words are allowed, with no restriction on the lifts. The proof also gives a sharp mixed count for inner axis vectors and outer signed six-sets of index sum zero.

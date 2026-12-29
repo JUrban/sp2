@@ -50,3 +50,12 @@ on $[-1,1/2]^3$ subject to $1+2uvt\ge u^2+v^2+t^2$. The stored prices already ab
 ## Scope
 
 This improves a local upper bound. The Barnes–Wall construction has 4320 neighbors. No sharp kissing number or packing density follows. The [transfer experiment](../plan.md) indicates that even a large gain on a weighted analogue would leave substantial work for the density problem.
+## Independent reconstruction
+
+[Second reader](independent.py) · [Comparison](7099/rebuilt.log)
+
+~~~sh
+python3 -SB independent.py 7099/neighbors_16.json.xz --compare
+~~~
+
+This recomputes positive definiteness by taking Schur complements from the opposite end of the matrices. It uses the explicit sum for each Gegenbauer polynomial and multiplies out $(t-uv)^a(1-u^2)^b(1-v^2)^b$ directly. The diagonal is constructed separately. Substitution of $3x/2-1$ followed by degree elevation gives the Bernstein tables. The rational bounds for projected codes use an independent expansion of the cubic, and a short search recomputes the adaptive slopes. All 51,468 input integers agree with the first reader. This checks the inputs to the box subdivision. The comparison itself does not test the C++ subdivision.

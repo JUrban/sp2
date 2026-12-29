@@ -1,4 +1,4 @@
-"""Upper bounds for the deep-phase path cost and derivatives with Arb.
+"""Deep-phase costs and the cubic stress at the lattice, with Arb.
 
 Run with Python, python-flint and assertions enabled. Uses the identical
 theta series and monotonicity arguments as ../bend/check.py. The independent
@@ -23,6 +23,7 @@ def shells(second):
         h = sum(z ** ((2 * j + 1) ** 2) for j in range(-10, 10))
         theta = x**16 + y**16 + 30 * (x * h) ** 8 + h**16
         N = {n: int(theta[4 * n]) for n in range(3, 100, 2)}
+        E = {n: int(theta[2 * n]) // 2 for n in range(4, 100, 2)}
         divisor = 240
     else:
         # L is similar to sqrt(2)G. Hamming code weight enumeration.
@@ -43,11 +44,13 @@ def shells(second):
         theta = sum(k * even ** (16 - i) * odd**i for i, k in enumerate(dist) if k)
         theta += 2048 * z**4 * half**16
         N = {n: int(theta[2 * n]) for n in range(3, 100, 2)}
+        E = {n: int(theta[n]) for n in range(4, 100, 2)}
         divisor = 120
     verify(all(v > 0 and v % divisor == 0 for v in N.values()))
     N = {n: v // divisor for n, v in N.items()}
     verify([N[n] for n in (3, 5, 7)] == [512, 18432, 193536])
-    return N
+    verify([E[n] for n in (4, 6, 8)] == [4320, 61440, 522720])
+    return N, E
 
 
 def R(j, m, K):
@@ -84,9 +87,10 @@ def main(second):
         "order",
         K,
     )
-    N = shells(second)
+    N, E = shells(second)
     cost = {n: N[n] * (n - 2) ** 2 for n in range(5, 100, 2)}
     deriv = {n: N[n] * n for n in cost}
+    cubic = {n: E[n] * n * n for n in range(6, 100, 2)}
     pi = arb.pi()
     T = 10
     q0 = m // 8
@@ -99,7 +103,13 @@ def main(second):
         P += f * cost[n] / (2 * pi)
         D += f * deriv[n] * (T + 1 / b) / 32
     print("path and slope contributions outside [1/8,10]", P, D)
+    third = 3 * pi * pi / 8
+    tail = third * first * sum(cubic.values())
+    for n in cubic:
+        b = pi * (n - 4) / 2
+        tail += third * cubic[n] * (-T * b).exp() * (T + 1 / b) / (1536 * b)
     slope3 = 1 / (1536 * pi * pi)
+    d3 = pi * pi / 12288
     for j in range(q0 + 1, T * m + 1):
         left = arb(j - 1) / m
         right = arb(j) / m
@@ -114,9 +124,14 @@ def main(second):
         mult = r * y**5 / m
         P += mult * p / (2 * pi)
         D += mult * d * right / 32
+        v = arb(cubic[98])
+        for n in range(96, 5, -2):
+            v = v * z + cubic[n]
+        tail += third * mult * y * right * v
         if j <= 4 * m:
             Nlower = (2 * pi * left).exp() / 1536 - r
             if Nlower > 0:
+                d3 -= third * left * Nlower * (-2 * pi * right).exp() / m
                 slope3 -= left * Nlower * (-3 * pi * right / 2).exp() / (4 * m)
     print("path cost through 99, upper", P)
     print("positive slope through 99, upper", D)
@@ -124,6 +139,10 @@ def main(second):
     verify(P < arb(93) / 100, P)
     verify(D < arb(21) / 100, D)
     verify(slope3 < -arb(4) / 1000, slope3)
+    print("c'''(4), upper", d3)
+    print("third derivative cost through 98, upper", tail / 72)
+    verify(tail / 72 < arb(4) / 10, tail)
+    verify(d3 < -arb(3) / 1000, d3)
     print("PASS")
 
 

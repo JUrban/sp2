@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Finite packings through twice the dimension},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FINITE PACKINGS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\rooturl}{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/angular}
+\newcommand{\files}[2]{\href{\rooturl/#1}{#2}}
+\newcommand{\stress}{\files{stress/three.pdf}{the stress argument}}
+\newcommand{\match}{\files{cluster/cluster.pdf}{the matching argument}}
+\newcommand{\four}{\files{cluster/twenty/twenty.pdf}{the four-pair argument}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\Bstar}{B_*}
+\newcommand{\err}{\operatorname{err}}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\noindent{\color{leaf}\sffamily\small FINITE PACKINGS\quad / \quad RESEARCH DRAFT}
+\par\medskip
+\noindent{\color{ink}\sffamily\LARGE\bfseries Finite packings through twice the dimension\par}
+\bigskip
+
+How small can the sum of squared distances to the centroid be for $m$ equal nonoverlapping balls? We give the following answer for $3\le d\le16$, $1\le m\le2d$. We also bound the change in all squared distances at small excess. This note assembles three companion proofs and gives the induction and the remaining stability arguments. The proofs await independent review.
+
+\begin{theorem}\label{th:main}
+Let $x_1,\ldots,x_m\in\R^d$ have minimum separation at least $\sqrt2$, and write $\bar x$ for their centroid. In the indicated range, write $p=m-d$. Then
+\[
+ \boxed{\quad\sum_i |x_i-\bar x|^2\ \ge\ m-1+\frac{2s_*}m,\quad}
+\]
+where $s_*$ and the unique minimizer up to isometry are as follows.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Size & $s_*$ & Minimizer\\
+\midrule
+$m\le d+1$ & $0$ & regular simplex\\
+$m=d+2$ & $1+2/d$ & simplex with one reflection\\
+$m=d+3,\ d\ge9$ & $2+8/d+4/d^2$ & simplex with two reflections\\
+all remaining sizes & $p$ & $p$ opposite pairs and $d-p$ singles\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+A simplex with reflections retains the regular $d$-simplex of edge length $\sqrt2$. For each of one or two chosen vertices add its reflection in the opposite facet. In the last row use the vertices $\pm e_i$ for $1\le i\le p$ and $e_i$ for $p<i\le d$ in an orthonormal basis.
+
+\paragraph{Unit balls in dimension sixteen.}
+At minimum distance two, multiply the moments by two. In particular the minimum is
+\[
+ \begin{cases}
+ 2(m-1)&1\le m\le17,\\
+ 34+1/4&m=18,\\
+ 36+161/304&m=19,\\
+ 2m-2(32-m)/m&20\le m\le32 .
+ \end{cases}
+\]
+These are finite cluster results. They leave the density problem for infinite packings open.
+
+\newpage
+\section{Stability and how to read the proof}
+In the separation $\sqrt2$ convention let
+\[
+ B_{ii}=0,\qquad B_{ij}=|x_i-x_j|^2/2-1\quad(i\ne j),\qquad s=\sum_{i<j}B_{ij}.
+\]
+Define $\epsilon=s-s_*$ and put
+\[
+ \err(B)=\min_{\Bstar}\sum_{i<j}|B_{ij}-(\Bstar)_{ij}|,
+\]
+where $\Bstar$ ranges over labelings of the indicated minimizer. Thus at minimum distance two put $B_{ij}=|x_i-x_j|^2/4-1$ off the diagonal.
+
+\begin{theorem}\label{th:stab}
+In Theorem~\ref{th:main}, for $0\le \epsilon\le1/200000$ we have $\err(B)\le109\epsilon$. For $m\ge d+5$ one has the stronger bound
+\[
+ \err(B)\le(2m+2p-5)\epsilon
+\]
+without restriction on the excess.
+\end{theorem}
+
+\paragraph{Three companion arguments.}
+For orientation, here are the exact inputs used below. They are linked to drafts on branch \code{research/solo16}.
+\begin{enumerate}
+\item For $m=d+3$, use \stress{}. It classifies the minimizers by varying the points to second order. Section~4 below also uses its intermediate steps for local minima.
+\item The projection lemma on page 3 of \match{} says that for \emph{any} orthogonal projection $Q$ of rank $p$ in $\R^m$, the weights $(4Q_{ij}-1)_+$ on unordered pairs are a convex combination of matchings of size at most $p$. This lemma uses Edmonds' theorem. We do not use the subsequent numerical calculations of that paper.
+\item For $m=d+4$, $4\le d\le16$, use \four{}. It uses the two inputs above, plus \files{cluster/twenty/README.md}{a finite check of rational inequalities}. It proves both the minimum and the error bound $109\epsilon$ for $\epsilon\le1/1000$.
+\end{enumerate}
+
+For $d\le8$ the exact minima need no computer check, since the matching already wins at $d+3$. For $9\le d\le16$ the only finite check required for either theorem is in the third input. The older checks for \files{cluster/more/extra.pdf}{twenty-one points} and \files{cluster/cluster.pdf}{twenty-two to thirty-two points} in dimension sixteen give separate proofs of those cases.
+
+\paragraph{Scope.}
+See \href{https://neilsloane.com/cluster/index.html}{Sloane's cluster library} and \href{https://codes.se/packings/}{Agrell's tables} for background on minimum second moment. We make no priority claim. An upper bound on the radius containing the centers is a different optimization problem, since individual radii here can vary.
+
+\newpage
+\section{Initial sizes}
+Translate the centroid to zero, let $X$ have the $x_i^T$ as rows, and put $H=I-\ones\ones^T/m$. Expanding the distances gives
+\begin{equation}\label{eq:basic}
+ \sum_i |x_i|^2=m-1+2s/m,\qquad XX^T=H(I-B)H .
+\end{equation}
+Thus $B$ determines the centered configuration up to isometry. The cases $m\le d+1$ follow from $B_{ij}\ge0$, with error exactly $\epsilon$.
+
+\paragraph{One affine dependence.}
+For $m=d+2$ take a unit vector $z\in\ker X^T\cap\ones^\perp$. We have $z^TBz=1$. Put $h=1-2/m$ and, for $i<j$, let $u_{ij}=H(e_i+e_j)/\sqrt{2h}$. Then
+\[
+ 2z_i z_j\le(z_i+z_j)^2/2=h(u_{ij}^Tz)^2\le h .
+\]
+This proves $s\ge1/h=1+2/d$. A regular $d$-simplex with one reflection realizes the bound. Indeed with the simplex centered, its vertices $v_i$ have Gram matrix $I-\ones\ones^T/(d+1)$ and the reflected point is $-(1+2/d)v_i$. Only that pair has nonzero weight, equal to $1+2/d$.
+
+For stability, two distinct $u_{ij}$ have absolute inner product at most $2/3$, using $m\ge5$ and the values $(1-4/m)/(2h)$ and $-2/(mh)$. Choose the pair maximizing $|u_{ij}^T z|$. For each other pair its squared inner product with $z$ is at most $5/6$, since for any two unit vectors $a,b$ the sum of squared inner products with $z$ is at most $1+|a^T b|$. Now
+\[
+ \sum_{i<j} B_{ij}(h-2z_i z_j)=h\epsilon .
+\]
+The total weight away from the chosen pair is at most $6\epsilon$, and $\err(B)\le13\epsilon$. In particular the minimizer is unique.
+
+\paragraph{Two and three affine dependences.}
+For $p=3$, \stress{} gives precisely the two ranges stated above. For $p=4$, \four{} gives the asserted matching. For a matching of size $p$, its centered realization in the last row of the table has weight one on each matched pair and zero elsewhere. The next section explains why a single matching minimum at one size determines all the subsequent minima through $2d$.
+\newpage
+\section{Deletion and propagation}
+\begin{lemma}\label{lem:deletion}
+Let $m=d+p\le2d$ with $p\ge2$, and suppose that every configuration of $m-1$ separated points in dimension $d$ has edge sum at least $p-1$. Then every configuration of size $m$ has $s\ge p$, with equality exactly for the matching of size $p$. Moreover for $\epsilon=s-p$,
+\[
+ \err(B)\le(2m+2p-5)\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+Delete any one point. By hypothesis each row sum of $B$ is at most $1+s-p$. By \eqref{eq:basic}, $I-B$ on $\ones^\perp$ has nullity at least $p-1$, so $B$ has largest eigenvalue $\rho\ge1$. Consequently $s\ge p$ and
+\[
+ 0\le \eta=\rho-1\le\epsilon .
+\]
+At $\epsilon=0$ the whole matrix $I-B$ is positive semidefinite. The $p-1$ independent centered null vectors belong to its kernel and an additional independent vector there is a nonnegative top eigenvector of $B$. Each connected component of the positive support contributes at most one dimension by Perron--Frobenius, and each contributing component costs at least one in $s$. Thus there are $p$ such components, each of weight one. Its degrees are all one by summing a positive eigenvector equation with row sums at most one. Hence each component is a single edge.
+
+\paragraph{Rounding when the excess is positive.}
+Let $u$ be a nonnegative unit eigenvector with $Bu=\rho u$. For each $i$, $\rho u_i^2$ is the sum of incident terms $B_{ij}u_i u_j$, at most the total unordered sum $\rho/2$. Thus $\|u\|_\infty\le1/\sqrt2$ and $\ones^Tu\ge\sqrt2$. Take $P$ to be an orthogonal projection onto $p-1$ affine dependencies, so $P\ones=0$ and $PBP=P$. Put
+\[
+ v=(I-P)u,\qquad h=|v|^2\ge2/m,\qquad Q=P+vv^T/h .
+\]
+Now $v^T(I-B)v=-\eta+2\eta|Pu|^2=\eta(1-2h)$, giving
+\[
+ s-\Tr(QB)=\epsilon+\eta(1/h-2)\le(m/2-1)\epsilon .
+\]
+Use the projection lemma, padding each matching to $p$ edges. The weight $L$ outside a maximum-weight matching satisfies
+\[
+ L\le\sum_{i<j}B_{ij}\big(1-(4Q_{ij}-1)_+\big)
+ \le2\big(s-\Tr(QB)\big)\le(m-2)\epsilon .
+\]
+Each matched weight is at most $1+\epsilon$ by the row sum bound. The sum of signed deficits from one is $L-\epsilon$, so adding both the residual weight and the correction for negative deficits gives at most $2L-\epsilon+2p\epsilon$.
+\end{proof}
+This proves Theorem~\ref{th:main} by induction. Since $2m+2p-5\le91$ in our range, only the stability statement for $p=3$ remains.
+
+\newpage
+\section{An observation on low local minima}
+Here $m=d+3$. The following consequence of \stress{} will allow an explicit error threshold without assuming that the points are close to a minimizer.
+
+\begin{lemma}\label{lem:low}
+Let $4\le d\le16$ and let a local minimum have $s\le3.01$. If $\rho(B)>1$ then it is the simplex with two reflections.
+\end{lemma}
+\begin{proof}
+The argument on pages 2--7 of \stress{} works as follows. Its projection bound gives affine nullity two, since $3m/(m-2)>3.01$ for $7\le m\le19$. Thus the graph of positive entries has degree at most two. The component $C$ of largest eigenvalue has second eigenvalue one. It has at least four vertices, and $m\ge7$. If $C$ is a path or a cycle of nonconstant weighted degrees, the positive stress and motion argument there is independent of the bound on $s$ once the nullity is two. It leaves only a four-vertex path and isolated vertices, giving the asserted simplex. For constant weighted degree the four-cycle exclusion there still works.
+
+We give the small extension needed for longer cycles of constant weighted degree. Retain the notation $W,Z$ of \stress{}. Every stress has $W_{ii}\ge1$ throughout $C$ by its diagonal inequality (2.3). If some diagonal there exceeds one, the corresponding endpoint pair gives a positive definite restriction of $W$. Thus $W$ is positive definite on the two-dimensional dependence space. Otherwise all the diagonals on $C$ equal one, so $W$ restricted to $C$ consists entirely of ones. Indeed, writing $b$ for the common weighted degree, $W(I-B)$ is constant along each row, equal to $1-b$ on these rows. Once $W_{ij}=1$ with $i,j\in C$, the equality $\sum_l B_{lj}W_{il}=b$ propagates ones to every neighbor of $j$.
+
+Take four successive edges in $C$. As in that proof, choose nonzero $F$ symmetric, zero on the diagonal, supported on those edges and satisfying $Z^TFZ=0$. There are four variables and three equations. The edges form a forest, and the leaf argument there gives $HFZ\ne0$. Indeed a leaf in the support has a neighbor with nonzero row of $Z$, and there is a zero row of $F$. Thus if $W$ is positive definite on the dependence space, $HFWFH$ is nonzero positive semidefinite. In the case where $W$ on $C$ consists of ones, this matrix equals $(HF\ones)(HF\ones)^T$, again nonzero by a leaf and a zero row. This contradicts the motion lemma of \stress{} in either case.
+\end{proof}
+
+For $4\le d\le8$ the reflected simplex has $s\ge3+1/16$, so the lemma rules it out as a local minimum below $3.01$. For $9\le d\le16$, $s_*+1/200000<3$, which forces $\rho(B)>1$ by the argument on page 5 of \stress{}.
+\newpage
+\section{Stability for two affine dependences}
+We now prove Theorem~\ref{th:stab} at $m=d+3$. First handle $d=3$. For $m=6$ take any rank-three projection $Q$ onto two affine dependencies and the ones. As in the preceding projection arguments,
+\[
+ s-\Tr(QB)=s-2-2s/6=2\epsilon/3 .
+\]
+Thus some matching of size three leaves weight $L\le4\epsilon/3$. Let its weights be $1+d_i$. Then $\sum d_i=\epsilon-L$. Evaluating $I-B$ on the difference of two pair indicators gives $d_i+d_j\le L$. Thus $d_k\ge\epsilon-2L\ge-5\epsilon/3$ for each $k$. The error is at most $\epsilon+2\sum_i(-d_i)_+\le11\epsilon$.
+
+For $4\le d\le8$ and $\rho(B)\le1$, the eigenvalue one has multiplicity at least three. Indeed $I-B$ is positive semidefinite with two centered null vectors and a nonnegative one as in \Lem{lem:deletion}. Taking a rank-three projection into its kernel gives $L\le2\epsilon$. Since all edge weights are at most one, the error is at most $2L-\epsilon\le3\epsilon$.
+
+\paragraph{A common local estimate.}
+For a labeling $B_*$ of the optimum write
+\[
+ \Delta=B-B_*,\quad t=\sum_{i<j}|\Delta_{ij}|,\quad
+ C=\sum_{\substack{i<j\\(B_*)_{ij}=0}}\Delta_{ij}.
+\]
+Thus $C$ sums the nonnegative errors on the contacts of the optimum. We claim that for $d\ge4$,
+\begin{equation}\label{eq:local}
+ t\le 1/1300\quad\Longrightarrow\quad t\le96\epsilon .
+\end{equation}
+Let $\lambda$ be a lower bound for the least positive eigenvalue of $U_*=H(I-B_*)H$. At the matching, take $\lambda=1/2$. Indeed the pair differences have eigenvalue two, the singleton contrasts have eigenvalue one, and the contrast of all paired vertices against all singletons has eigenvalue $6/m\ge6/11$. The two centered pair contrasts have eigenvalue zero. At the reflected simplex take $\lambda=1$. The sum of squared coordinates in any unit direction, about the overall centroid, is at least that of the original simplex about its own centroid, which is one.
+
+Since $\|\Delta\|_{\rm op}\le t$, the perturbed form remains positive definite on the $d$-dimensional range of $U_*$. Its Schur complement there vanishes by \eqref{eq:basic}. In particular for $a,b\in\ker U_*\cap\ones^\perp$,
+\begin{equation}\label{eq:quad}
+ |a^T\Delta b|\le\frac{t^2}{\lambda-t}|a|\,|b|.
+\end{equation}
+Indeed the cross block has norm at most $t$ and the inverse of the positive block has norm at most $1/(\lambda-t)$.
+
+\newpage
+\paragraph{Matching, $4\le d\le8$.}
+Write $d_i$ for the three errors on matched edges, and $w_{ij}$ for the weight between pairs $i,j$. Take $a=b$ equal to the difference of the two pair indicators in \eqref{eq:quad}. Its squared norm is four. Thus
+\[
+ |d_i+d_j-w_{ij}|\le 5t^2.
+\]
+It follows from $2\sum d_i=\sum_{i<j}(d_i+d_j)$ that $C\le\epsilon+8t^2$. Also
+$\sum_i |d_i|\le(3/2)\sum_{i<j}|d_i+d_j|$, by writing twice each $d_i$ as a signed sum of the three pairwise sums. Consequently
+\[
+ t\le C+\tfrac32(C+15t^2)\le\tfrac52\epsilon+43t^2 ,
+\]
+which suffices for \eqref{eq:local}.
+
+\paragraph{Two reflections, $9\le d\le16$.}
+Label the original simplex by $1,\ldots,d+1$ and the two reflections by $1',2'$. Put $h=2/d$. A basis for the centered dependencies of the optimum consists of
+\[
+ z_i=e_{i'}+(1+h)e_i-h\sum_{j=1}^{d+1}e_j,\qquad i=1,2 .
+\]
+Indeed the reflected coordinates relative to the simplex center are $-(1+h)v_i$. Each $z_i$ has entries of absolute value at most one and squared norm $2+4/d\le22/9$. Hence $|z_i^T\Delta z_j|\le5t^2$. Define
+\[
+ Z=(z_1,z_2),\quad A=\begin{pmatrix}1+h&1\\1&1+h\end{pmatrix},\qquad W=ZAZ^T .
+\]
+On the three noncontacts $11',22',1'2'$ of the optimum we have $W_{ij}=1$. On the contacts the possible entries are
+\[
+ 1-2h-h^2,\quad 1-h-h^2,\quad -h(1-h)(2+h),\quad
+ -h(2+h),\quad 2h^2(2+h),
+\]
+all at most $7/8$ for $1/8\le h\le2/9$. Since the sum of entries of $A$ is below five, we get
+\[
+ \epsilon=\sum_{i<j}(1-W_{ij})\Delta_{ij}+\tfrac12\Tr(W\Delta)
+ \ge C/8-13t^2 .
+\]
+Let $u,v,w$ denote the three noncontact errors in the order above. In $Z^T\Delta Z$ their contributions on the diagonal are $2u$ and $2v$. Their contribution off the diagonal is $w-h(u+v)$. The contacts contribute at most $2C$ in absolute value to each. Hence
+\[
+ |u|+|v|\le 2C+5t^2,\qquad
+ |w|\le(1+h)(2C+5t^2).
+\]
+Thus $t\le6C+12t^2\le48\epsilon+636t^2$. For $t\le1/1300$ this proves \eqref{eq:local}.
+\newpage
+\paragraph{From a local estimate to the stated threshold.}
+Suppose some configuration with $\epsilon\le1/200000$ satisfied $\err(B)\ge1/1300$. Minimize $s$ on this closed set of centered configurations. The sublevel bound on $s$ makes it compact by \eqref{eq:basic}. At a minimum one cannot have $\err(B)=1/1300$, since \eqref{eq:local} would give
+\[
+ 1/1300\le96/200000 .
+\]
+Thus the minimizer is a local minimum of the original problem. For $4\le d\le8$ this is impossible by \Lem{lem:low} and the preceding error bound when $\rho(B)\le1$. For $9\le d\le16$, \Lem{lem:low} forces the reflected simplex itself. This contradiction proves that the labeling giving the least error falls within \eqref{eq:local}. The proof of Theorem~\ref{th:stab} is complete.\hfill$\square$
+
+\section{Moving the points themselves}
+\begin{cor}
+Under the hypotheses of Theorem~\ref{th:stab} with $\epsilon\le1/200000$, at separation $\sqrt2$, after an isometry and relabeling there is a minimizing configuration $(y_i)$ such that
+\[
+ \left(\sum_i|x_i-y_i|^2\right)^{1/2}\le218\epsilon .
+\]
+\end{cor}
+\begin{proof}
+Assume $m\ge2$ and use a labeling with $t=\err(B)\le109\epsilon$. Center both configurations. Write $Y$ for the matrix of optimal coordinates. It has rank $r=\min(d,m-1)$, and the least positive eigenvalue of $YY^T$ is at least $\lambda=2/5$. For a simplex this eigenvalue is one. Adding reflections preserves the lower bound one as on page 6. In the matching case the eigenvalues on the range are two on pair differences, one on singleton contrasts and $2p/m$ on the contrast between the groups when there are singles. In the stated ranges $2p/m\ge2/5$.
+
+Work in $r$ coordinates for each configuration, using centering when $m-1<d$. Write $Y=ES$ with $E^TE=I$ and $S$ positive definite. The perturbation $D=XX^T-YY^T=-H\Delta H$ has $\|D\|_{\rm op}\le t$ and $\|D\|_F\le\sqrt2\,t$. Rotate or reflect $X$ on the right so that $A=E^TX$ is positive definite, possible since $A^2$ after this choice equals $S^2+E^TDE\succeq(\lambda-t)I$. Put $B'=(I-EE^T)X$. Then
+\[
+ E^TDE=A(A-S)+(A-S)S,\qquad (I-EE^T)DE=B'A .
+\]
+Taking Frobenius inner products in the first identity with $A-S$, and using the second for both off-diagonal blocks, gives
+\[
+ \|D\|_F^2\ge 4(\lambda-t)\|A-S\|_F^2+2(\lambda-t)\|B'\|_F^2 .
+\]
+Hence $\|X-Y\|_F\le t/\sqrt{\lambda-t}\le2t$.
+\end{proof}
+\end{document}

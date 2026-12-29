@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={One forbidden distance on the reciprocal Barnes-Wall grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ONE FORBIDDEN DISTANCE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\ff}{\mathbb F_2}
+\newcommand{\Site}{\mathcal X}
+\newcommand{\inv}{\operatorname{inv}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} One forbidden distance on the\\[3pt]
+reciprocal Barnes--Wall grid}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 29 December 2026}
+\end{center}
+
+\begin{abstract}
+For unit balls centered on the reciprocal Barnes--Wall grid, avoiding squared distance five suffices for the sharp density bound. There is no assumption on periods or the set of occupied classes. The proof uses the two shortest shells at each vacant grid site. In an exceptional family, separate the coordinates into two blocks and assign each outer point to the block on which it has larger projection. Each assigned point costs one slot and each inner point costs sixteen, with capacity 256 per block. The finite part has 2086 certificates with integer multipliers.
+\end{abstract}
+
+\section{Statement and scope}
+
+Index the coordinates by $V=\ff^4$. Take
+\[
+ G=\bigcup_c (D_{16}+c/2),\qquad
+ D_{16}=\{z\in\Z^{16}:\textstyle\sum_i z_i\in2\Z\}
+\]
+over all binary affine functions $c$ of the index, written with values zero and one. Then $L=G^*$ is Barnes--Wall of minimum length two, with covolume sixteen \cite[Section 2]{torus}. It is contained in $G$.
+
+\begin{theorem}\label{main}
+Let $\Site\subset G$ have separation at least two. If no pair of points of $\Site$ has squared distance five, then the upper number density is at most $1/16$, or equivalently the upper density of the unit balls is at most
+\[
+                         \frac{\pi^8}{16\cdot8!}.
+\]
+The bound is attained by $L$.
+\end{theorem}
+
+This removes the exclusion of squared distance seven from \cite{halves}. Even on this grid the case of unrestricted pair distances remains open here. The argument does not require the separate theorem about lattice packings.
+\newpage
+\section{Counting at grid sites}
+
+Write $S_j=\{x\in G:|x|^2=j\}$. The minimum positive squared norm in $G$ is two. The members of $S_2$ will be called roots.
+
+\begin{theorem}\label{local}
+Let $P\subset S_2$, $Y\subset S_3$ and suppose $P\cup Y$ has separation at least two with no squared distance five. Then
+\[
+                              16|P|+|Y|\le512 .
+\]
+\end{theorem}
+
+The root shell consists of the 480 signed pairs $\pm e_i\pm e_j$ with $i\ne j$ and the half-sign words on affine hyperplanes with an even number of minus signs. Each member of $S_3$ has a signed unit entry $a=\pm e_i$ and a half-sign word on an affine hyperplane missing $i$, with an odd number of minus signs. Indeed an integral vector has even squared norm, sixteen halves already cost four, and replacing a half by a three-halves costs two. Direct counting gives
+\[
+    |S_2|=480+30\cdot128=4320,\qquad
+    |S_3|=30\cdot128\cdot16=61440 .
+\]
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+First restrict $\Site$ to a ball of radius $r$. Each occupied site sends 512 units to itself, sixteen to each site at squared distance two and one to each at squared distance three. Each sends $131072$ units. Occupied sites receive only their own weight. Theorem~\ref{local} bounds the receipts of every vacant site by 512, taking the site as origin. All receivers lie in the concentric ball of radius $r+\sqrt3$. Its grid count is $16\vol B_r+O((1+r)^{15})$ uniformly in the center, by tiling with fundamental cells. The conclusion follows on dividing by the ball volume and taking the upper limit. The lattice $L$ has only even squared distances.
+\end{proof}
+
+For the finite set inside the ball let $E_d$ count unordered pairs at squared distance $d$, allowing both five and seven. In the notation of \cite[Section 5]{halves}, remove one endpoint per offending pair at each receiver. For an inner pair pay sixteen and otherwise remove an outer endpoint at cost one. The multiplicities of inner, cross and outer pairs at squared distance five are $2,70,336$. Combining this estimate with the earlier one gives
+\begin{equation}\label{cost}
+131072|\Site|\ \le\ 512|G\cap B_{r+\sqrt3}|+102 E_5+\min(336 E_5,\,2 E_7).
+\end{equation}
+In particular the density conclusion still holds for a vanishing density of pairs at squared distance five. The $438 E_5$ version uses only Theorem~\ref{local} and the multiplicities.
+\newpage
+\section{Selecting the two blocks}\label{normalize}
+
+For $g=z+c/2$ use the label
+\[
+  \overline g=(f,b)\in V^*\oplus V,\qquad
+  f=\text{linear part of }c,\quad b=\sum_i z_i i
+\]
+with binary sum for $b$. This gives the quotient $G/L$. Squared norm modulo two is $q(f,b)=f(b)$, and the polar form is twice the inner product modulo two \cite[Section 3]{halves}. The labels of $P$ span a totally singular space $W$, since distinct roots in $P$ have even squared distance. Indeed seven would give a sum of squared norm one. The dimension of $W$ is at most four by nondegeneracy of the polar form.
+
+By \cite[Lemma 3]{halves}, if $\dim W<4$ or its projection onto $V^*$ has even dimension then a grid automorphism makes all members of $P$ integral. In this case Theorem~\ref{local} follows by the signed axis argument in that paper, also recalled in \Sec{axis}. We give the normalization for the remaining case.
+
+Write the binary indices as integers from zero to fifteen, using the four bits $1,2,4,8$. The sign changes of \cite[Section 3]{halves} take $W$ to $A\oplus A^\circ$, where $A\subset V^*$ has dimension one or three and $A^\circ$ is its annihilator. The normalized Walsh transform on all four bits interchanges the components, using the standard pairing to identify $V$ and $V^*$. To see this, $e_0+e_j$ goes to the positive half word on the hyperplane with normal $j$ through zero, and this transform is an involution. These vectors and their images generate the quotient. Thus up to a linear index permutation we have
+\[
+ W=\langle(0,1),(0,2),(0,4),(8,0)\rangle .
+\]
+The two blocks have indices $0,\ldots,7$ and $8,\ldots,15$.
+
+A root labeled in $W$ is supported entirely on one block. The possibilities on either block are the 112 signed pairs and the 128 full half words with an even number of minus signs. Each $y\in Y$ has squared projection norms two and one. Indeed its half hyperplane is a block or meets both blocks in four positions each. Write $P_i$ for the roots on block $i$ and $Y_i$ for the outer points with squared projection norm two on block $i$. We will prove
+\begin{equation}\label{block}
+                     16|P_i|+|Y_i|\le256
+\end{equation}
+on each block. This will give Theorem~\ref{local}.
+\newpage
+\subsection*{Changes of coordinates preserving the split}
+
+We use orthogonal automorphisms preserving the two blocks, also allowing interchange of the blocks. They permute the two sets of 240 roots. The latter span $W$ in the quotient. The following actions will be used.
+
+\begin{enumerate}
+\item All of $\mathrm{GL}(W)$ is available with blocks preserved individually. On the first three basis labels we have arbitrary invertible maps by a linear index permutation of the low three bits. Also the Walsh transform on bits 2 and 4, followed by interchanging those bits, exchanges $(0,1)$ and $(8,0)$ and fixes the other two basis labels. This follows by applying it to $e_0+e_j$, $j=1,2,4$, and the positive half word on the first block. The two-bit transform preserves the grid by \cite[Section 3]{halves}. These operations generate all permutations of the four basis vectors and all elementary additions.
+\item On either block we may permute the indices by any affine map of the three low bits with invertible linear part. Use the same permutation on the other block. We may also translate the indices independently within each block, since the total permutation remains affine in four bits.
+\item Any even number of signs on one block can be changed. Their binary index sum $s$ has zero high bit. If $s\ne0$, change two additional signs on the other block at indices differing by $s$. The entire changing set has even size and index sum zero, so it meets each affine word evenly and preserves $G$.
+\end{enumerate}
+
+In particular the projections on one block may be treated up to these symmetries even if the transformation on the other block has not been specified. The larger projection remains the larger one. We will not impose any conditions from the other block in the proof of \eqref{block} when $P_i$ is nonempty.
+
+\subsection*{The possible larger projections}
+
+Each $y\in Y_i$ projects on block $i$ to a member of the following set $X$ of size 1920. There are 128 half-sign words with an odd number of minus signs. There are also $8\cdot2\cdot7\cdot16$ choices with a signed unit entry and four half signs on an affine plane of the block avoiding that entry. Each $x\in X$ can occur \emph{at most twice}. Points with the same projection must have antipodal unit projections in the other block by separation. Moreover, every occurring projection satisfies
+\begin{equation}\label{compat}
+           4 p\cdot x\in\{2,-2,-4,-6\}\qquad(p\in P_i)
+\end{equation}
+by the squared distance bounds and the exclusion of five. Here the sum of an inner and outer point has squared norm at least two as well.
+\newpage
+\section{Rows at a signed axis}\label{axis}
+
+In any of these coordinate systems fix a signed unit vector $a=\pm e_j$ in block $i$. Let $Z$ be the set of members of $Y_i$ with signed entry $a$, and let $B$ be the set of other signed endpoints of roots in $P_i$ having endpoint $a$. Thus $a+b$ is a root for each $b\in B$, with $a\perp b$. Put $k=|B|$. We need three inequalities. We will use the component bounds only on block $i$, so the rows depend on $y\in Z$ only through its projection there.
+\begin{lemma}\label{rows}
+Write
+\[
+           D=16-8k-|Z|,\qquad
+           v=\sum_{y\in Z}(y-a)+4\sum_{b\in B} b .
+\]
+Then $D\ge0$. For every coordinate $l$, $2|v_l|\le D$. For any one root $p\in P_i$ with $p\cdot a=1/2$ we have also
+\[
+                |\{y\in Z:p\cdot y=-1/2\}|\le D.
+\]
+\end{lemma}
+
+\begin{proof}
+First recall the common coordinate argument of \cite{halves}. The products within $Z$ are integral. Equal half supports give integral differences with even squared norm. Different supports intersect in four positions since both hyperplanes avoid $j$. Thus the product is at least $1-4/4=0$. For distinct points it is at most one by separation, and $1/2$ is forbidden.
+
+Consequently the labels of $Z$ have pairwise zero polar products and $q=1$. Every sum of an odd number of them has $q=1$, so its first component cannot vanish. Therefore there exists $s\in V$ with $f_y(s)=1$ for every $y\in Z$, where $f_y$ is the first label component. Indeed this prescription is consistent with all linear dependencies. The half supports all contain $j+s$.
+
+Each incident root $a+b$ forces $b\cdot y=-1/2$ throughout $Z$, since $(a+b)\cdot y\le1/2$. Distinct incident roots have nonpositive product, forcing their other endpoints to be opposite. Thus $k\le2$. At $k=2$ the set $Z$ is empty and $v=0$. For $k=1$ take the position of $b$ as the common half coordinate.
+\newpage
+\subsection*{First moments}
+
+Split $Z$ by the sign at the common half coordinate $l$. At $k=1$ keep just the forced group. The empty case is immediate for all three inequalities. For a group of size $d$ the residuals $y-a$ have squared norm two and pairwise nonpositive products. Thus for their sum $S$,
+\[
+                 |S|^2\le2d,\qquad
+                 \sum_{u\ne l} S_u^2\le d(8-d)/4.
+\]
+This gives $d\le8$ and proves $D\ge0$. In particular, if all roots are integral in the original problem we can use this proof with $Y$ in place of $Y_i$. Summing the capacities over all 32 signed entries gives $|Y|\le512-16|P|$.
+
+For $u\ne l$ we have $|S_u|\le(8-d)/2$. For $d\le4$ this follows from $|S_u|\le d/2$, and for $d=8$ from the norm bound. For $d=5$ round $\sqrt{15}/2$ down to a half-integer. For $d=6,7$ use that $2S$ modulo two is an affine word, so if nonzero it has at least eight nonzero entries. At six, a magnitude $3/2$ would force at least seven more half entries off $l$ because $2S_l$ is even. They would cost at least four in total squared norm off $l$, exceeding three. At seven, $2S_l$ is odd, so the seven further entries cost at least $7/4$, already the full budget. Thus all other magnitudes are at most $1/2$.
+
+At $l$ the deviation from a group of eight is exactly $(8-d)/2$. Combining the estimates for both groups gives $2|v_u|\le D$ at every coordinate. With a single forced group the term $4b$ supplies the correction at $l$.
+
+\subsection*{One fractional root}
+
+Let $p\in P_i$ satisfy $p\cdot a=1/2$. Its half support contains $j$ and that of $y$ avoids $j$. They meet in zero or four positions. Thus $p\cdot y$ equals $1/2$ or $-1/2$ by separation and exclusion of squared distance five. Write $h$ for the count of negative products.
+
+If $l$ is outside the support of $p$, its squared norm off $j,l$ is $7/4$. The negative count $h_d$ in a group of size $d$ is $-p\cdot S$, so
+\[
+                      h_d^2\le 7d(8-d)/16.
+\]
+For $d=0,\ldots,8$ this implies the integer bound $h_d\le 8-d$, giving $h\le D$.
+\newpage
+Now let $l$ be in the support of $p$. If $k=1$ then $p\cdot b=-1/2$, since $p\cdot(a+b)\le0$. The forced half sign at $l$ agrees with that of $p$, so $p\cdot (y-a)=-1$ is impossible. It would require four opposing signs. Thus $h=0$.
+
+For $k=0$ write $d,e$ for the counts with the agreeing and opposing half sign at $l$, respectively. All $h$ negative products are in the latter group. Removing $j,l$ leaves squared norm $3/2$ for the projection of $p$, giving
+\[
+            (d/4)^2\le 3d(8-d)/8,\qquad
+            (h-e/4)^2\le 3e(8-e)/8.
+\]
+Hence $d\le6$ and $h\le10-e$ by checking $e=0,\ldots,8$. This proves $h\le16-d-e=D$ and finishes the lemma.
+\end{proof}
+
+\section{The cases in one block}\label{cases}
+
+Write $m=|P_i|$ and $n=|Y_i|$. We may take the first block. The separation of its roots implies $m\le16$. Indeed the Gram matrix $C$ of their unit directions has rank at most eight, and
+\[
+   \Tr(C^2)\le m-\sum_{j\ne k} C_{jk}\le 2m
+\]
+since off-diagonal entries lie in $[-1,0]$ and $\sum_{j,k} C_{jk}\ge0$. Now $m^2\le8\Tr(C^2)$.
+
+\subsection*{Empty inner set on this block}
+
+If $m=0$ all four independent labels can be chosen from the other block. By \Sec{normalize} make three of these roots integral. A point of $Y_i$ missed by the sixteen signed entries on our block has a unit vector as its other projection. It would have integral product with each of the three roots, necessarily $-1$ by the cross restrictions. But the sum of the three roots has squared norm at most six and cannot have product $-3$ with a unit vector. Consequently all $n$ points are counted. The capacities of \Lem{rows} give $n\le256$.
+
+\subsection*{Nonempty inner set of label rank at most three}
+
+Make all $m$ roots integral by \Sec{normalize}. Summing the capacities gives $n\le256-16m$ unless some point is missed. Such a point has a half word on our block and must have product $-1$ with every root there. Both signed entries of each root must oppose that word. Distinct roots cannot share a signed endpoint, since then their opposite remaining endpoints could not both oppose the word.
+\newpage
+We therefore have a nonempty partial matching on eight indices. Sign choices on its endpoints are equivalent by even sign changes, using a spare index if needed. If all positions are used, the signs must have odd parity because the half word does. There are 763 nonempty partial matchings and nine orbits under the affine index group of order 1344. Each orbit has a certificate below.
+
+\subsection*{Label rank four on the block}
+
+Choose four members of $P_i$ whose labels are independent. By \Sec{normalize} we can assume the labels are the four displayed there. Each label occurs on sixteen roots in this block. Out of $16^4$ tuples there are 9984 with pairwise nonpositive products. The following subgroup reduces them to seven orbits. Use translations and affine sign changes on this block, the two adjacent swaps of the three low bits, and the two-bit Walsh operation in \Sec{normalize} that exchanges the first and fourth basis labels. Here an affine sign change multiplies entry $j$ by $(-1)^{c(j)}$ for an affine function $c$ of the three low bits. The seven orbit lengths are
+\[
+                        3072,\ 1536,\ 1536,\ 1536,\ 768,\ 512,\ 1024 .
+\]
+
+Starting with each representative, adjoin further roots in increasing index order, retaining every set with pairwise nonpositive products. At any stage let $U$ be the subset of $X$ passing \eqref{compat}. If it is empty, the result holds for every extension as well since $m\le16$. Otherwise use the following tests.
+\begin{enumerate}
+\item Since $n\le2|U|$, we are done if $|U|\le128-8m$. We still check extensions.
+\item In a chosen coordinate system let $U_a$ consist of projections in $U$ with signed entry $a$, and let $k_a$ count incident roots. These $U_a$ are disjoint. Thus
+\[
+       n/2\le |U|-\sum_a\max(0,|U_a|-(8-4k_a)).
+\]
+Try each of the fifteen systems supplied in \code{frames.txt}.
+\item For the 65910 sets remaining, all but eight are taken to full half words by the last system. Identify the subsets of these words up to affine permutations of the eight indices and even sign changes, obtaining 2069 representatives. For the other eight keep the exact set of root indices. Use a separate certificate in each case.
+\end{enumerate}
+This procedure permits repeating equivalent configurations. Only coverage is needed.
+\newpage
+\section{Certificates for the projected count}\label{certificate}
+
+For every $x\in U$ use an unknown $z_x$ for the number of occurrences, with $0\le z_x\le2$. Each of the following inequalities holds in any one coordinate system at any signed axis $a$ of our block. Use $B,k$ as in \Lem{rows} and $c=16-8k$.
+\begin{align*}
+ \sum_{x\in U_a}z_x&\le c,\\
+ \sum_{x\in U_a}(1+2b\cdot x)z_x&\le c-8\sum_{b'\in B} b\cdot b',
+       && b\text{ a signed axis perpendicular to }a,\\
+ \sum_{x\in U_a}(1+\ones_{\{p\cdot x=-1/2\}})z_x&\le c,
+       && p\in P_i,\quad p\cdot a=1/2 .
+\end{align*}
+The second row uses the component of $v$ along $b$. The third row is for one root at a time. Both $b$ and $p$ lie in the same block as $a$. Thus all rows apply to the larger projections, regardless of the choice of the smaller projections.
+
+The file \code{witness.xz} gives for each configuration an integer scale $s>0$ and positive integer multipliers on a list of rows. If their weighted sum is $\sum d_x z_x\le D'$, the check is
+\begin{equation}\label{exact}
+              D'+2\sum_{x\in U}\max(0,s-d_x)<s(257-16m).
+\end{equation}
+This proves $n<257-16m$. Integrality gives \eqref{block}. The 2086 certificates use a total of 60228 rows. We include all numerical data needed for this check. No rounding assertion about the linear optimizer enters the proof.
+
+\subsection*{Reproduction}
+
+Run the following inside \code{followup/general16/sparsegrid/halves/one} with a C++20 compiler and \code{xz}.
+\begin{Verbatim}[fontsize=\small]
+g++ -std=c++20 -O3 check.cpp -o /tmp/projected16
+xz -dc witness.xz | /tmp/projected16
+\end{Verbatim}
+The program checks the block matrices, the tuple orbits, all certificates and coverage. The intended output is in \code{check.log}. The program uses only the C++ standard library. The largest permissible weighted row sum is bounded by $8000\cdot10^9\cdot16$, with an additional correction at most $2\cdot1920\cdot10^7$. All these computations use signed 64-bit integers.
+\newpage
+\subsection*{Checking the reduction and data format}
+
+Double the coordinates of the roots and projections. Root indices start at zero. List the signed pairs first by increasing pair of indices and then by signs in lexicographic order, negative first. Append the even full half words in lexicographic order. The seven lists in \code{bases.txt} are root indices.
+
+Each matrix in \code{frames.txt}, divided by four, acts on the right on row vectors. Check orthogonality and the two blocks. Check preservation of the doubled grid on the following generating set, then equality follows by covolume.
+\[
+    4e_0,\quad 2(e_j-e_0)\ (j\ne0),\quad
+    \ones,\quad \text{the four bit words}.
+\]
+Indeed the first generators span $2D_{16}$ and the remaining five give every affine word modulo $2D_{16}$ since two affine words have even intersection. The same test applies to the generators used in the tuple reduction.
+
+For the half words in \Sec{cases}, encode the negative signs by the first seven bits, since the total parity is even. For each affine permutation and each choice of a member to be made all positive, translate the permuted code by that member using binary addition. Store the least resulting 128-bit set in a fixed order. Equality of stored values supplies an equivalence with the signed transformations permitted in \Sec{normalize}. For the disjoint pairs, minimize the sorted list of two-bit supports under the affine permutations.
+
+Each line of the decompressed certificate gives $m$, the $m$ root indices in order, the scale $s$, the number of rows and then pairs of row index and multiplier. Write a row index as $32a+t$. In each system the axes are numbered as the eight positive axes and then the eight negative axes, in coordinate order, with offset sixteen times the system index. Type zero is the first row. Types one through fourteen use the other perpendicular signed axes in this order. Type $15+j$ uses root $j$ of the ordered configuration, starting at zero. For each configuration, form the set $U$ afresh and check \eqref{exact}. That completes the finite part of the proof.
+
+\begingroup\small
+\begin{thebibliography}{9}\raggedright
+\bibitem{torus} \emph{Packing on the reciprocal Barnes--Wall grid with doubled Barnes--Wall periods}, research draft, \code{torus.pdf}.
+\bibitem{halves} \emph{Two forbidden distances on the reciprocal Barnes--Wall grid}, research draft, \code{halves/halves.pdf}. Both paths start at \code{followup/general16/sparsegrid/}.
+\end{thebibliography}
+\endgroup
+\end{document}

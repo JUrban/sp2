@@ -1,5 +1,7 @@
 # Two forbidden squared distances on the reciprocal Barnes–Wall grid
 
+**[Update](one/README.md)**. The exceptional family is settled. The sharp bound holds with only squared distance five excluded. This earlier proof gives the signed-axis and coordinate lemmas.
+
 [Proof](halves.pdf) · [LaTeX](halves.tex) · [Plan](plan.md)
 
 Consider arbitrary unit ball packings with centers in the dual of Barnes–Wall of minimum length two. If **squared distances five and seven are absent**, the number density is at most $1/16$, sharp. This does not assume periods or linearity. It suffices that both kinds of pairs occur with zero density.

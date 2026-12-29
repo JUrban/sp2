@@ -6,6 +6,10 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
 
+**[Arbitrary subsets of integral lattices](defect/color/color.pdf)** · [Hypotheses and review notes](defect/color/README.md). At separation two, arbitrary occupancy on any integral lattice obeys the sharp upper bound. Even independent choices of integral lattices near the packing in each sufficiently large ball suffice. The proof uses a second modular Fourier pair with a different sign and permits any number of colors or a local matrix test. The sharp upper bound under the global conditions is analytic and independent of the optimality proof for lattices.
+
+**[Robust bounds for first exceptional products](defect/pivots/pivots.pdf)** · [Constants and proof guide](defect/pivots/README.md). The bound of 64 rows survives approximate agreement with integers in the earlier rows of each witness column. For general norm-bounded lists the exponent in the tolerance is best possible.
+
 **[A local distance test through 11.6](defect/shorter/shorter.pdf)** · [Hypotheses and checks](defect/shorter/README.md) · [First nonintegral products](defect/order/order.pdf). The sharp bound holds with squared distances below ten restricted to four, six and eight, and the gap $(10,11.6)$ imposed only between contacts at roots with more than 3900 contacts. In a contact set with products in $[-4,-1.8]\cup\{-1,0,1,2\}$ there are at most 4320 contacts and at most $n(4320-n)/150$ without opposites.
 
 **[A maximum of sixteen at a signed axis](sparsegrid/halves/axis/axis.pdf)** · [Hypotheses and checks](sparsegrid/halves/axis/README.md). The mixed count on the reciprocal grid now allows all distances among the outer points. In finite sets, the maximum charge per pair at squared distance five drops from 438 to 102, in units of 131072 per center.

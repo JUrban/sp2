@@ -6,6 +6,10 @@
 
 For **arbitrary packings** in dimension 16, the [verified upper bound](followup/general16/flat/README.md) is **0.022428351631302**. The target is $\pi^8/(16\cdot8!)=0.01470816439743\ldots$. The general problem remains open. See the [replay instructions](followup/general16/flat/README.md#reproduction) and [checks on a standalone copy](followup/general16/flat/replay/).
 
+**[Arbitrary subsets of integral lattices](followup/general16/defect/color/color.pdf)** · [Conditions and review notes](followup/general16/defect/color/README.md). The analytic upper bound is sharp for arbitrary occupancy on any lattice with integral inner products at separation two. It also permits colors or unit-vector marks chosen locally.
+
+**[Kissing number at most 7037 in dimension sixteen](followup/general16/angular/record/kiss.pdf)** · [Input and two exact replays](followup/general16/angular/record/README.md). This bound applies to all kissing configurations. The proof builds on Alexey Kravatskiy's method and uses a sharper allowance for points near a bisector.
+
 **[A uniform gap for the full three-point bound](followup/general16/uniqueness/cyclic/triples.pdf)** · [Rational input and two checks](followup/general16/uniqueness/cyclic/README.md). Even with cyclic sums and no radius cutoff, the Euclidean three-point bound of Cohn, de Laat and Salmon, Definition 2.2, exceeds 1.032 times the Barnes–Wall density. This limits a proof method. The witness need not come from any packing.
 
 **[One missing neighbor in dimension sixteen](followup/general16/round/missing/missing.pdf)** · [Hypotheses and checks](followup/general16/round/missing/README.md). If a nonempty subset has 4319 contacts per site within it with integral products, all additional admissible sites fit simultaneously. Filling them gives the unique maximal extension, periodic with 4320 contacts at every site and number density $1/16$. For sufficiently small positive errors the entire packing still obeys the sharp upper bound.

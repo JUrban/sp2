@@ -27,3 +27,12 @@ For fixed bits the probability of arriving in any one radius-$r$ ball is at most
 ## Packing application
 
 For an ordered edge $(p_i,q_i)$ use $\ell_i(x)=(|x-q_i|^2-|x-p_i|^2)/2$ and $x_i=p_i$. There is an analogous estimate for prescribed cross inner products or signed differences. Check the density requirement with unions of matching pairs on a sparse transverse string. Try to make the logarithmic dependence on concentration sharp.
+## Extension at 07:45 UTC
+
+The bounded-slope restriction can be removed entirely for dense sets on **both** sides. Use balanced bits and center the sums. Add the expected squared norm of the probes from independent rows against the sampled columns to the smallness conditions. Then every pair of good outcomes $Z,Z'$ has $|\widehat\mu(Z-Z')|$ large, where $\mu$ is the row marginal. The large spectrum has small integrated volume by the Gaussian identity. Each good outcome brings a whole ball of radius $1/(32a)$ into the estimate, where $a$ is the radius of the row set. Use the affine-subspace counting argument inside each ball. This makes the loss from the slopes cancel. An offset on each column can enter as one nuisance coordinate and an extra four bits.
+
+Intended constants. In dimension 16 with both sets separated by at least two and at least $R^{16}/1024$ points in a radius-$R$ ball, any one-to-one pairing has mean phase error at most $1024$ times the rms for random independent points. The errors in all entries can thus be covered simultaneously by a sum of row and column costs with the same bound on their mean sum. A sparse example of $m$ pairs is
+$$
+      (2^j,0),\quad (2^j+2^{-j-1},3),\qquad 3\le j<m+3.
+$$
+Match each pair. The half squared distances in these pairs deviate from integers by almost one half, the independent mean square is $O(1/m)$. Thus the logarithmic dependence of the squared constant on the inverse densities is necessary even for squared distances on one packing.

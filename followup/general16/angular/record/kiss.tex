@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={An upper bound of 7091 for the kissing number in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}KISSING NUMBER}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\points}{7092}
+\newcommand{\bound}{7091}
+\newcommand{\PP}[2]{P^{(#1)}_{#2}}
+\newcommand{\Kurl}{https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/}
+\newcommand{\kr}[2]{\href{\Kurl#1}{#2}}
+\newcommand{\here}[2]{\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/angular/#1}{#2}}
+\newcommand{\hh}{H_{d,i}}
+\begin{document}
+{\color{leaf}\sffamily\small COMPUTER-ASSISTED PROOF\quad / \quad REVIEW COPY}
+\par\medskip
+{\color{ink}\sffamily\LARGE\bfseries An upper bound of \bound\ for the kissing number\\[3pt] in dimension sixteen\par}
+\bigskip
+\begin{theorem}\label{t}
+If $X$ consists of unit vectors in $\R^{16}$ with $x\cdot y\le 1/2$ whenever $x,y\in X$ are distinct, then $|X|\le\bound$.
+\end{theorem}
+
+The directions from one ball to the centers of its unit neighbors form such a code, and conversely. This gives an upper bound for arbitrary kissing configurations. The \href{https://cohn.mit.edu/kissing-numbers}{table maintained by Henry Cohn} gave the range $4320$ to $7117$ at the start of this calculation. The lower endpoint comes from Barnes--Wall. The corresponding sharp upper bound remains open, as does optimality for general sphere packings.
+
+\paragraph{What has changed.}
+The benchmark of $7117$ and the method are due to Alexey Kravatskiy. We use his
+\kr{COUPLED.md}{coupled inequality},
+\kr{BISECTORS.md}{bisector estimates} and
+\kr{ADAPTIVE.md}{adaptive charges}.
+Starting from his \kr{neighbors_16.json.xz}{certificate}, a numerical search with refined sampling of the angular maxima, changes of target population and repair of surviving boxes yielded a different certificate. The data are checked both by his program with a larger visit limit and by a second implementation. The latter uses a simple test for changes of slope in the interior of a box. We also prove a sharper bisector estimate in all dimensions, sharp for every $-1\le t\le0$ in dimensions at least three. The bound of \bound\ uses only the original allowances.
+
+\paragraph{Proof in outline.}
+Take a subset of size $N=\points$ and put $m=N-1$. A function of the inner products of three distinct members of this subset must have nonnegative mean by two arguments. First, the polynomial part is a sum of contributions from positive semidefinite kernels. Second, fix two points. The other $N-2$ points have a limited total weight near the bisectors of this pair. Subtract the individual weights and add back the allowances. The certificate makes the resulting sum strictly negative at every geometrically feasible triple.
+
+\paragraph{Files.}
+The directory \code{followup/general16/angular/record} on branch \code{research/solo16} contains the proof data and both checkers. See the \here{record/README.md}{guide} and the \here{record/7091/neighbors_16.json.xz}{compressed certificate}. Either of the following commands checks the full claim. Use Python 3.10 or later and a C++20 compiler supporting OpenMP and signed 128-bit integers.
+\begin{Verbatim}[fontsize=\small]
+bash cover.sh 7091 8
+python3 -SB check.py --bound 7091 --jobs 8
+\end{Verbatim}
+The integer 8 specifies the thread count. No numerical package, optimization or network connection is required. The comparison is with the benchmark above. This draft and the accompanying files await independent review.
+
+\newpage
+\section{An inequality on triples}
+Use a uniform random ordered triple of distinct code points $x,y,z$. Write
+\[
+ t=x\cdot y,\qquad u=x\cdot z,\qquad v=y\cdot z,\qquad
+ G=1+2tuv-t^2-u^2-v^2.
+\]
+We have $-1\le t,u,v\le 1/2$ and $G\ge0$. Use $\PP{n}{j}$ for the normalized Gegenbauer polynomial in dimension $n$, with value $1$ at $1$. By the spherical harmonic addition formula $\PP{n}{j}(a\cdot b)$ is a positive semidefinite kernel on unit vectors in $\R^n$. In particular, with $b_j\ge0$,
+\[
+ B(t)=\sum_{j=1}^{72}b_j\PP{16}{j}(t)
+ \quad\Longrightarrow\quad
+ \EE\left[B(t)+B(1)/m\right]\ge0,
+\]
+by summing over all $N^2$ pairs, including the diagonal.
+
+Let $Y_k$ be positive semidefinite matrices indexed by $0,\ldots,36-k$, for $0\le k\le36$. Put $Z_k(u,v)=\sum_{i,j}(Y_k)_{ij}u^iv^j$ and define
+\begin{align*}
+ W(u,v,t)&=\sum_{k=0}^{36}Z_k(u,v)R^k
+     \PP{15}{k}\big((t-uv)/R\big),\quad R^2=(1-u^2)(1-v^2),\\
+ D(a)&=W(a,a,1)=\sum_{k=0}^{36}Z_k(a,a)(1-a^2)^k .
+\end{align*}
+Use polynomial continuation at $R=0$. Fix $z$. The quotient in the first line is the inner product of the normalized projections of $x,y$ onto $z^\perp$. The power of $R$ scales rows and columns. Multiplying entrywise by the Gram matrix $Z_k$ preserves positive semidefiniteness by the tensor product construction. The result extends by continuity to zero projections. Summing over all $m^2$ ordered pairs at $z$ and dividing by $m^2$ now gives
+\[
+ \EE\big[(m-1)W(u,v,t)/m+D(u)/m\big]\ge0 .
+\]
+An overline denotes the average over the three cyclic shifts of $t,u,v$. The polynomial below therefore has nonnegative mean.
+\begin{equation}\label{f}
+ F=\frac{m-1}{m}\overline W+\overline B+\frac{\overline D+B(1)}{m}.
+\end{equation}
+
+For each of 436 indices $h$ there is an allowance $K_h(t)$ and a charge $J_h(t,u,v)$. On the support of the corresponding hat $H_{d,i}(t)=(1-|dt-i|)_+$ we will have
+\begin{equation}\label{allow}
+ \sum_{z\ne x,y}J_h(t,u,v)\le K_h(t).
+\end{equation}
+With nonnegative prices $p_h$ define $C(t,u,v)=\sum_h p_h H_{d,i}(t)(K_h(t)-(N-2)J_h(t,u,v))$, using each index's own $d,i$. Its mean is nonnegative even conditional on $x,y$. The strict contradiction checked in Section~\ref{check} is
+\begin{equation}\label{end}
+ F+C(t,u,v)+C(u,v,t)+C(v,t,u)+2^{-30}\le0
+\end{equation}
+throughout the domain above. The prices already include the cyclic averaging factor.
+\newpage
+\section{Allowances for the bisectors}
+The table gives the order of the prices, with increasing $i$ inside each row. Write $w=u+v$, $A=1+t$. The symbols $Q_+,Q_-,Q_\Delta$ refer to the first estimates below. The $\Delta$ price is used twice, once on each orientation, with the corresponding allowance also used twice. The sum of the lengths of the rows counts prices before this duplication.
+\begin{center}
+\begin{tabular}{@{}rrll@{}}
+\toprule
+Number & $d$ & Charge family & Range of $i$ (inclusive)\\
+\midrule
+15 & 16 & $Q_+$ & $-15,\ldots,-1$\\
+24 & 16 & $Q_-$ & $-15,\ldots,8$\\
+8 & 16 & $Q_\Delta$ & $1,\ldots,8$\\
+21 & 16 & $Q_r$ for $r=1,\ldots,7$ & listed below\\
+159 & 64 & $J_e$ for $e=16,64,256$ & $-30,\ldots,22$ for each $e$\\
+72 & 128 & $J_e$ with $e$ chosen at $i$ & $-75,\ldots,-4$\\
+37 & 64 & $Q_+$ & $-37,\ldots,-1$\\
+68 & 64 & $Q_-$ & $-63,\ldots,4$\\
+32 & 64 & $Q_\Delta$ & $1,\ldots,32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The seven successive ranges for $Q_r$ are
+\[
+ [-9,-5],\ [-6,-3],\ [-5,-3],\ [-4,-2],\ [-3,-2],\ [-3,-2],\ [-2,-1].
+\]
+
+\paragraph{Signed squares.}
+Choose $a=x+y,-x-y$ or $\pm(x-y)$, respectively, and put $s=a\cdot z$ and $L=\norm a^2/2$. For all three types the charge is $(s_+^2-L)_+$ and $L$ is an allowance. For $L=0$ this is immediate. Otherwise if $s_1,\ldots,s_k$ give the positive terms, let $H=\sum s_i^2$. Then
+\begin{equation}\label{cap}
+ \frac{H^2}{2L}\le\norm{\sum_i s_i z_i}^2
+ \le\frac{H+(\sum_i s_i)^2}{2}\le\frac{k+1}{2}H.
+\end{equation}
+The first inequality projects onto $a$. The second uses the separation of two different candidates for $z$ with $x,y$ fixed. Thus $H-kL\le L$.
+
+For $Q_+$ the support has $t\le0$. Use $\min(A,-16t)$ when $d=16$ and $\min(A,-15t+31/10000)$ when $d=64$. Both follow from the stronger bound in Proposition~\ref{rank}. These are the original allowances of the benchmark calculation.
+
+\paragraph{Integer thresholds.}
+For each $r$ the charge and allowance are
+\[
+ Q_r=\big((r+1)w_+^2-(r+2)A\big)_+,\qquad K_r=r\big((r+1)-(r+2)A\big)_+ .
+\]
+A positive term uses more than $A/(r+1)$ of the allowance $A$ for $Q_+$. Thus there are at most $r$ such terms, each at most $K_r/r$ since $w\le1$. When $A=0$ all charges vanish.
+
+\newpage
+\section{Allowances near common contacts}
+Here $J_e=(1+e(w-1))_+$. Every term has weight at most one. A positive term implies $1-1/e<w\le1$ and $|u-v|\le1-w$.
+
+\paragraph{Fixed slopes on mesh $64$.}
+Put $a=(i-1)/64$, $b=(i+1)/64$ and $c=1-1/e$. Let
+\[
+ P=\frac{c^2}{2(1+b)},\quad D_0=\frac{(1-c)^2}{2(1-b)},\quad
+ M=\frac12-P+D_0,\quad L_0=1-\frac{1}{2(1+a)}-D_0 .
+\]
+Project the contributors orthogonally to the complement of the plane of $x,y$. Components in the two removed directions are $w/\sqrt{2(1+t)}$ and $(u-v)/\sqrt{2(1-t)}$. The remaining vectors lie in $\R^{14}$ with squared norms between $L_0$ and $1-P$. Their distinct pair products are at most $M$, allowing opposite signs in the difference coordinate.
+
+If $M<0$, at most 15 vectors are possible. Indeed in dimension $r$ a set of $r+2$ vectors has an affine dependence. Moving negative coefficients to the other side gives equal positive combinations on disjoint supports. A strictly negative inner product between those two combinations is impossible. Also, by squaring the sum, a positive count $k$ obeys $1-P+(k-1)M\ge0$. Use the largest integer satisfying both bounds.
+
+If $M\ge0$, $L_0>0$ and $14M^2<L_0^2$, normalize these vectors. Put $q=M/L_0$, $p=(1+q)/(1+14q)$. Their new pair cutoff is $q$. Expand
+\[
+ f(X)=(X-q)(X+p)^2=\sum_{j=0}^3 f_j \PP{14}{j}(X).
+\]
+For each use the checker verifies $f_0>0$, $f_j\ge0$ for $j>0$ by rational arithmetic. The sum of $f$ over ordered pairs of normalized vectors including the diagonal is at least $f_0 k^2$ and at most $kf(1)$. Use $\lfloor f(1)/f_0\rfloor$. In all other cases use $N-2$, which also caps every allowance.
+
+\paragraph{Adaptive slopes on mesh $128$.}
+Put $B_0=1+(i+1)/128$ and $j=\min(16,\lfloor B_0/(1-B_0)\rfloor)$. Use allowance $j$ and the first positive integer $e$ satisfying the following test.
+
+For $j=16$ require $(1-1/e)^2\ge B_0$. Positive weight then forces the component along $x+y$ above $1/\sqrt2$. Projecting away that direction leaves vectors with strictly negative pair products in dimension 15.
+
+For $j<16$ put $k=j+1$ and require $(k-1/e)^2>B_0k(k+1)$. For $\ell$ positive terms one has $\sum w\le\sqrt{B_0\ell(\ell+1)}$ by taking the product of $x+y$ with the sum of those vectors. If $\ell\le j$ the result holds. Otherwise the total charge is at most
+\[
+ h(\ell)=(1-e)\ell+e\sqrt{B_0\ell(\ell+1)} .
+\]
+This concave function has $h(j)\ge j$ by the choice of $j$ and $h(k)<j$ by the slope test. Hence $h(\ell)<j$ for all integers $\ell\ge k$. This finishes the proof of~\eqref{allow}.
+\newpage
+\section{An exact bisector maximum}
+The following estimate sharpens the allowances used in Section 2. It also shows how much one can hope to gain with this particular weight before considering interactions between different pairs.
+
+\begin{prop}\label{rank}
+Fix two unit vectors $x,y$ in $\R^n$, $n\ge3$, with $-1\le t=x\cdot y\le0$. Among spherical codes $X$ containing $x,y$ with products of distinct vectors at most $1/2$, the maximum of
+\[
+ \sum_{z\in X\setminus\{x,y\}} \big(((x+y)\cdot z)_+^2-(1+t)\big)_+
+\quad\text{is}\quad \min\{1+t,-(n-1)t\}.
+\]
+\end{prop}
+\begin{proof}
+Both endpoints are immediate. Write $a=\sqrt{1+t}$ and take $-1<t<0$. For the $k$ contributors put $s_i=(x+y)\cdot z_i$ and $d_i=(x-y)\cdot z_i$. Then
+\[
+ a<s_i\le1,\qquad |d_i|\le1-s_i,\qquad 0<s_i^2-a^2\le-t .
+\]
+The bound $1+t$ follows from~\eqref{cap}. The projections orthogonal to $x+y$ have strictly negative pair products. Hence $k\le n$, and we are done if $k\le n-1$.
+
+For $k=n$, project instead perpendicular to both $x+y$ and $x-y$. Some pair $i,j$ has nonnegative projected product by the same affine dependence argument, now in dimension $n-2$. Therefore
+\[
+ a(s_i+s_j-2a)\le s_i s_j-a^2
+ \le-\frac{a^2}{2-a^2}d_i d_j
+ \le\frac{a^2(1-a)^2}{2-a^2}.
+\]
+The two charges together are at most
+\[
+ (1+a)(s_i+s_j-2a)\le (1-a^2)\frac{a(1-a)}{2-a^2}\le\frac{-t}{6},
+\]
+using $5a^2-6a+2>0$. The other $n-2$ charges give at most $-(n-2)t$.
+
+For equality take $k=n-1$ and $s=\min(1,a\sqrt{(k+1)/k})$. Use $k$ points with common component $s(x+y)/(2a^2)$ in the plane of $x,y$ and add a centered regular simplex of squared radius $1-s^2/(2a^2)$ in its orthogonal complement. Products with $x,y$ are $s/2$. Distinct new points have inner product
+\[
+ \frac{k s^2/(2a^2)-1}{k-1}\le\frac12 .
+\]
+The sum $k(s^2-a^2)$ attains the upper bound.
+\end{proof}
+For $n=2$ the same upper bound holds. When $-1<t\le-1/2$ take just the unit vector in the direction of $x+y$, attaining $1+t$. For $-1/2<t\le0$ every contributor would be within $45^\circ$ of the bisector and strictly within $60^\circ$ of a nearer endpoint. The maximum is then zero.
+
+\newpage
+\section{Continuum verification}\label{check}
+The complete input has 674546 bytes after decompression. Its SHA-256 digest is
+\begin{Verbatim}[fontsize=\small]
+766fac6950c8a519725b0912aa2f089b8e03786506bf94b0e9ff13b69620de64
+\end{Verbatim}
+The 37 matrices (upper triangles) and 72 pair coefficients are integers divided by $2^{232}$. Prices are integers divided by $2^{42}$. There are no further terms.
+
+\paragraph{Exact reconstruction.}
+The \here{record/independent.py}{second reader} checks all matrix pivots by eliminating from the last row, using integer multiples of the Schur complements, and checks all coefficient and price signs. For $(a)_k=a(a+1)\cdots(a+k-1)$ the coefficient of $X^{k-2i}$ in $\PP{n}{k}(X)$ is
+\[
+ \frac{(-1)^ik!\prod_{j=0}^{k-i-1}(n-2+2j)}
+ {2^i i!(k-2i)!(n-2)_k}.
+\]
+Multiply this by $(t-uv)^{k-2i}((1-u^2)(1-v^2))^i$ and $Z_k$ to form the corresponding term of $W$. Compute $D$ separately. Take the symmetric tensor of degree 36 in each variable for $(m-1)\overline W/m$ and the univariate polynomial of degree at most 72 for one third of $B+(D+B(1))/m+2^{-30}$. Add one copy of the latter on each axis.
+
+\paragraph{Upper polynomials.}
+In a normalized coordinate $r\in[0,1]$ use the Bernstein basis $\binom di r^i(1-r)^{d-i}$. Its elements are nonnegative and sum to one. The ordinates of $r^j$ are $\binom ij/\binom dj$. Substitute $3r/2-1$ on each axis and round each initial ordinate up to units of $2^{-42}$. Midpoint subdivision uses the de Casteljau algorithm with averages rounded up. This preserves an upper bound since the averages have nonnegative weights. It suffices to cover boxes that can meet the ordered part of the domain, by symmetry. Discard boxes on which endpoint estimates already imply $G<0$.
+
+The full-degree procedure combines edge and tensor terms at degree $d=36$ using Kravatskiy's convexity estimate. For edge ordinates $z_i$ of degree $2d$ put $D_*=\max(0,\max_i(2z_i-z_{i-1}-z_{i+1}))$ over interior indices. Convexity of $z_i+D_*i^2/2$ gives
+\[
+ z_{i+j}\le(z_{2i}+z_{2j})/2+D_*(i-j)^2/2.
+\]
+Average with independent binomial indices of parameters $d,r$. The resulting upper polynomial has ordinates $z_{2i}+D_*i(d-i)/(d-1)$, rounded up.
+
+On small boxes the \here{record/cover.cpp}{second verifier} may instead propose degree-seven ordinates $v_j$ for any line of degree $d$. Elevate them using $\sum_j v_j\binom ij\binom{d-i}{7-j}/\binom d7$. Add to all $v_j$ the ceiling of the greatest positive deficit from the original ordinates, or zero if none. This proves an upper bound regardless of the proposal. Repeat on each axis. A failed trial reverts to the unreduced polynomial.
+\newpage
+\paragraph{Bounds for prices.}
+On a box fix the priced edge variable $t$ and let $s$ be a signed sum of the other two. Bound a minimum of two affine allowances above by either affine function. A positive part of an affine allowance is convex, so use the chord on each piece. For a lower bound on $J_h$, use zero or a supporting affine function. For a squared positive part, $(s_+)^2\ge 2ps-p^2$ for every $p\ge0$. This gives an upper bound because $J_h$ is subtracted and the price and the hat are nonnegative.
+
+Split the $t$ interval at all knots of the hat. On each piece the resulting bound has degrees at most two and one in $t,s$. For a product of two affine functions on the $t$ interval the middle Bernstein ordinate is the average of the two products at opposite endpoints. Choose tentative affine slopes on the full rectangle, subtract them and use as intercept the largest residual ordinate on any piece, including the zero pieces. The normalized coordinate of $s$ is a convex combination of the other two normalized coordinates or their complements. This distributes the resulting affine function among the three axes of the box. Round all upper bounds outward.
+
+\paragraph{Tests on a box.}
+Combine all bounds to get upper ordinates $a_i$, with $i$ now a multi-index. If every $a_i\le0$, the box passes. At a change of slope the second verifier can reverse the choice of support on every uncertain hinge to give a second array $b_i$. Seek one $\lambda\in[0,\infty]$ with
+\[
+ \frac{a_i+\lambda b_i}{1+\lambda}\le0\qquad\text{for all }i.
+\]
+Use the limiting interpretation at infinity. Intersect the intervals by integer cross products. A successful test works by convex combination of two upper polynomials. Choosing a different ratio on each ordinate would be insufficient.
+
+A further test adds a nonnegative multiple of an upper polynomial for $G$ to the first upper polynomial. This only increases the value on the feasible region. Compute degree-$d$ ordinates of the identity and square by substitution at the box endpoints. Use products of the identity ordinates for the mixed term. Round the scaled ordinates of $G$ up. Again a single ratio must work for all ordinates. A box passing none of the tests is subdivided. A surviving terminal box means failure.
+
+\paragraph{Result.}
+Both integer reconstructions gave identical lists of 51468 integers. The second program passed at 3326551 box visits, with 7211 successes by mixing and 206 by the Gram test. Kravatskiy's program with the visit limit raised from three to ten million passed at 8559989 visits. Thus~\eqref{end} holds, proving Theorem~\ref{t}. These checks use the same mathematical reduction. The \here{record/verification.md}{verification notes} detail the integer ranges and the \here{search/README.md}{search log} documents the numerical fits. In particular sampled negativity was insufficient for the first candidate. Only the exact checks enter the proof.
+\end{document}

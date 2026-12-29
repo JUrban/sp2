@@ -2,7 +2,7 @@
 
 **Claim for review, December 29, 2026.** There do not exist $7092$ points on the unit sphere in $\mathbb R^{16}$ with inner products at most $1/2$ between distinct points. This includes arbitrary kissing configurations. A larger code would contain such a subset.
 
-[Certificate](7091/neighbors_16.json.xz) · [Replay](check.py) · [First log](7091/calculation.log) · [Second log](7091/second.log) · [Attribution](kr/README.md)
+[Seven-page draft](kiss.pdf) · [Certificate](7091/neighbors_16.json.xz) · [Replay](check.py) · [First log](7091/calculation.log) · [Second log](7091/second.log) · [Attribution](kr/README.md)
 
 Run either check from this directory. The first uses Python 3.10+ and a C++20 compiler with OpenMP and signed 128-bit integers. The second uses Python 3.10+ and a C++20 compiler with OpenMP and signed 128-bit integers.
 

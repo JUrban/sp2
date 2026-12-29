@@ -1,0 +1,526 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Charging for arbitrary extra sites in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}EXTRA SITES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\begin{document}
+{\sffamily\color{ink}\huge\bfseries Charging for arbitrary extra sites\\[3pt]
+in dimension sixteen\par}
+\vspace{2mm}
+{\sffamily\color{leaf}AN OFF-DIAGONAL FOURIER TEST WITH SIMPLE ZEROS}
+\medskip
+
+Let $P$ be any packing of points at separation two in $\R^{16}$.
+In a ball of radius $R\ge1$ choose any $m$ of its centers and mark
+them. Let $u$ count the other centers of the packing in the ball.
+There are no conditions on the unmarked centers beyond separation.
+
+\begin{theorem}\label{simple}
+The following estimates are uniform in the packing, ball and
+choice of marks. Each row gives
+\[
+                        16(m+\eta u)\le\vol B_R+O(R^{15}).
+\]
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Sufficient condition on the marked centers& $\eta$\\
+\midrule
+All mutual squared distances even & $1/4$\\
+Contained in a translate of any integral lattice & $1/6$\\
+Each carries the first Barnes--Wall shell in $P$ & $1/20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the third row a separate orientation at each mark is allowed
+and there is no second-shell hypothesis.
+\end{theorem}
+
+Thus, for example, any subset of an integral lattice at separation
+two earns volume sixteen per site even when arbitrary additional
+sites are counted at volume $8/3$ each. The third row gives $4/5$
+volume per other site, improving $8/25$ in \cite{first}.
+All three estimates are sharp at $u=0$. They give no reason why
+an arbitrary packing should contain a large subset of any of
+these kinds.
+
+\paragraph{Idea.}
+In each case an energy bound is available for the marked set.
+The function in this bound has double zeros on the Fourier side
+at squared norms $2,3,\ldots$. To count the remaining sites,
+complete the function to a positive definite $2\times2$ matrix
+kernel. Its off-diagonal Fourier entry can change sign at those
+zeros. We combine a function with simple zeros there and a last
+diagonal entry with no prescribed zeros. In space both additional
+entries are strictly negative at every allowed distance.
+The zeros and the inequalities hold on the continuum. There is
+no cutoff on interactions with the additional sites.
+
+The next page states the stronger forms and explains which results
+are used from \cite{color,cross}. The proof of the charging
+inequality is short. The main work is exhibiting the functions
+with controlled signs. The checks use eight lists of 39 integers.
+\newpage
+\section{Admissible subsets}
+
+Give the marked centers colors and impose the following interval
+rule on their squared distances for some integer $l\ge1$ allowed
+to depend on the pair.
+\begin{align*}
+ \text{same color}\qquad &[4l,4l+2],\\
+ \text{different colors}\qquad &[4l+1,4l+3].
+\end{align*}
+For two colors this includes subsets of an integral lattice up
+to translation, by coloring by parity of the squared norm in
+the lattice. All even squared distances are allowed in one color.
+
+Here are two kinds of tests. A global test applies the interval
+rule to all marked pairs, using at most $k$ colors. For a test with
+a specified cutoff $r$, join marks at squared distance below $r$.
+Use the interval rule separately on each resulting component,
+including all its pairs regardless of distance.
+
+\begin{theorem}\label{table}
+Each row gives the bound of Theorem~\ref{simple} with the
+indicated credit $\eta$.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Row & Test & $k$ & Budget $N$ & $\eta$\\
+\midrule
+0&global&1& & $1/4$\\
+1&global&2& & $1/6$\\
+2&global&unlimited& & $1/22$\\
+\midrule
+3&$r=5.125$&1&3000&$1/20$\\
+4&$r=5.3$&2&3300&$1/27$\\
+5&$r=5.6$&unlimited&3800&$1/36$\\
+6&$r=6$&unlimited&4220&$1/53$\\
+7&$r=6.125$&unlimited&4320&$1/63$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last five rows one can also partition the marked set into
+pieces satisfying the interval rule, together with $d$ marked sites
+exempt from that rule. The sufficient budget condition is
+\[
+  \sum_{p,q}\Phi_r(|p-q|^2)\le Nd,\qquad
+  \Phi_r(n)=e^{-3(n-4)/2}(r-n)_+/(r-4).
+\]
+Here the sum includes all ordered pairs of distinct marks in
+different pieces or involving an exempt mark. The exempt marks
+still earn the full weight one.
+\end{theorem}
+
+For example, row 6 permits a subset of the packing of average
+weighted degree at most $4220$ in its own short-edge graph,
+by exempting all its sites. This option is useful even if no
+geometric rule holds in the packing. For the last row of
+Theorem~\ref{simple}, the gap and compatibility lemmas in
+\cite[Sections 1--2]{first} imply the test of row 3. Indeed only
+contacts occur below the cutoff, and each connected component
+lies in a copy of the Barnes--Wall lattice.
+\newpage
+\section{The scalar estimate and the matrix completion}
+
+Use Fourier kernel $e^{-2\pi i x\cdot\xi}$. Write $s=|\xi|^2$
+and $n=|x|^2$. Throughout, expressions for radial functions
+on either side will specify the squared variable. Put
+\[
+           \sigma(s)=\frac{\sin\pi s}{\pi s(1-s)},\qquad
+                   \sigma(0)=\sigma(1)=1.
+\]
+Let $M$ be the set of marks. For each row we use the scalar
+estimate with a real radial Schwartz function $z$
+\begin{equation}\label{old}
+       \sum_{p,q\in M}z(p-q)\le m/16,\qquad
+       \widehat z(\xi)=\sigma(s)^2 D(s),\qquad D(0)=1.
+\end{equation}
+The functions $D$ are specified in \Sec{coeff}. For global rows
+take $\alpha=0,1/2,1$ respectively. In the notation of \cite{cross},
+the modular functions $F,K$ have $F(0)=1/16$, and
+$\widehat F\ge\widehat K\ge0$. Use $A=(1-\alpha)F+\alpha K$.
+The lower bound $U(s)$ of \cite{cross} gives
+$\widehat z=\sigma^2 U\le\widehat A$.
+Give each mark a unit vector $v_p$, constant within each color,
+opposite for the two colors in row 1 and orthogonal for distinct
+colors in row 2. Positive definiteness bounds the sum in
+\eqref{old} by
+\[
+ \sum_{p,q\in M}
+ \left(A(p-q)+(F-A)(p-q)\ip{v_p}{v_q}\right).
+\]
+The summands are $F$ within a color and $K$ across colors.
+The sign rules of \cite{color} give \eqref{old}.
+For the remaining rows use the respective $z$ of \cite{cross}
+directly. The proof of its deletion theorem gives \eqref{old},
+including the stated budget option.
+
+\begin{lemma}\label{kernels}
+In every row there are real radial Schwartz functions $c,j$ with
+\[
+       \widehat c(\xi)=\sigma(s) E(s),\qquad
+       \widehat j(\xi)=J(s),\qquad
+       J(s)>0,\qquad D(s)J(s)> E(s)^2\quad(s\ge0),
+\]
+\[
+         c(x)<0,\quad j(x)<0\quad (n\ge4),\qquad
+         2E(0)-16j(0)>\eta .
+\]
+\end{lemma}
+
+The remaining sections prove this lemma. First use it to complete
+the proof of the theorem.
+
+\begin{proof}[Proof of Theorem~\ref{table}]
+Let $\mu,\nu$ be counting measures of the marked and unmarked
+centers in the ball $B$, and let $b$ be Lebesgue measure on $B$.
+For measures write $f[\mu,\nu]=\iint f(x-y)\,d\mu(x)\,d\nu(y)$.
+The Fourier matrix of $\left(\begin{smallmatrix}z&c\\ c&j\end{smallmatrix}\right)$
+is positive semidefinite by \Lem{kernels}. Thus
+\[
+  0\le z[\mu-b/16,\mu-b/16]
+      +2c[\mu-b/16,\nu]+j[\nu,\nu].
+\]
+By separation and the two signs,
+$c[\mu,\nu]\le0$ and $j[\nu,\nu]\le u j(0)$. Integrating
+against the background gives
+\[
+  z[\mu,b]=m+O(R^{15}),\quad
+  c[\nu,b]=E(0)u+O(R^{15}),\quad
+  z[b,b]=\vol B+O(R^{15}).
+\]
+Indeed replacing $b$ by Lebesgue measure on all of $\R^{16}$ in
+the second slot gives the main terms. The errors follow by
+summing Schwartz tails in unit layers from the boundary. Their
+volumes and numbers of centers are $O(R^{15})$ by separation.
+Substituting these estimates and \eqref{old}, and multiplying
+by $256$, gives
+\[
+       16m+16(2E(0)-16j(0))u\le \vol B+O(R^{15}).
+\]
+\end{proof}
+
+\section{Frequency specifications}\label{coeff}
+
+For clarity we describe the exact functions used from \cite{cross}.
+Use $q=s^2(s-1)^2$. In rows 0--2 take $D=U$ with
+$h=80$, $\beta=1-2\alpha/3$, $L=\log16$,
+\begin{align*}
+ D(s)&=\frac{\pi q}{2h}\sum_l V_l e^{-\pi(l+1/(2h))s}
+    +\frac12\sum_{d=0}^1 (s-1+d)^2 e^{-2\pi(s-d)}
+    (A_d+(2\pi A_d+B_d)(s-d)),\\
+ (A_0,B_0)&=(2,-2L-2\alpha+7\beta/16),\\
+ (A_1,B_1)&=\left(\beta/16,-((1-\alpha)(L+2)+\alpha(L+3)/3)/16\right).
+\end{align*}
+Here $l=i/h$ for $40\le i<160$, $r=e^{-\pi l}$,
+$v=((1-2r)/(1+2r/(1-r^3)))^4$, $w=-\log(1-v)$, and
+\[
+ V_l=\frac{1-\alpha}{16r}((2/v-1)w-2)
+       +\frac{\alpha}{48r}((6/v^2-6/v+1)w-6/v+3).
+\]
+In rows 3--7 take the coefficients
+$(c_1,c_2,c_3,B,p_1,\dots,p_8)$ in \code{../cross/data.json}.
+Divide by $10^{13}$. Put $\tau=(.9,1,1.15,1.32,1.7,2,2.5,3.8)$.
+Then
+\begin{align*}
+ D(s)&=4\pi^2 q\sum_i p_i e^{-\pi\tau_i s}\\
+ &\quad+e^{-8\pi s/5}
+ \left((1+c_1s)(s-1)^2+(c_2+c_3(s-1))s^2
+                                    -4\pi B q/(s+1/4)\right).
+\end{align*}
+The scalar inputs come from \code{../cross/audit.py}. The script
+here reuses \code{floor\_terms}, \code{read} and \code{weights}
+to specify the same functions. In all rows
+$\sigma(s)^2D(s)$ is Schwartz with value one at zero.
+\subsection{The two new entries}
+
+For each row divide both lists in \code{data.json} by $10^{14}$.
+The list \code{x} gives $x_0,x_1,p'_1,\dots,p'_{16},b$.
+The list \code{b} gives $a_1,\dots,a_{10},h_1,\dots,h_{10}$.
+Use $a=1.28$, $\gamma=1/5$, and
+\begin{align*}
+ T={}&(.78,.85,.95,1.065,1.18,1.29,1.41,1.55,\\
+      &\hspace{9mm}1.72,1.92,2.2,2.56,2.98,3.54,4.27,5.1),\\
+ U'={}&(.58,.65,.74,.85,.985,1.14,1.33,1.57,1.88,2.25).
+\end{align*}
+Set
+\begin{align}
+ E(s)&=e^{-\pi as}\left(x_0+x_1s-\frac{b\pi s(s-1)}{s+\gamma}\right)
+                 +\pi s(s-1)\sum_i p'_i e^{-\pi T_i s},\label{E}\\
+ J(s)&=\sum_i(a_i+h_i s)e^{-\pi U'_i s}.\label{J}
+\end{align}
+The values at zero include $E(0)=x_0$. These specifications
+give real radial Schwartz kernels.
+
+\newpage
+\section{Physical formulas}
+
+For $\Re v>0$ put $G_n(v)=v^{-8}e^{-\pi n/v}$, the inverse
+transform of $e^{-\pi v s}$. Differentiation gives
+\[
+ j(x)=\sum_{t=U'_i}
+        G_n(t)\left(a_i+h_i(8/(\pi t)-n/t^2)\right)
+\]
+where the sum runs over the ten indices.
+For the mixed kernel define
+\[
+  W(y)=x_0+(x_0+x_1)e^{-\pi i y}
+                   +\pi b e^{-\pi i\gamma(1-y)} .
+\]
+Then
+\begin{align}
+ c(x)&=\Re\int_0^1 W(y)G_n(a-iy)\,dy
+           -\sum_i p'_i\Im G_n(T_i-i)\nonumber\\
+     &\qquad-\pi b\sin(\pi\gamma)
+                  \int_a^\infty e^{-\pi\gamma(t-a)}G_n(t)\,dt .
+                     \label{space}
+\end{align}
+Indeed, writing $\sinc s=\sin(\pi s)/(\pi s)$, we have
+\[
+   \sigma(s)(x_0+x_1s)=
+                x_0\sinc s+(x_0+x_1)\sinc(s-1).
+\]
+Express each sinc as the integral of a cosine over $[0,1]$.
+This gives the first two terms of $W$. Also
+$\sigma(s)\pi s(s-1)=-\sin(\pi s)$, giving the finite sum
+in \eqref{space}. The remaining pole term gives
+\[
+      \pi b\Im\int_a^\infty e^{-\pi\gamma(t-a)}G_n(t-i)\,dt .
+\]
+All exchanges are valid by absolute integrability of the
+Gaussians with these weights. Substitute $v=t-i$ and move
+the ray to the segment $a-i$ to $a$ followed by the real
+ray from $a$. The far vertical segment tends to zero by
+exponential decay. The near segment supplies the last part
+of $W$, while the real ray has the indicated negative sign.
+
+\paragraph{Choice of coefficients.}
+On a mesh the main condition is a family of convex quadratic
+inequalities $J\ge E^2/D$. The search in \code{fit.py} solves
+linear programs using supporting lines to the square, adds
+tangents at violations and repeats. It aims to maximize
+$2x_0-16j(0)$ and imposes sampled versions of the physical
+inequalities. No optimality claim about the numbers found is
+needed. The independent numerical check in \code{radial.py}
+compares the Bessel integral in dimension sixteen with the
+Gaussian representation before moving the contour. Neither
+program is used in the proof.
+\newpage
+\section{Proof of \Lem{kernels} by directed enclosures}
+
+The checker \code{check.py} uses real and complex ball arithmetic
+through Python-FLINT. Run it from this directory after checking
+the scalar input.
+\begin{Verbatim}[fontsize=\small]
+python -B ../cross/audit.py --strict
+python -B check.py
+python -B check.py --strict
+\end{Verbatim}
+The two runs use 210 and 270 bits respectively. The choices below
+are given in the same order. Only strict comparisons passing
+with the computed error bounds are accepted.
+
+\subsection{Exponential polynomials on bounded intervals}
+
+Set $\wt D=(s+1/4)D$, $\wt E=(s+1/5)E$ and $S=64$ or $80$.
+On $0\le s\le S$ the test is
+\[
+           (s+1/5)^2\wt D J-(s+1/4)\wt E^2>0 .
+\]
+This is the desired determinant test after clearing denominators.
+Since $J(0)>0$ is checked directly, it implies $J>0$ throughout.
+Apply the following procedure to $\wt D,\wt E,J$ on this range
+and to $-j$ on $4\le n\le S$.
+
+Use equal steps of length $H$. For a term $P(v)e^{-tv}$
+on $v=l+Hy$, $0\le y\le1$, multiply the polynomial
+$P(l+Hy)e^{-tl}$ by the Taylor polynomial of $e^{-tHy}$ to
+degree $d$. For $\Re t>0$ the additional uniform error is at most
+\[
+    \norm{P(l+H\,\cdot)e^{-tl}}_1\frac{|tH|^{d+1}}{(d+1)!},
+\]
+using the coefficient absolute sum and the integral remainder.
+Add polynomials and errors separately. In a product of two
+approximants $A,B$ with uniform errors $e_A,e_B$ allow
+$\norm{A}_1e_B+e_A\norm B_1+e_Ae_B$.
+To prove a polynomial greater than its error on $[0,1]$,
+check each prefix sum in ascending order against that error.
+Abel summation suffices. Where needed, bisect the interval
+and rescale each half to $[0,1]$ with the same error.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{210 bits}&\multicolumn{2}{c}{270 bits}\\
+Quantity&Steps&$d$&Steps&$d$\\
+\midrule
+Determinant&256&30&360&36\\
+$-j$&240&34&300&38\\
+$-c$ after quadrature&340&32&440&36\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last comparison with $\eta$ is a direct evaluation of
+$2x_0-16j(0)$. For every row in the table it is strict.
+\newpage
+\subsection{Tails for the determinant and the diagonal}
+
+For $s\ge S$ the script verifies constants $d_0,e_0,j_0>0$
+and leading exponents $r,t,v$ with
+\[
+       \wt D\ge d_0s^5 e^{-rs},\qquad
+       |\wt E|\le e_0s^3 e^{-ts},\qquad
+       J\ge j_0 e^{-vs}.
+\]
+For $\wt D$ the first exponential in the finite sum (excluding
+the two cusp terms in rows 0--2) has polynomial
+$c s^2(s-1)^2(s+1/4)$ for $c>0$. Use $c(1-1/S)^2$
+after extracting $s^5$. In rows 0--2 the other terms of
+that sum are positive. Subtract absolute bounds for the
+remaining terms. For $P(s)e^{-as}$ with $a\ge r$ and degree
+at most five, this costs at most
+$e^{-(a-r)S}\sum_i|P_i|S^{i-5}$. Similarly bound all terms
+of $\wt E$ with exponent $t=\pi T_1$ and degree three.
+
+For $J$ and for $-j$ in its own variable, extract the slowest
+exponential. The remaining leading linear polynomial has
+positive slope. For all other linear terms after extraction,
+say $(a+bs)e^{-hs}$, check $hS>1$ and subtract
+$(|a|+|b|S)e^{-hS}$ from the leading value at $S$.
+This proves both tail signs. In the determinant use the tests
+\[
+  \delta=2t-r-v>0,\qquad
+  d_0j_0> e_0^2(1+1/(4S)) e^{-\delta S}.
+\]
+
+\subsection{The mixed sign}
+
+For \eqref{space} use cutoff $B=106$ or $120$ in $n$. On the
+tail the part of the last integral on $[11,12]$ alone has
+magnitude at least
+\[
+        \pi b\sin(\pi\gamma)e^{-\pi\gamma(12-a)}
+                     12^{-8}e^{-\pi n/11}.
+\]
+Here $0<b<1$. Bound the first integral in absolute value by
+\[
+ (|x_0|+|x_0+x_1|+\pi b)a^{-8}e^{-\pi n a/(a^2+1)} ,
+\]
+and the term with $T_i$ by
+$|p'_i|(T_i^2+1)^{-4}e^{-\pi n T_i/(T_i^2+1)}$.
+Each bound decreases faster than the preceding lower bound.
+The comparison at $B$ suffices for the tail.
+\newpage
+For $4\le n\le B$ retain the real ray up to $16a$, dropping a
+negative remainder. Use Gauss--Legendre quadrature of order
+$m=106$ or $120$ on $[0,1]$ in $y$, and on $[l,2l]$ for
+$l=a,2a,4a,8a$ on the real ray.
+On the disk about each midpoint of radius the full interval length,
+each integrand before taking the real part is analytic and bounded
+by $10^9$ in absolute value. For the first disk use
+$\Re(a-iy)\ge0.28$, $|x_0|<1$, $|x_1|<100$ and
+$|e^{-\pi i y}|\le e^\pi$. For a real-ray disk the real part of
+the integration variable is at least $l/2$. In all cases the
+exponential in $G_n$ has modulus at most one.
+
+On the real interval the Taylor tail after degree $2m-1$
+is at most $2\cdot10^9\,2^{-2m}$ by Cauchy's inequality.
+Both the integral and the quadrature with positive weights have
+norm equal to the interval length. By polynomial exactness, the
+combined quadrature error is thus at most
+\[
+                   4(1+15a)10^9\,2^{-2m}.
+\]
+The remaining terms are real parts of complex exponentials,
+so the procedure on bounded intervals applies with this extra
+error added. This completes the checks for \Lem{kernels}.
+\hfill$\square$
+
+\paragraph{Replays.}
+Files \code{check.log} and \code{strict.log} give the subdivision
+counts after any bisections. The following lower bounds on the
+verified coefficient $2E(0)-16j(0)$ are rounded down.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Row&Lower bound& Row&Lower bound\\
+\midrule
+0&0.26479&4&0.03729\\
+1&0.17239&5&0.02789\\
+2&0.04623&6&0.01900\\
+3&0.05038&7&0.01599\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two replays share the formulas and checker. The scalar
+estimates and validity of the analytic reductions warrant
+independent review.
+
+\begin{thebibliography}{3}
+\bibitem{color} \emph{Arbitrary subsets of integral lattices},
+\code{../color.pdf}.
+\bibitem{cross} \emph{Short edges and the cost of deleting centers},
+\code{../cross/cross.pdf}.
+\bibitem{first} \emph{What the first shell of Barnes--Wall pays for},
+\code{../../../localcell/first/first.pdf}.
+\end{thebibliography}
+\end{document}

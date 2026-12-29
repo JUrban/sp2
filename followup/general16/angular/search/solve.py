@@ -45,16 +45,39 @@ def unique(x, d=6):
 
 
 def iterate(
-    fit, x, path, count=15, step=0.08, kmax=11, margin=None, lim=425, aim=None, res=128, rate=0.98
+    fit,
+    x,
+    path,
+    count=15,
+    step=0.08,
+    kmax=11,
+    margin=None,
+    lim=425,
+    aim=None,
+    res=128,
+    rate=0.98,
+    resume=None,
 ):
-    T = trans(fit, kmax)
+    if resume is not None:
+        from copy import deepcopy
+
+        # Keep the factor rotations of the checkpoint. Recompute just the scaling.
+        T = trans(deepcopy(fit), kmax)
+    else:
+        T = trans(fit, kmax)
     start = time.time()
     hist = []
-    prior = []
+    prior = [] if resume is None else resume["y"].argsort()[::-1][:lim]
+    if resume is not None and margin is None:
+        margin = -99.0
     for j in range(count):
         st = time.time()
         old = fit
         updated, info = update(old, x, T, step, iterations=5, limit=lim, prior=prior, floor=margin)
+        if resume is not None:
+            margin = max(margin - 0.22, min(margin + 0.17, info["t"] - 0.31))
+            if info["err"] > 1:
+                margin += 0.24
         if rate != 1:
             updated.b = old.b * (1 - rate) + rate * updated.b
             updated.fees = old.fees * (1 - rate) + rate * updated.fees
@@ -107,6 +130,9 @@ if __name__ == "__main__":
     p.add_argument("-m", type=float)
     p.add_argument("-p", default="fit")
     p.add_argument("-u", type=float, default=1.0)
+    p.add_argument(
+        "--resume", action="store_true", help="reuse active cuts and vary the target margin"
+    )
     p.add_argument("prev", nargs="?")
     v = p.parse_args()
     if v.prev:
@@ -115,4 +141,6 @@ if __name__ == "__main__":
     else:
         fit = newfit(v.s)
         x = seeds()
-    iterate(fit, x, v.p, v.n, v.t, v.k, v.m, v.l, v.a, v.r, v.u)
+    if v.resume and not v.prev:
+        p.error("--resume requires a starting fit")
+    iterate(fit, x, v.p, v.n, v.t, v.k, v.m, v.l, v.a, v.r, v.u, data if v.resume else None)

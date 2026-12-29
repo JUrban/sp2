@@ -14,8 +14,9 @@ g++ -std=c++17 -O3 -march=native -ffast-math -fopenmp -fPIC -shared profile.cc -
 python -B - "$record" <<'PY'
 from cert import convert
 from pathlib import Path
-import lzma, sys
-for bound in (7091,7099):
+import lzma, os, sys
+for bound in (7057,7091,7099):
+    os.environ["RANK"] = "1" if bound == 7057 else "0"
     convert(f"f{bound}.npz","test.xz")
     if lzma.open("test.xz").read()!=lzma.open(Path(sys.argv[1])/str(bound)/"neighbors_16.json.xz").read():
         raise ValueError(f"Different parameters at {bound}")

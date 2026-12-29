@@ -8,7 +8,7 @@ Run the following to reproduce the uncompressed input bytes from each saved floa
 bash rebuild.sh
 ~~~
 
-[Smoke test](smoke.log) also exercises the numerical search for one step on a small mesh when run with the flag `--smoke`. Its last line concerns a trial update on a reduced mesh. The two certificates are matched before this trial.
+[Smoke test](smoke.log) also exercises the numerical search for one step on a small mesh when run with the flag `--smoke`. Its last line concerns a trial update on a reduced mesh. All three certificates are compared before this trial.
 
 ## Methods and attribution
 
@@ -20,4 +20,9 @@ The new search scans nonuniform grids of inner products with extra samples for h
 * [Intermediate target of 7070](bridge.log) and [return to 7092](approach.log) with larger steps. This deliberate overreach changed the set of active points.
 * [Stabilization](again.log) and [repairs](again2.log) at 7092. Here the diagnostic list had 69,282 cells. The saved fit is [f7091](f7091.npz).
 
-The [search script](search.sh) records the route to both fits. Numerical trajectories depend on the machine, BLAS, compiler and the order in which cells return from the parallel diagnostics. A new search may require further rounds. Only the exact checks in the sibling directory determine validity. The diagnostic version of the upstream checker in this directory deliberately stops branches at depth 39 to propose sample points and cannot prove a result.
+The [search script](search.sh) records the route to the two earlier fits. Numerical trajectories depend on the machine, BLAS, compiler and the order in which cells return from the parallel diagnostics. A new search may require further rounds. Only the exact checks in the sibling directory determine validity. The diagnostic version of the upstream checker in this directory deliberately stops branches at depth 39 to propose sample points and cannot prove a result.
+## The 7057 witness
+
+[Second search](rank.sh), starting from a [checkpoint](start7070.npz) at 7070 using [the sharpened positive allowance](../record/rank.md). The first two runs used the saved active cuts to restart with no change of the orientation of the matrix factors and adjusted the target margin according to the predicted residual. The resulting iterates had significant unsampled violations, as can be seen in the last column of [the first run](locked.log) and [the attempt to exclude 7055](rank.log).
+
+The [smaller steps at 7058](rank2.log) produced a trial with negative sampled residuals. The diagnostic subdivision reported 89,549 boxes requiring further work. Local refinement of their centers gave a maximum near 62 in the numerical units of the search. After a [repair](rank3.log) the exact check succeeded. The final [floating point parameters](f7057.npz) are included for the reconstruction check. The diagnostic version of the second verifier is enabled by the SHOW_CELLS environment variable and can never issue a passing result. There is no need to run the search to check the proof.

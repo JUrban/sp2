@@ -6,6 +6,8 @@ Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Re
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
 
+**[A contact test on all 2048 parity words](sparsegrid/flow/faces/faces.pdf)** · [Hypotheses and checks](sparsegrid/flow/faces/README.md). With no periods required, this proves a sharp bound for arbitrary occupation over 1152 parity words. With all 2048 allowed, any excess in density is bounded by the abundance of certain contacts.
+
 **[A sharp bound with 928 parity classes](sparsegrid/flow/flow.pdf)** · [Hypotheses and checks](sparsegrid/flow/README.md). Arbitrary occupation of the affine and bent classes on the integer grid scaled by $1/\sqrt2$ obeys the sharp upper density bound. The proof uses two signed subset problems with exact answers 16 and 96. A missing neighbor inequality gives a local exclusion and a dichotomy for periodic equality.
 
 **[A bound on common near contacts](determinant/bands/bands.pdf)** · [Hypotheses and checks](determinant/bands/README.md). Two centers in a band of separations can have at most 77 common near contacts under restrictions on their mutual distances. The angular test in the proof allows 93 vertices if one uses just the stated harmonic relaxations. The [stability argument](determinant/stable.pdf) gives a quantitative version of the integrality condition for sets with few distances in arbitrary dimension.

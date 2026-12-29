@@ -2,6 +2,8 @@
 
 [Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
 
+**[A sharp result on 1152 parity classes and a contact test on all 2048](flow/faces/README.md)** uses the signed subsets of the earlier argument and two new orientations. It needs no period assumption.
+
 **[A sharp result without period assumptions on 928 parity classes](flow/README.md)** uses the coordinates of the extended Hamming code, divided by $\sqrt2$. Arbitrary affine and bent parity words are allowed, with no restriction on the lifts. The proof also gives a sharp mixed count for inner axis vectors and outer signed six-sets of index sum zero.
 
 **[Squared separation eight in the same torus](eight/README.md)** has sharp size 256. In packing coordinates this allows arbitrary occupation of half Barnes–Wall with periods containing twice its dual. This extends the two comparable cases for binary grids.

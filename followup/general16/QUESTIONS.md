@@ -2,13 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 15:18 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 15:29 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
 
-**Local grids and arbitrary insertions.** The [index-two hole theorem](replace/backbone/README.md) handles arbitrary insertions while keeping half of Barnes–Wall to within $1/500$. Can the lattice, kept half and orientation all vary from one large window to another? Try a general local transfer argument using a common positive weight of small Fourier support. Test two independently placed cubic grids with one free axis on each. A sliding count gives strong constraints at saturation. This would remove global orientation and periodicity, though the hypothesis of approximate local grids would remain.
+**Can we control the failures?** The [common averaging theorem](replace/windows/README.md) lets several sharp local rules coexist even when testing near copies in overlapping balls. The ball radius and allowed errors are fixed. The remaining term is proportional to the volume of failures. Is there a universal weighting rule for which large values of the weighted count at bad windows can be charged to small values at other bad windows? One option would be a contraction associated to the signed cardinal function below. First screen for obstructions at equality and test sharpness of the quadratic inequalities.
 
 **Round cells and interfaces.** [The new paper](replace/tiles/README.md) proves optimal packing of a family of convex bodies near the Voronoi cell, even with independent orientations. Its key estimate is on the signed volume crossing each facet. Can that idea be used with cells defined by the packing, without assuming the existence of approximate Voronoi placements? Merely continuing the rounding parameter to the sphere would need a way to exclude transitions to other optimizing configurations. In particular known nonlattice unit-ball examples at the target density cannot satisfy the small-rounding hypothesis. [The second-nearest argument](replace/line/README.md) applies to arbitrarily many changes with explicit tolerances when one angular test holds among the new sites. Can changes of direction at collisions or failure of that test be counted against definite local volume?
 

@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 07:01 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 07:35 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
+
+**Short edges.** The [component theorem](defect/color/cross/README.md) gives five ways to combine a condition on an average with the parity rule. In particular at cutoff six a counterexample has a finite connected set of minimum weighted degree over 2110, every deletion charged over 4220 per removed site, and at least one definite geometric obstruction inside. Try to make the price for a geometric obstruction payable locally, or prove that all such sets collapse to a much narrower interval of squared distances. A single high-degree site with an exceptional distant pair need not collapse. Use the full condition on deletions and test against large rigid clusters with thin boundaries.
 
 **Two modular functions.** [The parity paper](defect/color/color.pdf) proves the sharp bound on arbitrary subsets of integral lattices and even with independently chosen labels in each sufficiently large ball. It uses sine and cosine physical factors with two ordered nonnegative spectra. This opens a new approach. Can the weights cover more distances, e.g. by using other theta symmetries? The total signed cost optimized over a Gram matrix must be extensive in every denser packing. An isolated pair with squared distance between seven and eight can force a positive cost, so a universal upper bound on this cost needs a condition using density. Look for an analytic identity paying the positive contribution from negative neighbors, spectral energy, or direct volume near holes. In particular try to remove the distinction between integral inner products and integral squared distances.
 

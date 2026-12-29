@@ -72,10 +72,7 @@ def positive(matrix):
             r[j] -= n - i - 1
 
 
-def main():
-    labels = set(supports())
-    gens = list(generators())
-    weights = coefficients(gens, labels)
+def check(labels, gens, weights):
     remaining = set(u for s in labels for u in subs(s))
     print(len(labels), "supports and", len(weights), "ordered triples of masks")
     total = 0
@@ -98,6 +95,13 @@ def main():
         positive([[entry(s, t) for t in indices] for s in indices])
         print("character", u, "order", len(indices), "passed")
         total += 1
+    return total
+
+
+def main():
+    labels = set(supports())
+    gens = list(generators())
+    total = check(labels, gens, coefficients(gens, labels))
     print(total, "tests passed. The seven-coordinate block gets at most 190 outer points.")
 
 

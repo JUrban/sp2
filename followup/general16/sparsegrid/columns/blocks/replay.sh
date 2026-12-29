@@ -17,6 +17,8 @@ fi
 echo 'Axis bound passed'
 python3 -ISB small.py | diff -u small.log -
 echo 'Small block matrix passed'
+python3 -SB any.py | diff -u any.log -
+echo 'General mixture matrices passed'
 "${CXX:-g++}" "${flags[@]}" blocks.cpp -o "$dir/blocks"
 xz -dc prices.xz | "$dir/blocks" | diff -u check.log -
 echo 'Enumeration and certificates passed'

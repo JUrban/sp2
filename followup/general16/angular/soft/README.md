@@ -35,7 +35,7 @@ The aim is the sharp unrestricted packing bound in 16 dimensions. The soft kissi
 
 ### Verification
 
-Run the following command from this directory. It compares all 43 logs, including independent checks of the angular certificates, the two seed evaluations and the two Fourier sign verifications. Use Python 3.10+ with NumPy and python-flint. Keep the directory layout including the existing [prices script](../../defect/interpolate/full/even/quad/reverse/pay/prices.py) and [geometric allowances](../record/kr/upper_bounds/common.py). No solver or lattice optimality proof is needed.
+Run the following command from this directory. It compares the stored logs, including independent checks of the angular certificates, the two seed evaluations and the two Fourier sign verifications. Use Python 3.10+ with NumPy, SciPy and python-flint and a C++17 compiler. Keep the directory layout including the existing [prices script](../../defect/interpolate/full/even/quad/reverse/pay/prices.py) and [geometric allowances](../record/kr/upper_bounds/common.py). No solver or lattice optimality proof is needed.
 
 ~~~sh
 bash check.sh

@@ -10,7 +10,7 @@ Set both weights to zero above six and on the matrix diagonal. Use
 ordered sums and $Q_{ij}=\sum_k q_{ik}q_{jk}$. This $q$ is smaller than
 the previous weight at every interior point.
 
-* **An unrestricted inequality.** The angular comparison (1.3) bounds
+* **An unrestricted inequality.** The angular comparison (1.4) bounds
   the first-annulus score on any finite packing. The test
   $\mathcal E=\sum p_{ij}(Q_{ij}-280)\le0$ then implies the sharp density
   if all squared distances lie in

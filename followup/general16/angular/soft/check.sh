@@ -96,3 +96,6 @@ verify_output exact -IS plain.py cost.json cost
 
 cd ../score/strain
 verify_output constants -IS constants.py
+
+cd ../link
+bash verify.sh "${BALANCE_WORKERS:-8}"

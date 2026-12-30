@@ -1,0 +1,367 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Gaussian sums from biased binary cubes},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}GAUSSIAN SUMS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\wtgt}{\operatorname{wt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\app}{\asymp}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Gaussian sums from biased binary cubes}\\[5pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+\begin{abstract}
+Let the admissible sites in dimension sixteen have all coordinates
+integral or all coordinates half-odd-integral, with no sum parity
+condition in either part. Among arbitrary two-separated subsets
+the Gaussian sum at any admissible observation site is maximized by
+Barnes--Wall through that site at every scale. Equality for one
+Gaussian determines the two extended perfect codes and forces
+periodicity. We prove a sharp bound on binary codes of distance four
+with weights biased toward the origin. Coupling two one-dimensional
+laws transfers the bound to a randomly chosen unit cube. Positive
+mixtures with exponential tails give a uniform weighted loss for
+incomplete cubes.
+\end{abstract}
+
+\section{An observation site on the grid}
+
+For $n=16$ let $h=(1/2,\ldots,1/2)$ and
+$\LL=\Z^n\cup(h+\Z^n)$. This is an additive group. The two parts
+are at distance at least two from each other. On each part one can
+take all lifts of an extended perfect code. Here this means a binary
+code of length sixteen and minimum Hamming distance four with
+$2048$ words. A model for Barnes--Wall takes on both parts all even
+words of zero binary coordinate sum, using positions indexed by
+$\F_2^4$ and summing the indices of the set bits. Write $X$ for
+this model through zero.
+
+\begin{theorem}\label{gauss}
+Suppose $P\subseteq\LL$ has minimum distance at least two. For every
+$t>0$ and $p\in\LL$,
+\begin{equation}\label{sum}
+       \sum_{y\in P} e^{-t|y-p|^2}\le\sum_{x\in X} e^{-t|x|^2}.
+\end{equation}
+Equality for one $t$ requires that $P-p$ consist of all lifts
+of an extended perfect code through zero on $\Z^{16}$ and all
+lifts of another extended perfect code on $h+\Z^{16}$. Conversely
+each of these choices gives equality simultaneously for every $t>0$.
+In particular equality requires $p\in P$.
+\end{theorem}
+
+The right side is the same at every site of the reference. The
+code on the shifted part can have either parity. Its two possible
+parities are interchanged by a coordinate sign change. The two
+codes can be nonlinear and need not agree. This bound is a
+single-site comparison, including for nonperiodic $P$. It does
+not apply to arbitrary subsets of Euclidean space.
+\section{A biased bound at Hamming distance four}
+
+Use the cube $\{0,1\}^n$ with Hamming weight $|x|$. Let $N(x)$
+denote its set of open neighbors at distance one. For an edge
+$uv$, $N(u)$ and $N(v)$ are disjoint and their union has diameter
+at most three. It can contain at most one member of a distance-four
+code.
+
+\begin{theorem}\label{bin}
+Let $n\ge2$ and let $\CC$ be a binary code of minimum distance
+at least four. For every $0<b\le1$,
+\begin{equation}\label{bound}
+       \sum_{x\in\CC} b^{|x|}
+       \le \frac{(1+b)^n+(1-b)^n}{2n}
+                   +\frac{n-1}{n}(1-b^2)^{n/2}.
+\end{equation}
+For $0<b<1$ equality holds precisely for codes of size
+$2^{n-1}/n$ containing zero. For $b=1$ the size is the sole
+condition. Every code of that size has one parity.
+\end{theorem}
+\begin{proof}
+First suppose $b<1$. Put $\lambda=(1-b^2)^{n/2}$ and
+\[
+  f(x)=\int_0^b u^{|x|}(1-b^2+u^2)^{(n-|x|-1)/2}\,du,
+               \qquad Af(x)=\sum_{y\in N(x)} f(y).
+\]
+Differentiating $u^k(1-b^2+u^2)^{(n-k)/2}$ gives
+\begin{equation}\label{inverse}
+                     b^{|x|}=Af(x)+\lambda\mathbf1_{\{0\}}(x).
+\end{equation}
+In the integrand for $f$ put $r=u/\sqrt{1-b^2+u^2}$. The integrand
+as a vector indexed by words is
+\[
+       (1-b^2+u^2)^{(n-1)/2}
+             \big((1-r)(1,0)+r(1,1)\big)^{\otimes n}.
+\]
+Each expanded term is constant on a subcube with the unused
+coordinates set to zero, and vanishes elsewhere. Split every
+positive-dimensional subcube into edges with equal weights on
+the endpoints. In the full cube average over all coordinate choices
+for the splitting. Integrating gives
+\begin{equation}\label{edges}
+              f=H\mathbf1_{\{0\}}+
+                        \sum_{uv\text{ edge}} w_{uv}\mathbf1_{\{u,v\}},
+              \qquad H\ge0,\quad w_{uv}>0.
+\end{equation}
+Taking the even sum minus the odd sum in \eqref{inverse} yields
+$nH=\lambda-(1-b)^n$, so $H<\lambda$.
+
+By the diameter observation, the edge terms contribute at most
+$\sum w_{uv}$ to the sum of $Af$ on $\CC$. The singleton of
+weight $H$ can contribute at most $H$, and only if zero is absent
+from $\CC$. Thus the full objective is at most
+$\lambda+\sum w_{uv}$. The edge mass is the sum of $f$ on odd
+vertices. Summing \eqref{inverse} on even vertices therefore gives
+\eqref{bound}.
+
+Equality requires zero in the code and tightness on every edge.
+Each word has zero or one code neighbor. Tightness makes these
+two values alternate, hence every odd word has one code neighbor,
+every even word none. In particular all codewords are even and
+$n\#\CC=2^{n-1}$. At $b=1$ sum the edge bounds uniformly to get
+this size bound. Indeed each codeword accounts for $n^2$ edges
+via its $n$ neighbors, with no overlap, out of $n2^{n-1}$.
+Equality again forces alternation with one of the two parities,
+and the same observation shows that any code of this size through
+zero gives equality for all $b$.
+\end{proof}
+
+The proof also gives, writing $M=2^{n-1}/n$, the following lower
+bound on the difference between the right and left sides of
+\eqref{bound}.
+\begin{equation}\label{deficit}
+                  \frac{n b^{n+1}}{n+1}(M-\#\CC).
+\end{equation}
+Indeed the full subcube term in $f$ is constant with value
+$\int_0^b u^n(1-b^2+u^2)^{-1/2}\,du$. After applying $A$ this
+gives a contribution at least $n b^{n+1}/(n+1)$ per unit of
+deficit. All other terms have nonnegative slack.
+\section{Sampling adjacent integers}
+
+\begin{lemma}\label{couple}
+Let $g(k)>0$ on $\Z$ be strictly log concave with finite sum.
+There is a joint law of an even integer $D$ and an odd integer $F$
+satisfying $|D-F|=1$, whose marginals are proportional to $g$
+on the respective parities. Every adjacent pair occurs with positive
+probability.
+\end{lemma}
+\begin{proof}
+Compare $F$ with $D+1$ on the odd integers. The ratio of their
+masses is a constant times $g(k)/g(k-1)$, strictly decreasing
+in $k$. Thus $F$ is strictly smaller in stochastic order, in the
+sense of strict comparison at every finite odd cut. Indeed the
+mass difference changes sign once from positive to negative and
+the total difference is zero. Likewise $F$ is strictly larger
+than $D-1$. Use one uniform random number in $(0,1)$ for the
+quantiles of all variables. This gives $D-1\le F\le D+1$ almost
+surely. Every cut between consecutive integers has nonzero difference
+of the two marginal cumulative probabilities by the strict
+comparisons. The cut is crossed with positive probability, proving
+the last assertion.
+\end{proof}
+
+For the integer part of $\LL$ take $g(k)=e^{-t k^2}$ and set
+\[
+           E=\sum_{k\text{ even}}g(k),\qquad
+           O=\sum_{k\text{ odd}}g(k).
+\]
+Here $E>O$ by the Gaussian Poisson identity
+\[
+     E-O=\sqrt{\pi/t}\sum_{l\in\Z}e^{-\pi^2(l+1/2)^2/t}>0.
+\]
+Use independent copies of Lemma~\ref{couple} in all coordinates.
+The outcomes specify a unit cube $Q$ with vertices indexed by their
+parity words. For the vertex $x(v)$ of word $v$,
+\[
+       \Pr\{x(v)=z\}=\frac{e^{-t|z|^2}}{E^{n-|v|}O^{|v|}}
+                        \quad(z\in v+2\Z^n).
+\]
+Thus, with $\CC_Q$ the parity words of $P$ on this cube,
+\begin{equation}\label{sample}
+    \sum_{z\in P\cap\Z^n}e^{-t|z|^2}
+                   =E^n\,\EE\sum_{v\in\CC_Q}(O/E)^{|v|}.
+\end{equation}
+The minimum Hamming distance in $\CC_Q$ is at least four by
+two-separation. For the shifted part use $g(k)=e^{-t(k+1/2)^2}$
+and add $h$ to the sampled cube. Now the two masses are equal
+by reflection, so we use the unbiased case. The sampling identity
+works just as well for a product of identical strictly log-concave
+coordinate weights with the indicated ratio of parity masses.
+
+\begin{proof}[Proof of Theorem~\ref{gauss}]
+Translate by $-p$ to take $p=0$. Apply Theorem~\ref{bin} in
+\eqref{sample} and its shifted counterpart. The binary linear code
+defining $X$ has the requisite size and distance since the five
+checks are independent and exclude every pair of distinct bits.
+Both bounds are attained by $X$ on every cube. This proves
+\eqref{sum} and sufficiency of the stated equality conditions.
+
+For necessity every cube must attain its bound since every adjacent
+pair has positive probability. A full binary code in a cube meets
+every facet. Indeed a code missing one facet would be a distance-four
+code in dimension $n-1$, where $2^{n-2}/(n-1)<2^{n-1}/n$ for $n>2$.
+Thus adjacent cubes agree on the parity of all their codewords, and
+the parity is constant in each grid. At every site of the opposite
+parity each choice of the $n$ neighboring signs gives exactly one
+occupied neighbor, by the alternating property in Theorem~\ref{bin}
+on that cube. Varying any one sign shows that the two opposite
+neighbors on each axis are either both present or both absent.
+Consequently every occupied site repeats at steps $\pm2e_i$ in
+all directions, proving the lift assertion. On the integer part
+every cube must include its even-coordinate vertex by $O/E<1$.
+This proves the claim about zero.
+\end{proof}
+For clarity the stated linear model agrees with the scaled
+checkerboard model in \cite[Section 2]{mod}. Write the points of the
+latter as $\sqrt2(z+c/2)$, where $\sum z_i$ is even and $c$ is the
+evaluation of an affine binary function on the sixteen labels.
+Pair the labels $(u,0),(u,1)$ for $u\in\F_2^3$, transforming each
+coordinate pair by $(x,y)\mapsto(x+y,x-y)/\sqrt2$. If the affine
+function does not use the last variable, the result is integral.
+Otherwise it is in $h+\Z^{16}$. In either case, after removing
+the shift, the pairwise sums modulo two form an affine word in
+$u$ and the sum of the second coordinates is even. These are
+exactly the five checks defining the linear code, since the four
+affine checks in length eight cut out the affine words themselves
+by orthogonality and dimension. This gives containment, hence
+equality by periodicity and equal center density.
+
+\section{An allowance for incomplete cubes}
+For a unit cube $Q$ in either grid let $z_Q$ be its center and
+$m_Q=2048-\#(P\cap\mathrm{vert}(Q))\ge0$. Use every cube with
+sides along the coordinate axes and vertices in that grid.
+\begin{cor}\label{mix}
+Suppose
+\[
+  W(r)=\int_{(0,\infty)}e^{-tr^2}\,d\mu(t)
+           \app (1+r)^{-s}e^{-\kappa r}
+\]
+for a finite positive measure, some $\kappa>0$ and real $s$,
+with comparison for $r\ge0$. Then for some $c_W>0$ and all
+$P,p$ as in Theorem~\ref{gauss},
+\begin{equation}
+ \sum_{x\in X}W(|x|)-\sum_{y\in P}W(|y-p|)
+             \ge c_W \sum_{Q} m_Q W(|z_Q-p|).
+\end{equation}
+\end{cor}
+
+\begin{proof}
+Again take $p=0$. Use the coupling in Lemma~\ref{couple}. For
+either of the one-dimensional grids and $0<t\le t_0$ sufficiently
+small, the probability of choosing an edge with endpoints $k,k+1$
+in actual spatial coordinates is at least
+\begin{equation}\label{lower}
+      c E^{-1}\min\big(e^{-tk^2},e^{-t(k+1)^2}\big)
+\end{equation}
+for an absolute $c>0$, with $E$ the corresponding even mass.
+We include details because merely positive probabilities need
+not give a uniform loss over distant cubes.
+
+By reflection take the endpoint $j$ of larger absolute value to be
+positive, choosing $j=1/2$ in the tie. For $i=0,1,\ldots$ let $u_i$
+be the marginal mass at $j+i$, using the appropriate parity. The
+probability of the edge ending at $j$ from the left is
+$u_0-u_1+u_2-\cdots$, by adding and subtracting the masses of
+successive edges. The ratio $u_{i+1}/u_i$ is
+$\exp(-t(2j+2i+1))$ times the ratio of two normalizations.
+Their log ratio is zero for half-integers and has absolute value
+at most $t/2$ for small $t$ in the integer case by the Poisson
+formula above. Thus $u_i$ decreases. Write
+$L_i=\log(u_i/u_{i+1})>0$. We have $L_{i+1}\le4L_i$ by these
+bounds and $j\ge1/2$. Consequently
+\[
+           u_{i+1}-u_{i+2}
+        =u_{i+1}(1-e^{-L_{i+1}})\le4(u_i-u_{i+1}).
+\]
+The alternating sum is therefore at least $u_0/5$, proving
+\eqref{lower}.
+
+Now $b=O/E$ stays bounded below by a positive constant on this
+range in both parts. Multiply the bound \eqref{deficit} by the
+cube probabilities and $E^n$ as in \eqref{sample}. The deficit
+in \eqref{sum} is at least
+\[
+                   c'\sum_Q m_Q e^{-t(|z_Q|+2)^2}
+                         \qquad(0<t\le t_0),
+\]
+since all vertices are within two of the center. For $t>t_0$
+the deficit is nonnegative. Integrating gives the assertion,
+since the part of $W(r+2)$ from $t>t_0$ is bounded by
+$\mu((0,\infty))e^{-t_0(r+2)^2}$. The retained part is comparable
+to $W(r)$ at infinity by the assumed tail, and on bounded sets
+by continuity and positivity.
+\end{proof}
+
+For example $W(r)=e^{-\kappa r}$ qualifies by integrating
+$e^{-tr^2}$ against
+$\kappa e^{-\kappa^2/(4t)}\,dt/(2\sqrt\pi\,t^{3/2})$.
+A smooth example is $e^{-\kappa\sqrt{1+r^2}}$, obtained by multiplying
+the measure by $e^{-t}$. A radial function whose values have a
+strictly decreasing ratio along some equally spaced squared radii
+cannot be such a mixture, by Cauchy--Schwarz. This is a material
+limitation for the distinct positive kernels of \cite{mean}.
+
+\begin{thebibliography}{3}
+\small\raggedright
+\bibitem{mod} \emph{A modular Fourier bound in dimension 16},
+companion draft, \code{followup/solo16/modular.pdf}.
+\bibitem{mean} \emph{A positive partition of unity and the failure of
+individual derivative tests}, companion draft, \code{../mean.pdf}.
+\end{thebibliography}
+\end{document}

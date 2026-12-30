@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Six directions per pair and the whole packing},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SIX DIRECTIONS PER PAIR}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\{0,1\}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ham}{d_{\mathrm H}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf1}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Six directions per pair and the whole packing}\\[6pt]
+{\large\sffamily Recovering a perfect code from two kinds of neighbors}\\[8pt]
+\end{center}
+
+We give a sufficient condition for the sharp density bound in dimension sixteen. It uses only part of one packing, testing two kinds of short edges near each marked site. It can hold with $1344$ marked neighbors per vertex, with no specified triangles, and allows all remaining centers anywhere in space. One needs projections in thirteen directions on two successive steps. The directions are chosen locally.
+
+\section{The packing test}
+
+Let $P$ have minimum distance two in $\R^{16}$. Let $G$ be a simple undirected graph on a nonempty subset of $P$. Require
+\[
+           4\le |p-q|^2\le4+\eps\qquad (p\sim q).
+\]
+Call an ordered orthonormal list of thirteen unit vectors a frame. In a frame, record the thirteen scalar projections of an edge displacement. Test whether this list is within $\eps$ in each coordinate of a word in $\{0,\pm1\}^{13}$ supported on two or three positions. Call these two types pairs and triples.
+
+\begin{theorem}\label{main}
+There is an $\eps>0$ for which the following conditions imply upper number density at most $1/16$ for the \emph{entire} packing, hence sphere density at most $\pi^8/(16\cdot8!)$.
+
+At each vertex $p$ there must be a frame such that
+\begin{enumerate}
+\item the projection test passes on all edges incident to $p$, and also on all edges incident to any graph neighbor of $p$,
+\item for the numbers $B,T$ of pair and triple edges at $p$ itself in this frame,
+\begin{equation}\label{req}
+                              2B+3T\ge3744 .
+\end{equation}
+\end{enumerate}
+These conditions are sharp in the sense that the density bound is achieved even at zero error. In the exact case the component containing any one vertex is, up to isometry, the lift $\CC+2\Z^{16}$ of an extended perfect binary code of length sixteen. There are exactly $288$ pair edges and $1056$ triple edges at each vertex. Every center outside the component lies in $(\Z+\half)^{16}$ in the same coordinates.
+\end{theorem}
+
+Only the marked edges are tested. Other distances, even between graph vertices, need only satisfy the packing constraint. All frames are allowed to vary. Section~\ref{moments} gives an alternative to testing the individual second steps. The tolerance for density is existential, and the proof gives no reason for density alone to imply \eqref{req}.
+
+\section{A mixed problem}
+
+Write $\Ham$ for Hamming distance. Use pairs $(u,x)\in\HH^n\times\R^3$ with minimum squared distance
+\begin{equation}\label{mix}
+                      \Ham(u,v)+|x-y|^2\ge4 .
+\end{equation}
+The three-dimensional coordinate will be called vertical. A contact has equality in \eqref{mix}. Its support is the set of changing bits. Call a contact with support size one, two or three a singleton, pair or triple respectively. The vertical lengths in these three cases are $\sqrt3,\sqrt2,1$. Use $b,t$ for the numbers of pairs and triples at a site.
+
+An extended perfect code of length $N$ here means a distance-four binary code of one parity such that every word of the opposite parity has a unique codeword at Hamming distance one. It has size $2^{N-1}/N$, so $N$ is a power of two. Its mixed lift for $N=n+3$ is
+\begin{equation}\label{lift}
+                  \{(u,x)\in\HH^n\times\Z^3:(u,x\bmod2)\in\CC\}.
+\end{equation}
+
+\begin{theorem}\label{cube}
+For $n\ge5$, at every site of a packing satisfying \eqref{mix},
+\[
+                       b+3t\le6\binom n2 .
+\]
+If a nonempty packing has equality at every site, then up to a single vertical isometry it is a mixed lift \eqref{lift}. Conversely every such lift gives equality everywhere.
+\end{theorem}
+
+\paragraph{The six directions.}
+At a site $p$ fix two positions $i,j$. Consider all pair and triple contacts whose support contains $i,j$. Any two of their vertical vectors have nonpositive product by \eqref{mix}, since the supports share at least two positions. If there are $m$ such unit directions with Gram matrix $D$, the inequality $z^2\le -z$ on $[-1,0]$ gives
+\[
+                 m^2/3\le\Tr(D^2)\le2m ,
+\]
+using $\sum_{ij}D_{ij}\ge0$. At equality for $m=6$, all distinct products are $0$ or $-1$ and the six directions form a regular octahedron. Summing over the pairs of positions proves the bound, as in \cite{tetra}.
+
+For the rest of the mixed proof assume equality at \emph{every} site, so every pair of indices gives six directions. At $p$ use $b_i,c_i$ for the numbers of pair and singleton contacts through position $i$. Use $a_{ij}$ for the number of pair contacts on support $\{i,j\}$.
+
+\section{Using the neighboring octahedron}
+
+\begin{lemma}\label{witness}
+For a triple contact $pq$ with support $\{i,j,k\}$ and vertical vector $e$ from $p$ to $q$, at least four distinct singleton or pair contacts at $p$ through $i$ have vertical vectors $w$ with $w\cdot e=1$.
+\end{lemma}
+\begin{proof}
+At $q$ take the six directions through $j,k$. One of them points back to $p$. Take the four perpendicular to it. A pair on $j,k$ gives a singleton from $p$ with vertical part $e+v$ for $v\perp e$ of length $\sqrt2$. A triple on $j,k,l$ must have $l\ne i$, since otherwise a unit vector perpendicular to $e$ would give vertical distance $\sqrt2$ to a site with the same label. It gives a pair on $i,l$ with vertical part $e+v$ for $|v|=1$, $v\perp e$. All four are contacts at $p$ with the required product.
+\end{proof}
+
+For the six directions on $i,j$ write $a=a_{ij}$. There are $6-a$ triple directions. A pair vector on $i,j$ has zero product with these. A pair through $i$ outside that group can have product one with at most two of them by its length, and a singleton with at most three. Hence
+\begin{equation}\label{price}
+                       4(6-a)\le 2(b_i-a)+3c_i.
+\end{equation}
+
+\begin{lemma}\label{corner}
+If $c_i>0$ then $b_i=0$ and $c_i=8$. In every octahedral frame through $i$ the vertical vectors of these singletons are all eight corners $(\pm1,\pm1,\pm1)$. There is at most one such index at each site.
+\end{lemma}
+\begin{proof}
+A singleton through $i$ has vertical product at most one with each pair or triple vector through $i$. In each octahedral frame its coordinates thus have absolute values at most one, so it is a corner. Along any direction occupied by a pair its component must be $-1$ since $1/\sqrt2<1$.
+
+If $b_i>0$ it follows that $c_i\le4$. Fix one singleton, and take unit directions of the pair vectors through $i$. Their products with the normalized singleton are $-1/\sqrt3$. Their mutual products are at most $1/2$ by \eqref{mix}. On normalizing the components perpendicular to the singleton, the products are therefore at most $1/4$. At most four such directions fit on a circle, since $\cos(2\pi/5)>1/4$. Thus $b_i\le4$. For some $j$, $a_{ij}\le1$ as $n\ge5$, contradicting \eqref{price}. With $b_i=0$, \eqref{price} gives $c_i\ge8$, proving equality. Two such indices would use all eight corners in their common frame, impossible since matching a corner across different singleton supports gives squared distance two.
+\end{proof}
+Call an index with singletons special and all others ordinary.
+
+\begin{lemma}\label{ordinary}
+At each ordinary index $i$ the vertical vectors of its pairs are the twelve signed permutations of $(1,1,0)$ in one orthogonal frame. Its triple vectors are signed coordinate vectors in this frame. For every $j$, the group on $i,j$ has either six triples or four pairs and two triples. In the latter case the four pair vectors form one square in a coordinate plane and the two triples are the opposite unit normals.
+\end{lemma}
+\begin{proof}
+First, $b_i$ is even since $\sum_{j\ne i}(6-a_{ij})$ counts triples twice. Also $b_i\le13$. Here is a short spherical bound to avoid needing the sharp kissing theorem in three dimensions. Unit pair directions through $i$ have products at most $1/2$. In the Legendre expansion of
+\[
+           (z-\half)(z+1/5)^2(z+3/4)^2
+\]
+the coefficients, in increasing order from degree zero, are
+\[
+      \frac{49}{300},\quad\frac{6441}{14000},\quad
+      \frac{707}{1200},\quad\frac{4909}{9000},\quad
+      \frac8{25},\quad\frac8{63}.
+\]
+Since each Legendre kernel is positive semidefinite on the unit two-sphere by the spherical harmonics addition formula, summing over ordered pairs gives $b_i$ at most the value at one divided by the constant coefficient, namely $27/2$. By parity $b_i\le12$.
+
+Take the smallest $a=a_{ij}$ for $j\ne i$, so $a\le3$. We refine \eqref{price}. An outside pair vector, meaning one through $i$ on a different support, contributes two products one only if it is the sum of two perpendicular triple directions in this group. No two such vectors can coincide since they share $i$ and have product at most one with each other. Among the $6-a$ triple directions at most $\binom{6-a}{2}-(3-a)$ perpendicular pairs are possible since at least $3-a$ antipodal pairs remain. Thus
+\begin{equation}\label{small}
+       4(6-a)\le (12-a)+\binom{6-a}{2}-(3-a).
+\end{equation}
+For $a=1,2$ this would give $20\le19$ and $16\le15$.
+
+At $a=3$ equality is necessary, with no antipodal triple directions and all three sums realized. Write the pair vectors as $\sqrt2 e_l$ for $l=1,2,3$ so the sums are $-e_l-e_m$, $l<m$. We need six further outside pair vectors contributing once each. If one has component $-1$ along axis $l$, then its other two components must be nonnegative by the product bounds against those sums, and at most $1/\sqrt2$ by the bounds against the three pair vectors. Both must equal $1/\sqrt2$ by the norm. This gives at most three possibilities.
+
+Thus $a=0$. Now \eqref{price} forces $b_i=12$ and all twelve sums of perpendicular signed axes in this frame are realized. A triple through $i$ has product at most one with every such sum. For its vertical vector, the two largest absolute coordinates $x\ge y$ satisfy $x+y\le1$. With third absolute coordinate $z\le y$,
+\[
+                 1=x^2+y^2+z^2\le(x+y)^2 ,
+\]
+strict if $y>0$. Hence the triple is axial. In a group containing any pair vector, the only possible triple directions are the two unit normals to its coordinate plane. The other pair vectors in the group must be perpendicular or opposite to the first, so at most four pair vectors fit and they lie in that same plane. This proves the description. In particular at $i$ there is exactly one square for each of the three coordinate planes.
+\end{proof}
+
+All ordinary indices at $p$ use the same frame up to signed permutation. Indeed, the six directions on a pair of ordinary indices determine the frame either from the six axes or from a square of four diagonals and its normal. If there is a special index, its pair with an ordinary one gives the same frame for its corners.
+
+Every site has at least one ordinary index, so some group contains both pairs and triples. A pair vector and a triple vector in that group are perpendicular, with the supports differing in one bit. This gives a singleton contact between their endpoints. Hence a special index exists somewhere. At any site join two indices if their group has four pair vectors. This graph has degree three on the ordinary indices and zero at a special index. It has an even number of ordinary indices, so $n$ must be odd and every site has exactly one special index.
+
+\section{Completion in the mixed problem}
+
+\begin{proof}[Proof of Theorem~\ref{cube}, continued]
+We first show that the vertical frames agree along any triple contact $pq$. Write $e$ for its unit vertical vector and choose an ordinary index $i$ in its support. For each of the other two unsigned axes, with unit representative $f$, there is a pair vector through $i$ equal to $e+f$. Its other index lies outside the triple support since the vertical product is one. Hence its endpoint makes a triple contact with $q$ of vertical vector $f$. Together with $-e$, this identifies the frame at $q$.
+
+All pair contacts have both ends in the same component of triple edges. To see this take a pair with support $i,j$ and vector $e+f$ in signed axes. At $i$ there is a triple through $i$ of vector $e$. Indeed among the $n-1$ groups through $i$ only two lack this triple direction, the two squares in planes containing $e$. Such a triple avoids $j$, and its endpoint has a triple contact back to the pair endpoint. Similarly a singleton site at a corner $e+f+g$ lies in the same component, by taking a pair vector $e+f$ whose support avoids the special index. The endpoint of that pair meets the singleton endpoint by a triple edge.
+
+For any signed axis $e$ take a pair edge with vertical vector $e+f$ on support $i,j$. At the other endpoint the same group contains the reverse vector, and in the common frame must have the whole square, including $e-f$. Thus we can return to the original label with vertical displacement $2e$. The component therefore has periods of two along all three vertical axes. After one translation it lies on the integer grid, by using the triple paths.
+
+Reduce this component modulo the three periods. The resulting binary code has one parity, since triple steps preserve it, and has distance at least four, by taking the closest representatives in the period classes. From each codeword, every triple of positions involving a vertical bit lies in a four-set whose flip is also a codeword.
+\begin{enumerate}
+\item For two horizontal positions and one vertical, use their group of six. In the given axis direction there is either a triple contact or the axis belongs to the plane of the pair square.
+\item For one horizontal position and two vertical bits, use the corresponding pair square at an ordinary index or a singleton at the special index.
+\item For the three vertical bits use any singleton.
+\end{enumerate}
+
+It follows that every word of the opposite parity is at distance one from a codeword. Indeed the covered words are closed under flipping one fixed vertical bit and any other bit. Given a covered word, if the two flipped positions include the error position, the same codeword works. Otherwise extend the three positions to a four-set as above. These two-bit changes generate all parity-preserving translations. The covering codeword is unique by separation.
+
+No further site fits in the mixed space. Round its vertical position to a nearest integer point, then correct the resulting binary word to a codeword by at most two bit flips. This is possible by the opposite-parity covering. For each flipped vertical bit choose the nearer adjacent integer. Each contributes squared distance at most one, as does each horizontal flip. Unchanged vertical bits cost at most $1/4$ each, giving squared distance at most $2+3/4<4$ to the component.
+
+Conversely, in an extended perfect code any triple of positions from a codeword extends to a unique four-set by opposite-parity covering and minimum distance. For a horizontal pair and each vertical axis apply this to those three bits. A block with a third horizontal bit contributes two triple vectors on the axis. One with two vertical bits contributes four pair vectors on their plane, accounting for both axes at once. This gives all six directions on each pair.
+\end{proof}
+\section{Intrinsic horizontal axes}\label{moments}
+
+Return to $\R^{16}$ and take $\eps=0$. Consider a vertex $p$ and just its own incident edges. Use the chosen frame to decompose their displacements into a horizontal part $h\in\{0,\pm1\}^{13}$ and a vertical part $v\in\R^3$. For each of the $2^{13}$ assignments of signs to the horizontal positions keep the incident edges agreeing with the assignment wherever they have a nonzero entry. In each list the contacts satisfy the mixed separation condition. Since the probabilities of retention for a pair and triple are $1/4$ and $1/8$, respectively, Theorem~\ref{cube} gives
+\[
+        \frac{B}{4}+\frac{3T}{8}\le 6\binom{13}2=468 .
+\]
+Thus \eqref{req} forces equality in \emph{every} list and an octahedron at every pair in every list.
+
+\begin{lemma}\label{matrix}
+Let $M_p=\sum_{q\sim p}(q-p)(q-p)^\top$. Then the eigenspace of its smallest eigenvalue $288$ is exactly the horizontal space. Its other three eigenvalues are at least $416$. Among horizontal unit vectors $u$,
+\begin{equation}\label{fourth}
+            \sum_{q\sim p} \big(u\cdot(q-p)\big)^4 \le 288,
+\end{equation}
+with equality precisely on the thirteen axes.
+\end{lemma}
+
+\begin{proof}
+For one list write $a_{ij}$ for the number of pairs with support $i,j$ and $t_{ijk}$ for the number of triples with specified support $i,j,k$. The equations
+\[
+              a_{ij}+\sum_{k\ne i,j}t_{ijk}=6
+\]
+show that $t_{ijk}$ is unchanged by reversing the assigned sign at $k$, since all other terms are unaffected. Applying this argument at all three pairs shows that $t_{ijk}$ is independent of every sign. So is $a_{ij}$. The same reasoning applies to the sums of vertical vectors on each support. Simply use the sum of the six unit directions, equal to zero, with the pair vectors divided by $\sqrt2$ and the triple vectors unchanged.
+
+It follows that in $M_p$ all mixed entries vanish. The horizontal block is diagonal since all four or eight signings on a support are equally frequent. Its entry at $i$ is
+\[
+  4\sum_{j\ne i} a_{ij}+8\sum_{\{j,k\}\not\ni i}t_{ijk}=4\cdot12\cdot6=288 .
+\]
+Let $V_B,V_T$ be the sums of $vv^\top$ over the original pair and triple lists. Each octahedron has second moment $2I$. Summing these over index pairs and averaging over signs gives
+\[
+           V_B/8+3V_T/8=156I,\qquad V_B+V_T\succeq 416I .
+\]
+For the fourth moment, each pair of distinct horizontal indices occurs together at most $4a_{ij}+8(6-a_{ij})\le48$ times. Summing over signs eliminates the odd exponents, giving
+\[
+   \sum_{q\sim p} (u\cdot(q-p))^4
+       \le288\sum_i u_i^4+288\sum_{i<j}u_i^2u_j^2 .
+\]
+For a unit vector this is strictly less than $288$ unless only one component is nonzero. On each coordinate the second and fourth moments agree.
+\end{proof}
+
+\begin{prop}\label{agree}
+At zero error the frames at adjacent vertices agree up to signs and permutation.
+\end{prop}
+\begin{proof}
+Let $p\sim q$. Project all incident edges of $q$ onto the frame at $p$. Their total squared projection is at most $3744$ by the same sign average, using only separation. By Lemma~\ref{matrix} this is the minimum possible trace on thirteen directions. Each of the thirteen axes thus belongs to the horizontal space at $q$. All projections are $0,\pm1$, so the fourth moment on each axis equals the second, namely $288$. This identifies all thirteen lines by \eqref{fourth}.
+\end{proof}
+
+\paragraph{Alternative second-step test.}
+For each $q\sim p$ and the axes $e_i$ chosen at $p$, it suffices to check
+\begin{equation}\label{alt}
+     \sum_{i=1}^{13}e_i^\top M_q e_i\le3744+\eps,\qquad
+     \sum_{i=1}^{13}\sum_{r\sim q}(e_i\cdot(r-q))^4\ge3744-\eps.
+\end{equation}
+Keep the original conditions on the first steps and \eqref{req}. At the limit the trace inequality identifies the horizontal space. Equality is then forced in \eqref{fourth} for each axis. These two scalar checks require no prescribed shape on individual second steps.
+
+\section{From one component to the entire packing}
+
+\begin{proof}[Proof of Theorem~\ref{main} for exact contacts]
+Fix a connected component $A$ of the graph. Use Proposition~\ref{agree} and translate to put it on $\Z^{13}\times\R^3$. Each horizontal unit cube with integer vertices gives a mixed packing on its $2^{13}$ labels. At each site in it the marked neighbors in the cube already give equality in the mixed bound. Theorem~\ref{cube} thus identifies each nonempty cube with a mixed lift, even if some contacts were initially unmarked.
+
+An extended perfect code uses both values of every bit. For instance, flipping a triple containing the bit at any codeword gives an opposite-parity word whose correcting position must be outside the triple. Hence every face has an occupied label. Propagating between face-adjacent cubes proves all cubes nonempty. Over any occupied label the vertical points in that cube form one translate of $2\Z^3$, since no two codewords agree in the first thirteen bits. The common label with the next cube fixes the vertical axes by the shortest vectors of its period lattice, and fixes the grid modulo one. We therefore have a single integer grid for this component.
+
+Identify the horizontal positions of each cube by their actual parities modulo two. The codes of adjacent cubes agree on the slice where the shared horizontal bit takes the value on their common face. This determines the other slice. Indeed, the first slice is nonempty and fixes the common parity. For a word of the opposite parity on that face, it is corrected by flipping the distinguished bit exactly if it has no neighbor in the shared slice. This determines precisely the codewords on the other face. Thus $A=\CC+2\Z^{16}$ for one extended perfect code.
+
+In a single mixed cube a site has $b=12\cdot12/2=72$ and $t=(468-72)/3=132$ by Lemmas~\ref{corner} and~\ref{ordinary}. All such contacts within the cube are marked, since the incident marked edges attain the bound. Taking the sign average gives $B=4b=288$ and $T=8t=1056$.
+Here is the covering argument from \cite[Lemma 5]{windows}. For a point $z$ round to the nearest integer vector $m$, putting $u_i=|z_i-m_i|\le1/2$. Let $w$ be the word of parities of $m$. Flipping bit $i$ to reach a codeword costs $1-2u_i$ in squared distance beyond $\sum u_i^2$.
+
+If $w$ belongs to the code, the distance squared is at most four, with equality only if all $u_i=1/2$. If $w$ has code parity but is outside the code, there are eight disjoint pairs of bits whose flip corrects it, by first flipping any one bit and using the unique correction. Averaging gives an upper bound
+\[
+            \sum u_i^2+2-\tfrac14\sum u_i\le 2+\tfrac14\sum u_i\le4 .
+\]
+Finally suppose $w$ has opposite parity and its correcting bit is $j$. At the corrected codeword, the four-sets giving other codewords cover every triple exactly once. The $35$ four-sets through $j$ each allow correcting $w$ by flipping their three other bits. Each index other than $j$ occurs seven times. This gives
+\[
+       \sum u_i^2+3-\tfrac25\sum_{i\ne j}u_i
+        \le \tfrac14+3+\tfrac1{10}\sum_{i\ne j}u_i\le4.
+\]
+Again equality requires $u_i=1/2$ for all $i$. Thus any extra center is on the half-odd grid. Partition that grid into binary cubes with step two. At most $2048$ occupied positions fit on each cube by puncturing a bit and counting disjoint Hamming balls of radius one. This bounds the number density there by $1/32$, and $A$ has number density $1/32$. The ball count has an $O(R^{15})$ boundary error uniform in the center.
+
+The bound is attained. Use the code of even words on the positions $\F_2^4$ whose sum of occupied positions is zero. The five independent checks give $2048$ words, and distance at least four gives opposite-parity covering by counting. Take its lift and the all-half shift of this lift. On the first lift mark exactly the pair and triple contacts for the first thirteen coordinates. The converse in Theorem~\ref{cube} gives equality in the required count and all graph tests hold.
+\end{proof}
+
+\begin{proof}[Passage to small positive errors]
+Take a sequence with errors tending to zero, translating each graph to have a vertex at zero. Pass to a local limit of the packing with the marked graph and frames. This is possible on successive bounded balls by separation, bounded edge lengths, finitely many local graph choices at bounded degree and compactness of the orthonormal frames. To keep all edges at points in a given ball one takes the limits on a larger ball. The tests, including the alternative \eqref{alt}, pass to zero error.
+
+For sufficiently small error the marked vertices cover space to radius three. Otherwise take a failing sequence, choose a point at distance greater than three and translate a nearest graph vertex to zero. On the segment to the point, the position at distance three has no graph vertex closer than three, by the triangle inequality. These positions have a limit along a further subsequence. This contradicts covering to radius two by the exact component at zero.
+
+Now fix any $T_0<\infty$ and $\eta>0$. For sufficiently small error, in every ball of radius $T_0$ all centers are within $\eta$ of a common isometric copy of $\Z^{16}\cup(\Z+\half)^{16}$. Indeed a sequence violating this at balls centered at zero has a local limit with a marked vertex within distance three. The exact conclusion in that limit contradicts the failures by local convergence on a larger ball.
+
+Use the constants $T_0,\eta$ from \cite[Theorem 1]{windows}. That result gives the sharp upper density if in every test ball the centers lie within $\eta$ of the union of two isometric copies of $\Z^{15}\times\R$, chosen separately on each ball. This applies since each of our two grids can be enlarged to such an array. This proves the claimed conclusion with an existential tolerance. In particular compactness and the local theorem together avoid the need to sum small changes of frame along an unbounded path.
+\end{proof}
+
+\begin{thebibliography}{2}
+\small\raggedright
+\bibitem{tetra} \emph{Thirteen coordinates and 4320 contacts}, companion paper, \code{../tetra.pdf}.
+\bibitem{windows} \emph{Local averaging and two arrays of parallel lines in dimension sixteen}, \code{../../../replace/windows/windows.pdf}. The positive-tolerance result uses its local density theorem.
+\end{thebibliography}
+\end{document}

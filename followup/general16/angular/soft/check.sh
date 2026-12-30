@@ -87,3 +87,5 @@ verify_output other-shares -IS shares.py other
 cd ../gap
 verify_output base -I expand.py base.json
 verify_output plain -IS plain.py base.json
+verify_output interval -I expand.py interval.json interval
+verify_output cross -IS plain.py interval.json interval

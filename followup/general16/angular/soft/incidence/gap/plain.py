@@ -15,7 +15,7 @@ raw = list(map(R, json.loads(Path(sys.argv[1]).read_text())))
 scale = lcm(*(x.denominator for x in raw))
 integers = iter(int(scale * x) for x in raw)
 coefficients = [next(integers) for _ in range(7)]
-assert len(raw) == 637 and min(coefficients) > 0
+assert min(coefficients) > 0
 assert sys.argv[2:] in ([], ["interval"])
 extended = bool(sys.argv[2:])
 
@@ -30,13 +30,15 @@ def read(n):
     return A
 
 
-M = [read(14) for j in range(6)]
+assert len(raw) == (742 if extended else 637)
+M = [read(14) for j in range(7 if extended else 6)]
 assert not list(integers)
 print("Schur tests passed")
-degree = B = 16
+degree = 18 if extended else 16
+B = degree
 L = 16 * B**2
 unit = 4319 * 30 * B**3
-zunit = 224 * L**5
+zunit = 224 * L**5 * (18 * L if extended else 1)
 kernel = scale * unit**2 * zunit
 K = (-4, -2, -1, 0, 1, 2)
 
@@ -62,7 +64,7 @@ def columns(X):
         R(1, 30)
     ]
     result = []
-    for row in [zero] + 5 * [g]:
+    for row in [zero] + (len(M) - 1) * [g]:
         t = [v * unit for v in row + tail]
         assert all(w == int(w) for w in t)
         result.append(list(map(int, t)))
@@ -98,6 +100,10 @@ def projected(X, Y, Z):
         L * (19 * 17 * c * c - 6 * 17 * b * c + 3 * b * b),
         a * (21 * 19 * c * c - 10 * 19 * b * c + 15 * b * b),
     ]
+    if extended:
+        t = [s * 18 * L for s in t] + [
+            23 * 21 * 19 * c**3 - 15 * 21 * 19 * b * c * c + 45 * 19 * b * b * c - 15 * b**3
+        ]
     return dot(t, factors(min(Y, Z), max(Y, Z)))
 
 
@@ -192,12 +198,27 @@ def divide(data, n):
     return sum(lo, []), sum(hi, [])
 
 
+def trial(p, q):
+    # Minimize -p/q over the positive values of q.
+    assert len(p) == len(q)
+    if any(w >= 0 and v >= 0 for w, v in zip(p, q)):
+        return False
+    s, t = 1, 0
+    for w, v in zip(p, q):
+        if v > 0 and -w * t < s * v:
+            s, t = -w, v
+    # We may reduce the resulting multiplier a little to get strict signs.
+    return t == 0 or all(w * t + s * v < 0 for w, v in zip(p, q) if v <= 0)
+
+
 def visit(p, q, depth):
     if max(p) < 0 or max(q) < 0:
         return 1, depth
+    if extended and trial(p, q):
+        return 1, depth
     assert depth < 90 and len(p) > 1
     a, b = divide(p, degree)
-    c, d = divide(q, 4)
+    c, d = divide(q, degree if extended else 4)
     n, i = visit(a, c, depth + 1)
     m, j = visit(b, d, depth + 1)
     return m + n, max(i, j)
@@ -216,7 +237,7 @@ def charts():
 height = total = seen = 0
 for label in charts():
     p = table(label, degree, sample)
-    q = table(label, 4, determinant)
+    q = table(label, degree if extended else 4, determinant)
     n, h = visit(p, q, 0)
     print(label, n, h, flush=True)
     total += n

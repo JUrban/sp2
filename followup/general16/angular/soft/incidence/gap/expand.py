@@ -90,8 +90,9 @@ def keys():
         yield (D.index(i) + 5, 4, 4)
 
 
-def control(P):
-    deg = tuple(max(0, int(t)) for t in P.degrees())
+def control(P, deg=None):
+    if deg is None:
+        deg = tuple(max(0, int(t)) for t in P.degrees())
     A = np.zeros(tuple(m + 1 for m in deg), dtype=object)
     for k, val in P.to_dict().items():
         A[k] = val
@@ -122,11 +123,28 @@ def halves(A, axis):
     return tuple(np.moveaxis(np.array(M), 0, axis) for M in [L, R[::-1]])
 
 
+def separate(P, G):
+    # A nonnegative multiple of G may be added before testing the sign.
+    assert P.shape == G.shape
+    a, b = 0, 1
+    for p, g in zip(P.flat, G.flat, strict=True):
+        if p >= 0:
+            if g >= 0:
+                return False
+            if p * b > -g * a:
+                a, b = p, -g
+    # a/b is the least multiplier giving a weak sign when g<0.
+    # Strict improvement is possible by continuity on this finite list.
+    return all(p * b + a * g < 0 for p, g in zip(P.flat, G.flat, strict=True) if g >= 0)
+
+
 def proof(P, G, m, d=0):
     if max(P.flat) < 0:
         return (1, 0, d)
     if max(G.flat) < 0:
         return (0, 1, d)
+    if extended and separate(P, G):
+        return (1, 0, d)
     assert m > 0 and d < 90
     axis = d % m
     left, right = halves(P, axis)
@@ -138,13 +156,21 @@ def proof(P, G, m, d=0):
 
 def verify(path):
     z = list(map(Q, json.loads(Path(path).read_text())))
-    b, M = read(z, 5, 3)
-    print("Seven positive coefficients and six positive definite blocks", len(z))
+    b, M = read(z, 6 if extended else 5, 3)
+    print(
+        "Seven positive coefficients and",
+        "seven" if extended else "six",
+        "positive definite blocks",
+        len(z),
+    )
     count = leaves = outside = worst = 0
     for key in keys():
         T, G = poly(b, M, 3, key)
-        assert all(max(k) <= 16 for k in T.to_dict())
-        p, q = ints(control(T)), ints(control(G))
+        assert all(max(k) <= (18 if extended else 16) for k in T.to_dict())
+        p = ints(control(T))
+        q = ints(control(G, [s - 1 for s in p.shape] if extended else None))
+        if extended:
+            assert all(all(i < n for i, n in zip(k, p.shape)) for k in G.to_dict())
         a, c, h = proof(p, q, sum(i < 4 for i in key))
         count += 1
         leaves += a

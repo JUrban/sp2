@@ -1,0 +1,572 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The first annulus at a Barnes--Wall center},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}A SINGLE CENTER AND ITS LIMITS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\se}{s_{\rm e}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\ang}{\Omega}
+\begin{document}
+\begin{center}
+  {\Large\bfseries\color{ink} The first annulus at a Barnes--Wall center}\\[5pt]
+  {\small\sffamily\color{leaf} Additional neighbors, a Fourier obstruction and an averaged test}
+\end{center}
+\begin{abstract}
+Around a site with all $4320$ Barnes--Wall contacts the next possible
+squared separation is $16/3$. We give the full list of $61440$
+positions at that radius and exhibit $4096$ of them simultaneously.
+Their contribution defeats a proposed sharp weighted contact bound
+at one center. Moreover, a single positive Fourier test with the
+entire local cost estimated at each center up to squared distance six
+must give a ball density bound at least $0.01495$, over $1.0164$
+times Barnes--Wall. We exhibit the measure proving this and give
+an inequality on averaged triangle counts which excludes that same
+measure. The argument includes an allowance for variation of contact
+distances. None of the obstructions gives a packing above Barnes--Wall.
+\end{abstract}
+
+\section{A question about soft contacts}
+
+All centers are separated by at least two in $\R^{16}$.
+For a pair $p,q$ put $s_{pq}=|p-q|^2$. The positive definite
+Schwartz functions $G_c$ of \cite{rev} for $c\ge C=24576/5$
+have mass $16c$, value $c-4320$ at zero and value one at
+distance two. Thus for periodic packings of number density $\rho$
+\begin{equation}\label{num}
+ c(16\rho-1)\le
+   \avg_p\sum_{q\ne p} G_c(q-p)-4320 .
+\end{equation}
+One can also work with sums and boundary errors. How much of
+the right hand side can we control by looking at just one site?
+The weight $w_c(s)=\max\{G_c(\sqrt{s}),0\}$ on $[4,6]$
+includes contact with full weight. In the Barnes--Wall lattice
+the sum of this weight per site is $4320$.
+
+\begin{theorem}\label{star}
+Let $S$ be the $4320$ contacts at zero of Barnes--Wall.
+Any point that can be added to $\{0\}\cup S$ has squared length
+at least $\se=16/3$. There are exactly $61440$ possible positions
+at $\se$. A subset of $4096$ of them can be added simultaneously.
+\end{theorem}
+\begin{cor}\label{cost}
+There is a site of a periodic packing with
+\[
+  \sum_{4\le s_{pq}\le6} w_C(s_{pq})>4467.
+\]
+At the same site the sum exceeds $4409,4379,4333$ at
+$c=5300,5500,5800$, respectively.
+\end{cor}
+We give the construction and the weighted calculation first, then
+a limitation for arbitrary auxiliary functions in Section~\ref{four}.
+Theorem~\ref{avg} and the companion \cite{flux} show two ways
+that changing the center helps.
+\newpage
+\section{How close can the next site be?}
+
+Index the coordinates by $\F_2^4$. For a subset $A$ write $\tau A$
+for the sum of its elements in $\F_2^4$. Let $\HH$ be the code
+of even subsets with sum zero. Use the Barnes--Wall model
+\[
+  L=M\cup(h+M),\qquad h=(1/2,\ldots,1/2),\qquad
+  M=\{v\in\Z^{16}:\{i:v_i\text{ odd}\}\in\HH\}.
+\]
+It is an even lattice of covolume sixteen by the five independent
+code conditions, minimum code weight four, and
+$|h+v|^2=4+|v|^2+\sum v_i$. Its squared length four shell $S$
+consists of the following vectors.
+\begin{itemize}
+\item $32$ vectors $\pm2e_i$.
+\item $140\cdot16$ signed indicators of affine planes of size four.
+\item $2048$ half-signs $h-\ones_J$ with $J\in\HH$.
+\end{itemize}
+In particular the products of members of $L$ are integral.
+The shell is antipodal and for any vector $v$,
+\begin{equation}\label{mom}
+  \frac1{4320}\sum_{u\in S}\ip{v}{u}^k
+     =|v|^k\begin{cases}
+           1/4& k=2,\\
+           1/6& k=4,6 .
+           \end{cases}
+\end{equation}
+Indeed, any monomial with an odd exponent in these degrees
+averages to zero. On the half-signs use that the dual code
+consists of affine functions, of minimum weight eight.
+A coordinate, pair, or triple lies in $35,7,1$ planes respectively.
+Thus the sums for exponent lists $(2),(4),(6),(2,2),(4,2),(2,2,2)$
+on distinct positions are respectively $1080,720,720,240,144,48$.
+The multinomial formula gives \eqref{mom}.
+
+\begin{lemma}\label{frame}
+If $v\in L$ has squared length six, then
+$A_v=\{u\in S:\ip{u}{v}=3\}$ has $72$ elements and
+\[
+     \sum_{u\in A_v}(u-v/2)(u-v/2)^\top=12I-2vv^\top .
+\]
+\end{lemma}
+\begin{proof}
+There are two cases up to affine coordinate permutations
+and sign changes on words in $\HH$, which preserve $L$.
+The integral case has six signed units. Their positions sum to zero.
+Any five form an affine basis, as a four-subset summing to zero
+would leave two equal positions. Signs can be adjusted freely there
+by the dual weight bound. Use the six positions $0,1,2,4,8,15$
+in binary, with positive signs. The other case has one entry of
+absolute value $3/2$, the rest of absolute value $1/2$. Move
+the exceptional entry to position zero and subtract $h$ to see
+that the sign pattern differs from $(-3,1,\ldots,1)/2$ on a
+codeword. For each representative sum over the three displayed
+types of $u$. Explicitly, with $U=2u$, $V=2v$, the integer check
+\code{polar.py} selects $U\cdot V=12$ and gives
+$\sum (2U-V)(2U-V)^\top=192I-8VV^\top$ in both cases.
+\end{proof}
+\newpage
+\subsection{The polar body of the contact shell}
+
+Suppose that $|w|^2=3$ and $\ip{w}{u}\le2$ for all $u\in S$.
+We claim that $w$ is as close to zero as to any point of $L$, i.e.
+$2\ip{w}{v}\le |v|^2$ for every $v\in L$.
+For $|v|^2=6$ put $w=av+z$ with $z\perp v$.
+If $a>1/2$, for every $u\in A_v$ use also $v-u\in A_v$
+to get $|\ip{u-v/2}{z}|\le2-3a$. Hence $a\le2/3$ and
+Lemma~\ref{frame} gives
+\[
+           3-6a^2=|z|^2\le6(2-3a)^2 .
+\]
+This is impossible for $1/2<a\le2/3$, as the difference of the
+two sides is $-60(a-1/2)(a-7/10)$.
+
+Every vector of squared length eight in $L$ is a sum of two
+contacts. For two entries of absolute value two this is immediate.
+For one such entry and four signed units, split off the doubled
+unit. On eight signed units there is a plane among the eight
+positions by collision of pair sums. Its complement in the eight
+also has sum zero. Finally for two entries of absolute value
+$3/2$ and the rest of absolute value $1/2$, split off a signed
+plane on the two exceptional and any completing positions,
+taking the signs of the vector. The remainder is a contact in $L$.
+These decompositions prove the claim at squared length eight.
+For $|v|^2=10,12$, \eqref{mom} gives a product with some $u\in S$
+of at least $|v|$, by the ratio of sixth and fourth moments.
+By integrality $\ip{v}{u}\ge4$, so $|v-u|^2\le |v|^2-4$
+and the previous cases apply. Larger squared lengths are
+automatic by Cauchy--Schwarz.
+
+Now let $t_i\le1/2$ be the coordinate distances from $w$ to
+the integers. Subtracting $h$ if necessary, their sum $s$ is at
+most four, since the distances change to $1/2-t_i$. Round to
+nearest integers. An odd word can be corrected to $\HH$ by
+one bit flip. An even word of nonzero sum can be corrected by
+any of eight disjoint pairs, pairing coordinates whose indices
+differ by that sum. Flipping bit $i$ costs $1-2t_i$ in squared
+distance. Hence, by averaging the pair costs,
+\begin{equation}\label{round}
+   3=\dist(w,L)^2\le\sum_i t_i^2+2-s/4
+          \le 2+s/4\le3 .
+\end{equation}
+Equality forces eight half-integral and eight integral coordinates
+in the original $w$. Since $|w|^2=3$, there are exactly eight
+signed halves and a single signed unit. In particular at least one
+axis contact has product exactly two with $w$.
+
+For any extra site $y$ put $w=\sqrt3\,y/|y|$.
+Separation from $S$ gives $\ip{w}{u}\le\sqrt3\,|y|/2$.
+Thus $|y|^2<16/3$ is impossible. At equality $y=4w/3$ and
+$w$ must have the form found above.
+\newpage
+\subsection{The complete list and a simultaneous choice}
+
+Let $A$ be the eight positions of halves, $J\subset A$ the
+negative halves and $j\notin A$ the position of the unit.
+An integer lattice point is closer than $\sqrt3$ to $w$ precisely
+when one of the nearest roundings belongs to $M$, since any
+extra cost is at least one. This requires an odd subset of $A$
+with sum $j$. Thus $j$ is outside the affine span of $A$, which
+must be a hyperplane. Write
+\[
+  A=\{i:a\cdot i=e\},\qquad a\in\F_2^4\setminus\{0\},\quad e\in\F_2 .
+\]
+For the shifted lattice use the nearest roundings of $w-h$.
+Their odd positions form $J\mathbin{\triangle}\{j\}
+\mathbin{\triangle}U$ with $U$ any subset of the complementary
+hyperplane. Membership in $\HH$ requires
+\[
+       |U|\equiv 1+|J|\pmod 2,\qquad \tau U=j+\tau J .
+\]
+The possible sums of a given parity fill the corresponding
+translate of $\ker a$ (the even sums fill $\ker a$).
+Applying $a$ shows that this system has a solution precisely
+when $|J|$ is even. Thus $|J|$ must be odd. Conversely the
+stated conditions prevent any nearer lattice point, so they
+give $\ip{w}{u}\le 2$ for all contacts. There are exactly
+$30\cdot128\cdot8\cdot2=61440$ choices.
+
+Label $w$ by $(a,b)$ with $b=j+\tau J$. Then $a\cdot b=1$.
+Conversely each such label allows two hyperplanes, $128$ sign
+sets and both signs of the unit, with $j=b+\tau J$ always
+outside $A$. Two different vectors of the same label differ by
+a nonzero member of $L$. Indeed $w=z+\ones_A/2$ with integral
+$z$, even coordinate sum and sum of odd positions $b$.
+For complementary hyperplanes subtract $h$ from the difference
+and use that a full hyperplane has even size and sum zero.
+
+Choose the following eight labels, writing $16a+b$ with both
+four-bit vectors read as binary numbers,
+\[
+                 17,\ 35,\ 54,\ 71,\ 84,\ 101,\ 122,\ 242 .
+\]
+For any distinct two, $a\cdot b'+a'\cdot b=1$ in $\F_2$,
+by direct evaluation. Hence $2\ip{w}{w'}$ is an odd integer
+by the representation with $z$ above, since the hyperplanes
+intersect in four positions. The squared length $|w-w'|^2$
+is odd and at least two by the eight half-integral positions.
+It is therefore at least three. Scaling by $4/3$ gives the
+required separation in every case. This proves Theorem~\ref{star}.
+
+The check \code{annulus.py} uses integers in units of $1/6$ and
+tests all $35410320$ pairs. Each extra neighbor touches $135$
+inner neighbors and no extra neighbors. Each inner neighbor
+touches $280$ inner and $128$ extra neighbors.
+\newpage
+\subsection{Weight of the added sites}
+
+\begin{proof}[Proof of Corollary~\ref{cost}]
+Let $k,j$ be the positive increasing functions of height in
+\cite[Section 3]{pay}, and write $[u]_s$ for the integral
+of $u(t)e^{-\pi s t}$ over $t>0$. Thus in the notation of
+\cite[Section 5]{flux}, $k=4D/(\pi v^2 r^3)$ and
+$j=4096k(1/(2v^2)-v/(6D)-1/5)$. The modular calculation
+of \cite{rev} gives
+\[
+  G_c(\sqrt{\se})=
+   \frac{\sqrt3}2\left([j]_{\se}-(c-C)[k]_{\se}\right).
+\]
+Using \code{hole\_cost.py}, the resulting bounds are
+\[
+ \begin{split}
+ 5892&< C+[j]_{\se}/[k]_{\se}<5897,\\
+ 4096G_c(\sqrt{\se})&>147,\ 89,\ 59,\ 13
+      \qquad(c=C,\ 5300,\ 5500,\ 5800,\text{ respectively}).
+ \end{split}
+\]
+To reproduce them take steps of $1/8192$ on $[1/16,5]$, bounding
+each seed below and above by its values at the endpoints and
+integrating the exponential exactly on each step. For each
+seed $u$, bound the first omitted integral above by $u(1/16)/16$.
+Above height five use $k(t)\le7e^{2\pi t}$ and
+$j(t)\le20000e^{4\pi t}$ as in \cite[Section 4]{pay}. Omit both tails
+for a lower bound. The seed evaluations use the two Arb computations
+in \cite[Section 5]{flux}, the second with step $1/10240$.
+Periodize the finite configuration by $7\Z^{16}$, since
+$7-2\sqrt{\se}>2$ and $7-\sqrt{\se}>\sqrt6$.
+\end{proof}
+
+\section{An explicit Fourier obstruction}\label{four}
+Write $V=\pi^8/8!$ for the volume of the unit ball,
+$\Delta_B=V/16$, and use frequency convention $e^{-2\pi i x\cdot\xi}$.
+\begin{theorem}\label{fourier}
+Suppose $F$ is real even Schwartz on $\R^{16}$ with
+$\widehat F\ge0$, $\widehat F(0)>0$, and $F(x)\le0$ for $|x|^2>6$.
+Suppose that at every center $p$ of every finite packing
+\[
+                \sum_{4\le s_{pq}\le6}F(q-p)\le B .
+\]
+Then the associated ball density bound satisfies
+\[
+      V\,\frac{F(0)+B}{\widehat F(0)}
+            \ \ge\ 0.01495\ >\ 1.0164\,\Delta_B .
+\]
+\end{theorem}
+The obstruction allows an arbitrary argument on a single neighborhood,
+even exact optimization. It does not impose the same limitation on
+arguments with a bound on the mean over centers.
+\newpage
+\begin{proof}
+Set $d=299/20000$, $\rho=d/V$ and $R=13/2$.
+Let $\sigma_s$ denote uniform probability on the sphere of
+\emph{squared} radius $s$. Take
+\begin{align*}
+ \nu &= 4320\sigma_4+4096\sigma_{\se}
+       +\sum_{i=1}^{32} m_i\sigma_{s_i}
+       +\rho\ones_{\{|x|\ge R\}}\,dx,\\
+ \eta &=\delta_0+\nu-\rho\,dx.
+\end{align*}
+The $32$ pairs $(s_i,m_i)$ in \code{profile.txt} are as follows,
+with finite decimals interpreted exactly.
+\begin{center}\small
+\begin{tabular}{@{}rr@{\qquad}rr@{}}
+\toprule
+$s_i$ & $m_i$ & $s_i$ & $m_i$\\
+\midrule
+6.0010 & 49016.687503114 & 27.2974 & 1140530529.948372126\\
+7.8383 & 272867.813795176 & 27.5593 & 1411835269.562616825\\
+7.9789 & 273901.545622467 & 29.1567 & 1838645675.641157866\\
+10.3987 & 1960148.888439794 & 29.4273 & 2649901952.597447872\\
+10.5605 & 2510538.588655620 & 31.3566 & 3422635609.469763279\\
+13.1384 & 20448969.959752236 & 31.6372 & 5417713263.272522926\\
+13.3203 & 817637.064315228 & 33.9271 & 10382487183.690063477\\
+15.6001 & 21694216.743041638 & 34.2189 & 6016045498.410728455\\
+15.7982 & 51624534.401840657 & 36.5988 & 23514287689.100921631\\
+18.2730 & 204594808.105538785 & 36.9019 & 3912959399.654635429\\
+18.4874 & 315102.026481653 & 39.0587 & 32635507004.949352264\\
+20.6997 & 295923359.091024578 & 39.3718 & 5189326683.159288406\\
+20.9278 & 206949110.928414345 & 40.9561 & 27439273542.468257904\\
+23.0371 & 148814230.841352701 & 41.2767 & 7700854536.470847130\\
+23.2777 & 896339506.516447544 & 41.9217 & 10968025580.386650085\\
+25.4994 & 1756648361.725616455 & 42.2460 & 4544928878.431237221\\
+\bottomrule
+\end{tabular}
+\end{center}
+We have $\widehat\eta(\xi)>1/200$ at every frequency by the
+verification below. Since $\eta$ is finite, integration against
+$F$ gives
+\[
+  0\le \int F\,d\eta=F(0)+\int F\,d\nu-\rho\widehat F(0).
+\]
+The two inner shells in $\nu$ are the mean over rotations of
+the actual neighborhood from Theorem~\ref{star}. All remaining
+terms are supported beyond squared distance six, so
+$\int F\,d\nu\le B$. This proves the claimed ratio.
+\end{proof}
+
+\subsection{Verification on the frequency half-line}
+Put $K=2\pi|\xi|$ and
+\[
+ \ang_{2m}(t)=\sum_{j\ge0}\frac{(-t^2/4)^j}{j!(m)_j}
+          =(m-1)!(2/t)^{m-1}J_{m-1}(t),
+\]
+with $(m)_j$ the rising factorial and $J_{m-1}$ the Bessel
+function. By spherical averaging and radial integration,
+\begin{equation}\label{spectrum}
+ \widehat\eta(\xi)=1+\sum_{s}M_s\ang_{16}(K\sqrt s)
+                          -dR^{16}\ang_{18}(KR),
+\end{equation}
+where $M_s$ includes the first two masses and all $32$ listed ones.
+\newpage
+For $K\ge49$ bound each contribution after the constant one
+in absolute value by its absolute coefficient times
+$(m-1)!(2/(49\sqrt s))^{m-1}$, using $m=9$, $s=R^2$ for the
+ball. Indeed $|J_n(t)|\le1$ by its cosine integral for integral
+$n\ge0$. This gives a total below $199/200$, even rounding
+each radius down to a multiple of $10^{-5}$.
+Below the cutoff set $X=(K/49)^2$. Truncate the positive
+multiples of $\ang$ after degree $481$ in $X$, the negative
+multiple after degree $482$. This gives a lower bound since the
+alternating tails decrease by the term ratio test. Subtract
+$1/200$. For the resulting polynomial $\sum a_jX^j$ use the
+normalized Bernstein controls of degree $482$,
+\[
+                 \sum_{j\le i} a_j\binom ij/\binom{482}j
+                      \qquad(0\le i\le482).
+\]
+Bisect the interval until all controls are positive on each
+subinterval. The exact check in \code{spectrum.py} uses $28$
+intervals to maximum depth twelve.
+
+An independent check in \code{spectrum\_cross.py} uses cutoff $52$
+and degree $512$ for all terms. The Bessel tail estimate now
+gives less than $1/2$. Bounding each truncation error by twice
+the absolute first omitted term gives total error below $10^{-18}$
+by the ratio test. After subtracting the error and $7/1000$,
+write the remaining polynomial as $P(X)$ in $X=(K/52)^2$.
+All coefficients of $(1+y)^{512} P((a+by)/(1+y))$ are positive
+on a cover by $34$ intervals $[a,b]$ with dyadic endpoints.
+
+\section{An averaged test the measure fails}
+
+For a center $p$ count neighbors of squared separation in $[4,4+e]$
+by $n_p$, and those of squared separation in $I_e$ by $m_p$.
+The intervals below are open.
+\begin{align*}
+ I_0&=(16/3,6.001)\cup(7.9789,9)\cup(10.5605,13.1384),\\
+ I_{.04}&=(16/3,6.001)\cup(7.9789,10.3987)\cup(10.5605,13.1384).
+\end{align*}
+
+\begin{theorem}\label{avg}
+In any finite nonempty packing or per period in any periodic one,
+with means denoted by bars,
+\[
+ \bar n(\bar n-A_e)\le B_e\bar m,\qquad
+  (A_0,B_0)=(3600,39),\qquad (A_{.04},B_{.04})=(4262,57).
+\]
+\end{theorem}
+At $\bar n=4320$ this gives respectively $\bar m>79753$ and
+$\bar m>4395$. In contrast $\nu$ gives $\bar n=4320$, $\bar m=0$
+for either test. In particular even with a tolerance on contact
+distances one cannot use this particular radial measure as the
+averaged pair data in a packing satisfying the test. The tests
+also apply to limits of finite packings when the two counts converge.
+\newpage
+\begin{proof}
+Use $Z_0=1$, $Z_1=z$, $(k+14)Z_{k+1}=(2k+14)zZ_k-kZ_{k-1}$
+and
+\[
+  Q(d)=\sum_{k=0}^7 c_k Z_k(1-d/8)/c_0 .
+\]
+Use the first vector for $e=0$ and the second for $e=.04$,
+\begin{align*}
+ &(9999,28041,448732,1525196,1706856,11358626,0,20910519),\\
+ &(100000,589606,4066531,20275164,25168861,114201198,39040248,222704587).
+\end{align*}
+At $p$ take unit directions to the $n_p$ neighbors.
+With $d=8(1-\cos\theta)$ sum $Q(d)$ over all ordered pairs of
+directions. The sum is at least $n_p^2$ by the addition formula,
+and $Q(0)<A_e$. For distinct neighbors of squared radii $a,b$
+and squared separation $s$,
+\[
+   \frac{4s}{4+e}\le d=8-4\frac{a+b-s}{\sqrt{ab}}\le s .
+\]
+Indeed $d$ decreases in each variable as $s>|a-b|$.
+
+Regroup by ordered opposite pairs. Let $M$ bound the number
+of common centers for that pair. The table gives upper bounds
+$U$ for $Q(d)$ and bounds $M$ wherever $U>0$. At an endpoint
+use the better applicable product bound, taking care that
+the column for $M$ is for interval interiors.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{\qquad}rrrr@{}}
+\toprule
+\multicolumn{4}{c}{$e=0$}&\multicolumn{4}{c}{$e=.04$}\\
+$s$ from & to & $U$ & $M$ & $s$ from & to & $U$ & $M$\\
+\midrule
+$4$&$16/3$&0& & $4$&$16/3$&0&\\
+$16/3$&6.001&.15&256&$16/3$&6.001&.1875&303\\
+6.001&7.9789&0&&6.001&7.9789&0&\\
+7.9789&8&.02&256&7.9789&8.38&1&46\\
+8&9&.25&30&8.38&10.3987&1.5&36\\
+9&10.5605&0&&10.3987&10.5605&0&\\
+10.5605&11&4&3&10.5605&13.1384&13&3\\
+11&12&18&2&13.1384&16.16&0&\\
+12&13.1384&23&1&&&&\\
+13.1384&16&0&&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row $[l,h]$ the upper bound $U$ holds strictly on
+$4l/(4+e)\le d\le\min(h,16)$. This follows directly by the
+degree-seven Bernstein test on that interval with at most
+two bisections. See \code{separate.py} and \code{perturb.py}.
+Thus the outer endpoints of the three open intervals contribute
+nothing positive. At internal subdivision points one may always
+take the row on the left.
+\newpage
+We justify $M$. About the midpoint of the opposite pair the common
+centers lie in the ball of squared radius $4+e-s/4$, by averaging
+their two squared distances. Summing all mutual squared distances
+gives
+\[
+            M\le\frac{8}{s-8-4e}\quad(s>8+4e)
+\]
+for the actual count. For smaller $s$ needing a bound, project
+perpendicularly to the opposite pair. Each axial component has
+absolute value at most $e/(2\sqrt s)$ by differencing the two
+squared distances. The projected squared lengths are at least
+$4-s/4-e^2/(4s)$, and projected products are at most
+$2+e-s/4+e^2/(4s)$. Thus for $s\ge16/3$ up to $8.38$ the cutoff
+on normalized products in dimension fifteen is at most $1/4$ if
+$e=0$ and $4/15$ if $e=.04$. For example, when the numerator is
+positive, the ratio decreases with $s$, as is seen by writing
+it as one minus $(2-e-e^2/(2s))/(4-s/4-e^2/(4s))$.
+For $e=.04$ and $s\ge7.9789$ in this range one can use $1/40$.
+For $e=0$, $8\le s\le9$ use zero.
+
+For these four cutoffs $q$ respectively, use the polynomials
+\[
+  (z-q)(z^2+10z/9+31/153)^2\quad\text{for the first two},
+  \qquad (z-q)(z+1)\quad\text{for the last two}.
+\]
+Their normalized zonal coefficients in dimension fifteen are
+nonnegative, with ratios of the value at one to the constant
+coefficient less than $257,304,47,31$, respectively. This is
+checked by recurrence in the same scripts, or for the quadratics
+by $2(1-q)/(1/15-q)$. Since the polynomials are nonpositive
+on $[-1,q]$, summing on the projected directions proves the
+claimed integer counts. Each product $MU$ in the table is now
+strictly below $B_e$. Summing over ordered pairs and using
+$\avg n_p^2\ge\bar n^2$ proves the theorem.
+\end{proof}
+
+The exclusion also holds under vague convergence of the measures
+of squared separations per site. Indeed all the zero upper bounds
+for $Q$ hold strictly on compact intervals, so the possible
+positive contributions lie in a compact subset of $I_e$.
+Its limiting upper mass is zero for convergence to the squared
+radius distribution of $\nu$. For $e=.04$ the count in $[4,4+e]$
+would converge to $4320$, since the measures are supported on
+$[4,\infty)$ and the limit has no atom at $4+e$.
+
+\begin{thebibliography}{3}
+\small
+\bibitem{flux} \emph{Paying for an annulus by averaging over contacts},
+\code{flux/flux.pdf}.
+\bibitem{rev} \emph{Reversing the forbidden distance bands in dimension sixteen},
+companion draft \code{reverse.pdf}.
+\bibitem{pay} \emph{Shared contacts and the cost of a distance band},
+companion draft \code{pay/shared.pdf}. Both drafts are in
+\code{defect/interpolate/full/even/quad/reverse/} from the research guide.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,46 @@
+# Testing the contact-cost route
+
+The aim is the sharp unrestricted packing bound in 16 dimensions. The soft kissing problem asks for an upper bound on the weighted number of neighbors, below squared distance six, of a site in any packing. Squared distances start at four throughout this directory.
+
+## Pair profiles · 30 December, 08:47 UTC
+
+The reader suggested looking at the first positive band of the [contact kernel](../../defect/interpolate/full/even/quad/reverse/reverse.pdf). Put $C=24576/5$ and $G_c=cf-A$ as in that paper. For periodic packings, center density $\rho$, the mean per center of $\sum_{y\ne x}G_c(x-y)$ is at least $4320+c(16\rho-1)$ for $c\ge C$. The difference is the Fourier contribution away from zero. The same lower bound up to vanishing errors applies on large windows realizing the upper density. Thus 49.152 units of **total signed cost** at $C$ cover a percentage point relative to Barnes–Wall. One contact costs one. Estimates just on the contact count or on a truncated score do not translate directly.
+
+[Numerical accounting](profiles.log) at $c=C$. The last column subtracts the required cost from the computed cost. The signed tail column sums the bands starting at six. All numbers are diagnostic.
+
+| Profile | $16\rho$ | Contact | $(4,6)$ | Tail | Total | Slack |
+|---|---:|---:|---:|---:|---:|---:|
+| [Sampled flat fit](../../flat/README.md) | 1.524897 | 7258.71 | 53.79 | −398.30 | 6914.20 | 14.23 |
+| [Symmetric three-point witness](../../uniqueness/cyclic/README.md) | 1.032 | 4846.08 | 0 | −242.07 | 4604.01 | 126.72 |
+| [Pointwise three-point witness](../../uniqueness/allradii/README.md) | 1.024016 | 3174.95 | 1577.21 | −291.44 | 4460.72 | 22.68 |
+| Continuous reference at $1/16$, starting at radius two | 1 | 0 | 1857.37 | −155.59 | 1701.78 | −2618.22 |
+
+The reference is only a scale comparison. The first row uses the dual multipliers of the **sampled optimization** preceding the final radial replacement. It need not be a positive Fourier measure and need not extend to all radii. The middle two profiles are from the proved obstruction criteria, each of which imposes different inequalities from the flat optimization. None is a packing. The flat contact population is already impossible by the [6999 bound](../record/README.md).
+
+[Code](profiles.py) and [kernel](kernel.py). The regularized quadrature removes the principal term at squared radius four, given by $2\exp(4\pi y)$ in the Laplace integrand for $G_C$ after the sine is factored out. The script integrates this term for $y>1$ analytically. It samples heights from 0.016 to 16. The displayed profile totals use squared radii below 100 only. Repeating at two quadrature orders is a consistency check. No validated quadrature or error bound is claimed. In the first row the short multipliers use the radial scaling in the [numerical search](../../flat/fit.patch). Include both the multiplier of the long-edge sign and twice the share times the multiplier of the two-vector constraint. The latter is important on $(6,8)$.
+
+## Can one pay for the rest?
+
+Take $w_c(s)=\max(0,G_c(\sqrt s))$ on $[4,6]$, zero elsewhere in the separated range. Suppose its total per site were known to be at most $U$ on average. Look for an auxiliary function $F$ with nonnegative transform and $F(\sqrt s)\le\lambda w_c(s)$ on $s\ge4$, $\lambda\ge0$. This gives
+$\rho\widehat F(0)\le F(0)+\lambda U$.
+The [sampled test](transfer.py) optimizes the right side relative to $\widehat F(0)$ in a Gaussian times Laguerre basis. Thus one can account for the entire tail by changing the Fourier function. It still faces the [fixed-radius obstruction](../../uniqueness/ranges/README.md).
+
+| Hypothetical $U$ | Trial ratio at $C$ | At 5300 | At 5500 |
+|---:|---:|---:|---:|
+| 6999 | 1.49019 | 1.49019 | 1.49311 |
+| 7100 | 1.50681 | 1.50681 | 1.50930 |
+| 7200 | 1.52314 | 1.52314 | 1.52524 |
+| 4320 | 1.00639 | 1.01448 | 1.03651 |
+
+[Log](transfer.log). For 6999 through 7200 even $c=5300$ appears feasible at essentially the same objective as $C$. This may allow a steeper and easier weight. The four hypotheses and the proposed transfers are all unproved. A new weighted result should be tested jointly with the flat criterion as well. Improving the general upper bound and proving sharpness are different targets.
+
+To reproduce the experiments here, use Python 3, NumPy, SciPy and mpmath with one BLAS thread.
+
+~~~sh
+python kernel.py
+python profiles.py
+python transfer.py
+~~~
+## First geometric step
+
+[Inversion of the annulus](inversion.md) retains the unit-vector cutoff, all 195 tilted tests and the rank saving. An explicit argument by varying two diagonal entries keeps the dimension-fourteen cubic bound with a loss on the height of the ramp. The [exact mesh comparison](mesh.py) checks all 159 common-neighbor entries against the original code. Of these, 79 use the same obtuse projection count and 74 the same cubic integer with the adjusted ramp. Six are trivial. Run with `python -ISB mesh.py`. The next issue is positivity of the kernels, since the inverted sites have norms from $\sqrt{2/3}$ to one.

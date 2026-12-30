@@ -2,13 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 02:29 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 03:15 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
 
-**Can local parity be replaced by geometry?** The [disk inequality](towers/arcs/README.md) achieves sharpness with two free coordinates at unit grid spacing. It comes from an integral count of unused angular slots for each bit. Can a similar calculation use locally identified directions instead of predetermined binary labels? For three free coordinates compare spherical sectors at each fixed pair, where at most six orthogonal or obtuse directions fit at exact contact. The [movement plan](towers/arcs/movement.md) handles transverse changes first.
+**Can local parity be replaced by geometry?** The [disk inequality](towers/arcs/README.md) achieves sharpness with two free coordinates at unit grid spacing. It comes from an integral count of unused angular slots for each bit. Can a similar calculation use locally identified directions instead of predetermined binary labels? [Transverse movements](towers/arcs/sheets.pdf) and the [weighted count of contacts with three free coordinates](towers/tetra/README.md) now work. Can one combine that count with the [Fourier bound](towers/hybrid/README.md) to prove exact sharpness for three? At an arbitrary center, does high positive weight force enough nearly signed blocks to apply the [determination theorem](towers/tetra/corners/README.md)? What would allow reconstructing a frame without a projected grid?
 
 **What can one do with the same statistics?** The [variance bound](uniqueness/probe/README.md) separates the first obstruction model using only pairs and triples. A second model with unchanged pair data passes a strong projected version. Numerical tests with the original quadratic allocation and up to 48 radial basis functions in angular degrees 0 to 4 do not seem to exclude it by the full inequality. Any method based only on the radial projection will have to distinguish another statistic. Can a stronger allocation do it? A weight close to the sharp total mass would be especially useful.
 

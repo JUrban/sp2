@@ -2,11 +2,24 @@
 
 [Six-page mathematical reduction](../direction.pdf) · [Sharp projection theorem](../rank.md) · [Three-angle criterion](../directions.md)
 
-The goal is an upper bound $N$ on the sum of $(1-x/h)_+$ at one
-site, where $4+x$ is the squared distance to another site. First
+At any center of any 16-dimensional unit ball packing, sum
+$(1-x/h)_+$ over the other centers at squared distances $4+x$.
+The table gives strict upper bounds $N$ for this sum.
+
+| $h$ | $N$ | Data | First verification |
+|---:|---:|:---|:---|
+| $1/5$ | 7070 | [Input](fifth/certificate.json.xz) | [Passed](fifth/check.log) |
+
+First
 prove a directional inequality at all weights, then apply Proposition 4
 of the paper. These files check individual candidates for that test.
 A candidate is a proof only after **all four** sectors pass.
+
+For the first verification run `bash check.sh fifth 6`. This uses
+a standard Python installation and a C++20 compiler with OpenMP and
+128-bit integers. The check log is from
+`DOUBLE=1 SANITIZE=1 bash check.sh fifth 6`, which also compares the
+second reader and uses the undefined behavior sanitizer.
 
 ## Format
 
@@ -30,7 +43,7 @@ Use polynomial continuation at $R=0$. Projection perpendicular to a
 root, the addition theorem for spherical harmonics and the Schur
 product theorem give the required positive semidefinite kernel.
 
-Divide the cyclic sum in (4.2) of the paper by three, and add
+Divide the cyclic sum in Proposition 4 of the paper by three, and add
 $2^{-30}$. The charge terms after this division are specified by
 **tilt**. Each row gives integers $(d,i,p,q,w)$ and contributes the
 price

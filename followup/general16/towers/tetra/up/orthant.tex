@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Packing nonnegative vectors},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PACKING AN ORTHANT}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\{0,1\}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\nn}{\R_{\ge0}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Packing nonnegative vectors}\\[6pt]
+{\large\sffamily Two parameter families and a rounding test in dimension fifteen}\\[8pt]
+\end{center}
+
+How many unit vectors in one orthant can have mutual inner products at most $1/3$? In dimension thirteen the answer is $26$. In dimension fifteen it is $35$. For the latter the elementary spectral estimate gives $36$, but equality would require a vector to have $10/3$ nonzero entries. The same obstruction applies in infinitely many dimensions. We prove cardinality bounds at specified angles. We do not assume discrete coordinates.
+
+Write $A_+(d,r)$ for the maximum size of a set of vectors in $\nn^d$ with
+\begin{equation}\label{normalize}
+                 |x|^2=r,\qquad x\cdot y\le1\quad (x\ne y),
+\end{equation}
+where $r\ge2$ is an integer. After normalization this is the spherical problem with maximum allowed inner product $1/r$. A Steiner system $S(2,r,d)$ is a family of $r$-sets on $d$ positions covering each pair exactly once.
+
+\begin{theorem}\label{main}
+Put $d_0=2r(r-1)+1$ and $d_1=r(2r-1)$. Then
+\begin{align}
+                  A_+(d_0,r)&\le 2d_0,\label{A}\\
+                  A_+(d_1,r)&\le 4r^2-1.\label{B}
+\end{align}
+Each bound is attained whenever an $S(2,r,d)$ exists at the indicated dimension. In \eqref{A} every equality case consists of the indicator vectors of such a system. In \eqref{B} the bound is sharp for $r=3$ and every power of two $r\ge 2$.
+\end{theorem}
+
+For example, the second family gives the following exact orthant counts.
+\[
+\begin{array}{c|rrrrrr}
+ r&2&3&4&8&16&32\\
+ d&6&15&28&120&496&2016\\
+ A_+(d,r)&15&35&63&255&1023&4095
+\end{array}
+\]
+Section~\ref{rounding} gives extra conditions for equality to force a Steiner system at $(d,r)=(15,3)$. This case arose in a directed contact test for sphere packings in $\R^{16}$. The results here concern a spherical code in one orthant. They leave the unrestricted sphere packing problem open.
+
+\section{A trace inequality and its equality cases}
+
+Let $N$ be the number of vectors, $X$ the matrix with these vectors as rows, $G=XX^\top$, $M=X^\top X$, and $s=X^\top\ones$. Write $\lambda$ for the largest eigenvalue of $M$, also the largest eigenvalue of $G$. Then
+\begin{equation}\label{trace}
+     \lambda^2+\frac{(rN-\lambda)^2}{d-1}
+         \le\Tr M^2=\Tr G^2
+         \le Nr(r-1)+\ones^\top G\ones
+         \le Nr(r-1)+N\lambda .
+\end{equation}
+Indeed, use the trace $rN$ of $M$ and Cauchy--Schwarz on the remaining eigenvalues. On the other side the off-diagonal entries $t$ of $G$ satisfy $t^2\le t$. Minimizing the quadratic after subtraction of $N\lambda$ yields, for $1<d<(2r-1)^2$,
+\begin{equation}\label{bound}
+       N\le\frac{4dr(r-1)}{(2r-1)^2-d}.
+\end{equation}
+
+Suppose there is equality in \eqref{bound}. Then equality holds throughout \eqref{trace}, and
+\begin{equation}\label{ev}
+   \lambda=\frac{N(d+2r-1)}{2d},\quad
+   \mu=\frac{N(2r-1)}{2d},\quad
+   G\ones=\lambda\ones,\quad M=\mu I+\frac{ss^\top}{2\lambda}.
+\end{equation}
+Here $\mu$ is the common remaining eigenvalue. The matrix formula uses $\lambda-\mu=N/2$ and $|s|^2=N\lambda$. In addition, the off-diagonal entries of $G$ belong to $\{0,1\}$.
+
+\begin{lemma}\label{column}
+At equality in \eqref{bound} let $L=2(\mu+1-r)$. Every column of $X$ has exactly $L$ nonzero entries, all identical. Two distinct columns have $L^2/(2\lambda)$ common nonzero positions.
+\end{lemma}
+\begin{proof}
+For any member $x$ of the set, $x\cdot s=\lambda$, so $Mx=\mu x+s/2$. Expanding $Mx$ as a sum over all rows gives
+\[
+           \sum_{y\cdot x=0} y = s - Mx +(r-1)x
+                                =\tfrac12(s-Lx).
+\]
+Since all coordinates are nonnegative, the left side vanishes on the support of $x$. Every coordinate appears, since \eqref{ev} makes $M$ positive definite. Consequently $s_i>0$ and all nonzero entries in column $i$ equal $s_i/L$. Summing the column gives its size. The off-diagonal entries of \eqref{ev} give the common size.
+\end{proof}
+
+\begin{proof}[Proof of the bounds in Theorem~\ref{main}]
+At $d=d_0$ the right side of \eqref{bound} is $2d_0$. Equality gives $\lambda=2r^2,\ \mu=2r-1,\ L=2r$. From the diagonal of \eqref{ev},
+\[
+          \frac{s_i^2}{L}=\mu+\frac{s_i^2}{2\lambda},
+\]
+so the nonzero entries of $X$ are one. Each row has $r$ such entries and each pair of positions is covered once by Lemma~\ref{column}.
+
+At $d=d_1$ the right side of \eqref{bound} is $4r^2$. Equality would give $\lambda=2r(r+1),\ \mu=2r,\ L=2(r+1)$, so the common column size would be $(r+1)/r$, impossible. Equivalently, the diagonal formula would give nonzero squared entries $2r^2/(2r^2+r-1)$ and row support size $r+1/2-1/(2r)$. This gives \eqref{B}.
+\end{proof}
+\section{Constructions}
+
+Each $S(2,r,d)$ has $d(d-1)/(r(r-1))$ blocks and any two blocks meet in at most one position. Their indicator vectors attain the corresponding bounds at $d_0,d_1$. For $r=3$ in dimension thirteen take all translates modulo thirteen of $\{0,1,4\},\{0,2,7\}$. Their directed differences give each nonzero residue once. In dimension fifteen label positions by the nonzero binary four-vectors and use the triples $\{a,b,a+b\}$ for distinct nonzero $a,b$.
+
+For completeness here is the dual hyperoval construction for the second family. The use of maximal arcs to construct designs is classical, see for instance \cite{arcs}. Take $q=2r$ a power of two and use the projective plane over $\F_q$. The $q+2$ points
+\[
+           (1,t,t^2)\quad(t\in\F_q),\qquad (0,0,1),\qquad (0,1,0)
+\]
+have no three collinear. This follows by the Vandermonde determinant on three finite parameters and injectivity of $t\mapsto t^2$ for the determinants using the last point. Through each chosen point every line meets the set a second time, by counting the $q+1$ remaining points. Thus all lines meet it in zero or two points.
+
+Use the $q^2+q+1-\binom{q+2}2=r(2r-1)$ lines avoiding the set as positions. At each point outside the set take as a block the $q+1-(q+2)/2=r$ such lines through that point. Each pair of positions meets at a unique outside point. This completes the proof of Theorem~\ref{main}.
+
+\section{Rounding in dimension fifteen}\label{rounding}
+
+For the rest of the paper take $35$ vectors of squared norm three in $[0,1]^{15}$ with mutual products at most one.
+
+\begin{theorem}\label{round}
+Either one of the following additional conditions forces the vectors to be the indicator vectors of a Steiner triple system.
+\begin{enumerate}
+\item Every entry is one or strictly smaller than $1/\sqrt3$.
+\item Each vector has at most five nonzero entries.
+\end{enumerate}
+\end{theorem}
+
+The alternatives can be used separately on different sets of $35$ vectors. It remains open here whether the coordinate bound alone suffices at cardinality $35$.
+
+\subsection{An interval without entries}
+With $N=35$ in \eqref{trace}, solving the quadratic gives $21\le\lambda\le77/3$. Applying $M$ to the all-ones direction now gives
+\begin{equation}\label{mass}
+                   \sum_x(\|x\|_1^2-9)\le 15\lambda-315\le70.
+\end{equation}
+Let $a,b,c$ count the nonbinary rows with two, one, zero unit entries respectively. Put $k=a+b+c$. In the first alternative a nonunit entry $t$ satisfies $t\ge\sqrt3\,t^2$. The lower bounds for the three one-norms are $2+\sqrt3,1+2\sqrt3,3\sqrt3$. Hence
+\begin{equation}\label{upper}
+           (4\sqrt3-2)a+(4+4\sqrt3)b+18c\le70.
+\end{equation}
+
+The $35-k$ binary triples cover distinct pairs and leave $3k$ pairs uncovered. A unit entry of a nonbinary row and any other positive entry in that row give an uncovered pair. The \emph{ordered} pairs with this unit entry first cannot recur in another such row, by the product bound. A row counted by $a$ has at least four positive entries besides its ones, and one counted by $b$ has at least seven. Thus
+\begin{equation}\label{pairs}
+                      10a+7b\le6k,\qquad 4a+b\le6c .
+\end{equation}
+Add $13/10$ times $4a+b-6c$ to the left side of \eqref{upper}. All coefficients now exceed ten and the bound remains valid. It follows that $k\le6$.
+
+If $k>0$, then $c>0$ by \eqref{pairs}. Fix a row $x$ with no unit entries. Its components on any binary triple sum to at most one, so their squares sum to at most
+\[
+                    \beta=1/3+(1-1/\sqrt3)^2<15/29.
+\]
+Indeed, concentrate as much mass as possible on one coordinate before using another. If $d_i$ is the degree at $i$ in the graph of uncovered pairs, $7-d_i/2$ binary triples contain $i$. Hence
+\[
+                  21-k\le\sum_i(7-d_i/2)x_i^2\le(35-k)\beta,
+\]
+since $\sum_i d_i=6k$. This is impossible for $0\le k\le6$. All rows are therefore binary and all pairs are covered once.
+
+\newpage
+\subsection{Five entries suffice}
+
+Mark a pair of positions in a row when the product of those entries exceeds $1/2$. No pair can be marked by two rows, by the arithmetic-geometric mean inequality applied to their two contributions to the inner product.
+
+Write a row in decreasing order as $a,b,c,d,e$ followed by zeros. We have $a^2\ge3/5$. If $bc\le1/2$ and $ae\le1/2$, then
+\[
+ a^2+e^2\le a^2+\frac1{4a^2}\le\frac54,\qquad
+ b^2+c^2+d^2\le b^2+2\min\left(b^2,\frac1{4b^2}\right)\le\frac32 .
+\]
+These bounds follow by convexity on each piece and evaluation at the endpoints. Their sum contradicts the squared norm. Hence each row has at least three marks, and at exactly three they must be the triangle on the largest three entries. As $3\cdot35=\binom{15}2$, the marked triangles form a Steiner system.
+
+In every row $ad\le1/2$, so
+\[
+               3\le2a^2+c^2+\frac1{2a^2}\le\frac52+c^2.
+\]
+Take the row with smallest third entry $c$ and suppose $c<1$. Then $d>0$. The pair of positions with entries $a,d$ is marked in another row and both entries there are at least $c$. Hence $c(a+d)\le1$. On the other hand
+\[
+ a+d\ge a+\sqrt{(3-2a^2-c^2)/2}
+       \ge1+\sqrt{(1-c^2)/2}.
+\]
+The middle expression is decreasing in $a$ up to one on the interval used, since the square root starts at most $d\le a$ and decreases. For $1/\sqrt2\le c<1$ we have $c^2(1+c)>2(1-c)$, so multiplying the lower bound by $c$ gives strictly more than one. This proves Theorem~\ref{round}.
+
+\begin{thebibliography}{1}
+\bibitem{arcs} M. Gezek, R. Mathon and V. D. Tonchev,
+\emph{Maximal arcs, codes, and new links between projective planes},
+\arx{2001.11431}. See the introduction for the design and dual arc constructions.
+\end{thebibliography}
+\end{document}

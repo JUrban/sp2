@@ -59,3 +59,5 @@ $$
 by testing the sum against that direction and charging the largest deficit for each neighbor. These tests are heuristic in the script. It retains the *central* height $1/2$ for the smaller spherical moment matrices and uses finite searches in the charges. With both $0.4995$ and $0.497$ added to grid 6 (grid 5), none of the three variants shows a useful gain. One residual is about $10^{-3}$.
 
 These experiments counsel requiring stability under small changes of angles and radii before investing in a continuous proof. They leave open stronger tests, including additional consistency between different edges.
+
+[Mixed distances](mixed.md) compares two radii in the angular model and tests how far out a local count must reach.

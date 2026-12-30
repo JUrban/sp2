@@ -1,6 +1,6 @@
 # An unrestricted upper bound using five short-distance counts
 
-[Proof of the transfer](criterion.md) · [Underlying inequality](../../solo16/universal/criterion.md) · [Previous bound](../flat/README.md) · [Individual spheres](../angular/soft/shell/README.md) · [Mixed radii](../angular/soft/grouped/README.md)
+[Seven-page draft](tier.pdf) · [LaTeX](tier.tex) · [Proof of the transfer](criterion.md) · [Underlying inequality](../../solo16/universal/criterion.md) · [Previous bound](../flat/README.md) · [Individual spheres](../angular/soft/shell/README.md) · [Mixed radii](../angular/soft/grouped/README.md)
 
 **For every packing of equal balls in $\mathbb R^{16}$ the upper ball density is at most**
 
@@ -9,7 +9,7 @@ $$
  < 0.022423511124468.
 $$
 
-At minimum distance two, any finite set of centers can be assigned disjoint
+At minimum distance two, all centers can be assigned disjoint
 measurable regions within distance $\sqrt 3$ of their respective centers
 of volume greater than **10.4948018754402** each. The two results use
 different radial certificates with the same local constraints. These
@@ -104,6 +104,14 @@ python -B ../overlap/bundle.py /tmp/d16-tier.zip tier
 ~~~
 
 ## Optional numerical work
+
+[profile.py](profile.py) compares the sampled multipliers before and after the
+five prices. The [output](profile.log) identifies the first two new masses
+at squared distances 4.002000000010 and 4.010000000010, just beyond
+two cutoffs. The mass at the exact contact remains about 7031 and
+would still violate the separate kissing bound of 6999. To reproduce
+the table use `python -IB profile.py`. These sampled data enter
+only the diagnostic in the paper.
 
 [fit.npz](fit.npz) contains the final sampled problem.
 [repeat.sh](repeat.sh) rebuilds the optimizer with [this patch](fit.patch).

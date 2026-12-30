@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Five short-distance counts in a general sphere packing bound},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FIVE SHORT-DISTANCE COUNTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\nr}{65535}
+\newcommand{\work}[2]{\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/#1}{#2}}
+\newcommand{\local}[2]{\work{general16/#1}{#2}}
+\newcommand{\here}[1]{\local{tier/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\sym}{\mathfrak S}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\begin{document}
+\noindent{\sffamily\bfseries\color{leaf}AN UNRESTRICTED BOUND\quad / \quad RESEARCH DRAFT}
+\par\vspace{7pt}
+\noindent{\LARGE\bfseries\color{ink}Five short-distance counts in a general\\[3pt]
+sphere packing bound\par}
+\vspace{6pt}
+\noindent{\large From bounds on spherical codes to a certificate for every packing\par}
+\vspace{9pt}
+
+We pack unit balls in $\R^{16}$, with centers at distances at least two.
+Write $\Delta$ for the upper density in large balls, allowing the balls
+of observation to move. The factor converting number density to ball
+density is $\kappa=\pi^8/8!$. We prove a small improvement to the
+unrestricted upper bound in this project and a finite volume estimate.
+The calculations use integer certificates. They await independent review.
+
+\begin{theorem}\label{main}
+Every such packing satisfies
+\[
+  \Delta\le
+  \frac{2314526289602501488366702349}{103218727734258885385446485025}
+    <0.022423511124468.
+\]
+Also, each center can be assigned a measurable region within distance
+$\sqrt 3$ of it, disjoint from all other assigned regions, of volume
+greater than $10.4948018754402$.
+\end{theorem}
+
+The target is $\kappa/16=0.0147081644\ldots$ and 16 units of volume
+per center. The new density bound is about $1.52456$ times the target.
+It improves the previous \local{flat/README.md}{two-sided trace bound}
+by about $0.0216\%$. The proof makes no assumption on a contact
+graph, a grid or a lattice. It falls well short of optimality.
+
+\medskip
+\noindent\textbf{Why count several intervals?}
+The old sampled problem placed about 7259 neighbors exactly at two.
+Even the \local{angular/record/kiss.pdf}{6999 kissing bound} excludes
+that configuration. But a separate inequality on exact contacts
+would allow the mass to move to distances arbitrarily close to two.
+We use positive widths and also bound mixtures at different radii.
+The effect is visible in the multipliers of the sampled problem.
+Almost the entire excess returns just to the right of the cutoffs.
+
+\medskip
+The proof below describes the transfer, all normalizations, the
+two radial comparisons and the finite allocation. It uses the linked
+angular and local inequalities as inputs. The last section gives
+the computational checks and distinguishes them from the search.
+
+\medskip
+\begin{center}\small\sffamily
+\setlength{\unitlength}{1pt}
+\begin{picture}(360,126)(-37,-24)
+\color{ink}
+\put(0,98){\makebox(302,0)[l]{\textbf{Cumulative sample mass}}}
+\put(197,98){\color{ink!55}\makebox(54,0)[l]{Previous}}
+\put(266,98){\color{leaf}\makebox(38,0)[l]{New}}
+\linethickness{0.25pt}
+\put(0,0){\line(1,0){300}}\put(0,0){\line(0,1){86}}
+\multiput(0,0)(60,0){6}{\line(0,-1){3}}
+\put(0,-11){\makebox(0,0){4}}
+\put(60,-11){\makebox(0,0){4.005}}
+\put(120,-11){\makebox(0,0){4.010}}
+\put(180,-11){\makebox(0,0){4.015}}
+\put(240,-11){\makebox(0,0){4.020}}
+\put(300,-11){\makebox(0,0){4.025}}
+\put(-6,8){\makebox(0,0)[r]{7031}}
+\put(-6,40){\makebox(0,0)[r]{7161}}
+\put(-6,65){\makebox(0,0)[r]{7259}}
+\put(-6,79){\makebox(0,0)[r]{7314}}
+\color{ink!16}
+\put(0,8){\line(1,0){300}}\put(0,40){\line(1,0){300}}
+\put(0,65){\line(1,0){300}}\put(0,79){\line(1,0){300}}
+\color{ink!55}\linethickness{1.7pt}
+\put(178,98){\line(1,0){14}}
+\put(0,65){\line(1,0){90}}\put(90,65){\line(0,1){13}}
+\put(90,78){\line(1,0){210}}
+\color{leaf}
+\put(247,98){\line(1,0){14}}
+\put(0,8){\line(1,0){24}}\put(24,8){\line(0,1){32}}
+\put(24,40){\line(1,0){96}}\put(120,40){\line(0,1){15}}
+\put(120,55){\line(1,0){109}}\put(229,55){\line(0,1){7}}
+\put(229,62){\line(1,0){59}}\put(288,62){\line(0,1){17}}
+\put(288,79){\line(1,0){12}}
+\end{picture}
+\par\footnotesize Squared distance from a center. Rounded numerical multipliers, used only for diagnosis.
+\end{center}
+\newpage
+\section{Five inequalities at a single center}
+
+For a center $p$ use the parameter $r_{pq}=|p-q|^2/4$.
+Set $M=(7031,7161,7670,7220,7244)$. Let $b_1,b_2,b_3$ be the
+indicators of $1\le r\le 1+w/4000$ with $w=2,10,40$, respectively.
+For four more intervals set
+\[
+ a_j=(16384/z_j)^2,\qquad z=(16370,16357,16345,16335).
+\]
+Use the intervals $[1,a_1],(a_1,a_2],(a_2,a_3],(a_3,a_4]$. The
+remaining two functions take the following values and vanish outside
+these intervals.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$j$ & $z_j$ & $4a_j$ (approx.) & $b_4$ & $b_5$\\
+\midrule
+1 & 16370 & 4.006845 & 1 & 1\\
+2 & 16357 & 4.013216 & .985 & .985\\
+3 & 16345 & 4.019111 & .971 & .971\\
+4 & 16335 & 4.024034 & 0 & .958\\
+\bottomrule
+\end{tabular}
+\end{center}
+All terminating decimals used as weights are exact.
+
+\begin{lemma}\label{local}
+For every center $p$,
+$\sum_{q\ne p} b_i(r_{pq})\le M_i$ for $1\le i\le5$.
+This holds also for any finite configuration at mutual distances
+at least two.
+\end{lemma}
+\begin{proof}
+Suppose two neighbors have distances $u,v$ from $p$. Their
+directions have cosine at most
+\[
+     \frac{u^2+v^2-4}{2uv}.
+\]
+It is increasing in each argument in the range we use. Indeed, the
+sign of the derivative in $u$ is that of $u^2-v^2+4$, which is positive
+for $4\le u^2,v^2\le4.04$. Thus one can round each radius up to the
+top of its own interval without violating separation.
+
+For the first three counts use one common sphere of squared radius
+$4+w/1000$. The three maximum cosines are $1001/2001$, $201/401$ and
+$51/101$. The \local{angular/soft/shell/proof.md}{single-sphere
+certificates} exclude sizes $7032$, $7162$ and $7671$ at these respective
+cosines. For the last two counts retain the label $j$ of each point
+and apply the \local{angular/soft/grouped/proof.md}{mixed-radius
+inequality}. Its angular constraints use the two upper radii associated
+with each pair. The sums of the indicated weights are strictly below
+7220 for the first three groups and 7244 for all four. This proves
+all five claims.
+\end{proof}
+\newpage
+\section{A transfer to a packing inequality}
+
+Here is the form of the local test that we use. Write
+$T=161/100$, $e=1/40$ and $N=\nr$. Suppose functions
+$D(r)$ and $V(r,s,d)$ are specified on short edges $1\le r<T$ and
+on triangles with two short legs $r,s$ and opposite squared distance
+parameter $d$. Take $V$ symmetric in its first two arguments.
+For each finite separated set $X$ suppose
+\begin{equation}\label{positive}
+ C_0\#X+\sum_{p\in X}\left(\sum_{q}D(r_{pq})+
+       \sum_{\{q,t\}}V(r_{pq},r_{pt},r_{qt})\right)\ge0.
+\end{equation}
+The sums here use the short neighbors of $p$ and their unordered
+distinct pairs. All local corrections are included in $C_0,D,V$.
+
+Let $\nu\ge0$ be a vector of five prices and put
+\[
+  C_\nu=C_0+\nu\cdot M,\qquad D_\nu(r)=D(r)-\nu\cdot b(r).
+\]
+By Lemma~\ref{local}, \eqref{positive} holds with these substitutions
+since the amount added at each site is nonnegative. Let $H$ be a
+radial function of $r$, including at zero. Assume
+\begin{align}
+ H(r)+D_\nu(r)&\le0 &&(1\le r<T), \label{diag}\\
+ H(d)&\le0 &&(d\ge T),\label{outer}\\
+ V(r,s,d)+V(s,d,r)+V(d,r,s)&\le0 &&(r,s,d<T),\label{triangle}\\
+ V(r,s,d)+2B(r,s,d)H(d)&\le0 &&(r,s<T,\ d\ge T).\label{long}
+\end{align}
+The triangle tests need only be imposed on feasible triangles.
+Here $B$ denotes a nonnegative allotment on each long edge, one
+per center having both short legs. We require their sum at that
+edge to be at most one. A radial cutoff in $V$ can be incorporated
+in $B$. The allotments used below vanish for $d\ge4+2e$.
+
+\begin{lemma}\label{energy}
+Under these conditions
+\[
+ \sum_{p,q\in X}H(r_{pq})\le(H(0)+C_\nu)\#X.
+\]
+\end{lemma}
+\begin{proof}
+Add the nonnegative expression \eqref{positive} with the two
+substitutions to the left side. Inequality \eqref{diag} handles
+short ordered pairs and \eqref{triangle} handles triangles with
+three short sides. Each remaining triangle with two short sides
+has a unique long edge. The two orientations of that edge contribute
+$2H(d)$. By \eqref{long}, the terms of $V$ on it sum to at most
+$-2H(d)\sum B\le-2H(d)$. Unused long pairs have nonpositive
+contribution. Only the stated constants remain.
+\end{proof}
+\newpage
+\section{Specialization and radial replacement}
+
+For $j\ge0$ let
+\[
+ B_j(s)=\sum_{i=0}^j \binom{j}{i}\frac{7!}{(7+i)!}(-s)^i,\qquad
+ P(s)=\sum_j z_j B_j(s),\quad Q(s)=\sum_j(-1)^j z_j B_j(s).
+\]
+Use the scale $10^{-22}$ for the integers $z_j$ in the input.
+Put $H(r)=N e^{-8r}P(16r)$ and $F(x)=H(|x|^2/4)$. With
+$t=\pi^2|\xi|^2$ the Fourier transform with phase $-2\pi i x\cdot\xi$ is
+\begin{equation}\label{fourier}
+ \widehat F(\xi)=N(\pi/2)^8 e^{-t/2}Q(t).
+\end{equation}
+Indeed the generating function for
+$\binom{7+j}{7}B_j(4|x|^2)e^{-2|x|^2}$ is
+\[
+  (1-u)^{-8}\exp\left(-2|x|^2(1+u)/(1-u)\right).
+\]
+The Gaussian transform replaces $u$ by $-u$ with the scale and
+Gaussian in \eqref{fourier}.
+
+\paragraph{Local input.}
+We take the \work{solo16/universal/criterion.md}{projected kernel
+criterion}, including its variable vector at the projection site,
+and the \local{diamond/README.md}{four-point overlap correction}.
+They give \eqref{positive} by the zonal addition theorem and the
+projection and overlap inequalities proved there. In their notation
+$C_0=g/2$ where $g$ is the first Gram entry, $V$ includes both leg
+weights, and the long-edge allowance uses the
+\local{flat/criterion.md}{two-sided trace estimate}. The long-edge
+function includes a factor supported where $r+s-2<e$.
+Thus $d\le(\sqrt r+\sqrt s)^2\le2(r+s)<4+2e$
+wherever the allowance is positive.
+The input \here{claim.json} uses exponent $h=1$, neck $.016$,
+overlap coefficient $1540156/10^{15}$ and 80 radial coefficients.
+The checks in Section~\ref{audit} verify the hypotheses for this input
+with the five prices. In particular only the short-edge diagonal
+test and the constant differ from the criterion without prices.
+
+\paragraph{Replacing the radial function.}
+Given this first $P$, take any new polynomial $P_*$ in the same basis
+with associated transform polynomial $Q_*$. It suffices that
+\begin{align*}
+ P_*(16r)&\le P(16r) &&(1\le r\le 81/20),\\
+ P_*(16r)&\le0 &&(r\ge81/20),\\
+ Q_*(t)&\ge0 &&(t\ge0),\qquad Q_*(0)>0.
+\end{align*}
+Since $81/20=4+2e$, these conditions preserve \eqref{diag}--\eqref{long}
+and give Fourier positivity. The short-edge steps require no special
+comparison between the new and old polynomials at their jumps.
+\newpage
+\section{Density and local volume}
+
+For either replacement let $F_*$ denote its physical function as in
+\eqref{fourier}. Define
+\begin{equation}\label{b}
+ b_*=\frac{256}{8!Q_*(0)}\big(P_*(0)+C_\nu/N\big),
+ \qquad
+ m_*=\frac{\kappa}{b_*}
+      =\frac{\widehat F_*(0)}{F_*(0)+C_\nu}.
+\end{equation}
+Both quantities are positive in the two applications.
+
+\paragraph{Upper density.}
+Set $f=F_*/\widehat F_*(0)$ and take the points $X$ of any packing in
+a ball $U$ of radius $R\ge1$. By Lemma~\ref{energy}, the energy of
+the point measure $\mu$ of $X$ with kernel $f$ is at most $\#X/m_*$.
+Apply positivity to $\mu-\lambda\mathbf1_U\,dx$ with
+$\lambda=\#X/\vol U$. The mixed energy of $\mu$ and $\mathbf1_U\,dx$
+is $\#X+O(R^{15})$ and the energy of the latter measure is
+$\vol U+O(R^{15})$. Indeed $\int f=1$. At depth $h$ the omitted mass
+is bounded in absolute value by the integral of $|f|$ outside radius
+$h$. This decreases rapidly, and each unit layer has volume and
+site count $O(R^{15})$ by separation. Since $\lambda$ is bounded,
+\[
+   \frac{\#X}{m_*}\ \ge\ \frac{(\#X)^2}{\vol U}+O(R^{15}).
+\]
+Passing to a positive upper density gives $\Delta\le b_*$. Boundary
+balls change the volume fraction by $O(1/R)$. For \here{z.json} the
+rational number $b_*$ is the one in Theorem~\ref{main}.
+
+\paragraph{Finite volume.}
+For \here{finite.json} the value of $b_*$ is
+\[
+ \frac{4629062080655340209837879668}{206437595188956089231725954425}
+ <0.022423541973633 .
+\]
+Use the 38 integers $a_j$ from the
+\local{volume/radius3.json}{finite multiplier} and form
+$E(s)=\sum a_jB_j(s)/\sum a_j$ and
+$D_0(s)=\sum(-1)^ja_jB_j(s)/\sum a_j$. Set
+\[
+ g(x)=(4/\pi)^8e^{-4|x|^2}D_0(8|x|^2),\qquad
+ \widehat g(\xi)=e^{-t/4} E(t/2).
+\]
+Here $\int g=1$. The last two polynomial checks give
+$D_0(s)\le0$ for $s\ge24$ and $E(t/2)^2\le Q_*(t)/Q_*(0)$ for
+$t\ge0$. Thus $g\le0$ outside radius $\sqrt3$, and
+$\widehat g^2\le\widehat f$.
+\newpage
+For any finite $X$ let $U=\bigcup_{x\in X}B_{\sqrt3}(x)$,
+$\mu=\sum_{x\in X}\delta_x$ and $S=g*\mu$. Then
+$\int_U S\ge\#X$ since $S$ is nonpositive off $U$.
+Plancherel, Fourier inversion and Lemma~\ref{energy} give
+\[
+ \int S^2=\int|\widehat\mu|^2\widehat g^2
+ \le\int|\widehat\mu|^2\widehat f
+ =\sum_{x,y\in X} f(x-y)\le\#X/m_* .
+\]
+Cauchy--Schwarz gives $\vol U\ge m_*\#X$, with no boundary correction.
+
+\paragraph{Simultaneous allocation.}
+Apply this to every subset. Partition the union according to the
+centers whose enlarged balls contain each point. For a finite set use a
+flow from a source to the centers, then to the parts of their balls and
+on to a sink. The three capacities are $m_*$, unlimited and the measure
+of the part, respectively. A finite cut keeping $k$ centers on the
+source side includes at least $k m_*$ of their parts and pays $m_*$
+for each remaining center. A flow assigning the required volume
+therefore exists. Each part can be divided measurably in the prescribed
+amounts.
+
+For an infinite packing use the parts defined by membership in the
+whole packing. Each center meets only finitely many parts by separation.
+For each finite demand set a flow still exists, by the same union
+inequalities. Exhaust the countable centers by finite sets and take
+a diagonal subsequence of the assigned amounts. The limits satisfy
+every constraint since there are finitely many neighbors of each
+center and of each part. This is the \local{volume/volume.pdf}{finite
+multiplier and allocation argument} with the new energy constant.
+It proves the second claim of Theorem~\ref{main}.
+
+\section{How the local problem changed}
+
+We record an observation from the \here{profile.py} diagnostic.
+The local optimization uses a finite list of radial constraints with
+nonnegative dual multipliers. Undoing the numerical row scaling
+gives masses at sampled values of $|p-q|^2$. They indicate where an
+additional geometric inequality may reduce the objective. The masses
+are numerical, and need not be realizable as pair counts in any packing.
+In particular, none of them enters the proof.
+\newpage
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Score & Previous fit & New fit & Limit\\
+\midrule
+Exact contacts &7258.71&7031.00&6999\\
+Through $4.002$&7258.73&7031.00&7031\\
+Through $4.010$&7312.15&7161.00&7161\\
+Through $4.040$&7312.15&7314.47&7670\\
+First three groups&7311.35&7220.00&7220\\
+All four groups&7311.35&7244.00&7244\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact contact row is for comparison. Only the other five rows
+have prices. Four limits are essentially saturated. The new fit places
+mass about 130 just beyond $4.002$, about 60 just beyond $4.010$, then
+about 25 and 69 just beyond the third and fourth group cutoffs.
+Thus a stronger bound on a single short interval can move mass to a
+nearby interval at very low cost. A useful next inequality should
+address the joint distribution across radii.
+
+\section{Certificate and verification}\label{audit}
+From the \local{tier/README.md}{proof directory}, run
+\code{bash verify.sh 8}. The argument sets the worker count. Four
+stages may also be run separately as described in the linked guide.
+\begin{itemize}
+\item \textbf{Angles.} Two expansions give the integer coefficient
+tables for three single spheres and twenty triples of groups.
+A shared integer subdivision routine checks the angular signs.
+The computations build on the
+\local{angular/record/README.md}{spherical certificate and its
+source credits}.
+\item \textbf{Constants.} Check the trace and long-edge parameters,
+rebuild the four-point table and check all five price terms.
+\item \textbf{Local test.} Both the interval implementation and a
+separate integer one verify the Gram conditions and the sign tests,
+giving $b_*<0.022423582872737$ before radial comparison. They split
+the short diagonal at every jump, checking each adjacent polynomial
+on the closed subinterval. This tests both one-sided values.
+\item \textbf{Radial replacement.} Rational polynomial subdivision and
+separate root enclosures check both replacements, the exact quotients
+and the multiplier. A rational lower bound on $\pi$ suffices for
+the displayed volume.
+\end{itemize}
+All five prices and both radial replacements are stored as integers in
+the same units as the Gram matrices. Verification does not use a solver.
+The implementations test the same mathematical criterion and have
+been run internally.
+\end{document}

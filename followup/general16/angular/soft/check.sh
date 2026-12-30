@@ -39,8 +39,20 @@ cd ../wedge
 for f in edge second; do
     verify_output "$f" "$f.py"
 done
-cd ../mean
-for f in test second match scale; do
+cd joint
+for t in x570 x573;do
+    bash run.sh "$t.txt" | diff -u "$t.log" -
+    printf 'Matched %s.log\n' "$t"
+done
+bash compare.sh | diff -u compare.log -
+echo "Matched compare.log"
+bash verify-unit.sh | diff -u unit.log -
+echo "Matched unit.log"
+bash verify-unit.sh extended | diff -u extended.log -
+echo "Matched extended.log"
+verify_output discount discount.py
+cd ../../mean
+for f in test second match scale joint prices; do
     verify_output "$f" "$f.py"
 done
 cd ../slopes

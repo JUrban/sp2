@@ -2,6 +2,8 @@
 
 ## Update
 
+[The ten-page paper](joint/links.pdf) gives the projection arguments, the averaged application and the instructions for verification. The bound of 533 extends to maximum product .3333335 and allows the two legs to stretch with the base. The [weighted version](joint/discount.md) counts several noncontact configurations at full weight.
+
 The [projection charges](joint/contacts.md) give at most **533 common contacts** for any pair. The [weighted version](joint/split.md) improves the square with width $3/5$ to **strictly below 573** and gives **strictly below 570** with width $2/5$. See the [transfer to an average](../mean/README.md).
 
 ## Claim

@@ -15,6 +15,8 @@ This holds for arbitrary mixtures of radii. By [the kernel comparison](../whole/
 
 ## Update with the stronger edge estimate
 
+See the [paper with the new constants](../wedge/joint/links.pdf), especially Section 6.
+
 The [wide edge inequality](../wedge/joint/split.md) now gives 573 in place of 576. Put $\lambda=8269$ and replace 8049 throughout the proof below by **8031**. The unchanged matrices, prices and three-point sign tests still work. Only the second test, the one-variable diagonal, depends on these three constants. Run `python -IB joint.py | diff -u joint.log -` to check the substitution by both [direct expansion](test.py) and [interpolation](second.py), with [log](joint.log). In particular
 $$
  \frac1{|P|}\sum_a\left[T_a+\frac{8031}{8269^2}(U_a-8269)^2\right]\le 8031 .

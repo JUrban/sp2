@@ -1,0 +1,613 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Determinants of perturbed coherent vectors},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad GENERAL BOUNDS}
+\fancyhead[R]{\small\sffamily\color{ink}COHERENT VECTORS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Determinants of perturbed coherent vectors}\\[6pt]
+{\large\color{ink} Two rates for dense arrays and tests at small movement scales}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Represent points in even real dimension by unit vectors in
+Gaussian Fock space. For arrays approaching uniform density in
+large balls we determine the leading negative logarithm of
+the Gram determinant after small independent movements. We allow
+polynomially shrinking movement radii and prove a limit for
+the mean logarithm, the logarithm of the mean and typical
+realizations. For Gaussian movements of fixed positive variance
+the logarithm of the mean has a different rate, computed by
+a scalar minimization. A uniform exponential estimate at any
+fixed positive bounded movement radius is equivalent to an
+upper bound on packing density. In dimension sixteen this gives
+tests for the conjectured sharp value, which remains open.
+\end{abstract}
+
+\section{Setup and results}
+
+On $\C^d=\R^{2d}$ use the standard Euclidean metric. For $a>0$
+write $k_a(x)$ for the unit vector with entries
+\[
+  e^{-\pi a|x|^2/2}\frac{(\sqrt{\pi a}\,x)^\gamma}{\sqrt{\gamma!}},
+      \qquad \gamma\in\Z_{\ge0}^d.
+\]
+Write $G_a(X)$ for the Gram matrix at $X=(x_i)_{i=1}^N$ and
+$D_a(X)$ for its determinant in $[0,1]$. This is invariant under
+simultaneous translation, since the entries
+\[
+ \exp\big(\pi a(x_i^*x_j-(|x_i|^2+|x_j|^2)/2)\big)
+\]
+change only by conjugation by a diagonal unitary. Interpolation
+by polynomials at distinct points shows the determinant is then
+positive. As in \cite[Section 2]{disp} the family resolves the
+identity with measure $a^d\,dx$.
+
+Let $V_i$ be independent and uniform in the Euclidean ball of
+radius $\eta$ about zero, write $V=(V_i)$, and set
+\[
+ M_{a,\eta}(X)=\E D_a(X+V),\qquad
+ A_{a,\eta}(X)=\E[-\log D_a(X+V)].
+\]
+Let $\rho$ be the supremal upper number density of sets of
+minimum distance two in $\R^{2d}$.
+\begin{theorem}\label{test}
+If $\rho\le a^d$, then for all finite two-separated $X$ and
+all $0<\eta\le2$,
+\begin{align}
+  -\log M_{a,\eta}(X)&\le N\left(C_2+\pi a\eta^2+
+             (C_2+16\pi a)\frac{\log(2/\eta)}{\log2}\right),
+                                                \label{explicit}\\
+  A_{a,\eta}(X)&\le C N\log(4N/\eta),             \label{mean}
+\end{align}
+where $\kappa=\pi^d/d!$, $C_2=1+\log(a^d\kappa 2^{2d})$,
+and $C$ depends only on $a,d$. Conversely, if $\rho>a^d$,
+there are arbitrarily large finite two-separated $X$ for
+which even the \emph{minimum} of $-\log D_a(X+V)$ over all
+$|V_i|\le2$ is at least $cN^{1+1/d}$ for a fixed $c>0$.
+\end{theorem}
+
+For dimension sixteen take $d=8$ and $a=1/\sqrt2$. Then a
+uniform upper bound on $A_{a,1/N}(X)/(N\log(2N))$ is equivalent
+to the conjectured bound on upper ball density
+$\pi^8/(16\cdot8!)$. One can also use \eqref{explicit} at a
+single radius or a positive lower bound of order $e^{-CN}$
+for the determinant after some choice of movements in a
+fixed ball of radius at most two.
+
+\subsection*{Arrays in large balls}
+
+Let $X=X_R$ be an array in the radius-$R$ ball about zero,
+with $R\to\infty$ along any sequence. Suppose
+\begin{equation}\label{limit}
+   \frac{N}{\kappa R^{2d}}\to b^d>0,\qquad
+   \frac1N\sum_{x\in X}\delta_{x/R}\longrightarrow
+              \frac{\mathbf 1_{B_1}}{\kappa}\,dx
+\end{equation}
+weakly. For one of the results we use also
+\begin{equation}\label{boxes}
+ \text{for each }c>b\text{ some fixed side }L>0\text{ gives }
+ \#(X\cap Q)\le c^d L^{2d}
+\end{equation}
+in every half-open cube $Q$ of the standard grid of side $L$
+for all sufficiently large $R$. These conditions apply to finite
+two-separated arrays approaching the maximal count per volume
+in large balls, with $b^d=\rho$. Indeed a side-$L$ cube can
+be repeated with periods $L+2$ on the axes, proving
+\eqref{boxes}. More generally the first limit in \eqref{limit}
+and \eqref{boxes} give the second limit. Test against a
+nonnegative continuous function on the normalized ball, take
+upper sums in the grid, and let $c\downarrow b$. The upper
+bound is the uniform integral, and testing also the complement
+in a constant gives equality.
+
+Define
+\[
+ L_N=\min_{\gamma_1,\ldots,\gamma_N\ \mathrm{distinct}}
+                  \sum_i|\gamma_i|_1,\qquad
+ u=\sqrt{a/b},\qquad
+ I(v)=\begin{cases}
+  v^2-1-\log v^2&0<v<1,\\
+  0&v\ge1 .
+ \end{cases}
+\]
+\begin{theorem}\label{rate}
+Assume \eqref{limit} and \eqref{boxes}. If $0<\eta\le2$ and
+$\log(2/\eta)=o(R^2)$, then
+\begin{equation}\label{typical}
+ \frac{-\log M_{a,\eta}(X)}{L_N}\to I(u),
+ \qquad \frac{-\log D_a(X+V)}{L_N}\to I(u)
+      \quad\text{in }L^1\text{ and in probability}.
+\end{equation}
+In particular $A_{a,\eta}(X)/L_N\to I(u)$.
+\end{theorem}
+
+\begin{theorem}\label{gauss}
+Assume \eqref{limit} alone. Take independent Gaussian movements
+$V_i$ of fixed variance $\sigma^2>0$ per real coordinate, and
+$Z=\E D_a(X+V)$. Put $\tau=2\pi a\sigma^2$. Then
+\begin{equation}\label{g}
+       \lim\frac{-\log Z}{L_N}
+        =\min_{v>0}\left\{I(v)+\frac{(v-u)^2}{\tau}\right\}.
+\end{equation}
+For $u\ge1$ use $v=u$. For $u<1$ the minimum occurs at
+$v=(u+\sqrt{u^2+4\tau(1+\tau)})/(2(1+\tau))$.
+If also \eqref{boxes} holds, the random loss
+$-(\log D_a(X+V))/L_N$ converges in $L^1$ to $I(u)$.
+\end{theorem}
+When $u<1$ the minimizer lies strictly between $u$ and one,
+so \eqref{g} is strictly below both $I(u)$ and $(1-u)^2/\tau$.
+
+\section{An elementary obstruction from degree}
+
+Write $S_Y=\sum_i |y_i|^2$. By expanding the squared norm
+of the exterior product in monomial coordinates,
+\begin{equation}\label{series}
+      e^{\pi a S_Y}D_a(Y)=\sum_{k\ge L_N} B_k(Y)a^k,\qquad B_k\ge0 .
+\end{equation}
+Each term before collecting by degree uses $N$ distinct monomials,
+and is a squared absolute determinant. Thus the log of the
+left side is convex in $\log a$ by H\"older. Also for $N\ge2$,
+\begin{equation}\label{ground}
+          -\log D_a(Y)\ge L_N I\left(\sqrt{\pi a S_Y/L_N}\right)
+\end{equation}
+with $I(0)=\infty$. Indeed when $\pi a S_Y<L_N$ and $S_Y>0$,
+compare each term to its value at $a'=L_N/(\pi S_Y)$,
+using $D_{a'}(Y)\le1$. If all points coincide the assertion
+is immediate.
+
+There are $\binom{K+d}{d}$ monomials of degree at most $K$
+and their total degree is $d\binom{K+d}{d+1}$. Filling by
+increasing degree therefore gives under \eqref{limit}
+\[
+       L_N\sim\frac{d}{d+1}(d!N)^{1/d}N\sim\pi b S_X
+             \sim\frac{d}{d+1}\pi b NR^2 .
+\]
+This and \eqref{ground} prove the converse in
+Theorem~\ref{test}, using arrays approaching the optimal density.
+They also give the lower bound in \eqref{typical}, uniformly
+in every allowed movement, since
+$|\sqrt{S_{X+V}}-\sqrt{S_X}|\le2\sqrt N$.
+\section{Lower estimates after bounded movements}
+
+Fix $a>0$. First suppose merely that there exist probability
+measures $\mu_i$ supported in balls of some fixed radius $B\ge2$
+about $x_i$ with sum bounded by $a^d\,dy$. Then
+\begin{equation}\label{B}
+          M_{a,B}(X)\ge e^{-C_BN},\qquad
+          C_B=1+\log(a^d\kappa B^{2d}).
+\end{equation}
+Indeed, use the entropy inequality \cite[Proposition 5]{disp}
+with these laws for the assignment. Their densities relative
+to the uniform ball laws are bounded by $a^d\kappa B^{2d}$,
+and the unfilled-volume term costs at most $N$. If $\rho\le a^d$
+and $X$ is two-separated, one can take $B=2$ by
+\cite[Lemma 6]{disp}. For \eqref{boxes}, at any scale $a=c>b$,
+one can use the uniform laws on the grid cubes, taking
+$B=\max(2,\sqrt{2d}L)$.
+
+Let $F(z)$ be the exterior product of the unnormalized monomial
+vectors at $x_i+z_i$, each multiplied by the entire scalar
+$\exp(-\pi a(|x_i|^2/2+x_i^* z_i))$. This is an entire
+Hilbert-space valued map of $dN$ complex variables by locally
+uniform convergence. Its squared norm is
+\begin{equation}\label{entire}
+        \|F(z)\|^2=e^{\pi a S_z}D_a(X+z)\le e^{\pi a S_z}.
+\end{equation}
+Write $F(z)=\sum_\alpha c_\alpha z^\alpha$. For $U_i$ independent
+uniform in the unit ball put
+\[
+  T(r)=\E\|F(rU)\|^2
+       =\sum_\alpha r^{2|\alpha|_1}\|c_\alpha\|^2\E|U^\alpha|^2 .
+\]
+This follows from independent angular integration in each
+complex coordinate. Thus $\log T$ is convex in $\log r$.
+Now $T(B)\ge e^{-C_BN}$ and $T(2B)\le e^{4\pi a B^2 N}$. Hence
+\[
+        \log T(\eta)\ge-C_BN-
+            (C_B+4\pi aB^2)N\frac{\log(B/\eta)}{\log2}.
+\]
+Since $M_{a,\eta}(X)\ge e^{-\pi a\eta^2N}T(\eta)$,
+this proves \eqref{explicit} at $B=2$.
+
+\begin{lemma}\label{log}
+Under the assignment assumption above,
+$A_{a,\eta}(X)\le C N\log(4N/\eta)$ for $0<\eta\le2$,
+where $C$ depends only on $d,a,B$.
+\end{lemma}
+\begin{proof}
+In the series for $T(B)$, terms of total degree above $K$
+contribute at most $4^{-K}T(2B)$. Taking $K$ to be a sufficiently
+large constant times $N$, rounded up, this tail is at most
+$e^{-C_BN}/2$. There are at most $2^{dN+K}$ monomials through
+degree $K$ by the binomial formula. Also $\E|U^\alpha|^2\le1$.
+It follows that there is some $\alpha$ with $k=|\alpha|_1\le K$
+and $\|c_\alpha\|\ge e^{-C'N}$ for a fixed $C'$.
+
+Project onto a unit vector in the direction of this coefficient.
+Write $f(z)$ for the scalar projection and $Q_k(z)$ for its
+homogeneous part of degree $k$. We use
+\begin{equation}\label{mahler}
+     \E\log|Q_k(\eta U)|\ge
+          \log\|c_\alpha\| +k\log\eta
+          -dk/2-k\log(k+1).
+\end{equation}
+For a polynomial of degree at most $k$ on a circle of radius
+$r>0$, the logarithmic mean of its absolute value is at least
+$\log(|b_j|r^j)-\log\binom{k}{j}$, where $b_j$ is its coefficient
+of degree $j$. This follows by factoring and taking the logarithmic
+mean of each factor, since the elementary symmetric sums are
+bounded by the corresponding binomial coefficients times the
+product of the larger moduli for each factor. Apply this one
+coordinate at a time, retaining the indicated exponent in
+$\alpha$. The total loss from the binomial coefficients is
+at most $\sum\alpha_j\log(k+1)$. For any complex coordinate
+of a uniform ball point, the probability of modulus at most
+$s\in[0,1]$ is $1-(1-s^2)^d\le ds^2$. Thus the mean logarithm
+of each modulus is at least $-d/2$. This gives \eqref{mahler}.
+The polynomial being extracted is nonzero at each step as a
+polynomial, and exceptional zeros in the other variables have
+measure zero. The iterated bounds are valid also with extended
+negative integrals since the logarithms are bounded above.
+
+For fixed $V=\eta U$ consider $g(w)=f(wV)$ on the unit disk.
+On that disk $\log|g|\le A=2\pi aN$ by \eqref{entire}.
+By Cauchy's estimate,
+\[
+      \max_{|w|=1/2}\log|g(w)|\ge\log|Q_k(V)|-k\log2.
+\]
+At a maximizing point use the subharmonic mean inequality with
+the Poisson kernel, which is at least $1/3$ there. Applied
+to the nonpositive function $\log|g|-A$ this gives
+\[
+       \int_0^{2\pi}\log|g(e^{it})|\frac{dt}{2\pi}
+            \ge 3\log|Q_k(V)|-3k\log2-2A .
+\]
+Average and use rotational invariance of $V$. Since
+$\log\|F(V)\|\ge\log|f(V)|$, equations \eqref{mahler}
+and \eqref{entire} give the lemma.
+\end{proof}
+This completes Theorem~\ref{test}.
+For later use the same proof gives a bound $C N\log(4N)$ on
+the mean logarithmic loss for independent Gaussian movements
+of fixed positive variance, allowing $C$ to depend on this
+variance. Keep the coefficient extracted using $T(B)$. In
+\eqref{mahler} use the Gaussian vector in place of $\eta U$,
+replacing $k\log\eta-dk/2$ by $k$ times the finite mean log
+modulus of one complex Gaussian coordinate. The angular laws
+are unchanged. Use $A=\pi a S_V/2$ on the disk, with expectation
+$O(N)$. The positive parts of all logarithms integrated here
+are integrable by the polynomial or exponential growth estimates.
+
+\section{The typical logarithm in a ball}
+
+\begin{proof}[Proof of Theorem~\ref{rate}]
+For the fixed movement law at each $R$, put
+\[
+    H_R(t)=\frac{1}{L_N}
+       \E\big[\pi e^t S_{X+V}+\log D_{e^t}(X+V)\big].
+\]
+This is convex by \eqref{series}. All terms are integrable
+at every fixed scale for finite $X$, by taking a sufficiently
+large common ball for an assignment in Lemma~\ref{log}.
+At $e^t=c>b$ the lemma and \eqref{boxes} give
+\[
+                  H_R(\log c)\ \longrightarrow\ c/b .
+\]
+Indeed $\log(4N/\eta)=o(R^2)$ and the movements are bounded.
+This proves the upper bound on the mean loss if $a>b$.
+
+If $a\le b$, for fixed $b<c<c'$ convexity gives
+\[
+ H_R(\log a)\ge H_R(\log c)-
+ \frac{\log(c/a)}{\log(c'/c)}
+          \big(H_R(\log c')-H_R(\log c)\big).
+\]
+Take the lower limit, then $c'\downarrow c$ and $c\downarrow b$.
+The resulting lower bound is $1-\log(b/a)$. Subtracting from
+$a/b$ gives the required upper bound $I(u)$ on the limiting
+mean loss. The deterministic one-sided bound from
+\eqref{ground} now gives $L^1$ convergence and hence convergence
+in probability. Jensen and the same deterministic bound give
+the assertion about the logarithm of the mean.
+\end{proof}
+\section{Unbounded Gaussian movements}
+
+\begin{lemma}\label{match}
+Under \eqref{limit}, for any fixed $a>0$ there are deterministic
+arrays $Y$ with
+\[
+  \sum_i|y_i-x_i|^2=o(L_N),\qquad
+       \limsup\frac{-\log D_a(Y)}{L_N}\le I(u).
+\]
+\end{lemma}
+\begin{proof}
+Fix $c>b$. Partition the normalized unit ball using a grid
+of cubes of fixed side $\delta$. Each relevant whole cube can
+accommodate the points in it at density $c^d$ in the original
+coordinates, once $R$ is large. Indeed there are finitely many
+cubes, all with null boundaries for the limiting measure,
+and even for boundary cubes the limiting count divided by
+$(R\delta)^{2d}$ is at most $b^d$. Use the uniform laws on
+the whole cubes. Taking $\delta\downarrow0$ sufficiently slowly
+gives assignments of total squared cost $o(L_N)$.
+Thus the expected determinant at scale $c$ after independent
+unit-variance Gaussian movements is at least $\exp(-o(L_N))$
+by \cite[inequality (4.1)]{disp}.
+
+There are therefore arrays $Y$ with total squared movement
+$o(L_N)$ and $-\log D_c(Y)=o(L_N)$. In detail, for any fixed
+$\eps>0$ the probability of movement cost above $\eps L_N$
+is at most $2^{dN}e^{-\eps L_N/4}$ by the Gaussian exponential
+moment. Since the determinant is at most one, the desired
+conclusion follows first at fixed $\eps$ and then diagonally.
+
+If $a>b$ take $c=a$. If $a\le b$, use the convexity argument
+of Section 4 on the deterministic arrays just chosen.
+At $c$ one has convergence to $c/b$ in the normalized convex
+function. At $c'>c$ the upper estimate $c'/b+o(1)$ from
+$D_{c'}\le1$ suffices for the secant bound. Thus for each fixed
+$c>b$ we can approach the corresponding lower tangent, and
+taking a diagonal sequence as $c\downarrow b$ yields the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gauss}]
+For the last assertion of the theorem repeat Section 4 with the
+Gaussian version of Lemma~\ref{log}. Indeed $\E S_V=O(N)$ gives
+$\pi a S_{X+V}/L_N\to a/b$ in $L^1$, so \eqref{ground} gives
+a lower bound approaching $I(u)$ in probability. The negative
+part of the loss minus $I(u)$ is bounded by $I(u)$ and thus
+tends to zero in mean. The secant argument gives the upper bound
+on the mean, proving $L^1$ convergence.
+
+For \eqref{g} let $u_R=\sqrt{\pi a S_X/L_N}$, which tends to $u$. For any
+movement $V$ put $v=\sqrt{\pi a S_{X+V}/L_N}$. Then
+$\pi a S_V\ge L_N(v-u_R)^2$. Retain a fraction $\eps\in(0,1)$
+of the Gaussian exponent for integration. By \eqref{ground},
+\[
+   Z\le \eps^{-dN}\exp\left[-L_N\inf_{v>0}
+           \left\{I(v)+(1-\eps)(v-u_R)^2/\tau\right\}\right].
+\]
+The infima converge first as $R\to\infty$ and then as
+$\eps\downarrow0$, by continuity and confinement of the minima
+to a compact subinterval of $(0,\infty)$. This proves one
+direction.
+
+For the other direction the holomorphic map of \eqref{entire}
+gives for \emph{every} array $Y$
+\begin{equation}\label{evaluate}
+       Z\ge (1+\tau)^{-dN}D_a(Y)
+             \exp(-\pi a S_{Y-X}/\tau).
+\end{equation}
+Indeed, with $p=\pi a(1+1/\tau)$ the quantity
+$(1+\tau)^{dN}Z$ is the squared norm of $F$ for normalized
+Gaussian measure $(p/\pi)^{dN}e^{-pS_z}\,dz$. Evaluation at
+$Y-X$ costs at most $e^{p S_{Y-X}}$ on squared norms by the
+orthogonal monomial expansion and Cauchy--Schwarz. Substitute
+\eqref{entire}.
+
+Fix $v>0$ and apply Lemma~\ref{match} to the dilated array
+$(v/u)X$ with the corresponding dilated ball. Its value of
+$\sqrt{a/b}$ is now $v$. Thus we can take $Y$ with loss at
+most $(I(v)+o(1))L_N$ and
+$\pi a S_{Y-X}/L_N\to(v-u)^2$. Substitute in \eqref{evaluate}
+and minimize. Differentiation gives the stated optimizer.
+\end{proof}
+\subsection*{Examples}
+
+In dimension sixteen let $X$ consist of the points of $2\Z^{16}$
+in the radius-$R$ ball. Then $b=1/4$. Set $a=1/16$ and take
+$\tau=1$, so $u=1/2$. The loss divided by $L_N$ tends in
+probability and mean to $\log4-3/4\simeq0.63629$. In contrast,
+the negative logarithm of the expected determinant divided by
+$L_N$ tends to $I(v)+(v-1/2)^2\simeq0.16987$ at
+$v=(1+\sqrt{33})/8$. The parameter $a$ here puts the example
+above the tested density. The example makes no claim of
+an improvement on Barnes--Wall.
+
+The extra condition for the typical determinant matters. For
+instance, choose $m$ locations approaching uniform distribution
+in the normalized ball, then repeat each $k$ times, with
+$N=mk$ and $R$ chosen using the first relation of \eqref{limit}.
+Take $m\to\infty$ and $k=\lceil e^{m^2}\rceil$. Hadamard's
+inequality for diagonal blocks bounds the determinant above
+by the product of those for the $m$ clusters. For bounded
+movements each cluster loses at least
+$c k^{1+1/d}\log k$ by translation and \eqref{ground}.
+The same holds with probability tending to one simultaneously
+in all clusters under fixed Gaussian movements, since the total
+squared movement in each is $O(k)$ with exponentially small
+exceptional probability. Thus the loss divided by $L_N$ tends
+to infinity in probability even though \eqref{g} is finite.
+The repeated points can equally be made distinct by bounded
+perturbations inside the ball.
+
+\section{A finite improvement for Gaussian movements}
+
+The coherent vectors allow a smaller transport coefficient
+than the general kernel estimate in \cite{disp}. Retain
+$\tau=2\pi a\sigma^2$ and let $\psi(r)=1+(1/r-1)\log(1-r)$
+for $0<r<1$, with $\psi(1)=1$.
+
+\begin{prop}\label{thermal}
+Suppose $\mu_i$ are probability laws with total density
+bounded by $r a^d$ for $0<r\le1$. Then
+\begin{equation}\label{better}
+ -\log Z\le N\psi(r)
+       +\pi a\log(1+1/\tau)\sum_i\int |x_i-y|^2\,d\mu_i(y).
+\end{equation}
+The coefficient of total squared displacement is best possible
+in this inequality on arbitrary arrays, even if an additional
+error $O(N)$ is permitted.
+\end{prop}
+
+We first recall the trace inequality we need. For positive
+trace-one operators $A,B$ with zero kernel and a positive
+bounded operator $C$ bounded away from zero,
+\begin{equation}\label{relative}
+ \log\tr(CA)\ge \tr(B\log C)-\tr(B(\log B-\log A)).
+\end{equation}
+We use it when the two traces involving $\log A,\log B$
+are finite, interpreting them spectrally. This is the comparison
+of measured with quantum relative entropy. See \cite{bft}
+for background. We give details to cover infinite dimension.
+
+Take $C$ first with finite spectrum, spectral projections $P_i$
+and eigenvalues $c_i$. Put $p_i=\tr(P_iB)$, $q_i=\tr(P_iA)$.
+It suffices by scalar Jensen applied to $\sum_i p_i c_i q_i/p_i$
+to show
+\[
+  \sum_i p_i\log(q_i/p_i)
+   \ge\sum_{j,k} b_k|u_j^*v_k|^2\log(a_j/b_k)
+\]
+where $A,B$ have eigenpairs $(a_j,u_j),(b_k,v_k)$.
+For $s>0$ one has
+\[
+   \sum_i\frac{p_i^2}{q_i+sp_i}\le
+            \sum_{j,k}\frac{b_k^2 |u_j^*v_k|^2}{a_j+sb_k}.
+\]
+Indeed, put $T=\sum_i[p_i/(q_i+sp_i)]P_i$. The left side is
+both $\tr(BT)$ and $\tr((A+sB)T^2)$. Expand the first trace
+in the two bases and use Cauchy--Schwarz with weights $a_j+sb_k$
+on $|u_j^*Tv_k|^2$. Integrate the displayed comparison after
+subtracting both sides from $1/(1+s)$, using
+$\log t=\int_0^\infty((1+s)^{-1}-(t+s)^{-1})\,ds$.
+Each individual absolute integral equals $|\log t|$ and
+the stated trace assumptions give summability. This proves
+\eqref{relative} first for finite spectrum, and operator norm
+approximation gives the general case.
+
+For a Gaussian vector $V$ of variance $\sigma^2$ per real
+coordinate, put $A_x=\E\, k_a(x+V) k_a(x+V)^*$. At zero the
+operator is diagonal in the monomial basis by angular integration,
+with entries
+\[
+      (1+\tau)^{-d}\left(\frac{\tau}{1+\tau}\right)^{|\gamma|_1}.
+\]
+At $x$ use the translated basis. Indeed the change of Gram
+entries under translation provides a unitary carrying the
+coherent vectors to their translates up to phases, since they
+span densely. Denote by $M_x$ the degree operator in that
+basis. Then
+\[
+ \ip{k_a(y)}{M_x k_a(y)}=\pi a|y-x|^2,\qquad
+ \tr(A_y M_x)=d\tau+\pi a|y-x|^2 .
+\]
+The first follows by summing the exponential series, the second
+by averaging. Hence
+\begin{equation}\label{shift}
+       \tr(A_y(\log A_y-\log A_x))
+           =\pi a\log(1+1/\tau)|y-x|^2 .
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{thermal}]
+In the capacity proof \cite[Lemma 4 and Proposition 5]{disp},
+put $C=(I+\sum_i t_i A_{x_i})^{-1}$ and $P=\det C^{-1}$.
+Let $c_j$ be the eigenvalues of $C$ in an orthonormal basis
+$e_j$, and put $v_j=\sum_i\int\ip{e_j}{A_y e_j}\,d\mu_i(y)$.
+Then $\sum v_j=N$ and $0\le v_j\le r$, since
+$\int A_y a^d\,dy=I$. As in that proof, using
+$-\log s_i\ge1-s_i$ at $s_i=t_i\tr(CA_{x_i})$,
+\[
+  \log(P/\textstyle\prod t_i)
+    \ge N+\sum_j[-\log c_j-(1-c_j)]
+           +\sum_i\log\tr(CA_{x_i}).
+\]
+Apply \eqref{relative} with $A=A_{x_i}$ and $B=A_y$ in the
+last sum and integrate against $\mu_i$. Apart from the costs
+in \eqref{shift}, the sum over $j$ is now
+\[
+ \sum_j[-(1-v_j)\log c_j-(1-c_j)]
+       \ge-\sum_j H(v_j)\ge-N\psi(r)
+\]
+with $H(v)=v+(1-v)\log(1-v)$. The coefficient estimate
+$Z\ge e^{-N}\inf P/\prod t_i$ gives \eqref{better}.
+
+For sharpness let all $N$ points coincide at zero. Use identical
+uniform assignment laws on the ball of volume $N/a^d$ and $r=1$.
+Their total squared movement times $\pi a$ is asymptotic to $L_N$.
+On the other hand
+\[
+ Z=N!\sum_{\substack{S\text{ set of }N\\\text{multi-indices}}}
+         (1+\tau)^{-dN}\exp\left(-q\sum_{\gamma\in S}|\gamma|_1\right),
+ \qquad q=\log(1+1/\tau),
+\]
+by the repeated coefficient formula of \cite{disp}.
+One term attains degree $L_N$. For any $0<\eps<q$ the sum of
+exponentials is bounded above by
+$e^{-(q-\eps)L_N}(\sum_\gamma e^{-\eps|\gamma|_1})^N$.
+As $\log(N!)=o(L_N)$, it follows that $-\log Z/L_N\to q$.
+This example tests the coefficient for arbitrary arrays. It
+does not show sharpness for separated points.
+\end{proof}
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{disp}\emph{Packing density from independent Gaussian
+displacements}, \code{displacements.pdf}.
+\bibitem{bft} M. Berta, O. Fawzi and M. Tomamichel,
+\href{https://arxiv.org/abs/1512.02615}{On variational
+expressions for quantum relative entropies}.
+\end{thebibliography}
+\end{document}

@@ -57,6 +57,25 @@ known lower bound. No claim about lattice optimality is needed.
   compactness, and maximizing the number of points in a ball.
   The displacement theorem does not use any determinant argument.
 
+## How much movement is needed for coherent vectors?
+
+**[Seven-page proof](fock.pdf) · [LaTeX](fock.tex)**
+
+* In even real dimensions Theorem 1 permits independent movements of
+  size $1/N$ or even $N^{-100}$. A uniform $O(N\log N)$ bound on the
+  mean negative logarithm of the Gram determinant is equivalent to the
+  packing bound. In dimension sixteen take $a=1/\sqrt2$.
+* For arrays filling out large balls, Theorems 2 and 3 give the exact
+  leading loss. Bounded movements give the same leading term for the mean
+  of the logarithm and the logarithm of the mean. Unbounded Gaussian
+  movements give two distinct rates above the tested density. The last
+  example on page six explains why one of the assertions needs additional
+  local control.
+* Proposition 6 improves the coefficient of squared transport cost in the
+  entropy argument for Gaussian movements. It is optimal for general
+  arrays, with coincident points as witnesses. Whether separation permits
+  an improvement remains open.
+
 ## Research trail
 
 [Initial question](plan.md) · [Transport comparison](transport.md) ·

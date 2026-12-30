@@ -2,12 +2,12 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 09:15 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 09:39 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
-**Main experiment.** How small can the [averaged contact cost](angular/soft/README.md) be made? The reader suggested an annular analogue of the 6999 bound. The previous numerical fit fails even at the exact contact. The proposed sharp pointwise inequality fails on an explicit star. Test triangle redistribution and try to adapt the angular certificate to variable radii. Defer new grid and recognition work.
+**Main experiment.** How small can the [averaged contact cost](angular/soft/README.md) be made? The reader suggested an annular analogue of the 6999 bound. The previous numerical fit fails even at the exact contact. The proposed sharp pointwise inequality fails on an explicit star. [Triangle redistribution](angular/soft/flux/README.md) works through the outer part of the annulus. Try to push it down to squared radius four and to adapt the 6999 certificate to variable radii. Defer new grid and recognition work.
 
 
 **Can we charge for failing local closure?** The [local lattice result](forces/heat/README.md) handles near fits to arbitrary lattice subsets through squared distance 15.7. In particular every small truncated cell of a hypothetical denser packing needs either a local lattice fit or compensation. Can one count the failures geometrically or by averaging? The midpoint identity on four-step walks is useful but vanishes only on lattice components. Any universal measure of loss must still allow the nonlattice equality examples.

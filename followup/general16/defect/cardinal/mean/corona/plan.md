@@ -1,0 +1,7 @@
+# Testing the positive weight on a finite shell configuration
+
+December 30, 00:01 UTC. The [288-point moment theorem](../../../../angular/bases/README.md) arose from this test. For a packing $P$ of separation two put $W_a(x)=\sum_{p\in P} U_a(x-p)$ for the [positive smoothing](../README.md). The trial of the strongest local condition, $W_a\le1$ everywhere, exceeds 1.17 at $a_*$ on the 288 points alone. This is measured at their centroid, which is not a packing center. It does not answer the more flexible autocorrelation problem at the centers.
+
+One can add at least 588192 other sites. Start with the even lattice consisting of the integer words whose parities have even weight and zero XOR of the coordinate labels, and its translate by the half-ones vector. Its minimum is two. On its first shell pull the 288 directions inwards to squared radius $8/3$. Expand the remaining 4032 sites so as to clear the first 288. Do the same at squared radius six. Leave the 522720 points at squared radius eight in place. Stop here. Higher unchanged shells would cause collisions, especially in the directions of the expanded points.
+
+That patch appears to push the threshold down to $a=0.6$. A bound at any parameter would imply the same for all smaller parameters by convolution with a positive probability kernel. Check the threshold for the 288 points more precisely and get rigorous values for both examples. See if extra shells are necessary to connect to other approaches before trying to improve this parameter.

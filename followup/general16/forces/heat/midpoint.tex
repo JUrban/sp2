@@ -1,0 +1,329 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two steps to additive closure},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad GENERAL BOUNDS}
+\fancyhead[R]{\small\sffamily\color{ink}MIDPOINTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Two steps to additive closure}\\[6pt]
+{\large\color{ink} A midpoint condition on weighted graphs in Euclidean space}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Let the vertices of a connected graph be separated points in Euclidean
+space, the edge lengths bounded and the edge weights positive, bounded
+and symmetric. Suppose for each pair of endpoints of a two-step path the
+weighted mean of the possible intermediate sites equals the midpoint.
+Include paths returning to their start. Then the vertices form a translate
+of a lattice in their affine span, and the weighted graph is translation
+invariant on it. We give a local approximation result by compactness, and
+an identity on four-step walks measuring the failure of the condition.
+\end{abstract}
+
+\section{The midpoint condition}
+
+Let $X\subset\R^n$ be uniformly separated. Let $P=(p_{xy})$ be
+a real symmetric matrix on $X$ with uniformly bounded nonnegative
+entries, vanishing if $|x-y|>r$ for some finite $r$.
+Connect different points when $p_{xy}>0$. Diagonal entries
+are allowed. For every $x,y$ put
+\[
+  c_{xy}=\sum_z p_{xz}p_{zy},\qquad
+  d_{xy}=\sum_z p_{xz}p_{zy}(x+y-2z).
+\]
+There are uniformly boundedly many terms by separation. The
+condition on the mean of the intermediate sites is $d_{xy}=0$
+whenever $c_{xy}>0$. This interpretation uses product weights.
+For a row-stochastic $P$ it says
+$\mathbb E[X_1\mid X_0=x,X_2=y]=(x+y)/2$ for the walk with
+transition matrix $P$.
+
+\begin{theorem}\label{closure}
+The following are equivalent.
+\begin{enumerate}
+\item All $d_{xy}$ vanish, including $d_{xx}$.
+\item In every connected component there is a discrete additive
+subgroup $\Lambda\subset\R^n$ and a site $b$ such that the component
+is $b+\Lambda$ and $p_{xy}$ on it depends only on $y-x$.
+\end{enumerate}
+\end{theorem}
+
+A discrete subgroup is a lattice in its linear span. The zero
+subgroup is allowed. No rank, period, number of edge lengths, or
+common degree is prescribed. For example, take any two-separated set
+and draw an edge for every distance from two through a fixed cutoff.
+With unit weights the test uses only the ordinary centroids of the
+common neighbors. The test at $x=x$ means the mean neighbor position
+is $x$ when it has neighbors.
+\section{Proof by varying the phases}
+
+We use two elementary facts about bounded operators. Write
+$[A,B]=AB-BA$.
+
+\begin{lemma}
+If $A$ is self-adjoint and $[A,B]$ commutes with $A$, then
+$[A,B]=0$.
+\end{lemma}
+\begin{proof}
+The derivative of $e^{itA}Be^{-itA}$ is the constant $i[A,B]$.
+The norm of the conjugate is constant for $t\in\R$.
+\end{proof}
+
+\begin{lemma}\label{curve}
+Suppose $A(t)$ is an entire operator-valued power series,
+self-adjoint on the real axis, and $[A(t),A'(t)]=0$ there.
+All its values on the real axis commute with one another.
+\end{lemma}
+\begin{proof}
+Induct on $k$ to get $[A,A^{(k)}]=0$ on the real axis.
+Differentiating gives
+\[
+           [A,A^{(k+1)}]=-[A',A^{(k)}].
+\]
+The right side commutes with $A$ by the induction hypothesis
+and the given identity. The previous lemma gives the next step.
+Taylor expansion about each real parameter finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{closure}]
+In a lattice component with the stated weights the reflection
+$z\mapsto x+y-z$ pairs terms of opposite sign. For the converse
+act on $\ell^2(X)$ and let
+\[
+              P(\xi)_{xy}=e^{i\xi\cdot(y-x)}p_{xy}.
+\]
+The matrix is bounded by the uniform absolute row and column
+sums. Along any real line $\xi=a+t u$ it has an entire
+operator-norm Taylor expansion by the uniform bound on step lengths,
+and is self-adjoint for real $t$. Entrywise,
+\[
+ [P(a+tu),\tfrac{d}{dt}P(a+tu)]_{xy}
+   =i e^{i(a+tu)\cdot(y-x)}u\cdot d_{xy}.
+\]
+By Lemma~\ref{curve}, all $P(\xi)$ commute, since every two
+frequencies lie on a common line.
+
+Let $T_v$ be the matrix retaining only the entries with $y-x=v$.
+Every two such matrices commute. Indeed the $xy$ entry of
+$[P(\xi),P(\eta)]$ is a finite sum of exponentials in
+$(\xi,\eta)$, with coefficient $[T_v,T_w]_{xy}$ at $(v,w)$.
+The exponentials at distinct frequencies are independent, as one
+can see by averaging against a single conjugate exponential on
+growing cubes. No discreteness of the set of step vectors is needed.
+
+Now $T_v T_{-v}=T_vT_v^*$ is diagonal, with entries
+$p_{x,x+v}^2$ interpreted as zero when the destination is missing.
+This diagonal commutes with every $T_w$, hence is constant along
+every edge. By positivity, within each component a step occurring
+somewhere occurs everywhere with the same weight. Starting from a
+single vertex one can now take all sums of such steps and their
+negatives. Conversely every vertex of the component is reached by a
+finite path. The resulting subgroup is discrete by separation.
+\end{proof}
+\section{A numerical defect depending on four steps}
+
+Take a finite graph or an infinite periodic graph and weights
+with a common full-rank period lattice. In the latter case take $x$
+in one set of period representatives in all sums below, and sum
+all other vertices on the infinite cover. Let $W$ denote the
+total weight of closed four-step walks, the weight of a walk
+being the product along its edges. Then
+\begin{equation}\label{four}
+ \boxed{\quad
+   \sum_{x,y}|d_{xy}|^2+3\sum_{x,y}|x-y|^2 c_{xy}^2
+     =4\sum_{x,z}|x-z|^2 p_{xz}(P^3)_{zx} .
+       \quad}
+\end{equation}
+In particular when all steps have length two the right side is
+$16W=16\sum c_{xy}^2$. If $W>0$, the mean squared diagonal of
+a random closed four-step walk is at most $16/3$. Equality
+characterizes the components in Theorem~\ref{closure}.
+
+To see \eqref{four}, sum over walks $(x,z,y,w,x)$ with the indicated
+weights. The contribution for $|d_{xy}|^2$ uses the scalar product
+\[
+  (x+y-2z)\cdot(x+y-2w)=|x+y-z-w|^2-|z-w|^2.
+\]
+The first term on the right is the sum of the four squared sides
+minus the sum of both squared diagonals. The two diagonals have
+equal sums, and all four sides have equal sums, by cyclic symmetry.
+For a period sum one translates the reordered walk to start in
+the representative set. This proves \eqref{four}.
+\section{An approximation result}
+
+Write $B_L(x)$ for the closed ball of radius $L$ about $x$. We
+continue to use a matrix on a set with separation at least two.
+
+\begin{prop}\label{approx}
+Fix $n$, $r\ge s>0$, $0<a\le b<\infty$, a finite $L>0$
+and a tolerance $\eta>0$. Suppose all nonzero entries of $P$
+belong to $[a,b]$, all steps have length at most $r$ and every
+pair of distinct sites at distance less than $s$ is joined.
+There are finite $M$ and $\delta>0$ depending only on the fixed
+parameters with the following property. At a given site $o$ require
+\begin{equation}\label{small}
+       |d_{xy}|\le\delta\qquad (x,y\in X\cap B_M(o)).
+\end{equation}
+Then the sites in $B_L(o)$ reachable from $o$ by paths inside
+$B_L(o)$ lie within $\eta$ of $o+\Lambda$, for one discrete
+subgroup $\Lambda$ of minimum distance at least two. This includes
+all sites at distance strictly below $s$ in the ball.
+
+If $n\ge2$, $s\ge4$, and the closed radius-two balls about $X$
+cover space, the conclusion holds for \emph{all} sites in
+$B_L(o)$ and $\Lambda$ can be taken to have full rank.
+\end{prop}
+\begin{proof}
+Otherwise take $M\to\infty$, $\delta\downarrow0$, translating
+$o$ to zero. Pass to a locally convergent subsequence of rooted
+packings with weights. This uses separation, bounded edge lengths
+and compactness of $\{0\}\cup[a,b]$. For any fixed bounded
+window, carry out the matching of approximating and limiting
+vertices in a slightly larger ball with no limiting site on its
+boundary, and take a diagonal sequence. Every two-step sum for
+limiting endpoints is the limit of the corresponding sums, since
+only a bounded neighborhood is involved. Theorem~\ref{closure}
+therefore applies. The sites and paths in the fixed ball can be
+kept fixed as lists of labels on a subsequence by the bound on
+their number. All used edges persist since their weights are at
+least $a$. The limiting component of the root gives the requested
+subgroup. Its minimum distance is at least two.
+
+In the last case the covering property persists and every pair
+strictly closer than four remains joined. The graph of these
+pairs is connected. To prove this, remove all points of tangency
+of the closed radius-two balls from space. They form a locally
+finite set, so the complement is connected in dimension at least
+two. The unions of balls in different graph components would
+partition the complement into disjoint nonempty relatively closed
+sets, with the union of any subfamily also relatively closed by
+local finiteness. Thus there is just one component. The covering
+forces full rank, proving the last assertion.
+\end{proof}
+
+The constants here are existential. For instance one can use
+unit weights and test whether the centroids themselves are
+within a fixed small error of the midpoints. The number of
+intermediate sites is bounded in terms of $n,r$, so a small
+enough error implies \eqref{small}. Requiring a positive lower
+bound on the edge weights prevents an artificial connection by
+vanishing weights.
+\section{Longer walks}
+
+Here is one source of \eqref{four}. Use the same finite or periodic
+convention and let $\tr$ be the sum of diagonal entries over the
+specified $x$. For $P$ with all steps of length two, any real
+polynomial $f$ and any primitive $G$ of $(f')^2$ satisfy
+\begin{equation}\label{long}
+     \sum_{x,y}|x-y|^2\, f(P)_{xy}^2\ \le\ 4\tr(P G(P)).
+\end{equation}
+Equality holds for every $f$ on the components in
+Theorem~\ref{closure}. Conversely, for $f(t)=t^2$ the difference
+is exactly $\frac13\sum|d_{xy}|^2$, so equality for this one
+polynomial suffices.
+
+\begin{proof}
+Consider finite-range matrices, periodic in the periodic case, with
+inner product $\ip AB=\tr(A^*B)$, and complete to a Hilbert space.
+The trace is cyclic by simultaneous period translation. Left and
+right multiplication by $P$ give commuting bounded self-adjoint
+operators $U,V$. Boundedness follows for right multiplication by
+applying the matrix bound to each row, and for left multiplication
+by passing to adjoints.
+
+Put $(D_j A)_{xy}=(x_j-y_j)A_{xy}$. This operator on the
+finite-range matrices is symmetric for the displayed inner
+product, and $D_j(AB)=(D_j A)B+A(D_j B)$. For the polynomial
+divided difference $f^{[1]}(u,v)=(f(u)-f(v))/(u-v)$ extended by
+the derivative on the diagonal, we have
+\[
+             D_j f(P)= f^{[1]}(U,V)D_j P .
+\]
+Cauchy--Schwarz on the interval between $u,v$ gives
+$(f^{[1]}(u,v))^2\le G^{[1]}(u,v)$ everywhere. Apply the spectral
+theorem for the commuting pair to obtain
+\begin{align*}
+ \sum_j \|D_j f(P)\|^2
+  &\le \sum_j \ip{D_j P}{G^{[1]}(U,V)D_j P}\\
+  &=\sum_j \ip{D_j^2P}{G(P)}=4\tr(PG(P)).
+\end{align*}
+The last step uses $\sum D_j^2P=4P$. For translation-invariant
+components, $D_jP$ commutes with $P$ on each component, so the
+spectral measures of $D_jP$ are supported on the diagonal where
+the scalar inequality is an equality. For $f(t)=t^2$ the scalar
+difference is $(u-v)^2/3$, giving the stated difference also
+directly from the commutator.
+\end{proof}
+
+All assertions so far are independent of any packing optimality
+result. They do not force the midpoint condition from density.
+In particular, taking the contact graph alone allows disconnected
+components or no edges at all. The accompanying paper
+\emph{Locally varying lattices in dimension sixteen} explains how
+a longer fixed range and approximate midpoint balance give a
+sharp conditional density bound using the companion lattice result.
+\end{document}

@@ -20,7 +20,16 @@ def git(*args):
 if __name__ == "__main__":
     path = Path(sys.argv[1]).absolute()
     section = "overlap" if len(sys.argv) < 3 else sys.argv[2]
-    if section == "tier":
+    if section == "tapered":
+        parts.extend(
+            base + name for name in (
+                "flat", "tapered", "tier/fit.patch", "tier/fit.npz", "tier/profile.py",
+                "tier/triangle_profile.py", "angular/record", "mean280/taper/direction.pdf",
+                "mean280/taper/direction.tex", "mean280/taper/directions.md",
+                "mean280/taper/rank.md", "mean280/taper/total",
+            )
+        )
+    elif section == "tier":
         parts.extend(
             base + name for name in (
                 "flat", "tier", "angular/record", "angular/soft/shell", "angular/soft/grouped",

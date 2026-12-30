@@ -19,7 +19,7 @@ if test "${ALL:-0}" = 1; then
     python -uB fit.py
 else
     cp "$here"/fit.npz saved.npz
-    RES=saved ITER=1 python -uB fit.py
+    TAG=Y RES=saved ITER=1 python -uB fit.py
     bash "$here"/export.sh new0 repeat.json
     cmp repeat.json "$here"/claim.json
     echo "Matching local certificate"

@@ -43,7 +43,7 @@ def go(tag, zz):
         init = np.load(os.getenv("RES") + ".npz")
         x = [init["x0"], init["x1"]]
         X, Y = init["X"], init["Y"]
-    for it in range(int(os.getenv("ITER", "15"))):
+    for it in range(int(os.getenv("ITER", "20"))):
         g = x, Y, X
         v = m.solve(g)
         if v is None:
@@ -84,4 +84,10 @@ def go(tag, zz):
 
 
 if __name__ == "__main__":
-    go("Y", [(0.125, 7040), (0.15, 7045), (0.2, 7070)])
+    choices = {
+        "V": [(0.2, 7070)],
+        "X": [(0.15, 7045)],
+        "Y": [(0.125, 7040), (0.15, 7045), (0.2, 7070)],
+    }
+    tag = os.getenv("TAG", "Y")
+    go(tag, choices[tag])

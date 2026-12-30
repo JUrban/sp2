@@ -212,3 +212,71 @@ nonpositive or all those of $G$ are strictly negative.
 Both covers reached maximum depth 28. The checks are internal.
 The [line theorem](../README.md) has different hypotheses and counts
 common adjacent lines with either sign of the triangular product.
+## Allowing all the chords at the switch $S=8$
+
+Here is a second certificate. In (1) use instead
+
+$$ \{4\}\cup[6,10]\cup[12,14]\cup\{16\}.\tag{6} $$
+
+In $w$ replace the long piece by $-2-x$ on $[-3,-2]$ and use zero
+also at $-4$. Call the result $w_8$. Keep $\Phi$ as before. Then
+
+$$
+ 4800(n-4320)(n/4320)^2+\frac{n-2}{14000}\sum w_8(x_{ab})
+ \ \le\ \sum m_{ab}\Phi(x_{ab}) \qquad(n\ge4320).\tag{7}
+$$
+
+In particular $\sum m\Phi\le(3/10)\sum w_8$ suffices for the
+sharp bound and the same rigidity. Each excess contact would need
+more than 14400 ordered triples with a positively charged chord.
+
+To prove this use [switch.json](switch.json), SHA-256
+`8bc0b69f4a40db2fb7b30e98039ce490a954636d2bbf5826ce737bc2b220868a`,
+with the same matrix orders. Use $g(-2)$ throughout $[-3,-2]$
+and $A=-2-t$ on this interval instead of the long piece in the
+first certificate. In (3) set the coefficient of $\sum w_8$ to
+$1/100000$ and the coefficient on the right to $7/50$.
+In (4) use the constant $468/1000$ with
+$10^6\alpha=(1899611,9383494,18430716,18483104,40308538,0)$.
+The multiplier $50/21$ on (5) now gives the claimed 4800 with room
+to spare. Since $4318/14000>3/10$, the same argument applies at equality.
+
+To cover the domain, first work without $-4$. Replace $-4+r$ by
+$-2-r$ in the earlier charts. Four charts need no subdivision.
+If all three products are at most $-2$, the squared length of
+the sum of the three vectors forces all products to be $-2$.
+The same reasoning after negating one vector applies when two
+products are $2$ and the third is at most $-2$. Thus the three
+charts with one or more long arguments and the rest fixed at
+$-2$, and the chart with two fixed twos and one long argument,
+reduce to the included fixed endpoints.
+If one product is $-4$ the other two are opposite. Add exactly
+the two charts $(-4,t,-t)$ for $0\le t\le1$ and $(-4,2,-2)$.
+This leaves 40 charts. At depth at most 13, the polynomial check
+uses 138 sign leaves and 9 outside leaves and the interpolation
+check uses 159 leaves.
+
+~~~sh
+python -IB certify.py switch.json switch | diff -u switch.log -
+python -B diagonal.py switch.json switch | diff -u slope.log -
+python -ISB values.py switch.json switch | diff -u second.log -
+~~~
+
+For the global squared-distance restriction in the packing implication,
+(6) holds in every contact star. Thus for a sharp packing bound
+it suffices to check $\sum m\Phi\le(3/10)\sum w_8$ only at sites
+with more than 4320 contacts. There is also an averaged version.
+Put $T_p=\sum m\Phi-(n_p-2)\sum w_8/14000$ for those sites
+and $T_p=0$ at the others. In a periodic packing with $N$ sites per
+period and center density $\rho$, the reversed kernel gives
+
+$$
+ H(8)(16\rho-1)N\le
+ \sum_{p}\left[\frac{\max(T_p,0)}{4800}
+ -(4320-n_p)_+ +\sum_{q:\ |q-p|>2}G_{H(8)}(p-q)\right].
+$$
+
+Here $p$ runs over representatives and $q$ over all centers.
+The last sum is nonpositive under the stated global restriction.
+The same comparison holds up to a boundary error in a large ball,
+by the decay of the kernel and bounded point counts per unit volume.

@@ -70,3 +70,6 @@ cd star
 verify_output certify -I certify.py star.json
 verify_output diagonal diagonal.py star.json
 verify_output values -IS values.py star.json
+verify_output switch -I certify.py switch.json switch
+verify_output slope diagonal.py switch.json switch
+verify_output second -IS values.py switch.json switch

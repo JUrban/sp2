@@ -1,12 +1,15 @@
 """An ordinary spherical polynomial under the diagonal in the star bound."""
 
-from certify import Q, col, zonal, read, control, one, r
+from certify import Q, col, zonal, read, control, one, r, switch
 from itertools import combinations_with_replacement
 import sys
 
 assert __debug__
 d = Q(273, 10000)
 coefs = [Q(v, 10**6) for v in [106181, 691713, 1024821, 2034854, 2612923, 934754]]
+if switch:
+    d = Q(468, 1000)
+    coefs = [Q(v, 10**6) for v in [1899611, 9383494, 18430716, 18483104, 40308538, 0]]
 z = read(sys.argv[1])
 k0 = 3
 matrices = []
@@ -43,7 +46,8 @@ def cover(A):
     return cover(a) + cover(b[::-1])
 
 
-for x, t in [(-2 * one, 0), (2 * one, 0), (r - 4, 1), (r - 1, 2), (r, 3)]:
+extra = [(-4 * one, 0), (-2 - r, 1)] if switch else [(r - 4, 1)]
+for x, t in [(-2 * one, 0), (2 * one, 0), *extra, (r - 1, 2), (r, 3)]:
     poly = value(x, t) - d
     for a, p in zip(coefs, zonal(x / 4, 6, 16)[1:], strict=True):
         poly -= a * (p + Q(1, 4319))
@@ -51,5 +55,8 @@ for x, t in [(-2 * one, 0), (2 * one, 0), (r - 4, 1), (r - 1, 2), (r, 3)]:
 
 pair = sum(z[:3])
 gamma = Q(125, 3) * 4320 * (Q(4319, 4318) * d + Q(4318, 4319) * pair)
-assert gamma > 5120
-print("Coefficient at 4320", gamma, "> 5120")
+if switch:
+    gamma *= Q(2, 35)
+target = 4800 if switch else 5120
+assert gamma > target
+print("Coefficient at 4320", gamma, ">", target)

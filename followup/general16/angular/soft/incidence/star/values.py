@@ -33,6 +33,7 @@ assert not list(integers)
 print("Schur tests passed")
 
 # Inner products are scaled by four. Use a second integer scale B for grid evaluations.
+switch = sys.argv[2:] == ["switch"]
 B = 16**3
 L = 16 * B**2
 unit = 4319 * 16 * B**3
@@ -49,7 +50,11 @@ assert cost % kernel == cost % pair == 0
 def columns(X):
     x = R(X, B)
     # Entries indexed by -4,-2,-1,0,1,2. Values at either join are unambiguous.
-    if -4 <= x <= -3:
+    if switch and -3 <= x <= -2:
+        g = [0, 1, 0, 0, 0, 0]
+        a = -2 - x
+        extra = [a, 2 * a * a - a, 8 * a**3 - 8 * a * a + a, 0, 0, 0, 0]
+    elif -4 <= x <= -3:
         g = [1, 0, 0, 0, 0, 0]
         a = x + 4
         extra = [a, 2 * a * a - a, 8 * a**3 - 8 * a * a + a, 0, 0, 0, 0]
@@ -120,23 +125,25 @@ def single(X):
 @memo(None)
 def score(X, incidence):
     u = abs(X)
+    if switch and -3 * B <= X <= -2 * B:
+        return 3 * (-X - 2 * B) * B**2
     if -4 * B <= X <= -3 * B:
         return (X + 4 * B) * B**2
     if u > B:
         return 0
-    weight = u * u * (B - u)
+    weight = (3 if switch else 1) * u * u * (B - u)
     if not incidence:
         return weight
     if X >= 0:
-        return weight - 12000 * u * (B - u) * B
-    return weight - 500 * u * (3 * u - 2 * B) * (3 * B + 5 * u)
+        return weight - (42000 if switch else 12000) * u * (B - u) * B
+    return weight - (1750 if switch else 500) * u * (3 * u - 2 * B) * (3 * B + 5 * u)
 
 
 def sample(X, Y, Z):
     total = projected(X, Y, Z) + projected(Y, Z, X) + projected(Z, X, Y)
     poly = 4318 * 4319 * (base // kernel) * total + single(X) + single(Y) + single(Z)
     extra = score(X, Y == Z == 2 * B) + score(Y, Z == X == 2 * B) + score(Z, X == Y == 2 * B)
-    return 1500000 * B**3 * poly + cost * extra
+    return (300000 if switch else 1500000) * B**3 * poly + cost * extra
 
 
 def determinant(X, Y, Z):
@@ -163,6 +170,11 @@ def inverse(n):
 
 
 def points(label, n):
+    if label == "antipode":
+        for i in range(n + 1):
+            t = B * i // n
+            yield (-4 * B, -t, t)
+        return
     # Read inner magnitudes in decreasing order, with all sign words.
     for grid in product(range(n + 1), repeat=sum(abs(a) != 2 for a in label)):
         it = iter(grid)
@@ -172,7 +184,8 @@ def points(label, n):
             if abs(a) == 2:
                 x.append(B * a)
             elif a == 0:
-                x.append(-4 * B + B * next(it) // n)
+                t = B * next(it) // n
+                x.append(-2 * B - t if switch else -4 * B + t)
             else:
                 z = last * next(it)
                 assert z % n == 0
@@ -183,7 +196,7 @@ def points(label, n):
 
 def table(label, n, func):
     data = [func(*v) for v in points(label, n)]
-    for _ in range(sum(abs(a) != 2 for a in label)):
+    for _ in range(1 if label == "antipode" else sum(abs(a) != 2 for a in label)):
         lines = [data[i : i + n + 1] for i in range(0, len(data), n + 1)]
         data = [dot(w, line) for w in inverse(n) for line in lines]
     # Positive scaling has no effect on a sign test. Round upward to keep integers small.
@@ -220,6 +233,9 @@ for k in range(3, -1, -1):
     for constant in combinations_with_replacement([-2, 0, 2], 3 - k):
         for signs in product([-1, 1], repeat=k):
             label = constant + signs
+            if switch and label in [(-2, -2, 0), (-2, 0, 0), (0, 0, 0), (0, 2, 2)]:
+                # The only feasible value of these arguments is the common endpoint.
+                continue
             p = table(label, 16, sample)
             q = table(label, 4, determinant)
             n, h = visit(p, q, 0)
@@ -227,7 +243,13 @@ for k in range(3, -1, -1):
             total += n
             height = max(height, h)
             seen += 1
-assert seen == 42
+if switch:
+    assert sample(-4 * B, -2 * B, 2 * B) == 0
+    n, h = visit(table("antipode", 16, sample), table("antipode", 4, determinant), 0)
+    total += n + 1
+    seen += 2
+    height = max(height, h)
+assert seen == (40 if switch else 42)
 print("PASS", seen, "charts", total, "leaves", height, "max depth")
 
 
@@ -243,7 +265,11 @@ def lower(X):
         (24 * 22 * 20 * t**6 - 15 * 22 * 20 * t**4 + 45 * 20 * t * t - 15) / (15 * 17 * 19),
     ]
     c = [106181, 691713, 1024821, 2034854, 2612923, 934754]
-    return R(273, 10000) + sum(v * (p + R(1, 4319)) for v, p in zip(c, P)) / 10**6
+    if switch:
+        c = [1899611, 9383494, 18430716, 18483104, 40308538, 0]
+    return (R(468, 1000) if switch else R(273, 10000)) + sum(
+        v * (p + R(1, 4319)) for v, p in zip(c, P)
+    ) / 10**6
 
 
 def residual(X):
@@ -251,7 +277,8 @@ def residual(X):
 
 
 assert residual(-2 * B) > 0 and residual(2 * B) > 0
-for start in (-4, -1, 0):
+assert residual(-4 * B) > 0
+for start in (-3, -1, 0) if switch else (-4, -1, 0):
     a = [residual(start * B + i * (B // 16)) for i in range(17)]
     assert all(v > 0 for v in a)
     den = lcm(*(x.denominator for x in a))
@@ -268,5 +295,9 @@ for start in (-4, -1, 0):
 
     print("Diagonal from", start, "leaves", prove_negative([-x for x in c], 0))
 intercept = R(b2 + b4 + b6, scale)
-assert R(4319 * 273, 4318 * 10000) + intercept * R(4318, 4319) > R(3 * 5120, 125 * 4320)
-print("Price 5120 verified")
+if switch:
+    assert R(4319 * 468, 4318 * 1000) + intercept * R(4318, 4319) > R(21 * 4800, 50 * 4320)
+    print("Price 4800 verified")
+else:
+    assert R(4319 * 273, 4318 * 10000) + intercept * R(4318, 4319) > R(3 * 5120, 125 * 4320)
+    print("Price 5120 verified")

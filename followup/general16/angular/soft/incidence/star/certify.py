@@ -14,6 +14,7 @@ r, u, v = ctx.gens()
 one = r * 0 + 1
 D = [-4, -2, -1, 0, 1, 2]
 depth = 5
+switch = sys.argv[2:] == ["switch"]
 z0 = [1, 280, 1024, 1710, 1024, 280]
 
 
@@ -28,8 +29,8 @@ def col(k, w):
     if tag == 0:
         g[D.index(int(x[(0, 0, 0)]))] = one
     if tag == 1:
-        g[0] = one
-        a = x + 4
+        g[int(switch)] = one
+        a = -x - 2 if switch else x + 4
     if tag == 2:
         g[2], g[3] = -x, 1 + x
         b = x * (1 + x)
@@ -87,6 +88,10 @@ def gram(x, y, z):
 
 
 def dots(key):
+    if key == (7,):
+        return [point(-4), (r, 3), (-r, 2)]
+    if key == (8,):
+        return [point(-4), point(2), point(-2)]
     b = [r, u, v]
     rows = []
     for i in key:
@@ -94,7 +99,8 @@ def dots(key):
             rows.append(point(i))
         else:
             t = b.pop(0)
-            rows.append((t + {3: -4, 4: -1, 5: 0}[i], i - 2))
+            val = -t - 2 if switch and i == 3 else t + {3: -4, 4: -1, 5: 0}[i]
+            rows.append((val, i - 2))
     # Reorder the inner magnitudes by a permutation of their (signed) labels.
     start = next((i for i in range(len(key)) if key[i] >= 4), len(key))
     prod = one
@@ -108,7 +114,7 @@ def dots(key):
 def weight(w):
     x, t = w
     if t == 1:
-        return x + 4
+        return -x - 2 if switch else x + 4
     if t == 2:
         return x * x * (1 + x)
     if t == 3:
@@ -167,7 +173,14 @@ def keys():
     for n in range(4):
         for fixed in combinations_with_replacement([-2, 2, 3], 3 - n):
             for inner in product([4, 5], repeat=n):
-                yield fixed + inner
+                key = fixed + inner
+                if switch and key in [(-2, -2, 3), (-2, 3, 3), (3, 3, 3), (2, 2, 3)]:
+                    # Feasibility forces all variables in these charts to be -2.
+                    continue
+                yield key
+    if switch:
+        yield (7,)
+        yield (8,)
 
 
 def ints(M):
@@ -209,6 +222,8 @@ def verify(path):
     for key in keys():
         tri, w, j, gram_poly = form(z, key)
         claim = tri + w / Q(1500000) - j / Q(1000)
+        if switch:
+            claim = tri + w / Q(100000) - j * Q(7, 400)
         for t in (claim, gram_poly):
             assert all(0 <= p <= 16 for multi in t.to_dict() for p in multi)
         P = ints(control(claim))
@@ -220,7 +235,7 @@ def verify(path):
         worst = max(d, worst)
         count += 1
         print("Chart", key, "degrees", tuple(claim.degrees()), "leaves", a, b, "depth", d)
-    assert count == 42
+    assert count == (40 if switch else 42)
     print("PASS charts", count, "sign", leaves, "outside", outside, "depth", worst)
 
 

@@ -16,7 +16,7 @@ For any finite packing average over its centers $p$. For a periodic packing aver
  +\sum_{\substack{u\in S_p,\ y\in Y_p\\4<|u-y|^2<g}}\psi(|p-y|^2)\right].
 \end{aligned}
 \]
-Contact pairs are ordered. Only chords $6<t<8$ and $10<t<12$ cost anything positive in the first sum. Without the second sum and those positive terms the desired bound for the weighted neighbor count follows, including the example with the eight deep classes after averaging. The Fourier inequality would still need control of the signed tail and the neighbors with $4<s<g$.
+Contact pairs are ordered. Only chords $6<t<8$ and $10<t<12$ cost anything positive in the first sum. If the second sum vanishes and those positive terms are absent, this proves a sharp averaged bound for the displayed score. In particular the left side counts the radius of all eight deep classes in the single-star example. The example by itself gives no restriction on the right side at other sites. The Fourier inequality would still need control of the signed tail and the neighbors with $4<s<g$.
 
 ## Proof outline and certificate
 

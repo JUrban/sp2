@@ -1,6 +1,6 @@
 """An ordinary spherical polynomial under the diagonal in the star bound."""
 
-from certify import Q, col, zonal, read, control, one, r, switch
+from certify import Q, col, zonal, read, control, one, r, switch, positive, size
 from itertools import combinations_with_replacement
 import sys
 
@@ -10,10 +10,13 @@ coefs = [Q(v, 10**6) for v in [106181, 691713, 1024821, 2034854, 2612923, 934754
 if switch:
     d = Q(468, 1000)
     coefs = [Q(v, 10**6) for v in [1899611, 9383494, 18430716, 18483104, 40308538, 0]]
+if positive:
+    d = Q(138, 100000)
+    coefs = [Q(v, 10**6) for v in [7829, 44839, 95555, 230487, 232838, 334970]]
 z = read(sys.argv[1])
 k0 = 3
 matrices = []
-for n in [12] * 4 + [11] * 2:
+for n in map(size, range(6)):
     a = [[Q(0)] * n for _ in range(n)]
     for i, j in combinations_with_replacement(range(n), 2):
         a[i][j] = a[j][i] = z[k0]
@@ -58,5 +61,8 @@ gamma = Q(125, 3) * 4320 * (Q(4319, 4318) * d + Q(4318, 4319) * pair)
 if switch:
     gamma *= Q(2, 35)
 target = 4800 if switch else 5120
+if positive:
+    gamma *= 168
+    target = 2380
 assert gamma > target
 print("Coefficient at 4320", gamma, ">", target)

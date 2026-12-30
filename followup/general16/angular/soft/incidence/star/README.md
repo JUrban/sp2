@@ -280,3 +280,54 @@ Here $p$ runs over representatives and $q$ over all centers.
 The last sum is nonpositive under the stated global restriction.
 The same comparison holds up to a boundary error in a large ball,
 by the decay of the kernel and bounded point counts per unit volume.
+## A single open interval in the common neighborhood
+
+The following variant uses no count at squared chord 10. Under (6)
+write $\Psi(x)=x(1-x)$ when $0<x<1$ and zero otherwise. Then
+
+$$
+ 2380(n-4320)(n/4320)^2+\frac{3(n-2)}{25000}\sum w_8(x_{ab})
+ \ \le\ \sum m_{ab}\Psi(x_{ab}) \qquad(n\ge4320).\tag{8}
+$$
+
+In particular, it suffices that $\sum m\Psi\le\frac12\sum w_8$.
+For the simple form, take **no chord of squared length in $(6,8)$
+in the common contact set of a touching pair** involving the center.
+Each excess contact would require more than 9520 ordered triples in
+this interval. At equality the rigidity from (2) still holds under
+the indicated sufficient test. The packing implication and averaged
+comparison after (7) hold with these changes as well.
+
+Use [positive.json](positive.json), SHA-256
+`788ff8f755333ac034424739ae33475d55c60727079acebb5b4ad5fab4342089`,
+with 693 rationals. Keep the basic entries for (7).
+With $T_i$ the Chebyshev polynomials of the first kind, replace
+the seven appended entries by the following ten in the order shown.
+
+$$
+ (A T_i(2A-1))_{i=0}^3,\quad
+ (B T_i(t))_{i=0}^2,\quad
+ (C T_i(2t-1))_{i=0}^2 .
+$$
+
+The block orders become $15,15,15,15,14,14$. For (3)
+use $10^{-7}\sum w_8$ and $\frac1{1200}\sum 1_{y=z=2}\Psi(x)$.
+For (4) use the constant $138/100000$ and
+$10^6\alpha=(7829,44839,95555,230487,232838,334970)$.
+Multiply (5) by 400. This gives (8) since
+$4319\cdot138\cdot400\cdot4320/(4318\cdot100000)>2380$.
+The columns now have degree at most four, so use degree 18
+for the polynomial and diagonal in the same 40 charts.
+The sign and exclusion counts are 607 and 227. The interpolation
+proof takes 878 leaves. Both reach depth 23.
+
+~~~sh
+python -IB certify.py positive.json positive | diff -u positive.log -
+python -B diagonal.py positive.json positive | diff -u gain.log -
+python -ISB values.py positive.json positive | diff -u direct.log -
+~~~
+
+The radial function at this switch has a double zero at eight.
+The charge in (8) can approach this endpoint linearly. This
+prevents an immediate pointwise comparison with a constant multiple
+of the radial loss, even with a uniform bound on multiplicities.

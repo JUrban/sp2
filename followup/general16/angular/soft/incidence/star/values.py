@@ -28,15 +28,17 @@ def read(n):
     return A
 
 
-M = [read(n) for n in (12, 12, 12, 12, 11, 11)]
+positive = sys.argv[2:] == ["positive"]
+M = [read(n) for n in ((15, 15, 15, 15, 14, 14) if positive else (12, 12, 12, 12, 11, 11))]
 assert not list(integers)
 print("Schur tests passed")
 
 # Inner products are scaled by four. Use a second integer scale B for grid evaluations.
-switch = sys.argv[2:] == ["switch"]
-B = 16**3
+switch = sys.argv[2:] == ["switch"] or positive
+degree = 18 if positive else 16
+B = (36 if positive else 16) ** 3
 L = 16 * B**2
-unit = 4319 * 16 * B**3
+unit = 4319 * 16 * B ** (4 if positive else 3)
 zunit = 224 * L**5
 kernel = scale * unit**2 * zunit
 pair = scale * 15 * 17 * 19 * L**3
@@ -68,6 +70,16 @@ def columns(X):
         assert 0 < x <= 1
         g = [0, 0, 0, 1 - x, x, 0]
         extra = [0, 0, 0, 0, 0, x - x * x, 3 * x * x - x - 2 * x**3]
+    if positive:
+        u = extra[0]
+        extra = (
+            extra[:3]
+            + [32 * u**4 - 48 * u**3 + 18 * u**2 - u]
+            + extra[3:5]
+            + [extra[3] * (2 * x * x - 1)]
+            + extra[5:]
+            + [extra[5] * (8 * x * x - 8 * x + 1)]
+        )
     zero = [g[i] - R(c, 4319) for i, c in zip((0, 1, 2, 4, 5), (1, 280, 1024, 1024, 280))]
     moment = [sum(v * R(j, 2) ** i for v, j in zip(g, [-4, -2, -1, 0, 1, 2])) for i in range(5)]
     U = [zero, g[1:], g[1:], g[1:], moment[:4], moment[:3] + [moment[4]]]
@@ -134,6 +146,8 @@ def score(X, incidence):
     weight = (3 if switch else 1) * u * u * (B - u)
     if not incidence:
         return weight
+    if positive:
+        return weight - 25000 * max(0, X) * (B - u) * B
     if X >= 0:
         return weight - (42000 if switch else 12000) * u * (B - u) * B
     return weight - (1750 if switch else 500) * u * (3 * u - 2 * B) * (3 * B + 5 * u)
@@ -143,6 +157,8 @@ def sample(X, Y, Z):
     total = projected(X, Y, Z) + projected(Y, Z, X) + projected(Z, X, Y)
     poly = 4318 * 4319 * (base // kernel) * total + single(X) + single(Y) + single(Z)
     extra = score(X, Y == Z == 2 * B) + score(Y, Z == X == 2 * B) + score(Z, X == Y == 2 * B)
+    if positive:
+        return 30_000_000 * B**3 * poly + cost * extra
     return (300000 if switch else 1500000) * B**3 * poly + cost * extra
 
 
@@ -221,7 +237,7 @@ def visit(p, q, depth):
     if max(p) <= 0 or max(q) < 0:
         return 1, depth
     assert depth < 64 and len(p) > 1
-    a, b = divide(p, 16)
+    a, b = divide(p, degree)
     c, d = divide(q, 4)
     n, i = visit(a, c, depth + 1)
     m, j = visit(b, d, depth + 1)
@@ -236,7 +252,7 @@ for k in range(3, -1, -1):
             if switch and label in [(-2, -2, 0), (-2, 0, 0), (0, 0, 0), (0, 2, 2)]:
                 # The only feasible value of these arguments is the common endpoint.
                 continue
-            p = table(label, 16, sample)
+            p = table(label, degree, sample)
             q = table(label, 4, determinant)
             n, h = visit(p, q, 0)
             print(label, n, h, flush=True)
@@ -245,7 +261,7 @@ for k in range(3, -1, -1):
             seen += 1
 if switch:
     assert sample(-4 * B, -2 * B, 2 * B) == 0
-    n, h = visit(table("antipode", 16, sample), table("antipode", 4, determinant), 0)
+    n, h = visit(table("antipode", degree, sample), table("antipode", 4, determinant), 0)
     total += n + 1
     seen += 2
     height = max(height, h)
@@ -267,6 +283,9 @@ def lower(X):
     c = [106181, 691713, 1024821, 2034854, 2612923, 934754]
     if switch:
         c = [1899611, 9383494, 18430716, 18483104, 40308538, 0]
+    if positive:
+        d = [7829, 44839, 95555, 230487, 232838, 334970]
+        return R(138, 100000) + sum(v * (p + R(1, 4319)) for v, p in zip(d, P)) / 10**6
     return (R(468, 1000) if switch else R(273, 10000)) + sum(
         v * (p + R(1, 4319)) for v, p in zip(c, P)
     ) / 10**6
@@ -279,23 +298,26 @@ def residual(X):
 assert residual(-2 * B) > 0 and residual(2 * B) > 0
 assert residual(-4 * B) > 0
 for start in (-3, -1, 0) if switch else (-4, -1, 0):
-    a = [residual(start * B + i * (B // 16)) for i in range(17)]
+    a = [residual(start * B + i * (B // degree)) for i in range(degree + 1)]
     assert all(v > 0 for v in a)
     den = lcm(*(x.denominator for x in a))
     vals = [int(v * den) for v in a]
     # Negation reverses the upper rounding of divide, giving a lower enclosure.
-    c = [dot(w, vals) for w in inverse(16)]
+    c = [dot(w, vals) for w in inverse(degree)]
 
     def prove_negative(V, depth):
         if max(V) < 0:
             return 1
         assert depth < 20
-        low, high = divide(V, 16)
+        low, high = divide(V, degree)
         return prove_negative(low, depth + 1) + prove_negative(high, depth + 1)
 
     print("Diagonal from", start, "leaves", prove_negative([-x for x in c], 0))
 intercept = R(b2 + b4 + b6, scale)
-if switch:
+if positive:
+    assert R(4319 * 138, 4318 * 100000) + intercept * R(4318, 4319) > R(2380, 400 * 4320)
+    print("Price 2380 verified")
+elif switch:
     assert R(4319 * 468, 4318 * 1000) + intercept * R(4318, 4319) > R(21 * 4800, 50 * 4320)
     print("Price 4800 verified")
 else:

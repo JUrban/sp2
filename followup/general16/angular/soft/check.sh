@@ -73,3 +73,6 @@ verify_output values -IS values.py star.json
 verify_output switch -I certify.py switch.json switch
 verify_output slope diagonal.py switch.json switch
 verify_output second -IS values.py switch.json switch
+verify_output positive -I certify.py positive.json positive
+verify_output gain diagonal.py positive.json positive
+verify_output direct -IS values.py positive.json positive

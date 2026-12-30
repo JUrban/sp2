@@ -14,12 +14,14 @@ r, u, v = ctx.gens()
 one = r * 0 + 1
 D = [-4, -2, -1, 0, 1, 2]
 depth = 5
-switch = sys.argv[2:] == ["switch"]
+assert sys.argv[2:] in ([], ["switch"], ["positive"])
+positive = sys.argv[2:] == ["positive"]
+switch = sys.argv[2:] == ["switch"] or positive
 z0 = [1, 280, 1024, 1710, 1024, 280]
 
 
 def size(k):
-    return 12 if k <= 3 else 11
+    return (12 if k <= 3 else 11) + 3 * positive
 
 
 def col(k, w):
@@ -48,6 +50,20 @@ def col(k, w):
             if k + j <= 7 or (k + j) % 2 == 1
         ]
     y = 2 * a - 1
+    if positive:
+        t = 2 * x - 1
+        return L + [
+            a,
+            a * y,
+            a * (2 * y * y - 1),
+            a * (4 * y**3 - 3 * y),
+            b,
+            b * x,
+            b * (2 * x**2 - 1),
+            c,
+            c * t,
+            c * (2 * t**2 - 1),
+        ]
     return L + [a, a * y, a * (2 * y * y - 1), b, b * x, c, c * (2 * x - 1)]
 
 
@@ -124,7 +140,7 @@ def weight(w):
 
 def charge(w):
     x, t = w
-    if t == 2:
+    if t == 2 and not positive:
         return -x * (-x - Q(2, 3)) * (3 - 5 * x)
     if t == 3:
         return 8 * x * (1 - x)
@@ -224,8 +240,10 @@ def verify(path):
         claim = tri + w / Q(1500000) - j / Q(1000)
         if switch:
             claim = tri + w / Q(100000) - j * Q(7, 400)
+        if positive:
+            claim = tri + w / Q(10**7) - j / Q(9600)
         for t in (claim, gram_poly):
-            assert all(0 <= p <= 16 for multi in t.to_dict() for p in multi)
+            assert all(0 <= p <= (18 if positive else 16) for multi in t.to_dict() for p in multi)
         P = ints(control(claim))
         G = ints(control(gram_poly))
         m = sum(i > 2 for i in key)

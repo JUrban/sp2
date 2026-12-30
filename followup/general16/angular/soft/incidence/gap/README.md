@@ -142,3 +142,66 @@ programs accept 1382 leaves on 34 charts with depth at most 33.
 python -IB expand.py base.json | diff -u base.log -
 python -ISB plain.py base.json | diff -u plain.log -
 ~~~
+## How many failed reflections are necessary?
+
+The result above has a quantitative version with its own data.
+Only the gap after contact on general chords is assumed. Suppose
+$n=|X|\ge4321$. Use $m_{ab}=\#\{c:a,b\in Y_c\}$ on ordered
+distinct pairs in $X$, $x_{ab}=4-d_{ab}/2$ and $w(x)=
+((x-i)(j-x)/(j-i))^2$ on the four intervals $[i,j]$ between
+successive knots from $-4$ through $1$. Set $w(2)=0$.
+Put
+
+$$
+ \Phi(-u)=\min\{9u/20,2u(2-u),2/3\}\ (0\le u\le2),\qquad
+ \Phi(x)=-x(1-x)^2/1000\ (0\le x\le1)
+$$
+
+and use zero elsewhere. Then
+
+$$
+670(n-4320)(n/4320)^2+\frac{3(n-2)}{20000000}\sum w(x_{ab})
+ \ \le\ \sum m_{ab}\Phi(x_{ab}).
+$$
+
+Consequently each excess contact forces more than **1005 ordered
+triples** $a,b,c$ with $a,b\in Y_c$ and $8<d_{ab}<12$.
+On the chord domain of the [switch at eight](../star/README.md)
+it also forces more than 9520 other ordered triples with $6<d_{ab}<8$.
+
+Use [cost.json](cost.json) in the seven-matrix formula above.
+With $\delta=1/40000000$ the two exact checks verify
+
+$$ S+\delta+6\delta\sum_{\rm cyc} w(x) <
+       \sum_{\rm cyc}1_{y=z=2}\Phi(x). $$
+
+The extra six charts test the three upper prices on each of
+$[-2,-1]$ and $[-1,0]$ when $y=z=2$. They also verify
+
+$$
+ D(t)>3/4+\sum_{j=1}^6 b'_j(P_j^{16}(t/4)+1/4319),
+$$
+
+where $1000 b'=(5159,22505,57882,84466,99832,55029)$.
+All zonal sums on the right, with the displayed shift, are
+nonnegative on ordered distinct pairs by adding the diagonal.
+As in the star proof, the sum of $S$ over distinct triples is
+at least $(n-4321)\sum D(x_{ab})/4319$. After dividing the summed
+upper comparison by three the constant terms therefore contribute
+at least
+
+$$
+ (n-4321)\frac{n(n-1)}{4\cdot4319}+
+ \frac{n(n-1)(n-2)}{120000000}.
+$$
+
+Each of the two coefficients of $n-4321$ and $1$, divided by
+$(n/4320)^2$, is increasing and already exceeds 670 at 4321.
+This proves the claim. Both verifiers give 948 leaves at
+maximum depth 18. The digest of the data is
+`5833ecda80320547812f965d357954164a76713af18a344a0092f71c24ab9de6`.
+
+~~~sh
+python -IB expand.py cost.json cost | diff -u cost.log -
+python -ISB plain.py cost.json cost | diff -u exact.log -
+~~~

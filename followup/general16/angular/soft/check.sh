@@ -89,3 +89,5 @@ verify_output base -I expand.py base.json
 verify_output plain -IS plain.py base.json
 verify_output interval -I expand.py interval.json interval
 verify_output cross -IS plain.py interval.json interval
+verify_output cost -I expand.py cost.json cost
+verify_output exact -IS plain.py cost.json cost

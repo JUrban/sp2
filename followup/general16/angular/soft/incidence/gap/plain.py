@@ -16,8 +16,9 @@ scale = lcm(*(x.denominator for x in raw))
 integers = iter(int(scale * x) for x in raw)
 coefficients = [next(integers) for _ in range(7)]
 assert min(coefficients) > 0
-assert sys.argv[2:] in ([], ["interval"])
+assert sys.argv[2:] in ([], ["interval"], ["cost"])
 extended = bool(sys.argv[2:])
+cost = sys.argv[2:] == ["cost"]
 
 
 def read(n):
@@ -108,7 +109,7 @@ def projected(X, Y, Z):
 
 
 @memo(None)
-def single(X):
+def single(X, lower=False):
     t = R(X, 4 * B)
     P = [
         t,
@@ -119,6 +120,11 @@ def single(X):
         (24 * 22 * 20 * t**6 - 15 * 22 * 20 * t**4 + 45 * 20 * t * t - 15) / (15 * 17 * 19),
         (26 * 24 * 22 * t**7 - 21 * 24 * 22 * t**5 + 105 * 22 * t**3 - 105 * t) / (15 * 17 * 19),
     ]
+    if lower:
+        return R(3, 4) + sum(
+            (p + R(1, 4319)) * R(c, 1000)
+            for c, p in zip([5159, 22505, 57882, 84466, 99832, 55029], P[:6], strict=True)
+        )
     ordinary = dot(coefficients, [v + R(1, 4320) for v in P])
     return ordinary * R(kernel, scale) + R(projected(4 * B, X, X), 4319)
 
@@ -234,14 +240,74 @@ def charts():
         yield (fixed, fixed, v)
 
 
+def costs():
+    for label in charts():
+        yield label, 0
+    if cost:
+        for i in [1, 2, 3]:
+            for a in [-2, -1]:
+                yield ((2, 2), (2, 2), (a, a + 1)), i
+
+
+@memo(None)
+def gapweight(x):
+    for a, b in [(-4, -2), (-2, -1), (-1, 0), (0, 1)]:
+        if a * B <= x <= b * B:
+            return R((x - a * B) * (b * B - x), (b - a) * B**2) ** 2
+    assert x == 2 * B
+    return R(0)
+
+
+def adjusted(X, Y, Z):
+    margin = R(1, 40000000) + R(3, 20000000) * (gapweight(X) + gapweight(Y) + gapweight(Z))
+    if mode:
+        a = R(-Z, B)
+        margin -= [R(9, 20) * a, 4 * a - 2 * a * a, R(2, 3)][mode - 1]
+    elif X == Y == 2 * B and 0 <= Z <= B:
+        t = R(Z, B)
+        margin += R(1, 1000) * t * (1 - t) ** 2
+    return sample(X, Y, Z) * normal + int(add(margin))
+
+
+def add(margin):
+    x = margin * kernel * 3 * den * normal
+    assert x.denominator == 1
+    return x
+
+
+def verify_diagonal():
+    def loss(X):
+        return single(X, True) - R(projected(4 * B, X, X), kernel)
+
+    def branch(a, d):
+        if max(a) < 0:
+            return 1
+        assert d < 60 and len(a) > 1
+        b, c = divide(a, degree)
+        return branch(b, d + 1) + branch(c, d + 1)
+
+    vals = [loss(x) for x in range(-4 * B, B + 1)] + [loss(2 * B)]
+    l = lcm(*(x.denominator for x in vals))
+    for iv in [(2, 2), (0, 1), (-1, 0), (-2, -1), (-4, -2)]:
+        p = table([iv], degree, lambda x: (loss(x) * l).numerator)
+        print("Diagonal", iv, branch(p, 0))
+    n = 4321
+    for v in [R(n * (n - 1) * (n - 2), 120000000), R(n * (n - 1), 4 * 4319)]:
+        assert v * (R(4320, n)) ** 2 > 670
+
+
+if cost:
+    normal = 120000000 * 4 * B**4
+    verify_diagonal()
+
 height = total = seen = 0
-for label in charts():
-    p = table(label, degree, sample)
+for label, mode in costs():
+    p = table(label, degree, adjusted if cost else sample)
     q = table(label, degree if extended else 4, determinant)
     n, h = visit(p, q, 0)
     print(label, n, h, flush=True)
     total += n
     height = max(height, h)
     seen += 1
-assert seen == (33 if extended else 34)
+assert seen == (39 if cost else 33 if extended else 34)
 print("PASS", seen, "charts", total, "leaves", height, "max depth")

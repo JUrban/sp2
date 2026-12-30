@@ -7,8 +7,9 @@ import numpy as np
 from pathlib import Path
 import sys, json
 
-assert __debug__ and sys.argv[2:] in ([], ["interval"])
-extended = sys.argv[2:] == ["interval"]
+assert __debug__ and sys.argv[2:] in ([], ["interval"], ["cost"])
+extended = bool(sys.argv[2:])
+cost = sys.argv[2:] == ["cost"]
 ctx = fmpq_mpoly_ctx.get(("r", "u", "v"))
 r, u, v = ctx.gens()
 one = 1 + 0 * r
@@ -154,6 +155,57 @@ def proof(P, G, m, d=0):
     return (j + k, h + t, max(c, e))
 
 
+def estimates(b, M):
+    for key in keys():
+        T, G = poly(b, M, 3, key)
+        if cost:
+            T += guard(key)
+            if key == (3, 4, 4):
+                T += r * (1 - r) ** 2 / 1000
+        yield key, T, G
+    if cost:
+        for i in [1, 2]:
+            key = (i, 4, 4)
+            x = -D[i] - r
+            T, G = poly(b, M, 3, key)
+            for rhs in [9 * x / 20, 2 * x * (2 - x), Q(2, 3) * one]:
+                yield key, T + guard(key) - rhs, G
+
+
+def guard(key):
+    W = sum((t * (1 - t) * (D[i + 1] - D[i])) ** 2 for i, t in zip(key, [r, u, v]) if i < 4)
+    return (one + 6 * W) / 40000000
+
+
+def diagonal(M):
+    c = [5159, 22505, 57882, 84466, 99832, 55029]
+    for i in range(5):
+        x = D[i] + r * (D[i + 1] - D[i]) if i < 4 else one * 2
+        W = col(x, i, 3)
+        F = 0 * one
+        for k, B in enumerate(M):
+            e = W[int(k > 0)]
+            F += (
+                (1 + 3 * k * k)
+                * (1 - x * x / 16) ** k
+                * sum(p * w * v for p, row in zip(e, B) for w, v in zip(row, e))
+            )
+        lower = Q(3, 4) + sum(
+            Q(t, 1000) * (p + Q(1, 4319))
+            for t, p in zip(c, zonal(x / 4, one, 16, 6)[1:], strict=True)
+        )
+
+        def positive(a, d):
+            if min(a.flat) > 0:
+                return 1
+            assert d < 60
+            return sum(positive(m, d + 1) for m in halves(a, 0))
+
+        print("Diagonal", i, "leaves", positive(ints(control(F - lower)), 0))
+    assert 4320**2 * 4320 * 4319 > 3 * 40000000 * 4321 * 670
+    assert 4320**2 * 4320 > 4 * 4319 * 4321 * 670
+
+
 def verify(path):
     z = list(map(Q, json.loads(Path(path).read_text())))
     b, M = read(z, 6 if extended else 5, 3)
@@ -164,8 +216,9 @@ def verify(path):
         len(z),
     )
     count = leaves = outside = worst = 0
-    for key in keys():
-        T, G = poly(b, M, 3, key)
+    if cost:
+        diagonal(M)
+    for key, T, G in estimates(b, M):
         assert all(max(k) <= (18 if extended else 16) for k in T.to_dict())
         p = ints(control(T))
         q = ints(control(G, [s - 1 for s in p.shape] if extended else None))
@@ -177,7 +230,7 @@ def verify(path):
         outside += c
         worst = max(worst, h)
         print("Chart", key, "sign", a, "outside", c, "depth", h, flush=True)
-    assert count == (33 if extended else 34)
+    assert count == (39 if cost else 33 if extended else 34)
     print("PASS charts", count, "sign", leaves, "outside", outside, "depth", worst)
 
 

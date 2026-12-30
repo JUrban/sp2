@@ -88,6 +88,19 @@ for f in test second match scale; do
     python -B "$f.py" | diff -u "$f.log" -
 done
 ~~~
+## Other budgets
+
+The same argument applies after changing the common-neighbor budget. [Exact calculation](prices.py) · [Log](prices.log). Here each allowed nonnegative price function has a score of one at a common contact, with budget at least the one in its row.
+
+| Minimum budget | Necessary upper bound parameter strictly above |
+|---:|---:|
+| 573 | 7810.10 |
+| 533 | 7375.16 |
+| 518 | 7210.04 |
+| 280 | 4347.30 |
+
+Thus the [new result at exact contact](../wedge/joint/contacts.md) cannot by itself take the method to 7200, even if a supply of weighted edge inequalities at the same budget were available. The mass at $1/2$ exactly equals the listed budget. The remaining support is below or at $1/4$. The obstruction concerns an angular pair kernel plus the stated charges. More information about triples of directions could exclude these formal distributions.
+
 ## Numerical comparison
 
 [Script](sensitivity.py) · [Output](sensitivity.log). Run from here with `python sensitivity.py`, using the full checkout or archive with SciPy and mpmath as in [the first diagnostic](../README.md). The columns give the weight, the second count $U$, the penalty computed with Jensen from just the mean of $U$, the extra diagonal margin retained by the actual matrices, and $8049$ minus the weight, penalty and extra margin. They give necessary tests on the averages. A positive final column means this test alone does not exclude the profile. In the sampled profile for the unrestricted bound, charging the square only lowers the allowance by about 61, leaving 675 units. More than 1600 units still remain on each of the two three-point witnesses. The actual variance of $U$ is unknown. All of these figures are numerical.

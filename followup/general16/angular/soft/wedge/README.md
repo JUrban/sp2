@@ -1,5 +1,9 @@
 # Two weighted bounds below 576 on common neighbors
 
+## Update
+
+The [projection charges](joint/contacts.md) give at most **533 common contacts** for any pair. The [weighted version](joint/split.md) improves the square with width $3/5$ to **strictly below 573** and gives **strictly below 570** with width $2/5$. See the [transfer to an average](../mean/README.md).
+
 ## Claim
 
 In a packing in dimension sixteen with separation at least two, fix **any** two distinct sites $p,q$. For each other site $r$ put

@@ -1,0 +1,65 @@
+# Putting the three weighted kissing bounds into the density proof
+
+[Underlying inequality](../../solo16/universal/criterion.md) · [Variable shares](../flat/criterion.md) · [Weighted kissing theorem](../mean280/taper/total/README.md) · [Earlier transfer](../tier/criterion.md)
+
+Use minimum distance two and put $r=|x-y|^2/4$, $T=1.61$ and
+$e=.025$. The long-edge estimates are the [trace estimates on both
+sides of a right angle](../flat/criterion.md), with parameter $.016$.
+Use the base matrix and the correction by projection through a third
+neighbor from the underlying inequality. All the changes here concern
+the constant and the diagonal. No four-point overlap table is required.
+
+At any site $x$ of any packing in dimension sixteen the three functions
+$$
+ b_i(r)=\left(1-\frac{r-1}{\ell_i}\right)_+,\qquad
+ (\ell_1,\ell_2,\ell_3)=(1/32,3/80,1/20)
+$$
+satisfy
+$$
+ \sum_{y\ne x} b_i(|x-y|^2/4)<M_i,\qquad
+ (M_1,M_2,M_3)=(7040,7045,7070).
+$$
+The angular theorem uses squared lengths $4+s$ so its widths are
+$4\ell_i$. This conversion is needed in both checks. All three
+supports lie within the short range $[1,T)$.
+
+Let $\nu_i\ge0$. At each site add
+$\sum_i \nu_i(M_i-\sum_{y\ne x} b_i(r))$ to the nonnegative
+local expression. This changes $g/2$ to $g/2+\nu\cdot M$ and
+$D$ to $D-\nu\cdot b$. The triangle and long-edge conditions are
+unaltered. Both the added inequality and the underlying angular
+inequalities hold on every finite set. With $\sigma=16$ the upper
+bound for ball density becomes
+$$
+ \frac{256}{8!Q(0)}
+ \left(P(0)+\frac{g/2+\nu\cdot M}{65535}\right).
+$$
+
+The prices are integers in `taper_counts` divided by the unit of
+the original Gram matrices. The [first check](../../solo16/universal/ucore.py)
+works in the normalized variable $(r-1)/(T-1)$ and determines each
+linear piece by its right endpoint. The [second check](../../solo16/universal/crosscheck.py)
+splits at $33/32,83/80,21/20$ in $r$ and uses the left endpoint.
+Both polynomial formulas agree at a breakpoint. The
+[regression test](regression.py) uses a previous input with and
+without positive fees, recomputes the quotient and verifies that the
+data passed to the domain tests are unchanged.
+
+## Comparison and finite sets
+
+As in the [radial comparison](../radial/README.md), replace the
+radial pair by $P_*,Q_*$. Require $P_*(16r)\le P(16r)$ throughout
+$1\le r\le4+2e$, $P_*(16r)\le0$ thereafter and
+$Q_*(t)\ge0$ on $t\ge0$, with $Q_*(0)>0$. The first comparison
+preserves the diagonal inequality including all three pieces and
+preserves every long-edge test. Beyond that interval the shares
+vanish. This proves the same quotient with $P_*,Q_*$.
+
+For the finite statement take an additional comparison pair satisfying
+the [spectral multiplier condition](../volume/README.md). If its
+quotient is $b$, the volume of the union of balls of radius $\sqrt3$
+on any finite packing is at least $\pi^8/(8!b)$ per point. Apply to
+every subset for the disjoint allocation in the volume theorem.
+Both comparisons are checked by [rational subdivision](check.py) and
+[separate root isolation](cross.py). The shared local certificate
+is identified by its SHA-256 digest.

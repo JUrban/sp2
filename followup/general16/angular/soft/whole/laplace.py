@@ -30,7 +30,7 @@ def bound(n, direct):
                 A[k] += w
                 w *= b / (k + 1)
         else:
-            assert a > 8
+            assert a > 8 and low < 0
             E -= h * low
     return A, E
 

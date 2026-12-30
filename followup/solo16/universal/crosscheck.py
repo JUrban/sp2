@@ -108,12 +108,12 @@ def read(doc):
         out = []
         for lo, hi, ds in segs:
             edges = [lo] + sorted({j for j in stops+ends if lo < j < hi}) + [hi]
-            for a,b in zip(edges,edges[1:]):
-                k = sum(e <= a for e in ends)
-                weight = (Q(1), Q(197,200), Q(971,1000), Q(479,500), Q(0))[k]
-                val = sum(v for v,e in zip(fees[:3],stops) if a < e)
-                credit = (val + weight*(a4 + (a3 if k < 3 else 0))) / s
-                out.append((a,b,ds-credit))
+            for left,right in zip(edges,edges[1:]):
+                bin_index = sum(e <= left for e in ends)
+                weight = (Q(1), Q(197,200), Q(971,1000), Q(479,500), Q(0))[bin_index]
+                val = sum(v for v,e in zip(fees[:3],stops) if left < e)
+                credit = (val + weight*(a4 + (a3 if bin_index < 3 else 0))) / s
+                out.append((left,right,ds-credit))
         segs = out
     for lo, hi, ds in segs:
         r = lo + (hi - lo) * x

@@ -23,6 +23,14 @@ for paid in [0, 1]:
             / (sum(a["z"][::2]) - sum(a["z"][1::2]))
         )
         a["claim"] = str(Q(int(ans * 10**17) + 1, 10**17))
-    ucore.Proof(a)
-    read(a)
+    interval = ucore.Proof(a)
+    integer = read(a)
+    if paid:
+        assert integer == first_integer, "change to angular or radial cross-check input"
+        assert all(
+            getattr(interval, field) == getattr(first_interval, field)
+            for field in ("T", "h", "sigma", "F", "e", "p", "k")
+        )
+    else:
+        first_interval, first_integer = interval, integer
 print("passed regression")

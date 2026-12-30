@@ -235,7 +235,7 @@ is unchanged along this line. These choices give \eqref{resolution}.
 Let $E=E_8=D_8\cup((1/2,\ldots,1/2)+D_8)$, where $D_8$ is the
 even-sum integer lattice. In the second family $X\subset E\oplus E$.
 We recall two facts from \cite[Section 3]{mod} and \cite[Sections
-3--5]{layers}. In either factor, keeping the other coordinate fixed
+2--4]{layers}. In either factor, keeping the other coordinate fixed
 gives a translate of $H=\sqrt2\,U E$ for an orthogonal $U$, with
 $2E\subset H\subset E$. At each vacant grid point the neighbors
 at distance $\sqrt2$ in either factor are sixteen occupied points,
@@ -534,3 +534,223 @@ on retained edges are bounded by $2W+C\eps W$ by \eqref{quadratic}.
 This proves \eqref{gain}. If the counts tie we have $V=W=0$ and
 \eqref{quadratic} forces $u=0$ in the aligned coordinates.
 \end{proof}
+\section{Application to the positive weights}
+
+Here we use the signed partition function $C$ of \cite{card},
+with Fourier convention $e^{-2\pi i x\cdot\xi}$. It has mass sixteen,
+sums to one on every translate of a reference and has sign positive
+inside radius two and nonpositive outside. We need the following
+additional property on the inside. Section~\ref{check} gives a
+reproducible interval proof.
+\begin{lemma}\label{decrease}
+Writing $C(r)$ for the value at length $r$,
+\[
+              -\frac{d}{dn}C(\sqrt n)>\frac{15}{100000}
+                         \quad(0\le n\le4).
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Corollary~\ref{positive}]
+Let $b=2\pi\sqrt a$, $\gamma=\pi\sqrt6$. The positive solution of
+\[
+               (1-\Delta/b^2)U=C
+\]
+is the radial Schwartz function $U=U_a$ of \cite[Theorem 1]{mean}.
+In our range $0<a\le a_*$ one has $0<b<\gamma$.
+Outside radius two, $(r^{15}U')'=b^2 r^{15}(U-C)>0$, so $U'<0$
+there and at two by decay. On the inside $v=U'$ solves
+\[
+         -v''-\tfrac{15}r v'+(15/r^2+b^2)v=b^2 C'<0
+\]
+for $0<r<2$ by Lemma~\ref{decrease}. Since $v(0)=0$ and $v(2)<0$,
+a nonnegative interior maximum is impossible.
+
+We include the tail argument, as it is different at the endpoint.
+Write $\Phi_b(r)$ for the average of $e^{br\theta_1}$ over a uniform
+unit vector in dimension sixteen. By \cite[Section 3]{mean},
+\[
+ I(r)=\int_0^r t^{15}\Phi_b(t)C(t)\,dt,\qquad
+ \left(\frac U{\Phi_b}\right)'=-\frac{b^2 I(r)}{r^{15}\Phi_b(r)^2}.
+\]
+Here $I(\infty)>0$ for $a<a_*$ and $I(\infty)=0$ for $a=a_*$.
+We also have $\Phi_b(r)\sim c_b r^{-15/2}e^{br}$ and
+$\Phi_b'/\Phi_b\to b$, by concentration of the tilted spherical
+measure at $\theta_1=1$. Outside radius two,
+$C(r)=(\cos(\pi r^2)-1)D(r)$ where
+$D(r)\sim c\,r^{-15/2}e^{-\gamma r}$ with $c>0$.
+Thus at the endpoint
+\[
+ I(r)=\int_r^\infty t^{15}\Phi_b(t)D(t)(1-\cos(\pi t^2))\,dt
+       \sim \frac{c c_b}{\gamma-b}\, e^{-(\gamma-b)r}.
+\]
+Indeed the relative errors in the two positive factors are uniformly
+small on this tail, and one integration by parts on the cosine times
+$e^{-(\gamma-b)t}$ saves a factor $1/r$.
+
+Set $\kappa=b$ below the endpoint and $\kappa=\gamma$ at the endpoint.
+In either case $-(U/\Phi_b)'$ is asymptotic to a positive constant
+times $e^{-(\kappa+b)r}$. Integration from infinity and then the
+product rule give
+\begin{equation}\label{tail}
+  U(r)\sim c' r^{-15/2}e^{-\kappa r},\qquad
+       U'(r)/U(r)\longrightarrow-\kappa,\qquad |U''(r)|=O(U(r)).
+\end{equation}
+The last estimate follows from the differential equation. This proves
+\eqref{assume} for $U$.
+
+We detail the passage to the autocorrelation. Let $F=U*U$.
+For $x=re_1$, write $y=(s,z)\in\R\times\R^{15}$ and
+$y^*=(-s,z)$. Reflection gives
+\begin{equation}\label{diff}
+ -F'(r)=\int_{s>0} -U'(|y|)\frac{s}{|y|}
+                \big(U(|x-y|)-U(|x-y^*|)\big)\,dy>0
+                \quad (r>0).
+\end{equation}
+For $t\ge0$,
+\[
+    \int_{\R^{15}} U\big(\sqrt{t^2+|z|^2}\big)\,dz\le C e^{-\kappa t}.
+\]
+This follows from \eqref{tail}, since
+$\sqrt{t^2+|z|^2}-t\ge c_0\min(|z|^2/(1+t),|z|)$ for a fixed
+$c_0>0$. At each $s$ apply this integral to the factor of $F$
+with smaller longitudinal distance and use \eqref{tail} pointwise
+for the larger, at least $r/2$. Integrating
+$e^{-\kappa(|s|+|r-s|)}$ over the line gives
+\[
+                   F(r)\le C(1+r)^{-13/2}e^{-\kappa r}.
+\]
+For the reverse comparison restrict to $r/3<s<2r/3$, $|z|\le\sqrt r$
+at large $r$. On this region the integrand is bounded below by
+a positive multiple of $r^{-15}e^{-\kappa r}$, the volume has order
+$r^{17/2}$, and the same lower bound applies to the integrand
+of \eqref{diff} since the reflected term is exponentially smaller.
+The upper bounds on $|F'|,|F''|$ by $C F$ follow by differentiating
+a factor, using \eqref{tail} and smooth positivity on compact sets.
+Thus $F/16$ is admissible as well. The partition sums for $U$ and
+$F/16$ are one by \cite{mean} or by integrating the partition for
+$C$ against the probability kernels in the definitions.
+\end{proof}
+
+For the existence of an admissible weight $B_a$ the numerical Lemma~\ref{decrease}
+can even be omitted. We have $U_a\to0$
+uniformly by Fourier inversion and dominated convergence as $a\downarrow0$.
+The radial ball averages of $C$ have a positive minimum over radii
+$0\le r\le2$. Thus integrating the differential equation gives $U_a'<0$
+on $(0,2]$ for all sufficiently small $a$. The extra check is used
+for the full parameter range.
+\section{An interval check of the inner derivative}\label{check}
+\begin{proof}[Proof of Lemma~\ref{decrease}]
+Set $H(s)=\widehat C(\sqrt s)/16$ and
+$\Omega(z)=8!\,J_8(2z)/z^8$, with $\Omega(0)=1$. This is the mean
+of $e^{2iz\theta_1}$ on the unit sphere in $\R^{18}$.
+Differentiation of the radial inverse transform in dimension sixteen
+gives
+\begin{equation}\label{integral}
+ -\frac{d}{dn}C(\sqrt n)
+  =\frac{16\pi^{10}}{8!}\int_0^\infty s^8 H(s)
+                          \Omega(\pi\sqrt{ns})\,ds .
+\end{equation}
+One can check the factor by differentiating the series of
+$7!J_7(2z)/z^7$ in $z^2$.
+
+\paragraph{Integration tail.}
+From \cite[Section 7]{mean}, for $s>1$,
+$H(s)=-(2/\pi^2)\sin(\pi s)\int_0^\infty Q(t)e^{-st}\,dt$, with
+\[
+ Q(t)=\begin{cases}
+ (t/\pi)^6q^{-1/2}T_0(q),\ q=e^{-\pi^2/t},&0<t\le\pi,\\
+ (\pi/64)q^{-1}J(q)+q^{-1/2}T_0(q),\ q=e^{-t},&t\ge\pi .
+ \end{cases}
+\]
+Use the series $J,T_0$ of \cite{prob}. On $0\le q\le0.044$ the
+absolute sum of the terms of $T_0$ is at most $240q^2$ and the
+terms of $J$ from index two on cost at most $400q^2$.
+The checker sums through index $k-1$, adding
+$10^{12}(9q)^k/(q^2(1-9q))$ at $q=0.044$ after removing $q^2$,
+using the coefficient bound of \cite[Section 5]{prob}.
+The leading two terms of $J$ are $1-32q$.
+It follows that $|Q(t)|\le240e^{-3\pi^2/(2t)}$ on the first piece
+and $|Q(t)|\le100e^t$ on the second. Hence
+\[
+                |H(s)|\le200 e^{-\gamma\sqrt s}\qquad(s\ge64),
+\]
+by $st+3\pi^2/(2t)\ge\gamma\sqrt s$ and elementary integration
+of the second piece. For $R=64$ or $68$ the tail of \eqref{integral}
+costs at most
+\[
+      \frac{16\pi^{10}}{8!}
+      \frac{400R^{17/2} e^{-\gamma\sqrt R}}{\gamma-17/\sqrt R}
+                  <2\cdot10^{-8},
+\]
+by $|\Omega|\le1$ on the real axis and substituting $v=\sqrt s$,
+then bounding $v^{17}$ by the exponential of its log tangent.
+
+\paragraph{Interpolation in squared radius.}
+Let $g$ denote the truncated integral with upper limit $R$.
+Interpolate $g$ at $n_i=2+2\cos((2i+1)\pi/(2m))$ for $0\le i<m$.
+The monic node polynomial has maximum absolute value two on $[0,4]$.
+Differentiating $\Omega(\pi\sqrt{ns})$ $m$ times in $n$ gives an
+absolute bound $(\pi^2s)^m 8!/(8+m)!$ for $n\ge0$, by the same
+spherical average in dimension $18+2m$. Using $|H(s)|\le2$
+from \cite{prob}, the Lagrange error is at most
+\[
+       4\cdot16\pi^{10}\frac{R^9}9
+              \frac{(\pi^2 R)^m}{m!(8+m)!}<10^{-12}
+\]
+for $(R,m)=(64,88),(68,96)$.
+
+\paragraph{Truncated integrals.}
+For each node use Gauss--Legendre on intervals of length $1/4$
+with $48$ points, or $1/5$ with $52$ points for the second run.
+On complex discs in $s$ of radius $1/2$ about the midpoints we have
+$|H(s)|<5000$ by \cite{mean} and $|\Omega|\le e^{2\pi\sqrt2}$
+by its sphere integral. The composition in $s$ is entire for the
+$\Omega$ factor. Removing the Taylor polynomial through degree 95
+gives a total quadrature error at most
+\[
+        2R\,\frac{16\pi^{10}}{8!}(R+1)^8
+                       5000 e^{2\pi\sqrt2}\frac{4^{-96}}{1-1/4}
+              <10^{-14}.
+\]
+The inner evaluation of $H$ uses the interval routines and error
+bounds of \cite{mean}, which hold uniformly at nonnegative nodes.
+In particular its absolute $10^{-30}$ enclosure allowance is
+propagated through the outer rule. Computations use real ball
+arithmetic in \code{python-flint} with $156$ and $200$ bits.
+The series truncations are $k=160,188$ respectively.
+
+\paragraph{Final comparison.}
+Write the interpolant at $n=2+2\cos\theta$ as
+$P(\theta)=\sum_{j=0}^{m-1} c_j\cos(j\theta)$, computing the
+coefficients by cosine orthogonality at the nodes.
+On the angular grid $i\pi/N$ for $0\le i\le N$ the checker bounds
+each value from below. Between grid points linear interpolation
+loses at most $(\pi/N)^2\sum j^2|c_j|/8$. The conservative bounds
+below include all arithmetic enclosures. The last column also
+includes the analytic tail and interpolation errors.
+\[
+ \begin{array}{c|c|c|c|c}
+       R&m&N&\text{lower grid bound}&\text{total allowance at most}\\\hline
+       64&88&2048&0.00016276&0.000000852\\
+       68&96&4096&0.00016276&0.000000213
+ \end{array}
+\]
+Both runs give the claimed lower bound. Run \code{python monotone.py}
+and repeat with \code{--strict}. The optional \code{--jobs} flag uses
+a fork-based process pool.
+\end{proof}
+
+\begin{thebibliography}{8}
+\small\raggedright
+\bibitem{mod} \emph{A modular Fourier bound in dimension 16},
+research draft, \code{followup/solo16/modular.pdf}.
+\bibitem{layers} \emph{Rigidity of $E_8$ layers}, research draft,
+\code{followup/solo16/layers/layers.pdf}.
+\bibitem{card} \emph{A signed partition of unity and local oscillations
+in dimension sixteen}, \code{../../cardinal.pdf}.
+\bibitem{prob} \emph{The modular pair sum and the signed field},
+\code{../../prob/prob.pdf}.
+\bibitem{mean} \emph{A positive partition of unity and the failure of
+individual derivative tests}, \code{../mean.pdf}.
+\end{thebibliography}
+\end{document}

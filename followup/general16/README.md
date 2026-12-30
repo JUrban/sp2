@@ -4,7 +4,15 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
-The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
+The [unrestricted density bound](tier/README.md) is **0.022423511124468**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
+
+**[Five short-distance counts give a general bound](tier/README.md)** · [Transfer](tier/criterion.md) · [Verification](tier/replay/). The first two intervals reach squared distances 4.002 and 4.01. Two scores allow mixtures at several radii. Disjoint regions of volume greater than 10.4948018754402 per center can be assigned within radius $\sqrt 3$.
+
+**[How much can a common neighbor certify?](angular/soft/incidence/README.md)** The sharp bound of 2160 lines in dimension sixteen holds at absolute products at most $1/4$ or equal to $1/2$, under a signed count of common neighbors at absolute product $1/2$. This gives a 4320 bound on stars under a condition on exceptional chords.
+
+**[533 common contacts](angular/soft/wedge/joint/links.pdf)** · **[Weighted edges](angular/soft/wedge/joint/split.md)** · **[Averaged bound](angular/soft/mean/README.md)**. The cap of 533 on common contacts holds even with a small stretch. Two further estimates for weighted mixtures yield an upper bound of 8031 on the mean positive contact score through squared distance six.
+
+**[Signed chords near a complete shell](angular/soft/slopes/slopes.pdf)** · **[A correction from observed triangles](angular/soft/signed/ring.pdf)**. A dilation test rules out payment from the signed tail alone. The corrected bound holds on arbitrary sets and tracks $3901/4096$ of the first-order volume loss near an optimal reference, including certain nonlattices. A correspondence with a reference remains necessary for this estimate.
 
 **[Weighted contact count](angular/soft/README.md)** · [One center](angular/soft/annulus.pdf) · [Full annulus](angular/soft/full/soft.pdf) · [Earlier estimates](angular/soft/flux/flux.pdf). The 4320 contacts at a Barnes–Wall center admit 4096 extra neighbors at squared distance $16/3$, the nearest possible. Averaging the full first annulus gives 4320 plus shared-neighbor costs for squared distances in (6,8) and (10,12). With a mean condition on (6,8) and longer bands excluded starting at ten, this gives the sharp density bound.
 

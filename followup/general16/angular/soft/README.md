@@ -4,6 +4,9 @@ The aim is the sharp unrestricted packing bound in 16 dimensions. The soft kissi
 
 ## Results at a glance
 
+* **[An unrestricted upper bound of 0.022423511124468](../../tier/README.md)**. Five counts from the individual spheres and mixed groups below improve the general density bound by about 0.0216%. The count for a whole first annulus still needs improvement.
+* **[2160 lines via signed common neighbors](incidence/README.md)**. The absolute products may range over a continuum up to $1/4$ and may also equal $1/2$. The extra condition tests pairs with a common neighbor at absolute product $1/2$.
+
 * **[At most 533 common contacts](wedge/joint/contacts.md)** for any pair in a packing. [Two weighted estimates](wedge/joint/split.md) cover mixtures of radii. They use a three-point angular test and a separate radial pair test. The wider estimate improves the [first-annulus average](mean/README.md) to **below 8031**. The [budget calculation](mean/prices.py) also limits how far a reduction of the common-contact count alone can go.
 
 * **[Signed first annulus](signed/README.md)** · [Paper](signed/ring.pdf). The signed inequality now covers all legs through six. It improves both sides of the original averaged inequality. The new estimate decreases by at least 81% of the normalized volume loss to first order near Barnes–Wall. A local correction gives a factor $3901/4096$ near every reference as in [the volume argument](slopes/README.md), even with inward crossings at six.

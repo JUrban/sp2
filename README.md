@@ -4,7 +4,7 @@
 
 **[Lattice packing in dimension sixteen](followup/solo16/single/single.pdf)** · [Standard Python checker and instructions](followup/solo16/single/README.md) · [Earlier 19-page version](followup/solo16/lattice/lattice.pdf). The 14-page research draft gives a computer-assisted argument that the Barnes–Wall lattice is the unique optimal packing lattice in dimension 16 up to similarity. The mathematics and software await independent review.
 
-For **arbitrary packings** in dimension 16, the [verified upper bound](followup/general16/flat/README.md) is **0.022428351631302**. The target is $\pi^8/(16\cdot8!)=0.01470816439743\ldots$. The general problem remains open. See the [replay instructions](followup/general16/flat/README.md#reproduction) and [checks on a standalone copy](followup/general16/flat/replay/).
+For **arbitrary packings** in dimension 16, the [verified upper bound](followup/general16/tier/README.md) is **0.022423511124468**. The target is $\pi^8/(16\cdot8!)=0.01470816439743\ldots$. The general problem remains open. See the [replay instructions](followup/general16/tier/README.md#reproduction) and [checks from clean archives](followup/general16/tier/replay/).
 
 **[Packing rounded copies of the Barnes–Wall Voronoi cell](followup/general16/replace/tiles/tiles.pdf)** · [Conditions and review notes](followup/general16/replace/tiles/README.md). The sharp density holds for all congruent copies, with a fixed positive amount of rounding. This leaves the sphere case open.
 

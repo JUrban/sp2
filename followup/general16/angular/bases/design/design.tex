@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Pair recovery and second moment at 288 points},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PAIR RECOVERY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\fr}{\mathrm{F}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Var}{\mathcal V}
+\newcommand{\tri}{\mathcal D}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+{\noindent\color{leaf}\sffamily\bfseries RESEARCH DRAFT\quad / \quad FINITE SPHERE PACKING}\par
+\vspace{6pt}
+{\noindent\LARGE\bfseries\color{ink}Pair recovery and second moment\\[3pt]
+at 288 points in dimension sixteen\par}
+\vspace{6pt}
+Let $X\subset\R^{16}$ have 288 points at mutual distances at least
+two. With $\bar x$ its centroid, set
+\[
+ I=\sum_{x\in X}|x-\bar x|^2,\qquad
+ P=\{\sqrt{288/I}\,(x-\bar x):x\in X\}.
+\]
+Thus $P$ has mean squared radius one.
+For $k=2,3,4$ let $E_k$ be the sum of $p^{\otimes k}$ over $p\in P$
+minus 288 times its mean on the unit sphere. Tensor norms are
+Euclidean. Write
+\[
+ V=\sum_{p\in P}(|p|^2-1)^2 .
+\]
+A reference consists of nine mutually unbiased orthonormal bases
+and their negatives, scaled to radius $\sqrt{8/3}$ and translated.
+Products between unit vectors from different bases have magnitude
+$1/4$.
+\begin{theorem}\label{main}
+Either of the following hypotheses suffices for
+\[
+           \boxed{\quad I\ge 768,\qquad
+           \text{with equality precisely for the references.}\quad}
+\]
+\begin{enumerate}
+\item In $P$ some partition into pairs has midpoints $b_i$ with
+$\sum_i |b_i|^2\le 4\cdot10^{-5}$.
+\item The configuration satisfies
+$V\le10^{-7}$, $\norm{E_3}\le1/100$ and $\norm{E_4}\le1/100$.
+\end{enumerate}
+\end{theorem}
+Part 1 allows, for example, every midpoint in the \emph{original}
+scale to lie within $1/2000$ of $\bar x$, since
+$288I\ge4\binom{288}2$. Part 2 requires no prescribed pairing.
+The bounds on the moment errors are on sums, not averages.
+The minimum over all 288-point sets remains a separate question.
+
+We use the variable-radius quartic estimate from the companion
+paper \cite{paired}. The new steps are to detect the pairs,
+sum the moment errors with their signs, and prove that even fairly
+small motions breaking the symmetry must increase the moment.
+All decimals below denote exact rational numbers.
+\newpage
+\section{The triangle sum on a sphere}\label{sphere}
+
+Here is the calculation behind pair detection. A spherical
+$4$-design has the same average as the unit sphere on all
+polynomials of degree at most four.
+\begin{prop}\label{exact}
+Let $n\ge10$, $s=1/\sqrt n$. A spherical $4$-design in
+$\R^n$ with distinct scalar products at most $s$ has at most
+$n(n+2)$ points. At equality it is antipodal and comes from
+a complete system of $n/2+1$ real mutually unbiased bases.
+\end{prop}
+\begin{proof}
+Suppose $N\ge n(n+2)$. Fix distinct points $u,v$ and put
+$t=u\cdot v$, $x=u\cdot w$, $y=v\cdot w$. Sum the nonnegative
+quantity $(s-x)(s-y)(x-y)^2$ over all $w\ne u,v$.
+Using spherical moments and deleting the two endpoints gives
+\[
+ (1-t)\left[
+    \frac{N}{n(n+2)}(4s^2+4t)+2(1-s)(s-t)(1-t)\right]\ge0 .
+\]
+Indeed the quadratic average of $(x-y)^2$ is $2(1-t)/n$ and
+that of $xy(x-y)^2$ is $(1-t)(4t-2)/(n(n+2))$.
+For $t<-s^2$ replacing $N$ by $n(n+2)$ can only increase the
+left side, giving
+\[
+             2(1-t^2)((1-s)t+s+s^2)\ge0 .
+\]
+Thus $t=-1$ or $t\ge-a$ where $a=s(1+s)/(1-s)$.
+
+If $u$ has no antipode, $f(x)=(x+a)(x-s)(x+s/2)^2$ must
+sum to at most zero over $w\ne u$. At $N=n(n+2)$ its sum is
+\[
+   \frac{4-10s-9s^2+5s^3+3s^4+s^5}{4(1-s)}>0 .
+\]
+The numerator decreases up to $1/\sqrt{10}$ by differentiation,
+and is positive there. This computation uses the row sums
+$N-1,-1,n+1,-1,2$ of the powers from zero through four.
+The spherical mean of $f$ is therefore positive since $f(1)>0$,
+so the contradiction holds for all larger $N$ too.
+Every point has an antipode.
+
+Now $t^2(t^2-s^2)$ is nonpositive except on the diagonal and
+antipodes. Its row sum is
+$N(3/(n(n+2))-1/n^2)$, hence $N\le n(n+2)$.
+At equality all products off these two positions belong to
+$\{0,\pm s\}$. On one unit representative per line take the Gram
+matrix of $uu^t-I/n$. It has diagonal $1-1/n$, and off-diagonal
+entries $0,-1/n$, the latter occurring $n-1$ times per row by
+the second moment. Its trace and squared trace norm both equal
+$(n-1)(n+2)/2$, its rank bound. Hence it is a projection.
+Its complementary projection has entries $0,1/n$, so intersecting
+rows are identical by equality in Cauchy--Schwarz. This gives
+the stated bases.
+\end{proof}
+\newpage
+\section{Setting up the variable-radius problem}
+
+Cohn, de Laat and Leijenhorst \cite{CDL} proved spherical
+optimality at 288 points without the design hypothesis, as well
+as uniqueness and universal optimality. Cheng \cite{Cheng}
+proves a one-sided spherical bound in large dimensions, including
+the other Kerdock spherical codes beyond their range. In
+particular, the point of Proposition~\ref{exact} here is the
+short argument that one can deform to handle unequal radii.
+The two uses of a third point below have different roles.
+The first detects possible pairs by the triangle sum. The second
+controls their motion through two contact inequalities. For
+comparison, the leading loss in Cheng's pair estimate, from the
+derivative at $-1$ of $t^4-s^2t^2+(2s/3)t^3$, is
+$4-2s^2-2s$. At $s=1/4$ this is exactly $3s^2\cdot18$, the
+main quadratic cost on third points at a spherical design.
+
+\paragraph{Reduction.}
+In proving the theorem assume $I\le768$. All squared distances in
+$P$ are then at least $3/2$. We will show that $P$ consists of
+the unit directions of a reference. Since some squared distances
+will equal $3/2$, the original scale must have $I=768$.
+Conversely a reference has the asserted moment and has $V=0$
+and $E_3=E_4=0$. For the fourth moment, the traceless projectors
+in each basis resolve the identity on the space of traceless
+diagonal matrices in that basis. These nine spaces are mutually
+orthogonal and their dimensions add to 135. Thus for any unit $w$
+the sum over the 144 lines of $((u\cdot w)^2-1/16)^2$ is $15/16$.
+Doubling and using the second moment yields the fourth moment
+three for $P$. The companion paper gives explicit coordinates.
+
+\paragraph{Notation for sums.}
+Write $Z_p=|p|^2-1$ and let $M_j=\sum_p p^{\otimes j}$.
+Then $M_1=0$, $M_2=18I_{16}+E_2$, $M_3=E_3$ and
+\[
+  (M_4)_{ijkl}=\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}
+                     +\delta_{il}\delta_{jk}+(E_4)_{ijkl}.
+\]
+An argument repeated in a multilinear expression is indicated
+by a power, as in $M_4(c^2,v^2)=M_4(c,c,v,v)$.
+Put $D_j=\sum_p Z_p p^{\otimes j}$. Then
+\[
+ D_0=0,\qquad D_2=\Tr E_4-E_2,\qquad \Tr D_2=V .
+\]
+On a symmetric tensor $\Tr$ contracts any two slots.
+
+Sections 3--5 prove that the hypotheses of part 2 produce the
+pairing needed in part 1. Readers interested only in part 1
+can proceed directly to Section 6.
+\newpage
+\section{Detecting a partner}
+
+Throughout Sections 3--5 put $e_j=\norm{E_j}$ and assume $V\le
+10^{-7}$, $e_3,e_4\le.01$. In particular $|Z_p|<.0004$.
+We use
+\begin{equation}\label{elem}
+ e_2\le.041,\qquad \norm{D_1}\le4.25\sqrt V,\qquad
+ \norm{D_2}\le1.42\sqrt V .
+\end{equation}
+First the trace of $E_4$ has norm at most $4e_4$. For a
+traceless symmetric matrix $T$ of norm one,
+$\sum_p(p^tTp)^2\le2+e_4$ by $M_4$. Cauchy--Schwarz gives
+$\norm{D_2}^2\le(2+e_4)V+V^2/16$ by its traceless and scalar
+parts. The trace identity now bounds $e_2$. Testing $D_1$
+against unit vectors gives the remaining assertion by $M_2$.
+
+For each $x\in P$ there is $y\ne x$ with $x\cdot y<-.6$.
+In fact all other products are at most $.2504$ by the distance
+constraint. Sum
+\[
+       f(t)=(t+.6)(t-.2504)(t+.18)^2
+            =\sum_{j=0}^4 f_jt^j
+\]
+on the other points. The sum is positive, since a lower bound is
+\[
+ 288 f_0+f_2(18-.041)(1-.0004)
+ -.01|f_3|(1.0004)^{3/2}
+ +(3-.01)(1-.0004)^2 - f(1.0004)>.04.
+\]
+Here $f_2>0$. This forces the claimed product.
+
+Fix such $x,y$ and for the moment use lower-case letters local to
+this pair. Set
+\[
+ c=(x+y)/2,\quad v=(x-y)/2,\quad r=|c|^2,\quad q=|v|^2,\quad
+ h=c\cdot v,\quad d=r+q-1,\quad A=1/4+d/2 .
+\]
+Then $|d|\le.0004$, $|h|\le.0002$, $r\le.201$ and
+$.798\le q\le1.0004$. For a point $p$ use the letters
+$C=c\cdot p$, $Y=v\cdot p$. With
+$L(x,p)=(|x-p|^2-3/2)/2$ we have
+\[
+ L(x,p)=A+Z_p/2-C+h-Y,\qquad L(y,p)=A+Z_p/2-C-h+Y .
+\]
+Thus $\sum_{p\ne x,y}L(x,p)L(y,p)(h-Y)^2\ge0$.
+This is the triangle sum of Section 1 divided by four.
+\newpage
+\paragraph{Exact expansion.}
+Insert the endpoints in the sum and correct by adding
+$\tfrac32(2q-3/4)q^2$. Expanding the polynomial
+$[(A+Z_p/2-C)^2-(h-Y)^2](h-Y)^2$ gives
+\begin{equation}\label{D}
+  0\le \Psi+R_2+R_3+R_4+R_Z ,
+\end{equation}
+where
+\begin{align*}
+ \Psi={}&q\left(\tfrac{51}8d-\tfrac78 r+\tfrac92d^2+3(d-r)^2\right)\\
+       &+(288A^2+72A+18r+2-108q)h^2-288h^4,\\
+ R_2={}&(A^2-6h^2)E_2(v^2)+4Ah E_2(c,v)+h^2 E_2(c^2),\\
+ R_3={}&-2A E_3(c,v^2)-2h E_3(c^2,v)+4h E_3(v^3),\\
+ R_4={}&E_4(c^2,v^2)-E_4(v^4),\\
+ R_Z={}&A D_2(v^2)-2Ah D_1(v)
+        -\sum_p Z_p C(h-Y)^2+\tfrac14\sum_p Z_p^2(h-Y)^2.
+\end{align*}
+For example, the pure $q,r$ term of $\Psi$ before rearrangement
+is $q(18A^2+r-33q/8+3q^2)$. The coefficient of $h^2$ is negative.
+
+\paragraph{First bound on the midpoint.}
+In the ranges just established, $|R_2|<.0027$,
+$|R_3|<.0023$, $|R_4|<.0101$. For the last term,
+$|C|<.45$, $|h-Y|\le1.001$, and
+\[
+  \sum_p(h-Y)^2=288h^2+M_2(v^2)<18.06 .
+\]
+Thus $|R_Z|<.0008$ by \eqref{elem} and
+$\sum_p|Z_p||C|(h-Y)^2\le .45\cdot1.001\sqrt{18.06 V}$.
+It follows that
+\[
+  q(.875-.0024-3r)r
+  \le .0159+1.0004\left(\tfrac{51}8\cdot.0004+
+                                    7.5\cdot.0004^2\right)<.0185 .
+\]
+Successive substitution of $r\le.201,.09,.04$ on the left,
+with $q\ge.9996-r$, gives $r\le.09,.04,.026$.
+In particular $r\le.03$. There is just one possible such partner
+because two would be at distance at most $4\sqrt{.03}<\sqrt{3/2}$.
+The product condition is symmetric, so the partners partition $P$.
+\newpage
+\section{Cancellation across pairs}
+
+Use subscripts $i$ for the 144 pairs, writing $C_i,Y_i$ for
+the scalar products with $p$. Set $B=\sum r_i$. We have
+\begin{equation}\label{pairmom}
+ \sum d_i=0,\qquad 2\sum d_i^2+8\sum h_i^2=V,\qquad
+ \sum v_i v_i^t=9I_{16}+E_2/2-\sum c_i c_i^t\preceq9.021 I_{16}.
+\end{equation}
+For a tensor $T$ of order $k\ge1$ it follows by Cauchy--Schwarz
+on all but the first slot that
+\begin{equation}\label{vsum}
+       \sum_i T(v_i^k)^2\le9.021(1.0004)^{k-1}\norm T^2 .
+\end{equation}
+We will use the estimates
+\begin{align}
+ \sum_i\Psi_i&\le 7.1V-.75B,\label{s1}\\
+ \sum_i R_{4,i}&\le-e_4^2/2+.071B,\label{s4}\\
+ \sum_i R_{3,i}&\le 56V+.005B,\label{s3}\\
+ \sum_i R_{2,i}&\le e_2^2/32+.54e_2\sqrt V+.01B+.1 V,\label{s2}\\
+ \sum_i R_{Z,i}&\le \ip{E_2}{D_2}/8+11V+.001 B+
+                           3.1\sqrt{VB} .\label{sz}
+\end{align}
+To see \eqref{s1}, $\sum q_i d_i\le V/2+.0004B$.
+Use $(d_i-r_i)^2\le d_i^2+.0308r_i$,
+$.969\le q_i\le1.0004$, and omit the negative terms in $h_i$.
+For \eqref{s4} insert the actual fourth moment. We get
+\[
+ \sum R_{4,i}
+  =-\tfrac12(e_4^2+3V)+
+     7\sum E_4(c_i^2,v_i^2)+\sum E_4(c_i^4).
+\]
+Here the double trace of $E_4$ is $V$, so its product with the
+spherical tensor is $3V$. The last two terms are at most
+$.01(7\cdot1.0004+.03)B$ together.
+
+For \eqref{s3}, using $M_3=E_3$ gives
+\[
+ -\tfrac12\sum E_3(c_i,v_i^2)
+      =-e_3^2/12+\tfrac16\sum E_3(c_i^3).
+\]
+In the other terms, $4|\sum h_i E_3(v_i^3)|\le4.26 e_3\sqrt V$
+by \eqref{vsum}. Completing the square costs at most $54.45 V$.
+The remaining terms, including the $c_i^3$ term, cost at most
+$.00031B+.0071\sqrt{VB}$ by $e_3\le.01$, $|h_i|\le.0002$
+and \eqref{pairmom}. This implies \eqref{s3}.
+\newpage
+\paragraph{The second moment.}
+For \eqref{s2}, the $1/16$ in $A_i^2$ contributes at most
+$e_2^2/32+.0026B$ by \eqref{pairmom} and $\Tr E_2=0$.
+The rest of $A_i^2$ has size at most $.251|d_i|$, costing
+$.54 e_2\sqrt V$ by \eqref{vsum}. The remaining terms are
+bounded by
+\[
+  .041\left[(6\cdot1.0004+.03)V/8+
+           1.001\sqrt{1.0004\,VB/8}\right]\le .1 V+.007B .
+\]
+
+\paragraph{The terms with radial errors.}
+In $\sum A_i D_2(v_i^2)$, the constant part of $A_i$ gives
+\[
+        9V/4+\ip{E_2}{D_2}/8-\tfrac14\sum_i D_2(c_i^2).
+\]
+The last term costs at most $.001B$ by \eqref{elem}, and the
+nonconstant part costs $1.52V$ by \eqref{vsum}.
+The $D_1$ term in \eqref{D} costs $2.3V$ by \eqref{elem},
+\eqref{pairmom} and \eqref{vsum}. For the other two terms,
+\begin{align*}
+ \sum_{i,p} Z_p^2(h_i-Y_i)^2 &\le9.1V,\\
+ \sum_{i,p} C_i^2(h_i-Y_i)^2 &\le1.03B+.3V .
+\end{align*}
+For the first, the norm in $i$ of $(h_i-Y_i)$ is at most
+$\sqrt{V/8}+\sqrt{9.021\cdot1.0004}$. For the second,
+$\sum_{i,p} C_i^2Y_i^2=\sum_i M_4(c_i^2,v_i^2)\le1.011B+V/4$.
+The norm of the array $(h_i C_i)$ is at most
+$.0002\sqrt{18.041B}$. The triangle inequality gives the
+claim. Consequently the last two terms in $R_Z$ cost at most
+\[
+       9.1V/4+\sqrt{9.1V(1.03B+.3V)}\le4V+3.1\sqrt{VB} .
+\]
+This proves \eqref{sz}.
+
+\paragraph{Why the mixed term is harmless.}
+For a traceless symmetric $T$, symmetrizing $I_{16}\otimes T$
+over the four slots gives a tensor of squared norm
+$\frac{20}6\norm T^2$. Indeed among the six placements of
+$I_{16}$, the inner product of a term with the others counts
+four copies of $\norm T^2$ and one zero. Thus
+\[
+   \ip{E_2}{D_2}=\ip{E_2}{\Tr E_4}-e_2^2
+                      \le \sqrt{20/6}\, e_2e_4-e_2^2 .
+\]
+\newpage
+\section{A bound for the recovered midpoints}
+
+The combination of the three tensor terms is now favorable.
+Completing the square in $e_4$ and then in $e_2$ yields
+\[
+ -e_4^2/2+e_2^2/32+\ip{E_2}{D_2}/8+.54e_2\sqrt V
+     \le -.06e_2^2+.54e_2\sqrt V\le1.22 V .
+\]
+Sum \eqref{D} and use \eqref{s1}--\eqref{sz}. The result is
+\[
+ .66 B\le 76V+3.1\sqrt{VB}\le 85.61 V+.25 B .
+\]
+We have proved the following estimate.
+\begin{prop}\label{found}
+For $P$ under the hypotheses of Theorem~\ref{main}(2) with
+$I\le768$, matching each point to the sole other point with
+scalar product less than $-.6$ gives
+\[
+                 \sum_i |c_i|^2\le210\sum_p (|p|^2-1)^2 .
+\]
+\end{prop}
+In particular $B\le2.1\cdot10^{-5}$, as needed in part 1.
+
+\paragraph{What remains even after finding the pairs.}
+The bound would prove antipodality immediately for an inscribed
+configuration. When radii vary there is a second problem. The
+variation can be concentrated on the two ends of the same pair,
+and even a very small sum of midpoint motions could conceal some
+loss in the separation of the lines.
+
+In the rest of the proof we drop the conditions on $V,e_3,e_4$.
+We use part 1's matching, with no restriction on how it was
+obtained. The moment errors will now be measured on the
+\emph{lines} through the two points in each pair, using weights
+determined by their lengths. The argument will bound all the
+midpoint movements at once, without first aligning to a known
+configuration. It is important to keep the constraints from
+both choices of signs between two pairs. The sum of their
+contributions detects motions even in the orthogonal complement
+of the line through either pair.

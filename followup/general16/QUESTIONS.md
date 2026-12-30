@@ -2,7 +2,7 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 23:38 UTC, December 29. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 00:05 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
@@ -16,11 +16,13 @@ $$
    \int U(x-p)\log W(x)\,dx\le0,\qquad
    \int U(x-p)/W(x)\,dx\ge16 .
 $$
-The last condition gives a fractional volume at each site. Test the strength of the scalar inequalities and see whether an averaged statement can exploit the equation $(1-\Delta/(4\pi^2 a))W=V$. Finite derivative tests on $C$ in place of smoothing violate the first bound, so the positive tails matter. Before investing in a conditional proof look for actual configurations violating the proposed inequality.
+The last condition gives a fractional volume at each site. A stronger condition requiring $W\le1$ globally fails for parameters from $3/5$ up by the [four-block example](defect/cardinal/mean/corona/README.md). The excess there occurs in a hole.  Test the strength of the scalar inequalities and see whether an averaged statement can exploit the equation $(1-\Delta/(4\pi^2 a))W=V$. Finite derivative tests on $C$ in place of smoothing violate the first bound, so the positive tails matter. Before investing in a conditional proof look for actual configurations violating the proposed inequality.
 
 **Can the local rule pay for itself?** The [axial averages](defect/columns/axial/README.md) work. Above ten the hypotheses are confined to contact spheres of size greater than 3900. Below ten there remains a very strong rule. Can bad pairs amortize themselves? First return to the general problem. Look for necessary inequalities for a density maximum that fail on the witness to the three-point obstruction. A global product rule alone is too strong for pieces separated by gaps.
 
 **Pricing the positive pairs.** The [spectrum comparison](defect/cardinal/prob/README.md) gives both an integrated derivative estimate and [sampling on arbitrary separated sets](defect/cardinal/prob/sites/README.md). [All center values](defect/cardinal/prob/sites/frame/README.md) are insufficient to pay for positive pairs even among saturated packings just below target density when using the first weight alone. The examples can be shortened by whole layers. Can we impose a necessary condition on collective motion that will preclude such an imbalance? Since the sharp target concerns a density maximum, try to pass first to a maximizer subject to the given number of periodic orbits, or to a packing with no profitable finite replacement. The [pressure selection](forces/README.md) now gives such a maximizer with strong conditions at all thresholds, including the first time a site joins the short-edge graph. The determinant criterion is exact, but a sparse contact stress can ignore most of the sites. How can we use the simultaneous conditions or local replacement to capture long-range coherence?
+
+**Can marked moments help for arbitrary packings?** The [288-center theorem](angular/bases/README.md) uses a second harmonic with radial marks, controlled by the norm of the fourth harmonic. It is sharp with antipodes and still allows small symmetry-breaking defects. Is there a route without pairing? More generally, an estimate of a marked harmonic by a higher one may give information on the possible shell profiles or on the distribution of near contacts in unrestricted density. Compare it to the full three-point positive test before investing.
 
 **How far can rank constraints reach?** The [finite range](angular/finite/README.md) now has explicit stability at every size through twice the dimension. The induction adds the nonnegative top eigenvector to affine dependencies. A plain affine weight in squared radius does not expose the intermediate minima. At a much larger scale, is there a comparable quantity involving the projection onto dependencies of polynomials on a contact shell, for which the rank constraint has not already been captured by pair or triple averaging? On the small scale, study stability of the matching in a codimension-one slice where heights vary, as occurs for common neighbors. [Opposite diagonal sums](angular/opposite/README.md) had very limited impact in a numerical trial, so do not simply add more such sums one at a time.
 

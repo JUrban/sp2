@@ -10,7 +10,7 @@ Normalize minimum separation to $\sqrt2$. Number density counts centers per unit
 * **17D.** [Half-grid translates of $D_{16}^+$](antipodal.md) at arbitrary heights have sharp number density $16\sqrt2$ without requiring maximal bundles. The ingredient is a bound of 32 for antipodal binary codes of length 16 and distance seven.
 * **14–23D.** [The full table](layers.md) gives sharp results for independently oriented full layers. The maxima coincide with the workspace lattice lower benchmarks in every row, and with the unrestricted lower benchmarks in 15–17D. The 20D arbitrary-base statement uses the workspace 4D theorem as an external input. [Many nonperiodic sharp examples](equality17.md) occur in dimensions 17 and 18. [Explicit vacancy bounds](vacancies.md) allow incomplete layers as well.
 
-Independent rotations of arbitrary single checkerboards over a line remain open here in dimensions 14 and higher. The 16D periodicity result assumes the half-unit grid of heights is full. Upper density alone allows exceptional gaps.
+The [December 30 follow-up](../../followup/general16/towers/line/README.md) handles independent rotations of single checkerboards at arbitrary real heights in dimensions 15 and 16. The 14D statement above still has the common-frame assumption. The 16D periodicity result assumes the half-unit grid of heights is full. Upper density alone allows exceptional gaps.
 
 ## Verification
 

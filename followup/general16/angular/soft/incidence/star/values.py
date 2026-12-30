@@ -1,0 +1,231 @@
+"""Independent proof by scalar evaluation and rational interpolation. Standard library."""
+
+from fractions import Fraction as R
+from functools import lru_cache as memo
+from itertools import product, combinations_with_replacement
+from math import comb, lcm
+from pathlib import Path
+import json
+import sys
+
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+
+raw = list(map(R, json.loads(Path(sys.argv[1]).read_text())))
+scale = lcm(*(x.denominator for x in raw))
+integers = iter(int(scale * x) for x in raw)
+b2, b4, b6 = [next(integers) for _ in range(3)]
+assert min(b2, b4, b6) > 0
+
+
+def read(n):
+    rows = [[next(integers) for _ in range(n - i)] for i in range(n)]
+    A = [[rows[min(i, j)][abs(i - j)] for j in range(n)] for i in range(n)]
+    B = [[R(x) for x in r] for r in A]
+    while B:
+        assert B[0][0] > 0
+        B = [[v - row[0] * w / B[0][0] for v, w in zip(row[1:], B[0][1:])] for row in B[1:]]
+    return A
+
+
+M = [read(n) for n in (12, 12, 12, 12, 11, 11)]
+assert not list(integers)
+print("Schur tests passed")
+
+# Inner products are scaled by four. Use a second integer scale B for grid evaluations.
+B = 16**3
+L = 16 * B**2
+unit = 4319 * 16 * B**3
+zunit = 224 * L**5
+kernel = scale * unit**2 * zunit
+pair = scale * 15 * 17 * 19 * L**3
+base = lcm(kernel, pair)
+cost = 3 * 4318 * 4319 * base
+assert cost % kernel == cost % pair == 0
+# The final claim is also multiplied by 1500000 to include the price.
+
+
+@memo(None)
+def columns(X):
+    x = R(X, B)
+    # Entries indexed by -4,-2,-1,0,1,2. Values at either join are unambiguous.
+    if -4 <= x <= -3:
+        g = [1, 0, 0, 0, 0, 0]
+        a = x + 4
+        extra = [a, 2 * a * a - a, 8 * a**3 - 8 * a * a + a, 0, 0, 0, 0]
+    elif x == -2 or x == 2:
+        g = [0, int(x < 0), 0, 0, 0, int(x > 0)]
+        extra = [0] * 7
+    elif -1 <= x <= 0:
+        g = [0, 0, -x, 1 + x, 0, 0]
+        extra = [0, 0, 0, x + x * x, x * x + x**3, 0, 0]
+    else:
+        assert 0 < x <= 1
+        g = [0, 0, 0, 1 - x, x, 0]
+        extra = [0, 0, 0, 0, 0, x - x * x, 3 * x * x - x - 2 * x**3]
+    zero = [g[i] - R(c, 4319) for i, c in zip((0, 1, 2, 4, 5), (1, 280, 1024, 1024, 280))]
+    moment = [sum(v * R(j, 2) ** i for v, j in zip(g, [-4, -2, -1, 0, 1, 2])) for i in range(5)]
+    U = [zero, g[1:], g[1:], g[1:], moment[:4], moment[:3] + [moment[4]]]
+    result = []
+    for row in U:
+        t = [v * unit for v in row + extra]
+        assert all(w == int(w) for w in t)
+        result.append(list(map(int, t)))
+    return result
+
+
+def dot(a, b):
+    assert len(a) == len(b)
+    return sum(i * j for i, j in zip(a, b))
+
+
+@memo(None)
+def left(X):
+    u = columns(X)
+    return [[dot(row, u[j]) for row in mat] for j, mat in enumerate(M)]
+
+
+@memo(30000)
+def factors(A, C):
+    return [(1 + 3 * j * j) * dot(row, v) for j, (row, v) in enumerate(zip(left(A), columns(C)))]
+
+
+def projected(X, Y, Z):
+    # The four-scaled input X is opposite the pole.
+    a = 4 * B * X - Y * Z
+    b = (L - Y * Y) * (L - Z * Z)
+    c = a * a
+    t = [
+        224 * L**5,
+        224 * L**4 * a,
+        16 * L**3 * (15 * c - b),
+        16 * L**2 * a * (17 * c - 3 * b),
+        L * (19 * 17 * c * c - 6 * 17 * b * c + 3 * b * b),
+        a * (21 * 19 * c * c - 10 * 19 * b * c + 15 * b * b),
+    ]
+    return dot(t, factors(min(Y, Z), max(Y, Z)))
+
+
+@memo(None)
+def single(X):
+    u = X * X
+    v = 16 * u - L
+    w = 20 * 18 * u * u - 6 * 18 * L * u + 3 * L * L
+    z = 24 * 22 * 20 * u**3 - 15 * 22 * 20 * L * u * u + 45 * 20 * L * L * u - 15 * L**3
+    d = b2 * 17 * 19 * L**2 * v + b4 * 19 * L * w + b6 * z
+    Bx = d * 4319 + (b2 + b4 + b6) * 15 * 17 * 19 * L**3
+    return Bx * 4318 * (base // pair) + projected(4 * B, X, X) * 4319 * (base // kernel)
+
+
+@memo(None)
+def score(X, incidence):
+    u = abs(X)
+    if -4 * B <= X <= -3 * B:
+        return (X + 4 * B) * B**2
+    if u > B:
+        return 0
+    weight = u * u * (B - u)
+    if not incidence:
+        return weight
+    if X >= 0:
+        return weight - 12000 * u * (B - u) * B
+    return weight - 500 * u * (3 * u - 2 * B) * (3 * B + 5 * u)
+
+
+def sample(X, Y, Z):
+    total = projected(X, Y, Z) + projected(Y, Z, X) + projected(Z, X, Y)
+    poly = 4318 * 4319 * (base // kernel) * total + single(X) + single(Y) + single(Z)
+    extra = score(X, Y == Z == 2 * B) + score(Y, Z == X == 2 * B) + score(Z, X == Y == 2 * B)
+    return 1500000 * B**3 * poly + cost * extra
+
+
+def determinant(X, Y, Z):
+    return 32 * B**3 - 2 * B * (X * X + Y * Y + Z * Z) + X * Y * Z
+
+
+@memo(None)
+def inverse(n):
+    # The Bernstein collocation matrix is scaled uniformly by n**n.
+    A = [
+        [R(comb(n, j) * i**j * (n - i) ** (n - j)) for j in range(n + 1)]
+        + [R(i == j) for j in range(n + 1)]
+        for i in range(n + 1)
+    ]
+    for j in range(n + 1):
+        m = A[j][j]
+        A[j] = [w / m for w in A[j]]
+        for k in range(n + 1):
+            if k != j:
+                w = A[k][j]
+                A[k] = [u - w * v for u, v in zip(A[k], A[j])]
+    den = lcm(*(x.denominator for row in A for x in row[n + 1 :]))
+    return [[int(den * x) for x in row[n + 1 :]] for row in A]
+
+
+def points(label, n):
+    # Read inner magnitudes in decreasing order, with all sign words.
+    for grid in product(range(n + 1), repeat=sum(abs(a) != 2 for a in label)):
+        it = iter(grid)
+        x = []
+        last = B
+        for a in label:
+            if abs(a) == 2:
+                x.append(B * a)
+            elif a == 0:
+                x.append(-4 * B + B * next(it) // n)
+            else:
+                z = last * next(it)
+                assert z % n == 0
+                last = z // n
+                x.append(a * last)
+        yield tuple(x)
+
+
+def table(label, n, func):
+    data = [func(*v) for v in points(label, n)]
+    for _ in range(sum(abs(a) != 2 for a in label)):
+        lines = [data[i : i + n + 1] for i in range(0, len(data), n + 1)]
+        data = [dot(w, line) for w in inverse(n) for line in lines]
+    # Positive scaling has no effect on a sign test. Round upward to keep integers small.
+    shift = max(0, max(abs(x).bit_length() for x in data) - 120)
+    return [-((-x) >> shift) for x in data]
+
+
+def divide(data, n):
+    # Halve the last variable then move it to the front.
+    lo = [[] for _ in range(n + 1)]
+    hi = [[] for _ in range(n + 1)]
+    for i in range(0, len(data), n + 1):
+        row = data[i : i + n + 1]
+        for j in range(n + 1):
+            lo[j].append(row[0])
+            hi[n - j].append(row[-1])
+            row = [(x + y + 1) // 2 for x, y in zip(row, row[1:])]
+    return sum(lo, []), sum(hi, [])
+
+
+def visit(p, q, depth):
+    if max(p) <= 0 or max(q) < 0:
+        return 1, depth
+    assert depth < 64 and len(p) > 1
+    a, b = divide(p, 16)
+    c, d = divide(q, 4)
+    n, i = visit(a, c, depth + 1)
+    m, j = visit(b, d, depth + 1)
+    return m + n, max(i, j)
+
+
+seen = total = height = 0
+for k in range(3, -1, -1):
+    for constant in combinations_with_replacement([-2, 0, 2], 3 - k):
+        for signs in product([-1, 1], repeat=k):
+            label = constant + signs
+            p = table(label, 16, sample)
+            q = table(label, 4, determinant)
+            n, h = visit(p, q, 0)
+            print(label, n, h, flush=True)
+            total += n
+            height = max(height, h)
+            seen += 1
+assert seen == 42
+print("PASS", seen, "charts", total, "leaves", height, "max depth")

@@ -21,3 +21,5 @@ If the physical sign issue can be addressed, this gives a Gaussian plus an expli
  \Psi_t=D\frac{h\psi-HM(H)J}{h-H}.
 \]
 On the imaginary axis the extra integrand factor is $4/(4+(1-x^2)H)$. On the physical axis $h=-4\sin^2\alpha$, and both $K$ and $K_J$ are positive. Their ratio $K/K_J=(1-\alpha\cot\alpha)/(2\sin^2\alpha)$ is at least $1/6$ over the whole range. This handles the branch globally. The predicted reciprocal mass is $4\pi D(H+2)=c(it)^2(a(it)^2+b(it)^2)$. The simple additional multiple of the earlier modular kernel costs only $O(e^{-2\pi t})$ at large $t$.
+
+At physical height tending to infinity, $h=-256e^{-2\pi y}+O(e^{-4\pi y})$, so the new Laplace kernel tends to $4\pi D/H$. Thus the price at squared distance two vanishes and at zero equals $-4\pi D/H=-a(it)^2 b(it)^2$. The predicted identity for the Gaussian sum on Barnes–Wall is $\Theta_t=16a^2b^2+c^2(a^2+b^2)$. The leading coefficient of $e^{-2\pi t}$ is $4096+224=4320$, as it should be.

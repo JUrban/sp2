@@ -4,6 +4,9 @@ The aim is the sharp unrestricted packing bound in 16 dimensions. The soft kissi
 
 ## Results at a glance
 
+* **[Signed first annulus](signed/README.md)** · [Paper](signed/ring.pdf). The signed inequality now covers all legs through six. It improves both sides of the original averaged inequality. The new estimate decreases by at least 81% of the normalized volume loss to first order near Barnes–Wall. A local correction gives a factor $3901/4096$ near every reference as in [the volume argument](slopes/README.md), even with inward crossings at six.
+* [Joint neighborhoods of a contact](edgepair/README.md). Two numerical tests, with no bound from the new constraints. The strongest apparent gain was sensitive to angular sampling.
+
 * **[Signed chords](slopes/README.md)** · [Paper](slopes/slopes.pdf). The positive costs of the full-annulus theorem exceed the available tail by a factor of 17 on dilations of Barnes–Wall. A second inequality retains both signs for legs through squared length 4.05. It recovers 94.9% of the volume loss to first order even in nonperiodic deformations.
 
 * **[Global average](mean/README.md)** · [Paper](mean/weights.pdf). The mean score drops to less than 8049 through squared distance six, counting arbitrary mixtures. There is a quadratic penalty for deviations. With only this shared-neighbor cap in addition to the pair tests even the contact sphere costs more than 7842.42.
@@ -19,7 +22,7 @@ The aim is the sharp unrestricted packing bound in 16 dimensions. The soft kissi
 
 ### Verification
 
-Run the following command from this directory. It compares all 32 logs, including independent checks of the angular certificates, the two seed evaluations and the two Fourier sign verifications. Use Python 3.10+ with NumPy and python-flint. Keep the directory layout including the existing [prices script](../../defect/interpolate/full/even/quad/reverse/pay/prices.py) and [geometric allowances](../record/kr/upper_bounds/common.py). No solver or lattice optimality proof is needed.
+Run the following command from this directory. It compares all 43 logs, including independent checks of the angular certificates, the two seed evaluations and the two Fourier sign verifications. Use Python 3.10+ with NumPy and python-flint. Keep the directory layout including the existing [prices script](../../defect/interpolate/full/even/quad/reverse/pay/prices.py) and [geometric allowances](../record/kr/upper_bounds/common.py). No solver or lattice optimality proof is needed.
 
 ~~~sh
 bash check.sh

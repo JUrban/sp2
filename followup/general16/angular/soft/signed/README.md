@@ -1,5 +1,9 @@
 # Signed costs through the whole first annulus
 
+[Nine-page paper](ring.pdf) · [LaTeX](ring.tex) · [Rational slope check](rates.py) · [Log](rates.log)
+
+**Volume test.** Sections 5 to 8 give the first variation for arbitrary small local changes of the reference contact stars, allowing different rotations and unbounded drift. Near Barnes–Wall this retains at least $807893/995328$ of the normalized loss in volume to first order. For every reference subject to the design and rigidity hypotheses, a correction using only observed triangles recovers $3901/4096$. It assigns part of the slack to each edge of squared length between five and six in proportion to its distance in square from six. The amount is capped by an explicit linear function. The correction handles compression of the second shell. The neighborhood in which the first-order statement applies is existential. The angular inequality and the permitted deduction from it require no reference at all.
+
 In any finite packing of unit balls in dimension sixteen, put
 $x_{ab}=(|a-b|^2-4)/2$ for distinct centers and $\ell_{ab}=(1-x_{ab})_+$.
 All pair counts are ordered. For each pair $a,b$ put
@@ -65,6 +69,7 @@ The [direct check](direct.py) multiplies the rational polynomials and uses the B
 set -eo pipefail
 python -IB direct.py | diff -u direct.log -
 python -ISB interpolate.py | diff -u interpolate.log -
+python -ISB rates.py | diff -u rates.log -
 ~~~
 
 [First log](direct.log) · [Second log](interpolate.log). Both checks were run internally. The result is a research draft. A general density bound at Barnes–Wall still requires controlling the signed charges together with the modular tail.

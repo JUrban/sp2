@@ -1,0 +1,521 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Signed costs on the first annulus in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SIGNED COSTS ON THE FIRST ANNULUS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\dd}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\err}{\mathcal E}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\pre}{\mathcal L}
+\newcommand{\gam}{\frac{3901}{4096}}
+\newcommand{\gap}{\frac{2801}{311040}}
+\newcommand{\half}{\tfrac12}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Signed costs on the first annulus in dimension sixteen}\\[4pt]
+{\large\color{leaf} Weighted common neighbors and changes of volume}\\[7pt]
+{\footnotesize\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+\begin{abstract}
+We bound a weighted neighbor count through squared distance six
+by 4320 per center plus a signed sum over pairs with common
+neighbors. The estimate holds for every packing. Near Barnes--Wall
+the new expression for the density excess is negative to first
+order in volume expansion, keeping at least $81\%$ of the loss.
+A local correction recovers $95\%$ to first order, also for
+nonlattice references. The estimates allow nonperiodic placements.
+We need further control away from the reference packings.
+\end{abstract}
+
+\section{A bound for every packing}
+All packings have minimum distance at least two in $\R^{16}$.
+For two distinct centers $a,b$ put
+\[
+ d_{ab}=|a-b|^2,\quad x_{ab}=(d_{ab}-4)/2,\quad
+ \ell_{ab}=(1-x_{ab})_+,\qquad
+ m_j(a,b)=\sum_{c\ne a,b}(\ell_{ac}\ell_{bc})^j.
+\]
+Write $d=d_{ab}$, $z=x_{ab}$ and $X=4-d/2$. Define
+\begin{align*}
+ D(d)&=\frac{128(6-d)(8-d)}{d^5}+\frac{z(1-z)}{30}
+              \quad (4\le d\le6),\qquad D(d)=0\quad(d>6),\\
+ R(d)&=\frac{(X+4)^2 X(X^2-1)(X^2-4)}{46080},\\
+ J_{ab}&=R(d)\begin{cases}
+ [(1-z)^5+z^5/2]\,m_6(a,b) &4\le d<6,\\
+ m_3(a,b)&d\in(6,8)\cup(10,12),\\
+ m_6(a,b)&\text{otherwise}.
+ \end{cases}
+\end{align*}
+
+\begin{theorem}\label{main}
+For every finite packing of $N$ centers, with ordered sums,
+\begin{equation}\label{ineq}
+ \sum_{a\ne b} D(d_{ab})\ \le\ 4320N+\sum_{a\ne b} J_{ab}.
+\end{equation}
+One can add the nonnegative terms in \eqref{extra} to the left.
+The result holds per period with all images counted as neighbors.
+\end{theorem}
+Each contact contributes one on the left. Compared to \cite{soft},
+the bonus $z(1-z)/30$ increases from $z(1-z)/80$. The two
+positive charges now use $m_3\le m_1$ and there are negative charges
+on all the intervening intervals. The signed inequality of
+\cite{slopes} allowed legs only through squared distance $4.05$.
+\newpage
+\section{What the signed estimate gives for density}
+
+We use the modular function $G_C$ of \cite{rev}, with $C=24576/5$.
+Let $w(d)=G_C(\sqrt d)$. The function on $\R^{16}$ is Schwartz with
+nonnegative Fourier transform of value $16C$ at zero, and
+\[
+ w(0)=C-4320,\qquad w(4)=1,\qquad w(2n)=0\quad(n=3,4,\dots).
+\]
+Also $w(d)\le D(d)$ for $4\le d\le6$ by \cite[Lemma 4]{soft}.
+In a ball $B$ of radius $r\ge1$ and volume $V$ containing $N$
+centers, write $\sum_B$ for a sum over ordered distinct sites with
+the \emph{first} in $B$. Define
+\begin{equation}\label{excess}
+ \pre(B)=\sum_B w(d_{ab})-4320N,\qquad
+ \calS(B)=\sum_B \big[w(d_{ab})-D(d_{ab})+J_{ab}\big].
+\end{equation}
+In particular the entire signed modular tail beyond six is included.
+The two tests give
+\begin{equation}\label{transfer}
+ C(16N^2/V-N)\ \le\ \pre(B)+O(r^{15})
+                 \ \le\ \calS(B)+O(r^{15}).
+\end{equation}
+For the first test use Fourier positivity on the counting measure
+restricted to $B$ minus $(N/V)\ones_B\,dx$ as in \cite[Section 5]{soft}.
+The cross term uses $\int G_C=16C$, and the errors at the boundary
+are $O(r^{15})$ by rapid decay and separation. For the second,
+apply Theorem~\ref{main}. Boundary terms of bounded range have the
+same allowance. For periodic packings one may instead sum per period
+and drop both errors.
+
+\paragraph{The target.}
+It would suffice to bound $\calS(B)$ above by $o(r^{16})$ uniformly
+in $B$, allowing deductions from \eqref{extra}. This would give at
+most $1/16$ centers per unit volume and ball density at most
+$\pi^8/(16\cdot8!)$. The conclusion would also follow with
+$\kappa C(V/16-N)$ added to that upper bound for any fixed
+$\kappa\ge0$. An upper bound of zero on the bare pair sum cannot hold
+at low density in general. Two sites at squared distance nine have
+positive $w(9)$ and zero $D,J$, and the pair can be repeated at a
+large period.
+
+\paragraph{A test close to equality.}
+The earlier expression, with the two positive charges only, increases
+under dilation of Barnes--Wall by more than $1.63$ times the normalized
+loss of density \cite[Theorem 3]{slopes}. Therefore a nonpositive upper
+bound for that expression fails even arbitrarily close to equality.
+We will prove in Sections~\ref{near}--\ref{refund} that $\calS$ passes
+the test, including for motions that shorten distances originally at
+six. The corrected estimate applies to a whole family of references.
+\newpage
+\section{Proof of Theorem~\ref{main}}\label{proof}
+
+For a pair of legs with parameters $x,y\in[0,1]$ at a common
+center, write $d$ for the squared chord joining their endpoints.
+Define
+\[
+ T_0=1,\quad T_1=1+(x+y)/4-d/8,\quad
+ (k+14)T_{k+1}=(2k+14)T_1T_k-k(1+x/2)(1+y/2)T_{k-1}.
+\]
+Thus $T_k(x,y,d)$ is the normalized Gegenbauer polynomial in
+dimension sixteen at the cosine of the angle, multiplied by
+$[(1+x/2)(1+y/2)]^{k/2}$. The diagonal uses $y=x,d=0$.
+Write $R(d)=\sum_{k=0}^7 b_k T_k(0,0,d)$.
+
+Take the eight matrices $M_k$ of Section~\ref{data}. For $0\le i\le4$
+put $v_i(x)=\binom5i x^i(1-x)^{4-i}$. Define
+\begin{gather*}
+ g(x)=(1+x/2)^4,\quad A(x)=(1-x)/g(x),\quad
+ h(x)=v(0)^tM_0v(x)/b_0,\\
+ F(x,y,d)=\sum_{k=0}^7 v(x)^tM_kv(y)\,T_k(x,y,d),\qquad
+ D^*(4+2x)=A(x)[2h(x)-A(x) F(x,x,0)] .
+\end{gather*}
+Take $D^*$ zero above six. For each unordered triangle of centers let
+$Q_\triangle$ be the sum of its contributions to $J$ (one per side),
+minus the sum of
+\begin{equation}\label{root}
+ A(x)A(y) F(x,y,d)
+\end{equation}
+over its three choices of center. Omit a term of \eqref{root} if
+either leg has squared length above six. Put
+$U_a=\sum_{b:\,d_{ab}\le6,\,b\ne a} A(x_{ab}) h(x_{ab})$.
+
+\begin{lemma}\label{sign}
+The matrices $M_k$ are positive definite, $(M_k)_{00}=b_k$,
+$b_0=1/4320$, $D^*\ge D$ and $Q_\triangle\ge0$.
+\end{lemma}
+
+At each center sum \eqref{root} over ordered neighbors, including
+the diagonal. Each degree gives a nonnegative sum by the addition
+formula and the Gram matrix of the radial vectors. Projecting on
+$v(0)$ in the $M_0$ inner product gives a lower bound $U_a^2/4320$
+from the constant degree. Complete the square at $4320$ and move
+the diagonal to the other side. This proves \eqref{ineq} with the
+following added to its left side,
+\begin{equation}\label{extra}
+ \sum_a\frac{(U_a-4320)^2}{4320}
+  +\sum_{a\ne b}(D^*-D)(d_{ab})+2\sum_\triangle Q_\triangle.
+\end{equation}
+The factor two counts the two orders of the legs at each vertex.
+The derivation also works modulo periods.
+\newpage
+\section{Rational certificate for Lemma~\ref{sign}}\label{data}
+
+In increasing order from $k=0$ the coefficients $b_k$ are
+\[
+ \frac1{4320},\quad\frac{17}{5940},\quad\frac{17}{1056},\quad
+ \frac{151}{2376},\quad\frac{17}{108},\quad\frac{5287}{17160},
+ \quad\frac{323}{990},\quad\frac{323}{2574}.
+\]
+The file \code{blocks.txt} beside the source gives the upper
+triangles of $M_k$ in units $b_k/10^{11}$ in row order, one row of
+the file per matrix after the denominator. The first entry in each
+is $10^{11}$. Check the leading minors and use $\eps=10^{-7}$ in
+the following tests, with $0\le x,y\le1$.
+
+\begin{enumerate}
+\item Check $D^*\ge D$ by canceling $1-x$ and multiplying by
+$g(x)^2$. At $x=1$ the original inequality is equality.
+\item On the intervals $[6,8],[8,10],[10,12],[12,16+4x+4y]$
+use $e=2,5,2,5$, respectively, and check
+\[
+ F(x,y,d)+\eps (x+y)g(x)g(y)
+ \ \le\ g(x)g(y)(1-x)^e(1-y)^e R(d).
+\]
+The last endpoint follows by bounding the squared chord by twice
+the sum of the squared legs. Multiplication by $A(x)A(y)$ gives
+the needed comparison when just one chord is above six.
+\item For $0\le z\le1$ use the cyclic permutations of $x,y,z$ and
+check
+\begin{align*}
+ &\sum_{\rm cyc} A(x)A(y)[F(x,y,4+2z)+\eps(x+y+z(1-z))]\\
+ &\hspace{8mm}\le\sum_{\rm cyc}(1-x)^6(1-y)^6[(1-z)^5+z^5/2]R(4+2z).
+\end{align*}
+This treats triangles with no side above six in square. With two or
+more sides above six the claim is immediate.
+\end{enumerate}
+
+Clear denominators by $g(x)g(y)g(z)$ in the cyclic test. Interpolate
+$d$ affinely between its limits in each chord test. The degree
+bounds per axis are 16 on the diagonal, $(16,16,16)$ for the cyclic
+test, $(11,11,7)$ for the first three chords and $(16,16,7)$ for
+the last. For example $F$ has degree at most $4+7$ per leg after
+substitution and the final chord price has at most $4+5+7$.
+
+The two exact checks use multiplication and interpolation respectively.
+They verify that every Bernstein coefficient is nonnegative on a
+subdivision of each closed cube. The numbers of leaves in the order
+diagonal, cyclic, then chords are $6,207,58,66,71,217$ and
+$6,219,59,68,86,199$. These checks prove the lemma.
+\newpage
+\section{Changes of volume}\label{near}
+
+Let $Y$ be a periodic reference packing of number density $1/16$
+with even squared distances, with 4320 contacts at each site and
+with infinitesimally jammed contact stars on the sphere. The last
+condition means that tangential velocities with nonnegative
+first-order changes of all contact lengths in the star are
+infinitesimal rotations. These are the hypotheses on references in
+\cite{slopes}. They allow Barnes--Wall and nonlattice examples
+\cite{stars}.
+
+Let $f$ place all sites of $Y$ injectively in a packing $f(Y)$.
+Assume that for each $p\in Y$ some orthogonal map $Q_p$ satisfies
+\[
+ |f(q)-f(p)-Q_p(q-p)|\le\delta\qquad (|q-p|=2)
+\]
+for a sufficiently small fixed $\delta>0$. Count sites $p$ with
+$f(p)\in B$, with $N,V,r$ as before. Use the notation
+\begin{gather*}
+ s_{pq}=|f(p)-f(q)|^2,\quad
+ b_p=\sum_{q:\,|q-p|^2=4}(s_{pq}-4),\qquad
+ \dd=V/16-N,\qquad
+ \err=r^{15}+\sum_{p:\,f(p)\in B} b_p^2,\\
+ H(B)=\sum_{p:\,f(p)\in B}\;\sum_{q:\,|q-p|^2=6}(6-s_{pq})_+.
+\end{gather*}
+
+\begin{theorem}\label{rates}
+With $\Delta=\gap$ and $\gamma=\gam$,
+\begin{equation}\label{Srate}
+ \calS(B)=-\gamma C\dd+\Delta H(B)+O(\err).
+\end{equation}
+For $Y=\BW$ one has
+\begin{equation}\label{BWrate}
+ \calS(B)\le-\frac{807893}{995328}\,C\dd+O(\err).
+\end{equation}
+For all these references one may subtract the local correction
+of Section~\ref{refund} from $\calS$ in \eqref{transfer}. The corrected
+expression equals $-\gamma C\dd+O(\err)$.
+\end{theorem}
+
+Constants can depend on $Y$. There is no bound on the displacements
+of individual points or on the period of a perturbation. Smallness
+of $\delta$ is existential. The sums of squares in $\err$ can be
+absorbed into an arbitrarily small multiple of $\sum b_p$ as $\delta$
+tends to zero. A boundary term remains. For a uniform squared
+dilation by $1+\eta$ one has $H=0$ and the derivative per site is
+$-8\gamma C$. For comparison the earlier positive charges produced
+a positive derivative.
+\newpage
+\section{The change at squared distance six}\label{change}
+
+Use the volume and Fourier summation estimates of
+\cite[Theorem 2]{slopes},
+\begin{equation}\label{input}
+ \sum_{p:\, f(p)\in B} b_p=2160\dd+O(\err),\qquad
+ \pre(B)=-C\dd+O(\err).
+\end{equation}
+We also use three local facts from its proof. The contact stars
+of $Y$ are spherical $7$-designs. All distances change by factors
+$1+O(\delta)$. In each bounded neighborhood of a site the placement
+agrees with one rigid motion up to $O(L_p)$, for $L_p$ the sum of
+$b_q$ in a possibly larger bounded neighborhood. For the last fact,
+compare rotations along contact paths as in \cite[Sections 3 and 4]{slopes}.
+Paths of bounded length suffice by connectivity and periodicity.
+Thus errors $O(L_p^2)$ sum to $O(\err)$, including a boundary allowance.
+
+First keep just the reference contact legs at each center and the
+unmodified signed price $R$ on every opposite chord. The row sum
+calculation of \cite[Section 3]{slopes} gives
+\[
+ \sum_{i\ne j} R(s_{ij})=-\frac{15}{8} b_p+O(L_p^2),
+\]
+where $i,j$ are reference contacts of $p$. In brief, differentiating
+the row of $R$ gives a radial vector by the design property, since
+the degree is seven. The coefficient is obtained by dilation using
+the row multiplicities $280,1024,1710,1024,280,1$ at squared chords
+$4,6,8,10,12,16$. All have $R=0$ originally.
+
+Every reference pair at six has exactly 72 common contacts. Indeed
+the products of the vector between its endpoints with the contact
+star at the first one are integers between $-3$ and $3$, by separation
+and antipodality. The design moments through six give multiplicities
+$1260,1080,378,72$ at $0,1,2,3$ and equal counts at opposite values.
+Product three gives the common contacts.
+
+Restoring the weights in $J$ changes the row sum to first order
+only when a chord originally at six shortens. The multiplier there
+tends to $1/2$ instead of one. In particular at four it tends to
+one, and every new leg from six has a weight vanishing at least
+cubically. The total change is $72R'(6)H(B)/2+O(\err)$. Changing
+the center used for the window costs $O(r^{15})$.
+
+The sum of $D$ minus $4320N$ is $D'(4)\sum b_p-D'(6-)H(B)+O(\err)$.
+Here $D'(4)=-119/60$, $D'(6-)=-241/4860$ and $R'(6)=150/92160$.
+Hence the coefficient of $H$ is $\Delta$, and the coefficient of
+$\sum b_p$ in $\calS-\pre$ is $13/120$. Substitution of
+\eqref{input} proves \eqref{Srate}.
+\newpage
+\section{Compression estimate for Barnes--Wall}
+
+Write $e_{ij}=s_{ij}-|i-j|^2$. For the chords originally at six in
+a reference contact star at $p$,
+\begin{equation}\label{signedsix}
+ \sum_{i,j:\,|i-j|^2=6} e_{ij}=\frac64\cdot1024\, b_p+O(L_p^2).
+\end{equation}
+The indices here run over the contacts of $p$. To see this,
+take the degree-five interpolating polynomial equal to one at
+six and zero at the other five chord values. Use its antiderivative
+in place of $R$ in the derivative argument of Section~\ref{change}
+and subtract the original value. The dilation slope fixes the ratio.
+Summing \eqref{signedsix} counts each ordered six-pair 72 times up
+to the boundary. This part works for every reference.
+
+Now use $Y=\BW$. For each pair $p,q$ at six let $Z$ be their 72
+common contacts. By lattice closure the vectors $r_i=i-(p+q)/2$ for
+$i\in Z$ form an antipodal code of squared radius $5/2$ in dimension
+fifteen. Distinct axes have products $\pm1/2$ by separation and
+integrality. Write $M=\sum_i r_i r_i^t$ on that hyperplane.
+Then $\Tr M=180$, $\Tr M^2=2160=180^2/15$, so $M=12I$.
+Each $i$ has 35 partners $j$ with $r_i\cdot r_j=1/2$, exactly the
+contacts inside $Z$, denoted by $j\sim i$. Applying $M$ to $r_i$
+gives $5r_i+\sum_{j\sim i}r_j$, whence
+$\sum_{j\sim i}(r_i-r_j)=28r_i$.
+
+The contact identity of \cite[Section 6]{slopes} now gives
+\[
+ 72 e_{pq}
+ =2\sum_{i\in Z}(e_{pi}+e_{qi})
+   -\frac4{28}\sum_{\{i,j\}\subset Z:\,i\sim j}e_{ij}+O(L_p^2).
+\]
+Indeed the sum of the two squared legs over the common contacts is
+$72|p-q|^2/2+2\sum |r_i|^2$ before the motion. The first variation of
+the last sum of norms is $1/28$ times the variation of the sum of
+squared contact lengths in $Z$, by the vector identity and
+$\sum r_i=0$. Taylor expansion about the local rigid motion supplies
+the stated error.
+
+Drop the subtracted contact sum, using nonnegative contact strains.
+The remaining leading term is nonnegative, so this bounds the positive
+part too. Summing over ordered pairs gives
+$72\sum (e_{pq})_+\le4\cdot1024\sum b_p+O(\err)$, since each
+leg from a common contact has 1024 possible opposite legs.
+Subtracting the signed sum from \eqref{signedsix} yields
+$H(B)\le(320/9)\sum b_p+O(\err)$. Inserting this in
+\eqref{Srate} gives \eqref{BWrate}.
+\newpage
+\section{Recovering the loss on crossing six}\label{refund}
+
+A correction using only the observed packing works for every
+reference. Call an edge marked if $5\le d_{ab}<6$ and give it
+weight $t_{ab}=6-d_{ab}$. Other edges have weight zero. Share each
+triangle surplus $Q_\triangle$ among its marked edges in proportion
+to $t$ and discard it if no edge is marked. For each marked edge
+let $P_{ab}$ be the sum of its shares plus $(D^*-D)(d_{ab})$.
+Set $P_{ab}=0$ on unmarked edges and put
+\[
+ I_{ab}=\min(\Delta t_{ab},P_{ab}),\qquad
+ \calS_*(B)=\calS(B)-\sum_B I_{ab}.
+\]
+All these quantities can be calculated from bounded neighborhoods
+except for the modular tail. Since each triangle occurs twice in
+\eqref{extra}, the corrected version of \eqref{transfer} holds with
+the same boundary convention.
+
+\begin{prop}\label{last}
+Under the reference hypotheses of Theorem~\ref{rates},
+$\calS_*(B)=-\gamma C\dd+O(\err)$.
+\end{prop}
+\begin{proof}
+Only shortened reference pairs at six are marked. Fix one such pair
+$p,q$, use $d=s_{pq}$, $t=6-d$, $z=1-t/2$, and write $E=O(L_p^2)$
+for local errors. Increase the bounded neighborhood in $L_p$ if
+needed. We claim the following lower bound on $P$ at its image,
+\begin{align}
+ P_{f(p)f(q)} \ \ge\ &D^*(d)-D(d)+72\,R'(6)t/2 \notag\\
+ &-A(z)\sum_{i:\,|i-p|^2=4} F(1,0,|i-q|^2) \notag\\
+ &-A(z)\sum_{i:\,|i-q|^2=4} F(1,0,|i-p|^2)+ E .\label{local}
+\end{align}
+We check the allocation triangle by triangle, keeping just those
+with a reference contact to at least one endpoint.
+
+For a common contact $i$, let $x,y$ denote the displaced contact
+leg parameters. The only marked edge is $pq$. Its charge in the
+triangle is $\half R(d)+E$. The term rooted at $i$ is at most
+$R(d)+E$. Indeed $F(x,y,6)\le0$ by the second test, while
+$F(0,0,d)=R(d)$, so the difference at $d$ from the value at six is
+$R(d)+E$ by smoothness. The factors $A(x)A(y)$ preserve the
+upper bound. The two other charges vanish to first order, and the
+two remaining rooted terms contribute $A(z)F(1,0,4)+E$ each.
+This gives the indicated contributions in \eqref{local}.
+\newpage
+Now let $i$ be a contact of $p$ alone and $d_0=|i-q|^2$.
+All charges of the triangle are $E$. Each uses the marked edge as
+a leg, or a further leg of squared length originally at least six.
+If $iq$ is not marked, the only rooted term with a possible
+first-order contribution is $A(z)F(1,0,d_0)+E$ at $p$.
+If $iq$ is marked then $d_0=6$. Write $t'=6-s_{iq}$, $z'=1-t'/2$.
+The sum of rooted terms is
+\[
+ [A(z)+A(z')]F(1,0,6)+E.
+\]
+Multiplication by $t/(t+t')$ gives $A(z)F(1,0,6)+E$, since
+$A(1-u/2)=u/(2g(1))+O(u^2)$. The same reasoning with $p,q$
+exchanged covers the remaining terms of \eqref{local}. All other
+triangle surpluses are nonnegative.
+
+The key cancellation now uses only a design at each end of the
+marked edge. Each sum of $F$ in \eqref{local} equals
+\[
+             4320\,v(1)^t M_0 v(0)=h(1).
+\]
+Indeed the other seven degrees average to zero on the contact
+star. Since $D^*(d)=2A(z)h(1)+E$, \eqref{local} becomes
+\[
+ P_{f(p)f(q)}\ge [36 R'(6)+D'(6-)]t+E=\Delta t+E.
+\]
+Consequently $I_{f(p)f(q)}=\Delta t+E$. Summing over the marked
+pairs and using \eqref{Srate} proves the assertion.
+\end{proof}
+
+\paragraph{Scope.}
+The corrected pair test is local apart from $w$. The estimate for
+its sum uses a global correspondence to the reference. The theorem
+does not show that density alone creates such neighborhoods.
+
+\paragraph{Reproduction.}
+In the \code{signed} directory containing this source, run
+\code{python -IB direct.py} with NumPy and python-flint and
+\code{python -ISB interpolate.py} with the standard library.
+The constants in the volume computation can also be checked by
+\code{python -ISB rates.py}. Keep the adjacent \code{full} and
+\code{slopes} directories.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{soft} \emph{A weighted contact inequality in dimension sixteen}.
+Companion draft, \code{angular/soft/full/soft.pdf}.
+\bibitem{slopes} \emph{Signed chords and volume loss near Barnes--Wall}.
+Companion draft, \code{angular/soft/slopes/slopes.pdf}.
+\bibitem{rev} \emph{Reversing the forbidden distance bands in dimension
+sixteen}. Research draft, \code{defect/interpolate/full/even/quad/reverse/reverse.pdf}.
+\bibitem{stars} \emph{Integral kissing configurations in dimension sixteen}.
+Research draft, \code{followup/solo16/stars/stars.pdf}.
+\end{thebibliography}
+\end{document}

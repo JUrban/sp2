@@ -60,3 +60,21 @@ $$
  -(1-x)R(y)R(z)p(x)A(y+z).
 $$
 On the right use the full square polynomial only when $5(y+z)\le3$ on the whole current box, omitting the nonpositive term otherwise. Carry the corresponding polynomial coefficients along to the child boxes where needed. Elevate to degree 18 in every coordinate by adding the monomial $(xyz)^{18}$ before conversion and subtracting one from just the far corner coefficient after conversion. All six initial tensors have ordinates below $2^{57}$ in absolute value. Bisections use upward rounding and never increase the maximum absolute value. At most six terms are summed, so the sum and twice the sum plus one fit signed 64-bit arithmetic. The cover uses exact dyadic endpoints and checks a nonpositive sign in the cyclic test, strict negativity on the first two polynomial tests. [Log](test.log).
+The [second check](second.py) uses the explicit Gegenbauer expansion and equally spaced interpolation from [the independent method](../whole/proof.md). Use degree 22 for the diagonal, degrees $(16,16,13)$ for the third test, and $(18,18,18)$ in the cyclic test. These suffice by the formulas above. Here the subdivisions use integer matrix products with row sum $2^d$ on an axis of degree $d$, rounding up once per split in units $2^{-25}$. For each problem, six times the initial maximum absolute value times $2^d$ (using the largest axis degree) is checked to be below $2^{62}$. The charge terms are kept separate to the leaves and recombined at each box using the rational endpoints. The [comparison](match.py) uses the same precision in both calculations and checks all 17,787 ordinates. [Second log](second.log) · [Comparison](match.log).
+
+## A limitation of this form of proof
+
+Already on the contact sphere every such certificate must cost more than **7842.4245**, even with arbitrarily high degrees. Put $D(t)=F(0,0,2-4t)$ and $a=V(0)^\top M_0 V(0)$. Its Gegenbauer coefficients are nonnegative, with constant term $a\ge L(0)^2$. On $[-1,1/4]$ we have $D\le0$, and $D(1/2)\le p(0)$ by the cyclic test. Use [the ten masses](scale.py) on $[-1,1/4]\cup\{1/2\}$, of which the mass at $1/2$ is 576. As in [the elementary comparison](../whole/proof.md), each nonconstant moment after including unit mass at 1 is nonnegative, with all degrees from 24 on covered by the same absolute majorant. Thus for $B=1+\sum b_i>7842.4245$,
+$$
+ D(1)+576p(0)\ge D(1)+\sum b_iD(t_i)\ge Ba\ge B L(0)^2 .
+$$
+The diagonal inequality with proposed bound $N$ would imply
+$\lambda^2/N<2\lambda L(0)-B L(0)^2\le\lambda^2/B$, so $N>B$.
+This also covers replacing the single price by many prices for nonnegative scores equal to one at a common contact, each budget at least 576. A stronger cap, extra angular conditions or other information could evade the test. The masses do not describe an actual packing.
+
+~~~sh
+set -eo pipefail
+for f in test second match scale; do
+    python -B "$f.py" | diff -u "$f.log" -
+done
+~~~

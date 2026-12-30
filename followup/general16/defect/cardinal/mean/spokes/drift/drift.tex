@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Neighbor sums with no choice of global orientation},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}DRIFTING ORIENTATIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\Ar}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\app}{\asymp}
+\newcommand{\di}{\operatorname{dist}}
+\newcommand{\Id}{\mathrm{Id}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Neighbor sums with no choice of global orientation}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+\begin{abstract}
+For a periodic even reference of Barnes--Wall density, small changes
+in the lengths of its contacts suffice to control the positive
+neighbor sums at every retained site. Entirely arbitrary vacancies
+are allowed provided a nominal placement is given on all labels.
+The local frames can turn through arbitrarily large angles. After
+aligning only at the marked site, we pay for the exponential cost
+of a distant point moving inward by comparing its distances to a
+simplex of labels closer to the marked site. This gives a
+quantitative loss in vacancies and in the length changes. The test
+for an unrestricted packing remains open.
+\end{abstract}
+
+\section{Result}
+
+Let $X\subset\R^{16}$ be a periodic reference of minimum distance
+two, with center density $1/16$ and all squared distances even
+integers. This includes Barnes--Wall and the two families of
+\cite[Section 3]{mod}. Write $\Ar$ for its contact edges, the
+pairs at distance two. Fix a positive function $B(r)$ such that
+$x\mapsto B(|x|)$ is $C^2$ and for some $\kappa>0$ and real $\mu$
+\begin{equation}\label{weights}
+ B(r)\app(1+r)^{-\mu}e^{-\kappa r},\qquad -B'(r)\app B(r),
+                   \qquad |B''(r)|=O(B(r))\quad (r\ge2).
+\end{equation}
+The comparison constants are positive. Choose the marked site
+as the origin in $X$, and write $B_x=B(|x|)$ and $B_{pq}=(B_p+B_q)/2$.
+
+\begin{theorem}\label{main}
+Fix $B$ as above and $b>0$. There are $\eps,c>0$ uniform in the
+choice of pointed reference with the following property.
+Let $Y:X\to\R^{16}$ satisfy
+\begin{align}
+  g_{pq}:=\big||Y(q)-Y(p)|^2-4\big|&\le\eps
+                                     &&(pq\in\Ar),\label{strain}\\
+  |Y(q)-Y(p)|&\ge b &&(0<|q-p|\le4).\label{collapse}
+\end{align}
+Keep any subset $S\subseteq X$ containing $0$ such that the images
+of distinct retained labels have distances at least two. Then
+\begin{align}
+ \sum_{x\in X} B_x-\sum_{x\in S}B(|Y(x)-Y(0)|)
+     \ \ge\ c\left(\sum_{x\in X\setminus S} B_x+
+                      \sum_{e\in\Ar} B_e g_e\right).\label{gain}
+\end{align}
+Equality of the two counts on the left requires the whole reference
+and a single Euclidean isometry.
+\end{theorem}
+
+For example, one can take $b=1$. If there are no vacancies,
+\eqref{collapse} is automatic with $b=2$. In general we need
+\eqref{collapse} only for pairs in a common closed contact star.
+Even contacts involving omitted labels occur on the right of
+\eqref{gain}. Their signed changes can have either sign.
+
+\begin{cor}\label{application}
+Let $U_a$ and $B_a=U_a*U_a/16$ be the positive functions of
+\cite{mean}, for $0<a\le a_*$. For each fixed parameter, under
+the hypotheses above with $\eps$ small enough, both counts at
+\emph{every} retained site are at most one, with the losses
+in \eqref{gain}. The upper ball density is at most
+$\pi^8/(16\cdot8!)$.
+\end{cor}
+\begin{proof}
+Both weights satisfy \eqref{weights} and sum to one on the reference,
+by \cite[Sections 1 and 6]{spokes}. For completeness, if $N$ retained
+images lie in a ball of radius $R$, let $W$ be the sum of $U_a$
+centered at these $N$ sites. The $B_a$ bound and positivity give
+$\int_{\R^{16}}W^2\le16N$. The mass of $W$ in the ball is
+$16N-O(R^{15})$ by rapid decay and separation, summing over unit
+layers of depth from the boundary. Now apply Cauchy--Schwarz in
+the ball and take upper densities.
+\end{proof}
+
+The difference from assuming a common orientation in
+\cite[Theorem 3]{spokes} can be seen with
+\[
+            F(z)=(1+\lambda)R_{\lambda\log(1+|z|)}z ,
+\]
+where $R_t$ rotates in a fixed plane and $\lambda>0$ is small.
+Before the dilation, the map and its inverse have derivative
+norm at most $1+\lambda$, since the radius is unchanged.
+Consequently $F$ preserves separation and changes every contact
+length by $O(\lambda)$. Choose the rotation plane to contain one
+contact direction. Along period translates of that contact the
+angles approach every angle modulo $2\pi$ on subsequences, as
+the logarithm increases unboundedly with vanishing increments.
+The resulting contact vectors are within $O(\lambda)$ of the
+corresponding rotations. No common alignment makes them all close
+to their original values.
+
+\section{From the local graphs to global metric control}
+
+We specify the inputs on the reference. Its contact stars are full
+integral stars with 4320 neighbors and form antipodal spherical
+$7$-designs \cite{mod,stars}. There are finitely many pointed
+references up to isometry. The contact graph is connected and
+the two closed stars of adjacent sites have overlap spanning the
+space affinely \cite[Section 2]{strain}. To see the latter, for a
+contact $s$ at the origin and a unit vector $w\perp s$, average
+\[
+   (s\cdot q+2)(s\cdot q+1)(s\cdot q)(s\cdot q-1)(w\cdot q)^2
+\]
+over the neighbors $q$ of zero. By the design property the result
+is independent of $w$ and agrees with the sphere average, which is
+positive (the odd terms vanish and the even terms are nonnegative).
+Only the common neighbors can contribute. Include $0,s$ to obtain
+the affine span. Connectivity also follows by stepping toward a
+target along a contact with projection $>1$ in the target direction,
+as in \cite{strain}.
+
+Put $G_p=\sum g_e$ over all edges inside the closed contact star at
+$p$, including edges to $p$. All constants below are uniform in
+the reference and independent of small $\eps$.
+By \cite[Corollary 2]{graph} and \eqref{collapse}, for each $p$ there
+is a rotation or reflection $Q_p$ with
+\begin{equation}\label{chart}
+  |Y(q)-Y(p)-Q_p(q-p)|\le C G_p \quad (|q-p|\le2).
+\end{equation}
+Indeed apply the linear estimate there with the maximum length
+error in this star, or exact rigidity if that maximum is zero.
+By affine spanning on overlaps, for contacts $pq$ this implies
+\[
+             \|Q_q-Q_p\|\le C(G_q+G_p).
+\]
+Every bounded jump has a contact path of bounded length by
+connectivity, periodicity and finiteness. Telescoping along such
+paths proves that for any fixed $D$ there are $C_D,L_D$ so
+\begin{equation}\label{jumps}
+ \|Q_q-Q_p\|+|Y(q)-Y(p)-Q_p(q-p)|\le
+           C_D\!\!\!\sum_{e:\di(p,e)\le L_D}g_e
+                      \qquad(|q-p|\le D),
+\end{equation}
+using distance to the nearer endpoint of an edge.
+\begin{lemma}\label{bi}
+Under \eqref{strain} and \eqref{collapse} there is
+$\eta=C\eps$ such that
+\[
+  (1-\eta)|q-p|\le |Y(q)-Y(p)|\le (1+\eta)|q-p|
+                                                   \qquad(p,q\in X).
+\]
+\end{lemma}
+\begin{proof}
+Extend $Y$ smoothly to $\R^{16}$. First blend the affine maps
+$F_p(z)=Y(p)+Q_p(z-p)$ by a partition of unity formed from the
+translates of one smooth nonnegative bump, supported in a fixed ball
+and one on a ball larger than the covering radius. Divide by the sum
+of the bumps. The number of terms and the gradients of the partition
+functions are bounded. For two contributing maps at $z$ the values
+there and their derivatives agree up to $O(\eps)$ by \eqref{jumps}.
+As the gradients of the partition functions sum to zero, the blended
+map has derivative within $O(\eps)$ of the orthogonal group.
+At $p$ its error from $Y(p)$ is $O(\eps)$. Correct each such error by
+a translated smooth bump of radius $1/2$ with value one at its
+center. The corrections have disjoint support, so the resulting
+smooth $F$ has singular values of $DF$ between $1-C\eps$ and
+$1+C\eps$ everywhere.
+
+For clarity, $F$ is globally invertible. A smooth path $\gamma$
+starting at $F(z)$ lifts uniquely from $z$ by the equation
+$\dot u=DF(u)^{-1}\dot\gamma$. Its speed is bounded by a fixed
+multiple of $|\dot\gamma|$, so the lift exists on the entire
+compact parameter interval. Straight paths give surjectivity.
+For injectivity, the image of a segment joining two preimages of
+one point is a loop. Contract it linearly to a constant loop.
+The endpoints of the lifts with common start vary continuously
+by continuous dependence for the equation, and stay in the
+discrete fiber. Thus the original segment has equal endpoints.
+Integrating the derivative bounds on $F$ and $F^{-1}$ gives the claim.
+\end{proof}
+
+\section{Paying for a distant inward move}
+
+Translate to $Y(0)=0$ and rotate or reflect to $Q_0=I$. Put
+$u(x)=Y(x)-x$ and $\Delta_{pq}u=u(q)-u(p)$. Even though
+$\Delta_e u$ need not be uniformly small, its weighted cost
+is quadratic in local strain.
+
+\begin{lemma}\label{energy}
+We have
+\begin{equation}\label{square}
+ \sum_{x\in X} B_x |u(x)|^2+\sum_{e\in\Ar}B_e|\Delta_e u|^2
+             \le C\sum_{e\in\Ar} B_e g_e^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $J_x$ comprise the edges with at least one endpoint within
+a sufficiently large fixed distance of $[0,x]$. Then
+\begin{equation}\label{routes}
+ \|Q_x-I\|+\max_{y:xy\in\Ar}|\Delta_{xy}u|
+        \le C\sum_{e\in J_x}g_e,\qquad
+ |u(x)|\le C\sum_{e\in J_x}|\Delta_e u|.
+\end{equation}
+Choose a nearest site to each unit sample along the segment,
+including the endpoints. Jumps are bounded by the bounded covering
+radius. Telescope the $Q$ differences in \eqref{jumps}, then apply
+\eqref{chart} for the first estimate. For the second, replace each
+jump by a bounded contact path. Each edge occurs boundedly often
+since its samples lie in a bounded interval of the segment.
+
+For $e\in J_x$ with endpoint $p$ we have
+$|x|-|p|\ge\di(x,e)-C$. Hence by \eqref{weights}
+$(B_x/B_e)^{1/2}\le C e^{-c\di(x,e)}$ for some $c>0$.
+This last kernel has uniformly bounded row sums and column sums by
+polynomial growth and bounded vertex degree. Thus
+\[
+            \sum_x B_x\Big(\sum_{e\in J_x}h_e\Big)^2
+                  \le C\sum_e B_e h_e^2 .
+\]
+Indeed use the row sum in Cauchy--Schwarz on the weighted entries
+and then sum the columns. Apply to \eqref{routes} in order, using
+comparability of adjacent weights.
+\end{proof}
+
+In a Taylor estimate for a decreasing weight, far-away points moving
+toward zero can incur a factor exponential in the inward travel.
+A small change per contact vector would control this by a path
+argument. Here it is the distance distortion of Lemma~\ref{bi}
+that allows the following comparison.
+
+\begin{lemma}\label{inward}
+For any fixed $K>0$, if $\eta$ in Lemma~\ref{bi} is sufficiently
+small and $Y(0)=0$, then with $d(x)=(|x|-|Y(x)|)_+$,
+\begin{equation}\label{exp}
+ \sum_x B_x |u(x)|^2 e^{K d(x)}
+                \le C_K \sum_x B_x |u(x)|^2 .
+\end{equation}
+This holds in any common orthogonal alignment.
+\end{lemma}
+\begin{proof}
+Write $r=|x|$, $d=d(x)$. It suffices to treat $d$ larger than a
+fixed constant. Take $t=A d$ with $A$ large depending on $K$ and
+$\kappa$. Since $d\le\eta r$ we may assume $t\le r/10$. Choose
+seventeen sites $p_0,\ldots,p_{16}$ within covering radius of
+the vertices of a regular simplex of circumradius $t$ centered at
+$x-3tx/r$. In particular
+\begin{equation}\label{anchors}
+       |x-p_i|\le5t,\qquad r-5t\le|p_i|\le r-t .
+\end{equation}
+The matrix of rows $(p_i-p_0)^T$, $1\le i\le16$, has inverse
+norm at most $C/t$ by scaling and bounded error.
+
+Put $M=\max_i|u(p_i)|$. We claim
+\begin{equation}\label{control}
+                           |u(x)|\le C(M+\eta t).
+\end{equation}
+If $M\ge t$, the triangle inequality and Lemma~\ref{bi} suffice.
+Otherwise $|Y(x)-p_i|\le Ct$, and
+\[
+       \big||Y(x)-p_i|^2-|x-p_i|^2\big|\le C(tM+\eta t^2)
+\]
+by first replacing $p_i$ in the first term by $Y(p_i)$ and then
+using distance distortion. Subtract the expression for index zero
+to cancel $|Y(x)|^2-|x|^2$, and use the inverse matrix to get
+\eqref{control}. As $\eta t=A\eta d\le A\eta |u(x)|$, the last
+term is absorbed by taking $\eta$ small.
+
+Choose $p=p_i$ realizing $M$. The ratio of polynomial factors in
+$B_x/B_p$ is bounded by \eqref{anchors}. Taking $A>2K/\kappa$
+gives
+\[
+           B_x e^{K d}|u(x)|^2
+                \le C B_p |u(p)|^2 e^{-\kappa|x-p|/10}.
+\]
+Summation proves \eqref{exp} by the bounded sum of this exponential
+over $x$ for every $p$.
+\end{proof}
+\section{Proof of the comparison}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the alignment of Section 3. Let
+\[
+           V=\sum_{x\notin S} B_x,\qquad
+           G=\sum_{e\in\Ar} B_e g_e .
+\]
+By Lemmas~\ref{energy} and \ref{inward}, for any fixed $K$
+and sufficiently small $\eps$,
+\begin{equation}\label{estimate}
+  \sum_x B_x |u(x)|^2 e^{K d(x)}
+     +\sum_{e\in\Ar} B_e|\Delta_e u|^2
+                      \le C\eps G.
+\end{equation}
+All sums converge by exponential decay and Lemma~\ref{bi}.
+
+For $x\ne0$ write $r=|x|$, $\rho=|Y(x)|$ and
+$\ell_x=(-B'(r)/r)x\cdot u(x)$, setting $\ell_0=0$.
+Since $\rho-r\ge x\cdot u(x)/r$ and $-B'(r)>0$, scalar Taylor
+expansion gives
+\[
+ B_x-B(\rho)\ \ge\ \ell_x-C B_x|u(x)|^2 e^{K d(x)}
+\]
+for a fixed $K$. Indeed on the intervening radial interval the
+second derivative is bounded by $C B_x e^{K d(x)}$, using
+\eqref{weights}, smoothness and $\rho\ge r/2$. This avoids the
+possibly much smaller radii on the straight segment between the
+two position vectors. At an omitted site use instead
+$B_x\ge B_x/2+\ell_x-C B_x|u(x)|^2$ since $|\ell_x|\le C B_x|u(x)|$.
+Thus the loss on the left of \eqref{gain} is at least
+\begin{equation}\label{remainder}
+                    V/2+\sum_x\ell_x-C\eps G.
+\end{equation}
+
+The positive representation of radial forces
+\cite[Theorem 2]{spokes} gives coefficients $\sigma_e\app B_e$
+such that
+\begin{align*}
+  \sum_x\ell_x
+    &=\sum_{pq\in\Ar}\sigma_{pq}(q-p)\cdot\Delta_{pq}u\\
+    &=\tfrac12\sum_{pq\in\Ar}\sigma_{pq}
+          \big(|Y(q)-Y(p)|^2-4-|\Delta_{pq}u|^2\big).
+\end{align*}
+It applies because $u$ has at most linear growth. The signed change
+of squared length is $g_e$ on retained edges, and at least
+$g_e-2\eps$ on all other edges. The sum of $\sigma_e$ over edges
+with an omitted endpoint is $O(V)$ by bounded degree and comparable
+adjacent weights. By \eqref{estimate} the last display is therefore
+at least $c_1G-C\eps(V+G)$ with $c_1>0$. Combine with
+\eqref{remainder} and choose $\eps$ small. If the two counts tie,
+then $V=G=0$, so $S=X$ and $u$ vanishes by \eqref{estimate}.
+\end{proof}
+
+The proof still needs a single global labeling, including nominal
+values at any vacancies. Local rotations need no prior compatibility.
+Extending the one-site inequality to arbitrary packings would need
+a way to control sites with no such labeling.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{graph} \emph{Recovering a kissing configuration from its contacts},
+\code{graph.pdf}.
+\bibitem{spokes} \emph{Radial forces and the positive neighbor count at one
+occupied site}, \code{../spokes.pdf}.
+\bibitem{mean} \emph{A positive partition of unity and the failure of
+individual derivative tests}, \code{../../mean.pdf}.
+\bibitem{mod} \emph{A modular Fourier bound in dimension 16},
+\code{followup/solo16/modular.pdf}.
+\bibitem{stars} \emph{Integral kissing configurations in dimension sixteen},
+\code{followup/solo16/stars/stars.pdf}.
+\bibitem{strain} Strain estimates and overlap of local references,
+\code{followup/general16/strain/strain.pdf}.
+\end{thebibliography}
+\end{document}

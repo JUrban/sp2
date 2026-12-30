@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Marking long pairs on a contact sphere},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MARKING LONG PAIRS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Marking long pairs on a contact sphere}\\[4pt]
+{\large\color{ink} Two extra chord lengths and a test for intervals in dimension sixteen}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+\begin{abstract}
+Let the displacements to the neighbors touching one ball of a
+packing have integer squared chords, with $7,11$ the only possible
+odd values. We prove the sharp bound $4320$ on their number under
+two tests on a graph of binary rank four. One test asks that a
+quadratic form descend. The other tracks the interaction between
+the graph and the pairs at squared separation fourteen. It gives
+the bound for instance if all points isolated in the graph occur
+in opposite pairs. A further criterion works for real squared
+chords in two intervals. The proofs use different Gram matrices
+on the same labels at different spherical harmonic degrees.
+\end{abstract}
+
+\section{The tests}
+
+Let $X\subset\R^{16}$ consist of $n$ points of norm two at
+mutual distances at least two. Write $t=x\cdot y$ and $s=8-2t$
+for the squared chord. For the first result assume
+\begin{equation}\label{angles}
+                   s\in\{4,6,7,8,10,11,12,14,16\}\quad(x\ne y).
+\end{equation}
+Let $B$ be the adjacency matrix of the pairs at $s=7,11$ over
+$\F_2$, and $U$ its set of nonisolated points. Call a pair
+\emph{long} if $s=14$ and denote the long neighbors of $x$ by
+$H_x$. Opposites are treated separately. Write
+\[
+        q(v)=\sum_{\{x,y\}\subset X} B_{xy}v_xv_y\qquad (v\in\F_2^X).
+\]
+
+Suppose $B$ has binary rank at most four. One may label the
+points of $U$ by two-element subsets of six letters, called
+edges, so that $B_{xy}=1$ precisely for labels with one common
+letter. Indeed $B$ defines a symplectic space on quotienting by
+its radical. Embed this space in a symplectic four-space by
+completing symplectic bases. Use the model of even subsets
+of six letters modulo complementation with intersection parity
+as pairing. Each nonzero element has a unique two-element
+representative. The labels come from the images of the coordinate
+vectors. The isolates have image zero.
+
+At each $x\in U$ choose a perfect matching $P_x$ on the six
+letters containing the labels of $x$ and all of $H_x\cap U$.
+At an isolate $z$ with $|H_z|\ge3$, choose $P_z$ containing
+the labels of $H_z\cap U$. Lemma~\ref{match} below guarantees
+these choices. Put
+\begin{align*}
+ e&=\#\{(x,z): x\in U,\ z\in H_x\setminus U,\ |H_z|\ge3,\ P_x\ne P_z\},\\
+ a&=\#\{\{x,y\}\subset U:y\in H_x,\ P_x=P_y,\ x,y\text{ have the same label}\}.
+\end{align*}
+\begin{theorem}\label{main}
+Assume \eqref{angles} and $\mathrm{rank}_{\F_2}B\le4$.
+Either of the following suffices for $n\le4320$.
+\begin{enumerate}
+\item $q$ vanishes on the radical of $B$.
+\item The matchings can be chosen with $e\le |U|+5a/3$.
+\end{enumerate}
+At equality all products are integral and $X$ is an antipodal
+spherical $7$-design.
+\end{theorem}
+
+Equivalently, condition 1 asks that any set joined by an even
+number of graph edges to each individual point induce an even
+number of graph edges. Condition 2 holds if no long pairs cross
+from $U$ to the isolates, and even for up to $|U|$ such pairs.
+A point occurring with its opposite cannot have a long neighbor,
+since product three is impossible. The tests supplement
+\cite{lifts,rect}. When eleven is excluded the rank-four bound
+already holds without either additional condition by \cite{rect}.
+
+\begin{lemma}\label{match}
+Each $|H_x|\le8$. The matching choices in the theorem exist.
+\end{lemma}
+\begin{proof}
+The squared norm of the sum of $h$ long neighbors lies between
+$9h^2/4$ and $2h^2+2h$ by projecting onto $x$ and using separation.
+Two such neighbors $y,z$ have product at least $1/2$, by the same
+projection. At $1/2$ one has $y+z=-3x/2$, so a third long neighbor
+would have product $9/2$ with the sum, exceeding four. Also
+$x/2=-x-y-z$ then pairs half-integrally with every point. Thus
+$x$ is isolated. In all required cases the long neighbors have
+mutual integral products, and their nonzero labels are disjoint
+or equal. This includes the label of $x$ when present, as a
+long pair has product $-3$. Extend to a matching.
+\end{proof}
+
+\section{Angular matrices}
+
+Use normalized zonal polynomials $Z_j(t/4)$ for dimension sixteen,
+abbreviated to $Z_j$. They are positive semidefinite kernels by
+the spherical harmonic addition formula. Write
+\[
+ J=t(t^2-1)(t^2-4)=\tfrac{16}3Z_1+\tfrac{4000}{33} Z_3+
+                         \tfrac{6528}{11} Z_5 .
+\]
+Then $tJ$ has positive coefficients in degrees $0,2,4,6$, with
+constant $4/3$. These facts follow from
+$(j+14)Z_{j+1}=(2j+14)(t/4)Z_j-jZ_{j-1}$, with $Z_0=1$
+and $Z_1=t/4$.
+
+Choose marks and two positive semidefinite matrices on the marks.
+Writing $b,c$ for their entries on a pair, use
+\begin{equation}\label{pol}
+  K_{b,c}(t)=(t+b)J(t)+(c-b)\tfrac{25}{33}t(3t^2-8).
+\end{equation}
+The second factor multiplying $c-b$ is $(4000/33) Z_3$.
+Thus the multipliers of the three odd degrees are $b,c,b$.
+The sum of \eqref{pol} over $X^2$ is at least $(4/3)n^2$ by
+tensoring the respective Gram representations. Points paired
+with their negatives have only integral products under
+\eqref{angles}. On such points take zero vectors for both
+matrices. Each has diagonal and opposite contributions of $2880$
+each and zero elsewhere in its row. For other points, when
+$b=c$, the values at $-2,-1,0,1,2$ vanish and
+\begin{equation}\label{long}
+          K_{b,b}(4)=2880+720b,\qquad K_{b,b}(-3)=120(3-b).
+\end{equation}
+We will get a sum at most $5760n$, strictly less in the presence
+of a nonintegral product. This implies the asserted bound. At
+integral equality the design and opposite conclusions follow as
+in \cite[Section 2]{lifts}. Explicitly $(t+3)J$ has constant
+$4/3$ and forces all opposites by its values $5040,720$ at
+$4,-4$. The polynomial $(t+4)^2J$ has constant $32/3$,
+diagonal $46080$, positive coefficients in degrees one to seven
+and nonpositive off-diagonal entries. Equality forces all those
+harmonic sums to vanish.
+\subsection*{Proof with condition 1}
+
+The form $q$ has polarization $B$. It descends by condition 1
+and extends to a quadratic form on the symplectic four-space with
+the given polarization, by taking a form on an orthogonal
+complement. All labels used have value zero. Every such quadratic
+form on even subsets $T$ modulo complementation has the form
+\[
+            |T|/2+|T\cap C|\pmod 2
+\]
+for a fixed odd subset $C$. Indeed these expressions are unchanged
+under complementation, have the prescribed polarization, and yield
+sixteen distinct forms since only complementary $C$ give duplicates.
+Differences are linear, giving at most sixteen possibilities.
+The singular edges are those crossing the cut defined by $C$.
+
+Use all the crossing edges as marks, together with a single
+extra mark for unpaired isolates. Write $A$ for the adjacency
+matrix on these marks defined by a one-letter intersection of
+two distinct edges, so the last mark is isolated. With $E$ the
+all-ones matrix take the two matrices
+\[
+       \tfrac9{16}(I+3E-A), \qquad
+       \tfrac9{16}(I+3E+A/2).
+\]
+On the $m$ crossing edges the graph is $K_5$ or the $3$ by
+$3$ rook graph (same row or same column). Both have degree four
+and on the complement of the constants have eigenvalues in
+$[-2,1]$. For the rook graph this follows by tensoring the
+eigenvectors of $K_3$. Thus it suffices to check on constants
+and the isolate. Omitting the scalar, the two diagonal entries
+there in orthonormal coordinates are $1+3m+4r,4$, with
+off-diagonal $3\sqrt m$ and $r=-1,1/2$, giving positivity for
+$m=5,9$.
+
+On graph edges $(b,c)=(9/8,63/32)$ gives $-45/1408$ at both
+fractional products. The diagonal multiplier is $9/4$, and
+all long pairs have $b=c\ge27/16$. By \eqref{long} and
+$|H_x|\le8$ each unpaired point therefore contributes at most
+\[
+           2880+720\cdot9/4+8\cdot120(3-27/16)=5760
+\]
+before the strict negative entries. This proves the claim.
+
+\section{Using the matchings}
+
+\begin{proof}[Proof with condition 2]
+At $x\in U$ use the flag $(d,P)$ consisting of its label $d$ and
+chosen matching $P$. There are $45$ such flags. Each unpaired
+isolate uses a matching alone. When the matching has not been
+specified, use any one. There are $15$ possible matching marks.
+
+Here are the two matrices. Each single number means $b=c$.
+Decimals are exact. For flags $(d,P),(f,Q)$ use the first
+applicable row.
+\[
+\begin{array}{llr}
+0&d=f,\ P=Q&23/6\\
+1&d=f&3\\
+2&P=Q&3\\
+3&d\in Q\text{ or }f\in P&1.8883\\
+5&d,f\text{ disjoint}&1.1922\\
+6&P,Q\text{ share an edge}&(1.0984,1.9226)\\
+7&\text{otherwise}&(0.8235,1.5069)
+\end{array}
+\]
+For two matching marks $P,Q$ use $3$ if equal, $2.6003$ if
+different with a common edge and $2.4014$ otherwise (rows
+$4,8,13$). For a flag $(d,P)$ and matching $Q$ use
+\[
+\begin{array}{llr}
+9&P=Q&2.625\\
+10&P\ne Q,\ d\in Q&2.125\\
+11&d\notin Q,\ P,Q\text{ share an edge}&1.9314\\
+12&\text{otherwise}&1.6814 .
+\end{array}
+\]
+Both matrices are positive definite by the integer check in
+Section~\ref{check}. Rows 6 and 7 are exactly the graph edges.
+On the products $1/2,-3/2$, respectively, \eqref{pol} gives
+\[
+ \begin{array}{lrr}
+  6&-4139/264000&-12937/88000\\
+  7&-439/28160&-175863/140800 .
+ \end{array}
+\]
+
+Each point in $U$ has diagonal $5640$. Among such points a long
+pair has equal labels or equal matchings. Indeed different
+disjoint labels force both matchings to contain both edges, which
+fixes the third. Long pairs therefore give zero or, for equal
+flags, $-100$ per orientation. Each unpaired isolate has diagonal
+$5040$, leaving $720$. Assign to it the long-pair contributions
+in its row and also the reverses of those with the other end in
+$U$. For at most two long neighbors this costs at most
+$4\cdot120(3-1.6814)<720$. For at least three, a long pair
+to another isolate costs at most $90$. A long pair to $U$
+falls in row 9 or 10, costing for both orientations $90$ or $210$,
+respectively. Since there are at most eight long neighbors,
+the sum over all points, ignoring graph edges, is bounded by
+\[
+                   5760n -120|U|-200a+120e .
+\]
+This completes the proof.
+\end{proof}
+\section{An interval variant}
+
+Now allow every even squared chord and also
+\begin{equation}\label{real}
+                        s\in(6,8)\cup[10.1,12).
+\end{equation}
+Use the graph $B$ of the extra chords in \eqref{real} and again
+let $U$ be the nonisolated points. Write $Z$ for the unpaired
+isolates. For $z\in Z$ put $h_z=|H_z|$, $j_z=|H_z\cap U|$,
+using $s=14$ as before.
+
+\begin{theorem}\label{second}
+Suppose $\mathrm{rank}_{\F_2}B\le4$. Assume
+\begin{enumerate}
+\item at each $x\in U$ no two points of $H_x$ are joined in $B$,
+\item $\sum_{z\in Z}(h_z+j_z)\le8|Z|$.
+\end{enumerate}
+Then $n\le4320$ with the same equality conclusion. The first
+test is automatic if the extra chords have $s>7$, and the second
+holds in particular when $Z$ is empty or $h_z\le4$ on $Z$.
+\end{theorem}
+
+\begin{proof}
+A point with its opposite has integral products since no two
+allowed fractional products are negatives of each other. Use
+flags on $U$ as before. They exist by the first condition,
+since all labels required at $x$ are equal or disjoint. The
+automatic case follows from the lower bound $1/2$ on the
+product of long neighbors. Use zero Gram vectors on all
+isolates. On the flags use the same seven rows of relations
+as in Section 3 with new entries
+\[
+\begin{array}{c|ccccc|cc}
+     &0&1&2&3&5&6&7\\ \hline
+ b&4&3&3&1.05&-0.4&-0.415&-0.892\\
+ c&4&3&3&1.05&-0.4&-0.305&-0.805 .
+\end{array}
+\]
+The two matrices are positive semidefinite. In the last two
+columns \eqref{pol} is strictly negative on both
+$0<t<1$ and $-2<t\le-21/20$, as checked below.
+Each flag has diagonal $5760$, and long pairs between flags have
+nonpositive values by the same forced matching argument.
+Each point of $Z$ has diagonal $2880$. Charging as in the
+previous proof, its other costs sum to $360(h_z+j_z)$.
+Thus the second condition gives the bound, with equality
+handled as before.
+\end{proof}
+
+\subsection*{Application to densities}
+
+Under the switched band hypothesis in \cite[Corollary 2]{lifts}
+with any switch above nine in squared radius, apply either
+theorem at every center with over $4320$ contacts, with its own
+choice of the test. As in that corollary the upper number density
+is then at most $1/16$, giving unit ball density
+$\pi^8/(16\cdot8!)$ and even squared distances at periodic
+equality. Barnes--Wall gives sharpness. We have no deduction of
+the local hypotheses from the band rule alone.
+
+\section{Exact checks}\label{check}
+
+Run \code{python -ISB check.py} with Python 3.10 or later.
+The script builds the full matrices and checks them by symmetric
+elimination. After multiplication by $30000$ all entries are
+integers. At a positive pivot $v$ update the remaining square by
+replacing $A_{ij}$ by
+$(vA_{ij}-A_{ik}A_{kj})/d$, where $k$ is the pivot position
+and $d$ the previous positive pivot or one initially. The
+divisions are checked exact. This takes a positive multiple of
+the Schur complement. At a zero pivot check that the corresponding
+row vanishes on the remaining square and skip it. The ranks are
+$60,60$ and $45,24$.
+
+For the signs on the real intervals use $F(t)=K_{b,c}(t)/t$
+as a polynomial of degree five. Subdivide $[0,1]$ and
+$[-2,-21/20]$ each into eight equal intervals. On each $[l,r]$
+check every coefficient of
+\[
+             (1+v)^5 F\big((l+rv)/(1+v)\big)
+\]
+is strictly negative for the first interval family and strictly
+positive for the second. Taking $v\ge0$ and the leading
+coefficient for the endpoint proves the signs everywhere required.
+
+The optional script \code{audit.py} uses SymPy to reproduce the
+four matrices in binary symplectic coordinates, with each matching
+represented by a totally isotropic plane. It checks positivity by
+the coefficients of $\det(tI+A)$ and checks the signs by root
+counts. For a real symmetric matrix, nonnegative coefficients
+exclude a negative eigenvalue since the polynomial is strictly
+positive for $t>0$.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{lifts}\emph{Integer chords of a contact sphere in dimension
+sixteen}, \code{../lifts.pdf}.
+\bibitem{rect}\emph{One odd chord length and a line graph},
+\code{../rectangles/rectangles.pdf}.
+\end{thebibliography}
+\end{document}

@@ -5,6 +5,11 @@
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
+
+**[Reversing the forbidden bands](defect/interpolate/full/even/quad/reverse/README.md)**. The scalar contact function can reverse the original modular signs at every squared separation above four, with an optional switch back at any chosen radius. The sharp upper density holds with these changed bands and a seven-point test allowing occasional exceptions. A signed estimate for arbitrary packings is (6.1).
+
+**[Positive matrix kernel](defect/interpolate/full/even/quad/README.md)** · **[Stability for unbounded motions](defect/interpolate/full/even/quad/move/README.md)**. We determine which quadratic contact weights have a positive Fourier transform and derive an inequality for the projections of a field onto contact directions. For an indexing by the reference packings the sharp density bound follows with changes in contact vectors of up to $0.1685164$ even when the displacement itself has no global bound.
+
 **[An index formula and angular rigidity](defect/interpolate/full/even/README.md)** · **[Radial interpolation and Poisson summation in 16D](defect/interpolate/full/README.md)**. The mixed interpolation theorem counts the free parameters and independent constraints on data from any starting radii in every positive dimension divisible by four. In 16D an even Schwartz function vanishing on the Barnes–Wall spheres with double Fourier zeros on the reciprocal spheres is a multiple of the original modular function, even allowing directional dependence. Zeros at individual lattice points would give different hypotheses.
 
 

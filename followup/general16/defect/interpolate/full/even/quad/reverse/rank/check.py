@@ -82,4 +82,4 @@ for s, a, e in zip(
     print("s", s, "zmax", zmax, "ordinary", a, "additional cut", min(a, e), "slack", h)
     assert a == zmax + (2304 + 2 * min(896, 150 * w)) / B
     assert 2 * B * u > 2304 + 2 * D
-    assert h > 0 and n > 2160
+    assert h > 90 and n > 2160

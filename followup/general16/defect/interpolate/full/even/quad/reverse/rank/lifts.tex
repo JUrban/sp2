@@ -1,0 +1,424 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Integer chords of a contact sphere},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT SPHERES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\om}{\Omega}
+\newcommand{\tr}{\mathsf T}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Integer chords of a contact sphere in dimension sixteen}\\[4pt]
+{\large\color{ink} Binary ranks, symplectic labels and the complementary bands}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+We bound the number of contacts at a center when the squared
+chords are integers other than $5,9,15$. The sharp bound $4320$
+holds under either of two extra local hypotheses, one a condition
+on the graph of odd chords, the other a condition on an ambient
+lattice. In the lattice case the presence of even one odd chord
+reduces the bound to $4142$, or to $3738$ when $13$ is excluded
+as well. The argument uses higher spherical harmonics with
+coefficients depending on the labels, and a binary code inside a
+single class modulo twice the lattice. The result gives sharp
+density tests under a band condition on the noncontacts. It
+requires no common lattice for the different stars.
+\end{abstract}
+
+\section{Statements}
+
+Let $X\subset\R^{16}$ consist of $n$ points of norm two,
+separated by at least two. This includes the contact vectors
+from a center of a packing of unit balls. Assume
+\begin{equation}\label{chords}
+  |x-y|^2\in\Z\setminus\{5,9,15\}\quad(x,y\in X).
+\end{equation}
+Join $x,y$ when $|x-y|^2$ is odd. The adjacency matrix over
+$\F_2$ is $2x\cdot y\bmod 2$, of even rank $2s$.
+
+\begin{theorem}\label{main}
+Assume \eqref{chords} and at least one of the following.
+\begin{enumerate}
+\item After discarding isolated vertices the graph is empty
+or complete multipartite with at most seven parts. This always
+holds when $2s\le2$.
+\item $X$ is contained in a lattice $M$ of rank $d\le16$ with
+integer squared norms and no unit vector. On $V=M/2M$ put
+\[
+  q(v)=|v|^2\bmod 2,\quad B(v,w)=2v\cdot w\bmod2,\quad
+  2r=\rk B,\quad H=\rad B.
+\]
+Let $\sigma$ be the rank of the linear form $q|_H$.
+Require $d-r-\sigma\le8$.
+\end{enumerate}
+Then $n\le4320$. At equality the graph is empty and $X$ is an
+antipodal spherical $7$-design. In case 2 with $s>0$ the
+following sharper bounds hold.
+\[
+\begin{array}{c|rrrrrrrr}
+  s&1&2&3&4&5&6&7&8\\\hline
+  n\le&3738&3762&4142&4110&4094&4086&4082&4080\\
+  13\text{ also excluded}&3738&3612&3450&3368&3327&3307&3297&3291
+\end{array}
+\]
+\end{theorem}
+
+One can take $M=\Z X$ if it passes the test. This is a lattice
+by half-integrality of all products and testing against a basis
+from $X$ in its real span. It has integer squared norms. The
+condition on $d-r-\sigma$ is a high rank condition in dimension
+sixteen. A larger $M$ may be convenient when the contact
+vectors come from a sparse set of sites on a grid.
+The exclusion of $15$ follows from the absence of unit vectors,
+since $|x+y|^2=16-|x-y|^2$.
+\begin{cor}\label{dens}
+Fix $9<S\le\infty$. In a packing of unit balls suppose the
+squared distances $v$ larger than four satisfy
+\begin{equation}\label{switch}
+     \sin(\pi v/2)\le0\quad(4<v<S),\qquad
+     \sin(\pi v/2)\ge0\quad(S<v<\infty).
+\end{equation}
+At each center with at least $4321$ contacts require integer
+squared chords other than $15$ and either test of
+Theorem~\ref{main}. Then the upper uniform number density is
+at most $1/16$, so the upper ball density is at most
+$\pi^8/(16\cdot8!)$. Periodic equality forces all squared
+distances to be even. In particular the result is sharp by
+Barnes--Wall.
+\end{cor}
+
+Condition \eqref{switch} excludes $5$ and $9$. The value $S$
+is always allowed. For $S=\infty$ the noncontact intervals
+are $[6,8],[10,12],[14,16],\ldots$ and $13$ is excluded.
+For $S=10$ they are $[6,8],\{10\},[12,14],[16,18],\ldots$.
+In all cases it suffices that the local tests hold where
+the contact bound would otherwise fail.
+
+\begin{proof}[Proof of Corollary~\ref{dens} given Theorem~\ref{main}]
+The theorem gives the contact bound everywhere. Use the
+comparison in \cite[Sections 5--6]{rev}. For each $S>4$,
+including infinity, it gives a positive definite Schwartz
+function $G_c$ of mass $16c$, value $c-4320$ at zero and
+value one at contact, with $c>0$. Its sign is nonpositive
+on the noncontacts by \eqref{switch}. The comparison itself
+works for every $S>4$ even though the cap application of
+\cite{rev} uses $S\ge16$. For any ball of radius $R$,
+volume $V$ and $N$ centers inside, (6.1) there gives
+$c(16N^2/V-N)\le O_c(R^{15})$. The constant is uniform
+in the ball. Divide by $V$ and take the upper limit to
+obtain the claim. For a periodic packing there is no
+boundary error when one uses a period cell. Equality forces
+all visible nonzero frequencies to have integral squared
+length at least two by the exact Fourier zero set in
+\cite{rev}. This implies even squared distances by
+\cite[Theorem 1]{vis}.
+\end{proof}
+
+\section{An inequality for the odd graph}
+
+Write $t=x\cdot y$. The off-diagonal possibilities are the
+integers from $-4$ to $2$ and the three values
+\[
+                  \om=(1/2,-3/2,-5/2).
+\]
+In particular a point occurring together with its negative
+has no odd neighbor. Use $Z_j= C_j^{(7)}(t/4)/C_j^{(7)}(1)$.
+Each gives a positive semidefinite matrix on the points by
+the spherical harmonic addition formula. We will also
+multiply these matrices entrywise by Gram matrices on
+labels, which preserves positivity by tensor products.
+All expansions in this proof follow from
+\[
+ Z_0=1,\quad Z_1=t/4,\qquad
+ (j+14)Z_{j+1}=(2j+14)(t/4)Z_j-jZ_{j-1}.
+\]
+The accompanying \code{check.py} verifies the arithmetic.
+Set
+\begin{equation}\label{jp}
+ J=t(t^2-1)(t^2-4)=\tfrac{16}3Z_1+\tfrac{4000}{33}Z_3+
+                         \tfrac{6528}{11} Z_5,\qquad T=(t+4)J.
+\end{equation}
+The even part $tJ$ has coefficients $4/3,1020/11,2720/3,20672/11$
+in degrees $0,2,4,6$. Thus $T$ immediately gives $n\le4320$
+when the graph is empty, since $T(4)=5760$ and all
+off-diagonal integer products give nonpositive values.
+
+For case 1 group all isolated points into class zero, and
+label the remaining classes by distinct vertices of a regular
+simplex of seven unit vectors with mutual products $-1/6$.
+In the odd degrees $j=1,3,5$ replace the multiplier $4$
+of each summand of $J$ in $T$ by the following Gram matrix,
+using respectively
+\[
+                        f_j=0,\ 8/35,\ 7/4 .
+\]
+Choose two orthonormal vectors $e_0,e_1$ perpendicular to
+the simplex. For a point of class zero take $2e_0$ and
+for a point with simplex vector $v$ take
+\[
+                \tfrac32 e_0+\sqrt{7/4-f_j}\,e_1+\sqrt{f_j}\,v.
+\]
+The multiplier within classes is four. Between class zero
+and any other class it is three. For these latter products
+the resulting polynomial is $(t+3)J$, nonpositive on the
+off-diagonal integers other than $-4$, and opposites cannot
+occur between these classes. Between distinct nonzero
+classes the multiplier is $4-7f_j/6$. On $\om$ the resulting
+values are
+\[
+         -1429/25344,\qquad -491/8448,\qquad -682975/25344.
+\]
+Write $m$ for the number of ordered odd pairs. By summation
+\begin{equation}\label{simplex}
+              \tfrac43 n^2\le5760n-m/20 .
+\end{equation}
+This proves the bound, with no odd pairs possible at equality.
+The rank statement follows by factoring the alternating
+form of the adjacency matrix through its radical. In dimension
+two the three nonzero elements pair to one whenever distinct.
+Every zero image is isolated, and vice versa.
+
+When $m=0$ the polynomial $(t+3)J$ has nonnegative coefficients,
+the same constant term $4/3$, diagonal value $5040$, opposite
+value $720$ and zero elsewhere on the allowed products. Thus
+$n=4320$ forces every opposite. Also $(t+4)^2J$ has strictly
+positive coefficients in all degrees through seven, constant
+$32/3$, diagonal $46080$ and nonpositive off-diagonal values.
+Equality forces all harmonic sums in degrees one through seven
+to vanish, as needed.
+
+\section{Capacity of a class modulo twice the lattice}
+
+Assume case 2. Call an element of $V$ a lift. No element
+of $X$ has zero lift, by the unit vector exclusion. A totally
+singular subspace of $V$ has dimension at most $d-r-\sigma$.
+Indeed its projection to $V/H$ is isotropic of dimension at
+most $r$ and the kernel has dimension at most $d-2r-\sigma$.
+\begin{lemma}
+At most nine lines through the origin meet $X$ in a given lift.
+\end{lemma}
+\begin{proof}
+Suppose there are $k$ lines. Two representatives $x,y$ of
+distinct lines in a lift are orthogonal. Their half-sum and
+half-difference are nonzero elements of $M$ with squared norms
+adding to four, so both have squared norm two. Choose orthonormal
+coordinates in which the representatives are $2e_i$,
+$1\le i\le k$. The integer vectors on these axes with even
+coordinate sum form $D_k\subset M$ by the half-sums and
+half-differences and the $2e_i$. Its image in $V$ is totally
+singular since $D_k$ is even integral.
+
+Reduce $D_k\cap2M$ modulo two in these $k$ coordinates to
+obtain a binary linear code of dimension $b$. Each nonzero
+word of weight $a$ gives a vector in $M$ of squared norm
+$a/4$. In fact start with half of a representative from
+$D_k\cap2M$. Reduce it to coordinates $\pm1/2$ on the
+support and zero elsewhere by an integer shift. The shift
+can be made to have even sum by reversing one sign if
+necessary. Thus $a\ge8$.
+
+The image of $D_k$ in $V$ has dimension at least $k-b$.
+After quotienting by the image of $2\Z^k$ the dimension is
+$k-1-b$, and $2e_1$ has nonzero image. Hence $b\ge k-8$.
+For $10\le k\le16$ this is impossible since
+\[
+             k\ge\sum_{j=0}^{k-9}\left\lceil8/2^j\right\rceil>k .
+\]
+The first inequality is the binary Griesmer bound. To see it
+directly, puncture on the support of a shortest nonzero word,
+of weight $a$. The kernel has dimension one by minimality.
+Each other word outside the kernel or its sum with the shortest
+word has weight at most $a/2$ on that support, so the new minimum
+is at least $\lceil a/2\rceil$. Iterate.
+\end{proof}
+
+Let $U$ be the span in $V$ of the lifts of $X$.
+The alternating form restricted to $U$ has rank $2s$,
+since the points generate $U$ and their pairings give the
+adjacency matrix. Put $D=\rad(B|_U)$ and use labels in the
+symplectic space $L=U/D$ with pairing $[\, ,\,]$. Write
+$w=2^s$. There are at most $256/w$ occupied lifts per label.
+Indeed differences of lifts in a label are in $\ker(q|_D)$
+since all occupied lifts have $q=0$. Project this kernel to
+$V/H$. Its image is isotropic and orthogonal to a nondegenerate
+$2s$-space from $U$, hence of dimension at most $r-s$.
+The dimension lost in the projection is at most $d-2r-\sigma$.
+Thus the total dimension is at most $8-s$.
+
+Let $z$ count points of label zero, $p$ count points with
+their opposites, and $u=n-z$. Every nonzero label actually
+occurring pairs to one with some point, by spanning, so has
+no opposites. Thus its population is at most $2304/w$. On
+label zero, lift zero is unavailable. Counting the vacant
+places at unpaired points gives
+\begin{equation}\label{cap}
+              z+(z-p)\le z_*:=4608/w-18 .
+\end{equation}
+\section{Upper and lower bounds on odd pairs}
+
+Suppose $s>0$. On $L$ use the matrix $W_{ab}=(-1)^{[a,b]}$.
+It is symmetric with $W^2=w^2 I$ by character orthogonality.
+Let $g$ count the points of each nonzero label and set $g_0=0$.
+Then $g^\tr Wg=u^2-2m$. Apply Cauchy--Schwarz in the positive
+semidefinite form $wI-W$, with $g$ and the coordinate vector at
+label zero. This yields
+\[
+           w\sum g_a^2-u^2+2m\ \ge\ u^2/(w-1).
+\]
+Since $w\sum g_a^2\le2304u$, this implies
+\begin{equation}\label{lower}
+               2m\ge(\beta u-2304)u,\qquad \beta=w/(w-1).
+\end{equation}
+
+For an upper bound apply $F=J(t)(t^2-263/44)$ only to points
+with nonzero label. Its odd zonal coefficients in degrees
+$1,3,5,7$ are $44/3,96040/363,1816416/1573,826880/143$,
+and its even ones vanish. Its value at $4$ is $79380/11$,
+at $-3$ is negative and on $\om$ it is at most $-2835/352$.
+There are no opposites in this sum. Thus $m\le896u$.
+
+For a second bound, take two disjoint sets of labels such that
+pairings in each set vanish and pairings across the sets are
+one. Denote the two point counts by $a,b$. On these points
+use $J$ from \eqref{jp} within sets, and across them use
+\[
+             K=J-2\big((4000/33-105)Z_3+(6528/11)Z_5\big).
+\]
+This is a positive semidefinite kernel, since we sign the indicated
+portions of the coefficients by $+1$ on one set and $-1$ on
+the other. The within-set off-diagonal entries are nonpositive
+and $J(4)=720$. On $\om$ the values of $K$ are
+$-1855/384,-617/128,-4765/384$, all at most $-24/5$. Hence
+\begin{equation}\label{cut}
+                    2ab\le150(a+b).
+\end{equation}
+
+Choose a totally isotropic subspace $E$ of dimension $s-1$
+in $L$ and take two distinct nonzero cosets of $E$ in
+$E^\perp$. They satisfy the conditions since $E^\perp/E$
+is a symplectic plane. Each coset has size $w/2$. Average
+\eqref{cut} over symplectic images of this choice. The
+symplectic group is transitive on nonzero vectors and on
+ordered pairs with pairing one, by extending a symplectic
+pair to a basis. For each nonzero vector the number of
+neighbors in the full label graph is $w^2/2$. Conditional
+on its selection the proportion of those selected across
+from it is $1/w$. Cancelling the common probability of
+selection therefore gives $m/w\le150u$.
+Combining \eqref{cap} and \eqref{lower} with the two upper
+bounds now gives
+\[
+           n\le z_*+\frac{2304+2\min(896,150w)}{\beta}.
+\]
+This is the first row of bounds in Theorem~\ref{main}.
+
+\newpage
+\section{Excluding one more chord}
+
+Suppose also that $13$ is excluded, removing $-5/2$.
+On all of $X$ use
+\[
+                 R=J(t)(t+3)(t-103/39).
+\]
+Its zonal coefficients in increasing order are
+\[
+ (\tfrac{56}{117},\tfrac{1840}{429},\tfrac{4760}{143},
+  \tfrac{1120}{39},\tfrac{38080}{117},0,\tfrac{289408}{429},
+  \tfrac{826880}{143}).
+\]
+The only nonzero values used, at $4,-4,1/2,-3/2$, are
+\[
+ \tfrac{89040}{13},\quad-\tfrac{62160}{13},\quad
+ -\tfrac{17535}{1664},\quad-\tfrac{33915}{1664}.
+\]
+Since $R(4)+R(-4)=4320\cdot56/117$, summation gives
+\begin{equation}\label{last}
+  2m\le A(n-p)+\lambda(4320-n)n,\qquad
+  A=\frac{151552}{167},\quad \lambda=\frac{2048}{22545}.
+\end{equation}
+Put $h=z_*-z\ge0$. Then $u=n-z_*+h$ and $n-p\le u+h$
+by \eqref{cap}. Thus \eqref{lower} and \eqref{last} require
+\[
+      (\beta u-2304-A)u-Ah-\lambda(4320-n)n\le0 .
+\]
+For $s=1,\ldots,8$ respectively, substitute $h=0$ and
+\[
+              n_0=3934,3613,3451,3369,3328,3308,3298,3292 .
+\]
+The left side exceeds $90$ in each case and
+$2\beta(n_0-z_*)>2304+2A$ by direct substitution.
+It increases in both $h$ and $n$ on $h\ge0$, $n\ge n_0$
+since $n_0>2160$. Hence $n\le n_0-1$. Taking the better
+of the two rows completes the proof.\qed
+
+The main remaining local difficulty even for the complementary
+bands is that the chords can have real squared lengths. In
+the integer setting, intermediate ranks and lattices with
+unit vectors remain, as do the effects of chords of squared
+length $15$.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{rev} \emph{Reversing the forbidden distance bands in
+dimension sixteen}, \code{../reverse.pdf}.
+\bibitem{vis} \emph{A spectral condition for sharp sphere packing
+in dimension sixteen}, \code{followup/general16/visible/visible.pdf}.
+\end{thebibliography}
+\end{document}

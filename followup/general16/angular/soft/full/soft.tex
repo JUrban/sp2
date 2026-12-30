@@ -1,0 +1,577 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A weighted contact inequality in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THE FULL ANNULUS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\ave}{\operatorname{av}}
+\newcommand{\Sh}{\mathcal Y}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\sm}{\smallskip}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A weighted contact inequality in dimension sixteen}\\[4pt]
+{\large\color{ink} Changing the center of a triangle across the full first annulus}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+A single center can have all $4320$ Barnes--Wall contacts and thousands
+of other neighbors at squared distance below six. We prove an averaged
+bound of $4320$ for an explicit weight on this full annulus, plus a
+sum over opposite chords in just two intervals. The proof uses eight
+positive matrices of order four and a cyclic inequality on a cube.
+A Laplace comparison relates the weight to a modular function and
+yields a sharp density theorem under a condition on shared neighbors
+and on the longer distances. Bounding the remaining costs for
+arbitrary packings is open.
+\end{abstract}
+
+\section{The weighted count}
+
+Let $P$ be a set in $\R^{16}$ with minimum separation at least two,
+and write $s_{pq}=|p-q|^2$. All intervals of distances below refer to
+\emph{squared} distances. Use the weights
+\[
+  \ell(s)=\frac{(6-s)_+}{2},\qquad
+  W(s)=
+  \begin{cases}
+  128(6-s)(8-s)/s^5&4\le s<6,\\[3pt]
+  0&s\ge6.
+  \end{cases}
+\]
+Both count a contact as one. Put $\Sh_p=\{q\in P:4\le s_{pq}<6\}$
+and count weighted common neighbors by
+\[
+   m(p,q)=\sum_{u\in\Sh_p\cap\Sh_q}\ell(s_{pu})\ell(s_{qu}).
+\]
+On a chord of squared length $d$, put $X=4-d/2$ and
+\begin{equation}\label{price}
+    R(d)=\frac{(X+4)^2 X(X^2-1)(X^2-4)}{46080},
+     \qquad R_+(d)=\max\{R(d),0\}.
+\end{equation}
+For $d\ge6$ only $(6,8)$ and $(10,12)$ have $R_+(d)>0$.
+
+\begin{theorem}\label{count}
+In any nonempty finite or periodic packing, averaging over
+its sites or a period, respectively,
+\begin{equation}\label{countineq}
+ \ave_p\sum_{q\in\Sh_p}\left(W(s_{pq})+\frac{(s_{pq}-4)(6-s_{pq})}{320}\right)
+   \le 4320+\ave_p\sum_{q\in P,\ s_{pq}\ge6}m(p,q)R_+(s_{pq}).
+\end{equation}
+The sums are ordered. For any packing one may sum over $p$ in
+a ball of radius $r\ge1$, multiplying $4320$ by the number of such
+sites and adding $O(r^{15})$. Neighbors may lie outside the ball.
+\end{theorem}
+\newpage
+The $4320$ term is attained on Barnes--Wall, where the second term
+on the right vanishes. If this second term vanishes and the mean of
+the $W$ sum alone is $4320$, we will see that every site has exactly
+$4320$ contacts forming a spherical $7$-design with integral inner
+products before unit normalization. This statement concerns the
+finite or periodic version.
+
+\paragraph{Why average?}
+Around the full Barnes--Wall contact shell the first available
+squared radius is $16/3$. Of the $61440$ possible positions there,
+at least $4096$ can be occupied simultaneously \cite{ann}.
+Those extra sites add $4096W(16/3)=216$ to the sum at the center.
+The point of \eqref{countineq} is that a large sum there also affects
+the tests at its neighbors. Earlier estimates \cite{flux} made this
+exchange for neighbors starting at $21/4$ or $16/3$. Here the same
+estimate works all the way down to $4$, with a different cost.
+
+\paragraph{Application to arbitrary periods and to sets without periods.}
+Use upper uniform number density, the limsup as $r\to\infty$ of
+the supremum of $\#(P\cap B)/\vol B$ over balls $B$ of radius $r$.
+Define
+\begin{equation}\label{cap}
+ B_*(d)=\frac{15x}{2(4+x)^2}\exp\left(\frac{33x}{10}-\frac{5x^2}{12}\right),
+      \qquad x=4-d/2,\quad 6<d<8 .
+\end{equation}
+
+\begin{theorem}\label{packing}
+Suppose every squared separation belongs to
+\begin{equation}\label{bands}
+       [4,10]\ \cup\ \bigcup_{j\ge3}[4j,4j+2],
+\end{equation}
+and suppose $m(p,q)\le B_*(s_{pq})$ for $6<s_{pq}<8$.
+Then the upper number density is at most $1/16$, giving upper
+ball density at most $\pi^8/(16\cdot8!)$. It suffices that
+uniformly over balls $B$ of radius $r$,
+\begin{equation}\label{mean}
+   \sum_{\substack{p\in P\cap B,\,q\in P\\6<s_{pq}<8}}
+       R(s_{pq})\big(m(p,q)-B_*(s_{pq})\big)\le o(r^{16}).
+\end{equation}
+In the periodic case one may use the sum per period with
+zero error. Periodic equality forces every squared separation to be even.
+\end{theorem}
+
+Thus all distances from $4$ to $10$ are allowed, with a restriction
+on triangles whose long edge lies between $6$ and $8$. The allowance
+decreases with $d$ and exceeds two at $6.5$ and one at $6.9$.
+It tends to zero as $d$ approaches $8$. The mean version matters
+especially near this endpoint. Neither condition on $m$ is known to
+follow from high density.
+\newpage
+\section{An angular inequality on the cube}
+
+Use $x=(s-4)/2$, $y=(t-4)/2$ for the two squared lengths
+$s,t$ from a center to two of its neighbors, and $d$ for their
+squared separation. The following polynomials are homogeneous
+lifts of normalized zonal polynomials $Z_k$ for the sphere in
+$\R^{16}$, with $Z_k(1)=1$,
+\begin{align*}
+ T_0&=1,\quad T_1=(s+t-d)/8,\quad Q=st/16,\\
+ (k+14)T_{k+1}&=(2k+14)T_1T_k-kQT_{k-1}.
+\end{align*}
+Indeed $T_k=Q^{k/2}Z_k(T_1/\sqrt Q)$ and $T_1/\sqrt Q$
+is the cosine at the center. In particular
+$R(d)=\sum_{k=0}^7 b_k T_k(0,0,d)$ with
+\[
+  (b_k)_{k=0}^7=\left(\frac1{4320},\frac{17}{5940},
+   \frac{17}{1056},\frac{151}{2376},\frac{17}{108},
+   \frac{5287}{17160},\frac{323}{990},\frac{323}{2574}\right).
+\]
+Here and below the arguments of $T_k$ are $x,y,d$. Define
+\[
+ g(x)=(1+x/2)^4,\quad a(x)=\frac{1-x}{g(x)},\qquad
+ v_i(x)=\binom4i x^i(1-x)^{3-i}\quad (0\le i\le3).
+\]
+For the four-entry column $v$ and symmetric matrices $M_k$ put
+\[
+ F(x,y,d)=\sum_{k=0}^7 T_k(x,y,d)v(x)^\top M_k v(y),\qquad
+ h(x)=a(x)v(0)^\top M_0 v(x)/b_0.
+\]
+
+\begin{lemma}\label{certificate}
+There exist positive definite rational matrices $M_0,\ldots,M_7$
+of order four with first diagonal entries $b_0,\ldots,b_7$
+satisfying the following inequalities. Put $\eps=1/2000000$.
+For all $0\le x,y,z\le1$,
+\begin{align}
+ 2h(x)-a(x)^2 F(x,x,0)
+    &\ge W(4+2x)+x(1-x)/80,\label{diagonal}\\
+ \sum_{\cyc}a(x)a(y)
+   \big(F(x,y,4+2z)&+\eps(x+y+z(1-z))\big)\le0.\label{tri}
+\end{align}
+For $6\le d\le 16+4x+4y$,
+\begin{equation}\label{opposite}
+ F(x,y,d)\le g(x)g(y)\big(R_+(d)-\eps(x+y)\big).
+\end{equation}
+\end{lemma}
+
+The sum in \eqref{tri} runs over the three cyclic shifts of
+$(x,y,z)$. Section~\ref{check} gives the matrices and the exact
+finite verification. They give $F(0,0,d)=R(d)$, $h(0)=1$.
+\newpage
+\section{Proof of Theorem~\ref{count}}
+
+At $p$, index $\Sh_p$ by $i$, and put $x_i=(s_{pi}-4)/2$,
+$d_{ij}=s_{ij}$. Write $a_i=a(x_i)$, $h_i=h(x_i)$,
+$F_{ij}=F(x_i,x_j,d_{ij})$. By the spherical harmonic addition
+formula, each degree in $\sum_{i,j}a_i a_j F_{ij}$ contributes
+a nonnegative amount. In fact the radial factor $Q^{k/2}$ separates
+into a product of one function of each leg, and the remaining kernel
+is the entrywise product of two Gram matrices. In degree zero,
+project the sum of the vectors $a_i v(x_i)$ onto $v(0)$ in the
+inner product given by $M_0$. This gives
+\[
+  \sum_{i,j}a_i a_j F_{ij}\ \ge\ \frac{(\sum_i h_i)^2}{4320}.
+\]
+Separating the diagonal and completing a square gives
+\begin{equation}\label{signed}
+ \sum_i(2h_i-a_i^2F_{ii})+
+    \frac{(\sum_i h_i-4320)^2}{4320}
+       \le 4320+\sum_{i\ne j} a_i a_j F_{ij}.
+\end{equation}
+
+Sum this over $p$. When $d_{ij}<6$, all three vertices of
+the triangle contribute as centers. The two orientations give two
+copies of \eqref{tri}, so the total from such triangles is
+nonpositive. Otherwise $6\le d_{ij}\le 2(s_{pi}+s_{pj})$ and
+\eqref{opposite} gives an upper bound
+$\ell(s_{pi})\ell(s_{pj})R_+(d_{ij})$. Group the latter terms
+by the ordered endpoints $i,j$ and use \eqref{diagonal}.
+This gives \eqref{countineq}. Periodic counting throughout is by
+translation orbits of ordered tuples. For a ball, the changes of
+center affect its boundary layer of constant width. Disjoint unit
+balls bound its population by $O(r^{15})$ and each site participates
+in a bounded number of triangles of the indicated sizes.
+
+More precisely, one may add on the left of \eqref{countineq}
+the average of
+\begin{equation}\label{bonus}
+ D_p=\frac{(\sum_i h_i-4320)^2}{4320}+
+ \eps\sum_{i\ne j}
+ \begin{cases}
+ a_i a_j (x_i+x_j+z(1-z)) & d_{ij}<6,\ z=(d_{ij}-4)/2,\\
+ (1-x_i)(1-x_j)(x_i+x_j) & d_{ij}\ge6.
+ \end{cases}
+\end{equation}
+For the equality statement after Theorem~\ref{count}, first the
+bonus on pairs forces every $x_i=0$. Now $D_p=0$ forces $4320$
+contacts, and equality in \eqref{signed} forces the sums of
+harmonics of degrees $1$ to $7$ to vanish since all $b_k>0$.
+Finally every contact chord with $d\ge6$ must have $R(d)=0$.
+Together with $d=4$ this gives $d\in\{4,6,8,10,12,16\}$,
+proving the assertion.
+\newpage
+\section{A rational majorant for the contact cost}\label{modular}
+
+We describe the inputs from \cite[Sections 2, 3, 5 and 6]{rev}
+and \cite[Sections 3 and 4]{pay}. Use Fourier exponent
+$-2\pi i x\cdot\xi$. For $c\ge C=24576/5$, the radial Schwartz
+function $G_c=cf-A$ has nonnegative Fourier transform and
+\[
+      G_c(0)=c-4320,\qquad G_c(2)=1,\qquad
+                   \widehat G_c(0)=16c.
+\]
+Write $w_c(s)=G_c(\sqrt s)$. For $s>4$,
+\begin{align}
+  w_c(s)&=\sin(\pi s/2)\big(J(s)-(c-C)K(s)\big),\label{w}\\
+  (K(s),J(s))&=\int_0^\infty(k(t),j(t))e^{-\pi s t}\,dt,
+     \qquad f(\sqrt s)=-\sin(\pi s/2)K(s).\notag
+\end{align}
+For $b=\theta_3(1/2+it)^4$ in the convention of nome
+$e^{\pi i z}$ at $z$, set $r=|b|$, $\alpha=\pi-\arg b$,
+$v=\sin\alpha$ and $U=v-\alpha\cos\alpha$. The seeds
+\[
+ k(t)=\frac{4U}{\pi v^2 r^3},\qquad
+ j(t)=4096 k(t)\left(\frac1{2v^2}-\frac v{6U}-\frac15\right)
+\]
+are positive and increasing, as is $j/k$. Thus
+$H(s)=C+J(s)/K(s)$ decreases strictly by exponential tilting.
+
+\begin{lemma}\label{compare}
+For every $4\le s\le6$, with $x=(s-4)/2$,
+\[
+ W(s)\ge w_C(s)+\frac{x(1-x)}{800}
+       = w_c(s)+(c-C)|f(\sqrt s)|+\frac{x(1-x)}{800}.
+\]
+\end{lemma}
+\begin{proof}
+Put $y=2\pi t$, $D(y)=j(y/(2\pi))e^{-2y}/2$.
+For $x>0$ we have $\pi xJ(4+2x)=x\int_0^\infty D(y)e^{-xy}dy$.
+We compare $D$ with a distribution function. Let $L$ be the
+distribution function of the sum of six independent exponentials
+of rate two and one more independent exponential of rate one.
+Conditioning on the first six gives
+\[
+ L(y)=P_6(2y)-64e^{-y}P_6(y),\qquad
+              P_6(u)=1-e^{-u}\sum_{i=0}^5 u^i/i!.
+\]
+Hence $x\int_0^\infty L(y)e^{-xy}dy=1/((1+x)(1+x/2)^6)$.
+\newpage
+We use two finite estimates detailed in Section~\ref{finite}. For
+$a=\pi/2$, $B=4\pi$,
+\begin{align}
+  &\int_0^a \big(e^{-a}L(y)-D(y)\big)\,dy>1/800,\label{start}\\
+  &\int_a^u (L(y)-D(y))\,dy\ge0\qquad (a\le u\le B),
+       \label{prefix}
+\end{align}
+and at $u=B$ the latter integral exceeds $1/20+114e^{-B}$.
+
+Here is a tail estimate extending \eqref{prefix} to every $u\ge a$.
+For $y\ge B$ set $q=e^{-y}$ and $t=y/(2\pi)$. Write
+$a_0=\theta_2(2it)^4$, $c_0=\theta_4(2it)^4$. Theta duplication gives
+\[
+ r=\theta_3(2it)^4=a_0+c_0,\qquad
+ v=2\sqrt{a_0c_0}/r,\qquad \alpha=2\arctan\sqrt{c_0/a_0}.
+\]
+The series imply
+\[
+ a_0\ge16q,\quad c_0\ge(1-2q)^4,\quad
+ r\le(1+2q/(1-q^3))^4\le 1+10q.
+\]
+The last comparison follows by convexity using $0\le q\le 1/1000$.
+Since $U\le\pi$ by differentiation, $j(t)\le
+8192/(v^4 r^3)=512r/(a_0^2 c_0^2)$. Thus
+\begin{equation}\label{tails}
+ D(y)\le r/c_0^2\le 1+50q,\quad
+ j(t)\le3 e^{4\pi t},\qquad k(t)\le 7 e^{2\pi t}.
+\end{equation}
+For the first bound use $(1-2q)^8\ge1-16q$.
+Also $1-L(y)\le64e^{-y}$ by conditioning on the sum of the first
+six variables, whose exponential moment at one is $64$. Thus the
+tail costs at most $114e^{-B}$, as desired.
+
+For $0<x\le1$, \eqref{start} bounds the integral of
+$(L-D)e^{-xy}$ up to $a$ from below by $1/800$. From $a$ on
+integrate by parts using \eqref{prefix} and the decrease of
+$e^{-xy}$. Consequently
+\[
+  \pi x J(4+2x)\le \frac{1}{(1+x)(1+x/2)^6}-\frac{x}{800}.
+\]
+By the Euler product for sine, retaining the factors at one and two,
+\[
+  \frac{\sin(\pi x)}{\pi x}\le (1-x)S(x),\qquad
+                  S(x)=(1+x)(1-x^2/4)\ge1.
+\]
+Multiplication gives the lemma since
+$W(4+2x)=(1-x)(1-x/2)/(1+x/2)^5$. At zero use the contact value.
+\end{proof}
+\newpage
+\section{An inequality for the density}
+
+We first retain the full cost in Theorem~\ref{count}. For a ball
+$B$ of radius $r\ge1$ put $N=\#(P\cap B)$, $V=\vol B$ and write
+$x_{pq}=(s_{pq}-4)/2$. The following consequence will be useful
+even outside the bands in Theorem~\ref{packing}.
+\begin{cor}\label{general}
+For every packing and every $c\ge C$,
+\begin{align}
+ c(16N^2/V-N)&+\sum_{p\in P\cap B}\left(D_p+
+        \sum_{q\in\Sh_p}\left(\frac{11}{800}x_{pq}(1-x_{pq})+
+                      (c-C)|f(p-q)|\right)\right)\notag\\
+ &\le \sum_{\substack{p\in P\cap B,\,q\in P\\s_{pq}\ge6}}
+      \big(w_c(s_{pq})+m(p,q)R_+(s_{pq})\big)+O_c(r^{15}).
+      \label{defect}
+\end{align}
+One may use a period of volume $V$ and population $N$ in place
+of the ball for periodic packings, omitting the error term.
+\end{cor}
+\begin{proof}
+Test $G_c$ against the signed measure
+$\sum_{p\in P\cap B}\delta_p-(N/V)\mathbf1_B\,dx$ in both
+variables. The integral is nonnegative by Fourier positivity.
+Schwartz decay and separation give
+\[
+ 16cN^2/V\ \le N(c-4320)+
+ \sum_{p\in P\cap B}\sum_{q\in P\setminus\{p\}}w_c(s_{pq})+O_c(r^{15}).
+\]
+Indeed each lost interaction across the boundary is controlled by a
+tail decaying faster than any power of the distance to the boundary.
+Each unit layer inside the ball has volume and site count $O(r^{15})$,
+and $N/V$ is bounded. For a period use Poisson summation with the
+nonzero frequencies omitted. Apply Lemma~\ref{compare}, then
+\eqref{countineq} with \eqref{bonus}.
+\end{proof}
+\begin{lemma}\label{cost}
+With $c=H(8)$, on $6<d<8$ one has
+$-w_c(d)>R(d)B_*(d)$.
+\end{lemma}
+\begin{proof}[Proof of Theorem~\ref{packing} assuming Lemma~\ref{cost}]
+In \eqref{defect} use $c=H(8)$. For $s>8$ the sign of
+$w_c(s)$ is opposite to that of $\sin(\pi s/2)$. Thus on the
+allowed set with $s\ge8$ we have $w_c(s)\le0$ and $R_+(s)=0$.
+Apply the lemma and \eqref{mean}, divide by $V$, and take a limsup.
+For periodic equality the pair bonus excludes $(4,6)$, the strict
+lemma excludes $(6,8)$, and the sign of $w_c$ excludes all
+non-even separations above eight.
+\end{proof}
+\newpage
+\section{A lower bound at the change of sign}
+
+\begin{proof}[Proof of Lemma~\ref{cost}]
+Let $\delta=J(8)/K(8)$, $x=4-d/2$, and write
+\[
+  W_*(x)=J(8-2x)-\delta K(8-2x),\qquad
+  F_*(x)=11520\pi e^{-33x/10}\frac{W_*(x)}{x}.
+\]
+We claim that $F_*$ is convex on $[0,1]$ after filling in the
+removable value at zero. The signed density
+\[
+    \sigma(t)=(j(t)-\delta k(t))e^{-8\pi t}
+\]
+has integral zero and changes sign from negative to positive at
+some $t_0>0$ since $j/k$ is strictly increasing. Subtracting the
+exponential at $t_0$ gives
+\[
+  \frac{W_*(x)}x=
+   \int_0^\infty \sigma(t) \int_{2\pi t_0}^{2\pi t} e^{ux}\,du\,dt.
+\]
+The two signs cancel for $t<t_0$. Multiplying by $e^{-33x/10}$
+still leaves a positive mixture of exponentials, proving the claim.
+All moments used here converge by \eqref{tails}.
+
+At $z=5/8$ the following two strict comparisons are verified
+in Section~\ref{finite},
+\begin{equation}\label{support}
+   F_*(z)-zF_*'(z)>15/2,\qquad
+   F_*(z)+(1-z)F_*'(z)>15/2.
+\end{equation}
+By the supporting line, $F_*(x)>15/2$ throughout the interval.
+
+For $0<x<1$ use the other direction of the sine estimate,
+\[
+ \frac{\sin(\pi x)}{\pi x(1-x^2)(1-x^2/4)}
+     =\prod_{n=3}^\infty (1-x^2/n^2)\ \ge\ e^{-5x^2/12}.
+\]
+Indeed the derivative of the logarithm with respect to $x^2$
+is at least $-\sum_{n\ge3}(n^2-1)^{-1}=-5/12$. Then
+\begin{align*}
+ \frac{-w_{H(8)}(8-2x)}{R(8-2x)}
+ &=\frac{11520\pi W_*(x)}{(4+x)^2}
+       \frac{\sin(\pi x)}{\pi x(1-x^2)(1-x^2/4)}\\
+ &>\frac{15x}{2(4+x)^2}\exp\left(\frac{33x}{10}-\frac{5x^2}{12}\right).
+\end{align*}
+This is \eqref{cap}. Its right hand side is increasing in $x$ by
+logarithmic differentiation.
+\end{proof}
+\newpage
+\section{Reproducing the angular proof}\label{check}
+
+For $k=0,\ldots,7$, take $M_k$ to be $b_k/10^{10}$ times the
+symmetric matrix whose upper triangle by rows starts with $10^{10}$
+and continues with line $k+1$ below. These are the data in
+\code{table.txt}, which also gives the common denominator and repeats
+the first entry.
+\begin{Verbatim}[fontsize=\scriptsize]
+2943258781 1338186232 1128504032  866298958  393863625  332148604  179094597  151015158  127372390
+6951364530 2534050236 1117619862 5013420984 2003908817 1036677969 3055876284  476846158  508587186
+5307229646 2003598143  688550165 4367205264 1640190434  345536112  668099615  243368424  292233613
+4484943983 1970621153  539743621 3365033651 1009154093  468079104 1416249692  275509153  227218314
+3438436115 1811268227  310160424 3147897404  737065886  151814931  449336264  126637160  125973284
+2687340877 1339592263  278208649 1788481399  875329519  171196461  726913575  138686171   97039414
+4284544065 1029340243  174666589 2125290431  180146286   40013160  343683138   60707358   55918794
+7146001764 3202441048  459584275 7224741376 1220166823  149096285 1592771295  186745394  127501177
+\end{Verbatim}
+All leading principal minors are positive. To verify the signs of
+Lemma~\ref{certificate} form the following polynomials, required
+to be nonnegative on unit cubes.
+\begin{itemize}
+\item In \eqref{diagonal} multiply the left side minus the
+right side by $g(x)^2/(1-x)$, using polynomial continuation.
+The term from $W$ after this operation is
+$(1-x/2)(1+x/2)^3$.
+\item In \eqref{tri} multiply the negative of the sum by
+$g(x)g(y)g(z)$.
+\item In \eqref{opposite} subtract the left side from the right
+and interpolate $d$ linearly in $z$ on each of the intervals with
+successive endpoints $6,8,10,12,16+4x+4y$. Use $R$ on the first
+and third interval and zero on the others.
+\end{itemize}
+In \code{check.py} expand in monomials, then use normalized Bernstein
+polynomials. The control at $i$ for a monomial of degree $k$ at
+order $n$ on $[0,1]$ is $\binom ik/\binom nk$. Apply in each
+variable. Bisect using de Casteljau subdivision until all controls
+are nonnegative. In \code{independent.py} interpolate instead from
+exact values at equally spaced nodes at orders $(16)$, $(12,12,12)$
+and $(11,11,8)$, and use a different bisection rule. These orders
+suffice directly by the recurrence and the substitutions. The two
+rational checks give the following leaf counts.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & Diagonal & Cyclic & $[6,8]$ & $[8,10]$ & $[10,12]$ & Last\\
+\midrule
+Expansion & 2&433&16&30&42&665\\
+Interpolation & 2&292&15&22&40&616\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both check all the principal minors needed and the contact
+identity. The second solves for $b_k$ at eight distinct chords
+using only the Python standard library.
+\newpage
+\section{Reproducing the integral comparisons}\label{finite}
+
+Use \code{laplace.py} for \eqref{start} and \eqref{prefix}.
+Take mesh $h=2\pi/n$, $n=8192$. From $0$ to $\pi/8$ use
+$L\ge0$ and $D\le j(1/16)/2$. For $n/16\le i<2n$ put $y_i=ih$.
+On $[y_i,y_{i+1}]$ use
+\[
+ L(y)\ge L(y_i),\qquad D(y)\le j((i+1)/n)e^{-2y_i}/2.
+\]
+With the factor $e^{-a}$ on the first term up to $a$ this gives
+\eqref{start}. From $a$ on, use these bounds directly. Every
+complete prefix of the resulting step function from $a$ has
+positive integral at the mesh points after $a$, which suffices by
+linear interpolation. The last prefix gives the stronger final
+comparison stated after \eqref{prefix}.
+
+Use \code{switch.py} for \eqref{support}. Integrate both seeds
+against $e^{-\pi s t}$ at $s=8,27/4$, also against $t e^{-\pi s t}$
+at $27/4$ for the derivative. From $0$ to $1/16$ use the range from
+zero to the seed at $1/16$, and bound the other factors separately.
+On $[1/16,2]$ use intervals of width $1/32768$. Enclose the seed
+between its two endpoint values, likewise the extra factor $t$
+when present, and integrate the exponential exactly. Above two
+use \eqref{tails}. This gives $204<\delta<205$ and the two
+comparisons using the tangent at $z=5/8$.
+
+Both programs use Arb at 250 bits and the seed evaluations in
+\code{prices.py} of \cite{pay}. On the mesh the nome $e^{-2\pi t}$
+is below $0.68$. Sum the real series for $\theta_3(2it)$ and
+$\theta_4(2it)$ through $24$, enclosing the remaining terms by
+$2(0.68)^{625}/(1-(0.68)^{51})<10^{-98}$, then use duplication
+as above. Repeating with argument \code{theta} instead uses
+direct complex theta evaluation, 310 bits and mesh denominators
+$10240$ and $40960$, respectively.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{ann} \emph{The first annulus at a Barnes--Wall center}.
+Companion draft, \code{angular/soft/annulus.pdf}.
+\bibitem{flux} \emph{Paying for an annulus by averaging over contacts}.
+Companion draft, \code{angular/soft/flux/flux.pdf}.
+\bibitem{rev} \emph{Reversing the forbidden distance bands in dimension
+sixteen}. Research draft, \code{defect/interpolate/full/even/quad/reverse/reverse.pdf}.
+\bibitem{pay} \emph{Shared contacts and the cost of a distance band}.
+Research draft, \code{defect/interpolate/full/even/quad/reverse/pay/shared.pdf}.
+\end{thebibliography}
+\end{document}

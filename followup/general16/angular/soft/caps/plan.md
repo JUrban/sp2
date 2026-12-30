@@ -1,0 +1,9 @@
+# Can we replace both triangle costs with a single test at long chords?
+
+For exact contacts the angular polynomial in [reverse.pdf](../../../defect/interpolate/full/even/quad/reverse/reverse.pdf) has the right signs on [6,8] and [10,12] but charges nearly opposite neighbors. This time vary the radii, using cyclic sums on triangles with all three squared lengths below six as in [soft.pdf](../full/soft.pdf). A first attempt using the angle alone left a loss on the diagonal. The following change gives a feasible sampled fit.
+
+* For a neighbor $v$ at squared distance $s$, replace $v$ by $4v/s$. These vectors have squared length at most four and pairwise products at most two, even with arbitrarily mixed radii.
+* For four such vectors in an opposite cap, put $t$ equal to the negative product with a similarly transformed axis. Try to prove that the sum of $(t^2-4)_+^2/144$ for $t>2$ is at most one. A matrix argument reduces it to the rational inequality $\sum 2w_i/(3+\sum w_j-2w_i)\le1$ for nonnegative unit vectors in four dimensions. Majorize by a quadratic using one large and three small entries with the same sum and sum of squares. This gives a square remainder. The cap cost at $t=4$ and the cost of four at $t=\sqrt{10}$ both saturate the bound.
+* Some nonzero allowance is needed even at $t=2$. Keep all factors of the Euler product for sine in the Laplace comparison. Reserve the saving of at least $x^2 W/3$ per neighbor for this purpose, with $x=(s-4)/2$. The new angular fit uses degree eight and five radial polynomials. Verify the signs in exact arithmetic, including the case split at $t=2$.
+
+The target here is sharp density with no exclusions among squared distances from four to eight or from ten to twelve. The other bands and a weighted test for long chords starting at fourteen remain. No implication from high density to that test is known.

@@ -1,0 +1,823 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Signed chords and volume loss near Barnes-Wall},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SIGNED CHORDS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\ave}{\operatorname{av}}
+
+\newcommand{\half}{\tfrac12}
+\newcommand{\voldef}{\mathcal D}
+\newcommand{\ang}{\mathcal S}
+\newcommand{\err}{\mathcal E}
+\newcommand{\angold}{\mathcal U}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand\Trc{\mathcal I}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Signed chords and volume loss near Barnes--Wall}\\[5pt]
+{\large\color{ink} A test in dimension sixteen and its response to deformations}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+A dilation of Barnes--Wall increases the positive chord costs of
+an earlier weighted packing inequality over seventeen times as fast
+as the remaining modular tail can pay. We show that the full discrepancy
+persists for every periodic first-order motion. We give a second
+inequality retaining both signs on chords among neighbors through
+squared distance $4.05$. Its first variation is favorable at every
+contact star of the reference. For small, possibly nonperiodic
+perturbations of entire reference packings the resulting signed
+quantity decreases by $3889/4096$ of the normalized volume loss,
+up to quadratic and boundary terms. A discrete summation formula
+extends this comparison to references with multiple sites per cell.
+The corresponding inequality far from these references is open.
+\end{abstract}
+
+\section{The sign test}
+
+Consider centers of unit balls with disjoint interiors in $\R^{16}$.
+Write $s_{pq}=|q-p|^2$. The angular polynomial and the weight from
+\cite{full} are
+\[
+ R(d)=\frac{(X+4)^2X(X^2-1)(X^2-4)}{46080},
+ \quad X=4-d/2,\quad W(s)=\frac{128(6-s)(8-s)}{s^5}
+ \, (4\le s\le6).
+\]
+Choose any center and any subset of its neighbors at $s_i\le81/20$.
+Write $x_i=(s_i-4)/2$, and $d_{ij}$ for squared distances among these
+neighbors. All sums over pairs count both orders.
+\begin{theorem}\label{signed}
+At each center,
+\begin{equation}\label{short}
+ \sum_i (W(s_i)+x_i/50)
+   \le 4320+\sum_{i\ne j} R(d_{ij}).
+\end{equation}
+One can add on the left
+\[
+ P=\frac{(\sum_i h(40x_i)-4320)^2}{4320}
+       +\sum_{i\ne j}\frac{x_i+x_j}{5000000},
+\]
+where $h$ is the quadratic in Section~\ref{check}.
+\end{theorem}
+The inequality retains negative prices for chords in $(4,6)$,
+$(8,10)$ and above $12$ except at $16$. Even the first of these
+intervals will have a substantial effect near the reference.
+\newpage
+\paragraph{Conversion to density.}
+Set $C=24576/5$ and $w(s)=G_C(\sqrt{s})$ in the notation of
+\cite{rev,full}. We use the following inputs. The radial function
+$G_C$ is Schwartz with nonnegative Fourier transform,
+$\widehat G_C(0)=16C$, $w(0)=C-4320$, $w(4)=1$ and
+$w(2j)=0$ for integers $j\ge3$. Also $w(s)\le W(s)$ on $[4,6]$.
+For any packing and any ball $B$ of radius $r\ge1$, of volume $V$
+and containing $N$ centers, define
+\begin{align}
+ L(B)&=\sum_{p\in B}\sum_{q\ne p}w(s_{pq})-4320N, \notag\\
+ \ang(B)&=\sum_{p\in B}\bigg[\sum_{i\ne j} R(d_{ij})
+  +\sum_{q:\,s_{pq}>81/20}w(s_{pq})
+  -\sum_i \big(W(s_i)+x_i/50-w(s_i)\big)\bigg]. \label{defS}
+\end{align}
+Indices $i,j$ are all the indicated close neighbors of $p$,
+and centers outside $B$ are included as neighbors. We have
+\begin{equation}\label{order}
+ C(16N^2/V-N)\ \le\ L(B)+O(r^{15})
+       \ \le\ \ang(B)-\sum_{p\in B}P_p + O(r^{15}).
+\end{equation}
+The first inequality is Fourier positivity as in \cite[Section 5]{full},
+testing the difference between the empirical measure in $B$ and
+$(N/V)\ones_B\,dx$. The second is Theorem~\ref{signed}. For periodic
+packings use one period and omit the boundary errors.
+
+\paragraph{What remains.}
+An upper bound $\ang(B)-\sum P_p\le o(r^{16})$ uniform in the ball
+for every packing would give the sharp density bound $1/16$ in centers
+per unit volume. Upper bounds with a multiple of the volume deficit
+on the right can suffice as well. The comparison below is local in
+the space of packings. We have no derivation of the general upper bound.
+Even $\ang\le0$ on its own fails on finite sets. Take just two sites
+at squared distance nine, where $w(9)>0$.
+
+\paragraph{Reference packings.}
+Take a periodic packing $Y$ of number density $1/16$ with even squared
+distances and $4320$ contacts at each site. Assume its radius-two contact
+stars are infinitesimally jammed on the sphere as specified in
+Section~\ref{geometry}. These hypotheses include Barnes--Wall
+and nonlattice examples by \cite{stars}. The contact vectors at a site
+form an antipodal spherical $7$-design, as recalled below. All estimates
+near $Y$ may depend on the fixed $Y$ but are independent of any
+period of the perturbation.
+\newpage
+\begin{theorem}\label{volume}
+Let $f$ place all sites of $Y$ injectively in a packing $f(Y)$.
+Assume that, for each $p\in Y$, some orthogonal map $Q_p$ satisfies
+\[
+ |f(q)-f(p)-Q_p(q-p)|\le\delta\qquad (|q-p|=2)
+\]
+for a sufficiently small fixed $\delta>0$. Put
+\[
+ b_p=\sum_{q\in Y:\,|q-p|=2}(|f(q)-f(p)|^2-4),\qquad
+ \voldef=V/16-N,\qquad
+ \err=r^{15}+\sum_{p:\,f(p)\in B} b_p^2 .
+\]
+Then for $f(Y)$, with sums over $p$ such that $f(p)\in B$,
+\begin{align}
+ 2160\voldef &=\sum_p b_p+O(\err),\label{density}\\
+ L(B)&=-C\voldef+O(\err),\label{fourier}\\
+ \ang(B)&=-\frac{3889}{4096}C\voldef+O(\err).\label{signedcost}
+\end{align}
+In particular $\ang(B)\le-0.94 C\voldef+O(r^{15})$ for small enough
+$\delta$, and upper number density is at most $1/16$.
+If translations of a full period lattice of $Y$ act via translations
+on $f$ with the corresponding period cell of volume $V$ and $N$ sites,
+the same conclusions hold for sums per period without boundary terms.
+\end{theorem}
+
+Smallness of $\delta$ is existential. The estimate $\sum b_p^2\le
+O(\delta)\sum b_p$ lets us absorb the quadratic errors in the first
+formula, which also proves the density conclusion. The issue here
+is the behavior of the two test quantities. The density conclusion
+near contact configurations has earlier, more local proofs \cite{strain}.
+
+\paragraph{The earlier price.}
+For comparison use all neighbors $s_i<6$, with $x_i=(s_i-4)/2$,
+$\ell_i=1-x_i$. Write
+\[
+ U_p=\sum_{\substack{i\ne j\\d_{ij}\ge6}}\ell_i\ell_j R_+(d_{ij})
+         -\sum_i\big(W(s_i)+x_i(1-x_i)/80\big),\qquad R_+=\max(R,0).
+\]
+The full-annulus test in \cite[Theorem 1]{full} bounds $L$ above by
+\[
+ \angold=L+4320N+\sum_{p\in B}U_p
+\]
+up to boundary terms. This includes the credit for replacing the
+modular weight by the displayed diagonal. In contrast with
+\eqref{signedcost}, $\angold$ has positive first variation for every
+volume-increasing periodic motion of Barnes--Wall.
+\newpage
+\begin{theorem}\label{old}
+At Barnes--Wall take any first-order motion consisting of a common
+linear velocity $A$ plus arbitrary periodic velocities on the sites.
+Assume all contact lengths have nonnegative derivative and put
+$t=\tr A/8$. Use the right derivatives at zero and the sum per period.
+Then $t\ge0$ and
+\begin{equation}\label{bracket}
+ \frac{26771}{16384}\,8Ct
+  \ \le\ \frac{\dot{\angold}}{N}\
+  \le\ \frac{20223193}{3981312}\,8Ct.
+\end{equation}
+The lower coefficient is sharp, attained in uniform dilation. In that
+motion the positive chord terms increase over $17$ times as fast as
+the signed sum of $w$ on the shells from six onward decreases.
+\end{theorem}
+We take first-order motions on a fixed supercell. Straight-line
+motions of this kind are actual packings for sufficiently small positive
+time. Indeed the quadratic remainders for contacts are nonnegative,
+and all other pairs have a uniform distance gap and at most linear
+growth of the relative velocity in their initial distance. Thus
+\eqref{density}--\eqref{signedcost} give
+\[
+  \dot{\voldef}/N=8t,\qquad
+  \dot L/N=-8Ct,\qquad
+  \dot{\ang}/N=-(3889/4096)\,8Ct .
+\]
+
+\section{Proof of the signed inequality}\label{check}
+Write $X_i=40x_i\in[0,1]$. For $X=X_i$, $Y=X_j$, $d=d_{ij}$
+define
+\[
+ T_0=1,\quad T_1=1+(X+Y)/160-d/8,\quad
+ g=(1+X/80)(1+Y/80),
+\]
+\[
+ (k+14)T_{k+1}=(2k+14)T_1T_k-kgT_{k-1}.
+\]
+Thus $T_k=g^{k/2}Z_k(T_1/\sqrt g)$ with $Z_k$ the normalized
+zonal polynomial on the unit sphere in $\R^{16}$. The argument
+is the cosine at the center. Take
+\[
+ (b_0,\ldots,b_7)=
+ \left(\frac1{4320},\frac{17}{5940},\frac{17}{1056},\frac{151}{2376},
+       \frac{17}{108},\frac{5287}{17160},\frac{323}{990},\frac{323}{2574}\right).
+\]
+These are the coefficients of $R(d)$ in the $T_k$ at $X=Y=0$.
+With $v(X)=(1,X,X^2)\trp$ take
+\[
+ F(X,Y,d)=\sum_{k=0}^7 b_k T_k v(X)\trp M_k v(Y),
+ \qquad h(X)=v(0)\trp M_0 v(X).
+\]
+\newpage
+Use the matrices $M_k$ below. Each first diagonal entry is one.
+In order $k=0,\dots,7$, the remaining entries in the upper triangle
+are the following integers divided by $10^{11}$. Indices run from
+zero to two.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$01$&$02$&$11$&$12$&$22$\\\midrule
+-4865189586&167382435&249387370&-20829764&12966099\\
+-3814174886&-23433673&459603684&-51917435&41109995\\
+-5329747004&55229065&346784718&-34995754&34094149\\
+-4374064700&5001422&392966785&-49328446&42872498\\
+-5275032883&82436098&375120092&-33379994&36181562\\
+-4259335173&-35189634&220095218&-37176651&38687542\\
+-2149802308&-48021028&70514222&-21021086&25327341\\
+214089583&-230333484&244574760&-58729059&51498796\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $0\le X,Y\le1$, $x=X/40$ and $4\le d\le16+(X+Y)/10$,
+the exact tests give positive definite $M_k$ and
+\begin{align}
+ 2h(X)-F(X,X,0)&\ge W(4+2x)+x/50,\label{diagcheck}\\
+ F(X,Y,d)&\le R(d)-(X+Y)/(2\cdot10^8).\label{chordcheck}
+\end{align}
+The upper endpoint on $d$ follows from $d_{ij}\le 2(s_i+s_j)$.
+
+For reproducibility, \code{signed.py} tests leading principal
+minors, multiplies \eqref{diagcheck} by $(1+x/2)^5$, and sets
+$d=4+(12+(X+Y)/10)z$ in \eqref{chordcheck}. The differences have
+degrees $16$ and $(9,9,7)$ on the unit interval and cube respectively.
+Convert each monomial $X^j$ in degree $n$ to control values
+$\binom{i}{j}/\binom{n}{j}$ at indices $i=0,\ldots,n$.
+Use tensor products for the cube. Nonnegative controls suffice
+by the Bernstein formula. On bisecting intervals use successive
+midpoint averages. The diagonal passes on one interval and the
+chord on $68$ boxes. The second test \code{cross.py} recovers
+the zonal coefficients by interpolation and repeats the proof using
+function values and degrees $17$ and $(10,10,8)$, on $1$ and
+$45$ boxes.
+
+The harmonic addition formula makes each term of $F$ positive
+semidefinite on any list of legs, since $g^{k/2}$ separates. For
+degree zero use the inner product of $M_0$ and project the sum of
+the $v(X_i)$ onto $v(0)$. Thus the sum of $F$ over all $i,j$ is
+at least $(\sum_i h(X_i))^2/4320$. Completing the square about
+$4320$, separating the diagonal and using
+\eqref{diagcheck}--\eqref{chordcheck} gives Theorem~\ref{signed}.
+\newpage
+\section{The local cancellation}\label{geometry}
+
+At each reference site translate it to zero. Write $D$ for its
+contact vectors. Off the diagonal the products in $D$ are integers
+in $[-4,2]$. In fact $D$ is antipodal and a spherical $7$-design.
+To see this use $\sum_{u,v\in D}R(|u-v|^2)\ge4320$ by the zonal
+expansion. The diagonal contributes $4320$ and all other terms
+are nonpositive. Hence product $-3$ is absent and all harmonics
+of degrees one through seven sum to zero. For any fixed $u\in D$,
+sum the interpolation polynomial at product $-4$ for the nodes
+$-4,-2,-1,0,1,2,4$. The identical sum at $4$ by symmetry equals
+one, proving antipodality.
+
+For a fixed $u$ let $\nu_d$ be the number of $v$ at squared distance
+$d$ from $u$. Applying the design to powers of $u\cdot v$ through
+degree six gives the second row in the table. The corresponding
+sphere averages at even degree $2j$ are
+$\prod_{i=0}^{j-1}16(2i+1)/(16+2i)$.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+$d$ &4&6&8&10&12&16\\\midrule
+$\nu_d$ &280&1024&1710&1024&280&1\\
+$4320\nu_d\, d R'(d)$ & $-45360$ & $43200$ & $-41040$ &
+  $25920$ &$-15120$ &0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row of neighbors,
+\[
+ \sum_{v:\,|u-v|^2=d}v=\nu_d(1-d/8)u.
+\]
+Indeed use the degree-six interpolation polynomial selecting
+$u\cdot v=4-d/2$, multiplied by $v$. By rotation symmetry the result
+is parallel to $u$. Now change each $u$ to $u+e_u$, write
+$\Delta_{uv}=|(u+e_u)-(v+e_v)|^2-d$ for a pair in the row,
+and $b=\sum_u(|u+e_u|^2-4)$. Expansion gives
+\begin{equation}\label{rowsum}
+ \sum_{u,v:\,|u-v|^2=d}\Delta_{uv}=
+     \nu_d(d/4)b+O\left(\sum_u|e_u|^2\right).
+\end{equation}
+The last table row sums to $-32400$. Since $R$ vanishes at all
+six distances, for small errors
+\begin{equation}\label{decay}
+ \sum_{u\ne v}R(|(u+e_u)-(v+e_v)|^2)
+ =-\frac{15}{8} b+O\left(\sum_u|e_u|^2\right).
+\end{equation}
+This holds at one star, with independent perturbations and no
+requirements on their derivatives.
+\newpage
+\paragraph{Comparing rotations.}
+Here is the rigidity assumption. If $u\cdot e_u=0$ and
+$(u-v)\cdot(e_u-e_v)\ge0$ for all contacts within $D$, the
+velocities are a single skew-symmetric map applied to $D$.
+We use two consequences as in \cite[Section 3]{strain}.
+Choose $Q_p$ minimizing the squared errors on the star. Then
+\begin{align}
+ f(p+u)-f(p)&=Q_p u+O(b_p),\notag\\
+ Q_p-Q_q&=O(b_p+b_q) \quad(|p-q|=2).\label{neighbor}
+\end{align}
+For the first assertion suppose the residual norm were arbitrarily
+large compared with $b_p$ at perturbations tending to zero. Rotate
+back, divide by the residual norm and take a limit, fixing the
+reference star by periodicity. Each squared contact excess lies
+between zero and $b_p$. The limiting errors therefore obey the stated
+infinitesimal inequalities, have norm one and by least squares are
+orthogonal to all infinitesimal rotations, a contradiction.
+
+For the second assertion the two stars together with their centers
+have common points spanning affinely. Indeed on fixing the contact
+$u=q-p$, use the degree-four polynomial
+$(t+2)(t+1)t(t-1)$ on $t=u\cdot v$ when summing $(a\cdot v)^2$
+for a unit vector $a\perp u$. The terms at
+$\pm u$ vanish. The other unwanted products give zero. The sum is independent of $a$ by the design and
+positive by the presence of the $280$ vectors. Their projections
+span $u^\perp$. Comparing on these overlaps proves \eqref{neighbor}.
+All constants can be chosen uniformly since there are finitely many
+stars in a period.
+
+Any two sites are connected by contacts. In fact for each unit
+direction $a$ some $u\in D$ has $a\cdot u>1$. Average
+$((a\cdot u)^2-1)((a\cdot u)^2-1/10)^2$ to obtain $11/1200$
+and use antipodality. Thus a step strictly decreasing distance to
+a target site is possible whenever its distance exceeds two.
+Discreteness proves connectivity. By periodicity one can take a
+path of $O(1+|p-q|)$ steps, by fixing paths for a basis of period
+translations and representatives.
+
+In particular on any fixed-size patch the images agree with one
+rigid motion up to a constant times the sum of $b_p$ on a fixed
+enlargement. We next quantify the effects of summing such patches
+over large windows.
+\newpage
+\section{A summation rule for changes of squared distances}
+
+Translate so $0\in Y$. Choose a period lattice $\Lambda$ with basis
+$e_1,\ldots,e_{16}$ and representatives $a\in T$ including zero, so
+$Y=\Lambda+T$. Set $m=|T|$ and $U=\cov\Lambda=16m$.
+Triangulate the closed fundamental parallelepiped by ordering the
+basis coordinates, and extend by translations. Interpolate $f$ on
+$\Lambda$ linearly on each simplex to a map $g$ of the whole space.
+On any fixed-size patch, $g$ differs from a rigid motion by a map
+of size and Lipschitz constant $O(\delta)$, by \eqref{neighbor}.
+Also $|g(p)-f(p)|=O(\delta)$ on $Y$.
+
+In particular $g$ is a global homeomorphism with both Lipschitz
+constants at most $1+O(\delta)$. To justify the global step, on every
+unit ball the perturbation of a rigid motion has Lipschitz constant
+$k=O(\delta)<1/2$. Inversion by contraction gives inverse branches
+on balls of radius $1/2$ about the images of their centers. Hence
+a path starting at an image lifts uniquely once the initial preimage
+is chosen, by subdividing into arcs of diameter below $1/2$.
+The same construction on a sufficiently fine rectangular mesh lifts
+a homotopy of paths with fixed starting point. Since the target
+space is simply connected, this proves surjectivity and injectivity
+(use the image of a path between putative preimages). Lifting
+segments gives the global inverse bound $1/(1-k)$. Consequently
+all distances on $Y$ change by a factor $1+O(\delta)$ under $f$.
+The close lists in \eqref{defS} are exactly the original contacts
+for small enough $\delta$.
+
+\paragraph{Windows and quadratic errors.}
+Sum over $\Omega=\{n\in\Lambda:f(n)\in B\}$, including all $m$ sites
+of each such cell as centers. This costs $O(r^{15})$ in bounded
+per-site sums since only bounded-width boundary layers are involved.
+The same holds for volumes on using the images by $g$ of those cells
+to measure $V$. For a shift by a vector of length $\le l$ in
+$\Lambda$, the symmetric difference of the two windows has size at
+most $O((1+l)^K r^{15})$ for a fixed exponent $K$, by separation
+and the distance comparison. In what follows write $O_l$ for a bound
+allowing a polynomial in $1+l$ of fixed degree. Thus a sum over
+$\Omega$ of squares of local errors at such a shift costs $O_l(\err)$.
+For a period sum the same proof is exact at boundaries, using a common
+sublattice of periods if needed.
+\newpage
+For $n\in\Lambda$ put $F_n=f(n)$ and $\Delta_z F_n=F_{n+z}-F_n$.
+Define linear maps $A_n^\pm e_i=\pm\Delta_{\pm e_i}F_n$ and
+\[
+ M=\sum_{n\in\Omega}
+       \big(\half(A_n^+)\trp A_n^++\half(A_n^-)\trp A_n^- - I\big).
+\]
+They measure the first-order metric change in the window. For
+$z\in\Lambda$ with $|z|\le l$ we claim
+\begin{equation}\label{discrete}
+ \sum_{n\in\Omega}\big(|\Delta_z F_n|^2-|z|^2\big)
+           =z\trp M z+O_l(\err).
+\end{equation}
+For fixed-size steps $u$ the field $\Delta_u F$ is bounded, and
+its differences at shifts of length $\le l$ have squared sum
+$O_l(\err)$ by \eqref{neighbor}. Indeed telescope along a path of
+$O(1+l)$ bounded steps and use Cauchy--Schwarz and the window rule.
+The same argument allows endpoints shifted by $O(1+l)$.
+
+Take a basis path to $z$ with $O_l(1)$ steps. Each increment has
+form $\pm \Delta_{e_i} F$ shifted by $h$, the offset to the
+starting point of the positively oriented edge. Traversing the
+\emph{steps} in reverse order gives the same signed increment shifted
+by $z-e_i-h$. Average the two expansions of the squared sum. For
+each ordered pair of steps indexed by $i,j$ with relative offset $u$,
+the two relative offsets are $u$ and $a-u$ where $a=e_i-e_j$.
+Up to the boundary, the pair of shifts acting on $\Delta_{e_j} F$
+can be replaced by $0,a$, since for translations $S$
+\[
+ S_u+S_{a-u}-I-S_a=-(S_u-I)(S_{a-u}-I).
+\]
+Transfer the first difference to $\Delta_{e_i} F$ by shifting the
+sum. Cauchy--Schwarz bounds the resulting term by $O_l(\err)$.
+The shifts $0,a$ give precisely the products of forward increments
+and of backward increments at a common base, after summation.
+Adding all pairs including signs proves \eqref{discrete}.
+
+\paragraph{Volume.}
+On an individual simplex, with linear part $A$, the relative volume
+change is $\half\tr(A\trp A-I)$ up to a constant times the squared
+distance to the local orthogonal map. These errors sum to $O(\err)$
+by \eqref{neighbor}. Each entry of $A\trp A-I$ is a fixed linear
+combination of squared edge changes by polarization. Summing over
+translates of that simplex replaces the matrix by $M+O(\err)$
+by \eqref{discrete}. Adding with the simplex volumes as weights gives
+\begin{equation}\label{volumechange}
+           V-16N=(U/2)\tr M+O(\err).
+\end{equation}
+\newpage
+\paragraph{Several sites per cell.}
+Give the ordered offsets $u=z+b-a$ weights $c_{ab}(z)$, for
+$a,b\in T,\ z\in\Lambda$. Assume rapid decay in $|z|$, symmetry
+$c_{ab}(z)=c_{ba}(-z)$ and balance
+\begin{equation}\label{balance}
+    \sum_{z,b} c_{ab}(z)u=0\qquad (a\in T).
+\end{equation}
+Then
+\begin{equation}\label{many}
+ \sum_{n\in\Omega}\sum_{a,b,z}c_{ab}(z)
+      \big(|f(n+z+b)-f(n+a)|^2-|u|^2\big)
+        =\sum_{a,b,z}c_{ab}(z)\, u\trp M u+O(\err).
+\end{equation}
+First replace $f(n+a)$ by the affine interpolation from
+$F_n,F_{n+e_1},\dots,F_{n+e_{16}}$ at $n+a$, allowing signed
+coefficients. The difference $E_{n,a}$ has squared sum $O(\err)$
+by \eqref{neighbor}. Its quadratic terms in \eqref{many} cost
+$O(\err)$. In the linear terms, pair both orientations of each edge,
+shifting the window and paying a boundary error. Thus up to a
+constant factor we need the sum of
+\[
+ c_{ab}(z)\,E_{n,a}\cdot\big(f(n+z+b)-f(n+a)\big).
+\]
+The second factor in the product can be replaced by $Q_{n+a}u$
+at total cost $O(\err)$. Indeed the squared sum of the replacement
+error for each offset is $O_l(\err)$ with $l=|u|$, by following a
+path of $O(1+l)$ contacts and telescoping \eqref{neighbor}.
+Now use Cauchy--Schwarz and rapid decay. The resulting linear terms
+cancel by \eqref{balance}.
+
+For the interpolated points each difference has the form
+$\sum_i \lambda_i F_{n+h_i}$ with $\sum_i\lambda_i=0$ and
+$\sum_i\lambda_i h_i=u$. Its squared norm equals
+\[
+       -\half\sum_{i,j}\lambda_i\lambda_j
+                         |F_{n+h_i}-F_{n+h_j}|^2.
+\]
+Use \eqref{discrete} on each difference and apply the same identity
+with the quadratic form $M$. This proves \eqref{many}.
+
+The rule also applies to the change of a smooth radial interaction
+$w(s)$ with rapidly decreasing derivatives by taking
+$c_{ab}(z)=w'(|u|^2)$, provided \eqref{balance} holds.
+The Taylor remainders sum to $O(\err)$ by the same squared error
+bound, the uniform distance comparison and rapid decay.
+\newpage
+\section{Evaluation of the two stresses}
+
+Use \eqref{many} first with weight one on contacts only. Balance
+follows by antipodality. The second moment per site is $1080 I$ by
+the design. Thus
+\[
+ \sum_p b_p=1080m\tr M+O(\err)=2160\voldef+O(\err)
+\]
+by \eqref{volumechange}. To use the rule with $w'$ we need only
+Poisson summation at the reference. For nearby periodic point sets
+with the same number of sites per period, Fourier positivity gives
+\[
+ \frac1m\sum_{a\in T}\sum_{q\ne a}w(|q-a|^2)-4320
+                     \ \ge\ C(16\rho-1),
+\]
+where the sites and lattice are allowed to move and $\rho$ is
+the resulting number density. This step does not use separation.
+Equality holds at the reference by the even distances and contact
+counts. Taking derivatives in both directions as a single site moves
+modulo periods gives \eqref{balance}. Next vary the entire reference
+linearly by $I+tA$ for any symmetric $A$. Equality of derivatives
+gives
+\[
+ \frac2m\sum_{a,b,z}w'(|u|^2)u\trp A u=-C\tr A .
+\]
+The term $u=0$ can be assigned weight zero. With $A=M$ this proves
+\eqref{fourier} by \eqref{many} and \eqref{volumechange}.
+
+By \eqref{neighbor}, at the individual star the error in
+\eqref{decay} is $O(b_p^2)$ after alignment. Also
+\[
+ \sum_i (W(s_i)+x_i/50)
+      =4320-(2-1/100)b_p+O(b_p^2).
+\]
+Subtracting these formulas in \eqref{defS} yields
+\[
+ \ang(B)=L(B)+(199/100-15/8)\sum_p b_p+O(\err).
+\]
+Since $1-(23/200)\,2160/C=3889/4096$, this completes
+Theorem~\ref{volume}. The signed comparison has kept every chord
+among the short legs. In particular it works for either sign of
+the changes at the second shell. The next calculation shows
+what the discarded terms in the earlier bound cost even when the
+legs and chords belong to one coherent deformation.
+\newpage
+\section{Why positive parts fail the volume test}\label{positive}
+
+For this section take Barnes--Wall in the coordinates
+\[
+ Y=\left(2\Z^{16}+H\right)+\Z\half\ones,\qquad
+ H=\{v\in\{0,1\}^{16}:\ \sum_i v_i=0\bmod2,\ 
+                     \bigoplus_{i:\,v_i=1}i=0\}.
+\]
+Indices are the elements of $\F_2^4$ and $\oplus$ is binary sum.
+This is the extended Hamming construction. At squared lengths
+$4,6,8,10,12$ the shell sizes are
+\[
+          4320,\quad61440,\quad522720,\quad2211840,\quad8960640 .
+\]
+For an elementary check see \code{shells.py}. In doubled coordinates
+take all entries $j$ of common parity $b$ with $|j|\le6$, tracking
+the squared sum through $48$ and the binary check syndrome of the
+entries $(j-b)/2$. Use the zero syndrome.
+
+\paragraph{The common contacts.}
+For sites $0,y$ at squared distance $d$, write $Z_y$ for the
+set of their common contacts. The centered vectors
+$r_z=z-y/2$ form an antipodal set in $y^\perp$ of squared radius
+$4-d/4$, since $y-z$ is present along with $z$. Put $h_y=|Z_y|$.
+The following facts will be used.
+\begin{itemize}
+\item For $d=6$, $h_y=72$. Products of $y$ with the contact star
+are integers in $[-3,3]$. The moments through degree six give
+counts $1260,1080,378,72$ at $0,1,2,3$ with equal counts at opposite
+products. Product three corresponds exactly to $Z_y$.
+\item For $d=8$ and $Z_y\ne\varnothing$, $h_y$ is $14$ or $30$.
+Here is the small enumeration in \code{shells.py}.
+Write $y=u+v$ for two orthogonal contacts at zero. Fix $u$.
+Besides $u,v$, the possibilities are exactly the contacts $z$
+with $u\cdot z=v\cdot z=2$. Indeed these products sum to four
+and are at most two unless $z$ equals one of $u,v$. For each of
+the three types of $u$, among the $1710$ vectors $v$ there are
+$1680$ giving $14$ and $30$ giving $30$.
+\item For $d=10,12$ there are at most two. Two distinct axes would
+force a pair at squared distance at most $2(4-d/4)<4$.
+Counting ordered contact pairs gives $h_y=2$ for every $d=10$
+since $4320\cdot1024=2\cdot2211840$.
+\end{itemize}
+\newpage
+To detail the three types, the $4320$ contacts in doubled coordinates
+are signed coordinate vectors of length four, signed twos on an
+affine plane of four coordinates, and sign vectors with minus set
+in $H$. Affine index permutations preserve $H$, as does the lattice
+action of flipping signs on a word of $H$. These actions are
+transitive within each type. For a plane the restrictions of words
+to it give all sign patterns. A word of weight four can meet a
+given plane in just a prescribed point by using a complementary
+linear plane translated to that point. This justifies using one
+representative of each type in the check at $d=8$.
+
+\paragraph{A derivative identity in the common contacts.}
+For $d=6,8,12$ with $h_y>0$, join two vertices of $Z_y$ if they are
+contacts. We claim the existence of $\lambda>0$ with
+\[
+              \sum_{z'\sim z}(r_z-r_{z'})=\lambda r_z.
+\]
+At $12$ there is one edge. At $8$ any two nonopposite vectors are
+orthogonal, by separation and antipodality. Thus the graph is a
+complete graph minus opposite pairs, with $h_y>2$.
+
+At $6$ the squared radius is $5/2$. Distances are even in square.
+Inner products on different axes equal $\pm1/2$ by antipodality and
+separation. Put $D=\sum_{z\in Z_y}r_zr_z\trp$ on $y^\perp$.
+Then $\tr D=180$ and
+\[
+ \tr D^2=72(2\cdot25/4+70/4)=2160=180^2/15 .
+\]
+Thus $D=12I$. Applying $D$ to $r_z$ gives
+$5r_z+\sum_{z'\sim z}r_{z'}$, since contacts have product $1/2$.
+There are $35$ of these, so $\lambda=28$.
+
+For a motion as in Theorem~\ref{old}, denote derivatives of
+squared lengths by $\dot s$. Differentiation at the reference gives
+\begin{equation}\label{charges}
+ h_y\dot s_{0y}
+ =2\sum_{z\in Z_y}(\dot s_{0z}+\dot s_{yz})
+     -\frac4\lambda\sum_{\{z,z'\}:\,z\sim z'}\dot s_{zz'} .
+\end{equation}
+Indeed $\sum_z(|z|^2+|z-y|^2)=h_y|y|^2/2+2\sum_z|r_z|^2$.
+At the reference the last squared sum has derivative $1/\lambda$
+times the derivative of the sum of squared edge lengths by the
+graph identity. The same proof applies to translated endpoints.
+\newpage
+\paragraph{Summing the one-sided derivatives.}
+Let $H_d^+,H_d^-$ be the sums per site of $(\dot s)_+,(-\dot s)_+$
+over ordered pairs at squared distance $d$ weighted by their numbers
+of common contacts. Put $n_d=4320\nu_d$. By \eqref{rowsum},
+\begin{equation}\label{diff}
+ H_d^+-H_d^-=d n_d t ,
+\end{equation}
+since $\sum\dot s$ on contacts per site is $17280t$. In particular
+$t\ge0$. For $d=6,8,12$ discard the last term of \eqref{charges}.
+There are $\nu_d$ choices of the other endpoint for each oriented
+contact leg from a common contact. Thus
+\[
+ H_d^+\le4\nu_d\,17280t=16n_dt,\qquad
+ H_d^-\le(16-d)n_dt.
+\]
+At $10$ the two common contacts have squared separation six.
+Together the four sites form a parallelogram, so to first order the
+sum of the two squared diagonal changes is the sum of the four
+squared side changes. This holds for arbitrary vertex velocities
+since the correction is quadratic in the mismatch of the midpoints.
+For a fixed diagonal at six its opposite diagonal can arise from any
+opposite pair of its common contacts. Counting both orientations
+and weights, there are $36\cdot2\cdot2=144$ occurrences per unordered
+pair at six, just the weight $2\cdot72$ there. Consequently
+$H_{10}^-\le H_6^+\le16n_{10}t$.
+
+For the positive chord terms in $U_p$ only legs originally both
+contacts can contribute to first order. Indeed a leg at six
+contributes a vanishing factor and its opposite chord is initially
+at an even squared distance with zero price. The cutoff at six has
+zero price on both sides there. Thus the derivative of those terms
+per site is
+\[
+ R'(6)H_6^+ - R'(8)H_8^- + R'(10)H_{10}^+ - R'(12)H_{12}^- .
+\]
+The two positive derivatives at six and ten contribute
+$69120t$ plus their prices on $H_6^-,H_{10}^-$ by \eqref{diff}.
+For the subtracted diagonal sum before the minus sign the derivative
+is
+\[
+ -34452t + \left(\frac{256}{6^5}+\frac1{160}\right)H_6^-/72 .
+\]
+The coefficient of $H_6^-$ is smaller than $R'(6)=150/92160$.
+All the $H_d^-$ therefore increase the discrepancy when added to
+the dilation value $(69120+34452-8C)t$. Substituting the four upper
+bounds with multipliers $10,8,16,4$ gives \eqref{bracket}, with the
+arithmetic in \code{shells.py}. The lower inequality can be
+strict. For $|y|^2=6$ use $A=I-yy\trp/3$. Every contact $u$ has
+$|u\cdot y|\le3$ so $u\trp Au\ge1$, yet $y\trp Ay=-6$.
+\newpage
+\section{Checking the factor seventeen}
+
+Take squared dilation $1+\eta$, so $t=1$. The sum of $w$ off
+the origin changes at rate $-8C$ per site. The initial contacts
+contribute $17280w'(4)$, so the loss on the remaining shells is
+$8C+17280w'(4)$. Here are rigorous intervals from \code{theta.py},
+\[
+\begin{split}
+ -2.040317 &< w'(4)< -2.040316,\\
+ 4064.93685 &< 8C+17280w'(4)<4064.93686,\\
+ 17.00395 &< \frac{69120}{8C+17280w'(4)} < 17.00396 .
+\end{split}
+\]
+This completes the comparison in Theorem~\ref{old}. Its lower
+coefficient $1.63397\ldots$ includes the difference between
+$w$ and the diagonal weight. Subtracting $34452$ from the positive
+price in addition to the loss on the remaining shells would instead
+give $0.77827\ldots$ after division by $8C$. That additional credit
+does not follow from the earlier inequality.
+
+\paragraph{Details of the enclosure.}
+Use the integral representation and seed estimates of
+\cite[Section 4]{full}. Put $q=e^{-2\pi y}$ and
+\[
+ a=16q\left(\sum_{k\ge0}q^{k(k+1)}\right)^4,\qquad
+ c=\left(1+2\sum_{k\ge1}(-1)^k q^{k^2}\right)^4,\qquad r=a+c,
+\]
+\[
+ \alpha=2\arctan\sqrt{c/a},\qquad v=2\sqrt{ac}/r,\quad
+ U=v+\alpha(c-a)/r.
+\]
+Write $D(y)=q^2j(y)/2$ for the shifted seed in the variable $y$
+used here. It equals
+\[
+ \frac{256q^2 r}{\pi (ac)^2}
+       \big(U(1-2v^2/5)-v^3/3\big).
+\]
+Since $w(4+2x)=\sin(\pi x)\int_0^\infty 2D(y)e^{-2\pi xy}\,dy$
+for $x>0$, subtracting the constant one in the integral gives
+\[
+ w'(4)=\pi\int_0^\infty(D(y)-1)\,dy,\qquad
+ w'(6)=-\pi\int_0^\infty D(y)q\,dy .
+\]
+The following bounds justify convergence and give computable errors.
+\newpage
+Below $y=1/16$, use $0\le D(y)\le e^{\pi/4}D(1/16)$ by monotonicity
+of $j$. For $y\ge5$ use
+\[
+             1-100q\le D(y)\le 1+50q .
+\]
+The upper bound is in \cite[Section 4]{full}. For the lower bound,
+$q<10^{-10}$, $1-8q\le c\le1$,
+$16q\le a\le16q/(1-q^2)^4$ and $r\ge1$.
+Then $\pi-\alpha\le9\sqrt q$, $v\le9\sqrt q$, and
+$U\ge\pi-(\pi-\alpha)^3/3$ by integrating $U'(\alpha)=\alpha\sin\alpha$.
+Factor out $(16q/a)^2 r/c^2$. The remaining factor
+$\big(U(1-2v^2/5)-v^3/3\big)/\pi$ exceeds $1-34q$,
+which suffices.
+
+On $[1/16,5]$ the program uses real ball arithmetic with $270$ bits
+and Taylor coefficients through order eight. The two theta sums
+are truncated through $k=27$. In each coefficient of each sum add a
+symmetric error of $10^{-90}$. Indeed $q<0.68$, and the absolute
+tail in either sum is at most
+\[
+      \sum_{k\ge28} (7k(k+1))^8(0.68)^{k^2}<10^{-90}
+\]
+since even the factor two on nonconstant terms is absorbed by the
+derivative bound with its factorial denominator, and successive
+bounds have ratio below $1/2$. For a subinterval of center $m$ and
+half-width $h$, integrate the polynomial of degree seven at $m$,
+and add the eighth Taylor coefficient evaluated over the entire
+interval times $2h^9/9$. Bisect if denominators are unresolved or
+the latter error divided by $2h$ is not bounded by $10^{-10}$.
+The check used $4181$ subintervals.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{full} \emph{A weighted contact inequality in dimension sixteen}.
+Companion draft, \code{angular/soft/full/soft.pdf}.
+\bibitem{rev} \emph{Reversing the forbidden distance bands in dimension
+sixteen}. Research draft, \code{defect/interpolate/full/even/quad/reverse/reverse.pdf}.
+\bibitem{stars} \emph{Integral kissing configurations in dimension sixteen}.
+Research draft, \code{followup/solo16/stars/stars.pdf}.
+\bibitem{strain} \emph{Sharp local volume for perturbed contact configurations}.
+Companion results, \code{strain/strain.pdf}.
+\end{thebibliography}
+\end{document}

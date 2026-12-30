@@ -4,6 +4,8 @@ The aim is the sharp unrestricted packing bound in 16 dimensions. The soft kissi
 
 ## Results at a glance
 
+* **[Signed chords](slopes/README.md)** · [Paper](slopes/slopes.pdf). The positive costs of the full-annulus theorem exceed the available tail by a factor of 17 on dilations of Barnes–Wall. A second inequality retains both signs for legs through squared length 4.05. It recovers 94.9% of the volume loss to first order even in nonperiodic deformations.
+
 * **[Global average](mean/README.md)** · [Paper](mean/weights.pdf). The mean score drops to less than 8049 through squared distance six, counting arbitrary mixtures. There is a quadratic penalty for deviations. With only this shared-neighbor cap in addition to the pair tests even the contact sphere costs more than 7842.42.
 * **[Two common-neighbor bounds](wedge/README.md)**. For every fixed pair, each weight has total strictly below 576. Exact common contacts count as one and the wider weight remains positive below a sum of squared lengths of 9.2.
 * **[The whole first annulus](whole/README.md)**. The sum of positive contact costs over any one neighborhood through squared distance six is less than 8319 at every coefficient from $24576/5$ up. With only pair inequalities of this form even the contact sphere costs more than 8313.78.

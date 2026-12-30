@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Execute the exact checks in this directory, flux, full, caps, whole, wedge and mean. Run from a checkout or archive.
+# Execute the exact checks in this directory, flux, full, caps, whole, wedge, mean and slopes. Run from a checkout or archive.
 set -euo pipefail
 cd "$(dirname "$0")"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -41,5 +41,9 @@ for f in edge second; do
 done
 cd ../mean
 for f in test second match scale; do
+    verify_output "$f" "$f.py"
+done
+cd ../slopes
+for f in signed cross shells theta; do
     verify_output "$f" "$f.py"
 done

@@ -134,3 +134,21 @@ SANITIZE=1 bash check.sh 4 | diff -u check.log -
 ~~~
 
 [Polynomial construction](build.py) · [Box check](boxes.cpp)
+## Two verification paths
+
+Run the second check with the same dependencies as the first.
+
+~~~sh
+set -eo pipefail
+bash audit.sh 5 | diff -u audit.log -
+~~~
+
+[Independent reader](audit.py) · [Full-degree subdivision](full.cpp) · [Log](audit.log) · [Verification details](verification.md)
+
+The first run computes the polynomial coefficients and upper lines.
+The second recomputes all the polynomial coefficients from the certificates
+using a different expansion. It uses the proposed subdivision of the
+one-variable price terms and checks every proposed upper line. It then
+combines the terms and verifies the sign throughout the domain by a
+different subdivision. Both runs use the same mathematical criterion
+and the same rational witnesses. Checks are internal to this project.

@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Weighted kissing bounds in sixteen dimensions},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}WEIGHTED KISSING}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\krref}[2]{\href{https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/#1.md}{#2}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\begin{document}
+\thispagestyle{fancy}
+\noindent{\LARGE\bfseries\color{ink}Weighted kissing bounds in sixteen dimensions\par}
+\medskip
+
+Fix a center in a packing of unit balls. Each of its contacts counts as one.
+A neighbor at squared distance $4+x$ counts as $(1-x/h)_+$. The
+following result concerns the sum at \emph{each} center. It applies
+to a single finite configuration as well as an infinite packing.
+
+\begin{theorem}\label{main}
+Let $X\subset\R^{16}$ have minimum distance at least two. For every $y\in X$,
+\[
+   S_h(y)=\sum_{z\in X\setminus\{y\}}\left(1-\frac{|z-y|^2-4}{h}\right)_+
+   < N
+\]
+for each pair of parameters in the table.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$h$ & Last squared distance $4+h$ & Upper bound $N$\\
+\midrule
+$1/8$ & $4.125$ & $7040$\\
+$3/20$ & $4.15$ & $7045$\\
+$1/5$ & $4.2$ & $7070$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The proof is computer assisted. Its analytical part uses a projection
+estimate, then a weighted version of A.~Kravatskiy's
+\krref{COUPLED}{coupled spherical test}. Only three angles remain
+as variables in the verification. To make the argument self-contained
+we include the dimension-sixteen case of the companion paper
+\emph{A sharp weighted projection bound for neighbors in a sphere packing}.
+The proof files, including two subdivisions of the three-angle domain,
+are described in Section~\ref{sec:replay}.
+
+\begin{cor}\label{major}
+For any nonnegative convex function $f$ on $[0,\infty)$ that vanishes
+on $[1/5,\infty)$ and is not identically zero,
+\[
+ \sum_{z\ne y} f(|z-y|^2-4)
+ <7040 f(0)+30 f(1/8)+75 f(3/20).
+\]
+Also any $n$ neighbors at squared distances $4+x_i$ satisfy
+$\sum_i x_i>\max_h h(n-N)$ for the three rows in the table.
+\end{cor}
+
+\begin{proof}
+The linear interpolant of $f$ at $0,1/8,3/20,1/5$, extended by zero,
+majorizes $f$. It is a nonnegative linear combination of the three
+tapers, since each slope jump is nonnegative. The formula on the
+right gives exactly the corresponding $N$ on each taper. For the
+second statement use $x\ge h-h(1-x/h)_+$.
+\end{proof}
+
+For instance, on any list of $7200$ neighbors the sum of the excesses
+of squared distances above four exceeds $26$. The corollary also
+explains the three masses on the right. Using just the three
+non-strict inequalities, the formal list with $7040,30,75$ occurrences
+at the indicated knots saturates all three at once. There is no
+claim that this list is geometrically realizable.
+
+\paragraph{Why use a continuous weight?}
+An arbitrarily small dilation can turn every contact into a near
+contact. The sum $S_h$ varies continuously in that experiment, whereas
+the number of exact contacts drops to zero. This makes the three
+inequalities suitable for use as local terms in an upper bound on
+packing density. Their allowances are still well above the $4320$
+contacts of the Barnes--Wall packing.
+\newpage
+\section{A directional estimate}\label{sec:direction}
+
+Translate $y$ to the origin and write all positive-weight neighbors as
+$\sqrt{4+x_i}\,u_i$, with $|u_i|=1$. Put
+\[
+ a_i=x_i/h,\quad w_i=1-a_i,\quad t_{ij}=u_i\cdot u_j,\quad
+ c=1-\frac2{4+h},\quad \beta(t)=\frac8h(t-1/2)_+ .
+\]
+For $i\ne j$ and $0<h\le4/15$, separation gives
+\[
+ 2t_{ij}\le\frac{4+x_i+x_j}{\sqrt{(4+x_i)(4+x_j)}}
+ \le\sqrt{1+(x_i+x_j)/4}
+ \le b_i b_j,\qquad b_i=\sqrt{1+a_i/15}.
+\]
+The first fraction increases with both $x_i,x_j$ since $|x_i-x_j|<4$.
+Using it and the concavity of the square root gives
+\begin{equation}\label{geo}
+ t_{ij}\le c,\qquad \beta(t_{ij})\le (a_i+a_j)/2 .
+\end{equation}
+
+\begin{lemma}\label{dir}
+For every vector $v$ and $L=|v|^2/2$ we have
+$\sum_i w_i\pos{(v\cdot u_i)_+^2-L}\le L$.
+\end{lemma}
+
+\begin{proof}
+Normalize to $L=1$, the zero vector being immediate. Retain only
+contributors $z_i=v\cdot u_i>1$, say $n$ in number. First $n\le46$.
+If $n\ge2$ no contributor is parallel to $v$ by the product bound.
+Project perpendicular to $v$ and normalize. The projected products are
+at most $2t_{ij}-1\le 1/15$. Indeed the derivative of
+$(t-xy)/\sqrt{(1-x^2)(1-y^2)}$ in $x$ has the sign of $tx-y<0$
+when $t\le8/15$ and $x,y>1/\sqrt2$, and the same holds in $y$.
+Use $x=y=1/\sqrt2$ to bound the expression from above.
+Take $f(t)=(t-1/15)(t+8/15)^2$.
+The sum of $f$ over all ordered pairs of projected directions
+is at most $nf(1)$ and at least $n^2(1-(8/15)^2)/15$.
+Indeed the sums of first and third powers are nonnegative by tensor
+products, and the sum of squares is at least $n^2/15$ by the rank.
+This proves the claim.
+
+Set $C_{ii}=0$ and $C_{ij}=b_i b_j-2t_{ij}\ge0$ for $i\ne j$.
+Every subset $I$ satisfies
+\begin{equation}\label{rank}
+ \sum_{i,j\in I} C_{ij}\ge (28/15)(|I|-16)_+ .
+\end{equation}
+Twice the Gram matrix on $I$ equals
+$b_I b_I^\top+\operatorname{diag}(1-a_i/15)_{i\in I}-C_I$.
+Taking the trace against the orthogonal projection $P$ onto its null
+space gives $\tr(PC_I)\ge(14/15)\operatorname{rank}P$. Off the diagonal
+$|P_{ij}|\le1/2$ because $2P-\mathrm{Id}$ is orthogonal. This gives~\eqref{rank}.
+
+Take $I$ random by selecting each contributor independently with
+probability $w_i$. Write $K=|I|$, $T=(K-16)_+$, $U=\sum_{i\in I}a_i z_i^2$,
+$M=\sum w_i$ and $H=\sum w_i z_i^2$. By projection and Cauchy,
+\begin{align*}
+ H^2&\le2\big|\textstyle\sum_i w_i z_i u_i\big|^2\\
+ &\le M\sum_i w_i b_i^2 z_i^2+
+ \sum_i w_i^2(1-a_i/15)z_i^2-\sum_{i,j}w_i w_j C_{ij}\\
+ &\le (M+1)H+\big(\EE[(K-16)U]-28\EE T\big)/15 .
+\end{align*}
+Here we used $z_i z_j>1$ and~\eqref{rank}. Conditioning on selection
+of each $i$ gives
+$\EE[(K-16)U]=\sum_i w_i a_i z_i^2(M-w_i-15)$.
+\newpage
+If $M\le15$ this expectation is nonpositive. Suppose now $M>15$.
+Write $r=M/n>1/4$ and $A_I=\sum_{i\in I}a_i$. Then
+\[
+  \EE[A_I\mid K=k]\le(1-r)k.
+\]
+Indeed $\Pr(i\in I,K=k)-\Pr(j\in I,K=k)$ equals
+$(w_i-w_j)\Pr(|I\setminus\{i,j\}|=k-1)$. Thus the conditional
+probabilities of inclusion are ordered as the $w_i$. The sum of
+their products with $w_i$ is at least $kr$ by the nonnegative
+covariance of two similarly ordered lists.
+
+Also $\sum_{i\in I}z_i^2\le(16k+14)/15$ when $K=k$. Apply the
+Gram matrix of the $\sqrt2u_i$ on $I$ to the positive vector $(z_i)$
+in its quadratic form, using diagonal two and other entries at most
+$16/15$. Projecting onto $v/\sqrt2$ gives the lower bound
+$(\sum_{i\in I}z_i^2)^2$ for the form. Since
+$U\le A_I+\sum_{i\in I}(z_i^2-1)$ we have
+$\EE[U\mid K=k]\le (16/15-r)k+14/15$.
+
+Independence gives
+\[
+ \EE[KT]=M\EE T+\EE[\ones_{K>16} A_I]
+ \le \big(M+17(1-r)\big)\EE T .
+\]
+For the identity, the covariance of the $i$th indicator with $T$ is
+$w_i a_i\Pr(|I\setminus\{i\}|\ge16)$. For the inequality use the conditional
+bound on $A_I$ and $K\ones_{K>16}\le17 T$. Thus
+\[
+ \EE[TU]\le\big[(16/15-r)(17+29r)+14/15\big]\EE T\le 21\EE T ,
+\]
+using $M\le46r$ and the decreasing quadratic on $[1/4,1]$.
+In all cases $H^2\le(M+1)H$. This proves $H-M\le1$ as required.
+\end{proof}
+
+\section{A sign test on three angles}
+
+Use all the positive-weight neighbors again. Call a pair of functions
+$K(t)\ge0$, $J(t;u,v)=J(t;v,u)$ admissible if
+\begin{equation}\label{fee}
+ \sum_{k\ne i,j} w_k J(t_{ij};t_{ik},t_{jk})\le K(t_{ij}).
+\end{equation}
+For $P,Q\in\R$ we may take
+\begin{align*}
+ L(t)&=(P^2+Q^2)/2+PQt,\qquad K(t)=L(t),\\
+ J(t;u,v)&=\tfrac12\pos{(Pu+Qv)_+^2-L(t)}+
+           \tfrac12\pos{(Qu+Pv)_+^2-L(t)}.
+\end{align*}
+Use \Lem{dir} on $P u_i+Q u_j$ and the exchanged vector and discard
+the nonnegative terms at $i,j$. Add such pairs with nonnegative
+multipliers depending on $t$.
+
+Let $B$ give a positive semidefinite matrix on the unit sphere
+by evaluation at the inner product. Also take $W(t;u,v)$ symmetric
+in $u,v$ and giving the positive semidefinite matrix
+\[
+ \left[W(t_{jk};t_{ij},t_{ik})\right]_{j,k\ne i}
+\]
+for each $i$. Write $D(t)=W(1;t,t)$ and $m=N-1$.
+\newpage
+\begin{prop}\label{crit}
+Suppose $N\ge4$ and for all $-1\le t,u,v\le c$ with
+$G=1+2tuv-t^2-u^2-v^2\ge0$,
+\begin{equation}\label{test}
+\frac13\sum_{\rm cyc}\left[
+ \frac{N-2}m W(t;u,v)+B(t)+
+ \frac{(1-\beta(t))D(t)+B(1)}m+K(t)-(N-2)J(t;u,v)
+\right]<0 .
+\end{equation}
+Then $S_h(y)<N$.
+\end{prop}
+
+\begin{proof}
+If $S_h(y)\ge N$, uniform expansion gives a packing with sum exactly
+$N$ by continuity. There are finitely many positive weights and
+at least four. Sum~\eqref{test} over distinct ordered triples with
+weights $w_iw_jw_k$. By cyclic symmetry consider just the displayed
+summand. The Gram condition and~\eqref{geo} hold.
+
+For an ordered edge $i,j$ write $\delta=(w_i+w_j)/2$. The total
+third weight is $N-2\delta\ge N-2$. Thus the $K,J$ terms have
+nonnegative sum by~\eqref{fee}. For $W$, positivity with root $i$
+leaves at worst the missing diagonal with weight $w_iw_j^2$.
+Averaging with the opposite order gives the factor $w_iw_j\delta$.
+This loss is covered by the $D$ term, since
+\[
+  (N-2\delta)(1-\beta(t_{ij}))\ge(N-2)\delta .
+\]
+
+To treat $B$, take vectors $y_i$ with Gram entries $B(t_{ij})$,
+and put $Y=\sum w_i y_i$, $Z=\sum w_i a_i y_i$,
+$V=\sum w_i^2$, $A=N-V=\sum w_i a_i$. We have
+\begin{align*}
+ \sum_{i\ne j} w_i w_j(N-2\delta) B(t_{ij})
+  &=(N-2)|Y|^2+2Y\cdot Z\\
+  &\quad-B(1)\big[(N-2)V+2\sum_i w_i^2a_i\big].
+\end{align*}
+The first line is at least $-|Z|^2/(N-2)\ge-B(1)A^2/(N-2)$.
+Furthermore
+\[
+ \sum_i w_i^2a_i=A-\sum_i w_i a_i^2\le A-A^2/N,\quad
+ \sum_{i\ne j}w_iw_j(a_i+a_j)\ge2mA .
+\]
+The term $B(1)/m$ contributes at least
+$B(1)[(N-2)(N^2-V)+2mA]/m$. Adding, the full contribution involving
+$B$ is at least
+\[
+ B(1)\left[\frac{N(N-2)A}{m}+\left(\frac2N-\frac1{N-2}\right)A^2\right]\ge0 .
+\]
+This contradicts strict negativity.
+\end{proof}
+
+\section{Specification of the witnesses}
+
+Let $P_k^{(n)}$ be the Gegenbauer polynomial with parameter
+$(n-2)/2$, normalized to one at one. Use the features
+\[
+ X_k(t)=\big(1,z,\ldots,z^{36-k},\beta(t),\beta(t)^2\big)^\top,\qquad
+ z=\min(t,1/2),\qquad 0\le k\le36.
+\]
+At $k=36$ the ordinary part has just the constant. The last two
+features vanish throughout the contact range. They permit a separate
+description of the narrow piece $1/2\le t\le c$.
+\newpage
+Use the kernels
+\[
+ \begin{split}
+ B(t)&=\sum_{j=1}^{72} b_j P_j^{(16)}(t),\\
+ W(t;u,v)&=\sum_{k=0}^{36}X_k(u)^\top Y_k X_k(v)\,
+ R^k P_k^{(15)}\left((t-uv)/R\right),\qquad R^2=(1-u^2)(1-v^2).
+ \end{split}
+\]
+Polynomial continuation is understood at $R=0$ on each piece.
+The data $b_j$ and the upper triangles of the symmetric matrices
+$Y_k$ are stored in units of $2^{-232}$ in the fields \code{b} and
+\code{Y}. We verify $b_j\ge0$ and positive definiteness of the $Y_k$.
+The addition theorem for spherical harmonics gives positivity of $B$.
+For $W$ project perpendicular to the root and normalize. The projected
+product is $(t-uv)/R$. The factors of $R^k$ separate, so positivity
+follows by the addition theorem and the Schur product theorem, with
+continuity at the poles.
+
+Use the $379$ rows in the field \code{tilt}. A row $(l,i,p,q,w)$
+contributes the pair from~\eqref{fee} with $P=p/64$, $Q=q/64$ and
+nonnegative multiplier
+\[
+ 3\cdot 2^{-42}w\big(1-|lt-i|\big)_+ .
+\]
+The three cancels the division by three in~\eqref{test}. The same
+row is applied to all three edges. We use $l=16$ or $64$.
+
+\section{Verification of the sign}\label{sec:sign}
+
+Add $2^{-30}$ to the left of~\eqref{test} and check nonpositivity.
+By symmetry order $t\le u\le v$. Split at $1/2$ in each variable,
+giving four sectors according to the number of variables in
+$[1/2,c]$. On each, the expression apart from prices consists of a
+tensor polynomial of degree at most $d$ per variable and one polynomial
+per edge of degree at most $2d$.
+Use $d=36$ in sector zero and $d=39$ elsewhere. To check this, at index
+$k$ the zonal factor in $W$ has degree at most $k$ per variable, and
+each feature has degree at most $\max(36-k,2)$ on its piece. Also
+\[
+ D(t)=\sum_{k=0}^{36}(1-t^2)^k X_k(t)^\top Y_k X_k(t).
+\]
+Thus $(1-\beta)D$ has degree at most $77$ and at most $72$ in the
+lower interval.
+
+Convert to Bernstein coefficients using affine maps of $[0,1]$ to
+the sector intervals. For $x^r$ on $[0,1]$ the degree-$d$ coefficient
+of index $j$ is $\binom jr/\binom dr$. Round all coefficients upwards
+in units of $2^{-42}$. They upper bound the polynomial because the
+basis is nonnegative. Subdivision uses de Casteljau with each new
+average rounded upwards. Only impossible orderings or a strictly
+negative upper bound on $G$ permit geometric discards.
+
+\paragraph{Edge polynomials.}
+For coefficients $r_j$ of degree $2d$, put
+$D_*=\max(0,\max_{1\le j<2d}(2r_j-r_{j-1}-r_{j+1}))$.
+Then $r_j+D_* j^2/2$ is convex as a sequence.
+Consequently $r_{i+j}\le(r_{2i}+r_{2j})/2+D_*(i-j)^2/2$.
+Average over independent binomial indices of parameters $d,x$. This
+gives the degree-$d$ upper coefficients $r_{2i}+D_* i(d-i)/(d-1)$,
+rounded upwards.
+
+\newpage
+\paragraph{Prices.}
+For each order write $s=Pu+Qv$. Lower bound $(s_+^2-L(t))_+$
+by zero or by $2as-a^2-L(t)$ for a fixed $a\ge0$. This gives
+an upper bound for the contribution in~\eqref{test}. Split the $t$
+interval at the knots of the price. Each piece now has degree at
+most two in $t$ and one in $s$. For a product of two affine factors
+in $t$, the middle Bernstein coefficient is the average of the two
+products evaluated at opposite endpoints. Choose slopes of an affine
+upper bound in $t,s$, subtract those slopes and take the largest
+remaining Bernstein coefficient over all pieces, including zero
+pieces, for its constant. Substitute for $s$ and add all resulting
+affine upper bounds to the tensor and edges. All rounding is outwards.
+
+\paragraph{Acceptance.}
+Nonpositive coefficients suffice. One may use a convex combination
+of two upper polynomials with different hinge choices, requiring
+a common mixing fraction for \emph{all} coefficients on the box.
+Another option is to add a common nonnegative multiple of an upper
+polynomial for $G$, which is nonnegative on the required domain.
+The identity and its square have degree-$d$ ordinates on $[a,b]$
+\[
+ \frac{(d-j)a+jb}d,\qquad
+ \frac{(d-j)(d-j-1)a^2+2j(d-j)ab+j(j-1)b^2}{d(d-1)} .
+\]
+These suffice to compute $G$. On failure subdivide. An unresolved
+terminal box rejects the certificate.
+
+One implementation sometimes proposes a degree-seven upper polynomial
+on a small box. Elevate it to the original degree, then add to its
+constant the maximum positive deficit from the original coefficients,
+rounded up. This proves domination. Apply successively along each axis.
+The second implementation keeps the original tensor degree throughout.
+
+\section{Reproduction}\label{sec:replay}
+
+Run the following from \code{followup/general16/mean280/taper/total}.
+The first script uses Schur complements and explicit zonal expansions.
+The second uses leading principal minors, a backward recurrence and an
+adaptation of Kravatskiy's \krref{BISECTORS}{angular check}. They use
+different initial splits and price roundings.
+\begin{Verbatim}[fontsize=\small]
+set -e
+for k in eighth twentieths fifth; do
+    DOUBLE=1 SANITIZE=1 bash check.sh "$k" 6
+    bash audit.sh "$k" 6
+done
+\end{Verbatim}
+The first run uses Python, a C++20 compiler with OpenMP and signed
+128-bit integers. The second reader, also enabled by \code{DOUBLE=1}
+in the first run, uses NumPy and python-flint.
+The two polynomial constructions agree on all integers passed to the
+domain check. The first checker visited 355808, 308717 and 332235
+boxes in this order. The second visited 525010, 484194 and 540491.
+Both checked all four sectors of each file. Thus~\eqref{test} holds
+with the stated offset and Proposition~\ref{crit} proves
+Theorem~\ref{main}. These are internal checks pending external review.
+\end{document}

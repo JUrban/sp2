@@ -1,5 +1,7 @@
 # Weighted kissing bounds in sixteen dimensions
 
+**[Weighted kissing bounds in sixteen dimensions](tapers.pdf)** · [Source](tapers.tex)
+
 [Six-page mathematical reduction](../direction.pdf) · [Sharp projection theorem](../rank.md) · [Three-angle criterion](../directions.md)
 
 At any center of any 16-dimensional unit ball packing, sum

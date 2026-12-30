@@ -2,6 +2,8 @@
 
 **[A sharp weighted projection bound for neighbors in a sphere packing](direction.pdf)** · [Source](direction.tex)
 
+**[Weighted kissing bounds in sixteen dimensions](total/tapers.pdf)** · [Two arithmetic checks](total/README.md)
+
 [Mean touching degree](../README.md) · [Plan](../plan.md)
 
 At one site, count the other sites with weight $(1-x/h)_+$ at

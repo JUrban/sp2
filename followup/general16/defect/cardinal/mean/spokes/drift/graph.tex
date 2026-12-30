@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Recovering a kissing configuration from its contacts},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT GRAPHS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\E}{E_8}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\im}[1]{y_{#1}}
+\newcommand{\vq}{\mathsf v}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Recovering a kissing configuration from its contacts}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+\begin{abstract}
+In dimension sixteen let a sphere have 4320 kissing neighbors whose
+vectors have integral inner products, and optionally delete one neighbor.
+Record which pairs touch, discarding the other distances. Every injective
+realization in the same dimension preserving the recorded lengths,
+including the contacts to the center, is congruent with the original.
+In particular no assumption on inner products is needed on the realizing
+set. The proof uses fifteen orthogonal directions visible from a root,
+first with all opposite pairs available and then with one endpoint
+missing. We give a version for approximate contacts and a conditional
+density consequence. The requisite graph itself remains a substantial
+hypothesis.
+\end{abstract}
+
+\section{Statement}
+
+A \emph{full star} $S$ consists of 4320 vectors of length two in
+$\R^{16}$ with mutual distances at least two and integral inner
+products. Set $T=S$ or $T=S\setminus\{s_0\}$. An edge is a pair at
+distance two. We keep the center $0$ in addition to $T$.
+
+\begin{theorem}\label{main}
+Suppose the vectors $y_s\in\R^{16}$ for $s\in T$ are distinct,
+$|y_s|=2$, and
+\begin{equation}\label{edge}
+        |y_s-y_t|=2\qquad (s,t\in T,\ |s-t|=2).
+\end{equation}
+Then $y_s=Qs$ on $T$ for some $Q\in O(16)$.
+\end{theorem}
+
+Even a lower bound on the unrecorded distances is unnecessary, apart
+from distinctness. The conclusion recovers a missing neighbor as well,
+once the graph labeling is given. A full star need not extend to an
+infinite packing having full stars everywhere. The theorem includes
+those that cannot extend.
+
+\begin{cor}\label{near}
+Fix $b>0$. Given $\eta>0$ there is an $\eps>0$ uniform in the stars
+and choice of deletion such that if the $y_s$ have pairwise distances
+at least $b$ and all the recorded squared lengths, including those to
+the origin, are within $\eps$ of four, then
+\[
+           \min_{Q\in O(16)} \max_{s\in T}|y_s-Qs|\le\eta .
+\]
+For a complete star the left side is at most $C_b\eps$ for all
+sufficiently small $\eps$.
+\end{cor}
+
+This is rigidity in the given dimension. We assume neither that the
+graph is induced in the new configuration nor that any orientations
+are supplied.
+\section{What one root determines}
+
+\begin{lemma}\label{fifteen}
+Suppose thirty distinct vectors of length two in $\R^{16}$ are
+grouped into fifteen pairs. Every two from different pairs have
+distance two. We also allow the absence of one vector, leaving
+fourteen pairs and a singleton. Then the pair midpoints coincide
+at a vector $v$ of squared norm two. The points are $v$ plus a
+frame of fifteen orthogonal directions in $v^\perp$ of squared
+length two with both signs, except for the possible omission. In
+particular opposite endpoints have inner product zero.
+\end{lemma}
+\begin{proof}
+Write the complete pairs as $m_i\pm d_i$. Taking sums and differences
+in the inner products gives
+\[
+   d_i\cdot d_j=0,\quad m_i\cdot m_j=2\quad(i\ne j),
+     \qquad d_i\cdot m_j=0\quad\text{for all }i,j .
+\]
+All $d_i$ are nonzero. With fifteen pairs the $m_i$ lie on a single
+line, so are identical with squared length two. With fourteen pairs
+the singleton $z$ is also perpendicular to all $d_i$, and $z\cdot
+m_i=2$. In the remaining plane write $m_i=z/2+t_i n$, where $n$ is
+a unit vector orthogonal to $z$. Then $t_i t_j=1$ for $i\ne j$,
+giving the same conclusion. The stated description follows by
+subtracting the common midpoint.
+\end{proof}
+
+We use the two constructions of the classification
+\cite[Theorem 1]{stars}. We recall the full input as we go.
+In both constructions, for certain vectors $a$ of squared length two,
+$S$ contains fifteen pairs
+\[
+                      a\pm b_i\qquad(1\le i\le 15)
+\]
+where $b_i$ are mutually orthogonal vectors of squared length two
+perpendicular to $a$. They meet the hypotheses of
+Lemma~\ref{fifteen}. Denote their common image midpoint by $v_a$.
+Every available image in this list has inner product two with $v_a$.
+Whenever both endpoints are available we have
+\begin{equation}\label{pair}
+     y_{a+b_i}+y_{a-b_i}=2v_a,\qquad
+                   y_{a+b_i}\cdot y_{a-b_i}=0.
+\end{equation}
+
+\section{The construction with sixteen coordinates}
+
+There is a Steiner quadruple system on sixteen positions. Thus
+each triple lies in a unique block of four. The star consists of
+the axes $\pm2e_i$, all sixteen signings of the unit coordinate
+vectors summed on each block, and 2048 half-sign vectors
+$(\pm1/2,\ldots,\pm1/2)$ from an even extended perfect code. The argument uses only the half-sign form of these last vectors.
+
+Take any $a=\sigma e_i+\tau e_j$ with $i\ne j$ and signs
+$\sigma,\tau$. One pair at $a$ consists of $2\sigma e_i,2\tau e_j$.
+The seven blocks through $i,j$ partition the other fourteen positions
+into pairs $k,l$. For each use the two directions $e_k+e_l,e_k-e_l$.
+Together with $\sigma e_i-\tau e_j$ these are the required fifteen
+directions. By \eqref{pair}, the images of available signed axes of
+different indices are orthogonal. Every index has at least one sign.
+Choosing one sign per index gives an orthogonal basis, and distinctness
+then fixes the other signs. Align the axes by an orthogonal map.
+
+Each available signed block vector $s$ touches the four matching
+signed axes. If they are present, this specifies four coordinates of
+$y_s$, exhausting its norm. If one is missing, we know the other
+three coordinates. The block with the missing coordinate sign reversed
+is already fixed, and it touches $s$. This determines the fourth
+coordinate since the product with that block is two.
+Finally each half-sign vector touches the matching signing on every
+block. The block incidence matrix has column Gram matrix
+$28I+7\ones\ones^T$ since each position belongs to 35 blocks and
+each pair to seven. Removing even one row subtracts a positive
+semidefinite matrix of norm four. The remaining rows therefore span,
+and a common change of signs in the columns preserves this property.
+All coordinates of each available half-sign vector are determined.
+This proves Theorem~\ref{main} in the first case.
+
+\section{The construction with two factors}
+
+Write $E=\E$ for the even unimodular lattice of rank eight. In
+$E/2E$ put $q(\bar x)=|x|^2/2\bmod 2$ and let $U$ be a
+four-dimensional subspace on which $q$ vanishes. We call a vector
+of squared length two in $E$ a root and write $\Phi$ for the set
+of roots. Set
+\[
+                  P(U)=\{s\in E: |s|^2=4,\ \bar s\in U\}.
+\]
+In $E\oplus E$ the star has pure parts $P(U)$ and $P(U')$, one in
+each factor with independent choices of subspace. Its mixed part
+is a subset of $\Phi\times\Phi$. At every fixed root in either
+factor the possible roots in the other form an orthogonal frame
+of eight axes with both signs. We identify vectors supported in
+one factor with their embeddings, so mixed vectors are written $a+b$.
+
+\subsection{Two systems of frames}
+
+We recall the elementary counts from \cite[Section 3]{stars}.
+There are 240 roots in $E$, giving one opposite pair on each of
+the 120 nonsingular classes. Each of the 135 nonzero singular
+classes has sixteen vectors of squared length four, in opposite
+pairs on eight orthogonal axes. Indeed the half-sum and
+half-difference of any two on distinct lines in the same class
+belong to $E$ and have squared length at least two. This forces
+orthogonality. The counts exhaust the classes by the 2160 vectors
+of squared length four in $E$. In particular $P(U)$ has 240 members.
+All products within $P(U)$ are even by polarization.
+
+In a nonzero coset modulo $U$, the nonsingular classes form an
+affine three-space. Indeed the polar form is nondegenerate, so
+$U=U^\perp$ for this form and $q$ restricts to a nonconstant affine
+functional on the coset. The eight root lines there are orthogonal,
+since the roots have even mutual products. Thus the fifteen such
+cosets partition the roots into fifteen frames. Within one frame,
+any two signed roots on distinct lines have their sum in $P(U)$.
+Conversely orthogonal roots summing to an element of $P(U)$
+belong to the same frame.
+
+For every first-factor root $a$, take seven directions given by
+the other root lines of its frame. Take eight more from the second
+factor using the mixed part at $a$. All fifteen pairs at $a$ are
+in $S$. We have the same description at every second-factor root.
+In particular \eqref{pair} holds for these lists, including when
+one of their points is missing.
+
+\begin{lemma}\label{perpendicular}
+In a pure part, available $s,t$ from the same class modulo $2E$
+on different lines have orthogonal images.
+\end{lemma}
+\begin{proof}
+They are orthogonal in the original class frame. Hence $a=(s+t)/2$
+and $b=(s-t)/2$ are orthogonal roots, in a common root frame since
+$a+b=s$. Apply \eqref{pair} at $a$ to $a\pm b$.
+\end{proof}
+
+\subsection{Recovering each pure part}
+
+Choose a root frame with representatives $a_1,\ldots,a_8$ in
+the first factor for which \emph{all} 112 points $\pm a_i\pm a_j$
+with $i<j$ are available. Such a frame exists. A given pure point
+$s$ can occur in at most seven frames, since each decomposition
+$s=a+b$ into two orthogonal roots gives a line through $a-b$ in
+the class of $s$ distinct from the line of $s$. That line recovers
+the two roots up to interchanging them, hence determines the frame.
+
+For $i\ne j$ set
+\[
+          c_i=\tfrac12(v_{a_i}+v_{-a_i}),\qquad
+          c_j=\tfrac12(v_{a_j}+v_{-a_j}).
+\]
+Adding \eqref{pair} in both orders shows that the average of the
+images of $\pm a_i\pm a_j$ is both $c_i$ and $c_j$. Call this common
+average $c$. The eight classes of the $a_i$ form an affine
+three-space. Translation by $\bar a_i+\bar a_j$ pairs off its
+members, hence there are $k,l$ disjoint from $i,j$ with
+$\bar a_k+\bar a_l=\bar a_i+\bar a_j$. The two quartets for $i,j$
+and $k,l$ are in the same class and have no common line. By
+Lemma~\ref{perpendicular} their image spans are orthogonal.
+Since both averages are $c$, this gives $c=0$.
+
+Thus $v_{-a_i}=-v_{a_i}$. For $i\ne j$, the two images at
+$a_i\pm a_j$ have products $2,-2$ respectively with $v_{a_j}$.
+Averaging proves $v_{a_i}\cdot v_{a_j}=0$. Each image at
+$\sigma a_i+\tau a_j$ has product two with both $\sigma v_{a_i}$
+and $\tau v_{a_j}$, exhausting its norm. Hence there is an
+isometric linear embedding $Q_1$ of this factor taking $a_i$ to
+$v_{a_i}$ and carrying all 112 points to their images.
+
+Every other pure point $s$ has, in the orthogonal basis $a_i$,
+eight coefficients $\pm1/2$. To check this, put $t_i=s\cdot a_i$.
+These are integers, $\sum t_i^2=8$, and $t_i\pm t_j$ are even
+by the purity of $a_i\pm a_j$. If all were even, two nonzero
+entries would give one of the 112 points already used. Thus each
+$t_i=\pm1$. The 28 matching signed pairs $t_i a_i+t_j a_j$
+all touch $s$. They span the pure space since ordinary pair sums
+span, so the projection of $y_s$ on the range of $Q_1$ equals
+$Q_1s$. Norms now give $y_s=Q_1s$.
+
+For any root $a$ in this factor, some pure opposite pair in its
+list is intact, so $v_a=Q_1a$. The same proof gives $Q_2$ in
+the second factor and $v_b=Q_2b$ for all its roots.
+\subsection{Orthogonality and the mixed part}
+
+If $a+b$ belongs to the mixed part of $S$, the frame conditions
+include all four signings. Choose a sign $\sigma$ so that both
+$\sigma a\pm b$ are available. Their images have products $2,-2$
+with $Q_2 b$, and average $\sigma Q_1 a$. Thus $Q_1 a\perp Q_2 b$.
+At each $a$ the possible $b$ span the second factor. Since the roots
+span the first, the two image spaces are orthogonal. Finally each
+available $y_{a+b}$ has product two with both $Q_1a$ and $Q_2 b$,
+so is their sum by equality of norms. This proves
+Theorem~\ref{main}.\hfill$\square$
+
+\section{Stability and a consequence for packings}
+\begin{proof}[Proof of Corollary~\ref{near}]
+There are finitely many stars and choices of deletion up to isometry,
+as is also clear from the integral Gram matrices. Take a convergent
+subsequence in any purported sequence of counterexamples with
+$\eps\to0$, fixing the labels. The lower separation $b$ keeps the
+limit injective. Theorem~\ref{main} contradicts the counterexample.
+
+For the linear estimate in the complete case use infinitesimal
+rigidity of full stars \cite[Theorem 2]{stars}. Align to minimize
+$\delta=\max |y_s-s|$. If $\delta/\eps$ is unbounded, take a
+sequence with this ratio tending to infinity. We already have
+$\delta\to0$. The normalized errors $(y_s-s)/\delta$ have a
+subsequence converging to a field $w_s$ of maximum norm one.
+The first-order length equations give tangency and
+$(s-t)\cdot(w_s-w_t)=0$ on every edge. Thus $w_s=As$ for
+a skew matrix $A$. Comparing with $\exp(\delta A)$ gives an
+error $o(\delta)$, a contradiction.
+\end{proof}
+
+\begin{cor}\label{pack}
+Let $Y$ be any packing of unit balls in $\R^{16}$, identified
+with its set of centers. There is a uniform $\eps>0$ with the
+following property. Suppose there is a nonempty subset $A\subseteq Y$
+such that at each $x\in A$ one can label 4319 other points of $A$ by
+a full star minus one member, with the squared distances on the
+recorded edges, including those to $x$, at most $4+\eps$.
+Then the upper ball density of $Y$ is at most $\pi^8/(16\cdot8!)$.
+With exact contacts $Y$ is contained in the unique maximal extension
+of $A$, a periodic packing with all squared distances even and
+center density $1/16$.
+\end{cor}
+\begin{proof}
+Use Corollary~\ref{near} with $b=2$. In each selected set all
+products are within $4\eta+\eta^2$ of integers. Take $\eta$,
+then $\eps$, small enough to apply \cite[Theorem 1]{missing}.
+With exact contacts use Theorem~\ref{main} and
+\cite[Theorem 2]{missing}.
+\end{proof}
+
+The star used in this test can vary independently at each point.
+The conclusion uses the separate propagation theorems of
+\cite{missing}. No part of the proof shows that high density
+alone forces the local graphs.
+
+\begin{thebibliography}{3}
+\small\raggedright
+\bibitem{stars} \emph{Integral kissing configurations in dimension sixteen},
+companion draft, \code{followup/solo16/stars/stars.pdf}.
+\bibitem{missing} \emph{One missing neighbor in dimension sixteen}, companion draft,
+\code{followup/general16/round/missing/missing.pdf}.
+\end{thebibliography}
+\end{document}

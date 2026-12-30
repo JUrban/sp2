@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[An unrestricted bound of 0.022327639050894](tapered/README.md)** · [Seven-page draft](tapered/tapered.pdf) · [Verification](tapered/README.md#reproduction) · [Shape of the remaining triangles](tapered/bases.md). Disjoint regions of volume greater than 10.5396277948267 can be assigned within distance $\sqrt3$ of each center, with larger volumes available at sites with fewer close neighbors.
+
 **[Three weighted kissing bounds](mean280/taper/total/README.md)** for any packing site, including a taper through squared distance 4.2 with total below 7070.
 
 **[Mean touching degree and shared neighbors](mean280/README.md)** · [Seven-page draft](mean280/mean280.pdf) · [Plan for December 30 to January 1](mean280/plan.md)
@@ -14,7 +16,7 @@
 
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
-The [unrestricted density bound](tier/README.md) is **0.022423511124468**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
+The [unrestricted density bound](tapered/README.md) is **0.022327639050894**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
 
 **[Five short-distance counts give a general bound](tier/README.md)** · [Transfer](tier/criterion.md) · [Verification](tier/replay/). The first two intervals reach squared distances 4.002 and 4.01. Two scores allow mixtures at several radii. Disjoint regions of volume greater than 10.4948018754402 per center can be assigned within radius $\sqrt 3$.
 

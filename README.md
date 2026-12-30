@@ -1,5 +1,7 @@
 # Congruent ball packings
 
+**[December 30 report on dimension sixteen](followup/general16/DAY2.pdf)** · [Results and reproduction](followup/general16/DAY2.md) · [What density forces on neighbors and triangles](followup/general16/response/README.md)
+
 **[One-page map of the 16D packing problem](followup/general16/map.pdf)** · **[Earlier guide to the 16-dimensional results](followup/solo16/highlights.pdf)** · [Lattice results and earlier work](followup/solo16/README.md) · [General packings](followup/general16/README.md) · [Notebook](followup/general16/NOTEBOOK.md) · [Open questions](followup/general16/QUESTIONS.md)
 
 **[Lattice packing in dimension sixteen](followup/solo16/single/single.pdf)** · [Standard Python checker and instructions](followup/solo16/single/README.md) · [Earlier 19-page version](followup/solo16/lattice/lattice.pdf). The 14-page research draft gives a computer-assisted argument that the Barnes–Wall lattice is the unique optimal packing lattice in dimension 16 up to similarity. The mathematics and software await independent review.

@@ -2,6 +2,7 @@
 
 **[Eight-page proof](pole.pdf)** · [Source](pole.tex) · [Plan](plan.md) · [Pole and sign](pole.md) · [Spectral order](order.md)
 
+
 **[Radial Schwartz interpolation](full/README.md)** · **[Index theorem and angular rigidity](full/even/README.md)**
 ## Main results
 

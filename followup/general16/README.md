@@ -5,6 +5,8 @@
 Work on branch `research/solo16`, beginning at `5237a8e` on 27 December 2026. Research in progress. See the [earlier reading guide](../solo16/highlights.pdf) and [proof index](../solo16/README.md).
 
 The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The target $\pi^8/(16\cdot8!)$ is about **0.0147081644**. The unrestricted problem is open. The papers below are research drafts. The results that use the [companion lattice theorem](../solo16/single/README.md) depend on its independent review.
+**[An index formula and angular rigidity](defect/interpolate/full/even/README.md)** · **[Radial interpolation and Poisson summation in 16D](defect/interpolate/full/README.md)**. The mixed interpolation theorem counts the free parameters and independent constraints on data from any starting radii in every positive dimension divisible by four. In 16D an even Schwartz function vanishing on the Barnes–Wall spheres with double Fourier zeros on the reciprocal spheres is a multiple of the original modular function, even allowing directional dependence. Zeros at individual lattice points would give different hypotheses.
+
 
 **[Gaussian interpolation on both shell sets](defect/interpolate/README.md)**. The moving-pole formula interpolates every Gaussian at positive even squared radii, while enforcing double zeros on the Fourier side at the squared radii of the reciprocal lattice. The exact error prices pairs of all lengths. The normalized transforms decrease with width in positive semidefinite order, with a sign rule at every derivative. The first one counts actual contacts with weight one and has signed weights farther out.
 

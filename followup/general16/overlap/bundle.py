@@ -24,7 +24,8 @@ if __name__ == "__main__":
         parts.extend(
             base + name for name in (
                 "flat", "tier", "angular/record", "angular/soft/shell", "angular/soft/grouped",
-                "angular/soft/weighted.md", "angular/soft/caps.md",
+                "angular/soft/weighted.md", "angular/soft/caps.md", "angular/soft/caps.py",
+                "angular/soft/inversion.md",
             )
         )
     elif section == "flat":

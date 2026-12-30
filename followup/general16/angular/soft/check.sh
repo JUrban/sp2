@@ -84,3 +84,6 @@ verify_output second -IS interpolate.py other
 verify_output rates -IS rates.py
 verify_output shares -IS shares.py
 verify_output other-shares -IS shares.py other
+cd ../gap
+verify_output base -I expand.py base.json
+verify_output plain -IS plain.py base.json

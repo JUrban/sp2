@@ -229,3 +229,44 @@ for k in range(3, -1, -1):
             seen += 1
 assert seen == 42
 print("PASS", seen, "charts", total, "leaves", height, "max depth")
+
+
+# Diagonal price. Here x is four times the cosine.
+def lower(X):
+    t = R(X, 4 * B)
+    P = [
+        t,
+        (16 * t * t - 1) / 15,
+        (18 * t**3 - 3 * t) / 15,
+        (20 * 18 * t**4 - 6 * 18 * t * t + 3) / (15 * 17),
+        (22 * 20 * t**5 - 10 * 20 * t**3 + 15 * t) / (15 * 17),
+        (24 * 22 * 20 * t**6 - 15 * 22 * 20 * t**4 + 45 * 20 * t * t - 15) / (15 * 17 * 19),
+    ]
+    c = [106181, 691713, 1024821, 2034854, 2612923, 934754]
+    return R(273, 10000) + sum(v * (p + R(1, 4319)) for v, p in zip(c, P)) / 10**6
+
+
+def residual(X):
+    return R(projected(4 * B, X, X), kernel) - lower(X)
+
+
+assert residual(-2 * B) > 0 and residual(2 * B) > 0
+for start in (-4, -1, 0):
+    a = [residual(start * B + i * (B // 16)) for i in range(17)]
+    assert all(v > 0 for v in a)
+    den = lcm(*(x.denominator for x in a))
+    vals = [int(v * den) for v in a]
+    # Negation reverses the upper rounding of divide, giving a lower enclosure.
+    c = [dot(w, vals) for w in inverse(16)]
+
+    def prove_negative(V, depth):
+        if max(V) < 0:
+            return 1
+        assert depth < 20
+        low, high = divide(V, 16)
+        return prove_negative(low, depth + 1) + prove_negative(high, depth + 1)
+
+    print("Diagonal from", start, "leaves", prove_negative([-x for x in c], 0))
+intercept = R(b2 + b4 + b6, scale)
+assert R(4319 * 273, 4318 * 10000) + intercept * R(4318, 4319) > R(3 * 5120, 125 * 4320)
+print("Price 5120 verified")

@@ -14,3 +14,4 @@ machine.
 * The first standalone bundle lacked a Python helper for the mixed
   expansion. Commit b6c0cab3 added that dependency. The mixed replay
   uses the updated archive at 941f44d5.
+  [All twenty mixed triples](grouped.log) passed with both expansions matching and no unresolved boxes.

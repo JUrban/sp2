@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Checkerboard density with one free coordinate},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CHECKERBOARD COLUMNS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\Om}{\mathcal V}
+\newcommand{\Hor}{\mathcal H}
+\newcommand{\Ar}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Checkerboard density with one free coordinate}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Let $n\ge3$ and consider a packing at minimum separation $\sqrt2$.
+If every point lies within $1/(32n^2)$ of $\Z^{n-1}\times\R$ then
+the sharp upper number density is $1/2$. Sites may move independently
+in the transverse directions, and heights and occupancy are unrestricted.
+Every nontrivial finite change to $D_n$ under this constraint strictly
+decreases the count. We give a quantitative bound on the loss from
+irregular gaps and changes in transverse displacements.
+In dimension sixteen the argument applies separately to $32$ arbitrarily
+placed arrays of tubes, giving the Barnes--Wall bound and strict
+optimality under finite changes for the corresponding checkerboard unions.
+\end{abstract}
+
+\section{Results}
+
+Fix $n=d+1\ge3$. At minimum separation $\sqrt2$ take
+\[
+ \epsilon=\frac1{32n^2},\qquad \eta=\frac1{16},\qquad
+ \cD=\bigl\{(x+u,h):x\in\Z^d,\ u\in\R^d,\ |u|\le\epsilon,\ h\in\R\bigr\}.
+\]
+Thus $\cD$ is a union of parallel solid cylinders. Each $p\in\cD$ has
+a unique horizontal label $x_p$ and transverse displacement $u_p$.
+The checkerboard $D_n=\{(x,h)\in\Z^n:\sum x_i+h\in2\Z\}$ lies in $\cD$.
+We count sites per unit volume.
+
+\begin{theorem}\label{main}
+A packing $P\subset\cD$ has upper number density at most $1/2$,
+attained by $D_n$. More precisely
+\[
+ \#(P\cap B_R(a))\le\tfrac12\vol(B_R(a))+O_n(R^{n-1})\qquad(R\ge1)
+\]
+uniformly in $a$. If $P$ differs from $D_n$ in a nonempty finite set
+then $|P\setminus D_n|<|D_n\setminus P|$.
+\end{theorem}
+
+\begin{cor}\label{colours}
+Let $P$ be a packing in dimension sixteen contained in the union of
+$32$ isometric images of $\cD$. The images can have independent axes,
+rotations and translations. Then $P$ has upper number density at most
+$16$ and upper volume fraction at most $\pi^8/(16\cdot8!)$.
+If the corresponding $32$ images of $D_{16}$ form a disjoint packing
+union, no nonempty finite change inside the union of the cylinders
+can preserve or increase its count.
+\end{cor}
+\begin{proof}
+Assign each site to an image containing it. In the finite comparison
+retain all unchanged assignments from the original union and use
+any available image for each new site. Apply Theorem~\ref{main} to
+the colors separately. The volume per ball is $\pi^8/(2^8 8!)$.
+\end{proof}
+
+For example, index the coordinates by $\F_2^4$ and take $D_{16}$ shifted
+by half the evaluation words of the $32$ binary affine functions.
+Distinct words differ in eight or sixteen positions, giving separation
+at least $\sqrt2$. This attains the bound. After rescaling to unit balls
+the transverse tolerance is $\sqrt2/8192$ and the underlying lines
+in each array have base $\sqrt2\Z^{15}$. The theorem for one color is
+independent of how the arrays are placed. In particular it does not
+assume closeness to the union of any discrete set of checkerboard sites.
+
+\section{An estimate using consecutive heights}
+
+It is enough at first to work with a finite packing $P\subset\cD$ of
+size $N$. For every unordered adjacent pair $x,y$ in $\Z^d$, list
+in height order all sites with labels $x$ or $y$. Call this a row if
+nonempty. Let $r$ be the number of rows and $S$ the sum of their height
+spans. Every site appears in $2d$ rows, including those in which its
+own column is the only one populated. Thus the number of successive
+gaps is $2dN-r$. Count in $T$ the gaps larger than $1+\eta$.
+
+Two sites in one column have height difference in absolute value at least
+$\sqrt{2-4\epsilon^2}>1+\eta$. In adjacent columns it is at least
+$\sqrt{2-(1+2\epsilon)^2}\ge 1-3\epsilon>1-\eta$.
+Consequently all gaps are positive and those at most $1+\eta$ have
+opposite labels in their row. Call the latter gaps the edges $\Om$.
+Orienting one of these edges from $p$ to $q$ we give it the vector
+\[
+      s_{pq}=(x_q-x_p,\operatorname{sign}(h_q-h_p)).
+\]
+There are $4d$ possible such vectors at a site, each used at most once.
+The total count of absent incidences of this kind is
+\begin{equation}\label{K}
+          K=4dN-2|\Om|=2(T+r).
+\end{equation}
+
+Add a horizontal edge from $p$ to $q$ if there exists a two-edge
+path in $\Om$ from $p$ to $q$ with opposite vertical signs and
+different horizontal axes. Give it the vector $s_{pq}=(x_q-x_p,0)$.
+Keep only one edge for a given unordered pair and write $\Hor$ for
+this collection. Its endpoints have height difference at most $2\eta$.
+Each possible horizontal vector at $p$ identifies at most one neighbor,
+since two candidates with the same label would have height difference
+at most $4\eta$. The vectors for $\Ar=\Om\cup\Hor$ are among the
+$2n(n-1)$ roots of $D_n$, each the sum of signed unit vectors on distinct
+axes.
+
+For an edge set
+\begin{equation}\label{open}
+ \Delta_{pq}=q-p-s_{pq}=(u_q-u_p,r_{pq}),\qquad
+ a_{pq}=\langle s_{pq},\Delta_{pq}\rangle.
+\end{equation}
+The signed number $a_{pq}$ does not depend on orientation. Its vertical
+contribution on $\Om$ is the gap minus one.
+Write $W_\Om,W_\Hor$ for the sums of $|a_{pq}|$ on the two classes,
+$W=W_\Om+W_\Hor$, and
+\[
+ U=\sum_{\Ar}|u_q-u_p|^2,\qquad
+ Z_\Om=\sum_\Om r_{pq}^2,\qquad Z_\Hor=\sum_\Hor r_{pq}^2.
+\]
+All edge sums count each undirected edge once.
+
+\begin{prop}\label{estimate}
+For a finite packing as above,
+\begin{equation}\label{span}
+       S\ \ge\ 2dN-\tfrac{21}{20}r+\tfrac3{10n}W+\tfrac1{80}T .
+\end{equation}
+\end{prop}
+
+The proof uses the horizontal edges to control the transverse errors
+in the vertical gaps. Separation alone loses a quadratic term, which
+is why we also need the triangles in the local checkerboard.
+\section{Paths, triangles and a vector identity}
+\begin{lemma}\label{paths}
+There are at most $(n-2)K$ missing horizontal incidences and
+\begin{equation}\label{Z}
+       Z_\Hor\le 2(n-2)Z_\Om+4(n-2)\eta^2 K .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each possible horizontal vector at any starting site, prescribe
+one of the two orders of its horizontal steps and one of the two
+initial vertical signs. These are four paths to try. If the first step
+is missing, charge that directed incidence, which receives at most
+$2(n-2)$ charges, from the possible second signed horizontal axes.
+If only the second is missing, charge its directed incidence instead.
+It receives at most $2(n-2)$ charges, since the incoming edge for a
+specified first vector is unique. At most $4(n-2)K$ prescribed paths
+fail. All four must fail at a missing horizontal incidence.
+
+For a present horizontal edge consider all eight paths, counting both
+orientations. On a successful path its squared height error is at most
+twice the sum of the two squared height errors, since the nominal
+vertical steps cancel. Each directed edge of $\Om$ occurs in at most
+$4(n-2)$ paths altogether. Charge $(2\eta)^2$ for a failure.
+Dividing by eight gives \eqref{Z}, even with $2$ in place of the last $4$.
+\end{proof}
+
+Call a site good if all its incidences in $\Om$ and all those of
+its $\Om$-neighbors are present. There are at most
+$(4d+1)K=(4n-3)K$ other sites. At a good site $p$ all roots $s$
+have neighbors $q_s$ with $s_{p q_s}=s$.
+In addition, if $s\cdot t=1$, the edge from $q_t$ to $q_s$ is present
+with vector $s-t$. To see this, write
+$s=\alpha+\beta$, $t=\alpha+\gamma$ on three distinct signed axes.
+If both roots have a vertical component, the two steps through $p$
+give the horizontal edge. If just one does, its neighbor is the
+intermediate site on a prescribed path to the other neighbor,
+which succeeds by goodness. If both are horizontal, use the common
+intermediate site for $\alpha+e_n$ on both paths. The two remaining
+steps connect $q_s$ and $q_t$ via that site. The uniqueness in each
+horizontal incidence justifies using the designated $q_s,q_t$.
+
+\begin{lemma}\label{identity}
+At a good site let $d_s=q_s-p-s$. Then
+\begin{equation}\label{vector}
+ \sum_s d_s
+ =\frac n2\sum_s s a_{p q_s}
+  -\frac14\sum_{\{s,t\}:\ s\cdot t=1}
+   \left(\frac n{n-2}\alpha+\beta+\gamma\right)a_{q_s q_t}.
+\end{equation}
+In particular
+\begin{equation}\label{U}
+       U\le\tfrac{16}5 n\epsilon W+
+                 4n(n-1)(4n-3)\epsilon^2K .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $a_{q_s q_t}=(s-t)\cdot(d_s-d_t)$, the identity is linear in
+the $d_s$. Take $s=e_1+e_2$ by symmetry. Its central coefficient on
+the right is $(n/2)ss^T$. For $t=e_1\pm e_j$ with $j>2$ the two signs
+together contribute
+\[
+ -\tfrac12\left((\tfrac n{n-2}e_1+e_2)e_2^T-e_je_j^T\right).
+\]
+Add the terms interchanging 1 and 2, and sum over $j>2$. Together
+with the central term this gives the identity matrix.
+
+Now sum the scalar products of $\sum_{q\sim p}\Delta_{pq}$ with
+$(u_p,0)$ over all sites. The result is $-U$.
+Use \eqref{vector} at the good sites. Each edge occurs at most twice
+as a central edge, and at most $4(n-2)$ times as an outside edge.
+Indeed, seen from either endpoint of the latter, the vector toward the
+center must have product one with the vector toward the other endpoint.
+There are $4(n-2)$ choices and each identifies at most one center.
+Thus the coefficient on $\epsilon W$ is at most
+\[
+  \sqrt2\,n+(n-2)\sqrt{(n/(n-2))^2+2}
+  \le(\sqrt2+\sqrt3)n < \tfrac{16}5 n.
+\]
+At any remaining site the product costs at most $2\epsilon^2$ per
+incident edge, and there are at most $2n(n-1)$ edges there. This gives
+\eqref{U}.
+\end{proof}
+
+\section{Paying for short gaps}
+\begin{proof}[Proof of Proposition~\ref{estimate}]
+Let $D$ be the sum over $\Om$ of the gaps minus one per gap.
+Sum $a_{pq}$ with weight one on $\Om$ and weight $1/n$ on $\Hor$.
+The height terms sum to $D$. Collect the transverse terms by site.
+At a complete set of incidences their coefficients vanish by symmetry.
+By the missing incidence counts the absolute value of all transverse
+terms together is bounded by
+\[
+                 \left(1+\tfrac32\frac{n-2}n\right)\epsilon K ,
+\]
+using $\sqrt2<3/2$ on the horizontal edges.
+By separation $2a_{pq}\ge-|\Delta_{pq}|^2$, hence
+$|a_{pq}|\le a_{pq}+|\Delta_{pq}|^2$. Therefore
+\begin{equation}\label{sum}
+ D\ge W_\Om+\tfrac1n W_\Hor-U-Z_\Om-\tfrac1n Z_\Hor
+                -\left(1+\tfrac32\frac{n-2}n\right)\epsilon K.
+\end{equation}
+On edges in $\Om$, $|a_{pq}|\le\eta+2\epsilon$ and
+$r_{pq}^2\le2a_{pq}^2+2|u_q-u_p|^2$. In particular
+\begin{equation}\label{Zv}
+          Z_\Om\le2(\eta+2\epsilon)W_\Om+2U .
+\end{equation}
+Combining \eqref{sum}, \eqref{Z} and \eqref{Zv} gives
+\begin{align*}
+ D\ge{}&\bigl(1-2(3-4/n)(\eta+2\epsilon)\bigr)W_\Om+
+             \tfrac1n W_\Hor-(7-8/n)U\\
+       &-\left[\left(1+\tfrac32\frac{n-2}n\right)\epsilon
+                                   +4\frac{n-2}n\eta^2\right]K .
+\end{align*}
+Apply \eqref{U}. The common loss on $W$ from the $U$ term is at most
+$7/(10n)$, and $6(\eta+2\epsilon)\le5/12$. The total coefficient
+charged on $K$ is at most $1/40$. In fact the difference between
+$1/40$ and
+\[
+ \left(1+\tfrac32\frac{n-2}n\right)\epsilon+4\frac{n-2}n\eta^2+
+             (7-8/n)\,4n(n-1)(4n-3)\epsilon^2
+\]
+is $(12x^4+44x^3+53x^2+161x+342)/(1280n^4)$ for $x=n-3$.
+Thus
+\begin{equation}\label{D}
+                D\ge \tfrac3{10n}W-\tfrac1{40}K .
+\end{equation}
+Now $S\ge2dN-r+D+\eta T$. Insert \eqref{K} to obtain \eqref{span}.
+\end{proof}
+\section{Applications of the span estimate}
+\begin{proof}[Proof of Theorem~\ref{main}]
+First restrict the packing to $B_R(a)$. Each row corresponds to a
+midpoint of a unit edge of $\Z^d$. For each of the $d$ directions
+these midpoints are a translate of $\Z^d$. Put a unit horizontal
+cube centered at each midpoint. For a fixed direction, the prisms
+over these cubes with vertical intervals the respective row spans
+have disjoint interiors and total volume equal to the sum of those
+spans. They all lie in $B_{R+c_n}(a)$ with
+$c_n=\sqrt d/2+1/2+\epsilon$. Indeed the entire vertical segment above
+the midpoint lies in $B_{R+1/2+\epsilon}(a)$ by convexity applied
+to the two endpoints. It follows that
+\[
+           S\le d\,\vol(B_{R+c_n}(a)),\qquad r=O_n(R^d).
+\]
+The bound of Theorem~\ref{main} follows from \eqref{span}. It is
+attained in the limit since $D_n$ has covolume two.
+
+For the finite comparison let $P$ coincide with $D_n$ outside a
+bounded set. Use the complete infinite rows. They are bi-infinite
+with unit gaps except for finitely many changes. Equations
+\eqref{Z}--\eqref{D} apply without change. All sums of errors,
+missing incidences and long gaps have finite support, and at sites
+with $u_p=0$ the product in the proof of \eqref{U} vanishes.
+Now $K=2T$, since every row has no ends.
+Let $b=|D_n\setminus P|-|P\setminus D_n|$. Compare each changed row
+between unchanged sites sufficiently far out in both directions.
+Its total span is unchanged, and the change in its number of gaps is
+the change in its site count. Every removed or added site contributes
+in $2d$ rows. Thus
+\begin{equation}\label{finite}
+ 2db=\sum_{\text{all gaps }g}(g-1)
+        \ge D+\eta T\ge \tfrac3{10n}W+\tfrac1{80}T .
+\end{equation}
+A tie requires $W=T=0$, hence $K=U=Z_\Om=0$ by \eqref{U} and
+\eqref{Zv}. Every site then has all $4d$ specified neighbors at
+exact relative vectors $(\pm e_i,\pm1)$. These generate $D_n$,
+since they generate a vertical step of two and permit all unit
+horizontal steps with the accompanying parity change. Starting at
+one unchanged site gives every site of $D_n$, and a tie precludes
+any extra site.
+\end{proof}
+
+\subsection*{Stability and periodic packings}
+The losses in \eqref{span} are useful when the coloring into cylinders
+is arbitrary, even for an underlying periodic packing.
+\begin{theorem}\label{periodic}
+Take $m$ fixed isometric images of $\cD$ and a packing contained in
+their union. If balls of radii tending to infinity have number density
+tending to $m/2$, there is a translated local limit of the packing
+which is a disjoint union of $m$ copies of $D_n$ with the respective
+orientations. If the original packing is periodic under a full-rank
+lattice, it is itself such a union.
+\end{theorem}
+\begin{proof}
+Choose any coloring by the images and restrict to the balls. Each
+color approaches density $1/2$ by the separate bounds. Thus, for
+each color, $T,W,K=o(R^n)$ by \eqref{K}, \eqref{span} and the prism
+estimate. Equations \eqref{U} and \eqref{Zv} give $U,Z_\Om=o(R^n)$.
+Place unit mass at every missing vertical incidence and place
+$|\Delta_{pq}|^2$ at both ends of each edge in $\Om$, for all colors
+together. This mass is $o(R^n)$.
+
+Choose a translation center uniformly in the concentric ball of radius
+$R-\sqrt R$. The expected mass in any fixed ball about it tends to
+zero. By diagonal selection choose centers and a subsequence so that
+the mass tends to zero locally after translation. Pass to a local
+limit of the colored packings, also taking the translated horizontal
+origins of the arrays modulo $\Z^d$ in their frames to converge.
+This compactness follows by the uniform upper bound on the number
+of separated sites in any fixed ball, extracting on increasing balls.
+In particular, limits of distinct sites cannot merge, even between
+colors. Every site in a limiting color has all $4d$ of its vertical
+neighbors at their exact vectors, because missing incidences cost one
+and the errors tend to zero. Consequently each nonempty color contains
+a translate of $D_n$. This fills that color. In every column any
+additional site would be at distance at most
+$\sqrt{1+4\epsilon^2}<\sqrt2$ from the translate.
+
+We justify selecting centers for which no color disappears.
+For one color put $f_L(x)=\#(P_{\rm color}\cap B_L(x))/\vol(B_L)$.
+For fixed $L$ its average over the allowed centers tends to $1/2$.
+Indeed all sites within radius $R-\sqrt R-L$ receive the full weight
+in the integral, and the remaining rim has $O_{n,L}(R^{n-1/2})$ sites
+by separation. Since
+$f_L(x)\le 1/2+O_n(1/L)$, the limiting upper probability of no site
+in $B_L(x)$ is $O_n(1/L)$. Choose $L$ fixed so large that the union
+of these events over the $m$ colors has limiting upper probability
+below $1/2$. This extra requirement is therefore compatible with
+the local mass selection above.
+
+If the uncolored packing is periodic, every local limit of translates
+is a translate by compactness modulo the period lattice. The statement
+follows without any periodicity of the chosen coloring.
+\end{proof}
+
+The proof in this paper uses only the cylinder condition and elementary
+Euclidean estimates. The corresponding sharp upper bound for arbitrary
+packings in dimension sixteen remains open.
+\end{document}

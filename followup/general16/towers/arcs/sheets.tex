@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Stability with planar fibers},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PLANAR FIBERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\{0,1\}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Ar}{\mathcal E}
+\newcommand{\Hor}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\Lip}{\operatorname{Lip}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Stability of the disk bound with planar fibers}\\[5pt]
+{\large\sffamily Independent transverse movements in fourteen dimensions}\\[10pt]
+\end{center}
+\noindent
+Use minimum separation two. For $\eps>0$ put
+\[
+  \DD_\eps=\{(x+u,y):x\in\Z^{14},\ u\in\R^{14},\ |u|\le\eps,\ y\in\R^2\}.
+\]
+An \emph{ideal array} is a full lift to $\Z^{16}$ of a binary length-sixteen code of size 2048 and minimum Hamming distance four, allowing a translation and a rotation of the planar coordinates. Each word gives one coset of $2\Z^{16}$ in this frame.
+
+\begin{theorem}\label{main}
+There is an $\eps>0$ such that every packing $P\subset\DD_\eps$ satisfies
+\[
+        \#(P\cap B_R(z))\le\vol_{16}(B_R)/32+O(R^{15})
+                 \qquad(R\ge1)
+\]
+uniformly in $P,z$. If $P$ differs in finitely many places from an ideal array $X\subset\DD_\eps$, then either $P=X$ or $|P\setminus X|<|X\setminus P|$.
+\end{theorem}
+
+\begin{theorem}\label{two}
+A packing supported on two isometric images of $\DD_\eps$ has sphere density at most $\pi^8/(16\cdot8!)$. The images may have arbitrary relative position and orientation. If balls with radii tending to infinity attain this bound in the limit, some translated local limit is a disjoint packing union of two ideal arrays in the respective frames. A periodic packing attaining the bound is itself such a union. Any nontrivial finite change to such a packing union within the two sets loses sites.
+\end{theorem}
+
+The bound is sharp. One can take an ideal array and a copy translated by the vector of all halves. Each has center density $2048/2^{16}=1/32$, and the two underlying grids have distance two. The tolerance $\eps$ in our proof is existential.
+
+The argument builds on the angular parity inequality \cite{arcs}. It also uses the infinitesimal rigidity lemma and a summation by parts from the one-dimensional fiber case \cite{stride}. There are two issues particular to the plane. Overlaps of nearly tangent disks can be much larger than the square of a displacement. We correct their cost using a graph on the disks covering a point. Also the planar displacement of a neighbor is not a scalar. We recover it in a separate orthogonal frame at each center, without needing a bound on the planar displacements themselves.
+
+\section{Rows and their exact limit}
+
+Take $\eps<1/10$ so that every $p=(x_p+u_p,y_p)$ has a unique horizontal label $x_p\in\Z^{14}$ and $|u_p|\le\eps$. Write a \emph{row} for all the sites with labels in the vertex set of a fixed unit cube $Q$ in the horizontal grid. In this row use $x_p$ as a binary label relative to the cube, keeping $y_p$ as the planar position. Each site belongs to $2^n$ rows with $n=14$.
+
+Recall the disks of \cite{arcs}. For each edge of $Q$ take a separate copy of the plane. A site gets a disk at $y_p$ of radius $s=\sqrt{5/2-\sqrt2}$ at an endpoint label and $r=1/\sqrt2$ at any of the other $2(n-1)$ labels adjacent to an end. The other labels give no disk there. The total area per row site, the number of copies and the target area per row site are
+\[
+    D=n\pi(s^2+(n-1)r^2),\qquad E=n2^{n-1},\qquad L=n(n+2).
+\]
+Write $W_Q(p)$ for all overlaps incident to $p$, summed separately over edges, and
+\[
+                d_Q(p)=D-L-W_Q(p)/2.
+\]
+We use the actual overlaps even if a distance in the plane falls below its threshold for $\eps=0$.
+
+\begin{lemma}\label{exact}
+When $\eps=0$, all $d_Q(p)$ are nonnegative. If they vanish everywhere, the packing is empty or an ideal array. Uniformly as $\eps\to0$, $d_Q(p)\ge-o(1)$.
+\end{lemma}
+
+\begin{proof}
+At zero tolerance the row satisfies the hypotheses of the incident overlap theorem in \cite{arcs}. When all deficits vanish, every nonempty row is a full binary lift in square axes in the plane, by the local equality argument there. The words of the row code record $n$ horizontal bits and two planar residues.
+
+Here are several facts about the code that we will also use later. Puncturing any coordinate gives a perfect code by disjoint radius-one balls and the size count. All original words have the same parity. Indeed, the graph of distance-three neighbors after puncturing is connected by following successive balls along cube edges. These steps lift to distance four. Every vertex of opposite parity has a unique word neighbor, by distance and counting. Thus every three coordinates at a word belong to exactly one weight-four change leading to a word. We call these four-sets blocks. Each coordinate takes both values since there are blocks using it.
+
+Adjacent rows share a nonempty face as soon as one is nonempty, and a shared label fixes the square axes and the planar origin modulo integer translations. In common axes use global residues for all coordinates. The words on the shared face determine the entire code. Indeed they determine its parity. After puncturing the shared coordinate, the remaining words are exactly the vertices of the other parity with no neighbor in the given part, by perfectness. Thus the two rows agree as codes in global residues. Propagate over the horizontal cubes.
+
+For the last assertion pass to a pointed local limit about any offending sites, keeping the labels by horizontal integer translations. Separation bounds the number of sites in bounded sets. All incident overlaps use a bounded neighborhood and are continuous including at tangency. The limit at $\eps=0$ gives the assertion.
+\end{proof}
+
+\paragraph{The four regular corners.}
+For a fixed edge of the cube in an ideal row, either one endpoint is occupied or neither is. In the first case there is one other label seen on this edge, separated by two bit changes from the occupied endpoint. In fact no one-bit neighbor of an occupied label can occur, since the planar residues supply at most two more bits. A label at Hamming distance two must change both planar bits, and the block through these and the edge bit is unique. In the second case each endpoint has two occupied neighbors. To see it, extend that endpoint by the two planar residues of opposite overall parity. Each extended vertex must be corrected to a word by one horizontal change. The two labels thus obtained are distinct. The residues for the other endpoint have opposite planar parity. Thus the four small-disk labels together give the unit square grid, one label for each residue. Neighboring grid corners have Hamming distance three, since it is at most three and planar distance one requires at least three. Diagonal corners have Hamming distance two by parity and separation.
+
+\section{A local approximation and the costs to be controlled}
+
+Use a small parameter $\eta>0$. A site is called good if the packing in a fixed neighborhood of the site matches an ideal array to within $\eta$, preserving horizontal labels. For precision, center the ideal model at the same planar position and integer label as the site, in some planar frame. Require a one-to-one matching of subsets that includes every site and model point within distance 30 of the corresponding center, matches the two centers, and changes each planar position by at most $\eta$. We call the other sites bad.
+
+\begin{lemma}\label{compact}
+There are $\beta>0$, $J<\infty$ and $\eps_0>0$ depending on $\eta$ such that if $\eps\le\eps_0$ and $p$ is bad, some site $q$ within distance $J$ is marked, meaning $d_Q(q)\ge\beta$ in at least one incident row.
+\end{lemma}
+\begin{proof}
+Otherwise take $\beta,\eps_0\to0$ and $J\to\infty$ and pass to a pointed limit at bad sites as in Lemma~\ref{exact}. Every limiting row site has zero deficit. The resulting ideal array gives the required matching even on a slightly larger ball, a contradiction.
+\end{proof}
+
+First consider a finite packing. Let $K$ denote the number of marked sites. There are at most $C_\eta K$ bad sites, by separation. Here and below $C$ denotes a positive constant uniform for small $\eta,\eps$, and $C_\eta$ may depend also on Lemma~\ref{compact}. We take $\eps\le\eta\ll1$. Make a graph $\Ar$ of all unordered pairs with distance at most $2+1/100$. Near a good center these are exactly the model contacts since all other model squared distances are at least six. For an oriented edge use
+\[
+  h_{pq}=x_q-x_p,\qquad v_{pq}=u_q-u_p,\qquad
+  g_{pq}=|q-p|^2-4\ge0.
+\]
+The graph has bounded degree. Near a good site call a contact \emph{mixed} when its ideal planar displacement is nonzero, including a pure planar repeat. Equivalently $|h_{pq}|^2\le3$. The remaining contacts are \emph{horizontal} with $|h_{pq}|^2=4$. Define
+\[
+  G=\sum_{\substack{e\in\Ar\ \mathrm{mixed}\\
+                   \text{at least one good endpoint}}}g_e,
+  \qquad U=\sum_{e\in\Ar}|v_e|^2 .
+\]
+An \emph{interior} site is good and has no bad site within distance 12. Let $I$ be the set of interior sites. For $p\in I$ write $M_p$ for the sum of $|v_e|$ over all graph edges with an endpoint within distance ten of $p$, plus the sum of $g_e$ over the mixed edges in this list. All listed endpoints of distance at most ten are good. Every summand is $O(\eta)$. By bounded multiplicity,
+\begin{equation}\label{M}
+          \sum_{p\in I}M_p^2\le C\eta G+CU .
+\end{equation}
+There are at most $C_\eta K$ sites outside $I$. At those sites even a bound of order $\eps$ per site is affordable once $\eta$ is fixed. An error of order $\eta$ per such site could be too large since the credit $\beta$ for a mark depends on $\eta$.
+\section{Fitting the planar frame}
+
+\begin{lemma}\label{fit}
+At $p\in I$ one can choose an orthogonal motion of the planar axes of its ideal model, keeping the center fixed, so that the planar error at every contact neighbor is at most $CM_p$. The comparison at $p$ itself has zero planar error.
+\end{lemma}
+
+\begin{proof}
+Use coordinates of the initial model. For every mixed edge between sites of the closed star the squared planar distance differs from its nominal value by
+\begin{equation}\label{true}
+            g_{pq}-2h_{pq}\cdot v_{pq}-|v_{pq}|^2 ,
+\end{equation}
+using the corresponding endpoints. This is $O(M_p)$. We can use distances between neighbors as well as distances from the center.
+
+The four repeats have planar offsets $(\pm2,0),(0,\pm2)$. Each block using both planar coordinates has two horizontal coordinates. Use any signing on these two, giving four neighbors at the diagonal planar offsets $(\pm1,\pm1)$. Each such neighbor is a contact of the two repeats pointing into its quadrant, with the same two horizontal changes as seen from the center. Thus each sector has a nondegenerate triangle formed by the origin, the diagonal and either adjacent repeat. Align the first repeat direction by rotation. The radial errors and the errors of all the indicated angles are $O(M_p)$ by the cosine law at angle $\pi/4$. The order of directions is fixed by the initial approximation. Going around the center first determines the repeats and then gives all the diagonal neighbors in this frame, to the required accuracy.
+
+For a mixed contact with just one planar coordinate and three horizontal coordinates, take a horizontal index among those three. Use its unique block with both planar coordinates. The other horizontal index of this block cannot be in the triple, since otherwise two different blocks share three indices. Match the sign of the common horizontal index and that of the planar step. This gives two diagonal neighbors at the ends of a unit step on either side of the desired neighbor, perpendicular to its nominal planar displacement. Both give mixed contacts to that neighbor, by the two matching signs. The two planar distances to them control the transverse coordinate by subtraction of squares. The squared distance to the center controls the other coordinate, with the sign known in the initial frame. This gives the claim for every mixed contact.
+
+Finally let $q$ be a horizontal contact. For each of the four unit planar directions there is a mixed neighbor of $p$ in that direction at contact also with $q$ in the model. For $h_{pq}=\pm2e_i$ use a block containing $i$ and the desired planar coordinate but not the other planar coordinate, matching the horizontal sign. Indeed complete the desired two indices with a third horizontal index avoiding the unique mate of $i$ in the block with both planar coordinates. For a signed horizontal block, use two of its indices which are not paired by a block containing both planar coordinates. Such a choice exists since those pairs form a matching. Complete them with the desired planar index. The last index lies outside the horizontal block by uniqueness on triples. Match the signs on the two shared indices. In both constructions the nominal squared horizontal distance from the witness to $q$ is three.
+
+Write $w=y_q-y_p$ in the fitted axes. Separation from the four witnesses implies
+\[
+           |w-e|^2\ge 1-CM_p
+       \qquad(e=(\pm1,0),(0,\pm1)).
+\]
+Here the errors in their positions and the horizontal differences are covered by $M_p$. Hence $|w|\le C(M_p+|w|^2)$. Since $|w|\le\eta$, this gives the desired bound.
+\end{proof}
+
+\section{Correcting the disk union}
+
+For an edge of a horizontal cube consider the disks covering a particular location in its plane. Their number minus the number of unordered pairs of them is at most one. More generally one may use any connected graph on the disks present, since a connected graph on $m\ge1$ vertices has at least $m-1$ edges. We use this observation to reduce the overlap charge.
+
+In each edge plane, start with the complete graph at each location. For two small disks with labels at Hamming distance two, delete their edge there whenever a third small disk at that location has Hamming distance three from each of their labels. All witnessing edges remain, so the resulting graph is still connected whenever nonempty. Use only the kept parts of the overlaps to define $\wt W_Q$ and
+\[
+           \wt d_Q(p)=D-L-\wt W_Q(p)/2\ \ge\ d_Q(p).
+\]
+In particular a mark still provides its full credit. For a finite packing whose row in $Q$ has planar positions in a disk of radius $t_Q$ this gives
+\begin{equation}\label{plane}
+  L\,\#\{p:x_p\in Q\}+\sum_{p:x_p\in Q}\wt d_Q(p)
+      \le E\pi(t_Q+s)^2 .
+\end{equation}
+
+\begin{lemma}\label{tangent}
+At $p\in I$, in every incident row, the kept overlap incident to $p$ from small-small disk pairs at Hamming distance two is at most $CM_p^2$. At any site the corresponding bound is $C\eps$.
+\end{lemma}
+\begin{proof}
+For the general bound, the planar distance is at least $\sqrt2-C\eps$ by separation. The overlap lies in a strip of width $O(\eps)$ perpendicular to the line of centers, since $2r=\sqrt2$. Counts are bounded.
+
+At an interior site, a pair with positive overlap has nominal planar distance $\sqrt2$. Indeed these are displacements in the ideal planar grid, the model has separation two and all relevant neighbors are in the matching. The four regular corners description gives a unit square, the two other corners having Hamming distance three from both ends of this diagonal. All three of the other corners are contact neighbors of $p$. In the fitted frame the errors are at most $CM_p$ by Lemma~\ref{fit}.
+
+Use coordinates about the nominal midpoint along the two diagonals, in which the four ideal centers are $(\pm r,0),(0,\pm r)$. For $z=(x,y)$ in the retained overlap, the two disks at the first pair of centers contain $z$, while those at the other two centers do not. Expanding squared distances in these bounded coordinates gives
+\[
+     |z|^2+2r|x|\le CM_p,\qquad
+     |z|^2-2r|y|\ge -CM_p .
+\]
+Thus $|x|+|y|\le CM_p$. Integrating proves the assertion.
+\end{proof}
+
+For the next calculation call a mixed edge \emph{in the row} when both labels occur in that cube. Use one coefficient $c_k>0$ for each of $k=0,2,3$.
+\begin{lemma}\label{taylor}
+At a good row site,
+\begin{equation}\label{lower}
+ \wt d_Q(p)\ \ge\
+   \sum_{\substack{q:\ pq\in\Ar\ \mathrm{mixed}\\ x_q\in Q}}
+        c_k\big(g_{pq}-2h_{pq}\cdot v_{pq}\big)
+     - C\sum_{\substack{q:\ pq\in\Ar\ \mathrm{mixed}\\ x_q\in Q}}
+                   (g_{pq}^2+|v_{pq}|^2)-C e_p ,
+\end{equation}
+where $k=|h_{pq}|^2$ in each summand, $e_p=M_p^2$ on $I$ and $e_p=\eps$ at good sites outside $I$.
+\end{lemma}
+\begin{proof}
+Apart from the tangencies in Lemma~\ref{tangent}, all positive overlaps at a good site are precisely those in the model, for $\eta$ sufficiently small. For equal labels there are only repeats at planar distance two within range of the large disks. Hamming distance one cannot occur locally in the model. At distance two, the overlap of a large and a small disk requires the nominal displacement $(\pm1,\pm1)$, since the planar residues must differ in both bits. At distance three, an odd planar residue difference and the two small disks leave just the four unit steps. These descriptions concern the positions in the model. They give a fixed margin to the next distances. No pair farther away in the horizontal label contributes. Each relevant site is within the fixed matching radius.
+
+For the smooth terms use $W_k$ of \cite[Lemma 3]{arcs}, namely $nL_{ss}$, $4L_{sr}$, $6L_{rr}$ for $k=0,2,3$, where $L_{ab}$ is disk lens area. At the nominal squared distance $4-k$ their derivatives as functions of squared distance are strictly negative. Take $c_k$ equal to minus half of that derivative. The constant term cancels since the ideal row has zero deficit. Taylor expansion with \eqref{true} and Lemma~\ref{tangent} gives \eqref{lower}.
+\end{proof}

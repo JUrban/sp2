@@ -133,8 +133,17 @@ class Proof:
                 and all(len(r) == len(m) and all(type(t) == int for t in r) for r in m)
             )
             psd(m)
+        # Optional short-distance counts, in the same integer units as G.
+        # See general16/tier. The five bounds have separate angular proofs.
+        paid = 0
+        if "short_counts" in obj:
+            eta = obj["short_counts"]
+            need(len(eta) == 5 and all(type(a) == int and a >= 0 for a in eta))
+            prices = (7031, 7161, 7670, 7220, 7244)
+            paid = sum(a * b for a, b in zip(eta, prices))
+            print("Short-distance cost", Q(paid, unit), flush=True)
         f, q = radial(z)
-        ratio = (sigma / 8) ** 8 * (f(0) + Q(G[0][0][0], 2 * N)) / (math.factorial(8) * q(0))
+        ratio = (sigma / 8) ** 8 * (f(0) + Q(G[0][0][0] + 2 * paid, 2 * N)) / (math.factorial(8) * q(0))
         need(q(0) > 0 and 0 < ratio < Q(str(Fraction(obj["claim"]))))
         print("Gram tests", len(G), "upper ratio", ratio, "<", obj["claim"], flush=True)
         self.F = F = f(sigma * X / 16) * Q(N, unit)
@@ -157,10 +166,21 @@ class Proof:
             split = Q(9, 2000) / (T - 1)
             extra = Q(g * 540**2, 10**15) * w * (1 - (X / split) ** 6)
             cuts = sorted(set(cuts + [split]))
+        refunds = []
+        if "short_counts" in obj:
+            # Represent each nonincreasing score as a sum of indicator functions.
+            refunds.extend((Q(j, 4000), Q(v, unit)) for j, v in zip((2, 10, 40), eta[:3]))
+            for count, v in zip((3, 4), eta[3:]):
+                levels = [1000, 985, 971, 958][:count] + [0]
+                for i, a in enumerate((16370, 16357, 16345, 16335)[:count]):
+                    jump = Q(v * (levels[i] - levels[i+1]), 1000 * unit)
+                    refunds.append((Q(16384, a)**2 - 1, jump))
+            need(all(0 < d < T - 1 for d, _ in refunds))
+            cuts = sorted(set(cuts + [d / (T - 1) for d, _ in refunds]))
         E = P([Q((-1) ** i, math.factorial(i)) for i in range(183)])
         ex = [q(sigma * r / 2) for q in (E, E - E[182] * X**182)]
         for l, u in zip(cuts, cuts[1:]):
-            J = D
+            J = D - sum(v for d, v in refunds if u * (T - 1) <= d)
             if "diamond" in obj and u <= split:
                 J += extra
             for a in caps:

@@ -42,7 +42,14 @@ def read(doc):
     f, g = polynomials(z)
     n = fac(len(z) + 6) // fac(7)
     need(g[0] > 0)
-    ratio = Q(256, fac(8)) * (f[0] + Q(G[0][0][0] * n, 2 * N)) / g[0]
+    charge = 0
+    if "short_counts" in doc:
+        fees = doc["short_counts"]
+        need(all(type(v) is int and v >= 0 for v in fees))
+        a0, a1, a2, a3, a4 = fees
+        charge = 7031*a0 + 7161*a1 + 7670*a2 + 7220*a3 + 7244*a4
+        print("Five prices", fees, "total", Q(charge,s), flush=True)
+    ratio = Q(256, fac(8)) * (f[0] + Q((G[0][0][0] + 2 * charge) * n, 2 * N)) / g[0]
     need(0 < ratio < Q(str(Fraction(doc["claim"]))))
     print("Matrix checks", len(G), "upper ratio", ratio, flush=True)
     H = P(f)(x * 16) * Q(N, n * s)
@@ -93,6 +100,21 @@ def read(doc):
         need(type(g) == int and 0 < g <= 10**9 and 5 * T >= 8 and end > Q(2009, 2000))
         v = Q(g, 10**15) * 540**2 * cut * (1 - ((x - 1) * Q(2000, 9)) ** 6)
         segs[0:1] = [(1, Q(2009, 2000), D + D2 + v), (Q(2009, 2000), end, D + D2)]
+    if "short_counts" in doc:
+        # Split in r = |x|^2/4. Use the score immediately after the left endpoint.
+        stops = [Q(2001,2000), Q(401,400), Q(101,100)]
+        ends = [Q(2**28,j*j) for j in (16370, 16357, 16345, 16335)]
+        need(1 < min(stops + ends) and max(stops + ends) < T)
+        out = []
+        for lo, hi, ds in segs:
+            edges = [lo] + sorted({j for j in stops+ends if lo < j < hi}) + [hi]
+            for a,b in zip(edges,edges[1:]):
+                k = sum(e <= a for e in ends)
+                weight = (Q(1), Q(197,200), Q(971,1000), Q(479,500), Q(0))[k]
+                val = sum(v for v,e in zip(fees[:3],stops) if a < e)
+                credit = (val + weight*(a4 + (a3 if k < 3 else 0))) / s
+                out.append((a,b,ds-credit))
+        segs = out
     for lo, hi, ds in segs:
         r = lo + (hi - lo) * x
         v = ds(r)

@@ -2,6 +2,8 @@
 
 [Seven-page paper](mean280.pdf) · [LaTeX](mean280.tex) · [Contact sphere](sphere.md) · [Mixed radii](mixed/README.md) · [Unrestricted contact sphere](link/README.md) · [Plan](plan.md)
 
+[Bounds with decreasing weights](taper/README.md) · [Projection through squared distance 13/3](taper/chain/boost.md)
+
 [Six-page mean-degree draft](degrees.pdf) · [LaTeX](degrees.tex) · [Replay](degrees.sh) · [No distance gaps](marked/README.md) · [Two cutoffs](link/bands.md) · [Density comparison](marked/density/README.md)
 
 The [weighted mean](../response/README.md) counts shared neighbors

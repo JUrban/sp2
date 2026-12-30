@@ -1,0 +1,28 @@
+# Spherical bounds with weights decreasing in squared length
+
+[Mean touching degree](../README.md) · [Plan](../plan.md)
+
+At one site, count the other sites with weight $(1-x/h)_+$ at
+squared distance $4+x$. Their directions can approach more closely
+than directions to exact contacts. The aim is to carry strong spherical
+bounds out to a useful value of $h$.
+
+* **[Increasing weights under projection](chain/boost.md)** gives
+  $h=1/3$. The sum of weights at angle at most sixty degrees from
+  **any one neighbor direction in the list**, excluding that neighbor,
+  is strictly below 576. It drops further for stretched legs. The sum
+  over the entire list is below 8313.780841. Both bounds are proved
+  together by repeated projection in dimensions 11 through 16.
+  [First version and polynomials](chain/README.md).
+* **[Projection on two directions](cap.md)** gives a piecewise bound
+  with $h=.15$ on the weight within sixty degrees of both directions,
+  as a function of their mutual angle.
+* [Cyclic criterion](criterion.md) combines such estimates with
+  positive semidefinite kernels to test a weighted mean degree.
+  [Twelve density fits](density/README.md) compare **hypothetical**
+  limits on that statistic. No change to the unrestricted density bound
+  follows here.
+
+The weights refer to neighbors of the chosen site. In particular
+the other endpoint of a sixty-degree arc need not be at distance two
+from the chosen neighbor.

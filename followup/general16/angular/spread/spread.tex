@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={How far must squared distances spread?},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TWO DISTANCES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\err}{\mathcal E}
+\newcommand{\onesv}{\mathbf 1}
+\newcommand{\Sig}{\mathcal S}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} How far must squared distances spread?}\\[4pt]
+{\large\color{ink} An integral determinant bound for finite configurations}
+\end{center}
+
+\noindent
+For $m$ points $x_i$ of $\R^{16}$ put $s_{ij}=|x_i-x_j|^2$ and
+\[
+  e_T(s)=\min\{(s-4)^2,(s-T)^2\},\qquad
+  \err_T=\sum_{i\ne j}e_T(s_{ij}).
+\]
+Thus $\sqrt{\err_T/(m(m-1))}$ is the root mean square deviation
+of the squared distances from the nearer of $4$ and $T$.
+
+\begin{theorem}\label{intro}
+Every set of $87$ points in $\R^{16}$ has a squared distance
+outside $[4,4.1]\cup[6.4,6.5]$. The following lower bounds on
+the root mean square deviation hold strictly.
+\[
+\begin{array}{ccc}
+\toprule
+ m& T&\text{lower bound}\\
+\midrule
+ \ge90&6.36&0.052\\
+ \ge100&6.35\le T\le6.40&0.05\\
+ \ge110&6.4&0.0548\\
+\bottomrule
+\end{array}
+\]
+Moreover for arbitrary $m$ and $w_i\in[0,1]$ one has
+\begin{align}
+  \sum_{i\ne j} w_i w_j e_T(s_{ij})&\ge
+          \frac35\left(\sum_i w_i-63\right)
+                    && (6.35\le T\le6.40),\label{one}\\
+  \sum_{i\ne j} w_i w_j e_{6.36}(s_{ij})&\ge
+          \frac{31}{50}\left(\sum_i w_i-59\right).\label{two}
+\end{align}
+\end{theorem}
+
+There is no hypothesis on radii, separation or rank of the affine
+span. The weights can select a cap or a band within a spherical
+code. Our motivation was a numerical distribution of angles in the
+sixteen-dimensional kissing problem. A group of about ninety
+directions in that model had almost all mutual products near
+$1/2$ and $0.205$. At radius two this gives the pair of squared
+distances $4$ and $6.36$. The estimates above rule out sufficiently
+strong concentration at these values. They give no improvement
+of the unrestricted kissing or density bounds here.
+
+The method is related to the integral eigenvalue argument for
+two-distance sets, see \cite{Nozaki}. For related work on sets with
+few approximate distances see \cite{FK}. Here we fix the target
+values, allow outliers and bound the total squared error. We
+make no priority claim.
+\newpage
+\section{A bound for a finite progression in any dimension}
+
+Suppose $d\ge1$, $m\ge d+2$, $L\ge1$ and $q\ge L+1$ are integers.
+For $x_1,\ldots,x_m$ in $\R^d$ take any $T\in\R$ and $b>0$. Use
+the target squared distances $T,T-b,\ldots,T-Lb$. Write
+\[
+ \delta=|q-T/b|,\qquad
+ g=\lceil 2q/L\rceil,\qquad
+ R^2=mq(q-L)+m^2L^2/4,\qquad
+ U=m(R^2/d)^{d/2}.
+\]
+\begin{theorem}\label{main}
+Put $s_{ij}=|x_i-x_j|^2$. For integers $h,k\ge0$ with
+$h+k=m-1-d$ define
+\[
+     A(h,k)=h\delta^2+
+       k\left[\left(\binom{h+g-1}{g-1}\big/U\right)^{1/k}
+                -\delta\right]_+^2 ,
+\]
+where the second term is zero at $k=0$. Then
+\begin{equation}\label{mainineq}
+ \sum_{i\ne j}\min_{0\le a\le L,\ a\in\Z}(s_{ij}-T+ab)^2
+                  \ \ge\ b^2 \min_{h+k=m-1-d} A(h,k).
+\end{equation}
+\end{theorem}
+
+In the application $L=1$, $q=3$, $T=4+b$, $d=16$.
+Here $g=6$, $R^2=m(m+24)/4$ and $\delta=|2-4/b|$.
+The binomial factor in \eqref{mainineq} will come from counting
+minors. It penalizes a large nullspace in the integer approximation.
+
+\begin{lemma}\label{bases}
+Suppose a list of $m$ vectors has rank $m-H$ and each dependent
+sublist has at least $g$ members. There are at least
+$\binom{H+g-1}{g-1}$ choices of indices of a basis.
+\end{lemma}
+\begin{proof}
+This is clear for $H=0$ or $g=1$. Otherwise choose a vector in
+a minimal dependence. Deleting it leaves the rank unchanged and
+lowers $H$ by one. Projecting the remaining list to the quotient by
+its span lowers the rank by one and preserves $H$. Every dependence
+in the projected list lifts to one using at most one more vector,
+so the threshold drops by at most one. Count bases omitting and
+containing the chosen vector, respectively, and apply Pascal's
+identity by induction on $m$.
+\end{proof}
+\newpage
+\section{Centering and a bordered determinant}
+
+Let $A$ be a symmetric integer matrix with zero diagonal and
+off-diagonal entries in $[0,L]$. Put $B=q I+A$,
+$P=I-\onesv\onesv^T/m$. Denote the compression of $B$ to
+$\onesv^\perp$ by $C$, in an orthonormal basis. We need both a
+lower and an upper estimate on products of its eigenvalues.
+
+\begin{lemma}\label{prod}
+Write $H=\dim\ker C$ and let $\mu_i$ be the $m-1$ eigenvalues
+of $C$, with multiplicity. Then
+\begin{equation}\label{products}
+     m\prod_{\mu_i\ne0}|\mu_i|\ge\binom{H+g-1}{g-1},
+   \qquad \sum_i\mu_i^2\le R^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Identify the kernel $K$ with its copy in $\onesv^\perp\subset\R^m$.
+A nonzero vector $x$ supported on $a<g$ indices has $x^TBx>0$.
+Indeed if $p$ and $n$ are the numbers of positive and negative
+entries, the negative cross term has magnitude at most
+\[
+  2L\sqrt{pn}\,|x_+|\,|x_-|
+           \le L\sqrt{pn}\,|x|^2\le La|x|^2/2<q|x|^2.
+\]
+Thus any dependence among the images of the coordinate vectors
+in $\R^m/K$ has support at least $g$.
+
+In the identity
+\[
+  \det\begin{pmatrix}0&\onesv^T\\\onesv&B-zI\end{pmatrix}
+                    =-m\det(C-zI)
+\]
+use a basis starting with $\onesv/\sqrt m$ in the lower block.
+The coefficient of $(-z)^H$ on the left is a sum over index
+sets $S$ of size $m-H$ of the corresponding bordered principal
+minors, each retaining the border. Each is an integer equal to
+$-|S|$ times the determinant of the compression of $B$ to
+$W_S=\{x\perp\onesv:\operatorname{supp}x\subseteq S\}$.
+
+Such a minor is nonzero precisely when the indices in $S$ form a
+basis in $\R^m/K$. Indeed dependence gives a kernel vector in
+$W_S$. Otherwise projection of $W_S$ onto the orthogonal complement
+of $K$ in $\onesv^\perp$ is an isomorphism by dimension, preserving
+the form. The nonzero determinants therefore all have the same
+sign. Apply Lemma~\ref{bases} to get the first bound of
+\eqref{products}.
+
+For the other bound put $a=\onesv^TA\onesv/m$. Keeping the first
+diagonal entry separate in the same orthonormal basis gives
+\[
+ \sum_i\mu_i^2\le\tr B^2-(q+a)^2
+ \le mq^2+mLa-(q+a)^2
+          =R^2-(a+q-mL/2)^2.
+\]
+\end{proof}
+\newpage
+\section{Proof of Theorem~\ref{main}}
+
+Choose $A_{ij}$ for $i\ne j$ to realize each minimum on the
+left of \eqref{mainineq}, breaking ties symmetrically. Write
+$D=(s_{ij})$ and let $X$ have the points as rows. The matrix
+\[
+              M=(T\onesv\onesv^T-D)/b
+\]
+has constant diagonal $T/b$. The left of \eqref{mainineq},
+divided by $b^2$, is
+\[
+             \|M-B+(q-T/b)I\|_F^2 .
+\]
+On compressing to $\onesv^\perp$ the error cannot increase, and
+$PMP=(2/b)PXX^TP$ has rank at most $d$. Thus the error above is
+at least the sum of the $m-1-d$ smallest values of
+$(\mu_i-(q-T/b))^2$. To see this directly, restrict the error to
+an $(m-1-d)$-dimensional subspace of the kernel of the compression
+of $M$. In an eigenbasis of $C$ the resulting sum has weights
+between zero and one with sum $m-1-d$.
+
+Suppose the retained indices include $h$ zeros of $\mu_i$ and $k$
+nonzero eigenvalues. The product of the absolute values of the
+discarded \emph{nonzero} eigenvalues is at most $(R^2/d)^{d/2}$.
+Indeed with $j$ such factors the arithmetic-geometric mean bound
+gives $(R^2/j)^{j/2}$, increasing up to $j=d$ since
+$R^2/d\ge (2m+m^2/4)/d>3$. The empty product also satisfies
+this bound. By Lemma~\ref{prod} the product over the $k$ retained
+nonzero eigenvalues is at least $\binom{h+g-1}{g-1}/U$, since
+$H\ge h$. For $k>0$ the arithmetic mean of their absolute values
+is therefore at least
+\[
+           \left(\binom{h+g-1}{g-1}\big/U\right)^{1/k}.
+\]
+Applying Jensen's inequality to $u\mapsto(u-\delta)_+^2$ and
+including the contribution $h\delta^2$ proves \eqref{mainineq}.
+\hfill$\square$
+
+\paragraph{Reason for centering.}
+Without the compression the matrix $M$ could have rank $d+2$.
+The border loses only one dimension in the count of small
+eigenvalues, removes the constant direction in the norm bound
+and costs just the factor $m$ in the product. This leaves an
+estimate depending only on the target values, size and dimension.
+There is no need to estimate the radius of a sphere containing
+the configuration.
+\newpage
+\section{Proof and verification of Theorem~\ref{intro}}
+
+Use the specialization following Theorem~\ref{main}. In all
+tests $2\le b\le4$. For each $m$ in the following table and
+each $0\le h\le m-17$, the bound $b^2 A(h,m-17-h)$ strictly
+exceeds the entry in the last column.
+\[
+\begin{array}{ccc}
+\toprule
+m& b&\text{comparison}\\
+\midrule
+87 &64/27 &m(m-1)(4/81)^2\\
+90 & 2.36 &m(m-1)(0.052)^2\\
+100 &[2.35,2.4]&m(m-1)(0.05)^2\\
+110 &2.4&m(m-1)(0.0548)^2\\
+64,\ldots,99 &[2.35,2.4]& 3(m-63)/5\\
+60,\ldots,89 &2.36&31(m-59)/50\\
+\bottomrule
+\end{array}
+\]
+
+Here are explicit instructions for verifying this finite arithmetic.
+Put $k=m-17-h$. For $k>0$ let $w$ be the largest multiple of
+$2^{-28}$ in $[0,2]$ satisfying
+\[
+  w^{2k} m^2\big(m(m+24)/64\big)^{16}\le\binom{h+5}5^2 .
+\]
+Compare $h(2b-4)^2+k(4-(2-w)b)_+^2$ to the entry, omitting the
+second term when $k=0$. On an interval it suffices to check its
+endpoints, the change in formula and the stationary point of
+the quadratic with both terms, when in range. This is
+\code{spread.py}. The smallest strict margin, before division
+by $m(m-1)$, exceeds $0.0017$. A second check in \code{cross.py}
+assumes an error at most the entry and contradicts the product
+bound directly using rational upper bounds on square roots.
+
+For the first line rescale squared distances by $80/81$. The
+two stated intervals map within $4/81$ of $4$ and $4+64/27$
+respectively. This proves the exclusion. Each mean square
+bound extends to larger sets by averaging over subsets of the
+tested size. At and above that size the corresponding affine
+inequality follows because
+$m(m-1)t^2-\alpha(m-m_0)$ has negative discriminant for
+$(t,\alpha,m_0)=(0.05,3/5,63)$ or $(0.052,31/50,59)$.
+Smaller sizes are in the table or trivial. Finally select each
+point independently with probability $w_i$ and take expectations.
+\hfill$\square$
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{FK} N. Frankl and A. Kupavskii, \emph{Nearly $k$-distance sets},
+\arx{1906.02574}.
+\bibitem{Nozaki} H. Nozaki, \emph{A generalization of Larman--Rogers--Seidel's
+theorem}, \arx{0912.2387}.
+\end{thebibliography}
+\end{document}

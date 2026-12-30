@@ -1,4 +1,4 @@
-# Testing the total weight around a packing site
+# Weighted kissing bounds in sixteen dimensions
 
 [Six-page mathematical reduction](../direction.pdf) · [Sharp projection theorem](../rank.md) · [Three-angle criterion](../directions.md)
 
@@ -8,18 +8,20 @@ The table gives strict upper bounds $N$ for this sum.
 
 | $h$ | $N$ | Data | First verification |
 |---:|---:|:---|:---|
+| $1/8$ | 7040 | [Input](eighth/certificate.json.xz) | [Passed](eighth/check.log) |
+| $3/20$ | 7045 | [Input](twentieths/certificate.json.xz) | [Passed](twentieths/check.log) |
 | $1/5$ | 7070 | [Input](fifth/certificate.json.xz) | [Passed](fifth/check.log) |
 
-First
-prove a directional inequality at all weights, then apply Proposition 4
-of the paper. These files check individual candidates for that test.
-A candidate is a proof only after **all four** sectors pass.
+Apply the directional inequality for all weights, then Proposition 4
+of the paper. All four sectors have passed for each row.
+This is a computer-assisted proof draft, pending outside review.
 
-For the first verification run `bash check.sh fifth 6`. This uses
+For the first verification of the last row run `bash check.sh fifth 6`. This uses
 a standard Python installation and a C++20 compiler with OpenMP and
 128-bit integers. The check log is from
 `DOUBLE=1 SANITIZE=1 bash check.sh fifth 6`, which also compares the
-second reader and uses the undefined behavior sanitizer.
+second reader and uses the undefined behavior sanitizer. Change
+`fifth` to `eighth` or `twentieths` for the other rows.
 
 ## Format
 

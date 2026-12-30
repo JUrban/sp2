@@ -9,6 +9,7 @@ squared distance $4+x$. Their directions can approach more closely
 than directions to exact contacts. The aim is to carry strong spherical
 bounds out to a useful value of $h$.
 
+* **[Total weight bounds](total/README.md)** for any packing site in dimension sixteen. At $h=1/8,3/20,1/5$ the sums are strictly below $7040,7045,7070$ respectively. All three use the following directional estimate.
 * **[Sharp directional allowance](rank.md)** through $h=4/15$ in dimension 16 and through $h=4/(d-1)$ in every dimension $d\ge8$. A [three-angle test](directions.md) applies it to the weighted kissing problem.
 * **[Increasing weights under projection](chain/boost.md)** gives
   $h=1/3$. The sum of weights at angle at most sixty degrees from

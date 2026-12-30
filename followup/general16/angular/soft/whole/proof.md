@@ -77,3 +77,28 @@ $$
  (\ell+14)T_{\ell+1}=(2\ell+14)zT_\ell-\ell q T_{\ell-1}.
 $$
 It converts to tensor Bernstein coefficients, rounds them up in units of $2^{-26}$ and checks for strict negativity by bisections. At each bisection take the levels of the midpoint de Casteljau triangle, rounding each average up. A signed 64-bit entry starts below $2^{60}$ in absolute value, and this bound is preserved. The sum or difference of two entries and the adjustment of one unit fit. Axis selection and debugging coordinates have no bearing on whether any box passes.
+[The independent check](other.py) evaluates the polynomials exactly on equally spaced grids, with degree 23 on the diagonal and individual degrees $(16,16,13)$ for the distinct term. The degrees follow immediately from the displayed formulas. The zonal evaluations use
+$$
+ q^{k/2}P_k(z/\sqrt q)
+  =\binom{k+13}k^{-1}\sum_{r=0}^{\lfloor k/2\rfloor}
+     \binom{k+6-r}6\binom{k-r}r(-q)^r(2z)^{k-2r}.
+$$
+For interpolation in degree $n$, replace the variable by $s/(1+s)$ and multiply the polynomial by $(1+s)^n$. The Lagrange basis function at node $k/n$ becomes
+$$\prod_{0\le j\le n,\ j\ne k}\frac{(n-j)s-j}{k-j}.$$
+Its coefficient of $s^i$ divided by $\binom ni$ is the $i$th Bernstein ordinate. The independent computation rounds up in units of $2^{-18}$ and $2^{-24}$ respectively. Bisection in degree $d$ uses integer matrices with row sums $2^d$, followed by division rounding up once per step. The largest initial absolute value times $2^d$ (using the largest individual degree) is checked to be below $2^{62}$. Absolute values never increase in bisection. This also suffices for the second-difference heuristic, as the degrees are at least two.
+
+## How much slack at this level?
+
+**No test of this form, in any degree, can give a bound as low as 8313.78083.** Restrict to $x=y=0$ and write $F(t)=1+\sum_{j\ge1}a_jP_j(t)$ with each $a_j\ge0$. Both weights and the modular contact value are one. Suppose $F$ is nonpositive on $[-1,1/2]$. It suffices to find nonnegative masses $b_i$ at points $t_i$ of this interval with
+$$
+ 1+\sum b_i>8313.78083,\qquad
+ 1+\sum b_i P_j(t_i)\ge0 \quad (j\ge1).
+$$
+Indeed $F(1)\ge F(1)+\sum b_i F(t_i)\ge1+\sum b_i$. The same argument applies to convergent infinite sums since $|P_j|\le1$.
+
+[Eleven masses](scale.py) from a rational linear system suffice. The support includes $1/2$ and ten points near five other angles. Impose equality at degrees 1 through 9 and 12 and 13, then check every degree below 24 directly. For $j\ge24$ let $U$ be the first coordinate of a uniform unit vector in dimension fifteen. We use
+$$
+ P_j(t)=\mathbb E(t+i\sqrt{1-t^2}\,U)^j,\qquad
+ |P_j(t)|\le \mathbb E(t^2+(1-t^2)U^2)^{12}.
+$$
+Indeed $(x_1+i x_2)^j$ is harmonic, and averaging over the stabilizer of the first axis yields the normalized zonal harmonic. For the last expectation use $\mathbb E U^{2r}=(1/2)_r/(15/2)_r$ with rising factorials, by the beta integral. The sum of the majorants times the masses is less than $4/5$. This comparison concerns the strength of the pair inequality. It gives no lower bound for any realizable star.

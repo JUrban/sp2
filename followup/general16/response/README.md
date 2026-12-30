@@ -36,6 +36,8 @@ The [motion theorem](../angular/soft/incidence/score/link/README.md)
 uses the same weights and gives the sharp result under an additional
 distance rule.
 
+**[Unweighted counts under the same test](near/README.md)**. The mean condition at 280 and density at least Barnes–Wall imply more than 2576 neighbors on average strictly below squared distance 4.1. Run `bash near/replay.sh 6` for the six additional certificates.
+
 **Obstacle.** The 280 inequality at one center is false. A configuration
 of 8417 balls achieves 298.27 at one site and over 304.37 if the
 triangle payments are split equally. A possible proof using nonnegative

@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Many projections on one contact sphere},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ODD CHORDS AND AFFINE DIMENSIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\mat}[1]{\mathsf{#1}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Many projections on one contact sphere}\\[4pt]
+{\large\color{leaf} Bounding the total number of odd squared chords}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+\begin{abstract}
+In dimension sixteen we study kissing configurations with seven
+as the only allowed odd squared chord among integers. We bound
+the number of such chords in terms of the binary rank of their
+adjacency matrix. The key is a bound on the sum of the dimensions
+of many mutually constrained affine spaces, with extra credit for
+the offsets of these spaces. At binary ranks six and eight this
+rules out the near-antipodal cap configurations with eight long
+neighbors everywhere in a star of size at least 4320.
+\end{abstract}
+
+\section{Results}
+
+Let $X\subset\R^{16}$ consist of $n$ vectors of length two, with
+\begin{equation}\label{angles}
+  |x-y|^2\in\{4,6,7,8,10,12,14,16\}\qquad(x,y\in X,\ x\ne y).
+\end{equation}
+These can be the displacements to balls touching one unit ball.
+Write $m$ for the number of ordered pairs at squared separation
+seven and $p$ for the number of points $x$ for which $-x\in X$.
+Put $r$ equal to the rank over $\F_2$ of the adjacency matrix of
+those odd chords.
+\begin{theorem}\label{main}
+For either row we have the indicated bound on $m$, with no
+condition on $p$. Under the condition in the last column, $n<4320$.
+\[
+\begin{array}{c|r|c}
+r & \text{upper bound on }m & \text{sufficient condition}\\ \hline
+6&235200 &p\le2712\\
+8&600000 &p\le218
+\end{array}
+\]
+\end{theorem}
+
+For example, if each $x$ has eight neighbors $y$ with
+$x\cdot y\le-3$ then $p=0$. Indeed a point with its opposite
+cannot have another such neighbor by separation from the opposite.
+Without any condition on $p$ one has the trade
+\begin{equation}\label{trade}
+ \tfrac43 n(n-4320)\ \le\ -720(n-p)+\tfrac{315}{64}m .
+\end{equation}
+This implies the last assertion of Theorem~\ref{main}. To verify
+\eqref{trade}, use $J(t)=t(t^2-1)(t^2-4)$ and sum $(t+3)J(t)$
+at $t=x\cdot y$ over all ordered pairs, allowing equality.
+By the spherical harmonic addition formula the sum is at least
+$\tfrac43 n^2$. The polynomial has constant zonal coefficient
+$4/3$ and all the others are nonnegative, by the recurrence
+in Section~\ref{sec:angles}. Its only nonzero values are
+$5040$ at $4$, $720$ at $-4$, and $315/64$ at $1/2$.
+\newpage
+\section{Assigning a dimension to each binary label}
+
+The binary rank $r$ is even since the adjacency matrix is
+alternating. Write $w=2^{r/2}$. Its entries are the pairings of
+labels in a symplectic space over $\F_2$ of cardinality $w^2$.
+Take the quotient by the radical and the images of the coordinate
+vectors. The labels span this space, so label zero accounts for
+the isolated points. All other occupied labels have neighbors.
+
+Let $B$ be the adjacency matrix, over the reals, on \emph{all}
+$w^2-1$ nonzero labels, joining labels pairing to one.
+It has degree $v=w^2/2$. Distinct labels are linearly independent
+in pairs, giving $w^2/4$ simultaneous neighbors. Thus
+\[
+  B^2=\tfrac{w^2}4(I+\ones\ones^\top),\qquad
+  B\succeq -\tfrac w2 I+\tfrac{w}{2(w-1)}\ones\ones^\top .
+\]
+For occupied $i$ let $X_i$ be its class, of size $k_i$,
+and $Y_i$ the union of neighboring classes, of size $b_i$.
+Write the affine span of $X_i$ as $o_i+V_i$ with $o_i\perp V_i$.
+Put $h_i=|o_i|^2$, $d_i=\dim V_i$ and $P_i$ the orthogonal
+projection onto $V_i$. Since every product between $X_i$ and
+$Y_i$ is $1/2$, we have
+\begin{equation}\label{rectangle}
+   y\in Y_i\quad\Longrightarrow\quad y\perp V_i,\qquad
+                 o_i\cdot y=1/2 .
+\end{equation}
+In particular $1/16\le h_i\le4$. On an edge $ij$ we have
+$V_i\perp V_j$, both offsets perpendicular to both spaces, and
+$o_i\cdot o_j=1/2$. Hence $d_i+d_j\le15$ and $4h_i h_j\ge1$.
+
+\begin{lemma}\label{sum}
+For any nonnegative $\eta_i$ on occupied labels set $g_i=\eta_i/h_i$.
+Then, extending by zeros to all nonzero labels,
+\[
+  \sum_i(d_i+2\eta_i-\eta_i^2)
+      \le16(w-1)+\frac{g^\top B g}{2w}.
+\]
+In particular $\sum_i d_i\le16(w-1)$.
+\end{lemma}
+\begin{proof}
+Use $S_i=P_i+g_i o_i o_i^\top$ on occupied labels and zero
+elsewhere. Its trace and squared Frobenius norm are $d_i+\eta_i$
+and $d_i+\eta_i^2$. On each edge $\Tr(S_i S_j)=g_i g_j/4$.
+Applying the bound on $B$ to each matrix entry gives
+\[
+ \frac{(\sum_i(d_i+\eta_i))^2}{16(w-1)}
+ \le \frac{\|\sum_i S_i\|_F^2}{w-1}
+ \le \sum_i(d_i+\eta_i^2)+\frac{g^\top B g}{2w} .
+\]
+Use $x^2/a\ge 2x-a$ on the left with $a=16(w-1)$.
+\end{proof}
+The trace proof uses only the dimension, adjacency spectrum and
+cross products. The arithmetic restriction \eqref{angles} enters
+again when we estimate the populations in the next sections.
+\newpage
+\section{Distributing the cost over the two ends of an edge}
+
+Use a list of profiles $(d,L,H,K,M)$ covering all possible
+occupied classes, with
+\[
+  \dim V_i=d,\quad 0<L\le h_i\le H,\quad
+                       k_i\le K,\quad b_i\le M .
+\]
+The profiles and the proof of coverage are in Sections 4 and 5.
+For each profile use the row of this table corresponding to $w$.
+\[
+ \begin{array}{c|c|rrrr}
+ &&\multicolumn{4}{c}{1000R\text{ by dimension}}\\
+ w&C &0&1\text{--}3&4\text{--}6&7\text{--}15\\\hline
+ 8&2100&100&70&0&0\\
+ 16&2500&100&30&16&4
+ \end{array}
+\]
+Put
+\[
+  a=\min(1,RKL),\qquad \lambda=\frac{a}{KL},
+        \qquad D=d+2a-a^2 .
+\]
+Choose $t$ in $[0,CD/K]$ and let $u=(CD/K-t)/M$. Subscripts on
+profile quantities indicate the choice for a label.
+\begin{lemma}\label{table}
+There are such choices $t$ for which
+\begin{equation}\label{price}
+ u_i+u_j+\frac{t_i}{v\min(K_j,M_i)}+\frac{t_j}{v\min(K_i,M_j)}
+                     \ge 2+\frac{C}{w}\lambda_i\lambda_j
+\end{equation}
+on every pair of profiles with $d_i+d_j\le15$ and
+$4H_i H_j\ge1$, including repetitions.
+\end{lemma}
+\begin{proof}
+Use the two lists of integers in \code{transfer.json}, in units of
+$10^{-5}$. For each $w$ the test in \code{check.py} checks the range
+of $t$ and \eqref{price} on $9902$ unordered pairs of profiles with
+repetition. The least excess is greater than $9/1000$ in each case.
+The calculation is rational. The second verification in
+\code{audit.py} covers all $19717$ ordered pairs for each $w$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main} given coverage]
+Set $\eta_i=a_i k_i/K_i$. Then $g_i\le\lambda_i k_i$ and
+$d_i+2\eta_i-\eta_i^2\ge D_i k_i/K_i$ by concavity.
+Multiply \eqref{price} by $k_i k_j$ and sum over unordered edges
+with occupied ends. The two $u$ terms sum to $\sum u_i k_i b_i$.
+The $t_i$ term costs at most $t_i k_i/v$ per edge incident to $i$
+and there are at most $v$ such edges. Thus
+\[
+ m+\frac{C}{2w}g^\top B g
+ \ \le\ \sum_i (u_i b_i+t_i)k_i
+ \ \le\ C\sum_i D_i k_i/K_i
+ \ \le\ 16(w-1)C+\frac{C}{2w}g^\top B g .
+\]
+Cancel the last term and substitute the two choices of $C$.
+\end{proof}
+\newpage
+\section{The profile list and its spherical bounds}\label{sec:angles}
+
+The list is given by \code{levels.py}. A class of dimension zero
+has one point and $h_i=4$. A class of positive dimension has
+$h_i\le3$ by the diameter of its sphere. In dimension one it has
+two points, with $h_i\in\{1/2,1,3/2,2,5/2,3\}$. In dimensions two
+through thirteen partition $[1/16,3]$ at the indicated hundredths
+in \code{cuts}, including an interior endpoint only in the interval
+on its left. Use the interval endpoints as $L,H$. For dimensions
+two and three special values have an extra profile $L=H$ as
+explained in Section 5. In dimensions fourteen and fifteen use
+the entire interval and $K=4320$, by \eqref{trade} within a class.
+
+For the remaining bounds use points of squared norm four in an
+affine space of dimension $e$ and squared distance $h$ from zero.
+With $t$ the original product between distinct points, their
+normalized product after projection about the foot is
+\[
+       z_t=(t-h)/(4-h).
+\]
+Drop $t<2h-4$. For $K$ in dimensions $5$ through $13$ use $e=d$,
+$h=h_i$ and $t\in\{-3,-2,-1,0,1,2\}$, since products within a
+class are integral and $h>0$ rules out opposites. For $M$, by
+\eqref{rectangle} use $e=15-d$ and $h=1/(4h_i)$, adding $1/2$ to
+the list of products. Use the whole closed range for this latter
+$h$ up to three. Larger heights allow at most one point. If
+$e\le1$ use $M=2$ directly.
+
+For $1/2\le h\le1$ a point has at most $(4-h)/(5h-2)$ neighbors
+with $t=-2$. Indeed these neighbors lie on a sphere of squared
+radius $b=12(1-h)/(4-h)$. For $l$ such points the sum of squared
+distances on ordered pairs is at least $4l(l-1)$ and at most
+$2l^2b$, giving the bound.
+
+For $e\ge2$ use zonal polynomials $Z_0=1$, $Z_1=z$ and
+\[
+   (j+e-2) Z_{j+1}=(2j+e-2)z Z_j-jZ_{j-1}.
+\]
+Each certificate leaf in \code{caps.json} gives
+$F=10^9+\sum_{j=1}^q c_j Z_j$ and a penalty $b_0$, all coefficients
+nonnegative integers. With $A$ the upper bound sought, it verifies
+\[
+ F(z_t)\le b_0\ones_{t=-2},\qquad
+             F(1)+b_0 L_0 <10^9(A+1) .
+\]
+Here $L_0$ is an integer upper bound from the preceding paragraph
+or zero with $b_0=0$ when unused. Summing and applying the addition
+formula gives at most $A$ points. The partition splits at changes
+of the product list and of $L_0$ before further bisections.
+For the entire argument interval $[\alpha,\beta]$ of each $Z_j$,
+multiply the difference in the first test by $(1+x)^q$ after
+substitution $z=(\alpha+\beta x)/(1+x)$ and check coefficients.
+There are 338 estimates on 1278 subintervals. The second check
+bisects the argument once more and uses ordinary powers first.
+\newpage
+\section{Small affine dimensions}
+
+For the bounds on $K$ take a class of affine dimension two, three
+or four. All squared distances among distinct points belong to
+$D=\{4,6,8,10,12,14\}$. The squared circumradius is $4-h_i$.
+The table gives upper bounds followed by restrictions when
+certain thresholds are reached.
+\[
+\begin{array}{c|c|l}
+ d & K & \text{necessary conditions on }h_i\text{ by size }k \\ \hline
+ 2&4 & k=4\ \Rightarrow\ h_i\in\{1/2,1,3/2,2\}\\
+ 3&8 & k\ge5\ \Rightarrow\ h_i\le2,\quad
+          k\ge7\ \Rightarrow\ h_i\in\{2/5,1/2,1\}\\
+   && k=8\ \Rightarrow\ h_i\in\{1/2,1\}\\
+ 4&13& k\ge10\ \Rightarrow\ h_i\le8/5,\quad
+             k\ge11\ \Rightarrow\ h_i\le1,\quad
+             k=13\ \Rightarrow\ h_i=2/5
+\end{array}
+\]
+
+Here are full enumeration instructions for \code{small.py}.
+Choose a triangle for dimension two and a tetrahedron for the
+other two cases, with affinely independent vertices. Translate the
+first vertex to zero. If $H$ is the Gram matrix of the remaining
+base vectors, put $c=\operatorname{diag}(H)/2$, $s=\det H$, $A=sH^{-1}$. Enumerate
+all assignments from $D$ up to vertex permutation with $H$ positive
+definite and $c^\top A c/s\le63/16$. This quantity is the squared
+circumradius of the base. The tests leave 46 triangles and
+1229 tetrahedra.
+
+For each additional point $z$, enumerate its squared distances
+to the base. These determine $b=|z|^2$ and the vector $v$ of its
+products with the nonzero base vertices. Compute
+\[
+  H_z=s b-v^\top A v,\qquad T_z=s b/2-c^\top A v.
+\]
+Then $H_z/s$ is the squared length off the span of the base,
+and $T_z/s$ is the product of that residual with the residual
+of the circumcenter. Discard $H_z<0$. For $H_z=0$ require $T_z=0$.
+In dimensions two and three only this last case is used.
+
+In dimension four, points with $H_z>0$ must have a common value
+$G=T_z^2/H_z$ since the residual space is one-dimensional. The
+squared circumradius is $(c^\top A c+G)/s$ and must be at most
+$63/16$. In each group include the points with $H_z=T_z=0$ as
+well. For $G>0$ the product of two residuals times $s$ is
+$T_z T_{z'}/G$. For $G=0$ include both signs of each nonzero
+residual, giving signed products $\pm\sqrt{H_z H_{z'}}$ in these
+units. A noninteger square root rules out the pair. Add the
+horizontal part $v^\top A v'$ and test that the resulting squared
+distance belongs to $D$.
+
+Count the base vertices plus the largest clique of mutually
+compatible extensions. Of 196972 fourth-coordinate groups, 167769
+have at most nine points even before pair tests. The largest
+count is thirteen, only at squared offset $2/5$. This proves the
+table and completes the proof of coverage.
+\newpage
+\section{Checks and scope}
+
+\paragraph{Second enumeration.}
+The alternative \code{sections.py} includes a shortest edge of
+the class in the base and constructs all other candidates from
+the inverse of the negative half squared-distance matrix $A$ of the
+base. To check this calculation, put $B=\operatorname{adj}(A)$,
+$R=-\det A$, $d=\ones^\top B\ones$ in this paragraph only. The
+quadratic form $A$ on vectors with sum zero is the Gram form of
+the centered base, strictly positive by affine independence.
+There is one negative eigenvalue. With circumcenter of the base as
+origin, write $V$ for the column of minus half squared distances
+of a candidate $z$ to the base.
+
+The Gram matrix of the centered base equals
+$A+(R/d)\ones\ones^\top$, with squared circumradius $R/d$ by
+the determinant formula for a rank-one perturbation. The
+circumcenter has barycentric column $B\ones/d$. Consequently,
+for $a=V^\top B\ones$,
+\[
+ |z|^2=(-2a-R)/d,\qquad
+       u=\frac{aB\ones-dBV}{Rd}
+\]
+gives the squared length and the sum-zero coefficients $u$ of the
+horizontal projection of $z$. Indeed $Au=V-(a/d)\ones$.
+Thus the squared residual is $|z|^2-u^\top V$ and its product
+with the residual of the full circumcenter is $-(a+R)/d$.
+These give the extension test of Section 5 with a different scale
+factor. The graph search only asks whether the proposed bound
+can be exceeded, pruning vertices of insufficient degree.
+The two enumerations have different base lists and search counts.
+
+\paragraph{Application to packings.}
+Take a packing at separation two. Suppose the squared distances
+above four lie in $[6,8],[10,12],[14,16],\ldots$ up to a switch
+$S\ge16$, and in $[4j,4j+2]$ beyond it. Allow $S$ itself, or
+no switch. At each center with more than 4320 contacts suppose
+\eqref{angles} holds and either $r\le4$ or the last column of
+Theorem~\ref{main} applies in its respective row. Then no such
+center exists by that theorem and the line graph bound
+of \cite{rect}. Thus the reversed Fourier bound \cite{rev} gives
+upper uniform number density at most $1/16$, or ball density at
+most $\pi^8/(16\cdot8!)$. This argument assumes the bands and
+the extra local tests. Nothing here proves that high density
+alone forces them.
+
+\paragraph{Reproduction.}
+Run \code{python -ISB} on each of \code{small.py},
+\code{check.py}, \code{sections.py}, \code{audit.py} from this
+directory with Python 3.10 or later. Compare the output with the
+corresponding \code{.log} files. For the first angular verification
+retain \code{../rectangles/profiles.py}. The numerical searches
+\code{find.py} and \code{prices.py} are unnecessary.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{rect} \emph{One odd chord length and a line graph},
+\code{../rectangles/rectangles.pdf}.
+\bibitem{rev} \emph{Reversed Fourier bound}, Sections 5--6,
+\code{../../reverse.pdf}.
+\end{thebibliography}
+\end{document}

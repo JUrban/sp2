@@ -2,6 +2,8 @@
 
 [Thirteen-page paper](bases.pdf) · [LaTeX](bases.tex) · [Research plan and development](plan.md)
 
+[Extension and recovery from moment data](design/README.md) improves the midpoint tolerance to $1/2000$ and gives a separate result without prescribed pairs.
+
 At minimum separation two in dimension sixteen the minimum sum of squared distances to the centroid of **288 centrally symmetric points** is 768. No radii are prescribed. The same conclusion holds when one can pair the points so that every midpoint is within $10^{-10}$ of the centroid. Equality forces all squared radii to be $8/3$ and the 144 lines to form nine orthonormal bases with all products between bases of magnitude $1/4$. Theorem 2 gives linear stability, including a local result with no symmetry requirements.
 
 [Cohn, de Laat and Leijenhorst](https://arxiv.org/abs/2403.16874) proved optimality, uniqueness and universal optimality of the Nordstrom–Robinson spherical code with the points constrained to a sphere. Our description by bases is self-contained. Their uniqueness gives uniqueness up to isometry. The minimum moment without any pairing or proximity assumption is open here, as is unrestricted density. These are research drafts awaiting review.

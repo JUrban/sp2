@@ -47,6 +47,9 @@ def check_zonal():
     assert yz[0] * 4320 == P(4) + P(-4) == 5760
     assert P(-4) == 96 and P(-3) == Q(23, 2)
     assert U(4) == sum(yz)
+    assert Q(91, 92) == Q(9, 8) - Q(25, 8 * 23) < Q(103, 104)
+    assert Q(25, 8) - Q(9, 8) == 2
+    assert min(expand([Q(r, 8) + s - Q(91, 92) * v for r, s, v in zip(h, h1, j, strict=True)])) > 0
 
 
 def upper(fn):

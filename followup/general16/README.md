@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Mean touching degree and shared neighbors](mean280/README.md)** · [Seven-page draft](mean280/mean280.pdf) · [Plan for December 30 to January 1](mean280/plan.md)
+
 **[December 30 report on dimension sixteen](DAY2.pdf)** · [Results and reproduction](DAY2.md) · [What density forces on neighbors and triangles](response/README.md)
 
 **[December 29 checkpoint](DAY1.pdf)** · [Details](DAY1.md) · **[One-page map of results and hypotheses](map.pdf)** · **[Research notebook](NOTEBOOK.md)** · **[Open questions and priorities](QUESTIONS.md)**

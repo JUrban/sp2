@@ -10,7 +10,7 @@ The proof places two sizes of disks on copies of the plane indexed by the edges 
 
 ## Independent review
 
-In the paper the key checks are the multiplicity table, the factor of two for unused partners in (2.1), the singleton angular margins and the passage from one connected component to a perfect code. The main inequality uses no external optimality result. Two supplementary Python checks need only the standard library, Python 3.10+ and assertions enabled.
+In the paper the key checks are the multiplicity table, the factor of two for unused partners in the angular balance, the singleton angular margins and the passage from one connected component to a perfect code. The main inequality uses no external optimality result. Two supplementary Python checks need only the standard library, Python 3.10+ and assertions enabled.
 
 ~~~sh
 python -ISB constants.py | diff -u constants.log -

@@ -1,0 +1,536 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Radial forces and the positive neighbor count at one occupied site},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ONE OCCUPIED SITE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ar}{\mathcal E}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\del}{\varepsilon}
+\newcommand{\xx}{\mathsf{x}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\skewpart}{\operatorname{skew}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\app}{\asymp}
+\newcommand{\oo}{\mathcal O}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Radial forces and the positive neighbor count\\[4pt]
+at one occupied site}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Let $X$ be Barnes--Wall, or any of the periodic even packings of the
+same density in dimension sixteen. At any marked site we decompose
+the first variation of the second moment of \emph{each shell separately}
+as a positive combination of first variations on contacts within the
+corresponding ball. For a strictly decreasing radial weight of exponential
+decay with specified derivative behavior, the force has a representation
+supported on all contacts, with coefficients comparable to the weight.
+
+We deduce a local maximum theorem for the weighted neighbor count at
+each occupied site. Entirely arbitrary vacancies are allowed.
+The displacement may grow without bound, subject to a uniform small
+change on the original contact vectors. The theorem applies throughout
+the positive range of the smoothed cardinal function, including the
+autocorrelation proposed for a sharp packing bound. Its application
+uses a short interval verification of radial monotonicity.
+\end{abstract}
+
+\section{Statements}
+
+The minimum distance is two. A \emph{reference} is any isometric copy
+of a periodic packing in $\R^{16}$ with number density $1/16$ and all
+squared distances even integers. The two families used below are
+from the classification in \cite[Section 3]{mod}. We do not assume
+any unrestricted packing bound or even a lattice packing bound.
+
+For $X$ a reference, let $\Ar$ be the set of unordered pairs at
+distance two. For a vector field $u$ on $X$ and an edge $pq$ put
+\[
+             a_{pq}(u)=(q-p)\cdot(u(q)-u(p)).
+\]
+This is half the first variation of squared length. We use $p,q,x$
+for points as well as their position vectors.
+\begin{theorem}\label{shell}
+Fix a site at the origin of $X$. For each $r>0$ the linear functional
+\begin{equation}\label{radial}
+          \sum_{\substack{x\in X\\|x|=r}}x\cdot u(x)
+\end{equation}
+is a nonnegative linear combination of $a_{pq}(u)$ on contacts
+inside the closed ball of radius $r$. In particular any first-order
+motion of that finite ball preserving or increasing contact lengths
+has nonnegative first variation of the sum of squared distances to
+its marked site on the shell.
+\end{theorem}
+
+We call $B:[0,\infty)\to(0,\infty)$ an admissible weight if
+$x\mapsto B(|x|)$ is $C^2$, and for some $\kappa>0$ and real $\mu$
+\begin{equation}\label{assume}
+ B(r)\app(1+r)^{-\mu}e^{-\kappa r},\qquad
+       -B'(r)\app B(r),\qquad |B''(r)|\le C B(r)\quad (r\ge2).
+\end{equation}
+Here $\app$ means comparison in both directions by positive constants.
+Use $B_x=B(|x|)$ and $B_{pq}=(B_p+B_q)/2$ on edges.
+
+\begin{theorem}\label{stress}
+For each admissible weight and reference marked at zero there exist
+numbers $\sigma_{pq}\app B_{pq}$ on \emph{all} contacts with
+\begin{equation}\label{stressid}
+ \sum_{0\ne x\in X}\frac{-B'(|x|)}{|x|}\,x\cdot u(x)
+      =\sum_{pq\in\Ar}\sigma_{pq}a_{pq}(u).
+\end{equation}
+The identity holds for all fields with at most polynomial growth.
+\end{theorem}
+
+\begin{theorem}\label{nonlinear}
+For any admissible $B$ there are $\eps,c>0$ uniform over the references
+and choices of a marked site, as follows. Suppose $Y:X\to\R^{16}$
+satisfies, in some common orthogonal alignment,
+\begin{equation}\label{small}
+       |Y(q)-Y(p)-(q-p)|\le\eps\qquad(pq\in\Ar).
+\end{equation}
+Keep any subset $S\subset X$ on which the placed sites are mutually at
+distance at least two. Mark any $o\in S$, using coordinates $o=0$ on $X$.
+Then
+\begin{align}
+ &\sum_{x\in X} B_x-\sum_{x\in S}B(|Y(x)-Y(o)|)\nonumber\\
+ &\hspace{12mm}\ge c\left(\sum_{x\in X\setminus S}B_x+
+       \sum_{\substack{pq\in\Ar\\p,q\in S}} B_{pq}
+                     (|Y(q)-Y(p)|^2-4)\right).\label{gain}
+\end{align}
+Equality of the two counts on the left requires retaining all sites
+and one common isometry.
+\end{theorem}
+
+This is an inequality at a single occupied site. There is no bound on
+the accumulated displacement. The assumption in \eqref{small} is on
+the whole labeled set, including nominal placements at vacancies,
+which need not satisfy separation. Independent uniformly small movements
+of an arbitrary subset are a special case, by leaving all omitted labels
+in place.
+
+\begin{cor}\label{positive}
+For $0<a\le a_*$ use the positive kernel $U_a$ of \cite{mean} and
+$B_a=U_a*U_a/16$. For each fixed $a$ both $U_a$ and $B_a$ satisfy
+Theorem~\ref{nonlinear}, with $\sum_X B_x=1$ in each case.
+In particular under its small-change assumption,
+\begin{equation}\label{target}
+                   \sum_{x\in S}B_a(|Y(x)-Y(o)|)\le1 .
+\end{equation}
+\end{cor}
+
+For an arbitrary two-separated packing $P$, inequality \eqref{target}
+at all its sites for even one fixed $a$ would give the sharp density
+bound. Indeed $B_a$ is an autocorrelation of a positive Schwartz
+function of mass sixteen. Integrate the square of the sum of the
+translates of $U_a$ for points of $P$ in a ball of radius $R$.
+By \eqref{target} the result is at most sixteen times the number of
+points. The integral of the sum inside that ball is sixteen times
+this count up to $O(R^{15})$ by rapid decay and separation. Apply
+Cauchy--Schwarz inside the ball. We have no proof of \eqref{target}
+away from the hypothesis of Theorem~\ref{nonlinear}.
+\section{Selecting lines of contacts}
+
+At each $x\in X$ we will select unoriented lines $x+\Z s$ of contacts,
+with $|s|=2$, and a positive coefficient $\lambda$ for each such line.
+Selection and coefficient will be identical along the whole line.
+The requirements at every site are
+\begin{equation}\label{resolution}
+                 x\cdot s\in2\Z,\qquad
+                 \sum_{\text{selected lines at }x}\lambda ss^T=I .
+\end{equation}
+All coefficients will lie between two fixed positive constants.
+We give the constructions because both the parity condition and
+consistency along a line are essential.
+
+\subsection{Binary references}
+By \cite[Section 3]{mod} the first family after centering at any
+site consists of all integer lifts modulo two of an even binary
+code of length sixteen, size 2048 and minimum Hamming distance four,
+together with all lifts of another such code translated by
+$(1/2,\ldots,1/2)$. The codes may differ. The description survives
+changing the chosen origin, since the code offsets only change the
+parities by even words.
+
+In either code each odd word has exactly one code neighbor at
+distance one, by disjointness and counting. Therefore for any codeword
+the sets of coordinates in which its distance-four neighbors differ
+are four-sets covering every triple exactly once. Indeed change
+three positions and use the unique correcting bit. There are $140$
+such four-sets and each position occurs $35$ times.
+The integer lifts in one of the two parts have contacts of two kinds,
+the axial steps $\pm2e_i$ and steps with arbitrary signs on any of
+the indicated four-sets. The latter steps join the two corresponding
+word classes.
+
+At integral $x$ select the axial lines with coefficient $1/4$.
+At half-integral $x$, on each incident four-set $I$ select those
+sign steps $s$ for which $x\cdot s$ is even. This is a fixed parity
+of signs on $I$, since changing one sign changes the product by
+an odd integer. The eight signed choices form four orthogonal
+lines. Thus their unoriented outer products sum to four times the
+orthogonal projection on $I$. Use $\lambda=1/(4\cdot35)$.
+The four-set remains available along the entire line, since its
+two word classes alternate. The parity condition on its signs
+is unchanged along this line. These choices give \eqref{resolution}.
+
+\subsection{Product references}
+Let $E=E_8=D_8\cup((1/2,\ldots,1/2)+D_8)$, where $D_8$ is the
+even-sum integer lattice. In the second family $X\subset E\oplus E$.
+We recall two facts from \cite[Section 3]{mod} and \cite[Sections
+3--5]{layers}. In either factor, keeping the other coordinate fixed
+gives a translate of $H=\sqrt2\,U E$ for an orthogonal $U$, with
+$2E\subset H\subset E$. At each vacant grid point the neighbors
+at distance $\sqrt2$ in either factor are sixteen occupied points,
+in an orthogonal frame with both signs. The slice description also
+follows directly by reducing modulo $2E$. In a row there are no
+root neighbors among its occupied elements. The nonzero differences
+are singular for $z\mapsto |z|^2/2\bmod 2$, since the nonsingular
+classes are exactly the opposite root pairs. The row thus lies in
+a translate of a totally singular four-space, with at most sixteen
+elements. The common density forces every row and column to have
+sixteen. The lift of such a flat is a translate of $\sqrt2\,UE$,
+as proved in \cite{layers}.
+
+Fix a slice and let $y\in E$ be its varying coordinate. Select all
+steps $s=\sqrt2\,U r$ in the slice with $r$ a root of $E$ and
+$y\cdot s$ even. The choice is constant in the slice because $H$
+has even pairings. In fact $E\subset H^*$ and
+$y=Uz/\sqrt2$ for some $z\in E$ with $|z|^2$ divisible by four.
+If $z\in2E$ all $240$ roots qualify. Otherwise by a lattice isometry
+of $E$ one can take $z\equiv 2e_1\bmod 2E$. In that frame the
+selected roots are the $112$ signed two-coordinate roots of $D_8$.
+The omitted roots are the $128$ half-signs of even minus parity.
+For clarity, the reduction uses transitivity on nonzero singular
+classes. Two such classes paired to one are interchanged by reflection
+in a root representing their sum. For distinct classes paired to zero,
+choose a class paired to one with each by nondegeneracy and make it
+singular, if needed, by adding the first class. Two reflections suffice.
+
+In either case the unoriented step outer products sum to a scalar
+multiple of the slice projection by signs and permutations. With
+$m=240$ or $112$ signed steps its trace is $2m$ and the scalar
+is $m/4$. Use $\lambda=4/m$. Taking both factors supplies
+\eqref{resolution}.
+
+\subsection{The chain calculation}
+\begin{proof}[Proof of Theorem~\ref{shell}]
+Insert \eqref{resolution} into \eqref{radial}, and work one line
+at a time. Reflection on this line about the point closest to the
+origin sends $x$ to $x'=x-(x\cdot s)s/2$. This is a site of the
+same line by parity. Points with $x\cdot s=0$ contribute zero.
+For an endpoint with $x\cdot s>0$ the two terms together are
+\begin{equation}\label{chain}
+ \lambda(x\cdot s)s\cdot(u(x)-u(x'))
+     =\lambda(x\cdot s)\sum_{j=0}^{x\cdot s/2-1}
+                           a_{x'+js,\,x'+(j+1)s}(u).
+\end{equation}
+All these edges lie in the closed ball. The marked center may move
+as well, since subtracting its velocity leaves the openings unchanged.
+Equivalently each shell sums to zero, also immediate from the line
+pairing or inversion symmetry.
+\end{proof}
+\section{Positive force on the unselected contacts}
+
+Call the edges on the chosen lines selected edges. We need a local
+lifting of positivity from those edges to all contacts. There will be
+two stages of additional edges, first within the two binary parts or
+within slices, then between the parts or between different coordinates
+of both factors.
+
+\begin{lemma}\label{other}
+For each additional edge there is an identity
+\begin{equation}\label{localid}
+                 \sum_{e\in J} a_e=\sum_{e\in K}c_e a_e,\qquad c_e>0 ,
+\end{equation}
+where $J$ consists of edges at its stage, includes the given edge
+and $K$ uses only earlier edges. The sets are uniformly bounded
+in size and distance to the chosen edge, with bounded coefficients.
+\end{lemma}
+\begin{proof}
+At a site $p$, consider neighbors $p+s$ and a graph on the $s$ using
+only earlier contacts between these neighbors. If for a positive
+constant $d$,
+$\sum_{t\sim s}(s-t)=d s$ at each vertex and $\sum_s s=0$, then
+\begin{equation}\label{transfer}
+ \sum_{\{s,t\}} a_{p+s,p+t}=d\sum_s a_{p,p+s}.
+\end{equation}
+This follows by collecting the coefficients of each velocity.
+
+In the integer part of a binary reference use all sign vectors on
+one available four-set, giving a four-cube with axial edges and $d=2$.
+In the half-integral part, on any available four-set the selected
+eight signed steps are an orthogonal frame of length two. The other
+sixteen steps in that four-space consist of the original eight
+signed axes and the remaining eight sign steps. In coordinates of
+the selected frame the sixteen become a four-cube with all entries
+$\pm1$. Indeed the scalar products with selected steps are $\pm2$.
+The cube edges are selected contacts between its vertices, since
+the four-set remains available and the product parity of each
+selected step is unchanged on adding any step in this four-space.
+All axial contacts are treated by taking any available four-set
+containing their axis.
+
+For the second stage at a site take all $2048$ half-sign steps to
+the other binary part. Their sign patterns are the other code with
+fixed sign changes, so their sum is zero. For instance complement
+symmetry follows since the adjacency operator of the binary cube
+sends the code indicator to the odd-word indicator. The character
+of weight $j$ has eigenvalue $16-2j$, giving Fourier support only
+in weights $0,8,16$. Each sign pattern has $140$ neighbors differing
+in four positions, and each position flips $35$ times.
+Thus \eqref{transfer} applies with $d=70$.
+
+In the product case, in a slice with omitted half-roots use all $128$
+of them, joining pairs of signs that differ in two positions.
+The differences are selected contacts and $d=14$. For the second
+stage write all mixed steps as $(\alpha,\beta)$ with roots of the
+two factors. For each fixed $\beta$ the sixteen possible $\alpha$
+are an orthogonal frame with both signs by the vacancy condition
+at $p+(0,\beta)$. Join the nonopposite pairs in that frame. These
+are slice contacts, and summing their outgoing vectors at a vertex
+gives $(14\alpha,0)$. Add the graph with $\alpha$ fixed instead.
+This gives \eqref{transfer} for the full mixed set, with $d=14$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{stress}]
+Weight \eqref{chain} by $-B'(r)/r$ and sum over radii.
+The sums are absolutely convergent for fields of polynomial growth.
+For a fixed selected edge let $h$ be the distance from the origin
+to its line. Let $t_0\ge1$ be the larger absolute longitudinal
+coordinate of its endpoints measured from the nearest point of the
+line to the origin. By parity the coordinates form an arithmetic
+progression of integers of step two, symmetric about zero.
+The edge lies in the chains for $t_j=t_0+2j$, $j\ge0$. With
+$r_j=\sqrt{h^2+t_j^2}$, its coefficient is
+\[
+           2\lambda\sum_{j\ge0}\frac{t_j}{r_j}(-B'(r_j)).
+\]
+Here $r_0\ge2$ by separation from the marked site, and
+\[
+        r_{j+1}-r_j=\frac{4(t_j+1)}{r_{j+1}+r_j}
+                 \app\frac{t_j}{r_j},\qquad 0<r_{j+1}-r_j\le2.
+\]
+By \eqref{assume}, replacing each term up to constant factors by the
+integral of $-B'$ on that interval gives a total comparable to $B(r_0)$,
+hence to the weight on the edge.
+
+Apply \eqref{localid} simultaneously for each first-stage edge,
+adding to the left-hand combination of openings on $J$ a coefficient
+$\delta B_{pq}$ for the identity chosen for $pq$, and subtracting the
+corresponding combination on $K$ to keep the total functional unchanged.
+Each edge is affected only a bounded number of times, and the weights
+on all edges in each identity are comparable by \eqref{assume}. Thus
+a fixed small $\delta>0$ preserves at least half the lower bound on
+the selected edges and gives comparable positive coefficients on all
+first-stage edges. Repeat with a possibly smaller coefficient for the
+second stage. This proves \eqref{stressid}.
+\end{proof}
+
+In particular the first variation of an admissible neighbor count is
+strictly negative on any contact-expanding velocity field of polynomial
+growth except infinitesimal isometries. Here we use infinitesimal
+rigidity of all references, \cite[Section 4]{mod}. We next give the
+quantitative version required for finite motions.
+\section{Control with an exponential weight}
+
+We use the following rigidity input from \cite[Section 4]{mod}.
+If all $a_e(u)=0$ on $X$, then $u(x)=Ax+b$ with $A$ skew-symmetric.
+There is no growth hypothesis in this statement. In particular the
+contact graph is connected, since a translation on a single component
+would otherwise yield a bounded nonconstant such field. We spell out
+how to pass from this input to local estimates, and then to a global
+one in an exponential weight. Write $\Delta_{pq}u=u(q)-u(p)$.
+
+\begin{lemma}\label{weighted}
+For a field $u$ on $X$ suppose $u(0)=0$ and $\skewpart L_0(u)=0$,
+where $L_x$ is a fixed local linear fit, exact on affine fields, defined
+below. For any fixed $K>0$, if
+$\sup_{\Ar}|\Delta_{pq}u|$ is sufficiently small, then
+\begin{equation}\label{weightedest}
+ \sum_x B_x |u(x)|^2 e^{K|u(x)|}
+       +\sum_{pq\in\Ar} B_{pq}|\Delta_{pq}u|^2
+       \le C\sum_{pq\in\Ar} B_{pq}|a_{pq}(u)|^2 .
+\end{equation}
+The constants and smallness threshold can be uniform in the marked
+reference.
+\end{lemma}
+\begin{proof}
+Fix a periodic set of finite stencils on the reference. For example
+choose sixteen independent periods $v_i$ and put
+$L_x(u)v_i=u(x+v_i)-u(x)$.
+Write $A_x(u)=\skewpart L_x(u)$.
+
+Any fixed scalar linear functional of finitely many velocities that
+annihilates all infinitesimal isometries is a finite linear combination
+of the rows $a_e$. Otherwise a linear functional on the space of
+finitely supported rows would vanish on the latter and separate the
+given functional, by extension of a basis. Such a linear functional
+on rows is precisely an arbitrary velocity field, contradicting
+rigidity. Apply this to each entry of
+\[
+  A_y-A_x,\qquad
+  \Delta_{xy}u-A_x(y-x)
+\]
+for all pairs $x,y$ within any fixed distance $D$. There are finitely
+many choices modulo periods, so each absolute value is bounded by
+$C\sum |a_e|$ on edges within a fixed neighborhood of $x$.
+This also gives uniformity since up to isometry and choice of a
+marked site the list is finite.
+
+For a fixed $R_0>0$ denote the set of contacts with at least one endpoint
+within $R_0$ of $[0,x]$ by $J_x$. In expressions using $\dist(x,e)$
+use the nearer endpoint. Taking $R_0$ sufficiently large, we have
+\begin{align}
+ |\Delta_{xy}u|&\le C\sum_{e\in J_x}|a_e(u)|\qquad (xy\in\Ar),
+                 \label{pipe1}\\
+ |u(x)|&\le C\sum_{e\in J_x}|\Delta_e u| .\label{pipe2}
+\end{align}
+Indeed follow a chain of sites from zero to $x$ within a bounded
+distance of the segment, choosing a nearest site to each unit sample
+point along it. The covering radius is bounded by periodicity. The
+jumps are bounded so one can fix $D$ throughout. Each fixed-radius
+neighborhood is used boundedly often, since its samples are within
+a bounded interval on the segment. Telescope the differences of
+$A$ from $A_0=0$ to prove \eqref{pipe1}. For \eqref{pipe2} replace
+each jump by a bounded contact path using connectivity and periodicity.
+
+If $e\in J_x$, then $|x|-|p|\ge\dist(x,e)-O(1)$ for either endpoint
+$p$ by the segment condition. Hence for some $\alpha>0$,
+\begin{equation}\label{ratio}
+                    (B_x/B_e)^{1/2}\le C e^{-2\alpha\dist(x,e)} .
+\end{equation}
+For any nonnegative edge data $g_e$ this gives
+\begin{equation}\label{schur}
+ \sum_x B_x\left(\sum_{e\in J_x}g_e e^{\alpha\dist(x,e)}\right)^2
+                  \le C\sum_e B_e g_e^2 .
+\end{equation}
+To see this, the remaining matrix with entries bounded by
+$C e^{-\alpha\dist(x,e)}$ has bounded row and column sums by separation
+and bounded degree. Apply Cauchy--Schwarz to each row and then sum.
+Equation \eqref{pipe1} and bounded degree now control the second
+term of \eqref{weightedest}.
+
+Finally, put $g_e=|\Delta_e u|\le\eta$, and let $C_0$ be the constant
+in \eqref{pipe2}. In the sum on $J_x$ take the edges in order of
+increasing distance to $x$. Up to any distance $s$ their number is
+at most $C_1(1+s)$ by the fixed thickness about the segment. Thus
+\[
+ |u(x)|e^{K|u(x)|/2}
+ \le K^{-1}\left(\exp(KC_0\textstyle\sum_{e\in J_x}g_e)-1\right)
+ \le C\sum_{e\in J_x} g_e e^{\alpha\dist(x,e)}.
+\]
+The first inequality uses $2\sinh(t/2)\ge t$ for $t\ge0$. The
+second telescopes successive exponentials of the partial sums and
+uses $KC_0C_1\eta\le\alpha$. Apply \eqref{schur} again to finish.
+\end{proof}
+
+\section{Proof of the nonlinear comparison}
+\begin{proof}[Proof of Theorem~\ref{nonlinear}]
+Translate so that $Y(0)=0$. With the alignment in \eqref{small},
+$L_0(Y)$ differs from $I$ by $O(\eps)$ by the bounded paths to the
+period translates in the stencil. Align once more by the inverse of
+its orthogonal polar factor, so $L_0(Y)$ becomes symmetric.
+This changes each contact vector by $O(\eps)$. Put $u(x)=Y(x)-x$ in
+these coordinates. Lemma~\ref{weighted} applies when $\eps$ is small.
+All sums converge in view of the linear bound
+$|u(x)|\le C\eps(1+|x|)$ from \eqref{pipe2}.
+
+Define the nonnegative quantities
+\[
+        W=\sum_{e\in\Ar}B_e |a_e(u)|,\quad
+        V=\sum_{x\notin S} B_x,\quad
+        N=\sum_{e\in\Ar}B_e(-a_e(u))_+ .
+\]
+By \eqref{weightedest}, for any fixed $K$ with $\eps$ small enough,
+\begin{equation}\label{quadratic}
+ \sum_x B_x |u(x)|^2 e^{K|u(x)|}+
+ \sum_{e\in\Ar} B_e |\Delta_e u|^2\le C\eps W ,
+\end{equation}
+since $|a_e(u)|\le C\eps$. On retained edges,
+$2a_e(u)\ge-|\Delta_e u|^2$ by separation. On other edges use
+$|a_e(u)|\le C\eps$, bounded degree and comparable weights on
+adjacent sites. This proves
+\begin{equation}\label{negative}
+                         N\le C\eps(W+V).
+\end{equation}
+Consequently \eqref{stressid} bounds the linear term in the loss
+from below by $c_1 W-CN$ for some $c_1>0$.
+
+For $x\ne0$ denote that linear term at $x$ by
+$\ell_x=(-B'(|x|)/|x|)\,x\cdot u(x)$, and put $\ell_0=0$.
+There are constants $C,K$ depending only on the weight with
+\[
+ B_x-B(|x+u(x)|)\ge \ell_x-C B_x |u(x)|^2 e^{K|u(x)|}.
+\]
+Indeed, by \eqref{assume} the Hessian on the segment has norm bounded
+by $C B_x e^{K|u(x)|}$, increasing the constant on the compact core.
+At each omitted point use instead
+$B_x\ge B_x/2+\ell_x-C B_x |u(x)|^2$ by the elementary quadratic
+inequality, since $|\ell_x|\le C B_x|u(x)|$. Summing gives
+\[
+ \sum_X B_x-\sum_{x\in S}B(|Y(x)|)
+        \ge V/2+c_1 W-C\eps(W+V).
+\]
+Choose $\eps$ small enough. The weighted squared-length changes
+on retained edges are bounded by $2W+C\eps W$ by \eqref{quadratic}.
+This proves \eqref{gain}. If the counts tie we have $V=W=0$ and
+\eqref{quadratic} forces $u=0$ in the aligned coordinates.
+\end{proof}

@@ -13,6 +13,10 @@ def simple(data):
     assert attr == [534, 11, 13, 37, 10**16] and all(k <= 2 and j == 0 for _, _, k, j, _ in r)
     T = [w * Q(4, 3) - 1 for w in [x, y, u]]
     M = [cheb((3 * w + 1) * Q(1, 2), d) for w in T]
+    # Keep these coefficient functions on the shortened products.
+    # Projection and the zonal polynomial use the actual unit vectors.
+    if sys.argv[-1] == "extended":
+        T = [w * Q(2_000_001, 2_000_000) for w in T]
     ans = 0
     for i, t in enumerate(T):
         a, b1 = T[i - 2], T[i - 1]

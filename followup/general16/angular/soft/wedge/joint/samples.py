@@ -112,24 +112,28 @@ def model(filename):
         X, Y = U(u), U(z)
         return [dot(X, [dot(row, Y) for row in M]) for M in F]
 
+    dilation = Q(2_000_001, 2_000_000) if pure and sys.argv[-1] == "extended" else Q(1)
+
     @cache
     def D(t):
-        return sum(a * (1 - t * t) ** i for i, a in enumerate(co(t, t)))
+        return sum(a * (1 - (dilation * t) ** 2) ** i for i, a in enumerate(co(t, t)))
 
     @cache
     def correction(t):
         if pure:
-            return (D(t) + sum(v)) / (N - 1) + dot(v, zonal(t, 15, l)[1:])
+            return (D(t) + sum(v)) / (N - 1) + dot(v, zonal(dilation * t, 15, l)[1:])
         x = min(t, c)
         y = (t - x) / (cap - c)
         return -dot(v, cosine((3 * x + 1) / 2, f) + [y**j for j in range(1, 5)])
 
     @cache
     def triple(t, u, z):
-        gram = (1 - u * u) * (1 - z * z) - (t - u * z) ** 2
+        T, U, Z = dilation * t, dilation * u, dilation * z
+        gram = (1 - U * U) * (1 - Z * Z) - (T - U * Z) ** 2
         ans = 0
         for a, b, e in [(t, u, z), (u, z, t), (z, t, u)]:
-            ans += dot(co(b, e), zonal(a - b * e, 14, d, (1 - b * b) * (1 - e * e)))
+            X, Y, W = dilation * a, dilation * b, dilation * e
+            ans += dot(co(b, e), zonal(X - Y * W, 14, d, (1 - Y * Y) * (1 - W * W)))
         if pure:
             ans *= Q(N - 2, N - 1)
         return ans + sum(map(correction, (t, u, z))), gram

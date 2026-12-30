@@ -76,3 +76,23 @@ for interval widths $\Delta u,\Delta v$. These are exactly the terms called `alp
 ## Size bounds
 
 The dyadic subdivision grid has denominator $U=2^{30}$. The cut at depth 86 allows at most 29 bisections on any axis, so all box midpoints in use are exact. With $m\le128$ and $|i|\le m$ the two tent arguments in units of $3U$ have absolute values below $2^{41}$. By the input bounds the upward scaled price is at most $2^{45}$, since $g\le2\cdot10^{15}$ and the main scale is at most $2^{56}$. Thus $\alpha\le 2^{56}$ and $|\beta|\le2^{55}$. With $|m_0|\le3$ and $0\le Z\le3$, the largest products and summed numerators in the charge calculation are below $2^{124}$ before division, including the offset for rounding. After division each price contributes less than $2^{63}$ per coordinate endpoint, with at most $3\cdot120$ contributions. Subsequent interpolation is also in signed 128-bit arithmetic. Each interpolated value is explicitly checked to have magnitude at most $2^{60}$ before conversion. Including the base this gives at most $2^{62}$ in the final array. The Gram array still has magnitude at most $2^{60}$, so all multiplier comparisons fit signed 128 bits.
+## Explicit stability and the dependence on distance
+
+The same price and matrix data also prove that **534 vectors are impossible for maximum product $c'=666667/2000000$**. For this variant take $\tau=2000001/2000000$. In the preceding proof put $x,y,z$ equal to the three products of the unit vectors divided by $\tau$. The actual products are $\tau x,\tau y,\tau z$. Evaluate the projected factor in $A$, the powers of $1-t^2$ in $D$, the zonal polynomial $B$ and the Gram determinant with the actual products. The coefficient vectors $U_k$ still use $x,y,z$ as arguments. Indeed the Gram proof works with arbitrary real vector functions of the product. The shortened products lie in $[-1,1/3]$.
+
+The projection rules and all price functions keep the shortened arguments. Apply the Cauchy proof to the original vectors divided by $\sqrt\tau$. In the estimate on the norm of the sum one can use the same diagonal upper bound 1. In the projections the correct thresholds are now
+$$
+ \tfrac32(1/\tau+x),\qquad \tfrac32(1/\tau-x).
+$$
+They can only increase when replaced by $L,H$ as in the table. This decreases each charge and increases each allowance. All other steps of the proof apply. The actual-product Gram determinant is required to be nonnegative and all sign tests are run afresh. Run `bash verify-unit.sh extended` for the two expansions and subdivisions.
+
+**Geometric consequence.** For any fixed pair $p,q$, put $D=|p-q|^2/4-1$. There are at most 533 further centers with $v_r=(|p-r|^2+|q-r|^2-8)/2\le V$ whenever $V\ge0$ satisfies
+$$
+ V+\frac{1+c'}{4(1-c')}\frac{V^2}{1+D}
+ \le D+\frac{1}{1333333}.
+$$
+For example $V=.732D+.0000007$ works for all $D\ge0$ by $(aD+b)^2/(1+D)\le a^2D+b^2$. At squared distance six one can take $V=.436$.
+
+In the coordinates of the [mixed estimate](discount.md), use a common upper bound $Q=(3+V-D)/4$ on the total squared radius and $A=V/(4\sqrt{1+D})$ on the absolute axial coordinate. If $Q<0$ there is nothing to prove. If $Q\le1/2$ then the points have pairwise nonpositive products at the midpoint. With two or more points all vectors are nonzero. Normalize them and use the Gram matrix $G$. Then $\operatorname{tr}G^2\le 2n$ since $x^2\le-x$ for nonpositive products and the sum of all products is nonnegative. Hence $n\le2\operatorname{rank}G\le32$.
+
+For $Q>1/2$ our inequality is exactly $2(1-c')Q+2(1+c')A^2\le1$. In particular $A^2<Q$ and $Q+3A^2<1$. For the latter bound maximize on the line of equality, checking both endpoints at $Q=1/2$ and $Q=1/(2(1-c'))$. Now the convexity argument from the mixed estimate at cosine $c'$ bounds the squared separation when the projected cosine is at least $c'$. At either zero projected radius the bound is strictly below one, and with both radii maximal the bound is $2Q+2A^2-2c'(Q-A^2)\le1$. Thus if at least two points contribute the projected vectors have nonzero length and normalized products at most $c'$, proving the result.

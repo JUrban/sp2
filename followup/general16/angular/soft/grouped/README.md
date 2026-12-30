@@ -33,3 +33,5 @@ For the comparison with the modular function use python-flint and the following 
 python3 -B score.py | diff -u score.log -
 python3 -B score.py theta | diff -u score2.log -
 ~~~
+
+[Effect on the sampled unrestricted problem](diagnostic/README.md). The measured gains are small.

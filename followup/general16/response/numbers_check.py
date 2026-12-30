@@ -51,7 +51,7 @@ def main():
         gap = b * factor - c
         slack = p * (K - m * H) - shift * H - gap
         slope = p * (dK - m * dH) - shift * dH + 8 * b * factor
-        assert p > 0 and slack > 0
+        assert p > 0 and slack > 0 and slope > 0
         if path.parent.name == "data":
             assert shift == 0 and b > 0
             den = Q(256, factorial(8)) * c / b

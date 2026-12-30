@@ -1,0 +1,628 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={What density forces on the first ring of neighbors},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}DENSITY AND COMMON NEIGHBORS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathsf H}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\XX}{\mathsf X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\db}{\Delta_{\rm BW}}
+\newcommand{\sss}{\sigma}
+\begin{document}
+{\sffamily\color{leaf}\small SPHERE PACKING\quad / \quad NECESSARY CONDITIONS}
+\medskip
+
+{\sffamily\bfseries\color{ink}\LARGE What density forces on the first ring of neighbors\par}
+\medskip
+{\large A two-sided test with weighted triangles in dimension sixteen\par}
+\bigskip
+
+How much of the local configuration of Barnes--Wall must be present
+in any packing reaching its density? We prove lower bounds on two
+weighted counts. The triangle bound reaches $97.52\%$ of the value at
+Barnes--Wall. Neither bound requires an assumption on the distance set.
+We also give a conditional upper bound and a counterexample to two
+possible local proofs of its hypothesis.
+
+\section{Counts and principal results}
+Consider unit balls in $\R^{16}$ with disjoint interiors. For squared
+distance $4\le d\le 6$ put $x=(d-4)/2$ and set
+\begin{equation}\label{weights}
+ p=(1-x)^4,\qquad q=(1-x)(1-1.06x+0.64x^2-0.36x^3).
+\end{equation}
+All terminating decimals denote rationals. A subscript $ij$ means
+evaluation at $d=d_{ij}=|i-j|^2$. Both weights are zero above six and on
+the diagonal. Both are in $[0,1]$ as the second factor in $q$ decreases
+from one to $0.22$. For a ball with $N>0$ centers define
+\begin{equation}\label{counts}
+ \HH=\frac1N\sum_{i,j}p_{ij},\quad
+ Q_{ij}=\sum_k q_{ik}q_{jk},\quad
+ \TT=\frac1N\sum_{i,j}p_{ij}Q_{ij},\quad
+ E_M=\TT-M\HH .
+\end{equation}
+Only $i$ is restricted to the ball. Sums are ordered. Use
+$\mu=\TT/\HH$ when $\HH>0$. Thus $\mu$ is the average weight of
+common neighbors per pair, with the pairs themselves weighted by
+$p$. On Barnes--Wall, $\HH=4320$, $\mu=280$ and $\TT=1\,209\,600$.
+
+Write $\db=\pi^8/(16\cdot8!)$. Use balls of radii tending to infinity
+whose packing densities tend to $r\db>0$. Their centers may vary.
+Take any joint limit of $(\HH,\TT)$, retaining the notation
+\eqref{counts}. Such limits exist along subsequences by separation.
+For periodic packings one can use the means over a period directly.
+
+\begin{theorem}\label{main}
+If $r\ge1$, every such limit satisfies
+\begin{align*}
+ \HH &> 4064.11 + 5497.85(r-1),\\
+ \TT &> 1\,179\,642.5 + 3\,138\,305(r-1),\\
+ \TT &> 275.191\,\HH + 0.207 .
+\end{align*}
+In particular $\mu>275.191$. These conclusions allow nonperiodic
+packings with continuously varying short distances.
+\end{theorem}
+\newpage
+
+\begin{theorem}\label{conditional}
+If $E_{280}\le0$ then
+\[
+  \Delta=r\db<0.0148838999563,\qquad r<1.011949 .
+\]
+If also $r\ge1$, then
+\[
+ 4261.84+6990(r-1)<\HH<4349.061 .
+\]
+With $E_{276}\le0$ and $r\ge1$, one has $4280.61<\HH<4297.77$.
+\end{theorem}
+
+It suffices for an upper density conclusion that \emph{one} joint
+limit along balls attaining the upper density satisfy the hypothesis.
+This includes the case where the total excess is at most an error
+of surface order in all balls. The upper bounds on $\HH$ alone under
+the indicated excess conditions hold also for any finite nonempty
+packing using all its points.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$M$ & Upper bound on $\Delta$ if $E_M\le0$ & Upper bound on $r$\\
+\midrule
+240     & 0.013393426945 & 0.910611725\\
+270     & 0.014517263335 & 0.987020742\\
+275     & 0.014701165415 & 0.999524143\\
+275.191 & 0.014708162626 & 0.999999880\\
+276     & 0.014737768645 & 1.002012777\\
+280     & 0.014883899957 & 1.011948164\\
+320     & 0.016313956841 & 1.109176945\\
+400     & 0.019010246364 & 1.292496185\\
+450     & 0.020554322210 & 1.397477052\\
+500     & 0.021957321890 & 1.492866227\\
+517     & 0.022412646614 & 1.523823505\\
+517.4   & 0.022423179476 & 1.524539628\\
+518     & 0.022438971908 & 1.525613347\\
+530     & 0.022747990385 & 1.546623343\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table gives further instances, rounded up. For example, reaching
+$r=1.5$ would require $\mu>500$, $\HH>6813$ and $\TT>2\,748\,794$.
+An upper bound of $517.4$ on the mean would already improve the
+unrestricted density bound $0.022423511124468$ in \cite{tier}.
+
+The averaging matters. In Section~\ref{failed} a packing of 8417 balls
+has $\mu>298$ when the first point alone is fixed to its central site.
+The question whether $E_{280}\le0$ holds on average is open.
+With this hypothesis and a rule on longer distances, \cite{motion}
+gives $r\le1$. The argument below dispenses with the longer-distance
+rule at a cost of just under $1.2\%$. No assertion here makes
+the additional hypothesis automatic.
+\newpage
+\section{A single comparison for both directions}
+
+We combine a radial test with a sum of squares around each center.
+The local comparison leaves a signed multiple of the triangle count.
+For the radial test take
+\[
+ P(t)=\sum_{j=0}^n z_j\,\frac{L_j^7(t)}{\binom{7+j}{7}},\qquad
+ J(t)=\sum_{j=0}^n (-1)^j z_j\,\frac{L_j^7(t)}{\binom{7+j}{7}},
+ \qquad f(v)=e^{-2|v|^2}P(4|v|^2).
+\]
+Here $L_j^7$ is the associated Laguerre polynomial. Require
+\begin{equation}\label{rays}
+ J(t)\ge0 \quad (t\ge0),\qquad P(t)\le0\quad(t\ge24).
+\end{equation}
+These conditions allow the zero polynomial.
+
+\begin{lemma}\label{radial}
+With $D=(\pi/2)^8/16$, the ordered short-pair sum satisfies
+\[
+ \liminf\frac1N\sum_{i,j:\,4\le d_{ij}\le6} f(i-j)
+ \ \ge\ rD J(0)-P(0).
+\]
+\end{lemma}
+
+\begin{proof}
+For the $e^{-2\pi i\langle \xi,v\rangle}$ Fourier convention,
+\[
+ \widehat f(\xi)=(\pi/2)^8e^{-\pi^2|\xi|^2/2}J(\pi^2|\xi|^2).
+\]
+Indeed, before dividing by the binomial and with generating variable
+$z$, the Gaussian times the generating series is
+$(1-z)^{-8}\exp(-2|v|^2(1+z)/(1-z))$. Its transform is given by the
+same rule with $z$ replaced by $-z$, $2|v|^2$ by $\pi^2|\xi|^2/2$
+and the factor $(\pi/2)^8$. Compare coefficients at zero.
+
+For a ball $B$ of radius $R$ and volume $V$ put $\nu=\sum_{i\in B}
+\delta_i-(N/V)\mathbf1_B\,dv$. Fourier inversion gives
+$\iint f(v-w)d\nu(v)d\nu(w)\ge0$. In the terms involving volume we
+can integrate the second variable over the whole space with error
+$O(R^{15})$. Indeed, at depth $s$ from the boundary the omitted integral
+is $O((1+s)^{-3})$ by rapid decay. Each unit depth layer has both volume and
+site count $O(R^{15})$ by separation. The same estimates give $N/V=O(1)$.
+Consequently
+\[
+ \sum_{i,j\in B}f(i-j)\ge (N^2/V)\widehat f(0)-O(R^{15}).
+\]
+Drop the nonpositive tail and subtract the diagonal. Restoring short
+pairs across the boundary costs $O(R^{15})$. Since $N/V\to r/16$ by the
+unit boundary layer estimate, division by $N$ proves the assertion.
+\end{proof}
+\newpage
+\subsection{The local squares}
+Use
+\[
+ v(x)=\left(\binom{3}{a}x^a(1-x)^{3-a}\right)_{a=0}^3,\quad
+ g(x)=(1+x/2)^5,\quad w(x)=\frac{1-x}{g(x)}.
+\]
+Write $w_{ij}=0$ outside the short interval. Choose $h>0$, a column
+$\ell$ of length four and symmetric $4\times4$ matrices $A_0,\ldots,A_m$
+with
+\begin{equation}\label{blocks}
+ \begin{pmatrix}h&\ell^\top\\\ell&A_0\end{pmatrix}\succeq 0,
+ \qquad A_j\succeq0\quad(1\le j\le m).
+\end{equation}
+For two short squared radii $4+2x,4+2y$ and squared chord $d$, put
+\[
+ t=1+(x+y)/4-d/8,\qquad B=(1+x/2)(1+y/2).
+\]
+These are the dot product and the product of squared radii after
+dividing the two vectors by two. With $U_0=1$, $U_1=t$ set
+\begin{align*}
+ U_{j+1}&=\frac{(14+2j)t U_j-jB U_{j-1}}{14+j},\\
+ F(x,y,d)&=\sum_{j=0}^m v(x)^\top A_j v(y)\, U_j .
+\end{align*}
+Define the weighted radial sum
+\[
+ V_i=\sum_{j:\,4\le d_{ij}\le6} w_{ij}\ell^\top v(x_{ij}).
+\]
+\begin{lemma}\label{positive}
+For each center $i$, over all its short neighbors $j,k$ including $j=k$,
+\[
+ \sum_{j,k}w_{ij}w_{ik} F(x_{ij},x_{ik},d_{jk})\ \ge\ V_i^2/h .
+\]
+\end{lemma}
+
+\begin{proof}
+$U_a$ is $B^{a/2}$ times the degree $a$ normalized Gegenbauer polynomial
+with parameter 7 at $t/\sqrt B$. The spherical harmonic addition formula
+makes its matrix positive semidefinite on any directions in
+$\R^{16}$, with the factor $B^{a/2}$ a positive scaling of the rows
+and columns. Each corresponding matrix of $v^\top A_a v$ is also a Gram
+matrix. Their entrywise product is the Gram matrix of tensor products,
+so every degree has nonnegative contribution. In degree zero
+$A_0\succeq \ell\ell^\top/h$ by the Schur complement. This yields the
+stated lower bound.
+\end{proof}
+\newpage
+\subsection{Which signs suffice?}
+
+Subscripts $x,y,z$ denote evaluation at the indicated short coordinate.
+Let $\eta>0$, $M\ge0$, and $s\in\{-1,0,1\}$. In addition to
+\eqref{rays} and \eqref{blocks}, impose the following three tests on
+$0\le x,y,z\le1$. Use $d=4+2x$ in \eqref{diag}. The cyclic sum rotates $x,y,z$.
+\begin{align}
+ 0\ &\ge\ 5000 e^{-2d}P(4d)+w_x^2F(x,x,0)
+ -2w_x\ell^\top v(x)+(\eta M+s)p_x,
+ \label{diag}\\
+ \sum_{\rm cyc} w_xw_y F(x,y,4+2z)
+ &\ \le\ \eta\sum_{\rm cyc}p_z q_xq_y,\label{short}\\
+ F(x,y,d)&\ \le\ 0 \qquad(6\le d\le 16+4(x+y)).\label{long}
+\end{align}
+
+\begin{prop}\label{master}
+For each joint limit in Section 1 and any certificate passing the tests,
+\begin{equation}\label{mastereq}
+ 5000 rD J(0)+s\HH+
+ \limsup\frac1N\sum_{i\in B}\frac{(V_i-h)^2}{h}
+ \ \le\ 5000 P(0)+h+\eta E_M .
+\end{equation}
+The limsup is along the subsequence realizing the limit. When $P=0$
+the inequality also holds for a single finite packing, with the
+ordinary average.
+\end{prop}
+\begin{proof}
+First perform the local calculation in a finite packing. The sum of
+the squares on the left before normalization is bounded by the sum in
+Lemma~\ref{positive} over all $i$, plus $Nh-2\sum_i V_i$.
+Apply \eqref{diag} to the diagonal $j=k$ together with the linear term
+$-2\sum_i V_i$. It remains to estimate terms with three distinct points.
+
+If exactly two squared sides are short, only their common vertex
+contributes. The opposite squared distance is at most twice the sum
+of the other two, so \eqref{long} applies. If all sides are short,
+there are two copies of the cyclic sum in \eqref{short}. The right
+side summed with the same multiplicity is precisely $\eta N\TT$,
+since the base of each triangle is ordered. Triangles with fewer than
+two short sides contribute zero. This proves
+\[
+ 5000\sum_{i,j:\,4\le d_{ij}\le6}f(i-j)+sN\HH+
+ \sum_i (V_i-h)^2/h \ \le\ Nh+\eta N E_M .
+\]
+For balls take the induced packing inside and then restore outside
+neighbors. Only a fixed boundary layer is affected and every star
+has bounded size. Divide by $N$ and apply Lemma~\ref{radial}.
+\end{proof}
+\newpage
+
+\section{Consequences and calculations}
+
+The data and exact verification are specified in Section~\ref{proofdata}.
+In the main table $s=0$, $J(0)>0$, so solving \eqref{mastereq} for
+physical density gives
+\begin{equation}\label{sensitivity}
+ \Delta\le a_M+b_M E_M,\qquad
+ (a_M,b_M)=\frac{256}{5000\cdot8!\,J(0)}(5000P(0)+h,\ \eta).
+\end{equation}
+In particular the bound varies continuously with the allowed excess.
+At $M=280$, $b_M$ is about $8.392\cdot10^{-9}$. The square retained in
+\eqref{mastereq} also gives, for $r\ge1$ and $E_{280}\le0$,
+\[
+ \limsup\frac1N\sum_{i\in B}(V_i/h-1)^2
+ \le \frac{5000P(0)+h-5000D J(0)}h < 0.1191^2 .
+\]
+This measures variation about the specified value $h$ for this radial sum.
+
+\begin{proof}[Proof of Theorems~\ref{main} and \ref{conditional}]
+For the first line of Theorem~\ref{main}, \code{pairs.json} satisfies
+\eqref{rays} and $5000e^{-2d}P(4d)\le p$ for $4\le d\le6$. Lemma~\ref{radial}
+gives $\HH\ge 5000(rD J(0)-P(0))$. For the second line take
+\code{tmin.json}, with $s=M=0$ and $\eta=1/200$. It gives
+\[
+ \TT\ \ge\ 200\big(5000rD J(0)-5000P(0)-h\big).
+\]
+The two lower bounds have intercept at $r=1$ and slope larger than the
+numbers displayed in the theorem. The third line follows by rearranging
+\eqref{mastereq} for $M=275.191$, $s=0$.
+
+For Theorem~\ref{conditional} use the row $M=280$ of
+\eqref{sensitivity}. Then \code{l280.json} with $s=-1$ gives
+$\HH\ge5000rD J(0)-5000P(0)-h-\eta E_{280}$. In the other direction,
+\code{up280.json} has $s=1$, $P=0$ and gives
+$\HH\le h+\eta E_{280}$. The two files for $276$ give the narrower
+interval under that hypothesis. For comparison, \code{up320.json} and
+\code{up517.json} give $\HH<4857.17$ and $\HH<7207.91$ under
+$E_{320}\le0$ and $E_{517.4}\le0$, respectively.
+All roundings in these arguments are checked in \code{numbers\_check.py}.
+\end{proof}
+
+\paragraph{Dilation test.}
+Scale squared lengths of Barnes--Wall by $1+\eps$, $\eps\ge0$.
+Initially only the old contacts contribute, giving
+$\dot\HH=-8\HH$, $\dot\TT=-16.24\TT$ and $\dot r=-8$ at zero.
+Indeed the three factors in $\TT$ have derivatives $-8,-4.12,-4.12$.
+After discarding the square, the slack on the right of \eqref{mastereq}
+is positive at zero and increases to first order for every supplied
+certificate. The same check passes for the pair estimate.
+\newpage
+\section{An induced subset with many triangles}
+
+The lower bounds have consequences for finite subsets, even when the
+whole packing is far from periodic. For a finite set $A$ of centers
+put $H_i(A)=\sum_{j\in A}p_{ij}$ and
+\[
+ t_{ijk}=\frac{p_{ij}q_{ik}q_{jk}+p_{ik}q_{ij}q_{jk}+p_{jk}q_{ij}q_{ik}}{3},
+ \qquad T_i(A)=\sum_{j,k\in A} t_{ijk}.
+\]
+Thus $\sum_{i\in A}T_i(A)=|A|\TT(A)$ with the induced sums, and removing
+$i$ loses $3T_i(A)$ from this total.
+
+\begin{cor}\label{prune}
+Suppose $r\ge1$. In each sufficiently large ball of the sequence there
+is a subset $A$ of at least a fixed positive fraction of the centers with
+\[
+                    T_i(A)>393\,214\qquad (i\in A).
+\]
+Another choice of $A$ can ensure
+\[
+            3T_i(A)>550.382H_i(A)+0.207\qquad (i\in A).
+\]
+Each conclusion separately applies to arbitrarily large finite subsets.
+\end{cor}
+\begin{proof}
+For the first conclusion start in the entire ball with the functional
+$\sum_i T_i-1\,179\,642\,|A|$. Its initial value is at least $0.4N$ for
+all sufficiently large balls. Indeed, truncation to the induced sums
+costs $O(R^{15})$ and Theorem~\ref{main} holds at every joint limit.
+Delete a failing vertex as long as possible. Each deletion weakly
+increases the functional, since $3\cdot393\,214=1\,179\,642$.
+For the second conclusion start with
+\[
+     \sum_i T_i-275.191\sum_i H_i-0.207|A|.
+\]
+Its initial value is at least $\delta N$ for some $\delta>0$ by the
+strict gap in Theorem~\ref{main} and compactness of the set of joint
+limits. The removal now loses $2H_i(A)$ from the ordered pair sum,
+giving exactly the stated deletion rule. In both cases the functional
+is bounded above by $(1+\sqrt6)^{32}|A|$, since the disjoint unit
+balls of the short neighbors fit inside the ball of radius $1+\sqrt6$.
+This proves the assertion.
+\end{proof}
+
+This reduction gives a test for a new local argument. Proving that
+every finite packing admits the first deletion, for example, would
+contradict these conclusions even for Barnes--Wall. To rule out larger
+density, thresholds would have to reflect the dependence on $r$.
+The subset assertion concerns an induced packing of the original
+centers, with no replacements or changes of scale.
+\newpage
+
+\section{A centerwise test fails}\label{failed}
+
+At a fixed center $i$ define
+\[
+ H_i=\sum_j p_{ij},\qquad
+ L_i=\sum_{j,k} p_{ij}q_{ik}q_{jk},\qquad
+ B_i=\sum_{j,k} p_{jk}q_{ij}q_{ik}.
+\]
+The three counts $L_i$, $B_i$ and $T_i=(2L_i+B_i)/3$ have the same
+average on a finite packing. The following test concerns a single site.
+\begin{prop}\label{bad}
+There is a packing of 8417 balls with a site $i$ at which
+\[
+  L_i/H_i>298.27,\qquad B_i/H_i>316.57,\qquad T_i/H_i>304.37.
+\]
+\end{prop}
+\begin{proof}
+Take the origin and the explicit configuration from \cite{annulus}.
+For completeness the following describes the integer enumeration in units
+of $1/6$. Index the coordinates by $\F_2^4$ in binary order.
+Use the following 4320 inner vectors.
+\begin{itemize}
+\item Choose one entry $\pm12$.
+\item On a four-set of index sum zero put independent signs of $6$.
+\item Take all signs of $3$ with the negative positions of even
+cardinality and index sum zero.
+\end{itemize}
+Unspecified entries vanish. For the other 4096 vectors choose four-bit
+vectors $a,b$ with $16a+b$ in the list
+$17,35,54,71,84,101,122,242$ using integer readings. Take either parallel
+hyperplane of normal $a$. Put signs of $4$ on it with the negative set
+$J$ of odd size. Put $\pm8$ at position $b+\sum_{j\in J}j$ outside the
+hyperplane, using binary vector addition.
+
+The integer computation \code{star.py} checks separation and enumerates
+all ordered neighbor pairs with squared chord below six. The table
+uses actual squared lengths and $u=16/3$.
+\begin{center}
+\begin{tabular}{cccr}
+\toprule
+$d_{ij}$ & $d_{ik}$ & $d_{jk}$ & Number\\
+\midrule
+$4$ & $4$ & $4$ & $4320\cdot280$\\
+$4$ & $u$ & $4$ & $4096\cdot135$\\
+$u$ & $4$ & $4$ & $4096\cdot135$\\
+$u$ & $u$ & $u$ & $4096\cdot280$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $p(u)=1/81$ and $q(u)=106/675$ in squared-distance notation.
+Substitution, with $H_i=4320+4096/81$, proves the claims.
+\end{proof}
+\newpage
+
+\subsection{How far would a triangle charge have to move?}
+
+Suppose the ordered sum $|A|\TT(A)$ on every finite packing is
+distributed among the vertices, triangle by triangle. Allow nonnegative
+shares depending on the three lengths and the chosen corner,
+invariant under relabeling. Suppose the total received at each vertex
+$i$ must be at most $280H_i$. What conditions must the shares satisfy?
+
+\begin{prop}\label{share}
+For squared sides $4,4,d$ where $16/3\le d<6$, let $\theta(d)$ denote
+the fraction sent to the corner between the two short legs. Then
+\[
+ \theta(16/3)\ge \frac{275490007}{325261575}>0.8469,\qquad
+ 1-\theta(d)=O((6-d)^3)\quad(d\uparrow6).
+\]
+\end{prop}
+
+\begin{proof}
+An equilateral triangle has to split equally. In Proposition~\ref{bad}
+the inner equilateral triangles thus cost $4320\cdot280$ at the origin.
+The outer ones cost $4096\cdot280\,p(u)q(u)^2$. For a triangle with
+sides squared $4,4,u$, the total payment over its six orders is
+$2(p(u)+2q(u))$, and the origin receives
+$(1-\theta(u))(p(u)+2q(u))$. Hence
+\[
+ 135(1-\theta(u))(p(u)+2q(u))\le280p(u)(1-q(u)^2),
+\]
+giving the first claim.
+
+For the other distances keep the inner shell and just one outer point
+$y$ with $|y|^2=u$. Let $v$ be one of its inner contacts. Both
+$b_0=2y/u$ and $b_1=v/4$ satisfy $\langle b,v\rangle=1$ and
+$\langle b,z\rangle\le1$ for every inner vector $z$. Their squared
+norms are $3/4$ and $1/4$. For each $d$ as in the proposition take a point
+$b$ on the segment with $|b|^2=4/d$. The new outer point $db/2$ has
+squared norm $d$, is separated from every inner vector, and touches $v$.
+Nonnegativity and the exact payment from the inner triangles imply
+\[
+ (1-\theta(d))(p(d)+2q(d))\le 280 p(d).
+\]
+Now $p(d)$ vanishes to order four and $q(d)$ to order one at six.
+\end{proof}
+
+In particular the direct and equal allocations are impossible.
+A proof that takes account of the rest of the two neighboring stars
+could assign shares in a way that depends on much more information.
+The proposition imposes no restriction on such a proof.
+\newpage
+\section{Certificate format and verification}\label{proofdata}
+
+All proof data are included. Run \code{bash check.sh 4} in the
+directory containing this paper. It checks SHA-256 digests, the
+integer counterexample, the sign tests by two methods and the
+numerical consequences. Python 3.11 with NumPy and python-flint
+suffices. The optimization is unnecessary for verification.
+The code and reductions are research drafts for review.
+
+\paragraph{Data.}
+For a density row $M$ use \code{data/b}$M$\code{.json} with the
+displayed decimal reading of $M$. The field \code{M} is exact.
+For the additional estimates use the named files under \code{extra}.
+The field \code{shift} is $s$, default zero. Divide each entry of
+\code{z}, \code{top}, \code{eta}, \code{l}, \code{G} by the common
+\code{scale} of $10^{14}$. These give $(z_j)$ in increasing order,
+$h,\eta,\ell$ and the upper triangles of the $A_j$ in row order,
+starting at $j=0$. The exponent \code{k} is five. The main and
+additional tables have $n=69$ and $m=9$ or 11.
+The file \code{pairs.json} contains just the length 100 vector of
+integers for $z$ with the same scale.
+
+\paragraph{Direct check.}
+\code{verify.py} checks positive leading minors in \eqref{blocks}.
+The normalized Laguerre polynomials start at $L_0=1$, $L_1=1-t/8$
+and satisfy $(j+8)L_{j+1}=(2j+8-t)L_j-jL_{j-1}$ in this normalization.
+For a polynomial on the positive ray, nonnegative coefficients prove
+the desired sign. Failing this, repeat on $t=1+2y$ and $t=1/(1+2y)$,
+clearing denominators. These two substitutions cover the ray except
+possibly zero, which is checked directly. A compact interval can be
+handled analogously using $x=1/(1+y)$ on $[0,1]$.
+
+Write $S_{70}(t)=\sum_{j=0}^{70} t^j/j!$. For $0\le t\le12$ the
+remainder is bounded by $2\cdot12^{71}/71!<10^{-18}$. Thus for
+$4\le d=4+2x\le6$ the exponential $e^{-2d}$ lies between
+\[
+             (1\pm10^{-17})S_{70}(4-4x)/S_{70}(12).
+\]
+Check \eqref{diag} after multiplying by $g(x)^2$, at both endpoints
+to allow either sign of $P$. For $s=1$ the radial polynomial is zero.
+An exact factor $1-x$ can be canceled. The pair estimate uses the
+same exponential enclosure.
+\newpage
+
+\paragraph{Three variables.}
+Multiply the difference in \eqref{short} by $g(x)g(y)g(z)$. In
+\eqref{long} substitute $d=6+z(10+4(x+y))$. Both tests are now
+polynomial signs on the unit cube. In degree $a$, the coefficient
+of the $i$th normalized Bernstein polynomial in $x^j$ is
+$\binom{i}{j}/\binom{a}{j}$. Apply this in each variable and clear
+positive denominators. Nonnegative coefficients give a nonnegative
+polynomial since the basis is nonnegative. Otherwise bisect a coordinate,
+using the exact binomial averages for the two sets of coefficients.
+Every branch ends with the desired sign. The logs give the leaf counts.
+
+\paragraph{Separate calculation.}
+\code{audit.py} uses only the Python standard library. It eliminates
+positive pivots in the matrices and uses the explicit Laguerre formula
+with coefficient $(-1)^k\binom{j+7}{j-k}/(k!\binom{j+7}{7})$ in degree $k$.
+It maps the radial ray $[b,\infty)$ by $b+y/(1-y)$, homogenizes, and
+subdivides. For $e^{-2d}$ the Taylor sums of degrees 74 and 75 at zero
+give opposite bounds since the omitted terms alternate and decrease.
+The angular kernel is evaluated directly using
+\[
+ U_j=\frac1{\binom{13+j}j}\sum_{a=0}^{\lfloor j/2\rfloor}
+     \frac{(-1)^a(6+j-a)!(2t)^{j-2a}B^a}
+          {6!\,a!\,(j-2a)!}.
+\]
+It interpolates the cleared tests at equispaced rational nodes on each
+axis, then subdivides using a different axis rule. Degree bounds for
+\eqref{short} are $m+5$ in each variable, since $U_j$ has separate
+degrees at most $j$ and the opposite variable has a factor $g$. They
+are $(m+3,m+3,m)$ in \eqref{long}. For Taylor degree $a$ the bound
+in \eqref{diag} is $a+69+10$, and in the pair test $a+99$.
+
+\paragraph{Roundings.}
+\code{numbers\_check.py} uses
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with 20 and 21 terms respectively
+for a lower bound. All table ceilings, threshold tests and comparisons
+against Barnes--Wall use rational arithmetic. Decimal diagnostics in
+the logs are for inspection.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{tier} \emph{Five short-distance counts in a general sphere packing bound.}
+Companion draft, \code{tier/tier.pdf}.
+\bibitem{motion} \emph{Balancing the common contacts at squared distance six.}
+Companion draft, \code{angular/soft/incidence/score/link/motion.pdf}.
+\bibitem{annulus} Companion construction, \code{angular/soft/annulus.pdf},
+Section 2. The enumeration needed here is included separately.
+\end{thebibliography}
+\end{document}

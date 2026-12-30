@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Occupancy and odd squared distances modulo four},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}OCCUPANCY AND RESIDUES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\vv}{\overline}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Occupancy and odd squared distances modulo four}\\[4pt]
+{\large\color{ink} A graph estimate for lattice subsets in arbitrary dimension}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Let a set with integer squared distances generate a lattice
+by its differences. If all odd squared distances have a prescribed
+residue modulo four, we bound the fraction of occupied lattice
+sites in terms of the binary rank of twice the inner product.
+At rank $2r$ the upper bound is at most
+$4^{-r}((3/2)^r+O(r))$. A construction gives the same leading term.
+The proof counts the shifts forced by odd neighbors, then charges
+the weights of rejected vertices to a basis of accepted rows of
+an adjacency matrix. In dimension sixteen we give explicit determinant
+thresholds for the sharp sphere packing bound. No lattice
+optimality theorem is needed for these thresholds.
+\end{abstract}
+
+\section{Main result}
+
+Let $P\subset\R^d$ have all squared distances integral. After
+translation suppose $0\in P$ and put $M=\Z P$. We assume $P$
+spans $\R^d$, as otherwise we can work in the span. By polarization
+$2x\cdot y\in\Z$ on $M$, so $M$ is discrete by testing on a
+basis from $P$. It is a full lattice, and every squared norm in
+$M$ is an integer. In particular these assumptions allow
+half-integral products. Write $\dens(P)$ for upper uniform
+number density, the limsup over $R\to\infty$ of the supremum
+of $\#(P\cap B_R)/\vol B_R$ over balls of radius $R$.
+The occupancy is $\eta(P)=\dens(P)\cov M$.
+
+Use the space $V=M/2M$ over $\F_2$, with quadratic form and
+polar form
+\[
+ q(x)=|x|^2\bmod 2,\qquad
+ B(x,y)=2x\cdot y\bmod 2 .
+\]
+They are well defined modulo $2M$. Put $2r=\rk B$ and $H=\rad B$.
+The restriction of $q$ to $H$ is linear. Call the case $q|_H=0$
+case I and the remaining case II.
+
+\begin{theorem}\label{main}
+Assume that all odd squared distances in $P$ are three modulo
+four, or that they are all one modulo four. More generally, for
+each pair of classes modulo $2M$ with odd squared distances between
+them, it suffices to have a single such residue for that pair of
+classes. Then
+\begin{equation}\label{mainbound}
+  \eta(P)\le 4^{-r} F_r,\quad
+ F_r=\begin{cases}
+  \min(2^r,(3/2)^r+3r/4) &\text{in case I},\\[2pt]
+  \min(2^r,((3/2)^r+r+1)/2) &\text{in case II}.
+ \end{cases}
+\end{equation}
+In case I there are examples for every $r\ge1$ with
+$\eta(P)=4^{-r}((3/2)^r+r/2^r)$, even with minimum separation
+at least two and all odd squared distances three modulo four.
+\end{theorem}
+
+The term $2^r$ in the minimum holds without a spanning
+hypothesis on the occupied classes in the symplectic quotient.
+It gives $\dens(P)\le 1/(2^r\cov M)$ for an arbitrary ambient
+lattice $M$ with integer squared norms under the residue
+hypothesis with respect to that lattice.
+\section{How much of a class can be filled?}
+
+Let $W=V/H$ with its nondegenerate alternating form $[\, ,\,]$.
+For $x\in M$ let $c_x\in W$ be its projection. Use the label
+$i=(c_x,q(x))$ and call a class modulo $2M$ a lift. Write $c_i$
+and $q_i$ for the components of a label. In case I each $c_i$
+has one possible bit $q_i$ and in case II it has two. In both
+cases the same number of lifts in $V$ lie over each possible
+label, by linearity on $H$. There are $4^r$ labels in case I
+and $2\cdot4^r$ labels in case II.
+
+On the set $A$ of labels occupied by $P$ join two vertices
+$i,j$ when
+\begin{equation}\label{edge}
+                  q_i+q_j+[c_i,c_j]=1 .
+\end{equation}
+This means precisely that the squared distance between any two
+points carrying these labels is odd. Put
+\[
+  U_i=\operatorname{span}_{\F_2}\{c_i+c_j:j\sim i\},\quad
+  k_i=\dim U_i,\qquad w_i=2^{-k_i}.
+\]
+
+\begin{lemma}\label{force}
+In each lift of label $i$, the fraction occupied is at most
+$w_i$. In fact the occupied points lie in a translate of an
+index-$2^{k_i}$ sublattice of $2M$. Consequently
+\begin{equation}\label{bound}
+       \eta(P)\le\frac{\sum_{i\in A}w_i}
+                            {\#\{\text{possible labels}\}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose $x,x+2v$ in $P$ belong to the same lift. For every odd
+neighbor $j$ choose $y\in P$ of label $j$. Reducing
+\[
+       |x+2v-y|^2-|x-y|^2=4v\cdot(x-y)+4|v|^2
+\]
+modulo four gives $[c_v,c_i+c_j]=0$, by the residue hypothesis.
+Hence $c_v\in U_i^\perp$. Nondegeneracy and surjectivity give
+the asserted index. Counting in a ball, each lattice translate
+has its volume main term with an error $O_M(R^{d-1})$, uniformly
+in its shift, by comparison with translates of a fundamental
+cell. Here the sublattices contain $4M$ and only finitely many
+occur. This proves \eqref{bound}.
+\end{proof}
+
+The index statement is exact given a feasible choice of which
+lifts are nonempty, if there is no separation requirement.
+Choose one point in each occupied lift and extend it by every
+$2v$ allowed by its orthogonality test. This preserves the
+residues of odd pairs, even when both endpoints move, by applying
+the same difference calculation twice. The construction also
+preserves the set of occupied lifts.
+\section{The weighted graph argument}
+
+Translation by a point of $M$ induces a bijection of labels,
+since it adds a fixed vector to the first component and an
+affine function of that component to the bit. It preserves
+adjacency and the spaces $U_i$. Translate any nonempty
+independent set $I$ so it contains the zero label. All its
+bits now vanish. Its projections are distinct and span a totally
+isotropic subspace $T$ of $W$, by \eqref{edge}. Hence
+$t=\dim T\le r$ and $|I|\le 2^r$.
+
+For a fixed $i$, the map $j\mapsto c_i+c_j$ is injective on
+its neighbors because \eqref{edge} determines the bit. Thus
+its degree $d_i$ is at most $2^{k_i}$. In case I the zero
+difference cannot occur, so $d_i\le 2^{k_i}-1$.
+In a uniformly random ordering, the vertices preceding all
+their neighbors form an independent set. Its expected size
+$\sum_i(1+d_i)^{-1}$ is at most $2^r$. In case I this bounds
+$\sum_i w_i$ by $2^r$, and in case II it bounds $\sum_i w_i$
+by $2^{r+1}$. These prove the first alternatives in
+\eqref{mainbound} via \eqref{bound}, without generation.
+
+Now assume that the occupied projections affinely span $W$,
+as they do for $M=\Z P$ with $0\in P$. Consider $I,T$ in the
+translated coordinates above. There are $t$ witnesses in $A$
+whose pairings with $T$ form a basis of $T^*$. Indeed all
+projections together span $W$. Their adjacency bits on $I$ are
+an affine injection of the projections into $\F_2^t$, by
+\eqref{edge}. For each $i\in I$, the differences of the witness
+projections from $c_i$ remain linearly independent since $T$ is
+isotropic. Thus $k_i$ is at least the Hamming weight of its
+incidence word. Summing $2^{-\mathrm{weight}}$ over the whole
+cube and accounting for the zero word separately gives
+\begin{equation}\label{accepted}
+        \sum_{i\in I}w_i\le (3/2)^t-1+\max_{i\in I} w_i .
+\end{equation}
+
+Order $A$ by nonincreasing $w_i$, breaking ties arbitrarily.
+Accept a vertex if no earlier accepted vertex is adjacent to
+it. This gives an independent set $I$. Among accepted vertices
+retain, in order, just those whose rows of the binary adjacency
+matrix enlarge the span of previously retained rows. There are
+at most $t+1$ retained rows since after translating $I$ they belong
+to the span of the bit row $(q_j)_{j\in A}$ and the rows
+$([c,c_j])_{j\in A}$ for $c\in T$.
+
+Every rejected vertex has an earlier retained neighbor, since
+some earlier accepted row has entry one in its column. Assign
+its weight to one such retained neighbor. A retained vertex $i$
+is assigned at most $d_iw_i$, because the assigned weights
+are no larger than $w_i$. In case II this is at most one,
+giving
+\[
+                        \sum_{i\in A}w_i\le(3/2)^t+t+1 .
+\]
+In case I the norm bit descends to a quadratic form on $W$.
+The neighbor differences have value one under that form, so
+$d_iw_i\le3/4$. In fact on any subspace, a quadratic form
+with zero polar part is linear, and otherwise one can divide
+the subspace into affine planes parallel to a fixed two-space
+with nonzero polar pairing. The four values on each such
+plane sum to one modulo two, giving at most three ones.
+For the first accepted vertex, of weight $w=\max_{i\in I}w_i$,
+use $d_iw_i\le1-w$ instead. If its row is zero it receives
+nothing and at most $t$ other rows are retained, since after
+translation to that vertex the bit row vanishes. Thus in
+either event \eqref{accepted} gives
+\[
+           \sum_{i\in A}w_i\le(3/2)^t-1+w+(1-w)+3t/4
+                             =(3/2)^t+3t/4 .
+\]
+Together with $t\le r$ this proves the upper bounds.
+\section{Examples approaching the bound}
+
+For $r\ge1$ let $M$ be the orthogonal sum of $r$ rank-two
+lattices with bases $e_i,f_i$, squared lengths two and product
+$1/2$. This gives the standard symplectic basis of $V$ and
+case I. Use all labels in the $e_i$-span and also the $r$
+labels $f_i$. A binary sum $u$ of $a$ of the $e_i$ has an odd
+neighbor $f_i$ precisely on its support. The corresponding
+differences are independent, so $k_u=a$. At $f_i$ the
+differences to its neighbors span dimension $r$, since their
+$u$ labels form the entire affine hyperplane with $i$th bit one
+and the differences have $f_i$-component one.
+
+Choose representatives $u$ if $a$ is odd, $3u$ if $a$ is even,
+and $f_i$ unchanged. For an odd pair the squared distance at
+these representatives is $2a+1$ or $18a-1$, respectively, both
+three modulo four. Extend as after Lemma~\ref{force}. Since
+each label has only one lift, this attains
+\[
+    4^r\eta(P)=\sum_{a=0}^r\binom ra 2^{-a}+r2^{-r}
+                                =(3/2)^r+r/2^r .
+\]
+The representatives include zero and the lattice basis. Thus
+the generated lattice is as stated. Multiplying the entire
+construction by three preserves all residues and the occupancy
+relative to the generated lattice. It gives minimum separation
+at least two since the original lattice has positive integer
+squared norms on nonzero vectors. This finishes the proof of
+Theorem~\ref{main}. The example concerns occupancy, which can
+remain high when the number density becomes small.
+
+\section{Dimension sixteen}
+
+Let $P$ be the centers of a packing of unit balls in dimension
+sixteen with integer squared distances, generating a full
+lattice $M$ after translation. For a basis Gram matrix $G$ of
+$M$ put
+\[
+       D=2^r\cov M,\qquad
+       D^2=2^{2r-16}\det(2G)\in\Z_{>0}.
+\]
+Indeed $2G$ is integral of rank $2r$ modulo two. Adding rows
+over the integers to perform elimination modulo two leaves
+at least $16-2r$ rows divisible by two.
+Theorem~\ref{main} gives the following consequence.
+
+\begin{cor}\label{table}
+Under the odd residue hypothesis of Theorem~\ref{main},
+the sharp upper ball density $\pi^8/(16\cdot8!)$ holds if
+$D^2$ is at least the following entry.
+\[
+\begin{array}{c|rrrrrrrrr}
+  2r&0&2&4&6&8&10&12&14&16\\\hline
+  \text{I}  &256&256&225&127&66&33&16&8&4\\
+  \text{II} &256&196&111&55&26&12&6&3&\text{--}
+\end{array}
+\]
+\end{cor}
+\begin{proof}
+We have $\dens(P)\le F_r/(2^rD)$. The entries are the ceilings
+of $(16F_r/2^r)^2$. Multiply the number density bound by the
+volume of a unit ball. Barnes--Wall of minimum two has
+$\cov M=16$, only even squared distances, and $r=0$.
+This shows sharpness for the class as a whole.
+\end{proof}
+
+For instance $\cov M\ge1/16$ suffices for binary rank at
+least twelve. This includes every such $M$ with no vectors of
+squared norm one. Indeed $\sqrt2 M$ is even integral with
+minimum separation at least two in that case, so
+$256\cov M=\cov(\sqrt2 M)\ge16$ by the even-distance
+modular bound \cite{mod}. Thus in this last application the
+residue restriction is on the given set of centers and the
+minimum-norm assumption on their whole difference lattice.
+At rank sixteen, among even integral lattices
+$\sqrt2 M$ the table leaves only the unimodular case.
+Indeed $\det(2G)$ is then odd and is one modulo four. To see the
+latter assertion work modulo four and split off an invertible
+two-by-two principal block with even diagonal and odd
+off-diagonal, of determinant $-1\bmod4$. Clear the cross entries
+by symmetric row and column additions, preserving even diagonal,
+and repeat eight times. The case $r=0$ is already known here
+without any residue or determinant condition by the parity
+argument in \cite{color}. This paper leaves open the unrestricted
+problem and the general case of integer squared distances.
+
+\subsection*{Reproduction}
+The proof above is analytic and combinatorial. The supplementary
+\code{finite.py} checks the threshold arithmetic and examples
+through $r=8$ using Python and the standard library. It also
+enumerates all affinely spanning subsets of the projections
+in cases I at $r=1,2$ and II at $r=1$, allowing both norm bits
+in the latter case. For both types of nondegenerate quadratic
+form at $r=2$, there are 60229 subsets tested. The largest sums
+of weights are $3$ for the split form and $3/2$ for the nonsplit
+form. These tests are separate from the proof.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{color} \emph{Parity and marked packings in dimension
+sixteen}, \code{followup/general16/defect/color/color.pdf}.
+\bibitem{mod} \emph{A modular Fourier bound for sphere packing in
+dimension 16 with forbidden distances}, \code{followup/solo16/modular.pdf}.
+\end{thebibliography}
+\end{document}

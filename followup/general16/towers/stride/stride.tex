@@ -1,0 +1,647 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Free heights over a fifteen-dimensional grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ONE FREE COORDINATE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Om}{\mathcal M}
+\newcommand{\Ar}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\app}{\asymp}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\hor}{\operatorname{hor}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\di}{\operatorname{dist}}
+\newcommand{\err}{\operatorname{err}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Free heights over a fifteen-dimensional grid}\\[5pt]
+{\large\color{ink} A sharp density bound from gaps in the height ordering}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+\begin{abstract}
+A packing of unit balls in sixteen dimensions with centers sufficiently
+close to $\Z^{15}\times\R$ has center density at most $1/32$.
+The heights, transverse movements and occupancy are independent.
+Two such arrays in arbitrary relative position and orientation give
+the sharp Barnes--Wall bound. We compare heights 1024 places apart
+in the columns of each binary cube. Equality in a length-fifteen code
+bound makes a full interval change by a whole layer at once. The
+resulting layers give balanced contact forces, which control small
+transverse errors even with gaps and missing sites. We obtain rigidity
+of periodic equality and a strict loss under nontrivial finite changes.
+\end{abstract}
+
+\section{Statement}
+
+Use minimum distance two. For $\delta>0$ define the set of cylinders
+\[
+  \cD_\delta=\{(x+u,h):x\in\Z^{15},\ u\in\R^{15},\
+                                   |u|\le\delta,\ h\in\R\}.
+\]
+An \emph{ideal array} consists, up to translation, of all integer
+lifts in $\R^{16}$ of an extended perfect code. Here this means
+2048 words of length sixteen with minimum Hamming distance four.
+The code may be nonlinear.
+\begin{theorem}\label{main}
+There is a $\delta>0$ such that every packing $P\subseteq\cD_\delta$
+satisfies
+\begin{equation}\label{bound}
+       \#(P\cap B_R(a))\le\frac{\vol(B_R)}{32}+O(R^{15})
+                                       \qquad(R\ge1)
+\end{equation}
+uniformly in $P,a$. An ideal array within these cylinders attains the limiting
+bound. If $P$ differs in finitely many places from such an array $X$
+in $\cD_\delta$, then either $P=X$ or
+$|P\setminus X|<|X\setminus P|$.
+\end{theorem}
+
+\begin{theorem}\label{two}
+A packing contained in two isometric images of $\cD_\delta$, with
+arbitrary translations and orientations, has upper ball density at
+most $\pi^8/(16\cdot8!)$. If balls with radii tending to infinity have densities
+tending to that bound, some translated local limit of the packing
+is a disjoint union of two ideal arrays in the respective orientations.
+In particular a periodic packing attaining the bound is itself such
+a union. A nontrivial finite change to a disjoint packing union of
+two such arrays within their respective cylinders loses sites,
+even allowing the new sites to use either set of cylinders.
+\end{theorem}
+
+The number $1/32$ is $2048/2^{16}$. The volume of a unit ball is
+$\pi^8/8!$. Sharpness for two colors is attained with one ideal array
+on the integer grid and another on its translate by
+$(1/2,\ldots,1/2)$, because the two grids have distance two.
+An example of the code takes the even subsets of $\F_2^4$ summing to
+zero. The five binary checks are independent and exclude weight two.
+With this choice in both parts one obtains Barnes--Wall
+\cite[Section 3]{cubes}.
+
+The proof below allows an arbitrary relative angle between the two
+arrays but still requires membership of every site in their union.
+The size of $\delta$ is existential. The checkerboard argument in
+\cite{tubes} instead gives an explicit tolerance at horizontal
+spacing $\sqrt2$, using 32 arrays at this separation.
+
+\section{The codes in a height interval}
+
+Put $d=15$ and $M=1024$. In this section adjacency on a binary
+cube means Hamming distance one.
+
+\begin{lemma}\label{short}
+A distance-four code in the $15$-cube has size at most $M$. At
+equality all words have the same parity and each coordinate is
+balanced.
+\end{lemma}
+\begin{proof}
+Delete any coordinate to obtain a distance-three code $C'$ on the
+14-cube. Around each codeword take its closed ball of radius one.
+They are disjoint. Call their noncentral points leaves and call the
+uncovered vertices holes. Each leaf has a codeword neighbor. Of its
+other thirteen neighbors, those covered by balls are in pairs,
+because each other contributing codeword has distance two from
+the leaf and exactly two common neighbors with it. Thus each leaf
+has at least one hole neighbor. Counting incidences gives at least
+$\#C'$ holes and hence $16\#C'\le2^{14}$.
+
+At equality each leaf has one hole neighbor and all neighbors of
+holes are leaves. With $A$ the adjacency operator, $c$ the indicator
+of $C'$ and $z=1-(I+A)c$ the indicator of holes, this gives
+$Az=Ac$ and hence
+\[
+                        A(A+2I)c=14\mathbf1.
+\]
+The characters $(-1)^{\sum_{i\in J}x_i}$ have eigenvalues
+$14-2|J|$ by direct summation. Thus the nonconstant Fourier
+coefficients of $c$ occur only in weights seven and eight.
+Projection preserves the sums of characters avoiding the deleted
+coordinate. Since the coordinate was arbitrary, for the original
+code only weights $0,7,8,15$ are possible. This already proves
+balance.
+
+Normalize the character sums on the original code by dividing by
+its size, and write $a,b,c_*$ for the sums of squares in weights
+$7,8,15$. Parseval and the absence of pairs at distance two give
+\[
+              1+a+b+c_*=32,\qquad
+                   105-7(a+b)+105c_*=0 .
+\]
+Indeed distance-two adjacency has eigenvalue
+$((15-2|J|)^2-15)/2$ by squaring adjacency. Hence $c_*=1$ and
+the single parity character is constant on the code.
+\end{proof}
+
+\begin{lemma}\label{layers}
+Suppose two codes of size $M$ in the $15$-cube have minimum
+distance four separately and distance at least three between them.
+Their union is a perfect distance-three code. The graph of
+distance-three pairs is bipartite, connected and 35-regular.
+\end{lemma}
+\begin{proof}
+There are $2048$ disjoint balls of size sixteen, covering the cube.
+From a word, change two positions. The unique word at distance one
+from the result differs from the original in three positions,
+including the two prescribed. Thus the triples cover the pairs once
+and their number is $\binom{15}{2}/3=35$. All triples go to the
+other part. To reach any target word choose the two positions among
+the differences. The new word has strictly smaller distance to
+the target, proving connectivity.
+\end{proof}
+
+In the $16$-cube a distance-four code has size at most $2048$ by
+deleting one bit and using the ball bound. At equality it has
+constant parity, and a word of the opposite parity has a unique
+code neighbor. Indeed the two open neighbor sets at the ends of
+an edge are disjoint and have union of diameter at most three.
+Each codeword accounts for $16^2$ edges through its neighbors.
+At equality every edge is accounted for once. Thus the number of
+code neighbors alternates between zero and one throughout the cube.
+In particular the four positions changed between a codeword and
+its distance-four neighbors form a Steiner quadruple system.
+Changing any triple gives a unique correcting position, proving
+this last claim.
+\section{Rows of heights}
+
+For $p\in P$ write $p=(x_p+u_p,h_p)$ as in the definition of the
+cylinders, with $\delta$ small so that the horizontal label $x_p$
+is unique. Each horizontal unit cube $Q$ with vertices in $\Z^d$
+gives a \emph{row} of the sites with labels among its vertices.
+Order these by height, resolving ties arbitrarily. Each site belongs
+to $2^d$ rows. A gap in a row means the difference
+\begin{equation}\label{gap}
+                        g_i=h_{i+M}-h_i .
+\end{equation}
+For two sites in the row at label distance at most three in the cube,
+their height difference in absolute value is at least
+$\sqrt{4-(\sqrt3+2\delta)^2}\ge1-4\delta$ for sufficiently small
+$\delta$. By Lemma~\ref{short} it follows that every gap satisfies
+$g_i\ge1-4\delta$.
+
+\begin{lemma}\label{perfect}
+Let $P$ be nonempty with $\delta=0$, all nonempty rows bi-infinite
+and all gaps equal to one. Then $P$ is an ideal array.
+\end{lemma}
+\begin{proof}
+In each nonempty row the multiset of heights repeats after a unit
+shift, with $M$ sites per unit interval taken half open.
+Immediately before and after the lower endpoint of the interval
+passes a height $h$, the two sets of labels have distance four
+internally by the height condition. If some site were shared, the
+two codes would have the same parity by Lemma~\ref{short}. The
+outgoing and incoming sites differ in height by one, so their
+labels differ in at least three positions, hence in at least four
+by parity. The union would be a larger distance-four code, a
+contradiction. Thus all $M$ sites are replaced together, and
+the row consists of complete layers of $M$ points at heights
+in a translate of $\Z$.
+
+Each of these layers meets every facet of its cube by balance.
+Thus all adjacent rows are nonempty with the same height phase,
+and this propagates throughout. After one vertical translation the
+packing is integral. Each 16-dimensional unit cube has 2048 points.
+By the 16-bit conclusion of Section 2 all points in such a cube
+have a common parity. Since cubes share occupied facets, the parity
+is global. At any vertex of the opposite parity, every choice of one
+sign per axis gives exactly one occupied neighbor among the sixteen
+chosen neighbors, by the cube with that corner and signs. Flipping
+just one sign proves that opposite neighbors always have equal
+occupancy. Translation by two along each axis is consequently a
+period. This proves the assertion.
+\end{proof}
+
+\subsection{Which gaps to use}
+
+We first establish a finite estimate. Let $P$ be finite of size $N$.
+Write $N_Q$ for the size of its row over $Q$ and put
+\[
+  R_0=\sum_Q\min(M,N_Q),\quad
+  S=\sum_{Q,i}(g_i-1),\quad
+  T=\#\{(Q,i):g_i>1+\beta\},\quad K=R_0+T
+\]
+with $\beta>0$ small. The number of gaps is $2^dN-R_0$.
+Mark the first and last $M$ sites of each row, or all if shorter,
+and both endpoints of every gap counted in $T$. There are at most
+$2K$ marked sites.
+
+Fix $0<\eta<1/10$ first. In a row call $M$ consecutive sites a
+block if their height diameter is at most $\eta$ and there is a gap
+of ordinary consecutive heights greater than $1/2$ at either end
+where a neighbor exists. Blocks are disjoint. Use two consecutive
+blocks as an ordered link if they have no intervening site and
+satisfy all the following conditions.
+\begin{enumerate}
+\item All upper-minus-lower height differences are within $\eta$
+of one. The $M$ gaps of \eqref{gap} between corresponding ranks are
+all at most $1+\beta$.
+\item Within each block the labels are distinct and have minimum
+Hamming distance four. Between blocks the minimum Hamming distance
+is at least three.
+\end{enumerate}
+Each block can have at most one upper link and one lower link.
+A gap is used if it joins corresponding ranks in a link.
+
+For each link place an edge between every pair of its sites with
+labels at Hamming distance three, giving it weight $1/35$.
+Merge identical edges by adding weights, and call this weighted
+graph $\Om$. Write $w_e$ for its weights. Its edges are called
+mixed, and have a nominal vector
+\[
+                s_{pq}=(x_q-x_p,\operatorname{sign}(h_q-h_p)).
+\]
+By Lemma~\ref{layers} the sum of the $M$ used gaps minus $M$ for a
+link is exactly the sum of upper-minus-lower heights minus one over
+its edges with these weights. Thus the total over all used gaps is
+\begin{equation}\label{mixed}
+                       D=\sum_{pq\in\Om} w_{pq}(|h_q-h_p|-1).
+\end{equation}
+
+Add a horizontal edge $pq$ with $s_{pq}=(x_q-x_p,0)$ when
+$|x_q-x_p|=2$ and some two-edge path in $\Om$ from $p$ to $q$
+has opposite vertical signs. Keep each such edge once. Denote the
+horizontal set by $\HH$ and the union by $\Ar$. Degrees and weights
+are bounded by absolute constants, by separation and the bounded
+number of incident rows per site. The vertical error on a horizontal
+edge is at most $2\eta$. In all sums each undirected edge is counted
+once unless incidences are specified.
+\subsection{Local consequence of few marks}
+
+In an ideal array, $\Om$ includes all contacts with three horizontal
+units and one vertical unit. Each belongs to exactly $2^{d-3}$ rows
+and has weight $2^{d-3}/35$. The horizontal edges are exactly the
+contacts at equal height. To see the path condition, the contact
+vectors are the signed axes $\pm2e_i$ and all signed quadruples
+on the blocks of the Steiner system at the central word.
+For a horizontal axis step use any mixed triple containing that
+axis and the intermediate point one level above with agreeing
+sign. For a signed horizontal quadruple choose two of its positions.
+The block through these positions and the vertical position uses
+a third horizontal position outside the quadruple, by uniqueness
+on triples. The associated mixed contact agreeing on the chosen
+pair and one level above has label distance three from the far
+endpoint. This gives the path in both cases.
+
+\begin{lemma}\label{compact}
+For each fixed $\eta$ as above there are $\beta>0$, $\delta_0>0$
+and a fixed radius $J$ such that for $0<\delta\le\delta_0$ every
+site $p$ with no mark within distance $J$ has the following
+properties.
+\begin{enumerate}
+\item In every incident row it belongs to a block linked both
+upward and downward.
+\item In the neighborhood of $p$ the incidence lists, weights
+and nominal vectors of $\Om,\HH$ agree with those of some ideal
+array centered at a site. This holds for all edges incident to
+sites within distance ten of $p$, including all local contact
+and path configurations used below.
+\end{enumerate}
+Such sites will be called good. In particular at most $C_\eta K$
+sites are not good and at most $C_\eta K$ gaps are unused.
+\end{lemma}
+\begin{proof}
+Otherwise take examples with $\beta,\delta_0\to0$, $J\to\infty$ and
+an offending site outside the marked neighborhoods. Translate its
+label and height to zero. Pass to a local limit by separation and
+bounded counts, keeping all horizontal labels. In the limit
+$\delta=0$. Every nonempty row is bi-infinite with all gaps one.
+Indeed every bounded site in the sequence has both its $M$-th
+predecessor and successor in each incident row at height differences
+between $1-4\delta$ and $1+\beta$. They stay bounded, and orders can
+be taken to converge on bounded intervals including tie breaks by
+a further subsequence. No intermediate points disappear because of
+separation. Apply Lemma~\ref{perfect}.
+
+In any fixed neighborhood the limits now have whole layers of size
+$M$ in every row, separated by one. In the sequence the corresponding
+blocks and links exist for large indices. Their labels agree exactly
+with the limiting ones, the height inequalities with fixed $\eta$
+have slack, and the rank gap cutoff holds because no nearby endpoint
+is marked. The graphs and weights therefore agree on the specified
+neighborhood, a contradiction. This proves existence of the stated
+parameters. By separation a mark can affect only boundedly many
+sites for fixed $J$. Every gap starting at a good site is used.
+\end{proof}
+
+All constants denoted $C$ in what follows are independent of
+$\eta,\beta,\delta$ for small parameters. Constants allowed to depend
+on the compactness choices carry a subscript $\eta$. The lemma
+and $g_i\ge1-4\delta$ imply
+\begin{equation}\label{aggregate}
+                     S\ge D+\beta T-C_\eta\delta K.
+\end{equation}
+This is why the cutoff $1+\beta$ was imposed even on links satisfying
+the other tests. The gain from every long gap is still available.
+
+\section{Control of transverse changes}
+
+For either type of oriented edge write
+\[
+  \Delta_{pq}=q-p-s_{pq}=(u_q-u_p,r_{pq}),\qquad
+  a_{pq}=s_{pq}\cdot\Delta_{pq}.
+\]
+Thus $a_{pq}$ is independent of orientation. Define
+\[
+   W=\sum_{pq\in\Ar}|a_{pq}|,\qquad
+   U=\sum_{pq\in\Ar}|u_q-u_p|^2,\qquad
+   Z=\sum_{pq\in\Ar} r_{pq}^2 .
+\]
+Our main estimate on these errors will be
+\begin{equation}\label{needed}
+                  U\le C\delta W+C_\eta\delta^2 K .
+\end{equation}
+The issue is that a single edge may turn without changing length
+to first order. We include the elementary rigidity argument,
+adapted from \cite[Section 4]{stars}.
+\begin{lemma}\label{rigid}
+Take zero and the contact vectors of any ideal array at one of
+its sites. A velocity field with zero first-order changes on
+all pairs at distance two is the restriction of an infinitesimal
+Euclidean motion.
+\end{lemma}
+\begin{proof}
+Subtract the velocity at zero and call the other velocities $v_s$.
+The equations are tangency $s\cdot v_s=0$ and
+$t\cdot v_s+s\cdot v_t=0$ for $s\cdot t=2$.
+Write $v_{2\sigma e_i}=E_i+\sigma F_i$ with $E_i,F_i\perp e_i$.
+For a signed quadruple $s$ on a block $B$ and $i\in B$, the
+matching axis equation gives
+\[
+           s\cdot(E_i+s_i F_i)+2s_i v_{s,i}=0.
+\]
+Sum on $B$ and use tangency. Comparison of the coefficients of
+$s_i s_j$ as signs vary gives $F_{i,j}+F_{j,i}=0$ since every
+pair occurs. Subtract the skew map taking $2e_i$ to $F_i$.
+Then $v_{s,i}=-s_i(s\cdot E_i)/2$. Flipping sign $i$ gives
+a contact with unchanged $i$-th velocity component by its
+length equation, yet this formula changes sign. Thus all these
+components vanish and $E_i=0$ by varying signs and blocks.
+
+For $j\notin B$ take a pair $I\subset B$ and the block $B'$ through
+$I\cup\{j\}$. It meets $B$ exactly in $I$. Let $t$ range over its
+signings agreeing with $s$ there. The contact equations give
+\[
+       \sum_{l\in B'\setminus I}t_l v_{s,l}
+           +\sum_{l\in B\setminus I}s_l v_{t,l}=0.
+\]
+Multiply by $t_j$ and average over the two free signs of $t$.
+For fixed signs on $I$, $v_{s,j}$ is a linear form without constant
+term in the two remaining signs of $s$. Thus any monomial in its
+multilinear expansion must use exactly one position of every pair
+of $B$. No subset does, proving the lemma.
+\end{proof}
+
+There is one missing direction in our graph. For a nominal vertical
+axis contact between $p,q$ at heights differing by two, take the
+eight intermediate sites $y$ one level above the lower end $p$
+on any one of the mixed triples at $p$. Their nominal horizontal
+offsets $v_y$ are the eight signings of that triple. They join to
+both endpoints by mixed contacts because of the period two in
+the model. The edges of this intermediate cube are horizontal
+contacts. For the linear openings we have the exact identity
+\begin{equation}\label{vertical}
+          4a_{pq}=\sum_y(a_{py}+a_{yq})
+                    -\sum_{yy'\text{ cube edge}} a_{yy'} .
+\end{equation}
+Here $a_{pq}$ is formed using the nominal vertical step of two.
+Indeed the horizontal contribution in the first sum is
+$2\sum_y v_y\cdot u_y$, exactly the second sum.
+The vertical contribution is eight times the height difference
+minus sixteen, giving the left side.
+
+\begin{lemma}\label{linear}
+At every good site $p$,
+\begin{equation}\label{bounded}
+        \left|\sum_{q:pq\in\Ar}(u_q-u_p)\right|
+                    \le C\sum_{e\in\Ar:\ \di(p,e)\le 10}|a_e|,
+\end{equation}
+where $\di$ denotes distance to the nearer endpoint.
+Consequently \eqref{needed} holds.
+\end{lemma}
+\begin{proof}
+Work first in the model supplied by Lemma~\ref{compact}.
+The sum on the left is the horizontal part of the sum of residual
+displacement differences to all contact neighbors except the two
+vertical axes. As a linear functional of the displacements it
+annihilates translations and skew fields, since the corresponding
+nominal steps sum to zero. By Lemma~\ref{rigid} and finite-dimensional
+linear algebra each component is a linear combination of the
+openings of edges of the closed star. For a vertical axis edge in
+that expression, including one between two neighbors, use
+\eqref{vertical}. The extra sites and edges are within the specified
+neighborhood. All remaining openings occur on $\Ar$ there.
+The finitely many local patterns allow a common constant. The
+displacements here are simply the actual positions minus their
+corresponding positions in the local model. Their horizontal
+differences are $u_q-u_p$ since labels agree up to translation.
+This proves \eqref{bounded} for the actual sites.
+
+Take inner products with $u_p$ and sum on $p$. The sum with sign
+reversed equals $U$. At good sites use \eqref{bounded} and
+$|u_p|\le\delta$, noting that each edge can occur only boundedly
+often. Elsewhere use the degree bound and $|u_q-u_p|\le2\delta$.
+This gives \eqref{needed}.
+\end{proof}
+
+\section{The gain on the height spans}
+\begin{prop}\label{quantitative}
+For appropriate fixed choices of $\eta,\beta,\delta>0$ there is
+$c>0$ such that
+\begin{equation}\label{Sbound}
+                  S\ge cW+\tfrac{\beta}{2}T-\tfrac{\beta}{2}R_0 .
+\end{equation}
+\end{prop}
+\begin{proof}
+First the vertical errors satisfy
+\begin{equation}\label{height}
+                  Z\le C(\eta+\delta)W+C U .
+\end{equation}
+On mixed edges $|a_{pq}|\le\eta+2\sqrt3\delta$ and
+$r_{pq}^2\le2a_{pq}^2+6|u_q-u_p|^2$. The vertical error on a
+horizontal edge is the sum of the signed errors on a chosen path
+of two mixed edges. Use the bounded degree to bound the number of
+uses of any such edge. This proves \eqref{height}.
+
+Give the edges of $\HH$ weight one, keeping $w_e$ on $\Om$.
+Their weights are bounded above and bounded away from zero.
+In $\sum_{\Ar}w_e a_e$ the vertical contribution is exactly
+$D$ of \eqref{mixed}. The horizontal coefficient of $u_p$ vanishes
+at each good site by the opposite signs in the model and the
+constant weight on each type. Thus the sum differs from $D$ by
+at most $C_\eta\delta K$. Since $|s_{pq}|=2$, separation gives
+$2a_{pq}\ge-|\Delta_{pq}|^2$, hence
+$|a_{pq}|\le a_{pq}+|\Delta_{pq}|^2$. It follows that
+\begin{align*}
+      D&\ge c_0 W-C(U+Z)-C_\eta\delta K\\
+       &\ge\big(c_0-C(\eta+\delta)\big)W-C_\eta\delta K
+\end{align*}
+by \eqref{height} and \eqref{needed}, for $c_0>0$ absolute.
+Choose $\eta$ small first, then $\beta,\delta_0,J$ by
+Lemma~\ref{compact}, then $0<\delta\le\delta_0$ small enough.
+Combining with \eqref{aggregate} and $K=T+R_0$ proves the claim.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+First restrict to a ball of radius $R$. For each nonempty row write
+$L_Q$ for its full height span. The sum of its gaps is at most
+$M L_Q$ by telescoping in the $M$ residue classes of ranks. Therefore
+\[
+           2^d N+cW+\tfrac{\beta}{2}T
+                 \le M\sum_Q L_Q+(1+\beta/2)R_0.
+\]
+The prism over $Q$ with that height span lies in the ball of
+radius $R+\sqrt d+\delta$ with the same center, by the distances
+to the extremal points and convexity. These prisms have disjoint
+interiors. Also $R_0=O(R^d)$ by projecting the ball horizontally
+and counting cubes. This proves \eqref{bound} since $M/2^d=1/32$.
+For an ideal array the count follows from the size of its code.
+Every row consists of complete layers, since each length-sixteen
+code of maximum size has balanced coordinates by the two slices
+of size at most $M$.
+
+For a finite change of an ideal array use the entire bi-infinite
+rows. All gaps are one except finitely many, so $R_0=0$ in the
+estimates above when it denotes the allowance for row ends.
+All sums of errors have finite support. In \eqref{needed} one may
+subtract the constant horizontal shift of the original array from
+the multipliers if needed, or sum with $u_p$ itself since every
+nonzero displacement difference has finite support. The compactness
+argument applies unchanged to rows without ends, marking only the
+endpoints of long gaps. Compare each changed row between distant
+unchanged levels using the same first and last $M$ entries before
+and after. The sum of the gaps telescopes to the same value.
+Consequently
+\[
+    2^d\big(|X\setminus P|-|P\setminus X|\big)
+            = S\ge cW+\tfrac{\beta}{2}T .
+\]
+A tie forces $T=W=0$ and hence $U=Z=0$ by \eqref{needed} and
+\eqref{height}. There are no marks. At every site all incident
+rows have complete links in both directions. Each link has the
+connected graph of Lemma~\ref{layers}. Thus both blocks are flat
+with exact height difference one and constant transverse
+displacement across the link. All nonempty rows have this structure.
+Adjacent rows share occupied facets, forcing common displacement
+and phase. After subtracting the displacement Lemma~\ref{perfect}
+gives an ideal array. Since the old and new arrays both have
+periods $2e_i$ in all directions, finite difference implies identity.
+\end{proof}
+
+\section{Two arrays and limiting equality}
+\begin{proof}[Proof of Theorem~\ref{two}]
+Assign each site to an array containing it, resolving any ambiguity
+arbitrarily. The density assertion follows by adding \eqref{bound}.
+For finite changes keep the old assignments on unchanged sites and
+apply the finite assertion separately.
+
+Suppose balls of radii $R\to\infty$ attain the stated density in
+the limit. Each color approaches center density $1/32$ separately.
+Use the finite estimates on the restrictions to these balls.
+For either color
+\[
+                       T+K+W+U+Z=o(R^{16}).
+\]
+Indeed use the prism estimate in the proof of Theorem~\ref{main},
+then \eqref{needed} and \eqref{height}. Place unit mass on each
+marked site and mass $|\Delta_{pq}|^2$ at both ends of each edge
+in $\Ar$, for both colors together. This gives total mass $o(R^{16})$.
+
+Choose a translation center uniformly in the concentric ball of
+radius $R-\sqrt R$. The expected mass in any fixed ball about it
+tends to zero. We can also require that neither color disappears.
+For fixed $L$ the mean count of one color in a radius-$L$ ball
+about this center, divided by $\vol(B_L)$, tends to $1/32$.
+This follows by integrating the counts, since the rim of width
+$\sqrt R+L$ contains only $O_L(R^{16-1/2})$ sites. By
+\eqref{bound} the same ratio is at most $1/32+O(1/L)$, so the
+limiting upper probability of an empty ball for that color is
+$O(1/L)$. Fix $L$ large enough that the union of the two empty
+events has limiting upper probability less than $1/2$.
+A subsequence and translation centers can thus be selected so
+both colors remain and the error mass tends to zero locally.
+Use diagonal selection on integer radii, then local compactness
+by separation. Pass also to limits of the translated horizontal
+grid offsets modulo the horizontal integer lattices in their own
+frames.
+
+In the resulting limit no distinct sites can merge. Each surviving
+site of either color belongs in all its incident rows to complete
+blocks linked above and below, with zero relative errors on the
+edges of each link. Indeed in any fixed neighborhood the approximating
+sites are eventually good. Pass to subsequences fixing the finite
+lists of labels in the links, all at bounded distance, and use
+vanishing mass for the edge errors. The rows have no intervening
+sites between these blocks, by their order in the approximating
+rows. As for finite equality, connectivity forces common transverse
+displacement and exact levels. Adjacent rows share facets, and
+Lemma~\ref{perfect} applies separately to each color after translation.
+The limit therefore has the asserted form. A periodic uncolored
+packing has only translates as translated limits by compactness
+modulo its periods. This proves the last rigidity assertion with
+no periodicity requirement on the coloring.
+\end{proof}
+
+\begin{thebibliography}{5}
+\small\raggedright
+\bibitem{cubes} \emph{Gaussian sums from biased binary cubes},
+companion draft, \code{../../defect/cardinal/mean/cubes/cubes.pdf}.
+\bibitem{tubes} \emph{Arbitrary heights and small sideways motions},
+companion draft, \code{../tubes/tubes.pdf}.
+\bibitem{stars} \emph{Integral kissing configurations in dimension sixteen},
+companion draft, \code{followup/solo16/stars/stars.pdf}.
+\end{thebibliography}
+\end{document}

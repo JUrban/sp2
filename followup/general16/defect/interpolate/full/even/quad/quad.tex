@@ -1,0 +1,465 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A positive matrix kernel for contacts in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}DIRECTIONAL CONTACTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\ssq}{|\xi|^2}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\piv}{\pi i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mm}[1]{\mathsf{#1}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Xq}{X_{\rm p}}
+\newcommand{\Yq}{Y_{\rm p}}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\mat}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\uvec}{\omega}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A positive matrix kernel for contacts in dimension sixteen}\\[4pt]
+{\large\color{ink} Directional weights, sharp Fourier comparison and a displacement bound}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+We construct a positive definite matrix kernel for arbitrary sets
+in $\R^{16}$. At separation two it charges the projection onto
+the contact direction, with the opposite sign on the diagonal.
+At larger distances its two eigenvalues have the same alternating
+sign as a scalar modular function. We compute the precise cone
+of quadratic contact weights compatible with Fourier positivity,
+zero mean and prescribed shell zeros. The proof uses parallel
+trigonometric and hyperbolic inequalities and a finite rational
+coefficient check. On Barnes--Wall and the other even-distance
+equality configurations this gives a discrete Korn inequality on
+all contacts. The terms of both signs beyond contact remain
+essential for the application to unrestricted packings.
+\end{abstract}
+
+\section{Main results}
+
+For a unit column vector $u\in\R^{16}$ set
+\[
+          M(u,t)=(1-t)I/16+t\,uu^\trans.
+\]
+Write $P\preceq Q$ for the positive semidefinite order. A kernel
+inequality with subscript $\rm K$ means the order on the block
+matrices on \emph{every} finite list of points. Use the Fourier
+transform with exponential $e^{-2\pi i x\cdot\xi}$ entrywise.
+
+\begin{theorem}\label{main}
+There is a unique real even Schwartz function $\K$ on $\R^{16}$
+with values in the symmetric $16\times16$ matrices satisfying
+\begin{align}
+  \K(2u)&=-uu^\trans,\qquad
+   \K(\sqrt{2n}\,u)=0\quad(n\ge3),\notag\\
+   \widehat\K(0)&=0,\qquad
+   \widehat\K(\sqrt n\,u)=\partial_r\widehat\K(\sqrt n\,u)=0
+                      \quad(n\ge2) .                         \label{data}
+\end{align}
+These hold for all unit $u$ and the indices are integral.
+Here $\partial_r$ is the usual derivative along a ray.
+Its trace $A$ is the radial contact function of \cite{pole}.
+We have $\K(0)=270I$ and $A(0)=4320$.
+
+For $s>4$ and $\sigma>0$ the two sides have the forms
+\begin{align}
+   \K(\sqrt s\,u)&=A(\sqrt s)\, M(u,\eta(s)),&
+          &1/36<\eta(s)<1,\label{phys}\\
+   \widehat\K(\sqrt\sigma\,u)
+            &=\widehat A(\sqrt\sigma)\, M(u,\theta(\sigma)),&
+          &1/36<\theta(\sigma)<13/54.                       \label{freq}
+\end{align}
+Use the continuous extensions of the scalar ratios at shell
+zeros. The ranges are sharp. In fact $\theta(1)=1/6$ and
+$\theta(\sigma)-1/6$ has the sign of $1-\sigma$.
+The sign of $A(\sqrt s)$ in \eqref{phys} is that of
+$-\sin(\pi s/2)$ and $\widehat A\ge0$, with zeros only at the
+origin and integral squares from two on. We have the sharp
+kernel comparisons
+\begin{equation}\label{blocks}
+        \frac{41}{864} A I\ \preceq_{\rm K}\
+                 \K\ \preceq_{\rm K}\ \frac{83}{288} A I .
+\end{equation}
+\end{theorem}
+
+For example, attach arbitrary real vectors $w_p$ to a finite
+set of centers with minimum separation two. Positivity implies
+\begin{equation}\label{sum}
+ \sum_{\substack{p,q\\|p-q|=2}}
+       \left(w_p\cdot\frac{p-q}2\right)
+       \left(w_q\cdot\frac{p-q}2\right)
+   \le 270\sum_p|w_p|^2+
+          \sum_{\substack{p,q\\|p-q|>2}}
+                            w_p^\trans\K(p-q)w_q.
+\end{equation}
+Pairs are ordered. One may also work per period with periodic
+marks. The signs in \eqref{phys} describe the \emph{matrix}
+at each separation. In particular with a single common mark
+its quadratic form has those signs. For different marks the
+bilinear form can have either sign. No unconditional upper bound
+on density or on the number of contacts at a single site is
+claimed here.
+
+\begin{cor}\label{cone}
+For a real symmetric matrix $T$, there is a positive definite
+real even scalar Schwartz function with the zeros and mean in
+\eqref{data} and value $-u^\trans T u$ at $2u$ if and only if
+\begin{equation}\label{condition}
+             \frac{13}{54}T+\frac{41}{864}(\tr T) I
+                                       \succeq 0 .
+\end{equation}
+It is unique, namely $\tr(T\K)$. If $T$ is positive semidefinite
+and nonzero, its value at squared distance $s>4$ has the same
+sign as $A(\sqrt s)$.
+\end{cor}
+
+\begin{cor}\label{korn}
+Suppose every squared separation of a set in $\R^{16}$ is
+even and at least four. Suppose at each site there are $4320$
+contact vectors $v$ of length two with
+$\sum_v vv^\trans=1080 I$. For every finitely supported vector
+field $w$ on the set, with $\Delta w=w(p+v)-w(p)$, we have
+\begin{equation}\label{energy}
+   \frac{41}{216}\sum_{p,v}|\Delta w|^2
+       \le\sum_{p,v}(v\cdot\Delta w)^2
+       \le\frac{83}{72}\sum_{p,v}|\Delta w|^2 .
+\end{equation}
+The same holds per period for a periodic set and field. All
+contacts count once in each orientation.
+\end{cor}
+The hypotheses hold for Barnes--Wall and all the periodic
+even-distance equality configurations in \cite{mod,korn}.
+The earlier lower bound $1/8$ in \cite{korn} was for a list
+with different multiplicities, selected at vacant sites. Here
+the improvement is obtained with the uniform list.
+
+\section{How the radial functions arise}
+
+We recall the needed interpolation results of \cite{mixed,index}.
+In dimension sixteen an even Schwartz function vanishing on
+all spheres of squared radii $2n$, $n\ge2$, with double Fourier
+zeros on all spheres of squared radii $n$, $n\ge2$, is a
+scalar multiple of the modular function of \cite{mod}. Its
+integral is nonzero for every nonzero multiple. This is the
+angular corollary of the index formula. It proves uniqueness in
+Theorem~\ref{main} and Corollary~\ref{cone} by taking differences.
+
+Write $a,b,c$ for the fourth powers of $\theta_2,\theta_3,\theta_4$
+with nome $q=e^{\pi i z}$, and use
+\[
+ S=a+b,\quad h=c^2/(ab),\quad J=c/(a^2b^2),\quad
+ \ell=\log(a/b),\qquad \psi=\frac{-2-S\ell/c}{abc}.
+\]
+The logarithm is real on the imaginary axis. For a seed $G$
+write
+\begin{equation}
+   \LL[G](s)=4\sin^2(\pi s)\int_0^\infty
+                                G(iy)e^{-\pi s y}\,dy.         \label{lap}
+\end{equation}
+We use this directly for $s>1$, and elsewhere by analytic
+continuation. At infinity subtract the affine times exponential
+terms of exponents $\pi$ and $0$ in $y$, restoring their
+integrals by meromorphic continuation. The sine square cancels
+the poles of order at most two.
+
+Use a scalar radial function $A$ in dimension sixteen and a
+profile $F$ of a radial function in dimension twenty, with
+Fourier formulas
+\begin{align}
+ \widehat A(\sqrt s)&=\frac{8192}{\pi}\LL[X](s),&
+         X&=\psi+\frac{J/3-2\psi}{h},\notag\\
+ \widehat F(\sqrt s)&=-\frac{32768}{\pi}\LL[Y](s),&
+         Y&=\frac1S\left(\frac{\psi}6+
+                                    \frac{\psi-J/6}h\right).   \label{XY}
+\end{align}
+These functions are real and Schwartz. To check the formulas,
+let $A^{(d)}_j$ denote the raw physical columns of
+\cite[Section 6]{index}, before the elliptic correction.
+For $d=16+4\eps$, $\eps=0,1$, the normalized Gaussian
+prefactor and parameter at the physical cusp, with
+$Q=e^{2\pi i\zeta}$, are
+\[
+ K=\frac{64\cdot2^\eps}{\pi}Q
+                 (1+(-8+24\eps)Q+O(Q^2)),\qquad
+ H=256Q+O(Q^2).
+\]
+The seed after removal of this prefactor is
+$S^{-\eps}(\psi+H(\psi-J/6)/h+O(H^2))$.
+Taking the two coefficients gives
+\[
+       A=120 A^{(16)}_1-A^{(16)}_2,\qquad
+       F=-\tfrac{80}{3} A^{(20)}_1-A^{(20)}_2.
+\]
+For dimension twenty the residue coefficients are proportional
+to the coefficients of $K g(H)$, with
+$g(H)=1/2-H/12+O(H^2)$. Their ratio $16-256/6=-80/3$
+makes the residue cancel. Thus $A(2)=F(2)=-1$, and both
+vanish at $\sqrt{2n}$ for $n\ge3$, with double Fourier zeros at
+$\sqrt n$ for $n\ge2$. Also $A(0)=4320$ and $\widehat A(0)=0$
+by \cite{mixed,pole} or by the zero-radius formulas in
+\cite{index}.
+
+Set
+\begin{equation}\label{angular}
+ \K(x)=\frac{A(|x|)}{16}I+
+              \frac{F(|x|)}4(xx^\trans-|x|^2 I/16).
+\end{equation}
+The quadratic entries are harmonic before multiplication by $F$.
+Their Fourier transforms use $-\widehat F$ and the same quadratic,
+by the harmonic lifting formula in \cite[Section 8]{index}.
+This proves \eqref{data}. The two ratios to determine are
+\begin{equation}
+       \eta(s)=\frac{s F(\sqrt s)}{4 A(\sqrt s)},\qquad
+       \theta(s)=-\frac{s\widehat F(\sqrt s)}{4\widehat A(\sqrt s)}.
+                                                     \label{ratios}
+\end{equation}
+\section{Theta estimates used on both sides}
+
+Write $\DD=\pi^{-1}d/dy$. Besides the theta transformations in
+\cite{index}, we use the product and duplication identities
+\cite{dlmf}. Put $E(iy)=-\DD\log (abc)(iy)$. Then
+\begin{align}
+  E(iy)&=1-24\sum_{n\ge1}\frac{n e^{-2\pi ny}}{1-e^{-2\pi ny}},
+      &E(iy)&=\frac{6y/\pi-E(i/y)}{y^2}.                 \label{Einv}
+\end{align}
+Indeed $abc=16q\prod_{n\ge1}(1-q^{2n})^{12}$ and the product
+has weight six under inversion on the imaginary axis. The
+identity $\ell'=\pi i c$ in the complex variable gives
+$\DD\log(a/b)=-c$ and $\DD\log(c/b)=a$ there. Using
+$b=a+c$ and the definition of $E$ gives
+\[
+  \DD\log c=(a+b-E)/3,\qquad
+                  \DD\log a=-(b+c+E)/3.
+\]
+We will use the estimates at $iy$, $y\ge1$,
+\begin{align}
+  9/10\le E\le1,\quad 1\le b\le3/2,\quad
+  a+b\le 11/5,\notag\\ 2\le b+c\le3,\quad
+  0\le c-a\le1,\quad 1-c+a\le25q .                    \label{rough}
+\end{align}
+For explicit checks, $q=e^{-\pi y}<1/23$ and
+\[
+   a\le16q(1+q^2/(1-q^4))^4,\quad
+   b\le(1+2q/(1-q^3))^4,\quad (1-2q)^4\le c\le1 .
+\]
+These follow by the series including the alternating series for
+$\theta_4$. Also $b+c\ge2$ by retaining even powers of the
+nome, $c(i)=a(i)$, and $a/b$ decreases on the imaginary axis.
+Use $\sum_{n\ge1}n q^{2n}/(1-q^{2n})\le q^2/(1-q^2)^3$
+for $E$. This proves \eqref{rough}.
+
+\section{Physical inversion}
+
+For $w=1/2+iy$ define
+\[
+   \Xq(y)=i w^6 X(2-1/w),\qquad \Yq(y)=i w^8 Y(2-1/w).
+\]
+We claim for $s>4$ that
+\begin{align}
+ A(\sqrt s)&=-\frac{16384}{\pi}\sin(\pi s/2)
+                         \int_0^\infty \Xq(y)e^{-\pi s y}\,dy,\notag\\
+ F(\sqrt s)&=-\frac{65536}{\pi}\sin(\pi s/2)
+                         \int_0^\infty \Yq(y)e^{-\pi s y}\,dy .
+                                                            \label{pair}
+\end{align}
+Here are details establishing the signs and the absence of an
+extra residue. In the notation of \cite{index} the seeds in
+\eqref{XY} satisfy the second difference zero under translation
+by two, and
+\[
+ (1-z)^{\nu-2}G(z/(1-z))=-G(z),
+     \qquad (G,\nu)=(X,8),(Y,10).
+\]
+This follows from the transformation laws of $J,\psi,h,S$.
+There are no interior poles. For $Y$ the apparent factor
+$1/S$ cancels since
+\begin{equation}\label{simpleY}
+     6abc^2 Y=-(1+6/h)\ell-3S/c,
+\end{equation}
+using $S^2=c^2+4ab$.
+
+As in \cite[Section 6]{pole}, split \eqref{lap} as
+\[
+ i\left(\int_2^i G(z-2)E_z\,dz+
+          \int_{-2}^i G(z+2)E_z\,dz-
+             2\int_0^i G(z)E_z\,dz\right),\qquad
+ E_z(\xi)=e^{\pi i z|\xi|^2}.
+\]
+Indeed extend the endpoints vertically together and move to
+the three vertical lines for squared frequency $>1$, using
+the second difference. Then continue in squared frequency.
+These paths begin vertically, and the shifted seeds decay
+exponentially at the lower ends. For example $h(iy)$ decays
+exponentially there, $\psi=J M_0(h)$ with $M_0(0)=1/6$ as in
+\cite[Section 2]{index}, and $J(iy)=O(y^6 e^{-\pi/y})$.
+This also gives convergence in Schwartz space.
+
+Apply inverse Fourier transformation and substitute $w=-1/z$.
+The common prefactor is $i(-1)^{\nu/2}$ and the coefficients
+of $e^{\pi i s w}$ on the three paths are
+\[
+        G_\pm(w)=w^{\nu-2}G(\pm 2-1/w),\qquad
+        G_0(w)=w^{\nu-2}G(-1/w)
+\]
+with weights $1,1,-2$. Their initial points are $1/2,-1/2$
+for $+,-$ respectively, and $i\infty$ for the central term.
+Use $G_++G_-=2G_0$ to extend the common endpoint to
+$i\infty$, and move to the vertical paths from $\pm 1/2$.
+There are no poles to cross. At bounded real parts $G_0$
+decays and $G_\pm=O(e^{4\pi\Im w})$ at large height by
+inversion, since $\ell(2-1/w)=2\pi i+\log(c/b)(w)$ and
+$1/h(-1/w)$ has growth $O(e^{2\pi\Im w})$.
+At the lower endpoints the initial approaches are within
+$O(y^2)$ of the vertical at height $y$, so the joins vanish
+by the same exponential cusp estimate using inversion.
+Finally $G_-(w-1)=-G_+(w)$. The two vertical paths therefore
+give $-2(-1)^{\nu/2}\sin(\pi s/2)$ times the respective Laplace
+integral of $iG_+$. Applying the prefactors in \eqref{XY}
+proves \eqref{pair}.
+
+\subsection*{Trigonometric parametrization}
+
+Put $b(w)=U+iV$, $R=|b(w)|$. By duplication, with the right
+sides at $2iy$,
+\begin{equation}\label{dup}
+ R=b,\qquad U=c-a,\qquad V=2\sqrt{ac}.
+\end{equation}
+For instance $\theta_3(w)^2=\theta_3(2w)^2+\theta_2(2w)^2$
+and $2w=1+2iy$. Write
+\[
+  \alpha=\pi-\arg b(w)\in(0,\pi),\qquad
+  v=\sin\alpha=V/R,\qquad t=\cos\alpha=-U/R .
+\]
+Then $c(w)=U-iV$, $a(w)=2iV$ and
+$\ell(2-1/w)=2i\alpha$ by the branch at large height.
+Logarithmic differentiation gives
+\[
+          \DD\alpha=V,\qquad
+     p=-\DD\log V=(2E(2iy)+U)/3.
+\]
+To see the first identity differentiate $\log(c/b)(w)$,
+and for the second apply \eqref{dup} and Section 3.
+We will need
+\begin{equation}\label{phys p}
+       p/R<1,\qquad
+       p/R\ge\begin{cases}-t,&t\ge0,\\1/3,&t\le0.\end{cases}
+\end{equation}
+For $y\ge1/2$ use \eqref{rough}, giving $1/2\le p\le1$,
+$1<R\le3/2$ and $t\le0$. For $y\le1/2$ put $Y'=1/(4y)$.
+By inversion
+\[
+  4y^2(R(y),U(y),p(y))
+              =(R(Y'),-U(Y'),8y/\pi-p(Y')) .
+\]
+Thus $p(y)<R(y)$ since $4/\pi-1/2<1$, and $p(y)\ge U(y)$
+since
+\[
+  p(Y')-U(Y')\le25 e^{-2\pi Y'}
+                  \le50y e^{-\pi}<8y/\pi.
+\]
+For the middle bound use the increase of $e^{-\pi/(2y)}/y$
+for $0<y\le1/2$.
+
+Direct substitution using \eqref{simpleY} now gives
+\begin{align}
+ \Xq&=\frac{R\,a_0}{2 V^4},\qquad
+ \Yq=\frac{b_0}{24 V^4},                                      \label{xp}\\
+ a_0&=v+5v^3/3-(1+2v^2)t\alpha,\qquad
+ b_0=(3-2v^2)\alpha-3vt .\notag
+\end{align}
+For clarity, $h(2-1/w)=-4v^2$, $i w^6 J(2-1/w)=2V/R^4$
+and $i w^6\psi(2-1/w)=(V+U\alpha)/(V^2 R^2)$ by inversion.
+These identities also give \eqref{xp} without any division by
+$U$ at $y=1/2$.
+
+\begin{lemma}\label{physicalineq}
+For every $y>0$, $\Xq>0$ and
+\[
+           1/36< \DD\Yq/\Xq <1.
+\]
+\end{lemma}
+\begin{proof}
+Use primes for $\alpha$ derivatives and set $C=v b_0'$.
+Here $b_0'=4v(v-\alpha t)>0$ since
+$(v-\alpha t)'=\alpha v>0$. Hence $b_0,C>0$.
+We have
+\[
+        \DD\Yq=\frac{R}{24V^4}\big(C+4(p/R)b_0\big).
+\]
+For the upper bound compute
+\[
+ 12a_0-C-4b_0=4(1+t)G,\quad
+ G=(7-4t)v+(5t^2-7t-1)\alpha.
+\]
+Now $G'=v(3(v-\alpha t)+7\alpha(1-t))>0$ and $G(0)=0$.
+This proves $a_0>0$ and the upper inequality by \eqref{phys p}.
+When $t\ge0$ use
+\[
+            (C-4t b_0-a_0/3)'=7v b_0>0,
+\]
+with zero initial value. For $t\le0$ we have
+$a_0\le8/3+3|t|\alpha$, $b_0\ge(1+2t^2)\alpha$, so
+$a_0/b_0\le8/(3\alpha)+3/(2\sqrt2)<4$. In both cases
+\eqref{phys p} gives $C+4(p/R)b_0>a_0/3$, as required.
+\end{proof}

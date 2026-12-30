@@ -4,6 +4,8 @@ The aim is the sharp unrestricted packing bound in 16 dimensions. The soft kissi
 
 ## Results at a glance
 
+* **[Compression of the second shell](incidence/score/strain/compression.pdf)** · [Tests](incidence/score/strain/README.md). The 280 condition holds under explicit small affine strains of complete even examples. A second version works with different choices at each site and gives credit for missing neighbors.
+
 * **[Weighted common neighbors](incidence/score/score.pdf)** · [Tests and proof](incidence/score/README.md). A weighted mean of at most 280 gives the sharp density under either of two distance rules. One allows all squared distances through ten. A correction from actual triangles recovers the entire first-order volume loss near the covered reference packings.
 
 * **[Counting contacts through common neighborhoods](incidence/chords.pdf)** · **[Only one general gap](incidence/gap/README.md)**. Three estimates price contacts above 4320 by chords seen inside a shared neighborhood. A fourth permits every squared chord from six to sixteen outside shared neighborhoods. Inside, it suffices that reflection in the midpoint of the touching pair still gives a packing after adjoining the images.

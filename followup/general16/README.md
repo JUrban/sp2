@@ -8,6 +8,8 @@ The [unrestricted density bound](tier/README.md) is **0.022423511124468**. The t
 
 **[Five short-distance counts give a general bound](tier/README.md)** · [Transfer](tier/criterion.md) · [Verification](tier/replay/). The first two intervals reach squared distances 4.002 and 4.01. Two scores allow mixtures at several radii. Disjoint regions of volume greater than 10.4948018754402 per center can be assigned within radius $\sqrt 3$.
 
+**[Compression of the second shell](angular/soft/incidence/score/strain/compression.pdf)** · [Tests](angular/soft/incidence/score/strain/README.md). The 280 condition holds under explicit small affine strains of complete even examples. A second version works with different choices at each site and gives credit for missing neighbors.
+
 **[Weighted common neighbors](angular/soft/incidence/score/score.pdf)** · [Tests and proof](angular/soft/incidence/score/README.md). A weighted mean of at most 280 gives the sharp density under either of two distance rules. One allows all squared distances through ten. A correction from actual triangles recovers the entire first-order volume loss near the covered reference packings.
 
 **[Counting contacts through common neighborhoods](angular/soft/incidence/chords.pdf)** · **[Only one general gap](angular/soft/incidence/gap/README.md)**. Three estimates price contacts above 4320 by chords seen inside a shared neighborhood. A fourth permits every squared chord from six to sixteen outside shared neighborhoods. Inside, it suffices that reflection in the midpoint of the touching pair still gives a packing after adjoining the images.

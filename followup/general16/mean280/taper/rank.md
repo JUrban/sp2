@@ -137,3 +137,37 @@ $$
 $$
 This proves (4), hence $H^2\le(M+1)H$. The desired bound $H-M\le1$
 follows, including the empty case.
+## Equality in a packing
+
+Suppose $|v|=\sqrt2$. Equality requires a nonempty contributing set.
+In the notation of the proof the possibilities for that set are
+exactly as follows, with all pairs at mutual distance two.
+
+* There are at most $d$ contributors and all are contacts.
+* There are $d$ contributors, of which exactly one is stretched.
+  This requires $h=4/p$.
+
+In both cases $v$ must point along $\sum_i w_i u_i/b_i$. These
+claims concern only the contributors.
+
+Indeed if $M\le p$ every term in the middle sum with $a_i>0$ is
+strictly negative. If $M>p$, the strict inequality $F(r)<2(p-1)$
+forces $T=0$ almost surely, hence $n\le d$. Equality then requires
+$(K-d)U=0$ almost surely. With any stretched point, an outcome
+retaining that point and fewer than $d$ in total is impossible.
+This gives the two lists. Also all $C_{ij}=0$, so the separation bound
+is exact and any stretched leg must use the endpoint value of $h$.
+Equality in Cauchy requires $z_i b_i$ constant and equality in projection
+gives the claimed direction of $v$.
+
+Conversely, in the two lists $C=0$, so for $y=\sum w_i u_i/b_i$
+we get
+$$
+ 2u_i\cdot y=\frac{M b_i^2+w_i(1-a_i/p)}{b_i}
+            =\frac{M+1}{b_i}.
+$$
+Summing against $w_i/b_i$ and normalizing $y$ gives
+$z_i^2=(M+1)/(b_i^2\sum_j w_j/b_j^2)$. Thus $H=M+1$.
+All the $z_i$ exceed one since $M a_i<p$ in the second list
+and every $a_i=0$ in the first. For the stretched leg the strict
+inequality is $(p+1-a_i)a_i<p$, which holds for $0<a_i<1$.

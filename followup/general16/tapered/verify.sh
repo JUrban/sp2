@@ -29,5 +29,6 @@ fi
 if test "$kind" = all || test "$kind" = radial; then
     python -IB check.py . | diff -u checkrad.log -
     python -IB cross.py .
+    python -ISB surplus.py | diff -u surplus.log -
 fi
 echo "Passed $kind checks"

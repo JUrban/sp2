@@ -63,3 +63,34 @@ every subset for the disjoint allocation in the volume theorem.
 Both comparisons are checked by [rational subdivision](check.py) and
 [separate root isolation](cross.py). The shared local certificate
 is identified by its SHA-256 digest.
+## Keep the unused allowances
+
+Use one of the two comparison pairs. Put $N=65535$,
+$F(x)=N e^{-2|x|^2}P_*(4|x|^2)$ and
+$$
+ A=F(0)+g/2+\nu\cdot M,\qquad
+ s(p,X)=\nu\cdot(M-W(p,X))/A,
+ \qquad W_i(p,X)=\sum_{q\in X\setminus\{p\}}b_i(r_{pq}).
+$$
+The [integer data](surplus.log) give $5\nu\cdot M<A$.
+On a finite set $X$ the actual nonnegative local expression at $p$
+after adding the three prices is at least $A s(p,X)$.
+Thus the energy of the unit point masses with kernel $F$ is at
+most $A\#X(1-\bar s)$, with $\bar s$ the mean over $p\in X$.
+With the first comparison this reduces the density bound along a
+sequence by the factor $1-\lim\bar s$ if that limit exists.
+
+With the finite comparison, let $m$ be the volume bound from the
+multiplier. The Cauchy–Schwarz argument gives a union volume of at
+least $m\#X/(1-\bar s)$. Fix $0\le a\le 1/5$ and let $\mathcal P$
+be a whole packing. It admits the allocation
+$$
+ v_p=m(1-2a+s(p,\mathcal P))/(1-a)^2 .
+$$
+Indeed $s(p,\mathcal P)\le s(p,X)$ on every finite subset $X$.
+Summing the demands over that subset and applying the tangent at
+$a$ to $1/(1-\bar s)$ shows its union has sufficient volume. The
+usual finite flow and compactness argument now applies. Taking
+$a=0$ gives every center more than $10.5396277948267$. In the same
+allocation any center without a neighbor below squared distance
+$4.2$ receives more than $12.37266$.

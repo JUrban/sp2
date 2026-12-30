@@ -9,12 +9,15 @@ from pathlib import Path
 
 import sys
 
-assert sys.argv[1:] in ([], ["other"])
-other = bool(sys.argv[1:])
+assert sys.argv[1:] in ([], ["other"], ["motion"])
+motion = sys.argv[1:] == ["motion"]
+other = sys.argv[1:] == ["other"]
 
 
 def read():
-    f = Path(__file__).with_name("other.txt" if other else "blocks.txt")
+    f = Path(__file__).with_name(
+        "motion.txt" if motion else ("other.txt" if other else "blocks.txt")
+    )
     lines = f.read_text().splitlines()
     assert len(lines) == 9
     blocks = []
@@ -108,16 +111,22 @@ def diagonal(x):
         u
         - a(x) * F(x, x, Q(0))
         - (1 - x / 2) / (1 + x / 2)
-        - (x * (Q(1, 50) if other else Q(3, 100)) + 280 * P(4) * (1 - x) ** 3) * g(x)
+        - (
+            x * (Q(1, 10000) if motion else Q(1, 50) if other else Q(3, 100))
+            + 280 * P(4) * (1 - x) ** 3
+        )
+        * g(x)
     ) * g(x)
 
 
 def triple(x, y, z):
     # Sum the three actual kernel values, then clear the shared denominator.
-    e = Q(1, 10000000)
+    e = Q(1, 100000000 if motion else 10000000)
 
     def term(x, y, z):
         def q(u):
+            if motion:
+                return (1 - u) * (1 - u + Q(11, 50) * u**2 + Q(3, 50) * u * (1 - u) * (6 * u - 1))
             return ((1 - u) + (1 - u) ** 3) / 2
 
         neg = P(Q(4)) * q(x) * q(y) * (1 - z) ** 4
@@ -131,7 +140,7 @@ def chord(x, y, z, i):
     hi = lo + 2 if i < 3 else 2 * ((4 + 2 * x) + (4 + 2 * y))
     d = lo + (hi - lo) * z
     cost = P(d) * ((1 - x) * (1 - y)) ** (2 if i == 1 and other else 5)
-    return g(x) * g(y) * (cost - Q(x + y, 10000000)) - F(x, y, d)
+    return g(x) * g(y) * (cost - Q(x + y, 100000000 if motion else 10000000)) - F(x, y, d)
 
 
 def interpolation(m):

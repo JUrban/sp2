@@ -84,6 +84,8 @@ verify_output second -IS interpolate.py other
 verify_output rates -IS rates.py
 verify_output shares -IS shares.py
 verify_output other-shares -IS shares.py other
+verify_output motion -I direct.py motion
+verify_output motion-cross -IS interpolate.py motion
 cd ../gap
 verify_output base -I expand.py base.json
 verify_output plain -IS plain.py base.json

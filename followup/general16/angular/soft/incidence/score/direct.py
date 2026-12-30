@@ -9,7 +9,8 @@ from itertools import combinations_with_replacement
 ctx = fmpq_mpoly_ctx.get(("x", "y", "u"))
 x, y, u = ctx.gens()
 one = 1 + 0 * x
-assert sys.argv[1:] in ([], ["other"])
+assert sys.argv[1:] in ([], ["other"], ["motion"])
+motion = sys.argv[1:] == ["motion"]
 other = sys.argv[1:] == ["other"]
 b = [
     Q(1, 4320),
@@ -85,14 +86,26 @@ from check import show
 
 if __name__ == "__main__":
     assert __debug__
-    A = read(Path(__file__).with_name("other.txt" if other else "blocks.txt"))
+    A = read(
+        Path(__file__).with_name(
+            "motion.txt" if motion else ("other.txt" if other else "blocks.txt")
+        )
+    )
     zero = 0 * x
     assert F(A, zero, zero, u) == price(u)
     print("Eight positive matrices. Contact identity.")
     c = sum(a * q for a, q in zip(v(x), A[0][0])) / b[0]
     D = 2 * g(x) * c - (1 - x) * F(A, x, x, zero) - (1 - x / 2) * (1 + x / 2) ** 3
     D -= (Q(7, 8) if other else Q(21, 25)) * (1 - x) ** 3 * g(x) ** 2
-    show(D - (Q(1, 50) if other else Q(3, 100)) * x * g(x) ** 2, "diagonal with bonus")
+    show(
+        D - (Q(1, 10000) if motion else Q(1, 50) if other else Q(3, 100)) * x * g(x) ** 2,
+        "diagonal with bonus",
+    )
+
+    def qr(i):
+        return (
+            1 - Q(53, 50) * i + Q(16, 25) * i**2 - Q(9, 25) * i**3 if motion else 1 - i + i * i / 2
+        )
 
     def cy(i, j, k):
         return (
@@ -101,13 +114,8 @@ if __name__ == "__main__":
             * g(k)
             * (
                 F(A, i, j, 4 + 2 * k)
-                - g(i)
-                * g(j)
-                * (Q(1, 320) if other else Q(3, 1000))
-                * (1 - i + i * i / 2)
-                * (1 - j + j * j / 2)
-                * (1 - k) ** 4
-                + Q(1, 10000000) * (i + j + k * (1 - k))
+                - g(i) * g(j) * (Q(1, 320) if other else Q(3, 1000)) * qr(i) * qr(j) * (1 - k) ** 4
+                + Q(1, 100000000 if motion else 10000000) * (i + j + k * (1 - k))
             )
         )
 
@@ -117,6 +125,8 @@ if __name__ == "__main__":
         e = 2 if other and low == 8 else 5
         target = g(x) * g(y) * price(d) * (1 - x) ** e * (1 - y) ** e
         show(
-            target - F(A, x, y, d) - Q(1, 10000000) * (x + y) * g(x) * g(y),
+            target
+            - F(A, x, y, d)
+            - Q(1, 100000000 if motion else 10000000) * (x + y) * g(x) * g(y),
             f"opposite chord from {low}",
         )

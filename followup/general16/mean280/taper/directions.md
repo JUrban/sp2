@@ -1,5 +1,7 @@
 # Testing the total weight on three angles
 
+**[Sharp extension](rank.md)** gives the same directional allowance through $h=4/15$ for packing neighbors. The shorter argument below uses weaker assumptions for $h\le1/8$.
+
 [Increasing weights under projection](chain/boost.md) · [Unweighted test](../../angular/record/README.md) · [Weighted degree test](criterion.md)
 
 Fix a site. Label its neighbors of squared distance $4+x_i$ by their

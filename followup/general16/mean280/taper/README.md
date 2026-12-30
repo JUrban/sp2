@@ -7,6 +7,7 @@ squared distance $4+x$. Their directions can approach more closely
 than directions to exact contacts. The aim is to carry strong spherical
 bounds out to a useful value of $h$.
 
+* **[Sharp directional allowance](rank.md)** through $h=4/15$ in dimension 16 and through $h=4/(d-1)$ in every dimension $d\ge8$. A [three-angle test](directions.md) applies it to the weighted kissing problem.
 * **[Increasing weights under projection](chain/boost.md)** gives
   $h=1/3$. The sum of weights at angle at most sixty degrees from
   **any one neighbor direction in the list**, excluding that neighbor,

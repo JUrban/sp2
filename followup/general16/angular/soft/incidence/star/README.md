@@ -1,0 +1,214 @@
+# A sharp bound on contact stars using the chords in each common neighborhood
+
+This result concerns a single center in a packing of unit balls in
+dimension sixteen. Let $X$ be its $n$ contacts, translated so the
+center is zero. Assume that **all squared distances within $X$** belong to
+
+$$ \{4\}\cup[6,10]\cup\{12\}\cup[14,16]. \tag{1} $$
+
+No antipodality or lattice hypothesis is used.
+
+**Simple form.** If the squared distance between any two members of
+$X$ touching a common third member of $X$ is in
+$\{4,6\}\cup[8,28/3]\cup\{12\}$, then $n\le4320$.
+This tests just pairs inside the common neighborhood of two touching
+centers. At equality $X$ is antipodal, has only even squared distances
+and after scaling is a spherical 7-design. Barnes–Wall attains equality.
+
+**Quantitative form.** For $a,b\in X$ distinct let
+$x=x_{ab}=a\cdot b=4-|a-b|^2/2$. Let $m_{ab}$ count the members $c$
+of $X$ with $a\cdot c=b\cdot c=2$. Define
+
+$$
+\begin{aligned}
+ w(x)&=
+ \begin{cases}
+  x+4&-4\le x\le-3,\\
+  x^2(1-|x|)&|x|\le1,\\
+  0&x=\pm2 ,
+ \end{cases}\\
+ \Phi(x)&=
+ \begin{cases}
+    x(1-x)& 0\le x\le1,\\
+    u(u-2/3)(3+5u)/8& x=-u,\quad 0\le u\le1,\\
+    0 &\text{otherwise}.
+ \end{cases}
+\end{aligned}
+$$
+
+For $n\ge4320$ one has, with **ordered** distinct pairs on both sides,
+
+$$
+ 5120(n-4320)(n/4320)^2+\frac{n-2}{12000}\sum w(x_{ab})
+ \ \le\ \sum m_{ab}\Phi(x_{ab}). \tag{2}
+$$
+
+Thus $\sum m_{ab}\Phi(x_{ab})\le (7/20)\sum w(x_{ab})$ suffices for
+the sharp bound and its equality statement. At $n=4320$ the coefficient
+$4318/12000$ exceeds $7/20$. Each excess contact would need more than
+15360 ordered triples with a positively charged chord, since $\Phi\le1/3$.
+The simple form follows because all contributing chord terms there
+are nonpositive. Triangles with a common contact must have squared
+base at most 12 by the cosine bound (project the base endpoints
+orthogonally to the common contact).
+
+**Packing implication.** In an arbitrary packing assume that all squared
+separations lie in $\{4\}\cup[6,10]\cup[12,14]\cup[16,18]\cup\cdots$.
+In a contact star the interval $[12,14]$ still permits $(12,14)$.
+To use (1), exclude $(12,14)$ within any star with more than 4320
+contacts and also apply the indicated common-neighbor test there.
+Then the center density is at most $1/16$, by the
+[reversed kernel](../../../../defect/interpolate/full/even/quad/reverse/reverse.pdf)
+at the switch $S=8$. More generally one can pay positive charges with
+a deficit at other sites or a negative sum at noncontact distances.
+There is no unconditional control of those charges here.
+## The three-point proof
+
+Use $x=a\cdot b$, $y=b\cdot c$, $z=c\cdot a$ and $P_j^d$ the
+normalized zonal polynomial of the unit sphere in $\mathbb R^d$.
+Fixing $c$ as pole gives a positive semidefinite kernel on the other
+vectors by the addition theorem in dimension 15.
+
+$$
+ Q=(1-y^2/16)(1-z^2/16),\qquad
+ Z_j(x;y,z)=Q^{j/2}P_j^{15}\left((4x-yz)/(16\sqrt Q)\right).
+$$
+
+This is the kernel on the normalized orthogonal projections multiplied
+by their lengths (for unit vectors) to the power $j$. When either
+projection vanishes use polynomial continuation. Then the positive
+degrees give zero and degree zero gives one.
+
+Here are all basis choices. For $t$ in the permitted set of products
+use a six-vector $g$ indexed by $I=(-4,-2,-1,0,1,2)$. It is the
+corresponding unit vector at each of these six numbers, linearly
+interpolated on $[-1,0]$ and $[0,1]$, and constant at the $-4$ value
+on $[-4,-3]$. Put $h=(1,280,1024,1710,1024,280)$. Start the column
+$U_j(t)$ with the following rows.
+
+* For $j=0$ use $g-h/4319$, dropping the entry with index zero.
+* For $1\le j\le3$ use $g$, dropping the entry with index $-4$.
+* For $j=4$ and $5$ use the moments $\sum_{i\in I}(i/2)^k g_i$ for
+  $k\in(0,1,2,3)$ and $k\in(0,1,2,4)$ respectively.
+
+Append seven entries to every column. Let $A=t+4$ on $[-4,-3]$,
+$B=t(1+t)$ on $[-1,0]$, $C=t(1-t)$ on $[0,1]$, each zero off its
+given interval. The entries are
+
+$$ A,\ A(2A-1),\ A(2(2A-1)^2-1),\ B,\ Bt,\ C,\ C(2t-1). $$
+
+[star.json](star.json) contains 447 rational numbers. The first three
+are positive coefficients $b_2,b_4,b_6$. The rest are the upper
+triangles, in row order, of symmetric positive definite matrices
+$F_j$, $0\le j\le5$, of orders $12,12,12,12,11,11$. Define
+
+$$
+\begin{aligned}
+ P(x)&=\sum_{j=2,4,6} b_j P_j^{16}(x/4),\\
+ K(x;y,z)&=\sum_{j=0}^5(1+3j^2)Z_j(x;y,z)U_j(y)^tF_j U_j(z),\\
+ D(y)&=K(4;y,y),\\
+ S(x,y,z)&=\tfrac13\sum_{\rm cyc}\left(
+   K(x;y,z)+D(y)/4318+P(x)+P(4)/4319\right).
+\end{aligned}
+$$
+
+The main exact sign test on three distinct indices is
+
+$$ S+\frac{\sum_{\rm cyc} w(x)}{1500000}
+    \le \frac{1}{125}\sum_{\rm cyc}1_{y=z=2}\Phi(x). \tag{3} $$
+
+The second test is a polynomial lower bound for the diagonal.
+
+$$
+ D(t)>\frac{273}{10000}+
+    \sum_{j=1}^6 \alpha_j\left(P_j^{16}(t/4)+1/4319\right), \tag{4}
+$$
+where $10^6\alpha=(106181,691713,1024821,2034854,2612923,934754)$.
+
+Sum (3) over ordered distinct triples. For each pole, including the
+diagonal of $K$ would give a nonnegative sum by the Schur product
+theorem. The actual diagonal terms are multiplied by $(n-2)/4318$.
+The analogous two-point diagonal factor is $(n-1)/4319$ and the
+two-point sum has multiplicity $n-2$. Therefore
+
+$$
+ \sum_{a,b,c\ {\rm distinct}}S
+ \ge (n-4320)\left(
+ \frac{\sum_{a\ne b}D(x_{ab})}{4318}
+ +\frac{n(n-2)P(4)}{4319}\right). \tag{5}
+$$
+
+At $n\ge4320$, each sum of $P_j^{16}(t/4)+1/4319$ over ordered
+distinct pairs is nonnegative, by adding the diagonal. Thus the
+first numerator in (5) exceeds $273 n(n-1)/10000$.
+The exact rational check gives
+
+$$
+ \frac{125\cdot4320}{3}
+ \left(\frac{4319\cdot273}{4318\cdot10000}+
+ \frac{4318}{4319}P(4)\right)>5120.
+$$
+
+The parenthesis in (5) divided by $n^2$ has a lower bound obtained
+by (4) that increases with $n$. Multiplying (5) by $125/3$ and
+using (3) proves (2). In the sum of (3) each ordered pair occurs
+three times for each choice of a third index, and the indicated
+third indices on the right count exactly $m_{ab}$.
+
+If $n=4320$ under the sufficient test, every $w$ vanishes and (5)
+is an equality. Hence all products are in $I$. At each pole the
+sum of the $U_0$ columns is zero by positive definiteness of $F_0$.
+This forces the six multiplicities $h$, including exactly one
+antipode. The three ordinary zonal sums vanish separately, so the
+moments in degrees 2, 4 and 6 agree with those of the sphere. The odd
+ones agree by antipodality. This proves the claimed rigidity.
+## How to verify
+
+Use Python 3.10+ and enable assertions. The first path needs
+python-flint and NumPy and the second only the standard library.
+The shared scalar input [star.json](star.json) has SHA-256
+`47e0ec4df136a662560094770cdb202b528a7eedd39f4581114b5ce12c1be567`.
+
+~~~sh
+set -eo pipefail
+python -IB certify.py star.json | diff -u certify.log -
+python -B diagonal.py star.json | diff -u diagonal.log -
+python -ISB values.py star.json | diff -u values.log -
+~~~
+
+The cyclic expression is symmetric. In a triple take first the
+arguments in $\{-2,2\}$ or in $[-4,-3]$, sorted by label. The long
+arguments are independently $-4+r$ with parameters between zero and one.
+The remaining arguments are in $[-1,1]$. Order the latter by
+decreasing magnitude and test every sequence of signs. Use magnitudes
+$t,tu,tuv$ as many as needed with parameters in $[0,1]$. This
+covers all possibilities in 42 charts including the endpoints.
+The factor $1_{y=z=2}$ can charge a nonzero term only on the two
+charts with two fixed twos and one inner argument.
+
+Let $F$ be the left minus right side of (3) and
+$G=32-2(x^2+y^2+z^2)+xyz$. A Gram determinant gives $G\ge0$.
+Before the substitutions $F$ has total degree at most 16 since the
+columns have degree at most three and $Z_j$ degree at most $2j$.
+The same is true of $D$ with one argument. Each substitution is
+multiaffine, so $F$ has degree at most 16 in each parameter and
+$G$ at most three. The two sign tests use successive bisection,
+stopping only when all tensor Bernstein ordinates of $F$ are
+nonpositive or all those of $G$ are strictly negative.
+
+* [certify.py](certify.py) expands by the Gegenbauer recurrence
+  and converts from the monomial basis. Positive definiteness uses
+  leading minors. The cover has 2245 sign leaves and 1818 outside
+  the Gram region. [diagonal.py](diagonal.py) checks (4).
+* [values.py](values.py) checks positive Schur pivots, uses
+  explicit formulas evaluated on the regular grids of degree 16 and
+  4 for $F,G$ respectively and converts by exact interpolation. All
+  matrix and interpolation scales are positive. After interpolation
+  an integer rescaling with upward rounding and then upper rounding
+  at every bisection preserve sufficient upper bounds. The variables
+  are visited in the reverse order. There are 4846 leaves. The same
+  script verifies (4) and the coefficient comparison independently.
+
+Both covers reached maximum depth 28. The checks are internal.
+The [line theorem](../README.md) has different hypotheses and counts
+common adjacent lines with either sign of the triangular product.

@@ -66,3 +66,7 @@ done
 cd ../incidence
 verify_output check -I check.py lines.json
 verify_output lines -IS lines.py lines.json
+cd star
+verify_output certify -I certify.py star.json
+verify_output diagonal diagonal.py star.json
+verify_output values -IS values.py star.json

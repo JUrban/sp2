@@ -20,7 +20,14 @@ def git(*args):
 if __name__ == "__main__":
     path = Path(sys.argv[1]).absolute()
     section = "overlap" if len(sys.argv) < 3 else sys.argv[2]
-    if section == "flat":
+    if section == "tier":
+        parts.extend(
+            base + name for name in (
+                "flat", "tier", "angular/record", "angular/soft/shell", "angular/soft/grouped",
+                "angular/soft/weighted.md", "angular/soft/caps.md",
+            )
+        )
+    elif section == "flat":
         parts.append(base + section)
     elif section != "overlap":
         raise ValueError(section)

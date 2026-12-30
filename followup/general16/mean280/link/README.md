@@ -1,6 +1,6 @@
 # Mean touching degree without any distance gaps
 
-[Earlier theorem with two gaps](../sphere.md) · [Coefficients](rates.json) ·
+[Two moving cutoffs](bands.md) · [Earlier theorem with two gaps](../sphere.md) · [Coefficients](rates.json) ·
 [First check](verify_rate.py) · [Second check](second.py)
 
 Take $n>0$ unit vectors $X$ in $\mathbb R^{16}$ with distinct products

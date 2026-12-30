@@ -13,6 +13,8 @@ For $3\le d\le16$ and $1\le m\le 2d$, the minimizing set of $m$ separated points
 
 For reflections, retain all simplex vertices and reflect each chosen vertex across its opposite facet. This is a finite packing problem. It leaves the optimal **density** of arbitrary packings open.
 
+A separate [288-center theorem](../bases/README.md) goes beyond twice the dimension with an extra pairing hypothesis.
+
 ## Short review path
 
 1. Read [the table and proof](finite.pdf). Section 3 propagates the answer once the matching wins. The proof uses deletion of a point followed by spectral rounding. Sections 4–6 give explicit stability, including for the positions in space.

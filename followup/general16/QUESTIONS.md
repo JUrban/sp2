@@ -2,9 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 16:59 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 17:32 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
+
+**What would pay for weighted common neighbors?** The [280 test](angular/soft/incidence/score/README.md) has the right first variation after a correction from observed triangles. For arbitrary packings can we exploit both sign rules together? Do actual stars violate the inequality on average? Try to exhibit an obstruction before pursuing a universal 280 inequality. [Incidence within common neighborhoods](angular/soft/incidence/star/README.md) prices excess contacts by shorter chords on the common sphere. Which of those costs survive if the only general chord restriction is the gap between four and six?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
 **Main experiment.** Which constraints across two neighborhoods can give a sharp bound on their union or average? Five short counts now give an [unrestricted density improvement](tier/README.md). The [mean score through six](angular/soft/mean/README.md) is below 8031, still far above the useful threshold near 7200. Making only the number of common contacts sharper would not suffice in the present argument. Even the hypothetical weighted value 533 would leave the [price above 7375](angular/soft/mean/prices.py). The [signed correction](angular/soft/signed/README.md) passes the test on dilation and other small deformations.

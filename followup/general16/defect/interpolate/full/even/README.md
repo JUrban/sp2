@@ -2,6 +2,8 @@
 
 **[Ten-page proof](indexshell.pdf)** · [Source](indexshell.tex) · [Earlier 16D proof](../mixed.pdf) · [Gaussian family](../../pole.pdf) · [Angular plan](plan.md) · [Weights](all.md) · [Moment calculation](exchange.md)
 
+**[Application to quadratic weights, positive matrix kernels and displacement bounds](quad/README.md)**
+
 ## Result
 
 Let $d$ be a positive multiple of four. Sample a radial Schwartz function on $\mathbb R^d$ at squared radii $2n$ starting at $n=N$, and sample its Fourier transform and first derivative in squared radius at $n$ starting at $n=M$. Allow either starting index to be zero. All three lists are rapidly decreasing.

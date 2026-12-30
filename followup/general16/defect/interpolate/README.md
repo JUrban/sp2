@@ -2,8 +2,8 @@
 
 **[Eight-page proof](pole.pdf)** · [Source](pole.tex) · [Plan](plan.md) · [Pole and sign](pole.md) · [Spectral order](order.md)
 
-
 **[Radial Schwartz interpolation](full/README.md)** · **[Index theorem and angular rigidity](full/even/README.md)**
+
 ## Main results
 
 1. **A continuously varying modular pair.** In dimension sixteen with minimum separation two, take any $t>0$. There is an explicit radial Schwartz function $F_t$ equal to the Gaussian $t^{-8}\exp(-\pi |x|^2/t)$ at squared radii $2,4,6,\ldots$. Its error has the sign of $-\sin(\pi |x|^2/2)$ off the origin. Its Fourier transform is positive except at squared frequencies $2,3,4,\ldots$, where it has double zeros. Equivalently the signed correction has simple physical zeros and interpolates both values and first derivatives of a negative Gaussian on the reciprocal shells.

@@ -4,10 +4,14 @@ from fractions import Fraction as F
 from pathlib import Path
 from math import comb, lcm, prod
 from itertools import product, permutations
+import sys
+
+second = "second" in sys.argv
+g = F(16, 3) if second else F(21, 4)
 
 
 def coefficients():
-    with open(Path(__file__).with_name("matrix.txt")) as f:
+    with open(Path(__file__).with_name("second.txt" if second else "matrix.txt")) as f:
         base = int(next(f))
         c = [list(map(int, next(f).split())) for _ in range(8)]
         d = []
@@ -27,6 +31,8 @@ B = [
     F(323, 990),
     F(323, 2574),
 ]
+if second:
+    B[1::2] = [F(19, 12870), F(14, 429), F(4403, 27885), F(1292, 16731)]
 base, C, D = coefficients()
 
 
@@ -44,6 +50,8 @@ def matrix_test():
     for i in range(8):
         x = F(i, 3)
         f = x * (x + 4) ** 2 * (x * x - 1) * (x * x - 4) / 46080
+        if second:
+            f = x * (x + 1) * (x + 12) * (x * x - 1) * (x * x - 4) / 74880
         assert angular(B, x / 4, 1) == f * rise[7]
     print("All leading determinants positive, angular identity verified")
 
@@ -126,13 +134,15 @@ def dot(x, y):
 
 def radial(a, n):
     # a/n is the length, v gives coordinates times 9*n^4
-    x = 8 * a * a - 45 * n * n
+    x = 9 * (a * a) - 51 * (n * n) if second else 8 * a * a - 45 * n * n
     return [9 * n**4, 3 * x * n * n, x * x]
 
 
 def lengths(k):
     lo, hi, d = 229128, 244950, 100000
-    assert 4 * lo**2 < 21 * d * d and hi**2 > 6 * d * d
+    if second:
+        lo = 230940
+    assert lo**2 < g * d * d and hi**2 > 6 * d * d
     return [lo * (k - i) + hi * i for i in range(k + 1)], d * k
 
 
@@ -161,9 +171,10 @@ def contact():
 
         def at(i, j):
             r = R[i]
-            n = 16 * H * r * 7
-            cut = 4 * r * r - 5 * H * H
-            z = 7 * cut + 5 * j * H * H if right else -n + j * (cut + 16 * H * r)
+            l, a0 = (3, 4) if second else (4, 5)
+            n = 4 * l * H * r * 7
+            cut = l * r * r - a0 * H * H
+            z = 7 * cut + a0 * j * H * H if right else -n + j * (cut + 4 * l * H * r)
             a = radial(r, H)
             b = [dot(q, a) for q in C]
             v = -angular(b, z, n)
@@ -174,6 +185,9 @@ def contact():
             x = 8 * H * H - r * r
             p = 3 * x * (x + 4 * L) ** 2 * (x + L) * (4 * L * L - x * x)
             div = 4 * 92160 * L**6
+            if second:
+                p = 2 * x * (x + L) ** 2 * (x + 12 * L) * (4 * L * L - x * x)
+                div = 3 * 149760 * L**6
             return v * div + base * 9 * H**4 * rise[7] * n**7 * p
 
         print("Mixed", right, interval(control(make((20, 7), at))))
@@ -181,17 +195,23 @@ def contact():
 
 def diagonal():
     J = [514, 441, 380, 328, 284, 247, 215, 187, 164, 143, 126, 110, 97]
-    for i in range(12):
+    for i in range(int(second), 12):
 
         def at(k):
-            s = F(84 + i, 16) + F(k, 144)
-            e = F(4, 3) * (6 - s)
+            start = F(84 + i, 16)
+            a, b = max(start, g), start + F(1, 16)
+            s = a + (b - a) * k / 9
+            e = (6 - s) / (6 - g)
             v = [1, 1 - 2 * e, (1 - 2 * e) ** 2]
-            j = F((9 - k) * J[i] + k * J[i + 1], 90000)
+            j = (J[i] + 16 * (s - start) * (J[i + 1] - J[i])) / 10000
             z = F(3927, 2500) * (6 - s)
             return (
                 F(4320 * dot(v, C[0]) - e * sum(cost(D, v, v)), base)
-                - F(27, 25) * F(3, 4) * F(3927, 2500) * (1 - z * z / 6 + z**4 / 120) * j
+                - (F(201, 200) if second else F(27, 25))
+                * (6 - g)
+                * F(3927, 2500)
+                * (1 - z * z / 6 + z**4 / 120)
+                * j
             )
 
         dim, X = make((9,), at)

@@ -2,6 +2,7 @@
 
 from flint import fmpq as Q, fmpq_mpoly_ctx, fmpq_mat
 from math import comb, lcm
+import sys
 from pathlib import Path
 import numpy as np
 from integrals import ceilings
@@ -10,11 +11,19 @@ ctx = fmpq_mpoly_ctx.get(("r", "t", "u"))
 r, t, u = ctx.gens()
 zero = 0 * r
 one = 1 + zero
-g = Q(21, 4)
+second = "second" in sys.argv
+g = Q(16, 3) if second else Q(21, 4)
+bonus = Q(201, 200) if second else Q(27, 25)
+
+
+def multiplier(x):
+    return 8 * (x + 1) * (x + 12) / 13 if second else (x + 4) ** 2
 
 
 def load():
-    lines = Path(__file__).with_name("matrix.txt").read_text().splitlines()
+    lines = (
+        Path(__file__).with_name("second.txt" if second else "matrix.txt").read_text().splitlines()
+    )
     den = int(lines[0])
     rows = [[Q(int(i), den) for i in line.split()] for line in lines[1:]]
     cs, ds = rows[:8], rows[8:]
@@ -34,7 +43,7 @@ def sphere(x, d, n):
 def angular():
     z = sphere(u, one, 7)
     a = 4 * u
-    f = (a + 4) ** 2 * a * (a * a - 1) * (a * a - 4) / 46080
+    f = multiplier(a) * a * (a * a - 1) * (a * a - 4) / 46080
     b = []
     for p in reversed(z):
         h = f.leading_coefficient() / p.leading_coefficient()
@@ -137,6 +146,8 @@ def cover(A, depth=0):
 
 def check(cs, As):
     l, h = Q(2291287, 1000000), Q(244949, 100000)
+    if second:
+        l = Q(2309401, 10**6)
     assert l * l < g and h * h > 6
     unit = (0, 1)
     box = [(l, h), (l, h), unit]
@@ -144,12 +155,12 @@ def check(cs, As):
     d = 4 * r
     c = cross(cs, s)
     first = -d + (s + 4 - g + d) * u
-    second = s + 4 - g + (g - 4) * u
+    charged = s + 4 - g + (g - 4) * u
     X = 4 - s / 2
-    P = (X + 4) ** 2 * X * (X + 1) * (4 - X * X) * (6 - g) / 92160
+    P = multiplier(X) * X * (X + 1) * (4 - X * X) * (6 - g) / 92160
     f = -dot(c, sphere(first, d, 7))
     print("contact to annulus, no charge", cover(controls(f, box)))
-    f = P * d**7 - dot(c, sphere(second, d, 7))
+    f = P * d**7 - dot(c, sphere(charged, d, 7))
     print("contact to annulus, charge", cover(controls(f, box)))
     c = cross(cs, r)
     diag = 4320 * c[0] - (6 - r) / (6 - g) * sum(gram(As, r, r))
@@ -159,11 +170,13 @@ def check(cs, As):
     cap = (6 - g) * Q(3927, 2500) * sinc
     tot = 0
     for i in range(12):
-        a, b = g + Q(i, 16), g + Q(i + 1, 16)
+        a, b = Q(84 + i, 16), Q(85 + i, 16)
+        if b <= g:
+            continue
         J = (ceilings[i] + 16 * (r - a) * (ceilings[i + 1] - ceilings[i])) / 10000
-        margin = diag - Q(27, 25) * cap * J
-        tot += cover(controls(margin, [(a, b), unit, unit]))
-    print("diagonal over 27/25 of required G", tot)
+        margin = diag - bonus * cap * J
+        tot += cover(controls(margin, [(max(g, a), b), unit, unit]))
+    print("diagonal over", bonus, "of required G", tot)
     d = 2 * r * t
     z = -d + ((r + t) ** 2 - 4) * u
     f = -dot(gram(As, r * r, t * t), sphere(z, d, 14))

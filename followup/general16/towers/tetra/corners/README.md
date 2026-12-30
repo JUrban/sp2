@@ -6,13 +6,13 @@ Fix any Steiner quadruple system in dimension sixteen. At a center, prescribe al
 
 Then **every other contact** is an axis, a signed block of the system, or a vector of halves. The kissing bound is 4320. The deletion threshold for determining directions is sharp in the first case. Even the loss of just four individual signings from four different blocks can allow a vector outside this list.
 
-Theorem 2 allows movements of the prescribed sites by up to $1/400$ and counts *all* sites at squared distance at most $4.015$, still with the 4320 bound. With no movement it counts through squared distance $4.06$. The proof uses a bound on the norm over the ordered absolute coordinates and a linear estimate for distance from the maximizers.
+Theorem 3 allows movements of the prescribed sites by up to $1/400$ and counts *all* sites at squared distance at most $4.015$, still with the 4320 bound. With no movement it counts through squared distance $4.06$. The proof uses a bound on the norm over the ordered absolute coordinates and a linear estimate for distance from the maximizers.
 
 The [projection theorem](../tetra.pdf) then needs just 2271 contacts with integer projections on thirteen common axes at a site. Together with [the missing-neighbor theorem](../../../round/missing/missing.pdf) this gives a conditional result on density for a whole packing, stated at the end of the paper. The density tolerance there is existential.
 
 ## Verification
 
-The vertex calculation in Lemma 4 uses three ordered polytopes with 64, 239 and 108 vertices. The exact maxima are all four in squared norm. [Square systems](vertices.py) uses successive differences and determinants. [Independent clipping](slice.py) instead starts with an ordered simplex, tests common active planes for edges, and computes all new vertices by line intersections. [Examples](examples.py) checks the deletion constructions and the stated numerical tolerances. An early check with movement $1/300$ and squared error $1/100$ failed because that radius would not include all outward movements. The displayed example uses $1/400$ and $3/200$, which the updated check verifies.
+The vertex calculation in Lemma 5 uses three ordered polytopes with 64, 239 and 108 vertices. The exact maxima are all four in squared norm. [Square systems](vertices.py) uses successive differences and determinants. [Independent clipping](slice.py) instead starts with an ordered simplex, tests common active planes for edges, and computes all new vertices by line intersections. [Examples](examples.py) checks the deletion constructions and the stated numerical tolerances. An early check with movement $1/300$ and squared error $1/100$ failed because that radius would not include all outward movements. The displayed example uses $1/400$ and $3/200$, which the updated check verifies.
 
 With Python 3.10+, standard library only and assertions enabled, run
 

@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Angular parity and two continuous coordinates},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TWO FREE COORDINATES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\{0,1\}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\angles}{\mathbb R/(2\pi\mathbb Z)}
+\newcommand{\Ham}{d_{\mathrm H}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\degx}{^{\circ}}
+\newcommand{\niq}{\nu_i}
+\newcommand{\mis}{m_i}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Angular parity and two free coordinates}\\[5pt]
+{\large\sffamily A disk inequality for a binary cube times the plane}\\[9pt]
+\end{center}
+\noindent
+Consider sites $(u,x)\in\HH^n\times\R^2$ subject to
+\begin{equation}\label{min}
+   \Ham(u,v)+|x-y|^2\ \ge\ 4
+   \qquad ((u,x)\ne(v,y)).
+\end{equation}
+Here $\Ham$ counts differing bits. Count all the labels over each planar region, including multiplicity at a common position. The upper density is the limsup of the largest count in a disk of radius $R$, divided by $\pi R^2$, as $R\to\infty$.
+
+\begin{theorem}\label{main}
+For every even $n\ge4$ this upper density is at most
+\[
+           \frac{2^{n-1}}{n+2}.
+\]
+It is attained exactly in the lengths where $n+2$ is a power of two. In all other lengths even the supremum is strictly smaller. In the equality lengths every doubly periodic maximizer, after a planar isometry, is of the form
+\begin{equation}\label{lift}
+ \{(u,x)\in\HH^n\times\Z^2:(u,x\bmod 2)\in\CC\},
+\end{equation}
+where $\CC$ is an extended perfect binary code of length $n+2$.
+\end{theorem}
+
+By this we mean a distance-four code obtained by appending an overall parity bit, possibly complemented, to a binary code whose radius-one Hamming balls tile its cube. No linearity assumption is made. We prove a local inequality that holds at every site and determine all packings where it is tight everywhere. A sparse set of defects need not affect upper density.
+
+\begin{cor}\label{integer}
+A packing of minimum separation two in $\Z^n\times\R^2$ has upper center density at most $1/(2(n+2))$ for every even $n\ge4$. For $n=14$ this is $1/32$. In $\R^{16}$ any packing supported on two such sets, independently translated and rotated, has sphere density at most $\pi^8/(16\cdot8!)$. Both bounds in dimension sixteen are sharp.
+\end{cor}
+
+There is complete freedom in the plane over each integer position. For instance, no common set of layer heights, planar grid or relationship between fibers is assumed. The proof uses the discreteness of the first $n$ coordinates. It gives no reduction of general packings to these arrays.
+
+\paragraph{Idea.}
+Each edge of the binary cube gives a plane with two disk sizes. A site gets credit for disk area and pays for overlaps. Each neighbor changing three bits can be accounted for at the three pairs of bits it contains. The price for changing just two bits is higher. To pay it we make a count at each bit and in each direction. The remaining $n-1$ bits are odd in number, so each ray covered by an even number of two-bit neighbors leaves some of the area budget unused.
+
+\section{Disks on the edges of a binary cube}
+
+Write
+\[
+  r=1/\sqrt2,\qquad h=1-r,\qquad s=\sqrt{1+h^2}=\sqrt{5/2-\sqrt2}.
+\]
+For each of the $E=n2^{n-1}$ edges take a separate copy of the plane. At each site $(u,x)$ put a disk centered at $x$ of radius $s$ if $u$ is an endpoint, and radius $r$ if it is adjacent to an endpoint but is not an endpoint itself. In all other cases put no disk. Each site therefore gets total area
+\[
+        D=n\pi\big(s^2+(n-1)r^2\big).
+\]
+For radii $a,b$ let $L(a,b,t)$ be the area common to two disks at distance $t$, including the value zero for $t\ge a+b$. Abbreviate $L_{ab}(t)=L(a,b,t)$.
+
+\begin{lemma}\label{table}
+For two distinct sites with Hamming distance $k$ and planar distance $t$, the sum of their overlaps on all the edges is as follows. The last column names the support of the binary difference as seen from the first site.
+\[
+\begin{array}{cclc}
+\toprule
+ k& t\text{ at least}& W_k(t)& \text{type}\\
+\midrule
+ 0&2& nL_{ss}(t)& A\ \text{(repeat)}\\
+ 1&\sqrt3& L_{ss}(t)+2(n-1)L_{sr}(t)& C\ \text{(singleton)}\\
+ 2&\sqrt2& 4L_{sr}(t)& B\ \text{(pair)}\\
+ 3&1& 6L_{rr}(t)& T\ \text{(triple)}\\
+ \bottomrule
+\end{array}
+\]
+For $k\ge4$ the sum is zero.
+\end{lemma}
+
+\begin{proof}
+Two labels seen on the same edge have distance at most three. Two small disks have zero overlap for $t\ge\sqrt2$. Two identical labels occur together as endpoints on $n$ edges. For adjacent labels one edge has both as endpoints, and each of the other $2(n-1)$ edges incident to one label has the other as an ordinary neighbor. At distance two the four edges on the shortest paths give large-small pairs. At distance three the middle edges on the six shortest paths give small-small pairs.
+\end{proof}
+
+Define constants
+\[
+ a=L_{ss}(2),\qquad b=4L_{sr}(\sqrt2),\qquad
+ p=2L_{rr}(1)=\pi/2-1 .
+\]
+Thus $a$ is the maximum cost of a repeat per coordinate, $b$ the full maximum for a pair, and $p$ the maximum for a triple per constituent pair. We will use
+\begin{equation}\label{constant}
+ \begin{split}
+ &2a+b=\pi(s^2+r^2)-4,\qquad
+ .032<a<.034,\quad .912<b<.920,\quad .285<p/2<.286.
+ \end{split}
+\end{equation}
+Indeed, with $\gamma=\arctan h$, sector areas give
+\[
+ a=2s^2\gamma-2h,\qquad
+ b=4\big(s^2(\pi/4-\gamma)+r^2\pi/4-r\big).
+\]
+For the latter formula take the centers at $(0,0),(1,1)$, with intersections $(1,h),(h,1)$. Elementary numerical inequalities in the paper have short rational checks in the appendix.
+
+\begin{theorem}[Incident overlap]\label{star}
+At each site $z$ in a packing satisfying \eqref{min}, the total $W(z)$ of overlaps with all other sites, summed over the edges, satisfies
+\begin{equation}\label{overlap}
+ W(z)\le 4na+2nb+2n(n-2)p=2(D-n(n+2)).
+\end{equation}
+\end{theorem}
+
+The identity follows from \eqref{constant}. Before proving the inequality, let
+$\delta(z)=D-n(n+2)-W(z)/2$. For any finite set of sites with planar positions in a bounded region $K$, area of the union on each edge is at least the sum of areas minus all pair overlaps there. Charging even for overlaps with sites outside our set yields
+\begin{equation}\label{volume}
+  n(n+2)\#\{z:x_z\in K\}
+    +\sum_{x_z\in K}\delta(z)
+   \ \le\ E\,\vol_2(K+B_s),
+\end{equation}
+where $B_s$ is the closed disk of radius $s$ centered at zero, and $K$ may for example be a disk or a rectangle. Theorem~\ref{star} makes every $\delta(z)$ nonnegative. Taking expanding disks gives the asserted upper density. In a doubly periodic packing attaining the bound, $\delta(z)$ must vanish everywhere.
+
+\section{Angular accounting}
+
+Fix a site and discard all neighbors of zero overlap. All remaining planar displacements are nonzero. Put
+\[
+   \lambda_T(t)=L_{rr}(t)/L_{rr}(1),\qquad
+   \lambda_B(t)=L_{sr}(t)/L_{sr}(\sqrt2).
+\]
+For every triple or pair draw the open arc about its direction of half-width
+$\frac{\pi}{4}\lambda_T(t)$ or $\frac{\pi}{4}\lambda_B(t)$ respectively. Use angular measure $d\mu=2\,d\theta/\pi$, of total mass four. An arc thus has mass $\lambda$. A useful bound, for $t_0$ the minimum radius of its type and $U$ its overlap cutoff, is
+\begin{equation}\label{chord}
+       \lambda(t)\le (U-t)/(U-t_0).
+\end{equation}
+Indeed the derivative of lens area is minus the length of the common chord. Its squared half-length is $(a_1^2+a_2^2)/2-t^2/4-(a_1^2-a_2^2)^2/(4t^2)$ for disk radii $a_1,a_2$, decreasing for $t^2>|a_1^2-a_2^2|$, as holds here. Convexity gives \eqref{chord}. All the lens areas used here are strictly decreasing on the intervals of positive overlap in Lemma~\ref{table}.
+\begin{lemma}\label{ray}
+For a fixed unordered pair of indices $\{i,j\}$, the arcs of all neighbors whose support contains both indices are disjoint.
+\end{lemma}
+
+\begin{proof}
+Let their radii in the plane be $x,y$, with type minima $x_0,y_0$. Their mutual squared planar distance is at least $x_0^2+y_0^2$ by \eqref{min}. The angle between the directions thus has cosine at most
+\[
+  \frac{x^2-x_0^2+y^2-y_0^2}{2xy}
+  \le (x-x_0)+(y-y_0).
+\]
+Write $e_x=(x-x_0)/(U_x-x_0)$ and define $e_y$ likewise. Both denominators are less than $1/2$. Consequently this last bound is at most
+\[
+  (e_x+e_y)/2 \le \sin\big(\pi(e_x+e_y)/4\big).
+\]
+The corresponding angle is at least $\pi/2-\pi(e_x+e_y)/4$, sufficient by \eqref{chord}.
+\end{proof}
+
+For an index $i$ and a ray $\theta$ let $\nu_i(\theta)$ be the number of pair arcs through $i$ covering the ray, and $\tau_i(\theta)$ the number of such triple arcs. By Lemma~\ref{ray},
+\[
+    m_i(\theta)=n-1-\nu_i(\theta)-2\tau_i(\theta)\ge0 .
+\]
+This counts unused partners of $i$. In particular when $\nu_i$ is even, $m_i\ge1$ by parity. Define
+\[
+  F_i=\frac p2 m_i+\frac{b-p}{2}(1-\nu_i).
+\]
+Every pair arc enters twice in $\sum_i\nu_i$ and every triple arc three times in $\sum_i\tau_i$. Hence, with sums over all retained neighbors of the indicated types,
+\begin{equation}\label{balance}
+    \sum_i\int F_i\,d\mu
+      =2nb+2n(n-2)p-\sum_B W_2(t)-\sum_T W_3(t).
+\end{equation}
+
+\paragraph{Angles needed below.}
+At index $i$ consider the pairs containing $i$, the singletons $\{i\}$ and all repeats. The following table gives strict lower bounds on their mutual angles, in degrees. The squared separations follow from \eqref{min}.
+\[
+\begin{array}{c|ccccc}
+ \text{types} &AA&BB&AB&AC&CC\\ \hline
+ \text{minimum squared separation used}&4&2&2&3&4\\
+ \text{angle greater than}&57&47&40&49&57
+\end{array}
+\]
+To see these estimates, bound the cosine by $(x^2+y^2-d^2)/(2xy)$ using the given separation $d$ and the endpoints of the two radii intervals. In each variable the maximum occurs at an endpoint, by differentiation. The intervals for $A,B,C$ are respectively $[2,2s]$, $[\sqrt2,s+r]$ and $[\sqrt3,2s]$.
+
+Since all arcs have half-width at most $45\degx$, three $B$ arcs at the same $i$ cannot cover one ray. Thus the parity information gives the complete list
+\begin{equation}\label{slack}
+\begin{array}{c|c|c}
+ \nu_i& F_i&\text{lower bound}\\ \hline
+ 0& b/2+(p/2)(m_i-1)& .456+.285(m_i-1)\\
+ 1& (p/2)m_i & .285 m_i\\
+ 2& p-b/2+(p/2)(m_i-1)& .110+.285(m_i-1).
+\end{array}
+\end{equation}
+We will use the first row to pay for all singletons and excess repeats.
+
+\section{Singletons and repeats}
+
+For this section fix the index $i$. A singleton always means one with support $\{i\}$. A pair or triple is understood to contain $i$. Let $N_A,N_B,N_C$ denote the corresponding numbers, including all repeats in $N_A$.
+
+\begin{lemma}\label{intervals}
+A singleton at radius $c$ leaves an open angular interval about its direction of half-width $j$ degrees free of pair arcs. The concentric interval of half-width $k$ degrees is free of both pair and triple arcs. The last two columns bound $L_{ss}(c)$ and $L_{sr}(c)$ above.
+\begin{equation}\label{rows}
+\begin{array}{ccrrrr}
+\toprule
+ c_{\min}&c_{\max}&j&k& L_{ss}& L_{sr}\\
+\midrule
+ \sqrt3&1.75&20&8&.285&.0028\\
+ 1.75&1.80&18.5&6&.263&0\\
+ 1.80&1.86&17&3&.207&0\\
+ 1.86&1.90&15&1&.145&0\\
+ 1.90&1.96&14&0&.108&0\\
+ 1.96&2s&10&0&.060&0\\
+\bottomrule
+\end{array}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a triple of radius $t$ or a pair of radius $t$ the minimum mutual separation from the singleton is at least $d=\sqrt2$ or $\sqrt3$, respectively. Consider
+\[
+ \alpha(t)=\arccos\left((c^2+t^2-d^2)/(2ct)\right).
+\]
+On each rectangle the argument is between zero and $.82$ by the endpoint test for the maximum and direct positivity. Its derivative in $t$ is at most $1/c$ since $c\ge d$. Consequently $\alpha'(t)>-1.1$. The upper bound on arc half-width given by \eqref{chord} decreases at rate at least $\pi/(4(U-t_0))>1.1$ radians per unit. It suffices to subtract $45\degx$ from the angle at $t_0$. At the minimum radii for pairs and triples the respective cosine bounds are
+\[
+ \frac{c^2-1}{2\sqrt2\,c},\qquad \frac{c^2-1}{2c}.
+\]
+Substitution of each upper endpoint proves the first assertion. For $k=0$ the smaller interval is empty.
+
+For the last two columns it suffices to use the lower endpoints and
+\[
+ L(a_1,a_2,c)
+ \ \le\ \frac43\sqrt{\frac{2a_1a_2}{a_1+a_2}}\,(a_1+a_2-c)_+^{3/2}.
+\]
+Indeed the horizontal section with the centers on the horizontal axis has length at most the positive part of $a_1+a_2-c-(a_1^{-1}+a_2^{-1})y^2/2$ at height $y$. Integrate this bound.
+\end{proof}
+
+The $j$-intervals from distinct singletons are disjoint by the $CC$ angle bound. On a $k$-interval we have $m_i=n-1$. Thus \eqref{slack} guarantees from each $j$-interval at least
+\begin{equation}\label{price}
+     \frac{.456 j+.285(n-2)k}{45}
+         > L_{ss}(c)+2(n-1)L_{sr}(c).
+\end{equation}
+One can check the strict inequality in the six rows at $n=4$ and compare slopes. In particular the term involving $n-2$ pays more than the increment $2(n-4)L_{sr}(c)$ for $n>4$ when $L_{sr}(c)>0$.
+
+\begin{lemma}\label{rep}
+For each $i$,
+\begin{equation}\label{individual}
+   \int F_i\,d\mu \ \ge\
+   \sum_{\{i\}} W_1(c) +\sum_A L_{ss}(t)-4a.
+\end{equation}
+Equality requires no singletons at $i$, exactly four repeats all at distance two, and $\nu_i=1,\ m_i=0$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+If $N_A\le4$ this follows directly from \eqref{price} and \eqref{slack}. Otherwise $5\le N_A\le6$. In cyclic order of the repeat and pair directions, the sum of successive angles exceeds
+\[
+          57N_A+23N_B\quad\text{degrees}.
+\]
+Indeed a mixed adjacency contributes at least $40=(57+23)/2$, and the pure adjacencies give more than their assigned amounts. Hence $N_B\le3$. The same argument for repeats and singletons with $49=(57+41)/2$ shows $N_C\le1$. In particular rays with $\nu_i=0$ have $\mu$-measure at least one, since each pair arc has measure at most one. They give a total of at least $.456$, plus the terms $.285(m_i-1)$ there. If there is a singleton, those extra terms on its $k$-interval cover $2(n-4)L_{sr}(c)$, by the same slope check as in \eqref{price}. But
+\[
+       2a+L_{ss}(c)+6L_{sr}(c)
+        \le 2(.034)+.285+6(.0028)<.456.
+\]
+Without a singleton the estimate is immediate as well. This proves strictness whenever $N_A>4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{star}]
+Sum \eqref{individual} over $i$ and apply \eqref{balance}. The singleton costs have been counted once and each repeat has been charged $nL_{ss}(t)$. This gives exactly \eqref{overlap}.
+\end{proof}

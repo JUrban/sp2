@@ -1,0 +1,659 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Testing the density with 280 common neighbors},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}WEIGHTED EDGES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\dd}{\mathcal D}
+\newcommand{\err}{\mathcal E}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\pre}{\mathcal L}
+\newcommand{\half}{\tfrac12}
+
+\newcommand{\loc}{\mathcal R}
+\newcommand{\barU}{\mathcal U}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Testing the density with 280 common neighbors}\\[5pt]
+{\large\color{leaf} Two first-annulus estimates in dimension sixteen}\\[7pt]
+{\footnotesize\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\noindent
+Two touching sites of the Barnes--Wall packing have 280 common
+contacts. We use a weighted version of this number to give sharp
+density tests in which \emph{all} squared distances through ten,
+or all through eight and from ten to fourteen, are allowed.
+The two underlying inequalities hold for arbitrary packings. They
+are exact at Barnes--Wall. A correction computable on bounded
+neighborhoods makes the density comparison exact also to first
+order at a class of periodic references.
+
+\section{The two tests}
+We consider unit balls with centers in $\R^{16}$ at separation at
+least two. Write $d_{ab}=|a-b|^2$. For squared distance $d\ge4$ put
+\[
+ x=\frac{d-4}{2},\qquad \ell(d)=(1-x)_+,\qquad
+ p(d)=\ell(d)^4,\qquad q(d)=\frac{\ell(d)+\ell(d)^3}{2}.
+\]
+Define the weighted number of neighbors shared by $a,b$ by
+\[
+ Q_{ab}=\sum_{i\ne a,b}q(d_{ai})q(d_{bi}).
+\]
+Use ordered pairs of distinct sites. In a periodic packing take $a$
+per period and $b,i$ over the whole packing. More generally, the
+notation $\sum_B$ means $a$ lies in a ball $B$ of radius $r$, with
+the other sites unrestricted.
+\begin{theorem}\label{main}
+Assume that along balls realizing the upper number density,
+\begin{equation}\label{ave}
+ E(B)=\sum_B p(d_{ab})(Q_{ab}-280)\le o(r^{16}).
+\end{equation}
+For a periodic packing it suffices to have a nonpositive sum per
+period. Under either squared-distance rule in Figure~\ref{bars} the
+number density is at most $1/16$, so the ball density is at most
+$\pi^8/(16\cdot8!)$. Both bounds are attained.
+\end{theorem}
+
+\begin{figure}[h]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(145,27)
+\put(1,20){\makebox(14,3)[r]{\small $s=8$}}
+\put(1,12){\makebox(14,3)[r]{\small $s=12$}}
+{\color{ink!30}\linethickness{0.25mm}
+\put(21,21.5){\line(1,0){112}}\put(21,13.5){\line(1,0){112}}}
+{\color{leaf}\linethickness{1.6mm}
+\put(21,21.5){\line(1,0){48}}\put(85,21.5){\line(1,0){16}}
+\put(117,21.5){\line(1,0){16}}
+\put(21,13.5){\line(1,0){32}}\put(69,13.5){\line(1,0){32}}
+\put(117,13.5){\line(1,0){16}}}
+\multiput(21,8)(16,0){8}{\color{ink}\line(0,1){1.5}}
+\put(21,4){\makebox(0,3){\small 4}}\put(37,4){\makebox(0,3){\small 6}}
+\put(53,4){\makebox(0,3){\small 8}}\put(69,4){\makebox(0,3){\small 10}}
+\put(85,4){\makebox(0,3){\small 12}}\put(101,4){\makebox(0,3){\small 14}}
+\put(117,4){\makebox(0,3){\small 16}}\put(133,4){\makebox(0,3){\small 18}}
+\put(137,20){\makebox(5,3){$\cdots$}}\put(137,12){\makebox(5,3){$\cdots$}}
+\end{picture}
+\caption{Allowed squared distances in green, endpoints included.
+Both rules continue with $[20,22],[24,26],\ldots$.}\label{bars}
+\end{figure}
+\noindent
+Both assumptions matter in the proof. In particular we do not
+know \eqref{ave} for arbitrary packings.
+\newpage
+\section{The signed comparison}\label{all}
+
+For $s=8,12$ put $X=4-d/2$ and take
+\begin{equation}\label{L}
+ L_8(d)=\frac{(X+4)^2(X+2)X^2(X^2-1)}{576000},\qquad
+ L_{12}(d)=\frac{(X+4)^2(X+2)^2X(X^2-1)}{1105920}.
+\end{equation}
+We use the constants
+\[
+\begin{array}{c|ccc}
+ s&\alpha=L_s(4)&L_s(0)=1-280\alpha&\beta\\\hline
+ 8&3/1000&4/25&3/100\\
+ 12&1/320&1/8&1/50
+\end{array}
+\]
+and the following functions of squared distance. Set
+\[
+ D(d)=\frac{128(6-d)(8-d)}{d^5}+\beta x(1-x)\quad(4\le d\le6),
+ \qquad D(d)=0\quad(d>6).
+\]
+For $d=d_{ab}$ put
+\begin{equation}\label{charge}
+ J_{ab}=
+ \begin{cases}
+ 0&d<6,\\
+ L_s(d)\displaystyle\sum_{i\ne a,b}\big(\ell(d_{ai})\ell(d_{bi})\big)^j&d\ge6,
+ \end{cases}
+\end{equation}
+where $j=6$ except that $j=3$ if $s=12$ and $8<d<10$.
+The only open interval where $J$ can be positive is $(10,12)$ for
+the first rule and $(8,10)$ for the second.
+
+\begin{theorem}\label{finite}
+For an arbitrary finite packing of $N$ unit balls in $\R^{16}$,
+\begin{equation}\label{ineq}
+ \sum D(d_{ab})\ \le\
+ 4320N+\alpha\sum p(d_{ab})(Q_{ab}-280)+\sum J_{ab}.
+\end{equation}
+One may add the nonnegative terms in \eqref{bonus} to the left.
+The inequality holds per period, and in a ball window with
+an additive $O(r^{15})$ for $r\ge1$.
+\end{theorem}
+
+\paragraph{The contact calculation.}
+Take a single center with $n>0$ contacts. Write $k$ for the
+average degree within this set, joining touching members. Each
+$L_s$ has positive coefficients in normalized zonal polynomials
+of the angular product $1-d/8$ through degree seven and constant
+coefficient $1/4320$, as verified in Section~\ref{arithmetic}.
+Thus $n^2/4320\le n L_s(0)+\sum L_s(d_{ab})$ with the last
+sum over distinct contacts. For $s=8$, excluding squared chords
+in $(4,6)$ and $(10,12)$, or for $s=12$, excluding $(4,6)$
+and $(8,10)$, gives
+\[
+ n-4320\le4320\alpha(k-280).
+\]
+At $n=4320$, $k\le280$, every chord has even square and all
+zonal sums of degrees one to seven vanish. The contacts after
+scaling are a spherical $7$-design.
+\newpage
+\section{Passage to density}\label{fourier}
+
+We use the family $G_c$ of \cite[Sections 2, 3 and 5]{rev}. For
+$c\ge C=24576/5$ this is a radial Schwartz function on $\R^{16}$
+with nonnegative Fourier transform of value $16c$ at zero. Write
+$w_c(d)=G_c(\sqrt{d})$. Then
+\[
+ w_c(0)=c-4320,\quad w_c(4)=1,\quad w_c(2j)=0\quad(j\ge3).
+\]
+For $c=H(s)$, where $H$ is the strictly decreasing ratio of
+Laplace integrals in \cite{rev}, $w_c$ has the sign of
+$\sin(\pi d/2)$ on $4<d<s$ and the opposite sign above $s$.
+The kernel comparison in \cite[Lemma 4]{soft} and monotonicity
+in $c$ on the first annulus give
+\begin{equation}\label{maj}
+ w_c(d)\le w_C(d)\le\frac{128(6-d)(8-d)}{d^5}\le D(d)
+ \qquad(4\le d\le6).
+\end{equation}
+
+Write $V=\vol(B)$ and $N$ for the number of centers in $B$. Define
+\begin{align}
+ \pre_c(B)&=\sum_B w_c(d_{ab})-4320N, \notag\\
+ \calS_{c,s}(B)&=\alpha E(B)+\sum_B
+      \big[w_c(d_{ab})-D(d_{ab})+J_{ab}\big].\label{upper}
+\end{align}
+Here the index $s$ selects the constants and prices in
+Section~\ref{all}. For any such packing,
+\begin{equation}\label{transfer}
+ c\left(16N^2/V-N\right)
+ \le\pre_c(B)+O(r^{15})
+ \le\calS_{c,s}(B)+O(r^{15}).
+\end{equation}
+For the first comparison use the positive kernel on the counting
+measure in $B$ minus $(N/V)\ones_B\,dx$, as in \cite[Section 5]{soft}.
+The two integrals with a Lebesgue factor use the integral $16c$
+of the kernel. Rapid decay and separation bound all errors from
+the boundary by the indicated order, including passage from two
+to one site in the window. Theorem~\ref{finite} gives the second
+comparison. One may use a period of volume $V$ and drop both errors.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $c=H(s)$ for the chosen rule. The summands in brackets in
+\eqref{upper} are nonpositive by \eqref{maj} and the two sign rules on
+the longer chords. Thus \eqref{ave} and \eqref{transfer} give the
+announced bound. Barnes--Wall has number density $1/16$, even
+squared distances and 280 common contacts on each contact edge.
+Since $\ell$ vanishes from squared distance six on, both tests are exact.
+\end{proof}
+
+The signs are sufficient conditions. For arbitrary distances we
+can retain cancellations in \eqref{upper}. A nonpositive upper limit
+of $\calS_{c,s}(B)/V$ would suffice, including the deductions described
+below. No such general upper estimate is proved here.
+
+\newpage
+\section{The local inequalities}\label{angular}
+
+Take two legs with squared lengths $4+2x,4+2y$ and opposite squared
+chord $d$. For $0\le x,y\le1$ let
+\[
+ T_0=1,\quad T_1=1+(x+y)/4-d/8,\quad
+ (k+14)T_{k+1}=(2k+14)T_1T_k-k(1+x/2)(1+y/2)T_{k-1}.
+\]
+These are the normalized zonal polynomials in dimension sixteen
+with one multiplier $(1+x/2)^{k/2}$ at each leg of parameter $x$.
+Write $L_s(d)=\sum_{k=0}^7 b_k T_k(0,0,d)$ and take the matrices
+$M_k$ from Section~\ref{arithmetic}. Define
+\begin{align*}
+ v_i(x)&=\binom5i x^i(1-x)^{4-i}\quad(0\le i\le4),&
+ g(x)&=(1+x/2)^4,\\
+ h(x)&=v(0)^t M_0v(x)/b_0,& A(x)&=(1-x)/g(x),\\[-1pt]
+ F(x,y,d)&=\sum_{k=0}^7 v(x)^t M_k v(y) T_k(x,y,d).
+\end{align*}
+In particular the upper number in the binomial coefficient is five.
+Set $d_x=4+2x$ and $U_a=\sum_{b\ne a,\ d_{ab}\le6} A(x)h(x)$
+with $x=(d_{ab}-4)/2$. For a short edge define
+\[
+ B(d_x)=2A(x)h(x)-A(x)^2 F(x,x,0)-D(d_x)-280\alpha p(d_x).
+\]
+Set $B=0$ above six. Here $B(d)$ is a function of one squared
+distance and $B$ without argument denotes the ball window.
+
+For three sites let the opposite squared distances be $d_1,d_2,d_3$.
+For $(i,j,k)$ running over the cyclic permutations define
+\begin{align}
+ R_\triangle=\sum_{\rm cyc}\Big[
+ &\alpha q(d_i)q(d_j)p(d_k)
+ +\ones_{d_k\ge6} L_s(d_k)\{\ell(d_i)\ell(d_j)\}^{j_k}
+ \notag\\
+ &-A(x_i)A(x_j)F(x_i,x_j,d_k)\Big],\label{res}
+\end{align}
+where $j_k$ is the power in \eqref{charge} and $x_i=(d_i-4)/2$.
+The entire summand is set to zero if either leg exceeds six in square.
+
+\begin{lemma}\label{surpluses}
+The $b_k$ are positive with $b_0=1/4320$, and $M_k$ is positive
+definite with $(M_k)_{00}=b_k$. Also $B(d)$ and $R_\triangle$
+are nonnegative on all packing edges and triangles.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{finite} given Lemma~\ref{surpluses}]
+Fix the center $a$. Sum $A(x)A(y)F(x,y,d)$ over all ordered pairs
+of its neighbors through six, including repeats. Each degree
+contributes a nonnegative amount by the addition theorem. Projection
+onto $v(0)$ in the $M_0$ inner product gives a lower bound
+$b_0 U_a^2$ for degree zero.
+\newpage
+Use $U_a^2/4320=2U_a-4320+(U_a-4320)^2/4320$.
+Subtract the repeated pairs using the definition of $B(d)$.
+Sum the remaining terms by triangles, with every unordered
+triangle appearing twice in \eqref{res}. Moving the contribution
+$280\alpha p$ to the right gives \eqref{ineq} with
+\begin{equation}\label{bonus}
+ \frac1{4320}\sum_a(U_a-4320)^2
+ +\sum_{a\ne b}B(d_{ab})+2\sum_{\triangle}R_\triangle
+\end{equation}
+added to the left. All terms have bounded range. This proves
+the window and period statements too.
+\end{proof}
+
+\section{Exact verification}\label{arithmetic}
+\begin{proof}[Proof of Lemma~\ref{surpluses}]
+The data are in \code{blocks.txt} for $s=8$ and \code{other.txt}
+for $s=12$, in the directory containing this paper. The first
+line is $10^{11}$. Lines two through nine give the upper triangles
+of $M_k$ in row order, in units of $b_k/10^{11}$.
+Compute the eight $b_k$ by solving the contact identity at eight
+distinct chords. Verify the coefficient signs, normalization and
+the signs of all leading minors.
+
+For the diagonal test cancel $1-x$ and multiply by $g(x)^2$.
+For three short sides check \eqref{res} on the whole cube
+by multiplying by $g(x_1)g(x_2)g(x_3)$. For two short sides and
+a chord $d\ge6$ only one term can contribute. Divide by the leg
+multipliers and test
+\[
+ F(x,y,d)\le g(x)g(y)(1-x)^{j-1}(1-y)^{j-1} L_s(d)
+\]
+on $6\le d\le16+4x+4y$. The upper endpoint follows from
+$|u-v|^2\le2(|u|^2+|v|^2)$. Split at $8,10,12$ and parametrize each
+interval affinely on the unit interval. The test at zero leg
+multipliers is by continuity. The scripts keep also small positive
+margins in the triangle tests.
+
+The degree is at most 16 for the diagonal, at most 12 in each
+variable for the cyclic condition and at most $(11,11,7)$ for the
+first three chord intervals. The last interval has bound $(16,16,7)$
+since its chord endpoint is linear in both leg parameters.
+Here the kernel uses at most $4+7$ degrees in a leg and the last
+chord price at most $4+5+7$.
+
+The two exact implementations use the monomial expansion and scalar
+interpolation respectively, each followed by a Bernstein subdivision.
+All ordinates are nonnegative on the final boxes.
+\begin{center}\small
+\begin{tabular}{clrrl}
+\toprule
+$s$&Method&Diagonal&All short&Four chord intervals\\
+\midrule
+8&Expansion&2&191&4,\ 11,\ 12,\ 77\\
+8&Interpolation&2&128&5,\ 16,\ 14,\ 54\\
+12&Expansion&2&118&3,\ 8,\ 5,\ 87\\
+12&Interpolation&2&109&4,\ 9,\ 5,\ 84\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+\newpage
+\section{A correction using the measured edges}\label{correct}
+
+The bound \eqref{transfer} permits subtracting any part of
+\eqref{bonus}. We will subtract a quantity with a simple cap
+per edge, using no correspondence to a lattice or reference
+packing. The point of the cap is to retain a test by the weighted
+edge count whenever the measured surpluses suffice.
+
+For a short edge of squared length $d$ take
+\[
+ (d_0,u)=
+ \begin{cases}(4,d-4)&4\le d\le5,\\
+               (6,6-d)&5<d\le6.
+ \end{cases}
+\]
+For longer edges let $d_0$ be the nearest even integer, breaking
+ties downward, and set $u=0$. In a triangle give each short
+edge $e$ weight $c_e u_e$, according to the following rule.
+If the other two rounded squares form the unordered pair
+$\{4,z\}$, with repetitions allowed and $z$ in the appropriate
+row in Table~\ref{localrows}, use
+\begin{equation}\label{partial}
+ c_e=\left.\frac{d}{dt}
+ R_\triangle(d_0+\sigma t,4,z)\right|_{t=0+},
+ \qquad
+ \sigma=\begin{cases}1&d_0=4,\\-1&d_0=6.\end{cases}
+\end{equation}
+Otherwise give it zero weight. The long edges have zero weight.
+Here and below the surplus is the unmodified expression
+\eqref{res}, omitting the auxiliary margins of the exact checks.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{c|rrrrrrr}
+\toprule
+$d_0\backslash z$ &4&6&8&10&12&14&16\\
+\midrule
+4&280&1024&1710&1024&280&--&1\\
+6&72&378&1080&1260&1080&378&72\\
+\bottomrule
+\end{tabular}
+\caption{Permitted $z$ in the derivative rule. The entries count contacts
+of one endpoint at squared distance $z$ from the other in the
+references of Section~\ref{volume}. A dash excludes that $z$.}\label{localrows}
+\end{table}
+
+All these coefficients are nonnegative, verified below.
+Divide the triangle surplus among the edges in proportion to these
+weights, with no shares when their sum vanishes. For an unordered
+short edge $e$ let $P_e$ be the sum of its shares plus $B(d_e)$.
+Use the same value on both orientations. Define
+\begin{equation}\label{cap}
+ I_e=\min(P_e,\lambda_{d_0}u_e),\qquad
+\begin{array}{c|cc}
+ s&\lambda_4&\lambda_6\\\hline
+ 8&11/100&98567/1944000\\
+ 12&9/1600&341707/6220800
+\end{array}
+\end{equation}
+and set $I_e=0$ on longer edges. For any packing one may replace
+$\calS_{c,s}(B)$ in \eqref{transfer} by
+\[
+ \calS^*_{c,s}(B)=\calS_{c,s}(B)-\sum_B I_{ab}.
+\]
+Indeed each unordered triangle occurs twice in \eqref{bonus} and
+each edge carries the same credit in both orientations. Only
+triangles with at least two short edges can have positive surplus.
+
+\newpage
+\section{Restoring the full first variation}\label{volume}
+
+Let $Y$ be a periodic reference of number density $1/16$, with
+even squared distances, 4320 contacts at each site and
+infinitesimally jammed contact stars on their spheres. The latter
+condition means that tangential velocities with nonnegative
+first-order changes of all contact lengths in the star are
+infinitesimal rotations. These are the reference hypotheses in
+\cite{slopes}. They include Barnes--Wall and nonlattice examples
+\cite{stars}.
+
+Let $f$ place all sites of $Y$ injectively in a packing $f(Y)$.
+Assume that for each $a\in Y$ some orthogonal map $Q_a$ satisfies
+\[
+ |f(b)-f(a)-Q_a(b-a)|\le\delta\qquad(|a-b|=2)
+\]
+for a sufficiently small fixed $\delta>0$. Count sites $a$ with
+$f(a)\in B$ and use the measured squares $d_{ab}=|f(a)-f(b)|^2$.
+Put
+\begin{align*}
+ b_a&=\sum_{b:\,|a-b|^2=4}(d_{ab}-4),&
+ H_B&=\sum_{a:\, f(a)\in B}\ \sum_{b:\,|a-b|^2=6}(6-d_{ab})_+,\\
+ \dd&=V/16-N,&
+ \err&=r^{15}+\sum_{a:\,f(a)\in B}b_a^2 .
+\end{align*}
+All constants below can depend on $Y$. There is no uniform
+displacement restriction on the individual sites.
+
+\begin{theorem}\label{volumeT}
+With $C=24576/5$, the cost in \eqref{upper} satisfies
+\begin{align}
+ \calS_{C,s}(B)&=-\gamma_s C\dd+\lambda_6 H_B+O(\err),
+ \qquad
+ \gamma_8=\frac{1949}{2048},\quad
+ \gamma_{12}=\frac{32687}{32768},\label{rates}\\
+ \calS^*_{C,s}(B)&=-C\dd+O(\err).\label{perfect}
+\end{align}
+\end{theorem}
+The coefficient in \eqref{perfect} equals that of the original
+modular sum. For $\BW$, the compression estimate of \cite[Section 7]{ring}
+gives even without correcting
+\[
+ \calS_{C,s}(B)\le
+ -\left(\gamma_s-\frac{320}{9}\lambda_6\frac{2160}{C}\right)C\dd
+ +O(\err).
+\]
+The remaining fractions for $s=8,12$ are respectively
+$79339/497664$ and $1108801/7962624$.
+
+\begin{proof}[Proof of Theorem~\ref{volumeT}]
+We use the volume and Fourier summation estimates in
+\cite[Theorem 2]{slopes},
+\begin{equation}\label{input}
+ \sum_{a:\, f(a)\in B} b_a=2160\dd+O(\err),\qquad
+ \pre_C(B)=-C\dd+O(\err).
+\end{equation}
+\newpage
+We use also the following consequences of the same proof.
+The contact stars of $Y$ are spherical $7$-designs and antipodal.
+All distances change by factors $1+O(\delta)$. Within any bounded
+neighborhood of $a$ the placements agree with one rigid motion up
+to $O(L_a)$, where $L_a$ is the sum of the $b_i$ on a possibly
+larger bounded neighborhood. Thus errors $O(L_a^2)$ sum to
+$O(\err)$. In particular on contributing triangles the rounded
+distances agree with the reference squares for small enough $\delta$.
+
+\paragraph{The angular squares.}
+In the proof of Theorem~\ref{finite} the only inequalities apart
+from the measured surpluses in \eqref{bonus} were sums of squares.
+For $k>0$ these are squares of sums of degree $k$ spherical harmonics
+with the continuous radial weights and matrix factors. At a reference
+star they vanish by the design property. At $k=0$ the sum of
+the columns with factors $A$ is $4320v(0)$ there, so the component
+orthogonal to $v(0)$ also vanishes, and $U_a=4320$.
+The new legs from six have weight $O(L_a)$, and these finitely
+many sums at a displaced star differ by $O(L_a)$ from the sums
+at the corresponding rotated reference. Hence
+\begin{equation}\label{squares}
+ \calS_{C,s}(B)-\pre_C(B)=
+ \sum_B B(d_{ab})+2\sum_{\triangle\ \text{in } B}R_\triangle+O(\err).
+\end{equation}
+One may take only triangles wholly inside, using the boundary error.
+
+\paragraph{The individual shares.}
+For each contributing triangle
+\begin{equation}\label{linear}
+ R_\triangle=\sum_{e\subset\triangle} c_e u_e+O(L_a^2)
+\end{equation}
+with zero terms for long edges. To see this, expand on each side
+of the break at six. When the varying edge passes six the two formulas
+agree at six since $L_s(6)=0$, $p(6)=q(6)=0$ and $A(1)=0$.
+At the exponent changes at eight and ten the chord price vanishes.
+The triangle surplus is zero at the reference. If two legs are
+contacts and the opposite square varies at or above six, the
+corresponding first derivative of the surplus is zero by
+$F(0,0,d)=L_s(d)$. This remains true on both sides of any switch
+of $j$ since the multipliers are one there at reference contacts.
+With fewer than two active legs the value is zero. A single
+leg entering from six can give a linear term only if another
+leg is a contact. These are precisely the one-sided derivatives
+in \eqref{partial}. The same argument for two contacts and a
+third side at four uses the cyclic expression with all three
+charges. This proves \eqref{linear}.
+
+If the weights have positive sum, the share for $e$ differs from
+$c_eu_e$ by at most the error in \eqref{linear}. The assertion
+also holds if every weight is zero.
+
+\newpage
+\paragraph{Summation around an edge.}
+The counts in Table~\ref{localrows} follow from the design moments.
+At square four the inner products against the contact star lie
+in $\{0,\pm1,\pm2,\pm4\}$ by integrality, antipodality and separation.
+There is one vector at each extreme, and the other counts follow
+from the moments of orders zero, two and four. At square six the
+products are integers from $-3$ to $3$, so the moments of orders
+zero, two, four and six determine all counts. For a vector of
+squared length $d_0$, the moment sum of order $2j$ is
+\[
+ 4320\prod_{i=0}^{j-1}\frac{4d_0(2i+1)}{16+2i}.
+\]
+At four omit the endpoint itself from the table.
+
+Let $B'_{\rm in}(d_0)$ denote the derivative along $d_0+\sigma t$
+from \eqref{partial}. Denote by $c(d_0,z)$ the coefficient there
+and by $n(d_0,z)$ the entries in Table~\ref{localrows}. The exact
+identities used here are
+\begin{equation}\label{constant}
+ B'_{\rm in}(d_0)+\sum_z (2-\ones_{z=4})n(d_0,z)c(d_0,z)
+ =\lambda_{d_0}.
+\end{equation}
+The factor counts common contacts once and the other contacts
+at the two ends separately. For verification, the script
+\code{shares.py} multiplies each single-variable expression by
+$g(x)^2$. When varying a leg into the short interval the opposite
+fixed chords outside it are even, hence the long price vanishes.
+After multiplication each expression is polynomial of degree at
+most seventeen. The script differentiates by interpolation on
+21 nodes from $t=0$ to $t=5/4$, in steps of $1/16$, dividing by
+the multiplier at zero. It checks all signs and \eqref{constant}
+as exact fractions.
+
+Consequently $P_e=\lambda_{d_0}u_e+O(L_a^2)$ at each short edge.
+Taking the minimum in \eqref{cap} preserves this expansion. Any
+unassigned triangle surplus has zero linear term. Applying
+\eqref{squares} gives
+\[
+ \calS_{C,s}(B)-\pre_C(B)=\sum_B I_{ab}+O(\err)
+ =\lambda_4\sum_{a:\,f(a)\in B}b_a+\lambda_6 H_B+O(\err).
+\]
+Use \eqref{input} and $\gamma_s=1-2160\lambda_4/C$
+to obtain both conclusions.
+\end{proof}
+
+The correction depends only on measured distances, even when the
+packing is far from every reference. The expansion uses a global
+correspondence to a reference. No radius of validity for the
+expansion has been estimated here.
+\newpage
+\section{Dilation check and reproduction}
+
+A useful diagnostic is to multiply all squared distances of
+Barnes--Wall by $1+\eta$ with $\eta\ge0$. The signed modular
+sum per center has derivative $-8C$ at $\eta=0$ by \eqref{input},
+taking the window limit first. Only the original contacts count
+in $E(B)$. For these, $Q_{ab}=280q(4+4\eta)^2$, hence the derivative
+of the weighted edge term per center is $-8\alpha\cdot4320\cdot280$.
+For the long chords the derivative at $d$ is
+$4320\,n(4,d)\,d L_s'(d)$ using Table~\ref{localrows}.
+All counts here are ordered.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Derivative per site&$s=8$&$s=12$\\
+\midrule
+$\alpha E$&$-145152/5$&$-30240$\\
+$J$ at six&$-3456$&$-5400$\\
+$J$ at eight&0&1710\\
+$J$ at ten&$3456/5$&$-360$\\
+$J$ at twelve&$-3024/5$&0\\
+$J$ at sixteen&0&0\\
+\midrule
+Combined edge and chord terms&$-32400$&$-34290$\\
+$\sum D$&$-171504/5$&$-171936/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two rows differ by $17280\lambda_4$. This agrees with
+both first-order calculations in Theorem~\ref{volumeT}.
+
+\paragraph{Reproduction.}
+Run from \code{angular/soft/incidence/score} in the research
+tree with Python 3.10 or later and assertions enabled. Retain the
+\code{angular/soft/full} directory for the expansion check.
+\begin{itemize}
+\item Run \code{python -IB direct.py} with python-flint and NumPy.\\
+Run \code{python -ISB interpolate.py} with the standard library.
+\item Run \code{python -ISB shares.py} for the local coefficients.
+Repeat these three commands with the extra argument \code{other}.
+\item Run \code{python -ISB rates.py} to check the dilation table.
+The README gives file hashes and exact log comparisons.
+\end{itemize}
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{soft} \emph{A weighted contact inequality in dimension sixteen}.
+Companion draft, \code{angular/soft/full/soft.pdf}.
+\bibitem{slopes} \emph{Signed chords and volume loss near Barnes--Wall}.
+Companion draft, \code{angular/soft/slopes/slopes.pdf}.
+\bibitem{ring} \emph{Signed costs on the first annulus in dimension sixteen}.
+Companion draft, \code{angular/soft/signed/ring.pdf}.
+\bibitem{rev} \emph{Reversing the forbidden distance bands in dimension
+sixteen}. Research draft, \code{defect/interpolate/full/even/quad/reverse/reverse.pdf}.
+\bibitem{stars} \emph{Integral kissing configurations in dimension sixteen}.
+Research draft, \code{followup/solo16/stars/stars.pdf}.
+\end{thebibliography}
+\end{document}

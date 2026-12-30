@@ -1,5 +1,6 @@
 # A weighted test at 280 common neighbors
 
+[Ten-page paper](score.pdf) · [LaTeX](score.tex)
 All squared distances in this note are between distinct sites of
 a packing of unit balls in dimension sixteen. Set
 $x=(d-4)/2$, $\ell=(1-x)_+$,

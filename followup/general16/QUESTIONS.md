@@ -2,7 +2,7 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 01:29 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 01:52 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
@@ -18,7 +18,7 @@ $$
 $$
 The last condition gives a fractional volume at each site. A stronger condition requiring $W\le1$ globally fails for parameters from $3/5$ up by the [four-block example](defect/cardinal/mean/corona/README.md). The excess there occurs in a hole.  Test the strength of the scalar inequalities and see whether an averaged statement can exploit the equation $(1-\Delta/(4\pi^2 a))W=V$. Finite derivative tests on $C$ in place of smoothing violate the first bound, so the positive tails matter. Before investing in a conditional proof look for actual configurations violating the proposed inequality.
 
-**One occupied site.** All three inequalities hold in the [neighborhood of the known periodic models](defect/cardinal/mean/spokes/README.md) with arbitrary vacancies. Test how little data are needed to [recognize the correct geometry](defect/cardinal/mean/spokes/drift/plan.md) and how much distortion can be paid for locally. Search in parallel for a configuration at a packed center defeating the positive tests far away from these models. Any excess must be paid for by a deficit elsewhere.
+**A fixed error is tolerable.** The [finite test](defect/cardinal/mean/spokes/drift/README.md) shows that the single-site and power-mean inequalities could even have a small fixed excess without losing the exact density. The numerical size of the allowed excess is unknown. A version at failed sites allows compensation. Look for actual configurations violating the infinite count to see what the best parameter and the most promising sort of compensation might be. Test [Gaussian comparisons and biased binary cubes](defect/cardinal/mean/cubes/plan.md) and [one free coordinate](towers/stride/plan.md). A useful goal beyond the grids is to identify a property of the local distribution that forces the condition away from equality, or to obtain a bound in terms of actual variance with a coefficient below one.
 
 **Can the local rule pay for itself?** The [axial averages](defect/columns/axial/README.md) work. Above ten the hypotheses are confined to contact spheres of size greater than 3900. Below ten there remains a very strong rule. Can bad pairs amortize themselves? First return to the general problem. Look for necessary inequalities for a density maximum that fail on the witness to the three-point obstruction. A global product rule alone is too strong for pieces separated by gaps.
 

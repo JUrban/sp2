@@ -30,15 +30,15 @@ print("q coefficients", *q)
 print("q reversed", *p)
 g = c * c + c * eps**3 / 8
 F = 2 * c + eps**3 / 16 + N * eps * g
-assert F < Q(221, 1000) and g < Q(13, 1000)
+assert F < Q(1101, 5000) and g < Q(13, 1000)
 assert M * c * c * eps**2 < 280
 assert 4 * (Q(49, 20) + eps) < 10 and Q(49, 20) ** 2 > 6
-H = 2560 + Q(1536 + 32 * N, 10**5)
+H = 2560 + Q(1536 + 64 * N, 10**5)
 Y = (5 * N + 2 * 1024 * 10) * eps
-assert H < 2563
+assert H < 2566
 assert 280 * (1 - 2 * eps) * Q(2059, 1000) > 576
-good = 576 - Q(221, 1000) * 2563
-bad = Q(1, 64) - 560 * eps - Q(221, 1000) * Y - M * eps**2 * Q(13, 1000)
+good = 576 - Q(1101, 5000) * 2566
+bad = Q(1, 64) - 560 * eps - Q(1101, 5000) * Y - M * eps**2 * Q(13, 1000)
 print("Compression ceilings", H, Y)
 print("Certified margins", good, bad)
 assert good > 9 and bad > Q(1, 2000)

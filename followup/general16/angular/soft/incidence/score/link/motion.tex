@@ -1,0 +1,906 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Balancing the common contacts at squared distance six},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THE WEIGHTED MEAN AT 280}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\calE}{\mathcal E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\mb}{\overline}
+\newcommand{\sqd}{\mathcal D}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calP}{\mathcal P}
+\begin{document}
+{\sffamily\color{leaf}\small SPHERE PACKING\quad / \quad LOCAL STRESSES}
+\medskip
+
+{\sffamily\bfseries\color{ink}\LARGE Balancing the common contacts at squared distance six\par}
+\medskip
+{\large A weighted neighbor test for independent motions and incomplete neighborhoods in dimension sixteen\par}
+\bigskip
+
+At Barnes--Wall a touching pair of unit balls has 280 common contacts.
+A pair at squared distance six has 72. After a perturbation the second
+group can start contributing to a weighted count on the first. How
+should the weights be chosen so that the mean stays at most 280?
+
+We give weights for which the test survives independent small motions
+of the centers, even with no fixed period. A local form allows
+incomplete stars. The proof uses the forces exerted by the contacts
+\emph{among} the 72 points, and applies to two families of nonlattice
+examples as well. A separate sign condition on long distances gives
+the sharp density bound from the weighted test. The general upper bound
+remains open.
+
+\section{The count and its use in bounding density}
+
+Use ordered pairs of distinct centers in a unit ball packing in
+$\R^{16}$ and put $d_{ij}=|i-j|^2$. At squared distance $4\le d\le6$
+put $x=(d-4)/2$, $\ell=1-x$ and
+\begin{equation}\label{weights}
+ p(d)=\ell^4,\qquad
+ q(d)=\ell(1-1.06x+0.64x^2-0.36x^3).
+\end{equation}
+Use zero above six and on the matrix diagonal. All terminating decimals
+in the proof are exact. Write $p_{ij}=p(d_{ij})$ and similarly for $q$.
+The quantity to be bounded above by zero is
+\begin{equation}\label{E}
+ \calE=\sum_{i\ne j}p_{ij}(Q_{ij}-280),\qquad
+ Q_{ij}=\sum_k q_{ik}q_{jk}.
+\end{equation}
+This convention works also if $\sum p_{ij}=0$. Use all centers for
+finite packings, the first point per period for periodic sums, or the
+first point in a ball of radius $R$ with an allowed upper error
+$O(R^{15})$ for unrestricted windows. All other points in each term
+can range over the whole packing.
+
+The new leg weight is nonnegative by writing the last factor as
+$1-x+0.22x^2+0.06x(1-x)(6x-1)$. Compared with
+$q_0=(\ell+\ell^3)/2$ from \cite{score}, the saving is
+\[
+ q_0-q=\ell x(3-7x+18x^2)/50>0\quad(0<x<1).
+\]
+In particular the count in this paper is no larger for any packing.
+
+\begin{theorem}\label{criterion}
+Suppose $\calE\le0$ with the above window convention and that all
+squared distances lie in
+\begin{equation}\label{bands}
+ [4,10]\cup[12,14]\cup[16,18]\cup[20,22]\cup\cdots .
+\end{equation}
+Then the upper center density is at most $1/16$, or equivalently the
+packing density is at most $\pi^8/(16\cdot8!)$.
+\end{theorem}
+
+\begin{proof}
+Here are the changes in the weighted common-neighbor proof
+\cite{score}. In the version at switch eight set $\alpha=3/1000$,
+$\beta=1/10000$ and
+\[
+ D(d)=128(6-d)(8-d)/d^5+\beta x(1-x)
+\]
+for $4\le d\le6$, zero above. Put
+\[
+ L(d)=\frac{(X+4)^2(X+2)X^2(X^2-1)}{576000},\qquad X=4-d/2.
+\]
+Let $J_{ij}=0$ below six, and otherwise
+$J_{ij}=L(d_{ij})\sum_k(\ell_{ik}\ell_{jk})^6$, with the same
+zero conventions for $\ell$ on long edges and the diagonal.
+The new certificate proves for every finite packing of $N$ balls
+\begin{equation}\label{test}
+ \sum_{i\ne j}D(d_{ij})\le4320N+\alpha\calE+\sum_{i\ne j}J_{ij}.
+\end{equation}
+
+For precision, in the notation of \cite{score} the eight positive
+blocks are now in \code{../motion.txt}. The basis, the factors
+$A(x)=(1-x)/(1+x/2)^4$, the projection $h$ and the kernel $F$
+are formed exactly as there. The diagonal comparison is
+\[
+ A(x)(2h(x)-A(x)F(x,x,0))\ge D(d)+280\alpha p(d).
+\]
+For a triangle with all three squares $d_x,d_y,d_z\in[4,6]$, where
+$d_x=4+2x$ and similarly for $y,z$, the bound is
+\[
+ \sum_{\rm cyc} A(x)A(y) F(x,y,d_z)
+ \le\alpha\sum_{\rm cyc} q(d_x)q(d_y)p(d_z).
+\]
+For $0\le x,y\le1$ and $6\le d\le16+4x+4y$ the bound is
+$A(x)A(y)F(x,y,d)\le((1-x)(1-y))^6 L(d)$.
+The two exact checks described in \Sec{verification} use the new
+weight and the smaller $\beta$. Positive definiteness and projection
+give a lower bound $(\sum A h)^2/4320\ge2\sum A h-4320$ at each
+center. Summing and grouping the short triangles cyclically gives
+\eqref{test}. The same proof applies to period sums or windows.
+
+Under \eqref{bands} the terms $J$ are nonpositive. The modular kernel
+at $c=H(8)$ is at most $D$ up to six and nonpositive on the remaining
+allowed set, by the first-annulus comparison used in \cite{score}
+(which only needs $\beta\ge0$). Its Fourier lower bound gives
+$c(16N^2/V-N)\le\alpha\calE+O(R^{15})$ for volume $V$. This implies
+the assertion, including the case of zero density.
+\end{proof}
+
+\section{A geometric condition on the common neighbors}
+
+For points $z_i$ all in a single Euclidean space, put
+$r_i=z_i-\bar z$, where $\bar z$ is their mean. Say the points
+are \emph{balanced} if there are symmetric weights $w_{ij}\ge0$
+on the edges $|z_i-z_j|=2$ such that
+\begin{equation}\label{balance}
+    \sum_{j\sim i}w_{ij}(z_i-z_j)=r_i\qquad\text{for every }i .
+\end{equation}
+For two reference centers $u,v$ at squared distance six, their common
+contacts lie in the bisector at squared radius $5/2$. We use
+\eqref{balance} when their mean equals the midpoint.
+
+\begin{theorem}\label{families}
+For each of the following references the 72 common contacts of
+every pair at squared distance six have mean the pair midpoint and
+are balanced.
+\begin{enumerate}
+\item Barnes--Wall.
+\item The union of the integer lifts of one extended binary linear
+Hamming code of length sixteen and the lifts of another translated
+by $(1/2,\ldots,1/2)$. The coordinate orderings can be unrelated.
+\item In $E_8\oplus E_8$, choose in each factor a fixed sublattice
+isometric to $\sqrt2 E_8$ containing $2E_8$. Pair their sixteen
+cosets by an arbitrary bijection and take the union of the products
+of paired cosets.
+\end{enumerate}
+\end{theorem}
+
+The last two families are examples from \cite{layers}, where the
+shell counts, design property and density are established. For
+the first, reflection in the midpoint pairs the common contacts.
+Their centered vectors $r_i$ on distinct axes have products $\pm1/2$
+by separation and evenness. As in \cite{compression},
+$\sum r_i r_i^\top=12I$ on the bisector by comparing trace and
+squared trace. Applying this identity to $r_i$ gives
+$12r_i=5r_i+\sum_{j\sim i} r_j$. There are 35 neighbors, so
+$w_{ij}=1/28$ works. The proofs for the two other families follow
+in Sections~\ref{codes} and~\ref{layers}. We give the geometric
+applications first.
+
+\subsection{The first variation}
+At a complete even reference, write $B$ for the sum of the changes
+of squared lengths on ordered contacts and $H$ for the sum of the
+negative parts of those changes on ordered pairs originally at six.
+In a first variation, take derivatives before taking the negative
+part. Consider an affine infinitesimal motion plus arbitrary velocities
+periodic over any supercell, with nonnegative contact changes.
+For the moment all sums are per supercell.
+
+\begin{theorem}\label{velocity}
+For any reference in Theorem~\ref{families},
+\[
+ H\le\frac{320}{9}B,\qquad
+ \dot{\calE}=-576.8B+15.84H\le-\frac{68}{5}B .
+\]
+The derivatives are from the packing side. For the identity it also
+suffices to use the indicated first-order changes formally.
+\end{theorem}
+\begin{proof}
+For a pair $u,v$ at six and its set $Z$ of 72 common contacts,
+the identity
+\[
+ \sum_{z\in Z}(d_{uz}+d_{vz})
+   =36d_{uv}+2\sum_{z\in Z}|z-(u+v)/2|^2
+\]
+gives, by the centroid condition and \eqref{balance},
+\[
+ 72\dot d_{uv}=2\sum_{z\in Z}(\dot d_{uz}+\dot d_{vz})
+       -4\sum_{\{z,z'\}\subset Z:\ z\sim z'}w_{zz'}\dot d_{zz'}.
+\]
+The first term bounds the positive part. Each contact at $z$ has
+1024 partners at squared distance six in its star. Therefore
+$72\sum(\dot d_{uv})_+\le4096 B$ over ordered pairs at six.
+The signed sum is $72\sum\dot d_{uv}=1536 B$. Indeed in the star
+of $z$ the sum of its vectors at product one with $x$ is $256x$.
+This follows by the degree-four selector in \cite{compression}
+and the design property, or by rotational invariance followed by
+taking product with $x$. Differentiating the ordered squared chords
+gives the claimed coefficient $2(1024-256)$. Subtraction proves
+the bound on $H$.
+
+At a contact base the derivative of $p$ multiplies zero. The two
+short legs have $q'(4)=-1.03$ and each occurs with 280 choices of
+the other neighbor. At six, $q(6-h)=0.11h+O(h^2)$ and
+$p(6-h)=O(h^4)$. A newly contributing leg has 72 common contacts
+and two choices of leg in the ordered sum. These give
+$-2\cdot280\cdot1.03$ and $2\cdot72\cdot0.11$, as required.
+\end{proof}
+\section{A finite local theorem}\label{local}
+
+Here we work with the observed packing alone. Fix $\eps=10^{-6}$ and
+assume that all squared distances below six lie in
+\[
+ A=[4,4+\eps]\qquad\text{or}\qquad D=[6-\eps,6).
+\]
+Call a pair in $A$ an $A$ edge. Denote the two sets of neighbors of
+$i$ by $A_i,D_i$, put $n_i=|A_i|$, and set
+\[
+ B_i=\sum_{u\in A_i}(d_{iu}-4),\qquad
+ H_i=\sum_{\substack{u,v\in A_i\\ d_{uv}\in D}}(6-d_{uv}).
+\]
+Join the vertices of $A_i$ by their $A$ edges. As in \cite{compression},
+a model $X$ is an antipodal spherical 7-design of 4320 vectors of
+length two with integral inner products and mutual separation at
+least two.
+
+Divide the centers into two sets, with the following conditions.
+\begin{itemize}
+\item At a \emph{deficient} center $i$ the sum of degrees in $A_i$
+is at most $(280-1/64)n_i$. This includes empty stars. Write
+$Y_0$ for the sum of $n_i$ over deficient centers.
+\item At a \emph{full} center $i$ assign the neighbors $u\in A_i$
+bijectively to a model $X_i$, writing $x_{iu}$ for the assigned
+vectors, and $\delta_{iu}=u-i-x_{iu}$. Require
+\begin{equation}\label{fit}
+ |\delta_{iu}|\le\eps,\qquad
+ S_i=\sum_{u\in A_i}|\delta_{iu}|^2\le10^{-5}B_i .
+\end{equation}
+Write $B_0,S_0$ for the sums of $B_i,S_i$ over full centers.
+\end{itemize}
+The choices may vary with the center. For two full centers $u,v$ put
+$Z=A_u\cap A_v$. Test the pair only when $6<d_{uv}\le6+10\eps$
+and $Z$ contains a full center. Require that \emph{at one endpoint},
+say $u$, the set $z_r=x_{ur}$ for $r\in Z$ is balanced in the sense
+of \eqref{balance} and satisfies
+\begin{equation}\label{var}
+ \sum_{r\in Z}|z_r-\bar z|^2\ge(5/2)|Z|.
+\end{equation}
+There is no lower bound on $|Z|$ in this test beyond the hypotheses.
+Use a choice depending only on the unordered pair.
+
+\begin{theorem}\label{mix}
+Under the preceding local conditions one has
+\[
+ \calE\le-9B_0-Y_0/2000 .
+\]
+This holds for finite packings, per period with periodic choices,
+and for ball windows up to the surface error. If in addition
+\eqref{bands} holds, the sharp density bound follows.
+\end{theorem}
+
+A nonempty star fitting any proper subset of a model within $0.01$
+per vector is deficient. In fact the graph is induced by the
+short-distance gap and the fitted lengths. The model graph has at
+least 75 edges across every nontrivial cut by the graph lemma of
+\cite{compression}, and $75>4320/64$. The deficit counts the crossing
+edges once. In particular arbitrary deletions in the references of
+Theorem~\ref{families} are allowed. The pair test is needed only for
+outward changes from six, even though the count sees inward changes.
+
+\subsection{The cost of compression without a common reference}
+
+\begin{lemma}\label{negative}
+One has
+\[
+ \sum_i H_i\le2560B_0+(1536+64N_*)S_0+(5N_*+20480)\eps Y_0,
+ \qquad N_*=9000 .
+\]
+\end{lemma}
+\begin{proof}
+The crude bounds of \cite{compression} give $n_i<N_*$ and
+$|D_i|<M_*=410000000$. Thus at deficient centers the sum of $H_i$
+is at most $N_*\eps Y_0$.
+
+At a full center $i$, consider the ordered pairs $u,v$ in its
+$A$ star whose assigned vectors have product one. Their observed
+squared lengths differ from six by at most $10\eps$ by the sum of
+lengths. These are the only chords which can belong to $D$.
+The signed sum of the changes is at least $1536(B_i-S_i)$.
+Indeed the linear part was calculated in Theorem~\ref{velocity}.
+The quadratic part on the chords is a sum of squares. Hence to
+control $H_i$ it suffices to bound the sum of the positive changes
+and subtract this signed lower bound.
+
+For each deficient endpoint $u$ there are at most $n_u$ full centers
+$i$ with $u\in A_i$, and for each such $i$ at most 1024 choices of
+$v$. Counting either endpoint costs at most $20480\eps Y_0$.
+
+For a positive change with both endpoints full, the number of full
+stars counting the pair is at most $m=|Z|$ from the pair test.
+Choose the fitting endpoint $u$ there. For $r\in Z$ put
+$\delta_r=\delta_{ur}$. Let $V$ be the sum of squared deviations
+of the observed $r$ from their mean. The square expansion at the
+fitted points, \eqref{var} and \eqref{balance} give
+\begin{align*}
+ V-5m/2
+ &\ge 2\sum_{r\in Z}(z_r-\bar z)\cdot\delta_r\\
+ &=\sum_{\{r,s\}:\,r\sim s} w_{rs}
+ \big(d_{rs}-4-|\delta_r-\delta_s|^2\big)\\
+ &\ge-8\sum_{r\in Z}|\delta_r|^2 .
+\end{align*}
+Indeed $2\sum_s w_{rs}=4-z_r\cdot\bar z\le8$ by taking product
+with $z_r$. All observed squared distances are at least four.
+Writing $t_{ur}=d_{ur}-4$ on $A$ edges, the sum of squares about the
+observed midpoint is at least $V$. It follows that
+\begin{equation}\label{pos}
+ m(d_{uv}-6)\le 2\sum_{r\in Z}(t_{ur}+t_{vr})
+          +32\sum_{r\in Z}|\delta_{ur}|^2 .
+\end{equation}
+
+Sum this over ordered pairs $u,v$. For a full $r$, each $u\in A_r$
+has at most 1024 possible $v$ since the observed chord is within
+$10\eps$ of six, forcing the fitted chord at $r$ to have square six.
+Thus the first term of \eqref{pos} costs at most $4096B_0$ on full
+$r$, and at most $4N_*\eps Y_0$ on deficient $r$. For the last term,
+the fitting endpoint need not be the first endpoint in the ordered
+pair. Each ordered leg $ur$ occurs at most $2N_*$ times,
+allowing for both orientations of the base and counting $v$ within
+$A_r$. Thus this costs at most $64N_*S_0$. Subtracting the signed
+lower bound and adding the deficient centers gives the result.
+\end{proof}
+\subsection{The triangle sum}
+\begin{proof}[Proof of Theorem~\ref{mix}]
+The argument of the local test in \cite{compression} works with
+the following new bounds. On $A$, $p\ge1-2\eps$ and
+$1-q(4+t)^2\ge2.059t$. On $D$ write $h=6-d$, so $q\le c h$ with
+$c=0.11001$, and $p=h^4/16$. These follow by expansion in
+\eqref{weights}. In particular $0\le q\le1$.
+
+For triangles of three $A$ edges use $2q_{iv}q_{uv}\le q_{iv}^2+q_{uv}^2$
+on the base $iu$. Interchanging endpoints and including $-280p$ on
+$A$ gives an upper bound
+\[
+ \sum_i\sum_{u\in A_i}p_{iu}
+   \bigg(\sum_{v\sim u\text{ in }A_i}q_{iv}^2-280\bigg).
+\]
+At a full center the graph is 280-regular since the assigned contact
+chords remain in $A$ by the gap. This costs at most $-576B_i$ since
+$280(1-2\eps)2.059>576$. At a deficient center it costs at most
+$-(1/64-560\eps)n_i$.
+
+For two $A$ edges, group the three choices of base at the center
+between these edges, ordering the two legs. The cost is at most
+$(2c+\eps^3/16)h$ with $h$ on the $D$ edge. With two $D$ edges,
+group at the center between them. The cost is at most $g h h'$,
+$g=c^2+c\eps^3/8<0.013$. Bounding $h'$ by $\eps$ and counting
+the opposite $A$ edge at the far endpoint $i$ of the first leg gives
+\[
+ \eps g\sum_i n_i\sum_{j\in D_i}(6-d_{ij}).
+\]
+This is at most $M_*\eps^2 g Y_0$ for deficient $i$. For a full $i$,
+every $j\in D_i$ has a common $A$ neighbor with $i$. Otherwise the
+products of $j-i$ with all fitted vectors would be at most $2.1$
+in absolute value by the gap and antipodality. Their sixth-to-fourth
+moment ratio is $|j-i|^2>2.1^2$ by the design property. Hence each
+such ordered pair is counted in $H_k$ at some center $k$ of either
+type. The cost for full $i$ is at most $N_*\eps g\sum_k H_k$.
+With three $D$ edges the bound $Q_{ij}\le M_*c^2\eps^2<280$ on
+this part pays for it from the negative terms on $D$ bases.
+
+In all, since $2c+\eps^3/16+N_*\eps g<0.2202$, we get
+\begin{align*}
+ \calE&\le -576 B_0-(1/64-560\eps-M_*\eps^2 g)Y_0
+        +0.2202\sum_i H_i,\\
+ \sum_i H_i&\le2566 B_0+0.06548 Y_0
+\end{align*}
+by \Lem{negative} and \eqref{fit}. Substitution gives the stated
+margins. Every regrouping above is over a bounded neighborhood,
+with a uniform bound per center, so the ball convention follows
+by discarding a boundary layer of bounded width.
+\end{proof}
+
+\subsection{When the local criteria are automatic}
+\begin{cor}\label{placement}
+Let $Y$ be any one of the references of Theorem~\ref{families}.
+Place its centers injectively in a unit ball packing by a map $f$.
+Suppose at every $u\in Y$ there is an orthogonal $U_u$ such that
+\[
+ |f(r)-f(u)-U_u(r-u)|\le\eta\quad (|r-u|=2)
+\]
+for sufficiently small $\eta>0$. Then $\calE\le-9B_0+O(R^{15})$
+in every ball, taking all centers to be full. No affine strain or
+periodic motion is assumed here.
+\end{cor}
+\begin{proof}
+We recall the facts about nearby placements used in \cite{slopes}.
+Distances change by factors $1+O(\eta)$ and on every fixed-size
+patch the placement is uniformly close to a rigid motion. These facts
+use the contact connectivity, spanning overlaps of adjacent stars,
+and a piecewise linear interpolation over periods. Thus the original
+contacts are exactly the $A$ edges, the only other pairs below six
+come from six, and both intervals have the required accuracy for
+small $\eta$. The common $A$ sets in the test are exactly the original
+common contacts, so Theorem~\ref{families} supplies \eqref{var} and
+\eqref{balance} after rotating the fitted star.
+
+For \eqref{fit} choose a least-squares rotation or reflection at
+each center. Its total residual norm $\sqrt{S_i}$ is $O(B_i)$.
+Indeed otherwise rotate back and take a limit after dividing the
+errors by their norm. There are finitely many stars in one period.
+All radial first variations vanish and all variations on internal
+contact edges are nonnegative. By the infinitesimal jamming theorem
+for these integral stars \cite{stars}, the limiting field is a
+rotation. It is also orthogonal to the rotations by least squares,
+contradicting unit norm. Consequently $S_i/B_i$ for $B_i>0$ is
+uniformly small and $S_i=0$ at zero stretch, proving the claim.
+\end{proof}
+
+The proof supplies no numerical $\eta$ in Corollary~\ref{placement}.
+Theorem~\ref{mix} is an alternative with all tolerances explicit.
+It does not require that local assignments at different centers
+extend to any common reference.
+
+\subsection{The signed bound without a distance rule}
+For comparison with the full Fourier estimate let $V$ be the
+volume of a window containing $N$ sites, $C=24576/5$ and
+$G_C$ the contact-cost kernel of \cite{score}. Without \eqref{bands},
+the upper expression obtained from \eqref{test} is
+\[
+ \mathcal S=\alpha\calE+\sum_{i\ne j}
+ (G_C(i-j)-D(d_{ij})+J_{ij}).
+\]
+Here $G_C$ takes a displacement. The expression $\mathcal S$ bounds
+$C(16N^2/V-N)$ above up to the surface error. Under the hypotheses
+of Corollary~\ref{placement}, let
+$\mathcal R=R^{15}+\sum B_i^2$ and $\Delta=V/16-N$. Then
+\begin{equation}\label{volume}
+ \mathcal S\le -\frac{88226639}{99532800}C\Delta+O(\mathcal R).
+\end{equation}
+This comparison uses no further correction to the weighted count.
+
+Here are details. In the placement estimates of \cite{slopes},
+$B_0=2160\Delta+O(\mathcal R)$ and
+$\sum G_C-4320N=-C\Delta+O(\mathcal R)$. In each bounded patch the
+fitting error after one rigid motion is bounded by the sum of $B_i$
+on a fixed enlargement. Taylor remainders therefore sum to
+$O(\mathcal R)$. The proof of Theorem~\ref{velocity} gives
+$H\le(320/9) B_0+O(\mathcal R)$ with actual changes. Expand
+$\alpha\calE+\sum J$ on contacts and longer chords, temporarily
+continuing $L$ through six. The coefficient on $B_0$ is
+\[
+ -560\alpha\cdot1.03+\sum_{d=6,8,10,12,16}\nu_d(d/4)L'(d),
+ \qquad (\nu_d)=(1024,1710,1024,280,1).
+\]
+The product-level derivative argument from Theorem~\ref{velocity}
+applies at each level, by interpolating among the six off-diagonal
+products and using the design. The leg weights in $J$ make no linear
+change at zeros of $L$, and new legs contribute only at higher order.
+Restoring the cutoff adds $72L'(6)H$ to the first variation along
+with the leg contribution $\alpha\cdot15.84H$ from $\calE$.
+Subtracting the slopes of $D$ gives
+\[
+ \mathcal S=-C\Delta+\frac{1491}{20000} B_0
+                 +\frac{251417}{48600000} H +O(\mathcal R).
+\]
+In particular $L'(6)=-75/576000$ enters with its negative sign.
+Substitution gives \eqref{volume}. The corrected bound in \cite{score}
+can recover the full first variation in these neighborhoods. Our
+different objective here is to prove the weighted mean test itself.
+\section{Two linear codes}\label{codes}
+
+We prove the second case of Theorem~\ref{families}. Each extended
+Hamming code in question consists of sets of coordinates of even
+size and zero sum of their labels in $\F_2^4$, the labels being a
+bijection. Translate the first endpoint to zero. This preserves the
+description with possibly a coset of the second code on the half
+layer, and may exchange the roles of the codes. Negating individual
+coordinates preserves the integer layer and changes only the coset
+in the half layer.
+
+The contacts at zero are the signed coordinate vectors of length
+two, all signings of the indicator of an affine plane in the first
+labeling, and sign vectors divided by two whose minus set is in the
+specified second coset. This follows directly by summing squares
+and using minimum weight four. A vector $y$ at squared length six
+is either signed on six integer coordinates or half-integral with
+one entry of absolute value $3/2$. Negate coordinates so that $y$
+is nonnegative. Common contacts are precisely the contacts $z$
+with $z\cdot y=3$.
+
+\subsection{Integer second neighbor}
+
+Let $S$ be the six-coordinate support of $y$ and $U$ its ten-coordinate
+complement. The six first labels sum to zero. Each triple of $S$
+is completed to a plane by the sum of its labels, a coordinate of
+$U$ since no four of $S$ sum to zero. A complementary triple
+gives the same coordinate, and these are the only coincidences.
+Indeed two triples meeting once with the same sum would give a
+zero-sum four-set and meeting twice would force equality.
+
+On subtracting $y/2$, the forty integer common contacts become
+\[
+  (\pm O_i,\pm e_i),\quad 0\le i<10 ,
+\]
+where $O_i$ has three entries $1/2$ and three $-1/2$ according to
+the partition of $S$ belonging to coordinate $i$ of $U$. The 32
+others are $(0,v/2)$ for a set of signs $v$ on $U$. Their minus
+sets form a coset of the second code shortened to $U$. Indeed one
+requires all plus on $S$, and the ten labels in $U$ span affinely
+since a hyperplane has only eight points. Thus the five binary
+constraints have full rank. Sign changes on $U$ reduce the coset to
+the linear code. Each sign is balanced since a nonconstant affine
+binary function on the sixteen labels has weight eight and the
+restriction to $U$ has weight at least two. This proves the centroid
+condition in this case.
+
+If the signs are pairwise independent, give each edge between the
+forty and the 32 weight $1/16$, and the edges joining
+$(u,e_i)$ and $(u,-e_i)$ weight $1/4$. Use zero on the remaining
+edges. At $(u,s e_i)$ the first kind has neighbors with $v_i=s$,
+sixteen choices with sum of their last components $8s e_i$.
+The force from these edges is $(u,s e_i/2)$ and the axial edge
+provides the rest. At $(0,v/2)$ the twenty neighbors sum to
+$(0,2v)$ and the same weights give the desired vector.
+
+Failure of pairwise independence means a word of weight two occurs
+among the restricted affine functions. Thus the six second labels
+on $S$ are contained in an affine hyperplane. Its remaining two
+labels are called 0 and 1 in the indexing of $U$, and their signs
+coincide. Choose affine coordinates so the other eight labels are
+$(1,j)$ for $j\in\F_2^3$ and the exceptional pair is $(0,0),(0,1)$.
+A minus set on the last eight has even size and its label sum is
+the common bit on the first two, in the direction $1\in\F_2^3$.
+All 32 possibilities occur.
+
+Here is a short explicit stress for the exceptional case. Relabel
+the six positions so that the exceptional two partitions come first
+in the list of triples containing position zero in lexicographic
+order. This is possible since, up to complementation, two distinct
+triples meet in two positions. Give all contact edges between the
+two groups weight $1/32$. For edges within the forty, take pairs of
+indices in the following list, written as two digits.
+\[
+ 01,\ 05,\ 07,\ 16,\ 18,\ 23,\ 27,\ 28,\ 35,\ 36,\ 46,\ 47,\
+ 49,\ 59,\ 89 .
+\]
+On these contact edges use weight $1/8$, except that on 01 use
+$(1-st)/8$ where $s,t$ are the respective signs on $e_0,e_1$.
+Within the 32 use the following changes of signs and weights,
+now indexing the last eight positions by $2,\ldots,9$ in binary
+order of $j$.
+\[
+ \begin{array}{c|cccc}
+ \text{positions changed}&4567&2389&0167&0145\\ \hline
+ \text{weight}&1/8&1/4&1/8&1/8
+ \end{array}
+\]
+Every other edge gets zero.
+
+To check the forces, the index graph on ten vertices has degree
+three and
+\[
+ \sum_{j\sim i}\operatorname{sgn}(O_i\cdot O_j)O_j=O_i
+\]
+by the ten triples. Thus the three index edges, each with two
+choices of the second axial sign, supply half the first component
+and three quarters of the axial component. The exceptional adjustment
+cancels the extra transverse component from the coinciding signs
+on 0 and 1. The weight $1/32$ supplies the remaining components
+as in the independent calculation. On the 32 points each coordinate
+is changed with total weight $1/4$, supplying the missing half.
+The file \code{integer.py} checks every coordinate directly.
+
+\subsection{Half-integral second neighbor}
+Take $y=(3,1,\ldots,1)/2$. Translate each binary labeling so the
+first position has label zero. For the other fifteen positions
+there are two systems of 35 triples, each consisting of the lines
+$\{a,b,a+b\}$ in its own labeling of the nonzero vectors. Each
+pair of positions belongs to exactly one line of each system.
+
+Use the coordinates of $4(z-y/2)$, omitting the first coordinate.
+It is recovered as minus the sum of the others divided by three.
+The 72 resulting rows are
+\begin{equation}\label{lines}
+ -\mathbf1,\qquad 4\mathbf1_S-\mathbf1,\qquad
+ \mathbf1-4\mathbf1_T,\qquad\mathbf1 ,
+\end{equation}
+where $S$ runs through the first system and $T$ the second.
+Indeed the integer axis and the planes through the distinguished
+position give the first 36. On the half layer the coset contains
+the singleton of the distinguished position since $y$ occurs.
+Thus the opposite pole and the 35 sign patterns with a triple of
+minus signs are exactly the remaining solutions of $z\cdot y=3$.
+The centroid is zero since each position belongs to seven triples
+in either system. Equality of contact forces in the fifteen retained
+coordinates implies equality in all sixteen.
+
+There are $15!/20160=64864800$ normalized possibilities for the
+second system with the first fixed, since a choice of ordered basis
+of $\F_2^4$ gives $15\cdot14\cdot12\cdot8=20160$ invertible linear
+maps. We can act by linear changes of labels on both sides. The
+calculation in \Sec{verification} reduces these cases to 3374
+representatives and certifies strictly positive weights in
+\eqref{balance} on every contact edge, for each representative.
+This completes the proof for the two-code family.
+\section{Permuting the sixteen layers}\label{layers}
+
+We prove the third case of Theorem~\ref{families}. Use $E=E_8$
+in the convention of minimum square two and $L_1,L_2$ as in that
+theorem. Translate a site to zero, so the two zero classes are paired.
+In either factor each nonzero coset of $L_j$ contains sixteen roots
+on eight orthogonal axes. Indeed distinct roots in a coset have
+nonpositive product and occur with both signs since $2E\subset L_j$.
+Thus there are at most sixteen. All fifteen nonzero cosets must
+attain sixteen since there are 240 roots.
+
+An endpoint at squared length six has form $y=(a,b)$ with
+$|a|^2=4$, $|b|^2=2$, after exchanging factors if needed. A point
+of square six in just one factor is impossible since the squares
+in $L_j$ are multiples of four. In particular $a\notin L_1$.
+
+\subsection{Splitting the common contacts}
+Common contacts satisfy $z\cdot y=3$. They fall into three groups.
+\begin{itemize}
+\item For $z=(a+\alpha,0)$ the root $\alpha$ belongs to the coset
+$a+L_1$ and has $\alpha\cdot a=-1$. Of the eight axes in this
+coset each gives one root of this kind. Indeed for any root in
+the coset, $a+\alpha\in L_1$ has square $6+2a\cdot\alpha$ divisible
+by four and $|a\cdot\alpha|\le\sqrt8$. This forces product $\pm1$.
+Conversely each such choice with product $-1$ works.
+There is no common contact supported only in the second factor
+by Cauchy--Schwarz.
+\item The points $z=(\alpha,b)$ use the eight roots in the same
+coset with product $+1$. After subtracting $y/2$, this second group
+is the negative of the first.
+\item The other choices have $z=(u,v)$ with both components roots,
+$u\cdot a=2$ and $v\cdot b=1$. Indeed the only remaining way to get
+product three would require $v=b$, already counted. For each such
+$u$ the paired second coset is different from $L_2$ and $b+L_2$,
+since neither $u$ nor the root $a-u$ lies in $L_1$.
+\end{itemize}
+
+Choose axes in the second factor from the root frame of $b+L_2$,
+so $b=\sqrt2 e_0$. Then $\sqrt2\Z^8\subset E\subset\Z^8/\sqrt2$.
+Reduction modulo the smaller lattice realizes $E$ by a doubly even
+binary self-dual code on eight coordinates. To see the form directly,
+the code has dimension four by volume. It is self-orthogonal by
+integrality, contains the all-ones vector by even weight, and its
+fourteen other nonzero words have weight four. Take a basis consisting
+of the constant one and three words. The eight column labels of the
+last three words are distinct since equality would give a dual word
+of weight two. Label them by $\F_2^3$ with the distinguished coordinate
+zero, making the words the affine functions.
+
+The lattice $L_2$ contains $\sqrt2 D_8$ from differences in the
+frame, with index two by volume. Its other coset has all coordinates
+odd in units of $1/\sqrt2$. Indeed all products in $L_2$ are even,
+so the coordinates in these units have equal parity, and a vector
+of the unoccupied all-even class modulo $\sqrt2D_8$ would adjoin
+a root. Thus in any of the other fourteen cosets a root with
+$v\cdot b=1$ has support a plane through zero. On the other three
+positions its signs have prescribed product, with all four sign patterns
+of that product occurring for a given coset. More explicitly, on
+a fixed support containing zero the sign at zero is positive.
+Two such roots are congruent modulo $L_2$ exactly when the other
+sign products agree. Complementary supports cannot both contain
+zero. This gives fourteen groups of four, one for each of the seven
+triples $\{i,j,i+j\}$ and each sign product.
+
+There are therefore $(72-16)/4=14$ first roots $u$ with
+$u\cdot a=2$. The vectors $u-a/2$ are unit vectors in $a^\perp$,
+and for distinct ones the products are zero or $-1$, by integrality
+and separation of the roots. They form an orthonormal basis with
+both signs, denoted by $\pm e_i$ for $1\le i\le7$ in the first
+factor. Distinct axes give roots in distinct cosets since the
+difference has squared length two. On one axis the two roots
+sum to $a$ and cannot be congruent either. Consequently each
+of the fourteen groups of four is used exactly once.
+
+\subsection{The equilibrium}
+In centered coordinates put $p=(a/4,-b/2)$, with $|p|^2=3/4$.
+The two groups of eight are
+\[
+  p+x_j,\quad -p-x_j\qquad (1\le j\le8),
+  \qquad x_j=(a/4+\alpha_j,0),\quad a\cdot\alpha_j=-1.
+\]
+The $x_j$ form a centered simplex in $a^\perp$ with squared norms
+$7/4$ and off-diagonal products $-1/4$. For each of the first
+axes $e_i=u-a/2$ their products with $e_i$ are half-integers,
+and have absolute value $1/2$ by separation from both signs of
+the remaining vertices. Those 56 vertices have the form
+\[
+  (\sigma e_i,t),\qquad
+  t=v-b/2,\qquad \sigma=\pm1 ,
+\]
+where $\sqrt2 t$ has three signs on the corresponding triple and
+is otherwise zero. Each tetrahedron at fixed $\sigma e_i$ has
+$\sum t=0$. This also proves the full centroid condition.
+
+Use weight $1/28$ within each simplex of eight and on all contacts
+from either simplex to the 56. On a vertex $p+x$ the 28 neighbors
+among the 56 sum to $8x$, since the sign of the first axis is chosen
+by $x\cdot e_i=\pm1/2$ and each choice gives a whole tetrahedron.
+The simplex adds $8x$ to the sum of force differences before division
+by 28. This gives exactly $p+x$, and likewise at $-p-x$.
+
+At $(\sigma e_i,t)$ the four neighbors in each simplex sum together
+to $(4\sigma e_i,0)$ by the simplex identity
+$\sum_j x_j x_j^\top=2I$ in the seven-space. The remaining force
+needed from contacts within the 56, in units of $1/28$, is thus
+\begin{equation}\label{remaining}
+                (24\sigma e_i,20t).
+\end{equation}
+It suffices to assign the fourteen tetrahedra to opposite pairs
+of first axes in all possible ways. Permuting and reversing the axes
+does not affect this remaining calculation. There are
+$13\cdot11\cdot9\cdot7\cdot5\cdot3=135135$ matchings.
+The file \code{matching.py} checks nonnegative rational weights for
+\eqref{remaining} on 99 representatives, and checks coverage of
+all matchings by linear permutations of the seven binary labels
+and arbitrary changes of coordinate signs in the second seven-space.
+Each transformation acts by an isometry and preserves the form of
+the target. This proves Theorem~\ref{families}.
+\section{Verification}\label{verification}
+
+\paragraph{The angular comparison.}
+In the parent directory the commands
+\begin{Verbatim}[fontsize=\small]
+python -IB direct.py motion | diff -u motion.log -
+python -ISB interpolate.py motion | diff -u motion-cross.log -
+\end{Verbatim}
+test the same certificate by multivariate expansion using python-flint
+and by independent interpolation with the Python standard library.
+The checks reconstruct the eight positive definite matrices, verify
+the contact polynomial and cover the required polynomial domains
+by nonnegative Bernstein coefficients after subdivision. The extra
+degree in $q$ leaves the bound of 16 per variable in the cyclic test
+unchanged. The direct calculation gives 5, 330, 16, 54, 62 and 110
+boxes for the diagonal, triangle and four successive chord domains.
+See \cite{score} for the kernels, normalization and degree bounds.
+
+\paragraph{The local and finite checks.}
+In the directory of this paper run \code{bash verify.sh 8} for
+eight processes in the largest check. It requires a C++17 compiler,
+Python 3.10 or later with NumPy and SciPy. It compares all outputs
+against the stored files. The script \code{mixed.py} verifies the
+rational constants in \Sec{local}. The integer-case and matching
+checks are direct substitutions using the standard library only.
+In \code{matchings.txt} the first column specifies the matched pairs
+in order. The second gives a common denominator for the edge weights.
+For compactness the numerators refer to edge orbits under the eight
+character sign changes on the seven nonzero binary labels. The
+checker expands them and tests all $56\cdot14$ force coordinates
+without using symmetry in the equations.
+
+\subsection{Exhaustion for the half-integral case}
+Fix the first labeling of the fifteen remaining coordinates and
+consider a permutation $f$ giving the second labeling. Postcomposition
+by an invertible linear transformation preserves the second line
+system. Normalize by sending the first independent images, in order,
+to $1,2,4,8$ in binary notation. At step $i$ starting at one, if the
+current span has size $s$, the next choice is one of $s-i$ unused
+nonzero labels within the span or, if $s<16$, the next basis vector
+$s$. Thus the number of suffixes from this state is
+\[
+  W(i,s)=(s-i)W(i+1,s)+\mathbf1_{s<16} W(i+1,2s),
+  \qquad W(16,16)=1 ,
+\]
+using zero in impossible states. In this way \code{orbits.cpp}
+implements lexicographic indexing and its inverse. For each unmarked
+index it takes the corresponding permutation, precomposes with each
+of the 20160 linear maps of the first labeling, normalizes, and marks
+the resulting indices. It checks disjointness with previous orbits,
+the orbit sizes against stabilizers, and the total coverage of
+64864800. Each row of \code{orbits.txt} is the first index, orbit
+size and the normalized images in hexadecimal order of the inputs.
+
+\subsection{Positive solutions from integer inequalities}
+The rows in \eqref{lines} form a matrix $Z$ of size $72\times15$.
+Let $z$ denote its stacked entries in row order. Use the restored
+sixteenth coordinate in testing contacts. The column of $A$ for
+edge $ij$ has $Z_i-Z_j$ at $i$, its negative at $j$, and zero
+otherwise. The desired equation is $Aw=z$. Let $D$ have as columns
+the translations and infinitesimal rotations in these fifteen
+coordinates. The program checks $D^\top A=0$ and $D^\top z=0$.
+
+Set $S=[A\ D]$, $K=SS^\top$ and $s=2^{28}$. The checker
+\code{balance.py} proposes an integer vector $u$ near $s A^\top
+K^{-1}z$ and an integer matrix $E$ near $sK^{-1}$ by numerical
+factorization. The only conditions needed for the proof are verified
+in integer arithmetic. Use the maximum absolute row sum for matrix
+norms and the maximum entry magnitude for vectors. For each of the
+3374 cases it checks
+\begin{align*}
+ \norm{KE-sI}_\infty &<s/2,\\
+ 2\norm{A^\top}_\infty\norm E_\infty\norm{sz-Au}_\infty
+ &< s\min_j u_j .
+\end{align*}
+The first implies invertibility and $\norm{K^{-1}}_\infty\le
+2\norm E_\infty/s$ by the geometric series. The residual $e=sz-Au$
+is perpendicular to the columns of $D$. Since $K$ is invertible,
+the orthogonal column spaces of $A,D$ span the entire space,
+so $AA^\top K^{-1}e=e$. Thus
+\[
+ w=(u+A^\top K^{-1}e)/s
+\]
+is an exact solution, strictly positive by the second inequality.
+No accuracy guarantee from the numerical solver is used.
+
+For reproducibility, the logged bounds are $\min u_j>2^{21}$,
+$\norm E_\infty<2^{29}$, $\norm{KE-sI}_\infty<2^{20}$ and
+$\norm e_\infty<128$. To protect the signed 64-bit products before
+these checks the code uses $\norm S_\infty<2^{12}$,
+$\norm{S^\top}_\infty<2^{10}$, $\norm E_\infty<2^{35}$,
+and entry bounds $2^{38}$ on the rounded proposals. These bound
+absolute intermediate sums as well. The final scalar comparison
+uses unbounded integers.
+
+\paragraph{Scope.}
+The two finite reductions prove balance for arbitrary labelings of
+the two linear codes and arbitrary permutations of the fixed
+sublattice layers. Nonlinear perfect codes and arrays with varying
+sublattice directions require separate arguments. The weighted mean
+remains uncontrolled for general short-distance neighborhoods.
+In particular Theorem~\ref{criterion} and the signed estimate
+\eqref{volume} give no claim of general optimality.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{score} \emph{Testing the density with 280 common neighbors}.
+Research draft, 30 December 2026. \code{../score.pdf}.
+\bibitem{compression} \emph{Compression of the second shell}.
+Research draft, 30 December 2026. \code{../strain/compression.pdf}.
+\bibitem{slopes} \emph{Signed chords and volume loss near Barnes--Wall}.
+Research draft in \code{angular/soft/slopes/slopes.pdf}.
+\bibitem{stars} \emph{Integral contact sets in dimension sixteen}. Research draft in \code{followup/solo16/stars/stars.pdf}.
+\bibitem{layers} \emph{Rigidity of $E_8$ layers in dimension sixteen}.
+Research draft in \code{followup/solo16/layers/layers.pdf}.
+\end{thebibliography}
+\end{document}

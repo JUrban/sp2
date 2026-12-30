@@ -19,13 +19,13 @@ def zonal(t, n, a):
     return u
 
 
-def cost(s):
-    return zonal(1 - R(s) / 8, 16, c) / c[0]
+def cost(s, d=c):
+    return zonal(1 - R(s) / 8, 16, d) / d[0]
 
 
-def bernstein(a, b):
+def bernstein(a, b, d):
     # Forward differences at i/7. Expand each falling factorial in the power basis.
-    y = [cost(a + (b - a) * R(i, 7)) for i in range(8)]
+    y = [cost(a + (b - a) * R(i, 7), d) for i in range(8)]
     p = [0] * 8
     q = [1]
     for j in range(8):
@@ -33,16 +33,16 @@ def bernstein(a, b):
             p[i] += v * y[0]
         q = [R(7 * u - j * v, j + 1) for u, v in zip([0] + q, q + [0])]
         y = [v - u for u, v in pairwise(y)]
-    assert sum(p) == cost(b) and p[0] == cost(a)
+    assert sum(p) == cost(b, d) and p[0] == cost(a, d)
     return [sum(R(comb(i, j), comb(7, j)) * p[j] for j in range(i + 1)) for i in range(8)]
 
 
-def cover(a, b, u):
-    if max(bernstein(a, b)) < u:
+def cover(a, b, u, d=c):
+    if max(bernstein(a, b, d)) < u:
         return 1
     assert b - a > R(1, 10**5)
     v = (a + b) / 2
-    return cover(a, v, u) + cover(v, b, u)
+    return cover(a, v, u, d) + cover(v, b, u, d)
 
 
 if __name__ == "__main__":

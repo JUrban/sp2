@@ -1,0 +1,542 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Checkerboard layers at arbitrary heights in dimensions fifteen and sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSIONS 15 AND 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTINUOUS HEIGHTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\D}{D}
+\newcommand{\height}{\mathcal H}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Checkerboard layers at arbitrary heights\\[4pt]
+in dimensions fifteen and sixteen}\\[7pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Let the sites in $\R^{d+1}$ form a packing of minimum separation $\sqrt2$,
+partitioned into full copies of $D_d$ in parallel hyperplanes. Each copy can
+be rotated and translated independently, and several may lie in one
+hyperplane. For $d=14,15$ the sharp upper number densities are respectively
+$8,16$. In particular the second case gives the Barnes--Wall density.
+A kernel with one or two horizontal frequency shells controls all the
+heights together. Even for a nonperiodic stack, approaching equality in large
+windows forces the local height pattern of a full stack on average.
+All the estimates have elementary proofs.
+\end{abstract}
+
+\section{Statement and normalization}
+
+Write $D_d=\{p\in\Z^d:\sum_i p_i\in2\Z\}$. Throughout, set
+\[
+  d\in\{14,15\},\qquad M=\frac{16}{16-d}.
+\]
+An \emph{occurrence} consists of one height $h_j\in\R$ and one
+checkerboard $L_j=b_j+U_jD_d\subset\R^d$, with $U_j$ orthogonal. Assume
+that
+\begin{equation}\label{pack}
+  (h_i-h_j)^2+|x-y|^2\ge 2
+  \qquad(i\ne j,\ x\in L_i,\ y\in L_j).
+\end{equation}
+This includes pairs at exactly the same height. A layer in this paper
+means a single occurrence, even at a height with several layers.
+
+\begin{theorem}\label{main}
+In any bounded interval $I$ the number of occurrences satisfies
+\[
+       N(I)\le 2M(|I|+\sqrt2).
+\]
+The sharp upper number density of the sites
+$\bigcup_j\{h_j\}\times L_j$ is $M$. If the multiset of heights is periodic
+and the density is $M$, it consists of one translate of $\tfrac12\Z$
+with exactly $M$ occurrences at each height.
+\end{theorem}
+
+For $d=15$ this bounds the volume fraction of the disjoint balls by
+$16\cdot 2^{-8}\pi^8/8!=\pi^8/(16\cdot8!)$. No assumption about a
+common horizontal lattice, arithmetic of the shifts or discreteness of
+the height differences is needed. The hypothesis of entire parallel
+layers is important.
+
+The plan is to integrate a height kernel against the first two frequency
+shells of the checkerboards. We first prove the pointwise inequality
+that makes the construction possible.
+\section{The geometric estimate}
+For $x\in\R^d$ put $y_i=\cos^2(\pi x_i)$ and $Y=\sum_i y_i$. Define
+\begin{equation}\label{defR}
+ R_{14}=Y,\qquad R_{15}=Y-\frac{\sum_i y_i^2}{Y},
+\end{equation}
+with value zero when $Y=0$.
+\begin{lemma}\label{geo}
+If $h^2+\dist(x,D_d)^2\ge2$ then
+\begin{equation}\label{sign}
+                (7-4h^2)R_d\le42.
+\end{equation}
+Equality requires $x\in\tfrac12\Z^d$. The possibilities for the
+number of half-odd coordinates and $4h^2$ are $(0,4),(7,1),(8,0)$.
+\end{lemma}
+\begin{proof}
+Set
+\[
+ u_i=4\,\dist(x_i,\Z)^2,\quad
+ m=\max_i\sqrt{u_i},\quad Q=\sum_i u_i,\quad E=\sum_i u_i(1-u_i),\quad w=1-m.
+\]
+Round $x$ coordinatewise to the nearest integer. If the result has odd
+coordinate sum, change a coordinate of largest error to the next nearest
+integer. The squared distance increases by $1-m$ in this change. Thus
+\[
+ 4\dist(x,D_d)^2\le Q+4w,\qquad 7-4h^2\le Q-1+4w.
+\]
+We need only treat $(7-4h^2)R_d\ge42$, so $R_d\ge6$ and both
+factors are positive.
+
+For $d=14$ append a zero to $(u_i)$ and a one to $(y_i)$.
+This leaves $Q,m,E$ unchanged and
+$R_{15}(y,1)-R_{14}(y)=\sum_i y_i(1-y_i)/(1+\sum_i y_i)\ge0$.
+Now $R_{15}$ is increasing in each entry, since its derivative in the
+$i$th entry is $((Y-y_i)^2+\sum_{j\ne i}y_j^2)/Y^2$.
+On $0\le a\le1$, concavity gives $\sin(\pi a/4)\ge a/\sqrt2$,
+so $\cos(\pi a/2)\le1-a^2$, strictly inside.
+Replace $y_i$ by $(1-u_i)^2$. This gives a strict increase if
+any $u_i$ is fractional, since there are several positive entries.
+Writing $S=\sum_i(1-u_i)^2\ge6$, we have
+\begin{align}
+ R_d&\le 14-Q-E+\frac{\sum_i(1-u_i)^2u_i(2-u_i)}{S}
+       \le 14-Q-\tfrac23E.\label{loss}
+\end{align}
+In particular $Q\le8$. It remains to prove
+\begin{equation}\label{scalar}
+ (Q-1+4w)(14-Q-\tfrac23E)\le42.
+\end{equation}
+We will use
+\[
+ E\ge(1+m)wQ,\qquad E\ge\{Q\}(1-\{Q\}),
+\]
+where braces indicate fractional part. The latter follows by pushing
+two fractional entries apart with sum fixed until one is integral and
+iterating, since this can only decrease $E$.
+
+\smallskip\noindent
+\textbf{Case $6\le Q\le8$.}
+Here $m\ge\sqrt{6/15}>3/5$, so
+\[
+ \tfrac23(Q-1)E\ge32w\ge4(14-Q)w .
+\]
+This bounds the product in \eqref{scalar} by $(Q-1)(14-Q)$, which
+suffices up to $Q=7$. For $7\le Q\le8$ we may reserve
+$(Q-1)E/6\ge(Q-7)(8-Q)$ since
+$(Q-1)E/2\ge6(1+3/5)\,7w/2\ge4(14-Q)w$.
+The amount reserved covers the excess of $(Q-1)(14-Q)$ over $42$.
+
+\smallskip\noindent
+\textbf{Case $Q\le6$, $m\ge1/2$.}
+Here $\tfrac23 E\ge wQ$. Bound the product by
+$(Q-1+4w)(14-(1+w)Q)$. For $w\le1/8$ this increases up to $Q=6$,
+where it is $40+2w-24w^2<42$.
+On $1/8\le w\le1/2$ its unrestricted maximum over $Q$ is
+\[
+    \frac{(13+3w+4w^2)^2}{4(1+w)}<42 .
+\]
+Indeed the numerator minus $168(1+w)$ is convex and negative at both
+endpoints.
+
+\smallskip\noindent
+\textbf{Case $m\le1/2$.}
+Here $\tfrac23 E\ge Q/2$. Set $a=\sqrt{Q/15}\le m$.
+The product is at most $(15a^2+3-4a)(14-45a^2/2)$.
+Subtracting this from $42$ gives
+\[
+ a\left(\frac{71}{16}+\frac{165}8(a-1/2)
+          +\frac{675a+495}2(a-1/2)^2\right)\ge0,
+\]
+as is seen by replacing the quadratic coefficient by $247$.
+
+Finally equality forces integral $u_i$ by the strictness in \eqref{loss}.
+If $Q=0$ it forces $4h^2=4$. Otherwise
+$(Q-1)(14-Q)=42$ forces $Q=7,8$ and $4h^2=8-Q$.
+\end{proof}
+\section{A positive kernel for independent frames}
+
+Use $\sinc(t)=\sin(\pi t)/(\pi t)$, extended at zero, and set
+\begin{equation}\label{weights}
+ L(t)=\frac{\sinc^2(t)}{(1-t^2)^2},\qquad A(t)=(1-t^2)L(t),
+ \qquad J(t)=(7-t^2)L(t)=A(t)+6L(t).
+\end{equation}
+All removable singularities are filled by continuity. In particular
+$L(\pm1)=1/4$. The three functions have nonnegative Fourier transforms
+with the convention $\widehat f(\xi)=\int f(t)e^{-2\pi i t\xi}\,dt$.
+Indeed $\sinc(t)/(1-t^2)$ is the inverse transform of
+$(1+\cos(2\pi\xi))\mathbf1_{[-1/2,1/2]}(\xi)$, proving the assertion
+for its square $L$. Also
+\begin{equation}\label{Ahat}
+ \widehat A(\xi)=
+ \begin{cases}
+  1-|\xi|+\sin(2\pi|\xi|)/(2\pi),&|\xi|\le1,\\
+  0,&|\xi|>1.
+ \end{cases}
+\end{equation}
+For example, the right side is continuously differentiable, and
+adding its second derivative divided by $4\pi^2$ to itself gives the
+tent $(1-|\xi|)_+$. Inverting and using continuity gives \eqref{Ahat}.
+It decreases on $[0,1]$ to zero. In particular $\int A(2h)\,dh=1/2$.
+
+Let $c_i=\cos(2\pi x_i)$, $z=\sum_i c_i$ and $P=2\sum_{i<j}c_ic_j$.
+In the following formulas height functions are evaluated at $t=2h$.
+Define
+\begin{align}
+ F_{14}(h,x)&=A+Jz/14,\label{F14}\\
+ F_{15}(h,x)&=A+(A+J)z/15+JP/210.\label{F15}
+\end{align}
+In particular $F_d(0,0)=M$. In the notation of \eqref{defR} these
+factor as
+\begin{align}
+ F_{14}&=\tfrac17 L\,\big((7-t^2)R_{14}-42\big),\nonumber\\
+ F_{15}&=\tfrac{2Y}{105} L\,\big((7-t^2)R_{15}-42\big).\label{factor}
+\end{align}
+For the latter use $P=4(Y^2-\sum_i y_i^2)-56Y+210$.
+Thus both are nonpositive at the separations of Lemma~\ref{geo}.
+If $2h\notin\Z$, equality is impossible for $d=14$. For $d=15$ it
+requires that every entry of $x$ belong to $1/2+\Z$.
+
+\subsection*{Averaging a pair}
+Fix occurrences $i,j$ and a height difference $h$. Write $K_{ij}(h)$
+for the average of $F_d(h,U_i^T(y-b_i))$ over $y\in L_j$, taken on
+increasing integer cubes in the lattice coordinates of $L_j$.
+We state two facts about this average.
+
+First, the averages of $z,P$ are respectively
+\begin{equation}\label{shellsum}
+ Z_{ij}^{(r)}=\tfrac12\sum_{\nu\in S_i^{(r)}\cap S_j^{(r)}}
+                e^{2\pi i\langle \nu,b_j-b_i\rangle},\qquad
+ S_i^{(r)}=\{\nu\in U_iD_d^*:|\nu|^2=r\},\quad r=1,2.
+\end{equation}
+In fact $D_d^*=\Z^d\cup(\Z+1/2)^d$, so the two shells in its own frame
+are exactly the signed axes and the vectors supported on two axes with
+entries $\pm1$. The Fourier coefficients of $z,P$ are $1/2$ on the
+respective shells. Averaging a character retains exactly frequencies
+in the other dual. Thus each matrix in \eqref{shellsum} is positive
+semidefinite, by summing a rank-one Gram matrix for each frequency.
+In particular $K_{ij}(h)=K_{ji}(h)$.
+
+Second, if the separation condition holds for this pair at $h$,
+then for every $y\in L_j$,
+\begin{equation}\label{sup}
+ 0\le-F_d(h,U_i^T(y-b_i))\le(1+2d^2)(-K_{ij}(h)).
+\end{equation}
+Indeed, restrict the negative of the trigonometric polynomial to $L_j$
+and combine equal characters there. Each coefficient is bounded in
+absolute value by the mean, by averaging against the conjugate character
+and using nonnegativity. There are at most $1+2d^2$ characters.
+This observation avoids any continuity assumption on common frequency
+sets as the orientations vary.
+
+\section{Counting and sharpness}
+
+\begin{proof}[Proof of the interval bound]
+Consider $N$ occurrences in an interval of length $H$. There are finitely
+many, since a fixed horizontal ball of sufficiently large radius meets
+every layer and the sites are separated. Periodize this finite list in
+height with period $T=H+\sqrt2$, preserving \eqref{pack}.
+Consider
+\[
+ \Sigma=\sum_{i,j=1}^N\sum_{k\in\Z}K_{ij}(h_i-h_j+kT).
+\]
+For each of $A,L,J$ the periodization of $h\mapsto f(2h)$ converges
+absolutely and has Fourier coefficients $\widehat f(\ell/(2T))/(2T)$,
+all nonnegative and finitely supported. For the terms containing $z,P$
+each height frequency gives a nonnegative contribution by \eqref{shellsum},
+since multiplying by the height phases just changes the vectors in a
+Gram matrix. For the horizontal constant term $A$, keeping only the
+zero height frequency gives $N^2/(2T)$. On the other hand every term
+in $\Sigma$ is nonpositive except $i=j,k=0$, where its value is $M$.
+Thus
+\begin{equation}\label{slack}
+ 0\le \sum_{i\ne j}-K_{ij}(h_i-h_j)
+   \le MN-\frac{N^2}{2(H+\sqrt2)} .
+\end{equation}
+The claimed bound on $N$ follows.
+\end{proof}
+
+Each layer has covolume two and the same bounded cell diameter.
+Consequently in a horizontal ball of radius $r$ the count in one layer
+is $\vol(B^d_r)/2+O_d((1+r)^{d-1})$, uniformly in translation and
+orientation. In an ambient ball of radius $R$ the errors sum to $O_d(R^d)$
+for $R\ge1$. Integrate the interval bound over the superlevel sets of
+the horizontal section volume, all of which are intervals. This bounds
+the main term by $M\vol(B^{d+1}_R)+O_d(R^d)$, uniformly in the center.
+The interval estimate thus gives the upper number density in the theorem.
+The same reasoning works for boxes aligned with the height direction.
+
+\subsection*{Examples}
+For $d=14$, label the coordinates by two copies of each nonzero element
+of $\F_2^3$. For $d=15$, use each nonzero element of $\F_2^4$ once.
+Let $\mathcal A$ be the set of halves of all binary words obtained by
+evaluating a linear form on the labels. Two different words differ in
+eight coordinates. Take $v$ equal to $1/2$ on one copy of each label
+and zero elsewhere. At height $k/2$ put the $M$ occurrences
+\[
+                    kv+a+D_d,\qquad a\in\mathcal A.
+\]
+At adjacent heights the relative shifts have at least seven half-odd
+coordinates, and two levels apart $2v$ has odd integral sum. This
+gives \eqref{pack}, since horizontal distance at least one suffices
+two levels apart, and larger height differences suffice by themselves.
+These examples have number density $M$.
+\section{Equality and large windows}
+
+We give the details for periodic height data and for the sense of
+convergence that remains valid in arbitrary stacks. The orientations
+need not repeat when the heights do.
+
+\begin{lemma}\label{level}
+At most $M$ layers can have the same height. If there are $M$, then
+in the frame and origin of any one, every point of each of the others
+has exactly eight half-odd coordinates and all remaining coordinates
+integral.
+\end{lemma}
+\begin{proof}
+At zero height difference Lemma~\ref{geo} gives $R_d\le6$. For $d=15$,
+$R_{15}\ge Y-1$, so $Y\le7$, and for $d=14$ we have $Y\le6$.
+Thus $z\le d-16$ on the other layers. For $p$ occurrences at this level,
+\[
+   0\le \sum_{i,j=1}^p Z_{ij}^{(1)}
+       \le dp+(d-16)p(p-1).
+\]
+This gives $p\le M$. At equality, $z=d-16$ everywhere on the other
+layers, by the character argument of \eqref{sup} applied to $d-16-z$.
+In both cases $R_d=6$ and Lemma~\ref{geo} gives the assertion.
+\end{proof}
+
+Call a finite packing of occurrences \emph{tight for the kernel} if for
+every distinct pair, in both orders, $F_d(h_i-h_j,U_i^T(y-b_i))=0$
+for all $y\in L_j$. By \eqref{sup} it suffices that the sum of the
+pair losses $-K_{ij}(h_i-h_j)$ vanish.
+
+\begin{lemma}\label{twoclasses}
+If the heights of a finite packing tight for the kernel do not all
+lie in one translate of $\tfrac12\Z$, then $d=15$ and every interval
+of length less than one contains at most two occurrences.
+\end{lemma}
+\begin{proof}
+Fix an occurrence $i$. For any $j$ outside its height class modulo
+$1/2$, the zero condition in \eqref{factor} forces $d=15$ and
+\[
+           L_j\subset b_i+U_i(\Z+1/2)^{15}.
+\]
+In this frame $U_i^TU_jD_{15}\subset\Z^{15}$. Each row of $U_i^TU_j$
+is therefore a unit vector of $D_{15}^*$, hence a signed axis. So
+all such $L_j$ are parity classes of the same cubic grid. Any two
+of them have minimum horizontal distance at most one. Their heights
+are at least one apart. For the occurrences in the height class of
+$i$ use the same argument with a reference from outside that class.
+\end{proof}
+
+Here is a precise form of stability. We restrict attention to the
+height data in the statement, although the proof also gives convergence
+to the set of allowable frames and offsets in any fixed number of levels.
+
+\begin{theorem}\label{limits}
+Consider a sequence of finite windows of lengths $H\to\infty$ in
+packings satisfying \eqref{pack}, with $N/H\to 2M$. For a fixed integer
+$r\ge0$, place $2r+1$ consecutive half-open intervals of length $1/2$
+by choosing their common starting location uniformly over the placements
+inside the window. For every $\varepsilon>0$ the following holds with
+probability tending to one.
+Each interval has exactly $M$ occurrences, and their heights differ
+by at most $\varepsilon$ from a single common phase plus half the interval
+index, taking indices $0,\ldots,2r$. That is, for some $a$ the heights
+of block $k$ lie in $[a+k/2-\varepsilon,a+k/2+\varepsilon]$.
+
+Moreover, along any sequence of such windows there are translates
+and a subsequence converging locally to a bi-infinite packing of full
+levels as in Lemma~\ref{level} on a translate of $\tfrac12\Z$.
+\end{theorem}
+\begin{proof}
+Write $B=(2r+1)/2$. The expected sum of the pair losses for occurrences
+in the test interval of length $B$ tends to zero, since each pair is
+included with probability at most $B/(H-B)$ and the right side of
+\eqref{slack} is $o(H)$. The expected number in each half-unit block
+tends to $M$ by averaging, since only boundedly many sites in the
+height list are within $B$ of either end of the window.
+
+The number of occurrences in the test interval is bounded in terms of
+$r$ by Theorem~\ref{main}. For any $\delta>0$ the probability of a height
+within $\delta$ of any block boundary is $O_r(\delta)$, by the union
+bound over $N$ heights. Temporarily exclude such placements. For any
+sequence of the remaining placements whose loss tends to zero, pass
+to a subsequence with the block counts fixed and with the heights
+relative to the starting location, frames and offsets convergent.
+Here each offset can be represented in a bounded fundamental region
+in the layer frame. Separation passes to the limit for each pair of
+lattice points. By \eqref{sup} the limit is tight for the kernel.
+Lemmas~\ref{level} and \ref{twoclasses} give at most $M$ occurrences
+in each block, since the boundaries have been avoided.
+
+It follows by contradiction and Markov's inequality that the limiting
+upper probability of any block exceeding $M$ is $O_r(\delta)$.
+Letting $\delta\downarrow0$, this probability tends to zero. The
+expectations and uniform bound now give exactly $M$ in every block
+with probability tending to one. Repeat the compactness argument with
+those counts. In every limit Lemma~\ref{twoclasses} forces a single
+height class, hence one full level in each block. This proves the
+phase assertion, again letting $\delta\downarrow0$.
+
+Finally take successively larger $r$ with tolerance tending to zero
+and choose windows far enough out to realize the conclusion. Translate
+the middle level to height zero using any of its occurrences. Compactness
+of the frames and reduced offsets followed by diagonal extraction gives
+a bi-infinite limiting stack. All sites of the original packing in
+each fixed compact set are accounted for, since the selected blocks
+exhaust the height axis in the limit.
+\end{proof}
+
+If the height multiset has period $T$, its mean count per unit length
+is twice the ambient number density by the same section estimate as
+before, since the interval discrepancy from that mean is bounded.
+At equality, the final assertion of Theorem~\ref{limits} supplies a
+full stack in a limit of translates. But every limit of translates of
+a periodic height multiset is a translate of that multiset by compactness
+modulo $T$. This proves the last assertion of Theorem~\ref{main}.
+\section{Consequences for full levels in dimension sixteen}
+
+Here $d=15$ and a full level consists of $16$ occurrences at a common
+height. For clarity we include the argument identifying the resulting
+stacks, adapting the earlier four-level argument of this project. The
+geometric estimate above also gives a short way to identify all deep
+holes of a full level.
+
+\begin{prop}\label{four}
+Suppose every height in $\tfrac12\Z$ carries a full level.
+The stack repeats after four levels. It is the disjoint union of
+$16$ isometric copies of $D_{16}^+=D_{16}\cup((1/2,\ldots,1/2)+D_{16})$.
+Given just one full level, the number of such extensions as site sets
+in fixed coordinates is $2^{16}$.
+\end{prop}
+\begin{proof}
+Fix a full level at zero with constituents $L_i$, and write
+\[
+ G_i=b_i+U_i\Z^{15},\qquad C_i=b_i+U_i(\Z+1/2)^{15}.
+\]
+For a target $y$ let $z_i,P_i$ denote the trigonometric polynomials in
+frame $U_i$ with origin $b_i$. Then for all $y$,
+\begin{equation}\label{cancel}
+                   \sum_i z_i=\sum_i P_i=0.
+\end{equation}
+Indeed, Lemma~\ref{level} gives values $15,210$ on a constituent
+itself and $-1,-14$ on each other constituent. Both matrices of
+\eqref{shellsum} thus have total sum zero. This total is a sum of
+squared absolute values over frequencies, forcing every coefficient
+in \eqref{cancel} to vanish.
+
+For a target at squared distance at least $7/4$ from the level, the
+sixteen values of \eqref{F15} at $h=1/2$ are nonpositive and their sum
+is zero by \eqref{cancel} and $A(1)=0$. Hence each vanishes. By
+Lemma~\ref{geo} and \eqref{factor}, in every frame the target has
+either seven or fifteen half-odd coordinates and all others integral.
+The first sum in \eqref{cancel} forces exactly one fifteen, so the
+target lies in one $C_i$.
+
+Conversely, Lemma~\ref{level} implies $2U_j^TU_iD_{15}\subset\Z^{15}$.
+Each row of $2U_j^TU_i$ belongs to $D_{15}^*$ and has squared norm
+four. It cannot have fifteen half-odd entries, since the sum of fifteen
+odd squares is odd. It is therefore integral with even sum, and
+$G_i,C_i$ lie in the half-grid of frame $j$ relative to $b_j$.
+On these grids \eqref{cancel} gives $\sum_j z_j^2=240$.
+Since $z_i=\pm15$, the other fifteen values must all equal $\mp1$,
+by equality in Cauchy's inequality. Thus every point of $C_i$ has
+squared distance $7/4$ from every $L_j$ for $j\ne i$, and $15/4$ from
+$L_i$. Distinct $C_i$ have mutual distance at least $\sqrt2$, as do
+distinct $G_i$. This proves that the covering radius squared is $7/4$
+and its locus is exactly the disjoint union of the $C_i$.
+
+Every neighbor one half-step away is supported on those cubic grids.
+In each grid it must avoid unit edges. The two full neighbors and
+the grids have common periods $4\Z^{15}$ in the first frame, since
+each neighbor lies in its half-grid and the same row argument applies
+to all its constituent frames. On this finite quotient the unit graph
+of each grid is connected and regular. An independent set occupies at
+most half by counting edges. As the neighbor has number density eight,
+it must attain half in each grid. Then the complement is also
+independent, so exactly one parity is taken. Either parity can be
+chosen independently on every grid.
+
+The two neighbors of a level must be disjoint as projected sets, since
+their vertical distance is one. They therefore select complementary
+parities and either determines the other. To see existence in both
+directions, for each grid choose a representative $s_i\in(\Z+1/2)^{15}$
+of its selected parity at height $1/2$ in its own frame. Use
+\[
+             \bigcup_i\bigl(b_i+U_i(ks_i+D_{15})\bigr)
+             \quad\text{at height }k/2 .
+\]
+The two-step difference $2s_i$ has odd integral sum, and $4s_i\in D_{15}$.
+The separation checks now follow from the grid distances just proved
+and the fact that opposite parities are one apart. In the $i$th frame
+the even levels form a $D_{16}$ and the odd levels its translate by
+$(1/2,s_i)$. A coordinate reflection if necessary identifies their
+union with $D_{16}^+$. The choices for the neighbor give distinct
+sets, completing the proof.
+\end{proof}
+
+\noindent\textbf{Scope.}
+The interval estimate removes the restrictions on shifts and heights
+used in earlier checkerboard stack bounds in this project. The forced
+four-level continuation once all levels are full was already known
+in the project. This paper supplies the step from periodic equality
+with arbitrary heights to that setting. An upper density achieved
+only on large windows permits exceptional defects elsewhere.
+\end{document}

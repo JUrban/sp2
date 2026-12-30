@@ -133,3 +133,86 @@ $$
  16\le m<75/2 .
  \tag{5}
 $$
+## The remaining weight pays for the excess in (1)
+
+Use the weighted form of the second moment identity from the
+[cap paper](../../angular/cap/heights.pdf). Put
+$$
+ W=\sum_i w_i/u_i,\quad R=MW-m^2,\quad
+ d=\sum_i w_i X_i/u_i,\quad D=\sum_i w_i a_i/u_i,\quad J=\sum_i w_i a_i.
+$$
+Write $h_{ij}=(u_i+u_j)/2$, $p_{ij}=X_i\cdot X_j$ and
+$E_{ij}=|X_i-X_j|^2-2$. Then
+$$
+ W(2+M/U-m)=
+ \frac{13}{30}R+\|A\|_F^2+|d|^2+2D+
+ \sum_{i\ne j}\frac{w_i w_j}{2u_i u_j}(h_{ij}+p_{ij}) E_{ij}.
+ \tag{6}
+$$
+To check, sum $h_{ij}^2-h_{ij}-p_{ij}^2-p_{ij}
+=(h_{ij}+p_{ij})E_{ij}/2$ over all ordered pairs with weights
+$w_i w_j/(u_i u_j)$. The diagonal on the right contributes
+$-2\sum_i w_i^2/u_i=2D-2W$.
+The assumed lower bound on the cap sum gives $2+M/U-m\le0$.
+
+By (1),
+$$
+ E_{ij}\ge-(z_i-z_j)^2-g(a_i+a_j),\qquad
+ 0\le h_{ij}+p_{ij}\le3+g-(z_i+z_j)^2/2\le2U-1+g
+$$
+for $i\ne j$. The squared difference costs at most
+$(u_i-u_j)^2/(4a)$ in place of $(z_i-z_j)^2$.
+Since $R=\sum_{i<j} w_i w_j(u_i-u_j)^2/(u_i u_j)$, its coefficient
+in (6) after this payment is at least
+$$
+ 13/30-(2U-1+g)/(4a)=35/312>1/9 .
+$$
+For the remaining cost, extend the sum to all pairs using
+$h_{ij}+p_{ij}\ge0$. This gives
+$$
+ g\sum_{i,j}\frac{w_i w_j a_i}{u_i u_j}(h_{ij}+p_{ij})
+ =\frac g2(mD+WJ)+g\,d\cdot\sum_i \frac{w_i a_i X_i}{u_i}.
+$$
+The last sum of vectors has squared length at most $JD$ by Cauchy.
+Completing the square with $|d|^2$, we obtain
+$$
+ R/9+2D\le (g/2)(mD+WJ)+g^2 JD/4 .
+ \tag{7}
+$$
+All discarded terms here are nonnegative, including a strictly
+positive multiple of $R$ if $R>0$.
+
+If $W\ge8m/5$, then $M\ge(1-g)m-1$, $m\ge16$ imply
+$$
+ R/9\ge Wm(1-g-1/16-5/8)/9>g WJ/2
+$$
+since $J\le m$. Also $2>gm/2+g^2J/4$ by (5), contradicting (7).
+
+Otherwise $W<8m/5$ and
+$$
+ |WJ-mD|\le\sqrt{R\,WD}.
+$$
+Indeed expand as the sum over $i<j$ of
+$w_i w_j(a_i-a_j)(u_i-u_j)/(u_i u_j)$ and use Cauchy. The
+corresponding sum with $(a_i-a_j)^2$ instead of the product is
+$W\sum_i w_i a_i^2/u_i-D^2\le WD$.
+Substitute in (7) and use
+$g\sqrt{RWD}/2\le R/9+9g^2 WD/16$. This forces
+$$
+ 2D\le \left(gm+g^2 J/4+9g^2 W/16\right)D\le (2-11/640)D
+$$
+by (5). Thus $D=0$, so all the retained weights are one.
+
+## Equality
+
+Now (7) gives $R=0$, so all $u_i$ agree and hence all $z_i$ agree.
+Equation (6) with $E_{ij}\ge0$ forces $A=0$, $d=0$ and zero
+off-diagonal cost in every term. The projections span dimension
+fifteen, are centered and are pairwise at distance $\sqrt2$ unless
+opposite. If no pair is opposite this is a regular simplex of sixteen
+points with $u_i=15/16$. If there is an opposite pair, a third point
+has distance $\sqrt2$ to both ends, so $u_i=1$. Distinct axes are
+orthogonal and both signs of each of the fifteen occur. In both
+cases equality holds in (2). Conversely, take these $X_i$,
+$z_i=\sqrt{2-u_i}$ and $y_i=(X_i+z_i e)/\sqrt2$. Then (1) holds
+with $w_i=1$ and the packing $0,2y_i$ realizes the desired example.

@@ -21,3 +21,4 @@ python -ISB cross.py | diff -u cross.log -
 ## Relevance to contacts
 
 If $x,y,z$ are unit vectors in a kissing configuration, weight $y,z$ according to their products with $x$. Apply (0.2) with $y,z$ rescaled to radius two. Its cost on their inner product $t$ is $64\min((t-1/2)^2,(t-0.205)^2)$. This is a linear inequality on triple frequencies for any weights in $[0,1]$. It limits some concentrations seen in a trial angular search. In a first-order numerical reoptimization the solver could apparently move the peaks cheaply. There is no new bound on the kissing number or density here.
+See [reoptimization trials](trials/README.md) for the numerical test, including a screening argument for larger groups and the centered harmonic matrix tests.

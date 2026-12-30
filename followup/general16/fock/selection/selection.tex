@@ -1,0 +1,521 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Contact forests in optimal sphere packings},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad GENERAL BOUNDS}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT FORESTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\rd}{\rho}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\bd}{\partial^+}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sm}{\mathcal S}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Contact forests in optimal sphere packings}\\[6pt]
+{\large\color{ink} One algebraic parameter per outgoing contact}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+In every Euclidean dimension $n$ we select a completely saturated packing
+of optimal density and mark $n$ edge-disjoint spanning forests in its
+contact graph. Each forest has one outgoing edge at every vertex.
+On any finite set the transcendence degree of the coordinates is at
+most the number of marked edges directed out of the set. We also
+bound the number of patches distinguishable at any given accuracy.
+The cost of improving the accuracy is a boundary term. In particular
+the translation orbit closure has finite topological entropy.
+The argument uses extreme points in finite packing problems and
+elementary polynomial perturbations to retain information even if
+the contact matrices become singular in the limit.
+\end{abstract}
+
+\section{Statement}
+
+A packing is a set in $\R^n$, $n\ge1$, with mutual distances at least
+two. We count centers. Write $\rho$ for the supremal upper number
+density, defined using arbitrarily large translated cubes. A
+\emph{contact} joins two points at distance two. A packing is
+\emph{completely saturated} if no finite change can increase the
+number of centers. For background on saturation see
+\cite{fkk,kup}, and for contact rigidity and stresses under periodic
+constraints see \cite{css}.
+
+\begin{theorem}\label{main}
+There is a completely saturated packing $X$ of uniform number density
+$\rho$ with the following properties.
+\begin{enumerate}
+\item Some of the contacts are marked and oriented, in $n$ colors.
+Each color is a spanning forest with exactly one outgoing edge per
+vertex. No edge is used twice. Thus every forward path in a single
+color continues to infinity.
+\item For every finite nonempty $S\subset X$, let $q(S)$ count marked
+edges directed from $S$ to $X\setminus S$. Then
+\begin{equation}\label{tr}
+ \trdeg_{\Q}\Q(x_j:x\in S,\ 1\le j\le n)
+       \ \le\ q(S)=n|S|-\#\{\text{marked edges internal to } S\}.
+\end{equation}
+There are at least $n$ distinct exterior neighbors in the marked graph.
+For $|S|\ge n$ one has $q(S)\ge n(n+1)/2$.
+\item Up to accuracy $0<\epsilon<1$, the patches cut out of translates
+of $X$ by the cube $[0,R]^n$, $R\ge1$, number at most
+\begin{equation}\label{entropy}
+     \exp(C_n R^n)\,(1/\epsilon)^{C_n R^{n-1}} .
+\end{equation}
+Here patches are compared by bijections moving each point at most
+$\epsilon$ in Euclidean distance. The assertion holds also for the
+translation orbit closure of $X$.
+\end{enumerate}
+\end{theorem}
+Here and below the number at accuracy $\epsilon$ means the size of
+a net, and $C_n$ may increase at each use. A spanning forest means
+an acyclic graph on all vertices. We make no assertion about the
+number of components. The coordinates $x_j$ refer to the ambient
+axes, with no adjustment by translations or rotations in \eqref{tr}.
+
+For a cubical patch, every edge counted by $q$ starts within two of
+the boundary. By separation this gives $q=O_n(R^{n-1})$. Thus the
+marked degree averages $2n$ up to a boundary term. In dimension
+sixteen, to prove the conjectured number density bound $1/16$, it
+would suffice to treat a completely saturated packing satisfying the
+conclusions with sixteen forests and $q\ge136$ on sets of size at
+least sixteen. The argument gives no upper bound of that strength.
+In particular \eqref{tr} is a bound on algebraically independent
+coordinates. It does not imply integrality or periodicity.
+
+\section{Choosing the finite configurations}
+
+In a closed cube first maximize the number of centers and then the
+sum of squared norms of their locations. Both maxima exist by
+separation and compactness. Keep all boundary sites fixed. Write
+$I$ for the remaining sites. For every contact $ij$ meeting $I$
+take the row
+\begin{equation}\label{row}
+      \ell_{ij}(v)=(x_i-x_j)\cdot(v_i-v_j),\qquad v_j=0
+                      \ \text{at fixed sites}.
+\end{equation}
+For $v\ne0$ on $I$ we have
+\begin{equation}\label{strict}
+       \ell_{ij}(v)\ge0\ \text{for all rows}
+        \quad\Longrightarrow\quad \sum_{i\in I}x_i\cdot v_i<0 .
+\end{equation}
+In fact the straight motion $x_i+t v_i$ stays in the cube and keeps
+separation for small $t>0$. At contacts its squared distance has
+nonnegative linear and quadratic terms. If the conclusion failed,
+the secondary objective would strictly increase.
+
+In particular the rows span all $n|I|$ columns. Also $-\sum x_i\cdot v_i$
+lies in the interior of their nonnegative cone. This follows by
+finite-dimensional separation, since a supporting or separating
+vector would contradict \eqref{strict}. Subtracting a sufficiently
+small positive multiple of the sum of all rows yields a nonnegative
+combination. Hence for symmetric weights strictly positive on all
+these edges,
+\begin{equation}\label{pressure}
+    -x_i=\sum_{j:\,|x_i-x_j|=2} w_{ij}(x_i-x_j)
+                  \qquad(i\in I).
+\end{equation}
+One may center the squared norm at any prescribed location before
+selection and obtain the corresponding change in \eqref{pressure}.
+
+\begin{lemma}\label{trees}
+One can mark $n|I|$ contacts, with independent rows on $I$, and
+decompose them into $n$ forests oriented toward the boundary, with
+one outgoing edge of every color at each site of $I$.
+\end{lemma}
+\begin{proof}
+Choose a nonsingular square minor using all columns and expand its
+determinant by the $n$ groups of coordinate columns. A nonzero
+summand partitions the edges into groups of $|I|$ each. In each
+group, after removing nonzero row factors, we have an invertible
+incidence matrix with columns at fixed vertices deleted. No cycle
+can occur, nor any path between two fixed sites, since either
+would yield a row dependence. Every component meeting $I$ reaches
+a fixed vertex, since otherwise the columns in that component would
+sum to zero. Orient toward that unique fixed vertex.
+\end{proof}
+Every group of $k$ interior sites therefore has at least $nk$
+distinct incident contacts, counting an internal contact once.
+There are at least $n|I|$ edges even if the original maximum-cardinality
+problem also has solutions with freely moving sites.
+
+\section{Infinite optimal samples}
+
+Use the topology of local convergence, allowing displacements
+tending to zero. Equivalently take vague convergence of the counting
+measures, with marks recorded as separate measures on ordered pairs
+of endpoints for each color. These spaces of packings with marked
+contact forests are compact metrizable. Indeed local counts are
+uniformly bounded, and on successive balls one can extract a diagonal
+subsequence with locally converging points and edges. In a limit
+distinct points stay separated and marked edges stay contacts.
+A new contact need not carry a mark. A finite cycle in one color,
+or a double use of an edge, would already have occurred before
+passing to the limit. Allow missing outgoing edges for this
+compactness assertion.
+
+The maximum count $M(L)$ in a closed cube of side $L$ satisfies
+\[
+           \rho L^n\le M(L)\le \rho(L+2)^n.
+\]
+The lower bound follows by partitioning large cubes and bounding
+each subcube by $M(L)$. For the upper bound repeat any configuration
+with periods $L+2$. Thus the choice of translated cubes for defining
+$\rho$ gives the same optimum as centered cubes or Euclidean balls,
+by partition and periodic approximation.
+
+Use Lemma~\ref{trees} in cubes of side $L\to\infty$ and translate a
+uniformly random location in each cube to the origin. Pass to a weak
+limit of the probability laws. The law is translation invariant,
+since every fixed translation changes the sampling volume by a
+vanishing fraction. Its intensity is $\rho$, as can be checked by
+integrating any compactly supported continuous test function of
+integral one against the counting measures. Sites close to the
+boundary contribute an error $O(1/L)$. Every sample in the support
+can be approximated by translates from the finite selections with
+the distance from the origin to the boundary tending to infinity.
+Indeed every neighborhood of a support point has positive limiting
+lower probability, and translates within any fixed distance of the
+boundary have asymptotically zero probability. Thus every site has
+one outgoing edge of every color in the limit.
+
+\begin{lemma}\label{sat}
+Under any translation invariant packing law of intensity $\rho$,
+almost every packing is completely saturated. If the packing is
+coupled to a uniformly translated periodic continuous score field
+and the joint law maximizes mean score per unit volume among such
+stationary laws of intensity $\rho$, almost surely no finite change
+preserving count can increase total score either.
+\end{lemma}
+\begin{proof}
+No stationary packing can have intensity greater than $\rho$ by
+the estimate for $M(L)$. Suppose there is positive probability of
+a finite improvement. We may take a fixed cube $[-m,m]^n$ in
+which all changes occur, by taking a countable union. In the score
+case assume a gain of at least some fixed $\delta>0$. We describe
+how to make measurable choices of such replacements.
+
+For each possible number of inserted sites the feasible tuples
+in the closed cube form a compact set. Remove all sites of the
+original packing in the cube, including in the new tuple any that
+should be kept. The conditions concern pairwise distances, distance
+from remaining sites within two of the cube, and in the second case
+the sum of continuous scores. Existence is measurable by splitting
+according to the finitely many local counts and ordering the points
+measurably. For each fixed list length the test projects closed
+conditions with compact tuple space onto the data of the points and
+score phase. The same holds after restricting to a closed subbox
+of tuple space. Successively bisecting boxes and keeping the first
+feasible choice gives a measurable tuple.
+Use translates of this cube with centers on an independent uniformly
+shifted grid of side $2m+4$. In each cube admitting a gain, perform
+the change in coordinates relative to the cube center. The gaps
+preserve separation, and the new law is stationary. By stationarity
+the expected gain per large volume, divided by that volume, tends to
+the positive expected gain in one cube divided by $(2m+4)^n$.
+This can also be seen by conditioning on the grid, since edge cubes
+give only a surface error. An increase in count contradicts maximal
+intensity. In the score case the count is preserved and the gain
+contradicts maximal mean score.
+\end{proof}
+
+A completely saturated packing has uniform density $\rho$. Indeed
+in a side $R>4$ cube it must have at least $\rho(R-4)^n$ sites,
+since otherwise replacing them by a maximum set in the inner cube
+of side $R-4$ would improve count. The upper bound follows from
+$M(R)$. This proves the density and saturation claims in
+Theorem~\ref{main}. We retain the whole support of the marked
+law for the remaining assertions.
+
+\section{Ranks before and after the limit}
+
+Fix a finite set $S$ of $k$ sites in a support point. On nearby
+approximants all these sites are interior, and the marked rows on
+and incident to them have the same endpoints under local matching.
+Consequently the following two facts hold.
+\begin{enumerate}
+\item All $s=nk-q(S)$ internal marked rows are independent in the
+$nk$ variables of $S$ at the approximants. In particular the
+positions in the limit belong to the closure of the solutions
+of the $s$ equations $|x_i-x_j|^2=4$ on which the Jacobian has
+rank $s$.
+\item With all exterior neighbors fixed, the marked rows meeting
+$S$, restricted to the columns of $S$, have rank $nk$ at the
+approximants. This follows by independence of the corresponding
+columns of the full square matrix.
+\end{enumerate}
+These rank conditions both hold at generic placements of the finite
+vertices, since the nonzero minors are polynomials. Here generic
+placements allow arbitrary coordinates, without prescribing edge
+lengths. Both conclusions here concern generic placements. The limiting
+placement may have smaller ranks.
+
+For $k\ge n$ a generic set spans at least an affine hyperplane.
+The restrictions of the infinitesimal Euclidean motions
+$x\mapsto a+Hx$, $H^t=-H$, then have dimension $n(n+1)/2$.
+Indeed a skew matrix vanishing on a hyperplane is zero. These
+motions annihilate all internal rows, giving the asserted lower
+bound on $q(S)$. If there were fewer than $n$ exterior neighbors
+one could fix those neighbors and still move some point of $S$
+infinitesimally in a generic placement by rotating about their
+affine span, or by translation if there were none. This contradicts
+the second rank condition.
+\begin{lemma}\label{algebra}
+Let $F$ consist of $s$ rational polynomials of degree at most two
+in $m=s+q$ variables. Write $V$ for the closure of real solutions
+of $F=0$ having Jacobian of rank $s$. At every point of $V$ the
+transcendence degree of all coordinates over $\Q$ is at most $q$.
+\end{lemma}
+\begin{proof}
+Assume $s>0$. Pass first to solutions with a fixed nonsingular
+minor in $s$ variables $u$, writing $v$ for the remaining $q$
+variables. A finite union of their closures covers $V$.
+Perturb the equations to
+\[
+           F_i(u,v)+t u_i^3=0\qquad (1\le i\le s).
+\]
+Over $\Q(t)$ reduce any polynomial of degree at most $D$ modulo
+these equations by replacing $u_i^3$ by $-F_i/t$. Each replacement
+lowers degree in $(u,v)$ in the affected term. The resulting
+span has dimension at most $3^s\binom{D+q}{q}$ by counting
+monomials. Now fix any $q+1$ coordinates. For $D=(q+1)3^s$
+the number $\binom{D+q+1}{q+1}$ of monomials of degree at most
+$D$ on those coordinates exceeds this dimension. Thus a nontrivial
+polynomial in those coordinates belongs to the ideal of the
+perturbed equations over $\Q(t)$.
+
+Clear denominators in its coefficients and divide out their
+common power of $t$. The specialization at zero is now a
+nonzero rational polynomial. Every solution with the chosen
+nonsingular minor continues to solutions for all sufficiently
+small real $t$ with $v$ fixed, by the implicit function theorem.
+On those solutions the polynomial before specialization vanishes
+away from finitely many parameter values, by the ideal identity.
+Pass to zero and then to the closure. Every $q+1$ coordinates
+are therefore algebraically dependent, as required.
+\end{proof}
+Apply Lemma~\ref{algebra} to the internal equations in the first
+rank condition. This proves \eqref{tr}.
+
+\section{Counting patches at all accuracies}
+
+The next bound uses a different perturbation of the same equations.
+In particular its constant is exponential in the ambient dimension
+of the polynomial system, with a fixed base independent of the
+coefficients.
+
+\begin{lemma}\label{net}
+For $V$ as in Lemma~\ref{algebra}, a set in $V$ in a product of
+$m$ unit intervals, at pairwise sup distances greater than
+$\eta\in(0,1)$, has size at most
+\[
+                         20^m(10/\eta)^q.
+\]
+\end{lemma}
+\begin{proof}
+Take any finite sample. Move the sample by less than $\eta/8$
+per coordinate to regular solutions and then by less than
+$\eta/8$ again to solutions of $F=z$ for a common sufficiently
+small generic vector $z$. This is possible by the implicit function
+theorem. The perturbed sample has mutual sup distances above
+$\eta/2$. Consider a coordinate grid of mesh $\eta/2$. We can
+arrange that no coordinate plane defined by fixing more than $q$
+coordinates to grid values meets $F=z$. Indeed each such plane has
+dimension less than $s$ and hence null image in $\R^s$ by local
+Lipschitz continuity, and there are countably many. For $s=0$
+there is no exclusion to impose.
+
+Choose a closed mesh cube containing each point of the perturbed
+sample. These cubes are distinct. Within each cube take a closed
+face of greatest codimension meeting $F=z$, allowing the whole
+cube. This face has codimension $j\le q$ and its relative
+boundary has no solution. For any one choice of $j$ fixed
+coordinates there are at most $(10/\eta)^j$ possible assignments
+of grid values, since the mesh cubes meet the product of the
+slightly enlarged unit intervals.
+
+Fix the resulting coordinate plane, with $h=m-j$ free coordinates
+$w$. For $h\ge1$ each distinct face selected in this plane gives
+a distinct critical point of the polynomial
+\[
+           |F-z|^2+\delta\sum_{\ell=1}^h w_\ell^6
+\]
+restricted to the plane. Indeed for $\delta>0$ small enough a
+minimum on each selected face lies in its relative interior by
+the boundary condition. We can use a common $\delta$ for the
+finite sample. The interiors of distinct such faces are disjoint.
+There are at most $5^h$ critical points. Each gradient equation
+has leading term $6\delta w_\ell^5$ and other terms of degree at
+most three. Reducing the fifth powers shows that the space of
+polynomial functions on the critical set has dimension at most
+$5^h$. On any finite list of distinct points arbitrary values can
+be interpolated by polynomials, giving the count. For $h=0$
+the same bound one holds directly. Each selected face belongs
+to at most $2^j$ mesh cubes. Summing gives at most
+\[
+  \sum_{j=0}^q \binom mj (10/\eta)^j 5^{m-j}2^j
+        \le 20^m(10/\eta)^q,
+\]
+as claimed.
+\end{proof}
+
+Partition the side $R$ cube into at most $C_n R^n$ labeled
+subcubes of diameter at most one, with a convention on boundary
+points, using a regular grid of side $1/\sqrt n$ and truncating
+at the boundary. Each contains at most one site. Record the
+occupied subcubes and the internal marked edges. Each occupied
+subcube has at most a fixed number depending on $n$ of possible
+contact subcubes, so there are at most $\exp(C_n R^n)$ such
+records. Order the coordinates by subcube. For a fixed record
+use Lemma~\ref{net} on the internal equations with
+$\eta=\epsilon/\sqrt n$. The ambient dimension is $O_n(R^n)$
+and $q=O_n(R^{n-1})$. A maximal separated sample gives the
+desired net. This proves \eqref{entropy} simultaneously for
+all points of the support. Its unmarked projection is compact
+and translation invariant, so contains the orbit closure in
+Theorem~\ref{main}. This completes the proof.\qed
+
+\subsection*{Topological entropy}
+
+For clarity, use any metric on the orbit closure inducing the local
+topology. Take the supremum of that metric after translating both
+arguments by $-y$ with $y\in[0,R]^n$. Topological entropy uses
+the upper limit of $R^{-n}$ times the logarithm of the covering
+number in this metric, then sends the requested tolerance to zero.
+For each fixed tolerance, matching patches to sufficiently small
+accuracy on $[-A,R+A]^n$ suffices for some fixed $A$. Otherwise
+there would be pairs disagreeing by the fixed tolerance after a
+common translation although matched with errors tending to zero
+on growing balls there, contrary to compactness and the definition
+of the local topology. Thus \eqref{entropy}, first at fixed
+accuracy and then letting $R\to\infty$, gives an entropy bound
+by a constant depending only on $n$.
+
+\section{Exact loads on finite sets in an infinite packing}
+
+We give a related selection which retains actual ranks and forces.
+It has sparse exceptional sites and does not require the limit
+in the proof of Theorem~\ref{main}.
+
+\begin{prop}\label{wall}
+Fix an integer $L\ge 4$. There is a completely saturated packing
+of uniform number density $\rho$, with a grid $L\Z^n$, having
+the following properties. Mark as exceptional every site lying
+on a wall of the Voronoi cubes of the grid. Their upper uniform
+number density is at most $C_n/L$. Take any finite set $S$ of
+nonexceptional sites, keep all other sites fixed, and write
+$a_i$ for the closest grid point to $x_i$, $i\in S$. The
+contact rows meeting $S$ have rank $n|S|$ in its variables and
+there exist symmetric weights strictly positive on all those
+contacts such that
+\begin{equation}\label{force}
+          a_i-x_i=\sum_{j:\,|x_i-x_j|=2} w_{ij}(x_i-x_j)
+                \qquad(i\in S).
+\end{equation}
+The coordinates of $S$ are algebraic over the field generated
+by the coordinates of the exterior contact neighbors. In fact
+this last conclusion holds also for sets including exceptional
+sites.
+\end{prop}
+\begin{proof}
+Couple a stationary packing of maximal intensity to a uniformly
+shifted grid, and take as score the squared distance to this grid.
+A stationary coupling maximizing mean score per unit volume exists.
+Indeed there is at least the independent coupling, and the set of
+stationary laws on the compact joint space is compact. Both mean
+score and intensity are continuous on those laws by inserting a
+continuous compactly supported weight of integral one in the
+respective sums, using stationarity. Choose a realization as in
+Lemma~\ref{sat} and translate to put the grid at $L\Z^n$. The
+unit balls at exceptional sites are disjoint in their interiors
+and lie within distance one of the union of the walls, giving
+the density estimate.
+
+For $S$ avoiding the walls repeat the proof of \eqref{strict}
+with $x_i$ replaced in the objective by $x_i-a_i$. The nearest
+grid points do not change during a short motion. This proves
+both full rank and \eqref{force}. Now allow sites on walls,
+holding fixed each coordinate equal to a wall coordinate.
+Along straight motions in the other variables the same strictly
+positive quadratic term remains for every nonzero motion, even
+at intersections of walls. The rows restricted to the remaining
+variables therefore have full column rank. Choose a square minor.
+All coefficients of its contact equations are in the field of
+the exterior coordinates, since the fixed wall coordinates are
+rational. The proof of Lemma~\ref{algebra} works over any subfield
+of $\R$ in place of $\Q$. Apply it with $q=0$ to finish.
+\end{proof}
+
+The weights in \eqref{force} may depend on $S$. We have no bound
+on their size and do not claim one choice works simultaneously
+for the whole infinite packing. This distinction also matters in
+passing from finite contact matrices to the algebraic restrictions
+of Theorem~\ref{main}. Neither selection proves the general sharp
+density bound in dimension sixteen.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{fkk} G. Fejes T\'oth, G. Kuperberg and W. Kuperberg,
+\emph{Highly saturated packings and reduced coverings},
+\arx{math/9511225}.
+\bibitem{kup} G. Kuperberg, \emph{Notions of denseness},
+\arx{math/9908003}.
+\bibitem{css} R. Connelly, J. D. Shen and A. D. Smith,
+\emph{Ball packings with periodic constraints}, \arx{1301.0664}.
+\end{thebibliography}
+\end{document}

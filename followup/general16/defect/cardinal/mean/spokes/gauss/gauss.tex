@@ -1,0 +1,471 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Inward contacts and Gaussian sums in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}INWARD CONTACTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ar}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\app}{\asymp}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Inward contacts and Gaussian sums}\\[4pt]
+{\large\color{ink} A comparison at one occupied site in dimension sixteen}\\[7pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+At a site of Barnes--Wall, take all the centers through any radius
+at least eight. For every fixed Gaussian the sum at that site is a
+strict local maximum under arbitrary packing motions, modulo isometries.
+There is one neighborhood size for all radii, including infinity.
+The same is true of all the periodic even equality patterns.
+We allow vacancies and rotations varying over long distances.
+The proof bounds inward motion at large radius by motion of
+predecessors with much greater weight. Near the origin we use
+first variations on finite shells. We give a version on finite
+patches with no labeling supplied.
+\end{abstract}
+
+\section{Comparison on complete balls}
+
+Use minimum distance two. A \emph{reference} is a periodic packing
+of number density $1/16$ in which all squared distances are even
+integers. This includes Barnes--Wall and nonlattice examples.
+Use a reference $X$ with a site at zero. For $8\le L\le\infty$ put
+$X_L=\{x\in X:|x|\le L\}$. Fix $a>0$ and let $B(r)=e^{-ar^2}$.
+
+\begin{theorem}\label{gauss}
+There are $\eta,c>0$ depending only on $a$ with the following
+property. Suppose $Y:X_L\to\R^{16}$ has $Y(0)=0$ and
+\begin{equation}\label{bi}
+ (1-\eta)|x-y|\le |Y(x)-Y(y)|\le (1+\eta)|x-y|
+                    \qquad(x,y\in X_L).
+\end{equation}
+Keep any $S\subseteq X_L$ containing zero on which $Y$ gives
+a packing. After a single orthogonal alignment put
+\[
+ u_x=Y(x)-x,\qquad
+ z_x=\begin{cases}
+  \min(1,|x|\,|u_x|)&x\in S,\\
+  1&x\notin S .
+ \end{cases}
+\]
+One can choose the alignment to obtain
+\begin{equation}\label{goal}
+ \sum_{x\in X_L}B(|x|)-\sum_{x\in S}B(|Y(x)|)
+                       \ \ge\ c\sum_{x\in X_L}B(|x|) z_x .
+\end{equation}
+In particular equality of the two Gaussian sums requires keeping
+every site and acting by one isometry.
+\end{theorem}
+
+The maps on vacant labels are used in \eqref{bi}, with no packing
+condition there. The allowable distortion may depend on the Gaussian
+scale. The theorem concerns each individual observation site. It
+differs from a statement for the sum over all sites.
+For $L=\infty$ it suffices to have uniformly small errors in
+contact lengths and a fixed positive lower separation on all the
+nominal placements, by \cite[Lemma 3]{drift} (with the separation
+hypothesis there). Thus large accumulated displacement and changes
+of orientation are possible. Even \eqref{bi} alone allows a rotation
+of angle $\lambda\log(1+|x|)$ in a fixed plane for small $\lambda$.
+A dilation by $1+|\lambda|$ makes this example a packing, by
+bounding the derivative of the inverse rotation map.
+
+We use the following results about the references.
+Up to isometry there are finitely many pointed ones \cite{mod}.
+They have covering radius at most $\sqrt3$. Their contact stars are
+antipodal spherical $7$-designs and are infinitesimally jammed
+\cite{stars,layers}. The common part of two closed contact stars
+at touching sites spans affinely \cite[Section 3]{drift}. All
+references have the same shell counts about every site \cite{layers}.
+The results below use no hypothesis about optimality among lattices.
+
+\section{An inward cone}
+
+For $x\in X$ write $r=|x|$. A contact step $s$ at $x$ will be
+oriented so that its neighbor is $x-s$. Write $t=x\cdot s$.
+We have $t\in\Z$ by the even squared distances.
+The neighbor has smaller radius exactly when $t\ge3$.
+
+\begin{lemma}\label{cone}
+For $r^2>6$ the steps with $t\ge3$ span the space, and $x$ is
+a strictly positive combination of all these steps.
+There are constants $d,\gamma>0$ and $R_0<\infty$ such that
+for $r\ge R_0$, every unit vector $v$ with $v\cdot x/r\le\gamma$
+has a step with
+\begin{equation}\label{cone2}
+              |x-s|\le r-d,\qquad s\cdot v\le-\gamma .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Averages over steps through degree seven are spherical averages on
+the sphere of radius two. In particular with $f(t)=t(t^2-1)(t^2-4)$,
+$\EE f(t)s$ is parallel to $x$ and its product with $x$ is
+$\EE t f(t)$. The latter is nonnegative by integrality. For unit
+$v\perp x$,
+\[
+ \EE\, t^2(t^2-4)(s\cdot v)^2
+    =\frac{16r^2}{16\cdot18}
+                      \left(\frac{12r^2}{20}-4\right).
+\]
+This follows from the mixed fourth and sixth moments on the sphere.
+Since $r^2\ge8$, the result is positive. Hence there are steps
+with $|t|\ge3$ and $\EE t f(t)>0$. Pairing signs in the vector
+average proves the positive combination. A vector orthogonal to
+all its summands would be perpendicular to $x$, contradicting
+the mixed moment. This proves spanning.
+For the last assertion take $\gamma=1/25$, $d=1/50$, $R_0=100$.
+Write $n=x/r$, $h=n\cdot v$, $T=n\cdot s$, $W=v\cdot s$.
+By two applications of Cauchy--Schwarz and the design moments,
+\[
+ \EE |TW|\ge
+ \frac{(\EE T^2 W^2)^2}{\sqrt{\EE T^4 W^2\,\EE T^2 W^4}}
+   =\frac{30(1+2h^2)^2}{18^2(1+4h^2)}\ge\frac5{54}.
+\]
+Thus $\EE(-TW)_+\ge(5/54-h/4)/2>\gamma$ when $h\le\gamma$.
+If every opposite-sign pair had $\min(|T|,|W|)\le\gamma$,
+this mean would be at most $\gamma\EE(|T|+|W|)\le\gamma$.
+Using antipodality gives a step with $T>\gamma$, $W<-\gamma$.
+Now $|x-s|^2<r^2-2r\gamma+4\le(r-d)^2$ for $r\ge100$.
+\end{proof}
+
+The moment argument uses the discrete jump from six to eight.
+At squared radius six the parenthesis in the mixed moment is
+negative. We include that shell by a separate argument.
+
+\section{A finite first variation}
+
+For velocities $v_x$ with $v_0=0$ write
+\[
+ a_{pq}=(q-p)\cdot(v_q-v_p),\qquad
+ A_r=\sum_{|x|=r}x\cdot v_x.
+\]
+We only use $a_{pq}$ for contacts. The following fact includes
+no boundary conditions on the outermost sphere.
+
+\begin{lemma}\label{finite}
+If $a_{pq}\ge0$ on $X_L$, then $A_r\ge0$ on each shell through
+radius $L$. If all $A_r$ vanish, the field is the restriction
+of a single infinitesimal rotation. This works also for $L=\infty$
+with no growth assumption.
+\end{lemma}
+\begin{proof}
+We detail how to use the line calculation and the transfer identities
+of \cite[Sections 2--3]{spokes} on a finite ball. The selected
+contact lines are consistent along each line. At each point their
+unoriented steps have
+\[
+      x\cdot s\in2\Z,\qquad
+              \sum_s\lambda_s ss^T=I,\qquad \lambda_s>0 ,
+\]
+where the weights are constant along each selected line. Insert
+this identity in $A_r$. For $x\cdot s>0$ the two ends of the chord
+on the line are $x$ and $x-(x\cdot s)s/2$. Their total contribution
+from the line is $\lambda_s(x\cdot s)$ times the sum of the $a_{pq}$
+along this chord. This gives nonnegativity. Moreover every selected
+edge in $X_L$ occurs, by taking the endpoint of greater radius
+(either for a tie) as $x$, oriented so the other endpoint is $x-s$.
+Then $x\cdot s\ge2$ and the chord contains the edge.
+
+Thus vanishing implies all selected openings in the ball vanish.
+For each remaining edge the transfer identities give a sum of
+nonnegative openings including that edge, equal to a positive
+combination of earlier ones. There are two stages.
+At each stage all points in the identity belong to the closed
+contact star at one endpoint. In fact the transfer uses a graph
+on vectors $s$ at that endpoint $p$ with
+$\sum_{t\sim s}(s-t)=D s$ and $\sum_s s=0$, so that
+\[
+        D\sum_s a_{p,p+s}=\sum_{\{s,t\}}a_{p+s,p+t}.
+\]
+The graph edges are from earlier stages. The first stage uses
+cubes or a half cube, and the second uses the sign code or
+orthogonal frames, as constructed in the cited proof. Restrict
+the first stage to edges in radius $L-2$ and the second to radius
+$L-4$. In particular every contact within radius four has zero
+opening.
+
+The star at zero is now fixed up to an infinitesimal rotation.
+Subtract it. At each neighbor the closed star is within radius four.
+Its velocities form an infinitesimal rigid motion by jamming
+after translation, and vanish by the spanning overlap. This
+fixes every site of square six. Indeed the moments of $t$ at such a
+site give $\EE t^2=3/2$, $\EE t^4=6$, $\EE t^6=36$,
+so $\EE t f(t)=12>0$. A step with $t\ge3$ reaches square four
+by separation. From square eight on, proceed by increasing radius.
+For every earlier neighbor $x-s$ we have $s\cdot v_x\ge0$.
+Lemma~\ref{cone} gives $x\cdot v_x\ge0$. Since $A_r=0$,
+each product is zero, and the spanning positive combination
+forces $v_x=0$. This proves the assertion.
+\end{proof}
+\section{Paying for a gain at large radius}
+
+Write $B_x=B(|x|)$ and
+$\ell_x=B_x-\one_S(x) B(|Y(x)|)$.
+The following estimate is uniform in the cutoff and in the choice
+of alignment. Set $Z=\sum_{X_L} B_x z_x$.
+
+\begin{lemma}\label{tail}
+For sufficiently small $\eta$, there are constants $c_0,C,b>0$
+such that for all sufficiently large $M$,
+\begin{equation}\label{tailgain}
+ \sum_{x\in X_L:\ |x|>M}\ell_x
+     \ge c_0\sum_{x\in X_L:\ |x|>M} B_x z_x-Ce^{-bM}Z .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $r=|x|>M$, $u=u_x$, and $\rho=|Y(x)|$. We will bound
+$(c_0 B_xz_x-\ell_x)_+$ by
+$C e^{-2br}B_y z_y$ at some earlier $y$, unless it is zero.
+An omitted site has $\ell_x=B_x$. Suppose $x$ is retained and
+$u\ne0$. For $u\cdot x/r\ge\gamma|u|$,
+$\rho-r\ge\gamma|u|$ and
+\[
+      \ell_x\ge B_x(1-e^{-2a\gamma r|u|})
+             \ge (1-e^{-2a\gamma}) B_x z_x .
+\]
+Use $c_0=1-e^{-2a\gamma}$. In the other cases, with
+$h=(r-\rho)_+$, the cost is at most
+\begin{equation}\label{raw}
+                C B_x e^{2arh} z_x.
+\end{equation}
+Indeed when $z_x=1$ this follows directly, and otherwise
+$e^{2arh}-1\le 2ar |u|e^{2arh}$.
+
+First take $|u|\le\delta$, where $\delta>0$ is small in terms
+of $d,\gamma$. Use $s$ from \eqref{cone2} with $v=u/|u|$ and
+put $y=x-s$. If $y$ is retained, $|u_y|\ge \gamma |u|/8$
+after decreasing $\gamma$ to at most one. Otherwise, assuming
+$|u_y|<\gamma|u|/8$ at a retained site would give
+\[
+  |s+u-u_y|^2-4
+         \le -2\gamma|u|+4|u_y|+(|u|+|u_y|)^2<0 .
+\]
+Thus $z_x\le C z_y$ even allowing an omitted $y$.
+Since $|y|\le r-d$ and $h\le\delta\le d/4$, we have
+$B_x e^{2arh}/B_y\le e^{-a d r}$ for large $r$.
+This suffices.
+
+Now let $|u|>\delta$. Use a simplex as in \cite[Lemma 5]{drift},
+at scale $t=A(1+h)$ with $A$ sufficiently large. Since $h\le\eta r$,
+we may take $M$ large and $\eta$ small so $t\le r/10$. Place a
+regular simplex of circumradius $t$ at $x-3tx/r$ and replace
+each vertex by a nearest site $p_i$ of $X$, $0\le i\le16$.
+All are in $X_L$, and
+\[
+       |x-p_i|\le5t,\qquad r-5t\le |p_i|\le r-t .
+\]
+Write $U=\max_i|u_{p_i}|$. Then
+\begin{equation}\label{simplex}
+                          |u|\le C(U+\eta t).
+\end{equation}
+Indeed for $U\ge t$ use the triangle inequality and \eqref{bi}.
+For $U<t$ the differences
+$|Y(x)-p_i|^2-|x-p_i|^2$ are bounded by $C(tU+\eta t^2)$
+on replacing $p_i$ first by $Y(p_i)$. Subtract index zero to
+remove the squared norms of $Y(x)$ and $x$. The matrix of
+rows $(p_i-p_0)^T$ has inverse norm at most $C/t$ by the scaled
+simplex and the bounded perturbations. This gives \eqref{simplex}.
+
+We have $\eta t\le \eta A(1+1/\delta)|u|$. Reduce $\eta$
+to absorb this term. Taking $y$ attaining $U$ gives $z_y=1$
+for large $M$, including when $y$ is omitted. For $A\ge4$,
+\[
+   B_x e^{2arh}/B_y
+       \le \exp\big(-a(2rt-t^2-2rh)\big)
+       \le e^{-art}.
+\]
+This handles \eqref{raw}. Finally the sum of $e^{-2br}$ over
+all sites with $r>M$ is $O(e^{-bM})$ by separation. In particular
+this bounds the sum for each possible earlier site. This proves
+\eqref{tailgain}.
+\end{proof}
+\section{Uniformity of the local maximum}
+
+\begin{proof}[Proof of Theorem~\ref{gauss}]
+Choose the orthogonal alignment minimizing
+$\sum_{|x|=2}|u_x|^2$. Thus
+\begin{equation}\label{pin}
+     \sum_{|x|=2} u_x\cdot Kx=0\qquad(K^T=-K)
+\end{equation}
+by differentiation. Suppose there are counterexamples with
+$\eta\to0$, $Z>0$ and $\limsup \sum\ell_x/Z\le0$.
+Pass to a fixed pointed reference. By passing to a subsequence
+we can take $X_L$ fixed and finite or $L\to\infty$.
+On every bounded part of the limiting ball $u_x\to0$.
+Indeed all finite distances converge, and the alignment is
+determined at the limit by the first shell spanning space.
+Also every fixed site is eventually retained. Otherwise a
+further subsequence with a fixed omission would give strictly
+positive limiting loss by dominated convergence, using
+$B(|Y(x)|)\le e^{-a|x|^2/4}$, whereas $Z$ is bounded.
+We have $Z\to0$.
+At every fixed site $u_x/Z$ stays bounded, by the definition of
+$z_x$ and eventual retention. Pass to coordinatewise limits $v_x$.
+Since every fixed contact in the limiting ball eventually
+satisfies packing, $a_{pq}(v)\ge0$. For fixed $M$,
+\begin{align*}
+ \lim\frac1Z\sum_{|x|\le M}\ell_x
+                  &= 2a\sum_{r\le M} B(r) A_r(v),\\
+ \lim\frac1Z\sum_{|x|\le M}B_xz_x
+                  &= \sum_{|x|\le M} B_x |x|\,|v_x|.
+\end{align*}
+These sums are restricted to the balls in question. Applying
+Lemma~\ref{tail} gives
+\[
+  2a\sum_{r\le M}B(r)A_r(v)
+  +c_0\left(1-\sum_{|x|\le M}B_x |x|\,|v_x|\right)
+                                                  \le C e^{-bM}.
+\]
+Both terms on the left are nonnegative by Lemma~\ref{finite}
+and normalization. Let $M\to\infty$. The first term forces
+every $A_r(v)=0$. Thus $v$ is an infinitesimal rotation, which
+must be zero by \eqref{pin} and spanning. The second term rules
+this out, proving the theorem.
+\end{proof}
+
+\section{Recognizing a finite patch}
+
+Let $P$ be an arbitrary packing and $A\subseteq P$. At a site of
+$A$ ask for $4319$ distinct other sites of $A$ whose displacements
+$v_i$ satisfy
+\begin{equation}\label{test}
+  4\le |v_i|^2<4+\eps,\qquad
+       \dist(v_i\cdot v_j,\Z)<\eps\qquad(i\ne j).
+\end{equation}
+Let $\mathcal F$ consist of failures in $A$ and all sites of $P$
+at distance greater than three from $A$. Use $d(p)=\dist(p,\mathcal F)$
+and distance to the empty set equal to infinity. Write
+\[
+ N_y=\{q\in P:0<|q-y|\le2.1\},\qquad
+ D(y)=\big|4320-\#N_y\big|+\sum_{q\in N_y} (|q-y|^2-4).
+\]
+Put $\Theta(a)=\sum_{x\in X} e^{-a|x|^2}$ at a site of a reference.
+
+\begin{cor}\label{patch}
+For $0<\alpha<a<\beta$ there are $\eps,c,C>0$ such that at
+each $p\in P$,
+\begin{equation}\label{site}
+ \sum_{q\in P} e^{-a|q-p|^2}
+       + c\sum_{y\in P} e^{-\beta |y-p|^2}D(y)
+        \le \Theta(a)+C e^{-\alpha d(p)^2}.
+\end{equation}
+\end{cor}
+\begin{proof}
+Put $p=0$. Take $L$ large and less than $d(p)$. Then $p$ is
+within three of $A$, which passes \eqref{test} in the ball of
+radius $L$. By \cite[Proposition 6]{slack}, for any fixed small
+$\lambda>0$, taking $\eps$ small and $L$ sufficiently large gives
+a placement of $X_r$ for some reference with
+$(1-10\lambda)L\le r\le L$. It includes every point of $P$
+through radius $r/(1+\lambda)$, maps zero to zero, and changes
+distances by factors in $[1/(1+\lambda),1/(1-\lambda)]$.
+Keep the labels placed in $P$. Take $\lambda$ small enough for
+Theorem~\ref{gauss}, for
+\[
+     a(1-10\lambda)^2/(1+\lambda)^2>\alpha,\qquad
+                         \beta/(1+\lambda)^2>a,
+\]
+and to keep the $2.1$ cutoff in the gap between the first two
+shells. The contribution of unrepresented sites costs
+$O(e^{-\alpha L^2})$ by separation. The sum through $r$ on the
+reference is at most $\Theta(a)$.
+
+For $y=Y(x)$ of radius at most $r/(1+\lambda)-6$, the complete
+contact list at $x$ is available and the actual $N_y$ is exactly
+its retained part after placement. Each missing contact costs
+one unit of $z$ at its omitted neighbor. For a retained neighbor
+$x'$ we have
+\[
+            |Y(x')-Y(x)|^2-4\le C(z_x+z_{x'}).
+\]
+This follows from the uniform length bound if either term
+is one, and from the triangle inequality otherwise.
+Since $|x'|\le (1+\lambda)|y|+2$,
+$e^{-\beta|y|^2}\le C\min(B_x,B_{x'})$.
+Summing uses bounded degree. The remaining $D$ terms are uniformly
+bounded per site and their weighted tail again costs
+$O(e^{-\alpha L^2})$. Theorem~\ref{gauss} now proves the
+claim on letting $L$ increase to $d(p)$. For bounded $d(p)$
+increase $C$ by separation.
+\end{proof}
+
+The condition on $A$ allows holes in the recognized pattern.
+The estimate can be used on finite pieces, with the possible
+excess at a site decreasing at a Gaussian rate with distance to
+failures. There is no assertion that a dense packing contains
+a large piece passing the test.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{spokes} \emph{Radial forces and the positive neighbor count
+at one occupied site}, \code{../spokes.pdf}.
+\bibitem{drift} \emph{Neighbor sums with no choice of global
+orientation}, \code{../drift/drift.pdf}.
+\bibitem{slack} \emph{A finite positive-weight test with room for
+error}, \code{../drift/slack.pdf}.
+\bibitem{mod} \emph{A modular Fourier bound in dimension sixteen},
+\code{followup/solo16/modular.pdf}.
+\bibitem{stars} \emph{Integral kissing configurations in dimension
+sixteen}, \code{followup/solo16/stars/stars.pdf}.
+\bibitem{layers} \emph{Rigidity of $E_8$ layers in dimension sixteen},
+\code{followup/solo16/layers/layers.pdf}.
+\end{thebibliography}
+\end{document}

@@ -6,6 +6,7 @@ width=${1:-10}
 jobs=${2:-1}
 if ! [[ "$jobs" =~ ^([1-9]|1[0-9]|20)$ ]]; then exit 1; fi
 case "$width" in
+    2) target=7032 ;;
     10) target=7162 ;;
     40) target=7671 ;;
     *) echo "Unexpected shell" >&2; exit 1 ;;

@@ -20,7 +20,7 @@ def positive(rows):
 
 
 def load(f):
-    global A, eta, z, l, h, m, M, N
+    global A, eta, z, l, h, m, M, N, shift, extra
     doc = json.loads(Path(f).read_text())
     N = doc["scale"]
     assert doc["k"] == 5 and N == 10**14
@@ -29,7 +29,12 @@ def load(f):
     h = doc["top"]
     eta = doc["eta"]
     M = Q(doc["M"])
-    assert Q(Path(f).stem[1:]) == M and len(z) == 70 and len(l) == 4 and min(eta, h) > 0
+    shift = doc.get("shift", 0)
+    extra = "shift" in doc
+    assert shift in (-1, 0, 1)
+    if not extra:
+        assert Q(Path(f).stem[1:]) == M
+    assert len(z) == 70 and len(l) == 4 and min(eta, h) > 0
     A = []
     for a, b, c, d, e, g, i, j, k, r in doc["G"]:
         mat = [[a, b, c, d], [b, e, g, i], [c, g, j, k], [d, i, k, r]]
@@ -137,7 +142,7 @@ def short(x, poly, n):
     return g(x) ** 2 * (
         2 * weight(x) * diag
         - weight(x) ** 2 * kernel(x, x, 0)
-        - M * eta * (1 - x) ** 4
+        - (M * eta + N * shift) * (1 - x) ** 4
         - 5000 * val * power(poly, 4 * d)
     )
 
@@ -214,19 +219,51 @@ def check(file):
     load(file)
     P = laguerre(z)
     J = laguerre([(-1) ** i * v for i, v in enumerate(z)])
-    assert J[0] > 0
+    assert (not any(z)) if shift == 1 else J[0] > 0
     print("M", M, "positive matrices", m + 1, flush=True)
-    print("rays", tail(J, 0), tail([-v for v in P], 24), flush=True)
-    for n in (74, 75):
+    if shift != 1:
+        print("rays", tail(J, 0), tail([-v for v in P], 24), flush=True)
+    for n in (0,) if shift == 1 else (74, 75):
         show((n + 79,), lambda t: short(t, P, n), f"Taylor {n}")
     show((m + 5,) * 3, angular, "short triangle")
     show((m + 3, m + 3, m), long_edge, "long edge")
+    if extra:
+        print(
+            "extra",
+            shift,
+            "constant",
+            (5000 * P[0] + h) / N,
+            "density",
+            5000 * J[0] / N,
+            "price",
+            Q(eta, N),
+        )
+        return
     unit = Q(256, fac(8) * 5000) / J[0]
     print("affine bound", unit * (5000 * P[0] + h), unit * eta, flush=True)
+
+
+def pairs(path):
+    z = [Q(v, 10**14) for v in json.loads(Path(path).read_text())]
+    assert len(z) == 100
+    P = laguerre(z)
+    J = laguerre([(-1) ** i * v for i, v in enumerate(z)])
+    assert J[0] > 0
+    print("pairs", tail(J, 0), tail([-v for v in P], 24), 5000 * P[0], 5000 * J[0])
+
+    def test(t, n):
+        s = 4 + 2 * t
+        v = sum((-2 * s) ** k / fac(k) for k in range(n + 1))
+        return (1 - t) ** 4 - 5000 * v * power(P, 4 * s)
+
+    for n in (74, 75):
+        show((99 + n,), lambda x: test(x, n), f"pair Taylor {n}")
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
-    for f in sys.argv[1:] or sorted(Path(__file__).with_name("data").glob("*.json")):
-        check(f)
+    for f in sys.argv[1:] or sorted(Path(__file__).with_name("data").glob("*.json")) + sorted(
+        Path(__file__).with_name("extra").glob("*.json")
+    ) + [Path(__file__).with_name("pairs.json")]:
+        (pairs if Path(f).name == "pairs.json" else check)(f)

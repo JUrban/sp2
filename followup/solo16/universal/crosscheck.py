@@ -49,6 +49,13 @@ def read(doc):
         a0, a1, a2, a3, a4 = fees
         charge = 7031*a0 + 7161*a1 + 7670*a2 + 7220*a3 + 7244*a4
         print("Five prices", fees, "total", Q(charge,s), flush=True)
+    if "taper_counts" in doc:
+        ramps = doc["taper_counts"]
+        a, b0, c0 = ramps
+        need(all(type(v) is int and v >= 0 for v in ramps))
+        linear_paid = 7040 * a + 7045 * b0 + 7070 * c0
+        charge += linear_paid
+        print("Three linear scores", ramps, "total", Q(linear_paid, s), flush=True)
     ratio = Q(256, fac(8)) * (f[0] + Q((G[0][0][0] + 2 * charge) * n, 2 * N)) / g[0]
     need(0 < ratio < Q(str(Fraction(doc["claim"]))))
     print("Matrix checks", len(G), "upper ratio", ratio, flush=True)
@@ -114,6 +121,16 @@ def read(doc):
                 val = sum(v for v,e in zip(fees[:3],stops) if left < e)
                 credit = (val + weight*(a4 + (a3 if bin_index < 3 else 0))) / s
                 out.append((left,right,ds-credit))
+        segs = out
+    if "taper_counts" in doc:
+        stops = [Q(33, 32), Q(83, 80), Q(21, 20)]
+        need(T > stops[-1])
+        out = []
+        for lo, hi, ds in segs:
+            edges = [lo] + [e for e in stops if lo < e < hi] + [hi]
+            for left, right in zip(edges, edges[1:]):
+                debit = sum(Q(v, s) * (e - x) / (e - 1) for v, e in zip(ramps, stops) if left < e)
+                out.append((left, right, ds - debit))
         segs = out
     for lo, hi, ds in segs:
         r = lo + (hi - lo) * x

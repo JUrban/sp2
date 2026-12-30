@@ -142,6 +142,18 @@ class Proof:
             prices = (7031, 7161, 7670, 7220, 7244)
             paid = sum(a * b for a, b in zip(eta, prices))
             print("Short-distance cost", Q(paid, unit), flush=True)
+        # Linear weights at squared distance 4+x, proved in general16/mean280/taper/total.
+        ramps = []
+        if "taper_counts" in obj:
+            taper = obj["taper_counts"]
+            need(len(taper) == 3 and all(type(a) == int and a >= 0 for a in taper))
+            amount = sum(a * b for a, b in zip(taper, (7040, 7045, 7070)))
+            paid += amount
+            print("Linear taper cost", Q(amount, unit), flush=True)
+            # Convert the width in x to a width in the variable r = (4+x)/4.
+            widths = (Q(1, 32), Q(3, 80), Q(1, 20))
+            need(T > 1 + max(widths))
+            ramps = [(d, Q(a, unit)) for a, d in zip(taper, widths)]
         f, q = radial(z)
         ratio = (sigma / 8) ** 8 * (f(0) + Q(G[0][0][0] + 2 * paid, 2 * N)) / (math.factorial(8) * q(0))
         need(q(0) > 0 and 0 < ratio < Q(str(Fraction(obj["claim"]))))
@@ -177,10 +189,15 @@ class Proof:
                     refunds.append((Q(16384, a)**2 - 1, jump))
             need(all(0 < d < T - 1 for d, _ in refunds))
             cuts = sorted(set(cuts + [d / (T - 1) for d, _ in refunds]))
+        if ramps:
+            cuts = sorted(set(cuts + [d / (T - 1) for d, _ in ramps]))
         E = P([Q((-1) ** i, math.factorial(i)) for i in range(183)])
         ex = [q(sigma * r / 2) for q in (E, E - E[182] * X**182)]
         for l, u in zip(cuts, cuts[1:]):
             J = D - sum(v for d, v in refunds if u * (T - 1) <= d)
+            for d, a in ramps:
+                if u * (T - 1) <= d:
+                    J -= a * (1 - (r - 1) / d)
             if "diamond" in obj and u <= split:
                 J += extra
             for a in caps:

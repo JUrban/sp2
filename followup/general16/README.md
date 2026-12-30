@@ -8,6 +8,8 @@ The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The t
 
 **[Weighted contact count](angular/soft/README.md)** · [One center](angular/soft/annulus.pdf) · [Full annulus](angular/soft/full/soft.pdf) · [Earlier estimates](angular/soft/flux/flux.pdf). The 4320 contacts at a Barnes–Wall center admit 4096 extra neighbors at squared distance $16/3$, the nearest possible. Averaging the full first annulus gives 4320 plus shared-neighbor costs for squared distances in (6,8) and (10,12). With a mean condition on (6,8) and longer bands excluded starting at ten, this gives the sharp density bound.
 
+**[An 8319 bound across all radii](angular/soft/whole/README.md)** · **[Common neighbors at every pair](angular/soft/wedge/README.md)**. Through squared distance six, the positive contact cost at each site sums to less than 8319 at every coefficient from $24576/5$ up. Two bounds of 576 at each pair charge exact common contacts at unit cost and also cover nearby lengths.
+
 **[Inverted caps](angular/soft/caps/README.md)**. The sharp upper density also holds for squared distances in $[4,8]$, $[10,12]$, $[14,18]$, $[20,22]$, $[24,26]$, etc., when each neighbor below six has at most four partners at fourteen or more among those neighbors. A weighted version and an inequality for all packings are in the same paper.
 
 **[A dispersion inequality](angular/spread/README.md)**. Any 87 points in dimension sixteen have a squared distance outside $[4,4.1]\cup[6.4,6.5]$. An integral determinant and a count of dependent sets give lower bounds on the sum of errors for general arithmetic progressions.

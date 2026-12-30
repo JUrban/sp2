@@ -35,3 +35,7 @@ for f in check other match scale laplace; do
     verify_output "$f" "$f.py"
 done
 verify_output theta laplace.py theta
+cd ../wedge
+for f in edge second; do
+    verify_output "$f" "$f.py"
+done

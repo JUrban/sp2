@@ -4,7 +4,7 @@
 
 [Six-page draft](mean280/degrees.pdf) · [Mean contact degree below 513 without distance gaps](mean280/marked/README.md) · [Two cutoffs](mean280/link/bands.md)
 
-**[Weighted spherical bounds](mean280/taper/README.md)** · [Increasing weights under projection](mean280/taper/chain/boost.md)
+[Sharp weighted projections from dimension eight](mean280/taper/direction.pdf) · **[Weighted spherical bounds](mean280/taper/README.md)** · [Increasing weights under projection](mean280/taper/chain/boost.md)
 
 **[December 30 report on dimension sixteen](DAY2.pdf)** · [Results and reproduction](DAY2.md) · [What density forces on neighbors and triangles](response/README.md)
 

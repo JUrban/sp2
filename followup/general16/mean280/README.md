@@ -1,6 +1,8 @@
 # Touching pairs and the mean of shared neighbors
 
 [Seven-page paper](mean280.pdf) · [LaTeX](mean280.tex) · [Contact sphere](sphere.md) · [Mixed radii](mixed/README.md) · [Unrestricted contact sphere](link/README.md) · [Plan](plan.md)
+[Sharp directional bound in every dimension from eight](taper/direction.pdf) · [Proof and equality cases](taper/rank.md)
+
 
 [Bounds with decreasing weights](taper/README.md) · [Projection through squared distance 13/3](taper/chain/boost.md)
 

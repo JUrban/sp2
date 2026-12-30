@@ -1,5 +1,7 @@
 # Spherical bounds with weights decreasing in squared length
 
+**[A sharp weighted projection bound for neighbors in a sphere packing](direction.pdf)** · [Source](direction.tex)
+
 [Mean touching degree](../README.md) · [Plan](../plan.md)
 
 At one site, count the other sites with weight $(1-x/h)_+$ at

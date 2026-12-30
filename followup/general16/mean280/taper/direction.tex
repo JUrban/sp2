@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A sharp weighted projection bound for neighbors in a sphere packing},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad LOCAL BOUNDS}
+\fancyhead[R]{\small\sffamily\color{ink}WEIGHTED PROJECTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\krref}[2]{\href{https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/#1.md}{#2}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\begin{document}
+\thispagestyle{fancy}
+\noindent{\LARGE\bfseries\color{ink}A sharp weighted projection bound\\[3pt]
+for neighbors in a sphere packing\par}
+\medskip
+
+Fix a center in a packing of unit balls. Its contacts give unit directions
+$u_i$ with $u_i\cdot u_j\le1/2$ for $i\ne j$. A useful bound on how they
+can concentrate along a unit vector $e$ is
+\[
+  \sum_i \pos{2(e\cdot u_i)_+^2-1}\le1 .
+\]
+This follows from the argument used by A.~Kravatskiy for
+\krref{BISECTORS}{pair bisectors}. It charges only directions making
+an angle less than $45^\circ$ with $e$. Its use in a
+\krref{COUPLED}{three-point test} is to take $e$ along a linear
+combination of two of the directions, then sum over such pairs.
+
+We determine the widest linear taper in squared distance for which
+the same estimate holds in dimensions at least eight. The directions
+can now have products greater than $1/2$. We use the rank of the
+Gram matrix on a random subset to pay for this excess. The proof
+is elementary. Section~\ref{sec:application} gives a sufficient
+test for bounding the total weight using only three angle variables.
+
+\begin{theorem}\label{pack}
+Let $d\ge8$, $0<h\le4/(d-1)$, and consider a packing of unit balls
+in $\R^d$ with a center at the origin. Write the other centers of squared
+norm less than $4+h$ as $\sqrt{4+x_i}\,u_i$, with $|u_i|=1$, and put
+$w_i=1-x_i/h$. Then for every unit vector $e$,
+\begin{equation}\label{main}
+  \sum_i w_i\pos{2(e\cdot u_i)_+^2-1}\le1 .
+\end{equation}
+The cutoff $4/(d-1)$ is sharp in every such dimension. At equality the
+positive contributors are pairwise at distance two. Either they are
+at most $d$ contacts, or $h=4/(d-1)$ and they are $d-1$ contacts and one
+additional center. Both types occur.
+\end{theorem}
+
+For example, the largest $h$ in dimension sixteen is $4/15$.
+The theorem controls one direction at a time. Summing a taper over
+the entire neighborhood is a different problem.
+
+\paragraph{Sharpness.}
+Use $d$ points at squared radius $4+x$ at mutual distance two. Their
+directions have common product $1-2/(4+x)$ off the diagonal, so their
+Gram matrix is positive definite. Take $e$ along their sum. For $0<x<h$
+the left side of~\eqref{main} is
+\[
+ (1-x/h)\left(1+\frac{(d-1)x}{4+x}\right).
+\]
+Its derivative at zero is positive if $h>4/(d-1)$. At the
+endpoint this variation gives zero first derivative. Moving just
+one of the $d$ neighbors out while retaining all the distances
+between neighbors equal to two is a different variation. It can
+preserve equality exactly, as shown in Section~3.
+
+\newpage
+\section{An inequality for weighted directions}
+Put $p=d-1$, $a_i=1-w_i$ and $b_i=\sqrt{1+a_i/p}$. We will prove
+\eqref{main} for any finite list of unit vectors with weights
+$0<w_i\le1$ satisfying
+\begin{equation}\label{basic}
+  2u_i\cdot u_j\le b_i b_j\quad(i\ne j).
+\end{equation}
+This suffices since, in the packing, separation gives
+\[
+ 2u_i\cdot u_j
+ \le\frac{4+x_i+x_j}{\sqrt{(4+x_i)(4+x_j)}}
+ \le\sqrt{1+(x_i+x_j)/4}\le b_i b_j .
+\]
+Keep only $z_i=\sqrt2\,e\cdot u_i>1$ and denote their number by $n$.
+Assume $n>0$.
+
+\begin{lemma}\label{support}
+We have $n\le3p+1$.
+\end{lemma}
+\begin{proof}
+For $n\ge2$ no contributor is parallel to $e$, by~\eqref{basic}.
+Project perpendicular to $e$ and normalize. The new products are
+at most $2u_i\cdot u_j-1\le 1/p$. Indeed, with $t=u_i\cdot u_j$,
+the derivative of $(t-xy)/\sqrt{(1-x^2)(1-y^2)}$ in $x$ has the sign
+of $tx-y<0$ for $x,y\ge1/\sqrt2$ and $x,y<1$. Use $x=y=1/\sqrt2$
+for the upper bound.
+
+For $b=(1+1/p)/2$ use $f(t)=(t-1/p)(t+b)^2$. In the power basis
+its three nonconstant coefficients are positive and that of $t^2$
+is one. The sum over ordered pairs of projected directions is at
+least $n^2(1-b^2)/p$. In fact the sums of first and third powers
+are nonnegative by tensor powers, and the sum of squares is at
+least $n^2/p$ by the trace inequality for the Gram matrix. Only
+the diagonal can contribute positively to $f$, giving
+$n\le p f(1)/(1-b^2)=3p+1$.
+\end{proof}
+
+Define $C_{ii}=0$ and $C_{ij}=b_i b_j-2u_i\cdot u_j\ge0$ for $i\ne j$.
+Every principal submatrix satisfies a lower bound.
+
+\begin{lemma}\label{rank}
+For any set of indices $I$ we have
+$\displaystyle\sum_{i,j\in I} C_{ij}\ge 2(1-1/p)(|I|-d)_+$.
+\end{lemma}
+\begin{proof}
+Let $P$ be the orthogonal projection onto the null space of the
+Gram matrix on $I$. Twice that matrix is
+\[
+ b_I b_I^\top+\operatorname{diag}(1-a_i/p)_{i\in I}-C_I .
+\]
+Taking the trace after multiplying by $P$ gives
+$\Tr(PC_I)\ge (1-1/p)\operatorname{rank}P$. Since $2P-\mathrm{Id}$
+is orthogonal, $|P_{ij}|\le1/2$ for $i\ne j$. The result follows
+from the Gram rank bound $d$.
+\end{proof}
+\newpage
+\section{A random subset}
+Choose $I$ by retaining each contributor independently with probability
+$w_i$. Set
+\[
+ K=|I|,\quad T=(K-d)_+,\quad M=\sum_i w_i,\quad
+ H=\sum_i w_i z_i^2,\quad U=\sum_{i\in I}a_i z_i^2.
+\]
+We seek $H-M\le1$. Projecting onto $e$, using the decomposition in
+\Lem{rank}, and applying Cauchy, we get
+\begin{align}
+ H^2&\le2\left|\sum_i w_i z_i u_i\right|^2\notag\\
+ &\le M\sum_i w_i b_i^2 z_i^2+
+       \sum_i w_i^2 z_i^2(1-a_i/p)-\sum_{i,j}w_i w_j C_{ij}\notag\\
+ &= (M+1)H+\frac1p\sum_i w_i a_i z_i^2(M-w_i-p)
+       -\EE\sum_{i,j\in I} C_{ij}.\label{est}
+\end{align}
+Here $z_i z_j>1$ permits dropping these factors on the subtracted
+terms. For $M\le p$ we are done. Otherwise the sum with coefficient
+$1/p$ is $\EE[(K-d)U]$ before division, by conditioning on each point
+being retained. By \Lem{rank} it suffices to show
+\begin{equation}\label{aim}
+ \EE[TU]\le 2(p-1)\EE T.
+\end{equation}
+
+Write $r=M/n$ and $A_I=\sum_{i\in I}a_i$. For sizes of positive
+probability we have
+\begin{equation}\label{cond}
+ \EE[A_I\mid K=k]\le (1-r)k,\qquad
+ \EE[U\mid K=k]\le(1+1/p-r)k+1-1/p .
+\end{equation}
+For the first bound, the difference between $\Pr(i\in I,K=k)$
+and $\Pr(j\in I,K=k)$ is
+$(w_i-w_j)\Pr(|I\setminus\{i,j\}|=k-1)$. Thus the conditional
+inclusion probabilities are ordered like the $w_i$. Summing products
+of differences gives $\EE[\sum_{i\in I}w_i\mid K=k]\ge kr$.
+For the second bound use
+$\sum_{i\in I} z_i^2\le(1+1/p)k+1-1/p$. Indeed, projecting
+$\sum_{i\in I}z_i u_i$ onto $e$ and applying~\eqref{basic} bounds
+the square of this sum of squares by
+\[
+ (1+1/p)\left(\sum_{i\in I}z_i\right)^2+(1-1/p)\sum_{i\in I}z_i^2.
+\]
+Apply Cauchy, then subtract $\sum_{i\in I}w_i z_i^2\ge\sum_{i\in I}w_i$.
+
+Independence gives
+\[
+ \EE[KT]=M\EE T+\EE[\ones_{K>d} A_I]
+ \le\big(M+(1-r)(d+1)\big)\EE T.
+\]
+Indeed $\cov(\ones_{i\in I},T)=w_i a_i\Pr(|I\setminus\{i\}|\ge d)$,
+by conditioning on the $i$th indicator. This equals
+$\EE[\ones_{K>d}\ones_{i\in I}a_i]$. Sum over $i$, use~\eqref{cond}
+and $K\ones_{K>d}\le(d+1)T$.
+
+\newpage
+Using the second bound of~\eqref{cond} and $M\le(3p+1)r$ gives
+$\EE[TU]\le F(r)\EE T$, where
+\[
+ F(r)=(1+1/p-r)((3p+1)r+(1-r)(p+2))+1-1/p.
+\]
+This quadratic is concave. At $r_0=p/(3p+1)<r$ its derivative is
+$-(p^3+4p+1)/(p(3p+1))<0$. Moreover, with $s=p-7\ge0$,
+\[
+ 2(p-1)-F(r_0)=
+ \frac{8s^4+177s^3+1325s^2+3496s+1049}{p(3p+1)^2}>0 .
+\]
+This proves~\eqref{aim} and hence~\eqref{main}. In fact for $M>p$ we
+have an explicit deficit
+\[
+ H(M+1-H)\ge\frac{2(p-1)-F(r)}p\,\EE T .
+\]
+It measures the contribution of subsets of more than $d$ directions.
+
+\section{Equality}
+If $M\le p$, every term in the middle sum of~\eqref{est} with $a_i>0$
+is negative, so equality requires all contributors to have weight one.
+If $M>p$, equality forces $T=0$ almost surely. Thus $n\le d$ since
+all weights are positive. We also need $(K-d)U=0$ almost surely.
+If a contributing direction has fractional weight, there can be no
+outcome retaining it and fewer than $d$ points in total. Hence $n=d$
+and all other weights are one.
+
+Equality requires $C_{ij}=0$ for all pairs. In a packing this forces
+all mutual distances among the contributors to be two and requires
+$h=4/p$ if a leg is stretched. Equality in Cauchy requires $z_i b_i$
+constant, so $e$ must point along
+$y=\sum_i w_i u_i/b_i$. These assertions involve only the contributors.
+
+Conversely, take a nonempty list of one of the two kinds in
+Theorem~\ref{pack}, with all mutual distances two, and take $e=y/|y|$.
+We have $C=0$, so
+\[
+ 2u_i\cdot y=\frac{M b_i^2+w_i(1-a_i/p)}{b_i}
+            =\frac{M+1}{b_i}.
+\]
+It follows that $z_i^2=(M+1)/(b_i^2\sum_j w_j/b_j^2)$. In particular
+$H=M+1$. Each $z_i$ exceeds one since $M a_i<p$. For a stretched
+leg this last fact is $(p+1-a_i)a_i<p$ for $0<a_i<1$.
+These lists exist since twice their required Gram matrix of
+directions is the sum of a positive diagonal matrix and
+$b_I b_I^\top$, of size at most $d$. This completes the proof of
+Theorem~\ref{pack}.\hfill$\square$
+\newpage
+\section{A three-angle test for total weight}\label{sec:application}
+
+Return to the packing in Theorem~\ref{pack}, now with \emph{all}
+positive-weight neighbors. The following sufficient condition extends
+the pair and triple test mentioned on the first page. It avoids
+gridding the leg lengths. Write $t_{ij}=u_i\cdot u_j$, and put
+\[
+ c=1-\frac2{4+h},\qquad \beta(t)=\frac8h(t-1/2)_+ .
+\]
+For distinct indices $t_{ij}\le c$ by monotonicity of the cosine
+bound in each leg. Indeed the sign of its partial derivative in $x_i$
+is that of $4+x_i-x_j>0$. Also
+$\beta(t_{ij})\le(a_i+a_j)/2$ by the square root bound preceding
+\Lem{support} and concavity.
+
+Let $B$ give a positive semidefinite kernel on the unit sphere by
+evaluation at the inner product. Let $W(t;u,v)$ be symmetric in
+$u,v$ and, for each root $i$, give a positive semidefinite matrix
+\[
+ \big[W(t_{jk};t_{ij},t_{ik})\big]_{j,k\ne i}.
+\]
+For example, one can take a sum of products of a positive semidefinite
+kernel in $u,v$ and a zonal kernel on the normalized projections
+orthogonal to the root, with any needed factors to extend to the poles.
+Put $D(t)=W(1;t,t)$.
+
+Allow a charge $J(t;u,v)$, symmetric in its last two arguments,
+with a nonnegative allowance $K(t)$ such that
+\begin{equation}\label{charge}
+ \sum_{k\ne i,j} w_k J(t_{ij};t_{ik},t_{jk})\le K(t_{ij}).
+\end{equation}
+One choice for any $P,Q\in\R$ is
+\begin{align*}
+ L(t)&=(P^2+Q^2)/2+PQt,\quad K(t)=L(t),\\
+ J(t;u,v)&=\tfrac12\pos{(Pu+Qv)_+^2-L(t)}
+         +\tfrac12\pos{(Qu+Pv)_+^2-L(t)} .
+\end{align*}
+Use Theorem~\ref{pack} along $P u_i+Q u_j$ and the interchanged direction,
+with zero charge if that vector vanishes. These inequalities may be
+added with arbitrary nonnegative multipliers depending on $t$.
+
+\begin{prop}\label{criterion}
+Suppose $N\ge4$, $m=N-1$, and on $[-1,c]^3$ with
+$1+2tuv\ge t^2+u^2+v^2$ we have
+\begin{equation}\label{certificate}
+ \sum_{\rm cyc}\left[
+ \frac{N-2}m W(t;u,v)+ B(t)
+ + \frac{(1-\beta(t))D(t)+ B(1)}m
+ + K(t)-(N-2)J(t;u,v)\right]<0.
+\end{equation}
+Then $\sum_i w_i<N$ at every center.
+\end{prop}
+
+\newpage
+\begin{proof}
+It suffices to exclude weight exactly $N$, since uniform expansion
+continuously decreases the weight to zero. Write $V=\sum_i w_i^2$,
+$A=N-V$. Sum~\eqref{certificate} over distinct ordered triples with
+weights $w_iw_jw_k$ and divide by three. We have at least one triple.
+Cyclic symmetry of this sum lets us examine the displayed summand.
+
+For an edge $i,j$ write $\delta=(w_i+w_j)/2$. Its third weight is
+$N-2\delta\ge N-2$, so the charge terms contribute nonnegatively
+by~\eqref{charge}. Projection positivity at each root leaves at worst
+the missing diagonal, of weight $w_i w_j^2$ for root $i$. Averaging
+the two orientations gives the factor $w_i w_j\delta$. This is covered
+by the $D$ term since
+\[
+ (N-2\delta)(1-\beta(t_{ij}))\ge(N-2)\delta .
+\]
+
+It remains to check $B$. Represent the kernel by vectors $y_i$ with
+squared length $B(1)$ and put $Y=\sum_i w_i y_i$,
+$Z=\sum_i w_i a_i y_i$. As $N-2\delta=N-2+a_i+a_j$,
+\begin{align*}
+ \sum_{i\ne j} w_i w_j(N-2\delta)B(t_{ij})
+ &=(N-2)|Y|^2+2Y\cdot Z\\
+ &\quad-B(1)\left[(N-2)V+2\sum_i w_i^2a_i\right].
+\end{align*}
+The first line is at least $-|Z|^2/(N-2)\ge-B(1) A^2/(N-2)$.
+Furthermore
+\[
+ \sum_i w_i^2a_i=A-\sum_i w_i a_i^2\le A-A^2/N,\qquad
+ \sum_{i\ne j} w_iw_j(a_i+a_j)\ge2mA.
+\]
+Thus the constant term $B(1)/m$ contributes at least
+\[
+ \frac{B(1)}m\big[(N-2)(N^2-V)+2mA\big].
+\]
+Adding gives a total of at least
+\[
+ B(1)\left(\frac{(N-2)NA}{m}
+             +A^2\left(\frac2N-\frac1{N-2}\right)\right)\ge0,
+\]
+contradicting strict negativity.
+\end{proof}
+
+\paragraph{Additional pair constraints.}
+One can spend the first term of this last bound. If a nonnegative
+$\psi$ satisfies $\sum_{i\ne j}w_iw_j\psi(t_{ij})\le C A$ for $C>0$,
+one can subtract $(N-2)B(1)\psi(t)/(mC)$ inside the cyclic sum.
+Indeed each third weight is at most $N$. The proposition is a
+criterion. A numerical witness would still need strict verification of
+the sign on the full domain.
+\end{document}

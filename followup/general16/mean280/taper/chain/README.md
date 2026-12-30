@@ -130,3 +130,16 @@ the vertex and endpoint tests for quadratics. The second uses only
 the standard library, the explicit zonal coefficients, interpolation
 and Bernstein subdivision. The sign on $[-1,s]$ below dimension 16
 and the sign for the two support bounds follow by factorization.
+## How the top polynomial was found
+
+[Optional numerical script](search.py) · [Output](search.log)
+
+Choose degrees 1 through 9 and degrees 12 and 13 as active. Solve
+the eleven moment equations for a unit mass at 1, an atom at
+$1/2$ and five movable atoms in the open interval. Prescribe simple
+vanishing at $1/2$ and double vanishing at the five movable atoms.
+This gives a linear system for the eleven nonconstant coefficients.
+The script uses mpmath to solve these systems, rounds in units of
+$10^{-14}$, decreases the constant by $10^{-12}$ and compares with
+the rational input. Neither the support hypothesis for this search
+nor the numerical solution is used in the proof.

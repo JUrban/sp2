@@ -8,6 +8,8 @@ The [unrestricted density bound](tier/README.md) is **0.022423511124468**. The t
 
 **[Five short-distance counts give a general bound](tier/README.md)** · [Transfer](tier/criterion.md) · [Verification](tier/replay/). The first two intervals reach squared distances 4.002 and 4.01. Two scores allow mixtures at several radii. Disjoint regions of volume greater than 10.4948018754402 per center can be assigned within radius $\sqrt 3$.
 
+**[Balancing 72 shared contacts](angular/soft/incidence/score/link/motion.pdf)** · [Tests and verification](angular/soft/incidence/score/link/README.md). A smaller weight gives the 280 test for independent motions of Barnes–Wall and two families including nonlattice examples. Theorem 4 combines local fits with deficient stars. The density criterion needs an additional rule on longer distances.
+
 **[Compression of the second shell](angular/soft/incidence/score/strain/compression.pdf)** · [Tests](angular/soft/incidence/score/strain/README.md). The 280 condition holds under explicit small affine strains of complete even examples. A second version works with different choices at each site and gives credit for missing neighbors.
 
 **[Weighted common neighbors](angular/soft/incidence/score/score.pdf)** · [Tests and proof](angular/soft/incidence/score/README.md). A weighted mean of at most 280 gives the sharp density under either of two distance rules. One allows all squared distances through ten. A correction from actual triangles recovers the entire first-order volume loss near the covered reference packings.

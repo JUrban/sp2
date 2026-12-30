@@ -12,6 +12,8 @@ $$
  m_j(a,b)=\sum_{i\ne a,b}(\ell_{ai}\ell_{bi})^j .
 $$
 
+**[Balancing 72 shared contacts](link/motion.pdf)** · [Tests and verification](link/README.md). A smaller weight gives the 280 test for independent motions of Barnes–Wall and two families including nonlattice examples. Theorem 4 combines local fits with deficient stars. The density criterion needs an additional rule on longer distances.
+
 **[Compression of the second shell](strain/compression.pdf)** · [Tests](strain/README.md). The 280 condition holds under explicit small affine strains of complete even examples. A second version works with different choices at each site and gives credit for missing neighbors.
 
 ## Two sharp tests

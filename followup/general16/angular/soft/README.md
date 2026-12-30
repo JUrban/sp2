@@ -4,6 +4,8 @@ The aim is the sharp unrestricted packing bound in 16 dimensions. The soft kissi
 
 ## Results at a glance
 
+* **[Balancing 72 shared contacts](incidence/score/link/motion.pdf)** · [Tests and verification](incidence/score/link/README.md). A smaller weight gives the 280 test for independent motions of Barnes–Wall and two families including nonlattice examples. Theorem 4 combines local fits with deficient stars. The density criterion needs an additional rule on longer distances.
+
 * **[Compression of the second shell](incidence/score/strain/compression.pdf)** · [Tests](incidence/score/strain/README.md). The 280 condition holds under explicit small affine strains of complete even examples. A second version works with different choices at each site and gives credit for missing neighbors.
 
 * **[Weighted common neighbors](incidence/score/score.pdf)** · [Tests and proof](incidence/score/README.md). A weighted mean of at most 280 gives the sharp density under either of two distance rules. One allows all squared distances through ten. A correction from actual triangles recovers the entire first-order volume loss near the covered reference packings.

@@ -105,7 +105,7 @@ $V\le10^{-7}$, $\norm{E_3}\le1/100$ and $\norm{E_4}\le1/100$.
 Part 1 allows, for example, every midpoint in the \emph{original}
 scale to lie within $1/2000$ of $\bar x$, since
 $288I\ge4\binom{288}2$. Part 2 requires no prescribed pairing.
-The bounds on the moment errors are on sums, not averages.
+Each moment error is measured on the full sum.
 The minimum over all 288-point sets remains a separate question.
 
 We use the variable-radius quartic estimate from the companion
@@ -121,7 +121,7 @@ $4$-design has the same average as the unit sphere on all
 polynomials of degree at most four.
 \begin{prop}\label{exact}
 Let $n\ge10$, $s=1/\sqrt n$. A spherical $4$-design in
-$\R^n$ with distinct scalar products at most $s$ has at most
+$\R^n$ with products of distinct points at most $s$ has at most
 $n(n+2)$ points. At equality it is antipodal and comes from
 a complete system of $n/2+1$ real mutually unbiased bases.
 \end{prop}
@@ -162,7 +162,7 @@ At equality all products off these two positions belong to
 $\{0,\pm s\}$. On one unit representative per line take the Gram
 matrix of $uu^t-I/n$. It has diagonal $1-1/n$, and off-diagonal
 entries $0,-1/n$, the latter occurring $n-1$ times per row by
-the second moment. Its trace and squared trace norm both equal
+the second moment. Its trace and squared Frobenius norm both equal
 $(n-1)(n+2)/2$, its rank bound. Hence it is a projection.
 Its complementary projection has entries $0,1/n$, so intersecting
 rows are identical by equality in Cauchy--Schwarz. This gives
@@ -439,3 +439,429 @@ configuration. It is important to keep the constraints from
 both choices of signs between two pairs. The sum of their
 contributions detects motions even in the orthogonal complement
 of the line through either pair.
+\newpage
+\section{Reducing to a small interval of line lengths}
+
+Write the normalized points as $b_i\pm a_i$, $1\le i\le144$.
+Put
+\[
+ \mu_i=|b_i|^2,\quad B=\sum\mu_i\le4\cdot10^{-5},\quad
+ l_i=|a_i|,\quad z_i=l_i^2-1,\quad u_i=a_i/l_i,\quad
+ t_{ij}=u_i\cdot u_j .
+\]
+Then $\sum b_i=0,\ \sum z_i=-B$ and $l_i^2\ge3/8$.
+The mean of two opposite squared distances gives, for $i\ne j$,
+\begin{equation}\label{g}
+ |t_{ij}|\le g_{ij}=\frac{a_{ij}+|b_i-b_j|^2/2}{l_i l_j},
+ \qquad a_{ij}=\frac14+\frac{z_i+z_j}2 .
+\end{equation}
+
+\begin{lemma}\label{boot}
+For the 144 lines, $\max_i|z_i|\le.05$ and $\sum z_i^2\le.0022$.
+\end{lemma}
+\begin{proof}
+Use artificial squared lengths $L_i^2=l_i^2+5\mu_i$, put
+$x_i=L_i^2-1$ and $\theta'=\sum x_i=4B$. We check the inputs
+of the angular argument in Sections 2--8 of \cite{paired}.
+We have $x_i+x_j\ge-1/2$ by \eqref{g} and
+$|b_i-b_j|^2/2\le\mu_i+\mu_j$, hence $\min x_i\ge-.51$
+as in that argument. For $x_i,x_j<1/2$ we have
+\[
+       |t_{ij}|\le\frac{1/4+(x_i+x_j)/2}{L_i L_j}.
+\]
+Indeed put $m=\mu_i+\mu_j$. Since $l_i^2,l_j^2<3/2$,
+$a_{ij}+m\le\min(l_i^2,l_j^2)/2+m$, while
+$L_i L_j/(l_i l_j)\le1+\frac52(\mu_i/l_i^2+\mu_j/l_j^2)$
+by the arithmetic and geometric means. Consequently
+\[
+ (a_{ij}+m)\frac{L_i L_j}{l_i l_j}
+ \le a_{ij}+m+\tfrac52(1/2+8m/3)m\le a_{ij}+\tfrac52m .
+\]
+This proves the assertion. These are all the angular inputs
+needed there. The count of short lines uses only two short
+indices at a time, and all other products enter the angular
+inequality with weights zero whenever some $x_i\ge1/2$.
+
+Let $D_*$ be a sum over $i$ where for
+$x_i\le1/2$ the summand is $x_i^2$, and for $x_i>1/2$
+it is $x_i$. The estimate at the end of Section 8 of \cite{paired}
+gives $D_*\le1600\theta'\le.256$, so all $x_i\le1/2$.
+\newpage
+To specify the two refinements of that estimate, the
+weighted Cauchy--Schwarz step in the same section gives
+\[
+  (1-\tau)\frac14\sum x_i^2
+       \le 3\theta'+16\tau(\theta')^2,\qquad
+  \tau=.01+\sum_i T(x_i).
+\]
+Here one can use $T(x)\le.055|x|$ for $x\ge-1/4$ and $.09$
+at the at most one smaller index. The displayed inequality holds
+for any such upper bound $\tau<1$, by keeping the total weight
+in that step. Thus $\tau\le.1+.055\cdot12\sqrt{.256}<.435$,
+giving $\sum x_i^2<.0035$. Now $\tau\le.01+.055\cdot12
+\sqrt{.0035}<.05$, so $\sum x_i^2<.0021$.
+Finally $\norm{z}_2\le\norm{x}_2+5B$ gives the lemma.
+\end{proof}
+
+\section{Using the true lengths}
+
+Now use the actual $z_i$. In the following formulas sums
+over $i\ne j$ are ordered. For real $|z|\le.05$ put
+\[
+ w(z)=\frac{(1+z)(1-2z)(6z+5)}{8z+5},\qquad
+ c=\frac{z^2}{1+z},\quad q=3z+c,\quad p=z-5c,
+\]\[
+ D(z)=w(z)\left(\frac{10}{7}(q/8)^2+\frac{p^2}{16}\right).
+\]
+With $w_i=w(z_i)$ set $W=\sum w_i$, $D=\sum D(z_i)$,
+$S=\sum z_i^2$ and let $Q,F$ be the weighted sums with
+weights $w_i$ of the traceless second and fourth harmonics of
+$u_i$. Explicitly,
+\begin{align*}
+ M&=\sum_i w_i u_i u_i^t=(W/16)I_{16}+Q,\\
+ \sum_i w_i u_i^{\otimes4}
+    &=\frac W{288}\sum_{\rm three}I_{16}\otimes I_{16}
+            +\frac1{20}\sum_{\rm six} Q\otimes I_{16}+F .
+\end{align*}
+The sums are over all different placements of the slots. Write
+\[
+ J=(\norm F-D/2)^2+(\norm Q/4-2D/5)^2.
+\]
+We need an algebraic estimate in which the sum on distinct
+pairs is allowed to be negative.
+\newpage
+\begin{lemma}\label{signed}
+Under the conditions of Lemma~\ref{boot},
+\[
+  \sum_{i\ne j} w_i w_j t_{ij}^2
+       \left[\frac{a_{ij}^2}{l_i^2l_j^2}-t_{ij}^2\right]
+                 +J+.42S+2.999B \ \le\ 0 .
+\]
+\end{lemma}
+\begin{proof}
+For clarity, we recall the algebra from Sections 4--6 of
+\cite{paired}. Denote weighted sums by $[f]=\sum w_i f_i$.
+Let $Q_f=\sum w_i f_i(u_i u_i^t-I_{16}/16)$.
+Use
+\[
+  \frac{16a_{ij}^2}{l_i^2 l_j^2}
+       =1+q_i+q_j+p_i p_j-16c_i c_j,\qquad
+  d_i=1-\frac{a_{ii}^2}{l_i^4}.
+\]
+The negative of the pair sum in the lemma is
+$\mathcal A+\mathcal B$, with
+\begin{align*}
+ \mathcal A={}&\norm F^2+\tfrac{19}{80}\norm Q^2
+   -\ip Q{Q_{q/8}}-\tfrac1{16}\norm{Q_p}^2+\norm{Q_c}^2,\\
+ \mathcal B={}&\tfrac{W^2}{96}-
+          (W^2+2W[q]+[p]^2-16[c]^2)/256-[wd].
+\end{align*}
+This follows by including the diagonal and using the kernels
+$t^2-1/16$, $t^4-3t^2/10+1/120$ of the traceless tensors.
+By testing $Q_f$ against traceless symmetric matrices of norm
+one and contracting the fourth moment, Cauchy--Schwarz gives
+\begin{equation}\label{marked}
+  \norm{Q_f}^2\le(W/144+\norm Q/5+\norm F)[f^2].
+\end{equation}
+In the contraction with two such copies of the matrix, four of
+the six placements and two of the three contribute.
+
+Complete a square with $7\norm Q^2/40$ and apply \eqref{marked},
+giving
+\[
+ \mathcal A\ge\norm F^2+\norm Q^2/16
+                   -D(W/144+\norm Q/5+\norm F)
+     \ge J-D-\tfrac{41}{100}D^2+D(144-W)/144 .
+\]
+Put $A=-[z]$, $C=[c]$. The first two terms in $\mathcal B$
+together equal $\tfrac5{768}(W-3[q]/5)^2-(2A^2+2AC+3C^2)/80$.
+Use the tangent at $W-3[q]/5=144$ in this square.
+\newpage
+This gives
+\[
+ \mathcal B-D\ \ge\ 3B+\sum_i R(z_i)-(2A^2+2AC+3C^2)/80
+\]
+where
+\begin{align*}
+ R(z)&=\tfrac{15-9q}8w-w^2d-\tfrac{15}{16}+3z-D(z)\\
+     &=z^2\frac{3648z^4+7360z^3+9300z^2+5236z+713}
+                    {224(1+z)(8z+5)}\ \ge\ .45 z^2.
+\end{align*}
+The last bound follows by subtracting $.45$ times the denominator,
+then bounding the odd powers with $|z|\le.05$. Directly,
+\[
+ |A|\le B+1.5S,\quad C\le1.13 S,\quad D\le.35 S,\qquad
+ |144-W|\le1.4 B+1.2S .
+\]
+For the last inequality use $1-1.4z-w=z^2(.96+2.4z)/(1+1.6z)$.
+Consequently the subtracted terms together cost at most
+$B^2+S^2$, which proves the lemma since $B\le.00004$,
+$S\le.0022$.
+\end{proof}
+
+\paragraph{Paying for midpoint errors.}
+Define
+\[
+   \ee=\sum_{i\ne j}t_{ij}^2(g_{ij}^2-t_{ij}^2)\ge0 .
+\]
+For $|z_i|\le r\le.05$ the cost of replacing $a_{ij}^2/(l_i^2l_j^2)$
+by $g_{ij}^2$ in Lemma~\ref{signed} is at most
+\[
+ \frac{.25+r+.00008}{(1-r)^2}
+       \sum_{i,j}w_i w_j t_{ij}^2|b_i-b_j|^2
+   \le K_r (9.001+\norm Q)B, 
+\]\[
+ K_r=\frac{2(.25+r+.00008)(1+1.4r)}{(1-r)^2}.
+\]
+Indeed $\sum_j w_j t_{ij}^2=u_i^t M u_i$,
+$W\le144+1.4B$ and $(t_{ij}^2)$ is positive semidefinite,
+so the cross terms contribute nonpositively.
+Thus
+\begin{equation}\label{master}
+ (\min_i w_i)^2\ee+J+.42S
+      \le [K_r (9.001+\norm Q)-2.999]B .
+\end{equation}
+This inequality controls the radial deviations and two
+moment errors at the same time.
+\newpage
+\section{Moment bounds for the lines}
+
+First $K_{.05}<.712$. Thus
+$J+.42S\le(3.43+.72\norm Q)B$. Since
+$\norm Q\le4\sqrt J+1.6D$ and $D\le.35\cdot.0022$,
+we get $\norm Q<.05$ by solving this quadratic inequality.
+It follows that $S\le.00034$ and hence $|z_i|\le.02$.
+Now $K_{.02}<.58$, $.97\le w_i\le1.03$ and
+$D\le.30 S$. For example, on this interval $|q|\le3.021|z|$
+and $|p|\le1.103|z|$. Use \eqref{master} again with
+$2.25+.59\norm Q$ as the coefficient of $B$. We obtain
+\begin{equation}\label{bounds}
+ \norm Q\le.04,\quad \norm F\le.010,\quad
+ \ee\le2.42 B,\quad .234\le g_{ij}\le.266\qquad (i\ne j).
+\end{equation}
+Indeed use $\norm F\le\sqrt J+D/2$ and the same bound on $\norm Q$
+as before. The bound on $g$ follows by monotonicity of the first
+term $a_{ij}/(l_i l_j)$ in both $z$'s, so this term lies between
+$.23/.98$ and $.27/1.02$, and the added term is at most $.00008/.98$.
+
+Put $M_0=\sum u_i u_i^t$, $T=\sum u_i\otimes u_i\otimes b_i$.
+Equation \eqref{marked} gives
+\begin{equation}\label{TU}
+       \norm{M_0-9I_{16}}\le.08,\qquad \norm T^2\le1.06 B .
+\end{equation}
+For the first inequality compare with $Q$, marking with
+$f_i=(1-w_i)/w_i$, using $|1-w_i|\le1.43|z_i|$,
+$S\le.00034$ and $W/144+\norm Q/5+\norm F\le1.019$.
+For the second, apply the same bound to each component of
+$b_i/w_i$ and use $\sum b_i=0$. Also, for any unit $u$ and
+any $b$,
+\begin{equation}\label{rowfour}
+ \sum_j(u_j\cdot u)^2(u_j\cdot b)^2\ge .46 |b|^2+.97 (u\cdot b)^2.
+\end{equation}
+Indeed divide the weighted lower bound
+\[
+  (W/288)(|b|^2+2(u\cdot b)^2)-(.3\norm Q+\norm F)|b|^2
+\]
+by $1.03$, using $W>143.99$.
+
+\begin{lemma}\label{third}
+For any real marks $h_i$, with $H=\sum h_i^2$ and
+$X=\big|\sum h_i u_i\big|$, we have
+\[
+ \left\lVert\sum h_i u_i^{\otimes3}\right\rVert^2
+                         \le1.24H+X^2/16 .
+\]
+\end{lemma}
+\begin{proof}
+Bound the absolute row sums of $(t_{ij}^3-t_{ij}/16)$.
+In one row write $t=t_{ij}$ and $g=g_{ij}$, summing over $j\ne i$.
+Then $7.92\le\sum t^2\le8.08$ by \eqref{TU}.
+The diagonal contributes $15/16$ to the absolute row sum and
+the remaining contribution is at most
+\begin{align*}
+ \sum |t|(g^2-t^2)+\sum |t||g^2-1/16|
+ &\le\sqrt{\ee(143\cdot.266^2-7.92)}
+          +.016\cdot.516\sqrt{143\cdot8.08} .
+\end{align*}
+Here we used Cauchy--Schwarz and \eqref{bounds}. Including
+the diagonal gives less than $1.24$, which proves the lemma.
+\end{proof}
+
+\newpage
+\section{Both signs of a contact inequality}
+
+From now on $h_i=u_i\cdot b_i$, and $H,X$ have the meanings
+in Lemma~\ref{third}. For each ordered pair abbreviate
+\[
+ t=t_{ij},\qquad \beta=u_i\cdot(b_i-b_j),\qquad
+                       \beta'=u_j\cdot(b_i-b_j).
+\]
+Use the sums
+\[
+ U=\sum_{i,j}t^2\beta^2,\qquad L=\sum_{i,j}t\beta\beta',\qquad
+ N=\sum_{i,j}\beta^2\le144H+9.08B .
+\]
+The bound follows by $\sum b_i=0$ and \eqref{TU}. Consider
+\[
+  P_0=2U-L/2=\sum_{i,j}
+       [t^2(\beta^2+\beta'^2)-\tfrac12 t\beta\beta'] .
+\]
+We will estimate this number in opposite directions, first
+with the actual contacts and then with the moment information.
+For $i\ne j$ put $g=g_{ij}$. By separation,
+\begin{equation}\label{both}
+       l_i l_j (g\pm t)\ge|l_i\beta\pm l_j\beta'| .
+\end{equation}
+Indeed square the differences $b_i-b_j\pm(a_i+a_j)$
+and $b_i-b_j\pm(a_i-a_j)$, testing both possibilities for
+each sign.
+\begin{lemma}\label{upper}
+The signed contact constraints imply
+\[
+          P_0\le.2U+.46 B+1.8 H .
+\]
+\end{lemma}
+\begin{proof}
+For either choice, $|l_i\beta\pm l_j\beta'|\le4.04\sqrt B=:\lambda$,
+since $l_i\le1.01$. Multiply each of \eqref{both} by
+$\lambda(g\mp t)$ and bound $\lambda$ times the absolute
+value below by its square. Adding and dividing by $2g l_i l_j$,
+then multiplying by $t^2$, gives
+\[
+ t^2\left(\frac{l_i}{l_j}\beta^2+\frac{l_j}{l_i}\beta'^2
+                             -\frac{2t}g\beta\beta'\right)
+     \le\frac{\lambda}{g}t^2(g^2-t^2).
+\]
+Since $l_i/l_j\ge.979$ and $g\ge.225$, we infer
+\[
+ Y_*:=\sum_{i\ne j} t^2\left(\beta^2+\beta'^2
+                       -\frac{2t}g\beta\beta'\right)
+       \le .042U+\frac{\lambda}{.225}\ee\le.042U+.28 B .
+\]
+
+To pass to $P_0$ it remains to replace $t^3/g$ by $t/4$.
+Use
+\[
+ \left|t^3/g-t/4\right|
+   \le |t||g-1/4|+|t|(g^2-t^2)/g .
+\]
+By Cauchy--Schwarz,
+\begin{align*}
+ P_0-Y_* &\le .032\sqrt{UN}
+  +\frac2{.225}\sqrt{\ee\sum_{i\ne j}(g^2-t^2)\beta^2\beta'^2}\\
+ &\le .032\sqrt{UN}+.047\sqrt{BN} .
+\end{align*}
+Indeed $|\beta'|\le2\sqrt B$, $g\le.266$ and
+$(4\cdot.266/.225)\sqrt{2.42 B}<.047$.
+In the first term use $.032\sqrt{UN}\le.15U+.002N$.
+In the second use $.047\sqrt{BN}\le.056B+.01N$.
+This gives
+\[
+ P_0\le .192U+.336B+.012N
+              \le .2U+.46 B+1.8H ,
+\]
+as required.
+\end{proof}
+The use of $\lambda$ in both inequalities is why the contact
+cost is small relative to the squared motion for sufficiently
+small $B$. The upper bound would be lost if we replaced the
+two constraints by their average at the outset.
+\newpage
+\section{The cost of moving midpoints}
+
+\begin{lemma}\label{lower}
+For the same configuration we have
+\[
+                 1.8U-L/2\ \ge\ 3H+.5B .
+\]
+\end{lemma}
+\begin{proof}
+Recall $T=\sum u_i\otimes u_i\otimes b_i$. Let $\pi$ swap the
+last two tensor indices and set $T_s=\Sym T$, orthogonal
+projection by averaging over all permutations. Since $T$ is
+symmetric in the first two slots,
+\[
+   \ip T{\pi T}=\tfrac32\norm{T_s}^2-\tfrac12\norm T^2 .
+\]
+Put $J_h=\sum h_i u_i^{\otimes3}$. Expanding
+$\beta=h_i-u_i\cdot b_j$ gives
+\[
+ U\ge 9.89H+.46B-2\ip{J_h}{T_s} .
+\]
+In fact the first term of the expansion is at least $8.92H$
+by \eqref{TU}, and the last gives $.97H+.46B$ by
+\eqref{rowfour}. For $L$, expand also
+$\beta'=u_j\cdot b_i-h_j$. We get
+\begin{align*}
+ L&=2\sum_i h_i b_i^t M_0 u_i-X^2-\ip T{\pi T}\\
+  &\le 18H+.16\sqrt{HB}-X^2
+             +.53B-\tfrac32\norm{T_s}^2
+\end{align*}
+by \eqref{TU}. Consequently
+\begin{align*}
+ 1.8U-L/2
+   &\ge 8.802H+.563B-.08\sqrt{HB}+.5X^2\\
+   &\qquad\qquad +.75\norm{T_s}^2-3.6\ip{J_h}{T_s}.
+\end{align*}
+The second line is at least $-4.32\norm{J_h}^2$ by completing
+the square. Apply Lemma~\ref{third} and
+$.08\sqrt{HB}\le.04(H+B)$ to obtain the result.
+\end{proof}
+
+Comparing Lemmas~\ref{upper} and \ref{lower} gives
+$3H+.5B\le1.8H+.46B$, so $B=0$. Now \eqref{master}
+forces $S=\ee=J=0$. All $z_i$ vanish, the points are
+antipodal, and $Q=F=0$. They give a spherical $4$-design,
+so Proposition~\ref{exact} finishes Theorem~\ref{main}.
+\hfill$\square$
+\newpage
+\section*{Scope and checking}
+
+The conclusion uses the average squared radius as a hypothesis
+only in a proof by contradiction. In particular the matching in
+Proposition~\ref{found} is required only for a proposed improvement
+or tie. The moment errors of part 2 can be evaluated directly
+from the Gram matrix. In fact
+\[
+  \norm{E_3}^2=\sum_{p,q}(p\cdot q)^3,\qquad
+  \norm{E_4}^2=\sum_{p,q}(p\cdot q)^4-864-6V .
+\]
+For the latter identity use that the squared norm of the
+spherical fourth tensor here is $3\cdot16\cdot18=864$.
+Thus part 2 can be tested using only pair data about the centroid,
+although the argument also uses the mutual separation of triples.
+
+The initial reduction in Section 6 uses a one-variable
+calculation from \cite{paired}. The accompanying directory
+contains a separate script \code{check.py} checking the displayed
+polynomial identities and the numerical margins of this paper,
+including the signs in the expansion of the triangle sum. It is
+a check of the calculations. The script \code{tensors.py} also
+tests the contractions in exact arithmetic on data unrelated
+to the extremizer. The proof has yet to receive independent review.
+
+\paragraph{Limitations.}
+No implication from just $I\le768$ to either hypothesis in
+Theorem~\ref{main} is established here. Such an implication
+would settle the finite minimum at 288. This minimum alone
+would not settle the infinite sphere packing problem.
+The construction motivates a test for a smoothed volume estimate
+at the center of a hole. To address density it matters where 
+such holes can occur together, or what happens at occupied points.
+
+\begin{thebibliography}{9}
+\bibitem{CDL}
+H. Cohn, D. de Laat, N. Leijenhorst,
+\emph{Optimality of spherical codes via exact semidefinite
+programming bounds}, \arx{2403.16874}.
+\bibitem{Cheng}
+Y. Cheng, \emph{A one-sided quartic bound for spherical codes
+and the optimality of Kerdock codes},
+\href{https://doi.org/10.5281/zenodo.24087876}{Zenodo 24087876}
+(2026), especially Sections 3--5.
+\bibitem{paired}
+\emph{A moment bound and stability for 288 centers in dimension
+sixteen}, companion research draft, 29 December 2026,
+\href{../bases.pdf}{\code{../bases.pdf}}, Sections 2--8.
+\end{thebibliography}
+\end{document}

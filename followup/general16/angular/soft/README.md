@@ -2,6 +2,22 @@
 
 The aim is the sharp unrestricted packing bound in 16 dimensions. The soft kissing problem asks for an upper bound on the weighted number of neighbors, below squared distance six, of a site in any packing. Squared distances start at four throughout this directory.
 
+## Results at a glance
+
+* **[One center](annulus.pdf)** · [Source](annulus.tex). Around the entire Barnes–Wall contact shell the next squared radius is at least $16/3$. Exactly 61,440 positions are possible there and 4,096 of them fit simultaneously. Thus $4,320$ fails for the single-site score even at coefficient 5800. At coefficient $24576/5$ the score exceeds 4,467. This count could be larger.
+* **[Two averaged inequalities](flux/README.md)** · [Paper](flux/flux.pdf). They cover every extra neighbor of squared radius from $5.25$ or $16/3$ to six, with explicit costs on the right. The proof uses the change of center in an actual packing. In row B a sufficiently small weighted mean common-contact count on $(6,8)$ gives the sharp density bound under a band condition allowing all of $[16/3,8]$.
+* **[Fourier cost of a single star](annulus.pdf#page=5)**. With any single test function with nonnegative transform and the full local cost through squared distance six bounded separately at each site, the resulting density upper bound cannot go below 0.01495. This exceeds Barnes–Wall by more than 1.64%. [One radial measure](profile.txt) has positive spectrum at this density and the exact local radial data of our example. Its opposite chords fail a necessary averaged condition, even allowing contact lengths to vary up to squared distance 4.04. It gives no improved packing.
+
+### Verification
+
+Run the following command from this directory. It compares all 16 logs, including independent checks of the angular certificates, the two seed evaluations and the two Fourier sign verifications. Use Python 3.10+ with NumPy and python-flint. Keep the directory layout including the existing [prices script](../../defect/interpolate/full/even/quad/reverse/pay/prices.py) and [geometric allowances](../record/kr/upper_bounds/common.py). No solver or lattice optimality proof is needed.
+
+~~~sh
+bash check.sh
+~~~
+
+[Polar frame](polar.py) · [8,416 neighbors](annulus.py) · [Cost of the stretch](hole_cost.py) · [Fourier test](spectrum.py) · [Other Fourier test](spectrum_cross.py) · [Chord test](separate.py) · [Perturbed test](perturb.py) · [Transfer certificates](flux/README.md).
+
 ## Pair profiles · 30 December, 08:47 UTC
 
 The reader suggested looking at the first positive band of the [contact kernel](../../defect/interpolate/full/even/quad/reverse/reverse.pdf). Put $C=24576/5$ and $G_c=cf-A$ as in that paper. For periodic packings, center density $\rho$, the mean per center of $\sum_{y\ne x}G_c(x-y)$ is at least $4320+c(16\rho-1)$ for $c\ge C$. The difference is the Fourier contribution away from zero. The same lower bound up to vanishing errors applies on large windows realizing the upper density. Thus 49.152 units of **total signed cost** at $C$ cover a percentage point relative to Barnes–Wall. One contact costs one. Estimates just on the contact count or on a truncated score do not translate directly.

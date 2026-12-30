@@ -1,0 +1,521 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Packing density from independent Gaussian displacements},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad GENERAL BOUNDS}
+\fancyhead[R]{\small\sffamily\color{ink}GAUSSIAN DISPLACEMENTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\capd}{\operatorname{cap}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Packing density from independent Gaussian displacements}\\[5pt]
+{\large\color{ink} Distinct cubes, expected Gram determinants and the cost per point}\\[7pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Partition Euclidean space into congruent cubes of volume $1/\lambda$.
+Independently displace the points of a finite two-separated set by
+isotropic Gaussians of any one fixed positive variance. The probability
+that the points land in pairwise different cubes admits a uniform
+exponential lower bound in the cardinality if and only if every
+two-separated set has upper number density at most $\lambda$. We
+calculate the limit of the largest logarithmic cost per point as
+the variance increases, recovering the packing density. The same
+formula works for expected Gram determinants of localized unit
+vectors resolving the identity, including Gaussian coherent states.
+A capacity inequality retains the entropy of the unfilled fraction
+of space. In dimension sixteen the result is an explicit equivalent
+form of the open optimality question. We do not establish the
+required lower bound there.
+\end{abstract}
+
+\section{The probability}
+
+Take $n\ge1$. Write $\rho_n$ for the supremal upper uniform
+number density of sets of minimum distance two in $\R^n$, so
+the optimal unit ball density is $\rho_n\vol(B_1)$. Here the
+upper uniform density is the limsup as $R\to\infty$ of the
+largest count per unit volume in a ball of radius $R$.
+For $\lambda>0$ partition space into the half-open cubes of
+side $\lambda^{-1/n}$ in an ordinary cubic grid. For a finite
+set $X=(x_1,\ldots,x_N)$ put
+\[
+           Y_i=x_i+\sigma g_i,\qquad
+   p_\sigma(X)=\mathbb P\{Y_1,\ldots,Y_N\text{ occupy }N\text{ cubes}\}
+\]
+where the $g_i$ are independent standard real Gaussian vectors.
+There is no separation requirement after the movements.
+Define
+\[
+    F_\sigma=\sup_X\frac{-\log p_\sigma(X)}{N}
+\]
+over nonempty finite two-separated sets. Use natural logarithms.
+For $0\le v\le1$ let
+\[
+ H(v)=v+(1-v)\log(1-v),\quad H(1)=1,\qquad
+ \psi(v)=H(v)/v\quad (v>0).
+\]
+In particular $\psi$ increases from zero to one.
+
+\begin{theorem}\label{main}
+Let $r=\rho_n/\lambda$. If $r>1$, then $F_\sigma=\infty$ for
+every $\sigma>0$. If $r\le1$, then
+\[
+   F_\sigma\le \psi(r)+\frac{2}{\sigma^2}
+                   \quad(\sigma>0),\qquad
+   \lim_{\sigma\to\infty}F_\sigma=\psi(r).
+\]
+\end{theorem}
+The supremum over finite sets comes before the limit in the
+variance. Each fixed finite set has $p_\sigma(X)\to1$.
+
+\begin{cor}\label{bw}
+In dimension sixteen the sharp upper bound
+$\pi^8/(16\cdot8!)$ for the density of unit balls is equivalent
+to the following statement for all finite two-separated sets.
+Use cubes of side $2^{1/4}$, and variance two in each coordinate.
+Then
+\begin{equation}\label{test}
+                         p_{\sqrt2}(X)\ge e^{-2N}.
+\end{equation}
+Even a bound $e^{-CN}$ with an arbitrary absolute $C$ suffices.
+\end{cor}
+\begin{proof}
+Use $\lambda=1/16$, $\sigma=\sqrt2$. For sharpness one can take
+\[
+ L=\sqrt2\bigcup_c (D_{16}+c/2),\qquad
+ D_{16}=\{z\in\Z^{16}:\sum z_j\text{ even}\},
+\]
+where $c$ runs over the $32$ binary affine words on $\F_2^4$.
+Two distinct words differ on at least eight coordinates, so
+the minimum distance is two. The translates are distinct and
+their total number density is $32/(2\cdot 2^8)=1/16$.
+\end{proof}
+In particular, failure of \eqref{test} on even one set would
+imply that a packing exceeding this density exists. The proof
+below explains the specific constant in the exponent.
+
+\section{The common framework}
+
+Write $dm(y)=\lambda\,dy$. In a separable real or complex Hilbert
+space take measurable unit vectors $k_y$, $y\in\R^n$, with
+\begin{equation}\label{frame}
+ \int k_y k_y^*\,dm(y)=I,\qquad
+ \lim_{L\to\infty}\sup_x
+ \int_{|y-x|>L}|\ip{k_x}{k_y}|^2\,dm(y)=0 .
+\end{equation}
+The first identity is weak, or equivalently an identity on each
+quadratic form. Use
+\[
+          Z_\sigma(X)=\E\det(\ip{k_{Y_i}}{k_{Y_j}})_{i,j=1}^N
+\]
+in place of $p_\sigma(X)$. Each determinant is in $[0,1]$.
+For the cubes take one orthonormal basis vector per cube, constant
+on it. This gives exactly $p_\sigma(X)$.
+\begin{theorem}\label{general}
+Theorem~\ref{main} holds unchanged with $Z_\sigma(X)$ in the
+definition of $F_\sigma$ for any family \eqref{frame}.
+\end{theorem}
+
+For example, when $n=2d$ identify the space with $\C^d$, take
+$a=\lambda^{1/d}$ and use the vectors indexed by multi-indices
+$\alpha\in\Z_{\ge0}^d$ with entries
+\[
+        (k_y)_\alpha=e^{-\pi a|y|^2/2}
+                  \frac{(\sqrt{\pi a}\,y)^\alpha}{\sqrt{\alpha!}} .
+\]
+They have norm one and resolve the identity by Gaussian integration
+of monomials. Their squared absolute inner product is
+$e^{-\pi a|x-y|^2}$. These are normalized Fock space kernels,
+up to conjugation. See \cite{seip,ghor,lw} for background on the
+related density and interpolation questions. The determinant test
+here averages the entire determinant under independent movements.
+
+\section{The entropy inequality}
+
+Write $G_i$ for probability laws, temporarily arbitrary, and take
+independent $Y_i\sim G_i$. Set
+\[
+     A_i=\int k_y k_y^*\,dG_i(y),\qquad
+     P(t)=\det\Big(I+\sum_{i=1}^N t_i A_i\Big),\qquad
+     \capd P=\inf_{t_i>0}\frac{P(t)}{\prod_i t_i}.
+\]
+Each $A_i$ is positive trace class of trace one. At positive $t$
+the determinant is the convergent product of one plus the
+eigenvalues of $\sum_i t_i A_i$. Write $Z$ for the expected
+Gram determinant.
+
+\begin{lemma}\label{coef}
+The coefficient of $\prod_i t_i$ in $P$ is $Z$, and
+$Z\ge e^{-N}\capd P$.
+\end{lemma}
+\begin{proof}
+We detail the capacity step following the stable polynomial
+method of Gurvits \cite{gur}. First compress to a finite-dimensional
+subspace. For rank-one matrices $u_i u_i^*$ the coefficient of
+$\prod t_i$ is the Gram determinant, by the identity for
+$\det(I+AB)$ and $\det(I+BA)$. The coefficient is multilinear
+in the matrices, so integrating gives the assertion for independent
+vectors. More generally the coefficient of $\prod t_i^{b_i}$ is
+the expected Gram determinant of $b_i$ independent projected
+vectors from each law, divided by $\prod b_i!$. This follows
+by using distinct variables for the copies.
+
+In the limit along increasing projections tending strongly to
+the identity the coefficients therefore converge. The series
+are dominated by $\exp(\sum|t_i|)$, with termwise bounds also
+giving convergence of every fixed derivative on compact sets.
+At positive $t$ the limit is the indicated determinant, for
+example by convergence of the compressed eigenvalues to the
+true ones and domination by the summable eigenvalues before
+compression.
+
+In finite dimension the polynomial has no zero when all variables
+have positive imaginary parts. Indeed a null vector would be
+annihilated by all $A_i$ by taking the imaginary part, impossible
+because of the identity term. The same nonvanishing property
+is preserved, allowing the zero polynomial, by differentiation
+and specialization of a variable to zero. For specialization take
+a limit from the upper half-plane and apply Hurwitz's theorem.
+For differentiation the leading coefficient in that variable
+has this nonvanishing property by sending the variable to
+$i\infty$ and dividing by its leading power. Thus at upper
+half-plane values of the other variables the degree is preserved,
+and Gauss--Lucas applies. The use of Hurwitz in several variables
+follows by restricting to small complex lines through a putative
+zero.
+
+After any number of coefficient extractions of degree one,
+fix all but one remaining variable at positive reals. The
+resulting polynomial has only real nonpositive roots or is
+zero, by the same limiting argument and real nonnegative
+coefficients. In particular its logarithm is concave on the
+positive axis when nonzero. This concavity passes to the limit
+of the compressions. For the resulting one-variable function
+$f$ we have
+\[
+              f'(0)\ge e^{-1}\inf_{s>0}f(s)/s .
+\]
+If $f(0)>0$, use $f(s)\le f(0)\exp(sf'(0)/f(0))$ and minimize
+the upper bound divided by $s$. If $f(0)=0$ use the limit at
+zero. Dividing by the other variables and taking their infimum
+now shows that extracting degree one in one variable costs at
+most a factor $e$ in capacity. Repeat $N$ times.
+\end{proof}
+\begin{prop}\label{entropy}
+For probability laws $\nu_i$ with combined density
+$v=d(\sum_i\nu_i)/dm\le1$,
+\begin{equation}\label{cost}
+          -\log Z\le \int H(v)\,dm+\sum_i\KL(\nu_i\mid G_i).
+\end{equation}
+Here $\KL(\nu\mid G)=\int\log(d\nu/dG)\,d\nu$, infinite
+unless $\nu$ is absolutely continuous with respect to $G$.
+Only the resolution of the identity is needed in this estimate.
+\end{prop}
+\begin{proof}
+Assume the right side is finite. For any positive $t_i$ set
+\[
+  C=(I+\textstyle\sum_i t_i A_i)^{-1},\qquad
+  u(y)=\ip{k_y}{Ck_y},\qquad s_i=t_i\tr(CA_i).
+\]
+Here $0<C\le I$ is bounded below by a positive constant.
+By the spectral theorem, scalar Jensen and \eqref{frame},
+\begin{align*}
+ \log P(t)&=-\tr\log C\ge-\int\log u\,dm,\\
+ \sum_i s_i&=\tr(I-C)=\int(1-u)\,dm,\\
+ \log\tr(CA_i)&=\log\int u\,dG_i
+             \ge\int\log u\,d\nu_i-\KL(\nu_i\mid G_i).
+\end{align*}
+For the last inequality, apply Jensen after the change of
+measure, discarding any mass outside the support of the
+Radon--Nikodym derivative. All trace expressions on the
+first two lines are finite by summability of the eigenvalues
+of $\sum_i t_i A_i$.
+
+Subtract $\sum_i\log t_i$ on the first line. Using the last
+line and $-\log s_i\ge1-s_i$ gives
+\[
+ \log\frac{P(t)}{\prod_i t_i}
+ \ge N+\int\big(-(1-v)\log u-(1-u)\big)\,dm
+        -\sum_i\KL(\nu_i\mid G_i).
+\]
+The integrand is at least $-H(v)$, by minimizing in $0<u\le1$
+at $1-v$ or using its limiting value. Apply Lemma~\ref{coef}.
+\end{proof}
+
+For the cube model the operators in this proof are diagonal.
+In particular $P$ is the product over cubes of one plus the
+linear form whose coefficients are the probabilities of landing
+in that cube. Formula \eqref{cost} applies without truncating
+the tails.
+
+\section{Spreading out a finite packing}
+
+For a finite array $X$, even without separation, consider
+probability measures $\mu_i$ with sum bounded by $r_0 m$,
+where $0<r_0\le1$. Put $W=\sum_i\int |x_i-y|^2\,d\mu_i(y)$.
+Then
+\begin{equation}\label{spread}
+             -\log Z_\sigma(X)\le N\psi(r_0)+W/(2\sigma^2).
+\end{equation}
+Indeed convolve $\mu_i$ with the centered Gaussian of covariance
+$\sigma^2 I$ to obtain $\nu_i$. The combined density stays
+below $r_0$, so $H(v)\le v\psi(r_0)$ by convexity.
+Relative entropy is convex in its first argument. For a Gaussian
+centered at $y$, its relative entropy against the same Gaussian
+centered at $x_i$ is $|x_i-y|^2/(2\sigma^2)$ by direct integration.
+Thus \eqref{cost} gives \eqref{spread}.
+
+\begin{lemma}\label{union}
+For every finite two-separated set there exist probability
+measures $\mu_i$ supported on the closed balls of radius two
+about $x_i$, with $\sum_i\mu_i\le \rho_n\,dy$.
+\end{lemma}
+\begin{proof}
+First, $\rho_n$ can be approached by periodic sets. In a ball
+of large radius $R$ use cubes of side $\sqrt R$. Boundary
+cubes contribute $o(R^n)$ by separation. Repeat a cube with
+count per volume at least the interior average with period
+$\sqrt R+2$ on each axis. Conversely, for a periodic set the
+upper uniform density is its number per unit volume.
+
+Let $D$ be the union of the radius-two balls and place the
+finite configuration in the interior of a cube of side $L$
+so large that $D$ also lies in its interior. In every translate
+by $L\Z^n$ insert a copy and discard from a background periodic
+packing all points in the translated $D$. This is a packing.
+For a background packing of number density $b$, average over
+a shift of that packing uniform in a period cell. The expected
+count in any union of complete cubes per unit volume is
+\[
+                   b+(N-b\vol D)/L^n .
+\]
+This is at most $\rho_n$ by using arbitrarily large unions and
+repeating with a boundary allowance of two. Let $b\to\rho_n$
+to obtain $\rho_n\vol D\ge N$. The argument applies to
+every subcollection. Partition $D$ by membership in the balls
+and give each resulting piece capacity $\rho_n$ times its
+volume. The preceding inequalities are exactly the cut
+conditions for sending a unit from every center to pieces in
+its ball. Use a finite maximum flow and distribute each assigned
+mass uniformly on its piece.
+\end{proof}
+In particular when $r\le1$ one has $W\le4N$ at $r_0=r$.
+This proves the upper estimate on $F_\sigma$.
+At the critical value $\lambda=\rho_n$ the loss besides the
+transport term in \eqref{spread} is at most one per point.
+We next show that this unit cannot be lowered uniformly as
+the variance increases.
+
+\section{The opposite inequality}
+
+We use the same determinant polynomial. For positive trace class
+$T$ the resolution of the identity gives
+\begin{equation}\label{upper}
+ \log\det(I+T)\le\int\log(1+\ip{k_y}{Tk_y})\,dm(y)
+\end{equation}
+by scalar Jensen on each unit vector. Take finite configurations
+in balls of radii $R\to\infty$ with $N/\vol(B_R)\to\rho_n$.
+These exist by the definition, or by periodic approximation.
+
+Suppose $A_j$ are the averages of $k_y k_y^*$ against fixed-width
+Gaussian laws with means in $B_{R+O(1)}$, and $w_j\ge0$ sum
+to $N$. Put $T=t\sum_j w_j A_j$ for fixed $t>0$. Then
+\begin{equation}\label{bulk}
+        \limsup_{R\to\infty}\frac1N\log\det(I+T)
+                \le\frac1r\log(1+tr).
+\end{equation}
+Indeed $\ip{k_y}{Tk_y}$ integrates to $tN$. Outside the ball
+of radius $R+\sqrt R$ its integral is $o(N)$ by the Gaussian
+tail and the uniform tail in \eqref{frame}, splitting the buffer
+between the two. Bound the logarithm by its argument minus one
+there, and inside the ball apply Jensen once more, with
+$m(B_{R+\sqrt R})\sim N/r$. This proves \eqref{bulk}.
+
+Using $A_j$ from all individual centers and $w_j=1$, the
+coefficient bound $Z_\sigma(X)t^N\le P(t,\ldots,t)$ gives
+\[
+                 F_\sigma\ge\log t-\tfrac1r\log(1+tr).
+\]
+For $r>1$ let $t\to\infty$. This proves the infinite case at
+every fixed $\sigma$, hence also the fixed-width equivalence.
+For $r\le1$ this argument has lost one unit per point. We
+recover it next.
+\subsection*{Grouping the laws}
+
+Fix $\ell>0$, $\delta>0$ independently of $R$. Group the
+centers in cubes of side $\ell$. Let $n_j$ be the sizes of
+the $K$ nonempty groups. Replace every Gaussian law in a
+group by the common law with mean at its cube center and
+variance $(1+\delta)\sigma^2$ per coordinate. Each old density
+is pointwise at most $e^b$ times the new one, with
+\[
+ b=\tfrac n2\log(1+\delta)+\frac{n\ell^2}{8\delta\sigma^2}.
+\]
+Indeed the log density ratio with means a distance $D$ apart
+is at most $(n/2)\log(1+\delta)+D^2/(2\delta\sigma^2)$
+by completing the square.
+
+Let $A_j$ now denote the new operators. By the coefficient
+identity for repeated laws in Lemma~\ref{coef}, nonnegativity
+of the Gram determinant and evaluation at $t n_j$, we get
+\[
+ Z_\sigma(X)\le e^{bN}
+     \frac{\prod_j n_j!}{\prod_j (t n_j)^{n_j}}
+     \det\Big(I+t\sum_j n_j A_j\Big).
+\]
+Since $\log(k!)\le k\log k-k+1+\log k$ by integration,
+the factorials contribute at most $-N+K(1+\log(N/K))$
+after subtracting $\sum_j n_j\log n_j$. The cubes lie in
+a ball of radius $R+O(\ell)$, so
+\[
+     \limsup K/N\le h=\min(1,1/(\rho_n\ell^n)).
+\]
+Thus \eqref{bulk} yields for all $t>0$
+\[
+ F_\sigma\ge1+\log t-\tfrac1r\log(1+tr)
+                  - b -h(1+\log(1/h)).
+\]
+Choose $\ell=\sqrt\sigma$, $\delta=\sigma^{-1/2}$ and let
+$\sigma\to\infty$. Both error terms go to zero. At $0<r<1$
+the first three terms are maximized at $t=1/(1-r)$ with
+value $\psi(r)$. At $r=1$ their supremum is one.
+This proves Theorems~\ref{main} and \ref{general}.\qed
+
+\section{A finite optimization over positive weights}
+
+For strictly positive probability densities $f_i$ relative to
+$m$ define
+\[
+  \mathcal L(f)=N+\max_{t_i>0}
+     \left(\sum_i\log t_i-\int \log(1+\textstyle\sum_i t_i f_i)\,dm\right).
+\]
+The maximization is concave in the logarithms. A maximum
+is attained. Indeed as the largest $t_i$ tends to infinity,
+bound the integral below just using its summand on a set
+of $m$-measure $2N$ where all $f_i$ exceed a fixed positive
+constant. Such a set exists by positivity and $m(\R^n)=\infty$.
+When the $t_i$ are bounded above, the objective tends to
+$-\infty$ if any tend to zero. Continuity follows from
+integrability of $\sum_i f_i$.
+
+\begin{prop}\label{weights}
+Take $f_i=dG_i/dm>0$ almost everywhere. Put
+\[
+              \widetilde f_i(y)=\int |\ip{k_y}{k_z}|^2 f_i(z)\,dm(z).
+\]
+Then
+\[
+       \mathcal L(\widetilde f)-N\le -\log Z\le\mathcal L(f).
+\]
+For cubes one can also use $\mathcal L(\widetilde f)$ on the
+right, so the two estimates differ by exactly $N$.
+\end{prop}
+\begin{proof}
+The $\widetilde f_i$ are positive densities by the resolution
+of the identity. Apply \eqref{upper} to $T=\sum_i t_i A_i$
+and use $Z\prod_i t_i\le P(t)$ for the first bound.
+For the other one let $t$ maximize $\mathcal L(f)$ and write
+$D=1+\sum_i t_i f_i$. Differentiation gives
+$\int t_i f_i/D\,dm=1$. Thus we can take $d\nu_i/dm=t_i f_i/D$
+in \eqref{cost}, with $v=1-1/D$. The right side becomes
+\[
+ \int \big(v-(1-v)\log D\big)\,dm+
+        \sum_i\log t_i-\int v\log D\,dm=\mathcal L(f).
+\]
+In fact this minimizes the right side. For any admissible
+densities $u_i=d\nu_i/dm$, apply nonnegativity of relative
+entropy pointwise to the probability vectors
+$(1-\sum u_i,u_1,\ldots,u_N)$ and $(1,t_1 f_1,\ldots,t_N)/D$
+and integrate. In the cube case the averaging that gives
+$\widetilde f_i$ preserves all probabilities of individual
+cubes, hence also $Z$.
+\end{proof}
+
+\subsection*{What remains}
+
+For a direct proof in dimension sixteen, one can seek any
+uniform exponential lower bound on $p_\sigma$ at a single
+width, or on $Z_\sigma$ for a single choice of localized unit
+vectors. Using \eqref{spread} with the plan obtained from
+Lemma~\ref{union} at $\lambda=1/16$ would already require the
+desired density bound. The open part is therefore to get the
+lower bound from separation alone with that value of $\lambda$.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{gur} L. Gurvits,
+\href{https://arxiv.org/abs/math/0510452}{Hyperbolic polynomials
+approach to van der Waerden/Schrijver--Valiant like conjectures}.
+\bibitem{seip} K. Seip,
+\href{https://arxiv.org/abs/math/9204238}{Density theorems for
+sampling and interpolation in the Bargmann--Fock space}.
+\bibitem{ghor} K. Gr\"ochenig, A. Haimi, J. Ortega-Cerd\`a and
+J. L. Romero, \href{https://arxiv.org/abs/1808.02703}{Strict
+density inequalities for sampling and interpolation in weighted
+spaces of holomorphic functions}.
+\bibitem{lw} F. Luef and X. Wang,
+\href{https://arxiv.org/abs/2107.04988}{Gaussian Gabor frames,
+Seshadri constants and generalized Buser--Sarnak invariants}.
+\end{thebibliography}
+\end{document}

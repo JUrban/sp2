@@ -1,0 +1,625 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Locally varying lattices in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}LOCAL LATTICE TEST}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\Latt}{\Lambda}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\Grp}{\mathcal G}
+\newcommand{\Seq}{\mathcal S}
+\newcommand{\M}{\mathcal M}
+\newcommand{\shift}{\mathsf T}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Bad}{\mathcal B}
+\newcommand{\High}{\mathcal H}
+\newcommand{\Good}{\mathcal G}
+\newcommand{\Lab}{\mathcal L}
+\newcommand{\aut}{\operatorname{Aut}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Locally varying lattices in dimension sixteen}\\[6pt]
+{\large\color{ink} A sharp density bound with vacancies and errors in the fit}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Let the mutual distances in a set be at least two. Suppose the
+vectors from each site to its neighbors within $\sqrt{15.7}$
+are close to vectors of some lattice with minimum distance at
+least two. The lattice can change at every site and any number
+of its vectors may be missing. For sufficiently small fixed
+errors the number density is at most $1/16$. Only small-volume
+sites require this test. The proof combines a truncated volume
+estimate with a local transfer of volume expressed in squared
+contact lengths. An argument in successive layers controls the
+boundary between different types of sites. As a consequence one
+can replace the lattice hypothesis by a condition on means of
+intermediate vertices of two-step paths. The numerical estimates
+enter through the companion results on lattices and truncated
+cells. The new tolerances are existential.
+\end{abstract}
+
+\section{The local condition}
+
+Throughout let $X\subset\R^{16}$ have minimum distance at least
+two. Set
+\[
+             a=\sqrt{157/40},\qquad 2a=\sqrt{15.7}.
+\]
+For $x\in X$ write $V_x$ for the volume of its Voronoi cell
+truncated at distance $a$ and $h_x=V_x-16$. By a packing lattice
+we mean a discrete additive subgroup with minimum distance at least
+two. Its rank can be less than sixteen. Say that $x$ passes at
+tolerance $\eps$ if there exists a packing lattice $L_x$ such that
+\begin{equation}\label{test}
+           \dist(y-x,L_x)\le\eps
+            \qquad(y\in X,\ |y-x|<2a).
+\end{equation}
+There is no requirement in the other direction.
+
+\begin{theorem}\label{main}
+There are positive constants $\eps,\alpha,c,C$ with the following
+property. Put
+\[
+ \High=\{x\in X:h_x\ge\alpha\},\qquad
+ \Bad=\{x\in X\setminus\High:x\text{ fails }\eqref{test}\}.
+\]
+For any cube $Q$ of side $R\ge1$ one has
+\begin{equation}\label{count}
+ 16\#(X\cap Q)+c\#(\High\cap Q)
+    \le R^{16}+C\#(\Bad\cap Q)+C R^{15}.
+\end{equation}
+If $\Bad$ has zero upper uniform density the upper ball packing
+density is at most $\pi^8/(16\cdot8!)$. For periodic $X$ under
+this hypothesis, equality holds precisely for Barnes--Wall.
+\end{theorem}
+Here upper uniform density uses a supremum over translations
+on growing windows. The bound also applies to balls as windows,
+by partitioning into large cubes with negligible boundary cost.
+We give a second formulation that requires no lattice labels.
+
+\begin{cor}\label{mid}
+Join distinct sites if their distance is less than $2a$. For each
+pair $x,y$ having a common neighbor, consider the distance from
+the mean position of all their common neighbors to $(x+y)/2$.
+Include $x=y$ in this test. If every such distance is at most
+a sufficiently small positive constant, the same density bound
+and periodic equality conclusion hold. They remain true for the
+graph with cutoff four instead of $2a$.
+\end{cor}
+
+We use the truncated cell result \cite{trunc}, which depends on
+the lattice bound and a weaker upper bound for arbitrary packings.
+In particular the argument here is conditional on the correctness
+of those research results. It requires no additional computed
+certificates. Theorem~\ref{main} does not give a new general
+upper bound in the presence of a positive fraction of failures.
+
+\subsection*{Proof strategy}
+
+In the exact lattice test $h_x\ge0$. If it is small and the
+test has sufficiently small error, the configuration is close
+to Barnes--Wall around that site, provided the same conditions
+hold in a suitable neighborhood. A small motion may still give
+a first-order loss in the Voronoi volume at one point. Near
+Barnes--Wall we express that loss, to first order, by differences
+of the squared lengths of nearby contact edges. This makes the
+interior terms cancel. The uncanceled terms are controlled by the
+stretch of contacts at the boundary, with no fixed loss per
+boundary site. A second part of the proof shows why the latter
+distinction is useful. If all possible boundaries gave a large
+loss, their total stretch would grow geometrically over successive
+layers in a set of polynomial growth.
+
+\section{A fact about the contact directions}
+
+Write $\Lambda$ for Barnes--Wall with minimum distance two, using
+the coordinates of \cite{lat},
+\[
+      \Lambda=\sqrt2\bigcup_{c\in\mathcal C}(D_{16}+c/2).
+\]
+Here $D_{16}$ is the integer lattice with even coordinate sum,
+and $\mathcal C$ consists of the words of affine linear functions
+on $\F_2^4$ represented by zeros and ones. Let $A$ be the set
+of vectors of length two. There are $480$ vectors
+$\sqrt2(\pm e_i\pm e_j)$ with $i<j$, and $30\cdot128$ vectors
+on affine hyperplanes of eight coordinates with entries
+$\pm 1/\sqrt2$ and an even number of minus signs. Indeed the
+minimum on a nonconstant word requires absolute value $1/2$
+before scaling on its support, while the all-ones word gives
+greater length. These vectors generate $\Lambda$, since the
+first type generates $\sqrt2 D_{16}$ and the nonconstant words
+generate the binary code. Also
+\begin{equation}\label{frame}
+        \sum_{v\in A} vv^t=1080 I,\qquad
+       \operatorname{span}\{vv^t:v\in A\}=\operatorname{Sym}_{16}.
+\end{equation}
+The first identity follows by summing signs and using transitivity
+on coordinates, then taking the trace. The second follows just
+from the first type of vector.
+\begin{lemma}\label{w}
+For every $v\in A$ the vectors $w\in A$ with $w\cdot v=2$
+span $\R^{16}$.
+\end{lemma}
+\begin{proof}
+For $v$ of the first type use other first-type vectors with
+one shared index and matching sign there. Varying the free index
+and sign gives the assertion. For $v$ supported on a hyperplane
+$H$, use first-type vectors on $H$ matching the two signs.
+These span its coordinate space. Take a nonparallel hyperplane
+$K$ and use the second type matching on all four coordinates
+of $H\cap K$. The product with $v$ is two. On the other four
+coordinates of $K$ all sign patterns of a fixed parity occur.
+They span that coordinate space, since averaging their dyads
+gives the identity. Such $K$ cover the complement of $H$.
+\end{proof}
+
+For a vector field $u$ on $\Lambda$ define
+\[
+  \Delta_v u(p)=u(p+v)-u(p),\qquad
+          L_v(p;u)=2 v\cdot\Delta_v u(p)\quad(v\in A).
+\]
+These functionals are the linear parts of the squared contact
+increments.
+
+\begin{lemma}\label{rigid}
+Every field with all $L_v(p;u)=0$ has the form $u(p)=t+Hp$ with
+$H$ skew. Every linear functional of finitely many values of $u$
+vanishing on these rigid fields is a finite linear combination of
+the $L_v(p;u)$.
+\end{lemma}
+\begin{proof}
+For $w\cdot v=2$ we have $v-w\in A$. Apply the equations on
+the triangle $p,p+v,p+w$ to obtain
+\[
+                 w\cdot\Delta_v u=-v\cdot\Delta_w u.
+\]
+Apply $\Delta_v$ to this identity. The right hand side vanishes,
+and Lemma~\ref{w} gives $\Delta_v^2 u=0$.
+
+Thus $u$ is a polynomial on the lattice. Indeed pull it back under
+the map from $\Z^A$ taking coordinate vectors to the generators
+$v$. It is affine in each variable separately, so is multiaffine
+by repeated interpolation at zero and one. The polynomial on
+$\R^A$ so obtained is invariant under every integer translation
+in the kernel, since a polynomial identity on the whole integer
+grid holds identically. It is then invariant along the real lines
+in these directions. The integer kernel spans the real kernel
+by expressing the generators in a lattice basis, so the polynomial
+descends to $\R^{16}$.
+
+If its degree is $k\ge1$, the part $u_k$ of top degree satisfies
+$v^t(\mathrm D u_k)v=0$ for all $v\in A$ by the degree $k-1$
+terms of the equations. Thus its derivative is skew by
+\eqref{frame}. A field with skew derivative has zero second
+derivative, by differentiating the skew identities and commuting
+mixed derivatives. This excludes $k>1$ and proves the first claim.
+
+For the second, work in the vector space of rows of finite
+support on the vector coordinates. Any row outside the span
+of the contact rows could be separated by a linear functional
+on this space, by extending a basis. Such a functional is
+evaluation on some field $u$ with no growth restriction.
+This contradicts the first claim.
+\end{proof}
+\section{Expressing the linear volume change}
+
+In a neighborhood of the configuration $\Lambda$ at the origin,
+write the perturbed sites as $p+u(p)$ for $p$ in a fixed large
+ball. The volume uses only the relative positions to the perturbed
+origin. Take the ball large enough to account for every possible
+cut, with no other sites nearby. We have
+\begin{equation}\label{volume}
+             V_{u(0)}=16+D(u)+O(\|u\|_\infty^2)
+\end{equation}
+where $D$ is a linear functional of finitely many values.
+The norm measures the errors in this ball. The estimates here
+and below use fixed windows, with constants independent of the
+locations of the windows.
+
+Here is a justification of \eqref{volume} also for a nonsimple
+cell. The unperturbed polytope lies strictly inside the ball of
+radius $a$ by the proof of \cite[Theorem 2]{trunc}. In coordinates
+with the central site fixed at zero the cutting half-spaces are
+\[
+            y\cdot z_p\le |z_p|^2/2,\qquad
+             z_p=p+u(p)-u(0).
+\]
+Use just a finite list with room to spare. The strict containment
+persists for small errors by compactness, testing on the sphere
+of radius $a$. Each change is confined in the ball to a strip
+of width $O(\|u\|_\infty)$ around its original plane. Distinct
+original planes are disjoint parallel planes or meet transversely.
+The volume of each pair of overlapping strips is therefore
+$O(\|u\|_\infty^2)$. Up to this error the volume change from a
+single plane is the integral on its original facet of the signed
+normal displacement of that plane. Indeed projecting a crossing
+segment normally to the original plane preserves all other
+inequalities except within the enlarged pairwise strips, and
+the ball boundary is away from the original cell. The displacement
+is smooth in the change of $z_p$ on the bounded region. Taking
+the linear term gives \eqref{volume}, with zero contribution
+from lower-dimensional faces. This proof also shows that $D$ is
+invariant under all orthogonal symmetries of $\Lambda$ acting on
+the sites and the displacement vectors.
+
+\begin{lemma}\label{linear}
+There is a finitely supported array of real coefficients $c_{pv}$,
+$p\in\Lambda$, $v\in A$, invariant under the orthogonal symmetries
+of $\Lambda$, such that
+\begin{equation}\label{div}
+ D(u)=\frac{1}{135}\sum_{v\in A}L_v(0;u)
+         +\sum_{p,v} c_{pv}\big(L_v(p;u)-L_v(0;u)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $u(p)=t+Hp$ the left hand side is $16\tr H$, since a small
+affine deformation still has covering radius below $a$ and its
+cell volume is its covolume. The first term on the right is the
+same by \eqref{frame}. Both functionals vanish on homogeneous
+quadratic fields by inversion $p\mapsto-p$, which acts by
+$u(p)\mapsto-u(-p)$. Their difference therefore annihilates
+all polynomial fields of degree at most two.
+
+Use a lattice basis and represent a row of finite support on
+one coordinate by the Laurent polynomial $\sum_p b_p z^p$,
+writing $p$ with integer exponents in this basis. Annihilating
+these polynomials in $p$ says that the value and the first two
+orders of derivatives vanish at $z=\mathbf1$. After multiplying
+by a monomial to eliminate negative exponents, expand in the
+variables $z_i-1$ and then undo the monomial. Every term has
+at least three difference factors. Removing just one of these
+factors leaves a row annihilating affine fields and hence rigid
+fields. By Lemma~\ref{rigid} it is a finite sum of contact rows.
+Restoring the factor gives differences of translates of contact
+rows, which we can take relative to zero by subtraction.
+Averaging over the finite group of orthogonal symmetries gives
+the stated invariance.
+\end{proof}
+\section{Nonlinear estimates in labeled patches}
+
+Use closed balls $B_T$ about zero with fixed radii $T>8$
+missing the length spectrum of $\Lambda$. A chart at $x$ of
+radius $T$ and error $\theta$ consists of a bijection from
+$\Lambda\cap B_T$ to $X\cap(x+B_T)$ taking zero to $x$,
+together with an orthogonal map $Q$, such that the image of
+$p$ differs from $x+Qp$ by at most $\theta$. Let $E_T(x)$
+be the minimum possible error capped at one, setting it to
+one in the absence of a bijection.
+
+At sufficiently small error, labels are unique up to an
+orthogonal symmetry of $\Lambda$. Otherwise pass to a limit
+of the two maps and a constant relative permutation on the
+finite list. The permutation must be induced by an isometry of
+that patch fixing zero. It preserves $A$ and thus preserves
+$\Lambda$ since $A$ generates it. The same argument applies
+after moving the root within a larger chart. For a smaller ball
+lying with a fixed margin in the larger one, the labels obtained
+by subtracting the new root label are also a chart there, with
+at most twice the error. This uses the positive gap of the smaller
+radius from the length spectrum. We use only finitely many fixed
+radii and changes of root.
+
+In such a chart write $s_x(p,v)$ for the squared length of
+the edge labeled $p,p+v$ minus four, where $v\in A$. These
+numbers are nonnegative by separation. Define
+\[
+ b_x=\sum_{v\in A} s_x(0,v),\qquad
+ d_x=\sum_{p,v} c_{pv}\big(s_x(p,v)-s_x(0,v)\big).
+\]
+Choose $T$ large enough to include all these labels with a
+margin, and fix it. Write $E_x=E_T(x)$ and $g_x=b_x+E_x^2$.
+Outside charts of small enough error define $b_x=d_x=0$.
+The definitions are independent of admissible labels by the
+symmetries. The quantities are bounded even away from
+Barnes--Wall.
+
+\begin{lemma}\label{control}
+There exist constants $M,C_0$ such that if a sufficiently large
+fixed chart at $x$ has small enough error then
+\begin{align}
+ h_x&\ge b_x/135+d_x-C_0 E_x^2,                      \label{local}\\
+ E_x&\le C_0 \sum_{|y-x|\le M} g_y .                  \label{coerc}
+\end{align}
+The sum uses sites of $X$ and the chart required may be larger
+than $M$.
+\end{lemma}
+\begin{proof}
+Use a minimizing chart for $E_x$ and rotate its errors back to a
+field $u$ on the finite labels. Since
+$s_x(p,v)=L_v(p;u)+|\Delta_v u(p)|^2$, the first inequality follows
+from \eqref{volume} and \eqref{div}.
+
+On $\Lambda\cap B_T$ the distance of a field to the rigid
+fields is bounded by a constant times the sum of absolute
+values of finitely many contact rows in a possibly larger
+ball $B_J$. Indeed choose a basis for the annihilator of the
+rigid fields on the finite patch, use equivalence of norms on
+the quotient and apply Lemma~\ref{rigid} to each row. Take
+$J>T$ off the length spectrum. In a minimizing chart for
+$E_J(x)$ each linear contact row in the estimate is bounded by
+the actual squared increment plus $4 E_J(x)^2$. All these
+increments occur in $b_y$ at nearby sites by label compatibility
+in a sufficiently large surrounding chart. A best linear fit on
+the smaller patch has skew part of norm $O(E_J(x))$, because
+the patch spans and its displacement is at most $E_J(x)$.
+The constant part of the linear fit can be absorbed in its error
+by using the zero root displacement. Exponentiating the skew part
+costs $O(E_J(x)^2)$. This gives
+\begin{equation}\label{two}
+       E_x\le C_1\left(E_J(x)^2+\sum_{|y-x|\le J+2} b_y\right).
+\end{equation}
+For each label in $B_J$ choose a finite path of contact steps
+from zero, possible by generation. Use one surrounding chart
+containing these paths and their $T$-neighborhoods. Along each path
+take minimizing $T$-charts at successive sites, aligned with the
+surrounding labels by symmetries. The orthogonal maps at consecutive
+sites $y,z$ differ in norm by $O(E_y+E_z)$. Indeed the two
+$T$-patches contain $y$ and all its contact labels, whose
+directions span. Comparing differences from $y$ proves the
+estimate. Summing along the fixed paths gives
+$E_J(x)\le C_2\sum_{|y-x|\le M}E_y$ for sufficiently large
+fixed $M\ge J+2$. The number of terms is bounded by separation.
+Squaring and using \eqref{two} proves \eqref{coerc}.
+\end{proof}
+
+\begin{lemma}\label{sum}
+There are fixed $W,K>0$ and $\theta>0$ with the following
+property. Suppose $S$ is a finite set of sites and every site
+within distance $W$ of $S$ has a chart of radius $K$ with
+error at most $\theta$. Let $\partial S$ consist of sites of
+$X$ at distance at most $W$ from both $S$ and $X\setminus S$.
+Then for some constants $c_0,C_3>0$,
+\begin{equation}\label{sumrule}
+          \sum_{x\in S} h_x
+             \ge c_0\sum_{x\in S}g_x-C_3\sum_{x\in\partial S}g_x.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $W$ larger than $M$ and all the lengths $|p|+3$ in the
+finite support of $c_{pv}$. Choose $K$ and then $\theta$ to
+permit Lemma~\ref{control} and all changes of root within $W$
+on the required $T$-patches. In summing $d_x$ over $x\in S$,
+a term $c_{pv}s_x(p,v)$ can be reassigned to the site $y$ with
+label $p$. In its aligned chart this uses $s_y(0,v)$, with the
+other endpoint $x$ labeled $-p$. For each $y\in S$ farther
+than $W$ from the complement, each pair $p,v$ in the sum is
+received exactly once in this way, from the site labeled $-p$
+relative to $y$. This follows also by reversing the change of
+root. Invariance of $c_{pv}$ avoids any choice of alignment.
+This cancels the negative terms in $d_y$. All remaining
+contributions are bounded in absolute value by
+$C\sum_{\partial S} b_y$, by bounded multiplicity.
+
+Summing \eqref{coerc} after multiplication by $E_x\le\theta$
+bounds $\sum_S E_x^2$ by
+$C\theta(\sum_S g_x+\sum_{\partial S}g_x)$. Here $E_x\le\theta$
+follows by restricting the large chart. In \eqref{local} write
+$b_x=g_x-E_x^2$ and choose $\theta$ small enough to absorb the
+error. This proves \eqref{sumrule}.
+\end{proof}
+\section{Recognizing good regions}
+
+We use two compactness consequences of \cite[Corollary 3]{trunc}.
+\begin{lemma}\label{compact}
+For the $K,\theta$ in Lemma~\ref{sum}, there exist $\alpha>0$,
+$\eps_0>0$ and $H<\infty$ with the following property.
+If every site within distance $H$ of $x$ passes \eqref{test} with
+$\eps_0$ and has $h_y<\alpha$, then $x$ has a chart of radius
+$K$ and error at most $\theta$. Moreover, given any $\eta>0$,
+we can reduce the tolerance so that $h_x\ge-\eta$ at every
+passing site, with no test at other sites for this last claim.
+\end{lemma}
+\begin{proof}
+Uniformly separated rooted configurations are compact for local
+convergence, allowing small displacements. In taking subsequences,
+match finite lists in increasing balls whose boundaries miss the
+limiting configuration. Packing lattices are closed for this
+convergence, with lower ranks allowed, since the additive relations
+pass to the limit. The quantity $h_x$ is continuous at the moving
+root by dominated convergence in the truncating ball, since
+only sites in a fixed bounded region matter and all bisectors
+are null sets. In a limit with tolerances tending to zero, every
+relative vector of length strictly less than $2a$ at a tested
+site belongs to one packing lattice. This follows by extracting a
+limit of its witnessing lattices. The exact local volume estimate
+thus proves the last assertion.
+
+If the first assertion fails, take $\alpha,\eps_0\to0$, $H\to
+\infty$ and a local limit after translating the root to zero.
+Every site then has $h_y=0$ and passes the exact lattice test.
+By \cite[Corollary 3]{trunc}, each site is the origin of a copy
+of $\Lambda$ containing all relative vectors shorter than $2a$
+and with all its own contacts present.
+
+Two copies based at contacting sites $x,y$ coincide as affine
+lattices. Indeed put $v=y-x$ and let $w$ be any length-two
+vector of the copy at $y$. This copy contains the vector $v$
+since it contains $-v$. For $w\ne v$ we have $v\cdot w\le2$
+by separation in that lattice. Hence $|v+w|\le\sqrt{12}<2a$,
+and $v+w$ belongs to the lattice at $x$. For $w=v$ the same
+membership follows by addition. Subtract $v$ and use generation
+by length-two vectors, then interchange $x,y$.
+
+Propagation now gives the entire root lattice. It admits no extra
+sites by the covering radius bound in \cite[Section 3]{trunc}.
+This limit gives charts of error tending to zero at the root on
+the fixed radius $K$, chosen off the spectrum, a contradiction.
+\end{proof}
+
+\section{Paying for a boundary}
+
+Fix $\alpha,\eps_0,H$ as in Lemma~\ref{compact}. We will choose
+$\eta>0$ small and $\eps\le\eps_0$ accordingly. Constants in the
+argument below can be kept independent of both choices.
+
+In a cube $Q$ of side $R\ge1$ put $P=X\cap Q$,
+$A_0=\#(\High\cap Q)$ and $B_0=\#(\Bad\cap Q)$. Define a closed
+set of obstacles
+\[
+        F=(\R^{16}\setminus\operatorname{int} Q)
+                           \cup(P\cap(\High\cup\Bad)).
+\]
+Choose a fixed $L>H+2W+1$. For integers $j\ge0$ put
+\[
+        S_j=\{x\in P:\dist(x,F)>jL\},\qquad
+                  s_j=\sum_{x\in S_j}g_x .
+\]
+Then $s_j$ decreases weakly with $j$. For $j\ge1$, the
+hypothesis of Lemma~\ref{sum} holds for $S_j$ by
+Lemma~\ref{compact}, and $\partial S_j\subset S_{j-1}
+\setminus S_{j+1}$. Thus
+\begin{equation}\label{layer}
+   \sum_{S_j} h_x\ge c_0 s_j-C_3(s_{j-1}-s_{j+1}) .
+\end{equation}
+Write $Z=A_0+B_0+R^{15}$. By separation the number of sites
+in $P\setminus S_j$ is at most $C_4(1+j)^{16} Z$.
+Indeed use balls of radius $jL$ at individual obstacles in
+$P$, and a boundary strip of width $jL$ in the cube, increasing
+these widths by one to count disjoint unit balls.
+Take $C_3>0$ in \eqref{layer}. For any $\delta>0$ there is
+a fixed integer $m$ such that at least one of the indices
+$j=1,3,\ldots,2m-1$ gives
+\begin{equation}\label{best}
+        \sum_{S_j} h_x\ge (c_0/2)s_{2m}-\delta Z .
+\end{equation}
+Otherwise, setting $t_i=s_{2i}-s_{2m}$, \eqref{layer} yields
+\[
+           C_3(t_{i-1}-t_i)>c_0 t_i+\delta Z
+                        \qquad(1\le i\le m),
+\]
+since $s_{2i-1}\ge t_i+s_{2m}$. With $t_m=0$ this gives
+\[
+      t_0>\frac{\delta Z}{c_0}
+           \big((1+c_0/C_3)^m-1\big).
+\]
+But $t_0\le \|g\|_\infty C_4(1+2m)^{16}Z$, impossible for a
+sufficiently large fixed $m$.
+
+Take $\delta=\alpha/4$, fix $m$, and take $\eta>0$ so small
+that $\eta C_4(1+2m)^{16}\le\alpha/4$. The passing sites
+outside $S_j$ cost at most this coefficient times $Z$ in total
+negative excess. Each site of $\High\cap Q$ gives at least
+$\alpha$, and each site of $\Bad\cap Q$ costs at most sixteen.
+Adding to \eqref{best} gives
+\begin{equation}\label{finish}
+        \sum_{P} h_x\ge(c_0/2)s_{2m}
+              +(\alpha/2)A_0-C_5(B_0+R^{15}).
+\end{equation}
+The truncated cells are disjoint up to boundaries and are
+contained in a cube of side $R+2a$. This proves \eqref{count}.
+
+For a periodic packing with the stated density of failures there
+are no failures in $\Bad$. Equality in the density estimate
+also gives $A_0=0$ for every cube by periodicity and
+\eqref{finish}. Then $s_{2m}$ measures all but a fixed boundary
+strip and $g$ is nonnegative and periodic. Equality forces
+$g_x=0$ everywhere. In particular every site has an exact
+$T$-chart, so the propagation in Lemma~\ref{compact} gives
+one Barnes--Wall lattice. Conversely Barnes--Wall passes and
+attains equality. This proves Theorem~\ref{main}.
+
+\section{Two-step tests}
+
+Assign weight one on every edge of the graph in
+Corollary~\ref{mid}, zero elsewhere. For each pair let
+\[
+        D_{xy}=\sum_{z\ \mathrm{common\ neighbor}}(x+y-2z).
+\]
+Apply \cite[Proposition 4]{mid} with $L=s=2a$ and the tolerance
+of Theorem~\ref{main}. For $r$ use the chosen cutoff. If all
+$|D_{xy}|$ are sufficiently small, every site passes \eqref{test}.
+Indeed each site at distance strictly below $2a$ is adjacent to
+the root, so belongs to the part of its patch controlled there.
+The number of common neighbors is uniformly bounded by separation.
+Thus the centroid errors in the corollary can be used in place of
+$|D_{xy}|$. This proves Corollary~\ref{mid}.
+
+More generally, without assuming any smallness, for fixed $M$
+and $\delta$ from \cite[Proposition 4]{mid}, each site in
+$\Bad$ witnesses $|D_{xy}|>\delta$ for some pair in its radius
+$M$ ball. Each such pair can serve only a bounded number of
+sites. As a result \eqref{count} holds with $C\#(\Bad\cap Q)$
+replaced by
+\[
+             C'\sum_{x\in X\cap Q}\sum_{y\in X}|D_{xy}|^2 ,
+\]
+using a surface error for sites near the boundary. The inner
+sum involves only pairs within twice the cutoff. The constant
+is existential. This estimate does not show that density alone
+makes the centroid errors small.
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{lat} \emph{A shorter proof of the 16-dimensional lattice bound}.
+Companion lattice theorem in \code{followup/solo16/single/}.
+\bibitem{trunc} \emph{Truncated lattice cells in dimension sixteen},
+\code{truncated.pdf}, with the lattice and unrestricted inputs
+specified there.
+\bibitem{mid} \emph{Two steps to additive closure},
+\code{midpoint.pdf}.
+\end{thebibliography}
+\end{document}

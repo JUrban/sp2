@@ -7,8 +7,14 @@ from functools import lru_cache
 from pathlib import Path
 
 
+import sys
+
+assert sys.argv[1:] in ([], ["other"])
+other = bool(sys.argv[1:])
+
+
 def read():
-    f = Path(__file__).with_name("blocks.txt")
+    f = Path(__file__).with_name("other.txt" if other else "blocks.txt")
     lines = f.read_text().splitlines()
     assert len(lines) == 9
     blocks = []
@@ -31,6 +37,8 @@ def read():
 
 def P(d):
     x = 4 - Q(d, 2)
+    if other:
+        return x * (x - 1) * (x + 1) * (x + 2) ** 2 * (x + 4) ** 2 / 1105920
     return x**2 * (x - 1) * (x + 1) * (x + 2) * (x + 4) ** 2 / 576000
 
 
@@ -53,7 +61,8 @@ def constant_terms():
             if j != i:
                 R[j] = [a - b * R[j][i] for a, b in zip(R[j], R[i])]
     v = [s[-1] for s in R]
-    assert min(v) > 0 and v[0] == Q(1, 4320) and sum(v) == Q(4, 25) and P(4) == Q(3, 1000)
+    assert min(v) > 0 and v[0] == Q(1, 4320) and sum(v) == 1 - 280 * P(4)
+    assert P(4) == (Q(1, 320) if other else Q(3, 1000))
     return v
 
 
@@ -99,7 +108,7 @@ def diagonal(x):
         u
         - a(x) * F(x, x, Q(0))
         - (1 - x / 2) / (1 + x / 2)
-        - (3 * x + 84 * (1 - x) ** 3) * g(x) / 100
+        - (x * (Q(1, 50) if other else Q(3, 100)) + 280 * P(4) * (1 - x) ** 3) * g(x)
     ) * g(x)
 
 
@@ -111,7 +120,7 @@ def triple(x, y, z):
         def q(u):
             return ((1 - u) + (1 - u) ** 3) / 2
 
-        neg = Q(3, 1000) * q(x) * q(y) * (1 - z) ** 4
+        neg = P(Q(4)) * q(x) * q(y) * (1 - z) ** 4
         return a(x) * a(y) * (F(x, y, 4 + 2 * z) + e * (x + y + z - z * z)) - neg
 
     return -g(x) * g(y) * g(z) * (term(x, y, z) + term(z, x, y) + term(y, z, x))
@@ -121,7 +130,7 @@ def chord(x, y, z, i):
     lo = 6 + 2 * i
     hi = lo + 2 if i < 3 else 2 * ((4 + 2 * x) + (4 + 2 * y))
     d = lo + (hi - lo) * z
-    cost = P(d) * ((1 - x) * (1 - y)) ** 5
+    cost = P(d) * ((1 - x) * (1 - y)) ** (2 if i == 1 and other else 5)
     return g(x) * g(y) * (cost - Q(x + y, 10000000)) - F(x, y, d)
 
 

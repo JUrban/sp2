@@ -1,6 +1,7 @@
 """Rational check of the weighted comparison with 280 shared contacts. Use python-flint and NumPy."""
 
 from flint import fmpq as Q, fmpq_mpoly_ctx, fmpq_mat
+import sys
 from math import comb
 from pathlib import Path
 from itertools import combinations_with_replacement
@@ -8,6 +9,8 @@ from itertools import combinations_with_replacement
 ctx = fmpq_mpoly_ctx.get(("x", "y", "u"))
 x, y, u = ctx.gens()
 one = 1 + 0 * x
+assert sys.argv[1:] in ([], ["other"])
+other = sys.argv[1:] == ["other"]
 b = [
     Q(1, 4320),
     Q(103, 49500),
@@ -18,6 +21,19 @@ b = [
     Q(323, 9900),
     Q(323, 32175),
 ]
+
+
+if other:
+    b = [
+        Q(1, 4320),
+        Q(73, 35640),
+        Q(89, 10560),
+        Q(1193, 57024),
+        Q(289, 8640),
+        Q(4709, 137280),
+        Q(323, 15840),
+        Q(323, 61776),
+    ]
 
 
 def read(file):
@@ -46,6 +62,8 @@ def g(a):
 
 def price(d):
     t = 4 - d / 2
+    if other:
+        return (t + 4) ** 2 * (t + 2) ** 2 * t * (t * t - 1) / 1105920
     return (t + 4) ** 2 * t * t * (t * t - 1) * (t + 2) / 576000
 
 
@@ -62,21 +80,19 @@ def F(A, X, Y, d):
     )
 
 
-import sys
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "full"))
 from check import show
 
 if __name__ == "__main__":
     assert __debug__
-    A = read(Path(__file__).with_name("blocks.txt"))
+    A = read(Path(__file__).with_name("other.txt" if other else "blocks.txt"))
     zero = 0 * x
     assert F(A, zero, zero, u) == price(u)
     print("Eight positive matrices. Contact identity.")
     c = sum(a * q for a, q in zip(v(x), A[0][0])) / b[0]
     D = 2 * g(x) * c - (1 - x) * F(A, x, x, zero) - (1 - x / 2) * (1 + x / 2) ** 3
-    D -= Q(21, 25) * (1 - x) ** 3 * g(x) ** 2
-    show(D - Q(3, 100) * x * g(x) ** 2, "diagonal with bonus")
+    D -= (Q(7, 8) if other else Q(21, 25)) * (1 - x) ** 3 * g(x) ** 2
+    show(D - (Q(1, 50) if other else Q(3, 100)) * x * g(x) ** 2, "diagonal with bonus")
 
     def cy(i, j, k):
         return (
@@ -87,7 +103,7 @@ if __name__ == "__main__":
                 F(A, i, j, 4 + 2 * k)
                 - g(i)
                 * g(j)
-                * Q(3, 1000)
+                * (Q(1, 320) if other else Q(3, 1000))
                 * (1 - i + i * i / 2)
                 * (1 - j + j * j / 2)
                 * (1 - k) ** 4
@@ -98,7 +114,7 @@ if __name__ == "__main__":
     show(-cy(x, y, u) - cy(y, u, x) - cy(u, x, y), "triangle")
     for low, high in [(6, 8), (8, 10), (10, 12), (12, 16 + 4 * x + 4 * y)]:
         d = low + (high - low) * u
-        e = 5
+        e = 2 if other and low == 8 else 5
         target = g(x) * g(y) * price(d) * (1 - x) ** e * (1 - y) ** e
         show(
             target - F(A, x, y, d) - Q(1, 10000000) * (x + y) * g(x) * g(y),

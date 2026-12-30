@@ -76,3 +76,11 @@ verify_output second -IS values.py switch.json switch
 verify_output positive -I certify.py positive.json positive
 verify_output gain diagonal.py positive.json positive
 verify_output direct -IS values.py positive.json positive
+cd ../score
+verify_output direct -I direct.py
+verify_output interpolate -IS interpolate.py
+verify_output other -I direct.py other
+verify_output second -IS interpolate.py other
+verify_output rates -IS rates.py
+verify_output shares -IS shares.py
+verify_output other-shares -IS shares.py other

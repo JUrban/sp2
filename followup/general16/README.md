@@ -2,7 +2,7 @@
 
 **[Mean touching degree and shared neighbors](mean280/README.md)** · [Seven-page draft](mean280/mean280.pdf) · [Plan for December 30 to January 1](mean280/plan.md)
 
-[Mean contact degree below 513 without distance gaps](mean280/marked/README.md) · [Two cutoffs](mean280/link/bands.md)
+[Six-page draft](mean280/degrees.pdf) · [Mean contact degree below 513 without distance gaps](mean280/marked/README.md) · [Two cutoffs](mean280/link/bands.md)
 
 **[December 30 report on dimension sixteen](DAY2.pdf)** · [Results and reproduction](DAY2.md) · [What density forces on neighbors and triangles](response/README.md)
 

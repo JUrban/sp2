@@ -1,5 +1,7 @@
 # Cyclic tests on marked spherical neighborhoods
 
+[Six-page proof](../degrees.pdf) · [LaTeX](../degrees.tex) · [Full reproduction](../degrees.sh)
+
 [First verification](check.sh) · [Log](check.log) · [Common-neighbor cap](../link/bands.md) · [One-variable argument](../link/README.md)
 
 Consider a packing of unit balls in sixteen dimensions. At a single center

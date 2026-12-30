@@ -2,7 +2,7 @@
 
 [Seven-page paper](mean280.pdf) · [LaTeX](mean280.tex) · [Contact sphere](sphere.md) · [Mixed radii](mixed/README.md) · [Unrestricted contact sphere](link/README.md) · [Plan](plan.md)
 
-[No distance gaps](marked/README.md) · [Two cutoffs](link/bands.md) · [Density comparison](marked/density/README.md)
+[Six-page mean-degree draft](degrees.pdf) · [LaTeX](degrees.tex) · [Replay](degrees.sh) · [No distance gaps](marked/README.md) · [Two cutoffs](link/bands.md) · [Density comparison](marked/density/README.md)
 
 The [weighted mean](../response/README.md) counts shared neighbors
 per short edge. At Barnes–Wall it is 280. A bound by 280 on average

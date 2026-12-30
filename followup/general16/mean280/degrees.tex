@@ -1,0 +1,444 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Mean degrees in sixteen-dimensional contact graphs},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MEAN CONTACT DEGREE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\mean}[1]{\left\langle #1\right\rangle}
+\newcommand{\cyc}{\mathop{\sum}\limits_{\rm cyc}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\proj}{\mathcal P}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Mean degrees in sixteen-dimensional contact graphs}\\[6pt]
+{\sffamily\color{leaf}Spherical projections and a three-point bound with marked edges}
+\end{center}
+\noindent
+Fix a center in a packing of unit balls in $\R^{16}$. Take any nonempty
+subset of its neighbors through squared distance $4+\delta$. Join two
+of these neighbors when their squared distance is at most $4+\omega$.
+We bound the mean degree $k$ of this graph, with no gaps required in
+the distances. In particular $k<513$ for contacts. The result concerns averages and leaves the individual degrees open.
+
+\begin{theorem}\label{main}
+Let $X$ consist of $n>0$ unit vectors in $\R^{16}$ with distinct inner
+products at most $c=1-2/(4+\delta)$. Mark the pairs with product at least
+$a=1/2-\omega/8$. For each row with $n\le N$ the mean marked degree is
+strictly below the indicated $K$. Here $\omega=\delta$.
+\[
+\begin{array}{rrrrr}
+\toprule
+4+\delta&N&\text{Two projections}&\text{Cyclic test }K&\text{Barnes--Wall}\\
+\midrule
+4&6999&519.28&512.997&280\\
+4.002&7031&522.12&516.997&280\\
+4.01&7161&533.73&525.195&280\\
+\bottomrule
+\end{array}
+\]
+The two projections alone give the third column. With no input on $n$
+they give $k<525.85$ for contacts. For $n\le4320$ contacts they give
+$k<432.29$.
+\end{theorem}
+
+\paragraph{Application to packings.}
+Take unit directions from the center. For squared leg lengths $r,s$
+in $[4,4+\delta]$ and squared opposite side $d\ge4$ their product
+$(r+s-d)/(2\sqrt{rs})$ increases in each leg since $|r-s|<d$.
+Thus it is at most $c$, and it is at least $a$ if $d\le4+\omega$.
+Here and below $0\le\delta,\omega\le .04$. The marking may count
+extra edges. The three cardinality bounds $N$ are supplied by earlier
+certificates in this project (Section~\ref{replay}).
+
+Put $E_\delta=\{(p,q):0<|p-q|^2\le4+\delta\}$. In any finite packing,
+or per period with the first site in one cell, summing over centers gives
+\[
+  \#\{(p,q,r):(p,q),(p,r),(q,r)\in E_\delta\}\le K\,\#E_\delta .
+\]
+This bounds the mean number of common neighbors per ordered edge,
+strictly if there are edges. More generally, for nonnegative weights
+$w_q$ on the neighbors of $p$,
+\[
+ \sum_{\substack{q,r\text{ neighbors of }p\\(q,r)\in E_\delta}}
+          \min(w_q,w_r)\le K\sum_{q\text{ neighbor of }p}w_q.
+\]
+Integrate the induced graph bound on the sets $w_q\ge t$. None of these
+estimates controls a weighted mean over the full range of squared
+distances up to six. That is a separate problem for the density bound.
+
+\paragraph{The comparison value.}
+The last column uses the entire Barnes--Wall contact sphere. To see the
+count, take its usual description as an antipodal spherical 7-design
+on 4320 points with off-diagonal products $-1,0,\pm1/4,\pm1/2$.
+If a point has $a_1,a_2$ neighbors at products $1/2,1/4$, its second
+and fourth moments give
+\[
+ 2+a_1/2+a_2/8=4320/16,\qquad
+ 2+a_1/8+a_2/128=3\cdot4320/(16\cdot18).
+\]
+Thus $a_1=280$. The next squared distance is six. This calculation
+sets the scale and is independent of the proof of the upper bounds.
+\newpage
+\section{A bound on common neighbors in the spherical code}
+Let $Z_j^{(m)}$ denote the zonal polynomial on the unit sphere in
+$\R^m$, normalized to one at one. Thus $Z_0=1$, $Z_1=x$ and
+$(m-2+j)Z_{j+1}=(m-2+2j)xZ_j-jZ_{j-1}$. On any finite list of unit
+vectors the matrix of $Z_j$ of their products is positive semidefinite,
+by the addition theorem for spherical harmonics.
+
+For a pair of product $t$ in $X$, let $m$ count its common marked
+neighbors in $X$. Set
+\[
+ D=\frac{(c-a)^2}{2(1-c)},\quad
+ \theta_j=\frac{2a^2j}{1+(j-1)c}-1,\qquad
+ Y=\frac{2a^2}{c+D}-1,\quad L=\frac{2a^2}{1+t}.
+\]
+\begin{lemma}\label{cap}
+We have $m\le U(t)$ with the following choices on successive intervals.
+Use the stated pieces at boundaries. Put $s=(c+D-L)/(1-D-L)$ for $t\ge Y$.
+\[
+ U(t)=\begin{cases}
+ 0&t<\theta_1,\\
+ j&\theta_j\le t<\theta_{j+1},\quad 1\le j<15,\\
+ 15&\theta_{15}\le t<Y,\\
+ 14(1-s)(2+15s)/(1-14s^2)&Y\le t\le 1/3,\\
+ 28(1-s)(1+16s)/(1+2s-16s^2)&1/3<t\le c.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+At $t=-1$ there are no such neighbors. Otherwise each has coordinates
+$S_i\ge\sqrt L$ and $|T_i|\le\sqrt D$ on the unit bisector and normalized
+difference. Projecting their sum gives $m^2L\le m+m(m-1)c$, whence
+$m\ge j$ implies $t\ge\theta_j$. For $t<Y$ the components orthogonal
+to both axes have strictly negative mutual products, so they are affinely
+independent in dimension fourteen. Indeed, separating an affine
+dependence by sign would give two equal vectors with negative product.
+
+For $t\ge Y$ note that $c+D<(1-D)\sqrt{2a^2/(1+c)}$ from
+$.495\le a\le.5\le c\le.505$. If a component vanishes, then
+$S_i\ge\sqrt{1-D}$ and $m=1$. For a pair with nonnegative remaining
+product, the normalized product is bounded above by
+\[
+ \frac{c+D-S_iS_j}{\sqrt{1-D-S_i^2}\sqrt{1-D-S_j^2}}\le s .
+\]
+Indeed $S_i,S_j\le(c+D)/\sqrt L<1-D$. The derivative in $S_i$ has
+the sign of $(c+D)S_i-(1-D)S_j<0$. Negative products satisfy the same
+bound. Use the polynomials
+\[
+ (x-s)(x+b)^2,\quad b=\frac{1+s}{1+14s},
+ \qquad (x+1)(x-s)(x+b)^2,\quad b=\frac1{16s}
+\]
+for the last two pieces respectively. Each is nonpositive on $[-1,s]$,
+with nonnegative zonal coefficients in dimension fourteen. Indeed
+$0\le s\le.22$ on the first piece and $.2\le s\le.27$ on the second,
+by substitution. In the cubic the signs in degrees two and one are those
+of $2b-s$ and $b^2-2bs+3/16$. In the quartic the coefficients of
+$x^3,x^2$ are positive and $(3/16)(2b+1-s)>2bs=1/8$ suffices for
+degree one. In either case the constant zonal coefficient $f_0$ is
+positive with $f(1)/f_0$ equal to the displayed $U$. Sum over the
+$m^2$ pairs to get $m^2f_0\le mf(1)$.
+\end{proof}
+\newpage
+\section{Elementary bounds with a penalty for variation}
+Write $d_u$ for the degree at $u$ in any selection of the marked
+edges and $k=n^{-1}\sum_u d_u$. For these edges use the notation
+$t=u\cdot v$, $m=m_{uv}$ from Lemma~\ref{cap}. Write $\mean{\,\cdot\,}$
+for the sum over ordered distinct pairs $u,v$ divided by $n$.
+In particular $\mean{m}=n^{-1}\sum_u d_u(d_u-1)$ by counting paths.
+
+Project the selected neighbors of a vertex perpendicular to it and
+normalize. Products of the projected directions take the form
+\[
+ s'=\frac{t-yz}{\sqrt{(1-y^2)(1-z^2)}},\qquad
+ \frac{t-c^2}{1-c^2}\le s'\le\frac{t-a^2}{1-a^2}.
+\]
+Indeed $a\le y,z\le c$, and the derivative in $y$ has the sign of
+$ty-z<0$. Put $B=\sum_{j=1}^8 b_j Z_j^{(16)}$ and
+$C=\sum_{j=1}^5 c_j Z_j^{(15)}$. Given $h$, take nonnegative
+$b_j,c_j,A,\eta$ with $W=1+C(1)+(1-2h)A>0$. Suppose
+\begin{equation}\label{simple}
+ B(t)+m(A+C(s'))+W\ind_{t\ge a}<\eta
+\end{equation}
+on the displayed interval of $s'$ for $-1\le t\le c$, $0\le m\le U(t)$.
+We may use the actual $m$ different values of $s'$ in the $m$ summands
+by averaging. Summing the $C$ terms over each projected neighborhood
+first gives a lower bound of $-kC(1)$ after division by $n$, by restoring
+the diagonal. Similarly $\mean{B}\ge-B(1)$. Since $W>0$, summing
+\eqref{simple} and completing the square gives
+\begin{equation}\label{square}
+ k+\frac A n\sum_u(d_u-h)^2 < K+\eta(n-N),\qquad
+ K>B(1)+Ah^2+(N-1)\eta .
+\end{equation}
+Indeed the sum on the left of \eqref{simple}, divided by $n$, is at least
+\[
+  -B(1)+\frac A n\sum_u d_u(d_u-1)-kC(1)+kW
+   = k+\frac A n\sum_u(d_u-h)^2-B(1)-Ah^2 .
+\]
+The strict slack in $K$ covers $n=1$. The rows below for exact
+contacts hold for all $n$, even $n>N$.
+\[
+\begin{array}{rrrrr}
+\toprule
+ N& h& K&A&\eta\\ \midrule
+ 0&526&525.85&.00104374806&0\\
+ 6999&519&519.28&.00070716141&.02965697818\\
+ 6934&517&517.35&.00070916739&.02974110410\\
+ 4320&432&432.29&.00090727760&.03756115211\\
+ 1386&280&279.94&.00149294692&.07053107882\\
+\bottomrule
+\end{array}
+\]
+
+\paragraph{Certificate.} For example, the first row uses the following integers
+in units of $10^{-11}$, starting with $b_1,\ldots,b_8$ and ending with
+$c_1,\ldots,c_5$.
+\begin{Verbatim}[fontsize=\small]
+ 40589120832   281837689773  1052036261968  2732956836865
+5241365904940 6779100720955  5519027012621  2059123012768
+ 0  2003040420  2707679645  5234435682  15068619044
+\end{Verbatim}
+The five rows and 24 further choices for moving cutoffs are checked
+as follows. Test the endpoints $0,U(t)$ in $m$. Check the six Bernstein
+coefficients of the slack in $s'$ over the given interval, using degree
+five. After clearing positive denominators these are univariate tests
+in $t$ of degree at most ten. Check positivity on each piece by rational
+Bernstein subdivision. At a degenerate interval evaluate directly.
+Both limits are checked at each jump of the formulas.
+\newpage
+\section{A three-point test with an indicator in each block}
+We return to the full spherical marking $e(t)=\ind_{t\ge a}$. Let $B$
+be any nonnegative combination of the $Z_j^{(16)}$ of positive degree.
+Choose $\eta\ge0$, a function $R(t)\ge0$, and real positive semidefinite
+matrices
+\[
+ \begin{pmatrix}g&v^\top\\v&G_0\end{pmatrix},\qquad G_1,\ldots,G_d.
+\]
+Use the first-kind Chebyshev polynomials $T_i$ to define columns
+\[
+ b_j(t)=(6e(t),T_0((4t+1)/3),\ldots,T_{d-j}((4t+1)/3))^\top .
+\]
+For $H=(1-y^2)(1-z^2)$ put
+\[
+ F(x;y,z)=\sum_{j=0}^d b_j(y)^\top G_j b_j(z)
+          H^{j/2} Z_j^{(15)}\left(\frac{x-yz}{\sqrt H}\right).
+\]
+Use polynomial continuation at $H=0$, keeping the flags fixed. Finally put
+\[
+ D_0(t)=e(t)+B(t)-\eta+F(1;t,t)-2v^\top b_0(t)+U(t)R(t).
+\]
+\begin{prop}\label{cyclic}
+Let $N\ge3$. Suppose $D_0\le0$ on $[-1,c]$, and
+\begin{equation}\label{triple}
+ \cyc\big[D_0(x)+(N-2)\big(F(x;y,z)-R(x)e(y)e(z)\big)\big]\le0
+\end{equation}
+whenever $x,y,z\in[-1,c]$ with
+$\Gamma=1-x^2-y^2-z^2+2xyz\ge0$. Then for $1\le n\le N$,
+\[
+ k\le g+B(1)+(n-1)\eta.
+\]
+\end{prop}
+\begin{proof}
+For $n\ge3$ interpolate with the sum of the three $D_0$ inequalities to
+replace $N$ by $n$. Sum over ordered triples of distinct sites $u,w,p$
+with $x=u\cdot w$, $y=u\cdot p$, $z=w\cdot p$. Divide by $3(n-2)$.
+This gives
+\[
+ \sum_{u\ne w}D_0(x)+
+ \sum_{u,w,p\ \mathrm{distinct}}\big(F(x;y,z)-R(x)e(y)e(z)\big)\le0 .
+\]
+For $n=2$ this follows from $D_0$ alone. The total price per pair is
+$(U(x)-m_{uw})R(x)\ge0$ by Lemma~\ref{cap}, so drop these terms.
+
+Fix $p$. The sum of $F$ now includes the diagonal $u=w\ne p$.
+For $j>0$, project perpendicular to $p$, normalize, and multiply the
+features $b_j(y)$ by $(1-y^2)^{j/2}$. The addition theorem and the Gram
+factorization of $G_j$ give a nonnegative sum. A point $-p$ has zero
+features here. For $j=0$ the sum plus its linear terms and a single
+copy of $g$ is the quadratic form of the first block evaluated at
+$(-1,\sum_{u\ne p} b_0(u\cdot p))$. Thus these contributions are at
+least $-ng$ in total. Restoring the diagonal in $B$ gives a lower
+bound $-nB(1)$ for its sum. What remains is $nk-n(n-1)\eta$,
+as desired. For $n=1$ the result holds directly.
+\end{proof}
+\newpage
+\section{Witnesses and exact computation}
+The three files in \texttt{marked/} listed below give the witnesses for
+Proposition~\ref{cyclic}. The left numerical column bounds
+$g+B(1)+(N-1)\eta$ strictly from above. The other columns give the
+numbers of boxes visited in two successful checks of \eqref{triple},
+summed over the four cases of zero through three marked sides.
+\[
+\begin{array}{lrrr}
+ \toprule
+ \text{File}&\text{Upper bound}&\text{Degree 13}&\text{Degree 26}\\
+ \midrule
+ \texttt{0.json}&512.99607&109742&109525\\
+ \texttt{2.json}&516.99604&126881&127073\\
+ \texttt{10.json}&525.19401&179509&178899\\
+ \bottomrule
+\end{array}
+\]
+Use units of $10^{-14}$ except for the metadata $N$ and the leg and
+side widths in thousandths. Each matrix is stored as a factor $L$,
+meaning $LL^\top$ after rescaling, with the first factor including $g,v$.
+Here $d=13$ and $B$ has twelve coefficients starting in degree one.
+
+On $[a,c]$ use the price \texttt{marked}. Elsewhere use linear
+interpolation of \texttt{knots} on the sorted union of the following
+abscissas, taking zero to the left of the first knot,
+\[
+ \begin{gathered}
+ \theta_1+(\tfrac14-\theta_1)i/17\quad(0\le i\le17),\qquad
+ \theta_1,\ldots,\theta_6,\quad\theta_{11},\ldots,\theta_{15},Y,\\
+ -.04,\ .135,\ .18,\ .196,\ .24,\ .31,\ .39,\ .45,\ a .
+ \end{gathered}
+\]
+The checks include both closures at $a$ with their respective flags.
+All price entries, the $B$ coefficients and $\eta$ are nonnegative.
+The rational inequalities $D_0\le0$ are checked on each piece after
+clearing the positive denominators.
+
+\paragraph{Proof of the continuous sign.}
+With the flags fixed, assign each coordinate its full interval
+$[-1,a]$ or $[a,c]$. This includes the case of a one-point interval.
+The trivariate part $(N-2)\sum_{\rm cyc}F$ has degree at most thirteen
+in each variable since the projected harmonic has degree at most $j$
+in each of $x,y,z$. For each edge $x$ add the polynomial $D_0(x)-U(x)R(x)$
+of degree at most 26, and the piecewise rational price
+\[
+  (U(x)-(N-2)e(y)e(z))R(x)=P(x)/Q(x),\qquad
+  \deg P\le3,\quad\deg Q\le2,\quad Q>0.
+\]
+Use the Bernstein basis $\binom di t^i(1-t)^{d-i}$ after mapping each
+interval to $[0,1]$. At every node of a dyadic subdivision, an affine
+upper bound $A(x)$ for the price is certified by checking that the four
+cubic Bernstein coefficients of $AQ-P$ on each intersecting piece are
+nonnegative. On a point piece check its value. This avoids separate
+three-dimensional subdivisions for every combination of price knots.
+
+The remaining test is polynomial. Each tensor of Bernstein coefficients
+is rounded upwards in units of $2^{-44}$. Nonpositive ordinates suffice.
+On failure subdivide, or use the Gram constraint as described next.
+\newpage
+\paragraph{Boundary and degree.}
+We may discard boxes excluding the ordering within each set of equally
+marked coordinates. For the Gram constraint the programs compute upper
+polynomials $\widehat\Gamma$ for $\Gamma$ and can discard boxes with
+strictly negative upper bound. On a remaining box we may add
+$\lambda\widehat\Gamma$ to the test for any $\lambda\ge0$. Each
+negative Gram ordinate with positive test ordinate gives a lower
+bound on $\lambda$, while each positive Gram ordinate gives an upper
+bound. Integer comparisons check simultaneous feasibility, including
+the tests where the Gram ordinate vanishes. This step matters near
+planar triples. In the numerical search a trial with objective below
+513 failed there.
+
+The first check stays at degree $d=13$ for the trivariate part. For
+each polynomial edge with degree-$2d$ ordinates $z_i$ on a box, use
+degree-$d$ upper ordinates
+\[
+  z_{2i}+\frac{C i(d-i)}{d-1},\qquad
+  C=\max\{0,\max_{0<j<2d}(2z_j-z_{j-1}-z_{j+1})\}.
+\]
+Indeed $z_j+Cj^2/2$ is convex as a sequence. Apply midpoint convexity
+at $2X,2Y$ for independent $\mathrm{Bin}(d,t)$ variables $X,Y$ and
+average. The error allowance $C\,\mathbb E[(X-Y)^2]/2=Cd t(1-t)$
+has exactly the stated correction ordinates.
+
+The audit reconstructs the tensors independently from the factors by
+explicit integer expansion. It checks the proposed affine upper bounds
+from the first run by endpoint values and derivatives on each piece.
+Then it uses degree 26 throughout and tangent bounds on the negative
+squares in $\Gamma$. Both subdivisions complete, proving the sign on
+the entire domain. This proves Theorem~\ref{main}. More details on
+rounding, intermediate sizes and the two checks are in
+\texttt{marked/verification.md}.
+
+\section{Reproduction}\label{replay}
+Work in \texttt{followup/general16/mean280} on the research branch.
+The first four commands check \eqref{simple} from \texttt{rates.json}
+and \texttt{bands.json} in two ways. The last two check the three
+cyclic certificates. Use Python with python-flint and a C++20 compiler
+with OpenMP and signed 128-bit integers. Numerical solvers are optional.
+\begin{Verbatim}[fontsize=\small]
+(cd link && python -IB verify_rate.py)
+(cd link && python -ISB second.py)
+(cd link && python -IB verify_bands.py)
+(cd link && python -ISB redo_bands.py)
+SANITIZE=1 bash marked/check.sh 5
+SANITIZE=1 bash marked/audit.sh 5
+\end{Verbatim}
+The earlier size certificates have their own proofs and checks in
+the sibling tree \texttt{angular}. For the contact case run
+\texttt{bash cover.sh 6999 8} from \texttt{angular/record}. From
+\texttt{angular/soft/shell} run \texttt{bash verify.sh 2 8} and
+\texttt{bash verify.sh 10 8} for the other two rows. All the
+spherical statements with $n\le N$ as hypothesis can be verified
+without those certificates.
+
+The two checkers are internal cross-checks of the same proof.
+The results are research drafts for review. In particular we do
+not establish that 280 is the maximum mean contact degree.
+\end{document}

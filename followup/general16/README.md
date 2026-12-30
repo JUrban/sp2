@@ -10,6 +10,8 @@ The [unrestricted density bound](flat/README.md) is **0.022428351631302**. The t
 
 **[Inverted caps](angular/soft/caps/README.md)**. The sharp upper density also holds for squared distances in $[4,8]$, $[10,12]$, $[14,18]$, $[20,22]$, $[24,26]$, etc., when each neighbor below six has at most four partners at fourteen or more among those neighbors. A weighted version and an inequality for all packings are in the same paper.
 
+**[A dispersion inequality](angular/spread/README.md)**. Any 87 points in dimension sixteen have a squared distance outside $[4,4.1]\cup[6.4,6.5]$. An integral determinant and a count of dependent sets give lower bounds on the sum of errors for general arithmetic progressions.
+
 **[Enlarging the contact sphere](angular/soft/shell/README.md)**. The entire neighborhood through squared distances 4.002, 4.01 and 4.04 has at most 7031, 7161 and 7670 sites respectively, excluding the center. For sites all at one of these distances the contact score at coefficient 5320 is below 6999. With [arbitrary mixtures of radii](angular/soft/grouped/README.md) the positive part of this score sums to less than 7220 through 4.019 and less than 7244 through 4.024.
 
 **[Locally varying lattices](forces/heat/README.md)** · **[Truncated Voronoi volume](forces/heat/truncated.pdf)** · **[Two-step paths](forces/heat/midpoint.pdf)**. The sharp upper density holds if at each site the vectors of squared length below 15.7 fit closely in some packing lattice, which can vary by site. Any number of vacancies are allowed. An alternative test uses the mean position of common neighbors in the graph of range four. Exact midpoint balance forces additive components in all dimensions.

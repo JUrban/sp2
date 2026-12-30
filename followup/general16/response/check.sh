@@ -9,6 +9,7 @@ export LC_ALL=C
 v=$(mktemp -d)
 trap 'rm -rf "$v"' EXIT
 sha256sum -c SHA256SUMS
+python -IB star.py | diff -u star.log -
 python -IB verify.py | diff -u verify.log -
 echo 'Polynomial expansion passed'
 export D16_CHECK="$v"

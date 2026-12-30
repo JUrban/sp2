@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 03:15 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 04:06 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
+
+**What can we charge to a failure?** [The finite test](defect/cardinal/mean/spokes/drift/README.md) already tolerates fixed errors and treats finite patches of the complete patterns. [The directed test](towers/tetra/up/README.md) needs much less marking but the unmarked part can be an arbitrary second code, even very sparse, on a translate of the integer grid. Aim for a simple quantity to be bounded on arbitrary clusters. Explore splitting low-frequency variance from the cost of the missing patterns. Look especially at Gaussian row sums for which there are [sharp comparisons](defect/cardinal/mean/cubes/README.md) in all scales on the two grids.
 
 **Can local parity be replaced by geometry?** The [disk inequality](towers/arcs/README.md) achieves sharpness with two free coordinates at unit grid spacing. It comes from an integral count of unused angular slots for each bit. Can a similar calculation use locally identified directions instead of predetermined binary labels? [Transverse movements](towers/arcs/sheets.pdf) and the [weighted count of contacts with three free coordinates](towers/tetra/README.md) now work. Can one combine that count with the [Fourier bound](towers/hybrid/README.md) to prove exact sharpness for three? At an arbitrary center, does high positive weight force enough nearly signed blocks to apply the [determination theorem](towers/tetra/corners/README.md)? What would allow reconstructing a frame without a projected grid?
 

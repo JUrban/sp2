@@ -46,5 +46,5 @@ def check(path):
 
 if __name__ == "__main__":
     assert __debug__
-    for f in sys.argv[1:] or ["plane.txt"]:
+    for f in sys.argv[1:] or sorted(Path(".").glob("d?.txt")) + ["plane.txt"]:
         check(f)

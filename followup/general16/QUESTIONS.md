@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 22:33 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 23:13 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Can the 6999 approach handle a taper?** [Increasing weights under projection](mean280/taper/chain/boost.md) pays for products above $1/2$ using the weight lost on the diagonal. Test it first with the three basic directions in the kissing bound. The aim is to bound the whole weighted count through $4+h$, ideally at $h=1/3$. Measure the actual transfer to density before doing a large exact verification. This still leaves the range from $13/3$ to six and the true kissing problem.
+**The 6999 approach does handle a taper.** [The three certificates](mean280/taper/total/README.md) span widths 1/8 to 1/5. Finish transferring these to density. Examine the optimized distribution left after imposing all three. Check the [sharp directional theorem](mean280/taper/rank.md) for a quantitative rank cost on larger caps and test its effect on that distribution. The target remains a weighted degree or weighted count over the full range through six, coupled across sites.
 
 **Can angular improvements survive the radial range?** [Mean degree below 512.997](mean280/marked/README.md) through exact contact is now proved. Through 4.002 we are below 516.997. Both are below the 517.4 transfer target for a different statistic. [Even the induced subgraph version](mean280/marked/density/README.md) has negligible effect on density after reoptimization. Look for an estimate allowing a wide radial taper. In parallel, test whether an immediate gap above contact forces the conjectured sharp value on the common sphere.
 

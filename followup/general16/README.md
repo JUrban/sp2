@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Three weighted kissing bounds](mean280/taper/total/README.md)** for any packing site, including a taper through squared distance 4.2 with total below 7070.
+
 **[Mean touching degree and shared neighbors](mean280/README.md)** · [Seven-page draft](mean280/mean280.pdf) · [Plan for December 30 to January 1](mean280/plan.md)
 
 [Six-page draft](mean280/degrees.pdf) · [Mean contact degree below 513 without distance gaps](mean280/marked/README.md) · [Two cutoffs](mean280/link/bands.md)

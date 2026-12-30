@@ -1,5 +1,7 @@
 # Touching pairs and the mean of shared neighbors
 
+**[Three weighted kissing bounds](taper/total/README.md)** for any packing site, including a taper through squared distance 4.2 with total below 7070.
+
 [Seven-page paper](mean280.pdf) · [LaTeX](mean280.tex) · [Contact sphere](sphere.md) · [Mixed radii](mixed/README.md) · [Unrestricted contact sphere](link/README.md) · [Plan](plan.md)
 [Sharp directional bound in every dimension from eight](taper/direction.pdf) · [Proof and equality cases](taper/rank.md)
 

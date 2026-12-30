@@ -1,0 +1,715 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Fourier interpolation from unequal shell data in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}UNEQUAL SHELL DATA}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Sch}{\mathcal S_{\rm rad}(\R^{16})}
+\newcommand{\ssq}{|\xi|^2}
+\newcommand{\GG}{\Gamma}
+\newcommand{\fq}{\mathcal Q}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\pr}{\mathcal R}
+\newcommand{\piv}{\pi i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mat}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\app}{\asymp}
+\newcommand{\sem}[1]{\lVert #1\rVert_{\rho}}
+\newcommand{\poly}{\mathcal P}
+\newcommand{\jm}{j_\gamma}
+\newcommand{\one}{\mathbf 1}
+
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Fourier interpolation from unequal shell data}\\[4pt]
+{\large\color{ink} Simple physical samples and double Fourier samples in dimension sixteen}\\[7pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+\begin{abstract}
+A radial Schwartz function on $\R^{16}$ can be prescribed arbitrarily
+by its values at the radii $\sqrt{2n}$ starting at $n=1$, and the
+values and first derivatives of its Fourier transform at $\sqrt n$
+starting at $n=2$. The three sequences need only be rapidly
+decreasing. We prove uniqueness, existence and convergence in
+Schwartz space. The geometry is that of Barnes--Wall and its
+reciprocal lattice, with one additional physical sample. Omitting
+that sample gives exactly one degree of freedom. In particular
+the sign changes of the resulting homogeneous solution cannot
+be removed while keeping the shell zeros. The proof continues
+a modular Gaussian formula across rational semicircles.
+\end{abstract}
+
+\section{Main theorem}
+
+Use the Fourier convention $e^{-2\pi i x\cdot\xi}$. For a radial
+function use the radius as argument. Write
+\[
+          f^{[1]}(\sqrt s)=\frac{d}{ds} f(\sqrt s)
+                                   \qquad(s>0).
+\]
+Let $\mathfrak s_m$ be the space of complex sequences $(a_n)_{n\ge m}$
+with $\sup n^k |a_n|<\infty$ for every nonnegative integer $k$.
+
+\begin{theorem}\label{main}
+The map
+\begin{align}
+  \Sch&\longrightarrow
+     \mathfrak s_1\times\mathfrak s_2\times\mathfrak s_2,\notag\\
+ f&\longmapsto
+  \left((f(\sqrt{2n}))_{n\ge1},\
+      (\widehat f(\sqrt n))_{n\ge2},\
+      (\widehat f^{[1]}(\sqrt n))_{n\ge2}\right)
+                    \label{samples}
+\end{align}
+is a topological isomorphism. Its inverse is given by real radial
+Schwartz functions $A_n,B_n,C_n$ with at most polynomial growth
+in $n$ in every Schwartz seminorm. Thus
+\begin{equation}\label{inter}
+ f=\sum_{n\ge1} f(\sqrt{2n})A_n+
+ \sum_{n\ge2}\left(\widehat f(\sqrt n)B_n+
+                  \widehat f^{[1]}(\sqrt n)C_n\right)
+\end{equation}
+with absolute convergence in every seminorm.
+\end{theorem}
+
+The use of the derivative in squared radius only changes a
+polynomial factor relative to the ordinary radial derivative.
+The physical and Fourier sets have different spacings and
+multiplicities. For comparison, Cohn, Kumar, Miller, Radchenko
+and Viazovska \cite{ckmrv} use values and first derivatives on
+both sides at $\sqrt{2n}$ in dimensions eight and twenty-four.
+Radchenko and Viazovska \cite{rv} and Stoller \cite{stoller}
+use equal spacings on the two sides in their respective settings.
+
+\begin{cor}\label{unique}
+The space of $f\in\Sch$ satisfying
+\[
+     f(\sqrt{2n})=\widehat f(\sqrt n)
+            =\widehat f^{[1]}(\sqrt n)=0
+                                      \qquad(n\ge2)
+\]
+is the line through the original modular function of \cite{mod}.
+If also $f(0)=1$, then $\widehat f(0)=16$,
+$f(\sqrt2)=1/32$, and for $s>2$
+\[
+           \operatorname{sign} f(\sqrt s)
+                          =\operatorname{sign}(-\sin(\pi s/2)).
+\]
+In particular a continuous change of the radial Schwartz auxiliary
+function that keeps these zeros and normalization is impossible.
+\end{cor}
+\begin{proof}
+Theorem~\ref{main} leaves only $f(\sqrt2)$ free. The normalized
+function constructed in \cite[Section 2]{mod} has all these
+properties. Equivalently use the normalized narrow limit of
+\cite{pole}, with the Fourier-side limit in Section 9 there.
+\end{proof}
+For packings of minimum distance two the positive shells of
+Barnes--Wall and of its reciprocal have the squared lengths
+$2n$ and $n$, respectively, for $n\ge2$. The corollary
+concerns exact vanishing. It says nothing about feasibility of
+nonlinear packing tests or methods that change the sample
+conditions. The interpolation theorem is independent of any
+density conjecture.
+
+\section{The Gaussian generating function}
+
+We recall the analytic input from \cite{pole} and specify the
+continuation needed here. Let $\HH$ be the upper half-plane and
+put
+\[
+   E_z(\xi)=e^{\pi i z|\xi|^2},\qquad
+                  W_z(x)=z^{-8}e^{-\pi i |x|^2/z}.
+\]
+Thus $\widehat W_z=E_z$. The object to construct is a
+Schwartz-valued holomorphic function $z\mapsto F_z$ on $\HH$.
+For $z=it$ this is the function denoted by $F_t$ in \cite{pole}.
+Use the abbreviation
+\[
+             T(z)=2+|z|+(\Im z)^{-1}.
+\]
+Polynomial bounds in $T(z)$ will always allow the constants and
+powers to depend on a fixed Schwartz seminorm.
+
+Use the fourth powers $a,b,c$ of $\theta_2,\theta_3,\theta_4$ at
+nome $q=e^{\pi i z}$ and the following functions on $\HH$,
+\begin{align}
+ h&=c^2/(ab),\qquad \ell=\log(a/b),\qquad
+                 D=abc^2/(4\pi),\notag\\
+ J&=c/(a^2b^2),\qquad B=-2-(a+b)\ell/c,\qquad
+                 \psi=J B/h . \label{defs}
+\end{align}
+Here $B$ without subscript denotes the scalar function, and
+$\ell$ is real on the imaginary axis. Write $H=h(z)$.
+For a second upper-half-plane variable $w$ use
+\begin{equation}\label{seed}
+      \Psi_z(w)=D(z) J(w)
+                   \frac{B(w)-B(z)}{h(w)-h(z)}.
+\end{equation}
+For $z$ purely imaginary, the pole at $w=z$ is removable.
+In fact $h(iy)$ increases from zero to infinity and
+\begin{equation}\label{real}
+    B(iy)=h(iy)M(h(iy)),\qquad
+         M(u)=2\int_0^1\frac{x^2}{4+(1-x^2)u}\,dx .
+\end{equation}
+This follows by putting $v=c/(a+b)$ and
+$\ell=-2\operatorname{atanh}v$ on this axis.
+At $z=it$ define the Fourier side by
+\begin{equation}\label{vertical}
+    \widehat F_z(\xi)=4\sin^2(\pi s)\int_0^\infty
+                      \Psi_z(iy)e^{-\pi s y}\,dy,\quad s=|\xi|^2>1,
+\end{equation}
+with continuation to $0\le s\le1$ as described below. By
+\cite[Theorem 1 and Sections 3--6]{pole} it is Schwartz and
+satisfies
+\begin{align}
+  F_z(\sqrt{2n})&=W_z(\sqrt{2n})\quad(n\ge1),\notag\\
+  \widehat F_z(\sqrt n)&=\widehat F_z^{[1]}(\sqrt n)=0
+                                             \quad(n\ge2). \label{split}
+\end{align}
+We also use the finite-contour identity from the same proof at
+large $t$,
+\begin{align}
+ \widehat F_z-E_z
+   =i\left(\int_2^i\Psi_z(w-2)E_w\,dw
+          +\int_{-2}^i\Psi_z(w+2)E_w\,dw
+          -2\int_0^i\Psi_z(w)E_w\,dw\right).\label{finite}
+\end{align}
+All three paths go straight to height one and then horizontally.
+In particular the shifted arguments of the seeds approach zero
+vertically at the lower endpoints.
+
+\begin{prop}\label{continuation}
+The function \eqref{vertical} for purely imaginary $z$ continues
+to a Schwartz-valued holomorphic function throughout $\HH$.
+Every Schwartz seminorm is polynomially bounded in $T(z)$.
+\end{prop}
+This is the main analytic step. Sections 3--5 prove it. We
+interpret holomorphy in the sense of locally convergent power
+series in Schwartz space. The integral formulas below with
+locally uniform bounds in each seminorm have this property by
+the ordinary Cauchy formula and completeness.
+
+\section{Poles and continuation}
+
+Let $\GG$ be the image in $\operatorname{PSL}_2(\Z)$ of the
+integral matrices of determinant one with even upper-right entry.
+For $\gamma=\mat{a_\gamma&b_\gamma\\c_\gamma&d_\gamma}\in\GG$
+put $\jm(z)=c_\gamma z+d_\gamma$. The sign of a representative
+will not matter. The generators are $U z=z+2$ and $V z=z/(1-z)$.
+Indeed for the first column $(a_\gamma,c_\gamma)^T$ apply a
+power of $V$ on the left to reduce $|c_\gamma|$ to at most
+$|a_\gamma|/2$, then, if $c_\gamma\ne0$, a power of $U$ to
+reduce $|a_\gamma|$ to at most $|c_\gamma|$. As $a_\gamma$ is
+odd this terminates with $c_\gamma=0$, leaving a translation.
+
+\begin{lemma}\label{group}
+The function $h$ is invariant under $\GG$ and separates its orbits.
+For $z\in\HH$, $h(z)>0$ real holds exactly when $\gamma z$ is
+purely imaginary for some $\gamma\in\GG$. This element is then
+unique. There are signs $\sigma_\gamma$ and integers $n_\gamma$
+with
+\begin{align}
+ \ell(\gamma z)&=\sigma_\gamma\ell(z)+2\pi i n_\gamma,\qquad
+ J(\gamma z)=\sigma_\gamma \jm(z)^{-6}J(z). \label{transform}
+\end{align}
+At $w=\gamma z$ with $h(z)>0$ the residue of \eqref{seed} is
+\begin{equation}\label{res}
+           \frac{n_\gamma}{2\pi}\jm(z)^{-8}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the theta formulas in \cite[Section 3]{pole}. Under $U$,
+$a,b,c$ are unchanged and $\ell$ gains $2\pi i$. Under $V$
+the triple becomes $(1-z)^2(b,a,-c)$ and $\ell$ changes sign.
+This proves invariance and \eqref{transform}. It gives
+\[
+  \frac{a+b}{c}(\gamma z)=\sigma_\gamma\frac{a+b}{c}(z),
+       \qquad h'(z)=-\pi i(a+b)h.
+\]
+There are two cusps of $\GG$. Indeed it has index three by
+reduction modulo two. The cusps $\infty,0$ are inequivalent
+since $a_\gamma$ is odd, and have widths two and one respectively.
+These exhaust the three cosets, since the width is the number of
+cosets in the orbit under right translation by one of a matrix
+taking infinity to the cusp. At infinity $h=1/(16q)+O(1)$,
+a simple pole. At zero $h(-1/z)=a(z)^2/(b(z)c(z))$ has a simple
+zero in $q^2$. There are no interior poles. Thus on the compact
+modular curve the meromorphic function $h$ has degree one,
+giving the orbit assertion. Here one only uses the usual compact
+quotient obtained by adding the cusps to a finite union of
+modular fundamental domains and the equality of zero and pole
+counts for $h-h_0$. At an elliptic point invariance gives a
+holomorphic function of the quotient coordinate.
+
+On the positive imaginary axis the derivative formula gives strict
+increase in height with no critical points. Together with the two
+cusp limits this gives existence and uniqueness as stated.
+A nontrivial stabilizer there would force zero derivative.
+Finally
+\[
+ B(\gamma z)-B(z)
+        =-2\pi i n_\gamma\sigma_\gamma\frac{a+b}{c}(z),
+      \qquad h'(\gamma z)=\jm(z)^2 h'(z).
+\]
+Insert in \eqref{seed} and use $D J/(hc)=1/(4\pi)$ to obtain
+\eqref{res}.
+\end{proof}
+Away from the arcs $\Re(\gamma z)=0$ let $\pr_z$ be the
+right side of \eqref{vertical}, still using the straight
+imaginary axis. To continue in $s$, set $l=\pi y-\log16$ and
+\begin{equation}\label{polar}
+ P_z(y)=\frac{D(z)e^{\pi y}}{16}(l-2-B(z))
+         +D(z)\big(2l+1/2+H(l-2-B(z))\big).
+\end{equation}
+Subtract this on $y\ge1$ and restore the two elementary Laplace
+integrals from one to infinity by analytic continuation.
+These integrals have poles of order at most two at zero and one,
+removed by $\sin^2(\pi s)$. After that multiplication they are
+Schwartz functions in $\xi$, since integration starts at one.
+The subtracted part of the integrand, meaning the difference
+$\Psi_z(iy)-P_z(y)$, is $O_z((1+y)e^{-\pi y})$ at infinity
+by the theta expansions in \cite[Section 4]{pole} or the
+estimates in Section 4 below. At zero $\Psi_z(iy)$ decays
+exponentially in $1/y$. Thus $\pr_z$ is holomorphic off the arcs.
+
+For $z$ off all arcs put, with the identity element omitted,
+\begin{align}
+  e_\gamma(z)&=\one_{\{\Re(\gamma z)>0\}}
+                            -\one_{\{\Re(\gamma i)>0\}},\notag\\
+  \mathcal G_z&=\pr_z+
+       4\sin^2(\pi\ssq)\!
+       \sum_{\gamma\ne1} e_\gamma(z)n_\gamma
+                           \jm(z)^{-8} E_{\gamma z} . \label{correct}
+\end{align}
+Here the sine square multiplies functions of $\xi$.
+
+\begin{lemma}\label{arcs}
+The sum in \eqref{correct} is locally finite, and polynomially
+bounded in $T(z)$ in every Schwartz seminorm. The expression
+$\mathcal G_z$ continues holomorphically across every arc and
+agrees with \eqref{vertical} on the imaginary axis.
+\end{lemma}
+\begin{proof}
+The arcs are disjoint by Lemma~\ref{group}. Those separating
+$z$ from $i$ meet the segment joining these points, where
+$|\Re w|\le T(z)$ and $\Im w\ge 1/T(z)$. If $c_\gamma=0$
+the arc is a vertical line and the translation is bounded
+by $T(z)$. Otherwise the arc is a semicircle on the real axis
+with endpoints $-b_\gamma/a_\gamma,-d_\gamma/c_\gamma$.
+Its diameter is $1/|a_\gamma c_\gamma|$, at most one.
+Consequently $|a_\gamma c_\gamma|\le T(z)$ and the endpoints
+are bounded by $T(z)+1$. This gives a polynomial bound on all
+entries and on the number of terms. The same argument applies
+to arcs meeting any fixed compact set.
+
+Both $T(\gamma z)$ and $|\jm(z)|^{-1}$ are then polynomially
+bounded by the imaginary-part formula and the entry bounds.
+Also $|\ell(w)|$ is polynomially bounded in $T(w)$. For instance
+integrate $\ell'(w)=\pi i c(w)$ from $i$, using
+$|c(w)|\le C(1+(\Im w)^{-2})$ from the theta series.
+Hence $n_\gamma$ has polynomial size by \eqref{transform}.
+The seminorms of $E_{\gamma z}$ have such bounds, since
+$\Im(\gamma z)$ is bounded below by an inverse polynomial.
+Multiplication by the fixed sine square preserves the conclusion.
+
+At a crossing deform the upward contour in \eqref{vertical}
+locally to keep the pole on its original side. Only one arc
+occurs and the simple pole position is $w=\gamma z$ near the
+crossing. The argument can be made on any compact height
+interval bracketing the crossing, moving the starting point for
+the subtractions higher if necessary. Crossing from right to
+left in $\gamma z$, the continued contour detours to the left of
+the pole. Up along this contour and down along the straight one
+gives clockwise orientation. Including the differential $dw/i$
+and \eqref{res}, the correction before the sine factor is
+$-n_\gamma\jm(z)^{-8}E_{\gamma z}$. This is precisely the
+change in \eqref{correct}. The reverse crossing is identical with
+the opposite sign. On the imaginary axis the identity element has
+zero residue and all other $e_\gamma$ vanish, giving
+\eqref{vertical}. This proves the lemma.
+\end{proof}
+\section{Bounds for the straight-contour expression}
+
+We now prove polynomial growth of $\pr_z$ uniformly up to the
+arcs from either side. Use $r=|H|$, $x=h(iy)$,
+$u=\log(x/r)$, and abbreviate $D=D(z)$, $B=B(z)$, $T=T(z)$.
+Write $X\lesssim Y$ if $|X|\le C T^N Y$ for some fixed constants
+that may depend on the target seminorm. We will use the estimates
+\begin{align}
+ |D|&\lesssim\min(r,1/r),&
+ |D B|&\lesssim\min(\sqrt r,1/r),&
+ |\log r|&\lesssim1 . \label{coeff}
+\end{align}
+Indeed $D/H=a^2b^2/(4\pi)$ and $DH=c^4/(4\pi)$ are bounded
+polynomially by the theta series, and
+$((a+b)/c)^2=1+4/H$ gives the second bound by the bound on
+$\ell$. The last follows by integrating $h'/h$ from $i$.
+
+For a radial function of $s=\ssq$ it suffices to bound
+$\sup_{s\ge0}(1+s)^m|\partial_s^k\,\cdot\,|$ for each fixed $m,k$.
+The corresponding seminorms of the restored elementary integrals
+are polynomially bounded by \eqref{coeff}. In the remaining
+integrals it suffices, away from the pole, to integrate the
+absolute values of the seed remainders against
+$(1+y+y^{-1})^M$ for arbitrarily large fixed $M$, by the
+seminorms of the Gaussian $e^{-\pi s y}$. The near-pole
+interval will instead use one cancellation.
+
+\begin{lemma}\label{far}
+On $|u|\ge1$, the subtracted seed
+$\Psi_z(iy)-\one_{\{y\ge1\}} P_z(y)$ has polynomially bounded
+integrals with these weights.
+\end{lemma}
+\begin{proof}
+On this range $|x-H|\ge c_0(x+r)$ with an absolute $c_0>0$.
+For $y\le1$ use
+\[
+  x\asymp e^{-2\pi/y},\qquad
+  J(iy)\asymp y^6\sqrt x,\qquad B(iy)=O(x)
+\]
+by inversion and \eqref{real}. Formula \eqref{seed} gives
+\[
+  |\Psi_z(iy)|\lesssim
+      \sqrt x+\frac{\sqrt{rx}}{r+x}
+            \le \sqrt x+e^{-|u|/2}.
+\]
+Moreover $1/y\le C(1+|\log r|+|u|)$. This proves the required
+bound here.
+
+For $y\ge1$ write $\psi,J,a,b,c$ at $iy$, still taking
+$D,B,H$ at $z$. Thus
+\begin{align*}
+ x&=e^{\pi y}/16+O(1),\qquad
+  J/x=1/(abc)=e^{\pi y}/16+O(e^{-\pi y}),\\
+ \psi&=(l-2)e^{\pi y}/16+2l+1/2+O((1+y)e^{-\pi y}).
+\end{align*}
+Write $N_y=D\psi-D B J/x$. Then
+\[
+  \Psi_z(iy)=\frac{x}{x-H}N_y=N_y+\frac H{x-H}N_y .
+\]
+The two leading terms of $N_y$ are exactly the terms of
+\eqref{polar} independent of the displayed factor $H$.
+For the remaining difference use
+\[
+ \frac H{x-H}N_y-DH(l-2-B)
+   =\frac{H(N_y-Dx(l-2-B))}{x-H}
+                         +DH(l-2-B)\frac H{x-H}.
+\]
+By \eqref{coeff} and the expansions this costs at most
+$C T^N (1+y)(1+r)/(x+r)$. It is polynomially bounded after
+integration against the stated weights. Up to height
+$C(1+|\log r|)$ use the bound by $C T^N(1+y)$, and beyond
+use exponential decay, enlarging the absolute constant in that
+height. This proves the lemma.
+\end{proof}
+\section{At a nearby pole}
+
+\begin{lemma}\label{near}
+The part of the integral from $|u|\le1$, with the same
+subtractions, is polynomially bounded in every seminorm,
+uniformly even as $H$ approaches the positive real axis.
+\end{lemma}
+\begin{proof}
+Here $x\asymp r$. Both $y$ and $1/y$ are bounded by
+$C(1+|\log r|)$ by the endpoint expansions. The first two
+$u$ derivatives of $y$ are bounded, since
+$dy/du=1/(\pi(a(iy)+b(iy)))$ and the expansions at zero and
+infinity can be differentiated. In this part of the integral
+we can handle the subtractions separately. Even $D e^{\pi y}$
+and $D B e^{\pi y}$ are polynomially bounded by \eqref{coeff}
+and $e^{\pi y}\le C(1+x)$.
+
+Write $H=r e^{i\theta}$, $0<|\theta|\le\pi$. Before the factor
+$4\sin^2(\pi s)$ the unsubtracted integral here is
+\begin{equation}\label{hilbert}
+ \int_{-1}^1\frac{L_z(u,s)}{1-e^{i\theta-u}}\,du,\qquad
+ L_z(u,s)=\frac{J(iy)}x\big(D B(iy)-D B(z)\big)
+                                      \frac{dy}{du}e^{-\pi s y}.
+\end{equation}
+In every stated seminorm $L_z$ and its first $u$ derivative
+are polynomially bounded, uniformly for $|u|\le1$.
+Indeed for $y\le1$, $J(iy)/x=O(x^{-1/2})$ and $B(iy)=O(x)$,
+also for their $u$ derivatives. For $y\ge1$ the corresponding
+bounds are $O(x)$ and $O(1+y)$, using $B=h\psi/J$.
+Now apply \eqref{coeff}, $x\asymp r$ and the polynomial bounds
+on $y^{\pm1}$, also to the differentiated Gaussian.
+
+Subtract $L_z(0,s)$ in \eqref{hilbert}. The remainder is bounded
+by the derivative estimate since
+$|u/(1-e^{i\theta-u})|$ is uniformly bounded. For the constant
+term, the integral of $1/(1-e^{i\theta-u})$ is uniformly bounded
+as well. Subtract $1/(u-i\theta)$, leaving a bounded function
+on the entire rectangle by removability. The subtracted function
+integrates to a number of modulus at most $\pi$.
+This proves the lemma.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{continuation}]
+Combine Lemmas~\ref{arcs}, \ref{far} and \ref{near}, taking values
+on the arcs by continuity. Inverse Fourier transformation preserves
+polynomial seminorm bounds, so $F_z$ has the required bounds too.
+\end{proof}
+
+\section{Expansions at the two cusps}
+
+We now have \eqref{split} on all of $\HH$ by the identity theorem.
+We need the following two series with coefficients in Schwartz
+space. For the first use $\zeta=-1/z$.
+\begin{align}
+  \zeta^{-8}F_{-1/\zeta}
+     &=\sum_{n\ge1}e^{2\pi i n\zeta} A_n,\label{A}\\
+  W_z-F_z
+     &=\sum_{n\ge2}e^{\pi i n z}(B_n+\pi i z C_n).\label{BC}
+\end{align}
+
+\begin{lemma}\label{expand}
+Series \eqref{A} and \eqref{BC} hold throughout the two respective
+upper half-planes, with coefficients bounded polynomially in $n$
+in every Schwartz seminorm.
+\end{lemma}
+\begin{proof}
+Near $H=0$, the integral \eqref{vertical} divided by $D(z)$
+on the positive imaginary axis extends holomorphically as a
+function of $H$ in Schwartz space. Indeed the divided difference
+in the seed there is
+\[
+  \frac{\Psi_z(iy)}{D(z)}
+    =8 J(iy)\int_0^1\frac{v^2\,dv}
+         {(4+(1-v^2)x)(4+(1-v^2)H)}.
+\]
+Use the subtractions \eqref{polar} divided by $D(z)$ with
+$B(z)=HM(H)$. For $|H|<1$ the bounds at the lower end
+are uniform by the displayed integral. At the upper end the
+expansions in Lemma~\ref{far} give uniform exponential decay
+after subtraction. This proves the assertion, including after
+inverting the Fourier transform.
+
+Now inversion in the theta functions gives
+\[
+  h(-1/\zeta)=\frac{a(\zeta)^2}{b(\zeta)c(\zeta)},\qquad
+  \zeta^{-8}D(-1/\zeta)=\frac{a(\zeta)^2 b(\zeta)c(\zeta)}{4\pi}.
+\]
+Both are holomorphic in $e^{2\pi i\zeta}$ at zero and vanish
+there, by the theta translation and their expansions. This
+gives \eqref{A} for high imaginary part by agreement on the
+positive imaginary axis. Thus the left side is one-periodic
+there and by continuation everywhere. The series therefore
+converges on the entire punctured disk of the nome.
+
+For \eqref{BC} use \eqref{finite}. On its three seed paths
+$h(w)$ is bounded, tending to zero at the starting cusp of
+each translated argument. Expand the denominator in
+\eqref{seed} geometrically in $1/H$ for large $\Im z$.
+Here $D(z)$ and $1/H$ have power series beginning at
+$q=e^{\pi i z}$, and $B(z)$ has a power series plus $\pi i z$
+times another power series, both regular at $q=0$, since
+$\ell(z)-\pi i z$ is regular there. Thus the two coefficient
+series start at $q^2$. Termwise integration is valid in Schwartz
+space by the geometric domination and the exponential cusp bound
+for $J$ and $\psi$ on the shifted paths, as in \cite[Section 6]{pole}.
+Use inverse Fourier transformation and the minus sign from
+\eqref{finite}. Agreement on the imaginary axis proves
+\eqref{BC} for large height.
+
+Write $P_z^*=W_z-F_z$. The two coefficient functions there are
+\[
+         U_C(z)=\frac{P^*_{z+2}-P^*_z}{2\pi i},\qquad
+         U_B(z)=P^*_z-\pi i z U_C(z).
+\]
+They continue holomorphically to $\HH$ and remain two-periodic
+by the identity theorem. This gives \eqref{BC} for all heights.
+Each periodic function used here has polynomial seminorm bounds
+as the height tends to zero in a fixed strip of one period, by
+Proposition~\ref{continuation}, the elementary Gaussian estimate
+and $T(-1/\zeta)\le C T(\zeta)^3$. Integrate against the
+coefficient exponential on a period at height $1/n$. The
+exponential has bounded modulus there, giving the desired
+polynomial estimates for all three sequences.
+\end{proof}
+\section{Reconstruction}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $f=W_z$. Its physical values in \eqref{samples} are
+$z^{-8}e^{-2\pi i n/z}$. Its Fourier data there are
+$e^{\pi i n z}$ and $\pi i z e^{\pi i n z}$. Hence adding the
+two formulas of Lemma~\ref{expand}, after multiplying
+\eqref{A} by $z^{-8}$, gives \eqref{inter} on these Gaussians.
+
+In addition the coefficients have the prescribed cardinal
+property. Evaluate \eqref{A} at squared radius $2m$ for
+$m\ge1$. By \eqref{split} the result is $e^{2\pi i m\zeta}$,
+so $A_n(\sqrt{2m})=\one_{\{m=n\}}$. The two reciprocal
+samples of every $A_n$ vanish. In \eqref{BC} all physical
+samples vanish, and the two reciprocal samples at square $m$
+are $e^{\pi i m z}$ and $\pi i z e^{\pi i m z}$.
+The separation into a periodic term and $z$ times a periodic
+term is unique by differencing at $z+2$. Comparing coefficients
+shows that $B_n,C_n$ have the corresponding unit values and zero
+other data. These functions are real since on the imaginary axis
+both expansions have real left sides, with uniqueness of the
+power series in the first case and of the two periodic functions
+in the second. More explicitly conjugate and replace the argument
+by the negative conjugate. Agreement on that axis implies
+agreement everywhere, and coefficient uniqueness then gives
+reality.
+
+The span of the $W_z$ is dense in radial Schwartz space. To
+recall a direct proof, first cut off at large radius by smooth
+radial cutoffs. A compactly supported smooth radial function
+has the form $g(|x|^2)$ with $g$ smooth up to zero, by evenness
+and Taylor expansion of its restriction to a line. To approximate
+in any finite collection of seminorms, extend
+$g(s)e^{\pi s}$ to the negative line with compact support and
+arbitrarily high finite smoothness, by using a matching Taylor
+polynomial times a cutoff on the left. Ordinary Fourier inversion
+in $s$ followed by multiplication by $e^{-\pi s}$ expresses
+$g(|x|^2)$ as an integral of Gaussians with real oscillation and
+fixed decay, all scalar multiples of $W_z$. Their relevant
+seminorms grow polynomially in the oscillation frequency.
+With enough smoothness the integral is absolutely convergent in
+those seminorms and is approximated by finite sums. This proves
+density.
+
+The sampling map is continuous by the Schwartz estimates and
+continuity of Fourier transformation. The series applied to
+arbitrary data in the target defines a continuous map back
+by Lemma~\ref{expand}. It is an inverse on one side by density,
+and on the other by the cardinal property. This proves the theorem.
+\end{proof}
+
+\section{An interpretation on radial distributions}
+
+Every continuous linear functional on radial Schwartz space
+therefore has a unique representation by polynomially bounded
+coefficients applied to the three sequences in \eqref{samples}.
+For example one may evaluate any finite radial pair sum by
+applying it to the basis functions, with absolute convergence.
+More concretely, if a summation identity involves only the three
+sets of samples, without any extra values at the origin or other
+low radii, all its coefficients must vanish. With the physical
+sample at squared radius two omitted, such identities can only
+represent functionals annihilating the modular function of
+Corollary~\ref{unique}. This follows by testing the individual
+basis functions.
+
+\begin{cor}\label{poisson}
+Extend \eqref{samples} by $f(0),\widehat f(0),\widehat f(1)$.
+All linear summation identities on these extended data with
+polynomially bounded coefficients are linear combinations of
+Poisson summation on
+\[
+           E_8\oplus E_8,\qquad
+           \BW,\qquad
+           \sqrt2(E_8\oplus E_8).
+\]
+In particular every derivative coefficient vanishes.
+\end{cor}
+\begin{proof}
+Write $e_n$ for the number of vectors of square $2n$ in
+$E_8\oplus E_8$, with $e_1=480$, and $w_n$ for that number
+on Barnes--Wall of minimum two, with $w_1=0$. The reciprocal
+of Barnes--Wall has $w_n$ vectors of square $n$ by the model
+and shell counts in \cite{pole,layers}. With
+$a_n=f(\sqrt{2n})$ and $b_n=\widehat f(\sqrt n)$,
+the three identities are
+\begin{align*}
+  a_0+\sum_{n\ge1}e_n a_n
+       &= b_0+\sum_{n\ge1}e_n b_{2n},\\
+  16a_0+16\sum_{n\ge2}w_n a_n
+       &= b_0+\sum_{n\ge2}w_n b_n,\\
+  256a_0+256\sum_{n\ge1}e_n a_{2n}
+       &= b_0+480b_1+\sum_{n\ge2}e_n b_n .
+\end{align*}
+These eliminate $a_0,b_0,b_1$. The remaining coordinates are
+independently specifiable by Theorem~\ref{main}.
+\end{proof}
+
+For example, the basis with vanishing reciprocal data has
+\[
+   A_n(0)=\frac{e_n-16w_n}{15},\qquad
+          \widehat A_n(0)=\frac{16(e_n-w_n)}{15}.
+\]
+Thus $A_1(0)=32$ and $A_2(0)=-480$, using $e_2=61920$
+and $w_2=4320$. The contact kernel in \cite[Corollary 5]{pole}
+is precisely $120 A_1-A_2$, including its normalization 4320
+at the origin. Its transform has value 2048 at radius one
+by the third identity. The spectral zeros start at square two.
+
+The theorem permits arbitrary rapidly decreasing changes on the
+physical shells while preserving all the indicated reciprocal
+zeros. Control of the signs between shells is a separate problem.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{ckmrv} H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and
+M. Viazovska,
+\href{https://arxiv.org/abs/1902.05438}{Universal optimality of the
+$E_8$ and Leech lattices and interpolation formulas}.
+\bibitem{rv} D. Radchenko and M. Viazovska,
+\href{https://arxiv.org/abs/1701.00265}{Fourier interpolation
+on the real line}.
+\bibitem{stoller} M. Stoller,
+\href{https://arxiv.org/abs/2002.11627}{Fourier interpolation
+from spheres}.
+\bibitem{pole} \emph{Gaussian interpolation at the shells of
+Barnes--Wall}, \code{../pole.pdf}.
+\bibitem{mod} \emph{A modular Fourier bound for sphere packing in
+dimension 16 with forbidden distances}, \code{followup/solo16/modular.pdf}.
+\bibitem{layers} \emph{Rigidity of $E_8$ layers in dimension sixteen},
+\code{followup/solo16/layers/layers.pdf}.
+\end{thebibliography}
+\end{document}

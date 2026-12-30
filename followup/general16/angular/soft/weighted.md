@@ -57,3 +57,21 @@ $$
 Its mean with weights $w_iw_jw_k$ over all ordered triples of distinct sites is nonnegative. Indeed the $D$ term restores exactly the missing diagonal in each rooted sum. The $B_{ii}$ term restores the pair diagonal. In the last term the sum over $k$ first gives the price times the slack in the charge bound. Thus strict negativity after averaging the six orders of each triple suffices to exclude the total. The $1/w_k$ factor on each charge can be important even with only one noncontact.
 
 Any candidate using angular harmonics for $A,B$ must use actual normalized products at varying radii or supply a separate proof of positivity. The geometric tests do not justify substituting shortened vectors directly into spherical harmonics.
+## A threshold valid without continuity
+
+In fact for $N\ge3$, the very same strict sign test excludes every total $n=\sum w_i\ge N$. In particular the weights may jump at the edges of finitely many radius classes. Use all positive weights without changing them. Set
+$$
+     H_{ij}=\frac{n-w_i-w_j}{N-w_i-w_j}
+            =1+\frac{n-N}{N-w_i-w_j}.
+$$
+Every slack from the charges only increases, since summing over the third index gives $H_{ij}K_{ij}-\sum J_{ij;k}$. Every diagonal term in the rooted sums acquires factor $H_{ij}\ge1$. The diagonal entries $D_{ij}$ are nonnegative.
+
+The signed pair term needs care. The full matrix $H$, including its diagonal, is positive semidefinite by the integral of $e^{-Nt} e^{w_i t}e^{w_j t}$ over $t\ge0$. Thus $H_{ij}B_{ij}$ is positive semidefinite by tensoring Gram vectors. For each $i$ the diagonal restored in the ordered sum is at least the one this matrix requires, since
+$$
+ \frac{\sum_{j\ne i}w_jH_{ij}}{N-w_i}
+ \ \ge\ \frac{n-w_i}{N-w_i}\left(1+\frac{n-N}{N-w_i}\right)
+ \ \ge\ 1+\frac{n-N}{N-2w_i}=H_{ii}.
+$$
+Here $2/(N-w_i)\ge1/(N-2w_i)$ by $N\ge3w_i$. This proves the assertion.
+
+For instance one can assign to each neighbor the weight at the *upper endpoint* of its squared-radius interval in $[4,6]$, and test the corresponding finite system of radii. Pushing neighbors radially out to those endpoints preserves separation. Indeed the cosine of two directions is at most $2/3$ by the separation condition, since $(s+t-4)/(2\sqrt{st})$ increases in each argument up to $s=t=6$. The pair distance squared increases when either squared radius increases within this range, as $1-\sqrt{6/4}\cdot(2/3)>0$. For a desired weight on the original continuum the rounding error must still be accounted for.

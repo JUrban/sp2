@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Execute the exact checks in this directory and flux. Run from a checkout or archive.
+set -euo pipefail
+cd "$(dirname "$0")"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+verify_output() {
+   local logfile=$1
+   shift
+   python -B "$@" | diff -u "$logfile.log" -
+   printf 'Matched %s.log\n' "$logfile"
+}
+for f in annulus polar mesh separate perturb spectrum spectrum_cross hole_cost; do
+    verify_output "$f" "$f.py"
+done
+verify_output hole_theta hole_cost.py theta
+cd flux
+for f in integrals certify grid caps; do
+    verify_output "$f" "$f.py"
+done
+verify_output theta integrals.py theta
+verify_output second certify.py second
+verify_output grid2 grid.py second

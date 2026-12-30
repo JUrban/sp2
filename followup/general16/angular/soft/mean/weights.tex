@@ -1,0 +1,629 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Bounds for weighted contacts in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}WEIGHTED CONTACTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\blk}{\mathcal M}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Bounds for weighted contacts in dimension sixteen}\\[4pt]
+{\large\color{ink} From one center to the average by pricing common neighbors}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Let the minimum separation be two. We give bounds on three local
+counts that allow unequal radii throughout an interval. A contact
+counts as one, with a decreasing weight out to squared distance six.
+We obtain less than $8319$ per center and less than $8049$ on
+average. The improvement uses a separate theorem about the common
+neighbors of any two centers, extending a strict $576$ bound to
+a sum of squared lengths up to $9.2$. All geometric statements
+have rational weights and finite certificates. They also bound a
+modular contact cost. We give obstructions to reducing the numbers
+to $8313$ and $7842$, respectively, by these tests alone.
+\end{abstract}
+
+\section{Three statements}
+
+Let $P\subset\R^{16}$ be a packing, so $|a-b|\ge2$ for distinct
+$a,b\in P$. All distance cutoffs in the paper refer to squared
+distances. Use the label
+\[
+  x_{ab}=(|a-b|^2-4)/2
+\]
+on an edge $ab$, so a contact has label zero. Write $u_+=\max(u,0)$.
+On $0\le x\le1$ let
+\begin{equation}\label{w}
+ R(x)=(1+x/2)^5,\quad \phi(x)=\frac{1-x}{R(x)},\quad
+ w(x)=\phi(x)\frac{(1-x/2)(1-x^2/3)}{1+x/20+17x^2/50}.
+\end{equation}
+Use zero for $\phi,w$ outside this interval. Let
+$T_a=\sum_{b\ne a}w(x_{ab})$. The weight was chosen for the
+comparison in Section~\ref{mod}. All three geometric theorems below
+are independent of that comparison.
+
+\begin{theorem}[One center]\label{single}
+At every $a\in P$ we have $T_a<8319$. In fact
+\[
+   \sum_{\substack{b\ne a\\x_{ab}\le1}}
+       \frac{8319}{8319-150 x_{ab}}\, w(x_{ab})<8319 .
+\]
+\end{theorem}
+\begin{theorem}[An edge]\label{fixed}
+For distinct $a,b\in P$, put $v_c=x_{ac}+x_{bc}$. Then
+\[
+   \sum_{c\ne a,b}(1-20v_c/7)_+<576,\qquad
+   \sum_{c\ne a,b}(1-5v_c/3)_+^2<576.
+\]
+There is no upper cutoff on $|a-b|$.
+\end{theorem}
+\begin{theorem}[Mean over centers]\label{mean}
+If $P$ is nonempty and finite or periodic, then
+\[
+                 \av_a T_a<8049,
+\]
+where the average is over $P$ or over one period, respectively.
+For an arbitrary packing and a ball $B$ of radius $r\ge1$,
+\[
+   \sum_{a\in P\cap B} T_a\le8049\,|P\cap B|+O(r^{15}).
+\]
+Here each summand counts all neighbors, including those outside $B$.
+\end{theorem}
+
+\newpage
+The estimate for one center includes, for instance, the slightly
+simpler weight obtained from \eqref{w} by replacing the denominator
+$1+x/20+17x^2/50$ by $1+x/30+x^2/3$. Indeed the latter exceeds
+$(1-150x/8319)(1+x/20+17x^2/50)$ for $x>0$. The difference divided
+by $x$ is a quadratic with positive constant and negative discriminant.
+For an edge the first estimate in Theorem~\ref{fixed} implies that
+any $n\ge576$ additional sites satisfy
+\[
+   \sum_c\big(|c-a|^2+|c-b|^2-8\big)>7(n-576)/10.
+\]
+The two weights exchange order at $v_c=6/35$ inside their common
+positive interval.
+
+\paragraph{Scope.}
+These bounds concern mixtures over the entire first annulus. At a
+single radius much stronger estimates can be possible. For example
+a separate calculation \cite{kiss} bounds the number of exact
+contacts by $6999$. A sharp bound of $4320$ at one center already
+fails for \eqref{w}. A center can have $4320$ contacts together with
+$4096$ additional neighbors at squared distance $16/3$ by \cite{ann}.
+The mean is a different problem. Our bound on it gives no improvement
+of the best density estimate in this project. The signed contribution
+of distances above six is a further issue in the density question.
+
+\paragraph{Organization.}
+We give formulas sufficient to check each geometric statement using
+the rational data accompanying the paper. We specify the exact sign
+tests and how to reproduce them in Section~\ref{checks}. We also
+bound the power of the two schemes for one center and the mean, even
+with arbitrary degrees. This helps locate where stronger inequalities
+would have to enter.
+
+\section{Angular kernels}\label{angular}
+Let $P_k^{(n)}$ be the normalized zonal harmonic in dimension $n$,
+so $P_k^{(n)}(1)=1$. For a label $x\in[0,1]$ set
+$V_d(x)=(\binom di x^i(1-x)^{d-i})_{i=0}^d$. For a positive function
+$q(x)$, $B=q(x)q(y)$ and real $t$, use
+\begin{equation}\label{kernel}
+ F(x,y,t)=\sum_{k=0}^m V_d(x)^\top M_k V_d(y)\,
+                   B^{k/2}P_k^{(n)}(t/\sqrt B).
+\end{equation}
+Given unit vectors $\xi_i$ and labels $x_i$, set
+$t_{ij}=\sqrt{q(x_i)q(x_j)}\,\ip{\xi_i}{\xi_j}$. If the matrices
+$M_k$ are positive semidefinite, each term of \eqref{kernel} is
+positive semidefinite as a matrix on the sites. This follows by the
+spherical addition formula and tensoring Gram vectors with
+$q(x_i)^{k/2}M_k^{1/2}V_d(x_i)$.
+
+\begin{lemma}\label{base}
+Suppose the degree-zero term is identically one and every other
+matrix is positive semidefinite. If $F(x_i,x_j,t_{ij})\le0$ for
+$i\ne j$ and the nonnegative weights $w_i$ satisfy
+$w_iF(x_i,x_i,q(x_i))\le N$, then $\sum_i w_i\le N$ for $N>0$.
+The conclusion is strict if any positive weight has strict diagonal
+inequality.
+\end{lemma}
+\begin{proof}
+The addition formula as used above gives
+\[
+  \Big(\sum_i w_i\Big)^2
+    \le\sum_{i,j}w_i w_j F(x_i,x_j,t_{ij})
+    \le\sum_i w_i^2 F(x_i,x_i,q(x_i))\le N\sum_i w_i.
+\]
+\end{proof}
+\newpage
+\begin{proof}[Proof of Theorem~\ref{single}]
+Use $(n,d,m)=(16,3,13)$, $q(x)=1+x/2$ and the data
+\code{whole/blocks.txt} for $M_1,\ldots,M_{13}$.
+Use constant term one. The matrices are positive definite. The
+polynomial tests give
+\begin{align}
+  w(x)F(x,x,1+x/2)&<8319-150x,\label{single1}\\
+  F(x,y,t)&<0\quad\text{for }
+      -\frac{4+x+y}{4}\le t\le\frac{2+x+y}{4}.\label{single2}
+\end{align}
+Here and below $x,y$ range over $[0,1]$ in the polynomial tests.
+For a neighbor $b$ use the unit direction from $a$ and label $x_{ab}$.
+For two such neighbors $t$ is one quarter of the inner product of
+the original displacements. The upper endpoint in \eqref{single2}
+follows from separation, and the lower endpoint from the
+arithmetic-geometric mean inequality. With the larger weights
+in the theorem, \Lem{base} proves the assertion.
+\end{proof}
+
+\section{Common neighbors of a pair}\label{common}
+\begin{proof}[Proof of Theorem~\ref{fixed}]
+Take $(H,p)=(7/20,1)$ or $(3/5,2)$. Keep the sites $c$ with
+$v_c<H$, with label $x=v_c/H$ and weight $(1-x)^p$. We may
+suppose at least two such sites exist. In this proof only, divide
+all coordinates by two. Write $b_0\ge1$ for the resulting length
+of the fixed segment. Project the retained sites onto the
+perpendicular bisector hyperplane. By the difference of squared
+distances the absolute axial offset from this plane is at most
+$v_c/(4b_0)$. By their sum the squared projected radius from the
+midpoint is at most
+\[
+    1+v_c/4-b_0^2/4\le 3/4+v_c/4 .
+\]
+For two labels $x,y$, set $s=H(x+y)$. The squared distance of
+the projections is at least $1-s^2/16\ge0.91$, greater than either
+squared radius, which is at most $0.9$. Thus neither radius is zero,
+and for fixed separation the cosine of the two directions increases
+with either radius. This follows by differentiating the cosine law
+with respect to that radius.
+
+For the projected directions take $n=15$, $q(x)=1+Hx/3$. Replacing
+both radii by their upper bounds and the separation by its lower
+bound gives
+\begin{equation}\label{bounds}
+  -1-s/6\le t\le (1+s/2+s^2/8)/3 .
+\end{equation}
+The first inequality uses $\sqrt{q(x)q(y)}\le1+s/6$.
+Take constant term one, and use the following data for the remaining
+matrices.
+\begin{center}\small
+\begin{tabular}{ccccc}
+\toprule
+$H$ & $p$ & $d$ & $m$ & data\\
+\midrule
+$7/20$ & 1 & 2 & 7 & \code{wedge/linear.txt}\\
+$3/5$ & 2 & 4 & 9 & \code{wedge/square.txt}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row the finite checks give positive semidefiniteness and
+\begin{align}
+     (1-x)^p F(x,x,q(x))&\le576 \quad\text{with equality only at }0,
+                      \label{edge1}\\
+     F(x,y,t)&\le0 \quad\text{on \eqref{bounds}}.\label{edge2}
+\end{align}
+It follows from \Lem{base} that the sum is at most $576$, with
+equality possible only for $576$ sites all at label zero.
+
+\newpage
+At this label the same polynomial occurs in both tests,
+\begin{equation}\label{face}
+    F(0,0,t)=\frac{(3t-1)(119t^2+68t+5)^2}{128}.
+\end{equation}
+The zonal coefficients in degrees zero through five are positive.
+Equality requires that every off-diagonal product be a root of
+\eqref{face}. Further, the degree one and two harmonic moments
+vanish by equality in the addition formula. For any one of these
+directions, the sum of $119t^2+68t+5$ at its products with all
+$576$ directions is therefore $576(119/15+5)$. Subtract the
+diagonal value $192$ and divide by the value at $1/3$. The
+number of products equal to $1/3$ would have to be $20412/115$,
+a contradiction.
+\end{proof}
+
+\section{Comparison with the modular function}\label{mod}
+In the notation of \cite{rev,pay,full}, write $C=24576/5$ and
+$G_c=cf-A$ for $c\ge C$. The needed inputs are $G_c(2)=1$,
+$f\le0$ on this annulus, and for $0<x\le1$,
+\begin{align*}
+ 0\le G_C(\sqrt{4+2x})&=\frac{\sin(\pi x)}{\pi x}
+ \left(1-x\int_0^\infty(1-D(y))e^{-xy}\,dy\right),\\
+ D(y)&=j(y/(2\pi))e^{-2y}/2 .
+\end{align*}
+Here $j$ is positive and increasing and
+$D(y)\le1+50e^{-y}$ for $y\ge4\pi$. We specify the seed and
+the finite comparison in Section~\ref{integral}.
+
+\begin{prop}\label{envelope}
+On $0\le x\le1$ one has
+$(G_c(\sqrt{4+2x}))_+\le G_C(\sqrt{4+2x})\le w(x)$.
+Thus Theorems~\ref{single} and \ref{mean}, including the extra
+factor and the penalty in \eqref{variance}, also bound the
+positive modular score on this interval.
+\end{prop}
+\begin{proof}
+The first inequality follows from the sign of $f$. In Euler's
+product for the sinc function the tail starting at $3$ is convex
+in $x^2$ on $[0,1]$. Each finite product has nonnegative second
+derivative there, and convexity passes to the limit. The endpoint
+values are $1$ and $2/3$, the latter by telescoping. It follows that
+\[
+  \frac{\sin(\pi x)}{\pi x}\le(1-x^2)(1-x^2/4)(1-x^2/3).
+\]
+Put $P(x)=(1+x)(1+x/2)^6(1+x/20+17x^2/50)$. The estimate
+\begin{equation}\label{integraltest}
+   \int_0^\infty(1-D(y))e^{-xy}\,dy\ \ge\
+                 \frac{P(x)-1}{xP(x)}
+\end{equation}
+from Section~\ref{integral} bounds the parenthesis in the integral
+formula by $1/P(x)$. Multiplication gives \eqref{w}. Equality
+at $x=0$ follows directly.
+\end{proof}
+For orientation, in a periodic packing of center density $\rho$
+the positivity of $\widehat G_c$ gives
+$c(16\rho-1)\le \av_a\sum_{b\ne a}G_c(|a-b|)-4320$
+by \cite{rev}. This explains the choice of score and also why
+the remaining bands matter.
+\newpage
+\section{Moving the center of the test}\label{aver}
+We use \eqref{kernel} with $(n,d,m)=(16,3,13)$,
+$q(x)=1+x/2$ and a variable degree-zero term.
+Take $l$, $p_6,p_9$ and $M_0,\ldots,M_{13}$ from
+\code{mean/data.txt}. Put
+\begin{align*}
+  \lambda&=8315,\qquad L(x)=l^\top V_3(x),\qquad
+       U_a=\sum_{b\ne a}\phi(x_{ab})L(x_{ab}),\\
+ p(x)&=p_6(1-x)^6+p_9(1-x)^9,\qquad A(v)=(1-5v/3)_+^2,\\
+  D(x,y,z)&=F\big(x,y,(2+x+y-z)/4\big).
+\end{align*}
+Both price coefficients are positive. The matrices $M_k$ are
+positive definite, including the enlargement
+$\left(\begin{smallmatrix}1&l^\top\\l&M_0\end{smallmatrix}\right)$.
+The tests for the three triangle types give
+\begin{align}
+ 2\lambda L(x)-\phi(x)D(x,x,-2)-576p(x)&>
+   \frac{\lambda^2}{8049}
+   \frac{(1-x/2)(1-x^2/3)}{1+x/20+17x^2/50},\label{m1}\\
+  D(x,y,z)&<0\quad(1\le z\le6+2x+2y),\label{m2}\\
+ \sum_{\cyc}\phi(x)\phi(y)D(x,y,z)&\le
+ \sum_{\cyc}\phi(x)p(x)A(y+z)\quad (0\le z\le1).\label{m3}
+\end{align}
+The cyclic sum uses the three rotations of $(x,y,z)$.
+
+\begin{proof}[Proof of Theorem~\ref{mean}]
+For finite $P$, fix a site $a$ and sum over ordered pairs $b,c$ of
+other sites within the first annulus of $a$, allowing $b=c$. Set
+$x=x_{ab}$, $y=x_{ac}$, $z=x_{bc}$. The Schur complement
+$M_0-ll^\top$ is positive semidefinite. Applying
+Section~\ref{angular} with this replacement gives
+\[
+  U_a^2\le\sum_{b,c}\phi(x)\phi(y)D(x,y,z).
+\]
+Here $z\le6+2x+2y$ since $|b-c|^2\le2(|b-a|^2+|c-a|^2)$.
+Sum over $a$, set aside the diagonals $b=c$, and discard
+triples with $z>1$ by \eqref{m2}. Each remaining unordered
+triangle of distinct sites occurs in six orders. Its contribution
+is twice the left hand side of \eqref{m3}. Applying that inequality
+and summing gives the off-diagonal allowance
+\[
+  \sum_{a\ne b}\phi(x_{ab})p(x_{ab})
+    \sum_{c\ne a,b} A(x_{ac}+x_{bc})
+     \le 576\sum_{a\ne b}\phi(x_{ab})p(x_{ab})
+\]
+by Theorem~\ref{fixed}. This is where the proof uses the freedom
+to center the test at any vertex.
+
+For the diagonals $z=-2$. Subtract the upper bounds just obtained
+and the exact diagonal sum from $2\lambda\sum_a U_a$.
+By \eqref{m1} multiplied by $\phi(x)$, this yields
+\[
+ \sum_a \big(2\lambda U_a-U_a^2\big)
+       \ge\frac{\lambda^2}{8049}\sum_a T_a .
+\]
+Equivalently we have the stronger conclusion
+\begin{equation}\label{variance}
+     \av_a\left(T_a+\frac{8049}{\lambda^2}(U_a-\lambda)^2\right)
+           \le8049 .
+\end{equation}
+It is strict when any contributing pair exists. Otherwise $T_a=0$
+for all $a$. The same proof works modulo translations by periods,
+retaining all neighbors and counting ordered tuples up to simultaneous
+translation. In particular translating the first site back to a
+representative of its orbit after permuting the vertices is a
+bijection of the ordered tuples.
+
+For the last statement of the theorem apply the finite result
+inside $B$. By separation the fixed-width boundary layer contains
+$O(r^{15})$ sites, each with a uniformly bounded number of
+neighbors inside the cutoff. This bounds the additional terms.
+\end{proof}
+
+\paragraph{Example of the size of the penalty.}
+For a packing in which every contributing pair is a contact,
+$U_a=1.038102070\,T_a$. With $4320$ contacts at each site the
+penalty in \eqref{variance} is about $1708$. In contrast, the
+sampled radial profile in \code{flat/fit.npz} gives $T$ near
+$7313$ and $U$ near $7591$, so replacing $\av U_a$ by this value
+in the square costs only about $61$. See
+\code{mean/sensitivity.py}. These numerical examples have no role
+in the proof. A profile of averaged distances does not determine
+the variance of $U_a$.
+\section{Lower bounds on the cost of the tests}\label{limits}
+We isolate a limitation already present at $x=0$. Let
+$D_*(t)=F(0,0,t)$ with $q(0)=1$. This has nonnegative coefficients
+in the basis $P_k^{(16)}$ by the matrix hypotheses. Call its
+constant coefficient $a$. If $b_i\ge0$ at $t_i\in[-1,1/2]$
+satisfy
+\begin{equation}\label{mom}
+    1+\sum b_iP_k^{(16)}(t_i)\ge0\qquad (k\ge1)
+\end{equation}
+then, with $B=1+\sum b_i$,
+\[
+   D_*(1)+\sum b_i D_*(t_i)\ge Ba.
+\]
+We give two choices satisfying \eqref{mom} in all degrees.
+
+\begin{enumerate}
+\item In the single-center test we have $a=1$ and $D_*(t)\le0$
+on $[-1,1/2]$. Thus $D_*(1)\ge B$. Our first choice gives
+$B>8313.78083$.
+\item In the mean test $a\ge L(0)^2$. We have
+$D_*(t)\le0$ on $[-1,1/4]$ by \eqref{m2} and
+$D_*(1/2)\le p(0)$ by \eqref{m3}. Use support on
+$[-1,1/4]\cup\{1/2\}$ with mass $576$ at $1/2$.
+Replacing $8049$ by a proposed cost $N$ in \eqref{m1} requires
+\[
+ \frac{\lambda^2}{N}
+   <2\lambda L(0)-D_*(1)-576p(0)
+   \le 2\lambda L(0)-B L(0)^2\le\frac{\lambda^2}{B}.
+\]
+The second choice gives $B>7842.4245$. The argument still
+works for any nonnegative combination of common-neighbor
+tests with unit score at two contacts and budgets at least
+$576$.
+\end{enumerate}
+These restrictions concern the form of the tests. The masses
+are not asserted to come from any packing.
+
+\paragraph{Rational witnesses.}
+In the first case use $1/2$ and ten nodes
+$(j+\delta)/10^5$, with $\delta=0,1$ and
+\[
+  j\in\{-97421,-55958,-43613,-14942,17639\}.
+\]
+Use equality in \eqref{mom} at $1$ through $9$, $12$ and $13$
+to determine the masses. In the second case use $576$ at $1/2$
+and solve the equalities in degrees $1$ through $8$ and $11$ for
+the masses at the following nine integers divided by $16000$,
+\[
+   -15814,\ -15813,\ -7978,\ -7976,\ -2799,\ -2796,\ 2207,\ 2210,\ 4000 .
+\]
+Both \code{scale.py} files verify the arithmetic over the rationals,
+including positivity of the masses and \eqref{mom} through degree
+$23$. For later degrees let $U$ be the first coordinate of a uniform
+unit vector in dimension fifteen. Averaging the harmonic polynomial
+$(x_1+i x_2)^k$ over the stabilizer of the first axis yields
+\[
+ |P_k^{(16)}(t)|=
+ \left|\EE\big(t+i\sqrt{1-t^2}\,U\big)^k\right|
+ \le\EE(t^2+(1-t^2)U^2)^{12}\qquad (k\ge24).
+\]
+Use the beta integral $\EE U^{2r}=(1/2)_r/(15/2)_r$ with rising
+factorials. The sum of the right hand sides weighted by the masses
+is strictly less than one for each choice, as checked in the same files.
+
+\begingroup\small\section{Finite verification}\label{checks}
+Use the directories \code{whole}, \code{wedge} and \code{mean}
+in \code{angular/soft}. Every data file starts with the common
+denominator. Later rows give the numerators. Matrices are symmetric,
+with the upper triangle by rows on one line per degree in increasing
+degree order. Only \code{mean/data.txt} includes the degree-zero
+matrix, preceded by the four entries of $l$ and then $(p_6,p_9)$
+on separate lines. Each matrix is checked by leading principal
+minors, dropping an identically zero first row and column in
+\code{wedge} for $k>5$. The enlarged constant block in the mean
+test includes the leading diagonal entry one. No numerical fitting
+is needed for verification.
+
+\paragraph{Conversion.}
+For \eqref{kernel} generate $T_k=B^{k/2}P_k^{(n)}(t/\sqrt B)$
+from $T_0=1$, $T_1=t$ and
+\[
+ (k+n-2)T_{k+1}=(2k+n-2)tT_k-kB T_{k-1}.
+\]
+Test \eqref{single1}, \eqref{edge1} and \eqref{m1} after clearing
+positive denominators, dividing out the zero at $x=0$ in
+\eqref{edge1}. For \eqref{single2}, \eqref{edge2} and \eqref{m2}
+use an affine substitution between the stated endpoints of the
+last variable. All domains are now unit cubes or intervals.
+For each variable in turn convert a polynomial of degree at most $d$
+to Bernstein ordinates in degree $d$. The multiplier on power $j$
+in ordinate $i$ is $\binom ij/\binom dj$. Round the results up.
+Test an upper bound of zero or a strict negative sign as required.
+If the initial test fails, halve a side of the box and apply the
+same test on both children. At every level of midpoint de Casteljau
+subdivision round each average up.
+
+\paragraph{Two special cases.}
+On \eqref{edge2} the line of ordinates with radial indices both zero
+on a box meeting $x=y=0$ is treated separately. Its exact function
+of the last variable is nonpositive by \eqref{face}, including after
+restriction to a subinterval. Its multiplier is nonnegative. No line
+is removed or altered before subdivision. On \eqref{m3} multiply by
+$R(x)R(y)R(z)$, to get cyclic sums of
+\[
+ (1-x)(1-y)R(z)D(x,y,z),\qquad
+ -(1-x)R(y)R(z)p(x)A(y+z).
+\]
+Use the square polynomial in the second term exactly when
+$5(y+z)\le3$ on the whole box. Otherwise zero is an upper bound.
+Carry the terms separately until they are used or no longer needed.
+Use exact dyadic endpoints and degree $18$ in each variable.
+
+\paragraph{Independent calculation.}
+The second method evaluates on equally spaced rational grids and
+uses a finite sum. With $\alpha=(n-2)/2$ this is
+\[
+ T_k=\frac{k!}{(2\alpha)_k}
+   \sum_{j=0}^{\lfloor k/2\rfloor}
+   \frac{(\alpha)_{k-j}(-B)^j(2t)^{k-2j}}{j!(k-2j)!}.
+\]
+For degree $d$, change variable to $s/(1+s)$ and multiply by
+$(1+s)^d$. The Lagrange basis polynomial of node $i/d$ becomes
+$\prod_{j\ne i}((d-j)s-j)/(i-j)$ over $0\le j\le d$.
+Divide the coefficient of $s^k$ by $\binom dk$ to obtain the
+$k$th ordinate. The diagonal degrees are $23,12,19,22$ in table
+order, before any division by $x$. In the second edge calculation
+the forced endpoint zero is handled directly. The respective
+degrees in the distinct-point tests are $(16,16,13)$,
+$(16,16,7)$, $(22,22,9)$ and $(16,16,13)$ by the formulas.
+The cyclic test again uses $(18,18,18)$. Use integer matrices for
+bisection, of row sum $2^d$ in degree $d$, rounding up once after
+multiplication.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Test & bits I & leaves I & bits II & leaves II\\
+\midrule
+One center &26& $8+1079$ & $18,24$ & $8+684$\\
+Edge, linear &31& $1+82$ &34& $1+67$\\
+Edge, square &31& $2+351$ &34& $2+268$\\
+Mean &29& $7+641+261$ &25& $7+397+230$\\
+\bottomrule
+\end{tabular}
+\end{center}
+An entry of $p$ bits means units of $2^{-p}$. In the first
+calculation absolute ordinates are bounded by $2^{60}$, or $2^{57}$
+per term in the cyclic test with six summands. These bounds are
+preserved under subdivision, so midpoint sums and adjustments
+fit signed 64-bit arithmetic. In the second calculation check that
+the initial bound including all summands times $2^d$ for the
+largest degree is below $2^{62}$ or use arbitrary precision.
+The signs use only integer operations after initial rounding.
+The logs record the covers. Additional checks at common precisions
+compare the two expansions.
+
+\subsection{The integral test}\label{integral}
+For $b=\theta_3(1/2+it)^4$ with nome $e^{\pi i z}$ at $z$, let
+$r=|b|$, $\alpha=\pi-\arg b$, $v=\sin\alpha$, $U=v-\alpha\cos\alpha$.
+Use
+\[
+ j(t)=\frac{16384U}{\pi v^2 r^3}
+              \left(\frac1{2v^2}-\frac v{6U}-\frac15\right).
+\]
+The seed identities, monotonicity and tail bound used here are those of
+\cite[Sections 3 and 4]{pay} and \cite[Section 4]{full}.
+
+To prove \eqref{integraltest}, divide $[0,4\pi]$ in intervals
+$[a,b]$ of width $2\pi/n$. On each interval put
+\[
+   L=1-j\big(\max(1/16,b/(2\pi))\big)e^{-2a}/2\le1-D(y).
+\]
+For $L\ge0$ use the lower integral estimate
+\[
+   (b-a)L e^{-b}\sum_{k=0}^{33}\frac{b^k(1-x)^k}{k!}.
+\]
+This follows from the Taylor expansion of $e^{b(1-x)}$. For $L<0$
+check $a>8$ and use $(b-a)L/(1+x)^8$, since $e^{-ax}\le(1+x)^{-8}$.
+Include $-50e^{-4\pi}/(1+x)^8$ to cover the tail. Round coefficients
+of the nonnegative sum down in units $10^{-14}$, and the magnitude
+of the total subtraction up. Subtract the right hand side of
+\eqref{integraltest}, canceling $x$ in $(P-1)/x$, and multiply by
+$P(x)(1+x)^8$. All Bernstein ordinates in degree $50$ exceed $0.023$.
+
+Run \code{whole/laplace.py} using python-flint ball arithmetic, with
+$n=16384$ and $240$ bits, then with argument \code{theta} using
+$n=18432$ and $310$ bits. The computations use real series with
+theta duplication and direct complex theta evaluation, respectively,
+as in \cite{pay}. On the mesh the real nome $e^{-2\pi t}$ is below
+$0.68$, so the series for $\theta_3(2it),\theta_4(2it)$ through $24$
+have error below $2(0.68)^{625}/(1-(0.68)^{51})<10^{-98}$.
+The final univariate polynomial operations are rational.
+
+\paragraph{Replay.} Run \code{bash check.sh} in \code{angular/soft}
+using Python 3.10 or later, NumPy and python-flint. This includes
+the other annulus papers. See the directory guides for individual
+commands and saved output.
+
+\endgroup
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{ann} \emph{The first annulus at a Barnes--Wall center}.
+Companion draft, \code{angular/soft/annulus.pdf}.
+\bibitem{kiss} \emph{An upper bound of 6999 for the 16-dimensional kissing number}.
+Companion draft, \code{angular/record/kiss.pdf}.
+\bibitem{full} \emph{A weighted contact inequality in dimension sixteen}.
+Companion draft, \code{angular/soft/full/soft.pdf}.
+\bibitem{rev} \emph{Reversing the forbidden distance bands in dimension
+sixteen}. Research draft, \code{defect/interpolate/full/even/quad/reverse/reverse.pdf}.
+\bibitem{pay} \emph{Shared contacts and the cost of a distance band}.
+Research draft, \code{defect/interpolate/full/even/quad/reverse/pay/shared.pdf}.
+\end{thebibliography}
+\end{document}

@@ -4,7 +4,7 @@ The aim is the sharp unrestricted packing bound in 16 dimensions. The soft kissi
 
 ## Results at a glance
 
-* **[Global average](mean/README.md)**. The mean score drops to less than 8049 through squared distance six, counting arbitrary mixtures. There is a quadratic penalty for deviations. With only this shared-neighbor cap in addition to the pair tests even the contact sphere costs more than 7842.42.
+* **[Global average](mean/README.md)** · [Paper](mean/weights.pdf). The mean score drops to less than 8049 through squared distance six, counting arbitrary mixtures. There is a quadratic penalty for deviations. With only this shared-neighbor cap in addition to the pair tests even the contact sphere costs more than 7842.42.
 * **[Two common-neighbor bounds](wedge/README.md)**. For every fixed pair, each weight has total strictly below 576. Exact common contacts count as one and the wider weight remains positive below a sum of squared lengths of 9.2.
 * **[The whole first annulus](whole/README.md)**. The sum of positive contact costs over any one neighborhood through squared distance six is less than 8319 at every coefficient from $24576/5$ up. With only pair inequalities of this form even the contact sphere costs more than 8313.78.
 * **[Inverted caps](caps/README.md)** · [Paper](caps/caps.pdf). A second angular inequality for the full first annulus permits arbitrary common contact counts on $(6,8)$ and $(10,12)$. It gives the sharp bound under a distance rule and a weighted test for long chords starting at fourteen.

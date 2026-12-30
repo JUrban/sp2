@@ -4,6 +4,10 @@ The aim is the sharp unrestricted packing bound in 16 dimensions. The soft kissi
 
 ## Results at a glance
 
+* **[Weighted common neighbors](incidence/score/score.pdf)** · [Tests and proof](incidence/score/README.md). A weighted mean of at most 280 gives the sharp density under either of two distance rules. One allows all squared distances through ten. A correction from actual triangles recovers the entire first-order volume loss near the covered reference packings.
+
+* **[Counting contacts through common neighborhoods](incidence/star/README.md)** · **[Only one general gap](incidence/gap/README.md)**. Three estimates price contacts above 4320 by chords seen inside a shared neighborhood. A fourth proves 4320 with the gap from four to six and an additional test confined to those shared neighborhoods.
+
 * **[An unrestricted upper bound of 0.022423511124468](../../tier/README.md)**. Five counts from the individual spheres and mixed groups below improve the general density bound by about 0.0216%. The count for a whole first annulus still needs improvement.
 * **[2160 lines via signed common neighbors](incidence/README.md)**. The absolute products may range over a continuum up to $1/4$ and may also equal $1/2$. The extra condition tests pairs with a common neighbor at absolute product $1/2$.
 

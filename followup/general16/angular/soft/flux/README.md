@@ -38,3 +38,25 @@ python integrals.py
 python integrals.py theta
 python certify.py
 ~~~
+## A second choice with a sharp density consequence
+
+Take $g=16/3$ and replace $27/25$ by $201/200$. Replace the multiplier $(x+4)^2$ of the angular polynomial by $8(x+1)(x+12)/13$. In the first sum on the right, omit $t\ge14$ as well. This works by the opposite cap argument of the [shared-contact paper](../../../defect/interpolate/full/even/quad/reverse/pay/shared.pdf), with a changed multiplier. Now the only positive chords are in $(6,8)$ and $(12,14)$.
+
+Consequently the sharp density upper bound holds if every squared separation lies in
+\[
+  \{4\}\ \cup\ [16/3,8]\ \cup\ [10,12]\ \cup\ [14,16]\ \cup\ \cdots
+\]
+and pairs of squared separation $6<s<8$ have at most
+\[
+   \frac{7\exp(3x-5x^2/12)}{5(1+x)(1+x/12)}
+\]
+common contacts, with $x=4-s/2$. This number always exceeds one. A corresponding weighted mean condition suffices. This result uses the contact kernel and no lattice optimality theorem. It leaves out close pairs, allows few shared contacts at certain separations, and still imposes infinitely many band conditions.
+
+[Second matrices](second.txt) · [Verification](second.log) · [Caps](caps.py). Independent arithmetic by [integer interpolation](grid.py) on slightly larger boxes, with [first](grid.log) and [second](grid2.log) logs. The latter checker needs only the Python standard library. The table of bounds on the Laplace transform is common and still requires the separate integral checks.
+
+~~~sh
+python certify.py second
+python -ISB grid.py
+python -ISB grid.py second
+python -ISB caps.py
+~~~

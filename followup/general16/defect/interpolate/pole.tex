@@ -1,0 +1,702 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Gaussian interpolation at the shells of Barnes--Wall},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}GAUSSIAN INTERPOLATION}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\BWg}{\mathord{\BW}}
+\newcommand{\sine}{\sin}
+\newcommand{\co}{\mathcal C}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\AAa}{\mathcal A}
+\newcommand{\jj}{\mathfrak j}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\fs}{\mathcal F}
+\newcommand{\piv}{\pi i}
+\newcommand{\GH}{\mathscr G}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\powers}{\mathscr P}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Gaussian interpolation at the shells of Barnes--Wall}\\[5pt]
+{\large\color{ink} A moving pole and the cost of the forbidden distances}\\[7pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+\begin{abstract}
+For each Gaussian in dimension sixteen we give an explicit radial
+Schwartz function with nonnegative Fourier transform. The function
+agrees with the Gaussian at the positive shells of the Barnes--Wall
+lattice. Its Fourier transform has double zeros at the positive
+shells of the reciprocal lattice. The sign of the interpolation
+error alternates at consecutive shells. The error gives a signed
+charge on pair distances for arbitrary packings. At Gaussian
+width $\sqrt t$ this charge is $O(t e^{-2\pi t})$ as $t\to\infty$,
+with an explicit limiting function after rescaling. The proof uses
+a pole in the modular contour method and a positive integral for a
+divided difference. No numerical verification is needed.
+\end{abstract}
+
+\section{The interpolation problem}
+
+Use minimum distance two in $\R^{16}$ and the Fourier convention
+$e^{-2\pi i x\cdot\xi}$. For a radial function use a vector or
+a radius as its argument. Thus $s$ in $F(\sqrt s)$ denotes squared
+radius. For $t>0$ put
+\[
+  W_t(x)= t^{-8} e^{-\pi|x|^2/t},\qquad
+              \widehat W_t(\xi)=e^{-\pi t|\xi|^2}.
+\]
+Write $a,b,c$ for the fourth powers of the Jacobi constants
+$\theta_2,\theta_3,\theta_4$ at nome $e^{\pi i z}$ and
+$a_t,b_t,c_t$ for their values at $z=it$.
+
+\begin{theorem}\label{main}
+There is a real radial Schwartz function $F_t$ with
+$G_t=\widehat F_t$ such that
+\begin{align}
+  F_t(0)&=t^{-8}-a_t^2 b_t^2,&
+  G_t(0)&=c_t^2(a_t^2+b_t^2)=:m_t.\label{m}
+\end{align}
+The following are exact signs.
+\begin{enumerate}
+\item For $s>0$ the difference $P_t(\sqrt s)=F_t(\sqrt s)-W_t(\sqrt s)$
+has the sign of $-\sin(\pi s/2)$, with simple zeros at $2,4,6,\ldots$.
+\item $G_t$ is strictly positive except for double zeros at squared
+radii $2,3,4,\ldots$.
+\end{enumerate}
+In particular the pair $P_t,\widehat P_t$ vanishes at all positive
+even squared radii on the first side, and interpolates the values
+and first derivatives of $-\widehat W_t$ at all integral squared
+radii from two on the second side.
+\end{theorem}
+
+On Barnes--Wall the positive squared distances are $4,6,\ldots$,
+and the positive squared lengths of reciprocal vectors are
+$2,3,\ldots$. The latter list is denser. Our construction uses
+the unequal multiplicities of \cite{mod}. We obtain the Gaussian
+term as a residue, keeping the second difference and the modular
+sign used for the zero sets. This is one application of the
+contour approach of Viazovska \cite{via}. The general Fourier
+interpolation results in \cite{rv,stoller} have different data.
+We only interpolate the Gaussian family here.
+
+\section{Consequence for arbitrary packings}
+Define
+\begin{equation}\label{theta}
+ \Theta_t=16\sum_{x\in\BW} W_t(x)
+             =16a_t^2 b_t^2+m_t .
+\end{equation}
+Indeed, by Theorem~\ref{main} and Poisson summation the sum of
+$F_t$ over $\BW$ is $m_t/16$. For clarity one model is
+$\sqrt2\bigcup_c (D_{16}+c/2)$ with $c$ running over the
+32 affine words of length sixteen \cite[Section 2]{mod}.
+Its dual is $2^{-1/2}(H_0\cup(h_0+H_0))$ with
+$h_0=(1/2,\ldots,1/2)$ and $H_0$ all integer lifts of the
+extended Hamming code, by direct pairing. Thus the vanishing
+conditions apply to both lattices.
+
+\begin{cor}\label{pack}
+Let $Y$ be any packing, $B$ a ball of radius $R\ge1$ and
+$N=\#(Y\cap B)$. At $p\in Y$ set
+\[
+  S_t(p)=16\sum_{y\in Y} W_t(y-p)-\Theta_t,\qquad
+  B_t(p)=16\sum_{y\in Y\setminus\{p\}}P_t(y-p).
+\]
+For every fixed $t>0$,
+\begin{equation}\label{inequality}
+ m_t\left(\frac{16N^2}{\vol(B)}-N\right)
+         \le \sum_{p\in Y\cap B}\big(S_t(p)+B_t(p)\big)
+             +O_t(R^{15}).
+\end{equation}
+The same holds without a boundary term per period on a torus,
+using the full periodic lift in the scores. In particular a
+nonpositive total per period suffices for the sharp density bound.
+\end{cor}
+\begin{proof}
+The row sum on the right, with both terms included, is
+$16\sum_{y\in Y}F_t(y-p)-m_t$ by \eqref{m} and \eqref{theta}.
+On a torus apply Fourier positivity to the periodized kernel and
+keep the zero coefficient. For a ball, use the nonnegative
+quadratic form of $F_t$ on
+$\sum_{p\in Y\cap B}\delta_p-(N/\vol(B))\ones_B\,dx$.
+Replacing convolutions against volume by integrals on the full
+space introduces $O_t(R^{15})$ in total, as does extending the
+second site to all of $Y$. Indeed $N/\vol(B)$ is bounded, the
+number of sites or volume in each interior boundary layer of
+width one is $O(R^{15})$, and all the kernel tails beyond depth
+$j$ are $O_t((1+j)^{-2})$ by rapid decay and separation.
+\end{proof}
+At packing separations the positive charges in $B_t$ come exactly
+from squared distances in $(6,8),(10,12),\ldots$. The sharp upper
+ball density sought is $\pi^8/(16\cdot8!)$. We have no general
+upper bound on the right of \eqref{inequality} that proves it.
+The earlier finite test \cite{price} has an unspecified cost
+on a finite list of shortened intervals and allows fixed slack.
+Here all intervals enter, with the exact charge at each distance.
+
+\section{The seed on the imaginary axis}
+
+We use $q=e^{\pi i z}$ and the theta identities \cite{dlmf}
+\begin{gather}
+ b=a+c,\qquad
+ (a,b,c)(z+1)=(-a,c,b)(z),\qquad
+ (a,b,c)(-1/z)=-z^2(c,b,a)(z).
+\end{gather}
+All three are holomorphic and nonzero on the upper half-plane.
+Put
+\[
+ \ell=\log(a/b),\qquad h=\frac{c^2}{ab},\qquad
+ \Phi=\frac{a+b}{abc^2},\qquad
+ \psi=-\Phi\ell-\frac2{abc},\qquad J=\frac c{a^2b^2},
+\]
+using the real logarithm on the imaginary axis and analytic
+continuation. With $V z=z/(1-z)$ one has
+\begin{align}
+  h(z+2)&=h(Vz)=h(z),\qquad
+              h'(z)=-\pi i(a+b)h,\label{h}\\
+  \ell(z+2)&=\ell(z)+2\pi i,\qquad
+              \ell(Vz)=-\ell(z),\\
+  \psi(z+2)&=\psi(z)-2\pi i\Phi(z),\quad J(z+2)=J(z),\\
+  (1-z)^6\psi(Vz)&=-\psi(z),\qquad
+                         (1-z)^6J(Vz)=-J(z). \label{minus}
+\end{align}
+Indeed $(a,b,c)(Vz)=(1-z)^2(b,a,-c)(z)$. The logarithmic
+identity at $V$ follows at the cusp zero using
+$\ell(-1/z)=\log(c/b)$, with the latter tending to zero at
+infinity. For the derivative note that $\ell'/c$ is invariant
+under both $z\mapsto z+1$ and $z\mapsto-1/z$ by differentiation.
+It is holomorphic and tends to $\pi i$ at infinity, hence is that
+constant by compactness of the modular curve. Now
+$h=(1-a/b)^2/(a/b)$ gives \eqref{h}.
+
+The essential positive kernel is, for $u\ge0$,
+\begin{equation}\label{M}
+             M(u)=2\int_0^1\frac{x^2}{4+(1-x^2)u}\,dx .
+\end{equation}
+On the imaginary axis, $\psi=J M(h)$. To see this set
+$v=c/(a+b)\in(0,1)$, so
+$h=4v^2/(1-v^2)$ and $-\ell=2\operatorname{atanh}v$.
+Both expressions for $\psi/J$ are
+$(1-v^2)(\operatorname{atanh}v-v)/(2v^3)$.
+Put
+\[
+      H=h(it),\quad B=H M(H),\quad D=\frac{c_t^4}{4\pi H},
+      \qquad
+      \Psi(z)=D\,\frac{h(z)\psi(z)-B J(z)}{h(z)-H}.
+\]
+In particular the apparent pole at $it$ is removable. The
+positive divided difference formula is
+\begin{equation}\label{pos}
+ \frac{\Psi(iy)}{D J(iy)}
+   =8\int_0^1\frac{x^2\,dx}
+         {(4+(1-x^2)h(iy))(4+(1-x^2)H)} .
+\end{equation}
+It gives real analytic dependence on $t$ in a neighborhood of
+each positive parameter.
+
+\section{The nonnegative Fourier side}
+
+For $s>1$ define the proposed transform by
+\begin{equation}\label{G}
+      G_t(\sqrt s)=4\sin^2(\pi s)\int_0^\infty
+                               \Psi(iy)e^{-\pi s y}\,dy .
+\end{equation}
+At $y\downarrow0$ we have $h(iy)\to0$ and
+$J(iy)=O(y^6e^{-\pi/y})$ by inversion. At large $y$ put
+$L=\log16$, $l=\pi y-L$. The expansion is
+\begin{equation}\label{polar}
+ \frac{\Psi(iy)}D =
+ \frac{e^{\pi y}}{16}(l-2-B)
+   +(H+2)l+\frac12-H(2+B)+O_t((1+y)e^{-\pi y}).
+\end{equation}
+In fact $\psi(iy)=(l-2)e^{\pi y}/16+2l+1/2+O((1+y)e^{-\pi y})$
+by the theta series. Use
+$\Psi/D=\psi+(H\psi-BJ)/(h-H)$,
+$h=e^{\pi y}/16+O(1)$ and
+$J/(h-H)=e^{\pi y}/16+H+O_t(e^{-\pi y})$.
+
+After subtracting the first term of \eqref{polar}, restore its
+integral by adding, inside the factor $4\sin^2(\pi s)$,
+\begin{equation}\label{pole}
+       \frac D{16\pi}\left(\frac1{(s-1)^2}
+                                      -\frac{L+2+B}{s-1}\right).
+\end{equation}
+This continues \eqref{G} to $s>0$. It gives $G_t(1)=\pi D/4$.
+Subtracting the affine part as well continues through zero, with
+$G_t(0)=4\pi D(H+2)=m_t$. These formulas define a radial Schwartz
+function. Near zero in squared radius they are analytic. For
+large $s$ the contribution from small heights and its derivatives
+decay faster than any power by the bound on $J$, and the remaining
+integrals decay exponentially. Moreover the inverse Fourier
+transform at a fixed point depends real analytically on $t>0$.
+Indeed \eqref{pos} is holomorphic in $H$ for $\Re H>0$, and the
+bounds used after the subtractions in \eqref{polar} are locally
+uniform there, using the holomorphic theta factors near $it$.
+They allow integration of the inverse Fourier transform locally
+uniformly in the complex parameter.
+It remains to check positivity on $0<s<1$, since \eqref{pos}
+already proves it away from the listed zeros on $s>1$ and shows
+that those zeros are double. Term \eqref{pole} is positive.
+The subtracted integrand is also positive. Indeed this follows
+from \eqref{pos} when $l\le2+B$. Otherwise the increase of
+$uM(u)$ gives
+\[
+  \frac{M(H)-M(h)}{h-H}\le\frac{M(H)}h,\qquad
+                  \Psi/D\ge\psi-BJ/h=\psi-B/(abc).
+\]
+Since $1/(abc)=\Phi v$ we have $\Psi/D\ge\Phi(-\ell-2-B)$.
+The Jacobi products give $a/b<16q$ and $ac^2<16q$ at real
+$0<q<1$. Explicitly,
+\[
+ \frac a{16qb}=\prod_{j\ge1}
+       \left(\frac{1+q^{2j}}{1+q^{2j-1}}\right)^8,\qquad
+ \frac{ac^2}{16q}=\prod_{j\ge1}
+       (1-q^{2j})^{12}(1+q^{2j})^8(1-q^{2j-1})^{16}.
+\]
+Thus $-\ell>l$ and $\Phi>1/(16q)$, giving the desired bound.
+
+\section{The physical kernel}
+
+Put $w=1/2+iy$ and $w'=-1/2+i/(4y)$ for $y>0$. Write
+\[
+ b(w')=U-iV_0,\qquad \alpha=\arg(U+iV_0)\in(0,\pi).
+\]
+Here $c(w')=U+iV_0$ and $a(w')=-2iV_0$ by the series,
+so $V_0>0$ by nonvanishing and the expansion at infinity.
+Let
+\begin{align}
+  K(y)&=(2y)^6\frac{V_0-U\alpha}{V_0^2(U^2+V_0^2)},&
+  K_J(y)&=(2y)^6\frac{2V_0}{(U^2+V_0^2)^2},\\
+  u(y)&=4\sin^2\alpha,&
+  K_t(y)&=D\,\frac{u(y)K(y)+B K_J(y)}{u(y)+H} .\label{Kt}
+\end{align}
+All are strictly positive. In particular
+$V_0-U\alpha>0$ by the increase of
+$\sin\alpha-\alpha\cos\alpha$ on $(0,\pi)$.
+
+We claim the inverse transform $F_t$ of $G_t$ is given by
+\begin{equation}\label{F}
+  F_t(\sqrt s)=W_t(\sqrt s)-
+    2\sin(\pi s/2)\int_0^\infty K_t(y)e^{-\pi sy}\,dy
+                                           \qquad(s>0).
+\end{equation}
+First the identities used in the inversion are
+\begin{align}
+ h(2-1/w)&=-u(y),\qquad i w^6\Psi(2-1/w)=K_t(y),\\
+ i w^6\psi(2-1/w)&=K(y),\qquad i w^6 J(2-1/w)=K_J(y).
+\end{align}
+Indeed $2-1/w=-1/w'$ and $(w/w')^6=-(2y)^6$. Apply inversion
+to $w'$ using
+\[
+  z^6\psi(-1/z)=
+          \frac{(b+c)\log(c/b)+2a}{bca^2},\qquad
+  z^6 J(-1/z)=-\frac a{b^2 c^2},\qquad
+           h(-1/z)=\frac{a^2}{bc}.
+\]
+The logarithm at $w'$ is $2i\alpha$ by continuation from high
+on the same line. This remains true when $U$ becomes negative.
+
+At small $y$, $K,K_J=O(y^6e^{-\pi/(4y)})$ by these formulas
+(the numerator of the first quotient vanishes to third order
+in $a/b$). At large $y$,
+\begin{align}
+ u(y)&=256e^{-2\pi y}+O(e^{-4\pi y}),&
+ K_J(y)&=O(e^{-\pi y}),\nonumber\\
+ K(y)&=\frac{\pi}{64}e^{2\pi y}+O(1),&
+ K_t(y)&=\frac{4\pi D}H+O_t(e^{-\pi y}).\label{ends}
+\end{align}
+For this end use $w$ in the inversion formulas and
+$\psi(z+2)=\psi(z)-2\pi i\Phi(z)$. Here
+$w^6\Phi(-1/w)=-(b+c)/(bca^2)=-1/(128 q_w^2)+O(1)$
+with $q_w=i e^{-\pi y}$. These bounds prove convergence
+in \eqref{F} and analyticity in the positive parameter.
+They give $P_t(0)=-4\pi D/H=-a_t^2 b_t^2$ by taking the
+limit. Thus \eqref{F} will prove the rest of Theorem~\ref{main}.
+
+\section{Fourier inversion with a moving pole}
+
+We prove \eqref{F} first for all sufficiently large $t$. Write
+$E_s(z)=e^{\pi i s z}$. With a seed $A$ define
+\begin{equation}\label{contour}
+ \mathcal L[A](\sqrt s)=i\left(
+  \int_2^i A(z-2)E_s(z)\,dz+
+  \int_{-2}^i A(z+2)E_s(z)\,dz-
+       2\int_0^i A(z)E_s(z)\,dz\right).
+\end{equation}
+Take vertical segments to height one followed by horizontal ones.
+First allow any $A$ that is a sum of $\psi$ and $J$ multiplied
+by polynomials in $h$. The integrals converge in Schwartz space
+by the inverted cusp estimates just given. The endpoint can
+be moved jointly since $A(z-2)+A(z+2)=2A(z)$.
+
+\subsection{Polynomial seeds}
+
+For $s>2$, Fourier transformation of \eqref{contour} gives
+\begin{equation}\label{inverse}
+ \widehat{\mathcal L[A]}(\sqrt s)
+       =-2\sin(\pi s/2)\int_0^\infty
+                    i w^6 A(2-1/w)e^{-\pi sy}\,dy,\quad
+                       w=1/2+iy.
+\end{equation}
+Here are the orientation and convergence details. Transform a Gaussian
+to $z^{-8}E_s(-1/z)$, then set $w=-1/z$. The three coefficients
+after the change of variables, apart from $i$ and the scalar
+$-2$ on the third, are
+\[
+   A_-(w)=w^6 A(-2-1/w),\quad A_+(w)=w^6 A(2-1/w),\quad
+                    A_0(w)=w^6 A(-1/w).
+\]
+The initial ends are $-1/2,1/2,i\infty$ respectively.
+The first two may start vertically since the change in each
+original approach is horizontal of order the square of the height.
+The shifted seed has exponential cusp decay uniformly on these
+connecting segments by inversion. Now
+$A_-+A_+=2A_0$, and $A_-(w-1)=-A_+(w)$ by \eqref{minus}
+since $V(2-1/w)=-2-1/(w-1)$. Send the common endpoint to
+$i\infty$. At bounded real parts $h(-1/w)$ decays, $A_0$ decays
+exponentially and $A_\pm$ grow at most as $O(e^{2\pi\Im w})$
+by the inversion formulas. Hence the horizontal joins disappear
+and only the two vertical integrals remain. The shift by one
+gives exactly \eqref{inverse}.
+\subsection{Two ways of evaluating the same contour}
+
+For large $t$, $H$ is large and $h$ is bounded on every translated
+seed path of \eqref{contour}, extending to zero at its initial cusp.
+Expand $(h-H)^{-1}$ geometrically there. This gives
+$\mathcal L[\Psi]$ as a convergent sum of polynomial-seed
+integrals in Schwartz space. Indeed the ratio is uniformly
+bounded away from one in modulus, and the same exponential
+cusp bound dominates all Schwartz seminorms of the integrated
+Gaussians, up to polynomial factors at the initial ends.
+On the right of \eqref{inverse}, $|h(2-1/w)|\le4$ and
+$K,K_J$ are integrable with weight $e^{-\pi s y}$ for $s>2$,
+so this expansion also sums under that integral. It follows that
+\begin{equation}\label{part}
+  \widehat{\mathcal L[\Psi]}(\sqrt s)
+        =-2\sin(\pi s/2)\int_0^\infty K_t(y)e^{-\pi sy}\,dy .
+\end{equation}
+This holds for all $s>0$ by analytic continuation. On the left the
+original transformed finite contours are analytic there, since
+only the approach corresponding to $w\to i\infty$ can have
+unbounded imaginary part in the transformed Gaussian. On the
+right use \eqref{ends}.
+
+On the other hand, we claim that
+\begin{equation}\label{residue}
+         \mathcal L[\Psi](\sqrt s)=G_t(\sqrt s)- e^{-\pi t s}.
+\end{equation}
+Send the endpoint of \eqref{contour} up from $i$ to $i\infty$,
+detouring just to the \emph{right} of $it$ (positive real side).
+The sum of the three integrands along the common added path is
+zero. For $s>1$ the horizontal joins at the top again disappear,
+now by \eqref{polar} and the shift formulas. We want to use three
+vertical lines of real parts $2,-2,0$.
+
+All possible poles in the regions of deformation are easy to
+locate for large $t$. Above height one consider $h$ as a function
+of $q$. Its Laurent series starts with $1/(16q)$, so $1/h$ is
+one-to-one sufficiently close to zero. On the remaining closed
+annulus up to $|q|=e^{-\pi}$, $h$ is bounded. Consequently
+$h(z)=H$ in this region only at $it+2j$ for $j\in\Z$. The three
+new vertical lines pass through removable singularities of their
+respective integrands. The right integral has no pole between
+its current and desired paths. The central integral has no pole
+at $it$. The left integral crosses just the pole at $it$.
+
+In detail, for that last integral use
+\[
+  \Psi(z+2)=\Psi(z)-2\pi i D\,\frac{h(z)\Phi(z)}{h(z)-H}.
+\]
+The residue of the second term at $it$ is
+\[
+   \frac{-2\pi i D H\Phi(it)}{-\pi i (a_t+b_t)H}
+                 =\frac{2D}{a_t b_t c_t^2}=\frac1{2\pi}.
+\]
+The old left path followed by the reverse of the new one
+and the top join surrounds the pole counterclockwise. Thus
+the old expression receives
+$i(2\pi i)e^{-\pi ts}/(2\pi)=-e^{-\pi ts}$ in addition to
+the new. The vertical paths give exactly \eqref{G} by the two
+shifts, proving \eqref{residue} for $s>1$ and by analyticity
+for all $s>0$. By continuity it holds also at zero.
+
+Combining \eqref{part}, \eqref{residue} and the transform of
+the Gaussian proves \eqref{F} for large $t$. Real analyticity
+on the connected interval $0<t<\infty$ extends it to every
+positive $t$. This completes the proof of Theorem~\ref{main}.
+
+\section{How large is the charge?}
+
+Define the old modular function at $s>2$ by \cite[Section 2]{mod}
+\[
+       f(\sqrt s)=-2\sin(\pi s/2)\int_0^\infty K(y)e^{-\pi s y}\,dy.
+\]
+It has $f(0)=\pi/2$, $\widehat f(0)=8\pi$.
+The new function allows a comparison for every separation with
+a constant independent of that separation.
+
+\begin{prop}\label{large}
+For $s>2$,
+\begin{align}
+ 0\le \frac{16 P_t(\sqrt s)}{m_t}\bigg/
+                         \frac{2 f(\sqrt s)}{\pi}
+   &\le \frac2{H+2}\min\left(1,\frac{4+6B}{H}\right)\label{price}
+\end{align}
+using the continuous quotient at a common zero. This upper
+bound is $O(t e^{-2\pi t})$ as $t\to\infty$. At each fixed $s>2$,
+\begin{align}
+ \lim_{t\downarrow0}\frac{16 P_t(\sqrt s)}{m_t}
+          &=\frac{2 f(\sqrt s)}{\pi},\\
+ \lim_{t\to\infty}\frac{16 P_t(\sqrt s)}{t e^{-2\pi t}}
+          &=-2048\sin(\pi s/2)\int_0^\infty K_J(y)e^{-\pi s y}\,dy.
+                                                     \label{limit}
+\end{align}
+\end{prop}
+\begin{proof}
+For $0<\alpha<\pi$,
+\[
+   \frac K{K_J}=
+      \frac{\sin\alpha-\alpha\cos\alpha}{2\sin^3\alpha}\ge\frac16.
+\]
+Indeed the derivative of
+$3(\sin\alpha-\alpha\cos\alpha)-\sin^3\alpha$ is
+$3\sin\alpha(\alpha-\sin\alpha\cos\alpha)>0$.
+Also $B\le H/6$ by \eqref{M}. Thus $K_t/(D K)$ lies between
+zero and the indicated minimum by \eqref{Kt}. Use
+$m_t=4\pi D(H+2)$ for \eqref{price}. As $t\downarrow0$ we
+have $H\to0$, $B\to0$ and $u(y)>0$ at each fixed height.
+The first limit follows by dominated convergence. As
+$t\to\infty$, $H\sim e^{\pi t}/16$, $B\sim\pi t$ and
+$D\sim4e^{-\pi t}/\pi$. Thus
+$K_t/(t e^{-2\pi t})\to64K_J$, dominated by a constant times
+$K$. This proves \eqref{limit}.
+\end{proof}
+The limit on the large-width side equals
+$8\widehat K_{\rm vis}(\sqrt{s/2})$ for the kernel of
+\cite[Section 2]{visible}. Indeed the positive integrand there
+is $i a(-1/2+iy)/|b(-1/2+iy)|^4=K_J(y)$ by inversion.
+Thus the two ends of the family recover respectively the
+original forbidden-distance sign and the reciprocal one.
+\section{Positive semidefinite order at all widths}
+
+The parameter $H=h(it)$ runs from zero to infinity and is strictly
+increasing by \eqref{h} and theta inversion. Use $t=t(H)$.
+Write $k_H=16 F_t/m_t$, so $\widehat k_H(0)=16$.
+There is an ordering much stronger than nonnegativity alone.
+
+\begin{theorem}\label{order}
+For each frequency $\xi$, $\widehat k_H(\xi)$ is completely
+monotone as a function of $H>0$. For $k\ge1$,
+\begin{equation}\label{mono}
+             (-\partial_H)^k \widehat k_H(\xi)\ge0
+\end{equation}
+with equality just at zero and the spheres of squared radii
+$2,3,\ldots$. In particular the matrices
+$\big(k_H(p_i-p_j)\big)_{ij}$ on arbitrary finite sets decrease
+in positive semidefinite order as $t$ increases.
+\end{theorem}
+\begin{proof}
+Put $\Xi_H=\Psi/D$ and $B_H=H M(H)$. For a function $r$ of
+the positive real parameter put
+\[
+  \mathcal T_k r=\frac{(H+2)^{k+1}}{k!}
+          (-\partial_H)^k\left(\frac{r}{H+2}\right).
+\]
+Thus $\mathcal T_k 1=1$. Since $m_t=4\pi D(H+2)$, it suffices to
+prove positivity in the transform formula with seed
+$Z=\mathcal T_k\Xi_H$ in place of $\Psi$. The analytic continuation
+and local uniform bounds of Section 4 allow differentiation.
+
+On the imaginary axis $\Xi_H$ is a positive superposition of
+$(1+AH)^{-1}$ by \eqref{pos}, where $A=(1-x^2)/4$.
+For $0\le A\le1/4$ partial fractions give
+\begin{align}
+  \mathcal T_k\left(\frac1{1+AH}\right)
+   &=\frac{1-(A(H+2)/(1+AH))^{k+1}}{1-2A}>0,\\
+  \mathcal T_k\left(\frac H{1+AH}\right)
+   &\ge\frac{-2}{1-2A}.
+\end{align}
+The second inequality follows by writing $H=(H+2)-2$, or
+by separating the residue at $H=-2$ and a nonnegative remainder.
+Hence $Z>0$ and $\beta=\mathcal T_k B_H\ge -2M(-2)\ge-2/3$,
+using \eqref{M} extended to $-2$.
+
+The identity
+\[
+           \Xi_H=\psi-\frac{B_H}{abc}+\frac Hh\Xi_H
+\]
+implies
+\begin{equation}\label{beta}
+                      (1+2/h) Z\ge \psi-\frac{\beta}{abc}.
+\end{equation}
+Indeed $\mathcal T_k((H+2)\Xi_H)\ge0$ by the positive
+superposition. The new leading exponential in \eqref{polar} is
+$e^{\pi y}(l-2-\beta)/16$. To bound $Z$ below by this term
+it suffices to consider $l\ge2+\beta$. With $\lambda=a/b$,
+\eqref{beta} gives
+\[
+ abc\,Z\ge
+   \frac{(1-\lambda^2)(-\ell)-(1-\lambda)^2(2+\beta)}
+        {1+\lambda^2}
+       \ge l-2-\beta .
+\]
+For the last inequality use $-\ell>l$ and
+$\lambda l\le l e^{-l}\le1/e<2+\beta$.
+Now $abc=16q\prod_{j\ge1}(1-q^{2j})^{12}\le16q$.
+This proves the subtracted-integrand bound.
+The continued pole term \eqref{pole} with $D=1$ and $B=\beta$
+is positive for $0<s<1$, and the value at $s=1$ is positive.
+The assertion above one follows from $Z>0$ and the sine square,
+and at zero from normalization. This proves \eqref{mono}.
+For the final assertion integrate against
+$|\sum_j z_j e^{2\pi i p_j\cdot\xi}|^2$ for arbitrary complex
+coefficients and apply Fourier inversion.
+\end{proof}
+
+For a periodic packing with $N$ sites per cell of volume $V$ put
+$L=16N^2/V-N$. The difference
+\[
+     \frac1{m_t}\sum_{p\ \mathrm{in\ cell}}(S_t(p)+B_t(p))-L
+\]
+is also completely monotone in $H$. Indeed this is just the sum
+of the nonzero reciprocal terms for $k_H$ with nonnegative
+coefficients, by Poisson summation. The result gives simultaneous
+constraints on changes with width even when no individual distance
+is restricted. It does not give the needed opposite sign on the
+total scores.
+
+\section{A positive kernel singling out contacts}
+
+The first width derivative at the narrow end has a particularly
+simple sampling rule. Here $\partial_H$ always differentiates
+the normalized function, including the change of mass.
+
+\begin{cor}\label{end}
+There is a real radial Schwartz function $A$ with $\widehat A\ge0$,
+$\widehat A(0)=0$ and double spectral zeros at squared radii
+$2,3,\ldots$, satisfying
+\[
+  A(0)=4320,\quad A(\sqrt2)=120,\quad A(2)=-1,\qquad
+  \operatorname{sign} A(\sqrt s)
+       =\operatorname{sign}(-\sin(\pi s/2))\quad(s>4).
+\]
+In particular, for every finite packing and real marks $w_p$,
+\[
+   \sum_{p\ne q} -A(p-q)w_p w_q\le 4320\sum_p w_p^2 .
+\]
+Uniform marks on Barnes--Wall attain equality per period.
+\end{cor}
+\begin{proof}
+The normalized multiplier extends analytically across $H=0$
+in Schwartz space. Indeed the seed $\Xi_H$ in \eqref{pos} and
+the subtractions in \eqref{polar} extend across zero by
+\eqref{M}, with locally uniform bounds as in Section 4.
+Use $A=-8192\,\partial_H k_H|_{H=0}$. The sign and zero orders
+of its transform follow from the proof of Theorem~\ref{order},
+which also works at zero parameter. Put $p=e^{-\pi/t}$.
+By theta inversion
+$H\sim256p^2$ and
+$t^8m_t=a_{1/t}^2(c_{1/t}^2+b_{1/t}^2)
+ =512p^2(1+120p^2+O(p^4))$. At squared radius two
+$k_H$ is $16p^2/(t^8m_t)$, giving $A(\sqrt2)$.
+At squared radius four
+the value of $k_H$ is $16p^4/(t^8m_t)\sim H/8192$.
+All larger even shells give zero derivative. Poisson summation on
+Barnes--Wall gives $A(0)$ since there are 4320 contacts.
+
+For $s>4$ the Gaussian term in $k_H$ is $o(H)$. The right
+derivative at zero of the normalized physical Laplace factor,
+with sign reversed, is
+\[
+  -\left.\partial_H\left(\frac{16K_t}{m_t}\right)\right|_{0}
+      =\frac2\pi\left(\frac K2+\frac{K-K_J/6}{u}\right)>0.
+\]
+Use \eqref{Kt}, $M(0)=1/6$ and the comparison in Proposition 3.
+For dominated convergence the difference quotients are bounded
+by $C K(1+1/u)$. This grows at most as $e^{4\pi y}$ at
+infinity and at most as $O(y^6e^{\pi/(4y)})$ at zero, so a
+cancellation at the latter end must be retained. There use
+$B=HM(H)$ and
+$\lvert K-K_J/6\rvert\le C u K$ by Taylor expansion at
+$\alpha=0$. Consequently
+$|K-M(H)K_J|/(u+H)\le C K$ for small heights, as required.
+This gives the sign by \eqref{F}. The marked bound follows by
+positive semidefiniteness, and equality by summing the row.
+\end{proof}
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{via} M. Viazovska,
+\href{https://arxiv.org/abs/1603.04246}{The sphere packing problem
+in dimension 8}.
+\bibitem{rv} D. Radchenko and M. Viazovska,
+\href{https://arxiv.org/abs/1701.00265}{Fourier interpolation
+on the real line}.
+\bibitem{stoller} M. Stoller,
+\href{https://arxiv.org/abs/2002.11627}{Fourier interpolation
+from spheres}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/20.5}{20.5},
+\href{https://dlmf.nist.gov/20.7}{20.7} and
+\href{https://dlmf.nist.gov/23.15}{23.15}.
+\bibitem{mod} \emph{A modular Fourier bound for sphere packing in
+dimension 16 with forbidden distances}, \code{followup/solo16/modular.pdf}.
+\bibitem{price} \emph{Gaussian tests with an exponentially small price},
+\code{../cardinal/mean/spokes/gauss/price.pdf}.
+\bibitem{visible} \emph{A spectral condition for sharp sphere packing},
+\code{../../visible/visible.pdf}.
+\end{thebibliography}
+\end{document}

@@ -128,7 +128,7 @@ def hankel(fn, s, order):
 
 
 def bw(t):
-    # Theta series at the two periods. Use only unit vectors in Hamming space here.
+    # Separate the integer and half-odd sites. Use the Hamming weight enumerator.
     g = mp.exp(-mp.pi / t)
     even = 1 + 2 * mp.fsum(g ** (4 * j * j) for j in range(1, 40))
     odd = 2 * mp.fsum(g ** ((2 * j + 1) ** 2) for j in range(40))

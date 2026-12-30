@@ -1,0 +1,482 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Paying for an annulus by averaging over contacts},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}AVERAGED CONTACT COST}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\ave}{\operatorname{avg}}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\m}{\mathbf m}
+\newcommand{\val}{\mathcal W}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\begin{center}
+  {\Large\bfseries\color{ink} Paying for an annulus by averaging over contacts}\\[5pt]
+  {\small\sffamily\color{leaf} Weighted spherical codes in dimension sixteen}
+\end{center}
+\begin{abstract}
+A sharp contact bound does not immediately give a sharp bound on
+the weighted number of neighbors. Even the full Barnes--Wall
+contact shell admits thousands of extra neighbors in the first
+positive annulus of a modular kernel. We give two inequalities
+for arbitrary packings. They account for every neighbor of squared
+distance from $5.25$ to $6$, or from $16/3$ to $6$, by allowing costs
+on specific triangles. The proof extends a contact polynomial by
+matrices of order at most four, then exchanges two vertices.
+The second inequality gives a sharp density theorem under a
+band condition and a bound on common contacts. Both inequalities
+have small rational certificates.
+\end{abstract}
+
+\section{Results}
+
+Let $X\subset\R^{16}$ have minimum separation at least two. Write
+$s_{pq}=|p-q|^2$, $\Sa_p=\{q\in X:s_{pq}=4\}$ and
+$m(p,q)=|\Sa_p\cap\Sa_q|$. We use upper uniform number density,
+the limsup as $r\to\infty$ of the supremum of $\#(X\cap B)/\vol B$
+over balls $B$ of radius $r$. For $6<s<8$ put
+\[
+  x=4-s/2,\qquad
+  b(s)=\frac{7\exp(3x-5x^2/12)}{5(1+x)(1+x/12)} .
+\]
+
+\begin{theorem}\label{main}
+Suppose every squared separation is in
+\begin{equation}\label{bands}
+       \{4\}\ \cup\ [16/3,8]\ \cup\
+                  \bigcup_{j\ge2}[4j+2,4j+4].
+\end{equation}
+Suppose also that $m(p,q)\le b(s_{pq})$ whenever $6<s_{pq}<8$.
+Then $\dens(X)\le1/16$, giving upper ball density
+$\pi^8/(16\cdot8!)$. The bound is attained by Barnes--Wall.
+Periodic equality forces all squared distances even.
+\end{theorem}
+
+One shared contact is always allowed since $b$ increases in $x$
+by logarithmic differentiation and starts at $1.4$. For example
+at $s=7$ one can have three. A weighted mean version appears
+in Section~\ref{application}. Compared to the common-contact
+criterion in \cite{pay}, we allow the entire new interval $[16/3,6)$
+and have a smaller budget on $(6,8)$. The theorem leaves the
+unrestricted problem open.
+
+The relevant weight is $w(s)=G_C(\sqrt s)$,
+$C=24576/5$, with the positive definite function $G_C$ of
+\cite{rev}. It has $w(4)=1$ and, for $s>4$,
+\begin{equation}\label{laplace}
+    w(s)=\sin(\pi s/2)J(s),\qquad
+    J(s)=\int_0^\infty j(y)e^{-\pi s y}\,dy ,
+\end{equation}
+with the positive increasing seed $j$ recalled in Section~\ref{check}.
+This explains the choice of bands in \eqref{bands} except for
+$[16/3,6)$, where the weight is strictly positive.
+\newpage
+\section{The averaged inequality}
+
+Use either row of the following table. Here $x=4-s/2$ and
+\begin{equation}\label{polys}
+       R(s)=\frac{L(x)x(x^2-1)(x^2-4)}{46080},
+   \qquad\psi(s)=-R(s).
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Row & $g$ & $\lambda$ & $L(x)$ & set $I$ of retained chords\\
+\midrule
+A & $21/4$ & $27/25$ & $(x+4)^2$ & $[4,g)\cup[6,16]$\\
+B & $16/3$ & $201/200$ & $8(x+1)(x+12)/13$ & $[4,g)\cup[6,14)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $\psi(s)>0$ on $[g,6)$. Put
+$\Y_p=\{y\in X:g\le s_{py}<6\}$. Define three sums, counting
+ordered pairs throughout,
+\begin{align*}
+ W_p&=\sum_{y\in\Y_p} w(s_{py}),\\
+ U_p&=\sum_{\substack{u,v\in\Sa_p,\ u\ne v\\s_{uv}\in I}} R(s_{uv}),\\
+ T_p&=\sum_{\substack{u\in\Sa_p,\ y\in\Y_p\\4<s_{uy}<g}}\psi(s_{py}).
+\end{align*}
+\begin{theorem}\label{avg}
+For any nonempty finite or periodic packing, averaging over
+all sites or over a period respectively,
+\begin{equation}\label{average}
+         \ave_p\big(|\Sa_p|+\lambda W_p\big)
+           \ \le\ 4320+\ave_p(U_p+T_p).
+\end{equation}
+For an arbitrary packing the same inequality holds for sums
+over $p\in X\cap B$, with $4320$ multiplied by the number of such
+sites and an additive error $O(r^{15})$ for balls $B$ of radius
+$r\ge1$.
+\end{theorem}
+The full price on the right is explicit. In row A only chords
+in $(6,8)$ and $(10,12)$ can give positive summands of $U_p$.
+In row B these intervals are $(6,8)$ and $(12,14)$.
+The sum $T_p$ vanishes if there are no squared distances in $(4,g)$.
+One may keep the negative contributions of $U_p$.
+
+\begin{proof}[Reduction to one site]
+At a single site we claim
+\begin{equation}\label{site}
+ |\Sa_p|+\lambda W_p
+   \ \le\ 4320+U_p+T_p
+     +\sum_{\substack{u\in\Sa_p,\ y\in\Y_p\\s_{uy}=4}}\psi(s_{py})
+     -\sum_{\substack{u,v\in\Sa_p\\g\le s_{uv}<6}}\psi(s_{uv}).
+\end{equation}
+In the first extra sum exchange $p$ and $u$. Its terms then
+cancel the last sum at the new center, including both orders of
+the two contacts. For a ball, only contacts crossing the boundary
+can fail to cancel. All neighbor counts at bounded distance are
+bounded by volume comparison. This proves the reduction.
+\end{proof}
+This change of center matters. For the single site of \cite{ann}
+with $4320$ Barnes--Wall contacts and $4096$ additional neighbors
+of squared radius $16/3$, both $U_p$ and the last sum vanish.
+Each extra neighbor has $135$ contacts with $\Sa_p$.
+\newpage
+\section{Extending the spherical polynomial}
+
+Let $Z_k$ be normalized zonal polynomials for the unit sphere
+in $\R^{16}$, with $Z_0=1$, $Z_1=z$ and
+\[
+  (k+14)Z_{k+1}=(2k+14)zZ_k-kZ_{k-1}.
+\]
+Write $R(8-8z)=\sum_{k=0}^7 b_k Z_k(z)$.
+All $b_k>0$ and $b_0=1/4320$, as also checked in
+Section~\ref{check}. For $s\in[g,6]$ put
+\[
+ a_s=\frac{6-s}{6-g},\quad
+ v_s=(1,1-2a_s,(1-2a_s)^2)^\top,\quad
+ h_s=\frac{\sqrt s}4,\quad l_s=\frac{s+4-g}{4\sqrt s}.
+\]
+\begin{lemma}\label{positive}
+There are rational columns $c_0,\ldots,c_7$ of size three and
+symmetric rational matrices $D_0,\ldots,D_{14}$ of order three with
+\[
+  \begin{pmatrix}b_k&c_k^\top/2\\ c_k/2&D_k\end{pmatrix}\succ0
+      \ (0\le k\le7),\qquad D_k\succ0\ (8\le k\le14).
+\]
+With $s,t\in[g,6]$, put
+\[
+ H_s(z)=\sum_{k=0}^7 (c_k^\top v_s)Z_k(z),\qquad
+ F_{st}(z)=\sum_{k=0}^{14} (v_s^\top D_k v_t)Z_k(z).
+\]
+Then the following hold on the entire indicated domains,
+\begin{align}
+ H_s(z)&<0 &&(-1\le z\le l_s), \label{nocost}\\
+ a_s H_s(z)&\le\psi(s) &&(l_s\le z\le h_s),\label{smallcost}\\
+ F_{st}(z)&<0 &&\left(-1\le z\le\frac{s+t-4}{2\sqrt{st}}\right),\label{outer}\\
+ 4320a_s c_0^\top v_s-a_s^2 F_{ss}(1)&\ge\lambda w(s).
+       \label{diagonal}
+\end{align}
+The last inequality is strict for $s<6$.
+\end{lemma}
+The finite verification of this lemma is given below.
+For each direction from $p$ use its unit normalization.
+Sum the positive kernels of the lemma on the disjoint union
+$\Sa_p\cup\Y_p$, with coefficient vectors $(1,0,0,0)^\top$
+on contacts and $(0,a_s v_s^\top)^\top$ on $\Y_p$,
+removing the first entry above degree seven. In degree zero
+subtract $4320$ copies of the contact vector from the sum of
+the coefficient vectors. By the spherical harmonic addition
+formula, or the Schur product theorem, this gives
+\begin{align}
+ 0\le{}&
+   \sum_{u,v\in\Sa_p} R(s_{uv})
+   +\sum_{u\in\Sa_p,\,y\in\Y_p} a_s H_s(z_{uy})
+   +\sum_{y,y'\in\Y_p} a_s a_t F_{st}(z_{yy'})\notag\\
+ &-2|\Sa_p|+4320-4320\sum_{y\in\Y_p} a_s c_0^\top v_s .
+ \label{sos}
+\end{align}
+Here $s=s_{py}$, $t=s_{py'}$ and $z$ with subscripts denotes
+the cosine at $p$. Both orders in the mixed sum are already
+included by using $c_k$ in place of $c_k/2$.
+\newpage
+By the cosine rule, $z_{uy}\le h_s$, and $z_{uy}>l_s$ if and
+only if $s_{uy}<g$. Thus \eqref{nocost}--\eqref{smallcost} give
+the two nonnegative costs in \eqref{site} other than $U_p$.
+The sum over $\Y_p$ pairs off the diagonal can be dropped by
+\eqref{outer}. Apply \eqref{diagonal} to the remaining terms
+indexed by $\Y_p$. For row A the diagonal of the contact sum
+contributes $|\Sa_p|$. For row B we need the following cap estimate.
+\begin{lemma}\label{cap}
+For the polynomial of row B, and each $u\in\Sa_p$,
+\[
+    R(0)+\sum_{v\in\Sa_p,\ s_{uv}\ge14}R(s_{uv})\le1.
+\]
+\end{lemma}
+\begin{proof}
+Here $R(0)=10/13$. Write $y=-\ip{u-p}{v-p}=3+t$ in the
+cap, $0\le t\le1$. With $P(y)=y^2(y^2-1)(y^2-4)/5760$,
+\[
+       R(s_{uv})=P(y)\left(1-\frac{y+12/y}{13}\right).
+\]
+This is increasing on $[3,4]$ by writing its numerator over
+$13\cdot5760$ as $y(12-y)(y-1)^2(y+1)(y^2-4)$.
+
+We recall the needed cap calculation from \cite{pay}. Let $m$
+be the nonzero cap size, $T=\sum t_i$, $W=\sum t_i^2$.
+From the upper bound two on distinct contact products we have
+$(\sum_i a_i y_i)^2\le8(\sum a_i^2+(\sum a_i)^2)$ for $a_i\ge0$.
+Taking all $a_i=1$ gives $m\le8$ and
+$T\le d=\sqrt{8m(m+1)}-3m$. Taking
+$a_i=y_i-\sum_j y_j/(m+1)>0$ gives
+\[
+           W\le\min\left(T^2,\frac{8-m-6T+T^2}{m+1}\right).
+\]
+For $m=1$ use monotonicity and $R(16)=3/13$.
+For $m=8$ every $t_i=0$ and $8R(14)=3/13$.
+
+For $2\le m\le7$ expand $5760P(3+t)$ with coefficients $(360,942,949,480,130,18,1)$. Thus
+$5760\sum P(y_i)\le360m+942T+1578W$.
+The two bounds on $W$ cross at
+$e=(\sqrt{9+m(8-m)}-3)/m$. By convexity on each piece,
+and monotonicity on the first, the bound is at most
+\[
+   \max\{360m+942e+1578e^2,\ 360m+942d+1578d^2/m\}<2700 ,
+\]
+by the six checks in \code{caps.py}.
+Since $y+12/y>6.9$ and $(2700/5760)(61/130)<3/13$ this suffices.
+\end{proof}
+Applying the lemma in row B leaves exactly the contact terms in
+\eqref{site}, with the negative term for chords in $[g,6)$.
+This completes the proof of Theorem~\ref{avg} subject to
+Lemma~\ref{positive}.
+\newpage
+\section{Application to density}\label{application}
+
+For a ball $B$ of volume $V$ put $N=\#(X\cap B)$, with the
+same convention on $r$ as before. The Fourier inequality from
+\cite[Section 6]{rev} gives
+\[
+  C(16N^2/V-N)\le
+   \sum_{p\in X\cap B}\left(\sum_{q\in X\setminus\{p\}}w(s_{pq})-4320\right)
+            +O(r^{15}).
+\]
+It follows from positive definiteness by testing against the point
+masses in $B$ minus $(N/V)\mathbf1_B\,dx$, using
+$G_C(0)=C-4320$, $\widehat G_C(0)=16C$ and Schwartz decay.
+The period version has no boundary error. Under \eqref{bands} apply
+Theorem~\ref{avg}, row B. Now $T_p=0$ and the only positive terms of
+$U_p$ come from $(6,8)$. Reindexing by the ordered endpoints
+of each such chord costs $O(r^{15})$ as in \eqref{site}. Hence
+\begin{align}
+ C(16N^2/V-N)+\frac1{200}\sum_{p\in X\cap B}W_p
+ &+\sum_{\substack{p\in X\cap B,\,q\in X\\s_{pq}\ge8}}
+                   |w(s_{pq})|\notag\\
+ &\le \sum_{\substack{p\in X\cap B,\,q\in X\\6<s_{pq}<8}}
+        \big(m(p,q)R(s_{pq})+w(s_{pq})\big)+O(r^{15}). \label{defect}
+\end{align}
+
+\begin{lemma}
+For row B and $6<s<8$ we have $-w(s)>b(s)R(s)$.
+\end{lemma}
+\begin{proof}
+With $x=4-s/2\in(0,1)$, Section~\ref{check} gives
+$J(8-2x)>0.000288\,e^{3x}$. The sine product satisfies
+\[
+ \frac{\sin(\pi x)}{\pi x(1-x^2)(1-x^2/4)}
+    =\prod_{n\ge3}(1-x^2/n^2)\ \ge\ e^{-5x^2/12}
+\]
+by integrating the logarithmic derivative in $x^2$ and using
+$\sum_{n\ge3}1/(n^2-1)=5/12$. The result follows from
+\eqref{laplace}, \eqref{polys} and
+$1440\pi\cdot0.000288\cdot13/12>7/5$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The right side of \eqref{defect} is at most $o(r^{16})$, even if
+the condition on $m$ is relaxed to
+\[
+   \sum_{\substack{p\in X\cap B,\,q\in X\\6<s_{pq}<8}}
+     R(s_{pq})\big(m(p,q)-b(s_{pq})\big)\le o(r^{16})
+\]
+uniformly over balls. Division by $V$ proves the assertion.
+For periodic equality use this mean condition per period. Both
+nonnegative sums on the left of \eqref{defect} vanish, and
+strictness of the preceding lemma excludes every separation
+in $(6,8)$. This leaves only even squared distances.
+\end{proof}
+\newpage
+\section{Certificate and verification}\label{check}
+
+\paragraph{Laplace estimates.}
+We specify the input from \cite[Sections 3 and 5]{rev} and
+\cite[Sections 3 and 4]{pay}. Take
+$B=\theta_3(1/2+iy)^4$ with nome $e^{\pi i z}$ at $z$,
+$r=|B|$, $\alpha=\pi-\arg B$, $v=\sin\alpha$ and
+$D=v-\alpha\cos\alpha$. The seed in \eqref{laplace} is
+\[
+ j(y)=4096\frac{4D}{\pi v^2 r^3}
+          \left(\frac1{2v^2}-\frac v{6D}-\frac15\right).
+\]
+It is positive and increasing. For $y\ge2$,
+$j(y)\le20000 e^{4\pi y}$. These facts and the analytic identity
+\eqref{laplace} are the only modular inputs to Theorem~\ref{avg}.
+
+At $s_i=(84+i)/16$, $0\le i\le12$, the upper bounds for
+$10000J(s_i)$, in order, are
+\[
+  (514,\ 441,\ 380,\ 328,\ 284,\ 247,\ 215,\ 187,\ 164,\
+    143,\ 126,\ 110,\ 97).
+\]
+To reproduce them set $a=1/16$, $d=1/8192$ and let $[l,h]$
+run through the mesh of width $d$ between $a$ and $5$. With
+$M_s(l,h)=(e^{-\pi s l}-e^{-\pi s h})/(\pi s)$, bound $J(s)$ by
+\[
+        a j(a)+\sum j(h)M_s(l,h)+
+            \frac{20000}{\pi(s-4)} e^{-5\pi(s-4)} .
+\]
+In the other direction $J(8-2x)\ge
+I(x)=\sum j(l)M_8(l,h)e^{2\pi l x}$ for $x\ge0$, $x<2$.
+The same check gives $I(0)>0.000288$ and $I'(0)>3I(0)$.
+Convexity of $\log I$ proves the lower estimate used in
+Section~\ref{application}.
+
+The code \code{integrals.py} uses Arb with 250 bits and
+\code{prices.py} from \cite{pay}. In brief, set
+$Q=e^{-2\pi y}$, $r=\theta_3(2iy)^4$, $c=\theta_4(2iy)^4$.
+Use $1+2\sum_{n=1}^{24}(\pm1)^nQ^{n^2}$ before the fourth power.
+The error is at most $2(0.68)^{625}/(1-(0.68)^{51})<10^{-98}$.
+Duplication gives $v=2\sqrt{c(r-c)}/r$,
+$\alpha=2\arctan\sqrt{c/(r-c)}$ and $\Re B=2c-r$.
+A second run with argument \code{theta} uses direct complex theta
+evaluation, 310 bits and $d=1/10240$.
+
+\paragraph{Matrices.}
+Use \code{matrix.txt} for row A and \code{second.txt} for row B,
+in the same directory as the source of this paper. They give a
+common denominator followed by numerators. The first eight rows of
+numerators give $c_0^\top,\ldots,c_7^\top$, the next fifteen give
+the upper triangles of $D_0,\ldots,D_{14}$ by rows. The recurrence
+for $Z_k$ recovers $b_k$ from \eqref{polys}. All leading principal
+minors of the matrices in Lemma~\ref{positive} are strictly positive.
+Their order is four through degree seven and three thereafter.
+
+\newpage
+\paragraph{Polynomial signs.}
+Here are the substitutions for verifying Lemma~\ref{positive}
+without any sampling assumption.
+\begin{itemize}
+\item In \eqref{nocost}, \eqref{smallcost} take $s=r^2$.
+Interpolate $z$ linearly in a parameter $u\in[0,1]$ between
+the given endpoints, and clear the denominator $(4r)^7$.
+In \eqref{smallcost} first divide both sides by $a_s$, using
+the polynomial
+\[
+    \psi(s)/a_s=L(x)x(x+1)(4-x^2)(6-g)/92160 .
+\]
+At $s=6$ use the continuous extension.
+\item In \eqref{outer} use $s=r^2$, $t=q^2$,
+$z=-1+u((r+q)^2-4)/(2rq)$ and clear $(2rq)^{14}$.
+The polynomial has degrees at most $(32,32,14)$ in $r,q,u$.
+For both tests enclose the radii in
+$[2.291287,2.44949]$ for A and $[2.309401,2.44949]$ for B.
+\item In \eqref{diagonal} divide by $a_s$ and bound $w(s)/a_s$
+from above by
+\[
+  (6-g)\beta(1-y^2/6+y^4/120)\widehat J(s),\qquad
+  \beta=1.5708,\quad y=\beta(6-s),
+\]
+where $\widehat J$ interpolates the thirteen tabulated upper bounds
+after division by $10000$. This follows by convexity of $J$,
+monotonicity of sine up to $y$ and the alternating series.
+Use each interval clipped to $[g,6]$.
+\end{itemize}
+
+In \code{certify.py} expand each positive difference in the
+normalized Bernstein basis on its box. For degree $n$ on $[0,1]$
+the control at $i$ for the monomial of degree $k$ is
+$\binom ik/\binom nk$. Apply this in each variable and bisect
+until all controls are positive. Exact rational arithmetic gives
+the counts below. The second checker \code{grid.py} with just
+the Python standard library uses interpolation at equally spaced
+nodes of sufficient degree, integer rescalings, slightly wider
+radius boxes and a different bisection rule. Both use the same
+two matrix files and numerical bounds. Pass the argument
+\code{second} for row B.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Final boxes &\eqref{nocost}&\eqref{smallcost}&\eqref{outer}&\eqref{diagonal}\\
+\midrule
+A, expansion &7&10&53&12\\
+A, interpolation &7&9&40&12\\
+B, expansion &9&7&61&11\\
+B, interpolation &9&7&53&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the lemma and completes both verifications.
+\begin{thebibliography}{3}
+\small
+\bibitem{ann} \emph{The first annulus at a Barnes--Wall center},
+\code{../annulus.pdf}.
+\bibitem{rev} \emph{Reversing the forbidden distance bands in dimension sixteen},
+companion draft \code{reverse.pdf}.
+\bibitem{pay} \emph{Shared contacts and the cost of a distance band},
+companion draft \code{pay/shared.pdf}. Both drafts are in
+\code{defect/interpolate/full/even/quad/reverse/} from the research guide.
+\end{thebibliography}
+\end{document}

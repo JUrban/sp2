@@ -1,5 +1,7 @@
 # An averaged inequality for the outer part of the annulus
 
+[Seven-page proof](flux.pdf) · [LaTeX source](flux.tex)
+
 Work in dimension 16 with minimum distance two. Put $g=21/4$, $C=24576/5$ and $w(s)=G_C(\sqrt{s})$ on the first annulus $4\le s\le 6$. Use the [contact kernel](../../../defect/interpolate/full/even/quad/reverse/README.md). Write
 \[
   R(s)=\frac{(x+4)^2 x(x^2-1)(x^2-4)}{46080},

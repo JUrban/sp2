@@ -1,0 +1,757 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A finite positive-weight test with room for error},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}A FINITE TEST WITH SLACK}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\Ar}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\app}{\asymp}
+\newcommand{\di}{\operatorname{dist}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ball}{\mathcal B}
+\newcommand{\me}{\mathcal M}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bad}{\mathcal F}
+\newcommand{\TT}{\mathcal T}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A finite positive-weight test with room for error}\\[5pt]
+{\large\color{ink} A local comparison and a reduction for arbitrary packings}\\[7pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+\begin{abstract}
+We reduce the sharp density bound in dimension sixteen to a finite-range
+inequality at a single occupied site. The proposed bound on a sum of
+strictly positive terms can be larger than its value on the infinite
+Barnes--Wall lattice by a fixed positive tolerance. More generally
+one may use a logarithm or a power approaching the reciprocal-volume
+test. The proof gives a density inequality with an error term on
+arbitrary packings. We show that the possible excess at one site
+decays exponentially with distance from failed geometric tests. For
+this we reconstruct a consistent labeling on large finite balls from
+a subset of sites having one fewer near contact than Barnes--Wall.
+A strict inequality between two means then pays for small errors
+near the failures. The constants are existential. We have no proof
+that the finite test always passes.
+\end{abstract}
+
+\section{The reduction}
+
+Use minimum distance two in $\R^{16}$. Write $\ball_R(x)$ for a closed
+ball and $\ball_R=\ball_R(0)$. A \emph{reference} is a periodic packing
+of center density $1/16$ having all squared distances even integers.
+Fix a positive kernel $U=U_a$ of \cite{mean} for any $0<a\le a_*$,
+and set $B=U*U/16$. We use the following properties proved in
+\cite{card,mean,spokes}.
+\begin{enumerate}
+\item $U,B$ are radial, smooth and strictly positive, of mass sixteen.
+Summed over any reference, either is identically one.
+\item Each decays exponentially. For some $\kappa>0$ and real $\mu$,
+with $r$ denoting length,
+\begin{equation}\label{weights}
+ B(r)\app(1+r)^{-\mu}e^{-\kappa r},\qquad -B'(r)\app B(r),
+                   \qquad |B''(r)|=O(B(r))\quad (r\ge2).
+\end{equation}
+The comparison constants are positive.
+\item For $P$ a packing put $W_P(x)=\sum_{y\in P} U(x-y)$. If
+$W_P\equiv1$, then $P$ is a reference. Indeed
+$(1-\Delta/(4\pi^2a))U$ is the signed cardinal function of
+\cite[Theorem 1]{card}. Applying this operator to the sum gives
+the hypothesis of that theorem.
+\end{enumerate}
+
+\begin{theorem}\label{linear}
+There are $T<\infty$ and $\delta>0$ such that if at every $p\in P$
+a packing satisfies
+\begin{equation}\label{test}
+           \sum_{q\in P\cap\ball_T(p)}B(p-q)\le1+\delta ,
+\end{equation}
+then its upper ball density is at most $\pi^8/(16\cdot8!)$.
+Equivalently, every denser packing would contain a finite
+configuration violating \eqref{test}, including the central point
+in the sum. A periodic packing satisfying the test and attaining the
+bound must be a reference.
+\end{theorem}
+
+Only the implication is claimed. In particular \eqref{test} is a
+new sufficient condition, not an estimate proved here for arbitrary
+configurations. The compact optimization in question has boundedly
+many sites, since one can fit at most $(T+1)^{16}$ points separated
+by two in $\ball_T$.
+
+For a stronger statement put, for $w>0$ and $-1<t\le1$,
+\begin{equation}\label{phi}
+ \phi_t(w)=
+ \begin{cases}
+  (w^t-1)/t & (t\ne0),\\
+  \log w & (t=0).
+ \end{cases}
+\end{equation}
+At $p\in P$ write
+\[
+  \me_t(P,p)=\frac1{16}\int_{\R^{16}} U(x-p)\phi_t(W_P(x))\,dx ,
+  \qquad
+  \me_{t,T}(P,p)=\me_t(P\cap\ball_T(p),p).
+\]
+In particular $\me_1(P,p)=\sum_{q\in P}B(p-q)-1$.
+To quantify the local gain put
+\[
+   N_p=\{q\in P:0<|q-p|\le2.1\},\qquad
+   D(p)=\big|4320-\#N_p\big|+\sum_{q\in N_p} (|p-q|^2-4).
+\]
+This measures missing or extra neighbors and the opening of near
+contacts. It vanishes on the references.
+
+\begin{theorem}\label{all}
+For every $-1<t\le1$ there are $T<\infty$, $\delta,c>0$ such that
+for every packing $P$ and ball $\Omega$ of radius $R\ge1$,
+\begin{align}
+ 16\#(P\cap\Omega)+c\sum_{p\in P\cap\Omega}D(p)
+ &\le \vol(\Omega)+16\sum_{p\in P\cap\Omega}
+                   \big(\me_{t,T}(P,p)-\delta\big)_+
+                       +O(R^{15}). \label{main}
+\end{align}
+The implied constant is uniform in $P,\Omega$. The same statement
+holds per period with no boundary error on periodic packings, with
+equality of density under $\me_{t,T}\le\delta$ possible only on
+references. In the periodic statement all sums defining a site test
+are taken on the infinite lift.
+\end{theorem}
+
+For $t=0$ the condition involves the logarithm of the positive
+sum. As $t$ decreases to $-1$, $\phi_t(w)$ decreases to $1-1/w$.
+The corresponding limiting test would ask for a volume of at least
+sixteen per point, using the fractional allocation $U(x-p)/W_P(x)$.
+The constants are allowed to depend on $t$ and $a$. We only use
+$t>-1$.
+
+\section{Exponential localization of the error}
+
+Let $A\subseteq P$ be arbitrary. A site $x\in A$ passes the test at
+tolerance $\eps$ if one can choose 4319 other sites of $A$ with
+step vectors $v_i$ such that
+\begin{equation}\label{4319}
+    4\le |v_i|^2<4+\eps,\qquad
+          \di(v_i\cdot v_j,\Z)<\eps\quad(i\ne j).
+\end{equation}
+Write $\bad$ for the union of the failures in $A$ and the points of
+$P$ farther than three from $A$. Take $d(p)=\di(p,\bad)$, including
+the value $\infty$ if $\bad$ is empty. The proof of
+Theorem~\ref{all} will use $A=P$. Taking a subset allows one to
+recognize a packing without testing every site.
+
+\begin{theorem}\label{exponential}
+For $0<\theta<\kappa<\nu$ there are $\eps,c,C>0$ such that for every
+$P,A$ as above and $p\in P$,
+\begin{equation}\label{local}
+     \me_1(P,p)+c\sum_{y\in P}e^{-\nu |y-p|}D(y)
+                      \le C e^{-\theta d(p)} .
+\end{equation}
+One can replace the test at some or all sites by the following one,
+with a possibly smaller $\eps$. Choose in $A$ a copy of the contact
+graph of an integral 4320-star with one neighbor deleted. The center
+is the tested site. Only the squared lengths on the prescribed
+contacts, including those to the center, have to be below $4+\eps$.
+\end{theorem}
+
+Here an integral 4320-star consists of 4320 neighbors of length two
+with mutual separation at least two and integral products. The
+extension to the contact graph test follows immediately from
+\cite[Corollary 2]{graph}. In proving the estimate we need only
+consider \eqref{4319}. The estimate controls the effect on a single
+center of arbitrary changes far away. Unlike a hypothesis on a
+nonempty subset closed under all its tests, it has content on
+finite patches.
+\section{Completing and identifying finite neighborhoods}
+
+In this section put the marked site at zero. Assume that $0\in P$,
+$\di(0,A)\le3$ and every site of $A$ in $\ball_L$ passes
+\eqref{4319}. No condition is imposed outside. The letter $L$ will
+tend to infinity. We use three properties of the known references
+\cite{stars,missing,strain}.
+\begin{enumerate}
+\item They have covering radius at most $\sqrt3$. Their contact
+stars span and have centroid at the site. There are finitely many
+pointed references up to isometry.
+\item Agreement of two references through radius $\sqrt8$ at one
+common site determines the entire reference.
+\item If a nonempty subset $A_\infty$ passes the exact version of
+\eqref{4319} at every site, it extends uniquely to a maximal packing
+$X$, a reference. Each missing site of $X$ is a missing neighbor
+at some site of $A_\infty$. At each site of $A_\infty$ at most
+one contact of $X$ is missing. This is the exact completion of
+\cite[Theorem 2 and Section 2]{missing}.
+\end{enumerate}
+The exact version here and below means equalities at four and
+integral products.
+
+\subsection{Local charts without prescribed vacancies}
+
+Form $Z$ as follows. Begin with all sites of $P$. At each $x\in A$
+with exactly 4319 other sites of $A$ within $2.1$, form the
+prediction
+\begin{equation}\label{prediction}
+               x-\sum_{\substack{y\in A\\0<|x-y|\le2.1}}(y-x).
+\end{equation}
+Consider these predictions in any order along an enumeration, keeping
+a prediction if it is at least one away from all points already kept,
+including $P$. Thus $P\subseteq Z$, $Z$ is one-separated, and each
+prediction is within one of $Z$. There is no assumption that $Z$
+is two-separated.
+
+\begin{lemma}\label{chart}
+Given $\alpha>0$, there are $\eps>0$ and $H$ such that about every
+$z\in\ball_{L-H}$ there is a reference $X_z$ matching $Z$ in the
+following sense. In $\ball_{100}(z)$ each point of either set is
+within $\alpha$ of a point of the other set, allowing its partner
+just outside that ball.
+\end{lemma}
+\begin{proof}
+First, for small $\eps$ every point of $\ball_{L-3}$ lies within
+three of $A$. At every tested site some selected step has projection
+at least $0.9$ on any prescribed unit vector. Otherwise take a limit
+of the 4319 steps and directions as $\eps\to0$, contradicting
+the exact star estimate in \cite[Lemma 3]{missing}. In particular
+a point at distance three from $A$ in this inner ball could improve
+its distance by such a step at a nearest site, since
+$4+\eps-6(0.9)<0$. Continuity along segments from zero gives
+the assertion, including the case of equality at zero.
+
+If the lemma failed, take translated examples with $z=0$, errors
+$\eps\to0$ and distance to the untested exterior tending to infinity.
+By local compactness of separated sets pass to simultaneous limits
+$A_\infty\subseteq P_\infty\subseteq Z_\infty$. Here one can use
+uniform convergence on bounded balls of distance functions capped
+at one, by diagonal extraction. Every point of a limit is
+approximated by points of the sequence, and all bounded convergent
+sequences of points give points of the corresponding limit.
+The covering property ensures $A_\infty\ne\emptyset$.
+The 4319 tests pass to exact tests there, using separation to keep
+all selected neighbors distinct. The exact completion gives a
+reference $X$ with $P_\infty\subseteq X$.
+
+We have $Z_\infty\subseteq X$. Indeed any bounded sequence of
+predictions has its generating sites bounded, by the crude bound
+$4319\cdot2.1$ on the offset. Pass to a convergent subsequence of
+generators. The neighbor lists stabilize under matching since the
+limit has a gap from two to $\sqrt6$. Thus the limit of such
+predictions is the exact missing neighbor by the centroid property.
+Conversely every point of $X\setminus A_\infty$ is such a limit of
+predictions, so lies within one of $Z_\infty$. Since $X$ is
+two-separated it belongs to $Z_\infty$. This proves $Z_\infty=X$,
+contradicting failure of the required matching.
+\end{proof}
+
+\subsection{Consistent coordinates throughout a ball}
+
+We detail the passage to a single reference. In particular we need
+control that is independent of the number of local matches made.
+Put $D=L-H$ and suppose $D$ large. Choose a maximal one-separated
+set of chart centers $z_i$ in $\ball_D$, including zero, and use
+the open balls $O_i$ of radius three around them, restricted to
+$\ball_D$. Let $X_i$ denote the references of Lemma~\ref{chart}.
+Use small $\alpha$ throughout.
+
+\begin{lemma}\label{coherent}
+There are a common reference $X$ and isometries $T_i$ taking $X_i$
+onto $X$ such that
+\begin{enumerate}
+\item At a point $u\in Z\cap O_i\cap O_j$, the points of $X_i,X_j$
+matching $u$ have the same image under $T_i,T_j$.
+\item On $O_i\cap O_j$, $|T_i(z)-T_j(z)|=O(\alpha)$, and the linear
+parts differ by $O(\alpha)$. All constants are uniform in $D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On overlap $|z_i-z_j|\le6$. For reference points within distance
+50 of $z_i$ in $X_i$, match through the nearest point of $Z$ to
+the corresponding point of $X_j$. All matches are unique by
+separation. Distances of pairs change by at most $4\alpha$ and
+their squares are even integers in a fixed bounded range. Hence
+all those distances agree exactly. This gives a unique isometry
+$S_{ji}$ taking the points to their matches, since they include
+a full star near $z_i$. In this interior all points of $X_j$ match
+back as well, so two-sided agreement through $\sqrt8$ at the image
+of that star's center gives $S_{ji}(X_i)=X_j$. As $S_{ji}$ moves
+the spanning star by at most $2\alpha$ on each point, its linear
+part differs from the identity by $O(\alpha)$ and its displacement
+is $O(\alpha)$ on $O_i\cap O_j$. Uniformity follows from finiteness
+of the pointed references up to isometry.
+
+On triple overlaps $S_{ki}=S_{kj}S_{ji}$ by matching the same
+spanning star through $Z$. Also $S_{ij}=S_{ji}^{-1}$.
+Thus transport to a base chart along overlapping charts is
+independent of path. To see this directly, subdivide paths into
+pieces in single charts and compose the transitions at changes of
+chart. Refinement and changes of containing charts do not affect
+the product by the triple identity. For a homotopy with fixed
+endpoints, subdivide its parameter square into small squares each
+mapped into one chart. The product around each small square is
+trivial, hence so is the product around the boundary by successive
+cancellation. All paths with given endpoints are homotopic in
+the ball. Since each chart is connected, this defines isometries
+$T_i$ to the base reference with $T_j S_{ji}=T_i$ on overlaps.
+Their stated properties follow, with no accumulation of local errors.
+\end{proof}
+\begin{prop}\label{ball}
+For every sufficiently small $\lambda>0$, there are $\eps>0$ and
+$L_0$ such that under the assumptions of this section with
+$L\ge L_0$ there is a reference $X$ through zero and a placement
+$Y$ on $X\cap\ball_r$ with
+\[
+  (1-10\lambda)L\le r\le L,\qquad Y(0)=0,\qquad
+  \frac{|x-x'|}{1+\lambda}\le |Y(x)-Y(x')|\le
+                              \frac{|x-x'|}{1-\lambda}.
+\]
+All placed points belong to $Z$ and include $P\cap\ball_{r/(1+\lambda)}$.
+\end{prop}
+\begin{proof}
+Use $\alpha$ sufficiently small in terms of $\lambda$ and then
+$L$ sufficiently large. On the interior of $\ball_D$, blend the
+isometries $T_i$ using a smooth partition of unity from bumps of
+radius three equal to one on the unit ball. The gradients and
+overlap counts are uniformly bounded. By Lemma~\ref{coherent}
+the resulting map and derivative are $O(\alpha)$ away from $T_i$
+and its linear part on $O_i$. For the derivative use that the
+gradients of the partition functions sum to zero. At each point of
+$Z$ in $\ball_{D-1}$ the error from the assigned point of $X$ is
+$O(\alpha)$. Add corrections by disjoint smooth bumps of radius
+$1/4$ at those points to make the assignments exact. The map $F$
+and derivative still have the same estimates. Translate $X$ and
+all target coordinates so that $F(0)=0$. Write $D'=D-2$.
+All singular values of $DF$ lie between $1-\lambda$ and $1+\lambda$
+on $\ball_{D'}$.
+
+On the open ball of radius $(1-\lambda)D'$ in target space, lift
+segments starting at zero by
+\[
+       u(0)=0,\qquad \dot u(t)=DF(u(t))^{-1}x,\qquad G(x)=u(1).
+\]
+The speed bound $|x|/(1-\lambda)$ keeps the lift inside the domain.
+It depends smoothly on $x$ and $F(G(x))=x$. The derivative bound
+on $G$ gives the upper distance estimate and that on $F$ gives the
+lower, since the balls are convex. Also $G(F(z))=z$ whenever
+$|z|<(1-\lambda)D'/(1+\lambda)$, by following the segment from
+zero to $z$ and uniqueness of lifts of its image.
+
+Take $r=(1-5\lambda)D'$, and put $Y=G$ on $X\cap\ball_r$.
+For $x$ in this set, $z=G(x)$ has $|z|\le r/(1-\lambda)$.
+Choose $i$ with $|z-z_i|\le1$. Then $T_i^{-1}x$ belongs to $X_i$
+and is within $O(\alpha)$ of $z$. Its matching point $u\in Z$ is
+in $O_i$ within $O(\alpha)$ of $z$ and satisfies $F(u)=x$.
+For large $L$, $r/(1-\lambda)+O(\alpha)<(1-\lambda)D'/(1+\lambda)$,
+so $u=G(x)$. Conversely $z\in P\cap\ball_{r/(1+\lambda)}$
+satisfies $F(z)\in X\cap\ball_r$ and $G(F(z))=z$.
+Finally $r\ge(1-10\lambda)L$ for large $L$.
+\end{proof}
+\section{Cutting off the comparison at a finite radius}
+
+\begin{lemma}\label{cut}
+Under the distance estimates of Proposition~\ref{ball}, let
+$S\subseteq X\cap\ball_r$ contain zero and have two-separated
+images. Write $B_x=B(|x|)$ and $B_{pq}=(B_p+B_q)/2$. For the
+contact edges $e=pq$ of $X$ with both endpoints in $\ball_r$
+write
+\[
+  g_{pq}=\big||Y(q)-Y(p)|^2-4\big|,\qquad
+  G=\sum_{e\subset\ball_r} B_e g_e,\qquad
+  V=\sum_{x\in(X\cap\ball_r)\setminus S}B_x .
+\]
+For $\lambda$ small enough, uniformly for large $r$,
+\begin{equation}\label{cutest}
+     \sum_{x\in S} B(|Y(x)|)\le
+              1-c_1(V+G)+C(1+r)^m e^{-\kappa r}
+\end{equation}
+for fixed $c_1>0$, $m<\infty$.
+\end{lemma}
+\begin{proof}
+We detail how to localize the argument of \cite{drift}, since no
+placement is given outside the ball. In the proof $E_r$ denotes
+an error bounded by a fixed polynomial in $1+r$ times
+$e^{-\kappa r}$, with polynomial and constant allowed to increase.
+
+We have $g_e\le C\lambda$. At each $x$ with $|x|\le r-2$ take
+an orthogonal fit $Q_x$ to the contact star as in
+\cite[Section 2]{drift}. The error on the star is at most a constant
+times the sum of $g_e$ there, by \cite[Corollary 2]{graph}. On
+contacts between such centers adjacent fits differ by at most a
+constant times the two sums, since closed stars overlap on an
+affinely spanning set. Align by $Q_0^{-1}$ and put $u(x)=Y(x)-x$.
+Extend $u$ by zero for $|x|>r$.
+
+For a fixed $H_1$ sufficiently large and $|x|\le r-H_1$ one has
+\begin{align}
+  \max_{y:xy\in\Ar}|u(y)-u(x)|
+     &\le C\sum_{e\in J_x} g_e,\qquad
+  |u(x)|\le C\sum_{pq\in J_x}|u(q)-u(p)| .\label{path}
+\end{align}
+Here $\Ar$ denotes the contact edges, and $J_x$ comprises those
+in a fixed-width tube about $[0,x]$. To verify the first estimate,
+approximate the segment at unit spacing by nearest reference sites,
+and replace each jump by a bounded contact path. The path lengths
+are uniformly bounded for bounded jumps by connectivity, periodicity
+and the finite list of pointed references. The path stays in a
+fixed tube. Telescope the differences of fits from $Q_0=I$ and
+use the star error at $x$. For the second estimate telescope $u$
+directly. The neighborhoods are visited with bounded multiplicity,
+and all required stars are available on increasing $H_1$.
+
+The operator summing along these tubes has a uniform weighted
+square-sum bound. For $e\in J_x$ with endpoint $p$,
+$|x|-|p|\ge \di(x,e)-C$ with distance measured to the nearer
+endpoint. Thus $\sqrt{B_x/B_e}\le C e^{-c\di(x,e)}$ by
+\eqref{weights}. The exponential has bounded row and column sums by
+polynomial growth, giving the square-sum bound by Cauchy--Schwarz.
+Use the first estimate of \eqref{path}, include the boundary
+layer by $|u|\le C r$, and then use the second. This proves
+\begin{equation}\label{energy}
+  \sum_x B_x |u(x)|^2+
+       \sum_{pq\in\Ar} B_{pq}|u(q)-u(p)|^2
+       \le C\sum_{e\subset\ball_r} B_e g_e^2+E_r
+       \le C\lambda G+E_r .
+\end{equation}
+Indeed a boundary layer of fixed width contains polynomially many
+points and incident edges with weights bounded by a polynomial times
+$e^{-\kappa r}$. This includes every edge crossing the boundary.
+
+We may insert the factor $e^{K d_x}$ in the first sum of
+\eqref{energy}, for fixed $K$ and sufficiently small $\lambda$,
+where $d_x=(|x|-|Y(x)|)_+$ inside the ball. This is the inward
+simplex estimate of \cite[Lemma 5]{drift}. Its proof uses only
+points of smaller radius and the two-sided distortion on those
+points and $x$. More explicitly, for large $d_x$ it uses a simplex
+of circumradius $t=A d_x$ centered $3t$ inward from $x$, with
+vertices moved to nearest labels. All have radii at most
+$|x|-t$, since $t\le|x|/10$ for small $\lambda$. Comparing the
+seventeen squared distances by subtraction gives
+$|u(x)|\le C(\max_i |u(p_i)|+\lambda t)$ for those vertices
+$p_i$. Absorb $\lambda t$ by $d_x\le|u(x)|$. For $A$ sufficiently
+large the factor $e^{K d_x}$ is paid for by the inward change of
+weight with summable exponential decay left over. Thus no information
+outside $\ball_r$ occurs in this step.
+
+Let $\ell_x=(-B'(|x|)/|x|)x\cdot u(x)$ for $x\ne0$, $\ell_0=0$.
+Scalar Taylor expansion as in \cite[Section 4]{drift} gives on
+retained labels
+\[
+           B_x-B(|Y(x)|)\ge \ell_x-C B_x |u(x)|^2 e^{K d_x}.
+\]
+It uses $|Y(x)|-|x|\ge x\cdot u(x)/|x|$ and $-B'(|x|)>0$.
+For omissions inside the ball use
+$B_x\ge B_x/2+\ell_x-C B_x|u(x)|^2$. Outside the ball $u=0$.
+As $\sum_X B_x=1$, the loss from one is at least
+\[
+                     V/2+\sum_x\ell_x-C\lambda G-E_r .
+\]
+Apply \cite[Theorem 2]{spokes} to the extended field. The positive
+force coefficients $\sigma_e\app B_e$ on all contacts give
+\[
+ \sum_x\ell_x
+    =\frac12\sum_{pq\in\Ar}\sigma_{pq}
+          \left(|q-p+u(q)-u(p)|^2-4-|u(q)-u(p)|^2\right).
+\]
+The crossing edges cost $E_r$. In the interior the signed length
+change in squares equals $g_e$ on retained edges and is at least
+$g_e-C\lambda$ elsewhere. Edges with an omitted endpoint inside the
+ball have total weight $O(V)$ by bounded degree and comparability
+of adjacent weights. Use \eqref{energy} to obtain a lower bound
+$c_2 G-C\lambda(V+G)-E_r$ for the last display, with $c_2>0$.
+This proves \eqref{cutest} after reducing $\lambda$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{exponential}]
+Translate $p$ to zero. Choose $\lambda$ small enough for
+Lemma~\ref{cut} and so that
+\[
+           \frac{\kappa(1-10\lambda)}{1+\lambda}>\theta,\qquad
+                            \frac{\nu}{1+\lambda}>\kappa .
+\]
+We may decrease $\lambda$ as needed for the fixed gap between
+$2,2.1,\sqrt6$. Use Proposition~\ref{ball} with this choice.
+For $L_0\le L<d(0)$ its hypotheses hold, since $0$ is within
+three of $A$ and all sites of $A$ through radius $L$ pass.
+Take $S$ to consist of those labels whose images belong to $P$.
+
+All points of $P$ not represented lie outside
+$\ball_{r/(1+\lambda)}$. Their total weight is bounded by
+$C e^{-\theta L}$ by separation, \eqref{weights} and the strict
+choice of exponents. This bound also absorbs the boundary term of
+\eqref{cutest}. For each $y\in P$ of radius at most
+$r/(1+\lambda)-6$ write $y=Y(x)$. Its full reference contact star
+is available since $|x|\le(1+\lambda)|y|$. All actual points within
+$2.1$ of $y$ are represented, and they correspond exactly to the
+retained members of that star, by the gap and distance distortion.
+Thus $D(y)$ counts missing members plus $g_e$ on retained contacts
+at $x$. Since $e^{-\nu |y|}\le C B_x$, bounded degree and adjacent
+weight comparability give
+\[
+   \sum_{\substack{y\in P\\|y|\le r/(1+\lambda)-6}}
+                   e^{-\nu |y|}D(y)\le C(V+G).
+\]
+The remaining terms are $O(e^{-\theta L})$ since $D$ is uniformly
+bounded by separation. Apply Lemma~\ref{cut} and let $L$ increase
+to $d(0)$, including the case $d(0)=\infty$. For bounded $d(0)$
+increase the uniform constant using separation. This proves
+\eqref{local}.
+\end{proof}
+
+\section{Why a positive tolerance suffices}
+
+We now take $A=P$, fix some $0<\theta<\kappa<\nu$ and the tolerance
+$\eps$ from Theorem~\ref{exponential}. Thus $\bad$ consists of
+the sites failing \eqref{4319} on the entire packing.
+Fix $-1<t\le1$ and put $s=(t-1)/2$, so $-1<s<t$. For $w>0$,
+\begin{equation}\label{sandwich}
+       1-1/w\le \phi_s(w)\le \phi_t(w)\le w-1.
+\end{equation}
+The middle inequality is strict unless $w=1$, by strict convexity
+of $v\mapsto w^v$ for $w\ne1$, or by integrating
+$\phi_v(w)=\int_1^w z^{v-1}\,dz$.
+
+\begin{lemma}\label{uniform}
+The integrals defining $\me_s,\me_t$ converge absolutely, and
+truncating the packing to $\ball_T(p)$ gives convergence uniform
+over all pointed packings as $T\to\infty$. There is $h>0$ such that
+\begin{equation}\label{slack}
+            \me_t(P,p)-\me_s(P,p)\ge h\qquad (p\in\bad).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $U(x-p)\le W_P(x)\le M$ for a uniform $M$ by separation.
+For $v=s,t$, since $s>-1$ the quantities
+$U(x-p)|\phi_v(W_P(x))|$ are bounded by $C e^{-c|x-p|}$
+uniformly. Indeed choose $0<\beta<1$ with $-\beta<s$. On $(0,M]$
+one has $|\phi_v(w)|\le C(1+w^{-\beta})$.
+On bounded neighborhoods of $p$ the fields are uniformly
+bounded away from zero and converge uniformly under truncation,
+by exponential decay. This proves the integral assertions, and
+also continuity of both means under convergence of packings pointed
+at $p=0$, since the kernels are continuous.
+
+If \eqref{slack} failed, take a limiting pointed packing of
+counterexamples with gap tending to zero. The failed test persists,
+since having the prescribed 4319 neighbors with the strict upper
+tolerances of \eqref{4319} is open relative to two-separated sets.
+But the gap vanishes only if $W_P=1$ everywhere, by continuity,
+strict positivity of $U$ and \eqref{sandwich}. Such a packing is
+a reference by Section 1. Every reference passes the test.
+\end{proof}
+
+\begin{lemma}\label{pay}
+For every ball $\Omega$ of radius $R\ge1$,
+\[
+ 16\#(P\cap\Omega)\le\vol(\Omega)+16\sum_{p\in P\cap\Omega}
+                           \me_s(P,p)+O(R^{15}).
+\]
+On a period torus there is no boundary term.
+\end{lemma}
+\begin{proof}
+For nonempty $P$ the pointwise inequality
+$W_P-1\le W_P\phi_s(W_P)$ follows from \eqref{sandwich}.
+Integrate on $\Omega$. The integral of $W_P$ equals
+$16\#(P\cap\Omega)+O(R^{15})$. The integral on the right is
+$16\sum_{p\in P\cap\Omega}\me_s(P,p)+O(R^{15})$.
+Indeed for both integrals the contribution from each center is
+bounded in absolute value by a fixed exponential in distance.
+The cost of replacing membership of the integration point in the
+ball by that of the center is bounded by a constant times the
+sum over centers of an exponential in distance to the boundary.
+This is $O(R^{15})$ by counting unit layers using separation.
+In the periodic case integrate in one cell and unfold with no
+error. The empty case is immediate.
+\end{proof}
+\begin{proof}[Proof of Theorems~\ref{all} and \ref{linear}]
+Let $c_0,C$ be the constants of \eqref{local}. For a large fixed
+$J$ and small $\delta>0$ put
+\[
+  K(z)=\begin{cases}
+           3\delta & |z|\le J,\\
+           C e^{-\theta |z|} & |z|>J .
+       \end{cases}
+\]
+First choose $J$ sufficiently large and then $\delta$ sufficiently
+small that uniformly in $y$ and $P$,
+\begin{equation}\label{absorb}
+                       \sum_{p\in P} K(p-y)\le h/2 .
+\end{equation}
+This uses only separation. Use Lemma~\ref{uniform} to take $T$
+so large that $\me_t\le\me_{t,T}+\delta$ uniformly.
+Choose $0<c_3\le c_0$ with $c_3D(p)\le\delta$ uniformly.
+
+For each $p\in P$ we have
+\begin{align}
+  \me_s(P,p)+c_3D(p)+h\mathbf1_{\bad}(p)
+   \le \big(\me_{t,T}(P,p)-\delta\big)_+
+                       +\sum_{y\in\bad}K(p-y). \label{split}
+\end{align}
+If $d(p)\le J$ use \eqref{slack} at failures and
+$\me_s\le\me_t$ elsewhere. The truncation, tolerance and the
+allowance $c_3D(p)$ cost at most $3\delta$ altogether, paid by a
+nearest failure. If $d(p)>J$, use $\me_s\le\me_1$ and
+\eqref{local}, again charging a nearest failure. When there is no
+failure, \eqref{local} gives a nonpositive left side directly.
+
+Sum \eqref{split} over centers in $\Omega$. The total of the last
+term is at most $(h/2)\#(\bad\cap\Omega)+O(R^{15})$ by
+\eqref{absorb} and the same boundary estimate, using the exponential
+tail of $K$. In the periodic case again unfold. Lemma~\ref{pay}
+now gives \eqref{main} with $c=16c_3$ and even an extra
+$8h\#(\bad\cap\Omega)$ on the left. If all tests
+$\me_{t,T}\le\delta$ pass, division by volume and passage to upper
+limits gives the sharp bound.
+
+For periodic equality under these tests the inequality of
+Lemma~\ref{pay} must be an equality. Since $s>-1$ the first
+inequality of \eqref{sandwich} is strict away from one. Thus
+$W_P=1$ everywhere and $P$ is a reference. Taking $t=1$
+proves Theorem~\ref{linear}.
+\end{proof}
+
+\section{Testing only the failed sites}
+
+There is also a version that allows nearby sites to compensate one
+another. The test is imposed only where the local geometry fails.
+Use $A=P$ and $\bad$ as in Section 5. Choose $J$ and assign each
+$p\in P$ with $d(p)\le J$ to its nearest failure, splitting ties
+equally. Denote by $w(p,y)$ the resulting fraction assigned to
+$y\in\bad$. Take all weights zero if $d(p)>J$.
+
+\begin{cor}\label{group}
+For each fixed $a,t$ as above there are $\eta>0$ and $J_0$ such
+that for any fixed $J\ge J_0$ and sufficiently large $T$,
+\begin{equation}\label{pools}
+    H(y):=\sum_{p\in P\cap\ball_J(y)}w(p,y)\me_{t,T}(P,p)\le\eta
+                        \qquad(y\in\bad)
+\end{equation}
+suffices for the sharp density bound, with periodic equality only
+on references. In fact there is an $h'>0$ such that
+\begin{align}
+ 16\#(P\cap\Omega)+h'\#(\bad\cap\Omega)
+ \ \le\ \vol(\Omega)+16\sum_{y\in\bad\cap\Omega}(H(y)-\eta)_+
+                      +O_J(R^{15}). \label{budget}
+\end{align}
+The periodic version has no boundary term.
+\end{cor}
+The permitted $\eta$ is independent of $J$. This is an upper
+bound on a sum, with no division by the number of assigned points.
+The test at $y$ depends only on the packing through distance
+$\max(2J+3,J+T)$, taking $\eps$ small enough in \eqref{4319}.
+
+\begin{proof}
+Use $h$ from \eqref{slack}. With $C,\theta$ from \eqref{local},
+choose $J_0$ so that
+\[
+  \sup_{z,P}\sum_{p\in P:\ |p-z|>J_0}C e^{-\theta|p-z|}
+                                                      \le h/4.
+\]
+Use $\eta=h/4$. For each $J\ge J_0$ take $T$ large enough
+that $\me_t-\me_{t,T}\le h/(4(J+1)^{16})$ uniformly.
+For $d(p)>J$ use $\me_s\le\me_1$ and \eqref{local}. For
+$d(p)\le J$ distribute $\me_s(P,p)$ among the nearest failures.
+At any failure $y$ the received sum is at most $H(y)+h/4-h$.
+Indeed the truncation charges at most $h/4$ since the number of
+contributing sites is at most $(J+1)^{16}$, and $y$ is assigned
+entirely to itself so \eqref{slack} saves $h$. The total charge
+from sites farther than $J$ from the failures costs at most another
+$h/4$ per failure by the tail choice. Thus the sum of $\me_s$
+costs at most $(H(y)-\eta)_+-h/4$ per failure.
+In a ball, moving the summation boundary between sites and their
+assigned failures changes these estimates by $O_J(R^{15})$ since
+the means are bounded, the assignments have bounded range and the
+tail charges decay exponentially. On a period torus unfold as before.
+Lemma~\ref{pay} gives \eqref{budget} with $h'=4h$, and equality
+follows as before.
+\end{proof}
+\section{Scope of the reduction}
+
+The single-site criterion does not ask for any particular graph, common
+orientation, integrality, or subset of centers. All these geometric
+ingredients enter in paying for the small errors. One may use
+the infinite sum in \eqref{test} in place of its truncation by
+positivity, and the same applies to the integral tests by monotonicity.
+The numerical size of the allowed tolerance is unknown. A
+configuration violating a proposed test would disprove that test
+at those constants, without settling whether such configurations
+can be repeated at high density.
+
+This reduction uses a nonlinear comparison near the references.
+For example a method upper bounding a weighted count from just a
+relaxation of the contact statistics would need to control errors
+below the tolerance obtained here. We have no such estimate, even
+for one parameter. The theorem leaves open both the general bound
+and the strength of the simpler infinite sum at a single occupied
+site.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{card} \emph{A signed partition of unity and local oscillations
+in dimension sixteen}, \code{../../../cardinal.pdf}.
+\bibitem{mean} \emph{A positive partition of unity and the failure of
+individual derivative tests}, \code{../../mean.pdf}.
+\bibitem{spokes} \emph{Radial forces and the positive neighbor count
+at one occupied site}, \code{../spokes.pdf}.
+\bibitem{graph} \emph{Recovering a kissing configuration from its contacts},
+\code{graph.pdf}.
+\bibitem{drift} \emph{Neighbor sums with no choice of global orientation},
+\code{drift.pdf}.
+\bibitem{stars} \emph{Integral kissing configurations in dimension sixteen},
+\code{followup/solo16/stars/stars.pdf}.
+\bibitem{strain} Strain estimates and overlap of local references,
+\code{followup/general16/strain/strain.pdf}.
+\bibitem{missing} \emph{One missing neighbor in dimension sixteen},
+\code{followup/general16/round/missing/missing.pdf}.
+\end{thebibliography}
+\end{document}

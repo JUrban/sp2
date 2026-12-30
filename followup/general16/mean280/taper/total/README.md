@@ -6,11 +6,11 @@ At any center of any 16-dimensional unit ball packing, sum
 $(1-x/h)_+$ over the other centers at squared distances $4+x$.
 The table gives strict upper bounds $N$ for this sum.
 
-| $h$ | $N$ | Data | First verification |
-|---:|---:|:---|:---|
-| $1/8$ | 7040 | [Input](eighth/certificate.json.xz) | [Passed](eighth/check.log) |
-| $3/20$ | 7045 | [Input](twentieths/certificate.json.xz) | [Passed](twentieths/check.log) |
-| $1/5$ | 7070 | [Input](fifth/certificate.json.xz) | [Passed](fifth/check.log) |
+| $h$ | $N$ | Data | First verification | Second verification |
+|---:|---:|:---|:---|:---|
+| $1/8$ | 7040 | [Input](eighth/certificate.json.xz) | [Passed](eighth/check.log) | [Passed](eighth/audit.log) |
+| $3/20$ | 7045 | [Input](twentieths/certificate.json.xz) | [Passed](twentieths/check.log) | [Passed](twentieths/audit.log) |
+| $1/5$ | 7070 | [Input](fifth/certificate.json.xz) | [Passed](fifth/check.log) | [Passed](fifth/audit.log) |
 
 Apply the directional inequality for all weights, then Proposition 4
 of the paper. All four sectors have passed for each row.
@@ -77,3 +77,45 @@ $1-\beta$. The price terms are bounded separately on each box by
 the [integer checker](third.cpp). This adapts the
 [contact checker](../../../angular/record/verification.md) to
 the four sectors and the new coefficients.
+## Two subdivisions
+
+For the second verification run `bash audit.sh fifth 6`. The final
+argument in either script is the maximum worker count. Both scripts
+can run with one worker. The second reconstructs the integer inputs
+using [second.py](second.py) and adapts
+[Kravatskiy's MIT-licensed code](../../../angular/record/kr/LICENSE)
+in a temporary directory using [upstream.py](upstream.py). It uses
+the [same charge formulas](../../../angular/record/tilt.hpp) as the
+6999 contact proof. These are internal checks with shared mathematics.
+
+Here are the changes to the earlier [verification argument](../../../angular/record/verification.md).
+
+* The integer angular unit $U$ is the largest power of two times
+  the reduced denominator of $c=1-2/(4+h)$ that is at most $2^{29}$.
+  Each step uses the actual endpoints in units of $1/U$.
+* On every wide axis $[-1,1/2]$, the first algorithm starts with
+  three equal intervals, using a de Casteljau split at $-1/2$ and
+  bisecting the larger child. The second starts with a single
+  de Casteljau split at $0$. Both then bisect. In both, the first two
+  rounds skip the narrow axis $[1/2,c]$. Every operation rounds
+  **up**. The first schedule helps line up the hat breakpoints.
+  The second retains the original tensor degree throughout.
+* Write $s=pu+qv$ in numerator units for one order. With $t,u,v$
+  also in numerator units, the price before multiplying by its
+  hat and price coefficient, including the factor $1/2$ for the
+  order, is bounded above by
+  $$
+    \frac{L-(N-2)(2as-a^2-L)}{8192U^2},\qquad
+    L=\frac{(p^2+q^2)U^2}{2}+pqtU,
+  $$
+  for any $a\ge0$, or by $L/(8192U^2)$ using a zero lower bound
+  on the hinge. In the first algorithm round the selected numerator
+  upwards after division by $U^2/2^{21}$, then multiply by the hat
+  numerator and integer price and round upwards after division by
+  $2^{34}U$. The second divides first by $8192U$, then after
+  multiplication by $U^2$. Both have combined denominator $8192U^3$.
+  Each uses a single convex combination on a box when mixing two
+  upper bounds.
+* All three first runs used undefined behavior checks. Their logs
+  record 996,760 boxes in total. The second traversal visited
+  1,549,695 boxes. The strict offset is included in both tests.

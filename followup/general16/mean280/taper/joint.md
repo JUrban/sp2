@@ -110,3 +110,188 @@ below by 26.
 If $J=0$ the unweighted proof already gives (1) and the equality
 cases. Hence assume $J>0$. By (3) we have $m>28$. In particular
 $J<16$.
+## A second cubic near the cross-polytope
+
+Let $r_i=\sqrt{u_i}$. The sum
+$$
+ \sum_{i,j}w_i w_j(1+q_{ij})^2
+ [r_i r_j q_{ij}+z_i z_j-1-g(a_i+a_j)/2]
+ \le4(m-J)
+$$
+by the pair hypothesis off the diagonal and by $r_i^2+z_i^2=2$
+on it. For the lower bound write $V_{1i}=v_i$ and
+$V_{2i}=v_i v_i^\top-sI$, and for either $h=1,2$ put
+$B_h(t)=\sum_i w_i t_i V_{hi}$. We use $B_h(1)$ for constant arguments.
+Since the Gram factors in degrees one and two are $q_{ij}$ and
+$q_{ij}^2-s$, and $q_{ij}^3-(3/17)q_{ij}$ gives a positive semidefinite
+kernel, the lower bound is the sum of
+$$
+ \frac2{15}\left(\sum_i w_i r_i\right)^2
+ +(1+s)\left[\left(\sum_i w_i z_i\right)^2-m^2-gmJ\right]
+ \tag{4}
+$$
+and, for $h=1,2$ respectively with $(p,d)=(20/17,2),(2,1)$, the terms
+$$
+ p|B_h(r)|^2+d|B_h(z)|^2
+ -d|B_h(1)|^2-dg\langle B_h(1),B_h(a)\rangle .
+ \tag{5}
+$$
+Here $B_h(a)$ uses the list of $a_i$.
+
+For (4) use the weighted variance formula for both squares.
+The differences of radii satisfy
+$$
+ (r_i-r_j)^2\le\frac U4\,\frac{(u_i-u_j)^2}{u_i u_j},\qquad
+ (z_i-z_j)^2\le\frac{U^2}{4a}\,\frac{(u_i-u_j)^2}{u_i u_j}.
+$$
+Thus the total variance loss is at most
+$[sU/2+(1+s)U^2/(4a)]R$.
+Using $M\le U(m-2)$ the part before this loss is at least
+$$
+ 4m+\frac{m(m-30)}{15}-g(1+s)mJ .
+$$
+
+For (5) let $b_i'=(r_i+z_i)/2$, with weighted mean $\bar b$.
+Then $.95<\bar b\le1$. Indeed the concave function
+$(\sqrt u+\sqrt{2-u})/2$ is at least $.707+.272u$ by the two
+endpoints, and $M/m\ge1-g-1/28$. Also
+$$
+ |b_i'-b_j'|\le .09\,\frac{|u_i-u_j|}{\sqrt{u_i u_j}} .
+$$
+For this, the factor in question is
+$(r_i r_j/2)|1/(r_i+r_j)-1/(z_i+z_j)|$. If the difference
+is nonnegative, with $t=r_i+r_j$ it is at most
+$t(1-t/(2\sqrt2))/8\le\sqrt2/16$. If negative the magnitude
+is at most $(U/4)(1/\sqrt a-1/\sqrt U)<.09$
+using $\sqrt{a/U}>.91$ and $\sqrt U<1.04$.
+The variance identity and $|V_{hi}|\le1$ give
+$$
+ |B_h(b')-\bar b B_h(1)|\le .09\sqrt R .
+$$
+By Cauchy the first two terms of (5) sum to at least
+$k'|B_h(b')|^2$ where $k'=4pd/(p+d)$. With
+$|B_h(a)|\le J$, (5) is bounded below by
+$$
+ -\frac{(.18k'\sqrt R+dgJ)^2}{4(.95^2 k'-d)}
+$$
+by completing the square in $|B_h(1)|$. Including the loss from
+(4), the total loss is at most
+$.52 R+.07J\sqrt R+.008J^2\le.60 R+.024J^2$.
+The bound on the cubic sum now gives
+$$
+ Z:=\frac{m(m-30)}{15}+(4-g(1+s)m)J-.024 J^2\le .60 R .
+ \tag{6}
+$$
+
+## Restricting the two scalar parameters
+
+By (3) and (6),
+$$
+ Z\left[U\rho(m-2)-\alpha\right]
+ -.60\left[\beta J(m-2)+2m\alpha\right]\le0 .
+ \tag{7}
+$$
+In fact this forces $30-m>2J/3$. The following small polynomial
+computations are in [joint.py](joint.py). Each polynomial has degree
+at most four before substitution.
+
+* For $m\ge30$ write $m=30+7.5x/(1+x+y)$,
+  $J=12y/(1+x+y)$, so $x\ge0,y>0$ by (2). Here
+  $\alpha=gJ/2+\beta$. Multiply the left side of (7) by
+  $(1+x+y)^6$. All 27 nonconstant coefficients are positive and
+  the constant is zero.
+* For $0<30-m\le2J/3$, substitute $m=30-2Jr/3,\ J=16t$
+  with $0<r\le1,\ 0<t<1$. Check both choices
+  $\alpha=gJ/2$ and $\alpha=gJ/2+\beta$. The result in the tensor
+  Bernstein basis of degree four on the unit square is positive
+  at every index with positive second index and zero for the rest.
+  Equivalently set $r=x/(1+x),t=y/(1+y)$, multiply by
+  $(1+x)^4(1+y)^4$ and inspect the coefficients. At $r=1$ the
+  terms of degree four in $x$ give the check.
+
+Thus neither region can occur. Put $\delta=30-m>2J/3$. We have
+$\beta=g(-\delta+J/60)<0$. Then
+$$
+ T/J\le(g/U)(14/13-39\delta/40)
+ \le .068(1-.9\delta).
+$$
+The first upper bound forces $\delta<10/9$ and the second comparison
+holds at both ends of this interval. In particular $J<5/3$.
+## A matching excludes the rest
+
+At these parameters (3) implies
+$$
+ .105 R+.99 E+\|A\|_F^2+(2g/U)K+S
+ \le .068(1-.9\delta)J .
+ \tag{8}
+$$
+In particular $R\le.65J$, $E\le.07J$ and $\|A\|_F<.17$, using
+$J<1.5\delta$ and $\delta(1-.9\delta)\le5/18$.
+Moreover
+$$
+ 0\le W-m=\frac{R+UE+m\delta/14}{U(m-2)}\le .12\delta .
+$$
+Thus $W\le30$ and $W/m\le1.005$. The Cauchy bound
+$|mD-WJ|\le\sqrt{RWD}$ from the first proof now gives $D\le1.2J$.
+Indeed $v=D/J$ satisfies $v\le1.005+\sqrt{.65\cdot30v}/28$,
+which fails for $v\ge1.2$.
+
+For each $i$ there is at most one $j\ne i$ with $q_{ij}<-.76$.
+Two such neighbors have mutual product at least
+$2(.76)^2-1>s+g/U$, impossible by (3) of the first proof.
+Let a prime on a sum mean that the diagonal and these matching
+pairs are omitted. For the quantity
+$$
+ Q=\sum_{i,j}' w_i a_i w_j q_{ij}^2
+$$
+we have
+$$
+ Q\ge (m/15-\|A\|_F-1)J-K
+ \ge (.83-\delta/15)J-K .
+ \tag{9}
+$$
+Indeed the whole second moment in row $i$ is at least
+$m/15-\|A\|_F$, the missing diagonal costs $w_i$ and the
+possible partner costs at most one.
+
+To bound $Q$ above, use
+$q^2\le l^2+6.34(1+q)(l-q)$ for $l\ge q\ge-.76$,
+since $-(q+l)\le 1.52\le6.34(1+q)$.
+Thus
+$$
+ Q\le\sum_{i,j}w_i a_i w_j l_{ij}^2+6.34S .
+$$
+Put $b_*=\sum_i w_i z_i^2/(u_i W)=2-m/W\in[1,1.005]$.
+In the numerator of $l_{ij}$ split
+$$
+ b_*-z_i z_j\quad\text{and}\quad
+ g(a_i+a_j)/2-(b_*-1).
+$$
+The squared norm of the first part with weights
+$w_i a_i w_j/(u_i u_j)$ is at most
+$$
+ \sum_{i,j}\frac{w_i w_j}{u_i u_j}(b_*-z_i z_j)^2
+ = 2b_*\sum_{i<j}\frac{w_i w_j}{u_i u_j}(z_i-z_j)^2
+ \le .55 R .
+$$
+For the second, drop the nonpositive cross term and bound $a_i$
+by one as needed. Its squared norm is at most
+$$
+ (g^2/2)(WD+D^2)+(W-m)^2D/W\le .087 J .
+$$
+Here $D\le1.2J\le2$. By the two-term inequality for squares with
+multipliers $8/5,8/3$,
+$$
+ Q+K\le .88R+.232J+6.34 S+K
+ \le [.232+8.4\cdot .068(1-.9\delta)] J
+$$
+using (8). This contradicts (9) for every $\delta\ge0$. All
+stretched cases are therefore excluded. This proves (1).
+
+## Arithmetic
+
+All decimals in the proof are rational. From this directory use
+`python -IB joint.py | diff -u joint.log -`
+with SymPy available and shell pipe failure detection enabled.
+The computation checks scalar comparisons and the two polynomial
+regions. No packing data or search is used.

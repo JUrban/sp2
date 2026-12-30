@@ -47,3 +47,7 @@ cd ../slopes
 for f in signed cross shells theta; do
     verify_output "$f" "$f.py"
 done
+cd ../signed
+for f in direct interpolate rates; do
+    verify_output "$f" "$f.py"
+done

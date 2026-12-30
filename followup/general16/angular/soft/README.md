@@ -61,5 +61,6 @@ python profiles.py
 python transfer.py
 ~~~
 ## First geometric step
+[Stronger caps](caps.md) retain the original ramps on the entire interval of squared radii from four to 4.055. The bound improves on 60 of 159 hats. [Check](caps.py) · [Log](caps.log).
 
 [Inversion of the annulus](inversion.md) retains the unit-vector cutoff, all 195 tilted tests and the rank saving. An explicit argument by varying two diagonal entries keeps the dimension-fourteen cubic bound with a loss on the height of the ramp. The [exact mesh comparison](mesh.py) checks all 159 common-neighbor entries against the original code. Of these, 79 use the same obtuse projection count and 74 the same cubic integer with the adjusted ramp. Six are trivial. Run with `python -ISB mesh.py`. The next issue is positivity of the kernels, since the inverted sites have norms from $\sqrt{2/3}$ to one.

@@ -10,6 +10,8 @@ For $a>0$ the solution is strictly positive everywhere exactly up to a critical 
 
 **A sufficient local test for general optimality** is (1.3) on page one. Use the autocorrelation $B_a=U_a*U_a/16$ and ask if its sum around each packing center, including that center, is at most one. For $a\le a_*$ all summands are strictly positive. This test passes on arbitrary subsets of references. Its general validity is open, as is the corresponding assertion after averaging over centers.
 
+A stronger test requiring $U_a$ itself to sum to at most one at **every position** fails for $3/5\le a\le a_*$ by [four radial blocks](corona/README.md). At the upper endpoint the first 288 points already give a sum above 1.172.
+
 ## Why look beyond derivatives?
 
 Theorem 2 gives one saturated periodic packing arbitrarily close to target density from below on which every individual bound of the specified finite order fails at some center. It allows arbitrary positive semidefinite quadratic forms in all derivatives of the original field up to that order. One can choose any mixture of sampling lattices and coefficients after seeing the packing. This also applies to uniform spatial averaging. It leaves the [total energy inequality](../phase/README.md) open.

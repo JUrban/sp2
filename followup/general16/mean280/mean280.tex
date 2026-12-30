@@ -1,0 +1,582 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Touching pairs and the mean of shared neighbors},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THE MEAN AT 280}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\ex}{\mathcal E}
+\newcommand{\Up}{\mathcal U}
+\newcommand{\Gap}{\mathcal G}
+\newcommand{\cyc}{\mathrm{cyc}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE Touching pairs and the mean of shared neighbors\par}
+\medskip
+{\sffamily\color{leaf}A spherical estimate, unequal radii, and a bound exact to first order\par}
+\bigskip
+
+Two touching balls in Barnes--Wall have 280 common contacts. We
+study this number as an \emph{average} over edges. We prove a sharp
+bound for a single contact sphere with two gaps in its chord lengths,
+with a deficit for each missing point. We also obtain a signed
+estimate for the mixed-radius version in any packing. All positive
+terms are on two intervals. A refinement retains the entire first
+variation on three families of examples at Barnes--Wall density, including
+motions that shorten pairs at squared distance six. We do not prove
+that the signed sum has the required sign for arbitrary packings.
+
+\section{Two forms of the question}
+All balls have radius one in $\R^{16}$. We use squared distances
+throughout, and count ordered pairs and triples. For a finite
+set $S$ of $n>0$ contacts at a center let $k$ be the mean degree
+in the graph of touching pairs within $S$. We allow subsets of the
+full contact set. Write $\Gap=(6,8)\cup(10,12)$.
+
+\begin{theorem}\label{sphere}
+If all squared chords in $S$ avoid $\Gap$, then $n\le4320$ and
+\[
+ k\ \le\ \frac1n\sum_{u\ne v\in S}\left(\frac{6-|u-v|^2}{2}\right)_+
+ \ \le\ 280-\frac{7}{216}(4320-n).
+\]
+Here $k=280$ if and only if $n=4320$, in which case $S$ is
+antipodal and scales to a spherical $7$-design. If all squared
+chords are in $\{4,6,8,10,12,16\}$, also
+$280-k\le 5(4320-n)/72$.
+\end{theorem}
+
+For a pair of centers $i\ne j$ put $d_{ij}=|i-j|^2=4+2x_{ij}$.
+Use functions of $x=x_{ij}$ given by
+\[
+ \ell=(1-x)_+,\qquad p=\ell^4,\qquad
+ q=\ell(1-1.06x+0.64x^2-0.36x^3).
+\]
+These vanish on the diagonal by convention. Put
+\begin{equation}\label{terms}
+ H_i=\sum_jp_{ij},\qquad Q_{ij}=\sum_k q_{ik}q_{jk},\qquad
+ \ex=\sum_{i\ne j}p_{ij}(Q_{ij}-280).
+\end{equation}
+The weighted mean is $280+\ex/\sum_iH_i$ if the denominator
+is positive. It is the statistic of \cite{response,motion}.
+There is no bound by 280 if one counts only edges leaving a fixed
+point. An example in \cite{response} exceeds 298. For the whole
+packing we have the following result.
+\section{A signed estimate for the whole packing}
+Set $z=(d-4)/2$ and
+\begin{align*}
+ P(d)&=-(1+23z/4)(1-z)(1-z/2)(1-z/3)(1-z/4)(1-z/6)^2,\\
+ m_r(i,j)&=\sum_k(\ell_{ik}\ell_{jk})^r,\qquad
+ r(d)=\begin{cases}4 & d\in\Gap,\\6 & \text{otherwise}.\end{cases}
+\end{align*}
+Only pairs with a common neighbor at squared distances below six
+can have nonzero $m_r$.
+\begin{theorem}\label{mean}
+For any finite packing,
+\begin{equation}\label{basic}
+ \ex+\sum_{i\ne j}x_{ij}p_{ij}
+ \left(\frac14+\frac{H_i-p_{ij}}{1500}\right)
+ \le \sum_{d_{ij}\ge6}P(d_{ij})m_{r(d_{ij})}(i,j).
+\end{equation}
+This holds per period, counting all images, and up to $O(R^{15})$
+when the first index lies in a ball of radius $R\ge1$ in any packing.
+\end{theorem}
+
+\begin{cor}\label{applications}
+Suppose for each center the squared distances among its neighbors
+of squared radius below six avoid $\Gap$. Then $\ex\le0$ with
+the above conventions. In a finite or periodic packing equality
+requires every pair below squared length six to be a contact and
+every nonempty contact star to have 4320 points. These conditions
+also suffice for equality. In a finite packing equality requires
+no pairs below six.
+\end{cor}
+\begin{proof}
+The right side of \eqref{basic} is nonpositive under the assumption.
+At equality the additional nonnegative term on the left vanishes,
+so $x_{ij}=0$ whenever $p_{ij}>0$. Now $\ex$ is the sum over centers
+of $n(k-280)$, with zero used at empty stars. Apply Theorem~\ref{sphere}
+and, in the finite case, take a generic extreme point of the set
+of nonisolated sites. A full star there would violate antipodality.
+\end{proof}
+
+The density application from \cite{response} gives a bound of less
+than $1.011949$ times $\pi^8/(16\cdot8!)$ under the hypothesis of
+the corollary, or whenever the right side of \eqref{basic} is at most
+the extra term on the left up to surface order on a densest sequence
+of balls. With the additional distance rule
+$[4,10]\cup[12,14]\cup[16,18]\cup\cdots$ one gets the sharp
+bound by \cite{motion} if $\ex\le0$ up to surface order.
+These implications use the previous certificates.
+
+It is important that \eqref{basic} alone misses first-order effects.
+On changing all squared distances of Barnes--Wall by a factor
+$1+\eta$, its right side grows at rate 1260 per original ordered
+contact. The actual change in $\ex$ per such contact is $-2307.2$.
+Section~\ref{strong} gives another upper bound with \emph{exactly}
+this last rate.
+\section{A pair of spherical polynomials}
+\begin{proof}[Proof of Theorem~\ref{sphere}]
+Translate the center to the origin and use $t=u\cdot v/4$ and
+$x=2-4t$. For the normalized zonal polynomials of $S^{15}$ use
+\[
+ Z_0=1,\quad Z_1=t,\qquad
+ (j+14)Z_{j+1}=(2j+14)t Z_j-jZ_{j-1}.
+\]
+Define
+\begin{align*}
+ B(x)&=(1-x)(1-x/2)(1-x/3)(1-x/4)(1-x/6),\\
+ J&=-xB(x)/40,\qquad Y=-(1+15x/2)B(x).
+\end{align*}
+Substitution gives the coefficients of $J,Y$ in this basis.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+Degree & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+$J$&$1/4320$&$1/270$&$17/1056$&$25/297$&$17/108$&$68/165$&$323/990$\\
+$Y$&$0$&$14/27$&$27/11$&$5930/297$&$119/3$&$3944/33$&$3230/33$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $\Sigma$ for the sum over all pairs divided by $n$, including
+the diagonal. Harmonic addition gives $\Sigma Z_j\ge0$. Since the
+nonconstant coefficient ratios are in $[140,300]$,
+\[
+ \Sigma J\ge n/4320,\qquad
+ 140(\Sigma J-n/4320)\le\Sigma Y\le300(\Sigma J-n/4320).
+\]
+On the diagonal $J=1$, $Y=280$. The combinations $140J-Y$ and
+$300J-Y$ are $(1+4x)B$ and $B$. Therefore for distinct pairs
+with no gaps assumed, we have
+\begin{align*}
+ n^{-1}\sum_{u\ne v}xB(x)&\le40(1-n/4320),\\
+ n^{-1}\sum_{u\ne v}(1+4x)B(x)&\le280-140(1-n/4320),\\
+ n^{-1}\sum_{u\ne v}B(x)&\ge280-300(1-n/4320).
+\end{align*}
+The gaps give $B\ge0$ on all occurring off-diagonal indices. On
+$[0,1]$, $(1+4x)B\ge1-x$ by log concavity of
+$(1+4x)(1-x/2)(1-x/3)(1-x/4)(1-x/6)$, whose endpoint values
+are $1$ and $25/24$. This proves the upper bounds. On the stated
+six-element set $B$ is the indicator of contact.
+
+If $n=4320$ then $xB(x)=0$ off diagonal, giving just that set
+of possible distances and hence $k=280$. Also all nonconstant
+harmonic sums through degree six vanish. For fixed $u$ the sum of
+$t(t^2-1/4)(t^2-1/16)$ is zero by this design property. All terms
+except $t=\pm1$ vanish. The self term forces the antipode. Now odd
+degree seven also vanishes. The converse follows from the upper bound.
+\end{proof}
+\section{Allowing both radii to vary}
+For two vectors of squared lengths $4+2x,4+2y$ with squared chord
+$d$, put $D=(1+x/2)(1+y/2)$ and define
+\[
+ U_0=1,\quad U_1=1+(x+y)/4-d/8,\quad
+ (j+14)U_{j+1}=(2j+14)U_1U_j-jDU_{j-1}.
+\]
+Thus $U_j=D^{j/2}Z_j(U_1/\sqrt D)$. With
+$v_i(x)=\binom3i x^i(1-x)^{3-i}$, $0\le i\le3$, use
+\begin{align*}
+ F(x,y,d)&=\sum_{j=1}^7 c_j v(x)^tG_j v(y)U_j,\\
+ c&=\left(\tfrac{232}{891},\tfrac{27}{11},\tfrac{1105}{81},
+ \tfrac{119}{3},\tfrac{1139}{13},\tfrac{3230}{33},
+ \tfrac{148580}{3861}\right).
+\end{align*}
+The seven $4$ by $4$ matrices in \code{mixed/data.json} are given
+by their upper triangles in row order, scaled by $10^{11}$. Each is
+positive definite with entry one at $(0,0)$. At contact legs,
+\[
+ F(0,0,d)=P(d)=\tfrac2{27}t(1+t)^2(16t^2-1)(2t+1)(46t-25),
+ \qquad t=1-d/8.
+\]
+Write $g(x)=(1+x/2)^3$, $w(x)=(1-x)^2/g(x)$ on $0\le x\le1$,
+and use $w=0$ on longer legs. We use subscripts for evaluations
+at $x,y,z$. By harmonic addition and the Schur product theorem the
+kernel $w_xw_yF(x,y,d)$ is positive semidefinite on every star.
+Its sum over ordered pairs of neighbors, including the diagonal,
+is nonnegative.
+
+\begin{lemma}\label{four}
+The following comparisons hold. Take $0\le x,y\le1$ and
+$\eps=1/1000$.
+\begin{align}
+ F(x,x,0)&\le(280-x/4)g_x^2,\label{diag}\\
+ F(x,y,d)+\eps(x+y)&\le g_xg_y(\ell_x\ell_y)^{r(d)-2}P(d)
+ \quad(6\le d\le16+4x+4y).\label{chord}
+\end{align}
+For $0\le x\le y\le z\le1$ one has
+\begin{equation}\label{triple}
+ \sum_{\cyc}\big[w_xw_yF(x,y,4+2z)+p_zq_xq_y\big]
+ \le-\eps w_xw_y[x+y+z(1-z)].
+\end{equation}
+\end{lemma}
+The finite polynomial verification of this lemma and the next
+one is detailed in Section~\ref{check}. In \eqref{triple} the
+variables are the three sides in the same normalization. The choice
+of starting side on the left has no effect, by symmetry of $F$ in
+the first two arguments.
+
+\begin{proof}[Proof of Theorem~\ref{mean}]
+Sum the positive kernels over all centers. The diagonal contributes
+at most $\sum(280-x/4)p$ by \eqref{diag}. If exactly two sides
+have squared length less than six, apply \eqref{chord} at their
+corner in both orders. Indeed $d\le2(4+2x)+2(4+2y)$.
+A triangle with fewer short sides contributes zero. If all sides
+are short, group the three corners and use \eqref{triple} twice.
+The $p_zq_xq_y$ terms give the triangle part of \eqref{terms}.
+
+To account for the remainder, observe that $p_x\le w_x$ since
+$(1-x)^2g_x$ decreases on $[0,1]$. Also for $y\le z$,
+\[
+ zp_z\le[y+z(1-z)]p_y
+\]
+by bounding $((1-z)/(1-y))^4$ by $(1-z)/(1-y)$ for $y<1$.
+Use this once with $y$ and once with $x$ to get
+\[
+ \sum_{\cyc}p_xp_y(x+y)
+ \le p_xp_y[3(x+y)+2z(1-z)]
+ \le3w_xw_y[x+y+z(1-z)].
+\]
+Consequently in both comparisons we can retain at least
+$\eps p_xp_y(x+y)/3$ per ordered corner on average.
+Its total is $\sum_{i\ne j}x_{ij}p_{ij}(H_i-p_{ij})/1500$.
+
+All interactions have bounded range. Separation bounds the number
+of terms per site, so passing from a finite ball of sites to sums
+based there changes the result by $O(R^{15})$. Periodic sums are
+exact by averaging on increasingly large windows.
+\end{proof}
+
+\section{Retaining the first variation}\label{strong}
+We now use the same seven blocks to obtain a different bound on
+$\ex$. The form of the result is motivated by how to use it.
+A pair at fixed distance can be assigned a value from four scalar
+statistics of its common neighborhood, independent of the order
+or directions of those neighbors. In addition to $m_4,m_6,m_8$
+use the stretch statistic
+\[
+ M(i,j)=\sum_{k\ne i,j}(\ell_{ik}\ell_{jk})^{32}
+                   (x_{ik}+x_{jk}).
+\]
+Put
+\[
+ L(x)=280-F(x,x,0)/g_x^2,\qquad
+ f(d)=\partial_x F(0,0,d).
+\]
+Thus $L(x)\ge x/4$ on $[0,1]$. Below, terms $p_x L(x)$ are set
+to zero on longer legs. Define
+\[
+ a=-f(6),\qquad b=\tfrac{203}{25}-7+\tfrac{10}{3}-2f(4),
+ \qquad c_*=\tfrac{75}{64}-\tfrac{11}{25}.
+\]
+The three constants are about $0.52542,0.42985,0.73188$.
+For $d=4+2z$, set
+\begin{align*}
+ A(d)&=\begin{cases}
+  a z^{10}& 4\le d<6,\\
+  (7/2-r(d))P(d)-f(d)& 6\le d\le24,
+ \end{cases}\\
+ W(i,j)&=\begin{cases}
+ -z(1-z)[b(1-z)^{10}+c_* z^{10}]\,m_8(i,j)&4\le d<6,\\
+ P(d)m_{r(d)}(i,j)&6\le d\le24 .
+ \end{cases}
+\end{align*}
+Here $d=d_{ij}$ for $W$. Use zero beyond 24 for both functions.
+\begin{theorem}\label{tangent}
+With the conventions of Theorem~\ref{mean},
+\begin{equation}\label{refined}
+ \ex\ \le\ \Up:=
+ \sum_{i\ne j}\big[ W(i,j)-A(d_{ij})M(i,j)-p_{ij}L(x_{ij})\big].
+\end{equation}
+All $A(d)\ge0$. The only positive summands possible on the right
+are again at $d\in\Gap$.
+\end{theorem}
+
+\begin{lemma}\label{five}
+In the domain of \eqref{chord}, $A(d)\ge0$ and
+\begin{equation}\label{leg}
+ \frac{F(x,y,d)}{g_xg_y}\le
+ (\ell_x\ell_y)^{r(d)-2}P(d)-(\ell_x\ell_y)^{30}(x+y)A(d).
+\end{equation}
+Put $V(x,y,z)=z(1-z)[b(1-z)^{10}+c_*z^{10}]+a(x+y)z^{10}$.
+In the domain of \eqref{triple},
+\begin{equation}\label{claw}
+ \sum_{\cyc}\big[w_xw_yF(x,y,4+2z)+p_zq_xq_y
+       +(\ell_x\ell_y)^8 V(x,y,z)\big]\le0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{tangent} from Lemma~\ref{five}]
+Repeat the proof of Theorem~\ref{mean} keeping the full diagonal.
+Apply \eqref{leg} for the longer chords. For three short sides use
+\eqref{claw}, weakening the coefficient of $a(x+y)z^{10}$ from
+$(\ell_x\ell_y)^8$ to $(\ell_x\ell_y)^{32}$. This gives exactly
+\eqref{refined}. At $d=6$, $P(6)=0$ and $A(6)=a$, so either
+convention at the endpoint gives the same price.
+\end{proof}
+
+In general $\Up$ can be positive. For example take a triangle
+of squared sides $4,4,7$. Only the pair at seven contributes
+to $\Up$ and in each order its contribution is $P(7)>0$.
+The test $\Up\le0$ is intended for dense configurations.
+\section{Why the stretch correction matters}\label{variation}
+Consider a periodic reference with every pair below squared length
+six a contact, and with each contact star a set of 4320 points
+as in Theorem~\ref{sphere}. Allow an affine change and independent
+velocities periodic on any supercell. Take variations from the packing
+side. Put, per supercell,
+\[
+ B_0=\sum_{d_{ij}=4}\dot d_{ij},\qquad
+ I_*=\sum_{d_{ij}=6} n_{ij}(-\dot d_{ij})_+,
+\]
+where $n_{ij}$ is the number of common contacts in the reference.
+\begin{theorem}\label{first}
+Both $\Up$ and $\ex$ vanish on the reference. Their one-sided
+first variations agree, with
+\[
+ \dot\Up=\dot\ex=-576.8B_0+0.22 I_*.
+\]
+If each pair at six with common contacts has 72 of them,
+with mean the midpoint and satisfying the balance condition
+below, then $\dot\Up\le-13.6 B_0$.
+\end{theorem}
+\begin{proof}
+For orientation, the numbers $\nu_d$ of other contacts at squared
+distance $d$ from a fixed contact in its star, from $d=4$ through
+$d=16$, are
+\[
+\begin{array}{c|rrrrrr}
+d&4&6&8&10&12&16\\\hline
+\nu_d&280&1024&1710&1024&280&1 .
+\end{array}
+\]
+Indeed the antipode is unique, and the degree $0,2,4$ moments
+of $t$ are $1,1/16,1/96$ after averaging over the star. The sum
+of vectors at level $d$ from $u$ equals $\nu_d(1-d/8)u$.
+To see this use a degree-six selector on the seven inner products,
+including self. The design property allows spherical integration of
+the product of the selector with the vector. The integral is parallel
+to $u$, and dotting with $u$ fixes the coefficient. In particular
+each contact pair has 280 common contacts. Both sums vanish by
+their definitions.
+
+At a contact in \eqref{terms} the derivative of $p$ multiplies zero.
+Each short leg occurs in both positions in the inner sum and
+$dq/dd=-1.03$ at four. At six a new leg contributes
+$0.11(-\dot d)_+$, twice per common contact. The base $p$ at six
+contributes only at higher order. This gives the stated $\dot\ex$.
+
+For $\dot\Up$, first continue the longer-chord formula through six.
+New legs make no first-order contribution to the powers in the
+moments. For any one of the chord levels $d$, the ordered sum of
+chord variations in a star equals $\nu_d(d/4)$ times the sum of
+variations of the squared radii of the star. Indeed the vector
+sum above gives the multiplier $2\nu_d(1-(1-d/8))$.
+Since $P$ vanishes at these longer levels, the longer-chord terms
+of $W$ contribute
+\[
+ B_0\sum_{d=6,8,10,12,16}\nu_d(d/4)P'(d)=315 B_0 .
+\]
+The following are the deductions from this coefficient, all
+computed by substitution in the polynomials.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Source & Coefficient on $B_0$\\\midrule
+Diagonal $pL$ & $(840-2f(0))/2$\\
+Short chords of $W$ & $140 b$\\
+Stretch $AM$ & $-\sum_{d=6,8,10,12,16}\nu_d f(d)$\\
+\midrule
+Total & $4459/5=891.8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the diagonal use $g_x^2=(1+x/2)^6$. For the short chord use
+$dz/dd=1/2$ and the 280 common contacts. For $AM$ the two legs
+account for a factor two, canceling $dx/dd=1/2$.
+Restoring the cutoff adds $(P'(6)-c_*/2)I_*=0.22I_*$, since
+$A$ is continuous there. This proves first-order agreement. For
+the squared dilation by $1+\eta$ we have $B_0=4$ per ordered
+contact and $I_*=0$ when differentiating in $\eta$.
+
+For the last assertion we recall the balance argument from
+\cite{motion}. For a pair $i,j$ at six with common contacts
+$Z$, suppose the mean of $Z$ is $o=(i+j)/2$ and there are
+nonnegative symmetric weights on touching edges in $Z$ with
+$\sum_{v\sim u} w_{uv}(u-v)=u-o$. Then
+\[
+ 72\dot d_{ij}=
+ 2\sum_{u\in Z}(\dot d_{iu}+\dot d_{ju})
+ -4\sum_{\{u,v\}\subset Z:\,u\sim v} w_{uv}\dot d_{uv}.
+\]
+Indeed differentiate the sum of the two squared legs over $Z$,
+using the centroid and then the weights. This bounds the positive
+part by the first term, since contact variations are nonnegative.
+Summing gives at most $4\cdot1024 B_0$. The signed sum weighted
+by $n_{ij}$ equals $1536 B_0$ by the level calculation at six.
+Subtract to get $I_*\le2560 B_0$, proving the claim.
+\end{proof}
+
+The balance hypothesis holds for Barnes--Wall and the two families
+in \cite{motion}, using two Hamming codes or paired $E_8$ quotients.
+The sign in Theorem~\ref{first} by itself is an infinitesimal
+statement. It gives no global comparison for configurations far
+from those examples.
+
+\section{Finite verification}\label{check}
+The companion directory is \code{mean280}. The script \code{sphere.py}
+checks the table in Section 3. In \code{mixed}, the first verification
+uses explicit polynomial arithmetic, principal minors and recursive
+Bernstein subdivision. The second uses pivot elimination and the
+binomial formula for Gegenbauer polynomials. It interpolates exact
+values on a tensor grid and subdivides the Bernstein array separately.
+Every accepted box has all Bernstein coefficients nonnegative.
+Multiplying the entire array by a positive integer is harmless.
+
+In \eqref{diag} clear the denominator. The degree is at most 13 since
+$U_j(x,x,0)=(1+x/2)^j$. For \eqref{chord} and \eqref{leg} use
+successive intervals with endpoints $6,8,10,12,16+4x+4y$ and an
+affine parameter on each. For $\eqref{triple}$ and $\eqref{claw}$
+set $x=1-t,\,y=1-ts,\,z=1-tsu$ on the unit cube. Multiply through
+by $g_xg_yg_z$ and cancel $t^4s^2$. The three kernel factors become
+$g_z,s^2u^2g_x,u^2g_y$. With $q_x=(1-x)h_x$ the triangle weight
+becomes
+\[
+ t^2u\,g_xg_yg_z(h_yh_z+s^3h_xh_z+s^3u^3h_xh_y).
+\]
+The extra credit in \eqref{claw} becomes
+\[
+ t^{12}s^6g_xg_yg_z
+ [V(x,y,z)+s^8u^8 V(y,z,x)+u^8 V(z,x,y)].
+\]
+The extension through canceled faces is polynomial. The second
+check recovers values there by vanishing forward differences.
+Degree bounds read from these formulas and the recurrence are
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Box & Lemma~\ref{four} & Lemma~\ref{five}\\\midrule
+First three chord boxes & $(10,10,7)$ & $(34,34,7)$\\
+Last chord box & $(14,14,7)$ & $(41,41,7)$\\
+Short triangle & $(17,15,12)$ & $(33,24,15)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last chord box the price may add seven degrees to each
+leg. For the short credit the common prefactor contributes
+$(21,12,3)$, and each summand in brackets at most $(12,12,12)$.
+The interpolation check also obtains $f(d)$ by differences in
+a leg of degree at most ten and interpolation in $d$ of degree
+at most seven. It verifies the first-variation coefficients.
+
+\subsection*{Reproduction and scope}
+From \code{mean280} run
+\begin{Verbatim}[fontsize=\small]
+set -eo pipefail
+python -ISB sphere.py | diff -u sphere.log -
+cd mixed
+python -IB direct.py | diff -u direct.log -
+python -IB credit.py | diff -u credit.log -
+python -ISB interpolate.py | diff -u interpolate.log -
+python -ISB tangent.py | diff -u tangent.log -
+\end{Verbatim}
+The first pair of checks in \code{mixed} needs python-flint and
+NumPy, using \code{response/verify.py} and
+\code{response/subdivide.py} in the same archive. The second pair
+needs only the Python standard library and \code{response/audit.py}.
+The checks use the same seven rational matrices. Their computations
+after reading the data are separate. The optional numerical search
+uses CVXPY and Clarabel. No optimality claim about the numerical search
+is used.
+
+The derivation of the bound is available for human review, as are
+both sets of polynomial checks. The computations were run internally.
+An independent review would be particularly useful for the triangle
+multiplicities, the handling of the transition through six, and the
+density applications.
+
+\subsection*{What remains open}
+Even the unrestricted question on a single contact sphere is open
+in this work. A configuration with $k>280$ would rule out a proof
+of the packing mean by nonnegative triangle payments depending
+only on the three sides and the chosen corner. Each equilateral
+triangle of contacts must split symmetrically, and all other
+payments at the center would be nonnegative. It would take a
+separate argument to refute the packing mean itself.
+
+The signed estimate separates two questions. Can the positive
+chords be paid for on average, including the contribution from
+unrecognized sites in mixed regions? If so, can the remaining
+density gap be removed without imposing any further rule on the
+long distances? The present proof solves neither question.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{response}
+\emph{What density forces on the first ring of neighbors}.
+Companion research draft, \code{response/response.pdf}, 2026.
+\bibitem{motion}
+\emph{Balancing the common contacts at squared distance six}.
+Companion research draft,
+\code{angular/soft/incidence/score/link/motion.pdf}, 2026.
+\end{thebibliography}
+\end{document}

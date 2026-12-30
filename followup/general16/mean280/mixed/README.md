@@ -167,5 +167,5 @@ The [optional search](search.py) uses CVXPY and Clarabel. Between
 sampled solves it refines the grid by locating violations off grid.
 Some solves report low accuracy. Only the rational checks above
 are used in the proof. I reproduced the data with
-$\texttt{python -IB search.py /tmp/new.json}$ and compared byte for
+`python -IB search.py /tmp/new.json` and compared byte for
 byte with the committed table.

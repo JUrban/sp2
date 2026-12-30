@@ -41,7 +41,7 @@ def interp(B, D, bits):
     return np.array(C, dtype=np.int64).reshape(B.shape)
 
 
-def diagonal(L, p, M, bits):
+def diagonal(L, p, M, bits, N=8049, lam=8315, cap=576):
     # direct values at 23 equally spaced nodes
     values = []
     n = 22
@@ -52,9 +52,9 @@ def diagonal(L, p, M, bits):
         a = sum(z * v for z, v in zip(L, V)) / 10**9
         b = ((1 - x) ** 6 * p[0] + (1 - x) ** 9 * p[1]) / 10**9
         F = sum(z * h**k for k, z in enumerate(tools["row"](M, x, x, 1))) / 10**9
-        lhs = 2 * 8315 * a - 576 * b - F * (1 - x) / h**5
+        lhs = 2 * lam * a - cap * b - F * (1 - x) / h**5
         den = 1 + (5 * x + 34 * x * x) / 100
-        rhs = Q(8315**2, 8049) * (1 - x / 2) * (1 - x * x / 3) / den
+        rhs = Q(lam**2, N) * (1 - x / 2) * (1 - x * x / 3) / den
         values.append((rhs - lhs) * den * h**5)
     D = lcm(*(q.denominator for q in values))
     return interp(np.array([int(D * q) for q in values], dtype=object), D, bits)

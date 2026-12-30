@@ -13,6 +13,14 @@ $$
 $$
 This holds for arbitrary mixtures of radii. By [the kernel comparison](../whole/proof.md) it also holds with the positive part of $G_c$ through squared distance six, for every $c\ge24576/5$. For an infinite packing in growing balls, count only the centers in each ball but include all their neighbors. The same strict inequality holds with an additive boundary error $O(r^{15})$ on the unnormalized sum, uniformly in the position of a ball of radius $r\ge1$. This follows by separation in a boundary layer of fixed width. For periodic packings average over a period, using repetitions to remove boundary terms. Control of the signed tail of $G_c$ would still be needed to apply this directly to density.
 
+## Update with the stronger edge estimate
+
+The [wide edge inequality](../wedge/joint/split.md) now gives 573 in place of 576. Put $\lambda=8269$ and replace 8049 throughout the proof below by **8031**. The unchanged matrices, prices and three-point sign tests still work. Only the second test, the one-variable diagonal, depends on these three constants. Run `python -IB joint.py | diff -u joint.log -` to check the substitution by both [direct expansion](test.py) and [interpolation](second.py), with [log](joint.log). In particular
+$$
+ \frac1{|P|}\sum_a\left[T_a+\frac{8031}{8269^2}(U_a-8269)^2\right]\le 8031 .
+$$
+This strengthens the mean bound for all mixtures of radii. It supplies no estimate on the signed tail. This update postdates the PDF.
+
 ## Proof with a stronger conclusion
 
 Take $\lambda=8315$. Use the [data file](data.txt) with all entries divided by its first line. Read a vector $l$ of length four, coefficients $p_6,p_9$ of $p(x)=p_6(1-x)^6+p_9(1-x)^9$, and fourteen symmetric order-four matrices $M_k$ by upper triangles in row order, starting at $k=0$. Define $V$ to be the vector of the four normalized Bernstein polynomials of degree three and $L(x)=l^\top V(x)$. Write

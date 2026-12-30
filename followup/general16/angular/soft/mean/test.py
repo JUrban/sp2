@@ -47,7 +47,7 @@ def kernel(A, a, b, z):
     )
 
 
-def data(A, l, p, N=8049):
+def data(A, l, p, N=8049, lam=8315, cap=576):
     def R(t):
         return (1 + t / 2) ** 5
 
@@ -56,7 +56,7 @@ def data(A, l, p, N=8049):
     L = sum(vi * u for vi, u in zip(v(x), l))
     # multiply through by R and denominator of w/phi
     f = 1 + x / 20 + 17 * x * x / 50
-    diag = ((1 - x) * D + R(x) * (576 * pay - 2 * 8315 * L)) * f + Q(8315**2, N) * R(x) * (
+    diag = ((1 - x) * D + R(x) * (cap * pay - 2 * lam * L)) * f + Q(lam**2, N) * R(x) * (
         1 - x / 2
     ) * (1 - x * x / 3)
     z = (1 + x + y - (5 + 2 * x + 2 * y) * u) / 4

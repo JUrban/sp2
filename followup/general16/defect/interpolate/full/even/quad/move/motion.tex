@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Contact motions in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT MOTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\trans}{\mathsf T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{{\rm op}}
+\newcommand{\Fr}{{\rm F}}
+\newcommand{\dstar}{d_*}
+\newcommand{\dw}{\Delta w}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Contact motions in dimension sixteen}\\[4pt]
+{\large\color{ink} Explicit bounds from a matrix kernel and a conditional fourth moment}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Let a packing in dimension sixteen have even squared separations
+and $4320$ contacts per site. Place its sites in a packing so that
+every contact vector changes by at most $0.1685164$. The upper
+number density cannot increase. The individual displacements
+need not be bounded, and one needs no periods or classification
+of the reference. The result includes mean-square rigidity
+along balls attaining the reference density. With periodic
+displacements and deforming periods, after polar alignment
+the threshold is $41/216$. The proof uses the directional contact
+kernel and a refinement of the earlier argument by rescaling.
+\end{abstract}
+
+\section{Statements}
+
+For a separated set $P$ define the upper uniform number density by
+\[
+        \dens(P)=\limsup_{R\to\infty}
+            \sup_{x\in\R^{16}}\frac{\#(P\cap B_R(x))}{\vol B_R(x)} .
+\]
+Throughout let $X\subset\R^{16}$ be nonempty with all squared
+separations even and at least four, and with exactly 4320
+neighbors at distance two from each site. A vector from a site
+to such a neighbor is called a step. Set
+\[
+        \kappa=\frac{41}{216},\qquad
+        \dstar=\frac{2}{3}(\sqrt{1+3\kappa}-1),
+                      \qquad 0.1685164<\dstar<0.1685165 .
+\]
+We assume $F\colon X\to\R^{16}$ satisfies $|F(p)-F(q)|\ge2$
+for distinct $p,q$. Write $\Delta_v F(p)=F(p+v)-F(p)$.
+
+\begin{theorem}\label{general}
+If $|\Delta_v F(p)-v|\le\dstar$ for every step at every site,
+then $\dens(F(X))\le\dens(X)\le1/16$.
+If balls $B_j$ of radii tending to infinity satisfy
+$|P_j|/\vol B_j\to\dens(X)$ for $P_j=X\cap F^{-1}(B_j)$, then
+\begin{equation}\label{stable}
+  \min_{U\in SO(16)}
+    \frac1{|P_j|}\sum_{p\in P_j}\sum_{v\text{ at }p}
+                  |\Delta_v F(p)-Uv|^2\ \longrightarrow\ 0 .
+\end{equation}
+\end{theorem}
+
+A single overall orthogonal alignment is allowed before testing
+the differences. In particular there is no hypothesis on
+$|F(p)-p|$. The resulting upper density of unit balls is
+$\pi^8/(16\cdot8!)$. For an arbitrary competitor the existence
+of such a labeling is a substantial restriction. This result
+does not by itself make a general density comparison.
+
+\begin{theorem}\label{periodic}
+Suppose $X$ is periodic and, after orthogonal alignment,
+\[
+            F(p)=(I+B)p+w(p)
+\]
+where $I+B$ is symmetric positive definite and $w$ has a common
+full period lattice with $X$. Assume $|\Delta_v F(p)-v|\le d$
+for all steps with $0<d\le\kappa$. Put $a=2d-d^2/2$, and write
+$\EE$ for the mean over all oriented steps in a period cell.
+Then
+\begin{equation}\label{per}
+  \log\det(I+B)\ge
+       \left(\frac{4/9-d}a-\frac7{12}\right)\norm B_\Fr^2+
+                \frac{4(\kappa-d)}a\EE|\Delta_v w|^2 .
+\end{equation}
+The number density cannot increase, with equality only for a
+rigid motion, including when $d=\kappa$.
+\end{theorem}
+
+These estimates update the thresholds $1/10$ and $1/8$ of
+\cite{korn}. We use all contacts uniformly, with a matrix
+comparison in place of the earlier marking at vacancies.
+The proof of Theorem~\ref{general} uses only the hypotheses on
+$X$ stated here, the analytic estimates of \cite{quad}, and for
+the last inequality $\dens(X)\le1/16$ the elementary use of
+the original modular function of \cite{mod}. In particular
+the description of all possible $X$ in \cite{stars} is not
+needed.
+\section{Steps and linear estimates}
+
+At any one site, the step vectors form an antipodal spherical
+$7$-design on the sphere of radius two. We recall the short
+argument from \cite{stars}. Products of distinct steps lie in
+$\{-4,-3,-2,-1,0,1,2\}$ by subtracting squared lengths. Use
+\[
+           R(t)=\frac3{172}(t+3)(t+40)t(t^2-1)(t^2-4).
+\]
+Its coefficients in the normalized zonal polynomials
+$Z_j(t/4)$ of dimension sixteen are
+\[
+     1,\quad 5664/473,\quad 765/11,\quad 128160/473,\quad
+      680,\quad 8142048/6149,\quad 15504/11,\quad 620160/6149 .
+\]
+This follows from $Z_0(x)=1$, $Z_1(x)=x$ and
+$(j+14)Z_{j+1}(x)=(2j+14)xZ_j(x)-jZ_{j-1}(x)$.
+Each row sum is at most $R(4)+R(-4)=4320$, with equality
+only when the opposite occurs since $R(-4)>0$. The spherical
+harmonic addition formula gives the same lower bound on
+the mean row sum and forces all harmonic moments of degrees
+one through seven to vanish.
+
+In particular, at each site and for every unit vector $u$, the
+second, fourth and sixth moments of $u\cdot v$ are
+$1/4,1/6,1/6$ respectively. For any symmetric matrix $B$ we get
+\begin{align}
+  \EE(v\cdot Bv)&=\tr B/4,\qquad
+              \EE|Bv|^2=\norm B_\Fr^2/4,\notag\\
+  \EE(v\cdot Bv)^2&=((\tr B)^2+2\norm B_\Fr^2)/18
+                              \ge \tfrac49\EE|Bv|^2 .\label{aff}
+\end{align}
+The same holds for any mixture of the site averages.
+
+\begin{lemma}\label{geometry}
+There are finitely many step vectors. The covering radius of
+$X$ is at most two, and for each $\eps>0$ any two sites $p,q$
+are joined by at most
+$(1+\eps)|p-q|+C_\eps$ steps.
+\end{lemma}
+\begin{proof}
+After translating one site to zero, all inner products of sites
+are integral by polarization. A single set of steps spans the
+space by its second moment. Each step has bounded integer
+products with a basis chosen from this set, proving finiteness.
+In any direction some step has projection at least one, by the
+fourth and sixth moments and antipodality. Thus a target at
+distance $r>2$ can be approached to within
+$\sqrt{r^2-2r+4}<r$ by a step. Iterating reaches distance at
+most two by local finiteness, and if the target is another
+site at most one further step is needed. The guaranteed
+decrease tends to one as $r\to\infty$. The number of steps
+inside any fixed radius is uniformly bounded by separation.
+\end{proof}
+
+For a vector field $w$ with finite support the matrix comparison
+of \cite[Corollary 3]{quad} applies since the second moment
+is isotropic. It gives
+\begin{equation}\label{K}
+      \sum_{p,v}(v\cdot\Delta_v w)^2\ge
+                          \kappa\sum_{p,v}|\Delta_v w|^2 .
+\end{equation}
+This holds also per period for periodic $X,w$. In this case
+it is strict unless all $\Delta_v w$ vanish. Indeed the scalar
+kernel $A$ of \cite{quad} acting on $w$ has quadratic form half
+the sum on the right before multiplication by $\kappa$. If that
+sum is positive, a reciprocal frequency in the periodic Fourier
+expansion has $\widehat A>0$ with nonzero vector amplitude.
+At every such frequency the lower comparison in
+\cite[Theorem 1]{quad} is positive definite after subtracting
+the lower multiple, since the ratio there is strictly less
+than $13/54$. This gives strictness in \eqref{K}.
+
+For $\dens(X)\le1/16$, take the normalized positive definite
+Schwartz function $f$ of \cite{mod} with $f(0)=1$, mass 16
+and $f(x)=0$ for $|x|^2=4,6,\ldots$. For a ball of radius
+$R\ge1$, volume $V$ and count $N$ in $X$, apply positivity
+to $\sum_{p\in X\cap B}\delta_p-(N/V)\mathbf1_B\,dx$.
+The point part gives $N$. The full expression equals
+$N-16N^2/V+O(R^{15})$, since the counts and volumes of
+interior layers of width one are $O(R^{15})$ and the kernel
+tails are summable over depths by rapid decay. Also $N/V$
+is bounded by separation. This proves the claimed upper bound.
+
+\section{Periodic motion}
+
+\begin{proof}[Proof of Theorem~\ref{periodic}]
+The mean of $\Delta_v w$ for each step $v$ is zero, since
+antipodality balances incoming and outgoing steps of that
+vector at every site. In particular $|Bv|\le d$ for every
+step. Apply the projection property of Lemma~\ref{geometry}
+to an eigenvector of largest absolute eigenvalue to obtain
+$\norm B_\op\le d$. For $\norm B_\op\le1/5$ we use
+\begin{equation}\label{log}
+        \log\det(I+B)\ge \tr B-\tfrac7{12}\norm B_\Fr^2
+\end{equation}
+by summing the scalar estimate
+$\lambda-\log(1+\lambda)\le\lambda^2(1/2+
+|\lambda|/(3(1-|\lambda|)))$.
+
+As in \cite{korn}, write $u=Bv+\Delta_v w$, $h=v\cdot u$.
+Separation gives $-|u|^2/2\le h\le2|u|$, hence
+\[
+                     h^2-a h\le d|u|^2 .
+\]
+Indeed check the two endpoints by $|u|\le d$ and use convexity.
+Average, with all linear terms in the periodic differences
+vanishing at fixed $v$. By \eqref{K} and \eqref{aff},
+\[
+    \frac a4\tr B\ge (4/9-d)\EE|Bv|^2+
+                                      (\kappa-d)\EE|\Delta_v w|^2.
+\]
+Use \eqref{log} to get \eqref{per}. The first coefficient in
+\eqref{per} is positive since $4/9-d-7a/12$ is decreasing
+and positive at $d=\kappa$. Equality of densities requires
+$B=0$ and all periodic differences zero, by strictness in
+\eqref{K} even at the endpoint. Connectivity finishes the proof.
+\end{proof}
+
+\section{An affine limit on large cubes}
+
+For the rest of the proof put $d=\dstar$, $a=2d-d^2/2$.
+Let $Q_j$ be cubes in fixed coordinates with sides $L_j\to\infty$.
+Suppose for some matrix $D$ and translations $c_j$ that
+\begin{equation}
+           \sup_{p\in X\cap Q_j}|F(p)-c_j-Dp|=o(L_j).
+                                                   \label{match}
+\end{equation}
+
+\begin{prop}\label{local}
+Under the step hypothesis of Theorem~\ref{general} and
+\eqref{match}, $\det D\ge1$. If $\det D=1$ then $D\in SO(16)$
+and the mean of $|\Delta_v F(p)-Dv|^2$ over all steps from
+sites of $X\cap Q_j$ tends to zero.
+\end{prop}
+
+Use the uniform distribution on oriented steps from these sites.
+Their total number is of order $L_j^{16}$ by separation and
+covering. Pass to a subsequence on which the joint distribution
+of $v$ and $e=\Delta_v F(p)-v$ converges, possible by boundedness.
+Denote expectation in the limit by $\EE$. It has the moments
+\eqref{aff}. With $T=D-I$ we have
+\begin{equation}\label{mean}
+                   \EE(e\mid v)=Tv
+\end{equation}
+for each $v$ with positive limiting frequency.
+Indeed sum increments of $F(p)-c_j-Dp$ at this step.
+At interior sites the contributions cancel by antipodality.
+The $O(L_j^{15})$ boundary terms are $o(L_j)$ by
+\eqref{match}, also just outside the boundary by bounded steps.
+
+It follows that $|Tv|\le d$ for such vectors $v$.
+The limiting fourth and sixth moments still imply the absolute
+projection property in every direction. Thus $\norm T_\op\le d$
+by taking a right singular direction of largest singular value.
+Write $D=U(I+B)$ by polar decomposition with $U\in SO(16)$,
+$B$ symmetric and $\norm B_\op\le d$. Define
+\begin{equation}
+         \xi=U^\trans(e-Tv),\qquad u=Bv+\xi,\qquad h=v\cdot u.
+\end{equation}
+Then $\EE(\xi\mid v)=0$. We have
+\begin{equation}\label{limk}
+          \EE(v\cdot\xi)^2\ge\kappa\EE|\xi|^2 .
+\end{equation}
+To see this apply \eqref{K} to the vector field
+$U^\trans(F(p)-c_j-Dp)$ multiplied by a cutoff supported inside
+$Q_j$. Take the cutoff equal to one except in a strip of
+width $b_j=o(L_j)$, zero within distance four of the boundary
+and of Lipschitz constant $O(1/b_j)$. Choose $b_j\to\infty$
+larger than the supremum in \eqref{match}. The resulting
+increments are uniformly bounded by the product rule and
+only $o(L_j^{16})$ steps near the boundary are affected.
+Passing to the limit gives \eqref{limk}.
+\begin{lemma}\label{fourth}
+Under this limiting law
+\[
+      \EE|u|^4\le d^2\big(13\EE|Bv|^2+4\EE|\xi|^2\big).
+\]
+If $B=0$ and $\EE|\xi|^2>0$, the inequality is strict.
+\end{lemma}
+\begin{proof}
+Condition on $v$, and put
+\[
+     r=|Bv|/d\le2,\qquad s=|Tv|/d\le1,\qquad
+     t=\EE(|\xi|^2\mid v)/d^2\le1-s^2 .
+\]
+The bound on $t$ is the variance identity using $|e|\le d$.
+Also $|\xi|\le(1+s)d$. Expand $|Bv+\xi|^4$, eliminate the
+linear term by \eqref{mean}, and use the pointwise bound on
+$\xi$ to obtain
+\[
+  \EE(|u|^4\mid v)/d^4
+            \le r^4+\big(6r^2+4r(1+s)+(1+s)^2\big)t .
+\]
+If $s=1$ the variance is zero. Otherwise use
+\[
+   4r(1+s)\le 4-(1+s)^2+
+                         \frac{4r^2(1+s)^2}{4-(1+s)^2}.
+\]
+Thus the right side is at most
+\[
+         r^4+4t+r^2\left(6(1-s^2)+\frac{4(1+s)^3}{3+s}\right)
+                \le13r^2+4t .
+\]
+The bracket is bounded by nine since $5-9s+6s^2+2s^3>0$.
+When $r=0$ and $t>0$ the original upper bound is
+$(1+s)^2t<4t$. Integrating proves both claims.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{local}]
+Since $v+u=U^\trans(v+e)$, the quantity
+$\ell=(|v+u|^2-4)/2=h+|u|^2/2$ lies in $[0,2d+d^2/2]$.
+Moreover $\ell-|u|^2\le a$. For $|u|\ge d$ this follows
+from the upper bound on $\ell$, and for $|u|\le d$ use
+$2|u|-|u|^2/2\le a$. Consequently
+\[
+        h^2=\ell(\ell-|u|^2)+|u|^4/4\le a\ell+|u|^4/4.
+\]
+Use Lemma~\ref{fourth}, \eqref{limk} and \eqref{aff}, with the
+mixed terms vanishing by conditioning. We obtain
+\begin{equation}\label{penalty}
+     \frac a4\tr B\ge (4/9-d-3d^2)\EE|Bv|^2+
+                           (\kappa-d-3d^2/4)\EE|\xi|^2 .
+\end{equation}
+The second coefficient vanishes at $d=\dstar$. The first
+exceeds $7a/12$, as is checked already at $d=0.1685165$.
+Thus \eqref{log} proves $\det D\ge1$ with strict inequality
+if $B\ne0$. At equality \eqref{penalty} cannot be strict.
+With $B=0$ Lemma~\ref{fourth} therefore gives $\EE|\xi|^2=0$.
+As this holds in every subsequential limit of the step
+distributions, the claimed mean tends to zero.
+\end{proof}

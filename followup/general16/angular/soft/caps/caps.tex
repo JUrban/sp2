@@ -1,0 +1,521 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Paying for two distance bands by inverted caps},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}INVERTED CAPS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\Sh}{\mathcal Y}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\bd}{\mathcal B}
+\newcommand{\op}{\mathcal L}
+\newcommand{\cost}{\mathcal E}
+\newcommand{\avg}{\operatorname{av}}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Paying for two distance bands by inverted caps}\\[4pt]
+{\large\color{ink} A mixed-radius contact bound in dimension sixteen}
+\end{center}
+
+\noindent
+Consider a packing of unit balls in $\R^{16}$. Write $P$ for the
+centers, $s_{uv}=|u-v|^2$. All intervals and thresholds on distances
+refer to \emph{squared} distances. At $p\in P$ take the neighbors
+\[
+  \Sh_p=\{q\in P: 4\le s_{pq}<6\}.
+\]
+Join two of them by an edge if their distance is at least fourteen.
+Call these edges long chords. For each neighbor $q$ we call its
+partners in this graph its cap. All caps are taken within one
+neighborhood at a time.
+
+\begin{theorem}\label{simple}
+Suppose every squared separation belongs to
+\begin{equation}\label{easy}
+ [4,8]\ \cup\ [10,12]\ \cup\ [14,18]\ \cup\
+                    [20,22]\ \cup\ [24,26]\ \cup\ \cdots.
+\end{equation}
+Suppose also that every cap has at most four members. Then the
+upper uniform center density is at most $1/16$, giving packing density at
+most $\pi^8/(16\cdot8!)$. At periodic equality every squared
+distance is even and every site has exactly $4320$ contacts.
+\end{theorem}
+
+The cap condition can be weakened to a weighted average test.
+In particular one may allow five members if some pair of their
+inverted vectors has inner product at most one and all five
+opposite heights are at least three. Theorem~\ref{mean} below
+makes this precise. Barnes--Wall attains equality. Its neighbors
+are contacts and each cap is the single opposite.
+
+The earlier bound \cite{soft} for the first annulus charged shared
+neighbors on $(6,8)$ and $(10,12)$. Here there is no restriction
+on their numbers. The new price concerns the geometry of long
+chords. The two remaining gaps below fourteen, the sign
+condition farther out and the cap test are genuine hypotheses.
+We have no reduction of arbitrary packings to these hypotheses.
+Equation~\eqref{all} below retains the costs for all packings.
+
+The key geometric observation is that inversion takes a mixed
+neighborhood to vectors of squared length at most four with mutual
+products at most two. We give a sharp bound on four of their
+projections. We then construct an angular inequality with exactly
+this cost, plus a small radial term. A stronger estimate from the
+Euler product for sine pays for the radial term.
+
+\paragraph{A local example.}
+Take sites at $\pm(\sqrt7/2)e_1$. In the orthogonal hyperplane take
+the sixteen vertices of a regular simplex centered at the origin
+with circumradius $3/2$. All sixteen are common contacts of the
+pair at squared distance seven. The remaining squared distances
+are $24/5$, so the distance rule holds and all caps are empty.
+In contrast, the pointwise test of \cite[Theorem 2]{soft} allows
+less than one common contact at seven. This example only compares
+the local hypotheses. The older theorem also allows the distances
+in $(8,10)$, which are excluded here.
+\newpage
+\section{The weighted conditions}
+
+The upper uniform center density is the limsup, as the radius grows, of
+the supremum of the number of sites per unit volume in a ball of that
+radius. At $p$, index the neighbors by $i$. Use the notation
+\begin{align*}
+ s_i&=s_{pi},\quad x_i=(s_i-4)/2,\quad v_i=i-p,\quad
+      u_i=4v_i/s_i,\\
+ t_{ij}&=-u_i\cdot u_j,\qquad d_{ij}=s_{ij},\qquad
+ \op_i=\{j\in\Sh_p:d_{ij}\ge14\},\qquad m_i=|\op_i|.
+\end{align*}
+Thus $i$ denotes a point and $0\le x_i<1$. For $0\le x\le1$ put
+\[
+ r=1+x/2,\quad b(x)=\frac{1-x}{r^5},\quad
+ W(x)=(1-x/2)b(x),\quad D(x)=x^2 W(x).
+\]
+Use subscripts for evaluation at $x_i$. Put
+\[
+ H(t)=\frac{(t^2-4)_+^2}{144},\qquad
+ \gamma=\frac{13680}{39168},\qquad
+ \cost_p=\gamma\left(\sum_i\sum_{j\in\op_i} b_i b_j H(t_{ij})
+                               -\sum_i b_i^2\right)
+                    +\frac{2}{29}\sum_i(m_i-5)D_i .
+\]
+Each long chord has two orientations. Its height $t_{ij}$ is positive.
+
+\begin{theorem}\label{mean}
+Take $16\le S\le\infty$. Allow all squared distances $s\in[4,6]$.
+For $6<s<S$ require $\sin(\pi s/2)\le0$, and for $s>S$ require
+$\sin(\pi s/2)\ge0$. Allow $S$ itself. If
+\begin{equation}\label{test}
+           \sum_{p\in P\cap B} \cost_p\le o(\vol B)
+\end{equation}
+as the radius of a ball $B$ tends to infinity, uniformly in its
+center, then the upper center density is at most $1/16$.
+At periodic equality every site has $4320$ contacts, forming
+an antipodal spherical $7$-design after rescaling, and all squared
+distances are even except possibly $S$.
+\end{theorem}
+
+It suffices to have $m_i\le5$ and $\sum_{j\in\op_i}H(t_{ij})\le1$
+for all $p,i$, by $2b_i b_j\le b_i^2+b_j^2$. The next section gives
+local criteria. Theorem~\ref{simple} uses $S=16$. The hypotheses
+on the caps and on the distances are separate. In particular
+a pair at distance fourteen contributes to the cap test only when
+it shares a neighbor in the designated annulus.
+\newpage
+\section{Four projections}
+
+Since $s_i=4r_i$, we have $|u_i|^2=4/r_i\le4$ and
+\[
+ u_i\cdot u_j\le\frac{2+x_i+x_j}{r_i r_j}\le2 \qquad(i\ne j).
+\]
+Here the first inequality uses $d_{ij}\ge4$, the second $x_i x_j\ge0$.
+
+\begin{lemma}\label{four}
+Let $u$ and at most four vectors $z_j$ have norms at most two,
+with $z_j\cdot z_k\le2$ for $j\ne k$. If
+$t_j=-u\cdot z_j\ge0$, then $\sum_j H(t_j)\le1$.
+\end{lemma}
+\begin{proof}
+We first prove for $w_j\ge0$ with $\sum_{j=1}^4 w_j^2=1$ that
+\begin{equation}\label{scalar}
+ \sum_{j=1}^4\frac{w_j}{L-w_j}\le1,\qquad
+           L=(3+A)/2,\quad A=\sum_j w_j.
+\end{equation}
+Set $a=(A+\sqrt{3(4-A^2)})/4$ and $c=(A-a)/3$.
+Then $(a,c,c,c)$ has the same sum and sum of squares as $w$,
+$c\ge0$ since $1\le A\le2$, and each $w_j\le a$ by Cauchy
+on the other three coordinates. If $a=c$ all entries are equal.
+Otherwise let the quadratic $Q$ interpolate $f(x)=x/(L-x)$ at
+$a,c$, matching the derivative at $c$. On $[0,a]$ it majorizes
+$f$, by the sign of $(x-a)(x-c)^2 f'''(\xi)$. Thus the left side
+of \eqref{scalar} is at most $f(a)+3f(c)$.
+
+Writing $h=c/a$ and $e=\sqrt{1+3h^2}$ reduces the claim to
+\[
+        \frac{2}{3e+3h-1}+\frac{6h}{3e+h+1}\le1 .
+\]
+The denominators are positive, and clearing them gives
+$6(1+h+2h^2-(1+h)e)\ge0$. This follows by squaring, with
+difference $h^2(1-h)^2$.
+
+Pad by zeros as needed. For $T=\sum w_j t_j^2$ we have
+\[
+ T^2\le4\Big|\sum w_j t_j z_j\Big|^2
+  \le8\left(\sum w_j^2 t_j^2+\left(\sum w_j t_j\right)^2\right)
+  \le8 L T.
+\]
+The last step uses \eqref{scalar} and Cauchy to bound the square
+by $\sum w_j(L-w_j)t_j^2$. Thus $\sum w_j(t_j^2-4)\le12$.
+Take $w$ proportional to $(t_j^2-4)_+$ unless it vanishes.
+\end{proof}
+\newpage
+The bound is attained when one $t_j=4$ and also when all four
+$t_j=\sqrt{10}$. For the second example take the $z_j$ of
+squared norm four with all products two and $u$ of norm two
+opposite their sum. In particular any cap with at most four
+heights above two passes the $H$ test.
+
+For five members with all heights at least three, suppose one
+mutual product among the $u_j$ is at most one. Set
+$T=\sum_j t_{ij}=15+L$. Then
+\[
+      T^2\le4\Big|\sum_{j\in\op_i}u_j\Big|^2\le232,\quad
+                       0\le L<0.232 .
+\]
+Since $144 H(3+z)\le25+60z+59z^2$ for $0\le z\le1$, we obtain
+$\sum H(t_{ij})\le(125+60L+59L^2)/144<1$. In the exact-contact
+case all long chords have heights at least three, and a
+noncontacting pair in the cap has product at most one under
+the distance rule. Six or more members in an exact-contact cap
+always contain five mutual contacts under this rule. Indeed for
+$m$ members and $k$ noncontacting pairs, $9m^2\le8m(m+1)-8k$,
+so $m\le8$ and $m\ge6$ allows at most one such pair.
+
+\section{The angular inequality}\label{angular}
+
+For $x,y\in[0,1]$ put $p=r(x)r(y)$,
+$g(x)=r(x)^7$, $a(x)=(1-x)/g(x)$, and
+\[
+  V_j(x)=\binom5j x^j(1-x)^{4-j}\quad(0\le j\le4),\qquad
+  t=\frac{d/2-4-x-y}{p}.
+\]
+Here $d$ is the squared opposite side and $p$ in this section is
+a scalar. For actual neighbors $t=t_{ij}$. Let $Z_k$ be the
+normalized zonal polynomials of dimension sixteen,
+\[
+ Z_0(z)=1,\quad Z_1(z)=z,\quad
+ (k+14)Z_{k+1}(z)=(2k+14)zZ_k(z)-kZ_{k-1}(z).
+\]
+Use the function
+\[
+ F(x,y,d)=\sum_{k=0}^8 V(x)^T M_k V(y)\,
+            p^{k/2} Z_k\left(\frac{1+(x+y)/4-d/8}{\sqrt p}\right).
+\]
+The expression is polynomial by the recurrence. The matrices are
+rational, five by five and positive semidefinite. Section~\ref{finite}
+specifies them completely and describes the finite checks below.
+\newpage
+\begin{lemma}\label{certificate}
+Put $h(x)=4320 a(x)V(x)^TM_0V(0)$. We have
+\begin{equation}\label{eqP}
+  F(0,0,d)=P_0(4-d/2),\qquad
+  P_0(t)=\frac{(t-1)(t+39/5)t(t^2-1)(t^2-4)}{39168}
+\end{equation}
+and $h(0)=1$. For $x,y,z\in[0,1]$,
+\begin{align}
+ 2h(x)-a(x)^2 F(x,x,0)
+   &\ge W(x)+\gamma b(x)^2+x(1-x)/300,\label{diag}\\
+ \sum_{\cyc} a(x)a(y) F(x,y,4+2z)&\le0,\label{cy}\\
+ F(x,y,d)&\le0\qquad(d\in[6,8]\cup[10,12]).\label{half}
+\end{align}
+In \eqref{cy} we sum the three cyclic shifts of $(x,y,z)$.
+For $14\le d\le16+4x+4y$ we have
+\begin{equation}\label{cap}
+ a(x)a(y)F(x,y,d)\le\gamma b(x)b(y)H(t)+(D(x)+D(y))/29 .
+\end{equation}
+\end{lemma}
+
+The contact polynomial comes from \cite{rev}. In particular
+$P_0(-4)=\gamma$ and $P_0(4)=1-\gamma$. For exact contacts
+\eqref{cap} is strict if $3\le t<4$. Indeed writing $z=t-3$,
+\[
+ 39168\big(\gamma H(t)-P_0(-t)\big)=
+ \frac{(4-t)(t^2-4)}5(71+329z-44z^2-46z^3-5z^4).
+\]
+
+\section{An estimate for every packing}
+
+Return to a site $p$ and abbreviate
+$F_{ij}=F(x_i,x_j,d_{ij})$. For later use write
+\[
+  B_p=\frac{(\sum_i h_i-4320)^2}{4320},\qquad
+  J_p=\sum_{\substack{i,j\in\Sh_p\\
+       d_{ij}\in(8,10)\cup(12,14)}}a_i a_j F_{ij}.
+\]
+All sums are ordered. By the addition formula for spherical
+harmonics at the directions $v_i/|v_i|$, every degree makes a
+nonnegative contribution to $\sum_{i,j}a_i a_j F_{ij}$. Indeed
+the radial lift factors separate and the entrywise product of two
+Gram matrices is a Gram matrix. In degree zero project
+$\sum_i a_i V(x_i)$ onto $V(0)$ in the inner product of $M_0$,
+using $V(0)^T M_0 V(0)=1/4320$. Thus
+\[
+               \sum_{i,j}a_i a_j F_{ij}
+                       \ge\frac{(\sum_i h_i)^2}{4320}.
+\]
+\newpage
+Complete the square and separate the diagonal to obtain
+\[
+       B_p+\sum_i(2h_i-a_i^2 F_{ii})
+                      \le 4320+\sum_{i\ne j}a_i a_j F_{ij}.
+\]
+On summing over sites, \eqref{cy} handles the terms $d_{ij}<6$
+by grouping the three choices of site. For $d_{ij}\ge6$ use
+\eqref{half} and \eqref{cap}, retaining $J_p$. The upper endpoint
+in \eqref{cap} follows from $d_{ij}\le 2(s_i+s_j)$. Use
+\eqref{diag} and the definition of $\cost_p$ to get
+\begin{equation}\label{angularall}
+ \sum_p\left[B_p+\sum_i
+    \left(W_i+\frac{x_i(1-x_i)}{300}-\frac{10}{29}D_i\right)\right]
+ \le\sum_p(4320+J_p+\cost_p).
+\end{equation}
+Here and below sum over a period, or over sites in a ball of
+radius $R\ge1$ with $O(R^{15})$ added on the right. Periodic
+sums count translation orbits of ordered tuples. Changing the
+center in a ball affects only a boundary layer of bounded width.
+Unit ball disjointness bounds its population by $O(R^{15})$
+and bounds the count of tuples per site.
+
+\section{From the Euler product to density}
+
+We use the modular comparison of \cite{rev,soft}. Write
+$C=24576/5$. For $16\le S\le\infty$ there is $c\ge C$ and a
+radial Schwartz function $G_c$ with nonnegative Fourier transform,
+using exponent $-2\pi i x\cdot\xi$, such that
+\[
+ G_c(0)=c-4320,\quad G_c(2)=1,\quad \widehat G_c(0)=16c.
+\]
+Write $w_c(s)=G_c(\sqrt{s})$. On $4<s<S$ its sign is that of
+$\sin(\pi s/2)$ and on $s>S$ the opposite. It vanishes at $S$
+if finite. Take $c=H_{\rm rev}(S)$ from \cite[Section 5]{rev},
+so $S=\infty$ gives $c=C$. In particular $w_c\le w_C$
+on $[4,6]$.
+
+\begin{lemma}\label{lemW}
+For $0\le x\le1$,
+\[
+ w_c(4+2x)\le W(x)-D(x)/3.
+\]
+\end{lemma}
+\begin{proof}
+For $0<x<1$ the Laplace comparison in the proof of
+\cite[Lemma 4]{soft} gives
+\[
+ w_C(4+2x)\le
+ \frac{\sin(\pi x)}{\pi x}\frac{1}{(1+x)(1+x/2)^6}.
+\]
+\newpage
+Use the Euler product. For $0\le u\le1$, each finite product
+$\prod_{n=3}^m(1-u/n^2)$ is convex, by differentiating twice.
+The limit is thus at most the chord joining its endpoint values
+one and $2/3$, the latter by telescoping. Putting $u=x^2$ yields
+\[
+ \frac{\sin(\pi x)}{\pi x}
+   \le (1-x^2)(1-x^2/4)(1-x^2/3).
+\]
+Substitution and continuity prove the claim.
+\end{proof}
+Since $5x(1-x/2)\le1+5x/2\le(1+x/2)^5$, we have
+$D(x)\le x(1-x)/5$. Consequently
+\[
+ W(x)+x(1-x)/300-10D(x)/29
+             \ \ge\ w_c(4+2x)+x(1-x)/1000,
+\]
+as $1/300-(10/29-1/3)/5>1/1000$.
+
+For a ball of volume $V$ containing $N$ sites, set $\rho=N/V$.
+In the periodic case use the corresponding counts in a period.
+By the positive Fourier comparison \cite[Section 6]{rev},
+\[
+  c(16\rho-1)N\le
+     \sum_p\left(\sum_{q\ne p}w_c(s_{pq})-4320\right),
+\]
+with the same convention for the boundary term. In particular
+the nonperiodic statement follows by testing the signed measure
+of the $N$ sites minus $\rho$ times volume in the ball against
+the positive definite kernel. Replacing the integrals and inner
+site sums by whole-space expressions costs $O(R^{15})$ by rapid
+decay and packing. Set $T_p=\sum_{q:\ s_{pq}\ge6}w_c(s_{pq})$.
+Combining with \eqref{angularall} gives, for every packing,
+\begin{equation}\label{all}
+ c(16\rho-1)N+
+  \sum_p\left(B_p+\frac1{1000}\sum_i x_i(1-x_i)\right)
+       \le\sum_p(\cost_p+J_p+T_p).
+\end{equation}
+For Theorem~\ref{mean}, $J_p=0$ and $T_p\le0$. Thus
+\eqref{test} suffices on taking upper limits after division by $V$.
+
+At periodic equality all neighbors must be contacts. From $B_p=0$
+each site has $4320$ contacts. Equality forces all harmonic sums
+of degrees one to seven to vanish since the corresponding
+coefficients of $P_0$ are positive. As noted after
+\eqref{cap}, each long chord must have height four. Equality in
+\eqref{test} now requires an opposite for every contact.
+Finally every separation at least six must be a zero of $w_c$.
+This proves the equality statement, and completes both theorems.
+\newpage
+\section{Exact finite verification of Lemma~\ref{certificate}}\label{finite}
+
+Read the nine upper triangles on the next page, in row order,
+and complete by symmetry. Divide each entry by $10^{11}$. For
+$k=0,\ldots,7$ multiply the result by $\beta_k$ where
+\[
+  \beta=\left(\frac1{4320},\frac1{7920},\frac{17}{1056},
+  \frac5{4488},\frac{17}{108},\frac4{2145},\frac{323}{990},
+  \frac{190}{1287}\right).
+\]
+There is no further factor for $k=8$. Check by the zonal recurrence
+that $P_0(t)=\sum_{k=0}^7\beta_k Z_k(t/4)$. Check positive leading
+minors on the first eight matrices. The last has a zero first row
+and column and positive leading minors on the remaining block.
+These checks give \eqref{eqP}, positivity and $h(0)=1$.
+
+Here are the polynomial tests in \code{check.py}. Set $\eps=10^{-7}$.
+In \eqref{cy} first increase $F$ by $\eps(x+y+z(1-z))$.
+In \eqref{half} and \eqref{cap} increase it by
+$\eps(x+y)g(x)g(y)$. Move all terms to one side with the sign chosen
+to give a nonnegative result. Multiply \eqref{diag} by $g(x)^2/(1-x)$,
+\eqref{cy} by $g(x)g(y)g(z)$ and \eqref{cap} by $g(x)g(y)$,
+using polynomial continuation. In \eqref{half} use $d=6+2z$ or
+$10+2z$. For \eqref{cap} use the following three tests.
+\begin{itemize}
+\item Use $H=(t^2-4)^2/144$ without the cutoff and multiply by $p^2$
+to clear the denominator. Set $d=14+(2+4x+4y)z$.
+\item For $t\le2$ use zero for $H$ and put
+$d=14+(4x+4y+xy-2)z$. First substitute $y\gets(1+y)/2$.
+\item For the rest put $y'=y/2$ and substitute
+$y\gets y'$, $x\gets(2-4y'+(2+5y')x)/(4+y')$.
+Multiply by $(4+y')^{13}$. This covers $0\le y'\le1/2$
+and $4x+4y'+xy'\ge2$ in the original coordinates.
+\end{itemize}
+Check each result in the unit cube. In each variable of degree $n$
+the Bernstein coefficient of index $i$ for the monomial of degree
+$j$ is $\binom ij/\binom nj$. All coefficients nonnegative suffice.
+Otherwise halve an interval and repeat on both children. The seven
+tests take $4,160,50,59,21,1,1$ final boxes respectively.
+\code{independent.py} repeats them by exact interpolation, with
+degrees $(17)$, $(15,15,15)$, twice $(12,12,8)$, $(15,15,8)$,
+$(13,13,8)$ and $(26,13,8)$, interchanging $x,y$ in the last two.
+These degree bounds follow by counting powers in the formulas.
+\newpage
+\section*{Matrix data}
+
+The left column gives the degree. The three lines of each block give
+$00,01,02,03,04$ followed by $11,12,13,14,22$ and $23,24,33,34,44$.
+
+\begin{Verbatim}[fontsize=\small]
+0   100000000000    52361714386    57125171070    22635468623    14196003134
+     40012738175    18086892803    16409177781     5644763447    43735037578
+      8652283192     9788710895     6772634852     2566191506     2269476822
+
+1   100000000000  -387903763184   -27704915753  -279117568182  -270409779664
+   3630491033799 -2377799187918  2513810749680   505205660966  2913204632848
+  -1595772530097   710587936902  1742497283447   388721514730   870288288196
+
+2   100000000000    47324608056    26758033766    23286925196     2815573470
+     22396459305    12663116933    11020501205     1332448717     7160210267
+      6231071441      753420917     5423087420      655630944       79489234
+
+3   100000000000  -847365779733   605709559354  -287527554518   -15667556947
+   8821378809504 -3626765920713  3534655113890  1340115677640  5299374313984
+  -1399922403155  1389309775924  3344823686550  -154530857789  1460043309303
+
+4   100000000000    24623206048     9379079199    16579094031    -1604930802
+     14657176821   -14341168359    16649921336    -5041926653    40773992912
+    -26444509119     5881738929    22872661300    -5641031406     3694516904
+
+5   100000000000  1203256902924   318337652421   404856209932   284340255160
+  22735170742867 -3564856826051  6309385840401  3262801689200  7827818830450
+   -444689425488  1304056728272  3544851936975    27509160124  1557829428437
+
+6   100000000000    -8312144522    17498701317     7040784326    -1643299885
+     37465713178   -47825900304    26879549715    -1115778860    90612065890
+    -25568411177    10347404590    40004855874   -10743194026    11604601201
+
+7   100000000000    37577163959   -16253791244    22050393188     1637928500
+    354155778696    -3453179330    61940048610    35938475230     8145548386
+     -6271752973     1575174969    15088720147     5047665103     4143482676
+
+8              0              0              0              0              0
+     12678779077    -3519590003     8016303487     2635313239    27995027340
+     -3409401233     1599414938    11192330443    -2464381725     3421493262
+\end{Verbatim}
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{soft} \emph{A weighted contact inequality in dimension sixteen}.
+Companion draft, \code{angular/soft/full/soft.pdf}.
+\bibitem{rev} \emph{Reversing the forbidden distance bands in dimension
+sixteen}. Research draft, \code{defect/interpolate/full/even/quad/reverse/reverse.pdf}.
+\end{thebibliography}
+\end{document}

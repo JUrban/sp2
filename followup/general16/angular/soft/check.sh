@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Execute the exact checks in this directory, flux and full. Run from a checkout or archive.
+# Execute the exact checks in this directory, flux, full and caps. Run from a checkout or archive.
 set -euo pipefail
 cd "$(dirname "$0")"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -26,3 +26,7 @@ for f in check independent laplace switch; do
 done
 verify_output theta laplace.py theta
 verify_output complex switch.py theta
+cd ../caps
+for f in check independent; do
+    verify_output "$f" "$f.py"
+done

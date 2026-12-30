@@ -8,11 +8,12 @@ In any unit ball packing in dimension sixteen, fix any two distinct sites $p,q$.
 $$
  v_r=\frac{|p-r|^2+|q-r|^2-8}{2}.
 $$
-With $H=2/5$ one has
+The two estimates are
 $$
- \sum_r (1-v_r/H)_+^2<570 .
+ \sum_r (1-5v_r/2)_+^2<570,\qquad
+ \sum_r (1-5v_r/3)_+^2<573.
 $$
-The [data](x570.txt) and [verification](x570.log) go with this argument. It uses no global density theorem.
+The first uses $H=2/5$ with [data](x570.txt) and [verification](x570.log). The second uses $H=3/5$ with [data](x573.txt) and [verification](x573.log). It improves the [previous 576 bound](../README.md) at the same width. Neither uses a global density theorem.
 
 ## Two inequalities of three variables each
 
@@ -36,10 +37,10 @@ For the second test take the positive semidefinite kernel
 $$
  B(x,y,t)=\sum_{k=0}^l V(x)^t B_k V(y) P_k^{(n)}(t),\qquad B_k\succeq 0,
 $$
-and let $b(x)=B(x,x,1)$. Write $a=w(x)$, $b=w(y)$, using $b$ with an argument for the diagonal function. Require for all $x,y\in[0,1]$ and $-1\le t\le m(x,y)$ that
+and let $D_B(x)=B(x,x,1)$. Write $a=w(x)$ and $b=w(y)$. Require for all $x,y\in[0,1]$ and $-1\le t\le m(x,y)$ that
 $$
  (N-a-b)\Phi(t)+\tfrac12(a+b)D(t)+B(x,y,t)+
- \tfrac12\left(\frac{a b(x)}{N-a}+\frac{b b(y)}{N-b}\right)<0.
+ \tfrac12\left(\frac{a D_B(x)}{N-a}+\frac{b D_B(y)}{N-b}\right)<0.
 $$
 
 Indeed if the total were $N>2$, sum the first inequality over ordered triples of distinct sites with product weights. The missing diagonal terms at each pole are $w_i w_j^2 D(t_{ij})$. Thus the first two terms of the second test have nonnegative sum over ordered distinct pairs with weights $w_iw_j$. The last two terms also have nonnegative sum, since the total other weight at $i$ is $N-w_i$. This contradicts strict negativity.
@@ -68,6 +69,7 @@ Run in this directory with NumPy, python-flint and a C++20 compiler supporting s
 ~~~sh
 set -eo pipefail
 bash run.sh x570.txt | diff -u x570.log -
+bash run.sh x573.txt | diff -u x573.log -
 ~~~
 
 The [expansion](polar.py) uses the Gegenbauer recurrence and exact rational polynomial arithmetic. In the first four boxes take zero through three arguments on $[c,R]$, the remaining arguments on $[-1,c]$. This suffices by symmetry. Include the Gram determinant as an auxiliary polynomial. For the last two boxes take $t$ from $-1$ to $c$ or from $c$ to $m(x,y)$ by affine interpolation. Clear the positive denominator $(N-a)(N-b)$. All boxes are now parametrized by unit cubes.

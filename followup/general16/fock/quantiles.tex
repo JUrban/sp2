@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The cost of spreading out a finite packing},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad GENERAL BOUNDS}
+\fancyhead[R]{\small\sffamily\color{ink}DISPLACEMENT QUANTILES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\DD}{\mathcal D}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} The cost of spreading out a finite packing}\\[6pt]
+{\large\color{ink} A simultaneous bound on all quantiles in any norm}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Spread $N$ points at mutual distances at least two into a
+distribution of prescribed maximum density. We give one plan
+that controls the entire displacement distribution. We also
+construct a single packing giving the reverse bound for every
+convex increasing cost. For each normalized $L^p$ cost, including
+the maximum, the worst optimum is determined up to an additive
+two, independently of dimension and norm. In Euclidean space we
+obtain the exact leading term for the worst logarithmic cost of
+hitting distinct cubes after independent Gaussian movements of
+any fixed variance. The formulas use the true optimal number
+density, without assuming it is known or achieved by a lattice.
+\end{abstract}
+
+\section{Results}
+
+Fix a norm on $\R^n$, $n\ge1$. Let $\kappa$ be the volume of
+its unit ball, and $\rho$ the supremal upper number density
+of packings with minimum distance two. Equivalently $\rho$
+is the supremum for periodic packings, by repeating large
+cubes with a fixed separation allowance. For $\lambda>0$ put
+\[
+ R_b=(N/(\kappa b))^{1/n}\quad(b>0),\qquad
+                   \Delta=(R_\lambda-R_\rho)_+ .
+\]
+An assignment on $X=(x_1,\ldots,x_N)$ consists of probability
+measures $\mu_i$ with
+$\sum_i\mu_i\le\lambda\,dy$. Take the index $i$ uniformly
+and then $y$ with law $\mu_i$. Write $D=\|x_i-y\|$.
+Every packing below has minimum distance at least two. We call
+a function increasing if it is nondecreasing. Write $U$ for
+a uniform random variable on $[0,1]$.
+
+\begin{theorem}\label{sandwich}
+For every $N\ge1$ the following statements hold.
+\begin{enumerate}
+\item Every $N$-point packing admits an assignment with
+\begin{equation}\label{quant}
+     \mathbb P(D>t)\le\mathbb P(2+\Delta U^{1/n}>t)
+                               \qquad\text{for all }t\ge0 .
+\end{equation}
+\item There is an $N$-point packing such that for every
+assignment and every convex increasing finite function
+$c:[0,\infty)\to[0,\infty)$,
+\begin{equation}\label{lower}
+               \E c(D)\ge \E c\big((\Delta U^{1/n}-2)_+\big).
+\end{equation}
+The same packing works at every $\lambda>0$.
+\end{enumerate}
+\end{theorem}
+
+For $1\le p\le\infty$ define
+\[
+    W_p(X)=\inf_{\text{assignments}}\|D\|_{L^p},\qquad
+    M_p(N)=\sup_{X}W_p(X)
+\]
+where $X$ ranges over $N$-point packings.
+\begin{cor}\label{two}
+With $\alpha_p=(n/(n+p))^{1/p}$ and $\alpha_\infty=1$,
+\begin{equation}\label{add}
+                |M_p(N)-\alpha_p\Delta|\le2 .
+\end{equation}
+\end{cor}
+Indeed $\|U^{1/n}\|_{L^p}=\alpha_p$. Apply the norm triangle
+inequality to the two comparisons, taking $p\to\infty$ on
+each assignment in \eqref{lower} for the endpoint.
+In particular for a fixed $\lambda$, even $M_1(N)=o(N^{1/n})$
+along a subsequence suffices to prove $\rho\le\lambda$.
+The unknown $\rho$ in dimension sixteen is not determined here.
+
+\section{From neighborhoods to all quantiles}
+
+Let $B_r$ be the closed radius-$r$ ball in the chosen norm.
+For every subset $S$ of a finite packing,
+\begin{equation}\label{union}
+                  \vol(S+B_2)\ge |S|/\rho .
+\end{equation}
+To recall the argument of \cite[Lemma 6]{disp}, in a large
+cube repeat the change of inserting $S$ and deleting the
+background points in $S+B_2$. With periodic background of
+density $b$ uniformly translated over one period cell, the
+expected change per cube is $|S|-b\vol(S+B_2)$. The cube
+side $L$ is fixed large enough to hold $S+B_2$ in its
+interior. One can repeat in any number of adjacent cubes.
+The expected density in a large block is at most $\rho+o(1)$
+by tiling with that block and a fixed separation allowance.
+Thus $b+(|S|-b\vol(S+B_2))/L^n\le\rho$. Take $b\to\rho$.
+This proof works unchanged for every norm.
+
+Put $\mathcal Y=X+B_{2+\Delta}$. Restrict assignments to
+$\mathcal Y$. They exist since $\vol(\mathcal Y)\ge N/\lambda$
+by \eqref{union} and the Brunn--Minkowski inequality. In fact for
+the first $k$ points $S_k$ in any ordering and every
+$0<u\le k/N$, the same argument gives
+\begin{align}
+  \vol\big(S_k+B_{2+\Delta u^{1/n}}\big)^{1/n}
+  &\ge (k/\rho)^{1/n}+\kappa^{1/n}\Delta u^{1/n}\notag\\
+  &\ge (Nu/\lambda)^{1/n}.                              \label{volume}
+\end{align}
+
+\begin{lemma}\label{cost}
+For any nonnegative increasing step function $c$ with finitely
+many values, there is an assignment supported in $\mathcal Y$ with
+\[
+                   \E c(D)\le\E c(2+\Delta U^{1/n}).
+\]
+\end{lemma}
+\begin{proof}
+The minimum total cost is the supremum over $\beta_i\in\R$ of
+\begin{equation}\label{dual}
+  \sum_i\beta_i-\lambda\int_{\mathcal Y}h(y)\,dy,\qquad
+  h(y)=\max_i(\beta_i-c(\|x_i-y\|))_+ .
+\end{equation}
+Indeed partition $\mathcal Y$ by the finitely many vectors of
+costs from all the points. Each part can accept its volume
+times $\lambda$ in mass, which can be distributed uniformly
+within it. The finite transportation program with unit row
+sums and these column bounds gives \eqref{dual} by linear
+programming duality, minimizing the column prices at given
+row prices.
+Order the points so $\beta_1\ge\cdots\ge\beta_N$.
+At $k=\lceil Nu\rceil$ the function $h$ is at least
+$\beta_k-c(2+\Delta u^{1/n})$ throughout the union in
+\eqref{volume}. Thus the decreasing rearrangement of $h$
+at volume $Nu/\lambda$ is at least this quantity, using
+the convention $\sup\{t:\vol\{h\ge t\}\ge Nu/\lambda\}$.
+Integrating in $u$ from zero to one gives
+\[
+       \lambda\int_{\mathcal Y}h
+           \ge\sum_i\beta_i-N\int_0^1 c(2+\Delta u^{1/n})\,du .
+\]
+The dual bound proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sandwich}, part 1]
+On $\mathcal Y$ the admissible assignments form a compact convex
+set under weak convergence, since the total measure bound is
+closed. For each fixed $t$ the functional $\mathbb P(D>t)$
+is affine and continuous on this set. The only boundaries to
+consider are norm spheres, which have volume zero by scaling,
+and every measure in an assignment is absolutely continuous.
+
+Take finitely many thresholds. If the inequalities
+\eqref{quant} cannot be met together, strictly separate the
+compact convex set of achievable tail vectors from the closed
+lower orthant ending at the required vector. The separating
+coefficients must be nonnegative because the orthant extends
+without bound in every negative coordinate direction. Using
+those coefficients on the step functions
+$\mathbf1_{(t,\infty)}$ contradicts Lemma~\ref{cost}.
+Compactness gives one assignment for all the thresholds.
+\end{proof}
+\section{One configuration for the lower bounds}
+
+\begin{proof}[Proof of Theorem~\ref{sandwich}, part 2]
+Choose a maximum-cardinality packing in $B_{R_\rho+2}$. For
+$2<r\le R_\rho+2$, the count in $B_r$ is at least
+$\rho\kappa(r-2)^n$. Otherwise, remove the points in $B_r$
+and replace them with a portion of a periodic packing in
+$B_{r-2}$. The expected number there over translations can be
+made arbitrarily close to $\rho\kappa(r-2)^n$, and the retained
+points stay at least two away. Hence there are at least $N$
+points in the original ball. Keep the $N$ nearest to zero,
+breaking ties arbitrarily. In increasing order their radii obey
+\begin{equation}\label{prefix}
+         \|x_k\|\le 2+R_\rho\big((k-1)/N\big)^{1/n}.
+\end{equation}
+Indeed, at every slightly larger radius the count is strictly
+above $k-1$.
+
+For a random index and destination as in Section 1, the starting
+radius therefore has quantile at most $2+R_\rho u^{1/n}$,
+$0<u<1$. The destination radius has quantile at least
+$R_\lambda u^{1/n}$ by the total density bound. For completeness
+let $a(u)$ and $b(u)$ denote these two quantiles. The increasing
+coupling minimizes $c((r'-r)_+)$ for given starting and finishing
+radii distributions. To see it here, the finishing radius is
+atomless. Write $b(U)$ for that radius using its distribution
+function to obtain $U$. Assign submeasures of the uniform law,
+of mass $1/N$ each, to the starting radii in increasing order.
+With $f_k(u)=c((b(u)-\|x_k\|)_+)$, each difference
+$f_k-f_{k+1}$ is increasing by convexity of $c((\cdot)_+)$.
+In the telescoping sum starting from $f_N$, the difference
+$f_k-f_{k+1}$ is integrated on mass $k/N$ dominated by the
+uniform law, hence minimized on the first $k/N$ of the interval.
+All these minima hold together for the increasing coupling.
+
+Now $D$ dominates the positive difference of radii, giving
+\[
+      \E c(D)\ \ge\ \int_0^1 c\big((b(u)-a(u))_+\big)\,du
+             \ \ge\ \int_0^1 c\big((\Delta u^{1/n}-2)_+\big)\,du .
+\]
+This construction was independent of the cost and of $\lambda$.
+\end{proof}
+
+\section{The cost of distinct cubes at fixed variance}
+
+Return to the Euclidean norm. Let $p_\sigma(X)$ be the
+probability of occupying distinct cubes after independent
+Gaussian movements of variance $\sigma^2$ per coordinate,
+in the cube grid of side $h=\lambda^{-1/n}$ as in \cite{disp}.
+Define
+\[
+  F_\sigma(N)=\sup_{X}\frac{-\log p_\sigma(X)}{N},\qquad
+  B=(\alpha_2\Delta-2-h\sqrt{n/3})_+,\qquad
+  I(s)=
+  \begin{cases}
+  0&0\le s\le1,\\
+  s-1-\log s&s>1 .
+  \end{cases}
+\]
+Here the supremum is at fixed cardinality $N$.
+
+\begin{theorem}\label{prob}
+One has
+\begin{equation}\label{finite}
+   \frac n2 I\Big(\frac{B^2}{n\sigma^2}\Big)
+    \ \le\ F_\sigma(N)\ \le\
+   1+\frac{4+4n\Delta/(n+1)+n\Delta^2/(n+2)}{2\sigma^2}.
+\end{equation}
+Consequently for fixed $n,\lambda,\sigma$,
+\begin{equation}\label{rate}
+ \lim_{N\to\infty}\frac{F_\sigma(N)}{N^{2/n}}
+ =\frac{n}{2(n+2)\sigma^2\kappa^{2/n}}
+               (\lambda^{-1/n}-\rho^{-1/n})_+^2 .
+\end{equation}
+The error in $F_\sigma(N)$ from just this leading term is
+$O(1+N^{1/n})$.
+\end{theorem}
+\begin{proof}
+Use \eqref{quant} and \cite[inequality (4.1)]{disp} with
+$r_0=1$, which bounds $-\log p_\sigma(X)$ by
+$N(1+\E D^2/(2\sigma^2))$ for any assignment. Integrating
+$(2+\Delta u^{1/n})^2$ gives the upper estimate.
+
+Take the configuration from Section 3. In any realization
+$y_1,\ldots,y_N$ of the distinct cube event, assign $x_i$
+uniformly to the cube containing $y_i$. This is feasible, and
+the mean squared distance to $y_i$ within that cube is at most
+$nh^2/3$, as seen by maximizing each coordinate contribution
+at an endpoint. By the norm triangle inequality and
+Theorem~\ref{sandwich}, part 2,
+\[
+   \left(\frac1N\sum_i |y_i-x_i|^2\right)^{1/2}
+        \ge W_2(X)-h\sqrt{n/3}
+        \ge \alpha_2\Delta-2-h\sqrt{n/3}.
+\]
+Thus the event requires a chi-square variable with $nN$ degrees
+of freedom to reach at least $NB^2/\sigma^2$. Apply the
+exponential moment bound with moment generating function
+$(1-2t)^{-nN/2}$ at $t=(1-1/s)/2$ when
+$s=B^2/(n\sigma^2)>1$. This gives the lower estimate.
+Expansion of both sides proves the limit and error assertion.
+\end{proof}
+
+For example, use $\lambda=1/16$, $n=16$ and $\sigma^2=2$.
+If there is any density excess, the worst negative logarithm
+among $N$-point packings has order $N^{9/8}$. In the absence
+of such an excess it is at most $2N$ for every $N$. The
+rate identifies the obstruction but leaves open which case
+holds.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{disp}\emph{Packing density from independent Gaussian
+displacements}, \code{displacements.pdf}.
+\end{thebibliography}
+\end{document}

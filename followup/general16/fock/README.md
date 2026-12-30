@@ -39,6 +39,24 @@ on pages three and four, and the two successive limits on page five.
 The proof of Corollary 2 uses only an elementary construction for the
 known lower bound. No claim about lattice optimality is needed.
 
+## Worst finite cost for any fixed variance
+
+**[Four-page proof](quantiles.pdf) · [LaTeX](quantiles.tex)**
+
+* In any norm, one plan controls the entire displacement distribution
+  needed to attain a prescribed maximum density. One finite packing gives
+  the reverse bounds for all increasing convex costs simultaneously.
+  The worst normalized cost in each power mean differs by at most two
+  from an explicit expression using the density, uniformly in dimension.
+* In Euclidean space Theorem 4 gives explicit finite bounds and the
+  exact leading term at every fixed Gaussian variance. If there is a
+  density excess in 16D then the largest $-\log p$ at size $N$ grows
+  as a positive constant times $N^{9/8}$. Otherwise it is at most
+  $2N$ at variance two. The theorem leaves the dichotomy open.
+* Sections 2 and 3 use finite transportation duality, Brunn–Minkowski,
+  compactness, and maximizing the number of points in a ball.
+  The displacement theorem does not use any determinant argument.
+
 ## Research trail
 
 [Initial question](plan.md) · [Transport comparison](transport.md) ·

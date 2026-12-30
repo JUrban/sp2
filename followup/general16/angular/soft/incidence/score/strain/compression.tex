@@ -1,0 +1,624 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Compression of the second shell},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}WEIGHTED COMMON NEIGHBORS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\minus}[1]{\left[#1\right]_-}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\hatf}{\widehat f}
+\begin{document}
+{\sffamily\color{leaf}\small SPHERE PACKING\quad / \quad LOCAL GEOMETRY}
+\medskip
+
+{\sffamily\bfseries\color{ink}\LARGE Compression of the second shell\par}
+\medskip
+{\large When do two nearby centers have at most 280 weighted common neighbors on average?\par}
+\bigskip
+
+Consider a packing of unit balls in $\R^{16}$. Write $d_{ij}=|i-j|^2$
+for distinct centers. Give every edge of squared length $d$ the two weights
+\[
+  \ell=(6-d)_+/2,\qquad p(d)=\ell^4,\qquad
+  q(d)=(\ell+\ell^3)/2.
+\]
+Write $p_{ij}=p(d_{ij})$ and similarly for $q$. Our test is
+\begin{equation}\label{test}\tag{E}
+  \calE=\sum_{i\ne j}p_{ij}(Q_{ij}-280)\le0,\qquad
+  Q_{ij}=\sum_{k\ne i,j} q_{ik}q_{jk}.
+\end{equation}
+All sums are ordered. For periodic packings one may count $i$ per period
+and use all images of the other points. For infinite packings one may
+restrict $i$ to a ball of radius $R$ and allow an upper error $O(R^{15})$,
+uniform in the center of the ball. We also give the finite version.
+
+At Barnes--Wall each center has 4320 contacts and every contact edge
+has exactly 280 common contacts. Stretching some of those edges cuts
+the weights. But it can also bring pairs from squared length six into
+the sum. We prove that the losses cover these gains in two settings.
+
+\begin{itemize}
+\item For complete even references the test survives every packing-preserving
+affine change with squared metric error at most $1/600$ in operator norm.
+For Barnes--Wall this improves to $1/120$.
+\item With two narrow intervals below six we can work one center at a time.
+Low mean degrees, incomplete stars and complete stars may occur in any
+combination. There is no global choice of reference or of affine change.
+\end{itemize}
+
+The central estimate is a bound on compression along chords of one
+spherical design. It uses three moments of a quadratic form and the
+nonnegativity of the form on the design. Neither assertion about
+\eqref{test} restricts distances above six in the observed packing by
+a separate sign condition. For the application to sharp density we will
+add one such condition. The unrestricted problem remains open.
+
+\section{A quadratic form on a single contact star}
+
+Call $X\subset 2S^{15}$ a \emph{model} if it is an antipodal spherical
+$7$-design of size 4320, with integral inner products and mutual distances
+at least two. A design of strength $j$ averages all polynomials of total
+degree at most $j$ exactly as the rotation-invariant probability measure
+on its sphere. No lattice is part of the definition.
+
+The products with a fixed $u\in X$ and their counts are
+\[
+ \begin{array}{c|rrrrrrr}
+ u\cdot v&-4&-2&-1&0&1&2&4\\ \hline
+ \#v&1&280&1024&1710&1024&280&1 .
+ \end{array}
+\]
+Indeed antipodality and separation give the support. The counts
+follow from the even moments through degree six. For $x$ uniform
+on $2S^{15}$ and fixed $y$ these moments are
+\begin{equation}\label{mom}
+ \EE(x\cdot y)^{2j}
+ =(4|y|^2)^j\,\frac{1\cdot3\cdots(2j-1)}{16\cdot18\cdots(16+2j-2)}.
+\end{equation}
+For instance, this follows by writing a standard Gaussian as its length
+times an independent uniform direction.
+
+For a real symmetric matrix $M$ put $m(u)=u^\top M u$ and
+\[
+ B_X=\sum_{u\in X}m(u),\qquad
+ H_X=\sum_{\substack{u,v\in X\\u\cdot v=1}}\minus{m(u-v)} ,
+ \qquad [t]_-=\max(0,-t).
+\]
+Thus $H_X$ counts the total inward squared displacement of the chords of
+squared length six under the metric change $I\mapsto I+M$.
+
+\begin{theorem}\label{compression}
+If $m$ is nonnegative on a model $X$, then $H_X\le1091B_X$.
+If in addition $m(y)/6\le\tr M$ on all the indicated chords $y$,
+then $H_X\le973B_X$.
+\end{theorem}
+
+\begin{lemma}\label{chords}
+The ordered differences $u-v$ for $u\cdot v=1$, with repetitions,
+average polynomials through degree six as the sphere of radius $\sqrt6$.
+\end{lemma}
+\begin{proof}
+It suffices to show simultaneous rotation invariance through degree six
+for the restricted average on $(u,v)$. For a monomial of bidegree
+$(i,j)$ take $j\le i$, so $j\le3$. In the unrestricted double sum
+insert the factor
+\[
+ P(u\cdot v),\qquad P(t)=t(t+1)(4-t^2)/6 .
+\]
+This selects product one among $0,\pm1,\pm2$. Subtract the contributions
+from $v=\pm u$ with coefficients $P(\pm4)$. Those sums already have
+the asserted invariance by the design property. In the first sum
+replace the $v$ average by the spherical integral since $j+4\le7$.
+After integration the $P$ factor has raised the degree in $u$ by at
+most $j$ on the sphere. Indeed in each even spherical moment one
+sums over pairings of coordinate factors, as follows also by polarizing
+\eqref{mom}. A pair of factors from $u\cdot v$ contracts to $|u|^2=4$,
+and at most $j$ others can pair with the original $v$ factors.
+Hence we may integrate in $u$ too. This proves invariance. Applying
+a uniform simultaneous rotation to any such difference gives the
+required uniform distribution for these moments.
+\end{proof}
+
+\subsection{An upper endpoint and a third moment}
+Write $s=\tr M/16$. By isotropy, $B_X=4\cdot4320s$. If $s=0$,
+$m$ vanishes on $X$ and hence everywhere by the fourth moment of $X$.
+Otherwise $s>0$. Put
+\[
+ F(y)=\frac{m(y)}{s|y|^2}.
+\]
+It has mean one and the same first three moments over $X$, over the
+chords of \Lem{chords} and over uniform directions.
+
+For any one such chord $y$ and $x\in X$, the integer $t=x\cdot y$
+has $(4-t^2)(9-t^2)\ge0$. Use this expression as a weight in averaging
+$F(x)\ge0$. By \eqref{mom}, the means of $1,t^2,t^4,t^6$ are
+$1,3/2,6,36$. The weight has mean $45/2$ and the mean of the weight
+times $t^2$ is 12. The weighted second moment matrix for $x/2$,
+normalized to trace one, can be computed on the sphere by the design
+property. Its eigenvalue along $y$ is $q_0=12/(24\cdot45/2)=1/45$.
+The fifteen transverse eigenvalues agree, so
+\[
+ 0\le q_0 F(y)+(1-q_0)(16-F(y))/15,\qquad
+ F(y)\le704/29<49/2 .
+\]
+Under the extra hypothesis of Theorem~\ref{compression} one has
+$F(y)\le16$ directly.
+
+For the traceless $A=M/s-I$, the variance $V$ and third central moment
+$T$ of $F$ are
+\[
+ V=\frac{2\tr A^2}{16\cdot18},\qquad
+ T=\frac{8\tr A^3}{16\cdot18\cdot20}.
+\]
+These follow by the same moment formula in an eigenbasis. The maximum
+of the sum of cubes of sixteen real numbers with sum zero and sum of
+squares one is $14/\sqrt{240}$. At an extremum the multiplier equation
+is quadratic so there are two values. With $k$ positive entries one
+gets $(16-2k)/\sqrt{16k(16-k)}$, largest for $k=1$. Therefore
+\[
+ T\le \sqrt{588/125}\,V^{3/2}.
+\]
+On $X$, nonnegativity and Cauchy--Schwarz give
+$\EE F^3\ge(\EE F^2)^2$. Substituting $1+3V+T$ on the left shows that
+either $V=0$ or $V-1\le\sqrt{588/125}\sqrt V$. In particular
+\begin{equation}\label{variance}
+ \EE F^2=1+V<189/25=:R_0.
+\end{equation}
+\subsection{The negative part}
+\begin{proof}[Proof of Theorem~\ref{compression}]
+For $L,a>0$ put $b=a+2a^2/L$ and $K=a/((a+b)^2(L+a))$.
+For all $t\le L$,
+\[
+ [t]_-\le K(t-b)^2(L-t).
+\]
+For $t\ge0$ this is immediate. At $t=-z<0$ the difference is
+$K(z-a)^2(z+L+2b+2a)$. Take $t=F(y)$ on the chord multiset.
+With $r=\EE F^2$ we have $\EE F^3\ge r^2$ by the matching moments.
+For the choices below, $L+2b>2R_0$, so
+\[
+ \EE\minus{F(y)}
+ \le K\big(-r^2+(L+2b)r-2Lb+(L-1)b^2\big)
+ \le f,
+\]
+where $f$ is the right side at $r=R_0$. Here are rational values.
+\[
+\begin{array}{ccccrc}
+\toprule
+ L&a&b&K& f&1536 f\\ \midrule
+ 49/2 &21/10 &123/50&625/164616&311557/438976&<1091\\
+ 16   &2&5/2&4/729&288391/455625&<973\\
+\bottomrule
+\end{array}
+\]
+There are $4320\cdot1024$ ordered chords of squared length six.
+Dividing by $B_X$ gives $H_X/B_X\le1024\cdot(6/4)f$.
+\end{proof}
+
+\section{Affine changes of a complete reference}
+
+Let $Y$ be a periodic packing with every squared distance even and
+every contact star a model. Here a contact star consists of the
+differences from a center to all centers at distance two. Suppose
+$T$ is linear and $TY$ is still a packing of unit balls. Set
+$M=T^\top T-I$, so $m(y)$ is the exact change in squared length of $y$.
+Let $B$ be the sum of $m$ on ordered reference contacts and let $H$
+be the sum of $[m]_-$ on ordered reference pairs of squared distance six,
+in each case per period.
+
+\begin{theorem}\label{affine}
+For any such $Y,T$ one has $H\le(303/20)B$. Furthermore
+\[
+ \calE(TY)\le-B/4\qquad\text{if}\quad\norm M_{\op}\le 1/600.
+\]
+If the common contacts of every reference pair at squared distance six
+are antipodal about the midpoint of the pair, one can replace $303/20$
+by $1351/100$ and $1/600$ by $1/120$. This applies in particular to
+the Barnes--Wall lattice.
+\end{theorem}
+
+\subsection{Identities at squared length six}
+Translate one endpoint to the origin and write $y$ for the other,
+$|y|^2=6$. For the star $X$ at the origin the products $x\cdot y$
+are integers by evenness and lie in $[-3,3]$ by separation and
+antipodality. Thus \eqref{mom} uniquely determines the counts
+\[
+ \begin{array}{c|rrrr}
+ t&0&\pm1&\pm2&\pm3\\ \hline
+ \#\{x\in X:x\cdot y=t\}&1260&1080&378&72
+ \end{array}
+\]
+where each nonzero sign gets the displayed count. In particular
+the pair has 72 common contacts. Each contact $x$ of the origin has
+1024 contacts of its own at squared distance six from the origin,
+by the product-one count in the star at $x$. Counting these flags
+gives $4320\cdot1024/72=61440$ second neighbors at each center.
+
+Consequently $\sum_X H_X=72 H$ and $\sum_X B_X=B$ over the centers
+of one period. The first row in the proof of Theorem~\ref{compression}
+gives $H/B\le(64/3)f=311557/20577<303/20$ when $B>0$. The case
+$B=0$ implies $M=0$.
+
+For the improvement assume the stated antipodality of the common
+contacts. Write them as $y/2+z$ with $z\perp y$, $|z|^2=5/2$.
+The $z$ on different axes have product $\pm1/2$ by evenness and
+the separation from both signs. Then $D=\sum zz^\top$ has trace 180
+and
+\[
+ \tr D^2=72\left(2(5/2)^2+70/4\right)=2160=180^2/15 .
+\]
+Thus $D$ is scalar on $y^\perp$. Weight the second moment on $X$ by
+$(t^2-1)(t^2-4)$, $t=x\cdot y$. Its transverse part is scalar by
+the design identity of degree six. Only $t=0,\pm3$ contribute.
+The last two levels already have scalar transverse second moment
+by the calculation for $D$ and antipodality of $X$. So the 1260
+perpendicular contacts have scalar second moment on $y^\perp$ too.
+Nonnegative stretch on them gives $\tr M-m(y)/6\ge0$. Use the second
+row of the table to obtain $H/B\le18457024/1366875<1351/100$.
+In a lattice the map $x\mapsto y-x$ pairs up the common contacts.
+
+\subsection{The finite error in the count}
+\begin{proof}[Completion of the proof of Theorem~\ref{affine}]
+Let $r$ be the applicable bound on $\norm M_{\op}$. Only the reference
+contacts and second neighbors can contribute since $8(1-r)>6$.
+For a reference contact with new squared length $4+u$, $0\le u\le4r$,
+\[
+ p\ge1-8r,\qquad
+ q=1-u+3u^2/8-u^3/16\le1-(1-3r/2)u.
+\]
+Hence $1-q_iq_j\ge(1-3r/2)(1-2r)(u_i+u_j)$ for two such edges,
+using $u_i u_j\le2r(u_i+u_j)$. Each contact has 280 common contacts
+in the reference. The terms keeping only those triangles, together
+with $-280p$ on the original contact bases, thus contribute at most
+\[
+ -560(1-8r)(1-3r/2)(1-2r)B
+\]
+by changing which edge of the ordered triangle is counted.
+
+For an original second neighbor put $h=(6-d)_+$ at the new squared
+length $d$, so $h\le6r$, $q\le ch/4$ with $c=1+9r^2$, and $p=h^4/16$.
+At a contact base the terms with just one such leg contribute at
+most $2\cdot72 cH/4=36cH$, by fixing that directed leg. With two such
+legs, fix the first one. There are 378 choices of the other endpoint
+by the product-two count above. Bounding its $h$ by $6r$ gives at
+most $378(3/8)rc^2H$. Finally when the base is an original second
+neighbor, bound $Q$ by the sum of $q$ at one end, at most
+$U=4320+61440(3/2)rc$. The total contribution from these bases is
+at most $(6r)^3(U-280)H/16$. In each row
+\[
+ \begin{array}{ccc}
+ r&H/B\le h_0&\text{lower bound on loss minus gains per }B\\
+ \midrule
+ 1/600&303/20&0.31\\
+ 1/120&1351/100&4.38
+ \end{array}
+\]
+the last entry is rounded down from
+\[
+ 560(1-8r)(1-3r/2)(1-2r)
+ -h_0\left(36c+378(3/8)rc^2+(6r)^3(U-280)/16\right).
+\]
+This proves the claim.
+\end{proof}
+\section{A local test allowing missing neighbors}
+We now use only the observed packing. Set
+\[
+ a=1/1000,\qquad b=1/100000,\qquad
+ A=[4,4+a],\qquad D=[6-b,6).
+\]
+Assume all squared distances below six lie in $A\cup D$. For a center
+$i$, denote its neighbors in these intervals by $A_i,D_i$. Join two
+points of $A_i$ when their squared distance lies in $A$, and let $k_u$
+be the degree of $u$ in this graph. Write $n_i=|A_i|$ and
+\[
+ B_i=\sum_{u\in A_i}(d_{iu}-4),\qquad
+ H_i=\sum_{\substack{u,v\in A_i\\ d_{uv}\in D}}(6-d_{uv}).
+\]
+A star \emph{fits} a model if $u\mapsto x_u$ injects $A_i$ into some
+model $X$ and $|(u-i)-x_u|\le1/100$ for each $u$. This accuracy
+identifies the possible short chords but does not force any individual
+distance to be exact.
+
+\begin{theorem}\label{local}
+Assign to each center one of the following three types for which it
+qualifies. The assignments and model choices can be made independently.
+\begin{enumerate}
+\item $\sum_{u\in A_i} k_u\le279n_i$, including the empty star.
+\item The star fits a proper subset of a model.
+\item The star fits a whole model and $H_i\le1100 B_i$.
+\end{enumerate}
+If this can be done at all centers, then
+\begin{equation}\label{margins}
+ \calE\le
+ -\frac{39}{100}\sum_{i\text{ of type 1}}n_i
+ -\frac1{200}\sum_{i\text{ of type 2}} n_i
+ -2\sum_{i\text{ of type 3}} B_i .
+\end{equation}
+The inequality holds for finite packings, per period, or up to the
+surface error in the ball convention of \eqref{test}.
+\end{theorem}
+
+\begin{cor}\label{fit}
+The last condition $H_i\le1100B_i$ holds if there is a linear map
+$T_i$ with $|T_i x|^2\ge4$ for $x\in X$ and
+\[
+ \max_{u\in A_i}|(u-i)-T_i x_u|
+ \le\frac{B_i}{2000 n_i}.
+\]
+\end{cor}
+\begin{proof}
+Write $\delta=B_i/n_i\le a$. A $D$ chord of the observed star is
+a chord of squared length six in the model. Indeed lengths change
+by at most $0.02$ under the original fit and the model has only even
+squared lengths. Thus there are at most $1024n_i$ such ordered chords.
+The difference of squared radial lengths between the observed and
+linearly mapped stars is at most $4.1\delta/2000$ by the sum of lengths.
+For the indicated chords it is at most $5\delta/1000$ in the same way.
+Use Theorem~\ref{compression} with $M=T_i^\top T_i-I$ to obtain
+\[
+ H_i\le\big(1091(1+4.1/2000)+1024\cdot5/1000\big) B_i<1100 B_i
+\]
+when $B_i>0$, with $H_i=0$ when $B_i=0$.
+\end{proof}
+
+\subsection{Two facts about the model graph}
+\begin{lemma}\label{cut}
+Join the points of a model at inner product two. Every nontrivial cut
+of this 280-regular graph has at least 75 crossing edges.
+\end{lemma}
+\begin{proof}
+Fix $u$. The 280 neighbors $w$ project to a spherical $3$-design
+of radius $\sqrt3$ on $u^\perp$. Indeed the degree-four factor
+$(t+2)t(t^2-1)/24$ at $t=u\cdot w$ selects this level away from
+$w=\pm u$. In averaging any polynomial through degree three on the
+projection, the weighted sum and the corrections at $\pm u$ are
+invariant under all rotations fixing $u$. The assertion follows by
+averaging over those rotations.
+
+If $v\in X$, $u\cdot v=x$, the values $z=v\cdot w$ over these 280
+points have mean $x/2$, variance $3(4-x^2/4)/15$ and third central
+moment zero. For $x=1$ the mean of $z^3$ is $5/4$, so some $z=2$,
+giving a common neighbor. Thus across distinct components all products
+are nonpositive. Each component has vector sum zero, since
+$\sum_{w\sim u} w=140u$ and the graph is 280-regular. It follows
+that different components are mutually orthogonal. This is impossible
+by averaging $(u\cdot w)^2(v\cdot w)^2$ over the whole design for $u,v$
+in different components. The spherical mean is strictly positive.
+Hence the graph is connected.
+
+For $x=2$, the possible $z$ in order are $-2,-1,0,1,2,4$, with 4
+occurring once. If the first two counts are $j,k$, the first and third
+central moments give $4j+k=4$. The variance is $3/5$, so the counts
+in the two cases are
+\[
+ (1,0,75,128,75,1),\qquad(0,4,69,132,74,1).
+\]
+In each case there are at least 74 common neighbors. For one edge
+crossing a cut, each of these neighbors gives a distinct additional
+crossing edge.
+\end{proof}
+
+A fitted star has as its graph exactly the induced graph on the
+assigned subset. Indeed length error at most $0.02$ and the gap
+between $A$ and $D$ identify the edges in both directions. Thus in
+a nonempty type 2 star
+\begin{equation}\label{deficit}
+ k_u\le280,\qquad \sum_{u}(280-k_u)\ge75>(2/125)n_i .
+\end{equation}
+The deficit counts every crossing edge once. Also $H_i\le1024 b n_i$.
+
+\begin{lemma}\label{meet}
+If the star at $i$ fits a whole model, each $j\in D_i$ has a common
+$A$ neighbor with $i$.
+\end{lemma}
+\begin{proof}
+Translate $i$ to zero. If there is no such neighbor, then for every
+$u\in A_i$ one has $|j-u|^2\ge6-b$. Hence
+\[
+ j\cdot x_u\le(4+a+6-(6-b))/2+\sqrt6/100<2.1 .
+\]
+Antipodality gives the same absolute bound. But by \eqref{mom}
+the ratio of the sixth to fourth moments of these products is
+$|j|^2\ge6-b>2.1^2$, a contradiction.
+\end{proof}
+\subsection{Accounting for every triangle}
+\begin{proof}[Proof of Theorem~\ref{local}]
+We first record loose absolute bounds $n_i<N=9000$ and $|D_i|<M_0=
+410000000$. The unit directions to $A_i$ have mutual products at most
+$2001/4001<0.501$ by the cosine rule, increasing in each squared radius
+in the relevant interval. Use
+\[
+ P(t)=(t+1)(t-0.501)((t+0.49)(t+0.16)(t-0.175))^2.
+\]
+It is nonpositive on $[-1,0.501]$. The coefficients in normalized
+zonal polynomials $P_j$ for dimension 16 are positive and
+$P(1)/[P]_0=396823252157728/45000432889<9000$, by multiplying the
+factors with
+\[
+ tP_j=\frac{j+14}{2j+14}P_{j+1}+\frac{j}{2j+14}P_{j-1},
+ \qquad P_0=1,\quad P_{-1}=0 .
+\]
+Thus the addition formula bounds the double sum below by $[P]_0 n_i^2$
+and the sign bounds it above by $P(1)n_i$. For $D_i$ the bound follows
+by packing unit balls in the ball of radius $1+\sqrt6<3.45$.
+
+Only triangles with all three edges in $A\cup D$ need be counted in
+the positive part $\sum p_{ij}Q_{ij}$. For a $D$ edge write $h=6-d$,
+so $q\le c h$, $p=h^4/16$. Put
+\[
+ c=(1+b^2/4)/4,\qquad
+ F_0=2c+b^3/16,\qquad g=c^2+c b^3/8.
+\]
+
+\paragraph{Three $A$ edges.}
+On each ordered base $iu$, bound $q_{iv}q_{uv}$ by
+$(q_{iv}^2+q_{uv}^2)/2$. Exchanging the base endpoints, and including
+the negative terms for $A$ bases, gives a sum over $i$ of
+\[
+ T_i=\sum_{u\in A_i}p_{iu}
+   \left(\sum_{v\sim u}q_{iv}^2-280\right).
+\]
+Here and below the neighbors $v\sim u$ are in the star graph at $i$.
+For $d=4+t\in A$ one has $p\ge P_*=1-2a$ and
+$1-q^2\ge(2-2a)t$ by expansion. Hence
+\[
+ T_i\le
+ \begin{cases}
+  -(1-560a)n_i&\text{type 1},\\
+  -(2/125)P_* n_i&\text{type 2},\\
+  -280P_*(2-2a)B_i&\text{type 3}.
+ \end{cases}
+\]
+The first bound uses $p\le1$ on the positive terms. The second uses
+\eqref{deficit}, and the third uses exact regularity.
+
+\paragraph{Two $A$ edges.}
+At the center $i$ between them count ordered choices of these legs,
+with opposite $D$ edge of height $h$. The three possibilities for
+the base together give
+\[
+ p_D q_1q_2+q_D(p_1 q_2+p_2 q_1)\le F_0 h.
+\]
+Both orientations are covered by ordering the two legs. This costs
+at most $F_0 H_i$ at $i$.
+
+\paragraph{One $A$ edge.}
+Use the same convention at the center $j$ between the $D$ legs $ji,jv$,
+with heights $h,h'$. The sum is at most $g h h'$ by $h,h'\le b$.
+Bound $h'$ by $b$ and count $v$ among the $n_i$ choices on an $A$ edge
+at $i$. This gives at most
+\begin{equation}\label{reassign}
+ b g\sum_i n_i\sum_{j\in D_i}(6-d_{ij}).
+\end{equation}
+For $i$ of type 1 or 2 use $M_0 b^2 g n_i$. For $i$ of type 3 use
+$n_i<N$ and \Lem{meet}. Every ordered pair $ij$ in this last sum
+is counted in $H_k$ for at least one common $A$ neighbor $k$. Therefore
+this portion of \eqref{reassign} is at most $N b g \sum_k H_k$,
+where $k$ now ranges over \emph{all} types.
+
+\paragraph{Three $D$ edges.}
+The cost per unit $p$ on such bases is at most $M_0 c^2 b^2<280$.
+The negative terms on $D$ bases suffice.
+
+\paragraph{Total.}
+Put $F_*=F_0+N b g$. Use $H_i\le b(N-1)n_i$ for type 1,
+$H_i\le1024 b n_i$ for type 2 and the assumed $H_i\le1100 B_i$
+for type 3. Direct substitution yields
+\begin{align*}
+ 1-560a-F_* b(N-1)-M_0 b^2g&>39/100,\\
+ (2/125)P_*-1024 b F_*-M_0 b^2g&>1/200,\\
+ 280P_*(2-2a)-1100 F_*&>2 .
+\end{align*}
+This proves \eqref{margins}. For balls, every change of the counting
+center in a sum moves it a bounded distance. Unit separation bounds
+the number of affected centers by $O(R^{15})$ and the work per center
+is bounded. This proves the claimed convention directly, without
+requiring truncated stars to satisfy the hypotheses.
+\end{proof}
+
+\section{Density and limits of the test}
+\begin{cor}
+Suppose Theorem~\ref{local} applies and that all squared distances lie
+in either one of the following sets, using one choice throughout.
+\begin{align*}
+ &[4,10]\cup[12,14]\cup[16,18]\cup[20,22]\cup\cdots,\\
+ &[4,8]\cup[10,14]\cup[16,18]\cup[20,22]\cup\cdots.
+\end{align*}
+Then the upper center density is at most $1/16$, giving packing
+density at most $\pi^8/(16\cdot8!)$.
+\end{cor}
+\begin{proof}
+Use \eqref{test} in the weighted common-neighbor criterion of
+\emph{Testing the density with 280 common neighbors}
+(\code{../score.pdf}). Its remaining chord term and its radial
+remainder are nonpositive on the corresponding distance set.
+\end{proof}
+
+The local argument gives quantitative credit for missing neighbors.
+For example one may delete arbitrary sites from a complete even
+reference. An undeleted site with all its original contacts has
+$H_i=B_i=0$. Every other site fits a proper subset. The proof also
+permits local strains with different maps and the explicitly stated
+errors, provided the short distances stay in the two intervals.
+The density corollary adds long-distance restrictions that need
+separate verification after a perturbation.
+
+The affine argument isolates the effect of crossings at six in the
+count itself. The first-order ratio needed there is $560/36=140/9$
+between compression and stretch. We obtain a bound strictly below it,
+with room for finite errors. We do not have a proof of this ratio for
+arbitrary motions or a bound of 280 for arbitrary contact graphs.
+
+\paragraph{Arithmetic.}
+The script \code{constants.py} uses rational arithmetic to check the
+zonal coefficients, moment identities, one-variable inequalities and
+final margins. To compare the results with the stored transcript, run
+\begin{Verbatim}[fontsize=\small]
+python -ISB constants.py | diff -u constants.log -
+\end{Verbatim}
+The geometric proofs above do not require a list of the possible
+contact stars. The density corollary also uses the certificates and
+Fourier argument in the cited paper.
+\end{document}

@@ -104,15 +104,42 @@ def direct(blocks, damaged):
         )
 
 
+def seeds(full):
+    U = set(min(tuple(sorted(t)) for t in full))
+    seeds = set(sorted(U)[:3])
+    fourth = min(set(range(16)) - U, key=lambda x: -sum(x in b and len(U & b) == 2 for b in full))
+    assert sum(fourth in b and len(U & b) == 2 for b in full) >= 5
+    seeds.add(fourth)
+
+    def closure(X):
+        X = set(X)
+        while True:
+            new = X.union(*(b for b in full if len(b & X) >= 3))
+            if X == new:
+                return X
+            X = new
+
+    X = closure(seeds)
+    assert len(X) >= 8
+    if len(X) < 16:
+        seeds.add(min(set(range(16)) - X))
+    assert len(closure(seeds)) == 16
+    return len(seeds)
+
+
 def main():
     H, D = masks(), nonlinear()
     assert len(H) == 2048 and min(v.bit_count() for v in H if v) == 4
     assert len(D) == 256 and D < H
     assert min((u ^ v).bit_count() for u, v in choose(D, 2)) == 6
+    dist = Counter((u ^ v).bit_count() for u, v in choose(D, 2))
+    assert dist == Counter({6: 112 * 128, 8: 30 * 128, 10: 112 * 128, 16: 128})
+    print("distances in removed code", sorted(dist.items()))
     assert any((u ^ v) not in D for u in D for v in D)
     print("original code", len(H), "removed", len(D), "remaining", len(H - D))
     blocks = as_sets(H, 0)
     systems = Counter(as_sets(D, v) for v in H - D)
+    print("seeds", sorted(Counter(seeds(blocks - D0) for D0 in systems).items()))
     for damaged in systems:
         assert len(damaged) == 20 and damaged < blocks
         assert Counter(frozenset(t) for b in damaged for t in choose(b, 2)) == Counter(

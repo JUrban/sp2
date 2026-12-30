@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Controlling a packing from a partial contact graph},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}A PARTIAL CONTACT GRAPH}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\{0,1\}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\ssys}{S(\bb)}
+\newcommand{\sgn}{\{\pm1\}}
+\newcommand{\U}{\mathcal U}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Controlling a packing from a partial contact graph}\\[5pt]
+{\large\sffamily A local test that allows unrestricted extra centers}\\[7pt]
+\end{center}
+
+We use minimum distance two in dimension sixteen. A subgraph of the contact graph can suffice for the sharp density bound, even if a majority of the centers do not occur in the subgraph. We check triangles at each vertex of the subgraph. In the sparsest test below we also check at most five longer distances. Neither a common labeling nor a common orientation is required.
+
+\section{Three local tests}
+
+A Steiner quadruple system $\bb$ on sixteen positions consists of four-element blocks covering every triple exactly once. It has $140$ blocks, with $35$ through each position and seven through each pair. The model at one vertex is the following set of $2272$ vectors,
+\[
+   \ssys=\{\pm2e_i:1\le i\le16\}
+   \ \cup\
+   \bigcup_{B\in\bb}\Big\{ \sum_{i\in B}s_i e_i:s_i=\pm1\Big\}.
+\]
+Call them axis vectors and signed blocks. Two model vectors are adjacent if their distance is two. A damaged block has lost one or more signings, possibly all sixteen.
+
+Let $P$ be any packing, and $G$ a simple undirected graph on a nonempty subset of $P$. Require
+\begin{equation}\label{edge}
+             4\le |p-q|^2\le4+\eps\qquad (pq\in G).
+\end{equation}
+We make no requirement that all close pairs are marked as edges. At each vertex $p$ use one of the following tests. In the first two choose a system $\bb$, apply the allowed deletions, and put the remaining list in bijection with the neighbors of $p$ in $G$. For each adjacency of remaining model vectors require the corresponding two neighbors to be joined by an edge in $G$.
+
+\begin{enumerate}
+\item[\textbf{I.}] Delete at most three individual vectors. This uses at least $2269$ neighbors and only the short edges \eqref{edge}.
+\item[\textbf{II.}] Retain all axes. No pair of positions may belong to two damaged blocks. Choose up to five positions from which all sixteen are obtained by repeatedly adjoining the fourth position of an intact block when three are known. At the chosen positions require the two neighbors representing opposite axes to have squared distance at least $16-\eps$. The number of neighbors may be as low as $1952$.
+\item[\textbf{III.}] Require at least $2271$ neighbors. For some thirteen orthogonal unit directions the projections of every neighbor displacement onto these directions are within $\eps$ of integers. Join in $G$ any two of these neighbors at squared distance at most $9/2$.
+\end{enumerate}
+The last test needs no labeling. The constant $9/2$ can be replaced by any fixed number strictly between four and six.
+
+\begin{theorem}\label{main}
+There is an $\eps>0$ for which the existence of such a graph implies
+\[
+  \limsup_{R\to\infty}\ \sup_{x\in\R^{16}}
+        \frac{\#(P\cap B_R(x))}{\vol B_R}\le\frac1{16}.
+\]
+The bound, equivalent to upper sphere density at most $\pi^8/(16\cdot8!)$, is sharp. The tests can be mixed arbitrarily among the vertices.
+
+For $\eps=0$, a single connected component forces the entire packing, after an isometry, into
+\begin{equation}\label{grid}
+                    \Z^{16}\ \cup\ (\Z+\half)^{16}.
+\end{equation}
+\end{theorem}
+
+We give exact examples in Section~\ref{ex}. The positive tolerance is existential. The result is conditional. In particular there is no argument here that high density produces the graph. The exact proof uses the earlier ordered-coordinate calculation \cite{corners}, and test III uses a projection result \cite{tetra}. For positive error we also use the local counting theorem \cite{windows}. No lattice optimality hypothesis is involved.
+
+\section{Reconstructing one neighborhood}
+
+Until Section~\ref{errors} take $\eps=0$. At an individual vertex put the origin at $p$ and denote the vector realizing a listed $u$ by $y_u$. Then $|y_u|=2$, and $y_u\cdot y_v=2$ on the prescribed adjacencies. The next calculation is the fifteen-pair argument of \cite{graph}, included here to treat deletions.
+
+\begin{lemma}\label{pairs}
+Suppose thirty distinct vectors of length two come in fifteen pairs and any two vectors from different pairs have product two. Even if one vector is omitted, the endpoints of every remaining complete pair have product zero.
+\end{lemma}
+\begin{proof}
+Write the complete pairs as $m_i\pm d_i$. The nonzero $d_i$ are orthogonal, all $m_i$ lie in their common perpendicular space and $m_i\cdot m_j=2$ for $i\ne j$. With fifteen pairs the space is a line, so the $m_i$ are identical of squared norm two. With fourteen, the singleton $z$ is in that perpendicular plane and $m_i\cdot z=2$. Thus $m_i=z/2+t_i n$ for a fixed unit vector $n$ perpendicular to $z$ in the plane, with $t_i t_j=1$ for $i\ne j$. Again $|m_i|^2=2$. Now $|d_i|^2=4-|m_i|^2=2$.
+\end{proof}
+
+At two distinct signed positions $i^\sigma,j^\tau$ take $a=\sigma e_i+\tau e_j$. One pair is $2\sigma e_i,2\tau e_j$. Each of the seven blocks through $i,j$ has two further positions $k,l$, giving the two pairs
+\[
+                      a\pm(e_k+e_l),\qquad a\pm(e_k-e_l).
+\]
+The seven pairs of further positions partition the fourteen unused positions. These are fifteen pairs as above. Thus, for retained signed axes of different indices, their images are orthogonal whenever at most one deleted block vector matches both signs.
+
+\begin{lemma}\label{few}
+In test I an orthogonal map takes every surviving model vector to its image.
+\end{lemma}
+\begin{proof}
+We first align all surviving axes. At a position retaining both axes choose a sign matching at most one deleted signed block. This is possible since at most three vectors were deleted. At a position retaining just one axis, use that sign. All these chosen axes have pairwise orthogonal images. Indeed if neither sign was chosen freely, at least two deletions were used on axes. After alignment take the chosen signs to be positive and their images to be $2e_i$.
+
+Every other retained axis at position $i$ has image perpendicular to all chosen axes of other indices, with at most one possible exception. The exception requires two deleted signed blocks and a deleted axis at the other index $j$. When all sixteen positions are represented, the extra axis must therefore be $-2e_i$ by distinctness, unless this exception occurs. In the exceptional case choose an intact block through $i$ avoiding $j$ (at least $35-7-2$ choices). The all-positive signing has image equal to itself, since adjacency to the four chosen axes specifies four coordinates whose squares sum to four. The signing with only $i$ reversed also has image equal to itself. It has three specified positive coordinates and product two with the preceding vector, which fixes the fourth. Its product with the image of the negative axis at $i$ is two. Since this axis image lies in the $i,j$ plane, its $i$th coordinate is $-2$, as claimed.
+
+If an index $i$ has lost both axes, at most one other deletion occurred. All retained axes on the other fifteen indices are mutually orthogonal across indices. To justify that opposite signs give negatives, first consider an intact block $B$ through $i$. Use the three chosen signs on $B\setminus\{i\}$ and both signs at $i$. The images have the form
+\[
+             \sum_{j\in B\setminus\{i\}}e_j\ \pm u_B
+\]
+for a unit vector $u_B$ perpendicular to those three axes. Indeed the residuals are unit vectors at distance two. For two intact blocks through $i$ meeting in one further index, the signings matching at $i$ touch. Average the two product equations to get $1+u_B\cdot u_{B'}=2$. All these $u_B$ agree. The triples left on deleting $i$ form a Steiner triple system on fifteen symbols with at most one triple removed. Their intersection graph is connected, since for two disjoint triples the nine cross pairs give nine distinct joining triples before the deletion. They cover all fifteen indices.
+Take the common $u_B$ as $e_i$. To align the unchosen axis at any $j\ne i$ retaining both signs, it lies in the $i,j$ plane. Use the same argument with an intact block through $j$ avoiding $i$ as in the exceptional case above. This gives $-2e_j$.
+
+It remains to recover all signed blocks. Call a position deficient if at least one of its axes is missing. On an intact block with at most one deficient position the assertion follows immediately if all required axes are present, and by flipping one sign if just that sign's axis is missing while the opposite survives. When both signs at $i$ were deleted, the argument using $u_B$ gives the assertion for chosen signs at the other three positions. Change those other signs one at a time, keeping the sign at $i$. The residual unit vector is unchanged since the three known coordinates already use all the squared distance four in each such step.
+
+For an arbitrary surviving signing $s$ on $B$, all coordinates at nondeficient positions of $B$ are known. For a deficient $i\in B$, take a nondeficient $j\in B$. Of the seven blocks through $i,j$, choose another that is intact and avoids all other deficient positions. This is possible since each other deficient position rules out one block, and their number plus the number of damaged blocks is at most three. On this other block average the four signings matching $s$ at $i,j$. All touch $s$, and all their images have just been determined. Hence
+\[
+                       y_s\cdot(s_i e_i+s_j e_j)=2 .
+\]
+This gives the required $i$th component. The four coordinates now known exhaust the squared norm.
+\end{proof}
+
+\begin{lemma}\label{many}
+In test II all surviving vectors are likewise determined up to an orthogonal map.
+\end{lemma}
+\begin{proof}
+At any two signed positions of different indices, the axis images have nonnegative product. Indeed, even discarding a whole damaged block there are at least thirteen of the fifteen pairs in Lemma~\ref{pairs}, including the axis pair. Keep exactly thirteen. Their midpoints have Gram matrix
+\[
+           2\ones\ones^\top+\operatorname{diag}(|m_i|^2-2),
+\]
+of rank at most three by orthogonality to all thirteen differences. Thus at most four diagonal corrections are nonzero. A midpoint of squared length two has product two with all others, so all have squared length at least two. This proves the nonnegativity.
+
+Consequently wherever both signs are antipodal, their common line is orthogonal to the axes at all other positions. The long chords give this first at the chosen positions. Suppose three positions of an intact block have it. Align these with coordinate axes. With a fixed sign at the fourth position the eight images are the sums of the three known signed unit vectors plus a residual unit vector perpendicular to them. Changing one of the three signs already uses all the squared distance four, so the residual vector is constant. The opposite choice at the fourth position gives the negative residual by the length of the edge flipping that sign. The axis images at the fourth position touch their respective eight vectors. Averaging the products shows they are twice the respective residuals. Continue until all axes are known. Every listed signing is now determined by its four incident axes.
+
+For completeness, five initial positions always suffice. Start with three on an intact block $B$, then include its fourth by the rule. For each of its six pairs, at most two of the twelve outside positions make a triple with this pair on a damaged block. Choose an outside position $x$ for which at least five pairs give intact blocks, and use it as the fourth seed. Each of the resulting fourth positions is outside $B\cup\{x\}$ and serves at most two pairs, which must be disjoint. The closure now has size at least eight.
+
+A proper closed set $U$ has size at most nine if nonempty. For $i\in U$ and $j\notin U$, at least six intact blocks contain both, and each requires another outside position, distinct across these blocks. If needed, add a fifth seed $j\notin U$. For fixed $i\in U$, at least $|U|-3$ other positions in $U$ make intact triples with $i,j$, each giving a different position outside $U\cup\{j\}$ by closure. This takes the size above nine, hence to sixteen.
+\end{proof}
+
+In test III the projections give an ordinary star with thirteen integer coordinates. The one-array theorem of \cite[Theorem 2]{tetra} puts it in the form of test I with at most one deletion. Neighbor pairs at model distance two are joined by the last requirement of test III.
+
+In particular, at zero error in every test the induced graph on the neighbors is \emph{exactly} the adjacency graph on the remaining list. An extra edge is impossible since it would need length two. This deduction concerns only vertices already in the list. An unmarked contact with another vertex is still allowed.
+
+\section{Recognizing axes at different vertices}
+
+\begin{lemma}\label{types}
+An edge is of axis type at one endpoint if and only if it is of axis type at the other. In that case it has at least $240$ common graph neighbors. Otherwise it has between $128$ and $152$.
+\end{lemma}
+\begin{proof}
+Count in the model at either endpoint. At $2e_i$ the common neighbors before deletions are the $35\cdot8$ signings through $i$ with positive sign there. In test II at most five blocks through $i$ are damaged because each uses three of the other fifteen positions with no repetition.
+
+At a block edge put the first endpoint at zero and the second at $d=\sum_{i\in B}e_i$ by changing signs. Before deletions the common list is
+\begin{align}
+  &2e_i,\quad d-2e_i \qquad (i\in B),\label{special}\\
+  &e_i+e_j\pm e_k\pm e_l
+      \qquad (\{i,j,k,l\}\in\bb,\ \{i,j\}\subset B,\ k,l\notin B).\label{ordinary}
+\end{align}
+There are $8+6\cdot6\cdot4=152$ points. In test II if $B$ is damaged none of the other blocks on this list is damaged. Otherwise for each pair in $B$ at most one block can lose its four signings in \eqref{ordinary}. This gives a loss of at most $24$. In tests I and III the loss is at most three in either count.
+\end{proof}
+
+\begin{lemma}\label{specialtest}
+In the graph of common neighbors at a block edge, surviving points of \eqref{special} have degree at least $51$ and those of \eqref{ordinary} have degree at most $43$.
+\end{lemma}
+\begin{proof}
+In the full list each point of \eqref{special} touches three other points of that row and half the second row, giving degree $75$ before a loss of at most $24$. For a point $u$ in the second row there are four adjacencies to the first row. Within its own pair $i,j$ there are two sign flips and $5\cdot4$ signings on the five other outside pairs. At each of the four pairs in $B$ sharing just one of $i,j$, a neighbor needs a single shared outside position with matching sign. Either of the two outside positions of $u$ specifies the other block by the triple rule, and there are at most two choices of signs for each. The complementary pair in $B$ contributes at most one point since both outside positions must agree with their signs. This gives $4+2+20+16+1=43$.
+\end{proof}
+\newpage
+\begin{prop}\label{align}
+The unordered sets of sixteen unoriented coordinate lines of the models at adjacent vertices agree.
+\end{prop}
+\begin{proof}
+First work at an edge $pq$ from zero to $d$ as in Lemma~\ref{types}. Among its common neighbors, Lemma~\ref{specialtest} identifies the surviving points of \eqref{special} at \emph{both} ends. Use the signs of the four supporting unit axes $f$ at $q$ such that $d=\sum f$. In the frame at $q$ the possible special points are $d-2f$ (axis neighbors of $q$) and $2f$.
+
+Each surviving $2e_i$ has the form $2f$. Indeed the edge from $p$ to that neighbor is axial by Lemma~\ref{types}. It cannot also be an axis neighbor of $q$, since two axis edges cannot occur in a triangle, as is seen at their shared vertex. At least one such $2e_i$ survives in all our tests. Every surviving $d-2e_j$ has nonzero product with this $2e_i$ and hence cannot be any other $2f$. So it has the form $d-2f$. In particular either of the two positions for an index certifies its line in both frames. In test II all $2e_j$ are present. With at most three deletions at most one line can fail this test. Subtract the three other signed unit vectors from $d$ to find that last line.
+
+Thus for every block edge the four coordinate lines in its support agree at its ends. We now recover \emph{all} the other lines. Take $k\notin B$. Choose a surviving common point $r$ in \eqref{ordinary} using $k$. Indeed each of the six pairs in $B$ gives a block using $k$ with four choices of outside signs. Three deletions cannot erase these. In test II at most two of the six blocks can be damaged, since their pairs in $B$ would have to be disjoint by the rule on pairs containing $k$.
+
+Both $pr$ and $qr$ are block edges. The vector from $p$ to $r$ has two components in the space of $B$ and two on the outside lines $k,l$. The vector from $q$ to $r$ has components on the other two lines in $B$ and the same outside sum. For each of these edges the four supporting lines agree at its ends, by what was just proved. In the frame at $r$ the outside sum therefore has the two expansions given by the frames at $p$ and $q$. Uniqueness of coordinates in the single frame at $r$ identifies both outside lines. This gives agreement on $k$.
+
+Finally any axis edge has a common neighbor. Both other edges in that triangle are block edges, so the result follows along them.
+\end{proof}
+\section{Reaching every other center}
+
+\begin{proof}[Proof of Theorem~\ref{main} at zero error]
+Choose any connected component $A$ of the marked graph and align it at one vertex. By Proposition~\ref{align} all of $A$ lies in one integer grid.
+
+Use the following consequence of the ordered-coordinate calculation \cite[Lemmas 4--5]{corners}. On a system $\bb$ keep all blocks except either at most three blocks or a family meeting every pair at most once. Then
+\begin{equation}\label{support}
+ \sum_{i\in B}|z_i|\le2\quad\text{for all kept } B
+    \quad\Longrightarrow\quad |z|^2\le4.
+\end{equation}
+At equality the absolute coordinates are permutations of $(2,0^{15})$, $(1^4,0^{12})$ or $((1/2)^{16})$. This is a calculation with three polytopes after sorting. In particular for every unit vector $u$ at least one signing $s$ on a kept block has $u\cdot s\ge1$. Otherwise a multiple of $u$ of length slightly greater than two satisfies the inequalities.
+
+At every $p\in A$ take the intact blocks for \eqref{support}. All the endpoints $p+s$ of their signed steps are in $A$. For any $y$ in space let $p$ be nearest in $A$ and put $z=y-p$. Then $|z-s|^2\ge |z|^2$ gives $z\cdot s\le2$. Thus $|z|\le2$ by \eqref{support}. Now if $y$ is any packing center outside $A$, equality is necessary, giving exactly the alternatives in \eqref{grid}. This is where the proof allows unrestricted extra centers, even centers not used in any neighborhood.
+
+\newpage
+To finish, partition each of the two grids into copies of $\HH^{16}$ by steps of two. At most $2048$ occupied positions fit on a cube. Puncture any one coordinate to get minimum Hamming distance at least three, and count the disjoint Hamming balls of size sixteen in the remaining fifteen positions. Thus in a ball of radius $R$, the count is at most $2(2048)\vol B_{R+8}/2^{16}$, by including the whole boxes meeting the ball. This proves the bound.
+\end{proof}
+
+\section{A positive tolerance}\label{errors}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+First, once $\eps$ is sufficiently small, in every unit direction at a graph vertex there is a graph step with projection at least $9/10$. Otherwise take a sequence of counterexamples to this assertion with $\eps\to0$, putting the vertex at the origin. Separation bounds the degrees, and we can pass to limits of the neighbor vectors, labels, unit directions and any thirteen projection axes. Edge requirements persist in the limit. In test III every pair of limiting neighbors at distance two eventually has squared distance below $9/2$, so both their edges to the center and the edge between them pass to the limit. The resulting single neighborhood satisfies the exact reconstruction and \eqref{support}, contradicting the failed projection. Hence every graph component covers space to radius three. Indeed, at a nearest vertex at distance $r>3$ a step toward the target decreases squared distance by at least $1.8r-4-\eps>0$.
+
+For any fixed $T<\infty$ and $\eta>0$, all centers in any ball of radius $T$ are within $\eta$ of some one copy of \eqref{grid} when $\eps$ is sufficiently small. If this fails, take a contradicting sequence with these balls centered at zero and $\eps\to0$. Choose a vertex within distance three and retain its component. Pass to a local limit of the packings together with the marked graphs. Explicitly, on successively larger bounded sets there are boundedly many points by separation, all marked edges have bounded length, and the graphs and local labelings have finitely many choices at given degree bound. Extract subsequences on nested balls with a fixed extra margin for all neighbors, also taking limits of the orthogonal projection directions in test III. The marked limit is nonempty and satisfies the zero-error hypotheses by the same argument as for a single neighborhood. The entire limiting packing lies on \eqref{grid} up to isometry. This contradicts the failures in the original bounded ball by convergence on a larger ball.
+
+Use $T,\eta$ from the local windows theorem \cite[Theorem 1]{windows}. That result gives the sharp upper density if in each such ball the centers are within $\eta$ of the union of two independently chosen copies of $\Z^{15}\times\R$. Each grid in \eqref{grid} is contained in one such copy. This proves the assertion. The same theorem gives even squared distances for periodic packings attaining equality.
+\end{proof}
+
+\newpage
+\section{Sharp examples}\label{ex}
+
+Index the bits by $x\in\F_2^4$ and let $H$ be the length-sixteen code of words $v$ satisfying $\sum v_x=0$ and $\sum v_x x=0$ over $\F_2$. The five checks are independent, and the code has minimum distance four. The $140$ blocks are the supports of its weight-four words, since a triple $x,y,z$ determines its fourth point $x+y+z$. Take
+\[
+                P=(H+2\Z^{16})\ \cup\
+                    (H+2\Z^{16}+\half\ones).
+\]
+Each part has minimum distance two and density $1/32$, and the two parts have mutual distance two. The first part with all its contacts is an exact witness for tests I and III.
+
+To realize $1952$ graph neighbors everywhere, remove from the graph the lifts of $256$ words of $H$, keeping $P$ unchanged. One choice of these words is obtained by evaluating
+\[
+      \sum_{r=0}^5 b_r x_{i_r}x_{j_r}+a\cdot x+c
+\]
+on $\F_2^4$, with arbitrary affine terms and pairs $i_r<j_r$ in lexicographic order. Use the bits $b_r$ (least significant first) of one of
+\[
+                    0,\ 12,\ 22,\ 27,\ 39,\ 41,\ 53,\ 58 .
+\]
+These $256$ words belong to $H$ and have minimum distance six. For a finite verification, each monomial of degree at most two sums to zero over the cube even after multiplication by a coordinate. For every pair of different listed integers take their bitwise sum modulo two and add any of the $32$ affine functions to the corresponding quadratic. The resulting weights are six and ten, with multiplicities checked by \code{examples.py}. Nonconstant affine functions have weight eight.
+
+At any remaining word the removed neighbors at Hamming distance four give blocks meeting each pair at most once, by minimum distance six. There are at most $120/6=20$ such blocks per remaining word, and the average equals $256\cdot140/1792=20$. Mark all contacts among the remaining lifts. At each vertex test II holds with $32+16(140-20)=1952$ neighbors. Only $1792$ out of $4096$ centers per period cell are used by the graph.
+
+\begin{thebibliography}{4}
+\small\raggedright
+\bibitem{graph} \emph{Recovering a kissing configuration from its contacts}, companion work, \code{../../../defect/cardinal/mean/spokes/drift/graph.pdf}.
+\bibitem{tetra} \emph{Thirteen coordinates and 4320 contacts}, \code{../tetra.pdf}.
+\bibitem{corners} \emph{Determining the other contact directions}, \code{../corners/corners.pdf}. The calculation has two exact checks in that directory.
+\bibitem{windows} \emph{Local averaging and two arrays of parallel lines in dimension sixteen}, \code{../../../replace/windows/windows.pdf}.
+\end{thebibliography}
+\end{document}

@@ -119,3 +119,4 @@ Here are the changes to the earlier [verification argument](../../../angular/rec
 * All three first runs used undefined behavior checks. Their logs
   record 996,760 boxes in total. The second traversal visited
   1,549,695 boxes. The strict offset is included in both tests.
+[Optional optimizer reconstruction and repair of missed peaks](search/README.md).

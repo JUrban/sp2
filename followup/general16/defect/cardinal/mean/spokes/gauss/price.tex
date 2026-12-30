@@ -1,0 +1,428 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Gaussian tests with an exponentially small price on forbidden pairs},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}GAUSSIAN TESTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Bad}{\mathcal F}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ssq}{|\xi|^2}
+\newcommand{\emax}{\mathcal M}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Gaussian tests with an exponentially small price}\\[4pt]
+{\large\color{ink} A reduction of the general packing problem in dimension sixteen}\\[7pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+One sufficient condition for sharpness in dimension sixteen excludes
+a finite list of bands of squared distances. We show that at
+Gaussian width $\sqrt t$ each excluded pair can be allowed at the
+cost of a deficit of order $t e^{-2\pi t}$ in normalized Gaussian
+sum at either endpoint. Multiple pairs can use the same payment.
+At other sites one can allow a fixed positive tolerance and a
+finite cutoff. The key to the exponential rate is to retain tangent
+lines at all the reciprocal shells, with fixed spectral windows.
+The estimate with error terms applies to arbitrary packings. We do
+not know if the sufficient tests always pass.
+\end{abstract}
+
+\section{A finite test}
+
+Use packings $P$ of minimum distance two in $\R^{16}$. For $t\ge1$ put
+\[
+  g_t(x)=16t^{-8}e^{-\pi |x|^2/t},\quad
+  \Theta_t=\sum_{x\in\BW} g_t(x),\quad
+  q_t=t e^{-2\pi t}.
+\]
+Barnes--Wall is taken through zero with minimum distance two.
+At a site $p$ use the score, including the point itself,
+\[
+  S_{t,T}(p)=\sum_{y\in P:\ |y-p|\le T} g_t(y-p)-\Theta_t,
+  \qquad S_t=S_{t,\infty}.
+\]
+Call a pair exceptional if its squared distance belongs to
+\begin{equation}\label{bands}
+       \bigcup_{j=1}^m(4j+2+\eps,\ 4j+4-\eps).
+\end{equation}
+
+\begin{theorem}\label{test}
+There exist $m<\infty$, $0<\eps<1$, $A>0$ with the following
+property. For each fixed $t\ge1$ there are $T_t<\infty$ and
+$h_t>0$ such that the two conditions
+\begin{align}
+ S_{t,T_t}(p)&\le h_t &&\text{for all sites }p,\label{good}\\
+ \min\{S_{t,T_t}(p),S_{t,T_t}(p')\}&\le -Aq_t
+                  &&\text{for every exceptional pair }p,p'\label{bad}
+\end{align}
+imply upper ball density at most $\pi^8/(16\cdot8!)$.
+At periodic equality the packing must be one of the periodic
+even equality patterns. One can use the infinite Gaussian sums
+instead of the truncated ones in both tests.
+\end{theorem}
+
+The constants are existential. In particular $h_t$ need not be
+comparable to $q_t$. The statement fixes one $t$ before testing
+the packing, with no passage to a limit in $t$ required. Even
+after dividing by $g_t(0)$ the required deficit in \eqref{bad}
+tends to zero exponentially. The question is whether such small
+differences from the reference can be established.
+
+\section{The estimate before truncation}
+
+A \emph{reference} is a periodic packing of number density $1/16$
+with all squared distances even integers. For the family of
+all their isometric images use
+\[
+ D_P(y)=\min(1,\dist(y,P)),\quad
+ b_P(x)=\min_{X\ \mathrm{reference}}\ \sup_{|z-x|\le20}
+                               |D_P(z)-D_X(z)|.
+\]
+For a ball $\Omega$ of radius $R\ge1$ put
+\[
+ V=\vol(\Omega),\qquad N=\#(P\cap\Omega),\qquad
+ L=16N-V,\qquad \DD=\int_\Omega b_P .
+\]
+Use the same notation for a period cell. Sums based at sites in
+$\Omega$ use the full packing in every case.
+
+\begin{theorem}\label{estimate}
+For every packing, uniformly for $t\ge1$ apart from the boundary
+constant, the following inequality holds with an absolute $C$.
+\begin{equation}\label{first}
+ 16\sum_{p\in P\cap\Omega}S_t(p)
+       \ \ge\ L+\frac{L^2}V-C q_t\DD-O_t(R^{15}).
+\end{equation}
+For $m,\eps$ as in Theorem~\ref{test}, let $F\subseteq P$ meet
+every exceptional pair. There are absolute $K,A_0>0$ such that
+\begin{equation}\label{second}
+ (1+K q_t)L+\frac{L^2}V+q_t\DD
+   \le16\sum_{p\in P\cap\Omega}
+            \big(S_t(p)+A_0q_t\one_F(p)\big)+O_t(R^{15}).
+\end{equation}
+There is no boundary term in either estimate per period, with
+$F$ periodic for the second.
+\end{theorem}
+Here $\Theta_t$ is the exact sum on all references, by the
+shell counts of \cite{layers}. The $L^2/V$ term makes
+\eqref{first} exact also on the empty packing. With normalized
+Fourier transform of $g_t$ equal to $e^{-\pi t\ssq}$, its
+first nonconstant contribution on Barnes--Wall comes at
+$\ssq=2$. In particular
+\begin{equation}\label{leading}
+       \Theta_t=1+4320 e^{-2\pi t}+O(e^{-3\pi t}).
+\end{equation}
+For instance the model
+$\sqrt2\bigcup_c(D_{16}+c/2)$ from \cite[Section 2]{mod},
+where $c$ runs over affine words of length sixteen, has dual
+$2^{-1/2}(H\cup(h+H))$ with $h=(1/2,\ldots,1/2)$ and
+$H$ the integer lifts of the extended Hamming code.
+This follows by pairing with $D_{16}$ and the affine words,
+whose weights are divisible by four. Thus the dual is a
+reference scaled by $1/\sqrt2$. Apply Poisson summation.
+\section{A comparison for test functions}
+
+Use $\widehat f(\xi)=\int f(x)e^{-2\pi i x\cdot\xi}\,dx$.
+We need the following consequence of local recognition. In the
+proof, a radial real Schwartz function $J$ is taken in a bounded
+family, so that each bound on a Schwartz seminorm is uniform.
+
+\begin{lemma}\label{bound}
+For $j_X=\sum_{x\in X}J(x)$ with any reference through zero,
+\[
+ \sum_{p\in P\cap\Omega}
+       \left|\sum_{y\in P} J(y-p)-j_X\right|
+                   \le C\DD+O(R^{15}).
+\]
+On a period cell the boundary error is zero.
+\end{lemma}
+\begin{proof}
+Use the following overlap estimate from \cite[Section 6,
+Estimates for convolutions]{mod}. For $u\ge20$ write $b_{P,u}$
+for the error with $u$ in place of 20. Then
+\begin{equation}\label{over}
+ b_{P,u}(p)\le C(1+u)\int_{|x-p|\le u+5} b_P(x)\,dx .
+\end{equation}
+This estimate uses only the local configurations in the indicated
+balls. To recall why it is linear in the integral, if the latter
+is small then at each intermediate point the error through radius
+18 is bounded by the local integral over the unit ball divided by
+its volume, by nesting. The matching references at points at most
+two apart agree on the overlap up to an isometry moving a spanning
+star by at most a constant times those two errors. Here one uses
+separation, discreteness of squared distances and the fact that
+agreement of the references through radius nine at a site fixes
+the entire pattern. Such a motion is bounded by $C(1+u)$ times
+the errors at distance $u$. Compose along a chain of points on
+a segment at unit spacing. The local integrals in the chain have
+bounded overlap. This gives \eqref{over}, with a trivial bound
+by one for a large integral.
+
+Split $J$ smoothly into radial parts indexed by $j\ge0$,
+supported on shells $||x|-j|\le2$, with norms through one
+derivative bounded by $C(1+j)^{-60}$. For the $j$th part use
+a reference attaining $b_{P,j+20}(p)$. When this is below
+$1/4$, match $p$ and all sites in the enlarged shell to that
+accuracy. The match is one-to-one on the needed points by
+separation, with partners allowed beyond the support.
+Use the matched reference site as origin. The change in each
+term is at most twice the error times the derivative bound.
+For error at least $1/4$, the trivial sup norm comparison works
+with a larger constant. Since the reference shell counts are
+fixed, the reference can vary with $j$. Thus the contribution
+per site to the absolute difference is at most
+\[
+           C(1+j)^{16-60}b_{P,j+20}(p).
+\]
+Apply \eqref{over} and sum over sites, using separation to bound
+the overlap by $C(1+j)^{16}$. The integral of $b_P$ on the
+enlarged ball costs at most $\DD+C(1+j)^{16}R^{15}$.
+The powers are summable. On the torus use the same overlap bound
+with multiplicities on the lift, without any enlargement cost.
+\end{proof}
+\section{Tangent lines on the reciprocal shells}
+
+Take $0\le\chi\le1$ smooth, equal to one near zero, supported
+in $(-1/3,1/3)$. Set $s=\ssq$ and
+\begin{equation}\label{J}
+ \widehat J_t(\xi)=16\sum_{n\ge2}\chi(s-n)e^{-\pi tn}
+                                      (1-\pi t(s-n)).
+\end{equation}
+The shells are disjoint. The expression in each window before
+multiplication by $\chi$ is the tangent line to the multiplier
+$16e^{-\pi ts}$. Thus $\widehat J_t\le\widehat g_t$, even when
+the tangent goes negative. The family $J_t/q_t$ is bounded in
+Schwartz space. Indeed each derivative of the rescaled multiplier
+has a bound polynomial in $1+n$ times $C e^{-\pi(n-2)}$ on
+the $n$th window, uniformly for $t\ge1$.
+
+Write $U_t=g_t-J_t$. It has mass sixteen and nonnegative
+transform vanishing at all squared lengths $2,3,\ldots$.
+In particular its sum over Barnes--Wall is identically one,
+and at a site of any reference its sum is one by the common
+shell counts. For any packing,
+\begin{equation}\label{Jcost}
+ \sum_{p\in P\cap\Omega}S_t(p)
+   \ge\sum_{p\in P\cap\Omega}\left(\sum_{y\in P}U_t(y-p)-1\right)
+                    -Cq_t\DD-O_t(R^{15})
+\end{equation}
+by Lemma~\ref{bound}.
+\begin{proof}[Proof of Theorem~\ref{estimate}]
+On a torus, positivity of the Fourier coefficients of the
+periodization of $U_t$ gives
+\[
+           \sum_{p\in P\cap\Omega}\sum_{y\in P} U_t(y-p)
+                                   \ge 16N^2/V .
+\]
+For a ball this holds up to $O_t(R^{15})$. Indeed the quadratic
+form of $U_t$ on the signed measure
+$\sum_{p\in P\cap\Omega}\delta_p-(N/V)\one_\Omega\,dx$ is
+nonnegative by Fourier inversion. For the two cross integrals and
+the volume term, replacing integration against $U_t$ in the ball
+by its full integral costs $O_t(R^{15})$ in total, since $N/V$
+is bounded, the kernel is Schwartz, and either volume or separated
+sites in unit layers up to depth $R$ cost $O(R^{15})$ per layer.
+For the point term, including all sites $y$ outside the ball has
+the same error by separation and rapid decay.
+Then \eqref{Jcost} gives \eqref{first} by
+$16(16N^2/V-N)=L+L^2/V$.
+
+Take $m,\eps$ from the stability estimate of \cite[Section 6]{mod}.
+After deleting $F$, all remaining pairs pass the band test.
+Restoring each site costs at most $16$ in the count and
+$\vol(B_{21})$ in the integral of the fitting error, since
+clipped distances at more than one from the change are unaffected.
+This last estimate also counts sites within 21 of the ball,
+adding $O(R^{15})$ to the cost, or unfolds on a period torus.
+Thus for absolute constants $\kappa,C_1>0$,
+\begin{equation}\label{deletion}
+ L+\kappa\DD\le C_1\#(F\cap\Omega)+O(R^{15}).
+\end{equation}
+In \eqref{first} move $Cq_t\DD$ to the side with the sums, then
+use \eqref{deletion} multiplied by $Kq_t$, with
+$K=(C+1)/\kappa$. This proves \eqref{second} with
+$A_0=K C_1/16$.
+\end{proof}
+
+The use of \eqref{deletion} is separate from the spectral estimate.
+The same reasoning works if deletion of $F$ gives any other
+hypothesis with a fixed positive stability coefficient for $b_P$.
+For example one may use the window estimate in \cite{windows}
+when there are no failed windows on the residual packing.
+
+\section{Charging local errors to failed sites}
+
+We give a quantitative form of Theorem~\ref{test} with a positive
+part on the right. Constants other than $K,A_0$ in what follows
+may depend on $t$.
+\begin{theorem}\label{plus}
+For every $t\ge1$ there are $T_t<\infty$ and $h_t>0$ such that
+for every $P,F$ as in Theorem~\ref{estimate},
+\begin{align}
+ (1+K q_t)L+L^2/V+\tfrac12 q_t\DD
+   &\le16\sum_{p\in P\cap\Omega}
+       \big(S_{t,T_t}(p)+2A_0q_t\one_F(p)-h_t\big)_+
+              +O_t(R^{15}). \label{deficits}
+\end{align}
+Again there is no boundary term per period.
+\end{theorem}
+\begin{proof}
+Use the finite-patch estimate \cite[Corollary 5]{gauss} with
+$a=\pi/t$ and with the marked subset equal to $P$. For a fixed
+small $\lambda>0$, call $p$ a failure if there do not exist
+$4319$ distinct other sites whose displacement vectors $v_i$
+satisfy
+\[
+      4\le |v_i|^2<4+\lambda,\qquad
+           \dist(v_i\cdot v_j,\Z)<\lambda\qquad (i\ne j).
+\]
+With $\Bad$ the set of failures, $d(p)=\dist(p,\Bad)$ and
+$\dist(p,\emptyset)=\infty$, that estimate gives
+\begin{equation}\label{loss}
+             S_t(p)\le C_2 e^{-c_2 d(p)^2}.
+\end{equation}
+Also
+\begin{equation}\label{num}
+      \#(\Bad\cap\Omega)\le C_3\DD+O_t(R^{15}).
+\end{equation}
+Indeed sufficiently small $b_P(p)$ gives all 4320 neighbors with
+the required strict upper tolerances by matching to a reference.
+So at failures $b_P(p)$ has a fixed positive lower bound.
+This persists with half the bound on small disjoint balls by
+the uniform Lipschitz bound two. Integrate and discard the boundary
+layer, if any.
+
+Take $h=h_t$ small with $2h\le A_0q_t$. Take $T_t$ large enough
+so $S_t\le S_{t,T_t}+h$ uniformly, by separation and Gaussian
+decay. For $p\in F$,
+\[
+ S_t(p)+A_0q_t\le
+     \big(S_{t,T_t}(p)+2A_0q_t-h\big)_+ .
+\]
+For $p\notin F$ we have instead
+\[
+ S_t(p)\le (S_{t,T_t}(p)-h)_+
+                      +\min(2h,C_2e^{-c_2d(p)^2}).
+\]
+Choose $h$ so small that
+\[
+  \sup_{z,P}\sum_{p\in P}
+       \min(2h,C_2 e^{-c_2|p-z|^2})\le q_t/(32C_3).
+\]
+This is possible by uniformly summable tails followed by a fixed
+ball estimate. Charge each error to a nearest failure, with zero
+cost if there is none. For the total one may just sum over all
+failures, using \eqref{num} in the ball. Outside failures contribute
+$O_t(R^{15})$ by Gaussian decay across the boundary. The argument
+unfolds without error on a torus. Thus the extra term times sixteen
+sums to at most $\tfrac12 q_t\DD+O_t(R^{15})$.
+Apply \eqref{second}.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{test}]
+Use $A=2A_0$. Take $F$ to be the sites with
+$S_{t,T_t}(p)\le-Aq_t$. They meet every exceptional pair by
+\eqref{bad}. By \eqref{good} all the positive parts in
+\eqref{deficits} vanish. Divide by $V$ and take upper limits
+over balls. At periodic equality $b_P$ vanishes everywhere, which
+gives a reference by the local recognition in \cite[Section 5]{mod}.
+The infinite-sum assertion uses positivity of $g_t$.
+\end{proof}
+
+\section{An option using just one row sum}
+
+Let $H$ be a fixed nonnegative smooth function of squared distance
+supported in the union of $(4j+2,4j+4)$ for $1\le j\le m$,
+equal to one on the closures of the intervals in \eqref{bands}.
+We can take $T_t\ge\sqrt{4m+4}$ and $h_t\le A_0q_t$.
+An alternative sufficient hypothesis is
+\begin{equation}\label{one}
+    \sum_{y\in P:\ |y-p|\le T_t}
+       \big(g_t(y-p)+3A_0q_t H(|y-p|^2)\big)
+                                \le\Theta_t+h_t\qquad(p\in P).
+\end{equation}
+Indeed it implies \eqref{good}, and at either endpoint of an
+exceptional pair the extra term is at least $3A_0q_t$.
+The modified weight in \eqref{one} is strictly positive.
+For any fixed finite order, at sufficiently large $t$ it and
+its derivatives in squared distance through that order have
+strict alternating signs. On the fixed compact support of $H$,
+the $k$th Gaussian derivative in absolute value is bounded below
+by a positive constant times $t^{-8-k}$, whereas the correction
+and each fixed derivative are $O(t e^{-2\pi t})$.
+
+Both the small price and the small slack matter. No bound of
+the form \eqref{one} has been proved here for every finite packing.
+Letting $t$ grow and using an error estimate that merely tends to
+zero gives no such fixed-scale test.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{gauss} \emph{Inward contacts and Gaussian sums},
+\code{gauss.pdf}.
+\bibitem{mod} \emph{A modular Fourier bound in dimension 16},
+\code{followup/solo16/modular.pdf}.
+\bibitem{layers} \emph{Rigidity of $E_8$ layers in dimension sixteen},
+\code{followup/solo16/layers/layers.pdf}.
+\bibitem{windows} \emph{Local window estimates},
+\code{followup/general16/replace/windows/windows.pdf}.
+\end{thebibliography}
+\end{document}

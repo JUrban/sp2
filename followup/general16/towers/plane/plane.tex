@@ -1,0 +1,481 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two free coordinates for sixteen-dimensional checkerboard packings},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TWO FREE COORDINATES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\av}{\mathop{\rm av}}
+\newcommand{\disttwo}{\operatorname{dist}^2}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Two free coordinates for sixteen-dimensional\\[4pt]
+checkerboard packings}\\[7pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Let a packing in $\R^2\times\R^{14}$ carry eight complete checkerboards
+in each occupied fiber. Every checkerboard may be rotated and translated
+independently. The projected locations in the plane are arbitrary.
+We obtain the sharp upper density $\pi^8/(16\cdot8!)$ and show that the
+projected set must be a square grid at periodic equality.
+The main estimate controls a neighborhood of the deep holes of a
+maximal union of fourteen-dimensional checkerboards. Two sufficiently
+close neighbors of such a union can each be shifted onto its exact
+hole set at a linear cost. There an even-distance constraint gives the
+triangle estimate needed for a planar area argument.
+\end{abstract}
+
+\section{Setup}
+
+In this paper minimum squared separation is \emph{eight}.
+Use $D_d=\{p\in\Z^d:\sum_i p_i\in2\Z\}$. A \emph{bundle} in $\R^{14}$
+is a packing union
+\begin{equation}\label{bundle}
+       A=\bigcup_{i=1}^{8} A_i,\qquad
+       A_i=b_i+2U_iD_{14},\qquad U_i\in O(14),
+\end{equation}
+where the union is disjoint. Both $b_i$ and $U_i$ may vary.
+Thus a bundle has number density $8/2^{15}=2^{-12}$.
+We first recall, with proof, why eight is the maximum possible size.
+
+\begin{theorem}\label{main}
+Let $\Y\subset\R^2$ be any set and use a bundle $A_y$ above each
+$y\in\Y$. If
+\[
+           \bigcup_{y\in\Y}\{y\}\times A_y
+\]
+is a packing of minimum separation $\sqrt8$, then $\Y$ has upper
+number density at most one. The upper volume fraction of the full
+packing is at most $\pi^8/(16\cdot8!)$. Both bounds are attained.
+If $\Y$ is periodic under a full-rank planar lattice, equality forces
+$\Y$ to be a unit square grid up to isometry.
+\end{theorem}
+
+Each occupied planar location is required to carry a full bundle.
+The argument below uses this assumption to force a uniform balance
+of coordinate axes and a common parity. It makes no regularity or
+periodicity assumption on the dependence of the fibers on their locations.
+
+\section{Geometry of one bundle}
+\subsection*{A coordinate loss}
+For a target $x$ use coordinates $U_i^T(x-b_i)$ in frame $i$. Let
+$t_j\in[0,1]$ be the distances of these entries to $2\Z$. For this
+frame set
+\[
+ Q=\sum_j t_j^2,\quad w=1-\max_j t_j,\quad a_j=\min(t_j,1-t_j),
+\]
+\[
+ G_i=b_i+U_i\Z^{14},\quad e_i=\dist(x,G_i)=\left(\sum_j a_j^2\right)^{1/2}.
+\]
+Write $D_i=\dist(x,A_i)^2$. Rounding to the nearest vector with even
+coordinates, then changing a largest residual by the other choice of
+even integer if needed, gives $D_i\le Q+4w$.
+
+\begin{lemma}\label{error}
+If $D_i\ge27/4$, then
+\begin{equation}\label{err}
+                    \sum_j t_j-D_i\ge e_i/2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0\le t\le1-w$ the quantity $t(1-w-t)$ is at least
+$(\min(t,1-t)-w)_+/2$, by considering $t\le1/2$ and $t\ge1/2$
+separately. Therefore
+\begin{align*}
+ (1-w)(\sum_jt_j-D_i)
+ &\ge\sum_j t_j(1-w-t_j)+w(D_i-4)\\
+ &\ge\tfrac12\sum_j(a_j-w)_++\tfrac{11}4w\ge e_i/2 .
+\end{align*}
+In the last step use $e_i\le\sqrt{14}\,w+\sum_j(a_j-w)_+$.
+The hypothesis implies $w<1$.
+\end{proof}
+
+\subsection*{Maximality and common coordinates}
+\begin{lemma}\label{balanced}
+At most eight disjoint copies can be packed in one fiber. For eight,
+the following hold.
+\begin{enumerate}
+\item Every $G_i$ contains the entire bundle. In frame $i$ the
+points of $A_j$ for $j\ne i$ have exactly eight odd coordinates.
+\item Each $2U_i^TU_j$ is integral.
+\item For every unoriented coordinate axis occurring in the frames,
+choose a unit vector $\nu$ on it. The offsets $\langle\nu,b_i\rangle$
+of the frames using this axis fall equally into two classes differing
+by one modulo two. In particular at every target $x$,
+\begin{equation}\label{mean}
+                   \frac18\sum_i\sum_j t_{ij}=7,
+\end{equation}
+where the first index specifies the frame.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use first the elementary estimate
+\begin{equation}\label{cosine}
+ D_i\ge8\quad\Longrightarrow\quad
+     z_i(x):=\sum_j\cos(\pi (U_i^T(x-b_i))_j)\le-2 ,
+\end{equation}
+with equality only at integral coordinates, eight of them odd.
+Indeed, writing $m=\max t_j$ gives $Q\ge4+4m$.
+By concavity on $[0,1]$, $\sin(\pi t/4)\ge t/\sqrt2$, hence
+$\cos(\pi t/2)\le1-t^2$ strictly in the interior. Consequently
+\[
+ \sum_j\sin^2(\pi t_j/2)\ge Q+\sum_j t_j^2(1-t_j^2)
+      \ge Q+(1-m^2)Q\ge Q+4(1-m)\ge8 .
+\]
+This proves \eqref{cosine} and the equality condition.
+
+For any $p$ copies, average $z_i$ over $A_j$ for each ordered pair.
+The average on a lattice is the limit over integer cubes in lattice
+coordinates. A character averages to zero unless its frequency
+belongs to the dual, in which case it is constant on the translate.
+The vectors of length $1/2$ in $(2U_iD_{14})^*$ are exactly the signed
+coordinate axes divided by two, since
+$D_{14}^*=\Z^{14}\cup(\Z+1/2)^{14}$. If $S_i$ is this shell, the
+average is
+\[
+             \tfrac12\sum_{\nu\in S_i\cap S_j}
+                   e^{2\pi i\langle \nu,b_j-b_i\rangle}.
+\]
+Summing over pairs gives a sum of squares bounded above by
+$14p-2p(p-1)$. Thus $p\le8$. At equality \eqref{cosine} is tight
+everywhere on every other copy. In fact the nonnegative trigonometric
+polynomial $-2-z_i$ on that lattice translate has mean zero, so all
+its coefficients after collecting coincident characters vanish by
+averaging against the conjugate characters. This proves part 1.
+
+Now $2U_i^TU_jD_{14}\subset\Z^{14}$. Each row of $2U_i^TU_j$ lies in
+$D_{14}^*$ and has squared norm four. It cannot have fourteen half-odd
+entries, since fourteen odd squares sum to two modulo four. This
+proves part 2. At equality each square in the frequency sum is zero.
+Along any common axis the offsets already agree modulo one by part 1,
+so the two signs modulo two occur equally often. The two corresponding
+residuals are $t,1-t$, giving \eqref{mean}.
+\end{proof}
+
+\begin{cor}\label{holes}
+Every $x$ satisfies $\dist(x,A)^2\le7$. Equality holds precisely
+when in each frame $x$ has integral coordinates, seven odd.
+\end{cor}
+\begin{proof}
+If all $D_i\ge7$, Lemma~\ref{error} and \eqref{mean} force all $e_i=0$
+and $D_i=\sum_j t_{ij}=7$. Conversely seven odd coordinates allow
+the required parity on the rounded site by the free choice of a
+nearest even integer in at least one such coordinate.
+\end{proof}
+Call this equality set $\HH(A)$. We do not assume that it is nonempty.
+\section{Parity at a grid point}
+
+Call a target $p$ compatible with $A$ if its coordinates in every
+frame of $A$ lie in $\tfrac12\Z$ and the squared distances from $p$
+to all sites of $A$ are integers of a single parity. The two
+applications will be to points of $G_i$ and to targets coming from
+another bundle put on a common grid. In particular every point of
+$G_i$ is compatible by Lemma~\ref{balanced}. In frame $i$ all
+sites have even coordinate sum, so the parity in this case is the
+coordinate sum of $p$ in that frame modulo two.
+
+For a compatible point $p$ write $h_i$ for the number of half-odd
+coordinates and $k_i$ for the number of odd integral coordinates in
+frame $i$. Then $4\mid h_i$ by integrality of squared distances.
+The squared distance to $b_i+2U_i\Z^{14}$ is
+\[
+ q_i=k_i+h_i/4,\qquad
+ \frac18\sum_i q_i=7-\frac1{32}\sum_i h_i ,
+\]
+where the second assertion follows from \eqref{mean}. If $k_i>0$ the
+squared distance $D_i(p)$ to $A_i$ is $q_i$, since signs on the
+odd coordinates can absorb parity. If $k_i=0$ it is either $q_i$
+or $q_i+2$ when $h_i>0$, and either zero or four when $h_i=0$.
+
+\begin{lemma}\label{even}
+For a compatible point of even parity either some site is at squared
+distance at most four, or $p$ is in the convex hull of sites of $A$
+at squared distance six. In the latter case for every $v\in\R^{14}$
+\[
+                       \dist(p+v,A)^2\le6+|v|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Assume all distances squared are at least six. Then every $k_i>0$.
+If some $h_i=0$ and $q_i=6$, average the nearest vectors pointing
+from $p$ to $A_i$. In the six odd coordinates all sign choices of
+one parity occur. Each sign is balanced, so the mean is zero.
+
+Otherwise, for each index with $h_i=0$ we have $q_i\ge8$, and for
+each $h_i>0$ we have $q_i\ge6$ and $h_i/4\ge1$. But the average
+of $q_i+h_i/4$ is seven. Thus all $h_i=4$ and $q_i=6$, giving
+$k_i=5$. In each frame average the nearest vectors over the allowed
+signs in the five odd coordinates. The remaining contributions
+are along the four half-odd axes, each with magnitude $1/2$. These
+cancel on averaging over the frames, since along every shared axis
+the two offset classes of Lemma~\ref{balanced} give opposite signed
+residuals. This proves the convex hull assertion. Averaging the
+squared distances from $p+v$ with the same weights proves the last
+bound.
+\end{proof}
+
+\section{Stability near the deepest holes}
+\begin{theorem}\label{local}
+If $0\le a\le1/4$ and $\dist(x,A)^2\ge7-a$, there is a $p\in\HH(A)$
+with $|x-p|\le a$. For $a>0$ the last inequality is strict.
+\end{theorem}
+\begin{proof}
+By \eqref{mean} and Lemma~\ref{error} we have
+$\tfrac18\sum_i e_i\le2a$. Choose a nearest point $p$ to $x$ in
+$\bigcup_i G_i$, and put $e=|x-p|\le2a\le1/2$.
+This point is compatible. If its parity is even, Lemma~\ref{even}
+gives
+\[
+             \dist(x,A)^2\le\max\{(2+e)^2,6+e^2\}<27/4 ,
+\]
+a contradiction.
+
+Suppose then that the parity is odd and $p\notin\HH(A)$.
+By Corollary~\ref{holes} we have a site at squared distance at most
+five. A squared distance at most three is impossible since
+$(\sqrt3+1/2)^2<27/4$. Choose an index $i$ with $D_i(p)=5$.
+If $k_i>0$, then $k_i=5-h_i/4\ge2$ and we may average the nearest
+vectors over the allowed signs in those $k_i$ positions.
+The resulting vector has length $\sqrt{h_i}/2$. If $k_i=0$, then
+$h_i=12$, with a parity correction of cost two. Average uniformly
+over the twelve possible coordinates to correct. The magnitude
+on each of them decreases from $1/2$ to $1/2-2/12$, so the length
+is again at most $\sqrt{h_i}/2$. Consequently
+\begin{equation}\label{five}
+               \dist(x,A)^2\le5+e^2+e\sqrt{h_i}.
+\end{equation}
+For $h_i\le8$ this is less than $27/4$. For $h_i=12$,
+$e_i\ge\dist(p,G_i)-e=\sqrt3-e$. Hence
+$6e+\sqrt3\le\sum_j e_j\le4$ and $e<2/5$.
+Again \eqref{five} is strictly below $27/4$. We have shown
+$p\in\HH(A)$.
+
+Finally, in each frame take the projection of $x-p$ onto the seven
+odd axes of $p$. Their mean squared projected length is $e^2/2$
+by the balance in Lemma~\ref{balanced}. Pick a frame attaining at least
+this mean and denote the absolute projected coordinates by $z_j$.
+For the nearest sites at $p$ we can choose signs to make the scalar
+product with $x-p$ at least $\sum z_j-2\min z_j$, which is at least
+$(\sum z_j^2)^{1/2}$. Indeed subtract the minimum from each entry
+and apply the triangle inequality, using $7-2\ge\sqrt7$.
+This gives
+\[
+              7-a\le\dist(x,A)^2\le7+e^2-\sqrt2\,e .
+\]
+Since $\sqrt2\,e-e^2$ increases on $[0,1/2]$ and already exceeds
+$1/4$ at $e=1/4$, we have $e<1/4$. The same inequality then gives
+$e<a$ unless both vanish.
+\end{proof}
+\begin{cor}\label{snap}
+Suppose every site of another bundle $B$ has squared distance
+at least $7-a$ from $A$, for $0\le a\le1/4$.
+There exists a single vector $u$, $|u|\le a$, $|u|<1/4$, with
+$B-u\subset\HH(A)$. In any fixed frame of $A$ the sites of $B-u$
+are odd-sum integer vectors, and twice each frame matrix of $B$
+relative to this frame is integral.
+\end{cor}
+\begin{proof}
+Work in the fixed frame of $A$. By Theorem~\ref{local}, every site
+of $B$ is at distance strictly below $1/4$ from a point of $\HH(A)$,
+which has integral coordinates and odd sum. A constituent lattice of
+$B$ therefore has trivial image modulo one on each coordinate.
+Indeed a coset of its image lies within the interval $(-1/4,1/4)$
+modulo one. On any nontrivial cyclic subgroup the mean of the
+coordinate character is zero, whereas on this coset the real part
+is bounded away from zero by the uniform bound
+$\sqrt2 e-e^2\le1/4$ in the proof of Theorem~\ref{local}.
+Thus in any constituent frame $U$ of $B$ we have $2UD_{14}\subset\Z^{14}$.
+The row argument of Lemma~\ref{balanced} gives $2U$ integral.
+
+By Lemma~\ref{balanced} applied within $B$, all its site differences
+belong to $U\Z^{14}$ for any such $U$. These differences are therefore
+half-integral. The correction vectors chosen site by site by
+Theorem~\ref{local} differ by half-integral vectors of length strictly
+below $1/2$. Thus they coincide.
+\end{proof}
+
+\section{Three projected points}
+For distinct projected locations $y_i$ set
+\[
+  s_{ij}=\min(2,|y_i-y_j|^2).
+\]
+Since every bundle has squared covering radius at most seven, we have
+$s_{ij}\in[1,2]$. With these as squared side lengths on three vertices
+there exists a nondegenerate nonobtuse reference triangle. It need
+not have the angles of the actual triangle.
+\begin{lemma}\label{short}
+Suppose two incident reference squares are $1+a,1+b$ with
+$0\le a,b\le1/4$ and $a+b\le1/3$. Then the third is at least
+$2-(a+b)^2$.
+\end{lemma}
+\begin{proof}
+Call the bundles $A,B,C$ with $A$ at the common endpoint. Separation
+and Corollary~\ref{snap} allow translations by $-u,-v$ with
+$|u|\le a$ and $|v|\le b$ putting $B,C$ into $\HH(A)$.
+Choose the coordinates of one frame of $A$. All corrected sites are
+odd-sum integral and all corrected frame matrices are half-integral.
+Thus each $p\in B-u$ is compatible with $C-v$ and has even parity
+relative to it. In fact site differences are even-sum integral and
+in any frame of $C-v$ their coordinates are half-integral.
+Lemma~\ref{even} now gives
+\[
+              \dist(p+u,C)^2\le
+                  \max\{(2+a+b)^2,6+(a+b)^2\}=6+(a+b)^2,
+\]
+where the displayed equality uses $a+b\le1/3$. The third squared
+planar separation is consequently at least $2-(a+b)^2$.
+\end{proof}
+
+\begin{lemma}\label{area}
+Each reference triangle has area at least $1/2$, with equality
+only for the squared lengths $1,1,2$.
+\end{lemma}
+\begin{proof}
+Order the squares as $1+a\le1+b\le1+c$, with $a,b,c\in[0,1]$.
+Sixteen times the area squared is
+\begin{equation}\label{heron}
+ H=3+2(a+b+c)+(a+b+c)^2-2(a^2+b^2+c^2).
+\end{equation}
+This is increasing in each variable on the box, strictly in $c$
+up to the endpoint. At $c=b$ it is $3+2a+4b+4ab-a^2$.
+If $b>1/4$ this is strictly greater than four. Also, for fixed
+$x=a+b\ge1/3$ this expression is concave in $a\in[0,x/2]$, with
+endpoint values $3+4x$ and $3+3x+3x^2/4$, both greater than four.
+In the remaining case use Lemma~\ref{short}. Since
+\[
+             H=4-(1-c)^2+2(1+c)x-(a-b)^2
+                  \ge4-x^4+2x-x^2 ,
+\]
+it is greater than four for $0<x\le1/3$. When $x=0$ we have $c=1$.
+\end{proof}
+
+\section{The planar area argument}
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose the planar set is periodic. Only the planar locations
+must repeat. We use the reference triangle argument with paired
+Delaunay cotangents from \href{https://huggingface.co/datasets/PureOne/Cohn-Rajagopal-Density-Conjecture/blob/main/paper/main.tex}{\emph{The Cohn--Rajagopal Planar Density Conjecture}},
+version 2.1.0, also used in the planar extension result of this project.
+We include the calculation.
+
+Take a periodic Delaunay triangulation, choosing diagonals periodically
+if some cells have more than three vertices. A sufficiently large
+period torus has area $V$, say, with $N$ vertices and $2N$ faces by
+Euler's formula. For a face of area $K$ with edge vectors $e$
+and opposite angles $\theta_e$, we have
+\[
+             \sum_e(\cot\theta_e)\,ee^T=2K I.
+\]
+For example, set the three vertices at $(0,0),(b,0),(u,v)$ with
+$b,v>0$. The cotangents in vertex order are $u/v,(b-u)/v$ and
+$(v^2+u^2-bu)/(bv)$, giving the identity. Let $M$ be the linear
+part of the affine map taking these vertices to their reference
+triangle. Denote the reference squares by $s_e$ and its area by $K'$.
+Then
+\[
+ \sum_e s_e\cot\theta_e
+     =2K\operatorname{tr}(M^TM)
+     \ge4K|\det M|=4K'\ge2 .
+\]
+On each edge the two opposite angles have sum at most $\pi$ by
+the Delaunay condition, so their cotangents have nonnegative sum.
+Thus replacing $s_e$ by $|e|^2$ cannot decrease the global sum.
+It then equals $4V$ by the trace identity, giving $V\ge N$.
+
+At equality each face maps by a similarity to its reference triangle,
+which has squared sides $1,1,2$ by Lemma~\ref{area}. The scale
+is common to all faces since it agrees across each shared edge.
+The area equality forces scale one. Across each hypotenuse the two
+faces therefore form a unit square. These squares tile edge to edge,
+forcing a square grid by continuation across unit edges.
+
+For the general case take any square of side $R$, keep its projected
+points and bundles, and repeat with period $R+\sqrt8$ in each
+planar direction. Images in different copies are separated by the
+planar gaps alone. The bound just proved gives at most $(R+\sqrt8)^2$
+points in the original square. Covering a large disk of radius $L$
+with squares of side $\sqrt L$ gives at most its area plus $O(L^{3/2})$
+points uniformly in the center. In a horizontal ball of radius $r$
+each bundle has count $2^{-12}\vol(B_r^{14})+O((1+r)^{13})$ by
+bounded fundamental cell diameter. For a sixteen-dimensional ball of
+radius $L$ these errors sum to $O((1+L)^{15})$. Integrating the planar
+disk counts over superlevel sets of the section volumes therefore
+gives upper number density at most $2^{-12}$. Multiplication by the
+volume $2^8\pi^8/8!$ of one ball gives the desired bound.
+For periodic planar data this argument gives the exact density as
+$2^{-12}N/V$ by the uniform planar counts.
+\end{proof}
+
+\subsection*{Attainment}
+Take in sixteen coordinates the $32$ binary words given by evaluating
+the affine functions on $\F_2^4$. Form the union of $2D_{16}$ translated
+by each word. Different words differ in eight or sixteen positions,
+so separation is at least $\sqrt8$. Project to any two coordinates.
+All four assignments on these positions occur equally often, since
+the two evaluation conditions are independent. At any planar integer
+pair the eight words of matching parity give eight translates of
+$2D_{14}$, with the necessary even-sum condition absorbed in the
+choice of translate. Thus the planar set is $\Z^2$ and the density
+is the claimed one.
+
+\medskip\noindent\textbf{Remaining hypothesis.}
+The local bound on near holes applies to individual additional sites.
+The use of a common correcting shift for a neighboring bundle and the
+last number-density conversion use the full fiber structure.
+Neither step supplies this structure in arbitrary packings.
+\end{document}

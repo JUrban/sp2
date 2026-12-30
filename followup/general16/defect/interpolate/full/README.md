@@ -2,6 +2,7 @@
 
 **[Eight-page proof](mixed.pdf)** · [Source](mixed.tex) · [Gaussian generating functions](../pole.pdf) · [Plan](plan.md) · [Residues](continue.md)
 
+**[Extension to every positive dimension divisible by four and to angular modes](even/README.md)**
 ## Result
 
 Let $f$ be a radial Schwartz function on $\mathbb R^{16}$. The following three lists give a complete set of independent data.

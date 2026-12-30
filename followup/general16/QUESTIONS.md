@@ -2,9 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 20:47 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 21:54 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
+
+**Can angular improvements survive the radial range?** [Mean degree below 512.997](mean280/marked/README.md) through exact contact is now proved. Through 4.002 we are below 516.997. Both are below the 517.4 transfer target for a different statistic. [Even the induced subgraph version](mean280/marked/density/README.md) has negligible effect on density after reoptimization. Look for an estimate allowing a wide radial taper. In parallel, test whether an immediate gap above contact forces the conjectured sharp value on the common sphere.
 
 **What can force the upper half of the mean test?** [The two-sided bounds](response/README.md) force more than 97.52% of the Barnes–Wall weighted triangle count from density alone. The weighted mean of common neighbors must exceed 275.191. Proving an upper bound of 280 would give a density ratio below 1.011949 with no restrictions on long distances. The extra sign rule in [the motion theorem](angular/soft/incidence/score/link/README.md) closes that last gap only conditionally. Keep the two missing steps distinct. A first improvement to the bulk bound would follow already at 517.4.
 

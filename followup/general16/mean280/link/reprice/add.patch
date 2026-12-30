@@ -1,0 +1,29 @@
+--- a/weightcap.py
++++ b/weightcap.py
+@@ -2,6 +2,7 @@
+ 
+ from general import *
+ import weightkink as tripeak
++import addon
+ from check_mid import HERE, Q, dyad, number, polynomial, approx, gegen
+ from flint import fmpq_mat
+ from numpy.polynomial import chebyshev as che
+@@ -196,6 +197,9 @@
+         ft=self.func(Y); nu=cp.Variable(ft.shape[1],nonneg=True); self.nu=nu
+         sc = np.maximum(1, np.max(abs(R), axis=1)) ** -0.5
+         single = self.gamma*expr.row(self.T,Y) + V @ self.aux + D @ self.G + R @ self.z - ft @ nu
++        Z=addon.single(self.T,Y)
++        self.pi=cp.Variable(Z.shape[1],nonneg=True)
++        single += Z@self.pi
+         for cap in self.caps:
+             single += cap.single(Y) @ vec(cap.C)
+             cons.append(cap.mat >> eig * np.eye(cap.mat.shape[0]))
+@@ -207,7 +211,7 @@
+                 if i
+                 else 0.0
+             )
+-            cons.append(self.block(x, i) * 100 <= -float(os.getenv("TE", "2e-5")) - guard)
++            cons.append((self.block(x, i) - (0 if i else addon.tri(self.T,x)@self.pi)) * 100 <= -float(os.getenv("TE", "2e-5")) - guard)
+         prob = cp.Problem(cp.Minimize(cp.sum(self.z)+ self.price @ nu/N + self.G0 / (2 * N)), cons)
+         sol = prob.solve(
+             solver="CVXOPT",

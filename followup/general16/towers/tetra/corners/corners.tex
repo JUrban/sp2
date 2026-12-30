@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Determining all contact directions from 1920 or more signed blocks},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}DETERMINING DIRECTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\{0,1\}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\half}{\tfrac12}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Determining the other contact directions}\\[4pt]
+{\large\sffamily A small polytope test for incomplete signed blocks}\\[10pt]
+\end{center}
+\noindent
+Use unit balls in $\R^{16}$ with a center at zero. Other centers at distance two will be called contacts. All hypotheses below are at this one center unless otherwise indicated. A Steiner quadruple system $\BB$ on the sixteen coordinates consists of four-element sets covering each triple once. It has 140 blocks. Write $V(B)$ for the sixteen vectors with entries $\pm1$ on $B$ and zero elsewhere. The three types of interest are
+\begin{equation}\label{list}
+     \pm 2e_j,\qquad
+     \bigcup_{B\in\BB} V(B),\qquad
+     \{\pm1/2\}^{16}.
+\end{equation}
+
+\begin{theorem}\label{main}
+Suppose every vector of $V(B)$ occurs as a contact for all $B\in\BB$ outside a family $\FF$ of omitted blocks. Allow either of the following conditions.
+\begin{enumerate}
+\item Each pair of coordinates belongs to at most one member of $\FF$.
+\item At most three blocks are omitted, with arbitrary intersections.
+\end{enumerate}
+Then every contact belongs to \eqref{list}, without any hypothesis on the other contacts. There are at most $4320$ contacts in total. At $4319$ or more, the star is complete or missing exactly one vector of a complete star, and no contact can be added except the missing one.
+\end{theorem}
+
+The first alternative permits twenty omitted blocks and thus as few as $1920$ prescribed vectors. No axis contacts need to be prescribed. The second alternative has a sharp deletion threshold for determining directions. Even the loss of just four \emph{individual signings} on four different blocks can allow a vector outside the list. We give both examples in Section~\ref{examples}.
+
+\begin{cor}\label{projection}
+If at least $2271$ contacts have integer projections on thirteen common orthogonal unit directions, then after a single change of frame all contacts belong to \eqref{list} for one system $\BB$. In particular the upper bound $4320$ and the completion result hold without any projection condition on the other contacts.
+\end{cor}
+\begin{proof}
+Apply the one-array theorem of \cite[Theorem 2]{tetra} to the selected contacts alone. Their number is $2271$ or $2272$ and in the recovered frame they include all signings of all but at most one block. Theorem~\ref{main} applies.
+\end{proof}
+
+\section{An explicit error allowance}
+
+\begin{theorem}\label{near}
+Fix $\tau,\eps\ge0$ with
+\[
+             \sigma=\tau+18\eps\le 3/50.
+\]
+Let $P$ be any set of pairwise distances at least two with the origin included. For every $B\in\BB\setminus\FF$ in Theorem~\ref{main} and every $a\in V(B)$ suppose there is a site of $P$ within $\eps$ of $a$. Then all nonzero sites of $P$ of squared norm at most $4+\tau$ can be assigned injectively to vectors of \eqref{list} within distance $11\sigma/6$. Their assigned vectors form a star of minimum separation two. In particular there are at most $4320$ such sites.
+\end{theorem}
+
+For example, one can take $\eps=1/400$ and $\tau=3/200$. In this case even the prescribed sites moved outwards by the full allowance lie in the count. With exact prescribed sites one can take $\tau=3/50$. We do not assume any grid or regularity of sites farther out.
+
+\subsection{The four-coordinate inequalities}
+
+Call a block outside $\FF$ retained. Consider a vector of nonnegative entries $z$ with
+\begin{equation}\label{constraints}
+                     \sum_{i\in B}z_i\le2
+                     \quad(B\text{ retained}).
+\end{equation}
+Sort its entries $z_1\ge\dots\ge z_{16}$, permuting the system also. Denote the inequality $z_a+z_b+z_c+z_d\le2$ by $[a,b,c,d]$. A retained block with ordered indices bounded above coordinate by coordinate by these four indices proves the inequality.
+
+\begin{lemma}\label{poly}
+In every case $[4,6,8,9]$ holds. In addition at least one of the following three rows of inequalities holds.
+\begin{equation}\label{cases}
+\begin{array}{cl}
+\toprule
+ 1 &[1,2,5,16],\quad [1,2,7,14],\quad [1,2,8,13]\\
+ 2 &[1,4,5,16],\quad [1,2,7,16],\quad [1,2,11,12],\quad [1,5,6,15]\\
+ 3 &[1,2,10,15],\quad [1,3,5,16],\quad [1,3,7,14],\quad [1,3,8,13]\\
+\bottomrule
+\end{array}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the first nine positions there are at least seven blocks, by inclusion and exclusion on the other seven, since
+\[
+             140-7\cdot35+\binom72\,7-\binom73=7 .
+\]
+Here each index lies on 35 blocks and each pair on seven by counting triples. The term for the intersection of four of the seven sets, counting blocks within the other seven, would only increase the result. Among the first nine there are at most four omitted blocks under the first hypothesis, since each of the nine positions belongs to at most $\lfloor8/3\rfloor=2$ such blocks there. The second hypothesis is even stronger for this count. Thus at least three blocks remain in the nine positions. At most one uses just positions $5,\ldots,9$, since two would share a triple. At most one has second index at least seven, since it must contain $7,8,9$. This proves $[4,6,8,9]$.
+
+Through any fixed pair $i,j$, the other fourteen positions are partitioned into seven pairs by the blocks. If at most $m$ of these blocks are omitted, retain $7-m$ pairs. List their positions by increasing index. For $1\le k\le7-m$, one of the first $k$ positions is paired within the first $2(7-m)+1-k$, by counting partners. In the full ordered list of fourteen excluding $i,j$ these two indices are bounded by ranks $2m+k$ and $15-k$, respectively.
+
+Let $m$ be the number of omitted blocks through $1,2$. When $m\le1$, use the partner rule with allowance one and $k=1,3,4$ to get row 1. In the other two cases only the second hypothesis is possible.
+
+When $m=2$, apply the rule with $k=1,5$ to $1,2$. At least one of $j=3,4,5$ lies in at most one omission with 1. Indeed any two omissions through 1 have at most one further index in common and there are at most three pairs of omissions. Thus at most three further indices occur twice or more, one of them being 2. Apply the rule to $1,j$ with allowance one and $k=2$ to obtain $[1,5,6,15]$. Finally the six triples consisting of 1 and two of $2,3,4,5$ cannot all be lost. At most one omitted block is inside the first five, accounting for at most three of these triples. Each other omitted block accounts for at most one. This proves $[1,4,5,16]$ and finishes row 2.
+
+When $m=3$, apply the rule to $1,2$ with $k=2$. All omissions contain $1,2$, so at most one contains $1,3$. Use the rule there with allowance one and $k=1,3,4$ to obtain the rest of row 3.
+\end{proof}
+
+\subsection{A finite calculation with a margin}
+
+Let $P_j$ be the polytope defined by the ordering, nonnegativity, $[4,6,8,9]$ and row $j$ of \eqref{cases}. It is bounded since at least one inequality includes $z_1$. Put
+\[
+  \mathcal E=\left\{
+     (2,0^{15}),\quad (1^4,0^{12}),\quad
+     \big((1/2)^{16}\big)\right\},
+\]
+where exponents on entries denote repetition.
+
+\begin{lemma}\label{vertex}
+On each $P_j$ the squared norm is at most four and equals four just on $\mathcal E$. The other vertices have squared norm at most $63/16$. For each $e\in\mathcal E$ and $z\in P_j$,
+\begin{equation}\label{slope}
+                     4-e\cdot z\ge \half |z-e|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The following are exact enumerations, with the last column the minimum of $(4-e\cdot v)^2/|v-e|^2$ over all three choices of $e$ and vertices $v\ne e$.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+row & systems & vertices & largest other squared norm & minimum\\
+\midrule
+1 &4844 &64  &$63/16$ &$1/4$\\
+2 &20348&239 &$35/9$  &$1/4$\\
+3 &20348&108 &$63/16$ &$1/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the table, put $y_i=z_i-z_{i+1}$ with $z_{17}=0$. Then $y\ge0$ and the four or five rows become $My\le2\mathbf1$, where $M_{ri}$ counts the entries of the bracket $r$ at most $i$. Start with the zero vertex. For each $1\le k\le\#\mathrm{rows}$ take each $k$-subset of columns and each $k$-subset of rows. Solve the corresponding system at equality if nonsingular, setting other variables to zero. Discard negative or infeasible solutions. This lists all vertices, since on the positive coordinates of a vertex the tight rows must have full column rank. In the script zero entries on the selected coordinates are discarded as well to avoid duplicates from larger systems.
+
+The supplied \code{vertices.py} does this by integer determinants. An independent check \code{slice.py} starts with the ordered simplex $z_1\le2$, clips by the bracket inequalities and keeps the intersections on crossing edges. Both give exactly the three stated vertices at squared norm four and the table bounds. Strict convexity gives the equality assertion, and concavity of $4-e\cdot z-|z-e|/2$ gives \eqref{slope} from the vertices.
+\end{proof}
+\subsection{Rounding the near contacts}
+
+\begin{proof}[Proof of Theorem~\ref{near}]
+A site already within $\eps$ of a prescribed vector is assigned to it, and these sites are distinct by the separation of the prescribed vectors. For any other site $w$ in the count put $R=|w|$. If $a$ is prescribed, take its site $p$ within $\eps$ of $a$. By separation,
+\[
+   2w\cdot a
+      \le R^2+|p|^2-4+2R\eps
+      \le R^2+9\eps ,
+\]
+using $R\le\sqrt{4.06}$ and $\eps\le1/300$. Put $u=4w/(R^2+9\eps)$. Its absolute coordinates satisfy \eqref{constraints} by taking all the signings on every retained block. Thus their sorted vector $z$ belongs to one of the polytopes. Write $\Delta=4-|z|^2$. We have
+\begin{align*}
+        0\le\Delta
+          &=4-\frac{16R^2}{(R^2+9\eps)^2}
+             \le R^2-4+18\eps\le\sigma,\\
+        |w-u|&=\frac{R(R^2-4+9\eps)}{R^2+9\eps}
+                       \le\sigma/2 .
+\end{align*}
+For the first inequality from above use $(1+x)^{-2}\ge1-2x$ and $R\ge2$.
+
+Express $z=\sum_v\lambda_v v$ as a convex combination of vertices. Then
+\[
+            \Delta=\sum_v\lambda_v\big(4-|v|^2+|z-v|^2\big).
+\]
+Since $\Delta<1/16$, Lemma~\ref{vertex} shows that some $e\in\mathcal E$ has $d=|z-e|\le\sqrt\Delta<1/4$. Now
+\[
+           \Delta=2(4-e\cdot z)-d^2\ge d(1-d)
+                      \quad\Longrightarrow\quad d\le4\Delta/3.
+\]
+Undo the sorting and the changes of signs. Thus $w$ lies within $11\sigma/6\le.11$ of an axis vector, a signed four-set or a vector of halves.
+
+The assigned positions have mutual distances at least $2-.22>\sqrt3$. All their squared distances are integers. Indeed the integral vectors have even coordinate sum, and between two vectors of halves the squared distance is just the number of differing signs. We therefore have an injection to a star. In particular every required signing is present in the rounded list if its chosen site is counted. If some chosen sites were outside the specified radius, include their prescribed vectors temporarily. The same separation argument holds, since the error for each is at most $\eps$.
+
+A signed four-set outside $\BB$ cannot occur. Each of its triples covered by a retained block would give product three with a signing of that block. Thus all four triples must belong to omitted blocks. No block other than this four-set itself can cover two of its triples. This would require four omissions, two sharing a pair, impossible under either hypothesis. Thus the claimed list \eqref{list} suffices.
+
+There are at most $32+16\cdot140=2272$ integral positions. The sign code on the halves has Hamming distance at least four, hence size at most $2^{15}/16=2048$ by puncturing and taking disjoint radius-one balls. This proves Theorem~\ref{near}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $\eps=\tau=0$. If there are $4319$ or more contacts the resulting integer and half-odd projections meet the hypotheses of \cite[Theorem 1]{tetra}. That result gives the extension, integral products and uniqueness, including against unrestricted extra vectors.
+\end{proof}
+
+\section{Examples and the deletion threshold}\label{examples}
+
+Label the sixteen coordinates by $\F_2^4$ and let $\BB$ be the four-sets summing to zero. A triple has a unique completion. Identifying the space with $\F_4^2$, its twenty affine lines of size four are blocks, as each line is an affine two-flat over $\F_2$. Every pair belongs to just one line. Thus the first case permits omitting these twenty blocks, leaving $16(140-20)=1920$ prescribed vectors. The bound is attainable since adding all the missing integral directions and the sign vectors of halves from an extended perfect code gives a star of size $4320$.
+
+For the other direction, split $\F_2^4$ into a hyperplane and its other coset, each of size eight. Take $z$ equal to one at two chosen positions in the hyperplane, zero elsewhere in the hyperplane and $1/2$ throughout its other coset. Then $|z|^2=4$, and $z$ is outside \eqref{list}. Every block meets the other coset in an even number of points. Only the blocks through both chosen positions and two points of the other coset can have coordinate sum above two. There are exactly four of them, by pairing the eight points using the sum of the chosen positions. On each, just the all-positive signing has product above two with $z$. Consequently $z$ can be inserted after deleting exactly those four individual contacts, even in the presence of all $32$ axes. This example concerns determination of directions. It does not give a star larger than $4320$.
+
+\section{A subset condition involving only part of each star}
+
+The following uses the companion density theorem \cite{missing}. For the contact bounds in Sections 1 and 2, no such density result is needed.
+
+\begin{cor}\label{density}
+There exists $\delta>0$ with the following property. Let $X$ be a nonempty subset of the centers of an arbitrary unit-ball packing in dimension sixteen. Suppose that at each site of $X$ there are $4319$ other sites in $X$ with squared distance at most $4+\delta$. For at least $2271$ of those differences, assume their tuples of projections on thirteen common orthogonal unit directions are within distance $\delta$ of $\Z^{13}$. No projection test is required on the others. Both the choice of directions and the choice of neighbors can vary with the center. Then the entire packing has upper density at most $\pi^8/(16\cdot8!)$. At zero error, $X$ extends uniquely to a maximal packing, periodic with all squared distances even.
+\end{cor}
+
+\begin{proof}
+At zero error Corollary~\ref{projection} and Theorem~\ref{main} give the integral products by \cite[Theorem 1]{tetra}. Compactness of the tested stars gives mutual products arbitrarily close to integers for sufficiently small $\delta$. To see this, argue by contradiction and rotate the directions to fixed axes, pass to a limit of the vectors with tested ones listed first, and apply the exact result. Separation keeps the limiting vectors distinct. Apply \cite[Theorems 1 and 2]{missing}.
+\end{proof}
+
+Here $\delta$ is existential. The explicit estimate of Theorem~\ref{near} starts from specified signed vectors instead of just thirteen projections. Neither theorem proves that density supplies the hypothesized neighbors.
+
+\begin{thebibliography}{3}
+\small\raggedright
+\bibitem{tetra} \emph{Thirteen coordinates and 4320 contacts}, companion paper, \code{../tetra.pdf}.
+\bibitem{missing} \emph{One missing neighbor in dimension sixteen}, companion paper, \code{../../../round/missing/missing.pdf}.
+\end{thebibliography}
+\end{document}

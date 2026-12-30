@@ -152,3 +152,5 @@ one-variable price terms and checks every proposed upper line. It then
 combines the terms and verifies the sign throughout the domain by a
 different subdivision. Both runs use the same mathematical criterion
 and the same rational witnesses. Checks are internal to this project.
+
+[Optional numerical replay](search/README.md) · [Density test](density/README.md)

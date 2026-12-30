@@ -1,5 +1,7 @@
 # A sharp bound on contact stars using the chords in each common neighborhood
 
+**[Counting contacts through common neighborhoods](../chords.pdf)** · [Source](../chords.tex) · [Three prices](../star/README.md) · [Midpoint reflections](../gap/README.md)
+
 This result concerns a single center in a packing of unit balls in
 dimension sixteen. Let $X$ be its $n$ contacts, translated so the
 center is zero. Assume that **all squared distances within $X$** belong to

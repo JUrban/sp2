@@ -10,7 +10,7 @@ The [unrestricted density bound](tier/README.md) is **0.022423511124468**. The t
 
 **[Weighted common neighbors](angular/soft/incidence/score/score.pdf)** · [Tests and proof](angular/soft/incidence/score/README.md). A weighted mean of at most 280 gives the sharp density under either of two distance rules. One allows all squared distances through ten. A correction from actual triangles recovers the entire first-order volume loss near the covered reference packings.
 
-**[Counting contacts through common neighborhoods](angular/soft/incidence/star/README.md)** · **[Only one general gap](angular/soft/incidence/gap/README.md)**. Three estimates price contacts above 4320 by chords seen inside a shared neighborhood. A fourth proves 4320 with the gap from four to six and an additional test confined to those shared neighborhoods.
+**[Counting contacts through common neighborhoods](angular/soft/incidence/chords.pdf)** · **[Only one general gap](angular/soft/incidence/gap/README.md)**. Three estimates price contacts above 4320 by chords seen inside a shared neighborhood. A fourth permits every squared chord from six to sixteen outside shared neighborhoods. Inside, it suffices that reflection in the midpoint of the touching pair still gives a packing after adjoining the images.
 
 **[How much can a common neighbor certify?](angular/soft/incidence/README.md)** The sharp bound of 2160 lines in dimension sixteen holds at absolute products at most $1/4$ or equal to $1/2$, under a signed count of common neighbors at absolute product $1/2$. This gives a 4320 bound on stars under a condition on exceptional chords.
 

@@ -1,5 +1,7 @@
 # Common neighbors and 2160 lines in 16 dimensions
 
+**[Counting contacts through common neighborhoods](chords.pdf)** · [Source](chords.tex) · [Three prices](star/README.md) · [Midpoint reflections](gap/README.md)
+
 Research draft, 30 December 2026. All angles below are scaled as
 $x_{ij}=4\langle u_i,u_j\rangle$ for a choice of one **unit** vector on
 each of a finite set of distinct unoriented lines. Suppose

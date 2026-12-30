@@ -1,0 +1,616 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Counting contacts through common neighborhoods},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT STARS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\sq}[2]{d_{#1#2}}
+\newcommand{\Zon}{\mathcal Z}
+\newcommand{\pos}{\Psi}
+\newcommand{\ra}{\mathscr A}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\xx}{x_{ab}}
+\newcommand{\sumt}{\sum_{a,b,c}^{*}}
+\newcommand{\sump}{\sum_{a,b}^{*}}
+\newcommand{\cy}{\mathrm{cyc}}
+\definecolor{clay}{HTML}{B05130}
+\definecolor{mist}{HTML}{CFDBDE}
+\definecolor{blue}{HTML}{215889}
+\newcommand{\dotat}[2]{\put(#1,#2){\circle*{5}}}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Counting contacts through common neighborhoods}\\[5pt]
+{\large\color{leaf} Two different intervals in a sixteen-dimensional star}\\[7pt]
+{\footnotesize\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad INDEPENDENT REVIEW INVITED}
+\end{center}
+
+\noindent
+Consider unit balls in $\R^{16}$ with disjoint interiors. Fix one center
+at the origin and write $X$ for the set of its contacts, so
+$|a|=2$ for every $a\in X$. Write $d_{ab}=|a-b|^2$. A chord in this
+paper is specified by its \emph{squared} length.
+
+For $c\in X$ put $Y_c=\{a\in X:d_{ac}=4\}$. This is the entire
+common neighborhood of $0,c$. It lies on a sphere of radius $\sqrt3$
+about $c/2$, so its chords have squared length at most twelve.
+
+\begin{theorem}\label{simple}
+Suppose every chord of $X$ belongs to
+\[
+             \{4\}\cup[6,10]\cup[12,14]\cup\{16\}.
+\]
+Each of the following hypotheses suffices for $|X|\le4320$.
+\begin{enumerate}
+\item Every $Y_c$ avoids $(6,8)$.
+\item Every $Y_c$ avoids $(8,12)$.
+\end{enumerate}
+In the first case, equality forces an antipodal spherical $7$-design
+after rescaling, with the distance counts of a Barnes--Wall contact star.
+In the second case the hypothesis on \emph{all} chords can be weakened
+to $\{4\}\cup[6,16]$.
+\end{theorem}
+
+\begin{center}
+\setlength{\unitlength}{0.96pt}
+\begin{picture}(457,110)(0,0)
+\sffamily\small
+\color{mist}
+\linethickness{0.6pt}
+\multiput(146,24)(50,0){7}{\line(0,1){74}}
+\multiput(146,32)(0,29){3}{\line(1,0){300}}
+\color{ink}
+\put(0,86){All chords of $X$}
+\put(0,57){First test on $Y_c$}
+\put(0,28){Second test on $Y_c$}
+\multiput(146,9)(50,0){7}{\line(0,1){3}}
+\put(146,2){\makebox(0,0){4}}
+\put(196,2){\makebox(0,0){6}}
+\put(246,2){\makebox(0,0){8}}
+\put(296,2){\makebox(0,0){10}}
+\put(346,2){\makebox(0,0){12}}
+\put(396,2){\makebox(0,0){14}}
+\put(446,2){\makebox(0,0){16}}
+\linethickness{3.1pt}
+\dotat{146}{90}\dotat{196}{90}\dotat{296}{90}
+\put(196,90){\line(1,0){100}}
+\put(346,90){\line(1,0){50}}
+\dotat{346}{90}\dotat{396}{90}\dotat{446}{90}
+\color{blue}
+\dotat{146}{61}\dotat{196}{61}\dotat{246}{61}\dotat{296}{61}\dotat{346}{61}
+\put(246,61){\line(1,0){50}}
+\color{leaf}
+\dotat{146}{32}\dotat{196}{32}\dotat{246}{32}\dotat{346}{32}
+\put(196,32){\line(1,0){50}}
+\end{picture}
+
+\small\color{ink}
+Allowed squared lengths under the displayed hypothesis and each test.
+\end{center}
+
+For the second test, the equivalent geometric question is whether
+$Y_c\cup(c-Y_c)$ has minimum separation at least two, with coincidences
+identified. Indeed reflecting one endpoint changes the squared chord
+from $d$ to $12-d$. The reflected points may be absent from the packing,
+and there is no condition between different completed sets.
+
+\begin{cor}\label{pack}
+Suppose every squared distance between distinct sites belongs to
+\[
+             \{4\}\cup[6,10]\cup[12,14]\cup[16,18]\cup\cdots.
+\]
+At each center with more than 4320 contacts suppose either test of
+Theorem~\ref{simple} holds. Then the upper center density is at most
+$1/16$, and the upper packing density at most $\pi^8/(16\cdot8!)$.
+\end{cor}
+
+There is a quantitative version allowing failures of both tests.
+Both the global distance rule and the local hypotheses are substantive.
+The argument gives no proof of either one for a general packing.
+\newpage
+\section{Prices for chords in a common neighborhood}\label{statements}
+
+Write $n=|X|$. For each ordered pair of distinct contacts define
+\[
+ x_{ab}=a\cdot b=4-d_{ab}/2,\qquad
+ m_{ab}=\#\{c\in X:a,b\in Y_c\}.
+\]
+Thus $m_{ab}$ is a multiplicity \emph{within the star}. Sums with a
+star on the summation sign are over ordered, pairwise distinct members
+of $X$. Set
+\[
+ I=(-4,-2,-1,0,1,2),\qquad h=(1,280,1024,1710,1024,280).
+\]
+We give four estimates, with letters matching the data in
+\Sec{data}. For each row the domain $\Omega$ constrains $x_{ab}$
+for \emph{all} pairs, even if $m_{ab}=0$.
+\[
+\begin{array}{clrrc}
+\toprule
+ & \Omega & M & \lambda & \text{range}\\
+\midrule
+ \mathrm A &[-4,-3]\cup\{-2\}\cup[-1,1]\cup\{2\}
+ &5120 &1/12000&n\ge4320\\
+ \mathrm B &\{-4\}\cup[-3,-2]\cup[-1,1]\cup\{2\}
+ &4800 &1/14000&n\ge4320\\
+ \mathrm C &\text{as in B} &2380 &3/25000&n\ge4320\\
+ \mathrm D &[-4,1]\cup\{2\}&670 &3/20000000&n\ge4321\\
+\bottomrule
+\end{array}
+\]
+For A through C put $w(x)=x^2(1-|x|)$ on $[-1,1]$.
+In A put $w(x)=x+4$ on $[-4,-3]$.
+In B and C put $w(x)=-2-x$ on $[-3,-2]$.
+In D, on each interval $[a,b]$ between successive knots in $I$
+from $-4$ through $1$, put
+\[
+              w(x)=\big((x-a)(b-x)/(b-a)\big)^2.
+\]
+Use zero on any remaining points of the domain.
+
+The common-neighbor price $\Phi$ is specific to the row.
+The following formulas give all nonzero pieces, with $0\le x\le1$
+in the middle column. All endpoints are included.
+\[
+\begin{array}{ccc}
+\toprule
+ & \Phi(x) & \Phi(-u)\\
+\midrule
+ \mathrm{A,B}& x(1-x)&u(u-2/3)(3+5u)/8\quad (0\le u\le1)\\
+ \mathrm C & x(1-x)&0\\
+ \mathrm D & -x(1-x)^2/1000 &
+ \min\{9u/20,\,2u(2-u),\,2/3\}\quad(0\le u\le2)\\
+\bottomrule
+\end{array}
+\]
+
+\begin{theorem}\label{price}
+In each row, on its stated domain and range,
+\begin{equation}\label{bound}
+ M(n-4320)(n/4320)^2+
+ \lambda(n-2)\sump w(x_{ab})
+ \ \le\ \sump m_{ab}\Phi(x_{ab}).
+\end{equation}
+In A, B and C respectively, if the right side is at most $7/20$,
+$3/10$ or $1/2$ times $\sump w(x_{ab})$, then $n\le4320$.
+At equality in these three tests, the products are in $I$ with
+counts $h$ at each pole, and $X/2$ is a spherical $7$-design.
+\end{theorem}
+\newpage
+
+\paragraph{Consequences.}
+Theorem~\ref{simple} follows from C and D. In C the price can be
+positive only for a common chord in $(6,8)$, and in D only in
+$(8,12)$. In A and B the positive intervals are $(6,8)$ and
+$(28/3,10]$. Each excess contact in a star forces more than the
+following numbers of ordered triples $(a,b,c)$ with $a,b\in Y_c$
+and a positively priced chord $d_{ab}$.
+\[
+\begin{array}{crrrr}
+\toprule
+ &\mathrm A &\mathrm B &\mathrm C &\mathrm D\\ \midrule
+\max\Phi &1/3 &1/3 &1/4 &2/3\\
+\text{triples per excess contact}
+ &15360 &14400 &9520 &1005\\ \bottomrule
+\end{array}
+\]
+Indeed $n>4320$ gives $(n/4320)^2>1$. Under B's domain, C
+and D both apply. In particular any star exceeding 4320 there has
+to pay in \emph{both} open intervals. The triples counted in the two
+tests are disjoint.
+
+\paragraph{Attainment.}
+Barnes--Wall in the normalization of minimum squared length four
+has 4320 contacts and even squared distances. Each common neighborhood
+is closed under reflection about the corresponding midpoint by the
+lattice property. Thus both tests in Theorem~\ref{simple} hold.
+In fact no common chord has squared length ten, since its reflected
+partner would have squared length two. This explains why a charge at
+ten is compatible with a sharp result. The ordinary star does contain
+squared chords of length ten.
+
+\section{A sum of positive kernels}\label{positive}
+
+For $j\ge0$ let $P_j^d$ be the zonal polynomial on the unit sphere
+in $\R^d$, normalized by $P_j^d(1)=1$. Thus $P_0^d=1$, $P_1^d=t$
+and for $j\ge1$
+\[
+ (j+d-2)P_{j+1}^d(t)
+       =(2j+d-2)tP_j^d(t)-jP_{j-1}^d(t).
+\]
+We use the usual three-point construction by projection off a pole.
+Given distinct $a,b,c$, set $x=x_{ab}, y=x_{bc}, z=x_{ca}$ and
+\begin{align*}
+ Q&=(1-y^2/16)(1-z^2/16),\\
+ Z_j(x;y,z)&=Q^{j/2}P_j^{15}\left(\frac{4x-yz}{16\sqrt Q}\right).
+\end{align*}
+Use polynomial continuation when $Q=0$. At a fixed pole $c$ the
+matrix on $a,b\ne c$, including $a=b$, is positive semidefinite.
+Indeed these are the zonal matrices of orthogonal projections of
+$a/2,b/2$ to $c^\perp$, normalized and then multiplied by the
+$j$th powers of the projected lengths. A vanishing projection
+contributes a zero row for $j>0$.
+\newpage
+Take a nonnegative linear combination $P(t)=\sum_{j\ge1} b_jP_j^{16}(t/4)$
+and positive definite real symmetric matrices $F_j$ matching columns
+$U_j$ on the domain. For a parameter $n_0$ define
+\begin{align}
+ K(x;y,z)&=\sum_{j=0}^k(1+3j^2)Z_j(x;y,z)U_j(y)^tF_jU_j(z),
+       &D(y)&=K(4;y,y),\notag\\
+ S(x,y,z)&=\tfrac13\sum_{\cy}\left(K(x;y,z)+
+             \frac{D(y)}{n_0-2}+P(x)+\frac{P(4)}{n_0-1}\right).
+             \label{defS}
+\end{align}
+Cyclic sums run over the three choices of opposite edge and pole.
+$S$ is symmetric in all three variables. In A, B and C take $n_0=4320$,
+$k=5$, with $b_j$ supported on $2,4,6$. In D take $n_0=4321$,
+$k=6$, with $b_j$ supported on $1$ through $7$.
+
+\begin{lemma}\label{lower}
+For $n\ge n_0$,
+\begin{equation}\label{joint}
+ \sumt S(x,y,z)\ \ge\
+ (n-n_0)\left(\frac{\sump D(x_{ab})}{n_0-2}
+                      +\frac{n(n-2)P(4)}{n_0-1}\right).
+\end{equation}
+If $D(t)>d_*+\sum_{j=1}^6 \alpha_j(P_j^{16}(t/4)+1/4319)$
+on $\Omega$, with all $\alpha_j\ge0$, then
+$\sump D(x_{ab})>d_* n(n-1)$.
+\end{lemma}
+
+\begin{proof}
+The Schur product theorem makes the kernel $K$ positive semidefinite
+at each pole. Its sum with the diagonal included is nonnegative.
+Removing the diagonal costs $\sump D(x_{ab})$ over all poles.
+Each ordered pair occurs $n-2$ times in the diagonal correction
+in \eqref{defS}. This gives exactly the first term of \eqref{joint}.
+For $P$, the addition theorem first gives $\sump P(x_{ab})\ge-nP(4)$.
+Multiply by $n-2$ and include the remaining constant of \eqref{defS}.
+Cyclic averaging preserves all sums. The same addition theorem for
+each $j$ gives the final assertion, since $n-1\ge4319$.
+\end{proof}
+
+\section{The four finite certificates}\label{data}
+
+We specify the data and the exact polynomial tests here. Details
+of two ways to check the signs are in \Sec{verification}. The files
+in this section are part of the proof. All are relative to the
+directory containing this paper.
+\[
+\begin{array}{clrrrr}
+\toprule
+ & \text{data file} & \text{entries} &\delta & \eta & \theta\\
+\midrule
+ \mathrm A&\code{star/star.json} &447 &0&1/1500000&1/125\\
+ \mathrm B&\code{star/switch.json} &447 &0&1/100000&7/50\\
+ \mathrm C&\code{star/positive.json}&693 &0&1/10^7&1/1200\\
+ \mathrm D&\code{gap/cost.json}&742 &1/(4\cdot10^7)&3/(2\cdot10^7)&1\\
+\bottomrule
+\end{array}
+\]
+\newpage
+
+Each file gives the $b_j$ in increasing order on their stated
+support, then the upper triangles of the $F_j$ in row order, from
+$j=0$ through $k$. All listed $b_j$ are strictly positive. All
+matrices are positive definite. The two comparison tests are
+\begin{align}
+ S(x,y,z)+\delta+\eta\sum_{\cy}w(x)
+     &\le\theta\sum_{\cy}1_{y=z=2}\Phi(x),\label{upper}\\
+ D(t)&>d_*+\sum_{j=1}^6\alpha_j\left(P_j^{16}(t/4)+1/4319\right).
+      \label{under}
+\end{align}
+Test \eqref{upper} only for $x,y,z\in\Omega$ with
+$G=32-2(x^2+y^2+z^2)+xyz\ge0$. This is necessary since $2G$
+is the Gram determinant of $a,b,c$. Test \eqref{under} on all of
+$\Omega$. Use the following constants for that test.
+\begin{center}\small
+\begin{tabular}{cll}
+\toprule
+ & $d_*$ & $10^6(\alpha_1,\ldots,\alpha_6)$\\\midrule
+ A& $273/10000$ & $(106181,691713,1024821,2034854,2612923,934754)$\\
+ B& $468/1000$ & $(1899611,9383494,18430716,18483104,40308538,0)$\\
+ C& $138/100000$ & $(7829,44839,95555,230487,232838,334970)$\\
+ D& $3/4$ & $1000(5159,22505,57882,84466,99832,55029)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Columns for A, B, C.}
+Start with the six coordinate vectors indexed by $I$, setting
+$g(i)$ to the vector for $i$ at each knot $i$. Interpolate linearly
+on $[-1,0]$ and $[0,1]$. On the remaining interval of length one
+use the constant value at its endpoint in $I$. Begin $U_j(t)$ with
+the following entries, using $g=g(t)$.
+\begin{itemize}
+\item For $j=0$ use $g-h/4319$ and omit the coordinate indexed by zero.
+\item For $1\le j\le3$ use $g$ and omit the coordinate indexed by $-4$.
+\item For $j=4,5$ use the four moments
+$\sum_{i\in I}(i/2)^m g_i$, with exponents $0,1,2,3$ for $j=4$
+and $0,1,2,4$ for $j=5$.
+\end{itemize}
+Let $A=t+4$ on $[-4,-3]$ in row A and $A=-2-t$ on $[-3,-2]$
+in rows B, C. Let $B=t(1+t)$ on $[-1,0]$ and $C=t(1-t)$ on
+$[0,1]$. Each function is zero off its given interval. With $T_i$
+the Chebyshev polynomials of the first kind append
+\[
+ (A T_i(2A-1))_{i=0}^{l+1},\quad
+ (B T_i(t))_{i=0}^{l},\quad
+ (C T_i(2t-1))_{i=0}^{l}
+\]
+to every column, using $l=1$ for A and B, $l=2$ for C. This gives
+four matrices of order twelve and two of order eleven in A and B,
+with three more rows and columns per matrix in C.
+\newpage
+
+\paragraph{Columns for D.}
+Define $g$ again by the coordinate vectors at the knots, now
+interpolating linearly on all four intervals in $[-4,1]$.
+For $U_0$ start with $g-h/4319$, omit the entry indexed by zero and
+append $1/30$. For $U_1,\ldots,U_6$ start with all six entries of $g$.
+For each successive interval in $[-4,1]$ append to every column
+two entries. In the increasing affine coordinate $v$ on that interval
+these are $4v(1-v)$ and $4v(1-v)(2v-1)$. Off that interval both
+entries are zero. The seven matrices all have order fourteen.
+
+\section{Deriving the contact counts}
+\begin{proof}[Proof of Theorem~\ref{price}]
+On summing \eqref{upper} over distinct ordered triples and dividing
+by $3\theta$, the right side is exactly $\sump m_{ab}\Phi(x_{ab})$.
+The $w$ contribution is $(\eta/\theta)(n-2)\sump w(x_{ab})$.
+The table gives $\eta/\theta=\lambda$ in each row.
+
+In the first three rows use \Lem{lower} and \eqref{under}. After
+extracting the factor $(n-4320)(n/4320)^2$, the coefficient from
+\eqref{joint} has lower bound
+\[
+ \frac{4320^2}{3\theta}
+ \left(\frac{(n-1)d_*}{4318n}+\frac{(n-2)P(4)}{4319n}\right).
+\]
+It increases with $n$ and exceeds the listed $M$ at $4320$.
+Here $P(4)$ is the sum of the three ordinary coefficients.
+
+In D discard the nonnegative $P(4)$ term and keep the constant
+$\delta$ from \eqref{upper}. Besides the $w$ term we obtain
+\[
+  (n-4321)\frac{n(n-1)}{4\cdot4319}
+    +\frac{n(n-1)(n-2)}{120000000}.
+\]
+The two coefficients of $n-4321$ and $1$, divided by $(n/4320)^2$,
+are increasing and each exceeds $670$ at $4321$. This proves
+\eqref{bound} for D.
+
+In A, B and C the stated sufficient tests use constants strictly
+less than $4318\lambda$. If $n=4320$ they force every $w$ to vanish.
+All products are in $I$, and \eqref{joint} is an equality.
+At each pole the zeroth matrix is positive definite, so the sum of
+the $U_0$ columns vanishes. This forces the multiplicities $h$,
+including the omitted coordinate by the total, hence one antipode.
+The sums with diagonal of each ordinary zonal polynomial of degrees
+$2,4,6$ must vanish separately. By the addition theorem each space
+of those harmonics sums to zero, and antipodality handles the odd
+degrees. This proves the claimed design property.
+\end{proof}
+\newpage
+\section{Exact sign checks}\label{verification}
+
+For each chart below let $F$ be the left side minus the right side
+of \eqref{upper}. We require $F\le0$ where $G\ge0$. At an endpoint
+shared by different charts the price formulas agree. The isolated
+product $2$ has separate charts.
+
+\paragraph{A through C.}
+In A take first the arguments in $\{-2,2\}$ or in $[-4,-3]$,
+sorted by label. Use $-4+r$ with independent unit parameters for
+the latter. Order the remaining products in $[-1,1]$ by decreasing
+magnitude and allow all sign sequences. Use magnitudes $t,tu,tuv$
+as many as needed with parameters in $[0,1]$. This gives 42 charts.
+
+In B and C the long interval becomes $[-3,-2]$ with parameter
+$-2-r$. Four charts reduce to fixed endpoints. If all three products
+are at most $-2$, the squared length of the sum of the three vectors
+forces all three to equal $-2$. This handles three charts with one
+to three long arguments and the rest fixed at $-2$. Negating a
+vector gives the same conclusion for one long argument and two
+fixed twos. If one product is $-4$, the other two are opposite,
+so add $(-4,t,-t)$ with $0\le t\le1$ and $(-4,2,-2)$. There are
+40 charts.
+
+Before substitution the total degree of $F$ is at most 16 in A
+and B, and 18 in C. The projected degree is at most ten and the
+two columns have degrees at most three or four respectively.
+The same estimates hold on the diagonal. Each substitution is
+multiaffine, so the same degree bounds hold in each parameter.
+Use degree at most four for $G$.
+
+\paragraph{D.}
+Use the four affine intervals in $[-4,1]$. There are 20 choices
+of three intervals with repetition and 10 choices for two intervals
+with one product fixed at $2$. If two products equal $2$, the
+third lies in $[-2,1]\cup\{2\}$. Check $2,-2,[0,1]$ separately.
+On each of the intervals $[-2,-1],[-1,0]$ check each of the three
+polynomials defining the minimum. This gives 39 charts. The degree
+in each variable is at most 18, since the maximum projected degree
+is twelve and each column has degree at most three.
+
+\paragraph{Bounding by Bernstein ordinates.}
+On each box the Bernstein basis is nonnegative with sum one.
+In A through C accept a box only if all ordinates of $F$ are
+nonpositive or all ordinates of $G$ are negative. Otherwise bisect.
+The one-variable comparison \eqref{under} uses the analogous strict
+test without $G$. No interval has to be omitted around a knot.
+\newpage
+
+In D also accept a box if all ordinates of $F+\mu G$ are strictly
+negative for some $\mu\ge0$. Use the same degrees for both arrays.
+For corresponding upper ordinates $p_i,g_i$, each inequality
+$p_i+\mu g_i<0$ gives an upper or lower bound on $\mu$, or a check
+on $p_i$ when $g_i=0$. Thus existence can be decided by comparing
+rational endpoints. Independent positive rescalings of the two arrays
+preserve existence of a suitable multiplier.
+
+\paragraph{Two implementations.}
+The first uses leading principal minors, polynomial recurrence and
+monomial expansion with \code{python-flint} and NumPy. The second
+uses positive Schur pivots, scalar formulas on regular grids through
+the indicated degrees and rational inversion of the interpolation
+matrices. It uses only the Python standard library. The second
+implementation takes upper integer roundings after positive
+rescaling and at each bisection. All coefficients in bisection are
+nonnegative, so these remain sufficient tests. Both paths use the
+same rational input matrices. The subdivision counts include boxes
+excluded by the Gram test.
+\[
+\begin{array}{crrrr}
+\toprule
+   &\text{charts}&\text{first leaves}&\text{second leaves}&
+       \text{maximum depth}\\\midrule
+ \mathrm A&42&4063&4846&28\\
+ \mathrm B&40&147&159&13\\
+ \mathrm C&40&834&878&23\\
+ \mathrm D&39&948&948&18\\
+\bottomrule
+\end{array}
+\]
+
+Run the following from the paper directory with assertions enabled.
+See the two directory guides for hashes and saved transcripts.
+The checks were run internally.
+
+\begin{Verbatim}[fontsize=\small]
+set -e
+cd star
+for row in star switch positive
+do
+  flag=$row
+  if [ "$row" = star ]; then flag=; fi
+  python -IB certify.py "$row.json" $flag
+  python -B diagonal.py "$row.json" $flag
+  python -ISB values.py "$row.json" $flag
+done
+cd ../gap
+python -IB expand.py cost.json cost
+python -ISB plain.py cost.json cost
+\end{Verbatim}
+
+Two other data files in \code{gap} give separate proofs of the
+cardinality bound, one with the same hypotheses as D and one with
+the common squared chords restricted to $\{4,6,8,12\}$. They are
+unnecessary for the proof here.
+\newpage
+\section{A density test with simultaneous exceptions}
+
+We use the reversed modular kernel of the companion paper [1].
+The precise input is a radial Schwartz function $g=G_{H(8)}$ on
+$\R^{16}$ with $\widehat g\ge0$, $\widehat g(0)=16c$, $g(0)=c-4320$,
+$c=H(8)>0$, and $g(v)=1$ at $|v|^2=4$. It is nonpositive when
+$|v|^2\in[6,10]\cup[12,14]\cup[16,18]\cup\cdots$.
+
+For a star of size $n_p$ at a center $p$, evaluate in each applicable
+row $i$ the observed quantity
+\[
+  R_{pi}=\sump m_{ab}\Phi_i(x_{ab})
+              -\lambda_i(n_p-2)\sump w_i(x_{ab}).
+\]
+Here the star is translated by $-p$ and the indices $a,b$ are local
+to that star. Put
+\[
+ E_p=\begin{cases}
+ n_p-4320&n_p\le4320,\\
+ \displaystyle (4320/n_p)^2\min_i (R_{pi}/M_i)&n_p>4320 .
+ \end{cases}
+\]
+In the second case take the minimum over the rows whose domain
+contains all products in that star. If there are none, use $n_p-4320$.
+Then $E_p\ge n_p-4320$ for every packing by Theorem~\ref{price}.
+
+For a periodic packing with $N$ sites per cell and center density
+$\rho$, sum with $p$ running over cell representatives and $q$
+over all centers. Poisson summation with the zero frequency retained
+gives
+\[
+ c(16\rho-1)N\le
+    \sum_p\left(E_p+\sum_{q:\,|p-q|>2}g(p-q)\right).
+\]
+For a ball of radius $r$ and volume $V$ containing $N$ centers,
+the same inequality holds with $\rho=N/V$ and an additive
+$O(r^{15})$ on the right. Indeed use positivity of $g$ on the signed
+measure of these centers minus $\rho$ times Lebesgue measure on
+the ball. In the two integrals and the pair sum, missing terms
+across the boundary cost $O(r^{15})$ by rapid decay and separation.
+For example at depth $u$ their cost per center is $O((1+u)^{-3})$
+and each unit layer contains $O(r^{15})$ centers.
+
+Under the hypotheses of Corollary~\ref{pack}, Theorem~\ref{simple}
+excludes every star with more than 4320 contacts. All remaining
+terms are nonpositive, proving the corollary by taking upper limits.
+The comparison also allows compensation between different sites or by
+the signed radial sum. The two positive prices in C and D occur on
+disjoint intervals, but both intervals can occur in a general star.
+
+\medskip
+\noindent\small [1] \emph{Reversing the forbidden distance bands in
+dimension sixteen}. Companion research draft, Sections 2, 3, 5 and 6.\\
+\code{defect/interpolate/full/even/quad/reverse/reverse.pdf}
+\end{document}

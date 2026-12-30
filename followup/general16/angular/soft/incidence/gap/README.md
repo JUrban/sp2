@@ -1,5 +1,7 @@
 # One gap on all chords, with a condition in common neighborhoods
 
+**[Counting contacts through common neighborhoods](../chords.pdf)** · [Source](../chords.tex) · [Three prices](../star/README.md) · [Midpoint reflections](../gap/README.md)
+
 Let $X$ be the contacts of a center in a packing of unit balls in
 dimension sixteen. Suppose that any two members of $X$ touch or
 have squared distance at least six. There is **no other restriction

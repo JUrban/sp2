@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Execute the exact checks in this directory, flux, full, caps, whole, wedge, mean, slopes and signed. Run from a checkout or archive.
+# Execute the exact checks in this directory, flux, full, caps, whole, wedge, mean, slopes, signed and incidence. Run from a checkout or archive.
 set -euo pipefail
 cd "$(dirname "$0")"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -63,3 +63,6 @@ cd ../signed
 for f in direct interpolate rates; do
     verify_output "$f" "$f.py"
 done
+cd ../incidence
+verify_output check -I check.py lines.json
+verify_output lines -IS lines.py lines.json

@@ -5,6 +5,7 @@ The aim is the sharp unrestricted packing bound in 16 dimensions. The soft kissi
 ## Results at a glance
 
 * **[Full annulus](full/README.md)** · [Paper](full/soft.pdf). Theorem 1 gives the weighted count on the entire first annulus, with a price only on opposite chords in $(6,8)$ and $(10,12)$. Theorem 2 gives the sharp conditional density result. Its hypotheses allow distances throughout $[4,10]$ with a mean condition on shared neighbors for pairs between six and eight.
+* **[Enlarged spheres](shell/README.md)** · [Mixed weights](weighted.md). Three exact neighborhood bounds and the projection argument for unequal lengths.
 
 * **[One center](annulus.pdf)** · [Source](annulus.tex). Around the entire Barnes–Wall contact shell the next squared radius is at least $16/3$. Exactly 61,440 positions are possible there and 4,096 of them fit simultaneously. Thus $4,320$ fails for the single-site score even at coefficient 5800. At coefficient $24576/5$ the score exceeds 4,467. This count could be larger.
 * **[Two averaged inequalities](flux/README.md)** · [Paper](flux/flux.pdf). They cover every extra neighbor of squared radius from $5.25$ or $16/3$ to six, with explicit costs on the right. The proof uses the change of center in an actual packing. In row B a sufficiently small weighted mean common-contact count on $(6,8)$ gives the sharp density bound under a band condition allowing all of $[16/3,8]$.

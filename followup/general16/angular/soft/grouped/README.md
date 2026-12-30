@@ -35,3 +35,5 @@ python3 -B score.py theta | diff -u score2.log -
 ~~~
 
 [Effect on the sampled unrestricted problem](diagnostic/README.md). The measured gains are small.
+
+[Clean replay](clean.log) from Git archive 7623a306. The two polynomial expansions gave identical integers for every triple, both modular comparisons matched the logs and all twenty covers passed from depth 15 for the first local tests. The last check visited 57,054,805 boxes including intermediate nodes, with no unresolved boxes.

@@ -10,7 +10,7 @@ For **arbitrary packings** in dimension 16, the [verified upper bound](followup/
 
 **[Arbitrary subsets of integral lattices](followup/general16/defect/color/color.pdf)** · [Conditions and review notes](followup/general16/defect/color/README.md). The analytic upper bound is sharp for arbitrary occupancy on any lattice with integral inner products at separation two. It also permits colors or unit-vector marks chosen locally.
 
-**[Kissing number at most 6999 in dimension sixteen](followup/general16/angular/record/kiss.pdf)** · [Input and two exact replays](followup/general16/angular/record/README.md). This bound applies to all kissing configurations. The proof builds on Alexey Kravatskiy's method and uses a sharper allowance for points near a bisector together with 195 additional projection terms.
+**[Kissing number at most 6999 in dimension sixteen](followup/general16/angular/record/kiss.pdf)** · [Input and two exact replays](followup/general16/angular/record/README.md). This bound applies to all kissing configurations. The proof builds on Alexey Kravatskiy's method and uses a sharper allowance for points near a bisector together with 195 additional projection terms. For [neighbors at mixed distances](followup/general16/angular/soft/grouped/README.md) there is a simultaneous weighted bound through squared distance 4.024.
 
 **[A uniform gap for the full three-point bound](followup/general16/uniqueness/cyclic/triples.pdf)** · [Rational input and two checks](followup/general16/uniqueness/cyclic/README.md). Even with cyclic sums and no radius cutoff, the Euclidean three-point bound of Cohn, de Laat and Salmon, Definition 2.2, exceeds 1.032 times the Barnes–Wall density. This limits a proof method. The witness need not come from any packing.
 

@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 07:54 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 08:10 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
 **General problem first.** [The one-page map](map.pdf) separates the hypotheses of the main arguments. [The December 28–30 plan](round/plan.md) starts with local rounding, tests how to get it from density and asks how to pay for failures. The estimate for a subset of recognized sites must be combined with a bound on the rest. The binary problems below remain useful tests.
+
+**What can selection force?** The [contact forests](fock/selection/README.md) persist in an optimal stationary packing, along with a bound on algebraically independent coordinates and finite topological entropy. Do weighted versions using finite replacements constrain the transition between Barnes–Wall and a hypothetical denser phase? Can contact pressure be used together with the entropy bound? The actual bar matrices may have deficient rank in the limit.
 
 **Can we use high-order constraints efficiently?** The [displacement test](fock/README.md) reduces general optimality to bounding the probability of distinct cubes or the loss in a single large determinant. A sufficient result in the latter test is to rule out order $N^{9/8}$ loss for $1/N$ perturbations in balls. Can one control the derivative of the logarithm with respect to the scale using the commutators of differentiation on the coherent span? Can the maximizers in the scalar entropy problem be varied using the contact constraints? Discard arguments that require an initial density cap at the target.
 

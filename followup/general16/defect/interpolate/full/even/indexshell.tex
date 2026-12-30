@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={An index formula for mixed Fourier interpolation},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MIXED FOURIER INTERPOLATION}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 30 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Sch}{\mathcal S_{\rm rad}(\R^d)}
+\newcommand{\ssq}{|\xi|^2}
+\newcommand{\GG}{\Gamma}
+\newcommand{\pr}{\mathcal R}
+\newcommand{\piv}{\pi i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mat}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\app}{\asymp}
+\newcommand{\jm}{j_\gamma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\Sm}{\mathfrak s}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Pe}{\mathcal P}
+\newcommand{\Om}{\Omega}
+\newcommand{\res}{\operatorname{Res}}
+\begin{document}
+
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} An index formula for mixed Fourier interpolation}\\[5pt]
+{\large\color{ink} Simple physical samples, double reciprocal samples and angular rigidity}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+In every positive dimension $d$ divisible by four we determine
+the kernel and cokernel dimensions for sampling a radial Schwartz
+function at $\sqrt{2n}$ from $n=N$ onward and its Fourier
+transform with first derivative at $\sqrt n$ from $n=M$ onward.
+The index is $N+2M-1-d/4$, and at least one of the dimensions
+vanishes. At index zero the samples are independent coordinates
+in Schwartz space. The proof uses a moving modular pole, a
+correction at the elliptic point and two positive moment matrices.
+For even Schwartz functions in dimension sixteen the homogeneous
+conditions on the positive Barnes--Wall shells and double reciprocal
+shells leave a single radial function up to scale, even when angular
+dependence is allowed.
+\end{abstract}
+
+\section{Data and results}
+
+Use the Fourier convention $e^{-2\pi i x\cdot \xi}$. For a radial
+function write $f(\sqrt s)$ for its value at squared radius $s$
+and $f^{[1]}(\sqrt s)=(d/ds)f(\sqrt s)$, with the right derivative
+at zero. Let $\Sm_m$ consist of complex sequences $(u_n)_{n\ge m}$
+with all seminorms $\sup_{n\ge m}(1+n)^k|u_n|$ finite.
+
+\begin{theorem}\label{main}
+Let $4\mid d$, $d>0$, and $N,M\ge0$ be integers. Consider
+\begin{align}
+  \mathcal L_{N,M}\colon\Sch &\longrightarrow
+                   \Sm_N\times\Sm_M\times\Sm_M,\notag\\
+ f&\longmapsto
+  \left((f(\sqrt{2n}))_{n\ge N},\
+        (\widehat f(\sqrt n))_{n\ge M},\
+        (\widehat f^{[1]}(\sqrt n))_{n\ge M}\right).
+                                                 \label{samples}
+\end{align}
+This continuous map has closed range. Put $\ind=N+2M-1-d/4$.
+Its kernel and cokernel have dimensions
+\[
+           \dim\ker=\max(\ind,0),\qquad
+           \dim\operatorname{coker}=\max(-\ind,0).
+\]
+In particular at $\ind=0$ this is a topological isomorphism.
+Its inverse is a series in real radial Schwartz functions of
+polynomial growth in every Schwartz seminorm, converging absolutely
+in each seminorm.
+\end{theorem}
+
+For example, in dimension sixteen the independent splits $(N,M)$
+are $(1,2),(3,1),(5,0)$. In dimension four one may take $(2,0)$
+or $(0,1)$. The use of a derivative in squared radius matters
+at zero. For positive radii ordinary first derivatives give the
+same result by rescaling the sequences.
+
+\begin{cor}\label{angular}
+Let $p$ be even and positive, $N,M\ge1$, and take
+$f\in\mathcal S(\R^p)$ with $f(-x)=(-1)^{p/2}f(x)$.
+Require the samples in \eqref{samples} to vanish in every
+direction, taking the derivative along each fixed ray.
+Let $\mathcal H_h(\R^p)$ be the homogeneous harmonic polynomials
+of degree $h$. The dimension of this solution space is
+\begin{equation}\label{sumdim}
+ \sum_{\substack{h\ge0\\ h\equiv p/2\bmod 2}}
+ \dim\mathcal H_h(\R^p)\,
+      \max\big(0,N+2M-1-(p+2h)/4\big).
+\end{equation}
+Only the degrees with positive summands can occur.
+\end{cor}
+
+For $p=16$ and $N=M=2$ only degree zero contributes and the
+dimension is one. Hence an even Schwartz function vanishing on
+these whole spheres, with the indicated double Fourier zeros and
+$f(0)=1$, is the normalized modular function of \cite{mod,mixed}.
+For $s>2$ it has the sign of $-\sin(\pi s/2)$ at squared radius $s$.
+In particular direction dependence cannot remove its positive bands
+with these zeros fixed. This conclusion requires whole-sphere
+conditions. Zeros at individual lattice vectors alone would be a
+different problem. We draw no general packing bound here.
+
+\subsection*{Background and proof strategy}
+
+The interpolation results of Radchenko and Viazovska \cite{rv},
+Cohn, Kumar, Miller, Radchenko and Viazovska \cite{ckmrv}, and
+Stoller \cite{stoller} motivate this problem. We use distinct
+spacings and multiplicities on the two sides. The split $(1,2)$
+in dimension sixteen was proved in \cite{mixed} using the Gaussian
+family of \cite{pole}. We include the analytic argument for the
+general weights, in particular the endpoint at dimension four.
+The new issues are a possible pole in Fourier inversion and the
+rank of the finite changes of samples. We first keep every positive
+physical sample. The extra pole will impose one linear condition
+in dimensions $4\bmod 8$. The low reciprocal samples will then
+give a moment problem with no rank loss. The angular application
+uses the usual harmonic lifting of the Fourier transform.
+\section{The weighted Gaussian family}
+
+Write $d=8l+4e$ with $e=0$ or $1$, and $\nu=d/2=4l+2e$.
+For $z$ in the upper half-plane $\HH$ put
+\[
+  E_z(\xi)=e^{\pi i z|\xi|^2},\qquad
+  W_z(x)=(-iz)^{-\nu}e^{-\pi i|x|^2/z},\qquad
+  T_0(z)=2+|z|+(\Im z)^{-1}.
+\]
+Thus $\widehat W_z=E_z$. Use the fourth powers $a,b,c$ of
+$\theta_2,\theta_3,\theta_4$ at nome $q=e^{\pi i z}$. The theta
+identities \cite{dlmf} used here are nonvanishing in $\HH$,
+$b=a+c$ and
+\[
+    (a,b,c)(z+1)=(-a,c,b)(z),\qquad
+    (a,b,c)(-1/z)=-z^2(c,b,a)(z).
+\]
+Use the logarithm real on the imaginary axis. Define
+\begin{align}
+ h&=c^2/(ab),\qquad \ell=\log(a/b),\qquad
+ J=c/(a^2b^2),\qquad B=-2-(a+b)\ell/c,\notag\\
+ m&=(ab)^{l-2}(a+b)^e,\qquad D=abc^2/(4\pi),\qquad
+ \D=Dm,\qquad H=h(z). \label{def}
+\end{align}
+The seed is
+\begin{equation}\label{seed}
+      \Psi_z(w)=\D(z)\frac{J(w)}{m(w)}
+                          \frac{B(w)-B(z)}{h(w)-H}.
+\end{equation}
+For $z=it$, $t>0$, set
+\begin{equation}\label{vertical}
+    \widehat F_z(\xi)=4\sin^2(\pi s)\int_0^\infty
+                    \Psi_z(iy)e^{-\pi sy}\,dy,\quad
+                                    s=|\xi|^2>l-1.
+\end{equation}
+To see removability at $w=z$ on this path use $v=c/(a+b)$
+and $\ell=-2\operatorname{atanh}v$. With $x=h(iy)$ one gets
+\begin{align}
+   B(iy)&=x\,M_0(x),&
+   M_0(x)&=2\int_0^1\frac{u^2}{4+(1-u^2)x}\,du,\notag\\
+  \frac{B(iy)-B(it)}{x-H}
+      &=8\int_0^1\frac{u^2\,du}{(4+(1-u^2)x)(4+(1-u^2)H)}.
+                                                  \label{dd}
+\end{align}
+
+At the upper end expand in $q_w=e^{-\pi y}$ with coefficients
+affine in $\pi y$. Since $h(iy)\sim1/(16q_w)$,
+$J(iy)/m(iy)\sim(16q_w)^{-l}$ and $\ell(iy)-\log q_w$
+is analytic in $q_w$ at zero, the terms of nonpositive
+exponent are
+\begin{equation}\label{principal}
+       P_z(y)=\sum_{k=0}^{l-1}(\pi y\,u_k(z)+v_k(z))e^{\pi ky}.
+\end{equation}
+For $l=0$ the sum is empty. Continue \eqref{vertical} to
+$s\ge0$ by subtracting $P_z(y)$ on $y\ge1$ and restoring those
+integrals by meromorphic continuation. The principal part of
+each integral at $k$ before the sine factor is
+\[
+          \frac1\pi\left(\frac{u_k(z)}{(s-k)^2}
+                                      +\frac{v_k(z)}{s-k}\right).
+\]
+Thus each restored term after the sine factor is smooth and
+rapidly decreasing, and the continued function satisfies
+\begin{equation}\label{low}
+  \big(\widehat F_z(\sqrt k),\widehat F_z^{[1]}(\sqrt k)\big)
+      =\begin{cases}
+           4\pi(u_k(z),v_k(z)),&0\le k<l,\\
+           (0,0),&k\ge l.
+        \end{cases}
+\end{equation}
+Here $k$ is integral. Convergence of the subtracted integral
+and control in Schwartz space are detailed below.
+
+\section{Continuation in the parameter}
+
+\begin{prop}\label{continuation}
+The inverse Fourier transform $F_z$ just defined extends
+holomorphically to $\HH$ in $\Sch$. Every Schwartz seminorm is
+bounded by a polynomial in $T_0(z)$. Equation \eqref{low}
+continues to hold.
+\end{prop}
+
+Let $\GG$ be the image in $\operatorname{PSL}_2(\Z)$ of the
+integral matrices of determinant one with even upper-right entry.
+For $\gamma\in\GG$ write $\jm(z)=c_\gamma z+d_\gamma$ using
+the bottom row. Signs of representatives will not matter.
+The generators are $U z=z+2$, $V z=z/(1-z)$. Indeed reduce the
+bottom left entry by powers of $V$ on the left to at most half
+the absolute top left entry. If the result is nonzero reduce the
+top left entry by powers of $U$ to at most the absolute bottom
+left entry, and repeat. The top left entry stays odd, so this
+ends at a translation.
+
+Under $V$, $(a,b,c)$ becomes $(1-z)^2(b,a,-c)$ and $\ell$
+changes sign by evaluating the branch at the cusp zero using
+$\ell(-1/z)=\log(c/b)$. Under $U$ the triple is unchanged and
+$\ell$ gains $2\pi i$. Hence $h$ is invariant and
+\begin{align}
+   \ell(\gamma z)&=\sigma_\gamma\ell(z)+2\pi i n_\gamma,\quad
+   J(\gamma z)=\sigma_\gamma\jm(z)^{-6}J(z),\quad
+   m(\gamma z)=\jm(z)^{\nu-8}m(z), \label{transform}\\
+   \ell'(z)&=\pi i c(z),\qquad h'(z)=-\pi i (a+b)h.\label{der}
+\end{align}
+Here $\sigma_\gamma=\pm1$ and $n_\gamma\in\Z$. For the derivative,
+differentiate the theta transformations. The quotient $\ell'/c$
+is invariant under $z\mapsto z+1,-1/z$, is holomorphic, and
+tends to $\pi i$ at infinity, so is constant. Now use
+$h=(1-a/b)^2/(a/b)$.
+
+The function $h$ separates orbits. Indeed $\GG$ has index three
+by reduction modulo two. The inequivalent cusps infinity and
+zero have widths two and one, accounting for all cosets under
+right translation by one. On the compact modular curve $h$
+has one simple pole by its expansion at infinity, a simple
+zero at zero by $h(-1/z)=a^2/(bc)$ in the nome $q^2$, and no
+interior poles. Thus $h$ has degree one. This argument uses the
+usual compactification by adding the cusps to a finite union of
+modular fundamental domains, with invariant functions taken in
+the quotient coordinate at elliptic points.
+
+By \eqref{der}, $h$ maps the positive imaginary axis bijectively
+to $(0,\infty)$ with nonzero derivative. Hence $H$ is real
+positive precisely when $\gamma z$ lies on that axis for some
+$\gamma\in\GG$, then unique since a stabilizer would force zero
+derivative. At such a point $w=\gamma z$ the residue of
+\eqref{seed} is
+\begin{equation}\label{res}
+        \frac{n_\gamma}{2\pi}\jm(z)^{-\nu}.
+\end{equation}
+Indeed $B(\gamma z)-B(z)=-2\pi i n_\gamma\sigma_\gamma
+(a+b)/c$ at $z$, $h'(\gamma z)=\jm(z)^2h'(z)$, and
+$DJ/(hc)=1/(4\pi)$. The extra poles of $1/m$ when $e=1$ are
+off the axis since they require $h=-4$.
+
+Off the arcs $\Re(\gamma z)=0$, denote the straight version of
+\eqref{vertical} with the subtractions by $\pr_z$. Define
+\begin{align}
+    d_\gamma(z)&=\one_{\{\Re(\gamma z)>0\}}
+                              -\one_{\{\Re(\gamma i)>0\}},\notag\\
+   \widehat F_z&=\pr_z+
+       4\sin^2(\pi\ssq)\!
+          \sum_{\gamma\ne 1} d_\gamma(z)n_\gamma
+                               \jm(z)^{-\nu}E_{\gamma z}.
+                                                  \label{correct}
+\end{align}
+In this formula $d_\gamma(z)$ denotes a difference of indicators,
+distinct from the constant matrix entry $d_\gamma$.
+The arcs are disjoint. They are locally finite since the
+nonvertical ones are semicircles with endpoints
+$-b_\gamma/a_\gamma,-d_\gamma/c_\gamma$ of distance
+$1/|a_\gamma c_\gamma|$, and vertical ones are translates by
+even integers. For a crossing move the contour locally to keep
+the pole on the original side. As $\gamma z$ crosses from right
+to left, upward along the detour and downward along the straight
+line is clockwise. By \eqref{res} and the differential $dw/i$,
+the correction before the sine factor is
+$-n_\gamma\jm(z)^{-\nu}E_{\gamma z}$, proving \eqref{correct}
+across the arc. On the imaginary axis the identity has zero
+residue and the other corrections vanish.
+
+For a nonzero correction the arc meets the segment from $i$ to
+$z$, where real parts are bounded by $T_0(z)$ and height is at
+least $1/T_0(z)$. Thus $|a_\gamma c_\gamma|\le T_0(z)$ for the
+semicircles, and all matrix entries and the number of terms are
+polynomially bounded. It follows using
+$\Im(\gamma z)=\Im z/|\jm(z)|^2$ that $T_0(\gamma z)$ and
+$|\jm(z)|^{-1}$ are polynomially bounded as well. This gives
+the required seminorm bounds for the Gaussians in the sum.
+Integrating $\ell'=\pi i c$ from $i$ gives
+$|\ell(z)|\le C T_0(z)^K$ by the theta series. Hence
+\eqref{transform} bounds $|n_\gamma|$ too.
+\section{Uniform bounds on the straight integral}
+
+Write $X\lesssim Y$ if $|X|\le C T_0(z)^K Y$ with fixed
+constants depending possibly on the desired seminorm and $d$.
+Put $r=|H|$, $x=h(iy)$ and $u=\log(x/r)$. We use
+\begin{align}
+  |\D(z)|&\lesssim r,\quad |\D(z)B(z)|\lesssim\sqrt r
+                                               &&(r\le1),\notag\\
+  |\D(z)|+|\D(z)B(z)|&\lesssim r^{1-l}
+                                               &&(r\ge1),\qquad
+  |\log r|\lesssim1 .                         \label{sizes}
+\end{align}
+For this, the theta constants have polynomial upper bounds and
+at least two of $|a|,|b|,|c|$ have inverse polynomial lower
+bounds. Indeed send $z$ to a modular fundamental domain, where
+$|b|,|c|$ are bounded below by the theta series at heights
+$\ge\sqrt3/2$. Transforming back permutes the entries up to
+phases and the common absolute factor is the ratio of the
+reduced height to the original height. Consequently
+$|ab|^{-1}\lesssim1+r$, using $r=|c|^2/|ab|$ if $|c|$ has
+the lower bound. Also $|ab|\lesssim(1+r)^{-1}$. Now
+$D/H=a^2b^2/(4\pi)$, $((a+b)/c)^2=1+4/H$ and
+\eqref{der} give \eqref{sizes}.
+
+It suffices to control the seminorms
+$\sup_{s\ge0}(1+s)^j|\partial_s^k\,\cdot\,|$ in the reciprocal
+variable. At the upper end split the seed as a sum of two
+Laurent series multiplying $1,\pi y$. Each series is holomorphic
+except possibly at zero on $|q_w|\le\delta/(1+r)$ for an absolute
+small $\delta>0$. Indeed $q_w h(w)$ is a unit, $|H/h(w)|\le1/2$
+there, and $a(w)+b(w)$ is a unit. The series have exponents
+$\ge1-l$. On that circle both are $\lesssim1$ by
+\eqref{sizes}, since $|J(w)/m(w)|=O(|q_w|^{-l})$ and
+$1/|h(w)-H|=O(|q_w|)$. Cauchy's formula gives
+\begin{align}
+ |u_k(z)|+|v_k(z)|&\lesssim(1+r)^{-k},\notag\\
+ |\Psi_z(iy)-P_z(y)|&\lesssim(1+y)(1+r)e^{-\pi y}
+          \quad(e^{-\pi y}\le\delta/(2(1+r))).               \label{tail}
+\end{align}
+Thus the elementary restored terms have polynomial bounds.
+The tail from the indicated height also does, even after
+multiplication by any fixed power of $1+y$, since that height
+is $O(1+|\log r|)$.
+
+Outside the near-pole interval $|u|\le1$ we have
+$|x-H|\ge c_0(x+r)$ for an absolute $c_0>0$. For $y\ge1$
+below the tail in \eqref{tail}, $x\asymp e^{\pi y}$,
+$x\le C(1+r)$, $J(iy)/m(iy)=O(x^l)$ and $B(iy)=O(1+y)$.
+This gives $|\Psi_z(iy)|\lesssim1+y$ by \eqref{sizes}, and the
+same bound holds for $P_z(y)$ by \eqref{tail}.
+For $y\le1$, inversion gives
+\[
+ x\asymp e^{-2\pi/y},\qquad
+       J(iy)/m(iy)=O(y^{\nu-2}\sqrt x),\qquad B(iy)=O(x).
+\]
+Using $\nu\ge2$ gives
+\[
+       |\Psi_z(iy)|\lesssim\sqrt x+\frac{\sqrt{rx}}{r+x}
+                           \le\sqrt x+e^{-|u|/2}.
+\]
+These estimates are integrable with any fixed powers of
+$1+y+1/y$ at polynomial cost. For the last term use
+$1/y\le C(1+|\log r|+|u|)$. This suffices for the Gaussian
+seminorms.
+
+On $|u|\le1$ use $x\asymp r$. Both $y$ and $1/y$ are bounded
+by $C(1+|\log r|)$, and $dy/du=1/(\pi(a(iy)+b(iy)))$ and its
+derivative are bounded by the endpoint expansions. The
+subtractions are bounded separately by \eqref{tail}. For
+$H=r e^{i\theta}$, $0<|\theta|\le\pi$, the unsubtracted integral
+on this interval before the sine factor is
+\begin{align*}
+ &\int_{-1}^1\frac{L_z(u,s)}{1-e^{i\theta-u}}\,du,\\
+ &L_z(u,s)=
+   \frac{J(iy)}{x m(iy)}\D(z)\big(B(iy)-B(z)\big)
+                                      \frac{dy}{du}e^{-\pi s y}.
+\end{align*}
+The numerator $L_z$ and its first $u$ derivative have polynomial
+bounds in each seminorm. For $y\ge1$ use $O(x^{l-1})$ for the
+first quotient and $O(1+y)$ for $B(iy)$, also for their
+$u$ derivatives. For $y\le1$ use $O(x^{-1/2})$ and $O(x)$
+respectively. These follow from the differentiable expansions
+above and \eqref{dd}. Apply \eqref{sizes} and $x\asymp r$.
+
+Subtracting $L_z(0,s)$ now gives a bounded integral in the
+stated sense since $u/(1-e^{i\theta-u})$ is uniformly bounded.
+For the constant term subtract $1/(u-i\theta)$ from
+$1/(1-e^{i\theta-u})$, leaving a bounded function by
+removability. The integral of $1/(u-i\theta)$ has modulus
+at most $\pi$.
+
+This proves the estimates of Proposition~\ref{continuation}.
+Holomorphy off the arcs and on locally deformed contours follows
+from the locally uniform integrable bounds there, including after
+the two endpoints are truncated and then restored. More explicitly
+one can integrate the Cauchy formula in $z$ in each seminorm, using
+completeness of Schwartz space. The corrections in
+\eqref{correct} continue the function across the arcs and are
+zero to second order at the integral $s$ in \eqref{low}. This
+proves the proposition by continuity and Fourier inversion.

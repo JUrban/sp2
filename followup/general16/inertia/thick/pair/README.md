@@ -25,3 +25,16 @@ The exact pair still passes all three [cubic tests](../../../power/quadratic/REA
 ~~~sh
 python -B cubic.py | diff -u cubic.log -
 ~~~
+## Benchmarks for wider weights
+
+[All counts](power.log) · [Code](power.py). For the mass at squared lengths $4+x$ sum $(1-x/h)_+^p$. Most relevant to the [new angular test](../../../power/combined.md) are the following results at $p=4$, each to within .01.
+
+| $h$ | $1.2$ | $1.4$ | $1.5$ | $1.6$ | $1.8$ | $2$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| Mass | 7134.47 | 7174.28 | 7193.95 | 7213.40 | 7251.66 | 7289.31 |
+
+The row $p=0$ in the log counts all $x<h$. There is mass between 7131 and 7132 through .4 but over 7634 through .6. These numbers concern the first spectral model. The [replacement](../../physical/onepair.pdf) keeps the discrete physical masses, while the continuous density can change. Run the following in this directory.
+
+~~~sh
+python -B power.py | diff -u power.log -
+~~~

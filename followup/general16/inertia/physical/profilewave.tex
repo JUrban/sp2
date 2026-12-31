@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A wave inequality and its sensitivity to spectral data},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SPECTRAL TESTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ch}{\chi}
+\newcommand{\one}{{\bf1}}
+\newcommand{\sph}{\mathbb S^{15}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\tagf}[1]{\texttt{#1}}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\we}{\omega}
+\begin{document}
+\begin{center}
+ {\Large\bfseries\color{ink} A wave inequality for sixteen-dimensional packings\\[4pt]
+ and its sensitivity to spectral data}\\[7pt]
+ {\small\color{leaf}Research draft \quad 31 December 2026}
+\end{center}
+
+\begin{abstract}
+We give an affine inequality on diffraction intensities for packings
+of unit balls. Its proof compares the same squared wave sampled at
+the centres and averaged over space. A bound for the fourth moment
+uses two successive truncations and a radial profile inside each ball.
+Disjoint balls also give a sampling estimate for all angular harmonics.
+The inequality rules out a particular spectrum suggested by a numerical
+density calculation, even in limits. We construct a second spectrum on
+exactly the same nodes satisfying the inequality, with total absolute
+change less than $1/8$ and with the first eighty Gaussian moments
+unchanged. This quantifies a limitation for applying the test to
+that calculation. The results are computer assisted. The general
+density bound is unchanged.
+\end{abstract}
+
+\section{Results}
+
+We normalize distances so that centres are at least two apart. The
+Fourier kernel is $e^{-2\pi i k\cdot x}$. For radial functions we
+display the argument of a Fourier transform as squared frequency
+$s=|k|^2$. Fix the reference number density
+\[
+             r=0.09487804109699087.
+\]
+Let $X$ be periodic with $N$ sites per cell of volume $V$. Put
+$b=N/(rV)$ and let $\mu$ give mass $1/(rV)$ per site on the period
+torus. Its mass is $b$. With $k$ ranging over the reciprocal lattice set
+\[
+ \chi_k(x)=e^{2\pi i k\cdot x},\quad
+ a_k=\int \chi_k\,d\mu,\quad
+ s_k=|k|^2,\quad m=\sum_k |a_k|^2\delta_{s_k}.
+\]
+Thus $m(\{0\})=b^2$. Let $m_*$ have mass one at zero and the 716
+positive atoms $(s_i,m_i)$ specified by the decimal rationals in
+\code{lens/model.txt}. For the statements below one can add any
+locally finite positive tail supported above $32.42$ to both models.
+
+\begin{theorem}\label{main}
+There is an affine test
+\begin{equation}\label{affine}
+  \LL(b,m)=c_0+c_1b+\int K(s)\,dm(s)
+\end{equation}
+with smooth $K$ supported on $[0,32.42]$, satisfying
+$\LL(b,m)\le 0$ for every periodic packing. It also holds on
+limits of mixtures and on limiting spectra from growing cubes
+as specified in Section~\ref{limits}. Yet $\LL(1,m_*)>673000$.
+\end{theorem}
+
+\begin{theorem}\label{undo}
+There is a positive $m'$ with the same nodes, the same atom at zero
+and $\LL(1,m')<-9000$. The changes $d_i$ to the other masses satisfy
+\begin{equation}\label{undo1}
+ \sum_i |d_i|<1/8,\qquad
+ \sum_i d_i e^{-\pi^2s_i/2}P(s_i)=0\quad(\deg P\le79).
+\end{equation}
+\end{theorem}
+\paragraph{Scope.}
+The reference $r$ and the list come from the approximate dual
+variables for a density calculation with a radial polynomial of
+degree 79 and three weighted contact inequalities. The origin of the
+list is immaterial for either proof. In particular we make no
+assertion about exact feasibility of the numerical dual or realization
+of $m'$ by a packing. Theorem~\ref{undo} applies to any test of
+positive frequencies depending only on the eighty moments in
+\eqref{undo1}. On these data such tests cannot distinguish $m_*$ and
+$m'$, even if the inequalities are rescaled or recombined.
+The two large scores depend on a choice of units.
+
+\section{A comparison of two integrals}\label{compare}
+
+Integration without a measure on the torus uses normalized volume.
+Write
+\[
+  \T g(x)=\frac{1}{r}\sum_{p\in X}g(x-p).
+\]
+Its Fourier coefficients are $\widehat g(s_k)\bar a_k$ for a radial
+Schwartz function or a bounded radial function of compact support. Put
+\[
+ q=2.22443812,\quad I=[q-.08,q+.08],\quad
+ \delta=.0183,\qquad
+ x_s=\frac{\sqrt{s/q}-1}{\delta}\quad(s\in I).
+\]
+Then $|x_s|\le 1$. Fix a smooth cutoff $\eta$ between zero and one,
+equal to one for $|s-q|\le .079$ and supported in $I$. Set
+\[
+ w(s)=\eta(s)e^{-3(s-q)},\quad
+ F=\sum_k w(s_k)\bar a_k\chi_k,\quad
+ M_i=\int_I w(s)^2 x_s^{2i}\,dm(s),\quad M=M_0=\int F^2 .
+\]
+This wave is real. Only finitely many $k$ occur. We will compare an
+upper and a lower estimate on $\int F^2\T H$ for one signed radial
+kernel $H$.
+
+\subsection{The profile and four physical bounds}
+
+All functions of distance in the following formulas are radial
+functions on $\R^{16}$. On the open unit ball take
+\[
+ p(y)=7384\sum_{j=0}^{47}
+ \frac{7!(-\pi^2 q |y|^2)^j}{j!(j+7)!},\qquad
+ Z=(A+2p)^2,\quad Q=Z-A^2 .
+\]
+Extend all three functions by zero off the ball. We use
+\[
+ A=915,\quad B=12900,\quad C=3480000000,\quad
+ \gamma=.00080137,\quad P_0=7384.
+\]
+We have $0\le p\le P_0$ and $B\ge A+P_0$. Write $\Pi=r\T(p^2)$.
+Disjointness gives $\sqrt\Pi=r\T p$. The profile approximates the
+spherical average of $F$ about a site at the model spectrum.
+The argument only uses its stated bounds and explicit integrals.
+
+Use the real Schwartz functions $R,E,g_+,g_-$ specified below.
+For each one put $g_0=\widehat g(0)$ and $J_g=\T g-g_0$ (thus $R_0$
+is the integral of $R$). We verify for all packings
+\begin{equation}\label{minor}
+    J_R\le C,\qquad |J_E|\le B,\qquad
+    J_{g_+}\le A+\sqrt\Pi,\qquad J_{g_-}\ge -A.
+\end{equation}
+We emphasize that the subtracted constant is independent of $b$.
+
+\paragraph{Input functions.}
+The four lists in \tagf{lens/kernels.json} are named
+\tagf{R}, \tagf{E}, \tagf{upper} and \tagf{lower}, respectively.
+For each, the first two integers give a positive rational rate $a$
+as their quotient. The last list gives exact rational coefficients
+$c_j$ in increasing order from $j=0$. Define
+\[
+ U_j(y)=\sum_{i=0}^j {j\choose i}\frac{7!(-2y)^i}{(7+i)!}.
+\]
+Our convention is
+\begin{align*}
+ g(z)&=(a/\pi)^8 e^{-a|z|^2}\sum_j(-1)^j c_j U_j(a|z|^2),\\
+ \widehat g(s)&=e^{-\pi^2s/a}\sum_j c_j U_j(\pi^2s/a).
+\end{align*}
+Indeed $\sum_j {j+7\choose7}U_j(y)t^j=(1-t)^{-8}
+\exp(-2yt/(1-t))$. Multiplying by the Gaussian and taking its
+Fourier transform replaces $t$ by $-t$ at the reciprocal rate.
+
+\subsection{Two truncations}
+
+Let $D^2,e_1^2,e_2^2$ majorize respectively
+\[
+ \norm{J_R}_2^2,\quad \norm{F-J_E}_2^2,\quad
+ \norm{F-J_{g_+}}_2^2+\norm{F-J_{g_-}}_2^2.
+\]
+In this notation $D,e_i$ are nonnegative. Put
+\[
+       H=R-\gamma r Q,\qquad T=\int F^2\,\T H .
+\]
+
+\begin{lemma}\label{upper}
+Under \eqref{minor},
+\begin{align}
+ T\le{}& R_0 M+\int J_R\Pi+\frac{D^2}{4\gamma}
+  +\gamma\left(A^2 M-2r\int\widehat{Zp}\,w\,dm
+                         +rb\int_{\R^{16}}Zp^2\right)\notag\\
+ &+2BDe_1+(B+A+P_0)De_2+Ce_1^2.\label{raw}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Clip $F$ pointwise to $[-B,B]$ and then to $[-A,A+\sqrt\Pi]$,
+obtaining $F_1$ and $F_2$. By \eqref{minor},
+$\norm{F-F_1}_2\le e_1$ and $\norm{F_1-F_2}_2\le
+\norm{F-F_2}_2\le e_2$. For the last bound, compare separately on
+the sets above the upper limit and below the lower limit.
+
+In $F^2-F_1^2=2F_1(F-F_1)+(F-F_1)^2$, the second term costs
+at most $Ce_1^2$ when integrated against $J_R$. The other term
+and $F_1^2-F_2^2$ cost at most $2BDe_1+(B+A+P_0)De_2$ by
+Cauchy--Schwarz. Also
+\[
+ \int J_R F_2^2\le \int J_R\Pi+\frac{D^2}{4\gamma}
+                         +\gamma\int(F_2^2-\Pi)^2 .
+\]
+At points inside a ball use the corresponding translates of $p,Z$.
+There $|F_2+p|\le A+2p$ and $|F_2-p|\le |F-p|$. Outside all
+open balls $F_2^4\le A^2F^2$. Therefore
+\[
+ \int (F_2^2-\Pi)^2\le A^2 M+r\int F^2\T Q
+            -2r\int F\T(Zp)+rb\int_{\R^{16}}Zp^2 .
+\]
+Use Parseval on the mixed term, add $R_0M$ and move the term
+with $\T Q$ to the left. This proves \eqref{raw}.
+\end{proof}
+\subsection{An affine upper bound with compact support}\label{gauss}
+
+Let $\sigma$ be a smooth function between zero and one, equal to one
+up to $32.4185$ and zero from $32.42$ on. All choices of $\eta,\sigma$
+with the stated properties give both theorems. For $g$ one of the
+four kernels and $v=0$ or $w$, use
+\[
+  W(g,v)=\int\sigma(\widehat g-v)^2\,dm+(1-2b)g_0^2+10^{-8}b.
+\]
+Use the following affine expressions for the squares and the mixed term
+in Lemma~\ref{upper}:
+\begin{align*}
+ D^2 &= W(R,0),\qquad e_1^2=W(E,w),\qquad
+ e_2^2=W(g_+,w)+W(g_-,w),\\
+ U&=r\int\sigma\widehat R\,\widehat{p^2}\,dm
+             -rbR_0\widehat{p^2}(0)+10b .
+\end{align*}
+For the product $De_i$ put
+\[
+  Y_i=\tfrac12\left(\frac{E_i}{73}D^2+\frac{73}{E_i}e_i^2\right),
+             \qquad E_1=.0078,\quad E_2=.103.
+\]
+Define $\mathcal U$ by the right side of \eqref{raw} with
+$\int J_R\Pi$ replaced by $U$ and $De_i$ by $Y_i$.
+Only the squared expressions occur, so this defines $\mathcal U$
+on arbitrary $(b,m)$.
+
+\begin{lemma}
+For every periodic packing, $T\le\mathcal U$.
+\end{lemma}
+
+\begin{proof}
+Put $c=.24$ and $s_0=32.4$. Poisson summation of a Gaussian gives
+\[
+ \int e^{-c(s-s_0)}\,dm(s)\le
+ \frac{b}{r}(\pi/c)^8 e^{cs_0}
+ \left(1+\sum_{n\ge2}(n+2)^{16}e^{-40 n^2}\right)<10^{14}b
+\]
+for $b>0$. Indeed the real exponent rate $\pi^2/c$ is greater
+than $40$. For each centre at most $(n+2)^{16}$ points can be
+at distances in $[n,n+1)$ by disjoint unit balls. The series after
+its first term is bounded geometrically with ratio $1/2$.
+The empty packing is immediate.
+
+For each of our kernels \tagf{score.py} checks
+\begin{equation}\label{hatdecay}
+   |\widehat g(s)|\le 10^{-11}e^{-c(s-s_0)/2}\qquad(s\ge s_0).
+\end{equation}
+Specifically write $\widehat g(s)=e^{-as}P(as)$, now using $a$ for
+its frequency rate, and $P(as_0+y)=\sum p_j y^j$. The code bounds
+$\max_j e^{-as_0}|p_j|j!/(1-c/(2a))^j$ by $10^{-11}$ and uses
+the exponential series. Hence $\int(1-\sigma)|\widehat g|^2\,dm\le
+10^{-8}b$. Parseval gives the stated majorants for all three
+squared norms. The term $(1-2b)g_0^2$ corrects the zero mode
+when the constant $g_0$ is subtracted.
+
+We have $\int J_R\Pi=r\int\widehat R\,\widehat{p^2}\,dm-
+rbR_0\widehat{p^2}(0)$ by Parseval. The part removed by $\sigma$
+has modulus at most $(10^{-8}b)^{1/2}\norm{\Pi}_2\le10b$ since
+$\norm{\Pi}_2^2=rb\int_{\R^{16}}p^4\le 10^{10}b$.
+Finally $De_i\le Y_i$. In particular no frequency cutoff was
+applied directly to a clipped field.
+\end{proof}

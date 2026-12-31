@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 22:00 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 22:29 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** For quarter squared distances and a common sign, a violation cannot contain an even part of [mass 12.8 in units of 256 times number density](repeated/anchor/phase/quarter/README.md). Test whether the three successive binary selections and character bounds can force that much. First handle a nontrivial range of low and high ranks. Then see if a direct reduction avoids summing errors across three levels. Also ask whether the [one-point inequalities](repeated/anchor/phase/README.md) extend beyond the eighth grid.
+**First decision.** Extend the [sharp quarter-grid bound](repeated/fourth/third/README.md) under a common sine sign from the two unimodular grids to arbitrary quarter distances. Try passing to maximal even lattices at each step. The three selection costs should be much smaller when the determinant has an odd factor, and the final even lattice has strong root and glue tests. Assess determinant eight separately. Then return to variable denominators and the sign hypothesis itself.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

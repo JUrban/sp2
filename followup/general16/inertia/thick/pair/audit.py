@@ -87,10 +87,10 @@ def volume(spectral):
     return R.pi() ** 8 * (R(19) / 2 if spectral else R(4)) ** 8 / 40320
 
 
-def solve(A, B):
+def solve(A, B, *, rho=Fraction("0.09484")):
     ctx.prec = 1050
     n = 256
-    r = R(9484) / 100000
+    r = R(rho.numerator) / rho.denominator
     a, b = volume(False), volume(True)
     c = (a * b).sqrt()
     lam = (b / a).sqrt()

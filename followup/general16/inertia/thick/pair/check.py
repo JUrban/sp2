@@ -109,7 +109,7 @@ def norm(v):
     return sum(t * t for t in v).sqrt()
 
 
-def finite(A, B):
+def finite(A, B, *, rho=RHO, max_norm=63000000, mass=4 * 10**12):
     # Radial L^2 norms are in the two original physical units.
     ctx.prec = 512
     a, b = volumes()
@@ -130,7 +130,7 @@ def finite(A, B):
         g[0] += f
         return [-x for x in (D.transpose() * col([v * t for v, t in zip(T, g)])).entries()]
 
-    U = [a * t for t in rhs(B, ball(RHO))]
+    U = [a * t for t in rhs(B, ball(rho))]
     V = [b * t for t in rhs(A, 1)]
     S = col(U[:N])
     R = col(V[:N])
@@ -139,14 +139,14 @@ def finite(A, B):
     U[:N] = ((X + Y) / 2).entries()
     V[:N] = ((X - Y) / 2).entries()
     for L in U, V:
-        assert norm(L) < 63000000
+        assert norm(L) < max_norm
         assert all(t.rad() < arb("1e-50") for t in L)
     # Off subspace the inverse is the identity.
     matrix_error = a * b * tail(N, 1)
-    source_error = (a * 4 * 10**12 + b * 10**10) * tail(P, ball(Z))
+    source_error = (a * mass + b * 10**10) * tail(P, ball(Z))
     assert matrix_error < arb("1e-60")
     assert source_error < arb("1e-40")
-    assert 2 * 10**22 * (source_error + 2 * 63000000 * matrix_error) < arb("1e-15")
+    assert 2 * 10**22 * (source_error + 2 * max_norm * matrix_error) < arb("1e-15")
     print("operator error", float(matrix_error), "source error", float(source_error))
     print("finite norms", float(norm(U)), float(norm(V)))
     # Midpoints are dyadic and can be reused at increased precision.
@@ -156,11 +156,11 @@ def finite(A, B):
 UNIT = 1 << 90
 
 
-def verify(p, r2, k=0, depth=0):
+def verify(p, r2, k=0, depth=0, denominator=1000):
     # x=r2*(k+y)/2^depth, 0<=y<=1. Rounding is downwards.
     if r2 * (k + 1) <= 1 << depth:
         return 0
-    if sum(t for t in p[1:] if t < 0) + p[0] >= UNIT // 1000:
+    if sum(t for t in p[1:] if t < 0) + p[0] >= UNIT // denominator:
         return 1
     assert depth < 24, (r2, k, depth, p[0])
     d = len(p) - 1
@@ -171,20 +171,22 @@ def verify(p, r2, k=0, depth=0):
     right = [int(t) >> d for t in val.coeffs()]
     while len(right) > 1 and not right[-1]:
         right.pop()
-    return verify(left, r2, 2 * k, depth + 1) + verify(right, r2, 2 * k + 1, depth + 1)
+    return verify(left, r2, 2 * k, depth + 1, denominator) + verify(
+        right, r2, 2 * k + 1, depth + 1, denominator
+    )
 
 
-def exterior(A, U, physical):
+def exterior(A, U, physical, *, rho=RHO, max_norm=63000000, mass=4 * 10**12, denominator=1000):
     R, n, ctx.prec = (13, 1800, 2320) if physical else (6, 850, 1320)
     a, b = volumes()
     v = b if physical else a
-    base = ball(RHO) if physical else arb(1)
+    base = ball(rho) if physical else arb(1)
     # Absolute bound by |J_7|<=1, Cauchy and integral of x^-7.
-    far = sum(ball(w) / ball(x).sqrt() ** 7 for x, w in A) + v * arb(8).sqrt() * 63000001
+    far = sum(ball(w) / ball(x).sqrt() ** 7 for x, w in A) + v * arb(8).sqrt() * (max_norm + 1)
     limit = far * 645120 / (2 * arb.pi() * arb(38).sqrt() * R) ** 7
     print(R, "tail from this radius", float(limit), "<", float(base))
     assert limit < base
-    rem = tail(n, ball(Z) * R * R) * (4 * 10**12 + v * 63000000)
+    rem = tail(n, ball(Z) * R * R) * (mass + v * max_norm)
     assert rem < arb("1e-18")
     t = powers(A, n)
     # Continuous moments for our midpoint Jacobi polynomials.
@@ -215,7 +217,7 @@ def exterior(A, U, physical):
         "bits",
         flush=True,
     )
-    leaves = verify(out, R * R)
+    leaves = verify(out, R * R, denominator=denominator)
     print("checked", leaves, "intervals", flush=True)
 
 

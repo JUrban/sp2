@@ -22,15 +22,15 @@ from check import (
 n = 256
 
 
-def coefficients(B, V):
+def coefficients(B, V, *, rho=Q("0.09484"), max_norm=63000000, mass=4 * 10**12):
     # Physical density as a polynomial in x = squared radius / 4.
     v = volumes()[1]
     t = powers(B, n)
     r = roots(P)
     for i, f in enumerate(factors(n)):
         continuous = sum(a * b for a, b in zip(V, jacobi_row(i, r)))
-        yield (t[i] + v * continuous) * f + (0 if i else ball(Q("0.09484")))
-    assert tail(n, ball(Z) * 3 / 2) * (4 * 10**12 + v * 63000000) < arb("1e-18")
+        yield (t[i] + v * continuous) * f + (0 if i else ball(rho))
+    assert tail(n, ball(Z) * 3 / 2) * (mass + v * max_norm) < arb("1e-18")
     assert (arb("1e-18") + v * arb("1e-14")) * volumes()[0] ** 2 * (arb(3) / 2) ** 8 < arb("0.001")
 
 

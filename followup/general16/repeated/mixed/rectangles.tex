@@ -1,0 +1,307 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Separating odd and dyadic distance residues in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PHASE RECTANGLES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Separating odd and dyadic distance residues\\[3pt]
+in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+We bound the density lost on restricting a packing in
+complementary distance bands to a subset with only dyadic
+squared distances. In particular if the squared distances
+have a common odd denominator, a violation of the
+Barnes--Wall bound would have a subset with integer
+squared distances carrying over $11.5/16$ of the target
+density. The loss estimate improves if every excluded
+site has noninteger squared distances to a large part
+of the retained set. The proof uses the angle occupied
+by a rectangle of a phase matrix and a count by Parseval.
+\end{abstract}
+
+\section{Setup}
+
+Let $P$ be a set in $\R^{16}$ with mutual distances at
+least two. Write $Q(x)=|x|^2/2$. Suppose
+\begin{equation}\label{bands}
+       \sin(\pi Q(x-y))\le0\qquad (x,y\in P)
+\end{equation}
+or the reverse inequality throughout. Fix a power of
+two $l\ge1$ and an odd positive integer $m$ such that
+\begin{equation}\label{denom}
+              lm Q(x-y)\in\Z\qquad(x,y\in P).
+\end{equation}
+The case $l=1$ is settled in \cite{odd}. Here we are
+especially interested in $l=2$. In that case the
+\emph{squared} distances have a common odd denominator.
+The \emph{half-squared} distances need not do so.
+
+Use mass in units of 256 times number density. Take a
+sequence of balls along which $P$ attains upper uniform
+number density $\dens(P)$ in the limit, passing to further
+subsequences when necessary. Write $P_0=256\dens(P)$.
+The Barnes--Wall target is $P_0=16$. Assume full affine
+span, translate a site to zero, and let
+\[
+  M=\Z P,\qquad K=M\cap2M^*,\qquad
+  E=[M^*:K/2]^{-1/2}\le1 .
+\]
+The lattice $\sqrt{lm}\, M$ is even integral by
+polarization, with discreteness following by testing
+products with a basis, so $K$ has finite index in $M$.
+Define
+\[
+ b_l=\csc\frac{\pi}{2l},\qquad
+ c_l=\max_{0\le t\le\pi}\frac{2\sin^2(lt)}{\sin t},
+\]
+using zero at the endpoints. Thus $b_1=1$, $c_1=2$,
+$b_2=\sqrt2$, $c_2=16/(3\sqrt3)$, and $c_l\le2l$
+by $|\sin(lt)|\le\min(1,l\sin t)$.
+
+\begin{theorem}\label{main}
+There is a subset $X\subseteq P$ on which
+$l Q(x-y)\in\Z$ for all pairs, with masses $F$ on
+$X$ and $Y$ on $P\setminus X$ satisfying
+\[
+         F+Y=P_0,\qquad Y\le (b_l+c_l) E.
+\]
+If $P_0>(b_l+c_l)E$, we can take $X$ to consist of
+all sites on a translate of a lattice $N$ between
+$K$ and $M$, maximal for $l Q(N)\subseteq\Z$.
+Write $V=\cov N$ and factor $M/K$ into its part of
+odd order $g^2$ and its part of two-power order $H^2$.
+Put $h=(VEH/256)^2$, a positive odd integer.
+If every excluded site has $lQ$ nonintegral to mass
+at least $A>0$ on $X$, then
+\begin{equation}\label{loss}
+                   AY\le 3 b_l^2 E^2/\sqrt h .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the nonsingular product $x\cdot y/2\bmod1$ on $M/K$.
+The odd and two-primary parts $G,B$ are orthogonal with
+nonsingular restrictions. We call $i\in G$ a label and
+$w\in B$ a dyadic class. The form $l Q\bmod1$ descends
+to $M/K$ because $K$ has even norms and pairs evenly
+with $M$. Its values have odd order, and it factors
+through $G$ since $Q(nx)=n^2Q(x)$. Its polar form is
+the product above multiplied by $2l$ and is nonsingular
+on $G$. Two labels are incompatible if $lQ$ is nonzero
+modulo one on their difference.
+
+Each pair $(i,w)$ specifies a coset of $K$. Its available
+mass is $E/(gH)$ by $\cov K=256gH/E$. Let $f_i$ be the
+limiting occupied fraction on label $i$ and use
+$v_i=EH f_i$, so its mass is $v_i/g$.
+For sites in a ball of volume $W$ write
+\[
+        U_t(x,y)=\exp(2\pi i t Q(x-y)).
+\]
+Up to unit row and column factors, $U_{1/2}$ consists
+of the character table on $G\times B$ with restrictions
+and repetitions. Thus $\limsup (256/W)\|U_{1/2}\|\le E$,
+since the table norm is $gH$. On a rectangle of two fixed
+odd labels the same bound improves to $E/g$ since
+only the table on $B$ is needed and it has norm $H$.
+In both cases the multiplicity of each index is at
+most $EW/(256gH)+o(W)$.
+\paragraph{A rectangle of phases.}
+For incompatible $i,j$ the entries of $U_{1/2}$ on
+their rectangle lie on $l$ consecutive points of a
+rotated regular $2l$-gon. Indeed $Q(x-y)$ has a fixed
+residue modulo $1/l$, and no vertex on the real axis
+is possible. Condition \eqref{bands} retains just one
+semicircle. The projection of every entry on the
+bisector is at least $\sin(\pi/(2l))=1/b_l$.
+Applying the rectangle norm bound to the two unit
+indicators yields
+\begin{equation}\label{product}
+                 v_i v_j\le b_l^2 E^2 .
+\end{equation}
+This holds trivially if either fraction vanishes.
+
+\paragraph{The low labels.}
+Use the entrywise inequality
+\[
+      1\le \Re U_l+c_l|\Im U_{1/2}|,
+\]
+by the definition of $c_l$. On a collection of labels
+of total mass $b$, the real part of the sum of
+$U_l$, multiplied by $(256/W)^2$ in the limit, is at
+most $g\sum_i (v_i/g)^2\le b\max_i v_i$, with the
+indices restricted to the collection. Indeed $U_l$
+uses just the table of norm $g$ on $G$, up to phases
+constant within labels. The imaginary part in the
+inequality has a fixed sign, so
+\begin{equation}\label{low}
+                   b^2\le b(\max_i v_i+c_l E).
+\end{equation}
+In particular the labels $v_i\le b_l E$ have mass at
+most $(b_l+c_l)E$. The other labels are pairwise
+compatible by \eqref{product}, which proves the first
+assertion.
+
+When the mass exceeds this threshold, translate by a
+site on one of the larger labels. All larger labels now
+generate a totally singular subgroup of $G$ by polarization.
+Extend to a maximal such subgroup $S$. Use its full preimage
+$N$ and $X=P\cap N$ in the new coordinates. Then $N$
+is maximal as claimed, $V=256g/(EH |S|)$, and
+$h=g^2/|S|^2=|S^\perp/S|$. This proves all assertions
+except \eqref{loss}.
+
+\paragraph{How many dyadic classes can meet a label?}
+Fix $i\in S$ with $f_i>0$.
+Let $a(w)$ be the sum of $\exp(\pi i Q(x))$ on sites
+of type $(i,w)$ in the ball, normalized by the available
+population $W/\cov K$. Take subsequential limits.
+If the occupied fractions there are $f(i,w)$ then
+\[
+ \sum_w |a(w)|^2\le\sum_w f(i,w)^2\le\sum_w f(i,w)=H^2 f_i .
+\]
+For an exterior site $y$ with label incompatible with
+$i$ and dyadic class $z$, the Fourier coefficient
+\[
+       \sum_{w\in B} a(w)\exp(-2\pi i\langle w,z\rangle)
+\]
+has modulus at least $H^2 f_i/b_l$, with the product
+on $B$ defined at the start of the proof.
+Indeed up to one unit multiplier the sum is the
+normalized sum of $U_{1/2}(x,y)$ over the fixed label
+$i$. Use the bisector estimate even when $y$ itself
+occurs in a class of zero density. Parseval bounds the
+number of such $z$ by $b_l^2/f_i$.
+
+On sites of any one dyadic class the two matrices
+$U_{1/2},U_1$ use tables on $G$ of norm $g$ because
+both multipliers on $G$ are units. Each label occurs
+at most $EW/(256gH)+o(W)$ times. Summing
+$1\le\Re U_1+2|\Im U_{1/2}|$ bounds the mass of the
+class by $3E/H$. If $d$ dyadic classes occur outside,
+count them against the labels in $S$ with which they
+have at least one incompatible pair. Thus
+\[
+           dA\le\sum_{i\in S:\, f_i>0}
+                   \frac{v_i}{g}\frac{b_l^2}{f_i}
+                      \le \frac{EH b_l^2}{\sqrt h}.
+\]
+Multiply by the mass bound per class to obtain
+\eqref{loss}.
+\end{proof}
+
+\section{Consequences}
+
+\begin{cor}\label{case}
+For $l=2$ and $P_0>16$ the set $X$ has mass
+$F>16-4.494E>11.5$ and all squared separations integral.
+Its upper uniform density is at most $1/16$.
+Each exterior site has integral squared separation
+to either no point of $N$ or one layer of odd index at
+least three. If $Z<F$ bounds the mass of $X$ on every
+such layer then
+\begin{equation}\label{final}
+           (16-F)(F-Z)<6E^2/\sqrt h .
+\end{equation}
+\end{cor}
+\begin{proof}
+Use $\sqrt2+16/(3\sqrt3)<4.494$. Apply \cite{integer}
+to $X$, since the allowed odd squared separations
+have one residue modulo four. For an exterior site $y$,
+the compatibility condition at $x\in N$ is
+$2x\cdot y=|y|^2\bmod1$. Its solutions if nonempty
+form a coset of a sublattice of index dividing $m$.
+Index one would make $N+\Z y$ a larger lattice with
+integral squared lengths. Thus $A=F-Z$ works in
+\eqref{loss}.
+\end{proof}
+
+There is a second way to combine the bounds. Under the
+hypothesis on $A$ in Theorem~\ref{main}, every exterior
+label $j$ has $v_j A\le b_l^2 E^2/\sqrt h$ by summing
+\eqref{product} on incompatible labels in $S$ and
+dividing by $g$. Equation \eqref{low} gives
+\[
+          Y\le c_l E+\frac{b_l^2 E^2}{\sqrt h A}.
+\]
+Also the mass of all sites incompatible with any one
+fixed label $i$ with $v_i>0$ is at most
+$3 b_l^2 E^2/v_i$ by the same Parseval count.
+The estimates still allow an excess over 16 in general.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{odd}
+\emph{Odd denominators in the complementary distance bands
+in dimension sixteen}, \href{../oddall/odd.pdf}{odd.pdf}.
+\bibitem{integer}
+\emph{A sharp bound in dimension sixteen for integral squared
+distances with one odd residue},
+\href{../odd/integer/integer.pdf}{integer.pdf}.
+\end{thebibliography}
+\end{document}

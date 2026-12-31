@@ -68,7 +68,7 @@ def test(path=source, full=True):
     if full:
         assert contact < 6999
         assert all(t < x for t, x in zip(weights, (7040, 7045, 7070, 7100, 7150), strict=True))
-        check.exterior(A, U, False, upper=100, denominator=100000, **options)
+        check.exterior(A, U, False, upper=4, denominator=100000, **options)
         check.exterior(B, V, True, denominator=100000, **options)
     return A, B, density
 

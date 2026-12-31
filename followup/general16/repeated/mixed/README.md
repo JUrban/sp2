@@ -1,5 +1,7 @@
 # The first mixed denominators
 
+**[Transitivity on the sites suffices](separated.pdf)** · [Source](separated.tex) · [Calculations](separated.py) · [First plan](separated.md). The latest draft removes the determinant restriction when having integral squared distance is an equivalence relation on the set of centers. Equivalently, no triangle of centers has exactly two integral squared sides. The sharp bound holds. If even one squared distance is nonintegral the density is at most $4095/4096$ of the target. This includes every cyclic odd quotient, without a squarefree hypothesis. The earlier theorem below still gives a slightly larger gap in its cases.
+
 [Four-page theorem](pure.pdf) · [LaTeX](pure.tex) · [Three-page phase estimate](rectangles.pdf) · [LaTeX](rectangles.tex)
 
 Take two-separated centers in dimension sixteen. Assume that **squared** distances have a common odd denominator and avoid all open intervals $(4j,4j+2)$, or avoid all $(4j+2,4j+4)$. Here odd integer and noninteger squared distances can occur together. The example in the last section of the theorem has squared distances $7$, $22/3$ and $43/3$.
@@ -26,6 +28,7 @@ Run the following checks with standard Python and assertions enabled. They check
 python -ISB integer.py | diff -u integer.log -
 python -ISB repeat.py | diff -u repeat.log -
 python -ISB example.py | diff -u example.log -
+python -ISB separated.py | diff -u separated.log -
 ~~~
 
-The first check gives the coefficient table with 225 comparisons after the cutoff. The second keeps the full exponent and removes radicals by squaring. The last checks the example, constants and representative scale factors. See also the [initial projection idea](plan.md), [determinant plan](anisotropic.md) and [the sharp bound for odd denominators of half the squared distance](../oddall/README.md).
+The first check gives the coefficient table with 225 comparisons after the cutoff. The second keeps the full exponent and removes radicals by squaring. The third checks the example, constants and representative scale factors. The last checks the binary dimension bounds, the wider stability range and the even-order vacancy constants. See also the [initial projection idea](plan.md), [determinant plan](anisotropic.md) and [the sharp bound for odd denominators of half the squared distance](../oddall/README.md).

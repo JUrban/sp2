@@ -1,0 +1,8 @@
+# Can the wave see the extra four frequencies?
+
+December 31, 10:31 UTC. [The obstruction](../gaps/nine.pdf) applies to selectors supported on $(2.1,2.4)$. Test all six spectral radii, including 2, 2.1, 2.4 and 2.6. This is a feasibility question for a new method, separate from improving the unconditional density.
+
+1. For a finite list of squared frequencies the angular kernel has one matrix per harmonic degree. Integrate the auxiliary harmonic inequalities against Blichfeldt weights. A positive semidefinite matrix on the six inputs at auxiliary degree $j$ pays for all outputs of the projection. Optimize the signed kernel with this matrix correction retained. Each corrected angular matrix should be positive semidefinite. For the zero mode keep the squared mean, which is nonlinear in the measured intensities.
+2. Fit upper and lower clipping levels independently. If the second clipping interval at a point is $[-H_-,p+H_+]$, let $H=(H_++H_-)/2$ and $\alpha=(H_+-H_-)/2$. For the clipped wave $F_2$, bound $|F_2+p-\alpha|$ by $H+2p$. The extra term $\alpha\int J_R(F-p)$ only uses pair statistics. The numerical fit predicts that this change from a common clipping level pays for much of the angular cost.
+3. Re-evaluate the promising fits over the exact continuum. A finite list of atoms can be tested on a limiting diffraction measure by taking shrinking annuli. Derive a witness for nearby data if feasible. Check the original low frequency perturbations too.
+4. A single model will not establish a density improvement. Keep a criterion for failure. If even the reoptimized six-radius test has no margin, a new formulation is needed. If it does have margin, identify what can be retained as radii vary and when new masses appear elsewhere.

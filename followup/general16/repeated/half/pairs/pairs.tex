@@ -1,0 +1,824 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Opposite pairs and a binary plane in sphere packing},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}A BINARY PLANE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\mass}{\mathfrak m}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Opposite pairs and a binary plane in sphere packing}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+We obtain a strict density gap in dimension sixteen when
+the squared distances are half-integral, lie in alternating bands
+and define a binary plane after removing a singular radical.
+We use two tests on opposite pairs. A quadratic phase estimate
+bounds the mass of pairs with a prescribed difference in terms
+of the exterior points that rotate the phase. A signed count
+on a smaller lattice then forces more root steps than its
+vacancies can accommodate.
+\end{abstract}
+
+\section{Statement}
+
+Let $P\subset\R^{16}$ have minimum separation at least two. Write
+$\dens$ for upper uniform number density, the limsup as
+$R\to\infty$ of the supremum of
+$\#(P\cap B_R(a))/\vol B_R(a)$ over $a\in\R^{16}$.
+Assume
+\begin{equation}\label{bands}
+       2|x-y|^2\in\Z,\qquad
+       \sin(\pi|x-y|^2/2)\le0\qquad (x,y\in P)
+\end{equation}
+or the same conditions with $\ge0$ throughout. For the
+displayed sign the squared distances between distinct points
+are four or half-integers, including integers, in
+$[6,8],[10,12],[14,16],\ldots$.
+
+Translate a site to zero and put $M=\Z(P-P)$.
+By polarization $2M$ is even integral. On $M/2M$ take
+\[
+ q(x)=2|x|^2\bmod2,\qquad [x,y]_0=4x\cdot y\bmod2.
+\]
+The product is the polar form of $q$.
+
+\begin{theorem}\label{main}
+If the polar form has rank two and $q$ vanishes on its
+radical, then
+\[
+            256\dens(P)<15.995 .
+\]
+Thus the upper ball density is less than $3199/3200$ times
+$\pi^8/(16\cdot 8!)$.
+\end{theorem}
+
+This covers both types of nonsingular quadratic plane over
+$\F_2$ in the quotient. The split plane requires the argument
+below. When $q$ does not vanish on the radical, the
+hypothesis fails even if the polar rank is two. The theorem
+does not settle all half-integral squared distances, or the
+general packing problem.
+
+We work in mass units of 256 times number density. Take
+expanding balls realizing the upper density and common
+subsequences giving limits for the finitely many parts used
+below. Write $\mass$ for the resulting masses. We keep
+all occurring classes, even those of zero mass.
+Counts using bounded steps have negligible boundary errors
+since all sites are separated.
+\section{An estimate using pairs}
+
+This section works even for arbitrary real squared distances,
+retaining just the sine condition and separation.
+Fix $r\in\R^{16}$ and let $L$ be even integral with $r\in L$.
+For any $S\subset P\cap L$ with $S+2r\subset P$, take
+$Y\subset P$ and put
+\[
+  w_r(y)=\begin{cases}
+     |\sin(\pi r\cdot y)|&r\cdot y\notin\tfrac12+\Z,\\
+     0&\text{otherwise}.
+  \end{cases}
+\]
+Use simultaneous mass limits, including weighted counts.
+
+\begin{lemma}\label{op}
+One has
+\[
+   \mass(S)\int_Y w_r(y)^2\,d\mass(y)\le1 .
+\]
+In particular if $4r\cdot y$ is odd for all $y\in Y$ then
+$\mass(S)\mass(Y)\le2$.
+\end{lemma}
+\begin{proof}
+Write $E_{x,y}=\exp(\pi i|x-y|^2/2)$.
+On sites in a ball of volume $V$ the operator norm of $E$
+is at most $V/256+o(V)$ by \cite[Theorem 1]{phase}
+with $t=1/2$. This applies also to the submatrix
+on $S\times Y$ in that ball.
+For $x\in S$ both $E_{x,y}$ and
+$E_{x+2r,y}=E_{x,y}e^{i\theta_y}$, with
+$\theta_y=-2\pi r\cdot y$, have imaginary parts of the
+same weak sign. The sum of their absolute imaginary parts
+is at least $|\sin\theta_y|$ by expanding the sine of
+the difference. Thus multiplying column $y$ by
+\[
+                w_r(y)\frac{1+e^{i\theta_y}}{|1+e^{i\theta_y}|}
+\]
+gives entries of absolute imaginary part at least $w_r(y)^2$
+with the common sign. Use multiplier zero at a zero denominator.
+Summing, the count of $S$ times the sum of $w_r^2$ is at
+most the norm bound times the square root of the same product.
+This proves the assertion.
+\end{proof}
+
+\section{Four classes}
+
+Assume for contradiction that $P$ satisfies the hypotheses
+of Theorem~\ref{main} and $\mass(P)\ge15.995$. An integer
+subset, meaning one with integral squared distances, cannot
+have mass at least $15.9$. Otherwise
+\cite[Corollary 2]{large} would give all squared distances
+integral, making $q=0$ on $M/2M$ by polarization on generators.
+
+Positive density gives full affine span. The determinant
+of $2M$, meaning squared covolume, is a power of four by
+\cite[Theorem 1]{half}. Thus $P\subset L_0/2$ for an
+even unimodular lattice $L_0$. Use coarse labels
+$i=2x\bmod2L_0$ on sites. They carry the quadratic form
+$|i|^2/2\bmod2$ with polar form the product on $L_0$
+modulo two. On their span the quadratic and polar forms
+pull back to $q,[\ ,\ ]_0$ by the surjection from $M/2M$.
+Thus quotient by the radical gives the same plane.
+Divide the sites into four classes by this quotient.
+Two classes are incompatible when the sum of their
+elements in the plane has quadratic value one. Precisely
+the cross squared distances between incompatible classes
+are nonintegral.
+\begin{lemma}\label{rect}
+The masses of any two incompatible classes have product
+at most $1/4$.
+\end{lemma}
+\begin{proof}
+Suppose both are present. For each of their coarse labels $i$,
+let $k_i$ be the rank of the differences to coarse labels in
+the other class. Let $l_i$ be the codimension in $L_0/2L_0$
+of the span of the differences of sites of label $i$, reduced
+modulo $2L_0$. As in \cite[Lemma 2]{half}, the mass
+on $i$ is at most $256\cdot2^{-k_i-l_i}$. Indeed a shift
+$2v$, $v\in L_0$, between such sites must keep the squared
+distance to every member of the other class fixed modulo four.
+The change is even, and only two consecutive half-integers
+modulo four are allowed. This forces $v$ orthogonal modulo
+two to all the label differences, giving the factor $2^{-k_i}$
+within each occupied residue modulo $2L_0$.
+
+For opposite labels $i,j$ and two site differences $v,w$
+within them respectively, the four cross squared distances
+give
+\[
+  v\cdot w=\big(v\cdot(i+j)\big)\big(w\cdot(i+j)\big)\pmod2 .
+\]
+Indeed the two allowed residues differ by one. The mixed
+difference is two modulo four precisely when both bits flip,
+and is also $-2v\cdot w$ up to sign. This modified pairing
+is nonsingular since $v\mapsto v+(v\cdot(i+j))(i+j)$ is an
+involution over $\F_2$. Hence $l_i+l_j\ge16$.
+Take a maximum mass label on each side. The opposite label
+count is at most $2^{k_i-1}$, since the differences lie in
+a fixed nonzero class modulo the radical. Multiplication
+of the two estimates proves the lemma.
+\end{proof}
+
+If all three nonzero plane elements have quadratic value one,
+the largest class has mass $a\ge15.995/4$ and the remaining
+mass is at most $3/(4a)$. Therefore $a>15$, then
+$a\ge15.995-3/60>15.9$, impossible.
+
+For the split plane write $a,b,d,e$ for the four masses,
+incompatible in pairs $(a,e),(b,d)$, with $a$ largest
+and $b\ge d$. Write $X$ for the union of the classes of masses
+$a,b$ and $Y$ for the class of mass $d$. Set
+$F=a+b$, $E=e+1/200$. Then
+\begin{equation}\label{size}
+ E\le1/40,\qquad 3/40\le d\le1/2,\qquad
+ b\le1/(4d),\qquad 15.475\le16-d-E\le F<15.9 .
+\end{equation}
+Indeed $ae,bd\le1/4$ and $d+E>1/10$ since $X$ is integer.
+Starting with $E\le u=1/200+1/15.995$, repeat three times
+\[
+ l=1/10-u,\qquad a\ge a_*=16-u-l-1/(4l),
+                     \qquad u\gets1/200+1/(4a_*).
+\]
+Here $d+1/(4d)$ decreases up to $1/2$. This gives
+$u<1/40$, proving \eqref{size}.
+\section{An even part of the integer subset}
+
+Translate to put a site of $X$ at zero. Its coarse labels span
+a totally singular space and can be extended to a totally
+singular eight-space in $L_0/2L_0$ as in
+\cite[Section 3]{outside}. The preimage divided by two
+is $B=U/\sqrt2$ for an even unimodular lattice $U$.
+Thus $L_0\subset B$, $X\subset B$, $2P\subset B$.
+Differences within $Y$ have coarse labels in the radical,
+which we may include in the eight-space before completing.
+All for $y\in Y$ therefore have the same reduction $c$
+modulo $2B$. It is nonzero since $Y$ sees nonintegral
+squared distances to the class of mass $b>0$, impossible
+within $B$.
+
+Use labels of $X$ in $W=B/2B$, with quadratic form
+$Q(x)=|x|^2\bmod2$ and polar form $[x,y]=2x\cdot y\bmod2$.
+Call two labels adjacent if $Q(i+j)=1$, so squared distances
+between them are odd. Write $k_i$ for the dimension of the
+span of differences to adjacent labels in $X$. Since the
+mass available on each label is one, its occupied mass $f_i$
+satisfies
+\begin{equation}\label{cap}
+                         f_i\le\min(2^{-k_i},3/4).
+\end{equation}
+The first bound follows as usual since a shift $2v$ with
+$v\in B$ between occupied sites must preserve squared
+distances to odd neighbors modulo four. Thus $[v,i+j]=0$
+for each adjacent $j$. For the second bound fix $y\in Y$.
+In $x+2B$, squared distances to $y$ are equally distributed
+on four residues modulo four. Indeed the change under $2v$
+is $4v\cdot(x-y)$ modulo four, a character whose reduction modulo two is the nonzero
+functional $[v,c]$. The bands permit at most three residues.
+
+Use the selection of \cite[Section 2]{slice}. Accept labels
+in increasing order of $k_i$, breaking ties arbitrarily,
+unless adjacent to a previously accepted label. Translate
+the first accepted label to zero by an actual site. Let $A,R$
+denote the masses of accepted and rejected labels respectively,
+$A+R=F$. The accepted labels span a totally singular space
+$T\subset W$. Complete it to a totally singular eight-space
+$T'$ with preimage $L\subset B$ even unimodular.
+The sites of $X$ in $L$ are exactly the accepted ones.
+
+A rejection $j$ sees the accepted labels by the affine
+function $Q(j)+[i,j]$ on $T$. Write $t$ for the rank
+of the linear parts of these functions. Take $t$ of the
+functions with independent linear parts as coordinates.
+Each coordinate word represents at most $2^{8-t}$ labels.
+Call a label universal if adjacent to none in $X$. If
+present, the origin is universal by the order. The
+following finite comparisons will also be used later.
+\begin{lemma}\label{prices}
+The rejected mass satisfies $R\le2$. If $R>31/16$ then a
+universal label exists and each rejection sees accepted
+mass at most two.
+
+Suppose further that the origin is universal, $R\ge d$
+and for some integer $1\le h\le8$, $h\ge t$, the universal
+mass $w$ satisfies
+\[
+      A-\tfrac{16}{7}(R+3d/2+3E)\le w
+                   \le(3/4)2^{8-h}.
+\]
+Then $h\le4$ and $w$ strictly exceeds the threshold below.
+\[
+ \begin{array}{c|rrrr} h&1&2&3&4\\\hline
+     \text{threshold}&128/9&64/6&8&8
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+Group rejections by their first accepted neighbor $i$ and
+choose a representative $j$ in each group of minimum $k_j$.
+Its price is $x=2^{k_j-k_i-1}\ge1/2$. As in
+\cite[Lemma 2]{slice}, the group has mass at most $1/(4x)$,
+allowing $3/(8x)$ at zero, and $j$ sees accepted mass at
+most $x$. Indeed at $i\ne0$ the differences to group
+members pair to one with $i$ since the group missed zero.
+At zero at most three quarters of a binary space can have
+quadratic value one, by splitting into planes on which the
+polar form is nonsingular, or by linearity. Multiply the
+counts by $2^{-k_j}$. Conversely the accepted neighbors of
+$j$ lie in an affine space of dimension at most $k_j-1$
+since $j\notin T'$. Each has mass at most $2^{-k_i}$.
+
+The $n$ representative functions are independent by
+triangularity on their assigned labels. Write $u=0$ with
+a universal label, $u=1$ otherwise, so $n\le t+u$.
+Sort the prices in increasing order and cap at sixteen.
+In testing upper bounds the cap is harmless since $A<16$.
+Set
+\[
+ R_*=u/(8x_1)+\sum_{m=1}^n1/(4x_m),\qquad
+ C_j=2^{8-t}\big((3/2)^{t-j}-(1+u)/4\big)\quad(0\le j\le t),
+\]
+with $R_*=0$ for an empty list and $C_{t+1}=0$. Then
+\[
+ R\le R_*,\qquad 15.475-R_*\le A\le C_j+\sum_{m=1}^j x_m
+                                      \quad(0\le j\le n).
+\]
+Indeed on avoiding the first $j$ representatives, the possible
+words lie in an affine space of dimension $t-j$ or the set is
+empty. Project injectively onto $t-j$ coordinates. Each one
+in these coordinates contributes to $k_i$ by independence
+on $T$. Sum $2^{-k_i}$ using just these ones and improve the
+zero word to $3/4$ by \eqref{cap}, or $1/2$ if $u=1$.
+Here are full replication instructions for the short enumeration
+in \href{pairs.py}{\texttt{pairs.py}}, independently checked
+in \href{cross.py}{\texttt{cross.py}}. At $t=0,\ldots,8$
+and $u=0,1$ take all nonempty sorted lists of length at most
+$t+u$ from $1/2,1,2,4,8,16$. Of 17856 lists, 6778 pass all
+the displayed lower versus upper comparisons on $A$.
+Only $u=0,t=n=4$ and four half prices can have $R_*>31/16$.
+There $R_*=2$ and the four representative functions span all
+of them, so the union of their neighbors has mass at most two.
+
+For the second assertion take surviving lists with $u=0$.
+There is a rejection since $R\ge d>0$. Put
+\[
+ d_*=\min(1/2,R_*),\quad A_*=16-R_*-d_*-1/40,\qquad
+ w_*=A_*-\tfrac{16}{7}(R_*+3d_*/2+3/40).
+\]
+When $t=n$ increase $w_*$ to at least
+$A_*-\sum x_j$ by spanning. Test $w_*\le(3/4)2^{8-h}$
+for $\max(1,t)\le h\le8$. The surviving counts are
+$6,33,116,149$ at $h=1,2,3,4$ respectively, with $w_*$
+above the threshold in every case and no survivors above four.
+\end{proof}
+
+\section{Forcing a common half lattice}
+
+We recall the root counts and vacancy estimates of
+\cite[Sections 3--4]{outside} and \cite[Section 3]{slice}.
+Up to isometry $L=D_{16}^+$ or $E_8\oplus E_8$, with
+$D_n$ the even-sum integer lattice, $D_n^+=D_n\cup(D_n+\ones/2)$
+and $E_8=D_8^+$. There are 480 roots, the vectors of
+squared norm two. For $v\in L$ put $T_L(v)=512p_v$
+equal to the count of roots of odd product with $v$.
+The table, including the trivial character, is
+\[
+\begin{array}{c|l|l}
+        |v|^2\bmod4 & T_L(v),\ D_{16}^+ & T_L(v),\ E_8^2\\\hline
+        0&0,192,240,256&0,128,224,256\\
+        2&112,240&112,240 .
+\end{array}
+\]
+Indeed on integer vectors with $j$ odd coordinates use
+$4j(16-j)$ in $D_{16}^+$, and on half-integer ones 240.
+In one $E_8$ the counts are $0,128$ on singular classes
+and 112 on nonsingular ones for the half-squared norm
+modulo two \cite[Section 6]{anchor}.
+
+A point $z\in L$ with no site there has at most 32 root
+neighbors from $P$. Count $n$ such neighbors and $m$
+unit neighbors, allowing any subset of the sites.
+If $b_0$ root steps lack an opposite among the counted sites
+then
+\[
+           n+b_0/3+16m\le32,\qquad
+           n+b_1/2+16m\le32 .
+\]
+In the second estimate the steps must be in $B$, and $b_1$
+counts just those unpaired roots given value one by a
+fixed binary linear functional on $W$. At an occupied site
+of $L$ charge 32 instead. In particular these estimates
+apply if only $X$ is counted. Root directions at a vacancy
+have pairwise nonpositive products. The first bound uses
+orthogonal components of this list, with opposite pairs
+accounted for separately. The second uses also that among
+three nonopposite root steps spanning a plane at most two
+can have value one, since they sum to zero. See the cited
+proofs for both estimates.
+
+Sum over $L$ and normalize by multiplying the per-volume
+count by $256/512$, so the total capacity is sixteen.
+An accepted site consumes one before the extra charges,
+from its diagonal and 480 roots. A site $x\notin L$
+with $2x\in L$ and $|x|^2$ integral has $512p_{2x}$
+root steps and $32-64p_{2x}$ unit steps to $L$ by
+\cite[Lemma 4]{outside}. Thus it consumes at least
+$1-p_{2x}\ge1/2$. For a rejection $x$ all these root
+steps have missing opposites among $X$. Indeed choose an
+accepted site $a$ at odd squared distance to $x$.
+If $s=z-x$ is a root step to $L$, expansion using
+$|z-a|^2$ even gives $2s\cdot(x-a)$ odd. Thus the
+squared distance from $x+2s$ to $a$ is in the forbidden
+odd residue. A rejection therefore consumes at least
+$1-2p_{2x}/3\ge2/3$ with the first vacancy count.
+With the second count, extend a prescribed binary character
+on $T'$ uniformly to $W$. Rejected root steps leave $T'$
+and are detected with probability $1/2$, so the mean cost
+is at least $1-3p_{2x}/4\ge5/8$.
+
+\begin{lemma}\label{fourth}
+Every $y\in Y$ has $2y\in L$ and integral squared norm.
+All accepted sites are in the class of mass $a$.
+\end{lemma}
+\begin{proof}
+Suppose $c\notin T'$. For any $y\in Y$ the vector
+$4y\in2B\subset L$ gives the same nontrivial character
+on $L$, namely $[c,\,\cdot\,]$ on $T'$. This uses
+$2y\bmod2B=c$ and $(T')^\perp=T'$. Let $p=p_{4y}$.
+The fractional side on $L$, defined by
+$2|z-y|^2=1\bmod2$, is a half of $L$, the same for
+all $y$ because their squared norms have the same
+residue modulo one after translation by any site of $X$.
+It contains accepted mass $u\le b\le1/(4d)$.
+For each of the $512p$ detected roots $r$, the phase to $y$
+rotates by a quarter turn in a step of $2r$. Therefore a
+run of accepted sites in such steps has length at most three,
+or two on the fractional side. A run end gives an unpaired
+step at $x+r$ among $X$, since the opposite would be in $L$.
+Along each orientation the mass of ends is at least $A/3$,
+and on the fractional side at least $u/2$. By Lemma~\ref{op}
+the mass of ends is also at least $A-2/d$.
+
+Use the second vacancy estimate with the character of $4y$,
+first on just the integer side of $L$, then on all of $L$
+with random extension. We get
+\begin{align}
+ (1-p)(A-u)+(5/4)p u&\le8,\label{cut1}\\
+ \tfrac p2\max(A/3,A-2/d)&\le16-A-5R/8
+                  \le d+31/40 .\label{cut2}
+\end{align}
+Indeed the integer side receives the diagonal and
+noncrossing steps from its own sites. Crossing steps from
+the fractional side contribute at least $5/4$ on average
+since at least half the steps are unpaired.
+
+Now $A\ge13.975-d$ by \eqref{size} and Lemma~\ref{prices}.
+For $p\le3/8$ the left side in \eqref{cut1} is at least
+\[
+           (5/8)(13.975-d)-5/(128d)>8 .
+\]
+Use $A>9u/4$ and check the endpoints of
+$[3/40,1/2]$ by concavity. For $p\ge7/16$ use $A/3$ in
+\eqref{cut2} up to $d=11/50$ and $A-2/d$ thereafter.
+Again by the endpoints the left side exceeds $d+31/40$
+by at least $51/6400$. This exhausts the root table.
+Hence $c\in T'$ and $2Y\subseteq L$. The fractional side
+on $L$ is constant, and $b<A$ excludes it everywhere.
+This proves the lemma.
+\end{proof}
+
+\section{Odd neighbors on the integer subset}
+
+For each rejection $j$ write $h_j=2x\bmod2L$ for any
+site $x$ with this label. This is well defined since
+$4B\subseteq2L$. Put $p_j=p_{2x}$ and let $A_j$ be
+the accepted mass adjacent to $j$. For an accepted label
+$i$ write $512p_i^*$ for the number of roots in $L$
+detected by at least one $h_j$ with $j$ adjacent to $i$.
+The corresponding steps lack opposites since the odd
+squared distance changes by two modulo four. Thus
+\begin{align}
+ \sum_{i\text{ accepted}} f_i p_i^*&\le R+3d/2+3E,\label{budget}\\
+ (1-p_j)(A-A_j)+(3/2)p_j A_j&\le8.\label{cut3}
+\end{align}
+For \eqref{budget} use the first vacancy count with
+$X\cup Y$, charging $A$, $2R/3$, $d/2$ and the extra
+unpaired steps from accepted labels. For a root step
+from $X$ the opposite lies in $B$, hence outside $Y$.
+For \eqref{cut3} count accepted sites alone, on the
+side with even squared distances to a fixed rejection
+of label $j$, using the functional of $h_j$.
+
+\begin{lemma}\label{high}
+All rejections have $p_j\ge7/16$.
+\end{lemma}
+\begin{proof}
+If $p_j=1/4$, its character is supported on just one
+$E_8$ factor. Using only steps in that factor gives
+the same estimate \eqref{cut3} with $p_j$ replaced by
+$1/2$. Indeed each vacancy sees at most sixteen root
+neighbors in that factor, with the same half charge
+for detected unpaired steps by the identical component
+argument. The diagonal is now sixteen, and 128 of the
+240 roots are detected. Thus
+\[
+             2A-64/3\le A_j\le32-2A,\qquad A\le40/3 ,
+\]
+contrary to $A\ge13.475$.
+
+If $p_j=3/8$ then $A_j\ge10A-128$ by \eqref{cut3}.
+But
+\[
+ (3/8)(10(15.475-R)-128)\le R+33/40
+\]
+by \eqref{budget}, forcing $R>31/16$. This gives
+$A_j\le2$ by Lemma~\ref{prices}, again impossible.
+
+Finally if $p_j=0$ then $L=D_{16}^+$ and the rejection
+is in $e_1+L$. Call all such rejections exceptional,
+of mass $R_e$. Each sees one entire half of $L$, the
+integer or the half-integer part. Each half has accepted
+mass at most eight, since roots preserve it. We recall
+the count from \cite[Section 5]{grids}. If $m$ exceptional
+labels see the same half then each adjacent label $i$
+satisfies $2^{k_i}\ge2m$ by pairing the $m$ differences
+with the difference to a label in the other half. For
+each of these $m$ labels $j$ its neighbors in the half
+number at most $2^{k_j-1}$. Thus $A-8\le2^{k_j}/(4m)$,
+giving $R_e\le1/(2(A-8))$ over both halves.
+
+All remaining rejections have $p=1/2$. Indeed $B$
+contains $e_1$ and the other coordinate units, so $2x$
+is integral in coordinates for all $x\in B$, excluding
+$p=15/32$. Each remaining rejection sends 128 unpaired
+root steps to each half of $L$, by rounding the eight
+half-integer coordinates with the specified parity.
+So each half has accepted mass at most $8-(R-R_e)/3$.
+For the half adjacent to the fixed exceptional site
+use the additional bound $1549/256$ of the same reference.
+Briefly, differences to that site have integral coordinates
+and odd sum, and their parity weights $m$ have one residue
+modulo four. Unit steps to levels $m\pm1$ give fraction
+at most $1/\max(17-m,m+1)$ on level $m$ since each target
+can receive at most two steps. Summing with weights
+$\binom{16}{m}/256$ over either odd residue gives the bound.
+Consequently
+\[
+       F\le1549/256+8+2R/3+R_e/3<15.475 ,
+\]
+which proves the lemma.
+\end{proof}
+
+By \eqref{budget}, $(7/16)A>R+3d/2+3E$ gives a universal
+label. The origin chosen earlier is therefore universal,
+and every site of $X$ has even squared norm. Define
+\[
+ H=\operatorname{span}_{\F_2}\{h_j:j\text{ rejected}\}
+       \subseteq2B/2L,\qquad h=\dim H,\qquad
+ K=\{z\in L:z\cdot H=0\bmod2\}.
+\]
+Thus $1\le h\le8$ and $t\le h$, since $R\ge b\ge d$
+by Lemma~\ref{fourth}, and the linear parts on $T$ are
+the restrictions of these characters. The space $2B/2L$
+is totally singular for half the squared norm modulo two.
+We have $[L:K]=2^h$ and $2K^*\subseteq K$, since
+$K^*/L$ is given by the halves of the classes in $H$.
+
+The universal sites are precisely $X\cap K$. They have
+mass $w$ with
+\[
+     A-\tfrac{16}{7}(R+3d/2+3E)\le w\le (3/4)2^{8-h}.
+\]
+The lower bound follows from \eqref{budget} and the upper
+from \eqref{cap} since $2B\subseteq K$. Lemma~\ref{prices}
+applies.
+
+\section{Roots of the kernel}
+
+\begin{lemma}\label{ideal}
+For $h=1,2,3,4$ the roots of $K$ form respectively
+$D_8^2,D_4^4,A_1^{16},\varnothing$. In particular on $K$
+the number of roots plus 32 is $N=512/2^h$.
+\end{lemma}
+\begin{proof}
+The cases $h=1,4$ follow from \cite[Lemma 4]{grids} with
+$b=8-h$ there. For $h=2,3$ the fraction of $K$
+occupied is $w/2^{8-h}$, above $1/6$ and $1/4$ respectively.
+A clique of $m$ points with root differences bounds
+occupancy by $1/m$, by summing over translations.
+In irreducible type $A_j$ one can take $j+1$ points
+and in $D_j$ at least $j$ by using coordinate unit
+differences. The exceptional types contain $D_5$
+and $A_5$ in type $E_6$ and above, as seen on
+their diagrams.
+
+Suppose first $L=D_{16}^+$. Represent a basis of $H$
+with as many integer vectors as possible, either $h$ or
+$h-1$. Their parity columns divide the sixteen coordinates
+into at most $2^h$ or $2^{h-1}$ blocks respectively.
+In the first case each block of size $j$ supplies $D_j$
+(take $D_2=A_1^2$, $D_3=A_3$), with no other roots.
+For $h=2$ every block size is even by the even weights and
+even intersection of the supports. Hence every block
+has size at most four, forcing four equal blocks. For
+$h=3$ each block has size at most two, again giving equality.
+In the second case the remaining half-integer character
+keeps an $A_{j-1}$ on each block. This follows by coordinate
+sign changes making its doubled entries agree modulo four.
+A block has size at least eight or four respectively,
+contrary to the clique bound.
+
+For $L=E_8\oplus E_8$ consider the projection of $H$ to
+each binary factor. Let its dimension be $m$ and the number
+of nonsingular elements for the quadratic form there be
+$a'$. The number of roots in this factor in $K$ is
+\[
+           256/2^m-16+32a'/2^m
+\]
+by averaging the root characters over the projection.
+At $h=2$ the allowed components in the factor are
+$A_1$ through $A_4$, $D_4,D_5$, giving at most 52 roots
+in rank eight. The formula requires at least 48 and
+the next possibility is 56. Thus there are 48,
+forcing $m=2$, $a'=0$. The only lists with 48 roots
+are $D_4^2$ and $D_5 A_2 A_1$, using the counts
+$j(j+1),2j(j-1)$ for $A_j,D_j$. The latter has
+determinant 24, impossible since the sublattice of the
+factor cut out by the projection has determinant sixteen.
+At $h=3$ only $A_1,A_2$ are allowed, hence at most
+24 roots. This requires $m=3$. A nonzero quadratic form
+in three binary variables takes value one at least twice,
+as is seen by summing it modulo two over the eight inputs.
+Thus either $a'=0$ or there are exactly 24 roots in
+$A_2^4$, impossible by the determinants 81 and 64.
+With $a'=0$ the projection is totally singular.
+Its orthogonal modulo itself is a split quadratic plane
+since the binary $E_8$ form is split. Thus all roots in
+this factor have the same image, the only nonsingular
+element of the plane. They pair evenly, giving $A_1^8$
+from the sixteen roots.
+\end{proof}
+\section{Counting on the smaller lattice}
+
+For $x\in X$ we have $x\in K^*$ and $2x\in K$.
+For $x\notin K$, the lattice $K+\Z x$ is even
+integral of index two over $K$. It has at least $2N-32$
+roots by the rank-sixteen even lattice root bound
+\cite[Lemma 2]{integer}. Thus $x+K$ contains at least
+$N$ roots. Each gives a step from $x$ to a vacancy in
+$K$, and every one is unpaired among $X$. Indeed since
+$x$ is nonuniversal choose $x'\in X$ at odd squared
+distance from it. Every $z\in K$ has even squared
+distance to $x'$. Reflection of $x$ through $z$
+changes the odd residue by two when $|x-z|^2=2$,
+as in the proof for steps to $L$.
+
+Put $O=F-w$ and count on $K$ with capacity 32 per site
+using just $X$. After normalizing by $256/N$ the capacity
+per unit volume is again sixteen. Sites in $K$ contribute
+one from their diagonal and root steps, and the others
+at least $4/3$. Consequently
+\begin{equation}\label{outside}
+         d\le b\le O\le3(d+E)\le1.575,\qquad
+                   w\ge13.9 .
+\end{equation}
+This excludes $h=4$ since $w\le(3/4)2^{8-h}$.
+
+Fix $y\in Y$ and write $v=2y\in L$. This $v$ pairs
+oddly with $2x$ for every $x$ in the class of mass $b$,
+by nonintegral squared distance and integral squared norms.
+In particular its character on $K$ is nontrivial, and
+its product with the binary subspace $H$ is nonzero.
+Let $pN$ count the roots of $K$ with odd product with $v$.
+
+\begin{lemma}\label{rootfrac}
+We have $0<p\le15/32$. If $h\le2$ then $p\ge3/16$.
+\end{lemma}
+\begin{proof}
+For $u\in H$ write $T_L(u)$ for the count on any
+lift. Since the weighted root measure of $L$, including
+weight 32 at zero, has nonnegative character sums
+$512-2T_L(u)$, Lemma~\ref{ideal} gives equality in the
+bound from the trivial character alone. Thus $T_L(u)=256$
+at all nonzero $u\in H$. Averaging on $v+H$ gives
+\[
+           p=\frac12-\frac1{512}\sum_{u\in H}
+                             \big(256-T_L(v+u)\big).
+\]
+Half of $v+H$ has squared norm two modulo four, with
+$T_L\le240$, which proves the upper bound.
+
+Let $D$ be the full-rank lattice generated by the
+roots of $K$. Every $u\in H$ pairs evenly with $D$.
+Thus $v\in D^*\setminus D$. For $D=A_1^{16}$
+this implies a detected root directly. For $D_8^2$
+a half-integer component of $v$ gives 56 detected
+roots. Otherwise an integral component of odd sum
+is required and then both have odd sum since $|v|^2$
+is even, giving at least $28+28=56$. For $D_4^4$
+every nonzero component class in $D_4^*/D_4$ has
+odd squared norm and twelve detected roots. At
+least two are nonzero. Thus the respective lower
+bounds when $h=1,2$ are $56/256$ and $24/128$.
+\end{proof}
+
+Define the even and odd halves of $K$ by the parity of
+$|z-y|^2=|z|^2+|y|^2-v\cdot z$. Write $w_o$ for the
+mass of $X\cap K$ in the odd half.
+
+\newpage
+\begin{lemma}\label{signed}
+The following estimates hold.
+\begin{align}
+         O+p w_o&\le3(d+E),\label{wo}\\
+    (1-p)(w-w_o)+\tfrac43p(w_o+O)&\le8.\label{even}
+\end{align}
+\end{lemma}
+\begin{proof}
+Every point counted by $w_o$ sends $pN$ steps to the
+even half, all unpaired since the opposite would be
+in the forbidden odd residue to $y$. This proves
+\eqref{wo} by the preceding count on $K$.
+
+To prove \eqref{even} sum only on the even half. We must
+show that every $x\in X\setminus K$ sends at least $pN$
+steps there. If $v\cdot2x$ is odd, the opposite roots
+in $x+K$ give steps from $x$ to opposite halves, since
+the destinations sum to $2x$. This suffices by $p<1/2$.
+
+Otherwise $v\cdot x$ is integral. Adjoin $v,x$ to
+$K$ and extend this even integral lattice to an even
+unimodular lattice $L'$ in the same dimension, possible
+by \cite[Lemma 5]{outside} since the determinant is
+a power of four. Then $2L'\subseteq2K^*\subseteq K$.
+The signed weight on $L'$ given by
+\[
+  \mu(r)=(-1)^{v\cdot r}
+     \left(32\,\mathbf1_{\{0\}}(r)+\mathbf1_{\{|r|^2=2\}}\right)
+\]
+has nonnegative Fourier transform on projection to $L'/K$.
+Indeed every character there lifts to a binary character
+on $L'$ represented by product with a lattice vector, by
+unimodularity. The modulation just adds $v$ to this vector,
+so the same root table applies. By Fourier inversion,
+\[
+            \left|\sum_{r\in x+K}\mu(r)\right|
+                  \le\sum_{r\in K}\mu(r)=N(1-2p).
+\]
+Since $x+K$ contains at least $N$ roots and omits zero,
+each parity receives at least $pN$. This proves the
+required count, including the case where the parity for
+the destinations is reversed by the translation by $x$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+By \eqref{wo}, $p w_o\le2d+3E\le1.075$.
+For $3/16\le p\le15/32$ the left side of \eqref{even}
+is therefore at least
+\[
+  (1-p)15.475+\min(0,7p/3-1)(1.575+1.075/p)>8 .
+\]
+Indeed check $3/16,3/7,15/32$ by concavity on the two
+intervals. We obtain $677/80$, $619/70$ and $10523/1280$ respectively.
+For $p<3/16$ we have $h=3$ and a detected root by
+Lemma~\ref{rootfrac}. Using just this root and its
+negative, each site of the odd half sends two steps
+to vacancies of the even half and no vacancy can receive
+both opposites. Thus $w-w_o+2w_o\le16$, so the left
+side of \eqref{even} is at least
+$(13/16)(2\cdot13.9-16)>8$.
+Both contradictions complete the proof.
+\end{proof}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{half} \emph{A reduction for half-integral squared
+distances}, \href{../half.pdf}{half.pdf}.
+\bibitem{large} \emph{Stability for integral squared distances
+in dimension sixteen}, \href{../../anchor/large.pdf}{large.pdf}.
+\bibitem{phase} \emph{Four-site phase averages and the period lattice},
+\href{../../phase/phase.pdf}{phase.pdf}.
+\bibitem{outside} \emph{Counting sites outside an even lattice in
+dimension sixteen}, \href{../../odd/layers/outside.pdf}{outside.pdf}.
+\bibitem{slice} \emph{Root and unit counts on two halves of a lattice},
+\href{../../odd/layers/slice/slice.pdf}{slice.pdf}.
+\bibitem{anchor} \emph{A large even subset controls every real point},
+\href{../../anchor/anchor.pdf}{anchor.pdf}.
+\bibitem{grids} \emph{All binary ranks in two dense grids},
+\href{../../odd/layers/slice/grids.pdf}{grids.pdf}.
+\bibitem{integer} \emph{A sharp bound for integral squared distances with one odd residue},
+\href{../../odd/integer/integer.pdf}{integer.pdf}.
+\end{thebibliography}
+\end{document}

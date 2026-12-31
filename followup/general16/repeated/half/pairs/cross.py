@@ -5,6 +5,7 @@ the bounds on intervals by outward estimates on the full mesh.
 """
 
 from itertools import product
+from math import isqrt
 
 s = 25600
 minimum = 619 * s // 40
@@ -111,3 +112,48 @@ def squares():
 
 
 squares()
+
+
+def components():
+    # List the root systems of rank at most eight built out of
+    # components that pass the clique test at each threshold.
+    for h in (2, 3):
+        lists = []
+        types = [("A1", 1, 2, 2), ("A2", 2, 6, 3)]
+        if h == 2:
+            types += [("A3", 3, 12, 4), ("A4", 4, 20, 5), ("D4", 4, 24, 4), ("D5", 5, 40, 4)]
+
+        def grow(prefix, rank, roots, det, start):
+            if rank > 8:
+                return
+            lists.append((prefix, rank, roots, det))
+            for j in range(start, len(types)):
+                name, a, num, d = types[j]
+                grow(prefix + name, rank + a, roots + num, det * d, j)
+
+        grow("", 0, 0, 1, 0)
+        feasible = []
+        for m in range(h + 1):
+            for a in range(1 << m):
+                if m == 3 and a == 1:
+                    continue
+                n = (256 + 32 * a) // (1 << m) - 16
+                for diagram, j, count, det in lists:
+                    if count != n:
+                        continue
+                    if j == 8:
+                        if det % 4**m:
+                            continue
+                        index = det // 4**m
+                        if isqrt(index) ** 2 != index:
+                            continue
+                    if h == 3 and a == 0 and "A2" in diagram:
+                        continue
+                    feasible.append((diagram, j, n, det, m, a))
+        print("E8 factor", h, feasible)
+        assert feasible == (
+            [("D4D4", 8, 48, 16, 2, 0)] if h == 2 else [("A1" * 8, 8, 16, 256, 3, 0)]
+        )
+
+
+components()

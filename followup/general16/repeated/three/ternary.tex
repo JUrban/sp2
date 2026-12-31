@@ -1,0 +1,412 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A sharp packing bound on two ternary distance sets},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TERNARY DISTANCE SETS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}A sharp packing bound on two ternary distance sets}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+Let $s$ run over the squared separations of a packing of
+unit balls in dimension sixteen. Suppose that $3s/2$ is
+integral, with residues in $0,3,4,5$ modulo six. We prove
+the sharp Barnes--Wall density bound without a grid hypothesis.
+One squared separation outside the even integers already
+forces a uniform gap.
+We also treat the residues $0,3,1,2$. We use a previous
+result on two grids, a bound for an occupied fraction in an
+even lattice, and a second moment of the mass on incompatible
+classes.
+\end{abstract}
+
+\section{Statement}
+
+Write $P\subset\R^{16}$ for a set of centers with mutual
+distances at least two. Use upper uniform number density
+\[
+  \dens(P)=\limsup_{R\to\infty}\sup_a
+               \#(P\cap B_R(a))/\vol B_R(a).
+\]
+\begin{theorem}\label{main}
+Assume that $w(x,y)=3|x-y|^2/2$ is an integer for all
+$x,y\in P$. Assume also that a single one of the following
+conditions holds for every pair,
+\[
+  w(x,y)\bmod6\in\{0,3,4,5\},\qquad\text{or}\qquad
+  w(x,y)\bmod6\in\{0,3,1,2\}.
+\]
+Then $\dens(P)\le1/16$, with equality attained.
+If $\dens(P)>(4095/4096)/16$, then all squared distances
+are even and $P$ lies in one translate of an even
+unimodular lattice.
+\end{theorem}
+
+Multiply by $\pi^8/8!$ for the ball density. The first
+condition on residues gives precisely
+\[
+           4,\ 6,\ 20/3,\ 22/3,\ 8,\ 10,\ 32/3,\ 34/3,\ 12,\ldots
+\]
+for the allowed squared separations under the hypotheses.
+These are the multiples of $2/3$ in the complementary
+bands $\{4\}\cup\bigcup_{k\ge1}[4k+2,4k+4]$.
+This leaves the full bands and arbitrary packings open.
+
+\section{The difference lattice}
+
+Place a site at zero. Assume full span, since otherwise
+the density vanishes. The group $M=\Z P$ is a lattice.
+Indeed $\sqrt3 M$ is even integral by polarization on
+$\sqrt3 P$, giving discreteness by testing products with
+a basis. Hence $3M\subseteq M^*$. Put
+\[
+ K=M\cap M^*,\qquad G=M/K,\qquad
+ g=\sqrt{|G|},\qquad D=[M^*:K]=a^2 n,
+\]
+where $a$ is a power of two and $4\nmid n$.
+The lattice $K$ is even since for $x\in K$, $|x|^2$
+is integral and $3|x|^2$ even. Its covolume is
+$g\sqrt D$ by the two indices.
+The space $G$ is ternary, since $3M\subseteq K$.
+The form $q(x)=w(x,0)\bmod3$ descends to it, and
+its polar form $3x\cdot y\bmod3$ is nonsingular by
+the definition of $K$.
+
+Use labels in $G$. Two labels are incompatible if $q$
+is nonzero on their difference. Take a sequence of balls
+attaining the density, passing to limiting occupied fractions
+$f_i$ of all labels. A label is large if $f_i>a/256$.
+We use two estimates valid for all these parameters.
+
+\begin{lemma}\label{big}
+Large labels are pairwise compatible.
+\end{lemma}
+\begin{proof}
+The rank $R$ of the ordinary product on $K/2K$ is even
+and at least $16-2\log_2 a$. Indeed its nullity is
+bounded by $\nu_2(\det K)$ by elimination in a lattice
+basis. The determinant, meaning squared covolume, is
+$g^2D$ with $g^2$ odd.
+If $i,j$ are incompatible, the cross squared distances
+have a single residue modulo four, since the nonzero
+residue of $w$ modulo three determines $w$ modulo six.
+Their mixed difference gives $(x-x')\cdot(y-y')\in2\Z$
+for sites $x,x'$ of label $i$, $y,y'$ of label $j$.
+Thus the two spaces of differences in $K/2K$ are
+orthogonal and their codimensions sum to at least $R$.
+Counting classes modulo $2K$ gives
+$f_i f_j\le 2^{-R}\le(a/256)^2$.
+\end{proof}
+\begin{lemma}\label{phases}
+For any choice of units $c>0$, assign to each label
+its mass $\mu_i=c f_i/(g\sqrt D)$, so total mass is
+$c\dens(P)$. Put $e=ac/(256\sqrt D)$. The mass on
+all labels that are not large is at most $(1+\sqrt3)e$.
+For any collection of labels $X$ of mass $F$, put
+$A_j$ equal to the mass in $X$ incompatible with label
+$j$. Then
+\begin{equation}\label{moment}
+                    \sum_j\mu_j A_j^2\le4e^2F/3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We detail the change in scale from \cite[Lemma 2]{thirds}.
+For sites in a ball of volume $V$ take the phase matrices
+$E_t(x,y)=\exp(\pi i t|x-y|^2)$ for $t=1,1/2$. Up to
+unit row and column factors these are character tables
+with labels restricted and repeated. The groups are
+$M/K$ and $M/K'$ respectively, where $K'=M\cap2M^*$.
+One has $[K:K']=2^R$ for the rank $R$ in Lemma~\ref{big}.
+In fact $K'$ is the set in $K$ pairing evenly with $M$,
+equivalently with $K$, since $3M\subseteq K$.
+
+The character table at $t=1/2$ has norm $2^{R/2}g$
+by orthogonality and each index is repeated at most
+$V/(2^R g\sqrt D)+o(V)$ times. Thus
+\[
+           \|E_{1/2}\|\le V/(2^{R/2}\sqrt D)+o(V)
+                        \le eV/c+o(V).
+\]
+Write $T$ for the zero-one incompatibility matrix.
+We have
+\[
+       \Re E_1=\ones\ones^\top-\tfrac32 T,\qquad
+       \Im E_{1/2}=\pm(\sqrt3/2)T
+\]
+with a fixed sign, so $\|T\|\le (2/\sqrt3)eV/c+o(V)$.
+Applying the squared norm estimate to the indicator
+vector of the sites of $X$ gives \eqref{moment}, since
+each row of label $j$ hits $A_j V/c+o(V)$ such sites.
+
+On the set $B$ of labels not large let $b$ be their total
+mass. The unit factors at $t=1$ are constant on each
+label by evenness of $K$. Sum the real-part identity
+over the sites of $B$ on both sides, multiply by
+$(c/V)^2$ and pass to the limit. The character table
+for $E_1$ has norm $g$, giving
+\[
+        b^2\le g\sum_{j\in B}\mu_j^2+\sqrt3 e b
+                  \le(1+\sqrt3)e b ,
+\]
+where $g\mu_j\le e$ on $B$.
+\end{proof}
+\section{Completion to an even lattice}
+
+Suppose henceforth $\dens(P)>(4095/4096)/16$.
+There is a large label since the threshold in units
+$c=256\sqrt D/a$ exceeds $1+\sqrt3$.
+Translate by a site with a large label, translating the
+balls as well. The large labels span a totally singular
+subspace of $G$ by Lemma~\ref{big} and polarization.
+Extend this subspace to a maximal totally singular
+subspace $S$. The induced quadratic form on $S^\perp/S$
+is anisotropic, so its dimension $h$ is at most two.
+Indeed in three diagonal entries over $\F_3$ two opposite
+entries or three equal entries already give a zero.
+Consequently $|S|=g/3^{h/2}$.
+
+The preimage $L$ of $S$ in $M$ is even integral, since
+$q=0$ means even squared norm. Put
+\[
+ \Delta=\det L=D3^h,\qquad
+ c=\sqrt{\Delta},\qquad e=a3^{h/2}/256,\qquad
+ t=\frac{4095}{4096}\frac{\sqrt{\Delta}}{16}.
+\]
+In these units write $F$ for the mass in $L$, and $Y$
+for the remaining mass. Thus
+\begin{equation}\label{needed}
+          F+Y>t,\qquad
+          Y\le(1+\sqrt3)e<11e/4 .
+\end{equation}
+Use the following bounds with $m=\lceil16/\sqrt{\Delta}\rceil$,
+\begin{equation}\label{capacity}
+          F\le U=1/m,\qquad
+          F-A_j\le Z=1/(3\lceil m/3\rceil)\quad(j\notin S).
+\end{equation}
+The first is \cite[Lemma 2]{integer}, which bounds the
+occupied fraction of any even lattice of covolume $V_0$
+by $1/\lceil16/V_0\rceil$ using the number and types of roots.
+For $j\notin S$, compatibility on $S$ is the zero set
+of an affine ternary function. This function is not
+identically zero, since otherwise $S$ could be enlarged
+by $j$. Thus the compatible sites lie in a translate of
+an index-three sublattice of $L$, or there are none.
+Use the same bound on that lattice and divide by three
+to get \eqref{capacity}.
+\section{A short determinant test}
+
+We have $\Delta\equiv0,1\bmod4$, since an even Gram
+matrix of size sixteen has this determinant congruence.
+Split off two-by-two blocks at odd off-diagonal entries
+over the rationals with odd denominator. Each has
+determinant $-1\bmod4$. Either eight blocks are removed
+or at least two rows divisible by two remain.
+For $\Delta\ge400$,
+\[
+           \frac{U+11e/4}{t}\le
+           \frac{4096\cdot16}{4095\sqrt{\Delta}}
+                 +\frac{704}{4095}<1,
+\]
+contradicting \eqref{needed}. Here $a\le\sqrt D$.
+
+For the remaining cases first discard those with
+$t-11e/4\ge U$. Then discard those satisfying
+\begin{equation}\label{eliminate}
+ t>U,\quad t-11e/4>Z,\quad
+          3(t-U)(t-11e/4-Z)^2>4Ue^2 .
+\end{equation}
+Indeed every outside label sees incompatible mass at
+least $F-Z>t-11e/4-Z$, and $Y>t-U$, which would violate
+\eqref{moment}.
+
+Here is the arithmetic with the pairs listed as
+$(\Delta,h)$, using $D=\Delta/3^h$. Of the 287 initial
+possibilities, the first test discards 260.
+The second discards the following fifteen,
+\[
+\begin{array}{c|l}
+        h&\Delta\\\hline
+        0&17,65,68,257,260,261,264,272\\
+        1&72,261,264,288\\
+        2&72,261,288 .
+\end{array}
+\]
+The remaining twelve are
+\[
+\begin{array}{c|l}
+        h&\Delta\\\hline
+        0&1,4,8,12,16,29,32,64,256\\
+        1&12\\
+        2&9,36 .
+\end{array}
+\]
+For replication, loop over $1\le\Delta<400$ with
+the stated congruence and $h=0,1,2$ with $3^h\mid\Delta$.
+Use $m=1+\lfloor\sqrt{\lfloor255/\Delta\rfloor}\rfloor$.
+In $t$ round $\sqrt{\Delta}$ down and in $e$ round
+$\sqrt{3^h}$ up to multiples of $10^{-6}$ before the two
+tests. These conservative rational comparisons suffice.
+The arithmetic is included in \href{reduce.py}{reduce.py}.
+
+\section{The root systems for five determinants}
+
+For $\Delta=8,12,29,32,36$ the fraction $F$ of $L$
+occupied is greater than $1/k$ with $k$ as follows, by
+$F>t-11e/4$.
+\[
+\begin{array}{c|c|l|r}
+    \Delta &k&\text{possible components}&
+    \text{upper bound on number of roots}\\ \hline
+    8&7&A_1,\ldots,A_5,\ D_4,D_5,D_6&144\\
+    12&6&A_1,\ldots,A_4,\ D_4&96\\
+    29,32,36&4&A_1,A_2&48
+\end{array}
+\]
+Here is a derivation. A root component of rank $b$ with
+$R_0$ roots gives $F\le 2b/(2b+R_0)$ by counting its
+steps from occupied sites to vacancies, each of which
+can have at most $2b$ incoming steps by nonpositive
+products. Type $A_j$ gives also the clique bound $1/(j+1)$.
+These arguments and the component counts are recalled
+in \cite[Lemma 2]{integer}. In particular $E_6,E_7,E_8$
+are excluded and $D_j$ gives $F\le1/j$.
+
+For $D_5$ we improve this to $F\le8/(40+8)=1/6$.
+At most eight of its roots can have nonpositive pairwise
+products. Indeed the components joining negative products
+are orthogonal and each has size at most one more than
+its dimension by the Gram matrix argument of
+\cite[Section 3]{thirds}. There are at most four
+components since five orthogonal roots would give
+$\sqrt{32}$ as a lattice covolume inside $D_5$, which
+has covolume two. To fit nine roots requires four
+components with full excess one, thus three opposite
+pairs and a linearly dependent triple of dimension two.
+That triple is an equilateral triangle. The strictly negative
+products without opposites are $-1$. The Gram determinant
+with just two such products is four, whereas with three it
+is zero. Such a triangle uses
+three coordinates. After signed permutations the first
+two roots are $e_1-e_2,e_2-e_3$. A root orthogonal to
+both must vanish in these three coordinates, leaving
+room for only two orthogonal pairs. This proves the
+improvement.
+
+The last column follows by summing component counts,
+using $j(j+1)$ and $2j(j-1)$ for $A_j,D_j$. In the
+first row two copies of $D_6$ leave rank four. With
+only one copy the rest have at most eight roots per
+dimension. The other rows have at most six and three
+roots per dimension, respectively. All the upper bounds
+contradict the lower bound
+\[
+              R\ge 512/\sqrt{\Delta}-32
+\]
+from the modular pair in \cite[Section 2]{integer}.
+Even the independent degree-57 certificate there, with
+$32\sqrt{255}$ in place of 512, suffices.
+\section{Returning to the two grids}
+
+For $(\Delta,h)=(9,2)$ we have $D=1$ and hence
+$M^*\subseteq M$. Apply \cite[Corollary 5]{thirds}.
+
+In all other cases left, $\Delta$ is a power of four.
+Then $L$ embeds in an even unimodular lattice $V$ by
+\cite[Lemma 5]{outside}. Since $3M\subseteq K\subseteq L$,
+the lattice
+\[
+                        C=\sqrt3(M+V)
+\]
+is even integral. In fact the cross products after
+scaling are integral and both summands are even after
+scaling. Since $C$ contains $\sqrt3 V$, its dual lies
+in $V/\sqrt3$. Thus $3C^*\subseteq C$. By the proof
+of \cite[Corollary 5]{thirds} an even lattice of rank
+sixteen with discriminant group killed by three lies
+in an even unimodular lattice $U$ of rank sixteen.
+This puts $P$ in a translate of $U/\sqrt3$.
+
+In both cases \cite[Theorem 1]{thirds} applies. Under our
+lower density assumption it puts every site in a common
+translate of an even unimodular lattice and gives the
+bound $1/16$. This proves Theorem~\ref{main}. Barnes--Wall
+attains the bound, as do the examples in the last section
+of that grid proof.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{thirds}
+\emph{Ternary phases and three vacancy layers in dimension
+sixteen}, \href{thirds.pdf}{thirds.pdf}.
+\bibitem{integer}
+\emph{A sharp bound in dimension sixteen for integral squared
+distances with one odd residue},
+\href{../odd/integer/integer.pdf}{integer.pdf}.
+\bibitem{outside}
+\emph{Counting sites outside an even lattice in
+dimension sixteen}, \href{../odd/layers/outside.pdf}{outside.pdf}.
+\end{thebibliography}
+\end{document}

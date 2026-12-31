@@ -1,5 +1,7 @@
 # Half-integral squared distances
 
+**[All ranks are now covered under the band condition](cover/README.md)** · [Final nine-page proof](cover/cover.pdf). The sharp upper bound holds. A single nonintegral squared distance gives a strict $3199/3200$ gap. The outstanding rank ranges below refer to intermediate steps.
+
 **[Polar rank twelve](rotations/README.md)** · [Four-page proof](rotations/twelve.pdf). The remaining values in the notation below are $r=3,4,5$.
 
 **[All of polar rank four](faces/README.md)** · [Proof](faces/faces.pdf). The four-site test now leaves only $r=3,4,5,6$. This replaces the earlier lower limits in the original drafts.

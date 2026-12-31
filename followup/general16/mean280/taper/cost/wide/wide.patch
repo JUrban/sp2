@@ -1,0 +1,191 @@
+--- a/opt.py
++++ b/opt.py
+@@ -99,6 +99,20 @@
+     return bs, fr
+ 
+ 
++def ddiag(f, x, changes):
++    diag = np.zeros_like(x)
++    dk = []
++    for k, g in enumerate(f.F):
++        Z = basis(x, len(g) - 1, k)
++        w = (1 - x * x) ** k
++        v = Z @ g
++        diag += w * (v * v).sum(axis=1)
++        if k < len(changes):
++            u = (w * 2)[:, None] * v[:, :7]
++            dk.append(((Z @ changes[k])[:, :, None] * u[:, None, :]).reshape(len(x), -1))
++    return diag, dk
++
++
+ def update(obj, x, trans, step=0.05, iterations=6, limit=460, prior=(), floor=None):
+     size = obj.size
+     changes = [g * (step * (0.00012 * size) ** 0.5 / size) for g in trans]
+@@ -106,6 +120,14 @@
+     raw, wt, pair, fees, gg = obj.linear(x, changes, True)
+     rhs = raw * wt
+     a = np.column_stack([pair * bs, fees * fr, *gg]) * wt[:, None]
++    if feed:
++        x0 = np.unique(np.r_[np.linspace(-1, 0.5, 351), -1.0 / np.arange(2, 18)])
++        cc, dd = ddiag(obj, x0, changes)
++        sc = 2 * size
++        add = np.column_stack([np.zeros((len(cc), len(bs) + len(fr))), *dd])
++        a = np.vstack([a, -sc * add])
++        rhs = np.r_[rhs, (feed - cc) * sc]
++        x = np.vstack([x, np.column_stack([x0, x0 * 0 + 1, x0 * 0 + 2])])
+     p, t, y, worst = select_cut(
+         a,
+         rhs,
+@@ -118,6 +140,14 @@
+         floor=floor,
+     )
+     trial = copyfit(obj, step, changes, bs, fr, p)
++    if feed:
++        nd = ddiag(trial, x0, [])[0]
++        if nd.min() < feed * 0.995:
++            print("min D", nd.min(), "prior", cc.min(), flush=True)
++        a = a[: len(wt)]
++        rhs = rhs[: len(wt)]
++        y = y[: len(wt)]
++        x = x[: len(wt)]
+     v = trial.linear(x, full=True)[0] * wt
+     linear = rhs + a @ p
+     nonlin = v - linear
+--- a/kt.py
++++ b/kt.py
+@@ -10,6 +10,35 @@
+ budget = float(os.getenv("BUD", "1."))
+ slope = float(os.getenv("CLIP", "1."))
+ wide = float(os.getenv("PSI", "0"))
++exponent = float(os.getenv("POW", "1"))
++feed = float(os.getenv("FEED", "0"))
++boost = float(os.getenv("BOOST", "0"))
++
++
++def transfer(t, n):
++    x = deficit(t)
++    return (
++        feed
++        * (n - 2)
++        / n
++        / norm
++        * max((n - 1) - norm, 0.0)
++        * x
++        * np.maximum(2 - 2 * x, 0.03).clip(None, 1.0) ** (-boost)
++    )
++
++
++norm = float(os.getenv("CAPSIZE", "576"))
++
++
++def deficit(t):
++    u = (4.0 + width) * t * t
++    r = t * np.sqrt(4.0 + width) + np.sqrt(np.maximum(0.0, u - width))
++    y = np.where(t <= np.sqrt(4.0 + width) / 4, 16 * t * t - 4, r * r - 4.0)
++    a = np.maximum(0.0, 1 - y / width) ** exponent
++    return np.where(
++        t <= 0.5, 0.0, np.where(t <= np.sqrt(4.0 + width) / 4, 0.5 - 0.5 * a, 1.0 - 0.5 * a)
++    )
+ 
+ 
+ def basis(t, d, k):
+@@ -24,7 +53,7 @@
+ def linearize(x, factors, b, changes, *, n=9, size=N, basis_fn=None):
+     """Compute F and differentiate the first seven columns of each active block."""
+     m = size - 1
+-    lost = 8.0 / width * np.maximum(x - 0.5, 0.0)
++    lost = deficit(x)
+     correction = 1.0 - wide * (size - 2.0) * lost.mean(axis=1) / 576.0
+     nodes = x.ravel()
+     pairs = [np.ones_like(nodes), nodes]
+@@ -55,7 +84,7 @@
+         power = power * weight
+         q, last = ((n - 3 + 2 * k) * kernel * q - k * cross * last) / (n - 3 + k), q
+     off = off.mean(axis=1)
+-    scale = diagonal.mean(axis=1) + b.sum() * correction - off
++    scale = -transfer(x, size).mean(axis=1) + diagonal.mean(axis=1) + b.sum() * correction - off
+     return off + pair @ b + scale / m, pair + correction[:, None] / m, scale, derivatives
+ 
+ 
+@@ -132,9 +161,9 @@
+ real = ndpointer(dtype=np.float64, flags="C_CONTIGUOUS")
+ i = ct.c_int
+ d = ct.c_double
+-lib.tune.argtypes = [d] * 5
++lib.tune.argtypes = [d] * 8
+ lib.tune.restype = None
+-lib.tune(width, budget, cap, slope, wide)
++lib.tune(width, budget, exponent, slope, wide, feed, norm, boost)
+ lib.scan.argtypes = [i, i, d, i, real, real, i, real, real, real, real, i, real]
+ lib.scan.restype = i
+ lib.maximize_prices.argtypes = [i, i, d, i, real, real, real, real, i, real, real, i, d]
+@@ -189,7 +218,7 @@
+         s = self.b.sum()
+         p = np.ones_like(x)
+         q = x
+-        lost = 8.0 / width * np.maximum(x - 0.5, 0.0)
++        lost = deficit(x)
+         diag = np.zeros_like(x)
+         pair = 0.0
+         for j, u in enumerate(self.b, 1):
+@@ -200,7 +229,11 @@
+             v = basis(x, len(g) - 1, k) @ g
+             Y[:, :, k] = v @ v.T
+             diag += (1 - x * x) ** k * np.sum(v * v, axis=1)
+-        diag = diag * (1.0 - lost) + s * (1.0 - wide * (self.size - 2.0) * lost / 576.0)
++        diag = (
++            -transfer(x, self.size)
++            + diag * (1.0 - lost)
++            + s * (1.0 - wide * (self.size - 2.0) * lost / 576.0)
++        )
+         pair += diag / (self.size - 1)
+         ans = np.empty((maximum, 4))
+         count = lib.scan(*self.arg(), len(x), x, pair, Y, diag, maximum, ans)
+--- a/edges.cc
++++ b/edges.cc
+@@ -4,13 +4,22 @@
+ // conditions.
+ #include <algorithm>
+ #include <cmath>
+-double cap=.5, phim=2./3., rate=0, budget=1, slope=0, kink=0, wide=0;
+-extern "C" void tune(double h,double R,double cutoff,double interp,double ps){
++double cap=.5, phim=2./3., rate=0, budget=1, slope=0, kink=0, wide=0,feed=0,capcost=0,boost=0;
++extern "C" void tune(double h,double R,double cutoff,double interp,double ps,double s1,double s2,double s3){
++ feed=s1;capcost=s2;boost=s3;
+  cap=1.-2./(4.+h);phim=acos(-cap)/3.14159265358979323846;budget=R;rate=8./h;slope=interp;kink=cutoff;wide=ps;
+ }
+ #include <cmath>
+ #include <vector>
+ using namespace std;
++inline double deficit(double t) {
++    if(t<=.5) return 0.;
++    double h=8./rate, q=sqrt(4.+h), y;
++    bool a=t<=q*.25;
++    if(a)y=16*t*t-4.;
++    else { double r=t*q+sqrt(max(0.,t*t*(4.+h)-h));y=r*r-4.; }
++    return (a?.5:1.)-.5*pow(max(0.,1-y/h),kink);
++}
+ struct Pt {
+   int i, j, k;
+   double v;
+@@ -109,8 +118,10 @@
+   grad = {};
+   for (int i = 0; i < 3; i++) {
+     double A = 1, B = x[i], L = 0, M = 1;
++    double s1=deficit(x[i]);
++    v-=k0*feed*(N-2)/N/capcost*max(N-1.-capcost,0.)*s1*pow(clamp(2.-2*s1,.03,1.),-boost);
+     for (int j = 1; j <= 2 * d; j++) {
+-      v += b[j - 1] * (B + k0*(1.-wide*(N-2)*rate*max(0.,x[i]-.5)/576.));
++      v += b[j - 1] * (B + k0*(1.-wide*(N-2)*deficit(x[i])/576.));
+       grad[i] += b[j - 1] * M;
+       double y = ((2 * j + n - 2) * x[i] * B - j * A) / (n + j - 2),
+              t = ((2 * j + n - 2) * (x[i] * M + B) - j * L) / (n + j - 2);
+@@ -168,7 +179,7 @@
+         s += A[i][q] * A[i][q];
+         e += A[i][q] * B[i][q];
+       }
+-      v += k0 * diag[i] * s*(1.-rate*max(0.,x[i]-.5));
++      v += k0 * diag[i] * s*(1.-deficit(x[i]));
+       grad[i] += k0 * (diag[i] * 2 * e + dgrad[i] * s);
+       dgrad[i] = dgrad[i] * h[i] - 2 * x[i] * diag[i];
+       diag[i] *= h[i];

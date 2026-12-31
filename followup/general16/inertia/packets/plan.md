@@ -9,3 +9,10 @@
 5. Exact saturation would force invariance of the spectrum under shifts by twice **every** direction on the first sphere in its support. Since there is an atom at zero, this forces a finite direction set. Try to get periodicity and all the equality conclusions too.
 
 The main target is a quantitative result under the same initial restriction through eight as the periodic one, then the sharp bound under the condition through 36 and a statement for arbitrary packing limits. Exact empty gaps are strong assumptions. Explore how the packet method works with dispersion or partial failures of closure.
+## A shorter route to the atoms
+
+The mixed term $T=\mathbb E(F_8 F_2^2)$ can be treated without the full packet limit. Here the subscripts denote squared frequencies of the normalized comb in a stationary ergodic law. The function $y\mapsto \mathbb E[F_8(0)F_2(y)F_2(-y)]$ is bounded harmonic. Indeed two times the sum of the Laplacians of the two first-shell factors minus the Laplacian in their common translate gives its Laplacian. Integration by parts in the common translate transfers the last Laplacian to $F_8$ and gives zero.
+
+Average the constant over a large ball of translations and use a Hilbert space van der Corput argument. Only the pure point part of $F_2$ remains. Thus $T$ is bounded by the mass of those atoms, each discounted by the square root of the mass at its double. Near equality this forces genuine atoms even when arbitrary continuous directions were allowed. Lose at most half the maximum angular charge times $8E/(4320M)$ in the inward shift argument. This is below $.000344$, leaving room for the original bound $.034$. On the atoms use unit marks from the character eigenfunctions at the doubled frequencies.
+
+At the outer endpoint eight one cannot assume a spectral gap on the high side. Use the $L^2$ projection onto the sphere there, and use only bounded inner fields for products. For equality all squared frequencies will be integral, and shift invariance by twice a finite set of directions should force the whole spectrum into a lattice.

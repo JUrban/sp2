@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Twenty-two spectral gaps](inertia/sided/README.md)** · [Proof](inertia/sided/sided.pdf). The stable sharp bound now allows the entire intervals from 9 to 10, 11 to 12 and so on in squared frequency. Everything above 35 is free. The argument includes the limit with rare defects. The restriction below 9 is still significant.
+
 **[A stable test through radius six](inertia/sparse/README.md)** · [Fourteen-page proof](inertia/sparse/tolerant.pdf). The sharp bound holds when the limiting squared frequencies below 36 lie sufficiently close to integers. A pointwise inequality for every packing measures the error by a smooth filter supported in the gaps. The tolerance is existential.
 
 **[Sharp bound from limiting diffraction](inertia/packets/README.md)** · [Ten-page proof](inertia/packets/atomic.pdf). Any packing obeys the sharp volume fraction bound along windows where the limiting spectrum through radius six is supported on spheres of integral squared radius. The spectrum may have a continuous part. Equality forces periodicity of almost all limiting views. The hypothesis is still open for general dense packings.

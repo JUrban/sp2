@@ -13,13 +13,16 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent / "lens"))
 import common
 
-common.L = 70
-common.delta = Q(".0461")
-common.wide = Q(".2")
+narrow = "--narrow" in sys.argv
+if not narrow:
+    common.L = 70
+    common.delta = Q(".0461")
+    common.wide = Q(".2")
 
 import sampling
 
-sampling.Jmax = 190
+if not narrow:
+    sampling.Jmax = 190
 
 from common import (
     R,
@@ -78,8 +81,13 @@ def make_test(base, costs):
 
     def test(value):
         s = ball(value)
-        w = wave(value)
-        x = (ball(value / q).sqrt() - 1) / ball(delta) if w != 0 else R(0)
+        assert s > 0 and s < ball(Q("32.4185"))
+        if abs(s - ball(q)) >= ball(wide):
+            w = x = R(0)
+        else:
+            assert abs(s - ball(q)) < ball(wide - Q(".001"))
+            w = (-3 * (s - ball(q))).exp()
+            x = ((s / ball(q)).sqrt() - 1) / ball(delta)
         low = sum(
             2 * t * a * w * x**i - b * w**2 * x ** (2 * i)
             for i, (a, b) in enumerate(zip(base, costs))
@@ -99,7 +107,7 @@ def make_test(base, costs):
 
 
 def run():
-    assert __debug__
+    assert __debug__ and not narrow
     S, loss, M, base, costs = evaluate(False, maxcost=57)
     m, right = scalar()
     assert abs(m - M) < R("1e-18")

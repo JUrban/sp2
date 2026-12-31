@@ -139,14 +139,14 @@ def finite(A, B):
     U[:N] = ((X + Y) / 2).entries()
     V[:N] = ((X - Y) / 2).entries()
     for L in U, V:
-        assert norm(L) < 61000000
+        assert norm(L) < 63000000
         assert all(t.rad() < arb("1e-50") for t in L)
     # Off subspace the inverse is the identity.
     matrix_error = a * b * tail(N, 1)
     source_error = (a * 4 * 10**12 + b * 10**10) * tail(P, ball(Z))
     assert matrix_error < arb("1e-60")
     assert source_error < arb("1e-40")
-    assert 2 * 10**22 * (source_error + 2 * 61000000 * matrix_error) < arb("1e-15")
+    assert 2 * 10**22 * (source_error + 2 * 63000000 * matrix_error) < arb("1e-15")
     print("operator error", float(matrix_error), "source error", float(source_error))
     print("finite norms", float(norm(U)), float(norm(V)))
     # Midpoints are dyadic and can be reused at increased precision.
@@ -180,11 +180,11 @@ def exterior(A, U, physical):
     v = b if physical else a
     base = ball(RHO) if physical else arb(1)
     # Absolute bound by |J_7|<=1, Cauchy and integral of x^-7.
-    far = sum(ball(w) / ball(x).sqrt() ** 7 for x, w in A) + v * arb(8).sqrt() * 61000001
+    far = sum(ball(w) / ball(x).sqrt() ** 7 for x, w in A) + v * arb(8).sqrt() * 63000001
     limit = far * 645120 / (2 * arb.pi() * arb(38).sqrt() * R) ** 7
     print(R, "tail from this radius", float(limit), "<", float(base))
     assert limit < base
-    rem = tail(n, ball(Z) * R * R) * (4 * 10**12 + v * 61000000)
+    rem = tail(n, ball(Z) * R * R) * (4 * 10**12 + v * 63000000)
     assert rem < arb("1e-18")
     t = powers(A, n)
     # Continuous moments for our midpoint Jacobi polynomials.

@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 15:58 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 16:17 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** [Prime squares](repeated/mixed/planes/README.md) are settled for the mixed distance rule. To get beyond two-dimensional quotients use [the finite-field ratio idea](repeated/mixed/field/plan.md) for all quotients of prime exponent and the sharp upper bound [from one large subset](repeated/anchor/README.md). Aim next at the hyperplane mass inequality.
+**First decision.** [Prime denominators of squared distances](repeated/mixed/field/prime.pdf) are settled for the two signs of the band rule. Remove primality. The underlying [field inequality](repeated/mixed/field/ratios.pdf) fails on the cyclic group of order nine. Compare binary projection dimensions on larger pieces of a heaviest integral row, using several odd-index layers together.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

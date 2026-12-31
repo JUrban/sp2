@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 18:47 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 18:54 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** For the remaining [mixed cases](repeated/mixed/twice/README.md) with reduced determinant one or two, sharpen the layer bounds first at two. Try a scale-sensitive cap on a half-integral row of reduced determinant two and on its index-three layer. The unrestricted problem is still the target. Develop the complementary sign argument as a potential way of treating packs outside the modular sign condition.
+**First decision.** Only [reduced determinant one](repeated/mixed/twice/even/README.md) remains at mixed denominators. Translate the near-equality arguments on the two half-integral grids to work with a small odd exterior. Look for an estimate that forces a large even subset before the row can get close to sixteen. The unrestricted problem is still the target.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

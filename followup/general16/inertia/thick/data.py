@@ -1,6 +1,7 @@
 """Rational parameters. Spheres are indexed by squared lengths."""
 
 from fractions import Fraction as Q
+from math import comb, factorial
 
 
 def scaled(ns, d=10**10):
@@ -100,3 +101,9 @@ levels = [4800, 300]
 errors = [Q(".25"), Q(".16")]
 sup = [151000, 25000]
 threshold = Q("8.3")
+
+# Round away from tangency in the physical sign constraints.
+# The corrections in the two physical polynomials are -(t/25)^9 and +.001.
+for i in range(10):
+    hi[i] -= Q(comb(9, i) * factorial(16), factorial(7) * 50**9)
+lo[0] += Q(1, 1000)

@@ -2,7 +2,8 @@
 
 from fractions import Fraction as Q
 from math import comb
-from data import spheres, w, sup
+
+from data import spheres, sup, w
 from sphere import root
 
 pi0 = Q("3.14159265358979323846264338327950288")

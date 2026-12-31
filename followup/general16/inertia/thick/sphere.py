@@ -2,7 +2,8 @@
 
 from fractions import Fraction as Q
 from math import comb, isqrt
-from data import P, spheres, lower, upper, q, w, lam, threshold, errors, levels, sup
+
+from data import P, errors, lam, levels, lower, q, spheres, sup, threshold, upper, w
 
 
 def lin(v, pairs):

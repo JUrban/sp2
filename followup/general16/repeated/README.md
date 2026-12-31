@@ -17,7 +17,7 @@ $$
 
 The sharp density bound remains open for the resulting periodic examples. For arbitrary distances we still need an argument that can allow the missing bands.
 
-[Integer squared distances](odd/README.md) at full binary rank now give a strict density gap. This leaves integer examples at binary ranks up to fourteen and examples with noninteger distances. The [dual index bound](index/README.md) holds on rational grids without integrality.
+[Integer squared distances](odd/layers/README.md) at binary ranks twelve through sixteen now give a strict density gap. This leaves integer examples at binary ranks up to ten and examples with noninteger distances. The [dual index bound](index/README.md) holds on rational grids without integrality.
 
 ## Why arithmetic appears
 

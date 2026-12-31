@@ -1,0 +1,466 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Forcing a large half-integral subset},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MIXED DISTANCE BANDS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Forcing a large half-integral subset}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+Let the squared distances in dimension sixteen have
+denominator twice an odd number and avoid one of the
+two alternating families of open intervals between
+consecutive even integers. If the packing reaches more
+than $15999/16000$ of the Barnes--Wall density, one
+subset with half-integral squared distances carries more
+than $39/40$ of the Barnes--Wall density. We exploit the
+power-of-four determinant condition by lifting the mixed
+comparison to a larger binary grid. This removes variable
+signs in the odd Fourier test. Extending an even lattice
+from a layer of odd index then gives the occupancy estimates
+needed in the comparison.
+\end{abstract}
+
+\section{Statement}
+
+Let $P$ be two-separated in $\R^{16}$. Assume
+\begin{equation}\label{rule}
+ 2m|x-y|^2\in\Z,\qquad
+ \sin(\pi |x-y|^2/2)\le0\qquad (x,y\in P)
+\end{equation}
+with fixed positive odd $m$, or reverse the second
+inequality throughout. Let $P_0$ be 256 times the upper
+uniform number density, taken on expanding balls with
+arbitrary centers. Thus Barnes--Wall has mass sixteen.
+
+\begin{theorem}\label{main}
+Suppose $P_0>15.999$. Take simultaneous mass limits
+on a subsequence of balls attaining this upper density.
+There is an odd-index sublattice $N$ of the difference
+lattice with half-integral squared lengths such that the
+mass of $P$ on one translate of $N$ is greater than
+$15.6$. A heaviest translate over all such lattices works.
+\end{theorem}
+
+If this subset has even squared distances, \cite{anchor}
+gives integral squared distances on all of $P$. The gap
+between even and half-integral in this application
+remains significant. We give the statement for arbitrary
+packings with \eqref{rule}, retaining exceptional sites
+of zero mass.
+
+\section{A larger grid in the mixed estimate}
+
+If all squared distances have a common odd denominator
+they are integral by \cite{modules} at this threshold.
+Take $N=M=\Z(P-P)$ in that case, since integral squared
+lengths persist on the lattice of the differences by
+polarization. Hence assume that at least one squared
+distance has even reduced denominator.
+
+We use \cite{twice,square}. The odd labels form the
+nonsingular finite quadratic group
+\[
+ G=M/(M\cap\tfrac14 M^*),\qquad
+ q(x)=\big(|x|^2/4\bmod1\big)_{\rm odd}.
+\]
+Compatibility means that $q$ of the difference vanishes.
+Choose a heaviest coset of a maximal totally singular
+subgroup $S$, translating a site there to zero.
+Thus $N$ is the preimage of $S$. We have
+\[
+  S=S^\perp,\qquad |S|=s,\qquad |G|=s^2,\qquad
+       2mM\subseteq 2N\subseteq L_0
+\]
+for an even unimodular lattice $L_0$, and $[L_0:2N]$
+is a power of two. Use $F$ for the mass on this row
+$X=P\cap N$ and $D=P_0-F$ for the exterior.
+By \cite[Section 3]{twice}, $F>8.999$.
+
+Each exterior label $y$ has a compatible set $H_y$
+on $S$, either empty or a proper coset. Indeed it is
+a level set of a nonzero character since $S=S^\perp$.
+Use $F_I$ for row mass on $I\subseteq S$. A layer
+$K$ is a nonempty intersection of any number of $H_y$,
+with index $k$ in $S$. Use $D_K$ for the exterior mass
+compatible with the whole of $K$.
+\begin{lemma}\label{loop}
+Let $I$ be a nonempty subset of $S$. For any collection
+of exterior labels of positive mass $D'$ there is a
+family of its labels, with common compatible set $K$
+on the row, such that
+\begin{equation}\label{first}
+           D' F_{I\setminus K}\le C\,|I|/s,
+\end{equation}
+where $C=6$ for $K=\varnothing$ and $C=11/4$
+suffices for $K$ nonempty. The latter can be
+replaced by $2(1-1/k)$ for prime $k$, and two
+for $k=9$. Also, for any layer of prime index
+$D_K\le 1-1/k$, and at index nine $D_K\le8/3$.
+\end{lemma}
+\begin{proof}
+Use Lemma 4 of \cite{twice} with the binary
+projections and lifts defined on $L_0/2$ in place of
+$N$. Indeed the entire binary grid has $O=Z=L_0$,
+$H=H_1=L_0/2L_0$, $b=16$, $B=256$ and $p=1$
+in Section 3 of that paper. Projection means $2mx$
+modulo $2L_0$. An odd label now has available mass
+\emph{at most} $256/s$ on each coarse label, with
+the same upper bounds per lift and higher residue
+used there. To see this, put $N_0=M\cap\tfrac14M^*$.
+In $L_0/2$ the sublattice $N_0+m(L_0/2)$ has
+index $s$ because $N+m(L_0/2)=L_0/2$ and
+$N\cap m(L_0/2)=mN\subseteq N_0$ by coprimality.
+Fixing the odd label is a coset constraint modulo
+$N_0$ on $x$. Even for an exterior label the possible
+sites therefore lie in one translate of
+$N_0+m(L_0/2)$. The conditions on $mx$ modulo
+$4L_0$ cut this translate uniformly, since the
+odd-index sublattice maps onto $(L_0/2)/4L_0$ and
+multiplication by $m$ is invertible there.
+The equations on actual site differences are unchanged.
+Thus the same nested count gives \eqref{first} with
+$C=2|E|/s$ for labels $E$ on one refined label.
+
+Here $mx-my\in2L_0$ for any two sites on that
+refined label. Consequently $m^2|x-y|^2$ is divisible
+by four and the cross phase $\exp(\pi i|x-y|^2/2)$
+has only its odd part. The variable signs in
+\cite[Section 5]{twice} are gone. Use the bounds on
+$|E|/s$ of \cite[Section 4]{modules}. The general
+bound is three. For nonempty $K$, translate by a
+label of $K$ and work on $K^\perp/K$ of order $k^2$.
+The singular-label bound is $(1+\sqrt3)/2<11/8$,
+the prime bound $1-1/k$ and the index-nine bound one.
+The claimed bounds for $D_K$ are in Section 5 of
+\cite{twice} at $A=h=1$.
+\end{proof}
+
+\section{Small odd indices}
+
+\begin{lemma}\label{small}
+For layers of odd index $k$ from three through
+23 the following mass caps hold.
+\[
+ \begin{array}{c|ccccc}
+ k&3&5&7&9&11,\ldots,23\\\hline
+ F_K\text{ strictly below}&11.5&10.7&9.7&9.7&8.6
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+Use the two half-integral selections at $n'=k^2$
+as in \cite[Section 6]{twice}, with the improvement
+of \cite[Section 3]{square} at unit scale.
+For clarity we describe all changes to the estimates.
+
+The inner estimate uses the occupied fraction on
+even lattices of determinant $4^l k^2$ inside
+$N_K$, the preimage in $N$ of the layer's direction
+subgroup. These lattices have two-power index in
+$N_K$. This remains true for the affine subspace
+bounds inside that estimate. By \cite[Section 4]{square},
+adjoining $2^jN$ for large $j$ extends any one of
+them to an even lattice $U$ of determinant $4^l$.
+The original lattice is $U\cap N_K$ since its
+index divides a power of two in $N_K$ and its index
+in $U$ is $k$. The quotient $U/(U\cap N_K)$ maps
+isomorphically to $N/N_K$.
+\paragraph{When $l=0$.}
+Use the following lower bounds on the reciprocal of
+the occupied fraction in the original lattice.
+\[
+ \begin{array}{c|ccccc}
+ k&3&5&7&9,11,13&15,\ldots,23\\\hline
+ b&41/5&5&4&3&2
+ \end{array}
+\]
+Indeed $U$ is even unimodular. The cyclic cases
+at $k\ge5$ follow from the clique counts in
+\cite[Lemma 2, proof]{planes} on $D_{16}^+$ and
+$E_8\oplus E_8$. For three and for the elementary
+quotient at nine, use the argument of
+\cite[Section 6]{modules}. Here is the verification
+of its hypothesis. At three, translate in label space
+by a common compatible label. A defining exterior
+label has a representative $y$ with vanishing odd
+part of $|y|^2/4$ and $3y\in N$ since $S=S^\perp$.
+Thus $v=3\cdot2^j y\in U$ for large $j$, with
+$|v|^2$ divisible by three. Its product modulo three
+on $U$ gives the defining character up to a nonzero
+scalar by the definition of the polar product, and
+is nontrivial since $[N:U]$ is a power of two.
+This gives an isotropic normal. At elementary index
+nine two independent defining characters give two
+independent isotropic normals in the same way.
+The other two projective directions need not be
+isotropic. As in that reference at least
+$480-(2\cdot324+2\cdot336)/3>32$ roots remain,
+giving a clique of size three.
+
+\paragraph{When $l=1$.}
+At determinant four the even lattice $U$ has at
+least 224 roots by \cite[Lemma 2]{integer}.
+Thus some irreducible component has Coxeter number
+at least fourteen, using root count equal to rank
+times Coxeter number. It is $A_j$ with $j\ge13$,
+$D_j$ with $j\ge8$, or $E_7,E_8$. We need
+\begin{itemize}
+\item a clique of three with root differences for the
+kernel at index five,
+\item a root for the kernel at indices nine, eleven
+and thirteen.
+\end{itemize}
+For $A_j$ partition the $j+1$ coordinate points by
+their differences modulo the kernel. For $D_j$ label
+the coordinate vectors by their images in the quotient,
+extending the quotient map from $D_j$ since its index
+in $\Z^j$ is two. There are at most $(k+1)/2$
+labels up to sign, and equal labels after sign choices
+give the clique by differences. This also handles $E_8$
+via its $D_8$ subsystem.
+
+For $E_7$, elementary index nine is handled by $D_6$
+inside $E_7$. For a cyclic quotient use the extended
+root diagram as in \cite[Lemma 2, proof]{planes}.
+The path has marks $1,2,3,4,3,2,1$ with an extra
+leaf of mark two attached at the four. The endpoint
+of mark one at one end is the negative highest root.
+The standard diagram can also be checked by taking
+simple roots $1$ through $7$ of that reference and
+adjoining $-e_8+e_7$. In particular the marks give
+the positive relation. A character on the root lattice
+is represented by a vector in its dual modulo $k$
+times the dual. Choose a shortest representative and
+reflect to make its simple products nonnegative.
+Comparison to its translate by $k$ times the negative
+highest root shows the product there is at least $-k$.
+Add $k$ to that product. The resulting nonnegative
+integers have weighted sum $k$ with these marks.
+Since their total weight at all ones would be eighteen,
+there is a zero for $k<18$, giving the required root.
+At five there are two adjacent zeros since a vertex
+cover has weight at least eight, by the 256 subsets
+checked in \href{row.py}{\texttt{row.py}}. The two
+roots and their sum then give the clique by partial sums.
+
+\paragraph{When $l=2$.}
+At index five we need just a root. The determinant
+sixteen gives at least 96 roots, hence a component
+of Coxeter number at least six. Type $A_j$ then
+has at least six coordinate points and $D_j$ at
+least four coordinate directions with at most three
+labels up to sign. Each exceptional type contains
+$D_4$. This proves the assertion.
+\paragraph{Numerical table.}
+Thus in addition to the changes at $l=0$ replace
+the earlier denominator $b_0(100)$ by three, and
+$b_0(d)$ at $d=324,484,676,400$ by two. With these
+changes take the scaled bound $B_*$ of
+\cite[Section 6]{twice}, scaling masses by $k$.
+Loop over $r,t=0,\ldots,8$, $l=0,\ldots,5$, enforcing
+the usual congruence $4^lk^2=0,1\bmod4$. At $r>0$
+the total bound is
+\[
+  \min\left(B_*+1+r/2,\ \max(B_*+r/2+9/32,\,5+r)\right).
+\]
+This is the price sum in \cite[Section 3]{square}
+with scale one instead of two. At $r=0$ use
+$B_*+1/B_*$ after raising $B_*$ to one if needed.
+Allow fourteen for $l\ge6$.
+The resulting maximum for $k=3,5,7$ and then
+$k=9,11,13$ and finally $k=15,\ldots,23$ respectively is
+\[
+           2199/64,\quad33973/640,\quad4227/64,
+                \quad33287/384,\quad16491/128 .
+\]
+Divide by $k$ to obtain the lemma. The calculation
+uses the recursion in \href{../../../half/half.py}{\texttt{half.py}}
+and is repeated by a full price enumeration below.
+\end{proof}
+
+\section{An estimate for every layer}
+
+\begin{lemma}
+For every layer of index $k$ in the row one has
+\[
+                      F_K\le\frac{192+19/2}{k}.
+\]
+\end{lemma}
+\begin{proof}
+Use the two selections of \cite[Section 2]{cover} on
+the row, starting with the grid $L_0/2$. Only the
+algebraic construction is needed. Each selection
+rejects mass at most $19/(4k)$ on the layer.
+Indeed the projections, lifts and equations on
+high shifts are all modulo powers of two. The layer
+of odd index $k$ extends across the larger dyadic
+lattice at each step. Explicitly one can impose the
+coset condition modulo $N_K+m(L_0/2)$ on $L_0/2$,
+of index $k$ since $mN\subseteq N_K$ and
+$[L_0/2:N]$ is a power of two. It retains this index
+on all intermediate dyadic grids. Hence the mass
+bounds per binary label divide by $k$ by uniformity
+of residues. This holds even with witnesses off
+the layer. In either selection there are at most
+nine groups of rejections, each costing at most
+$1/(2k)$ with one allowance of $3/(4k)$ by
+\cite[Lemma 3]{half} since the bits on the grids are
+quadratic.
+
+In the final even unimodular lattice $L$ after
+translation we have $4mM\subseteq L$. Take a site
+$y$ with $my\notin L$, possible since otherwise all
+squared distances would have a common odd denominator.
+The layer in $L$ leaves at most fraction $3/4$
+available by this witness alone.
+
+Here are details. If $2my\notin L$, choose $v\in L$
+with $4my\cdot v$ odd by unimodularity. The step
+$2mv$ in the layer changes squared distance to $y$
+by the same odd integer modulo four at every point.
+At most three of four consecutive points can occur.
+If $2my\in L$, choose $v\in L$ with $2my\cdot v$
+odd. Now use steps $mv$. From $x\in L$ to $x+mv$
+the change is odd. From $x$ to $x+2mv$ it is
+two modulo four. Thus four consecutive squared
+distances run over all four integer shifts of the
+starting residue modulo four. In either case the
+claim follows by averaging these translates. The
+mass here is at most $256(3/4)/k$ as required.
+\end{proof}
+
+\section{Finishing the proof}
+
+Suppose $8.999<F\le15.6$. Apply Lemma~\ref{loop}
+to the exterior and $I=S$. Thus
+\begin{equation}\label{test}
+              (15.999-F)(F-F_K)\le C .
+\end{equation}
+For an upper bound $W$ on $F_K$ the left hand side
+with $W$ replacing $F_K$ can be tested at both
+endpoints by concavity. This excludes empty $K$ with
+$C=6$ and every $k\ge11$ with $W=8.6$, $C=11/4$.
+For $k=3,5,7,9$ use Lemma~\ref{small} with the
+corresponding sharper value of $C$. Both endpoints
+of $[12,15.6]$ exclude all four cases, so $F<12$
+and $D>3.999$.
+
+Suppose first $k$ is prime. Put $R=1-1/k$, and
+apply Lemma~\ref{loop} to the remaining exterior mass
+$D-D_K\ge D-R>0$ with $I=K$. We get
+a proper intersection $K'$ inside $K$. For either
+$[x,y]=[8.999,10]$ or $[10,12]$ containing $F$
+write $d=15.999-y$. Then
+\[
+        F_K\ge x-2R/d>6/(k(d-R)).
+\]
+Thus $K'$ is nonempty and we have
+\[
+          F_{K'}\ge x-2R/d-\frac{11}{4k(d-R)}>8.6 .
+\]
+Hence $K'$ must have index nine in $S$.
+
+We now have a layer of index nine, either first or
+second, with mass at least
+$\min(8.6,8.999-2/3.999)>8.49$. Take the remaining
+exterior, of mass above $3.999-8/3$, and apply
+Lemma~\ref{loop} again inside this layer.
+The proper intersection has mass at least
+\[
+        8.49-\frac6{9(3.999-8/3)}>\frac{192+19/2}{27} .
+\]
+This is impossible by Section~4 since a proper
+nonempty intersection here has index at least 27.
+This proves Theorem~\ref{main}.\qed
+\paragraph{Reproduction.}
+Run \href{row.py}{\texttt{row.py}} and
+\href{padded.py}{\texttt{padded.py}} with standard
+Python 3 and assertions enabled. The second program
+uses the fixed-point table in
+\href{../../../half/verify.py}{\texttt{verify.py}},
+rounding upwards. It pads both price lists with
+16 and uses the actual outer prices as in
+\cite[Section 6]{square}. This gives 24580 inner and
+5376 outer lists after pruning. The scalar comparison
+is repeated with outward rounding on 6601 intervals
+of width $1/1000$. As in the preceding papers these
+checks only certify arithmetic. The mathematical
+reductions await review.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{anchor}\href{../../../anchor/anchor.pdf}{A large even subset controls every real point}.
+\bibitem{cover}\href{../../../half/cover/cover.pdf}{Half-integral squared distances in dimension sixteen}.
+\bibitem{half}\href{../../../half/half.pdf}{A reduction for half-integral squared distances}.
+\bibitem{integer}\href{../../../odd/integer/integer.pdf}{A sharp bound for integral squared distances with one odd residue}.
+\bibitem{modules}\href{../../modules/modules.pdf}{Complementary distance bands at all odd denominators}.
+\bibitem{planes}\href{../../planes/planes.pdf}{The complementary distance bands on all odd split planes}.
+\bibitem{square}\href{../even/square.pdf}{A power of four at mixed denominators}.
+\bibitem{twice}\href{../twice.pdf}{Joining odd and half-integral distance constraints}.
+\end{thebibliography}
+\end{document}

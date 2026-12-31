@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 23:22 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 23:52 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** The [two-generator theorem](repeated/rank/README.md) gives a first sharp result on a grid with unrestricted powers of two. Test mixed orders without a denominator bound, first when there is an intermediate even unimodular lattice. Higher binary rank will require a replacement for the product bound or a way of discounting its exceptional labels. Keep the question of integer squared distances of both odd residues in view. Neither sign rule is automatic.
+**First decision.** The [mixed two-generator argument](repeated/rank/mixed/README.md) removes all odd restrictions with an even unimodular extension. Try the parity subspace of a whole set of exterior sites to remove the extension condition. Then test a higher-rank argument where the defects are concentrated. Keep integer squared distances with both odd residues in view. Neither sign rule is automatic.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

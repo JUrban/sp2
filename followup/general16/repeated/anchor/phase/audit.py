@@ -69,7 +69,7 @@ def check16():
 
 # The 8-dimensional test uses NumPy for integer arrays. All dot products here involve
 # short vectors, except for proposed directions where the calculation uses Python ints.
-def check8():
+def check8(stronger=False):
     import numpy as np
 
     pairs = []
@@ -118,6 +118,8 @@ def check8():
     assert len(D) == 256
     neigh = np.array([[D[t] for t in row] for row in key(Z[:, None, :] + rr)])
     ledger = {(k, tuple(b), s): rows for k, b, s, rows in read("eight")}
+    if stronger:
+        ledger.update({(k, tuple(b), s): rows for k, b, s, rows in read("coupled/extra")})
     counter = minimum = 0
     for k in (4, 8):
         output = 0
@@ -139,11 +141,18 @@ def check8():
             # Pick a root step generating all even changes.
             step = int(np.flatnonzero(r % 2)[0])
             stepinv = pow(int(r[step]), -1, k)
-            for s in (0, 1):
-                rows = ledger.pop((k, b, s))
+            special = k == 4 and b == (0, 0, 0, 0, 2, 2, 2, 6)
+            charges = []
+            for s in range(3 if stronger and special else 2):
+                if s < 2:
+                    rows = [[0, 0] + row for row in ledger.pop((k, b, s))]
+                else:
+                    rows = read("coupled/joint")
                 credit = Counter()
                 charge = 0
-                for code, h, proj, v, c in rows:
+                for frozen, q0, code, h, proj, v, c in rows:
+                    assert 0 <= frozen < 256 and 0 <= q0 < 2 * k and (y[frozen] + q0) % 2 == 0
+                    a0 = int(orbit[frozen])
                     assert 0 <= code < 256 and 0 <= h < 2 * k and c > 0
                     x = Z[code]
                     a = (k * (x @ x // 8) - x @ t // 4 - h) % (2 * k)
@@ -158,21 +167,45 @@ def check8():
                     den = sum(i * i for i in v) if proj else 1
                     assert den > 0
                     charge += den * c
-                    credit[int(labels[0]), h] += 16 * den * c
+                    credit[a0, q0, int(labels[0]), h] += 16 * den * c
                     for l, p, u in zip(labels[1:], phase[1:], rr.tolist()):
                         dot = sum(i * j for i, j in zip(u, v))
                         val = 2 * max(dot, 0) ** 2 if proj else (2 if dot > 0 else int(dot == 0))
-                        credit[int(l), int(p)] += val * c
+                        credit[a0, q0, int(l), int(p)] += val * c
+                if s == 2:
+                    dims = Counter(orbit)
+                    codes = [(int(r), p) for r in dims for p in range(8) if (y[r] + p) % 2 == 0]
+                    tot = 0
+                    for a, p in codes:
+                        for z, q in codes:
+                            if (p + q + 3) % 8 > 4:
+                                continue
+                            m = dims[a] * dims[z]
+                            assert credit[a, p, z, q] + credit[z, q, a, p] >= 2 * m * 10**9
+                            tot += m
+                    assert tot == 655360
+                    assert 50 * 256 * charge < 39 * 1024**2 * 10**9
+                    print("joint E8 rows", len(rows), "cost", charge)
+                    continue
+                charges.append(charge)
                 counter += len(rows)
                 assert charge * 5 < 4 * k * 10**9
                 for mask, dim in Counter(orbit).items():
                     for p in range(-s, k + 1 - s):
                         if (y[mask] + p) % 2:
                             continue
-                        gap = credit[int(mask), p % (2 * k)] - int(dim) * 10**9
+                        gap = credit[0, 0, int(mask), p % (2 * k)] - int(dim) * 10**9
                         assert gap >= 0
                         minimum = gap if output == 0 and k == 4 else min(gap, minimum)
                         output += 1
+            if stronger:
+                norm = int(t @ t) // 4
+                limit = 39 * k * 10**9
+                assert len(charges) == 2 and 50 * charges[1] < limit
+                if k == 8 or norm % 8 == 0:
+                    assert 50 * max(charges) < limit
+                if not special:
+                    assert 25 * sum(charges) < limit
         print("order", k, "covered orbit and phase classes", output, flush=True)
     assert not ledger
     print("E8 constraints", counter, "least scaled slack", minimum, flush=True)

@@ -93,7 +93,7 @@ def pool(big):
 scale = 10**9
 
 
-def search(k, b, sh, big):
+def search(k, b, sh, big, stop=0.799):
     v, nproj, ww = pool(big)
     A, C, cnt, V = table(k, b)
     n = len(cnt)
@@ -118,7 +118,7 @@ def search(k, b, sh, big):
         else:
             assert opt.success, opt.message
             x[good] = opt.x
-            if -opt.fun < 0.799:
+            if -opt.fun < stop:
                 break
         val = ww @ x[V].T + 16 * x
         i = (val.max(0) > 16.00000005).nonzero()[0]
@@ -129,8 +129,8 @@ def search(k, b, sh, big):
         add[np.arange(len(i)), i] += 16
         G = np.r_[G, add]
         rows.extend(zip(i, j))
-    if -opt.fun >= 0.799 and not big:
-        return search(k, b, sh, True)
+    if -opt.fun >= stop and not big:
+        return search(k, b, sh, True, stop)
     cert = []
     for val, (i, j) in zip(-opt.ineqlin.marginals * (16 * k), rows):
         if val < 1e-13:

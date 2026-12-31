@@ -38,3 +38,5 @@ cp verify8.py verify16.py audit.py "$work"
 
 The search for one factor selects violated inequalities from a finite pool of directions. In the checkerboard search the variables are the weights of the vacancy phase classes. The mathematical argument uses only the integer instances supplied here.
 **[Application to arbitrary quarter squared distances](quarter/README.md)**. The $1/20$ criterion on a subset with even squared distances now works without assuming either particular grid.
+
+**[Improvement on even unimodular grids](coupled/README.md)**. The upper fraction in dimension sixteen is now below $39/800$ under the same sign condition, by coupling the two factors in one exceptional case.

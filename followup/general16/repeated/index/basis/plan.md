@@ -1,0 +1,9 @@
+# A basis of binary test sites at unbounded denominators
+
+December 31 at 20:36 UTC. Start with $G=M/K=(\mathbb Z/2^n)^{16}$ for $K=M\cap M^*$ and a dense separated set obeying one weak sign on all pairs. Here $D=[M^*:K]=1$ and the Gram matrix of $M$ is an integral unimodular one divided by $2^n$. Take $n\ge2$ (odd or even form). Then $K$ has all squared norms divisible by four. Use $p=\rho$, $g=2^{8n}$, the fractions $f_a$ and the phase bound $p^2\le\sum f_a^2/g+p/128$ of the [index paper](../index.pdf).
+
+Pick occupied labels $b_0,\ldots,b_{16}$ affinely independent modulo two. They generate $G$ by differences. For any occupied label $a$ let $J$ be the set of tests where $q(a-b_j)\ne0$, i.e. where squared distances are not even integers. Each such test fixes a binary linear equation on occupied lifts inside $a$. Thus $f_a\le2^{1-|J|}$ for nonempty $J$. Another factor of two is forced unless $a\bmod2$ lies in the affine span of the tests in $J$.
+
+The list of 17 values $q(a-b_j)$ determines $a$. When at least one test is compatible the other values have at most $2^n$ choices per test after subtracting their fixed test offsets. Thus at most $2^{n|J|}$ labels have any specified proper $J$. For $p\ge1/16$, labels with $f_a>1/32$ have to contribute at least $3/2048$ to $\sum f_a(f_a-1/32)/g$. They have $|J|\le5$. This already rules out large $n$ by comparing powers. For smaller $n$ work inside the orthogonal complement of the differences of the compatible tests, pay for the mod-two span condition, and use constraints from further occupied sites.
+
+The strong target is a method uniform in all two-primary groups, with the mixed odd part handled separately if necessary. A basis of $G/2G$ need not generate the odd part. Nonuniform invariant factors change which incompatible test coordinates can carry many values.

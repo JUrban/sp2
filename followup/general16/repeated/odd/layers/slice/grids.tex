@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={All binary ranks in two dense grids},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THE TWO GRIDS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}All binary ranks in two dense grids}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+Let $U$ be either even unimodular lattice of rank sixteen.
+For unit balls centered on $U/\sqrt2$ we prove the sharp
+Barnes--Wall bound if the odd squared separations have a
+common residue modulo four. No period or rank condition on
+the centers is needed. The low ranks lead to a dense set in
+a smaller even lattice. By the structure of its roots we
+extract a sublattice of covolume sixteen without roots.
+All centers are even-norm points of its dual, where a single
+vacancy count suffices. We use two earlier drafts for the
+higher ranks and for the root counts on slices.
+\end{abstract}
+
+\section{Statement}
+
+Write $D_n=\{x\in\Z^n:\sum x_i\in2\Z\}$ and
+$D_n^+=D_n\cup(D_n+\ones/2)$ for $n=8,16$, with $E_8=D_8^+$.
+
+\begin{theorem}\label{main}
+Let $U$ be $E_8\oplus E_8$ or $D_{16}^+$, put $N=U/\sqrt2$,
+and let $P\subset N$ have mutual distances at least two.
+Suppose all odd squared distances between its points are
+three modulo four, or all are one modulo four. Then
+\[
+  \dens(P)=\limsup_{R\to\infty}\sup_a
+  \frac{\#(P\cap B_R(a))}{\vol B_R(a)}
+     \le\frac{1}{16}.
+\]
+\end{theorem}
+The ball density is at most $\pi^8/(16\cdot8!)$.
+Each grid admits equality. We give examples below. All
+squared norms on $N$ are integers. The theorem includes
+the case of squared distances in $4,6,7,8,10,11,12,\ldots$
+on these grids. It leaves arbitrary centers open.
+
+Here is an equivalent criterion for applying this result.
+Start at zero with all squared separations integral. In
+full dimension the centers generate a lattice $M$ by testing
+twice the products with a basis of centers. The grid
+hypothesis holds up to isometry exactly when
+$\sqrt2 M$ embeds in an even unimodular lattice of the
+same rank. This is automatic if $\det(\sqrt2 M)$ is a
+power of four by \cite[Lemma 5]{outside}. The determinant
+of a lattice means the square of its covolume.
+\section{Two facts on even lattices}
+
+Call a vector of squared norm two a root. At any point at
+most 32 sites of a packing can be at root distance. Their
+directions have nonpositive pairwise products. The Gram
+matrix of $m$ such unit directions has trace $m$ and
+squared Frobenius norm at most $2m$ by bounding squares
+off the diagonal by negatives and using nonnegativity
+of the sum of all entries. Thus its rank is at least $m/2$.
+
+\begin{lemma}\label{dual}
+Let $J$ be even integral of rank sixteen, with no roots
+and covolume 16. Any two-separated subset of
+$\{y\in J^*:|y|^2\in2\Z\}$ has upper uniform number
+density at most $1/16$.
+\end{lemma}
+\begin{proof}
+For each such $y$, $J+\Z y$ is even integral and its
+determinant is a power of four, since the index over $J$
+has square dividing 256. By \cite[Lemma 5]{outside} it
+lies in an even unimodular lattice. This lattice, possibly
+different for different $y$, has 480 roots. Its fifteen
+nonzero classes modulo $J$ contain at most 32 roots apiece
+since each is two-separated. Thus each has exactly 32.
+
+Every site outside $J$ therefore has 32 root steps to
+vacancies of $J$. Each vacancy can receive at most 32.
+Together with occupied points of $J$ this gives the bound
+by counting in balls enlarged by $\sqrt2$.
+\end{proof}
+
+\newpage
+\begin{lemma}\label{many}
+Inside any even unimodular lattice $L$ of rank sixteen,
+a sublattice $K$ containing $2L$ of index $m$ in $L$ has at
+least $512/m-32$ roots.
+\end{lemma}
+\begin{proof}
+For every $v\in L$, at most 256 of its roots $u$ have
+$v\cdot u$ odd. In $D_{16}^+$ the count is $4p(16-p)$
+for integral $v$ with $p$ odd coordinates, and 240 for
+half-integral $v$. In each $E_8$ factor the corresponding
+integer count is $4p(8-p)$ on the integer roots and at
+most 128 on the half-sign roots. For $0<p<8$ exactly 64
+of the latter count, by flipping two signs of different
+coordinate parities. At $p=0,8$ the integer count vanishes.
+A half-integral $v$ in a factor can be made integral by
+reflection in a half-sign root of odd product, found by
+flipping signs on two coordinates with integer parts of
+equal parity. Thus each factor contributes at most 128.
+
+The measure of weight 32 at zero and one on each of the
+480 roots has nonnegative sums against all characters of
+$L/K$. Indeed by unimodularity and $2L\subseteq K$ they
+all have the form $(-1)^{v\cdot u}$. Average over them,
+retaining just the trivial contribution $512/m$ as a lower
+bound on the weight in $K$.
+\end{proof}
+\section{Concentration in a sublattice}
+
+\begin{lemma}\label{rootless}
+Let $2L\subseteq K\subseteq L$ as above with
+$[L:K]=2^{8-b}$ and $4\le b\le7$. Suppose that the
+fraction of $K$ occupied by a two-separated subset exceeds
+the corresponding value below, along some sequence of
+balls of increasing radii. Then $K$ contains a rootless
+sublattice $J$ of covolume sixteen.
+\[
+\begin{array}{c|rrrr}
+ b&4&5&6&7\\ \hline
+ \text{threshold }1/k&1/2&1/3&1/5&1/9\\
+ \text{forced roots}&\varnothing&A_1^{16}&D_4^4&D_8^2
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Here and below exceeding a fraction means that a limiting
+fraction is strictly larger. Every clique of size $k$
+for root differences in $K$ bounds the occupied fraction
+by $1/k$, by summing over translations. Further, an
+irreducible component of the root system of rank $a$
+with $ah$ roots bounds that fraction by $2/(h+2)$.
+Use only these $ah$ steps from each occupied point to
+vacancies, each of which can receive at most $2a$ of
+them by the Gram matrix argument. Bounded translations
+give only vanishing boundary terms.
+
+We use the usual classification of simply laced root
+systems, with root counts as in \cite[Section 2.3]{root}.
+It applies since root reflections preserve the integral
+lattice. The values of $h$ are $n+1$ on $A_n$, $2n-2$
+on $D_n$, and $12,18,30$ on $E_6,E_7,E_8$. In $A_n$
+there is a clique of size $n+1$, using the differences
+from one fixed coordinate unit to all units, including
+itself. The same construction gives $n$ in $D_n$.
+
+Thus $h<2k-2$ on each component, and for $A_n$ also
+$h<k$. For $b=4$ no roots are possible. For the other
+three columns the maximum possible $h$ is respectively
+$2,6,14$, attained only by $A_1,D_4,D_8$ respectively.
+By Lemma~\ref{many} the total number of roots is at
+least $2^{b+1}-32$, exactly sixteen times this maximum.
+The full system follows.
+
+At $b=4$ use $J=K$. In the other cases let $R$ be the
+lattice generated by the roots. We give a linear map on
+$R$ to $\F_2^{b-4}$ which detects every root and vanishes
+on $R\cap 2K$. It then extends to $K$ by extending from
+a subspace of $K/2K$. Take $J$ to be the kernel. The map
+will be onto, giving the required index.
+
+For $A_1^{16}$ take the sum of coefficients modulo two
+on an orthogonal root basis. If the vector is $2v$ with
+$v\in K$, the sum of squared coefficients equals $2|v|^2$
+and is even. For the other systems label the $n$ coordinates
+within each $D_n$ by the elements of $\F_2^{b-4}$ bijectively
+and add all the labels at odd coordinates. Every root maps
+to a nonzero sum of two labels and every nonzero sum occurs.
+For $v\in K\subseteq R^*$, $2v$ has constant coordinate
+parity within each factor, since the products of $v$ with
+$e_i\pm e_j$ are integers. The sum of all the labels in
+a factor is zero, proving the required vanishing.
+\end{proof}
+\section{The labels in a hypothetical violation}
+
+We recall exactly which estimates from \cite{slice} we use.
+Suppose the density in Theorem~\ref{main} exceeds $1/16$.
+Take a sequence of balls realizing the density and
+simultaneous limits of the occupied fractions $f_i$ in
+the classes modulo $2N$. Use all occurring labels in
+$W=N/2N$, even those with fraction zero. Translate a site to
+zero before labeling. Let $Q$ be squared norm modulo two on $W$ and
+$[\, ,\,]$ its polar form. Write $W_0$ for the span of
+the labels, $2r$ for the rank of the restricted form, and
+$H$ for the kernel of $Q$ on its radical. Thus
+$b=\dim H\le8-r$. By \cite[Theorem 1]{slice} we may
+assume $b\ge4$ and $r\le4$.
+
+Two labels $i,j$ are adjacent if $Q(i+j)=1$. Set
+$k_i=\dim\operatorname{span}\{i+j:j\sim i\}$. By the
+residue condition $f_i\le2^{-k_i}$. Accept labels in
+increasing order of $k_i$ unless adjacent to an already
+accepted one. Translate the first accepted label to zero.
+Write $F,D$ for the accepted and rejected masses, so
+$F+D=256\dens(P)>16$. The accepted labels span a
+totally singular space $T$. Complete it to a totally
+singular eight-space with preimage $L$ in $N$, an even
+unimodular lattice. We can include $H$ before completing,
+since $H$ is orthogonal to $T$.
+
+A rejected label $j$ sees the accepted labels via
+$\ell_j(i)=Q(j)+[i,j]$ on $T/(T\cap H)$ of dimension
+$t\le r$. Their linear parts span its dual. Group
+rejections by first accepted neighbor. There are at most
+$t+1$ groups by independence of any one such function
+per group. By the estimates in \cite[Lemma 2]{slice}
+each group has mass at most $1/(4x)$, or $3/(8x)$ at
+zero, with $x$ a power of two at least $1/2$.
+A representative sees accepted mass at most $x$. Thus
+$D\le11/4$. We will also use this observation about
+restricting the groups.
+\begin{lemma}\label{group}
+If some accepted label $u$ sees none of a subset of the
+rejections, that subset has mass at most $t/2$.
+\end{lemma}
+\begin{proof}
+Keep the original assignments. The remaining nonempty
+groups have independent representative functions vanishing
+at $u$, hence number at most $t$. At any assigned row $i$
+the differences to members of its group pair to one with
+$i+u$, by subtracting the two adjacency bits. Thus even
+at zero there are at most $2^{k_i-1}$ such differences.
+Each member has mass at most $2^{-k_i}$ by the order.
+\end{proof}
+For rejected label $j$ let $p_j$ be the number of roots
+of $L$ where $[\,\cdot\,,j]$ is one, divided by 512.
+For accepted $i$, let $p_i^*$ count with the same divisor
+all roots detected by any adjacent rejection. We have
+\begin{align}
+  &p_j\in\{0,1/4,3/8,7/16,15/32,1/2\}, \nonumber\\
+  &\sum_{i\text{ accepted}} f_i p_i^* < D,\label{force}\\
+  &(1-p_j)(F-A_j)+(3/2)p_j A_j\le8,\qquad
+                  p_j A_j/2<3D/8,\label{slice}
+\end{align}
+where $A_j$ is the accepted mass adjacent to $j$.
+These are the root table, balance and slice inequalities
+of \cite[Section 3]{slice}, with $16-F-D<0$. In particular
+if $F>139/10$ and $D<21/10$, then $p_j=3/8$ is impossible.
+Indeed $A_j\ge10F-128>11$ would violate \eqref{force}.
+
+\newpage
+\section{A parity count on the half-integer part}
+
+Suppose there is an exceptional rejection $j$, meaning
+$p_j=0$. All others with positive $p$ are called regular.
+Then $L=D_{16}^+$ and the exceptional character splits $L$
+into $D_{16}$ and $D_{16}+\ones/2$. Every exceptional site
+belongs to $e_1+L$, so the grid contains all coordinate
+units and $2y$ is integral for every site $y$, as shown
+in \cite[Section 5]{slice}. Every regular rejection now
+has $p=3/8$ or $1/2$.
+
+Let $D_e,D_r$ be the exceptional and regular masses.
+Some accepted label sees no regular label, since
+$(3/8)F>D$. Thus $D_r\le2$ by Lemma~\ref{group}.
+Each exceptional site is adjacent to exactly one entire
+half of the accepted sites. Each half has accepted mass at most eight, by counting
+root steps there, since all 480 roots preserve the two halves.
+Both have mass at least $F-8>21/4$.
+
+Suppose $a>0$ exceptional labels see the same half of
+accepted mass $B$. For an accepted label $i$ there, choose
+one $u$ on the other half. All $a$ incident differences
+pair to one with $i+u$. Thus $2^{k_i}\ge2a$. For each of
+the $a$ labels $j$, the accepted neighbors lie in an
+affine space of dimension at most $k_j-1$ as in
+\cite[Lemma 2]{slice}. Hence
+$B\le2^{k_j-1}/(2a)$ and $f_j\le1/(4aB)$. Summing for
+the two possible halves gives $D_e\le1/(2(F-8))<1/10$
+and $F>139/10$.
+Thus every
+regular label has $p=1/2$.
+
+Fix an exceptional site $y$. Its adjacent half consists
+of sites $x$ for which $x-y$ is integral of odd coordinate
+sum, since $y\in e_1+L$. Their parity vectors have Hamming
+weights $p$ all congruent to $c$ modulo four. Let $a_p$
+be the limiting occupied fraction averaged over integer
+classes of parity weight $p$, taking a further subsequence
+if necessary. We have
+\[
+        a_p\le1/\max(17-p,p+1).
+\]
+Indeed each integer point at parity level $p-1$ can receive
+at most two unit steps from these sites, since they must
+be opposite. Each such site sends $2p$ unit steps to that
+level. This gives
+$p\binom{16}{p}a_p\le\binom{16}{p-1}$. On level $p+1$
+one similarly gets $(16-p)\binom{16}{p}a_p\le\binom{16}{p+1}$.
+Consequently the accepted mass on the adjacent half is
+at most
+\[
+   \frac1{256}\sum_{\substack{1\le p\le15\\p\equiv c\bmod4}}
+    \frac{\binom{16}{p}}{\max(17-p,p+1)}=\frac{1549}{256}.
+\]
+Here each parity class has number density $2^{-16}$
+before selection and we multiply by 256 to get our mass.
+
+Every regular site sends 128 unpaired root steps to
+each half of $L$, by the eight half-integer coordinates
+and the odd-neighbor test of \cite{outside}. Counting
+vacancies on the other half as in \cite[Section 5]{slice}
+bounds the accepted mass there by $8-D_r/3$. Thus
+\[
+         F+D\le1549/256+8+4/3+1/10<16 ,
+\]
+a contradiction. This excludes every exceptional rejection.
+\newpage
+\section{Conclusion of the bound}
+
+With all $p_j\ge1/4$, \eqref{force} gives a universal
+label, adjacent to no other. Indeed $F/4>D$. Thus zero
+is universal by the order of selection and $D\le r/2\le2$
+by Lemma~\ref{group}. This excludes $p_j=3/8$ as above.
+If $p_j=1/4$, \eqref{slice} gives
+\[
+           2F-64/3\le A_j <3D ,
+\]
+which is impossible for $F>14$ and $D\le2$.
+All rejected labels therefore have $p_j\ge7/16$.
+
+The universal labels are precisely the occurring labels
+in $H$, because the universal origin forces all labels to
+satisfy $Q=0$. Let $w$ be their mass. From \eqref{force}
+we obtain
+\[
+               w>F-16D/7>16-23D/7.
+\]
+Let $K$ be the preimage of $H$ in $N$. It lies in $L$,
+contains $2L$, and has covolume $2^{8-b}$. Its occupied
+fraction along our sequence is $w/2^b$. Also $P\subset K^*$
+by the definition of the radical.
+
+For $b=4,5,7$ the last lower bound for $w$ exceeds
+$8,32/3,128/9$ respectively, using $D\le(8-b)/2$.
+At $b=6$ we need $w>64/5$, which follows if $D\le3/4$.
+Otherwise there must be two groups of price $1/2$,
+since the representative functions vanish at zero
+and $t\le2$. Their adjacency functions then span all the
+others. Thus $F-w\le1$ by their two bounds on adjacent
+mass, and $w>14$. The only other possibility $b=8$ gives
+$D=0$, already impossible by \eqref{force}.
+
+Lemma~\ref{rootless} now gives a rootless sublattice
+$J\subseteq K$ of covolume sixteen. Since $P\subset J^*$
+and all sites have even squared norm, Lemma~\ref{dual}
+contradicts the assumed density. This proves Theorem~\ref{main}.
+
+\section{Attainment in each grid}
+
+Use the preimage of a four-dimensional subspace of
+$U/2U$ and scale down by $\sqrt2$. This gives covolume 16.
+It suffices that every nonzero class used have squared
+minimum at least eight in $U$ and that the norms in the
+preimage be divisible by four. In $D_{16}^+$ take the span
+of the four coordinate functions on the sixteen positions
+indexed by $\F_2^4$, viewed as integer vectors. The parity
+weight for every nonzero combination is eight, unchanged
+by complementing all positions as may happen under $2U$.
+This also gives divisibility by four.
+
+In $E_8\oplus E_8$ use pairs of identical classes from
+a totally singular four-space for $|x|^2/2\bmod2$ on
+$E_8/2E_8$. Such a space exists by the split form argument
+of \cite[Section 3]{outside} in rank eight.
+Each nonzero component class has squared norms divisible
+by four and at least four. Thus both grids give equality.
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{root}
+A.~Heimendahl, A.~Marafioti, A.~Thiemeyer, F.~Vallentin and
+M.~C.~Zimmermann, \emph{Critical even unimodular lattices in
+the Gaussian core model}, \arx{2105.07868}, Section 2.3.
+\bibitem{outside} \emph{Counting sites outside an even lattice in
+dimension sixteen}, \href{../outside.pdf}{outside.pdf}.
+\bibitem{slice} \emph{Root and unit counts on two halves of a lattice},
+\href{slice.pdf}{slice.pdf}.
+\end{thebibliography}
+\end{document}

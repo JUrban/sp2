@@ -1,0 +1,518 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Recovering packing density from one complex coordinate},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad GENERAL BOUNDS}
+\fancyhead[R]{\small\sffamily\color{ink}ONE COORDINATE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\Pi}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\sU}{S_U}
+\newcommand{\sW}{S_W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\dd}{\operatorname{diag}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\B}{\mathcal B}
+\begin{document}
+\begin{center}
+ {\LARGE\bfseries Recovering packing density from\\[3pt]
+ one complex coordinate}\\[8pt]
+ {\large A derivative test using triangular matrices}
+\end{center}
+\begin{abstract}
+Let $\rho$ be the optimal number density of a set of minimum
+distance two in $\C^d$. For finite sets, form the unit coherent
+Gram matrix at scale $a$. Triangularize multiplication by one fixed
+coordinate in the induced metric. We prove that the worst asymptotic
+ratio of the squared strict upper triangle to the squared centered
+diagonal is $(\rho/a^d-1)_+$, using small independent movements
+and a growth condition just on that coordinate. Almost optimal
+packings in increasingly flat ellipsoids attain the ratio. We also
+derive exact curvature and integral identities for changing one
+coordinate weight. In dimension sixteen the remaining task is an
+upper estimate on this triangle at $a=1/\sqrt2$.
+\end{abstract}
+
+\section{A finite matrix test}
+
+View $\R^{2d}$ as $\C^d$ with the usual norm. Write $\rho$ for the
+supremum of upper number densities of sets of minimum distance two.
+For a list $Y=(y_1,\ldots,y_N)$ of distinct points and $a>0$, put
+\[
+  G_{ij}=\exp\{\pi a(y_i^*y_j-(|y_i|^2+|y_j|^2)/2)\},\qquad
+  G=R^*R,\qquad
+  T_j=R\,\dd\big(\sqrt{\pi a}\,y_{ij}\big)_{i=1}^N\,R^{-1}.
+\]
+Here $R$ is upper triangular with positive diagonal. To see that $G$
+is positive definite, expand the exponential in monomials. The
+evaluation vectors at the points are independent since polynomials
+interpolate arbitrary values on a finite set.
+
+Fix a complex subspace $U$ of dimension $1\le k\le d$, and take
+coordinates with $U$ first. Write $W=U^\perp$. Define
+\[
+ E_{a,U}(Y)=\sum_{j=1}^k\sum_{i<l}|(T_j)_{il}|^2,\qquad
+ \sU(Y)=\sum_{i=1}^N|\Prj_U(y_i-\bar y)|^2,\qquad
+ \bar y=N^{-1}\sum_i y_i ,
+\]
+where $\Prj_U$ is orthogonal projection. The squared norms
+$\sum_{j\le k}\tr T_j^* T_j$ and the squared diagonals are both
+unchanged by permuting the list. Indeed any two Gram factorizations
+differ by a unitary on the left after matching the columns. Their
+difference $E_{a,U}$ is translation invariant too, since translating
+the list conjugates $G$ by a diagonal unitary and adds scalars to
+the coordinate operators. The quantities are independent of the
+choice of orthonormal bases in $U,W$.
+
+Let $X=(x_i)$ range over finite two-separated lists, and let
+$V_i$ be independent uniform movements in the Euclidean ball of
+radius $\eta_N$, where $0<\eta_N\le 2$. Set $Y=X+V$ and
+$h_N=\log(4N/\eta_N)$. We assume $h_N=o(N^{1/d})$, as for
+$\eta_N=1/N$.
+\begin{theorem}\label{main}
+Let
+\[
+   c=\max\{a,(\rho/a^{d-k})^{1/k}\},\qquad
+   D_U(X,V)=\frac{E_{a,U}(X+V)}{\pi a\,\sU(X)}.
+\]
+Then
+\begin{equation}\label{eq}
+ \lim_{L\to\infty}
+ \ \sup_{\substack{N,\ X\\ \sU(X)\ge L N h_N}}\E D_U(X,V)
+       =\frac ca-1
+       =\big((\rho/a^d)^{1/k}-1\big)_+ .
+\end{equation}
+In fact the mean positive part of $D_U-(c/a-1)$ is $O(L^{-1/2})$
+in this supremum for $L\ge1$. There are lists, one for each
+sufficiently large $N$, with $\sU(X)/(N h_N)\to\infty$ for which
+$D_U\to c/a-1$ in $L^1$. If $k=d$ the growth condition holds
+automatically as $N\to\infty$.
+\end{theorem}
+
+\begin{cor}\label{sixteen}
+In dimension sixteen take $d=8$, $a=1/\sqrt2$, and the first
+coordinate alone. The sharp upper bound $\pi^8/(16\cdot8!)$ on
+unit ball density is equivalent to
+\[
+   \E E_{a,U}(X+V)=o(\sU(X))
+   \quad\text{whenever}\quad \sU(X)/(N\log(2N))\to\infty
+\]
+with $\eta_N=1/N$. More generally a uniform asymptotic upper bound
+$\delta$ on $\E D_U$ gives a factor $1+\delta$ on ball density
+relative to that target.
+\end{cor}
+
+This follows immediately since the unit ball has volume $\pi^8/8!$
+and $a^8=1/16$. The asymptotic estimate of the corollary remains
+open. For the lower bound in the theorem the points will fill
+ellipsoids much wider in $W$ than in $U$. This choice will prevent
+a defect in the tested coordinates from being transferred to the
+untested coordinates.
+
+\section{Scale derivatives}
+
+Use now a diagonal metric with positive entries $b_j$ in place of
+$a$, so the coherent coordinates are $z_{ij}=\sqrt{\pi b_j}\,y_{ij}$
+and $G_{il}=\exp(z_i^*z_l-(|z_i|^2+|z_l|^2)/2)$. Write
+$B=\dd(b_j)$, $\loss_B(Y)=-\log\det G\ge0$, with $E_{B,U}$ and
+$T_j$ defined as before. Unless otherwise specified take $\bar y=0$.
+Put
+\[
+  Z_U=\sum_i\sum_{j\le k}|z_{ij}|^2,\qquad
+  M_U=\sum_{j\le k}\tr T_j^* T_j= Z_U+E_{B,U}.
+\]
+
+\begin{lemma}\label{basic}
+Under a common increase $b_j\mapsto e^s b_j$ for $j\le k$ the
+derivative of $\log\det G$ in $s$ at zero is $E_{B,U}$. The function
+$\log\det G+e^s Z_U$ is convex in $s$ and its derivative is $M_U$
+at the current metric. Consequently
+\begin{equation}\label{excess}
+     E_{B,U}\le \sqrt{2 Z_U\loss_B(Y)}+\tfrac13\loss_B(Y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the unnormalized Gram matrix $K_{il}=\exp(z_i^*z_l)$. Its
+current derivative is $\sum_{j\le k} D_j^* K D_j$ with
+$D_j=\dd(z_{ij})$. Factoring $K$ simply rescales the columns
+of $R$ by positive scalars. Thus the logarithmic derivative of its
+determinant is $M_U$ by the trace identity. Removing the
+normalizations gives the first assertion. Cauchy--Binet on the
+monomial expansion gives $\det K$ as a nonnegative sum of
+exponentials in $s$, proving convexity by taking finite truncations
+and passing to the limit. The terms of the column expansion are
+$z_i^\alpha/\sqrt{\alpha!}$ indexed by multi-indices
+$\alpha\in\Z_{\ge0}^d$.
+Since $\log\det G\le0$ at the increased metric, for $0<s<3$
+\[
+   E_{B,U}\le \frac{\loss_B(Y)}s+
+          Z_U\,\frac{e^s-1-s}{s}
+       \le \frac{\loss_B(Y)}s+\frac{Z_U s}{2(1-s/3)}.
+\]
+The last step uses $m!\ge2\cdot3^{m-2}$ for $m\ge2$.
+Put $1/s=1/3+\sqrt{Z_U/(2\loss_B(Y))}$, or take limits if needed.
+\end{proof}
+Here is the constraint that keeps the different coordinates coupled.
+Let $J_N=\frac{d}{d+1}N(d!N)^{1/d}$.
+\begin{lemma}\label{degree}
+For all $t>0$, at every metric,
+\[
+   M_U+t M_W\ \ge\
+   J_N t^{(d-k)/d}-\tfrac N2(k+(d-k)t).
+\]
+\end{lemma}
+\begin{proof}
+Increase the metric on $U$ by $e^s$ and on $W$ by $e^{ts}$.
+The derivative of $\log\det K$ at zero is $M_U+tM_W$.
+Each term of the Cauchy--Binet expansion uses $N$ distinct monomials,
+so the derivative is at least the least total degree of $N$ distinct
+multi-indices, with degree weights $1$ on $U$ and $t$ on $W$.
+Indeed, after factoring out the corresponding exponential, the
+remaining sum is nondecreasing. To each multi-index add the
+unit cube $[0,1)^d$. Integration of the linear degree on the union of
+these cubes adds $\tfrac N2(k+(d-k)t)$ to the total degree.
+Among subsets of the positive orthant of volume $N$, the sublevel
+simplex minimizes the integral. The simplex with degree at most
+$r$ has volume $r^d/(d!\,t^{d-k})$ and mean degree $dr/(d+1)$.
+This gives the claim.
+\end{proof}
+
+\section{The uniform upper estimate}
+
+We recall the quantitative input from the earlier determinant test
+\cite{coherent} and explain its use for an anisotropic metric.
+
+\begin{lemma}\label{input}
+For a fixed diagonal metric $B$ with $\det B\ge\rho$ one has
+\[
+        \E\loss_B(X+V)\le C_{B,d}N h_N
+\]
+on every two-separated list $X$ with the movement law above.
+\end{lemma}
+\begin{proof}
+In physical coordinates the unit coherent vectors at this metric
+resolve the identity with measure $(\det B)\,dy$. This follows by
+changing variables by $B^{1/2}$ in the resolution at unit scale.
+For every subset of sites, the union of the radius-two balls
+about them has volume at least its cardinality divided by $\rho$.
+Indeed, one may repeat the subset far apart with large cubic periods
+and insert it into a near-optimal periodic packing after a random
+translation and deletion of the conflicts. The expected number
+deleted per period is at most the initial density times the union
+volume. A strict violation would increase the number density
+past $\rho$. Here periodic densities approach $\rho$ by taking a
+large cube of high density and adding a gap of two. Periods of
+the inserted set may be chosen to be sufficiently large multiples
+of the original cubic periods.
+
+Thus one may assign each site a probability law supported in its
+radius-two ball with sum at most $(\det B)\,dy$. This follows by
+the finite flow criterion on the pieces of the balls determined by
+membership in each ball. The entropy bound of \cite[Proposition 5]{disp}
+with these assignments and the uniform movement laws of radius two
+gives
+\[
+   \E_{\eta=2}\det G\ \ge\
+       \exp\{-N(1+\log((\det B)\vol B_2))\},
+\]
+where $B_2$ is the Euclidean radius-two ball.
+The proof of \cite[Lemma 4]{coherent} now applies in the
+original movement variables. Indeed the only metric-dependent
+inputs after this estimate are the holomorphic exterior product
+and its growth bound. With increments $v_i$ its squared norm
+after centering the linear factors is
+\[
+   \exp\Big(\pi\sum_i v_i^* B v_i\Big)\det G_B(X+v)
+       \le \exp\Big(\pi\|B\|\sum_i |v_i|^2\Big).
+\]
+Thus the same coefficient extraction and logarithmic mean estimate
+give the displayed result with constants depending on $B,d$.
+\end{proof}
+
+\begin{proof}[Proof of the upper estimate in Theorem~\ref{main}]
+Set $A=aI$ and $B=c I_U\oplus a I_W$, so $\det B\ge\rho$.
+Center $Y$ after the movements. Keeping this list fixed, convexity
+in Lemma~\ref{basic} gives $M_U(A)\le M_U(B)$. It follows that
+\begin{equation}\label{key}
+  E_{a,U}(Y)\le\pi(c-a)\sU(Y)+E_{B,U}(Y).
+\end{equation}
+By Lemmas~\ref{basic} and~\ref{input},
+\[
+  \E E_{B,U}(Y)\le C\big(\sqrt{N h_N\,\E\sU(Y)}+N h_N\big).
+\]
+Meanwhile
+$|\sqrt{\sU(Y)}-\sqrt{\sU(X)}|\le2\sqrt N$ since centering is
+an orthogonal projection. For $\sU(X)\ge L N h_N$ these inequalities
+give the asserted positive-part bound.
+Finally, at most $(r+1)^{2d}$ points of $X$ lie in a ball of
+radius $r$, by disjoint unit balls. Taking a ball about the centroid
+that contains at most half the points gives $\sU(X)\gg N^{1+1/d}$
+for large $N$ if $U=\C^d$.
+\end{proof}
+\section{Sharpness on flat ellipsoids}
+
+\begin{proof}[Proof of the reverse estimate in Theorem~\ref{main}]
+First suppose $c>a$. For fixed $0<t\le1$ let
+\[
+  r_N=(d!N)^{1/d}t^{(d-k)/d},\quad
+  J=J_N t^{(d-k)/d},\qquad
+  \B_N=\{x:\pi c|\Prj_U x|^2+\pi a t|\Prj_W x|^2\le r_N\}.
+\]
+This ellipsoid has volume $N/\rho$ since $c^k a^{d-k}=\rho$.
+There are two-separated arrays $X$ of $N$ points equidistributed
+in the limit on these ellipsoids after scaling them to the unit
+ball. For example, take cubic-periodic packings of positive number
+densities $\rho_j\to\rho$, and in each one take the $N$ sites
+with smallest defining quadratic form. For fixed $j$ the relative
+radius compared to $\B_N$ tends to $(\rho/\rho_j)^{1/(2d)}$.
+This and equidistribution in the corresponding enlarged ellipsoid
+follow by counting period cells, with the boundary cells negligible.
+Use $j$ tending to infinity sufficiently slowly. In particular
+\begin{equation}\label{flats}
+       \pi c \sU(X)=(k/d+o(1))J,\qquad
+       t\pi a \sW(X)=((d-k)/d+o(1))J.
+\end{equation}
+Bounded movements do not change these asymptotics. All $o(1)$ terms
+hereafter refer to $N\to\infty$ at fixed $t$.
+
+Put $A=aI$ and $B=c I_U\oplus a I_W$ as above. The degree bound at
+$A$ gives, uniformly in the movements giving distinct points,
+\begin{equation}\label{owe}
+ E_{a,U}(Y)+t E_{a,W}(Y)\ \ge\ \pi(c-a)\sU(X)-o(J).
+\end{equation}
+To bound the second term we first bound $\loss_A$ in terms of just
+the short directions. Taking the tangent at $B$ in
+Lemma~\ref{basic} gives
+\[
+  \loss_A(Y)\le\loss_B(Y)+\log(c/a) M_U(B)-\pi(c-a)\sU(Y).
+\]
+Since $N h_N=o(J)$, we have
+$\E \loss_B=o(J)$, $\E E_{B,U}=o(J)$, and
+\[
+  \limsup_N\frac{\E\loss_A}{J}
+      \le \frac{k}{d}\big(\log(c/a)-1+a/c\big)=:C_0.
+\]
+Use \eqref{excess} for the complementary coordinates at $A$
+and Cauchy--Schwarz. This gives
+\[
+   \limsup_N\frac{t\,\E E_{a,W}}J
+    \le\sqrt{2t C_0(d-k)/d}+\tfrac13 t C_0,
+\]
+with zero on the left if $k=d$. In view of \eqref{flats}
+and \eqref{owe}, the limsup of the mean negative part of
+$D_U-(c/a-1)$ can therefore be made arbitrarily small. Let $t$
+tend to zero sufficiently slowly to retain these estimates and
+$\sU(X)/(N h_N)\to\infty$. The positive-part estimate gives the
+claimed $L^1$ conclusion and hence \eqref{eq}. If $c=a$ the upper
+estimate alone suffices, taking for instance points spaced by two
+on a line in $U$.
+\end{proof}
+\section{Choosing the movements can erase the signal}
+
+In the full-dimension determinant test of \cite{coherent} one can
+minimize the loss over bounded movements. For one coordinate a
+similar minimum can be small for a reason unrelated to density.
+
+\begin{prop}\label{round}
+Suppose $d\ge2$ and $\dim U=1$. At every fixed $a\ge1/2$, for
+\emph{any} finite list $X$, even with repetitions, there are
+movements of lengths less than two to distinct points $Y$ with
+$E_{a,U}(Y)\le C_a N$.
+\end{prop}
+\begin{proof}
+Round the projected coordinates to $2\Z[i]$ at cost at most $\sqrt2$,
+and perturb the other coordinates by arbitrarily little to remove
+coincidences. For each distinct rounded value $p$, its coherent vectors
+are tensor products of the common unit vector at $p$ with the
+coherent vectors of the remaining coordinates. Take an orthonormal
+basis within this group. In the new basis the Gram matrix $H$ has
+identity diagonal blocks and off-diagonal blocks
+$H_{pq}=g_{pq}A_p^* A_q$ with $A_p$ isometries on the group spaces
+into a common space and $|g_{pq}|=e^{-\pi a|p-q|^2/2}$.
+Moreover
+\[
+  H\succeq (1-r)I,\qquad
+  r=\sum_{0\ne m\in\Z[i]}e^{-2\pi a|m|^2}<1 .
+\]
+This follows by the row sum bound on block norms. For instance
+$1+r\le (1+2/(e^\pi-1))^2$.
+Put $D=\dd(\sqrt{\pi a}\,p)$ with the appropriate multiplicities.
+Changing basis within the blocks commutes with $D$, so
+\[
+ E_{a,U}(Y)=\|H^{1/2}D H^{-1/2}\|_F^2-\|D\|_F^2 .
+\]
+The right hand side is nonnegative also for $D^*$ in place of
+$D$, by triangularization. Adding these two expressions gives
+\[
+ \big\|H^{-1/2}[H,D]H^{-1/2}\big\|_F^2
+  \le \frac{N}{(1-r)^2}
+     \sum_{m\in\Z[i]}4\pi a |m|^2 e^{-4\pi a|m|^2}.
+\]
+Indeed $\|A_p^* A_q\|_F^2$ is at most the size of group $p$,
+and for fixed $p$ each difference occurs at most once.
+\end{proof}
+
+\section{A curvature formula for a single coordinate}
+
+The following identity holds for any initial positive definite Gram
+matrix. Write $[A,B]=AB-BA$.
+\begin{prop}\label{rank1}
+Let $G$ be positive definite with unit diagonal, $D=\dd(\lambda_i)$
+complex diagonal, and
+\[
+ (G_s)_{il}=G_{il}\exp\{s(\bar\lambda_i\lambda_l-
+            (|\lambda_i|^2+|\lambda_l|^2)/2)\},\qquad s\ge0 .
+\]
+With $G_s=R_s^*R_s$, $T_s=R_s D R_s^{-1}$ and $F(s)=\log\det G_s$,
+\begin{align}
+  F'(s)&=\|T_s\|_F^2-\|D\|_F^2\ge0,\label{mono}\\
+ -F''(s)&=\tfrac12\|[T_s,T_s^*]\|_F^2=:q(s).\label{curv}
+\end{align}
+In particular
+\begin{equation}\label{integral}
+ \|T_0\|_F^2-\|D\|_F^2=\int_0^\infty q(s)\,ds,\qquad
+ \log\frac{\prod_p\det G[p]}{\det G}=\int_0^\infty s q(s)\,ds ,
+\end{equation}
+where $G[p]$ is the principal block on $\lambda_i=p$ and the
+product ranges over the distinct values.
+\end{prop}
+\begin{proof}
+Positive definiteness follows by the Schur product or by expanding
+the exponential before normalization, starting with $G$. For the
+unnormalized matrix $K$ the first two derivatives are $D^* K D$
+and $(D^2)^* K D^2$. The first derivative of the logarithm gives
+\eqref{mono} as in Lemma~\ref{basic}. The second gives
+\[
+   F''=\|T_s^2\|_F^2-\tr((T_s^*T_s)^2)
+       =-\tfrac12\|T_s T_s^*-T_s^* T_s\|_F^2 .
+\]
+The matrix converges exponentially to the indicated positive
+block diagonal matrix, with its derivative tending exponentially
+to zero. Integration gives \eqref{integral}.
+\end{proof}
+
+For the test in Corollary~\ref{sixteen} take $G$ at the tested
+metric and $\lambda_i=\sqrt{\pi a}\,y_{i1}$. These values are
+almost surely distinct. Thus the tested sum of squares is the
+zeroth moment of $q$, whereas the old logarithmic loss is the
+first moment. Even for a fixed choice of $G$, every choice of
+distinct labels gives the same first moment.
+
+
+\section{The transition on the short coordinate}
+
+For $k=1$ the preceding formulas give a second version of the test
+using only a fixed finite interval of scale changes. Take $G,\lambda$
+as after Proposition~\ref{rank1} and write
+\[
+  m_X(ds)=\frac{q(s)\,ds}{\pi a\,\sU(X)},\qquad \theta=c/a-1 .
+\]
+\begin{cor}\label{transition}
+The sharpness lists of Theorem~\ref{main} can be chosen so that for
+every $r\ge0$
+\[
+   m_X([r,\infty))\ \longrightarrow\
+        \left(\frac{1+\theta}{1+r}-1\right)_+
+     \quad\text{in } L^1 .
+\]
+In particular for these lists the mean curvature measures converge
+weakly to
+$(1+\theta)(1+s)^{-2}\mathbf 1_{[0,\theta]}(s)\,ds$.
+For any fixed $h>0$, the inequality $\rho\le a^d$ is equivalent to
+$\E m_X([0,h])\to0$ on all lists with $\sU(X)/(N h_N)\to\infty$.
+\end{cor}
+\begin{proof}
+The total mass is $D_U(X,V)$, which proves all assertions for
+$\rho\le a^d$. Otherwise set
+$A_r=a(1+r) I_U\oplus a I_W$.
+By \eqref{mono}--\eqref{curv} the tail mass is
+\[
+  \frac{E_{A_r,U}(Y)}{(1+r)\pi a\,\sU(X)}.
+\]
+At each fixed $0\le r\le\theta$, repeat Sections 3 and 4 with
+$A_r$ in place of $A$ and the \emph{same} metric $B=c I_U\oplus a I_W$.
+Indeed in \eqref{key} and \eqref{owe} the coefficient $c-a$
+becomes $c-a(1+r)$, and the bound on $\E\loss_{A_r}/J$ uses
+$\log(c/(a(1+r)))-1+a(1+r)/c$ in place of $\log(c/a)-1+a/c$.
+The ellipsoids depend only on $B$ and $t$, so the lists can be
+chosen for a countable dense set of $r$ including both endpoints
+by diagonal selection. Monotonicity of the tail and continuity of
+the claimed limit give the assertion everywhere, including beyond
+$\theta$. Convergence of total masses and tails gives weak
+convergence. For $\theta>0$ the limiting mass of $[0,h]$ is
+positive, proving the remaining implication.
+\end{proof}
+For instance, to prove the sharp bound in Corollary~\ref{sixteen}
+it would suffice to bound the mean integral of the squared
+commutator on $0\le s\le 1/100$ by $o(\sU(X))$. No estimate
+on its tail at larger changes of the metric is required.
+
+\begin{thebibliography}{9}
+\bibitem{disp} \emph{Packing density from independent Gaussian
+displacements}, research draft, 30 December 2026.
+Repository file \texttt{fock/displacements.pdf}.
+\bibitem{coherent} \emph{Determinants of perturbed coherent vectors},
+research draft, 30 December 2026.
+Repository file \texttt{fock/fock.pdf}.
+\end{thebibliography}
+\end{document}

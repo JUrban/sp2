@@ -25,3 +25,4 @@ python -B example.py | diff -u example.log -
 ```
 
 Use Python with assertions enabled, SymPy and python-flint. The numerical example has no role in the proof. The analytic steps still need outside review, especially the perturbation leading to (4.5) and the all-distance estimate in Section 6.
+A [local limit of this approach](shells/README.md) is relevant when using weighted cyclic inequalities to bound counts. Allowing an arbitrary multiplier depending on a short displacement cannot exclude the earlier seven-shell pair below distance 3.2, even with zero radial variance and all angular orders. The obstruction uses a separate exact table and also works for 25 percent larger masses on those spheres.

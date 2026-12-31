@@ -30,7 +30,7 @@ $$
  \boxed{\quad \sum_{i,k=0}^7 m_i m_k H(r_i,r_k)\ge 0.\quad}
 $$
 
-For instance take $H=(p\otimes b+b\otimes p)/2$. If the proposed multiplier $p$ has positive sum on the table, so does $b$ in the weak sense of a nonnegative sum. This is precisely where a separation by the local weighted argument would need a negative answer. The statement even allows arbitrary choices of $p,b$ outside the listed arguments as long as the support condition holds. It does not cover the [full Gaussian kernel](../pattern.pdf), constraints using the number of common neighbours at a far edge, inequalities involving a fourth point, or integrality of actual counts.
+For instance take $H=(p\otimes b+b\otimes p)/2$. If the proposed multiplier $p$ has positive sum on the table, the sum of $b$ must be nonnegative. This is precisely where a separation by the local weighted argument would need a negative answer. The statement even allows arbitrary choices of $p,b$ outside the listed arguments as long as the support condition holds. It does not cover the [full Gaussian kernel](../pattern.pdf), constraints using the number of common neighbours at a far edge, inequalities involving a fourth point, or integrality of actual counts.
 
 ## Proof
 
@@ -60,7 +60,7 @@ The checker reads [756 integers](coefficients.txt). Write $w_i$ for the second c
 
 1. For the 84 triples $1\le i\le k\le l\le7$ in lexicographic order, the input integer times $w_iw_k$ is the weight of the triple in each ordering.
 2. For each of the 28 pairs $i\le k$ in lexicographic order use 24 equally spaced cosines from that for chord $3.2$ down to $-4/5$, inclusive. Multiply the next 24 integers by $w_iw_k$. Adjust the entry corresponding to the first largest integer of this group so that the total including short chords and coincidences is exactly $M_iM_k$. All weights stay nonnegative. For $i=k$ this entry reserves at least $M_i/4$ in actual, unscaled units.
-3. For $j=1,\ldots,159$ use the integer recurrence for $b^j C_j^7(a/b)$. With scale 1000 round each of 31 contributions down and reserve $0.006$ of the diagonal masses $M_i$ from coincidences. Each entry then has rounding error at most 31 (there are 31 distinct-site contributions including the 24 long ones). The diagonal coincidence contribution is also rounded down. To see the error budget more precisely, the 31 off-diagonal terms cost at most 31 per off-diagonal entry. For the diagonal the rounding errors all have the favourable sign. Subtract $217$ on the scaled diagonal to cover all off-diagonal rounding by row sums. The leading principal determinants are positive by fraction-free elimination.
+3. For $j=1,\ldots,159$ use the integer recurrence for $b^j C_j^7(a/b)$. With scale 1000 round each of 31 contributions down and reserve $0.006$ of the diagonal masses $M_i$ from coincidences. Each off-diagonal entry has rounding error below 31 because there are 31 distinct-site contributions including the 24 long ones. On the diagonal, the spare coincidence contribution is also rounded down. All diagonal rounding errors have the favourable sign. Subtract $217$ on the scaled diagonal to cover all off-diagonal rounding by row sums. The leading principal determinants are positive by fraction-free elimination.
 4. For $j\ge160$ all angles from distinct sites have cosine of magnitude at most $4/5$. The Laplace integral for $Z_j$ bounds its absolute value by
 $$
  B=\mathbb E[(16/25+9z^2/25)^{80}]
@@ -70,3 +70,8 @@ where $z$ is the first coordinate on the unit sphere in $\mathbb R^{15}$. Its $2
 Finally let $\lambda=4\theta/5$. Scale all distinct-site weights by $\lambda^2$ and the coincidences of opposite length zero in $T_{ii}$ by $\lambda$. To keep the exact totals, remove $\lambda(1-\lambda)M_i$ at the reserved long chord on each diagonal. This is affordable since $(1-\lambda)/\lambda\le1/4$. For each positive degree it adds a nonnegative multiple of $1-Z_j(t)$ to the diagonal relative to the scaled test. Use the same change in every ordering. This proves the claim on the whole interval.
 
 This local table makes no assertion of global Fourier positivity at the enlarged masses or of any realization by sites. Its nonintegral counts alone rule out determinism for genuine unweighted sets. The proof is a limit on the local comparison above, and all its data can be checked without any of the earlier obstruction calculations.
+## Independent check and discovery
+
+The command `python -B cross.py` uses python-flint to expand the Laplace integral for each harmonic in powers of the cosine. This check reads the old pair from [the original table](../../../../uniqueness/cyclic/data.txt), recomputes all matrices with 420-bit balls and checks the same margin by Schur complements. The uniform tail norm bound is below 0.119391.
+
+The optional program `find.py` uses NumPy, SciPy and CVXPY with Clarabel to write a candidate to `candidate.txt` in the current directory. It only optimizes the first thirty angular matrices and has no guarantee of returning a solution, or the same solution. The approximate optimum reported a solver accuracy warning here, but the rounded coefficients reproduced the stored 756 integers. All checks of the certificate are independent of this discovery step.

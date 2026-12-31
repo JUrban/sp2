@@ -139,4 +139,5 @@ if __name__ == "__main__":
         "total",
         float(left - right),
     )
-    assert left - right > 100000
+    assert left - right > 672000
+    assert (left - right) > 91 * M

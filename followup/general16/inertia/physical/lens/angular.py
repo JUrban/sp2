@@ -11,6 +11,7 @@ def evaluate(report=True):
     ctx.prec = 250
     M = [sum(m * w * w * x ** (2 * i) for s, m, w, x in band()) for i in range(L)]
     ratios = [(v / M[0]).sqrt() for v in M]
+    assert all(v > 0 for v in ratios)
     print("first RMS factors", *[float(x) for x in ratios[:6]])
     tail = R("1e-12") + 2 * sum(abs(v) for row in mat.values() for v in row[Jmax + 1 :])
     assert tail * K[0] < R("1e-6")
@@ -24,9 +25,12 @@ def evaluate(report=True):
             pivot = u[0]
             dif = R(0)
         else:
+            assert u[0] <= first or first + R("1e-30") > u[0]
             pivot = first + R("1e-30")
             dif = pivot - u[0]
+        assert pivot > 0 and dif >= 0
         if not d:
+            assert dif.is_zero()
             base = [v / pivot.sqrt() for v in u]
             score = sum(w * m * sum(v * x**i for i, v in enumerate(base)) for s, m, w, x in band())
         parts = [R(0)] * L
@@ -47,6 +51,7 @@ def evaluate(report=True):
         if report and not loss < 0.005:
             print(d, "pivot", float(pivot), "loss", float(loss))
     penalty = sum(v * w for v, w in zip(costs, M))
+    assert penalty < 49 * M[0]
     print(
         "degree zero mean",
         float(score),

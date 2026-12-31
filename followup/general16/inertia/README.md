@@ -2,6 +2,8 @@
 
 [Paper](frequency.pdf) · [LaTeX](frequency.tex) · [Angular checks](angular.py) · [Analytic estimates](estimates.py)
 
+**[Twenty-two gaps suffice](sided/README.md)**. The stable test now leaves all of squared frequencies nine to ten, eleven to twelve and so on unrestricted.
+
 **[A stable test through the same radius](sparse/README.md)**. The support may be close to the spheres of integer squared radius, with an existential positive tolerance. A pointwise estimate gives a price for spectral errors.
 
 **[Extension to arbitrary packing limits](packets/README.md)**. The same sharp test now applies to limiting diffraction with continuous components. At equality the limiting stationary law is supported on periodic packings.

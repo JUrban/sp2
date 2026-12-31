@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[The sharp bound from a ball of frequencies](inertia/README.md)** · [Eight-page proof](inertia/frequency.pdf). For periodic packings when every visible frequency of length at most six has integer squared length. An annular error estimate and a shorter condition at saturation accompany the proof.
+
 **[An unrestricted bound of 0.022327639050894](tapered/README.md)** · [Seven-page draft](tapered/tapered.pdf) · [Verification](tapered/README.md#reproduction) · [Shape of the remaining triangles](tapered/bases.md). Disjoint regions of volume greater than 10.5396277948267 can be assigned within distance $\sqrt3$ of each center, with larger volumes available at sites with fewer close neighbors.
 
 **[Limits of angular three-point bounds](angular/atoms/README.md)** · [Proof](angular/atoms/ceilings.pdf) · [Replaying the searches](angular/atoms/search/README.md). Formal data pass all harmonic degrees, with 6942 even after the directional tests in our 6999 proof, and 6910 after adding a nonlinear family of cyclic inequalities.

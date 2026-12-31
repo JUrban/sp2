@@ -2,9 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 02:03 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 02:59 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
+
+**Frequency space.** The [radius-six theorem](inertia/README.md) uses antipodal phase locking and an estimate stretching all the way to infinite frequency. How can we weaken the initial restriction? Try allowing all bands with the correct sign above the frequencies needed by the interpolation and improving the comparison in the incoming sum. More fundamentally, can the cost of spreading the first important peaks be controlled without a period-dependent loss? A fake distribution at the peak locations as exact spheres already fails the Gram test. The difficulty is that very small differences and amplitude phases matter as much as the average intensities.
 
 **A change of priority.** The [new obstruction](angular/atoms/README.md) includes every direction in each marked plane, every harmonic degree and the specific charges in our 6999 proof. The 6942 model shows that these ingredients can buy at most 57 more at contact. Even all centered cyclic trace inequalities admit 6910. Seek a different argument aimed at the unrestricted problem. A useful test for an idea is whether it detects something absent from these formal arrays. For a neighborhood argument, why should the information survive changing the center? For a high-order approach, what would prevent a distribution with a nearly uniform component?
 

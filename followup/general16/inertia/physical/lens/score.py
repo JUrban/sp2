@@ -70,7 +70,7 @@ def disk(poly, n=140):
     return value
 
 
-def scalar():
+def scalar(spectrum=None):
     ctx.prec = 780
     high()
     p, z, _ = radialpoly()
@@ -84,7 +84,7 @@ def scalar():
     lower = field("lower")
     M, V, Q0, Z = R(0), R(0), R(0), R(0)
     d2, e1, e2 = R("1e-8"), R("1e-8"), R("2e-8")
-    for s0, mu in model():
+    for s0, mu in model() if spectrum is None else spectrum:
         s = ball(s0)
         g = ball(mu)
         w = wave(s0)

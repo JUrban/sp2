@@ -58,7 +58,7 @@ four-point overlap table in this certificate.
   $0.022328172772326$ and allows the [volume argument](../volume/README.md).
   The [surplus calculation](surplus.py) checks the two largest
   relative shortfalls and the example allocations with rational arithmetic.
-* The checks have been run internally. Implementations share mathematical
+* All four stages passed in [clean archive reruns](replay/README.md). Implementations share mathematical
   assumptions, definitions and input data.
 
 ## Reproduction

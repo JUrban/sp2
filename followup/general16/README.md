@@ -1,5 +1,11 @@
 # General sphere packing in dimension sixteen
 
+**[Recovering a packing from low frequencies](repeated/short/README.md)** · [Five-page draft](repeated/short/short.pdf). The short Fourier spectrum determines the entire packing, and its support determines all periods. The sharp density bound follows if all pairs of frequencies of squared length below 3.786 have half-integral inner product. This includes a version for limiting diffraction.
+
+**[Large dual minimum](repeated/embedding/README.md)** · [Six-page draft](repeated/embedding/extension.pdf). An integral lattice with dual minimum at least two embeds in a unimodular one of the same rank through dimension sixteen. This fails in rank seventeen. For a periodic packing with half-integral reciprocal pairings there is an exact count and a sharp gap in the odd case.
+
+**[Four-site phases](repeated/phase/README.md)** · [Four-page draft](repeated/phase/phase.pdf). A sharp operator bound for separated sets, plus a periodic equality criterion and gap.
+
 **[An index bound for rational periodic examples](repeated/index/README.md)** · [Six-page draft](repeated/index/index.pdf). Under the complementary distance bands any strict violation can now be sought on a rational lattice whose dual has at most 128 classes modulo the lattice.
 
 **[Repeated contacts force lattice structure in the complementary bands](repeated/README.md)** · [Six-page draft](repeated/endpoint.pdf). Above 81.67% of Barnes–Wall density the packing under these bands lies in finitely many translates of one rational lattice. Any violation in this class gives a rational periodic violation. The last reduction holds even for an asymptotic test in a prescribed open cone.

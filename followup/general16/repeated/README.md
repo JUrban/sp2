@@ -1,6 +1,6 @@
 # Repeated contacts and arithmetic structure
 
-[The dual lattice index bound](index/README.md) narrows the rational periodic problem. Also see [four-site phase averages](phase/plan.md) for a proposed extension beyond the bands.
+[The dual lattice index bound](index/README.md) narrows the rational periodic problem. Beyond these bands, [four-site phase averages](phase/README.md) give an equality test. The [new lattice embedding](embedding/README.md) settles the periodic equality case. [Period recovery](short/README.md) provides a test on short frequencies in arbitrary packings.
 
 [Six-page proof](endpoint.pdf) · [LaTeX](endpoint.tex) · [Arithmetic and example](check.py) · [Output](check.log) · [Plan](plan.md)
 

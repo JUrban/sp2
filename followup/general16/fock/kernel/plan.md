@@ -30,3 +30,28 @@ can assume strict separation and periodicity with cubic periods.
    sampling inequality in the supercritical case, with enough slack
    to work simultaneously over all boundary characters. Determine
    whether this is useful beyond the nullity identity.
+## A quantitative finite proof
+
+00:58 UTC. The compactness and transport argument for the exact
+limiting worst fraction of eigenvalues near zero can be made
+elementary. Write $\lambda=a^d$, $\alpha=\min(1,\lambda/\rho)$.
+Match at least $\alpha N$ sites to distinct cubes of volume
+$1/\lambda$ at uniformly bounded distance. Fractional matching
+comes from the assignments at density $\rho$, followed by bipartite
+integrality. Pass to the matched principal submatrix.
+
+At threshold $e^{-L}$ discard sites within $C\sqrt L$ of the faces
+of a much larger cubic grid of side $L^{3/2}$, averaging the grid
+translation. This costs $O(N/L)$ sites and makes the cross-block
+operator norm $o(e^{-L})$. The assigned small cubes still work
+separately on every retained block. Each block contains at most a
+polynomial in $L$ sites. The mean log determinant estimate now
+bounds the expected remaining fraction by $O(\log L/L)$ at fixed
+movement radius. Interlacing restores the full matrix with an
+additional $1-\alpha$. Almost optimal arrays in balls force the
+reverse limiting fraction just by truncating the coherent expansion.
+
+This removes any aspect ratio condition on the arrays and gives
+a quantitative rate. The polar-decomposition trace argument is
+still useful for passing from a spectral fraction to a genuine
+infinite square-summable dependence.

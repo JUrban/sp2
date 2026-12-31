@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Quarter-integral pairings](repeated/quarter/README.md)** · [Five-page draft](repeated/quarter/quarter.pdf). The sharp bound follows when visible pairings below squared length 3.786 are quarter-integral and visible squared lengths through 12.5 are integers. The proof uses a parity rank bound to close the gap in a degree-69 linear programming certificate. This test includes a nonlattice optimum missed by the half-integral test.
+
 **[Recovering a packing from low frequencies](repeated/short/README.md)** · [Five-page draft](repeated/short/short.pdf). The short Fourier spectrum determines the entire packing, and its support determines all periods. The sharp density bound follows if all pairs of frequencies of squared length below 3.786 have half-integral inner product. This includes a version for limiting diffraction.
 
 **[Large dual minimum](repeated/embedding/README.md)** · [Six-page draft](repeated/embedding/extension.pdf). An integral lattice with dual minimum at least two embeds in a unimodular one of the same rank through dimension sixteen. This fails in rank seventeen. For a periodic packing with half-integral reciprocal pairings there is an exact count and a sharp gap in the odd case.

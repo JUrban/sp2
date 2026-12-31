@@ -22,3 +22,21 @@ $$
 Indeed $d_r U_r\ge A d_r-2$ at directions within the detected union, and the union has weighted fraction at most $1-2^{-k}$ by nonnegative character sums of the root measure. This works even when the groups are unbalanced.
 
 For low-$p$ groups the cut gives a lower bound $l$ on the fractional mass $v_y$ in the accepted part seen by each witness. Order the classes in the accepted part by decreasing mass and assign each witness to the earliest fractional class. Use the class product bound there, multiplying by at most $2^{s_y-1}$ for the size of the witness's neighborhood. Except for the first group each class has at most $2^{s_x-1}$ witnesses assigned, counted in classes. Thus each group contributes at most $1/4$ to $\sum_y v_y\operatorname{mass}(y)$ except possibly $3/8$ for the first. The number of groups is at most $g+1$. Alternatively price the first group by $1/(4a)$, using the mass on the heaviest class.
+## Conditional prices with rotation
+
+At 18:15 UTC. [The simultaneous count and the aligned case](aligned.pdf) are proved. [Seven arithmetic steps](twelve.pdf) exclude polar rank twelve. Hence $3\le m\le r\le5$, $1\le g\le m$. Write $c=\dim(H\cap G)$, then $h-c\ge m-g$ since the space $C\cap T'$ annihilates $G$ and pairs in rank $m-g$ with $H$.
+
+When the exterior functions have a common zero on the affine span of the inner acceptances, every rejected inner label compatible with all exterior sites has its $H$-character in a fixed subspace of dimension $h-m+g$. Hence at most $h-m+g+u$ price groups can have representatives of this kind, or none if $h=m-g$. Here $u=1$ without a universal inner label and is zero otherwise. Tie-break in favor of these representatives at equal price. All other groups pay half their usual debit, by the high-bit argument (if one of their members has no fraction it has larger $k$).
+
+More generally for bounds on $A$, use $h$ chart coordinates from inner rejections with slope basis of $H$, including those whose avoidance is required. Also choose $g$ rotating bits of actual witnesses spanning $G$. On a label let $i$ independent odd differences project to independent vectors modulo $G$, another $j$ be independent together with them modulo $T'$, and $k$ independent rotating bits have value one. Then the label mass is at most
+$$
+     (3/4)^s(1/2)^i(2/3)^{j+k},\qquad s=\dim C\ge r.
+$$
+The odd differences cost $2^{-i-j}$ and every independent fractional bit costs $1/2$ even when already covered by an odd constraint. At most $j+k$ of the $s$ remaining phase factors $3/4$ are lost. For the other $s-j-k$ characters one can choose reductions independent modulo the odd and fractional spans, giving independent four-valued residues; impose the high bits of the fractional characters last.
+
+To avoid the first $a$ price representatives, let $b$ be the dimension of their linear span intersected with $G$. Allow every possible $b$. Condition the $a$ bits to zero and take $h-a-c+b$ remaining rejection coordinates independent modulo that span and $G$. Also take $g-c$ rotating coordinates independent modulo $H$. This leaves $c-b$ of each kind with a common space of linear bits conditional on the previous choices. The two words run over an affine permutation of each other and the average product of the remaining factors $(2/3)^{\mathrm{wt}}$ is at most $(13/18)^{c-b}$ by Cauchy. With no universal label reduce the all-zero rejection word to $2/3$ (to $1/2$ for $c=0$); it is still of highest weight, so rearrangement gives the same estimate with the corresponding subtraction. The script in scratch uses
+$$
+  A_{\rm avoid}\le 2^{8-a}(3/4)^s(5/6)^{g-c}
+    ((13/18)^{c-b}(3/4)^{h-a-c+b}-u e\,2^{a-h})
+$$
+with $e=1/3$ or $1/2$ respectively. Also take the minimum with the coset bound [in the twelve-bit draft](twelve.pdf) using $b_{\rm group}\ge \max(2r,s+h+g-c)$. For avoiding outer prices, at least $a-m+g$ independent rotating directions are killed on the even part. Thus the price tests reinforce each other.

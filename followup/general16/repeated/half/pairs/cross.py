@@ -1,0 +1,113 @@
+"""Independent fixed-scale tests for the split binary plane.
+
+Use 25600 units per unit of mass for the price comparison. Check
+the bounds on intervals by outward estimates on the full mesh.
+"""
+
+from itertools import product
+
+s = 25600
+minimum = 619 * s // 40
+touched = 0
+retained = 0
+large = 0
+smallest = 10**30
+byh = [0] * 9
+dist = [0] * 9
+
+
+def price(t, nozero, level=0, unit=1, seen=0, R=0, bound=16 * s):
+    global touched, retained, large, smallest
+    # unit = double the price. Each node represents the whole list so far.
+    free = (s // 4) * 2 ** (8 - t) * (4 * 3 ** (t - level) if level <= t else 0)
+    if level <= t:
+        free //= 1 << (t - level)
+        free -= (s // 4) * 2 ** (8 - t) * (2 if nozero else 1)
+    if level <= 4:
+        bound = min(bound, seen + free)
+    if level:
+        touched += 1
+        if min(bound, seen + free) >= minimum - R:
+            retained += 1
+            assert R <= 2 * s
+            if 16 * R > 31 * s:
+                assert not nozero and t == level == 4 and unit == 1
+                large += 1
+            if not nozero:
+                out = min(s // 2, R)
+                A = 16 * s - R - out - s // 40
+                w7 = 7 * A - 16 * R - 24 * out - 6 * s // 5
+                if level == t:
+                    w7 = max(w7, 7 * (A - seen))
+                for h in range(t, 9):
+                    if 4 * w7 > 21 * s * 2 ** (8 - h):
+                        continue
+                    assert 1 <= h <= 4
+                    f, g = [(0, 1), (128, 9), (32, 3), (8, 1), (8, 1)][h]
+                    gap = w7 * g - f * 7 * s
+                    smallest = min(smallest, gap)
+                    assert gap > 0
+                    byh[h] += 1
+                    dist[h] = min(dist[h] or gap, gap)
+    if level < t + nozero:
+        y = unit
+        while y <= 32:
+            extra = 3 if not level and nozero else 2
+            price(t, nozero, level + 1, y, seen + s * y // 2, R + s * extra // (4 * y), bound)
+            y *= 2
+
+
+for k, missing in product(range(9), [0, 1]):
+    price(k, missing)
+# First four prefixes and the final one, a weaker test than imposing all shorter prefixes.
+assert touched == 17856
+print("lists, survivors, edge", touched, retained, large)
+print("retained by dimension", byh, "minimum gaps scaled by 7*s*denominator", dist)
+
+
+def squares():
+    # Bound a from below on four iterations in decimal units.
+    # e + max(0,16-mass) is at most 1/200+1/(4a).
+    S = 10**6
+    a = 3998000
+    assert a <= S * 3199 // 800
+    for _ in range(4):
+        e = S // 200 + (S * S + 4 * a - 1) // (4 * a)
+        d = S // 10 - e
+        a = 16 * S - e - d - (S * S + 4 * d - 1) // (4 * d)
+        print("a lower", a, "e upper", e)
+    assert e <= S // 40
+    # Use intervals [i/S,(i+1)/S] and the weaker right-hand bounds.
+    # A>=13.975-d, q<=1/(4d), p belongs to the two stated ranges.
+    S = 20000
+    left = []
+    right = []
+    for i in range(3 * S // 40, S // 2):
+        A = 559 * S // 40 - (i + 1)
+        q = (S * S + 4 * i - 1) // (4 * i)
+        assert 4 * A >= 9 * q
+        left.append(20 * A - 5 * q - 256 * S)
+        loss = max(A // 3, A - (2 * S * S + i - 1) // i)
+        right.append(7 * loss - 32 * (i + 1) - 32 * 31 * S // 40)
+    print("first cut minimum margins over denominator", 32 * S, min(left), min(right))
+    assert min(left) > 0 and min(right) > 0
+    # Last cut. Enumerate the actual integral root counts including h=3, p<3/16.
+    tests = 0
+    for h in [1, 2, 3]:
+        n = 512 >> h
+        for a in range([0, 56, 24, 2][h], 15 * n // 32 + 1, 2):
+            tests += 1
+            if h == 3 and 16 * a < 3 * n:
+                # The even part has mass at least 11.8.
+                assert (n - a) * 118 > 8 * 10 * n
+            else:
+                # Treat all mass except guaranteed even mass as charged at the
+                # lower of 1-p, 4p/3 on the even half.
+                assert (
+                    3 * (n - a) * 619 * a - max(0, 3 * n - 7 * a) * (63 * a + 43 * n)
+                    > 8 * 40 * 3 * n * a
+                )
+    print("last cut root counts", tests)
+
+
+squares()

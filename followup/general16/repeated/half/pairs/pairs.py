@@ -11,9 +11,9 @@ from collections import Counter
 
 prices = [Q(2**j, 2) for j in range(6)]
 cut = Q(31, 16)
-Fmin = Q(387, 25)  # 15.48
+Fmin = Q(619, 40)  # 15.475
 Amin = Fmin - 2
-loss = Q(81, 100)
+loss = Q(33, 40)
 thresholds = (0, Q(128, 9), Q(64, 6), 8, 8)
 counts = Counter()
 
@@ -48,10 +48,10 @@ def inner():
                     if not universal:
                         continue
                     d = min(R, Q(1, 2))
-                    A = 16 - R - d - Q(1, 50)
+                    A = 16 - R - d - Q(1, 40)
                     for h in range(max(t, 1), 9):
                         counts["character dimensions"] += 1
-                        w = A - Q(16, 7) * (R + Q(3, 2) * d + Q(3, 50))
+                        w = A - Q(16, 7) * (R + Q(3, 2) * d + Q(3, 40))
                         if t == n:
                             w = max(w, A - sum(xs))
                         if w > Q(3, 4) * 2 ** (8 - h):
@@ -64,16 +64,16 @@ def inner():
 def transition():
     # Improve the preliminary upper bound
     # on e three times and bound b+d by convexity for fixed bd <= 1/4.
-    upper = Q(1, 16)  # a>=4
+    upper = Q(1, 200) + Q(200, 3199)  # a >= 3199/800
     for _ in range(3):
         lo = Q(1, 10) - upper
         new = 16 - upper - max(lo + 1 / (4 * lo), 1)
-        upper = 1 / (4 * new)
+        upper = Q(1, 200) + 1 / (4 * new)
         print("a >=", new, "e <=", upper)
-    assert upper <= Q(1, 50)
-    # First vacancy test, p <= 3/8, A >= 13.98-d, u<=1/(4d).
-    for d in [Q(2, 25), Q(1, 2)]:
-        A = Q(699, 50) - d
+    assert upper <= Q(1, 40)
+    # First vacancy test, p <= 3/8, A >= 13.975-d, u<=1/(4d).
+    for d in [Q(3, 40), Q(1, 2)]:
+        A = Q(559, 40) - d
         u = 1 / (4 * d)
         assert A > Q(9, 4) * u
         assert Q(5, 8) * A - Q(5, 32) * u > 8
@@ -81,8 +81,8 @@ def transition():
     split = Q(11, 50)
 
     def value(d, phase):
-        A = Q(699, 50) - d
-        return Q(7, 32) * (A - 2 / d if phase else A / 3) - d - Q(77, 100)
+        A = Q(559, 40) - d
+        return Q(7, 32) * (A - 2 / d if phase else A / 3) - d - Q(31, 40)
 
     for d, phase in [(split, False), (split, True), (Q(1, 2), True)]:
         print("quarter margin", d, phase, value(d, phase))
@@ -123,12 +123,12 @@ def product():
 
 
 def last():
-    Omax = Q(39, 25)
+    Omax = Q(63, 40)
     w = Fmin - Omax
-    assert w > 12 and w == Q(348, 25)
+    assert w > 12 and w == Q(139, 10)
     for p in (Q(3, 16), Q(3, 7), Q(15, 32)):
-        # When 7p/3 < 1 bound O+w_o by 1.56+1.06/p.
-        B = (1 - p) * Fmin + min(0, Q(7, 3) * p - 1) * (Omax + Q(53, 50) / p)
+        # When 7p/3 < 1 bound O+w_o by 1.575+1.075/p.
+        B = (1 - p) * Fmin + min(0, Q(7, 3) * p - 1) * (Omax + Q(43, 40) / p)
         print("signed slice", p, B)
         assert B > 8
     assert Q(13, 16) * (w - (16 - w)) > 8  # p<3/16, h=3

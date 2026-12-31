@@ -92,3 +92,12 @@ coordinate of increasingly flat ellipsoids gives the sharp examples.
 In sixteen dimensions it would suffice to bound the mean integral
 of a squared commutator over any fixed short interval. This last
 estimate is open.
+## What if we measure spectral mass at zero?
+
+[Six-page proof and guide](kernel/README.md). The worst fraction
+of eigenvalues near zero recovers the optimal number density above
+the tested threshold with a uniform quantitative error, regardless
+of the shape of the finite sample. An infinite version gives exact
+mean nullity after independent perturbations of a periodic packing.
+A polynomial approximation test at one center at a time has an
+explicit convergence rate.

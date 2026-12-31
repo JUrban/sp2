@@ -39,7 +39,7 @@ def expect(B, v, w):
     return sp.expand(out)
 
 
-def test():
+def polynomial():
     # alpha=1/4, the general case follows by changing both length units.
     T = s + t - c
     U = 4 * c - s - t
@@ -55,7 +55,11 @@ def test():
         + 2 * b * D / 3
         + 9 * m * g
     )
-    P = expect(R, -2 / r, -1 / r)
+    return expect(R, -2 / r, -1 / r)
+
+
+def test():
+    P = polynomial()
     F = P.subs(c, (s + t - u) / 2)
     assert sp.expand(F - F.xreplace({s: t, t: s})) == 0
     assert sp.expand(F + F.xreplace({s: t, t: u, u: s}) + F.xreplace({s: u, t: s, u: t})) == 0

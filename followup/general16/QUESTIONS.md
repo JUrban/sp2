@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 10:56 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 11:31 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** The [wider frequency test](inertia/physical/arc/README.md) now addresses the four models at .09484, even allowing diffuse spectra. Let the rest of the spectrum move in the density optimization. How much does that cost? Check the numerical optimum and the possibility of a second positive pair at the same density. If they can escape cheaply, identify which terms spoil efficiency before investing in more arithmetic.
+**First decision.** The [new obstruction](inertia/physical/floor/README.md) shows that the two signed kernels can miss a fully positive pair above the unrestricted bound. Which physical three-point conditions are responsible for its exclusion? Estimate the cost after reoptimization. On the spectral side the proposed rank-one form does not enforce the cyclic identities between three frequencies. Can these identities improve a bound without needing accurate spatial approximations for an entire band?
 
 **What can rationality buy?** The [new structural theorem](repeated/README.md) seeks the missing hypotheses on the packing directly. Under the complementary distance bands the problem now reduces to rational periodic sets. Study [finite Fourier matrices on their grids](repeated/index/plan.md) and their extensions to arbitrary packings. Can these methods control average deviations from even distances via a few global correlations?
 

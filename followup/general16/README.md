@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A positive pair above the current packing bound](inertia/physical/floor/README.md)** · [Proof](inertia/physical/floor/background.pdf). The pair passes all six scalar weighted kissing tests and two proposed fourth powers. It also passes a family of signed wave comparisons with arbitrary weights below squared frequency 3.67. The data cannot represent a real packing.
+
 **[A wider frequency band](inertia/physical/arc/README.md)** · [Ten-page proof](inertia/physical/arc/wider.pdf). An inequality on arbitrary packing spectra excludes the convex hull of all four positive Fourier pairs, including the example below. It persists under spreading the main peak and varying four extra spheres. The constraint includes an exterior cost. There is no new unconditional density conclusion from this test alone.
 
 **[The nine-frequency obstruction](inertia/physical/gaps/README.md)** · [Proof](inertia/physical/gaps/nine.pdf). A positive Fourier pair of number density .09484 passes an entire family of tests with arbitrary wave amplitudes supported on the squared frequencies between 2.1 and 2.4. This includes the earlier [spectral concentration](inertia/physical/gauge/README.md) and [low frequency](inertia/physical/levels/README.md) tests.

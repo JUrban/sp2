@@ -1,3 +1,5 @@
+**[A new example passes the comparisons below](floor/README.md)** · [Nine-page proof](floor/background.pdf). It has a small continuous spectral background and represents a density above the current general packing bound. The obstruction includes every radial packing gauge on the enlarged band and the unit-ball and Blichfeldt gauges at all frequencies.
+
 **[Wider frequency band](arc/README.md)** · [Full proof](arc/wider.pdf) · [Earlier obstruction](gaps/README.md) · [Peak concentration](gauge/README.md). A common inequality now handles all four examples in this series, even with arbitrary changes on five intervals subject to explicit costs. Use `bash arc/verify.sh --all` for the whole replay.
 
 **[A revised inequality controls perturbations across a whole interval](levels/README.md)**. The example escaping the two tests below is now excluded even with arbitrary replacement of up to $10^{-5}$ in low spectral mass.

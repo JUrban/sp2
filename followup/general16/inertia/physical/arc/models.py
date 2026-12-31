@@ -4,13 +4,22 @@ from band import *
 import values
 from values import cE, cR, cG, exterior_costs, start, data
 from six import *
-from angles import charge
+from deform import counts
 
 left, right = (center - width) ** 2, (center + width) ** 2
 
 
 def model(v):
-    _, atoms = data(v)
+    aa, atoms = data(v)
+    _, V = check.finite(aa, atoms)
+    ctx.prec = 1024
+    h = list(counts.coefficients(atoms, V))
+    assert sum(w for x, w in aa if x == 1) == 6800
+    for k, j in [(Q(1, 8), 7040), (Q(3, 20), 7045), (Q(1, 5), 7070)]:
+        m = [counts.count(aa, h, k, p) for p in (1, 2, 3)]
+        f = (90 * m[0] - 26 * m[1] - m[2]) / 63
+        assert m[0] < f < j
+        print(v, k, "linear and cubic", m[0].str(10), f.str(10))
     ctx.prec = 3000
     f, z, _, cap = values.physical_terms()
     fields = list(map(field, names))

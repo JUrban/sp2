@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Four-site phase averages and the period lattice},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FOUR-SITE PHASES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\eph}[1]{\operatorname{e}(#1)}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\dd}{\,d}
+\newcommand{\sop}{\mathrm{op}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\sqt}{\sqrt{2}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Four-site phase averages and the period lattice}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+A quadratic phase matrix on the sites of a separated set in a growing
+ball admits an operator norm bound with optimal leading constant. It
+gives a density inequality in terms of four-site averages. For periodic
+sets we compute the limit and characterize equality using the full
+lattice of periods. In dimension sixteen the test is sharp at
+Barnes--Wall. It gives no constraint when the average tends to zero,
+which happens even for some lattices.
+\end{abstract}
+
+\section{An inequality for any separated set}
+
+Fix $t>0$. In a ball of radius $R$ and volume $V$ take $N>0$
+points $X_R$ in $\R^d$ with a fixed positive lower bound on
+separation. Define the four-site average
+\begin{equation}\label{four}
+ \Gamma_t(X_R)=\frac{1}{N^4}
+ \sum_{x,x',y,y'\in X_R}
+ \cos\big(2\pi t(x-x')\cdot(y-y')\big),
+\end{equation}
+including repetitions. Only distances matter, since twice the
+inner product is $|x-y'|^2+|x'-y|^2-|x-y|^2-|x'-y'|^2$.
+
+\begin{theorem}\label{op}
+Let $E_t$ be the matrix with entries $\exp(\pi i t|x-y|^2)$
+on $X_R$. In the Euclidean operator norm,
+\begin{equation}\label{norm}
+        \|E_t\|_{\sop}\le t^{d/2} V+o(V) \qquad(R\to\infty)
+\end{equation}
+uniformly over the indicated sets. Thus
+\begin{equation}\label{limit}
+       0\le \left(\frac{N}{V}\right)^2\Gamma_t(X_R)
+                         \le t^d+o(1).
+\end{equation}
+\end{theorem}
+
+For example, consider packings of unit balls in dimension sixteen
+and any sequence of growing balls approaching their upper number
+density $\rho>0$. If
+\[
+              \limsup\Gamma_{1/2}(X_R)\ \ge\ 1/256 ,
+\]
+then $\rho\le1/16$, giving ball density at most $\pi^8/(16\cdot8!)$.
+The condition can also be replaced by
+$\limsup\|E_{1/2}\|_{\sop}/N\ge1/16$. In particular the latter
+holds if $E_{1/2}$ has rank at most 256 along the sequence, by
+summing squared singular values. These are additional conditions.
+No such lower bound on phase coherence is assumed in the theorem.
+\begin{proof}
+Put $\operatorname{e}(s)=\exp(2\pi i s)$ and use the Fourier
+transform with kernel $\operatorname{e}(-x\cdot\xi)$. Removing
+unit phases from the rows and columns gives the matrix $F$ of
+entries $\operatorname{e}(-t x\cdot y)$, with the same singular
+values. In particular
+\begin{equation}\label{frobenius}
+   \Gamma_t(X_R)
+     =\frac{\tr((F F^*)^2)}{N^4}
+     \le\frac{\|F\|_{\sop}^2\tr(F F^*)}{N^4}
+     =\frac{\|F\|_{\sop}^2}{N^2}.
+\end{equation}
+
+Take the ball centered at zero by translation. For $\epsilon>0$
+let $w,v$ be smooth cutoffs between zero and one supported within
+radius $1+2\epsilon$, equal to one up to radii $1$ and
+$1+\epsilon$, respectively. For complex coefficient lists
+of Euclidean norm one, take
+\[
+  f(z)=w(z/R)\sum_{y\in X_R}a_y\operatorname{e}(-t y\cdot z),
+  \qquad
+  g(\xi)=v(\xi/(tR))\sum_{x\in X_R}b_x\operatorname{e}(x\cdot\xi).
+\]
+We have
+\[
+  \|f\|_2^2\le (1+2\epsilon)^d V+o(V),\qquad
+  \|g\|_2^2\le (1+2\epsilon)^d t^d V+o(V).
+\]
+The diagonal terms give the volume bounds. In the first integral the
+other terms have coefficients
+$R^d\widehat{|w|^2}(tR(y-y'))$ up to a change of sign. Separation
+and rapid decay give $O_{\epsilon,t,A}(R^{-A})$ for arbitrary
+$A$ at fixed separation. This suffices by $N=O(V)$, and the second
+integral works the same way.
+
+The transform of $f$ is
+$\sum_y a_y R^d\widehat w(R(\xi+t y))$. In the pairing
+$\int\widehat f(\xi)g(\xi)\dd\xi$ the cutoff in $g$ can be
+removed at cost $o(V)$. Indeed each transformed bump has
+$L^1$ tail past distance $\epsilon t R$ bounded by the integral of
+$|\widehat w|$ past $\epsilon tR^2$, which tends to zero, and
+$\|a\|_1\|b\|_1\le N$. Fourier inversion now gives
+\[
+       \left|\sum_{x,y} b_x F(x,y)a_y\right|
+       \le \|f\|_2\|g\|_2+o(V)
+       \le (1+2\epsilon)^d t^{d/2} V+o(V).
+\]
+Here the first inequality uses Plancherel. Take the supremum, let
+$R$ tend to infinity and then $\epsilon$ tend to zero.
+\end{proof}
+\section{Evaluation and a gap in the periodic case}
+
+Suppose now that $X$ is nonempty and periodic in $d$
+independent directions. Write
+\[
+  L=\{u:X+u=X\},\qquad X=A+L,\qquad
+  n=|A|,\qquad \rho=n/\cov L ,
+\]
+where $A$ has one representative per coset. The full period group
+$L$ is a lattice by separation. The distinction between $L$ and a
+chosen lattice of periods matters in the next theorem.
+Let $L^*=\{\xi:\xi\cdot L\subset\Z\}$ and $K=t^{-1}L^*$.
+
+\begin{theorem}\label{period}
+For $X_R$ obtained by restricting $X$ to any balls of radius
+$R\to\infty$, the limit $\Gamma_t(X)$ of \eqref{four} exists.
+It is zero unless $L$ and $K$ are commensurable. Furthermore,
+\begin{equation}\label{iff}
+   \rho^2\Gamma_t(X)=t^d
+            \quad\Longleftrightarrow\quad K\subseteq L .
+\end{equation}
+In all other cases
+\begin{equation}\label{gap}
+       \rho^2\Gamma_t(X)\le t^d\left(1-\frac{1}{2n^2}\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We may use the complex exponential in place of the cosine in
+\eqref{four} by symmetry. Averages of lattice characters over
+growing balls tend to zero unless the character is trivial. Indeed
+any fixed lattice translation changes the average by $o(1)$ by the
+boundary estimate, uniformly in the center.
+
+First suppose $t\lambda\cdot\mu$ is irrational for some
+$\lambda,\mu\in L$. For a fixed integer $m>0$ average the summand
+also over replacing $y$ by $y+j\lambda$ for $0\le j<m$.
+This changes the answer by $o(1)$. By Cauchy--Schwarz the squared
+modulus of the new average is at most
+\[
+  \frac1{N^2}\sum_{x,x'\in X_R}
+  \left|\frac1m\sum_{j=0}^{m-1}
+        \operatorname{e}\big(j t(x-x')\cdot\lambda\big)\right|^2
+       \longrightarrow \frac1m.
+\]
+Every off-diagonal term vanishes in the limit by the nontrivial
+character on $L$, testing on $\mu$. Let $m$ grow. This covers
+incommensurability since $t$ times a Gram matrix of $L$ is rational
+exactly when the two lattices are commensurable.
+
+Otherwise set $B=K\cap L$, $I=[K:B]$, $J=[L:B]$ and define on
+$w\in K$
+\[
+   P(w)=\#\{a\in A:a+w\in A+L\},\qquad
+   F(w)=\sum_{a\in A}\operatorname{e}(t w\cdot a).
+\]
+Here $P$ is constant modulo $B$ and $F$ is a finite sum of
+characters of $K$. Write $\mean_K$ for averaging over growing balls
+in $K$. We claim
+\begin{equation}\label{identity}
+        \Gamma_t(X)=\frac{I}{n^4 J}
+                   \mean_K\,P(w)|F(w)|^2 .
+\end{equation}
+In fact for fixed $x,x'$ the average over the other two points is
+\[
+  \left|\frac1N\sum_{y\in X_R}
+          \operatorname{e}\big(t(x-x')\cdot y\big)\right|^2 .
+\]
+It equals $|F(x-x')|^2/n^2+o(1)$ for $x-x'\in K$, and is $o(1)$
+otherwise. This estimate is uniform in $x,x'$ because the characters
+on $L$ depend only on the two coset labels in $A$ and the lattice
+difference modulo $B$, a finite list.
+
+For $x\in a+L,\ x'\in a'+L$ the difference is uniform in the
+limit on the $J$ classes of $a-a'+L$ modulo $B$. Each class in
+$K$ contributes the mean of $|F|^2$ on that class. Indeed after
+fixing the two classes modulo $B$, the two points range independently
+over translates of $B$ in the ball, so the assertion follows by
+expanding $|F|^2$ in characters on the difference class. For each
+of the $I$ classes $w+B$ of $K$ the number of ordered choices of
+$a,a'$ with this class available is $P(w)$. Combining the factors
+gives \eqref{identity}.
+
+By character orthogonality $\mean_K |F|^2=n$, since $tK=L^*$
+and the representatives in $A$ are distinct modulo $L$. Also
+$I/J=\cov L/\cov K=t^d(\cov L)^2$. If $K\subseteq L$ then
+$P=n$ everywhere, giving equality. Otherwise $I\ge2$ and $P(w)\le
+n-1$ off $B$, since $L$ is the full period group. To estimate the
+missing weight, group the elements of $A$ modulo
+$(tB)^*=L+K$, with sizes $n_i$. The dual identity follows from
+$tB=tL\cap L^*$ by duality for commensurable lattices.
+We have
+\[
+ \mean_K\big(\mathbf 1_{K\setminus B}|F|^2\big)
+       = n-I^{-1}\mean_B|F|^2
+       = I^{-1}\sum_i n_i(I-n_i).
+\]
+Each $n_i$ is at most $I$ since $(L+K)/L$ has order $I$.
+If all are equal to $I$, then $K$ preserves $X$, a contradiction.
+So this quantity is at least $(I-1)/I\ge1/2$. Consequently
+$\mean_K P|F|^2\le n^2-1/2$, proving \eqref{gap} and \eqref{iff}.
+\end{proof}
+\newpage
+\section{Examples and the sixteen-dimensional test}
+
+Both leading constants in Theorem~\ref{op} are attained in the
+limit. Take $X=t^{-1/2}\Z^d$. Here $L=K$, $N/V\to t^{d/2}$ and
+$\Gamma_t(X_R)=1$ exactly. A fixed dilation whose squared factor
+is irrational makes the limiting average zero instead.
+
+The gap in \eqref{gap} is sharp for every odd $n$. In dimension
+one take $t=1$, $L=\sqrt2\Z$, so $K=L/2$ and $I=2$. Take
+one point at zero and $(n-1)/2$ complete pairs modulo $L$,
+each differing by $1/\sqrt2$. Choose distinct pair representatives
+modulo $K$ that are irrational multiples of $\sqrt2$. Then $L$
+is the full period group, since any period must represent an
+element of finite order in $\R/L$ carrying zero to a site. Here
+$P=n-1$ off $B$, and the class sizes give exactly $1/2$ of the
+mean square off $B$ in the calculation above.
+
+We apply the equality test with $t=1/2$. This gives a second
+sufficient condition in addition to the one following
+Theorem~\ref{op}. It uses the geometry of the packing through
+the embedding theorem of \cite{embedding}.
+
+\begin{cor}\label{bw}
+Suppose $X$ is periodic of separation at least two in dimension
+sixteen. If
+\begin{equation}\label{tight}
+                        (256\rho)^2\Gamma_{1/2}(X)=1 ,
+\end{equation}
+then $\rho\le1/16$, and all squared separations in $X$ are even
+integers. In fact $256\rho$ is an integer from $1$ to $16$,
+and $\Gamma_{1/2}(X)=(256\rho)^{-2}$. The case $256\rho=16$
+includes Barnes--Wall.
+\end{cor}
+
+\begin{proof}
+By Theorem~\ref{period}, \eqref{tight} says exactly that
+$2L^*\subseteq L$ for the full lattice of periods. Equivalently
+$\sqrt2 L^*$ is integral. The assertions follow from
+\cite[Theorem~2]{embedding}. For the Barnes--Wall example in
+the construction of \cite{even}, $\sqrt2 D_{16}^+$ consists of
+periods. Here $D_{16}^+$ is the even unimodular lattice obtained
+by adding $\ones/2$ to the even coordinate sum sublattice of
+$\Z^{16}$. Consequently $2L^*\subseteq \sqrt2 D_{16}^+\subseteq L$.
+\end{proof}
+
+The condition \eqref{tight} alone does not give a lower bound
+on $\Gamma_{1/2}(X)$ by the phase inequality. The embedding
+result is what rules out small averages in this equality case.
+For a general periodic packing, knowing $n$ only controls how
+close one can get to \eqref{tight} from below. Neither argument
+forces a positive limiting average at high density.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{embedding}
+\emph{Integral lattices with large dual minimum and periodic packings
+in dimension sixteen}, companion draft,
+\code{repeated/embedding/extension.pdf}.
+\bibitem{even}
+\emph{Reciprocal integrality and packings in dimension sixteen},
+companion draft, \code{dual/dual.pdf}.
+\end{thebibliography}
+\end{document}

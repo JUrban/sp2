@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[A four-fifths criterion on every quarter grid](anchor/phase/quarter/README.md)** · [Seven-page proof](anchor/phase/quarter/anchor80.pdf) · [Single-point estimates](anchor/phase/README.md). For squared distances in $\frac14\mathbb Z$ assume an even subset of number density at least $1/20$, with each remaining site seeing that subset through one sine sign. All sites then lie on half an even lattice. Under the same sign on every pair the sharp packing bound follows.
+
 **[A bound from six binary exponents](index/slices/README.md)** for arbitrary odd factors and unequal powers of two. With one sine sign, if all exponents of the inverse Gram matrix of the generated lattice are at least two and the six smallest sum to at least 19, the number density is below 0.0624. [Proof](index/slices/slices.pdf) and ten exact comparisons.
 
 **[A bound at unbounded powers of two](index/basis/README.md)** · [Five-page proof](index/basis/binary.pdf). On a translate of $2^{-n/2}U$ for an integral lattice $U$ of odd determinant, either sign rule and full binary rank imply number density below $0.06$ for every $n\ge3$. At higher powers up to three binary directions can be absent.

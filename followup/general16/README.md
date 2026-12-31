@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A four-fifths criterion on every quarter grid](repeated/anchor/phase/quarter/README.md)** · [Seven-page proof](repeated/anchor/phase/quarter/anchor80.pdf) · [Single-point estimates](repeated/anchor/phase/README.md). For squared distances in $\frac14\mathbb Z$ assume an even subset of number density at least $1/20$, with each remaining site seeing that subset through one sine sign. All sites then lie on half an even lattice. Under the same sign on every pair the sharp packing bound follows.
+
 **[A touching pair with 296 common contacts](integer/edge/README.md)** · [Five-page proof](integer/edge/edge296.pdf) · Sharp for every norm-four orbit on both even unimodular grids. Exactly one orbit allows 296. The other four have maximum 280. This rules out a proposed pointwise step in the [mixed-parity test](integer/cube/plan.md).
 
 **[A bound from six binary exponents](repeated/index/slices/README.md)** for arbitrary odd factors and unequal powers of two. With one sine sign, if all exponents of the inverse Gram matrix of the generated lattice are at least two and the six smallest sum to at least 19, the number density is below 0.0624. [Proof](repeated/index/slices/slices.pdf) and ten exact comparisons.

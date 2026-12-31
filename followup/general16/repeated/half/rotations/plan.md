@@ -13,3 +13,12 @@ For $g=0$ we have $C\subset T'$, $2P\subset L$. For the inner selection use the 
 * Every remaining character has detected fraction at least $3/8$. Thus the mass even to every inner rejection and every exterior site is at least $A-(8/3)(R+5Z/4+.015)$. But it lies on a single coset of an index at least $2^{h+m}$ sublattice in $L$. This should give the contradiction at every $m\ge3$ (verify margins).
 
 Next, take $g>0$. On $X\cap L$ a fractional witness halves the per-label cap even if the corresponding $c_y$ is in the span of adjacent differences. For larger $g$ also use all the rotating masses simultaneously. Each active direction sees half the characters in their span, so it is important to treat highly unbalanced group masses.
+## Simultaneous pair bound
+
+At 18:02 UTC. For any subset of the rotating characters of rank $k$, let $D_i$ denote their individual masses and let $d_r$ sum the masses of those detected by a root $r$. The pair estimate and a weighted sum of the half charges give
+$$
+      \sum_i D_i(Ap_i/2-B_2)\le 1-2^{-k}.
+$$
+Indeed $d_r U_r\ge A d_r-2$ at directions within the detected union, and the union has weighted fraction at most $1-2^{-k}$ by nonnegative character sums of the root measure. This works even when the groups are unbalanced.
+
+For low-$p$ groups the cut gives a lower bound $l$ on the fractional mass $v_y$ in the accepted part seen by each witness. Order the classes in the accepted part by decreasing mass and assign each witness to the earliest fractional class. Use the class product bound there, multiplying by at most $2^{s_y-1}$ for the size of the witness's neighborhood. Except for the first group each class has at most $2^{s_x-1}$ witnesses assigned, counted in classes. Thus each group contributes at most $1/4$ to $\sum_y v_y\operatorname{mass}(y)$ except possibly $3/8$ for the first. The number of groups is at most $g+1$. Alternatively price the first group by $1/(4a)$, using the mass on the heaviest class.

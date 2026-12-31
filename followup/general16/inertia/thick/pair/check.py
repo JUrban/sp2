@@ -176,7 +176,9 @@ def verify(p, r2, k=0, depth=0, denominator=1000):
     )
 
 
-def exterior(A, U, physical, *, rho=RHO, max_norm=63000000, mass=4 * 10**12, denominator=1000):
+def exterior(
+    A, U, physical, *, rho=RHO, max_norm=63000000, mass=4 * 10**12, denominator=1000, upper=None
+):
     R, n, ctx.prec = (13, 1800, 2320) if physical else (6, 850, 1320)
     a, b = volumes()
     v = b if physical else a
@@ -186,6 +188,8 @@ def exterior(A, U, physical, *, rho=RHO, max_norm=63000000, mass=4 * 10**12, den
     limit = far * 645120 / (2 * arb.pi() * arb(38).sqrt() * R) ** 7
     print(R, "tail from this radius", float(limit), "<", float(base))
     assert limit < base
+    if upper is not None:
+        assert base + limit < upper
     rem = tail(n, ball(Z) * R * R) * (mass + v * max_norm)
     assert rem < arb("1e-18")
     t = powers(A, n)
@@ -205,8 +209,13 @@ def exterior(A, U, physical, *, rho=RHO, max_norm=63000000, mass=4 * 10**12, den
         assert z.rad() < 1
         # The integer is below every point in the interval.
         j = int(z.mid().floor().unique_fmpz()) - 2
-        assert z >= j
+        assert z >= j and z <= j + 5
         out.append(j)
+    if upper is not None:
+        p = [-j - 5 for j in out]
+        p[0] += upper * UNIT
+        leaves = verify(p, R * R, denominator=denominator)
+        print("checked below", upper, "on", leaves, "intervals", flush=True)
     while len(out) > 1 and not out[-1]:
         out.pop()
     print(

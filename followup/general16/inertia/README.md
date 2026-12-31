@@ -2,6 +2,8 @@
 
 [Paper](frequency.pdf) · [LaTeX](frequency.tex) · [Angular checks](angular.py) · [Analytic estimates](estimates.py)
 
+**[Extension to arbitrary packing limits](packets/README.md)**. The same sharp test now applies to limiting diffraction with continuous components. At equality the limiting stationary law is supported on periodic packings.
+
 For periodic unit ball packings in dimension sixteen the Barnes–Wall bound follows if all visible frequencies of length at most **six** have integer squared length. The bound is $1/16$ in number density, or $\pi^8/(16\cdot8!)$ as a volume fraction. At equality all visible squared lengths are integral on the entire spectrum, all squared separations are even, and squared frequency one has zero mass. A frequency is visible if its character has nonzero mean on the sites in a period cell. There is no bound on the number of sites in the cell.
 
 This gives an explicit radius for a stronger hypothesis than the finite version of [visible](../visible/README.md). Two further conclusions in the paper help separate the parts of the proof.

@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 19:59 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 20:05 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Try a weighted word argument on the integer squared grid of polar rank two with both odd residues. See [the transfer plan](integer/neighbor/plan.md). The complementary sign problem still needs uniform control of denominators divisible by four. Keep angular and pair-only improvements secondary.
+**First decision.** [The two-block transfer](integer/README.md) works with both odd residues. Try the other polar rank two grids and extensions by another polar plane. Check what the equality periods imply about odd pairs. Keep the remaining two-adic denominator problem separate, and angular and pair-only improvements secondary.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

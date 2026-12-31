@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[December 31 checkpoint](DAY31.md)** · **[Sharp on a two-block grid with both odd residues](integer/README.md)** · [Six-page paper](integer/neighbor/neighbor.pdf). All subsets of the dual of $D_8^2\cup (D_8^2+\mathbf1/2)$ obey the sharp bound without a band rule. Periodic equality forces $2D_8^2$ periods. The unrestricted upper density is still [below 0.022327639050894](tapered/README.md).
+
 **[A quarter-grid result](repeated/fourth/zero/README.md)** · [Five-page proof](repeated/fourth/zero/oddgrid.pdf). The sharp sign-restricted bound holds on half an integral lattice, allowing the lattice to be odd. In the half-integral squared case a positive part of any set above mass 15.945 has half-integral squared distances to all real points passing the sign test simultaneously.
 
 **[A sharp bound for the full mixed denominator class](repeated/mixed/twice/finish/README.md)** · [Five-page proof](repeated/mixed/twice/finish/mixed.pdf) · [Run 57 checks](repeated/mixed/twice/finish/check.sh). In dimension sixteen with one weak sign of $\sin(\pi d/2)$ on all squared distances $d$, Barnes–Wall is optimal if all $d$ are rational and their reduced denominators are not divisible by four. One noninteger $d$ costs at least $1/16000$ of the target density. This completes the mixed cases left open in the earlier notes below. The unrestricted problem is open.

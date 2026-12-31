@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[All odd scalings on two grids](repeated/oddorder/roots.pdf)** · [Guide and checks](repeated/oddorder/README.md). Take either even unimodular rank-sixteen lattice divided by the square root of any positive odd integer. With squared distances avoiding $(4j,4j+2)$ for every integer $j$, or avoiding all $(4j+2,4j+4)$, the sharp bound holds. Above $4095/4096$ of the target the entire packing lies in a translate of an even unimodular lattice. The proof uses a phase matrix and counts the ends of runs in root directions.
+
 **[A sharp bound allowing thirds](repeated/three/ternary.pdf)** · [Companion proof](repeated/three/thirds.pdf) · [Guide and checks](repeated/three/README.md). In dimension sixteen take squared distances $s$ with $3s/2$ integral and always in $0,3,4,5$ modulo six, or always in $0,3,1,2$. A single fractional squared distance forces a density gap of at least $1/4096$ relative to Barnes–Wall.
 
 **[The sharp bound with integral squared distances and a single odd residue](repeated/odd/integer/integer.pdf)** · [Proof guide and checks](repeated/odd/integer/README.md). In dimension sixteen, allow all integer squared distances provided the odd ones are congruent to each other modulo four. No assumption on binary rank, determinant or periodicity. The bound includes a quantitative cost for each site involved in an odd pair.

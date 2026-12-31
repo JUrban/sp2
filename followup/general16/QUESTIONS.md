@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 18:30 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 18:47 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** The [half-integral theorem](repeated/half/cover/README.md) completes the dyadic order-two step. The [odd denominator theorem](repeated/mixed/modules/README.md) handles the opposite end. Test a genuine unification for rational squared distances under the complementary bands, including the first mixed denominator six, before specializing individual primes. Look for an induction or a bound on the mass outside an even or half-integral subset. The unrestricted aim remains to charge forbidden-band costs against local or spectral losses.
+**First decision.** For the remaining [mixed cases](repeated/mixed/twice/README.md) with reduced determinant one or two, sharpen the layer bounds first at two. Try a scale-sensitive cap on a half-integral row of reduced determinant two and on its index-three layer. The unrestricted problem is still the target. Develop the complementary sign argument as a potential way of treating packs outside the modular sign condition.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

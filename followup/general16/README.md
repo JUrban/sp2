@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A necessary determinant condition for mixed denominators](repeated/mixed/twice/README.md)**. For squared distances with denominator twice an odd number under either band rule, reaching $15999/16000$ of the Barnes–Wall density forces a half-integral-norm sublattice of odd index and power-of-two determinant. All 7,619 layer tests are exact. The split case is still open.
+
 **[All half-integral squared distances under a common band condition](repeated/half/cover/README.md)** · [Nine-page final step](repeated/half/cover/cover.pdf). Any two-separated packing in dimension sixteen with squared distances $d\in\frac12\mathbb Z$ and one weak sign of $\sin(\pi d/2)$ has upper uniform ball density at most $\pi^8/(16\cdot8!)$. If even one squared distance is nonintegral, the bound is strict below $3199/3200$ of Barnes–Wall. Two exact checks cover the remaining three ranks. General optimality is open.
 
 **[Polar rank twelve](repeated/half/rotations/README.md)** · [Four-page proof](repeated/half/rotations/twelve.pdf). For half-integral squared distances obeying one alternating band condition, each parity constraint costs at least a factor $2/3$ in the mass bound on an even lattice coset. Seven arithmetic steps suffice. The remaining polar ranks are six, eight and ten.

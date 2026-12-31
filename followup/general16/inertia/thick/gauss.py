@@ -4,7 +4,21 @@ from fractions import Fraction as Q
 from math import comb, factorial
 
 from ball import pi0, pi1
-from data import errors, hi, levels, lo, lower, rho, spheres, upper, w
+from data import (
+    errors,
+    hi,
+    left,
+    levels,
+    lo,
+    lower,
+    mmax,
+    mmin,
+    q,
+    rho,
+    right,
+    spheres,
+    upper,
+)
 from sphere import lin
 
 
@@ -44,9 +58,9 @@ def physical():
     b = laguerre(lo, True)
     print("nonnegative filter, pieces", positive(b, Q(0)))
     print("nonpositive past one, pieces", positive([-t for t in a], Q(4)))
-    exp = [310 * (pi0 / 4) ** 8 / factorial(j) for j in range(19)]
-    print("maximum at most 310, pieces", positive(lin(19, [(1, exp), (-1, a)]), Q(0), Q(4)))
-    assert 310 / rho - sum(hi) < levels[0]
+    exp = [305 * (pi0 / 4) ** 8 / factorial(j) for j in range(19)]
+    print("maximum at most 305, pieces", positive(lin(19, [(1, exp), (-1, a)]), Q(0), Q(4)))
+    assert 305 / rho - sum(hi) < levels[0]
     assert sum(lo) < levels[1]
 
 
@@ -76,22 +90,45 @@ def gauss():
     # First term times 1.002 suffices, to use 1.0001 in the main estimate.
     assert Q("1.002") * 4**16 * expneg(Q(32))[1] < Q(".0001")
     best = (pi1 / r) ** 8 * Q("1.0001") / rho - 1
+    best -= expneg(r * right)[0] * mmin
     for i, (s, m) in enumerate(zip(spheres, lower)):
+        if i < 2:
+            continue
         best -= expneg(r * (s + (Q("0.000001") if i >= 2 else 0)))[0] * m
     bound = best / expneg(r * z)[0]
     print("tail budget <=", float(bound))
     assert bound < 350000000
 
 
+def range_exp(p, s, t):
+    a = pi0**2 / 4 * s
+    b = pi1**2 / 4 * t
+    g = shift(p, (a + b) / 2)
+    d = sum(abs(u) * ((b - a) / 2) ** j for j, u in enumerate(g) if j)
+    v = [x * y for x in [g[0] - d, g[0] + d] for y in [expneg(b)[0], expneg(a)[1]]]
+    return min(v), max(v)
+
+
 def radial(p):
-    cost = Q(0)
+    # Compare value and first derivative at q and throughout the first interval.
+    atq = max(abs(u - 1) for u in range_exp(p, q, q))
+    diff = lin(len(p), [(1, [j * u for j, u in enumerate(p)][1:]), (-1, p)])
+    first = max(
+        abs(u * pi**2 / 4 + Q("6.9")) for u in range_exp(diff, left, right) for pi in [pi0, pi1]
+    )
+    d = max(q - left, right - q)
+    err = atq + d * first + 25 * d * d
+    cost = mmax * err**2
+    print("first band cost <=", float(cost))
     for i, (s, m) in enumerate(zip(spheres, upper)):
-        d = Q(1, 10**6) if i >= 2 else 0
+        if i < 2:
+            continue
+        d = Q(1, 10**6)
         a, b = pi0**2 / 4 * (s - d), pi1**2 / 4 * (s + d)
         mid = (a + b) / 2
         g = shift(p, mid)
         dev = sum(abs(v) * ((b - a) / 2) ** j for j, v in enumerate(g) if j)
-        target = w[i] if i < 2 else 0
+        target = 0
         x = expneg(b)[0]
         y = expneg(a)[1]
         h = max(abs(u * v - target) for u in [x, y] for v in [g[0] - dev, g[0] + dev])

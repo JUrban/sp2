@@ -3,7 +3,21 @@
 from fractions import Fraction as Q
 from math import comb, isqrt
 
-from data import P, errors, lam, levels, lower, q, spheres, sup, threshold, upper, w
+from data import (
+    P,
+    errors,
+    lam,
+    left,
+    levels,
+    mmax,
+    mmin,
+    q,
+    right,
+    spheres,
+    sup,
+    threshold,
+    upper,
+)
 
 
 def lin(v, pairs):
@@ -32,27 +46,11 @@ Z = angular()
 p = lin(len(P), list(zip(P, Z)))
 
 
-def coefficients(r, s):
-    # Coefficient in odd degree must be multiplied by sqrt(b).
-    a = 1 - (r + s) / (2 * q)
-    b = r * s / q**2
-    v = [
-        b ** (j // 2) * sum(p[i] * comb(i, j) * a ** (i - j) for i in range(j, len(p)))
-        for j in range(len(p))
-    ]
-    out = [Q(0)] * len(v)
-    for i in reversed(range(len(p))):
-        out[i] = v[i] / Z[i][i]
-        v = lin(len(v), [(1, v), (-out[i], Z[i])])
-    assert not any(v)
-    return out
-
-
 def root(x, scale=10**14):
     return Q(isqrt((x.numerator * scale**2) // x.denominator), scale)
 
 
-def cap(d):
+def cap(d, cut=870):
     # Lower bound N_d times the cap integral of Z_d^2.
     f = mul(
         mul(Z[d], Z[d]),
@@ -60,66 +58,108 @@ def cap(d):
     )
     g = [Q(0)] + [v / (i + 1) for i, v in enumerate(f)]
     h = Q(0)
-    for k in range(871, 1001):
+    for k in range(cut + 1, 1001):
         u = Q(k, 1000)
         h += root(1 - u**2) * (at(g, u) - at(g, u - Q(1, 1000)))
     return (comb(d + 15, 15) - comb(d + 13, 15)) * h * Q(3, 2)
 
 
-def main():
-    a, b = spheres[:2]
-    A = coefficients(a, a)
-    B = coefficients(a, b)
-    C = coefficients(b, b)
-    assert 2 * Q(".87") ** 2 - 1 > 1 - a / (2 * b)
-    penalties = [Q(0)] * 6 + list(map(Q, [".0001", ".0005", ".0005", ".037", ".164", ".0001"]))
+def blocks():
+    # In variables x, y, t for normalized radii 1+x, 1+y and direction cosine t.
+    h = {
+        (0, 0, 1): 1,
+        (1, 0, 1): 1,
+        (0, 1, 1): 1,
+        (1, 1, 1): 1,
+        (1, 0, 0): -1,
+        (0, 1, 0): -1,
+        (2, 0, 0): -Q(1, 2),
+        (0, 2, 0): -Q(1, 2),
+    }
+    v = {}
+    for c in reversed(p):
+        a = {(0, 0, 0): c}
+        for (i, j, k), r in v.items():
+            for (l, m, n), s in h.items():
+                key = (i + l, j + m, k + n)
+                a[key] = a.get(key, 0) + r * s
+        v = a
+    L = len(p)
+    A = [{} for _ in range(L)]
+    for i, j in sorted(set((i, j) for i, j, k in v)):
+        g = [v.get((i, j, k), Q(0)) for k in range(L)]
+        for d in reversed(range(L)):
+            u = g[d] / Z[d][d]
+            if u:
+                A[d][i, j] = u
+                g = lin(L, [(1, g), (-u, Z[d])])
+        assert not any(g)
+    return A
+
+
+def gram():
+    r = Q(".000114")
+    assert (1 - r) ** 2 * q < left < q < right < (1 + r) ** 2 * q
+    assert (right - left) ** 2 / (4 * left) + 2 * right * (1 - (2 * Q(".87") ** 2 - 1)) < left
+    assert P[0] == 1 and min(P) > 0 and sum(P) < 7178
     total = 0
-    for i, u in enumerate(penalties):
-        if i % 2:
-            A[i] *= a / q
-            C[i] *= b / q
-        det = (A[i] + u) * (C[i] + u) - B[i] ** 2 * (a * b / q**2 if i % 2 else 1)
-        assert det >= 0 and min(A[i], C[i]) + u >= 0
-        if u:
-            h = cap(i)
-            total += u / h
-            print("degree", i, "cap cost <=", float(1 / h), "shift", float(u))
+    for d, b in enumerate(blocks()):
+        assert b[0, 0] == P[d]
+        u = {i: v for (i, j), v in b.items() if not j}
+        assert all(b[j, i] == b[i, j] for i, j in b)
+        if not d:
+            h = sum(abs(v) * r**i for i, v in u.items() if i > 0)
+            print("constant deviation <=", float(h))
+            # w lies in [.996,1.004]. Use its variance about one.
+            assert mmin * Q(".996") ** 2 > 7320
+            assert mmin * (1 - h) ** 2 * (1 - Q(".004") ** 2 / Q(".996") ** 2) > 7364
+        for i, x in u.items():
+            for j, y in u.items():
+                b[i, j] = b.get((i, j), 0) - x * y / P[d]
+        cost = sum(abs(v) * r ** (i + j) for (i, j), v in b.items()) / cap(d)
+        print("degree", d, "expense <=", float(cost))
+        total += cost
     print("total angular error <=", float(total))
     assert total < 6
-    assert P[0] == 1 and sum(P) < 7178
-    for j in (lower, upper):
-        for k in (lower, upper):
-            u, v = j[0] * w[0], k[1] * w[1]
-            M = u * w[0] + v * w[1]
-            assert M > 7373
-            # Verify the moment bound below at the four corners.
-            E = A[0] * u * u + 2 * B[0] * u * v + C[0] * v * v
-            assert E > 7373 * M
-    # E-7373 M increases in both variables throughout the rectangle.
-    u, v = lower[0] * w[0], lower[1] * w[1]
-    assert min(A[0], B[0], C[0]) > 0
-    assert 2 * (A[0] * u + B[0] * v) > 7373 * w[0]
-    assert 2 * (B[0] * u + C[0] * v) > 7373 * w[1]
-    print("M > 7373, constant contribution > 7373 M")
-    radial = 0
+
+
+def radial_cost():
+    val = 0
     for i, s in enumerate(spheres):
+        if i == 0:
+            continue
+        if i == 1:
+            s = (left + right) / 2
         z = 1 - s / (2 * q)
-        eps = Q(0) if i < 2 else Q("0.000001") / (2 * q)
-        # Exact interval by expansion about z.
+        eps = ((right - left) / 2 if i == 1 else Q("0.000001")) / (2 * q)
         g = [sum(p[k] * comb(k, j) * z ** (k - j) for k in range(j, len(p))) for j in range(len(p))]
-        if i < 2:
-            g[0] += lam * w[i]
-        radial += upper[i] * sum(abs(t) * eps**j for j, t in enumerate(g)) ** 2
-    print("Cauchy weight squared <=", float(radial))
-    assert radial < threshold**2
+        if i == 1:
+            g[0] += lam * (1 - Q("6.9") * (s - q))
+            g[1] += lam * Q("6.9") * 2 * q
+            h = lam * 25 * (right - q) ** 2
+        else:
+            h = 0
+        cost = (mmax if i == 1 else upper[i]) * (
+            sum(abs(t) * eps**j for j, t in enumerate(g)) + h
+        ) ** 2
+        val += cost
+    print("Cauchy weight squared <=", float(val))
+    assert val < threshold**2
+
+
+def main():
+    gram()
+    d = max(q - left, right - q)
+    assert Q("6.9") * d + 25 * d * d < Q(".004")
+    radial_cost()
     U, L = levels
     D = (sup[0] + L) * errors[0] + (sup[1] + U) * errors[1]
     alpha = lam / (U - L)
-    r = 7373 * alpha
+    r = 7320 * alpha
     s = threshold + alpha * D
-    v = 7373 - 7178 - 6 - alpha * U * L
+    v = 7364 - 7178 - 6 - alpha * (U * L + 5000000**2 * Q(".00011") * errors[1] / 7320)
     print("minimum remaining discrepancy >=", float(v - s * s / (4 * r)))
-    assert v - s * s / (4 * r) > 32
+    assert v - s * s / (4 * r) > 11
 
 
 if __name__ == "__main__":

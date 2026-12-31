@@ -97,13 +97,19 @@ lo = scaled(
 )
 rho = Q("0.0945")
 lam = Q(".11")
-levels = [4800, 300]
-errors = [Q(".25"), Q(".16")]
+levels = [4700, 260]
+errors = [Q(".28"), Q(".20")]
 sup = [151000, 25000]
-threshold = Q("8.3")
+threshold = Q("8.75")
 
 # Round away from tangency in the physical sign constraints.
 # The corrections in the two physical polynomials are -(t/25)^9 and +.001.
 for i in range(10):
     hi[i] -= Q(comb(9, i) * factorial(16), factorial(7) * 50**9)
 lo[0] += Q(1, 1000)
+
+# Join both first spheres by a full band. The other ten intervals have width 2e-6.
+left = Q("2.22410")
+right = Q("2.22494")
+mmin = 7380
+mmax = 7388

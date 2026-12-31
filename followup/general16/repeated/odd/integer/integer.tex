@@ -1,0 +1,629 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A sharp bound for integral squared distances with one odd residue},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}INTEGRAL SQUARED DISTANCES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}A sharp bound in dimension sixteen\\[3pt]
+for integral squared distances with one odd residue}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+We prove the Barnes--Wall density bound for packings of unit
+balls with integral squared distances between centers, provided
+all the odd squared distances are congruent to each other modulo
+four. We allow all binary ranks and determinants, with no
+assumption of periodicity. The proof uses the modular Fourier
+pair to bound the number of roots of an even lattice, rounds
+a bound on its occupied fraction, and applies the rounded
+bound on successively smaller affine sets of binary labels.
+The case with determinant a power of four uses earlier results
+on two grids. We obtain a quantitative cost for every site
+belonging to an odd pair.
+\end{abstract}
+
+\section{Statement and scope}
+
+For a set $P$ of centers of unit balls put
+\[
+  O=\{x\in P:\text{some }y\in P\text{ has }|x-y|^2
+                            \text{ an odd integer}\}.
+\]
+The witness $y$ may be at any distance. For $\lambda\ge0$ write
+\[
+ \rho_\lambda(P)=\limsup_{R\to\infty}\sup_a
+  \frac{\#(P\cap B_R(a))+\lambda\,\#(O\cap B_R(a))}
+       {\vol B_R(a)} .
+\]
+Thus $\rho_0$ is upper uniform number density. All sets $P$
+here have mutual distances at least two.
+
+\begin{theorem}\label{main}
+Let $P\subset\R^{16}$ have integer squared distances.
+Assume there is $c\in\{1,3\}$ such that
+\[
+           |x-y|^2\equiv c\bmod 4
+       \quad\text{whenever }x,y\in P\text{ and }|x-y|^2
+                         \text{ is odd}.
+\]
+Then
+\[
+      \rho_{1/1023}(P)\le1/16 .
+\]
+In fact either $\rho_0(P)\le(1023/1024)/16$ or
+$\rho_{1/3}(P)\le 1/16$. The ordinary ball density bound
+$\pi^8/(16\cdot8!)$ is sharp. A periodic packing attaining
+it has only even squared distances.
+\end{theorem}
+
+For example, the theorem settles the case
+$4,6,7,8,10,11,12,14,15,16,\dots$ for squared distances,
+the integer part of the complementary bands
+$\{4\}\cup\bigcup_{k\ge1}[4k+2,4k+4]$.
+It also permits $4,5,6,8,9,10,12,13,\dots$ instead.
+It leaves open the simultaneous use of both odd residues
+and, more generally, arbitrary real distances.
+
+The power-of-four argument in this paper depends on
+\cite{outside,slice,grids}. For the other determinants
+we give a separate proof using the modular pair
+\cite[Theorem 3]{modular}. We include the needed arguments
+on binary labels from \cite{pivot,remaining}.
+
+\section{Rounding an occupancy bound}
+
+\begin{lemma}\label{round}
+Let $L$ be an even integral lattice in $\R^{16}$ of
+covolume $V$. A two-separated subset of a translate of
+$L$ occupies a fraction at most
+\[
+                      \frac1{\lceil16/V\rceil}
+\]
+in any limiting sequence of balls of radii tending to infinity.
+\end{lemma}
+\begin{proof}
+A root has squared norm two. For the number $R$ of roots
+one has
+\begin{equation}\label{roots}
+                         1+R/32\ \ge\ 16/V .
+\end{equation}
+Use the radial Schwartz function $f$ of \cite{modular},
+rescaled in value to have $f(0)=1$. It satisfies
+$f(\sqrt2)=1/32$, vanishes at squared norms $4,6,8,\ldots$,
+and has nonnegative Fourier transform with $\widehat f(0)=16$.
+Poisson summation on the whole lattice gives \eqref{roots}.
+
+If $V\ge16$ there is nothing to show. Otherwise a component
+of the root system of rank $a$ and size $ah$ has
+$h\ge R/16$. At any vacancy at most $2a$ occupied
+neighbors are reached along these roots, by nonpositive
+products within their span. Indeed the Gram matrix of
+$m$ unit directions with nonpositive mutual products has
+trace $m$ and squared Frobenius norm at most $2m$,
+by bounding each off-diagonal square by the negative
+of that entry. Count the $ah$ steps from each occupied
+site to vacancies. The occupied fraction is at most
+$1/(1+h/2)$. All shifts are bounded and the boundary
+error divided by volume tends to zero.
+
+For $D_n,E_6,E_7,E_8$ the values $h=2n-2,12,18,30$
+are even, so $1+h/2$ is an integer at least $16/V$.
+The remaining type is $A_n$ with $h=n+1$ by the
+classification of simply laced root systems \cite[Section 2.3]{root}.
+Here the $h$ vectors $e_i-e_1$ for $1\le i\le h$ are
+pairwise at root distance and belong to the lattice
+in root coordinates. Count their translates to get
+fraction at most $1/h$, where $h\ge 1+h/2$.
+\end{proof}
+\section{The difference lattice and the second product}
+
+Place one site at zero. Assume full span since the density
+is otherwise zero. The group $M=\Z P$ is a lattice.
+Indeed the product of any two elements of $M$ is in
+$\tfrac12\Z$ by polarization, and the products with a
+basis from $P$ suffice for discreteness. Every squared
+norm on $M$ is integral. Write
+\[
+ V=M/2M,\quad q(x)=|x|^2\bmod 2,\quad
+ [x,y]=2x\cdot y\bmod2,\quad H=\operatorname{rad}[\, ,\,] .
+\]
+This pairing is the polar form of $q$ and has rank
+$2r$ for some $0\le r\le8$. It induces a nonsingular
+alternating pairing on $W=V/H$. Put
+\[
+ H_0=\{v\in H:q(v)=0\},\quad
+ s=\dim H-\dim H_0\in\{0,1\},\quad
+ K=\{x\in M:x\bmod2M\in H_0\}.
+\]
+Thus $K$ is even integral and $[M:K]=2^{2r+s}$. We use
+the normalized determinants and covolume
+\[
+ d=(2^r\cov M)^2,\qquad
+ \Delta=4^s d,\qquad C=\cov K=2^r\sqrt{\Delta}.
+\]
+
+\begin{lemma}\label{arith}
+The numbers $d,\Delta$ are positive integers and $\Delta$
+is zero or one modulo four. Write
+\[
+              \Delta=4^g n,\qquad 4\nmid n .
+\]
+The product $x\cdot y\bmod 2$ is well defined on $H_0$
+and has rank at least $16-2r-2g$ there.
+\end{lemma}
+\begin{proof}
+The ordinary product modulo two is well defined even on
+$H$, since its lifts pair integrally with $M$.
+In a lattice basis let $G$ denote the Gram matrix of
+$M$. Over the rationals with odd denominator, split
+$2G$ by a change of basis into $r$ invertible blocks
+\[
+            \begin{pmatrix}2a&u\\u&2b\end{pmatrix},
+                        \quad u\ \text{odd},
+\]
+and a remaining block $2J$ of size $16-2r$. At each step
+move an odd off-diagonal entry into place and clear
+the corresponding rows and columns against the block.
+The form is even, and each change has determinant
+$\pm1$. This gives
+$\det(2G)=4^{8-r}d$, where $d$ is the product of the
+block determinants and $\det J$. Hence $d$ has odd
+denominator, and is integral since originally its
+denominator was a power of two. In the residual basis
+$J$ modulo two represents the ordinary product on $H$,
+as these basis vectors reduce to a basis of the radical.
+
+For $s=0$, $J$ is even on the diagonal. An even-diagonal
+matrix of size $2m$ here has determinant zero or
+$(-1)^m$ modulo four, by splitting blocks as before until
+the remaining block is empty or has at least two rows
+divisible by two. Thus $d$ is zero or one modulo four.
+For $s=1$ the congruence for $\Delta$ is immediate.
+
+Finally the nullity of $J$ modulo two is at most
+$\nu_2(\det J)=\nu_2(d)$ by elimination. Restriction
+from $H$ to $H_0$ costs at most $2s$ in rank. The
+resulting form is alternating and so has even rank.
+Rounding the lower bound up to an even integer gives
+$16-2r-2g$.
+\end{proof}
+\section{A bound at each label and on independent sets}
+
+Label each site $x$ by $(c_x,q_x)\in W\times\F_2$
+with $c_x$ its projection and $q_x=q(x)$. The fibers
+are precisely the classes modulo $K$. Two labels $i,j$
+are adjacent if
+\[
+                   q_i+q_j+[c_i,c_j]=1 .
+\]
+This means odd squared distance for every cross pair.
+Use all labels that occur, even those of zero limiting
+fraction. Take a sequence of balls attaining $\rho_0(P)$
+with common limits $f_i$ of the occupied fractions in
+each class of $K$. Then
+\[
+                        \sum_i f_i=C\rho_0(P).
+\]
+Use the parameters
+\[
+  U_i=\operatorname{span}\{c_i+c_j:j\sim i\},\qquad
+  k_i=\dim U_i .
+\]
+A lift of a label is a class modulo $2M$ in its fiber.
+In the affine space of lifts, with direction space $H_0$,
+let $l_i$ be the codimension of the affine span of the
+lifts occurring in $P$. Set
+\[
+        \kappa_i=k_i+l_i/2,\qquad a=2^{r+g-8}.
+\]
+\begin{lemma}\label{local}
+One has $f_i\le 2^{-k_i-l_i}$. For adjacent $i,j$,
+\[
+                 2^{-(l_i+l_j)/2}\le a .
+\]
+\end{lemma}
+\begin{proof}
+For sites $x,x+2v$ in a single lift of $i$, and a site $y$
+of adjacent label, subtract the two odd squared distances
+to $y$ modulo four. This gives
+$4v\cdot(x-y)=0\bmod4$, or $[c_v,c_i+c_j]=0$.
+The resulting $k_i$ independent conditions restrict the
+sites in a nonempty lift to a coset of an index $2^{k_i}$
+sublattice. At most a fraction $2^{-l_i}$ of the lifts
+can be used.
+
+For sites $x,x'$ of label $i$ and $y,y'$ of adjacent
+label $j$, the four cross distances squared have the same
+residue modulo four. Their mixed difference gives
+$2(x-x')\cdot(y-y')=0\bmod4$. Thus the two spaces of lift
+directions are orthogonal for the product on $H_0$.
+Their codimensions sum to at least its rank, which proves
+the second bound by Lemma~\ref{arith}.
+\end{proof}
+Accept labels in increasing order of $\kappa_i$ unless
+they have an earlier accepted neighbor. Ties are arbitrary.
+Move the first accepted label to zero by translation by
+one of its sites, shifting the balls as well. This adds a
+fixed vector to the projections and preserves adjacency
+and the parameters. The accepted labels have bit zero
+and distinct projections. These projections span a
+totally isotropic space $T$ of dimension $t\le r$.
+The adjacency function of any label $j$ on the accepted
+ones is the affine function
+\[
+                        \ell_j(c)=q_j+[c,c_j]
+\]
+on $T$. Since the projections span $W$, the linear parts
+span $T^*$. Write $F,D$ for the accepted and rejected masses,
+respectively.
+
+\begin{lemma}\label{space}
+For $0\le b\le r$, the accepted mass in any affine subspace
+of dimension $b$ in $T$ is at most
+\[
+             \min\left((3/2)^b,\
+              \frac{2^b}{\lceil16\cdot2^b/C\rceil}\right).
+\]
+\end{lemma}
+\begin{proof}
+Choose $t$ adjacency functions with independent linear
+parts as affine coordinates. If an accepted label $i$
+has $j$ ones in these coordinates, then $k_i\ge j$.
+Indeed the corresponding differences have independent
+pairings on $T$ by isotropy. Choose $b$ coordinates that
+determine a point of the given affine subspace. Sum
+$2^{-\#\text{ones}}$ on these coordinates, using
+Lemma~\ref{local}, to obtain the first bound.
+
+For the other bound, all differences between sites of
+the chosen labels have even squared norm. If nonempty,
+translate one site to zero, then adjoin these differences
+to $K$. This gives an even integral lattice. Indeed they
+pair integrally with $K$, and with one another by polarization
+using the translated sites as generators. Its index over
+$K$ is $2^h$ for some $h\le b$. To see this, project the
+differences onto the direction space of the affine subspace.
+The kernel on this lattice is $K$ since every squared norm
+is even. Apply Lemma~\ref{round} in this lattice, whose
+covolume is $C/2^h$, and multiply the bound by $2^h$ to
+convert to mass. The result is nondecreasing in $h$
+since $\lceil 2x\rceil\le2\lceil x\rceil$.
+\end{proof}
+\section{The cost of a rejection}
+
+Group the rejected labels by their first accepted neighbor.
+In each nonempty group at $i$, take a representative $j$
+of smallest $\kappa_j$ there and set
+\[
+                        x=2^{\kappa_j-\kappa_i-1}\ge1/2.
+\]
+There are at most $t+1$ groups. Indeed their representative
+functions are independent as affine functions on $T$ by
+triangularity on the assigned rows.
+
+\begin{lemma}\label{price}
+Each group has mass at most $a/(4x)$, except that
+$(3+s)a/(8x)$ is allowed for the group at zero.
+The representative sees accepted mass at most $ax$,
+with one possible exception in which it sees every
+accepted label and $F\le2ax$.
+\end{lemma}
+\begin{proof}
+The differences $c_i+c_h$ for labels $h$ in this group
+are distinct in $U_i$, since adjacency determines the bit
+given the projection. For $i\ne0$ these differences pair
+to one with $c_i$, since $h$ was not assigned to zero
+and therefore has bit zero. There are at most $2^{k_i-1}$
+of them. At $i=0$ allow $2^{k_i}$, improved to
+$3\cdot2^{k_i}/4$ when $s=0$. In that case the bit is
+given by a quadratic form on $W$. Its restriction to
+$U_i$ takes value one on at most three quarters of its
+elements, by linearity or by splitting into affine
+planes with nonzero polar pairing, where the four bits
+sum to one modulo two.
+
+For each group member $h$, Lemma~\ref{local} gives
+\[
+       f_h\le2^{-\kappa_j-l_h/2}
+             \le a\,2^{-\kappa_j+l_i/2}.
+\]
+Multiply by the group-size bounds. In the reverse direction
+each accepted neighbor $h$ of $j$ has $\kappa_h\ge\kappa_i$
+by first assignment and hence
+$f_h\le a\,2^{-\kappa_i+l_j/2}$. These neighbors project
+into $T\cap(c_j+U_j)$ of dimension at most $k_j-1$ if
+$c_j\notin T$. Otherwise $\ell_j$ is constant one
+on $T$ by isotropy and we allow dimension $k_j$.
+This gives the two claimed estimates.
+\end{proof}
+
+After avoiding $j$ representatives the remaining accepted
+projections lie in an affine space of dimension $t-j$ or
+the set is empty. Indeed if there is a common zero,
+take it as origin to see independence of the linear parts.
+Use the following bounds in units of $a$ for that
+remaining mass, by Lemma~\ref{space},
+\begin{equation}\label{bj}
+ B_j(g,n,r)=\frac{256}{2^{g+j}}\,
+    \min\left((3/4)^{r-j},\
+         \frac1{\lceil16/(2^{g+j}\sqrt n)\rceil}\right)
+       \quad(j\le r),\qquad B_j=0\quad(j>r).
+\end{equation}
+In particular $F/a\le B_0$. Here and below $j$ is a
+count of representatives, independent of the earlier
+use for a label.
+\section{Thirteen determinant comparisons}
+
+Suppose $n>1$. We show
+\begin{equation}\label{goal}
+             \frac{F+D}{a}<\frac{1023}{1024}\,16\sqrt n .
+\end{equation}
+This is the first alternative of Theorem~\ref{main},
+since $C/a=256\sqrt n$.
+The bounds $B_j$ are nonincreasing in $g$, again by
+the ceiling inequality in Lemma~\ref{space}. Replace
+$g$ by $e=\min(g,1)$ for those upper bounds. Also
+$s\le e$. Set $m=\lceil16/(2^e\sqrt n)\rceil$.
+The ceilings for $B_j(e,n,r)$ become $\lceil m/2^j\rceil$.
+Thus for each $e,m$ only the least possible $n$ needs to
+be considered. Use $n\equiv1\bmod4$ for $e=0$ by
+Lemma~\ref{arith}, and $4\nmid n$ otherwise.
+
+Use the two smallest group parameters, filling any missing
+entries by infinity. Round each down to a member of
+$\{1/2,1,2,4\}$, obtaining $u\le v$ (values at least four
+round to four). Denote $B_j(e,n,r)$ simply by $B_j$ below.
+Then
+\begin{align}
+  D/a&\le (3+e)/(8u)+r/(4v),\\
+  F/a&\le B_0,\\
+  F/a&\le\max(4u,B_1+2u) &&(u<4),\\
+  F/a&\le\max(4v,B_2+2u+2v) &&(v<4).
+\end{align}
+Indeed the extra allowance of the group at zero is safe
+at the smallest parameter. When an entry rounds below
+four the corresponding group exists and its parameter is
+less than twice the rounded value. Use Lemma~\ref{price}
+on the first one or two groups and \eqref{bj} on labels
+avoiding them. If a selected representative sees every
+accepted label, the first term of the respective maximum
+suffices.
+
+The last column is the maximum of the resulting bound
+on $(F+D)/a$ in each row. Take the smallest applicable
+upper bound on $F/a$ before adding the estimate on $D/a$.
+\[
+\begin{array}{c|r|r|r@{\qquad}c|r|r|r}
+ e&m&\min n&\text{maximum}&e&m&\min n&\text{maximum}\\ \hline
+ 0&8&5&139/4     &1&6&2&271/12\\
+ 0&6&9&131/3     &1&5&3&2083/80\\
+ 0&5&13&8257/160 &1&4&5&34\\
+ 0&4&17&263/4    &1&3&9&2063/48\\
+ 0&3&29&8219/96  &1&2&17&1041/16\\
+ 0&2&65&2061/16  &1&1&65&1025/8\\
+ 0&1&257&8195/32 &&
+\end{array}
+\]
+To reproduce each maximum loop over $r=0,\ldots,8$
+and the ten pairs $u\le v$ in the displayed set.
+The least $n$ column can be obtained by increasing $n$
+from two through 257, keeping the first allowed $n$
+for each $m$ (equivalently $m^2 4^e n\ge256$ with $m$
+minimal). Larger $n$ give only $m=1$. The largest squared
+ratio of the last column to $16\sqrt n$ is
+$4247721/4259840<(1023/1024)^2$. This proves \eqref{goal}.
+An exact reproduction is in \href{table.py}{table.py}.
+
+\section{The case of a power of four}\label{power}
+
+Suppose $n=1$. Then $\det(\sqrt2 M)=4^{8-r}d$ is a power
+of four. The even lattice $\sqrt2 M$ therefore lies in
+an even unimodular lattice by \cite[Lemma 5]{outside}.
+By the classification in rank sixteen, $P$ lies in one
+of the grids of \cite{grids} after an isometry.
+
+We detail the small changes needed to the proof there to
+obtain the stronger conclusion in Theorem~\ref{main}.
+Throughout this section only, use the labels and notation
+of \cite{grids}. Thus $F+D=256\rho_0(P)$ uses grid classes
+modulo twice the entire grid. Assume
+\[
+             F+D=16-\eps,\qquad \eps<1/64.
+\]
+We may assume $O$ is nonempty, as otherwise Theorem 1
+of \cite{grids} suffices. By \cite[Theorem 1]{slice}
+the even radical has dimension $b\ge4$ and $r\le4$.
+When the density is near the bound, the balance (4.1)
+in \cite{grids} becomes
+\[
+             \sum_{i\text{ accepted}} f_i p_i^*\le D+3\eps.
+\]
+The two slice estimates for a rejected label $j$ hold
+with the same first inequality and with
+$p_j A_j/2\le\eps+3D/8$ in the second, by
+\cite[Lemma 3]{slice}. The following details track the
+slack in Sections 5 and 6 of \cite{grids}.
+\begin{itemize}
+\item Since $D\le11/4$, we have $F>13.23$ and
+$F/4>D+3\eps$. With any exceptional rejection there
+must be accepted labels seeing no regular rejection.
+As in that argument, $D_r\le2$ and $D_e\le1/(2(F-8))<1/10$.
+Consequently $F>13.8$. No $p_j=3/8$ is possible
+under $F>13.8$ and $D\le2.1$, since the first slice
+estimate gives $A_j\ge10F-128>10$ and
+$(3/8)A_j>D+3\eps$. The same parity count as there
+now gives $F+D\le1549/256+8+4/3+1/10<16-1/64$.
+\item With no exceptional rejection there is a universal
+label by $F/4>D+3\eps$, and $D\le r/2\le2$.
+Again $p_j=3/8$ is excluded. A label with $p_j=1/4$
+would give $2F-64/3\le A_j\le8\eps+3D$ and so
+$32/3\le10\eps+5D$, impossible.
+\item Thus $p_j\ge7/16$ for every rejection and
+the mass $w$ of the universal labels satisfies
+\[
+             w\ge16-23D/7-55\eps/7.
+\]
+At $b=4,5,7$ use $D\le(8-b)/2$ to obtain respectively
+$w>8,32/3,128/9$. At $b=6$ we still have $w>64/5$,
+using $D\le3/4$ or the same two-group argument giving
+$F-w\le1$. If $b=8$ then $r=0$ and all labels are
+universal since the origin is universal. This would give
+$O=\varnothing$.
+\end{itemize}
+
+Consequently the sublattice extraction
+\cite[Lemma 4 and Section 6]{grids} applies. After
+translation all sites have even squared norm and lie
+in $J^*$ for an even rootless lattice $J$ of covolume
+sixteen. Here we retain the cost of missing opposites
+in \cite[Lemma 2]{grids}. Each site $y$ outside $J$ has
+32 root steps to vacancies of $J$. No site in $J$ can
+belong to $O$ since every site pairs integrally with $J$.
+
+For $y\in O$ take a site $u$ at odd squared distance
+from it. For each vacancy $z\in J$ at root distance
+from $y$ put $v=z-y$. Then $|z-u|^2$ is even, so
+$2v\cdot(y-u)$ is odd by expansion. Hence
+\[
+     |y+2v-u|^2-|y-u|^2=4v\cdot(y-u)+4|v|^2
+                         \equiv2\bmod4.
+\]
+The opposite site $y+2v$ is forbidden. At a vacancy
+with $m$ incident steps and $b'$ unpaired among them,
+$m+b'/3\le32$ by \cite[Section 4]{outside}. This part
+of the count needs only nonpositive products.
+Thus for every ball $B_R$,
+\[
+   \#(P\cap B_R)+\tfrac13\#(O\cap B_R)
+                 \le \#(J\cap B_{R+\sqrt2})
+\]
+with the same center, counting any occupied point of $J$
+at full capacity. This proves $\rho_{1/3}(P)\le1/16$.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+The dichotomy is proved. In its first case use
+$\rho_{1/1023}\le(1024/1023)\rho_0$ and in its second
+use monotonicity. Periodic equality forces $O$ empty
+because even one such site would repeat at positive
+density. Barnes--Wall attains equality, as do the
+constructions in \cite[Section 7]{grids}. The periodic
+equality list thus agrees with the even-distance list
+of \cite[Theorem 4]{modular}.
+\end{proof}
+\section{Why periodicity matters at equality}
+
+Equality in ordinary density need not exclude every odd
+pair. Here is an example for each residue. Index the sixteen
+coordinates by $\F_2^4$, writing the elements as integers
+$0,\ldots,15$ in binary. Take the equality lattice $J$
+from the checkerboard example in \cite[Section 7]{grids}.
+It is generated by $\sqrt2 D_{16}^+$ and the four coordinate
+functions divided by $\sqrt2$.
+
+Let $u,v$ be the indicator vectors of the two planes
+$\{0,1,2,3\},\{0,4,8,12\}$. Add to $J$ the two sites
+\[
+          y=\frac{u+k e_0}{\sqrt2},\qquad z=\frac{v}{\sqrt2},
+                            \qquad k\in\{2,4\},
+\]
+deleting all points of $J$ closer than two to either site.
+Both new sites belong to $J^*$ with even squared norms.
+Indeed the numerators have even coordinate sum, so pair
+integrally with $D_{16}^+$, and pair evenly with every
+coordinate function, since the functions have even weight
+on each plane. Their squared norms after division by
+$\sqrt2$ are $2+k+k^2/2$ and two. Thus squared distances
+to all retained sites of $J$ are even. The sole odd pair
+has squared distance $3+k^2/2$, equal to five or eleven
+as desired. These finite changes leave the limiting
+density unchanged.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{root}
+A.~Heimendahl, A.~Marafioti, A.~Thiemeyer, F.~Vallentin and
+M.~C.~Zimmermann, \emph{Critical even unimodular lattices in
+the Gaussian core model}, \arx{2105.07868}, Section 2.3.
+\bibitem{modular}
+\emph{A modular Fourier bound in dimension 16},
+\href{../../../../solo16/modular.pdf}{modular.pdf}.
+\bibitem{pivot}
+\emph{Exact occupancy with a restriction on odd squared distances},
+\href{../pivot.pdf}{pivot.pdf}.
+\bibitem{outside}
+\emph{Counting sites outside an even lattice in
+dimension sixteen}, \href{../layers/outside.pdf}{outside.pdf}.
+\bibitem{remaining}
+\emph{Two determinant cases and a density gap from binary rank twelve},
+\href{../layers/remaining.pdf}{remaining.pdf}.
+\bibitem{slice}
+\emph{Root and unit counts on two halves of a lattice},
+\href{../layers/slice/slice.pdf}{slice.pdf}.
+\bibitem{grids}
+\emph{All binary ranks in two dense grids},
+\href{../layers/slice/grids.pdf}{grids.pdf}.
+\end{thebibliography}
+\end{document}

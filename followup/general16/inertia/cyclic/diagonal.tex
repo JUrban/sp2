@@ -1,0 +1,334 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Sharp negative index for diagonal cyclic kernels},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}DIAGONAL CYCLIC KERNELS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathsf H}
+\newcommand{\D}{\mathsf D}
+\newcommand{\Ld}{\mathsf L}
+\newcommand{\di}{\mathrm{diag}}
+\begin{document}
+\begin{center}
+ {\LARGE\bfseries\color{ink} Sharp negative index for diagonal cyclic kernels}
+\end{center}
+
+\noindent
+In dimension sixteen, how little can one lose to negative directions when using an
+identity on triples of points? For the cyclic identity and diagonal kernels below,
+the answer is seventeen dimensions. This is sharp even if one allows arbitrary
+square integrable kernels with the indicated symmetries.
+Dropping the diagonal condition gives one by the
+\href{cyclic.pdf}{companion construction}. Indeed, zero negative directions are
+impossible since a cyclic kernel is orthogonal to the invariant Mehler kernel
+$\exp(-2\alpha T/\sqrt3)$, which has strictly positive spectrum. We also classify the finite polynomial
+corrections to the diagonal Gaussian and show that every genuine higher correction
+produces infinitely many negative eigenvalues.
+
+\section{Setup and statements}
+For displacements $x,y\in\R^{16}$ set
+\[
+ s=|x|^2,\quad t=|y|^2,\quad u=|x-y|^2,\qquad
+ T=(s+t+u)/2,\quad U=s+t-2u,\quad D=st-(x\cdot y)^2 .
+\]
+Let $K$ be a real square integrable kernel invariant under simultaneous orthogonal
+transformations of $x,y$ and symmetric under exchange. Call it \emph{cyclic} if
+\begin{equation}\label{cyc}
+ K(x,y)+K(y-x,-x)+K(-y,x-y)=0
+\end{equation}
+almost everywhere. For continuous kernels this identity says that summing over
+the three choices of centre kills the contribution of any triangle. It is the basis
+for a test on the mean squares of fields summed around the sites of a packing.
+The signs of the eigenvalues determine which fields the identity allows one to
+control, as in Corollary 2 of the companion paper.
+
+Fix $\alpha>0$, use $d\lambda=(2\alpha/\pi)^8\,dx$, and call $K$ \emph{diagonal} if its
+operator preserves all eigenspaces of $-\Delta+4\alpha^2 |x|^2$.
+These are the Hermite degrees $m=0,1,\ldots$, with eigenvalues
+$2\alpha(2m+16)$. In each degree write $m=2n+j$, with $j$ the spherical harmonic
+degree and $n$ its radial index. The subspace at $(n,j)$ has dimension
+$\binom{j+15}{15}-\binom{j+13}{15}$ with the usual zero convention.
+We write $\lambda_{nj}$ for the scalar eigenvalues on these spaces, a description
+also obtained in Section~\ref{gen} below. Define $q=2-\sqrt3$.
+\begin{theorem}\label{index}
+Every nonzero cyclic diagonal $K$ as above has at least seventeen negative
+eigenvalues, counted with multiplicity. The bound is attained by
+$U\exp(-2\alpha T/\sqrt3)$. By changing sign the same lower bound holds
+for positive eigenvalues.
+\end{theorem}
+
+\begin{theorem}\label{poly}
+Among such kernels of the form $\exp(-2\alpha T/\sqrt3)P(s,t,u)$, the space
+with $\deg P\le k$ has dimension $\lfloor(k+1)/2\rfloor$. If $\deg P>1$
+there are infinitely many eigenvalues of each sign.
+\end{theorem}
+Neither theorem is a bound on the density of packings. They assess the freedom in
+an identity one might use in a proof of such a bound.
+\section{Polynomial projections}\label{fil}
+Put $\beta=2\alpha/\sqrt3$. Take the increasing spaces of \emph{all} polynomials
+in $x,y$ of total degree through $2k$ times $\exp(-\beta T)$. Their union is dense
+in the joint $L^2$ space by an invertible linear change to an ordinary Gaussian
+and completeness of the Hermite system.
+Projection onto each space preserves all the hypotheses on $K$.
+Indeed rotations, exchange and change of root act unitarily on the two variables
+and preserve these spaces, since $T$ is invariant and the Jacobians have absolute
+determinant one. For diagonality, the oscillator difference
+\[
+  \Ld=\Delta_x-\Delta_y-4\alpha^2(s-t)
+\]
+kills the kernel weakly, as follows by expansion in the product Hermite basis.
+It preserves each polynomial space above. Conjugation by the Gaussian cancels
+the degree-raising terms since
+$|\nabla_x T|^2-|\nabla_y T|^2=3(s-t)$.
+Thus each projection is also killed by $\Ld$ using symmetry on the finite space,
+and is diagonal by testing on products of Hermite functions.
+
+A simultaneous rotation invariant polynomial is a polynomial in $s,t,x\cdot y$.
+For clarity, restrict to $x=a e_1,\ y=b e_1+c e_2$. Reflections give a polynomial
+in $a^2,ab,b^2,c^2$, hence a rational expression with denominator a power of $s$.
+Interchanging the roles gives one with denominator a power of $t$. The three
+invariants are algebraically independent, so both denominators cancel.
+The exchange symmetry now gives a polynomial in $s+t,st,u$, equivalently in
+$T,U,D$ of weights $1,1,2$ and weighted degree at most $k$.
+
+After extracting $\exp(-\beta T)$ and cancelling $s-t$, the diagonal condition
+becomes
+\begin{equation}\label{pde}
+ 3P_{TT}-6\beta P_T-12P_{UU}-30P_D-4D P_{DD}=0 .
+\end{equation}
+For example the differences of squared gradient lengths of $T,U,D$ give
+$3,-12,-4D$ times $s-t$, the mixed gradient differences vanish, and
+$(\Delta_x-\Delta_y)D=-30(s-t)$.
+Only $P_T$ lowers weight by just one. Thus the highest part is independent of
+$T$. Write it as a sum of $U^aD^b$ with $a+2b$ fixed.
+The three values $U_i$ of $U$ sum to zero and
+$D=(T^2-\sum_i U_i^2/6)/3$. Set $U_i=r,r,-2r$ in the polynomial cyclic
+identity, leaving $D$ free by varying $T$. Since $2+(-2)^a$ vanishes only for
+$a=1$, the highest part is a multiple of $UD^b$.
+This proves the claimed upper bound on dimension.
+
+\section{A generating family and its eigenvalues}\label{gen}
+Write $\nu=15/2$ and $(\nu)_r=\nu(\nu+1)\cdots(\nu+r-1)$.
+Define
+\[
+ \Psi(y)=\sum_{r\ge0}\frac{y^r}{r!\,(\nu)_r},\qquad
+ G_b=Ue^{-bT}\Psi((3b^2-4\alpha^2)D/4),\quad b\ge\beta .
+\]
+This family is cyclic since $T,D$ are invariant. Near $\beta$ it is analytic in
+the joint $L^2$ space. Indeed $|\Psi(y)|\le e^{2\sqrt{|y|}}$ by the series,
+and $3D\le T^2$. Its $r$th derivative at $\beta$ gives a polynomial times
+$e^{-\beta T}$ with leading term a nonzero multiple of $UD^r$.
+Once diagonality is checked, these derivatives give a basis and prove the
+dimension assertion.
+Set $X=(b-\alpha)/(b+\alpha)$, $R=\sqrt{b^2-\alpha^2}$ and let
+$\theta$ be the first coordinate of the uniform probability on $S^{14}\subset\R^{15}$.
+Define
+\begin{equation}\label{zw}
+ Z_j(v)=\EE(v+i\sqrt{1-v^2}\,\theta)^j,\qquad
+ W_j(X)=X^{j/2} Z_j\big((1+X)/(4\sqrt X)\big).
+\end{equation}
+Both are polynomials in their own variables by symmetry. Use $W_{-1}=0$.
+
+\begin{lemma}\label{spec}
+The eigenvalues of $G_b$ on $(n,j)$ are
+$(1-X)^9 C_{nj}(X)/(2\alpha)$, where the polynomials are
+\begin{equation}\label{coeff}
+ C_{nj}(X)=X^{n-1}
+ \big[(n-(n+j+8)X)W_j(X)+2X j W_{j-1}(X)\big].
+\end{equation}
+At $n=0$ the displayed $X^{-1}$ cancels.
+\end{lemma}
+\begin{proof}
+Start with the kernel $e^{-b(s+t)+2R x\cdot y}$. By Mehler's formula its eigenvalue
+in degree $2n+j$ is $(1-X)^8 X^{n+j/2}$. For a direct check, integrate it
+against two copies of $e^{-\alpha |x|^2+2\sqrt\alpha\,z\cdot x-z\cdot z/2}$ with
+parameters $z,w$ and measure $\lambda$ in each variable. The result is
+$(1-X)^8e^{\sqrt X\,z\cdot w}$, and the coefficients of the single exponential
+in $z$ give the normalized Hermite functions after multiplication by the square
+roots of the multi-index factorials.
+
+Average the direction of $x$ over directions at fixed cosine $v$ to the old one.
+This multiplies the degree $j$ harmonics by $Z_j(v)$.
+Indeed for a homogeneous harmonic $H_j$ write the average about $e_1$ as its
+Taylor expansion around $ve_1$ in the perpendicular variables. The even derivatives
+of order $2k$ average to $\EE[\theta^{2k}]\Delta_\perp^k$ by rotation, with
+$\EE[\theta^{2k}]=(1/2)_k/(\nu)_k$ by polar integration. On $H_j$ one can replace
+$\Delta_\perp$ by $-\partial_1^2$, giving exactly \eqref{zw}.
+The same argument applies after multiplication by a radial function. The decomposition
+of a Hermite degree used here follows by separating the leading homogeneous
+polynomials as sums of $|x|^{2n}H_j(x)$. This decomposition follows in turn because
+multiplication by $|x|^2$ is adjoint to the Laplacian in the polynomial inner product
+with squared monomial norms the multi-index factorials. Extending the leading
+homogeneous terms to oscillator eigenfunctions only adds their iterated Laplacians
+times constants, by conjugating by $e^{-\alpha s}$.
+
+With $c=2Rv$, the averaged kernel becomes
+\[
+ e^{-b(s+t)+c x\cdot y}\Psi((4R^2-c^2)D/4),
+\]
+by the same moments of $\theta$. Differentiate it along $b'=1,c'=4$, and evaluate
+at $c=b$ with $b>\beta$. This is an interior point of $0<c<2R$.
+The derivative of the argument of $\Psi$ vanishes and the result is $G_b$.
+All derivatives here can be taken in $L^2$, by averaging the original Gaussian
+in a small interior neighbourhood.
+Differentiate the eigenvalue using
+\[
+ v'=\frac{2(1-v^2)}R,\qquad X'=\frac{1-X}{b+\alpha},\qquad
+ (1-v^2)Z'_j(v)=j(Z_{j-1}(v)-v Z_j(v)).
+\]
+The last formula follows by differentiating the power inside \eqref{zw}.
+This gives \eqref{coeff}, including $b=\beta$ by continuity.
+\end{proof}
+Since $W_j(q^2)=q^j$, at $b=\beta$ the sign of \eqref{coeff} is that of
+$2n+j-16q^2/(1-q^2)$, with the subtracted constant strictly between one and
+two. This proves attainment in Theorem~\ref{index}.
+
+\section{Two angular recurrences}
+For any cyclic diagonal $K$ under consideration, there is a real linear functional
+$L$ on the univariate polynomials with $\lambda_{nj}=L(C_{nj})$.
+Indeed each polynomial projection in Section~\ref{fil} has this form by Lemma~\ref{spec}
+and differentiation. The eigenvalues converge in each fixed block by $L^2$ convergence.
+As $C_{n0}=n X^{n-1}-(n+8)X^n$ form a triangular basis, the functionals therefore
+converge on every polynomial. This also proves the stated scalar property of $K$.
+There is no assumption of positivity on $L$.
+
+Put $\mu_n=L(X^n)$, $\mu_{-1}=0$. Since $W_1=(1+X)/4$ and
+$W_2=(1+X+X^2)/15$, the first three angular equations are
+\begin{align}
+ \lambda_{n0}&=n\mu_{n-1}-(n+8)\mu_n,\label{e0}\\
+ 4\lambda_{n1}&=n\mu_{n-1}-\mu_n-(n+9)\mu_{n+1},\label{e1}\\
+ 15\lambda_{n2}&=n\mu_{n-1}+5\mu_n+5\mu_{n+1}-(n+10)\mu_{n+2}.\label{e2}
+\end{align}
+To see that $\mu_n\to0$, use \eqref{e0} to write
+\[
+ \mu_n=-\frac{\sum_{k=0}^n\binom{k+7}7\lambda_{k0}}
+ {(n+8)\binom{n+7}7}.
+\]
+The coefficient weights sum to $1/8$ in absolute value and each fixed one tends to
+zero. Now use $\lambda_{k0}\to0$ by compactness.
+
+If some $\lambda_{n2}<0$, its multiplicity is 135 and the index bound follows.
+Otherwise \eqref{e2} bounds $\mu_{n+2}$ above by a convex combination of the
+three preceding moments. Three consecutive strictly negative moments are
+impossible since they would keep every later moment bounded away from zero.
+If all $\lambda_{n0}\ge0$, the formula for $\mu_n$ would therefore give
+$\lambda_{n0}=0$ for every $n$, hence $L=0$ and $K=0$. Thus for nonzero $K$
+there is already a negative radial eigenvalue.
+It remains to show that some $\lambda_{n1}<0$, adding sixteen dimensions.
+Suppose all are nonnegative. Then $\mu_1\le-\mu_0/9$. If $\mu_0<0$,
+\eqref{e2} gives $\mu_2\le4\mu_0/9$, then $\mu_3<0$ and $\mu_4<0$,
+which is impossible. If $\mu_0=0$ then all moments are nonpositive by
+\eqref{e2} and a first strictly negative one would again force a triple.
+Thus rescale to $\mu_0=1$, and denote the next seven moments by $a,b,c,d,e,f,g$.
+The inequalities from \eqref{e1} and \eqref{e2} give
+\[
+ a\le-1/9,\quad10b\le1-a,\quad11c\le2a-b,\quad12d\le2a+5b+5c .
+\]
+Thus $132d\le32a+50b\le27a+5\le2$.
+Five times the right side of \eqref{e1} at $n+1$ plus the right side of
+\eqref{e2} at $n$ eliminates $\mu_{n+1}$. Taking $n=3$ gives
+\[
+ 78e\le3b+25c\le(8b+50a)/11\le-14/33.
+\]
+Also $13e\le4c-d$. Applying \eqref{e2} to $f$, then this last inequality, gives
+\[
+ 182f\le72c+60d\le97c+10a+25b\le(304a+178b)/11<0.
+\]
+The same elimination at $n=5$ gives $90g\le5d+35e<0$. Hence $e,f,g$ are
+strictly negative. This contradiction proves Theorem~\ref{index}.
+
+\section{Large degrees detect every higher polynomial}
+Let $X_0=q^2$ and $v(X)=(1+X)/(4\sqrt X)$, so $v(X_0)=1$ and
+$v'(X_0)<0$. A polynomial example of degree $2k+1$ has eigenvalues given
+by a fixed linear combination of derivatives of $C_{nj}$ at $X_0$ up to
+order $k$, with a nonzero coefficient at order $k$. This follows from
+Lemma~\ref{spec}, the basis above and $X'(\beta)>0$.
+
+For each fixed $r$, expansion of \eqref{zw} at $v=1$ gives
+\[
+ Z_j^{(r)}(1)=\frac{j^{2r}}{2^r(\nu)_r}+O_r(j^{2r-1}).
+\]
+Indeed the term with $(v^2-1)^r$ gives the leading power, using the
+$2r$th moment of $\theta$. Lower powers of $v^2-1$ contribute lower orders
+and higher powers give zero. Take $n\to\infty$ with
+$-X_0 v'(X_0)j^2/(2n)\to z>0$, possible for any such $z$. Then
+\begin{equation}\label{limit}
+ \frac{X_0^k C_{nj}^{(k)}(X_0)}{n^k C_{nj}(X_0)}
+ \longrightarrow
+ \sum_{r=0}^k\binom{k}{r}\frac{(-z)^r}{(\nu)_r}.
+\end{equation}
+In fact the first term in \eqref{coeff} has leading amplitude
+$n(1-X_0)X_0^{n-1+j/2}$ and the second is smaller by $O(n^{-1/2})$.
+A derivative on $X^{n-1+j/2}$ contributes $n/X_0$ to leading order,
+and $r$ derivatives on $Z_j(v(X))$ contribute
+$(j^2 v'(X_0)/2)^r/(\nu)_r$. Derivatives falling on the linear amplitude
+or higher derivatives of $v$ give lower order terms. This proves \eqref{limit}
+and also shows that the lower derivatives are negligible on this scale.
+
+For $k>0$ the limiting polynomial is positive at zero and has integral zero
+against $z^{\nu-1}e^{-z}\,dz$ on the positive half-line, by the binomial theorem.
+It takes both signs at positive arguments. As $C_{nj}(X_0)>0$ along the
+sequences for large $n$, this proves Theorem~\ref{poly}. \hfill$\square$
+\end{document}

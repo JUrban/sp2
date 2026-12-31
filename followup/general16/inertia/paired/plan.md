@@ -1,0 +1,17 @@
+# Two directions for inward frequency shifts
+
+31 December, 09:10 UTC. The [short-frequency proof](../../repeated/short/short.pdf) uses half-integral products. The [quarter-integral proof](../../repeated/quarter/quarter.pdf) reaches an example missed by that test. Can the radius-six purely radial test in [frequency](../frequency.pdf) use a shorter range, by retaining some of the angular information without assuming any of it?
+
+* First improve the cross cost 174 in Section 2 of that proof. Use a single nonnegative combination of the squared norms of $F_{1,d}$ to control all the cross coefficients via Cauchy. A small LP gives cost about 24.178. Using $b-(b-c)/8$ as the weights on the $F_{2,d}$ side should bound the phase error of a single shift by $0.014D$ instead of $0.3D$, where $D$ dominates the weighted nonintegral tail.
+* For $h=2k$, $h'=2k'$ with $k,k'$ on the two-sphere in squared length and probability proportional to intensity, the bad event $h\cdot h'\notin\mathbb Z$ is rare. Indeed one of $k'\pm h$ has squared length at most ten, nonintegral, hence invisible. The weight $m_{k'}$ is then a squared Fourier coefficient with the error mark of $h$. Sum by a Gaussian or polynomial bound.
+* Suppose $\xi$ has nonintegral squared length and $r=|\xi|>R$. If both $\xi-h$ and $\xi-h'$ have integral squared lengths and $h\cdot h'$ is integral, both $\xi-h\pm h'$ have nonintegral squared lengths. Choose signs on $h,h'$ so their respective single shifts shorten $\xi$, and choose the better sign on the double shift separately.
+* Write $t=\xi\cdot h/r$, $x=\xi\cdot h'/r$, $y=(\xi-h)\cdot h'/r$. If $t>4/R$, $x>4/R$ and $|y|>8/R-t$ then all three chosen shifts are shorter. The first direction can be selected using the existing degree-six cap. For the second direction use $Q=(x^2-a^2)_+(y^2-b^2)_+$ with $a\ge4/R$, $b\ge\max(0,8/R-t)$. A lower polynomial is $x^2 y^2-a^2 y^2-b^2 x^2$, or replace the last term by $-b^2 x^4/(4a^2)$. These can have positive spherical average.
+* Need a quantitative contraction, including the cost of the bad set, incoming angles after changing variables and two marked errors. For unusually large $t$ one can also use $h$ twice. This avoids the large products of cap weights on the bad set.
+## Simpler pair selection via the transverse moment
+
+Orient $h,h'$ toward $\xi$. Use the same weight $P(t)=(t^2-a^2)_+(t^2-b)^2$ for the two directions with $a$ near $1.25$ and $b=1/4$. For $t\ge T$ near $1.8$ just use the old two shifts $h,2h$. On the medium cap $a<t<T$ write $p=\mathbb E[P;\mathrm{medium}]$ and $m=\mathbb E[Ph;\mathrm{medium}]$. The axial component of $m$ is at most $Tp$. Its transverse component satisfies
+$$
+ |m_\perp|^2\le p(T^2-a^2)\sup_{v\perp\xi,\ |v|=1}
+                  \mathbb E[(t^2-b)^2(h\cdot v)^2]
+$$
+by Cauchy. The expectation is near $4/15-4b/9+b^2/2<.187$ by degree-six moments. The total weighted cap, including high directions, has mass at least the mean of $(t^2-a^2)(t^2-b)^2$ up to the moment error. Thus if there is little weight on the high cap, $p$ is bounded below and $|m|^2<5p^2$. The quantity $5p^2-|m|^2$ is the integral of $P(t)P(t')(5-h\cdot h')$ on the two medium caps. Ignore negative terms and charge bad pairings by the phase error. For the remaining pairs $h\cdot h'\le4$ integrally, so the double shift by $-h-h'$ shortens whenever $2aR>12$. This avoids a two-variable optimization on the sphere and pays for the exceptional angles only inside bounded caps.

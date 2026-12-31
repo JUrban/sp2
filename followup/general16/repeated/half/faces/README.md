@@ -6,7 +6,7 @@ Consider two-separated sites in sixteen dimensions whose squared distances $d$ s
 
 **Rank four.** Upper uniform packing density is strictly below $3199/3200$ times the Barnes–Wall value $\pi^8/(16\cdot8!)$. This also holds in nonsplit rank six with zero quadratic form on the polar radical.
 
-**Every positive rank.** At or above that threshold, four sites must have all six squared distances integral, with independent classes of the three differences from one of them. One can test this independence using only the matrix of nonintegral squared distances. Subtract the row of the first site modulo two from each of the other three rows. The resulting three vectors must be independent. Equivalently, every outer selection in the paper accepts classes of affine dimension at least three. In combination with the [first reduction](../README.md), any remaining violation has polar rank $6,8,10$ or $12$ and lies in one of two half grids.
+**Every positive rank.** At or above that threshold, four sites must have all six squared distances integral, with independent classes of the three differences from one of them. One can test this independence using only the matrix of nonintegral squared distances. Subtract the row of the first site modulo two from each of the other three rows. The resulting three vectors must be independent. The proof shows more. Every outer selection in the paper accepts classes of affine dimension at least three. In combination with the [first reduction](../README.md), any remaining violation has polar rank $6,8,10$ or $12$ and lies in one of two half grids.
 
 ## What changes in the proof
 

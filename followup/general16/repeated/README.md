@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[Polar rank four and the four-site criterion](half/faces/README.md)** · [Ten-page draft](half/faces/faces.pdf). For half-integral squared distances in either alternating band family the $3199/3200$ gap now covers polar ranks two and four. At any positive rank above this density threshold, four sites at mutual integral squared distances must have three differences independent in the quotient by the singular radical. Remaining ranks are $6,8,10,12$.
+
 **[A strict gap in all of binary polar rank two](half/pairs/pairs.pdf)** · [Guide](half/pairs/README.md). With the band condition and half-integral squared distances, upper density is below $3199/3200$ times Barnes–Wall at rank two. Higher ranks now require an integer triangle among three different classes defined by fractional distances. The proof uses a phase estimate on opposite pairs and signed root counts in a smaller lattice. [Correction](anchor/README.md) to the large-subset argument preserves its statement.
 
 **[A reduction for half-integral squared distances](half/half.pdf)** · [Guide and checks](half/README.md). For either sine sign any violation requires a subset of half one of the two even unimodular lattices, with binary rank of $4x\cdot y$ on the difference lattice equal to $2,4,6,8,10$ or $12$. Includes an occupancy bound of $1/8$ for every even lattice of rank sixteen and determinant eight.

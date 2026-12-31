@@ -1,0 +1,766 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A reduction for half-integral squared distances},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}HALF-INTEGRAL DISTANCES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}A reduction for half-integral squared distances}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+We study both orientations of the alternating
+distance bands in dimension sixteen when the
+squared distances are half-integral. We reduce any
+strict violation of the Barnes--Wall density to two
+fixed grids and six binary ranks. A mixed difference
+of four half-integers modifies a bilinear form by
+a term of rank at most one. A second estimate bounds
+the fraction occupied in any even lattice by the
+orders of the characters supplied by all sites.
+We also show that at determinant eight a separated
+subset of an even lattice of rank sixteen can occupy
+at most an eighth of the lattice.
+\end{abstract}
+
+\section{Results}
+
+Let $P\subset\R^{16}$ have minimum separation at
+least two. Let $\dens(P)$ be the limsup as $R\to\infty$
+of the supremum of $\#(P\cap B_R(a))/\vol B_R(a)$
+over $a\in\R^{16}$. Use mass $P_0=256\dens(P)$,
+so Barnes--Wall has mass sixteen. We assume
+\begin{equation}\label{bands}
+       2|x-y|^2\in\Z,\qquad
+       \sin(\pi |x-y|^2/2)\le0\qquad (x,y\in P),
+\end{equation}
+or the same conditions with reversed inequality
+throughout. For the displayed sign the squared
+distances of distinct points can be $4$ or any
+half-integers, including integers, in $[6,8]$,
+$[10,12]$, $[14,16]$ and so on.
+
+Assume full affine span and translate a site to
+zero. Then $M=\Z(P-P)$ is a lattice, since
+$4x\cdot y\in\Z$ on $M$ by polarization and one
+can test against a basis. In particular $2M$ is
+even integral. Write $\det$ for squared covolume
+and put
+\[
+  \det(2M)=4^z n,\quad 4\nmid n,\qquad
+  2r=\operatorname{rank}_{\F_2}
+       (4x\cdot y\bmod2\text{ on }M/2M).
+\]
+The product is alternating.
+
+\begin{theorem}\label{main}
+Under \eqref{bands} the following bounds hold.
+\begin{enumerate}
+\item If $r>0$ and either $n>1$ or $r\ge7$, then
+$P_0<127/8$.
+\item If $r=0$, then $P_0\le16$ and a single
+nonintegral squared distance implies $P_0\le15.99$.
+\end{enumerate}
+Consequently a violation of the upper ball density
+$\pi^8/(16\cdot8!)$ would require $n=1$ and
+$1\le r\le6$. Up to translation and rotation
+it would be a subset of $\tfrac12D_{16}^+$ or
+$\tfrac12(E_8\oplus E_8)$.
+\end{theorem}
+
+Indeed $n=1$ puts $2M$ in an even unimodular lattice
+by \cite[Lemma 5]{outside}. The two possibilities
+for that lattice are the ones in the theorem.
+The same reasoning applies to mass greater than
+$15.99$ with at least one nonintegral squared
+distance. These remaining cases are open here.
+
+For comparison, all integral squared distances with
+the sine condition give the sharp bound by
+\cite{integer}. More generally all common odd
+denominators are covered by \cite{modules}.
+The change to denominator two couples two binary
+forms. We first select a part with integer squared
+distances, then apply the selection of \cite{integer}
+to that part. In both steps we must control the
+loss from the selection.
+
+\section{Binary labels for the first selection}
+
+Use expanding balls realizing $\dens(P)$, passing
+to a subsequence giving limits for all needed
+classes, and measure every part by 256 times
+its limiting count per volume. Include all actual
+sites even of zero limiting mass. Put
+\begin{align*}
+ q(x)&=2|x|^2\bmod2,\qquad
+ O=\{v\in M:2v\cdot M\subseteq\Z,\ |v|^2\in\Z\},\\
+ Z&=O\cap O^*,\qquad
+ H=Z/2O,\qquad d=\dim_{\F_2}H .
+\end{align*}
+Here $O$ is the preimage of the kernel of $q$ on
+the radical of its polar form $4x\cdot y\bmod2$.
+We have $2M\subseteq Z$ since it lies in $O$ and
+pairs integrally with $O$.
+
+Use binary projections
+\[
+              \pi(x)=2x\cdot(\,\cdot\,)\bmod2
+                            \quad\text{on } O/2O .
+\]
+They determine $4x\cdot M\bmod2$ by restriction to
+$2M$. Thus the span $W=\pi(M)$ carries an alternating
+form $[\pi(x),\pi(y)]=4x\cdot y\bmod2$ of rank $2r$.
+Use as label $i$ the pair $(c_i,q_i)=(\pi(x),q(x))$.
+The fibers are exactly the cosets modulo $Z$, since
+a difference with zero projection is in the radical
+and has $q=0$ if the bits agree. Join two labels if
+\begin{equation}\label{adj}
+                      q_i+q_j+[c_i,c_j]=1 .
+\end{equation}
+These are exactly the pairs with noninteger squared
+distances. A lift of a label will mean a class modulo
+$2O$ within its coset of $Z$. The lifts of a given
+label form an affine space with directions $H$.
+
+Let $k_i$ be the dimension of the span of $c_i+c_j$
+over actual neighbors $j$ of $i$, and $l_i$ the
+codimension of the affine span of the lifts occurring
+at $i$. Use the scales
+\[
+    B=\frac{256}{\cov Z},\qquad
+       A=\frac{c}{\sqrt n},\qquad
+       c=\begin{cases}1&n\ \text{odd},\\2&n\ \text{even}.\end{cases}
+\]
+The ratio $B/A$ is a power of two since $Z$ is of
+two-power index in $M$.
+
+\begin{lemma}\label{local}
+The mass $m_i$ on label $i$ is at most
+$B2^{-k_i-l_i}$. For adjacent $i,j$,
+\begin{equation}\label{edge}
+                  B2^{-(l_i+l_j)/2}\le A .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The two permitted noninteger residues for the squared
+distances modulo four differ by one. If $x,x+2v$
+with $v\in O$ are in the same lift, the change in
+squared distance to a site $y$ of adjacent label is
+$4v\cdot(x-y)+4|v|^2$, even and thus divisible by
+four. So $v$ annihilates $c_i+c_j$. Within each
+occupied lift the fraction is at most $2^{-k_i}$,
+and the fraction of lifts used is at most $2^{-l_i}$.
+
+On $H$ let $B_0(v,w)=v\cdot w\bmod2$, well defined
+since $Z$ pairs integrally with $O$. Write $b$ for
+its rank. For fixed adjacent labels represented by
+$x,y$ the map
+\[
+             \lambda(v)=|v|^2+2v\cdot(x-y)\bmod2
+\]
+is linear on $H$, independent of the representatives.
+For pairs of sites of each label, let $v,w\in Z$
+be their two differences. Form the rectangle of four
+cross squared distances. Subtract the same constant
+from all four, giving entries zero or one modulo four.
+The bit change between rows is $\lambda(v)$ in
+both columns, and the change between columns is
+$\lambda(w)$ in both rows. Its mixed difference is
+two modulo four precisely when both changes are one,
+and zero otherwise. The mixed difference before the
+translation is $-2v\cdot w$, up to sign. Thus
+\begin{equation}\label{mix}
+                      B_0(v,w)+\lambda(v)\lambda(w)=0 .
+\end{equation}
+The two lift direction spans are orthogonal for
+this modified product.
+The rank in \eqref{mix} is at least $b-(b\bmod2)$.
+To see this, write $B_0(v,v)=B_0(v,a)$ by passing to
+the nonsingular quotient. There $B_0(a,a)=b\bmod2$,
+as follows by splitting off unit lines until what
+remains is alternating. Then $\lambda$ is represented
+by $a+2(x-y)$ of the same self-product, since
+$2(x-y)\in Z$ has even squared norm. The rank-one
+modification is multiplication on one side by
+$v\mapsto v+\lambda(v)(a+2(x-y))$, invertible when
+this representing vector has self-product zero.
+Thus $l_i+l_j\ge2\lfloor b/2\rfloor$.
+
+Write $\det(\sqrt2 O)=2^e u$, $u$ odd. Then
+$u=n/c$ since $O$ has two-power index in $M$,
+and $e$ has the parity of the valuation of $n$.
+One has
+\[
+           e\ge 2d-b,\qquad
+          B=\frac{2^{d-e/2}}{\sqrt u}.
+\]
+Indeed the radical of the Gram matrix of $\sqrt2 O$
+modulo two is $H$. Over rationals with odd denominator
+split off an invertible block of size $16-d$ by
+elimination. The remaining even block, divided by
+two and reduced modulo two, is $B_0$ in a basis of
+$H$. The elimination correction there was divisible
+by four before the division. Thus this block costs
+$d$ factors of two and then at least $d-b$ more.
+The expression for $B$ uses $[O:Z]=2^{16-d}$.
+Since $\lceil e/2\rceil+\lfloor b/2\rfloor\ge d$
+these estimates give \eqref{edge}.
+\end{proof}
+
+\section{A selection rule for both steps}
+
+We state the count using $B,A$ of Lemma~\ref{local},
+but it applies to any labels satisfying \eqref{adj},
+the two bounds of that lemma and $B/A$ a power of
+two. We need binary projections spanning their
+ambient space, and the ability to translate one
+occupied label to zero, preserving all parameters,
+adjacency and differences of projections. Here such
+a translation simply uses an actual site.
+
+In order of increasing $\kappa_i=k_i+l_i/2$ accept
+a label unless it is adjacent to a previously accepted
+one. Resolve ties arbitrarily. Translate the first
+accepted label to zero. Accepted labels have bit zero
+and distinct projections spanning a totally isotropic
+space $T$. On $T$ adjacency to label $j$ is the affine
+function $q_j+[\,\cdot\,,c_j]$. Write $t$ for the
+dimension of $T$ modulo its intersection with the
+radical, so $t\le r$. Group rejections by their
+first accepted neighbor $i$, and in each group take
+a representative $j$ of smallest $\kappa_j$. Their
+affine functions are independent by triangularity on
+the assigned labels. Thus there are at most $t+1$
+groups. Define each price $x$ by rounding
+$2^{\kappa_j-\kappa_i-1}$ down to a power of two,
+so $x\ge1/2$.
+
+\begin{lemma}\label{group}
+The group at $i$ has mass at most $A/(4x)$,
+allowing $A/(2x)$ at zero. If the bit is a quadratic
+form of the projection, the latter allowance improves
+to $3A/(8x)$. The representative sees accepted
+mass at most $Ax$ unless adjacent to every accepted
+label, in which case the accepted mass is at most $2Ax$.
+\end{lemma}
+\begin{proof}
+The projection differences to group members $h$
+are distinct since adjacency determines the bit.
+They lie in a space of dimension $k_i$. If $i\ne0$
+they pair to one with $c_i$, since the members were
+not assigned to zero. This halves the count.
+At zero when the bit is quadratic, at most three
+quarters of the space can have bit one. For a linear
+restriction use half, otherwise use affine planes
+in two directions pairing to one, on which the sum
+of the four bits is one. Now each member has mass at
+most
+\[
+        B2^{-k_h-l_h}\le B2^{-\kappa_j-l_h/2}
+                      \le A2^{-\kappa_j+l_i/2}
+\]
+by \eqref{edge}. Multiplication by the count and
+rounding the price down give the group bound.
+
+In reverse every accepted neighbor $h$ of $j$ has
+$\kappa_h\ge\kappa_i$. Thus
+$B2^{-k_h-l_h}\le A2^{-\kappa_i+l_j/2}$.
+There are at most $2^{k_j-1}$ such neighbors
+when $c_j\notin T$, since the affine span of their
+projections lies in the intersection of $T$ with
+a $k_j$-flat through $c_j$. Otherwise the function
+is constant one and we use $2^{k_j}$.
+The individual \emph{upper bound} $B2^{-k_h-l_h}$
+is a power of two times $A$. We may therefore round
+$2^{-\kappa_i+l_j/2}$ down to a power of two before
+multiplication by either count. This gives exactly
+the stated reverse bounds even for half-integral
+values of $\kappa$.
+\end{proof}
+
+Let $X$ be the sites on accepted labels in the first
+selection and $F$ their mass. All squared distances
+on $X$ are integral. With $R=P_0-F$ we have
+\begin{equation}\label{outer}
+        R\le A(1+r/2),\qquad
+ P_0\le \max\{F+A(r/2+5/8),\, A(r+1)+A(1+r/2)\}.
+\end{equation}
+For the second bound we may assume $r+1$ groups,
+since otherwise the first expression suffices.
+If the largest price is at least two, its contribution
+at the ordinary rate is at most $A/8$ and we may
+budget the extra allowance of $A/2$ separately.
+Otherwise all prices are at most one. The $r+1$
+independent affine functions have no common zero on
+the quotient of $T$ of dimension $r$, so the reverse
+bounds give $F\le A(r+1)$ for $r\ge1$.
+We use this second bound only for $r\ge1$.
+\section{Characters on an even lattice}
+
+\begin{lemma}\label{characters}
+Let $L\subseteq M$ be an even integral lattice of
+full rank and $\nu$ the two-adic valuation of $\det L$.
+The occupied fraction of any translate of $L$ is at
+most
+\begin{equation}\label{eta}
+      \eta(m)=(5/8)^{\lfloor m/2\rfloor}
+                    (3/4)^{m\bmod2},\qquad
+           m=\max(0,2r-\lfloor\nu/2\rfloor).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assume the translate has a site and put it at zero.
+On $L$ the characters
+\[
+               w_y(x)=4x\cdot y\bmod4,\qquad y\in P
+\]
+generate a group of type $(\Z/4)^a\times(\Z/2)^b$.
+Choose $a$ actual characters independent modulo two,
+and $b$ further ones which, after subtracting combinations
+of the first $a$, are $2\beta_j$ for binary characters
+$\beta_j$ independent modulo the first $a$.
+Indeed reduction modulo two of the character group
+has dimension $a$. The doubles of the chosen generators
+give the subspace in the kernel of reduction coming
+from twice that group. Subtract the chosen generators
+from the others to clear their reductions, then take
+a basis modulo that subspace.
+
+Write $x=x_0+2v$ in $L$, choosing representatives
+$x_0$ modulo $2L$ so the first $a$ characters on
+$x_0$ take only values zero and one modulo four.
+This is possible since the binary reductions are
+independent. On the full lattice take $x_0$ uniform
+and independently $v$ uniform modulo $4L$. These
+averages suffice since the distance tests modulo four
+are periodic under $8L$. On $x_0$ the first $a$
+bits and the $b$ values $\beta_j(x_0)$ are independent
+uniform bits. On $v$ the first $a$ characters are
+independent uniform residues modulo four, jointly
+independent of the uniform bits $\beta_j(v)$. To see
+the latter, first choose $v$ modulo $2L$, then use
+shifts by $2L$ for the remaining high bits.
+
+The squared distance to $y$ satisfies
+\[
+       |x-y|^2=|x_0-y|^2-w_y(v)\pmod4 .
+\]
+For each of the first $a$ witnesses its own bit
+on $x_0$ decides whether this distance is fractional
+or integral, with equal probability. Two or three
+of the four shifts, respectively, pass the sine test.
+For each remaining witness write
+$w_y=\sum_i z_iw_i+2\beta_j$ with the first characters
+$w_i$. Fix the first $a$ bits on $x_0$ and the
+first $a$ residues on $v$. Then
+\[
+ |x-y|^2=|y|^2-\tfrac12\sum_i z_iw_i(x_0)
+                    -\beta_j(x_0)-\sum_i z_iw_i(v)\pmod2 .
+\]
+The bit $\beta_j(v)$ toggles the distance by two
+modulo four. For fractional distances just one choice
+passes, and for integral distances both pass on even
+values and just one on odd values. Thus averaging
+over the two free bits gives at most $3/4$. More
+explicitly, conditional on $x_0$ and the first residues
+on $v$, the probabilities from $\beta_j(v)$ multiply
+and depend on $x_0$ only through the specified bits.
+Averaging these bits gives the bound $(5/8)^a(3/4)^b$
+on the occupied fraction.
+
+Finally put $S=M\cap L^*$, $S_1=M\cap\tfrac12L^*$.
+The group measured above is $M/S$. Restrict one side
+of $4x\cdot y\bmod2$ to $S_1$ at rank cost $a$,
+and the other to $S$ at rank cost $a+b$, using
+the images modulo $2M$. The remaining product
+vanishes on the right on $S\cap\tfrac12L$.
+Its rank is thus at most the number of cyclic
+two-primary factors of order at least four in $S/L$,
+since the quotient by its two-torsion retains only
+these at two. This number is at most $\lfloor\nu/2\rfloor$
+by $S/L\subseteq L^*/L$. Hence $2a+b\ge m$.
+Since $(3/4)^2<5/8$ we obtain \eqref{eta}.
+\end{proof}
+
+\section{Two root bounds}
+
+For an even integral lattice $L$ of rank sixteen,
+determinant $D$ and root count $R_0$, the root
+argument of \cite[Lemma 2]{integer} gives
+\[
+ D(32+R_0)^2>255\cdot32^2,\qquad
+    \text{occupied fraction}\ \le
+                  \frac1{\lceil16/\sqrt D\rceil}.
+\]
+Roots have squared length two. Recall that a component
+$A_j$ gives fraction at most $1/(j+1)$ by its simplex,
+$D_j$ at most $1/j$ by the root count at vacancies,
+and $E_7,E_8$ give $1/10,1/16$ respectively.
+In $E_6$ the bound $10/82$ follows from the proof
+of \cite[Lemma 4]{thirds}.
+
+\begin{lemma}\label{eight}
+At determinant eight the occupied fraction of any
+two-separated subset is at most $1/8$.
+\end{lemma}
+\begin{proof}
+To exceed this, there may be only $A_1$ through
+$A_6$ and $D_4$ through $D_7$. There are at least
+149 roots. The complete possibilities from
+$j(j+1)$ roots in $A_j$ and $2j(j-1)$ in $D_j$
+are as follows, with $R$ the lattice generated by
+the roots.
+\[
+ \begin{array}{l|r|r|r}
+    R&\operatorname{rank}&R_0&\det R\\\hline
+    A_1^3 D_6D_7&16&150&128\\
+    A_1^2 D_7^2&16&172&64\\
+    A_1 A_2 D_6 D_7&16&152&96\\
+    A_2 D_7^2&16&174&48\\
+    A_3 D_6 D_7&16&156&64\\
+    A_1D_7^2&15&170&32\\
+    A_2D_6D_7&15&150&48\\
+    D_7^2&14&168&16
+ \end{array}
+\]
+Enumeration by adding components in nondecreasing
+order is included in \href{roots.py}{\texttt{roots.py}}.
+The minimum squared lengths of dual classes modulo
+$A_j$ are $i(j+1-i)/(j+1)$, $0\le i\le j$, and
+for $D_j$ are $0,1,j/4,j/4$. These follow from
+the zero-sum and even-sum coordinate descriptions,
+respectively. In the first, the coordinates are
+congruent modulo one and a minimum has them differing
+by at most one. For the second, integral and half-integral
+coordinates each give two classes with the indicated
+minima.
+
+Every new class in the primitive closure of $R$
+must have even minimum at least four, since $R$
+already contains all the roots. In full rank
+$\det R/8$ must be a square, leaving only
+$A_1^3D_6D_7$. The two spinor classes of $D_7$
+give noninteger totals, and its zero class gives at
+most three. The class of minimum one requires all
+three $A_1$ entries and a spinor of $D_6$ to reach
+four. Thus at most two new classes can occur, whereas
+the index four requires three.
+
+In rank fifteen $R$ is primitive. In $A_1D_7^2$
+the only possibility for a new class uses two spinors
+and a nonzero $A_1$ entry. Its double would introduce
+a root by the vector classes in the two $D_7$ factors.
+In $A_2D_6D_7$ the largest minimum is less than four.
+A generator of $L/R$ has squared projection perpendicular
+to $R$ equal to $8/\det R$. Its parallel projection is
+in $R^*$ and may be reduced to the minimum of its
+class. The sum must be an even integer at least four,
+impossible from the lists with perpendicular contribution
+$1/4$ and $1/6$ respectively.
+
+In rank fourteen $D_7^2$ is primitive for the same
+minimum reason. Its perpendicular projection of $L$
+has determinant $1/2$. Take a shortest nonzero projected
+vector and complete it to a basis, reducing the second
+vector by the first. With $u$ the first squared length
+the absolute inner product is at most $u/2$ and
+$3u^2/4\le1/2$. Thus both parallel entries of the
+first vector must be spinors to reach four after
+reduction. This gives $u=1/2$. The second squared
+length is now in $[1,9/8]$ by the determinant.
+It also requires both spinors, but then the total
+cannot be even.
+\end{proof}
+\begin{lemma}\label{ones}
+For $65\le D\le87$ the occupied fraction is at most
+$1/3$.
+\end{lemma}
+\begin{proof}
+Otherwise the root system is $A_1^j$ with $j\ge12$
+by the root bound. At $j=16$ the determinant would
+be a power of two, impossible. The primitive closure
+of $A_1^j$ corresponds to a binary linear code of
+length $j$ and minimum weight at least eight.
+Indeed the dual classes are half sums with minimum
+squared lengths equal to half their weights,
+and no new roots can occur. If $k$ is its dimension,
+\[
+                 j\ge \sum_{i=0}^{k-1}\lceil 8/2^i\rceil .
+\]
+To see this bound, remove the support of a minimum
+word of weight $w$. The dimension drops by just one.
+Each other word outside its span has weight on the
+remaining positions at least $\lceil w/2\rceil$ by
+testing also its sum with that minimum word. Iterate.
+
+The primitive closure has elementary discriminant of
+rank $j-2k$ since it lies between the root lattice
+and its dual and has index $2^k$ over the former.
+This is the nullity of its Gram matrix modulo two.
+Complete its basis to a basis of $L$, losing at most
+$16-j$ in nullity. Thus $D$ is divisible by
+$2^{2j-2k-16}$. At $13\le j\le15$ this costs at least
+six factors of two, impossible. At $j=12$ it costs
+at least four, leaving only $D=80$, where 24 roots
+do not suffice by the root bound.
+\end{proof}
+
+Define $b(D)$ as $\lceil16/\sqrt D\rceil$, with the
+following replacements, so the fraction is at most
+$1/b(D)$.
+\[
+ \begin{array}{c|ccccc}
+ D&8&12&17&29\text{ to }40&65\text{ to }87\\\hline
+ b(D)&8&6&5&4&3
+ \end{array}
+\]
+The three other replacements are given by
+\cite[Lemma 5]{modules}, \cite[Section 2]{pure}
+and \cite[Section 3]{planes} respectively.
+
+\section{The second binary selection}
+
+Return to $X$, of mass $F$, with integral squared
+distances. We can assume full span since otherwise
+$F=0$ and \eqref{outer} suffices.
+Put a site of $X$ at zero. In $M$ take $N$ to be
+the saturation of $\Z(X-X)$ at odd primes, that is,
+the vectors with some odd multiple in $\Z(X-X)$.
+Thus $N$ has two-power index in $M$, has integral
+squared lengths by the half-integral hypothesis,
+and the differences of $X$ span modulo $2N$.
+This permits the use of the integer comparison with
+$n$ unchanged \cite[Section 3]{planes}.
+
+For clarity, project $N/2N$ to the nonsingular
+quotient for $2x\cdot y\bmod2$, now of rank $2r'$,
+and use $|x|^2\bmod2$ as the bit. Let $s'$ be the
+rank, zero or one, of this bit on the radical, and
+$K$ the preimage in $N$ of the kernel on the radical.
+Now $[N:K]=2^{2r'+s'}$. Adjacency means odd squared
+distance, hence squared distance in just one class
+modulo four by \eqref{bands}. Write
+\[
+        (2^{r'+s'}\cov N)^2=4^{g_0} n.
+\]
+We have $g_0\ge s'$ by \cite[Lemma 3]{integer}.
+Use the lifts modulo $2N$ in each label, a coset of
+$K$. By \cite[Lemma 4]{integer}, the conditions of
+Lemma~\ref{local} now hold with
+\[
+                B'=\frac{256}{2^{r'+g_0}\sqrt n},
+                       \qquad A'=1/\sqrt n .
+\]
+Indeed the lift directions at adjacent labels are
+orthogonal for the ordinary product modulo two on
+$K/2N$ by taking a mixed difference of four odd
+squared distances. Its rank is at least
+$16-2r'-2g_0$, giving \eqref{edge} at the stated scales.
+
+Apply the rule of Section 3 on $X$. Let $t$ now
+denote the dimension of this accepted projection span,
+so $0\le t\le r'\le8$, and put $g=g_0+r'-t$.
+The inner accepted labels lie in a translate of
+an even lattice of index $2^t$ over $K$, of determinant
+$4^g n$. Indeed after translation to zero the
+accepted projections are totally isotropic and the
+bits vanish on their span. In particular $4^g n$
+is zero or one modulo four since an even Gram matrix
+of size sixteen has determinant zero or one modulo four
+\cite[Lemma 3]{integer}.
+
+For the rest of the comparison multiply all masses
+by $\sqrt n$. The inner accepted mass in any affine
+subspace of codimension $j$ of this span is at most
+\begin{equation}\label{U}
+ U_j=\frac{256}{2^{g+j}}\min\left\{(3/4)^{t-j},
+        \frac{1}{b(4^{g+j}n)},\
+               \eta\big(\max(0,2r-g-j)\big)\right\}
+\end{equation}
+for $j\le t$, and set $U_{t+1}=0$.
+Here $r$ remains the \emph{outer} half-rank.
+The lattice direction for this affine part is an
+even sublattice of $M$ of determinant $4^{g+j}n$,
+which gives the last two bounds by Sections 4 and 5.
+For the first bound, the adjacency functions of actual
+sites span the affine coordinates in linear part
+by spanning modulo $2N$ and nonsingularity.
+Choose $t-j$ giving coordinates on the affine part.
+If a label has $a$ ones in these coordinates,
+$k_i\ge a$ by the independent pairings on the accepted
+span. Sum $2^{-a}$ over the words as in
+\cite[Lemma 5]{integer}.
+
+Let $x_1\le\cdots\le x_l$ be the inner prices, $l\le t+1$.
+By independence the accepted sites avoiding the first
+$j$ representatives are in a flat of codimension $j$
+or form the empty set. Thus the scaled inner accepted
+mass is bounded by $U_0$ and by each
+\begin{equation}\label{prices}
+           \max\{2x_j,\ U_j+x_1+\cdots+x_j\}
+                        \quad(1\le j\le l).
+\end{equation}
+This uses the reverse estimate in Lemma~\ref{group},
+allowing for a representative adjacent to all accepted
+labels. The scaled inner rejected mass is bounded by
+\begin{equation}\label{debit}
+         \frac{3+\mathbf1_{g>0}}{8x_1}
+               +\sum_{j=2}^l\frac1{4x_j}
+\end{equation}
+when $l>0$, using the extra allowance at the smallest
+price. At $g=0$ we have $s'=0$, so the bit is quadratic
+on the projection space. At $g=t=0$ there is just
+one label and no rejection.
+\section{Exact comparison}
+
+First assume $r>0$ with $n>1$ or $r\ge7$.
+The target upper bound in scaled units is
+$(127/8)\sqrt n$. The three terms to bound are
+inner accepted, inner rejected and outer rejected.
+They are at most $256,5,10$ respectively, with the
+last at most five at $n=1$. Thus $n\le291$ suffices.
+At $g\ge6$ the first term drops to at most four,
+so we need only $0\le g\le5$.
+
+Here are replication details for \href{half.py}{\texttt{half.py}}.
+Take all $n,r,g,t$ in the indicated ranges with
+$4\nmid n$, $4^g n$ zero or one modulo four and
+$0\le t\le8$. Remove the cases where
+\[
+             U_0+1+t/2+c(1+r/2)<(127/8)\sqrt n .
+\]
+This leaves 117 of the 83772 tuples. Maximize the
+sum of the bounds on the two inner parts using
+\eqref{U}--\eqref{debit}, obtaining a bound $F_*$ on
+$\sqrt n F$. It suffices to try prices
+$1/2,1,2,4,8,16$ and omit \eqref{prices} at 16,
+since higher prices only decrease \eqref{debit}.
+When extending a nonempty prefix ending at $x_j$,
+the accepted bound can only decrease and the remaining
+rejected bound is at most $(t+1-j)/(4x_j)$.
+This allows pruning the search.
+With $R_*=c(1+r/2)$, the test
+$F_*+R_*<(127/8)\sqrt n$ leaves ten tuples.
+Use the second bound of \eqref{outer}, giving
+\[
+          \max\{F_*+c(r/2+5/8),\,c(r+1)+R_*\} .
+\]
+The following are upper bounds for the last cases.
+\[
+ \begin{array}{c|c|c|c|c|c}
+ n&r&g&t&F_* \text{ at most}&\text{total at most}\\\hline
+ 2&3&1&2,3,4&563/32&699/32\\
+ 2&4&1&1,\ldots,6&549/32&717/32\\
+ 17&1&2&0&2049/32&2085/32
+ \end{array}
+\]
+All are strictly below the target, as claimed.
+The main check uses rational arithmetic and compares
+squares. The second \href{verify.py}{\texttt{verify.py}}
+uses upper rounding in units $2^{-29}$, wider
+ranges, and exhaustive multisets padded to $t+1$
+prices with 16 if needed, except at $g=t=0$.
+This can only increase the estimates. There are 51500
+lists on the surviving tuples. It also checks the
+scaled bound of 21 at $n=2,r=0$ on the inner comparison
+alone.
+
+\paragraph{Zero rank.}
+If there is no nonintegral squared distance, use
+\cite[Theorem 1]{integer}. Otherwise $q$ is a nonzero
+linear bit and there are two nonempty parts with all
+cross squared distances fractional. Their masses $u,v$
+satisfy $uv\le A^2$. Indeed let $a,b$ be the affine
+dimensions of their projections and $l,l'$ the minima
+of their lift codimensions. In the first part each
+label has $k_i\ge b$ and there are at most $2^a$
+labels. Hence $u\le B2^{a-b-l}$, and likewise
+$v\le B2^{b-a-l'}$. Multiply and use \eqref{edge}.
+
+Suppose $P_0>15.99$ and $u\ge v$. At $n=1$ use
+$u>15.99/2$ and $v\le 1/u$ twice to get $u>15.9$.
+At $n\ge3$ use $A^2\le2/3$, again giving $u>15.9$.
+Both contradict the large integer subset criterion
+\cite[Corollary 2]{large}. Finally at $n=2$,
+$A^2=2$ gives $u>15.99-4/15.99>14.85$,
+whereas the integer comparison gives
+$u\le21/\sqrt2<14.85$. Here the larger part can
+be used directly as $X$ in Section 6 since it has
+integer squared distances. This proves
+Theorem~\ref{main}.\qed
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{integer}\href{../odd/integer/integer.pdf}{A sharp bound for integral squared distances with one odd residue}.
+\bibitem{large}\href{../anchor/large.pdf}{Stability for integral squared distances in dimension sixteen}.
+\bibitem{modules}\href{../mixed/modules/modules.pdf}{Complementary distance bands at all odd denominators}.
+\bibitem{outside}\href{../odd/layers/outside.pdf}{Counting sites outside an even lattice in dimension sixteen}.
+\bibitem{planes}\href{../mixed/planes/planes.pdf}{The complementary distance bands on all odd split planes}.
+\bibitem{pure}\href{../mixed/pure.pdf}{A determinant penalty and the first mixed cases of the distance bands}.
+\bibitem{thirds}\href{../three/thirds.pdf}{Ternary phases and three vacancy layers in dimension sixteen}.
+\end{thebibliography}
+\end{document}

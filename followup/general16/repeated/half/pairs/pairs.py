@@ -1,4 +1,4 @@
-"""Exact price and threshold comparisons for the split binary plane.
+"""Exact price and threshold comparisons for the binary plane.
 
 A, R, w denote mass. Prices bigger than 16 use price 16 and the
 corresponding avoidance inequality is then harmless.
@@ -14,7 +14,7 @@ cut = Q(31, 16)
 Fmin = Q(619, 40)  # 15.475
 Amin = Fmin - 2
 loss = Q(33, 40)
-thresholds = (0, Q(128, 9), Q(64, 6), 8, 8)
+thresholds = (0, Q(128, 10), Q(64, 6), 8, 8)
 counts = Counter()
 
 
@@ -47,7 +47,7 @@ def inner():
                         )
                     if not universal:
                         continue
-                    d = min(R, Q(1, 2))
+                    d = Q(1, 2)
                     A = 16 - R - d - Q(1, 40)
                     for h in range(max(t, 1), 9):
                         counts["character dimensions"] += 1
@@ -126,12 +126,13 @@ def last():
     Omax = Q(63, 40)
     w = Fmin - Omax
     assert w > 12 and w == Q(139, 10)
-    for p in (Q(3, 16), Q(3, 7), Q(15, 32)):
-        # When 7p/3 < 1 bound O+w_o by 1.575+1.075/p.
-        B = (1 - p) * Fmin + min(0, Q(7, 3) * p - 1) * (Omax + Q(43, 40) / p)
+    for p in (Q(7, 32), Q(3, 7), Q(15, 32)):
+        # When 7p/3 < 1 bound O+w_o by 1.575/p.
+        B = (1 - p) * Fmin + min(0, Q(7, 3) * p - 1) * (Omax / p)
         print("signed slice", p, B)
         assert B > 8
-    assert Q(13, 16) * (w - (16 - w)) > 8  # p<3/16, h=3
+    assert Q(5, 8) * w - Q(1, 16) * 8 > 8  # two D4 characters
+    assert Q(25, 32) * (w - (16 - w)) > 8  # p<7/32, h=3
     assert 56 * 16 >= 3 * 256 and 24 * 16 >= 3 * 128
 
 

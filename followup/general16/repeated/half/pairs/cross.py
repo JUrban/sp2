@@ -1,4 +1,4 @@
-"""Independent fixed-scale tests for the split binary plane.
+"""Independent fixed-scale tests for the binary plane.
 
 Use 25600 units per unit of mass for the price comparison. Check
 the bounds on intervals by outward estimates on the full mesh.
@@ -35,7 +35,7 @@ def price(t, nozero, level=0, unit=1, seen=0, R=0, bound=16 * s):
                 assert not nozero and t == level == 4 and unit == 1
                 large += 1
             if not nozero:
-                out = min(s // 2, R)
+                out = s // 2
                 A = 16 * s - R - out - s // 40
                 w7 = 7 * A - 16 * R - 24 * out - 6 * s // 5
                 if level == t:
@@ -44,7 +44,7 @@ def price(t, nozero, level=0, unit=1, seen=0, R=0, bound=16 * s):
                     if 4 * w7 > 21 * s * 2 ** (8 - h):
                         continue
                     assert 1 <= h <= 4
-                    f, g = [(0, 1), (128, 9), (32, 3), (8, 1), (8, 1)][h]
+                    f, g = [(0, 1), (128, 10), (32, 3), (8, 1), (8, 1)][h]
                     gap = w7 * g - f * 7 * s
                     smallest = min(smallest, gap)
                     assert gap > 0
@@ -92,22 +92,27 @@ def squares():
         right.append(7 * loss - 32 * (i + 1) - 32 * 31 * S // 40)
     print("first cut minimum margins over denominator", 32 * S, min(left), min(right))
     assert min(left) > 0 and min(right) > 0
-    # Last cut. Enumerate the actual integral root counts including h=3, p<3/16.
+    # Last cut. Enumerate the actual integral root counts including h=3, p<7/32.
     tests = 0
     for h in [1, 2, 3]:
         n = 512 >> h
         for a in range([0, 56, 24, 2][h], 15 * n // 32 + 1, 2):
             tests += 1
-            if h == 3 and 16 * a < 3 * n:
+            if h == 2 and 32 * a < 7 * n:
+                # With at least two twelves, all other terms zero, twelve or sixteen.
+                assert {
+                    sum(t)
+                    for t in product((0, 12, 16), repeat=4)
+                    if t.count(12) >= 2 and sum(t) < 28
+                } == {24}
+                assert 10 * 139 - 8 * 10 > 128 * 10
+            elif h == 3 and 32 * a < 7 * n:
                 # The even part has mass at least 11.8.
                 assert (n - a) * 118 > 8 * 10 * n
             else:
                 # Treat all mass except guaranteed even mass as charged at the
                 # lower of 1-p, 4p/3 on the even half.
-                assert (
-                    3 * (n - a) * 619 * a - max(0, 3 * n - 7 * a) * (63 * a + 43 * n)
-                    > 8 * 40 * 3 * n * a
-                )
+                assert 3 * (n - a) * 619 * a - max(0, 3 * n - 7 * a) * (63 * n) > 8 * 40 * 3 * n * a
     print("last cut root counts", tests)
 
 

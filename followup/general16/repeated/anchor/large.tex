@@ -1,0 +1,394 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Stability for integral squared distances in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}INTEGER STABILITY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Stability for integral squared distances in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+Suppose squared distances in a packing are integers, with
+one residue modulo four for odd squared distances. From
+$159/160$ of the target density onwards, the sites involved
+in any odd squared distance obey a stronger weighted bound.
+This supplies the large even subset needed to exclude all
+fractional squared distances in a larger packing satisfying
+a sign condition. We extend the binary stability argument
+using the four least expensive independent incidence
+functions at the last difficult rank.
+\end{abstract}
+
+\section{Results}
+
+Let $X\subset\R^{16}$ be two-separated. Assume all squared
+distances in $X$ are integers, with odd ones all congruent
+to one or all congruent to three modulo four. Let $O$ be
+the set of sites involved in any odd squared distance
+in $X$. Use mass in units of 256 times number density.
+Write $\dens$ for upper uniform number density, the
+limsup over radii tending to infinity of the supremum
+over centers of the count divided by ball volume.
+The integer theorem \cite{integer} gives $256\dens(X)\le16$.
+
+\begin{theorem}\label{large}
+Suppose $256\dens(X)\ge15.9$. Then
+\[
+  \limsup_{R\to\infty}\ \sup_{a\in\R^{16}}
+    \frac{256}{\vol B_R(a)}
+       \left(\#(X\cap B_R(a))+\tfrac13\#(O\cap B_R(a))\right)
+                   \le16 .
+\]
+In particular $Z=X\setminus O$ has even squared distances
+and $256\dens(Z)\ge15.6$.
+\end{theorem}
+
+\begin{cor}\label{sign}
+Suppose $P\supseteq X$ is two-separated and
+$\sin(\pi |x-y|^2/2)$ has one weak sign throughout
+$P\times P$. If $256\dens(X)\ge15.9$, then all squared
+distances in $P$ are integral and $\dens(P)\le1/16$.
+\end{cor}
+\begin{proof}
+Apply \cite[Theorem 1]{anchor} to $Z$ from Theorem~\ref{large}
+and then the integer theorem.
+\end{proof}
+
+The corollary assumes no rationality for the additional
+points. It suffices that the integral subset reach the
+stated density on one sequence of expanding balls.
+Theorem~\ref{large} improves the threshold $16(1023/1024)$
+for this weighted conclusion in \cite[Theorem 1]{integer}.
+
+\section{Determinants}
+
+Take a sequence of balls realizing the mass
+$F=256\dens(X)=16-\eps$ and simultaneous limits of
+all finitely many fractions below. Thus $0\le\eps\le1/10$.
+For $M=\Z(X-X)$ use the normalized determinant from
+\cite[Lemma 2]{pure},
+\[
+         (2^{r+s}\cov M)^2=4^g n,\qquad 4\nmid n.
+\]
+Here $2r$ is the rank of the alternating product
+$2x\cdot y\bmod2$ on $M/2M$ and $s$ the rank of
+$|x|^2\bmod2$ on its radical. Full span follows from
+positive density. The normalized determinant is
+integral, zero or one modulo four.
+
+If $n>1$ then the comparison of that lemma forces
+$n=257$ and $g=r=s=0$, so $O$ is empty and the result
+follows. Here are details to replicate the cutoff.
+Let $t\le r$ be the accepted projected dimension there
+and $a=2^{g+r-t}$. For $j=0,1,2$ and $j\le t$ put
+\[
+ B_j=\frac{256}{2^j a}\min\left((3/4)^{t-j},
+                 \frac1{\lceil16/(2^ja\sqrt n)\rceil+e_j}\right),
+\]
+using $B_j=0$ at $j>t$, with $e_j=1$ only for $j=0$
+and $a^2 n\in\{8,17,65\}$ and zero otherwise.
+By \cite[Lemma 2]{pure}, for some $u\le v$ among
+$1/2,1,2,4$,
+\begin{align*}
+ F\sqrt n &\le A+(3+\mathbf1_{a>1})/(8u)+t/(4v),\\
+ A&\le B_0,\qquad
+ A\le\max(4u,B_1+2u)\quad (u<4),\\
+ A&\le\max(4v,B_2+2u+2v)\quad (v<4).
+\end{align*}
+At $a=1,t=0$ use just $F\sqrt n\le B_0$,
+since there are no rejections.
+The upper bound $256/a+19/4$ permits only $a\le16$
+and $n\le268$. Check the powers of two in this range
+with $a^2 n$ zero or one modulo four and $0\le t\le8$,
+taking the minimum of the applicable bounds on $A$.
+The only surviving case has $n=257,a=1,t=0$ as
+claimed, since then $g=r=0$ and $s\le g$. The largest
+remaining squared mass bound is
+$(8219/96)^2/29<15.9^2$, at $n=29,a=1,t=3$.
+
+\section{The estimates on a binary grid}
+
+Now $n=1$, so $\sqrt2 M$ is even integral with determinant
+a power of four. Hence after translation
+$X\subset B=U/\sqrt2$ for an even unimodular lattice
+$U$ by \cite[Lemma 5]{outside}. Use all occurring
+labels in $W=B/2B$ with quadratic form
+$q(x)=|x|^2\bmod2$ and polar form $[x,y]=2x\cdot y\bmod2$.
+Translate a site to zero, write $W_0$ for the span of
+the labels and $b$ for the dimension of the kernel of
+$q$ on the radical of $W_0$. The rank on $W_0$ is
+$2r$ by pullback, so $b\le8-r$ since $W$ is nonsingular.
+Also $r\le5$ since $F\ge15.9>127/8$ by
+\cite[Theorem 2]{outside}.
+
+We recall the estimates of \cite[Sections 3--5]{grids}
+and \cite[Sections 2--3]{slice}. They hold for the chosen
+limits, retaining even labels of zero mass.
+Label $i$ has mass $f_i$ equal to its occupied fraction
+in its class in $B$. Two labels are adjacent when
+$q(i+j)=1$. Set
+$k_i=\dim\operatorname{span}\{i+j:j\text{ adjacent to }i\}$.
+Then $f_i\le2^{-k_i}$ by comparing odd squared distances
+from two sites of label $i$ to sites of adjacent labels
+modulo four. Process labels in increasing order of $k_i$,
+accepting a label unless adjacent to one already accepted.
+Translate the first accepted label to zero.
+
+Write $A,R$ for accepted and rejected masses, $A+R=F$.
+The accepted span $T$ extends to a totally singular
+eight-space whose preimage $L$ in $B$ is even unimodular,
+including the kernel defining $b$ in the eight-space.
+Each rejection $j$ sees the accepted labels by
+$q(j)+[i,j]$ on $i\in T$. The linear parts span a
+space of dimension $t'\le r$ and their common kernel
+in $T$ has dimension at most $b$. Call the list of
+linear bits at a label its word. Each word represents
+at most $2^b$ labels.
+
+Group the rejections by first accepted neighbor. Pick a
+representative of smallest $k_j$ in each group at $i$,
+with price $x=2^{k_j-k_i-1}\in\{1/2,1,2,\ldots\}$.
+Each group has mass at most $1/(4x)$, allowing $3/(8x)$
+at zero, and its representative sees accepted mass at
+most $x$. The representative functions are independent by
+triangularity on their assigned labels. Thus
+$R\le3/4+r/2$. These group estimates still hold when
+restricted to any subset of the rejections. If some
+accepted label sees none of that subset, the subset has mass
+at most $t'/2$ by \cite[Lemma 5]{grids}, since there
+are at most $t'$ independent functions vanishing there
+and each group costs at most $1/2$.
+For each rejection $j$ let $p_j$ be the number of roots
+of $L$ detected by $[\,\cdot\,,j]$, divided by 512, and
+$A_j$ its adjacent accepted mass. For accepted $i$ let
+$p_i^*$ count with the same divisor all roots detected by
+at least one adjacent rejection. The balance and slice
+estimates in \cite[Section 3]{slice} give
+\begin{align}
+  &\sum_{\text{accepted }i}p_i^* f_i\le R+3\eps,\label{bal}\\
+  &(1-p_j)(A-A_j)+(3/2)p_j A_j\le8,\qquad
+                   p_j A_j/2\le\eps+3R/8.\label{cut}
+\end{align}
+In $D_{16}^+$ the $p_j$ are $0,3/8,15/32,1/2$ and
+in $E_8\oplus E_8$ they are $1/4,7/16,1/2$.
+
+\section{Four representatives of price one half}
+
+First suppose $r=5$. Then every word represents at most
+eight labels, since $b\le3$. We have $A\ge15.9-13/4>12$.
+If there are at least five groups, the five smallest
+prices sum to more than four. Indeed the five representative
+functions are independent, leaving at most one word where
+all vanish. At the other words use the sum of their
+adjacent masses. As in \cite[Lemma 2]{slice}, this gives
+\[
+ R\le19/8,\qquad R\le33/16\ \text{if a universal label exists},
+\]
+where universal means adjacent to none. In the latter
+case the first accepted label is universal by the order,
+so there is no group at zero. For replication take
+up to six prices from $1/2,1,2,4,8$, capping at eight,
+and discard lists failing the five-price test. Maximize
+$\sum1/(4x)$ plus $1/(8\min x)$ in general, or the sum
+alone with at most five prices in the universal case.
+In this latter case if there are fewer than four prices
+of $1/2$ the bound is $15/8$.
+
+\paragraph{Zero root counts.}
+Suppose some $p_j=0$. These exceptional rejections
+require $D_{16}^+$ and the others, called regular,
+have $p_j=3/8$ or $1/2$ \cite[Section 5]{grids}.
+We show regular mass $R_r\le2$. At $r\le4$ this follows
+from the group estimate, since $(3/8)A>R+3\eps$
+by $R\le11/4$, giving a label with no regular neighbor.
+
+At $r=5$ we have $A\ge15.9-19/8=13.525$. A value
+$p_j=3/8$ would require
+$(3/8)(10A-128)\le R+3\eps$
+by \eqref{bal}--\eqref{cut}, impossible. Thus all
+regular values are $1/2$, and the accepted mass
+seeing none of them is at least $A-2(R+3\eps)>8$.
+This requires two or more words. The regular functions
+therefore have linear parts of rank at most $t'-1\le4$.
+Since they have a common zero, the group estimate again
+gives $R_r\le2$.
+
+Now the exceptional mass is at most $1/(2(A-8))<1/10$
+by \cite[Section 5]{grids}, since each exceptional
+character sees one whole half of mass at least $A-8$.
+Thus $A>13.8$, $R<2.1$, and the preceding $3/8$
+test again excludes that value. The parity count of
+\cite[Section 5]{grids} applies. It bounds accepted
+mass on one half by $1549/256$ and on the other by
+$8-R_r/3$. Thus
+\[
+     F\le1549/256+8+4/3+1/10<15.9 .
+\]
+This excludes exceptional rejections.
+
+\paragraph{The small positive counts.}
+Since $R\le11/4$ at every rank here, $A/4>R+3\eps$,
+so there is a universal label by \eqref{bal}.
+Then the origin is universal, all labels have $q=0$
+and $R\le r/2$, also $R\le33/16$ by the rank-five
+argument. Again $p_j=3/8$ is impossible.
+
+If $p_j=1/4$ then \eqref{cut} requires
+\[
+      2A-64/3\le A_j\le8\eps+3R,\qquad
+                        32/3\le10\eps+5R .
+\]
+Thus $A_j>6$ and $R>15/8$. There must be four
+representatives of price $1/2$. This follows from
+the five-price test at $r=5$, and directly at lower
+ranks since there are at most four groups.
+Together the four see mass at most two. Their common
+zero set contains at most two words and includes the
+zero word of universal labels. The other word, if
+present, requires $t'=r=5$, so contains at most eight
+labels of mass at most $1/2$ each by nonuniversality.
+Consequently any rejection sees mass at most $2+4=6$,
+a contradiction.
+
+\section{Recovering an even subset}
+
+All rejections now have $p_j\ge7/16$. By \eqref{bal}
+the mass $w$ of the universal labels satisfies
+\[
+               w\ge16-23R/7-55\eps/7.
+\]
+At $b\le3$ the right side is at least $135/16>8$,
+impossible as the universal labels are just the
+zero word. At $b=8$ every label is universal.
+For $4\le b\le7$ the following table records the
+needed bounds. Up to the indicated cap on $R$ use
+the displayed lower bound directly.
+\[
+ \begin{array}{c|rrrr}
+  b&4&5&6&7\\ \hline
+  \text{cap}&2&5/4&5/8&1/4\\
+  \text{lower bound on }w&121/14&311/28&737/56&403/28\\
+  \text{required strict threshold}&8&32/3&64/5&128/9
+ \end{array}
+\]
+Above the cap, at $b=5,6,7$ there must respectively
+be three prices $1/2$, two prices at most $1$, or
+one price $1/2$, since there are at most $8-b$ groups.
+At $b=6$ one of the two prices must be $1/2$.
+These representatives span all adjacency functions,
+as they are independent and vanish at zero. Their
+adjacent mass bounds give $w\ge F-3,F-5/2,F-1$
+respectively, again enough.
+
+The extraction in \cite[Lemma 4 and Section 6]{grids}
+now gives an even rootless lattice $J$ of covolume
+sixteen with $X\subset J^*$ after translation and
+all sites of even squared norm. Indeed the preimage
+in $B$ of the kernel defining $b$ lies in $L$, contains
+$2L$ and carries fraction $w/2^b$. Its dual contains
+$X$. The thresholds ensure it has such a rootless
+sublattice $J$.
+
+The vacancy count of \cite[Section 7]{integer} applies
+on arbitrary balls. Each site outside $J$ has 32
+root steps to vacancies of $J$, all unpaired when
+the site belongs to $O$, and a vacancy with $m$
+incident steps and $b'$ unpaired satisfies
+$m+b'/3\le32$. No point of $J$ is in $O$. Consequently
+\[
+    \#(X\cap B_R(a))+\tfrac13\#(O\cap B_R(a))
+                             \le\#(J\cap B_{R+\sqrt2}(a)).
+\]
+This proves the weighted bound. Along the original
+sequence the mass removed is at most $3\eps$, leaving
+mass at least $16-4\eps\ge15.6$, which completes
+Theorem~\ref{large}.
+
+The finite checks are reproduced in
+\href{large.py}{\texttt{large.py}}.
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{anchor}
+\emph{A large even subset controls every real point},
+\href{anchor.pdf}{anchor.pdf}.
+\bibitem{integer}
+\emph{A sharp bound in dimension sixteen for integral
+squared distances with one odd residue},
+\href{../odd/integer/integer.pdf}{integer.pdf}.
+\bibitem{pure}
+\emph{A determinant penalty and the first mixed cases of the
+distance bands}, \href{../mixed/pure.pdf}{pure.pdf}.
+\bibitem{outside}
+\emph{Counting sites outside an even lattice in dimension
+sixteen}, \href{../odd/layers/outside.pdf}{outside.pdf}.
+\bibitem{slice}
+\emph{Root and unit counts on two halves of a lattice},
+\href{../odd/layers/slice/slice.pdf}{slice.pdf}.
+\bibitem{grids}
+\emph{All binary ranks in two dense grids},
+\href{../odd/layers/slice/grids.pdf}{grids.pdf}.
+\end{thebibliography}
+\end{document}

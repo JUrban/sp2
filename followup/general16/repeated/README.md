@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[A bound at unbounded powers of two](index/basis/README.md)** · [Five-page proof](index/basis/binary.pdf). On a translate of $2^{-n/2}U$ for an integral lattice $U$ of odd determinant, either sign rule and full binary rank imply number density below $0.06$ for every $n\ge3$. At higher powers up to three binary directions can be absent.
+
 **[A quarter-grid result](fourth/zero/README.md)** · [Five-page proof](fourth/zero/oddgrid.pdf). The sharp sign-restricted bound holds on half an integral lattice, allowing the lattice to be odd. In the half-integral squared case a positive part of any set above mass 15.945 has half-integral squared distances to all real points passing the sign test simultaneously.
 
 **[A sharp bound for the full mixed denominator class](mixed/twice/finish/README.md)** · [Five-page proof](mixed/twice/finish/mixed.pdf) · [Run 57 checks](mixed/twice/finish/check.sh). In dimension sixteen with one weak sign of $\sin(\pi d/2)$ on all squared distances $d$, Barnes–Wall is optimal if all $d$ are rational and their reduced denominators are not divisible by four. One noninteger $d$ costs at least $1/16000$ of the target density. This completes the mixed cases left open in the earlier notes below. The unrestricted problem is open.

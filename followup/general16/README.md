@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A bound at unbounded powers of two](repeated/index/basis/README.md)** · [Five-page proof](repeated/index/basis/binary.pdf). On a translate of $2^{-n/2}U$ for an integral lattice $U$ of odd determinant, either sign rule and full binary rank imply number density below $0.06$ for every $n\ge3$. At higher powers up to three binary directions can be absent.
+
 **[December 31 checkpoint](DAY31.md)** · **[Sharp on a two-block grid with both odd residues](integer/README.md)** · [Six-page paper](integer/neighbor/neighbor.pdf). All subsets of the dual of $D_8^2\cup (D_8^2+\mathbf1/2)$ obey the sharp bound without a band rule. Periodic equality forces $2D_8^2$ periods. The unrestricted upper density is still [below 0.022327639050894](tapered/README.md).
 
 **[A quarter-grid result](repeated/fourth/zero/README.md)** · [Five-page proof](repeated/fourth/zero/oddgrid.pdf). The sharp sign-restricted bound holds on half an integral lattice, allowing the lattice to be odd. In the half-integral squared case a positive part of any set above mass 15.945 has half-integral squared distances to all real points passing the sign test simultaneously.

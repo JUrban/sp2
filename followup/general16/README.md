@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A touching pair with 296 common contacts](integer/edge/README.md)** · [Five-page proof](integer/edge/edge296.pdf) · Sharp for every norm-four orbit on both even unimodular grids. Exactly one orbit allows 296. The other four have maximum 280. This rules out a proposed pointwise step in the [mixed-parity test](integer/cube/plan.md).
+
 **[A bound from six binary exponents](repeated/index/slices/README.md)** for arbitrary odd factors and unequal powers of two. With one sine sign, if all exponents of the inverse Gram matrix of the generated lattice are at least two and the six smallest sum to at least 19, the number density is below 0.0624. [Proof](repeated/index/slices/slices.pdf) and ten exact comparisons.
 
 **[A bound at unbounded powers of two](repeated/index/basis/README.md)** · [Five-page proof](repeated/index/basis/binary.pdf). On a translate of $2^{-n/2}U$ for an integral lattice $U$ of odd determinant, either sign rule and full binary rank imply number density below $0.06$ for every $n\ge3$. At higher powers up to three binary directions can be absent.

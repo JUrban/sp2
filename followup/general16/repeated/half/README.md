@@ -1,5 +1,7 @@
 # Half-integral squared distances
 
+**[All of polar rank two](pairs/README.md)** · [Proof](pairs/pairs.pdf). The new test on triples in distinct classes leaves only $r=2,3,4,5,6$ in the notation below.
+
 [Eight-page draft](half.pdf) · [LaTeX](half.tex) · [Working notes](plan.md)
 
 ## Result

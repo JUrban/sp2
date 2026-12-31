@@ -165,19 +165,22 @@ def inspect(folder, S):
             count += certify(add(B, [(1 - N) * i for i in [k0, k1, k2]]), l, h0)
         print("Bernstein", left, right, certify(A, left, right), count)
 
-    def budget(M):
-        a = R(3, 7)
+    def budget(M, t):
+        a = R(4, 9) - R(t, 63)
         y = [x - R(N - M, N - 2) * z for x, z in zip(V, W)]
-        # Evaluate the expanded square with the coefficient A2/A set equal to one.
-        norm = form(H[0], y, y) + (
-            R(a * (N - M) * M, (N - 2) ** 2) - R((N - M) ** 2, (N - 2) ** 2)
-        ) * form(H[0], W, W)
+        # t is the coefficient of |v|^2 after dividing the square by A.
+        norm = (
+            form(H[0], y, y)
+            - (1 - t) * form(H[0], V, V)
+            + (R(a * (N - M) * M, (N - 2) ** 2) - R((N - M) ** 2, (N - 2) ** 2)) * form(H[0], W, W)
+        )
         return (N - 2) * (c * (M - 1) - norm / (unit * 2**302)) - a * M * ((C + b) * M + P(1))
 
-    u, v = R(N * 7, 10), R(N)
-    q, r, s = (budget(k) for k in [u, (u + v) / 2, v])
-    assert min(q, s) > 0 and 2 * r > q + s
-    print("minimum endpoint floor", min(q, s) // 1)
+    u, v = R(N * 9, 13), R(N)
+    for t in (1, 0):
+        q, r, s = (budget(k, t) for k in [u, (u + v) / 2, v])
+        assert min(q, s) > 0 and 2 * r > q + s
+        print("minimum endpoint floor", t, min(q, s) // 1)
 
 
 if __name__ == "__main__":

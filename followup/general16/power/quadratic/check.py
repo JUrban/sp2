@@ -105,15 +105,17 @@ def run(name, N, h, digest):
         n = positive(low, l, r)
         m = sum(positive(hi - (N - 1) * price((u + w) / 2), u, w) for u, w in zip(xs, xs[1:]))
         print("side", side, "pieces for lower and upper", n, m)
-    lam = Q(3, 7)
-    R = (N - 2) * (c * (X - 1) - vv / 4) - lam * ((C + b) * X**2 + P(1) * X)
-    R += (N - X) * vz / 2 - lam * (N - X) * X * zz / (4 * (N - 2))
-    assert R.degree() <= 2 and R[2] < 0
-    print(
-        "quadratic check",
-        positive(R, N / (1 + lam), Q(N)),
-        *(round(float(R(x)), 3) for x in (N / (1 + lam), N)),
-    )
+    for s in (0, 1):
+        lam = Q(3, 7) + Q(s, 63)
+        R = (N - 2) * (c * (X - 1) - (1 - s) * vv / 4) - lam * ((C + b) * X**2 + P(1) * X)
+        R += (N - X) * vz / 2 - lam * (N - X) * X * zz / (4 * (N - 2))
+        assert R.degree() == 2 and R[2] < 0
+        print(
+            "quadratic check",
+            s,
+            positive(R, Q(9 * N, 13), Q(N)),
+            *(round(float(R(x)), 3) for x in (Q(9 * N, 13), N)),
+        )
 
 
 if __name__ == "__main__":

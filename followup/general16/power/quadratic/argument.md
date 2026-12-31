@@ -1,12 +1,12 @@
-# Quadratic weights at the same three bounds
+# Stronger weights at the same three bounds
 
 [First check](check.py) · [Output](check.log) · [Angular inequalities](../../mean280/taper/total/README.md) · [Slack identity](../budget.md)
 
 **Claim.** For $(h,N)$ equal to $(1/8,7040),(3/20,7045),(1/5,7070)$, sum over all neighbours at squared distance $4+x$ of a fixed point of a packing of unit balls in sixteen dimensions. Then
 $$
- \sum_x (1-x/h)_+\left(1+\frac{3x}{7h}\right)<N .
+ \sum_x (1-x/h)_+\left(1+\frac{4x}{9h}-\frac{x^2}{63h^2}\right)<N .
 $$
-Each neighbour is counted separately. The bound at $x=0$ is unchanged. For example a neighbour halfway through the interval now contributes $17/28$ instead of $1/2$. This uses the already verified three-angle inequalities. It adds two one-variable tests for each width and no new angular search.
+Each neighbour is counted separately. The bound at $x=0$ is unchanged. For example a neighbour halfway through the interval now contributes $307/504$ instead of $1/2$. This uses the already verified three-angle inequalities. It adds two one-variable tests for each width and no new angular search.
 
 ## Proof
 
@@ -29,16 +29,16 @@ $$
 $$
 by completing the square in each $V_i$ and summing $P$ including its diagonal.
 
-Let $\lambda=3/7$. If the claim fails, dilate continuously until $M+\lambda A=N$. This is possible by continuity at the cutoff and finiteness inside it. Thus $M\ge N/(1+\lambda)>4$. We have $A>0$ by the original strict inequality $M<N$. Use $\sum w_i a_i^2\le A$, divide by $A$ and substitute $\Delta=\lambda A=N-M$. The result requires
+If the claim fails, dilate continuously until $M+(3/7)A+\sum_i w_i^2a_i/63=N$. This is possible by continuity at the cutoff and finiteness inside it. Thus $M\ge 9N/13>4$. We have $A>0$ by the original strict inequality $M<N$. Put $s=\sum_i w_i^2 a_i/A$ and $\lambda=3/7+s/63$. Use $\sum w_i a_i^2=(1-s)A$, divide by $A$ and substitute $\Delta=\lambda A=N-M$. The result requires
 $$
 \begin{aligned}
-0\ge R(M)={}&(N-2)\left[c(M-1)-|v|^2/4\right]
+0\ge R(M,s)={}&(N-2)\left[c(M-1)-(1-s)|v|^2/4\right]
  -\lambda \left[(C+b)M^2+P(1)M\right]\\
  &+(N-M)\langle v,z\rangle/2
  -\lambda (N-M)M|z|^2/(4(N-2)).
 \end{aligned}
 $$
-In each case this quadratic is concave and strictly positive at both endpoints, a contradiction.
+For $s=0$ and $s=1$ the quadratic in $M$ is concave and strictly positive at both endpoints of $[9N/13,N]$. Since $R$ is affine in $s$, this is impossible.
 
 ## Exact data
 

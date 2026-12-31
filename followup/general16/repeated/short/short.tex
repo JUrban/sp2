@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Recovering a sphere packing from low frequencies},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}LOW FREQUENCIES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\pair}{\mathcal P}
+\newcommand{\eph}[1]{\operatorname{e}(#1)}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\B}{\mathcal B}
+\newcommand{\muX}{\mu_X}
+\newcommand{\low}{S}
+\newcommand{\diff}{\sigma}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Recovering a sphere packing from low frequencies}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+Two packings of unit balls coincide if the Fourier transforms of
+their counting measures agree on a ball about zero of radius greater
+than $j_{d/2,1}/(2\pi)$ in dimension $d$. We prove a weighted version
+and a quantitative inequality using the Bessel function example of
+Cohn and Elkies. The low-frequency support alone determines the
+group of periods. In dimension sixteen, half-integral inner products
+on this support below squared frequency $3.786$ force periodicity,
+even squared separations and the sharp density bound. This also
+gives a condition on limiting diffraction for arbitrary packings.
+\end{abstract}
+
+\section{Determination by low frequencies}
+
+A packing is identified with a set $X\subset\R^d$ whose distinct points
+have distance at least two. Write $\muX=\sum_{x\in X}\delta_x$.
+Use the Fourier transform with kernel $\eph{-x\cdot\xi}$, where
+$\eph{s}=\exp(2\pi i s)$, with the distributional interpretation
+throughout. Set
+\[
+ R_d=\frac{j_{d/2,1}}{2\pi},\quad
+ B_T=\{\xi:|\xi|<T\},\quad
+ \low_T(X)= B_T\cap\supp\widehat{\muX},
+\]
+where $j_{\nu,1}$ is the first positive zero of the Bessel function
+$J_\nu$. All statements use the \emph{open} ball.
+
+\begin{theorem}\label{main}
+Let $X,Y$ be packings, with no separation assumption between
+$X$ and $Y$. If a complex measure $\nu$ supported on $X\cup Y$
+has total variation of at most polynomial growth and
+$\widehat\nu|_{B_T}=0$ for some $T>R_d$, then $\nu=0$.
+In particular $\widehat{\muX}|_{B_T}$ determines $X$.
+\end{theorem}
+
+\begin{theorem}\label{per}
+For each packing $X$ and each $T>R_d$,
+\begin{equation}\label{period}
+ \{t:X+t=X\}
+     =\{t:t\cdot\xi\in\Z\text{ for all }\xi\in \low_T(X)\}.
+\end{equation}
+In particular, for periodic $X$ the visible frequencies of length
+less than $T$ generate the full reciprocal lattice, that is, the
+dual of the full period group.
+\end{theorem}
+
+For a periodic packing $X=A+L$, with $A$ distinct representatives
+modulo a lattice $L$, visible frequencies are the vectors $u\in L^*$
+with $\sum_{x\in A}\eph{u\cdot x}\ne0$. They give the support of
+$\widehat{\muX}$ by Poisson summation. We will also see that
+$T=R_d$ suffices in \eqref{period} for periodic packings if $d\ge2$.
+The analogous assertion fails for $2\Z$ in dimension one.
+\section{A gradient bound for the difference of two packings}
+
+We use the kernel in \cite[Proposition~6.1]{ce}, dilated and Fourier
+transformed. Let $B=B_1$, $V=|B|$, $j=2\pi R_d$ and
+\[
+  \phi(s)=\Gamma(d/2)\left(\frac2s\right)^{d/2-1}J_{d/2-1}(s)
+  \quad(\phi(0)=1).
+\]
+The usual Bessel identities, or their power series, give
+\[
+  (s^{d-1}\phi')'=-s^{d-1}\phi,\qquad
+  \phi'(s)=-\Gamma(d/2)(2/s)^{d/2-1}J_{d/2}(s).
+\]
+Thus $\phi$ decreases strictly to $s=j$, where $\phi'(j)=0$.
+Here $\phi(j)<0$ since $\int_0^j s^{d-1}\phi(s)\,ds=0$. Define
+\[
+ g(x)=
+ \begin{cases}
+  (\phi(j|x|)-\phi(j))/(-V\phi(j)) & |x|\le1,\\
+  0 & |x|>1.
+ \end{cases}
+\]
+It is positive in $B$, has integral one and is $C^1$ across
+the unit sphere. In particular there is no boundary term in
+\begin{equation}\label{pde}
+       (\Delta+j^2)g=(j^2/V)\one_B .
+\end{equation}
+Set $H=g*\one_B$. Thus $H\ge0$, $H(0)=1$, $H=0$ at distances
+at least two, and
+\begin{equation}\label{four}
+ \widehat H(\xi)=V\left(1-|\xi|^2/R_d^2\right)|\widehat g(\xi)|^2 .
+\end{equation}
+
+\begin{prop}\label{grad}
+For a finite complex measure $\nu$ supported on the union of two
+packings, set $F=g*\nu$. Then
+\begin{align}
+  \|\nabla F\|_2^2 &\le j^2\|F\|_2^2,\label{bern}\\
+  (1-R_d^2/T^2)\|F\|_2^2
+       &\le\int_{B_T} |\widehat g(\xi)\widehat\nu(\xi)|^2\,d\xi
+                                    \qquad(T>R_d).\label{stable}
+\end{align}
+The constant $j^2$ in \eqref{bern} cannot be decreased for this $g$.
+\end{prop}
+
+\begin{proof}
+For every packing $Y$ one has the pointwise inequality
+\begin{equation}\label{row}
+       \sum_{y\in Y} H(t-y)\le1\qquad(t\in\R^d)
+\end{equation}
+because the open unit balls about $Y$ are disjoint and $g$ is
+a probability density. Assign atoms in both sets to just one of
+them. The matrix of $H(x-y)$ on the combined list has identity
+diagonal blocks. Its off-diagonal block has nonnegative entries
+and row and column sums at most one by \eqref{row}. The matrix
+is positive semidefinite, by $2|a b|\le |a|^2+|b|^2$ termwise
+in the cross terms. Consequently
+\[
+  0\le \iint H(x-y)\,d\nu(x)\,d\overline\nu(y)
+    =V\left(\|F\|_2^2-j^{-2}\|\nabla F\|_2^2\right)
+\]
+by \eqref{four} and Plancherel. These operations are justified
+by $g\in H^1$, hence $\widehat H\in L^1$, and finiteness of
+$\nu$. This proves \eqref{bern}. The mass of $|\widehat F|^2$
+outside $B_T$ is at most $R_d^2\|F\|_2^2/T^2$ by \eqref{bern}.
+For sharpness take $\nu=(\delta_{he_1}-\delta_0)/h$ as $h\to0$.
+Then $F\to-\partial_1 g$ in $H^1$ since $g\in H^2$ by
+\eqref{pde}. By rotational symmetry and Plancherel,
+\[
+  \frac{\|\nabla\partial_1 g\|_2^2}{\|\partial_1 g\|_2^2}
+   =\frac{\|\Delta g\|_2^2}{\|\nabla g\|_2^2}=j^2 .
+\]
+The last step follows by pairing \eqref{pde} with $\Delta g$,
+using $\int_B\Delta g=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose $\nu$ finite. Then \eqref{stable} forces
+$g*\nu=0$. Since $\widehat g$ is real analytic and equals one at
+zero, and $\widehat\nu$ is continuous, $\widehat\nu=0$ everywhere.
+For general $\nu$ fix any site $x$. Choose a Schwartz function
+$w$ with $w(x)=1$ whose transform is supported in $B_\epsilon$
+for $0<\epsilon<T-R_d$. The measure $w\nu$ is finite and its
+transform $\widehat w*\widehat\nu$ vanishes on $B_{T-\epsilon}$.
+Thus $w\nu=0$, so the mass at $x$ is zero.
+\end{proof}
+
+\section{Periods and approximate periods}
+
+\begin{proof}[Proof of Theorem~\ref{per}]
+A period $t$ gives $(\eph{t\cdot\xi}-1)\widehat{\muX}=0$ and
+thus the inclusion from left to right. Conversely, fix $t$ from
+the right side, and write $p(\xi)=\eph{t\cdot\xi}-1$. We show
+$p\widehat{\muX}=0$ on $B_T$, taking account of possible
+distributional derivatives.
+
+For any smooth test function $\psi$ compactly supported in $B_T$,
+$\lambda=\psi\widehat{\muX}$ has support where $p=0$. Then
+$p^N\lambda=0$ for some integer $N$. Indeed choose $N$ larger
+than the order of the compactly supported distribution. Multiply
+$p^N$ by a smooth cutoff equal to one for $|p|\le\epsilon$ and
+zero for $|p|\ge2\epsilon$ with derivatives of order $l$ bounded
+by $O_l(\epsilon^{-l})$. This does not change $p^N\lambda$ and
+all derivatives of the multiplier through the required order
+tend uniformly to zero.
+
+Now the sequence
+$\langle\widehat{\muX},\psi(\xi)\eph{m t\cdot\xi}\rangle$,
+$m\in\Z$, has vanishing $N$-th differences. It is also bounded
+by separation and rapid decay of $\widehat\psi$, since one sums
+a translate of this function over $X$. Hence it is constant.
+Taking $m=0,1$ gives $p\widehat{\muX}=0$ in $B_T$. Apply
+Theorem~\ref{main} to $X$ and its translate. In the periodic
+case, the group generated by $\low_T(X)$ is contained in a
+lattice and hence closed, so taking annihilators again gives
+the last assertion.
+\end{proof}
+\subsection{Mean errors of a proposed period}
+
+Let $X$ now be a random packing with translation-invariant law.
+A periodic example is obtained by a uniform random translation
+on a period torus. Put $Q=[0,1)^d$ and $\rho=\EE\#(X\cap Q)$.
+Use the diffraction measure $\sigma$ normalized by
+\begin{equation}\label{spec}
+ \EE\left|\sum_{x\in X} f(-x)\right|^2
+             =\int |\widehat f|^2\,d\sigma
+\end{equation}
+for smooth compactly supported $f$. In the periodic example this
+is the sum over $k\in L^*$ of masses
+$|\sum_{x\in A}\eph{k\cdot x}|^2/(\cov L)^2$ by Parseval.
+The next section constructs \eqref{spec} directly for limits
+of interest, so one may simply assume \eqref{spec} here.
+
+\begin{theorem}\label{quant}
+In every dimension there is a constant $c_d>0$ depending only on
+$d$ such that, for all $t\in\R^d$ and $T>R_d$,
+\begin{align}
+ c_d\,\EE\sum_{x\in X\cap Q}\min(1,\dist(x+t,X)^2)
+ &\le \int (1-\cos(2\pi t\cdot\xi))|\widehat g(\xi)|^2\,d\sigma(\xi)
+                                                     \label{defect}\\
+ &\le\frac{1}{1-R_d^2/T^2}
+       \int_{B_T}(1-\cos(2\pi t\cdot\xi))|\widehat g(\xi)|^2\,d\sigma(\xi).
+                                                     \label{force}
+\end{align}
+For $d\ge2$ the group of almost sure periods is exactly the
+annihilator of $\supp\sigma\cap B_{R_d}$. In particular this
+proves the endpoint claim after Theorem~\ref{per}.
+\end{theorem}
+
+\begin{proof}
+Set $J=g*g$. The functions $g$ and $\one_B$ and their translates
+can be used in the polarized form of \eqref{spec}. Approximate in
+$L^2(\R^d)$ by mollification with uniformly bounded supports.
+The sums on the left converge in mean square by Cauchy--Schwarz,
+the uniform bound on the number of terms and the intensity measure
+$\rho\,dx$ from translation invariance. The transforms converge
+pointwise by $L^1$ approximation, identifying the $L^2(\sigma)$ limit.
+
+For $K=H,J$ put $D_K(t)=\int (1-\cos(2\pi t\cdot\xi))\widehat K(\xi)
+\,d\sigma(\xi)$. Then
+\begin{equation}\label{phys}
+ D_K(t)=\EE\sum_{x\in X\cap Q}
+                     \left(K(0)-\sum_{y\in X} K(x+t-y)\right).
+\end{equation}
+Indeed, for $K=g*h$ as above the integral with the cosine is the
+mean product at the origin of the sums of $g$ and the translated
+$h$. This equals the mean sum of $K(x+t-y)$ rooted at $x\in Q$.
+For detail, integrate the product over a large cube and divide by
+volume. For roots $x$ farther from the boundary than $|t|+3$,
+each pair integral for an interior root gives the full convolution,
+and exterior roots give zero. The normalized boundary contribution
+is $o(1)$ by separation. The case $t=0$ has only self pairs.
+By \eqref{row}, $D_H(t)\ge0$. Thus \eqref{four} bounds the
+second moment of $(1-\cos(2\pi t\cdot\xi))|\widehat g|^2\,d\sigma$
+by $R_d^2$ times its mass. This proves \eqref{force}.
+For \eqref{defect}, translate $x+t$ to zero and denote the
+resulting packing by $Y$. By disjointness,
+\[
+ J(0)-\sum_{y\in Y}J(y)
+ \ \ge\ \frac12\int_B\left|g(u)-\sum_{y\in Y}g(u-y)\right|^2\,du.
+\]
+Indeed the integral of the square of the sum over $B$ is at
+most $J(0)$ since the summands have disjoint interiors of
+support and the sets $B-y$ are disjoint. If $a=\dist(0,Y)\ge1/2$,
+then on $|u|\le1/8$ the difference is at least
+$g(1/8)-g(3/8)>0$, using radial notation. If $0<a<1/2$, choose
+a nearest $y$. On $1/8\le |u|\le1/4$ with $u\cdot y\le-a|u|/2$,
+only this $y$ contributes and
+\[
+ |u|+a/2\le |u-y|\le3/4 .
+\]
+The difference is at least $(a/2)\min_{[1/8,3/4]}(-g')>0$.
+These estimates on regions of fixed positive volume give the
+claimed $c_d$.
+
+For the endpoint assertion, suppose $t$ annihilates the support
+inside $B_{R_d}$. Then $D_H(t)\le0$ by \eqref{four}, so equality
+holds in \eqref{row} almost surely at every $x+t$, $x\in X$,
+by \eqref{phys} applied also on the countably many translates of
+$Q$ by integer vectors. The same holds for $-t$. For $d\ge2$,
+equality in \eqref{row} means $t\in Y$. In fact $t+B$ must lie
+in the union of closed unit balls about $Y$, since $g$ is strictly
+positive in $B$. Only finitely many balls meet $t+B$, and removing
+their finitely many mutual tangencies leaves $t+B$ connected.
+Hence one ball contains $t+B$, giving $t\in Y$. This proves
+almost sure periodicity by $t$. Conversely a period gives vanishing
+of $(1-\eph{t\cdot\xi})\widehat f$ in $L^2(\sigma)$ for every
+test function $f$ by \eqref{spec}, hence annihilates the support.
+A countable dense subset and closedness give simultaneous
+periods almost surely.
+\end{proof}
+\section{An arithmetic test in dimension sixteen}
+
+We apply these results with the rank-sixteen embedding theorem
+of \cite{embedding}. Write $T_0=\sqrt{3.786}$. We have
+$R_{16}<T_0$. For instance at $x=12.2252$ the alternating series
+for $8!(2/x)^8J_8(x)$ gives
+\[
+  8!(2/x)^8J_8(x)\le
+    \sum_{l=0}^{16}\frac{8!(-x^2/4)^l}{l!(8+l)!}
+      <-4\cdot10^{-7}.
+\]
+The remaining terms decrease in absolute value, and
+$x^2<4(3.14159)^2\,3.786$.
+
+\begin{theorem}\label{app}
+Suppose $X\subset\R^{16}$ is a nonempty packing and
+\begin{equation}\label{arith}
+         2u\cdot v\in\Z\qquad(u,v\in S),
+\end{equation}
+where $S=\low_{T_0}(X)$. Then $X$ is periodic, all squared
+separations are even integers and $256\rho\in\{1,\ldots,16\}$,
+where $\rho$ is number density. If some $|u|^2$ in $S$ is not
+integral, $\rho\le15/256$.
+
+There is also a test on limiting diffraction. Consider restrictions
+$X_i$ to balls of radii tending to infinity, of volumes $V_i$,
+with $\# X_i/V_i\to\rho$. Suppose the positive measures
+\begin{equation}\label{limit}
+       V_i^{-1}\left|\sum_{x\in X_i}\eph{-x\cdot\xi}\right|^2\,d\xi
+\end{equation}
+converge vaguely to $\sigma$. If \eqref{arith} holds with
+$S=B_{R_{16}}\cap\supp\sigma$, then $\rho\le1/16$, giving ball
+density at most $\pi^8/(16\cdot 8!)$. Moreover
+\begin{equation}\label{loss}
+ \rho \le \frac{1}{16}-\frac{256}{225}\sigma(\{u\})
+        \qquad(u\in S,\ |u|^2\notin\Z).
+\end{equation}
+No periodicity of the original set is claimed from the
+diffraction test.
+\end{theorem}
+
+\begin{proof}
+The additive group $G$ generated by $S$ is discrete by
+\eqref{arith}, since $2|u|^2\in\Z$ throughout $G$. In the first
+case the period group is its annihilator by Theorem~\ref{per}.
+Then $G$ spans, since a nonempty packing cannot admit a line of
+periods. Hence the full period lattice is $G^*$ and
+$\sqrt2 G$ is integral. Apply \cite[Theorem~2]{embedding}, with
+$\sqrt2 G$ odd in the presence of the specified $u$.
+For the second case, translate the original packing by the
+negative of a point uniform in the $i$-th ball. Pass to a weak
+subsequential limit of these laws, denoting a sample by $Y$.
+Indeed the space of packings, including the empty set, is compact
+and metrizable under vague convergence of their counting measures.
+On each fixed compact set the numbers of points are bounded by
+separation. Diagonal extraction on growing balls gives compactness
+and separation persists in a limit. The limit law is translation
+invariant by the vanishing boundary proportion.
+
+We verify intensity $\rho$ and \eqref{spec} for this law and
+$\sigma$. For smooth compactly supported $f$ the sum of $f(-x)$
+over a packing and its squared modulus are bounded continuous
+observables. In the first moment averaging translates gives
+$\rho\int f$ in the limit. In the second moment the average differs
+by $o(1)$ from
+\[
+ V_i^{-1}\int_{\R^{16}}\left|\sum_{x\in X_i} f(z-x)\right|^2\,dz.
+\]
+Only a bounded-width boundary layer is affected in either case.
+By Plancherel this last expression integrates $|\widehat f|^2$
+against \eqref{limit}. These measures have a uniform bound on the
+mass of any unit ball. Use a smooth fixed compactly supported test
+function with transform of modulus at least one on the unit ball,
+modulated to move this ball anywhere. The displayed integral with
+this test is uniformly bounded by separation and its bounded
+support, independently of modulation. Thus rapid decay justifies
+passage to the vague limit and proves \eqref{spec}. The same
+uniform local bound gives existence of vague subsequential limits
+if needed.
+
+By Theorem~\ref{quant} the annihilator of $G$ gives periods of
+$Y$ almost surely. If $G$ does not span then $Y$ is empty almost
+surely, giving $\rho=0$ and $\sigma=0$. Otherwise $Y$ has $G^*$
+as a lattice of periods. Its number density $\rho_Y$ has expectation
+$\rho$, by averaging the number of sites in a common period cell.
+As before, $\rho_Y\le1/16$ almost surely, though the full period
+lattice may be larger than $G^*$.
+
+The measure $\sigma$ is the expectation of the periodic diffraction
+measures of $Y$. This follows by averaging again over translations
+on the common period torus and applying Parseval in \eqref{spec}.
+For uniqueness there, use polarization and test against products
+$\widehat f\,\overline{\widehat h}$. The formula extends to Schwartz
+tests by the uniform local bounds and separation, and such products
+then include all smooth compactly supported frequency tests.
+A given $u$ as in \eqref{loss} can occur with nonzero amplitude
+only when $\sqrt2$ times the reciprocal of the \emph{full} period
+lattice is odd, since $u$ pairs integrally with every period. On
+this event $\rho_Y\le15/256$, and the contribution to the atom
+is at most $\rho_Y^2$. Therefore the event has probability at least
+$(256/15)^2\sigma(\{u\})$, proving \eqref{loss}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ce}
+H.~Cohn and N.~Elkies, \emph{New upper bounds on sphere packings I},
+Annals of Mathematics \textbf{157} (2003), 689--714,
+\arx{math/0110009}.
+\bibitem{embedding}
+\emph{Integral lattices with large dual minimum and periodic packings
+in dimension sixteen}, companion draft,
+\code{repeated/embedding/extension.pdf}.
+\end{thebibliography}
+\end{document}

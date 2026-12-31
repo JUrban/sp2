@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 20:42 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 21:00 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Extend the [affine test proof](repeated/index/basis/README.md) to unequal two-adic factors. The [four-block trial](integer/quad/test/README.md) requires joint distributions stronger than the separate signed-axis checks.
+**First decision.** The [six-exponent test](repeated/index/slices/README.md) controls unequal powers of two, even mixed with arbitrary odd factors. It can lose all the largest exponents on sparse projections. Try retaining their collective effect across complementary test lists. For the general goal keep the integer squared distance problem with both odd residues as a direct test of the mixing mechanism.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

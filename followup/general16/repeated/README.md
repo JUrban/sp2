@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[A bound from six binary exponents](index/slices/README.md)** for arbitrary odd factors and unequal powers of two. With one sine sign, if all exponents of the inverse Gram matrix of the generated lattice are at least two and the six smallest sum to at least 19, the number density is below 0.0624. [Proof](index/slices/slices.pdf) and ten exact comparisons.
+
 **[A bound at unbounded powers of two](index/basis/README.md)** · [Five-page proof](index/basis/binary.pdf). On a translate of $2^{-n/2}U$ for an integral lattice $U$ of odd determinant, either sign rule and full binary rank imply number density below $0.06$ for every $n\ge3$. At higher powers up to three binary directions can be absent.
 
 **[A quarter-grid result](fourth/zero/README.md)** · [Five-page proof](fourth/zero/oddgrid.pdf). The sharp sign-restricted bound holds on half an integral lattice, allowing the lattice to be odd. In the half-integral squared case a positive part of any set above mass 15.945 has half-integral squared distances to all real points passing the sign test simultaneously.

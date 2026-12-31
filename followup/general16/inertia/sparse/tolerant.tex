@@ -1,0 +1,379 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A stable frequency test through radius six for dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SPARSE DEFECTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\av}{\mathop{\mathrm{avg}}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\NN}{\mathsf n}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\bk}[1]{\left[#1\right]}
+\newcommand{\refn}{n^{\rm ref}}
+\newcommand{\der}{\mathcal D}
+\begin{document}
+\begin{center}
+ {\Large\bfseries\color{ink} A stable frequency test through radius six\\[4pt]
+ for dimension sixteen}\\[7pt]
+ {\small\color{leaf}Research draft \quad 31 December 2026}
+\end{center}
+
+\begin{abstract}
+We obtain the Barnes--Wall upper bound if the diffraction in a
+ball of radius six is supported sufficiently close to the spheres
+of integral squared radius. We give a pointwise version with a
+positive local stability term and an error measured by a single
+smooth Fourier multiplier supported strictly inside the gaps.
+The radius is explicit, the width tolerance and stability constants
+are existential. The proof has to handle defects of vanishing
+frequency. We take an invariant measure of possibly infinite mass
+on configurations with defects. Looking in opposite directions from
+a defect produces two distant optimal models whose relative phases
+give a discrete set of frequency shifts. This recovers a periodic
+reference up to finite mean square error. A cancellation using
+inversion at each reference site then allows the sharp radial
+estimates to act on the error.
+\end{abstract}
+
+\section{Statement}\label{statement}
+
+Use packings of unit balls in $\R^{16}$ with centre set $X$ and
+counting measure $\mu_X$. Frequencies use
+$\chi_k(x)=e^{2\pi i k\cdot x}$, with negative sign for the forward
+Fourier transform. Put
+\[
+  s(\xi)=|\xi|^2,\quad S_j=\{\xi:s(\xi)=j\},\quad
+  \OO=\{\xi:s(\xi)<36,\ s(\xi)\notin\Z\},\qquad n=16\mu_X .
+\]
+Thus $n$ has mean one at the proposed optimum.
+A reference is an isometric copy of one of the periodic equality
+patterns in \cite[Theorem 4]{mod}, including both lattice and
+nonlattice examples. Write $\RR$ for the compact set of references.
+Use the local error of \cite{aperture},
+\[
+ d_X(x)=\min(1,\dist(x,X)),\qquad
+ b_X(y)=\min_{Z\in\RR}\max_{|x-y|\le20}|d_X(x)-d_Z(x)|.
+\]
+Fix a nonnegative radial Schwartz probability density $\tau$ with
+Fourier support in $B_{1/4}(0)$, and
+$w_R(x)=c R^{-16}(1+|x/R|^2)^{-20}$ with integral one.
+
+\begin{theorem}\label{main}
+There are a real radial Schwartz function $U$ with
+$\supp\widehat U\subset\OO$, constants $\kappa,C>0$ and $R_0<\infty$
+such that for every packing, at every location and for $R\ge R_0$,
+\begin{equation}\label{weighted}
+ w_R*\tau*n+\kappa w_R*b_X
+              \ \le\ 1+Cw_R*|U*n|^2 .
+\end{equation}
+\end{theorem}
+
+\begin{cor}\label{tolerant}
+There is $\eps>0$ such that if every $\xi$ in the distributional
+support of $\widehat\mu_X$ with $|\xi|<6$ satisfies
+$\dist(s(\xi),\Z)\le\eps$, then the upper number density is at
+most $1/16$, and the upper occupied volume fraction is at most
+$\pi^8/(16\cdot8!)$. If also zero is isolated in the spectrum,
+equality requires $X\in\RR$.
+
+The same bounds hold along any growing balls or cubes on which
+the limiting diffraction satisfies the stated restriction. In
+that case equality forces all limiting translation laws along
+those windows to give $\RR$ probability one.
+\end{cor}
+
+\begin{proof}
+Choose $\eps$ by compactness of $\supp\widehat U$. The distributional
+condition gives $U*n=0$. Smoothing with a fixed probability kernel
+of finite first moment preserves upper density by separation and
+the boundary layer estimate. If the origin is isolated, smooth
+again by a nonnegative Schwartz probability density with spectrum
+inside the gap about zero. The first term becomes constant, hence
+one at equality. Positivity of $w_R$ then gives $b_X\equiv0$,
+which forces a reference by local recognition in \cite{mod}.
+
+For the other assertion take a limiting law of $X-x$ with $x$
+uniform in the windows. This law is stationary. Its raw diffraction
+$\alpha$ is the vague limit of
+$\vol(B)^{-1}|\sum_{p\in X\cap B}\chi_\xi(p)|^2\dd\xi$,
+as shown in \cite[Section 7]{atoms}. Taking expectations in
+\eqref{weighted} gives, with $\rho$ the number intensity,
+\begin{equation}\label{expect}
+ 16\rho+\kappa\,\EE b_X(0)\le1+256C\int |\widehat U|^2\dd\alpha .
+\end{equation}
+This proves the claim by continuity and stationarity.
+\end{proof}
+
+The earlier pointwise estimate \cite{aperture} had no explicit
+upper frequency cutoff. The exact test in \cite{atoms} gave the
+radius six with zero tolerance, and a qualitative limit result.
+One cannot obtain \eqref{weighted} just by taking a weak limit of
+probability laws. If the error $b$ concentrates on increasingly
+rare defects, the limiting law can give no information about how
+those defects affect density. This is the issue we address here.
+The unrestricted optimum remains open. In particular there is no
+argument that a dense packing has the required small spectral error.
+\section{Extracting a measure on the defects}\label{extraction}
+
+Let $\cP$ be the space of packings, including the empty one, with
+locally uniform convergence of the clipped distances. This compact
+metrizable topology is also that of vague convergence of the
+counting measures. Write $\TT_y X=X-y$, $b(X)=b_X(0)$,
+$\ell=1-\tau*n$. The function $b_X$ is $2$-Lipschitz. A field
+on space, evaluated at $y$, is an observable on $\TT_y X$.
+All the quantities below are in this convention.
+
+\subsection{Local inputs}
+
+We use the following results from \cite[Sections 4--6]{mod} and
+\cite[Section 2]{aperture}. References have number density $1/16$,
+all squared separations even, integer squared frequencies and
+inversion symmetry about every site. There are finitely many
+up to isometry with periods containing a box of side $2\sqrt2$ in
+suitable coordinates. Only a uniform positive lower bound on
+nonzero dual radii of the chosen periods will be needed. We use
+also the following properties.
+\begin{enumerate}
+\item For $r\ge20$ we can compare $X$ to one reference $Z$ at $y$
+on all radii, with
+\begin{equation}\label{local}
+ \max_{B_r(y)}|d_X-d_Z|
+       \le C(1+r)\int_{B_{r+5}(y)} b_X .
+\end{equation}
+This is the overlapping patch estimate in \cite{mod}. In particular
+$b_X\equiv0$ implies $X\in\RR$.
+\item With $D=\int w_R b_X$ and $R$ sufficiently large there are
+fixed $c_0,C_0,\theta>0$ such that
+\begin{equation}\label{coerc}
+  \int w_R\ell\ge c_0 D-C_0\int w_R\ones_{\{b_X\ge\theta/2\}} .
+\end{equation}
+In addition one can write
+\begin{equation}\label{localfields}
+ \ell=\tau*a+\operatorname{div} V+\tau*e,\qquad
+ a\ge0,\quad\int w_R(|V|+|e|)\le C D ,
+\end{equation}
+where $e$ is supported within fixed distance of $\{b_X\ge\theta\}$.
+These are the smoothed local balance and its integrated lower
+bound in \cite[Section 2]{aperture}. For \eqref{coerc} absorb
+$O(D/R)$ and use disjoint small balls about the separated bad
+points in that proof. On those balls $b_X\ge\theta/2$ and $w_R$
+is uniformly comparable to its value at the centre.
+\end{enumerate}
+
+We detail a convention for later use. A fixed Schwartz convolution
+of a counting measure, its derivatives, bounded products of such
+fields, and further convolutions of these are continuous bounded
+local comparisons in the following sense. Subtraction of the
+value for $Z$ in \eqref{local} bounds their difference at $y$ by
+\begin{equation}\label{cmp}
+        C_N\int(1+|x-y|)^{-N}b_X(x)\dd x
+\end{equation}
+for any fixed $N$. The same holds for fields sampled at the sites
+and smoothed again. Indeed on a ball where the clipped distance
+error on its unit enlargement is below $1/4$, sites match uniquely
+with displacements at most that error, including the sites on
+the smaller ball from either set. Above this threshold use the
+absolute count bound $O((1+r)^{16})$ instead. On a partition into
+smooth annular cutoffs, the kernel and its derivatives have
+arbitrary polynomial decay. Apply \eqref{local} and sum, increasing
+the decay exponent for each extra convolution. This also applies
+to a fixed finite set of translated arguments or to their averages
+over a compact parameter space with uniform estimates.
+
+Thus any such quantity vanishing on all references has absolute
+weighted integral $O(D)$ since
+\begin{equation}\label{slow}
+ w_R(x+z)\le C(1+|z|)^{40}w_R(x),\qquad
+ |\nabla w_R|\le C w_R/R\qquad(R\ge1).
+\end{equation}
+In particular $\int w_R|\ell|\le C D$. The same comparison gives
+absolute integrability under any invariant measure with $\int b$
+finite, even if the measure has infinite mass. We will often
+smooth an expression by $\tau$ before using this fact. Any
+periodic expression in a reference with mean zero is then
+annihilated, by the period box.
+
+\subsection{Two normalizations}
+
+Suppose Theorem~\ref{main} fails. Exhaust $\OO$ by compact radial
+sets with interiors covering it in increasing order and take
+$\widehat U_j$ smooth, real, radial, one on the $j$-th set and
+compactly supported in $\OO$. We have packings $X_j$ and scales
+$R_j\ge j$ such that, translating the point in question to zero,
+\begin{equation}\label{fail}
+ \int w_{R_j}\ell_j+j\int w_{R_j}|U_j*n_j|^2
+                      <D_j/j,\qquad D_j=\int w_{R_j} b_{X_j}>0 .
+\end{equation}
+Indeed zero $D_j$ gives a reference. Write $P_j$ for the law of
+$\TT_x X_j$ with $x$ sampled according to $w_{R_j}$. For every
+fixed smooth multiplier $q$ of compact support in $\OO$,
+\begin{equation}\label{miss}
+       \int |q(D_x)n|^2\dd P_j \le C_q D_j/j ,
+\end{equation}
+where $q(D_x)$ denotes convolution by $\check q$ and observables
+are evaluated at zero. This follows by composing $q(D_x)$ with
+$U_j*$, using \eqref{slow} for its weighted $L^2$ norm and the
+absolute bound on the integral of $\ell_j$.
+
+Weak limits of $P_j$ are stationary by \eqref{slow}. Their
+intensities are at least $1/16$ by \eqref{fail}, and their raw
+diffractions give zero mass to $\OO$ by \eqref{miss}. The exact
+radius-six result \cite[Theorems 1 and 2, Section 7]{atoms} and
+classification \cite[Theorem 4]{mod} put them on $\RR$.
+In particular $D_j\to0$.
+On the open complement of $\RR$ pass to a vague subsequential
+limit $\m$ of $P_j/D_j$. Masses are locally bounded since the
+continuous function
+$\int e^{-|x|^2}b_X(x)\dd x$ is strictly positive there and has
+uniformly bounded integral by \eqref{slow}. The same ratio estimate
+shows $\m$ is invariant. It is nonzero by \eqref{coerc},
+\eqref{fail} and compactness of $\{b\ge\theta/2\}$ away from $\RR$.
+We have $\int b\dd\m\le1$. By \eqref{miss}, almost every
+configuration has distributional Fourier support disjoint from
+$\OO$. Indeed take a countable dense family of compact smooth
+tests there. In particular $\tau*n$ is constant along each such
+orbit, since it is bounded with Fourier support at zero.
+
+\begin{lemma}\label{infinite}
+For $\m$-almost every configuration $\tau*n=1$. There is no
+nonzero invariant finite measure dominated by $\m$.
+\end{lemma}
+\begin{proof}
+The invariant observable $\ell$ is integrable by \eqref{cmp}.
+Any level $\ell\le-\delta$ with $\delta>0$ has finite measure.
+Normalizing a level of positive measure would give a stationary
+law of intensity above $1/16$ whose diffraction misses $\OO$,
+contrary to \cite{atoms}. Thus $\ell\ge0$ almost surely.
+
+We show $\int\ell\dd\m\le0$, taking care with mass escaping to
+$\RR$. For large $H$ take a continuous function of
+$H\max_{B_{2H}(y)} b_X$, between zero and one, zero up to one and
+one from two on. Smooth in $y$ with a nonnegative smooth probability
+kernel of radius $H$ obtained by dilation. Call the result $m_H$.
+It is compactly supported as an observable on $\cP\setminus\RR$,
+tends to one there as $H\to\infty$, has gradient $O(1/H)$ and
+equals one within distance $H$ of $\{b_X\ge\theta\}$.
+
+Integrate \eqref{localfields} against $w_{R_j}(1-m_H)$ on $X_j$.
+The first term is nonnegative, the divergence costs at most
+$C(H^{-1}+R_j^{-1})D_j$ by integration by parts, and the final
+term costs $O(D_j/H^2)$ by the tail of $\tau$ and \eqref{slow}.
+Using \eqref{fail} now gives
+\[
+  \int m_H\ell\dd\m
+   =\lim_j D_j^{-1}\int m_H\ell\dd P_j \le C/H .
+\]
+This proves the claim. Any invariant finite part would now be
+supported on references by \cite{atoms} at equality, which is
+impossible on our open space.
+\end{proof}
+
+There are therefore no $L^2(\m)$ eigenfunctions of translations,
+since their squared moduli would give finite invariant measures
+(use a finite positive level set). We use the strongly continuous
+unitary action on $L^2(\m)$ and the fact that its averages over
+large balls go to zero there. These follow from density of
+continuous compactly supported functions and the spectral
+resolution of translations. A spatial Fourier support assertion
+for the orbits of an $L^2$ observable is the same support assertion
+for its unitary spectrum. Test by Schwartz convolution and use the
+spectral resolution, as in \cite[Section 2]{atoms}.
+
+\subsection{The low fields are exact waves}
+
+For $j=0,\ldots,35$ let $f_j$ be $n$ filtered by a real smooth
+radial cutoff, one near $S_j$ and supported in $|s-j|<1/3$.
+Thus $f_0=1$ almost surely. With $L=-\Delta/(4\pi^2)$, one has
+\begin{equation}\label{helm}
+                         (L-j)f_j=0.
+\end{equation}
+Indeed the left side vanishes in every reference, hence is in
+$L^2(\m)$ by \eqref{cmp}. Its unitarily defined spectrum lies on
+$S_j$, so applying $L-j$ to it gives zero. This last assertion is
+still an orbit identity, by smoothness and Fubini. To rule out
+the resulting possible first normal derivative on $S_j$ one needs
+one additional step, given below.
+Write $g=(L-j)f_j$. Both $g$ and all its derivatives are also
+integrable by \eqref{cmp}. Hence
+\[
+        \int |g|^2\dd\m=\int f_j (L-j)\bar g\dd\m=0 .
+\]
+Integration by parts is valid by invariance, since the functions
+differentiated are products of a bounded field with bounded
+derivatives and an integrable one with integrable derivatives.
+This proves \eqref{helm}. In particular every smooth radial
+symbol supported in $s<36$ acts on $n$ by summing its values
+at the integer squared radii times the corresponding $f_j$.
+No derivatives at the individual spheres enter this assertion.
+\end{document}

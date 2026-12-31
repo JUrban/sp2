@@ -1,13 +1,13 @@
 """Fixed rational inputs, ball arithmetic and Fourier pairs."""
 
 import json
-from flint import ctx as ctx
 from fractions import Fraction as Q
 from math import comb, factorial
 from pathlib import Path
 
 from flint import arb as R
 from flint import arb_poly as Poly
+from flint import ctx as ctx
 
 q = Q("2.22443812")
 r = Q("0.09484")

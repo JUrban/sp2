@@ -1,5 +1,7 @@
 # Arbitrary subsets with a residue condition on odd squared distances
 
+**[Later results](../../../../../../../repeated/odd/README.md)** determine the exact maximum at binary rank ten and above, and give a strict density gap at binary rank sixteen in dimension sixteen. The table below describes the earlier bound.
+
 [Four-page paper](occupancy.pdf) · [LaTeX](occupancy.tex) · [Tests](finite.py) · [Output](finite.log) · [Initial plan](plan.md) · [First bound](basis.md) · [Better ordering](greedy.md) · [Construction](lower.md)
 
 This argument works in **every dimension**. Translate one point to zero and let $M$ be the lattice spanned by the set. All squared distances are integers. Assume all the odd ones are three modulo four, all are one modulo four, or the choice is fixed for each pair of classes modulo $2M$. Put $2r$ equal to the binary rank of twice a basis Gram matrix.

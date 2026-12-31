@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A strict gap at full binary rank](repeated/odd/README.md)** · [Four-page proof](repeated/odd/antipodes.pdf). Assume integer squared distances with all odd ones three modulo four. When twice the product on the difference lattice has binary rank sixteen, missing antipodes give at most $191/192$ of Barnes–Wall. The [companion result](repeated/odd/pivot.pdf) determines exact maximal occupancy for binary ranks at least ten in all dimensions.
+
 **[A pair statistic that detects a common lattice](inertia/cyclic/root/README.md)** · [Eight-page proof](inertia/cyclic/root/pattern.pdf). A Fourier-invariant expression on displacement vectors measures the mean squared error in fitting one lattice to the neighbourhoods of the sites. It vanishes on all lattices and can be positive on optimal nonlattice packings. Two ingredients are [a cyclic Gaussian with a single negative eigenvalue](inertia/cyclic/README.md) and variation of the site weights. Under a diagonal restriction the [sharp number of negative directions](inertia/cyclic/diagonal.pdf) is seventeen.
 
 **[A positive pair above the current packing bound](inertia/physical/floor/README.md)** · [Proof](inertia/physical/floor/background.pdf). The pair passes all six scalar weighted kissing tests and two proposed fourth powers. It also passes a family of signed wave comparisons with arbitrary weights below squared frequency 3.67. The data cannot represent a real packing.

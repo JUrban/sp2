@@ -17,6 +17,8 @@ $$
 
 The sharp density bound remains open for the resulting periodic examples. For arbitrary distances we still need an argument that can allow the missing bands.
 
+[Integer squared distances](odd/README.md) at full binary rank now give a strict density gap. This leaves integer examples at binary ranks up to fourteen and examples with noninteger distances. The [dual index bound](index/README.md) holds on rational grids without integrality.
+
 ## Why arithmetic appears
 
 Theorem 2 applies in any dimension with any omitted open arc of squared distances modulo a period. A displacement $u$ at the endpoint of that arc which repeats at positive upper density forces every center onto finitely many congruence classes of planes perpendicular to $u$. In the proof, shifts $h$ between occurrences force both $u+h$ and $u-h$ to be permitted. Small changes in the linear term in $u$ must then be bounded by a quadratic term. In the internal coordinates of the [row theorem](../distant/distant.pdf) this would permit arbitrarily many disjoint translates of one positive-density set inside a fixed strip unless the linear term vanishes on a subspace.

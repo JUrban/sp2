@@ -1,5 +1,7 @@
 # Congruent ball packings
 
+**[The sharp bound with integral squared distances and a single odd residue](followup/general16/repeated/odd/integer/integer.pdf)** · [Proof guide and checks](followup/general16/repeated/odd/integer/README.md). In dimension sixteen, allow all integer squared distances provided the odd ones are congruent to each other modulo four. No assumption on binary rank, determinant or periodicity. The bound includes a quantitative cost for each site involved in an odd pair.
+
 **[December 30 report on dimension sixteen](followup/general16/DAY2.pdf)** · [Results and reproduction](followup/general16/DAY2.md) · [What density forces on neighbors and triangles](followup/general16/response/README.md)
 
 **[One-page map of the 16D packing problem](followup/general16/map.pdf)** · **[Earlier guide to the 16-dimensional results](followup/solo16/highlights.pdf)** · [Lattice results and earlier work](followup/solo16/README.md) · [General packings](followup/general16/README.md) · [Notebook](followup/general16/NOTEBOOK.md) · [Open questions](followup/general16/QUESTIONS.md)

@@ -1,6 +1,8 @@
 # Odd squared distances, occupancy and missing antipodes
 
-**[Sharp in all binary ranks on two grids](layers/slice/README.md)** · [Five pages](layers/slice/grids.pdf) · [Four-page slice estimate](layers/slice/slice.pdf). On either even unimodular lattice scaled down by $\sqrt2$, the sharp bound holds when all odd squared separations have a single residue modulo four. This includes all ranks on those grids. The grid restriction remains essential to the argument.
+**[The sharp bound with integral squared distances and a single odd residue](integer/integer.pdf)** · [Proof guide and checks](integer/README.md). In dimension sixteen, allow all integer squared distances provided the odd ones are congruent to each other modulo four. No assumption on binary rank, determinant or periodicity. The bound includes a quantitative cost for each site involved in an odd pair.
+
+**[Sharp in all binary ranks on two grids](layers/slice/README.md)** · [Five pages](layers/slice/grids.pdf) · [Four-page slice estimate](layers/slice/slice.pdf). On either even unimodular lattice scaled down by $\sqrt2$, the sharp bound holds when all odd squared separations have a single residue modulo four. This includes all ranks on those grids. This forms the grid case in the proof for all determinants.
 
 **[Extension to binary ranks twelve and fourteen](layers/README.md)** also improves the gap at rank sixteen. The new argument uses a common residue modulo four for odd pairs.
 

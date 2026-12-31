@@ -1,5 +1,7 @@
 # Sharp packing on the two grids, in every binary rank
 
+**[All determinants](../../integer/README.md)**. The newer argument covers integral squared distances with a single odd residue, in every binary rank and without a grid hypothesis.
+
 [All ranks](grids.pdf) · [The slice estimates](slice.pdf) · [Earlier grid argument](../outside.pdf)
 
 Let $U$ be either $E_8\oplus E_8$ or $D_{16}^+$. Pack unit balls with centers in $U/\sqrt2$. All squared distances are integers. Assume all **odd** squared distances are three modulo four, or all are one modulo four. The upper density is at most

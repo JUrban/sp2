@@ -1,6 +1,8 @@
 # A strict density gap from binary rank twelve
 
-**[Sharp in all binary ranks on two grids](slice/README.md)** · [Five pages](slice/grids.pdf) · [Four-page slice estimate](slice/slice.pdf). On either even unimodular lattice scaled down by $\sqrt2$, the sharp bound holds when all odd squared separations have a single residue modulo four. This includes all ranks on those grids. The grid restriction remains essential to the argument.
+**[All determinants](../integer/README.md)**. The newer argument covers integral squared distances with a single odd residue, in every binary rank and without a grid hypothesis.
+
+**[Sharp in all binary ranks on two grids](slice/README.md)** · [Five pages](slice/grids.pdf) · [Four-page slice estimate](slice/slice.pdf). On either even unimodular lattice scaled down by $\sqrt2$, the sharp bound holds when all odd squared separations have a single residue modulo four. This includes all ranks on those grids. This forms the grid case in the proof for all determinants.
 
 [Final four-page argument](remaining.pdf) · [Earlier six pages](outside.pdf) · [The occupancy paper](../pivot.pdf) · [The full-rank argument](../antipodes.pdf)
 

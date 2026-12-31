@@ -12,6 +12,7 @@ start = Q(19, 2)
 end = 90
 n = 240
 error = "1e-80"
+exterior_costs = ["16832.45751", "16832.42407", "16832.39501", "17096.71157"]
 d1 = Q(".000003")
 d2 = Q(".001")
 k1 = 2 * B + alpha
@@ -103,6 +104,9 @@ def score(vertex, continuum=spectrum):
     ext, add = continuum(aa, U, f, a2)
     net = val - cap - ball(r) * (prod + add)
     totals = [x + y for x, y in zip(costs, ext)]
+    cont = ball(r) * add + sum(ball(v) * u for u, v in zip(ext, (cR, cE, cG, cG)))
+    print("exterior cost", cont.str(11))
+    assert abs(cont - R(exterior_costs[vertex])) < R("0.001")
     print("vertex", vertex, "S", M.str(11), "cap", cap.str(13), "raw margin", net.str(12))
     print("exterior", *[x.str(10) for x in ext], add.str(10))
     print("norms", *[x.sqrt().str(11) for x in totals])

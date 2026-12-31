@@ -1,0 +1,429 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Quarter-integral angles in the short spectrum},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}RECIPROCAL PAIRINGS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eph}[1]{\operatorname{e}(#1)}
+\newcommand{\one}{\mathbf1}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\m}{\operatorname{min}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Quarter-integral pairings in the short spectrum\\[2pt]
+and sphere packing in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+We give a sharp density bound for packings subject to two restrictions
+on short frequencies. Their inner products through squared frequency
+$3.786$ must be multiples of $1/4$, and their squared lengths through
+$12.5$ must be integers. A degree-69 linear programming certificate
+misses the target by just over three parts per million. We use the
+rank of a matrix of phases, a covering estimate for a flat torus and
+the determinant of an even lattice to exclude this remaining interval.
+Nonlattice packings at the target can have quarter-integral pairings
+on the very first visible sphere.
+\end{abstract}
+
+\section{The result}
+
+Let $X\subset\R^{16}$ have minimum separation at least two, so the
+open unit balls about $X$ are disjoint. Use the Fourier kernel
+$\eph{-x\cdot u}$ with $\eph{t}=\exp(2\pi i t)$. For a set $S$
+of frequencies consider the two conditions
+\begin{align}
+  u,v\in S,\quad |u|^2,|v|^2<3.786 &\ \Longrightarrow\
+                   4u\cdot v\in\Z,\label{angle}\\
+  u\in S,\quad |u|^2\le12.5 &\ \Longrightarrow\ |u|^2\in\Z.
+                                                  \label{length}
+\end{align}
+
+\begin{theorem}\label{main}
+If \eqref{angle} and \eqref{length} hold on the support of the
+distributional Fourier transform of $\sum_{x\in X}\delta_x$,
+then $X$ is periodic and has number density $\rho\le1/16$.
+Consequently the fraction of space covered is at most
+$\pi^8/(16\cdot8!)$.
+
+There is also a version along balls of volumes $V_i\to\infty$.
+Suppose the restrictions $X_i$ to these balls have $\# X_i/V_i\to\rho$
+and that the measures
+\[
+           V_i^{-1}\left|\sum_{x\in X_i}\eph{-x\cdot u}\right|^2\,du
+\]
+converge vaguely. If \eqref{angle} and \eqref{length} hold on
+the support of their limit, then $\rho\le1/16$.
+\end{theorem}
+
+For $X=A+L$ with $A$ a set of $n$ representatives modulo a lattice
+of periods $L$, the first support is the set of \emph{visible}
+frequencies, those $u\in L^*$ with
+\[
+                   a_u=\frac1n\sum_{x\in A}\eph{x\cdot u}\ne0.
+\]
+We give the period reduction below. The limit version concerns
+density only. It makes no periodicity assertion for the original
+set. Neither spectral condition is known to follow from high density.
+\subsection{An equality example with a nonintegral doubled pairing}
+
+Index coordinates by $\F_2^4$ and let $B$ be the five-dimensional
+binary space of evaluations of affine functions. Let $C=B^\perp$
+and let $\tau$ swap coordinates $0,e_1$. With $h=\ones/2$ take
+\begin{equation}\label{sample}
+   X=(C+2\Z^{16})\ \cup\ (h+\tau C+2\Z^{16}),
+\end{equation}
+using integer lifts of words. Each code has 2048 words and minimum
+Hamming distance at least four, since the parity is even and no
+two coordinate labels coincide. Between layers, differences are
+half-odd-integral in every coordinate. Thus separation holds and
+$\rho=4096/65536=1/16$.
+
+The layer sums at $u=k/2$, $k\in\Z^{16}$, vanish unless $k\bmod2$
+is in $B$ or $\tau B$, respectively, by character orthogonality.
+Both spaces have weights $0,8,16$, proving \eqref{length} even
+without a cutoff. Condition \eqref{angle} is automatic. This is
+a nonlattice example since its integer layer is not preserved
+by $\tau C$. If $w$ is the evaluation of the first coordinate
+function, then $w+\tau w$ has binary weight two. Thus $w$ and
+$\tau w$ belong to just one space each. Both $w/2$ and $\tau w/2$
+are visible with squared length two, but their pairing is $7/4$.
+Their sum and difference are invisible. In particular the
+half-integral hypothesis of \cite{short} would miss this example.
+
+\subsection{Period reduction}
+
+For nonempty $X$ in the first part of Theorem~\ref{main},
+let $G$ be the group generated by the frequencies of squared
+length below $3.786$ in its Fourier support. By
+\cite[Theorem~2]{short} the period group is its annihilator.
+The result applies since $j_{8,1}^2/(4\pi^2)<3.786$, where
+$j_{8,1}$ is the first positive zero of $J_8$. By \eqref{angle},
+$2G$ is integral, hence discrete. It must span since a nonempty
+packing has no continuous line of periods. Therefore $X$ has
+period lattice $L=G^*$. Put
+\begin{equation}\label{C}
+            E=2L^*=2G,\qquad m=\disc E=(\cov E)^2 .
+\end{equation}
+It is even by \eqref{length}, since its generators have squared
+lengths divisible by four. Thus $m$ is a positive integer,
+$E^*=L/2$ has minimum squared length at least one, and
+\begin{equation}\label{quant}
+     \rho=\frac{n\sqrt m}{65536},\qquad (16\rho)^2=\frac{n^2m}{2^{24}}.
+\end{equation}
+Every squared frequency in $L^*$ is in $\tfrac12\Z$, so all
+visible ones below $13.5$ are integral.
+
+For the limit statement, use the translation-invariant law of
+packings with intensity $\rho$ and the specified diffraction
+obtained in \cite[proof of Theorem~5]{short} by taking a subsequence
+of random translations. Theorem~4 there gives almost sure periods
+annihilating the low support of that diffraction. With $G$
+generated by this support below squared length $3.786$, the
+law is concentrated on empty packings if $G$ fails to span.
+Otherwise $G^*$ is a common period lattice. The diffraction is
+the expectation of the periodic diffractions, each consisting
+of nonnegative masses at the visible frequencies, as shown
+in \cite{short}. Hence almost surely all visible frequencies
+satisfy \eqref{length}, by countability of $G$. For each nonempty
+sample the reduction \eqref{C}--\eqref{quant} applies with this
+common period lattice. It suffices to bound the individual
+densities, since their mean is $\rho$.
+\section{Parity and a lower bound for the number of sites}
+
+Let $2s$ be the rank modulo two of a Gram matrix of $E$. It
+is even since the matrix is alternating modulo two. Define
+\[
+           D=\tfrac12 E\cap E^*,\qquad R=\sqrt{27/8}.
+\]
+Thus $E\subseteq D\subseteq E^*$, and $L^*/D$ has size $2^{2s}$,
+since it identifies with $E/2E$ modulo the radical of the
+pairing modulo two. Also $\m(D^*)\ge1$ because $D^*\subseteq E^*$.
+
+\begin{lemma}\label{lower}
+Let $\gamma$ be the fraction of the torus $\R^{16}/D$ covered
+by the image of the open ball of radius $R$. Then
+\[
+                                  n\ge \gamma\,2^s.
+\]
+\end{lemma}
+
+\begin{proof}
+A translate of the ball meets at least $\gamma\,2^{2s}$ distinct
+classes of $L^*$ modulo $D$, by averaging translations on the
+torus. Choose one representative in this translate per class
+met and write $U$ for the resulting set. For $u\in U$ let
+\[
+           z_u=n^{-1/2}\big(\eph{u\cdot x}\big)_{x\in A}\in\C^n .
+\]
+Distinct $u,v\in U$ have $|u-v|^2<4R^2=13.5$. Hence
+$\langle z_u,z_v\rangle=0$ if $|u-v|^2$ is not integral.
+
+Consider the matrix
+\[
+    B_{uv}=(-1)^{2|u-v|^2}
+       =(-1)^{2|u|^2}(-1)^{2|v|^2}(-1)^{(2u)\cdot(2v)} .
+\]
+It has operator norm at most $2^s$. After removing the two diagonal
+signs the last factor is a submatrix of the character table of
+$L^*/D$ by nondegeneracy of the induced pairing. The full table
+has orthogonal rows of length $2^s$.
+
+The Gram matrix of the $z_u$ has trace $|U|$ and rank at most $n$.
+Also the matrix of squared absolute inner products is positive
+semidefinite, being the Gram matrix of the tensors
+$z_u\otimes\bar z_u$. Thus
+\begin{equation}\label{rank}
+  \frac{|U|^2}n\ \le\ \sum_{u,v\in U}|\langle z_u,z_v\rangle|^2
+  = \sum_{u,v\in U} B_{uv}|\langle z_u,z_v\rangle|^2
+   \ \le\ 2^s|U|.
+\end{equation}
+The equality uses invisibility precisely where the sign is
+negative. This proves the lemma.
+\end{proof}
+\begin{lemma}\label{torus}
+For any lattice $D$ of rank sixteen with $\m(D^*)\ge1$ we have
+$\gamma>1/11$ at the above radius.
+\end{lemma}
+
+\begin{proof}
+Put $a=2\pi R=\pi\sqrt{13.5}$. Periodize the indicator of the
+ball divided by its volume. Cauchy--Schwarz on its support and
+Parseval, using the normalized Fourier transform of a ball, give
+\begin{equation}\label{mean}
+   \gamma^{-1}\ \le\ 1+\sum_{y\in D^*\setminus\{0\}}
+       \left(\frac{2^8\,8!\, J_8(a|y|)}{(a|y|)^8}\right)^2 .
+\end{equation}
+The normalization follows also by averaging the exponential
+series on the ball. For $r\ge1$ each squared term of radius $r$
+is bounded by $K r^{-17}$ where
+\[
+            K=(2^8\,8!)^2 \frac{2}{\pi a^{17}(1-64/a^2)}.
+\]
+Indeed $u(t)=\sqrt t\, J_8(t)$ satisfies $u''+q(t)u=0$ with
+$q(t)=1-(64-1/4)/t^2$. The derivative of $u'^2+qu^2$ is
+$q'u^2\ge0$. This energy tends to $2/\pi$ at infinity by the
+standard Bessel asymptotic \cite{dlmf}, giving the bound at
+$t=ar$.
+
+To sum these bounds write $b(x)=(1-2|x|^2)_+$. The translates
+of $b$ by $D^*$ have sum at most one. For the $h>0$ vectors
+$x_i$ contributing positive terms at a given point,
+$h\sum |x_i|^2\ge\sum_{i<j}|x_i-x_j|^2\ge h(h-1)/2$.
+The integral of $b$ is $v_{16}/2304$, where $v_{16}$ is unit
+ball volume.
+
+For each nonzero $y\in D^*$ the function $|x|^{-17}$ is
+subharmonic in a neighborhood of the ball of radius $1/\sqrt2$
+about $y$, since its Laplacian there is $51|x|^{-19}$.
+Apply the spherical mean inequality and integrate in radius
+with weight $b$ to obtain
+\begin{align*}
+ \frac{v_{16}}{2304}\sum_{y\ne0}|y|^{-17}
+ &\le \int_{|x|\ge1-1/\sqrt2}|x|^{-17}
+              \sum_{y\ne0} b(x-y)\,dx\\
+ &\le 16 v_{16}\int_{1-1/\sqrt2}^\infty
+                      r^{-2}\min(1,2r^2)\,dr
+     =16 v_{16}(3\sqrt2-2).
+\end{align*}
+Here we kept the term at the origin in the budget for $b$.
+Finally $K\cdot2304\cdot16(3\sqrt2-2)<10$ using
+$\pi>3.14159,\ \sqrt{13.5}>3.674,\ \sqrt2<1.415$.
+Now \eqref{mean} gives the assertion.
+\end{proof}
+\newpage
+\section{The arithmetic gap}
+
+Lemmas~\ref{lower} and \ref{torus} imply $11n>2^s$. The rank
+calculation also gives
+\[
+  2^{16-2s}\mid m,\qquad
+  m\equiv1\pmod4\quad\text{if }s=8.
+\]
+For divisibility take row combinations making the last $16-2s$
+rows even, using an integer matrix of odd determinant. For full
+rank modulo two, work modulo four. An odd off-diagonal entry
+gives a principal block of order two with even diagonal entries
+and determinant $-1\bmod4$. Clear pairings with this block by
+subtracting combinations of its columns and the same combinations
+of its rows. The remaining matrix is still even on the diagonal
+and invertible modulo two. Eight such steps give the congruence.
+
+\begin{lemma}\label{arith}
+Under these constraints either $n^2m\le 2^{24}$ or
+$n^2m\ge 2^{24}+160$.
+\end{lemma}
+
+\begin{proof}
+For each $s$ the least positive values of $n^2m-2^{24}$ allowed
+by the above numerical constraints are
+\[
+\begin{array}{c|rrrrrrrrr}
+ s&0&1&2&3&4&5&6&7&8\\\hline
+ \text{excess}&65536&16384&4096&1024&512&384&160&160&548 .
+\end{array}
+\]
+To reproduce the table set $b=2^{16-2s}$. For each integer
+$2^s/11<n\le4097$ take
+$m=b(1+\lfloor 2^{24}/(b n^2)\rfloor)$, increasing $m$ to the
+next integer congruent to one modulo four if $s=8$ and necessary.
+Take the smallest result for the excess in each column. Larger
+$n$ cannot improve these values, since $m$ is positive and
+for $s\le7$ it is at least $b$. The small calculation is included
+in \code{check.py}.
+\end{proof}
+
+\section{A radial polynomial certificate}
+
+We give all inputs to the remaining computation. In fact only
+a few half-integers in the radial test matter.
+
+\begin{lemma}\label{LP}
+Suppose every visible squared frequency of a periodic packing
+lies in $\tfrac12\Z$ and none is in
+$\{2.5,4.5,6.5,8.5,10.5,12.5\}$. Then
+\[
+                           16\rho<1.00000308 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $c=\pi/5$ and consider
+\[
+ f(x)=e^{-\pi c|x|^2}F(2\pi c|x|^2),\qquad
+ \widehat f(u)=c^{-8} e^{-\pi |u|^2/c}G(10|u|^2).
+\]
+The polynomials are related by the linear map sending $z^j$
+to $V_j(w)=2^j j! L_j^{(7)}(w/2)$. This follows by differentiating
+the Gaussian transform in $c$, since $V_0=1$ and
+\begin{equation}\label{rec}
+ V_{j+1}(w)=(16+2j-w)V_j(w)+2wV'_j(w).
+\end{equation}
+Take
+\begin{equation}\label{F}
+     F(z)=(15791367-10^6 z)\prod_{a\in A_0}(100z-a)^2\,P(z)
+\end{equation}
+where $P$ has degree 26 and positive leading coefficient. Use
+\begin{align*}
+ A_0=\{&2369,3159,3949,4741,5544,6357,7216,8086,9064,10011,\\
+       &11065,12190,13328,14552,15897,17375,18966,20766,\\
+       &22756,24387,28488\}.
+\end{align*}
+Fix $P$ up to scaling by imposing $G(5k)=0$ for
+\begin{align*}
+ k\in \{2i:2\le i\le14\}\ \cup\
+        \{29,31,32,34,35,38,39,42,43,46,47,52,53\}.
+\end{align*}
+There are 26 linear equations for the 26 lower coefficients when
+the leading one is fixed. Exact arithmetic verifies nonsingularity
+and the following tests.
+\begin{enumerate}
+\item $F(0)>0$, $G(0)>0$, and $16c^8 F(0)/G(0)<1.00000308$.
+\item All coefficients of $P(z+15)$ and $G(z+270)$ are positive.
+\item For $0\le k<54$ integral, $G(5k)$ is negative only at
+$k=5,9,13,17,21,25$.
+\end{enumerate}
+These tests suffice because $8\pi^2/5>15.791367$. Hence
+$f(x)\le0$ for $|x|\ge2$ by \eqref{F}, while $\widehat f$ is
+nonnegative on the visible frequencies by the last two tests.
+Poisson summation on the period lattice now yields
+\[
+  \rho\,\widehat f(0)
+    \le \rho\sum_{u\in L^*}|a_u|^2\widehat f(u)
+    = \frac1n\sum_{x\in A}\sum_{y\in X} f(x-y)
+    \le f(0).
+\]
+This gives the lemma.
+
+For reproducibility, \code{check.py} solves the linear system by
+integer elimination and expands the transform in monomials.
+The independent \code{cross.py} uses \eqref{rec} and a system of
+size 69, imposing all the physical roots with their multiplicities
+and the 26 frequency roots directly. Both use rational enclosures
+of $\pi$ by alternating series. The first uses
+$\pi/4=4\arctan(1/5)-\arctan(1/239)$, the second
+$\pi/4=\arctan(1/2)+\arctan(1/3)$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+The periodic reduction meets the hypotheses of Lemma~\ref{LP}.
+Therefore $n^2m<2^{24}(1.00000308)^2<2^{24}+160$ by
+\eqref{quant}. Lemma~\ref{arith} gives $n^2m\le2^{24}$, proving
+the sharp bound. Example~\eqref{sample} gives equality.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{short}
+\emph{Recovering a sphere packing from low frequencies}, companion
+draft, \code{repeated/short/short.pdf}.
+\bibitem{dlmf}
+NIST, \emph{Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/10.17}{Section 10.17, large-argument
+expansions of Bessel functions and derivatives}.
+\end{thebibliography}
+\end{document}

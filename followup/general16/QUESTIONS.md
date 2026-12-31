@@ -2,9 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 23:48 UTC, December 30. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 00:24 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
+
+**Full weight through six.** The [larger widths](mean280/taper/cost/longer.md) and [diagonal recovery](mean280/taper/cost/recover.md) appear effective on linear tapers. The [second cap](mean280/taper/cost/trycap/README.md) barely moves the objective. Before pursuing another long certificate, use the density optimization to check how much is possible with a proposed weight. The [four-center obstruction with additional frame bounds](angular/operator/README.md) survives. Is there a quantitative constraint on mixtures of distinct radii which cannot be replaced by reweighting angles? Separately, what can give the order-one improvement needed for sharpness?
 
 **The 6999 approach does handle a taper.** [The three certificates](mean280/taper/total/README.md) span widths 1/8 to 1/5. They now give the [unrestricted density bound](tapered/README.md) 0.022327639050894. The [new triangle profile](tapered/bases.md) has most of the new difficulty on triangles with squared sides near 4, 4, 4.71. The [simultaneous wider cap](mean280/taper/joint.md) charges at angles beyond 45 degrees. Check how much it does for the objective after full reoptimization. Try a joint price for weighted contact and angle counts that is valid at every total weight. The target remains a weighted degree or weighted count over the full range through six, coupled across sites.
 

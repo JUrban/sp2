@@ -1,0 +1,502 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Balanced projections on differences of a packing},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad GENERAL BOUNDS}
+\fancyhead[R]{\small\sffamily\color{ink}THETA SECTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Frob}{\mathrm F}
+\newcommand{\G}{\Gamma}
+\newcommand{\bP}{\mathsf P}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Rk}{\operatorname{rank}}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\Imm}{\operatorname{Im}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Balanced projections on differences\\[4pt]
+  of a packing}\\[8pt]
+  {\large Theta functions, site moments and a Fourier inequality}
+\end{center}
+\begin{abstract}
+Let a periodic packing in $\C^d$ have number density $\delta>a^d$.
+Under period and genericity assumptions sufficient for upper
+bounds, we construct a projection of constant diagonal
+$p=a^d/\delta$ on the sites. At each site its squared entries give
+a probability law representing evaluation of every holomorphic
+polynomial. The averaged law puts mass $p$ at zero, has the
+covariance of a Gaussian and dominates that Gaussian in Fourier
+space. We prove that a class of linear bounds using only these
+averaged conclusions reduces to ordinary linear programming.
+The projection itself satisfies further identities coupling
+different sites.
+\end{abstract}
+
+\section{The projection theorem}
+
+Identify $\C^d$ with $\R^{2d}$ by the standard coordinates, using
+$x\cdot y=\Ree(x^* y)$. Let $\Lambda=L\Z[\ii]^d$ have cubic
+period $L$, and
+\[
+  X=\bigcup_{i=1}^N(x_i+\Lambda),\qquad
+  \delta=N/L^{2d},\quad m=aL^2\in\Z_{>0},\quad
+  D=m^d,\quad p=D/N.
+\]
+We take distinct translates and assume $N\ge D+d$.
+In particular $p=a^d/\delta<1$. Use
+$\widehat\nu(\xi)=\int e^{-2\pi\ii\,\xi\cdot r}\,d\nu(r)$.
+
+\begin{theorem}\label{main}
+For Lebesgue almost every choice of representatives there exists
+an orthogonal projection $B$ on $\ell^2(X)$, invariant under
+simultaneous translation by $\Lambda$, with $B_{xx}=p$ at every
+site. Its entries decay faster than any power of $|x-y|$.
+For any holomorphic polynomial $f$ in the complex coordinates,
+\begin{equation}\label{block}
+       \sum_{y\in X} B_{xy}\, f(y)\, B_{yz}=f(x)B_{xz}
+       \qquad(x,z\in X).
+\end{equation}
+The measures
+\[
+    \nu_x=\frac1p\sum_{y\in X}|B_{xy}|^2\delta_{x-y},
+        \qquad \nu=\frac1N\sum_{i=1}^N \nu_{x_i}
+\]
+are probabilities with mass $p$ at zero. Each satisfies
+$\int f(r)\,d\nu_x(r)=f(0)$. The average satisfies
+\begin{equation}\label{global}
+   \int r r^{\mathsf T}\,d\nu(r)=\frac{I_{2d}}{2\pi a},\qquad
+   \widehat\nu(\xi)\ge e^{-\pi|\xi|^2/a}
+            \quad(\xi\in\R^{2d}),
+\end{equation}
+where $r$ in the first formula is a real column vector.
+\end{theorem}
+Here $\delta_{x-y}$ denotes a unit point mass. In particular
+a packing of minimum separation two gives measures with no mass at
+$0<|r|<2$. The period and genericity conditions are harmless
+for an upper bound at fixed $a$ if there exists a denser packing.
+Indeed, given a number strictly between $a^d$ and the supremal
+number density one can first dilate slightly to leave strict
+separation. Take large cubes with density still above this number,
+add gaps larger than two and repeat. Choose the side of the
+period cell by rounding $aL^2$ upward to an integer. The relative
+loss tends to zero, $N-D$ tends to infinity, and the sites can
+be perturbed within any positive separation slack. High-density
+cubes are available by subdividing large balls and using the
+negligible boundary fraction, by separation.
+
+In dimension sixteen $a=1/\sqrt2$ gives $a^d=1/16$, the
+Barnes--Wall number density. Lower choices of $a$ give further
+necessary conditions. Theorem~\ref{main} does not prove that the
+Barnes--Wall density is maximal.
+
+There are related projection constructions in Gabor analysis
+\cite{luef,dll}. A connection between invariance under multiplication
+by a complex coordinate and a trace identity occurs for
+two-dimensional bands in \cite[formulas (31)--(32)]{lvp}. Our argument below
+is direct and finite-dimensional before taking Fourier series.
+The entries of $B$ will be ordinary translation-invariant
+coefficients on the period lattice. No magnetic phases have to be
+inserted in \eqref{block}.
+
+\section{A family of evaluation matrices}
+
+Set $\G=(L/m)\Z[\ii]^d$. We first give the theta functions used
+here. In one variable and for $0\le r<m$ put
+\[
+  f_r(z)=e^{\pi a z^2/2}
+        \sum_{n\equiv r\bmod m}
+               e^{-\pi n^2/m+2\pi\ii n z/L}.
+\]
+These entire functions are independent by their disjoint Fourier
+supports after removing the common factor. Take products in the $d$
+coordinates and write $f(z)$ for the row of the resulting $D$
+independent entire functions. For every $u\in\G$,
+\begin{equation}\label{quasi}
+    f(z+u)=e^{\pi a(u^* z+|u|^2/2)} f(z) M_u
+\end{equation}
+for a constant unitary $M_u$. In one coordinate, translation by
+$L/m$ contributes the phase $e^{2\pi\ii r/m}$ besides the displayed
+factor. Translation by $\ii L/m$ shifts the index to $r+1\bmod m$
+by replacing $n$ by $n+1$. Composition of these identities only
+introduces additional constant phases.
+
+Define an $N$ by $D$ holomorphic matrix $Y(z)$ with rows
+\begin{equation}\label{rows}
+    Y_i(z)=w_i^{1/2}
+        e^{-\pi a(|x_i|^2/2+x_i^* z)} f(x_i+z)
+\end{equation}
+for positive real weights $w_i$. With
+$\chi_r(z)=e^{2\pi\ii a\Imm(z^* r)}$ one has
+\begin{equation}\label{shift}
+    Y(z+u)=e^{\pi a(u^* z+|u|^2/2)}
+      \operatorname{diag}(\chi_{x_i}(u))\,Y(z)M_u .
+\end{equation}
+
+\begin{lemma}\label{rank}
+For almost every choice of representatives, $Y(z)$ has full
+column rank at every $z$, and at zero all its $D$-row minors
+are nonzero.
+\end{lemma}
+\begin{proof}
+Weights do not affect either property. At zero each specified
+minor is nonzero generically, since the functions are independent
+and hence the evaluation rows span $\C^D$ as the point varies.
+For a simultaneous rank failure there must be $z$ and a projective
+column $[v]\in\mathbb{CP}^{D-1}$ with
+\[
+       f(z+x_i)v=0\qquad (1\le i\le N).
+\]
+Fix a projective chart. At any such tuple each holomorphic
+function of $x_i$ is nonzero as a function. Thus some derivative
+of it, possibly of order zero, vanishes there with a nonzero
+first derivative in some coordinate of $x_i$. This follows by
+taking a nonzero Taylor term of lowest degree. For each fixed
+choice of these derivative tests the $N$ equations have independent
+differentials on the indicated open set, using the separate $x_i$
+variables. Their common solution manifold has complex dimension
+\[
+             Nd+d+D-1-N < Nd .
+\]
+Its projection to the list of representatives is a null set by
+local smooth parametrization. The choices and charts needed form
+a countable family. This covers all failures, including multiple
+zeros.
+\end{proof}
+\section{Balancing and taking Fourier coefficients}
+
+From now on fix representatives as in Lemma~\ref{rank}. Denote by
+$\E_z$ the normalized integral over a cell of $\G$. Put
+\[
+  H(z)=Y(z)^*Y(z),\qquad P(z)=Y(z)H(z)^{-1}Y(z)^* .
+\]
+This is a smooth orthogonal projection of rank $D$.
+The function $\log\det H(z)-\pi a D |z|^2$ is periodic by
+\eqref{shift}. The same formula gives
+\[
+  P_{ij}(z+u)=\chi_{x_i-x_j}(u)P_{ij}(z)\qquad (u\in\G).
+\]
+
+\begin{lemma}\label{balance}
+The weights can be chosen to give $\E_z P_{ii}(z)=p$ for all $i$.
+\end{lemma}
+\begin{proof}
+Set $w_i=e^{t_i}$ and minimize $\E_z\log\det H(z)$ on
+$\sum_i t_i=0$. Its derivatives with respect to the $t_i$ are
+the stated diagonal means. Their sum is $D$, so it suffices to
+show that the minimum is attained.
+
+By Cauchy--Binet the determinant is a sum of
+$b_I(z)\exp(\sum_{i\in I}t_i)$ over the $D$-element subsets $I$,
+where $b_I$ are squared absolute minors at unit weights. The
+$b_I$ are all positive almost everywhere by Lemma~\ref{rank}
+and analyticity. For any $\epsilon>0$ they have a common positive
+lower bound on a subset of relative volume at least $1-\epsilon$
+of our cell. Their sum has a positive minimum on its closure,
+by full rank. Thus the objective is bounded below by
+\[
+   (1-\epsilon)\max_I\sum_{i\in I} t_i+
+     \epsilon\min_I\sum_{i\in I}t_i - C_\epsilon .
+\]
+Since $D<N$, on the unit sphere of our hyperplane the maximum is
+strictly positive. Indeed the subset sums average to zero and
+cannot all coincide there. Compactness and sufficiently small
+$\epsilon$ now give coercivity, as desired.
+\end{proof}
+
+Use these weights. Since the characters $\chi_r$ for $r\in\Lambda$
+give the full character group on the $\G$-torus, write
+\begin{equation}\label{entries}
+    P_{ij}(z)=\sum_{r\in x_i-x_j+\Lambda} b_{ij}(r)\chi_r(z),
+    \qquad
+    B_{xy}=b_{ij}(x-y)
+\end{equation}
+for $x\in x_i+\Lambda$ and $y\in x_j+\Lambda$.
+After removal of the fixed phase $\chi_{x_i-x_j}$ the function
+is smooth and periodic, giving rapid decay. Products of such
+matrices of functions correspond to products of the site matrices,
+by ordinary convolution of the coefficients. Likewise adjoint
+corresponds to adjoint. Hence $B$ is a bounded self-adjoint
+projection, and $B_{xx}=p$ by Lemma~\ref{balance}.
+
+For multi-indices $\alpha$ with $|\alpha|>0$,
+differentiate $P Y=Y$ in the conjugate variables. Since $Y$
+is holomorphic, we get $(\dbar^\alpha P)Y=0$ and hence
+$(\dbar^\alpha P)P=0$. But
+$\dbar^\alpha\chi_r=(\pi a r)^\alpha\chi_r$.
+Thus for all $x,z\in X$,
+\begin{equation}\label{centered}
+    \sum_{y\in X}(x-y)^\alpha B_{xy}B_{yz}=0 .
+\end{equation}
+Together with $B^2=B$ this proves \eqref{block}, including the
+claim about each $\nu_x$ by taking $x=z$.
+
+\section{Second moments}
+
+Let $h\in\C^d$, $\partial_h=\sum h_j\partial_{z_j}$ and
+$\dbar_h=\sum\bar h_j\partial_{\bar z_j}$. Direct differentiation
+gives
+\[
+ \partial_hP=(I-P)(\partial_h Y)H^{-1}Y^*,\qquad
+ \dbar_h\partial_h\log\det H
+  =\tr\big(H^{-1}(\partial_hY)^*(I-P)(\partial_hY)\big)
+  =\|\partial_hP\|_\Frob^2.
+\]
+Indeed $\partial_h H=Y^*\partial_h Y$ and
+$\partial_h H^{-1}=-H^{-1}(\partial_h H)H^{-1}$.
+With $D_h=\partial_h+\dbar_h$ the real derivative, the two terms
+in $D_hP$ are adjoints and occupy opposite blocks relative to $P$.
+Consequently
+\[
+   \E_z\|D_hP(z)\|_\Frob^2=
+    2\E_z \dbar_h\partial_h\log\det H(z)
+    =2\pi aD |h|^2,
+\]
+since the periodic part integrates to zero after differentiation.
+By Parseval in \eqref{entries} the same quantity is
+\[
+       4\pi^2 a^2 D \int (\Imm(h^*r))^2\,d\nu(r).
+\]
+Here $\sum_{i,j,r}|b_{ij}(r)|^2=D$. Varying $h$ gives the real
+covariance in \eqref{global}.
+\section{Fourier comparison by a polarized determinant}
+
+For $v,w\in\C^d$ define
+\[
+  K(v,w)=e^{-\pi a D\,v^*w}\det(Y(v)^*Y(w)).
+\]
+It is antiholomorphic in $v$, holomorphic in $w$, invariant under
+simultaneous translation by $\G$ by \eqref{shift}, and strictly
+positive on the diagonal. Fix $h\in\C^d$.
+
+\begin{lemma}\label{cross}
+One has
+\[
+   \E_z\log |K(z-h/2,z+h/2)| \ \ge\ \E_z\log K(z,z).
+\]
+There is equality for all sufficiently small $h$.
+\end{lemma}
+\begin{proof}
+For $t\in\C$ the function
+$F_z(t)=K(z+\bar t\,\ii h,z+t\,\ii h)$ is entire. The function
+$\frac12\E_z\log(|F_z(t)|^2+\epsilon)$ is subharmonic for
+$\epsilon>0$. It is independent of the real part of $t$ by
+periodicity and translation of $z$. Hence it is convex in the
+imaginary part. Conjugate symmetry makes it even in that variable.
+Compare $t=-\ii/2$ with $t=0$ and let $\epsilon$ decrease to zero
+by monotone convergence after subtracting a constant upper bound.
+This proves the inequality and finiteness of the integral.
+For small $|h|$ there are no zeros throughout the intervening
+strip, by compactness in $z$ and positivity on the diagonal.
+At $\epsilon=0$ the average is then harmonic and constant there.
+\end{proof}
+
+Set $v=z-h/2$, $w=z+h/2$. Let $s_1,\ldots,s_D$ be the singular
+values of
+\[
+     H(v)^{-1/2}Y(v)^* Y(w) H(w)^{-1/2}.
+\]
+They are at most one, and
+\[
+   \sum_j s_j^2=\tr(P(v)P(w)),\qquad
+   \prod_j s_j^2=e^{-\pi aD |h|^2}\,
+                 \frac{|K(v,w)|^2}{K(v,v)K(w,w)} .
+\]
+Thus Lemma~\ref{cross} gives
+\begin{equation}\label{log}
+    \frac1D\E_z\sum_j\log s_j^2\ge-\pi a|h|^2.
+\end{equation}
+By the arithmetic and geometric mean inequality and
+\eqref{entries},
+\[
+  e^{-\pi a|h|^2}\le\frac1D\E_z\tr(P(v)P(w))
+       =\int \chi_r(h)\,d\nu(r)=\widehat\nu(-a\ii h).
+\]
+This completes Theorem~\ref{main}. In particular \eqref{log}
+gives an integrated logarithmic restriction on the relative
+positions of two projected spaces, with equality near the origin.
+\section{What the averaged inequalities can prove}
+
+For a two-separated list, the second moment in \eqref{global} alone
+gives
+\[
+      4(1-p)\le d/(\pi a).
+\]
+Optimizing the resulting upper bound for $\delta$ at
+$a=(d+1)/(4\pi)$ gives ball density at most
+$(d+1)^{d+1}/(4^d d!)$. This is the classical Blichfeldt bound.
+In applying this or the next argument, if the optimal density
+does not exceed $a^d$ in number units, the desired bound already
+holds. Otherwise use the approximation after Theorem~\ref{main}.
+
+It is tempting to improve the bound by linear combinations with
+the Gaussian Fourier comparison. The following proposition
+characterizes the strength of such an approach. Allow a finite
+positive even measure $\sigma$ on frequency space with all moments
+finite and take
+\[
+  f(x)=\int\cos(2\pi y\cdot x)\,d\sigma(y)-b-x^{\mathsf T} C x
+\]
+where $b$ is real and $C$ is a real symmetric matrix.
+Write $d\gamma_a(x)=a^d e^{-\pi a|x|^2}\,dx$.
+Suppose
+\begin{equation}\label{dual}
+      f(x)\le0\ \ (|x|\ge2),\qquad A=\int f\,d\gamma_a>0 .
+\end{equation}
+Necessarily $C$ is positive semidefinite by boundedness of the
+other terms. Thus $f(0)\ge A>0$.
+Then $\int f\,d\nu\ge A$ by \eqref{global}, and
+$\int f\,d\nu\le p f(0)$ by separation. This gives
+\begin{equation}\label{ratio}
+         \delta\le a^d f(0)/A.
+\end{equation}
+
+\begin{prop}\label{lp}
+Each bound \eqref{ratio} comes from an ordinary Schwartz
+linear programming function with the same bound. Conversely
+every upper bound from an even real Schwartz linear programming
+function is a limit of bounds \eqref{ratio}, allowing $a$ to vary.
+\end{prop}
+\begin{proof}
+Take $g(x)=e^{-\pi a|x|^2}f(x)$, a Schwartz function by the
+moment assumption. It has the required sign outside radius two.
+Direct Fourier transformation gives
+\[
+  a^d e^{\pi|\xi|^2/a}\widehat g(\xi)
+   =\int e^{-\pi|y|^2/a}\cosh(2\pi y\cdot\xi/a)\,d\sigma(y)
+    -b-\frac{\tr C}{2\pi a}+\frac{\xi^{\mathsf T}C\xi}{a^2}
+   \ \ge\ A.
+\]
+Equality holds at zero. Thus $g(0)/\widehat g(0)$ gives exactly
+\eqref{ratio} by the Cohn--Elkies bound \cite{ce}.
+Conversely use any such linear programming function as $f$ with
+$d\sigma=\widehat f\,dy$, $b=0$, $C=0$. As $a\downarrow0$,
+$a^{-d}A\to\widehat f(0)>0$ by dominated convergence. This gives
+\eqref{dual} for small $a$ and the desired limit.
+\end{proof}
+\newpage
+\section{Restrictions using all the entries}
+
+Two consequences of \eqref{block} illustrate information beyond
+\eqref{global}. For an ordered triangle set
+$C_{xyz}=B_{xy}B_{yz}B_{zx}$, invariant under cyclic changes,
+and write $\omega(v,w)=\Imm(v^*w)$.
+
+\begin{prop}\label{edges}
+For each $x\ne z$ one has
+\begin{align}
+  \sum_{y\ne x,z} C_{xyz}&=(1-2p)|B_{xz}|^2,\label{e1}\\
+  \sum_{y\ne x,z}\Imm(C_{xyz})\,\omega(z-x,y-x)
+      &=\tfrac12 |x-z|^2 |B_{xz}|^2.\label{e2}
+\end{align}
+In particular each pair with nonzero entry belongs to a triangle
+with all three entries nonzero and with nonzero symplectic area.
+Furthermore, let $f$ be a holomorphic polynomial with $f(x)=0$.
+Put $A_f(x)=\sum_y |B_{yx}|^2|f(y)|^2$. If this is nonzero, then
+for $z\ne x$
+\begin{equation}\label{budget}
+   |B_{zx}|^2\left(\frac1u+\frac{|f(z)|^2}{A_f(x)}\right)
+          \le u,\qquad u=\min(p,1-p).
+\end{equation}
+\end{prop}
+\begin{proof}
+Equation \eqref{e1} follows from $B^2=B$ by removing the
+endpoints. By \eqref{block} and its conjugate with $x,z$
+interchanged,
+\[
+   \sum_y y C_{xyz}=x |B_{xz}|^2,\qquad
+   \sum_y y\overline{C_{xyz}}=z |B_{xz}|^2.
+\]
+Thus $\sum_y(y-x)\Imm C_{xyz}=\ii(z-x)|B_{xz}|^2/2$.
+Pair with $z-x$ using $\omega$ to obtain \eqref{e2}.
+
+Let $F$ be multiplication by $f$ and $Q=I-B$. All vectors used
+below are rapidly decreasing. From $BFB=FB$, the vectors
+$B e_x$ and $F B e_x$ are in the range of $B$ and orthogonal
+by $f(x)=0$. Likewise $Q e_x$ and $F^* Q e_x=-F^* B e_x$
+are in the range of $Q$ and orthogonal, since $BF^* Q=0$.
+Apply Bessel's inequality at $e_z$ in each of the two spaces,
+after normalizing both vectors there. This yields
+\eqref{budget} with $p$ and with $1-p$.
+\end{proof}
+The same proof in \eqref{budget} permits a sum of the second
+terms over a family of polynomials orthogonal for the weights
+$|B_{yx}|^2$, each vanishing at $x$. None of these additional
+tests is used in Proposition~\ref{lp}.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{ce} H. Cohn and N. Elkies, \emph{New upper bounds on
+sphere packings I}, \arx{math/0110009}.
+\bibitem{dll} L. Dabrowski, G. Landi and F. Luef,
+\emph{Sigma-model solitons on noncommutative spaces}, \arx{1501.02331}.
+\bibitem{lvp} P. J. Ledwith, A. Vishwanath and D. E. Parker,
+\emph{Vortexability: A unifying criterion for ideal fractional
+Chern insulators}, \arx{2209.15023}.
+\bibitem{luef} F. Luef, \emph{Projections in noncommutative tori and
+Gabor frames}, \arx{1003.3719}.
+\end{thebibliography}
+\end{document}

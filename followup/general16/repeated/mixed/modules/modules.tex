@@ -1,0 +1,848 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Complementary distance bands at all odd denominators},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ODD DENOMINATORS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Complementary distance bands at all odd denominators}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+In dimension sixteen suppose the squared distances
+have a common odd denominator and the sine of
+$\pi/2$ times each squared distance has one weak
+sign. At minimum distance two we prove the sharp
+upper density bound. One noninteger squared distance
+costs at least $1/16000$ of the target density.
+The main step is to count the odd labels at one binary
+projection in order of the number of linear constraints
+on it. Intersecting their compatible sets first gives
+a gain from the even and odd parts of a Fourier sum.
+A short second and third application on smaller layers
+suffices. No periodicity assumption is needed.
+\end{abstract}
+
+\section{Statement}
+
+Let $P\subset\R^{16}$ have minimum separation at least
+two. Write $\dens(P)$ for upper uniform number density,
+the limsup as $R\to\infty$ of the supremum of
+$\#(P\cap B_R(a))/\vol B_R(a)$ over $a\in\R^{16}$.
+Suppose
+\begin{equation}\label{rule}
+   m|x-y|^2\in\Z,\qquad
+       \sin(\pi |x-y|^2/2)\le0\qquad (x,y\in P)
+\end{equation}
+for some odd positive integer $m$, or suppose the same
+with reversed inequality throughout. The displayed
+sign allows $4$ and the closed bands $[6,8]$, $[10,12]$,
+$[14,16]$, and so on. The opposite sign allows $[4,6]$,
+$[8,10]$, and so on.
+
+\begin{theorem}\label{main}
+One has $\dens(P)\le1/16$, giving the sharp ball
+density bound $\pi^8/(16\cdot8!)$. If
+$16\dens(P)>15999/16000$ then every squared distance
+in $P$ is integral.
+\end{theorem}
+
+Barnes--Wall at minimum distance two attains the
+bound under either sign, since all its squared
+distances are even integers. Theorem~\ref{main}
+extends the prime case of \cite{prime}. No condition
+on the half-squared distances beyond \eqref{rule}
+is needed. The sign assumption and the restriction
+to odd common denominators of the squared distances
+remain substantive. We do not obtain the unrestricted
+packing theorem.
+
+\paragraph{Strategy.}
+Use mass in units of 256 times number density.
+Take limits on expanding balls realizing $\dens(P)$,
+passing to subsequences for all the finitely many
+classes to be used. Assume
+\[
+           P_0=256\dens(P)>T=15.999
+\]
+and suppose some squared distance is nonintegral.
+We will obtain a contradiction. This is sufficient
+since the integer theorem \cite[Theorem 1]{integer}
+gives the sharp bound when all squared distances are integral.
+The argument controls every site, including those
+in classes of zero limiting mass.
+
+The phase estimates of \cite{rectangles} yield a large
+part with integer squared distances. Complete it to
+a maximal integral part. Each exterior point then
+has a layer in which its squared distances to this part
+are integral, possibly empty. We will force large mass
+on a \emph{common} such layer for many exterior labels,
+then repeat there. We give details of the reduction,
+including the changes needed at composite orders.
+
+\section{An integral row}
+
+Translate a site to zero. The group $M=\Z(P-P)$
+is a lattice of full rank. Indeed positive density
+gives full affine span. Polarization gives
+$2m\,v\cdot w\in\Z$ on $M$, hence discreteness by
+testing against a basis, and $m|v|^2\in\Z$ on $M$.
+Use
+\[
+  N_0=M\cap\tfrac12M^*,\qquad G=M/N_0,\qquad
+  q(v)=4^{-1}|v|^2\bmod 1 .
+\]
+Here $4^{-1}$ means division by four in the odd-order
+subgroup of $\Q/\Z$. The exponent of $G$ divides
+$m$, and $q$ is well defined since $N_0$ pairs
+half-integrally with $M$ and has integral squared
+norms by oddness of $m$. Its polar product
+$\beta(v,w)=4^{-1}(2v\cdot w\bmod1)$ is nonsingular.
+Call elements of $G$ odd labels. Two labels are
+compatible if their difference has zero form, which
+means that their squared distances are integral.
+
+A pairwise compatible set of labels lies in a coset of
+a totally singular subgroup by translating, polarizing
+and taking the span. All maximal such subgroups have
+the same size. Indeed if $S$ is maximal and $S'$ is
+totally singular, $S'\cap S^\perp=S'\cap S$. The
+image of $S'$ in the character group of $S$ annihilates
+$S'\cap S$, giving $|S'|\le|S|$.
+
+Choose a heaviest coset of a maximal totally singular
+subgroup and translate an actual site there to zero.
+Write $S$ for the resulting subgroup, $N$ for its
+preimage in $M$, and put
+\[
+       s=|S|,\quad h=|S^\perp/S|,\quad |G|=hs^2,\quad
+      X=P\cap N,\quad Y=P\setminus X .
+\]
+The quotient of order $h$ is anisotropic. Its primary
+parts are elementary, since a suitable nonzero multiple
+of any element of order $p^2$ would have zero form.
+Each has dimension at most two because a quadratic
+form over $\F_p$ of dimension three has a nonzero
+zero. For example, two nonzero scalar multiples of
+the squares including zero add to the entire field by
+their cardinalities. Thus $h$ is cubefree.
+
+Call $S$ the row. For $I\subseteq S$ write $F_I$ for
+the mass on its labels, $F=F_S$ and $D=P_0-F$.
+For each actual exterior label $y$ put
+\[
+         H_y=\{i\in S:q(y)=\beta(y,i)\}.
+\]
+It is the compatible set on the row, empty or a coset
+of the kernel of a character. A nonempty one is proper
+by maximality of $S$. Use the term layer for a nonempty
+intersection of any number of these sets, including
+$S$ itself. Its index is the index of its direction
+subgroup in $S$. For a layer $K$ write $D_K$ for the
+mass of all exterior labels with $H_y\supseteq K$.
+
+Write $J=[M^*:(M\cap 2M^*)/2]$, let $u$ be its odd
+part and put $(\cov N)^2=4^z n$ with $4\nmid n$,
+$z\in\Z$. By \cite[Theorem 1]{rectangles} and
+\cite[Corollary 2]{large} we have
+\begin{equation}\label{initial}
+  n=hu\ \text{or}\ 2hu,\qquad
+         11.5<T-4.494/\sqrt u<F<15.9 .
+\end{equation}
+Indeed, for $l=2$ the odd quotient in the phase
+estimate is $G$, since $N_0/(M\cap2M^*)$ has exponent
+dividing four. Thus $(\cov N)^2$ is $256^2hJ$ divided
+by a power of two. There is a pairwise compatible set
+of mass at least $P_0-(\sqrt2+16/(3\sqrt3))/\sqrt J$.
+Complete to a maximal coset and use the choice of
+the row. The upper bound follows because an integral
+subset of mass at least $15.9$ makes every squared
+distance on $P$ integral.
+\section{Binary projections and nested sets}
+
+As in \cite[Section 3]{prime}, take a maximal
+enlargement $B$ of $N$ of two-power index having
+integral squared lengths. Use
+\[
+  W=(B/2B)/\operatorname{rad}[\, ,\,],\qquad
+  [x,y]=2x\cdot y\bmod2,\qquad
+   A=\begin{cases}1&n=1,\\2/\sqrt n&n>1.\end{cases}
+\]
+The bound on available mass per class in $W$ on $B$
+is $A$. We recall why. Put $b=16-\dim W$ and
+$\det(\sqrt2B)=2^e hu$, where determinant means
+squared covolume. We have $e\ge b$ by reduction
+modulo two. On the radical, $|v|^2\bmod4$ is well
+defined with no nonzero zero, since otherwise $v/2$
+could be adjoined. On its even-valued part of
+codimension at most one, $|v|^2/2\bmod2$ is thus
+anisotropic. This gives $b\le3$, hence $b=0$ or $2$
+by the alternating rank. The mass per class is
+$2^{b-e/2}/\sqrt{hu}$, at most $A$ for $n>1$ since
+$e$ is odd for $n=2hu$. For $n=1$ take $B=U/\sqrt2$
+with $U$ even unimodular by \cite[Lemma 5]{outside}
+on $\sqrt2N$, so $b=e=0$.
+
+Use the binary projection of $mx$ in $W$ on all
+sites $x$, since $mM\subseteq N$. It agrees on $X$
+with projection of $x$. A full projection retains
+$mx\bmod2B$ before quotienting by the radical.
+On each binary projection each odd label has
+available mass at most $A/s$, or $A/(2^bs)$ on
+a full projection. Indeed $M\cap B=N$ by coprimality
+of indices, $N\cap mB=mN\subseteq N_0$ and $N+mB=B$.
+Thus the odd label requires membership in a fixed
+translate of $N_0+mB$, of index $s$ in $B$.
+This restriction is independent of the binary
+projection by counting modulo $2mB$.
+
+\begin{lemma}\label{dim}
+Let $I$ be a set of row labels and let $Y'$ be
+exterior sites incompatible with all of $I$. If both
+parts are nonempty with binary affine dimensions $a,d$
+respectively, then
+\[
+                 F_I\le \frac{A|I|}{2s}(1+2^{a-d}) .
+\]
+On each full projection each odd label in $Y'$ has
+mass at most $A2^{-a}/(2^b s)$.
+\end{lemma}
+\begin{proof}
+Compare $x,x+2mv$ in a single class modulo $2mB$
+on the row to an opposing point $y$. Their squared
+distances to $y$ differ by
+$4v\cdot(mx-my)+4m^2|v|^2$, even integral and hence
+divisible by four since both are nonintegral with the
+same sine sign. Thus $[v,mx-my]=0$.
+These equations on $v$ have rank $d+1$ except
+when $mx$ projects into the affine span of the
+opposing projections, when they have rank $d$.
+Thus at most $2^d$ of the at most $2^a$ projections
+have fraction bound $2^{-d}$, the others having
+$2^{-d-1}$, by counting modulo $4mB$. This gives the
+first estimate. In reverse there are at least $a$
+equations on shifts within one class, which fixes the
+odd label since $M\cap mB\subseteq N_0$.
+\end{proof}
+
+For a row label $i$ let $a_i$ be its binary affine
+dimension, using zero if absent. For an exterior
+label $y$ put
+\[
+                     \alpha_y=\max_{i\notin H_y} a_i .
+\]
+In each full projection we now count exterior labels
+in increasing order of $\alpha_y$.
+
+\begin{lemma}[Nested projection estimate]\label{nest}
+Take any part of the exterior of mass $D'>0$ and
+any nonempty $I\subseteq S$. There is a nonempty
+set $E$ of its odd labels on a single full projection
+such that for $K=\bigcap_{y\in E}H_y$, possibly empty,
+\begin{equation}\label{mainineq}
+ D'\left(F_{I\setminus K}
+       -\frac{A|I\setminus K|}{2s}\right)
+              \le \frac{A^2}2\frac{|I|}s\frac{|E|}s .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $z$ run over full projections and let $E_{zj}$
+consist of the labels present there in the chosen
+part with $\alpha_y\le j$. Write $K_{zj}$ for the
+intersection in the lemma, using $S$ for the empty
+family. With weights $w_j=2^{-j-1}$ for $j\ge0$,
+Lemma~\ref{dim} gives
+\[
+   D'\le\frac A{2^b}\sum_{z,j} w_j |E_{zj}|/s
+\]
+since $\sum_{j\ge\alpha}w_j=2^{-\alpha}$.
+For fixed $i$ let $d_i$ be the binary affine
+dimension of the chosen exterior sites incompatible
+with $i$, using $-\infty$ when empty. Then
+\[
+  \sum_{z,j\,:\,i\notin K_{zj}}w_j\le2^{b+d_i-a_i}.
+\]
+Indeed only $2^{b+d_i}$ full projections can enter
+and only for $j\ge a_i$. Multiply by
+$(F_{\{i\}}-A/(2s))_+$. By Lemma~\ref{dim} this
+costs at most $2^b A/(2s)$, also true in the empty
+cases. Sum on $i\in I$ to get
+\[
+ \sum_{z,j}w_j\left(F_{I\setminus K_{zj}}
+            -A|I\setminus K_{zj}|/(2s)\right)
+             \le 2^b A|I|/(2s).
+\]
+If \eqref{mainineq} failed for each nonempty $E_{zj}$,
+the two estimates would contradict each other.
+\end{proof}
+\section{How many labels can use that projection?}
+
+Use $e(t)=\exp(2\pi i t)$. For any two labels $x,y$
+present on one full projection the values
+$\Im e(q(x-y))$ have the prescribed weak sign.
+Indeed the corresponding actual points $x',y'$ have
+$m^2|x'-y'|^2$ divisible by four. Thus
+$|x'-y'|^2/4$ has odd denominator and reduces to
+$q(x-y)$.
+
+\begin{lemma}\label{fourier}
+Let $E$ lie in a nonsingular finite quadratic group
+of odd order $g^2$, with $\Im e(q(x-y))$ of one weak
+sign for $x,y\in E$. Then $|E|\le 3g$. If also $q=0$
+on $E$ then
+\[
+  |E|\le (1+\sqrt3)g/2 < (7/5)g .
+\]
+\end{lemma}
+\begin{proof}
+For each unit $j$ the matrix $e(jq(x-y))$ has norm
+$g$, being a character table up to diagonal unitary
+factors. Thus $1\le\cos(2t)+2|\sin t|$ summed on
+the pairs gives $|E|^2\le 3g|E|$ by the sign rule.
+
+On singular labels we have $q(x-y)=-\beta(x,y)$.
+Use
+\[
+      1\le(5\cos(2t)+\cos(4t))/6+\sqrt3\,|\sin t|,
+\]
+obtained by maximizing $3x-4x^3/3$ on $[0,1]$.
+For the new bilinear arguments the cosine matrices
+only see the even part of the indicator of $E$ under
+negation, the sine matrix only the odd part. All have
+norm at most $g$ by the character table, since two and
+four are units. With $N=|E|$ and $r=|E\cap(-E)|$
+the squared norms of those parts are $(N+r)/2$
+and $(N-r)/2$. Therefore
+\[
+            N^2\le g(N+r)/2+\sqrt3\,g(N-r)/2 ,
+\]
+as needed.
+\end{proof}
+
+If $K$ in Lemma~\ref{nest} is empty, use
+$|E|/s\le3\sqrt h$. Otherwise translate by an odd
+label of $K$ so $K$ is a subgroup. The translated
+$E$ now has zero form and lies in $K^\perp$ by
+compatibility with the whole of $K$. Write
+\[
+   k=[S:K],\qquad V=K^\perp/K,\qquad L_0=S/K,
+             \qquad h_k=\prod_{p\mid k}p^{\nu_p(h)}
+\]
+where the product uses primes. Then $|V|=k^2h$
+and $L_0$ is maximal totally singular of size $k$.
+The reduced labels are outside $L_0$ and each has
+at most $s/k$ lifts. Their pairings on $L_0$ generate
+its character group since their common kernel is zero.
+For a prime not dividing $k$ the corresponding
+primary part of $V$ is anisotropic by maximality,
+so every reduced label has zero projection there.
+This uses orthogonality of primary parts and coprimality
+of the orders of the values. Applying Lemma~\ref{fourier}
+on the remaining group of order $k^2h_k$ gives
+\begin{equation}\label{count}
+        |E|/s\le (7/5)\sqrt{h_k}\le (7/5)\sqrt h .
+\end{equation}
+At $k=15,h_k=1$ we may improve this to $19/15$.
+Adjoin zero to the reduced labels, preserving the
+hypotheses of the lemma. This gives fewer than 21
+elements including zero.
+
+\paragraph{Prime index.}
+Let $k=p$ be prime, $R=1-1/p$. In this case $K=H_y$
+for every $y\in E$ because it has prime index.
+In the $p$-primary part of $V$ a reduced label pairs
+nontrivially with $L_0$. Multiplying it by $p$ gives
+a singular element orthogonal to $L_0$, hence in
+$L_0$ and then zero by pairing with the original
+label. It thus splits off a hyperbolic plane with
+$L_0$. The orthogonal remainder is anisotropic of
+order $h_p$. In coordinates with form $ab+q_0(z)$
+over $\F_p$, $L_0$ the first axis, the singular labels
+outside it lie on $h_p$ lines, by taking $b=1$ and
+choosing $z$ freely. This gives
+\begin{equation}\label{primecount}
+                       |E|/s\le Rh_p .
+\end{equation}
+All labels counted in $D_K$ have $H_y=K$ and
+use at most $Rh_ps$ labels by the same argument.
+Each line gives along with $K$ a compatible set,
+so $D_K\le h_p(F-F_K)$ by maximality of the row.
+Lemma~\ref{dim} against $S\setminus K$ also gives
+\begin{equation}\label{primecost}
+ \begin{split}
+   D_K&\le AR h_p,\\
+   F-F_K> AR(1+2^{j-1})/2\quad &\Longrightarrow\quad
+     D_K\le AR h_p\,2^{-j} \qquad (j\ge1).
+ \end{split}
+\end{equation}
+Indeed in the second line the binary dimension
+difference is at least $j$. Sum the per-projection
+estimate over the labels and projections used. For the
+first line use $j=1$ or $D_K\le h_p(F-F_K)$.
+
+\paragraph{Index nine with $h_9=1$.}
+We show
+\begin{equation}\label{nine}
+               |E|/s\le1,\qquad D_K\le(8/3)A .
+\end{equation}
+Discard the anisotropic parts at the other primes.
+If $L_0$ is cyclic of order nine then one reduced
+label has primitive pairing with it. As at prime
+index, this label has order nine. Together they
+give a hyperbolic plane over $\Z/9$, with form
+$ab/9$ and $L_0$ the first axis.
+Of the singular labels outside $L_0$, six have
+$b$ a unit and $a=0$. Another six have $b=3,6$
+and $a=0,3,6$. If any of the latter labels with
+$a\ne0$ occurs in the reduced $E$, at most three
+of the first six can occur since opposite choices
+give opposite nonzero sine. Otherwise at most eight
+labels occur. This proves the first bound.
+For the mass, the primitive labels all form one
+compatible set with $K$, using at most $2s/3$ labels
+outside $K$ with $H_y=K$. As in \eqref{primecost}
+they give at most $8A/9$, using maximality if
+$F-F_K\le8A/9$ and Lemma~\ref{dim} otherwise.
+The remaining group uses the unique layer of
+index three through $K$, giving at most $2A/3$.
+
+If $L_0$ is ternary of dimension two the four layers
+of index three through $K$ give the mass bound.
+For the label count, $3q$ descends to a form on
+$V/L_0$ after the indicated discard. Indeed
+$3\beta(v,l)=0$ for $l\in L_0$, $3v\in L_0$ and
+$9q(v)=0$. This is a ternary form on two variables
+with a spanning set of singular vectors. If zero,
+$V$ has exponent three by nonsingularity of $\beta$,
+so is a split ternary four-space. Use
+\cite[Theorem 1]{ratios} with missing ratio $-1$,
+giving at most nine labels. Otherwise the two
+independent singular vectors give a hyperbolic
+plane for $3q$. The projected labels are on the
+two axes outside zero, with both axes used. Each
+nonzero projected label has three singular lifts,
+by the nonzero character on $L_0$. A lift and its
+negative cannot both occur, since pairing with any
+label from the opposite axis gives opposite nonzero
+sines by the nonzero polar product for $3q$.
+There are thus at most six labels.
+\section{Applying the estimate twice}
+
+If $\dens(P)$ violates our claimed gap, apply
+Lemma~\ref{nest} to $Y$ and $I=S$ and fix the resulting
+layer $K$ or empty set. With $R=1-|K|/s$ and any bound
+$c\ge|E|/s$ this requires
+\begin{equation}\label{test}
+           (T-F)(F-F_K-AR/2)\le A^2c/2 .
+\end{equation}
+This holds also when the second factor is nonpositive.
+We use it with caps on $F_K$ and both endpoints of
+an interval for $F$, by concavity. We can also read it as
+\begin{equation}\label{heavy}
+              F-F_K\le AR/2+A^2c/(2(T-F)).
+\end{equation}
+
+Suppose $K$ is nonempty of index $k$. The exterior
+mass remaining after removing all groups compatible
+with $K$ is $D-D_K$. When positive use Lemma~\ref{nest}
+on that remainder with $I=K$. The new compatible
+intersection on $K$ is empty or a proper layer in $K$.
+Thus if $Z'$ is a cap on all proper layer masses in
+$K$ and $G_1=F_K-A/(2k)>Z'$, we have
+\begin{equation}\label{second}
+       D-D_K\le\frac{A^2\sqrt h}{2k}
+             \max\left(\frac3{G_1},\frac{7/5}{G_1-Z'}\right).
+\end{equation}
+In the nonempty intersection case \eqref{count}
+applies since the new common compatible set on the
+full row is then nonempty too. In either case
+we may also simply use the numerator three with
+the smaller denominator.
+
+\section{The unimodular grids}
+
+Let $n=1$. Then $A=h=u=1$ and $B=U/\sqrt2$.
+We record bounds for the mass on a layer of index $k$
+in the row. Each extends to a layer of that index in $B$
+by $N+mB=B$ and $N\cap mB\subseteq N_0$.
+
+\paragraph{Available layer mass.}
+Use the binary selection on all of $X$ in $B$
+as in \cite[Section 6]{prime}. Adjacency of two
+binary labels means odd squared distance. Accept each
+occupied label with no earlier accepted neighbor,
+in order of increasing dimension of the span of
+differences to adjacent labels. The accepted labels
+lie in an affine totally singular eight-space of $B/2B$
+for the form $|x|^2\bmod2$, lifting to a translate
+of an even unimodular lattice $L$ between $2B$ and $B$.
+The layer restricts to index $k$ there since $k$ is odd.
+
+On any layer the total rejected mass is at most
+$19/(4k)$. To recall why, within each binary label,
+a step $2v$ between two occupied sites must be
+orthogonal in the binary pairing to the differences
+to all adjacent labels, by comparing the odd squared
+distances modulo four. In this statement the tested
+vector in the pairing is $v\bmod2B$. The same
+fraction bound holds restricted to a layer because
+its direction lattice maps onto $B/2B$, and the
+witnesses need not be in the layer.
+Thus the estimate by first accepted neighbor of
+\cite[Section 2]{outside} applies with each available
+mass divided by $k$, giving $(3/4+8/2)/k$.
+An occupied fraction bound $1/b_0$ on the layer in
+$L$ therefore gives
+\begin{equation}\label{grid}
+                    F_K\le (256/b_0+19/4)/k .
+\end{equation}
+
+In particular we can always use $260.75/k$.
+For $F\ge15.6$ we may improve this to $196.75/k$.
+Indeed some squared distance in $X$ must be odd
+by \cite[Theorem 1]{anchor}, since otherwise all
+squared distances throughout $P$ would be integral.
+Thus an actual label is outside the chosen affine
+eight-space. Its adjacency function takes value
+one on half the space by nonsingularity and maximal
+isotropy. These 128 labels have occupied fraction
+at most $1/2$ even inside the layer as just shown,
+giving $192$ in place of $256$.
+
+\paragraph{Small indices.}
+For cyclic layers use the grid counts of
+\cite[Lemma 2 and its proof]{planes}. They give
+\[
+  \begin{array}{c|c}
+       k&\text{mass cap}\\\hline
+       5&11.2\\
+       \text{prime at least seven}&10.1\\
+       9&(256/3+19/4)/9\\
+       15,21&(128+19/4)/k
+  \end{array}
+\]
+by cliques with root differences in $L$.
+At three we can use
+\begin{equation}\label{three}
+                       (256\cdot10/82+19/4)/3 .
+\end{equation}
+Translate a lift of a layer label to zero and take a
+corresponding exterior point $y$ with integral
+$|y|^2$. The character on $S$ has order three,
+so $3y$ has label in $S^\perp$, singular and thus
+in $S$. Consequently $6y\in2B\subseteq L$ gives
+a nonzero isotropic ternary normal on $L/3L$.
+Indeed on $N$ the compatibility equation after the
+translation is $6y\cdot x=0\bmod3$, and the ranks
+of these characters persist on $L$ because $N,L$
+have two-power indices in $B$.
+By \cite[Lemma 4]{thirds} the normal detects
+$162,270$ or $324$ of the 480 roots. For 324 the
+proof there already gives occupied fraction
+at most $10/82$ from an $E_6$ component or a
+clique of size at least nine. For 162 use the
+bound $1/\lceil1+318/32\rceil$ from the proof of
+\cite[Lemma 2]{integer}. For 270 in $D_{16}^+$
+the normal has six or fifteen nonzero coordinates,
+giving a clique of size at least ten from signed
+unit vectors of equal residue. In $E_8\oplus E_8$
+a factor has 126 undetected roots, giving the bound
+$1/\lceil1+126/16\rceil$ by the same root argument
+in rank eight.
+
+For index nine with ternary quotient the characters
+cutting out the layer include two independent
+isotropic normals by the argument at three, since
+each nonzero defining character has order three.
+The other two projective directions detect at most
+336 roots each by the table of \cite{thirds}, also
+for nonisotropic normals. This leaves at least
+$480-(2\cdot324+2\cdot336)/3>32$ roots on the common
+kernel since each root outside it is detected three
+times. Thus $b_0=3$ in \eqref{grid}, as for cyclic
+index nine.
+
+\paragraph{Elimination.}
+For empty $K$ use $F_K=0$, $c=3$ in \eqref{test}.
+For $k\ge25$ use $c=7/5$ and the caps $260.75/25$
+below $15.6$ and $196.75/25$ above it.
+For prime $k$ use $c=R$, with $R\le1$ at $k\ge7$.
+For $k=9,15,21$ take respectively $c=1,19/15,7/5$.
+With the preceding caps both endpoints of the allowed
+interval violate \eqref{test} in every case, using
+$13\le F\le15.9$ at $k=3,5$ and $11.5\le F\le15.9$
+otherwise, split at $15.6$ as indicated.
+
+If $k=3,5$ and $F<13$ then \eqref{heavy} gives
+$F_K>10.96$. Every proper layer in $K$ has index at
+least nine on the row, hence mass at most $10.43$
+by the same caps. Thus \eqref{primecost} and
+\eqref{second} give
+\[
+       D\le R+\frac{3/(2k)}{10.96-10.43-1/(2k)}
+                        <2.999<T-F ,
+\]
+again impossible.
+\section{The other determinants}
+
+Suppose now that $n>1$. Let $B_*(m')$ be the
+saturated determinant cap of \cite[Section 5]{prime},
+with the improvement at twelve below. Here $m'>1$
+and $4\nmid m'$. We have
+\begin{equation}\label{dets}
+   F\le B_*(n),\qquad F_K\le B_*(nk^2),\qquad
+                   B_*(m')\le260.75/\sqrt{m'}.
+\end{equation}
+Indeed a layer of index $k$ lifts to a coset of a
+sublattice of index $k$ in $N$. The product modulo two
+can be computed after taking the odd-index saturation
+of the lattice generated by actual differences inside
+this sublattice, since they still span modulo two.
+This accounts for the use of the ambient determinant
+\cite[Section 3]{planes}.
+
+\paragraph{Exact prescription.}
+We recall the cap to specify the arithmetic.
+For $a=1,2,4,8,16$ with $a^2m'$ zero or one modulo
+four, and $0\le t\le8$, set
+\[
+  U_j=\frac{256}{2^j a}\min\left((3/4)^{t-j},
+        \frac{1}{\lceil16/(2^ja\sqrt{m'})\rceil+e_j}\right)
+                    \quad (j=0,1,2).
+\]
+Use zero if $j>t$, and $e_j=0$ except for $j=0$
+and $a^2m'=8,12,17,65$ or $29\le a^2m'\le40$,
+when $e_j=1$. At $a=1,t=0$ use just $U_0$.
+Otherwise take $x\le y$ from $\{1/2,1,2,4\}$ and use
+\[
+  \frac{3+\mathbf1_{a>1}}{8x}+\frac{t}{4y}
+   +\min\left\{U_0,\ \max(4x,U_1+2x),\
+                      \max(4y,U_2+2x+2y)\right\},
+\]
+omitting the second term inside the minimum at $x=4$
+and the third at $y=4$. Take the maximum of these
+results and $51/4$ and divide by $\sqrt{m'}$.
+Only for the whole row with $h=n=9$ omit $a=1$.
+Indeed in that case $S^\perp/S$ is anisotropic of
+order nine, which cannot occur as the discriminant
+of the even accepted lattice of determinant nine
+by the Gauss sum in \cite[Section 5]{prime}.
+The injection there applies unchanged, by multiplying
+the preimage of $S^\perp$ by a sufficiently large
+power of two, since it pairs half-integrally with $N$.
+This exclusion uses $n=9$ as well as $h=9$.
+
+\begin{lemma}\label{twelve}
+At determinant twelve a two-separated subset of an
+even integral lattice of rank sixteen occupies a
+fraction at most $1/6$.
+\end{lemma}
+\begin{proof}
+The lattice has at least 116 roots since their
+number $r$ satisfies
+$(1+r/32)\sqrt{12}>\sqrt{255}$ by
+\cite[Lemma 2]{integer}. In the same proof, a
+component $A_i$ gives fraction at most $1/(i+1)$,
+$D_i$ at most $1/i$, and the exceptional types
+at most $1/7$. Thus to exceed $1/6$ only
+$A_1,\ldots,A_4,D_4,D_5$ may occur. These have
+respectively $2,6,12,20,24,40$ roots, forcing
+three $D_5$ factors. Indeed with at most two we
+have at most $80+6\cdot6=116$ roots, and equality
+would require the last six dimensions entirely
+partitioned into $D_4$ components. Another $A_1$
+would give a full rank root sublattice of determinant
+128, impossible by divisibility.
+
+The remaining $D_5^3$ is primitive. In each factor
+the discriminant group is cyclic of order four with
+two odd classes of norm $5/4$ modulo two and a
+class of norm one, directly from the even-sum
+coordinate description. The only possible nonzero
+isotropic classes have two entries of order two.
+Each would add a root by using two coordinate units.
+Hence the quotient by $D_5^3$ is free of rank one.
+A generator projects to its span with squared length
+in quarters since the projection lies in the dual.
+Its perpendicular component has squared length
+$12/64$ by the determinant, contradicting integral
+squared length.
+\end{proof}
+
+This proves the extra ceiling step in $U_0$ at twelve,
+since the accepted lattice there is even of determinant
+$a^2m'$.
+
+\section{Finite comparison and the last two cases}
+
+We give the elimination with rational checks in
+\href{bands.py}{\texttt{bands.py}}. The cutoff
+$n\le562$ follows already from \eqref{initial}
+and \eqref{dets}. Loop over $2\le n\le562$ with
+$4\nmid n$ and cubefree $h$ dividing the odd part,
+with $u$ the quotient. Use the interval
+\[
+   T-4.494/\sqrt u\ \le F\le\ \min(15.9,B_*(n)).
+\]
+There are 182 nonempty intervals. For each,
+\eqref{test} excludes empty $K$ with $c=3\sqrt h$.
+It excludes all $k\ge25$ at once by
+$F_K\le260.75/(25\sqrt n)$, $R\le1$ and
+$c=(7/5)\sqrt h$. At odd $3\le k<25$ use
+$B_*(nk^2)$ and $R=1-1/k$, retaining the latter
+choice of $c$. The 2002 tests leave the following
+18 triples, grouping the values of $h$ by $n,k$.
+\[
+ \begin{array}{c|l|l}
+ n & h\text{ at } k=3 & (k,h)\text{ at larger }k\\\hline
+ 2&1&(7,1)\\
+ 3&3&(5,3)\\
+ 5&5&(5,5),(9,5)\\
+ 9&1,3&\\
+ 11&11&\\
+ 13&13&(5,13)\\
+ 17&& (5,17)\\
+ 29,41,45,49,53& n&
+ \end{array}
+\]
+
+Reserve the cases $n=h=5$, $k=3,9$. In every
+remaining case $k$ is prime. Put
+$c=\min((7/5)\sqrt{h_k},Rh_k)$ from \eqref{count}
+and \eqref{primecount}. For an interval $[x,y]$
+for $F$ use
+\[
+   d=T-y,\quad g=AR/2+A^2c/(2d),\qquad
+      F-F_K\le g,\quad F_K\ge x-g
+\]
+by \eqref{heavy}. Discard if $x-g>B_*(nk^2)$.
+Bound $D_K$ by $h_k\min(g,AR)$ and \eqref{primecost}
+using $F-F_K\ge x-B_*(nk^2)$. For $Z'$ use the
+maximum of $B_*(nk^2q^2)$ over odd $3\le q<25$
+and $260.75/(25k\sqrt n)$ for the rest.
+If $x-g>Z'+A/(2k)$ add the bound from
+\eqref{second} using $F_K\ge x-g$.
+Discard if this sum is less than $d$. Bisect any
+surviving interval and repeat. All sixteen cases are
+eliminated in 40 intervals including parents.
+
+\paragraph{The exceptional pair.}
+Here $n=h=5$, $A=2/\sqrt5<0.895$, $h_k=1$.
+Use $c=2/3$ at $k=3$ and $c=1$ at $k=9$ by
+\eqref{primecount} and \eqref{nine}. At the endpoints
+of $[13.45,B_*(5)]$, \eqref{test} fails. Thus
+\[
+           F<13.45,\quad D>2.549,\quad F_K>10.94
+\]
+where the last estimate uses \eqref{heavy}.
+
+If $k=3$ then $D-D_K>1.95$ by \eqref{primecost}.
+Use Lemma~\ref{nest} again on the remaining groups
+with $I=K$. We obtain a proper intersection of mass
+at least
+\[
+               10.94-A/6-3A/(3\cdot1.95)>10.3 ,
+\]
+using $A^2\sqrt h/2=A$. The intersection must have
+index nine on the row since $260.75/(15\sqrt5)<10.3$.
+Thus in either case we have a layer $K'$ of index
+nine and mass above $10.3$. Every proper layer
+inside it has index at least 27. Combining \eqref{nine}
+and \eqref{second} gives
+\[
+       D\le(8/3)A+
+       \frac{3A/9}{10.3-260.75/(27\sqrt5)-A/18}<2.549 .
+\]
+This final contradiction proves Theorem~\ref{main}.
+
+\paragraph{Reproduction.}
+The main script rounds $1/\sqrt a$ up by
+$10^8/\lfloor10^8\sqrt a\rfloor$ and computes
+$\lceil16/\sqrt d\rceil$ by $1+\lfloor\sqrt{255/d}\rfloor$
+for positive integer $d$. It includes the arithmetic
+of the grid and determinant-twelve arguments.
+A second script \href{fixed.py}{\texttt{fixed.py}}
+checks the non-grid comparisons in another parameter
+order, with radical bounds rounded up to six places,
+a cutoff at 61 instead of 25, and 6324 fixed intervals
+of width $1/100$ plus separate tests at five.
+The small group examples in
+\href{singular.py}{\texttt{singular.py}} provide
+additional tests independent of the proof.
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{anchor}\href{../../anchor/anchor.pdf}{A large even subset controls every real point}.
+\bibitem{integer}\href{../../odd/integer/integer.pdf}{A sharp bound for integral squared distances with one odd residue}.
+\bibitem{large}\href{../../anchor/large.pdf}{Stability for integral squared distances in dimension sixteen}.
+\bibitem{outside}\href{../../odd/layers/outside.pdf}{Counting sites outside an even lattice in dimension sixteen}.
+\bibitem{planes}\href{../planes/planes.pdf}{The complementary distance bands on all odd split planes}.
+\bibitem{prime}\href{../field/prime.pdf}{The complementary distance bands at every odd prime denominator}.
+\bibitem{ratios}\href{../field/ratios.pdf}{A sharp threshold for ratios of quadratic distances}.
+\bibitem{rectangles}\href{../rectangles.pdf}{Separating odd and dyadic distance residues in dimension sixteen}.
+\bibitem{thirds}\href{../../three/thirds.pdf}{Ternary phases and three vacancy layers in dimension sixteen}.
+\end{thebibliography}
+\end{document}

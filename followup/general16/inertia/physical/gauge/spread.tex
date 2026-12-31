@@ -1,0 +1,419 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A spectral concentration bound for unit ball packings},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SPECTRAL CONCENTRATION}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\spc}{\operatorname{sp}}
+
+\begin{document}
+\begin{center}
+ {\Large\bfseries\color{ink} A spectral concentration bound\\[4pt]
+ for unit ball packings}\\[7pt]
+ {\small\color{leaf} Sphere packing in dimension sixteen}
+\end{center}
+\begin{abstract}
+A fourth moment estimate restricts the amount of diffraction
+in a thin annulus. We give a quadratic price for broadening,
+so that only three moments of the restriction are needed.
+The estimate excludes a family of changes in the spectra
+of explicit positive Fourier pairs. The proof uses the
+quadratic packing gauge for a simultaneous estimate in
+several spherical harmonic degrees.
+\end{abstract}
+
+\section{Statement}
+
+Normalize as in \cite{levels}. Let $\Gamma$ be the averaged
+offset measure of a periodic packing at separation two in
+$\R^{16}$, including the origin of mass one. Write $\rho>0$
+for its number density. Take the image of $\widehat\Gamma$ under
+$\xi\mapsto s=|\xi|^2$ and subtract $\rho\delta_0$ to obtain
+$\beta$. The Fourier phase is $-2\pi i x\cdot\xi$. This
+normalization is per site. The bound also applies to limits of
+offset measures and densities on growing balls or cubes at positive
+limiting density, with any remaining mass at zero retained in
+$\beta$. Write
+\[
+  q=2.22443812,\quad J=[q-.015,q+.015],\quad
+  r=.09487804109699087,\quad b=\rho/r .
+\]
+Use $b\le1$ from \cite{tapered}. Without that input assume
+$\rho\le r$. Our exterior price is
+\begin{equation}\label{outside}
+ L=\int_{s\notin J}\left(r\widehat R\,\widehat{p^2}
+   +398\widehat R^2 +18\cdot10^9\widehat E^2
+   +10900000(\widehat g_+^2+\widehat g_-^2)\right)\dd\beta .
+\end{equation}
+All functions are as in \cite[Section 2]{levels}.
+The four Gaussian polynomial transforms $\widehat R,\widehat E,\widehat g_+,\widehat g_-$
+are specified in \code{../genuine/gram.json} and
+\code{../levels/aux.json}. We retain the sign of the first term.
+
+\begin{theorem}\label{main}
+With $D=s-q$ we have
+\[
+ \int_J\big(8105+5925(1-b)-58000D-6500000 D^2\big)\dd\beta
+                   <5328914+L .
+\]
+\end{theorem}
+
+\begin{cor}\label{cor}
+Suppose $\beta(J)\ge700.5$ and $L\le180000$. Relative to the
+normalized restriction to $J$,
+\[
+ \sqrt{\EE D^2}>.003,\qquad
+ \sqrt{\EE D^2}>.006\quad\text{if }\EE D\le.00005 .
+\]
+\end{cor}
+
+\begin{proof}
+If the first inequality failed, $\EE D\le.003$ by Cauchy--Schwarz.
+With either proposed failure the left side in Theorem~\ref{main}
+exceeds $5328914+180000$ by over 2600.
+\end{proof}
+\medskip
+
+The restriction on $L$ matters. Even a small amount of diffraction
+just outside $J$ can have a substantial price from the term
+involving $\widehat E^2$. The next example controls this price
+while changing the main peak.
+
+\newpage
+\subsection{An application to positive Fourier pairs}
+
+The three examples in \cite[Theorem 3]{levels} have $\rho=.09484$.
+Each comes from a pair of nonnegative measures related by Fourier
+transformation, with $\Gamma$ supported at zero and at distances
+at least two. The examples share their continuum construction
+with \cite{pairs}. Here and below we use their $\beta$.
+\begin{cor}
+Take any convex combination. Replace its restriction to $J$ by
+any nonnegative measure of mass at least $700.5$ satisfying either
+\[
+  \EE D^2\le .003^2,\qquad\text{or}\qquad
+  \EE D^2\le .006^2,\quad \EE D\le .00005.
+\]
+Independently replace its restriction to $[0,1.5]$ by any nonnegative
+measure of mass at most $7\cdot10^{-7}$. The resulting measure
+cannot come from a packing.
+\end{cor}
+\begin{proof}
+Write $Y$ for $Y_{5601}$ and $A_*$ for $r(5601^2+D_0)$
+in \cite{levels}. On the part of the original spectrum outside
+$J$ the integrand in \eqref{outside} is $-Y$, since the original
+taper vanishes there almost everywhere for this spectrum.
+Above $1.5$ the full integral of $Y$ exceeds $A_*+192700$.
+Thus the contribution to $L$ from above $1.5$ is less than
+\[
+                  \int_J Y\,\dd\beta-A_*-192700 .
+\]
+The following are upper bounds for the original spectra, evaluated
+at the two atoms of $J$ with \code{models.py}.
+\[
+\begin{array}{lrrr}
+\toprule
+  &\text{(i)}&\text{(ii)}&\text{(iii)}\\
+\midrule
+ \int_J Y\,\dd\beta-A_*-192700&166935&166905&166879\\
+\bottomrule
+\end{array}
+\]
+On $[0,1.5]$ we have $-Y<18.3\cdot10^9$ by \cite{levels}.
+The same bounds apply to mixtures using the largest upper
+bound. Hence $L<167000+12810<180000$ and
+Corollary~\ref{cor} applies.
+\end{proof}
+
+All three original peaks have mass over $700.58$, absolute mean
+offset below $.000002$ and root mean square offset below $.000392$.
+The new result permits over fifteen times this last value
+when the mean is preserved. The replacements need not preserve
+the Fourier pair conditions. We do not know that the exterior
+price and the three moments at a given density must meet these
+restrictions. In particular we get no new unconditional density
+bound here.
+
+\section{Sampling several degrees together}
+
+We give details of the new part of the wave estimate. In a
+period cell of volume $V$ put mass $1/(rV)$ at each packing
+site to obtain $\mu$, of mass $b$. Use probability volume on
+the period torus and $\chi_k(x)=e^{2\pi i k\cdot x}$ at reciprocal
+vectors $k$. Set $s_k=|k|^2$ and $u_k=k/|k|$ for $k\ne0$.
+Take $v$ supported on $|s_k-q|\le.08$. Let $Y_d$ be the
+vector of degree $d$ spherical harmonics on the unit sphere,
+an orthonormal basis for probability measure divided by the
+square root of its dimension $N_d$. Write
+\[
+  Y_d(u)\cdot Y_d(u')=Z_d(u\cdot u'),\qquad
+  H_d(v)=\sum_k v_k\chi_k Y_d(u_k),\qquad
+  Z_i Z_j=\sum_d\pi_{ijd} Z_d .
+\]
+Thus $Z_d(1)=1$ and $\pi_{ijd}\ge0$. Use the Bessel coefficients
+\[
+  \omega_i(s,y)=7!\sum_{n\ge0}
+       \frac{(-1)^n(\pi y\sqrt s)^{i+2n}}{n!(n+i+7)!}.
+\]
+Define $\dd W_y=16\vol(B_1)y^{15}(1-y^2/2)_+\dd y$ on $y\ge0$
+and
+\[
+   C_{jd}(s)=r\sum_{i=0}^{22}N_i\pi_{ijd}
+               \int\omega_i(q,y)\omega_i(s,y)\dd W_y .
+\]
+A function of $s$ multiplying $v$ is evaluated at $s_k$.
+
+\begin{lemma}\label{sampling}
+For each $j$,
+\begin{equation}\label{multi}
+ \sum_{d:C_{jd}(q)>0}\frac{\norm{H_d(C_{jd}v)}_{L^2(\mu)}^2}
+                              {C_{jd}(q)}\le \sum_k|v_k|^2 .
+\end{equation}
+One can use
+$\norm{H_d(v)}_{L^2(\mu)}^2\le K_d\sum_k|v_k|^2$ with
+$K_9=8.952$, $K_{10}=9.399$, $K_d\le12.385$ for $5\le d\le192$,
+and $K_d\le19000$ for all degrees.
+\end{lemma}
+
+\begin{proof}
+The weight $(1-|x|^2/2)_+$ sums to at most one over the sites
+about any point. Indeed for $m>0$ sites in its support,
+$4\binom m2\le m\sum |x_i|^2-|\sum x_i|^2$. Apply this to
+$\norm{H_j(v)}^2$ and integrate in probability volume. Around
+each site, orthogonal projection to degree $i$ on the sphere of
+radius $y$ gives energy
+\[
+     N_i\sum_d\pi_{ijd}\norm{H_d(\omega_i(\,\cdot\,,y)v)}^2.
+\]
+To see this, integrate a plane wave against $Y_i$ to get
+$\mathrm i^i\omega_i(s,y)Y_i(u)$ as in \cite{profile} and
+expand the square using the product of the two zonal polynomials.
+Retaining $0\le i\le22$ and summing with $r\dd W_y\dd\mu$
+gives a lower bound for the full energy $\sum |v_k|^2$.
+For each $d$ apply Cauchy--Schwarz in $i,y$ against
+$\omega_i(q,y)$ with weights $rN_i\pi_{ijd}\dd W_y$. This
+proves \eqref{multi}.
+Keeping one $d$ and replacing $v$ by $v/C_{jd}$ gives
+$K_d=h/l^2$ if $C_{jd}(q)\le h$ and $C_{jd}(s)\ge l>0$.
+The bound at $d=0$ also applies to every degree by summing
+over coordinates. We use \code{sampling16.py} to choose a
+$j\le192$ and verify the constants. Put
+$x_s=(\sqrt{s/q}-1)/.0183$ so $|x_s|\le1$ in the calculation.
+The first 64 Bessel terms suffice. The absolute tail is at most
+twice the first omitted absolute term at $y=\sqrt2$, $x_s=1$
+by the ratio test. Each exact spherical coefficient is bounded by
+one. With $u=y/\sqrt2$ the polynomial integral uses the volume
+factor $256$ and moments
+$16\int_0^1u^{15+2n}(1-u^2)\dd u=8/((8+n)(9+n))$.
+Use the sum of absolute nonconstant coefficients in $x_s$ to
+bound variation. All product coefficients are checked by the
+three-term recurrence from \cite{profile}.
+\end{proof}
+\section{Paying for variation across the band}
+
+Use the fields and constants from \cite[Sections 2--3]{levels}.
+In particular $Z=670^2+Q$ on the unit ball with
+$Q=4\cdot915p+4p^2$, both zero off the ball. Put
+$\gamma=.0007398$, $\T g=r^{-1}\sum_{a\in X}g(\cdot-a)$ for
+the periodic packing $X$, and $R_0=\widehat R(0)>6707$.
+For any nonnegative selector $w$ supported on
+$|x_s|\le.19$, let $a_k=\int\chi_k\dd\mu$,
+$v_k=w(s_k)\bar a_k$, $F=H_0(v)$ and
+$m=\sum|a_k|^2\delta_{s_k}=b^2\delta_0+(b/r)\beta$.
+
+\begin{lemma}\label{fourth}
+Write $U$ for the polynomial in \cite{prior}. With
+\[
+  V(x)=61+1404.28x+24700x^2+89000x^4
+\]
+we have for $t\ge0$
+\[
+ \int F^2\T(R-\gamma r Q)
+  \ge \int\left(2tw(U(x_s)-10^{-10})-w^2V(x_s)\right)\dd m-t^2b .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $G_d(i,l)$ for the real inner product of
+$H_d(x_s^i v),H_d(x_s^l v)$ in $L^2(\mu)$.
+Use the angular expansion of \cite{profile,prior} with the data
+of \cite{prior}. The left side within $10^{-6}\sum |v_k|^2$ is
+\[
+   \sum_{d=0}^{192}\sum_{i,l=0}^{47} A^{(d)}_{il} G_d(i,l).
+\]
+Here $A$ uses radial orders $i+l<48$, with zero entries
+otherwise. With the settings of \code{../genuine/config\_new.py}
+we recompute the series, errors and expansion by calling
+\code{coeffs} in \code{../lens/origin.py}. The scalar sampling
+bound of $19000$ suffices for all tails.
+Take the seventeen affine functions $p_j(x)$ specified by the
+integer pairs in \code{budget.py}, with both coefficients
+divided by ten. For $d>0$ with $C_{jd}(q)>0$ let $z_{jd}$
+be the first 48 power coefficients of the approximation to
+\[
+        p_j(x_s) C_{jd}(s)/\sqrt{C_{jd}(q)}
+\]
+using the same Bessel truncation in the numerator as before.
+By \eqref{multi} we may add $\sum_j z_{jd}z_{jd}^{\mathsf T}$
+to $A^{(d)}$, paying
+\[
+          \sum_k |v_k|^2\left(\sum_j p_j(x_{s_k})^2+10^{-10}\right)
+\]
+in total. Indeed all affected degrees are at most $34+22$.
+If an omitted tail has bound $\eta$ and the retained coefficients
+sum in absolute value to $N$, its error multiplier is at most
+$19000\eta(2N+\eta)$ by Lemma~\ref{sampling}. The check sums these
+bounds over the 643 terms. The sum of squares in the price has
+linear coefficient $1404.28$.
+
+For each resulting matrix $B$ put $u_i=B_{i0}$,
+$f_0=1$, and $f_i^2=.0675^2\cdot.17^{2i-2}
+ +10^{-10}\mathbf1_{i\ge2}$ for $i>0$.
+Take $a=u_0$ if $u_0>\sum_{i>0}|u_i|f_i$, and otherwise take
+that sum plus $10^{-30}$. Replace $B_{00}$ by $a$, paying
+$K_d(a-u_0)$ in the constant term of the price, then remove
+$uu^{\mathsf T}/a$. The residual $B'$ has zero first row and
+column. Each $i>0$ contributes at most
+\[
+      K_d\left(\max(0,-B'_{ii})+
+         \sum_{l\ne i}|B'_{il}| f_l/f_i\right)
+\]
+to the coefficient of $x^{2i}$ in the price, by the weighted
+arithmetic-geometric mean inequality. The removed square at
+$d=0$ gives the term involving $U$ by integration against the
+constant $t$ in $L^2(\mu)$ and completing the square. Indeed
+the normalized first column $u/\sqrt a$ differs from the
+coefficients of $U$ by less than $10^{-10}$ in absolute sum.
+Discard the other removed squares.
+
+The full check \code{budget.py} allows $2\cdot10^{-6}$ in the
+constant term for both truncations. The resulting constant is
+below $60.524$, the quadratic coefficient below 24624. At
+$|x|\le.19$ all remaining even powers from the fourth on
+sum to at most $88337x^4$. This proves the claimed bound.
+\end{proof}
+\newpage
+\section{The scalar comparison}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $w=\widehat E\mathbf1_J$ and $t=5601$. Retain the full
+physical estimate from \cite[Section 3]{levels}, replacing its
+angular estimate by Lemma~\ref{fourth}. This gives
+\[
+        \int (Y_*+(1-b)R_0w^2)\dd\beta
+                  \le r(t^2+D_0)<5328914 ,
+\]
+where $D_0=\gamma r\int Zp^2$ and $Y_*$ is minus the integrand
+in \eqref{outside} off $J$. On $J$ it equals
+\begin{align*}
+ &2tw(U(x_s)-10^{-10})-w^2(V(x_s)+R_0+\gamma\cdot670^2)
+      +2\gamma r w\widehat{Zp}\\
+ &\quad-r\widehat R\,\widehat{p^2}-398\widehat R^2
+       -10900000\left((\widehat g_+-w)^2+(\widehat g_--w)^2\right).
+\end{align*}
+The substitution $x_s=.19u$ with $|u|\le1$ covers $J$.
+On this larger interval $\widehat E>.94$ and
+\[
+           Y_*\ge8105-58000D-6500000D^2
+\]
+using the inside formula throughout. To verify, \code{peak.py}
+expands the exponentials as $e^{-aq}e^{-aD}$ at each spectral
+rate $a$, using the first 64 terms in the second factor.
+The sum of absolute coefficients of $aD$ is below one and the
+tail bound is twice the first omitted absolute term, using this
+sum for the argument. Use the radial polynomials of \cite{levels}
+for the two transforms involving $p$, with errors at most $10^{-80}$.
+In the difference polynomial keep degrees through 32 and charge
+the remaining coefficient sum as error. On each of 64 equal cells
+in $u$ recenter and scale to $[-1,1]$. The constant term less
+the absolute nonconstant sum and errors exceeds $.49$ on every
+cell. Since $.94^2R_0>5925$ this proves the periodic case.
+
+For a limit of periodic spectra first use continuous tapers
+agreeing with $\widehat E$ on $J$, vanishing outside a shrinking
+neighbourhood of $J$ within $|x_s|\le.19$. For each fixed taper
+the wave inequality passes to the limit by the convergence argument
+of \cite{levels}. Let the taper shrink by dominated convergence,
+using local finiteness on the common compact support. This includes
+any atoms at the endpoints. The approximation by periodic sets
+in \cite{levels} covers the stated limits.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tapered} \emph{A sphere packing bound from three weighted
+kissing inequalities}. Research draft, \code{tapered/tapered.pdf}.
+\bibitem{profile} The harmonic sampling and angular expansion in
+\code{inertia/physical/profilewave.pdf}. Research draft.
+\bibitem{pairs} \emph{A positive pair measure excluded by a fourth
+moment test}. Research draft, \code{inertia/thick/pair/twosides.pdf}.
+\bibitem{prior} \emph{Two Gaussian polynomials for sixteen-dimensional
+packings and a positive pair that escapes them}. Research draft,
+\code{inertia/physical/onepair.pdf}.
+\bibitem{levels} \emph{A fourth moment test insensitive to small masses
+at low frequencies}. Research draft, \code{inertia/physical/levels/levels.pdf}.
+\end{thebibliography}
+\end{document}

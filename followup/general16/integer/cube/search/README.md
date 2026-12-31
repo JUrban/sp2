@@ -42,3 +42,13 @@ Using the transform above with the equivalent unsimplified diagonal weights, I o
 | [Continued from first row](h3.log) | 1801 more | 4172.44 | 230.23 | 1.99 | 120.80 |
 
 The small excess over 4096 in the middle row is misleading as a measure of closeness to a proof. Its residual estimate is the weaker of the two long runs. In particular these data do not establish that the three-point test could attain 4096.
+## Longer run on the known example
+
+The [additional run](h4.log) and [postprocessing](rep4.log) used
+
+~~~sh
+python -u "$src/move.py" 130 140 6001 1.91 h4 h2.npz
+python -u "$src/repair.py" h4
+~~~
+
+After another 6001 steps the objective was 4099.24, mean odd count 9.58, projection error 0.133 and postprocessed estimate 48.86 at 4096. This is still inconclusive. The improvement in the residual per step makes continued runs of the same kind unattractive.

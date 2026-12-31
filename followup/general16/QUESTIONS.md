@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 13:00 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 13:35 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** [The full-rank gap](repeated/odd/README.md) closes one obstruction for integer squared distances. Can a joint test on two large caps force a loss already on a single contact sphere? First try fully occupied caps on the integer grid. Use the transition frames, with values constrained at a common test direction. A broader goal is a test for continuous chord lengths.
+**First decision.** After the [strict gap at ranks twelve through sixteen](repeated/odd/layers/README.md), try applying the root and unit count on affine slices. Can witnesses with low root cost coexist with large rejected groups? Look for consequences on the entire grid. The [full cap test](repeated/cap/README.md) left numerical room even on a contact sphere with a restricted set of inner products.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

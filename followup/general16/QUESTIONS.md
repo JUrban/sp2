@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 06:09 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 06:34 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Main experiment.** Can we take the contact graph on a star, condition on arbitrary cliques and compare the two diagonals of a square through the common neighbourhood? The exact test object should be the 6910 model in [the plane obstruction](angular/atoms/planes/README.md). Begin with the low ranks. Look for an effect on an optimized bound before undertaking any continuous certificates.
+**A broad weighted contact count.** [The mixed test](power/divide.md) keeps the radius of the root when projecting. The [path experiment](angular/hinge/README.md) shows why the continuity of the bound matters. Can the two sign tests give a bound near 7100 for a fourth power through excess 1.8? Assess on several radii, then use an angular fit first and project the predicted influence through the density solver.
 
 **Stable sharp spectral test obtained.** [The revised test](inertia/sided/README.md) removes almost half of the spectral gaps. The restriction on general packings is still serious. Seek a price for spectral mass in the remaining intervals that can be paid from the same local defects.
 

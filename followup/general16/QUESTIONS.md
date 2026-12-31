@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 03:45 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 05:25 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Taking limits.** Can we separate the [positive pair witness](inertia/thick/pair/README.md) from even the closed convex hull of spectra of packings? [Steps](inertia/thick/limits/plan.md). Aim for a linear score on the spectrum. Then optimize it on the full numerical model, including its smaller contributions and the rounding error. Avoid relying on exact gaps between these intervals.
+**New tests beyond pair constraints.** [The two Gaussian tests](inertia/physical/onepair.pdf) separate an exact positive pair with all three local scalar tests, even in limits. The second exact pair in Section 5 escapes both tests at fixed density, even when optimizing the amplitudes. Can a method handle the freedom to add tiny masses away from zero? Before assuming a new local inequality is effective, estimate its cost against the second pair. Another option is a structural argument, where the ambient space for the phases is as important as the spectral masses.
 
 **Frequency space.** The [radius-six theorem](inertia/README.md) uses antipodal phase locking and an estimate stretching all the way to infinite frequency. How can we weaken the initial restriction? Try allowing all bands with the correct sign above the frequencies needed by the interpolation and improving the comparison in the incoming sum. More fundamentally, can the cost of spreading the first important peaks be controlled without a period-dependent loss? A fake distribution at the peak locations as exact spheres already fails the Gram test. The difficulty is that very small differences and amplitude phases matter as much as the average intensities.
 

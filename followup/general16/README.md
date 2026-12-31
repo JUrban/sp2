@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Two inequalities on packing spectra](inertia/physical/onepair.pdf)** · [Checks and examples](inertia/physical/README.md). Each uses one Gaussian polynomial and excludes an explicit positive Fourier pair. A second pair escapes both at the same number density even after optimizing the wave amplitudes. Both pairs obey the three short weighted contact bounds.
+
 **[A fourth moment test for frequency bands](inertia/thick/README.md)** · **[A pair measure that passes the Fourier and contact tests](inertia/thick/pair/README.md)**. The band data can satisfy both pair positivity conditions and all three scalar weighted kissing bounds at number density 0.09484. They cannot come from a periodic packing even at 0.0945. The bands cover the main peaks in one numerical model. The additional spectral mass of the full model matters.
 
 **[The sharp bound from a ball of frequencies](inertia/README.md)** · [Eight-page proof](inertia/frequency.pdf). For periodic packings when every visible frequency of length at most six has integer squared length. An annular error estimate and a shorter condition at saturation accompany the proof.

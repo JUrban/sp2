@@ -1,0 +1,15 @@
+# How much of the spectrum determines a packing?
+
+31 December, 08:38 UTC. The [embedding draft](../embedding/extension.pdf) uses half-integral inner products between all pairs of reciprocal vectors. Earlier work in [inertia](../../inertia/README.md) uses integral squared lengths only at visible frequencies, up to squared length 36. We want an explicit local test for the pairing condition, and ideally a way to enforce it.
+
+**New idea.** Use the Bessel function example of [Cohn and Elkies](https://arxiv.org/abs/math/0110009) with the sides interchanged. Let $B$ be the unit ball, $R=j_{d/2,1}/(2\pi)$, and $g$ a radial function with $g>0$ inside $B$, zero off $B$, satisfying $(\Delta+4\pi^2R^2)g=1_B$ (up to normalization). Integrate a radial eigenfunction up to its first radial minimum so that both the value and normal derivative of $g$ vanish at the boundary. Then $H=g*1_B$ is supported within radius 2 with Fourier transform of sign $R^2-|\xi|^2$. Normalize $H(0)=1$. For any packing $X$ of unit balls,
+$$
+            \sum_{x\in X} H(t-x)\le1
+$$
+at every point, since translates of $1_B$ have disjoint interiors. Equality occurs at all sites. 
+
+For arbitrary coefficients on two such sets $X,Y$, the matrix of $H$ on their union is positive semidefinite. Both diagonal blocks equal the identity, the off-diagonal one has row and column sums at most one with nonnegative entries. Thus a finite complex measure supported on this union with Fourier gap up through $R$ must vanish. The physical quadratic form is nonnegative, the Fourier one nonpositive, with strict negativity on a dense open set outside. For measures of polynomial growth, localize with a Schwartz weight whose transform has sufficiently small support. A Fourier gap on any slightly larger open ball suffices. Periodic measures admit a direct version for the open radius $R$ using equality in the row sums.
+
+Hence for the counting measure of any nonempty packing the frequencies in the distributional Fourier support below any radius $R'>R$ generate all periods by annihilation. More precisely, for a translation annihilating the low support, the transform of the difference vanishes locally there. Even on hyperplanes, derivative terms in the normal direction are ruled out by translation boundedness after smoothing. The converse follows by translating. In particular if all pairs of low frequencies have half-integral inner product then they generate a discrete group, translation periods have full rank, and the [embedding theorem](../embedding/extension.pdf) applies in dimension sixteen. Here $R^2$ is approximately $3.785686$. A stationary process version should apply to diffraction, since a spectral gap on an open set forces the corresponding convolution to vanish almost surely.
+
+Main question after checking this: can integrality of low **squared lengths** alone force enough pair information? Can a pointwise version of the row bound enforce an arithmetic condition in dense examples? For compactly supported translations, the ball smoothing provides an exact inequality on errors of nearby periods. Test it against numerical data.

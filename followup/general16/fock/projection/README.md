@@ -58,3 +58,12 @@ grid refinement. The examples test the identities independently of
 the separation hypothesis. The larger test used about 1.7 GiB.
 
 [Plan](plan.md) · [Spectral test](../kernel/README.md)
+## A pointwise estimate that looks false
+
+[Code](nearest.py) · [Log](nearest.log). Test the guess that
+$|B_{xy}|^2/p^2\le\exp(-\pi a|x-y|^2)$ even just at a pair of
+minimum distance. The three plane lists give ratios from 1.0018 to
+1.0037, persisting with the grid increased from 16 to 137. They
+are numerical counterexamples to guide the next tests. This uses
+small squared arguments and says little by itself about the range
+of arguments useful for packing in greater dimension.

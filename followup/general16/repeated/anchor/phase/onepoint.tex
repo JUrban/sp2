@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Occupancy and one distance test on even unimodular grids},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ONE DISTANCE TEST}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}Occupancy and one distance test\\[3pt]
+on even unimodular grids\par}
+\medskip
+{\sffamily\color{leaf}An exclusion at four fifths of Barnes--Wall density\par}
+\bigskip
+
+Consider sites of a packing on an even unimodular grid in dimension sixteen. Count them by the squared distance to one prescribed point, taken modulo four. If all these residues are in the same one of the two closed semicircles with endpoints zero and two, a point of order four or eight on the grid forces a substantial loss of density. A certificate on one copy of $E_8$ also gives an eight-dimensional result for a semicircle with arbitrary endpoints.
+
+\section{Results}
+
+Use separation at least two. Write $D_n$ for the even-sum integer lattice, $D_n^+=D_n\cup(D_n+\ones/2)$ and $E_8=D_8^+$. The upper fraction of $L$ occupied by $X\subseteq L$ is
+\[
+  \alpha(X)=\limsup_{R\to\infty}\ \sup_z
+       \frac{\#(X\cap B_R(z))}{\#(L\cap B_R(z))}.
+\]
+It equals the upper uniform number density on a unimodular $L$. No periods are assumed for $X$.
+
+\begin{theorem}\label{main}
+Let $8t\in L$, $2t\notin L$, and suppose the values
+\begin{equation}\label{sign}
+                      \sin(\pi|x-t|^2/2),\qquad x\in X,
+\end{equation}
+are all nonnegative or all nonpositive. Then
+\[
+   \begin{array}{c|c}
+       L & \text{upper fraction}\\\hline
+       E_8 & \alpha(X)<1/20\\
+       E_8\oplus E_8 & \alpha(X)<1/20\\
+       D_{16}^+ & \alpha(X)<1/21 .
+   \end{array}
+\]
+For either of the first two lattices one may add any fixed real constant to $|x-t|^2$ in \eqref{sign}.
+\end{theorem}
+
+The point $t$ need not be a packing site. By the classification recalled in \cite[Section 5.2]{W}, the last two rows exhaust the even unimodular lattices in dimension sixteen. In particular at number density at least $1/20$, every such test point in $L/8$ belongs to $L/2$. This gives a way to control sites outside an even subset of a packing. It does not show that general density forces a large even subset.
+
+Both proofs below include exact finite inequalities. Each has two arithmetic checks. We require only the integer certificates supplied with the paper.
+
+\newpage
+\section{Counting in one copy of \texorpdfstring{$E_8$}{E8}}\label{eight}
+
+For an ambient site $z$ let $I_z$ be the indicator that it is occupied. Consider the 240 roots $r$ of $E_8$, of squared norm two. For $v\in\R^8$ use either weight in the following display, where the second requires $v\ne0$.
+\[
+    w_v(r)=1+\sgn(v\cdot r),\qquad
+    w_v(r)=8\frac{\max(0,v\cdot r)^2}{|v|^2}.
+\]
+Here $\sgn(0)=0$.
+
+\begin{lemma}\label{orient}
+At every $z$, with either choice of weight,
+\[
+           16I_z+\sum_r w_v(r) I_{z+r}\ \le\ 16.
+\]
+\end{lemma}
+\begin{proof}
+If $z$ is occupied it has no occupied root neighbors. Otherwise the roots to occupied sites have pairwise nonpositive products by separation. The ones strictly positive on $v$ are independent. Indeed any dependence would give a common vector from two nonnegative combinations on disjoint supports. Its squared length is nonpositive, and evaluating on $v$ rules out a nonempty support. For a generic $v$ this proves the first inequality. Average small generic perturbations on opposite sides to include zeros.
+
+For the other weight put $a_r=\max(0,v\cdot r)$ on the occupied neighbors. Then
+\[
+  \sum a_r^2=v\cdot\sum a_rr\le |v|\sqrt{2\sum a_r^2}.
+\]
+This gives the desired bound.
+\end{proof}
+
+Let $k$ be the order of $t$ modulo $E_8$, so $k=4,8$. Put $b=kt$, $Q(x)=|x|^2/2$. Use the state
+\[
+     \bigl(x\bmod2E_8,\ p(x)\bigr),\qquad
+     p(x)=kQ(x)-b\cdot x\bmod 2k .
+\]
+The possible phases $p$ on each binary residue $a$ are exactly those with parity $b\cdot a$. They occur equally often, since a shift by $2w$ changes $p$ by $-2b\cdot w$ and $b\notin2E_8$ on the unimodular grid. Thus each state has fraction $1/(256k)$.
+
+The sign restriction puts $p$ in a closed arc of length $k$, even with a constant added in \eqref{sign}. Enlarge the permitted list of integers if necessary to $k+1$ consecutive residues. Translating $X$ by a suitable $2w$ allows the two lists
+\begin{equation}\label{list}
+       (p+s)\bmod 2k\in\{0,\ldots,k\},\qquad s=0,1 .
+\end{equation}
+The list is all we need after translation.
+\newpage
+\subsection{The finite lists of test points and inequalities}
+
+Take simple roots
+\[
+  \alpha_1=\tfrac12(1,-1,-1,-1,-1,-1,-1,1),\qquad
+  \alpha_2=e_1+e_2,\qquad
+  \alpha_{2+i}=e_{i+1}-e_i\quad(1\le i\le6).
+\]
+They form a lattice basis, as their Gram determinant is one. By translating both the packing and the test point, take $b$ shortest modulo $kE_8$. Thus $|b\cdot r|\le k$ by comparison to $b\pm kr$. Apply lattice reflections to arrange $m_i=b\cdot\alpha_i\ge0$. Indeed in the finite orbit choose a point maximizing the product with the sum of the dual basis vectors. Reflecting in a simple root with negative product would increase it. The vector with simple coefficients $(2,3,4,6,5,4,3,2)$ is a root. Hence
+\[
+       (2,3,4,6,5,4,3,2)\cdot m\le k ,
+       \qquad\text{some $m_i$ odd}.
+\]
+There are seven lists $m$ for $k=4$, and 53 for $k=8$.
+
+Take expanding balls realizing the upper fraction. Pass to limits for all state occupancies, allowing the ball centers to vary. For each root with $k\mid b\cdot r$ the map
+\[
+ x\mapsto x-\bigl(x\cdot r-b\cdot r/k\bigr)r
+\]
+is an isometry of $E_8$ preserving $p$ and acting on the binary residues. The group generated is finite since it fixes $t$. Average the limiting occupancy vector over this group. All averaged inequalities of \Lem{orient} still hold since we have every $v$, and shifting by a fixed root has a negligible boundary error.
+
+Write $f_{a,p}$ for these fractions, now equal within orbits. Use zero outside \eqref{list}. At any state $(a,p)$ the inequality reads
+\begin{equation}\label{row}
+ 16 f_{a,p}+
+   \sum_r w_v(r) f_{a+r,\,p+k(1+a\cdot r)-b\cdot r}\le16 ,
+\end{equation}
+by the squared norm identity. For every $m,s$ the file \code{eight.json.xz} supplies a nonnegative combination of these rows. On each allowed variable the total coefficient is at least the orbit size. With $B$ the sum of multipliers this gives
+\[
+        256k\alpha(X)\le16 B,\qquad
+        B/k\le\begin{cases}
+           3187657329/4000000000&k=4,\\
+           1596039921/2000000000&k=8.
+        \end{cases}
+\]
+Both bounds are below $4/5$. Details of the comparisons are in \Sec{check}.
+
+For two copies choose a factor on which the order is $k$. Each slice obtained by fixing the other coordinate has just such a test with an additive constant. To average \eqref{row} directly over full balls, group the second coordinates by class modulo $2kE_8$. The additive constant is fixed modulo four there, so the same translation and list work on all slices of one group. In the product of a group with each state in the first factor, take the fraction occupied along the balls. These product classes have equal densities and bounded steps in the first factor give \eqref{row} after averaging. The resulting bound is uniform over the groups, as required.
+
+\newpage
+\section{The checkerboard count}\label{checker}
+
+Now $L=D_{16}^+$. Put $h(x)=|x-t|^2\bmod4$, and let $k$ be the order of $t$ modulo $D_{16}^*$. Recall $D_{16}^*$ consists of integer vectors and all-half-integer vectors. Its quotient by $L$ has order two. Thus $k=2,4,8$.
+
+Treat $L_s=D_{16}+s\ones/2$ separately for $s=0,1$. On either layer the values $h\bmod2$ fill one translate of $(2/k)\Z$ modulo two, with equal densities. This follows by expanding the square on the even lattice $D_{16}$ and using $s\ones/2\in D_{16}^*$. The same holds on the destinations $L_s+e_1$ of coordinate steps.
+
+For each coordinate orient its unit vector $e$ so that
+\[
+ e\cdot(x-t)\equiv a/(2k)\bmod1,\qquad 0\le a\le k ,
+\]
+where $a$ is an integer fixed on the layer. The sixteen values $a$ all have one parity $p$ since $kt\in D_{16}^*$. Write $c_a$ for their multiplicities. Changing layer sends $a$ to $k-a$.
+
+Index the possible values of $h$ modulo four by $j$ modulo $2k$ in increasing steps $2/k$. Start at the first one in the permitted semicircle, traversed in the positive direction. Use only indices in
+\[
+                  I=\{0,\ldots,k-1+\epsilon\}.
+\]
+We may always take $\epsilon=1$. When $p=0$ take $\epsilon=0$ if
+$\sum_a c_a a^2\not\equiv0\bmod8k$. Indeed the presence of either endpoint requires $k|x-t|^2/2$ integral. Its fractional part is $\sum c_a a^2/(8k)$ since $k$ and all $a$ are even. This is the only use here of the prescribed endpoints of the semicircle.
+
+Let $u_j$ be the limiting count at phase $j$ divided by the number of ambient points in one class of $h\bmod2$, on this layer. Use limits after passing to a subsequence and set $u_j=0$ off $I$. Thus the fraction on the layer is $k^{-1}\sum_{j\in I}u_j$. A step to $z=x+e$ changes $h$ by $1+a/k$ modulo two. Indexing the destination classes from the starting phase plus $1+p/k$, it reaches class
+\[
+                      i=j+(a-p)/2\bmod k .
+\]
+The possible opposite center $x+2e$ has phase index $j+a\bmod 2k$.
+\newpage
+For a fixed direction, the destinations receiving a step from either of these phases have relative count at least $\max(u_j,u_{j+a})$ in class $i$. Use the positive step from $j$ and the negative step from $j+a$. They give the same destination class. Different $j$ for this direction give disjoint sets since $z-e$ has a definite phase. Directions on different axes have disjoint destinations by separation. Consequently
+\begin{equation}\label{cap}
+ \sum_{a:\,c_a>0} c_a
+  \sum_{\substack{j\bmod2k\\j+(a-p)/2\equiv i\bmod k}}
+      \max(u_j,u_{j+a})\le1
+                  \qquad (i\bmod k).
+\end{equation}
+All phase indices in this formula are circular and all steps are bounded.
+
+For each required profile $c$, the second certificate supplies nonnegative multipliers $w_i$. The weighted sum of the left sides in \eqref{cap} dominates $\sum_j u_j$. To check this it suffices to substitute $u_j=\ones_{j\in S}$ for every nonempty $S\subseteq I$. Indeed for general $u$ integrate the inequalities for $S=\{j:u_j>\tau\}$ over $\tau\ge0$. Taking maxima commutes with thresholding. Thus the bound on the layer is $k^{-1}\sum_i w_i$.
+
+\subsection{Which profiles are required?}
+
+Start on $L_0$. Include every distribution of sixteen entries from the list $0,\ldots,k$ with the common parity requirement, subject to the following omissions. For $p=0$ the numbers $a/2$ must include both parities, since otherwise $(k/2)t\in D_{16}^*$. Also for $p=0$,
+\[
+              \sum_a c_a a/2\equiv
+               \begin{cases}
+                  1\bmod2& k=2,\\
+                  0\bmod2& k=8 .
+               \end{cases}
+\]
+Indeed $kt$ has integer coordinates with this sum modulo two. For $k=2$ it lies outside $L$ and for $k=8$ inside. Include both parities of the sum for $k=4$. Up to reversal of $c$ this gives the following counts. We show the largest upper bounds from the multipliers, averaging the two layers with equal weights.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$k$&Profiles&Nonempty subsets checked&Maximum bound\\
+\midrule
+2&5&38&$3/64$\\
+4&80&2912&$18913499/400000000$\\
+8&1644&1153832&$73826263/1600000000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three entries are strictly less than $1/21$. Reversal just interchanges the two lists of multipliers. This proves the last row of Theorem~\ref{main} subject to the checks that follow.
+
+\newpage
+\section{Exact checks}\label{check}
+
+Both certificates are compressed JSON lists. The Python checks in the directory containing this draft use assertions. For the two primary checks a standard Python 3.10 or later suffices. The file names below are relative to that directory.
+
+\paragraph{One factor.} Run \code{python -ISB verify8.py}.
+An entry of \code{eight.json.xz} contains $k$, the eight coordinates of $2b$, the shift $s$ in \eqref{list} and the list of rows to add. A row is
+\[
+             (A,p,j,v,c).
+\]
+Here the bits of $A$ in order from the low bit are the coefficients of $a$ on the ordered simple basis modulo two. Use the first weight of \Lem{orient} for $j=0$ and the second for $j=1$. The row multiplier is $cd/10^9$ where $d=1$ for $j=0$ and $d=|v|^2$ for $j=1$. All $v$ have integer coordinates, so after multiplying by $10^9$ all contributions are integers. In particular with $R=2r$ the second weight times $d$ is $2\max(0,R\cdot v)^2$.
+
+The checker generates the list of $m$, the binary orbits by reflections, and all states for each orbit. It adds 206 rows for the 14 tests at order four and 5064 rows for the 106 tests at order eight. It compares each coefficient with the required orbit size and computes $B/k$ from the multipliers.
+
+\paragraph{Checkerboard.} Run \code{python -ISB verify16.py}.
+An entry of \code{sixteen.json.xz} gives the profile $c$ and the two lists $10^8w$ for $c$ and its reversal. For each phase subset the program charges the arrivals in both directions. It credits each possible shared destination once, including the case $a=0$ where both charges go to the same slot. For $a=k$ with both endpoints present the two opposite orders of the pair each give a credit.
+
+\paragraph{Separate calculations.} Run \code{python -B audit.py} with NumPy. This uses double Cartesian coordinates, lifts each binary input to a vector having the listed phase, and computes the resulting phases by actual squared norms. The checkerboard comparison uses the set of phases reaching each slot, summing over subsets of the complement. The numerical search programs \code{search8.py} and \code{search16.py} use SciPy. Their output is used only through the two integer files.
+
+\begin{thebibliography}{1}
+\bibitem{W} A.~Heimendahl, A.~Marafioti, A.~Thiemeyer, F.~Vallentin and M.~C.~Zimmermann, \href{https://arxiv.org/abs/2105.07868}{\emph{Critical even unimodular lattices in the Gaussian core model}}.
+\end{thebibliography}
+\end{document}

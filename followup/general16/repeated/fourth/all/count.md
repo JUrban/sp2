@@ -28,3 +28,14 @@ $$
      \frac{256}{\sqrt{\det L}}2^{-j}\,\eta_3(n+m+h-j).
 $$
 The rank argument needs just $4Y,2X,Z\subseteq L$, which together with $8P$ always generate an even integral lattice by polarization and the nested squared-distance assumptions. Further gains should come from detecting the same characters in more than one doubling quotient, and using the orthogonality forced by the lattice of roots.
+## A second rank bound from both sides of the pairing
+
+For a lattice of sites $M$ put $R(M)=\log_2[M:M\cap M^*]$ when all products have dyadic denominator. Equivalently this is the length of the image of the pairing modulo one. If the pairing detects a symplectic subspace of rank $2r$ modulo two after multiplying by $2^j$, then $R(M)\ge 2jr$ by restricting to a nonsingular submatrix. At a selection with rank $r$ on the accepted labels the scaled pairing has rank at least $2r$ since the accepted span is totally isotropic.
+
+Moreover if $N$ is the accepted lattice at that step (dyadic exponent at most $j-1$), then $R(M)\ge R(N)+2r$. Indeed in the image $\bar M=M/(M\cap M^*)$ the accepted subgroup has radical size at least $2^r$, since $2^{j-1}N$ annihilates $N$ while detecting $r$ independent tests on $M$. The quotient by the accepted subgroup also has size at least $2^r$. Count these factors and the restriction to $N$. This proof works also if one accepted part has lower rank, using the pairing itself to define $R$.
+
+Finally if the ambient character length at $L$ is $b$, restrict both sides of the pairing on $M$ to $M\cap L^*$ at total cost at most $2b$. What remains factors through the discriminant group $L^*/L$ and has length at most $\nu=v_2(\det L)$, since the products are dyadic. Thus
+$$
+     b\ge \max\{n+m+h,\;3n-\lfloor\nu/2\rfloor,\;2m+n-\lfloor\nu/2\rfloor\}.
+$$
+The second method applies in any number of steps. A high rank at an early stage forces many bits even if the later selections hardly change the set.

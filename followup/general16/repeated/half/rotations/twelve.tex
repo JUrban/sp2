@@ -1,0 +1,351 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Twelve character bits in the half-integral packing problem},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TWELVE BITS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Twelve character bits in the half-integral packing problem}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+A count on cosets of an even lattice excludes polar rank twelve
+from the half-integral sphere packing problem with either
+alternating band restriction in dimension sixteen. Seven
+rational comparisons suffice. They use the loss in the
+character count when several parity conditions are imposed
+on the same even subset.
+\end{abstract}
+
+\section{Statement}
+
+Let $P\subset\R^{16}$ have minimum separation at least two,
+and suppose
+\begin{equation}\label{bands}
+       2|x-y|^2\in\Z,\qquad
+       \sin(\pi|x-y|^2/2)\le0\qquad (x,y\in P)
+\end{equation}
+or the same conditions with $\ge0$ throughout.
+Write $\dens(P)$ for upper uniform number density, the
+limsup as $R\to\infty$ of the supremum of
+$\#(P\cap B_R(a))/\vol B_R(a)$ over centers $a$.
+Take $M=\Z(P-P)$, assuming full affine span. This is a
+lattice since $4x\cdot y\in\Z$ on $M$ by polarization.
+Then $2M$ is even integral. Let $2r$ be the rank of the
+alternating product $4x\cdot y\bmod2$ on $M/2M$.
+Write $\det$ for squared covolume.
+\begin{theorem}\label{main}
+If $2r\ge12$ then
+\[
+                      256\dens(P)<127/8.
+\]
+If $2r=12$ and $\det(2M)$ is a power of four, then
+\[
+                      256\dens(P)\le16169/1024.
+\]
+\end{theorem}
+The first bound gives a strict factor $127/128$ times
+the Barnes--Wall ball density $\pi^8/(16\cdot8!)$.
+By \cite[Theorem 1]{half} it suffices to prove the second.
+Combined with \cite[Theorem 1]{faces} and the zero rank
+result of \cite{half}, this leaves only polar ranks
+six, eight and ten for violations of the Barnes--Wall
+bound subject to \eqref{bands} or its sign reversal.
+
+We use expanding balls realizing $\dens(P)$ and a common
+subsequence giving limits for each of the finitely many
+parts below. Measure all masses in units of 256 times
+number density. Include sites of zero limiting mass.
+
+\section{A count on cosets}
+
+Translate a site to zero. Suppose $L$ is an even unimodular
+lattice containing $4M$. On $L$ use the group of characters
+\[
+             \chi_y(x)=4x\cdot y\bmod4,\qquad y\in M ,
+\]
+written additively. Let its size be $2^b$ and its dimension
+on reduction modulo two be $g$. Equivalently
+\[
+    2^b=[M:M\cap L],\qquad
+    2^g=[M:M\cap\tfrac12L].
+\]
+The product defining $2r$ vanishes on
+$(M\cap L)\times(M\cap\tfrac12L)$.
+The images of the two subgroups modulo $2M$ have
+codimensions at most $b-g$ and $g$ respectively.
+Indeed $M/(M\cap L)$ has type $4^g 2^{b-2g}$
+in elementary divisors. Hence $b\ge2r$.
+
+\begin{lemma}\label{flat}
+Let $J\subset L$ have index $2^j$ and suppose restriction
+of the reduced characters to $J$ lowers their dimension
+by $k$. On any coset of $J$ the mass of sites is at most
+\[
+   U\left(\frac23\right)^j\left(\frac9{10}\right)^k,\qquad
+   U=256\left(\frac58\right)^g\left(\frac34\right)^{b-2g}.
+\]
+\end{lemma}
+\begin{proof}
+Assume the coset has a site, and translate it to zero.
+The character group is still generated by actual sites,
+since they generate $M$ after translation. Restriction
+to $J$ leaves a character group of size $2^{b'}\ge2^{b-j}$
+since the kernel consists of characters on $L/J$.
+This group has $g-k$ cyclic factors of order four and
+$b'-2(g-k)$ of order two. By the counting part of
+\cite[Lemma 4]{half} on the even lattice $J$, its occupied
+fraction is at most
+\[
+        (5/8)^{g-k}(3/4)^{b'-2(g-k)}.
+\]
+For clarity, that count needs only integrality of
+$4J\cdot M$ and evenness of $J$. Select $g-k$ site
+characters with independent binary reductions, then
+select further site characters which after subtracting
+combinations of the first give independent doubled bits
+modulo doubles of the first. On $x=x_0+2v$ in $J$,
+choose the representatives $x_0$ modulo $2J$ with
+the first characters taking values zero or one.
+For uniform $v$ modulo $4J$ their values on $v$ are
+independent uniform residues modulo four. Half the
+choices of the corresponding bit on $x_0$ give a
+nonintegral squared distance to the site, allowing two
+of four residues, and half give an integral one,
+allowing three. Each remaining doubled bit on $v$
+toggles the residue by two. Both choices can pass only
+for an even squared distance, possible on at most half
+the independent bit choices on $x_0$. These conditional
+proportions multiply as detailed in that lemma.
+Multiply by $256/2^j$ and use $b'\ge b-j$.
+\end{proof}
+\section{Two selections}
+
+Suppose now that $\det(2M)$ is a power of four and $r\le6$.
+Then $2M\subseteq L_0$ for an even unimodular lattice
+$L_0$ by \cite[Lemma 5]{outside}. We will prove the
+mass bound $16169/1024$ whenever the construction
+below gives $b\ge12$, hence in particular if $r=6$.
+
+Here are the selections, with their group bounds from
+\cite[Lemma 3]{half} and \cite[Sections 3--4]{pairs}.
+\begin{enumerate}
+\item On the coarse labels $i=2x\bmod2L_0$ declare
+incompatibility for nonintegral squared distances.
+Let $k_i$ be the rank of the differences to incompatible
+labels and $l_i$ the codimension of the span of within-label
+site differences modulo $2L_0$. Accept labels in increasing
+order of $k_i+l_i/2$, unless incompatible with an earlier
+acceptance, breaking ties arbitrarily. The resulting integer
+subset $X$ has all squared distances integral. Denote the
+mass of the exterior sites $P\setminus X$ by $E$.
+
+Translate an accepted site to zero. The exterior
+incompatibility tests on $X$ are affine functions of
+its labels, with linear parts of rank $m\le r\le6$.
+Indeed the accepted labels span a totally singular space
+for $|i|^2/2\bmod2$, and their image modulo the radical
+of the product on all occurring labels has dimension
+at most $r$. Complete the accepted span to a totally
+singular eight-space in $L_0/2L_0$. Its preimage divided
+by two is $B=U_0/\sqrt2$ for an even unimodular lattice
+$U_0$. Then $X\subset B$ and $2M\subseteq B$.
+\item On $W=B/2B$ use the quadratic form $|x|^2\bmod2$
+with polar product $[x,y]=2x\cdot y\bmod2$.
+For the inner labels $x\bmod2B$ in $X$, declare odd
+squared distances incompatible. Repeat the selection
+using just $k_i$ on these labels. Denote accepted and
+rejected masses by $A,R$. Again translate an acceptance
+to zero. Write $T$ for the span of the accepted inner
+labels, $C$ for the span in $W$ of $2y\bmod2B$ for
+all sites $y$. Both are totally singular, the latter
+since $2M\subseteq L_0$. Complete $T+(C\cap T^\perp)$
+to a totally singular eight-space $T'$ with preimage
+$L\subset B$, an even unimodular lattice. Thus
+$4M\subseteq2B\subseteq L$ and the inner acceptances
+are $X\cap L$.
+\end{enumerate}
+
+On $X$ the exterior tests are $2|y|^2+[x,2y]$ modulo two.
+On $L$ their linear parts are the reduced characters
+$\chi_y\bmod2$. Their rank $g$ on $L$ is the same as
+on $T$, since $T'$ is its own perpendicular and contains
+$C\cap T^\perp$. In particular $g\le m$.
+
+For either selection group rejections by their first
+accepted incompatible label $i$. Choose in each group
+a representative minimizing the ordering parameter. The
+corresponding affine tests are independent by triangularity
+on the assigned labels. Hence there are at most nine inner
+groups and seven outer groups. Give each group the price
+$2^{d-1}$ rounded down to a power of two, where $d$ is
+the representative's ordering parameter minus that of $i$.
+The group lemma just cited applies with mass scale one.
+Indeed the outer label and lift bounds are those in
+\cite[Section 3]{pairs}, and the inner labels have mass
+at most $2^{-k_i}$ by \cite[Section 4]{pairs}. In both
+selections a representative at price $x$ accounts for
+a rejected mass of at most $1/(4x)$, allowing $3/(8x)$
+for one group, since each incompatibility is given by
+a quadratic form of the difference. Its test takes value
+one on accepted mass at most $x$. In the outer selection
+allow $2x$ when the test takes value one throughout $X$.
+For the inner selection this allowance is unnecessary
+since a rejected inner label lies outside $T'$.
+
+Sort the prices in each list. If the $j$th price is
+at least $x$, a power of two at least $1/2$, then
+the corresponding rejected mass ($R$ or $E$) is at most
+\begin{equation}\label{debit}
+ C(n,j,x)=
+ \begin{cases}
+ (2n+1)/(8x)&j=1,\\
+ (j-1)/2+1/4+(n+1-j)/(4x)&j>1
+ \end{cases}
+\end{equation}
+where $n=9$ or $7$ respectively. This bound is valid
+also if there are fewer than $j$ prices.
+
+\section{Seven comparisons}
+
+Write $U_g=256(5/8)^g(3/4)^{12-2g}$. Assume $b\ge12$
+so $A\le U_g$ by \Lem{flat}. We need just two rules.
+\begin{enumerate}
+\item If $A>U_6(2/3)^j+jx/2$ then the $j$th inner price
+is at least $x$ whenever present. Indeed otherwise
+the first $j$ are at most $x/2$ each. The accepted
+sites avoiding their tests lie in one coset in $L$ of
+index $2^j$ or form the empty set. This uses independence
+of the affine tests on $T$, which implies independence
+of their linear parts if they have a common zero.
+Apply \Lem{flat} with $U\le U_g\le U_6$.
+\item Put $k=7-g$. If
+$A>\max\{x,3U_g/5+kx/2\}$ then the $k$th outer price
+is at least $x$ whenever present. Otherwise use the
+first $k$ representatives. A constant-one test gives
+$A\le x$. If these tests have no common zero on
+$X\cap L$, then $A\le kx/2$. In the remaining case
+their linear parts are independent on the outer accepted
+span. Restriction to the inner accepted span loses at
+most $m-g\le6-g$ dimensions. Thus at least one test
+has nonzero linear part on $L$. Avoiding it places
+sites in a coset of index two killing at least one
+dimension of reduced characters. This gives $3U_g/5$
+by \Lem{flat}.
+\end{enumerate}
+\newpage
+\paragraph{The comparison table.}
+Suppose $A+R+E>16169/1024$. Initially $R\le19/4$,
+$E\le15/4$ and $1024A>7465$. In each row below
+discard $g$ with $1024U_g$ no larger than the first
+entry. These seven capacities in increasing order are
+\[
+  531441/64,\quad 295245/32,\quad 164025/16,\quad
+  91125/8,\quad 50625/4,\quad 28125/2,\quad15625.
+\]
+Use the two rules with the indicated prices, keeping
+the initial outer debit for a dash. Apply \eqref{debit},
+using the worst remaining $g$ for the outer list. The
+last entry is $16169-1024(R_*+E_*)$, giving a new
+strict lower bound for $1024A$.
+\[
+\begin{array}{r|r|cc|c|cc|r}
+ 1024A>&g\ge& j&x_{\rm in}&x_{\rm out}& R_*&E_*&1024A>\\\hline
+ 7465&0&4&2&-&5/2&15/4&9769\\
+ 9769&2&2&2&-&7/4&15/4&10537\\
+ 10537&3&2&2&1&7/4&11/4&11561\\
+ 11561&4&1&2&2&19/16&15/8&13033\\
+ 13033&5&1&4&4&19/32&9/8&14409\\
+ 14409&6&1&4&8&19/32&15/64&15321\\
+ 15321&6&1&8&8&19/64&15/64&15625
+\end{array}
+\]
+For example in the fourth row, $g\in\{4,5,6\}$ and
+$1024A>11561$. The inner test requires
+$2\cdot15625/3+1024<11561$. For the outer test,
+$1024(3U_g/5+7-g)$ is respectively
+$30375/4+3072$, $16875/2+2048$ and $9375+1024$,
+all smaller than $11561$. Thus $x_{\rm in}=x_{\rm out}=2$
+works and the largest outer bound occurs at $k=3$.
+
+The final entry contradicts $A\le U_6$, proving
+Theorem~\ref{main}. No computation beyond this table
+is needed. For convenience \href{twelve.py}{\texttt{twelve.py}}
+checks the seven steps. A separate enumeration of both
+price lists in \href{repeat.py}{\texttt{repeat.py}}
+gives the same maximum.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{half} \emph{A reduction for half-integral squared
+distances}, \href{../half.pdf}{half.pdf}.
+\bibitem{faces} \emph{A rank-four density gap for half-integral
+squared distances}, \href{../faces/faces.pdf}{faces.pdf}.
+\bibitem{outside} \emph{Counting sites outside an even lattice in
+dimension sixteen}, \href{../../odd/layers/outside.pdf}{outside.pdf}.
+\bibitem{pairs} \emph{Opposite pairs and a binary plane in sphere
+packing}, \href{../pairs/pairs.pdf}{pairs.pdf}.
+\end{thebibliography}
+\end{document}

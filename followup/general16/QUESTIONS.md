@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 19:22 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 19:30 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Test the remaining three root systems by counting missing opposites in individual coordinate directions. An odd character must be seen in at least one root block. In type $D_n$ use unit steps into the other parity, where at most two incident sites are possible and two must be opposite.
+**First decision.** Any rational periodic violation under the complementary sign now needs a squared distance with denominator divisible by four. Try the case of quarter-integer squared distances. Derive a mass product on the top binary labels, with separate bits for changes by one half and by one. Test the first reductions on an actual half-grid block before generalizing to arbitrary lattices.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

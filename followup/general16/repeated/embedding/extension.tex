@@ -1,0 +1,519 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Integral lattices with large dual minimum},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}DUAL MINIMUM}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\Delt}{\mathcal D}
+\newcommand{\roots}{\mathcal R}
+\newcommand{\sh}{\mathcal S}
+\newcommand{\m}{\operatorname{min}}
+\newcommand{\Tht}{\Theta}
+\newcommand{\zq}{\mathbb Q}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Integral lattices with large dual minimum\\[2pt]
+and periodic packings in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+An integral Euclidean lattice of rank at most sixteen whose dual
+has minimum squared length at least two lies in an integral unimodular
+lattice of the same rank. This fails in rank seventeen. The proof
+embeds the lattice in three extra dimensions and uses a second moment
+identity for roots and shadow vectors to eliminate those dimensions.
+It gives the sharp sphere packing bound in dimension sixteen when the
+inner products on the reciprocal lattice are half-integers. In the case
+where some are nonintegral, the packing extends to an optimal packing.
+For the full lattice of periods in this case the sharp relative density
+is $15/16$.
+\end{abstract}
+
+\section{Statements}
+
+For a lattice $C$ in its real span let $C^*$ be its dual under
+integer pairings and let $\m(C)$ denote its minimum nonzero
+\emph{squared} length. By integral we mean $C\subseteq C^*$, by
+unimodular here $C=C^*$, and by even that every squared length is
+an even integer. All lattices are positive definite.
+
+\begin{theorem}\label{extension}
+Let $C$ be integral of rank $1\le r\le 16$, with $\m(C^*)\ge2$.
+There exists a unimodular lattice $M$ in the same space with
+\[
+                            C\subseteq M\subseteq C^* .
+\]
+The bound on the rank is best possible.
+\end{theorem}
+
+For packings of unit balls the separation of centers is at least two.
+We use number density $\rho$, so the fraction covered in dimension
+sixteen is $\rho\pi^8/8!$. A period lattice may be a proper sublattice
+of the full period group.
+
+\begin{theorem}\label{packing}
+Let $X\subset\R^{16}$ be a nonempty set of centers of a unit ball
+packing with period lattice $L$ of rank sixteen. Assume
+\begin{equation}\label{period}
+       2 L^*\subseteq L
+       \qquad\text{or equivalently}\qquad
+       2u\cdot v\in\Z\quad(u,v\in L^*).
+\end{equation}
+Then all squared distances in $X$ are even integers and
+\[
+          256\rho\in\{1,2,\ldots,16\},\qquad \rho\le1/16 .
+\]
+If $C=\sqrt2 L^*$ is odd, $X$ extends by adding translates, possibly
+none, to a packing of density $1/16$. If also $L$ is the full period
+lattice, then $\rho\le15/256$, with equality possible.
+\end{theorem}
+
+The condition \eqref{period} is equivalent to equality in a
+four-site phase inequality for periodic sets when the full period
+group is used \cite{phase}. The even case of $C$ was treated in
+\cite{even} by coset designs. Here we allow both parities. The
+argument uses no sharp density bound for lattices.
+\section{Adding and removing three directions}
+
+\begin{lemma}\label{rational}
+Every integral lattice of rank $r$ embeds in a unimodular lattice
+of rank $r+3$.
+\end{lemma}
+
+\begin{proof}
+First embed its rational span isometrically into standard
+$\zq^{r+3}$. Take an orthogonal rational basis and place one vector
+at a time. At each step the rational orthogonal complement has
+dimension at least four. Its form $Q$ represents any given
+$a\in\zq_{>0}$ by Meyer's theorem \cite[Ch.~IV, Theorem~8,
+Corollary~2]{meyer} applied to $Q(x)-a y^2$. The form is
+indefinite of rank at least five and any nonzero rational zero
+has $y\ne0$.
+
+Add sufficiently divisible multiples of rational orthogonal
+directions to give a full integral lattice. Enlarge to a maximal
+integral lattice $U$ there. Each proper enlargement reduces
+the positive integer Gram determinant by a factor at least four.
+For $Z=\Z^{r+3}$,
+\[
+                 U^*\cap Z=U\cap Z .
+\]
+Indeed every vector on the left has integral squared length and
+could be adjoined to $U$. By duality for commensurable lattices,
+$U+Z=U^*+Z$. Since $\cov(U+Z)\cov(U\cap Z)=\cov U\cov Z$,
+and likewise for $U^*$, we have $\cov U=\cov U^*$, as required.
+\end{proof}
+
+We give the low-dimensional input next, with proof in
+Section~\ref{moments}. For a unimodular lattice $U$ its shadow
+consists of the vectors $w$ with
+\[
+             \exp(2\pi i w\cdot u)=(-1)^{|u|^2}\quad(u\in U).
+\]
+This is one translate of $U$ in $\tfrac12 U$, since the right side is a
+character. Sums and differences of two shadow vectors belong to $U$.
+
+\begin{lemma}\label{identity}
+Let $U$ be unimodular of rank $1\le n\le19$ with $\m(U)\ge2$,
+and put $j=n-16$. Let $\roots$ be the set of roots (vectors of
+squared length two) and $\sh$ the shadow vectors of squared length
+$j/4$, empty if $j<0$. Then
+\begin{equation}\label{matrix}
+ \sum_{v\in\roots}vv^T+2^{7-j}\sum_{w\in\sh}ww^T
+   = \big(4(23-n)+2^{5-j}|\sh|\big) I_n.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{extension}]
+Place $C$ in a unimodular lattice of rank $r+3$ by
+Lemma~\ref{rational}. The projection of every vector onto the real
+span $V$ of $C$ lies in $C^*$. Hence vectors of squared length one
+are perpendicular to $V$. Split off all such directions. This
+preserves unimodularity since a unit vector has integral inner
+products with lattice vectors. We are left with $U$ of rank
+$n=r+k\le19$ for $0\le k\le3$, still containing $C$ and now with
+$\m(U)\ge2$.
+
+Put $W=V^\perp$ inside the span of $U$, of dimension $k$. Each
+root is entirely in $V$ or entirely in $W$, again by projecting
+to $C^*$. The set $\sh$ spans at most a line. Indeed if it
+contained $w,w'$ with $w\ne\pm w'$, both $w+w'$ and $w-w'$
+would have squared length at least two, whereas the two squared
+lengths sum to $j\le3$. If $n\le17$ then $\sh$ spans zero
+dimensions, since a shadow vector of squared length $1/4$ would
+double to a unit vector.
+Suppose $k>0$. The trace of the root matrix on $W$ is twice
+the number of roots in $W$. Their directions are at least
+$60^\circ$ apart by separation. In ranks $k=1,2,3$ this gives
+at most $2,6,14$ roots, respectively. For the last bound, compare
+areas of disjoint open caps of radius $30^\circ$ on the unit
+sphere, using $2/(1-\sqrt3/2)<15$. On the other hand
+\eqref{matrix} gives a trace of at least $16$ times the dimension
+of $W\cap\sh^\perp$. For $k=1$ we have $n\le17$ so this dimension
+is one. For $k=2,3$ it is at least $k-1$. The contradictions
+$4<16,\ 12<16,\ 28<32$ leave $k=0$. Now take $M=U$.
+
+For sharpness let $A_{17}$ be the lattice in $\Z^{18}$ of
+coordinate sum zero, of Gram determinant 18. Its dual in that
+hyperplane consists of vectors with all coordinates congruent
+modulo one. The classes are specified by common fractional part
+$i/18$ for $0\le i<18$. Their least squared lengths are
+$i(18-i)/18$, attained by taking $i$ coordinates equal to
+$i/18-1$ and the others $i/18$. Transferring one between any
+entries differing by two or more strictly lowers the cost.
+Pairings of classes $i,l$ are $-il/18$ modulo one.
+Adjoin class 6 to $A_{17}$, giving an integral lattice $C$ of
+index three over $A_{17}$. Its dual uses exactly the classes
+with $3\mid i$, so $\m(C^*)=2$. Its determinant of two precludes
+any unimodular overlattice in the same space.
+\end{proof}
+\section{The root and shadow moment identity}\label{moments}
+
+We prove Lemma~\ref{identity} by comparing the first terms at
+two cusps. This also supplies the small amount of classification
+needed below. Put $q=e^{\pi i z}$ in the upper half-plane and use
+\[
+  \theta_3=\sum_{m\in\Z}q^{m^2},\qquad
+  \theta_4=\sum_{m\in\Z}(-1)^m q^{m^2},\qquad
+  \theta_2=\sum_{m\in\Z+1/2}q^{m^2},\qquad
+  D=\frac{\theta_2^4\theta_4^4}{16}.
+\]
+Thus $D=q-8q^2+O(q^3)$. For $P=1$ or a homogeneous harmonic
+quadratic polynomial, of degree $\ell=0$ or $2$, write
+$\Tht_{U,P}=\sum_{u\in U}P(u)q^{|u|^2}$. Let $H$ be the whole
+shadow. Poisson summation with Fourier kernel $e^{-2\pi i x\cdot y}$
+gives
+\begin{align}
+  \Tht_{U,P}(-1/z)&=(-iz)^{n/2}z^\ell\Tht_{U,P}(z),\label{poiss}\\
+  \Tht_{U,P}(1-1/z)&=(-iz)^{n/2}z^\ell\Tht_{H,P}(z).\label{shad}
+\end{align}
+Indeed the Fourier transform of $P(x)e^{-\pi i|x|^2/z}$ equals
+$(-iz)^{n/2}z^\ell P(y)e^{\pi i z|y|^2}$ by differentiation,
+since the trace term vanishes. The shift by one introduces the
+character defining $H$.
+Set $a=|\roots|-2n(23-n)$ and $b=\sum_{v\in\roots}P(v)$ for
+$\ell=2$. We claim
+\begin{align}
+  \Tht_{U,1}&=\theta_3^n-2nD\theta_3^{n-8}
+                         +aD^2\theta_3^{n-16},\label{theta0}\\
+  \Tht_{U,P}&=bD^2\theta_3^{n-16}(\theta_4^4-\theta_2^4)
+                                  \qquad(\ell=2).\label{theta2}
+\end{align}
+The displayed expressions are holomorphic in the upper half-plane
+also for negative powers, by the Jacobi triple product.
+Under $z\mapsto z+1$ the functions $\theta_3,\theta_4$ are
+exchanged and $\theta_2$ is multiplied by $e^{\pi i/4}$.
+Under $z\mapsto-1/z$ all gain the factor $(-iz)^{1/2}$, with
+$\theta_2,\theta_4$ exchanged, by Poisson summation.
+Consequently the right sides have period two and satisfy
+\eqref{poiss}. For each identity the difference $f$ of the two
+sides is $O(|q|^3)$ as $\Im z\to\infty$ by matching coefficients,
+using the absence of unit vectors.
+
+Here are details showing that this forces $f=0$. Let
+$w=n/2+\ell$ and $g(z)=1-1/z$. By \eqref{shad} and the theta
+transformations above,
+\[
+    |z|^{-w}|f(g(z))|=O(1+|q|^{(n-16)/4}).
+\]
+In fact $\theta_3(g(z))=(-iz)^{1/2}\theta_2(z)$ with
+$\theta_2(z)\sim 2q^{1/4}$, and the other normalized factors
+are bounded. Put $\Delta=(\theta_2\theta_3\theta_4)^8/256$.
+This has no zeros in the upper half-plane by the same product,
+is of order $q^2$ at infinity, and has the absolute transformation
+law of weight 12. The expression
+\[
+  \frac{|f(z)f(z+1)f(g(z))|}{|z|^w|\Delta(z)|^{w/4}}
+\]
+is invariant under $z\mapsto-1/z$ and $z\mapsto z+1$ by
+\eqref{poiss} and period two, using $g(z+1)=-1/(g(z)-2)$.
+It tends to zero at infinity, since
+$6+\min(0,(n-16)/4)>w/2$. It is locally the modulus of a
+holomorphic function. The maximum principle on the usual
+fundamental domain, with boundary points viewed in the upper
+half-plane by invariance, forces it to vanish identically.
+This proves \eqref{theta0} and \eqref{theta2}.
+
+Now apply \eqref{shad} and compare the coefficient of $q^{j/4}$.
+At $g(z)$ the factors $D$ and $\theta_4^4-\theta_2^4$, divided by
+$(-iz)^4$ and $(-iz)^2$ respectively, become
+$-\theta_3^4\theta_4^4/16$ and $\theta_3^4+\theta_4^4$. Thus
+\begin{equation}\label{coefs}
+     |\sh|=2^{j-8}a,\qquad
+     \sum_{u\in\sh}P(u)=-2^{j-7}b\qquad(\ell=2).
+\end{equation}
+The negative sign uses $(-iz)^2/z^2=-1$.
+These equations apply even for $j<0$ by taking the coefficients
+on the left as zero. The second identity gives vanishing of the
+traceless part of the left side in \eqref{matrix}, and the first
+gives its trace
+$2|\roots|+2^{7-j}|\sh|j/4=n(4(23-n)+2^{5-j}|\sh|)$.
+This proves Lemma~\ref{identity}.\qed
+\section{The packing consequence}
+
+Put $C=\sqrt2 L^*$. This is integral by \eqref{period}. Also
+$\m(C^*)\ge2$ since $C^*=L/\sqrt2$ and $\m(L)\ge4$. For $M$
+given by Theorem~\ref{extension}, the packing scaled to
+$Y=X/\sqrt2$ is a union of $h$ distinct translates of $M$
+and has minimum squared separation at least two. In particular
+$\m(M)\ge2$, and
+\begin{equation}\label{h}
+                      \rho=h/256.
+\end{equation}
+We translate $Y$ to include zero.
+
+\subsection{The three unimodular models}
+
+For the reader's convenience we recover the models. At $n=16$ in
+\eqref{matrix}, $\sh=\{0\}$ if $M$ is even and is empty otherwise.
+Thus the roots span and their second moment matrix is $60I$ or
+$28I$, respectively. They are closed under root reflections by
+integrality. Each irreducible component has number of roots divided
+by rank equal to 30 or 14, respectively, by taking the trace on
+that component. Use the simply laced classification \cite{ade},
+with ratios $i+1, 2i-2,12,18,30$ for
+$A_i,D_i,E_6,E_7,E_8$. In rank sixteen the possibilities are
+$D_{16}$ or $E_8^2$ in the even case, $D_8^2$ in the odd case
+($A_{13}$ leaves rank three unfilled).
+
+Write $D_d$ for the vectors of even coordinate sum in $\Z^d$,
+$s_d=\ones/2$, $v_d=e_1$ and $D_d^+=D_d+\Z s_d$ for $d=8,16$.
+Here $D_d^*/D_d$ is represented by $0,v_d,s_d,v_d+s_d$, of
+orders at most two and least squared lengths $0,1,d/4,d/4$.
+A coordinate sign change exchanges the last two classes.
+Thus the even models are $D_{16}^+$ and $E_8^2$, where
+$E_8=D_8^+$ is already unimodular.
+
+In the odd case, omit subscripts at $d=8$. We need an index
+four enlargement of $D_8^2$ without units or new roots. No
+nontrivial class can have one projection zero. The classes therefore
+form the graph of a bijection on $D_8^*/D_8$ fixing zero, which
+cannot fix $v$ since $(v,v)$ would be a root. Up to the sign
+changes above, the model is
+\begin{equation}\label{odd}
+                 M=D_8^2+\Z(s,v)+\Z(v,s).
+\end{equation}
+It is integral and unimodular, with minimum two. In particular
+this must be the case if $C$ is odd.
+
+\subsection{Rounding in one block}
+
+For a point in $\R^d$, $d=8$ or 16, round to integers or to
+half-odd-integers in the whole block. Choose the type giving the
+smaller total absolute error. Write $u_i$ for the absolute errors,
+$0\le u_i\le1/2$, so $\sum u_i\le d/4$, and put $H=\max u_i$.
+Either prescribed parity of the integer parts relative to this
+type can be achieved, by changing one coordinate if necessary,
+with squared cost at most
+\begin{equation}\label{round}
+   \sum u_i^2+1-2H\le 1+(d/4-2)H\le d/8 .
+\end{equation}
+Indeed, use a coordinate with error $H$. For $d=8$, equality
+requires either $H=0$ (a corner, all coordinates of one type), or
+$\sum u_i=2$ and each $u_i$ zero or $H$. In the latter case the
+two types tie.
+\subsection{The even models}
+
+We include the short count from \cite{even}. A difference $z$ of
+representatives of distinct translates has squared distance at
+least two from $M$. For $M=D_{16}^+$, \eqref{round} shows that
+there must be exactly eight half-odd-integer coordinates, with
+the rest integral. Thus the representatives are described by
+binary words of length sixteen with pairwise Hamming distances
+eight. The corresponding sign rows are orthogonal, so $h\le16$.
+Also $2z\in M$.
+
+For $M=E_8^2$, both blocks must be at squared distance one
+from $E_8$. In either block, say with displacement $a$, we have
+$2a\in E_8$. Indeed a corner or four half-odd-integers and four
+integers give this immediately. Otherwise both types tie and
+equality applies also to the complementary errors $1/2-u_i$.
+If any error is zero in either list, all entries of the two lists
+are zeros or halves. In the remaining case all errors are $1/4$.
+Write $a=m+\epsilon/4$ with $m\in\Z^8$ and $\epsilon_i=\pm1$.
+Both $m$ and $m+\epsilon/2$ must fail their respective parities,
+since their squared costs are $1/2$. So there are evenly many
+negative signs, proving the assertion.
+
+On $E_8/2E_8$ consider $Q([b])=|b|^2/2\bmod 2$. Its polar form
+is the inner product modulo two and is nondegenerate by
+unimodularity. Here $[2a]\ne0$ and $Q([2a])=0$, since we may
+first subtract a nearest vector from $a$. Taking the first blocks
+of the representatives doubled gives $h$ distinct classes,
+including zero, whose pairwise differences have $Q=0$. Their
+span is orthogonal to itself and hence has dimension at most four.
+Again $h\le16$, with $2z\in M$.
+
+\subsection{The odd model}
+
+In \eqref{odd}, the four glue classes give exactly one parity
+choice for each pair of coordinate types. For a fixed type in
+one block its required parity changes when the other type is
+switched. Apply \eqref{round} independently in the two blocks
+of $z$ above, then correct parities. Both blocks must cost
+exactly one for every minimizing choice of types.
+
+If one block ties, switching its type makes it possible to round
+the other without a parity correction. That other block must
+therefore have uncorrected cost one, forcing exactly four
+half-odd-integers and four integers by
+$\sum u_i^2\le\frac12\sum u_i\le1$. In particular it ties too,
+and the argument applies in both directions. Conversely these
+two patterns together give squared distance exactly two, for
+all choices of integer parts. If neither block ties, both are
+corners. Both parities must be wrong, so $z$ lies in exactly
+the class of
+\[
+                            p=(v,v)\pmod M .
+\]
+This class does have squared distance two, as switching type
+costs two even in one block. In both cases $2z\in M$.
+Associate to each representative in each block the binary word
+recording half-odd-integer positions, taken up to complementation.
+Adding $M$ does not change the class of either word. Distinct
+translates have either the same two word classes and difference
+$p$ modulo $M$, or words differing in four positions in each
+block. Thus the distinct first classes are matched bijectively
+with distinct second classes, with at most two translates per
+match. There are at most eight matches by orthogonality of the
+sign rows in the first block. This proves $h\le16$.
+
+Moreover we can complete to sixteen translates. First fill each
+missing partner by adding $p$. In each block the partial list
+of word classes, including zero, can be completed to eight.
+Indeed, take the binary span of the words together with $\ones$.
+All weights in it are divisible by four, since the generators
+have this property and are mutually orthogonal modulo two.
+The span has dimension at most four by self-orthogonality. It
+extends to dimension four while preserving these properties.
+To see this, starting with $\ones$ we can add the word supported
+on $1234$, then $1256$, then $1357$. At either intermediate
+dimension a basis after $\ones$ has one word of weight four,
+or two such words meeting in two positions, so we can arrange the
+indicated prefixes by permuting coordinates. The final space
+modulo $\ones$ gives the eight classes. Match the unused classes
+arbitrarily between blocks and take half the new word pairs as
+representatives, together with their partners. Each new pair of
+classes has the required distances to all other matches.
+
+At $h=16$ the vector $p$ must be a period of $Y$. If $L$ is
+the full period lattice, $L/\sqrt2=C^*$ contains $M+\Z p$.
+This in turn contains the even unimodular lattice
+$D_{16}^+$, since $p$ supplies the missing integer parity and
+$(s,v)+(v,s)-p=(s,s)$. Consequently $C\subseteq D_{16}^+$
+would be even, proving the strict bound for odd $C$.
+
+\newpage
+For attainment, delete one translate of $M$ from a completed
+example. The stabilizer of the remaining fifteen translates in
+$\R^{16}/M$ is trivial. Every period modulo $M$ has order at most
+two by the difference description and a nonzero one would pair
+the translates without fixed points. Thus $L=\sqrt2 M$ is now
+the full period lattice, giving odd $C=M$ and $h=15$.
+
+Finally in all models $2z\in M$ and $z$ has squared distance
+two from $M$. Hence all vectors in $z+M$ have integral squared
+length, by expansion around a shortest one. The same holds in
+$M$ itself. Scaling back to $X$ and using \eqref{h} proves
+Theorem~\ref{packing}.\qed
+\section{Checking the hypothesis}
+
+There is an elementary finite test for any given lattice of periods
+$L$. It suffices to check $2u\cdot v\in\Z$ on all pairs of vectors
+of $L^*$ of squared length less than $25/2$. In fact those vectors
+generate $L^*$, as we recall from the argument in \cite{even}.
+Let $g(x)=p(1-|x|^2)$ in the unit ball, and zero outside, with
+$p(t)=t+t^2+14t^3$. For $z\in\R^{16}$ periodize
+$e^{2\pi i z\cdot x}g(x)$ by $L$ to give $f$. There are no
+overlapping interiors and $g$ vanishes at the boundary, so Parseval
+on the period torus gives
+\[
+ 4\pi^2\dist(z,L^*)^2
+ \le\frac{\|(\nabla-2\pi i z)f\|_2^2}{\|f\|_2^2}
+ =\frac{4\int_0^1 u^8 p'(1-u)^2\,du}{\int_0^1 u^7 p(1-u)^2\,du}
+ =\frac{23760}{193}<\frac{25}2\pi^2.
+\]
+Thus any $v\in L^*$ with $|v|^2\ge25/2$ admits $u\in L^*$ with
+$|v-2u|<|v|$, by taking $z=v/2$. Both $u$ and $v-u$ are shorter
+than $v$, giving generation by induction. This test takes no
+account of possible cancellations in sums of phases over the sites.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ade}
+G.~Heckman, \emph{Coxeter Groups}, Chapter~2,
+\href{https://www.math.ru.nl/~heckman/CoxeterGroups.pdf}{lecture notes}.
+\bibitem{meyer}
+J.-P.~Serre, \emph{A Course in Arithmetic}, Springer, 1973,
+\href{https://www.math.purdue.edu/~jlipman/MA598/Serre-Course\%20in\%20Arithmetic.pdf\#page=52}{Chapter~IV}.
+\bibitem{even}
+\emph{Reciprocal integrality and packings in dimension sixteen},
+companion draft, \code{dual/dual.pdf}.
+\bibitem{phase}
+\emph{Four-site phase averages and the period lattice},
+companion draft, \code{repeated/phase/phase.pdf}.
+\end{thebibliography}
+\end{document}

@@ -56,3 +56,16 @@ $$
 Use polynomial continuation at $R=0$. Taking $F_\ell$ affine in $r(x)$ reduces evaluation of each projected term to a quadratic in one variable. For a fixed angular triple the remaining radial maximization uses three such functions, three prices at individual vertices and three functions of pairs of labels. The coupled test needs no estimate that replaces the incident angle constraints by a worst-case radius at the other end.
 
 Finding coefficients for this test on a finite mesh would still leave the continuous sign problem.
+## Retaining both end labels
+
+More generally use a projected positive semidefinite kernel on **labelled** directions at each fixed root. In the display above use
+$$
+ \langle F_\ell(u;x,y),F_\ell(v;x,z)\rangle
+$$
+for a root with label $x$, leaves with labels $y,z$ and root products $u,v$ respectively. In the sufficient condition take $W_i$ with these labels, and take $D_j(t_i)$ with labels $x_j$ at the root and $x_k$ at both leaves. The same proof works. The last sum in that proof now uses the diagonal for the actual repeated leaf $k$ at root $j$.
+
+The [search](search/README.md) takes
+$$
+ F_\ell(t;x,y)=A_\ell(t)+r(x)B_\ell(t)+r(y)C_\ell(t)+r(x)r(y)D_\ell(t),
+$$
+with vector-valued functions in this formula. At a fixed root the resulting product is quadratic in the root parameter and affine in each of the others. Thus a precomputation of twelve coefficients per pair of incident angles and degree suffices. The two coefficients with the first power of the root label and an individual leaf label include contributions from $A_\ell,D_\ell$ as well as $B_\ell,C_\ell$. Keeping the order of the two incident edges consistent matters in this expansion.

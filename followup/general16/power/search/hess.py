@@ -21,8 +21,11 @@ def spectra(f, X, y):
         C = basis(t0, f.deg[k], k)
         if k <= 14:
             Z = radial(t0)
-            U = np.column_stack([C, Z * r.reshape(-1, 1)]) @ A / N
-            V = np.column_stack([C, Z * s.reshape(-1, 1)]) @ A / N
+            R0 = Z * r.reshape(-1, 1)
+            S0 = Z * s.reshape(-1, 1)
+            T0 = Z * (r * s).reshape(-1, 1)
+            U = np.column_stack([C, R0, S0, T0]) @ A / N
+            V = np.column_stack([C, S0, R0, T0]) @ A / N
         else:
             U = V = C @ A / N
         R = np.roll(U.reshape(len(t), 3, -1), 1, axis=1).reshape(len(t) * 3, -1)

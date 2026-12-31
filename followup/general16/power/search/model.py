@@ -19,11 +19,13 @@ FLOOR = float(os.getenv("PF", ".01"))
 RB = int(os.getenv("RB", "1"))
 MX = int(os.getenv("MX", "9"))
 NR = 7 + MX
+LEAF = float(os.getenv("LEAF", "1"))
+INTER = float(os.getenv("INTER", "1"))
 FS = float(os.getenv("FS", "2."))
 OFFSETS = np.array([0.0, *map(float, filter(None, os.getenv("BS", "").split(",")))])
 
 
-def enrich(f):
+def enrich(f, npieces=1):
     old = len(f.b) // len(f.slope)
     assert old * len(f.slope) == len(f.b)
     if len(OFFSETS) > len(f.slope):
@@ -32,13 +34,38 @@ def enrich(f):
         f.slope = OFFSETS
     for k, c in enumerate(f.F[:15]):
         count = len(c) - f.deg[k] - 5
-        assert count <= NR
-        f.F[k] = np.pad(c, ((0, NR - count), (0, 0)))
+        assert count <= NR * npieces and count % npieces == 0
+        b = len(c) - count
+        extra = np.pad(
+            c[b:].reshape(npieces, -1, c.shape[1]),
+            ((0, 3 - npieces), (0, NR - count // npieces), (0, 0)),
+        )
+        f.F[k] = np.vstack([c[:b], extra.reshape(-1, c.shape[1])])
     return f
 
 
 def weight(h):
     return (1 - h / H) ** POW
+
+
+ANCHOR = float(os.getenv("ANCHOR", ".6"))
+SHAPE = float(os.getenv("SHAPE", "0"))
+
+
+def pairbase(x, nd):
+    r = radius(x)
+    if SHAPE == 0.0:
+        return np.ones((*x.shape, nd)), r[..., None] * np.ones(nd)
+    a = ANCHOR
+    deg = np.arange(1, nd + 1)
+    if SHAPE > 0:
+        R = lambda x: (1.0 + np.asarray(x)[..., None] / 4.0) ** (deg * SHAPE * 0.5)
+    else:
+        R = lambda x: (1.0 - np.minimum(np.asarray(x)[..., None] / H, 0.82)) ** (SHAPE * deg / 7.0)
+    w = R(x)
+    v = R(a)
+    r0 = radius(a)
+    return w * (1.0 + r[..., None] / r0 * (1.0 / v - 1.0)), w * (r[..., None] / v)
 
 
 def T(x, y):
@@ -192,6 +219,9 @@ class Fit:
         np.savez(
             name,
             size=self.N,
+            anchor=ANCHOR,
+            shape=SHAPE,
+            parts=3,
             slope=self.slope,
             mx=MX,
             rb=RB,
@@ -212,8 +242,11 @@ class Fit:
             * step
             / n**2
         )
-        bs = np.outer(np.minimum(1.0, 4.0 / (0.5 + self.slope**2)), bs).ravel()
-        return bs, fr
+        speed = float(os.getenv("BF", "1"))
+        cutoff = float(os.getenv("BC", "2"))
+        bs = np.minimum(speed * bs, 0.001)
+        bs = np.outer(np.minimum(1.0, cutoff**2 / (0.5 + self.slope**2)), bs).ravel()
+        return bs, fr * float(os.getenv("RF", "1"))
 
     def prep(self, deg=DEG, rank=RANK):
         R = []
@@ -231,7 +264,7 @@ class Fit:
                 B = tran(radial(q), 12.0) * FS
                 from scipy.linalg import block_diag
 
-                A = block_diag(A, B)
+                A = block_diag(A, B, B * LEAF, B * INTER)
             r = np.linalg.svd(np.linalg.solve(A, c), full_matrices=False)[2]
             self.F[k] = c @ r.T
             R.append(A * min(dimension(16, k) ** 0.45, 320.0))
@@ -254,14 +287,15 @@ class Fit:
         for k in range(1, len(self.b) // len(self.slope)):
             ps.append(((14 + 2 * k) * t * ps[-1] - k * ps[-2]) / (14 + k))
         pair = np.stack(ps[1:], axis=-1)
-        R, S = rows(radius(x))
+        L0, L1 = pairbase(x, pair.shape[-1])
         cols = []
         for a in self.slope:
-            h = 1 + a * R
-            j = 1 + a * S
-            w1 = gamma * h * j
-            w2 = gamma * (0.5 * h * h * y / (N - y) + 0.5 * j * j * z / (N - z))
-            cols.append((pair * w1[..., None]).mean(axis=1) + w2.mean(axis=1)[:, None])
+            h, j = rows(L0 + a * L1)
+            w1 = gamma[..., None] * h * j
+            w2 = gamma[..., None] * (
+                0.5 * h * h * (y / (N - y))[..., None] + 0.5 * j * j * (z / (N - z))[..., None]
+            )
+            cols.append((pair * w1 + w2).mean(axis=1))
         pair = np.column_stack(cols)
         fees = charges(X, self.rules, N)
         diag = np.zeros_like(t)
@@ -279,9 +313,10 @@ class Fit:
             f0 = (q0 @ c[: q0.shape[1]]).reshape(len(t), 3, -1)
             if k <= 14:
                 z0 = radial(vals)
-                g0 = (z0 @ c[-NR:]).reshape(len(t), 3, -1)
-                fj = f0 + R[..., None] * g0
-                fk = f0 + S[..., None] * g0
+                g0, g1, g2 = [(z0 @ c1).reshape(len(t), 3, -1) for c1 in np.split(c[-3 * NR :], 3)]
+                both = f0 + (R * S)[..., None] * g2
+                fj = both + R[..., None] * g0 + S[..., None] * g1
+                fk = both + S[..., None] * g0 + R[..., None] * g1
             else:
                 fj = fk = f0
             # at root i: v=t_k uses fj for edge k; u=t_j uses fk for edge j
@@ -305,7 +340,13 @@ class Fit:
                     all1 = z0.reshape(len(t), 3, -1).transpose(0, 2, 1) @ (
                         R[..., None] * uj + S[..., None] * uk
                     )
-                    all0 = np.concatenate([all0, all1], axis=1)
+                    all2 = z0.reshape(len(t), 3, -1).transpose(0, 2, 1) @ (
+                        S[..., None] * uj + R[..., None] * uk
+                    )
+                    all3 = z0.reshape(len(t), 3, -1).transpose(0, 2, 1) @ (
+                        (R * S)[..., None] * (uj + uk)
+                    )
+                    all0 = np.concatenate([all0, all1, all2, all3], axis=1)
                 out.append(
                     np.einsum("nab,ac->ncb", all0, self.trans[k], optimize=True).reshape(len(t), -1)
                     / (3 * N)
@@ -344,7 +385,7 @@ def read(name, NN=NN):
     f.deg = d["deg"]
     f.F = [d["F%d" % i] for i in range(len(f.deg))]
     f.slope = d["slope"] if "slope" in d else np.zeros(1)
-    return enrich(f)
+    return enrich(f, int(d["parts"]) if "parts" in d else 1)
 
 
 def test():

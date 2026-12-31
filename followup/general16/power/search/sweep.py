@@ -31,29 +31,37 @@ def grid(f, h, aa=None, limit=800, res=82):
     t = np.unique(np.r_[aa, cap.ravel()])
     t = t[(t >= -1) & (t <= cap.max() + 1.0e-10)]
     # coefficients of the polynomial in r
-    D = np.zeros((len(t), m))
-    fs = np.zeros((len(t), len(t), len(f.F), 3))
+    D = np.zeros((len(t), m, m))
+    fs = np.zeros((len(t), len(t), len(f.F), 12))
     for k, c in enumerate(f.F):
         z = basis(t, f.deg[k], k)
         L = z @ c[: z.shape[1]]
-        R = radial(t) @ c[-NR:] if k <= 14 else L * 0
-        z0 = L @ L.T
-        z2 = R @ R.T
-        z1 = L @ R.T
-        z1 += z1.T
-        fs[:, :, k, 0] = z0
-        fs[:, :, k, 1] = z1
-        fs[:, :, k, 2] = z2
-        D += (1 - t[:, None] ** 2) ** k * (
-            np.diag(z0)[:, None] + r * (np.diag(z1)[:, None] + r * np.diag(z2)[:, None])
+        R, S, Z = [radial(t) @ q for q in np.split(c[-3 * NR :], 3)] if k <= 14 else (L * 0,) * 3
+        p = L @ R.T
+        q = S @ L.T
+        b = L @ S.T
+        d = R @ S.T + L @ Z.T
+        e = R @ Z.T
+        g = S @ Z.T
+        fs[:, :, k] = np.stack(
+            (L @ L.T, p + p.T, R @ R.T, q, q.T, d, d.T, S @ S.T, e, e.T, g + g.T, Z @ Z.T), axis=-1
         )
+        vec = (
+            L[:, None, None, :]
+            + R[:, None, None, :] * r[None, :, None, None]
+            + S[:, None, None, :] * r[None, None, :, None]
+            + Z[:, None, None, :] * (r[:, None] * r)[None, :, :, None]
+        )
+        D += (1 - t[:, None, None] ** 2) ** k * np.sum(vec * vec, axis=3)
     ps = [np.ones_like(t), t]
     for k in range(1, len(f.b) // len(f.slope)):
         ps.append(((14 + 2 * k) * t * ps[-1] - k * ps[-2]) / (14 + k))
-    B = np.stack(ps[1:], axis=-1) @ f.b.reshape(len(f.slope), -1).T
-    v0 = 1 + np.outer(r, f.slope)
-    L0 = np.einsum("nd,xd,yd->nxy", B, v0, v0)
-    D0 = (v0**2) @ f.b.reshape(len(f.slope), -1).sum(axis=1)
+    B = np.stack(ps[1:], axis=-1)
+    U, V = pairbase(h, B.shape[-1])
+    v0 = U[:, None, :] + V[:, None, :] * f.slope[:, None]
+    bb = f.b.reshape(len(f.slope), -1)
+    L0 = np.einsum("nd,xsd,ysd,sd->nxy", B, v0, v0, bb, optimize=True)
+    D0 = np.sum(v0**2 * bb, axis=(1, 2))
     # endpoint charges
     d, e, a, b = f.rules.T
     v = np.maximum(0.0, 1 - np.abs(d * t[:, None] - e)) * f.fees
@@ -68,7 +76,7 @@ def grid(f, h, aa=None, limit=800, res=82):
     K = np.sum(v * L, axis=1)[:, None] - endpoint(a, b) - endpoint(b, a)
     # K=half left + half right, pair
     K = (K[:, :, None] + K[:, None, :]) * 0.5
-    diag = 0.5 * (D[:, :, None] * w + D[:, None, :] * w[:, None])
+    diag = 0.5 * (D * w + D.transpose(0, 2, 1) * w[:, None])
     dc = D0 * w / (n - w)
     P = L0 + 0.5 * (dc + dc[:, None]) + 3 * K + diag / (n - 1)
     P *= (n - 2) / (n - w - w[:, None])
@@ -123,7 +131,6 @@ def compare(f, h, res=82):
         raw[err.argmax()],
         sc[err.argmax()],
     )
-    # due to exclusion of off from normalization
     return X, y
 
 

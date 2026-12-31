@@ -42,7 +42,6 @@ extern "C" int scan(int N, int m, int nr, int nk, int np, const double *angles, 
                     const double *coef, const double *rhs, const double *features, const double *P,
                     const double *S, const double *rules, int count, double *output) {
   assert(nr <= limit);
-  auto loc = [=](int a, int b, int c) { return (a * m + b) * m + c; };
   vector<Pr> prices(m);
   for (int i = 0; i < m; i++) {
     double t = angles[i];
@@ -57,7 +56,6 @@ extern "C" int scan(int N, int m, int nr, int nk, int np, const double *angles, 
     }
   }
   vector<Item> best;
-  size_t n = size_t(m) * m * m;
   // triangular array only
   auto idx = [](int i, int j, int k) -> size_t {
     return size_t(k) * (k + 1) * (k + 2) / 6 + size_t(j) * (j + 1) / 2 + i;
@@ -74,17 +72,17 @@ extern "C" int scan(int N, int m, int nr, int nk, int np, const double *angles, 
         double t = angles[i];
         if (t > u * v + root + 2.e-11)
           break;
-        const double *L = features + ((size_t(j) * m + k) * nk) * 3,
-                     *M = features + ((size_t(i) * m + k) * nk) * 3,
-                     *R = features + ((size_t(i) * m + j) * nk) * 3;
+        const double *L = features + ((size_t(j) * m + k) * nk) * 12,
+                     *M = features + ((size_t(i) * m + k) * nk) * 12,
+                     *R = features + ((size_t(i) * m + j) * nk) * 12;
         double a = t - u * v, b = u - t * v, c = v - t * u, h = (1 - u * u) * (1 - v * v),
                q = (1 - t * t) * (1 - v * v), r = (1 - t * t) * (1 - u * u);
-        double A = 1, B = 1, C = 1, X = 0, Y = 0, Z = 0, ga[3] = {}, gb[3] = {}, gc[3] = {};
+        double A = 1, B = 1, C = 1, X = 0, Y = 0, Z = 0, ga[12] = {}, gb[12] = {}, gc[12] = {};
         for (int l = 0; l < nk; l++) {
-          for (int s = 0; s < 3; s++) {
-            ga[s] += A * L[l * 3 + s];
-            gb[s] += B * M[l * 3 + s];
-            gc[s] += C * R[l * 3 + s];
+          for (int s = 0; s < 12; s++) {
+            ga[s] += A * L[l * 12 + s];
+            gb[s] += B * M[l * 12 + s];
+            gc[s] += C * R[l * 12 + s];
           }
           double d = (13. + 2 * l) / (13. + l), e = l / (13. + l);
           double na = d * a * A - e * h * X, nb = d * b * B - e * q * Y, nc = d * c * C - e * r * Z;
@@ -95,6 +93,11 @@ extern "C" int scan(int N, int m, int nr, int nk, int np, const double *angles, 
           B = nb;
           C = nc;
         }
+        ga[1] += gb[4] + gc[4];
+        gb[1] += ga[4] + gc[3];
+        gc[1] += ga[3] + gb[3];
+        const double ab = ga[5] + gb[5] + gc[7], ac = ga[6] + gb[7] + gc[5],
+                     bc = ga[7] + gb[6] + gc[6], abc = ga[10] + gb[10] + gc[10];
         double da[limit], db[limit], dc[limit];
         for (int s = 0; s < nr; s++) {
           auto eval = [&](const double *p) { return p[0] + rhs[s] * (p[1] + rhs[s] * p[2]); };
@@ -113,9 +116,14 @@ extern "C" int scan(int N, int m, int nr, int nk, int np, const double *angles, 
           for (int s = 0; s < nr; s++) {
             if (p2[l * nr + s] < -1.e10)
               continue;
-            double w = da[l] + db[s] + p2[l * nr + s];
+            const double rl = rhs[l], rs = rhs[s];
+            double w = da[l] + db[s] + p2[l * nr + s] + rl * rs * (ab + rl * ga[8] + rs * gb[8]);
+            const double c1 = rl * (ac + rl * ga[9]) + rs * (bc + rs * gb[9]) +
+                              rl * rs * (abc + rl * ga[11] + rs * gb[11]),
+                         c2 = rl * gc[8] + rs * gc[9] + rl * rs * gc[11];
             for (int z = 0; z < nr; z++) {
-              double val = (w + dc[z]) + (p0[s * nr + z] + p1[l * nr + z]);
+              double val =
+                  (w + dc[z]) + (p0[s * nr + z] + p1[l * nr + z]) + rhs[z] * (c1 + rhs[z] * c2);
               double den = max(1.2, min(90., s0[s * nr + z] + s1[l * nr + z] + s2[l * nr + s]));
               if (val > worst * den) {
                 worst = val / den;

@@ -9,7 +9,7 @@ rng = np.random.default_rng(42)
 # Include nontrivial radius slopes in both families of positive kernels.
 f.b += rng.random(len(f.b)) * 1.0e-6
 for k, a in enumerate(f.F[:15]):
-    a[-NR:] += rng.normal(size=a[-NR:].shape) * 0.002
+    a[-3 * NR :] += rng.normal(size=a[-3 * NR :].shape) * 0.002
 s = np.array([0.0, 0.3, 0.8])
 t = np.unique(
     np.r_[-1.0, -0.875, -0.65, -0.48, -0.32, -0.05, -0.01, 0.18, 0.4, 0.5, T(s[:, None], s).ravel()]

@@ -1,5 +1,6 @@
 """Iterated linearized peak suppression. Not a proof."""
 
+import speed
 from sweep import *
 from hess import spectra
 
@@ -43,7 +44,7 @@ def solve(A, r, c, sc, floor=None, tol=2.0e-6):
             m = np.vstack([m, np.zeros((1, m.shape[1]))])
             b = np.r_[b, floor]
             u = np.r_[u, 1.0]
-        p, t, y = r9.minimax(m, b, u, tol)
+        p, t, y = speed.minimax(m, b, u, tol)
         bad = np.flatnonzero(p[: len(c)] < -ratio - 1.0e-7)
         if not np.setdiff1d(bad, idx).size:
             p[: len(c)] = np.maximum(p[: len(c)], -ratio)
@@ -131,6 +132,7 @@ def go(f, X, h, prefix="t", count=12, step=0.45, rate=0.86, res=64, prior=0):
     if hasattr(f, "first"):
         X0, y0, u0 = f.first
         correct(f, X0, y0, step, u0)
+        prior = int((y0 > 1.0e-8).sum())
     start = time.time()
     if X is None:
         X = initial(f, h)
@@ -159,14 +161,14 @@ def go(f, X, h, prefix="t", count=12, step=0.45, rate=0.86, res=64, prior=0):
         r = res + [0, 17, -6, 25, 9, 38][j % 6]
         z, v = grid(ff, h, res=r)
         rank = w.argsort()[::-1]
-        active = rank[: min(LIM + 90, int((w > 1.0e-8).sum()) + 24)]
+        active = rank[: int((w > 1.0e-8).sum()) + 20]
         tr.append(X[active])
         zz = X[take(X, q, 580, 4)]
         new = unique(np.vstack([X[active], z[:500], zz, *tr[-3:-1]]))
         if j % 3 == 2 or j + 1 == count:
             ff.save(prefix + str(j), x=X, z=z, y=v, advance=new, **info)
         print(
-            f"{j:3d} {time.time() - start:6.1f} dt {t1 - st:.2f} {msg} grid {v[0]:.4g} {z[0]}",
+            f"{j:3d} {time.time() - start:6.1f} dt {t1 - st:.2f} s{step:.2f} {msg} grid {v[0]:.4g} {z[0]}",
             flush=True,
         )
         prior = len(active)

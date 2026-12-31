@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Three binary selections for quarter squared distances},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}QUARTER SQUARED DISTANCES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\spanb}{\operatorname{span}_{\F_2}}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}Three binary selections for quarter squared distances\par}
+\medskip
+{\sffamily\color{leaf}A sharp bound on two fine grids in dimension sixteen\par}
+\bigskip
+
+We give a packing bound on an even unimodular lattice scaled by $1/\sqrt8$, assuming one of two alternating distance rules. A site restriction in this problem has three natural binary levels. At each level we discard a controlled mass. For counting positions that survive all three, we expand a product of indicators of even squared distances. At the end we use one point off the half grid to bound occupancy on the remaining even lattice.
+
+\section{Statement}
+
+Write $\dens(P)$ for upper uniform number density in $\R^{16}$, the limsup as $r\to\infty$ of the supremum of $\#(P\cap B_r(v))/\vol B_r(v)$ over centers $v$. Define $\mass(P)=256\dens(P)$. Use separation at least two. The Barnes--Wall lattice in this normalization has mass 16.
+
+\begin{theorem}\label{main}
+Let $U$ be even unimodular of rank sixteen. Let $P$ be any two-separated subset of a translate of $U/\sqrt8$. Suppose either
+\begin{equation}\label{rule}
+  \sin(\pi|x-y|^2/2)\le0\qquad (x,y\in P)
+\end{equation}
+or the reverse inequality throughout. Then
+\[
+  \dens(P)\le 1/16 .
+\]
+If any squared distance is an odd quarter, meaning an odd integer divided by four, then $\mass(P)<15.99$.
+\end{theorem}
+
+Thus the upper packing density for unit balls is at most $\pi^8/(16\cdot8!)$. For the displayed sign the allowed squared distances between distinct sites are four and the multiples of $1/4$ in $[6,8],[10,12],\ldots$. The theorem allows arbitrary occupation, including exceptional sites of zero limiting mass.
+
+Equivalently, the grid hypothesis asks that $\sqrt8\,\Z(P-P)$ be contained in an even unimodular lattice. For sites of full affine span with quarter squared distances this scaled lattice is even integral by polarization. In particular if its determinant (squared covolume) is a power of four, the hypothesis holds by \cite[Lemma 5]{outside}. This includes Barnes--Wall itself, with even squared distances and covolume sixteen, proving sharpness over the class. Both the grid and the sign assumptions are substantive. The unrestricted packing problem remains open.
+
+If there is no odd quarter, all squared distances are half-integral and the first assertion follows from \cite[Theorem 1]{cover}. The remainder of this paper proves the strict estimate. The main external geometric input to this part is the strengthened one-point comparison proved in \Sec{one}.
+\newpage
+\section{Binary selections and their costs}\label{general}
+
+Use expanding balls realizing $\mass(P)$ and pass to simultaneous limits of 256 times counts divided by volume for all the finitely many parts used below. Call these limits masses. Every label, adjacency and linear span will use \emph{all} sites, including sites from parts of mass zero. Ambient lattice cosets have their usual masses by the boundary estimate for balls.
+
+\paragraph{One selection.}
+Take labels in a finite binary quadratic space with quadratic form $q$ and polar form $[\,,\,]$. Say labels $i,j$ conflict if $q(i+j)=1$. For each occurring label $i$, let $k_i$ be the rank of the differences $i+j$ to all its conflicting labels. Suppose there are integer exponents $w_i$ with
+\begin{equation}\label{caps}
+ b_i\le 2^{-w_i},\qquad
+ w_i+w_j\ge k_i+k_j\quad\text{on conflicts},
+\end{equation}
+where $b_i$ is the mass at $i$. Use the greedy choice of \cite{half,pairs}, in the following form. In increasing order of $\kappa_i=(k_i+w_i)/2$, accept each label unless it conflicts with a previous acceptance. Break ties arbitrarily. Translating one acceptance to zero, the accepted labels span a totally singular space $T$. A conflict test on the acceptances is the affine function
+\[
+                        q(j)+[\,\cdot\,,j].
+\]
+Write $r$ for the rank on $T$ of the linear parts of all tests.
+
+\begin{lemma}\label{groups}
+On any sublist of rejected labels, assign each label to its first conflicting acceptance. In each nonempty group at $i$ use the least price $x$ of a member $j$, the individual price being $2^{\lfloor\kappa_j-\kappa_i\rfloor-1}$. Choose any representative attaining it.
+\begin{itemize}
+\item The representatives have independent affine tests, hence there are at most $r+1$. The mass of a group is at most $1/(4x)$, allowing $3/(8x)$ at the first acceptance. The total rejected mass is at most $r/2+3/4$.
+\item With an acceptance compatible with the entire sublist there are at most $r$ groups. The ordinary bound $1/(4x)$ holds throughout and the representative conflicts with accepted mass at most $x$. This last assertion also holds without the common acceptance if the representative is outside $T$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Independence is triangular on assigned acceptances. A common zero gives independence of linear parts. For a conflict $i,j$, \eqref{caps} gives $w_j\ge k_i+\kappa_j-\kappa_i$ by rearranging. Thus each group member has mass at most $2^{-k_i}/(2x)$. In the $k_i$-space at most three quarters of its vectors have quadratic value one. Indeed the restriction is linear or there is a plane with nonzero polar form, on each translate of which the four values sum to one modulo two. A compatible acceptance $i'$ for the group gives the stronger count $2^{k_i-1}$, since $i+j$ pairs to one with $i+i'$. This also works with the first acceptance for every later group.
+
+In reverse a conflicting acceptance $v$ of $j$ has $\kappa_v\ge\kappa_i$, so $w_v\ge k_j+\kappa_i-\kappa_j$. By integrality its mass is at most $2^{-k_j}(2x)$. For $j\notin T$ the differences lie in $j+T$, missing zero, hence number at most $2^{k_j-1}$. A common compatible acceptance forces $j\notin T$ since otherwise the test is constant. Finally $x\ge1/2$ gives the total bound.
+\end{proof}
+\newpage
+\begin{lemma}\label{classes}
+Group labels into classes by their lists of conflicting labels. The mass of any class times the total mass of the classes conflicting with it is at most $1/4$. If accepted mass is at least $F$ and there are $j$ groups of price $1/2$ on the sublist compatible with a heaviest accepted class, the rejected mass conflicting with this class is at most
+\[
+             \frac{2^{r-j}}{4(F-j/2)}\qquad (F>j/2).
+\]
+\end{lemma}
+\begin{proof}
+For clarity we repeat the class argument of \cite{pairs} with \eqref{caps}. Translate to an occurring label at zero and work in the span of occurring labels. Quotient by the kernel of $q$ on the polar radical of this span. The quadratic form descends and equality in the quotient is exactly identity of lists, by testing at zero and polarizing. Each class is accepted or rejected as a whole.
+
+Let $s_C$ be the rank of the differences to conflicting classes in this quotient. For conflicting classes $C,D$ take maximum mass labels $i,j$ respectively. There are at most $2^{k_i-s_C}$ labels in $D$ by projection from the $k_i$-space. Applying the same argument to $C$ and using \eqref{caps} bounds the product of class masses by $2^{-s_C-s_D}$. If every class conflicting with $C$ has rank at least two this proves the product assertion by summation. Otherwise one of these classes $D$ sees only $C$. Then $D+C$ is in the polar radical of the $s_C$-space, since $q(D+E)=0$ for every $E$ conflicting with $C$. Translation by $D+C$ exchanges the two quadratic values. Hence at most $2^{s_C-1}$ classes conflict with $C$, and each has rank at least one.
+
+On acceptances all distinctions come from the tests of rank $r$. Avoiding the $j$ representatives leaves at most $2^{r-j}$ classes by independence, with mass at least $F-j/2$ by \Lem{groups}. The product assertion now gives the claimed estimate.
+\end{proof}
+
+\section{Three nested choices}\label{flag}
+
+Start on $O=U/\sqrt8$. The labels in each row are residues of the indicated vectors modulo twice the lattice in the last column. Use half squared norm modulo two as the quadratic form on these residues. The table gives the conflict condition for squared distance $d$.
+\[
+\begin{array}{c|c|c|c|c|c}
+\text{input}&\text{accepted}&\text{ambient}&\text{label}&\text{conflict}&\text{lattice}\\\hline
+P&Y&O&\sqrt8\,x&4d\ \text{odd}&U\\
+Y&X&N&2x&2d\ \text{odd}&L_0\\
+X&Z&B&\sqrt2\,x&d\ \text{odd}&\sqrt2 B
+\end{array}
+\]
+After each selection take the origin at an accepted site. The three lattices in the last column are even unimodular. Indeed in each row complete the totally singular space of accepted labels to a totally singular eight-space. The inverse image in the ambient grid is the next grid, giving
+\begin{equation}\label{chain}
+ O\supseteq N=L_0/2\supseteq B\supseteq L,\qquad
+ 2O\subseteq N,\quad 2N\subseteq B,\quad 2B\subseteq L .
+\end{equation}
+Each index is 256. The inverse image in the last column divided by $\sqrt2$ is even integral of covolume one, giving $L_0,\sqrt2 B,L$ successively. Every rejected label conflicts with an acceptance so the grid intersections with $P$ are exactly $Y,X,Z$.
+\newpage
+To justify the completions, the binary forms are nonsingular of plus type. Here is a determinant check. Split the Gram matrix modulo eight into orthogonal binary planes using pairs with odd product and eliminating cross entries by the invertible plane matrices. In a plane with diagonal $2a,2b$ the determinant is $-1$ or $3$ modulo eight according as $ab$ is even or odd. The latter planes are anisotropic modulo two. Since changes of basis have odd determinant and the full determinant is one, there are evenly many of them. Two anisotropic planes together have a totally singular diagonal two-space. To extend a given totally singular space, split off hyperbolic planes beginning with vectors of this space, subtracting multiples of the first vector of each plane to make the other given vectors orthogonal to the plane. The determinant test on the complement again gives evenly many anisotropic planes.
+
+\begin{lemma}\label{lifts}
+All three selections admit the bounds \eqref{caps}. At the middle selection a label in conflict at the top level with any site of $P$ has the additional bound $b_i\le 2^{-w_i-1}$.
+\end{lemma}
+\begin{proof}
+We count available residues, without assuming that sites fill them. Take the innermost selection first. Identify its labels with $B/2B$ with quadratic form $|x|^2\bmod2$ and polar form $[x,y]=2x\cdot y\bmod2$. Each label has ambient mass one. Shifting $x$ by $2v$, $v\in B$, changes the squared distance to $z$ by $4v\cdot(x-z)$ modulo four. Against an odd neighbor only one odd residue passes the sign test. Thus differences of possible shifts annihilate the $k_i$ directions of conflicts under the polar form. This gives $w_i=k_i$.
+
+\paragraph{Middle selection.}
+A label here has ambient mass 256. Within label $i$ let $l_i$ be the codimension, in $L_0/2L_0$, of the span of within-label site differences. They belong to $L_0$ since labels are $2x\bmod2L_0$. Differences of shifts $2v$, $v\in L_0$, must annihilate the $k_i$ directions of conflicts modulo two by the same reasoning. Indeed the change in squared distance is even and only two consecutive half-integers are allowed modulo four on a conflict. Hence $w_i=k_i+l_i-8$ works for individual masses.
+
+For conflicting labels $i,j$ put $a=i+j$. For differences $v,w\in L_0$ within the two labels, respectively, the four cross distances give
+\[
+             v\cdot w=(v\cdot a)(w\cdot a)\pmod2 .
+\]
+In fact their mixed difference is $\pm2v\cdot w$. Of the two permitted consecutive values, the choice switches across a row or column precisely according to the corresponding bit on the right, by expanding the square. The mixed difference is two modulo four precisely if both bits switch. This pairing modified by the rank-one term is nonsingular, as $v\mapsto v+(v\cdot a)a$ is an involution. Hence $l_i+l_j\ge16$, proving the edge bound.
+
+Top conflict with $t$ is constant on a middle label since $L_0\subseteq 2O$ (use $L_0=2N$). If it holds then $t\notin N$. Further shifts $4v$ with $v\in L_0$ preserve the middle restrictions and change squared distance to $t$ by $-2v\cdot(4t)$ modulo four. This toggles a nonendpoint value by two for half the shifts since $4t\in L_0\setminus2L_0$. It proves the additional bound.
+\newpage
+\paragraph{Top selection.}
+Write $u=\sqrt8\,x$ and $Q(u)=|u|^2/2$. Distances in squared units are $Q(u-z)/4$ using scaled vectors $u,z\in U$. A top label $i=u\bmod2U$ has ambient mass $2^{16}$. The first lifts are the occurring classes modulo $4U$ within it. In $U/2U$ let $D_i$ be the span of their differences divided by two. For a conflict with $j$ put
+\[
+ a=i+j,\qquad d_i'=\dim(D_i+\langle a\rangle),\qquad
+ d_j'=\dim(D_j+\langle a\rangle).
+\]
+We claim
+\begin{equation}\label{top}
+                  b_i\le 2^{-k_i+d_i'-d_j'} .
+\end{equation}
+
+Inside each first lift choose a scaled site $u_0$. Separate the possible second lifts $u=u_0+4v\bmod8U$ according to $v\cdot a\bmod2$. Within either bit, a change by $4w$ changes the squared distance to each site $z$ in $j$ by $w\cdot(u-z)$ modulo four, an even integer modulo four. This must be zero since on an odd quarter only one of two opposite phases passes. Subtraction for different $z$ in $j$ shows $w$ orthogonal modulo two to $D_j$ as well as $a$. Hence at most $2^{16-d_j'}$ second lifts per bit occur.
+
+If $a\notin D_i$ use both bits for each of at most $2^{d_i'-1}$ first lifts. Otherwise pair the possible first lifts in the affine span by the shift $2a\bmod4U$. If both members occur, all distances between them are odd in squared units, since a difference $2b$ gives $Q(b)$ with $b\bmod2U=a$. Comparing to any one site in the other member shows that a change by $4w$ with $w\cdot a$ odd is impossible. It would toggle the odd residue by two. Thus each member allows only one bit. If only one occurs we can use both bits there. Again there are at most $2^{d_i'}$ choices of first lift and bit combined.
+
+Finally, within a second lift, a change $8w$ changes the squared distance to $z$ by $2w\cdot(u-z)$ modulo four, giving $k_i$ independent binary restrictions. Multiplying the three fractions $2^{d_i'-16}$, $2^{-d_j'}$ and $2^{-k_i}$ by the ambient mass gives \eqref{top}. Use the maximum of $k_i-d_i'+d_j'$ over conflicts for $w_i$. The corrections for any one edge cancel from its two ends, giving \eqref{caps}. A label without conflicts can use its ambient mass.
+\end{proof}
+
+From now on translate to a site of $Z$ as origin. This preserves all differences of labels used above. Denote by $n,m$ the ranks $r$ of the first and second selections. Put
+\[
+   H=\spanb(X\bmod L)\ \subseteq B/L,\qquad h=\dim H .
+\]
+Then $0\le n,m,h\le8$, and the linear rank of the last selection is at most $h$. Indeed its accepted labels lie in $L/2B$, and the tests on them factor through $H$ in their linear parts. The mass of $Z$ will be denoted $A$.
+\newpage
+\section{Counting even endpoints}\label{endpoints}
+
+For a point $z\in L$ each test site $t$ gives a sign condition on $|z-t|^2$. Both a phase and its opposite pass exactly at an even squared distance, called an endpoint. This event prescribes the character
+\begin{equation}\label{prescription}
+                 z\cdot t= |t|^2/2\bmod1
+\end{equation}
+since $L$ is even. By unimodularity the characters have indices $t\bmod L$ in $O/L$. Test sites can be treated separately even if different tests give characters with the same index.
+
+Choose $n$ actual top witnesses $t_i\in P$ whose linear parts on $Y$ are independent. In particular they are independent modulo $N$ since the linear forms are $8t_i\cdot y\bmod2$ and $N$ annihilates $Y$ for this pairing. Set
+\[
+  C=\spanb(2Y\bmod2B),\quad W=\spanb(4t_i\bmod2B),
+\]
+and $p=\dim C$, $s=\dim W$, $e=\dim((W+C)/C)$.
+Both spaces lie in the totally singular space $L_0/2B$. Write $G$ for the image of $C$ in $B/L$. The middle tests have linear parts $[x,2y]$ on $X$, so $m\le p$.
+
+\begin{lemma}\label{char}
+Prescribe the characters of a subgroup $J\subseteq H$ of dimension $j$ in any consistent way. Write $h',g',c'$ for the dimensions of the images of $H,G$ and their intersection, taking the intersection \emph{after} passage to $(B/L)/J$. The fraction of $L$ that can satisfy these prescriptions and all sign tests from $P$ is at most
+\begin{equation}\label{mainchar}
+ 2^{-j}\Phi(h',p,g',c')\,(3/4)^{n-s}(2/3)^{s-e}(5/8)^e ,
+\end{equation}
+where $\Phi(u,v,w,c)=(3/4)^{u+v}(5/6)^w(16/15)^c$.
+\end{lemma}
+\begin{proof}
+Count uniformly on $L/16L$, which sees all the tests by $8O\subseteq L$. Any consistent prescription on a subgroup $D\subseteq O/L$ costs a factor $1/|D|$ in this count. Indeed the dual of $O/L$ is $L/O^*$ by unimodularity of $L$, and all characters of a subgroup extend to the group.
+
+\paragraph{Expansion.}
+Keep the prescriptions and some sign tests. Let $K$ contain the indices of all kept conditions, including $D$. Suppose $b$ further tests have indices independent of order two modulo $K$. For each binary word there is $w\in L$ annihilating $K$ with $w\cdot t$ on the further tests equal to the respective bits divided by two modulo one. The shift $z\mapsto z+2w$ preserves the kept conditions and changes squared distance to $t$ by $-4w\cdot t$ modulo four. Thus averaging these shifts replaces the $b$ further sign indicators in the count by
+\[
+             2^{-b}\prod_t\big(1+\ones_{\{|z-t|^2\in2\Z\}}\big).
+\]
+Expand over subsets $S$ of the tests. Each factor selected in a term prescribes \eqref{prescription}. An inconsistent term is zero. Only actual sites are used as sign tests in this procedure.
+\newpage
+\paragraph{Inner and middle tests.}
+First ignore the top tests and take $D=J$. For just the inner tests choose $h'$ actual sites of $X$ independent modulo $J$. Taking $K=J$ and expanding costs a further factor $2^{-|S|}$ per subset, giving a factor $(3/4)^{h'}$ after summation.
+
+For the middle tests use $K=B/L$ and select $p$ sites $y_i$ independent modulo $B$. Here $y\bmod B$ is identified with $2y\bmod2B$. Order these sites so the first $g'-c'$ doubles are independent modulo $H+J$, followed by enough to give $g'$ doubles independent modulo $J$. For each expanded subset $S$ let $g_S$ be the rank of the selected doubles and $c_S$ the dimension of their intersection with the image of $H$, both calculated modulo $J$. The additional index is $2^{|S|+g_S}$, by independence modulo $B$ and then taking doubles. The residual inner rank is $h'-c_S$. Thus after factoring out $2^{-j}(3/4)^{h'}$ we obtain at most
+\[
+  2^{-p}\sum_{S\subseteq[p]}2^{-|S|-g_S}(4/3)^{c_S}
+       \le (5/8)^{g'-c'}(2/3)^{c'}(3/4)^{p-g'} .
+\]
+Indeed $c_S\le g_S-|S\cap[g'-c']|$ and $g_S\ge|S\cap[g']|$, with $[r]=\{1,\ldots,r\}$. This proves the factor $\Phi$.
+
+\paragraph{Adding the top.}
+Now expand the $n$ top tests first, with $K=N/L$. Reorder the witnesses so the first $e$ quadruples are independent modulo $C$, and the first $s$ independent modulo $2B$. Write $W_S$ for the quadruple span modulo $2B$ of a subset, $s_S=\dim W_S$ and $l_S=\dim(W_S\cap C)$. The group $D$ generated by $J$ and the selected indices has order
+\[
+           2^{j+|S|+s_S+a},\qquad a=\dim((D\cap(B/L))/J).
+\]
+Modulo $N$ we see the selected indices, followed modulo $B$ by their doubles, whose rank equals the rank of the quadruples modulo $2B$.
+
+Repeat the middle and inner steps modulo $D$, including all prescriptions to date in $K$ at each step. There are $p-l_S$ middle directions left modulo $B/L+D$, identified with $C$ modulo $W_S$. Their doubles still span the whole image of $G$ modulo $D\cap(B/L)$ since any direction shared with $W_S$ has already had its double killed. Let $x,y,z$ now denote the losses of dimension from $H,G,H+G$ on passing from $J$ to $D\cap(B/L)$. The new intersection dimension is $c'-x-y+z$. Thus the ratio of the two values of $\Phi$ is
+\[
+       (4/3)^{l_S}(5/4)^x(9/8)^y(16/15)^z
+        \le (4/3)^{l_S}(3/2)^a ,
+\]
+using $x,y,z\le a$. After paying the index, omit the factor $(3/4)^a$. It remains to sum $2^{-|S|-s_S}(4/3)^{l_S}$ with multiplier $2^{-n}$. As before $l_S\le s_S-|S\cap[e]|$ and $s_S\ge |S\cap[s]|$, giving the last three factors in \eqref{mainchar}.
+\end{proof}
+\newpage
+\section{The four parameters}\label{four}
+We reduce the bounds to $n,m,h$ and
+\[
+           l=\max(0,m-p+n-s).
+\]
+This last parameter measures how many middle groups will lose mass because of the additional top restrictions. Use $a=3/4$, $b=2/3$, $d=5/8$ and let
+\begin{equation}\label{U}
+     V=256\,a^{m+h+l}(5/6)^{\pos{m-h}}
+         b^{\min(n,m)-l}d^{\pos{n-m}} .
+\end{equation}
+
+\begin{lemma}\label{V}
+We have $0\le l\le\min(n,m)$. For any $j$ independent prescriptions in $H$ the mass of $Z$ satisfying them is at most $Vb^j$. In particular $A\le V$.
+\end{lemma}
+\begin{proof}
+The $n-s$ independent combinations of the top witnesses with $4t\in2B$ have $2t\in B$, so on $Y$ their linear forms are
+\[
+                8t\cdot y=[2t,2y]\bmod2 .
+\]
+They factor through $C$ and kill $W\cap C$ since $16t\cdot t_i$ is even on $O$. They remain independent on $C$ by the choice of witnesses. Thus $n-s\le p-s+e$, giving $p\ge n-e$. Together with $p\ge m$ this proves the claimed range of $l$.
+
+Write $g=\dim G$, $c=\dim(G\cap H)$ before restriction. The middle linear forms from the kernel of $C\to G$ factor through $H$ and annihilate $G$ on $B/L$. Indeed kernel elements are in $L/2B$, and $C$ is totally singular. This gives
+\[
+                   m\le g+h-c .
+\]
+Since $J\subseteq H$ we have $g'-c'=g-c\ge\pos{m-h}$, and $h'=h-j$. Hence
+\[
+          (5/6)^{g'}(16/15)^{c'}\le (5/6)^{\pos{m-h}} .
+\]
+In \eqref{mainchar} combine $2^{-j}a^{h-j}=a^h b^j$ with
+\[
+        a^{p-m+n-s} b^{s-e}d^e\le a^l b^{\min(n,m)-l} d^{\pos{n-m}} .
+\]
+For the last inequality put $v=p-m$, $u=n-s$, $k=\pos{n-m}$. The left side divided by $b^n$ is $a^v(a/b)^u(d/b)^e$. Use $u\le v+l$, $e\ge k-v$, $a/b>1$, $d/b<1$ and $a^2/d<1$. This gives the stated bound after multiplying by the ambient mass 256.
+\end{proof}
+
+From now on assume an odd quarter occurs and the total mass is at least $M=15.99$. Since $8P\subseteq L$ by \eqref{chain}, some site belongs to $L/8$ outside $L/2$, for otherwise all squared distances would be half-integral. Hence
+\begin{equation}\label{cap}
+                             A<312/25=12.48
+\end{equation}
+by the single test proved in \Sec{one}.
+\newpage
+\section{Paying for discarded sites}\label{debits}
+
+Write $T_0,E,R$ for the masses discarded at the top, middle and inner steps, respectively. By \Lem{groups}, \Lem{V} and \eqref{cap},
+\[
+          M\le A+T_0+E+R\le\min(12.48,V)+(n+m+h)/2+9/4 .
+\]
+Use the largest $V$ for $l=\min(n,m)$. Checking $0\le n,m,h\le8$ leaves
+\begin{equation}\label{small}
+  n,m\le6,\quad n+m\le8,\quad n+m\le7\ \text{if}\ \max(n,m)=6 .
+\end{equation}
+All elementary finite comparisons are detailed in \Sec{verification}.
+
+\begin{lemma}\label{joint}
+For a choice of the top witnesses in \Sec{endpoints} and the resulting $l$ we have
+\[
+                      T_0+E\le(n+m)/2+1/16-l/4 .
+\]
+\end{lemma}
+\begin{proof}
+Use only top rejections compatible with a heaviest accepted class for the price list. Extend its representatives to the $n$ independent top witnesses by \Lem{groups}. Write $o=0$ if all $n$ groups occur and have prices at most one, otherwise $o=1$. Suppose $j$ prices equal $1/2$. With $Y_*=M-n/2-3/4$ a lower bound for the mass of $Y$, \Lem{classes} gives
+\[
+ T_0\le j/2+(n-j)/4-o/8+\frac{2^{n-j}}{4(Y_*-j/2)}
+      \le n/2+1/32-o/4 .
+\]
+Indeed when $o=1$, a missing group or one of price at least two saves at least $1/8$ from the ordinary $1/4$ rate on slots other than the first $j$.
+
+The mass of $X$ is at least $X_*=M-(n+m)/2-1/32-3/4>n$. When $o=0$, some site in $X$ therefore avoids every top witness, by the reverse bound and total price at most $n$. As seen in \Lem{V}, the $n-s$ combinations of top tests with $4t\in2B$ give independent affine restrictions on $2y\bmod2B$ in $C$. Here the constants are combined in the same way as the tests. Thus all $y\in Y$ avoiding the witnesses map into one affine space of dimension at most $p-n+s$ if there are any. When $o=0$ this space contains zero by the avoiding site in $X$.
+
+Now use middle rejections compatible with a heaviest middle acceptance class. Choose each representative of least rounded price in favor of a label with no top conflict when possible. The directions $2y\bmod2B$ of the representatives are independent, by independence of their linear parts on $X$. Hence at most $p-n+s+o$ of them avoid all top conflicts. In every other group the ordinary cost is halved by \Lem{lifts} for all members of minimum price, and members of strictly larger price already save this factor in the individual bound of \Lem{groups}. Allowing zero cost for missing groups, at least $t=\pos{l-o}$ of the $m$ slots can be halved.
+\newpage
+With $i$ middle prices equal to $1/2$, halve costs first on slots of smaller ordinary cost to obtain
+\begin{align*}
+ E&\le i/2+(m-i)/4-\min(t,m-i)/8-\pos{t-m+i}/4
+                       +\frac{2^{m-i}}{4(X_*-i/2)}\\
+  &\le m/2+1/32-t/4 .
+\end{align*}
+Together with the top estimate and $t+o\ge l$, this proves the result.
+\end{proof}
+
+\begin{lemma}\label{inner}
+If $h=0$ then $R=0$. Otherwise there is a sorted price list $x_1,\ldots,x_{h+1}$ from $\{1/2,1,2,4,8,16\}$ with
+\begin{align}
+  R&\le\sum_{i=1}^{h+1}\frac{1}{4x_i}+
+                      \frac{\ones_{\{h\ge2\}}}{8x_1},\label{R}\\
+  A&\le\sum_{i=1}^j x_i+Vb^j\qquad (0\le j\le h),\label{A}\\
+  A&\le\sum_{i=1}^{h+1}x_i .\label{all}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $h=0$ all of $X$ is in $L$ so there are no rejections. Otherwise use all inner rejections with \Lem{groups}, padding and capping prices at sixteen. In the case $h=1$ all rejections live in a single nonzero coset modulo $L$. The differences to them from any acceptance lie in an affine space missing zero. Thus in a $k_i$-space at most $2^{k_i-1}$ choices occur, removing the exceptional cost. This proves \eqref{R}.
+
+Each representative lies outside $L$, hence outside the span of accepted labels, and its reverse bound is its price. Prefixes containing a padded or capped entry give the claims directly by \eqref{cap}. For each other prefix either no accepted site avoids all the tests or the tests have independent linear parts there in the sense of \Lem{groups}. In the latter case the corresponding $x\bmod L\in H$ for the representative sites $x$ are independent. Avoidance at $z\in L$ prescribes $z\cdot x=|x|^2/2\bmod1$ because $|z-x|^2$ must be even. Apply \Lem{V}. This gives \eqref{A} and, since $h+1$ independent directions are impossible, also \eqref{all}.
+\end{proof}
+
+\paragraph{Conclusion.}
+For each tuple satisfying \eqref{small} with $0\le h\le8$ and $0\le l\le\min(n,m)$, use \Lem{joint} and \Lem{inner}. For $h=0$ use just $A\le V$ and \eqref{cap}, and for $h>0$ include \eqref{cap} in the minimum over price prefixes. The comparison in \Sec{verification} gives
+\[
+           A+R+(n+m)/2+1/16-l/4\le 15.98 .
+\]
+This contradicts $A+R+T_0+E\ge15.99$ and proves Theorem~\ref{main} subject to \eqref{cap}.
+\newpage
+\section{One point outside the half grid}\label{one}
+
+\begin{lemma}
+On an even unimodular lattice $L$ of rank sixteen take any set of sites separated by at least two. Let $t\in L/8$ with $t\notin L/2$. Suppose the values $\sin(\pi|z-t|^2/2)$ at all the sites have a common weak sign. Then the upper fraction of $L$ occupied is strictly below $39/800$.
+\end{lemma}
+\begin{proof}
+For $D_{16}^+$ use \cite[Theorem 1]{point}, giving less than $1/21$. We strengthen the comparison for $E_8\oplus E_8$, which exhausts the remaining cases. Normalize each component independently by a lattice translation and reflections as in \cite[Section 2]{point}. For a component of maximum order $k=4,8$ modulo $E_8$ let $b_i=kt_i$. The states on that factor are
+\[
+           z_i\bmod 2E_8,\qquad
+           p_i=k|z_i|^2/2-b_i\cdot z_i\bmod 2k .
+\]
+There are $256k$ equally frequent states on the grid. Use the inequalities of \cite{point} counting occupied root neighbors at a vacancy. The same reflection orbits apply on each factor. Fix the other coordinate modulo $2kE_8$ and average over balls as there. The two phase lists are $0\le(p_i+s)\bmod 2k\le k$ with $s=0,1$, since translating sites by twice a lattice vector normalizes any even shift.
+
+Let $B_s$ denote sixteen times the upper bound on the occupied fraction for list $s$ from the weighted inequalities checked here. The exact comparisons give
+\begin{itemize}
+\item at order eight both $B_s<39/50$ for every vector,
+\item at order four $B_1<39/50$ always, and both are below $39/50$ when $|b_i|^2$ is divisible by eight. Their mean is below $39/50$ except possibly at $b_i=(0,0,0,0,1,1,1,3)$.
+\end{itemize}
+For order four write $b_i=4t_i$ on both components. The sign restricts
+\[
+           p_1+p_2+(|b_1|^2+|b_2|^2)/8\bmod8
+\]
+to the closed semicircle $[0,4]$ or $[4,8]$. If the last term is nonintegral there are just four consecutive phase levels on the first factor at any fixed second coordinate. Enlarge to five levels starting at an odd residue and use $B_1$. If it is integral and $b_2\in2E_8$, then $|b_1|^2$ is divisible by eight. Otherwise both components have order four. The parity of the second phase is balanced among the ambient second coordinates, so we can take the mean of the two bounds on the first factor. Interchanging components leaves just two copies of the exceptional vector.
+
+In this case the constant is three. A shift by twice a vector on one factor interchanges the semicircles. Use the first semicircle. The $1024^2$ equally likely pairs of states reduce by the reflections on each side and by interchanging sides. Use a weighted root inequality on the second component for each prescribed first state. The target coefficient of a reduced variable is the total number of ordered pairs in that orbit. The 209 weighted rows in the joint certificate cover every permitted variable with at least this coefficient. With $B$ the sum of those multipliers, sixteen times the fraction is at most
+\[
+          256 B/1024^2=786818214409/1024000000000<39/50.
+\]
+\end{proof}
+\newpage
+\section{Exact comparisons}\label{verification}
+
+\paragraph{Occupancy.}
+The files for \Sec{one} are in \href{../../anchor/phase/coupled/README.md}{\code{anchor/phase/coupled}} under \code{repeated}. Run \code{python -ISB check.py} there under Python 3.10 or later with assertions enabled. Use the original data for \cite{point} and replace 72 of 120 single tests by the rows of \code{extra.json.xz}, for 5711 rows in total. For the special pair of points use \code{joint.json.xz}. To obtain each multiplier, divide the stored integer by $10^9$ and, for the squared projection rows, multiply by $|v|^2$, as in \cite{point}. The self coefficient before multiplication is 16. The checker counts each ordered pair of states in the target, combining variables under the interchange. Reflections fixing the test points and the interchange preserve the sign condition on states in the special case. Thus the same averaging of inequalities on limiting frequencies as in \cite{point} applies. A second calculation using explicit lifts checks the credits on ordered pairs by adding the transposed credits. Both use integer comparisons. For the checkerboard use the previous verification unchanged.
+
+\paragraph{Selection costs.}
+Run \href{bounds.py}{\code{python -ISB bounds.py}} alongside this file. The code checks the rank simplifications and 396 crude exclusions for \eqref{small}. In \Lem{joint} take $0\le j\le n$, $o=0,1$ with $o\le n-j$, then $0\le i\le m$, $0\le t\le\min(n,m)$. The largest excesses over $(n/2-o/4)$ and $(m/2-t/4)$ are $25/924$ and $200/6967$, respectively, both below $1/32$.
+
+For the last comparison take all 729 quadruples in the indicated ranges. For each, enumerate nondecreasing inner price lists, 404919 lists in total before caching. The largest upper bounds from the sum in the conclusion of \Sec{debits} are
+\[
+\begin{array}{c|rrrrrrr}
+ n&0&1&2&3&4&5&6\\\hline
+ \text{bound}&1017/64&799/50&799/50&25493/1600&6317/400&24993/1600&6217/400
+\end{array}
+\]
+in exact rational arithmetic. A second implementation, \href{again.py}{\code{again.py}}, maximizes using the uncompressed ranks in \eqref{mainchar} and enumerates assignments of halved costs. Its largest bound among the cases requiring the refined comparison is below $15.96$.
+
+All links refer to the research tree. The earlier theorem for the case without odd quarters uses additional finite comparisons, documented separately with \cite{cover}.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{cover}\href{../../half/cover/cover.pdf}{Half-integral squared distances in dimension sixteen}.
+\bibitem{half}\href{../../half/half.pdf}{A reduction for half-integral squared distances}.
+\bibitem{outside}\href{../../odd/layers/outside.pdf}{Counting sites outside an even lattice in dimension sixteen}.
+\bibitem{pairs}\href{../../half/pairs/pairs.pdf}{Opposite pairs and a binary plane in sphere packing}.
+\bibitem{point}\href{../../anchor/phase/onepoint.pdf}{Occupancy and one distance test on even unimodular grids}.
+\end{thebibliography}
+\end{document}

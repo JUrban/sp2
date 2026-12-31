@@ -16,3 +16,13 @@ python -ISB repeat.py | diff -u repeat.log -
 ~~~
 
 The proof depends on the earlier research drafts linked inside it. General optimality is open.
+## A necessary rotation
+
+[Four-page continuation](aligned.pdf) · [LaTeX](aligned.tex). At mass $15.995$ or higher with any nonintegral squared distance, every allowed pair of selections must retain a nonzero reduced character on its selected even lattice. In particular its even part must meet at least two classes of the outer selection. The new count also shows how to combine many quarter-turn tests. For any collection of these characters, weight the root counts by the detected mass. The total loss in the pair estimate is bounded by the fraction of directions in the union, with each direction counted once. Lemma 3 gives the inequality.
+
+~~~sh
+python -ISB aligned.py | diff -u aligned.log -
+python -ISB aligned_cross.py | diff -u aligned.log -
+~~~
+
+The two checks use different price enumeration and word summation methods. The second also checks the final numerical margins.

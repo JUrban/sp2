@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A binary basis test at arbitrary powers of two},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}BINARY BASIS TEST}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A binary basis test at arbitrary powers of two}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+
+\begin{abstract}
+Let squared distances have a common weak sine sign on a grid obtained by dividing an integral lattice of odd determinant by $\sqrt{2^n}$. We give a strict bound below Barnes--Wall density if the occupied differences span sufficiently many directions modulo two. In particular full binary rank works for every $n\ge3$, uniformly in the denominator. The proof uses the parities of a small number of tests to count labels, then lifts the actual test values one binary digit at a time.
+\end{abstract}
+
+\section{Result}
+
+Let $U\subset\R^{16}$ be integral with odd determinant $N$ (squared covolume). Let $P$ be an arbitrary subset of a translate of $2^{-n/2}U$, and $\rho$ its upper uniform number density. Suppose that either
+\begin{equation}\label{band}
+       \sin(\pi |x-y|^2/2)\le0\qquad (x,y\in P)
+\end{equation}
+or the reverse weak inequality holds throughout. Put
+\[
+  d=\dim_{\F_2}\langle 2^{n/2}(x-y)\bmod 2U:x,y\in P\rangle.
+\]
+
+\begin{theorem}\label{main}
+For $d,n$ as in the table,
+\[
+                    \rho\sqrt N<3/50.
+\]
+If $d=16$ and $U$ is even then $\rho\sqrt N<53/1000$.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+$d$&Least $n$ covered for even $U$&Least $n$ covered for odd $U$\\\midrule
+16&3&3\\
+15&4&4\\
+14&5&6\\
+13&9&10\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+There is no separation assumption in the theorem. With separation two this gives at most $96\%$ of Barnes--Wall density throughout the table. Full rank already excludes the quarter-distance case $n=3$ for even $U$. For example, on $U/\sqrt8$ with $U$ even unimodular, a putative counterexample under either sign must occupy a proper affine subspace modulo $2U$ after rescaling. The result gives no such exclusion when neither sign condition holds.
+\newpage
+\section{Two phase bounds and a binary price}
+
+Translate and write points as $x=2^{-n/2}u$, $u\in U$. Let $B$ be the integral product on $U$ and $Q(u)=B(u,u)/2$. The form $B$ is nonsingular modulo every power of two. Put
+\[
+  p=\rho\sqrt N,\qquad g=2^{8n},\qquad G=U/2^n U.
+\]
+Use balls of increasing radii realizing $\rho$, extracting a subsequence giving limits of all class frequencies modulo $2^{n+1}U$. A label $a\in G$ has available density $1/(g\sqrt N)$. Let $f_a$ be the occupied fraction, so $\sum_a f_a=pg$. We keep all occurring labels and test sites, including those of frequency zero.
+
+The phase estimates of \cite{index} here take the form
+\begin{equation}\label{fourier}
+             p^2\le g^{-1}\sum_a f_a^2+p/128 .
+\end{equation}
+For completeness, write $\theta=\pi Q(u-v)/2^n$. We have
+$1\le\cos(2\theta)+2|\sin\theta|$, and $\sin\theta$ has fixed weak sign. Sum over ordered site pairs inside a ball of volume $V$ and multiply by $N/V^2$. The matrix $e^{2i\theta}$ depends only on the two labels. Up to unit phases on rows and columns it is the character table of $G$ via $B$, hence has norm $g$. The squared norm of the vector of scaled counts tends to $\sum f_a^2/g^2$. For $e^{i\theta}$ use instead the table on $U/2^{n+1}U$ of norm $256g$. Each scaled count there is at most $1/(2^{16}g)+o(1)$ and they sum to $p+o(1)$, giving the second term.
+
+Put $V_2=U/2U$. For each occurring $a$ let $v$ be its image in $V_2$. Call a site represented by $b$ a conflict for $a$ if
+\[
+                         Q(a-b)\not\equiv0\bmod 2^n,
+\]
+using any lift of $a$. Then
+\begin{equation}\label{price}
+ f_a\le 2^{-k_a},\qquad
+ k_a=\dim\langle v-\bar b:b\text{ is a conflict for }a\rangle.
+\end{equation}
+Indeed, compare two occupied lifts $u,u+2^n w$ of $a$ against $b$. The change of squared distance modulo four is $2B(u-b,w)$, as $n\ge2$. The old squared distance is not an even integer. A change by two would reverse a strict sign, so $w$ must annihilate $v-\bar b$ modulo two. This holds for every conflict, proving \eqref{price} by equal capacities of the binary lifts.
+\newpage
+\section{How many binary residues matter?}
+
+Call $a$ heavy if $f_a>1/32$, so $k_a\le4$. Let $S$ be the set of images of heavy labels in $V_2$. Fix representatives $b_0,\ldots,b_d$ of actual sites with affinely independent images spanning the occupied binary residues. We always use unscaled representatives in $U$.
+
+If $U$ is odd, $\lambda(u)=B(u,u)\bmod2$ is a nonzero linear functional on $V_2$. For any $v\in S$, each test of opposite parity is a conflict. Thus at most four tests have opposite parity, since all their images lie in a translate of a space of dimension at most four and $v$ cannot be in their affine span. As $d+1>8$, all $v\in S$ have the same parity. This also holds for even $U$ with $\lambda=0$.
+
+\begin{lemma}
+$|S|\le288$.
+\end{lemma}
+\begin{proof}
+Put $W=\ker\lambda$ and translate $S$ into $W$. On $W$, $Q$ is well defined modulo two since the change on adding $2w$ is $2B(u,w)+2B(w,w)$. The matrix $(-1)^{Q(v-v')}$ on $W$ has norm at most 256. Up to signs it is $(-1)^{B(v,v')}$. The product of this matrix with its transpose has entry $|W|$ for a difference in the radical and zero otherwise. The radical has size one for even $U$ and at most two for odd $U$. In either case the bound follows.
+
+In a row on $S$, each minus entry corresponds to a conflict for a heavy lift of that row. At most sixteen columns are in the indicated affine space of \eqref{price}. Summing all entries gives $|S|(|S|-32)\le256|S|$, proving the lemma.
+\end{proof}
+
+For $v\in S$, let $T$ be the unique subset of the test indices of odd size whose images sum to $v$. Drop one index from $T$, leaving $d$ tests such that the $v-\bar b_i$ are independent. Indeed the only nontrivial relation on all $d+1$ differences has support $T$. Choose the dropped index to be of the same parity as $v$ and preferably to satisfy $Q(v-\bar b_i)=0\bmod2$. Such a parity match always exists as the number of opposite tests in $T$ is even.
+
+Of the remaining tests, count by $t(v)$ all of opposite parity and all of matching parity with $Q(v-\bar b_i)$ odd. These $t(v)\le4$ are necessarily conflicts.
+\newpage
+\begin{lemma}\label{top}
+With $R=2^{16-d}$, at most $R$ residues have $t=0$ and at most $(d+1)R$ have $t=1$. If $d=16$ and $U$ is odd, none have $t=0$ and at most two have $t=1$.
+\end{lemma}
+\begin{proof}
+Suppose all tests have the same parity as $v$. If $t\le1$ the dropped index must have even $Q$ difference. Otherwise every index of $T$ would have odd $Q$ difference, so $|T|\le2$ and hence $|T|=1$, which contradicts a zero binary difference there. Thus the list of $d+1$ bits $Q(v-\bar b_i)\bmod2$ has exactly $t$ ones. Each list gives at most $R$ residues. Subtracting one test value from all the others prescribes $d$ independent linear equations in $V_2$ by nonsingularity of $B$.
+
+If there are opposite tests then $t=0$ is impossible. For $t=1$ there is exactly one opposite test. It cannot be in $T$, so by the same reasoning all $d$ tests of matching parity have even $Q$ difference, including the dropped one. This gives $d-1$ independent linear equations, hence at most $2R$ choices. Finally if $d=16$ and $U$ is odd, the opposite parity occurs by affine spanning.
+\end{proof}
+
+\section{Lifting the tests}
+
+Fix $v$ and its $d$ independent tests. Write $r=2^{n-1}$. On residues $a\in G$ over $v$, each test value $Q(a-b_i)\bmod 2^n$ is in a fixed class modulo two, with $r$ choices. This holds also for half-integer values. The $t$ compulsory conflicts have $r$ nonzero choices and every other test has $r-1$ nonzero choices and one zero choice.
+
+\begin{lemma}\label{lift}
+The multiplicity of any prescribed list of $d$ test values is at most $c\,r^{16-d}$, with $c=1$ for even $U$ and $c=2$ for odd $U$.
+\end{lemma}
+\begin{proof}
+Start at $a\bmod2U$ and lift from modulus $2^j$ to $2^{j+1}$ for $1\le j<n$. For a change $2^jw$ the change in a test value divided by $2^j$ is
+\[
+           B(a-b_i,w)+2^{j-1}B(w,w).
+\]
+Modulo two the first terms give $d$ independent equations. Only at $j=1$ for odd $U$ do we add a common binary linear functional, losing at most one rank. Multiplication over the $n-1$ steps proves the assertion.
+\end{proof}
+\newpage
+\section{Completing the estimate}
+
+Define
+\[
+  w_t=\frac{r^{16-d}}{2^{8n}}
+       \sum_{j=t}^4 \binom{d-t}{j-t}
+       r^t(r-1)^{j-t}2^{-j}(2^{-j}-1/32).
+\]
+These weights decrease with $t$. Indeed a compulsory nonzero test replaces one optional test by a nonzero test for all its $r$ choices. This increases the conflict count pointwise, taking the summand contribution to be zero for five or more conflicts.
+
+For fixed $v\in S$, the contribution from its heavy labels to
+\[
+                     g^{-1}\sum_a f_a(f_a-1/32)
+\]
+is at most $c\,w_{t(v)}$. For $j$ conflicts among the retained tests, \eqref{price} gives $f_a\le2^{-j}$. Count lists according to $j$ and use \Lem{lift}. Labels outside the heavy set have nonpositive contribution. Applying \eqref{fourier}, the bound on $|S|$, and \Lem{top}, we obtain
+\begin{align*}
+ p(p-5/128)&\le E,\\
+ E&=c\big[Rw_0+(d+1)Rw_1+(288-(d+2)R)w_2\big],
+\end{align*}
+where for odd $U$ at $d=16$ we use instead
+$E=2(2w_1+286w_2)$.
+
+It suffices to check these expressions at the least $n$ in each row. Increasing $n$ by one doubles $r$, hence the ratio of each new summand in $w_t$ to its predecessor is at most
+\[
+       2^{16-d}(2+1/(r-1))^4/256<1
+\]
+for the stated ranges. Here are upward bounds at the first $n$, obtained by substitution.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+$d$&Even $U$, upper bound on $10^6 E$&Odd $U$, upper bound on $10^6 E$\\\midrule
+16&738&1207\\
+15&436&872\\
+14&993&516\\
+13&1175&1178\\\bottomrule
+\end{tabular}
+\end{center}
+These bounds are below $10^6 p_0(p_0-5/128)$ for $p_0=3/50$ and, at the top left, also for $p_0=53/1000$. This proves Theorem~\ref{main}. The file \code{table.py} checks the unrounded comparisons with rational arithmetic.
+
+\begin{thebibliography}{1}
+\bibitem{index} \emph{A dual lattice index bound for packings in complementary distance bands}, Section 2, project draft in \code{general16/repeated/index}.
+\end{thebibliography}
+\end{document}

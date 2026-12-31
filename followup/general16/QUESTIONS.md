@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 12:44 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 13:00 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Can a geometric price for missing antipodes combine with the binary occupancy proof? Try the integer version of the complementary bands with full rank. The goal is to transfer back to the finite phase matrices and then to approximately constrained distances.
+**First decision.** [The full-rank gap](repeated/odd/README.md) closes one obstruction for integer squared distances. Can a joint test on two large caps force a loss already on a single contact sphere? First try fully occupied caps on the integer grid. Use the transition frames, with values constrained at a common test direction. A broader goal is a test for continuous chord lengths.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

@@ -1,3 +1,5 @@
+**[A revised inequality controls perturbations across a whole interval](levels/README.md)**. The example escaping the two tests below is now excluded even with arbitrary replacement of up to $10^{-5}$ in low spectral mass.
+
 # Gaussian polynomial tests beyond the ordinary pair conditions
 
 **[Two inequalities and their limits](onepair.pdf)** · [Source](onepair.tex) · [First test](genuine/README.md) · [Second test](filtered/README.md) · [Earlier check on the model](continuum/README.md)

@@ -43,7 +43,7 @@ def angular_data(n=400, m=94):
     return coeff, err
 
 
-def radial_sampling(n=68):
+def radial_sampling(n=68, report=True):
     ctx.prec = 360
     G = {}
     for d in range(radius_degrees + 1):
@@ -65,11 +65,15 @@ def radial_sampling(n=68):
             # The full product error, using |omega| <= 1, needs the unshifted moment.
             e = h / 72 * (tail[i] + tail[j] + tail[i] * tail[j])
             G[d, i, j] = val + R(0, e.upper())
-    print("radial j=0 lower bound", min(float(G[0, i, i].lower()) for i in range(len(points))))
-    print(
-        "radial sum",
-        *[float(sum(G[d, i, i] for d in range(radius_degrees + 1))) for i in range(len(points))],
-    )
+    if report:
+        print("radial j=0 lower bound", min(float(G[0, i, i].lower()) for i in range(len(points))))
+        print(
+            "radial sum",
+            *[
+                float(sum(G[d, i, i] for d in range(radius_degrees + 1)))
+                for i in range(len(points))
+            ],
+        )
     return G
 
 

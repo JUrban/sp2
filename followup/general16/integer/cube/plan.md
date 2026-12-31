@@ -1,0 +1,15 @@
+# Mixing both odd residues in period two
+
+December 31 at 21:16 UTC. The main test is still **all** integer squared distances with no period rule. Consider a packing with periods $2\mathbb Z^{16}$. Assume half steps after translating to a site. Testing integer squared distances to $2e_i$ alone would give quarters. For integer squared distances its half-position masks lie in a binary linear code $C$ of length 16 in which every weight is divisible by four. Indeed all their pairwise sums have this property so the masks are pairwise orthogonal modulo two. For a test with many masks take $C=H_8\oplus H_8$, two extended Hamming codes. The ambient grid is two copies of $E_8/\sqrt2$.
+
+Write each symbol of one block as a pair $(c,b)$ where $c\in H_8$ gives the half positions and $b\in\mathbb F_2^8$ gives the integral parts. Write the difference of labels by XOR in **both** coordinates. This works since one half position and one integer have shortest squared distance $1/4$ on the circle, independent of the two bits. The least squared distance for the difference $(c,b)$ in one block is
+$$
+          |c|/4+|\operatorname{supp}(b)\setminus\operatorname{supp}(c)|.
+$$
+The sum on two blocks must be at least four. The question is whether more than 4096 of the $2^{24}$ words can then be used. Size 4096 is attained by using the all-integer and all-half masks and, on each, any extended Hamming code of length sixteen for $b$.
+
+The pair LP is weaker, at about 4618.7 numerically. Try three points before adding more considerations. On one block use the affine symmetries of the eight positions and all sign flips, which add selected bits of $c$ to $b$. There are sixteen orbits on one symbol and 1240 on two ordered symbols. Reduce the two-block test by interchange and the symmetry of the three sites. There remain 108384 distinct allowed triples. For positive matrices use the 1240-dimensional algebra of invariant matrices on one block. The structure constants are obtained by fixing two symbols and running through all possibilities for a third. The symmetric square on two blocks then works with the same projection method as [the four-block search](../../blocks/symmetric/search/README.md).
+
+## Parallel local test
+
+At an ambient grid vacancy let $m_i$ count sites at squared distance $i=1,2,3$ with no period rule. On these two scaled copies of $E_8$ the three shell counts are 480, 61920 and 1050240. Thus the local inequality $116m_1+16m_2+m_3\le512$, with weight 512 for the center itself, would prove the sharp bound on summation. The earlier [two-shell examples](../../sparsegrid/mixed/README.md) already show why transfers are needed on some grids. For $m_1=2$ we have two antipodes, $m_2=0$, and $m_3$ counts points orthogonal to the diameter. A spherical relaxation for this section with integer squared chords in dimension fifteen returns about 520 against a desired upper bound of 280. Even forbidding odd squared chords gives about 408 numerically. Neither relaxation uses the ambient grid. Do not spend effort on a small incremental improvement here.

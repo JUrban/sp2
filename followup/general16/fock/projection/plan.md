@@ -41,3 +41,30 @@ Expect the following conclusions, to be checked.
 The [polynomial site test](../kernel/README.md) already expresses
 optimal density via projections having the right mean diagonal.
 The new targets are pointwise balance and the moment identities.
+## Direct construction without an infinite operator
+
+01:09 UTC. Use $m=aL^2\in\mathbb N$, $D=m^d$, $N\ge D+d$ points
+$x_i$ in the period cell, and ordinary products $f_r$ of degree
+$m$ theta sections. Write
+$$
+  Y_{ir}(z)=\sqrt{w_i}\,e^{-\pi a(|x_i|^2/2+x_i^* z)} f_r(z+x_i).
+$$
+This is holomorphic in $z$ and the projection $P(z)$ on its columns
+is periodic up to a diagonal unitary for shifts by $L/m$ in
+each real direction. Generic positions give full rank at every
+$z$, by dimension on the incidence set of a section vanishing at
+all the shifted points. The constant weights $w_i$ can be chosen by
+minimizing an integral of a log determinant. The zero Fourier
+coefficient on each diagonal is then $p=D/N$.
+
+The entries have frequencies $aJr$ up to sign, with $r$ the
+actual displacements. Use
+$\partial P=(I-P)\partial P\,P$ to prove the moment formulas
+and all the vanishing holomorphic moments at each site. For the
+Fourier lower bound take the normalized determinant of
+$Y(z-h/2)^*Y(z+h/2)$. This is an imaginary translate of the
+analytic continuation of the normalized diagonal determinant.
+The average of log modulus over the real torus can only increase
+by subharmonicity and conjugation symmetry. The arithmetic and
+geometric means on the principal angles give the claimed bound.
+This bypasses the proposed similarity argument.

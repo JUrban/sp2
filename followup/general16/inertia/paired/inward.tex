@@ -1,0 +1,808 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two inward directions and a sharp test through radius five},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TWO INWARD DIRECTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\hm}{\widehat\mu}
+\begin{document}
+\begin{center}
+ {\Large\bfseries\color{ink} Two inward directions and a sharp test\\[4pt]
+ through radius five}\\[6pt]
+ {\small\color{leaf} Sphere packing in dimension sixteen}
+\end{center}
+
+\begin{abstract}
+A restriction on squared frequencies below 25 suffices for the
+Barnes--Wall density bound on unit ball packings in dimension sixteen.
+We prove a pointwise version, which permits a positive tolerance
+around every integer and makes no demand on the spectrum further
+out. This improves the cutoff 36 for the corresponding radial test.
+The main device is to move a frequency by two different approximate
+periods of the diffraction. A transverse sixth moment makes enough
+pairs of periods usable. We also obtain a smaller angular error by
+estimating all the interactions between the first two frequency
+spheres at once.
+\end{abstract}
+
+\section{Statement}
+
+Let $X$ be the centres of any packing of unit balls in $\R^{16}$,
+$\mu_X$ its counting measure, $n=16\mu_X$ and
+\[
+  s(\xi)=|\xi|^2,\qquad S_j=\{s=j\},\qquad
+  \OO=\{\xi:s(\xi)<25,\ s(\xi)\notin\Z\}.
+\]
+Use the Fourier convention $e^{-2\pi i x\cdot\xi}$. Keep the
+notation of \cite{stable}. In particular $\RR$ is the compact set
+of references, the periodic equality patterns used there including
+their isometric copies. Write
+\[
+ d_X(x)=\min(1,\dist(x,X)),\qquad
+ b_X(y)=\min_{Z\in\RR}\max_{|x-y|\le20}|d_X(x)-d_Z(x)|.
+\]
+Fix a nonnegative radial Schwartz probability density $\tau$ with
+Fourier support inside the ball of radius $1/4$. Let $w_R$ be
+proportional to $(1+|x/R|^2)^{-20}$ with integral one.
+
+\begin{theorem}\label{test}
+There are a real radial Schwartz function $U$ with
+$\supp\widehat U\subset\OO$, constants $\kappa,C_0>0$ and $R_0<\infty$
+such that for every packing, at every location and for $R\ge R_0$,
+\begin{equation}\label{pointwise}
+  w_R*\tau*n+\kappa w_R*b_X\le 1+C_0 w_R*|U*n|^2.
+\end{equation}
+\end{theorem}
+
+\begin{cor}\label{sharp}
+There exists $\eps>0$ with the following property. Take growing
+balls or cubes $B_i$ along which the number density and the
+diffraction
+\[
+  \frac1{\vol B_i}
+     \left|\sum_{x\in X\cap B_i} e^{-2\pi i x\cdot\xi}\right|^2\dd\xi
+\]
+converge, the latter vaguely. If all points of its limiting support
+with $|\xi|<5$ satisfy $\dist(s(\xi),\Z)\le\eps$, the limiting
+number density is at most $1/16$, and the volume fraction at most
+$\pi^8/(16\cdot 8!)$. At equality all limiting translation laws
+along these windows are supported on $\RR$.
+
+The same spectral condition on the distributional support of
+$\widehat\mu_X$ bounds the upper density in this way. In this case
+if the origin is isolated in the support, equality forces
+$X\in\RR$.
+\end{cor}
+
+\begin{proof}
+This is the averaging argument of \cite[Corollary 2]{stable}.
+Choose $\eps$ by compactness of $\supp\widehat U$. The window mean
+of $|U*n|^2$ then tends to zero by Plancherel and truncation, using
+separation to control the boundary and tails. Fixed smoothings
+with integrable probability kernels preserve the limits of these
+bounded averages. At equality the limiting law has zero expectation
+of $b_X(0)$, hence by stationarity and continuity $b_X$ vanishes
+everywhere almost surely. Use local recognition as in \cite{stable}.
+Under the distributional hypothesis $U*n=0$. With an isolated
+origin one can smooth \eqref{pointwise} again by a nonnegative
+Schwartz probability density with Fourier support in the gap about
+zero. The smoothed first term is a bounded polynomial, hence
+constant, necessarily one at equality. Strict positivity of $w_R$
+then forces $b_X=0$ everywhere.
+\end{proof}
+
+We use the spectral identities of \cite{atoms} and the reduction to
+a measure on defects in \cite{stable}. Sections~\ref{mark}
+through~\ref{conclude} handle stationary probability measures.
+Section~\ref{stability} gives the changes for defects, hence for
+Theorem~\ref{test}. The new estimates in the two settings use the
+same shifts. No hypothesis on angles of visible frequencies occurs
+in either test.
+\section{Marked spectra and the tail}\label{mark}
+
+Suppose a stationary ergodic packing law has number density
+$\rho\ge1/16$ and diffraction zero on $\OO$. In this case normalize
+the diffraction $\sigma$ using the measure $\mu_X/\rho$, so
+$\sigma\{0\}=1$. Write $[\cdot]$ for expectation at the typical site
+and $\sigma_w$ for the similarly normalized diffraction with site
+mark $w$. We use \cite[Section 3]{atoms}. Thus
+\[
+  \EE\left|\frac1\rho\sum_{x\in X}w(x)g(-x)\right|^2
+               =\int |\widehat g|^2\dd\sigma_w,\qquad \sigma_1=\sigma .
+\]
+For every nonnegative Borel weight $G$, the square root of
+$\int G\dd\sigma_w$ satisfies the triangle inequality in $w$.
+For $m_h=\sigma\{h\}>0$ there is a unit mark $Z(h)$, a translation
+eigenfunction of frequency $h$, such that
+\[
+        [Z(h)]=\sqrt{m_h},\qquad
+        \sigma_{Z(h)}(A)=\sigma(A-h).
+\]
+Products of such marks give the same translation formula with
+the sum of the frequencies. In particular $0\le m_h\le1$.
+
+Write $r=|\xi|$, $e=\xi/r$ for $r>0$, and put
+\[
+ \lambda=7.68,\qquad W(r)=10^6r^{-7}e^{-\lambda r},\qquad
+ D=\int_{\substack{r>5\\s(\xi)\notin\Z}} W(r)\dd\sigma(\xi),
+ \qquad B=.0012.
+\]
+We take the full weight at every noninteger. All finite decimals in
+inequalities stand for rationals.
+
+\begin{lemma}\label{tilt}
+For any vector $z$ and bounded site mark $w$,
+\begin{equation}\label{weighted}
+   \int_{\substack{r>5\\e\cdot z\ge0}}
+         W(r)\exp(16z\cdot e-8|z|^2)\dd\sigma_w(\xi)
+                        \le B[|w|^2].
+\end{equation}
+In particular $D\le B$.
+\end{lemma}
+\begin{proof}
+For $R\ge5$ and any $v$, the Gaussian estimate in
+\cite[Section 5]{atoms} gives
+\begin{equation}\label{gau}
+  \int e^{8-8|\xi-v|^2/R^2}\dd\sigma_w(\xi)
+                            \le28R^{16}[|w|^2].
+\end{equation}
+Indeed after bounding the absolute pair weight by half the sum of
+the two squares, the row factor is at most
+\[
+ 16(\pi e R^2/8)^8
+  \left(1+\sum_{j\ge2}(j+2)^{16}e^{-30j^2}\right)<28R^{16},
+\]
+using disjoint unit balls and $\pi^2R^2/8>30$. In this expression
+$\pi e$ uses the base of natural logarithms. The sum is below
+$.001$ by a geometric comparison.
+
+For $5<r\le10$ one has $W(r)\le W(5)e^{8-8r^2/25}$ since
+$8(10+5)/25<\lambda$. Use $R=5,v=5z$ in \eqref{gau}, taking
+advantage of the sign of $z\cdot e$. Above ten bound the tilt by
+$e^8$ and integrate the ball bound from \eqref{gau} against $-W'$.
+The total factor on $[|w|^2]$ is at most
+\[
+ 28\cdot10^6\left(5^9e^{-5\lambda}
+    +10^9 e^{8-10\lambda}
+       \frac{1+7/(10\lambda)}{1-9/(10\lambda)}\right)<B .
+\]
+Here $R^9\le 10^9\exp(9(R-10)/10)$ for $R\ge10$.
+\end{proof}
+
+Set $M_j=\sigma(S_j)$ and $M=M_2$.
+\begin{lemma}\label{modular}
+One has
+\begin{equation}\label{payments}
+ 4320+120M_1-M\le D,\qquad
+ 16-\frac1\rho+\frac12 M_1\le\frac5{1536}D.
+\end{equation}
+In particular $M>4319$ and $M_1\le5D/768$.
+\end{lemma}
+\begin{proof}
+Use the two modular tests $\widehat T,C$ of
+\cite[Section 3]{ball}. Their values at zero are $0,1$ and their
+signs from radius two on are respectively nonnegative and
+nonpositive. At squared frequencies $0,1,2$ their Fourier
+transforms have values $(-4320,-120,1)$ and $(16,1/2,0)$ and
+they vanish at all subsequent integers. For $r^2>2$,
+$|\widehat C(r)|\le(5/1536)|T(r)|$. As in
+\cite[Section 5]{atoms}, averaging the two signs gives
+\eqref{payments} as soon as $|T(r)|\le W(r)$ for $r\ge5$.
+
+We record the refinement of the envelope. Use
+\[
+  T(r)=\frac{16384}\pi\sin(\pi r^2)
+         \int_0^\infty H(y)e^{-2\pi r^2 y}\dd y
+\]
+with $H>0$ from \cite[Section 3]{ball}. For $y\le1/2$ the proof
+there bounds $H$ by $24000 y^6 e^{-3\pi/(4y)}$. For $y\le1/4$,
+the angle $\alpha\le 8.04e^{-\pi/(4y)}<.35$ in that estimate
+satisfies $\sin\alpha\ge g\alpha$, $g=.979$. The same calculation
+improves the coefficient to
+\[
+     64(8.04)^3\left(\frac2{15g^2}+\frac1{18g^4}\right)<6700 .
+\]
+With $a=\sqrt{3/8}/r$ the resulting bound for the first part,
+including the prefactor, is
+\[
+  \frac{16384\cdot6700}\pi a^7
+   \exp\left(-\pi\sqrt6 r+\frac{49}{2\pi\sqrt6 r}\right)
+   \sqrt{\frac{2}{\sqrt6 r}}<870000r^{-7}e^{-\lambda r}.
+\]
+This follows by substituting $y=ae^t$ and $\cosh t\ge1+t^2/2$.
+On $[1/4,1/2]$ use tangent lines to $\log y$ and $-1/y$
+at $1/4$. For $y\ge1/2$ use $H(y)\le10e^{4\pi y}$. These
+give respective upper bounds
+\[
+ \frac{16384\cdot24000}{\pi4^6}
+     \frac{e^{-3\pi-\pi r^2/2}}{2\pi r^2-24-12\pi},\qquad
+ \frac{163840e^{-\pi(r^2-2)}}{2\pi^2(r^2-2)}.
+\]
+After division by $r^{-7}e^{-\lambda r}$ the three bounds
+decrease on $[5,\infty)$, with the last two below $1000$ and
+$1$ at five. This proves the claimed envelope.
+\end{proof}
+\section{A joint angular estimate}\label{joint}
+
+Use real harmonic vectors $Y_d$ on the unit sphere, orthonormal
+for probability and divided by the square root of the dimension
+$N_d$ of the degree $d$ space. Write $Z_d=C_d^{(7)}/C_d^{(7)}(1)$,
+so $Y_d(u)\cdot Y_d(v)=Z_d(u\cdot v)$. The angular field $F_{j,d}$
+is the projection of $\mu_X/\rho$ to $S_j$ with multiplier
+$Y_d(\xi/\sqrt j)$, as in \cite[Section 4]{atoms}. Write $f_j$ for
+its scalar counterpart. Only $j=1,2$ are needed for the vectors.
+Define
+\[
+  S=\EE(f_1 f_2^2),\quad T_*=\EE(f_8 f_2^2),\quad
+  E_d=[|F_{2,d}-\ones_{d=0}M|^2],\quad
+  E=\sum b_d E_d,\quad A=\sum (b_d-c_d)E_d .
+\]
+The two coefficient lists $b,c$ are in the $Z_d$ basis. On
+$1-j/4$, $j=0,2,3,\ldots,8$, the first polynomial is $4320$ at
+$1$ and zero elsewhere, the second is $4320$ at $-1$ and zero
+elsewhere. Both have degree at most seven and take the value
+$540$ at $3/4$. Explicitly
+\begin{align*}
+ b&=(1,912/77,765/11,2880/11,680,181152/143,15504/11,620160/1001),\\
+ c&=(1,144/11,765/11,3840/11,680,259488/143,15504/11,-620160/143).
+\end{align*}
+
+Let $\nu$ be the image of $\sigma|_{S_2}/M$ under $k\mapsto h=2k$,
+an even probability on $S_8$. Keep only the $h$ with $m_h>0$ to
+obtain $\nu'$, a countably supported even subprobability.
+Write $w_h=1-Z(h)$ on this set.
+
+\begin{lemma}\label{cost}
+We have
+\begin{align}
+ E&\le13 M D,\qquad
+ 1-\nu'(S_8)\le .007D,\qquad
+ \int [|w_h|^2]\dd\nu'(h)\le .014D,\label{energy}\\
+ \left|\int Q(h)\dd\nu(h)-\overline Q\right|
+   &\le .00191\,\norm{Q}_*,\qquad
+ \norm{Q}_*^2=\sum_{d=1}^7 |Q_d|^2/b_d.\label{moment}
+\end{align}
+Here $Q=\sum_{d=0}^7 Q_d\cdot Y_d(h/\sqrt8)$ and $\overline Q$
+is its spherical mean.
+\end{lemma}
+
+\begin{proof}
+The spectral identities in \cite[Sections 2--4]{atoms}, including
+the estimate at the endpoint of the spectrum of the product $f_2^2$,
+give
+\begin{align}
+ E&=4320M+540S-M^2,\qquad
+ A=4320(M-T_*)\ge4320M\int(1-\sqrt{m_h})\dd\nu(h),\label{gram}\\
+ S-\tfrac29MM_1&=\sum_{d=0}^4 u_d
+      [(F_{2,d}-\ones_{d=0}M)\cdot\overline{F_{1,d}}],
+ \qquad
+ u=(2/9,8\sqrt2/9,2,-20\sqrt2/9,-68/9).\notag
+\end{align}
+The assumptions for these identities use only the integral squared
+frequencies through eight. In particular the inequality in
+\eqref{gram} includes the cost of the missing atoms.
+
+Set $J=E-A/8$. Its coefficients on $E_d$ for $d\le6$ are
+at least $b_d$ and its last coefficient is zero. Use the polynomial
+with $Z_d$ coefficients
+\[
+ \alpha=(4/81,43459/127575,104/495,55/1458,34/405,
+                   331993/28350,646/55).
+\]
+Its value is zero at $1/2,0,-1/2,-1$ and $K_0=1088/45$ at $1$.
+Applying the angular identity of \cite[Section 4]{atoms} on $S_1$
+against $S_1$ leaves only the diagonal term,
+\[
+    \sum_{d=0}^6\alpha_d[|F_{1,d}|^2]=K_0M_1 .
+\]
+All $\alpha_d$ are positive and $\alpha_d b_d\ge u_d^2$ for
+$d\le4$. Cauchy--Schwarz now gives the joint estimate
+\begin{equation}\label{K}
+        |S-\tfrac29MM_1|\le\sqrt{K_0M_1 J}.
+\end{equation}
+By \eqref{payments} we obtain, writing $L=540^2K_0\cdot5/(768\cdot4319)$,
+\[
+      E/M\le D+\sqrt{L D\,J/M}.
+\]
+As $0\le J\le E$ and $13L<144$, this implies $E/M\le13D$.
+Maximizing the right side minus $J/M$ instead gives
+\[
+ \frac{A}{8M}\le (1+L/4)D.
+\]
+Use \eqref{gram} and $[|w_h|^2]=2(1-\sqrt{m_h})$ to conclude
+\eqref{energy}. Finally $[F_{2,d}]=M\int Y_d(h/\sqrt8)\dd\nu$.
+Jensen followed by Cauchy--Schwarz proves \eqref{moment} with
+prefactor $\sqrt E/M\le\sqrt{13B/4319}<.00191$.
+\end{proof}
+\section{Choosing two directions}\label{cap}
+
+Fix a unit vector $e$. Put
+\[
+ t=e\cdot h,\quad \dd\mu(h)=2\ones_{t>0}\dd\nu'(h),\quad
+ a=6/5,\quad T_0=7/4,\quad p(t)=(t^2-a^2)_+(t^2-1/4)^2
+ \quad(t\ge0).
+\]
+Call $a<t<T_0$ the medium cap and $t\ge T_0$ the high cap.
+Use subscripts $m$ and $+$ on integrals to denote these caps.
+Set
+\[
+ P=\int_m p(t)\dd\mu,\qquad H=\int_+p(t)\dd\mu,\qquad
+ b=\int_m p(t)h\dd\mu,\qquad c=h\cdot h',\quad t'=e\cdot h'.
+\]
+Here $b,c$ are local to the cap estimates, distinct from the
+coefficient lists in Section~\ref{joint}.
+
+\begin{lemma}\label{caps}
+Uniformly in $e$ we have
+\begin{align}
+  P+H&>.32,\qquad P<.61,\qquad
+  aP\le b\cdot e\le T_0P,\qquad |b-(b\cdot e)e|^2\le .32P,
+       \label{capmass}\\
+  \nu'\{h':c=4\}&<.09,\qquad
+  \int_m p(t')(5-c)_+\dd\mu(h')<3.52
+              \quad\text{for any medium }h.\label{perh}
+\end{align}
+The first bound in \eqref{perh} holds for all $h\in S_8$.
+\end{lemma}
+
+\begin{proof}
+We list the spherical data used with \eqref{moment}.
+\[
+\begin{array}{lrr}
+ \toprule
+ Q &\overline Q&\text{upper bound for }\norm{Q}_*\\
+ \midrule
+ (t^2-a^2)(t^2-1/4)^2 &273/800&9\\
+ (t^2-1/4)^2(h\cdot v)^2,\quad v\perp e,\ |v|=1 &269/1440&5\\
+ c^4 &128/3&250\\
+ c^2(c^2-10)^2 &688/3&4100\\
+ \bottomrule
+\end{array}
+\]
+The last two rows take $h'$ as variable. Zonal rows follow by
+interpolation in degrees $0,2,4,6$. In the second row use
+$N_d/b_d\le36$ in the three positive even degrees through six,
+so the squared norm is at most 36 times the spherical mean square,
+which is $59897/91520$. These moments follow by integrating
+$t^{2i}(h\cdot v)^{2j}$, with mean
+\[
+    \frac{8^{i+j}(2i-1)!!(2j-1)!!}
+         {16\cdot18\cdots(16+2(i+j)-2)} .
+\]
+
+The first row gives $P+H\ge273/800-9\cdot.00191-400\cdot.007B>.32$.
+Indeed $p\le400$ and symmetry converts the positive half with
+factor two to the full even integral. The negative part of the uncut
+polynomial is at most
+$\max(a^2/16,4(a^2-1/4)^3/27)$, giving $P<.61$. The projection
+bounds are immediate. For any unit $v\perp e$,
+\[
+   (b\cdot v)^2\le P\int_m p(t)(h\cdot v)^2\dd\mu
+       \le P(T_0^2-a^2)(269/1440+5\cdot.00191)<.32P
+\]
+when $P>0$, with the zero case automatic. Evenness is again used
+on the full majorant.
+
+The third row and symmetry bound the mass at $c=4$ by
+$(128/3+250\cdot.00191)/512<.09$. For $c\ge5$,
+$c-5\le(c^2-25)/10$ and $(c^2-10)^2\ge60(c^2-25)$.
+Thus $(c-5)_+\le c^2(c^2-10)^2/15000$ everywhere.
+The last row and the even majorant give
+$\int (c-5)_+\dd\mu(h')<.016$. Since $p\le13$ on the medium cap,
+the last integral in \eqref{perh} is at most
+\[
+   5P-h\cdot b+13\cdot.016
+       \le(5-a^2)P+\sqrt{(8-a^2)\cdot .32P}+13\cdot.016<3.52.
+\]
+\end{proof}
+\begin{lemma}\label{lower}
+Define
+\[
+  L_e=H+\iint_{m,m}p(t)p(t')(5-c)_+\ones_{c\in\Z}
+                                   \dd\mu(h)\dd\mu(h').
+\]
+Then $L_e>.077$ for every $e$.
+\end{lemma}
+
+\begin{proof}
+Without the integrality restriction the double integral is at
+least $5P^2-|b|^2$. We estimate the cost of the missing pairs.
+
+Fix $h$ in the support list of $\nu'$ and write $k'=h'/2$.
+If $c\notin\Z$, then $s(k'-h)=10-c$ is nonintegral and below 25.
+Thus $\sigma_{Z(h)}\{k'\}=0$. The norm triangle inequality in
+both directions gives $\sigma_{w_h}\{k'\}=m_{k'}$ there.
+
+Put $V=\pi^8/8!$ and $\Omega(x)=8!(2/x)^8 J_8(x)$ with
+$\Omega(0)=1$. By disjointness of the unit balls, for any
+shift $v$,
+\begin{equation}\label{bessel}
+ \int V^2\Omega(2\pi|\xi-v|)^2\dd\sigma_w(\xi)=V[|w|^2]/\rho.
+\end{equation}
+Indeed use the modulated indicator of the unit ball for $g$ in
+Section~\ref{mark}. Smooth by compactly supported probability
+mollifiers first. The physical limit follows by bounded convergence,
+since the probability of a site on the boundary is zero. On the
+frequency side Fatou first gives finiteness, then dominated
+convergence gives the identity.
+
+With $v=7e/8$, $|k'-v|^2=2+49/64-7t'/8$. On the medium cap
+\begin{equation}\label{num}
+      16p(t')<17000 V\Omega(2\pi|k'-v|)^2 .
+\end{equation}
+A rational check is specified in Section~\ref{check}.
+Equations \eqref{bessel} and \eqref{num} imply
+\[
+ \int_m p(t')\ones_{c\notin\Z}\dd\mu(h')
+                 \le\frac{34000}{M}[|w_h|^2].
+\]
+The factor two comes from orientation. For two medium directions
+$c\ge 2a^2-8$ by the axial and transverse parts of the dot product.
+Also $[|w_h|^2]$ is even in $h$, so its integral against $\mu$
+is at most $.014D$. Using $p(t)\le13$ gives
+\[
+ \begin{split}
+ L_e&\ge H+5P^2-|b|^2-(13-2a^2)\cdot13\frac{34000}{4319}\cdot .014B\\
+    &\ge .32-\frac{1.32^2}{4(5-T_0^2)}
+             -(13-2a^2)\cdot13\frac{34000}{4319}\cdot .014B>.077.
+ \end{split}
+\]
+Here we used $H\ge.32-P$ and minimized the resulting quadratic
+in $P$.
+\end{proof}
+\section{Shifting the spectrum}\label{conclude}
+
+We now show $D=0$. Let $\xi$ have nonintegral squared length
+and $r>5$. Use the construction of Section~\ref{cap} with
+$e=\xi/r$. We give the shifts $\delta$, the corresponding unit
+marks $Z_\delta$ and the weight $q_e$ per shift. The orientation
+factors are included in $q_e$, so we integrate with respect to the
+fixed measures $\nu'$ or $\nu'\otimes\nu'$ below.
+\begin{itemize}
+\item On the high cap use $h,2h$, with marks $Z(h),Z(h)^2$,
+and weight $2p(t)$. At least one of $\xi-h,\xi-2h$ has nonintegral
+squared length, since
+\[
+             s(\xi)=2s(\xi-h)-s(\xi-2h)+16.
+\]
+\item On two medium caps with $c$ integral and $c\le4$, use
+$h,h',h+h'$, with marks $Z(h),Z(h'),Z(h)Z(h')$, and weight
+$4p(t)p(t')(5-c)$. Again at least one of the resulting squared
+lengths is nonintegral, since
+\[
+         s(\xi-h-h')=s(\xi-h)+s(\xi-h')-s(\xi)+2c.
+\]
+\end{itemize}
+Each permitted shift shortens $\xi$. Indeed $rt>8$ on the high
+cap, and on the two medium caps $rt,rt'>6$ and
+$r(t+t')>12\ge8+c$.
+
+Write $\mathcal I$ for summation over the five entries above
+including integration over $h$ or $h,h'$ as appropriate. For
+each entry put
+\[
+   G(\xi)=W(r)q_e
+       \ones_{\{r>5,\ s(\xi)\notin\Z,\ s(\xi-\delta)\notin\Z\}},
+\]
+with zero weight off its prescribed caps and pair conditions.
+Then $\mathcal I G(\xi)\ge W(r)L_e$ for the $\xi$ being considered.
+The marked norm triangle inequality for $1=Z_\delta+(1-Z_\delta)$,
+followed by the triangle inequality over the entries, gives
+\begin{align}
+  \sqrt{.077D}&\le \sqrt{U_1}+\sqrt{V_1},\label{tri}\\
+  U_1&=\mathcal I\int G(\eta+\delta)\dd\sigma(\eta),\qquad
+  V_1=\mathcal I\int G(\xi)\dd\sigma_{1-Z_\delta}(\xi).\notag
+\end{align}
+For $U_1$ we used the frequency of each unit mark.
+
+\subsection{The cost of the marks}
+
+On the high cap $p(t)e^{4-4t}<.68$, so take $z=h/4$ in
+\eqref{weighted}. On the two medium caps take $z=(h+h')/8$.
+The corresponding inequality is
+\[
+       p(t)p(t')(5-c)e^{2+c/4-2(t+t')}<5.8.
+\]
+We give the scalar checks below. The sum of the two squared
+errors for the high shifts is at most $5|w_h|^2$. The sum
+for the three medium shifts is at most
+$3(|w_h|^2+|w_{h'}|^2)$, by the unit modulus of the marks.
+Consequently
+\begin{equation}\label{error}
+ V_1\le(2\cdot5\cdot .68+4\cdot6\cdot5.8)B\cdot .014D<.0025D .
+\end{equation}
+
+\subsection{The cost of the shifted spectra}
+
+Fix $\eta$ contributing to $U_1$. Then $u=|\eta|>5$, since
+$\sigma$ vanishes on $\OO$. In each entry put $\xi=\eta+\delta$,
+$q=|\delta|^2$ and $z=e\cdot\delta$. Now $r>z$, since otherwise
+$u^2=r^2-2rz+q\le q-r^2<25$ as $q\le32$. Thus
+\[
+    r-u=z+\sqrt{u^2+z^2-q}-u\ \ge\
+       d=z+\sqrt{25+z^2-q}-5 .
+\]
+The right square root is real throughout the prescribed caps.
+Define
+\[
+ L_q(z)=e^{-\lambda d}
+   \begin{cases}
+     (5/(5+d))^7 &\lambda(q-z^2)\ge14z,\\
+     1 &\text{otherwise}.
+   \end{cases}
+\]
+Then $W(r)/W(u)\le L_q(z)$. To justify the power factor,
+$\Delta=r-u$ satisfies $\Delta\le z$ and
+$u^2\Delta'\ge(q-z^2)/2$ on varying $u$ at fixed $q,z$.
+The logarithmic derivative of the ratio is
+$-\lambda\Delta'+7(\Delta-u\Delta')/(u(u+\Delta))$, nonpositive
+in the first case.
+
+The scalar checks in Section~\ref{check} give
+\begin{align*}
+ \text{high}\qquad
+  p(t)L_8(t)&<.00023,\quad p(t)L_{32}(2t)<.0108,\quad
+                       p(t)e^{-\lambda t}<.00002,\\
+ \text{medium}\qquad
+  p(t)L_8(t)&<.00201,\\
+ \text{pair}\quad
+  p(t)p(t')(5-c)L_{16+2c}(t+t')&<
+   \begin{cases}
+      .0094 & c=4,\\
+      .00087 & c\in\Z,\ -8\le c\le3.
+   \end{cases}
+\end{align*}
+For the high shift $2h$, when $\eta\cdot h\ge0$ we have $rt\ge16$,
+so $r-u=(4rt-32)/(r+u)\ge t$. The other sign has $\nu'$-mass
+at most $1/2$. This gives the combined factor
+$2\cdot.00023+.0108+2\cdot.00002$ for the high entries.
+
+For a medium single shift the point $\xi$ does not depend on the
+other direction. Integrate that direction first and apply
+\eqref{perh}. Relative to $\nu'$ its contribution is at most
+$3.52/2$. For the sum shift use the mass bound at $c=4$, also
+valid for $\nu'$ before any cap tests. Thus
+\begin{align}
+ U_1&\le \left(2\cdot.00023+.0108+2\cdot.00002
+      +4\cdot3.52\cdot.00201
+      +4(.09\cdot.0094+.00087)\right)D\notag\\
+    &<.047D\qquad(D>0).\label{incoming}
+\end{align}
+
+\subsection{Conclusion for probability measures}
+
+If $D>0$, \eqref{tri} implies
+$.077\le(\sqrt{.047}+\sqrt{.0025})^2<.072$. Thus $D=0$.
+The diffraction is now supported on integral squared frequencies.
+By \eqref{payments} and \eqref{gram},
+$\rho=1/16$, $M_1=0$, $M=4320$. The saturation argument of
+\cite[Section 6]{atoms} gives periodic packings with all squared
+separations even almost surely, hence references as in
+\cite{stable}.
+
+In any stationary law with raw diffraction vanishing on $\OO$,
+almost every ergodic component has the same vanishing by positivity.
+Thus the intensity is at most $1/16$, and at equality the law is
+concentrated on references. This also applies to limits of
+translated windows as in \cite[Section 7]{atoms}.
+\section{Stability}\label{stability}
+
+\begin{proof}[Proof of Theorem~\ref{test}]
+We describe the replacements in the proof of
+\cite[Theorem 1]{stable}. This step is needed because an ordinary
+compactness limit can lose the entire contribution from rare
+defects.
+
+\paragraph{Extraction and recovery.}
+Assume the pointwise inequality fails for every choice of its
+parameters. In \cite[Section 2]{stable} exhaust the present $\OO$
+instead. The conclusion of Section~\ref{conclude} above applies
+both to the probability limits there and in the exclusion of finite
+invariant components. We obtain the nonzero invariant measure off
+the references used in that paper, with no invariant finite part.
+The distributional spectrum of $n$ misses $\OO$ and $\tau*n=1$.
+Only the spheres through $S_8$ are needed in the exact wave
+calculation and the trace transfers of \cite[Sections 2--4]{stable},
+since all the low product multipliers there can be cut off before
+squared frequency nine.
+
+We now use the notation for this measure from \cite{stable}, with
+site integral $[\cdot]$, $M=4320$, and $E$ the integral of the
+same centred sum of squares as in Section~\ref{joint}. In particular
+$E$ is finite. Comparing remote views and fixing the directions
+as in \cite[Section 4]{stable} gives a symmetric probability
+$\nu$ on the finite set of directions $h=2k$, $k\in K\subset S_2$,
+integrating degree seven exactly. We have $h\cdot h'\in\Z$
+throughout this set. There are unit phases $z_h$ of frequencies $h$
+with
+\begin{equation}\label{infphase}
+              \int [|1-z_h|^2]\dd\nu(h)\le 16 E/M^2 .
+\end{equation}
+
+For the spectral cover in \cite[Section 5]{stable} let $H_0=\Z K$.
+Choose $h_0\in2H_0$ making $\eta=\xi-h_0$ of norm less than
+$\sqrt8$. It suffices to test $\eta$ and the shorter of
+$\eta\pm 2k$ for every $k\in K$. Their squared lengths are below
+16. If all miss $\OO$, then $s(\eta)$ and
+$s(\eta)+8-4|\eta\cdot k|$ are integral, so $4\eta\cdot k\in\Z$
+for every $k$. Hence $\xi\in (4H_0)^*$. This gives the same
+cover outside that lattice by translates of $\OO$ with translating
+vectors of length at most $|\xi|+6$. The recovery and cancellation
+proofs of \cite[Sections 5--6]{stable} then give a reference measure
+$n_0$ with $(1-z_h)n_0=0$ and a difference $\delta_0=n-n_0$
+square integrable after every Schwartz filtering. Its spectral
+measure $\sigma_{\delta_0}$ misses $\OO$.
+
+\paragraph{The centred inequalities.}
+Use $D$ with $\sigma_{\delta_0}$ in place of $\sigma$. This is
+finite by the Schwartz filtering bound, with no need for $D\le B$.
+In the notation of \cite[Section 7]{stable}, $\Delta M$ is the
+signed change in the second shell and $M_1$ is the integral of
+$f_1^2$. The centred modular identities and the first Gram identity
+there give
+\[
+  -\Delta M+120M_1\le D,\qquad M_1/2\le(5/1536)D,
+  \qquad E=-M\Delta M+540 S .
+\]
+Indeed the radial remainder symbols after removing the values at
+$0,1,2$ vanish on all reference frequencies, and are now estimated
+by Lemma~\ref{modular} on $r>5$. In the crossed identity there,
+use $\alpha$ from Section~\ref{joint} on $S_1$ against $S_1$.
+The same trace transfer gives $\sum\alpha_d[|F_{1,d}|^2]=K_0M_1$
+since the polynomial
+vanishes on the four off-diagonal nodes. All fields with a factor
+from $S_1$ vanish on references. Thus
+\[
+      |S-\tfrac29 MM_1|\le\sqrt{(1088/45) M_1 E}.
+\]
+The calculation of Lemma~\ref{cost} with $J$ replaced by $E$ now
+gives $E/M\le13D$. In particular \eqref{infphase} is at most
+$.049D$.
+
+\paragraph{The last transfer.}
+Use all of $\nu$, so there is no missing mass, angular error or
+loss to nonintegral $c$. The proof of Lemma~\ref{caps} now gives
+$P+H\ge273/800>.34$ and all the other bounds there. Therefore
+\[
+            L_e\ge.34-\frac{1.32^2}{4(5-T_0^2)}>.115 .
+\]
+Use the shifts of Section~\ref{conclude} with the product phases
+formed from $z_h$. For any such phase $z$ of frequency $\delta$,
+\[
+              \delta_0=z\delta_0+(1-z)n .
+\]
+Thus \eqref{tri} applies with $.115$ instead of $.077$, the new
+spectral measure for the shifted term, and marked $n$ for the
+error term, as in \cite[Section 8]{stable}. The row proof of
+\eqref{gau} holds there with factor 16 by changing roots and
+using $[|1-z|^2]<\infty$, hence \eqref{weighted} also applies.
+Equation~\eqref{incoming} is unchanged. For $D>0$ the replacement
+of $.014$ by $.049$ in \eqref{error} gives $V_1<.0086D$, forcing
+\[
+                 .115\le(\sqrt{.047}+\sqrt{.0086})^2<.096.
+\]
+We conclude $D=0$, so $\sigma_{\delta_0}$ is supported on integral
+squared frequencies. The final zero argument of
+\cite[Section 8]{stable} applies unchanged. The signed kernel there
+annihilates both $\delta_0$ and $n_0$, forcing references almost
+everywhere, contrary to the construction of the measure.
+\end{proof}
+\section{Reproducing the scalar checks}\label{check}
+
+The scripts \code{moments.py} and \code{transfer.py} use integer
+and rational arithmetic with modules from the parent directory.
+Run each with \code{python -ISB} from this directory. The printed
+decimal maxima are for orientation. The tests use fractions.
+The earlier checks in \cite{ball} cover the two degree seven
+interpolants and the crossed coefficients.
+
+\begin{itemize}
+\item In \code{moments.py}, expand the zonal polynomials by
+evaluation at $0,1/3,2/3,1$ in the unit coordinate. For the mixed
+moments use the formula in Lemma~\ref{caps}. Verify $\alpha$ by
+its values and the four rational comparisons for the norms
+in the table, and check the bounds in Sections~\ref{joint}
+and~\ref{cap} by squaring positive sides where necessary.
+\item In \code{transfer.py}, use $3.14159<\pi<3.14160$,
+square roots rounded outwards at $10^{-8}$ by integer square root,
+and for $x\ge0$ bound $e^{-x}$ above by the reciprocal of a finite
+Taylor sum for $e^x$. For $0\le x\le1$ bound $e^x$ above by the sum
+through degree 24, multiplying the last term by $1/(1-x/25)$.
+\item To verify \eqref{num} divide $[a,T_0]$ into 1024 equal parts.
+On each part take $p$ at the right endpoint and enclose
+$y=\pi^2(2+49/64-7t'/8)$ by $[l,u]\subset(0,18)$. A lower bound
+for $\Omega(2\sqrt y)$ is the sum through $i=17$ of
+$8!(-y)^i/(i!(8+i)!)$, using $l$ for even and $u$ for odd
+indices. The omitted alternating tail is nonnegative. Check
+positivity before squaring.
+\item For Section~\ref{conclude} use intervals of width $.001$ on
+$[1.2,2.83]$. For pairs use $x=(t+t')/2$ and
+$p(t)p(t')\le p(x)^2$, by log concavity on $t>a$ from the linear
+factors. For a single direction use $x=t$. Bound $p$ at the
+right endpoint. For $z=x$ or $2x$, discard an interval if its
+left endpoint gives $z^2>q$. Otherwise bound $d$ from below at
+the left endpoint. Include the power factor only if
+$\lambda(q-z^2)\ge14z$ at the right endpoint. For the mark costs,
+bound the exponentials at the left endpoint. Loop over all
+integers $-8\le c\le4$.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ball}\emph{From a ball of frequencies to the packing
+bound in dimension sixteen}. Research draft,
+\code{inertia/frequency.pdf}.
+\bibitem{atoms}\emph{Spectral atoms and sharp packing from a
+bounded ball of frequencies}. Research draft,
+\code{inertia/packets/atomic.pdf}.
+\bibitem{stable}\emph{A stable frequency test through radius six
+for dimension sixteen}. Research draft,
+\code{inertia/sparse/tolerant.pdf}.
+\end{thebibliography}
+\end{document}

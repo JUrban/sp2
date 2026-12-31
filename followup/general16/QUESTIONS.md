@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 16:17 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 16:35 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** [Prime denominators of squared distances](repeated/mixed/field/prime.pdf) are settled for the two signs of the band rule. Remove primality. The underlying [field inequality](repeated/mixed/field/ratios.pdf) fails on the cyclic group of order nine. Compare binary projection dimensions on larger pieces of a heaviest integral row, using several odd-index layers together.
+**First decision.** Under either band rule all [odd denominators of squared distances](repeated/mixed/modules/README.md) are settled. The [endpoint reduction](repeated/endpoint.pdf) for complementary bands now leaves the dyadic obstruction. Try half-integral squared distances and then higher powers of two. Use the fixed binary projections of dyadic labels to recover the factor lost in the phase norm.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

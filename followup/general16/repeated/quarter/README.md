@@ -15,7 +15,7 @@ Then the number density is at most $1/16$, giving the sharp ball density $\pi^8/
 * Thus if the number density $\rho$ exceeded $1/16$, the integer $2^{24}(16\rho)^2=n^2\det E$ would exceed $2^{24}$ by at least 160. Here the determinant is the Gram determinant.
 * A degree-69 linear programming certificate forces this excess below 104. This is a case where an approximate bound can be made sharp by an arithmetic argument.
 
-The proof is conditional. There is no derivation of the hypotheses from density. Also see the [radial test to squared frequency 36](../../inertia/packets/README.md) without a restriction on angles.
+The proof is conditional. There is no derivation of the hypotheses from density. Also see the [radial test to squared frequency 25](../../inertia/paired/README.md) without a restriction on angles.
 
 ## Reproduction
 

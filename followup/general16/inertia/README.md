@@ -2,6 +2,8 @@
 
 [Paper](frequency.pdf) · [LaTeX](frequency.tex) · [Angular checks](angular.py) · [Analytic estimates](estimates.py)
 
+**[Two directions lower the squared cutoff to 25](paired/README.md)**. This test permits a positive tolerance near the first 25 spheres and applies to limiting diffraction.
+
 **[Twenty-two gaps suffice](sided/README.md)**. The stable test now leaves all of squared frequencies nine to ten, eleven to twelve and so on unrestricted.
 
 **[A stable test through the same radius](sparse/README.md)**. The support may be close to the spheres of integer squared radius, with an existential positive tolerance. A pointwise estimate gives a price for spectral errors.

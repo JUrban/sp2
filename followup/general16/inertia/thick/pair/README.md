@@ -18,3 +18,10 @@ python -B audit.py  | diff -u audit.log -
 ```
 
 The [first version](plan.md) of the idea focused on solving the equations for two gaps. The original weights in 74078bbd gave a contact mass over 7006. Imposing 6800 and correcting the other weights to match the low Jacobi projections resolves that issue. All three checks apply to the current data. This computer-assisted proof draft awaits outside review.
+## Stronger local counts
+
+The exact pair still passes all three [cubic tests](../../../power/quadratic/README.md), at about 7024.00, 7031.50 and 7043.10 respectively. See the [check](cubic.py) and [output](cubic.log). In terms of the old linear weight $w$ the new integrand is $(90w-26w^2-w^3)/63$. Run
+
+~~~sh
+python -B cubic.py | diff -u cubic.log -
+~~~

@@ -33,7 +33,7 @@ def polynomial():
     print("Gegenbauer polynomial and bound", limit, "PASS")
 
 
-def moments(name):
+def moments(name, source=source):
     data = json.loads((source / (name + ".json")).read_bytes())
     # All totals in the numerator units of the input.
     n = data["X"][0]

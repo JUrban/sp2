@@ -1,4 +1,4 @@
-"""Check the two-sphere Gram estimate by rational polynomial arithmetic."""
+"""Check the band Gram estimate by rational polynomial arithmetic."""
 
 from fractions import Fraction as Q
 from math import comb, isqrt
@@ -86,7 +86,7 @@ def blocks():
         v = a
     L = len(p)
     A = [{} for _ in range(L)]
-    for i, j in sorted(set((i, j) for i, j, k in v)):
+    for i, j in sorted({(i, j) for i, j, k in v}):
         g = [v.get((i, j, k), Q(0)) for k in range(L)]
         for d in reversed(range(L)):
             u = g[d] / Z[d][d]

@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[A large half-integral subset](mixed/twice/row/README.md)**. For squared distances with denominator twice an odd number under either band rule at more than $15999/16000$ of the target density, some half-integral subset has more than $39/40$ of the target density along the same balls.
+
 **[A power of four at mixed denominators](mixed/twice/even/README.md)**. For squared distances with denominator twice an odd $m$ under either band rule at $15999/16000$ of the target density, the difference lattice $M$ satisfies $2mM\subseteq 2N\subseteq L_0$ with $L_0$ even unimodular and $N$ of odd index in $M$. The extra odd-index cosets are still open.
 
 **[A necessary determinant condition for mixed denominators](mixed/twice/README.md)**. For squared distances with denominator twice an odd number under either band rule, reaching $15999/16000$ of the Barnes–Wall density forces a half-integral-norm sublattice of odd index and power-of-two determinant. All 7,619 layer tests are exact. The split case is still open.

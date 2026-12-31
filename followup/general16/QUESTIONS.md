@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 18:54 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 19:08 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Only [reduced determinant one](repeated/mixed/twice/even/README.md) remains at mixed denominators. Translate the near-equality arguments on the two half-integral grids to work with a small odd exterior. Look for an estimate that forces a large even subset before the row can get close to sixteen. The unrestricted problem is still the target.
+**First decision.** Try the two binary selections of the half-integral proof on the [large row](repeated/mixed/twice/row/README.md), retaining the extra factor from each independent odd character. Test the rotation argument first and then tackle the aligned case on the common even kernel. The unrestricted problem is still the target.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

@@ -83,3 +83,12 @@ known lower bound. No claim about lattice optimality is needed.
 [Cubes](cubes.md) · [A proposed fixed-width formula](rate.md)
 
 The earlier numerical thresholds in the notes are superseded by the paper.
+## Recovering the density from one complex coordinate
+
+[Six-page proof and guide](scale/README.md). A single triangular
+matrix involving one coordinate and the full Gram matrix detects
+the exact excess ratio in the optimal packing density. The short
+coordinate of increasingly flat ellipsoids gives the sharp examples.
+In sixteen dimensions it would suffice to bound the mean integral
+of a squared commutator over any fixed short interval. This last
+estimate is open.

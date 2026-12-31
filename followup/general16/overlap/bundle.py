@@ -27,6 +27,7 @@ if __name__ == "__main__":
                 "tier/triangle_profile.py", "angular/record", "mean280/taper/direction.pdf",
                 "mean280/taper/direction.tex", "mean280/taper/directions.md",
                 "mean280/taper/rank.md", "mean280/taper/total",
+                "response/data/b500.json", "response/data/b517.json",
             )
         )
     elif section == "tier":

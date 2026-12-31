@@ -50,7 +50,7 @@ four-point overlap table in this certificate.
 * The three angular witnesses each pass two polynomial expansions
   and two subdivisions. See the [data and implementation
   details](../mean280/taper/total/README.md).
-* The [integer proof](crosscheck.log) gives $0.022327709218572$ before radial comparison. The input
+* The [interval proof](verify.log) and [integer proof](crosscheck.log) both give $0.022327709218572$ before radial comparison. The input
   SHA-256 is `b46855a212bd44518cfc622f96a9253d1d8bf502dc28d72da04f0eec2dc41608`.
 * [Rational subdivision](checkrad.log) and [root isolation](cross.log)
   verify both the [density replacement](z.json) and the [finite

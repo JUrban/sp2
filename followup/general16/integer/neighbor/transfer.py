@@ -92,6 +92,8 @@ def check():
     caps = bounds()
     for k in caps:
         assert caps[k] <= budget(k, 0), k
+        if caps[k] == budget(k, 0) and k[0]:
+            assert sum(k[:2]) == 16 and k[2] <= 1
 
     def upper(k, j, x):
         d = k[0]
@@ -109,6 +111,8 @@ def check():
             count += 1
             if excess == 0:
                 tight += 1
+                if k[0] + j[0]:
+                    assert sum(k[:2]) + sum(j[:2]) + x >= 32
     print("all zero-cross profiles pass")
     print("positive-cross comparisons", count, "tight", tight)
 

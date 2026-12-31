@@ -10,7 +10,7 @@ from flint import arb_poly as Poly
 from flint import ctx as ctx
 
 q = Q("2.22443812")
-r = Q("0.09484")
+r = Q("0.09487804109699087")
 gamma = Q("0.00080137")
 A = 915
 B = 12900

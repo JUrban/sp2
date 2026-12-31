@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Limits of three-point bounds on a kissing configuration},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ANGULAR BOUNDS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\urltext}[2]{\href{#1}{\textsf{#2}}}
+\begin{document}
+\begin{center}
+{\color{leaf}\sffamily\small DISCRETE GEOMETRY\quad /\quad RESEARCH NOTE}\\[7pt]
+{\color{ink}\bfseries\LARGE Limits of three-point bounds\\[4pt]
+on a kissing configuration}\\[8pt]
+{\small Dimension sixteen\qquad 31 December 2026}
+\end{center}
+
+\begin{abstract}
+We give finite certificates for limits of three methods for the kissing problem in dimension sixteen. At any harmonic degree the ordinary spherical three-point bound is at least 7280. Adding the auxiliary inequalities in our upper bound of 6999, even allowing arbitrary directions in each marked plane, still leaves 6942 feasible. A family of nonlinear inequalities on cyclic products of harmonic evaluation matrices rules out our 6942 example. The combined tests still allow 6910. We also give two examples on slightly larger spheres relevant to weighted neighbor counts for the sphere packing problem. All these statements are about relaxations. The certificates are rational and the proofs include the infinite tails.
+\end{abstract}
+
+\section{The comparisons}
+A site of a packing of unit balls has kissing neighbors at distance two. The unit directions to these neighbors form a code in $\R^{16}$ with distinct-pair scalar products at most $1/2$. More generally a common squared distance $R$ gives an upper limit $s=1-2/R$ on scalar products. We consider distributions of the inner products of up to three codewords. Adding the original site, these are data on up to four packing centers. We keep the original site fixed.
+
+\begin{theorem}\label{main}
+There are formal data as in Table~\ref{models}. All five rows satisfy the spherical tests of \Sec{ordinary} in all degrees. Rows D and E also satisfy all the geometric inequalities of \Sec{plane}. In particular they satisfy every individual auxiliary inequality used in the proof of 6999. Row E satisfies all the cyclic inequalities of \Sec{cycle}. Row D violates one of them by a factor exceeding 90.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{clrrl}
+\toprule
+Row & File & $R$ & Size $N$ & Additional requirements verified\\
+\midrule
+A & \code{contact.json}&4&7280& none\\
+B & \code{short.json}&4.01&7400& three short tapers\\
+C & \code{wide.json}&4.015&7480& three short tapers\\
+D & \code{planes/fail.json}&4&6942& geometric tests\\
+E & \code{planes/full.json}&4&6910& geometric and cyclic tests\\
+\bottomrule
+\end{tabular}
+\caption{Each file uses only thirteen distinct-pair inner products.}\label{models}
+\end{table}
+
+The ordinary tests include those of Bachoc and Vallentin~\cite{BV} and the coupled diagonal test of Kravatskiy~\cite{KR}. For the geometric tests we allow the choice of direction to depend on the exact marked product, with all checks imposed simultaneously. Thus higher polynomial degrees, a finer directional mesh, or different prices in this family cannot suffice to prove an upper bound below 6942. We use 6999 for comparison only. The proof here is independent of the validity of that upper bound.
+
+\section{Symmetric data for a fixed size}\label{ordinary}
+Let the support be $-1<t_i\le s<1$, numbered starting at zero. Take a nonnegative symmetric array $z_{ijk}$, write $D_i=\sum_{jk}z_{ijk}>0$ and $S=\sum_i D_i$. For distinct labels the joint law of their three products is $z_{ijk}/S$. The pair law is $D_i/S$. For a realized code the corresponding probabilities come from uniformly sampling distinct labels. Extend to repeated labels with the usual probabilities for independent samples from $N$ labels, putting product one at an equality.
+
+For every triple of positive mass require a positive semidefinite Gram matrix with diagonal one and off-diagonal entries $t_i,t_j,t_k$. Our examples even have positive determinants. Write $P_l^d$ for the zonal polynomial of degree $l$ on the unit sphere in $\R^d$, normalized at one. Impose
+\begin{align}
+ S+(N-1)\sum_i D_i P_l^{16}(t_i)&\ge0,\label{center}\\
+ M_l=\operatorname{diag}(D_i)+(N-2)
+ \left[\sum_k z_{ijk} P_l^{15}
+ \left(\frac{t_k-t_i t_j}{\sqrt{(1-t_i^2)(1-t_j^2)}}\right)
+ \right]_{ij}&\succeq0\label{marked}
+\end{align}
+for all $l\ge0$. Every row in the table has strict inequalities.
+
+To see the normalization, fix a root among the codewords and project the other unit vectors orthogonally to its complement and renormalize them. The argument in~\eqref{marked} is the resulting product. Give each projected harmonic evaluation vector a scalar weight depending on the inner product with the root. The expected squared norm of the sum is the quadratic form of $(N-1)M_l/S$ on these weights. The diagonal is precisely the contribution of the equal-label pairs in the sum. The usual zonal factors $(1-t_i^2)^{l/2}$ can be put into the weights.
+
+In degree zero the root itself may also receive a weight. Indeed $M_0\ones=(N-1)D$ and $\ones^\top M_0\ones=(N-1)S$, so adjoining the column $D$ and scalar diagonal entry $S/(N-1)$ preserves positive semidefiniteness. Higher-degree projected features of the root itself are zero in the polynomial formulation. The size matrix for the three-point program in Section~4 of~\cite{BV} is the outer product of $(1,N-1)$ with itself. To translate the data, use the mass $(N-1)(N-2)z_{ijk}/S$ for the ordered three-distinct contribution and $(N-1)D_i/S$ for each of the three positions of an equality, together with the unit all-equal contribution. This also verifies consistency of all pair totals. The symmetrized objective in that program is $N$.
+
+Any per-root bound derived by requiring a strictly negative expression on every distinct triple and contradicting it with a nonnegative mean from these tests fails on any size admitted here. The expectation of a pointwise inequality is still valid for the formal data. This observation applies equally after additional tests, provided the same hypotheses are satisfied.
+
+\section{Conditions at a marked pair}\label{plane}
+On the contact sphere let $x,y$ be a pair with $x\cdot y=t_i=t$, and let $u,v$ stand for the two products of another point with $x,y$. The symbol $\Sigma_i$ applied to a function of $u,v$ means its formal sum
+\[
+  \Sigma_i f=\frac{N-2}{D_i}\sum_{jk}z_{ijk}f(t_j,t_k).
+\]
+For a real code this is the conditional mean of a sum over all other points. An inequality true for every marked pair of a given type survives this averaging.
+
+\paragraph{All directions in the plane.}
+For any $a,b\in\R$ put $L=a^2+2abt+b^2$ and $F(s)=(2s_+^2-L)_+$. The strongest plane test used here is
+\begin{equation}\label{tilt}
+ \Sigma_i F(au+bv)+F(a+bt)+F(at+b)\le L .
+\end{equation}
+This includes both endpoints. For a real code, normalize the direction $ax+by$ to length one if nonzero. Let $p_j>1/\sqrt2$ be the components of the $k$ contributors along it and $H=\sum p_j^2$. Projection and the bound on pair products give
+\[
+ H^2\le\Big|\sum p_j x_j\Big|^2
+       \le \tfrac12\left(H+\left(\sum p_j\right)^2\right)
+       \le(k+1)H/2,
+\]
+as required. The signed bisectors and all tilted charges of~\cite{ours} follow, with freedom to drop the endpoints.
+
+\paragraph{The other charges.}
+For $t<0$ also require
+\begin{equation}\label{rank}
+ \Sigma_i\big((u+v)_+^2-1-t\big)_+\le \min(1+t,-15t).
+\end{equation}
+For $3\le k\le 17$ require
+\begin{equation}\label{counts}
+ \Sigma_i\big((k-1)(u+v)_+^2-k(1+t)\big)_+
+ \le (k-2)\big(k-1-k(1+t)\big)_+ .
+\end{equation}
+For completeness, write $B=1+t$. For $m$ positive contributors to either charge, their sum of squared positive components along $x+y$ is at most $(m+1)B$ by the projection argument. For~\eqref{counts} a nonzero charge requires $(k-1)>kB$ since $u+v\le1$. If $m\le k-2$ the individual maximum suffices. For $m\ge k-1$ the projection estimate gives a total at most $(k-1-m)B$. For~\eqref{rank}, projection gives $B$. For the other branch see the rank argument in~\cite{ours}.
+Finally impose the ramps $\Sigma_i(1+e(u+v-1))_+\le b$ at each
+$t$ in their open supports $|mt-j|<1$. Use the following finite
+lists, with the exact functions \code{projected} and \code{slope}
+of the second reader of~\cite{ours}.
+\begin{center}
+\begin{tabular}{rrll}
+\toprule
+$m$ & range of $j$ & $e$ & $b$\\
+\midrule
+64& $-30,\ldots,22$ & $16,64,256$ & \code{projected}$(e,j,N-2)$\\
+128& $-75,\ldots,-4$ & \multicolumn{2}{l}{$(e,b)=$ \code{slope}$(j)$}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The charges involve no mesh interpolation error in our test. Every comparison is made directly at every support type where the price could be positive. Equation~\eqref{counts} covers in particular the seven integer strengthenings there. All functions of the marked product used to weight these inequalities may be arbitrary and nonnegative within their allowed supports.
+
+\paragraph{Exact check of the continuum.}
+By homogeneity and exchange of the two ends of the edge, take
+$a=\pm1$ and $b=aq$ with $-1\le q\le 1$. On an interval $[l,r]$
+bound the positive part of each affine argument of $F$ by the affine interpolation of its positive parts $X,Y$ at $l,r$. Squaring gives Bernstein coefficients $X^2,XY,Y^2$ in degree two. Double these and subtract the coefficients of $1+2tq+q^2$. Replacing any negative difference by zero gives an upper bound on the positive part. Check the sum coefficientwise against the right side, bisecting where necessary. All computations use integers after clearing denominators. In rows D and E together there are 450 visited intervals and the maximum depth is seven. The rank, count and ramp tests are direct evaluations on the support.
+
+\section{An additional nonlinear test}\label{cycle}
+For a real spherical code let $Y_a$ have columns the unit harmonic evaluation vectors of degree $a$. Thus $K_a=Y_a^\top Y_a$ has entries $P_a^{16}(t)$, including ones on the diagonal. Set
+\[
+ d_a=\binom{15+a}{15}-\binom{13+a}{15},\qquad v_a=N/d_a,
+ \qquad A_{ab}=Y_aY_b^\top-\delta_{ab}v_a I .
+\]
+The identity term is present only for equal degrees. Define
+\[
+ L_{ab}=\norm{A_{ab}}_F^2,\qquad
+ T_{abc}=\tr(A_{ab}A_{bc}A_{ca}).
+\]
+Cauchy--Schwarz and submultiplicativity give the necessary conditions
+\begin{equation}\label{nonlinear}
+ L_{ab}\ge0,\qquad T_{abc}^2\le L_{ab}L_{bc}L_{ca}.
+\end{equation}
+These are conditions for the data of a \emph{single} code. They need not be preserved by mixing codes.
+
+\begin{prop}
+All quantities in~\eqref{nonlinear} can be calculated from the pair and triple probabilities. In row D,
+$|T_{011}|>90 L_{01}\sqrt{L_{11}}$. In row E, \eqref{nonlinear} holds for all nonnegative integer degrees simultaneously.
+\end{prop}
+
+\begin{proof}
+Write $B_{ab}=\tr K_a K_b$, $U_{abc}=\tr K_a K_b K_c$. The formulas
+\begin{align*}
+ L_{ab}&=B_{ab}-\delta_{ab}Nv_a,\\
+ T_{abc}&=U_{abc}-\sum_{\rm cyc}\delta_{ab}v_a B_{ac}
+               +2{\bf1}_{a=b=c}Nv_a^2
+\end{align*}
+follow by expansion. With $P_a=P_a^{16}$ and $X,Y,Z$ the products on a uniformly chosen ordered triple of distinct labels,
+\begin{align*}
+ B_{ab}&=N+N(N-1)\EE[P_a(X)P_b(X)],\\
+ U_{abc}&=B_{ab}+B_{bc}+B_{ca}-2N\\
+        &\hspace{12mm} +N(N-1)(N-2)\EE[P_a(X)P_b(Y)P_c(Z)] .
+\end{align*}
+These define the tests also for formal data. When two degrees are zero, $A_{00}=0$ gives a trivial check, as is also seen directly in the formulas.
+
+For the finite check take $0\le a\le b\le c<92$, $b>0$. The program \code{planes/cyclic.py} rounds each zonal value and each $v_a$ to the nearest multiple of $2^{-80}$ and evaluates these formulas by integer arithmetic. The errors in $L,T$ are bounded respectively by $4N^2/2^{80}$ and $32N^3/2^{80}$, each less than $10^{-6}$. Indeed each zonal value before and after rounding has absolute value at most one, and $0\le v_a\le N$ before and after rounding. Telescoping the product changes gives at most $2N^2/2^{80}$ for $B$, $3N^3/2^{80}$ for $U$, $3N^3/2^{80}$ for each $v_aB_{ac}$, and $4N^2/2^{80}$ for the last term in $T$. The program includes a margin of at least $10^{-6}$ before the comparisons. This verifies the stated failure in row D. In row E all 133952 finite tests pass with a factor of four to spare on the squared inequality, and $30<L_{ab}<14000$ for $(a,b)\ne(0,0)$ in this range.
+
+For the tail in row E, the recurrence estimate in \Sec{verification} gives
+\[
+ \max_i|P_c(t_i)|<\eps=2\cdot10^{-8},\qquad v_c<\eta=10^{-11}
+ \qquad(c\ge92).
+\]
+The dimension formula is increasing here. Thus $6700<L_{ac}<14000$ for every $a$ if $c\ge92$. Replacing $K_c$ in $U$ by the identity incurs an error of at most $\eps N^3$ since each of its off-diagonal entries is bounded by $\eps$. Equivalently one can sum over the label equality patterns in the displayed formulas. The resulting term is $B_{ab}$. In the term $\delta_{ab}v_a B_{ac}$ the same replacement costs at most $\eps N^3$. Every other correction contains $v_c$ when nonzero. Thus
+\[
+ |T_{abc}-L_{ab}|\le 2\eps N^3+2\eta N^2+2\eta^2N .
+\]
+Now $(14000+2\eps N^3+2\eta N^2+2\eta^2N)^2<30\cdot6700^2$, proving all remaining cases.
+\end{proof}
+
+The violation in row D has a simple interpretation. Let $p$ be the sum of the directions and $A$ the sum of their rank-one projections. The relevant comparison reads
+\[
+  \left|p^\top(A-(N/16)I)p\right|
+   \le |p|^2\,\norm{A-(N/16)I}_F .
+\]
+Even knowing the formal all-degree positivity and the continuum of directional bounds need not give this constraint. The two examples give lower bounds on the respective optima of the relaxations. The difference of 32 between them need not measure the change in optimum.
+\section{The weighted annular test}
+
+For neighbors of a single site write $4+x_i$ for their squared radii and use
+\[
+ H=\sum_i(1-x_i/2)_+^4,\qquad
+ S_h=\sum_i(1-x_i/h)_+ .
+\]
+Our three upper bounds on $S_h$ at $h=1/8,3/20,1/5$ are 7040, 7045, 7070 respectively~\cite{tapers}. One might hope to bound $H$ by 7100 using the full three-point test with radial labels plus these additional bounds. This would be valuable for density. On one sphere the labels are constant, so the radial features add no constraints. Row C has
+\[
+ H=7480(397/400)^4>7258,\qquad
+ (S_{1/8},S_{3/20},S_{1/5})=(32912/5,6732,6919).
+\]
+In row B, $H>7253$ with short counts $6808,20720/3,7030$. Neither stretched row has any exact contacts with the original site.
+
+Here is a specific missing piece of geometry. Put $s=t_0$, the maximal product. Conditional on a pair of angular product $t_i$, the formal mean number of other points meeting both at product $s$ is $(N-2)z_{i00}/D_i$. Such points have a common projection on the span of the pair, of squared length $b=2s^2/(1+t_i)$. For $i=4$ the mean exceeds 22 in rows A, B and C, but $b>s$. The remainders would have pairwise strictly negative products in dimension fourteen, hence number at most fifteen. Otherwise a nontrivial affine dependence gives equal positive combinations on disjoint supports whose inner product is negative.
+
+The same files violate the directional test at width $4/15$~\cite{tapers}. For $i=6$, the mean shared count times $2b-1$ is greater than $7/5$ in all three. Multiplication by $1-15(R-4)/4$ still leaves more than $13/10$ at the bisector of the pair, against an allowance of one. These rational comparisons appear in \code{fig.py}. The failure is specific to rows A--C. The problem with all geometric restrictions remains open.
+
+\section{Files and exact arithmetic}\label{verification}
+Both spherical tests have the same form
+\begin{equation}
+ \operatorname{diag}(b_i)+
+ \left[\sum_h w_{ijh}P_l^d(h/\sqrt{r_i r_j})\right]_{ij}\succ0
+ \label{same}
+\end{equation}
+with integer data, positive diagonals $b_i$, nonnegative weights,
+$r_i>0$ and $h^2<r_i r_j$. In the files $t_i=a_i/C$ with $C$ given
+by \code{base}. Each positive integer orbit weight is added once for each
+of six permutations, retaining repetitions. For~\eqref{center} use
+a single row with $b=S$, $r=C$, numerators $a_i$, and weights
+$(N-1)D_i$. For~\eqref{marked} take $b_i=D_i$, $r_i=C^2-a_i^2$,
+$h=C a_k-a_i a_j$ and $w=(N-2)z_{ijk}$, adding weights for coincident entries. The tests $h^2<r_i r_j$ also give strict Gram feasibility.
+
+\paragraph{Integer recurrence.}
+Suppress dimension superscripts and set $P_0=1$, $P_1=x$.
+Use
+\[
+ P_{l+1}=xP_l+\frac{l}{l+d-2}(xP_l-P_{l-1}).
+\]
+At $x=h/\sqrt A$, an integer numerator for $P_l$ is obtained with
+denominator $c_l A^{l/2}$, where $c_0=c_1=1$ and
+$c_{l+1}=(l+d-2)c_l$ for $l\ge1$. The first verifier rounds each
+weighted summand toward zero to an integer, using the integer square
+root of its squared magnitude rounded down. It subtracts one from
+the corresponding row diagonal per summand. Positive leading minors
+after this subtraction suffice by diagonal dominance of the difference.
+For the tail,
+\[
+ E_l^2=P_l^2+(P_{l-1}-xP_l)^2/(1-x^2)
+\]
+dominates $P_l^2$ and is nonincreasing by the recurrence. More
+explicitly $E_{l+1}^2=P_l^2+(l/(l+d-2))^2(E_l^2-P_l^2)$.
+The program bounds the absolute row sums of the terms added to the
+identity after normalizing by $\sqrt{b_i b_j}$. Each row sum using
+$E_{32}$ is strictly below one.
+
+\paragraph{Independent calculation.}
+The second test integrates $(x+\mathrm i\sqrt{1-x^2}\,U)^l$ for $U$
+a coordinate on the unit sphere in $\R^{d-1}$. Its value is $P_l(x)$,
+as follows by expanding with
+$\EE U^{2j}/\EE U^{2j-2}=(2j-1)/(d+2j-3)$ and checking the same
+recurrence. At odd degrees the square roots cancel by diagonal congruence with factors $\sqrt{r_i}$. Rational elimination verifies
+positive definiteness through degree 21. The absolute moment of
+order 22 bounds every higher degree since the integrand base has
+modulus at most one. All normalized row sums so obtained are
+strictly below one.
+
+\paragraph{Replay.}
+The data are in \code{followup/general16/angular/atoms} on branch
+\code{research/solo16}. Use Python 3 and, for the integral verification only, the \code{python-flint} package. Assertions must be enabled.
+\begin{Verbatim}[fontsize=\small]
+for f in contact short wide
+do
+    python3 -ISB integer.py "$f.json"
+done
+python3 -B integral.py contact.json short.json wide.json
+python3 -ISB fig.py contact.json short.json wide.json
+bash planes/check.sh
+\end{Verbatim}
+The last command checks rows D and E, including both \eqref{center}
+and \eqref{marked}, the geometric charges and the cyclic tests. This
+completes the proof of Theorem~\ref{main}. No floating point search
+or conjectured packing bound enters the comparison.
+
+\begin{thebibliography}{9}\small
+\bibitem{BV} C.~Bachoc and F.~Vallentin,
+\href{https://arxiv.org/abs/math/0608426}{New upper bounds for kissing numbers from semidefinite programming}, Sections 3--4.
+\bibitem{KR} A.~Kravatskiy,
+\href{https://github.com/alexlegeartis/KissingNumbers/tree/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds}{KissingNumbers, upper bounds}. See in particular the coupled, bisector and adaptive tests.
+\bibitem{ours} This project,
+\href{https://github.com/JUrban/sp2/blob/research/solo16/followup/general16/angular/record/kiss.pdf}{An upper bound of 6999 for the kissing number in dimension sixteen},
+research draft. See also \code{angular/record/independent.py} and the notes on the rank and tilted charges.
+\bibitem{tapers} This project,
+\href{https://github.com/JUrban/sp2/tree/research/solo16/followup/general16/mean280/taper}{Weighted kissing estimates}, especially \code{direction.pdf} and
+\code{total/tapers.pdf}, research drafts.
+\end{thebibliography}
+\end{document}

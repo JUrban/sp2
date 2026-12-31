@@ -1,5 +1,7 @@
 # Can angular three-point positivity bound the whole annulus?
 
+[**Limits of three-point bounds on a kissing configuration**](ceilings.pdf) · [LaTeX](ceilings.tex) · [Additional charges and cyclic tests](planes/README.md)
+
 **No at 7258.** One can take a single squared radius, impose all
 degrees and consistency for fixed cardinalities and keep the three
 proved short taper bounds. At the exact contact sphere the ordinary

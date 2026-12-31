@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Spectral atoms and sharp packing from a bounded ball of frequencies},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SPECTRAL ATOMS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\mathsf P}
+\newcommand{\U}{\mathsf U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\av}{\mathop{\mathrm{avg}}}
+\newcommand{\diff}{\mathop{}\!d}
+\begin{document}
+\begin{center}
+ {\Large\bfseries\color{ink} Spectral atoms and sharp packing\\[4pt]
+ from a bounded ball of frequencies}\\[7pt]
+ {\small\color{leaf}Research draft \quad 31 December 2026}
+\end{center}
+
+\begin{abstract}
+A packing of unit balls in dimension sixteen obeys the Barnes--Wall
+density bound if, along the windows used to measure density, its
+limiting diffraction inside the ball of radius six is supported on
+spheres of integral squared radius. We allow continuous diffraction
+and arbitrary nonperiodic packings. At equality the limiting
+stationary law is supported on periodic packings. The key step
+isolates spectral atoms in a product of two stationary waves, by
+a harmonic mean value identity followed by an ergodic average.
+This lets the angular estimates for periodic packings control
+the continuous part of the spectrum as well. The frequency
+hypothesis remains a substantial restriction.
+\end{abstract}
+
+\section{The packing statement}
+
+Write $s(\xi)=|\xi|^2$, $S_j=\{\xi:s(\xi)=j\}$ and
+$\chi_\xi(x)=e^{2\pi i x\cdot\xi}$. Take the Fourier transform with
+negative sign in the exponential. Consider a packing with centres
+$X\subset\R^{16}$ at pairwise distances at least two, and balls
+or cubes $B_n$ with inradii tending to infinity. Put
+\begin{equation}\label{windows}
+ \rho_n=\frac{\#(X\cap B_n)}{\vol B_n},\qquad
+ \diff\alpha_n(\xi)=\frac{1}{\vol B_n}
+     \left|\sum_{x\in X\cap B_n}\chi_\xi(x)\right|^2\diff\xi .
+\end{equation}
+
+\begin{theorem}\label{window}
+Suppose $\rho_n\to\rho$ and $\alpha_n$ converges vaguely to
+$\alpha$ along these windows. If
+\begin{equation}\label{six}
+             \alpha\{s<36,\ s\notin\Z\}=0,
+\end{equation}
+then
+\[
+  \rho\le\frac{1}{16},\qquad
+  \lim_n\frac{\text{volume covered in }B_n}{\vol B_n}
+                  \le\frac{\pi^8}{16\cdot 8!}.
+\]
+At equality every limiting distribution of $X-x$, for $x$ uniform
+in $B_n$, gives probability one to periodic packings of number
+density $1/16$ in which all squared distances are even integers.
+\end{theorem}
+
+One may pass to subsequences in this test, including windows
+approaching upper density. The diffraction limits always exist
+after passage to a suitable subsequence. The condition makes no
+reference to the angular distribution of intensity on any one
+sphere. The equality statement concerns what is seen from a
+random location. Changes on sets of zero density can destroy
+periodicity of the original packing.
+
+Here is the quantitative result behind the theorem. Let a random
+packing be stationary and ergodic under translations with number
+density (intensity) $\rho>0$. Use the diffraction $\sigma$ of
+the point measure divided by $\rho$, so $\sigma\{0\}=1$.
+We give details of the normalization below. Let $M_j=\sigma(S_j)$,
+$M=M_2$, $m_k=\sigma\{k\}$ and $\tau(s)=|\sin(\pi s)|$. Set
+$W(r)=2700000r^{-7}e^{-7.68r}$ and use the modular test $T$ of
+\cite[Section 3]{ball}. Define
+\begin{align*}
+ D_0&=\int_{8<s\le36}\max\{|T(\xi)|,W(|\xi|)\tau(s)\}\diff\sigma(\xi),\\
+ D_\infty&=\int_{s>36}W(|\xi|)\tau(s)\diff\sigma(\xi),
+ \qquad D_*=D_0+D_\infty .
+\end{align*}
+
+\begin{theorem}\label{erg}
+If $\rho\ge1/16$ and $\sigma\{s\le8,\ s\notin\Z\}=0$, then
+\begin{equation}\label{goal}
+       D_\infty\le6D_0,\qquad
+       16-\frac1\rho+\frac{M_1}2\le\frac{35}{1536}D_0 .
+\end{equation}
+If $D_*\le1$ then $M\ge4319$ and
+\begin{equation}\label{concentrate}
+   \frac1M\int_{S_2}\left(1-\sqrt{m_{2k}}\right)\diff\sigma(k)
+                 \le\frac{8\cdot80}{4320}D_* .
+\end{equation}
+If $D_0=0$ then $\rho=1/16$, $M_1=0$, $M=4320$, and the spectrum
+of the point measure is supported on integral squared frequencies.
+Almost surely the packing is periodic and all squared separations
+are even integers.
+\end{theorem}
+
+The periodic argument in \cite{ball} needs inward translations of
+the spectrum by $2k$ and $4k$. Estimate \eqref{concentrate}
+supplies the directions $k$ for which these translations can be
+implemented with small error. In particular it charges the entire
+continuous part of the intensity on $S_2$, since a locally finite
+measure has only countably many atoms.
+
+\section{The endpoint of the spectrum of a product}\label{waves}
+
+For a measure preserving ergodic action of $\R^d$ on a probability
+space use $\U_x$ for the strongly continuous unitary action on $L^2$.
+Use its spectral resolution
+$\U_x=\int\chi_k(x)\diff\pr(k)$, with $\sp f$ the closed support
+of $\sigma_f(B)=\|\pr(B)f\|_2^2$. Write $f_k=\pr(\{k\})f$.
+A nonzero $f_k$ has constant modulus by ergodicity. Inner products
+are linear in the first entry.
+
+\begin{theorem}\label{endpoint}
+Let $f,g$ be bounded and $\sp f\subset S_{a^2}$,
+$\sp g\subset S_{b^2}$, where $a,b>0$ are radii. For
+$\epsilon=1$ or $-1$ and $a+\epsilon b\ne0$,
+\begin{equation}\label{res}
+  \pr(S_{(a+\epsilon b)^2})(fg)
+                =\sum_{|k|=a}f_k g_{\epsilon(b/a)k}.
+\end{equation}
+Only atoms contribute on either boundary sphere. The exception of
+radius zero is essential, as seen by $g=\bar f$.
+\end{theorem}
+\begin{proof}
+Test against any $h\in L^2$ supported spectrally on the output
+sphere. The function
+\[
+  H(y)=\ip{X_y}{h},\qquad X_y=(\U_{by} f)(\U_{-\epsilon ay}g)
+\]
+is harmonic. In fact write $\Delta_1,\Delta_2$ for the Laplacians
+in the two translation variables before substituting $by,-\epsilon ay$,
+and $\Delta_{\rm diag}$ for the Laplacian in a further common
+translation. The chain rule gives the operator
+\[
+  \Delta_y=(b+\epsilon a)(b\Delta_1+\epsilon a\Delta_2)
+                       -\epsilon ab\Delta_{\rm diag}.
+\]
+Transfer the last Laplacian to $h$ by unitarity. After removing
+the factor $-4\pi^2$ the scalar is
+$(b+\epsilon a)(b a^2+\epsilon a b^2)-\epsilon ab(a+\epsilon b)^2=0$.
+All derivatives used here are justified by compact spectral support.
+Convolving the action on an input with a Schwartz function whose
+transform is one near its spectrum recovers the input, with
+bounded derivatives in translation for bounded inputs.
+
+By the harmonic mean value property $H(0)$ is its average over
+every ball centred at zero. We compute the large ball average
+of $X_y$ in $L^2$. The following details explain the importance
+of the two distinct velocities. For fixed $u,v$,
+\begin{equation}\label{vd}
+ \lim_{R\to\infty}\av_{y\in B_R}\ip{X_{y+u}}{X_{y+v}}
+  =\ip{\U_{bu} f}{\U_{bv} f}
+          \ip{\U_{-\epsilon au}g}{\U_{-\epsilon av}g}.
+\end{equation}
+Indeed, translate both factors to put the first pair at rest. The
+other pair moves at velocity $-(b+\epsilon a)\ne0$, so its average
+converges to its mean. This ordinary mean ergodic assertion follows
+by integrating characters in the spectral resolution and using
+ergodicity at frequency zero.
+
+In the average of $X_y$ insert a second average of $X_{y+u}$ over
+$u\in B_L$. For fixed $L$ the change tends to zero by the relative
+volume of the boundary layer. Jensen's inequality in $y$, followed
+by \eqref{vd} and bounded convergence, bounds the squared norm in
+the limit superior by
+\[
+ \iint\left|\av_{u\in B_L}\chi_{bk-\epsilon a l}(u)\right|^2
+             \diff\sigma_f(k)\diff\sigma_g(l).
+\]
+As $L\to\infty$ the result is
+$\sum_k\|f_k\|_2^2\|g_{\epsilon(b/a)k}\|_2^2$ by Fubini.
+Now remove finitely many $f_k$ from $f$. The remainder stays
+bounded and the last bound for it can be made arbitrarily small.
+For each removed term the average converges to $f_k g_{\epsilon(b/a)k}$
+by the spectral resolution applied to $g$ with the corresponding
+character. The sum converges absolutely even in $L^\infty$ by
+constant moduli and Cauchy--Schwarz. This proves convergence of
+the original average in $L^2$. Its limit belongs to the output
+sphere, since eigenfrequencies add in products. Pairing with $h$
+proves \eqref{res}.
+\end{proof}
+
+We will use the elementary product rule
+$\sp(fg)\subset\sp f+\sp g$ for bounded inputs of compact
+spectrum. To see it, take the smooth orbit representatives obtained
+by the convolution above. For almost every sample their Fourier
+transforms in the translation variables are distributions supported
+on the respective spectra. Indeed every Schwartz filter supported
+in frequency off the spectrum gives zero in $L^2$, and a countable
+dense family of tests on the open complement suffices. Apply
+convolution of compactly supported distributions sample by sample
+and test again. The same proof works with just one input bounded
+if the other is in $L^2$ with compact spectrum. Its orbit defines
+a tempered distribution almost surely by Fubini against an
+integrable polynomial weight, and the product lies in $L^2$.
+
+\begin{cor}\label{power}
+If $f$ is bounded with $\sp f\subset\{ |k|\le a\}$, $a>0$, then
+for $n\ge2$,
+\[
+           \pr(S_{n^2a^2}) f^n=\sum_{|k|=a}f_k^n
+\]
+provided the projection of $f$ to $S_{a^2}$ is bounded.
+\end{cor}
+\begin{proof}
+An input in the open ball makes no contribution on the extreme
+sphere. Approximate it in $L^2$ by inputs with a strict margin
+in radius and apply the product rule with the other bounded
+input. Thus only the two boundary projections matter at each
+multiplication. Apply Theorem~\ref{endpoint} inductively, observing
+that all resulting boundary projections are bounded by absolute
+summability.
+\end{proof}
+\end{document}

@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A positive pair measure excluded by a fourth moment test},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PAIR MEASURES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HHb}{\mathsf H}
+\newcommand{\sph}{\mathbb S^{15}}
+\newcommand{\BB}{\mathcal B}
+\begin{document}
+\begin{center}
+ {\Large\bfseries\color{ink} A positive pair measure excluded\\[3pt]
+ by a fourth moment test}\\[7pt]
+ {\small\color{leaf}Research draft \quad 31 December 2026}
+\end{center}
+
+\begin{abstract}
+We construct a pair of positive tempered measures in dimension sixteen
+which transform into one another. There is a hard core in one space
+and a prescribed pattern of eleven bands in the other. The pair also
+passes three weighted kissing tests and the upper bound of 6999 on
+contact mass. A fourth moment argument for packings rules out the
+band pattern, even at a slightly lower density and regardless of
+the remaining spectrum. We give two computer-assisted checks of
+the construction, including simultaneous cancellation on the two
+balls and positivity on their full exteriors.
+\end{abstract}
+
+\section{A comparison of necessary conditions}
+
+We use centres at mutual distance at least two and Fourier transform
+with kernel $e^{-2\pi i x\cdot\xi}$. For a periodic packing with $N$
+sites modulo a period lattice $\Lambda$, let $\rho$ be its number
+density and $\mu$ the uniform probability on its sites modulo
+periods. Average the counting measure of all offsets, including
+zero, from a uniform site. Its Fourier transform is
+\[
+  \rho\sum_{k\in\Lambda^*}\left|\int e^{2\pi i k\cdot x}\,d\mu(x)\right|^2
+       \delta_k
+\]
+by Poisson summation. The two measures can be averaged over rotations
+without changing the masses at specified radii.
+
+Our pair test asks for positive radial tempered measures
+$\gamma,\widehat\gamma$, Fourier transforms of one another, with
+\[
+ \gamma(\{0\})=1,\quad \gamma(\{x:0<|x|<2\})=0,\qquad
+ \widehat\gamma(\{0\})=\rho .
+\]
+This imposes the Fourier identities for \emph{all} Schwartz test
+functions. Let $m$ be the image of $\widehat\gamma/\rho$ by
+$\xi\mapsto|\xi|^2$. The extra conditions below are motivated by
+a numerical relaxation. They concern the part of $m$ away from
+zero through $9.5$.
+
+\begin{theorem}\label{witness}
+For $\rho=0.09484$ the pair test has a solution with the following
+properties. In $0<s\le 9.5$ the measure $m$ is supported at the
+twelve points in Table~\ref{table}. The last ten masses are within
+one percent of the entries. The first two have sum in $[7380,7388]$.
+\end{theorem}
+\begin{table}[ht]
+\centering
+\begin{tabular}{rr@{\qquad}rr}
+\toprule
+  Squared length&Reference mass&Squared length&Reference mass\\
+\midrule
+2.2241172&4415&2.2249155&2968\\
+3.5180129&118086&3.5228196&28625\\
+4.3786697&456293&4.3898027&59144\\
+5.5101994&653014&5.5206786&3523794\\
+6.9037683&12553746&6.9174469&8433270\\
+8.3191619&38679385&8.3499318&41748009\\
+\bottomrule
+\end{tabular}
+\caption{Prescribed positions through 9.5. The first pair can be
+treated together in the fourth moment test.}\label{table}
+\end{table}
+
+Theorem~1 of \emph{A fourth moment test for frequency
+bands in dimension sixteen} excludes this spectral pattern for
+periodic packings with $\rho\ge0.0945$. It even allows the first
+pair to spread arbitrarily on $[2.22410,2.22494]$ with the stated
+total, and each other point to spread up to $10^{-6}$ in squared
+length, with no restriction above $9.5$. 
+
+\begin{prop}\label{counts}
+The measure $\gamma$ of Theorem~\ref{witness} assigns mass $6800$ at radius two.
+Writing
+\[
+  N(h,p)=\int_{|x|\ge2}\left(1-\frac{|x|^2-4}{h}\right)_+^p\,d\gamma(x),
+\]
+the following open intervals contain its weighted counts.
+\[
+\begin{array}{c|c|c|c}
+ h&p& N(h,p)&\text{Comparison upper bound}\\ \hline
+ 1/8&1&(7009,7010)&7040\\
+ 3/20&1&(7018,7019)&7045\\
+ 1/5&1&(7031,7032)&7070\\
+ 2&4&(7289,7290)&\text{---}
+\end{array}
+\]
+\end{prop}
+
+The three comparison bounds are those in the companion draft
+\emph{Weighted kissing bounds in sixteen dimensions}. The contact
+comparison uses \emph{An upper bound of 6999 for the 16-dimensional
+kissing number}. Only the scalar conclusions enter these comparisons.
+
+\section{A simultaneous cancellation problem}
+
+Let $a=2$, $b=\sqrt{9.5}$, $V_r=\pi^8 r^{16}/8!$, $C=\sqrt{V_aV_b}$.
+Use normalized squared lengths $x=|p|^2/a^2$, $y=|\xi|^2/b^2$.
+The data file \code{atoms.txt} specifies two positive measures
+$A,B$, each a sum of uniform sphere probabilities with given weights.
+Each list begins with its size, respectively 19 and 140. Divide the
+two columns by $760000000$ and $10^{50}$ to get normalized squared
+length and weight. We write $(s_j,A_j)$ for the first list and
+$(t_j,B_j)$ for the second. These are weights in the original
+measures, so that a frequency shell contributes $B_j/\rho$ to $m$.
+The data are rational and their required properties are checked
+directly. In particular
+\[
+  1\le s_j\le6.76,\quad 0<t_j\le6.76,\quad
+  \sum A_j<10^{10},\qquad \sum B_j<4\cdot10^{12}.
+\]
+The only $t_j\le1$ are precisely the twelve prescribed entries
+after scaling.
+
+Seek signed integrable radial functions $h,k$ supported on the
+closed balls of radii $a,b$ such that
+\begin{align}
+  \gamma &=\delta_0+A+(\rho+h+\widehat B+\widehat k)\,dp,\notag\\
+  \widehat\gamma&=\rho\delta_0+B+(1+k+\widehat A+\widehat h)\,d\xi .
+  \label{pair}
+\end{align}
+These are automatically Fourier transforms of one another as tempered
+distributions. We require each displayed density to be zero inside
+its respective ball. We must then prove both are nonnegative
+outside. Values on the boundary spheres do not affect the densities.
+
+Put $d\nu(x)=8x^7\,dx$ on $[0,1]$ and let
+\[
+ \varphi(z)=\int_{\sph}e^{-2\pi i\sqrt{38z}\,\theta_1}\,d\sigma(\theta)
+   =\sum_{i\ge0}\tau_i z^i,\qquad
+ \tau_i=\frac{(-38\pi^2)^i 7!}{i!(i+7)!}.
+\]
+Here $\sigma$ is uniform probability. The series follows by expanding
+and taking even moments of $\theta_1$, which are $(1/2)_i/(8)_i$
+using rising factorials. In particular $|\varphi|\le1$.
+Define $Tu(x)=\int\varphi(xy)u(y)\,d\nu(y)$.
+Writing $U(x)=\sqrt{V_a}\,h(a\sqrt x)$, $V(y)=\sqrt{V_b}\,k(b\sqrt y)$
+in radial notation, cancellation is equivalent to
+\begin{equation}\label{eq}
+ \begin{split}
+ U+C TV&=-\sqrt{V_a}\left(\rho+\sum B_j\varphi(t_j x)\right),\\
+ V+C TU&=-\sqrt{V_b}\left(1+\sum A_j\varphi(s_j y)\right).
+ \end{split}
+\end{equation}
+Indeed, polar integration on the two balls has radial measures
+$V_a\nu,V_b\nu$. The scaling preserves the original $L^2$ norms.
+Adding and subtracting the equations reduces the system to
+$I\pm CT$.
+
+The following uniform remainder bound is used throughout. For
+$0\le z\le L$ the error after terms $0,\ldots,n-1$ is at most
+\[
+ E(n,L)=|\tau_n|L^n
+ \left(1-\frac{38\pi^2 L}{(n+1)(n+8)}\right)^{-1}
+\]
+whenever the denominator is positive, by comparison of successive
+terms.
+\section{Solving the equations with error bounds}
+
+Work first on $L^2(\nu)$. The program \code{check.py} uses the
+orthonormal polynomials
+\[
+ b_j(x)=\sqrt{\frac{j+4}4}\,\frac{x^{-7}}{j!}
+             \frac{d^j}{dx^j}\left[x^{7+j}(x-1)^j\right].
+\]
+The moment $D_{ij}=\ip{x^i}{b_j}$ vanishes for $i<j$ and otherwise
+is
+\[
+ D_{ij}=\sqrt{\frac{j+4}4}
+       \frac{8\,i!(i+7)!}{(i-j)!(i+j+8)!}.
+\]
+This follows by integration by parts. Multiplying $D_{jj}$ by
+the leading coefficient $\sqrt{(j+4)/4}\binom{7+2j}j$ gives one.
+
+Truncate the series in the operator at $N=100$ terms and in the
+sources at $P=190$ terms. With the leading $N$ rows and columns
+of $D$ write $K=C D^t\operatorname{diag}(\tau_i)D$.
+The truncated operators are $I\pm K$ on this block and identity
+on the orthogonal complement. With 512-bit Arb interval arithmetic
+the following bounds are verified.
+\begin{align*}
+ \max_{i,j,\pm}|(I\pm K)^{-1}_{ij}|&<10^{20},\\
+ \epsilon_T=C E(N,1)&<10^{-60},\\
+ \epsilon_S=(4\cdot10^{12}\sqrt{V_a}+10^{10}\sqrt{V_b})
+    E(P,6.76)&<10^{-40}.
+\end{align*}
+The first gives a norm bound $10^{22}$ for both inverses. The
+quantity $\epsilon_T$ bounds the operator error since $\nu$ has
+mass one. The term $\epsilon_S$ bounds the source error for each
+sign. The Neumann series therefore gives both exact inverses
+with norm at most $2\cdot10^{22}$.
+
+To compute the truncated solution, take the source polynomials
+in \eqref{eq}, multiply their monomial coefficient columns by
+$D^t$ now of size $P$, and apply the inverses as above to the sum
+and difference. On returning to the two separate functions their
+norms are each below $63000000$, and all coefficient interval radii
+are below $10^{-50}$. Each sum or difference has error at most
+\[
+ 2\cdot10^{22}\left(\epsilon_S+126000000\,\epsilon_T\right)<10^{-15}
+\]
+by inserting the truncated solution into the exact system. The
+last inequality uses the computed enclosures for the two errors.
+Consequently the dyadic midpoint polynomials $U_*,V_*$ each
+approximate the respective exact function within $10^{-14}$ in
+$L^2(\nu)$. This proves exact cancellation inside both balls by
+the existence of the solutions, with no error allowed in the
+vanishing condition.
+
+\section{Positivity on unbounded regions}
+
+We describe both checks at once. For the exterior in frequency
+space use the first row and for the physical exterior use the second.
+The argument $z$ is normalized squared length in the target space.
+\[
+ \begin{array}{c|c|c|c|r|r|r}
+    \text{Source list }(t_j',w_j)&u&v&\beta&R&n&\text{Bits}\\\hline
+    A&U&\sqrt{V_a}&1&6&850&1320\\
+    B&V&\sqrt{V_b}&\rho&13&1800&2320
+ \end{array}
+\]
+In each case the density for $z>1$ is
+\begin{equation}\label{outside}
+  \beta+\sum_j w_j\varphi(t_j'z)+
+      v\int u(x)\varphi(xz)\,d\nu(x).
+\end{equation}
+For $z\ge R^2$ the absolute value of the two terms after the
+constant is at most
+\[
+  \frac{7!}{(\pi\sqrt{38}\,R)^7}
+    \left(\sum_j\frac{w_j}{(t_j')^{7/2}}+v\sqrt8\cdot63000001\right).
+\]
+Indeed $\varphi(z)=7! J_7(2\pi\sqrt{38z})/(\pi\sqrt{38z})^7$
+by the power series, and $|J_7(t)|\le1$ by the Fourier coefficient
+formula for $e^{it\sin\theta}$. Apply Cauchy--Schwarz using
+$\int x^{-7}\,d\nu=8$. Our bounds are below $.391$ and $.057$
+respectively, both smaller than the corresponding $\beta$.
+
+On $1\le z\le R^2$ replace $u$ by $u_*$ and truncate $\varphi$
+at $n$ terms. The uniform error is at most
+\[
+ v\,10^{-14}+ E(n,6.76R^2)(4\cdot10^{12}+v\cdot63000000)
+       <10^{-9}
+\]
+by $|\varphi|\le1$ and the verified series errors below $10^{-18}$.
+The coefficient of $(z/R^2)^i$, besides the constant $\beta$, is
+\[
+ \tau_i R^{2i}\left(\sum_j w_j(t'_j)^i+
+           v\sum_{\ell=0}^{P-1}D_{i\ell}(u_*)_\ell\right).
+\]
+We enclose these coefficients, scale by $2^{90}$ and take lower
+integer bounds. This gives a lower polynomial since $z/R^2\ge0$.
+
+For any current lower polynomial $\sum c_i y^i$ on $[0,1]$
+use the lower bound $c_0+\sum_{i>0}\min(0,c_i)$. If necessary
+bisect, substituting $y/2$ and $(1+y)/2$ and rounding all new
+coefficients down by exact integer division. Intervals completed
+at or below $z=1$ can be skipped. On all remaining leaves the lower
+bound is at least $\lfloor 2^{90}/1000\rfloor$. There are 120 and
+353 such leaves. Thus the densities are positive on the required
+exteriors, completing Theorem~\ref{witness}.
+
+\section{Short-range counts}
+
+For Proposition~\ref{counts} contact mass is read directly from $A$.
+Set $d=1+h/4$ and compute the physical polynomial $\sum q_i x^i$
+of \eqref{outside} to 256 terms, now in $x=|p|^2/4$.
+Here $d\le1.5$. The additional error in the count from replacing
+the exterior density by this polynomial is below $.001$, by the
+same estimate with $R^2=1.5$ multiplied by $V_a(1.5)^8$.
+The computation in \code{counts.py} uses 640-bit intervals for
+the polynomial and the following formula.
+\[
+ \frac{1}{(d-1)^p}\left[\sum_{1\le s_j<d} A_j(d-s_j)^p+
+    8 V_a\sum_i q_i\sum_{\ell=0}^p(-1)^\ell\binom p\ell
+      d^{p-\ell}\frac{d^{i+8+\ell}-1}{i+8+\ell}\right]
+\]
+This is direct integration on $1\le x\le d$. Including the stated
+error gives the strict bounds in Proposition~\ref{counts}.
+\section{An independent calculation on continuous functions}
+
+The second verification \code{audit.py} reads only the text list,
+using Arb again but changing basis, norm and exterior calculations.
+Here are details to make both routes reproducible.
+
+Set $H=U/\sqrt{V_a}$, $K_0=V/\sqrt{V_b}$, $\lambda=\sqrt{V_b/V_a}$.
+The unknowns $H\pm\lambda K_0$ solve the equations with $I\pm CT$
+and sources equal to those of the corresponding sum and difference
+in \eqref{eq}, divided by $\sqrt{V_a}$. Use 256 terms for both the
+operator and the sources. The monomial matrices and a uniform
+inverse bound for the truncated operators on $C[0,1]$ are
+\[
+  L^\pm_{ij}=\delta_{ij}\pm C\tau_i\frac8{8+i+j},
+  \qquad B_\pm=1+C\sum_{ij}|(L^\pm)^{-1}_{ij}\tau_j| .
+\]
+Indeed given any right hand side $f$, the solution differs from
+$f$ by the polynomial obtained by applying $(L^\pm)^{-1}$ to
+the coefficients $\mp C\tau_j\int x^j f\,d\nu$. This also proves
+invertibility on continuous functions.
+
+With 1050 bits both $B_\pm$ and the coefficient sums in absolute
+value of the two polynomial solutions are below $10^{65}$. With
+$E'=2|\tau_{256}|$ one checks $B_\pm C E'<10^{-200}$ and
+\[
+ 2B_\pm\left((1+\lambda)10^{13}E'\cdot(6.76)^{256}
+             + C E' 10^{65}\right)<10^{-35}.
+\]
+The ratio of successive absolute terms here is below $1/2$ from
+the omitted term on. As before the two midpoint polynomials for
+$H,K_0$ thus have uniform errors below $10^{-32}$, including all
+interval radii. On substitution into the integral equations the
+exact continuous solutions also give the same $L^2$ solutions by
+uniqueness. The polynomial $L^2$ norms in the original volumes
+are computed by summing the monomial moments directly.
+
+Use cutoffs $R^2=40,170$, respectively, with 925 and 1880 terms
+and 1600 and 2780 bits. The two tail bounds in Section~4 are now
+below $.266,.055$ and the errors inside the cutoffs below $10^{-20}$.
+Use a lower polynomial as before, scaled by $10^{24}$, and map
+$1\le z\le R^2$ to $-1\le y\le1$. On this symmetric interval
+each coefficient rounded down costs at most one unit in absolute
+error. Deduct one unit per coefficient from the constant. Small
+trailing terms can also be dropped at the cost of their absolute
+values. Test the constant minus the sum of absolute values of all
+other coefficients, bisecting by $(y\pm1)/2$. The lower bound
+exceeds $10^{24}/400$ on 80 and 251 leaves, respectively.
+This gives a second check of Theorem~\ref{witness}.
+
+\medskip
+\noindent\textbf{Files.}
+The numerical search with quadrature, followed by a correction
+of the shell masses to match the low polynomial projections, is
+archived in \code{search/}. Its output can be checked directly
+with \code{check.py}, \code{counts.py} and \code{audit.py} with
+assertions enabled, using Python and python-flint 0.9.0. No grid
+approximation or optimization solver is needed in verification.
+\end{document}

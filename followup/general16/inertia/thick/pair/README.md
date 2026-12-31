@@ -1,0 +1,20 @@
+# A positive pair measure excluded by a fourth moment test
+
+[Five-page paper](twosides.pdf) · [LaTeX](twosides.tex) · [Exact data](atoms.txt) · [Search and correction procedure](search/README.md) · [Plan](plan.md)
+
+At number density **0.09484** the pair relaxation admits the bands in the [fourth moment theorem](../wave.pdf). That theorem excludes the bands for periodic packings starting at **0.0945**, regardless of higher frequencies. The example uses positive tempered measures which are exact Fourier transforms of one another, with the hard core and atom at zero in physical space. Thus all the Schwartz pair identities hold. Both exterior continuous densities are strictly positive. These measures are artificial. They do not give a packing.
+
+The artificial offset measure also has contact mass **6800**, below the [6999 bound](../../../angular/record/README.md). Its three short-range integrals lie in $(7009,7010)$, $(7018,7019)$ and $(7031,7032)$, passing the [three weighted kissing allowances](../../../mean280/taper/total/README.md) used for the [general upper bound](../../../tapered/README.md). The comparison is with these scalar tests. The fourth moment uses phase information that the pair relaxation does not impose.
+
+## Verification
+
+Run the following in this directory with Python and python-flint (tested with 0.9.0) and assertions enabled. Both verification programs use Arb interval arithmetic and exact integer subdivision. One uses orthogonal polynomials and the other monomials with a uniform norm. The discovery code is independent of verification.
+
+```sh
+set -eo pipefail
+python -B check.py  | diff -u check.log -
+python -B counts.py | diff -u counts.log -
+python -B audit.py  | diff -u audit.log -
+```
+
+The [first version](plan.md) of the idea focused on solving the equations for two gaps. The original weights in 74078bbd gave a contact mass over 7006. Imposing 6800 and correcting the other weights to match the low Jacobi projections resolves that issue. All three checks apply to the current data. This computer-assisted proof draft awaits outside review.

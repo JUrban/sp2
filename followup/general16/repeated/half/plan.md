@@ -1,0 +1,29 @@
+# Half-integral squared distances
+
+Use one sign of the bands throughout and take the difference lattice $M$ with $2|x|^2\in\mathbb Z$. The rescaling $2M$ is even integral. Let $O\subset M$ consist of elements pairing half-integrally with $M$ and having integral squared norm. Equivalently, on $M/2M$ it is the kernel on the radical of the form $q(x)=2|x|^2\bmod2$ with polar form $4x\cdot y$. Put $Z=O\cap O^*$. Then $2M\subseteq Z$ since it pairs integrally with $O$ and belongs to $O$.
+
+## Labels and a four-site rule
+
+Give each site the binary projection $\pi(x)=2x\cdot O\bmod2$ and bit $q(x)$. Together these determine its coset modulo $Z$. Indeed restriction of the projection to $2M$ determines $4x\cdot M\bmod2$. The adjacency test for nonintegral squared distance reads
+$$
+   q(x)+q(y)+[\pi(x),\pi(y)]=1
+$$
+with pairing induced by $4x\cdot y\bmod2$. Each label has an affine space of lifts modulo $2O$ with directions $H=Z/2O$. For $i$ let $k_i$ be the rank of the differences to adjacent projections and $l_i$ the codimension of the affine span of its occupied lifts. Its occupied fraction in the coset of $Z$ is at most $2^{-k_i-l_i}$. Indeed a shift $2v$ with $v\in O$ between occupied sites must preserve squared distance modulo four to all adjacent labels because its change is even and the two allowed half-integer residues differ by one.
+
+For adjacent labels $i,j$ take pairs of sites of each. Let $v,w\in Z$ be their two differences. The parity of the squared-distance change in the first pair is
+$$
+        \lambda(v)=|v|^2+2v\cdot(x-y)\bmod2 ,
+$$
+for $x,y$ of the two labels, and likewise $\lambda(w)$. The changes have fixed parities across the rectangle since $v\cdot w$ is integral. Each entry, after translation, takes a value zero or one modulo four. Thus the mixed difference is two modulo four iff both bits flip. Equivalently
+$$
+      v\cdot w+\lambda(v)\lambda(w)=0\bmod2 .
+$$
+This is bilinear on $H$, so $l_i+l_j$ is at least the rank of $B+\lambda\lambda^t$ where $B(v,w)=v\cdot w\bmod2$. In particular it is at least $\operatorname{rank} B-1$, and at least the rank on the subspace $2M/2O$ where the product is alternating and the linear form comes from pairing with the class $2x-2y$. There the modification preserves rank by a transvection.
+
+Write $2^e n$ with $n$ odd for the determinant of $\sqrt2O$, $a$ for the rank of $2u\cdot v\bmod2$ on $O$, and $b$ for the rank of $B$ on $H$. Splitting off the $a$ unit block of the Gram matrix at two, the remaining block divided by two reduces to $B$ modulo two. Hence $e\ge (16-a)+(16-a-b)$. The mass per label $256/\operatorname{covol} Z=2^{16-a-e/2}/\sqrt n$ times $2^{-(l_i+l_j)/2}$ is at most $\sqrt{2/n}$. This recovers the first acceptance and rejection estimates of the [integer paper](../odd/integer/integer.pdf), with accepted sites now having integral squared distances. Further gains are required.
+
+## Grids
+
+When $\det(2M)$ is a power of four, $2M$ lies in an even unimodular lattice $L$. Work first with the labels $2x\bmod2L$ in the full nonsingular binary space, using the pairing on $L$ and the bit $|2x|^2/2\bmod2$. Here $H=L/2L$, the modified product has full rank sixteen, giving $l_i+l_j\ge16$ and a cost multiplier one as on the integer grids. Accepted sites then lie in $B=U/\sqrt2$ for another even unimodular lattice $U$, since the binary span of the accepted labels extends to a totally singular eight-space of $L/2L$.
+
+The accepted sites in $B$ have an even subcollection on a translate of $L'$ between $2B$ and $B$. Each exterior $y$ with $2y\notin L'$ after translation supplies a character $4y\bmod2L'$ nonzero on at least 128 roots. It has even quadratic value since $|2y|^2$ is even. The exceptional checkerboard character trivial on roots cannot occur since that would give odd $|2y|^2$. Along the detected directions $r$ the sine rotates by a quarter turn in steps of $2r$. Runs have length at most three, or two on labels incompatible with $y$. This charges all such directions at vacancies, to combine with [the slice estimates](../odd/layers/slice/slice.pdf) and the [weighted count](../anchor/large.pdf).

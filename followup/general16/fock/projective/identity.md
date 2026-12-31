@@ -173,3 +173,22 @@ its rotationally uniform distribution on the corresponding spheres
 has Fourier transform at least $e^{-\pi|\xi|^2/t}$. The comparison
 is obtained by averaging (1.2) over directions.
 These are the constraints tested in [the experiments](README.md).
+## An additional check using differences of operators
+
+For a strictly increasing list of positive scales $a_j$ define
+$D_1=P_{a_1}$ and
+$$
+     D_j=P_{a_j}-P_{a_{j-1}}\circ G_{a_j-a_{j-1}},\qquad j>1 .
+$$
+These are positive by (1). For $0<i<j$ the mean trace of
+$D_j (D_i\circ G_{a_j-a_i,n})$ is nonnegative, by the same
+compression argument. This is still true with the second factor
+conjugated by a diagonal plane wave and averaged over directions,
+since it remains positive. Also use this test with the first scale
+zero by taking just $D_j$ against $G_{a_j,n}$. In the matrices
+$F(u)$ use the linear combinations
+$$
+ \sqrt{p_j}\,v_{a_j}
+   -e^{-\pi (a_j-a_{j-1})u/2}\sqrt{p_{j-1}}\,v_{a_{j-1}}
+$$
+for $j>1$. This gives the extra checks in [delta.py](delta.py).

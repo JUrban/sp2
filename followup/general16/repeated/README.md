@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[A strict gap in all of binary polar rank two](half/pairs/pairs.pdf)** · [Guide](half/pairs/README.md). With the band condition and half-integral squared distances, upper density is below $3199/3200$ times Barnes–Wall at rank two. Higher ranks now require an integer triangle among three different classes defined by fractional distances. The proof uses a phase estimate on opposite pairs and signed root counts in a smaller lattice. [Correction](anchor/README.md) to the large-subset argument preserves its statement.
+
 **[A reduction for half-integral squared distances](half/half.pdf)** · [Guide and checks](half/README.md). For either sine sign any violation requires a subset of half one of the two even unimodular lattices, with binary rank of $4x\cdot y$ on the difference lattice equal to $2,4,6,8,10$ or $12$. Includes an occupancy bound of $1/8$ for every even lattice of rank sixteen and determinant eight.
 
 **[All odd common denominators of squared distances under either band rule](mixed/modules/modules.pdf)** · [Guide and checks](mixed/modules/README.md). The sharp bound holds for every odd denominator with no assumption of periodicity. A single fractional squared distance forces a gap of $1/16000$ of the target. The key estimates are nested counts on each binary projection and separate use of the even and odd parts of a Fourier sum.

@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 16:56 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 17:31 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** [Half-integral squared distances](repeated/half/README.md) under either band rule reduce to the two even unimodular grids and the six intermediate ranks. Use the characters of order four on the second accepted lattice to tie the two binary counts to vacancy losses. Keep the unrestricted problem in view and check which arguments survive at larger dyadic orders.
+**First decision.** For half-integral squared distances the new [pair estimate](repeated/half/pairs/README.md) leaves selected class dimension two through six. Test the first remaining case by using two independent exterior characters on the even part of the integer subset. Combine the two cuts with contributions of rejected sites. Keep the general target in view. Solving the half-grid problem would still leave arbitrary rational squared distances under complementary bands, and the band condition itself.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

@@ -11,7 +11,7 @@ MIN = Q(11)
 
 def table(n, g):
     m = 1 + isqrt(255 // (4**g * n))
-    special = n in (17, 65) and g == 0
+    special = (n in (17, 65) and g == 0) or (n == 2 and g == 1)
     best = 0
     for t in range(9):
 
@@ -28,7 +28,7 @@ def table(n, g):
                 where = (t, 0, 0)
             continue
         for u, v in combinations_with_replacement(prices, 2):
-            D = Q(3 + g, 8) / u + Q(t, 4) / v
+            D = Q(3 + min(g, 1), 8) / u + Q(t, 4) / v
             F = B(0)
             if u < 4:
                 F = min(F, max(4 * u, B(1) + 2 * u))
@@ -44,13 +44,13 @@ def candidates():
     for n in range(2, 563):
         if n % 4 == 0:
             continue
-        for g in range(int(n % 4 != 1), 2):
+        for g in range(int(n % 4 != 1), 3 if n == 2 else 2):
             top, where = table(n, g)
             assert top**2 * 257 <= n * 256**2
             if top**2 < MIN**2 * n:
                 continue
             odd = n if n % 2 else n // 2
-            for z in range(1, 1 + isqrt(odd // 3), 2):
+            for z in range(1, 1 + isqrt(odd), 2):
                 if odd % (z * z):
                     continue
                 u = odd // (z * z)
@@ -64,25 +64,33 @@ def candidates():
 def root_audit(n, b):
     # All components with permitted occupancy at the two exceptions.
     choices = [(j, j * (j + 1), j + 1) for j in range(1, b)]
-    if b == 4:
-        choices.append((4, 24, 4))
-    for k in range(17):
-        for row in combinations_with_replacement(choices, k):
-            rank = sum(j for j, r, d in row)
-            roots = sum(r for j, r, d in row)
-            if rank > 16 or (32 + roots) ** 2 * n < 255 * 1024:
-                continue
-            det = prod(d for j, r, d in row)
-            assert rank == 16 and det % n != 0
-            print("root case", n, rank, roots, det)
+    for h in range(4, b + 1):
+        choices.append((h, 2 * h * (h - 1), 4))
+
+    def systems(choices, rank=16):
+        yield ()
+        for i, t in enumerate(choices):
+            if t[0] <= rank:
+                for rest in systems(choices[i:], rank - t[0]):
+                    yield (t,) + rest
+
+    for row in systems(choices):
+        rank = sum(j for j, r, d in row)
+        roots = sum(r for j, r, d in row)
+        if rank > 16 or (32 + roots) ** 2 * n < 255 * 1024:
+            continue
+        det = prod(d for j, r, d in row)
+        assert rank == 16 and det % n != 0
+        print("root case", n, rank, roots, det)
 
 
 if __name__ == "__main__":
+    root_audit(8, 6)
     root_audit(17, 4)
     root_audit(65, 2)
     assert 563 * MIN**2 > (256 + Q(19, 4)) ** 2
     checks = sorted(candidates())
-    print(len(checks), "rows with a possible F at least 11 and odd part above one")
+    print(len(checks), "rows with a possible F at least 11 including odd squares")
     print("first rows by product times square root, units 1/10000")
     for low, n, g, u, top, where in checks[:10]:
         print(int(low * 10000), n, g, u, top, *where)

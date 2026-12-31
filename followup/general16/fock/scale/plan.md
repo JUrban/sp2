@@ -40,3 +40,29 @@ $T_k=R\,\mathrm{diag}(z_{ik})\,R^{-1}$. These matrices commute.
 The first objective is an elementary, checkable derivative criterion
 including its exact supercritical asymptotic. The open part remains
 the required upper estimate from separation alone.
+## A single coordinate should recover the entire density
+
+December 31, 00:45 UTC. Write $\rho$ for optimal **number**
+density, $U$ for one complex coordinate, $S_U$ for the sum of
+squared projections about their mean, and $E_U$ for the strict
+upper sum in this coordinate alone. The sharp worst asymptotic
+ratio $E_U/S_U$ appears to be $\pi(\rho/a^{d-1}-a)_+$.
+Use independent movements of radius $1/N$ and require
+$S_U/(N\log N)\to\infty$ for means. A second version with some
+bounded movements should require just $S_U/N\to\infty$.
+
+The upper argument puts all the metric increase needed to reach
+critical volume in the single direction. At the new metric the mean
+log loss is small and the coordinate energy therefore small by
+log-scale convexity. Now decrease the metric. The trace of the
+square of the compressed coordinate cannot increase.
+
+For sharpness take almost optimal arrays filling very wide ellipsoids
+with the short direction in $U$. In coordinates at the new metric
+take weights one in $U$ and $t$ in its complement. At the old metric
+the weighted trace still has to be at least the cost of the $N$
+cheapest monomials. The complementary excess cannot rescue the short
+direction, since the total log loss is on the order of the short
+second moment and log-scale convexity bounds $t$ times that excess
+by $O(\sqrt t)$ times the short moment. Let $t$ tend to zero.
+Check both inequalities also for complex subspaces of other ranks.

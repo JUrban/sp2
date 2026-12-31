@@ -59,12 +59,13 @@ def aligned():
     assert a > Q(40, 3)
     b = forced(0, Q(1), L)
     assert a - b / p > 4
-    for r in [Q(1), Q(5, 4)]:
+    for r in [Q(1), Q(17, 16), Q(5, 4)]:
         a = F - r
         b = forced(0, Q(1), r)
         assert p * (10 * a - 128) > b
-        if r == 1:
+        if r <= Q(17, 16):
             assert a - b / q > 8
+            print("at R", r, "universal mass at least", a - b / q)
     a = F - Q(3, 2)
     assert 10 * a - 128 > Q(3, 2)
     assert a - 3 > 8
@@ -83,6 +84,7 @@ def single():
     v = small(Q(1, 4), a)
     assert v > Q("5.4")
     upper = Q("14.4") - v / 32
+    assert Q("14.4") - Q("5.4") / 32 < target - d - L
     assert upper < target - d - z - 1 and upper < target - d - L
     w = a - (forced(d, z, L) - (a / 3 + v / 6) / 4 - 56 * v / 512) * 512 / 112
     assert w > 10
@@ -101,6 +103,7 @@ def single():
     v = small(p, a)
     assert a > Q("13.8") and v > 4
     assert p * (a / 6 + v / 12) > budget(d, z, L)
+    assert p * (Q("13.8") / 6 + Q(4, 12)) > budget(d, z, L)
     d = Q(".25")
     a = target - d - z - H
     assert a > Q(40, 3)

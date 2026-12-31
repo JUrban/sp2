@@ -1,0 +1,561 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A pair statistic that detects a common lattice},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}AUTOCORRELATION AND LATTICES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\dd}{\,d}
+\newcommand{\Mi}{\mathcal M}
+\newcommand{\La}{\Lambda}
+\newcommand{\e}{\mathrm e}
+\newcommand{\pper}{\perp}
+\newcommand{\sy}{\mathsf s}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\JJ}{\mathsf J}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\dif}{\mathcal D}
+\begin{document}
+\begin{center}
+ {\LARGE\bfseries\color{ink} A pair statistic that detects a common lattice}
+\end{center}
+\noindent
+This paper concerns the \emph{vector} distribution of pair differences. In dimension
+sixteen one quadratic integral of this distribution measures, up to constants, how
+closely the neighbourhoods of the sites agree with one common lattice. This
+comparison holds at positive density with Gaussian weights at all distances.
+The statistic is unchanged by passing to diffraction, is nonnegative without
+a separation assumption and vanishes on every lattice. The proof uses
+a cyclic kernel whose integral operator has one negative eigenvalue. The weight
+at each site can be varied separately. This removes a possible loss of a square
+root in the error estimate.
+
+\section{Statements}
+Use a nonempty finite set $X$ in $\R^{16}$ with $n$ sites. Define its stars
+$S_i=X-x_i$ as seen from each site, and write $\gamma_i$ for the counting measure
+of $S_i$. Our normalization of autocorrelation is
+\begin{equation}
+ \Gamma=\EE_i\gamma_i=n^{-1}\sum_{i,j}\delta_{x_j-x_i},
+\end{equation}
+with uniform sampling of indices. For the main comparison assume unit ball
+packing, so distinct sites are at least two apart.
+Fix $\alpha=\pi$, $\beta=2\pi/\sqrt3$. Take the specific kernel of
+\href{../cyclic.pdf}{\emph{One negative direction for a cyclic Gaussian in dimension sixteen}},
+Theorem 1 and equations (1.1), (2.2), (4.1).
+It is a polynomial of degree four in $s=|x|^2,t=|y|^2,u=|x-y|^2$
+times $\exp(-\beta(s+t+u)/2)$, with the normalization in that paper.
+For measures write $K(\mu,\nu)=\iint K(x,y)\dd\mu(x)\dd\nu(y)$.
+Our statistic is
+\begin{equation}\label{stat}
+ \boxed{\quad \dif(\Gamma)=-K(\Gamma,\Gamma) \quad}.
+\end{equation}
+
+For a second, geometric interpretation fix a nonnegative smooth radial function
+$\omega$ supported in the ball of radius $1/4$, normalized by $\|\omega\|_2=1$.
+For any two-separated sets put
+\[
+ a(x)=(1+|x|^2)^2 e^{-\beta |x|^2/2},\qquad
+ F_S(z)=\sum_{x\in S}a(x)\omega(z-x),\qquad
+ d(S,T)=\|F_S-F_T\|_2.
+\]
+We allow infinite sets. A packing lattice is a discrete subgroup of minimum
+distance at least two, with the rank specified when needed.
+
+\begin{theorem}\label{dense}
+Fix any $\rho_0>0$. Suppose $X$ lies in a ball of radius $R\ge1$ and
+$n\ge\max(2,\rho_0\vol(B_R))$. Then
+\begin{equation}\label{equiv}
+ \dif(\Gamma)\ \asymp\ \EE_{i,j} d(S_i,S_j)^2\
+ \asymp\ \inf_L\EE_i d(S_i,L)^2
+\end{equation}
+where $L$ ranges over full-rank packing lattices. The two indices are independent.
+The constants can depend on $\rho_0$ and $\omega$, and are uniform in the window,
+its location and its contents.
+\end{theorem}
+Here $\asymp$ means two inequalities with strictly positive constant factors.
+Both comparison quantities are themselves determined by $\Gamma$. Indeed
+$\EE_i F_{S_i}=\omega*(a\Gamma)$ and the disjoint supports within each star give
+\begin{equation}\label{simple}
+ \frac12\EE_{i,j}d(S_i,S_j)^2=\int a^2\dd\Gamma-\|\omega*(a\Gamma)\|_2^2.
+\end{equation}
+For a fixed lattice add $\|\omega*(a\Gamma)-F_L\|_2^2$ to the right for the
+mean squared distance to $L$. Formula \eqref{stat} has additional properties.
+
+\begin{theorem}\label{zero}
+For any nonnegative finite combination of autocorrelations of finite positive
+point measures, $\dif\ge0$. This includes arbitrary distances and weights.
+For the Fourier transform with phase $-2\pi i x\cdot \xi$ one has
+$\dif(\widehat\Gamma)=\dif(\Gamma)$. Both statements pass to limits in tempered
+distributions. For limits of autocorrelations of unweighted finite packings,
+$\dif=0$ if and only if $\Gamma$ is the counting measure of a packing lattice,
+possibly of lower rank or just $\{0\}$. In the setting of Theorem~\ref{dense},
+only full rank occurs at zero.
+\end{theorem}
+
+\begin{cor}\label{density}
+Suppose unit ball packing sites in growing balls have a positive limiting number
+per unit volume $\rho$ and limiting autocorrelation $\Gamma$. Then
+\begin{equation}\label{bound}
+ 16\rho\le 1+C\dif(\Gamma)
+\end{equation}
+for an absolute constant $C$. This last assertion uses the
+\href{../../../forces/heat/varying.pdf}{varying-lattice bound} and hence
+the lattice optimality result. Neither dependency is used for
+Theorems~\ref{dense} and \ref{zero}.
+\end{cor}
+The constants in the comparison to a common lattice and in \eqref{bound} are
+existential. We have no argument forcing $\dif=0$ in a hypothetical denser
+packing. A nonlattice optimum could itself have positive $\dif$.
+
+\section{A comparison for arbitrary weights}\label{cop}
+We list the required kernel properties, proved in the companion paper.
+The function $K$ is symmetric in $x,y$ and invariant under simultaneous orthogonal
+transformations. Its cyclic sum vanishes,
+\begin{equation}\label{cyc}
+ K(x,y)+K(y-x,-x)+K(-y,x-y)=0.
+\end{equation}
+Also $K+20000\,g\otimes g$ dominates the kernel with eigenvalues
+$q^m(10+m^4/50)$ in Hermite degree $m$, with $q=2-\sqrt3$,
+$g(x)=e^{-\pi|x|^2}$ and orthonormality for $2^8\,dx$. The inequality
+holds on finite evaluation matrices, and the dominated kernel is strictly
+positive definite on distinct points by Mehler's formula.
+In particular,
+\[
+ K(0,0)=0,\qquad p(x):=-K(0,x)=K(x,x)/2>0\quad(x\ne0).
+\]
+For the strict sign, evaluate on $\delta_x-g(x)\delta_0$ to get
+$2p(x)(1+g(x))>0$. For a signed measure $v$ write $v(p)=\int p\dd v$.
+If $v(p)=0$ we have
+\begin{equation}\label{proj}
+ K(v,v)=K(v-v(g)\delta_0,v-v(g)\delta_0)\ge0 .
+\end{equation}
+The inequality extends from finite support to the measures used below by
+Gaussian decay and truncation.
+Take a finite positive measure $\mu$ with $A=\mu(p)>0$. Set $h(x)=-K(\delta_x,\mu)$ and
+\[
+ b(x)=\frac{h(x)}A-\frac{\dif(\mu)}{2A^2}p(x).
+\]
+Thus $b(0)=1$. By \eqref{proj} the following kernel is positive semidefinite,
+\begin{equation}\label{positive}
+ \Mi=K+p\otimes b+b\otimes p,\qquad
+ \Mi(v,v)=K\left(v-\frac{v(p)}A\mu,v-\frac{v(p)}A\mu\right).
+\end{equation}
+We will use even measures $\mu$, for which $b,h$ are even.
+
+\begin{lemma}\label{lemma:cop}
+For each such $\mu$, $b$ is copositive on differences. For any distinct sites
+$y_i$ and nonnegative numbers $w_i$ we have
+$\sum_{i,j}w_i w_j b(y_j-y_i)\ge0$.
+\end{lemma}
+\begin{proof}
+Write $B,P$ for the matrices with entries $b(y_j-y_i),p(y_j-y_i)$.
+Evaluate \eqref{positive} on $\sum_j w_j\delta_{y_j-y_i}$, multiply by $w_i$
+and sum over $i$. The $K$ term vanishes by \eqref{cyc}, leaving
+\begin{equation}
+ 0\le \sum_i w_i(Pw)_i(Bw)_i .
+\end{equation}
+Minimize $w^\top B w$ on the probability simplex. At a minimizer $(Bw)_i$ is
+constant on the support, by moving weight between two positive entries. This
+constant is the minimum. If the support has at least two elements then $(Pw)_i>0$
+there, so the minimum is nonnegative. For one element it equals one.
+\end{proof}
+Apply the lemma with $\mu$ any positive combination of the autocorrelations
+in Theorem~\ref{zero}. We have $0\le\mu(b)=\dif(\mu)/(2A)$, proving the
+sign. The case $A=0$ is immediate since $\mu$ is supported at zero. Thus also
+$h=A b+\dif(\mu)p/(2A)$ is copositive on differences for these choices of $\mu$.
+
+\paragraph{Fourier symmetry.}
+In the proof of the companion theorem the two Hermite indices of each
+nonzero matrix entry differ in total degree by $0$ or $\pm4$.
+Since the Fourier phase is $(-i)^m$ on degree $m$ at $\alpha=\pi$,
+$K$ is unchanged by Fourier transform in one argument and inverse transform
+in the other. Evenness of an autocorrelation gives the Fourier assertion.
+The Schwartz kernel $K$ can be paired with the tensor square of a tempered
+distribution, continuously along converging sequences. For instance, their
+Hermite coefficients have a common polynomial growth bound by uniform
+boundedness and converge individually. The coefficients of $K$ have rapid
+decay. For the unweighted packings, vague subsequential limits exist and
+give this type of convergence, by the uniform polynomial growth bound from
+separation.
+
+\section{Comparing two discrete patterns}\label{sec:local}
+In what follows write $D=\dif(\Gamma)$ for a finite packing. Fix $\omega$ as
+in Section 1. For two stars, or for any two sets $S,T$ of separation at least two,
+match points across the sets at distance strictly below one. This is a matching
+by the triangle inequality. If $x,y$ are paired, their contribution to $d^2$ is
+\begin{equation}\label{cost}
+ (a(x)-a(y))^2+2a(x)a(y)\big(1-(\omega*\omega)(x-y)\big)
+ \ \asymp\ (a(x)-a(y))^2+a(x)a(y)|x-y|^2.
+\end{equation}
+Unmatched points contribute their squared amplitudes. Indeed $\omega*\omega$
+has a strict maximum at zero by Cauchy--Schwarz. The Hessian there is
+$-\int\nabla\omega\,\nabla\omega^\top$ and is strictly negative. In particular
+the cost dominates a constant times $(a(x)^2+a(y)^2)|x-y|^2$.
+All statements hold also with different positive multipliers on the two stars,
+using the corresponding amplitudes.
+\begin{lemma}\label{gaussian}
+Let $v$ be the difference of the counting measures of $S,T$, allowing a
+nonnegative multiplier on each. Write $\|v\|_*=\|\omega*(a v)\|_2$.
+Then $|K(v,v)|\ll\|v\|_*^2$. If both sets contain the origin and $v(p)=0$,
+we also have
+\begin{equation}\label{lower}
+ K(v,v)\ \gg\ \|v-v(\{0\})\delta_0\|_*^2 .
+\end{equation}
+All implicit constants in this section are independent of the two sets.
+\end{lemma}
+\begin{proof}
+Divide $K(x,y)$ by $a(x)a(y)$. The resulting kernel and its derivatives up
+to order two are bounded by $C\exp(-c|x-y|^2)$ for some $c>0$.
+In fact the exponential remaining is $\exp(-\beta |x-y|^2/2)$.
+The polynomial of degree four in squared lengths divided by
+$(1+|x|^2)^2(1+|y|^2)^2$ grows at most polynomially in $|x-y|$, also after
+differentiation, by $1+|x|\le(1+|y|)(1+|x-y|)$ and its reverse.
+Group $a v$ into pairs and singles as in \eqref{cost}. A matched difference
+is the sum of an amplitude difference at one point and a displacement difference
+with the smaller amplitude. Thus the interaction of two groups is at most
+$C'e^{-c'|x-y|^2}$ times the square roots of their two costs, by applying the
+mean value bound in each variable. Here $x,y$ are group representatives.
+The exponential has bounded row sums by separation. Summing with
+$2uv\le u^2+v^2$ proves the upper estimate.
+
+For the converse, first observe that $K+20000\,g\otimes g$ dominates a positive
+constant times the kernel
+\begin{equation}\label{dominate}
+ a(x)a(y)\exp(-\beta|x-y|^2/2).
+\end{equation}
+To verify this let $N$ denote Hermite degree. By Mehler the displayed kernel
+is a constant times $W q^N W$ with $W$ multiplication by $(1+|x|^2)^2$.
+Multiplication by one coordinate maps degree $m$ to degrees $m\pm1$ with
+norm $O(\sqrt{1+m})$, by the Hermite recurrence. Thus $W$ has norm
+$O((1+m)^2)$ from this degree and shifts by at most four. By Cauchy--Schwarz
+over at most nine input levels per output level,
+\[
+ \|q^{N/2} W f\|_2^2\ll \sum_m q^m(1+m)^4 \|f_m\|_2^2 ,
+\]
+where $f_m$ denotes the degree $m$ projection. This proves the claimed
+domination by the companion inequality, first on finite Hermite expansions
+and then on evaluation matrices by density and approximation by small balls.
+
+Minorize the translation kernel in \eqref{dominate} in the positive semidefinite
+order by a small fixed multiple of
+\[
+ \psi=\omega*\omega+(4\pi^2 M)^{-1}\Delta(\omega*\omega)
+\]
+for a sufficiently large fixed $M$. Indeed its Fourier transform is
+$(1-|\xi|^2/M)|\widehat\omega(\xi)|^2$, nonpositive outside a ball, and
+the Fourier transform of the Gaussian is strictly positive.
+The support of $\psi$ lies within radius $1/2$. For large $M$, $\psi(0)>0$
+and $\psi(0)-\psi(z)\gg |z|^2$ for $|z|\le1$, by the strict maximum and
+Hessian argument above and convergence in $C^2$.
+Consequently the quadratic form on $a v$ splits into singles and pairs and
+controls their costs just as in \eqref{cost}.
+Apply this to $v-v(g)\delta_0$ as in \eqref{proj}.
+The coefficient at zero has changed, but this location is isolated from the
+others in both sets. Discard its nonnegative contribution to obtain \eqref{lower}.
+\end{proof}
+
+Since $\EE_i K(\gamma_i,\gamma_i)=0$ by \eqref{cyc}, it follows that
+\begin{equation}\label{up}
+ D=\frac12\EE_{i,j}K(\gamma_i-\gamma_j,\gamma_i-\gamma_j)
+ \ll \EE_{i,j} d(S_i,S_j)^2 \le 4\inf_L \EE_i d(S_i,L)^2.
+\end{equation}
+\section{Control of variation between sites}\label{variation}
+For now assume $A=\Gamma(p)\ge a_0>0$. Constants in this section may
+depend on $a_0$. Use $h,b,\Mi$ of Section~\ref{cop} with $\mu=\Gamma$ and set
+\[
+ P_i=\gamma_i(p),\qquad h_i=\gamma_i(h),\qquad
+ J_i=\Mi(\gamma_i,\gamma_i)\ge0,\qquad J=\EE_i J_i .
+\]
+Then $\EE_i h_i=D$. Averaging \eqref{positive} and using cyclicity gives
+\begin{equation}\label{average}
+ A J=2\EE_i P_i h_i-\frac{D}{A}\EE_i P_i^2\le 2\EE_i P_i h_i .
+\end{equation}
+The $P_i$ are uniformly bounded. Also $h(0)=A$ and $|h(x)|\le C e^{-c|x|^2}$
+uniformly by the Gaussian decay of $K$ and separation. Write $H$ for the
+matrix $h(x_j-x_i)$ and let $M$ bound all absolute row sums.
+
+\paragraph{Sites with small $P_i$.}
+Choose $p_0>0$ so small that $P_i<p_0$ implies $h_i\ge a_0/2$.
+Indeed choose a fixed large radius making the tail less than $a_0/2$ in
+absolute sum. The strict positive minimum of $p$ from distance two to this radius
+allows us to exclude every neighbour there.
+Let $I$ be the set of these sites with small $P_i$. In the copositive test
+for $H$, use weights $\boldsymbol 1-\theta\boldsymbol 1_I$ with fixed small
+$\theta>0$. Expansion, division by $n$ and the row sum bound give
+\begin{equation}
+ 0\le D-\theta a_0 |I|/n+\theta^2 M|I|/n,\qquad |I|/n\ll D.
+ \label{rare}
+\end{equation}
+
+\paragraph{Relative scales.}
+For $i,j\notin I$ put $v=P_j\gamma_i-P_i\gamma_j$. Since $v(p)=0$,
+\begin{equation}\label{diff}
+ \|v-v(\{0\})\delta_0\|_*^2
+ \ll K(v,v)=\Mi(v,v)\le 2P_j^2 J_i+2P_i^2 J_j\ll J_i+J_j .
+\end{equation}
+The left side controls $|P_i-P_j|^2$. To see this, $S_i$ must contain a
+nonzero vector $x$ in a fixed ball, since otherwise the tail bound for $p$
+would give $P_i<p_0$. If unmatched, it contributes a squared amplitude bounded
+below. If matched with $y\in S_j$, both amplitudes are bounded below, and
+\eqref{cost} controls $|x-y|^2$ and $|P_j a(x)-P_i a(y)|^2$. Now use the
+Lipschitz bound on $a$ and divide by $a(x)$.
+This proves $|P_i-P_j|^2\ll J_i+J_j$ and hence
+\begin{equation}\label{starbound}
+ d(S_i,S_j)^2+|P_i-P_j|^2\ll E_i+E_j,\qquad E_i=J_i+\mathbf1_{i\in I}.
+\end{equation}
+Indeed restore the origin in \eqref{diff}, use the uniform bounds for
+$\|F_{S_j}\|_2$ and divide by $P_j$. If either site is in $I$, boundedness suffices.
+
+\paragraph{The second perturbation.}
+By \eqref{rare} and \eqref{starbound},
+$\EE_i(P_i-A)^2\le C_1(J+D)$. Now use weights
+$1-\theta(P_i-A)$ with $\theta>0$ small enough to ensure nonnegativity.
+Again by copositivity, the absolute row sum bound and \eqref{average},
+\[
+ 0\le D-2\theta(\EE_i P_i h_i-A D)+\theta^2 M C_1(J+D)
+ \le (1+2\theta A)D-\theta A J+\theta^2 M C_1(J+D).
+\]
+Choose $\theta$ fixed so that $\theta M C_1<a_0/2$. This gives
+\begin{equation}\label{rest}
+ J\ll D,\qquad \EE_i E_i\ll D,\qquad \EE_{i,j}d(S_i,S_j)^2\ll D.
+\end{equation}
+The use of the variance in this perturbation is what gives a linear bound in $D$.
+\section{Exact limits and choice of a lattice}\label{align}
+Consider a sequence with $D\to0$, $A\ge a_0$. By \eqref{rest} and separation,
+there is a site $i$ with
+\begin{equation}\label{reference}
+ \sum_j e^{-|x_i-x_j|^2} E_j\ll D .
+\end{equation}
+Use it as reference and set $S=S_i$. We suppress the sequence index.
+After passing to a subsequence the reference sets converge on bounded windows
+to a two-separated set $S_\infty$ containing zero. Here convergence is vague
+convergence of counting measures, equivalently matching with errors tending
+to zero on balls whose boundaries avoid the limit set. Compactness follows
+by separation and a diagonal subsequence. It also implies convergence in $d$
+by the uniform tail bound.
+
+For each $y\in S_\infty$, choose $u\in S$ tending to $y$.
+Then $d(S-u,S)^2\ll_y D$ by \eqref{reference} and \eqref{starbound}.
+Passing to the limit gives $S_\infty-y=S_\infty$.
+Thus $S_\infty$ is a discrete subgroup, hence a lattice in its span.
+Moreover $\Gamma$ tends to its counting measure by
+$\EE_j d(S_j,S)^2\ll D$ and \eqref{cost}, which give convergence of
+averages on each continuous compactly supported test function.
+If $A\to0$ instead, $\Gamma$ tends to $\delta_0$ by strict positivity of $p$
+on every compact annulus away from zero. Conversely any lattice counting
+measure gives zero by \eqref{cyc}, as the three pairs are in bijection on
+the square of the lattice. This proves the zero characterization in
+Theorem~\ref{zero} except for the rank assertion.
+In particular $D>0$ for every finite packing with at least two sites, since
+its autocorrelation cannot be the counting measure of a subgroup.
+
+\paragraph{Positive density gives full rank.}
+In the setting of Theorem~\ref{dense}, a sequence with $D\to0$ must have
+$R\to\infty$ by compactness in bounded balls and the last strict inequality.
+For fixed $r\ge1$ partition space into cubes of side $r/4$. For $R\ge r$,
+at most $C(R/r)^{16}$ such cubes meet $B_R$. Pairs within the same cube
+have distance at most $r$. Cauchy--Schwarz on the occupancies therefore gives
+\[
+  \Gamma(\overline B_r)\ge c\rho_0 r^{16}.
+\]
+It follows that $A$ is bounded below for the sequence by taking one fixed
+large $r$. The limiting subgroup has full rank by the same growth estimate
+for all $r$.
+This finishes Theorem~\ref{zero}.
+
+\paragraph{Representatives of a basis.}
+We prove the remaining inequality of Theorem~\ref{dense} by contradiction.
+Along a sequence where the ratio of the infimum in \eqref{equiv} to $D$
+tends to infinity, necessarily $D\to0$ since $d$ is bounded.
+Use the subsequence just obtained. Constants may now depend on its limiting
+lattice. Choose a basis $v_1,\ldots,v_{16}$ there and representatives
+$u_1,\ldots,u_{16}$ in $S$ converging to these vectors.
+Write $L'$ for their integer span, of full rank for all sufficiently late terms.
+
+For each fixed $y=\sum_l k_l v_l$ in the limiting lattice, its representative
+in $S$ is within $O_y(\sqrt D)$ of $\sum_l k_l u_l$.
+In fact take any fixed finite sequence of basis steps, with either sign, from
+zero to $y$. For a step from $z$ to $z+v_l$ use
+$d(S-u_l,S)^2\ll D$, comparing the representative of $z+v_l$ shifted back
+by $u_l$ with the representative of $z$. The pair is matched for all late
+terms by convergence, so \eqref{cost} bounds the step error. The same
+comparison works for a negative step. Sum over the path.
+This proves the assertion simultaneously in any fixed bounded window, including
+the converse matching, since bounded vectors of $L'$ have uniformly bounded
+integer coefficients.
+
+It follows that the minimum distance of $L'$ is at least $2-O(\sqrt D)$.
+Enlarge it by a scalar factor $1+O(\sqrt D)$ if necessary, obtaining a packing
+lattice $L$. The bounded-window conclusions still hold. In particular for each
+of its 32 signed basis vectors $v$ there is $u\in S$ with
+\begin{equation}\label{shift}
+ |u-v|^2+d(S-u,S)^2\ll D,
+\end{equation}
+where the second estimate follows from \eqref{reference}.
+\section{Control out to infinity}\label{tails}
+Here the estimates must be uniform in the window being compared, since an
+additive Gaussian tail, however small, need not be $O(D)$. Put
+\[
+  \delta(x,T)=\min(1,\dist(x,T)),\quad
+  W(x)=(1+|x|)^2 a(x)^2,\quad
+  H(S,T)=\sum_{x\in S} W(x)\delta(x,T)^2.
+\]
+We have
+\begin{equation}\label{hcomp}
+ \sum_{x\in S}a(x)^2\delta(x,T)^2\ll d(S,T)^2\ll H(S,T)+H(T,S).
+\end{equation}
+The left inequality is \eqref{cost}. For the right one, on a matched pair use
+$|\log a(x)-\log a(y)|\le C(1+|x|)|x-y|$, so the amplitude difference is
+bounded by the larger amplitude times this last bound. Singles are immediate.
+The same estimates apply to translated patterns.
+
+For each sufficiently large $|x|$, choose a signed basis vector $v$ of $L$ so
+\[
+ |x-v|\le |x|-4c
+\]
+for a fixed $0<c<1/4$. This is possible uniformly along the subsequence
+because the signed bases have bounded lengths and some member has dot
+product at least a fixed positive multiple of $|x|$. Let $u$ correspond to
+$v$ by \eqref{shift}, with $|u-v|<c$. We use repeatedly that, for any
+$\eta>0$ and all large enough $|x|$,
+\begin{equation}\label{ratio}
+ W(x)\le \eta\,a(z)^2 \le \eta\, W(z)
+ \qquad\text{if}\qquad |z|\le |x|-c .
+\end{equation}
+Indeed the exponential gain is at least exponential in $|x|$ and absorbs
+all polynomial factors. All sums below have uniformly bounded total $W$.
+
+\paragraph{From $S$ to $L$.}
+For a far $x\in S$ put $z=x-u\in S-u$. If $\delta(z,S)<c$, take its match
+$y\in S$. Otherwise omit the term with $y$ in the following inequality,
+which then holds by truncation,
+\begin{equation}
+ \delta(x,L)^2\le C\big(|u-v|^2+\delta(z,S)^2+\delta(y,L)^2\big).
+\end{equation}
+Indeed $v\in L$ and when matched one can go via $y+v$.
+Both $z$ and the possible $y$ have length at most $|x|-c$.
+For fixed $v$ the map $x\mapsto z$ is injective, as is $x\mapsto y$ where
+used, by separation. Multiply by $W(x)$ and sum over far $x$.
+The first term contributes $O(D)$ by \eqref{shift}. For the second,
+\eqref{ratio} and \eqref{hcomp} bound the sum by a constant times
+$\eta\sum_v d(S-u,S)^2=O(D)$. The last term contributes at most
+$32 C\eta H(S,L)$. Choose $\eta$ so this coefficient is less than $1/2$.
+The complementary bounded window contributes $O(D)$ by Section~\ref{align}.
+Absorption gives $H(S,L)\ll D$.
+
+\paragraph{From $L$ to $S$.}
+For a far $x\in L$ put $z=x-v\in L$. If $\delta(z,S)<c$, let $y\in S$ be
+its match. This time use
+\[
+ \delta(x,S)^2\le C\big(|u-v|^2+\delta(z,S)^2+\delta(y,S-u)^2\big)
+\]
+with the same convention if $y$ is absent. Indeed a point near $y$ in $S-u$
+gives a point near $x$ in $S$ after adding $u$.
+Again both intermediate lengths are at most $|x|-c$ and the same injectivity
+holds. Thus the second term costs at most $32 C\eta H(L,S)$ and the third
+is bounded by a constant times $\eta\sum_v d(S,S-u)^2$. This gives
+$H(L,S)\ll D$.
+
+By \eqref{hcomp}, $d(S,L)^2\ll D$. By the triangle inequality and
+\eqref{starbound}, \eqref{rest}, \eqref{reference}, it follows that
+$\EE_i d(S_i,L)^2\ll D$. This contradicts the choice of sequence.
+Together with \eqref{up} this proves Theorem~\ref{dense}. \hfill$\square$
+
+\section{Density consequence}
+For any fixed $r,\epsilon>0$, if $S_i$ has a vector of length at most $r$ at
+distance at least $\epsilon$ from $L$, \eqref{hcomp} gives a fixed positive
+lower bound on $d(S_i,L)^2$. By Theorem~\ref{dense}, one can choose a
+common $L$ with at most $C(r,\epsilon,\rho_0)nD$ such exceptions.
+This works simultaneously in the other direction as well, by symmetry.
+
+To prove Corollary~\ref{density} we need only consider $\rho>1/16$, so we may
+take $\rho_0=1/16$ in the growing balls for all late terms.
+Use $r=\sqrt{15.7}$ and the fixed tolerance of Theorem 1 of
+\emph{Locally varying lattices} cited in the statement.
+That theorem bounds sixteen times the number of sites by the volume plus
+a constant times the number of sites failing the local lattice comparison
+and a boundary term $O(R^{15})$. Neighbours outside the ball can only affect
+the boundary layer, containing $O(R^{15})$ sites by separation.
+Thus for the finite windows
+\[
+ 16n\le\vol(B_R)+C_1 n \dif(\Gamma_R)+O(R^{15}).
+\]
+Divide by volume, use the elementary upper bound on $n/\vol(B_R)$ from
+disjoint unit balls and pass to the limit. This proves \eqref{bound}.
+For the special implication at $\dif=0$ one may instead apply lattice
+optimality directly. Indeed $\Gamma$ is then the counting measure of a full-rank
+packing lattice $L$. For fixed $l$ integrate the square of the number of window
+sites in a translated cube of side $l$ over all translations. Cauchy--Schwarz,
+using the volume of the window enlarged by the cube, gives a lower bound of
+$(nl^{16})^2/\vol(B_{R+4l})$ for this integral, taking the cube centred at zero.
+Dividing by $nl^{32}$, expressing the integral by cube overlaps and passing
+to the window limit gives
+\[
+  \rho\le l^{-16}\sum_{x\in L}\prod_{j=1}^{16}(1-|x_j|/l)_+ .
+\]
+As $l\to\infty$ the Riemann sums tend to $1/\cov(L)$, which is at most
+$1/16$ by lattice optimality. This argument also applies in any dimension
+with the obvious change of normalization. \hfill$\square$
+
+\end{document}

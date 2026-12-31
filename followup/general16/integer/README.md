@@ -1,5 +1,7 @@
 # Both odd residues in dimension sixteen
 
+**[Local equality on a ball](stability/twoblock.pdf)** · [Source](stability/twoblock.tex) · [Integer check](stability/characters.py). A ball of radius at least $4+\sqrt3$ with every count tight agrees with a unique periodic optimum on this grid. All squared distances there are even. The proof needs 120 character comparisons in addition to the transfer below. Run the new check with `python3 -ISB stability/characters.py`.
+
 **[Sharp bound on a grid with polar rank two](neighbor/neighbor.pdf)** · [Source](neighbor/neighbor.tex) · [Transfer script](neighbor/transfer.py) · [Charge counts](neighbor/counts.py) · [Log](neighbor/transfer.log)
 
 Let $D=D_8$ and let $K$ consist of $D\oplus D$ and its translate by the all-halves vector. Every packing with centers in $K^*$ has number density at most $1/16$ for minimum distance two. This includes arbitrary subsets, with no restriction on the odd squared distances modulo four. Nonlattices attain the bound. Periodic equality forces all vectors of $2D\oplus 2D$ to be periods.

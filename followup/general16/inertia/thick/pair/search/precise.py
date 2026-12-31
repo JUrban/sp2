@@ -53,7 +53,7 @@ def prodrows(C, c):
     return mat(C.nrows(), C.ncols(), lambda i, j: C[i, j] * c[i])
 
 
-def compute(a, B, P=180, n=100):
+def compute(a, B, P=180, n=100, *, density=b(".09484")):
     # a,B lists of normalized squared radii and weights
     v, w = support(n)
     T = coef(P)
@@ -80,7 +80,7 @@ def compute(a, B, P=180, n=100):
                 r = r * x
         return -(D.transpose() * prodrows(col(z), T))
 
-    U = vector(B, b(".09484")) * v
+    U = vector(B, density) * v
     V = vector(a, b(1)) * w
     Xp = invp * block(U + V, 0, n, 0, 1)
     Xm = invm * block(U - V, 0, n, 0, 1)

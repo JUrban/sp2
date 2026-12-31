@@ -24,3 +24,29 @@ Recheck with assertions and python-flint 0.9.0, using the [previous data](../gen
     python -B sampling16.py | diff -u sampling16.log -
 
 [Log](sampling16.log). Entries are integer thousandths rounded up, followed by the auxiliary degree.
+## A spectral concentration bound
+
+[Five-page paper](spread.pdf) · [LaTeX](spread.tex) · [Preceding comparison](../levels/README.md)
+
+At every separation-two packing with number density at most $r=.09487804109699087$, put $b=\rho/r$. Use $\beta$ for the radial diffraction per site with the density atom removed, $s$ for squared frequency and $D=s-2.22443812$. Then
+
+$$
+ \int_{|D|\le.015}\big(8105+5925(1-b)-58000D-6500000D^2\big)\,d\beta
+       <5328914+L,
+$$
+
+where $L$ is the signed integral off the band in equation (1.1). This works for arbitrary packings with the limiting conventions in the paper. The [general density bound](../../../tapered/tapered.pdf) provides the required $r$.
+
+If the peak has mass at least 700.5 and $L\le180000$, the root mean square offset must exceed .003. If the mean offset is at most .00005, it must exceed .006. For comparison, all three positive Fourier pair examples in the preceding note have peak mass above 700.58, absolute mean offset below .000002 and root mean square offset below .000392. Even when the peak is broadened by a factor of fifteen preserving mass and mean within the band, one can change the low frequencies through 1.5 to any nonnegative measure of mass at most $7\cdot10^{-7}$ and the example is still impossible. An open issue is how much the remaining frequencies can change.
+
+### Check the rest of the proof
+
+Run the earlier checks linked above, then
+
+    python -B budget.py | diff -u budget.log -
+    python -B peak.py | diff -u peak.log -
+    python -B models.py | diff -u models.log -
+
+* [Angular estimate](budget.py) · [log](budget.log). For each of 17 input degrees use the cost of one sampling inequality to pay for all of its output harmonic degrees together. The affine input weights come from a numerical semidefinite test on the first two powers, followed by minimizing the apparent curvature. Only their displayed rational values enter the proof.
+* [Quadratic price](peak.py) · [log](peak.log). Uniform polynomial and remainder bounds over the full interval.
+* [Models](models.py) · [log](models.log). Uses the full checked spectral integral above 1.5 from the earlier note and removes the two atoms of the peak.

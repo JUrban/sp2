@@ -20,8 +20,8 @@ the same statement with positive weights $|a_k|^2$.
   The weights are now $\bar a_k a_{k-l}$ and the comparison mass is
   $4320\bar a_l$. Only the usual seven products and coincidence can
   contribute. Interpolate the opposite product by a degree seven
-  polynomial. Its uniform integral is $1/4320$, by reflecting the
-  same polynomial for coincidence. Thus $a_l a_{-2l}=\bar a_l$.
+  polynomial. Its uniform integral is $1/4320$, since the two polynomials
+  have equal constant Gegenbauer coefficients. Thus $a_l a_{-2l}=\bar a_l$.
   In particular $|a_{2l}|=1$. Every member of $2K$, $K=\langle S\rangle$,
   acts by a constant phase and translates visible frequencies to visible
   frequencies.
@@ -47,9 +47,8 @@ the same statement with positive weights $|a_k|^2$.
   visible squared lengths are integral.
 * In the packing problem the [visible spectrum theorem](../visible/README.md)
   now gives even squared distances and density at most $1/16$.
-  The density must actually equal $1/16$ by the reciprocal theta
-  coefficient in the same argument. Check the normalization in the
-  paper to come.
+  The density must actually equal $1/16$ by the [cardinal kernel](../defect/cardinal/cardinal.pdf)
+  evaluated on the two supports.
 
 The signed interpolation avoids a much longer search for an obstruction
 from two-variable moments. The latter seemed able to cover integrality

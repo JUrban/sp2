@@ -44,9 +44,13 @@ requirement on the off-diagonal entries of $B$.
   information through eight, and neither a packing nor the lattice theorem.
 * In the recent [numerical fit](../tapered/README.md) the first six
   important frequency peaks have squared radii close to $2.224438$,
-  $3.518950$, $4.379947$, $5.519036$, $6.909267$ and $8.335134$.
+  $3.518950$, $4.379947$, $5.519036$, $6.909265$ and $8.335134$.
   If they were exact and exhaustive through four times the first,
-  they would permit only 4869 on the first sphere, against 7384 in the fit.
+  they would permit only less than 4869 on the first sphere, against 7384 in the fit.
+  Adding also the antipodal difference gives less than 5526. Both
+  inequalities follow in [angular.py](angular.py) by fixing the
+  positive degrees, solving for the coefficients by the vanishing
+  condition with constant one, and checking positivity and the sum.
   This is a comparison with an idealization. A sampled dual is neither an
   exact pair distribution nor a proof that an optimum needs such peaks.
 

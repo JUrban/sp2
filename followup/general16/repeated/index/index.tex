@@ -1,0 +1,524 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A dual lattice index bound for packings in complementary distance bands},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}DUAL LATTICE INDEX}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\R/\Z}
+\newcommand{\Irr}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Den}{\overline\rho}
+\newcommand{\trig}{\operatorname{e}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A dual lattice index bound for packings\\[3pt]
+in complementary distance bands}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+Let a packing in dimension sixteen have all squared distances
+in $\{4\}\cup[6,8]\cup[10,12]\cup\cdots$. If there is a packing
+denser than Barnes--Wall in this class, there is a periodic example
+whose differences generate a rational lattice $M$ with
+$[M^*:M^*\cap M]\le128$. In fact we prove the index restriction
+for every such violation on a rational lattice. We apply finite
+Fourier matrices at two scales and count how much of each coset of
+$M\cap M^*$ can be occupied. A product estimate for groups of cosets
+uses all sites, even those occurring with zero density.
+\end{abstract}
+
+\section{Statement}
+
+Use number density
+\[
+  \Den(X)=\limsup_{R\to\infty}\sup_a
+         \#(X\cap B_R(a))/\vol B_R(a)
+\]
+for a set of centers $X$ in $\R^{16}$. The balls have radius one.
+Assume the complementary distance bands
+\begin{equation}\label{bands}
+   |x-y|^2\in\{4\}\cup\bigcup_{j\ge1}[4j+2,4j+4]
+                                  \quad(x,y\in X,\ x\ne y).
+\end{equation}
+The target $\Den(X)\le1/16$ is attained by Barnes--Wall, with
+packing density $\pi^8/(16\cdot8!)$. For a full lattice $M$, let
+$M^*=\{v:v\cdot M\subset\Z\}$. Call $M$ rational if a basis has
+rational Gram matrix.
+
+\begin{theorem}\label{main}
+Suppose \eqref{bands} holds and $\Den(X)>1/16$.
+If the group $M$ generated over $\Z$ by $X-X$ is a rational lattice,
+then
+\begin{equation}\label{index}
+                   D=[M^*:M^*\cap M]\le128 .
+\end{equation}
+\end{theorem}
+
+A subset of a translate of a rational lattice with positive upper
+density always gives such an $M$, since it has full affine span.
+The choice of the generated lattice matters.
+
+\begin{cor}\label{application}
+A strict violation of the density target under \eqref{bands} would
+give a periodic violation on a rational lattice with \eqref{index}.
+This holds even if the original violation satisfies only the
+asymptotic test in an open cone of \cite[Corollary 4]{endpoint}.
+\end{cor}
+
+This follows by applying the approximation in \cite{endpoint} with
+loss smaller than the excess over $1/16$. The index can be viewed
+as the number of different classes of dual vectors modulo $M$.
+This leaves the opposite index $[M:M^*\cap M]$ and the number of
+sites per period unbounded. Both the remaining case of \eqref{bands}
+and the density problem with no distance bands are open.
+\section{Two Fourier matrices}\label{fourier}
+
+Translate so $0\in X$, hence $X\subset M$. Write $K=M\cap M^*$ and
+put
+\[
+  G=M/K,\qquad g=\sqrt{|G|},\qquad \rho=\Den(X),\qquad p=\rho\sqrt D .
+\]
+All indices used here are finite by rationality. The lattice $K$
+is integral, with $\cov K=g\sqrt D$. Select balls of increasing radii
+whose point densities approach $\rho$. Write $V$ for ball volume.
+All limits are along these balls, passing to a subsequence so that
+the finitely many coset densities used below exist. For $a\in G$
+let $f_a$ be the limiting fraction of the sites of that coset
+occupied by $X$. Thus
+\begin{equation}\label{fractions}
+        0\le f_a\le1,\qquad \sum_{a\in G} f_a=pg.
+\end{equation}
+The number of lattice points of any fixed coset in such a ball is
+$V/\cov K+o(V)$, by the boundary layer estimate from a bounded
+fundamental cell. This holds uniformly in the center. Let $S\subset G$
+denote the labels of all nonempty cosets. This includes any nonempty
+cosets of limiting fraction zero. In particular $S-S$ generates $G$.
+
+For $t=1,1/2$ put
+\[
+   K_t=\{x\in M:t x\in M^*\},\quad D_t=[M^*:tK_t],
+   \qquad E_t(x,y)=\exp(\pi i t|x-y|^2).
+\]
+The subscripts on $K,D$ can be omitted for $t=1$.
+Define $k,h,\delta$ by
+\begin{equation}\label{parameters}
+      2^k=[K:K_{1/2}],\qquad h=2^{k/2},\qquad \delta=2/h.
+\end{equation}
+Since $K_{1/2}=M\cap2M^*$ contains $2K$, we have $0\le k\le16$ and
+\begin{equation}\label{divisor}
+             D_{1/2}=2^{k-16}D,\qquad 2^{16-k}\mid D.
+\end{equation}
+
+\begin{lemma}\label{norm}
+On sites in a selected ball the operator norm of $E_t$ is at most
+$t^8V/\sqrt{D_t}+o(V)$. Furthermore, for a subset of the sites
+specified by $A\subset S$ the sum of the entries of $\Re E_1$
+on ordered pairs, multiplied by $D/V^2$, is at most
+\begin{equation}\label{normone}
+ \frac1g\sum_{a\in A}f_a^2+o(1).
+\end{equation}
+If $K$ contains a vector of odd squared norm one may replace $f_a^2$
+by $\min(f_a,1-f_a)^2$.
+\end{lemma}
+
+\begin{proof}
+After removing unit phases on rows and columns the matrix has entries
+$\exp(-2\pi i t x\cdot y)$, given by a nondegenerate pairing on
+$M/K_t$. The Fourier matrix of such a pairing has orthogonal rows,
+of length $\sqrt{[M:K_t]}$. Repetition of the labels multiplies
+the norm by at most the maximum multiplicity, at most
+$V/\cov K_t+o(V)$. The first statement follows since
+$(\cov K_t)^2=[M:K_t]D_t/t^{16}$.
+
+For the entry sum at $t=1$ first group the phases
+$\exp(\pi i |x|^2)$ in each coset of $K$. Their sums have moduli
+at most $f_a V/\cov K+o(V)$. When $K$ has odd norms, within each
+coset the two possible phases are opposite and equally frequent on
+the full lattice, since $x\cdot K\subset\Z$. Subtracting the missing
+sites instead gives the alternative estimate. Apply the Fourier
+matrix norm $g$ to these phase sums on both sides.
+\end{proof}
+Let $\theta=\pi |x-y|^2/2$. Condition \eqref{bands} gives
+\[
+  1\le\cos(2\theta)-2\sin\theta
+       =\Re E_1(x,y)-2\Im E_{1/2}(x,y)
+\]
+also for $x=y$, since $-\sin\theta\in[0,1]$. For $A\subset S$
+write $p_A=g^{-1}\sum_{a\in A}f_a$. Sum over pairs in $A$ and
+multiply by $D/V^2$. The second term contributes at most
+$2\cdot 2^{-8}\sqrt{D/D_{1/2}}\,p_A+o(1)=\delta p_A+o(1)$.
+Consequently
+\begin{equation}\label{cost}
+    p_A^2\le\frac1g\sum_{a\in A}f_a^2+\delta p_A,\qquad
+    p\le1+\delta .
+\end{equation}
+Since $p>\sqrt D/16\ge16/h$, we need $h>14$, or $k\ge8$.
+If $K$ has odd norms then $p\le1/2+\delta$ by Lemma~\ref{norm}
+and $\min(f,1-f)^2\le f/2$. This gives $D<128$. Henceforth
+$K$ is even.
+
+We will use \eqref{cost} on an affine subgroup as well. On $G$ put
+\[
+   q(a)=|x|^2/2\bmod1,\qquad B(a,b)=x\cdot y\bmod1
+                  \quad(x\in a,\ y\in b).
+\]
+Here $a,b$ are cosets. These forms are well defined,
+$B$ is the polar form of $q$ and $B$ is nondegenerate. For a
+subgroup $T\subset G$ let $T^\perp$ denote its annihilator for $B$.
+If $A$ lies in one translate of $T$, then
+\begin{equation}\label{affine}
+            p_A\le[T^\perp:T\cap T^\perp]^{-1/2}+\delta .
+\end{equation}
+Indeed, restrict the first Fourier matrix in Lemma~\ref{norm} to
+that translate. Up to phases the restriction is the Fourier matrix on
+$T/(T\cap T^\perp)$ with every row and column repeated
+$|T\cap T^\perp|$ times. Its norm is
+$\sqrt{|T|\,|T\cap T^\perp|}$, and $|T||T^\perp|=g^2$ by character
+orthogonality. Now use $f_a^2\le f_a$.
+
+\section{How non-even distances restrict the occupied fractions}\label{parity}
+
+Call labels $a,b$ compatible if $q(a-b)=0$. This means all distances
+between their sites have even squares. A label in $S$ compatible
+with every member of $S$ is called universal. There is at most one.
+In fact the functions
+\begin{equation}\label{functions}
+           F_a(z)=q(a-z),\qquad z\in S ,
+\end{equation}
+are distinct as $a$ varies. Equality of two functions would make
+$B(a-b,\cdot)$ constant on $S$, so it vanishes on the whole group.
+
+Suppose $a,b$ are incompatible. Between their sites both residues
+modulo four that lift the fixed nonzero residue modulo two cannot
+occur, since \eqref{bands} permits just one. In particular for
+$x,y$ occupied in $a,b$ respectively we have
+\begin{equation}\label{sign}
+         |u|^2/2+(x-y)\cdot u\equiv0\pmod2
+                       \qquad(u\in K,\ x+u\in X).
+\end{equation}
+There is also a rectangular estimate
+\begin{equation}\label{rect}
+                        \sqrt{f_a f_b}\le g/h .
+\end{equation}
+Indeed, $E_{1/2}$ is constant on the rectangle and its norm there
+is the square root of the product of the two populations. Use
+Lemma~\ref{norm} and $\cov K=g\sqrt D$.
+Write $r$ for the rank of the product on $K$ modulo two. It is
+even, since this is an alternating form on $K/2K$. Write $K_0$
+for the inverse image of its radical in $K$, and set
+\[
+ b=k-r,\qquad w=2^{b/2},\qquad z=\tfrac12(1+2^{-r/2}).
+\]
+Call a label high if $f_a>1/2$ and let $\HH$ be the set of high labels.
+
+\begin{lemma}\label{high}
+One has $0\le r\le k$ and $g\ge w$. Each nonuniversal label has
+$f_a\le z$. If a high label is incompatible with a label $c$, then
+$f_c\le2^{-r}$. In particular at $r>0$ the high labels are mutually
+compatible. Furthermore there is a homomorphism
+$\psi$ from $G$ onto an elementary abelian two-group of order at
+least $w^2/2$ such that a high label is compatible with every
+member of $S$ having different image.
+\end{lemma}
+
+\begin{proof}
+The pairing between $M/2M$ and $K/2K$ by products modulo two
+has rank $k$ by the definition of $K_{1/2}$. Its restriction to
+$K/2K$ in the second coordinate and to vectors coming from $K$
+in the first has rank $r$. Restrict the second coordinate to
+$K_0/2K$. This loses exactly $r$ dimensions of the image in the
+dual of $K/2K$, since the annihilator of $K_0/2K$ is attained
+using $K$ in the first coordinate. Thus the map
+\[
+    \varphi:G\longrightarrow (K_0/2K)^*,\qquad
+    \varphi(a)(u)=x\cdot u\bmod2\quad(x\in a)
+\]
+has image size $w^2$. The star on the right means the binary
+linear dual. This proves $g\ge w$. Let $\psi$ be $\varphi$ modulo
+the span of the linear functional $\kappa(u)=|u|^2/2\bmod2$ on
+$K_0/2K$, with target restricted to the resulting image.
+
+The sign $(-1)^{|u|^2/2+(x-y)\cdot u}$ is a well-defined function
+of $u\in K/2K$. Its mean has absolute value at most $2^{-r/2}$.
+Indeed, square the mean by multiplying signs at $u$ and $u+v$ for
+independent uniform $u,v$. Averaging over $u$ gives zero unless
+$v$ belongs to the radical, a fraction $2^{-r}$ of the cases.
+Thus \eqref{sign} gives $f_a\le z$. For high $a$ this sign has
+positive mean, hence no translation by a radical element reverses
+it. This requires $\varphi(a-c)=\kappa$ for every incompatible
+$c\in S$, proving the statement on $\psi$.
+
+Finally if two sites of $c$ differ by $v\in K$, subtract the two
+instances of \eqref{sign}. They require $v\cdot u=0\bmod2$ on more
+than half of $K/2K$ when $a$ is high. Thus $v\in K_0$, forcing
+$f_c\le2^{-r}$.
+\end{proof}
+\section{A product estimate for groups of labels}\label{product}
+
+\begin{prop}\label{prod}
+If $b\ge8$, the scaled density on high labels satisfies
+\[
+                        p_{\HH} < (b+4)/w .
+\]
+\end{prop}
+
+\begin{proof}
+Group $S$ by the value of $\psi$ from Lemma~\ref{high}. Write
+$A_i$ for the high labels in group $i$, and $p_i=p_{A_i}$.
+We first show
+\begin{equation}\label{one}
+                         p_i\le 4/w .
+\end{equation}
+For $A_i$ nonempty let $T$ be generated by $A_i-A_i$ and let $U$
+be generated by all differences of members of $S$ outside group $i$.
+The outside set is nonempty since $\psi(S-S)$ generates the target.
+Every cross pair between $A_i$ and the outside has zero $q$ on its
+difference. Taking a mixed difference of these equations gives
+$U\subset T^\perp$. We have $\psi(T)=0$ and $|\psi(U)|\ge w^2/4$.
+For the latter, only one additional binary generator is needed
+to span the target, the difference between group $i$ and any one
+outside group. Hence $[T^\perp:T\cap T^\perp]\ge w^2/4$.
+Apply \eqref{affine} with $\delta\le 2/w$.
+
+Let $n$ be the number of groups with $A_i$ nonempty. For $n\le2$
+the result follows already. For $n\ge3$ choose among these a group
+$j$ of smallest $p_j$ and $a_0\in A_j$. We claim that
+\begin{equation}\label{products}
+     2^{n-2}\le g^2,\qquad
+                  \prod_{i\ne j}|A_i|\le2g^2/w^2 ,
+\end{equation}
+with empty groups omitted. The key is that each function $F_a$
+from \eqref{functions} for $a\in A_i$ is supported entirely on
+group $i$ as a function on all of $S$.
+
+For the first inequality choose one $a_i\in A_i$ with $F_{a_i}$
+nonzero for each $i\ne j$ where possible. At most one further group
+is lost. The subset sums of $a_i-a_0$ are distinct. Indeed a
+vanishing combination with coefficients $0,1,-1$ would make the
+corresponding combination of $F_{a_i}-F_{a_0}$ constant on $S$,
+by expansion of $q$. This constant is zero by evaluation at $a_0$.
+Restriction to group $i$ then leaves just the multiple of $F_{a_i}$,
+forcing its coefficient to vanish.
+
+For the second inequality, take one $a_i$ from every nonempty $A_i$
+other than $A_j$ in all possible ways. The sums of these choices are
+distinct. Two equal sums would make the corresponding difference of
+sums of functions constant, again zero at $a_0$. Restriction to
+each group gives equality of the two functions there and hence
+everywhere. Distinctness in \eqref{functions} forces identical
+choices. All sums have the same image under $\psi$, proving the
+second inequality.
+
+Put $t=\log_2(4g/w)\ge2$. By \eqref{one} and $f_a\le1$,
+$gp_i\le\min(2^t,|A_i|)$. Concavity of the logarithm on $[1,2^t]$
+therefore gives
+\[
+             gp_i\le 1+(2^t-1)(\log_2|A_i|)/t
+                         \qquad(A_i\ne\varnothing).
+\]
+Using both parts of \eqref{products}, then the choice of $j$, gives
+\[
+    gp_{\HH}\le n+\frac n{n-1} C,\qquad
+    C=(2^t-1)(2-3/t),\qquad 3\le n\le2t+b-2 .
+\]
+The bound is convex in $n$. At three it is strictly less than
+$3\cdot2^t$. At $2t+b-2\ge10$ it is at most
+$2t+b-2+10 C/9$, which is strictly below $(b+4)2^t/4$.
+It suffices to check this last comparison at $b=8$ since increasing
+$b$ helps. It becomes
+\[
+        (7/9+10/(3t))2^t>2t+34/9+10/(3t).
+\]
+There is positive slack at two, $(7/9)2^t$ alone has derivative
+above two there and thereafter, and $2^t/t$ increases.
+Since $g=w2^t/4$, this proves the proposition.
+\end{proof}
+\section{Small quotients and the index test}\label{end}
+
+We use one geometric input from the modular bound
+\cite{modular}. A packing with all squared distances even has
+number density at most $1/16$. In particular any even lattice of
+covolume below sixteen has a vector of squared norm two. We do
+not use optimality among arbitrary lattices. The input rules out
+$G$ trivial under our hypotheses, as then $M=K$ is even.
+
+\begin{lemma}\label{small}
+If $S$ has a universal label and $1<|G|<16$, then $g=2$ or $3$.
+If also $D<256$, then $p\le1/2+\delta$.
+\end{lemma}
+
+\begin{proof}
+Translate labels so the universal one is zero. Then $G$ is
+generated by isotropic elements, meaning elements on which $q$
+vanishes. A subgroup on which $q$ vanishes is contained in its
+annihilator and has order at most $g$. Thus every nonzero isotropic
+element has order two or three, since each generates such a subgroup.
+Both orders cannot occur. Elements of relatively prime orders are
+orthogonal and would generate an isotropic subgroup of order six.
+So $G$ is elementary abelian of exponent two or three. In the first
+case the pairing is alternating since the generators have zero
+self-pairing, and hence the rank is even. In the second case the rank
+is at least two by nondegeneracy and generation by isotropic elements.
+The size restriction leaves rank two in either case.
+
+Choose independent isotropic generators. They pair nontrivially,
+so the isotropic elements are exactly the union of the two axes
+in these coordinates. Their preimages, one lattice for each axis,
+are even with covolume $\cov K/g=\sqrt D$. If $D<256$, each such
+lattice has a vector of squared norm two. The sites on either
+axis occupy at most half the corresponding lattice. Indeed, the
+sites and their translate by this vector are disjoint by separation.
+The count error from translating the ball is $o(V)$.
+
+Nonzero labels on different axes are incompatible. By
+\eqref{rect}, on one of the axes all nonzero labels have occupied
+fractions at most $g/h$, allowing zero fractions. Counting the other
+axis first gives $p\le1/2+(g-1)/h\le1/2+\delta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+It remains to consider $K$ even, $G$ nontrivial, $8\le k\le16$.
+At $r=0$ we have $b=k$, and (\ref{cost}) with
+Proposition~\ref{prod} gives
+\begin{equation}\label{zero}
+   p^2\le(1/2+\delta)p+\tfrac12 p_{\HH}
+                  <(1/2+\delta)p+(k+4)/(2h).
+\end{equation}
+In particular $p<1$ since $h\ge16$ and $(k+4)/h$ decreases for
+$k\ge8$.
+
+Suppose $r>0$. Put $u=1/g$ if a universal label exists and $u=0$
+otherwise. Then $u\le1/2$ by Lemma~\ref{small}. Lemma~\ref{high}
+and \eqref{cost} imply
+\[
+  p^2\le (z+\delta)p+(1-z)u,\qquad
+                   z\le3/4,\quad\delta\le1/8.
+\]
+Thus $p\le1$, by evaluating the quadratic at one. In all cases we
+have $D<256$ since $p>\sqrt D/16$. This excludes $k=8$ by
+\eqref{divisor}. At $r>0$, Lemma~\ref{small} finishes the case of
+a universal label with $|G|<16$, since $p\le5/8$ implies $D<128$.
+For the remaining $r>0$ cases use
+\[
+                  u\le u_0=\min(1/4,1/w).
+\]
+At $r>0$ the high labels, together with the universal label if
+present, lie in a translate of a subgroup on which $q$ vanishes.
+To see this, subtract one label. The differences have zero $q$ and
+pair to zero by polarization, and the same holds on the generated
+subgroup. Its order is at most $g$. Subtract $p/2$ from the sum of
+squares term in \eqref{cost}. Each high nonuniversal label costs
+at most $c/g$ in the remainder, with $c=z(z-1/2)$, and the universal
+label at most $1/(2g)$. All other contributions are nonpositive.
+It follows that
+\begin{equation}\label{ordinary}
+    p(p-1/2-\delta)\le c+(1/2-c)u_0 .
+\end{equation}
+For $b\ge8$ there is a second bound, since the nonuniversal high
+label costs at most $(z-1/2)f_a/g$. The universal label requires
+an additional allowance at most $(1-z)/g$ when high and contributes
+nonpositively when low. Proposition~\ref{prod} now gives
+\begin{equation}\label{refined}
+     p(p-1/2-\delta)\le
+              (z-1/2)(b+4)/w + (1-z)u_0 .
+\end{equation}
+
+We finish by recording the elementary comparisons for all remaining
+indices. Let $D_0=128+2^{16-k}$, the first multiple of the divisor
+in \eqref{divisor} above 128. Put $s=\sqrt{D_0}/16$.
+At $r=0$ take $J=(k+4)/(2h)$ from \eqref{zero}.
+At $r>0$ take $J$ to be the right side of \eqref{ordinary}, using
+the minimum with the right side of \eqref{refined} if $k-r\ge8$.
+The table gives bounds
+\[
+  1000s(s-1/2-\delta)> A,\qquad
+   1000J < B \qquad(0\le r\le k,\ r\text{ even}).
+\]
+\begin{center}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$k$&9&10&11&12&13&14&15&16\\
+$D_0$&256&192&160&144&136&132&130&129\\
+$A$&411&262&194&164&150&145&143&143\\
+$B$&288&219&166&138&132&132&128&128\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, one can replace each $\sqrt N$ in $s,h,w$ by
+$10^{-12}\lfloor\sqrt{10^{24}N}\rfloor$. This only decreases
+the lower estimate and increases the upper estimates. If $D>128$,
+then $p>s$ and $p(p-1/2-\delta)>J$, a contradiction.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{endpoint}
+\emph{Repeated contacts and arithmetic structure in a class of
+sphere packings}. Research draft, 31 December 2026.
+\bibitem{modular}
+\emph{A modular Fourier bound in dimension 16}.
+Research draft, 26 December 2026. Theorem 1.
+\end{thebibliography}
+\end{document}

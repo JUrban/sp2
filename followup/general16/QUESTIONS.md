@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 14:45 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 14:53 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** The [integer case with one odd residue](repeated/odd/integer/README.md), [thirds](repeated/three/README.md) and now [all odd scalings on the two grids](repeated/oddorder/README.md) are settled in the drafts. Remove the grid hypothesis for all odd denominators. In the maximal compatible class, cap the occupancy of every nonzero layer by a parity count. Use the root systems to lower the determinant cap further. How much does seeing incompatible mass reduce the size of the exterior classes?
+**First decision.** For the complementary bands we have the [integer case with one odd residue](repeated/odd/integer/README.md), [thirds](repeated/three/README.md), [all odd scalings on two grids](repeated/oddorder/README.md) and now [all odd denominators without a grid](repeated/oddall/README.md). Try to remove the oddness condition. At the prime two, control the parities fixed by each label on the radical together with the free parities. Does the cost of the exterior parities combine with the binary witness argument?
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

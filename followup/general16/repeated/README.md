@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[Sharp in the complementary bands at every odd denominator](oddall/odd.pdf)** · [Companion proof](oddorder/roots.pdf) · [Guide and checks](oddall/README.md). Take half the squared distances in $\frac1q\mathbb Z$ for any common odd positive integer $q$, with squared distances avoiding all $(4j,4j+2)$ or all $(4j+2,4j+4)$. A single squared distance that is not even forces upper density at most $4095/4096$ of the target. No prescribed grid or period is needed.
+
 **[A sharp bound allowing thirds](three/ternary.pdf)** · [Companion proof](three/thirds.pdf) · [Guide and checks](three/README.md). In dimension sixteen take squared distances $s$ with $3s/2$ integral and always in $0,3,4,5$ modulo six, or always in $0,3,1,2$. A single fractional squared distance forces a density gap of at least $1/4096$ relative to Barnes–Wall.
 
 **[The sharp bound with integral squared distances and a single odd residue](odd/integer/integer.pdf)** · [Proof guide and checks](odd/integer/README.md). In dimension sixteen, allow all integer squared distances provided the odd ones are congruent to each other modulo four. No assumption on binary rank, determinant or periodicity. The bound includes a quantitative cost for each site involved in an odd pair.

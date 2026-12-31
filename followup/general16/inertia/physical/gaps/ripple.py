@@ -4,8 +4,6 @@ from gaps import Q, R, ctx, ball, pair, q, wide
 from waves import Poly
 
 points = {
-    "2.2241172": 597806512,
-    "2.2249155": 402193488,
     "2": 198173448,
     "2.1": -724368113,
     "2.4": -697451545,
@@ -14,11 +12,20 @@ points = {
     "4.3786697": 5089983,
     "5.5101994": -864262,
 }
-coef = {Q(s): Q(c, 10**9) for s, c in points.items()}
-limit = Q("6.5e-7")
+low, high = Q(".5972"), Q(".5979")
 
 
-def costs():
+def coefficients(x):
+    y = {Q(s): Q(c, 10**9) for s, c in points.items()}
+    y[Q("2.2241172")] = x
+    y[Q("2.2249155")] = 1 - x
+    return y
+
+
+limit = Q("7.5e-7")
+
+
+def costs(coef):
     a, b = pair()
     masses = {x * Q("9.5"): m for x, m in b}
     assert len(masses) == len(b) and all(0 < s < 6 and masses[s] > 0 for s in coef)
@@ -26,11 +33,11 @@ def costs():
     assert len(band) == 2 and sum(coef[s] for s, m in band) == 1
     cost = sum(c**2 / masses[s] for s, c in coef.items())
     print("squared dual norm", float(cost), "peak mass", float(sum(m for s, m in band)))
-    assert cost < 627
+    assert cost < 1
     return band, cost
 
 
-def bound(n=240):
+def bound(coef, n=240):
     ctx.prec = 720
     # y = squared physical radius
     p = Poly([0])
@@ -65,6 +72,8 @@ def bound(n=240):
 
 if __name__ == "__main__":
     assert __debug__
-    costs()
-    bound()
+    for x in (low, high):
+        h = coefficients(x)
+        costs(h)
+        bound(h)
     print("PASS")

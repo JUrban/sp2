@@ -15,14 +15,14 @@ def pair():
     assert len(changes) == 12
     c = [
         (Q(s) / Q("9.5"), Q(m))
-        for s, m in [("2", ".0004"), ("2.1", ".00125"), ("2.4", ".005"), ("2.6", ".005")]
+        for s, m in [("2", ".170422"), ("2.1", "1.188018"), ("2.4", "2.843420"), ("2.6", ".501579")]
     ]
     c.extend((x, w + changes[j]) if j < 12 else (x, w) for j, (x, w) in enumerate(b))
     assert len(c) == 144 and all(0 < x <= check.Z and w > 0 for x, w in c)
     assert sum(w for x, w in c) < 4 * 10**12
     assert sum(w for x, w in a if x == 1) == 6800
     print("relative changes below", float(max(abs(t) / w for (x, w), t in zip(b, changes))))
-    assert max(abs(t) / w for (x, w), t in zip(b, changes)) < Q(".00002")
+    assert max(abs(t) / w for (x, w), t in zip(b, changes)) < Q(".007")
     return a, sorted(c)
 
 

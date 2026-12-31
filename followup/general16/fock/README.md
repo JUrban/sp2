@@ -101,3 +101,11 @@ of the shape of the finite sample. An infinite version gives exact
 mean nullity after independent perturbations of a periodic packing.
 A polynomial approximation test at one center at a time has an
 explicit convergence rate.
+## What restrictions link distinct marked sites?
+
+[Balanced projections](projection/README.md) give simultaneous
+identities at every site and every edge, with the density built
+into a constant diagonal. The simplest linear use of the averaged
+second moment and Fourier comparison gives only ordinary linear
+programming. The unresolved issue is how to use the matrix
+information across edges.

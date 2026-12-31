@@ -1,0 +1,926 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two binary generators with unbounded denominators},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TWO BINARY GENERATORS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\WW}{\mathcal W}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Two binary generators with unbounded denominators\\[3pt]
+in a sphere packing problem}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+Let $L$ be even unimodular in dimension sixteen. Enlarge $L$ by
+one vector of arbitrary power-of-two order modulo $L$. In this
+grid the Barnes--Wall bound holds for every packing with all squared
+distances in $\{4\}\cup[6,8]\cup[10,12]\cup\cdots$. More generally
+we allow the dual of any even lattice whose discriminant group
+is a two-group on at most two generators. The main step forces
+a large subset onto one even unimodular lattice. Character layers,
+two index-two neighbors and a sign test on the checkerboard
+control the remaining sites. Neither the general band problem
+nor unrestricted optimality is resolved.
+\end{abstract}
+
+\section{Results}
+
+Let $P$ be a set of centers at pairwise distances at least two in
+$\R^{16}$. Use
+\[
+  \dens(P)=\limsup_{R\to\infty}\sup_a
+             \#(P\cap B_R(a))/\vol B_R(a),\qquad \mass(P)=256\dens(P).
+\]
+Write $K^*$ for the dual lattice, $\det K=(\cov K)^2$ and $Q(x)=|x|^2/2$.
+A lattice is even if $Q$ is integral there. All lattices are of full rank.
+
+\begin{theorem}\label{main}
+Let $K$ be even with $K^*/K$ a finite abelian two-group generated
+by at most two elements. Suppose $P$ lies in one translate of $K^*$ and
+\begin{equation}\label{sign}
+         \sin(\pi Q(x-y))\le0\qquad (x,y\in P)
+\end{equation}
+or the reverse inequality holds throughout. Then
+\[
+             \mass(P)\le16,\qquad
+             \dens(P)\,\frac{\pi^8}{8!}\le\frac{\pi^8}{16\cdot8!}.
+\]
+If also $\det K$ is a square, one squared distance outside
+$\tfrac12\Z$ implies $\mass(P)<15.99$.
+\end{theorem}
+
+\begin{cor}\label{one}
+The result holds on $L+\Z y$ whenever $L$ is even unimodular and
+$2^m y\in L$ for some $m\ge0$.
+\end{cor}
+\begin{proof}
+Put $K=\{x\in L:x\cdot y\in\Z\}$. Then $L/K$ is cyclic of order a
+power of two and $K^*/L$ is its character group. Thus $K^*/K$
+needs at most two generators, and $K^*=L+\Z y$.
+\end{proof}
+\newpage
+The bound is attained in this class. For example Barnes--Wall
+at this separation is even of determinant $256$ and lies in
+an even unimodular lattice by \cite[Section 5]{extend}.
+The displayed sign \eqref{sign} gives precisely the squared
+distance bands of the abstract for distinct sites. The opposite
+sign already has a proof without a grid hypothesis \cite{modular}.
+The arithmetic estimates here work for either sign.
+
+\section{Choosing the grid}\label{choose}
+The following reductions leave the case
+\begin{equation}\label{hard}
+  \text{some squared distance is outside $\tfrac14\Z$},
+       \qquad  \mass(P)\ge15.99.
+\end{equation}
+Indeed, use the quarter theorem \cite{quarters} for the first
+reduction. Translate one site to zero. On $G=K^*/K$ put
+\[
+  q(a)=Q(x)\bmod1,\qquad B(a,b)=x\cdot y\bmod1
+           \qquad(x\in a,\ y\in b).
+\]
+Here $B$ is a perfect pairing, and $a$ is called singular if $q(a)=0$.
+Write $S$ for the labels of \emph{all} sites, including isolated
+exceptions. Two labels $i,j$ are compatible if $i-j$ is singular,
+or equivalently if the squared distances across them are even
+integers. Other pairs of labels conflict.
+
+If a nonzero singular element of order two annihilates $S$ under
+$B$, extend $K$ by it. This keeps $P\subset K^*$ for the new lattice.
+The new discriminant group is the perpendicular group of that element
+modulo its span, a subquotient still generated by at most two elements.
+Repeat until impossible, decreasing $\det K$ each time. Write $K,G,S$
+for the resulting objects. The exponent of $G$ is at least eight,
+since $4K^*\subseteq K$ would imply $4|x|^2\in\Z$ on $K^*$.
+
+The binary dimension of $G[2]$ is two. Indeed $G[2]$ identifies
+with the radical $W$ of $K/2K$ by $z+K\mapsto 2z+2K$, using
+$z\in K^*$ with $2z\in K$. The product on $K/2K$ is alternating,
+so its rank is even. This gives
+\[
+      \dim W=2,\qquad V=(K/2K)/W,\qquad \dim V=14.
+\]
+The product with $W$ identifies $G/2G$ with $W^*$ over $\F_2$,
+by perfect duality with $G[2]$. Use bars for this binary image,
+and $\kappa\in G/2G$ for the linear form $Q\bmod2$ on $W$.
+For $i\in S$ put
+\begin{equation}\label{rank}
+   c_i=\rk_{\F_2}\{\overline{i-j}+\kappa:j\in S,\ q(i-j)\ne0\}.
+\end{equation}
+
+Take balls realizing the upper density in the limit, passing
+to a subsequence so that all coset densities used in the proof
+converge. These concern finitely many lattices and their cosets.
+Use mass also along the chosen balls, meaning $256$ times
+limiting number density. Write $g=\sqrt{|G|}=\cov K$.
+For each label $i$, let $v_i$ be $256$ times the limiting
+fraction of its sites occupied. The mass at $i$ is $v_i/g$,
+by the usual lattice count with a boundary error $O(R^{15})$
+uniform in the center.
+\newpage
+\section{A product estimate with two defects in binary rank}
+
+\begin{lemma}\label{product}
+For every conflicting pair $i,j$ we have $v_i v_j\le1$.
+\end{lemma}
+\begin{proof}
+For each label $i$ let $D_i\subset V$ be the span of the images
+of all differences between sites of that label. For a conflict
+$i,j$ the cross squared distances have a single residue modulo four.
+Indeed their residue modulo two is fixed and nonzero, and only
+one of its two lifts has the prescribed sine sign. Taking a mixed
+difference of four cross distances proves $D_i\perp D_j$.
+
+Within a fixed projection onto $V$ relative to one site in $i$,
+any two sites of label $i$ differ by some $u\in K$ reducing
+into $W$. Their squared distances to a fixed site in any conflicting
+label $j$ differ by zero modulo four, so
+\[
+                        Q(u)+u\cdot(x-y)=0\bmod2
+\]
+where $x$ is the first site and $y$ the test site.
+This imposes $c_i$ independent conditions on differences in $W$.
+Counting classes modulo $2K$ gives
+\[
+     v_i\le256\cdot 2^{\dim D_i-14-c_i},\qquad
+     v_i v_j\le4\cdot 2^{-c_i-c_j}.
+\]
+It remains to show $c_i+c_j\ge2$.
+
+Write $G$ as a product of cyclic groups of orders $2^m,2^n$
+with $m\ge n\ge1$ and $m\ge3$. First suppose $m>n$, writing
+$e$ for a generator of the longer factor. The self-product
+$B(e,e)$ has order $2^m$ since the product of $e$ with the
+other generator has smaller order and $B$ is perfect. The same
+holds for every label odd in the first coordinate, so none of
+these is singular. The element $z=2^{m-1}e$ is singular since
+$2^{m+1}q(e)=0$. Thus $z$ does not annihilate $S$, so both
+first parities occur. Moreover $\kappa$ evaluates to zero
+on $z$ in the identification with $W$, since for a lift $w$
+of $z$ we have $Q(2w)=4Q(w)\in4\Z$. Testing across
+the first parities gives $c_i\ge1$ everywhere.
+
+If $m=n$, all order-two elements are singular, so $\kappa=0$
+and $S$ spans $G/2G$. Fix $i$ with $c_i=0$. All labels of
+different parity are compatible with $i$. Thus two singular
+differences from $i$ give a basis modulo two, hence generate
+$G$ by successive doubling. Their pairing has full order
+$2^m$ by nondegeneracy, so after scaling one generator by an odd
+unit the form is
+\[
+                         q(a,b)=ab/2^m\bmod1 .
+\]
+In these coordinates the two chosen labels differ from $i$ in
+one coordinate each, by an odd amount. A label $j$ conflicting
+with $i$ has the same parity as $i$ and differs in \emph{both}
+coordinates. It therefore conflicts with both chosen labels,
+since an odd factor times a nonzero coordinate is nonzero
+modulo $2^m$. This proves $c_j=2$ and finishes the proof.
+\end{proof}
+\newpage
+\section{Finding a large even part}\label{part}
+
+Use the pair weights
+\[
+   E_t(x,y)=\exp(\pi i t|x-y|^2),\qquad
+   T(x,y)=|\sin(\pi Q(x-y))|.
+\]
+These arguments follow \cite[Sections 2--3]{roots}.
+The matrices below are restricted to sites of the packing in
+one chosen ball of volume $V_0$. Write $\lambda=256/V_0$.
+
+\begin{lemma}\label{phase}
+We have $\|\lambda T\|\le1+o(1)$ in operator norm.
+For any subset of labels with mass $b$ and $v_i\le a$ throughout,
+\begin{equation}\label{cost}
+       b^2\le a b+2\lim\lambda^2\sum_{x,y}T(x,y)
+                \le (a+2)b ,
+\end{equation}
+summing on that subset.
+\end{lemma}
+\begin{proof}
+After unimodular row and column factors, $E_{1/2}$ is the character
+table on $K^*/2K$ for the perfect pairing $x\cdot y/2$, restricted
+and repeated. The table norm is $256g$, and each label occurs
+at most $V_0/(2^{16}g)+o(V_0)$ times. By the common sign,
+$T=\pm\Im E_{1/2}$, giving the norm assertion. For $E_1$
+use the character table on $G$, of norm $g$. Here the row
+and column phases are constant on each label since $K$ is even.
+Grouping the sites gives
+\[
+ \lim\lambda^2\left|\sum_{x,y}E_1(x,y)\right|
+           \le g\sum_i(v_i/g)^2\le ab.
+\]
+Use $1=\Re E_1+2T^2\le\Re E_1+2T$ entrywise and apply the
+first assertion to the indicator. The entries of $T$ are constant
+on each pair of labels, so the limits exist.
+\end{proof}
+
+By \Lem{phase} labels with $v_i\le1$ have total mass at most
+three. The others are pairwise compatible by \Lem{product}.
+
+\begin{lemma}\label{size}
+If two singular elements of $G$ are incompatible, $|G|$ is a square.
+If $|G|$ is not a square, the desired density bound holds.
+\end{lemma}
+\begin{proof}
+If all singular elements are compatible, use each site as origin
+on its contact sphere. All squared chords are even, giving products
+$t\in\{-4,-3,-2,-1,0,1,2\}$ between distinct contact vectors.
+The polynomial $(t+4)^2t(t^2-1)(t^2-4)$ is nonpositive there and
+has positive normalized zonal coefficients in dimension sixteen
+at $t/4$, with constant $32/3$, by the Gegenbauer recurrence
+\cite[Section 3]{visible}. Its value at four is $46080$, so summing
+over ordered pairs gives at most $4320$ contacts at each site.
+Use the reverse kernel \cite[Section 6]{reverse} under \eqref{sign}
+and \cite{modular} for the other sign.
+For incompatible singular elements lift the pairing on generators of orders $2^m,2^n$
+to a rational Gram matrix $A$, using twice their $q$ values on
+the diagonal. It has determinant of valuation $-m-n$ at two.
+Indeed multiplying the rows by their orders gives a matrix invertible
+modulo two since the pairing maps generators onto generators of
+the dual group. Write the two incompatible singular elements in
+the generators, using an integer matrix $U$ of coefficients.
+Then $U^t A U$ has even integral diagonal and off-diagonal entry
+of negative valuation at two, so its determinant has negative even
+valuation. Hence $m+n$ is even.
+\end{proof}
+\newpage
+We now assume $|G|$ is a square. Thus $\det K$ is a power of
+four. By \cite[Section 5]{extend}, $G$ has a totally singular
+subgroup $A$ of order $g$, corresponding to an even unimodular
+extension. Every compatible set of labels lies in a translate of
+such a subgroup. Indeed, translate one label to zero and take
+their span $J$, which is totally singular by polarization. Then
+\[
+         J+(A\cap J^\perp)
+\]
+is totally singular of order $g$, since
+$[A:A\cap J^\perp]=[J:J\cap A]$ by counting the two images of
+the pairing, using $A=A^\perp$.
+
+\paragraph{The heaviest row.}
+Call one translate of a totally singular subgroup of order $g$
+a row. Choose a row of greatest mass. The labels of weight
+$v_i>1$ lie together on some row, so by \Lem{phase} the chosen
+row has mass $F\ge12.99$. Translate a site in it to zero. Write $H$
+for the resulting subgroup, $L$ for its preimage in $K^*$, and
+$X=P\cap L$. Thus $L$ is even unimodular, and
+\begin{equation}\label{range}
+           12.99\le F<15.6,\qquad \delta=16-F.
+\end{equation}
+The strict upper bound follows from the real-point theorem
+\cite[Theorem 1]{anchor}. Otherwise all squared distances on
+$P$ are integral, contrary to \eqref{hard}. Here $F$ is measured
+along the chosen balls, so $\mass(X)\ge F$ suffices for that application.
+We use the classification $L=D_{16}^+$ or $E_8\oplus E_8$
+as in \cite[Section 3]{roots}, with
+\[
+       D_n=\{z\in\Z^n:\ \sum z_i\in2\Z\},\qquad
+       D_n^+=D_n\cup(D_n+\ones/2),\qquad E_8=D_8^+.
+\]
+
+For each site $y$ outside $X$ let $k=\ord(y+L)$ in $K^*/L=G/H$.
+By \cite[Theorem 1]{point}, a single point with $k=4$ or $8$
+would give $F<12.8$. Thus only $k=2$ and $k\ge16$ occur.
+There is some $y$ with $k\ge16$, since otherwise
+$P\subset L/2$, contrary to \eqref{hard}. The labels compatible
+with $y$ on the row are given by
+\[
+                         y\cdot x=Q(y)\bmod1 .
+\]
+This is empty or a single character layer of index $k$ since
+$H^\perp=H$. In particular the character has the stated order.
+
+We separate the exterior into two sets.
+\begin{itemize}
+\item Let $Y$ consist of sites of order at least sixteen, together
+with those of order two and nonintegral squared norm.
+\item The remaining sites have order two and integral squared norm.
+They are counted in Section~\ref{near}.
+\end{itemize}
+\newpage
+\section{Large orders and nonintegral norms at order two}\label{high}
+
+\begin{lemma}\label{lowweight}
+On the labels of $Y$ we have $v_j\le1/(F-8)$.
+\end{lemma}
+\begin{proof}
+The compatible layer on $H$ has mass at most eight. Indeed,
+for $k\ge32$ even the ambient layer has mass $256/k\le8$,
+and an order-two point of nonintegral squared norm has no
+compatible layer. At $k=16$ the kernel of the character
+contains a root, a vector of squared norm two. Then the sites
+on the layer and their translate by the root are disjoint, giving
+at most half the ambient mass.
+
+To see the root assertion for $D_{16}^+$, the sixteen coordinates
+of $y$ are modulo one either all multiples of $1/16$ or
+all such multiples shifted by $1/32$, by $16y\in L$.
+There are at most nine possibilities up to sign, giving a root
+$\pm e_i\pm e_j$ in the kernel. For $E_8\oplus E_8$
+use the first factor. Translate the projection of $y$ by $E_8$
+to be shortest in its class, so that its products with the roots
+have absolute value at most one. Reflect to make the simple
+products nonnegative as in \cite[Section 2]{point}.
+They are multiples of $1/16$, and some must vanish, since a root
+has positive simple coefficients $2,3,4,6,5,4,3,2$ of sum $29$.
+
+Thus $j$ conflicts with mass at least $F-8$. Sum $v_i v_j\le1$
+over the conflicting labels on the row, of which there are at most
+$g$, and divide by $g$.
+\end{proof}
+
+Define the incident cost of an exterior point $y$ by
+\[
+ S_y=\lim\lambda\sum_{x\in X}T(x,y)
+\]
+where the sum uses $X$ in the chosen ball. Let $D$ be the mass
+on $Y$. For any common lower bound $s\ge0$ on $S_y$ there,
+\begin{equation}\label{D}
+             D\le\frac{2+1/(F-8)}{1+2s^2/F}.
+\end{equation}
+For $D>0$ compress $\lambda T$ to the two normalized indicators
+of $X,Y$. The limiting matrix has first diagonal entry zero,
+second at least $(D-1/(F-8))/2$ by \eqref{cost}, and
+off-diagonal entry at least $s\sqrt{D/F}$. Its norm is at most
+one, which proves \eqref{D}.
+
+\begin{lemma}\label{prices}
+A common lower bound $s$ for use in \eqref{D} is
+\begin{equation}\label{s}
+ \max(4.47-1.2\delta,\ 4.95-1.5\delta),
+\end{equation}
+and for $F\ge15$ we may also use
+\begin{equation}\label{late}
+               \tfrac12\left(F-\frac{\delta}{1-6\delta/(F-8)}\right).
+\end{equation}
+\end{lemma}
+\newpage
+\begin{proof}
+For order two in $Y$ the cost is $F/\sqrt2$, which suffices.
+Assume $k\ge16$. On $L$ write $u_z=Q(z-y)\bmod1$,
+$a_z=|\sin\pi u_z|$ and $I_z=\ones_{\{z\in X\}}$.
+Use the 480 roots $R$ of $L$, with
+\[
+           B_z=32-32I_z-\sum_{r\in R} I_{z+r}.
+\]
+As in \cite[Section 4]{roots}, $B_z\ge0$ and its mean over $L$
+is $32-512F/256=2\delta$. At a vacancy the roots $r$ with
+$I_{z+r}=1$ are pairwise nonacute. Each connected component
+for negative products has rank at least its size minus one.
+Indeed its Gram matrix is $2I-A$ with $A$ nonnegative
+and irreducible on a nonsingleton component. The largest eigenvalue
+is simple there and at most two. Distinct components are orthogonal.
+
+Use two slots per dimension. Opposite pairs use a whole dimension.
+A triangle of rank two has sum zero since its three off-diagonal
+products must all be $-1$ by the determinant. All components
+except opposite pairs and these triangles use at most two
+thirds of their slots. Thus the number of roots in this count
+without their opposite is at most $3B_z$.
+For a price $\tau>0$ the two costs on an opposite pair sum
+to at least $|\sin2\pi u_z|$. On a triangle the three costs
+sum to at least $|\sin3\pi u_z|$, by adding the angles modulo
+$\pi$. Hence with
+\[
+        p_\tau(u)=\min\left(\frac{|\sin2\pi u|}{2},
+                \frac{\tau+|\sin3\pi u|}{4},\frac{\tau}{3}\right)
+\]
+we have
+\[
+  32I_z a_z+\sum_{r\in R} I_{z+r}a_{z+r}+\tau B_z
+                  \ge32p_\tau(u_z).
+\]
+At occupied points this uses $|\sin 2t|\le2|\sin t|$.
+Averaging, all $k$ layers are equally frequent on the ambient grid,
+and the left side has mean $2S_y+2\tau\delta$.
+
+Partition the layers into rotated grids of size sixteen,
+possible since $16\mid k$. On each, the sum of $p_\tau$
+is minimized when some point hits $0,1/3,1/2,2/3\bmod1$,
+by concavity between these breaks. Thus for points
+$(j+\beta)/16$ we need just the following lower bounds, using
+reflection for $\beta=2/3$.
+\[
+\begin{array}{c|cc}
+     \tau &\beta=0&\beta=1/3\\\hline
+     6/5&4.477&4.539\\
+     3/2&4.951&5.044
+\end{array}
+\]
+For these lower bounds, use the degree-eleven Taylor polynomial
+of sine at $3.14159\,\dist(x,\Z)$ in place of $|\sin\pi x|$.
+Monotonicity and the alternating series then give \eqref{s}.
+\newpage
+For \eqref{late}, take $F\ge15$. Write
+\[
+ t_r=\dist(y\cdot r,\Z),\qquad C=\lim\lambda
+                 \sum_{x\in X}\exp(2\pi i u_x)
+\]
+with the same convention on balls. Multiplying $B_z$ by
+$\exp(2\pi i u_z)$ and averaging over $L$ gives
+\[
+       |\mu C|\le\delta,\qquad
+       \mu=1-\frac1{256}\sum_{r\in R}\sin^2(\pi t_r),
+\]
+since the constant term of $B_z$ contributes zero.
+In steps of $2r$ the phase $Q(x-y)/2$ in turns changes by
+an amount of magnitude $t_r$ modulo one. If $0<t_r<1/2$,
+every run of occupied sites has length at most
+$1+\lfloor1/(2t_r)\rfloor$ by the semicircle constraint.
+The fraction of $X$ giving unpaired steps in that direction is
+at least the reciprocal, which is at least $\sin^2(\pi t_r)/2$.
+For $t_r>1/4$ this follows directly, and for $0<t_r\le1/4$
+use $\pi^2(t_r^2+t_r/2)<2$.
+
+At $t_r=1/2$ every site with $a_x>0$ gives an unpaired step.
+By the compatible layer estimate of \Lem{lowweight}, these have
+mass at least $F-8$. Thus in every direction the unpaired
+mass is at least $(F-8)\sin^2(\pi t_r)$, using $F\le16$.
+Each unpaired step from $x$ is counted in the bound $3B_{x+r}$
+on the vacancy. After summation this gives
+\[
+          (F-8)\sum_{r\in R}\sin^2(\pi t_r)\le1536\delta.
+\]
+It follows that $\mu\ge1-6\delta/(F-8)>0$.
+Finally $a_x\ge a_x^2=(1-\cos2\pi u_x)/2$ gives \eqref{late}.
+\end{proof}
+
+\section{One distant test on the checkerboard}\label{D16}
+
+The next estimate also applies when we change the row.
+Its usefulness is that the order has no upper bound.
+
+\begin{lemma}\label{checker}
+Let $Z$ be two-separated on a translate of $D_{16}^+$.
+Suppose one test point $y$ has power-of-two order at least four
+relative to that translate and $\sin(\pi Q(x-y))$ has one weak
+sign over $x\in Z$. Then $\mass(Z)\le40/3$.
+\end{lemma}
+\begin{proof}
+Translate to $D_{16}^+$ and use \cite[Theorem 1]{point} for orders
+four and eight. Otherwise write $k$ for the order modulo $D_{16}^*$,
+so $k\ge8$, with $k=8$ possible only at order sixteen modulo
+$D_{16}^+$. Use the two layers $L_j=D_{16}+j\ones/2$, $j=0,1$.
+Let $h_j$ be sixteen times the fraction occupied in that layer,
+taking limits along balls for the upper density as before.
+\newpage
+Each occupied site sends 32 coordinate steps to the opposite
+parity checkerboard. Each destination receives at most two,
+and two must be opposite by separation. Write $u_j$ for
+the mean over the 32 directions of sixteen times the fraction
+of the layer sending an unpaired step in that direction.
+Counting destinations gives
+\[
+           h_j+u_j\le1,\qquad \mass(Z)=8(h_0+h_1).
+\]
+If $\mass(Z)>40/3$ then $h=\min h_j>2/3$. It will suffice to
+prove $u_0+u_1\ge h/2$.
+
+For a coordinate on layer $j$ set $b=2\dist(x_i-y_i,\Z)\in[0,1]$,
+constant on the layer. The value on the other layer is $1-b$.
+In steps of twice this coordinate unit vector the phase in turns
+changes by $\pm b/2$ modulo one.
+For $0<b<1$ each run has at most $1+\lfloor1/b\rfloor$ points,
+so this axis gives at least $h_j/(16(1+\lfloor1/b\rfloor))$
+to $u_j$. Over both layers it gives at least $h/32$, using
+$1/3+1/3$ if $b=1/2$.
+
+Call an axis extreme if $b=0$ on one layer and $1$ on the other.
+Let $n$ count them and assume $n>0$. On a layer where $b=1$
+every occupied point except a possible endpoint of the allowed
+semicircle gives an unpaired step. Since $ky\in D_{16}^*$
+and some coordinate is integral or half-integral, $ky$ is
+integral. At $k=8$ it has odd coordinate sum by the order
+modulo $D_{16}^+$. Then $|kx-ky|^2$ is odd for both layers of $x$,
+ruling out endpoints. This proves the claimed bound at $k=8$.
+
+Let $k\ge16$. Endpoints have $|x-y|^2=0\bmod2$. The ambient
+fraction at any one value modulo two is at most $1/k$,
+both on the layer and on its destination checkerboard, by
+the order of the character on $D_{16}$. On $s>0$ axes with
+the same extreme $b$, positive steps from such occupied endpoints
+all reach one fixed value of $|z-y|^2\bmod2$. These steps
+are injective even across axes, so the endpoint part of $h_j$
+is at most $16/(sk)$.
+
+On nonextreme axes the smaller of $b,1-b$ is at least $2/k$.
+This gives an additional $ch/16$ over the joint bound $h/32$,
+where $c=2/(k+2)$, again including $b=1/2$.
+Using the endpoint estimate on each layer with $s$ the count
+of its $b=1$ axes when positive gives
+\[
+ u_0+u_1-h/2\ \ge\
+ (1-n/16)ch+nh/32-\min(nh/16,2/k).
+\]
+The right side has its minimum for real $n$ at $32/(kh)$,
+with value $(h-2/k)c-1/k$, positive for $k\ge32$.
+At $k=16$ use $nh/16$ for $n\le2$ and $2/k$ for $n\ge4$,
+both giving positive remainders. For $n=3$ there are two axes
+of equal extreme value on both layers, so take $s=2$ on each,
+limiting the endpoint loss to $3/(2k)$, which suffices.
+Thus $2\ge h_0+h_1+h/2>5/3+1/3$, a contradiction.
+\end{proof}
+\newpage
+\section{The adjacent rows}\label{near}
+
+Consider the remaining sites $y$, with $v=2y\in L$ and $|y|^2$
+integral. Their nonzero images in $K^*/L$ have order two.
+Call each such image a direction. The map $y+L\mapsto v\bmod 2L$
+identifies $(K^*/L)[2]$ with the orthogonal space to the
+image of $K$ under the nonsingular alternating product on $L/2L$.
+Indeed the condition is $v\cdot K\subseteq2\Z$. The dimension
+is at most two since $G$ is generated by two elements.
+
+At dimension two, the image of $K$ has dimension fourteen and
+its product has rank fourteen by Section~\ref{choose}. Thus
+its perpendicular plane is nonsingular. The directions are
+singular vectors for the quadratic form $Q(v)\bmod2$ there,
+so there are at most two. If there are two, their products
+$v\cdot v'$ are odd.
+
+Within one direction the sites of $X$ split in two parts by
+the bit
+\[
+           e_y(x)=|x-y|^2\bmod2=|y|^2-v\cdot x\bmod2 .
+\]
+There are two possible choices of the constant term as $y$
+varies in the direction. Each choice uses exactly $g/2$ labels
+in the ambient direction, and the layer defined by each bit on
+$H$ also has $g/2$ labels, by the nonzero character of $H$.
+Fix a choice with at least one exterior site. Let $A$ be
+the mass of $X$ where $e_y=1$ and $b$ the mass of all exterior
+sites of this choice. We have
+\begin{equation}\label{neighbor}
+                    b A\le1/4,\qquad b\le A .
+\end{equation}
+The first follows from \Lem{product} on two sets of $g/2$ labels.
+For the second, the even layer of $X$ and these exterior sites
+lie in one row. In detail let
+\[
+                 C_v=\{z\in L:v\cdot z=0\bmod2\}
+\]
+and take any $x_0\in L$ with $e_y(x_0)=0$.
+Then $C_v$ has index two in $L$, contains $K$, and
+$L'=C_v+\Z(y-x_0)$ is even unimodular, since
+$2(y-x_0)\in C_v$ and $y-x_0$ has even squared norm and lies
+in $C_v^*\setminus L$. Its translate by $x_0$ contains both
+sets. Thus $F-A+b\le F$ by maximality.
+
+Put
+\begin{equation}\label{root}
+       t=\max(0,F-40/3),\qquad e=\frac{\sqrt{1+t^2}-t}{2}.
+\end{equation}
+\begin{lemma}\label{each}
+For every such choice, $b\le e$. If $F>128/9$ then $A\le2\delta$
+and $A\ge F-40/3+b$.
+\end{lemma}
+\newpage
+\begin{proof}
+For $F\le40/3$ the bound is immediate from \eqref{neighbor}.
+Otherwise \Lem{checker} applied with the existing site of order
+at least sixteen implies $L=E_8\oplus E_8$.
+
+We give details about the two binary projections of $v$.
+In $E_8/2E_8$ the 120 opposite root pairs give distinct
+nonsingular vectors since $2E_8$ has minimum squared norm eight.
+The 135 remaining nonzero classes are singular. For example
+the 2160 vectors of squared norm four lie in singular classes
+with at most sixteen per class, since nonopposites in a class
+are orthogonal by the same minimum. The vector count follows from
+$16+16\binom84$ integral vectors and $8\cdot128$ half-integral
+ones. All nonzero singular classes are equivalent under root
+reflections. Indeed two with product one interchange by reflection
+in a root representing their sum. For two distinct ones with
+product zero, choose a vector pairing to one with both and make
+it singular if needed by adding the first, giving an intermediate
+class. These facts also show the quadratic space is of plus type.
+
+Use just one factor at a time. Let $p$ be the number of its 240 roots
+with odd product with $v$, divided by $256$ to include sixteen
+slots at the center. If the projection
+is zero then the parity layer of mass $F-A$ has mass at most
+eight, by the usual root count in this unrestricted factor.
+Indeed on a packing drawn from the layer the root inequality
+of that factor has 16 slots and uses $16+240=256$ per occupied
+site, entirely within the half lattice. If the projection is a
+root class then $p=112/256=7/16$ by counting, and $126$ roots
+are perpendicular to the representing root. These roots lie
+in dimension seven and preserve the layer. The same count with
+fourteen slots gives $F-A\le128\cdot14/(14+126)=12.8$.
+
+For either nonzero projection we also have
+\begin{equation}\label{cross}
+                   (1-p)(F-A)+\tfrac32 pA\le8 .
+\end{equation}
+This is the root count on the even layer for that factor,
+charging crossing root steps at weight $3/2$.
+Every crossing step from the odd layer is unpaired. Moving by
+twice the root reverses the nonzero sine in the test at $y$.
+The surcharge fits the sixteen slots at a vacancy, by the
+component argument of \Lem{prices}. In a triangle of rank two
+at most two steps can cross by parity, and a component of size
+$j\ge4$ costs at most $3j/2\le2(j-1)$.
+Averaging over the layer gives \eqref{cross}.
+At $p=7/16$ it implies $F\le128/9$.
+In the remaining case of a nonzero singular projection, use
+$2e_1$ as representative to count $128$ odd products.
+Thus $p=1/2$ and $A\le2\delta$. This cannot coexist with
+a zero projection on the other factor, since then
+$F-8\le A\le2\delta$ gives $F\le40/3$.
+\newpage
+If both projections are nonzero singular, take $v=(2e_1,2e_1)$
+modulo $2L$ in the chosen coordinates. Then $C_v$ consists
+of $D_8\oplus D_8$ and its translate by $\ones/2$.
+The new lattice $L'$ is $D_{16}^+$, since adjoining $(e_1,e_1)$
+makes this lattice, and of the two cosets of $C_v$ in $y+L$
+just one has even squared norm. A site of order at least sixteen
+relative to $L$ has order at least eight relative to $x_0+L'$,
+by $2L'\subset L$ and $2L\subset L'$. By \Lem{checker},
+$F-A+b\le40/3$. Thus $A\ge t+b$ in this case.
+The same inequality holds for the root projection since
+$F-12.8>t+1/2$ and $b\le1/2$. Consequently $b(t+b)\le1/4$,
+as required.
+\end{proof}
+
+\begin{lemma}\label{both}
+If two directions occur, choose one occurring constant term for
+each, with associated masses $A_1,A_2$. Then
+\[
+           F-A_1-A_2\le32/3,\qquad
+           F-A_1-A_2\le64/7\ \text{if } F>128/9 .
+\]
+\end{lemma}
+\begin{proof}
+The sites of $X$ in the two even layers simultaneously
+lie on a coset of $C_{v_1}\cap C_{v_2}$ of index four.
+It suffices to find in this intersection a clique of six
+points at mutual distance $\sqrt2$, or seven for the second
+assertion. Indeed the translates of the sites by these points
+are disjoint in the same coset, of ambient mass $64$.
+
+First take $L=E_8\oplus E_8$. In some factor $v_1,v_2$
+have odd product, giving a nonsingular plane modulo two.
+In its orthogonal complement of dimension six we can choose
+five independent nonsingular vectors with pairwise product one.
+If $F>128/9$, both projections are singular by \Lem{each}
+and its proof. The plane is then hyperbolic, the complement
+has plus type, and six such vectors are possible.
+
+For detail, the model on six bits with
+$q_0(a)=\sum a_i+\sum_{i<j}a_i a_j$ has nonsingular polar
+form and $28$ nonsingular vectors by weights, hence plus type.
+Changing only the last linear coefficient gives minus type,
+since the switch is by the product with $(1,1,1,1,1,0)$ of
+value one. This describes both types. Indeed split off
+hyperbolic planes using a nonzero singular vector and a
+partner of product one adjusted to be singular. In dimension
+at least four there is always a nonzero singular vector,
+by adding two orthogonal nonsingular vectors if necessary.
+The last plane determines the type by the number of zeros.
+Take the first five or all six coordinate vectors of the model.
+\newpage
+Lift these vectors to roots. Distinct products are $\pm1$
+since they are odd. Choose signs so all products with the first
+are positive. A remaining negative product would give a triple
+in which the first root is the sum of the other two, by the
+squared norm of their difference from that sum. This contradicts
+independence modulo two. These roots with zero give the required
+clique.
+
+For $D_{16}^+$ we need just the first bound by \Lem{checker}.
+If some $v_i$ is half-integral, sign the sixteen coordinate
+unit vectors so their products with $v_i$ are all the same
+modulo two. On at least eight of them the products with the
+other vector are also equal modulo two. Subtract one of the
+eight to get a clique in the intersection. Otherwise both $v_i$
+are integral. Separate the sixteen coordinates by the two
+products modulo two. The part odd for both has odd size by the
+odd product of $v_1,v_2$, so some part has size at least five.
+If its size is only five, use a different local count.
+On those five coordinates take the sixteen binary words of
+even weight, extended by zeros. They belong to the intersection.
+Any translate contains at most two sites, since three words
+at pairwise Hamming distances at least four would require total
+distance at least twelve, but each coordinate contributes at
+most two. Averaging over translations within the layer gives
+mass at most $64\cdot2/16=8$. With six or more coordinates
+in one part we can again subtract one coordinate unit vector
+to give the required clique.
+\end{proof}
+
+Write $B$ for the mass of all exterior sites of order two and
+integral squared norm. We obtain the following bounds.
+\begin{equation}\label{B}
+ B\le\begin{cases}
+ e+\dfrac{1}{2(F-32/3)}+\dfrac1F & F\le128/9,\\[6pt]
+ 2e &128/9<F\le512/35,\\
+ e &512/35<F\le136/9,\\
+ 0 &F>136/9.
+ \end{cases}
+\end{equation}
+For $F\le128/9$, in each direction the two choices of constant
+term, if both occur, have odd masses summing to $F$.
+The larger odd mass permits at most $1/(2F)$ by
+\eqref{neighbor}. For the remaining choices take $b\le e$
+on one. If there are two, \Lem{both} forces the larger of
+the remaining odd masses to be at least $(F-32/3)/2$,
+giving the middle term in the first bound.
+For $F>128/9$ each occurring choice has $A\le2\delta<F/2$
+by \Lem{each}, so at most one occurs per direction. Two directions
+force $F-4\delta\le64/7$, or $F\le512/35$. Even one requires
+$F-40/3\le2\delta$, or $F\le136/9$. This proves \eqref{B}.
+\newpage
+\section{Final comparison}
+
+We show
+\begin{equation}\label{end}
+                  F+D+B\le16-1/50
+\end{equation}
+throughout \eqref{range}. Since $P$ has mass $F+D+B$, this
+contradicts \eqref{hard} and proves Theorem~\ref{main}.
+
+Use six intervals given by successive endpoints
+\[
+  12.99,\quad40/3,\quad128/9,\quad512/35,\quad15,\quad136/9,\quad15.6.
+\]
+At a switch of the bound \eqref{B} use the left interval at
+the shared endpoint. Write the right side of \eqref{B} as $w+m e$,
+so the six multipliers $m$ are $1,1,2,1,1,0$. In \eqref{D}
+take $s=4.47-1.2\delta$ on the first two intervals,
+$4.95-1.5\delta$ on the next two, then \eqref{late}.
+For
+\[
+      R=\delta-\frac1{50}-\frac{2+1/(F-8)}{1+2s^2/F}-w
+\]
+it suffices that $R>0$ and $4R^2+4mtR-m^2>0$,
+since the nonnegative root for $R$ in the second expression
+is $m e$ by \eqref{root}.
+
+Here is a short check by positive coefficients. On each interval
+$[a,b]$ substitute $F=(a+bx)/(1+x)$, write $R=N/J$ with positive
+denominator by clearing fractions, and form
+\[
+       W=(1+x)(4N^2+4mtNJ-m^2J^2).
+\]
+The following are degrees of $(N,J,W)$ and lower bounds on the
+ratio of smallest to largest coefficient, in millionths. Denominators
+are cleared without cancellation. All coefficients are positive,
+including the leading ones, which gives the endpoint at infinity.
+\[
+\begin{array}{c|c|rrr}
+ a&\text{degrees}&N&J&W\\ \hline
+ 12.99&(6,6,13)&44890&41790&546\\
+ 40/3&(6,6,13)&38957&31887&138\\
+ 128/9&(4,4,9)&152773&143495&1639\\
+ 512/35&(4,4,9)&110641&145938&1274\\
+ 15&(6,6,13)&12012&11939&32\\
+ 136/9&(6,6,13)&11939&8857&33
+\end{array}
+\]
+
+The script \href{coefficients.py}{\code{coefficients.py}}
+computes this table over the rationals. A separate script
+\href{bounds.py}{\code{bounds.py}} checks the sine prices and
+\eqref{end} on $2610$ rational intervals, using a lower bound
+for $s$ at the left endpoint and the larger $F$ at the right
+in the denominator $1+2s^2/F$. The positive root $e$ decreases
+weakly as $F$ increases. In \eqref{late} the fraction subtracted
+from $F$ decreases there, so all these endpoint choices
+give valid bounds.
+\newpage
+\section*{Scope of the conclusion}
+To see explicitly where the strict gap applies, recall that each
+extension in Section~\ref{choose} divides $\det K$ by four.
+Thus for a square initial determinant the argument starting
+after \Lem{size} always applies under \eqref{hard}, regardless of
+the singular elements. We have excluded \eqref{hard}.
+A squared distance in $\tfrac14\Z$ outside $\tfrac12\Z$,
+when all squares are in $\tfrac14\Z$, already gives the same
+strict gap by \cite{quarters}. This proves the last assertion
+of Theorem~\ref{main}. In particular it applies in Corollary~\ref{one}
+because there $\det K=[L:K]^2$.
+
+For example, over one even unimodular lattice we may allow all
+shifts in $\Z u/2^m$ for any $u\in L$, with any finite $m$.
+A packing can use arbitrary subsets of these translates. What matters in the argument is at most two binary
+generators of the discriminant group, even when many successive
+powers of two occur in the distances. More generators can produce
+larger defects in the product estimate of \Lem{product}, and a
+larger family of index-two neighbors. No reduction of general
+packings to the sign rule is known here.
+
+\paragraph{A family using the high orders.}
+Take a root $u$ of $L$, an integer $m\ge4$ and $q=2^m$.
+The two cosets $2qL$ and $(2-1/q)u+2qL$ form an example for
+\eqref{sign}. The shift has length greater than two and less than
+three. All other nonzero differences have length at least
+$2q\sqrt2-3$.
+The cross squared distances are congruent modulo four to
+$2(2-1/q)^2\in(6,8)$, with denominator $2^{2m-1}$.
+The example illustrates the range of the corollary at low density.
+
+\paragraph{Additional verification.}
+A direct enumeration in \href{cliques.py}{\code{cliques.py}}
+checks the root counts and constructs the cliques for all
+$16320$ unordered pairs of binary classes of odd product
+in one copy of $E_8$. This is independent of the quadratic
+space argument in \Lem{both}.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{extend}
+\emph{Counting sites outside an even lattice in dimension sixteen},
+\href{../odd/layers/outside.pdf}{outside.pdf}.
+\bibitem{modular}
+\emph{A modular Fourier bound in dimension 16},
+\href{../../../solo16/modular.pdf}{modular.pdf}.
+\bibitem{quarters}
+\emph{Alternating distance bands at quarter squared distances},
+\href{../fourth/all/quarters.pdf}{quarters.pdf}.
+\bibitem{roots}
+\emph{Complementary distance bands on all odd scalings of the even
+unimodular lattices in dimension sixteen},
+\href{../oddorder/roots.pdf}{roots.pdf}.
+\bibitem{visible}
+\emph{A spectral condition for sharp sphere packing in dimension sixteen},
+\href{../../visible/visible.pdf}{visible.pdf}.
+\bibitem{reverse}
+\emph{Reversing the forbidden distance bands in dimension sixteen},
+\href{../../defect/interpolate/full/even/quad/reverse/reverse.pdf}{reverse.pdf}.
+\bibitem{anchor}
+\emph{A large even subset controls every real point},
+\href{../anchor/anchor.pdf}{anchor.pdf}.
+\bibitem{point}
+\emph{Occupancy and one distance test on even unimodular grids},
+\href{../anchor/phase/onepoint.pdf}{onepoint.pdf}.
+\end{thebibliography}
+\end{document}

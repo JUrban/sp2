@@ -1,0 +1,548 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The smallest eigenvalues of coherent Gram matrices on packings},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad GENERAL BOUNDS}
+\fancyhead[R]{\small\sffamily\color{ink}SPECTRAL MASS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LLL}{\mathcal D}
+\newcommand{\pp}{\mathsf P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\id}{\operatorname{Id}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries The smallest eigenvalues of coherent\\[4pt]
+  Gram matrices on packings}\\[9pt]
+  {\large Finite samples, infinite dependences and the density threshold}
+\end{center}
+\begin{abstract}
+Let $\rho$ be the optimal number density of a set of minimum
+distance two in real dimension $2d$. At scale $a$, the worst
+expected fraction of eigenvalues below $e^{-L}$ after small
+independent movements tends to $(1-a^d/\rho)_+$. The error is
+$O((\log L)/L)$ uniformly in the size and shape of the finite
+sample at fixed movement radius. For a periodic packing with
+independent movements we obtain the exact mean nullity per site
+of the infinite matrix. The infinite statement needs no determinant
+estimates. It yields an equivalent test at a single site for the
+packing problem. We do not resolve that test in dimension sixteen.
+\end{abstract}
+
+\section{Two tests at zero}
+
+For $a>0$, $x\in\C^d$, use the unit vector in
+$\HH=\ell^2(\Z_{\ge0}^d)$
+\[
+  k_x=e^{-\pi a |x|^2/2}
+      \left(\frac{(\sqrt{\pi a}\,x)^\alpha}{\sqrt{\alpha!}}\right)_\alpha.
+\]
+We take inner products linear in the second variable.
+Direct expansion and Gaussian integration give
+\begin{equation}\label{coherent}
+  \ip{k_x}{k_y}=e^{\pi a(x^* y-(|x|^2+|y|^2)/2)},\qquad
+  \int_{\C^d} k_x k_x^*\,\lambda\,dx=I,\qquad
+  \lambda=a^d .
+\end{equation}
+The last identity holds weakly, as can be seen first on finitely
+supported vectors. Let $\rho$ be the supremum of upper number
+densities at minimum distance two in $\R^{2d}=\C^d$ and put
+\[
+      \alpha_0=\min(1,\lambda/\rho),\qquad
+      \beta=1-\alpha_0 .
+\]
+
+Take a nonempty finite two-separated list $X$ of any size $N$.
+Let $Y=X+V$ where the movements are independent uniform vectors in
+the ball of radius $\eta\in(0,2]$. Write $G=G(Y)$ for the Gram
+matrix in \eqref{coherent}, with eigenvalues $\sigma_i$. For
+$L\ge2$ define
+\[
+    n_L(G)=\#\{i:\sigma_i\le e^{-L}\},\qquad
+    B_L(G)=\sum_{i=1}^N \min\{L,\log^+(1/\sigma_i)\}.
+\]
+A zero eigenvalue contributes $L$. In fact the eigenvalues are
+almost surely positive by polynomial interpolation on distinct
+points.
+
+\begin{theorem}\label{finite}
+There is a constant $C=C(a,d)$ such that each of
+\[
+    \sup_X\frac{\E n_L(G)}N,\qquad
+    \sup_X\frac{\E B_L(G)}{NL}
+\]
+lies between $\beta$ and
+$\beta+C L^{-1}\log(4L/\eta)$. If one takes the infimum over
+movements of lengths at most $\eta$ in place of expectation, the
+same result holds with upper bound $\beta+C L^{-1}\log(4/\eta)$.
+\end{theorem}
+Here the lower bound is attained in the limit of large samples
+for fixed $L$ in the sense of a liminf at least $\beta$.
+In particular $\eta$ can shrink as $L$ grows provided
+$\log(1/\eta)=o(L)$. The infimum assertion permits the movements
+to depend on the input. All sites may be moved at once without
+preserving separation afterwards.
+
+For the second test, let $X$ be periodic with $m$ sites in a
+period cell of volume $v$, and write $\delta=m/v$.
+The displacements are again independent, including between
+different copies of the same original site. Let $S$ send the
+coordinate vector at $i$ to $k_{y_i}$, now on the infinite list,
+so $G=S^*S$. These are bounded operators because the moved list
+has bounded counts in unit balls and the absolute Gram entries
+have Gaussian decay. Write $K$ for the orthogonal projection
+onto $\ker S$.
+\begin{theorem}\label{infinite}
+For any nonempty periodic two-separated $X$ and fixed
+$0<\eta\le2$,
+\begin{equation}\label{rank}
+  \frac1m\sum_{i\text{ in one original cell}}\E K_{ii}
+       =(1-\lambda/\delta)_+ .
+\end{equation}
+Almost surely the following hold.
+\begin{itemize}
+ \item If $\delta<\lambda$, the closed span of the coherent vectors
+ is proper and each vector is outside the closed span of the others.
+ \item If $\delta=\lambda$, the family has dense span and
+ $S$ is injective.
+ \item If $\delta>\lambda$, the family has dense span and
+ there is a nonzero square-summable dependence.
+\end{itemize}
+The result holds for independent movements of bounded support
+with absolutely continuous laws, identical on each orbit of the
+period lattice. Without movements the left side of \eqref{rank}
+is at least the right side.
+\end{theorem}
+
+Injectivity on square-summable coefficients does not assert that
+removing one vector destroys completeness. This distinction is
+important at equality. For comparison, Borichev and Sodin \cite{bs}
+study how many points can be removed from a Gaussian perturbation
+of the critical square lattice in one complex dimension without
+destroying uniqueness. Our proof uses neither their estimates nor
+any finite-deletion assertion.
+
+\begin{cor}\label{test}
+In dimension sixteen take $a=1/\sqrt2$. The following are
+equivalent.
+\begin{enumerate}
+\item All packings of unit balls have upper density at most
+$\pi^8/(16\cdot8!)$.
+\item At a fixed positive movement radius at most two,
+$\sup_X \E n_L(G)/N\to0$.
+\item Every periodic two-separated set has almost surely no
+nonzero square-summable dependence after such movements.
+\end{enumerate}
+For the third assertion one can equivalently use only cubic periods,
+strict separation and movement radii small enough to preserve
+separation. It suffices to check absence almost surely of a
+dependence nonzero at each specified site, one site at a time.
+\end{cor}
+\begin{proof}
+Here $\lambda=1/16$, and the unit ball has volume $\pi^8/8!$.
+Use Theorems~\ref{finite} and~\ref{infinite}. Cubic-periodic
+packings approximate $\rho$ by taking large cubes of high density
+and leaving a gap of two. Such cubes can be obtained by subdividing
+large balls into cubes whose side tends to infinity more slowly
+than the ball radius. Boundary losses are negligible by separation.
+A small dilation gives strict separation. The last equivalence
+uses countability.
+\end{proof}
+\section{Matching and the finite upper bound}
+
+We use the bounded-assignment determinant estimates
+of \cite{bounded}, based on the entropy estimate in \cite{disp}.
+We record exactly which conclusions will be used.
+
+\begin{lemma}\label{match}
+One may retain at least $\alpha_0 N$ sites of $X$ and assign
+each retained site a different cube of the grid of side
+$\lambda^{-1/(2d)}$, with every point of the assigned cube at
+distance at most $R=2+\sqrt{2d}\,\lambda^{-1/(2d)}$ from the
+site. For any sublist of $n\ge1$ retained sites the corresponding
+principal Gram matrix $H$ satisfies
+\begin{equation}\label{log}
+  \E[-\log\det H]\le C n\log(4n/\eta),\qquad
+  -\log\E[\det H]\le C n\log(4/\eta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The union of radius-two balls about any $j$ of the sites has
+volume at least $j/\rho$ by \cite[Lemma 6]{disp}. For convenience,
+if the volume were smaller, take a cubic-periodic packing
+of density sufficiently close to $\rho$. Insert the $j$ sites
+after a random translation in a sufficiently large multiple of
+its period cell, repeating with these larger periods. Remove
+all conflicts. The expected number removed per larger cell is
+at most the old density times the union volume. To make the gain uniform, insert many copies on
+a cubic grid with spacing in $[D,2D]$ where $D$ exceeds the
+diameter of the configuration plus two. Such a spacing divides
+any sufficiently large cell side. Translate the whole grid
+uniformly modulo the cell. The expected gain per unit volume is
+at least $(j-\rho\,\vol(\mathrm{union}))/(2D)^{2d}>0$, a
+contradiction. Thus at least $\alpha_0 j$ grid cubes meet this union. Join each
+site to the cubes meeting its ball. The deficiency in Hall's
+condition is at most $(1-\alpha_0)N$ on every subset. Adding
+$\lfloor (1-\alpha_0)N\rfloor$ common dummy neighbors gives the
+matching by Hall's theorem and proves the radius claim.
+
+The uniform probability laws on the assigned cubes have sum
+bounded by $\lambda\,dx$. The first inequality of \eqref{log}
+is \cite[Lemma 4]{bounded}, with the assignment radius $R$.
+For the second, the argument just before that lemma gives
+\[
+  -\log \E \det H\le
+    n\left(C_R+\pi a\eta^2+
+       (C_R+4\pi a R^2)\frac{\log(R/\eta)}{\log2}\right),
+   \quad C_R=1+\log(\lambda\,\vol B_R).
+\]
+Here $B_R$ is the Euclidean radius-$R$ ball. All constants
+in \eqref{log} depend only on $a,d$.
+\end{proof}
+\begin{proof}[Finite upper bounds]
+Write $b_L(x)=\min(L,\log^+(1/x))$, with $b_L(0)=L$. It is
+decreasing and $e^L$-Lipschitz. We have $n_L\le B_L/L$.
+By interlacing, deleting $r$ rows and corresponding columns
+can decrease $B_L$ by at most $rL$. Also for any positive
+definite Gram matrix $H$ of $n$ unit vectors,
+\begin{equation}\label{positive}
+   B_L(H)\le-\log\det H+n ,
+\end{equation}
+since the sum of the positive logarithms of the eigenvalues
+is at most their sum. For the infimum assertion, take the
+entire matched sublist and choose movements attaining at least
+the expected determinant on this sublist. Use \eqref{log},
+\eqref{positive}, and interlacing.
+
+For the expectation assertion, start with the same matching.
+We may suppose $L$ sufficiently large in terms of $a,d$. Use an
+additional cubic grid of side $L^{3/2}$. On the matched sublist
+discard points of $X$ closer than $A\sqrt L$ to its faces, with
+$A$ a sufficiently large constant. By averaging the grid
+translation, the additional discard count can be made at most
+$4dA N/L$. Each cube contains $O_d(L^{3d})$ sites by separation.
+After the movements, write $H$ for the remaining principal matrix,
+and $H_0$ for the direct sum of its diagonal blocks on the cubes.
+
+There are at most $(r+3)^{2d}$ moved points within distance $r$
+of any point, by disjoint unit balls about the original sites.
+Between distinct blocks distances are at least $2A\sqrt L-4$.
+Consequently
+\[
+  \|H-H_0\|_{\mathrm{op}}\le
+   \sum_{j\ge\lfloor 2A\sqrt L-4\rfloor}
+               (j+4)^{2d}e^{-\pi a j^2/2}\le e^{-2L}
+\]
+by the maximum absolute row sum bound, increasing $A$ if needed.
+The ordered eigenvalues change by at most this norm. Hence
+$B_L(H)\le B_L(H_0)+N e^{-L}$. Applying \eqref{positive}
+and the first inequality of \eqref{log} blockwise gives
+$\E B_L(H_0)\le C N\log(4L/\eta)$. Restoring all discarded
+sites proves the claim.
+\end{proof}
+
+\section{The finite lower bound}
+
+\begin{proof}[Completion of Theorem~\ref{finite}]
+There is nothing to show if $\rho\le\lambda$.
+Take two-separated arrays in radius-$R$ balls about zero
+with $R\to\infty$ and
+$N\sim\rho\,(\pi^d/d!)R^{2d}$. These are available by
+periodic approximation. Fix $\gamma>0$.
+Project the coherent vectors onto the monomials of total degree
+at most $M=\lceil(1+\gamma)\pi a(R+2)^2\rceil$.
+The resulting Gram matrix has rank at most
+\[
+     \binom{M+d}{d}
+     =\big((1+\gamma)^d\lambda/\rho+o(1)\big)N.
+\]
+The remaining Gram matrix is positive semidefinite with trace
+at most $N\exp(-c_\gamma R^2)$ for large $R$, uniformly in the
+movements. Indeed each discarded squared norm is the probability
+that a Poisson variable of mean at most $\pi a(R+2)^2$
+exceeds $M$, by the multinomial theorem. The bound follows
+from the exponential moment at $\log(1+\gamma)$.
+This trace tends to zero, so at fixed $L$ the fraction counted by
+$n_L$ has liminf at least $1-(1+\gamma)^d\lambda/\rho$.
+Let $\gamma$ decrease to zero.
+\end{proof}
+\section{An infinite matrix and the cost per cell}
+
+\begin{proof}[Proof of Theorem~\ref{infinite}]
+Write $P$ for the orthogonal projection in $\HH$ onto
+$\overline{\operatorname{ran} S}$. Let $S=U|S|$ be the polar
+decomposition, with $U=0$ on $\ker S$, so
+\[
+       UU^*=P,\qquad U^*U=I-K.
+\]
+Write $u_i=U e_i$, with $e_i$ the coordinate vectors.
+If $Q$ is a period cell, label the sites by $(i,\ell)$
+with $1\le i\le m$ and $\ell$ in the period lattice.
+The basic identity is
+\begin{equation}\label{balance}
+    m-\sum_{i=1}^m \E K_{(i,0),(i,0)}
+      = \lambda\int_Q \E\ip{k_z}{P k_z}\,dz .
+\end{equation}
+Indeed, by \eqref{coherent} the left hand side equals
+$\sum_i\lambda\int_{\C^d}\E|\ip{u_{(i,0)}}{k_z}|^2\,dz$.
+Split the integral over the cells $Q-\ell$ and translate to $Q$.
+Under simultaneous translation of the list and the test point,
+the absolute inner products are unchanged. This follows directly
+from \eqref{coherent}, which gives a unitary on the coherent space
+and a unit phase at each point, and uniqueness of the polar
+decomposition. The coherent vectors span densely by
+\eqref{coherent}. In distribution a lattice translation simply
+reindexes the list. Thus the sum becomes the same integral on $Q$
+summed over all $(i,\ell)$, proving \eqref{balance} by $UU^*=P$.
+Nonnegative terms justify the exchanges. The operators are
+measurable, for instance by
+$U=\lim_{\epsilon\downarrow0}S(G+\epsilon I)^{-1/2}$ strongly,
+using polynomial approximation on a common spectral interval at
+each positive $\epsilon$.
+
+The bound $P\preceq I$ proves the assertion without movements.
+With the independent movements, the event $P=I$ has probability
+zero or one by ergodicity of the independent cell data. To see
+this, approximate an invariant event by events on finitely many
+cells, and use independence from their sufficiently distant
+translates. This forces the probability to equal its square.
+
+For each $i$, condition on all the other sites. Whenever their
+closed span is proper, take a nonzero vector orthogonal to it.
+Its inner product with $k_z$, after removing the nonzero Gaussian
+factor, is a nonzero entire function of $z$. Its zeros form a
+Lebesgue null set, by slicing and the one-variable result. Thus
+almost surely $k_{y_i}$ does not belong to that span in this
+case. The event tested here is measurable by approximation
+with finite spans, and the argument holds simultaneously for
+all the countably many sites. In particular if $P\ne I$, almost
+surely $S$ is injective, since a nonzero square-summable dependence
+would place some vector in the closed span of the others.
+
+If $P\ne I$ almost surely, then $K=0$ and $m<\lambda v$ by
+\eqref{balance}. Strictness holds since for a proper span the
+deficit $1-\ip{k_z}{P k_z}$ is positive almost everywhere by the
+same analyticity argument. If $P=I$ almost surely, then
+$m\ge\lambda v$ and \eqref{balance} gives \eqref{rank}.
+At equality all diagonal entries of $K$ vanish almost surely,
+so $K=0$. Above equality the event $K\ne0$ has positive probability
+and hence probability one by ergodicity.
+\end{proof}
+\section{An objective at one site}
+
+For any finite or periodic input with bounded movements, put
+$z_{ij}=y_j-y_i$. For a nonnegative integer $k$ define
+\begin{equation}\label{objective}
+  D_{i,k}(Y)=\inf_{\deg p\le k}
+    \sum_j
+     \left|\mathbf 1_{j=i}-
+      e^{-\pi a|z_{ij}|^2/2}\,p(z_{ij})\right|^2
+\end{equation}
+using holomorphic polynomials of total degree at most $k$.
+All the sums converge. One can equivalently minimize just the sum
+over $j\ne i$ subject to $p(0)=1$. If that minimum is $b$, the
+quantity in \eqref{objective} is $b/(1+b)$ by optimizing the
+overall multiplier. In particular $0\le D_{i,k}\le1$.
+
+\begin{lemma}\label{one}
+For the infinite list, $D_{i,k}\downarrow K_{ii}$.
+\end{lemma}
+\begin{proof}
+Center coordinates at $y_i$, which leaves $K_{ii}$ unchanged by
+diagonal unitary conjugation. In these coordinates the vectors of
+values subtracted from $e_i$ in \eqref{objective} are the conjugates
+of $S^* f$ for vectors $f$ supported in degrees at most $k$.
+The squared distance to their limiting closed span is
+$\dist(e_i,\overline{\operatorname{ran} S^*})^2=K_{ii}$, since
+complex conjugation fixes $e_i$ and $S^*$ is bounded.
+\end{proof}
+
+Define $d_k$ as the supremum of $N^{-1}\sum_i \E D_{i,k}(X+V)$
+over all nonempty finite two-separated lists, and $d_k^{\rm per}$
+as the supremum on periodic sets using the mean over a period
+cell as in Theorem~\ref{infinite}. The movements are independent
+uniform as in Theorem~\ref{finite}. Write $q_k=\log(4k/\eta)$.
+\begin{theorem}\label{hierarchy}
+For $k\ge2$,
+\begin{equation}\label{rate}
+    \beta\ \le\ d_k^{\rm per}=d_k\
+     \le\ \beta+C(a,d)\left(\frac{q_k}{k}\right)^{1/3}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The first inequality follows from Lemma~\ref{one},
+Theorem~\ref{infinite} and periodic approximation of $\rho$.
+For $d_k\le d_k^{\rm per}$, repeat any finite list with
+sufficiently large periods. Extra sites only increase the fitting
+error at the original sites. Conversely, the minimum in \eqref{objective} increases to the
+infinite minimum as we exhaust the list at fixed $i,k$.
+Indeed the kernels of the polynomial evaluation maps stabilize
+on an exhaustion by finite sets, by finite dimension. On a
+complement to the stable kernel the minimizing coefficients
+are bounded by their values on a fixed sufficiently large finite
+set, so a subsequence argument proves the assertion. Take large
+boxes of period cells. For any fixed neighborhood of cells, the
+proportion of sites whose neighborhood is fully included tends
+to one. Using translation invariance in law and then increasing the
+neighborhood gives $d_k^{\rm per}\le d_k$.
+
+It remains to prove the uniform finite upper bound. Let
+$L\ge2$ be a parameter with $L\le c_1 k$ for a sufficiently
+small fixed $c_1>0$. Divide the original points by a grid of
+side $c_2\sqrt k$, with $c_2>0$ small depending only on $a,d$.
+The interior of a block consists of its points at distance at
+least $A\sqrt L$ from the faces. For fixed large $A$ as in
+the finite upper proof we can take the grid translation so the
+total number outside these interiors is at most
+$C\sqrt{L/k}\,N$. We keep \emph{all} sites as targets.
+
+Fix a block with index set $B$ and interior indices $I$.
+On $\C^I$ let $F$ be the eigenspace sum of $G_{II}$ for
+eigenvalues greater than $e^{-L}$. Use the space
+\[
+      H=G_{BI}F\subset\C^B.
+\]
+It has dimension $|I|-n_L(G_{II})$, since restricting the outputs
+to $I$ gives norm greater than $e^{-L}$ on unit inputs in $F$.
+For $i\in B$ take the orthogonal projection $h_i$ of $e_i$ onto
+$H$, extended by zero outside $B$. Thus
+\[
+     h_i|_B=G_{BI} u,\qquad \|u\|\le e^L.
+\]
+Extend this output to the full list by using $G_{\cdot I}u$.
+The norm of the change from $h_i$ is at most $e^{-L}$, since
+the matrix from $I$ to the exterior of $B$ has norm at most
+$e^{-2L}$ by the Gaussian estimate on both row and column sums.
+Here distances between the original sites need only exceed
+$A\sqrt L$, so we enlarge $A$ as necessary.
+
+Translate the list by $-y_i$ and conjugate by the corresponding
+phases, choosing phase one at $i$. This fixes $e_i$, preserves
+all errors and norms, and replaces the Gram entries by those of
+the centered list. The resulting output is $S^* f$ for a linear
+combination $f$ of the centered coherent vectors indexed by $I$
+with coefficient norm at most $e^L$. Every one of those centers
+has squared norm at most $(\sqrt{2d}\,c_2\sqrt{k}+4)^2$.
+Take $c_2$ small enough that for large $k$ this bound times
+$\pi a$ is at most $k/4$. The Poisson estimate from Section 3
+bounds the norm beyond degree $k$ of each of those vectors by
+$e^{-c_3 k}$ for an absolute $c_3>0$. Since $\|S^*\|\le C$
+uniformly by the Gaussian row bound, projecting $f$ to degree
+at most $k$ changes the output by at most
+$C |I|^{1/2} e^{L-c_3 k}\le e^{-L}$, taking $c_1$ small and using
+$|I|=O(k^d)$. These arguments also apply to $I$ empty by taking
+zero output. Conjugating the output as in Lemma~\ref{one} gives
+a test polynomial, so
+\[
+    D_{i,k}\le \big(\|e_i-h_i\|+2e^{-L}\big)^2
+            \le \|e_i-h_i\|^2+8e^{-L}.
+\]
+Summing over $i\in B$ gives at most
+$|B|-|I|+n_L(G_{II})+8|B|e^{-L}$. In particular no second
+charge for the boundary targets is needed. Apply Theorem~\ref{finite}
+to each nonempty interior. Summing and taking expectations gives
+\[
+   \frac1N\sum_i \E D_{i,k}\le
+    \beta+C\left(\sqrt{L/k}+\log(4L/\eta)/L+e^{-L}\right).
+\]
+Choose $L=k^{1/3} q_k^{2/3}$ when $k$ is large and $q_k/k$
+sufficiently small. In all remaining cases use $D_{i,k}\le1$
+and enlarge the constant.
+\end{proof}
+\section{An exact obstruction at a single center}
+
+\begin{prop}\label{witness}
+If a periodic packing has number density $\delta>\lambda$,
+then for some choice of origin at a site there are complex
+coefficients $(c_x)$ on the translated packing satisfying
+\[
+  c_0=1,\quad |c_x|\le1,\quad
+  \sum_x |c_x|^2\le\frac{\delta}{\delta-\lambda},\qquad
+  \sum_x c_x\,e^{-\pi a|x|^2/2}\,p(x)=0
+\]
+for every holomorphic polynomial $p$. No movements are needed.
+\end{prop}
+\begin{proof}
+Use the unmoved version of \eqref{balance} and take a site at
+which the diagonal of $K$ is maximal, using periodicity. Recenter
+the list at this site. Put $c=K e_0/K_{00}$. Since $K$ is a
+projection, the estimates follow from $K_{00}\ge 1-\lambda/\delta$
+and $|K_{x0}|^2\le K_{xx} K_{00}$. The equations are precisely the
+monomial coordinates of $Sc=0$.
+\end{proof}
+
+All these equations persist at smaller scale $b<a$ after replacing
+$c_x$ by $c_x e^{-\pi(a-b)|x|^2/2}$. One isolated dependence does not by itself imply an excess
+in the ambient density. For instance, a set in a proper complex
+subspace can have excess density within that subspace alone.
+\begin{thebibliography}{9}\raggedright
+\bibitem{bs} A. Borichev and M. Sodin, \emph{The Bargmann--Fock
+excess for the randomly perturbed lattice}, \arx{2612.20299}.
+\bibitem{disp} \emph{Packing density from independent Gaussian
+displacements}, 30 December 2026. \texttt{fock/displacements.pdf}.
+\bibitem{bounded} \emph{Determinants of perturbed coherent vectors},
+30 December 2026. \texttt{fock/fock.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,27 +1,48 @@
-"""Fractions in the uniform binary depth bound. Python 3 standard library."""
+"""Fractions in the affine basis test. Python 3 standard library."""
+
 from fractions import Fraction as F
 from math import comb
 
-def cost(t,n):
-    r=2**(n-1)
-    return sum(comb(16-t,j-t)*r**t*(r-1)**(j-t) * F(1,2**j)*(F(1,2**j)-F(1,32))
-               for j in range(t,5))/2**(8*n)
 
-def compare(n):
-    v=[cost(t,n) for t in range(5)]
-    assert all(v[i]>v[i+1] for i in range(4))
-    a=v[0]+17*v[1]+270*v[2]
-    b=2*(2*v[1]+286*v[2])
-    c=F(5,128)
-    print("depth",n)
-    print("weights",*(str(x) for x in v))
-    for label,err,q in [('even',a,F(53,1000)),('odd',b,F(3,50))]:
-        print(label,"error",err,"test at",q,"slack",q*(q-c)-err)
-        assert err<q*(q-c)
+def cost(t, n, d):
+    r = 2 ** (n - 1)
+    return F(r ** (16 - d), 2 ** (8 * n)) * sum(
+        comb(d - t, j - t) * r**t * (r - 1) ** (j - t) * F(1, 2**j) * (F(1, 2**j) - F(1, 32))
+        for j in range(t, 5)
+    )
 
-if __name__=="__main__":
-    compare(3)
-    for j in range(5):
-        assert F(7,3)**j<256
-    for n in range(4,17):
-        assert all(cost(t,n)<cost(t,n-1)for t in range(5))
+
+def compare(d, n, odd):
+    v = [cost(t, n, d) for t in range(5)]
+    assert all(v[i] > v[i + 1] for i in range(4))
+    a = 2 ** (16 - d)
+    b = a * (d + 1)
+    total = (1 + odd) * (a * v[0] + b * v[1] + (288 - a - b) * v[2])
+    if odd and d == 16:
+        total = 2 * (2 * v[1] + 286 * v[2])
+    c = F(5, 128)
+    q = F(53, 1000) if d == 16 and not odd else F(3, 50)
+    print(
+        "rank",
+        d,
+        "depth",
+        n,
+        ["even", "odd"][odd],
+        "error",
+        total,
+        "test",
+        q,
+        "slack",
+        q * (q - c) - total,
+    )
+    assert total < q * (q - c)
+    # A shift n -> n+1 multiplies each nonconstant numerator factor r-1
+    # by 2+1/(r-1), decreasing in n. The other factors grow by two.
+    assert 2 ** (16 - d) * (2 + F(1, 2 ** (n - 1) - 1)) ** 4 < 256
+    assert all(cost(t, n + 1, d) < cost(t, n, d) for t in range(5))
+
+
+if __name__ == "__main__":
+    for d, starts in [(16, (3, 3)), (15, (4, 4)), (14, (5, 6)), (13, (9, 10))]:
+        for odd, n in enumerate(starts):
+            compare(d, n, odd)

@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=22mm,bottom=21mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Near contacts force chords in one open interval},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACTS AND CHORDS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1pt}
+\linespread{.977}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\begin{document}
+\begin{center}
+ {\Large\bfseries\color{ink} Near contacts force chords in one open interval}\\[7pt]
+ {\small\color{leaf} Sphere packing in dimension sixteen}
+\end{center}
+\begin{abstract}
+A degree-eight polynomial bounds near contacts using a count of
+pairs at squared distances between $9.6$ and $12.25$. For a
+positive Fourier pair passing several scalar kissing bounds and
+wave comparisons, the number of such pairs is less than a
+quarter of that required by the contact count. This gives
+a short geometric separation of the data.
+\end{abstract}
+
+\section{An inequality for any finite packing}
+
+Let $X\subset\R^{16}$ be finite, nonempty, with minimum distance
+at least two. Write $d_{ab}=|a-b|^2$. At each $x\in X$ put
+\[
+  n_e(x)=\#\{a\in X:4\le d_{ax}\le4+e\},\qquad
+  m(x)=\#\{b\in X:9.6<d_{bx}<12.25\}.
+\]
+Write $\av{\cdot}$ for the average over $X$.
+
+\begin{theorem}\label{main}
+For each row of the table,
+\begin{equation}\label{basic}
+  \av{n_e}\big(\av{n_e}-D\big)+\operatorname{Var}(n_e)
+       \le K\av{m} .
+\end{equation}
+One may restrict $n_e$ to arbitrary subsets of the indicated
+neighbours separately at each centre.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$e$ & $D$ & $K$ & $\alpha$ & $\beta$\\
+\midrule
+$0$&5152&28&.2925&.115\\
+$.01$&5580&29&.28&.125\\
+$.025$&6370&30&.28&.11\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+In particular if the open interval is empty, the contact count at
+every centre is at most 5151, by the local proof below. If the
+average contact count is at least 6997, the average number of
+neighbours in that interval must exceed 461000.
+
+\begin{proof}
+Fix a row. Write $a=1-12.25/(8+2e)$, $b=-1/5$ and
+$c=1-2/(4+e)$. Consider
+\[
+       F(t)=(t+1)(t-a)(t-b)(t-c)(t-\alpha)^2(t-\beta)^2 .
+\]
+Expand in $Z_j=C_j^7/C_j^7(1)$ as $F=\sum_{j=0}^8 f_j Z_j$.
+For every row,
+\begin{equation}\label{coeff}
+     f_j>0,\quad F(1)<Df_0,\qquad
+     kF(t)\le Kf_0\quad
+     \left(\max(a,-1/k-e/2)\le t\le b,\ 1\le k\le5\right)
+\end{equation}
+with $k$ integral. We give the short arithmetic check below.
+
+Fix a centre $x$. Distinct counted neighbours $p,q$ have
+direction inner product $t\le c$. Indeed, if the two squared
+radii are $r,s\in[4,4+e]$, then $(r+s-4)/(2\sqrt{rs})$
+is increasing in each. Using positivity of the spherical
+harmonic kernels gives
+\[
+ f_0 n_e(x)^2\le n_e(x)F(1)
+      +\sum_{p\ne q}F(t_{xpq}),
+\]
+where the sum uses ordered pairs of counted neighbours.
+A positive summand requires $a<t_{xpq}<b$, giving
+\[
+  9.6<8(1-t_{xpq})\le d_{pq}
+          \le(8+2e)(1-t_{xpq})<12.25 .
+\]
+Fix such an ordered pair $p,q$ and let $k$ count the centres
+giving a positive summand. All lie within squared radius
+$4+e-d_{pq}/4$ of the midpoint. For $k>0$, summing the
+squared distances to this midpoint gives at least $2(k-1)$,
+by the centroid identity and separation. Consequently
+\[
+       k\le\frac{8}{d_{pq}-8-4e}\le\frac{8}{1.6-4e}<6,\qquad
+       t_{xpq}\ge 1-d_{pq}/8\ge-1/k-e/2 .
+\]
+By \eqref{coeff} the total positive charge at this pair is
+at most $Kf_0$. Sum over $x$ and divide by $f_0\#X$ to get
+\eqref{basic}. In the absence of the indicated chords the
+fixed-centre argument gives $n_e(x)<D$ directly.
+\end{proof}
+A stronger form for finite sets keeps the distance $d=d_{pq}$.
+Use $F(1)/f_0$ in place of $D$ and replace the constant charge
+$K$ inside the open interval by
+\[
+  \min\left(K,\left\lfloor\frac{8}{d-8-4e}\right\rfloor
+      \max_{1-d/8\le t\le 1-d/(8+2e)}\frac{F(t)_+}{f_0}\right).
+\]
+Indeed the range of $t$ follows by varying both radii as in the
+proof. The charge tends to zero at both endpoints.
+
+\subsection{Arithmetic of the degree-eight test}
+
+To check \eqref{coeff}, start with $Z_0$ and multiply by the eight
+linear factors using
+\[
+ tZ_j=\frac{j+14}{2j+14}Z_{j+1}+\frac{j}{2j+14}Z_{j-1},
+\]
+omitting the last term at zero. For each of the five intervals
+in \eqref{coeff} split into 32 equal parts. On a part $[u,v]$
+replace each factor $t-h$ by $(u-h)(1-z)+(v-h)z$. Divide the
+coefficient of $(1-z)^{8-i}z^i$ by $\binom8i$ and use the largest
+result as an upper bound. These rational operations are in
+\code{angles.py}. In the order of the table, $F(1)/f_0$ is below
+$5151.894,5579.556,6369.698$ and the largest of the five bounds
+for $kF/f_0$ is below $27.39,28.41,29.74$.
+
+\subsection{Limits, including atoms at the endpoints}
+
+The mean inequality without the variance holds also for vague
+limits of offset measures averaged per centre. This includes
+periodic packings by taking large patches. Here is a detail
+needed when the limit puts mass at a cutoff. Each strict numerical
+bound in \eqref{coeff} from the calculation persists for all
+sufficiently small increases of $e$ with $a,c$ recomputed and
+$\alpha,\beta,D,K$ unchanged, by continuity and compactness.
+This includes the case of a one-point interval for $k=5$.
+
+For a fixed such increase to $e'$, the right side can use a
+continuous charge for each ordered pair. On $9.6\le d\le12.25$
+take the smaller of $K$ and
+\[
+ \frac5{f_0}\max_{4\le r,s\le4+e'}
+        F\left((r+s-d)/(2\sqrt{rs})\right)_+ ,
+\]
+using the new polynomial and interpreting the positive part
+on its value. This maximum vanishes at both endpoints by the
+distance inequalities. Extend by zero. On the left one may use
+any continuous weight from zero to one that equals one through
+$4+e$ and falls to zero by $4+e'$ on the nonzero distances.
+Indeed the raw inequality $\av{n_{e'}}^2-D\av{n_{e'}}\le$
+the mean charge remains true after decreasing the count since
+the right side is nonnegative. Now take the vague limit and
+let $e'$ decrease to $e$ on the left. On the right each limit
+integral is at most $K$ times the mass of the open interval.
+
+\section{The positive pair}
+
+Use the pair from \cite{background}. It has number density
+$.094878$, passes several weighted kissing tests and cannot
+be excluded by the wave comparisons of that paper. We show
+how little geometry is needed to rule it out.
+
+\begin{cor}
+The pair violates all three inequalities of Theorem~\ref{main},
+even after dropping the variance.
+\end{cor}
+
+\begin{proof}
+Write $\Gamma$ for the physical measure. The numerical enclosures
+in \code{data.py} give
+\[
+   117317<\Gamma\{9.6<|x|^2<12.25\}<117318 .
+\]
+The last column gives lower bounds from Theorem~\ref{main} using $N_e=\Gamma\{4\le|x|^2\le4+e\}$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$e$ & $N_e$ between & $N_e(N_e-D)/K$ exceeds\\
+\midrule
+$0$ & $6997.85,\ 6997.86$ & 461321\\
+$.01$ & $7037.77,\ 7037.78$ & 353776\\
+$.025$ & $7038.56,\ 7038.57$ & 156858\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column uses the full enclosures before rounding.
+The open interval has no discrete mass. The atom at $12.25$
+makes the endpoint convention important.
+To verify the continuous contributions use $r=|x|^2/4$ and
+the polynomial in \cite[Section 2]{background} with 384 terms.
+Through $r=4.05$ the uniform error in density is below
+$4\cdot10^{-11}$ from the series tail and the $L^2$ error
+of the signed correction. Integrate with radial volume
+$8\cdot 2^{16}(\pi^8/8!)r^7\dd r$. This proves the bounds.
+\end{proof}
+\subsection{Comparison with the existing three-point argument}
+
+Independently of the degree-eight test, the local comparison
+used in \cite{taper} already rules out these data. Here is a
+quantitative way to see the contribution of the continuous part.
+Use $C_0,D_0,V,H,T$ from Sections 2 and 3 of that draft, writing
+$D_0$ for its diagonal function $D$ \emph{before} including the
+weighted kissing bounds, and $H$ for the original function in
+\code{tapered/claim.json}. For the averaged offset measure of
+any finite packing,
+\[
+ C_0+\int_{1\le r<T}D_0(r)\dd\Gamma
+        -\int_{T\le r\le4.05}H(r)\dd\Gamma\ \ge\ 0 .
+\]
+Indeed the total triangle charge with all three edges short is
+nonpositive. The remaining terms have a unique long edge and
+their sum there is at most $-2H$ up to $4.05$ and at most zero
+beyond. The factor two counts both orientations.
+
+For the pair $C_0$ is about $157508.4625$.
+The two integrals with their displayed signs contribute as follows,
+with errors below $.002$ per entry.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Part & Short & Long\\
+\midrule
+Discrete & $-159814.319$ & $2965.286$\\
+Continuous & $-832.783$ & $20.407$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The constant and atoms leave more than 659, but the complete
+expression is below $-152$. In \code{data.py} split the diagonal
+at the cutoff of the projection correction. Use the same polynomial
+density as above. Approximate the exponential in $H$ by 220
+Taylor terms around the midpoint of the long interval. In the
+exponential argument the half width is below ten, so the error
+before the polynomial factor is at most $10^{220}/220!$.
+Absolute polynomial bounds use sums of absolute coefficients
+after scaling subintervals to $[-1,1]$. This check of a specific
+comparison is separate from the proof of Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{background} \emph{A spectral background and angular tests
+in dimension sixteen}. Research draft, \code{../background.pdf}.
+\bibitem{taper} Unrestricted bound using three weighted kissing
+inequalities. Research draft, \code{tapered/tapered.pdf}.
+\end{thebibliography}
+\end{document}

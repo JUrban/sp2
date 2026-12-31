@@ -1,6 +1,8 @@
 # A wave inequality and a perturbation that preserves 80 moments
 
 **[Proof draft](profilewave.pdf)** · [Source](profilewave.tex) · [Earlier spectrum with fewer atoms](../thick/limits/README.md) · [Numerical density problem](../../tapered/README.md)
+**[Follow-up on changing the locations](broad/README.md)**. A wider wave rules out every redistribution with the same 80 moments on the same 716 nodes. A quadrature with 42 new nodes matches 84 moments and passes both tests.
+
 
 **What it rules out.** The approximate dual of the current numerical density calculation suggests [716 positive intensities](lens/model.txt) at low frequencies, with number density $r=0.09487804109699087$. Take these decimal inputs exactly. No packing can have these intensities, even allowing arbitrary intensities above the cutoff and even in limits of growing windows or mixtures. The test only uses squared frequencies through 32.42. Its affine value is positive by more than 673000, in the units of equation (4.4). The proof uses all the listed masses. The earlier separation test needed idealized gaps to give a useful numerical margin.
 

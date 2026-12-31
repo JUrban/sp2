@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 13:35 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 14:03 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** After the [strict gap at ranks twelve through sixteen](repeated/odd/layers/README.md), try applying the root and unit count on affine slices. Can witnesses with low root cost coexist with large rejected groups? Look for consequences on the entire grid. The [full cap test](repeated/cap/README.md) left numerical room even on a contact sphere with a restricted set of inner products.
+**First decision.** The [integer case with one odd residue](repeated/odd/integer/README.md) now holds at every binary rank and determinant. The [complementary bands](repeated/README.md) are the next target. Can the price of an incompatible residue still be bounded on arbitrary finite abelian label groups? Look first at the odd-order case, where the second product still restricts the lift directions but label differences may have no binary projection. Compare the Fourier matrix on a selected set of labels before and after splitting it into compatible and incompatible parts.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

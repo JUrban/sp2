@@ -4,8 +4,8 @@ from math import comb
 
 from check import (
     P,
-    Z,
     Q,
+    Z,
     arb,
     ball,
     ctx,

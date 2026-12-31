@@ -118,9 +118,9 @@ def finite(A, B):
     T = list(factors(P))
     H = arb_mat([[D[i, j] for j in range(N)] for i in range(N)])
     K = H.transpose() * arb_mat([[H[i, j] * T[i] for j in range(N)] for i in range(N)]) * (a * b)
-    I = arb_mat([[int(i == j) for j in range(N)] for i in range(N)])
-    Jp = (I + K).inv()
-    Jm = (I - K).inv()
+    identity = arb_mat([[int(i == j) for j in range(N)] for i in range(N)])
+    Jp = (identity + K).inv()
+    Jm = (identity - K).inv()
     for J in Jp, Jm:
         assert all(abs(t) < 10**20 for t in J.entries())
         print("max inverse entry, rounded %.6g" % float(max(t.abs_upper() for t in J.entries())))

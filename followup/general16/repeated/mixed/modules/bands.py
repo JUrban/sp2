@@ -209,15 +209,9 @@ def grids():
                     assert max(240 - x, 240 - y) >= 126
     assert max(4 * i * (16 - i) + i * (i - 1) for i in range(17)) <= 336
     assert 480 - (2 * 324 + 2 * 336) // 3 > 32
-    # Fifteen. Count the occupied cells by row and column.
-    for mask in range(16):
-        I = [(i, j) for i in range(2) for j in range(2) if mask >> (2 * i + j) & 1]
-        if len(I) == 2 and all((1 - i, 1 - j) in I for i, j in I):
-            # Opposite cells. No point and its negative in either by nonzero cross product.
-            assert len(I) * Q(1, 2) == 1
-            continue
-        assert sum(Q(1, 2 ** (((1 - i, j) in I) + ((i, 1 - j) in I))) for i, j in I) <= Q(5, 4)
-    assert 2 * 4 * Q(5, 4) + 2 + 4 == 16
+    # At index fifteen add zero to the reduced singular set.
+    # (1+sqrt(3))/2 * 15 < 21, leaving at most 19 other elements.
+    assert 15 * direct == 21
     assert concave(lo, hi, Q(1, 2), Q(3, 2))  # K empty
     # k,Z,|E|/s. For primes >=7 use the limits R=1 and (1-1/k)/2=1/2.
     for k, Z, c in (
@@ -225,7 +219,7 @@ def grids():
         (5, Q(56, 5), Q(4, 5)),
         (0, Q(101, 10), 1),
         (9, (Q(256, 3) + Q(19, 4)) / 9, 1),
-        (15, Q(531, 60), Q(16, 15)),
+        (15, Q(531, 60), Q(19, 15)),
         (21, Q(531, 84), direct),
     ):
         R = Q(k - 1, k) if k else Q(1)

@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 17:56 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 18:10 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** For half-integral squared distances the selected classes must span dimension at least three. In [the two-test proof](repeated/half/faces/faces.pdf) the hardest step is pricing rotating sites when no large aligned part remains. Use all four-site phase restrictions on the rotations together and re-evaluate the residual mass by dimension before enumerating further cases. Check for an argument uniform in the number of characters. Keep the 20:23 UTC first-day checkpoint and the unrestricted bound in view.
+**First decision.** For half-integral squared distances the selected classes must span dimension at least three. Combine [the coset capacity argument](repeated/half/rotations/twelve.pdf) with simultaneous count of the rotating characters in [the plan](repeated/half/rotations/plan.md). Check the aligned case in all dimensions first. Keep the 20:23 UTC first-day checkpoint and the unrestricted bound in view.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

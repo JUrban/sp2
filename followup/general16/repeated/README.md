@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[Polar rank twelve](half/rotations/README.md)** · [Four-page proof](half/rotations/twelve.pdf). For half-integral squared distances obeying one alternating band condition, each parity constraint costs at least a factor $2/3$ in the mass bound on an even lattice coset. Seven arithmetic steps suffice. The remaining polar ranks are six, eight and ten.
+
 **[Polar rank four and the four-site criterion](half/faces/README.md)** · [Ten-page draft](half/faces/faces.pdf). For half-integral squared distances in either alternating band family the $3199/3200$ gap now covers polar ranks two and four. At any positive rank above this density threshold, four sites at mutual integral squared distances must have three differences independent in the quotient by the singular radical. Remaining ranks are $6,8,10,12$.
 
 **[A strict gap in all of binary polar rank two](half/pairs/pairs.pdf)** · [Guide](half/pairs/README.md). With the band condition and half-integral squared distances, upper density is below $3199/3200$ times Barnes–Wall at rank two. Higher ranks now require an integer triangle among three different classes defined by fractional distances. The proof uses a phase estimate on opposite pairs and signed root counts in a smaller lattice. [Correction](anchor/README.md) to the large-subset argument preserves its statement.

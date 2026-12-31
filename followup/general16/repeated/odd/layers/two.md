@@ -4,7 +4,7 @@ Use the notation of [the outside count](outside.pdf). Work on the actual binary 
 
 ## Eight
 
-A weight over 11 forces the accepted mass above $(8/9)(3/2)^6$ by the large-group table with the sharper charge of $3/4$ at the first vertex. Check the exact cutoff, which needs to exceed $10.125+.9375$. The argument in Section 4 of the occupancy paper gives a six-space of accepted labels, with precisely six outside witnesses of individual weight at most $1/64$. The preimage of the six-space is even of determinant eight. It has a root by the elementary Blichfeldt inequality.
+A weight over 11.1 forces the accepted mass above $(8/9)(3/2)^6$ by the large-group table with the sharper charge of $3/4$ at the first vertex. Check the exact cutoff, which needs to exceed $10.125+.9375$. The argument in Section 4 of the occupancy paper gives a six-space of accepted labels, with precisely six outside witnesses of individual weight at most $1/64$. The preimage of the six-space is even of determinant eight. It has a root by the elementary Blichfeldt inequality.
 
 The occupancy upper sets in the lifts of a label of word $\beta$ are affine subspaces of relative size $2^{-|\beta|}$ for the next binary digit, cut out by the incident witness differences. Include such upper sets also on empty lifts. Translation by a root cannot map an occupied site to an occupied site. If its projected word difference is $a\ne0$, pair words $\beta,\beta+a$ on the support of $a$. They have disjoint supports so the two systems of witnesses remain independent on overlapping lifts. Thus the loss over each such pair is at least $2^{-|a|}$, summing to $1/2$. For $a=0$ the zero word alone loses at least $1/2$. The new bound $(3/2)^6-1/2+6/64$ is enough.
 

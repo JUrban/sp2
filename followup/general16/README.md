@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[All quarter squared distances under either alternating band rule](repeated/fourth/all/README.md)**. The sharp upper bound in dimension sixteen now holds for all squared distances $d\in\frac14\mathbb Z$ with one weak sign of $\sin(\pi d/2)$. No grid or periodicity hypothesis remains. A single odd quarter costs at least $1/1600$ of Barnes–Wall density. Section 2 gives a [product estimate for every dyadic order](repeated/fourth/all/count.md).
+
 **[Quarter squared distances on two fine grids](repeated/fourth/third/README.md)**. The sharp bound holds under either common sine sign on every two-separated subset of $U/\sqrt8$ for even unimodular $U$. An odd quarter gives less than $1599/1600$ of Barnes–Wall density. The [stronger one-point comparison](repeated/anchor/phase/coupled/README.md) counts both $E_8$ factors jointly.
 
 **[A four-fifths criterion on every quarter grid](repeated/anchor/phase/quarter/README.md)** · [Seven-page proof](repeated/anchor/phase/quarter/anchor80.pdf) · [Single-point estimates](repeated/anchor/phase/README.md). For squared distances in $\frac14\mathbb Z$ assume an even subset of number density at least $1/20$, with each remaining site seeing that subset through one sine sign. All sites then lie on half an even lattice. Under the same sign on every pair the sharp packing bound follows.

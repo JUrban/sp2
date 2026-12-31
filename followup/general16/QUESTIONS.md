@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 22:29 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 22:49 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Extend the [sharp quarter-grid bound](repeated/fourth/third/README.md) under a common sine sign from the two unimodular grids to arbitrary quarter distances. Try passing to maximal even lattices at each step. The three selection costs should be much smaller when the determinant has an odd factor, and the final even lattice has strong root and glue tests. Assess determinant eight separately. Then return to variable denominators and the sign hypothesis itself.
+**First decision.** The [quarter theorem](repeated/fourth/all/README.md) removes the prescribed grid. Seek a mechanism at unbounded powers of two, starting with the new character product and the critical issue of the cost per binary selection. Check whether the odd factor can be removed uniformly. The alternating sign condition itself remains open for general density, including whether there is an analogous mechanism when integer squared distances of both odd residues occur.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

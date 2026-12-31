@@ -78,7 +78,8 @@ def test():
             "lower",
             low.str(11),
         )
-        assert low > 2170000 and total < 4000
+        assert low > 2170000 and total < [2581, 3826][i]
+        assert main > [2471500, 2592600][i] and outside.sqrt() < [132, 305][i]
     # Robust version
     d = Q(".00073")
     scale = Q(".99")

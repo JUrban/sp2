@@ -37,7 +37,7 @@ def all_radial():
             outer = max(bound(P, R(2), R(4), 128), R(5040) ** 2 / (4 * R.pi() ** 2 * ball(s)) ** 7)
             tot += ball(u) * (low + 16 * outer + R("1e-44"))
         print("degree", j, "atoms", tot.str(10))
-        assert tot < R(".99")
+        assert tot < R((".980", ".732", ".595", ".559", ".461")[j])
     N = comb(20, 15) - comb(18, 15)
     assert 16 * M / N < Q(".9")
 
@@ -99,7 +99,7 @@ def whole():
         x = discrete(A, rho / d, high)
         worst = max(worst, 2 * (x + cost) / low**2)
     print("fraction", worst.str(10))
-    assert worst < 1
+    assert worst < R(".725")
 
 
 if __name__ == "__main__":

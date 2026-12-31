@@ -96,6 +96,53 @@ def measure(Y, e=15):
     print("Unordered squared distances", sorted((k // 4, c) for k, c in count.items()))
 
 
+def further():
+    # The other three norm-four types. Store the sites doubled.
+    def test(name, z, X, kind):
+        def belongs(x):
+            return sum(x) % 4 == 0 and len({t % 2 for t in x}) == 1
+
+        assert len(X) == len(set(X)) == 280
+        assert sum(t * t for t in z) == 16
+        for a in X:
+            assert sum(t * t for t in a) == 16
+            assert sum((t - u) ** 2 for t, u in zip(z, a)) == 16
+            assert tuple(t - u for t, u in zip(z, a)) in X
+        for a in X + [z]:
+            assert belongs(a) if kind == 1 else belongs(a[:8]) and belongs(a[8:])
+        m = min(sum((u - v) ** 2 for u, v in zip(a, b)) for a, b in choose(X, 2))
+        assert m == 16
+        print(name, len(X), "checked")
+
+    W = []
+    for i, j, k in choose(range(1, 16), 3):
+        if i ^ j ^ k:
+            continue
+        for s in product((-2, 2), repeat=3):
+            W.append(vector((0, 2), *zip((i, j, k), s)))
+    test("D16 coordinate", (4,) + (0,) * 15, W, 1)
+    W = []
+    for i, j, k, l in choose(range(16), 4):
+        if i ^ j ^ k ^ l:
+            continue
+        a = vector(*[(h, 2) for h in (i, j, k, l)])
+        W.extend((a, tuple(1 - t for t in a)))
+    test("D16 half", (1,) * 16, W, 1)
+    W = []
+    for j in range(7):
+        planes = [(7, j)] + [((j + i) % 7, (j - i) % 7) for i in range(1, 4)]
+        for a, b in product(planes, repeat=2):
+            x = vector(*[(i, 2) for i in a], *[(8 + i, 2) for i in b])
+            W.extend((x, tuple(1 - t for t in x)))
+    for k, i, t in product(range(2), range(1, 8), (-1, 1)):
+        a = tuple(int(j // 8 == k) for j in range(16))
+        r = tuple(t * (-1) ** ((j & i).bit_count()) for j in range(8))
+        for y in (r + (0,) * 8, (0,) * 8 + r):
+            W.append(tuple(x + z for x, z in zip(a, y)))
+    test("E8 roots", (1,) * 16, W, 2)
+
+
 if __name__ == "__main__":
     check296()
     check280()
+    further()

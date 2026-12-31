@@ -35,3 +35,24 @@ $$
 For $F\ge14.9$ the cut fails for all $1/8\le p\le3/8$.
 
 Next check $g=1,2$ using the common quarter turns on each root, charged according to the mass of all exterior classes detected by it.
+## One independent restriction on the even part
+
+At 17:45 UTC. Write $Z$ for aligned exterior mass with $2y\in L$, $D$ for the rest. A common simplification even at $g=2$ is that aligned sites at fractional squared norm cannot occur. All sites of $A$ lose opposites on each root detected by $2y$, so $A(1+p/2)\le16$. At $p=112/512$ double the proportion by using just the active $E_8$ factor, or in $D_{16}^+$ use unit steps of the two halves separately with two or fourteen mismatched coordinates to get $A\le8/(1+2/16)+8/(1+14/16)$. In each case $A\ge13.1625$ suffices for contradiction.
+
+At $g=1$ the even part meets exactly two outer classes $a,b$. The only possible aligned function vanishes there and $Z\le1/2$. Every rotating site has the same nonzero character $\gamma=4y\bmod2L$ with detected fraction $p$ of the 512 weighted roots. For each fractional side with actual witnesses, writing $v$ for its mass in $A$, $v$ times the witnesses' mass is at most $1/4$. The vacancy bound (including aligned steps at base charge) and the pair test give
+$$
+   (1-p)(A-v)+5pv/4\le8,\qquad
+   (p/2)\max(A/3+v/6,A-2/D)\le B_2=D+.005+Z/2+3R/8.
+$$
+The second bound uses the random extension to $W$. Opposites of steps from $X$ still lie in $B$. In a dependent triple containing a step from $Z$, at most two steps need half charge even without extending to those sites.
+
+* If $p=0$, both halves of $A$ have mass at most eight, so $D\le.098$, $F>15.3125$, $R\le1.5625$ and $A>13.83$. For any witness, $2y$ is in the half-integer part of $D_{16}^*\setminus L$ by its even norm. All 240 roots with odd product against $2y$ force unpaired steps from every site of the fractional side. Half charge on these steps is valid by parity on the root lattice. Even counting just the base $1/2$ on all of $R,Z$ gives $240(A-8)/1024\le D+.005+(R+Z)/2$, impossible.
+* If $p=1/4$, every such $v\ge(.75A-8)/.4375\ge4.27$ so $D\le.118$. Again $R\le1.5625$, $A>13.81$, $v>5.38$, $D<.094$. On the active $E_8$ one may assume $\gamma$ represented by $2e_1$, using reflections in half-integer roots (supply proof). The active component of $2y$ has even norm, hence is half-integer in $e_1+E_8$. Thus of 112 undetected roots there 56 force unpaired steps on the fractional side. Counting into that side within the active factor gives $8\ge5(A-v)/9+(1/2+56/768)v$, i.e. $A\le14.4-v/32$, forcing $R>1$ and $Z>0$. No inner rejection can have $p=0$ or $1/4$, so each detects at least 112 roots on the other factor. Thus
+$$
+   R+3(D+.005+Z/2)\ge (A/3+v/6)/4+56v/512+112(A-w)/512,
+$$
+where $w$ is the universal mass. This forces $w>10$, hence $h=3$ by the cap $(3/4)^2 2^{8-h}$ and $R>1$. Apply the kernel cut to an aligned witness.
+* If $p=3/8$, the pair term by concavity on $[.294,1.02]$ gives $D<.294$, so $A>13.388$, $v\ge4A-51.2>2.34$. The witnesses fractional to the larger class have mass at most $.067$, so $D<.18$. Thus $R\le1.5625$ and $v>3.7$, so $D<.135$. Now $p(A/6+v/12)>B_2$.
+* If $p\ge7/16$ the pair term gives $D<.25$. As $A>13.43$ there are no $1/4$ inner characters and the exceptional character argument above applies with $R\le1.8125,Z\le.5,D\le.25$. Thus a universal label exists by the first vacancy budget $B_3=R+3(D+.005+Z/2)$. Then $R\le1.5625$, $A>13.68$ excludes $3/8$ by the cost $(3/8)(10A-128)>B_3$. The $B_2$ bound forces $p=7/16$, $R>1.25$, $.16<D<.23$ and $Z>0$ (use the run bound up to .219 or .22 and the concave pair term afterwards). The overlap of detected roots of $\gamma$ with any rejected character is at least $3/16$ in units of 512, by the root table on their sum. Since runs stay inside a single accepted label, every nonuniversal label has excess unpaired cost on this overlap. Thus $B_2\ge pA/6+(A-w)/16$. This forces $w>12$ and again $h=3$ gives a contradiction via $Z$.
+
+Check the rational estimates afresh before publication. For $g=2$, $Z=0$. Group rotating sites by three possible characters. Each root detected by two of them receives the pair test with the sum of those two masses. Use the root table to bound the possible overlaps.

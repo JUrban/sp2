@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 15:25 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 15:43 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Under the complementary bands we have [all common odd denominators of half the squared distances](repeated/oddall/README.md) and now [all odd denominators of squared distances with a transitivity condition](repeated/mixed/README.md). Try to remove transitivity. On a split odd plane each exterior group sees a single layer of the large integral part at integer squared distance. What happens when we apply the binary dimension bound to all the other layers simultaneously? Can one point still exclude near equality when its phase can vanish on some occupied sites?
+**First decision.** Under the bands we can now [control every other point from a sufficiently large integer subset](repeated/anchor/README.md). Force that subset by the [split-plane test](repeated/mixed/planes.md). Try extending the binary affine dimension argument to arbitrary systems of odd labels.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

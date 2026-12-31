@@ -2,6 +2,10 @@
 
 from fractions import Fraction as Q
 import math
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from moments import B, T, A, cap
 from estimates import root, root_up, expneg, small_exp
 
@@ -117,6 +121,11 @@ def incoming():
     assert u < Q(".047") and v < Q(".0025")
     assert (root_up(Q(".047")) + root_up(Q(".0025"))) ** 2 < Q(".072")
     print("upper after the norm triangle < 0.072, below 0.077")
+    assert Q(16 * 13, 4320) < Q(".049")
+    assert v * 49 / 14 < Q(".0086")
+    assert (root_up(Q(".047")) + root_up(Q(".0086"))) ** 2 < Q(".096")
+    assert Q(".34") - Q("1.32") ** 2 / (4 * (5 - T * T)) > Q(".115")
+    print("infinite invariant measure upper < 0.096, below 0.115")
 
 
 if __name__ == "__main__":

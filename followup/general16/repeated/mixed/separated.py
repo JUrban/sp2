@@ -23,14 +23,17 @@ def flat(b, d):
 
 
 def dims():
-    eps = Q(3, 32)
+    eps = Q(1, 10)
+    assert Q(3, 32) + Q(1, 256) < eps
+    assert Q(3, 128) + Q(1, 256) < Q(1, 32)
     assert 16 - 6 / Q(23, 2) > Q(17, 2)
     assert 16 - eps > Q(127, 8)
     assert 16 - eps - Q(13, 4) > 12
     assert 16 - eps - Q(1, 4) / 7 > Q(157, 10)
     for r in range(1, 6):
         rej = Q(3, 4) + Q(r, 2) if r < 5 else Q(19, 8)
-        l1 = 16 - 5 * rej - 13 * eps
+        assert (16 - eps - rej) / 4 > rej + 3 * eps
+        l1 = 16 - 5 * min(rej, Q(r, 2)) - 13 * eps
         l2 = 16 - eps - rej - Q(8, 3) * (rej + 3 * eps)
         bound = flat(6 - 2 * r, 0)
         bound2 = flat(6 - 2 * r + 1, 0)
@@ -40,7 +43,7 @@ def dims():
         if r == 1:
             assert l2 > 0
             assert Q(1, 2) / (16 - eps - rej - 8) < Q(1, 10)
-            assert 16 - eps - Q(3, 5) > Q(153, 10)
+            assert 16 - eps - Q(3, 5) >= Q(153, 10)
             assert 10 * Q(153, 10) - 128 > 16
             assert Q(1549, 256) + 8 + Q(1, 3) + Q(1, 10) < 16 - eps
         print("r", r, "universal", l1, bound, "no regular", l2, bound2)

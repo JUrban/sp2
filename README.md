@@ -1,5 +1,7 @@
 # Congruent ball packings
 
+**[A sharp bound allowing thirds](followup/general16/repeated/three/ternary.pdf)** · [Companion proof](followup/general16/repeated/three/thirds.pdf) · [Guide and checks](followup/general16/repeated/three/README.md). In dimension sixteen take squared distances $s$ with $3s/2$ integral and always in $0,3,4,5$ modulo six, or always in $0,3,1,2$. A single fractional squared distance forces a density gap of at least $1/4096$ relative to Barnes–Wall.
+
 **[The sharp bound with integral squared distances and a single odd residue](followup/general16/repeated/odd/integer/integer.pdf)** · [Proof guide and checks](followup/general16/repeated/odd/integer/README.md). In dimension sixteen, allow all integer squared distances provided the odd ones are congruent to each other modulo four. No assumption on binary rank, determinant or periodicity. The bound includes a quantitative cost for each site involved in an odd pair.
 
 **[December 30 report on dimension sixteen](followup/general16/DAY2.pdf)** · [Results and reproduction](followup/general16/DAY2.md) · [What density forces on neighbors and triangles](followup/general16/response/README.md)

@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[A sharp bound allowing thirds](three/ternary.pdf)** · [Companion proof](three/thirds.pdf) · [Guide and checks](three/README.md). In dimension sixteen take squared distances $s$ with $3s/2$ integral and always in $0,3,4,5$ modulo six, or always in $0,3,1,2$. A single fractional squared distance forces a density gap of at least $1/4096$ relative to Barnes–Wall.
+
 **[The sharp bound with integral squared distances and a single odd residue](odd/integer/integer.pdf)** · [Proof guide and checks](odd/integer/README.md). In dimension sixteen, allow all integer squared distances provided the odd ones are congruent to each other modulo four. No assumption on binary rank, determinant or periodicity. The bound includes a quantitative cost for each site involved in an odd pair.
 
 **[Sharp in all binary ranks on two grids](odd/layers/slice/README.md)** · [Five pages](odd/layers/slice/grids.pdf) · [Four-page slice estimate](odd/layers/slice/slice.pdf). On either even unimodular lattice scaled down by $\sqrt2$, the sharp bound holds when all odd squared separations have a single residue modulo four. This includes all ranks on those grids. This forms the grid case in the proof for all determinants.

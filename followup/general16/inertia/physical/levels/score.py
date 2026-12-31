@@ -121,6 +121,22 @@ def evaluate(u, vertex):
         net.str(12),
     )
     assert net > 192700
+    # Lower the tangent from 5601 to 4700 and compare two exterior averages.
+    tangent = mass2 = R(0)
+    rho = ball(check.RHO)
+    for x, m in bb:
+        if abs(x * mid - q) <= wide:
+            s = ball(x * mid)
+            t = ((s / ball(q)).sqrt() - 1) / ball(delta)
+            w = (-3 * (s - ball(q))).exp()
+            tangent += w * (base(t) - R("1e-10")) * ball(m) / rho
+            mass2 += w**2 * ball(m) / rho
+    measure = (net + rr * cap) / rho - 2 * (T - 4700) * tangent
+    print("two exterior scores", measure.str(11), mass2.str(11))
+    assert measure > 48100000 and mass2 > 7380
+    for b in (ball(".08") / rr, R(1)):
+        excess = b * (48100000 + (1 - b) * 6707 * 7380) - 18300 / rr - cap + T**2 - 4700**2
+        assert excess > 23000
 
 
 if __name__ == "__main__":

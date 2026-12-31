@@ -9,12 +9,12 @@ sys.path.insert(0, str(pair_root))
 import check, counts
 
 
-def different(A, B, u):
-    ds = [Q(int(x), 10**50) for x in (here / "move.txt").read_text().split()]
+def different(A, B, u, path=here / "move.txt", freq=Q(".0001")):
+    ds = [Q(int(x), 10**50) for x in path.read_text().split()]
     assert len(ds) == 13 and ds[0] == Q("2e-11")
     assert sum(map(abs, ds)) < Q(".00109")
     assert all(abs(d) < Q("2.29e-7") * w for (x, w), d in zip(B, ds[1:]))
-    C = [(Q(1, 95000), u * ds[0])]
+    C = [(freq * Q(2, 19), u * ds[0])]
     for i, (x, w) in enumerate(B):
         C.append((x, w + u * ds[i + 1] if i < 12 else w))
     assert all(w > 0 and 0 < x <= check.Z for x, w in C)
@@ -22,8 +22,8 @@ def different(A, B, u):
     return A, C
 
 
-def test(u):
-    A, B = different(*check.read(), u)
+def test(u, *args):
+    A, B = different(*check.read(), u, *args)
     U, V = check.finite(A, B)
     ctx.prec = 1024
     q = list(counts.coefficients(B, V))

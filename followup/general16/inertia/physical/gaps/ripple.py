@@ -31,6 +31,7 @@ def costs(coef):
     assert len(masses) == len(b) and all(0 < s < 6 and masses[s] > 0 for s in coef)
     band = [(s, m) for s, m in masses.items() if abs(s - q) <= wide]
     assert len(band) == 2 and sum(coef[s] for s, m in band) == 1
+    assert Q("696.76") < sum(m for s, m in band) < Q("696.77")
     cost = sum(c**2 / masses[s] for s, c in coef.items())
     print("squared dual norm", float(cost), "peak mass", float(sum(m for s, m in band)))
     assert cost < 1

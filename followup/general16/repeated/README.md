@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[All half-integral squared distances under a common band condition](half/cover/README.md)** · [Nine-page final step](half/cover/cover.pdf). Any two-separated packing in dimension sixteen with squared distances $d\in\frac12\mathbb Z$ and one weak sign of $\sin(\pi d/2)$ has upper uniform ball density at most $\pi^8/(16\cdot8!)$. If even one squared distance is nonintegral, the bound is strict below $3199/3200$ of Barnes–Wall. Two exact checks cover the remaining three ranks. General optimality is open.
+
 **[Polar rank twelve](half/rotations/README.md)** · [Four-page proof](half/rotations/twelve.pdf). For half-integral squared distances obeying one alternating band condition, each parity constraint costs at least a factor $2/3$ in the mass bound on an even lattice coset. Seven arithmetic steps suffice. The remaining polar ranks are six, eight and ten.
 
 **[Polar rank four and the four-site criterion](half/faces/README.md)** · [Ten-page draft](half/faces/faces.pdf). For half-integral squared distances in either alternating band family the $3199/3200$ gap now covers polar ranks two and four. At any positive rank above this density threshold, four sites at mutual integral squared distances must have three differences independent in the quotient by the singular radical. Remaining ranks are $6,8,10,12$.

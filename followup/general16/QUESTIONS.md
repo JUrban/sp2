@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 18:10 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 18:30 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** For half-integral squared distances the selected classes must span dimension at least three. Combine [the coset capacity argument](repeated/half/rotations/twelve.pdf) with simultaneous count of the rotating characters in [the plan](repeated/half/rotations/plan.md). Check the aligned case in all dimensions first. Keep the 20:23 UTC first-day checkpoint and the unrestricted bound in view.
+**First decision.** The [half-integral theorem](repeated/half/cover/README.md) completes the dyadic order-two step. The [odd denominator theorem](repeated/mixed/modules/README.md) handles the opposite end. Test a genuine unification for rational squared distances under the complementary bands, including the first mixed denominator six, before specializing individual primes. Look for an induction or a bound on the mass outside an even or half-integral subset. The unrestricted aim remains to charge forbidden-band costs against local or spectral losses.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

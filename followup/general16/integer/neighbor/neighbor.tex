@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Mixing both odd residues on a grid in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TWO-BLOCK GRID}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Mixing both odd residues on a grid\\[3pt]
+in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+
+\begin{abstract}
+We prove the sharp sphere packing bound on the dual of an even lattice of determinant four with roots $D_8^2$. Products on the grid can be half-integral. Squared distances are integers and we allow both odd residues modulo four. For each of certain pairs we offset two local overcounts by charges at fourteen other sites. A finite comparison involving words of length eight proves the local estimate. At equality every periodic packing has a common explicit lattice of periods.
+\end{abstract}
+
+\section{The grid and the bound}
+
+Write $D=D_8=\{x\in\Z^8:\sum x_i\in2\Z\}$. In describing cosets write $0=D$, $s=D+\ones/2$, $v=D+e_1$, $c=D+\ones/2+e_1$. Put
+\begin{align*}
+ K&=(0,0)\cup(s,s),\\
+ M=K^*&=K\cup(0,s)\cup(s,0)\cup(v,v)\cup(c,c)\cup(v,c)\cup(c,v).
+\end{align*}
+Indeed all the listed cosets pair integrally with $K$ and their union has covolume $1/2$. All squared lengths in $M$ are integers. The form $2x\cdot y\bmod 2$ has radical $K$ and rank two.
+
+\begin{theorem}\label{main}
+For every two-separated set $P\subset M$ the upper uniform number density is at most $1/16$. This is attained, including by nonlattices. If $P$ is periodic and attains equality then every vector of $2D\oplus2D$ is a period of $P$.
+\end{theorem}
+
+Thus the upper packing density for unit balls is $\pi^8/(16\cdot8!)$. For attainment put $E=0\cup s$ and let $J$ be the image of $E$ by applying $(a,b)\mapsto(a+b,a-b)$ to successive coordinate pairs. Then $J\subset D$, since the output sum is twice the sum of four integer or four half-integer entries. The map scales lengths by $\sqrt2$, so $J$ has minimum length two and index sixteen in $E$. Match the sixteen cosets in $E/J$ by any bijection. The union of the sixteen matched Cartesian products lies in $E^2\subset M$. Two points in different products differ by at least $\sqrt2$ in each block. This gives density $16/16^2$, and a matching fixing zero but not preserving addition gives a nonlattice.
+\newpage
+\section{Transfers}
+
+At a grid site use it as origin. The nonzero vectors of squared norm below four have the following forms, directly from the cosets. An axis means a signed coordinate unit vector. A word means eight signs scaled by $1/2$, of parity given by the number of minus signs.
+\begin{center}
+\begin{tabular}{ccl r}
+\toprule
+Squared norm&Type&Form&Count\\\midrule
+2&$A$&Even word on one block&256\\
+2&$B$&One axis on each block&256\\
+2&$C$&Two axes on distinct coordinates of one block&224\\
+3&Outer&Odd word on one block, axis on the other&4096\\\bottomrule
+\end{tabular}
+\end{center}
+Call the first three types roots. Let $m,n$ count occupied roots and outer vectors. Distinct occupied roots have nonpositive products. Let $a$ count unordered pairs of occupied types $A,B$, necessarily with product $-1/2$. Let $b$ count pairs of an occupied $C$ and an occupied outer vector whose word is on the block of this $C$ and matches exactly one of its two signs.
+
+\begin{lemma}\label{local}
+Every site satisfies
+\[
+             512\,1_P+16m+n-a+b/7\le512.
+\]
+At equality the presence of any occupied $C$ implies $m=32$.
+\end{lemma}
+
+We first deduce the consequences of \Lem{local}. For finite $P$,
+\[
+                     \sum a=2T,\qquad \sum b=14T
+\]
+where $T$ counts unordered pairs in $P$ which differ by an axis on one block and an element of $c$ with absolute entries $3/2,1/2,\ldots,1/2$ on the other. Indeed the large entry determines the $B$ position in $A-B$, and either orientation of the pair works. For an outer vector minus $C$, use the large coordinate and any one of the seven others for $C$. Its signs are forced by the condition that adding $C$ back gives a word. The resulting word is odd, since $C$ belongs to $D$. The two endpoints are interchangeable. Conversely these are exactly the differences counted above. The same cancellation holds by averaging over a period.
+
+Sum over sites within $\sqrt3$ of a finite $P$. The contribution per center is $512+16\cdot736+4096=16384$. Thus $|P|$ is at most $1/32$ of the number of these sites. Apply to the part of an arbitrary packing in a large ball, using the lattice point count in the enlarged ball, uniform in the center. This proves the density bound.
+\newpage
+In a periodic equality case every site is tight. For any $p\in P$ and any $C$ vector $u$, the site $p+u$ has $32$ occupied roots. These form an orthoplex, so $p+2u\in P$. As the $C$ vectors generate $D\oplus D$, this gives the periods. Here and below we use the elementary orthoplex bound. For $r$ unit vectors with nonpositive mutual products in dimension $k$, the squared Frobenius norm of the Gram matrix is at most $2r$, by summing $t^2\le-t$ off diagonal and using nonnegativity of the sum of all entries. The trace inequality gives $r\le 2k$. Equality forces all off-diagonal entries to be $0,-1$ and the vectors to sum to zero, giving antipodal pairs along an orthogonal basis.
+
+\section{Counting the words}\label{words}
+
+Consider a vacancy. On one block let $h,d$ count the $A,C$ roots respectively and let $l$ count the signed axes unused by these $C$ roots. Write $k=(d,h,l)$ and let $j$ denote the analogous data on the other block, with $l'$ free signed axes. Let $x$ count all $B$ roots. Then
+\begin{equation}\label{range}
+ d+h\le16,\qquad x\le2l,\qquad hx\le16 .
+\end{equation}
+The first bound is the orthoplex bound. A $B$ entry must use a free signed axis. At most two use each, with opposite partners if there are two. For $h>0$ the $A$ words must all have the opposite sign at every used position, so at least $x/2$ positions are fixed. The sum of the $h$ unscaled sign vectors has squared length at most $8h$ by nonpositive products and at least $h^2x/2$.
+
+Let $N$ be seven times the number of occupied outer points with word on this block plus the contribution to $b$ from these points. We will compare $N$ with
+\[
+             F(k,x)=7(256-16d-16h-8x+hx).
+\]
+It suffices for the two values of $N$ to sum to at most the sum of their two budgets $F$, since $a$ is $x$ times the total number of $A$ roots.
+
+For a word $w$, set $U(w)=0$ if both signs of some $C$ on this block match. Otherwise take $U(w)$ to be seven plus the number of $C$ with exactly one match. A match of both signs is forbidden for an occupied outer word or an $A$ root. An $A$ word excludes all eight neighboring odd words by separation. The exclusions are disjoint since distinct $A$ words have Hamming distance at least four. Each odd word can occur at most twice, as a second occurrence requires the opposite signed axis on the other block.
+\newpage
+Consequently, for the configuration $S$ of the $C$ roots on this block,
+\begin{equation}\label{cap}
+ N\le W(S,h)=2\left(\sum_{w\ {\rm odd}}U(w)-\sum_{r=1}^h c_r\right),
+\end{equation}
+where $c_r$ are the costs $\sum_{w\sim z}U(w)$ of all even words $z$ with $U(z)>0$, in increasing order. Here $\sim$ means Hamming distance one. We need only consider $h$ up to the number of such costs. The estimate uses the $h$ cheapest exclusions, ignoring compatibility among their even words.
+
+A second bound comes from the signed axes on the other block.
+\begin{equation}\label{axis}
+ N\le (2l'-x)\cdot
+ \begin{cases}
+ 56 & d=0,\\
+ 42+4d & d>0.
+ \end{cases}
+\end{equation}
+Indeed, for each such axis the chosen words have minimum Hamming distance four. With $r=0,1,2,3$ bits fixed, there are at most $16,8,4,2$ words respectively. For zero use the orthoplex bound. Otherwise use the sum argument for \eqref{range} on the fixed positions, giving at most $\lfloor 8/r\rfloor$. A $C$ on the axis block rules out any axis it uses. A $B$ using that signed axis prescribes a word sign opposite its entry on the word block, since otherwise the product is $3/2$. Two $B$ there rule out the axis. These observations prove \eqref{axis} for $d=0$.
+
+For $d>0$, with no prescription a single $C$ on the word block leaves at most three patterns on two bits, giving twelve words. Each of the $d$ roots contributes an extra unit to at most eight words by its two one-match patterns. The total weight is at most $84+8d$. With one prescription, take a $C$. If it meets the prescribed bit, that sign is forced to match the $C$ because the $B$ entry was opposite. The second bit must mismatch, leaving at most four words. Otherwise there are at most three patterns of three prescribed bits, giving six words. Each $C$ contributes extra weight on at most four words, using at most two patterns of three bits when disjoint. Thus the bound falls to $42+4d$, proving \eqref{axis}.
+
+\section{A block with no within-block integer roots}
+
+We include the extra word inequality from the reciprocal-grid argument \cite{words}, to make the comparison self-contained. If $d=0$ then
+\begin{equation}\label{clean}
+                              N\le F(k,x).
+\end{equation}
+For $x=0$ use \eqref{cap}, and for $h=0$ use \eqref{axis}. Hence suppose $h,x>0$.
+\newpage
+If all $B$ use one coordinate on this block, then they use one sign here and $x\le2$. Of the odd words with that sign, $64-h$ remain after the $A$ exclusions, since each $A$ loses exactly one neighbor of that sign. For $x=1$ the opposite block has just seven unsigned axes available to repeat these words, each supporting at most eight such repeats by the fixed bit. We therefore lose at least $64-h-56=8-h$ places beyond the $16h$ places removed by $A$. For $x=2$ neither sign of the affected axis may be used for these words, leaving at most $14\cdot8$ occurrences and losing at least $16-2h$. This gives \eqref{clean}.
+
+Otherwise the $A$ words agree in two or more positions. We claim at most $16-h$ odd words can occur on any given signed axis. First suppose all pairwise distances among the $A$ words are four. There are at most four words by the two fixed bits. They extend to sixteen even words of minimum distance four. Indeed make one word all plus and consider the at most three negative sets of size four with pairwise intersection two. We can label the eight positions by $\F_2^3$ making each set a level set of an affine form. For up to two sets this follows from the equal pattern counts. For three sets, if the triple intersection is one all eight patterns occur once. If it is zero or two then four patterns of the same parity occur twice each, so use two bits and their sum up to a constant. Take all sixteen affine functions. Their one-bit neighborhoods partition the odd words, and each can supply at most one word on the signed axis. The $h$ neighborhoods of the original words supply none.
+
+If two $A$ words are at distance six then no third is possible, since they are opposite on the six positions outside the two fixed ones. Any fifteen odd words of minimum distance four extend to sixteen. To see this, normalize them to unit vectors and remove all antipodal pairs, say $8-r$ pairs. The remaining $2r-1$ vectors have rank at most $r$ and products $0,-1/2$ off diagonal. The squared Frobenius norm of the Gram matrix is at most $3(2r-1)/2$ by summing $t^2=-t/2$ there. Thus $r\ge2(2r-1)/3$, giving $r\le2$. At $r=2$ equality forces three sign vectors to sum to zero, impossible. At $r=1$ add the missing antipode. The neighborhoods of sixteen odd words partition the even ones. The added word would have to be adjacent to both forbidden even words, impossible at distance six. This proves the claim.
+
+On a signed axis with one $B$ the bound of eight loses at least $8-h$ places from $16-h$. With two $B$ the loss is $16-h\ge 2(8-h)$. Summing gives \eqref{clean}.
+\newpage
+\section{Finite comparison and equality}
+
+\begin{proof}[Proof of \Lem{local}]
+An occupied site needs no verification. At a vacancy use the bounds above. To enumerate $S$ in \eqref{cap}, put an edge on the two coordinates of each root, with the corresponding signs on its ends. Distinct supports through a vertex have opposite signs there, so the simple support graph has degrees at most two. At a vertex of degree two all copies on a given support use the same sign there. Components on three or more coordinates are cycles or paths with either end edge optionally doubled, since only a leaf allows the two sign choices. On two coordinates choose a nonempty subset of the four signed edges. Up to independent sign changes and permutations there are five choices, distinguishing adjacent from opposite pairs. A path can be oriented so each edge has signs $+,-$ in sequence, with the optional doublings obtained by flipping the sign at the leaf. The same signs around a cycle suffice. To allow only even sign changes, when all coordinates occur also take the image under one fixed sign flip. Otherwise an unused coordinate absorbs any parity adjustment.
+
+The integer computation in \code{transfer.py} takes all multisets of these components on at most eight coordinates. It gives 682 lists including the empty one and possible repeats. For each profile $k$ keep the largest nonnegative $W(S,h)$ among its lists. This gives 277 profiles. With $x=0$ every such maximum is at most $F(k,0)$. For $d>0$, equality requires $d+h=16$ and $l\le1$. Then this block gives zero words. The opposite block must also have sixteen roots to attain equality. Indeed if it has no $C$ and fewer $A$, equality in \eqref{cap} requires repeating some word, impossible with $l\le1$.
+
+For each unordered pair of profiles and each positive $x$ satisfying \eqref{range} on both, take for each side the least of the retained maximum and \eqref{axis}, also using \eqref{clean} when applicable. In all 99438 comparisons the sum is at most $F(k,x)+F(j,x)$. In the 189 numerical ties, if any $C$ is present, the two sums $d+h$ together with $x$ give at least 32. The orthoplex bound gives at most 32. This finishes the proof.
+\end{proof}
+
+\noindent\textbf{Reproduction.} Run \code{python3 transfer.py} and \code{python3 counts.py} with assertions enabled in \code{followup/general16/integer/neighbor}. The second program checks the pair multiplicities independently.
+
+\begin{thebibliography}{1}
+\bibitem{words} \emph{Counting a pair from more than one site on the reciprocal Barnes--Wall grid}, Section 3, 29 December 2026. Project draft in \code{general16/sparsegrid/transfer/words}.
+\end{thebibliography}
+\end{document}

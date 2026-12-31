@@ -34,7 +34,7 @@ def radial_tail():
     extra = ball(gamma * r) * moment(Q, L // 2)
     estimate = (tail + extra) * (4 * R.pi() * ball(q).sqrt() * ball(delta)) ** L / factorial(L)
     print("spatial moment", float(tail), "Taylor bound before sampling", float(estimate))
-    assert estimate < R("1e-13")
+    assert estimate < R("1.49e-15")
 
 
 def profile_series(n=224, bn=68):

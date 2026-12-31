@@ -209,14 +209,14 @@ For each, the first two integers give a positive rational rate $a$
 as their quotient. The last list gives exact rational coefficients
 $c_j$ in increasing order from $j=0$. Define
 \[
- U_j(y)=\sum_{i=0}^j {j\choose i}\frac{7!(-2y)^i}{(7+i)!}.
+ U_j(y)=\sum_{i=0}^j \binom ji\frac{7!(-2y)^i}{(7+i)!}.
 \]
 Our convention is
 \begin{align*}
  g(z)&=(a/\pi)^8 e^{-a|z|^2}\sum_j(-1)^j c_j U_j(a|z|^2),\\
  \widehat g(s)&=e^{-\pi^2s/a}\sum_j c_j U_j(\pi^2s/a).
 \end{align*}
-Indeed $\sum_j {j+7\choose7}U_j(y)t^j=(1-t)^{-8}
+Indeed $\sum_j \binom{j+7}7U_j(y)t^j=(1-t)^{-8}
 \exp(-2yt/(1-t))$. Multiplying by the Gaussian and taking its
 Fourier transform replaces $t$ by $-t$ at the reciprocal rate.
 
@@ -277,7 +277,7 @@ four kernels and $v=0$ or $w$, use
   W(g,v)=\int\sigma(\widehat g-v)^2\,dm+(1-2b)g_0^2+10^{-8}b.
 \]
 Use the following affine expressions for the squares and the mixed term
-in Lemma~\ref{upper}:
+in Lemma~\ref{upper}. They are
 \begin{align*}
  D^2 &= W(R,0),\qquad e_1^2=W(E,w),\qquad
  e_2^2=W(g_+,w)+W(g_-,w),\\
@@ -330,3 +330,502 @@ $\norm{\Pi}_2^2=rb\int_{\R^{16}}p^4\le 10^{10}b$.
 Finally $De_i\le Y_i$. In particular no frequency cutoff was
 applied directly to a clipped field.
 \end{proof}
+\section{Sampling at separated sites}\label{samples}
+
+We give the angular estimate needed for a lower bound. Let
+$Z_d(t)=C_d^7(t)/C_d^7(1)$ be the Gegenbauer polynomial normalized
+at one. Here subscripts denote zonal polynomials, unrelated to the
+spatial weight $Z$. With normalized surface measure on $\sph$ let
+$Y_d$ be the vector of a real orthonormal basis of the degree $d$
+harmonics divided by $\sqrt{N_d}$, where
+\[
+ N_d=\binom{d+15}{15}-\binom{d+13}{15}.
+\]
+The addition formula is $Y_d(u)\cdot Y_d(v)=Z_d(u\cdot v)$,
+so $\norm{Y_d(u)}=1$. For any coefficients supported on $s_k\in I$
+and $u_k=k/|k|$, write
+\[
+      H_d(v)=\sum_k v_k\chi_k Y_d(u_k).
+\]
+
+\begin{lemma}\label{sampling}
+For $d=0,\ldots,149$ there are computable positive integers
+$K_d$ such that
+\begin{equation}\label{embed}
+    \int\norm{H_d(v)}^2\,d\mu\le K_d\sum_k |v_k|^2 .
+\end{equation}
+One can take $K_0=14155$, $K_1=1408$, $K_2=383$ and
+$K_d\le277$ for $3\le d\le149$. For every $d$ one may use
+$K_0$ in \eqref{embed}.
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ \omega_i(s,y)=7!\sum_{n\ge0}
+       \frac{(-1)^n(\pi y\sqrt s)^{i+2n}}{n!(n+i+7)!}.
+\]
+With $d\theta$ normalized on the sphere and $\mathrm i^2=-1$,
+\begin{equation}\label{plane}
+ \int_{\sph} e^{2\pi\mathrm i y\sqrt{s}\,u\cdot\theta}
+         Y_i(\theta)\,d\theta
+     =\mathrm i^{\,i}\omega_i(s,y)Y_i(u).
+\end{equation}
+For instance the degree zero formula follows by integrating the
+even powers of $u\cdot\theta$. To get the others, apply a homogeneous
+harmonic differential operator $P(\partial_\xi)$ of degree $i$
+to the formula with $\xi=y\sqrt s\,u$. It sends $|\xi|^{2n}$
+to $2^i n(n-1)\cdots(n-i+1)|\xi|^{2n-2i}P(\xi)$, zero if $n<i$,
+by differentiating and discarding traces. This proves \eqref{plane}
+and gives $|\omega_i|\le1$ by the unit vector normalization.
+
+Choose an auxiliary degree $j$ and integrate $\norm{H_j(v)}^2$
+over the unit balls centred at the sites. The normalized integral is
+at most $\sum|v_k|^2$ by disjointness and Parseval. In each ball
+use the projections on degrees $0\le i\le14$ of the sphere of
+radius $y$. For
+\[
+        Z_i(t)Z_j(t)=\sum_d \pi_{ijd} Z_d(t)
+\]
+the coefficients are nonnegative. This follows also from positivity
+of the product kernel or by the exact recurrence in the check.
+Using \eqref{plane}, the energy of the degree $i$ projection about
+a site $x$ is
+\[
+      N_i\sum_d\pi_{ijd}
+          \norm{H_d\big((v_k\omega_i(s_k,y))_k\big)(x)}^2 .
+\]
+Indeed expanding the squared norm gives the product of the
+two zonal polynomials at $u_k\cdot u_l$. The factor $N_i$
+undoes our basis normalization for projection.
+
+Keep just one $d$. Write $dV_y=16\,\vol(B_1)y^{15}\,dy$,
+$0\le y\le1$, where $\vol(B_1)=\pi^8/8!$, and put
+\[
+ C_{jd}(s)=\sum_{i=0}^{14} N_i\pi_{ijd}
+     \int_0^1\omega_i(q,y)\omega_i(s,y)\,dV_y .
+\]
+Cauchy--Schwarz in $i,y$ against the reference factors
+$\omega_i(q,y)$ shows
+\[
+ r\int\norm{H_d\big((v_k C_{jd}(s_k))_k\big)}^2\,d\mu
+                 \le C_{jd}(q)\sum_k |v_k|^2.
+\]
+Here the factor $r$ comes from summing over sites with mass
+$1/V$. Replace $v_k$ by $v_k/C_{jd}(s_k)$ whenever $C_{jd}$
+has positive lower bound $l$. Thus $h/(rl^2)$ works if
+$h\ge C_{jd}(q)$. For all $d$, applying the scalar inequality
+to each coordinate of $H_d$ also gives $K_0$.
+
+\paragraph{Finite calculation.}
+In \tagf{sampling.py} use $0\le j\le d\le149$ and $d-j\le14$.
+Compute the product coefficients by the recurrence
+\begin{equation}\label{mul}
+    tZ_i=\frac{i+14}{2i+14}Z_{i+1}+\frac{i}{2i+14}Z_{i-1}
+\end{equation}
+with zero second term at $i=0$. Each product used is checked over
+the rationals for nonnegativity and sum one. For each $\omega_i$
+keep $0\le n<46$. Twice the absolute first omitted term at
+$\sqrt s=(1+\delta)\sqrt q$, $y=1$ bounds the tail by $\eps_i<10^{-40}$
+since ratios are below $1/2$. Thus the product error is at most
+$\eps_i(2+\eps_i)$.
+Integrate the polynomial parts exactly in $y$, substituting
+$\sqrt s=(1+\delta x)\sqrt q$. For each term use the constant
+and the sum of absolute nonconstant coefficients to bound the
+variation on $[-1,1]$, including the above error. This gives
+$h,l$ with $l>0$. Round each upper bound for $h/(rl^2)$
+upward to an integer and add one. Take the smallest of these
+integers over $j$ as $K_d$. The full rule including precision
+is given by \tagf{bounds()} in the accompanying check.
+\end{proof}
+\section{Reducing the signed kernel to angular matrices}\label{angular}
+
+Take $v_k=w(s_k)\bar a_k$ and write $v^{(i)}_k=x_{s_k}^i v_k$
+on $I$, zero elsewhere. Thus $\sum |v^{(i)}_k|^2=M_i$.
+Recall the quantity $T$ of Section~\ref{compare}. It equals
+\begin{equation}\label{gram}
+ \int d\mu(x)\int_{\R^{16}}H(z)|F(x+z)|^2\,dz
+    =\sum_{k,l} v_k\bar v_l a_{k-l}\widehat H(|k-l|^2).
+\end{equation}
+The shift of frequency radii from $\sqrt q$ will be small.
+For $x=x_{s_k}, y=x_{s_l}$ and $t=u_k\cdot u_l$, we have
+\[
+ 1-\frac{|k-l|^2}{2q}=t+\Delta,\qquad
+ \Delta=\delta(t-1)(x+y)+\delta^2\left(txy-\tfrac12(x^2+y^2)\right).
+\]
+We need an error estimate in the integrated form \eqref{gram}.
+Entrywise errors would be expensive for arbitrarily many frequencies.
+
+\subsection{Polynomial construction}
+
+Let $\Phi(t)=\widehat H(2q(1-t))$. Approximate it by a polynomial
+$P$ according to the following rules.
+\begin{itemize}
+\item In the $R$ part, write the transformed Gaussian as
+$e^{-\alpha}e^{\alpha t}$ with $\alpha=2q\pi^2/a$ for the physical
+rate $a$ of $R$. Keep the terms through degree 223 of the second
+exponential and multiply by the full polynomial factor.
+\item In the $Q$ part, use \eqref{plane} at degree zero.
+For $\widehat Q(2q(1-t))$ retain the terms through $n=67$
+and integrate each against $Q$ over the ball.
+Subtract this polynomial with multiplier $\gamma r$.
+\end{itemize}
+Expand $P(t+\Delta)$ in $Z_d(t)x^iy^j$, keeping $i+j<L=38$
+and $0\le d\le149$. Write $a^{(d)}_{ij}$ for the resulting
+coefficients, symmetric in $i,j$, setting them to zero for
+$i+j\ge L$. These coefficients specify our test, individually
+of either sign. Denote by $G_d(i,j)$ the real inner product
+in $L^2(\mu)$ of the two vector fields $H_d(v^{(i)})$ and
+$H_d(v^{(j)})$, taking the real part for complex vectors.
+
+\begin{lemma}\label{matrix}
+For every packing under consideration,
+\begin{equation}\label{small}
+ \left|T-\sum_{d=0}^{149}\sum_{0\le i,j<L}
+       a^{(d)}_{ij}G_d(i,j)\right|\le 10^{-6} M.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First truncate the exact kernel to radial degrees below $L$.
+Introduce a scalar $\lambda\in[0,1]$ in the left side of
+\eqref{gram} by replacing $F(x+z)$ with
+\[
+  \sum_k v_k\chi_k(x)
+   e^{2\pi\mathrm i\sqrt q(1+\lambda\delta x_{s_k}) u_k\cdot z}.
+\]
+Only the factor at $z$ changes. Consequently the coefficients in
+$\lambda$ correspond to total radial degrees in $x_{s_k},x_{s_l}$.
+For fixed $z$ the norm in $L^2(\mu)$ of the derivative of order
+$i$ of this field is bounded by
+$\sqrt{K_0 M}(2\pi\sqrt q\delta|z|)^i$
+by Lemma~\ref{sampling} with arbitrary scalar coefficients.
+Leibniz's rule on the square, Cauchy--Schwarz and Taylor's formula
+therefore bound the error by
+\begin{equation}\label{tail1}
+ K_0 M\frac{(4\pi\sqrt q\delta)^L}{L!}
+                \int_{\R^{16}} |H(z)|\,|z|^L\,dz
+        \le 10^{-13}K_0 M .
+\end{equation}
+All differentiated integrals converge by Gaussian decay or compact
+support. To verify the last number write $R(z)=(a/\pi)^8 e^{-u}h(u)$,
+$u=a|z|^2$, put $\beta=(L+8)/(2(\deg h+1+L))$, and apply
+Cauchy--Schwarz. The moment of $|R|$ is bounded by
+\[
+ \frac{1}{7!a^{L/2}}
+ \left(\frac{(7+L)!}{\beta^{8+L}}
+       \int_0^\infty h(u)^2 u^7 e^{-(2-\beta)u}\,du\right)^{1/2}.
+\]
+Add $\gamma r$ times the ordinary moment of $Q$. The interval
+computation in \tagf{origin.py} gives $1.49\cdot10^{-15}$
+as a strict upper bound for the multiplier of $K_0M$.
+
+Next bound the error of using $P$ in the retained radial degrees.
+For $D=1+4\delta+2\delta^2$ the sum of absolute power coefficients
+of $t+\Delta$ in $t,x,y$ is $D$. For any power series in $t$
+with coefficients $b_n$, the expansion after this substitution has
+absolute coefficient sum at most $\sum|b_n|D^n$. Conversion from
+$t^i$ to $Z_d$ costs no factor by \eqref{mul}.
+For the power series of $\Phi-P$ this weighted sum is less than
+$10^{-20}$. The check for $R$ multiplies the absolute polynomial
+evaluated at $\alpha(1+D)$ by
+$2e^{-\alpha}(\alpha D)^{224}/224!$. The check for $Q$ uses
+$2\gamma r\int Q$ times $7!(2q\pi^2(1+D))^{68}/(68!\,75!)$,
+since the support has radius one. Successive ratios of both tails
+are below $1/2$.
+
+Finally \tagf{origin.py} and \tagf{angular.py} expand the polynomial
+including degrees $d>149$. For this step use \eqref{mul}, the
+finite Taylor expansion in $\Delta$ through order $L-1$ and
+\[
+  Z_j'=\sum_{\substack{i<j\\ j-i\ \mathrm{odd}}}
+        \frac{2(i+7)C_i^7(1)}{C_j^7(1)}Z_i,\qquad
+          C_i^7(1)=\binom{i+13}{13}.
+\]
+The derivative identity follows by differentiating the Gegenbauer
+generating function $(1-2tu+u^2)^{-7}$ in $t$ and comparing
+coefficients. The check adds twice the absolute coefficient sum
+for $d>149$ over the triangle $i\ge j$, $i+j<L$, to $10^{-12}$
+and multiplies by $K_0$, giving less than $10^{-6}$.
+Every monomial $Z_d(t)x^iy^j$ contributes exactly $G_d(i,j)$
+in \eqref{gram} after taking real parts, and its modulus there is
+at most $K_0 M$ by Lemma~\ref{sampling}. This proves \eqref{small}.
+\end{proof}
+
+\subsection{The lower bound and the test}\label{lower}
+
+We explain how to reduce the matrices to one scalar integral and
+a linear penalty. Use fixed numbers
+\[
+     h_i=\sqrt{M_i(m_*)/M_0(m_*)}\qquad (0\le i<L).
+\]
+They are strictly positive. For each degree suppress the superscript
+$d$, write $u_i=a_{i0}$ for $i>0$ and let $\tau=\sum_{i>0}|u_i|h_i$.
+Set
+\[
+  \beta_d=u_0=
+   \begin{cases}
+    a_{00}&\text{if } a_{00}>\tau,\\
+    \tau+10^{-30}&\text{otherwise}.
+   \end{cases}
+\]
+The program tests the comparison by interval arithmetic.
+In degree zero the first branch applies. Remove $u u^\top/\beta_d$
+from the matrix. The only possible costs are now the following,
+where every index apart from zero ranges up to $L-1$.
+\begin{align*}
+ W_d={}& K_d(\beta_d-a_{00})M
+ +K_d\sum_{i>0}(-z_{ii})_+M_i\\
+ &+K_d\sum_{i>j>0}|z_{ij}|
+      \left(\frac{h_j}{h_i}M_i+\frac{h_i}{h_j}M_j\right),
+ \qquad z_{ij}=a_{ij}-u_i u_j/\beta_d .
+\end{align*}
+Indeed $G_d(i,i)\le K_d M_i$ and for the off-diagonal terms
+$|G_d(i,j)|\le K_d\sqrt{M_iM_j}$. The formula follows from
+the arithmetic-geometric mean inequality. The removed part gives
+a squared norm in $L^2(\mu)$, so we may discard it in every degree
+except zero.
+
+For $d=0$ set
+\[
+  S=\int_I w(s)\sum_{i=0}^{L-1}\frac{u_i}{\sqrt{\beta_0}}x_s^i
+                  \,dm(s),\qquad t_*=5427.
+\]
+This is the $\mu$-integral of the scalar field whose squared norm
+was removed, because $\int\chi_k\,d\mu=a_k$. Its squared norm
+is at least $2t_*S-t_*^2 b$ by subtracting $t_*$ before squaring.
+Lemma~\ref{matrix} now proves
+\begin{equation}\label{test}
+ \boxed{\quad\LL(b,m)=2t_*S-t_*^2 b-10^{-6}M-
+                   \sum_{d=0}^{149}W_d-\mathcal U\le0 .\quad}
+\end{equation}
+All coefficients are fixed independently of the packing being
+tested. In particular $h_i$ are never recalibrated when changing $m$.
+By construction this has the form \eqref{affine}, with all powers
+of $x_s$ multiplied by cutoffs away from $s=0$.
+\section{Verification of the four physical inequalities}\label{space}
+
+The bounds in \eqref{minor} must hold even at exceptional points
+of a packing. We give details of the verification on a continuum
+of distances. It uses no assumptions about intensity data.
+
+\begin{lemma}
+At any location the translates by the sites of either of the
+following radial functions have sum at most one.
+\[
+    \one_{d<1},\qquad (1-d^2/2)_+,\qquad d=|z|.
+\]
+For the second function the conclusion holds also for its radial
+average about a point at any fixed distance $\ell>0$.
+\end{lemma}
+
+\begin{proof}
+The first claim follows from disjointness. For the second, put
+the location at the origin and use the sites inside radius
+$\sqrt2$. If there are $n>0$ of them, then
+$n\sum|z_i|^2\ge\sum_{i<j}|z_i-z_j|^2\ge 2n(n-1)$.
+Averaging the second inequality for the translated sum over
+all displacements of length $\ell$ proves the final claim.
+\end{proof}
+
+For $d,\ell>0$ the averaged function is $d\ell\,h(t)$, where
+\[
+ t=\frac{d^2+\ell^2-2}{2d\ell},\qquad
+ h(t)=c\int_{-1}^1(u-t)_+(1-u^2)^{13/2}\,du,\quad
+ c=\frac{4^7(7!)^2}{14!\,\pi}>1.519 .
+\]
+This follows by integrating the first coordinate of the unit
+sphere. The function $h$ is nonnegative and decreasing.
+On a positive interval of $d$ the maximum of $t$ is at an
+endpoint, by differentiation. Use this maximum in $h$ and the
+left endpoint in the prefactor to get a lower bound. If the
+left endpoint is zero we may use zero. For $t<0$ use
+\[
+     h(t)\ge\max(-t,1.519/15-t/2)
+\]
+by integrating the linear function over either the full interval
+or the positive half. For $0\le t\le1$ use
+$\sqrt{1+u}\ge 1+.414u$ on $[0,1]$ by concavity. Writing
+$(2-v)^6(1+.414(1-v))=\sum_{j=0}^7 b_j v^j$ gives
+\[
+ h(t)\ge 1.519(1-t)^{17/2}
+      \sum_{j=0}^7\frac{b_j(1-t)^j}{(j+15/2)(j+17/2)} .
+\]
+Indeed use $v=1-u$ after applying the square root inequality.
+
+\paragraph{Certificate.}
+For each row of the next table \tagf{lens/weights.json} contains
+nonnegative coefficients of the comparison functions. Keys $-1,0$
+denote the indicator and the unshifted second function respectively,
+and $j>0$ denotes its average at $\ell=j/25$. Up to distance $T_0$
+the combination majorizes the function in the first column
+pointwise. The second column gives the allowed total cost including
+the tail. Here $(g_\pm)_0=\widehat{g_\pm}(0)$.
+\[
+\begin{array}{lcrrr}
+ \toprule
+ \text{Function}&\text{Allowance}& T_0&\text{Bin width}&
+                \text{Total cost below}\\
+ \midrule
+ R/r             &C+R_0&24&1/256&3471500000\\
+ |E|/r           &B-|E_0|&13&1/256&12855\\
+ g_+/r-p         &A+(g_+)_0&13&1/512&3.619\\
+ -g_-/r          &A-(g_-)_0&13&1/512&.658\\
+ \bottomrule
+\end{array}
+\]
+All costs are below the allowances. Summation over the packing
+therefore gives \eqref{minor}, after using $\sqrt\Pi=r\T p$.
+
+\paragraph{Details of \tagf{physical.py}.}
+First check $p$ on the closed interval of squared radii $[0,1]$
+before extension by zero. Its value at one is greater than 225,
+and its derivative with respect to squared radius is negative
+on each of 32 equal intervals, by bounding a translated and scaled
+polynomial by its constant plus the sum of absolute nonconstant
+coefficients on $[-1,1]$.
+
+Distance bins $[d_0,d_1)$ are half open. Write $g(z)=e^{-y}G(y)$
+for $y=a|z|^2$. Substitute $y=y_0+\Delta u$, $|u|\le1$, using
+the midpoint and half-width of $[ad_0^2,ad_1^2]$. Apply the same
+polynomial upper bound to $G$, reversing the sign for the last row
+and taking absolute values also on the constant for the second
+row. For the third row inside the ball first subtract from $G$
+the polynomial
+\[
+   r p(z)e^{y_0}\left(1+\Delta u+(\Delta u)^2/2+(\Delta u)^3/6\right).
+\]
+It is at most $rp(z)e^y$ by Taylor's theorem. For any positive
+upper bound multiply by $e^{\Delta-y_0}/r$ and compare with the
+lower bound on the gauge sum. For $d\ge T_0$ all monomials
+$y^i e^{-y}$ used are decreasing. With $n=\deg G$ the sum of
+absolute bounds over all sites in the tail is at most
+\[
+ \frac{2(T_0+2)^{16}}r e^{-aT_0^2}
+                      \sum_{i=0}^n |G_i|(aT_0^2)^i < 10^{-40}.
+\]
+Indeed count by integer annuli as in Section~\ref{gauss}.
+The ratio of successive bounds is at most
+$((T_0+3)/(T_0+2))^{16}(1+1/T_0)^{2n}e^{-a(2T_0+1)}<1/2$.
+\section{Limits and growing windows}\label{limits}
+
+The half space \eqref{test} contains every convex combination of
+periodic data and every limit of such combinations, using ordinary
+convergence in $b$ and vague convergence of locally finite measures
+on $[0,\infty)$. This follows from continuity and compact support
+of $K$.
+
+For a finite set $Y$ of separated sites inside a cube of side
+$T_0\ge1$ put
+\[
+ b_Y=\frac{|Y|}{rT_0^{16}},\qquad
+ m_Y=\text{image under }k\mapsto |k|^2
+   \text{ of }\ \frac{1}{r^2 T_0^{16}}
+       \left|\sum_{y\in Y}\chi_k(y)\right|^2 dk.
+\]
+Then $\LL(b_Y,m_Y)\le O(1/T_0)$ uniformly over all such sets.
+To see this put $\kappa=(K(|\cdot|^2))^\vee$, a Schwartz function.
+The integral in \eqref{affine} is
+$(r^2 T_0^{16})^{-1}\sum_{x,y\in Y}\kappa(x-y)$.
+Repeat the cube with side period $T_0+2$. This gives a packing.
+By Poisson summation the corresponding integral for its periodic
+data uses the larger denominator and sums over all translates of
+the second site as well. The absolute sum for each first site
+is bounded uniformly by disjoint balls and rapid decay.
+For a first site at distance $d$ from the boundary the sum over
+other copies is $O((1+d)^{-2})$ by the same argument. The number
+of sites in any unit layer of boundary distances is $O(T_0^{15})$,
+so the total difference after normalization is $O(1/T_0)$.
+Changing the denominators has the same order of cost. This proves
+the assertion. It gives the limiting claim of Theorem~\ref{main}
+for arbitrary packings and moving windows, even for averages of
+such data with minimum side tending to infinity.
+
+\section{The numerical model and how it can change}\label{escape}
+
+\paragraph{Evaluation.}
+All locations and masses in the list are used, including very
+small masses outside the main bands. For $b=1$ the atom at zero
+cancels the explicit zero-mode corrections in Section~\ref{gauss}.
+The list has 19 nodes in $I$, all with $|s-q|<.079$, and all
+716 nodes are below $32.4185$. Thus the unspecified transition
+regions of the two cutoffs have no effect.
+
+The following numbers illustrate which terms contribute to
+\eqref{test}. The verification uses intervals before division
+and rounding. On $m_*$ we obtain $M\simeq7383.8423$,
+$S\simeq5426.1023$, and $D\simeq72.6662$.
+\[
+\begin{array}{lr}
+\toprule
+ \text{Term}&\text{Value divided by }M\\
+\midrule
+ (2t_*S-t_*^2)&3987.434\\
+ 10^{-6}M+\sum W_d&48.871\\
+ \text{Lower estimate for }T&3938.563\\
+ \midrule
+ R_0M&6758.695\\
+ U&-8.515\\
+ D^2/(4\gamma)&223.095\\
+ \text{Term with factor }\gamma\text{ in \eqref{raw}}&-3174.707\\
+ 2B Y_1+(B+A+P_0)Y_2&21.542\\
+ C e_1^2&27.295\\
+ \text{Upper estimate }\mathcal U&3847.405\\
+ \bottomrule
+\end{array}
+\]
+
+The additional transforms in Section~\ref{gauss} are obtained
+from the degree zero case of \eqref{plane} by integrating against
+$p^2$ or $Zp$. To integrate a polynomial in squared length on
+the unit ball use
+$\int_{B_1}|z|^{2i}\,dz=8\vol(B_1)/(8+i)$.
+For $s\le32.42$ the transform error after retaining $0\le n<140$
+is at most twice the first omitted absolute term at
+$s=32.42, y=1$ times the integral of the nonnegative weight.
+This is checked below $10^{-80}$ in both cases.
+The direct comparison in \tagf{score.py}, strengthened in
+\tagf{undo.py}, gives $\LL(1,m_*)>673000$, proving
+Theorem~\ref{main}.
+
+\paragraph{Exact changes.}
+Use the 80 indices $B'$ in \tagf{lens/steps.json} with zero-based
+numbering of the list. For $i\notin B'$ use $d_i$ from that file
+or zero if omitted. For $j\in B'$ define the real number
+\begin{equation}\label{correct}
+   d_j=-\sum_{i\notin B'} d_i e^{-\pi^2(s_i-s_j)/2}
+       \prod_{\ell\in B'\setminus\{j\}}
+       \frac{s_i-s_\ell}{s_j-s_\ell}.
+\end{equation}
+All $s_i$ are distinct. Lagrange interpolation gives \eqref{undo1}
+for every polynomial of degree at most 79, as an identity without
+numerical tolerances. The remaining checks are
+\[
+   \frac{m_i}{4}<m_i+d_i<9m_i,\qquad
+   \sum_i|d_i|<\frac18,\qquad
+   \LL\left(1,m_*+\sum_i d_i\delta_{s_i}\right)<-9000.
+\]
+They are carried out by \tagf{undo.py} using \eqref{correct},
+which proves Theorem~\ref{undo}. For orientation the absolute
+change is about $0.123397$. The wave energy changes by less than
+$.001$, but $e_1$ grows from about $.00761$ to $.01572$.
+The term $Ce_1^2/M$ alone rises from about 27.3 to 116.5.
+For the density calculation to profit from a test of this kind,
+it matters how much intensity can move away from the first peak,
+even over a list of fixed locations.
+
+\paragraph{Reproduction.}
+The subdirectory \tagf{lens} contains the input and programs.
+Run the following with assertions enabled and \tagf{python-flint}
+0.9.0. No search solver is required.
+\begin{Verbatim}[fontsize=\small]
+python -B physical.py
+python -B score.py
+python -B undo.py
+\end{Verbatim}
+The second and third programs call the sampling, radial
+and angular calculations. The comparisons use rational or
+Arb interval arithmetic. Displayed decimal approximations in
+the logs are for inspection. The optional search and input
+conversion files play no role in the verification.
+\end{document}

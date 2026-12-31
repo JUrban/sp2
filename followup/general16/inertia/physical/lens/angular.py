@@ -25,7 +25,7 @@ def evaluate(report=True):
             pivot = u[0]
             dif = R(0)
         else:
-            assert u[0] <= first or first + R("1e-30") > u[0]
+            assert u[0] <= first
             pivot = first + R("1e-30")
             dif = pivot - u[0]
         assert pivot > 0 and dif >= 0

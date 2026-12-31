@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A fourth moment test for frequency bands](inertia/thick/README.md)** · **[A pair measure that passes the Fourier and contact tests](inertia/thick/pair/README.md)**. The band data can satisfy both pair positivity conditions and all three scalar weighted kissing bounds at number density 0.09484. They cannot come from a periodic packing even at 0.0945. The bands cover the main peaks in one numerical model. The additional spectral mass of the full model matters.
+
 **[The sharp bound from a ball of frequencies](inertia/README.md)** · [Eight-page proof](inertia/frequency.pdf). For periodic packings when every visible frequency of length at most six has integer squared length. An annular error estimate and a shorter condition at saturation accompany the proof.
 
 **[An unrestricted bound of 0.022327639050894](tapered/README.md)** · [Seven-page draft](tapered/tapered.pdf) · [Verification](tapered/README.md#reproduction) · [Shape of the remaining triangles](tapered/bases.md). Disjoint regions of volume greater than 10.5396277948267 can be assigned within distance $\sqrt3$ of each center, with larger volumes available at sites with fewer close neighbors.

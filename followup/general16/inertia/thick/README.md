@@ -2,6 +2,8 @@
 
 [Seven-page paper](wave.pdf) · [LaTeX](wave.tex) · [Initial plan](plan.md)
 
+**[Comparison with the complete pair test](pair/README.md)** · [Next question for limits of packings](limits/plan.md)
+
 The [earlier Gram test](../frequency.pdf) interpolates on exact shells. This test takes the first group anywhere in the **whole interval** of squared frequencies $[2.22410,2.22494]$. No discreteness inside the interval is used in the estimates, and the number of sites in a period cell is unrestricted. In particular we rule out a model for the [major peaks](../spectrum.log) of the latest numerical relaxation. The test is for periodic packings of unit balls in dimension sixteen.
 
 Assume number density at least 0.0945. Through squared frequency 9.5, put the entire nonzero intensity into the interval above and the ten intervals of width $2\cdot10^{-6}$ specified on page one. The total in the first must be between 7380 and 7388, with a one percent tolerance in the other ten. **This is impossible.** The higher frequencies are arbitrary. The numerical fit has additional small contributions that escape the assumptions. This statement does not lower the unrestricted packing bound.

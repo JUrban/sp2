@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+[The dual lattice index bound](index/README.md) narrows the rational periodic problem. Also see [four-site phase averages](phase/plan.md) for a proposed extension beyond the bands.
+
 [Six-page proof](endpoint.pdf) · [LaTeX](endpoint.tex) · [Arithmetic and example](check.py) · [Output](check.log) · [Plan](plan.md)
 
 The **complementary bands** for packings of unit balls allow squared distances

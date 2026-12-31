@@ -1,0 +1,604 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A linear inequality on the spectrum of a packing},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SPECTRAL SEPARATION}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ch}{\chi}
+\newcommand{\one}{{\bf1}}
+\newcommand{\sph}{\mathbb S^{15}}
+\newcommand{\score}{\mathcal L}
+\newcommand{\err}{\mathcal E}
+\newcommand{\wave}{\textup{[W]}}
+\newcommand{\twin}{\textup{[P]}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\muf}{\mathfrak m}
+\begin{document}
+\begin{center}
+ {\Large\bfseries\color{ink} A linear inequality on the spectrum\\[3pt]
+ of a packing in dimension sixteen}\\[7pt]
+ {\small\color{leaf}Research draft \quad 31 December 2026}
+\end{center}
+
+\begin{abstract}
+A fourth moment argument on a torus can exploit gaps between the
+visible frequencies. To pass to arbitrary packings we eliminate
+the need for any exact gaps. We construct a smooth test supported
+on squared frequencies through 9.5. The same affine inequality holds
+for all periods, for mixtures and for limits along growing cubes.
+A pair of positive measures related by Fourier transform violates
+it, even though its contact and three weighted contact masses
+pass the corresponding scalar bounds. The inequality separates
+these data from the closed convex hull of packing spectra.
+Its coefficients can be very large and the unrestricted density
+problem remains open.
+\end{abstract}
+
+\section{Statement}
+
+Throughout, balls have radius one in $\R^{16}$ and the Fourier kernel
+is $e^{-2\pi i k\cdot x}$. Choose any reference number density
+$r\ge r_0=0.0945$. For a periodic packing with $N$ centres per
+cell of volume $V$ put $b=N/(rV)$. Write $\mu$ for site measure
+with mass $1/(rV)$ per site modulo periods, so $\mu$ has mass $b$.
+On the reciprocal lattice set
+\[
+  \chi_k(x)=e^{2\pi i k\cdot x},\qquad a_k=\int\chi_k\,d\mu,
+  \qquad m=\sum_k |a_k|^2\,\delta_{|k|^2}.
+\]
+Thus $m(\{0\})=b^2$. All spectra use squared lengths.
+
+\begin{theorem}\label{main}
+There are real constants $c_0,c_1$ and a smooth real function $K$
+on $[0,\infty)$ supported in $[0,9.5]$ such that
+\begin{equation}\label{linear}
+       \score(b,m)=c_0+c_1 b+\int K(s)\,dm(s)\le0
+\end{equation}
+for every periodic packing with any such reference $r$.
+On the other hand $\score(1,m)>74000$ for every locally finite
+positive measure $m$ with $m(\{0\})=1$ and the band data below.
+\end{theorem}
+
+The margin is in the normalization of Section~\ref{formula} and
+has no meaning as a density gain. In particular it must be
+compared with the size of the test.
+\paragraph{Band data.}
+In $0<s\le9.5$ all mass is in
+$I=[2.22410,2.22494]$ and ten intervals of radius $10^{-6}$ with
+the following midpoints. The mass in $I$ is between 7380 and 7388.
+The ten other masses differ from the entries by at most one percent.
+\[
+\begin{array}{rr@{\qquad}rr}
+\toprule
+  \text{Midpoint}&\text{Mass}&\text{Midpoint}&\text{Mass}\\
+\midrule
+3.5180129&118086&3.5228196&28625\\
+4.3786697&456293&4.3898027&59144\\
+5.5101994&653014&5.5206786&3523794\\
+6.9037683&12553746&6.9174469&8433270\\
+8.3191619&38679385&8.3499318&41748009\\
+\bottomrule
+\end{array}
+\]
+
+With $r$ the actual density, when that density is at least $r_0$,
+$b=1$ and the spectrum has the usual per-site normalization.
+Theorem~1 of \wave\ rules out the exact band data in that setting.
+A sequence of spectra converging to these data could have no
+such gaps at any finite stage. The present theorem excludes this
+as well. Its assertion is affine in the pair $(b,m)$, so arbitrary
+convex combinations are allowed before taking limits.
+
+In particular \twin\ constructs positive radial tempered measures
+$\gamma,\widehat\gamma$ transforming to one another, with
+$\gamma(\{0\})=1$, hard core of radius two and
+$\widehat\gamma(\{0\})=r=0.09484$. The image of
+$\widehat\gamma/r$ by squared length satisfies the band data,
+and $\gamma$ satisfies the contact and three taper inequalities
+listed there. Thus \eqref{linear} separates actual packings from
+an explicit point of the positive Fourier pair relaxation with
+these additional scalar constraints.
+
+\section{Waves and input estimates}
+
+Write $\int$ without measure for normalized volume on the torus.
+Use $\T f(x)=r^{-1}\sum_{p\in X} f(x-p)$ on the set $X$ of centres,
+so its Fourier coefficients are $\widehat f(k)\bar a_k$.
+The mean is $b\widehat f(0)$. We allow $b$ to vary even when
+subtracting a fixed constant from such a field.
+
+We use the polynomial, ball and Gaussian data of \wave, Sections
+3--6 and appendix. The following list states the inputs in the
+notation used here. All estimates on fixed functions are independent
+of a packing. Additional estimates involving the actual spectrum
+are proved below. Let
+\[
+ J=[2.22409,2.224941],\qquad q=2.22443812,\qquad
+ \delta=.000114,\qquad \lambda=.11 .
+\]
+Choose smooth cutoffs between zero and one as follows. Use $\eta$
+supported in $J$ and equal to one on $I$, $\psi$ equal to one
+through $3.5$ and zero from $3.51$, $\theta$ equal to one through
+$8.91$ and zero from $8.99$, and $\sigma$ equal to one through
+$9.4$ and zero from $9.5$. For example, on any transition interval
+one may use a rescaled copy of $h(t)/(h(t)+h(1-t))$ or its
+complement, where $h(t)=\exp(-1/t)$ for $t>0$ and zero otherwise.
+
+\paragraph{Ball data.}
+Let $W_R,V_R$ be as in \wave, Section 4. They are the radial
+Fourier multipliers in squared length of $f_R,-g_R$, respectively,
+where $f_R,g_R$ are nonnegative of integral one. For each of
+the following rows normalize the two multipliers by their values
+at $q$ and take the convex combination making the slope at $q$
+equal to $-6.9$.
+\[
+\begin{array}{c|c|c|c}
+\text{Multiplier}&R&\text{Combination}&\text{Upper bound at zero in modulus}\\ \hline
+ V_R&.904,.907&v&h=151000\\
+ W_R&.934,.935&v_0&l=25000
+\end{array}
+\]
+They vanish for $s>3.5$, have moduli bounded by $h,l$ everywhere,
+and on $I$ satisfy
+\[
+  |v-(1-6.9(s-q))|\le25(s-q)^2,\quad |v-1|<.004,\quad
+  |v-v_0|\le5(s-q)^2.
+\]
+Only their smooth parts on $J$ occur in the score. Put $w=\eta v$,
+\[
+ F=\sum_k w(|k|^2)\bar a_k\chi_k,\quad M=\int F^2=\int w^2\,dm,\quad
+ X_4=\left(\int F^4\right)^{1/2}.
+\]
+Define two errors by
+\begin{equation}\label{gap}
+ \ve^2=\int \psi^2(1-\eta)^2\,dm+1-2b,\qquad
+ d^2=\int \eta^2(v-v_0)^2\,dm.
+\end{equation}
+The first includes $(b-1)^2$. Repeatedly we use the following
+observation. If $|p|\le C\psi(1-\eta)$ then the field with
+coefficients $p(|k|^2)\bar a_k$, minus $p(0)$, has norm in
+$L^2$ at most $C\ve$ by Parseval.
+
+\paragraph{Angular data.}
+Write $Y_j$ for degree $j$ harmonics as a vector normalized
+to length one on $\sph$, so that
+$Y_j(u)\cdot Y_j(v)=Z_j(u\cdot v)$ for the normalized Gegenbauer
+polynomial. Write $N_j$ for the dimension. Take $P=\sum_{j=0}^{11}p_jZ_j$
+from \wave, with $p_j>0$, $p_0=1$, $P(1)<7178$. Use the identity
+\begin{align}
+ P\big((1+x)(1+y)t-x-y-(x^2+y^2)/2\big)
+  &=\sum_j A_j(x,y)Z_j(t),\notag\\
+ A_j(x,y)&=\frac{A_j(x,0)A_j(0,y)}{p_j}
+                  +\sum_{i,u\ge1} b_{jiu} x^i y^u .\label{polys}
+\end{align}
+For $s\in J$ put $x_s=\sqrt{s/q}-1$, so $|x_s|\le\delta$.
+Let $c_j=N_j\int_{.87}^1 Z_j^2\,d\tau$ where $\tau$ is the
+first-coordinate law of uniform probability on $\sph$. We use
+\[
+ |A_0(x_s,0)-1|<.000858,\qquad
+ \sum_{j,i,u}|b_{jiu}|\delta^{i+u}/c_j<6.
+\]
+Here and below products containing $w$ or $\eta$ are defined by
+zero off their support. Set
+\[
+ S=\int w A_0(x_s,0)\,dm,\quad
+ R(s)=\theta(s)P(1-s/(2q))+\lambda w(s),\quad
+ D^2=\int R^2\,dm+(1-2b)P(1)^2 .
+\]
+\paragraph{Gaussian data.}
+Use the two Gaussian times polynomial functions $g_\pm$ from
+\wave, Section 6, writing $p_\pm(s)$ for their transforms in
+squared length. Then $G_\pm=\T g_\pm-p_\pm(0)$ satisfy
+\[
+           G_+\le U=4700,\qquad G_-\ge-L=-260
+\]
+for every packing, since $r\ge r_0$ and unit balls are disjoint
+up to boundaries. Put $c=1.2$, $B_0=(\pi/c)^8(1.0001)/r_0$ and
+$(z_+,z_-)=(7,3)10^{-6}$. The following \emph{affine} error
+allowances will be used.
+\begin{equation}\label{gauss}
+ \begin{split}
+ e_\pm^2={}&\int\sigma(p_\pm-w)^2\,dm+(1-2b)p_\pm(0)^2\\
+   &+z_\pm^2 e^{9.5c}\left(b B_0-\int\sigma(s)e^{-cs}\,dm(s)\right).
+ \end{split}
+\end{equation}
+For a packing, $\|F-G_\pm\|_2\le e_\pm$. Indeed
+$\int e^{-cs}\,dm\le b B_0$ by the Gaussian estimate of \wave\
+with site mass $b$ and normalization $r$. Explicitly the integral
+is $(\pi/c)^8 b/r$ times the average over sites of
+$\sum_{p\in X}\exp(-\pi^2|p-x|^2/c)$, at most $1.0001$ for
+the sum by separation. On $s\ge9.4$ we have
+$|p_\pm(s)|\le z_\pm e^{-.6(s-9.5)}$ since the polynomial
+verification in \wave\ applies for $\pi^2s/4\ge23$.
+This bounds the $(1-\sigma)$ part of the squared error.
+All spectral integrals in \eqref{gauss} now have compact support.
+
+\section{A uniform bound and the angular error}
+
+One finite constant $B$ will be large. Its size only enters the
+final score through a multiple of $\ve^2$. For a smooth compactly
+supported multiplier $p(k)$ define
+\[
+ \mathcal B(p)=r_0^{-1}\sum_{n\ge0}(n+2)^{16}
+            \sup_{|x|\ge n}|p^\vee(x)| ,
+\]
+where $\vee$ denotes inverse transform. This bounds
+$\|\T p^\vee\|_\infty$ by putting disjoint unit balls around
+centres in each shell $n\le |x-p|<n+1$.
+Take $B\ge C=5000000$ at least $\mathcal B(w(|\cdot|^2))$,
+so in particular $|F|\le B$.
+
+For a smooth function $\zeta$ zero through $.869$ and one from
+$.87$, with $0\le\zeta\le1$, put $f_j=\zeta Z_j$. For $k\ne0$
+write $k^\circ=k/|k|$. Also require that $B$ be at least
+\[
+ \sqrt{N_j/c_j}\,\mathcal B\left(
+  w(|k|^2)(x_{|k|^2}/\delta)^i f_j(u\cdot k^\circ)\right)
+\]
+for any $u\in\sph$ and for the finitely many $j,i$ indexing
+the residual terms in \eqref{polys}. All these bounds are finite
+and independent of rotation. The choice of any larger constant
+also works.
+
+\begin{lemma}\label{cap}
+For the angular sums
+\[
+  H_{ji}=\sum_k w(s_k)(x_{s_k}/\delta)^i
+          \bar a_k\chi_k Y_j(k^\circ),\qquad s_k=|k|^2 ,
+\]
+over $s_k\in J$ we have
+\[
+       c_j\int \|H_{ji}\|^2\,d\mu\le M+B^2\ve .
+\]
+\end{lemma}
+
+\begin{proof}
+Replace $Y_j(k^\circ)$ in the sum by $f_j(u\cdot k^\circ)$,
+obtaining $H(u)$. Its squared modulus has all frequencies of
+squared length at most
+\[
+ \frac{(\sup J-\inf J)^2}{4\inf J}
+       +4\sup J(1-.869^2)<2.19.
+\]
+Indeed two directions in the cap have inner product at least
+$2(.869)^2-1$. The smooth multiplier $\psi(1-\eta)$ is one in
+this difference range. Thus one may integrate $|H(u)|^2$ in
+volume against the corresponding periodized field in place of
+$d\mu$. The difference from the plain volume average is at most
+$\ve\||H(u)|^2\|_2\le\ve B^2 c_j/N_j$ by \eqref{gap} and the
+choice of $B$.
+
+Write $c'_j=N_j\int\zeta Z_j^2\,d\tau\ge c_j$. Average in $u$.
+The volume term is at most $Mc'_j/N_j$ by Parseval and
+$\zeta^2\le\zeta$. Projecting in $u$ to degree $j$, the left side
+is at least $(c'_j)^2/N_j$ times $\int\|H_{ji}\|^2\,d\mu$
+by the addition formula. This proves the claim.
+\end{proof}
+
+Define the real Gram sum
+\[
+ T=\sum_{k,l}w(s_k)w(s_l)\bar a_k a_l a_{k-l}
+                          P(1-|k-l|^2/(2q)).
+\]
+Each rank one term of \eqref{polys} contributes a nonnegative
+integrated squared norm. For degree zero the integrated field
+has mean $S$ against $d\mu$. Its integrated square is at least
+$2tS-t^2 b$ for any real $t$, by subtracting $t$ before squaring.
+The other terms cost at most $6(M+B^2\ve)$ by Lemma~\ref{cap}
+and Cauchy--Schwarz. On the other hand the frequency differences
+satisfy $|k-l|^2\le4\sup J<8.91$. Grouping by these differences gives
+\[
+ T+\lambda\int F^3=P(1)M+\int F^2
+       \left(\sum_k R(s_k)\bar a_k\chi_k-P(1)\right).
+\]
+The norm of the last parenthesis is $D$ by Parseval. Hence
+\begin{equation}\label{first}
+ 2tS-t^2 b\le7184 M+6 B^2\ve+DX_4-\lambda\int F^3 .
+\end{equation}
+\section{Bounding the fourth moment}
+
+We first control the exceptional large values of $F$. For a real
+number $x$ put $x_\pm=\max(\pm x,0)$.
+
+\begin{lemma}
+For every packing the following inequalities hold.
+\[
+ \|(F-h)_+\|_2\le h\ve,\quad
+ \|(F+l)_-\|_2\le d+l\ve,\quad
+ \|(F+C)_-\|_2\le31 h\ve .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $V=\sum v(s_k)\bar a_k\chi_k-v(0)$ and use $V_0$ for the
+analogous field with $v_0$. Positivity of the underlying ball
+functions gives $V\le h$ and $V_0\ge-l$. By \eqref{gap}
+\[
+ \|F-V\|_2\le h\ve,\qquad
+ \|F-V_0\|_2\le d+l\ve .
+\]
+For the last estimate we give the version of the continuous
+cap argument of \wave\ with an error term. For $R=.904,.907$
+the function $g_R$ is the squared norm of the inverse Fourier
+transform of $|k|\one_{|k|\le R}Y_1(k^\circ)$, divided by
+the squared $L^2$ norm of the multiplier. It satisfies
+\[
+             g_R\le30\,p_R
+\]
+for a nonnegative integrable $p_R$ of integral one whose transform
+vanishes for $s>2.19$. In fact, replace $Y_1$ by
+$\one_{u\cdot k^\circ>.6}Z_1(u\cdot k^\circ)$ as in the cap proof.
+Take the squared modulus of the inverse transform, average in $u$,
+and divide by its integral. The projection to degree one gives
+the stated domination since $N_1\int_{.6}^1 Z_1^2\,d\tau>1/30$.
+The transform has the asserted support because each frequency cap
+has squared diameter at most
+$4R^2(1-.6^2)<2.19$.
+Rotational averaging makes the function radial.
+
+Thus $\|\T p_R-1\|_2\le\ve$ since its multiplier has modulus at
+most one. These identities hold almost everywhere by periodizing
+integrable functions with compact frequency support. As $V$ is a
+convex combination of $(1-\T g_R)/V_R(q)$ with $0<1/V_R(q)<h$,
+we obtain $\|(V+C)_-\|_2\le30 h\ve$ using $29h<C$. The comparison
+of $F$ with $V$ proves the lemma.
+\end{proof}
+
+Bound $F^2(F-U)(F+L)$ separately above $U$ and below $-L$.
+Between these thresholds it is nonpositive. Above $U$ use
+$F-U\le |F-G_+|$ and
+\[
+      F^2(F+L)\le(h+L)F^2+B^2(F-h)_+ .
+\]
+Below $-L$ put $z=-F$. Then $z-L\le|F-G_-|$ and
+\[
+ z^2(z+U)\le(l+U)z^2+C^2(z-l)_+ +2 B^2(z-C)_+ .
+\]
+For the last term use $(z^2-C^2)(z-l)\le2 B^2(z-C)$ when
+$z>C$. Integrate and apply Cauchy--Schwarz to obtain
+\begin{align}
+ X_4^2\le{}&(U-L)\int F^3+ULM+
+       X_4\big((h+L)e_++(l+U)e_-\big)\notag\\
+   &+C^2 d e_-+B^2\ve\big(h e_++(l+62h)e_-\big).
+ \label{second}
+\end{align}
+
+\section{The affine score}\label{formula}
+
+Take $t=7380$, $\alpha=\lambda/(U-L)$. Combining \eqref{first}
+with $\alpha$ times \eqref{second} eliminates the third moment.
+Maximizing the remaining quadratic over $X_4$ gives
+\begin{align}
+ 2tS-t^2 b-(7184+\alpha UL)M
+ &\le\frac{(D+\alpha(h+L)e_++\alpha(l+U)e_-)^2}{4\alpha}
+       +\alpha C^2 d e_-\notag\\
+ &\quad +B^2\ve(6+4e_++240 e_-).
+ \label{before}
+\end{align}
+Here $\alpha h<4$ and $\alpha(l+62h)<240$.
+
+Define fixed values
+\[
+ D_*=8.75,\quad u_*=.28,\quad v_*=.20,\quad d_*=.00011,\quad
+ A_*=D_*+\alpha(h+L)u_*+\alpha(l+U)v_* .
+\]
+The following definition specifies all coefficients in
+Theorem~\ref{main}. Use the quantities in Sections 2 and 3.
+Only squared errors occur, so each term is an affine function
+of $b,m$. Use the formulas even for data on which one of the
+expressions denoted by a square is negative.
+\begin{equation}\label{score}
+\begin{split}
+ \score(b,m)={}&2tS-t^2 b-(7184+\alpha UL)M\\
+ &-\frac{A_*}{4\alpha}\left(\frac{D^2}{D_*}
+ +\alpha(h+L)\frac{e_+^2}{u_*}+\alpha(l+U)\frac{e_-^2}{v_*}\right)\\
+ &-\frac{\alpha C^2}2\left(\frac{v_*}{d_*}d^2+
+                         \frac{d_*}{v_*}e_-^2\right)\\
+ &-B^4\ve^2-\frac34\left(36+16e_+^2+240^2 e_-^2\right).
+\end{split}
+\end{equation}
+For a packing, the three subtractions after the first line majorize
+the three terms of \eqref{before}. Use weighted Cauchy--Schwarz,
+the arithmetic-geometric mean inequality, and finally
+$xy\le x^2+y^2/4$ with $(a+b+c)^2\le3(a^2+b^2+c^2)$.
+This proves \eqref{linear}. All integrands are smooth and vanish
+from $9.5$ on.
+
+\paragraph{Evaluation on the band data.}
+Set $b=1$ and assume the prescribed data. Then $\ve^2=0$,
+$7320<M<7448$ and $d^2\le25(\sup I-q)^4\cdot7388<d_*^2$.
+On $I$ we have $w=v$.
+The scalar estimate of \wave, Section 5, gives $S>0$ and
+$S^2\ge7364 M$ by $A_0(x_s,0)\ge1-.000858$ and
+the variance bound $.004^2$ on $w$. Thus
+$2tS-t^2\ge7363 M$. To check the last bound, the concave function
+$2t\sqrt{7364 M}-t^2-7363 M$ is positive at both endpoints.
+
+The computations in \wave, Section 6, give $D^2<74<D_*^2$
+and $e_+^2<u_*^2$, $e_-^2<v_*^2$. Indeed $\theta$ and $\sigma$
+are one on all eleven intervals. The low contributions in
+\eqref{gauss} are at most $.054$ and $.029$ respectively, and
+$e^{9.5c}(B_0-\int\sigma e^{-cs}\,dm)<350000000$ follows by
+subtracting the lower band masses at their right endpoints and
+the atom at zero. There is no need to evaluate the data above
+$9.5$. We conclude that
+\begin{align*}
+ \score(1,m) \ \ge{}& 7320(7363-7184-\alpha UL)
+   -A_*^2/(4\alpha)-\alpha C^2 d_* v_*\\
+   &-\tfrac34(36+16u_*^2+240^2 v_*^2)>74000 .
+\end{align*}
+This completes the proof of Theorem~\ref{main}.
+\section{Limits, mixtures and packings without periods}
+
+For all packings choose the same $B$ as in Section 3, using only
+$r_0$ in its definition. Any convergent sequence of convex
+combinations of pairs $(b,m)$ of Theorem~\ref{main} satisfies
+\eqref{linear} in the limit, using ordinary convergence for $b$
+and vague convergence on $[0,\infty)$ for the measures $m$.
+Indeed $K$ is continuous of compact support. This applies with
+arbitrary reference densities $r\ge r_0$ in different summands.
+
+There is also a direct statement for finite pieces, with no facts
+about spectral theory of point processes needed. Let $Y$ be any
+finite set in a cube of side $T\ge1$ with mutual distances at
+least two. Take
+\[
+ b_T=\frac{|Y|}{rT^{16}},\qquad
+ dm_T(s)=\text{image under }k\mapsto |k|^2
+  \text{ of }\ \frac{1}{r^2 T^{16}}
+         \left|\sum_{y\in Y}e^{2\pi i k\cdot y}\right|^2 dk .
+\]
+
+\begin{cor}\label{pieces}
+Uniformly over such sets and $r\ge r_0$,
+\[
+ \score(b_T,m_T)
+ =c_0+c_1 b_T+\frac1{r^2 T^{16}}\sum_{x,y\in Y}\kappa(x-y)
+ \le O(T^{-1}),
+ \qquad \kappa=(K(|\cdot|^2))^\vee .
+\]
+In particular no sequence of these pieces of increasing side,
+even after convex averaging with minimum side tending to infinity,
+can have $b_T\to1$ and spectra tending vaguely to the band data.
+\end{cor}
+
+\newpage
+\begin{proof}
+The identity follows by integration. Repeat the cube with period
+$T+2$ on each axis. Formula \eqref{linear} for that periodic packing
+has $T+2$ in place of $T$ in both denominators, and the sum includes
+all translates of the second site. This is Poisson summation with
+the Schwartz function $\kappa$.
+
+For a fixed $x$, the absolute sum over sites within the repeated
+packing is bounded uniformly, by disjoint unit balls and rapid
+decay. If $x$ is at distance $d$ from the boundary of the original
+cube, the absolute sum from other copies is $O((1+d)^{-2})$ by
+the same estimate starting at that distance. For each integer
+$j\ge0$ at most $O(T^{15})$ sites have $j\le d<j+1$, again by
+disjoint balls. Removing the copies therefore costs $O(T^{15})$
+before normalization. Also $|Y|=O(T^{16})$, so the two changes
+of denominator have cost $O(1/T)$ after normalization. This proves
+the estimate. The limit assertion now follows from the strict
+separation in Theorem~\ref{main}.
+\end{proof}
+
+For a packing in the whole space we may take $Y$ to be its
+intersection with any growing cubes, even with moving centres.
+The corollary constrains every simultaneous limit of its density
+and these spectral measures. This uses no periodicity, existence
+of a unique limit or pure point hypothesis. In particular with
+$r$ equal to a limiting number density at least $.0945$, the
+case $b=1$ applies.
+
+
+Here is an equivalent test on offset statistics. For $Y\ne\varnothing$
+let $\gamma_T=|Y|^{-1}\sum_{x,y\in Y}\delta_{x-y}$. If $\gamma_T$
+converges vaguely and $b_T\to1$ for fixed $r$, its limit $\gamma$
+satisfies
+\[
+             c_0+c_1+\frac1r\int\kappa\,d\gamma\le0 .
+\]
+Indeed all $\gamma_T$ have uniformly bounded mass on any translate
+of a unit ball by separation. Thus vague convergence suffices for
+this Schwartz test. In particular even the \emph{physical} offset
+statistics of \twin\ cannot be approached by such pieces.
+
+The same offset test holds for stationary random packings of
+intensity $r\ge r_0$. Define their mean offset measure by
+\[
+     \int f\,d\gamma
+       =r^{-1}\,\mathbb E\sum_{x\in X\cap[0,1)^{16}}\sum_{y\in X} f(x-y).
+\]
+Apply Corollary~\ref{pieces} to the restriction to $[0,T)^{16}$ for
+integer $T$ and take expectations, so $\mathbb E b_T=1$. Including
+all sites for the second member of each pair costs $O(T^{-1})$
+after normalization by the same boundary argument. Partition the
+cube into unit cubes and use translation invariance in the first
+member. This gives the asserted test in the limit without an
+ergodicity assumption.
+
+\paragraph{Scope.}
+The band data are a model of the main peaks of one numerical
+relaxation. Its smaller contributions need not be harmless.
+The very large coefficient of $\ve^2$ in \eqref{score} is an
+important limitation. The separation is strict in the topology
+of measures but does not assert that a specified perturbation
+of the band data is still excluded.
+
+\paragraph{Verification.}
+The additional arithmetic is in \code{constants.py} with rational
+operations. For input estimates use \code{sphere.py}, \code{ball.py}
+and \code{gauss.py} from \wave. The separate comparison with a
+positive pair measure uses the computations of \twin.
+
+\begin{description}
+ \item[\wave] \emph{A fourth moment test for frequency bands in
+ dimension sixteen}, companion draft, 31 December 2026.
+ \item[\twin] \emph{A positive pair measure excluded by a fourth
+ moment test}, companion draft, 31 December 2026.
+\end{description}
+\end{document}

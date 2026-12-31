@@ -1,0 +1,847 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A fourth moment inequality on a wider frequency band},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}A wider frequency band}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\spec}{\operatorname{sp}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\pc}{\mathsf p}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\fn}[1]{\widehat{#1}}
+\newcommand{\bk}{\mathcal B}
+\begin{document}
+\begin{center}
+ {\Large\bfseries\color{ink} A fourth moment inequality on\\[4pt]
+ a wider frequency band}\\[7pt]
+ {\small\color{leaf} Sphere packing in dimension sixteen}
+\end{center}
+\begin{abstract}
+A positive Fourier pair of number density $.09484$ satisfies
+a large family of fourth moment tests, even with arbitrary
+wave weights on the interval $(2.1,2.4)$ of squared frequencies.
+We prove a new test that excludes it. The conclusion persists
+after spreading the main peak and varying all four extra spheres
+used to defeat the earlier tests. Two features are an asymmetric
+clipping estimate in physical space and a matrix sampling inequality
+applied to interpolants of plane waves. An explicit cost for
+the spectrum outside the band is essential in our result.
+\end{abstract}
+
+\section{Main result}
+
+Take a packing of unit balls in $\R^{16}$ with positive number
+density $\rho$. We first consider periodic packings. Let $\Gamma$
+be the offset measure averaged per centre, including the origin,
+and let $\spec$ denote image under $\xi\mapsto s=|\xi|^2$. Use
+\[
+  \beta=\spec(\widehat\Gamma)-\rho\delta_0,\qquad
+  r=.09487804109699087,\qquad b=\rho/r,\qquad q=2.22443812.
+\]
+We take Fourier transforms with phase $-2\pi i x\cdot\xi$. Here
+$\beta$ is nonnegative and $b\le1$ by \cite{tapered}. One can also
+take joint limits of density and offset measures along growing
+balls or cubes, as explained in Section~\ref{limits}. In these
+limits $\beta$ may have extra mass at zero.
+
+Define $I=[1.8769,2.7225]$ and $D=s-q$. Define $Y$ on $I$ by
+the following table, using the largest applicable value at every
+overlap. Off $I$ use $Y=-L$ with $L$ given by \eqref{off} below.
+\begin{center}
+\begin{tabular}{lr@{\qquad}lr}
+\toprule
+Squared frequencies & $Y$ & Squared frequencies &$Y$\\
+\midrule
+$[1.8769,1.95]$&$-145000000$ & $[2.35,2.407]$&$-29000$\\
+$[1.95,1.995]$&$-2400000$ & $[2.407,2.595]$&$-510000$\\
+$[1.995,2.085]$&$-94000$ & $[2.595,2.605]$&$-114000$\\
+$[2.095,2.105]$&$-11500$ & $[2.605,2.7225]$&$-33000000$\\
+\midrule
+$[2.085,2.35]$ &\multicolumn{3}{l}{$8177-60000D-2100000D^2$}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{main}
+For every such packing,
+\begin{equation}\label{ineq}
+ \int Y\,\dd\beta + (1-b)R_0\int_I\fn E^2\,\dd\beta <5357312,
+\end{equation}
+where $6660<R_0<6661$ and $\fn E>.18$ on $I$.
+\end{theorem}
+
+\begin{cor}\label{spread}
+Let $0\le\lambda\le\beta$ be supported on $[2.085,2.35]$ with mass
+at least $696.75$. If its mean offset $D$ is at most $.00005$
+and its root mean square offset is at most $.005$, then
+\[
+       -\int Y\,\dd(\beta-\lambda)>300000 .
+\]
+\end{cor}
+Indeed the contribution of $\lambda$ is at least
+$696.75(8177-3-52.5)>5357312+300000$.
+
+\subsection{Data excluded by the test}
+
+A positive Fourier pair with a hard core at two consists of
+nonnegative measures $\Gamma,\widehat\Gamma$ related by the Fourier
+transform with $\Gamma\{0\}=1$, no other mass in the open ball
+of radius two and $\widehat\Gamma\{0\}=\rho$. We use four examples
+at $\rho=.09484$. The first is from \cite{pair}, the next two
+are its perturbations from \cite{one} as listed in \cite{levels},
+and the fourth is the pair of \cite{nine}. The last example
+satisfies every test in \cite[Theorem 3]{nine}. Those tests
+allow arbitrary wave weights supported in $(2.1,2.4)$, with
+strong restrictions on the type of proof but considerable
+freedom in the choice of auxiliary functions. The new comparison
+uses length from $1.37$ through $1.65$, which includes all four
+of the additional spheres in that example.
+
+\begin{theorem}\label{examples}
+All four spectra and every convex combination violate
+\eqref{ineq}. The conclusion holds even with the following
+simultaneous changes of $\beta$.
+\begin{enumerate}
+\item Move the total mass on $\{2.2241172,2.2249155\}$ to any
+distribution satisfying the support and two offset conditions
+of Corollary~\ref{spread}.
+\item Redistribute the masses at $2,2.1,2.4,2.6$ arbitrarily
+within the respective intervals
+\[
+ [1.995,2.085],\quad [2.095,2.105],\quad
+ [2.35,2.407],\quad [2.595,2.605].
+\]
+\item Change the data outside $I$ subject to increasing
+$\int_{I^c} L\,\dd\beta$ by at most $1900$.
+\end{enumerate}
+\end{theorem}
+
+The changes here are tests of stability. We require nonnegative
+spectra with the displayed integrals defined and finite. We do
+not claim every modification still gives a positive Fourier pair.
+The original four examples have exactly the stated two-point
+positivity properties, including continuous densities outside
+the discrete part. They also satisfy the weighted kissing tests
+of \cite{tapered,cubic}. We prove Theorem~\ref{examples} in
+Section~\ref{exampleproof}. No argument here forces an arbitrary
+packing of density above Barnes--Wall into the range of
+Corollary~\ref{spread}.
+\section{Fields and the upper estimate}\label{fields}
+
+All file paths within the proof are relative to
+\code{inertia/physical}. We use four real radial functions
+$R,E,g_+,g_-$ specified in \code{joint/kernels.json} under
+the keys \code{R}, \code{E}, \code{upper}, \code{lower}.
+The format $[a_1,a_2,(v_j)]$ denotes
+\[
+  \widehat f(s)=e^{-u}\sum_j v_j\frac{L_j^7(2u)}{\binom{7+j}{7}},
+  \qquad u=\pi^2s/a,\qquad a=a_1/a_2 .
+\]
+Here $L_j^7$ is the associated Laguerre polynomial.
+Use $u=a|x|^2$, multiply $v_j$ by $(-1)^j$, and multiply the
+resulting function by $(a/\pi)^8$ to get $f$ in physical space.
+All decimal inputs are exact. Put $R_0=\fn R(0)$,
+$\gamma=.001627353808526277$ and
+\[
+  C=155\cdot10^9,\quad B=28100,\quad
+  H_+=630,\quad H_-=338,\quad H=484,\quad \alpha=146 .
+\]
+Thus $H_\pm=H\pm\alpha$. Use the following functions on the
+open unit ball and extend each by zero outside it,
+\[
+  p(x)=7384\sum_{j=0}^{47}\frac{7!(-\pi^2q|x|^2)^j}{j!(7+j)!},
+  \qquad Q=4\cdot915p+4p^2,\qquad Z=H^2+Q.
+\]
+We have $225<p\le7384$ in that ball.
+Define
+\begin{align*}
+ k_1&=2B+\alpha, & k_2&=B+H_++7384+\alpha,\\
+ d_1&=.000003, & d_2&=.001,\\
+ c_R&=1/(4\gamma)+(k_1d_1+k_2d_2)/2, &
+ c_E&=C+k_1/(2d_1),\qquad c_g=k_2/(2d_2).
+\end{align*}
+The exterior cost function in Section 1 is
+\begin{equation}\label{off}
+ L=r\fn R\,\widehat{(p^2-\alpha p)}+c_R\fn R^2+
+       c_E\fn E^2+c_g\big(\widehat g_+^2+\widehat g_-^2\big).
+\end{equation}
+
+\subsection{Torus normalization}
+
+Let $X$ be the set of packing centres with a period lattice
+of covolume $V$. Put mass $1/(rV)$ at each centre modulo
+periods, obtaining a measure $\mu$ of mass $b$. We use probability
+volume on the torus unless a measure is specified. Write
+$\chi_k(x)=e^{2\pi i k\cdot x}$, $s_k=|k|^2$, $a_k=\int\chi_k\,\dd\mu$
+for reciprocal lattice vectors $k$. Then
+\[
+ \sum_k|a_k|^2\delta_{s_k}=b^2\delta_0+(b/r)\beta .
+\]
+For a bounded real wave weight $w$ supported on $I$ define
+\[
+ v_k=w(s_k)\overline{a_k},\quad F=\sum_k v_k\chi_k,\quad
+ \T f(x)=\frac1r\sum_{u\in X} f(x-u),\quad J_f=\T f-b\fn f(0).
+\]
+Thus $F$ is real with mean zero. Put $\pc=r\T p$, so that
+$\pc^2=r\T(p^2)$. Products of functions supported on open
+unit balls about centres can be treated this way by disjointness.
+Use $\av{h}=\int h\,\dd\beta$ throughout.
+
+\begin{lemma}\label{upper}
+Write $K=R-\gamma r Q$. For every such $w$,
+\begin{align}
+ \frac rb\int F^2\T K
+ \ \le\ &\gamma r^2\int_{\R^{16}}Zp^2+
+   (bR_0+\gamma H^2)\av{w^2}
+   -2\gamma r\av{w\widehat{Zp}}\notag\\
+ &+r\av{\fn R\,\widehat{(p^2-\alpha p)}}+\alpha\av{w\fn R}
+      +c_R\av{\fn R^2}\notag\\
+ &+c_E\av{(w-\fn E)^2}
+       +c_g\av{(w-\fn g_+)^2+(w-\fn g_-)^2} .\label{upperbound}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The physical checks in Section~\ref{physical} give
+\begin{equation}\label{caps}
+ J_R\le C,\quad |J_E|\le B,\quad J_{g_+}\le H_++\pc,\quad
+ J_{g_-}\ge-H_-.
+\end{equation}
+Let $F_1$ be $F$ clipped to $[-B,B]$ and $F_2$ the result
+of clipping $F_1$ again to $[-H_-,H_++\pc]$. Both intervals
+contain $\pc$, and the second is contained in the first. Thus
+\begin{align*}
+ \norm{F-F_1}_2 &\le e_1=\norm{F-J_E}_2,\\
+ \norm{F_1-F_2}_2^2 &\le e_2^2=
+ \norm{F-J_{g_+}}_2^2+\norm{F-J_{g_-}}_2^2 .
+\end{align*}
+Apply the clipping to $F^2-\alpha F$. Expand around $F_1$
+and bound the term $J_R(F-F_1)^2$ from above by $C(F-F_1)^2$.
+The remaining coefficient $2F_1-\alpha$ has absolute value
+at most $k_1$. The second change has coefficient $F_1+F_2-\alpha$
+of absolute value at most $k_2$. With $D_R=\norm{J_R}_2$ the
+total upper error after integration against $J_R$ is at most
+\[
+    Ce_1^2+k_1 D_R e_1+k_2 D_R e_2 .
+\]
+Now
+\[
+ |F_2+\pc-\alpha|\le H+2\pc,\qquad
+ |F_2-\pc|\le |F-\pc|,\qquad (H+2\pc)^2\le H^2+r\T Q .
+\]
+Consequently the main term in $\int J_R F^2$ is at most
+\[
+ \int J_R\big(\pc^2+\alpha(F-\pc)\big)+
+ \frac{D_R^2}{4\gamma}+
+ \gamma\int(H^2+r\T Q)(F-\pc)^2 .
+\]
+The term $\gamma r\int F^2\T Q$ cancels in the estimate for
+$\int F^2\T K$. The remaining products with $\pc$ use
+$(H^2+r\T Q)\pc=r\T(Zp)$ and
+$(H^2+r\T Q)\pc^2=r\T(Zp^2)$. Bound $2D_Re_i$ by
+$d_i D_R^2+e_i^2/d_i$ and use Parseval, for example
+$\norm{F-J_E}_2^2=(b/r)\av{(w-\fn E)^2}$. Restoring
+$bR_0\int F^2$ and multiplying by $r/b$ gives \eqref{upperbound}.
+\end{proof}
+\section{Sampling and interpolation}\label{sample}
+
+For each $d\ge0$ write $Z_d(t)=C_d^7(t)/C_d^7(1)$ for the
+normalized Gegenbauer polynomial. This notation is separate
+from $Z$ in Section~\ref{fields}. On the sphere with probability
+measure take the vector $Y_d$ of real orthonormal harmonics of
+degree $d$, divided by $\sqrt{N_d}$, where
+$N_d=\binom{d+15}{15}-\binom{d+13}{15}$. Thus
+$Y_d(u)\cdot Y_d(v)=Z_d(u\cdot v)$ and $\norm{Y_d(u)}=1$.
+For arbitrary complex coefficients supported on $s_k\in I$
+put
+\[
+  H_d(v)=\sum_k v_k\chi_k Y_d(k/|k|),\qquad
+  \|v\|^2=\sum_k|v_k|^2 .
+\]
+Below, $H_d(fv)$ for a function $f$ of $s$ means using
+coefficients $f(s_k)v_k$. For a real function $D(s,t)$ of
+two squared frequencies use $\mathcal G_d(D)$ for the Hermitian
+quadratic form obtained by multiplying each $(k,l)$ term in
+$\int\norm{H_d(v)}^2\,\dd\mu$ by $D(s_k,s_l)$. The dependence
+on $v$ is implicit. This is nonnegative for a positive
+semidefinite kernel $D$ by factoring the matrix of values.
+
+\subsection{Translation by a radial weight}
+
+Let $g(y)=(1-y^2/2)_+$ for $y\ge0$. Its translates over packing
+centres sum to at most one. Indeed for $m$ centres in the open
+support about a point, write their relative vectors as $x_i$.
+Then $m\sum_i |x_i|^2\ge\sum_{i<j}|x_i-x_j|^2\ge 2m(m-1)$.
+Consequently
+\begin{equation}\label{frame}
+  r\int_{\R^{16}}g(|y|)\int \|H_j(v)(x+y)\|^2\dd\mu(x)\dd y
+    \le \|v\|^2 .
+\end{equation}
+Use probability surface measure, radial volume
+$\dd V_y=16(\pi^8/8!)y^{15}\dd y$ and coefficients
+\[
+ \omega_i(s,y)=7!\sum_{n\ge0}
+       \frac{(-1)^n(\pi y\sqrt{s})^{i+2n}}{n!(n+i+7)!},
+ \qquad Z_i Z_j=\sum_d\pi_{ijd}Z_d .
+\]
+The product coefficients are nonnegative by the addition
+formula and positivity of products. For the plane wave
+$\exp(2\pi\mathrm i y\sqrt s\, u\cdot\theta)$, its integral against
+$Y_i(\theta)$ is $\mathrm i^{\,i}\omega_i(s,y)Y_i(u)$.
+This follows by applying harmonic differentiation to the
+degree zero series, as in \cite{profile}. In particular
+$|\omega_i|\le1$.
+
+Keeping the projections in $y/|y|$ of degrees $0\le i\le22$
+in \eqref{frame} gives
+\begin{align}
+  G_i(s,t)&=rN_i\int g(y)\omega_i(s,y)\omega_i(t,y)\,\dd V_y ,
+     & S_{jd}&=\sum_{i=0}^{22}\pi_{ijd}G_i,\notag\\
+   \sum_d\mathcal G_d(S_{jd})&\le \|v\|^2 .\label{sampling}
+\end{align}
+Indeed the squared norm of the degree $i$ projection gives the
+product of the two zonal polynomials and the factor $N_i$
+undoes our basis normalization. Every summand is nonnegative.
+
+\begin{lemma}\label{scalar}
+For $0\le d\le220$,
+$\int\norm{H_d(v)}^2\,\dd\mu\le K_d\|v\|^2$ with
+\[
+ (K_0,K_1,K_2,K_3,K_4)=(155000,10300,1270,200,42),
+ \qquad K_d=17\quad(5\le d\le220).
+\]
+Also $K_0$ works in every degree.
+\end{lemma}
+
+\begin{proof}
+Set $c=1.51$, $h=.14$. For any $j$ in \eqref{sampling} put
+$u(s)=S_{jd}(s,c^2)$. Cauchy--Schwarz gives
+$S_{jd}(s,t)\succeq u(s)u(t)/u(c^2)$ as kernels when the
+denominator is positive. If $\min_I u\ge l>0$, use $v/u$ in
+\eqref{sampling} to get the constant $u(c^2)/l^2$.
+The bounds follow from the finite checks in
+Section~\ref{compute}. The last assertion follows by applying
+the scalar result in degree zero to each coordinate.
+\end{proof}
+
+\subsection{Interpolate before squaring}
+
+Use the common radial variable $x=(\sqrt{s}-c)/h$, so
+$-1\le x\le1$. In this subsection $y$ is a translation vector.
+Interpolate
+$\exp(2\pi\mathrm i(c+hx)\, u\cdot y)$ in $x$ at the
+$N=52$ roots of the Chebyshev polynomial $T_N$. The pointwise
+error is bounded by
+\[
+       e(y)=a_N|y|^N,\qquad a_N=2(\pi h)^N/N!.
+\]
+Indeed the monic node polynomial is $2^{1-N}T_N$.
+Apply the real interpolation remainder to the real part
+after rotating by the argument of the error.
+For each fixed $y$ and $k$, take $u=k/|k|$. The resulting
+error multiplies $v_k$ by a scalar of absolute value at most
+$e(y)$. By Lemma~\ref{scalar} the change in
+$\int\norm{H_j(v)(\,\cdot+y)}^2\dd\mu$ is at most
+\begin{equation}\label{shift}
+       K_0(2e(y)+e(y)^2)\|v\|^2 .
+\end{equation}
+This estimate is independent of the number of frequencies.
+
+Let $P_d(s,t)$ be the coefficient of $Z_d(u)$ in
+$\fn K(s+t-2\sqrt{st}\,u)$, with $K$ from Lemma~\ref{upper}.
+Write $\wt P_d,\wt G_i,\wt S_{jd}$ for the two-variable
+interpolants, using length in both arguments. They are
+computed from the node matrices. Since each shifted plane
+wave is interpolated separately, their products give exactly
+these interpolants after integration or projection. In particular
+the interpolants of $G_i,S_{jd}$ are positive semidefinite kernels.
+By \eqref{frame} and \eqref{shift},
+\[
+   \sum_d \mathcal G_d(\wt S_{jd})
+           \le (1+10^{-22})\|v\|^2 .
+\]
+This uses $r\int g(|y|)K_0(2e(y)+e(y)^2)\dd y<10^{-22}$.
+
+For $P_d$, approximate the node matrices through degree 220 as
+in Section~\ref{compute}, interpolate the results and call them
+$\bar P_d$. Apply \eqref{shift} to $\int |F|^2\T K$ by writing
+it as $\int K(y)\int|F(x+y)|^2\dd\mu(x)\dd y$.
+The interpolation error and the errors of the node approximation,
+including all higher degrees, give
+\begin{equation}\label{polys}
+  \int |F|^2\T K \ \ge\
+   \sum_{d=0}^{220}\mathcal G_d(\bar P_d)-10^{-8}\|v\|^2 .
+\end{equation}
+The angular expansions at fixed nodes are absolutely convergent
+by the power series estimate below. This justifies integrating
+their finite linear combinations term by term.
+\section{Joint lower bound}
+
+The auxiliary inputs are positive semidefinite matrices
+$M_j$ of order six, $0\le j\le152$. They are given in
+\code{joint/angles.json} as lower triangles in row order.
+The six interpolation sites in the squared variable are
+\[
+  (s_1,\ldots,s_6)=(2,2.1,2.2241172,2.2249155,2.4,2.6).
+\]
+Write $\ell(s)$ for the column of cardinal Lagrange polynomials
+of degree five in $x=(\sqrt{s}-c)/h$ at these sites, and put
+\[
+ D_j(s,t)=\ell(s)^\top M_j\ell(t).
+\]
+Factoring $M_j$ and using each resulting scalar weight in the
+interpolated sampling estimate gives
+\[
+ \sum_d\mathcal G_d(D_j\wt S_{jd})
+       \le(1+10^{-22})\sum_k |v_k|^2D_j(s_k,s_k).
+\]
+Here and below the index on $s_k$ for a reciprocal vector denotes
+its squared length. It is important to charge each input only
+once for the sum over output degrees.
+
+All corrected kernels have degree at most $51+5$ in each variable.
+Use $z(s)=(T_i(x))_{i=0}^{56}$ and define symmetric matrices $A_d$ by
+\[
+    z(s)^\top A_d z(t)=\bar P_d(s,t)+
+       \sum_{j=0}^{152} D_j(s,t)\wt S_{jd}(s,t),\qquad 0\le d\le220 .
+\]
+The following finite decomposition suffices,
+\begin{equation}\label{decomp}
+ A_d=C_d C_d^\top-B_d B_d^\top+E_d,\qquad
+ 10^{-8}+57\sum_{d=0}^{220}K_d\|E_d\|_\infty<.25 ,
+\end{equation}
+where $\|\cdot\|_\infty$ is the maximum absolute row sum.
+The letters in this display denote matrices only. Define
+\begin{align*}
+ \Lambda(s)&=.25+(1+10^{-22})\sum_{j=0}^{152}D_j(s,s)
+             +\sum_{d=0}^{220}K_d\norm{B_d^\top z(s)}^2,\\
+ m&=\sum_{i=1}^6 t_i z(s_i),\qquad (t_1,\ldots,t_6)=(0,2,417,280,2,0),\\
+ U(s)&=2m^\top C_0 C_0^\top z(s)/r,\qquad
+        A_*=\norm{C_0^\top m}^2/r .
+\end{align*}
+
+\begin{lemma}\label{lower}
+With \eqref{decomp} and the preceding notation,
+\begin{equation}\label{lowerbound}
+ \frac rb\int F^2\T K\ \ge\
+       \av{w U-w^2\Lambda}-A_* .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use \eqref{polys} and add the sampling terms with their
+costs subtracted. Only degrees through $152+22$ receive
+sampling terms. The error matrix has operator norm at most
+$\|E_d\|_\infty$ by symmetry. Its contribution is bounded in
+absolute value by
+\[
+ \|E_d\|_\infty\sum_{i=0}^{56}\int
+          \norm{H_d(z_i v)}^2\dd\mu
+        \le 57K_d\|E_d\|_\infty\|v\|^2 .
+\]
+For the negative term use Lemma~\ref{scalar} on each column
+of $B_d$. Together the charges are at most
+$\sum_k |v_k|^2\Lambda(s_k)$. Retain the positive term only
+at degree zero, where Cauchy--Schwarz against the constant
+on the sites gives
+\[
+ \int\Big\|\sum_k v_k\chi_k C_0^\top z(s_k)\Big\|^2\dd\mu
+   \ge b^{-1}\Big\|\sum_k w(s_k)|a_k|^2 C_0^\top z(s_k)\Big\|^2 .
+\]
+Multiplying by $r/b$ gives $r^{-1}\|C_0^\top\av{w z}\|^2$ on
+the right. Take its tangent at $\av{w z}=m$.
+\end{proof}
+
+\subsection{Combining the two sides}\label{limits}
+
+Choose $w=\fn E$ on $I$ and zero elsewhere. The calculations
+in Section~\ref{compute} give \eqref{decomp}, $A_*<346376$,
+\begin{equation}\label{total}
+    346376+\gamma r^2\int_{\R^{16}}Zp^2<5357312,
+\end{equation}
+and the pointwise lower bound on $I$,
+\begin{align}
+  Y\le {}&\fn E\big(U+2\gamma r\widehat{Zp}-\alpha\fn R\big)
+       -\fn E^2\big(\Lambda+R_0+\gamma H^2\big)
+       -r\fn R\,\widehat{(p^2-\alpha p)}\notag\\
+   &-c_R\fn R^2-c_g\big((\fn E-\fn g_+)^2+(\fn E-\fn g_-)^2\big).
+   \label{minor}
+\end{align}
+In particular the large term with coefficient $c_E$ disappears
+on the whole band. Off $I$ we get precisely $-L$. This proves
+\eqref{ineq} from the two lemmas for every periodic packing.
+
+For clarity about end points in the limiting assertion, one
+may first use a slightly larger closed interval than $I$ for
+the two lemmas, while keeping the polynomial coefficients
+and the six interpolation sites fixed. We justify this step
+below. Take continuous weights equal to $\fn E$ on $I$, zero
+off the larger interval and linearly tapered as multiples
+of $\fn E$ in the two gaps. For each such weight the combined
+inequality before \eqref{minor} passes to the limit. Indeed
+one can periodize samples after removing a boundary layer.
+For cubes the layer has negligible relative volume and the
+offset measures converge on compact sets by separation.
+For balls one needs the averaging argument given below.
+Local masses of the offset measures are uniformly bounded
+by separation. For their positive Fourier transforms use
+translated Gaussian majorants and bound the corresponding
+physical pairing in absolute value. Thus continuous tests
+of rapid decay are allowed. Finally shrink the larger interval
+to $I$ by bounded convergence on compact sets. This retains
+both end points. No continuity of the lower table is needed.
+Here are the two approximation details. All sampling bounds
+for $d\le220$ hold with strict slack, using a fixed successful
+$j$ for each degree. The scalar bound in degree zero gives the
+same uniform extension for all higher degrees. For the plane
+wave remainder replace $2^{1-N}$ by the maximum of the same
+monic node polynomial in absolute value on the enlarged
+interval in $x$. This constant, the maximum of the sum of
+squared cardinal polynomials used for node errors, and the
+bound $57$ on $\|z\|^2$ vary continuously with the end points.
+The strict margins in the sampling, shift, node and residual
+checks therefore suffice on some larger interval. None of the
+fixed matrix comparisons needs to change.
+
+For a sample ball of radius $R'$ keep all whole mesh cubes of
+side $\sqrt{R'}$ inside it. Discard points at distance below one
+from their cube boundary and arrange the remaining cubes side by side in
+one rectangular period. Adjacent copies are separated by at
+least two. Both discarded volume and discarded point count
+are $o((R')^{16})$, by the volume estimate for the boundary
+layer and disjoint unit balls. For every fixed offset range the
+same estimates hold with the boundary layers increased by
+that range. Thus the new periodic data have the same limits
+of density and of compactly tested offsets. This finishes the
+proof of Theorem~\ref{main} subject to the computational checks.
+\section{Finite verification}\label{compute}
+
+The calculations are in \code{joint} and \code{arc}.
+Use rational arithmetic and Arb real balls throughout verification.
+Numerical diagonalizations only supply candidate factors, with a
+separate test of their residuals.
+
+\subsection{Physical inequalities}\label{physical}
+
+In \code{joint/six.py} we first check $p$ by bounding its
+derivative in squared radius on 32 intervals. Majorize
+\[
+ R/r,\quad |E|/r,\quad g_+/r-p,\quad -g_-/r
+\]
+by nonnegative combinations of the open unit ball indicator,
+$g$ from \eqref{frame}, and spherical averages of translates
+of $g$ by lengths $j/25$. Each of these gauges has sum at most
+one over the translated sites. The keys $-1,0,j>0$ in
+\code{joint/weights.json} are used in that order. The check is
+the interval argument of \cite{profile} with the following
+parameters. Entries under cost include the tail and absolute
+value at frequency zero for the last three rows. The first
+uses $R_0>0$.
+\[
+\begin{array}{lrrr}
+\toprule
+ & \text{bins per unit length}& \text{outer radius}&\text{cost below}\\
+\midrule
+ R&144&27&154461000000\\
+ E&384&14&28020\\
+ g_+&1024&14&629\\
+ g_-&1024&14&337\\
+\bottomrule
+\end{array}
+\]
+For a translated quadratic gauge at radius $y$ with translation
+length $z$, its value is
+$yz\,\EE(U-t)_+$, $t=(y^2+z^2-2)/(2yz)$, where $U$ is one
+spherical coordinate. Take the larger end point value of $t$
+on a bin away from zero and the smaller end point of $y$.
+The density of $U$ on $[-1,1]$ is $c_0(1-u^2)^{13/2}$ with
+$c_0>1.519$. For $t<0$ use
+$\max(-t,1.519/15-t/2)$. For $0\le t\le1$ integrate on $[t,1]$
+using $\sqrt{1+u}\ge 1+.414u$ there. A zero lower bound always
+suffices in the first bin for the translated gauges.
+
+For the Gaussian polynomials, centre the polynomial in
+$a|x|^2$ on each bin and sum absolute nonconstant coefficients
+in the normalized variable. For the upper filter subtract
+$p$ before bounding the polynomial, using the cubic Taylor
+lower bound on the exponential of the centred argument.
+The bin at radius one starts outside the open ball. Bound the
+remaining spatial tails by counting at most $(n+2)^{16}$
+centres at radii $[n,n+1)$ and using a geometric majorant.
+All four tails are below $10^{-40}$. These computations
+give \eqref{caps}.
+
+\subsection{Sampling and shift constants}
+
+Code \code{arc/constants.py} uses \code{gauge/sampling16.py}
+with reference $c^2$ and relative half-width $h/c$.
+For Lemma~\ref{scalar}, expand $\omega_i$ in powers of
+$y/\sqrt 2$ through the first 64 terms. For all $s\in I$
+the remainder is at most twice the first omitted absolute
+term evaluated at the largest length and radius, by the
+ratio test. For products use $|\omega_i|\le1$ and include
+both errors. The radial moment after taking out
+$256\vol(B_1)$ for the $(y/\sqrt 2)^{2n}$ term is
+\[
+    16\int_0^1 u^{15+2n}(1-u^2)\dd u
+            =\frac{8}{(8+n)(9+n)} .
+\]
+Bound the polynomial $u(s)$ of that lemma, up to the stated
+error, by the sum of absolute nonconstant coefficients in $x$
+around its constant term. Search $0\le j\le220$.
+The resulting bounds in degrees zero through four are
+$154820.784$, $10253.413$, $1267.806$, $199.654$ and $41.397$.
+The maximum thereafter is at most $16.710$. Product
+coefficients $\pi_{ijd}$ use the recurrence
+\[
+ t Z_d(t)=\frac{d+14}{2d+14}Z_{d+1}(t)+\frac{d}{2d+14}Z_{d-1}(t)
+\]
+with a zero last term at $d=0$.
+
+For \eqref{shift}, integrate the right side against $|K|$.
+For an even exponent $l$ and $t=a|y|^2$ write the radial
+measure of $R$ as $e^{-t}P(t)t^7\dd t/7!$. For any $0<\eta<2$,
+Cauchy--Schwarz bounds the $l$th absolute radial moment of $R$
+by
+\[
+ \frac{1}{7!a^{l/2}}
+ \left(\int_0^\infty e^{-(2-\eta)t}P(t)^2t^7\dd t
+                    \frac{(7+l)!}{\eta^{8+l}}\right)^{1/2}.
+\]
+Use $\eta=(l+8)/(2(\deg P+1+l))$, $l=N,2N$, and add the
+corresponding moment of $\gamma r Q$. This gives a total
+interpolation cost below $2.3\cdot10^{-11}$ per $\|v\|^2$.
+For the sampling comparisons the support $|y|\le\sqrt 2$
+alone, with $\int g=256\vol(B_1)/9$, gives cost below $10^{-73}$.
+\subsection{Angular polynomial verification}
+
+At each of the 1378 unordered node pairs including the diagonal,
+\code{arc/nodes.py} expands $\fn K(s+t-2\sqrt{st}\,u)$ in
+powers of $u$. The Gaussian term is a polynomial times
+$e^{-A+Bu}$ with $A,B>0$. Keep 400 terms of $e^{Bu}$.
+The error in absolute sum of coefficients is at most twice
+the first omitted term times $e^{-A}$ times the polynomial
+coefficient norm. For $\fn Q$ use the first 94 terms of
+\begin{equation}\label{ballseries}
+ \widehat f(s)=\sum_{j\ge0}\frac{7!(-\pi^2s)^j}{j!(7+j)!}
+   \int_{\R^{16}} |x|^{2j} f(x)\dd x
+\end{equation}
+for a nonnegative radial function supported in the unit ball.
+Bound the absolute sum of the tail after substitution by
+twice the first omitted absolute scalar coefficient at
+$s+t+2\sqrt{st}$, with the moment enlarged to $\int Q$.
+
+Each power of $u$ expands in zonal polynomials with nonnegative
+coefficients summing to one by the recurrence above. Keep
+powers through 389 and sum the omitted absolute coefficients.
+For the retained powers include the contribution above
+zonal degree 220 in the error. The total is below $10^{-18}$
+per pair before rounding. Round each of the 221 retained
+zonal coefficients with error below $2\cdot10^{-36}$.
+If $l_i(x)$ are the $N$ cardinal polynomials on the Chebyshev
+roots, discrete orthogonality gives $\sum_i l_i(x)^2\le2$
+on $[-1,1]$. To sum the errors in $\mathcal G_d$, apply
+Cauchy--Schwarz to each pair of $H_d(l_i v),H_d(l_j v)$ and
+use the uniform constant $K_0$. Thus the rounding and zonal
+errors together cost at most
+\[
+  2N K_0(10^{-18}+442\cdot10^{-36})\|v\|^2 .
+\]
+This completes \eqref{polys}.
+
+The code \code{arc/forms.py} assembles $A_d$ by interpolation
+and multiplication. For the $G_i$ use the same moment rule as
+above with 68 terms at the nodes. The matrices $M_j$ are
+checked by elimination with positive pivots. Bidegree at most
+$(56,56)$ permits exact change of basis via the 57 Chebyshev
+roots. This step uses the full coefficient matrix of the
+bivariate polynomial.
+
+\subsection{Factors and the lower table}
+
+To find candidates for \eqref{decomp} in \code{arc/split.py},
+weight the basis by the second moment matrix of $z(s)$ on
+the twelve points $s_i\pm .003$, using weights proportional
+to the estimated mass times squared amplitude at $s_i$.
+Add $10^{-9}$ times the identity. For a square factor $X$
+of this matrix, compute the negative part of $X^\top A_d X$
+and undo the congruence to get $B_d B_d^\top$.
+Take the positive part of $A_d+B_dB_d^\top$ to find $C_d$.
+This procedure just chooses numbers. Arbitrary real matrices
+of the right size are allowed if the checks pass.
+
+Regard the proposed floating point entries of $B_d,C_d$ as
+exact inputs. Form both products afresh using real balls.
+The check uses the upper bounds for the row sums in
+\eqref{decomp}. It also gives $A_*<346376$. Compute
+$U,\Lambda$ as Chebyshev polynomials of degrees at most 56 and
+112 respectively using $2T_i T_j=T_{i+j}+T_{|i-j|}$. Round
+their coefficients in units of $10^{-7}$ and verify that
+the total absolute error for each is below $.0001$. In checking
+\eqref{minor} decrease the rounded $U$ by $.02$ and increase
+the rounded $\Lambda$ by $.50$. This is valid since
+$\fn E>.18$ throughout $I$.
+
+In \code{arc/band.py} use $s=(c+hx)^2$ and check each lower
+bound in the table separately. Take 90 terms for the
+exponential of the nonconstant part of each Gaussian exponent.
+The ratio test in the coefficient norm bounds the error after
+multiplication by the other factors of that Gaussian polynomial
+by $10^{-60}$. For the two ball transforms use 82 terms of
+\eqref{ballseries} with error below $10^{-90}$. Enclose the
+errors as constant-term intervals. Rescale each subinterval
+in $x$ to $[-1,1]$ and test that the constant term exceeds the
+sum of absolute nonconstant coefficients, bisecting if needed.
+In one run the quadratic row took 20 subintervals and each
+constant row at most nine. Use the same procedure to check
+$\fn E>.18$. The direct checks of $R_0$ and \eqref{total}
+use just scalar arithmetic and integration of polynomials
+on the unit ball. This completes the proof of Theorem~\ref{main}.
+
+\section{Evaluation on the examples}\label{exampleproof}
+
+The four examples use the shell lists from \cite{pair} with
+the perturbations given in \code{genuine/move.txt},
+\code{filtered/move2.txt} and \code{gaps/adjust.txt} respectively
+for the last three. Their discrete physical shells agree.
+For all four, \code{arc/models.py} verifies the three original
+and three cubic taper conditions by integrating the corresponding
+polynomials as in \cite{nine}. At contact the count is 6800.
+
+Write $m$ for the mass at the two main squared frequencies and
+put $L_{\rm out}=\int_{I^c} L\,\dd\beta$.
+The part of $L_{\rm out}$ from the continuous density of
+$\beta$ is denoted by $L_{\rm cont}$. Using the exact inputs
+gives the following values, with errors below $.00001$ in $m$
+and $.02$ in the other two columns.
+\[
+\begin{array}{lrrr}
+\toprule
+ & m & L_{\rm cont} & L_{\rm out}\\
+\midrule
+ \text{original}&700.58359&16832.46&128509.56\\
+ \text{first change}&700.58548&16832.42&130018.94\\
+ \text{second change}&700.58715&16832.40&132716.68\\
+ \text{four extra spheres}&696.76327&17096.71&128756.87\\
+\bottomrule
+\end{array}
+\]
+
+Here are details on the continuous part, which is important
+even after the main peak is removed. Use the Jacobi solution
+in \cite{pair} for the compact corrections. The density on
+$s\ge9.5$ with respect to frequency volume is one plus the
+transforms of the discrete physical shells away from zero and
+the correction on the physical ball of radius two. In
+\code{joint/values.py} use its 610-term expansion through
+$s=90$ with the uniform error from \cite{one}. The integrals
+of Gaussian polynomials and their squares are evaluated by
+integration by parts. For the mixed term multiply $\fn R$
+by the 240-term polynomial in \eqref{ballseries} for
+$f=p^2-\alpha p$, with error below $10^{-80}$ through 90.
+To bound the cost of the density error use Cauchy--Schwarz
+with $\int|\fn f|^2=\int f^2$. The tails past 90 use the
+same identity, the integrated Gaussian squares and the
+uniform bound on the density from the shell masses and the
+$L^1$ norm of the compact correction. The discrete frequencies
+are all below 90.
+
+The independent calculation \code{joint/dual.py} uses the
+power basis solution to the two compact equations from
+\cite{pair}. Integrate the inverse Gaussian polynomial
+against the physical data and include the correction on
+the spectral ball as in \cite{levels}. Here the bound for
+the 240-term truncation on the entire half-line uses the
+absolute cosine remainder, integrated against a Gaussian
+majorant term by term. Both methods agree to within $.002$
+in $L_{\rm cont}$ at each example.
+
+Finally the four extra masses in the last row are
+$.170422,1.188018,2.843420,.501579$ in order. Even moving
+each as allowed in Theorem~\ref{examples} costs at most
+$169321.061$ in total by the constant rows of the table.
+For all rows combined with their respective extra costs the
+upper bound is $298078$. Convexity preserves this bound and
+$m\ge696.75$. Including the $1900$ additional exterior cost
+still gives less than $300000$, contradicting
+Corollary~\ref{spread}. The original main distributions have
+absolute mean offset below $.000002$ and both squared
+frequencies are within $.0005$ of $q$. This proves
+Theorem~\ref{examples}.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\raggedright
+\bibitem{tapered} Unrestricted bound by weighted contacts, \code{tapered/tapered.pdf}.
+\bibitem{cubic} Cubic weighted kissing bounds, \code{power/quadratic/cubic.pdf}.
+\bibitem{pair} Construction of a positive Fourier pair, \code{inertia/thick/pair/twosides.pdf}.
+\bibitem{profile} The wave inequality, \code{inertia/physical/profilewave.pdf}.
+\bibitem{one} Gaussian polynomials and perturbations, \code{inertia/physical/onepair.pdf}.
+\bibitem{levels} Clipping levels, \code{inertia/physical/levels/levels.pdf}.
+\bibitem{nine} A nine-frequency obstruction, \code{inertia/physical/gaps/nine.pdf}.
+\end{thebibliography}
+\end{document}

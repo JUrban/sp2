@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 19:30 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 19:59 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Any rational periodic violation under the complementary sign now needs a squared distance with denominator divisible by four. Try the case of quarter-integer squared distances. Derive a mass product on the top binary labels, with separate bits for changes by one half and by one. Test the first reductions on an actual half-grid block before generalizing to arbitrary lattices.
+**First decision.** Try a weighted word argument on the integer squared grid of polar rank two with both odd residues. See [the transfer plan](integer/neighbor/plan.md). The complementary sign problem still needs uniform control of denominators divisible by four. Keep angular and pair-only improvements secondary.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

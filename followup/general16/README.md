@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A quarter-grid result](repeated/fourth/zero/README.md)** · [Five-page proof](repeated/fourth/zero/oddgrid.pdf). The sharp sign-restricted bound holds on half an integral lattice, allowing the lattice to be odd. In the half-integral squared case a positive part of any set above mass 15.945 has half-integral squared distances to all real points passing the sign test simultaneously.
+
 **[A sharp bound for the full mixed denominator class](repeated/mixed/twice/finish/README.md)** · [Five-page proof](repeated/mixed/twice/finish/mixed.pdf) · [Run 57 checks](repeated/mixed/twice/finish/check.sh). In dimension sixteen with one weak sign of $\sin(\pi d/2)$ on all squared distances $d$, Barnes–Wall is optimal if all $d$ are rational and their reduced denominators are not divisible by four. One noninteger $d$ costs at least $1/16000$ of the target density. This completes the mixed cases left open in the earlier notes below. The unrestricted problem is open.
 
 **The large subset has integral squared distances.** [Proof](repeated/mixed/twice/integer/integral.pdf) · [Checks](repeated/mixed/twice/integer/README.md). Above $39/40$ of the target on half an even unimodular lattice with a sign rule, one qualifying point off the eighth grid forces integral squared distances on this subset. This applies to the large row for mixed denominators. More than $90\%$ of the target is on a kernel with roots $D_8^2,D_4^4$ or $A_1^{16}$. The full mixed case is still open.

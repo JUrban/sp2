@@ -45,6 +45,25 @@ def figures(path):
         "mean",
         round(float(m), 4),
     )
+    # Two support slices. The first is obtuse after projecting out the pair.
+    # The second violates even a directional allowance with the endpoints removed.
+    from itertools import permutations
+
+    def degree(l):
+        num = den = 0
+        for i, j, k, w in d["orbits"]:
+            for a, b, c in permutations([i, j, k]):
+                if a == l:
+                    den += w
+                    if b == c == 0:
+                        num += w
+        return (n - 2) * Q(num, den)
+
+    t = [Q(z, d["base"]) for z in d["cos"]]
+    assert 2 * t[0] > 1 + t[4] and degree(4) > 22
+    score = degree(6) * (4 * t[0] ** 2 / (1 + t[6]) - 1)
+    assert score > Q(7, 5) and (1 - 15 * h / 4) * score > Q(13, 10)
+    print("degree", round(float(degree(4)), 5), "direction", round(float(score), 5))
 
 
 for a in sys.argv[1:]:

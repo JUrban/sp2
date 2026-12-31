@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Exact occupancy with a restriction on odd squared distances},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ODD DISTANCES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\alf}{\alpha}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Exact occupancy with a restriction\\[3pt]
+on odd squared distances}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+Let a set with integer squared distances generate a lattice by its
+differences. Suppose that all odd squared distances are three modulo
+four, or more generally that each pair of classes modulo twice the
+lattice has a prescribed residue for odd squared distances. If twice
+the product has binary rank $2r\ge10$, the maximum possible fraction
+of occupied sites is
+$4^{-r}((3/2)^r+r/2^r)$. This sharpens the earlier asymptotic
+estimate. We give equality conditions and examples with minimum
+separation at least two. The argument charges each group of rejected
+labels to a representative which itself can meet very little
+accepted mass if the group is expensive.
+\end{abstract}
+
+\section{A finite problem}
+
+Let $W$ be a vector space of dimension $2r$ over $\F_2$ with a
+nondegenerate alternating form $[\, ,\,]$. Let $A$ be a set of
+labels $i=(c_i,q_i)$ from $W\times\F_2$. Assume the $c_i$ affinely
+span $W$. Write $j\sim i$ for
+\[
+          q_i+q_j+[c_i,c_j]=1 .
+\]
+Define
+\begin{equation}\label{weights}
+ U_i=\operatorname{span}\{c_i+c_j:j\sim i\},\qquad
+ k_i=\dim U_i,\qquad w_i=2^{-k_i}.
+\end{equation}
+One is free to translate by any label $(d,e)$, by the map
+\[
+ (c,q)\longmapsto(c+d,q+e+[c,d]).
+\]
+This preserves adjacency and all $U_i$.
+
+\begin{theorem}\label{exact}
+Let $\alf=3/2$. For $r\ge5$,
+\begin{equation}\label{exactbound}
+               \sum_{i\in A}w_i\le\alf^r+r\,2^{-r}.
+\end{equation}
+Equality holds exactly for the following sets up to translation.
+Take all $(c,0)$ for $c$ in a totally isotropic $r$-space $T$,
+and $r$ further labels with no edges among themselves whose
+pairings with $T$ form a basis of $T^*$.
+\end{theorem}
+
+We will also use the intermediate estimates below with actual
+occupancies $0\le f_i\le w_i$. Including labels with zero occupancy
+in the graph is important. They can still constrain the other
+vertices.
+\section{The cost of a rejection}
+
+Order $A$ by increasing $k_i$, ties arbitrary. Accept a vertex if
+it has no earlier accepted neighbor. The accepted vertices form an
+independent set $I$. Translate to put the first one at $(0,0)$.
+Then on $I$ all bits vanish, and the projections are distinct and
+span a totally isotropic space $T$ of dimension $t\le r$. For any
+$j\in A$ its adjacency function on $I$ is the restriction of
+\[
+           \ell_j(c)=q_j+[c,c_j]\qquad(c\in T).
+\]
+Put $F=\sum_{i\in I}f_i$ and $D=\sum_{i\notin I}f_i$.
+The following observation from \cite{occ} is useful on subsets too.
+
+\begin{lemma}\label{witness}
+Accepted labels in an affine space of dimension $b$ have total
+mass at most $\alf^b$.
+\end{lemma}
+\begin{proof}
+Choose $t$ witnesses in $A$ whose linear parts $[\,\cdot\,,c_j]$
+form a basis on $T$, possible by spanning. Their adjacency functions
+give affine coordinates on $T$. For $i\in I$, write $\beta(i)$
+for its binary coordinate word. We have
+$k_i\ge|\beta(i)|$, the number of ones. Indeed the differences
+$c_i+c_j$ with these witnesses have independent restrictions as
+functionals on $T$, since $T$ is isotropic. From a $b$-dimensional
+affine space of words one can select $b$ coordinates giving an
+injection. Summing $2^{-\#\text{ones}}$ on those coordinates gives
+$(1+1/2)^b$. For smaller affine dimension the bound only improves.
+\end{proof}
+
+Assign each rejected label to its first accepted neighbor. Call
+the labels assigned to $i$ a group and use only nonempty groups.
+In each choose a representative $j$ minimizing $k_j$ there.
+The parameter of this group is
+\begin{equation}\label{price}
+              x=2^{k_j-k_i-1}\in\{1/2,1,2,4,\dots\}.
+\end{equation}
+The group at the very first vertex, if present, will be called
+initial.
+
+\begin{lemma}\label{groups}
+There are at most $t+1$ groups. A group of parameter $x$ has
+mass at most $1/(4x)$, with $1/(2x)$ allowed for the initial
+group. If the bits are given by a quadratic form on $W$ with
+polar form $[\, ,\,]$, the initial group has mass at most $3/(8x)$.
+
+The representative has accepted neighbors of total mass at most $x$.
+There is just one possible exception. When its projection belongs
+to $T$ its function is identically one, and then $F\le 2x$.
+This exception is impossible in the quadratic form case.
+For any $s\le t$ groups without the exception, of parameters
+$x_1,\dots,x_s$,
+\begin{equation}\label{trade}
+             F\le \alf^{t-s}+\sum_{a=1}^s x_a .
+\end{equation}
+\end{lemma}
+\begin{proof}
+List the groups in order of their accepted vertices. The values
+of $\ell_j$ for the representatives on these vertices give a
+triangular matrix with unit diagonal. Thus the functions are
+linearly independent in the $(t+1)$-dimensional space of affine
+functions on $T$.
+
+The members $h$ of a group at $i$ have distinct differences
+$c_i+c_h\in U_i$, since adjacency determines the bit given the
+projection. For every group other than the initial one we have
+$q_h=0$, since $h$ was not assigned to $(0,0)$. Thus
+$[c_i,c_i+c_h]=1$, allowing at most $2^{k_i-1}$ such elements.
+In the initial group use $2^{k_i}$. In the quadratic form case
+the bit rule persists under the translation, and at most
+$3\cdot2^{k_i}/4$ elements of $U_i$ have value one. Indeed if
+the polar form vanishes there the restriction is linear.
+Otherwise split into cosets of a plane with nonzero polar pairing,
+on each of which the four values sum to one modulo two.
+Multiplying by the largest possible mass $2^{-k_j}$ gives the
+claimed contributions.
+
+Now consider accepted neighbors $h$ of $j$. Their projections lie
+in $T\cap(c_j+U_j)$ and each $k_h\ge k_i$ by first assignment.
+If $c_j\notin T$ the intersection has dimension at most $k_j-1$,
+since dimension $k_j$ would put $c_j+U_j$ in $T$. This proves
+the bound $x$. If $c_j\in T$ then $\ell_j$ is constant one
+and the dimension bound $k_j$ gives $F\le2x$. In the quadratic
+form case the form vanishes on $T$, ruling this out.
+
+Finally the simultaneous zero set on $T$ of the $s$ selected
+functions is empty or has dimension $t-s$. Indeed if nonempty
+one may take a common zero as origin and use independence.
+Apply Lemma~\ref{witness} there and sum the $s$ neighbor bounds.
+\end{proof}
+\section{A heavy independent set}
+
+\begin{lemma}\label{high}
+If $r\ge5$ and $F+D\ge\alf^r+r\,2^{-r}$, then $F>8\alf^r/9$.
+\end{lemma}
+\begin{proof}
+Denote the three smallest group parameters by $x\le y\le z$,
+using infinity for any missing term. We have
+\[
+           D\le\frac{1}{2x}+\frac{r}{4y}
+           \le\frac{r+2}{4x}.
+\]
+An exceptional representative with parameter at most one would
+give $F\le2$ and $D\le(r+2)/2$, too small. Thus we can always
+use \eqref{trade} for parameters at most one, with exponent
+$r-s$ in place of $t-s$. Even if $s=t+1\le r$, the simultaneous
+zero set is empty and the bound still holds.
+If $x\ge2$ then $D\le(r+2)/8<\alf^r/9+r\,2^{-r}$,
+as required. At $r=5$ this is immediate and from $r=6$ on
+even $\alf^r/9$ suffices by growth. For $r\ge6$ the other
+possibilities are ruled out by the following bounds.
+\[
+\begin{array}{lcc}
+\toprule
+ & F & D \\
+\midrule
+ x=1                     &\alf^{r-1}+1 &(r+2)/4\\
+ x=1/2,\ y\ge1           &\alf^{r-1}+1/2 &1+r/4\\
+ x=y=1/2                 &\alf^{r-2}+1 &(r+2)/2\\
+\bottomrule
+\end{array}
+\]
+In each row the sum is below $\alf^r$ at six and stays so
+since the difference between the two powers grows by a
+factor $3/2$ per step. At five use the finer table below.
+Every sum is strictly below $31/4$.
+\[
+\begin{array}{lcc}
+\toprule
+ & F & D \\
+\midrule
+ x=y=1                     &\alf^3+2 &7/4\\
+ x=1,\ y\ge2               &\alf^4+1 &1/2+5/8\\
+ x=1/2,\ y\ge2             &\alf^4+1/2 &1+5/8\\
+ x=1/2,\ y=1               &\alf^3+3/2 &1+5/4\\
+ x=y=1/2,\ z\ge1           &\alf^3+1 &1+1/2+4/4\\
+ x=y=z=1/2                 &\alf^2+3/2 &7/2\\
+\bottomrule
+\end{array}
+\]
+\end{proof}
+\section{The cost of an extra witness}
+
+\begin{proof}[Proof of Theorem~\ref{exact}]
+Take $f_i=w_i$ and suppose the left side in \eqref{exactbound}
+is at least the right side. By Lemmas~\ref{witness}
+and~\ref{high}, $t=r$. Fix the $r$ witnesses of
+Lemma~\ref{witness}. They are all outside $I$. If for one witness
+$j$ the accepted neighbors had affine dimension at most $r-2$,
+their total weight would be at most $\alf^{r-2}/2$. Indeed its
+coordinate is fixed at one and we can use at most $r-2$ other
+coordinates for an injection. The rest contribute at most
+$\alf^{r-1}$, so $F\le8\alf^r/9$, impossible. As $c_j$ is outside
+$T$, affine dimension $r-1$ of its neighbors now gives $k_j\ge r$.
+Suppose there were another rejected label $h$. Its adjacency
+function is $e+\sum_{a\in J}\beta_a$ for a bit $e$ and some
+set of coordinates $J$. On the word cube give each word $\beta$
+probability $2^{-|\beta|}/\alf^r$, so the bits are independent
+with probability $1/3$ of one. We claim that on a set of
+probability at least $1/3$ the bound $2^{-|\beta|}$ for the
+accepted weight must be halved, counting absent words as weight
+zero.
+
+\begin{itemize}
+\item For $|J|\ge2$ the function is one with probability at
+least $(1-3^{-|J|})/2\ge4/9$. The probability that every
+bit in $J$ is one is at most $1/9$. On the difference, the
+extra neighbor contributes a new direction even on restriction
+of the pairings to $T$, since some bit of $J$ is missing among
+the incident witnesses.
+\item With one bit and $e=1$ the same independence holds whenever
+that bit is zero. With one bit and $e=0$, take the words where
+it is one. The two labels with that function have distinct
+projections, since the functions also determine the bits $q$ by
+evaluation at zero. The sum of the two differences is nonzero
+in $T^\perp=T$, so adds a new direction to the independent
+differences from the incident witnesses.
+\item A constant function has to be one since $h$ was rejected.
+Its difference contributes a vector in $T$, nonzero except
+possibly at one word, of probability at most $\alf^{-r}$.
+\end{itemize}
+This proves the claim. It gives $F\le(5/6)\alf^r$, impossible.
+Thus the $r$ witnesses exhaust the rejected set, each contributing
+at most $2^{-r}$. The theorem's bound follows.
+
+Equality requires all words present and $k_j=r$ for every
+witness. A witness's differences from its accepted neighbors
+already span $r$ dimensions within $T+\F_2 c_j$. An edge to
+a different witness would add a dimension by independence
+modulo $T$, so there are no such edges. Conversely, for the
+sets in the statement, each witness sees an entire affine
+hyperplane of the cube. Its differences have rank exactly $r$,
+and each cube vertex has rank exactly its incidence weight.
+This proves equality in the other direction.
+\end{proof}
+\section{Passage to lattice occupancy}
+
+For a discrete set $P$ put
+\[
+  \dens(P)=\limsup_{R\to\infty}\sup_a
+                 \#(P\cap B_R(a))/\vol B_R(a).
+\]
+Assume all squared distances are integers. Translate one point
+to zero and work in the span. Then $M=\Z P$ is a lattice.
+Indeed $2x\cdot y$ is integral on $M$ by polarization, giving
+discreteness by testing against a basis from $P$. Also
+$|x|^2$ is integral on $M$ by expansion. On $V=M/2M$ we have
+the quadratic form $q(x)=|x|^2\bmod2$, with polar form
+$B(x,y)=2x\cdot y\bmod2$. Write $\rk B=2r$, $H=\ker B$ and
+$W=V/H$. Give $W$ the induced alternating form. Call the fraction
+$\eta=\dens(P)\cov M$ the occupancy.
+
+\begin{cor}\label{occup}
+Suppose that for each pair of classes modulo $2M$ between
+which the squared distances are odd, those in $P$ have a
+single residue modulo four. If $r\ge5$, then
+\[
+       \eta\le
+       \frac{\alf^r+r\,2^{-r}}{4^r}
+       \begin{cases}
+         1 & q|_H=0,\\
+         1/2 & q|_H\ne0 .
+       \end{cases}
+\]
+The second bound is strict. The first is attained, even for
+minimum separation at least two with all odd squared distances
+three modulo four.
+\end{cor}
+
+\begin{proof}
+Use as labels the pairs $(c_x,q(x))$ realized by points of
+$P$, with $c_x$ the projection to $W$. Their projections span.
+Adjacency means that the squared distance is odd. There are
+$4^r$ possible labels on $M$ when $q|_H=0$, twice that many
+otherwise, each made up of the same number of classes modulo
+$2M$, by linearity of $q$ on $H$.
+
+If $x,x+2v\in P$ are in the same class of label $i$, every
+neighbor label $j$ has a representative $y\in P$ with
+\[
+     0\equiv |x+2v-y|^2-|x-y|^2
+       \equiv4v\cdot(x-y)\pmod4 .
+\]
+Thus $c_v\in U_i^\perp$. The occupied sites in that class
+lie in one coset of an index-$2^{k_i}$ sublattice of $2M$.
+This bounds the occupied fraction of the class by $w_i$, by
+comparison with translates of a fundamental cell. The error
+in counting in a ball is $O_M(R^{d-1})$ in dimension $d$,
+uniformly in its center, since all the sublattices contain $4M$.
+Hence the occupancy bound follows from Theorem~\ref{exact}.
+For equality, translate by a site of the first accepted label.
+Suppose $q|_H$ is nonzero. On $V$ write a vector as $(c,u)$
+using a linear section of the projection to $W$, so
+$q(c,u)=Q(c)+\lambda(u)$ for a quadratic form $Q$ and nonzero
+linear form $\lambda$. On the cube $T$ of Theorem~\ref{exact},
+$Q$ restricts to a linear form because the polar form vanishes
+there. Extend this linear form to $W$ by prescribing
+$Q(c_j)+q_j$ at each witness projection. Those projections give
+a basis modulo $T$, so this is possible. The resulting linear
+form takes value $\lambda(u)$ on every projected site $c$ with
+lift $(c,u)$ in $P$. This contradicts generation of $V$.
+
+For sharpness take the construction in \cite{occ}. Use $r$
+orthogonal planes, in each a lattice basis $e_i,f_i$ of squared
+lengths two and product $1/2$. Take all binary sums $u$ of
+the $e_i$ as labels, and the $r$ labels of $f_i$. If $u$ uses
+$b$ terms represent it by $u$ for odd $b$, by $3u$ for even
+$b$. Use $f_i$ unchanged. Between these representatives odd
+squared distances occur exactly between a sum and an $f_i$
+on its support, giving $2b+1$ or $18b-1$, respectively, both
+three modulo four. In each class include every shift $2v$
+with $c_v\in U_i^\perp$ for its label $i$. The congruence
+calculation above shows preservation of the odd residues,
+moving one endpoint at a time. The representatives include
+zero and the lattice basis. Every class attains its weight
+and the graph has the equality form in Theorem~\ref{exact}.
+Finally scale everything by three. This preserves the
+congruences and the occupancy, with separation at least three
+since the original squared norms are integral.
+\end{proof}
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{occ}
+\emph{Occupancy and odd squared distances modulo four},
+earlier draft in this repository,
+\href{../../defect/interpolate/full/even/quad/reverse/occupancy/occupancy.pdf}{occupancy.pdf},
+Sections 2--4.
+\end{thebibliography}
+\end{document}

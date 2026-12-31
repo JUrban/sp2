@@ -1,0 +1,475 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Ternary phases and three vacancy layers in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TERNARY PHASES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Ternary phases and three vacancy layers\\[3pt]
+in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+Let $U$ be an even unimodular lattice of rank sixteen.
+On $U/\sqrt3$ the Barnes--Wall packing bound holds if
+squared distances avoid the open intervals $(4k,4k+2)$.
+The argument combines a second moment of the mass in
+incompatible classes with root counts on three parallel
+layers of an auxiliary lattice. We get a strict gap unless
+the centers lie in a translate of an even unimodular
+lattice. The same proof works with the signs of the
+distance intervals reversed.
+\end{abstract}
+
+\section{Statement}
+
+Let $U$ be even unimodular of rank sixteen, thus either
+$D_{16}^+$ or $E_8\oplus E_8$ up to isometry by Witt's
+classification \cite{root}. Set
+\[
+           N=U/\sqrt3,\qquad K=\sqrt3 U=3N=N^*.
+\]
+Let $P\subset N$ have mutual distances at least two,
+and use upper uniform number density
+\[
+         \dens(P)=\limsup_{R\to\infty}\sup_a
+               \#(P\cap B_R(a))/\vol B_R(a).
+\]
+For squared distances write $w(x,y)=3|x-y|^2/2$,
+always an integer on $N$.
+
+\begin{theorem}\label{main}
+Assume either of the following conditions on all pairs
+of sites in $P$,
+\begin{align}
+  w(x,y)\bmod6&\in\{0,3,4,5\},\quad\text{or}\label{band}\\
+  w(x,y)\bmod6&\in\{0,3,1,2\}.\label{other}
+\end{align}
+Then $\dens(P)\le1/16$, and if $\dens(P)>(1-1/4096)/16$
+the sites lie in one translate of an even unimodular lattice
+between $K$ and $N$. The ordinary ball density bound
+$\pi^8/(16\cdot8!)$ is sharp.
+\end{theorem}
+
+In \eqref{band} the squared distances permitted under
+separation are
+\[
+        4,\ 6,\ 20/3,\ 22/3,\ 8,\ 10,\ 32/3,\ 34/3,\ 12,\ldots.
+\]
+They are the part of the complementary bands
+$\{4\}\cup\bigcup_{k\ge1}[4k+2,4k+4]$ possible on $N$.
+This extends the analysis to a fractional grid.
+It does not settle those bands at general real squared
+distances or the unrestricted problem.
+
+\section{Two phase matrices and the large classes}
+
+Call $x,y$ incompatible if $w(x,y)\ne0\bmod3$, meaning
+the squared distance is not even. This depends only on
+their labels in $G=N/K$. Put $g=3^8$, so $\#G=g^2$ and
+$\cov K=g$. On a sequence of balls attaining the density
+let $V$ denote ball volume. Pass to limits for all class
+fractions $f_i$ of available sites occupied, $i\in G$.
+Give a set of sites mass equal to 256 times its limiting
+number density along this sequence. A union of labels
+therefore has mass $(256/g)\sum f_i$.
+
+\begin{lemma}\label{matrix}
+The total mass on labels with $f_i\le1/256$ is at most
+$1+\sqrt3$. All labels with $f_i>1/256$ are mutually
+compatible. Moreover take any set $X$ of occupied labels
+of mass $F$. For each label $j$ write $A_j$ for the mass
+in $X$ incompatible with it. Then
+\begin{equation}\label{square}
+                 \frac{256}g\sum_j f_j A_j^2\le4F/3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the two phase matrices of \cite{index}, on the sites
+in the current ball,
+\[
+           E_t(x,y)=e^{\pi i t|x-y|^2},\qquad t=1,1/2.
+\]
+After removal of unit row and column factors these are
+the character tables for the products $t x\cdot y\bmod1$
+on $N/K$ and $N/2K$, restricted and repeated. The latter
+table has norm $256g$ by character orthogonality and each
+label occurs at most $V/(2^{16}g)+o(V)$ times. Thus the
+operator norm of $E_{1/2}$ is at most $V/256+o(V)$.
+For $E_1$ the row and column factors are constant in
+each coset of $K$, since $K$ is even. For any collection
+of labels $B$, the real part of the sum on $B\times B$
+is at most
+\[
+               g\sum_{i\in B}(f_i V/g)^2+o(V^2),
+\]
+using the norm $g$ of the first character table.
+Here both copies of $B$ mean all selected sites of those
+labels in the current ball.
+
+Let $T$ denote the zero-one incompatibility matrix on
+the sites. We have
+\[
+       \Re E_1=\ones\ones^\top-\tfrac32 T,\qquad
+       \Im E_{1/2}=\pm(\sqrt3/2)T
+\]
+with a fixed sign. Hence $\|T\|\le(2/\sqrt3)V/256+o(V)$.
+Applying the squared norm estimate to the indicator of
+$X$ yields \eqref{square}, since each site of label $j$
+sees $A_j V/256+o(V)$ incompatible sites of $X$.
+Take $B$ to be the small labels, of total mass $b$.
+Sum the real-part identity on $B\times B$ and use
+the bounds just obtained. Multiplying by $(256/V)^2$
+and passing to the limit gives
+\[
+           b^2\le\frac{256^2}g\sum_{i\in B} f_i^2
+                         +\sqrt3 b\le(1+\sqrt3)b.
+\]
+Finally on a rectangle of incompatible labels $i,j$
+the entries of $E_{1/2}$ are constant. The residue
+modulo three determines the nonzero class of $w$ modulo
+six under either assumption. For sites $x,x'$ of label
+$i$ and $y,y'$ of label $j$, the mixed difference of
+squared distances gives
+$(x-x')\cdot(y-y')\in2\Z$. The spans of differences
+inside the two classes modulo $2K$ are therefore
+orthogonal under the nonsingular product on $K/2K$.
+Their dimensions sum to at most sixteen. Counting cosets
+of $2K$ yields $f_i f_j\le2^{-16}$, as desired.
+\end{proof}
+\section{An even lattice and its three layers}
+
+Assume $256\dens(P)>16-1/256$.
+Translate by a site on a large label, translating the balls
+as well. The large labels span a totally singular space
+for $w(x,0)\bmod3$ on $G$. This follows by polarization
+from pairwise compatibility. The form has polar matrix
+the Gram matrix of $U$ modulo three, of determinant one.
+It is split. Indeed diagonalize the matrix, with entries
+$\pm1$ and evenly many negative ones. Two negative entries
+can be changed to two positive ones by the sum and
+difference basis. The reverse operation gives eight
+planes of opposite signs. Any totally singular space
+can be included in a totally singular eight-space by
+intersecting a given eight-space with the perpendicular
+of a new singular vector and adjoining the vector.
+This preserves the part already included.
+
+The preimage $L$ of such an eight-space is an even lattice,
+and is unimodular since $[L:K]=g$. Take $X$ to be all
+sites on $L$, of mass $F$, and write $D$ for the remaining
+mass. Lemma~\ref{matrix} gives
+\begin{equation}\label{F}
+        D\le1+\sqrt3,\qquad F>13.26,\qquad F+D>16-1/256 .
+\end{equation}
+The lattice $L$ has 480 roots, vectors of squared norm two.
+At each vacancy $z\in L\setminus X$ take only the root
+neighbors in $X$. If there are $m$ such sites, $b$ of
+them without an opposite through $z$, then
+\begin{equation}\label{count}
+                      m+b/3\le32.
+\end{equation}
+Indeed, their directions have nonpositive pairwise products.
+The components joining negative products are orthogonal,
+and in each component the Gram matrix has nullity at most
+one by Perron--Frobenius applied after subtracting the
+matrix from a large multiple of the identity. Twice the
+dimension covers one per member and a third extra per
+unpaired member, since $4a/3\le2(a-1)$ for $a\ge3$.
+The cases of one and two are immediate. Include each
+occupied site of $L$ at cost 32 to itself. Summing
+without the extra charges already gives $F\le16$, since
+each site uses $480+32=512$ units. The bounded shifts
+give vanishing relative errors at the boundaries of
+the balls.
+
+Now suppose there is a site $y$ outside $L$, even if
+of a label with zero fraction. Set $v=3y\in K\subset L$.
+Then $v\notin3L$ and $|v|^2\equiv0\bmod3$. On $L$ the
+value
+\begin{equation}\label{layers}
+                w(x,y)=w(0,y)-v\cdot x\bmod3
+\end{equation}
+runs over three layers of equal lattice density, by
+unimodularity. Write $B_y$ for the mass of $X$ on layer
+zero and $A_y=F-B_y$, as in \eqref{square}. Let $512p$
+be the number of roots $u$ of $L$ with $v\cdot u\ne0\bmod3$.
+
+\begin{lemma}\label{charge}
+For each such $y$,
+\begin{align}
+      16-F&\ge p A_y/6, \label{deficit}\\
+      (1-p)B_y+(2p/3)A_y &\le16/3 .\label{single}
+\end{align}
+\end{lemma}
+\begin{proof}
+Each site $x$ on a nonzero layer has $256p$ root steps
+$u$ to layer zero by sign symmetry. The opposite point
+$x+2u$ is on the other nonzero layer but its value of
+$w(\cdot,y)$ has the same parity as that at $x$, since
+the change is
+$6(x-y)\cdot u+6|u|^2\in2\Z$. Either rule forces opposite
+parities on the two nonzero layers. Thus each such step
+lacks an opposite. Sum \eqref{count} over the whole
+lattice with the cost 32 at occupied sites, then divide
+by $512/256$ per volume to obtain \eqref{deficit}.
+On layer zero alone a site in that layer contributes
+$512(1-p)$ including its cost to itself. From the other
+layers each contributes at least $(4/3)256p$. This gives
+\eqref{single}.
+\end{proof}
+\section{Root characters and occupancy on the zero layer}
+
+\begin{lemma}\label{table}
+We have $512p\in\{162,270,324\}$. In the last case
+$B_y\le32/3$.
+\end{lemma}
+\begin{proof}
+Use $D_n=\{z\in\Z^n:\sum z_i\in2\Z\}$ and
+$D_n^+=D_n\cup(D_n+\ones/2)$.
+In $D_n^+$, $n=8,16$, the integer vectors of $D_n$
+represent all residues modulo $3D_n^+$ since the index
+is two. Ordinary reduction of coordinates of $D_n$
+gives all residues, since its index in $\Z^n$ is also
+two. We can therefore count with any integer residues
+$v_i\bmod3$. Write $a$ for the number of nonzeros.
+The roots $\pm e_i\pm e_j$ give
+\[
+           4a(n-a)+a(a-1)
+\]
+detected roots by counting pairs with one or two
+nonzero coordinates. For $D_{16}^+$ these are all
+the roots, and $a=3,6,9,12,15$ by the norm and
+nontriviality conditions. This gives successively
+$162,270,324,324,270$.
+
+For $E_8=D_8^+$ include the 128 roots with entries
+$\pm1/2$ and an even number of minus signs. Up to
+permutations and paired sign changes assume nonzero
+residues are all positive, allowing one minus when
+$a=8$. We obtain the following numbers detected.
+\[
+\begin{array}{c|rrrrrrrrrr}
+  a&0&1&2&3&4&5&6&7&8_+&8_-\\\hline
+  \text{count}&0&156&114&162&156&168&162&156&114&168
+\end{array}
+\]
+For $a<8$ add
+$2^{7-a}\sum_{a-2i\ne0\bmod3}\binom ai$
+to the integer count. At eight use the same sum with
+factor one and $i$ even or odd, respectively.
+In the product the two $a$ values must sum to a multiple
+of three. Excluding the zero character gives just the
+three possibilities in the lemma.
+
+It remains to bound $B_y$ when $512p=324$. Its layer
+is a translate of the lattice $L_0$ where $v$ pairs to
+zero modulo three. We claim an occupied fraction at most
+$1/8$ there. Since $L_0$ has covolume three this proves
+the lemma. In the checkerboard case $a=9$ or 12.
+The signed coordinate units on this support, with signs
+chosen to pair equally with $v$ modulo three, have
+pairwise differences in $L_0$ of squared norm two.
+Subtract the first unit to obtain a clique inside $L_0$.
+Summing over translates gives fraction at most $1/a$.
+
+In the product case the counts of undetected roots of
+the two factors are $(78,78)$ or $(84,72)$ up to order.
+A simply laced root system of rank at most eight with
+72 or 78 roots has a component $A_8$ or $E_6$. Indeed
+$D_7,E_7$ and larger systems of those families have
+too many roots. With $A_n$ for $n\le7$ and $D_n$ for
+$n\le6$ the maximum is 66 by the counts $n(n+1)$ and
+$2n(n-1)$ \cite[Section 2.3]{root}. This classification
+applies to the roots of $L_0$ in each factor separately
+since they are closed under their reflections.
+In $A_8$ the same clique argument gives fraction at most
+$1/9$.
+
+In $E_6$ there are no five mutually orthogonal roots.
+To check this, realize $E_6$ in the sublattice of $E_8$
+where the last three coordinates agree \cite[Section 2.3]{root}.
+That sublattice has determinant three. Indeed the integer
+part is cut out by one sum parity condition in the diagonal
+form with entries $1,1,1,1,1,3$, and adjoining the half
+coset cancels the index two. The product modulo two is
+therefore nonsingular in dimension six. The five roots
+would have isotropic span of dimension at most three
+modulo twice this lattice. Each nonzero dependency has
+weight divisible by four, since the half sum has even
+squared norm. Two different dependencies on five positions
+cannot both have weight four and also sum to a word
+of weight four.
+
+It follows that at any vacancy the incident $E_6$ roots
+coming from occupied sites number at most ten. In fact
+the negative-product components used in \eqref{count}
+are at most four, since one root from each gives an
+orthogonal set. The dimension is at most six and each
+component adds at most one to the count beyond its
+dimension. Each occupied site sends 72 steps of this type,
+so its fraction is at most $10/(72+10)<1/8$.
+\end{proof}
+\begin{cor}\label{extension}
+The grid hypothesis in Theorem~\ref{main} is automatic
+up to translation if the full lattice $M$ generated by the
+site differences satisfies $M^*\subseteq M$, provided
+$w(x,y)$ is integral for the sites. This is the case of
+dual index one in \cite{index}.
+\end{cor}
+\begin{proof}
+The lattice $C=\sqrt3 M$ is even integral by polarization.
+Its discriminant group $C^*/C$ is $M^*/3M$, hence killed
+by three. On this space of dimension $k$ over $\F_3$,
+$3|x|^2/2\bmod3$ is a nonsingular quadratic form, since
+its polar form comes from the discriminant pairing.
+The sum of $\exp(\pi i|x|^2)$ over the discriminant group
+is $3^{k/2}$ by Poisson summation in rank sixteen, as
+in \cite[Section 5]{outside}. In diagonal coordinates
+each entry $1$ contributes $i\sqrt3$ and each $-1$
+contributes $-i\sqrt3$. Therefore the counts of positive
+and negative entries differ by a multiple of four.
+They can be made equal by changing signs of pairs of
+equal entries as in Section 3. This gives a totally
+singular space of dimension $k/2$. Its preimage in $C^*$
+is even unimodular and contains $C$, as required.
+\end{proof}
+\newpage
+\section{Combining the two counts}
+
+For $512p=162,270$, \eqref{single} forces $B_y<6$.
+Indeed its left side is
+\[
+             (1-5p/3)B_y+(2p/3)F .
+\]
+The coefficient of $B_y$ is positive, and $B_y=6$,
+$F=13.26$ already gives more than $16/3$ for either $p$.
+For $512p=324$ the coefficient is negative.
+Lemma~\ref{table} gives $B_y\le32/3$, and substitution of
+that value and $F=14.1$ also gives more than $16/3$.
+Thus for every outside site
+\[
+     B_y\le32/3,\qquad
+     F\ge14.1\ \Longrightarrow\
+                 (512p\le270\ \text{and}\ B_y<6).
+\]
+
+Suppose first $13.26<F\le14.1$. Summing
+\eqref{square} over just the outside labels gives
+\[
+            D(F-32/3)^2\le4F/3 .
+\]
+But on the entire indicated interval,
+\[
+           (16-1/256-F)(F-32/3)^2-4F/3>0.
+\]
+The cubic is concave there and has values exceeding
+$7/10$ and three at the left and right endpoints.
+This contradicts \eqref{F}.
+
+For $F>14.1$ every outside site has $A_y>8$.
+Thus $D\le4F/(3\cdot64)\le1/3$ by \eqref{square}.
+Even one outside site would give
+\[
+           16-F\ge p A_y/6\ge (162/512)\cdot8/6=27/64
+\]
+by \eqref{deficit}, again contradicting \eqref{F}.
+Therefore $P$ lies entirely on $L$, proving the
+structural assertion. Since $F\le16$, this also proves
+the density bound.
+
+To see sharpness in each grid, take any even unimodular
+$L$ between $K$ and $N$, obtained by the same ternary
+construction. Both isometry types contain packings of
+number density $1/16$ with only even squared distances.
+For example in $D_{16}^+$ take the integer points whose
+odd positions, indexed by $\F_2^4$, sum to zero in
+$\F_2^4$ and have even count. Use the same selection
+on the half translate after subtracting $\ones/2$.
+Each part has density $1/32$, avoids root differences
+by the two parity tests and lies at squared distances at
+least four from the other part. In $E_8\oplus E_8$
+take pairs of vectors whose classes in $E_8/2E_8$
+have the same image under the quotient by a totally
+singular four-space for $|x|^2/2\bmod2$. Such spaces
+exist by the split form argument of
+\cite[Section 3]{outside}. The selection has index
+sixteen and avoids all roots, as their nonzero component
+has nonsingular class. This finishes the proof of
+Theorem~\ref{main}.
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{root}
+A.~Heimendahl, A.~Marafioti, A.~Thiemeyer, F.~Vallentin and
+M.~C.~Zimmermann, \emph{Critical even unimodular lattices in
+the Gaussian core model}, \arx{2105.07868}.
+\bibitem{index}
+\emph{A dual lattice index bound for packings in complementary distance bands},
+\href{../index/index.pdf}{index.pdf}.
+\bibitem{outside}
+\emph{Counting sites outside an even lattice in dimension
+sixteen}, \href{../odd/layers/outside.pdf}{outside.pdf}.
+\end{thebibliography}
+\end{document}

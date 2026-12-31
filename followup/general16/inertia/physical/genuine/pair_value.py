@@ -44,7 +44,7 @@ def integrate(poly, u, low):
     return a * (-u * h).exp()
 
 
-def evaluate(p, A, B, U):
+def evaluate(p, A, B, U, cap=57587000):
     c = R.pi() ** 2 / 2
     v = volume()
     z = ball(check.RHO)
@@ -69,7 +69,7 @@ def evaluate(p, A, B, U):
     val = (atoms + main) / z
     lo = val - (loss + loss2) / z
     ub = val + (loss + loss2) / z
-    margin = z * lo - ball(r) * 57587000
+    margin = z * lo - ball(r) * cap
     print("estimates", float(lo), float(ub), "margin after scaling", float(margin))
     assert 0 < loss < z and 0 < loss2 < z
     return lo, ub, margin

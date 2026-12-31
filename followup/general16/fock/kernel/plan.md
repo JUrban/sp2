@@ -55,3 +55,24 @@ This removes any aspect ratio condition on the arrays and gives
 a quantitative rate. The polar-decomposition trace argument is
 still useful for passing from a spectral fraction to a genuine
 infinite square-summable dependence.
+## A local polynomial objective
+
+01:01 UTC. For the site $y_i$, minimize
+$$
+ \sum_j |\mathbf 1_{j=i}-
+      e^{-\pi a|y_j-y_i|^2/2}p(y_j-y_i)|^2
+$$
+over holomorphic polynomials of degree at most $k$. The limit is
+$K_{ii}$ by centering, polynomial density and orthogonal projection,
+where $K$ projects onto the kernel of the infinite Gram operator.
+Use the finite estimate with blocks of side a small multiple of
+$\sqrt{k}$. Discard unmatched labels at cost $\beta$ and a strip of
+width $C\sqrt L$ at their boundaries for source coefficients. Use
+only interior eigenvalues at least $e^{-L}$. Boundary and unmatched
+labels are extra rows that can be annihilated at a dimension cost
+of one per such row. Beware paying for unmatched labels twice.
+Apply this construction to the whole block matrix first, then use
+matching just for the rank estimate by interlacing. Coefficients
+inside the block have norm at most $e^L$, tails outside negligible
+and Taylor truncation to degree $k$ at the tested point inexpensive.
+Optimize $L$ for a uniform convergence rate.

@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Repeated contacts force lattice structure in the complementary bands](repeated/README.md)** · [Six-page draft](repeated/endpoint.pdf). Above 81.67% of Barnes–Wall density the packing under these bands lies in finitely many translates of one rational lattice. Any violation in this class gives a rational periodic violation. The last reduction holds even for an asymptotic test in a prescribed open cone.
+
 **[Three stronger weighted kissing bounds](power/quadratic/README.md)** · [Four-page proof](power/quadratic/cubic.pdf). At every centre with at least 6800 contacts, at most 7243 neighbours can lie at squared distance at most 4.1. The proof uses the existing angular certificates with new comparisons on each edge. The [test pair](inertia/thick/pair/README.md) still passes the stronger bounds.
 
 **[Twenty-two spectral gaps](inertia/sided/README.md)** · [Proof](inertia/sided/sided.pdf). The stable sharp bound now allows the entire intervals from 9 to 10, 11 to 12 and so on in squared frequency. Everything above 35 is free. The argument includes the limit with rare defects. The restriction below 9 is still significant.

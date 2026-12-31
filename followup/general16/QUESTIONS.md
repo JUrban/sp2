@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 07:10 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 08:01 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**A broad weighted contact count.** [The mixed test](power/divide.md) keeps the radius of the root when projecting. The [path experiment](angular/hinge/README.md) shows why the continuity of the bound matters. Can the two sign tests give a bound near 7100 for a fourth power through excess 1.8? At excess .4 even the coupled numerical test is struggling with 7200. Let the projected vectors depend on both labels on their edge, then reassess the likely gain. The [cubic correction](power/quadratic/README.md) to the short weights illustrates the gain from retaining every square.
+**What can rationality buy?** The [new structural theorem](repeated/README.md) seeks the missing hypotheses on the packing directly. Under the complementary distance bands the problem now reduces to rational periodic sets. Study [finite Fourier matrices on their grids](repeated/index/plan.md) and their extensions to arbitrary packings. Can these methods control average deviations from even distances via a few global correlations?
+
+**A broad weighted contact count.** [The mixed test](power/divide.md) keeps the radius of the root when projecting. The [path experiment](angular/hinge/README.md) shows why the continuity of the bound matters. Can the two sign tests give a bound near 7100 for a fourth power through excess 1.8? At excess .4 even the coupled numerical test is struggling with 7200. Letting both labels enter the projected vectors still looks too weak. The [cubic correction](power/quadratic/README.md) to the short weights illustrates the gain from retaining every square.
 
 **Stable sharp spectral test obtained.** [The revised test](inertia/sided/README.md) removes almost half of the spectral gaps. The restriction on general packings is still serious. Seek a price for spectral mass in the remaining intervals that can be paid from the same local defects.
 

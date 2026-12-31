@@ -1,0 +1,432 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two distance bands on all odd scalings of the even unimodular lattices},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ODD ORDERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Complementary distance bands on all odd scalings\\[4pt]
+of the even unimodular lattices in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+Let $U$ be even unimodular of rank sixteen. On $U/\sqrt q$
+for any odd positive integer $q$, we prove the sharp
+Barnes--Wall bound if the squared distances avoid
+all open intervals $(4j,4j+2)$, or if they avoid all
+$(4j+2,4j+4)$. A strict gap holds unless the sites
+lie on a translate of an even unimodular lattice.
+The proof prices pairs and triples among the occupied
+neighbors of each vacant lattice point. Counting runs in
+root directions controls the same cost by a Fourier
+coefficient when the lattice is nearly full.
+\end{abstract}
+
+\section{Statement}
+
+For a set of centers $P\subset\R^{16}$ with mutual distances
+at least two use upper uniform number density
+\[
+  \dens(P)=\limsup_{R\to\infty}\sup_a
+               \#(P\cap B_R(a))/\vol B_R(a).
+\]
+The two distance rules we consider are
+\begin{equation}\label{bands}
+       \sin(\pi |x-y|^2/2)\le0
+          \quad\text{for all }x,y\in P,\qquad
+       \text{or the reversed inequality throughout}.
+\end{equation}
+The first allows squared distances $4$ and the intervals
+$[6,8],[10,12],[14,16],\ldots$. Endpoints are always allowed.
+
+\begin{theorem}\label{main}
+Let $U$ be even unimodular of rank sixteen and $q$ any odd
+positive integer. Suppose $P$ lies on a translate of $U/\sqrt q$
+and satisfies \eqref{bands}. Then $\dens(P)\le1/16$.
+If $\dens(P)>(4095/4096)/16$, all sites lie on one translate
+of an even unimodular lattice.
+The ball density bound $\pi^8/(16\cdot8!)$ is sharp on
+every such grid.
+\end{theorem}
+
+Only the grid has a periodicity hypothesis. The conclusion
+about all sites includes even a single extra site of zero
+contribution to density. The theorem extends the grid result
+of \cite{thirds} with $q=3$. For example, take $q$ to be an
+odd square to allow arbitrary coordinates with a common odd
+denominator in a basis of $U$. The general sphere packing
+problem remains open.
+
+\section{The large classes}
+
+Translate into $N=U/\sqrt q$ and put
+\[
+     K=qN=N^*,\qquad G=N/K,\qquad g=q^8.
+\]
+Thus $|G|=g^2$, $\cov K=g$. Take a sequence of balls
+attaining the density in the limit. Write $V$ for ball volume
+along this sequence. Pass to limits for the occupied fractions
+$f_i$ in all labels $i\in G$. In units of $256$ times
+number density the mass of label $i$ is $v_i/g$, where
+$v_i=256 f_i$. Call a label large when $v_i>1$.
+
+Two labels are compatible if their squared separation
+is even. This is well-defined since $K$ is even and pairs
+integrally with $N$. Put
+\[
+          T(x,y)=|\sin(\pi |x-y|^2/2)|,
+\]
+also a function of labels. We use $T(i,j)$ in this sense.
+
+\begin{lemma}\label{labels}
+If $T(i,j)>0$, then $v_i v_j\le1$. In particular the
+large labels are mutually compatible. The mass of all
+labels that are not large is at most three.
+\end{lemma}
+\begin{proof}
+For incompatible labels the cross squared distances have
+one residue modulo four. Indeed the residue modulo two
+is fixed and \eqref{bands} chooses a sign for the nonzero
+sine. By mixed differences $(x-x')\cdot(y-y')\in2\Z$ whenever
+$x,x'$ are sites of label $i$ and $y,y'$ of label $j$.
+The two spaces of differences in $K/2K$ are orthogonal
+for the product, nonsingular since $q$ is odd.
+Their dimensions sum to at most sixteen. Counting cosets
+of $2K$ gives $f_i f_j\le2^{-16}$.
+
+For the other assertion consider the matrices on the sites
+in the current ball
+\[
+         E_t(x,y)=\exp(\pi i t|x-y|^2),\qquad t=1,1/2 .
+\]
+Up to unit row and column factors these are character tables
+on $N/K$ and $N/2K$, restricted and repeated. The products
+$t x\cdot y\bmod1$ are nondegenerate there. The second table
+has norm $256g$ by character orthogonality, and each label
+modulo $2K$ occurs at most $V/(2^{16}g)+o(V)$ times.
+The sine sign in \eqref{bands} gives
+\begin{equation}\label{norm}
+              \|T\|\le\|E_{1/2}\|\le V/256+o(V).
+\end{equation}
+At $t=1$ the unit factors are constant on each label
+modulo $K$. For any collection $B$ of those labels, of
+mass $b$, the table norm $g$ gives
+\[
+ \lim (256/V)^2\Re\sum_{x,y\text{ in } B} E_1(x,y)
+   \ \le\ g\sum_{i\in B}(v_i/g)^2
+   \ \le\ b\max_{i\in B} v_i .
+\]
+Here and below the sums on sites are in the current ball.
+Use the entrywise identity $1=\Re E_1+2T^2\le\Re E_1+2T$.
+Summing and applying \eqref{norm} to the indicator gives
+\begin{equation}\label{sum}
+ b^2\le b\max_{i\in B}v_i+2\lim (256/V)^2\sum_{x,y\text{ in }B} T(x,y)
+           \le b(\max_{i\in B}v_i+2).
+\end{equation}
+Take $B$ to consist of all labels with $v_i\le1$.
+\end{proof}
+\section{Two groups of sites}
+
+Assume $256\dens(P)>16-1/256$. Translate by a site on a
+large label, translating the balls as well. In $G$ use
+the quadratic form $|x|^2/2\bmod1$ with polar form
+$x\cdot y\bmod1$. The large labels now generate a totally
+singular subgroup $S$ by polarization.
+
+\begin{lemma}
+There is a totally singular subgroup $H$ of order $g$
+containing $S$. Its preimage $L$ in $N$ is even unimodular.
+\end{lemma}
+\begin{proof}
+First construct one totally singular subgroup $A$ of order
+$g$. By Witt's classification \cite{root}, $U$ is isometric
+to $D_{16}^+$ or $E_8\oplus E_8$, where for $n=8,16$ we use
+\[
+  D_n=\{z\in\Z^n:\textstyle\sum_i z_i\in2\Z\},\qquad
+  D_n^+=D_n\cup(D_n+\ones/2),\qquad E_8=D_8^+.
+\]
+Thus $G\simeq U/qU$ has ordinary coordinate product modulo
+$q$ after multiplying the pairing by $q$. Indeed both indices
+from the common integer sublattice $D_{16}$ or
+$D_8\oplus D_8$ to $U$ and to $\Z^{16}$ are powers of two.
+Vanishing of the norm modulo $q$ is equivalent to singularity.
+Choose $a,b$ with $a^2+b^2=-1\bmod q$. Modulo each odd
+prime divisor $p$ the two sets of squares and of $-1$ minus
+squares intersect by size. At least one coordinate of a
+solution is a unit, so adjustment of that coordinate lifts
+the solution through the powers of $p$. Use the Chinese
+remainder theorem. On each block of four coordinates take
+the pairs $(v,Bv)$ for column vectors $v$ of length two,
+where $B$ has rows $(a,b)$ and $(-b,a)$. Their product over
+the four blocks gives $A$.
+
+Since $A^\perp=A$, the pairing of $A$ with $S$ gives
+$[A:A\cap S^\perp]=[S:S\cap A]$ by character duality.
+Thus $H=S+(A\cap S^\perp)$ works, including for composite
+$q$. Its preimage is even integral and has covolume $g/g=1$.
+\end{proof}
+
+Take $X=P\cap L$ and $Y=P\setminus L$ with masses $F,D$,
+respectively. By Lemma~\ref{labels},
+\begin{equation}\label{F}
+       D\le3,\qquad F>12.99,\qquad D>16-F-1/256 .
+\end{equation}
+For $y\in Y$ use the incident sine mass
+\[
+       S_y=\lim (256/V)\sum_{x\in X}T(x,y)
+                =\frac1g\sum_{i\in H}v_i T(i,j)
+\]
+where $j$ is the label of $y$.
+
+\begin{lemma}\label{compression}
+Suppose $S_y\ge s>0$ for every $y\in Y$ and $D>0$. Then
+\begin{equation}\label{need}
+     2Ds^2\le F\big(2+\min(1,1/s)-D\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every such $v_j\le1$. Also
+\[
+      v_j S_y=\frac1g\sum_{i\in H}v_i v_j T(i,j)\le1
+\]
+since every nonzero summand is at most one by
+Lemma~\ref{labels}. Apply \eqref{sum} to the labels outside
+$H$, ignoring empty labels. Compress $(256/V)T$ to the two
+unit indicators of $X,Y$ in the ball. Its limiting matrix
+is
+\[
+     \begin{pmatrix}0&c\\ c&b\end{pmatrix},
+    \qquad c\ge s\sqrt{D/F},\qquad b\ge(D-\min(1,1/s))/2 .
+\]
+By \eqref{norm} it has norm at most one, so $c^2\le1-b$.
+\end{proof}
+
+\section{Vacancies and runs}
+
+From here through Section~\ref{near}, fix just one $y\in Y$.
+It has odd order $k\ge3$ modulo $L$ since $qN=K\subseteq L$.
+For $z\in L$ put
+\[
+ \theta_z=\pi |z-y|^2/2,\qquad u_z=(\theta_z/\pi)\bmod1,\qquad
+ a_z=|\sin\theta_z|.
+\]
+The $u_z$ form $k$ equally spaced layers on the circle, each
+of fraction $1/k$ in $L$, since $L=L^*$ and
+$u_z=|y|^2/2-z\cdot y\bmod1$. Write $R$ for the 480 roots
+of $L$, i.e., its vectors of squared norm two.
+
+At each vacancy $z\in L\setminus X$ let $m$ count the
+neighbors $z+r\in X$, $r\in R$, of which $b$ have no opposite
+partner $z-r\in X$. We recall the count of \cite{thirds}.
+The incident roots have pairwise nonpositive products.
+Join strictly negative products. The connected components
+are orthogonal to each other, and a component of size $j$
+spans at least $j-1$ dimensions. Indeed the Gram matrix
+is $2I-A$ with $A$ symmetric nonnegative and irreducible
+for $j>1$. Its kernel has dimension at most one by
+Perron--Frobenius. An opposite pair is an entire component.
+Each other component has size at most $3/2$ times its
+dimension, so $m+b/3\le32$.
+
+Set $B_z=32-m$ at vacancies and $B_z=0$ on $X$.
+Each occupied point accounts for 480 steps to vacancies
+and 32 at itself. Boundary strips of bounded width have
+negligible volume. Thus for $\delta=16-F$,
+\begin{equation}\label{def}
+         \lim V^{-1}\sum_{z\in L} B_z
+              =32-512F/256=2\delta,\qquad F\le16.
+\end{equation}
+This holds without needing an exterior point.
+
+For $r\in R$ write $t_r=\dist(y\cdot r,\Z)<1/2$. Define
+\[
+       d(0)=0,\qquad
+       d(t)=\frac{1}{1+\lfloor 1/(2t)\rfloor}\quad(0<t<1/2).
+\]
+\begin{lemma}\label{runs}
+One has $\sum_{r\in R} t_r\le\sum_{r\in R} d(t_r)\le1536\delta/F$.
+\end{lemma}
+\begin{proof}
+In steps of $2r$ the phase $\theta$ moves modulo $2\pi$
+by a constant angle of magnitude $2\pi t_r<\pi$.
+When $t_r>0$, any consecutive run in $X$ must lie in the
+allowed closed semicircle, hence has length at most
+$1/d(t_r)$. Each run end $x$ gives an unpaired step at
+$x+r$. In the ball this counts at least
+$d(t_r)FV/256+o(V)$ unpaired steps of that orientation.
+Indeed ends due to the ball cutoff alone are in a bounded
+boundary strip. Sum over roots and use $b\le3B_z$ and
+\eqref{def}. Finally $d(t)\ge t$.
+\end{proof}
+\section{Two prices for a missing neighbor}
+
+\begin{lemma}\label{pr}
+If $12.99\le F\le15$ then
+\begin{equation}\label{lower}
+               S_y\ge\max(3.8-\delta,\ 4.75-1.5\delta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $\tau>0$ put
+\[
+  p_\tau(u)=\min\left(\frac{|\sin2\pi u|}2,\
+  \frac{\tau+|\sin3\pi u|}4,\ \frac{\tau}3\right).
+\]
+At a vacancy $z$ we claim
+\begin{equation}\label{local}
+     \sum_{r\in R:\ z+r\in X} a_{z+r}+\tau B_z
+                        \ \ge\ 32p_\tau(u_z).
+\end{equation}
+Assign twice the dimension in slots to each component
+and price an empty slot at $\tau$. The two members of
+an opposite pair cost at least $|\sin 2\pi u_z|$ together,
+by adding the two phases and using
+$|\sin(\alpha+\beta)|\le|\sin\alpha|+|\sin\beta|$.
+A component of three roots in dimension two is an
+equilateral triangle with sum zero. Indeed the negative
+products are $-1$ and just two would give Gram determinant
+four. Thus the sum of the three phases is $3\theta_z$
+modulo $\pi$. The occupied slots and one empty slot
+cost at least $|\sin 3\pi u_z|+\tau$. Every other
+component has at least a third of its slots empty,
+by the size bound above. This proves \eqref{local}.
+
+At an occupied point use $32a_z\ge32p_\tau(u_z)$.
+Adding over $L$, dividing by $2V$ and taking the limit
+gives
+\begin{equation}\label{transfer}
+          S_y\ge\frac{16}{k}\sum_{u\text{ a layer}}p_\tau(u)
+                   -\tau\delta.
+\end{equation}
+Here each $a_x$ for $x\in X$ is counted 512 times
+up to a boundary error.
+
+For $k\ge5$ odd the two prices $\tau=1,3/2$ give at
+least $3.8,4.75$ respectively for the first term on
+the right of \eqref{transfer}. We give the short
+quadrature check. The function $p_\tau$ is concave
+between the successive points $0,1/3,1/2,2/3,1$.
+Thus the minimum over shifts of an equally spaced set
+occurs with one point at a break. By symmetry, in
+$u=(i+\beta)/k$, $0\le i<k$, we need only test
+$\beta=0,1/3,1/2$. Here are lower bounds rounded down
+to thousandths for $16$ times the average.
+\[
+\begin{array}{c|rrr|rrr}
+ &\multicolumn{3}{c|}{\tau=1}&\multicolumn{3}{c}{\tau=3/2}\\
+ k\backslash\beta &0&1/3&1/2&0&1/3&1/2\\\hline
+ 5&4.014&3.916&3.975&4.924&4.963&4.775\\
+ 7&4.039&4.008&3.912&4.988&4.988&5.007\\
+ 9&3.824&4.158&4.121&4.834&5.077&5.041\\
+ 11&4.067&4.029&3.966&5.058&4.980&4.929\\
+ 13&4.086&4.023&4.013&4.987&5.029&5.052\\
+ 36&4.033&&&5.001&&
+\end{array}
+\]
+To reproduce, replace $|\sin\pi x|$ by the degree-eleven
+sine Taylor polynomial at $3.14159\,\dist(x,\Z)$,
+a lower bound by monotonicity and alternating remainders.
+The last row bounds $16\int_0^1 p_\tau$ from below by
+concavity on each of the 36 intervals.
+
+For any $k$ the integral exceeds the average by at
+most $7\pi/(8k^2)$. In fact the upward jumps of the
+derivative total at most $7\pi$, from $2\pi$ each at
+$0,1/2$ and $3\pi/2$ each at $1/3,2/3$. These are
+the only possible increases by concavity between
+breaks. So the total decrease also is at most $7\pi$
+by periodicity. On each interval $[a,b]$ of the shifted
+mesh the integral minus the integral of the chord is
+\[
+       -\tfrac12\int_a^b(x-a)(b-x)\,d p_\tau'(x)
+\]
+by integration by parts. The weight including $1/2$
+is at most $1/(8k^2)$. Summation gives the estimate,
+sufficient for $k\ge15$.
+
+It remains to treat $k=3$. If no layer is zero then
+$u_z$ has denominator dividing nine and
+$S_y\ge F\sin(\pi/9)>F/3$, sufficient. Otherwise
+$w(z)=3|z-y|^2/2$ is integral throughout $L$.
+We spell out the use of \cite[Section 4]{thirds}.
+The nonzero character $3y\bmod3L$ has squared norm
+zero modulo three. If $512p$ roots are detected by the
+character, $512p\in\{162,270,324\}$. The mass $B$ of
+$X$ on layer zero satisfies $B\le32/3$ in the last
+case by the root count there.
+
+On layer zero the vacancy inequality gives
+\[
+           (1-p)B+(2p/3)(F-B)\le16/3 .
+\]
+Indeed each site of layer zero sends $512(1-p)$ steps
+there including 32 to itself. Each site on another layer
+sends $256p$ root steps there, all unpaired since $w$
+has the same parity at opposite points but the two
+nonzero layers require opposite parities. For the first
+two values of $p$ this gives $B<7$ using $F\ge12.99$.
+For the last it gives $F<14.1$ using $B\le32/3$.
+In both cases $S_y=(\sqrt3/2)(F-B)$ gives \eqref{lower}.
+\end{proof}

@@ -133,7 +133,7 @@ def shifted(v):
 def coeffs():
     ctx.prec = 780
     radial_tail()
-    poly = profile_series()
+    poly = profile_series(224 if L == 38 else 258)
     v = angular(poly)
     ctx.prec = 182
     return shifted(v)

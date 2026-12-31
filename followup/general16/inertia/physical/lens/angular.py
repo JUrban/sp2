@@ -5,7 +5,7 @@ from origin import coeffs
 from sampling import Jmax, bounds
 
 
-def evaluate(report=True):
+def evaluate(report=True, maxcost=49):
     K = bounds()
     mat = coeffs()
     ctx.prec = 250
@@ -51,7 +51,7 @@ def evaluate(report=True):
         if report and not loss < 0.005:
             print(d, "pivot", float(pivot), "loss", float(loss))
     penalty = sum(v * w for v, w in zip(costs, M))
-    assert penalty < 49 * M[0]
+    assert penalty < maxcost * M[0]
     print(
         "degree zero mean",
         float(score),

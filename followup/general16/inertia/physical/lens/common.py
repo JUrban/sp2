@@ -102,7 +102,7 @@ def model():
 def wave(s):
     if abs(s - q) >= wide:
         return R(0)
-    assert abs(s - q) < Q(".079")
+    assert abs(s - q) < wide - Q(".001")
     return (-3 * ball(s - q)).exp()
 
 

@@ -1,0 +1,366 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A strict density gap at full binary rank in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MISSING ANTIPODES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A strict density gap at full binary rank\\[3pt]
+in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+Suppose unit balls in dimension sixteen form a packing with
+integer squared distances between centers. If the differences
+generate a lattice with nondegenerate twice inner product
+modulo two, and odd squared distances have a prescribed residue
+modulo four, the density is at most $191/192$ of Barnes--Wall.
+A large collection of labels at even distances lies in an even
+unimodular lattice in the one remaining determinant case.
+Extraneous labels force many antipodes to be missing at stars
+of its roots. A binary estimate on the total occupancy of
+the extraneous labels makes this loss decisive.
+\end{abstract}
+
+\section{Setting and statement}
+
+Translate a center to zero and let $P\subset\R^{16}$ be the
+resulting set of centers. Assume that the squared distances
+between distinct centers are integers at least four. Then
+$M=\Z P$ is a lattice in the span, with all squared norms integral
+and twice all inner products integral, by polarization.
+On $W=M/2M$ use
+\[
+ q(c_x)=|x|^2\bmod 2,\qquad
+ [c_x,c_y]=2x\cdot y\bmod 2,\qquad c_x=x+2M .
+\]
+This pairing is the polar form of $q$.
+
+\begin{theorem}\label{main}
+Assume the pairing has rank sixteen over $\F_2$. For every
+pair of classes modulo $2M$ at odd squared distance, assume that
+all squared distances in $P$ between those classes are congruent
+modulo four. Then the upper uniform number density satisfies
+\[
+  \dens(P)=\limsup_{R\to\infty}\sup_a
+       \frac{\#(P\cap B_R(a))}{\vol B_R(a)}
+       \ \le\ \frac{191}{192}\cdot\frac1{16}.
+\]
+\end{theorem}
+
+Multiply by $\pi^8/8!$ for the ball density. The residue hypothesis
+includes the case in which every odd squared distance is three
+modulo four, as happens for integer squared distances in the bands
+$\{4\}\cup[6,8]\cup[10,12]\cup\cdots$. The theorem does not
+assume periodicity. The rank and residue restrictions still
+exclude many packings, including Barnes--Wall itself, whose
+binary rank is zero.
+\section{Choosing the even part}
+
+Let $\Delta$ be the determinant of twice a Gram matrix of
+$M$ in a lattice basis. It is odd by hypothesis and
+$\cov(2M)=256\sqrt\Delta$. In balls tending to the upper density
+pass to a common subsequence along which the fractions occupied
+in the individual classes converge. For every label $i\in W$
+occurring in $P$ let $f_i$ be this limiting fraction. Then
+\begin{equation}\label{fraction}
+               256\sqrt\Delta\,\dens(P)=\sum_i f_i .
+\end{equation}
+Use \emph{all} occurring labels in the following graph. Join
+$i,j$ when $q(i+j)=1$, and put
+\[
+  U_i=\operatorname{span}\{i+j:j\sim i\},\qquad k_i=\dim U_i .
+\]
+If $x,x+2v$ in $P$ have label $i$, then
+\begin{equation}\label{forbid}
+                          c_v\in U_i^\perp .
+\end{equation}
+Indeed, for each neighbor $j$ choose $y$ in that class. Subtract
+the two odd squared distances to $y$ modulo four to get
+$4v\cdot(x-y)=0\bmod4$. In particular $f_i\le2^{-k_i}$ by
+counting in a coset of the resulting sublattice of $2M$.
+
+The label graph is precisely the one in \cite{pivot}, with
+labels $(i,q(i))$. The projections span by generation. Accept
+labels greedily by increasing $k_i$ when they have no earlier
+accepted neighbor. Translate by a center of the first accepted
+label, translating the balls as well. This preserves $k_i$ and
+the graph. Write $I$ for the accepted set, $F$ for its total
+mass and $D$ for that of the other labels. The span $T$ of
+$I$ is totally singular, meaning that $q$ vanishes there.
+Thus $t=\dim T\le8$.
+
+\begin{lemma}\label{combine}
+We always have $F\le(3/2)^8$ and $D\le19/4$.
+If $F\le44/3$ then
+\[
+                          F+D\le191/12 .
+\]
+\end{lemma}
+\begin{proof}
+Use Lemmas 2 and 3 of \cite{pivot}. Group the rejected vertices
+by their first accepted neighbor. There are at most nine groups.
+For a group at $i$ with minimum rejected rank $m$ set its
+parameter to $2^{m-k_i-1}$. These are powers of two at least
+$1/2$. Let $x\le y\le z$ be the three smallest, padded with
+infinities. The bounds in those lemmas give
+\begin{align}
+  D &\le \frac{3}{8x}+\frac1{4y}+\frac7{4z}\le \frac{19}4 ,
+     \label{d}\\
+  F &\le\min\left\{(3/2)^8,\ (3/2)^6+x+y,\
+                                   (3/2)^5+x+y+z\right\}. \label{f}
+\end{align}
+For the latter bound, requiring no adjacency to the representatives
+of the two or three selected groups gives either the empty set
+or affine dimension at most eight minus their number. The
+quadratic bit rule prevents the exception in Lemma 3 there.
+Suppose $F\le44/3$. For $z\le2$, add the last bound in
+\eqref{f} to \eqref{d} and use convexity of $u+a/u$ on
+$[1/2,2]$ separately for each variable. The result is at most
+\[
+                 (3/2)^5+35/16+17/8+4=509/32<191/12 .
+\]
+For $z\ge4$ with $y\le2$ and $x\le1$, the middle bound gives
+at most $(3/2)^6+11/8+17/8+7/16<191/12$ by the same reasoning.
+In the remaining cases $y\ge4$ or $x=y=2$ with $z\ge4$, so
+$D\le5/4$ and $44/3+5/4=191/12$ suffices.
+\end{proof}
+
+We give the small quadratic form detail needed for the lattice
+step. Over $\Z/8\Z$ split twice the Gram matrix into orthogonal
+two-by-two blocks by basis changes. Indeed one can always
+choose an odd off-diagonal entry since the matrix is invertible
+and the diagonal even. That principal block is invertible, so
+the cross entries can be cleared, preserving even diagonal.
+Each block has shape
+\[
+                  \begin{pmatrix}2a&u\\u&2b\end{pmatrix}
+                    \quad(u\text{ odd}).
+\]
+Its determinant is $-1$ or $3$ modulo eight according as $ab$
+is even or odd. Basis changes have unit determinant squared
+equal to one modulo eight. Thus $\Delta=1\bmod4$, and if
+$\Delta>1$ then \eqref{fraction} and Lemma~\ref{combine}
+already suffice since
+\[
+                   (3/2)^8+19/4<(191/12)\sqrt5 .
+\]
+
+Assume henceforth $\Delta=1$. The number of blocks with $ab$
+odd is even. Each such block gives on reduction the binary
+quadratic plane $x^2+xy+y^2$ with no nonzero zero, while each
+other block has a singular line. Two of the former together
+have a totally singular plane given by equal coordinates in
+the two copies. Hence $W$ has a totally singular eight-space.
+There is one, $T'$, containing $T$. To see this, enlarge the
+intersection of any such eight-space with $T$ one step at a time.
+For $v\in T$ outside the eight-space, intersect it with $v^\perp$
+and adjoin $v$. The dimension remains eight since the eight-space
+is its own perpendicular. The preimage
+\[
+                 L=\{x\in M:c_x\in T'\}
+\]
+is now even integral and has covolume $\cov(2M)/256=1$.
+It contains every accepted site.
+\section{Missing antipodes}
+
+By Witt's classification \cite{class}, $L$ is isometric to
+$D_{16}^+$ or $E_8\oplus E_8$, where
+\[
+  D_n=\{z\in\Z^n:\textstyle\sum z_j\in2\Z\},\qquad
+  D_n^+=D_n\cup(D_n+\tfrac12\ones),\qquad E_8=D_8^+ .
+\]
+Each has 480 roots, the lattice vectors of squared norm two.
+In $D_{16}^+$ these are $\pm e_i\pm e_j$ with $i<j$. In each
+$E_8$ the same list is supplemented by the half-sign vectors
+with evenly many negative entries.
+
+\begin{lemma}\label{miss}
+For $i\in I$ let $h_i$ count roots $r$ of $L$ with
+$c_r\notin U_i^\perp$. Then
+\begin{equation}\label{missbound}
+               \sum_{i\in I}f_i h_i\le1536(16-F).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use only the centers $X$ carrying accepted labels. For a lattice
+point $z\in L\setminus X$ let $n$ count the roots $s$ for which
+$z+s\in X$. Any two such roots have nonpositive inner product
+by separation. If $b$ of the $n$ roots lack their opposites
+in the list, then
+\begin{equation}\label{star}
+                     b\le3(32-n).
+\end{equation}
+Indeed, join roots having negative inner product. The components
+are mutually orthogonal and each opposite pair is an entire
+component. In a component of size $m\ge3$ the Gram matrix has
+rank at least $m-1$. Subtract it from a sufficiently large
+scalar matrix and use simplicity of the top eigenvalue for an
+irreducible nonnegative matrix. Thus $m\le3(2d-m)$ for component
+rank $d$, also true for singletons. This proves \eqref{star} by
+summing, with opposite pairs contributing zero on both sides.
+
+For $x\in X$ of label $i$ and any root $r$ counted by $h_i$,
+$z=x+r$ is vacant and $x+2r$ is absent by \eqref{forbid}.
+Hence the root $-r$ is unpaired at $z$. Summing \eqref{star}
+in the chosen balls, bounded shifts change the counts by only
+$O_L(R^{15})$. The number of vacant points per unit volume
+tends to $1-F/256$, and the sum of $n$ per unit volume tends
+to $480F/256$. Multiply by 256 to obtain
+\[
+  \sum f_i h_i\le 3\big(32(256-F)-480F\big)=1536(16-F).
+\]
+\end{proof}
+\section{How many antipodes must be absent?}
+
+Choose $t$ witnesses from the occupied labels whose pairings
+on $T$ are linearly independent. They exist since the occupied
+labels span $W$. Write $b_i$ for the number adjacent to $i\in I$
+among these witnesses. Their adjacency functions give distinct
+binary words on $I$, and $k_i\ge b_i$ since the differences to
+these neighbors induce independent functionals on $T$.
+In particular the total masses with $b_i=0,1,2$ are bounded
+respectively by $1,4,7$.
+
+\begin{lemma}\label{hit}
+In the product model $h_i\ge224(1-2^{-b_i})$.
+In the checkerboard model $h_i\ge384(1-2^{1-b_i})$.
+\end{lemma}
+\begin{proof}
+A difference $c_y$ to an adjacent witness gives the character
+$r\mapsto 2y\cdot r\bmod2$ on $L$, with $y\in M$. The
+$b=b_i$ such characters are independent, by restriction
+to the preimage of $T$. Every character in their span has
+the form $v\cdot r\bmod 2$ for $v\in 2M\subset L$ with
+$|v|^2$ divisible by four. A root on which some character
+is one is counted by $h_i$. Averaging over the $2^b$
+characters counts each such root with weight $1/2$.
+
+In $E_8$ any nonzero character from a vector $v\in E_8$
+takes value one on at least 112 roots. For an integral $v$
+let $p$ count odd coordinates. If $0<p<8$, the first list
+of roots gives $4p(8-p)\ge48$, and precisely 64 half-sign
+roots contribute. Indeed flipping signs at one odd and
+one even coordinate toggles the value. For $p=0,8$ subtract
+the all-ones vector if needed to leave $v=2u$ integral
+with all coordinates even. This subtraction preserves the
+character. If it is nonzero, $\sum u_j$ is odd, giving
+all 128 half-sign roots. For a half-integral vector
+$v=\tfrac12\ones+w$, $w\in D_8$, some half-sign root has
+odd product with $v$. Starting with all signs positive,
+changing two signs at coordinates with equal $w_j$ parity
+toggles the product parity. Reflection in a root with odd
+product preserves the lattice and the set of roots and sends
+$v$ to an integral vector. This finishes the $E_8$ count.
+In the product any nonzero character is nonzero on at least
+one factor, proving the first assertion by averaging.
+In $D_{16}^+$ a half-integral $v$ gives precisely two odd
+products out of four on each pair of coordinates, hence 240.
+An integral $v$ has $p$ odd coordinates with $p$ divisible
+by four. Unless $p=0,16$ this gives
+$4p(16-p)\ge192$. At most two characters vanish on all roots,
+since these generate $D_{16}$ of index two. Averaging proves
+the second assertion.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+In the product case the lower bounds for $h_i$ at
+$b_i=0,1,2$ and $b_i\ge3$ are $0,112,168,196$. Thus
+\[
+  1536(16-F)\ge196F-196-84\cdot4-28\cdot7=196F-728 .
+\]
+In the checkerboard case use $0,0,192,288$, giving
+\[
+  1536(16-F)\ge288F-288\cdot5-96\cdot7=288F-2112 .
+\]
+It follows that
+\[
+        F\le\max(25304/1732,26688/1824)<44/3 .
+\]
+Lemma~\ref{combine} and \eqref{fraction} prove the result.
+\end{proof}
+
+The proof uses the classical classification in the scale of $L$,
+which was selected from the occupied labels. It does not classify
+the original packing. The bound also holds when some labels occur
+only finitely often. In particular any proposed violation for
+integer squared distances in the indicated bands must have
+binary rank at most fourteen.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{class}
+A.~Heimendahl, A.~Marafioti, A.~Thiemeyer, F.~Vallentin and
+M.~C.~Zimmermann, \emph{Critical even unimodular lattices in
+the Gaussian core model}, \arx{2105.07868}, Section 1.1.2 and
+references there.
+\bibitem{pivot}
+\emph{Exact occupancy with a restriction on odd squared distances},
+\href{pivot.pdf}{pivot.pdf}, accompanying draft, Sections 1--2.
+\end{thebibliography}
+\end{document}

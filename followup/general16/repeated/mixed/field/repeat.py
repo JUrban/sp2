@@ -86,7 +86,7 @@ def test():
                     continue
                 u = odd // h
                 a = max(R(23, 2), limit - R(2247, 500) * over(1, u))
-                b = min(R(159, 10), integer(n, h == 9))
+                b = min(R(159, 10), integer(n, h == n == 9))
                 if b <= a:
                     continue
                 total += 1

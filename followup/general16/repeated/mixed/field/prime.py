@@ -113,7 +113,7 @@ def general():
                     continue
                 u = u0 // h
                 F0 = T - Q(4494, 1000) * reciprocal_root(u)
-                F1 = min(hi, cap(n, h == 9))
+                F1 = min(hi, cap(n, h == n == 9))
                 if F1 <= F0:
                     continue
                 count = residual(n, p, h, u, F0, F1)

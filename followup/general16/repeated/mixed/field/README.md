@@ -35,7 +35,7 @@ python -ISB repeat.py | diff -u repeat.log -
 ~~~
 
 * [check.py](check.py) tests the finite-field formulae on 426,064 small instances and checks the ternary example. The theorems in the finite-field paper are analytical.
-* [prime.py](prime.py) checks 1,605 determinant comparisons, the large-prime range and the arithmetic of the two small grid cases using rational bounds.
+* [prime.py](prime.py) checks 1,606 determinant comparisons, the large-prime range and the arithmetic of the two small grid cases using rational bounds.
 * [repeat.py](repeat.py) repeats the determinant elimination with a wider parameter set, different rounding and 5,043 fixed intervals.
 
 Both papers are research drafts. The finite checks test the stated comparisons. The reductions and the use of earlier papers need mathematical review.

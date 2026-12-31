@@ -59,6 +59,8 @@ def solve():
     factor = P([15791367, -(10**6)])
     for x in roots:
         factor *= (100 * X - x) ** 2
+    # F is primitive up to sign. Clear redundant factors in each physical root.
+    factor = factor // factor.content()
     residual, rem = divmod(F, factor)
     assert rem.is_zero() and residual.degree() == 26
     assert min(residual(X + 15).coeffs()) > 0

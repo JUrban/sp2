@@ -1,0 +1,748 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Joining odd and half-integral distance constraints},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MIXED DENOMINATORS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\mass}{\operatorname{mass}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Joining odd and half-integral distance constraints}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+Let the squared distances in a packing in dimension sixteen
+have common denominator twice an odd number and avoid
+every other open interval of length two between consecutive
+even integers. We give a strict bound below Barnes--Wall
+unless the difference lattice has a half-integral section of
+odd index and determinant a power of two. This includes
+all cases with any anisotropic remainder on the odd labels.
+Our estimate counts binary classes simultaneously
+across a family of odd labels. A shift in the radical pays for
+a possible extra quadratic bit. We give two exact arithmetic
+checks of the resulting finite comparison. The case of a
+nontrivial split odd group with no odd determinant factor
+on the section remains open.
+\end{abstract}
+
+\section{Statement}
+
+Let $P\subset\R^{16}$ have minimum distance at least two.
+Write $\dens(P)$ for upper uniform number density,
+using expanding balls with arbitrary centers. Assume
+for some odd integer $m\ge1$
+\begin{equation}\label{rule}
+ 2m|x-y|^2\in\Z,\qquad
+ \sin(\pi|x-y|^2/2)\le0\qquad (x,y\in P)
+\end{equation}
+or reverse the second inequality throughout. We say a
+lattice has half-integral norms if the squared lengths
+belong to $\tfrac12\Z$. Use $\det L=(\cov L)^2$.
+
+\begin{theorem}\label{main}
+If $P_0=256\dens(P)\ge T=15.999$, the differences
+generate a lattice $M$ with a sublattice $N$ of odd index with
+half-integral norms and $\det N$ a power of two.
+In fact every maximal such half-integral-norm sublattice
+of odd index has this determinant property.
+\end{theorem}
+
+Thus failure of the necessary condition gives upper
+uniform ball density strictly below
+\[
+        \frac{15999}{16000}\,\frac{\pi^8}{16\cdot8!}.
+\]
+Barnes--Wall has mass sixteen in this normalization.
+For squared distances with a common odd denominator
+the sharp bound follows from \cite{modules}, and for
+half-integral squared distances from \cite{cover}.
+Neither assumption is made here.
+
+We treat all actual sites, including those in classes
+of zero density. Take balls realizing the upper density
+and pass to a subsequence giving all the finitely many
+limits needed below. Mass means 256 times limiting count
+per volume. Translate a site to zero and put $M=\Z(P-P)$. Positive density
+gives full affine span. The relations
+$4mM\cdot M\subseteq\Z$ and $2m|v|^2\in\Z$ for $v\in M$
+follow by polarization, giving discreteness by testing
+against a basis.
+
+\section{A row with half-integral norms}
+
+Use the group, form and polar product
+\[
+ N_0=M\cap\tfrac14 M^*,\quad G=M/N_0,\quad
+ q(x)=\big(|x|^2/4\bmod1\big)_{\rm odd},\qquad
+ \beta(x,y)=\big(x\cdot y/2\bmod1\big)_{\rm odd}.
+\]
+The subscript retains the odd part in $\Q/\Z$.
+The kernel of the polar product on $M$ is $N_0$ since
+$4mM\cdot M\subseteq\Z$, and the form vanishes there
+since $2m|x|^2$ is integral. Thus the product on $G$
+is nonsingular and the exponent divides $m$. Two labels
+in $G$ are compatible if their difference has zero form,
+equivalently all squared distances between them are
+half-integral.
+
+As in \cite[Section 2]{modules}, a compatible set lies in
+a translate of a maximal totally singular subgroup $S$
+and all such subgroups have the same size $s$. Indeed,
+translate and polarize. If $S'$ is totally singular then
+$S'\cap S^\perp=S'\cap S$ by maximality, and the pairing
+of $S'$ with $S$ vanishes on $S\cap S'$, so $|S'|\le s$.
+The order $h$ of $S^\perp/S$ is cubefree by anisotropy
+at each prime \cite[Section 2]{modules}. Set
+\[
+     g=s\sqrt h=\sqrt{|G|}.
+\]
+Take a heaviest such translate in mass, translating again
+so it is $S$, the \emph{row}. Let $N$ be its preimage
+in $M$, $X=P\cap N$ of mass $F$, and $Y=P\setminus X$
+of mass $D$. Maximal sublattices with half-integral norms
+contain $N_0$ by compatibility, so are precisely the
+preimages just described.
+
+Use parameters
+\begin{equation}\label{det}
+ J=[M^*:(M\cap2M^*)/2],\quad u=J_{\rm odd},\quad
+ w=hu,\qquad \det N=4^z n,\quad n=w\text{ or }2w.
+\end{equation}
+Here $J_{\rm odd}$ denotes the largest odd divisor of $J$.
+Indeed $M/(M\cap2M^*)$ has odd part $G$ since
+$N_0/(M\cap2M^*)$ is killed by eight. Its order is
+$256^2J/\det M$. Also $[M:N]=sh$. This gives
+\eqref{det} with $z\in\Z$. We will exclude $w>1$.
+
+For $I\subseteq S$ write $F_I$ for its mass. For an
+exterior odd label $y$ put
+\[
+                 H_y=\{i\in S:q(y)=\beta(i,y)\}.
+\]
+This compatible set is empty or a proper coset by
+maximality. Call nonempty intersections of such sets
+\emph{layers}, including $S$, and use $D_K$ for the mass
+of exterior labels compatible with every element of
+a layer $K$.
+\section{Projections and lifts}
+
+We recall the binary spaces of \cite[Section 2]{half},
+now applied to the full $N$. Put
+\begin{align*}
+ O&=\{v\in N:2v\cdot N\subseteq\Z,\ |v|^2\in\Z\},\\
+ Z&=O\cap O^*,\qquad H=Z/2O,\qquad d=\dim H,\\
+ B_0(v,v')&=v\cdot v'\bmod2\quad(v,v'\in H),\qquad
+ H_1=H/\rad B_0,\qquad b=\dim H_1 .
+\end{align*}
+In particular $2N\subseteq Z$. For $a\in N$ take the projection
+and bit
+\[
+             c(a)=2a\cdot(\,\cdot\,)\bmod2
+                  \ \text{on } O/2O,\qquad
+             \epsilon(a)=2|a|^2\bmod2 .
+\]
+A coarse label consists of $c$ and $\epsilon$, hence is
+a coset of $Z$. Indeed $c$ already determines the product
+$4a\cdot N\bmod2$ by restriction to $2N$. An element
+of its kernel has integral squared norm exactly when
+it belongs to $Z$. Write $p=1$ if the bit is determined
+by $c$ on $N$, and $p=2$ otherwise. Thus there are
+$p$ choices of coarse label per projection.
+
+Within a coarse label a lift specifies the site modulo
+$2O$, with directions $H$. A \emph{refined label} keeps
+just its image in the affine space with directions $H_1$.
+There are $2^b$ such labels per coarse label. Read all
+these data on $a=mx\in N$ for an actual site $x$.
+This has the following two advantages.
+\begin{itemize}
+\item On a fixed odd label, the available mass on one
+coarse label is $B/s$, where $B=256/\cov Z$. The
+refined labels, lifts and further residues modulo $4O$
+divide this mass uniformly. Indeed a fixed odd label
+is a translate of $N_0$ with $[N:N_0]=s$ odd.
+Its image under multiplication by $m$ projects
+uniformly onto $N/4O$ by coprimality.
+\item Comparing two sites $x,x'$ of the same odd
+label and coarse label with any opposing site $y$,
+the change in squared distance is integral and equals
+the change for $mx,mx',my$ modulo four. In fact the
+change has no odd part modulo one, its multiple by
+$m^2$ is integral since $mx'-mx\in Z$, and $m^2$
+is odd and one modulo four.
+If the two odd labels across the comparison are
+incompatible, the cross squared distances are noninteger.
+Their fixed fractional part and the sign rule leave
+two residues modulo four differing by one. Thus an
+even change must be zero modulo four.
+\end{itemize}
+
+Set $c_*=1$ for odd $n$, $c_*=2$ for even $n$ and
+$A=c_*/\sqrt n$. The determinant estimates are
+\begin{equation}\label{base}
+          B^2/2^b\le1/w,\qquad
+          B^2/2^{2\lfloor b/2\rfloor}\le A^2 .
+\end{equation}
+Indeed, for $\det(\sqrt2 O)=2^e w$ we have
+$B=2^{d-e/2}/\sqrt w$ and $e\ge2d-b$ by the elimination
+in \cite[Lemma 2]{half}. The second bound uses also
+that $e$ is even for odd $n$.
+
+\begin{lemma}[Within one refined label]\label{single}
+Fix one odd label and a nonempty collection of sites
+of incompatible odd labels. If the opposing $c$ projections
+have affine dimension $a$, the mass of the fixed odd label
+on each refined label is at most
+\[
+                   \frac{B}{p s}\,2^{-b-a}.
+\]
+\end{lemma}
+\begin{proof}
+First work within a lift. A change $2v$ in $mx$,
+$v\in O$, has to preserve each cross squared distance
+modulo four by the comparison above. Thus
+\[
+                      (c(mx)-c(my))(v)=0
+\]
+for each opposing $y$. This gives at least $a$ linear
+conditions over $\F_2$, sufficient when $p=1$.
+
+For $p=2$ choose $r\in N$ with $c(r)=0$ and
+$\epsilon(r)=1$. Then $2r\in Z$ represents a nonzero
+radical direction of $H$, since $r\notin O$ and
+$r\cdot O\subseteq\Z$. Pair lifts in a refined label
+by this direction. The differences in the pair have
+the form $2v+2tr$ with $t\in\{0,1\}$. Since
+$4r\cdot N\subseteq2\Z$ and $4|r|^2=2\bmod4$, the
+conditions become
+\[
+                   (c(mx)-c(my))(v)+t=0 .
+\]
+Their rank on $(O/2O)\times\F_2$ is at least $a+1$.
+For counting, fix a base site in the pair of lifts if
+occupied. Available differences relative to it have uniform
+coordinates $(v\bmod2O,t)$ on the available residues
+modulo $4O$ in that pair. This proves the extra factor.
+\end{proof}
+\begin{lemma}[One odd pair]\label{pair}
+The product of the masses of any two incompatible
+odd labels is at most $A^2/s^2$.
+\end{lemma}
+\begin{proof}
+For these two labels write $a,a'$ for the affine
+dimensions of their projections $c$, and $t,t'$ for
+the largest affine dimensions of their refined labels
+within one coarse label, measured in $H_1$. We may
+assume both odd labels occur. By Lemma~\ref{single}
+the masses are bounded by
+\[
+        (B/s)2^{a-a'+t-b},\qquad (B/s)2^{a'-a+t'-b}.
+\]
+Fix a maximizing coarse label on either side, with
+sites represented by $X=mx$, $Y=my$. For $v\in H$
+put $\lambda(v)=|v|^2+2v\cdot(X-Y)\bmod2$. This
+linear functional is defined on $H_1$, since $2N\subseteq Z$.
+It is independent of the representatives. As in
+\cite[Lemma 2]{half}, the two direction spaces of
+dimensions $t,t'$ are orthogonal for
+\[
+                    B_0(v,v')+\lambda(v)\lambda(v').
+\]
+Indeed the mixed change in the rectangle of four cross
+squared distances is two modulo four precisely when
+both bits change. It also equals $-2v\cdot v'$ modulo
+four, using actual lift differences. The product has
+rank at least $2\lfloor b/2\rfloor$. To recall why,
+the vector representing $v\mapsto |v|^2\bmod2$ has
+self-product $b\bmod2$ on the nonsingular quotient,
+by splitting off unit lines until alternating. Adding
+$2(X-Y)$ does not change it since the latter vector
+has even squared norm. Hence when $b$ is even the
+rank-one change comes from an invertible transvection.
+Now $t+t'\le2b-2\lfloor b/2\rfloor$ and \eqref{base}
+proves the lemma.
+\end{proof}
+
+\paragraph{Lower bound on the row.}
+Apply the low-label argument of \cite[Theorem 1]{rect}
+with $l=4$. For a collection of odd labels of total
+mass $f$ and maximum label mass $v$ it gives
+\[
+                  f\le gv+6/\sqrt J .
+\]
+Indeed for $\theta=\pi|x-y|^2/2$ use
+$1\le\cos(8\theta)+6|\sin\theta|$, then the
+odd character table of norm $g$ for the cosine and
+the full phase bound for the signed sine. To verify
+the inequality, for $x=|\sin\theta|$ use
+$32x(1-x^2)(1-2x^2)^2\le6$ up to $1/3$
+and $2\sin^2(4\theta)\le2$ above it.
+The polynomial estimate is checked below.
+The labels of mass greater than $A/s$ are pairwise
+compatible by Lemma~\ref{pair}, so
+\begin{equation}\label{lo}
+       F\ge T-\frac{7}{\sqrt u}\quad(n\text{ odd}),\qquad
+       F\ge T-\frac{7.5}{\sqrt u}\quad(n\text{ even})
+\end{equation}
+using $gA/s\le1/\sqrt u$ or $\sqrt{2/u}$ respectively.
+
+\section{Simultaneous restrictions on the exterior}
+
+\begin{lemma}[Nested estimate]\label{nested}
+For any nonempty $I\subseteq S$ and any collection
+of exterior labels of positive mass $D'$ there is a
+nonempty set $E$ of its odd labels on one refined label
+such that for $K=\bigcap_{y\in E}H_y$, possibly empty,
+\begin{equation}\label{nest}
+           D' F_{I\setminus K}
+               \le\frac{2}{w}\frac{|I|}{s}\frac{|E|}{s}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $a_i,t_i$ for the parameters $a,t$ of a row label
+$i$ in the preceding proof, both zero for absent labels.
+For each exterior label $y$ put
+$\alpha_y=\max_{i\notin H_y}a_i$.
+
+Fix $i$ with positive mass, and take all sites in the
+chosen exterior collection whose label is incompatible
+with $i$. Suppose this set is nonempty and its $c$
+projections have affine dimension $d_i$. As before
+\begin{equation}\label{row}
+          F_{\{i\}}\le(B/s)2^{a_i-d_i+t_i-b}.
+\end{equation}
+We claim the set uses at most
+\begin{equation}\label{opp}
+                      p\,2^{d_i+b+1-t_i}
+\end{equation}
+refined labels. Fix any of its at most $p2^{d_i}$
+coarse labels. Take a coarse label on $i$ attaining
+$t_i$. Partition the lifts there by the value of
+$\lambda$ relative to a base lift, with the opposing
+coarse label fixed. Differences within the two parts
+together span dimension at least $t_i-1$ on $H_1$,
+since one further difference suffices. For each such
+difference the change in squared distance is even and
+therefore zero modulo four to \emph{every} opposing
+site on the fixed coarse label, regardless of its odd
+label. Subtracting these equations at any two opposing
+sites gives $B_0(v,v')=0$ for the row difference $v$
+and the opposing lift difference $v'$. This uses the
+scaled coordinates, where the mixed difference is
+$-2v\cdot v'$. Nonsingularity on $H_1$ now proves
+\eqref{opp}.
+For refined label $z'$ and integer $j\ge0$, let $E_{z'j}$
+consist of the chosen exterior labels present there with
+$\alpha_y\le j$. Write $K_{z'j}$ for the corresponding
+intersection, using $S$ if empty. Take weights
+$w_j=2^{-j-1}$. On one refined label the mass of
+$y$ is at most $(B/(ps))2^{-b-\alpha_y}$ by
+Lemma~\ref{single}. Here any positive-mass $y$ has
+an actual incompatible label in the row, since otherwise
+adding $y$ to the occupied row labels contradicts
+maximal mass. Therefore
+\[
+           D'\le\frac{B}{p2^b}
+                 \sum_{z',j}w_j\,|E_{z'j}|/s .
+\]
+For each $i$, the weights over indices where
+$i\notin K_{z'j}$ sum to at most
+$p2^{d_i+b+1-t_i-a_i}$ by \eqref{opp}, since only
+$j\ge a_i$ can occur. Multiplication by \eqref{row}
+costs at most $2pB/s$, which holds also in the empty
+cases. Summing gives
+\[
+            \sum_{z',j}w_jF_{I\setminus K_{z'j}}
+                     \le2pB|I|/s .
+\]
+If \eqref{nest} failed for all the nonempty sets the
+two estimates would be inconsistent, by \eqref{base}.
+\end{proof}
+
+\section{How many exterior labels?}
+
+For any $E$ on one refined label,
+\begin{equation}\label{general}
+                          |E|/s\le3\sqrt h .
+\end{equation}
+Indeed, choose a representative site for each. In
+scaled coordinates their differences lie in $Z$ and
+give radical elements of $H$, so all these differences
+have even norms and pair evenly. Thus the dyadic part
+of the cross phase $\exp(\pi i|x-y|^2/2)$ is the product
+of two signs. To see it, take the scaled difference
+$v_x$ to a fixed representative, and use
+$\sigma_x=(-1)^{|v_x|^2/2}$. The dyadic phase on
+$x-y$ is unchanged by multiplying the squared distance
+by $m^2$, which removes the odd part and preserves the
+sign. The condition therefore gives one weak sign to
+\[
+             \sigma_x\sigma_y\sin(2\pi q(x-y)).
+\]
+We use the same notation for the odd labels here.
+Sum $1\le\cos(2t)+2|\sin t|$ with $t=2\pi q(x-y)$.
+For the cosine use the indicator of $E$, and for the
+sine use the signed indicator. Both phase matrices
+have norm $g$ by the character table, giving
+$|E|^2\le3g|E|$.
+
+Suppose $K$ in Lemma~\ref{nested} is nonempty, of
+index $k$ in $S$. Translate by a point of $K$ in
+label space so that $K$ is a subgroup. The exterior
+labels in $E$ are singular in $K^\perp$ since they
+are compatible with $K$. Write
+\[
+   V=K^\perp/K,\qquad L=S/K,\qquad
+   |V|=k^2h,\qquad h_k=\gcd(h,k^2).
+\]
+The components at primes not dividing $k$ are
+anisotropic by maximality and vanish on these singular
+labels. The remaining group has order $k^2h_k$ since
+$h$ is cubefree. Choose one sign representative per
+reduced label and allow at most $s/k$ lifts each.
+The same Fourier estimate gives
+\begin{equation}\label{reduced}
+                     |E|/s\le 3\sqrt{h_k}.
+\end{equation}
+
+\paragraph{Prime layers.}
+If $k$ is prime put $R=1-1/k$. Then
+\begin{align}
+  |E|/s&\le R h_k ,\label{pk}\\
+  D_K&\le h_k\min\left(F-F_K,\,AR,\,
+           \frac{A^2 R^2}{F-F_K}\right), \label{dk}
+\end{align}
+omitting the quotient for zero denominator. Indeed
+all exterior labels compatible with $K$ have $H_y=K$.
+Their reductions in $V$ lie on at most $h_k$ singular
+lines outside $L$, as in \cite[Section 4]{modules}.
+To recall this, a singular element pairing nontrivially
+with $L$ has order $k$. Its multiple by $k$ is singular
+in $L^\perp$, hence in $L$, and pairs trivially with
+the element itself, so is zero. It and $L$ split off
+a hyperbolic plane. With form $ab+q_0(z)$ in units
+of $1/k$ and $L$ the first axis, take $b=1$. The
+$h_k$ choices of $z$ determine $a$. Each line
+contributes at most $Rs$ labels outside the layer.
+Along with $K$ they are compatible, so their mass is
+at most $F-F_K$. By Lemma~\ref{pair} their mass times
+$F-F_K$ is at most $A^2R^2$, proving both bounds.
+\paragraph{Nine with $h_9=1$.}
+In this case use
+\begin{equation}\label{nk}
+                  |E|/s\le8/3,\qquad D_K\le8A/3.
+\end{equation}
+After the discard above the group has order 81
+and $L$ order nine. Each nonzero character on $L$
+has nine preimages under pairing. Among them at most
+three are singular, since on adding elements of $L$
+the form changes by the character. Thus there are
+at most 24 relevant labels before lifting.
+If $L$ is elementary all exterior labels compatible
+with $K$ use one of the four index-three layers through
+$K$. Apply \eqref{dk} to each. In the cyclic case
+ones pairing with order three use the unique such
+layer. For the other six characters there is at most
+one singular label each. They all lie on one singular
+cyclic subgroup if present, by taking multiples of
+any one of them with primitive pairing. Indeed the
+order is nine by the same argument as for a prime,
+using $L=L^\perp$ in the reduced group. Their lifts
+use at most $2s/3$ labels, compatible with $K$ and
+incompatible with all of $S\setminus K$. Maximal
+mass and the pair estimate therefore give at most
+$A\sqrt{(2/3)(8/9)}$ for their mass. This suffices.
+
+\section{Row and layer bounds}
+
+Assume $n\ge3$. For a layer of index $k$, including
+$k=1$, its mass is at most a bound $W(nk^2)$
+from the half-integral comparison of
+\cite[Sections 3--7]{half}. We give details of
+the application and of the bound used here.
+
+The layer lies in a translate of the preimage
+$N_K$ of its direction subgroup, of index $k$ in
+$N$. For positive mass take the saturation of the
+lattice of its site differences at odd primes within
+$N_K$, as in \cite[Section 3]{planes}. This means
+including precisely the vectors with some odd
+multiple in the difference lattice. This changes
+the latter by odd index, so the sites still span
+affinely modulo twice the saturation. The saturation
+has two-power index in $N_K$, so its determinant
+up to factors of four is $n'=nk^2$. Apply the first
+binary selection of \cite{half} there. For its integer
+part do the same saturation again, as in Section 6
+of that paper. All site differences then still have the
+required spanning property in their respective steps.
+The character estimate uses this property because
+the target character groups have two-power order.
+Thus the two selections are valid with $n'$ throughout.
+If the integer part has zero mass only the first
+rejection bound is needed.
+
+\paragraph{One restriction on scale.}
+The final accepted lattice in this construction is
+even integral of determinant $4^l n'$ with $l\ge0$
+and has two-power index in $N_K$. If $n=h=9$ we
+can exclude $l=0$ on \emph{every} layer. Indeed
+suppose the final lattice $U$ had determinant $9k^2$.
+Adjoin $2^jN$ to $U$ with $j\ge2$ large enough
+that $2^jN_K\subseteq U$. The resulting lattice
+is even integral since $4N\cdot N\subseteq\Z$.
+Its index over $U$ is $k$ since $2^j$ is invertible
+on $N/N_K$. Thus it is an even lattice $U'$ of
+determinant nine, of two-power index in $N$.
+The preimage of $S^\perp$ pairs with $N$ in
+$\tfrac14\Z$. Multiply that preimage by a large
+enough power of two to induce an injection of
+$S^\perp/S$ into $(U')^*/U'$, since $U'\subseteq N$
+and $M/N$ has odd order. This would exhaust the
+discriminant and all nonzero classes would have
+nonintegral norms by anisotropy. As in
+\cite[Section 5]{prime}, the sum of $\exp(\pi i|v|^2)$
+on that discriminant equals $3$ by Poisson summation.
+The eight nontrivial phases would instead all be
+primitive cube roots since the group has exponent
+three, giving real part $-3$ for the sum.
+
+\paragraph{Calculation of $W$.}
+Here are explicit replication details. Work in units
+of mass times $\sqrt{n'}$. Use $c_*$ as above since
+$k$ is odd. Take $r,t=0,\ldots,8$, where $2r$ is the
+first polar rank and $t$ the inner accepted projection
+dimension. Take $l=0,\ldots,5$, enforcing the preceding
+restriction and $4^l n'$ zero or one modulo four.
+For $0\le j\le t$ put
+\[
+ V_j=\frac{256}{2^{l+j}}
+ \min\left((3/4)^{t-j},\frac1{b_0(4^{l+j}n')},
+      \eta(\max(0,2r-l-j))\right),\qquad V_{t+1}=0 .
+\]
+Here $\eta(i)=(5/8)^{\lfloor i/2\rfloor}(3/4)^{i\bmod 2}$
+and $b_0(d)=\lceil16/\sqrt d\rceil$ with the replacements
+of \cite[Section 5]{half},
+\[
+\begin{array}{c|ccccc}
+d&8&12&17&29\text{--}40&65\text{--}87\\ \hline
+b_0(d)&8&6&5&4&3
+\end{array}.
+\]
+Take the empty list or a nondecreasing list $x_1,\ldots,x_j$
+of at most $t+1$ prices from $1/2,1,2,4,8,16$, requiring
+the empty list when $l=t=0$. Starting at $V_0$ take
+the minimum also with
+\[
+        \max(2x_i,V_i+x_1+\cdots+x_i)
+                    \quad (1\le i\le j,\ x_i<16).
+\]
+For a nonempty list add
+$(3+\mathbf1_{l>0})/(8x_1)+\sum_{i=2}^j1/(4x_i)$.
+Let $B_*$ be the largest result. This bounds the
+scaled integer part in the first selection by
+\cite[Section 6]{half}.
+Put $R_*=c_*(1+r/2)$. At $r>0$ the scaled total
+on the layer is at most
+\[
+  \min\left(B_*+R_*,\
+      \max(B_*+c_*(r/2+5/8),\,c_*(r+1)+R_*)\right)
+\]
+by \cite[Section 3]{half}. At $r=0$ we have at most
+two integer parts with product of scaled masses at most
+$c_*^2$ by \cite[Section 7]{half}. Use either part as
+the integer selection, hence take $B_*+c_*^2/B_*$
+after raising $B_*$ to at least $c_*$. This follows
+by monotonicity on the range starting at $c_*$, using
+$2c_*$ if neither part exceeds it. Include $4+5+5c_*$
+for $l\ge6$. Take the maximum and divide by $\sqrt{n'}$
+to give $W(n')$. For $n'>405$ just take
+\[
+   W(n')=(b'+5+5c_*)/\sqrt{n'},\quad
+   b'=256\ \text{if }l=0\text{ is allowed, and }128\text{ otherwise}.
+\]
+The same coarse bound suffices at any $n'$.
+
+\section{Elimination}
+
+In particular $F\le271/\sqrt n$, so \eqref{lo} implies
+$n\le1040$. For $3\le n\le1040$ with $4\nmid n$ take
+every cubefree $h\mid w$. Start $F$ at the lower end
+in \eqref{lo}, with upper end $W(n)$. There are 401
+nonempty intervals in \href{layers.py}{\texttt{layers.py}},
+all with $W(n)<T$. Thus $D>0$.
+
+Apply Lemma~\ref{nested} to all exterior labels and
+$I=S$. Use $C=6\sqrt h/w$ and
+\[
+               (T-F)(F-F_K)\le L,\qquad
+ L=\begin{cases}
+  C& K=\varnothing,\\
+  6\sqrt{h_k}/w & [S:K]=k.
+ \end{cases}
+\]
+For prime $k$ reduce $L$ also to the minimum with
+$2Rh_k/w$, by \eqref{pk}. At either endpoint of the
+interval for $F$, test whether
+\[
+                   (T-F)(F-W')>L .
+\]
+If true at both, this excludes the case by concavity
+provided $F_K\le W'$. Empty $K$ with $W'=0$ and all
+$k\ge41$ with $W'=271/(41\sqrt n)$ and $L=C$
+are excluded. For odd $3\le k\le39$ use $W'=W(nk^2)$.
+The 7619 tests leave the following counts.
+\[
+ \begin{array}{c|rrrrrr}
+ k&3&5&7&9&11&13\\\hline
+ \text{cases}&36&12&4&2&1&1
+ \end{array}
+\]
+
+\paragraph{Second use.}
+Reserve the four cases $n=5$, $k=3,9$, $h=1,5$.
+For the remaining 52 cases $k$ is prime. For any
+subinterval $[x,y]$ of the interval for $F$ put
+$d_*=T-y$, $a_*=L/d_*$. Then
+\[
+   F-F_K\le a_*,\qquad F_K\ge x-a_*=:f_* .
+\]
+Discard if $f_*>W'$. Otherwise use
+\[
+ D_K\le h_k\min(a_*,AR,A^2R^2/(x-W')),
+\]
+omitting the last term if $x\le W'$. Take
+\[
+         V_*=\max\left(\frac{271}{17k\sqrt n},\
+               \max_{j=3,5,\ldots,15}W(nk^2j^2)\right).
+\]
+When $f_*>V_*$,
+\begin{equation}\label{again}
+                       D-D_K\le\frac{C}{k(f_*-V_*)}.
+\end{equation}
+Indeed, if positive, apply Lemma~\ref{nested} to the
+remaining exterior labels with $I=K$. The new common
+compatible set intersects $K$ in a proper layer or the
+empty set, of mass at most $V_*$. Now use \eqref{general}.
+Discard when the sum of both estimates is less than
+$d_*$. Bisect if necessary. This excludes all 52 cases
+in 84 intervals including parents.
+
+\paragraph{The four cases at five.}
+For $k=9$ lower $L$ to $16/15$ by \eqref{nk}.
+The caps $W(5)<15.631513$ and $W(405)<12.720937$
+are useful here. The endpoint test at $13.5$ and
+$W(5)$ excludes $F\ge13.5$ for both indices. Thus
+\[
+                 D>2.49,\qquad F_K>8.5
+\]
+using \eqref{lo} and $F-F_K\le L/D$. If $k=3$ then
+$D_K\le2/(3\sqrt5)<0.3$. Take the remaining mass
+above $2.19$ with $I=K$ in Lemma~\ref{nested}. The
+intersection must have mass at least
+\[
+                     8.5-C/(3\cdot2.19)>8 .
+\]
+Its index in $S$ must be nine, since at index fifteen
+or more $266/(15\sqrt5)<8$. Hence in either case
+we have a layer of index nine with mass above eight.
+Use \eqref{nk} and \eqref{again} there, with the
+proper layers at index at least 27, to get
+\[
+                   D\le\frac{8}{3\sqrt5}
+                   +\frac{C}{9(8-271/(27\sqrt5))}<2.49 .
+\]
+This final contradiction proves Theorem~\ref{main}.\qed
+\paragraph{Reproduction.}
+Run \href{layers.py}{\texttt{layers.py}} and
+\href{mesh.py}{\texttt{mesh.py}} with standard Python 3
+and assertions enabled. Both use the corresponding
+half-integral tables in \cite{half}. The first upper
+rounds inverse square roots at $a$ by
+$10^9/\lfloor10^9\sqrt a\rfloor$. It bounds
+$32x(1-x^2)(1-2x^2)^2$ by taking the upper endpoint
+in the first factor and the lower in the other two on
+1000 equal intervals of $[0,1/3]$. The second uses
+fixed-point integer arithmetic for the price comparison,
+padding lists to the full length with 16,
+a determinant cutoff of 768 for the detailed bound
+and layer indices through 61. It uses 26318 price lists
+after caching and 115084 fixed mesh intervals of width
+at most $1/500$ in the second comparison.
+These computations check arithmetic. The geometric
+and algebraic reductions are mathematical arguments
+for review.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{cover}\href{../../half/cover/cover.pdf}{Half-integral squared distances in dimension sixteen}.
+\bibitem{half}\href{../../half/half.pdf}{A reduction for half-integral squared distances}.
+\bibitem{modules}\href{../modules/modules.pdf}{Complementary distance bands at all odd denominators}.
+\bibitem{planes}\href{../planes/planes.pdf}{The complementary distance bands on all odd split planes}.
+\bibitem{prime}\href{../field/prime.pdf}{The complementary distance bands at every odd prime denominator}.
+\bibitem{rect}\href{../rectangles.pdf}{Separating odd and dyadic distance residues in dimension sixteen}.
+\end{thebibliography}
+\end{document}

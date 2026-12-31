@@ -53,3 +53,5 @@ dependencies of the earlier [four-center experiment](../../edge/README.md).
 The logs in the data directory are exploratory, including a solver
 accuracy warning for the balanced objective. Neither implementation
 of the checks uses a numerical optimizer.
+
+[Matrix generalization](matrix/README.md) with a sampled comparison across harmonic degrees.

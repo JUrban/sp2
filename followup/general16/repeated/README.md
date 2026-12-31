@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[A reduction for half-integral squared distances](half/half.pdf)** · [Guide and checks](half/README.md). For either sine sign any violation requires a subset of half one of the two even unimodular lattices, with binary rank of $4x\cdot y$ on the difference lattice equal to $2,4,6,8,10$ or $12$. Includes an occupancy bound of $1/8$ for every even lattice of rank sixteen and determinant eight.
+
 **[All odd common denominators of squared distances under either band rule](mixed/modules/modules.pdf)** · [Guide and checks](mixed/modules/README.md). The sharp bound holds for every odd denominator with no assumption of periodicity. A single fractional squared distance forces a gap of $1/16000$ of the target. The key estimates are nested counts on each binary projection and separate use of the even and odd parts of a Fourier sum.
 
 **[Every odd prime denominator of squared distances under either band rule](mixed/field/prime.pdf)** · [Sharp quadratic distance ratios over finite fields](mixed/field/ratios.pdf) · [Guide with checks](mixed/field/README.md). If $pd$ is integral for each squared distance $d$ and one fixed odd prime $p$, the band rule gives the sharp bound at every rank. Even one fractional pair forces a relative gap of $1/16000$.

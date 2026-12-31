@@ -1,0 +1,10 @@
+# Can an arithmetic subset control every site?
+
+The split-plane idea led to a more general claim. Use mass in units of 256 times number density. Always require one sign of the sine of $\pi$ times half the squared distance.
+
+1. With an even subset of mass at least 15.6, try to prove that **all** squared distances are integral. No denominator restriction on any of the other points. The ambient lattice of that subset has very few possible determinants. Either it embeds in an even unimodular lattice $L$ or it is almost full. A quadratic sign count settles the latter.
+2. On $L$ apply the run count in [the odd-order proof](../oddorder/roots.pdf) at any exterior point $y$, possibly irrational. At a root with projected displacement one half the runs may continue at a boundary of the semicircle. The character of $2y$ ignores all these roots and gives the required lower bound on the mass off the boundary. In the product of two $E_8$ factors count vacancies separately in the smaller projection. The available deficit is halved. In the checkerboard model subtract occupied points in just the half-integral half. Expect a contradiction at every order greater than two.
+3. At order two use the slice estimate and the parity of the root counts to constrain the sum of any two exterior characters. A pair with nonintegral squared distance would give a character detecting at most 248 roots. On one side of the corresponding cut an extra charge is available from every edge with the right parity forced by at least one of the two characters.
+4. Try to get this hypothesis from any integral subset of mass at least 15.9. On the binary grid use the prices in [the transitive argument](../mixed/separated.pdf) more carefully at ranks four and five. Off it improve the determinant table at ceiling three. If successful, a violation of the general band rule cannot have that much mass on **any** integer subset.
+
+The hypothesis will still be missing for arbitrary banded packings. The first proposed application is the [split plane](../mixed/planes.md).

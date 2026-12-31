@@ -1,0 +1,17 @@
+# Both odd residues in dimension sixteen
+
+**[Sharp bound on a grid with polar rank two](neighbor/neighbor.pdf)** · [Source](neighbor/neighbor.tex) · [Transfer script](neighbor/transfer.py) · [Charge counts](neighbor/counts.py) · [Log](neighbor/transfer.log)
+
+Let $D=D_8$ and let $K$ consist of $D\oplus D$ and its translate by the all-halves vector. Every packing with centers in $K^*$ has number density at most $1/16$ for minimum distance two. This includes arbitrary subsets, with no restriction on the odd squared distances modulo four. Nonlattices attain the bound. Periodic equality forces all vectors of $2D\oplus 2D$ to be periods.
+
+The proof counts at all ambient sites, moving a contribution of each of certain pairs from two sites to fourteen others. A word argument bounds the new charge. This grid has **one specific** rank-two form for $2x\cdot y\bmod 2$ and root system in its radical. Higher polar ranks and other grids remain to be handled. The [original plan](plan.md) explains why all integer squared distances would be a useful more general theorem. The [earlier word lemma](../sparsegrid/transfer/words/words.pdf) is included in the new paper for convenience.
+
+Run with Python 3.10 or later using assertions. No inputs outside this directory or third-party packages are needed.
+
+~~~sh
+python3 neighbor/counts.py
+python3 neighbor/transfer.py
+python3 torus/exact.py
+~~~
+
+The last command checks a separate [limitation on two larger grids](torus/README.md). These are research drafts and calculations for independent review.

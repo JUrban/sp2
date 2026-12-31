@@ -33,6 +33,8 @@ def solve(
     zstep=None,
     ystep=None,
     spectral=None,
+    cuts=None,
+    extend=None,
 ):
     if qs is None:
         qs = sites
@@ -108,6 +110,8 @@ def solve(
             n0 *= rho / relation
         T = np.vstack([T, -u0 / 40])
         shift = np.r_[shift, (n0 - kgap - f) / 40]
+    if cuts is not None:
+        T, shift = cuts(T, shift, extra, physical, za, a, n, relation, offset)
     T *= norms
     g = T @ V.T
     shift += g @ h
@@ -120,8 +124,11 @@ def solve(
         h0[-1] = -offset * 6998 / 6800 / relation
         T = np.vstack([T, -h0])
         shift = np.r_[shift, 6998 * rho / relation / 6800]
+    c = -np.eye(1, len(bd), len(bd) - 1).ravel()
+    if extend is not None:
+        c, T, shift, V, bd = extend(T, shift, V, bd, za, a, n, relation, offset)
     sol = linprog(
-        -np.eye(1, len(bd), len(bd) - 1).ravel(),
+        c,
         A_eq=V,
         b_eq=h,
         A_ub=-T,
@@ -140,7 +147,9 @@ def solve(
     if not sol.success:
         return
     q = sol.x
-    z = q * norms
+    if extend is not None:
+        print("auxiliary weights", q[len(norms) :].sum())
+    z = q[: len(norms)] * norms
     A = z[2 * n : 2 * n + ka] * a
     B = z[2 * n + ka : -1] * b
     density = rho + offset * z[-1]
@@ -189,6 +198,7 @@ def solve(
             rho=density,
             counts=counts,
             eps=eps,
+            **({"auxiliary": q[len(norms) :]} if extend is not None else {}),
         )
     return density
 

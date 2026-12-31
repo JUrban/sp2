@@ -16,6 +16,8 @@ For the site moments of frequency waves, the rank-one form in Theorem 2 passes e
 
 At the next atom $3.67$, a specific quadratic estimate in this proof fails for a weight supported on just three spheres. That failure does not produce a better density bound. Another potential way forward is to exploit identities among the three choices of centre in triangle averages. First compare how the existing proof uses the physical three-point conditions missing from this example.
 
+[A simple local separation](annulus/README.md) now answers this for the new pair using just a single degree-eight polynomial on contact stars. The comparison has also been reoptimized.
+
 ## Checking
 
 Run `bash verify.sh` here. The exact checks need Python 3 and python-flint, tested with Python 3.12.3 and python-flint 0.9.0. The scripts use assertions, unset any Python optimization flags. The six programs check the source pair and counts, an independent calculation of exterior positivity, the gauge estimates, the linear terms, the squared angular integral and the sign change at the next atom. Using `--search` adds an independent numerical integration and the reconstruction from the saved seed. These optional steps also use SciPy and NumPy.

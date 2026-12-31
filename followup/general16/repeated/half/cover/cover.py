@@ -6,7 +6,7 @@ from functools import cache
 from itertools import combinations_with_replacement
 from math import ceil
 
-S = 2**28 * 3**9
+S = 2**30 * 3**9 * 25
 delta = Q(1, 200)
 target = 16 - delta
 half = Q(1, 2)
@@ -60,16 +60,15 @@ def inner(m, g, h, c, u, kernel=False, extra=False):
     n = h + u
     L = min(n, h - m + g + 1 + u)
     top = initial(m)
-    base = full(m, g, h, c)
     fs = []
     for j in range(n + 1):
         v = free(m, g, h, c, u, j)
         if extra:
             v *= Q(2, 3)
-        v = min(v, base * Q(2, 3) ** j)
         if kernel and j == h:
             v = min(v, thresholds[h])
-        fs.append(ceil(v * S))
+        assert (v * S).denominator == 1
+        fs.append(int(v * S))
     ans = {}
     minF = ceil((target - top) * S)
     if fs[0] + S * (2 * n + 1) // 4 < minF:
@@ -98,13 +97,12 @@ def outer(m, g, h, c, u, r):
     U = full(m, g, h, c)
     F = target - initial(m)
     a = F - r
-    ceilings = [min(U * Q(3, 5) ** max(0, j - m + g), free(m, g, h, c, u, 0)) for j in range(m + 1)]
+    ceilings = [U * Q(3, 5) ** max(0, j - m + g) for j in range(m + 1)]
     best = 0
     for prefix, codes in multisets(m):
         if any(t + Q(z, S) < a for t, z in zip(ceilings, prefix)):
             continue
         heavy = max((F - Q(z, S)) / 2 ** (m - j) for j, z in enumerate(prefix))
-        heavy = max(heavy, a / 2**g)
         best = max(best, Q(codes[-1], S) + quarter / heavy)
     return min(best, initial(m))
 
@@ -136,20 +134,12 @@ def side(p, A):
     return max(0, ((1 - p) * A - 8) / (1 - Q(9, 4) * p))
 
 
-def one(p, A):
-    v = min(A / 2, side(p, A))
-    return quarter * (1 / v + 1 / (A - v)) if v else 16
-
-
 def low(m, g, A, e0, low_p):
     v = min(side(low_p, A), A - 8) if low_p == three else side(low_p, A)
     x = next(x for x in grid if x >= v)
-    cap = min(
-        (2 * m + 3) / (8 * x),
-        (2**g - 1) * (max(one(low_p, A), one(0, A)) if low_p == three else one(low_p, A)),
-    )
+    cap = (2 * m + 3) / (8 * x)
     if x > half:
-        e = Q(1, 40) if e0 >= Q(m, 2) - Q(1, 5) else 2**g * quarter / A
+        e = 2**g * quarter / A
         cap = min(cap, e + (Q(m, 2) - e0 + e) / (2 * x - 1))
     return cap
 
@@ -194,16 +184,8 @@ def box(key, lattice, q, d0, d1, z0, z1):
         return "run"
     if q == quarter and A > Q("14.4") - side(q, A) / 32:
         return "factor"
-    if g == 1:
-        if q < hiE:
-            if d0 > one(q, A):
-                return "one"
-            if q * (A / 6 + side(q, A) / 12) > B2:
-                return "fractional"
-        if q == 0 and Q(240, 1024) * (A - 8) > delta + d1 + (e1 - d1 + r) / 2:
-            return "zero"
-        if d0 and q * (A - 2 / d0) / 2 > B2:
-            return "one pair"
+    if q == 0 and Q(240, 1024) * (A - 8) > delta + d1 + (e1 - d1 + r) / 2:
+        return "zero"
     lo, hi = (three, hiD) if lattice == "D" else (quarter, hiE)
     mass = low(m, g, A, e0, lo)
     if q < hi:
@@ -218,7 +200,7 @@ def box(key, lattice, q, d0, d1, z0, z1):
         if highcost < 0:
             allcost += (d1 - d0) * highcost
         if lattice == "D":
-            allcost -= min(d1, mass, one(0, A)) * lo * A / 2
+            allcost -= min(d1, mass, Q(1, 10)) * lo * A / 2
         if allcost > bound:
             return "combined"
 
@@ -228,16 +210,14 @@ def box(key, lattice, q, d0, d1, z0, z1):
             A <= Q("12.91")
             or (A - Q("6.051")) * (1 + q / 6) + Q(7, 25) * (r + z0 - 1 / (A - 8)) <= 8
         )
-        minimum = 0 if allow else (three if three * (10 * A - 128) <= B3 else hiD)
+        minimum = 0 if allow else three
     else:
         minimum = quarter if A <= Q(40, 3) else hiE
     z = ceil(2 * z0)
-    w = 0 if u else min(Q(256, 2 ** (h + z)), full(m, g, h, c) * Q(2, 3) ** (h + z) * Q(9, 10) ** c)
+    w = 0 if u else full(m, g, h, c) * Q(2, 3) ** (h + z) * Q(9, 10) ** c
     if ker:
         w = min(w, thresholds[h])
     unpaid = max(0, A - w)
-    if minimum * unpaid > B3:
-        return "odd"
     if q * A / 3 + Q(2, 3) * minimum * unpaid > B3:
         return "extra"
     if q * A / 6 + max(0, minimum + q - half) * unpaid / 6 > B2:

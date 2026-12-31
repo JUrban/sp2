@@ -81,36 +81,46 @@ def marked():
     b = 28 * 2700000 * 6**9 * expneg(6 * lam, 110) * (1 + 7 / (6 * lam)) / (1 - 9 / (6 * lam))
     print("marked tail <=", float(b), "<", float(budget))
     assert b < budget
+    b8 = 28 * 2700000 * 8**9 * expneg(8 * lam, 144) * (1 + 7 / (8 * lam)) / (1 - 9 / (8 * lam))
+    print("marked beyond eight <=", float(b8))
+    assert 5 * budget + 361 * b8 < 6 * budget
 
 
 def steps(n=1024):
     # Left endpoints in d, right endpoints in p.
-    largest = [Q(0)] * 3
+    largest = [Q(0)] * 6
     for i in range(n):
         x = 2 + Q(6 * i, n)
         t = root(x)
         y = x + Q(6, n)
         p = (y - Q(1, 4)) ** 2 * (y - 2)
         assert p <= 361
-        d = [j * t + root(36 + j * j * (x - 8)) - 6 for j in (1, 2)] + [t]
+        d = [j * t + root(36 + j * j * (x - 8)) - 6 for j in (1, 2)] + [
+            t,
+            t - Q(2, 3),
+            2 * t - Q(8, 3),
+        ]
+        largest[5] = max(largest[5], p * expneg(3 * t - 4, 36))
         for j, dx in enumerate(d):
             largest[j] = max(largest[j], p * expneg(lam * dx, 36))
     print(n, "intervals, incoming costs <=", *(float(x) for x in largest))
     assert largest[0] < Q(".001")
     assert largest[1] < Q(".015")
     assert largest[2] < Q(".0001")
-    assert Q(".001") + Q(".015") / 2 + Q(".0001") < Q(".009")
+    assert 2 * largest[3] + largest[4] < Q(".1")
+    assert largest[5] < 5
+    assert 2 * Q(".001") + Q(".015") / 2 + Q(".0001") == Q(".0096")
 
 
 def finish():
     ratio = 2 + Q(540**2 * 174 * 5, 768 * 4319)
     assert ratio < 80
     print("phase energy factor <=", float(ratio), "< 80")
-    lower = (Q(7, 96) - 8 * root_up(80 * budget / 4319)) / 2
+    lower = (Q(7, 96) - 8 * root_up(80 * Q(7, 6) * budget / 4319)) / 2
     print("directional lower bound >=", float(lower), "> 0.0345")
     assert lower > Q(".0345")
-    payment = 361 * budget * 80**2 / 4320
-    combined = (root_up(Q(".009")) + root_up(payment)) ** 2
+    payment = 6 * budget * 80 * 96 * Q(7, 6) / 4320
+    combined = (root_up(Q(".0096") + Q(1, 60)) + root_up(payment)) ** 2
     print("sum of square roots squared <=", float(combined), "< 0.0345")
     assert combined < Q(".0345")
 

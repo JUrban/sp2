@@ -1,0 +1,624 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={From a ball of frequencies to the packing bound in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}A BALL OF FREQUENCIES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\mone}{M_1}
+\newcommand{\et}{\eta}
+\newcommand{\ch}{\chi}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\begin{center}
+ {\Large\bfseries\color{ink} From a ball of frequencies to the packing bound\\[4pt]
+ in dimension sixteen}\\[7pt]
+ {\small\color{leaf}Research draft \quad 31 December 2026}
+\end{center}
+
+\begin{abstract}
+We obtain the Barnes--Wall upper bound for periodic unit ball
+packings when every visible frequency of length at most six has
+integer squared length. There is no bound on the number of sites
+in a period. The low frequencies need only be restricted when their
+amplitudes are nonzero. We use a polynomial identity on a sphere
+of reciprocal vectors to control how nearly their doubles act as
+periods in frequency space. A modular test function and a weighted
+descent then force every visible squared frequency to be integral
+at a putative counterexample. We also bound the effect of departures from
+integrality beyond squared frequency eight, and give a shorter test
+with an extra intensity hypothesis. No argument is known that forces the
+hypotheses on an arbitrary dense packing.
+\end{abstract}
+
+\section{Statement}
+
+Let $X$ be a nonempty periodic set in $\R^{16}$ with lattice of
+periods $\Lambda$ and $N$ sites per cell. Write $\mu$ for the
+uniform probability on those sites modulo $\Lambda$,
+$\rho=N/\cov(\Lambda)$ for number density, and
+\[
+  \ch_k(x)=e^{2\pi i k\cdot x},\quad a_k=\int\ch_k\,d\mu,
+  \quad m_k=|a_k|^2\qquad (k\in\Lambda^*).
+\]
+Call $k$ visible if $a_k\ne0$. Taking a sublattice of periods merely
+adds zero coefficients. Put $S_j=\{k\in\Lambda^*:|k|^2=j\}$,
+$M_j=\sum_{S_j}m_k$ and $M=M_2$.
+
+\begin{theorem}\label{main}
+Suppose distinct sites in $X$ have distance at least two. If
+\begin{equation}\label{hyp}
+       a_k\ne0,\quad |k|\le6\quad\Longrightarrow\quad |k|^2\in\Z ,
+\end{equation}
+then
+\[
+        \rho\le1/16,\qquad
+        \text{occupied volume fraction}\ \le\ \frac{\pi^8}{16\cdot8!}.
+\]
+At equality $M_1=0$, $M=4320$, every visible squared length is
+integral, and every squared distance in $X$ is even integral.
+\end{theorem}
+
+Barnes--Wall in this scale satisfies the hypothesis and attains
+the bound. The all-frequency result of \cite{vis} assumes avoidance
+of only the intervals $(1,2),(3,4),\ldots$ in squared length. Its
+finite version has an unspecified number of intervals. Here we
+obtain an explicit radius by imposing integrality there. The proof
+uses analytic inputs from earlier drafts. It does not use a lattice
+optimality theorem or a classification of equality cases.
+
+\begin{theorem}\label{sat}
+For any probability $\mu$ on the torus suppose the nonzero visible
+squared lengths through $8$ belong to $\{2,\ldots,8\}$. Then
+$M\le4320$. If $M=4320$, each visible $k$ in $S_2$ satisfies
+$|a_{2k}|=1$. If also the restriction runs through $9$ with $9$
+allowed, all visible frequencies lie in the group generated by
+the visible members of $S_2$. When all nonzero visible squared lengths through $10$ are in
+$\{2,\ldots,10\}$ and $M=4320$, all visible squared lengths are integral.
+\end{theorem}
+
+This last theorem illustrates the mechanism. In Theorem~\ref{main}
+there might initially be some mass at squared frequency one and a
+deficit on the next sphere. Both errors will be controlled by the
+same tail that we want to eliminate.
+
+\section{A Gram calculation in frequency space}
+
+Let $Y_d(u)$ be the real vector of values of an orthonormal basis
+of degree $d$ spherical harmonics for uniform probability on
+$\mathbb S^{15}$, divided by the square root of the dimension of
+that space. Take $Y_0=1$. By the addition formula,
+$Y_d(u)\cdot Y_d(v)=Z_d(u\cdot v)$ with
+$Z_d=C_d^{(7)}/C_d^{(7)}(1)$, so $\|Y_d(u)\|=1$. Use complex
+inner products linear in the first entry. Define for $j>0$
+\[
+ F_{j,d}(x)=\sum_{k\in S_j}\bar a_k\ch_k(x)Y_d(k/\sqrt j).
+\]
+All function norms below use $\mu$. Thus
+\begin{equation}\label{gram}
+ \ip{F_{i,d}}{F_{j,d}}=
+ \sum_{k\in S_i,l\in S_j}\bar a_k a_l a_{k-l}
+ Z_d\left(\frac{i+j-|k-l|^2}{2\sqrt{ij}}\right),
+ \qquad \int F_{j,0}\,d\mu=M_j .
+\end{equation}
+The entries $\bar a_k a_l a_{k-l}$ need not be real or nonnegative.
+We interpolate on the allowed differences, keeping the phases.
+
+Suppose visible squared lengths through eight are integers,
+including possibly one. Take the two polynomials $P,Q$ of degree
+at most seven on the nodes $1-j/4$ for $j=0,2,3,\ldots,8$.
+$P$ is $4320$ at $1$ and zero at the other nodes, and $Q$ is
+$4320$ at $-1$ and zero at the others. Both take the value $540$
+at $3/4$. In order of increasing degree their $Z_d$ coefficients are
+\begin{align*}
+ b&=(1,912/77,765/11,2880/11,680,181152/143,15504/11,620160/1001),\\
+ c&=(1,144/11,765/11,3840/11,680,259488/143,15504/11,-620160/143).
+\end{align*}
+In particular $b_d>0$ and $b_d-c_d\le 8b_d$.
+Write
+\[
+  S=\sum_{\substack{k,l\in S_2\\k-l\in S_1}}\bar a_k a_l a_{k-l},
+  \qquad
+  E=\sum_{d=0}^7 b_d\|F_{2,d}-{\bf1}_{d=0}M\|^2 .
+\]
+The sum $S$ is real by conjugation. Applying \eqref{gram} to $P,Q$
+gives
+\begin{align}
+ 0\le E&=4320M+540S-M^2,\label{plus}\\
+ 4320\sum_{k\in S_2}\bar a_k^2 a_{2k}+540S
+  &=\sum_{d=0}^7c_d\|F_{2,d}\|^2.\label{minus}
+\end{align}
+For visible $k\in S_2$ put $z_k=a_k^2/m_k$. Subtraction gives
+\begin{equation}\label{antipode}
+ \sum_{\substack{k\in S_2\\ m_k>0}}m_k(1-\re(\bar z_k a_{2k}))
+       \le 8E/4320,
+\end{equation}
+since $b_0=c_0$. With $\nu$ the probability proportional to $m_k$
+on this sphere when $M>0$, put $h=2k$. As $|1-w^2|\le2|1-w|$
+on the unit circle, \eqref{antipode} implies
+\begin{equation}\label{phase}
+     \EE_\nu\sum_{j=1,2}\|1-z_k^j\ch_{-jh}\|^2
+                      \le\frac{80E}{4320M}.
+\end{equation}
+
+\subsection{The cost of squared frequency one}
+
+We claim
+\begin{equation}\label{cross}
+          \left| S-\frac{2M M_1}9\right|\le\sqrt{174M_1 E}.
+\end{equation}
+First the polynomial with $Z_d$ coefficients
+\[
+             (1,0,45/11,600/11,0,2040/11,2584/11)
+\]
+has value $480$ at $1$ and zero at $1/2,0,-1/2,-1$. Thus
+$\|\sum_{k\in S_1}w_k\ch_k\|^2\le480\sum_{k\in S_1}|w_k|^2$
+for any coefficients $w_k$. Indeed add the corresponding sums
+of squares with harmonic vectors, multiplied by the given
+coefficients in degrees above zero. Only the diagonal survives.
+Applying this componentwise gives $\|F_{1,d}\|^2\le480 M_1$.
+
+Next replace $l$ by $k-l$ in $S$. We have two spheres of squared
+radii two and one, and require their difference to have squared
+length two. On the possible nodes $(3-j)/(2\sqrt2)$,
+$1\le j\le5$, this indicator has coefficients
+\[
+          u=(2/9,8\sqrt2/9,2,-20\sqrt2/9,-68/9).
+\]
+In fact the polynomial is $-2t(2t-\sqrt2)(2t+\sqrt2)(4t+\sqrt2)/3$.
+By \eqref{gram}, $S=\sum_d u_d\ip{F_{2,d}}{F_{1,d}}$. Centre
+$F_{2,0}$ at $M$ and apply Cauchy--Schwarz, using
+$480\sum u_d^2/b_d=13637968/78489<174$. This proves \eqref{cross}.
+In particular the coefficient $540(2/9)=120$ will agree with
+the entry at squared frequency one of our next test, with opposite
+sign.
+
+\subsection{Exact saturation}
+
+\begin{proof}[Proof of Theorem~\ref{sat}]
+Here $S=0$. Equation~\eqref{plus} gives the bound. If $M=4320$,
+then $E=0$ and \eqref{antipode} gives $|a_{2k}|=1$ for each
+visible $k$ on the sphere. Let $H$ be the group generated by these
+$k$. Every character indexed by $2H$ is almost surely constant,
+so adding any element of $2H$ preserves visibility.
+
+For almost every $x$ the weights $\bar a_k\ch_k(x)$ on $S_2$
+integrate all polynomials of degree at most seven as $M$ times
+uniform probability on that sphere. This follows by the vanishing
+of the terms of $E$ and harmonic decomposition. Averaging over $x$
+gives the positive weights $m_k$ with the same property. In every
+coset of $2H$ a vector $y$ of least length has $q=|y|^2<8$.
+Indeed $|2y\cdot k|\le4$ by comparison to $y\pm2k$. If $q\ge8$
+shorten $y$ by scaling it to squared length eight. Then
+$(t^2-16)(t^2-1)^2\le0$ on the support in the variable $t=2y\cdot k$,
+whereas its spherical mean is $92/3$ after the scaling.
+Here the second, fourth and sixth moments for unscaled $y$ are
+$q/2,2q^2/3,4q^3/3$.
+
+Under the assumption through nine suppose a visible frequency lies
+outside $H$. Choose a shortest such $y$, so $q\in\{2,\ldots,7\}$.
+Multiply the almost sure cubature identity by $\bar\ch_y$ and
+average. The resulting weights $\bar a_k a_{k-y}$ have total
+$M\bar a_y\ne0$. At any nonzero weight, $y\pm k$ are visible,
+since they differ by $2k$, and both are outside $H$. Therefore
+$q\le q+2-|t|\le9$, and $t$ is an integer in $[-2,2]$.
+This contradicts the strictly positive spherical mean
+$(2/3)q(2q-3)(q-1)$ of $t^2(t^2-1)(t^2-4)$.
+
+Finally assume the restriction through ten. For any two generators
+$k,l$, both $2k\pm l$ are visible, and the shorter has squared
+length $10-4|k\cdot l|$. Hence $4k\cdot l\in\Z$. For $y\in H$,
+adding an element of $2H$ preserves $|y|^2$ modulo one. Reduce any
+visible frequency to squared length below eight to conclude.
+\end{proof}
+\section{Two modular tests}\label{tests}
+
+Write $\widehat f$ for the transform with exponential
+$e^{-2\pi i x\cdot\xi}$, and evaluate radial functions at vectors
+or at radii. Let $K$ be the function of \cite[Section 2]{vis},
+$C$ the one of \cite[Proposition 3]{cardinal}, and $A$ the contact
+function of \cite[Section 10]{pole}. Set
+\[
+       T(\xi)=\frac{64}{5\pi}\widehat K(\xi)-A(\sqrt2\,\xi).
+\]
+Here are the facts needed from the modular formulas, including the
+comparison specific to this argument.
+
+\begin{lemma}\label{modular}
+All the functions are real radial Schwartz functions.
+We have $\widehat T(0)=0,\ C(0)=1$. On $|x|\ge2$,
+$\widehat T(x)\ge0$ and $C(x)\le0$, with both inequalities
+strict except for zeros at even squared lengths. At the integer
+squared frequencies,
+\[
+\begin{array}{c|rrrr}
+ s &0&1&2&3,4,\ldots\\\hline
+ T(\sqrt s)&-4320&-120&1&0\\
+ \widehat C(\sqrt s)&16&1/2&0&0
+\end{array}
+\]
+and
+\begin{equation}\label{compare}
+ |\widehat C(\sqrt s)|\le \tfrac5{1536}|T(\sqrt s)|
+                         \qquad(s>2).
+\end{equation}
+For $r\ge6$,
+\begin{equation}\label{decay}
+          |T(r)|\le W(r)=2700000\,r^{-7} e^{-7.68r}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The values and the sign of $C$ follow from the references above.
+In particular $\widehat K$ is zero on all integral squared
+frequencies, and $\widehat A(0)=\widehat A(\sqrt2)=0$.
+For $z=|x|^2/2>2$ the formulas in \cite{vis,reverse} give
+\begin{align*}
+  K(x)&=2\sin^2(\pi z)\int_0^\infty J(y)e^{-\pi z y}\,dy,\\
+  \frac1{256}\widehat A(x/\sqrt2)&=
+    \frac{128}\pi\sin^2(\pi z)\int_0^\infty X(y)e^{-\pi z y}\,dy .
+\end{align*}
+With $a,b,c$ the fourth powers of $\theta_2,\theta_3,\theta_4$
+at $iy$ in the convention with nome $e^{-\pi y}$, we have
+$J=c/(a^2 b^2)>0$, $h=c^2/(ab)>0$ and
+\[
+ \frac XJ=m(h)+\frac{2(1/6-m(h))}h,\qquad
+ m(h)=\frac12\int_0^1\frac{u^2}{1+h(1-u^2)/4}\,du.
+\]
+Directly $m(h)<1/6$ and $1/6-m(h)\le h/60$.
+Thus $X/J<1/5$, proving the sign of
+$\widehat T(x)=64K(x)/(5\pi)-\widehat A(x/\sqrt2)/256$.
+
+Write $b(y)=\theta_3(1/2+iy)^4$ in the rest of the proof and put
+\[
+ R=|b(y)|,\quad \alpha=\pi-\arg b(y)\in(0,\pi),\quad v=\sin\alpha,
+ \quad D=v-\alpha\cos\alpha .
+\]
+In this notation set
+\[
+ L=\frac{D}{v^2 R^3},\qquad \beta=\frac{2v}{R^3},\qquad
+ \X=L+\frac{2L-\beta/3}{4v^2},\qquad H=\X-\beta/5.
+\]
+Combining the formulas of \cite[Section 2]{cardinal} and
+\cite[Section 3]{reverse} gives, for $s>2$,
+\begin{align}
+  T(\sqrt s)&=\frac{16384}\pi\sin(\pi s)\int_0^\infty
+                                  H(y)e^{-2\pi sy}\,dy,\label{T}\\
+  \widehat C(\sqrt s)&=-\frac{64}\pi\sin(\pi s)\int_0^\infty
+                          (L(y)-\beta(y)/6)e^{-2\pi sy}\,dy.\notag
+\end{align}
+Here $\X>6L/5$ and $L>\beta/6$. Indeed
+$(15-6v^2)D-5v^3$ has derivative
+$9v((3-2v^2)\alpha-3v\cos\alpha)$ in $\alpha$, with the expression
+in parentheses having derivative $4vD$. Similarly
+$D-v^3/3$ has derivative $v(\alpha-v\cos\alpha)>0$.
+All the quantities differentiated start at zero. Thus
+$H>(6/5)(L-\beta/6)>0$, which gives \eqref{compare}.
+
+We detail the tail estimate because the leading exponential in $H$
+has cancelled. For $y\ge1/2$ write $q=e^{-\pi y}<0.21$,
+$\theta_3(1/2+iy)=A_0+iB_0$. The even and odd series give
+\[
+ 1\le A_0\le1+\frac{2q^4}{1-q^4}<1.01,\qquad
+ 2q\le B_0\le\frac{2q}{1-q^8}.
+\]
+The ratio $B_0/A_0$ increases with $q$, since $qB_0'\ge B_0$
+and $q A_0'\le8\sum_{j\ge1}j^2q^{4j}<0.02$. We have
+$b(1/(4y))=-4y^2\overline{b(y)}$ by theta inversion as in
+\cite[Section 2.3]{cardinal}. Thus at $y=1/2$ the argument of $b$
+is $\pi/2$ and throughout $y\ge1/2$,
+\[
+    0<\arg b=4\arctan(B_0/A_0)\le\pi/2,\qquad \arg b\le8.04q .
+\]
+Consequently $v\ge2q$, using $\arctan x\ge x/(1+x^2)$
+and concavity of sine. With $R\ge1$ and $D\le1+\pi$ this gives
+$H(y)\le10e^{4\pi y}$ there.
+
+For $0<y\le1/2$ inversion gives
+$\alpha\le\min(\pi/2,8.04e^{-\pi/(4y)})$ and $R\ge1/(4y^2)$.
+By the derivative formula above and $\alpha-v\cos\alpha\le
+2\alpha^3/3$, we get $D-v^3/3\le2\alpha^5/15$. Hence
+\begin{align*}
+ R^3 H
+   &=-\frac v{15}+(D-v^3/3)
+                    \left(\frac1{v^2}+\frac1{2v^4}\right)\\
+   &\le \left(\frac2{15}(\pi/2)^2+\frac1{18}(\pi/2)^4\right)\alpha^3.
+\end{align*}
+In the last term use
+$\alpha^5-v^5\le5\alpha^4(\alpha-v)\le5\alpha^7/6$ and
+$v\ge2\alpha/\pi$. Thus
+\[
+                  H(y)\le24000\,y^6e^{-3\pi/(4y)} .
+\]
+With $a=\sqrt{3/8}/r$ substitute $y=ae^t$. Using
+$\cosh t\ge1+t^2/2$ in the resulting integral gives
+\[
+ \int_0^\infty y^6 e^{-3\pi/(4y)-2\pi r^2 y}\,dy
+ \le a^7 \exp\left(-\pi\sqrt6 r+\frac{49}{2\pi\sqrt6 r}\right)
+             \sqrt{\frac{2}{\sqrt6 r}} .
+\]
+After multiplication by $24000\cdot16384/\pi$, this is less than
+$2600000 r^{-7}e^{-7.68r}$ for $r\ge6$. The part from $y\ge1/2$
+is at most
+$163840e^{-\pi(r^2-2)}/(2\pi^2(r^2-2))$,
+below $r^{-7}e^{-7.68r}$ at six and decreasing faster thereafter.
+This proves \eqref{decay}.
+\end{proof}
+\section{Marked sums and a quantitative version}\label{quant}
+
+For every $r>0$ use the same expression for $W$ as in
+\eqref{decay}, and let $\sigma(s)=|\sin(\pi s)|$. Define
+\begin{align}
+  D_0&=\sum_{8<|k|^2\le36}
+       \max\{|T(k)|,W(|k|)\sigma(|k|^2)\}\,m_k,\label{low}\\
+  D_\infty&=\sum_{|k|>6} W(|k|)\sigma(|k|^2)\,m_k.\label{high}
+\end{align}
+Both vanish termwise at integral squared lengths. By the proof
+of \eqref{decay}, $W(|k|)\sigma(|k|^2)$ dominates $|T(k)|$ beyond six.
+
+\begin{theorem}\label{robust}
+For any periodic packing with $\rho\ge1/16$, suppose only that the
+visible squared lengths up to eight are integers. Then
+\[
+  D_\infty\le6D_0,\qquad
+  16-\frac1\rho+\frac12 M_1\le\frac{35}{1536}D_0 .
+\]
+\end{theorem}
+
+We first give two estimates using the physical separation. For a
+complex mark $w$ on the sites let $a_\xi(w)=\int w\ch_\xi\,d\mu$.
+For any $\lambda\in\R^{16}$ and $R\ge6$,
+\begin{equation}\label{bessel}
+ \sum_{\xi\in\Lambda^*} e^8 e^{-8|\xi-\lambda|^2/R^2}
+                    |a_\xi(w)|^2\le28R^{16}\|w\|^2.
+\end{equation}
+Indeed, by Poisson summation the absolute row sums of the
+corresponding matrix in $L^2(\mu)$ are at most
+\[
+ \frac{(\pi e R^2/8)^8}{\rho}
+   \max_{x\in X}\sum_{y\in X}e^{-\pi^2 R^2|x-y|^2/8}.
+\]
+The translation by $\lambda$ adds phases only. Use
+$2|w(x)w(y)|\le |w(x)|^2+|w(y)|^2$. The maximum is at most $1+\sum_{n\ge2}(n+2)^{16}e^{-44n^2}<1.001$
+by disjoint unit balls, and $\rho\ge1/16$ gives \eqref{bessel}.
+
+Let $B=11\cdot10^{-6}$. For any $h$ of length $\sqrt8$, put
+\[
+         t=\frac{h\cdot\xi}{|\xi|},\qquad
+         p(t)={\bf1}_{t>\sqrt2}(t^2-1/4)^2(t^2-2).
+\]
+We have
+\begin{align}
+   \sum_{|\xi|>6}W(|\xi|)|a_\xi(w)|^2&\le B\|w\|^2,\label{bare}\\
+   \sum_{|\xi|>6}W(|\xi|)p(t)|a_\xi(w)|^2&\le 6B\|w\|^2.\label{tilt}
+\end{align}
+In particular $D_\infty\le B$. To see \eqref{bare}, the centred
+Gaussian in \eqref{bessel} dominates one on the ball of radius $R$.
+Integrate its bound against $-W'(R)\,dR$. For $a\ge6$, using
+$R^9\le a^9 e^{9(R-a)/a}$ for $R\ge a$ gives
+\[
+ I(a)=\int_a^\infty28R^{16}(-W'(R))\,dR
+ \le 28\cdot2700000\,a^9 e^{-7.68a}\frac{1+7/(7.68a)}{1-9/(7.68a)} .
+\]
+Thus $I(6)<B$ and $I(8)<3\cdot10^{-11}$.
+For $6\le R\le8$ shift the Gaussian to $\lambda=Rh/4$.
+When $6<|\xi|\le R$ and $t>\sqrt2$ its value is at least
+$\exp(3t-4)$. On this range $p(t)e^{4-3t}\le5$.
+For $R>8$ use $p\le361$ and the centred Gaussian. This gives
+\eqref{tilt} since $5I(6)+361 I(8)<6B$.
+
+\section{The deficit and the inward shifts}
+
+We prove Theorem~\ref{robust}. For real even Schwartz $f$ the
+mean over $x$ of $\sum_{y\in X}f(x-y)$ equals
+$\rho\sum_\xi \widehat f(\xi)m_\xi$ by Poisson summation. Taking
+$f=\widehat T$ and $f=C$, Lemma~\ref{modular} gives, with
+$D_*=D_\infty+D_0$,
+\begin{equation}\label{payments}
+ 4320+120M_1-M\le D_*,
+ \qquad 16-\frac1\rho+\frac12 M_1\le\frac5{1536}D_* .
+\end{equation}
+Suppose for contradiction that $D_\infty>6D_0$. Then
+$0<D_*\le7B/6$, $M>4319$ and $M_1\le5D_*/768$.
+Equations~\eqref{plus}, \eqref{cross} and \eqref{payments} give
+\[
+ E\le M D_*+540\sqrt{174 M_1 E},
+ \qquad
+ \frac E M\le
+ \left(2+\frac{540^2\cdot174\cdot5}{768\cdot4319}\right)D_*
+ <80D_* .
+\]
+
+\subsection{There are enough directions}
+
+Draw $k$ under $\nu$, so $h=2k$ and $t=h\cdot e$ for any unit
+direction $e$. We claim
+\begin{equation}\label{enough}
+                     \EE_\nu p(t)>.034 .
+\end{equation}
+The uncut polynomial $(t^2-1/4)^2(t^2-2)$ has coefficients
+$(7/96,4245/352,340/3,2584/11)$ in $Z_d(t/\sqrt8)$ for
+$d=0,2,4,6$. Denote these coefficients by $v_d$.
+By Jensen and the definition of $E$,
+$\sum_{d=1}^7 b_d\|\EE_\nu Y_d(k/\sqrt2)\|^2\le E/M^2$.
+Since $\sum_{d=2,4,6}v_d^2/b_d<64$, the spherical mean changes
+by at most $8\sqrt E/M$ under $\nu$. Discard the negative part
+and use the symmetry of $\nu$ to obtain
+\[
+   \EE_\nu p(t)\ge\frac12
+       \left(\frac7{96}-8\sqrt{\frac{80\cdot7 B}{6\cdot4319}}\right)>.034.
+\]
+\subsection{Move an intensity inward}
+
+For $r=|\xi|>6$ take $e=\xi/r$. When $t>\sqrt2$, both
+$\eta_j=\xi-jh$ for $j=1,2$ are shorter than $\xi$. Moreover
+\[
+  |\xi|^2=2|\eta_1|^2-|\eta_2|^2+16,\qquad
+  \sigma(|\xi|^2)\le2\sigma(|\eta_1|^2)+\sigma(|\eta_2|^2).
+\]
+The two steps prevent an accidental landing on an integer sphere
+from terminating the argument. Write $\gamma_1=2,\gamma_2=1$.
+Sum the last inequality against $W(r)p(t)m_\xi$ for $r>6$ and
+average over $k$. By \eqref{enough} and the triangle inequality
+applied to
+\[
+    a_\xi=z_k^j a_{\eta_j}+a_\xi(w_j),\qquad
+    w_j=1-z_k^j\ch_{-jh},
+\]
+we get
+\begin{equation}\label{triangle}
+   \sqrt{.034D_\infty}\ \le\ \sqrt{U}+\sqrt{V},
+\end{equation}
+where
+\begin{align*}
+  U&=\EE_\nu\sum_{r>6} W(r)p(t)
+                     \sum_{j=1,2}\gamma_j\sigma(|\eta_j|^2)m_{\eta_j},\\
+  V&=\EE_\nu\sum_{r>6} W(r)p(t)
+                     \sum_{j=1,2}\gamma_j\sigma(|\eta_j|^2)|a_\xi(w_j)|^2.
+\end{align*}
+The sums over $r>6$ run over all such $\xi$. As in \eqref{phase},
+$\|w_2\|^2\le4\|w_1\|^2$, hence
+\[
+  V\le6B\,\EE_\nu\sum_{j=1,2}\gamma_j\|w_j\|^2
+       \le 6B\,\frac{96 E}{4320M}
+       \le 6B\,\frac{96\cdot80}{4320}D_*
+\]
+by \eqref{tilt} and \eqref{antipode}.
+
+For $U$ fix $k,j$ and reindex by $\eta=\xi-jh$, with $u=|\eta|$.
+The part with $u^2\le8$ vanishes by hypothesis.
+Since $r>u$, we have $W(r)/W(u)\le e^{-7.68(r-u)}$.
+When $u>6$, solving the quadratic in $r$ gives
+\[
+ r-u=jt+\sqrt{u^2+j^2(t^2-8)}-u
+ \ \ge\ d_j(t)=jt+\sqrt{36+j^2(t^2-8)}-6.
+\]
+We use the elementary inequalities for $\sqrt2\le t\le\sqrt8$,
+\begin{equation}\label{three}
+ p(t)e^{-7.68 d_1(t)}<.001,\quad
+ p(t)e^{-7.68 d_2(t)}<.015,\quad p(t)e^{-7.68t}<.0001.
+\end{equation}
+When $j=2$ and $\eta\cdot h\ge0$, $rt\ge16$ and
+$r-u=(4rt-32)/(r+u)\ge t$. For each fixed $\eta$,
+the other sign $\eta\cdot h<0$ occurs with probability at most
+one half. Thus the cost from $u>6$ is at most
+$(2\cdot.001+.015/2+.0001)D_\infty=.0096D_\infty$.
+
+For $8<u^2\le36$ use
+$r-u=(2jrt-8j^2)/(r+u)\ge jt-2j^2/3$. The sum over $j$ of
+$\gamma_j$ times the maximum of
+$p(t)e^{-7.68(jt-2j^2/3)}$ is below $.1$.
+Thus $U\le .0096D_\infty+.1D_0$. Equation~\eqref{triangle} now
+implies
+\[
+ .034\le\left(\sqrt{.0096+1/60}+
+       \sqrt{6B\frac{96\cdot80}{4320}\frac76}\right)^2<.031,
+\]
+a contradiction. This proves the first assertion of
+Theorem~\ref{robust}. The second follows from \eqref{payments}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Assume $\rho\ge1/16$. Now $D_0=0$ and Theorem~\ref{robust}
+gives $\rho=1/16$, $M_1=0$ and $D_\infty=0$. Hence every
+visible squared length is integral. By \eqref{payments} and
+\eqref{plus}, $M=4320$. The mean over $x$ of
+$\sum_{y\in X}C(x-y)$ equals $16\rho=1$. The self term is one
+and all other terms are nonpositive. The strict sign in
+Lemma~\ref{modular} proves the assertion about distances.
+\end{proof}
+
+\section*{Reproduction}
+
+The angular calculations in \code{angular.py} use rational interpolation
+and $(d+13)Z_d=(2d+12)tZ_{d-1}-(d-1)Z_{d-2}$ for $d\ge2$,
+$Z_0=1$, $Z_1=t$. The scalar estimates are checked by
+\code{estimates.py}. For instance, for \eqref{three}, the last two
+maxima in the proof and the shifted Gaussian, divide $[2,8]$
+in the variable $t^2$ into 1024 equal parts. Bound the polynomial
+at the right endpoint and the exponential at the left. Round square
+roots down to multiples of $10^{-8}$ and bound $e^{-x}$ for $x\ge0$
+by the reciprocal of $\sum_{i=0}^{36}x^i/i!$.
+The upper bounds for the three maxima in \eqref{three} are
+$.000541,.014593,.000015$, those for the next pair are
+$.002363,.079700$, and the shifted Gaussian costs at most $4.671$.
+Both scripts use only Python's standard library. The modular identities
+are analytic inputs, outside these finite checks.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{vis} \emph{A spectral condition for sharp sphere packing
+in dimension sixteen}. Research draft, \code{visible/visible.pdf}.
+\bibitem{cardinal} \emph{A signed partition of unity and local
+oscillations in dimension sixteen}. Research draft,
+\code{defect/cardinal/cardinal.pdf}.
+\bibitem{pole} \emph{Gaussian interpolation at the shells of
+Barnes--Wall}. Research draft, \code{defect/interpolate/pole.pdf}.
+\bibitem{reverse} \emph{Reversing the forbidden distance bands in
+dimension sixteen}. Research draft,
+\code{defect/interpolate/full/even/quad/reverse/reverse.pdf}.
+\end{thebibliography}
+\end{document}

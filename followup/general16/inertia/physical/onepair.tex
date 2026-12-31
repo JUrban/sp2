@@ -1,0 +1,827 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two Gaussian polynomials for sixteen-dimensional packings},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PAIR MEASURES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\Test}{\Phi}
+\newcommand{\kb}{\mathfrak b}
+\newcommand{\spc}{\mathfrak s}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\Gc}{\Gamma}
+\newcommand{\wdoc}{\hyperref[sec:wave]{wave argument}}
+\newcommand{\src}[1]{\code{\detokenize{#1}}}
+\begin{document}
+\begin{center}
+ {\Large\bfseries\color{ink} Two Gaussian polynomials for sixteen-dimensional packings\\[4pt]
+ and a positive pair that escapes them}\\[7pt]
+ {\small\color{leaf}Research draft \quad 31 December 2026}
+\end{center}
+
+\begin{abstract}
+We give two inequalities on the intensities of a packing, each
+requiring just one polynomial times a Gaussian. Their proofs use a
+fourth moment of a wave on a torus. An explicit positive Fourier pair
+satisfies separation and three short weighted contact bounds but
+violates both inequalities. Changing thirteen spectral masses and
+two continuous densities, while fixing the number density and all
+physical shell masses, can make the first inequality hold. The second
+uses a Gaussian average in the estimate of exceptional wave values.
+It rules out a whole interval of these examples. A different change
+evades both tests, even allowing optimization of the wave amplitudes
+with the same kernels. The arguments are computer assisted. The
+unconditional density bound remains unchanged.
+\end{abstract}
+
+\section{Statements}
+
+Take unit balls in $\R^{16}$ and the Fourier convention
+$e^{-2\pi i x\cdot k}$. For a periodic packing of number density
+$\rho>0$, let $\Gamma$ be the counting measure of all offsets,
+including zero, averaged over a uniform centre modulo the periods.
+Averaging over rotations is optional. Write $s=|k|^2$ and let
+$\spc$ take a measure to its image under $k\mapsto s$. Put
+\[
+  \beta=\spc(\widehat\Gamma)-\rho\delta_0,\qquad
+  \nu=\beta/\rho,\qquad
+  r=.09487804109699087,\qquad b=\rho/r .
+\]
+Thus $\nu$ counts the nonzero reciprocal vectors with weights
+$|\operatorname{av}_x e^{2\pi i k\cdot x}|^2$. We use $\rho\le r$
+from the companion \emph{A sphere packing bound from three
+weighted kissing inequalities} (directory \src{tapered}). The proofs
+here give the tests for $0<\rho\le r$ independently of that bound.
+
+\begin{theorem}\label{main}
+There are explicit $P_1,P_2\in\Q[s]$ of degrees 167 and 207. With $\Test_j(s)=e^{-\pi^2s/2}P_j(s)$ every such packing satisfies
+\begin{equation}\label{tests}
+   \int \Test_j\,d\beta\le r D_j,\qquad
+              D_1=57587000,\quad D_2=58557000 .
+\end{equation}
+The same holds for limits of growing windows at positive density
+and for convex combinations in $(\Gamma,\rho)$.
+\end{theorem}
+
+\paragraph{Exact input.}
+The files \src{genuine/polynomial.json} and
+\src{filtered/polynomial.json}, respectively, contain lists of
+nodes $a_i$, weights $v_i$, values $c_i$ and slopes $d_i$.
+Read all decimals as rationals. Our convention is
+\begin{equation}\label{lag}
+       P(s)=\sum_i v_i\big(c_i+d_i(s-a_i)\big)
+                                      \prod_{j\ne i}(s-a_j)^2 .
+\end{equation}
+The Fourier transforms to physical space are again Gaussian
+polynomials. Thus \eqref{tests} can also be used as bounds on
+weighted sums of offset counts.
+
+\paragraph{Comparison class.}
+Call two positive radial tempered measures a pair if they are Fourier
+transforms of one another and
+\[
+ \Gamma(\{0\})=1,\quad \Gamma(\{x:0<|x|<2\})=0,\quad
+                       \widehat\Gamma(\{0\})=\rho .
+\]
+In this class require also mass 6800 at radius two and
+\[
+ \int_{|x|\ge2}\left(1-\frac{|x|^2-4}{h}\right)_+\,d\Gamma(x)
+   < M_h,\qquad
+ \begin{array}{c|ccc}
+ h&1/8&3/20&1/5\\ \hline
+ M_h&7040&7045&7070
+ \end{array}
+\]
+as in the short contact tests of the density calculation. Every pair
+obeys the Fourier identities for all Schwartz functions. A pair
+need not come from a packing.
+
+\begin{theorem}\label{pair}
+At $\rho=.09484$ there is an affine family of pairs parametrized by
+$0\le u\le10000$ with the above properties. All physical shell masses stay fixed.
+\begin{enumerate}
+\item At $u=0$, $\int\Test_1\,d\nu>58476767$ while \eqref{tests}
+requires less than $57610099$. At $u=1$ the first test holds.
+By $u=1000$ even its underlying wave comparison holds.
+\item The second test fails throughout the family. For each member
+keep just the part of $\beta$ above $.0001$. Even after adding
+\emph{any} nonnegative measure of mass at most $7\cdot10^{-7}$
+on $[0,.0001]$, the second test still fails.
+\item Another pair, of the same density with the same physical shell
+masses, satisfies both tests. It satisfies both underlying comparisons
+with arbitrary real amplitudes on the wave band, subject to the
+fixed input kernels as specified in Section~\ref{escape}.
+\end{enumerate}
+\end{theorem}
+The arbitrary replacements in part 2 are made only to test the
+inequality. We do not assert Fourier feasibility of all such changes.
+
+\paragraph{Outline.}
+For each test the main work is a pointwise lower bound on a
+frequency score. It uses no assumptions on the locations of the
+peaks in a packing. Evaluating the resulting polynomial on the
+particular pairs is a separate calculation. We use two
+representations for that evaluation, one integrating over the
+spectrum and one using the spatial kernel as well.
+\section{The underlying comparison}\label{sec:wave}
+
+We use the sampling and angular calculations in Sections 3--4 of
+\emph{A wave inequality for sixteen-dimensional packings and its
+sensitivity to spectral data} (\src{profilewave.pdf}, abbreviated W).
+We give the changes and the normalization in detail. Use $N$ centres
+modulo periods of covolume $V$. Put mass $1/(rV)$ on each, giving
+a measure $\mu$ of mass $b$ on the torus. Integrals there without a
+measure use probability volume. Write
+\[
+ a_k=\int e^{2\pi i k\cdot x}\,d\mu(x),\qquad
+ m=\sum_{k\in\Lambda^*}|a_k|^2\delta_{|k|^2}
+       =b^2\delta_0+(b/r)\beta,\qquad
+ \T g(x)=r^{-1}\sum_{p\in X}g(x-p).
+\]
+Here $X$ contains all translates of each site and $k$ runs over
+the reciprocal lattice. The Fourier coefficient of $\T g$ at
+$k$ is $\widehat g(|k|^2)\overline{a_k}$, displaying a radial
+transform as a function of squared frequency.
+
+Use the constants
+\[
+\begin{gathered}
+ q=2.22443812,\quad I=[q-.08,q+.08],\quad \delta=.0183,\qquad
+ x_s=\frac{\sqrt{s/q}-1}{\delta}\quad(s\in I),\\
+ A=915,\quad B=12900,\quad C=18000000000,\quad
+ \gamma=.0007398,\quad P_0=7384.
+\end{gathered}
+\]
+On the open unit ball put
+\[
+ p(y)=P_0\sum_{j=0}^{47}\frac{7!(-\pi^2 q |y|^2)^j}{j!(j+7)!},
+ \qquad Q=4p(A+p).
+\]
+Extend by zero, and set $\Pi=r\T(p^2)$. We have $0\le p\le P_0$
+and $\sqrt\Pi=r\T p$ by disjointness. Use the Fourier pairs
+$R,E,g_+,g_-$ in the format of W, with
+\src{genuine/gram.json} for $R$ and \src{lens/kernels.json} for
+the last three. The new $R$ has physical Gaussian rate $506/400$
+and polynomial degree 119. Write $g_0=\widehat g(0)$,
+so $6707<R_0<6708$.
+
+\subsection{The angular lower estimate}
+
+Take any real selector $w$ supported on $I$ and put
+\[
+ F(x)=\sum_k w(|k|^2)\overline{a_k}e^{2\pi i k\cdot x},\quad
+ M=\int F^2=\int w^2\,dm,\qquad
+ T=\int F^2\,\T(R-\gamma r Q).
+\]
+This is a finite real wave. Take $U,V_*$ from the lists \src{base}, \src{cost} in \src{genuine/angular.json} in ascending powers. The following holds for
+$t\ge0$, $w\ge0$,
+\begin{equation}\label{lower}
+ T\ge \int_I\left(2t w(s)(U(x_s)-10^{-10})
+                       -w(s)^2 V_*(x_s^2)\right)\,dm(s)-t^2 b .
+\end{equation}
+For an arbitrary real $t$ or signed $w$, use the exact base
+polynomial of W in place of $U-10^{-10}$. Its coefficient error
+from $U$ has sum of absolute values less than $10^{-10}$. The
+cost coefficients are nonnegative.
+
+Here are details on applying W to this input. The angular calculation
+expands $\widehat{R-\gamma rQ}(|k-k'|^2)$ in the angle and in the
+two variables $x_s,x_{s'}$, both in $[-1,1]$. Take total radial degree
+below 48 and normalized Gegenbauer degrees 0 through 192. Use 258
+terms in the exponential series for the Gaussian part of the central
+expansion and 68 terms for the ball part. The radial Taylor error
+before the sampling factor is below $10^{-21}M$ and the absolute
+power error before sampling is below $10^{-20}M$. As in W the
+remaining angular coefficients are summed in absolute value after
+conversion. All three errors together cost less than $10^{-6}M$,
+included in $V_*$.
+
+The angular matrices are paired with Gram matrices on the sites.
+The sampling bound on each diagonal, from disjoint unit balls,
+uses the factors of \src{lens/sampling.py} with shifts through 14.
+Remove one positive square per degree as in W, with the fixed
+positive moment ratios from \src{lens/model.txt} and the new length
+48. A positive square in degree zero gives the integral of a
+square against $\mu$. Subtracting $t$ before squaring gives the
+linear term in \eqref{lower} and the cost $t^2 b$. Bound the
+remaining off-diagonal terms by the arithmetic-geometric mean
+inequality with the fixed ratios. The checks of the series, pivots,
+degree tail, base and costs are called by
+\src{genuine/test_inputs.py}. The numerical model only sets the
+ratios. No assertion about its feasibility is needed.
+
+\subsection{Two choices of local mean}
+
+Let $H$ and $h$ denote a clipping constant and a field. For the
+first inequality take $H=A$, $h=b$. For the second take
+\begin{equation}\label{sm}
+ H=1050,\qquad h=\T K,\qquad K(x)=(64\pi)^{-8}e^{-|x|^2/64}.
+\end{equation}
+Thus $\widehat K(s)=e^{-64\pi^2s}$. Write
+\[
+ J_R=\T R-bR_0,\qquad J_g=\T g-g_0 h \quad(g=E,g_+,g_-).
+\]
+These all have mean zero. We need
+\begin{equation}\label{space}
+ J_R\le C,\quad |J_E|\le B,\quad J_{g_+}\le H+\sqrt\Pi,\quad J_{g_-}\ge-H.
+\end{equation}
+
+\begin{lemma}
+At every point of space in any packing, $\sum_{p\in X}K(x-p)<.1097$.
+\end{lemma}
+\begin{proof}
+Use coefficients $z_j$ in \src{filtered/frame.json} and write
+\[
+ P(v)=\sum_j z_j L_j^7(v)/\tbinom{7+j}7,\qquad
+ G(v)=\sum_j(-1)^j z_j L_j^7(v)/\tbinom{7+j}7 .
+\]
+Here $L_j^7(v)/\binom{7+j}7=\sum_{i=0}^j\binom ji
+7!(-v)^i/(i+7)!$. The script \src{filtered/gauss.py} checks
+by root isolation that $P(v)<0$ for $v\ge16$ and
+$G(v)(1+3v/400)^{24}>10^{20}$ for $v\ge0$. Hence
+\[
+ W(x)=(2/\pi)^8 e^{-2|x|^2}P(4|x|^2)/10^{20}
+ \quad\text{has}\quad
+ \widehat W(s)\ge e^{-.68\pi^2s}.
+\]
+Indeed the transform uses $G$ at $\pi^2s$ and the Gaussian
+$e^{-\pi^2s/2}$ by the Laguerre identity of W.
+For any finite set of centres translate the observation point to
+zero. Put $f(x)=e^{-a|x|^2}$ with $a=1/128$ and $S=\sum f(p)^2$.
+Fourier inversion and Cauchy--Schwarz give
+\[
+ S^2\le
+ \left(\sum_{p,p'}f(p)f(p')W(p-p')\right)
+ \int_{\R^{16}}\frac{|\widehat f(|k|^2)|^2}{\widehat W(|k|^2)}\,dk
+ \le W(0)S\left(\frac{\pi}{a(2-.68a)}\right)^8.
+\]
+All off-diagonal terms are nonpositive. Dividing and normalizing
+$f^2$ gives the bound $W(0)/(1-.68a/2)^8<.1097$.
+Increase the finite set to obtain the assertion.
+\end{proof}
+Consequently $0\le h<1.157$ in \eqref{sm}. The spatial proof in
+Section 5 of W applies to the new input with
+\src{genuine/weights.json}. For $R$ use bins of width $1/256$ up to
+radius 26. The other three subdivisions are unchanged. The resulting
+upper bounds, before subtraction of the mean and including all tails,
+are
+\[
+  \T R<1.629\cdot10^{10},\qquad |\T E|<12855,\qquad
+  \T g_+-\sqrt\Pi<3.619,\qquad -\T g_-<.658.
+\]
+Use $R_0>0$, $|(g_+)_0|<901$, $|(g_-)_0|<893$ and $|E_0|<16$.
+The budgets in \eqref{space} are checked directly in
+\src{genuine/test_inputs.py} and \src{filtered/shifted.py}.
+
+\subsection{An upper estimate with an unchanged angular kernel}
+
+Write $Z_H=H^2+Q$ on the unit ball, zero elsewhere, and set
+$\theta=(H-A)/(H+A)$. The following inequality allows us to increase
+$H$ without recomputing the angular kernel,
+\begin{equation}\label{clip}
+  (H+2p)^2=Z_H+4(H-A)p\le(1+\theta) Z_H.
+\end{equation}
+Indeed $H^2+4p^2\ge4Hp$. Outside the balls use $H^2$ directly.
+
+Let $D,e_1,e_2$ bound, respectively, the $L^2$ norms of $J_R$,
+$F-J_E$ and the vector $(F-J_{g_+},F-J_{g_-})$.
+Clip $F$ to $[-B,B]$ and then to $[-H,H+\sqrt\Pi]$, obtaining
+$F_1,F_2$. Here $H+P_0\le B$. By \eqref{space} the two successive
+changes have norms at most $e_1,e_2$. Hence
+\[
+ \int J_R F^2\le\int J_R F_2^2+
+             2BDe_1+(B+H+P_0)De_2+Ce_1^2 .
+\]
+In the first change bound the term $J_R(F-F_1)^2$ from above
+using $C$. All other changes use Cauchy--Schwarz.
+Write $F_2^2=\Pi+(F_2^2-\Pi)$, and use
+\[
+ \int J_R(F_2^2-\Pi)\le
+      \frac{(1+\theta)D^2}{4\gamma}
+               +\frac{\gamma}{1+\theta}\int(F_2^2-\Pi)^2.
+\]
+Inside a ball, $|F_2-p|\le|F-p|$ in coordinates relative to
+the centre. Use \eqref{clip} for $|F_2+p|^2$. Outside all balls,
+$F_2^4\le H^2 F^2$. Consequently
+\begin{align*}
+ \frac1{1+\theta}\int(F_2^2-\Pi)^2
+ &\le H^2 M +r\int F^2\T Q-2r\int F\T(Z_Hp)+rb\int_{\R^{16}}Z_Hp^2 .
+\end{align*}
+Moving the term with $\T Q$ to the left gives
+\begin{align}
+ T\le{}& b R_0 M+\int J_R\Pi+
+             \frac{(1+\theta)D^2}{4\gamma}\notag\\
+       &+\gamma\left(H^2 M-2r\int F\T(Z_Hp)+rb\int_{\R^{16}} Z_Hp^2\right)
+              +2BDe_1+(B+H+P_0)De_2+Ce_1^2 .\label{upper}
+\end{align}
+For $i=1,2$ use $2De_i\le D^2 E_i/69+69 e_i^2/E_i$ with
+$E_1=.0006$ and $E_2=.103$. The coefficients on $D^2,e_1^2,e_2^2$
+become
+\begin{align*}
+ c_D &=\frac{1+\theta}{4\gamma}
+       +\frac{2BE_1+(B+H+P_0)E_2}{138},\\
+ c_1&=C+\frac{69B}{E_1},\qquad
+ c_2=\frac{69(B+H+P_0)}{2E_2}.
+\end{align*}
+
+\subsection{The score}
+
+In test 1 use $g^\flat(s)=\widehat g(s)$ for $g=E,g_+,g_-$.
+In test 2 take $g^\flat(s)=\widehat g(s)-g_0e^{-64\pi^2s}$.
+For the polynomial comparisons fix $t=5601$ and
+$w(s)=e^{-3(s-q)}\mathbf1_I(s)$. Define $Y_H(s)$ for $0\le s\le38$
+by
+\begin{align}
+ Y_H={}& 2tw(U(x_s)-10^{-10})-w^2V_*(x_s^2)
+      -(R_0+\gamma H^2)w^2+2\gamma r w\widehat{Z_Hp}\notag\\
+      &-r\widehat R\,\widehat{p^2}-c_D\widehat R^2
+       -c_1(E^\flat-w)^2
+       -c_2\big((g_+^\flat-w)^2+(g_-^\flat-w)^2\big).\label{Y}
+\end{align}
+Terms involving $x_s$ are omitted off $I$. Set $Y_H=0$ for $s>38$.
+Then every periodic packing as in the theorem satisfies
+\begin{align}
+ \int \big(Y_H+(1-b)R_0 w^2\big)\,d\beta
+ &\le r\left(t^2+\gamma r\int Z_Hp^2+10+
+                   10^{-8}(c_D+c_1+2c_2)\right)<rD_j .\label{Ybound}
+\end{align}
+Here $H=A$ for $j=1$ and $H=1050$ for $j=2$.
+
+Indeed, use Parseval in \eqref{upper}. All $J$ have zero mean, so
+the mixed term is $r\int\widehat R\,\widehat{p^2}\,d(m-b^2\delta_0)$,
+and the three squared norms use just the positive frequencies too.
+Combine with \eqref{lower} and multiply by $r/b$. The two error terms
+in \eqref{Ybound} allow cutting off at 38. In detail the Gaussian
+bound from Section 2.3 of W gives
+\[
+     \int e^{-.24(s-38)}\,dm<10^{15} b .
+\]
+Poisson summation gives this with the estimate
+$(\pi/.24)^8 e^{.24\cdot38}
+ (1+2\cdot4^{16}e^{-160})/r<10^{15}$, by counting sites in integer
+annuli. Each of the four original transforms has absolute value
+at most $10^{-12}e^{-.12(s-38)}$ for $s\ge38$, checked by shifting
+its polynomial to 38 and comparing coefficients with the
+exponential series. The Gaussian correction at most doubles the
+bound. Thus each tail square costs at most $10^{-8}b$. The
+mixed term costs at most $10b$ by Cauchy--Schwarz since
+$\int\Pi^2=rb\int p^4\le10^{10}b$. This proves \eqref{Ybound}.
+\section{Polynomial comparison and the limit argument}
+
+\begin{lemma}
+For all $s\ge0$, $\Test_j(s)\le Y_H(s)$ with $H$ as in
+\eqref{Ybound}. In addition $\Test_2\ge-9\cdot10^{10}$ for
+$0\le s\le .0001$.
+\end{lemma}
+
+\begin{proof}
+These are finite interval calculations. We specify the reductions
+so that the numerical checks are reproducible.
+
+Take $f=p^2$ or $f=Z_Hp$, extended by zero off the unit ball. Write
+\[
+  \widehat f(s)=\sum_{i=0}^{n-1}
+      \frac{7!(-\pi^2s)^i}{i!(i+7)!}\int_{\R^{16}} |x|^{2i}f(x)\,dx
+         +\epsilon(s).
+\]
+The series comes from averaging a plane wave over the unit sphere.
+Since $f\ge0$, twice the next absolute coefficient at $s=38$ times
+$\int f$ bounds $|\epsilon|$ throughout $[0,38]$. The code checks
+the ratio bound $1/2$ and $|\epsilon|<10^{-80}$ with $n=140$ or
+150. The integrals are of polynomials in squared length and use
+$\int_{B_1}|x|^{2i}\,dx=8\vol(B_1)/(8+i)$.
+
+Separate the band and the two closed intervals complementary to
+its interior in $[0,38]$. Test both formulas at a shared endpoint.
+Inside the band work in the variable $v=x_s$, so
+$s=q(1+\delta v)^2$. Otherwise use $v=s$. On any cell write
+$v=v_0+h z$, $|z|\le1$. For a polynomial argument $l$ of an
+exponential subtract its constant part to obtain $u$, and bound
+$|u|$ by the sum $M_u$ of absolute coefficients. Use the enclosure
+\[
+     e^{l}=e^{l(0)}
+        \left(\sum_{i=0}^{n-1}u^i/i!+
+           [-1,1]\,e^{M_u}M_u^n/n!\right).
+\]
+All polynomial operations use interval coefficients. Terms of
+high degree may be discarded by adding the sum of their absolute
+bounds as a symmetric error at the constant coefficient. A
+polynomial is positive on the cell when the lower bound on its
+constant exceeds the sum of absolute bounds for the remaining
+coefficients. Otherwise subdivide.
+
+The first calculation, \src{genuine/minorant.py}, multiplies out
+all squares before the exponential estimates. A Cauchy--Schwarz
+bound on $\int|R|$ as in W with moment zero and $\beta=1/8$
+there bounds the error from the compact transforms by $10^{-55}$.
+A second calculation, \src{genuine/resquare.py}, forms the
+individual fields before squaring and has different cells.
+For the second polynomial \src{filtered/stable.py} uses that latter
+procedure and splits at $s=.25$. Above this split,
+$e^{-64\pi^2s}\le e^{-16\pi^2}$ suffices. Here are the numbers of
+verified cells, excluding the infinite tail.
+\[
+\begin{array}{lrrr}
+\toprule
+  &\text{left of }I & I &\text{right of }I\text{ through }38\\
+\midrule
+ \text{First, expanded} &72&63&746\\
+ \text{First, individual fields}&82&76&1129\\
+ \text{Second, individual fields}&205&77&1041\\
+\bottomrule
+\end{array}
+\]
+For $s\ge38$ only $P_j\le0$ is needed. Use the same polynomial
+test through 90 for the first, 120 for the second. At and beyond
+the last endpoint the translated coefficients are all negative.
+The additional lower bound follows by checking
+$P_2(s)+9\cdot10^{10}>0$ on $[0,.0001]$.
+\end{proof}
+
+Since $R_0>0$ and $b\le1$, this lemma and \eqref{Ybound} give
+\eqref{tests}. It is the continuous polynomial score, with no abrupt
+cutoffs, that we pass to the limit. In physical space the same
+inequality is
+\begin{equation}\label{spaceineq}
+     \int \check\Test_j\,d\Gamma\le \rho P_j(0)+rD_j ,
+\end{equation}
+where $\check\Test_j$ is the inverse Fourier transform of
+$k\mapsto\Test_j(|k|^2)$. In particular both sides are affine in
+$(\Gamma,\rho)$.
+
+For $n$ separated sites in a cube of side $L$ with $n/L^{16}$
+bounded below by a positive constant, use their offset measure
+divided by $n$ and $\rho=n/L^{16}$. Repetition with period $L+2$
+in each coordinate gives a packing with number density differing
+by $O(1/L)$. At a site a distance $d$ from the boundary, offsets
+to other copies give absolute contribution $O((1+d)^{-2})$ by rapid
+decay and disjointness. Each unit boundary layer of the cube has
+$O(L^{15})$ sites. Thus \eqref{spaceineq} holds up to $O(1/L)$,
+with constants depending on the test and the lower density
+allowance. This gives the limit statement of Theorem~\ref{main}.
+Vague convergence of the offset measures suffices since the same
+counting estimate gives uniform decay of the tails tested by
+Schwartz functions.
+
+\subsection{Retaining a second polynomial score}
+
+For test 1 we can retain part of the term with factor $1-b$.
+Among the nodes $a_i$ of $P_1$ take the 81 with $|a_i-q|>.08$.
+For $z=s-q$, $c=\pi^2/2$ put
+\[
+ \tau=\frac{6-c}2+\sum_i\frac1{q-a_i},\qquad
+ \Psi(s)=e^{-cz}\left(1-\frac{z^2}{.08^2}\right)
+    \left((1-\tau z)\prod_i\left(1+\frac z{q-a_i}\right)\right)^2 .
+\]
+Then $\Psi\le w^2$. Off the band this is a sign check. On the
+interior the logarithm of the ratio is concave, has derivative
+zero at $z=0$, and takes value zero there. We checked
+$.08|\tau|<1$. This gives a degree 166 polynomial times $e^{-cs}$.
+Consequently
+\begin{equation}\label{two}
+ \int \Test_1\,d\nu\ge58476000,\qquad
+ \int\Psi\,d\nu\ge7380
+ \quad\Longrightarrow\quad \rho<.0882.
+\end{equation}
+Indeed, $b(58476000+(1-b)6707\cdot7380)>D_1$ at $b=.0882/r$
+and $b=1$, hence throughout by concavity. Apply \eqref{Ybound}.
+For limits here define $\nu$ by subtracting exactly one unit mass
+after division by $\rho$, as in Section 1. In a limit further mass
+may have accumulated at zero.
+\section{Evaluation on positive pairs}
+
+\subsection{Data and changes at fixed density}\label{positive}
+
+We use the notation and the two independent verification procedures of
+\emph{A positive pair measure excluded by a fourth moment test},
+in the adjacent directory \src{../thick/pair}, abbreviated P.
+Write $X$ and $Y$ in this section for two lists of uniform
+sphere measures of prescribed masses, in physical and frequency
+space respectively. The pair is
+\begin{align}
+ \Gamma &=\delta_0+X+(\rho+h+\widehat Y+\widehat k)\,dx,\notag\\
+ \widehat\Gamma &=\rho\delta_0+Y+(1+k+\widehat X+\widehat h)\,d\xi .
+                                                        \label{pairdata}
+\end{align}
+The signed radial corrections $h,k$ are supported on the closed
+balls $|x|^2\le4$ and $|\xi|^2\le9.5$ respectively, with their
+values chosen so that the respective displayed densities vanish
+inside those balls. The second line is automatically the Fourier
+transform of the first. We briefly recall how positivity is verified.
+
+Use the 19 and 140 shells in \src{atoms.txt} of P. The normalized
+squared radii are the first column divided by $760000000$. Multiply
+them by $4$ and $9.5$ respectively to get actual squared radii.
+The masses are the second column divided by $10^{50}$. Exactly
+the first twelve entries of $Y$ have squared radius at most $9.5$,
+and just two lie in $I$. Throughout $\rho=.09484$.
+For the first line of changes keep $X$ fixed. Multiply the 13
+integers of \src{genuine/move.txt} by $u/10^{50}$.
+Use the first number as the mass of a new shell of squared frequency
+$.0001$, and add the remaining numbers to the first twelve masses
+of $Y$ in order. The new mass is $2\cdot10^{-11}u$.
+The second example instead uses \src{filtered/move2.txt} with
+squared frequency $.02$ and $u=20000$, giving mass $4\cdot10^{-7}$.
+
+Both perturbed inputs still have positive masses. All normalized
+squared radii are at most $6.76$, and the original mass bounds
+$10^{10}$ and $4\cdot10^{12}$ remain valid. Thus we can solve
+the same two integral equations as in P. For clarity, in normalized
+squared radii $x,y$ the averaging kernel is
+\[
+  \varphi(xy)=\sum_{j\ge0}\frac{7!(-38\pi^2 xy)^j}{j!(j+7)!}.
+\]
+It uses the radial probability measure $8x^7\,dx$ on $[0,1]$.
+The operator is unchanged by the perturbation. The first verification
+in P solves the equations in orthonormal Jacobi coordinates with
+100 terms for the operator and 190 for the sources. The resulting
+corrections have $L^2$ errors below $10^{-15}$ in their original
+ball volumes, including midpoint rounding. The sup norm calculation
+in P uses 256 monomials and gives errors below $10^{-32}$.
+
+The endpoint checks call \src{finite} and both \src{exterior}
+tests in \src{check.py} of P, including all changed sources. These
+test positivity on the entire exteriors. As in P they use Taylor
+polynomials on normalized radii 1 to 6 on the frequency side and
+1 to 13 on the physical side, with integer subdivision, followed by
+Bessel decay to infinity. The three weighted counts are checked by
+the integration in \src{counts.py}. In both perturbations the counts
+remain respectively in $(7009,7010)$, $(7018,7019)$ and
+$(7031,7032)$, with the original contact mass. The integral
+equations and changes are affine. Positivity and the same count
+bounds therefore hold on the entire segment between $u=0$ and
+$10000$ in the first construction.
+
+\subsection{Two ways to integrate a test}
+
+Here are details on the accuracy needed when the large terms cancel.
+For a test $T(s)=e^{-cs}P(s)$, $c=\pi^2/2$, the integral against
+$\beta$ is its integral against $Y$ plus
+\begin{equation}\label{outside}
+ 8\vol(B_1)\int_{9.5}^\infty
+        T(s)s^7\big(1+\widehat X(s)+\widehat h(s)\big)\,ds .
+\end{equation}
+On $[9.5,S]$ expand the last factor by the same series for $\varphi$
+with $y=s/9.5$, using the computed Jacobi polynomial for $h$.
+For an atom of $X$ of mass $m_i$ and normalized squared radius $x_i$
+the moment is $m_i x_i^j$. The Jacobi moments are those of P,
+evaluated by \src{jacobi_row}. The series tail from 610 terms
+is below $10^{-60}$ on both $S=90$ and $S=120$. Use twice the
+first omitted absolute coefficient when the ratio is below one half,
+or the geometric bound with the actual ratio. Add
+$10^{-15}\sqrt{\vol(B_2)}$ for the correction. Multiply this
+uniform error by the Cauchy--Schwarz bound from the annular volume
+and the integral of $T^2$ on $s\ge9.5$.
+
+For a polynomial $L$ the integral of $e^{-cs}L(s)$ from $z$ to
+infinity is
+\[
+     e^{-cz}\sum_{j\ge0}\frac{L^{(j)}(z)}{c^{j+1}} .
+\]
+This evaluates all the terms and bounds above. For $s>S$ the sign
+of $T$ is known. Its absolute integral there is multiplied by
+$1+10^{10}+63000001\sqrt{\vol(B_2)}$, a uniform bound on the
+density by Cauchy--Schwarz. This proves upper and lower bounds with
+no omission of high frequencies.
+
+For the other method use \eqref{pairdata} on the whole space.
+Then
+\begin{equation}\label{both}
+ \int T\,d\beta = \int T\,dY+\check T(0)+\int\check T\,dX
+                   +\int \check T h+\int T k .
+\end{equation}
+Here $\check T$ denotes the spatial kernel. For $P(s)=s^j$ use
+\[
+   \check T(x)=(\pi/c)^8 \frac{(7+j)!}{7!c^j}
+              e^{-v}\frac{L_j^7(v)}{\binom{7+j}7},
+              \qquad v=\pi^2 |x|^2/c .
+\]
+This follows by differentiating the Gaussian transform $j$ times in
+$-c$. Both remaining integrals use monomial corrections on balls,
+with the sup errors from P times $L^1$ bounds by Cauchy--Schwarz.
+Moments on $[0,1]$ follow by integration by parts. In the first
+calculation, $\check T(0)$ alone is about $-4.57\cdot10^{14}$
+and the sum in \eqref{both} is about $5.55\cdot10^6$.
+All calculations of the comparisons use intervals.
+\subsection{Results on the first segment}
+
+The following entries enclose the integrals against $\nu$ for
+the first family.
+\[
+\begin{array}{rrr}
+\toprule
+ u&\text{test}&\text{open interval}\\
+\midrule
+ 0&\Test_1&(58476767,\ 58476770)\\
+ 1&\Test_1&(56875163,\ 56875166)\\
+ 0&\Test_2&(59308988,\ 59308990)\\
+ 10000&\Test_2&(59143645,\ 59143646)\\
+\bottomrule
+\end{array}
+\]
+The two methods agree where both are used. At zero the value
+of $\int\Psi\,d\nu$ is between 7386 and 7387, so this is also
+an example for \eqref{two}. The first upper limit in
+\eqref{tests}, divided by $\rho$, lies between 57610098 and
+57610099. At $u=1$ the first comparison holds even with the term
+$(1-b)R_0 w^2$ added to the polynomial on the left.
+
+At each endpoint $\int_{s>.0001}\Test_2\,d\beta-rD_2>69080$.
+The same is true along the segment by linearity. On the excluded
+interval the polynomial comparison costs at most
+$9\cdot10^{10}\cdot7\cdot10^{-7}=63000$, proving the second
+assertion of Theorem~\ref{pair}. For the score $Y_{1050}$ itself
+the calculation in \src{filtered/shifted.py} gives $90200$ and
+$8.25\cdot10^{10}$ in place of $69080$ and $9\cdot10^{10}$,
+so it allows a replacement of mass $10^{-6}$.
+For this extra calculation only, the integrals in \eqref{outside}
+stop at 38. After expanding the squares and the ball transform
+they are sums of the same exponential integrals with different
+rates. Near zero, use the absolute power coefficients and
+$|e^{-as}-e^{-ds}|\le|a-d|s$ for $a,d,s\ge0$.
+
+\section{Where the comparisons can fail}\label{escape}
+
+To bound the scores from above on a pair it is convenient to have
+a simple tail estimate. For $f=p$ or $p^2$,
+\begin{equation}\label{identity}
+        \int \widehat f(s)^2\,d(\beta+\rho\delta_0)(s)
+                         =\int_{\R^{16}} f^2 .
+\end{equation}
+For smooth functions supported in the open unit ball this follows
+by applying the pair identity to the autocorrelation, supported
+strictly inside the gap except at zero. Approximate $f$ in $L^2$
+by such radial functions. Their transforms converge in the weighted
+$L^2$ space on the left by the same identity applied to differences,
+and uniformly by $L^1$ convergence. Thus \eqref{identity} holds
+also for our functions with a jump at the boundary.
+
+\paragraph{First comparison at $u=1000$.}
+On $s>9.5$ all contributions to $Y_A$ are nonpositive except
+possibly the mixed term, and
+\[
+  -r\widehat R\,\widehat{p^2}-c_D\widehat R^2
+                      \le r^2\widehat{p^2}^{\,2}/(4c_D).
+\]
+Use \eqref{identity} with $p^2$ and subtract the known origin and
+short shells to integrate the right side. This adds less than 1127
+to the upper estimate from the initial part. On $s\le9.5$ only
+thirteen atoms of $\beta$ need testing. For $t=5601$ and the
+specified selector the result is
+\[
+  \int \big(Y_A+(1-b)R_0w^2\big)\,d\beta
+                  -r\left(t^2+\gamma r\int Z_Ap^2\right)<-158000 .
+\]
+This proves the remaining claim about the first test. The negative
+contribution at the new shell comes largely from the two
+approximation errors charged in \eqref{Y}.
+
+\paragraph{The second perturbation.}
+Now place the new spectral mass at $.02$ as in
+Section~\ref{positive}. We bound a relaxation of the two comparisons
+in \eqref{Ybound}, allowing real $t$ and any real selector on $I$.
+We keep $R$, the profile $p$, $\gamma$, $E$, the coefficient
+$C$ on $e_1^2$, and the degree zero angular row. We can drop the
+angular penalties, both mixed error charges, all of the second
+approximation error and the additive allowances. We can also allow
+corrections to $\widehat E(s)$ at positive frequencies of absolute
+value at most $|E_0|e^{-64\pi^2s}$. This includes the two choices
+used above.
+
+For this upper estimate on the left minus right, retaining
+$H=A$ and $\theta=0$ suffices for both tests. Indeed increasing
+$H$ contributes a nonpositive term since
+\[
+    \int(w^2-2rw\widehat p)\,d\beta+r^2\int_{\R^{16}}p^2
+              \ge \int(w-r\widehat p)^2\,d\beta\ge0
+\]
+by \eqref{identity}. Increasing $\theta$ also makes the comparison
+easier to satisfy. Use $\gamma r^2$ times the remaining integral
+of $\widehat{p^2}^{\,2}$ as the tail bound, paying for the mixed
+term with $\widehat R^2/(4\gamma)$ as above.
+
+In the two atoms of the band let $m_i$ denote their actual masses
+in $\beta$, let $U_i$ be the base value with its interval error, and
+put
+\[
+ J=r^{-1}\sum_{i=1}^2 m_i U_i^2-bR_0-\gamma A^2,\qquad
+           u_i=\gamma r\widehat{Z_Ap}(s_i).
+\]
+By Cauchy--Schwarz,
+$2t\sum m_i U_i w_i-rt^2\le
+ r^{-1}(\sum m_i U_i^2)(\sum m_i w_i^2)$.
+Write $e_i$ in this paragraph for the corrected value of
+$\widehat E$ at $s_i$. We have $J<C$, and the maximum over
+$w_i$ of the remaining variable contribution per unit of mass is
+\[
+   \max_y \big(J y^2+2u_i y-C(e_i-y)^2\big)
+           = J e_i^2+2u_i e_i+\frac{(u_i+J e_i)^2}{C-J}.
+\]
+All terms independent of the wave through $9.5$ are evaluated
+directly. The resulting upper bound for the difference between
+the two sides is below $-190000$ in \src{filtered/other.py}.
+In particular the second pair satisfies \eqref{tests}. This
+concludes Theorem~\ref{pair}.
+
+The obstruction is tied to the input kernels. Different
+approximations to the wave, better bounds on exceptional values, or
+other angular arguments could evade it. The comparison also shows
+why a polynomial that excludes one exact Fourier pair need not
+improve a density optimization over many such pairs.
+\section{Reproducing the checks}
+
+Use Python with assertions enabled and \src{python-flint} 0.9.0.
+From the directory containing this paper run
+\begin{Verbatim}[fontsize=\small]
+bash verify_pairs.sh
+\end{Verbatim}
+The script checks the logged outputs as well as running the
+comparisons. It starts seven processes in parallel. No solver or
+numerical search is needed. The scripts use integer, rational and
+Arb interval arithmetic. Floating conversions in the verification
+paths are for display. In particular the optional creation of
+rounded input by \src{test_inputs.py} is disabled.
+
+\begin{center}
+\begin{tabular}{@{}lp{.66\linewidth}@{}}
+\toprule
+ Directory & Calculations\\
+\midrule
+ \src{../thick/pair} & Corrections on the balls and signs on their
+ exteriors in \src{check} and \src{audit}, weighted counts in \src{counts}.\\
+ \src{genuine} & \src{test_inputs} for the angular calculation and
+ spatial budgets using \src{lens}, then \src{minorant} and \src{resquare}
+ for the first polynomial.\\
+ \src{genuine} & \src{pair_value} and \src{spatial_pair} for the two
+ evaluations, \src{deform} for positivity at the new endpoint and
+ \src{sensitivity} for the changes with $u$.\\
+ \src{filtered} & \src{gauss} for the smoothing lemma, \src{shifted}
+ for the spatial budgets and the raw wave, \src{stable} for the second
+ polynomial.\\
+ \src{filtered} & \src{values} and \src{direct} for the two evaluations,
+ \src{other} for the second perturbation and optimized upper bound.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

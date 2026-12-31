@@ -36,6 +36,9 @@ def test(u, *args):
         m = counts.count(A, q, h, p)
         print(h, p, m.str(12))
         assert m < high
+        if p == 1:
+            low = {7040: 7009, 7045: 7018, 7070: 7031}[high]
+            assert low < m < low + 1
     check.exterior(A, U, False)
     check.exterior(B, V, True)
 

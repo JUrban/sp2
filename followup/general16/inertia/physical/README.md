@@ -1,3 +1,9 @@
+# Gaussian polynomial tests beyond the ordinary pair conditions
+
+**[Two inequalities and their limits](onepair.pdf)** · [Source](onepair.tex) · [First test](genuine/README.md) · [Second test](filtered/README.md) · [Earlier check on the model](continuum/README.md)
+
+Each inequality uses one polynomial times a Gaussian in squared frequency. Both reject an explicit positive Fourier pair at number density .09484. Another pair at the same density passes both even after optimizing the two amplitudes in the wave test. Run `bash verify_pairs.sh` here for all checks in the new paper. The density problem remains open.
+
 # A wave inequality and a perturbation that preserves 80 moments
 
 **[Proof draft](profilewave.pdf)** · [Source](profilewave.tex) · [Earlier spectrum with fewer atoms](../thick/limits/README.md) · [Numerical density problem](../../tapered/README.md)

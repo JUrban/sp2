@@ -72,7 +72,7 @@ def evaluate(p, A, B, U):
     margin = z * lo - ball(r) * 57587000
     print("estimates", float(lo), float(ub), "margin after scaling", float(margin))
     assert 0 < loss < z and 0 < loss2 < z
-    assert lo > 58476767 and ub < 58476770 and margin > 82000
+    return lo, ub, margin
 
 
 def main():
@@ -81,7 +81,8 @@ def main():
     U, V = check.finite(A, B)
     ctx.prec = 3000
     p = polynomial()
-    evaluate(p, A, B, U)
+    lo, ub, margin = evaluate(p, A, B, U)
+    assert lo > 58476767 and ub < 58476770 and margin > 82000
     print("PASS")
 
 

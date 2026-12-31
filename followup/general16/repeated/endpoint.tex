@@ -1,0 +1,541 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Repeated contacts and arithmetic structure},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}REPEATED CONTACTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\Tor}{\R/\Z}
+\newcommand{\dimn}{d}
+\newcommand{\den}{\overline{\rho}}
+\newcommand{\epsone}{\varepsilon_0}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Repeated contacts and arithmetic structure\\[3pt]
+in a class of sphere packings}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 31 December 2026}
+\end{center}
+\begin{abstract}
+Suppose a separated set of positive upper density omits an open
+arc of squared distances modulo a period. If a displacement at an endpoint
+of the arc repeats at positive upper density, all sites lie on finitely
+many congruence classes of parallel planes perpendicular to that
+displacement. In dimension sixteen this gives a reduction for the
+distance bands complementary to those in the modular method.
+Above $20071/24576$ of the Barnes--Wall density, the centers lie in
+finitely many translates of one lattice with rational Gram matrix.
+They can be replaced with arbitrarily small loss in density by a
+periodic packing with all squared distances rational and the same
+distance restriction. The sharp upper bound for these periodic
+packings remains open.
+\end{abstract}
+
+\section{Results}
+
+For a uniformly separated set $X\subset\R^d$ write
+\[
+  \den(X)=\limsup_{R\to\infty}\sup_a
+     \frac{\#(X\cap B_R(a))}{\vol B_R(a)} .
+\]
+Use unit balls in dimension sixteen, so separation means distances
+at least two. The \emph{complementary bands} are the condition on
+all distinct sites
+\begin{equation}\label{bands}
+ |x-y|^2\in\{4\}\cup\bigcup_{j\ge1}[4j+2,4j+4].
+\end{equation}
+All even squared distances at least four pass the test. The sharp
+target for $\den$ is $1/16$, attained by Barnes--Wall. Multiplication
+by $\pi^8/8!$ gives the ball density. A lattice is called rational if a
+basis has rational Gram matrix. A packing on a rational lattice may use
+any subset of one translate of it.
+
+\begin{theorem}\label{main}
+Assume \eqref{bands} and
+\begin{equation}\label{level}
+                 16\den(X)>\frac{20071}{24576}.
+\end{equation}
+Then $X$ is contained in a finite union of translates of one full
+rational lattice. For every $\eta>0$ there is a periodic packing
+on a rational lattice satisfying \eqref{bands} with number density
+at least $\den(X)-\eta$.
+\end{theorem}
+
+The translates in the first assertion may have irrational offsets.
+The periodic approximation in the second assertion may have many
+sites per cell. In particular every strict violation of the sharp
+bound in this class would yield one on a rational periodic example.
+Section~\ref{remote} gives an extension for violations with only
+an asymptotic restriction, even in a prescribed cone.
+Here is the arithmetic statement in any dimension. For $q>0$ put
+\[
+  Q(t)=|t|^2/q,\qquad B(s,t)=2s\cdot t/q,\qquad
+  D(x,y)=Q(x-y)\bmod1\in\Tor .
+\]
+A nonzero displacement $u$ \emph{repeats} in $X$ if
+$A_u=\{x\in X:x+u\in X\}$ has positive upper density.
+
+\begin{theorem}\label{general}
+Let $X\subset\R^d$ be uniformly separated and let a nonempty open
+arc of length less than one be disjoint from all $D(x,y)$ for distinct
+$x,y\in X$. Suppose $u$ repeats and $Q(u)\bmod1$ is an endpoint
+of this arc. Then
+\begin{equation}\label{planes}
+          \{B(u,x)\bmod1:x\in X\}\quad\text{is finite}.
+\end{equation}
+If such displacements span $\R^d$, then $X$ lies in finitely many
+translates of a full lattice whose Gram matrix divided by $q$ is
+rational.
+\end{theorem}
+
+A repetition at positive upper density is required for each of the
+directions used. They may occur in different regions, with different
+sequences of averaging balls. Condition \eqref{planes} holds on the
+entire set, even at sites where no direction repeats.
+
+\section{An endpoint forces finitely many layers}\label{proof}
+
+We give the precise input needed from the row recurrence theorem
+\cite[Theorem 2 and its proof in Sections 2--3]{rows}. Apply it to
+positive upper density in the whole space with a missing arc.
+\begin{enumerate}
+\item All $kX-kX$ are locally finite. The functions
+$D(x,\cdot)$ on $X$ form a totally bounded family in the uniform
+circle metric.
+\item In $\R^d\times V$, for a finite dimensional Euclidean space $V$,
+there is a full lattice $\Lambda$ such that every $x-y$ has a lift
+$(x-y,t')\in\Lambda$ with $|t'|\le C$, for one constant $C$.
+One can partition $X$ into finitely many parts so that for any two
+points in the same part their difference $h$ also has a lift
+\[
+                     (2h/q,t'')\in\Lambda^*,\qquad |t''|\le C .
+\]
+\end{enumerate}
+Here the star denotes the dual lattice, with integer pairings.
+To locate the second input in \cite{rows}, use the strip for $X-X$
+in the last proof of Section 3. The second cover there uses the
+\emph{same} $\Lambda$. In a part fix the translate and the frequency
+index $n$, and fix the dual lift modulo $n\Lambda^*$. Subtracting
+two such lifts and dividing by $n$ gives the displayed dual lift.
+Increasing $C$ once suffices.
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+Choose a subset $A$ of the starts $A_u$ of positive upper density
+within one part. Refine the partition first so that the rows differ
+by less than $\delta$ in a part. We choose $\delta<1/10$ with
+$2\delta$ smaller than both the length and the complementary length
+of the omitted arc. For $h\in A-A$, comparison of two rows at one
+of their own sites gives $\|Q(h)\|_{\Tor}<\delta$. Both $u+h$ and
+$u-h$ are displacements between sites, and neither is zero for
+$|h|>|u|$. By the arc condition and
+\[
+             Q(u\pm h)=Q(u)+Q(h)\pm B(h,u)
+\]
+we have, for $|h|>|u|$,
+\begin{equation}\label{linear}
+ \|B(h,u)\|_{\Tor}<\delta
+       \quad\Longrightarrow\quad
+ \|B(h,u)\|_{\Tor}\le\|Q(h)\|_{\Tor}.
+\end{equation}
+Indeed, if the linear term in small representatives were larger in
+absolute value, one choice of sign would enter the omitted arc.
+Fix a lift $(u,u')\in\Lambda$. Consider the additive group
+\[
+ \Gamma=\{(h,s,t):(h,s)\in\Lambda,\ (2h/q,t)\in\Lambda^*\}.
+\]
+It is locally finite. Every $h\in A-A$ has such a simultaneous lift
+with $|s|,|t|\le C$. For \emph{any} lift in this group,
+\[
+            B(h,u)\equiv-t\cdot u',\qquad
+            2Q(h)\equiv-t\cdot s \pmod 1 .
+\]
+Consequently for all sufficiently small $(s,t)$, if $h\in A-A$
+and $|h|>|u|$, then
+\begin{equation}\label{cone}
+                 |t\cdot u'|\le |t|\,|s|/2 .
+\end{equation}
+The small representative of $Q(h)$ is essential for dividing by two.
+
+Let $H$ be the closure of the projection of $\Gamma$ to the last
+two coordinates and $E$ the largest vector subspace contained in
+$H$. The group $H\cap E^\perp$ is discrete. Otherwise, normalize
+a sequence of nonzero elements tending to zero and take a limiting
+unit direction. Integer multiples approximate the whole line in
+that direction, contradicting maximality. Thus $H$ is the sum of
+$E$ and this discrete group.
+
+We claim that $(s,t)\mapsto t\cdot u'$ vanishes on $E$. Suppose
+otherwise. By approaching small multiples of a vector of $E$ on
+which it is nonzero, find lifts in $\Gamma$ with
+$0<\|(s,t)\|\to0$ and $|t\cdot u'|\ge c\|(s,t)\|$ for a fixed
+$c>0$. By local finiteness their $|h|$ tend to infinity. Fix an
+arbitrary positive integer $m$ and choose one such lift so far
+along that all the lifts
+\[
+             (jh,js,jt),\qquad 1\le j\le m,
+\]
+have $|jh|>|u|$, $|js|\le1$ and violate \eqref{cone} in its range
+of small coordinates. It follows that
+$A,A+h,\ldots,A+mh$ are pairwise disjoint.
+
+All these translates lie in the same fixed strip
+\[
+      a_0+\{z:(z,z')\in\Lambda,\ |z'|\le C+1\},
+                   \qquad a_0\in A .
+\]
+In fact $A-a_0$ has lifts bounded by $C$ in the last coordinate.
+Counts in the strip in any ball of radius $R\ge1$ are at most
+$C_1 R^d$, by counting lattice points in the product with the fixed
+internal ball. Yet the union of the translates has upper density at
+least $(m+1)\den(A)$, by using the same averaging balls for these
+finitely many fixed shifts. Since $m$ is arbitrary, this proves the
+claim.
+
+The linear functional now has only finitely many values on bounded
+subsets of $H$, by discreteness of the orthogonal part. Applying this
+to the bounded simultaneous lifts shows finiteness of $B(u,A-A)$
+modulo one.
+The set $A-A$ is relatively dense. Indeed, thicken $A$ by a small
+ball so the thickening has positive upper volume density. Only
+boundedly many of its translates can be pairwise disjoint, by the
+same averaging argument. Maximality of such a collection proves
+relative denseness. It follows that $X-X$ lies in finitely many
+translates of $A-A$, since the displacement to a nearby member of
+$A-A$ belongs to a bounded part of the locally finite $2X-2X$.
+This proves \eqref{planes} after one translation.
+
+For the last assertion of the theorem, take $d$ independent repeated
+directions $u_i$ as in the statement. The set
+\[
+             L=\{z:B(u_i,z)\in\Z,\ 1\le i\le d\}
+\]
+is a full lattice. Finiteness of each list in \eqref{planes} gives
+a finite cover of $X$ by cosets of $L$. It remains to prove
+rationality.
+
+Take a positive upper density part $Y$ of $X$ in one such coset.
+As above, $Y-Y$ is relatively dense, so $L=F+(Y-Y)$ with some
+finite $F\subset L$. For $x\in X$ the characters
+$B(x,\cdot)\bmod1$ on $Y-Y$ are totally bounded in the uniform
+metric. This follows by taking differences of the rows, since
+\[
+  B(x,y-z)=Q(y)-Q(z)-Q(x-y)+Q(x-z).
+\]
+The characters restricted to $F$ are totally bounded as well, hence
+the family is totally bounded on all of $L$. Distinct characters of
+a group have uniform distance at least $1/3$, by taking an integer
+multiple of a nonzero difference. Thus this family is finite.
+Taking differences gives the same conclusion for $x\in Y-Y$, then
+adding the finite set $F$ gives it for $x\in L$. This last family
+is a finite group, so some integer multiple of $B$ is integral on
+$L\times L$. This proves rationality in the stated scale.
+\end{proof}
+\section{Replacing irrational offsets}\label{patch}
+
+\begin{lemma}\label{rational}
+Let $X\subset\R^d$ satisfy \eqref{bands} and lie in a finite union of
+translates of a full rational lattice. Then for each $\eta>0$ there
+is a periodic packing on a rational lattice satisfying \eqref{bands}
+with number density at least $\den(X)-\eta$.
+\end{lemma}
+
+\begin{proof}
+Use $q=4$. For distinct sites, \eqref{bands} means separation at
+least two and $D(x,y)\in J=[-1/2,0]\bmod1$.
+Group offsets of the given cosets if their difference has rational
+coordinates in the given lattice basis. Use a sufficiently large
+integer multiple $L$ of that lattice as a sublattice and split all
+cosets accordingly. Write the nonempty parts as
+\[
+             X_i=f_i+Z_i,\qquad Z_i\subset L,\qquad 1\le i\le s .
+\]
+They are in distinct cosets. Now $Q(L)\subset\Z$, and whenever
+$i,j$ belong to the same group, $B(f_i-f_j,L)\subset\Z$. The
+latter condition persists on splitting because the new differences
+are the old ones plus lattice vectors. Between different groups
+$B(f_i-f_j,\cdot)\bmod1$ on $L$ has infinite image. Indeed the
+matrix representing $B$ in this lattice basis is rational and invertible.
+
+\paragraph{A margin between groups.}
+For a pair from different groups put $g=f_i-f_j$ and
+$\alpha(z)=B(g,z)\bmod1$. On $Z_i\times Z_j$ we have
+\begin{equation}\label{diff}
+     D(f_i+z,f_j+w)=Q(g)+\alpha(z)-\alpha(w)\pmod1 .
+\end{equation}
+All phases $\alpha(Z_i)$ lie in the closed set
+\[
+             K=\bigcap_{w\in Z_j} (J-Q(g)+\alpha(w)).
+\]
+Its complement is a union of open semicircles, hence has at most
+two components since each has length at least $1/2$. Remove from
+$Z_i$ the points whose phase is within $\tau$ of the boundary of
+$K$, with $\tau>0$ small. For the remaining pairs the right side of
+\eqref{diff} lies at least $\tau$ from the boundary of $J$, because
+the entire phase neighborhood of radius $\tau$ still lies in $K$.
+
+Do this once for every unordered pair of parts from different
+groups, using the original sets to define $K$. Write $L=M\Z^d$.
+The phase is uniformly distributed in every large block of $L$
+of the form $M(k+[0,m)^d)$, uniformly in $k\in\Z^d$. For each
+nonzero integer Fourier mode the average factors into geometric
+sums, at least one with irrational frequency and hence normalized
+average $O(1/m)$ in absolute value. Continuous majorants of
+interval indicators and trigonometric approximation give the claim.
+Thus the number of sites lost from a physical block
+$M(k+[0,m)^d)$ is $O(\tau)m^d+o_\tau(m^d)$ uniformly in $k$.
+The fixed offsets affect only a boundary layer.
+\paragraph{Rational periods.}
+Let $\lambda_j$ be the basis columns of $M$. For each group $b$
+pick a representative $f^{(b)}$ from its offsets. There are arbitrarily
+large integers $m$ such that simultaneously
+\[
+        \|mB(f^{(b)},\lambda_j)\|_{\Tor}<\delta
+                                 \qquad\text{for all }b,j .
+\]
+This follows by taking differences of a convergent subsequence of
+integer multiples in a finite torus. Here $\delta$ is fixed after
+$\tau$. Move all offsets of each group by the same vector $v_b$,
+chosen by solving the $d$ linear equations that round these quantities
+before reduction modulo one to the nearest integers. Thus
+\[
+    |v_b|\le C\delta/m,\qquad
+    B(f_i+v_b,mL)\subset\Z\quad(i\text{ in group }b).
+\]
+Each moved offset has rational coordinates in $L$, by invertibility
+of its rational pairing matrix.
+
+\paragraph{Closing a block.}
+Before removal, for every such $m$ one can choose a block
+$M(k+[0,m)^d)$ of point density at least $\den(X)-\eta/3$. Tile
+space with these blocks and average in much larger balls approaching
+$\den(X)$. The blocks that meet the boundary contribute a vanishing
+fraction by separation for fixed $m$. Count the phase removals made
+above and also discard a layer of width four along the boundary of
+the chosen block, at cost $O(m^{d-1})$. Choose $\tau$ sufficiently
+small and take $m$ sufficiently large that the total loss in density
+is below $2\eta/3$.
+
+Move the surviving points by the group shifts. All within-group
+differences stay fixed. For different groups the squared lengths
+divided by four change by $O(\delta)$, uniformly in $m,k$, since
+the diameter is $O(m)$. Choose $\delta$ sufficiently small in terms
+of $\tau$ that this change is less than $\tau/2$. Such distances
+stay in the required arc and keep separation, since they had
+a margin from every multiple of four in squared distance and started
+at four or more.
+
+Repeat this finite set with periods $mL$. Distinct blocks respect
+separation by the discarded layer. Each difference within the moved
+block, including zero, has unchanged $Q$ modulo one on adding any
+period. This uses $Q(mL)\subset\Z$ and the pairing condition for
+the moved offsets. Hence all distinct sites satisfy \eqref{bands}.
+Clearing the finitely many denominators puts the periodic set on a
+rational lattice, as desired.
+\end{proof}
+\section{How density forces a spanning set of contacts}\label{contacts}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $n_p$ count the contacts at $p$. We use two inequalities from
+\cite{reverse}. The first holds within any single contact sphere
+under \eqref{bands}. With $S$ the contact vectors at a site and
+$n=|S|$, put
+\[
+ R(x)=(x-1)(x+39/5)x(x^2-1)(x^2-4).
+\]
+The calculation of \cite[Section 4]{reverse} gives
+\begin{equation}\label{upper}
+ \sum_{u,v\in S}R(u\cdot v)\le(25488+18432)n=43920n .
+\end{equation}
+In detail the diagonal term is 25488. The allowed off-diagonal
+products are in $[-4,-3]\cup[-2,-1]\cup[0,1]\cup\{2\}$. Only the
+first interval can give positive terms. Those in one row sum to
+at most 18432 by the cap calculation there, including caps of size
+eight. No exclusion inside a cap is being imposed.
+
+The kernel $R(u\cdot v)$ on vectors of length two is positive
+semidefinite by its nonnegative zonal coefficients in dimension
+sixteen \cite[Section 4]{reverse}. If $S$ spans at most fifteen
+dimensions, embed it in a fifteen-dimensional subspace. The average
+of the kernel against uniform probability on its radius-two sphere,
+with one argument fixed on that sphere, is
+\[
+ b=\frac{34}5\left(\frac{61440}{15\cdot17\cdot19}
+                   -\frac{3840}{15\cdot17}+\frac{64}{15}\right)
+   =\frac{18304}{1425}.
+\]
+This follows from the second, fourth and sixth moments of a sphere
+coordinate. Testing the kernel on the counting measure of $S$ minus
+$n$ times this probability shows that the left side of \eqref{upper}
+is at least $bn^2$. Thus
+\[
+          n\le\left\lfloor \frac{3911625}{1144}\right\rfloor=3419 .
+\]
+
+The second input is the reversed kernel inequality of
+\cite[Section 6]{reverse}, with $C=24576/5$. For a ball of radius
+$R_0\ge1$ and volume $V$ containing $N$ sites it gives
+\begin{equation}\label{cost}
+ C(16N^2/V-N)\le\sum_{p\ \mathrm{in\ the\ ball}}(n_p-4320)
+                      +O(R_0^{15}),
+\end{equation}
+where the sum is over sites. All noncontact terms on the right of
+the original inequality are nonpositive under \eqref{bands}.
+If the sites with full contact span have zero upper density, then
+the right side is at most $-901N+o(V)$, by the uniform packing bound
+on contact counts. Using balls approaching $\den(X)>0$ yields
+$16\den(X)\le1-901/C=20071/24576$.
+
+Under \eqref{level} the sites with full contact span therefore have
+positive upper density. The row theorem gives local finiteness of
+$X-X$, so there are only finitely many possible contact vectors.
+Some fixed independent list of sixteen occurs at positive upper
+density. Each member repeats and is at the endpoint $0$ of the
+omitted arc $(0,1/2)$ for $q=4$. Apply Theorem~\ref{general} and
+Lemma~\ref{rational}.
+\end{proof}
+\section{An asymptotic test in selected directions}\label{remote}
+
+Let $U\subset\R^{16}$ be open and contain arbitrarily large balls.
+For a packing $X$ suppose
+\begin{equation}\label{remotecond}
+ \dist(D(x,y),[-1/2,0]\bmod1)\longrightarrow0
+ \quad\text{as}\quad |y-x|,\ \dist(y-x,U^c)\longrightarrow\infty .
+\end{equation}
+Use $q=4$, uniformly over the indicated pairs, with distance to the
+empty set infinite. For example $U$ can be an open cone of arbitrarily
+small positive aperture. No condition on any fixed finite range of
+distances is needed here.
+
+\begin{cor}\label{cor}
+If $X$ satisfies \eqref{remotecond} and \eqref{level}, then the
+periodic approximation conclusion of Theorem~\ref{main} holds.
+In particular the supremum of number densities subject to
+\eqref{remotecond} is precisely the supremum over periodic packings
+on rational lattices satisfying \eqref{bands}.
+\end{cor}
+
+\begin{proof}
+Average translates of $X$ with the origin chosen uniformly in balls
+approaching its upper density. Take a weak limit of the laws in the
+compact space of packings, including the empty packing, with local
+convergence of point measures. Compactness follows by separation
+and a diagonal subsequence on bounded regions. The limit law is
+stationary by the vanishing boundary proportion, with intensity
+$\den(X)$ by testing against a continuous probability density of
+compact support. Every packing in the translation closure still
+satisfies \eqref{remotecond}, since any fixed pair is approximated
+by actual pairs and the two depth thresholds for any tolerance can
+be increased by one.
+
+Draw a sample $Y$ and fix balls
+$B_{2r_j}(a_j)\subset U$ with $r_j\to\infty$. Almost surely, if $Y$
+is nonempty it has positive upper density deep inside $U$, meaning
+positive limsup of the point densities in $B_{r_j}(a_j)$. Indeed
+vanishing of this limsup is translation invariant by the boundary
+estimate. If the event has positive probability, conditioning on it gives a
+stationary law with zero intensity by bounded convergence. Such a law
+is concentrated on the empty packing.
+
+Apply \cite[Theorem 2]{rows} to the nonempty samples. For any fixed
+$H<\infty$ and $\epsilon>0$, the starts of pairs of length at most
+$H$ with $\dist(D,[-1/2,0]\bmod1)\ge\epsilon$ have zero upper
+density. This uses \eqref{remotecond} for containment of the limiting
+residues. By stationarity and bounded convergence this set of starts
+has intensity zero, so is empty almost surely. Taking countably many
+$H,\epsilon$ shows that the entire sample satisfies \eqref{bands}
+almost surely.
+
+There are such samples with upper density arbitrarily close to
+$\den(X)$ from below or larger, since the expected limsup of the
+densities in growing centered balls is at least the intensity.
+Use Theorem~\ref{main} on one such sample, keeping \eqref{level}.
+Finally Barnes--Wall satisfies the full restriction and exceeds
+the threshold, giving the assertion on suprema.
+\end{proof}
+
+\begin{remark}
+Irrational shifts really can occur with a spanning set of repeated
+contacts. Let $g=\sqrt{35}$ and in dimension one take
+\[
+   \{8k+a:k\in\Z,\ \|4gk\|_{\Tor}\le1/32,\ a\in\{0,2,g\}\}.
+\]
+Separation holds, even across blocks. For differences between the first two
+offsets and the third, $Q$ modulo one is within $1/16$ of $3/4$
+or $7/4-g\bmod1$, inside the allowed arc. The other differences
+are even integers. The selected indices have density $1/16$
+by irrational rotation. Taking the product with $(2\Z)^{d-1}$
+preserves \eqref{bands} and gives $d$ independent repeated contacts.
+No translate of a single lattice contains these points, since the
+difference group contains two incommensurable vectors on the first
+axis. This example concerns structure at low density.
+\end{remark}
+\begingroup\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{rows}
+\emph{A sharp density bound from distant pairs in dimension sixteen}.
+Research draft, 28 December 2026. Sections 2--3.
+\bibitem{reverse}
+\emph{Reversing the forbidden distance bands in dimension sixteen}.
+Research draft, 30 December 2026. Sections 4 and 6.
+\end{thebibliography}\endgroup
+\end{document}

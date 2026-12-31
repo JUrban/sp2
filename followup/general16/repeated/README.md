@@ -1,0 +1,36 @@
+# Repeated contacts and arithmetic structure
+
+[Six-page proof](endpoint.pdf) · [LaTeX](endpoint.tex) · [Arithmetic and example](check.py) · [Output](check.log) · [Plan](plan.md)
+
+The **complementary bands** for packings of unit balls allow squared distances
+$$
+          4,\quad [6,8],\quad [10,12],\quad [14,16],\quad \ldots .
+$$
+
+## Result in dimension sixteen
+
+* Above $20071/24576$ of the Barnes–Wall density under this rule the entire set of centers lies in finitely many translates of one lattice with rational Gram matrix. A single translate need not suffice for the general arithmetic statement. Remark 5 gives an example with irrational offsets at low density.
+* The supremum of densities under this rule equals the supremum for **periodic packings on rational lattices** with the same rule. A strict violation of Barnes–Wall would give such a periodic violation. The period and denominators are unbounded in the argument. Different sites in the period cell need not form a subgroup.
+* For this equality of suprema one can even assume the rule only asymptotically in a chosen open cone, with errors tending to zero. See Corollary 4 for the precise quantifiers.
+
+The sharp density bound remains open for the resulting periodic examples. For arbitrary distances we still need an argument that can allow the missing bands.
+
+## Why arithmetic appears
+
+Theorem 2 applies in any dimension with any omitted open arc of squared distances modulo a period. A displacement $u$ at the endpoint of that arc which repeats at positive upper density forces every center onto finitely many congruence classes of planes perpendicular to $u$. In the proof, shifts $h$ between occurrences force both $u+h$ and $u-h$ to be permitted. Small changes in the linear term in $u$ must then be bounded by a quadratic term. In the internal coordinates of the [row theorem](../distant/distant.pdf) this would permit arbitrarily many disjoint translates of one positive-density set inside a fixed strip unless the linear term vanishes on a subspace.
+
+Two further steps matter. The [reversed kernel and cap proof](../defect/interpolate/full/even/quad/reverse/reverse.pdf) force enough repeated contacts to span sixteen dimensions. One gets at most 3419 contacts in any fifteen-dimensional subspace under these bands. Then Lemma 3 handles the irrational shifts between lattice cosets. Removing a few sites gives a uniform margin on cross distances and permits rational approximation and periodic repetition.
+
+## Checks and dependencies
+
+Run in this directory with Python 3 and the standard library.
+
+~~~sh
+python -ISB check.py | diff -u check.log -
+cd ../defect/interpolate/full/even/quad/reverse
+python -ISB exact.py | diff -u exact.log -
+~~~
+
+The first program checks the new constants in Section 4 and five periodic approximations to the example in Remark 5. The second checks the earlier cap arithmetic. The arguments using recurrence, linearity and limits are mathematical proofs requiring independent review.
+
+For Section 2, the simultaneous lifts in the second item come from the **last proof** in Section 3 of the [row paper](../distant/distant.tex), taking differences in each part after fixing the index, translate and residue. Section 2 of that paper uses the finite counting argument in Section 3 of the [spectral gap paper](../gap/gap.pdf). For Section 4 only Sections 4 and 6 of the [reversed kernel paper](../defect/interpolate/full/even/quad/reverse/reverse.tex) are invoked, with all caps included.

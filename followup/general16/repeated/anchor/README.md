@@ -29,3 +29,6 @@ python -ISB large.py | diff -u large.log -
 ~~~
 
 The first verifies the moment, root, determinant and vacancy estimates. The second runs the determinant comparison and checks the binary incidence estimates. They do not verify the proofs. These drafts use the earlier [integer](../odd/integer/README.md), [binary grid](../odd/layers/slice/README.md) and [mixed determinant](../mixed/README.md) arguments, and need independent review.
+## Correction, December 31 at 17:06 UTC
+
+The first draft on page 4 overlooked one coset of the dual of $D_{16}$. The half-integer coset outside $D_{16}^+$ can have **even** squared norm. If restricting to $D_{16}$ halves the order $s$, then $s$ is even, and in the case needing this argument $sy$ has half-integer coordinates of this kind. The earlier coordinate bound $a<2$ gives $2> a\ge 8/s$, hence $s\ge6$. The restricted order is therefore at least three, sufficient for the count. At $s=2$ only full order can occur. The statement and constants are unchanged.

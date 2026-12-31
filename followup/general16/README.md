@@ -2,6 +2,12 @@
 
 **[An unrestricted bound of 0.022327639050894](tapered/README.md)** · [Seven-page draft](tapered/tapered.pdf) · [Verification](tapered/README.md#reproduction) · [Shape of the remaining triangles](tapered/bases.md). Disjoint regions of volume greater than 10.5396277948267 can be assigned within distance $\sqrt3$ of each center, with larger volumes available at sites with fewer close neighbors.
 
+**[Limits of angular three-point bounds](angular/atoms/README.md)** · [Proof](angular/atoms/ceilings.pdf) · [Replaying the searches](angular/atoms/search/README.md). Formal data pass all harmonic degrees, with 6942 even after the directional tests in our 6999 proof, and 6910 after adding a nonlinear family of cyclic inequalities.
+
+**[Sharp cap estimates](mean280/taper/common/README.md)** · [Proof](mean280/taper/common/cap.pdf). Through squared radius $30/7$ in dimension sixteen, with two equality cases at the endpoint. The largest radial weight with allowance one is also determined.
+
+**[Detecting excessive density with localized projections](fock/projection/README.md)** · [Eigenvalues](fock/kernel/README.md) · [One complex coordinate](fock/scale/README.md) · [Several scales](fock/projective/README.md). These are tests of the open density question. The linear part of the one-scale bound recovers the ordinary Fourier method.
+
 **[Three weighted kissing bounds](mean280/taper/total/README.md)** for any packing site, including a taper through squared distance 4.2 with total below 7070.
 
 **[Mean touching degree and shared neighbors](mean280/README.md)** · [Seven-page draft](mean280/mean280.pdf) · [Plan for December 30 to January 1](mean280/plan.md)

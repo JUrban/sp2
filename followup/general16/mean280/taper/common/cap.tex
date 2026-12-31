@@ -1,0 +1,412 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Sharp estimates for a cap of radius 45 degrees},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad LOCAL BOUNDS}
+\fancyhead[R]{\small\sffamily\color{ink}A CAP OF 45 DEGREES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 31 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\PhiE}{\Phi_e}
+\newcommand{\pp}{\mathop{\rm proj}}
+\begin{document}
+\thispagestyle{fancy}
+\noindent{\LARGE\bfseries\color{ink}Sharp estimates for a cap of radius $45^\circ$\par}
+\medskip
+\noindent Let $p=d-1$, let $e$ be a unit vector in $\R^d$ and write
+\[
+  \PhiE(u)=\big(2(e\cdot u)_+^2-1\big)_+,\qquad |u|=1.
+\]
+Only points within $45^\circ$ of $e$ contribute. For contact directions in
+a packing of unit balls the sum is at most one. This follows, for example,
+from the argument for the
+\href{https://github.com/alexlegeartis/KissingNumbers/blob/de3e44d961d94798916849defe1ae330709b1f6d/upper_bounds/BISECTORS.md}{bisector inequality of A.~Kravatskiy}.
+How does this change if the minimum angle drops below $60^\circ$?
+
+\begin{theorem}\label{cap}
+Let $d\ge8$, $0\le\delta\le1/p$. For unit vectors with
+$2u_i\cdot u_j\le1+\delta$ for $i\ne j$ one has
+\begin{equation}\label{ineq}
+ \sum_i \PhiE(u_i)\le 1+p\delta .
+\end{equation}
+Equality is attained. After ignoring zero terms, the complete list is
+\begin{itemize}
+\item $d$ vectors with common off-diagonal product $(1+\delta)/2$,
+and $e$ along their sum. For $\delta=0$, any number from $1$ to $d$
+works in this description.
+\item At $\delta=1/p$ only, the $2p$ vectors
+$2^{-1/2}\big(\sqrt{1+\delta}\,e \pm \sqrt{1-\delta}\,f_j\big)$
+for an orthonormal basis $(f_j)$ of $e^\perp$.
+\end{itemize}
+For every $1/p<\delta<1$ the second construction violates~\eqref{ineq}.
+\end{theorem}
+
+The first example exists by positive definiteness of its Gram matrix.
+With $n$ vectors it gives $1+(n-1)\delta$. The second example gives
+$2p\delta$. The point of the theorem is that even with \emph{unequal}
+heights, no earlier transition is possible.
+
+\begin{cor}\label{radial}
+In a packing of unit balls about a site at the origin, use the directions
+of the other sites through squared radius $4+x$, where
+$0\le x\le4/(d-2)$ and $d\ge8$. The sharp bound for the sum in~\eqref{ineq}
+is then $1+p x/(4+x)$. In dimension sixteen the endpoint is $30/7$
+in squared radius, with either $16$ or $30$ contributors at equality.
+\end{cor}
+\begin{proof}
+For squared radii $r,s\in[4,4+x]$, the upper bound
+$(r+s-4)/\sqrt{rs}$ on twice the product is increasing in each argument.
+Take $r=s=4+x$, so $\delta=x/(4+x)$. The examples work on the outer sphere.
+\end{proof}
+\noindent Section~5 addresses a different question. When the allowance
+on the right is fixed to one and contacts have weight one, there is a
+pointwise largest radial weight, even among discontinuous choices.
+\newpage
+\section{Reducing to the claimed value}
+Drop zero terms and write $n$ for the remaining number, $h_i=\PhiE(u_i)$,
+$H=\sum h_i$, $z_i=\sqrt{1+h_i}$. We consider $n>0$. Let $T$ be the
+Gram matrix of the $u_i$ and put
+\[
+  2T=(1+\delta)J+(1-\delta)I-C,
+\]
+where $J$ is the all-ones matrix. Then $C$ has nonnegative entries and
+zero diagonal. Projection on $e$ and Cauchy's inequality give
+\begin{align}
+  (n+H)^2
+ &\le2\left|\sum_i z_i u_i\right|^2
+  =(1+\delta)(\sum_i z_i)^2+(1-\delta)(n+H)-z^\top C z\notag\\
+ &\le (n+H)(n+1+(n-1)\delta)-z^\top C z . \label{ray}
+\end{align}
+This proves the claim if $n\le d$, with equality as in the first
+construction by equality in the projection and $C=0$.
+
+Assume $n>d$. No contributor is parallel to $e$, since that would
+give a product greater than $1/\sqrt2>(1+\delta)/2$ with another.
+Write $u_i=(z_i e+\sqrt{1-h_i}\,y_i)/\sqrt2$ with unit vectors $y_i$
+in $e^\perp$. Separation is equivalent to
+\begin{equation}\label{s}
+ R_{ij}=y_i\cdot y_j\ \le\ s(h_i,h_j)
+ =\frac{1+\delta-\sqrt{(1+h_i)(1+h_j)}}
+        {\sqrt{(1-h_i)(1-h_j)}}\qquad (i\ne j).
+\end{equation}
+The derivative in the second variable $w$, with first variable $x$,
+has the sign of $(1+\delta)/2-\sqrt{(1+x)/(1+w)}<0$.
+Hence if $H>1+p\delta$ we can decrease all $h_i$ by a common factor
+to obtain $H=1+p\delta$ with all inequalities~\eqref{s} strict.
+It suffices to classify the configurations at this value of $H$ and
+to check that at least one pair attains equality in~\eqref{s}.
+
+\paragraph{Counting contributors.}
+Let $P$ project orthogonally onto the kernel of $T$. Then
+$\tr PC\ge(1-\delta)\tr P$ and $|P_{ij}|\le1/2$ off the diagonal
+by orthogonality of $2P-I$. Thus
+\[
+ z^\top C z>\sum_{ij} C_{ij}\ge 2(1-\delta)(n-d).
+\]
+Here $C\ne0$ by the second inequality. At $H=1+p\delta$,~\eqref{ray}
+gives $\delta(n-d)(n+H)>2(1-\delta)(n-d)$. As $H\le2$,
+\begin{equation}\label{minn}
+ \delta>2/(n+4),\qquad n>2p-4,\qquad n\ge11 .
+\end{equation}
+The key estimate below uses the rank $p$ bound on the \emph{projected}
+Gram matrix $R$. We first bound the individual heights.
+\newpage
+\section{Heights and a scalar inequality}
+Set $c=H/n$. We will use the two ranges
+\begin{equation}\label{boxes}
+\begin{array}{c|c|c}
+ n & h_i\text{ at most}&c\\\hline
+ 11\le n\le15 & 73/100 & [11/100,2/11]\\
+ n\ge16 &77/100 &[0,1/8] .
+\end{array}
+\end{equation}
+The bounds on $c$ follow from $1+7\delta\le H\le2$ and~\eqref{minn}.
+Fix $h=h_i$, $A=\sqrt{1+h}$, $t=n-1$. The function
+$\sqrt{1-h}\,s(h,w)$ is concave in $w$. Its second derivative
+multiplied by $(1-w)^{5/2}$ is
+\[
+  3(1+\delta)/4-A(1+2w)/(1+w)^{3/2}<0
+\]
+since $(1+2w)^2\ge(1+w)^3$ for $0\le w\le1$.
+Sum the tangent bound at $w=0$ over the $t$ other points.
+Using $R_{jk}\le\delta$ for $j\ne k$ to bound the norm of their sum gives
+\begin{equation}\label{capcap}
+ t(A-1-\delta)+(A-(1+\delta)/2)(H-h)
+ \ \le\sqrt{(1-h)t(1+(t-1)\delta)} .
+\end{equation}
+
+If $h\ge .77$ then $A>1.33$. For $\delta\le .1$ the first term
+alone is greater than $.23t$ and the right side is at most
+$t\sqrt{.23\cdot .19}$. Otherwise the left side exceeds
+$.187t+.75(1-h+.7)$. Squaring gives a contradiction coefficientwise,
+since $.187^2>.23/7$ and
+$2\cdot .187\cdot .75(1-h+.7)>1-h$ for $1-h\le .23$.
+
+For $10\le t\le14$ and $.73\le h<.77$, $A>1.315$.
+The left side exceeds
+$t(.315-\delta)+.74(.23+7\delta)\ge .172t+.91$.
+Its square exceeds $.27t(t+6)/7$ even at the endpoints and the difference
+of the two quadratic bounds is concave. This proves~\eqref{boxes}.
+
+\begin{lemma}\label{scalar}
+In the ranges~\eqref{boxes}, for $0\le h\le h_{\rm max}$ put
+\[
+ \beta=\frac{1-c}{\sqrt{1-h}+\sqrt{1-c}},\qquad
+ \gamma=\frac{2}{\sqrt{1+h}+\sqrt{(1+c)/(1-c)}\sqrt{1-h}} .
+\]
+Then for $0\le\delta\le1/7$,
+\begin{equation}\label{variance}
+ \gamma^2-(1+\delta)\beta^2+
+ \frac{2(1+\delta)}{1-\delta}
+  \left(\beta-\tfrac12\sqrt{1+c}\,\gamma\right)^2
+ <(1-\delta)(1-2/n).
+\end{equation}
+\end{lemma}
+\noindent Section~4 gives the elementary interval check. We first explain
+the role of the estimate in controlling variance.
+\newpage
+\section{Projecting and controlling the variance}
+Set
+\[
+ b(h)=(1-h)^{-1/2},\qquad g(h)=\sqrt{(1+h)/(1-h)},\qquad
+ q(h)=s(h,h)=\frac{\delta-h}{1-h}.
+\]
+Use subscripts $i$ for evaluation at $h_i$, stars for evaluation at $c$.
+Put $w_i=(h_i-c)/((1-c)\sqrt{1-h_i})$. Direct substitution gives
+\begin{equation}\label{taylor}
+ b_i-b_*=\beta_i w_i,\qquad
+ g_i-g_*=\gamma_i w_i,\qquad
+ \sum_i q_i=n q_*-(1-\delta)\sum_i w_i^2 .
+\end{equation}
+The projected Gram matrix has trace $n$ and rank at most $p$. With
+$S_{ij}=s(h_i,h_j)$, sum $(S_{ij}-R_{ij})(1+R_{ij})\ge0$ off the
+diagonal, accounting separately for the diagonal. Thus
+\begin{equation}\label{master}
+ \frac{n^2}p\le \tr R^2\le
+ \sum_{ij}S_{ij}+2\sum_i(1-q_i)+\sum_{ij}(S_{ij}-1)R_{ij}.
+\end{equation}
+
+\paragraph{The term with no projections.}
+Since $S_{ij}=(1+\delta)b_i b_j-g_i g_j$, expansion about $c$ gives
+\begin{align*}
+ \sum_{ij}S_{ij}
+ &= n\sum_i q_i +n\sum_i(\gamma_i^2-(1+\delta)\beta_i^2)w_i^2\\
+ &\quad +(1+\delta)\left(\sum_i(b_i-b_*)\right)^2
+                  -\left(\sum_i(g_i-g_*)\right)^2 .
+\end{align*}
+The second line is nonpositive by Jensen's inequality for $b$ and for
+$g-\sqrt{1+\delta}\,b$. Indeed
+$g''/b''=4(1+2h)/(3(1+h)^{3/2})\ge4/3$.
+
+\paragraph{The term linear in the projected products.}
+Write $U=\sum_i y_i$, $V=\sum_i\beta_i w_i y_i$,
+$W=\sum_i\gamma_i w_i y_i$. Then
+\begin{align*}
+ \sum_{ij}(S_{ij}-1)R_{ij}
+ &=(1+\delta)|V+b_*U|^2-|W+g_*U|^2-|U|^2\\
+ &\le \frac{2(1+\delta)}{1-\delta}
+       |V-\tfrac12\sqrt{1+c}\,W|^2-\tfrac{1-c}{2}|W|^2\\
+ &\le n\frac{2(1+\delta)}{1-\delta}
+        \sum_i(\beta_i-\tfrac12\sqrt{1+c}\,\gamma_i)^2w_i^2 .
+\end{align*}
+For the first inequality maximize the quadratic in $U$, whose leading
+coefficient is $q_*-1<0$. The second uses Cauchy and $|y_i|=1$.
+\newpage
+\paragraph{Combining the terms.}
+By~\eqref{taylor}, the contribution of
+$n\sum_iq_i+2\sum_i(1-q_i)$ to~\eqref{master} equals
+\[
+  n^2q_*+2n(1-q_*)-(n-2)(1-\delta)\sum_i w_i^2 .
+\]
+By Lemma~\ref{scalar} the last term absorbs all remaining costs,
+strictly unless every $w_i=0$. Hence
+\[
+ \frac{n^2}p\le n^2 q_* + 2n(1-q_*).
+\]
+On substituting $q_*=(\delta-c)/(1-c)$ and $nc=1+p\delta$ this becomes
+$(n-p-1)(1/p-\delta)\le0$. Since $n>p+1$ and $\delta\le1/p$, we
+must have $\delta=1/p$ and equality at every step.
+
+In particular $h_i=c=2/n$ for every $i$. Off the diagonal all
+$R_{ij}$ belong to $\{-1,q_*\}$ by~\eqref{master}. If all equal $q_*$
+then $R$ has rank at least $n-1>p$. Thus there is an antipodal pair.
+Every other $y_j$ must have product $q_*$ with both points of that
+pair since repetition is impossible. This forces $q_*=0$, so $n=2p$.
+The resulting vectors are orthogonal up to sign and use at most $p$
+lines. Necessarily we have both signs of an orthonormal basis. In
+particular distinct nonopposite projections do attain the upper
+bound in~\eqref{s}. This finishes the proof of Theorem~\ref{cap}.
+
+\section{Verification of the scalar inequality}
+Here are all details to reproduce Lemma~\ref{scalar} using rational
+arithmetic. Put $t=1/(1-\delta)$. The left side of~\eqref{variance}
+divided by $1-\delta$ is
+\begin{equation}\label{convex}
+  \frac{1-c}2 t\gamma^2
+   +\left[t\big(\sqrt{1+c}\,\gamma-2\beta\big)+\beta\right]^2 .
+\end{equation}
+This is convex in $t$, so use only $1$ and $7/6$. The expression
+inside the square is positive since $\gamma/\beta\ge\sqrt2$. For the
+latter use $\sqrt{1+h}\le\sqrt2$ and $\sqrt{1+c}\le\sqrt2$ in
+the denominator of $\gamma$.
+
+On a rectangle $h\in[a,b]$, $c\in[r,s]$, replace $1-c$ in the first
+term by $1-r$, $\sqrt{1+c}$ in the second by $\sqrt{1+s}$,
+both $\gamma$ by an upper bound and $\beta$ by a lower bound,
+since $1-2t<0$. The denominator of $\gamma$ is increasing in $c$
+and concave in $h$. Thus use the two endpoints of $h$ at $r$.
+For $\beta$ use $(a,s)$ since it is increasing in $h$ and decreasing
+in $c$. The following page gives full pseudocode for this check.
+\newpage
+\paragraph{Rational check.}
+Use $L(x)=10^{-7}\lfloor\sqrt{\lfloor 10^{14}x\rfloor}\rfloor$ and
+$U(x)=L(x)+10^{-7}$. All decimal literals denote exact rationals.
+\begin{Verbatim}[fontsize=\small]
+check(a,b,r,s,target):
+  m = L((1+r)/(1-r))
+  G = max(2/(L(1+z) + m*L(1-z)) for z in [a,b])
+  B = (1-s)/(U(1-a) + U(1-s))
+  K = U(1+s)
+  if max((1-r)*t*G^2/2 + (t*(K*G-2*B)+B)^2
+         for t in [1,7/6]) < target:
+      accept
+  else:
+      bisect the longer side, choosing [r,s] in a tie
+      check both children with the same target
+
+check(0,.73,.11,2/11,9/11)      # 141 leaves, depth 13
+check(0,.77,0,1/8,7/8)          #  78 leaves, depth 11
+\end{Verbatim}
+Both initial targets are at most $1-2/n$ on the respective rows
+of~\eqref{boxes}. All leaves pass. The files \code{check.py} and
+\code{other.py} give this calculation and a second check of the
+unsimplified expression with interval arithmetic.
+
+\section{The largest radial weight at fixed allowance}
+Consider all packings in $\R^d$ with a site at the origin. Write the
+other sites as $\sqrt{4+x_i}\,u_i$, with $|u_i|=1$. Suppose
+$w:[0,\infty)\to[0,\infty)$ has $w(0)=1$ and, for all such packings
+and all unit vectors $e$,
+\begin{equation}\label{weighted}
+   \sum_i w(x_i)\PhiE(u_i)\le 1 .
+\end{equation}
+
+\begin{theorem}\label{weight}
+For $d\ge2$ it is necessary that
+$w(x)\le(1-(d-1)x/4)_+$ at every $x$. For $d\ge8$ this is sufficient.
+\end{theorem}
+\noindent Sufficiency is Theorem~1 in the companion draft
+\emph{A sharp weighted projection bound for neighbors in a sphere
+packing}, by monotonicity. There the sharpness argument compared
+linear tapers by differentiating an equal-radius example at zero.
+To obtain necessity for each value separately, we stretch a single
+leg. This also decides whether remote neighbors can carry positive
+weight in the presence of the contact normalization.
+\newpage
+\begin{proof}[Proof of necessity]
+Let $x>0$ with $w=w(x)>0$ and again let $p=d-1$.
+Use $p$ contact sites $2u_i$ with $u_i\cdot u_j=1/2$ for distinct
+indices. Write
+\[
+  x'=\min\{x,4(d+1)/(d-1)\},\qquad a=\frac{\sqrt{4+x'}}4 .
+\]
+Choose a unit $u_d$ with product $a$ with each contact direction.
+Indeed the $p$ by $p$ contact Gram matrix has eigenvalue $d/2$ on the
+ones vector and is positive definite, so the component required in the
+contact span has squared norm $2pa^2/d\le1$. The last direction in
+$\R^d$ gives the remaining freedom.
+Then $\sqrt{4+x}\,u_d$ is at distance at least two from every contact
+since $\sqrt{4+x}\ge4a$.
+
+Let $F$ have the $p$ columns $u_i$ followed by $\sqrt w\,u_d$.
+A unit top eigenvector $e$ of $FF^\top$ can be chosen to have all
+$e\cdot u_i$ positive, by taking a top eigenvector of $F^\top F$ with
+positive entries and applying $F$ and normalizing. Positivity follows
+by maximizing the quadratic form, since every entry is positive.
+Consequently
+\[
+ 1\ \ge\ \sum_i w(x_i)\PhiE(u_i)
+      \ \ge\ 2|F^\top e|^2-p-w .
+\]
+Thus $2F^\top F\preceq(d+w)I$. In the plane of the normalized contact
+ones vector and the last coordinate this gives
+\[
+ \begin{pmatrix}
+ d & \sqrt{p(1+x'/4)w}\\
+ \sqrt{p(1+x'/4)w}&2w
+ \end{pmatrix}\preceq(d+w)I .
+\]
+The determinant of the difference is
+$w(d-w)-p(1+x'/4)w=w(1-px'/4-w)$, hence nonnegative.
+We must therefore have $x'<4/p$, implying $x=x'$ and
+$w\le1-px/4$.
+\end{proof}
+
+\paragraph{Two different restrictions.}
+In dimension sixteen, the common allowance in~\eqref{weighted} forces
+zero weight already at squared radius $4+4/15$. In contrast, if sites
+are counted without weights and the allowance can increase, then
+Theorem~\ref{cap} gives the sharp value through $4+2/7$. These
+directional bounds can be applied inside estimates for weighted
+kissing numbers. Obtaining the sharp total number of contacts or
+the sharp density of arbitrary packings remains open.
+\end{document}

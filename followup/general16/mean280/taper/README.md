@@ -11,6 +11,7 @@ squared distance $4+x$. Their directions can approach more closely
 than directions to exact contacts. The aim is to carry strong spherical
 bounds out to a useful value of $h$.
 
+* **[Sharp cap bound](common/README.md)** for any squared radius up to $30/7$ in dimension sixteen. Also determines the largest weight at every squared distance given full weight at contact and allowance one.
 * **[Total weight bounds](total/README.md)** for any packing site in dimension sixteen. At $h=1/8,3/20,1/5$ the sums are strictly below $7040,7045,7070$ respectively. All three use the following directional estimate.
 * **[Recover diagonal weight](cost/recover.md)** on the part of the angular interval above product $1/2$. This uses the 576 cap below and an optimal single-pair estimate for any decreasing convex weight.
 * **[Longer directional estimates](cost/longer.md)** up to width $2/3$, using a trace inequality. At width $1/3$ the allowance is 1.023.

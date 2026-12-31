@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 05:39 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 05:55 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**A robust sharp spectral test?** [The extension](inertia/packets/README.md) removes periodicity. With integral squared frequencies through 36 the equality limits are periodic. Can the frequencies move in small bands without giving up the sharp bound or increasing the radius? Try a pointed limit at a defect, keeping track of which hypotheses hold everywhere in the support of a stationary law. Then address the distance between that result and any test on arbitrary positive Fourier pairs.
+**Stable sharp spectral test obtained.** [The two distant views proof](inertia/sparse/README.md) handles rare defects through radius six, with an existential tolerance on either side of integer squared frequencies. It is important to review the cancellations in Sections 3 and 6. Can one side of the restrictions be dropped? The original [alternating gaps](intervals/README.md) left every other interval free, with an unknown terminal radius. For general packings, see if the antipodal identity or the marked shifts give an explicit restriction where the price of small masses in the gaps is controlled.
 
 **New tests beyond pair constraints.** [The two Gaussian tests](inertia/physical/onepair.pdf) separate an exact positive pair with all three local scalar tests, even in limits. The second exact pair in Section 5 escapes both tests at fixed density, even when optimizing the amplitudes. Can a method handle the freedom to add tiny masses away from zero? Before assuming a new local inequality is effective, estimate its cost against the second pair. Another option is a structural argument, where the ambient space for the phases is as important as the spectral masses.
 

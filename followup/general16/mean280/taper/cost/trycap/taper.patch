@@ -1,0 +1,87 @@
+--- a/kt.py
++++ b/kt.py
+@@ -95,14 +95,18 @@
+         idx = np.flatnonzero(rows[:, 2] == k)
+         rr = rows[idx]
+         a = np.maximum(0, 1 - np.abs(t[:, None] * rr[:, 0] - rr[:, 1]))
+-        if k == 14:
++        if k in [14, 15]:
++            rho = 13.0 / 14 if k == 15 else 1.0
++            cost = 15.0 / 7 if k == 15 else 1.0
+             p, q = rr[:, 3], rr[:, 4]
+             L = (p * p + q * q) * 0.5 + p * q * t[:, None]
+ 
+             def phi(p, q):
+-                return np.maximum(0.0, np.maximum(0.0, u[:, None] * p + v[:, None] * q) ** 2 - L)
++                return np.maximum(
++                    0.0, np.maximum(0.0, u[:, None] * p + v[:, None] * q) ** 2 - L * rho
++                )
+ 
+-            C[:, idx] = a * (budget * L - (size - 2) * 0.5 * (phi(p, q) + phi(q, p)))
++            C[:, idx] = a * (budget * cost * L - (size - 2) * 0.5 * (phi(p, q) + phi(q, p)))
+             continue
+         if k == 12:
+             C[:, idx] = a * (
+--- a/opt.py
++++ b/opt.py
+@@ -96,6 +96,7 @@
+     fr = np.full_like(obj.fees, 120 * u * step / size**2)
+     fr[obj.rules[:, 2] == 12] *= 0.06
+     fr[np.logical_and(obj.rules[:, 2] == 14, obj.rules[:, 3] > 0)] *= 5.0
++    fr[obj.rules[:, 2] == 15] *= float(os.getenv("RATE", "2.0"))
+     return bs, fr
+ 
+ 
+--- a/profile.cc
++++ b/profile.cc
+@@ -21,9 +21,9 @@
+   double rates[10]{}, deriv[10]{};
+   int r = 0, z = 0;
+   struct Tilt {
+-    double p, q, L, rate, dr;
++    double p, q, L, rate, dr, mult;
+   };
+-  Tilt tilts[32];
++  Tilt tilts[128];
+   double e[64], a[64], da[64];
+   void prepare(double t, Input q) {
+     for (int j = 0; j < q.count; j++) {
+@@ -36,13 +36,15 @@
+         continue;
+       double rate = price * (1. - abs(delta)), dr = -price * copysign(rj.mesh, delta);
+       int f = int(rj.kind);
+-      if (f == 14) {
++      if (f == 14 || f == 15) {
+         double p = rj.slope, q = rj.allowance;
+         double L = (p * p + q * q) * .5 + p * q * t;
+-        assert(z < 32);
+-        tilts[z++] = {p, q, L, rate, dr};
+-        K += rate * L * budget;
+-        Kt += dr * L + rate * p * q;
++        assert(z < 128);
++        double rho = f == 15 ? 13. / 14. : 1.;
++        double cost = f == 15 ? 15. / 7. : 1.;
++        tilts[z++] = {p, q, rho * L, rate, dr, rho};
++        K += cost * rate * L * budget;
++        Kt += cost * (dr * L + rate * p * q);
+         continue;
+       }
+       if (f == 12) {
+@@ -150,7 +152,7 @@
+           return;
+         sum += a.rate * h * .5;
+         if constexpr (grad) {
+-          g[0] -= .5 * m * (a.dr * h - a.rate * p * q);
++          g[0] -= .5 * m * (a.dr * h - a.rate * p * q * a.mult);
+           double y = m * T * a.rate;
+           g[1] -= y * p;
+           g[2] -= y * q;
+@@ -294,7 +296,7 @@
+     P l = x, r = x;
+     l[i] -= eps;
+     r[i] += eps;
+-    if (x[i] > phim-1e-10)
++    if (x[i] > phim - 1e-10)
+       v[i + 1] = score(l);
+     else if (x[i] < 1.e-10)
+       v[i + 1] = score(r);

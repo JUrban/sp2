@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**The large subset has integral squared distances.** [Proof](mixed/twice/integer/integral.pdf) · [Checks](mixed/twice/integer/README.md). Above $39/40$ of the target on half an even unimodular lattice with a sign rule, one qualifying point off the eighth grid forces integral squared distances on this subset. This applies to the large row for mixed denominators. More than $90\%$ of the target is on a kernel with roots $D_8^2,D_4^4$ or $A_1^{16}$. The full mixed case is still open.
+
 **[A large half-integral subset](mixed/twice/row/README.md)**. For squared distances with denominator twice an odd number under either band rule at more than $15999/16000$ of the target density, some half-integral subset has more than $39/40$ of the target density along the same balls.
 
 **[A power of four at mixed denominators](mixed/twice/even/README.md)**. For squared distances with denominator twice an odd $m$ under either band rule at $15999/16000$ of the target density, the difference lattice $M$ satisfies $2mM\subseteq 2N\subseteq L_0$ with $L_0$ even unimodular and $N$ of odd index in $M$. The extra odd-index cosets are still open.

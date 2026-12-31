@@ -1,5 +1,11 @@
 # General sphere packing in dimension sixteen
 
+**[A wider frequency band](inertia/physical/arc/README.md)** · [Ten-page proof](inertia/physical/arc/wider.pdf). An inequality on arbitrary packing spectra excludes the convex hull of all four positive Fourier pairs, including the example below. It persists under spreading the main peak and varying four extra spheres. The constraint includes an exterior cost. There is no new unconditional density conclusion from this test alone.
+
+**[The nine-frequency obstruction](inertia/physical/gaps/README.md)** · [Proof](inertia/physical/gaps/nine.pdf). A positive Fourier pair of number density .09484 passes an entire family of tests with arbitrary wave amplitudes supported on the squared frequencies between 2.1 and 2.4. This includes the earlier [spectral concentration](inertia/physical/gauge/README.md) and [low frequency](inertia/physical/levels/README.md) tests.
+
+**[Stable sharp spectral test to radius five](inertia/paired/README.md)** · [Proof](inertia/paired/inward.pdf). The sharp density bound holds when the squared frequencies below 25 are sufficiently close to integers, even on limiting diffraction. The proof uses two directions for comparing a frequency with inward translates. The tolerance remains existential.
+
 **[Quarter-integral pairings](repeated/quarter/README.md)** · [Five-page draft](repeated/quarter/quarter.pdf). The sharp bound follows when visible pairings below squared length 3.786 are quarter-integral and visible squared lengths through 12.5 are integers. The proof uses a parity rank bound to close the gap in a degree-69 linear programming certificate. This test includes a nonlattice optimum missed by the half-integral test.
 
 **[Recovering a packing from low frequencies](repeated/short/README.md)** · [Five-page draft](repeated/short/short.pdf). The short Fourier spectrum determines the entire packing, and its support determines all periods. The sharp density bound follows if all pairs of frequencies of squared length below 3.786 have half-integral inner product. This includes a version for limiting diffraction.

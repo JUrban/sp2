@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Sharp density on any seven aligned phases](localize/phases/cover/README.md)** by hand, stability and periodic equality on five, finite injection on six sources and a contact bonus for four. The choice of counting sites avoids the local overload.
+
 **[Sharp density on any five aligned phases](localize/phases/lift/README.md)** plus a finite union inequality with four sources and a forty-phase example representing every difference. The marked-pair theorem uses at most five midpoint windows. [Responses to reader memos 5 and 6](localize/READER56.md) include a new consequence of the signed estimate for the total absolute weight in all bands.
 
 **[Sharp density on every binary plane of four phases](localize/phases/phaseplanes.pdf)** · [Tests](localize/phases/README.md). Arbitrary occupation, any three phases, quantitative costs of odd pairs, and the finite union inequality with a contact bonus for sets in two phases. This leaves the full reciprocal grid open.

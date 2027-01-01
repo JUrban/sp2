@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 15:23 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 15:43 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Test whether equality with no squared distance five forces local completion throughout the grid. Try to control the unresolved plus four-space by summing the shortage over correlated midpoint windows. The priority for the unrestricted problem remains charging the signed excess by an averaged inequality under no extra assumptions.
+**First decision.** Try grouping several outer classes at one receiver. Compare the gain to a single-class probe on the first cases it misses. Preserve the signed and finite-union reductions for arbitrary packings and reassess whether this grid method can scale.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

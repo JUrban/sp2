@@ -121,6 +121,14 @@ for r in range(6):
         b = min(binary_bound(r, s, p) for p in range(1 + min(r, 1)))
         assert b * (2**r + 2**s) ** 2 >= 48**2
         print("r s b", r, s, b)
+        for p in (0, 1):
+            if r < p or s > 4 + p or r + s < 1 + p:
+                continue
+            u = 8 - (min(6, 1 << (r - 1)) if p and r <= 4 else (8 if p else 0))
+            extra = 8 * u if u >= 4 else 9
+            b0 = max(9, extra, bounds(r, s, p)[1])
+            w16 = 16 * (2**r + 2**s) - 2 ** (r + s - p)
+            assert b0 * w16**2 >= (48 * 16) ** 2
 assert (
     min(
         (2 ** rank(16 + i for i in t) + 2 ** rank(16 + perm[i] for i in t))

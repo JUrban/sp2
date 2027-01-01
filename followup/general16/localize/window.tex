@@ -108,8 +108,8 @@ packing. We obtain a positive additional term proportional to the
 distance of a local patch from the lattice, modulo isometry.
 For arbitrary periodic packings of center density $1-\ep$ the
 mean truncated mismatch in radius $r$ around a center is
-$O((1+r)^{d+1}\ep/(1-\ep))$. The constants and finite ranges are
-existential. We use the known Fourier proofs of optimality.
+$O((1+r)^{d}\ep/(1-\ep))$. The constants and finite ranges are
+existential. The power of the radius is sharp by periodic vacancies. We use the known Fourier proofs of optimality.
 The localization uses a signed Schwartz square root, finite
 control of first-order motions, and absorption of a truncation
 error that vanishes on the reference lattice.
@@ -165,14 +165,14 @@ For any nonempty periodic packing of center density $1-\ep$ and
 any $r\ge1$,
 \begin{equation}\label{mean}
  \operatorname{mean}_{x\in P}\dmis_r(P-x)
-       \le C(1+r)^{d+1}\frac{\ep}{1-\ep}.
+       \le C(1+r)^{d}\frac{\ep}{1-\ep}.
 \end{equation}
 The mean is over a period cell. There is also a finite-window
 version for arbitrary packings in \Sec{stability}.
 \end{cor}
 
 For example, take $r=\ep^{-\alpha}$ and tolerance $\ep^\beta$
-with $\alpha,\beta>0$ and $(d+1)\alpha+\beta<1$. The fraction
+with $\alpha,\beta>0$ and $d\alpha+\beta<1$. The fraction
 of centers failing the tolerance in \eqref{mis} tends to zero
 by Markov's inequality. For an earlier quantitative stability
 theorem see B\"or\"oczky, Radchenko and Ramos \cite{brr},
@@ -458,53 +458,126 @@ dependence. With $h\ge0$, redistribution gives the elementary rule
 Indeed $\trn g_h=\Nn_s h-h\,\Nn_s 1$.
 
 \begin{lemma}\label{patch}
-For all sufficiently large fixed $r_0$ there is a constant $C$
-with
+For all sufficiently large fixed $r_0$ there is $C$ such that
 \begin{equation}\label{prop}
- \dmis_R \le C(1+R)\Nn_{R+C}\dmis_{r_0}\qquad(R\ge1)
+ \dmis_R \le C\Nn_{2R+C}\dmis_{r_0}\qquad(R\ge1)
 \end{equation}
-on $\Omega$.
+on $\Omega$. This estimate holds in any dimension $d\ge2$ for
+a fixed full-rank integral reference lattice of covering radius at
+most $a$ and minimum distance at least $a$.
 \end{lemma}
 \begin{proof}
-The covering radius of $\Lam$ is at most $a$, for otherwise
-a point at distance greater than $a$ and its lattice translates
-would increase density. Fix a lattice basis $v_j$ and write
-$M=\max|v_j|$. Take $r_0>M+5a+5$. At each $x\in P$ choose a
-comparison $x+U_x\Lam$ attaining the minimum in \eqref{mis}
-at scale $r_0$, and put $e_x=\dmis_{r_0}(P-x)$.
+The covering radius of either reference in this paper is at most
+$a$, for otherwise inserting a point and all its lattice translates
+would increase density. Fix a basis $v_j$ of $\Lam$ and put
+$M=\max|v_j|$. Take $r_0>M+5a+5$. It suffices to prove the estimate
+for $R$ larger than a fixed constant. The smaller radii follow by
+monotonicity and a larger $C$.
 
-Suppose $|x-y|\le 2a+1$ and $e_x,e_y$ are sufficiently small.
-There is $\ell\in\Lam$ with
-$|y-x-U_x\ell|\le e_x$. Each $y+U_yv_j$ has a packing point
-within $e_y$, and that point is within $e_x$ of $x+U_x\ell_j$
-for some $\ell_j\in\Lam$. Thus
+At each $x\in P\cap B_{2R+a}$ choose a comparison $x+U_x\Lam$
+realizing the minimum in \eqref{mis} at scale $r_0$, and put
+$e_x=\dmis_{r_0}(P-x)$. Let $s$ be the sum of these errors.
+We may suppose $s$ sufficiently small independently of $R$,
+since the left side is at most one.
+
+\paragraph{Alignment on short steps.}
+For $|x-y|\le2a+1$, there is a unique $l\in\Lam$ with
+$|y-x-U_xl|\le e_x$. Each $y+U_yv_j$ has a packing point
+within $e_y$, and that point is within $e_x$ of $x+U_xl_j$
+for some $l_j\in\Lam$. Thus
 \[
-        |U_yv_j-U_x(\ell_j-\ell)|\le 2e_x+e_y .
+             |U_yv_j-U_x(l_j-l)|\le 2e_x+e_y .
 \]
-All Gram entries of the lattice vectors are integral, so for
-small enough errors the two lists have exactly the same Gram
-matrix. Hence the differences $\ell_j-\ell$ form a lattice basis
-by covolume. We may change $U_y$ by a lattice automorphism so that
+By integrality the lists of lattice vectors $v_j$ and $l_j-l$
+have exactly the same Gram matrix if the errors are sufficiently
+small. The latter list is a lattice basis by covolume. We may
+therefore change $U_y$ by a lattice automorphism so that
 $\|U_y-U_x\|\le C(e_x+e_y)$.
 
-For $|z|\le R$ take a nearest packing point $x$ and join zero
-to $x$ by a chain of packing points with successive distances at
-most $2a+1$. Sample the segment at intervals at most one, take
-nearest points and erase loops. The chain stays in $B_{R+2a}$
-and has at most $C(1+R)$ terms. Let $s$ be the sum of $e_y$
-over packing points in $B_{R+2a+1}$. We may assume $(1+R)s$
-is sufficiently small since otherwise the bound follows by
-enlarging $C$.
+First make choices with $\|U_x-U_0\|\le Cs$ throughout. To do so,
+connect zero to each $x$ separately by short steps. Sample the
+segment to a point of $B_{2R}$ within $a$ of $x$, at spacings
+at most one. Use packing points within $a$ of the sample locations,
+ending at $x$. Erase loops in the chain, so the sum of errors is
+at most $s$. Compose the successive alignments and keep the final
+choice for $x$. For $s$ small, the resulting choices satisfy
+\begin{equation}\label{short}
+       \|U_y-U_x\|\le C(e_x+e_y),\qquad
+       |y-x-U_x l_{xy}|\le e_x
+\end{equation}
+on every short step, with $l_{xy}\in\Lam$. Indeed there is only one
+representative close to $U_0$ since the orthogonal automorphism
+group of a lattice is finite. Thus the closer alignment given by
+each step must agree with the choices already made.
 
-Align along the chain, keeping $U_0$ fixed. The final map $U_x$
-differs from $U_0$ by at most $Cs$. Summing the bounded lattice
-steps $\ell$ on this chain gives $l\in\Lam$ with
-$|x-U_0l|\le C(1+R)s$. Hence the distances from $z$ to the packing
-and to $U_0\Lam$ differ by at most $C(1+R)s$ in one direction.
-For the reverse, a nearest $U_0l'$ to $z$ satisfies
-$|l'-l|\le 2a+1$ for small enough $(1+R)s$. The point
-$x+U_x(l'-l)$ has a packing point within $e_x$, giving the other
-direction. This argument uses the same $U_0$ throughout the window.
+\paragraph{Consistent lattice labels.}
+The vectors $l_{xy}$ are bounded. They are antisymmetric and add
+to zero on any triangle of short steps. After applying $U_0$, the
+claimed zero sums have size $O(s)$ by \eqref{short}, so vanish by
+the minimum distance. Any polygonal path in $B_{2R}$, sampled at
+steps at most one and lifted at each sample to a packing point
+within $a$, can now be given a step sum. It depends only on the
+endpoint choices for fixed endpoints. Indeed sums on two paths can
+be compared by filling their closed polygon with a fan of triangles
+inside $B_{2R}$. Subdivide to mesh at most one, assigning a packing
+point to each new vertex consistently. Subdividing a boundary step
+preserves the sum, because any two lifts over that step are within
+$2a+1$ and the triangle rule applies. Interior edges cancel.
+This also gives independence from the intermediate choices.
+
+In particular define $l(x)\in\Lam$ for $x\in P\cap B_{2R}$
+by summing along a path from zero to $x$ with those exact lifts
+at its ends. We have $l(0)=0$.
+
+\paragraph{Removing a factor of the radius.}
+For $x,y\in P\cap B_{2R}$ take a uniform point $z\in B_{2R}$
+and a nearest center $w$ to $z$. Sample the straight segments
+from $x,y$ to $z$ with equal steps of length between $1/2$ and
+one (a single shorter step is allowed). Use nearest-center lifts
+with the same final $w$. Write $L_x,L_y$ for the step sums.
+Then $L_x-L_y=l(y)-l(x)$.
+
+If the first chain is $p_0=x,\ldots,p_k=w$, \eqref{short} gives
+\[
+ |w-x-U_w L_x|
+ \le C\sum_{j=0}^k(1+j)e_{p_j}
+ \le C'\sum_{\substack{p\in P\cap B_{2R+a}\\
+                     \dist(p,[x,z])\le a}}(1+|p-x|)e_p.
+\]
+For the first inequality compare each step map with $U_w$ by
+summing subsequent alignment errors. For the second, each point
+can be used only a bounded number of times, and $j\le C(1+|p_j-x|)$.
+The probability that the segment passes within $a$ of a fixed
+$p$ is at most $C(1+|p-x|)^{1-d}$. For $|p-x|\ge 2a$ the possible
+directions form a cap of angular radius at most $2a/|p-x|$,
+with radial extent at most $4R$ from $x$. For smaller separations
+enlarge $C$. Thus the expectation of the right side is at most
+$Cs$ since $d\ge2$. The same holds for $y$. Taking differences
+and using orthogonality of $U_w$, we get
+\begin{equation}\label{pairdist}
+      \big||y-x|-|l(y)-l(x)|\big|\le Cs .
+\end{equation}
+
+\paragraph{One comparison for the window.}
+Choose packing points $x_j$ within $a$ of $R$ times the coordinate
+unit vectors. Let $A,B$ have columns $x_j,l(x_j)$ respectively.
+For large $R$, $\|A^{-1}\|\le2/R$, and \eqref{pairdist} by
+polarization gives $\|A\trans A-B\trans B\|\le CRs$.
+Thus $\|B^{-1}\|\le C/R$, and $AB^{-1}$ is within $Cs/R$
+of an orthogonal $U$ by polar decomposition. In particular
+$\|A-UB\|\le Cs$. Applying \eqref{pairdist} also to any
+$y\in P\cap B_{2R}$ yields
+$|A\trans y-B\trans l(y)|\le CRs$. Hence $|y-Ul(y)|\le Cs$
+throughout that ball.
+
+Moreover $\|U-U_0\|\le Cs$. Indeed by \eqref{short} along the
+straight segments from zero, $\|A-U_0B\|\le CRs$ and we may
+multiply by $B^{-1}$. For $z\in B_R$ take a nearest packing point
+$y$ and a nearest $Ul'\in U\Lam$. The estimate at $y$ bounds
+the difference of the two distance functions in one direction.
+For the reverse, $|l'-l(y)|\le 2a+1$ for small $s$. The point
+$y+U_y(l'-l(y))$ is within $Cs$ of $Ul'$ and within $e_y$ of
+a packing point. This proves \eqref{prop}.
 \end{proof}
 
 \section{Calibrating a finite truncation}
@@ -656,12 +729,12 @@ Use \eqref{sumrule} on both terms and absorb $D/2$, proving
 
 \begin{proof}[Proof of Theorem~\ref{main}]
 By \Lem{patch} and \eqref{sumrule},
-$\dmis_{4R+6a+3}\le C(1+R)^{d+1}D+\trn k_R$
+$\dmis_{4R+6a+3}\le C(1+R)^{d}D+\trn k_R$
 for a local transport $k_R$. Insert this in \eqref{loss} and
 use \eqref{coercive}. The result is
 \[
  \nu-1+\trn(g_R+\eta_R k_R+h/K)
-       \ge \big(1/K-C(1+R)^{d+1}\eta_R\big)D .
+       \ge \big(1/K-C(1+R)^{d}\eta_R\big)D .
 \]
 Choose one sufficiently large finite $R$ to make the coefficient
 at least $1/(2K)$. This proves \eqref{local}.
@@ -672,7 +745,7 @@ at least $1/(2K)$. This proves \eqref{local}.
 For an arbitrary packing $P$, $r,L\ge1$, one has
 \begin{equation}\label{window}
  \sum_{x\in P\cap B_L}\dmis_r(P-x)\le
- C(1+r)^{d+1}\left(\vol B_{L+r+C}-|P\cap B_L|\right)
+ C(1+r)^{d}\left(\vol B_{L+2r+C}-|P\cap B_L|\right)
 \end{equation}
 with fixed constants. The origin of the balls is arbitrary.
 To see this, enlarge $P$ to any saturated packing $P'$ by insertion.
@@ -685,15 +758,29 @@ their total is $O((1+l)^{d-1})$. Hence
                              \le \vol B_{l+C_0}.
 \end{equation}
 Use \eqref{prop} to estimate the sum of $\dmis_r(P'-x)$
-on $P\cap B_L$ by $C(1+r)^{d+1}$ times the sum of $D$ on
-$P'\cap B_{L+r+C_1}$. Each inserted center can affect at most
+on $P\cap B_L$ by $C(1+r)^{d}$ times the sum of $D$ on
+$P'\cap B_{L+2r+C_1}$. Each inserted center can affect at most
 $C(1+r)^d$ of the original windows, and only if within $r+a$
 of the window center. Indeed otherwise all nearest points needed
 on that window can be taken from $P$. The number of insertions
-in $B_{L+r+C_1}$, with $C_1\ge a$, is at most
-$|P'\cap B_{L+r+C_1}|-|P\cap B_L|$. Combining with \eqref{excess}
+in $B_{L+2r+C_1}$, with $C_1\ge a$, is at most
+$|P'\cap B_{L+2r+C_1}|-|P\cap B_L|$. Combining with \eqref{excess}
 proves \eqref{window}. For periodic $P$, divide by $|P\cap B_L|$
 and let $L$ grow with $r$ fixed to obtain Corollary~\ref{stab}.
+
+\paragraph{Sharp radius dependence.}
+The power $d$ in \eqref{mean} cannot be decreased. Remove $k\Lam$
+from $\Lam$ with $k$ a large integer. Then $\ep=k^{-d}$.
+At a vacancy the distance to the remaining points is $a$, whereas
+the covering radius $\rho$ of $\Lam$ is strictly less than $a$.
+Indeed the maximum distance is attained modulo $\Lam$, and at
+distance at least $a$ we could insert a whole translate of $\Lam$,
+contradicting optimality. For large $r<ka/3$, each vacancy has
+at least $c_1r^d$ remaining sites within $r$, with no overlap
+between these lists. At all such sites the missing point tests
+\eqref{mis} from below by $\min(1,a-\rho)>0$ for every placement
+of the comparison lattice. Thus the mean is at least
+$c_2r^d\ep/(1-\ep)$.
 
 \begin{prop}\label{arrow}
 In Theorem~\ref{main} one may require that any arrow carrying

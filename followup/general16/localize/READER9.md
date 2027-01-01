@@ -14,7 +14,7 @@ The proposed limit is correct if one uses the site fraction on $G$. No assumptio
 
 ## The exact tests to try
 
-At squared radius three the reader's proposed upper estimate on the fractional chromatic number can be tightened from about 251.2 to **248.5**. Take the [one row and sixteen columns](classstar/radius/scan/split/split.pdf#page=5) with counts $(17,256)$ and the root frame $(32,0)$. Averaging over grid symmetries with masses $240$ and $7.5$, respectively, covers all $4320$ roots and all $61440$ outer points exactly once. Add the origin separately. Thus even a perfect analysis at this radius can give no density factor below $512/497$ (about 1.03018). The best existing unrestricted-occupancy [grid theorem](../sparsegrid/five/README.md) gives 1.032946. The unrestricted Euclidean bound concerns a different question.
+At squared radius three the reader's proposed upper estimate on the fractional chromatic number can be tightened from about 251.2 to **248.5**. Take the [one row and sixteen columns](classstar/radius/scan/split/split.pdf#page=5) with counts $(17,256)$ and the root frame $(32,0)$. Averaging over grid symmetries with masses $240$ and $7.5$, respectively, covers all $4320$ roots and all $61440$ outer points exactly once. Add the origin separately. Thus even a perfect analysis at this radius can give no density factor below $512/497$ (about 1.03018). The [new grid theorem](../sparsegrid/marked/README.md) goes below that obstruction to 1.029653 by also using products of indicators on a larger window. The unrestricted Euclidean bound concerns a different question.
 
 With $m_j$ counting points at squared radius $j$, the upper value $248.5$ would be attained exactly if
 $$

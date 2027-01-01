@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Product sums on caps of the reciprocal Barnes--Wall grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MARKED CONTACTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scap}{\mathcal Q}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Product sums on caps of the\\[3pt]
+reciprocal Barnes--Wall grid}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 1 January 2027}
+\end{center}
+\begin{abstract}
+A cap of 960 candidate contacts holds at most eight points of a
+packing. We bound their sum in the direction of a second contact.
+Only the seven-point case requires an arithmetic argument.
+Using two such tests with an integer sum of squares gives an
+upper density less than $1.029653$ times Barnes--Wall for
+arbitrary occupancy of its reciprocal grid. This beats every
+linear window of squared radius three on the grid.
+\end{abstract}
+
+\section{An occupancy bound}
+
+Use $G=D_{16}+\tfrac12\mathrm{RM}(1,4)$, the reciprocal of
+the Barnes--Wall lattice $L$ of minimum length two. Here
+$D_{16}$ consists of the integer words of even sum, and
+the code consists of binary affine functions on the coordinate
+indices in $\F_2^4$, lifted using zero and one. The grid has
+minimum length $\sqrt2$, integral squared lengths and
+covolume $1/16$, as recalled in \cite{mean}. Write
+$S_j=\{x\in G:|x|^2=j\}$.
+
+\begin{theorem}\label{main}
+Suppose every center of a packing of unit balls lies within
+distance $W<(2-\sqrt3)/2$ of the same isometric copy of $G$.
+Its upper density is at most
+\[
+  \frac{318155493413145054794783550976}
+       {308993143599598516790544390921}\,
+       \frac{\pi^8}{16\cdot8!}
+  < 1.029653\,\frac{\pi^8}{16\cdot8!}.
+\]
+The bound holds uniformly on expanding balls with moving centers.
+\end{theorem}
+
+On $G$ the problem is to bound the fraction $\rho$ of occupied sites.
+The desired bound is on $256\rho$. The same result applies at
+the stated tolerance by rounding, since no rounded distance between
+different centers can be at most $\sqrt3$. Bounded displacement
+preserves the upper density by counting in balls enlarged and shrunk
+by $W$. We allow any occupation pattern. No period is assumed.
+
+The previous bound in \cite{five} was $1.032946$ in the same units.
+The lower bound from $L$ is one. No result for arbitrary positions
+without a proximity condition follows here.
+
+\newpage
+\section{A directional bound}
+
+\begin{lemma}\label{cap}
+Let $p,w\in S_4$ satisfy $p\cdot w=2$. Take any subset $Q$ of
+\[
+             \scap_p=\{q\in S_4:q\cdot p=3\}
+\]
+with mutual distances at least two. Then
+\[
+              |Q|\le8,\qquad \sum_{q\in Q}q\cdot w\le12.
+\]
+If $p$ is occupied, no site of $\scap_p$ can be occupied.
+\end{lemma}
+
+\begin{proof}
+Put $k=|Q|$, $v_q=q-p$, and $e=\sum_{q\in Q}(q-3p/4)$.
+Each $v_q$ is of squared length two, with product $-1$ with $p$.
+Different $v_q$ have nonpositive products. Thus $e\perp p$ and
+\[
+       |e|^2=\Big|\sum v_q\Big|^2-k^2/4\le k(8-k)/4.
+\]
+This gives $k\le8$. Projecting $w$ off $p$ leaves squared length three, so
+\begin{equation}\label{real}
+       \sum q\cdot w\le 3k/2+\sqrt{3k(8-k)}/2 .
+\end{equation}
+This is at most 12 for $k=8$ and for $0\le k\le6$.
+
+For $k=7$ take $r=-2p-\sum v_q$. We have $r\in G$,
+$r\cdot p=-1$ and $|r|^2\le16-28+14=2$. Hence
+$|r|^2=2$. Also $r+w\ne0$, so $|r+w|^2\ge2$,
+or $r\cdot w\ge-2$. Now
+\[
+              \sum q\cdot w=(5p-r)\cdot w\le12.
+\]
+The occupancy assertion follows from $|p-q|^2=2$.
+\end{proof}
+
+\paragraph{Why seven matters.}
+Without the grid assumption \eqref{real} is sharp at $k=7$.
+Choose eight orthogonal $v_i$ of squared length two, set
+$p=-\tfrac12\sum_1^8 v_i$, $q_i=p+v_i$ for $i\le7$, and take
+$w=p/2+\sqrt3\,e/|e|$. Each $q_i\cdot w$ equals
+$(21+\sqrt{21})/14<2$. Thus even $0,w,q_1,\ldots,q_7$
+are separated, while the sum is $(21+\sqrt{21})/2>12$.
+The eighth direction in the proof is a grid vector and need
+not be a center.
+
+\newpage
+\section{The certificate}
+
+For centers on $G$, assume the upper site fraction $\rho$ is
+positive. Average the translated occupancy indicators $\xi_u$
+over grid translates in balls realizing $\rho$ in the limit.
+Take subsequential limits of all finite moments and average
+over the finite group of grid symmetries in \cite[Section 4]{mean}.
+The limiting moments are invariant under grid translations,
+by the vanishing boundary fraction. Use
+\[
+ T(x,y,z)=\EE(\xi_x\xi_y\xi_z)/\rho,\quad C(u,v)=T(0,u,v),
+ \quad P(u,v)=T(u,u,v),\quad I=(1-\rho)/\rho .
+\]
+Each $T$ lies in $[0,1]$ and vanishes in the presence of a pair
+at squared distance two or three.
+
+Put $S=S_2\cup S_3$, $U=S\cup S_4\cup S_5$.
+Use the following three types of nonnegative terms from \cite{five}.
+\[
+\begin{array}{ll}
+ \rho^{-1}\EE\big[\xi_x(\sum_{y\in S} b_y\xi_y)^2\big],
+      & x\in S,\\[2pt]
+ \rho^{-1}\EE[\xi_0 F^2],\qquad \rho^{-1}\EE[(1-\xi_0)F^2],
+      & F=h+\sum_{u\in U}f_u\xi_u .
+\end{array}
+\]
+The two forms on $U$ use different coefficient lists. The vacant
+form contributes $h^2I$ from its constant term. Its quadratic
+part uses $P-C$, while the occupied form uses $C$.
+
+\paragraph{Additional terms.}
+Multiplying Lemma~\ref{cap} in its occupancy form by
+$2\xi_0\xi_w$ and taking the normalized average gives
+\[
+ D(p,w)=24(C(w,w)-C(w,p))
+          -\sum_{q\in\scap_p}2(q\cdot w)C(w,q)\ge0 .
+\]
+The coefficients are integral. Take $p=2e_0$ and add $zD(p,w)$
+for each row of the table. The index is local to the partition
+at $p$ in \cite{five}, starting at zero.
+\[
+\begin{array}{clr}
+ j&w&z\\ \hline
+ 15&e_0-e_1-e_2-e_3&48927016855565806177674592256\\
+ 17&e_0-e_1-e_2-e_4&6278552753513470354535047233536
+\end{array}
+\]
+Each sum uses all 960 points of $\scap_p$, with no further
+multiplicity. Importantly, the same $C$ variables occur in
+the square terms and in these two linear inequalities.
+
+\newpage
+\section{Adding the terms and checking the bound}
+\label{sum}
+
+Add the 551 local, 179 occupied and 202 vacant squares in
+\code{certificate.txt} and the two terms in
+\code{multipliers.txt}. Use the verified identifications of
+\cite[Section 3]{five}. They use only translation, symmetry,
+permutations of triple arguments, forced zeros, and
+$T(u,u,u)=1$. This gives
+\[
+     0\le A+BI+\sum_i a_i t_i,\qquad 0\le t_i\le1,
+\]
+where the $t_i$ are remaining normalized moments.
+The integer calculation yields
+\[
+\begin{array}{lr}
+ A&-4924005627565232154280498423299\\
+ B&19884718338321565924673971936\\
+ E=\sum_i\max(a_i,0)&48309977451556462140499\\ \hline
+ A+E&-4924005579255254702724036282800.
+\end{array}
+\]
+There are 50 positive coefficients. Thus
+$0\le A+BI+E$, or
+\[
+           256\rho \le \frac{256B}{B-A-E}.
+\]
+This proves Theorem~\ref{main} subject to the integer calculation.
+
+\paragraph{Replay details.}
+The short shells have $4320+61440$ sites. The whole set $U$ has
+$2\,800\,320$ sites in five orbits. Keep the two partitions
+\code{../mean/trees.txt} and \code{../five/cells.txt}
+fixed. The two new inputs replace the square list and add the
+two weights. The program \code{check.cc} calls the old verifier
+as a library. For the two extra rows it checks the
+geometry of $p,w$ and adds the stated coefficients for
+$C(w,q)$, $C(w,w)$ and $C(w,p)$. With doubled coordinates $q',w'$
+one has $2q\cdot w=q'\cdot w'/2$.
+The independent replay \code{cross\_mark.py} uses direct coordinate
+generation, $C(q,w)$ and $2q\cdot w=8-|q-w|^2$.
+
+Run in \code{sparsegrid/marked/} with 64-bit Linux, GCC, GMP
+development files and, for the second check, Python with
+NumPy, SciPy and python-flint.
+\begin{Verbatim}[fontsize=\small]
+g++ -std=c++20 -O3 check.cc -lgmpxx -lgmp -o /tmp/mark16
+/tmp/mark16
+python -B cross_mark.py
+\end{Verbatim}
+
+\newpage
+\section{Comparison with one linear window}
+
+Suppose nonnegative weights on $\{0\}\cup S_2\cup S_3$ sum
+to at most one on every subset with mutual distances at least
+two. If their total is $M$, summing translates over the grid
+gives the bound $256\rho\le256/M$. We show $M\le497/2$.
+Average the weights over grid symmetries, giving three weights
+$w_0,w_2,w_3$ since each shell is transitive \cite{split}.
+A single site, a root frame and the one-row example give
+\[
+       w_0\le1,\quad 32w_2\le1,\quad 17w_2+256w_3\le1 .
+\]
+For the last configuration take two frames from root phases
+with nonintegral mutual products. On one side select a root and
+on the other select its sixteen negative neighbors. Of the 512
+sums of negative pairs retain those avoiding the selected roots.
+This leaves 256 sites, all in one phase, as detailed on
+page 5 of \cite{split}. Add the three inequalities with
+multipliers $1,15/2,240$ to obtain
+\[
+ M=w_0+4320 w_2+61440 w_3\le 497/2.
+\]
+Consequently the best such factor is at least
+$512/497>1.03018$. Theorem~\ref{main} goes below it using the
+larger set $U$ and products of occupancies. The comparison
+does not give an exact value for the fractional chromatic number
+of the smaller window.
+
+\paragraph{Search.}
+Only the two additional inequalities were needed beyond the
+four-shell relaxation. The initial local calculation bounded a
+vector error in arbitrary directions. On the active directions
+$w$ the projection estimate led to \eqref{real}. Refitting
+with Lemma~\ref{cap} and factoring the numerical dual gave
+the rows after refinement and integer rounding. The calculation
+in Section~\ref{sum} does not use a solver or error estimates
+on a numerical optimization.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{mean} \emph{Packing on the reciprocal Barnes--Wall grid without
+period assumptions}, research draft, \code{../mean/mean.pdf}.
+\bibitem{five} \emph{Four shells on the reciprocal Barnes--Wall grid},
+research draft, \code{../five/five.pdf}.
+\bibitem{split} \emph{No sharp pointwise test through the contact shell}, research draft,
+\code{../../localize/classstar/radius/scan/split/split.pdf}.
+\end{thebibliography}
+\end{document}

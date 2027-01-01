@@ -2,6 +2,8 @@
 
 [Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
 
+**[Marked contacts](marked/README.md)** gives a factor below 1.029653 for arbitrary occupation, with no periods. It uses two directional inequalities in addition to the four-shell test.
+
 **[Contact deficits and missing periods](kiss/torus/README.md)** gives a sharp averaged criterion on all 256 phases, with a price for missing periods. The local variant applies on approximate grids in varying orientations and permits some pairs at squared distance five.
 
 **[The full eight-step cell](columns/eighth/eighth.pdf)** · [Tests and proofs](columns/eighth/README.md). With this grid and these periods the density is at most 1.022662 times the target for arbitrary occupation. The sharp bound follows if sufficiently few of the squared-distance-ten pairs occur alongside certain contact triangles. The local part needs no periods. It uses two projected shell counts and a separate determinant argument for odd products.

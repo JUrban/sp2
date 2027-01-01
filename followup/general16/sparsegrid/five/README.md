@@ -1,6 +1,8 @@
 # Four shells on the reciprocal Barnes–Wall grid
 
 [Proof](five.pdf) · [TeX](five.tex) · [Integer check](check.cc) · [Output](check.log)
+**[Improvement on the full grid](../marked/README.md)** to a factor below 1.029653 by adding two marked contact tests.
+
 
 Let $L$ be Barnes–Wall of minimum length two. For a packing of unit balls with centers on $G=L^*$ the upper density is at most
 \[

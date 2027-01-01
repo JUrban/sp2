@@ -9,6 +9,8 @@ At separation two in $\mathbb R^8\oplus\mathbb R^8$, impose **only** the followi
 
 Then upper uniform number density is at most $1/16$, and this is sharp. The first coordinates can be arbitrary real vectors. No periods are needed in the second factor. In particular this covers arbitrary occupation on $(E_8\oplus E_8)/\sqrt2$ with either horizontal period subgroup. Global integer squared distances alone would not ensure the second condition. No result here forces the periods in general.
 
+**[A finite-range improvement](local/README.md)** uses the second condition only through distance 320. It allows unrelated grids in distant regions and gives an explicit defect loss.
+
 ## The eight-dimensional theorem
 
 For a multiset in dimension eight with integer squared distances, forbid triples of occurrences all mutually within distance one. Then the upper uniform number density is at most **two**. Above $32/\sqrt{257}$ the entire multiset lies in one translate of a rotated copy of $E_8/\sqrt2$. Periodic equality means precisely a multiset sum of two translates of possibly differently oriented copies of $E_8$ in a common such grid. The two sheets can overlap.

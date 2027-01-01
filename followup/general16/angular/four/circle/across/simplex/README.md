@@ -36,3 +36,6 @@ bash ../verify.sh 8 simplex/plus.json
 The second command includes the all-degree verification for this table. It also checks the 799 patterns, projected cap conditions, shared counts and the specified finite marked tests. There is no need to run an optimizer. The extra command-line argument is interpreted relative to the parent directory.
 
 The [optional numerical search](refine.py) augments the earlier refit with the displayed constraint. It was run at 2500 lines, with cutoffs 24 and 16 and Walsh parameter 16. The [fit log](refit.log) is exploratory. The discovery script enumerates possible projected simplex profiles and uses SciPy for separation. Run it with the two parent directories on the Python path and arguments `../fitted.json 2500`. Only the direct inequality and the checked data are used for conclusions.
+## Five slots
+
+The [five-slot extension](extension.json.xz) passes the [integer checks](extension.log) on 120,613 rows. Run `python3 -ISB ../../extend/audit.py plus.json extension.json.xz` here. Each matrix is positive definite, and its symmetrized four-slot marginal agrees exactly with the new table after summing with the specified weights. This is a positive five-slot distribution. Additional moment tests can use more information. See [the extension argument](../../extend/README.md).

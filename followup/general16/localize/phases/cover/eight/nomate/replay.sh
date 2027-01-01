@@ -36,6 +36,7 @@ checkcases 11 "$scratch/counts"
 checkcases 12 "$scratch/counts"
 diff -u counts.log "$scratch/counts"
 python3 -ISB analyze_cases.py 12 left12.xz | diff -u classes12.log -
+python3 -SB shortcheck.py
 "$scratch/audit11" | diff -u audit11.log -
 echo "11 and 12 OK"
 if [[ ${LONG:-0} == 1 ]]; then

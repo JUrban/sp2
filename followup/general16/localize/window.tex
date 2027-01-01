@@ -1,0 +1,506 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Finite-range volume transport in dimensions eight and twenty-four},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad 8 AND 24}
+\fancyhead[R]{\small\sffamily\color{ink}LOCAL VOLUME CERTIFICATES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\Lam}{\Lambda}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\De}{\Delta}
+\newcommand{\dloc}{d}
+\newcommand{\dmis}{\mathfrak d}
+\newcommand{\om}{\omega}
+\newcommand{\omz}{\omega_0}
+\newcommand{\Nn}{\mathsf N}
+\newcommand{\trn}{\mathcal D}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\score}{\mathsf E}
+\newcommand{\ball}{B}
+\newcommand{\Me}{\mathcal M}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Finite-range volume transport in dimensions 8 and 24}\\[5pt]
+{\large\color{ink}Localizing the sharp Fourier bounds with a linear stability term}\\[7pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+In the normalizations of covolume one for $E_8$ and the Leech lattice,
+a continuous redistribution of Voronoi volume over a fixed finite
+range makes every cell have volume at least one, in every saturated
+packing. We obtain a positive additional term proportional to the
+distance of a local patch from the lattice, modulo isometry.
+For arbitrary periodic packings of center density $1-\ep$ the
+mean truncated mismatch in radius $r$ around a center is
+$O((1+r)^{d+1}\ep/(1-\ep))$. The constants and finite ranges are
+existential. We use the known Fourier proofs of optimality.
+The localization uses a signed Schwartz square root, finite
+control of first-order motions, and absorption of a truncation
+error that vanishes on the reference lattice.
+\end{abstract}
+
+\section{Local inequalities}
+
+Take $(d,a,\Lam)=(8,\sqrt2,E_8)$ or $(24,2,\Lambda_{24})$,
+where $\Lambda_{24}$ is the Leech lattice. The covolume is one
+and the minimum distance is $a$. A packing is a set of centers
+of mutual distances at least $a$. We call it saturated when every
+point has distance at most $a$ from the set. This closed convention
+includes packings that admit an insertion at exact distance $a$.
+
+Let $\Omega$ denote all such saturated packings $P$ with $0\in P$,
+using locally uniform convergence of distance functions. For $r\ge1$
+measure mismatch by
+\begin{equation}\label{mis}
+ \dmis_r(P)=\min\left(1,\ \min_{U\in O(d)}\
+  \sup_{|z|\le r}\big|\dist(z,P)-\dist(z,U\Lam)\big|\right).
+\end{equation}
+This expression also makes sense without saturation. When it is
+less than one, each point of either set in the window is within
+$\dmis_r$ of the other set, allowing matches just outside. The
+rotation or reflection is common to the entire window.
+
+A transport $g(P,y)$, $y\in P$, is continuous in the packing
+and the indicated point. It is local of finite range if for some
+fixed $R$ it vanishes for $|y|>R$ and is determined by $y$ and
+$P\cap B_R$, where $B_R$ is the closed ball about zero. Define
+\[
+  \trn g(P)=\sum_{y\in P}\big(g(P,y)-g(P-y,-y)\big).
+\]
+Write $\nu(P)$ for the volume of the Voronoi cell of zero.
+\begin{theorem}\label{main}
+There are a local finite-range transport $g$, constants $c>0$
+and $r_0\ge1$ such that throughout $\Omega$,
+\begin{equation}\label{local}
+               \nu(P)+\trn g(P)\ \ge\ 1+c\dmis_{r_0}(P).
+\end{equation}
+One can prescribe any sufficiently large fixed $r_0$. The transport
+can be taken nonnegative and invariant under orthogonal transformations.
+\end{theorem}
+
+The sign convention in \eqref{local} credits the outgoing terms.
+Reversing the arrows gives the usual net-inflow convention. To
+ensure nonnegativity, one may replace $g(P,y)$ by the positive
+part of $g(P,y)-g(P-y,-y)$, which has the same divergence.
+All the constructions below are invariant under orthogonal maps.
+
+\begin{cor}\label{stab}
+For any nonempty periodic packing of center density $1-\ep$ and
+any $r\ge1$,
+\begin{equation}\label{mean}
+ \operatorname{mean}_{x\in P}\dmis_r(P-x)
+       \le C(1+r)^{d+1}\frac{\ep}{1-\ep}.
+\end{equation}
+The mean is over a period cell. There is also a finite-window
+version for arbitrary packings in \Sec{stability}.
+\end{cor}
+
+For example, take $r=\ep^{-\alpha}$ and tolerance $\ep^\beta$
+with $\alpha,\beta>0$ and $(d+1)\alpha+\beta<1$. The fraction
+of centers failing the tolerance in \eqref{mis} tends to zero
+by Markov's inequality. For an earlier quantitative stability
+theorem see B\"or\"oczky, Radchenko and Ramos \cite{brr},
+in particular Theorems 1.5--1.6. They give explicitly computable
+constants and use random windows in space. Here the windows
+are rooted at packing centers. We do not give effective constants.
+
+\paragraph{Strategy.}
+The known Fourier inequalities give a nonnegative score involving
+all centers. Cutting it off introduces a small error, too large
+for exact sharpness if estimated uniformly. The key is to
+calibrate the truncation on the lattice. Its possible loss can
+then be bounded by a rapidly decreasing constant times the
+mismatch on the truncation scale. By comparing overlapping
+patches we reduce this to a polynomial price in a fixed local
+mismatch. Finally the positive score controls that mismatch,
+using rigidity near the lattice and compactness away from it.
+
+The question of an exact transport was suggested in a reader's
+memo \cite{note} on the sixteen-dimensional problem. This paper
+does not require or imply a sharp Fourier function in dimension
+sixteen.
+
+\section{Fourier data and their square root}
+
+Use $\widehat h(\xi)=\int h(u)e^{-2\pi i u\cdot\xi}\,du$.
+We need the following properties of the sharp auxiliary
+functions in \cite{v,ckmrv}. The real radial Schwartz function
+$f$ satisfies
+\begin{gather}
+ f(0)=\widehat f(0)=1,\qquad \widehat f\ge0,\qquad f'(a)<0,
+ \label{magic}\\
+ f(r)\le0\quad(r\ge a),\qquad
+ f(r)=0\ \Longleftrightarrow\ r^2\in 2\Z
+                    \quad(r\ge a).\label{zeros}
+\end{gather}
+As usual, radial notation takes either a radius or a vector.
+In dimension eight see Theorem 4 and Propositions 4 and 8 of
+\cite{v}, giving $f'(\sqrt2)=-\sqrt2/60$. In dimension
+twenty-four see Section 4 of \cite{ckmrv}, giving
+$f'(2)=-1/16380$.
+
+\begin{lemma}\label{root}
+In either case there is a real radial Schwartz function $b$
+such that $b*b=f$ and $\int b=1$. At every $u\in\R^d$,
+\begin{equation}\label{period}
+             \sum_{x\in\Lam} b(u-x)=1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+With $s=|\xi|^2$, on $s>0$ in dimension eight and $s>2$
+in dimension twenty-four we have
+\begin{equation}\label{lap}
+ \widehat f(\xi)=\sin^2(\pi s/2)H(s),\qquad
+ H(s)=\int_0^\infty B(t)e^{-\pi st}\,dt .
+\end{equation}
+Here $B$ is nonnegative, continuous and not identically zero,
+and the integral converges in the stated ranges. These facts
+are from \cite[formula (70) and its sign proof]{v}, with
+$\pi/2160$ included in $B$, and \cite[formulas (4.2)--(4.5)]{ckmrv}.
+In the latter case $\widehat f$ is strictly positive for
+$0\le s\le2$. At $s=2$ its value is $1/156$, and for $0<s<2$
+strictness follows already from the integral on $(0,1)$ and the
+nonnegative remaining terms in the proof of (4.5).
+
+Use a signed square root
+$\pm\sin(\pi s/2)\sqrt{H(s)}$ on the range of \eqref{lap}.
+Choose its sign positive on the first interval before the first
+zero, and extend by the ordinary positive square root at smaller
+radii. This gives a smooth function $h$ on all of $\R^d$, including
+the zero spheres. The sign changes there are important.
+
+Here are details on decay. Since $H$ is decreasing, for large $s$
+bound it above by $H(s')$ at an odd integer $s'\in[s-2,s]$.
+This equals $\widehat f$ at squared radius $s'$ and therefore
+decreases faster than any power. Also
+$|H^{(j)}(s)|/H(s)$ is bounded for large $s$. Indeed it is the
+mean of $(\pi t)^j$ under the probability proportional to
+$B(t)e^{-\pi st}\,dt$. It decreases with $s$, since its derivative
+is minus the covariance with $\pi t$, nonnegative before the
+minus sign by monotonicity of both functions. All differentiations
+are justified by convergence at a smaller parameter.
+Consequently every derivative of $\sqrt H$ is bounded at infinity
+by a constant times $\sqrt H$, by the chain rule.
+This proves $h$ is Schwartz even after differentiating in $\xi$.
+
+Take $b$ to be the inverse Fourier transform of $h$. Then
+$b*b=f$ and $\widehat b(0)=1$. Both reference lattices are
+even and self-dual. The signed root vanishes at all their nonzero
+dual vectors by \eqref{lap}. Poisson summation gives \eqref{period}.
+\end{proof}
+
+\section{The nonnegative score and its zeros}
+
+We use a partition of unity to simplify continuity at moving cell
+boundaries. Take a nonnegative radial smooth function $\psi$
+equal to one on $B_a$ and vanishing outside $B_{2a}$.
+Write
+\[
+ \om_x(P,u)=\frac{\psi(u-x)}{\sum_{y\in P}\psi(u-y)},\qquad
+ \nu_\psi(P)=\int\omz(P,u)\,du.
+\]
+The denominator is at least one. The new volume differs from
+$\nu$ by a local divergence. With $V_y$ the Voronoi cell of $y$
+use
+\[
+ g_0(P,y)=\int_{V_y}\omz(P,u)\,du,\qquad
+ \nu_\psi=\nu+\trn g_0.
+\]
+Indeed the total incoming term integrates the partition of unity
+on $V_0$. All cells have radius at most $a$, so a bounded patch
+suffices. The transport is continuous by dominated convergence,
+as Voronoi ties have measure zero.
+
+Define $B(P,u)=\sum_{y\in P} b(u-y)$ and
+\begin{equation}\label{score}
+ \score(P)=Q(P)+F(P),\quad
+ Q(P)=\int\omz(P,u)(1-B(P,u))^2\,du,\qquad
+ F(P)=-\sum_{y\in P\setminus\{0\}} f(y).
+\end{equation}
+Both terms are nonnegative. They are continuous since packing
+counts in balls of radius $s$ are $O((1+s)^d)$ uniformly, so
+the Schwartz tails converge uniformly. Recall that $\Omega$
+is compact. Indeed distance functions are equicontinuous and
+bounded by $a$. A locally uniform limit is the distance function
+of its zero set by taking limits of nearest points, and the zero
+set has separation at least $a$ and contains zero.
+
+\begin{lemma}\label{everyzero}
+If $\score(P-x)=0$ for every $x\in P$, then $P=U\Lam$ for
+some $U\in O(d)$. Conversely every such packing has this property.
+\end{lemma}
+\begin{proof}
+The partition of unity and continuity give $B(P,u)=1$
+everywhere. Integrating over growing balls shows that $P$ has
+center density one. More explicitly, the discrepancy between
+$\int_{B_s}B(P,u)\,du$ and $|P\cap B_s|\int b$ is bounded by
+\[
+ \int |b(z)|\,
+    \#\big(P\cap((B_s-z)\mathbin\triangle B_s)\big)\,dz
+    =O(s^{d-1})\qquad(s\ge1)
+\]
+by separation and rapid decay.
+
+All squared distances in $P$ are even by \eqref{zeros}. Thus
+$K=\Z P$ is even integral. It is a full-rank lattice, since
+$P$ spans by saturation and $K$ pairs integrally with a basis
+chosen from $P$. Its covolume is at least one by integrality
+of the Gram determinant, and at most one by the density of $P$.
+It has minimum at least $a$. Otherwise for a shorter nonzero
+vector $v\in K$, the disjoint sets $P,P+v$ are both contained
+in $K$, impossible by density. Finally $f*P=b*(b*P)=1$,
+where convolution with a set uses its counting measure.
+At any missing site of $K$ the left side would be zero by
+\eqref{zeros}. Thus $P=K$, which is isometric to $\Lam$ by
+periodic uniqueness \cite{v,ckmrv}. The converse follows from
+\eqref{period} and \eqref{zeros}.
+\end{proof}
+
+\section{First-order rigidity on a finite core}
+
+Use $S=\{v\in\Lam: |v|=a\}$ and $m=a^2$. The only design
+input needed here is that $S$ is a spherical 6-design in
+each case, a standard fact, e.g.\ \cite[Theorem 2.1]{nossek}.
+We record its consequences to make precise which rigidity is
+being used.
+
+\begin{lemma}\label{directions}
+The vectors in $S$ generate $\Lam$ over the integers and the
+matrices $vv\trans$, $v\in S$, span all real symmetric matrices.
+For each $v\in S$ the vectors
+\[
+           W_v=\{w\in S:v\cdot w=m/2\}
+\]
+span $\R^d$.
+\end{lemma}
+\begin{proof}
+A quadratic form vanishing on $S$ has square of mean zero
+on the sphere by the design property, proving the matrix assertion.
+For generation, let $x\ne0$ be a lattice vector, $T=|x|^2$
+and $t=x\cdot w$ with $w$ uniform in $S$. We have
+\[
+   \EE t^2=\frac{mT}{d},\quad
+   \frac{\EE t^4}{\EE t^2}=\frac{3mT}{d+2},\quad
+   \frac{\EE t^6}{\EE t^2}=\frac{15(mT)^2}{(d+2)(d+4)}.
+\]
+For $d=8$ the mean of $t^2(t^2-1)$ is positive for $T\ge2$.
+For $d=24$ the mean of $t^2(t^2-1)(t^2-4)$ divided by
+$\EE t^2$ is
+\[
+          \frac{15(4T)^2}{26\cdot28}
+           -\frac{15(4T)}{26}+4>0\quad(T\ge4).
+\]
+The inequality follows at $T=4$ and the expression is increasing
+thereafter. By integrality and sign symmetry there is a $w$
+with $t>m/2$. Subtracting $w$ reduces squared length, proving
+generation.
+
+If $u$ is a nonzero vector perpendicular to $v$, the mean of
+$(u\cdot w)^2(v\cdot w)^2$ is positive. In dimension eight the
+only products $v\cdot w$ other than $0,\pm1$ come from $\pm v$.
+In dimension twenty-four multiply the summand by
+$(v\cdot w)^2-1$. The ratio of the resulting mean to the
+first is $3m^2/(d+4)-1>0$ by the sixth moments. In either
+case some $w\in W_v$ has $u\cdot w\ne0$, using a sign change
+if necessary. The product restrictions follow from integrality
+and minimum distance. Finally $v-w\in W_v$ whenever $w\in W_v$,
+so the span also contains $v$.
+\end{proof}
+
+\begin{lemma}\label{rigid}
+Every map $u:\Lam\to\R^d$ satisfying
+\begin{equation}\label{inf}
+       v\cdot (u(x+v)-u(x))=0\qquad (x\in\Lam,\ v\in S)
+\end{equation}
+has the form $u(x)=b_0+Ax$ with $A\trans=-A$. No growth bound
+is required.
+\end{lemma}
+\begin{proof}
+Write $T_v$ for translation on maps and $\Delta_v=T_v-I$.
+For $w\in W_v$, project the motion on each translate of
+$\Z v+\Z w$ to its plane. Every elementary triangle is
+infinitesimally rigid in the plane. Its projected motion is
+the restriction of a translation plus a skew map, uniquely
+determined by the velocities at the ends of any of its edges.
+Adjacent triangles therefore have the same rigid motion.
+It follows that $w\cdot\Delta_v^2 u=0$. By \Lem{directions},
+$\Delta_v^2u=0$ for every $v\in S$.
+
+On the linear span of all translates of $u$ we have commuting
+operators $\Delta_v$ with $\Delta_v^2=0$ for $v\in S$. The
+ideal they generate in their unital algebra is nilpotent, since
+a product of more than $|S|$ generators repeats one. All translations
+belong to one plus this ideal by generation. Thus
+$D(x)=\log T_x$ is a finite polynomial in $T_x-I$, additive in
+$x$, and equals $\Delta_x$ on $S$. Extend $D$ real-linearly from
+a lattice basis. The quadratic form $D(x)^2$ with values in the
+operator algebra vanishes on $S$, so is zero by \Lem{directions}.
+By polarization and commutativity all products $D(x)D(y)$
+vanish. Therefore $T_x=I+D(x)$, making $u$ affine. Its linear
+part has zero symmetric part by \eqref{inf} and the same spanning
+property.
+\end{proof}
+
+\begin{lemma}\label{finite}
+For any finite $K\subset\Lam$ there is a finite $K'\supset K$
+and $C<\infty$ such that every $u:K'\to\R^d$ satisfies
+\[
+ \min_{b_0,A\trans=-A}\ \max_{x\in K}
+   |u(x)-b_0-Ax|
+ \ \le C\sum_{\substack{x,y\in K'\\|x-y|=a}}
+           |(x-y)\cdot(u(x)-u(y))|.
+\]
+\end{lemma}
+\begin{proof}
+Each linear equation on the core $K$ vanishing on rigid motions
+belongs to the algebraic span of the edge equations \eqref{inf}.
+Otherwise a linear functional on the space of finitely supported
+arrays of coefficients would vanish on that span and take
+value one at the indicated equation. Its values on the coordinate
+vectors give a map on the whole lattice contradicting \Lem{rigid}.
+Take a finite basis of the core equations and the finitely many
+vertices used in the corresponding expressions. The bound follows
+by equivalence of norms on the finite-dimensional quotient.
+\end{proof}
+
+\section{Propagation of local mismatch}
+
+Use a continuous radial cutoff $\kappa_s$ equal to one on $B_s$,
+zero outside $B_{s+1}$, between zero and one. For a score $h$ put
+\[
+  \Nn_s h(P)=\sum_{y\in P}\kappa_s(y)\, h(P-y),\qquad
+  \Nn_s 1\le N_s=C_d(1+s)^d .
+\]
+For every fixed $s$ this preserves continuity and finite
+dependence. With $h\ge0$, redistribution gives the elementary rule
+\begin{equation}\label{sumrule}
+ \Nn_s h\ \le\ N_s h+\trn g_h,\qquad
+             g_h(P,y)=\kappa_s(y)h(P-y).
+\end{equation}
+Indeed $\trn g_h=\Nn_s h-h\,\Nn_s 1$.
+
+\begin{lemma}\label{patch}
+For all sufficiently large fixed $r_0$ there is a constant $C$
+with
+\begin{equation}\label{prop}
+ \dmis_R \le C(1+R)\Nn_{R+C}\dmis_{r_0}\qquad(R\ge1)
+\end{equation}
+on $\Omega$.
+\end{lemma}
+\begin{proof}
+The covering radius of $\Lam$ is at most $a$, for otherwise
+a point at distance greater than $a$ and its lattice translates
+would increase density. Fix a lattice basis $v_j$ and write
+$M=\max|v_j|$. Take $r_0>M+5a+5$. At each $x\in P$ choose a
+comparison $x+U_x\Lam$ attaining the minimum in \eqref{mis}
+at scale $r_0$, and put $e_x=\dmis_{r_0}(P-x)$.
+
+Suppose $|x-y|\le 2a+1$ and $e_x,e_y$ are sufficiently small.
+There is $\ell\in\Lam$ with
+$|y-x-U_x\ell|\le e_x$. Each $y+U_yv_j$ has a packing point
+within $e_y$, and that point is within $e_x$ of $x+U_x\ell_j$
+for some $\ell_j\in\Lam$. Thus
+\[
+        |U_yv_j-U_x(\ell_j-\ell)|\le 2e_x+e_y .
+\]
+All Gram entries of the lattice vectors are integral, so for
+small enough errors the two lists have exactly the same Gram
+matrix. Hence the differences $\ell_j-\ell$ form a lattice basis
+by covolume. We may change $U_y$ by a lattice automorphism so that
+$\|U_y-U_x\|\le C(e_x+e_y)$.
+
+For $|z|\le R$ take a nearest packing point $x$ and join zero
+to $x$ by a chain of packing points with successive distances at
+most $2a+1$. Sample the segment at intervals at most one, take
+nearest points and erase loops. The chain stays in $B_{R+2a}$
+and has at most $C(1+R)$ terms. Let $s$ be the sum of $e_y$
+over packing points in $B_{R+2a+1}$. We may assume $(1+R)s$
+is sufficiently small since otherwise the bound follows by
+enlarging $C$.
+
+Align along the chain, keeping $U_0$ fixed. The final map $U_x$
+differs from $U_0$ by at most $Cs$. Summing the bounded lattice
+steps $\ell$ on this chain gives $l\in\Lam$ with
+$|x-U_0l|\le C(1+R)s$. Hence the distances from $z$ to the packing
+and to $U_0\Lam$ differ by at most $C(1+R)s$ in one direction.
+For the reverse, a nearest $U_0l'$ to $z$ satisfies
+$|l'-l|\le 2a+1$ for small enough $(1+R)s$. The point
+$x+U_x(l'-l)$ has a packing point within $e_x$, giving the other
+direction. This argument uses the same $U_0$ throughout the window.
+\end{proof}

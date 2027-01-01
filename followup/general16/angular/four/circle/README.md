@@ -4,6 +4,8 @@
 
 The second level of [de Laat, Leijenhorst and de Muinck Keizer, program (1.1)](https://arxiv.org/pdf/2404.18794#page=3) gives an upper bound **at least 5000** for the kissing number in dimension sixteen, even with no degree cutoff. This is a lower bound on the method. It neither constructs a code of that size nor bounds the kissing number from above. The proof is a research draft for review.
 
+**[A second law](across/README.md)** passes all three rows at 5000 simultaneously, excludes two impossible patterns, and gives a smooth version. A separate binary test detects both laws. The counts in the table below refer to the first law.
+
 | Tests applied to the same local probabilities | Formal directions surviving |
 |---|---:|
 | Full second level, arbitrary labelled pair squares, up to two marks, positive measures through five directions | 5000 |

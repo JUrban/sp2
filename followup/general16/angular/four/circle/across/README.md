@@ -1,4 +1,25 @@
-# Two obstructions that use neighboring centers
+# A second four-point law and a test it fails
+
+[Continuous four-point laws and a binary separation](beyond.pdf) · [Source](beyond.tex) · [Table](fitted.json) · [All degrees](verification.log) · [Five slots](extension.log) · [Walsh test](rowcheck.log)
+
+**Five thousand formal directions still pass.** Starting from [the first obstruction](../infinite.pdf), exclude both impossible patterns below and require the projected cap bounds conditional on three directions for every axis in their span. A new law passes all the earlier tests and these additions. It can also be modified to have smooth joint densities, strict separation and no opposite pairs. Each of the 799 patterns in the discrete law occurs somewhere in a genuine packing satisfying the contact assumptions below.
+
+**How to detect the global inconsistency.** Despite those local realizations, the four-slot probabilities violate a Walsh and row-coincidence inequality for real codes. The contradiction survives thinning to 1636 lines for this table or 1661 for the original one, and has a version that tolerates small perturbations. [Partial checks after reoptimization](partial.log) show why this is still a separation of specific laws. A proof of sharpness for a stronger relaxation would require more.
+
+### Replay
+
+Use the [same environment](../README.md) as the first check. From this directory run
+
+~~~sh
+bash verify.sh 8
+python3 -ISB ../extend/audit.py fitted.json extension.json.xz
+python3 -ISB rowcheck.py ../both2500.json fitted.json
+python3 -ISB partial.py
+~~~
+
+The all-degree command uses up to eight workers in the example and takes the longest. The other three commands use Python's standard library. The paper explains which assertions use which computation. No numerical optimization is needed for verification.
+
+## Two obstructions that use neighboring centers
 
 [Integer check](realize.py) · [Output](realize.log) · [Reflection search](closure.py) · [Four-point law](../both2500.json) · [Four-point proof](../infinite.pdf)
 

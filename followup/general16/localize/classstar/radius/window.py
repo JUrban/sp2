@@ -39,9 +39,6 @@ def solve(t=1, mode=1, out=None):
         W.append(rows() @ y <= 0)
     if mode >= 2:
         W += capvar(y, dens, 2)
-    if mode >= 3:
-        # Products of nonnegative moment slack
-        W += slackvar(y)
     W.append(mass @ dens == 1)
     cost = mult * mass[i] * mass[b]
     prob = cp.Problem(cp.Maximize(cost @ y / 4320.0), W)

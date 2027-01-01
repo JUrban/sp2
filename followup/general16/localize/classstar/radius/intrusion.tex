@@ -1,0 +1,452 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A contact deficit at every blocked grid position},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT DEFICITS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\lens}{\mathcal D}
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+A contact deficit at every blocked grid position\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+Three short shells on the reciprocal Barnes--Wall grid\par}
+\medskip
+
+Let $B$ be the sixteen-dimensional Barnes--Wall lattice of minimum
+length two and let $G=B^*$. At a probe $u\in G$, count the points
+of a separated set $X\subset G$ at squared distance $j$ by $m_j$.
+Separation means all mutual distances are at least two. The probe
+may or may not be a member of $X$.
+
+\begin{theorem}\label{main}
+At every probe,
+\begin{equation}\label{claim}
+           m_4+15m_2+\frac{3}{140}m_3\le4320 .
+\end{equation}
+In particular, at a vacant probe with $4320$ contacts one can
+insert a unit ball. The coefficient $15$ cannot be increased.
+Using also the signed word bound of \cite{axis} one may replace
+$3/140$ by $1/40$.
+\end{theorem}
+
+Thus every vacant position of a packing maximal under grid
+insertions has at most $4319$ contacts. The earlier theorem
+\cite{contact} gives the ceiling $4320$ on $m_4$ alone. The new
+issue is a mark at squared distance three. A configuration with
+the ceiling count would need $1080$ incidences in a set of common
+contacts. An integer sum of squares allows at most $1074$.
+
+\paragraph{The density target.}
+The sizes of shells two, three and four in $G$ are $4320,61440$
+and $522720$. Averaging a pointwise inequality
+$m_4+15m_2+a m_3\le4320$ gives, for the upper number density $\rho$,
+\[
+           16\rho\le
+           \frac{256\cdot4320}{522720+15\cdot4320+61440a}.
+\]
+Indeed $\cov G=1/16$, and enlarging the averaging ball by two
+absorbs boundary effects. The sharp target would follow at
+$a=135/16$. This is a substantial distance from \eqref{claim}.
+For comparison, removing a point of $B$ leaves
+$4320$ contacts at that point and it can be reinserted.
+We do not know the largest contact count at a blocked probe.
+
+\paragraph{Checks.}
+The two exact verifiers, \code{check.py} and \code{audit.cpp},
+use the same input \code{cert.txt}. Neither requires an
+optimization package. The first uses transport along generating
+permutations. The second colors all $980\,942\,400$ ordered
+pairs in the common contact set.
+\newpage
+\section{Incidences at an original contact}
+
+Translate $u$ to zero. Index coordinates by $V=\F_2^4$. We use
+the following model, with $A$ the binary affine functions on $V$
+and $D_{16}$ the integer vectors of even sum,
+\[
+ G=D_{16}+\tfrac12 A,\qquad
+ B=H+\Z\tfrac12{\bf1},\qquad
+ H=\{z\in D_{16}:\sum_{i\in V}z_i i=0\text{ in }V\}.
+\]
+The duality follows by testing first on $D_{16}$ and then on
+the half words. The index of $D_{16}$ in $G$ is $32$ and
+$\cov B=16$. Squared norms in $G$ are integers. The minimum
+positive squared norms in $G,B$ are two and four respectively.
+
+Label $z+c/2\in G$ by $(f,b)$ where $f$ is the linear part of
+$c$ and $b=\sum z_i i$. This is additive since the sum of indices
+in the intersection of two affine supports is zero. Its kernel is
+$B$, and norm parity is $f(b)$. Write
+\[
+ P=\{p\in B:|p|^2=4\},\quad
+ X_j=\{x\in X:|x|^2=j\},\quad M=P\setminus X .
+\]
+There are $4320$ positions in $P$, from $32$ signed doubled axes,
+$16\cdot140$ signed affine planes and $2048$ half-sign choices.
+
+Call vectors of squared norm two roots. The $4320$ roots consist
+of $480$ signed pairs of unit entries and $30\cdot128$ half words
+of even sign parity on affine hyperplanes. Each of the $135$
+nonzero even labels has at most $32$ roots, since distinct lines
+in one label are orthogonal by the minimum of $B$. Equality holds
+in all labels by counting. This gives sharpness of the coefficient
+$15$ in the theorem. A whole such coset has $32$ roots, and
+$3840$ points at squared norm four, as also follows below.
+
+For $d\in X_4\setminus P$ put $d\sim p$ when $p\in P$ and
+$d\cdot p=3$. This forces $p\in M$. The root lines in the label
+of $d$ form an orthogonal basis. On choosing one root per line,
+the products with $d$ are integral, have absolute value at most
+one by the minimum of $B$, and their squares sum to eight. Thus
+$d$ is incident to eight $p$, by subtracting roots of product one.
+Conversely adding a root $v$ to $p\in P$ gives an incidence exactly
+when $p\cdot v=-1$. In each root frame these products with $p$
+have sum of squares eight over the lines, and absolute values
+$0,1,2$. Each signed root $v$ pairs to $-1$ with $960$ positions
+of $P$ as verified on the next page. Hence a whole nonzero even
+coset supplies $32\cdot960/8=3840$ positions.
+
+For $p\in M$ let $k$ count the selected $d\sim p$, and put
+$e=\sum_{d\sim p}(d-3p/4)$. The roots $d-p$ have pairwise
+nonpositive products. Projection onto $p^\perp$ gives
+\begin{equation}\label{err}
+ |e|^2\le2k-k^2/4,\qquad
+ k\le8,\qquad \sum_{p\in M}(8-k)=8(4320-m_4).
+\end{equation}
+\newpage
+\section{Marks on the two shorter shells}
+
+A mark $z\in X_2\cup X_3$ blocks all $p\in P_z$ where
+$P_z=\{p\in P:p\cdot z=2\}$. In particular $P_z\subseteq M$.
+
+For a root $x$, $P_x$ has size $30$. Indeed $p-x$ runs through
+the thirty roots in the same frame perpendicular to $x$.
+Also $\sum_{p\in P}pp\trans=1080I$. Coordinate translations
+and sign changes on affine planes preserve $P$, and such planes
+separate any two indices. These facts give the matrix identity
+from its trace. Hence $\sum(p\cdot x)^2=2160$. The products
+are integral and of absolute value at most two. After the sixty
+products of absolute value two, there are $960$ of each sign at
+absolute value one, as used in Section~1.
+
+Each $y$ of squared norm three in $G$ is a signed unit vector
+plus a half word of odd negative parity on a hyperplane avoiding
+that unit position. There are $30\cdot16\cdot128=61440$ choices.
+They are equivalent under isometries of $G$. Affine index
+permutations suffice for the support and unit position. Sign changes
+on any even set of index sum zero preserve $G$, since each affine
+support intersects it evenly. For the required even set of changes
+on the half word, add two positions outside the support if needed
+to cancel its index sum. Their difference can realize any nonzero
+index sum in the direction space of the hyperplane. Change signs
+also on a plane outside the support through the unit position if
+its sign still needs adjusting.
+
+\begin{lemma}[Common contacts]\label{cc}
+For such $y$, $|P_y|=135$. Let
+\[
+ \lens_y=\{d\in G:|d|^2=|d-y|^2=4\},\qquad
+ w(d)=\#\{p\in P_y:d\cdot p=3\}.
+\]
+Then every separated subset of $\lens_y$ has total weight at
+most $1074$.
+\end{lemma}
+
+The proof by integer sums of squares is in Sections~4--5. Observe
+that $d\cdot y=3/2$ excludes $d\in B$ by duality. Fix a selected
+$y\in X_3$. At each $p\in P_y$ write $\ell_{py}$ for the number
+of selected $d\sim p$ with $d\in\lens_y$. Then
+\begin{equation}\label{six}
+ \sum_{p\in P_y}(8-\ell_{py})\ \ge\ 8\cdot135-1074=6.
+\end{equation}
+When $k=8$, \eqref{err} gives $\sum_{d\sim p}d=6p$.
+All the products $d\cdot y$ are at most $3/2$ by separation and
+their sum is $12$, so $\ell_{py}=8$. This already forbids any
+such mark when $m_4=4320$.
+\newpage
+\section{Simultaneous losses}
+
+Fix $p\in M$. Write $m,n$ for the numbers of incident marks at
+two and three respectively, with incidence $p\in P_z$. Let
+\[
+  L_p=\sum_{y\in X_3:\,p\in P_y}(8-\ell_{py}).
+\]
+We prove $L_p\le 35(8-k-4m)$, with $35$ replaceable by $30$
+using the extra input in the theorem.
+
+For each incident root put $a=x-p/2$, and for each incident
+outer mark put $r=y-p/2$. These vectors lie in $p^\perp$,
+with squared lengths one and two. Distinct unit vectors have
+product at most $-1$, so $m\le2$. Distinct $r$ have product
+at most zero. Put $s=\sum r$, so $|s|^2\le2n$.
+Separation gives the additional inequalities
+\[
+     a\cdot r\le-\tfrac12,\qquad
+     e\cdot a\le-k/2,\qquad e\cdot r\le0 .
+\]
+Indeed $(d-3p/4)\cdot a=d\cdot x-3/2\le-1/2$ and
+$(d-3p/4)\cdot r=d\cdot y-3/2\le0$.
+If $m=2$, the two opposite unit vectors force $k=n=0$.
+
+\paragraph{One incident root.} Now $m=1$. The bounds on $e$
+imply $k\le4$. We have $a\cdot s\le-n/2$, so $n\le8$.
+For $k>0$, project off $a$ and use $e\cdot s\le0$ to obtain
+\[
+  kn/4\le (e\cdot a)(s\cdot a)
+     \le\sqrt{\tfrac12 k(4-k)(2n-n^2/4)} .
+\]
+For $n>0$ this gives $n(8-k)\le16(4-k)$, so for $k=1,2,3,4$
+one has $n\le6,5,3,0$ respectively. In all cases
+$L_p\le 8n\le30(4-k)$.
+
+\paragraph{No incident root.} If $k=8$ we already have
+$L_p=0$. Otherwise put $b=8-k>0$. Each noncommon contact
+has $d\cdot y\le1$ by half-integrality. Thus
+\begin{equation}\label{over}
+     L_p\le bn-2e\cdot s
+       \le b\big(n+\sqrt{k/b}\,|s|\big).
+\end{equation}
+For $n\le16$, this gives $L_p/b\le16+\sqrt{224}<31$.
+If $b=1$ round down by integrality. If $b\ge2$ then $k/b\le3$
+and $16+\sqrt{96}<30$.
+\paragraph{Two ways to finish.}
+For a proof independent of \cite{axis}, let $R$ be the Gram matrix
+of the $r$ in $p^\perp$. For each off-diagonal entry $u\in[-2,0]$
+we have $u\le-u^2/2$. Consequently
+\[
+ |s|^2\le4n-\tfrac12\tr(R^2)\le4n-2n^2/15
+\]
+by rank at most fifteen. On completing the square or maximizing
+a linear functional on an ellipse, \eqref{over} gives
+\[
+   L_p/b\le15+\sqrt{225+30k/b}.
+\]
+This is less than $36$ for $b=1$ and less than $33$ for
+$b\ge2$. Therefore $L_p\le35b$.
+
+\newpage
+\paragraph{The stronger coefficient.}
+Alternatively, the signed axis theorem gives $n\le16$ here.
+The positions $p$ are equivalent to $2e_0$
+under the grid group. The optional orbit check in \code{check.py}
+starts at $2e_0$ and closes under five orthogonal maps permuting
+$P$, reaching all $4320$ positions. This suffices since $P$
+generates $B$, hence its symmetries preserve $G$. Indeed an
+even binary word of index sum zero can be reduced by adding a
+plane through any three of its ones, decreasing the weight.
+The doubled axes and one all-half vector then suffice. In these coordinates
+each $y$ has unit entry at zero, leaving precisely an odd
+half word $r$ on one of the fifteen hyperplanes avoiding zero.
+The needed statement is the first assertion of the signed
+word bound in \cite{axis}, on these words with pairwise
+nonpositive products. Thus the previous page gives $L_p\le30b$.
+
+\paragraph{Summation.} With $K=35$ or $30$, sum over $M$,
+using \eqref{six}, \eqref{err} and the thirty incidences per root,
+\[
+   6m_3\le\sum L_p\le K\big(8(4320-m_4)-120m_2\big).
+\]
+This proves Theorem~\ref{main} subject to Lemma~\ref{cc}.
+The statement about insertion follows because every positive
+squared norm in the grid below four is two or three.
+
+\paragraph{Why use more than one position?}
+At a single missing $p$ the stronger bound
+$2k+8m+n\le16$ would have given the sharp density target by
+summation. It fails even at $m=0$. Take $p=2e_0$, fix a linear
+hyperplane, and put eight $d$ with entry $3/2$ at zero and half
+signs on the seven remaining positions of that hyperplane.
+Use the rows of an order-eight Sylvester matrix with the
+constant column removed and one other column negated. Take
+sixteen $y$ with unit entry at zero and opposite pairs of
+orthogonal odd half words on the complementary hyperplane.
+Every cross product is $3/2$. This gives $k=8$ and $n=16$.
+\newpage
+\section{Proof of the common contact lemma}
+
+Use doubled integer coordinates in this section and the next.
+By Section~2 take
+\[
+ 2y=(-1,-2,-1,0,-1,0,-1,0,-1,0,-1,0,-1,0,1,0).
+\]
+Enumerate all words of square sum sixteen, odd entries
+indicated by an affine binary function, and coordinate sum
+divisible by four. These are precisely the doubled grid vectors of
+squared norm four. Of the $522720$ words, $4320$ are in doubled
+$B$. Within that list, the $135$ having product eight against
+$2y$ give the blocked positions. In the full list keep instead
+the words of product six against $2y$. This gives the common
+contacts $D=2\lens_y$. Their weights $w_i$ count products equal
+to twelve against the blocked positions. The counts at weights
+one and two are $8640$ and $22680$.
+
+\begin{lemma}\label{gram}
+Let $s=30\,000\,000$. There is an integer row $Q_i$ indexed by
+$D$ for each $i\in D$, satisfying
+\[
+  |Q_i|^2+s^2w_i^2<1075s^2w_i,\qquad
+  Q_i\cdot Q_j+s^2 w_iw_j\le0
+   \quad (i\ne j,\ i\cdot j\le8).
+\]
+\end{lemma}
+
+For a nonempty separated subset $S$ in doubled coordinates,
+put $W=\sum_{i\in S}w_i$. The lemma gives
+\[
+       0\le \Big|\sum_{i\in S}Q_i\Big|^2
+               <s^2 W(1075-W) .
+\]
+This yields $W\le1074$ by integrality, proving Lemma~\ref{cc}.
+
+\paragraph{Certificate for Lemma~\ref{gram}.}
+Read the file \code{cert.txt} as integers. First read five
+matrices of order sixteen (preceded by the count five), each
+four times an orthogonal matrix. Acting on row vectors on
+the right after division by four, they give weight-preserving
+permutations of $D$. Next for each of the two weights read
+a base word with its count $446$ or $1044$. Read that many
+lines of a second word and a coefficient. Each line assigns
+the coefficient to $Q_i(j)$ for the base $i$ and word $j$.
+Extend to ordered pairs by simultaneous permutation of both
+indices.
+
+\newpage
+\section{Exact verification}
+
+The direct verifier \code{audit.cpp} enumerates $D$ by coordinate
+shapes, checks the permutations and fills a table with one color
+for each representative pair. A queue takes simultaneous images
+under the five generators until each color is closed. No two
+colors meet. The orbit sizes sum to
+\[
+ 270\,604\,800+710\,337\,600=980\,942\,400=|D|^2 .
+\]
+Thus every entry is defined exactly once up to these symmetries.
+Since a simultaneous permutation also permutes the columns of $Q$,
+it suffices to check scalar products of rows for the representatives.
+The program uses signed 128-bit products and sums. There are only
+$31320$ terms of magnitude less than $4\cdot10^{18}$ per product.
+
+\paragraph{Second computation.}
+The verifier \code{check.py} enumerates grid words by recursion
+on remaining square sum. For each $i$ it chooses, by a breadth-first
+tree, a product $T_i$ taking the base word of its weight to $i$.
+For every generator $g$ and image $j=ig$, the loop $T_i gT_j^{-1}$
+fixes that base. There are $168$ and $64$ distinct loops, respectively.
+The program fills each base row by the orbits of its loops,
+checking all entries are covered and constant on every loop edge.
+The rule $Q_i(k)=Q_{\rm base}(kT_i^{-1})$ now gives simultaneous
+invariance. For instance $kgT_j^{-1}$ is the image of
+$kT_i^{-1}$ by the corresponding loop. The two base row squared
+norms computed as Python integers bound the absolute sums of
+products by Cauchy--Schwarz, justifying the 64-bit scalar products.
+
+\paragraph{Outcome.}
+The two diagonal ratios $(|Q_i|^2+s^2w_i^2)/(s^2w_i)$ are
+\[
+  \frac{967430524551723870}{900000000000000},\qquad
+  \frac{1934860970055919950}{1800000000000000}.
+\]
+Over the $1407$ allowed off-diagonal representatives the largest
+$Q_i\cdot Q_j+s^2w_iw_j$ is $-34\,233\,357\,592$. Both programs
+give the same maximum, proving Lemma~\ref{gram}. The numerical
+semidefinite search that suggested $Q$ is unnecessary for verification.
+
+\begin{thebibliography}{2}
+\bibitem{axis} \emph{Sixteen points at a signed axis}, earlier
+draft in \code{sparsegrid/halves/axis}, first theorem.
+\bibitem{contact} \emph{Contact stars on the reciprocal Barnes--Wall grid},
+earlier draft in \code{sparsegrid/kiss}, Sections 1--2.
+\end{thebibliography}
+\end{document}

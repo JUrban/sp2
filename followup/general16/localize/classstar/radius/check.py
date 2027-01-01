@@ -4,7 +4,6 @@ All coordinates are doubled. Orthogonal matrices are multiplied by four.
 """
 
 import numpy as np
-from itertools import product, combinations
 from pathlib import Path
 from collections import Counter
 
@@ -41,6 +40,35 @@ def label(Z):
     return 16 * slope + syndrome
 
 
+def original_orbit(P):
+    # For the optional improved factor, send p to a signed axis.
+    I = np.eye(16, dtype=np.int16)
+    F = np.array([[(-1) ** ((i & j).bit_count()) for i in range(4)] for j in range(4)], np.int16)
+    G = [
+        2 * I[np.arange(16) ^ 1],
+        2 * I[[(2 * j + j // 8) % 16 for j in range(16)]],
+        2 * I[[j ^ ((j & 1) << 1) for j in range(16)]],
+        2 * I * (1 - 2 * (np.arange(16) % 4 == 3)),
+        np.kron(I[:4, :4], F),
+    ]
+    where = {tuple(v): i for i, v in enumerate(P)}
+    actions = []
+    for h in G:
+        assert np.array_equal(h @ h.T, 4 * I)
+        Q = P @ h
+        assert (Q % 2 == 0).all()
+        actions.append([where[tuple(v)] for v in Q // 2])
+    q = [where[tuple(4 * I[0])]]
+    S = set(q)
+    for i in q:
+        for a in actions:
+            if a[i] not in S:
+                S.add(a[i])
+                q.append(a[i])
+    assert len(S) == 4320
+    print("Signed-axis orbit", len(S))
+
+
 def setup():
     D = np.array(list(grid4()), dtype=np.int16)
     assert D.shape == (522720, 16)
@@ -49,6 +77,7 @@ def setup():
     T = label(D)
     P = D[T == 0]
     assert len(P) == 4320
+    original_orbit(P)
     O = P[P @ y == 8]
     assert len(O) == 135
     L = D[D @ y == 6]

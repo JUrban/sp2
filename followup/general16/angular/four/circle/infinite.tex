@@ -1,0 +1,427 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={An all-degree four-point obstruction in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FOUR-POINT OBSTRUCTION}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\D}{\mathsf D}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\lab}{\mathcal T}
+\newcommand{\av}{\mathop{\mathrm{avg}}}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\imag}{\mathrm i}
+\begin{document}
+\thispagestyle{fancy}
+\vspace*{1mm}
+{\noindent\large\sffamily\color{leaf}SPHERICAL CODES\quad / \quad RESEARCH DRAFT\par}
+\vspace{3mm}
+{\noindent\LARGE\sffamily\bfseries\color{ink}
+An all-degree four-point obstruction\\[3pt]
+in dimension sixteen\par}
+\vspace{4mm}
+\begin{abstract}
+We construct positive local measures for $5000$ formal kissing
+directions in $\R^{16}$. They satisfy the entire second level of the
+independent-set moment hierarchy and the conditional second-moment
+tests with up to two marked points. This separates these methods from
+the $4320$ contacts of the Barnes--Wall lattice. The measures come
+from $2500$ formal lines with just four absolute inner products.
+The main issue is positivity for squares of sums over arbitrary
+pairs. At a shared endpoint we control the angle between two spaces
+of low transverse degree by finite differences. At disjoint endpoints
+we compare the law of a random frame block in dimension sixteen
+with that in dimension four. An integer calculation with a
+trigonometric recurrence handles the remaining degrees.
+\end{abstract}
+
+\section{What the certificate excludes}
+For each $r\ge0$, let $\II_r$ consist of the subsets of $S^{15}$ of
+size at most $r$ in which distinct vectors have inner product at most
+$1/2$. These are compact spaces, with the empty set isolated.
+For a continuous real positive semidefinite kernel $K$ on $\II_2$ put
+\[
+  A_2 K(Q)=\sum_{\substack{J,L\in\II_2\\J\cup L=Q}}K(J,L).
+\]
+The second level of the hierarchy seeks to minimize $K(\varnothing,\varnothing)$
+under the constraints
+\begin{equation}\label{eq:dual}
+ A_2 K(Q)\le -\ones_{\{|Q|=1\}}
+ \qquad(\varnothing\ne Q\in\II_4).
+\end{equation}
+See program (1.1) of \href{https://arxiv.org/pdf/2404.18794\#page=3}%
+{de Laat, Leijenhorst and de Muinck Keizer}, who use this level
+in their four-dimensional kissing proof. Summing over all subsets of
+a code of size $M$ gives $0\le \sum_{J,L}K(J,L)\le
+K(\varnothing,\varnothing)-M$.
+
+\begin{theorem}\label{th:main}
+In dimension sixteen every $K$ satisfying these conditions has
+$K(\varnothing,\varnothing)\ge5000$. The same lower bound holds
+if the moment problem is strengthened by fixed-size consistency at
+$5000$, antipodal symmetry and the conditional tests of \Sec{sec:marked}.
+\end{theorem}
+
+Compared with $4320$, the obstruction is a factor of $125/108$.
+It supplies neither an actual code of $5000$ vectors nor a bound on
+the density of ball packings. It leaves open how much the second
+level improves the best upper bound. In particular a finite-degree
+failure to reach $4320$ would have been considerably less informative.
+\newpage
+\section{A positive law for up to four lines}\label{sec:law}
+
+Use $N=2500$ slots. Each slot $a$ stands for a unit vector $x_a$
+and contributes two directions $x_a,-x_a$. We specify joint laws
+only for at most four distinct slots. Expectation $\EE$ is used
+termwise on sums in which each term depends on at most four slots.
+Identifying repeated indices before evaluation is understood.
+
+The file \code{both2500.json} is part of the proof.
+For a row $(a,b,c,d,e,f,w)$ form the Gram matrix
+\begin{equation}\label{eq:gram}
+  \frac1B\begin{pmatrix}
+  B&a&b&d\\a&B&c&e\\b&c&B&f\\d&e&f&B
+  \end{pmatrix},\qquad B=8.
+\end{equation}
+Assign weight $w$ to each of the $24\cdot8$ images under permutations
+of the slots and independent sign changes modulo global sign.
+Count repetitions. Normalize the resulting weights to sum to one.
+The following data are checked in \code{linecheck.py}.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Rows with positive integer weight & $801$\\
+Distinct labelled Gram matrices & $108\,377$\\
+Total weight $W$ & $192\,000\,000\,000\,000\,054\,720$\\
+Absolute off-diagonal entries $\lab$ & $0,1/8,1/4,1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every Gram matrix is positive definite. Indeed, putting $R=B^2-a^2$,
+the Schur complement of the first two indices in the integer matrix,
+multiplied by $R$, has entries
+\[
+ \begin{split}
+ s&=BR-B(b^2+c^2)+2abc,\\
+ t&=BR-B(d^2+e^2)+2ade,\\
+ u&=Rf-B(bd+ce)+a(be+cd).
+ \end{split}
+\]
+The tests are $s>0$ and $st>u^2$. Realize the Gram matrix and apply
+an independent uniform orthogonal transformation. Take marginals for
+fewer slots. Invariance makes these prescriptions consistent.
+
+In particular, assigning each of the $2N$ formal indices its signed
+position gives a positive measure on each $\II_r\setminus\II_{r-1}$
+by summing over unordered $r$-subsets, $1\le r\le4$. The empty set
+has mass one. Each measure has the correct total mass
+$\binom{2N}{r}$. Summing over extensions of an $r$-subset by one
+direction gives $2N-r$ times its measure for $r<4$. Opposite
+directions within a slot are deterministic. No distinct slots
+coincide up to sign.
+
+\subsection{The square to be checked}
+Let $g$ be any continuous function on $\II_2$. In the formal sum
+of $g(J)$ over subsets of size at most two, distribute the constant
+equally over unordered pairs of slots. Distribute each single-slot
+term, including the pair of opposites, over its $N-1$ incident pairs.
+Add the four cross-slot values of $g$ for each pair. The resulting
+sum is
+\[
+       \sum_{a<b} F(x_a,x_b),
+\]
+with $F$ symmetric and unchanged by reversing either sign.
+Conversely all continuous such $F$ on the support can be tested.
+Expanding the square and dividing by $\binom N2$ gives the form
+\begin{equation}\label{eq:form}
+ \mathcal Q(F)=\EE F_{01}^2+2(N-2)\EE F_{01}F_{02}
+              +c_N\EE F_{01}F_{23},\qquad
+ c_N=(N-2)(N-3)/2.
+\end{equation}
+Write $I,A,B'$ for the three forms before scalar multipliers, with
+$I$ defining the norm. Polarization gives their bilinear versions.
+All the associated forms are continuous in that norm by Cauchy--Schwarz
+for the individual probability measures. We use complex test functions
+when helpful, conjugating the first factor.
+
+Once $\mathcal Q\ge0$, the expectation of the sum of $A_2 K$ is
+nonnegative. Indeed every continuous positive kernel on the compact
+space $\II_2$ is a uniform limit of sums of squares in kernel form.
+Project its Hilbert space feature map onto the spans of finite nets
+in the compact feature image. The expectations involve finite measures
+so the limit passes through. Now \eqref{eq:dual} gives
+$K(\varnothing,\varnothing)\ge 2N$. This proves the claimed implication
+without a duality or attainment assumption.
+
+\section{Marked points and transverse degrees}\label{sec:marked}
+
+Condition on $b=0,1,2$ distinct oriented slots, called marks.
+Given their positions, consider the conditional expectation of
+\[
+        \left|\gamma+\sum_{a\ \text{unmarked}} f(x_a)\right|^2
+\]
+for an arbitrary continuous function and constant. They may depend on
+the marks. Absorb the constant into $f$ using $N-b$ terms. For
+the doubled code one groups the two values at each unmarked slot.
+An opposite of an already marked vector gives a constant term.
+Marking a pair of opposites uses just one slot. Thus these tests
+also suffice on the doubled code.
+
+Label a probe slot by the signed inner products $i$ with the marks.
+Conditional on its label its normalized perpendicular projection is
+uniform on the unit sphere in dimension $n=16-b$. Let $d_i$ be the
+label probabilities and let $w_{ij}(v)$ be the law of the two labels
+and projected inner product $v$ for two distinct probe slots.
+A common positive normalization of $d,w$ may be dropped.
+In spherical harmonic degree $h$ the conditional test is
+\begin{equation}\label{eq:marks}
+    \diag(d_i)+(N-b-1)\left[\sum_v w_{ij}(v) P_h^n(v)\right]_{ij}\succeq 0,
+\end{equation}
+where $P_h^n$ is the normalized zonal polynomial, $P_h^n(1)=1$.
+Indeed averaging a degree $h$ harmonic over the points at product
+$v$ with a pole gives its value at the pole times $P_h^n(v)$.
+This follows by averaging over the pole stabilizer, whose invariant
+homogeneous harmonic is unique up to scale by the Laplace equation.
+Orthogonality and polynomial density then give the test in every degree.
+
+Here and below $(u)_k$ denotes a rising factorial and $\fall uk$
+a falling one. The projected products are of the form
+$v=u/\sqrt{r_i r_j}$ with integer $u,r_i,r_j$ from ordinary
+orthogonal projection. For one mark take the Gram numerators of
+the labels to be $a,b$ and that of the probe product to be $c$.
+Then $r_i=B^2-a^2$, $r_j=B^2-b^2$, $u=Bc-ab$.
+For two marks use $s,t,u$ from \Sec{sec:law}. With no marks use
+$r_i=B$ and the original numerator.
+
+For $h<36$ the integer recurrence starting at $Y_{-1}=0,Y_0=1$ is
+\begin{align*}
+ Y_h&=(n-2)_h (r_i r_j)^{h/2}P_h^n(v),\\
+ Y_{h+1}&=(2h+n-2)uY_h-h(h+n-3)r_i r_j Y_{h-1}.
+\end{align*}
+For every $h\ge 2D$ take the absolute bound
+\begin{equation}\label{eq:integral}
+ |P_h^n(v)|\le \EE\left(v^2+(1-v^2)Z^2\right)^D,\qquad
+ \EE Z^{2j}=\frac{(1/2)_j}{((n-1)/2)_j}.
+\end{equation}
+Here $Z$ is a coordinate of a uniform unit vector in $\R^{n-1}$.
+Indeed $P_h^n(v)=\EE(v+\imag\sqrt{1-v^2}Z)^h$ by averaging the
+harmonic $(x_1+\imag x_2)^h$ around the pole, and the base has
+modulus at most one. This formula also gives the recurrence by
+expansion. Subtract the entrywise absolute majorant from the
+diagonal and test the resulting matrix. This suffices by taking
+coordinatewise absolute values in any quadratic form.
+
+The integer tests in \code{testmarks.py} and \code{integral.py}
+give \eqref{eq:marks} for all three choices of $b$, using $D=18$.
+We need the following stronger statement for a single mark.
+Write $A_h$ for the matrix of the second term of \eqref{eq:marks}
+without $N-2$. In \code{overlap.py} the same check, with $D=52$,
+gives
+\begin{equation}\label{eq:fourcosts}
+ (N-2)A_h\succeq -b_h\diag(d_i),\qquad
+ 1000b_h=
+ \begin{cases}
+ 930&0\le h\le6,\\
+ 330&7\le h\le12,\\
+ 47&13\le h\le18,\\
+ 12&h\ge19 .
+ \end{cases}
+\end{equation}
+It is valid without sign restrictions on the probe functions.
+For functions on lines, the two nonzero signed labels with equal
+magnitude can be combined by reversing the probe if necessary.
+This change of transverse coordinates preserves each degree.
+
+\section{Orthogonal types on pairs of lines}\label{sec:types}
+
+For an ordered pair choose signs with inner product $t\ge0$, and put
+\[
+ e=\frac{x+y}{\sqrt{2+2t}},\qquad f=\frac{x-y}{\sqrt{2-2t}}.
+\]
+At fixed $t\in\lab$ we obtain a uniform orthonormal two-frame.
+Exchange reverses $f$ and global reversal negates both axes.
+When $t=0$, changing one sign also allows interchange of the axes.
+These are exactly the symmetries required of the pair function.
+Polynomials restricted to frames are uniformly dense by
+Stone--Weierstrass. Averaging over the finite group preserves
+polynomial degree. We can work separately with each label since
+there are only four.
+
+\subsection{Tensors and averaging}
+In $V=\R^{16}$ let $\Pi$ denote orthogonal projection in each tensor
+power onto the common kernel of all traces between two slots.
+For integers $p\ge q\ge0$ put $\ell=p-q$, $m=p+q$ and
+\[
+ T_{p,q}(a,b)=\Pi\left(a^{\otimes\ell}\otimes
+                  (a\wedge b)^{\otimes q}\right),\qquad
+ a\wedge b=(a\otimes b-b\otimes a)/\sqrt2 .
+\]
+Let $H_{p,q}$ be the span of these generators. Use complexification
+as needed, with inner products conjugate linear in the first factor.
+Put $D_{p,q}=\dim H_{p,q}$.
+
+\begin{lemma}\label{lem:averaging}
+For $A,B$ in two such spaces the orthogonal average
+$\EE_g (gA)(gB)^*$ vanishes for different types $(p,q)$.
+For a common nonzero type it is $\ip BA I/D_{p,q}$ on that space.
+In particular the nonzero spaces are irreducible and pairwise
+inequivalent.
+\end{lemma}
+\begin{proof}
+Averaging a tensor product of columns of a uniform $g\in\OO(16)$
+gives a linear combination of pairings of its output indices by
+Kronecker symbols. Integrate the last column present conditional on
+its predecessors. Odd moments vanish and even moments are sums of
+pairings by the orthogonal projector, times a scalar, by taking a
+Gaussian in the perpendicular space and separating its norm.
+Expand the projector as the identity minus the preceding column
+projectors, then iterate. Applied between trace-free tensors only
+cross-pairings survive. These require equal total lengths and act by
+slot permutations.
+
+Between the two unprojected spans every slot permutation pairs to
+zero for $q\ne q'$ or to a scalar multiple of the inner product for
+$q=q'$. Indeed if $q>q'$, expand the second tensor into words.
+Some wedge on the first side must meet two copies of the same first
+vector. If $q=q'$, every nonzero term has one of each vector meeting
+each wedge, giving $q$ cross determinants and $\ell$ ordinary first
+vector products up to a constant. These facts pass to the projections.
+The unprojected spans are preserved by $\Pi$, since it commutes with
+slot permutations and hence is symmetric as an element of
+$\operatorname{End}(V)^{\otimes m}$. Polarization expresses it as
+a linear combination of $L^{\otimes m}$, each preserving the spans.
+Taking the trace fixes the scalar. Averaging a putative invariant
+projection or intertwiner proves the last assertion.
+\end{proof}
+
+Set $u=(e+\imag f)/\sqrt2$, and define circular coefficients by
+\[
+ E_i=[z^i]T_{p,q}(u+z\bar u,\bar u),\qquad 0\le i\le\ell .
+\]
+Rotation in the frame plane acts on them by distinct characters of
+weights $\ell-2i$, up to the sign convention for rotation. Their
+Gram matrix is therefore diagonal. Denote the entries by $d^{p,q}_i$,
+or simply $d_i$ when the type is fixed.
+
+The scalar components of these coefficients span polynomials on
+frames, ranging over all types. In a word in the two frame vectors,
+subtract its full symmetrization. Decomposing each permutation into
+transpositions expresses the difference as terms with one alternating
+pair. Repeat on the remaining letters. The result uses permuted
+products of wedges and symmetric words, the latter obtained from
+powers of linear combinations. We may use $u,\bar u$ as the two
+letters. Projection commutes with permutations. The part removed
+by projection from a coefficient tensor is a sum of images of
+adjoint traces, which insert a metric. The resulting inner products
+of frame vectors are constants, reducing the degree. This proves
+spanning by induction.
+
+For two frames let $X$ be their real cross Gram matrix with the
+first frame indexing the rows. Write
+\[
+ U=\frac1{\sqrt2}\begin{pmatrix}1&1\\ \imag&-\imag\end{pmatrix},
+ \qquad C=U^*XU,\qquad K^{p,q}_{ij}(X)=\ip{E_i}{E'_j}.
+\]
+The kernel is a polynomial of degree $m$ with top part
+\begin{equation}\label{eq:leading}
+ [z^iw^j](C_{00}+z C_{10}+w C_{01}+zw C_{11})^\ell
+          (\det C)^q .
+\end{equation}
+Indeed this is the unprojected inner product. The projection is a
+polynomial with constant term one in the sum of all trace maps
+followed by their adjoints, by spectral decomposition. Each positive
+power joins at least one pair of slots on each side internally,
+leaving terms of degrees $m-2,m-4,\ldots$ in $X$.
+
+Every strict contraction $X$ occurs, by completing two vectors off
+the first frame. The leading polynomials are independent. In a
+relation restrict $C$ to rank one, which separates the $q=0$ terms
+as distinct monomials in two sets of variables, then divide out the
+determinant and repeat. Complex variables are legitimate by polynomial
+continuation. Counting gives $\sum_{q=0}^{\lfloor m/2\rfloor}
+(m-2q+1)^2=\binom{m+3}{3}$. Thus the kernels form a basis, each
+$d_i>0$, and for independent frames they are mutually orthogonal
+with squared norms $d_i d_j/D_{p,q}$ by \Lem{lem:averaging}.
+
+For each type it now suffices to check \eqref{eq:form} on tensor
+functions $\sum_i a_{ti} E_i$ using tensor inner products. Restrict
+the coefficients at each label to the required finite symmetries.
+Indeed expand the scalar components in a common orthonormal basis
+of $H_{p,q}$ and apply \Lem{lem:averaging} to each expectation.
+This separates the components and the types, with a common positive
+factor per type. The converse follows by summing component tests.

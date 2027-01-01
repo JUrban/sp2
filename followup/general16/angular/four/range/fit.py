@@ -5,6 +5,7 @@ import sys
 import time
 
 import numpy as np
+
 from implicit import Dense, Program, Rank
 from moments import tests
 from symmetric import coordinates, factors, selectors, univariate

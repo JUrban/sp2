@@ -1,0 +1,608 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Contact deficits and missing periods},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT DEFICITS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\Ff}{\mathbb F_2}
+\newcommand{\Ball}{\mathbb B}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+Contact deficits and missing periods\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+A sum of squares on the full reciprocal Barnes--Wall grid\par}
+\medskip
+
+Take the Barnes--Wall lattice $B$ of minimum length two
+and covolume sixteen in $\R^{16}$. Let $G=B^*$ and
+$\CT=\{p\in B:|p|^2=4\}$, of size $4320$.
+A packing $X\subset G$ of unit balls may use all $256$ phases
+of $B$, with no assumed periods. Put
+\begin{align*}
+ n_j(x)&=\#\{y\in X: |y-x|^2=j\},&
+ h(x)&=4320-n_4(x),\\
+ m(x)&=\#\{p\in\CT:x+2p\notin X\},&
+ L(x)&=h(x)+0.00073\,n_7(x)-0.088\,n_5(x).
+\end{align*}
+We count the two orders of a pair separately. At each $x\in X$
+we have $h(x)\ge0$ by the sharp grid contact bound \cite{kiss},
+recalled in Section~\ref{grid}.
+
+\begin{theorem}\label{main}
+There is a rational $1.172<C<1.173$ such that in every ball
+$A$ of radius $r\ge1$, with $N=\#(X\cap A)$,
+\begin{equation}\label{mainball}
+ 4320 C N\left(\frac{16 N}{\vol(A)}-1\right)
+ +\sum_{x\in X\cap A}\left(L(x)+\frac{m(x)}{6000}\right)
+ \le O(r^{15}).
+\end{equation}
+The constant is uniform in $X,A$. In particular for every
+nonempty periodic packing on $G$, with center density $\rho$
+and mean over sites denoted by an overline,
+\begin{equation}\label{periodic}
+   4320 C (16\rho-1) + \bar h+
+       0.00073\,\bar n_7+\bar m/6000 \ \le\ 0.088\,\bar n_5 .
+\end{equation}
+\end{theorem}
+
+Thus $\sum_{x\in X\cap A} L(x)\ge-O(r^{15})$ suffices for the
+sharp upper density $\pi^8/(16\cdot8!)$. This includes the case
+of no pairs at squared distance five, for which a different
+proof was given in \cite{one}. At periodic equality under this
+condition, every $2p$ with $p\in\CT$ is a period. These generate
+$2B$. The finite theorem \cite{torus} then forces every squared
+distance to be even. In fact equality forces $h=n_5=n_7=0$
+throughout, by the strict margins below. We call such a packing
+of center density $1/16$ with periods $2B$ and even squared
+distances a \emph{reference} on $G$. One example is $B$ itself.
+
+\newpage
+\section{The grid and the local conclusions}\label{grid}
+
+Use coordinates indexed by $V=\Ff^4$. Let $D$ be the
+integer vectors of even coordinate sum and $U$ the binary
+affine functions on $V$, with entries lifted to $\{0,1\}$.
+Then, as in \cite{kiss,torus},
+\[
+  G=D+U/2,\quad
+  H=\{z\in D:\textstyle\sum_i z_i i=0\text{ in }V\},
+  \qquad B=H\cup(H+\tfrac12\ones).
+\]
+Affine supports meet evenly, giving closure of $G$. Its squared
+norms are integers. Pairing with $D$ and then $U/2$ gives the
+stated dual, and $2G\subset B\subset G$. The squared minima
+are two for $G$ and four for $B$. In $\CT$ are the 32 signed
+doubled axes, the $16\cdot140$ signed affine planes and the
+$2^{11}$ half-sign vectors with negative positions of even
+cardinality and zero index sum. They generate $B$. Indeed in
+any nonempty support of even cardinality and zero index sum,
+choose three positions and complete them to a plane. Toggling
+the plane reduces the size by at least two. This proves
+generation modulo the even coordinates, and we also have
+$\ones/2$.
+
+\paragraph{The contact bound.}
+For a root (vector of squared norm two), its class modulo $B$
+contains at most sixteen root lines, all orthogonal by the
+minimum of $B$. The nonzero classes of even norm number 135.
+Indeed $z+c/2$ has label $(f,\sum_i z_i i)$ where $f$ is the
+linear part of $c$, and parity $f(\sum_i z_i i)$.
+The labels add because intersections of affine supports have
+zero index sum, and they take all $256$ values with kernel $B$.
+The $480+30\cdot128=4320$ roots thus fill all 135 frames.
+For a contact $q\notin B$ about zero, the frame in its class
+has products $0,\pm1$ with $q$, by integrality of pairing with
+$B$ and the minimum of $B$ applied to $q\pm v$ for each root $v$
+there. Exactly eight signed roots have product one by Parseval.
+Each $p=q-v$ is a missing member of $\CT$. If $k$ such
+assignments reach $p$, the $k$ vectors $q-p$ have pairwise
+nonpositive products and product $-1$ with $p$. Their sum has
+squared norm between $k^2/4$ and $2k$, proving $k\le8$.
+Double counting gives $h\ge0$.
+
+\paragraph{Local consequences.}
+Section~\ref{local} gives a finite nonnegative local expression
+whenever the inequality $L\ge0$ holds at each occupied site,
+or even after fixed local averaging. Its vanishing everywhere
+forces a reference, also for infinite configurations without
+given periods. Section~\ref{moving} uses this to allow approximate
+grids in varying positions and orientations. We have no proof
+that the hypothesis on $L$ holds in general on $G$.
+
+\newpage
+\section{A positive polynomial on the torus}\label{poly}
+Use the ball $E=\{a\in G:|a|^2\le5\}$. We give the data
+and integer verification of the following lemma in
+Sections~\ref{count}--\ref{verify}.
+
+\begin{lemma}\label{kernel}
+There is a rational positive semidefinite matrix
+$Q=(Q_{ab})_{a,b\in E}$ invariant under simultaneous
+negation of its indices. Write
+\[
+  k(v)=\sum_{b-a=v}Q_{ab}.
+\]
+There are rational numbers
+\begin{align*}
+ 1.172<C<1.173,\qquad \delta>1/6000,\qquad
+ 0<\alpha<0.088,\qquad\beta>0.00073
+\end{align*}
+for which
+\[
+  \sum_v k(v)=256C,\quad k(0)=C-1-\delta,\qquad
+ 4320 k(v)=
+ \begin{cases}
+  1& |v|^2=4,\\
+  \alpha& |v|^2=5,\\
+  -\beta& |v|^2=7,\\
+  \delta& v\in 2\CT .
+ \end{cases}
+\]
+For $|v|^2\ge6$ outside the displayed cases, $k(v)\le0$.
+\end{lemma}
+
+The Fourier series of $k$ on $\R^{16}/B$ is nonnegative,
+by evaluating $Q$ on characters. Write $u=1_X$ as a function
+on $G$ and use $k*u(x)=\sum_v k(v)u(x+v)$. At any occupied
+site $x$ the lemma gives
+\begin{equation}\label{site}
+ k*u(x)\le C-\frac{D(x)}{4320},\qquad
+ D(x)=h(x)+\delta m(x)+\beta n_7(x)-\alpha n_5(x).
+\end{equation}
+In particular $D(x)\ge L(x)+m(x)/6000$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $M=\#(G\cap A)$ and take $t=N/M$ for $r$ sufficiently
+large. Use positivity on $1_{G\cap A}(u-t)$, by summing
+translates of $Q$. Expanding and using the finite support of
+$k$ gives
+\[
+  256 C N^2/M\le\sum_{x\in X\cap A} k*u(x)+O(r^{15}).
+\]
+Only grid sites at bounded distance from the boundary can
+contribute to the error. Since $M=16\vol(A)+O(r^{15})$,
+\eqref{site} proves \eqref{mainball}, also with $D$ in place
+of the rounded expression. Bounded radii are absorbed in the
+error. Division by $N$ and passage to the limit gives the
+periodic assertion. At periodic equality with $\bar L\ge0$,
+the strict margins force $\bar m=\bar n_5=\bar n_7=0$, then
+$\bar h=0$. Each of these counts is nonnegative.
+\end{proof}
+
+\newpage
+\section{Counting differences in the frequency ball}\label{count}
+
+The verifier works in doubled integer coordinates. The file
+\texttt{pairs.cpp} lists all $2a$ with $a\in E$ by trying the
+32 affine parities and imposing squared length at most 20
+and sum divisible by four. In increasing order of squared
+norm, breaking ties lexicographically, take the following
+orbits under five generators and their inverses.
+\[
+\begin{array}{c|rrrrrr}
+t&0&1&2&3&4&5\\\hline
+ |r_t|^2&0&2&3&4&4&5\\
+ \text{size}&1&4320&61440&4320&518400&2211840\\
+ \text{cells at }r_t&6&56&90&49&284&475
+\end{array}
+\]
+Here $r_t$ is the first point in its orbit. Orbit 3 contains
+$-2e_0$ and is precisely $\CT$. Indeed the five maps are
+orthogonal and permute the enumerated points, checked directly.
+They therefore preserve the generated lattice $G$ and its
+dual $B$. The generators are cyclic rotation of the index
+bits, translation by 1 in the binary index, negating entries
+with both low bits set, adding the first bit to the second,
+and the order-four Walsh matrix divided by two on each
+block of four entries. For generation of $G$ use the root
+vectors of $D$, the half-indicators of the hyperplanes
+and the all-half vector.
+
+For each $z$ in orbit $t$ a tree path gives a word $g_z$
+from $r_t$ to $z$. A \emph{cell} at $r_t$ means an orbit on
+$E$ of a subgroup fixing $r_t$. For $t>0$ the verifier takes
+18 words $g_{sz}^{-1}s g_z$ with $s$ a generator or inverse,
+and checks fixation. For $t=0$ take the five generators.
+No claim on the order of the stabilizer is needed.
+
+\paragraph{The matrix.}
+For each of $t=2,3$ the file \texttt{weights.json.xz}
+gives integer matrices $W_t,A_t$ and a common positive scale $l$.
+Their shapes are $90\times40,40\times40$ and
+$49\times29,29\times29$, respectively.
+Extend $W_t$ to $E$ by repeating each row on the corresponding
+cell, in order of least element. With that extension write
+\[
+  Q^0=\tfrac1l\sum_{t=2,3}W_t A_t W_t^{\mathsf T}.
+\]
+The file \texttt{verify.py} checks positive definiteness of
+each $A_t$ by exact leading minors using fraction-free
+elimination. Average $Q^0$ over the finite group of all
+orthogonal automorphisms of $G$ to obtain $Q$. This gives
+the symmetry in Lemma~\ref{kernel}, since the group contains
+negation. The group itself need never be enumerated.
+
+\newpage
+\paragraph{Compressing the pairs.}
+For one summand fix two cells $i,j$ of its partition.
+To sum over ordered pairs $a\in i,\ b\in j$ up to isometry
+of $a-b$, take one $z\in i$ in place of $a$ and multiply by
+$|i|$. The subgroup is transitive on $i$ and preserves $j$.
+If $z$ is in orbit $t$ of the table above, run over
+$v\in E$ with $g_z v\in j$. Then $z-g_z v$ is isometric
+to $r_t-v$. Thus record only the cell of $v$ at $r_t$.
+This gives 960 possible representatives in total. The
+verifier checks that every cell pair has the correct total
+$|i||j|$. Negation allows either order for the differences.
+
+\paragraph{Collecting isometric displacements.}
+To reduce the representatives further, the Python check
+uses a list of 135 orthogonal transformations, checking each
+one on generators of $G$. Then it tries affine permutations
+of $V$ and coordinate negations on supports of even size
+and zero index sum. These preserve $G$, since such supports
+meet every affine word evenly. Entries of absolute value
+zero are free when extending a partial sign prescription.
+The check produces 72 groups. It only matters that within
+each group all entries are isometric. For a group with
+total coefficient $\lambda$, averaging contributes
+$\lambda$ divided by the size of its full orbit at each
+member of that orbit. Overlaps between groups of the same
+sign do no harm.
+
+\paragraph{The orbit at seven.}
+The check finds 5376 vectors $b$ of squared norm three
+with $|r_1-b|^2=7$, in a single cell at $r_1$. All the
+$4320\cdot5376$ such differences with a root $p$ in place
+of $r_1$ are distinct. Indeed a difference $w=p-b$ has
+$w\cdot p=3$. If also $w\cdot p'=3$ with another root,
+$|p+p'|^2\ge36/7>5$. Products are half-integral and
+$|p-p'|^2\ge2$, so $p\cdot p'=1$. Then $|w-p-p'|^2=1$,
+impossible. Finally the entire shell has size
+\[
+ 15[z^{28}]\left(\sum_{i\text{ odd}}z^{i^2}\right)^8
+             \left(\sum_{i\text{ even}}z^{i^2}\right)^8
+      =23\,224\,320 .
+\]
+An odd squared norm requires eight half entries. For each of
+the 30 supports exactly half the choices have the required
+sum, by flipping one half entry. This proves transitivity
+and fixes the conversion of the total to a coefficient.
+
+\newpage
+\section{Exact sign checks}\label{verify}
+
+For each group $j$ let $u_j$ be the sum of coefficients
+of $l Q^0$ of the corresponding pairs. The proof of
+Lemma~\ref{kernel} is completed by the following checks, all
+made on integers. Denote by $0,4_B,4_X,5,7$ the groups at zero,
+the two orbits of squared norm four (in and out of $B$),
+five and seven. Let $p$ name the group $2\CT$, recognized
+by testing the half displacement for membership in $B$.
+There is just one group for each of these names. Write
+$J=u_0+l+u_p$. The checks are
+\begin{align*}
+ u_{4_B}&=l,& u_{4_X}&=120l,&
+ 6000u_p&>l,\\
+ 1172l&<1000J<1173l,&\sum_j u_j&=256J,\\
+ 0&<125\cdot4320u_5<11\cdot 2211840 l,\\
+ -100000\cdot4320u_7&>73\cdot23224320 l.
+\end{align*}
+Every other group of squared norm at least six has
+nonpositive total. Groups of squared norm two or three need
+no sign check. The shell sizes in Section~\ref{count} now
+give the lemma with $C=J/l$, $\delta=u_p/l$,
+$\alpha=u_5/(512l)$ and $\beta=-u_7/(5376l)$.
+For orientation their values are approximately
+\[
+ (C,\delta,\alpha,\beta)=
+ (1.17202083,\,0.000186462,\,0.08751477,\,0.000737437).
+\]
+There are further nonpositive terms at squared norms
+$9,10,11,13,14,15,17$ that \eqref{site} permits us to drop.
+
+\paragraph{Reproduction.}
+Run \texttt{bash replay.sh} in the directory containing this
+paper with a C++20 compiler supporting OpenMP and Python
+3.10 or later. No optimizer or third-party Python library is
+needed. The primary check uses just \texttt{pairs.cpp},
+\texttt{verify.py}, the compressed integer data and a log
+for comparison. The displayed decimal values and digest
+are for diagnostics. Assertions must be enabled.
+Setting \texttt{CHECK=1} enables extra implementation checks.
+The optional \texttt{SECOND=1} uses the separate enumeration
+\texttt{ball.cpp} in the repository as a cross-check.
+The sampled trigonometric tests and numerical optimizations
+during discovery play no role in the proof.
+
+\newpage
+\section{From the square to a local test}\label{local}
+
+Let $\lambda$ be any fixed probability distribution on $G$
+of finite support. Below $(\lambda*f)(x)=\sum_a\lambda(a)f(x+a)$.
+Consider the condition
+\begin{equation}\label{balanced}
+               \lambda*(uL)\ge0\qquad\text{on }G.
+\end{equation}
+Products by $u$ are zero at unoccupied positions. For a
+point mass at zero this is simply $L\ge0$ at the sites of $X$.
+In particular, the absence of pairs at five suffices.
+
+\begin{prop}\label{flux}
+Under \eqref{balanced} there is a bounded nonnegative function
+$d$ on $G$, determined by a fixed finite neighborhood, with
+\begin{equation}\label{div}
+ d(x)=\tfrac1{256}-u(x)+\sum_a \big(b_a(x+a)-b_a(x)\big),
+ \qquad d(x)\ge\frac{\delta}{4320C}u(x)m(x),
+\end{equation}
+for finitely many bounded local functions $b_a$. Vanishing
+of $d$ everywhere is equivalent to being a reference. On any
+reference the mean values of $b_a$ and $b_{-a}$ agree.
+\end{prop}
+\begin{proof}
+Put $\mu_a=\sum_b Q_{ab}$, and define
+\begin{align*}
+ P(x)&=\sum_{a,b} Q_{ab}(u(x+a)-1/256)(u(x+b)-1/256),\\
+ R(x)&=u(x)\big(C-k*u(x)-L(x)/4320\big),\\
+ C d(x)&= P(x)+R(x)+(\lambda*(uL))(x)/4320 .
+\end{align*}
+Positivity of $Q$ and \eqref{site} give $P\ge0$ and
+$R\ge\delta u m/4320$. Direct expansion gives \eqref{div} for
+\[
+ C b_a(x)=u(x)\left(\sum_b Q_{ab}u(x+b-a)
+               -2\mu_a/256+\lambda(a)L(x)/4320\right),
+\]
+where $Q$ is extended by zero. If $d$ vanishes then $X$ has
+periods $2B$ by generation and the bound on $m$. Summing
+\eqref{div} over a period gives center density $1/16$, so the
+theorem of \cite{torus} applies. Conversely on a reference
+$L=0$ by \eqref{periodic} and even distances, and the same
+sum gives $d=0$ by nonnegativity. The means of $b_a,b_{-a}$
+agree there by simultaneous negation symmetry of $Q$ and
+evenness of the periodic pair correlation.
+\end{proof}
+
+\newpage
+\section{Saturation without periods}
+
+We record an application to the local capacity inequalities
+in \cite{glue}. Smooth by a nonnegative compactly supported
+kernel $K$ of integral one obtained by convolving uniform
+probability on a centered fundamental cell of $2B$ with
+a smooth compactly supported even probability density.
+Convolution with $K$ takes any $2B$-periodic measure to its
+constant density. Put $\mu_X=\sum_{x\in X}\delta_x$. Then
+\begin{align}
+ d_K(s)&=16\sum_{x\in G} d(x) K(s-x)
+   =1-16K*\mu_X(s)+\operatorname{div} F(s),\label{smooth}\\
+ F(s)&=16\sum_{x\in G,a} b_a(x)\,a\int_0^1 K(s-x+ta)\,dt .
+ \nonumber
+\end{align}
+This follows by differentiating in the direction $a$. By
+Proposition~\ref{flux}, $d_K=0$ identically forces a reference,
+and on every reference $F=0$ identically by period averaging.
+
+\begin{cor}\label{other}
+Suppose \eqref{balanced} holds. Suppose also that each site
+sends a symmetric finitely supported probability depending
+only on its phase in $G/B$, and the total received is
+identically one on a single translate of $B$ and zero
+elsewhere. Then $X$ is a reference.
+\end{cor}
+\begin{proof}
+Write $\nu_x(a)$ for the probability of offset $a$ sent
+from $x$. Smoothing the received mass gives
+\[
+  0=1-16K*\mu_X+\operatorname{div}F',\qquad
+  F'(s)=16\sum_{x\in X,a}\nu_x(a)\,a\int_0^1 K(s-x-ta)\,dt.
+\]
+Again $F'$ vanishes on a reference by symmetry and period
+averaging, whether or not that reference meets the receipt
+condition. Thus $d_K=\operatorname{div}(F-F')$.
+There are $c,b$ with $\sup_{\Ball_1(s)}|F-F'|\le
+c\int_{\Ball_b(s)}d_K$ for all $s$. Otherwise take $c,b$
+tending to infinity in failures. Translate modulo $B$ so
+$s$ stays bounded and pass to a limit stabilizing exactly on
+each bounded grid patch. The limit has $d_K=0$ everywhere,
+hence both fields vanish on it. Finite range now gives exact
+vanishing on the unit balls in the sequence, a contradiction.
+Integrate with $\psi(s)=\exp(-\eps\sqrt{1+|s|^2})$. By parts
+and the local bound, $\int\psi d_K\le\eps\int\psi |F-F'|
+\le O(\eps)\int\psi d_K$ for $0<\eps<1$, using comparability
+of the weights at bounded distances and Fubini. Thus $d_K=0$.
+\end{proof}
+
+\newpage
+\section{Approximate grids in different orientations}\label{moving}
+
+\begin{theorem}\label{approx}
+Fix a finite list of finitely supported probabilities $\lambda$
+as in \eqref{balanced}. There are $R<\infty$ and $\eta>0$ with
+the following property. Let $X$ be any packing in $\R^{16}$.
+Suppose that at each site $x$ one can move the patch
+$X\cap\Ball_R(x)$ by an isometry and snap each resulting site
+by at most $\eta$ to $G$. On the snapped patch, with $x'$ the
+image of $x$, require \eqref{balanced} on $G\cap\Ball_{R/2}(x')$
+for some $\lambda$ on the list. Then, for every ball $A$
+of radius $r\ge1$,
+\[
+               16\#(X\cap A)\le \vol(A)+O(r^{15}).
+\]
+At periodic equality all squared distances are even.
+In particular, one may just require the snapped patch to
+have no pairs at squared distance five.
+\end{theorem}
+
+Each choice of isometry and averaging rule is local. One may
+take $\eta<(2-\sqrt3)/2$ so that snapping preserves separation
+by discreteness of squared norms. The constants are existential.
+
+\begin{proof}
+Use the moving-grid argument \cite[Sections 2--5]{moving}.
+Here are the changes to the exact comparison and passage
+to the limit. The admissible exact packings now satisfy
+\eqref{balanced} globally for a fixed choice of $\lambda$,
+a closed condition. The signed surplus measure in that work
+is $S=ds-16\mu_X+\operatorname{div}\mathcal J$, with $\mathcal J$
+of mean zero at periodic equality references. Equation
+\eqref{smooth} gives its required comparison
+\[
+             d_K=K*S+\operatorname{div}(F-K*\mathcal J).
+\]
+Both fields on the right in parentheses vanish at references.
+Indeed an even-distance periodic equality configuration on
+$G$ has periods $2B$ by Theorem~\ref{main}. Conversely,
+$d_K=0$ everywhere forces a reference by Proposition~\ref{flux}.
+All expressions use fixed finite neighborhoods. This proves
+both zero implications in the local comparison lemma of
+\cite[Section 3]{moving}, so its compactness proof and the
+window estimate apply verbatim.
+
+For the robust window argument, one uses patches of radius
+tending to infinity with snapping tolerance tending to zero.
+After passing to a subsequence the pose converges modulo
+grid translations and $\lambda$ is fixed. Each bounded
+patch of the limit satisfies \eqref{balanced}, since the
+snapped patterns stabilize there and the tested half-radius
+also tends to infinity. Thus the same contradiction proves
+the robust window estimate. A site with the stated coverage
+within distance $L$ of a window center gives the needed
+coverage there by increasing $R$ by $2L+2$, taking the original radius
+large compared with the support of the local test so that
+trimming the patch does not change it in the tested interior. Integrating
+the windows as in \cite[Section 5]{moving} proves the assertion.
+\end{proof}
+
+\newpage
+\paragraph{Combination and scope.}
+More generally we may include the new patches as an additional
+way to cover a site in Theorem 1 of \cite{moving}, including
+its mismatch term and its cost only at uncovered sites.
+For a finite family take the largest radius and the smallest
+tolerance needed in the proof, with interior margins as above.
+The window argument only needs one choice there.
+In particular this can be combined with the eight-phase
+alternative in \cite{eight}. Also, once that paper excludes
+pairs at five at simultaneous saturation in the residual
+classes, Corollary~\ref{other} supplies an independent way to
+finish its proof.
+
+The current restriction on the grid is quantitative.
+For example, the coefficient of $\bar n_5$ in the upper bound
+for $16\rho-1$ obtained just by dropping the three nonnegative
+terms in \eqref{periodic} is less than $0.0000174$.
+An upper bound on $\bar n_5$ without further information
+would still lose sharpness. One would like to compare close
+pairs from different phases with the simultaneous loss of
+contacts, using also the negative coefficients beyond seven.
+Nothing here excludes high density with negative average $L$,
+or high density in arbitrary patches far from the grid.
+
+\begin{thebibliography}{9}\small
+\bibitem{kiss} \emph{Contact stars on the reciprocal Barnes--Wall grid}.
+Research draft, 29 December 2026.
+\bibitem{torus} \emph{Packing on the reciprocal Barnes--Wall grid
+with doubled Barnes--Wall periods}. Research draft, 28 December 2026.
+\bibitem{one} \emph{One forbidden distance on the reciprocal
+Barnes--Wall grid}. Research draft, 29 December 2026.
+\bibitem{glue} \emph{Changing counting sites in sphere packing}.
+Research draft, January 2027.
+\bibitem{moving} \emph{Local grids with free orientations}.
+Research draft, January 2027.
+\bibitem{eight} \emph{Eight phases from pairs at five}.
+Research draft, 1 January 2027.
+\end{thebibliography}
+\end{document}

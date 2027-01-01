@@ -1,0 +1,729 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Continuous four-point laws and a binary separation},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CAP AND PARITY TESTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\lab}{\mathcal L}
+\newcommand{\II}{\mathcal I}
+\newcommand{\main}{\textit{An all-degree four-point obstruction in dimension sixteen}}
+\newcommand{\oo}{\mathcal O}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Continuous four-point laws and a binary separation}\\[5pt]
+{\large\color{ink}A second angular certificate in dimension sixteen}\\[7pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+\begin{abstract}
+We extend the four-point obstruction at $5000$ directions to
+projected cap tests with three marks. The obstruction also holds with
+smooth joint densities, strict separation and no opposite pairs.
+For a discrete version we identify precisely which of the previous
+four-line patterns can occur with antipodal contacts at neighboring
+centers. All those patterns occur in the new law. A Walsh transform
+and the statistics of row coincidences give a four-slot inequality
+that both discrete laws violate even below $1700$ lines.
+We keep distinct the limits of these particular distributions and
+those of the methods.
+\end{abstract}
+
+\section{What the second law proves}
+Take unit vectors in $\R^{16}$ with mutual products at most $1/2$.
+A formal law of size $M$ specifies exchangeable joint probability
+measures for up to a stated number of distinct indices, consistent
+under marginalization. Terms with repeated indices are evaluated
+after identifying them. Thus the expectation of the square of a
+sum of functions of pairs uses at most four indices. The nonnegativity
+of this expectation is a genuine extra requirement.
+
+\begin{theorem}\label{main}
+There are formal laws of size $5000$ with the following properties.
+\begin{enumerate}
+\item They have positive measures through five indices and are rotation
+invariant. For arbitrary functions of at most two indices, allowed to
+vary with the indices, every finite sum has nonnegative expected square.
+\item With up to two indices marked, the analogous conditional statement
+holds for sums of functions of individual remaining indices and a constant.
+With three marks, all projected cap tests in their span hold in
+conditional mean, as defined in \Sec{caps}.
+\item One can take $2500$ antipodal pairs with absolute products
+between lines in $\{0,1/8,1/4,1/2\}$.
+Alternatively, one can take smooth densities relative to products
+of surface measures, supported where all products are strictly between
+$-1$ and $1/2$.
+\end{enumerate}
+\end{theorem}
+
+The squares here may use bounded Borel functions. For the discrete
+version, exchangeability of all $5000$ indices is obtained by a
+uniform random permutation after doubling. We may also keep the
+opposite-pair indices visible and test labelled squares before this
+permutation.
+\newpage
+
+Theorem~\ref{main} gives a lower bound of $5000$ on the second
+level of the kissing hierarchy
+\href{https://arxiv.org/pdf/2404.18794\#page=3}{used by de Laat,
+Leijenhorst and de Muinck Keizer in dimension four}.
+Indeed integrate each constraint of their program (1.1) against
+the corresponding subset measures and sum as in Section 2 of
+\main\ \cite{first}. This still applies if we require all the
+conditional inequalities of the theorem in the moment test.
+No genuine configuration of size $5000$ is supplied. The best
+kissing bound available from this particular hierarchy remains
+undetermined. No unconditional upper bound on packing density
+is inferred here.
+
+\subsection{Data and relation to the first certificate}
+
+Use $n=2500$ slots with unit directions $x_a$ and include both
+signs in the discrete law. The file \code{fitted.json} replaces
+\code{both2500.json} of \cite{first}. It assigns integer weights
+to $799$ orbits. For a row $(a,b,c,d,e,f,w)$ take the Gram matrix
+\begin{equation}\label{gram}
+  \frac1B\begin{pmatrix}
+  B&a&b&d\\a&B&c&e\\b&c&B&f\\d&e&f&B
+  \end{pmatrix},\qquad B=8.
+\end{equation}
+Give weight $w$ to each of the $192$ images under permutations
+and sign changes modulo global sign, counting repetitions.
+This gives $107\,993$ distinct matrices and total weight
+$191\,999\,999\,999\,999\,980\,608$. Normalize, realize each
+matrix by unit vectors and apply a uniform orthogonal transformation.
+All Gram matrices are positive definite. The file
+\code{extension.json.xz} supplies an exchangeable five-slot law
+with $120\,613$ weighted representatives. Its four-slot marginal is
+exactly the one above, as checked by \code{extend/audit.py}
+from \cite{first}. This gives positive measures also for subsets of
+five signed directions. We do not assume further square inequalities
+at level five.
+
+The earlier law admits explicit geometric contradictions from
+caps. The strongest cap tests treated there drop its formal size
+from $5000$ to $4586$ directions. We imposed $17$ linear restrictions
+during the new search, based on the two cap violations in Section 9
+of \cite{first} including all choices of the third mark for the
+first violation. We also deleted two types using other centers,
+explained in \Sec{local}. For the proof only the final integer
+weights and verification are needed. Our cap check ranges over
+all axes and weights specified below.
+
+\subsection{All degrees of the pair and marked tests}\label{degrees}
+
+Apply the proofs of Sections 2--8 of \cite{first} with the following
+substitutions. The angular support is identical and the order of
+labels is unchanged. For zero, one and two marks the transverse
+harmonic degree tests use the same cutoff $36$ and the same
+integral tail with exponent $18$. They pass with positive pivots
+on the positive-probability labels. We change the four losses per
+thousand for a single endpoint in the ranges $0$--$6$, $7$--$12$,
+$13$--$18$, $19$ and above, to
+\[
+                    930,\quad 330,\quad 48,\quad 12.
+\]
+Thus the three group weights per thousand in the overlap comparison
+are $918,318,36$. The bound on their combined contribution remains
+$926/1000$, as checked by \code{shared.py} using the same overlap
+envelopes. Together with $24/1000$ from the baseline loss at both
+endpoints, this leaves $1/20$ in the range $q\le6,p\ge80$ of
+pair types $(p,q)$, $p\ge q$. For $q\ge7$ we retain $17/50$.
+
+For disjoint pairs, \code{fourtail.py} gives the same two matrix upper
+bounds with factors $1/2500$ and $5$ in Section 7 of \cite{first}.
+Hence the cutoff list in that section again applies. The constant
+block and $818$ nonconstant matrices are tested by
+\code{finish.py}, with the same trigonometric calculation,
+congruences and integer error bounds as there.
+The endpoint and disjoint estimates cover every remaining degree.
+The labelled assertion follows from the transposition argument in
+Section 3 of \cite{first}, using the already verified tests with
+at most two marks. These arguments extend from continuous to bounded
+Borel functions by approximation in marginal $L^2$. There are only
+finitely many summands and every cross term is integrated against
+a positive joint law with those marginals.
+
+\section{The projected cap tests}\label{caps}
+
+For a unit vector $u$ let its closed cap consist of the directions $z$
+with $t=u\cdot z\ge 1/\sqrt2$. Take $u$ in the span $E$ of the marks,
+and write $p_z$ for the orthogonal projection of $z$ on $E$. Define
+\[
+  L_u(p_z)=\big(\sqrt{2t^2-1},\,\sqrt2(p_z-tu)\big)
+      \in \R\oplus(E\cap u^\perp).
+\]
+For every unit vector $v$ of this last space, the required bound is
+\begin{equation}\label{cap}
+   \EE\left[\sum_{z\ {\rm in\ cap}}(v\cdot L_u(p_z))_+^2
+       \ \middle|\ {\rm marks}\right]\le1,\qquad h_+=\max(h,0).
+\end{equation}
+Count marked directions as well. This includes the ordinary cap
+inequality by taking $v=(1,0)$. We allow $u,v$ to depend on
+the marks.
+
+For two directions in the cap with heights $t,t'$, squaring gives
+$\sqrt{(2t^2-1)(2t'^2-1)}\le2tt'-1$. Consequently
+\begin{equation}\label{A}
+        L_u(p)\cdot L_u(p')\le 2p\cdot p'-1 .
+\end{equation}
+The full lifts $L_u(z)$ in $\R\oplus u^\perp$ have norm one
+and pairwise nonpositive products. Put
+$\lambda_z=(v\cdot L_u(p_z))_+$ on the cap and zero outside.
+For an actual code
+\[
+   \left(\sum_z\lambda_z^2\right)^2
+     \le\left|\sum_z\lambda_z L_u(z)\right|^2
+     \le\sum_z\lambda_z^2 ,
+\]
+where the lift is set to zero outside the cap.
+This also gives \eqref{cap} conditionally if at most two underlying slots
+are marked. In fact apply Cauchy--Schwarz in conditional mean on
+the left using the marked single-index squares. The right inequality
+needs only the positive two-probe law given the marks.
+Thus we need a new test only when all three slots are distinct.
+
+\subsection{Finite reduction for three slots}
+
+Write $G$ for the three-by-three Gram matrix of the marks multiplied
+by $B$. Fix this marked triple. For one remaining slot, use the column
+$l_i$ of its three integer products, up to simultaneous sign. Assign
+to each sign the multiplicity $m_i=(n-3)$ times the conditional
+probability of the unsigned label. Retain positive multiplicities only.
+The projected probes $p_i$ have products
+\[
+        p_i\cdot p_j=l_i\trans G^{-1}l_j/B,\qquad
+        A_{ij}=2p_i\cdot p_j-1.
+\]
+We may omit the signed marks from the following comparison.
+Their diagonal $A_{ii}$ is one at unit multiplicity and all their
+off-diagonal $A_{ij}$ are nonpositive.
+
+Discard every $i$ with $A_{ii}<0$ and join $i,j$ if
+$A_{ij}\ge0$ or $A_{ij}^2\le A_{ii}A_{jj}$. Indices in any one
+closed cap form a clique. Indeed write
+$p_i=t_i u+w_i$ with $w_i\perp u$. Then
+\[
+ A_{ij}\ge
+ \sqrt{2t_i^2-1}\sqrt{2t_j^2-1}-2|w_i||w_j|
+ \ge-\sqrt{A_{ii}A_{jj}} .
+\]
+On every clique $C$ of this graph we verify the strict inequality
+\begin{equation}\label{positive}
+     \sum_{i,j\in C} A_{ij}s_i s_j<
+         \sum_{i\in C}s_i^2/m_i\qquad (0\ne s\ge0).
+\end{equation}
+This suffices for \eqref{cap}. Restore the signed marks and allow
+weak inequality in \eqref{positive}. With
+$s_i=m_i(v\cdot L_u(p_i))_+$ on the cap, the conditional mean in
+\eqref{cap} equals $v\cdot\sum_i s_i L_u(p_i)$ and also equals
+$\sum_i s_i^2/m_i$. Use Cauchy--Schwarz, \eqref{A} and
+\eqref{positive} in that order to see that its square is at most
+itself.
+
+\subsection{Checking strictness near the boundary}
+
+The test replacing $A_{ij}$ by $\max(A_{ij},0)$ and using positive
+definiteness works for $1074$ of the $1106$ maximal cliques. For
+the other $32$ we give the complete finite test. This avoids
+assuming that negative mixed terms can be discarded without cost.
+
+Suppose \eqref{positive} fails, and choose a violating vector of
+minimal support $J$. Restrict to $J$ and put
+\[
+          H=\diag(1/m_i)-2P\trans P,\qquad
+          P=(p_i)_{i\in J}
+\]
+with $p_i$ as columns. Minimize $x\trans Hx$ on the probability
+simplex. The minimum $\lambda$ is at most $-1$. A minimizer $x$
+is interior by minimality of $J$, so $Hx=\lambda\ones$.
+On $\ones^\perp$ the quadratic form is positive definite.
+Otherwise there would be a nonzero direction of zero second
+variation along which the minimum could be maintained out to the
+boundary. Thus $H$ is invertible, since the negative line spanned
+by $x$ is $H$-orthogonal to this tangent space.
+
+Put $y=-x/\lambda$, so $y>0$, $\sum y_i\le1$ and $Hy=-\ones$.
+Writing $z=(2/B)G^{-1}\sum y_i l_i$ we obtain
+\begin{equation}\label{small}
+   y_i=m_i(l_i\trans z-1),\qquad
+   \left(2\sum_{i\in J}m_i l_i l_i\trans-BG\right)z
+     =2\sum_{i\in J}m_i l_i .
+\end{equation}
+The three-dimensional matrix must be invertible. A nonzero
+kernel vector $v$ would give a kernel vector $(m_i l_i\trans v)_i$
+of $H$, nonzero since $G$ is invertible. Thus a singular case can
+be skipped in searching for a minimal violation.
+
+The integer computation in \code{cone.py} checks every nonempty
+subset of the outstanding cliques. After duplicate removal within
+each marked case it visits $3559$ subsets, counting the empty
+sets visited as well. It clears the common denominator of all the
+$m_i$, uses the adjugate for \eqref{small}, and finds no solution
+with all $y_i>0$ and $\sum y_i\le1$. This proves \eqref{positive}.
+The discrete assertions of Theorem~\ref{main} follow.
+
+\section{Moving off every exact angle}\label{smooth}
+
+There are two steps. The first opens room below $1/2$ and preserves
+the infinite list of pair tests. The second removes the atoms and
+the opposites simultaneously.
+
+\subsection{Shrinking the off-diagonal entries}
+
+For each of our slot Gram matrices $D$, including the five-slot
+extension, replace it by $(1-\delta)D+\delta I$, with the same
+weights. Here $\delta>0$ is small. This is compatible with every
+restriction and sign change. The matrices remain positive definite
+and the patterns of zero entries remain fixed. Rotational averaging
+gives a consistent law again.
+
+We detail why the infinite set of tests persists in a common
+neighborhood. For the marked tests, the matrices of the finitely
+many low degrees and the single integral bound on their tail
+are positive definite and continuous in $\delta$ on the fixed
+nonempty set of labels for each matrix. This applies also to the
+stronger endpoint bounds in \Sec{degrees} with the cutoff $104$.
+The overlap estimates used there apply to every absolute product
+at most $1/2$. In fact the only angle-dependent lower bound in the
+finite-difference estimate is $2|\sin\theta|\ge\sqrt3$ for
+$\cos\theta$ equal to the absolute product. In the disjoint estimate,
+the zero cross matrix occurs for the same types. On all other
+types the two singular values remain below one and the denominator
+factor called $g$ in \cite{first} stays positive. The two
+four-by-four comparison matrices have strict margins, so the same
+upper bounds persist. This gives one neighborhood for the entire
+tail. In each remaining pair type the symmetric sign-even basis is
+unchanged in the two bisector coordinates, since the zero label
+remains zero and no new label is created. All its entries are
+continuous by the finite Gram formula and the pivots are positive
+at zero. Intersecting these finitely many neighborhoods proves
+the assertion. The labelled argument applies again.
+
+For the projected caps the graph tests include their boundaries.
+Under a sufficiently small change, no new vertices or edges can
+appear in these finitely many graphs. The inequalities
+\eqref{positive} are strict on the compact simplices of each
+clique, so still hold. A signed mark contributes at most one on
+the diagonal, and the off-diagonal products with it now have
+strict slack. Fix such a $\delta$.
+
+\subsection{Independent displacements of the directions}
+
+For $\eta>0$ small, replace $x_a$ by a direction in the spherical
+annulus of geodesic radii $(\eta,2\eta)$ around it, and $-x_a$ by
+one in the annulus $(4\eta,5\eta)$ around $-x_a$. Take rotationally
+symmetric smooth densities supported inside those annuli,
+independently given the original directions. Their different radii
+keep the two directions of a slot away from exact opposition even
+on the support. All other products are strictly between $-1$ and
+$1/2$ for $\eta$ sufficiently small relative to $\delta$.
+Every distribution on at most five distinct output indices has a
+smooth density by differentiating the finite product of the
+kernels under the integral.
+
+For the squares one can first fix all random seeds for these maps.
+In detail, use a Borel choice of orthogonal frames over the sphere,
+for example by a Householder reflection away from one pole, and
+apply the resulting rotations to independent seeds drawn around a
+fixed pole. A term of two output directions is then a bounded
+function of at most two original slots. Apply the labelled
+inequality and integrate the seeds. For the conditional squares,
+reveal the original slots of the marked indices and their seeds
+first. Apply the marked test with the remaining seeds fixed, then
+average. The resulting inequalities with the output marks alone
+follow by conditioning again. These conditioning steps only require
+joint distributions on the indices occurring in each term.
+In particular they do not posit a realization of all the slots.
+
+For \eqref{cap} with at most two original slots marked, use the same
+argument with the conditional squares as before. Suppose instead
+that three marked directions arise from three distinct slots.
+Reveal also the full original marked slots and all their displaced
+directions. The observed span $E$ is uniformly close to the original
+span because the finitely many original triple Gram matrices are
+positive definite. For each signed label $i$ the projected probes
+now have a distribution $\mu_i$ of total mass $m_i$ supported
+within $o(1)$ of their original projection, uniformly as
+$\eta\to0$. This uses the latent three-slot conditioning. The
+restriction to a cap may reduce the mass.
+
+There are only finitely many labels and marked Gram matrices.
+Thus the signed labels from which a given cap can receive any
+mass still lie in one of the tested cliques. Indeed any required
+vertex or edge inequality which is false in the original graph
+fails by a fixed positive amount, and all are closed conditions.
+The same reasoning applies to the two signs even when displacement
+is asymmetric. The strict comparison \eqref{positive} still holds
+when all $A_{ij}$ on a clique are increased by a sufficiently
+small common constant. These increased entries majorize
+$2p\cdot p'-1$ throughout the corresponding pairs of supports,
+including $i=j$. For directions of the marked slots themselves
+use single atoms of unit mass. Their diagonal entries are at most
+one and their mixed entries are nonpositive for small $\eta$
+by the strict slack after shrinking. Here we use their projections
+onto $E$, so this also covers the displaced mates of the marks.
+
+To finish, take $s_i=\int\lambda_z\,d\mu_i(z)$, writing the
+integrand as a function of its projection. Cauchy--Schwarz gives
+$s_i^2/m_i\le\int\lambda_z^2\,d\mu_i(z)$. Bound the squared
+norm of $\sum_i\int\lambda_z L_u(p_z)\,d\mu_i(z)$ by the mixed
+entry majorants above and \eqref{positive}. Including the marked
+atoms, the same comparison of the square of the mean to the mean
+itself gives \eqref{cap}. Averaging back over latent marks and the
+permutation completes Theorem~\ref{main}.
+
+\section{Using neighboring centers}\label{local}
+
+Here we explain the two deletions that led to the discrete law.
+Take minimum separation one, and call pairs at distance one contacts.
+Assume every contact $x,y$ forces the center $2x-y$. At every
+center assume also that distinct contact lines have products from
+the given grid in absolute value. No conditions are imposed on
+products of noncontact vectors.
+
+\begin{prop}\label{types}
+Exactly $799$ of the $801$ orbits in the first law of \cite{first}
+can occur individually at centers of such packings. They are the
+orbits of \code{fitted.json}. Each has a realization in which
+every set of at most four lines at every center is the restriction
+of one of the $799$ orbits.
+\end{prop}
+\begin{proof}
+Use the six lower triangle entries of \eqref{gram} and write
+$a,b,c,d$ now for four contact vectors at zero. The excluded
+rows are
+\[
+  (-1,-1,4,-4,-4,2),\qquad (-1,-1,4,-4,-2,4).
+\]
+In the first, $b,c$ and $-d,a$ touch. The forced centers
+$2b-c$ and $-2d-a$ are at squared separation $6/8$.
+In the second, the contacts force $p=2c-b$ and $2c$. These
+touch, giving $q=2c-2b$. The contact $-a,d$ gives $r=2d+a$.
+But $p,r$ are both at distance one from $q$ and
+$(p-q)\cdot(r-q)=3/8$.
+
+For each of the $799$ remaining rows take a basis with the
+indicated Gram matrix in a four-dimensional subspace.
+Write integer coordinates with respect to it. For $797$ rows use
+\[
+  P=\{z\in\Z^4:\ \text{at most one coordinate of }z\text{ is odd}\}.
+\]
+It is closed under $2x-y$ for all pairs. Test each of its five
+parity classes as a site, enumerating all nonzero integer vectors
+$z$ of squared length at most one by the bounds $z_i^2\le
+(D^{-1})_{ii}$ for the Gram matrix $D$. Check the separation for
+differences with admissible parity, and check the types of all
+subsets of at most four lines at each class.
+
+For the last two rows $(-1,-1,-2,-2,-4,-4)$ and
+$(-1,-1,-4,-2,-2,-4)$, join two basis indices when their
+absolute product is $1/2$. Keep only elements of $P$ with support
+a clique. The finite check now takes every pair of maximal cliques
+$C,D'$. A possible difference has support in $C\cup D'$ and parity
+the sum of zero or one basis label from each. Among nonzero
+integer vectors of length at most one with these conditions, the
+check finds only unit vectors supported on cliques. Within a clique
+one may orient the basis to have all products $1/2$, since a triangle
+of negative sign product would be singular. There a squared length
+is $(\sum z_i^2+(\sum z_i)^2)/2$, so unit vectors are signed basis
+vectors and their oriented differences.
+
+For touching $x,y$ supported on $C,D'$ respectively, $2x-y$ has
+the parity of $y$ and support contained in
+$(C\cap D')\cup\operatorname{supp}(x-y)$, a clique. At an even
+site the contacts are among the basis lines. At a site with odd
+coordinate $i$ the lines are a subset of the basis lines reflected
+perpendicular to the unit vector $e_i$. Indeed every contact with
+two coordinates involves $i$ and has the form
+$\pm(e_j-2(e_i\cdot e_j)e_i)$. Thus the local restrictions follow
+here as well. The enumerations are given in \code{realize.py}
+and \code{closure.py}.
+\end{proof}
+
+All these examples have at most five contact lines at each center.
+Proposition~\ref{types} concerns exclusions based on a single type.
+Multiplicity constraints and relations between different stars
+remain possible.
+
+\section{A four-slot inequality from binary coincidences}\label{rows}
+
+The following test is independent of the hierarchy and of other
+centers. Write $C$ for a symmetric integer matrix of order $n$
+with diagonal eight. In our application it is eight times the
+Gram matrix of a choice of one direction per line, or a rounding
+of that matrix. Let $p$ be the fraction of off-diagonal entries
+which are odd, and write $i\sim j$ if rows $i,j$ are equal
+modulo two. Define
+\[
+  D_0=\frac1n\#\{(i,j):i\sim j,\ C_{ij}\equiv0\bmod4\},\qquad
+  D_2=\frac1n\#\{(i,j):i\sim j,\ C_{ij}\equiv2\bmod4\}.
+\]
+Thus $D_0$ includes the diagonal. Coincident rows have even
+mutual entry.
+
+\begin{lemma}\label{walsh}
+If $C$ has rational rank at most an even $d$, then
+\begin{equation}\label{row}
+       \frac{n-2(n-1)p}{2^{d/2}}\ \le\ D_0+\frac13 D_2.
+\end{equation}
+If only the binary rank is known to be at most $d$, the same
+conclusion holds with coefficient one in place of $1/3$.
+\end{lemma}
+\begin{proof}
+The form modulo two is alternating. Divide by its radical to get
+a nondegenerate pairing $\omega$ in even dimension $r$.
+Coincident rows correspond exactly to equal images $a_i$ of the
+coordinate generators. Let $m_a$ be the multiplicities of these
+images. The matrix $H_{ab}=(-1)^{\omega(a,b)}$ has
+$H^2=2^r I$ by character orthogonality. Therefore
+\[
+  n-2(n-1)p=\frac{m\trans Hm}{n}
+       \le 2^{r/2}(D_0+D_2).
+\]
+This proves the binary assertion, and also \eqref{row} if $r\le d-4$.
+
+For the other cases take the free abelian group
+$L=\Z^n/\ker(C:\Z^n\to\Z^n)$ with its induced even integral
+form. It has rank at most $d$. In $L/2L$ the radical has
+dimension at most $d-r$, since the images of the generators span.
+If two generators have the same image in $L/2L$, their difference
+has norm squared divisible by eight, so $16-2C_{ij}$ is divisible
+by eight. Thus $4\mid C_{ij}$. When $r=d$ we have $D_2=0$.
+When $r=d-2$ each coincident class splits into at most four
+residues modulo $2L$, so $D_0\ge(D_0+D_2)/4$ by
+Cauchy--Schwarz. This gives
+$D_0+D_2/3\ge(D_0+D_2)/2$ as needed.
+\end{proof}
+
+\subsection{Computing upper bounds with two probes}
+
+Let $|C_{ij}|\in\{0,1,2,4\}$ for $i\ne j$. For an ordered
+distinct pair $i,j$ with $a=|C_{ij}|$ even, probe it by $k$
+outside the pair. Record the larger and smaller of
+$|C_{ik}|,|C_{jk}|$, negating the smaller if
+$C_{ij}C_{ik}C_{jk}<0$. Keep only labels with odd sum.
+Let $T$ be the vector of their proportions among all $n-2$ probes.
+For any vector $u_a$ of weights,
+\begin{equation}\label{square}
+       \ones_{\{i\sim j\}}\le(1-u_a\trans T)^2.
+\end{equation}
+Indeed on the left event $T=0$. For fixed $u_a$, averaging the
+right side is linear in four-slot probabilities.
+
+Write $d_a$ for the unconditional mass vector of $(a,\text{label})$
+and $Q_a$ for the joint masses of $a$ and two retained labels from
+distinct probes. Put
+\[
+  V_a=\frac{(n-3)Q_a+\diag(d_a)}{n-2}.
+\]
+This is the expectation of $\ones_{\{|C_{ij}|=a\}}TT\trans$.
+For the tables below $V_a$ is positive definite. Taking
+$u_a=V_a^{-1}d_a$ gives
+\[
+  R_a=(n-1)\left(\Pr(|C_{ij}|=a)-d_a\trans V_a^{-1}d_a\right),
+  \qquad D_0\le 1+R_0+R_4,\qquad D_2\le R_2 .
+\]
+This test also works for mixtures of actual codes, since the
+weights are chosen once for the averaged data.
+
+\begin{prop}\label{separate}
+The first law and the new discrete law cannot be the four-slot
+probabilities of mixtures of sets of lines in $\R^{16}$ for any
+size at least $1661$ and $1636$ lines respectively.
+\end{prop}
+\begin{proof}
+Here are rational comparisons from \code{rowcheck.py}, rounded
+outward. The two columns bound from below and above, respectively,
+the sides of \eqref{row} at $d=16$.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Law & Lines & Lower & Upper\\\midrule
+First & 1661 & 1.41252 & 1.41211\\
+New   & 1636 & 1.40408 & 1.40339\\
+First & 2160 & 1.83595 & 1.31851\\
+New   & 2160 & 1.85283 & 1.30901\\
+First & 2500 & 2.12447 & 1.19835\\
+New   & 2500 & 2.14400 & 1.17987\\
+\bottomrule
+\end{tabular}
+\end{center}
+A uniformly random subset of any larger realization would preserve
+the four-slot probabilities in expectation. This proves the claim.
+\end{proof}
+
+\subsection{Approximate products and the smooth laws}
+
+Suppose the products of unit vectors in $\R^{16}$ are within
+$\epsilon$ of the signed grid, and form $C$ by rounding eight
+times their products to the corresponding integers. We have
+\[
+ \begin{array}{ll}
+ \epsilon\le10^{-10} &\Longrightarrow
+                   \operatorname{rank}_{\F_2} C\le16,\\
+ \epsilon\le10^{-18} &\Longrightarrow
+                   \operatorname{rank}_{\Q} C\le16 .
+ \end{array}
+\]
+For the first assertion it suffices to treat principal minors of
+order $18$. If an alternating matrix over $\F_2$ has rank at
+least $18$, choose an off-diagonal one and take the nonsingular
+two-by-two principal pivot on its indices. The Schur complement
+is alternating and loses two in rank. Iterating finds a nonsingular
+principal minor of order $18$ in the original matrix.
+
+Before rounding, an $h$-by-$h$ submatrix is $X\trans Y$ with column
+norms $\sqrt8$ in dimension sixteen. Its singular values sum to at
+most $\|X\|_F\|Y\|_F=8h$, by Cauchy--Schwarz in singular vector
+bases. The rounding error has norm at most $8h\epsilon$, so every
+singular value changes by at most this. Its determinant after
+rounding is bounded in absolute value by
+\[
+  \left(\frac{8h}{16}+8h\epsilon\right)^{16}
+       (8h\epsilon)^{h-16}.
+\]
+This is strictly below one at $h=18$ with the first tolerance, and
+at $h=17$ with the second. Integrality proves the assertions.
+
+At $2160$ lines the upper estimates with coefficient one instead of
+$1/3$ are less than $1.752$ and $1.708$ respectively. Even the
+first tolerance therefore suffices to separate these laws here.
+At the smaller sizes of Proposition~\ref{separate} use the second
+tolerance.
+
+One can choose both perturbations in \Sec{smooth} small enough
+that every product across slots rounds back with the second
+tolerance. Even without labels the smooth laws so obtained cannot
+arise from mixtures of actual $5000$-point codes. Indeed a pair
+of directions of one slot is recognized by product below $-0.9$.
+In any realization there is at most one such partner per direction,
+since two partners would have mutual product at least
+$2(0.9)^2-1>1/2$. The pair marginal gives one on average, so
+almost surely every direction has a partner. Choose one direction
+uniformly and independently from each pair. The four-index
+probabilities for this sample come from the original probabilities
+conditioned on having no such pair among the four. The conditioning
+probability is constant since the matching is perfect.
+Rounding recovers the new discrete four-slot probabilities, a
+contradiction.
+
+\section{Verification and the scope of the separation}
+
+From the directory \code{circle/across} with the parent sources
+present, use the following commands. The first takes a worker
+count. System requirements are those of \cite{first}.
+\begin{Verbatim}[fontsize=\small]
+bash verify.sh 8
+python3 -ISB ../extend/audit.py fitted.json extension.json.xz
+python3 -ISB rowcheck.py ../both2500.json fitted.json
+\end{Verbatim}
+The first command compiles the two integer programs of \cite{first}.
+It verifies the geometry, the projected caps, the marked tests, the
+two endpoint estimates and the remaining pair matrices.
+The second and third checks only use Python's standard library.
+
+The separation tests concern specified distributions. To test the
+effect of a change in those distributions we added the matrices
+from \eqref{square} to a numerical search. At assumed binary rank
+$r$, the bounds tested include
+\[
+ \frac{n-2(n-1)p}{2^{r/2}}\le
+   1+R_0+R_2+R_4,\qquad
+ \frac{n-2(n-1)p}{2^{r/2}}\le
+   2^{16-r}(1+R_0+R_4).
+\]
+The second uses the same residue splitting as in \Lem{walsh}.
+At $r=16$ the first can be dropped. The search imposes all
+weights in \eqref{square} by a single block matrix for each
+bound. Its quadratic form at $(1,-u_0,-u_2,-u_4)$ is the sum
+of the unsimplified right sides minus the left side, restricted
+to the needed groups. This matrix is linear in the four-slot law.
+
+New tables \code{sgw14.json} and \code{sgw16.json} at $2500$ lines
+pass the corresponding two displayed inequalities and
+\eqref{positive}, as checked by \code{partial.py}.
+We have not used those tables for the all-degree pair theorem.
+There is no implication that these refinements of the test
+suffice for an actual code. The success of a cut on an earlier
+table need not survive reoptimization.
+
+\begin{thebibliography}{1}
+\bibitem{first} \main. Research draft, 1 January 2027.
+Companion text and certificate in \code{circle/infinite.pdf}
+and adjacent files.
+\end{thebibliography}
+\end{document}

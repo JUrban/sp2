@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 12:32 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 12:58 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Seek a transport for the entire grid accounting for mixed optima. The widest-layer theorem identifies which departures a sharp penalty has to allow. For the two-phase problem compare arbitrary interfaces with planar ones through their crossing edges and quantify what empty sites can pay.
+**First decision.** Try to use overlapping-window transport for the entire grid. The four-phase inequality is sharp in density despite the lack of a clique transversal. Look for an encoding that permits a large initial inequality to be corrected by moving small joint terms. A two-phase interface test alone would miss the first reductions in cost.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

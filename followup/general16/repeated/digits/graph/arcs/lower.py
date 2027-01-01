@@ -151,3 +151,28 @@ if __name__ == "__main__":
     initial()
     descent()
     last()
+
+
+def denominator():
+    # Build the prime powers directly using a sieve.
+    prime = bytearray([1]) * 65536
+    powers = [1] * 4
+    limits = [17000, 127, 1023, 65535]
+    for p in range(2, 65536):
+        if not prime[p]:
+            continue
+        for x in range(p * p, 65536, p):
+            prime[x] = 0
+        for i, n in enumerate(limits):
+            q = 1
+            while q * p <= n:
+                q *= p
+            powers[i] *= q
+    a, b, d, e = powers
+    J = a * (2 * b * d * e) ** 2
+    assert (J & -J) == 2**76 and J.bit_length() == 216734
+    print("Denominator bits", J.bit_length(), "binary valuation", 76)
+
+
+if __name__ == "__main__":
+    denominator()

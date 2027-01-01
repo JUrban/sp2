@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Charging exterior translates to Fourier coefficients},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}EXTERIOR TRANSLATES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\Tor}{\mathbb T}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}Charging exterior translates\\[2pt]
+to Fourier coefficients\par}
+\medskip
+{\sffamily\color{leaf}A denominator bound for the complementary distance bands in dimension sixteen\par}
+\bigskip
+
+Write $d(x,y)=|x-y|^2$, $Q(x)=|x|^2/2$ and $L_n=\operatorname{lcm}(1,\ldots,n)$. The mass of a set of sites is 256 times its upper uniform number density. Take the upper limit over expanding balls, allowing arbitrary centers. We also use mass along specified sequences of balls when the limit is taken there. Barnes--Wall at separation two has mass sixteen.
+
+\section{Results}
+
+\begin{theorem}\label{main}
+Let $P\subset\R^{16}$ have mass at least $15.998$ and all distinct-site squared distances in
+\begin{equation}\label{bands}
+                  \{4\}\cup\bigcup_{j\ge1}[4j+2,4j+4] .
+\end{equation}
+Set
+\[
+           J=L_{17000}\big(2L_{127} L_{1023} L_{65535}\big)^2.
+\]
+Then $Jd(x,y)$ is integral for every $x,y\in P$. After translation, $P$ lies on a lattice whose Gram matrix multiplied by $2J$ is integral.
+\end{theorem}
+
+In particular the reduced denominator of any squared distance has no prime above $65535$ and has at most $76$ factors of two. The integer $J$ has $216734$ binary digits. It is still large, but replacing the iterated powers of the previous result \cite{onegrid} by one explicit common multiple uses a different principle. We estimate the \emph{sum} of the masses in all translates of high order at once. Each translate uses a different Fourier coefficient of the mass in a single lattice. The key is how projection to a narrow arc affects that coefficient.
+\newpage
+
+\paragraph{One sign.}
+Say that $P$ has one sign if
+\begin{equation}\label{sign}
+           \sin(\pi d(x,y)/2)\le0\qquad (x,y\in P)
+\end{equation}
+or its reverse holds throughout. The bands in \eqref{bands} give the first choice and separation two. The next comparison works for both choices without separation.
+
+Let $K$ be a full lattice with $|v|^2\in4\Z$ throughout, so $K\cdot K\subseteq2\Z$. Set
+\[
+ M=2K^*,\qquad \lambda=256/\cov K=|M/K|^{-1/2},\qquad
+ X=P\cap M.
+\]
+Index the other translates of $M$ by characters of $K$. A site $y$ gives
+\[
+               \chi_y(v)=y\cdot v/2\bmod1,\qquad v\in K .
+\]
+Distinct translates give distinct characters. Order always means additive order, possibly infinite. Write $F$ for the mass in $X$ and $B_\chi$ for that in the translate of character $\chi\ne0$, along one sequence of expanding balls on which these limits exist. Let $C$ be the sum of the capacities $\lambda$ of classes of $K$ in $M$ with positive limiting mass, taking the individual limits on a further subsequence.
+
+\begin{theorem}\label{energy}
+Suppose $P$ has one sign and is in a finite union of translates of $M$. Then $C\le258$ and for every positive integer $k$
+\begin{equation}\label{bound}
+       12(F-3C/k)_+^2\sum_{\ord\chi\ge k} B_\chi
+                            \le C-F .
+\end{equation}
+For the infinite-order translates alone the same holds with $3C/k$ set to zero.
+\end{theorem}
+
+For example, the denominator proof starts at $F>11.99$. Even though no useful bound is assumed on the number of exterior translates, all those of order at least 128 together have mass below $0.59$. We can absorb all lower orders by passing from $M$ to $M/L_{127}$. One further application at order 1024 suffices to reach a lattice of mass at least $15.896$. In the last part we prove that a single qualifying site of large enough order against such a lattice subset is already impossible.
+
+Neither theorem proves the sharp mass bound of sixteen under \eqref{bands}. The proof uses a sign at every distance, an assumption still absent in the general sphere packing problem.
+\newpage
+
+\section{Two arcs and a first harmonic}
+
+Use turns on $\Tor=\R/\Z$, with $\e(t)=\exp(2\pi\mathrm i t)$. An arc has width equal to its length in turns. Write $\sinc x=\sin(x)/x$ with the continuous value at zero.
+
+\begin{lemma}\label{cosine}
+Let $\nu$ be a measure dominated by uniform probability on $\Tor$, of mass $m>0$ and supported on an arc of width $p\le1/2$ centered at $\theta$. Then
+\[
+       \frac1m\int\cos(2\pi(t-\theta))\,d\nu(t)
+               \ge \sinc(\pi m/2)\cos\pi(p-m/2).
+\]
+For $0<m\le p$, $0<n\le q$, $p+q\le1/2$ we have
+\begin{equation}\label{analytic}
+      \sinc(\pi m/2)\cos\pi(p-m/2)\ \sin\pi(p+q)
+                                \ge\sqrt{12mn}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The cosine integral is minimized by filling the two end intervals of length $m/2$ at density one. Indeed each value outside those intervals within the arc is at least every value on them. Integrate to get the first bound.
+
+For \eqref{analytic} reduce $q$ to $n$ and use log concavity in $p$ of the two trigonometric factors to take $p=m$ or $p=1/2-n$. In both cases the ratio to $\sqrt{mn}$ is nonincreasing under common dilation of $m,n$ until $m+n=1/2$. In the first case the ratio is
+\[
+      \frac{\pi(m+n)}{\sqrt{mn}}\,
+                  \sinc(\pi m)\sinc(\pi(m+n)),
+\]
+and in the second it is
+\[
+      \frac{\pi(n+m/2)}{\sqrt{mn}}\,
+                  \sinc(\pi m/2)\sinc(\pi(n+m/2)).
+\]
+Thus we only need $\sinc^2(\pi m)\ge12m(1/2-m)$ for $0\le m\le1/2$.
+By monotonicity of $\sinc$ and the alternating series for $1-\cos(2x)$ through degree eight, the left hand side is at least
+\[
+  \sinc^2(\sqrt{10}\,m)
+  \ge 1-\frac{10}3m^2+\frac{40}9m^4-\frac{200}{63}m^6
+  \ge 1-\frac{10}3m^2+\frac{18}5m^4 .
+\]
+Bound $m^4$ below by its tangent $(4m-1)/27$ at $1/3$. Subtracting $12m(1/2-m)$ gives a quadratic with positive leading coefficient and discriminant $-4/25$.
+\end{proof}
+\newpage
+
+\paragraph{Projection measures.}
+For a character $\chi:K\to\Tor$ of order $l$ let $\omega_l$ be uniform probability on its image if finite and uniform probability on $\Tor$ otherwise. We use $1/\infty=0$. Consider two measures $\nu,\nu'$ dominated by $\omega_l$, both nonzero, of masses $m,n$. Suppose
+\begin{equation}\label{cross}
+          \delta+u-v\in I\qquad(u\in\operatorname{supp}\nu,\
+            v\in\operatorname{supp}\nu'),
+\end{equation}
+where $I$ is one closed semicircle and $\delta\in\Tor$. We will use the two smallest containing arcs with widths $p,q$. For the comparison we assume $m>2/l$.
+
+\begin{lemma}\label{two}
+In these conditions the two arcs are unique and \eqref{cross} holds on their whole product. In particular $p+q\le1/2$. If $r=m^{-1}|\int\e(t)\,d\nu(t)|$, then
+\begin{equation}\label{finite}
+       \sqrt{m}\,r\sqrt n\,\sin\pi(p+q)
+                                \ge\sqrt{12}\,(m-3/l)_+ n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each support is in a closed semicircle. The first has more than two points and is therefore contained in a unique shortest arc of length at most $1/2$, contained in every closed semicircle holding the support. Indeed the complementary gap of length at least $1/2$ is unique. This first arc has positive length. The entire arc is permitted against each $v$, so the second support lies in an arc of length at most $1/2-p<1/2$. Filling its shortest containing arc, also unique, likewise preserves every test. The sum of their widths is at most $1/2$.
+
+At infinite order the bound follows from Lemma~\ref{cosine}. For finite $l$, omit the two extreme projections of the first support. At least $m-2/l$ mass remains. Smooth each remaining atom uniformly on a centered interval of width $1/l$. We obtain a measure of density at most one supported on the concentric arc of width $p-1/l$. Keep mass $m'=m-2/l$ from it. On the other side smooth \emph{all} atoms, giving a measure of density at most one in an arc of width $q+1/l$.
+
+The original cosine integral about the first center is at most $mr$ and at least the new cosine integral. The omitted contributions are nonnegative, and smoothing multiplies each retained cosine by $\sinc(\pi/l)\le1$. Apply both parts of Lemma~\ref{cosine} to $m',n$ and the new widths, whose sum has not changed. This gives
+\[
+               mr\sin\pi(p+q)\ge m'\sqrt{12m'n}.
+\]
+Multiply by $\sqrt{n/m}$ and use $(m')^{3/2}/\sqrt m\ge(m-3/l)_+$ by convexity.
+\end{proof}
+\newpage
+
+\section{Many translates at once}
+
+\begin{proof}[Proof of Theorem~\ref{energy}]
+In each class $a+K$ of $M$ let $m_a$ be the limiting fraction occupied, so
+\[
+            F=\lambda\sum_a m_a,\qquad C=\lambda\#\{a:m_a>0\}.
+\]
+Take fixed representatives $a$ for $M/K$. Filling every class with $m_a>0$ preserves the sign. Indeed $d\bmod4$ is constant on pairs of such classes. On this completion the operator with kernel $\exp(\pi\mathrm i d/2)$ and measure $\lambda$ per class has norm at most one, by the character table of $M/K$ with pairing $x\cdot y/2\bmod1$. Its imaginary part gives the same bound on $|\sin(\pi d/2)|$ by the sign.
+
+The second harmonic $\exp(\pi\mathrm i d)$ has norm at most $256$. For instance on $M/K$ the pairing is now doubled and the table norm acquires a factor equal to the square root of the size of the two-torsion, at most $2^8$. Both table comparisons allow row and column factors of modulus one. Sum $1\le\cos(2\theta)+2|\sin\theta|$ over the completion with $\theta=\pi d/2$ and divide by $C$ if nonzero. This gives $C\le256+2$.
+
+For each character of an exterior translate project the sites of $X$ in $a+K$ by $a+v\mapsto\chi(v)$. Normalize by the number of ambient points of that class in the ball. Pass to a common subsequence for weak limits $\nu_{a,\chi}$, also taking the analogous limits in all exterior classes needed below. Each limit is supported on the closure of the projections and dominated by $\omega_{\ord\chi}$. Indeed the corresponding ambient probability tends to $\omega_{\ord\chi}$ by translation invariance in expanding balls. For positive $m_a$ let
+\[
+                    r_{a,\chi}=\frac1{m_a}
+                              \left|\int\e(t)\,d\nu_{a,\chi}(t)\right|.
+\]
+Set $r_{a,\chi}=0$ at zero mass. By Bessel's inequality,
+\begin{equation}\label{Bessel}
+           \sum_{\chi\ne0}\lambda\sum_a m_a r_{a,\chi}^2\le C-F.
+\end{equation}
+Indeed, on each class these finitely many distinct characters together with the constant are asymptotically orthonormal in normalized counting measure. The mean of every nontrivial character tends to zero by translating the ball. The indicator has squared norm tending to $m_a$ and constant coefficient tending to $m_a$, so $\sum_{\chi\ne0}m_a^2r_{a,\chi}^2\le m_a-m_a^2$. Divide by $m_a$ when positive and sum with weight $\lambda$.
+\newpage
+
+Fix $\chi=\chi_y$ of order $l$ and $B_\chi>0$. In $y+b+K$ let $n_b$ be the limiting fraction occupied, so $B_\chi=\lambda\sum n_b$. Project by $y+b+w\mapsto\chi(w)$. For cross pairs
+\[
+  \frac14 d(a+v,y+b+w)\equiv
+            \frac14 |a-b-y|^2-\chi(v)+\chi(w)\pmod1 .
+\]
+This phase lies in a fixed closed semicircle, and this holds on the product of the two limiting supports since the condition uses all pairs. For $m_a>2/l$, $n_b>0$ apply Lemma~\ref{two}, reflecting the test as needed. Its arcs are determined separately by $a$ and $b$, of widths $p_a,q_b$. If no such $a$ exists, $F\le2C/l$ and this character needs no estimate.
+
+The phase at the centers of the arcs is at least $(p_a+q_b)/2$ turns inside the permitted semicircle, measured from either boundary. Rotate the midpoint of the semicircle to the positive real direction. Exponentiating gives
+\[
+        \Re\big(z_a \e(-a\cdot b/2) z'_b\big)
+                                          \ge\sin\pi(p_a+q_b)
+\]
+for unit complex factors $z_a,z'_b$. All other terms of the squared distance at the centers separate into row and column terms. Use weights $\sqrt{m_a}\,r_{a,\chi}$ on these rows and $\sqrt{n_b}$ on the columns. By the normalized table norm one and \eqref{finite},
+\begin{align*}
+ \sqrt{B_\chi}\left(\lambda\sum_a m_a r_{a,\chi}^2\right)^{1/2}
+ &\ge\lambda^2\sum_{m_a>2/l,\,n_b>0}
+     \sqrt{m_a}\,r_{a,\chi}\sqrt{n_b}\sin\pi(p_a+q_b)\\
+ &\ge\sqrt{12}\left(\lambda\sum_{m_a>0}(m_a-3/l)_+\right)B_\chi\\
+ &\ge\sqrt{12}\,(F-3C/l)_+B_\chi .
+\end{align*}
+Square and divide by $B_\chi$. Sum over the selected characters using \eqref{Bessel}. This proves both estimates.
+\end{proof}
+
+The proof uses the class fractions on the first side rather than simply the length of each arc. Without the factor $r_{a,\chi}$ in the row weight one can bound the product of the two masses separately for each shift. That estimate loses its force when the number of shifts is large.
+\newpage
+
+\section{An exterior point against a large lattice part}\label{lower}
+
+We need a variant of the weighted completion argument in \cite{onegrid}. We give all changed estimates to allow its use at slightly lower mass. The argument in this section is independent of Theorem~\ref{energy}.
+
+\begin{theorem}\label{high}
+Let $K$ be a full lattice with all squared norms divisible by four and $M=2K^*$. Let $X\subseteq M$ have separation at least two, one sign and mass at least $15.896$. If $t\in\R^{16}$ has $\sin(\pi d(x,t)/2)$ of one weak sign on $X$, then
+\[
+                        L_{65535}\, t\in K^* .
+\]
+The sign for this point may differ from that inside $X$.
+\end{theorem}
+
+\begin{proof}
+Assume the conclusion fails. The order of $t$ modulo $K^*$ is at least $65536$, as is that of $\chi_t$ on $K$. Translating by a site of $X$ preserves these assertions. In each class $a+K$ the test is one closed semicircle for $\chi_t$, so the upper fraction occupied is at most $\beta=1/2+1/65536$.
+
+Take limits of class masses on balls realizing $\mass(X)$, using a subsequence. As in \cite[Section 2]{onegrid}, multiply the limiting masses by $m/\mass(X)$ where
+\[
+                    m=31.79,\qquad m\beta<15.896 .
+\]
+This gives a union $T$ of the classes of positive weight, with total weight $m$ and measure $\mu$ on the classes. The weight of any class is at most $\lambda$, and the weight in each union of classes is at most twice the mass of its actual sites. The sign on $T$ is inherited from $X$ by the choice of period. The lattice $M$ is rational by the integral products on $K$.
+
+An even union is one with all squared distances even integers. Its maximum weight $A$ satisfies
+\begin{equation}\label{upper}
+                           A<28.96 .
+\end{equation}
+Indeed, an even union at this threshold gives an actual even subset of mass at least $14.48$. Translate one of its actual sites to zero. Let $L$ be the lattice generated by the translated \emph{whole union}. This is even integral by polarization and contains $K$.
+The proof of \cite[Theorem 1, Section 9]{circle} gives $L_{65535}\,t\in L^*\subseteq K^*$ in these coordinates. To check explicitly the use of an ambient even lattice there, put $\Delta=(\cov L)^2$. The occupied fraction is at least $14.48\sqrt\Delta/256$. For $\Delta\ge79$ this exceeds $1/2+1/65536$, and on each class modulo $2L$ the exterior character has order at least $65536$, impossible.
+\newpage
+
+For smaller determinant the rounded occupancy and root counts there leave only $\Delta=1,4,16,64$. Embed $L$ in an even unimodular lattice. The coordinate test on $D_{16}^+$ gives order dividing four, or on $E_8\oplus E_8$ the order on each factor is below $65536$ by the large-order estimate there. Hence the asserted multiple is in the dual of $L$, without needing the actual subset to generate $L$. This proves \eqref{upper}.
+
+\paragraph{First even union.}
+Use the operators and pair argument in \cite[Sections 3--5]{onegrid}. We give the revised table with exactly the same branches. The graph joins classes at non-even squared distance. At each row $s$ is a lower bound on weight, $\lambda_0$ an upper bound on the graph norm, $u$ the degree cutoff. Among the sites with degree at most $u$, test for a pair of denominator at least $J_0$ in $d/2$. The last columns give lower bounds without such a pair, or upon retaining the common even neighbors of such a pair in the current set.
+\[
+\begin{array}{c|rrrr|rr}
+ &s&\lambda_0&u&J_0&\text{without}&\text{with}\\\hline
+ 0&31.79&4&6.15&5&21.69&19.49\\
+ 1&20.27&1.415&2.5&3&15.28&15.27\\
+ 2&15.27&0.708&1.7&3&13&11.87\\
+ 3&11.87&0.158&1&3&11.57&9.87\\
+ 4&11.87&0.354&2.2&3&11.56&7.47\\\hline
+ 5&15.49&4/5&4&7&14.20&7.49\\
+ 6&15.49&4/3&4.5&7&14.20&6.49\\
+ 7&14.20&2/3&1.5&3&11.85&11.20\\
+ 8&11.20&1/3&2.4&3&10.98&6.40
+\end{array}
+\]
+The two bounds use $s(1-B(u/\lambda_0))$ and $s-2u$, with $B(v)=1/(4v-3)$ for $1\le v\le2$ and $1/(1+v^2)$ thereafter. In row 0 without a pair, anchoring costs at most $1.415$, leading to row 1. Each pair taken in rows 1 and 2 has denominator three or four. Continue from 1 to 2 with a pair, then to row 3 for two threes or row 4 otherwise. With a pair at row 0, anchoring after it costs at most four, giving row 5 for denominator five or row 6 otherwise. Pass from 5 or 6 to row 7 without a pair, then to 8 if there is a pair at 7.
+\newpage
+
+For the selected denominators $j$ put $b'=\prod j$, $g=\prod (j/\gcd(2,j))$. The common neighborhood after anchoring has weight at most $256/b'+2/g$ and graph norm at most $4/g$ by the copy argument there. With remaining denominators at most $l\ge2$ the norm is also at most $\csc(\pi/l)/g$. In rows 3, 4, 5, 6, 8 the last column is impossible by the same five lower bounds on $(b',g)$ as in \cite[Section 5]{onegrid}. At every terminal row without a pair the squared distances are integral and one loses at most $4.75/g$ to an even union by \cite[Lemma 5]{onegrid}. This gives $A\ge10.17$.
+
+\paragraph{Increasing the weight.}
+With $D$ the determinant of an even lattice containing $K$, let $h$ denote the weight in one of its translates. Apply exactly the algorithm of \cite[Sections 6--8]{onegrid}, with $m=31.79$. For clarity the table assumes $A<a$. Its second column bounds every $h$, and the third bounds $h$ except at $D=1,4,16,64$.
+\[
+\begin{array}{r|rr}
+ a&\max H_D&\max_{D\notin\{1,4,16,64\}} H_D\\\hline
+12&10.154&7.575\\
+16&11.352&8.246\\
+22&15.263&10.896\\
+26&21.181&16.886\\
+27.2&25.527&19.377\\
+27.6&26.960&20.027\\
+27.7&27.413&20.228\\
+28.96&28.960&25.600
+\end{array}
+\]
+The first seven rows successively rule out $A<a$, since the maximum even weight occurs on an even lattice. The last uses \eqref{upper}. All $10{,}816$ numerical bounds are rechecked by \href{lower.py}{\texttt{lower.py}}.
+
+We also have $h\le25.6$ at $D=4,16$ by \cite[Sections 9--10]{onegrid}. In the coordinate estimate there, the order on the sublattice of integral coordinates is at least $32768$, since it contains $2K$. This suffices since the final comparison
+\[
+             \frac1p+\frac7{12(1.6-p)}+\frac{40}{32768}<2
+                            \qquad(0.8\le p\le1)
+\]
+holds at the two endpoints and the left hand side is convex.
+\newpage
+At $D=64$ suppose $h>25.6$. The actual occupied fraction of this lattice would be above $0.4$, so every root component is $A_1$ by the same root estimates. The inequality $D(32+R)^2>255\cdot32^2$ for the number $R$ of roots then forces $R=32$. Write $a_1,\ldots,a_{16}$ for orthogonal roots of squared norm two. The lattice extends their span over $\Z$ by index $32$, because the root lattice has determinant $2^{16}$. The additional classes in the dual of the root lattice are expressed by adding half of selected roots. Some class distinguishes two axes, say it uses $a_1$ and omits $a_2$, since at most two classes treat all axes alike. Set
+\[
+                        e_1=(a_1+a_2)/2,\qquad e_2=(a_1-a_2)/2 .
+\]
+Then $e_1\notin L^*$ for this lattice $L$ and the four roots $\pm e_1\pm e_2$ are present. The same coordinate estimate at $n=2$ gives fraction at most $0.8/2$, a contradiction.
+
+\paragraph{The unimodular comparison.}
+We are left with $h=A$ on an even unimodular lattice, with
+\[
+                    27.7\le h<28.96,\qquad c=25.6
+\]
+where $c$ bounds the weight on any translate of a proper full sublattice containing $K$ as in \cite[Section 11]{onegrid}. We detail the adjustment of the last estimates of that paper. In its notation set
+\[
+              f=\frac32+\max\left(\frac h8,\frac h{3(h-c)}\right).
+\]
+In Lemma 13 there replace $5.5$ by $f$. Indeed $f>4.5$, odd orders and even orders at least six still cost at most $1.5+h/(3(h-c))$ in $h m_\chi$, and the dyadic capacity step at orders two and four only requires $h-c>2$. Thus the remaining characters are binary of defect $d_\chi\le4$, with the matching mass $p_\chi\le1/4$. The affine rank estimate in Lemma 14 there is unchanged, since
+\[
+                         14+2(27.7-16)>28.
+\]
+We still have $\sum p_\chi\le r/(h-c)$ on the exceptions with $r=7$ up to $h=28$ and $r=4$ above it.
+
+For $i=2770,\ldots,2895$ take the interval $[l,u]=[i/100,(i+1)/100]$, using $r=4$ on intervals starting at or above 28 and including $h=28$ in the preceding interval only. Use throughout an interval the constant upper estimate $f_*=1.5+\max(u/8,l/(3(l-c)))$ in place of $f$.
+\newpage
+
+The last comparison in \cite[Section 12]{onegrid} bounds $h(m-h)$ above by $(2+\sqrt V)^2$ for
+\[
+        V=f_*(256/l-1)+\frac{4r}{l-c}\left(\frac{2c}l-1\right)^2
+                  \left(\frac u4+\frac l{l-4}-f_*\right).
+\]
+Indeed $f_*<l/4$, so the endpoint convexity estimate for $0\le p_\chi\le1/4$ still applies. In all $126$ intervals
+\[
+      z=u(m-u)-4-V>0,\qquad z^2>16V
+\]
+by rational substitution. Thus $(2+\sqrt V)^2<u(m-u)\le h(m-h)$, a contradiction. This proves Theorem~\ref{high}.
+\end{proof}
+
+\section{Returning to the original sites}\label{end}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take balls realizing the mass of $P$. The initial construction of \cite[Lemmas 3 and 4]{finitebands} gives, after translation and passage to a subsequence, a part of $P$ of mass above $11.99$ on these balls with difference lattice $\Lambda$ containing that part. It has $2L_{17000}G_\Lambda$ integral. Also $P$ is covered by finitely many translates of $\Lambda^*$. Recall how the slightly stronger norm statement
+\begin{equation}\label{Lambda}
+                          L_{17000}|v|^2\in\Z\qquad(v\in\Lambda)
+\end{equation}
+follows there. The part is the set of sites of completed graph degree at most seven. Every squared distance in the part has individual denominator below $17000$, by the dual order estimate on the common even neighbors. Taking a site as origin and polarizing gives \eqref{Lambda} on the generated lattice.
+Take
+\[
+      K=2(\Lambda\cap\Lambda^*),\qquad M=2K^*=\Lambda+\Lambda^* .
+\]
+These are full lattices by rationality. The intersection $\Lambda\cap\Lambda^*$ has integral products, so $K$ satisfies the required norm condition, and $P$ lies in finitely many translates of $M$.
+Write $D=[\Lambda^*:\Lambda^*\cap\Lambda]$. The second harmonic bound of \cite[Section 2]{triple} on the initial part gives
+\[
+                        11.99<256/\sqrt D+2 .
+\]
+This estimate concerns only that part. To see it directly, the pairing $x\cdot y\bmod1$ on $\Lambda$ has kernel $\Lambda\cap\Lambda^*$. Its table on the quotient has norm the square root of the quotient order, with mass at most $256/\cov(\Lambda\cap\Lambda^*)$ per residue. This gives operator norm at most $256/\sqrt D$ in mass units. Use the bound one on the half-frequency sine as in Theorem~\ref{energy}.
+\newpage
+
+Thus $D<700$ and divides $L_{17000}$. All products of two members of $\Lambda^*$ become integral on multiplication by $D$, and all products between the two summands of $M$ are integral. With \eqref{Lambda} this gives
+\begin{equation}\label{M}
+                        L_{17000}|v|^2\in\Z\qquad(v\in M).
+\end{equation}
+
+Take the common subsequence of balls for the finitely many masses to follow. Apply Theorem~\ref{energy} first to $K$ and $k=128$. Every site of character order less than $128$ is in
+$M_1=M/L_{127}$, since multiplication by $L_{127}$ puts it into $M$. Hence
+\[
+        \mass(P\cap M_1)
+             \ \ge\ 15.998-\frac{258-11.99}{12(11.99-774/128)^2}>15.40 .
+\]
+Here and in the next comparison the inequalities hold along the chosen balls. Since $M_1=2(L_{127}K)^*$, apply the theorem with this new period and $k=1024$. In $M_2=M_1/L_{1023}$ we obtain
+\[
+        \mass(P\cap M_2)
+             \ \ge\ 15.998-\frac{258-15.40}{12(15.40-774/1024)^2}
+                         >15.896 .
+\]
+For every site $t$ of $P$, Theorem~\ref{high} now gives
+\[
+                 L_{65535}\,t\in(L_{1023} L_{127} K)^*
+                                             =\tfrac12 M_2 .
+\]
+Thus $2L_{65535} L_{1023} L_{127}P\subseteq M$. Apply \eqref{M} to differences and use polarization for the Gram matrix. This proves Theorem~\ref{main}.
+\end{proof}
+
+\paragraph{Scope.}
+The denominator reduction replaces an iterated exponent bound by a fixed integer that can be computed exactly. It does not impose a period on the packing. Theorem~\ref{energy} leaves an explicit loss on translates, and the large-order exclusion uses the detailed geometry of an even lattice. Neither step treats unrestricted mixtures of the two signs.
+\newpage
+
+\section{Checking the comparisons}
+
+The new program \href{lower.py}{\texttt{lower.py}} uses Python and the standard library. Run it from this directory with assertions enabled. It reuses \href{../last/descent.py}{\texttt{descent.py}} from the earlier work to suggest the eight determinant tables, then verifies each proposed upper bound independently, following the procedure of \href{../last/audit.py}{\texttt{audit.py}}. It checks all nine rows for the initial even union, all $8\cdot1352$ determinant caps, all $126$ binary intervals, and the two changes of lattice. The script \href{check.sh}{\texttt{check.sh}} runs the new calculations and the earlier checks for \cite{onegrid}. These computations verify finite inequalities only. The analytic arguments and their inputs are research drafts awaiting mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{finitebands} \emph{A finite list of rational exceptions for complementary distance bands}, \href{../finite/finitebands.pdf}{finitebands.pdf}. Lemmas 3 and 4.
+\bibitem{onegrid} \emph{A single rational lattice in the complementary distance bands}, \href{../last/onegrid.pdf}{onegrid.pdf}. Sections 3--12.
+\bibitem{circle} \emph{Large-order tests on $E_8$ and rationality in dimension sixteen}, \href{../../../anchor/phase/circle/circle.pdf}{circle.pdf}. Theorems 1 and 2, Section 9.
+\bibitem{triple} \emph{At most two additional shifts in complementary distance bands}, \href{../triple/triple.pdf}{triple.pdf}. Section 2.
+\end{thebibliography}
+\end{document}

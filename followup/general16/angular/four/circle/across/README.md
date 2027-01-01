@@ -46,3 +46,16 @@ python3 -ISB realize.py ../both2500.json
 ~~~
 
 For the exploratory search, `python3 -ISB closure.py ../both2500.json 16` propagates forced contact reflections through squared length 16 in cases with extra short vectors. A finite search without a contradiction is inconclusive. The positive constructions above verify the infinite sets.
+## Multiplicities across the two ends of a diagonal
+
+These two calculations are exploratory. Use Python with NumPy, SciPy, NetworkX and CVXPY. From here include both parent directories on the Python path.
+
+~~~sh
+export PYTHONPATH=..:../..
+python3 diagonal.py fitted.json 2500 2160
+python3 right.py fitted.json
+~~~
+
+For a diagonal joining two centers sharing a contact, let $t$ be eight times the product of the two unit vectors from the common center. Project its common neighbors to the sphere around the diagonal midpoint. Adjacencies of these neighbors are determined by contact triangles. Counts of paths of length two through a specified common neighbor use four vectors at that center. Reversal exchanges the diagonals. [Joint SDP](diagonal.py) · [Output](diag.log).
+
+For $t=0$ we also tried enumerating orthogonal components with nonpositive products. The proposed mixtures match the path statistics we tested. This is a feasibility screen only. It gives no proof of realizability or impossibility. [Component calculation](right.py) · [Output](right.log).

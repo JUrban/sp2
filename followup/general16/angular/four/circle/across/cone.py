@@ -9,7 +9,7 @@ from capspan import psd
 
 
 def negative(M, V, E, S):
-    # For minimal support, look for positive y_i=m_i(l_i.z-1) of sum below 1.
+    # For minimal support, look for positive y_i=m_i(l_i.z-1) of sum at most 1.
     a, b, c, d, e, f = M
     U = (d * f - e * e, c * e - b * f, b * e - c * d, a * f - c * c, b * c - a * e, a * d - b * b)
     den = a * U[0] + b * U[1] + c * U[2]
@@ -27,7 +27,7 @@ def negative(M, V, E, S):
         if h <= 0:
             return False
         cost += h * m
-    return cost < S * den
+    return cost <= S * den
 
 
 def test(T, labels, S, B, n):

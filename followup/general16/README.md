@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Local signed estimate for arbitrary packings](localize/signed/signed.pdf)** · [Hypotheses and review guide](localize/signed/README.md). Arbitrary unsaturated packings admit a fixed finite volume transfer with a remaining signed cost. It includes a positive tolerance, with optional averaging before excess is charged. The sharp conclusion still needs a bound on that cost.
+
 **[All shells seen from a vacancy](localize/classstar/README.md)** · [Proof](localize/classstar/shelllaw.pdf). The pointwise weight 512 fails at 528. Yet every vacancy of every periodic even solution at Barnes–Wall density on the reciprocal grid has weight 512 exactly. Its entire theta series is a convex combination of the two nonzero Barnes–Wall coset types. Also two restrictions on radial windows through squared radius five.
 
 **[Two translates in any Barnes–Wall orientation](localize/rotated/README.md)** · [Proof](localize/rotated/rotated.pdf) · [Reader response](localize/READER2.md). In any reciprocal Barnes–Wall grid, allow the two full candidate translates to belong to an arbitrarily rotated Barnes–Wall lattice. Whenever odd squared distances are possible the conflicts connect the whole graph. Theorem 1 counts all such shifts. Proposition 4 gives a local cost for every odd pair.

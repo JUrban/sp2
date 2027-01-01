@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 13:58 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 14:10 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Complete the signed transport on arbitrary packings. See localize/signed/plan.md for the logarithmic cutoff and the two-kernel argument. Grid windows now have an automatic all-shell equality test.
+**First decision.** Test whether phase mixtures force a quantitative price for odd pairs by varying individual corners of exclusion triangles. For more general packings, seek a way to pay for the signed costs in [the new local estimate](localize/signed/signed.pdf) without assuming a band restriction. The conclusion depends on the charge left after local averaging.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

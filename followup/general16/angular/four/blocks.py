@@ -2,7 +2,6 @@
 
 from itertools import permutations
 import numpy as np
-from scipy import sparse
 from supports import Tri, smat, ix, off, g
 
 grids = {

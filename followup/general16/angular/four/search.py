@@ -1,7 +1,6 @@
 """Numerical feasibility search for four-point arrays. Not a verifier."""
 
-import os, sys, time, json
-from pathlib import Path
+import os, sys, time
 import numpy as np
 from scipy import sparse
 import clarabel as cl

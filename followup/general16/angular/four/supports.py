@@ -5,11 +5,8 @@ vertices, and store their total probability.  The estimates acquired by
 linearization are used only to choose the support of a subsequent test.
 """
 
-import json
 import os
-from pathlib import Path
 import sys
-import time
 from itertools import combinations_with_replacement
 import clarabel as cl
 import numpy as np

@@ -14,7 +14,7 @@ It is enough to count on average. Five caps of sizes zero or two through five, o
 
 The proof uses four centers, including the center of the contact sphere. A squared distance $s\in(6,8)$ might occur in many contact spheres. If so, its shared neighbors must make many contacts among themselves. Counting these from either diagonal gives a correction to the angular price in terms of **triples** of neighbors. We found a rational combination of the projected harmonic inequalities through degree five that uses this correction, and certified the signs on continuous boxes. The two checkers use different polynomials for the computation of the zonal kernels, different subdivisions, and different methods to verify signs.
 
-The full problem under the displayed bands and the general packing problem remain open. Equation (10.2) of the paper gives a signed estimate under just the displayed bands. This draft and the analytic inputs should be reviewed independently.
+The full problem under the displayed bands and the general packing problem remain open. Equation (10.3) of the paper gives a signed estimate under just the displayed bands. This draft and the analytic inputs should be reviewed independently.
 
 ## Verification
 

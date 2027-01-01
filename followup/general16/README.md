@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A seven-clique criterion in the complementary distance bands](repeated/cap/joint/README.md)** · [Eleven-page proof](repeated/cap/joint/diagonals.pdf) · [Rational data](repeated/cap/joint/sixcap.json). If each opposite cap has at most six members, the sharp density bound holds under these bands. Five smaller caps can offset one cap of size eight or two of size seven. An inequality on triples of contact vectors counts the other diagonal of a quadrilateral of touching centers. Two exact checkers independently verify the continuous signs.
+
 **[A six-clique test under complementary bands](repeated/cap/degree/README.md)** · [Seven-page draft](repeated/cap/degree/six.pdf). A marked angular kernel allows one more mutually touching cap member, or arbitrarily many saturated caps under a local arithmetic test. A four-point table for 4330 passes the degree-sixteen and marked tests on a seven-product set on which we prove at most 4320 directions.
 
 [Four periodic tests of local scores](overload/README.md) include a two-site edit preserving exactly one overloaded vacancy per period at densities arbitrarily close to the proposed optimum. The [four-point comparison](angular/four/frames.pdf#page=8) now separates a formal size of 7100 from actual configurations using a conditional estimate.

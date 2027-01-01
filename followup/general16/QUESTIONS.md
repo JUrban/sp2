@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 08:17 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 08:54 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Work from actual obstructions, with the unlimited density problem primary. The four-direction comparison has two rigorous obstructions at the published 24-cell cutoffs. The geometric cuts now expose a third on the complementary bands, with a matching sharp result on a particular set of products. Seek a mechanism that persists on a wide range of products and in the absence of an exact distance gap. Test cross-center compatibility and the opposite-cap geometry first.
+**First decision.** The density question remains primary. A projected third-moment certificate for a contact star coupled to an opposite diagonal has crossed the six-member threshold under the complementary bands. At seven and eight the same angular tests leave a large gap. Look for actual global compatibility of those configurations and a way to use the signed prices even when the bands fail. Larger cutoffs require a new mechanism beyond repeating the four-direction tests.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

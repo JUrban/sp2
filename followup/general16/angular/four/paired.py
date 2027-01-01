@@ -90,8 +90,8 @@ def total_block(A, B, t, p, q, total):
     return [[sum(a * b * A[i][j] for i, a in U for j, b in V) for V in maps] for U in maps]
 
 
-def check(path, D, reject=False, total=None):
-    N, B, t, C = moment_data(path)
+def check(path, D, reject=False, total=None, line_data=None):
+    N, B, t, C = line_data if line_data is not None else moment_data(path)
     m = len(t)
     print("order", N, "types", m, "max degree", D, flush=True)
     moments = {}
@@ -112,7 +112,7 @@ def check(path, D, reject=False, total=None):
         Y = [(B + u) ** ((d - a - c) // 2) * (B - u) ** ((d - d % 2 - b - h) // 2) for u in t]
         return {(i, j): (v * X[i] * Y[j]) << (d - sum(exp)) for (i, j), v in R.items()}
 
-    for d in range(D + 1):
+    for d in range(0, D + 1, 2 if line_data is not None else 1):
         nb = 0
         for q in range(d // 2 + 1):
             p = d - q

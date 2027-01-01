@@ -45,6 +45,8 @@ def scale(A, b, reps):
     M = A.copy()
     for _ in range(7):
         r = np.sqrt(1 / np.maximum(np.abs(M).max(axis=1).toarray().ravel(), 1.0e-12))
+        if os.getenv("EMPTY"):
+            r[r == 1.0e6] = 1.0
         for k, l in reps:
             r[k : k + l] = np.exp(np.mean(np.log(r[k : k + l])))
         s = np.sqrt(1 / np.maximum(np.abs(M).max(axis=0).toarray().ravel(), 1.0e-12))

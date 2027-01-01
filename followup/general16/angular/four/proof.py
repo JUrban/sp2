@@ -10,6 +10,9 @@ examples = [
     ("mark6100.json", 6100, 2, 0),
     ("ten6300.json", 6300, 1, 10),
     ("twelve5450.json", 5450, 1, 12),
+    ("fourteen4800.json", 4800, 1, 14),
+    ("joint5750.json", 5750, 2, 14),
+    ("joint6050.json", 6050, 2, 14),
     ("compare6400.json", 6400, 1, 14),
     ("compare6050.json", 6050, 1, 16),
     ("compare5800.json", 5800, 1, 14),
@@ -27,5 +30,7 @@ for path, N, b, D in examples:
     verify(path, marks=b)
     assert not risk(path)
     reject = path in ("s6100.json", "w5700.json")
-    check(path, D + int(reject), reject, total=16 if path.startswith("compare") else None)
+    check(
+        path, D + int(reject), reject, total=16 if path.startswith(("compare", "joint")) else None
+    )
 print("All comparisons verified", flush=True)

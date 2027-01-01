@@ -1,0 +1,342 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The non-even graph at arbitrary denominators},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THE NON-EVEN GRAPH AT RATIONAL ORDERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Tor}{\R/\Z}
+\newcommand{\odd}{\mathrm o}
+\newcommand{\la}{\lambda}
+\newcommand{\M}{\mathcal M}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}The non-even graph at arbitrary denominators\par}
+\medskip
+{\sffamily\color{leaf}A uniform operator inequality and a large arithmetic subset\par}
+\bigskip
+
+\section{Statement}
+Let $P$ be a set of sites in $\R^{16}$. Assume either
+\begin{equation}\label{band}
+             \sin(\pi |x-y|^2/2)\le0\qquad (x,y\in P)
+\end{equation}
+or its reverse throughout. Join pairs at squared distances outside $2\Z$. On a finite subset $A$ write $\la(A)$ for the largest eigenvalue of the adjacency matrix, taken as zero on the empty set. Define the site mass and the graph norm in matching units by
+\[
+  \mass(P)=\limsup_{B}\frac{256\#(P\cap B)}{\vol B},
+      \qquad
+  \M(P)=\limsup_{B}\frac{256\la(P\cap B)}{\vol B},
+\]
+using the supremum over balls of each radius and taking the upper limit as the radius tends to infinity. The Barnes--Wall benchmark for sites of separation two is $\mass(P)=16$.
+
+\begin{theorem}\label{main}
+Suppose $P$ is contained in a finite union of translates of a full lattice with rational Gram matrix. With either sign as above,
+\[
+                            \M(P)\le 4 .
+\]
+This includes every set with squared distances of bounded rational denominator. No bound on the denominator enters the constant. Offsets can be irrational.
+\end{theorem}
+
+\begin{cor}\label{real}
+Suppose $P$ is two-separated, satisfies \eqref{band} and has $\mass(P)\ge16$. At most a quarter of all ordered pairs in growing balls realizing the mass have non-even squared distance, in the upper limit.
+\end{cor}
+
+Indeed the finite-union hypothesis follows from \cite[Theorem 1]{endpoint}, since the mass exceeds $16\cdot20071/24576$. Apply the norm bound to the all-ones vector. A stronger conclusion on an actual subset is given in Section~\ref{extraction}. The main advance over the dyadic bound of \cite{dyadic} is a joint estimate on two sets of odd-order labels. The sign still plays a central role. Neither the sharp bound under \eqref{band} nor unrestricted sphere packing optimality follows at present.
+\newpage
+\section{The colors}\label{colors}
+
+Write $I$ for the closed semicircle $[-1/2,0]$ or $[0,1/2]$ modulo one with the prescribed sign. Use finite abelian groups with a quadratic form $q$ in $\Tor$, homogeneous under integer multiplication, and with nonsingular polar pairing $\beta(x,y)=q(x+y)-q(x)-q(y)$. Nonsingularity means that pairing identifies the group with its character group. Use an orthogonal sum
+\[
+                         D=R\perp O,\qquad g=\sqrt{|D|}.
+\]
+Here $O$ has odd order. The group $R$ has order a power of two, has $|R[2]|\le4$, and has no nonzero vector with zero $q$. We will use the types $0$, $(\Z/2)^2$ and $\Z/4\oplus\Z/2$ only. Call a set $S\subset D$ allowed if $q(s-t)\in I$ for every $s,t\in S$. Denote odd components by subscripts $\odd$.
+
+\begin{lemma}\label{one}
+Every allowed $S$ has $|S|\le 4g$. If $q(s_{\odd})=0$ throughout, then $|S|\le3g$. Each fixed odd component supports at most $2\sqrt{|R|}$ colors in $S$.
+\end{lemma}
+
+\begin{proof}
+The last claim is immediate for $|R|\le4$. At order eight take an order four element $e$. Then $q(2e)=1/2$, so $\beta(e,e)$ has order four. A generator $f$ of the orthogonal complement of $e$ has $q(f)$ an odd quarter, since neither $f$ nor $f+2e$ can be singular. Of these two vectors one has forbidden phase. Translation by it sends an allowed set in $R$ disjointly off itself, giving a bound of four colors.
+
+On pairs from $S$ put $\theta=2\pi q(s-t)$ and sum
+\begin{equation}\label{trig}
+             1\le\cos(2\theta)+2|\sin\theta|.
+\end{equation}
+The sine has fixed sign. The matrix of $\exp(\mathrm i\theta)$ on $D$ has norm $g$, since removing unit diagonal factors gives a character table. For the second harmonic the same argument gives norm $\sqrt{|R[2]|}g\le2g$ as each character occurs with multiplicity $|R[2]|$. This proves the first assertion.
+
+If $R=0$ the two norms are $g$ and the estimate is already $3g$. If $q$ takes an odd quarter on $R[2]$, the second harmonic changes sign on translating one variable by the corresponding element. It annihilates the symmetric part of the indicator of $S$ under this translation. The antisymmetric part has squared norm at most $|S|/2$ by nonnegativity. This gives $3g$ again.
+It remains that $R$ has exponent two and $q$ on it is half-integral. Under the singularity hypothesis on odd components the phase on $S\times S$ is
+\[
+           q(s_R-t_R)-\beta(s_{\odd},t_{\odd}).
+\]
+Use this formula on the whole group to estimate the sum on $S$. The harmonic norms are unchanged by this replacement, which just removes diagonal factors in the odd variables. Under negation of the odd component in one variable the cosine in \eqref{trig} is even and the sine is odd. Thus the former uses only the even part of the indicator and the latter only the odd part. With the coefficients in \eqref{trig} both norms are at most $2g$. This proves even $|S|\le2g$ in this case.
+\end{proof}
+
+\newpage
+\section{Two sets with all cross differences singular in the odd part}
+
+\begin{lemma}\label{two}
+Let $S,T$ be nonempty allowed sets in $D$ such that
+\[
+           q(s_{\odd}-t_{\odd})=0\qquad (s\in S,\ t\in T).
+\]
+Then $|S|+|T|\le4g$.
+\end{lemma}
+
+\begin{proof}
+First suppose the odd differences within $T$ are all singular. Translate a point of $T$ to zero together with both sets. Both sets now have singular odd components. In $O$ let $H$ be generated by the odd components in $S$. Those in $T$ span a totally singular group in $H^\perp$, by polarization. If the odd differences in $S$ are singular as well, the combined span is totally singular and has size at most $\sqrt{|O|}$. The fiber bound from \Lem{one} suffices on each set.
+
+Otherwise put $U=H\cap H^\perp$. The nonsingular quotient $H/U$ has order at least nine. Indeed it contains two singular vectors of nonzero product, and if the product has order $b>1$, the combinations with coefficients $0,\ldots,b-1$ are distinct by pairing back against the two vectors. A totally singular group in $H^\perp$ has size at most
+\[
+   |U|\sqrt{|H^\perp/U|}=\sqrt{|O|/|H/U|}.
+\]
+Thus $|T|\le 2g/3$, whereas $|S|\le3g$ by \Lem{one}. Interchanging the sets deals with the other one-sided case.
+It remains that both sets have a nonsingular odd difference. Now let $H$ be generated by the odd \emph{differences} in $S$. The odd differences in $T$ are in $H^\perp$ by subtracting four cross values. Put
+\[
+  U=H\cap H^\perp,\qquad
+  w=|H/U|,\qquad v=|H^\perp/U|,\qquad
+  |O|=|U|^2wv.
+\]
+We have $w,v\ge3$ since $q$ is zero on $U$ (the polar square vanishes and two is invertible). Translate each odd set into its containing subgroup independently, preserving its internal differences, then reduce modulo $U$. The projected color sets on $R\perp(H/U)$ and $R\perp(H^\perp/U)$ are allowed and each projected color has at most $|U|$ lifts. By \Lem{one},
+\[
+               |S|/g\le4/\sqrt v,\qquad |T|/g\le4/\sqrt w .
+\]
+When both orders are at least five this is enough.
+
+If $w=3$, write possible odd labels of $S$ before either translation as $s_0+u+i\delta$, where $s_0$ is fixed, $u\in U$, $i=0,1,2$ and $\delta$ generates $H/U$. For each $u$ at most two of these three labels can occur. Indeed after subtracting one fixed opposing odd label, the three quadratic values must vanish for occurrence but their second difference is $2q(\delta)\ne0$. Now \Lem{one} gives $|S|/g\le4/\sqrt{wv}\le4/3$. Together with $4/\sqrt3$ on $T$ this suffices. For $v=3$ use the same argument on $T$, in its containing translate of $H^\perp$.
+\end{proof}
+\newpage
+
+\section{The scalar induction with colors}
+
+We use the finite setup of \cite{dyadic}. Take triples
+\[
+      (b,a,p),\qquad 0\le b<m,\quad a\in D,\quad p\in\Z/m,
+\]
+where $m$ is a power of two including one and $b$ is integral. Require that the occurring colors at each $b$ form an allowed set. For all pairs of triples require
+\begin{equation}\label{scalar}
+         f(b,a;b',a')+(b-b')(p-p')/m\in I\bmod1,
+\end{equation}
+where $f$ is rational modulo one with odd component $q(a_{\odd}-a'_{\odd})$. Here the odd component in $\Q/\Z$ is the part of odd order, using the direct sum with the subgroup of elements of order a power of two.
+
+\begin{lemma}\label{ind}
+There are at most $4gm$ triples.
+\end{lemma}
+\begin{proof}
+The case $m=1$ follows from \Lem{one}. Split by parity of $b$. On each side project by halving $b$ with rounding down and reducing $p$ modulo $m/2$. Condition \eqref{scalar} holds at the new modulus with $f$ restricted to the side, and with unchanged odd components. By induction each projected side has size at most $2gm$. If one side is empty or neither projection has repetitions we are done, since a projection has at most two preimages.
+
+A repetition has both $p,p+m/2$ at some $(b,a)$. Against every triple on the other side these give opposite phases, so both must be endpoints. This has two consequences.
+\begin{itemize}
+\item At each $(b',a')$ on the other side only one $p'$ modulo $m/2$ is possible. Conversely when the other side is nonempty each $(b,a)$ has at most one repeated projection. This uses the oddness of $b-b'$.
+\item The odd parts of the two colors have singular difference. Indeed each endpoint has zero odd component.
+\end{itemize}
+If only one side repeats, pair up its $m/2$ indices $b$ bijectively with those on the other side. At each matched pair the number of repeated colors and the number of opposite colors sum to at most $4g$ by \Lem{two}, using \Lem{one} if either set is empty. Thus the repetitions and the opposite projected side together have size at most $2gm$. Add the first projected bound. If both sides repeat, apply this joint bound in both directions. It counts both projections and all extra triples, giving $4gm$ as required.
+\end{proof}
+\newpage
+\section{A graph bound on rational lattices}
+
+\paragraph{Finite table.}
+Let $A$ be a finite abelian group of order a power of two and use labels $\chi\in\widehat A$ with values in $\Tor$. Consider triples $z=(\chi,a,u)$ with $a\in D$, $u\in A$. Assume the colors at each $\chi$ form an allowed set, and assume
+\[
+       F(\chi,a;\chi',a')+(\chi-\chi')(u-u')\in I
+\]
+on all pairs, where $F$ is symmetric rational modulo one with odd component $q(a_{\odd}-a'_{\odd})$. Join nonendpoint pairs. For nonnegative weights $w_z$ we claim the ordered sum satisfies
+\begin{equation}\label{table}
+                  \sum_{z\sim z'}w_z w_{z'}
+                           \le 4g |A|\sum_z w_z^2 .
+\end{equation}
+
+We recall the Fourier argument to specify the constants. Assign two different labels to the coset of the cyclic subgroup generated by their difference. On a given coset $\chi_0+\langle d\rangle$, write $\chi=\chi_0+bd$, $0\le b<n$, for a generator $d$ of order $n$. Exactly the pairs with opposite parity of the indices are assigned to it. Put $p/n=d(u)$. Call $(b,a,p)$ active if at least one pair with a triple of opposite parity is a nonendpoint. An active projection cannot have its opposite $p+n/2$ present at $(b,a)$ because this toggles the phase by $1/2$. Therefore reducing $p$ modulo $n/2$ and halving $b$ with rounding down is injective on the active projections in each parity. Apply \Lem{ind} at $m=n/2$ separately on each side. There are at most $2gn$ active projections per side.
+
+At a colored label let $v_p$ be the sum of weights over its projection $p$. Use the energy at all generators of the subgroup,
+\[
+    \sum_{t\bmod n,\ t\ {\rm odd}}
+       \left|\sum_u w_{(\chi,a,u)}\exp(2\pi\mathrm i td(u))\right|^2
+       =\frac n2\sum_{p=0}^{n/2-1}(v_p-v_{p+n/2})^2 .
+\]
+This is at least $n/2$ times the sum of $v_p^2$ over active projections. The square of the total active weight per side is thus at most $4g$ times the energy there. The ordered sum on the coset is at most the sum of those two squares. For each fixed label the generators used in this way partition the nonzero frequencies, each generating its own subgroup. The same-label contribution is at most $4g$ times the zero-frequency energy by \Lem{one} and Cauchy--Schwarz. Now \eqref{table} follows by character orthogonality.
+
+\newpage
+\paragraph{Arithmetic realization.}
+For sites contained in a translate of a rational lattice, translate a site to zero and scale positions by $1/\sqrt2$. Now mass is ordinary number density, and the phase is $Q(y-y')\bmod1$ with $Q(y)=|y|^2/2$. Call the scaled set $Y$. It lies on a full rational lattice $J$. This setup also covers bounded denominators of squared distances. Indeed in their affine span the differences generate a rational lattice by polarization, being contained in a multiple of the dual of the lattice on any basis of differences. One can add an orthonormal basis of the complementary space.
+
+Choose a multiple $L_0$ of $J$ that is even integral and pairs integrally with $J$. Enlarge it to a maximal even integral lattice $L$ using only extensions of index a power of two. This terminates by determinants. With $D=L^*/L$ and the induced $q=Q\bmod1$, the two-primary part $R$ has no nonzero singular element, since otherwise one could enlarge $L$ again. Its types are those of Section~\ref{colors}. Indeed the first paragraph of the proof of \cite[Lemma 6]{dyadic} uses only extensions of order two. Explicitly, on the radical of $L/2L$, $Q\bmod4$ is well defined, with no nonzero zero by halving. On the kernel of its reduction modulo two, $Q/2\bmod2$ is an anisotropic quadratic form, so this kernel has dimension at most two. The radical has even dimension, so at most two. No Smith factor is divisible by eight as then one such vector would pair into $8\Z$ and could be halved. Two factors divisible by four would make $Q/2\bmod2$ linear on a radical of dimension two, again impossible. This proves the claimed list.
+
+Take $r$ with $2^r L\subset L_0$ and use $A=L/2^r L$. For a coset of $L$ meeting $Y$ take as label the character $\chi(k)=y\cdot k\bmod1$ on $A$. At fixed $\chi$ the differences of cosets belong to $D$. To choose colors consistently, split each $y\bmod L$ in $(\Q L)/L$ into its dyadic and odd components. The odd component belongs to $O\subset D$ since $2^r y\in L^*$. For each label fix a common base dyadic component, taken from one of its cosets. Subtracting it leaves a color $a\in D$ with the original odd component. Thus colors at a label are distinct on cosets and form an allowed set.
+
+Choose a representative $v_{\chi,a}$ of each coset. The phase on writing sites as $v_{\chi,a}+u$, $u\in L$, is precisely that of the finite table with $F=Q(v_{\chi,a}-v_{\chi',a'})\bmod1$. Its odd component is as required. Indeed representatives of odd components in $L^*$ pair to dyadic numbers with all dyadic lifts in $L[1/2]$. In a ball of volume $V$ there are at most $V/(g|A|)+o(V)$ sites per triple, by the covolume of $2^rL$. Sum arbitrary nonnegative weights within triples and use Cauchy--Schwarz and \eqref{table}. The norm is at most $4V+o(V)$, proving Theorem~\ref{main} in the rational case.
+\newpage
+\section{Irrational offsets and simultaneous control of masses}\label{realcase}
+
+We adapt the approximation of \cite[Section 4]{endpoint}. To control a spectral radius we keep upper bounds on \emph{each} part simultaneously. This is possible because the rational norm inequality requires no separation.
+
+Continue in the scaled coordinates. Group the finitely many offsets by rational difference in the given lattice basis. Pass to a common sublattice $\Lambda$, splitting parts further, so that $\Lambda$ is even integral and differences of offsets in the same group pair integrally with $\Lambda$. Write the nonempty parts as $f_i+Z_i$, $Z_i\subseteq\Lambda$, in distinct cosets. Between different groups the character
+\[
+        \alpha_{ij}(u)=(f_i-f_j)\cdot u\bmod1\quad (u\in\Lambda)
+\]
+has infinite image by rationality and nonsingularity of the Gram matrix. On such pairs the phase is
+\begin{equation}\label{cross}
+         Q(f_i-f_j)+\alpha_{ij}(u)-\alpha_{ij}(v)
+                    \quad (u\in Z_i,\ v\in Z_j).
+\end{equation}
+Within a group the phase depends only on the two parts.
+
+Make a symmetric matrix $B$ of zeros and ones on parts, joining all pairs from different groups and the nonendpoint pairs of parts within each group. Its diagonal is zero. For masses $x_i$ let
+\[
+    \rho(x)=\la_{\max}\big((\sqrt{x_i x_j}\, B_{ij})_{ij}\big).
+\]
+This is continuous and nondecreasing in every coordinate by nonnegativity. On any ball the normalized graph norm is at most $\rho(x)$ for the actual masses $x_i$ in that ball, by completing the pairs across groups and summing over each part. We show that all subsequential mass vectors are dominated coordinatewise by a vector $s$ with $\rho(s)\le4$.
+
+\paragraph{Enlarge the supports.}
+For each unordered pair from different groups choose an orientation $i,j$. Let
+\[
+  K_i^{ij}=\bigcap_{v\in Z_j}(I-Q(f_i-f_j)+\alpha_{ij}(v)),
+  \qquad
+  K_j^{ij}=\bigcap_{a\in K_i^{ij}}(Q(f_i-f_j)+a-I).
+\]
+These closed sets contain the corresponding images of $Z_i,Z_j$ under $\alpha_{ij}$. Both have finite boundary since the complement of an intersection of closed semicircles is a union of open semicircles and has at most two components. Every pair of values in these enlarged sets still passes \eqref{cross} with phase in $I$. If the first value has distance at least $\tau>0$ from the boundary of $K_i^{ij}$ then the phase is at least $\tau$ from the endpoints of $I$, for small $\tau$.
+\newpage
+
+In part $i$ now allow every $u\in\Lambda$ passing all its enlarged support restrictions. Their joint frequency exists uniformly in growing balls and in growing lattice blocks. Indeed take the homomorphism collecting the finitely many characters for this part. In the compact closure of its image the values are distributed according to normalized Haar measure. To see it, any nonconstant character on that closure pulls back to a nontrivial character on $\Lambda$, whose average tends uniformly to zero by translating the ball or block by one lattice vector on which it is nontrivial. Approximate continuous functions by trigonometric polynomials. Each individual coordinate has full circle image on the closure, so the finitely many boundary conditions have measure zero. This also covers a part with no restrictions.
+
+Write $s_i$ for this frequency divided by $\cov\Lambda$. Every limiting mass vector of the original parts is coordinatewise at most $s$. If instead we require a margin $\tau$ from all the support boundaries, the corresponding densities tend to $s_i$ as $\tau\downarrow0$, by the same distribution argument.
+
+\paragraph{Close a common block.}
+Fix $\tau$ and take $m\to\infty$ such that all $m f_i\cdot w$ approach integers simultaneously for basis vectors $w$ of $\Lambda$. Such $m$ exist by compactness, taking differences of a convergent subsequence in a finite torus. For each group choose one offset and adjust its pairings with this basis by $o(1/m)$ to multiples of $1/m$. Apply the same adjustment vector to all offsets of that group. The resulting $f_i'$ have rational coordinates in $\Lambda$ and pair integrally with $m\Lambda$. This uses the integer pairing property within each group.
+
+Take every allowed $u$ with margin $\tau$ in one coordinate block $[0,m)^{16}$ of $\Lambda$, using the corresponding part's conditions. Place $f_i'+u$ and repeat with periods $m\Lambda$. For large $m$ the offsets stay in distinct cosets of $\Lambda$. Within a group phases are unchanged, and between groups the phase change on the block is $o(1)$ since the displacement is $o(1/m)$ and the diameter is $O(m)$. The margin therefore maintains the required sign and keeps every cross-group phase off the endpoints. All phases are preserved under repetition by construction.
+
+On this periodic set the norm in mass units equals $\rho$ of its part densities, since precisely the part pairs prescribed by $B$ are joined. The rational result bounds it by four. Take the large-block limit, then $\tau\downarrow0$, to obtain $\rho(s)\le4$. This proves Theorem~\ref{main}. In particular it bounds the completed graph $B$ even if some actual pairs across different irrational groups are endpoints.
+\newpage
+\section{An absolute denominator without any input grid}\label{extraction}
+
+For an integer $n\ge1$ abbreviate $L_n=\operatorname{lcm}(1,\ldots,n)$. Return to the original coordinates.
+
+\begin{theorem}\label{core}
+For any packing as in Corollary~\ref{real} with $F=\mass(P)\ge16$, there exist actual subsets $C\subseteq P'\subseteq P$ satisfying
+\[
+\begin{array}{c|c|c}
+  \text{set}&\text{lower bound on mass}&\text{all squared distances}\\ \hline
+   C & 3F/4 & \text{each has denominator below }17000\\
+   P' & F-1.452 & \text{each has denominator dividing }
+                                L_{17000}L_{1600000}^2
+\end{array}
+\]
+In particular the power of two in any denominator on $P'$ is at most $2^{54}$.
+\end{theorem}
+
+\begin{proof}
+Use the finite parts of Section~\ref{realcase} and balls realizing $F$, passing to simultaneous limits of all part masses. Write $\mu$ for their sum on each union of parts. Complete the graph using $B$ as in that section. Its integral operator $G$ on these parts with measure $\mu$ has norm at most four. Here $(Gf)_i=\sum_j B_{ij}\mu_j f_j$, with $\mu_j$ the mass at $j$. Include all parts in statements about the geometry, even those of zero mass. A missing edge of $B$ guarantees an even squared distance.
+
+Put $d=G\mathbf1$ and let $C$ be the set of sites with $d\le7$. Write $H=\mu(C)$ and $b=F-H$. We first show $H\ge 3b$. If $b>0$, set $f=\mathbf1_{P\setminus C}$ and $a=\langle f,Gf\rangle/b$. Then $0\le a\le4$ and
+\[
+       (7-a)b\le\langle \mathbf1_C,Gf\rangle
+                      \le\sqrt{4H(4-a)b}.
+\]
+The second inequality is Cauchy--Schwarz for the positive semidefinite form $4\,\mathrm{Id}-G$, using nonnegative entries of $G$. Thus $a<4$ and $H/b\ge3$, since $(7-a)^2-12(4-a)=(a-1)^2$. In particular $H\ge12$.
+
+For $x,y\in C$ the mass of sites joined to neither is at least $F-14\ge2$. These sites lie within one group of rationally related offsets. Their differences generate a full rational lattice $M$ and pair integrally with $v=x-y$ by subtracting four even squared distances.
+\newpage
+
+Use \cite[Lemma 8]{dyadic}, whose proof requires only rationality of the lattice of differences and the sign. We recall the estimate here. If $v\in M^*$ has order $l$ modulo $M$, any set in a translate of $M$ obeying the sign condition has mass at most
+\begin{equation}\label{order}
+                              (256+2\sqrt2)/\sqrt l .
+\end{equation}
+Indeed, for $t=1,1/2$ put $K_t=M\cap t^{-1}M^*$ and $D_t=[M^*:tK_t]$. The matrix $\exp(\pi\mathrm i t|x-y|^2)$ in a ball of volume $V$ is a character table of $M/K_t$ up to diagonal factors and repetitions. Multiplicity at most $V/\cov K_t+o(V)$ gives norm at most $t^8 V/\sqrt{D_t}+o(V)$ by orthogonality. Summing \eqref{trig} with $\theta=\pi|x-y|^2/2$ bounds the mass by $256/\sqrt{D_1}+2/\sqrt{D_{1/2}}$. Since $D_1v$ and $2D_{1/2}v$ are in $M$, \eqref{order} follows.
+
+Consequently $l\le(259/2)^2<17000$. Since $l|v|^2$ is integral this proves the first assertion. Put $M_C=\Z(C-C)$. Every vector of $M_C$ has squared length in $L_{17000}^{-1}\Z$, by polarization after fixing a site of $C$.
+
+For $x\in P$ write $Z_x$ for the sites in $C$ not joined to $x$ in the completed graph. Set $P'=\{x:\mu(Z_x)\ge1/2\}$, which contains $C$. By the norm bound
+\[
+  \mu(P\setminus P')\le\frac{16H}{(H-1/2)^2}
+                   \le\frac{192}{(11.5)^2}<1.452 .
+\]
+Indeed every excluded site has neighboring mass above $H-1/2$ in $C$, and the incidence between the two sets is at most four times the square root of the product of their masses.
+
+For $x\in P'$ each site of $Z_x$ misses mass at least $H-7$ in $C$. By averaging there is a $c_x\in C$ with which $x$ has common non-neighbor mass in $C$ at least $(1-7/H)/2\ge5/24$. Apply \eqref{order} on this common set. The displacement $x-c_x$ has a multiple in $M_C$ by an integer at most $(259\cdot24/5)^2<1600000$. Thus $L_{1600000}(P'-P')\subseteq M_C$, proving the second assertion. The binary exponent is at most $14+2\cdot20$.
+\end{proof}
+\newpage
+\section{Scope}
+
+Theorem~\ref{core} restricts the geometry inside a positive-density part of a hypothetical violation of the complementary bands bound. There is no prescribed ambient lattice, period or arithmetic condition in that theorem. The first denominator estimate concerns each distance separately. The second gives a single denominator shared by a larger set. It is an absolute integer but very large.
+
+There are two substantial remaining difficulties. First, the available sharp bounds under these bands require much stronger arithmetic control, for example squared distances in $\frac14\Z$ in \cite{quarter}. An arithmetic subset of the size and type given here does not currently imply the same conclusion for all sites. Second, in the unrestricted problem there is no reason to assume the sign. Both the endpoint test in the scalar induction and the absolute sine sum in the color estimate use it.
+
+\begin{thebibliography}{9}
+\bibitem{dyadic}
+\emph{An all-level bound for non-even squared distances},
+research draft, 1 January 2027, \href{allpairs.pdf}{allpairs.pdf}.
+The lattice and norm estimates used here are also proved above.
+
+\bibitem{endpoint}
+\emph{Repeated contacts and arithmetic structure},
+research draft, 31 December 2026, \href{../../endpoint.pdf}{endpoint.pdf}.
+The real-packing corollary uses the finite-union conclusion of its first theorem.
+
+\bibitem{quarter}
+\emph{Alternating distance bands at quarter squared distances},
+research draft, \href{../../fourth/all/quarters.pdf}{quarters.pdf}.
+\end{thebibliography}
+
+\end{document}

@@ -28,7 +28,7 @@ def add(a, k, height):
         p = np.flatnonzero(V)
         I.extend([rows] * (len(p) + 1))
         J.extend([b] + list(j[p]))
-        data.extend([1] + list(-V[p]))
+        data.extend([float(os.getenv("ROOM", "1"))] + list(-V[p]))
         rows += 1
 
     d = np.array(

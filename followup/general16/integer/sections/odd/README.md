@@ -42,3 +42,4 @@ g++ -std=c++17 -O3 spack.cc -o "$tmp/spack"
 ~~~
 
 The earlier [pair relaxation](blank.py) is only a numerical screen of an empty row. With the quotient groups of [the small-period test](../torus/README.md) it usually leaves room above the target. Use NumPy and SciPy with PYTHONPATH set to ../torus and ../../outer. Its four columns are unrestricted, even total squares, paired directions, and paired with even total squares.
+[Symmetrizing the example](symmetry.md) gives equal limiting weights at every one of the 240 unit steps even with limiting central occupancy arbitrarily close to full. A deficit that is quadratic in the missing central weight cannot repair the separate row estimate.

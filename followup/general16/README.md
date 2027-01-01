@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A sharp Fourier theorem on two dual D8 grids](integer/sections/twolayer/lift/deeper/README.md)** · [Seven-page draft](integer/sections/twolayer/lift/deeper/twocopies.pdf). Every subset of $(D_8^*)^2$ of minimum distance two has centre density at most $1/16$, sharp. This covers nonperiodic sets and both odd residues. There is a quantitative charge for missing periods, with two exact checks. The smaller Fourier family has a certified strict obstruction.
+
 **[A single exceptional pair](repeated/digits/graph/common/README.md)** · [Proof and averaged theorem](repeated/digits/graph/common/onepair.pdf). If only one squared distance is not even, the draft gives the exact maximum density at each reduced denominator of half that distance from sixteen on. At an odd eighth the density ratio is $1/\sqrt5$. With a small fraction of exceptions inside the common even neighbors the additional cost is linear in that fraction. No band rule is needed.
 
 **[A periodic obstruction to the individual row bound](integer/sections/odd/excessrow.pdf)** · [Symmetric variant](integer/sections/odd/symmetry.md). With both odd residues the needed score can be exceeded by nearly one eighth even on two scaled copies of $E_8$. This happens at an occupied row. The example has low overall density and leaves the averaged test open.

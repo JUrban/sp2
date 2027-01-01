@@ -1,5 +1,7 @@
 # Both odd residues in dimension sixteen
 
+**[A sharp Fourier theorem on two dual D8 grids](sections/twolayer/lift/deeper/README.md)** · [Seven-page draft](sections/twolayer/lift/deeper/twocopies.pdf). Every subset of $(D_8^*)^2$ of minimum distance two has centre density at most $1/16$, sharp. This covers nonperiodic sets and both odd residues. There is a quantitative charge for missing periods, with two exact checks. The smaller Fourier family has a certified strict obstruction.
+
 **[A periodic obstruction to the individual row bound](sections/odd/excessrow.pdf)** · [Symmetric variant](sections/odd/symmetry.md). With both odd residues the needed score can be exceeded by nearly one eighth even on two scaled copies of $E_8$. This happens at an occupied row. The example has low overall density and leaves the averaged test open.
 
 **[A sharp row test without periods](sections/odd/README.md)** · [Proof](sections/odd/rows16.pdf). At each occupied vertical row count its horizontal positions and those of its unit-step neighbors. Certain shifted parity patterns, sets of up to eight neighboring residues, or a common local unscaled $E_8$ grid suffice. Vertical squared distances must be integers. These tests can differ between rows.

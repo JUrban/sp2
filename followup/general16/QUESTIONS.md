@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 05:29 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 06:10 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Test the two-layer sums of squares with a verifiable bound at each degree, after [the sharp one-pair bound](repeated/digits/graph/common/README.md). Work with averages from the outset. Keep periodic versions of the four local overloads as tests. For the complementary bands apply the new estimate to common even neighbors of exceptional caps.
+**First decision.** The larger two-grid Fourier certificate is sharp. Prioritize a genuine four-point test on the 16-dimensional kissing problem, starting with full tetrahedron compatibility on the 6910 support and separating that from pair-indexed positive kernels. Use the fixed supports as tests of possible obstructions, not upper bounds. Keep the four local overload examples for the planned average tests.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

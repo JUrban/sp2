@@ -72,15 +72,17 @@ def moment(a, frame, p, q, kernel):
     G = smat(rows.ravel(), col.repeat(b * b), v.ravel(), (tri_num(s), a.nvar))
     G.eliminate_zeros()
     scale = m / (max(N * N * 0.45 ** (p + q), 1.0)) ** 0.45
+    slack = float(os.getenv("MARGIN", "0"))
+    rate = (max(N * N * 0.45 ** (p + q), 1.0)) ** slack / m
     if bound := os.getenv("TOTAL"):
         from total import compress
 
         block = compress(r.t, p, q, int(bound), G)
         if block is not None:
             v, W = block
-            a.block(("poly", p, q), v, W, 0.0, eye(v), scale, weight=1 / m)
+            a.block(("poly", p, q), v, W, 0.0, eye(v), scale, weight=rate)
             return
-    a.block(("global", p, q), s, G, 0.0, eye(s), scale, weight=1 / m)
+    a.block(("global", p, q), s, G, 0.0, eye(s), scale, weight=rate)
 
 
 def apply(a, what):

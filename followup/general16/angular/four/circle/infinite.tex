@@ -425,3 +425,368 @@ Indeed expand the scalar components in a common orthonormal basis
 of $H_{p,q}$ and apply \Lem{lem:averaging} to each expectation.
 This separates the components and the types, with a common positive
 factor per type. The converse follows by summing component tests.
+
+\subsection{The dimension}
+For clarity we derive the formula used below.
+Let $h_s=\binom{s+15}{15}-\binom{s+13}{15}$ for $s\ge0$ and zero
+otherwise. Then
+\begin{align}
+ D_{p,q}&=h_p(h_q+h_{q-2})-(h_{p+1}+h_{p-1})h_{q-1}\notag\\
+ &=\frac{(p+7)(q+6)(p-q+1)(p+q+13)}{7\cdot6\cdot13}
+          \frac{\binom{p+12}{11}\binom{q+11}{11}}{12}.
+ \label{eq:dimension}
+\end{align}
+To see this, symmetrize in two blocks of sizes $p,q$, putting the
+second slot of each wedge in the second block. The image of
+$H_{p,q}$ consists of polynomials in $x,y$ of this bidegree,
+killed by all three traces and by $R=x\cdot\partial_y$. Indeed
+before projection the polynomials are multiples of
+\[
+  (a\cdot x)^\ell ((a\cdot x)(b\cdot y)-(a\cdot y)(b\cdot x))^q .
+\]
+The trace-free subspace is preserved by $R$ and its Fischer adjoint
+$S=y\cdot\partial_x$ by the commutator relations with the traces.
+Thus its orthogonal projection commutes with $R$ on the direct sum of
+bidegrees at fixed total degree. Projection in tensors followed by
+block symmetrization gives precisely this projection, since the two
+operations commute and the Fischer and tensor norms are proportional
+in each bidegree.
+
+For surjectivity onto the stated kernel take $G$ in that kernel.
+The identity
+\[
+ G(a+tb,ra+b)=(1-tr)^q G(a+tb,b)
+\]
+follows by invariance under adding a multiple of the first argument
+to the second. Comparing $t^j r^j$ shows that pairing its
+block-symmetric tensor with the tensor for $G(a,b)$ with $j$
+arguments exchanged between blocks gives
+$(-1)^j G(a,b)/\binom pj$. Here one evaluates the tensor of $G$
+on the indicated word in $a,b$. Expanding the alternating pairs
+therefore gives a positive constant times $G(a,b)$ upon pairing
+with a generator. Orthogonality to all generators would force
+$G=0$. The symmetrization is nonzero, for example on two independent
+mutually orthogonal isotropic vectors over $\C$ whose generator
+needs no trace correction. It is injective by \Lem{lem:averaging}.
+
+The trace kernel has bivariate Hilbert series
+\[
+ \frac{(1-u^2)(1-v^2)(1-uv)}{(1-u)^{16}(1-v)^{16}}.
+\]
+Indeed its orthogonal complement is generated as an ideal by
+$x^2,y^2,x\cdot y$. The three leading monomials can be chosen as
+$x_1^2,y_2^2,x_3 y_3$ by giving $x_1,y_2$ weight three,
+$x_3,y_3$ weight two and all others weight zero with a monomial
+tie-break. They are relatively prime, so division gives the usual
+monomial basis of the quotient. Equivalently, reductions on the
+three leading monomials commute on overlaps, giving a unique
+remainder. Finally $R$ maps the trace kernel onto that at
+$(p+1,q-1)$, since on the target $[R,S]=p-q+2>0$ shows $S$ is
+injective. Subtract the target dimension from the source dimension
+and simplify to get \eqref{eq:dimension}.
+
+\section{A recurrence for arbitrary two-frame degrees}\label{sec:trig}
+We give the formulas and their derivation because both the finite
+test and the shared-endpoint estimate use the normalizations.
+The squared norms are
+\begin{equation}\label{eq:norm}
+ d^{p,q}_i=\frac{(12+2q)(13)_q}{(12+q)(p+13)_q}
+       \binom{\ell}{i}\frac{(q+7)_i}{(p+7-i)_i}.
+\end{equation}
+Define the real trigonometric polynomials, with $X$ implicit, by
+\begin{align*}
+ F_{p,q}(\theta,\phi)&=\sum_{i,j}K^{p,q}_{ij}
+ e^{\imag(\ell-2i)\theta-\imag(\ell-2j)\phi},\\
+ J(\theta,\phi)&=(\cos\theta,\sin\theta)X(\cos\phi,\sin\phi)\trans .
+\end{align*}
+Reality follows by conjugation, which interchanges $E_i$ with
+$(-1)^q E_{\ell-i}$. Starting at $F_{0,0}=1$, with nonexistent
+types interpreted as zero, for $\ell>0$ we have
+\begin{equation}\label{eq:rec}
+ F_{p,q}=2J F_{p-1,q}-a F_{p-2,q}
+                  -b\,\partial_\theta\partial_\phi F_{p-1,q-1},
+\end{equation}
+where
+\[
+ a=\frac{p(p+11)(\ell-1)(p+q+12)}
+          {(p+5)(p+6)\ell(p+q+11)},\qquad
+ b=\frac{q(q+11)(q+6)}
+          {(p+q+11)(p+q+12)(q+5)\ell^2}.
+\]
+On the diagonal $p=q>0$ use the average over the two angles
+\begin{equation}\label{eq:diagrec}
+ F_{p,p}=\av_{\theta,\phi}
+ \left(J\,\partial_\theta\partial_\phi F_{p,p-1}-b_* F_{p,p-2}\right),
+ \quad b_*=\frac{(p-1)(p+6)(p+10)}{4(p+4)(p+5)(2p+11)}.
+\end{equation}
+
+\subsection{Proof by multiplication and adjoints}
+For a parent kernel of type $(r,s)$ write $h=r-s$.
+Multiplication by $C_{\alpha\beta}$, $\alpha,\beta\in\{0,1\}$, has
+top-degree expansion
+\begin{align}
+ C_{\alpha\beta}K^{r,s}_{ij}
+ &= v_{i\alpha}v_{j\beta}K^{r+1,s}_{i+\alpha,j+\beta}
+ +\frac h{h+1}(-1)^{\alpha+\beta}
+       K^{r,s+1}_{i+\alpha-1,j+\beta-1}
+ +\text{lower terms},\label{eq:raise}\\
+ v_{i0}&=\frac{h+1-i}{h+1},\qquad v_{i1}=\frac{i+1}{h+1}.\notag
+\end{align}
+Out-of-range coefficients are zero. This identity follows directly
+from \eqref{eq:leading}. For $\alpha=\beta=0$ write the linear
+expression there as $L$. Then
+\[
+ C_{00}L^h=
+ (1-z\partial_z/(h+1))(1-w\partial_w/(h+1))L^{h+1}
+       +\frac{h}{h+1}zw(\det C)L^{h-1}.
+\]
+Other entries follow by reversing rows or columns, including the
+sign of the determinant. The lower terms have degree $r+s-1$ only,
+by orthogonality and the adjoint multiplier
+$\overline C_{\alpha\beta}=C_{1-\alpha,1-\beta}$. Their coefficients
+are obtained from \eqref{eq:raise} for this adjoint from one degree
+lower by multiplying the raising coefficient by
+\[
+    \frac{d_i^{r,s}d_j^{r,s}/D_{r,s}}
+         {d_k^{r',s'}d_l^{r',s'}/D_{r',s'}},
+\]
+where $(r',s',k,l)$ indexes the lower term. This uses the
+orthogonality on independent frames, including orthogonality
+to all polynomials of lower degree.
+
+For $\ell>0$ take the parent $(p-1,q)$ and sum over $\alpha,\beta$
+using parent indices $i-\alpha,j-\beta$ to reach child indices
+$i,j$. The first coefficient in \eqref{eq:raise} sums to one,
+and the second term cancels. In trigonometric form this sum is
+multiplication by $2J$. To detail the simplification put
+\[
+ d_i'=d_i^{p-1,q},\qquad e_i=d_i^{p-2,q},\qquad f_i=d_i^{p-1,q-1}.
+\]
+On the two downward branches the resulting coefficients are
+\begin{align*}
+ \frac{D_{p-2,q}}{D_{p-1,q}}c_i c_j,\qquad
+ &c_i=\frac{i d_i'+(\ell-i)d'_{i-1}}{(\ell-1)e_{i-1}},\\
+ \frac{D_{p-1,q-1}}{D_{p-1,q}}\frac{\ell}{\ell+1}g_i g_j,\qquad
+ &g_i=\frac{d'_{i-1}-d_i'}{f_i}.
+\end{align*}
+The first multiplies $K^{p-2,q}_{i-1,j-1}$, the second
+$K^{p-1,q-1}_{i,j}$. Omit nonexistent lower entries before dividing.
+Substitution of \eqref{eq:norm} for earlier degrees and
+\eqref{eq:dimension} gives respectively $a$ and
+$b(\ell-2i)(\ell-2j)$, yielding \eqref{eq:rec}.
+Evaluation at $X=I$ gives the new norm
+\[
+ d_i'+d'_{i-1}-a e_{i-1}-b(\ell-2i)^2 f_i=d_i^{p,q}
+\]
+by the same formulas. Zeros at missing indices apply also here.
+
+For $\ell=0$ take the parent $(p,p-1)$ and the sum
+$\tfrac12\sum_{\alpha,\beta}(-1)^{\alpha+\beta}
+ C_{\alpha\beta} K^{p,p-1}_{1-\alpha,1-\beta}$.
+This is the average with the mixed derivative in \eqref{eq:diagrec}.
+Now the first raising branch cancels and the second has coefficient
+one. The only possible lowering is to the middle index $(1,1)$ at
+$(p,p-2)$, with coefficient
+\[
+ \frac{4D_{p,p-2}}{3D_{p,p-1}}
+       \left(\frac{d_0^{p,p-1}}{d_1^{p,p-2}}\right)^2=b_*
+ \quad(p\ge2).
+\]
+Evaluation at identity gives
+$d_0^{p,p-1}-b_* d_1^{p,p-2}=d_0^{p,p}$.
+This finishes the induction starting at $d_0^{0,0}=1$.
+
+\subsection{Which coefficients to keep}
+Use the real cosine and sine coefficients of $F_{p,q}$ in each
+angle. They compute the cross Gram matrix in the corresponding real
+basis. Indeed the vector generating series
+$\sum_i E_i e^{-\imag(\ell-2i)\theta}$ is real up to a common factor
+of modulus one, and has this kernel. At a positive frequency
+$u=\ell-2i$ each of the two squared norms is $2d_i$, and at zero
+the norm squared is $d_i$.
+
+Global sign requires $p+q$ even. Reversing $f$ interchanges $E_i$
+and $(-1)^q E_{\ell-i}$, so retain cosines for $q$ even, sines for
+$q$ odd. Interchange of axes is generated by a reflection and
+a quarter turn. Thus for $t=0$ further restrict to frequencies
+divisible by four. This describes the entire required subspace.
+
+\section{Pairs with a common endpoint}\label{sec:shared}
+
+\begin{prop}\label{prop:shared}
+For the allowed symmetric pair functions of type $(p,q)$,
+\[
+ I+2(N-2)A\succeq
+ \begin{cases}
+  (17/50)I & q\ge7,\\
+  (1/20)I & 0\le q\le6,\quad p\ge80 .
+ \end{cases}
+\]
+\end{prop}
+
+The difficulty is the factor two. Applying \eqref{eq:fourcosts}
+twice would subtract as much as $1.86I$. We show that the
+functions liable for the large loss at one endpoint have small
+projection onto the corresponding spaces at the other.
+
+\subsection{Transverse harmonics in a fixed type}
+Work first with ordered oriented pairs at a fixed product $t\ge0$.
+Use the frame $(x,v)$ with $y=t x+\sqrt{1-t^2}\,v$.
+This is a fixed orthogonal change of axes from $(e,f)$.
+On the polynomial functions of $(x,v)$ project in the variable $v$
+at fixed $x$ onto transverse harmonic degree $h$. This projection
+commutes with $\OO(16)$ and preserves polynomial functions. Indeed
+its integral kernel at fixed $x$ is a scalar times the degree $h$
+zonal polynomial on the perpendicular sphere. Integrating a
+polynomial there involves just moments of the projector $I-xx\trans$.
+By spanning and \Lem{lem:averaging} the projections act separately
+in each type, by orthogonal projections on its $\ell+1$ coefficient
+coordinates, independent of the scalar component in $H_{p,q}$.
+
+Consider now
+\[
+  [z^j]T_{p,q}(x+zv,v),\qquad 0\le j\le\ell .
+\]
+This polynomial in $v$ has degree $q+j$ and nonzero projection
+onto its top transverse harmonic. To see the latter, specialize to
+$x=e_1$ and the isotropic $v=e_2+\imag e_3$ and pair bilinearly
+with $T_{p,q}(a,b)$ for $a=e_1+\imag e_2$, $b=e_3+\imag e_4$.
+This generator has no traces. The pairing before extraction is
+$(1+\imag z)^\ell\imag^q$. Lower harmonic terms of a homogeneous
+polynomial are divisible by $v\cdot v$, hence vanish. There are now
+$\ell+1$ distinct nonzero projections in $\ell+1$ coordinates.
+The transverse degrees are exactly $q,\ldots,p$, each of rank one
+in these coordinates. The displayed generators through $j$ span
+the first $j+1$ degrees.
+
+Use the circular basis for $(x,v)$ and normalize by $\sqrt{d_i}$.
+The coordinates of these generators, up to a common factor, are
+\[
+ \sqrt{d_i}\,[z^j](1-\imag z)^{\ell-i}(1+\imag z)^i .
+\]
+The coefficient is a polynomial in $i$ of degree $j$, as is seen by
+expanding the ratio of the two factors. Thus the orthogonal transverse
+basis comes from discrete orthogonal polynomials with weights
+proportional to $d_i$.
+
+\subsection{Overlap at the two ends}
+Write $L=\ell$, $a=q+6$. By \eqref{eq:norm} use the weights
+\[
+ w_i=\binom{i+a}{a}\binom{L-i+a}{a},\qquad 0\le i\le L.
+\]
+Exchange of endpoints changes $(x,v)$ to $(y,v')$ by the reflection
+with columns $(\cos\theta,\sin\theta)$ and $(\sin\theta,-\cos\theta)$,
+where $\theta=\arccos t$. This reverses the circular index $i$
+and gives a phase $(-1)^q e^{\imag(L-2i)\theta}$.
+Hence the absolute overlap of transverse degrees $q+j,q+k$ from
+opposite ends is
+\begin{equation}\label{eq:overlap}
+ \frac1{\sqrt{n_j n_k}}\left|\sum_{i=0}^L
+ w_i Q_j(i)Q_k(i)z^i\right|,
+ \qquad z=e^{2\imag\theta},\qquad |1-z|\ge\sqrt3 ,
+\end{equation}
+where $Q_j$ has squared norm $n_j$ and parity $(-1)^j$ under
+$i\mapsto L-i$.
+
+Here we need only $q\le6$, $0\le j,k\le s=18-q$, $L\ge80-q$.
+Explicit formulas for evaluation are
+\begin{align*}
+ Q_j(i)&=\sum_{r=0}^j(-1)^r\binom jr (j+2a+1)_r
+        (a+1+r)_{j-r}\fall ir (L-r)^{\underline{j-r}},\\
+ n_j&=\frac{(a+1)_j^2\,j!}{(2a+2j+1)(j+2a)!}
+                  \prod_{v=-j+1}^{2a+1+j}(L+v).
+\end{align*}
+The check in \code{meet.verify} proves orthogonality and these norms
+by exact interpolation. The sum of $w_i Q_j(i)Q_k(i)$ is polynomial
+in $L$ of degree at most $2a+j+k+1$ by summing powers of $i$.
+The right sides have the same degree bound. Test
+$L=0,\ldots,2a+2s+1$, interpreting the formulas literally even when
+$j>L$. Reflection parity follows also from uniqueness of orthogonal
+polynomials and symmetry of the weights for $L\ge s$.
+
+Put $f(i)=w_i Q_j(i)Q_k(i)$ as a polynomial of degree at most
+$2a+j+k$ in $i$, and write $\delta$ for forward difference.
+It vanishes at $-a,\ldots,-1$ and at $L+1,\ldots,L+a$.
+We have
+\begin{equation}\label{eq:diff}
+ \left|\sum_{i=0}^L f(i)z^i\right|
+ \le 2\sum_{m=a}^{2a+j+k}
+          \frac{|\delta^m f(-a)|}{3^{(m+1)/2}} .
+\end{equation}
+Indeed, for the infinite series from $-a$, Newton expansion gives
+$z^{-a}\sum_m\delta^m f(-a) z^m/(1-z)^{m+1}$. This is a rational
+function. Add the reversed series starting at $L+a$ and going
+downward. The two exterior parts cancel in the rational function
+sense, since the two half series for any polynomial on all integers
+sum to zero. This last assertion follows by applying $z\,d/dz$ to
+the geometric identity. Reflection parity makes the two bounds
+equal. This proves \eqref{eq:diff} on the unit circle away from one.
+
+For the estimate uniform in $L$, set $L=L_0+v$, $L_0=80-q$ and
+$v$ a nonnegative integer. Each $\delta^m f(-a)$ has degree
+at most $a+j+k$ in $v$. Compute its Newton coefficients $c_r$
+from that many differences at zero. Put
+\[
+ D=2a+1+j+k,\qquad Z=L_0+2a+1+\max(j,k).
+\]
+Then
+\[
+ \left|\sum_r c_r\binom vr\right|\le
+  (1+v/Z)^D\max_r\frac{|c_r|Z^r}{\fall Dr}.
+\]
+Indeed $\binom vr\le v^r/r!$ termwise. The product formula for
+$\sqrt{n_j n_k}$ grows by at least the same factor $(1+v/Z)^D$
+from its value at $L_0$. Thus the right side of \eqref{eq:diff}
+can be divided by the initial norms after replacing the differences
+by the respective maxima. The resulting bounds on \eqref{eq:overlap}
+are computed by \code{meet.envelope} with upward rounding.
+
+\subsection{Combining the two projections}
+Let $P_g$ project at the first endpoint onto transverse degrees in
+one of the three ranges
+\[
+        0\text{--}6,\qquad 7\text{--}12,\qquad 13\text{--}18.
+\]
+Use $P'_g$ at the second endpoint. Ignore degrees below $q$.
+These projections are taken separately at each label and in the
+larger ordered space before the exchange restriction. For the
+signed labels, reversing a vector to make the product nonnegative
+preserves the transverse degree. At zero product the additional
+sign symmetry only restricts the tests.
+
+For $q\le6$, let $M_{gh}$ bound the norm of the cross Gram matrix
+between the bases of $P_g,P'_h$. Use the Frobenius norm bound from
+\eqref{eq:overlap}, capped at one. This works also for the direct
+sum over labels, taking a uniform bound. For example $q=0$ gives
+the following symmetric majorant with upward rounding:
+\[
+ M=10^{-6}\begin{pmatrix}
+ 597&13150&283882\\
+ 13150&360080&1000000\\
+ 283882&1000000&1000000
+ \end{pmatrix}.
+\]
+All seven checks in \code{overlap.span} give, with
+$D_0=\diag(918,318,35)/1000$,
+\begin{equation}\label{eq:group}
+ D_0^{1/2}(I+M)D_0^{1/2}\preceq (926/1000)I .
+\end{equation}
+The integer check uses congruence by $D_0^{1/2}$.
+To see the consequence, concatenate the six bases with each scaled
+by the square root of its group weight. Its Gram form has diagonal
+blocks $D_0$ tensored with identities and cross blocks bounded in
+norm as above. Taking group norms and using $2ab\le a^2+b^2$ on
+the symmetric cross terms, its norm is bounded by the largest
+eigenvalue in \eqref{eq:group}. Equivalently, on the two group-norm
+vectors the upper comparison is the symmetric two-by-two block
+matrix with diagonals $D_0$ and off-diagonals $D_0^{1/2}M D_0^{1/2}$.
+Its top eigenvector can be taken nonnegative and equal on the two
+halves by symmetry. Thus
+\[
+    \sum_g (D_0)_{gg}(P_g+P'_g)\preceq (926/1000)I .
+\]
+For a symmetric test, the shared form $A$ is identical whichever
+end is marked. Applying \eqref{eq:fourcosts} once to each end now
+costs at most $(2\cdot12+926)/1000=0.95$. For $q\ge7$ all
+transverse degrees are at least seven, so using $330/1000$ twice
+suffices at every $p$. This proves Proposition~\ref{prop:shared}.

@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+[Joint constraints on eight phases](localize/phases/cover/rigid/joint/README.md) prove stability in 17,330 of 17,414 classes. For gluing, allow up to nine labels in a sufficiently large ball when all eight-subsets of each nine pass the stated test. This covers over 99.83 percent of all nine-subsets of the label space.
+
 **January 1, exact contact completions.** [A geometric upper bound](localize/classstar/radius/scan/frames/README.md) proves all ten array maxima by hand and covers every two-sided selection. With just one side the same formula holds through fifteen rows. The [counterexample at sixteen](localize/classstar/radius/scan/split/README.md) shows that the threshold is sharp.
 
 **January 1, later update.** [Two complementary masks and sixteen axes](localize/classstar/radius/scan/split/README.md) defeat every fixed additive test through the contact shell. The uniform ratio gap is 12032/12017 for arbitrary signed weights on this window. This uses actual separated sets and an elementary proof. [Six supports at one root](localize/classstar/radius/exchange/README.md) give an exact example of how a distance-five pair enters a local price.

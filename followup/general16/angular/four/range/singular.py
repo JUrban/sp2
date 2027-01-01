@@ -31,6 +31,21 @@ def bareiss(A):
     return nullity
 
 
+def upper_failure(A):
+    """Conservative upper Schur chain, only to reject bad numerical trials."""
+    n = len(A)
+    for i in range(n):
+        d = A[i][i]
+        if d <= 0:
+            return d < 0
+        for k in range(i + 1, n):
+            x = A[k][i]
+            for j in range(i + 1, k + 1):
+                A[k][j] += (-x * A[j][i]) // d
+            A[k][k] += n - i - 1
+    return False
+
+
 def check(L, show=False):
     L.norm <<= 120
     L.Y = {k: v << 120 for k, v in L.Y.items()}
@@ -44,6 +59,8 @@ def check(L, show=False):
         try:
             return schur([row[:] for row in A])
         except AssertionError:
+            if len(A) > 60 and upper_failure([row[:] for row in A]):
+                raise AssertionError(("negative Schur pivot in upper bound", name))
             try:
                 nul = bareiss(A)
             except AssertionError:

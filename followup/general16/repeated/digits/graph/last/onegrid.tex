@@ -249,7 +249,7 @@ If all squared distances on $X$ in Lemma~\ref{inflate} are integral, $X$ contain
 \begin{proof}
 Take the enlarged union in the proof of Lemma~\ref{inflate}, first giving it full class weights. All odd squared distances have a single residue modulo four. We recall the part of \cite[Sections 3--5]{integer} that works without separation and explain the normalization.
 
-Translate a site to zero, let $J$ be the lattice of differences of this enlarged union, and use the binary quadratic form $|x|^2\bmod2$ on $J/2J$. The polar pairing $2x\cdot y\bmod2$ has rank $2r$, with radical $H$. Its restriction as a quadratic form to $H$ is linear of rank $s_0\in\{0,1\}$. Let $J_0$ be the preimage of its kernel there. The labels of sites are the classes modulo $J_0$, recording the projection modulo $H$ and the bit $|x|^2\bmod2$. In particular $K\subseteq J_0$ by \eqref{order}. Put
+Translate a site to zero, let $J$ be the lattice of differences of this enlarged union, and use the binary quadratic form $|x|^2\bmod2$ on $J/2J$. The polar pairing $2x\cdot y\bmod2$ has rank $2r$, with radical $H$. The quadratic form restricted to $H$ is linear of rank $s_0\in\{0,1\}$. Let $J_0$ be the preimage of its kernel there. The labels of sites are the classes modulo $J_0$, recording the projection modulo $H$ and the bit $|x|^2\bmod2$. In particular $K\subseteq J_0$ by \eqref{order}. Put
 \[
         \Delta= (2^{r+s_0}\cov J)^2=4^a n,\quad 4\nmid n,\qquad
         C_0=\cov J_0=2^r\sqrt\Delta,\qquad e=2^{r+a-8}.
@@ -373,7 +373,7 @@ If $D<65536$ and $h>3C/4$, all of $T$ lies in singular classes of $L^*/L$.
 For $y\in T$ write $k$ for its order modulo $L^*$, finite since $K$ pairs evenly with $y$. In each class of $L/2L$, the phase $d(x,y)/4\bmod1$ on ambient sites of $L$ runs uniformly over a translate of $k$ equally spaced points. This follows by shifting $x$ by $2v$ with $v\in L$. A closed semicircle then permits at most $3/4$ of the sites for $k\ge3$. Full lattice fractions bound the weights by \eqref{weights}, using a common refinement of the periods.
 \newpage
 
-At $k=2$ only half the classes of $L/2L$ have $Q(y)=x\cdot y\bmod1$ at most, since this character on $L$ has order two. In the rest at most one of the two opposite phases is allowed, giving again at most $3/4$. At $k=1$ with $Q(y)$ nonintegral, the sign prescribes one bit $Q(x)-x\cdot y\bmod2$. On $L/2L$ this has nonzero polar pairing, since an all-even Gram matrix would give $D\ge2^{16}$. Partitioning into affine planes on which this pairing is nonzero bounds the fraction by $3/4$ once more. Thus only singular classes are possible.
+At $k=2$ at most half the classes of $L/2L$ have $Q(y)=x\cdot y\bmod1$, since this character on $L$ has order two. In the rest at most one of the two opposite phases is allowed, giving again at most $3/4$. At $k=1$ with $Q(y)$ nonintegral, the sign prescribes one bit $Q(x)-x\cdot y\bmod2$. On $L/2L$ this has nonzero polar pairing, since an all-even Gram matrix would give $D\ge2^{16}$. Partitioning into affine planes on which this pairing is nonzero bounds the fraction by $3/4$ once more. Thus only singular classes are possible.
 \end{proof}
 
 \section{Character estimates outside the dual}\label{energy}
@@ -422,3 +422,282 @@ For $h\ge h_0$, the mass outside the dual satisfies $hB>hY_0-1$ by Lemma~\ref{si
 \]
 The right hand side decreases with $h$ while $hY_0$ is nondecreasing. This contradicts \eqref{exclude}.
 \end{proof}
+\newpage
+\section{Raising the even mass}\label{table}
+
+\begin{lemma}\label{boot}
+One has $A\ge27.96$. Also $h\le25.6$ at every determinant except possibly $1,4,16$.
+\end{lemma}
+\begin{proof}
+Assume $A<a$. Compute upper bounds $H_D$ for $h$ in descending order of $D\equiv0,1\bmod4$, starting at $52^2$. Higher determinants use the bound five by capacity. Round upper bounds up to multiples of $0.001$, denoting this by brackets. Here is the full algorithm.
+\begin{enumerate}
+\item Begin with $h_1=\min(a,[C],[2C/b(D)])$. If $Y_0=m-a-R(D)\ge0$ also take the minimum with $[3C/4]$. This is valid since Lemmas~\ref{high} and \ref{sing} together would otherwise give $m\le A+R(D)<m$.
+\item Put
+\[
+           M_0=\max\big(\{5\}\cup
+                  \{H_{Dk^2}:k\ge2,\ D k^2\le52^2\}\big).
+\]
+Use the least multiple $h_0$ of $0.001$ in $(M_0,h_1]$ satisfying Lemma~\ref{test} with $\bar C=[C]$, if any. Set $H_D=h_0$, or $H_D=h_1$ if no such test succeeds.
+\end{enumerate}
+Every layer used in Lemma~\ref{test} is covered by this descending induction. For $V=f(M_0/h_0)(\bar C/h_0-1)$ the numerical test \eqref{exclude} is just
+\[
+                     h_0Y_0-5-V\ge0,\qquad
+                   (h_0Y_0-5-V)^2\ge16V .
+\]
+
+The table shows the resulting upper bounds. The last column is the maximum over all $1{,}352$ determinants.
+\[
+\begin{array}{r|rrrr|r}
+ a&H_1&H_4&H_9&H_{16}&\max H_D\\\hline
+ 12&10.114&8.021&7.081&6.655&10.114\\
+ 16&11.294&8.899&7.883&7.284&11.294\\
+ 22&15.136&12.309&10.842&10.391&15.136\\
+ 26&20.950&17.591&16.763&14.946&20.950\\
+ 27.2&25.045&21.651&18.980&19.177&25.045\\
+ 27.7&26.670&23.099&19.896&20.386&26.670\\
+ 27.9&27.559&23.946&20.293&21.160&27.559\\
+ 27.96&27.869&24.249&20.427&21.446&27.869\\
+ 28.96&28.960&28.960&24.561&28.092&28.960
+\end{array}
+\]
+\newpage
+Since $A$ occurs on an even lattice, the first row contradicts $A\ge10.25$ if $A<12$. Thus $A\ge12$. Each of the next seven rows likewise raises the known lower bound to the corresponding $a$. The last row uses \eqref{A}, with
+$\max_{D\notin\{1,4,16\}}H_D=25.600$. The programs \href{descent.py}{\texttt{descent.py}} and \href{audit.py}{\texttt{audit.py}} generate and recheck all these bounds using integer and rational arithmetic.
+\end{proof}
+
+\section{A coordinate count with the exterior test}\label{coordinate}
+
+To handle determinants four and sixteen we exploit the simultaneous restrictions on opposite directions from the actual separated sites. The following improves the large-order case of \cite[Lemma 2]{coordinate}. It is convenient to formulate it for arbitrary dimension with a block of at most sixteen coordinates.
+
+\begin{lemma}\label{coord}
+Let $L$ be an even lattice of full rank and suppose it contains $\pm e_i\pm e_j$ for orthonormal $e_1,\ldots,e_n$ and all $1\le i<j\le n$, with $2\le n\le16$. Assume $e_1\notin L^*$. Put
+\[
+            L_s=\{x\in L:x\cdot e_i\in\Z+s/2\ \ (1\le i\le n)\},
+                       \qquad s=0,1.
+\]
+Let $W\subseteq L$ have separation at least two, with
+$\sin(\pi d(x,t)/2)$ of one weak sign on $W$ for some $t$. If
+$k=\ord(t+L_0^*)\ge65536$ including infinity, the upper fraction $\alpha$ of $L$ occupied by $W$ satisfies
+\[
+                                 \alpha\le0.8/n .
+\]
+\end{lemma}
+\begin{proof}
+Write $x_i=x\cdot e_i$. Products with the roots show $L$ is the disjoint union of $L_0$ and $L_1$, with the latter a coset of the former present by the assumption on $e_1$. Take balls realizing $\alpha$, passing to subsequences for all the finitely many fractions below. Fixed shifts have negligible boundary cost. Write $p_s$ for $n$ times the occupied fraction of $L_s$. Thus $p_0+p_1=2n\alpha$.
+
+Each occupied site in $L_s$ sends steps $\pm e_i$ to positions in $L_s+e_1$. By separation each position receives at most two steps, and two must be opposite along one axis. Write $W_{is}$ for the fraction of these positions receiving a pair on axis $i$. The mean number of steps received is $2p_s$. Consequently
+\begin{equation}\label{inc}
+                       p_s\le1,\qquad \sum_i W_{is}\ge2p_s-1.
+\end{equation}
+\newpage
+
+\paragraph{Phases and runs.}
+The phase $q(x)=d(x,t)/4\bmod1$ at occupied sites lies on a fixed closed semicircle with endpoints $0,1/2$. In each side $L_s$ and also at all its potential destinations $L_s+e_1$, it is uniform on each residue modulo $2L_0$ over a translate of $k$ equally spaced points, or the whole circle at infinite order. Indeed $e_1\in L_0^*$ and a shift by $2v$ with $v\in L_0$ changes the phase by $-t\cdot v\bmod1$. We use $1/k=0$ at infinity.
+
+Stepping by $2e_i$ in side $s$ changes the phase by $s/2-t_i\bmod1$. Its circular distance $d_{is}$ to zero satisfies $d_{i0}+d_{i1}=1/2$. On each axis call the side of smaller distance $s$, the other $j$, breaking ties arbitrarily. Put $d=d_{is}\in[0,1/4]$. We have
+\begin{equation}\label{axis}
+           W_{is}\le\frac{p_s}{n(1+2d)},\qquad
+           W_{ij}\le\frac{p_j}{2n}+\frac1k .
+\end{equation}
+For $d>0$ a run of consecutive occupied sites at steps $2e_i$ on side $s$ has length at most $1+\lfloor1/(2d)\rfloor$, since the phase steps within the semicircle must move in one direction. A run of length $l$ contributes $l-1$ pairs. This proves the first inequality, also immediate at $d=0$. On side $j$ the distance is at least $1/4$. For an occupied site to have both its neighbors occupied its phase must be one of at most two values. In fact at $1/4$ only the midpoint works, at $1/2$ only endpoints work, and between these no phase works. Thus the mean number of occupied neighbors on this line per ambient site is at most $p_j/n+2/k$, counting from occupied sites. Each pair is counted twice.
+
+\paragraph{Destination restriction.}
+If a position $z$ receives a pair from side $j$, then
+\[
+           q(z\pm e_i)= q(z)+1/4\pm(z_i-t_i)/2\bmod1 .
+\]
+The two endpoint phases are at circular distance $1/2-d$. Lifting both to the same permitted semicircle, their sum modulo one lies in $[1/2-d,1/2+d]$. Hence $q(z)$ is within $d/2$ of $0$ or $1/2$. Since only one pair can land per position, for either fixed $j$ we have
+\begin{equation}\label{cdf}
+       \sum_{\substack{i:\ j\text{ is the larger side in distance}\\
+              d_{i,1-j}\le v}} W_{ij}\le 2v+2/k
+                           \qquad(0\le v\le1/4).
+\end{equation}
+The right side comes from two closed arcs, each of length $v$.
+\newpage
+
+\paragraph{Combining the two sides.}
+Suppose $p_0+p_1\ge1.6$, so both are at least $1/2$, and relabel to make $p_0\ge p_1$. For $b_0,b_1\in[0,1]$ set
+\[
+               g_{sj}(d)=\left(b_j-2+\frac{2b_s}{1+2d}\right)_+.
+\]
+At each axis with sides $s,j$ as above,
+\[
+       \frac{b_sW_{is}}{p_s}+\frac{b_jW_{ij}}{p_j}
+                  \le\frac1n+g_{sj}(d)\frac{W_{ij}}{p_j}+\frac1{kp_j}.
+\]
+Indeed use \eqref{axis} for the first term, then for the second with coefficient
+$b_j-g_{sj}(d)\le\min(1,2-2b_s/(1+2d))$.
+
+The functions $g_{sj}$ are nonincreasing and at most one. Integrating their level sets against \eqref{cdf} gives
+\[
+ \sum_{i:\ j\text{ larger}} g_{sj}(d_{is})W_{ij}
+                   \le I(b_s,b_j)+2/k,\qquad
+ I(u,v)=2\int_0^{1/4}\left(v-2+\frac{2u}{1+2d}\right)_+\,dd .
+\]
+Sum the axis inequalities and use \eqref{inc} to obtain
+\begin{equation}\label{combo}
+   2(b_0+b_1)-1\le
+    \frac{b_0+I(b_1,b_0)}{p_0}+\frac{b_1+I(b_0,b_1)}{p_1}
+                                           +\frac{2(n+4)}{k}.
+\end{equation}
+Take $b_0=1$, $b_1=1/2$. Then $I(1/2,1)=0$ and $I(1,1/2)\le1/12$ since the positive part is at most $(1/2-3d)_+$. Thus
+\[
+                      2\le\frac1{p_0}+\frac7{12(1.6-p_0)}+\frac{40}{65536}.
+\]
+The right hand side is convex on $[0.8,1]$ and below two at each endpoint. This is impossible.
+\end{proof}
+\begin{remark}\label{stronger}
+In fact the constant $0.8$ can be reduced to $0.775$. Assume the sum is at least $1.55$ and apply the same proof through \eqref{combo}. Use $p_1\ge1.55-p_0$. With $z=2u/(2-v)$ clipped to $[1,3/2]$, one has $I(u,v)=2u\log z-(2-v)(z-1)$. For $p_0\in[(31+i)/40,(32+i)/40]$ take
+\[
+  (b_0,b_1)=
+  \begin{cases}
+    (0.78+0.06i,0.72-0.06i)&0\le i\le3,\\
+    (1,0.4875-0.065(i-4))&4\le i\le8 .
+  \end{cases}
+\]
+Again convexity suffices. At the eighteen endpoints the surplus over the first two terms exceeds $0.003$, as checked by \href{finish.py}{\texttt{finish.py}} using the first fifteen terms of the alternating series for $\log(1+(z-1))$ as an upper bound. This strengthening is optional.
+\end{remark}
+\newpage
+
+\section{The remaining root systems}
+
+\begin{lemma}\label{roots}
+If $D=4$ or $16$, then $h\le25.6$.
+\end{lemma}
+\begin{proof}
+Assume $h>25.6$. The actual subset $Y\cap H$ occupies an upper fraction of $L$ above $1/10$ for $D=4$, or above $1/5$ for $D=16$, by \eqref{weights}. The exterior $t$ qualifies against this subset. For every coordinate block of the kind in Lemma~\ref{coord} the order hypothesis holds since $2K\subseteq L_0$, so $a t\in L_0^*$ implies $2at\in K^*$.
+
+For $R_0$ roots of $L$ we have \cite[Section 5]{half}
+\[
+                      D(32+R_0)^2>255\cdot32^2 .
+\]
+An $A_j$ component allows fraction at most $1/(j+1)$, a $D_j$ at most $1/j$, and $E_6,E_7,E_8$ at most $10/82,1/10,1/16$, respectively, by the same reference. At determinant four we need at least $224$ roots and can use only $A_j$ through $A_8$, $D_j$ through $D_9$, and $E_6$. The only possibilities are
+\[
+                              D_9 D_7,\qquad D_8^2.
+\]
+At determinant sixteen we need at least $96$ roots with only $A_j$ through $A_3$ and $D_4$, giving $D_4^4$. These short enumerations use $j(j+1),2j(j-1),72$ for the numbers of roots in $A_j,D_j,E_6$, with total rank at most sixteen. They are reproduced in \href{audit.py}{\texttt{audit.py}}.
+
+In each case the root lattice has full rank. In a $D_j$ block the integral coordinate classes of the dual modulo $D_j$ are the zero class and the vector class of minimum squared length one. The other classes have half-integral coordinates. For $D_9D_7$ the extension has index two, hence can use only integral coordinates since the half-integral classes in odd rank have order four. A nonzero extension would then introduce squared norm one or a new root. For $D_8^2$ the same argument shows the index-two extension uses half-integral coordinates in some block. For $D_4^4$ the extension has index four. If all coordinates were integral the additional classes would correspond to binary words of even weight at least four, and only one such word of length four exists.
+
+Thus in each remaining possibility some block has $e_1\notin L^*$. Lemma~\ref{coord} bounds the occupied fraction by $0.8/8$ or $0.8/4$, a contradiction.
+\end{proof}
+\newpage
+
+\section{Concentration in a unimodular lattice}\label{binary}
+
+Take an even union of mass $A$ and translate a site to zero. The lattice $L$ it generates contains $K$, and $\mu(T\cap L)=A$ by maximality. By Lemmas~\ref{boot} and \ref{roots}, $L$ has determinant one. In particular $L^*=L$. We now have
+\begin{equation}\label{large}
+       h=A\in[27.96,28.96),\qquad C=256,\qquad B=m-h,\qquad c=25.6 ,
+\end{equation}
+where $c$ bounds the mass of every translate of any proper full sublattice of $L$ containing $K$. This last assertion uses the same two lemmas at the larger determinant.
+
+Consider a nonzero character $\chi$ as in Section~\ref{energy}, of order $k$, with $m_\chi>0$. When $u_\chi\le2/3$ we have $h m_\chi\le4.5$. So assume $u_\chi>2/3$ and let $\theta$ be the phase of the heaviest layer, of mass $hu_\chi$. Among the exterior sites with character $\chi$ let $p_\chi$ be the mass with $Q(y)\equiv\theta\bmod1$. The disjoint phase comparison gives
+\begin{equation}\label{nonmatch}
+                   h(m_\chi-p_\chi)\le1/u_\chi.
+\end{equation}
+All the sites contributing to $p_\chi$ lie in a single translate of $L'=\ker(\chi:L\to\Tor)$, a lattice of determinant $k^2$. Indeed any two such sites differ by $v\in L^*=L$, and $Q(y+v)-Q(y)\equiv\chi(v)\bmod1$.
+
+\paragraph{Binary spans.}
+Let $e$ be the mass in any other layer in $H$. Between it and the sites contributing to $p_\chi$ the squared distance modulo two is fixed and nonzero. Thus by the sign the squared distance modulo four is also fixed. If both sets are nonempty take their respective spans of differences in $L'/2L'$, of dimensions $a_1,a_2$. The spans are orthogonal for the product modulo two by subtracting four cross distances squared. By capacity in each class of $2L'$,
+\begin{equation}\label{dyads}
+ p_\chi\le \frac{256}k 2^{a_1-16},\qquad
+                  e\le \frac{256}k 2^{a_2-16} .
+\end{equation}
+This holds whether or not $K\subseteq2L'$, by passing to a common refinement and distributing each class weight uniformly in that refinement.
+The radical dimension is at most two, and zero for odd $k$. Indeed the radical is isomorphic to the two-torsion of $(L')^*/L'$ by dividing representatives by two. This latter group is an extension of a cyclic group of order $k$ by another such group, using the intermediate $L=L^*$ and duality. Hence $a_1+a_2\le16+2\log_2\gcd(2,k)$. The product of the two capacities on the right of \eqref{dyads} is at most
+\begin{equation}\label{cross}
+                            \gcd(2,k)^2/k^2 .
+\end{equation}
+\newpage
+
+\begin{lemma}\label{except}
+We have $h m_\chi\le5.5$ except possibly for characters of order two with
+\[
+                        h-c\le d_\chi=h(1-u_\chi)\le4 .
+\]
+For these exceptional characters $p_\chi\le1/4$.
+\end{lemma}
+\begin{proof}
+Continue to assume $u_\chi>2/3$. For odd $k$ the other layers have total mass at least $h-c$, so $p_\chi\le(k-1)/(k^2(h-c))$ by summing \eqref{cross}. For even $k$ the layers of parity opposite to that of $\theta$ have total mass at least $h-c$ by the proper sublattice bound applied to the order-two character $(k/2)\chi$. Thus $p_\chi\le2/(k(h-c))$. For odd $k$ and for even $k\ge6$ these bounds and \eqref{nonmatch} give
+\[
+                    h m_\chi\le h/(3(h-c))+1.5<5.5 .
+\]
+
+At $k=4$ one of the opposite layers has mass above one since $h-c>2$. Its capacity in \eqref{dyads} is a power of two, hence at least two. This gives $p_\chi\le1/8$ by \eqref{cross}. For $k=2$ the other layer has mass $d_\chi\ge h-c>2$, giving capacity at least four, or at least eight if $d_\chi>4$. Thus $p_\chi\le1/4$, improved to $1/8$ in the latter case. Whenever $p_\chi\le1/8$ we have $h m_\chi\le h/8+1.5<5.5$.
+\end{proof}
+
+\paragraph{Counting exceptions with weights.}
+Let $\mathcal E$ consist of all order-two characters under consideration with $d_\chi\le4$. Write $D_\chi\subseteq H$ for the layer opposite the heaviest, of mass $d_\chi$. Regard the indicator of this layer as the restriction of an affine binary function on $L/K$, of linear part the binary character. Let $r$ be the rank of these affine functions over $\F_2$, including the constant coordinate.
+
+\begin{lemma}\label{rank}
+One has
+\[
+ r\le\begin{cases}7&h\le28,\\4&h>28,\end{cases}
+                      \qquad
+             \sum_{\chi\in\mathcal E}p_\chi\le\frac r{h-c}.
+\]
+\end{lemma}
+\begin{proof}
+Seven independent linear parts give capacity $256/128=2$ per bit string, whatever the orientations. The sum of the seven defects is at least $14+2(h-2-14)>28$ by filling in order of increasing Hamming weight. This contradicts their individual bounds by four. Thus the linear parts have rank at most six, proving the first affine bound.
+\newpage
+
+For $h>28$, even five independent linear parts would give capacity eight for the all-zero string. Their total defect would be at least $h-8>20$. The affine rank is then at most four as well. If it were five, the span of five of the functions would contain the constant one, and their five bad sets would cover $H$ although their total mass is at most twenty.
+
+Order the functions by increasing $d_\chi$ and form a basis greedily, retaining those independent of their predecessors. For any prefix $I$ of this order let $J_I$ denote the basis retained up to that point. The union $W_I$ of the bad sets in the prefix is the union of those in $J_I$, since a simultaneous zero for the basis is a simultaneous zero for the prefix. Apply $\|S\|\le1$ to the indicator of $W_I$. On each group contributing $p_\chi$ for $\chi\in I$, the kernel $S$ into $H$ is exactly the indicator of $D_\chi$, since the phase differences modulo one are zero and $1/2$. Consequently
+\[
+       \sum_{\chi\in I}p_\chi d_\chi^2
+                  \le\mu(W_I)\le\sum_{\chi\in J_I}d_\chi .
+\]
+Multiplying the individual summands by the nonincreasing weights $1/d_\chi^2$ preserves the total inequality by summation by parts. Hence $\sum p_\chi\le\sum_{\chi\in J_{\mathcal E}}1/d_\chi\le r/(h-c)$.
+\end{proof}
+
+\section{Final comparison}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $\chi\in\mathcal E$ we have $r_\chi=1-2d_\chi/h\le2c/h-1$. By \eqref{nonmatch} and Lemma~\ref{except},
+\[
+ (h m_\chi-5.5)_+
+ \le\left(h p_\chi+\frac{h}{h-4}-5.5\right)_+
+ \le 4p_\chi\left(\frac h4+\frac h{h-4}-5.5\right).
+\]
+The second inequality uses convexity on $0\le p_\chi\le1/4$ and the endpoint values. Thus by \eqref{parseval} and Lemma~\ref{rank}
+\begin{align}
+  \sum_{\chi\ne0} h m_\chi r_\chi^2
+    &\le5.5(256/h-1) \notag\\
+    &\quad+\frac{4r}{h-c}\left(\frac{2c}h-1\right)^2
+                   \left(\frac h4+\frac h{h-4}-5.5\right)=:V(h,r).
+                  \label{final}
+\end{align}
+\newpage
+Use the following comparisons, with rank four starting strictly above $28$.
+\[
+\begin{array}{c|c|c|c|c}
+ l&u&r\text{ at most}& V(h,r)<v &(2+\sqrt v)^2<w<h(m-h)\\\hline
+ 27.96&28&7&67&104\\
+ 28&28.5&4&58&93\\
+ 28.5&28.8&4&54&88\\
+ 28.8&28.96&4&53&86.5
+\end{array}
+\]
+The last two columns list $v$ and $w$. For $l\le h\le u$, replace $h/4$ in \eqref{final} by $u/4$ and each other occurrence of $h$ there by $l$. Use $h(m-h)\ge u(m-u)$ and square after checking $w-v-4>0$. These rational calculations are also given in \href{finish.py}{\texttt{finish.py}}. The table contradicts the second inequality in \eqref{parseval} since $B=m-h$. This rules out the presentation of Lemma~\ref{present} and proves the theorem.
+\end{proof}
+
+\paragraph{Scope.}
+The conclusion is containment in a lattice, with no assertion that the packing fills the lattice or is periodic. In particular a finite list of ambient lattices still leaves infinite choices of subsets. It is the hypothesis on \emph{all} squared distances, through the common sign, that allows the rank-one rectangles and the sine norm. The proof does not give these estimates for arbitrary sphere packings.
+
+\paragraph{Checking.}
+This is a research draft relying on the earlier drafts listed below. Run \texttt{bash check.sh} in its directory. The four local Python programs use only the standard library. The nine rows in Section~\ref{seed} are checked in \href{seed.py}{\texttt{seed.py}}. The determinant comparison in Section~\ref{table} uses \href{descent.py}{\texttt{descent.py}} to obtain proposed caps and \href{audit.py}{\texttt{audit.py}} to check each cap without trusting the search or its arithmetic. The latter also checks the two root enumerations. The program \href{finish.py}{\texttt{finish.py}} checks the final intervals and Remark~\ref{stronger}. The shell script then runs earlier checks for the presentation and circle inputs. These programs verify finite calculations, with the structural and analytic arguments left for mathematical review.
+\newpage
+
+\begin{thebibliography}{9}
+\bibitem{graph} \emph{The non-even graph at arbitrary denominators},
+\href{../four.pdf}{four.pdf}. Theorem 1.
+\bibitem{triple} \emph{At most two additional shifts in complementary distance bands}, \href{../triple/triple.pdf}{triple.pdf}. Section 2.
+\bibitem{finitebands} \emph{A finite list of rational exceptions for complementary distance bands}, \href{../finite/finitebands.pdf}{finitebands.pdf}. Lemmas 5 and 8 and the proof of Theorem 2.
+\bibitem{single} \emph{One additional shift in the complementary distance bands}, \href{../quarter/single.pdf}{single.pdf}. Theorem 1, Lemma 4, Section 9.
+\bibitem{circle} \emph{Large-order tests on $E_8$ and rationality in dimension sixteen}, \href{../../../anchor/phase/circle/circle.pdf}{circle.pdf}. Theorem 1 and Section 9.
+\bibitem{integer} \emph{A sharp bound for integral squared distances with one odd residue}, \href{../../../odd/integer/integer.pdf}{integer.pdf}. Sections 3--5.
+\bibitem{half} \emph{A reduction for half-integral squared distances}, \href{../../../half/half.pdf}{half.pdf}. Section 5.
+\bibitem{coordinate} \emph{Alternating distance bands at mixed denominators}, \href{../../../mixed/twice/finish/mixed.pdf}{mixed.pdf}. Lemma 2.
+\end{thebibliography}
+\end{document}

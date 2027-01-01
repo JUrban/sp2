@@ -1,0 +1,9 @@
+# Do tight midpoint counts force pairs at five to disappear?
+
+January 1. Start with the 84 unmarked eight-label cases. All have a sharp density test. Require every available midpoint count to be full. A pair at squared distance five can share an outer window. There is a sixteen-word completion for the pair with intersecting supports in general, so recording one such window is insufficient.
+
+Write the two marked sites as roots at a common grid vacancy. Normalize the ordered labels to 1 and 16 by a grid rotation, then the roots to x and y as in join.cpp. Test the 105 half-contacts equidistant from them, and their images by central reflection in the midpoint of the marked pair. Only test orientations which are good for the entire allowed set of labels. The cost of the 16-word search becomes manageable with two words pinned. In a full window with an inner site the other sites must be contacts of one another, so the two pinned sites at squared distance five force precisely fourteen additional outer sites. Join the lists of completions by compatibility across different windows.
+
+First run on the 118,242 normalized tasks ruled out 64,914 by one chart and 53,298 by joining charts, leaving 24 with some large lists ignored and 6 with no eligible chart. A second run allowing 50,000 completions per list ruled out the 24. For the six left over try the windows where just one of the pinned points is inner. The projection estimate forces a set of eight words at every blocked opposite. In classes 37 and 51 (zero based) this gives a contradiction using the other pairs already excluded.
+
+The scripts cases.py and join.cpp implement the first two passes together. A proof and replay are in preparation. The question beyond this is whether avoiding squared distance five in every tight packing implies the desired periods. Wider applicability may require a new count which pays directly for the saturation assumptions.

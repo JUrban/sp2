@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[A bound on non-even pairs at arbitrary denominators](digits/graph/mixed.md)** · [Proof](digits/graph/four.pdf). Assuming only the complementary distance bands, a packing at mass $F\ge16$ must have at least three quarters of pairs at even squared distances in the limit along balls realizing the mass. A subset of mass above $F-1.452$ has a common absolute denominator whose binary factor is at most $2^{54}$. This does not yet prove the sharp bound even within the bands.
+
 **[An all-level operator bound for non-even squared distances](digits/graph/README.md)** · [Proof](digits/graph/allpairs.pdf) · [Single-level binary estimate](digits/README.md). With a common weak sine sign on a dyadic set, the graph of all non-even pairs has norm at most $2\sqrt2$ in mass units, or $2$ on the unimodular grids. At mass at least 16 an actual subset of mass above 15.408 has squared distances with denominator dividing $2^{64}$, however large the initial denominator. The unrestricted problem remains open.
 
 **[A large rational part of a real packing](cross/README.md)** · [Eight-page proof](cross/offset.pdf). In the complementary bands an actual subset of mass above 15.9 lies on a rational lattice translate as soon as the mass reaches 15.996. Thus if every rational squared distance is integral the sharp bound holds, with arbitrary irrational squared distances allowed inside the bands. A separate sharp inequality bounds the product of upper masses across an irrational shift.

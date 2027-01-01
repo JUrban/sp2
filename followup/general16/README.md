@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Sharp density on any eight phases](localize/phases/cover/eight/finish/README.md)** by counting at contact midpoints in addition to the earlier test. Includes a finite injection theorem for seven phases and exact replay scripts.
+
 **[Sharp density on any seven aligned phases](localize/phases/cover/README.md)** by hand, stability and periodic equality on five, finite injection on six sources and a contact bonus for four. The choice of counting sites avoids the local overload.
 
 **[Sharp density on any five aligned phases](localize/phases/lift/README.md)** plus a finite union inequality with four sources and a forty-phase example representing every difference. The marked-pair theorem uses at most five midpoint windows. [Responses to reader memos 5 and 6](localize/READER56.md) include a new consequence of the signed estimate for the total absolute weight in all bands.

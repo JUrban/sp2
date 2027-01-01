@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 01:25 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 01:43 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** The [two-shift theorem](repeated/digits/graph/triple/README.md) uses a high-density periodic completion. Its two-anchor index argument sees a squared denominator, and several anchors control a matrix of products. Can we run the process down to mass 64 and ultimately 16? The interesting question is how much it costs to keep many incompatible edges at small degree. Look for an equivalent completion giving information without the common sign as well.
+**First decision.** The [one-shift proof](repeated/digits/graph/quarter/README.md) reaches a completion of mass 63.5. Can the Gram index and character-layer descent reach half that mass and eventually sixteen? First look for obstructions to making the completion almost even or almost on a half grid. If the bound cannot persist, use the actual occupancies, separation and local structure. Set limits on the value of further work with the sign restriction. The unrestricted and unsigned integer problems are still the core goals.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

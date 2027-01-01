@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[A single shift and five translates](digits/graph/quarter/README.md)** · [Eighteen-page proof](digits/graph/quarter/single.pdf). In the complementary bands at mass at least 15.998, all centers lie in $M+\{0,\pm av,\pm bv\}$ after translation. Here $M$ has bounded Gram denominator and $a,b$ are odd positive integers with $ab\le657$. No assumption of periodicity. The main new ingredient is a structure theorem at mass 63.5 for the periodic completion of an arithmetic subset.
+
 **[Two additional shifts and seventeen translates](digits/graph/triple/README.md)** · [Fourteen-page proof](digits/graph/triple/triple.pdf). In the complementary bands at mass at least 15.998 the whole packing fits on at most seventeen translates of one bounded-denominator grid. Two extra vector parameters suffice. The proof uses a sharp deletion lemma for a high-density periodic completion.
 
 **[A finite list of rational exceptions](digits/graph/finite/README.md)** · [Ten-page proof](digits/graph/finite/finitebands.pdf). For complementary distance bands the sharp density bound holds after excluding only finitely many exact noninteger rational squared distances. Without the exclusions, mass at least 16 forces an actual subset of mass above 15.904 on a single grid of absolutely bounded denominator. Any violation forces one of the exceptional displacements to recur at positive upper uniform density. The bound on the list is far too large to enumerate.

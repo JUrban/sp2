@@ -11,10 +11,10 @@ January 1. Let $P$ have separation two in $\mathbb R^8\times\mathbb R^8$. Suppos
 
 ## Different first test
 
-[The script](project.py) tests a separate one-slice inequality. Work with two copies of $E=E_8/\sqrt2$. Keep only points projecting onto a fixed unit sphere of 240 roots in the first, and take periods $4E$ in the second. Want at most 4096 points in this slice in an approach by counting at the center as well as on the sphere. The second displacement runs through the ten Weyl orbits as in the [torus test](../torus/README.md). Multiply its Fourier kernels by root zonal functions through degree four. Even requiring both orientations of each chosen root at a single projected site and even squared distances throughout, this LP allows about 5461.33 numerically. See [the log](project.log). No claimed packing follows. To repeat from here run with NumPy, SciPy, CVXPY and Clarabel.
+[The script](project.py) tests a separate one-slice inequality. Work with two copies of $E=E_8/\sqrt2$. Keep only points projecting onto a fixed unit sphere of 240 roots in the first, and take periods $4E$ in the second. Want at most 4096 points in this slice in an approach by counting at the center as well as on the sphere. The second displacement runs through the ten Weyl orbits as in the [torus test](../torus/README.md). Multiply its Fourier kernels by root zonal functions through degree four. Even requiring both orientations of each chosen root at a single projected site and even squared distances throughout, this LP allows about 5461.33 numerically. See [the log](project.log). No claimed packing follows. To repeat from here run with NumPy and SciPy.
 
 ~~~sh
-PYTHONPATH=../outer python3 -B project.py
+python3 -B project.py
 ~~~
 ## Equality in the projection
 

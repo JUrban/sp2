@@ -1,7 +1,14 @@
 from one import single
 import numpy as np
-from triangle import gegen
 from scipy.optimize import linprog
+
+
+def gegen(d, t, n):
+    t = np.asarray(t)
+    B = [0 * t + 1, t]
+    for j in range(1, n):
+        B.append(((2 * j + d - 2) * t * B[-1] - j * B[-2]) / (j + d - 2))
+    return np.array(B)
 
 
 def test(F, q, paired=False, even=False):

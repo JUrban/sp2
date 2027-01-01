@@ -346,6 +346,7 @@ struct Test {
     }
 };
 }
+#ifndef FIVE_LIBRARY
 int main() {
     make_shell();
     ifstream trees("../mean/trees.txt"),cells("cells.txt"),data("certificate.txt");
@@ -355,3 +356,4 @@ int main() {
     Test t(g,a,id,cells);
     t.verify(data);
 }
+#endif

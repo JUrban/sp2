@@ -23,3 +23,5 @@ The script generates both short shells needed in the count and checks the eight 
 
 [Exploratory mixed-shell and Fourier calculations](search/README.md) test whether this count can pay for neighbors at squared distance five.
 [Common contacts](chord/README.md) gives two lower bounds for the overlap between contact stars at squared distance five, using both contact deficits and the number of further pairs at squared distance five. See also the [separate inequalities for two groups of contacts](../columns/plan.md).
+
+[Counting common contacts through two caps](cone/README.md) bounds the contact deficit from below using shared counts at squared distance five. It implies sharp density for mean shared count at most 4.5, including the case without triangles of squared sides 4, 4, 5.

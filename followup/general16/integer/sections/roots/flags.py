@@ -1,12 +1,12 @@
 """Independent determinant check via successive orthogonal projections.
 
-The only continuum lattice estimate used in ranks 1 to 7 is the elementary
+The only continuum lattice estimate used in ranks 1 to 8 is the elementary
 ball inequality proved in the note. Run with Python 3.10+ without -O.
 """
 
 from fractions import Fraction as Q
 from itertools import product
-from math import prod, ceil, floor
+from math import prod, ceil
 from collections import Counter
 
 
@@ -29,7 +29,7 @@ def simple(s):
 
 
 V = [Q(1), Q(2)]
-for i in range(2, 8):
+for i in range(2, 9):
     V.append(V[-2] * Q(628, 100 * i))
 
 
@@ -60,7 +60,13 @@ def test(seq, budget):
         t = len(tags)
         d = n - t
         count[t] += 1
-        assert t < n, (seq, tags, rows, mu, h)
+        if t == n:
+            assert not seq and prod(mu) == 256
+            for i, a in enumerate(rows):
+                for j, b in enumerate(rows):
+                    g = sum(x * y * w for x, y, w in zip(a, b, mu))
+                    assert g % (4 if i == j else 2) == 0
+            return
         hi = bound(d) * h
         lo = 3 * mu[-1] / 4 if t else 4 - max(norms.values())
         if lo**d > hi:
@@ -69,10 +75,10 @@ def test(seq, budget):
         def inner(j, c, p):
             if j < t:
                 # The next inner product has known fractional part and the
-                # new coefficient of projected vector j is in [-1/2,1/2].
+                # new coefficient of projected vector j is in [-1/2,1/2).
                 off = sum(a * b * e for a, b, e in zip(c, rows[j], mu))
                 shift = prods[x, tags[j]]
-                for u in range(ceil(off - mu[j] / 2 - shift), floor(off + mu[j] / 2 - shift) + 1):
+                for u in range(ceil(off - mu[j] / 2 - shift), ceil(off + mu[j] / 2 - shift)):
                     e = (u + shift - off) / mu[j]
                     inner(j + 1, c + (e,), p + e * e * mu[j])
                 return
@@ -82,11 +88,14 @@ def test(seq, budget):
                 if any(k * k * (m + p) + norm(tuple(k * j for j in x)) < 4 for k in (2, 3)):
                     continue
                 good = True
+                stop = max((4,) + mu)
                 for z in product(range(-1, 2), repeat=t):
                     # Add this combination of the previous projected
                     # vectors. Test a subset of the necessary inequalities.
                     length = m
                     for i in reversed(range(t)):
+                        if length >= stop:
+                            break
                         length += mu[i] * (c[i] + sum(rows[l][i] * z[l] for l in range(i, t))) ** 2
                         if length < mu[i]:
                             good = False
@@ -110,6 +119,7 @@ def test(seq, budget):
 
 
 def main():
+    print("no-roots", *test((), Q(72000, 16**2)))
     types = 0
     for rank in range(1, 9):
         for seq in partitions(rank):

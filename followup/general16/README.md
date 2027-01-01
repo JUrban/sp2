@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A counterexample to local eight-dimensional lamination](localize/base/README.md)** · [Proof](localize/base/base.pdf). A saturated packing at Barnes–Wall density on the even checkerboard grid has minimum eight-dimensional projection density **3/2**, with a robust version on large samples. A single contact star excludes even approximate projection onto any base of minimum distance $\sqrt2$. Page 8 gives an elementary 241-site weighted certificate on $E_8$.
+
 [When can extra phases lower a wall cost?](localize/walls/README.md) gives the exact answer for two and three phases and proves that a fourth phase can lower the cost. The four-phase formula comes from comparing joint occupation of overlapping windows.
 
 [Widest layer, stacking and slip](localize/layers/README.md) proves the depth and local slip conjectures in the reader’s memo, including the 56 minimal slips. The sharp density bound holds for independently rotated layers of all checkerboard types. Exact unit gaps allow nonlattice stacks. Page 8 refutes a single-phase penalty already on contact patches at every site.

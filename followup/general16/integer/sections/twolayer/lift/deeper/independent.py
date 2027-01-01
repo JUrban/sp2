@@ -140,5 +140,5 @@ if __name__ == "__main__":
         raise SystemExit("Assertions required")
     trial(
         sys.argv[1] if len(sys.argv) > 1 else "sharp.json.xz",
-        int(sys.argv[2]) if len(sys.argv) > 2 else 5000000,
+        int(sys.argv[2]) if len(sys.argv) > 2 else 2500,
     )

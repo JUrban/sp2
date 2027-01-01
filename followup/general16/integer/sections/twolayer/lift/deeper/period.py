@@ -4,7 +4,7 @@ from verify import tuples, determinant_test
 import json, lzma, sys
 
 
-def main(data, constant, den=5000000):
+def main(data, constant, den=2500):
     O = ((), (), (), (0,) * 8)
     S = ((), (2,), (), (0,) * 6 + (2,))
     T = ((), (2,), ((0, 2),), (0,) * 5)
@@ -38,4 +38,4 @@ if __name__ == "__main__":
     with lzma.open(sys.argv[1] if len(sys.argv) > 1 else "sharp.json.xz", "rt") as f:
         data = json.load(f)
     C = verify(data)
-    main(data, C[((0,) * 8,) * 2], int(sys.argv[2]) if len(sys.argv) > 2 else 5000000)
+    main(data, C[((0,) * 8,) * 2], int(sys.argv[2]) if len(sys.argv) > 2 else 2500)

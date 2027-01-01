@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**January 1.** [The calibrated window paper](localize/classstar/radius/scan/README.md) proves a sharp contact threshold of 3/8 on three specified phases, gives ten exact contact maxima with all contact phases free, and proves a simultaneous obstruction for a matrix relaxation. [Reply to the eighth reader note](localize/READER8.md).
+
 [A blocked grid position always loses contacts](localize/classstar/radius/README.md) on the full reciprocal Barnes–Wall grid. At any probe $m_4+15m_2+m_3/40\le4320$. The coefficient 15 is sharp. Two integer checks certify a weighted common-contact bound of 1074 against 1080 required at saturation.
 
 [Rigidity on seven phases](localize/phases/cover/rigid/README.md) upgrades the two local results. Use eight local phases on a fixed grid, with stability for seven. In arbitrary packings use seven approximate phases on independently chosen grids wherever the signed test fails.

@@ -1,0 +1,575 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Local grids with free orientations},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MOVING GRIDS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\Ball}{\mathbb B}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\dd}{\,d}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dir}{\operatorname{div}}
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+Local grids with free orientations\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+Removing signed costs in arbitrary sixteen-dimensional packings\par}
+\medskip
+
+A packing $X\subset\R^{16}$ has minimum separation at least two.
+There need be no periods or common grid. We consider the
+signed pair estimate of \cite{signed}. On an individual patch
+we may have another way to certify the density, for instance by
+rounding it to a few translates of Barnes--Wall. We show that
+the signed cost can be dropped on such patches. The rounding
+may change with the center, with no agreement on overlaps.
+
+\section{Results}
+
+Fix the Barnes--Wall lattice $B$ of minimum distance two,
+its dual $G$, and the $256$ phases of $B$ in $G$. On labels
+$D=G/B$ use $q(\bar x)=|x|^2\bmod 2$ and let
+$E_z=\{t:q(t+z)=0\}$. An admissible set of labels here is
+any set of size at most five or any subset of an $E_z$.
+Each $E_z$ has size $136$.
+
+Let $k$ be the radial Schwartz function normalized as in
+\cite{signed}, with $k(0)=1$, $\widehat k(0)=16$, and
+sign $-\operatorname{sgn}\sin(\pi|y|^2/2)$ for $|y|\ge 2$.
+Use a smooth radial cutoff $0\le\chi\le1$ as there,
+equal to one on the unit ball and zero outside radius two.
+At a center $x$ put
+\[
+  H_J(x)=16\sum_{y\in X\setminus\{x\}}
+          \chi\big((y-x)/(2J)\big)k(y-x),\qquad
+  W(x)=(H_J(x)-\theta)_+ .
+\]
+The term $W$ charges a positive excess after keeping the
+benefit of negative pairs. The constants $J,\theta$ will be fixed.
+
+\paragraph{Coverage.}
+Call a center $x$ \emph{covered} at parameters $R,\eta$ if,
+after a single Euclidean isometry, the sites of
+$X\cap\Ball_R(x)$ lie within $\eta$ of sites of $G$ on an
+admissible set of labels. We use closed balls. Any subset of
+the indicated phases may be used. The isometry and the
+labels may be chosen separately for every $x$.
+
+The references $\Res$ are all periodic packings of center
+density $1/16$ having even squared distances, in all orientations
+and positions. These form a finite list up to isometry
+\cite[Theorem 4]{band}.
+\newpage
+
+Write $D_r(x)$ for the mismatch of $X$ with the references,
+\[
+ D_r(x)=\min\left(1,\min_{Y\in\Res,\ x\in Y}
+  \sup_{|u-x|\le r}|\dist(u,X)-\dist(u,Y)|\right).
+\]
+For a set $A$ put $V_T(A)=\vol\{u\in A:\dist(u,X)>T\}$.
+All sums over centers below use $x\in X$.
+
+\begin{theorem}\label{main}
+Fix any sufficiently large $r$. There exist finite $J,T,R,C$,
+positive $c,\theta,\eta$ and $0<\lambda<1$ such that in every
+ball $A$ of radius $s\ge1$ we have
+\begin{equation}\label{bound}
+ 16\#(X\cap A)+c\left(\sum_{x\in A}D_r(x)+V_T(A)\right)
+ \le\vol(A)+\lambda\!\!\!\sum_{\substack{x\in A\\
+                   x\ \mathrm{uncovered}}}\!\!\! W(x)+Cs^{15}.
+\end{equation}
+One can replace $H_J$ by the smaller $Z_J$ of \cite{signed}.
+\end{theorem}
+
+\begin{cor}\label{alt}
+Suppose every center either has $H_J(x)\le\theta$ or is
+covered. Then the upper packing density is at most
+$\pi^8/(16\cdot8!)$. Periodic equality holds precisely for
+the references. The same holds with $Z_J$.
+\end{cor}
+
+This is a fixed-radius condition with a positive tolerance.
+In particular one may test approximate grids only at centers
+that exceed the signed threshold. Neither a boundary charge
+per patch nor a prior partition into patches is needed.
+
+\paragraph{Strategy.}
+Take a signed local surplus of volume from \cite{signed}. On an
+exact admissible grid a different count gives a nonnegative
+shortage. We compare these by a divergence whose flux vanishes
+on references after averaging over one period cell.
+Consequently the weighted surplus controls mismatch up to a
+small error \emph{proportional to mismatch}. Compactness
+then permits small errors in site positions. The proportional
+error can be absorbed by averaging over translations of a single
+window, even when each window uses a different grid.
+
+The constants are existential. We give a further necessary
+condition on any counterexample in Section~\ref{concentration}.
+We have no estimate here ruling out the joint failures there.
+\newpage
+
+\section{The signed surplus}
+
+Use the continuous local transfer $g$ of \cite[Theorem 1]{signed}
+and the associated constants $c_0,\theta,\lambda,J,T$. Take
+$c_0\le1$. For a center $x$, let $\nu_T(x)$ be its Voronoi
+volume clipped to the ball of radius $T$ about $x$. Put
+$g_{xy}=g(X-x,y-x)$. With $\mu_X$ the counting measure of $X$
+and $V_T$ the measure defined above, put
+\begin{align*}
+ M&=V_T+\sum_{x\in X}D_r(x)\delta_x,\\
+ S&=V_T+\sum_{x\in X}
+  \left(\nu_T(x)-16+\sum_{y\in X}(g_{xy}-g_{yx})\right)\delta_x .
+\end{align*}
+The signed estimate gives the measure inequality
+\begin{equation}\label{starting}
+             S\ \ge\ c_0 M-\lambda\sum_{x\in X} W(x)\delta_x .
+\end{equation}
+All that we use about $H_J$ in the proof of Theorem~\ref{main}
+is that it is continuous, invariant and local of finite range,
+vanishes at references and satisfies \eqref{starting} with
+a positive threshold. These properties also hold for $Z_J$.
+
+In the sense of distributions we have
+\begin{equation}\label{volume}
+             S=du-16\mu_X+\dir \mathcal J .
+\end{equation}
+Here $du$ is ordinary volume. Use oriented segment measures
+from $x$ to each point of its clipped cell, integrated against
+volume, and from $x$ to $y$ with weight $g_{xy}$. Indeed the
+segment from $x$ to $u$ has divergence $\delta_x-\delta_u$.
+All the measures $M,S,\mathcal J$ have uniformly bounded total
+variation on unit balls by separation, locality and boundedness
+of $g$. They are equivariant under Euclidean isometries.
+
+We use local convergence of closed separated sets, allowing the
+empty limit. This space is compact by diagonal extraction on
+bounded regions, equivalently by local uniform convergence of
+distance functions capped at each integral height. Each of the
+three measures depends continuously in the vague topology on
+the packing. Only bounded regions are relevant for a compactly
+supported test. The sites there converge individually away from
+an auxiliary boundary avoiding the limit sites, and the clipped
+cell assignments converge off a null set of ties and sphere
+boundaries. Bounded convergence now applies.
+\newpage
+
+\begin{lemma}\label{zero}
+We have $M=0$ on all of space if and only if $X\in\Res$.
+On each reference $S=0$ and $\mathcal J$ has mean zero.
+\end{lemma}
+\begin{proof}
+If $M=0$, $X$ is nonempty since $T$ is finite. We have
+$D_r=0$ at every site. By the propagation lemma of
+\cite[Lemma 4]{signed}, $D_l$ vanishes for every $l$ at
+any one site. Compactness of references containing that site
+then gives the assertion.
+
+On a reference the charge $W$ vanishes and $S\ge c_0 M$.
+Integrating \eqref{volume} over a period yields zero, proving
+$S=M=0$. Each reference is invariant under inversion about
+each site by \cite[Theorem 4]{band}. The mean of the periodic
+vector measure $\mathcal J$ is therefore its own negative.
+\end{proof}
+
+\section{Comparison on an exact grid}\label{exact}
+
+Work in fixed coordinates on the grid $G$ with $X$ using an
+admissible set of labels. We recall the following input from
+\cite[Section 2]{gluing}. There is a nonempty finite list
+of tests $i$. For each test fix a translate $\rho_i+B$ of $B$.
+For every allowed label $t$ there is a symmetric, finitely
+supported probability $p_{it}$ on offsets from that label
+to the translate. With $X_t$ the sites in phase $t$, we have
+\begin{equation}\label{test}
+ a_i(y)=\sum_t\sum_{x\in X_t} p_{it}(y-x)\ \le\ 1
+                   \qquad (y\in \rho_i+B).
+\end{equation}
+Equality throughout, simultaneously for all the tests,
+forces $X$ to be a reference with periods $2B$. This is an
+assertion about arbitrary infinite configurations. It uses
+the tightness lemmas for five labels and for $E_z$ from
+\cite{select,even}.
+
+Conversely every reference supported on this grid has periods
+$2B$. In fact its labels are in $E_z$ for the label $z$ of
+any of its sites since all squared distances are even.
+Apply the periodic equality statement of \cite[Section 5]{even}.
+In particular by counting over periods the reference has
+equality at every site of every applicable test.
+\newpage
+
+Let $K$ be normalized volume on a centered fundamental
+parallelotope of $2B$ convolved with a compactly supported
+smooth even probability density. Its convolution with any
+$2B$-periodic measure is identically the mean of that measure.
+Write $u_t=16K*\mu_{X_t}$ and define
+\[
+ d_i(s)=1-\sum_{t,v}p_{it}(v)u_t(s-v)
+       =16\sum_{y\in\rho_i+B}(1-a_i(y))K(s-y).
+\]
+Here $\cov B=16$. The average $d$ over tests is nonnegative,
+and $d=0$ identically forces equality throughout \eqref{test}.
+
+There is a smooth bounded vector field $F$ such that
+\begin{equation}\label{compare}
+                   d=K*S+\dir F .
+\end{equation}
+Indeed, denoting the test average by $\EE_i$, use
+\[
+ F(s)=\EE_i\sum_{t,v}p_{it}(v)\,v\int_0^1u_t(s-av)\,da
+                      -(K*\mathcal J)(s).
+\]
+The divergence of the vector integral with factor $v$ is
+$u_t(s)-u_t(s-v)$, giving \eqref{compare} by \eqref{volume}.
+On a reference every $u_t$ is constant, so symmetry and
+Lemma~\ref{zero} give $F=0$ identically.
+
+\begin{lemma}\label{local}
+Uniformly over these grids and all points $p$ there exist
+fixed $b,C$ such that, writing $\Ball_j=\Ball_j(p)$,
+\begin{align}
+  |S|(\Ball_1)+\int_{\Ball_1}(|F|+d)\,du
+                &\le C M(\Ball_b),\label{upper}\\
+  M(\Ball_1)&\le C\int_{\Ball_b} d\,du .\label{lower}
+\end{align}
+\end{lemma}
+\begin{proof}
+If either estimate fails for successively $b=C\to\infty$,
+the mass on its right before multiplication by $C$ tends
+to zero by uniform local bounds on the left. Fix the label
+set and coordinates by passing to a subsequence and applying
+isometries. Reduce $p$ modulo $B$ into a bounded domain.
+Pass to a further subsequence on which the configurations
+stabilize exactly on each bounded ball of the discrete grid.
+The limit has $M=0$ or $d=0$ everywhere, so it is a
+reference in either case. But then the left side vanishes
+\emph{exactly} for all sufficiently late terms by finite
+range, a contradiction.
+\end{proof}
+\newpage
+
+\section{A window estimate with room for perturbations}
+
+Fix smooth radial functions $\psi,\xi$ in $[0,1]$ supported in
+$\Ball_1(0),\Ball_3(0)$ respectively, with $\psi$ of positive
+integral and $\xi=1$ throughout $\Ball_2(0)$. Write
+$\psi_L(u)=\psi((u-p)/L)$ and similarly for $\xi_L$.
+
+\begin{lemma}\label{taper}
+For all sufficiently large $L$, on any exact admissible grid,
+\begin{equation}\label{localineq}
+     \int\psi_L\,dS\ \ge\ c_1\int\psi_L\,dM
+                        -\frac{C_1}{L}\int\xi_L\,dM ,
+\end{equation}
+where $0<c_1\le c_0$ and $C_1$ are independent of $L,p$.
+\end{lemma}
+\begin{proof}
+Constants in this proof are independent of $L,p$. Multiplying
+\eqref{compare} by $\psi_L$ and integrating gives
+\[
+  \left|\int\psi_L d\,du-\int\psi_L\,dS\right|
+     \le \frac{C}{L}\left(
+     |S|(\Ball_{L+C})+\int_{\Ball_{L+C}} |F|\,du\right)
+     \le\frac{C'}L M(\Ball_{2L}) .
+\]
+Indeed $\psi_L$ has Lipschitz constant $O(1/L)$, $K$ has
+fixed support and mass one, and we integrated the divergence
+by parts. Here and below a fixed-radius enlargement is absorbed
+by doubling a sufficiently large $L$. For the last estimate
+sum \eqref{upper} over a fixed mesh of unit balls with bounded
+overlap even after enlargement by $b$.
+
+With the same mesh cover the support of $\psi_L$ and apply
+\eqref{lower} on each ball after multiplication by the supremum
+of $\psi_L$ there. That supremum is bounded by the value at any
+point of the enlarged ball plus $C/L$. Thus
+\[
+  \int\psi_L\,dM
+   \le C\int\psi_L d\,du+\frac C L\int_{\Ball_{L+b+2}} d\,du
+   \le C\int\psi_L d\,du+\frac{C'}{L}M(\Ball_{2L})
+\]
+by \eqref{upper} once more. Combining the estimates proves
+the lemma.
+\end{proof}
+\newpage
+
+\begin{lemma}\label{robust}
+Fix $L$ sufficiently large. There exist finite $R_0$ and
+$\eta>0$ such that \eqref{localineq} holds with $C_1+1$ in
+place of $C_1$ if just the sites in $\Ball_{R_0}(p)$ are within
+$\eta$ of sites on any one admissible grid.
+\end{lemma}
+\begin{proof}
+First, for every sufficiently large $L$ there is $m_L>0$
+such that
+\begin{equation}\label{loss}
+ \int\xi_L\,dM\ge m_L
+ \quad\text{if some }x\in X\cap\Ball_L(p)
+                         \text{ has }H_J(x)>\theta .
+\end{equation}
+Otherwise we could take $L\to\infty$ with integrals tending
+to zero and translate the offending sites to the origin.
+A limit has $M=0$ everywhere, since $\xi_L=1$ on the whole
+radius-$L$ ball around each such site. Yet it has
+$H_J(0)\ge\theta>0$, impossible by Lemma~\ref{zero}.
+
+Now fix such an $L$. If the conclusion fails, take
+$R_0\to\infty$ and $\eta\to0$ along violations. Without any
+offending site \eqref{starting} implies the claim, so
+\eqref{loss} applies. Translate $p$ to the origin. Pass to
+a subsequence with a fixed set of labels and convergent grid
+poses, using compactness of the orthogonal group and taking
+the translation modulo the rotated $B$. Pass also to a
+limit of the packings. Every limit site is on the limiting
+admissible grid. By continuity, the violations imply
+\[
+ \int\psi_L\,dS\le c_1\int\psi_L\,dM
+       -\frac{C_1}{L}\int\xi_L\,dM-\frac{m_L}L
+\]
+on this grid, contrary to Lemma~\ref{taper}. This proof
+also works with $Z_J$ throughout.
+\end{proof}
+
+\paragraph{Why proportional error matters.}
+An additive constant in the window estimate would allow
+a small positive error per unit volume. The mismatch term
+pays instead for the entire error. The only invocation of
+compactness allowing perturbation is separated from zero
+mismatch by \eqref{loss}.
+\newpage
+
+\section{Using all window centers}
+
+Choose $L$ satisfying the lemmas and
+\[
+ \frac{C_1+1}{L}\frac{\int\xi}{\int\psi}\le c_1/2 .
+\]
+Fix $R_0,\eta$ from Lemma~\ref{robust} and set $R=R_0+L$.
+Let $U$ be the set of uncovered centers. In \emph{every}
+packing and for \emph{every} window center $p$,
+\begin{equation}\label{window}
+ \int\psi_L\,dS \ge c_1\int\psi_L\,dM
+  -\frac{C_1+1}{L}\int\xi_L\,dM
+  -\lambda\sum_{x\in U}\psi_L(x)W(x).
+\end{equation}
+Indeed, if even one covered site lies in $\Ball_L(p)$ then
+its grid works on $\Ball_{R_0}(p)$ and Lemma~\ref{robust}
+suffices. Otherwise \eqref{starting} suffices. This dichotomy
+does not require making a measurable selection of grids.
+
+Integrate \eqref{window} in $p$ over $A$ and divide by
+$L^{16}\int\psi$. The result, by the choice of $L$, is
+\[
+ S(A)\ \ge\ \tfrac12 c_1 M(A)
+       -\lambda\sum_{x\in A\cap U} W(x)-O(s^{15}).
+\]
+To see the boundary term, the normalized convolution of the
+indicator of $A$ with either window differs from the respective
+multiple of that indicator only in a layer of fixed width
+$3L$. This takes $O(s^{15})$ unit balls to cover and all
+measures have uniformly bounded total variation there per
+unit ball. Similarly
+\[
+               S(A)=\vol(A)-16\#(X\cap A)+O(s^{15}).
+\]
+Indeed only clipped volume assignments and transfer edges
+crossing the boundary can contribute a discrepancy, and
+these have bounded length. This proves Theorem~\ref{main}.
+
+Under the hypothesis of Corollary~\ref{alt} the charge vanishes
+and the density bound follows. For periodic equality $M$ is a
+periodic nonnegative measure with mean zero, hence identically
+zero. Lemma~\ref{zero} applies. Every reference meets the
+signed test with zero score.
+\newpage
+
+\section{What must concentrate}\label{concentration}
+
+For a periodic packing write $\langle\cdot\rangle$ for
+a sum per unit volume. Put $\delta=1-16\rho$ for center
+density $\rho$, and
+\[
+        A_x=16\sum_{y\in X\setminus\{x\}}|k(y-x)|.
+\]
+Taking $U$ as above, put $U^+=\{x\in U:H_J(x)>\theta\}$.
+
+\begin{cor}\label{defects}
+If $\delta\le0$, then for a fixed $a>0$
+\[
+    \left\langle \ones_{U^+} A_x\right\rangle
+                \ge a\big(\langle A_x\rangle-\delta\big).
+\]
+There are positive constants $a',e$ such that one can
+select sites in $U^+$ periodically, with mutually disjoint
+radius-$R$ balls and density at least
+$a'(\langle A_x\rangle-\delta)$, each incident to a pair
+with $k(y-x)\ge e$. The selected pairs can be taken disjoint.
+\end{cor}
+\begin{proof}
+We first have $\langle A_x\rangle\le C\langle D_r\rangle$.
+For $j\le |y-x|<j+1$, compare with a reference attaining
+$D_{j+1}(x)$ if the mismatch is below one. When this is
+below $1/2$, a corresponding noncentral site is within the
+mismatch of $y$ and $k$ vanishes at its displacement.
+Use the gradient bound on the enlarged annulus. At mismatch
+at least $1/2$ use twice the supremum of $|k|$ instead.
+Thus $|k(y-x)|\le C_j D_{j+1}(x)$ with rapidly decreasing
+$C_j$. The number of neighbors grows at most polynomially,
+and \cite[Lemma 4]{signed} gives
+$\langle D_{j+1}\rangle\le C(2+j)^{16}\langle D_r\rangle$.
+Sum the resulting convergent series.
+
+By \eqref{bound}, using $H_J$,
+\[
+ \lambda\langle \ones_{U^+} A_x\rangle
+ \ge \lambda\langle \ones_U W\rangle
+ \ge c\langle D_r\rangle-\delta .
+\]
+This proves the first assertion. Each $A_x$ is bounded
+uniformly and each site of $U^+$ has a positive pair within
+$4J$ with $k$ bounded below by a fixed positive number by
+separation and the threshold. On a sufficiently large
+period torus take a maximal subset of $U^+$ separated by
+more than $2R+8J$. Each chosen site excludes only boundedly
+many others. Lifting periodically proves the claims.
+\end{proof}
+\newpage
+
+\section{Scope}
+
+The proof works without knowing what the best constant in
+a signed estimate might be. For a new discrete family it is
+enough to verify three properties in its own coordinates.
+\begin{enumerate}
+\item There is a fixed full-rank lattice of periods for the
+counting rules, with a finite alphabet of possible sites
+per cell. Its tests conserve one unit per source and have
+capacity of total density $1/16$, with symmetric offsets.
+\item The only configurations saturating all the tests
+are references.
+\item References admitted by the family have a common
+full-rank lattice of periods with the rules, allowing the
+averaging kernel $K$ of Section~\ref{exact}.
+\end{enumerate}
+Here the allowed configurations should form a closed family
+invariant under the periods of the rules, as for the phase
+subsets. For receivers of different capacities use their
+capacity-weighted measure in place of the counting measure
+on $\rho_i+B$. The proof uses only finitely many such
+families up to isometry. The exact test for eight labels in
+\cite{gluing} gives a density bound, but to include it here
+one would still need control of saturation.
+
+\paragraph{Limit.}
+The concentration assertion is relative to absolute band
+weight and excess density. Neither quantity need be bounded
+below uniformly. We still need to control the cost of strongly violating
+regions, including ones of arbitrarily small prevalence.
+
+\begin{thebibliography}{9}\small
+\bibitem{signed} \emph{A local signed estimate for arbitrary
+sixteen-dimensional packings}. Research draft, January 2027.
+\bibitem{band} \emph{A modular Fourier bound for sphere packing
+in dimension 16 with forbidden distances}. Research draft,
+December 2026.
+\bibitem{gluing} \emph{Changing counting sites in sphere packing}.
+Research draft, January 2027.
+\bibitem{select} \emph{Counting on selected translates of
+Barnes--Wall}. Research draft, January 2027.
+\bibitem{even} \emph{Stability on the even part of the reciprocal
+grid}. Research draft, December 2026.
+\end{thebibliography}
+\end{document}

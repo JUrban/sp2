@@ -2,6 +2,8 @@
 
 [Paper](windows.pdf) · [LaTeX](windows.tex) · [Ten exact completions](cover.log) · [Joint multiplicities](joint.log) · [Exact pair obstruction](verify.log)
 
+**Exact transition.** [The two-frame theorem](frames/README.md) proves all ten unrestricted contact maxima by hand and extends them to every mixed choice. For rows alone the same formula holds through fifteen. At sixteen the complementary masks exceed it by sixteen contacts.
+
 **Superseding result.** [The elementary counterexample](split/README.md) rules out this entire line on the full grid, and even gives a uniform gap for arbitrary angular weights. The three-phase and ten-completion theorems below retain their stated hypotheses.
 
 At a probe count sites by squared distance. Write the calibrated score as

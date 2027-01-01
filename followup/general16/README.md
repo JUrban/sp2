@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**January 1, exact contact completions.** [A geometric upper bound](localize/classstar/radius/scan/frames/README.md) proves all ten array maxima by hand and covers every two-sided selection. With just one side the same formula holds through fifteen rows. The [counterexample at sixteen](localize/classstar/radius/scan/split/README.md) shows that the threshold is sharp.
+
 **January 1, later update.** [Two complementary masks and sixteen axes](localize/classstar/radius/scan/split/README.md) defeat every fixed additive test through the contact shell. The uniform ratio gap is 12032/12017 for arbitrary signed weights on this window. This uses actual separated sets and an elementary proof. [Six supports at one root](localize/classstar/radius/exchange/README.md) give an exact example of how a distance-five pair enters a local price.
 
 **January 1.** [The calibrated window paper](localize/classstar/radius/scan/README.md) proves a sharp contact threshold of 3/8 on three specified phases, gives ten exact contact maxima with all contact phases free, and proves a simultaneous obstruction for a matrix relaxation. [Reply to the eighth reader note](localize/READER8.md).

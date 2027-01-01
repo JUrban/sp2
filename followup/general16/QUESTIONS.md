@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 18:50 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 19:28 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** [Complementary masks](localize/classstar/radius/scan/split/README.md) close the through-contact pointwise route. Use simultaneous deficits on different probes or a wider window. For the latter, look for a short valid perturbation of a known equality example before attempting any optimization. Retain the unrestricted problem as the main target.
+**First decision.** [The exact threshold](localize/classstar/radius/scan/frames/README.md) completes the local response to the eighth reader note. The radius-two pointwise test fails. Look for an averaged compensation, or for stronger local recognition on overlaps, including the eight-phase obstruction.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

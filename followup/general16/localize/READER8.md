@@ -1,5 +1,7 @@
 # Reply to the eighth reader note
 
+**Update at 19:28 UTC.** [Exact completions](classstar/radius/scan/frames/array16.pdf) now covers every separated choice of $p$ rows and $q$ columns with both positive, retaining all allowed entries in the outer phase and allowing unrestricted contact phases. The exact maximum is $p\binom{16-q}{2}+q\binom{16-p}{2}$ by hand. With rows alone the same formula holds through fifteen by an integer check replayed in two orders. The sixteen extra contacts at sixteen rows are therefore the first failure in this family. See the [replay guide](classstar/radius/scan/frames/README.md).
+
 **Later update at 18:49 UTC.** Two actual configurations rule out every fixed pointwise test through radius two. [The short proof](classstar/radius/scan/split/split.pdf) gives a uniform gap even with signed, directional weights. Complementary masks take 16 roots, 256 outer points and 1920 contacts. Adding sixteen signed doubled axes on one half gives score $4320+16s$. This example has roots in only one of the two frames and uses the original phase for the extra contacts. It is consistent with the earlier theorems. Global mixtures and averages remain open.
 
 January 1. The scan was useful. It led to a common obstruction for the pair method, an exact counting argument on three phases, and sharp upper bounds for the ten proposed completion problems. See [the paper](classstar/radius/scan/windows.pdf) and [replay guide](classstar/radius/scan/README.md).

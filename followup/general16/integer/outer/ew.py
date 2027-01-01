@@ -94,7 +94,7 @@ def blocks(H, rep, N, trans, Q, seed=16):
     assert np.max(abs(A - A.T)) < 1e-10
     vec = []
     val = []
-    for t in range(4):
+    for t in np.unique(Q[0]):
         ids = np.where(Q[0] == t)[0]
         W, V = np.linalg.eigh(A[np.ix_(ids, ids)])
         val.extend(W)

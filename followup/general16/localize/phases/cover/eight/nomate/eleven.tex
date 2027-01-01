@@ -1,0 +1,656 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Eleven phases from signed hyperplanes},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ELEVEN PHASES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\Ff}{\mathbb F_2}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Ball}{\mathbb B}
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+Eleven phases from signed hyperplanes\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+Sharp contact tests on the reciprocal Barnes--Wall grid\par}
+\medskip
+
+Fix the Barnes--Wall lattice $B$ of minimum distance two in
+dimension sixteen, with covolume $16$. Use unit balls with
+centers in its dual $G$. A \emph{phase} is any one of the
+$256$ translates of $B$ in $G$. The phase labels form an
+eight-dimensional binary space. Within the allowed phases
+one can use arbitrary sites, subject only to separation by
+at least two.
+
+\begin{theorem}\label{main}
+On \emph{any eleven} phases the upper center density is at
+most $1/16$, giving packing density at most
+$\pi^8/(16\cdot8!)$. One full phase attains the bound.
+The same conclusion holds in each of the following cases.
+\begin{itemize}
+\item All allowed phase labels lie in one affine four-space.
+\item There are twelve labels of affine rank other than five.
+\item There are thirteen labels of affine rank outside
+$\{5,6\}$.
+\end{itemize}
+In all these cases, uniformly in the center of the ball,
+\[
+           16\,\#(X\cap\Ball_s)\le\vol\Ball_s+O(s^{15})
+                         \qquad(s\ge1).
+\]
+\end{theorem}
+
+Affine rank means dimension of the affine span.
+We give a more general condition allowing $136$ phases at once,
+with $32\,768$ choices even in fixed coordinates. The proof
+is by counting at the midpoint of a contact, as in \cite{eight}.
+Here we give a necessary and sufficient condition for that
+particular counting rule to work. A separate binary problem is
+to place the labels so that the rule applies.
+
+\begin{cor}\label{inject}
+A finite packing on any ten phases can be injected into
+any prescribed phase using displacements of length at most
+$\sqrt3$.
+\end{cor}
+\newpage
+
+\section{A rule with fifteen independent choices}
+
+Use the coordinates recalled in \cite[Section 1]{eight}.
+Index the sixteen coordinate positions by $V=\Ff^4$ and write
+$e_i$ for the unit vectors. Use $D_{16}$ for the integer
+vectors of even sum and $A$ for the binary affine functions on
+$V$, lifted to zeros and ones. We have
+\[
+  G=D_{16}+\tfrac12 A,\qquad
+  D=G/B=V^*\oplus V,\qquad q(f,b)=f(b).
+\]
+The label of $u+c/2$ with $u\in D_{16}$ and $c\in A$ is
+$(f,b)$ where $f$ is the linear part of $c$ and
+$b=\sum_i u_i i$. The squared norm modulo two is $q(f,b)$.
+Write $\beta$ for the polar form of $q$.
+
+\begin{theorem}\label{test}
+For an arbitrary function $\sigma:V^*\setminus\{0\}\to\Ff$,
+the density estimate of Theorem~\ref{main} holds on
+\begin{equation}\label{bits}
+   T_\sigma=\{(0,b):b\in V\}
+     \ \cup\ \{(f,b): f\ne0,\ f(b)=\sigma(f)\}.
+\end{equation}
+For a given label set the contact test below has the required
+pointwise bound if and only if the set is contained in some
+$T_\sigma$.
+\end{theorem}
+
+There are $16+15\cdot8=136$ labels in each set and $2^{15}$
+different sets. A linear choice gives the labels at even
+squared distance from some phase. The other choices go
+beyond that test. Indeed for any common even phase its first
+component must vanish by testing all $(0,b)$, so $\sigma$
+would have to be linear.
+
+\paragraph{The contact test.}
+At $o=e_0$, the midpoint between $0,2e_0\in B$, and all its
+translates by $B$, count the following positions relative to
+the midpoint. In phase $(0,b)$ use $\pm e_b$, of weight eight
+each. In phase $(f,b)$ for $f\ne0$, put $H=\{i:f(i)=f(b)\}$
+and use positions of weight one,
+\begin{equation}\label{words}
+    y=\tfrac12\sum_{i\in H}(-1)^{\ones_{i\in N}}e_i,
+    \qquad N\subset H,\quad |N|\ \text{odd},\quad
+                      \sum_{i\in N}i=b .
+\end{equation}
+\newpage
+
+These positions have the required label after adding $o$.
+There are sixteen words for each $(f,b)$ with $f\ne0$, by
+rank four of the columns $(1,i)$ for $i\in H$. They come
+in opposite pairs. Each site therefore sends sixteen units
+to the set of midpoints. If every midpoint receives at most
+sixteen, count midpoints in a ball enlarged by $\sqrt2$ to
+obtain the stated density estimate and boundary error.
+
+Two occupied inner positions must be opposite and preclude
+all outer positions. With one inner position $u$, every
+occupied outer word has product $-1/2$ with $u$ by separation
+and the coordinates. Distinct occupied words have pairwise
+nonpositive products. Thus for $n$ such words
+\[
+                n^2/4\le\Big|\sum y\Big|^2\le2n .
+\]
+This gives at most eight outer words. With no inner position
+we need the following finite result.
+
+\begin{theorem}\label{outer}
+On the affine hyperplanes of $V$ take signed half words as in
+\eqref{words}, requiring only odd negative parity. Suppose
+their supports intersect pairwise and that their pairwise
+inner products are nonpositive. There are at most sixteen
+words. This is sharp.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{test}]
+The condition \eqref{bits} gives intersecting supports because
+there is at most one hyperplane per normal. Thus
+Theorem~\ref{outer} suffices. Conversely if the condition
+fails, take all the words in one allowed phase from each of
+two complementary supports. Within each phase the separation
+is automatic, and across the two phases it is exactly two
+by disjointness. This gives weight $32$. One phase alone
+gives the sharp example for Theorem~\ref{outer}.
+\end{proof}
+
+The finite theorem also characterizes the obstruction without
+restricting the labels in advance. If a midpoint has excess
+weight, there must be occupied words on complementary
+hyperplanes. The corresponding pair is a contact. For each
+normal $f$ let $n_f^0,n_f^1$ count occupied outer words on
+the two supports. In the absence of inner points,
+$\sum_f\max(n_f^0,n_f^1)\le16$ by choosing the larger side for
+each normal separately. Thus the excess is at most
+$\sum_f\min(n_f^0,n_f^1)$.
+\newpage
+
+\section{Reducing seventeen words to small graphs}\label{root}
+
+Double all words, so their norms squared are eight. There
+are $30\cdot128=3840$ choices. Call a pair compatible if
+its product is nonpositive and its supports meet. The possible
+products for a compatible pair are $0,-2,-4,-8$. Indeed on the
+same support the Hamming distance is even and on different
+intersecting supports the overlap is four.
+
+\begin{lemma}\label{lines}
+At most eight mutually orthogonal lines can be represented
+by these words with pairwise intersecting supports.
+\end{lemma}
+
+We include a direct graph check of the lemma below. The file
+\code{lines.md} gives a separate geometric argument by reducing
+the labels of the lines to a translate of a totally singular
+space.
+
+\begin{lemma}\label{rootlemma}
+If seventeen mutually compatible words exist then there is
+such a set with a word having exactly one of the following
+lists of strictly negative products
+\[
+                (-2,-2),\qquad(-2,-4),\qquad(-2,-2,-2).
+\]
+\end{lemma}
+\begin{proof}
+Maximize the number of opposite pairs among these sets of
+seventeen. A paired word is orthogonal to all words other
+than its opposite. An unpaired word $v$ cannot have just one
+strictly negative neighbor. Such a neighbor would also be
+unpaired, and replacing it by $-v$ increases the number of
+pairs. If $v$ is orthogonal to all the others we can replace
+any other unpaired word by $-v$. If none exists we have nine
+orthogonal lines, contrary to Lemma~\ref{lines}.
+
+Give the edge between words $v,w$ weight $-v\cdot w/2$.
+The sum of all seventeen words is nonzero, since each has
+coordinate sum two modulo four. Thus
+\[
+  0<\Big|\sum v\Big|^2
+       =8\cdot17-2\sum_v \deg_{\rm wt}(v).
+\]
+Some word has weighted degree at most three. It is unpaired
+and has at least two strictly negative neighbors, proving the
+list.
+\end{proof}
+\newpage
+
+\section{Two checks of the word bound}\label{search}
+
+We detail the check in \code{audit.cpp}, which uses the larger
+set of cases. Permute the coordinate indices by affine
+automorphisms of $V$ and flip signs on sets $C\subset V$ of
+even size with $\sum_{i\in C}i=0$. Such a set meets each
+hyperplane evenly, so the operations preserve the problem.
+
+We can normalize any one word to support $i_0=0$ and negative
+set $\{0\}$, numbering the bits starting at zero. In fact the
+conditions on $C$ are five independent binary checks, and
+its restriction to any one hyperplane gives all even subsets
+there. The kernel of restriction has dimension $8-4=4$ on
+the complementary plane, leaving dimension $11-4=7$.
+For Lemma~\ref{lines}, take this normalized first word and
+one representative per remaining line orthogonal to it with
+intersecting support. There are $707$ vertices. Join two
+when the lines are orthogonal with intersecting supports.
+The search finds no clique of eight.
+
+\subsection{Fixing an ordered edge}
+
+In Lemma~\ref{rootlemma} mark the indicated word $v$ and
+one neighbor $w$ with product $-2$. Their supports meet in
+four positions, with one agreement. Take the supports to
+$i_0=0,i_1=0$ and the agreement to index zero. We may choose
+the signs so that the first word has negative set $\{0\}$
+and the second $\{0,1,4,8,12\}$. Indeed the required flips on
+the union of the two supports agree on the intersection and
+have even size on each support. These are all the restrictions
+of allowed sign flips. The space of even restrictions on
+both supports has dimension $12-2=10$. The kernel on the
+remaining affine two-plane has dimension $4-3=1$, giving
+rank $11-1=10$ as needed.
+
+To reduce later choices, use the $96$ invertible linear
+index maps preserving the two low bits, combined with
+each possible sign flip restoring both roots. This gives
+$192$ permutations. There is no need to know that they form
+the full stabilizer.
+\newpage
+
+\subsection{Completing the list of neighbors}
+
+Take one more word $x$ compatible with $w$ and having product
+$-2$ or $-4$ with $v$. For the three-neighbor case take two
+such words $x,y$ of product $-2$ with $v$, compatible with
+each other. Use just the lexicographically least singles
+or unordered pairs under the $192$ permutations. This leaves
+$23$ singles and $512$ pairs. The remaining candidates must
+be orthogonal to $v$ with intersecting support, and compatible
+with each of its negative neighbors. Join candidates when
+compatible. We seek a clique of size $14$ for singles, $13$
+for pairs.
+
+The search colors the candidate graph greedily, extracting
+one independent set after another. Visit vertices in reverse
+order of coloring, branching on the last chosen vertex in
+the order and keeping only earlier neighbors. Stop when the
+number of colors on the remaining prefix is smaller than the
+required clique. This is exhaustive since at most one vertex
+per color can be chosen. The $536$ searches including the
+line check use $273\,739\,636$ recursive calls and exclude all
+targets. This proves Lemma~\ref{lines} and Theorem~\ref{outer}.
+
+\subsection{A separate computation}
+
+The program \code{outer.cpp} orders words differently. It uses
+the bit cycle, a transvection on indices, translation by one
+and flipping the signs on indices $0,1,2,3$. Orbit traversal
+verifies transitivity on vertices and then on neighbors of
+product $-2$ under a subgroup fixing the first word. To get
+permutations fixing an anchor, move from the anchor along
+a stored path, apply one generator and follow the inverse
+stored path from the new endpoint. Only some of the resulting
+generators are needed, since the traversal retains every new
+orbit. Here it also allows interchanging the marked neighbor
+with another of product $-2$, moving the latter back to the
+marked position.
+
+This leaves $21+183$ cases. To test a clique of size $k$
+remove $k-1$ greedy independent sets, then branch on the
+first chosen vertex outside them. The recursive candidates
+are all its neighbors, including those from the independent
+sets but excluding earlier branches. This second check uses
+$222\,521\,157$ recursive calls. The line lemma is common
+to both reductions.
+\newpage
+
+\section{Choosing a position for the labels}
+
+Put $E=0\oplus V$. Call a totally singular four-space $W$
+of the first family if its projection on $V^*$ has even rank.
+The second family consists of the other totally singular
+four-spaces. The first family comprises exactly the possible
+images of $E$ by the even projection-parity isometries of
+$D$ \cite[Section 2]{eight}, all induced by grid automorphisms.
+Any fixed exchange of a bit in $V$ with its dual bit
+interchanges the two families. We need only these facts about
+the grid automorphisms. A label translation is always induced
+by translation by an element of $G$.
+
+\begin{lemma}\label{conflict}
+A label set $T$ can be placed in \eqref{bits} using the
+isometries just specified and a translation if and only if
+for some first-family $W$ and linear form $l$ on $W$ we have
+\begin{equation}\label{pair}
+ x,y\in T,\quad x+y\in W
+              \quad\Longrightarrow\quad
+                    q(x)+q(y)=l(x+y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Before translation, taking $W$ to $E$ makes $x+y\in W$
+equivalent to equality of the first components.
+After a translation by $r$ in original coordinates, the
+difference of the new quadratic values is
+$q(x)+q(y)+\beta(r,x+y)$. For equal first components the
+values must agree to fit one bit per normal. If the common
+first component after translation vanishes, both values are
+automatically zero. Every linear form on $W$ is the restriction
+of $\beta(r,\cdot)$ by nondegeneracy.
+\end{proof}
+
+There are $135\cdot16=2160$ choices. Indeed with first
+projection $P$, the kernel of projection on $W$ is $P^\circ$
+in $V$ and the remaining data are an alternating form on $P$,
+given by evaluating first components on second components
+of lifts. Conversely all these data work. Projection ranks
+$0,2,4$ give respectively $1$, $35\cdot2$ and $64$ choices
+of $W$. Every obstruction to \eqref{pair} for a fixed $W$
+can be witnessed by at most five pairs, since each equation
+has four coefficients and one right side bit.
+\newpage
+
+\begin{lemma}\label{rank4}
+The condition of Lemma~\ref{conflict} holds for any affine
+four-space.
+\end{lemma}
+\begin{proof}
+Translate to a linear space $S$. If $q$ vanishes on $S$ take
+$l=0$. Otherwise we show that we can choose $W$ disjoint
+from $S$ except at zero.
+
+Each nonzero singular point belongs to $15$ first-family
+spaces. For a totally singular plane and three-space the
+corresponding numbers are $3$ and $1$. Indeed quotienting the
+orthogonal complement by the given space leaves a split
+quadratic space of dimension six, four or two by completing
+hyperbolic pairs. Its maximal singular spaces split equally
+between the two families, interchanged by swapping coordinates
+of a remaining hyperbolic pair. Their total numbers are
+$30,6,2$, by the same projection count allowing both parities.
+
+Let $h$ count nonzero singular vectors in $S$. For $h\le8$
+at most $8\cdot15$ choices of $W$ meet them. For $h=9$ we
+also have strict inequality from $135$ if two of them span
+a singular plane. The possible $h$ when $q$ does not vanish
+are $3,5,7,9,11$. To see this, a nonzero restriction to the
+polar radical balances the two values. Otherwise descend to
+a nondegenerate form of rank two or four, with zero counts
+$2\pm1$ or $8\pm2$, respectively, before multiplying by the
+size of the radical. These counts follow by multiplying
+the signed sums $\pm2$ on the symplectic basis planes.
+When $h=9$ the form is split of rank four, so has a singular
+plane. Indeed in this case splitting off a hyperbolic pair
+leaves another hyperbolic plane.
+
+When $h=11$ the zeros are two three-spaces meeting in a plane,
+by writing the rank-two form as $xy$. There are $13$ singular
+planes and two singular three-spaces in $S$. Writing $n_i$
+for the number of $W$ with $\dim(W\cap S)=i$, incidence gives
+\[
+ n_3=2,\qquad n_2+7n_3=39,\qquad
+              n_1+3n_2+7n_3=165 .
+\]
+This gives $n_0=32$ and proves the lemma.
+\end{proof}
+\newpage
+
+\section{The label enumeration}
+
+\begin{lemma}\label{eqv}
+Two sets are equivalent under translation and $O(D,q)$ if
+a bijection preserves the pair parities $q(x+y)$ and
+the affine dependencies, namely even subsets summing to
+zero. For the contact test it suffices to check a representative
+and the result of exchanging one bit with its dual.
+\end{lemma}
+\begin{proof}
+Translate corresponding initial points to zero. The bijection
+extends to a linear bijection of spans by the dependence test.
+The polar products and values on a basis determine the
+quadratic form on each span.
+
+For clarity, first extend to a polar isometry $F$ of $D$.
+One can split a symplectic basis of the nonsingular part off
+the span and extend the remaining radical basis to hyperbolic
+pairs for the alternating form. To do the latter, choose a
+partner pairing to one with the first radical vector and to
+zero with all the others by nondegeneracy, split off the pair
+and repeat. Complete the remaining symplectic bases arbitrarily
+on the two sides. There is $a$ perpendicular to the source
+span such that $q(Fx)=q(x)+\beta(a,x)$, since the difference
+is linear. Summing $(-1)^{q(Fx)}$ and completing the translate
+by $a$ gives $16=(-1)^{q(a)}16$. Thus $q(a)=0$. Precompose
+$F$ by $x\mapsto x+\beta(a,x)a$. This fixes the source span
+pointwise and corrects the quadratic form. The last assertion
+now follows from the two families in Lemma~\ref{conflict}.
+\end{proof}
+
+\subsection{Base sets}
+The program \code{blocks/orbits.cpp} starts with the singleton
+zero and adds one new label in all ways. At each size it
+retains representatives by Lemma~\ref{eqv}. For the bijection
+check keep the affine rank, and for each dependent point
+store its expression as an odd sum of preceding points.
+Requiring these relations on the target suffices since the
+ranks agree. The numbers of representatives at sizes one
+through eight are
+\[
+            1,\ 2,\ 4,\ 15,\ 45,\ 246,\ 1639,\ 17414 .
+\]
+\newpage
+
+\subsection{Extending eight labels}
+
+Take a set of $n=11,12,13$ labels. Choose eight of them with
+the \emph{fewest} odd edges among all eight-subsets, where an
+edge is odd if $q(x+y)=1$. By Lemma~\ref{eqv}, place that base
+at one of the recorded representatives, allowing also the bit
+exchange. For all remaining labels in increasing order we
+only impose the following necessary condition. Replacing
+one or two base points by as many remaining points cannot
+decrease the number of odd edges. The single swaps restrict the
+vertex set, the double swaps give a graph of compatible pairs.
+
+For each remaining clique test \eqref{pair} by bit sets
+in \code{blocks/block.cpp}. The placements generated by
+\code{blocks/basis.py} are the rows
+\[
+             \{d+256l(d):0\ne d\in W\}
+\]
+where the label $(f,b)$ is encoded by $16f+b$, using binary
+digits for the coordinates. A pair $x,y$ forbids the rows
+containing the integer with low byte $x+y$ (binary sum) and
+next bit $1+q(x)+q(y)$ (modulo two).
+
+The program tries all cliques of the required size. For
+efficiency it handles all choices of the last label together.
+For each placement still allowed by the prefix including the
+base, remove each last label that conflicts with \emph{none}
+of the earlier labels at that placement. Just the surviving
+last labels fail all tests. The counts, allowing repetition
+up to equivalence, are
+\[
+\begin{array}{crrr}
+\toprule
+ n&\text{prefixes with a last choice}&
+              \text{sets tested}&\text{survivors}\\
+\midrule
+11&53\,962\,121&1\,854\,344\,288&0\\
+12&1\,792\,904\,173&57\,038\,901\,660&1\,726\\
+13&55\,134\,221\,827&1\,620\,796\,488\,432&234\,084\\
+\bottomrule
+\end{array}
+\]
+
+All survivors at twelve have affine rank five. At thirteen
+the counts by rank are $29\,370$ of rank five and $204\,714$
+of rank six. The program \code{blocks/analyze\_cases.py}
+also groups the twelve-label survivors by Lemma~\ref{eqv},
+leaving $35$ representatives in \code{blocks/classes12.log}.
+\newpage
+
+\subsection{A separate check through eleven labels}
+
+The verification in \code{blocks/audit11.cpp} uses no input
+files. It starts with seven labels having the \emph{most} odd
+edges among the seven-subsets. In the generation of base sets
+it sorts the vertices by degree, tries all permutations within
+each degree, and compares the complete pair and dependence
+tables. It constructs the placements directly using the
+three projection ranks from Section~4. It uses only single
+swaps to restrict the additional four labels. It checks all
+$20\,383\,369\,864$ resulting extensions by intersecting
+the allowed placement lists, stopping on each set as soon
+as one choice is found. They all pass.
+
+\begin{proof}[Conclusion of Theorem~\ref{main} and
+Corollary~\ref{inject}]
+Apply the two enumerations and Lemma~\ref{rank4} as applicable,
+then Lemma~\ref{conflict} and Theorem~\ref{test}. Sets of
+fewer than eleven labels may be enlarged arbitrarily to
+eleven. For the injection take any subset of the finite
+packing. Insert widely separated periodic copies of this
+subset into the prescribed phase using a large multiple of
+$B$ for periods. Delete the sites of that phase at distance
+strictly below two from any inserted site, including
+coincidences. The bound on eleven phases requires at least
+as many deletions per copy as inserted sites. The deletions
+are within distance $\sqrt3$ by integrality. This proves
+Hall's condition.
+\end{proof}
+
+\paragraph{Exact limit of the placement test.}
+For example, the following twelve labels fail every placement
+in Lemma~\ref{conflict}
+\[
+       0,1,2,3,4,8,192,204,196,197,198,199 .
+\]
+This can be checked directly on the $2160$ rows. Such a failure
+does not give a density counterexample. In fact this particular
+example is covered by the two-block result below.
+\newpage
+
+\section{Some exceptions covered by a Fourier estimate}
+
+\begin{prop}\label{block}
+If the allowed labels are in a translate of $R^\perp$ for
+a totally singular three-space $R$, the density bound also
+holds. This handles seven of the $35$ exceptional classes.
+\end{prop}
+\begin{proof}
+Translate first. By the family counts in Lemma~\ref{rank4},
+a first-family $W$ contains $R$. Take $W$ to $E$ by a grid
+isometry. The condition $t\in R^\perp$ now puts the first
+component $f$ of the label in a one-dimensional subspace.
+Consequently in the two blocks of eight coordinates defined
+by the unique nonzero normal, all coordinates of a site
+within a block are congruent modulo one. Each block thus lies
+in $D_8^*=\Z^8\cup(\Z^8+\tfrac12\one)$. Apply the two-copy
+Fourier theorem of \cite{two}.
+
+A five-space has just eight nonsingular vectors if and only
+if it has this form. Indeed in this case the quadratic form
+vanishes on the polar radical, and its nondegenerate quotient
+must have dimension two by the signed sum as in
+Lemma~\ref{rank4}. The radical is therefore a totally singular
+three-space. Conversely the quotient $R^\perp/R$ is a
+hyperbolic plane. Among the $35$ representatives the counts
+with $8,12,16,20$ nonsingular vectors in the translated
+span are respectively $7,2,17,9$.
+\end{proof}
+
+\paragraph{Reproduction.}
+Run \code{bash replay.sh} for all checks through twelve,
+or set \code{LONG=1} for thirteen as well. See the accompanying
+guide for the files and options. The proof uses integer
+arithmetic in the finite searches. No optimality claim for
+lattice packings is required. The unrestricted grid problem
+and general sphere packing in dimension sixteen remain open
+here.
+
+\begin{thebibliography}{9}\small
+\bibitem{eight} \emph{Eight phases at contact midpoints}.
+Research draft, January 2027.
+\bibitem{two} \emph{A sharp Fourier bound on two copies of
+the dual of $D_8$}. Research draft, January 2027.
+\end{thebibliography}
+\end{document}

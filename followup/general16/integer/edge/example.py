@@ -64,6 +64,7 @@ def check296():
     print("Cyclic hexads and 144 sign words checked")
     print("296 construction, period classes", len(reps))
     measure(Y)
+    return sorted(reps)
 
 
 def check280():

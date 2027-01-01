@@ -82,6 +82,7 @@ def extend(h):
             sum(dist.values()),
             sorted((k // 4, v) for k, v in dist.items()),
         )
+        return T, Q
 
 
 for h in (3, 4, 10):

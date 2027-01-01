@@ -6,7 +6,7 @@ Last review at 04:26 UTC, January 01. The primary goal remains the general bound
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Try to overload one projected star with an actual configuration. On $E_8/\\sqrt2$ can an independent set of unit steps on the odd positions have number density above one half? If it can, even a restriction to even total squared distances would not make the local criterion sharp. Then a bound needs to count the other rows too.
+**First decision.** Try to overload one projected star with an actual configuration. On $E_8/\sqrt2$ can an independent set of unit steps on the odd positions have number density above one half? If it can, even a restriction to even total squared distances would not make the local criterion sharp. Then a bound needs to count the other rows too.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

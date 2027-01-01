@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A six-clique test under complementary bands](repeated/cap/degree/README.md)** · [Seven-page draft](repeated/cap/degree/six.pdf). A marked angular kernel allows one more mutually touching cap member, or arbitrarily many saturated caps under a local arithmetic test. A four-point table for 4330 passes the degree-sixteen and marked tests on a seven-product set on which we prove at most 4320 directions.
+
 [Four periodic tests of local scores](overload/README.md) include a two-site edit preserving exactly one overloaded vacancy per period at densities arbitrarily close to the proposed optimum. The [four-point comparison](angular/four/frames.pdf#page=8) now separates a formal size of 7100 from actual configurations using a conditional estimate.
 
 **[The four-point polynomial bound in 16D](angular/four/range/README.md)** · [Nine-page draft](angular/four/range/fourbounds.pdf) · [Verification](angular/four/range/broad.py). The symmetry-reduced sum-of-squares formulation used for the 24-cell lies between **8270** and **8313.781** in dimension sixteen. This applies also with both cutoffs at degree sixteen. The lower limit concerns a proof method. It gives no new kissing configuration.

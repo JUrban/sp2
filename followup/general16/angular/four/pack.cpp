@@ -25,6 +25,43 @@ extern "C" void accumulate(double *K, int ldc, int n, int m, int nnz,
     for (int j = 0; j < m; ++j)
       y[j] = mult * d[j] * (t[a[j]] * s[b[j]] + t[b[j]] * s[a[j]]);
   }
+  // Pair-indexed blocks have many entries in the same column.
+  // Multiply by panels with contiguous rows, avoiding scattered updates.
+  if (nnz > 7 * (col[nnz - 1] + 1)) {
+    int w = 128;
+    std::vector<double> panel(m * w), sum(w);
+    for (int last = col[nnz - 1] + 1, high = last; high > 0; high -= w) {
+      int low = high - w;
+      if (low < 0)
+        low = 0;
+      int end = 0;
+      while (end < nnz && col[end] < low)
+        ++end;
+      std::fill(panel.begin(), panel.end(), 0.);
+      for (int z = end; z < nnz && col[z] < high; ++z) {
+        const double *u = Kron.data() + row[z] * m;
+        double v = x[z];
+        const int c = col[z] - low;
+        for (int i = 0; i < m; ++i)
+          panel[i * w + c] += v * u[i];
+      }
+      for (int p = 0; p < nnz && col[p] < high;) {
+        int i = col[p];
+        std::fill(sum.begin(), sum.end(), 0.);
+        while (p < nnz && col[p] == i) {
+          double v = x[p];
+          const double *src = panel.data() + row[p] * w;
+          for (int c = 0; c < w; ++c)
+            sum[c] += v * src[c];
+          ++p;
+        }
+        auto dest = K + i * ldc + low;
+        for (int c = std::max(i - low, 0); c < high - low; ++c)
+          dest[c] += sum[c];
+      }
+    }
+    return;
+  }
   for (int p = 0; p < nnz;) {
     int i = col[p], e = p + 1;
     while (e < nnz && col[e] == i)

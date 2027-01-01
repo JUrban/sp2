@@ -128,7 +128,7 @@ the second Lasserre level. For comparison, the
 \href{https://arxiv.org/abs/2404.18794}{four-dimensional kissing proof
 of de Laat, Leijenhorst and de Muinck Keizer}, Section~4, uses
 degree cutoffs $14,16$. With exactly these cutoffs the corresponding
-program in dimension sixteen cannot go below \textbf{6800}
+program in dimension sixteen cannot go below \textbf{7000}
 (Theorem~\ref{th:comparison}). Our reduction to small matrices uses
 tensor contractions and a recurrence on polynomials of four variables.
 All verification uses integer or rational arithmetic.
@@ -437,14 +437,14 @@ The test again requires nonnegativity in \eqref{eq:pairs}
 for linear combinations of all their scalar components.
 
 \begin{theorem}\label{th:comparison}
-For $d_1=14$, $d_2=16$ the test holds at $N=6800$ on
-\code{compare6800.json}. This table also passes $\Mark_0,\Mark_1$
+For $d_1=14$, $d_2=16$ the test holds at $N=7000$ on
+\code{compare7000.json}. This table also passes $\Mark_0,\Mark_1$
 in every degree. In dimension sixteen with maximum product $1/2$,
 program~(4.1) of \href{https://arxiv.org/abs/2404.18794}{de Laat,
 Leijenhorst and de Muinck Keizer} with these cutoffs has value
-at least $6800$, even with exact polynomial sign conditions.
+at least $7000$, even with exact polynomial sign conditions.
 At $N=6050$, \code{joint6050.json} passes these tests and $\Mark_2$ in all degrees.
-At $N=6400$, \code{compareAll6400.json} passes $\Mark_0,\Mark_1$ and the pair test with
+At $N=6800$, \code{compareAll6800.json} passes $\Mark_0,\Mark_1$ and the pair test with
 $d_1=d_2=16$. In particular it passes
 \eqref{eq:pairs} for every polynomial of total degree at most 16 in
 the two endpoints.
@@ -492,6 +492,54 @@ argument of Proposition~\ref{prop:test} directly to $x+y,x-y$.
 Each trace costs two slots and introduces a factor $2\pm2t$ or zero,
 so every resulting term meets the second cutoff.
 \end{proof}
+\newpage
+\section{Some tests outside these degrees}\label{sec:conditional}
+
+The formal size 7000 just exceeds the
+\href{https://github.com/JUrban/sp2/tree/research/solo16/followup/general16/angular/record}{separate draft bound of 6999}
+for actual codes. Here are direct ways to see why some of the laws
+are unrealistic. The test at three anchors also rejects the
+joint example at 6050 by a wide margin. One must reoptimize to
+estimate the effect on a bound.
+
+\begin{prop}
+Fix ordered anchors $x_1,\ldots,x_k$ in a code, with invertible
+Gram matrix $G$. For each vector $r$ of products with the anchors,
+write $m_r$ for the number of further points having those products.
+Set $q_r=r^\mathsf{T}G^{-1}r$. Then
+\[
+ m_r\le\big\lfloor1/(2q_r-1)\big\rfloor\qquad (q_r>1/2).
+\]
+Also, for nonzero $d\in\R^k$, with $a_r=d^\mathsf{T}r/\sqrt{d^\mathsf{T}Gd}$,
+\[
+ \sum_{r:\ a_r>1/\sqrt{2}}(2a_r^2-1)m_r\le1.
+\]
+Both tests hold on conditioning only on $G$, with $m_r$ replaced by
+its conditional mean.
+\end{prop}
+\begin{proof}
+In the first case the common projection on the anchors has square
+$q_r$. The sum of the perpendicular parts has squared norm at most
+$m_r(1-q_r)+m_r(m_r-1)(1/2-q_r)$.
+In the second case project onto the line of $\sum_i d_i x_i$.
+Index the contributing points by $j$ and put $b_j^2=a_j^2-1/2$
+with $b_j>0$. Distinct perpendicular parts have product at most
+$1/2-a_i a_j\le-b_i b_j$, by squaring. Their sum weighted by $b_j$
+has squared norm at most $S/2-S^2$ with $S=\sum b_j^2$.
+Average both results over the anchors of each Gram type.
+\end{proof}
+
+All products in the following examples are in millionths. At 7000,
+for a pair of product $-90301$ the mean count with both products
+$500000$ exceeds $12.88$, whereas at most ten are possible.
+For the joint law at 6050 take anchors with products
+$(500000,500000,-369652)$ in the order $12,13,23$.
+For $r=(38933,-190380,-190380)$ the mean exceeds $9.37$
+with a limit of two. Taking $d=(1,-1,-1)$ gives a sum above 4.
+The arithmetic is in \code{conditional.py}. In each case one multiplies
+the conditional probability for the next point by $N-k$.
+The inequalities use the mutual separation of those next points,
+even though they are linear in the law of only $k+1$ points.
 \newpage
 \section{Verification}\label{sec:verification}
 

@@ -68,6 +68,12 @@ def derivatives(a, z):
         dv = np.imag(reduce(*dot)) / 1.0e-24
         dot[k] -= 1.0e-24j
         d += np.bincount(r.v[:, k], grad * dv, minlength=m)
+    if ("global", 0, 0) in b:
+        from slope import derivative
+
+        da, dt = derivative(r, N, a.x, b)
+        d += da
+        dn += dt
     return d, dn
 
 
@@ -76,8 +82,12 @@ def fit(t, N, h):
     a = Test(r, N)
     if h >= 0:
         a.anchored(h)
+    if os.getenv("EXTRA"):
+        from extra import apply
+
+        apply(a, os.environ["EXTRA"])
     u = Normal(a)
-    res = u.solve()
+    u.solve()
     d, dn = derivatives(a, u.z)
     print(
         "value",

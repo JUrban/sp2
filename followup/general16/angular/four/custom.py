@@ -14,9 +14,24 @@ if path := os.getenv("PACK"):
 from scipy import sparse
 from scipy.linalg.lapack import dsytrf, dsytrs
 import cvxopt as cv
-import sys, os, time
+import sys, time
 from search import Test
 from blocks import Array, grids
+
+blas = None
+if dll and hasattr(dll, "panels"):
+    from pathlib import Path
+    import scipy
+
+    # In this optional path the handle must use LP64 interface dimensions.
+    lib = next(
+        (Path(scipy.__file__).resolve().parents[1] / "scipy.libs").glob("libscipy_openblas-*.so"),
+        None,
+    )
+    if lib is not None:
+        blas = ctypes.CDLL(str(lib)).scipy_cblas_dgemm
+        dll.panels.argtypes = [ctypes.c_void_p] + [ctypes.c_int] * 4 + [ctypes.c_void_p] * 5
+        dll.panels.restype = ctypes.c_int
 
 
 def cvsp(a):
@@ -98,6 +113,11 @@ class Normal:
             (A.indices.astype("i"), np.repeat(ix, np.diff(A.indptr)).astype("i"), A.data)
             for s, i, j, d, ix, A in self.blocks
         ]
+        self.kinds = [
+            (n // test.r.m if key[0] == "global" else n if key[0] == "poly" else 0)
+            for key, n, *_ in test.blocks
+            if n
+        ]
         self.it = 0
         self.tm = np.zeros(4)
 
@@ -111,7 +131,20 @@ class Normal:
         K = np.zeros((n + self.eq, n + self.eq), order="F")
         K[:n, :n] = (self.L.T @ sparse.diags(di**2) @ self.L).toarray()
         K[n:, :n] = self.E
-        for U, (s, i, j, d, ix, A), patt in zip(D, self.blocks, self.patt):
+        for U, (s, i, j, d, ix, A), patt, kind in zip(D, self.blocks, self.patt, self.kinds):
+            if blas and kind >= 2:
+                if dll.panels(
+                    K.ctypes.data,
+                    len(K),
+                    len(U),
+                    kind,
+                    A.nnz,
+                    *[x.ctypes.data for x in patt],
+                    U.ctypes.data,
+                    blas,
+                ):
+                    raise ArithmeticError("panel assembly")
+                continue
             if dll:
                 assert U.flags.c_contiguous
                 dll.accumulate(

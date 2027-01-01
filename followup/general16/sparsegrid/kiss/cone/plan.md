@@ -1,0 +1,3 @@
+# Do shared contacts pay for five?
+
+Projection at a missing original contact $p$ gives a sharp enough bound for the number of conflicting positions at squared distance five when the contacts are in the original phase. At most 295 per $p$, and each needs 30. Seek the mixed estimate at a missing $p$ with $k$ replacements. Keeping the linear harmonic of the cap bound controls the sum of products with the replacements, hence a price on triangles at a common contact. Use the best subset of the fifth shell in the estimate, since a local inequality applies equally after deletion. This should allow some arbitrarily large common-contact counts at no loss. The [first-moment calculation](check.py) passes with the sought coefficients.

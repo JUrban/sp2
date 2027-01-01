@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Eight periods of small index in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}EIGHT PERIODS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\E}{E_8}
+\newcommand{\Xq}{\mathcal H}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}Eight periods of small index in dimension sixteen\par}
+\medskip
+{\sffamily\color{leaf}A sharp bound by counting neighbors of occupied positions in a projection\par}
+\bigskip
+
+Write $E=\E/\sqrt2$, where $\E$ has minimum squared length two and covolume one. Throughout, $\dens$ means upper uniform number density. The centers of unit balls have separation at least two.
+
+\begin{theorem}\label{main}
+Let $J$ be any sublattice of $\E$ of index $k\le4$. Suppose a packing of centers $P\subset\R^8\oplus\R^8$ has the following properties.
+\begin{enumerate}
+\item Its first coordinates lie in $E$ and it has horizontal periods $\sqrt2 J$.
+\item All squared distances between its second coordinates are integers.
+\end{enumerate}
+Then
+\[
+                     \dens(P)\le1/16 .
+\]
+This is sharp for every $J$. Above $2/(15\sqrt5)$ the second coordinates all belong to a single translated and rotated copy of $E$. At periodic equality the multiset of second coordinates, counted once per horizontal orbit, has all periods in $2E$ in that orientation.
+\end{theorem}
+
+Only eight periods are required for the inequality. The second projection may be nonperiodic. Given the first condition, the second is equivalent to integer squared distances in the packing. Both odd residues modulo four are allowed. The theorem gives a volume fraction at most $\pi^8/(16\cdot8!)$.
+
+We use two companion notes. The case $k=2$ even allows arbitrary first coordinates \cite{two}. The main ingredient for $k=3,4$ is the weighted inequality \cite{weighted}. It needs an estimate only at occupied positions, allowing us to fix one horizontal label before testing its neighbors.
+
+The calculation has two parts. Repeated positions are handled by clique tests and moments on a sphere. For single positions we use fifteen positive semidefinite kernels. Two implementations verify their inequalities by integer arithmetic, with distinct models for the lattice and the quotients. The result gives no implication from high density alone to the required periods.
+\newpage
+
+\section{The occupied-position criterion}
+
+Work modulo the horizontal periods. The horizontal labels belong to
+\[
+          \Xq=E/(\sqrt2 J)\cong \E/2J,\qquad |\Xq|=256k .
+\]
+For $a,b\in\Xq$, write $D(a,b)$ for the squared torus distance between them capped at four. It has integer values from zero to four. Over a vertical position $y$ let $C_y\subset\Xq$ be the set of horizontal labels present. Write
+\[
+   m(y)=|C_y|,\qquad d(y)=\sum_{|z-y|=1}m(z).
+\]
+Distinct occurrences $(y,a),(z,b)$ must satisfy
+\begin{equation}\label{rule}
+                    D(a,b)+|z-y|^2\ge4 .
+\end{equation}
+All translates by the horizontal periods are present, which is why we use the minimum over the torus.
+
+\begin{prop}\label{criterion}
+For the hypotheses of Theorem~\ref{main} it suffices to prove
+\begin{equation}\label{target}
+                   16m(y)+d(y)\le16k\qquad (m(y)>0).
+\end{equation}
+\end{prop}
+\begin{proof}
+The vertical support has separation at least one, and $m$ is bounded. The weighted density $\rho$ of the projection is $16k\,\dens(P)$ since the horizontal covolume is $16k$. Indeed in a product of two cubes of side $T$, each occurrence in the vertical cube gives $T^8/(16k)+O(T^7)$ sites in the product, uniformly. Upper uniform density is the same using cubes or balls, by averaging translates of a fixed smaller body in an expanding larger one and then increasing the smaller size.
+
+By Corollary~2 of \cite{weighted}, \eqref{target} gives $\rho\le k$. The same result supplies a common vertical grid above $32k/(15\sqrt5)$ and the asserted periods at periodic equality. Here full periodicity projects to periodicity of the weights since projected periods preserve the counts and span the vertical space.
+\end{proof}
+
+We prove \eqref{target} for $k=3,4$. For $k=1,2$ one can take a sublattice of $J$ of index $4/k$, multiplying both counts by $4/k$. For attainment use the construction in Section~8 of \cite{two}. We recall it at the end.
+\newpage
+\section{Positions with two or more labels}
+
+Translate one horizontal label to zero and put $F=\{a:D(0,a)\ge3\}$. We use the following finite facts proved by the checks in Section~\ref{finite}.
+\begin{enumerate}
+\item For $k=4$ no five labels are at pairwise squared distance at least three.
+\item For $k=3$, whenever $D(0,b)=4$, put
+\[
+           W=\{a\in F:D(b,a)\ge3\}.
+\]
+Either $|W|\le2$ or all pairs in $W$ have squared distance below three. Moreover if $a\in W$ has $D(0,a)=D(b,a)=4$, then $D(a,c)<3$ for every $c\in W$.
+\end{enumerate}
+
+Fix an occupied vertical position. Its neighbors at vertical distance one give $d$ unit vectors counted with multiplicities. Between distinct positions their inner products are in $\{-1,-1/2,0,1/2\}$ by integrality. At pairwise nonpositive products at most 16 vectors are possible. Indeed their squared products off the diagonal are bounded by minus the products, so the trace inequality and the nonnegative square of the vector sum give $d^2/8\le2d$.
+
+\paragraph{Index three.}
+If the center has at least three labels then the last assertion of fact 2 excludes both a fourth label and any neighbors. At a double position the neighbors have labels in $W$. When $|W|\le2$ there are at most four neighbors because one label permits only two opposite directions by \eqref{rule}. Otherwise the products are nonpositive and there are at most 16.
+
+\paragraph{Index four.}
+Fact 1 and \eqref{rule} forbid five occurrences mutually within vertical distance one. Thus $m\le4$. At $m=4$ there are no neighbors, and at $m=3$ their products are nonpositive. At $m=2$ the neighbors themselves have no triple of occurrences mutually within one. This gives $d\le32$ by Lemma~3 of \cite{two}.
+
+For completeness, write $w_i$ for multiplicities of the distinct unit vectors $u_i$ in this last case. They are at most two. A double has no neighbors at product $1/2$. For a singleton the $a$ neighbors at that product are mutually nonpositive singletons, so their sum has squared norm between $a^2/4$ and $a$, whence $a\le4$. Set $D_0=\sum_i w_i^2$, $B_\pm=\sum_{u_i\cdot u_j=\pm1/2}w_iw_j$ and $T=\sum_{u_i=-u_j}w_iw_j$. The two moments give
+\[
+ d^2/8\le D_0+T+(B_++B_-)/4\le 2D_0+B_+/2\le4d .
+\]
+Indeed $0\le D_0-T+(B_+-B_-)/2$, $T\le D_0$ and $B_+\le4(2d-D_0)$. This proves \eqref{target} at all repeated positions.
+\newpage
+\section{Singletons and labeled unit vectors}
+
+At multiplicity one, translate the horizontal label to zero. A neighbor of the vertical position has a label $a\in F$ and direction $u$ on $S^7$. For any two neighbors $(a,u),(b,v)$ put $j=|u-v|^2$. The constraints are
+\[
+ j\in\{0,1,2,3,4\},\qquad D(a,b)+j\ge4
+\]
+for distinct occurrences. In particular $a=b$ is possible when $j=4$. The diagonal means $a=b$ and $j=0$ together.
+
+Use normalized zonal polynomials $P_\ell$ on $S^7$ through degree four. These have positive semidefinite kernels $P_\ell(u\cdot v)$ by the addition formula for spherical harmonics. For a direct check, the harmonic projections of the symmetric tensors $u^{\otimes\ell}$ have inner products proportional to
+\[
+  1,\ t,\ t^2-1/8,\ t^3-3t/10,\ t^4-t^2/2+1/40,\qquad t=u\cdot v .
+\]
+Equivalently start at $1,t$ and use $(\ell+6)P_{\ell+1}=(2\ell+6)t P_\ell-\ell P_{\ell-1}$. On normalizing to one at $t=1$ the evaluation matrix is
+\[
+   \left(84P_\ell(1-j/2)\right)_{j,\ell=0}^4 =
+   \begin{pmatrix}
+    84&84&84&84&84\\
+    84&42&12&-3&-6\\
+    84&0&-12&0&4\\
+    84&-42&12&3&-6\\
+    84&-84&84&-84&84
+   \end{pmatrix}.
+\]
+
+The certificate consists of five lists of integer vectors $h_\ell(a)$, one vector for each label in $F$. Form
+\[
+ W(a,b,j)=1+10^{-12}\sum_{\ell=0}^4
+   \langle h_\ell(a),h_\ell(b)\rangle P_\ell(1-j/2).
+\]
+Its sum over the ordered pairs, including the diagonal, is at least $d^2$ by positivity of each product kernel. The certificates verify
+\begin{align*}
+ W(a,a,0)&<16(k-1)+1,\\
+ W(a,b,j)&\le0 &&(D(a,b)+j\ge4).
+\end{align*}
+Thus if $d>0$ the sum is less than $d(16(k-1)+1)$. Since $d$ is integral this gives $d\le16(k-1)$ and finishes the local inequality. All tests are finite even though the directions themselves need not be specified.
+\newpage
+\section{The finite checks}\label{finite}
+
+Choose simple roots numbered $0,\ldots,7$ with edges $01,02,23,04,45,56,67$. The Gram matrix $G$ has diagonal entries two, edge entries $-1$ and other entries zero. For cases 0--3 specify the kernel of two binary functionals. Use one functional modulo four in cases 4--10 and one modulo three in cases 11--14. The last column is the floor of the largest verified diagonal value of $W$.
+
+\begin{center}\small
+\begin{tabular}{r|l|r|r|r|r}
+Case&Functionals&Subgroups&$|F|$&Ordered tests&Cap\\\midrule
+0&10000000,\ 01000000&4320&275&223185&48\\
+1&10000000,\ 00100000&3780&307&276729&48\\
+2&10000000,\ 01100000&1120&279&230601&48\\
+3&01000000,\ 00001000&1575&273&219609&48\\\midrule
+4&00000001&120&513&819041&48\\
+5&00000010&3360&316&293706&46\\
+6&00000100&7560&281&232389&46\\
+7&00000102&1080&357&377681&48\\
+8&00000110&7560&275&223397&46\\
+9&00001001&8640&273&219761&42\\
+10&00001010&4320&304&271226&44\\\midrule
+11&00000001&120&257&176013&32\\
+12&00000010&1120&161&71607&30\\
+13&00000101&1080&164&74004&28\\
+14&00001000&960&167&75681&28
+\end{tabular}
+\end{center}
+
+Every quotient is either cyclic or elementary abelian. A cyclic kernel identifies a surjective functional up to sign. A binary plane is specified by its three nonzero functionals. Acting on each row $a$ by the eight operations $a\mapsto a-a_i G_{i,*}$ gives orbits of isometric kernels. They are disjoint within each block and total
+\[
+  255\cdot254/6=10795,\qquad
+  (4^8-2^8)/2=32640,\qquad (3^8-1)/2=3280 .
+\]
+This covers all kernels.
+
+For coordinates $x=b+2t$ with $b$ binary, the bits of $b$ and the functionals on $t$ determine the class modulo $2J$. Use the eight bits with coordinate zero least significant, then the cyclic value or the two binary bits in the displayed order. To find the capped squared distance from zero, start at four and take minima of $x^\top Gx/2$ over all vectors with $x^\top Gx\le6$ in each class. The four shell sizes are $1,240,2160,6720$. Subtract representatives for other pairs.
+\newpage
+\section{Verifying the certificates}
+
+On $F$ join two labels when their squared distance is at least three. A five-clique in the entire quotient would give a four-clique in this graph after translating one label to zero. Test the latter by checking every edge for two adjacent common neighbors. For index three, also check the neighborhood $W$ of every $b\in F$ with $D(0,b)=4$ as in Section~2. These checks are independent of the matrices.
+
+The files in \code{matrices/} contain $F$ in increasing order and a table $T$ indexed by $F\times F$. Decode the field \code{orbits} from base64, decompress by zlib and read little-endian unsigned 16-bit integers in row order. For each $\ell$, entry $b$ of the vector $h_\ell(a)$ is entry $T_{ab}$ of row $\ell$ in \code{rows}, counting from zero. The table compresses repeated entries. No invariance of $T$ is assumed.
+
+Multiply the inequalities of Section~3 by $84\cdot10^{12}$. The tests in the table count every ordered $(a,b,j)$ with $D(a,b)+j\ge4$. For each of these use the integer evaluation matrix and the five dot products, then check the diagonal separately. The smallest diagonal slack against $16(k-1)+1$ after clearing denominators is $1133530466208$, in case 7. The smallest off-diagonal slack is $13933550400$. The numerical choice of the vectors plays no role in the verification.
+
+\paragraph{First implementation.}
+Run \code{python3 -IB check.py} with NumPy installed and assertions enabled. It uses rational completion of squares in simple-root coordinates for the shells. The integer matrix products use signed 64-bit arithmetic. A vector has fewer than 600 entries of absolute value at most $10^7$, so the dot products are safe. The checker verifies each squared norm is at most $50\cdot10^{12}$ before combining dot products. The resulting bound is below $2^{63}$ by Cauchy's inequality.
+
+\paragraph{Second implementation.}
+The following commands require a C++17 compiler with a 128-bit integer type.
+\begin{Verbatim}[fontsize=\small]
+g++ -std=c++17 -O3 second.cc -o /tmp/verify-periods
+python3 -ISB unpack.py | /tmp/verify-periods
+\end{Verbatim}
+This uses doubled Cartesian coordinates for $D_8^+$, different generating reflections, and additive coordinates modulo twice the functional modulus in addition to the parities. It obtains the same subgroup counts and both slacks in every case. The expected outputs are \code{check.log} and \code{second.log}. The earlier Section~2 and Section~3 tests now prove \eqref{target}.
+\newpage
+\section{Attainment and some periodic equality cases}
+
+For attainment put $L=\E$ and use a four-dimensional totally singular subspace $C$ of $L/2L$ for the quadratic form $|x|^2/2\bmod 2$. For instance in $D_8^+$ label the coordinates by $\F_2^3$ and take the three indicator vectors of their bits and $2e_1$. They have squared norm four and pairwise even products. A nontrivial sum of bit vectors has nonconstant parity, while every vector of $2L$ has constant coordinate parity. Also $e_1\notin L$, proving independence.
+
+Let $L_C$ be the preimage of $C$. Label the sixteen cosets in $L/L_C$ bijectively by $C$. Over each vertical $y\in L$ of label $\ell$ take all horizontal positions
+\[
+             \sqrt2 L+v_\ell/\sqrt2,\qquad v_\ell\bmod 2L=\ell .
+\]
+Each fiber has minimum distance two. The only possible conflicts are over a root step in $L$, which changes the label since no root belongs to $L_C$. The squared horizontal distance is then at least two by singularity and distinctness. This gives horizontal periods $\sqrt2 L$, number density $1/16$ and the required integrality. Together with Proposition~\ref{criterion} this finishes Theorem~\ref{main}.
+
+\begin{cor}
+Suppose equality is periodic. In cases 12--14 the vertical multiset is three copies of a single translate of $\E$. In cases 5, 6, 8, 9 and 10 it is twice the sum of two translates of possibly differently oriented copies of $\E$.
+\end{cor}
+\begin{proof}
+On the common vertical grid $16m+d=16k$ everywhere by \cite{weighted}. In the indicated cases the certified cap is strictly less than $16(k-1)$, so there are no singletons.
+
+For index three a double would need sixteen neighbors. In the small $W$ case there are at most four, and in the other case each neighbor must be a singleton, impossible. Dividing by three now gives a unit-weight set of density one with separation at least $\sqrt2$. For index four a triple would require sixteen singletons by the no-five rule. Thus the weights are all even, and on halving we obtain density two with no three occurrences mutually within one.
+
+Apply Theorem~2 of \cite{two} to the halved multiset. The index-three conclusion also follows by applying that theorem to twice the unit-weight set. The two sheets in this case coincide since every weight is even.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{weighted} Companion note, \emph{A sharp weighted count in eight dimensions}, \code{roots/weighted8.pdf}.
+\bibitem{two} Companion note, \emph{Two sheets over an eight-dimensional projection}, \code{projected8.pdf}.
+\end{thebibliography}
+\end{document}

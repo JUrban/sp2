@@ -1,4 +1,4 @@
-"""Symmetry in horizontal distance graphs of index four."""
+"""Symmetry in horizontal distance graphs of index three or four."""
 
 from binary import *
 from scipy.sparse import coo_matrix
@@ -11,24 +11,25 @@ def kinds():
     g, V = shells(3)
     binary = [f for s, t, f in groups(g)]
     cyclic = [a for a, t in reps(g, 4)]
-    return g, V, binary + cyclic
+    return g, V, binary + cyclic + [a for a, t in reps(g, 3)]
 
 
 def acts(i):
     g, V, k = kinds()
     a = k[i]
+    h = 4 if i < 11 else 3
     if i < 4:
         val, rows = graph2(V, a)
         f = a.T
         q = 2
         w = np.array([1, 2])
     else:
-        val, rows = graph(V, a, 4)
+        val, rows = graph(V, a, h)
         f = a[:, None]
-        q = 4
+        q = h
         w = np.array([1])
     steps = np.eye(8, dtype="i")
-    trans = [None] * 4
+    trans = [None] * h
     for v in product(range(q), repeat=8):
         if all(x is not None for x in trans):
             break
@@ -42,7 +43,7 @@ def acts(i):
     def fold(x):
         return (x % 2) @ (1 << np.arange(8)) + 256 * ((x // 2 @ f % q) @ w)
 
-    assert np.array_equal(fold(rx), np.arange(1024))
+    assert np.array_equal(fold(rx), np.arange(256 * h))
     perms = [fold(-rx)]
     roots = V[1][np.all(V[1] @ f % q == 0, axis=1)]
     for v in roots:
@@ -77,6 +78,6 @@ def calc(i):
 
 
 if __name__ == "__main__":
-    for i in range(11):
+    for i in range(15):
         V, P, T, B, Q = calc(i)
         print(i, len(V), len(P), len(set(T)), B.max() + 1, np.bincount(T), flush=True)

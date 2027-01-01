@@ -53,7 +53,7 @@ def solve(index, d=3, export=None):
         W.status,
         round(value, 7),
         "vs",
-        12 if d == 3 else 48,
+        (12 if d == 3 else 48) if index < 11 else (8 if d == 3 else 32),
         np.round(np.bincount(b, weights=Y.value), 4),
         flush=True,
     )

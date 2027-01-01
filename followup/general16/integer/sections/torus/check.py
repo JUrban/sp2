@@ -1,4 +1,4 @@
-"""Exact integer checks for the index-four projection. Run with NumPy and assertions."""
+"""Exact integer checks for the index-three and index-four projection. Run with NumPy and assertions."""
 
 import base64
 from fractions import Fraction as F
@@ -53,9 +53,9 @@ def read(i):
 
 
 def normal(a, q):
-    if q == 4:
-        assert len(a) == 1 and any(x % 2 for x in a[0])
-        return (min(tuple(a[0]), tuple(-x % 4 for x in a[0])),)
+    if q in (3, 4):
+        assert len(a) == 1 and any(x % (3 if q == 3 else 2) for x in a[0])
+        return (min(tuple(a[0]), tuple(-x % q for x in a[0])),)
     assert len(a) == 2 and any(a[0]) and any(a[1]) and a[0] != a[1]
     return tuple(sorted([tuple(a[0]), tuple(a[1]), tuple(x ^ y for x, y in zip(*a))])[:2])
 
@@ -74,10 +74,11 @@ def orbit(g, a, q):
 
 def quotient(a, q, X):
     # For b+2t the encoding is the bits of b and the functionals on t.
+    h = 3 if q == 3 else 4
     a = np.array(a, dtype=np.int64)
-    assert a.shape == (1 if q == 4 else 2, 8) and a.min() >= 0 and a.max() < q
-    w = np.array([1] if q == 4 else [1, 2], dtype=np.int64)
-    trans = [None] * 4
+    assert a.shape == (1 if q != 2 else 2, 8) and a.min() >= 0 and a.max() < q
+    w = np.array([1] if q != 2 else [1, 2], dtype=np.int64)
+    trans = [None] * h
     for v in product(range(q), repeat=8):
         if all(x is not None for x in trans):
             break
@@ -92,8 +93,8 @@ def quotient(a, q, X):
 
     T = (np.arange(256)[:, None] >> np.arange(8)) % 2
     reps = np.concatenate([T + 2 * np.array(v) for v in trans])
-    assert np.array_equal(code(reps), np.arange(1024))
-    dist = np.full(1024, 4, dtype=np.int64)
+    assert np.array_equal(code(reps), np.arange(256 * h))
+    dist = np.full(256 * h, 4, dtype=np.int64)
     for j in range(4):
         np.minimum.at(dist, code(X[j]), j)
     V = np.flatnonzero(dist >= 3)
@@ -101,7 +102,7 @@ def quotient(a, q, X):
     Q = np.array([dist[code(p - v)] for v in p])
     assert np.array_equal(Q, Q.T)
     assert np.array_equal(Q == 0, np.eye(len(V), dtype=bool))
-    return V, Q
+    return V, Q, dist[V]
 
 
 def no_clique(Q):
@@ -116,6 +117,16 @@ def no_clique(Q):
                 assert not A[k] & rest, (i, j, k)
                 rest &= rest - 1
             row &= row - 1
+
+
+def doubles(Q, from_zero):
+    # Index three. At horizontal distance squared four fix the other anchor.
+    for b in np.flatnonzero(from_zero == 4):
+        J = np.flatnonzero(Q[b] >= 3)
+        E = Q[np.ix_(J, J)]
+        assert not np.any(E >= 3) or len(J) <= 2
+        for c in J[(from_zero[J] == 4) & (Q[b, J] == 4)]:
+            assert not np.any(Q[c, J] >= 3)
 
 
 def harmonics():
@@ -159,29 +170,32 @@ def matrices(i, data, V, Q, H):
         worst = max(worst, int(S[ok].max()))
         assert S[ok].max() <= 0
         cases += np.count_nonzero(ok)
-    assert 0 < diag < 49 * L
-    return cases, (diag // L), 49 * L - diag, -worst
+    assert 0 < diag < (49 if i < 11 else 33) * L
+    return cases, (diag // L), (49 if i < 11 else 33) * L - diag, -worst
 
 
 def main():
     g = gram()
     X = shells(g)
     H = harmonics()
-    seen = {2: set(), 4: set()}
-    for i in range(11):
+    seen = {2: set(), 3: set(), 4: set()}
+    for i in range(15):
         data = read(i)
         a = data["functionals"] if i < 4 else [data["functionals"]]
-        q = 2 if i < 4 else 4
+        q = 2 if i < 4 else 4 if i < 11 else 3
         orb = orbit(g, a, q)
         assert not seen[q] & orb
         seen[q].update(orb)
-        V, Q = quotient(a, q, X)
+        V, Q, from_zero = quotient(a, q, X)
         no_clique(Q)
+        if q == 3:
+            doubles(Q, from_zero)
         cases, m, gap, slack = matrices(i, data, V, Q, H)
         print(i, len(orb), len(V), cases, "cap", m, "slacks", gap, slack, flush=True)
     assert len(seen[2]) == 255 * 254 // 6
     assert len(seen[4]) == (4**8 - 2**8) // 2
-    print("kernel totals", len(seen[2]), len(seen[4]), "complete")
+    assert len(seen[3]) == (3**8 - 1) // 2
+    print("kernel totals", len(seen[2]), len(seen[4]), len(seen[3]), "complete")
 
 
 if __name__ == "__main__":

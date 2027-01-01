@@ -29,7 +29,7 @@ def save(index, V, B, Q, harmonic, N, rep, blocks, C):
     diag = D[np.arange(len(V)), np.arange(len(V)), 0].max()
     worst = max(D[:, :, j][(Q + j >= 4) & ((Q != 0) | (j != 0))].max() for j in range(5))
     print("check", index, "diag", diag + 1, "off", worst + 1, "raw", C[0].dual_value, flush=True)
-    assert diag + 1 < 49 and worst + 1 <= 0
+    assert diag + 1 < (49 if index < 11 else 33) and worst + 1 <= 0
     q = kinds()[2][index]
     r = dict(
         functionals=q.tolist(),

@@ -148,7 +148,7 @@ def check(n, diag, radius, terms, factor, D):
     )
 
 
-def verify(path, D=18):
+def verify(path, D=18, marks=2):
     N, B, t, Q = read(path)
     print("N", N, "products", len(t), "labelled", len(Q), "total", sum(Q.values()), flush=True)
     P = Counter()
@@ -163,6 +163,10 @@ def verify(path, D=18):
     for (i, j, k), w in T.items():
         terms[i, j, B * t[k] - t[i] * t[j]] += w
     check(15, P, {i: B * B - t[i] ** 2 for i in P}, terms, N - 2, D)
+    if marks==1:
+        print("PASS",N,"all degrees through one mark")
+        return
+    assert marks==2
     for i, t0 in enumerate(t):
         R = B * B - t0 * t0
         d = Counter()

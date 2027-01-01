@@ -192,7 +192,9 @@ mismatch. Finally the positive score controls that mismatch,
 using rigidity near the lattice and compactness away from it.
 
 The question of an exact transport was suggested in a reader's
-memo \cite{note} on the sixteen-dimensional problem. This paper
+memo \cite{note} on the sixteen-dimensional problem. Section 9
+gives a direct convergence rate for approximate certificates in
+all dimensions. This paper
 does not require or imply a sharp Fourier function in dimension
 sixteen.
 
@@ -504,3 +506,316 @@ $|l'-l|\le 2a+1$ for small enough $(1+R)s$. The point
 $x+U_x(l'-l)$ has a packing point within $e_x$, giving the other
 direction. This argument uses the same $U_0$ throughout the window.
 \end{proof}
+
+\section{Calibrating a finite truncation}
+
+Fix a radial smooth cutoff $\chi$ with $0\le\chi\le1$, equal to
+one on $B_1$ and supported in $B_2$. For $R\ge1$ put
+\[
+ b_R(x)=\chi(x/R)b(x),\quad f_R=b_R*b_R,\quad
+ f_R^-(x)=-\chi(x/(2R))f(x).
+\]
+Here the minus superscript is only notation for the last function.
+It is nonnegative for $|x|\ge a$. Define $B_R(P,u)$ and $Q_R(P)$
+as in \eqref{score} using $b_R$, and put
+\begin{equation}\label{positive}
+  F_R(P)=\sum_{y\in P\setminus\{0\}} f_R^-(y),\qquad
+  q_R=Q_R(\Lam),\qquad
+  \score_R=F_R+(Q_R-q_R)_+ .
+\end{equation}
+All these scores are local. We have $\score_R\ge0$ and
+$\score_R\to\score$ uniformly. In what follows $\eta_R$ denotes
+a nonnegative quantity bounded by $C_N R^{-N}$ for every $N$.
+It may change from line to line.
+
+\begin{lemma}\label{truncate}
+For each $R$ there is a continuous local finite-range transport
+$g_R$ with
+\begin{equation}\label{loss}
+        \nu-1+\trn g_R\ \ge\
+                  \score_R-\eta_R\dmis_{4R+6a+3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $g_R=g_0+h_R$ where
+\[
+ h_R(P,y)=\int\omz(P,u)b_R(u-y)(B_R(P,u)-2)\,du.
+\]
+The integrand is supported on $|u|\le2a$. The incoming sum
+of $h_R$ is $\int b_R(u)(B_R(P,u)-2)\,du$, by recentering
+and the partition of unity. Expanding the outgoing sum gives
+\begin{align}
+  \nu-1+\trn g_R
+    &= Q_R+F_R+W_R,\label{exact}\\
+  W_R(P)&= 2\int b_R-1-f_R(0)
+           +\sum_{y\in P\setminus\{0\}}\bigl(-f_R(y)-f_R^-(y)\bigr).
+\end{align}
+In particular the auxiliary convolution $f_R$ needs no sign
+condition. It is the original $f$ that supplies the pair penalty.
+
+Every divergence at $U\Lam$ vanishes by reindexing, since
+$U\Lam-y=U\Lam$ there. Consequently $W_R(U\Lam)=-q_R$.
+We claim that, with $e=\dmis_{4R+6a+3}(P)$,
+\begin{equation}\label{twoerrors}
+  |W_R(P)+q_R|\le\eta_R e,\qquad
+           (q_R-Q_R(P))_+\le\eta_R e .
+\end{equation}
+
+The difference $b_R-b$ tends to zero faster than any power
+in every Schwartz seminorm. This follows by the product rule
+and the support of the difference outside $B_R$. The same
+holds for $f_R-f$ by continuity of convolution, and thus for
+$f_R+f_R^-$. The summand in $W_R$ is supported in $B_{4R}$.
+Its sum is uniformly $\eta_R$ by separation. Moreover, if
+$e<\min(1,a/3)$, choose a comparison $U\Lam$ as in
+\eqref{mis}. Match all points contributing to either sum,
+allowing partners in the collar of width one. These pairs are
+unambiguous by separation and have displacement at most $e$.
+The gradient estimate for the summand gives a bound
+$C(1+R)^d\eta_R e$ on the difference. This gives the first
+part of \eqref{twoerrors}, absorbing polynomial factors in $\eta_R$.
+For larger $e$ the uniform estimate alone suffices.
+
+On $B_{2a}$ we have $|1-B_R(U\Lam,u)|\le\eta_R$ by
+\eqref{period}. In particular $q_R\le\eta_R$. When $e$ is small
+the same matching argument gives
+\[
+ |B_R(P,u)-B_R(U\Lam,u)|\le C(1+R)^d e,\qquad
+ |\omz(P,u)-\omz(U\Lam,u)|\le Ce.
+\]
+The denominators for the second estimate are at least one.
+For any real $h,k$ one has $h^2-k^2\le2|h|\,|h-k|$.
+Use $h=1-B_R(U\Lam,u)$ and $k=1-B_R(P,u)$, multiply by
+$\omz(P,u)$, and bound the change of weight on $h^2$ separately.
+Integration proves the second estimate, including large $e$
+by the bound on $q_R$. Subtracting \eqref{positive} from
+\eqref{exact} now proves \eqref{loss}.
+\end{proof}
+
+\section{Absorbing the loss}
+
+Fix $r_0$ as in \Lem{patch} and abbreviate $\dmis_{r_0}$ by $D$.
+
+\begin{lemma}\label{pay}
+There is a constant $K$ independent of $R$ such that, for all
+sufficiently large $R$, some continuous local transport $h$
+satisfies
+\begin{equation}\label{coercive}
+                      D\le K\score_R+\trn h .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply \Lem{finite} to $K_0=\Lam\cap B_{r_0+a+2}$, obtaining
+$K_0'$. Choose $L$ large enough to contain $K_0'$ in $B_{L-2}$
+and to have $L>r_0+a+3$. First suppose $e=\dmis_L(P)$ is
+sufficiently small. Rotate coordinates so that $\Lam$ realizes
+the comparison. On $K'_0$ write the matching points of $P$
+as $x+u(x)$, with $|u(x)|\le e$ and $u(0)=0$.
+
+For a contact in $K'_0$ the squared length change is nonnegative,
+at most a constant times the negative of $f$ at the perturbed
+edge by \eqref{magic}. It equals
+\[
+  2(x-y)\cdot(u(x)-u(y))+|u(x)-u(y)|^2 .
+\]
+Thus \Lem{finite} bounds the deviation of $u$ on $K_0$ from
+$b_0+Ax$, $A\trans=-A$, by
+$C(\Nn_L F_R(P)+e^2)$ for large $R$. The contact cutoff is
+one for the edges in question. We may choose $|b_0|+\|A\|\le Ce$,
+since the best approximation has error at most $e$ and the
+core contains a basis and zero. Dropping $b_0$ costs at most
+the approximation error at zero. Replacing $I+A$ by $\exp(A)$
+costs $O(e^2)$ on the fixed core. This controls the distance
+functions on $B_{r_0}$ since all required nearest points are matched
+on $K_0$ by the choice of the collar and both covering bounds.
+Consequently
+\begin{equation}\label{near}
+                   D\le C\big(\Nn_L\score_R+e^2\big).
+\end{equation}
+
+By \Lem{patch} we have $e\le C'\Nn_sD$ for fixed $s,C'$.
+Choose $\delta>0$ small enough that for $e<\delta$ the
+quadratic term in \eqref{near}, including its coefficient, is
+at most $\Nn_sD/(2N_s)$.
+
+On the compact set $\{\dmis_L\ge\delta\}$, \Lem{everyzero} gives
+a positive sum $\Nn_j\score$ somewhere in the increasing range
+$j$ at each packing. More explicitly the open sets where
+$\Nn_j\score>0$ cover that compact set. A finite subcover,
+enlarging the radius by one if necessary, yields a fixed $j$
+and a positive uniform lower bound. If the set is empty this
+step is unnecessary. Uniform convergence gives a positive lower
+bound also for $\Nn_j\score_R$ for large $R$. Since $D\le1$,
+we obtain, with fixed $J$ and $C''$ throughout $\Omega$,
+\[
+           D\le C''\Nn_J\score_R+\frac1{2N_s}\Nn_sD .
+\]
+Use \eqref{sumrule} on both terms and absorb $D/2$, proving
+\eqref{coercive}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By \Lem{patch} and \eqref{sumrule},
+$\dmis_{4R+6a+3}\le C(1+R)^{d+1}D+\trn k_R$
+for a local transport $k_R$. Insert this in \eqref{loss} and
+use \eqref{coercive}. The result is
+\[
+ \nu-1+\trn(g_R+\eta_R k_R+h/K)
+       \ge \big(1/K-C(1+R)^{d+1}\eta_R\big)D .
+\]
+Choose one sufficiently large finite $R$ to make the coefficient
+at least $1/(2K)$. This proves \eqref{local}.
+\end{proof}
+
+\section{Consequences and the range of the arrows}\label{stability}
+
+For an arbitrary packing $P$, $r,L\ge1$, one has
+\begin{equation}\label{window}
+ \sum_{x\in P\cap B_L}\dmis_r(P-x)\le
+ C(1+r)^{d+1}\left(\vol B_{L+r+C}-|P\cap B_L|\right)
+\end{equation}
+with fixed constants. The origin of the balls is arbitrary.
+To see this, enlarge $P$ to any saturated packing $P'$ by insertion.
+For $l\ge1$, sum \eqref{local} on $P'\cap B_l$. The cells lie
+in $B_{l+a}$, and only arrows crossing the boundary contribute
+to the sum of divergences. As $g$ is bounded with fixed range,
+their total is $O((1+l)^{d-1})$. Hence
+\begin{equation}\label{excess}
+ |P'\cap B_l|+c\sum_{x\in P'\cap B_l}D(P'-x)
+                             \le \vol B_{l+C_0}.
+\end{equation}
+Use \eqref{prop} to estimate the sum of $\dmis_r(P'-x)$
+on $P\cap B_L$ by $C(1+r)^{d+1}$ times the sum of $D$ on
+$P'\cap B_{L+r+C_1}$. Each inserted center can affect at most
+$C(1+r)^d$ of the original windows, and only if within $r+a$
+of the window center. Indeed otherwise all nearest points needed
+on that window can be taken from $P$. The number of insertions
+in $B_{L+r+C_1}$, with $C_1\ge a$, is at most
+$|P'\cap B_{L+r+C_1}|-|P\cap B_L|$. Combining with \eqref{excess}
+proves \eqref{window}. For periodic $P$, divide by $|P\cap B_L|$
+and let $L$ grow with $r$ fixed to obtain Corollary~\ref{stab}.
+
+\begin{prop}\label{arrow}
+In Theorem~\ref{main} one may require that any arrow carrying
+nonzero volume joins two Voronoi neighbors sharing a facet.
+In particular its length is at most $2a$. The patch radius
+on which the amount depends can still be large.
+\end{prop}
+\begin{proof}
+Start with the nonnegative transport, ignoring self-arrows.
+Route each transfer from $x$ to $y$ along the Voronoi cells
+traversed on the path from $x$ to $z$ to $y$, with $z$ uniform
+in the ball of radius $a$ about $(x+y)/2$. Use the expected
+volume on each directed crossing. Only a bounded set of cells
+can meet such paths by the covering condition, and at most
+a fixed number of original transfers can contribute to one
+directed crossing. Each path telescopes, so the divergence is
+unchanged.
+
+For almost every $z$ the path crosses only relative interiors
+of facets and $z$ lies inside one cell. Indeed a segment from a
+fixed center hits a face of codimension at least two only for a
+null set of endpoints, by taking the cone over that face. Ties
+along a segment also form a null event. For such a choice of $z$
+the finite ordered list of visited cells is stable under small
+perturbations of the local points and endpoints. At each crossing
+the two nearest sites are strictly closer than all others and
+the bisector is crossed transversely. Away from the crossings
+there is strict separation from the other cells. Identify random
+choices by their displacement from the midpoint for nearby
+packings. This proves continuity by dominated convergence,
+including configurations with degenerate Voronoi vertices.
+All required data remain local by the bounds on the original
+transport and on cell radii.
+\end{proof}
+
+\paragraph{Limit of the argument.}
+There is no assertion that a truncated Fourier auxiliary function
+is sharp. The positive local penalty and its redistribution
+are essential in \eqref{loss}--\eqref{coercive}. The compactness
+step uses the classification of the simultaneous zeros of the
+infinite score. A different infinite score with these properties
+in dimension sixteen would be a significant additional input.
+The existence of a sharp transport here does not by itself
+supply that score.
+
+\newpage
+\section{An explicit approximation in any dimension}
+
+For comparison the approximate version of \eqref{local}, with
+no mismatch term, admits a direct construction in every dimension.
+It also places the finite-range question in \cite{note} relative
+to the finite-ball packing problem. Keep the same definition of
+saturation at separation $a>0$. Write $\lambda_*$ for supremal
+upper center density and $M_R$ for the largest size of a packing
+in $B_R$ without a saturation condition. Let $c_s$ be the
+supremum of $\min_{\Omega}(\nu+\trn g)$ over transports with
+both observation radius and arrow length at most $s$.
+
+\begin{prop}\label{general}
+For $R>0$,
+\[
+ \frac1{\lambda_*}\left(\frac R{R+a}\right)^d
+       \le \frac{\vol B_R}{M_R}\le c_{R+3a}\le\frac1{\lambda_*}.
+\]
+\end{prop}
+\begin{proof}
+Periodic packings approach $\lambda_*$. Indeed average translates
+of a cube of fixed side $l$ inside a much larger ball of near
+maximal density. The boundary layer loses a vanishing fraction
+as the ball grows, by separation. Some cube has at least the
+resulting mean count. Repeat it with period $l+a$ in each
+coordinate and let $l$ grow.
+
+One has $M_R\le \lambda_*\vol B_{R+a}$. To see this, choose a
+periodic packing of density $\lambda$ and place windows with a common
+period lattice with the packing and with mutual spacing greater
+than $2(R+a)$. Their density $\gamma$ can be chosen bounded
+below independently of the packing. Use a large
+multiple of a period cell, fill its interior at spacing $3(R+a)$
+on a cubic grid and keep a boundary strip of width $2(R+a)$
+empty before repeating. The fraction lost tends to zero.
+Translate this periodic set of windows to make the mean number
+of original points in a radius-$(R+a)$ window at most
+$\lambda\vol B_{R+a}$, by averaging over the common period cell.
+Remove those points and insert a copy of an $M_R$-packing inside
+each radius-$R$ window. The density gain is at least
+$\gamma(M_R-\lambda\vol B_{R+a})$. Let $\lambda\to\lambda_*$.
+
+Now take
+\[
+  g(P,y)=\frac{\vol(V_y\cap B_R)}{M_R}.
+\]
+This is continuous and needs radius at most $R+3a$, by the cell
+diameter bound and determination of the cell at $y$ by points
+within $2a$ of it. Its outgoing sum is $\vol B_R/M_R$ and its
+incoming sum is at most $\nu(P)$, because each spatial point
+belongs to at most $M_R$ of the radius-$R$ balls centered on
+the packing. This proves the middle inequality. Finally one
+may saturate a periodic packing with the same periods by adding
+points in the period cell, since the nonzero periods already
+have length at least $a$. The period average of the divergence
+is zero. Approximation by periodic packings proves the upper
+bound.
+\end{proof}
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{v} M.~Viazovska,
+\href{https://arxiv.org/abs/1603.04246}{The sphere packing
+problem in dimension 8}. Sections 1 and 5, in particular
+Theorem 4 and (70).
+\bibitem{ckmrv} H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko,
+M.~Viazovska,
+\href{https://arxiv.org/abs/1603.06518}{The sphere packing
+problem in dimension 24}. Section 4.
+\bibitem{nossek} E.~Nossek,
+\href{https://arxiv.org/abs/1111.0772}{Spherical designs and
+lattices}. Theorem 2.1, recording the classification of integral
+7-design lattices of minimum at most five.
+\bibitem{brr} K.~J.~B\"or\"oczky, D.~Radchenko, J.~P.~G.~Ramos,
+\href{https://arxiv.org/abs/2303.07908}{A quantitative stability
+result for the sphere packing problem in dimensions 8 and 24}.
+\bibitem{note} \emph{A Grothendieck-style day on the
+general 16D bound}. Reader's memo, 1 January 2027, Section 6.
+\end{thebibliography}
+\end{document}

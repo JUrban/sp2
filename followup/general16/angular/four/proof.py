@@ -10,6 +10,8 @@ examples = [
     ("mark6100.json", 6100, 2, 0),
     ("ten6300.json", 6300, 1, 10),
     ("twelve5450.json", 5450, 1, 12),
+    ("compare6400.json", 6400, 1, 14),
+    ("compare6050.json", 6050, 1, 16),
     ("compare5800.json", 5800, 1, 14),
     ("compare5350.json", 5350, 1, 16),
     ("ten6100.json", 6100, 1, 10),

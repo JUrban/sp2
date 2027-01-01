@@ -1,0 +1,474 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A local signed estimate for arbitrary sixteen-dimensional packings},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SIGNED LOCAL ESTIMATE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\mis}{D}
+\newcommand{\trn}{\mathcal D}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Om}{\Omega}
+\newcommand{\Bf}{\mathcal B}
+\newcommand{\NF}{\mathcal N}
+\newcommand{\Models}{\mathcal R}
+\newcommand{\SSs}{\mathcal S}
+\newcommand{\VK}{\mathcal V}
+\newcommand{\qp}{Q^{\circ}}
+\newcommand{\cut}{\chi}
+\newcommand{\sphi}{\varphi}
+\newcommand{\prc}{\mathfrak c}
+\newcommand{\vis}{\mathcal K}
+\newcommand{\xf}{\mathrm{far}}
+\newcommand{\xn}{\mathrm{near}}
+\newcommand{\buf}{\mathrm{buf}}
+
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+A local signed estimate for arbitrary\\[3pt]
+sixteen-dimensional packings\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+A finite transport, a strict threshold, and the full signed band sum\par}
+\medskip
+
+The minimum distance is two. The proposed optimum has center
+density $1/16$, or volume sixteen per site. This paper isolates
+a sufficient local test for that bound. The test allows both
+signs of the band kernel and applies without saturation. It has a
+positive tolerance even after truncation to finite range. It leaves
+a term of unknown sign in the general problem.
+
+\section{The estimate}
+
+For a packing $P\subset\R^{16}$ rooted at a site $0$, write
+$\mu_P$ for its counting measure. Use the real radial Schwartz
+functions $k,b$ in Section~\ref{inputs}, normalized by
+\[
+  k(0)=1,\qquad \widehat k(0)=16,\qquad
+  b*b=16k,\qquad \int b=16 .
+\]
+At squared distances $s\ge4$ the sign of $k(\sqrt s)$ is the sign
+of $-\sin(\pi s/2)$. In particular the positive cost occurs on
+$(6,8),(10,12),(14,16),\ldots$. Define
+\begin{align}
+  H(P)&=16\sum_{y\in P\setminus\{0\}} k(y),&
+  B(P,u)&=\sum_{y\in P} b(u-y),\label{energy}\\
+  Q(P)&=\int_{\R^{16}}\omega_0(P,u)(1-B(P,u))^2\,du,&
+  Z(P)&=H(P)-(1-\beta)Q(P).\notag
+\end{align}
+Here $0<\beta<1$ can be chosen arbitrarily. The nonnegative
+compactly supported weights $\omega_x$ are specified below.
+In particular $Z\le H$. The \emph{signed} sum $H$ retains the
+benefit of all pairs where $k$ is negative.
+
+The references $\Models$ are all periodic packings of density $1/16$
+with even squared distances, in all positions and orientations.
+They form a finite list up to isometry. The list includes both the
+Barnes--Wall lattice and nonlattice solutions. Measure mismatch by
+\begin{equation}\label{D}
+ D_r(P)=\min\left(1,\ \min_{X\in\Models,\ 0\in X}
+    \sup_{|u|\le r}|\dist(u,P)-\dist(u,X)|\right).
+\end{equation}
+Let $\nu_T(P)$ be the volume of the origin's Voronoi cell clipped
+to the ball of radius $T$ about zero. For a transfer $g(P,y)$,
+$y\in P$, put
+\[
+ \trn g(P)=\sum_{y\in P}\big(g(P,y)-g(P-y,-y)\big).
+\]
+Our transfers are continuous, invariant under orthogonal maps and
+local of finite range. This means for some $L$ they use only
+$P\cap B_L(0)$ and the marked site, and vanish when $|y|>L$.
+Continuity uses local uniform convergence of distance functions
+and convergence of the marked site. We may always take nonnegative
+transfers by using the positive part of the net outgoing amount
+on each edge.
+
+\begin{theorem}\label{main}
+Fix $0<\beta<1$ and any sufficiently large fixed $r$. There are
+$0<\lambda<1$, $c,\theta>0$, finite $T$ and a transfer $g$ as
+above such that every packing rooted at a site satisfies
+\begin{equation}\label{main-eq}
+ \boxed{\quad \nu_T(P)+\trn g(P)
+       \ \ge\ 16+cD_r(P)-\lambda\big(Z(P)-\theta\big)_+ . \quad}
+\end{equation}
+The same constants and transfer work with $Z$ replaced by
+any sufficiently long finite truncation $Z_J$ as in
+\eqref{truncated}. In particular one may use just the truncated
+signed sum $H_J$ in place of $Z$.
+\end{theorem}
+
+\begin{cor}\label{test}
+It suffices for upper center density at most $1/16$ that
+$H(P-x)\le\theta$ at each $x\in P$. The same holds with
+$H$ replaced by $Z$, $H_J$ or $Z_J$ for fixed sufficiently
+large $J$. Periodic equality under any of these hypotheses
+forces a reference. There is also a finite-range test using only
+positive costs, in which interactions with $k(y)$ below a fixed
+positive threshold may be ignored.
+\end{cor}
+
+For a useful averaged version put $W=(Z-\theta)_+$ or use one of
+the other permitted costs. Uniformly in the center of the sample,
+\begin{equation}\label{finitewindow}
+ 16\#(P\cap B_s)+c\sum_{x\in P\cap B_s}D_r(P-x)
+ \ \le\ \vol B_s+\lambda\sum_{x\in P\cap B_s}W(P-x)
+                     +O((1+s)^{15}).
+\end{equation}
+Consequently a putative denser packing needs positive excess of the
+last cost over the mismatch allowance per unit volume along some
+large samples. The tolerance and the required radii in this paper
+are existential. We have no estimate saying that all packings pass
+this test.
+
+\paragraph{Strategy.}
+The square $Q$ by itself recognizes the references when it vanishes
+everywhere. This uses a second modular kernel and works even when
+the Fourier transform of the packing is only a distribution. We
+first derive a local volume estimate with a possibly large multiple
+of the squared error as its only penalty. A separate truncated
+identity pays for the square using the signed pair sum. Their
+combination gives strict slack but charges even arbitrarily small
+positive sums. To obtain the threshold in \eqref{main-eq}, match
+two transfers on every reference edge and vary their relative
+weights on a logarithmic scale of local error. A summable tail
+estimate will then permit the full score or arbitrarily long
+truncations with one fixed transfer.
+
+\section{Inputs and the square detector}\label{inputs}
+
+We use the following results from two earlier drafts. We state
+the particular dependencies because they matter for this argument.
+The Fourier transform convention is $e^{-2\pi i x\cdot\xi}$.
+
+\begin{itemize}
+\item In the banded paper \cite{band}, Theorem 3 and the signed
+root construction in Section 6 give $k=f/f(0)$ and $b=4r_{\rm band}$
+as above. In particular $\widehat b(0)=16$ and $\widehat b$
+has \emph{simple} radial zeros exactly at squared radii
+$2,3,\ldots$. The sign choice across the double zeros of $\widehat k$
+is essential.
+\item Theorem 4 of \cite{band} describes the finite reference
+list. In the proof it is enough for a separated set $P$ to have
+all squared distances even and $k*\mu_P=1$ everywhere.
+This version does not assume periodicity. Each listed set has a
+full period lattice. We also use the contact rigidity and positive
+weights of Proposition 5 there, as detailed in Section~\ref{near}.
+\item Section 2 of the visible-frequency paper \cite{visible}
+gives a real radial Schwartz function $\vis$ with
+\[
+  \vis(0)=0,\qquad
+  \vis(x)\ge0\ (|x|\ge2),\qquad
+  \vis(x)=0\ (|x|\ge2)\ \Longleftrightarrow\ |x|^2\in2\Z .
+\]
+Its transform vanishes at all integral squared radii including
+zero. We use only this kernel, not any theorem on discrete spectra.
+\end{itemize}
+
+Choose a fixed large $a$ exceeding the covering radii of the
+references by at least two. Increase $a$ so that for any packing
+\[
+       \sum_{y\in P}|b(u-y)|\le 1/10\qquad(\dist(u,P)\ge a).
+\]
+This follows uniformly by separation and rapid decay.
+Let $\psi$ be a nonnegative radial smooth function, at least
+two on $B_a$, vanishing outside $B_{2a}$. Put
+\begin{equation}\label{weights}
+ \omega_x(P,u)=\frac{\psi(u-x)}
+          {\max(1,\sum_{y\in P}\psi(u-y))},\quad
+ W(P,u)=\sum_{x\in P}\omega_x(P,u),\quad
+ V(P)=\int\omega_0(P,u)\,du .
+\end{equation}
+These are finite local rules, $0\le W\le1$, and $W=1$ within
+distance $a$ of the packing. Near a reference on any fixed
+window the denominator there is the smooth sum, with strict
+margin.
+
+Rooted packings form a compact space $\Om$. Indeed their
+distance functions are equicontinuous, vanish at zero and are
+bounded on bounded sets. A locally uniform limit has a zero set
+of separation at least two and is its distance function, by
+taking limits of nearest sites. The scores $Q,H,D_r$ are continuous.
+For the first two use the uniform summability of Schwartz tails.
+For $D_r$ use the compact family of rooted references. There
+are only finitely many of the latter up to orthogonal maps by
+periodicity. The score $D_r$ itself uses a finite window, since
+the root already gives an upper bound $r$ on distances there.
+
+\begin{lemma}\label{detect}
+For $P\in\Om$, $Q(P-x)=0$ at every $x\in P$ if and only if $P$
+is a reference.
+\end{lemma}
+\begin{proof}
+Vanishing at every site and continuity give $B(P,u)=1$ within
+distance $a$ of the packing. No point can have distance exactly
+$a$, by the choice of $a$. By connectedness $B(P,u)=1$ everywhere.
+In distributions,
+\[
+           \widehat b\,\widehat\mu_P=\delta_0 .
+\]
+The ratio $\widehat{\vis}/\widehat b$ extends smoothly on each
+compact set since the denominator has only simple zeros and the
+numerator vanishes there. Its value at zero is zero. Testing on
+compactly supported smooth functions therefore gives
+$\widehat{\vis}\,\widehat\mu_P=0$. No assertion about growth of
+the quotient or the order of the distribution on a sphere is
+needed. Consequently $\vis*\mu_P=0$. At each site the sum consists
+of nonnegative terms, so every squared distance is even. Also
+$k*\mu_P=b*1/16=1$. The classification quoted above applies.
+
+Conversely, on a reference, the mean per site of $k*\mu_P$ at
+the sites is one since the off-diagonal terms vanish. In periodic
+Poisson summation the zero frequency accounts for this value
+because the density is $1/16$. All terms are nonnegative, so
+the nonzero Fourier coefficients of $b*\mu_P$ vanish. Its
+constant term is one.
+\end{proof}
+
+\paragraph{Finite truncations.}
+Fix a smooth radial cutoff $\chi$ valued in $[0,1]$, one on $B_1$
+and supported in $B_2$. For integers $R\ge1$ put
+$b_R(x)=\chi(x/R)b(x)$, $B_R=b_R*\mu_P$ and choose
+$\tau_R\ge\sup_{P,u}|B(P,u)-B_R(P,u)|$ decaying faster than
+every power. For example sum the suprema of $|b|$ on annuli of
+integer width beyond $R$, times the volume comparison bounds
+for their populations. Define
+\begin{align}
+ H_R(P)&=16\sum_{0\ne y\in P}\chi(y/(2R))k(y),&
+ \qp_R(P)&=\int \omega_0(P,u)\big(|1-B_R(P,u)|-\tau_R\big)_+^2\,du,
+ \notag\\
+ Z_R(P)&=H_R(P)-(1-\beta)\qp_R(P).
+ \label{truncated}
+\end{align}
+Then $0\le\qp_R\le Q$, with uniform convergence, and
+$H_R,Z_R$ converge uniformly to $H,Z$. At references all
+these truncated scores are exactly zero. Throughout the proof
+$\eta_R$ denotes a nonnegative bound decaying faster than
+every power of $R$, which can change from line to line.
+
+\section{Propagation for a finite family of periodic references}\label{propag}
+
+For $l\ge1$ let $\kappa_l$ be a continuous radial cutoff equal to one
+on $B_l$, zero outside $B_{l+1}$, between zero and one and Lipschitz.
+For $d\ge0$ a local score, use
+\begin{equation}\label{distribute}
+ \NF_l d(P)=\sum_{y\in P}\kappa_l(y)d(P-y)
+       \le C(1+l)^{16} d(P)+\trn g_d(P),
+ \qquad g_d(P,y)=\kappa_l(y)d(P-y).
+\end{equation}
+This follows by subtracting the incoming terms and bounding
+$\NF_l1$ by separation. We will also use this rule for continuous
+infinite-range scores only after truncating them to a finite range.
+
+\begin{lemma}\label{propagation}
+For all sufficiently large fixed $r$,
+\begin{equation}\label{prop}
+ D_l\le C\NF_{2l+C}D_r\le C'(1+l)^{16}D_r+\trn g_l
+                         \qquad(l\ge1)
+\end{equation}
+with continuous local transfers $g_l$ of finite range.
+\end{lemma}
+\begin{proof}
+We detail how to pass from the lattice version in \cite{window}
+to a finite family, including packings with possible holes. A
+short step will have length at most $2a+1$. There are finitely many
+rooted models up to rotations and reflections. For a sufficiently
+large fixed radius, equality on that ball of two rooted models
+implies equality everywhere. Indeed match a fixed basis of site
+vectors on one side. There are finitely many choices of images on
+the other side, hence finitely many candidate maps. Increase the
+radius to witness any discrepancy. This argument also applies to
+models rerooted a bounded distance away.
+
+Choose $r$ larger than this recognition radius by at least $5a+10$.
+Write $e_x=D_r(P-x)$ and $s$ for their sum over $P\cap B_{2l+3a}$.
+We can suppose $s$ sufficiently small independently of $l$, and $l$
+sufficiently large. Bounded $l$ below the required constant can be
+handled by first increasing $l$. Every point of $B_{2l}$ has a
+packing site within $a$. Otherwise along the segment from zero the
+distance first reaches $a$. A nearest site there has a comparison
+with covering radius at most $a-2$, a contradiction.
+
+For each relevant site $x$ choose a minimizing comparison
+$x+U_x X_x$ with $X_x$ a rooted representative from the finite
+list. On a short step $xy$, the point $y$ matches
+$x+U_x v$ to within $e_x$, with $v\in X_x$ from a fixed finite
+set. The two comparisons on their overlap give
+\begin{equation}\label{align}
+  R X_y=X_x-v,\qquad
+  \|U_y-U_xR\|\le C(e_x+e_y)
+\end{equation}
+for an orthogonal $R$. In fact, otherwise take limits with errors
+tending to zero. The limiting relative map gives exactly the
+displayed identification by recognition with margin. Near any
+such map, the matches on a fixed basis are unique by separation,
+with errors at most $2e_x+e_y$. These give the linear estimate in
+\eqref{align}. All maps $R$ belong to a fixed finite set.
+
+Fix the comparison $U_0 X$ at the origin. Connect zero to each
+packing site in $B_{2l+a}$ by short steps, sampling a segment in
+$B_{2l}$ at intervals of length at most one, taking lifts within
+$a$ and using that site as the last lift. Erase loops. Successive
+use of \eqref{align} lets us write the chosen comparison as
+\[
+           x+V_x(X-q_x),\qquad q_x\in X,\qquad
+           \|V_x-U_0\|\le Cs .
+\]
+Indeed reroot on the model at each step and use the exact
+identification of the next rooted set. Only finitely many
+distinct sets $X-q$, $q\in X$, occur by periodicity. The accumulated
+orientation relative to the original comparison $U_x X_x$ thus
+also comes from a finite set. Near $U_0$ it is unique for small
+$s$. In particular on \emph{every} short step the next orientation
+and rooted set obtained from the step agree with those already
+chosen. We have
+\[
+ \|V_y-V_x\|\le C(e_x+e_y),\quad
+ |y-x-V_x v_{xy}|\le e_x,\quad
+ X-q_y=X-q_x-v_{xy},\quad v_{xy}\in X-q_x .
+\]
+Each $v_{xy}$ belongs to a finite list. They are antisymmetric
+and sum to zero around triangles of short steps, since after
+applying $U_0$ the proposed zero sums have size $O(s)$.
+
+Lift polygonal paths in $B_{2l}$ by sampling at intervals at
+most one and choosing sites within $a$. Step sums depend only on
+the endpoint lifts for fixed endpoints. Fill a closed path by
+a fan of triangles, subdivide to mesh at most one and assign lifts
+consistently. Subdivision of a boundary step does not change the
+sum since all lifts over that step are within $2a+1$, and the
+interior edges cancel. The same triangle rule permits changing
+intermediate lifts. Thus we get $v(x)$ by walking from $0$ to
+$x\in P\cap B_{2l}$ with these exact endpoints, and have
+\[
+     v(x)\in X,\qquad X-v(x)=X-q_x,\qquad v(0)=0 .
+\]
+
+We recall the estimate saving one power of the radius. Take $z$
+uniform in $B_{2l}$, lift it to a nearest site $w$, and use
+segments from $x,y$ to $z$ with this same last lift. Use equal
+steps of lengths between $1/2$ and one, permitting a single
+shorter step. For the chain $x=p_0,\ldots,p_k=w$ with step sum $L_x$,
+\begin{align*}
+ |w-x-V_w L_x|
+ &\le C\sum_{j=0}^k(1+j)e_{p_j}\\
+ &\le C'\sum_{\substack{p\in P\cap B_{2l+a}\\
+                           \dist(p,[x,z])\le a}}
+                   (1+|p-x|) e_p .
+\end{align*}
+For the first inequality compare each orientation with $V_w$
+by summing subsequent changes. For the second each lift occurs
+at most a bounded number of times. The probability of approaching
+$p$ within $a$ is at most $C(1+|p-x|)^{-15}$ by the solid angle
+of its cap and the radial extent at most $4l$. Hence the expected
+error is at most $Cs$. Since $L_x-L_y=v(y)-v(x)$, taking differences
+gives
+\[
+               \big||y-x|-|v(y)-v(x)|\big|\le Cs.
+\]
+Choose sites $x_i$ within $a$ of $l$ times the coordinate unit vectors.
+For matrices $A,B'$ with columns $x_i,v(x_i)$, respectively, polarization
+gives $\|A\trans A-(B')\trans B'\|\le Cls$. Both inverses have norm
+$O(1/l)$, so polar decomposition gives an orthogonal $U$ with
+$\|A-UB'\|\le Cs$. Polarization with these columns gives
+$|y-Uv(y)|\le Cs$ throughout $P\cap B_{2l}$. Also $\|U-U_0\|\le Cs$
+by comparing the original segments to $x_i$ in the fixed frame
+$U_0$, with error $O(ls)$ per segment.
+
+For a point in $B_l$, take a nearest packing site $y$ and a nearest
+model site $Uv'$. The first comparison above gives one distance
+inequality. Conversely $|v'-v(y)|\le2a+1$, so
+$y+V_y(v'-v(y))$ is in the comparison at $y$, within $Cs$ of
+$Uv'$. It matches a packing point to within $e_y$. This proves
+$D_l\le Cs$ and \eqref{distribute} finishes the lemma.
+\end{proof}
+\end{document}

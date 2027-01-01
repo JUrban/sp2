@@ -1,0 +1,619 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Interfaces on the reciprocal Barnes-Wall grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PHASE INTERFACES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+\begin{document}
+\begin{center}
+  {\Large\bfseries\color{ink} Interfaces on the reciprocal Barnes--Wall grid}\\[5pt]
+  {\large\color{leaf} Optimal walls, additional phases and a four-direction transport}\\[5pt]
+  {\small Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+We determine the minimum lost width between two phases on the reciprocal
+Barnes--Wall grid, with arbitrary orientation and shape of the interface.
+A flat wall minimizes this cost even if a third phase is allowed.
+With four phases forming a binary hyperbolic plane, a rough interface
+can be cheaper. We give explicit examples and prove positive lower
+bounds for such interfaces of arbitrary thickness. The local inequalities
+use at most sixteen positions and transfer charges for pairs of sites.
+For two phases we give a stability inequality allowing the full family
+of zero-cost periodic mixtures. Arbitrary occupation of all 256 phases
+remains open.
+\end{abstract}
+
+\section{An interface as a counting problem}
+Use the integral normalization of minimum squared separation eight.
+With coordinates indexed by $\F_2^4$, put
+\[
+ L=\{x\in\Z^{16}:x\bmod2\text{ is affine},\
+              \textstyle\sum_i x_i\equiv0\pmod4\},\qquad Y=2L^*.
+\]
+Thus $L$ is Barnes--Wall of covolume $4096$.
+Dividing by $\sqrt2$ returns to unit balls, $L/\sqrt2$ of covolume
+sixteen and its reciprocal grid $Y/\sqrt2$.
+A \emph{phase} is a coset of $L$ in $Y$. We also use the term for
+the corresponding label in $D=Y/L$. For a nonzero label $b$ write
+\[
+ U_b=\{s\in b:|s|^2<8\},\qquad \tau_b(n)=\max_{s\in U_b}n\cdot s .
+\]
+These are exactly the prohibited offsets into phase $b$ from the origin.
+
+Fix a unit normal $n$ and a packing $P\subset Y$ agreeing with $L$
+below a finite transition slab and with $L+p_b$ above it, where $p_b$
+is a representative of $b$. Inside the slab allow arbitrary occupations
+of the specified phases. There is no planarity assumption on the occupied
+sites there. For each label $j$ allowed, choose $p_j\in j$ with $p_0=0$.
+Let $B_R$ be the radius $R$ ball in $n^\perp$, $\Prj$ orthogonal
+projection onto that hyperplane and $\oc$ the indicator of $P$.
+Define the \emph{lost width}
+\begin{equation}\label{width}
+ \lost(n)=n\cdot p_b+
+ \liminf_{R\to\infty}\frac{4096}{\vol_{15} B_R}
+    \sum_{\substack{\gamma\in L\\ \Prj\gamma\in B_R}}
+          \left(1-\sum_j \oc(\gamma+p_j)\right).
+\end{equation}
+Only a bounded band in height contributes. The additive term corrects
+for counting the sites of the upper phase in coordinates shifted by $p_b$.
+It makes the value independent of representatives, as proved below.
+
+\begin{theorem}\label{wall}
+For two phases $0,b$, and even for these and one additional phase,
+the minimum of \eqref{width} is $\tau_b(n)$, attained by a flat interface.
+A singular difference has $\tau_b(n)\ge1/2$. A nonsingular difference
+has $\tau_b(n)\ge1$. Both constants are sharp. In each widest-layer
+direction the table over nonzero phase differences is
+\[
+\begin{array}{lrrrr}
+ \toprule
+ \text{difference}\backslash\text{lost width}&1/2&1&3/2&2\\
+ \midrule
+ \text{singular}&64&70&0&1\\
+ \text{nonsingular}&0&56&64&0\\
+ \bottomrule
+\end{array}
+\]
+\end{theorem}
+This proves and extends the flat-wall table of the reader's January 1
+memo \texttt{gr-note1.md}, Section 5.2. The two types are defined by
+$q(b)=|p_b|^2/2\bmod2$, equal to zero and one respectively.
+
+\begin{theorem}\label{plane}
+Let the four allowed phases be a hyperbolic plane in $D$, up to translation.
+That is, after translating the bottom phase to zero the labels are
+$0,u,v,u+v$ with $u,v$ nonzero singular and $u+v$ nonsingular.
+Any packing using these phases has at most Barnes--Wall density.
+At an interface as above,
+\[
+ \lost(n)\ \ge\
+ \begin{cases}
+  \tfrac12\tau_b(n)& b\text{ singular},\\
+  \tfrac5{12}\tau_b(n)& b\text{ nonsingular}.
+ \end{cases}
+\]
+For $b$ singular, the full two-phase value holds if the maximum absolute
+projection on the sixteen axes of $U_b$ occurs at least twice.
+\end{theorem}
+
+\begin{theorem}\label{cheaper}
+For the nonsingular top phase in Theorem~\ref{plane} take
+$n=s/\sqrt6$, $s\in U_b$. In units of the layer spacing $2/\sqrt6$,
+the two-phase minimum is three. Allowing all four phases gives the following improvements.
+\begin{enumerate}
+\item the minimum with one free row in the sense of Section~\ref{example}
+is $13/5$,
+\item four free rows suffice to reach $11/5$.
+\end{enumerate}
+\end{theorem}
+Thus the bound for all thicknesses in this example is between $5/4$
+and $11/5$ in layer units. A proof for just two phases can overestimate
+the cost of a physical interface, even with no change in grid or normal.
+
+\paragraph{Counting a shift.}
+For a bounded function $f$ on $L$ constant at sufficiently large positive
+and negative heights, write $f_+,f_-$ for these constants.
+The normalized sum as in \eqref{width} of
+$f(\gamma+h)-f(\gamma)$, $h\in L$, tends to
+\begin{equation}\label{flux}
+ (n\cdot h)(f_+-f_-).
+\end{equation}
+For a function supported in a bounded band only a bounded distance from
+the side of the cylinder contributes after cancellation, giving
+$O(R^{14})$ sites before normalization by elementary packing.
+It remains to check the positive half-space indicator.
+When $n\cdot h>0$, write $h=k h_0$ with $h_0$ primitive in $L$.
+Each line modulo $\Z h_0$ contributes $k$ points in a band of width
+$n\cdot h$. Its intersection with $n^\perp$ runs over a lattice of
+covolume $4096/(n\cdot h_0)$ by completing $h_0$ to a basis. Counting
+these intersections incurs the same side error. The zero and negative
+cases follow at once. This proves \eqref{flux} in irrational directions
+as well. Applied to each phase, it proves the independence asserted
+after \eqref{width}.
+
+\section{Short displacements in the 256 phases}\label{frames}
+Let $C$ denote the affine binary code on sixteen positions. We have
+\[
+ Y=H\cup(H+\tfrac12\one),\qquad
+ H=\{z\in\Z^{16}:z\bmod2\in C^\perp\}.
+\]
+Indeed $2D_{16}\subset L$ first forces integrality or half-integrality
+in all coordinates. Testing the affine words gives the claimed condition.
+These words have weights $0,8,16$ and even intersections. Consequently
+$L\subset Y$, $2Y\subset L$, $Y$ is even integral, and $D$ has
+dimension eight over $\F_2$. The form $q$ above is well defined since
+$L$ has norms divisible by four and $L\cdot Y\subseteq2\Z$. Its polar
+form is the dot product modulo two and is nonsingular since $2Y^*=L$.
+A four-dimensional totally singular space is given by the labels of
+$2e_0$ and the three words $z_1z_j$ for $j=2,3,4$ on binary indices $z$.
+Indeed each word is orthogonal modulo two to $C$, the three quadratic
+parts are independent, and their pairwise intersections have size two.
+Thus the form is a sum of four hyperbolic planes. In coordinates it is
+$\alpha\cdot\beta$ on two binary four-spaces. This gives 135 nonzero
+singular labels and 120 nonsingular ones.
+
+\begin{lemma}\label{geometry}
+For nonzero singular $u$, $U_u$ consists of sixteen orthogonal pairs
+$\pm a_i$, $|a_i|=2$. For a nonsingular $b$, choose any decomposition
+$b=u+v$ into singular labels. The 512 elements of $U_b$ are
+\[
+  a+c,\quad a\in U_u,\quad c\in U_v,\quad a\cdot c=-1,
+\]
+with each sum represented exactly once. For unit $n$ and $Z$ uniform
+on $U_b$ we have $\EE(n\cdot Z)^2=\EE(n\cdot Z)^4=3/8$.
+\end{lemma}
+\begin{proof}
+The code $C^\perp$ consists of even sets of index sum zero in $\F_2^4$.
+Its nonempty words have weight at least four, with $140$ of weight four
+since any three positions complete uniquely. The shortest squared norm
+of $Y$ is four and the number at that norm is
+$32+16\cdot140+2^{11}=4320$, from axes, signed four-sets and half words.
+These all have nonzero singular label. In one class any two which are
+not opposite or equal are orthogonal, since both sum and difference
+belong to $L$. Thus each of the $135$ classes is full.
+
+Every nonsingular $b$ admits the indicated decomposition. Choose a
+singular basis vector $u$ pairing to one with $b$ and set $v=b+u$.
+Across the two frames every product is $\pm1$, since it is odd and
+both sum and difference have squared norm at least six. A vector $z$
+of squared norm six in $b$ has odd dot products with the first frame.
+On sixteen axes the sum of their squares is $24$, so exactly one
+absolute value is three. The corresponding signed $a$ with $a\cdot z=3$
+gives $c=z-a\in U_v$, proving the description.
+
+Write $a_i,c_j$ for representatives of the lines and $m_{ij}=a_i\cdot c_j$.
+Up to an overall sign, $Z=a_i-m_{ij}c_j$ for uniform independent $i,j$.
+Put $A_i=n\cdot a_i$, $B_j=n\cdot c_j$. Then
+$\sum A_i^2=\sum B_j^2=4$, $\sum_jm_{ij}B_j=4A_i$ and conversely.
+On summing $(A_i-m_{ij}B_j)^4$, the pure fourth powers cancel against
+the cubic terms, leaving $6\cdot4\cdot4=96$. The sum of the squares
+is also $96$.
+\end{proof}
+
+\begin{lemma}\label{triangle}
+For $s\in U_b$ and any $j\ne0,b$ there exists $r\in U_j$ with
+$s-r\in U_{b+j}$. In particular the prices $\tau$ obey the triangle
+inequality at any fixed normal.
+\end{lemma}
+\begin{proof}
+Interchange $j$ and $b+j$ if necessary to put the smaller squared
+length $d$ first and the other $e$ second. The target product
+$m=(|s|^2+d-e)/2$ is one, two or three. For $r\in U_j$, the products
+$s\cdot r$ have absolute values at most $m$ and congruent to it modulo
+two by the norm and class of $s\pm r$. Their mean square is
+$|s|^2d/16$ by Lemma~\ref{geometry}. It is positive and exceeds one
+whenever $m=3$, so the maximum is $m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{wall}]
+Use $p_b=s$ maximizing $n\cdot s$ and, for the third phase if present,
+$p_j=r$ from Lemma~\ref{triangle}. Each summand in \eqref{width} is
+nonnegative, since its candidates conflict pairwise. To attain the
+bound take the $L$ sites of height at most zero and their shifted
+complement in $L+s$. All cross heights exceed $\tau_b(n)$.
+
+In the singular case the sixteen squared projections of representatives
+sum to four, giving the minimum $1/2$ with equality exactly for equal
+magnitudes. In the nonsingular case the two moments of
+Lemma~\ref{geometry} give $\tau_b(n)\ge1$, with equality precisely
+when all projections are $0,\pm1$.
+
+The widest layers have unit normals $n$ of minimum length one in $L^*$.
+Thus $2n$ lies in some singular frame of label $u$. Its own price is
+two. Other singular frames have price $1/2$ for polar product one with
+$u$, and one for polar product zero by integrality of the projections
+and the sum of their squares. For nonsingular labels with polar product
+zero the projections are integers, so equality of the two moments
+forces the price one. With polar product one the projections are
+half-odd integers. The moments force price $3/2$ since squared
+projections average $3/8$ and have possible values $1/4,9/4$
+(the vector length is $\sqrt6$). To count labels use hyperbolic
+coordinates with $u$ the first basis vector. Polar product one fixes one
+bit and gives 64 labels of each type. This proves the table.
+\end{proof}
+
+\section{Zero-cost mixtures and quantitative stability}
+For a singular label $u$ let $K_u\subset L$ be generated by differences
+in $U_u$. In its frame coordinates $K_u=2D_{16}$, hence $[L:K_u]=32$.
+
+\begin{lemma}\label{coordinates}
+Given $u,v$ as in Theorem~\ref{plane} and $a\in U_u$, $c\in U_v$
+with $a\cdot c=-1$, we can use coordinates in which $L$ has exactly
+the model of Section 1 and
+\begin{equation}\label{UV}
+ U_u=\{\pm2e_i\},\qquad U_v=\{\pm\chi_j/2\},\qquad
+ a=2e_0,\qquad c=-\one/2,\qquad
+ \chi_j(i)=(-1)^{i\cdot j}.
+\end{equation}
+For a nonsingular label $b$ the differences in $U_b$ generate $L$.
+\end{lemma}
+\begin{proof}
+Use coordinates of the first frame and choose signs to make
+$c=-\one/2$. Then $a$ is a positive axis. The 32 differences $z-c$
+for $z\in U_v$ are binary and distinct, of weights zero, eight or sixteen.
+They represent 32 distinct classes modulo $2D_{16}$, exhausting
+$L/K_u$. Thus $L=K_u+K_v$ in these coordinates, is integral, and has
+coordinate sums divisible by four. Its binary parities are a linear
+code of dimension five containing the ones vector. Extend that vector
+to a basis. For every nonzero linear combination of the four additional
+rows the weight is eight. Character orthogonality implies that the
+sixteen columns of those four rows run through all binary four-tuples
+once. This gives \eqref{UV}, with an index translation putting the
+axis of $a$ at zero.
+
+For $b=u+v$, two nonopposite distinct first-frame vectors have a
+common $z\in U_v$ pairing to $-1$ with both. This follows by the
+orthogonality of the sign rows, also directly from \eqref{UV}.
+Their difference is therefore a difference in $U_b$. Such differences
+generate $K_u$, and similarly the differences in $U_b$ generate
+a group containing $K_v$.
+\end{proof}
+
+\begin{prop}\label{stability}
+In the union of two phases $0,b$, the periodic packings of Barnes--Wall
+density are precisely the choices of one side on each connected component
+of the cross-conflict graph. There are $32$ components for a singular
+difference and one for a nonsingular difference.
+In any periodic packing there of relative density $1-\epsilon$, the
+fraction of roots $\gamma\in L$ where the closed radius-$R$ patch
+does not agree with any such optimum is at most
+\[
+             C(1+R)^{16}\epsilon.
+\]
+There is a finite-range linear counting certificate for each $R$, and
+the power of $R$ cannot be reduced.
+\end{prop}
+\begin{proof}
+The graph has edges $\{\gamma,\gamma+s\}$, $\gamma\in L$, $s\in U_b$.
+An even walk realizes precisely sums of differences of steps, so the
+component claim follows from Lemma~\ref{coordinates}. On each edge put
+\[
+             E(\gamma,s)=1-\oc(\gamma)-\oc(\gamma+s)\ \ge\ 0 .
+\]
+For each fixed $s$ the average of $E$ over $L$ is $\epsilon$.
+One can always average using a common period lattice inside $L$, since
+the differences of sites belong to $Y$. Equality forces exactly one
+occupied endpoint on every edge, giving the classification.
+
+For each component choose an origin and paths for a basis of its group
+of even steps. Every site in that component within $R$ of zero can be
+joined to the origin by such paths and at most one extra edge, within
+distance $C_1(1+R)$ of zero. Indeed the basis coefficients are
+$O(1+R)$ and all the chosen paths are fixed. Take the union of those
+paths over all components. There are $O((1+R)^{16})$ distinct edges
+by separation. A bad patch at $\gamma$ forces at least one empty edge
+in this union translated by $\gamma$. Its indicator is bounded by the
+sum of $E$ on the translated edges. This is the asserted certificate,
+since each term is a translate of a matching deficiency.
+For sharpness of the exponent remove one site of $L$ per period of
+$mL$. The empty edges at the missing site are detected by every root
+that sees a complete such edge. For $R$ large and $m\ge10R$ these
+roots have fraction at least $c R^{16}/m^{16}$ by lattice counting.
+\end{proof}
+
+For a finite observation region one can sum the same certificate and
+keep the edge terms in the enlarged region. In particular this argument
+allows both sparse defects and genuine mixtures with no loss anywhere.
+
+\section{A transport using four directions}
+Take distinct axes in each of two frames, with signed vectors
+$a,a'\in U_u$ and $c,c'\in U_v$ such that
+\begin{equation}\label{cross}
+       \begin{pmatrix}a\cdot c&a\cdot c'\\ a'\cdot c&a'\cdot c'\end{pmatrix}
+        =\begin{pmatrix}-1&-1\\-1&1\end{pmatrix}.
+\end{equation}
+One can prescribe arbitrary $a,a'$ on different lines and find $c,c'$.
+One can also prescribe $a,c$ with product $-1$ and then any $a'$
+on another line with $a'\cdot c=-1$. Both assertions follow from
+\eqref{UV}. For four bits $\varepsilon$ let $w_i$ be the sum of the
+selected vectors in the displayed order $a,a',c,c'$, with
+$i=8\varepsilon_1+4\varepsilon_2+2\varepsilon_3+\varepsilon_4$.
+At base $z$ put $X_i=\oc(z+w_i)$ and $X_{ij}=X_iX_j$,
+separating the indices by a comma where needed.
+
+\begin{lemma}\label{local}
+The following functions are at most one at every base.
+\begin{align*}
+ T&=X_0+X_4+X_6+X_{14}-X_{0,14}+X_{1,15},\\
+ V&=X_1+X_9+X_{11}+X_{15}-X_{1,15}+X_{0,14},\\
+ F&=X_1+X_4+X_6+X_{15}
+       -X_{1,6}-X_{1,15}-X_{4,15}+X_{0,11}+X_{0,14}+X_{9,14}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+In each line, among the four single indices the compatible pairs are
+exactly the subtracted pairs. These form a triangle-free graph.
+Thus if any single term is one, the result up to the subtractions is
+one. Each positive pair excludes all four single terms, and in the last
+line the three positive pairs are mutually exclusive. All checks use just
+\eqref{cross}. For example the squared length of a difference with
+coefficients $(i,j,k,l)$ is
+\[
+  4(i^2+j^2+k^2+l^2)+2(-ik-il-jk+jl).
+\]
+\end{proof}
+
+Use labels $0,1,2,3$ for $0,u,v,u+v$ respectively and
+representatives $p_0=0,p_1=a,p_2=c,p_3=a+c$. Write $T_j$ for $T$
+at base $\gamma+p_j$, and similarly for $V,F$.
+We use the following two sums, normalized by the number of terms.
+\begin{equation}\label{recipes}
+        \frac{T_1+T_3}{2},
+        \qquad
+        \frac{F_0+F_1+T_1+V_2}{4}.
+\end{equation}
+In each expression each phase has total single weight one.
+Every pair term cancels with a translate by an element of $L$, and
+all such pairs use distinct phases. Here are details for checking this.
+For the first sum the positive pair of one base is the negative pair
+of the other after translation. For the second, the table groups the pairs in
+$F$ by displacement.
+\[
+\begin{array}{ccc}
+ \text{positive}&\text{negative}&\text{shift from negative to positive}\\
+ (0,11)&(4,15)&-a'\\
+ (9,14)&(1,6)&a\\
+ (0,14)&(1,15)&-c'
+\end{array}
+\]
+The first two rows cancel between $F_0,F_1$.
+In the last row $T_1$ cancels the pair terms in $F_1$ at these
+indices, and the remaining two pairs cancel against those of $V_2$
+after translation. Summing over $\gamma\in L$ in a ball therefore
+bounds the packing count by the $L$ count plus a boundary error of
+order $O(R^{15})$. This proves the density assertion in
+Theorem~\ref{plane}.
+
+\paragraph{The boundary terms.}
+In either normalized sum let $m_i$ denote the weighted mean position
+relative to $\gamma$ of the single terms belonging to phase $i$.
+The four means, given as coefficients in $a,a',c,c'$, are
+\[
+\begin{array}{c|rrrr}
+ \toprule
+   &0&1&2&3\\
+ \midrule
+ 2m_i\text{ in the first sum}&(2,2,2,0)&(3,1,2,0)&(2,2,2,0)&(3,1,2,0)\\
+ 4m_i\text{ in the second sum}&(3,3,2,2)&(4,2,2,2)&(3,3,4,2)&(4,2,4,2)\\
+ \bottomrule
+\end{array}
+\]
+At either end of a wall the normalized sum is one. Thus it can replace
+the count inside \eqref{width}. Since no mixed pair occurs at either
+end, the pair shifts contribute zero by \eqref{flux}. The single shifts
+give, for either choice of $m_i$,
+\begin{equation}\label{meanbound}
+    \lost(n)\ \ge\ n\cdot(m_b-m_0).
+\end{equation}
+Indeed, writing $S(\gamma)$ for the normalized sum, the normalized sum
+of $1-S(\gamma)$ has lower limit $\lost(n)-n\cdot(m_b-m_0)$.
+
+\begin{proof}[Proof of the interface bounds in Theorem~\ref{plane}]
+For a singular top label, say $1$, the first sum gives
+$n\cdot(a-a')/2$. Choose $a$ maximizing projection and $a'$ minimizing
+on the other lines. This gives at least half the price, or the full
+price for a tied maximum. For top label $3$, the second sum gives
+$n\cdot(a-a'+2c)/4$. Choose $a+c$ maximizing projection.
+Average over the fifteen choices of $a'$ with $a'\cdot c=-1$ on the
+other axes. Their mean is $(-4c-a)/15$ by the frame identity.
+Also average with the argument interchanging the frames to get
+$n\cdot5(a+c)/12$, as claimed.
+\end{proof}
+
+\section{Saving width by using four phases}\label{example}
+Take $s=a+c$ and use \eqref{UV}, so $a=2e_0$, $c=-\one/2$. Group
+the candidates into columns
+\[
+  \gamma,\quad \gamma+a,\quad \gamma+c,\quad \gamma+s
+                  \qquad(\gamma\in L).
+\]
+Write $k=s\cdot\gamma/2=\gamma_0-\sum_i\gamma_i/4$ and $l=\gamma_0$.
+Rows of constant $k$ have spacing $h=2/\sqrt6$ in direction $s/\sqrt6$.
+The values $(k,l)$ fill $\Z^2$. For instance an affine half-set avoiding
+zero with two negative signs gives $(-1,0)$ and one containing zero with
+two negative signs away from zero gives $(0,1)$.
+A \emph{free row} permits arbitrary occupation in its columns.
+With $r$ free rows $0\le k<r$, prescribe just the first candidate below
+them and just the last above. Use the letters $A,C,D$ respectively for
+the first only, last only and the two middle candidates together.
+
+\begin{proof}[Proof of Theorem~\ref{cheaper}]
+In a column there is at most one occupied site unless its state is $D$,
+since the only compatible pair in it has difference $d=a-c$ of squared
+length ten. The two-phase price is $\sqrt6=3h$.
+Each free row filled singly leaves this width unchanged by
+\eqref{width}. Each double contributes a saving of one, in units of $h$
+and averaged over columns of that row. Here the number of columns per
+unit tangential area in a given row is $h/4096$.
+
+For a single free row use the five vectors
+\[
+ z_{ij}=2e_i+\chi_j/2,\qquad
+ (i,j)=(1,1),(2,2),(7,7),(11,15),(15,11).
+\]
+Indices are read in binary. Each vector lies in $U_{3}$ by
+\eqref{UV}, has product zero with $s$, and their sum is $d$ by direct
+addition. Take the five steps in $L$ consisting of $d-z$ for the
+first three and $-d-z$ for the last two. They are tangential, sum to zero
+and have $l$ coordinates $2,2,2,-3,-3$. They form a pentagon of distinct
+columns. Consecutive columns cannot both be double since an appropriate
+middle pair across them differs by $\pm z$. Summing this five-cycle
+bound over tangential translations gives at most $2/5$ double columns
+in the limit, including for nonperiodic choices.
+Hence the width is at least $(3-2/5)h$.
+
+Here are two constructions, with columns in order $l=0,1,2,3,4\bmod5$
+and rows listed in order of increasing $k$.
+\[
+\begin{array}{c|c}
+ \text{one row}&D\,D\,A\,A\,A\\
+ \midrule
+ \text{four rows}&D\,A\,A\,A\,A\\
+ &D\,A\,C\,A\,C\\
+ &D\,A\,C\,A\,C\\
+ &D\,C\,C\,C\,C
+\end{array}
+\]
+These save $2/5$ and $4/5$ respectively since the five residues
+are equally frequent in each row. For verification, the following lists
+give the forbidden column differences $(k',l')-(k,l)$ from the site
+of the first label to the site of the second, before reduction modulo
+five.
+\begin{align*}
+ 01,\ 23:\quad &(-3,-4),(-2,-2),(-1,-2),(0,0),\\
+ 02,\ 13:\quad &(-3,1),(-2,0),(-1,1),(0,0),\\
+ 03:\quad &(-6,-3),\ (-4,-3\ldots-1),\ (-3,-2\ldots-1),\\
+           &(-2,-2\ldots0),\ (0,0),\\
+ 12:\quad &(-3,1),\ (-1,1\ldots3),\ (0,2\ldots3),\
+             (1,2\ldots4),\ (3,4).
+\end{align*}
+To obtain each list $ij$ take the two coordinates of $p_i-p_j+w$
+for $w\in U_{i\oplus j}$ using Lemma~\ref{geometry}.
+Dots indicate inclusive integer ranges. The lists verify both patterns
+including the interfaces with the prescribed rows. For example in the
+four-row pattern all doubles have the same residue and no displacement
+in list $12$ has second coordinate zero modulo five. The only possible
+inversion $03$ would need height difference at least two, while
+the two central rows containing both $A$ and $C$ are adjacent.
+\end{proof}
+
+\section{How to search for such transports}
+Here is a finite linear program for discovering inequalities such as
+Lemma~\ref{local}, without first choosing a formula for the pair
+charges. Let $W_i$ be a list of finite sets of candidates at offsets
+from a common base in $L$, and $\mathcal I_i$ the independent patterns
+in $W_i$, including the empty one. Use variables $t_{i,J}$ indexed by
+small subsets $J\subset W_i$ including singletons and the empty set.
+For each $B\in\mathcal I_i$ impose
+\[
+             \sum_{J\subset B} t_{i,J}\le0 .
+\]
+Group nonempty $J$ by translation modulo $L$. Require total coefficient
+one on each singleton class and zero for every larger class. Require
+the empty coefficients to sum to $-1$. These equations cancel all
+terms except the constant and the single occupancies after summation.
+The resulting comparison is sharp on each pure phase. In an interface test, mixed terms shifted along $L$ have no flux at the two ends.
+Pure terms contribute according to \eqref{flux}. Thus the guaranteed
+width from this proof is a linear objective in the coefficients. To
+simplify a solution fix its value, minimize the sum of absolute
+coefficients and increase the weight on the zero entries in a second pass.
+
+Here we used four translates of the sixteen positions in
+Section 4 and terms through pairs. The resulting two small formulas
+can be verified without a solver. A single column with its four
+candidates cannot suffice by the compatible middle pair.
+This example explains why it can help to compare joint patterns on
+overlapping sets instead of asking for a bound on each column in
+isolation. For more phases both the placement of these finite sets
+and the enumeration of their independent patterns remain obstacles.
+\end{document}

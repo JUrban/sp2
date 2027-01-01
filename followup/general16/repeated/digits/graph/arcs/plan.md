@@ -28,3 +28,17 @@ Indeed minimize first with $q=n$, then use log concavity in $p$ so we can take $
 ## Finite characters
 
 An order $k$ loses $1/k$ on each arc width. Some projections can consist only of one or two antipodal points. Drop the classes at small $m_a$ before using the inequality above. In particular if $m_a>2/k$ and $n_b>0$, any arcs for the second must be strictly shorter than a semicircle and be unique. For a single second phase, choose an arc of the first which may have both endpoints and length exactly one half. Its midpoint relative to other second sites must be checked. For $p_a$ near one half the lower bound on $r$ may have to use the exact finite count. Look for an error depending on $m_a k$, or a loss of at most a fixed number of projections per class. Then absorb characters of order below a fixed $k$ into a larger lattice. This proof aims also to explain why it is the low orders and endpoint coincidences that matter on the road to sharpness.
+## 02:57 finite correction
+
+Discard at most $2/k$ per X-class before using its arc. In fact take all but the first and last of its distinct projections. If $m>2/k$ the minimal arc containing them all was unique, of width $p\le1/2$, and the minimal arc on the other side has width $q<1/2$. All cross phases of the arcs are in the target semicircle. Smooth each projection uniformly on an interval of width $1/k$. The retained X projections now occupy at least $m-2/k$ inside the concentric arc of width $p-1/k$. On the Y side use all projections, in the arc of width $q+1/k$. Smoothing decreases the mean cosine on the first side, and discarded cosines were nonnegative. Thus the product in the weighted table yields
+$$
+   \sqrt m\,r_{a,\chi}\sqrt n\,\sin\pi(p+q)
+      \ge c (m-2/k)^{3/2}m^{-1/2}n \ge c(m-3/k)n.
+$$
+This gives the simultaneous estimate for all order at least $k$ with $(F-3C/k)_+$ in place of F. It only uses finite harmonic analysis. For infinite order use absolutely continuous subprobabilities dominated by Haar measure. For the arithmetic application all orders are finite by onegrid.
+
+## Target on denominators
+
+Start at the part of mass at least 12 with common Gram denominator $b=2L_{17000}$ from four. Saturate its difference lattice $M_0$ to $M=2K^*=M_0+2M_0^*$ where $K=M_0\cap2M_0^*$. Then $D=[M_0^*:M_0^*\cap M_0]$ is below 600 by the two phase estimates, so $D$ already divides b and $b G_M$ is integral. Pass first to $M/L_{128}$ to lower the outside mass to about 0.6. Next absorb orders through 1024, lowering to below 0.098. These are arbitrary refinements, not recomputations with a new packing. The period K scales in the reverse direction.
+
+For the resulting mass greater than 15.9, the quarter completion theorem gives some class of relative upper density greater than 0.25039 unless all squared distances are integral or we already lie in one eighth of an even unimodular lattice. Thus the outside characters of even order at least 8192 are pairwise positively correlated as semicircle signs and must have the same cyclic two-primary subgroup. Three distinct up to sign then have vanishing triple product. If all pair correlations are at most 1/3 plus a small error this is impossible, by the strict margin in 0.25039. Test the sharp two-arc comparison for finite cyclic groups. Absorb the remaining small binary exponents by a single lattice dilation. At mass above 15.982 the onegrid argument bounds every large remaining order, with some freedom in the numerical cutoff. Also look for a proof controlling odd orders along the same lines.

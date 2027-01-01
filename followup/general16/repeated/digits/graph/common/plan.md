@@ -11,3 +11,14 @@ If $A\subseteq X$ has all squared distances even, translate an element to zero a
 For $z\in X$ put $Z=X\cap N_{\rm even}(z)$. The direction $u-z$ produces $g=k/\gcd(2,k)$ disjoint copies of $Z$ after translations by even multiples that preserve all phases. Thus inside $Z$ the non-even graph norm is at most $4/g$ (less in the dyadic case), and the sine norm is at most $1/g$. After another edge of order $j\ge3$, the common even neighbors in $Z$ have mass at most
 $$ 256/(kj)+2/(g g_j),\qquad g_j=j/\gcd(j,2). $$
 So after deleting a small high-degree set in $Z$ the rest already has integral squared distances. From that part one can keep all but $4.75/g$ in an even part. To control the cost of the first $z$, use its minimum degree $\delta$ in $X$. Since the internal degree in $Z$ averages at most $4/g$, the other neighbors in $X$ of points of $Z$ must mostly be in a set of mass $\delta$. Apply the norm bound to this rectangle. A possible improvement is to work directly on $X$ using its extra dual vector $u-v$, of nonintegral norm.
+## January 1, 05:18 · Exact at 16
+
+The caveat at 31 is genuine. The uniform bound for $k\ge16$ is $256/31$. Within $16\mid k$ there is a stronger **sharp bound $16/\sqrt5$**. With $k=32$ there is even a bound of four.
+
+Suppose $k=16$ and $h>16/\sqrt5$. Write $L$ for the lattice from $A$. The order of $u$ modulo $L$ is $16s$ with $s=1,2$. Adjoin $s u$ to obtain $K$ with determinant below five, either one or four. Then $c=(16/s)v$ lies in $K^*$ with $16\mid Q(c)$, and
+$$ L=\{x\in K:c\cdot x=0\bmod16\}.$$
+There is an even unimodular $U$ containing $K$ and $c$. On either even unimodular lattice of rank sixteen the kernel of any such $c$ contains a root triangle. For determinant one this cuts occupation to a third, for determinant four some root survives the index-two restriction to $K$, cutting occupation to a half. In both cases the desired high mass is impossible.
+
+For $D_{16}^+$, group the coordinates up to sign modulo 16. At most two in each class or there is a triangle. This is inconsistent with the squared norm modulo 32. In $E_8$ the affine simple products of $c$ cut out a nonnegative composition of 16 with marks $(6,3,4,2,5,4,3,2,1)$. Adjacent zeros give the triangle. Only six lists remain. Half-squared norms modulo 16 lie in $\{4,5,6,13,14\}$, which cannot sum to zero. At 30 and 32 the same argument forces at least a single root at the needed congruence, using only compositions with all entries positive.
+
+For attainment take the index-three extension of $A_{14}\oplus A_2$ by the discriminant word $(5,1)$. Restrict by the vector $a=(-7,\ldots,7;-2,0,2)$ modulo 16. It is root-free. Use $v=a/16+z$ for $z$ an $A_{14}$ root of product seven with $a$. Then $Q(v)=2$. A root $u$ of product minus one with $a$ perpendicular to $z$ gives $|u-v|^2=6+1/8$. Remove finitely many conflicts before inserting this pair. No other non-even distances occur.

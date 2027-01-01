@@ -1,0 +1,5 @@
+# Choosing contact orientations
+
+The new classification of the midpoint test suggests a direct coverage search. A midpoint placement uses a maximal singular four-space W of the realizable family and one of sixteen translates of W. Two labels x,y conflict if d=x+y belongs to W and q(x)+q(y) disagrees with the polar product of the chosen translate with d. Thus a pair can block only 120 of 2160 choices, and odd pairs cannot block at all. The exploratory greedy run found a 14-label obstruction of rank six.
+
+Test all subsets of 12 or 13 labels. Generate bases of eight labels modulo affine orthogonal isometry by adding one label at a time, retaining representatives via the Gram graph plus binary dependencies. Use both orientation families to avoid a parity distinction. Any set contains a subset of eight minimizing the number of odd edges. For any further vertex every swap replacing a base vertex must give at least as many odd edges as before. This restricts the allowed extra vertices. Run a bitset search on subsets of those vertices. At the final vertex one can certify all choices at once by intersecting sets of conflicts for successive still available placements.

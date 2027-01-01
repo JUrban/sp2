@@ -1,6 +1,7 @@
 """Numerical four-point tests with pairs as matrix indices."""
 
 import numpy as np
+import os
 from blocks import tri_num, actions
 from supports import ix, off, smat
 from search import eye
@@ -71,6 +72,14 @@ def moment(a, frame, p, q, kernel):
     G = smat(rows.ravel(), col.repeat(b * b), v.ravel(), (tri_num(s), a.nvar))
     G.eliminate_zeros()
     scale = m / (max(N * N * 0.45 ** (p + q), 1.0)) ** 0.45
+    if bound := os.getenv("TOTAL"):
+        from total import compress
+
+        block = compress(r.t, p, q, int(bound), G)
+        if block is not None:
+            v, W = block
+            a.block(("poly", p, q), v, W, 0.0, eye(v), scale, weight=1 / m)
+            return
     a.block(("global", p, q), s, G, 0.0, eye(s), scale, weight=1 / m)
 
 

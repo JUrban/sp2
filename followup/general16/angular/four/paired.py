@@ -8,7 +8,7 @@ from collections import Counter
 import sys
 from math import lcm
 from integral import read, schur
-from descent import exact
+from descent import exact, indices
 
 
 def moment_data(path):
@@ -67,7 +67,30 @@ def negative(A):
     raise AssertionError("all leading principal minors are positive")
 
 
-def check(path, D, reject=False):
+def total_block(A, B, t, p, q, total):
+    """Compress an integer matrix to endpoint polynomials of degree at most total.
+    The orientation degree p+q is imposed separately.
+    """
+    d = p + q
+    w = (total - d) // 2 + 1
+    assert w > 0
+    if w >= len(t):
+        return A
+    J = indices(p, q)
+    r = len(J)
+    maps = []
+    for k, i in enumerate(J):
+        e = (q + i) // 2
+        # The frame coefficient is proportional to (B+t)^((p-i)/2)
+        # times (B-t)^((q+i)/2). Undo the congruence in check().
+        denom = [(B + u) ** e * (B - u) ** (d // 2 - e) for u in t]
+        clear = lcm(*denom)
+        for j in range(w):
+            maps.append([(l * r + k, (clear // denom[l]) * u**j) for l, u in enumerate(t)])
+    return [[sum(a * b * A[i][j] for i, a in U for j, b in V) for V in maps] for U in maps]
+
+
+def check(path, D, reject=False, total=None):
     N, B, t, C = moment_data(path)
     m = len(t)
     print("order", N, "types", m, "max degree", D, flush=True)
@@ -112,6 +135,8 @@ def check(path, D, reject=False):
                     if i // r == j // r:
                         assert entries[i][j] == entries[j][i]
                     entries[i][j] = entries[j][i]
+            if total is not None:
+                entries = total_block(entries, B, t, p, q, total)
             if reject and d == D:
                 print(
                     "Verified through",
@@ -132,7 +157,7 @@ def check(path, D, reject=False):
                 raise
             nb += 1
         print("degree", d, "blocks", nb, "powers to date", len(moments), flush=True)
-    print("PASS", N, "through", D, flush=True)
+    print("PASS", N, "through", D, *(("total", total) if total is not None else ()), flush=True)
 
 
 if __name__ == "__main__":

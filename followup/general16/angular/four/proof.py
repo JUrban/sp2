@@ -8,6 +8,8 @@ if not __debug__:
     raise RuntimeError("Enable assertions")
 examples = [
     ("mark6100.json", 6100, 2, 0),
+    ("ten6100.json", 6100, 1, 10),
+    ("twelve5100.json", 5100, 1, 12),
     ("s6100.json", 6100, 1, 8),
     ("pass5900.json", 5900, 1, 10),
     ("w5700.json", 5700, 2, 8),

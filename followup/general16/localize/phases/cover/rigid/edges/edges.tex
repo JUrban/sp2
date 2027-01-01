@@ -1,0 +1,654 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Eight phases from pairs at five},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}PAIRS AT FIVE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\Ff}{\mathbb F_2}
+\newcommand{\Ball}{\mathbb B}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+Eight phases from pairs at five\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+Local stability on the reciprocal Barnes--Wall grid\par}
+\medskip
+
+Let $B$ be the Barnes--Wall lattice in dimension sixteen with
+minimum length two and covolume sixteen. Let $G=B^*$.
+A packing is a set of centers separated by at least two. The
+$256$ translates of $B$ in $G$ are the \emph{phases}. A
+\emph{reference} is a packing in $G$ with all squared distances
+even, center density $1/16$, and all periods in $2B$.
+
+\begin{theorem}\label{main}
+On any eight phases there is a finite list of symmetric local
+counts, each proving the sharp density bound, whose simultaneous
+saturation everywhere forces a reference. In particular a
+periodic packing on these phases with center density $1/16$ is
+a reference.
+\end{theorem}
+
+Each count, called a test in \cite{glue}, sends a symmetric
+finitely supported probability from each site to a common
+translate of $B$ in $\frac12 B$, by a rule depending only on
+the phase of the site. At most one unit is received at each
+position. Counting over common periods proves the last assertion
+once we know the first, which is called stability. The density
+bound itself holds on any eleven fixed phases \cite{eleven}.
+
+\begin{cor}\label{nine}
+There are finite constants $R,C$ such that if a packing $X$
+in $G$ uses at most nine phases in each ball of radius $R$,
+then for every ball $A$ of radius $r\ge1$,
+\[
+                16\#(X\cap A)\le\vol(A)+C r^{15}.
+\]
+In particular the upper packing density is at most
+$\pi^8/(16\cdot8!)$. One full phase attains this.
+\end{cor}
+
+\begin{proof}
+Two distinct nine-element lists of phases intersect in a
+stable set by Theorem~\ref{main}. Apply the gluing theorem
+\cite[Theorem 6]{glue} to all such lists, using \cite{eleven}.
+One can also include the even sets and the ten-element lists
+from \cite{nine}, since their intersections with a nine-set
+are stable. The mismatch estimate of \cite{glue} applies at
+eight, as does the moving-grid theorem \cite{moving}, by the
+argument of \cite[Corollary 3]{joint}.
+\end{proof}
+
+\paragraph{Proof strategy.}
+Earlier counts prove stability for $17\,330$ of $17\,414$
+classes of eight phases. In the remaining classes we combine
+many overlapping tests to exclude an occupied pair at squared
+distance five. The two short shells at each grid site can
+then be used to obtain periods. A rank calculation finishes
+the proof. The result requires a grid hypothesis.
+\newpage
+\section{Testing a marked pair}
+
+Use the coordinates of \cite{eleven}. Index the positions by
+$V=\Ff^4$, writing $e_i$ for unit vectors and coding indices
+as the integers zero to fifteen. With $A$ the zero-one lifts
+of binary affine functions,
+\[
+ G=D_{16}+\tfrac12 A,\qquad
+ D=G/B=V^*\oplus V,\qquad q(f,b)=f(b).
+\]
+Here $D_{16}$ consists of integers of even sum. The label of
+$u+c/2$ with $u\in D_{16}$ and $c\in A$ is $(f,b)$ where
+$f$ is the linear part of $c$ and $b=\sum_i u_i i$ in $V$.
+Encode a label as $16 f+b$ using the dot product on bits.
+Addition of labels is exclusive or. On $G$ the squared norms
+are integers, of parity $q$. Write $\beta$ for the polar form,
+so $\beta(\bar x,\bar y)=2x\cdot y\bmod 2$ for labels
+$\bar x,\bar y$. Call two labels even or odd to one another
+according to $q$ of their sum.
+
+A root is a grid vector of squared norm two. The roots in
+any nonzero singular label $s$ form a frame $A_s$ of
+sixteen orthogonal opposite pairs. Each nonsingular label
+$c$ has a shell $V_c$ of $512$ vectors of squared norm three.
+These are all the nonzero grid vectors shorter than two.
+Use $T\subset D$ for the allowed labels, including unused ones.
+
+\paragraph{Midpoint tests.}
+For a contact $a\in B$ of length two and $g\in G$ put
+$o=g+a/2$, $z=\bar g$, and
+\[
+  W_a=\{0\}\cup\{\bar v:v\text{ a root},\ v\cdot a=2\}.
+\]
+Take the count on $o+B$, of weight eight for each inner
+site at squared distance one and one for each outer site at
+squared distance two. Each site sends sixteen. We call this
+choice admissible if
+\begin{equation}\label{good}
+       i,j\in T,\quad i+j\in W_a\quad\Longrightarrow\quad
+                           q(i+z)=q(j+z).
+\end{equation}
+Then at most sixteen units are received, by
+\cite[Section 2]{eleven}. We divide by sixteen for a test.
+
+Here are the facts about the count that we use. By an isometry
+of the grid and translation take $a=2e_0$, $g=0$, so that
+$W_a=0\oplus V$ is the set of inner labels. The offsets of
+inner sites are $\pm e_i$. For label $(f,b)$ with $f\ne0$ the
+outer offsets are half signs on $\{i:f(i)=f(b)\}$, with an
+odd number of negatives summing in index to $b$. These form
+eight orthogonal opposite pairs, since on this support the
+difference of two negative sets has even size and index sum
+zero, hence size four unless empty or full. Condition
+\eqref{good} excludes complementary supports.
+\newpage
+Two inner sites must be opposite and preclude all outer ones.
+With one inner offset $u$, outer offsets $v$ have
+$u\cdot v=-1/2$. For $k$ of them,
+\[
+             k^2/4\le \Big|\sum v\Big|^2\le 2k
+\]
+by separation. A full count needs eight, all mutually
+orthogonal, of sum $-4u$. Thus with any inner site all
+pairs in a full count are contacts.
+
+\paragraph{The cases.}
+Use the $84$ lists in \code{../joint/open8} from the orbit
+verification in \cite{joint}, numbered from zero. For each
+also use its image under the exchange of the first pair of
+bits of $f,b$. This covers the remaining sets up to grid
+isometry and translation by \cite{joint,unit}. Use all
+admissible midpoint tests on each such list.
+
+\begin{lemma}\label{five}
+In these cases any occupied pair at squared distance five
+forces a nonfull admissible midpoint count within distance
+four of either specified endpoint.
+\end{lemma}
+
+\begin{proof}
+By \cite[Section 5]{halves}, every vector of squared norm
+five is a difference of two roots. Translate the common grid
+site to zero. The roots $x,y$ have product $-1/2$. Their
+labels $r,s$ are singular with $q(r+s)=1$. The ordered pair
+can be taken to labels $1,16$, using the grid actions of
+\cite{unit}. The script \code{cases.py} checks this by
+breadth-first traversal using the involutions in
+\code{../joint/eight.py}. It finds $8640$ pairs, $72$ for
+each nonsingular difference, the full counts by direct
+enumeration.
+
+In these labels we can arrange the actual vectors to be
+\[
+          x=e_0+e_1,\qquad y=-\tfrac12\sum_{i\ {\rm even}} e_i.
+\]
+Indeed $x$ uses two indices differing by one. The support of
+$y$ contains exactly one of them. Translate that index to zero.
+The negative mask on the even hyperplane has even size and
+index sum zero, hence is the restriction of an affine word.
+The two spaces in eight bits coincide by inclusion and
+dimension four. Change signs by an affine word making $y$
+negative throughout, choosing the extension to fix the sign
+at index one as desired. The sign of $x$ at zero is forced.
+These operations preserve all labels.
+
+For each unordered odd pair of labels in the original list,
+choose one ordering and run over every ordered pair $r,s$ as
+above with that difference. Translate the label set and use
+the recorded grid rotation. Coincident normalized lists in
+the same input can be identified. We obtain $118\,242$ tasks.
+\newpage
+\paragraph{Both sites outer.}
+Take each $a\in B$ of squared norm four with
+$a\cdot x=a\cdot y=1$. There are $105$. Use the windows at
+$a/2$ and $x+y-a/2$ when admissible, with $z=0$ and $17$
+respectively. Both marked sites are outer. By the inner-site
+argument, a full window requires fourteen further outer sites.
+
+Before reflection in $(x+y)/2$, enumerate candidates $p\in G$
+by
+\begin{equation}\label{list}
+     n=|p|^2\in\{2,3,4\},\qquad p\cdot a=n-1,\qquad
+        2p\cdot x,\ 2p\cdot y\le n-2.
+\end{equation}
+The norm list follows by taking $a=2e_0$ and adding the
+outer offset to $e_0$. The equation gives the shell and the
+inequalities give separation. There are $1757$ candidates per
+$a$ before the label restriction. Keep labels in $T+z$, and
+reflect the candidates when using the second window. The
+following procedure is implemented by \code{join.cpp} using
+doubled grid coordinates. It takes integer vectors with an
+affine parity pattern, sum divisible by four and squared norm
+at most sixteen to generate the grid points used in
+\eqref{list}.
+\begin{enumerate}
+\item Join candidates of distance at least two in each
+window. List cliques of size fourteen. For a required
+$k$-clique, remove $k-1$ greedy independent sets temporarily.
+Any solution uses a vertex in the remainder. Branch on the
+first such vertex of the solution, recursing on its neighbors
+in the original candidate set with earlier branches removed.
+\item An empty list excludes the pair. Otherwise ask for
+one clique in each of several windows. All cross distances
+between selected cliques must be zero or at least two. Allow
+coincident points across windows. Branch on the smallest
+remaining list, trying all its choices and filtering the
+other lists by this requirement.
+\item Any subcollection suffices for exclusion. A window
+reaching the enumeration cap of $200$ cliques is dropped
+entirely. If necessary repeat with cap $50\,000$. Reaching
+the search limit of $10\,000$ nodes in a joint test gives
+no exclusion from that test.
+\end{enumerate}
+The output accounts for each task once and rules out
+$118\,236$. The six remaining tasks have no admissible window
+on this list. The argument so far is local within $\sqrt2$
+of either endpoint.
+\newpage
+\paragraph{One site inner.}
+The following are all residual lists. Each appears for
+both orientations. The last column lists the labels even
+to both $1$ and $16$.
+\[
+\begin{array}{ccl}
+\toprule
+\text{class}&T&S\\
+\midrule
+37 &1,5,16,50,65,69,154,184 &\varnothing\\
+51 &1,2,3,16,19,84,156,216 &2,19\\
+51 &1,16,32,33,49,84,156,216 &32,49\\
+\bottomrule
+\end{array}
+\]
+Record at each label the number of other labels even to it
+and the number of affine planes in $T$ through it. By the
+first search any pair at five with all the above counts
+full must have the following unordered pair of records,
+calculated on its full allowed set,
+\begin{equation}\label{types}
+               \{(1,1),(5,1)\}\quad\text{or}\quad
+               \{(2,2),(6,1)\}.
+\end{equation}
+These records are invariant under all the normalizations.
+
+Put $w=y-x$ and take $p\in B$ of squared norm four with
+$p\cdot w=3$. Among the thirty choices consider all admissible
+$x+p/2$. The opposite $x+p$ is excluded by $y$ at squared
+distance three. Full weight requires eight contact
+displacements $h$ from $x$, of sum $6p$ by the inner
+calculation. Thus
+\[
+             \sum_h h\cdot w=18,\quad h\cdot w\le5/2,\quad
+                    |x+h-y|^2=9-2h\cdot w .
+\]
+The labels of $x+h$ are even to $1$, and different from $1$
+by the outer label rule. For class 37 there are 18 admissible
+choices. All eight products are at most two by odd parity,
+already impossible.
+
+For class 51 the two labels in $S$ are odd to each other, so
+cannot mix among the eight contacts, which also touch one
+another. Each label outside $S$ under consideration makes
+with $16$ neither type in \eqref{types}. Hence
+$|x+h-y|^2\ge7$ for such a label, giving $h\cdot w\le1$.
+Otherwise the first search already detects a loss within
+$2+\sqrt2$ of $x$ and $\sqrt2$ of $y$. At most one of the
+eight can therefore be outside $S$, since $6(5/2)+2<18$.
+Seven on one label force the eighth there too. Indeed in
+that label all eight outer offsets with product $-1/2$
+against the inner offset are mutually orthogonal and sum
+to $-4$ times the inner offset. Seven determine the last by
+that sum.
+\newpage
+For each $t\in S$ the list of possible displacements is given
+by
+\[
+         h=p+r,\qquad r\in A_{1+t},\qquad
+         p\cdot r=-1,\qquad h\cdot w\le 5/2 .
+\]
+Indeed $h\cdot p=3$ gives $|h-p|^2=2$. In each class 51
+list there are 24 admissible windows, twelve with candidate
+counts $(7,8)$ and twelve with $(8,7)$. This forces the
+complete set of eight in the larger list at each window.
+The $192$ distinct displacements have $648$ pairs at
+distance less than two. The small calculations and
+\eqref{types} are checked in \code{finish.py}.
+This proves Lemma~\ref{five}, including the distance
+assertion since $1+\sqrt5<4$.
+\end{proof}
+
+\section{Passing to the two shortest shells}
+
+Write $X$ also for the occupation indicator. At any grid
+site $g$ use
+\[
+ P=\{p:g+p\text{ occupied},\ |p|^2=2\},\qquad
+ Y=\{y:g+y\text{ occupied},\ |y|^2=3\}.
+\]
+Each phase $z$ of receivers gives a normalized count
+\begin{equation}\label{short}
+             R(g)=X(g)+\frac{|P|}{32}+\frac{|Y|}{512},
+                      \qquad \bar g=z .
+\end{equation}
+Each occupied site sends one unit to this phase, since there
+is a single frame, a single outer shell, or just the site itself
+according to the label difference. The theorem of \cite{one}
+gives $R(g)\le1$ if there is no pair at squared distance five
+in the count. We need tests valid on $T$ even with such pairs.
+
+\begin{lemma}
+For the $84$ classes one can add symmetric tests so that
+simultaneous saturation forces \eqref{short} to equal one
+everywhere and forbids all pairs at squared distance five.
+\end{lemma}
+\begin{proof}
+Use all admissible midpoint tests. Fix $z$ and average the
+normalized midpoint counts over all admissible receivers
+within distance six of $g$. Their number $L$ is independent
+of $g$ in its phase. When $R(g)>1$, Lemma~\ref{five} gives a
+loss of at least $1/16$ in one of these counts, since
+$4+\sqrt3<6$. If $L=0$, use $R$ itself. Otherwise mix $R$
+with the average in proportions $1:4096L$. The result is
+at most one since $R\le256$ even with no separation. The
+new test is symmetric, because the receiver shifts to
+each midpoint class occur in opposite pairs by
+$2(\tfrac12 B)\subset B$. Each fixed shift transfers a
+normalized test to the chosen phase, so the mass requirement
+is unchanged. Full midpoint tests forbid five and full
+mixtures then give $R=1$.
+\end{proof}
+\newpage
+\section{A frame criterion for periods}
+
+Assume $R=1$ everywhere and no squared distance five.
+The following criterion does not require eight labels.
+For $t\in T$, put $E_t=\{i\in T:q(i+t)=0\}$.
+Try a nonzero singular $s$, and set $z=t+s$. Require
+\begin{equation}\label{choice}
+      q(i+z)=0\qquad (i\in E_t).
+\end{equation}
+Put $O_z=\{j\in T:q(j+z)=1\}$. Among four-element subsets
+$A\subset E_t$ which are pairwise even, consider those
+for which the span of $A+z$ has dimension four and its
+projection to $V^*$ has odd dimension. Require
+\begin{equation}\label{block}
+  \#\{i\in A:q(i+j)=1\text{ for all }j\in O_z\}\ge3
+                              \quad\text{for each such }A .
+\end{equation}
+Let $F_t$ consist of the $s$ passing both requirements.
+Put $M_s=\langle A_s\rangle_{\Z}$.
+
+\begin{lemma}\label{forced}
+For every $s\in F_t$, the occupation on phase $t$ has
+all periods in $2M_s$.
+\end{lemma}
+\begin{proof}
+Take $g$ of label $z$ and suppose $p\in P$ with $g+p$
+of label $t$. Then $g$ is vacant. All occupied labels in
+$g+P$ are pairwise even. In fact the roots have integral
+squared differences at most eight, five is forbidden and
+seven would give a sum of squared norm one. The labels of
+$P$ therefore span a totally singular space $W$, of dimension
+at most four. The labels of $g+P$ belong to $E_t$.
+By \eqref{choice}, every $y\in Y$ has odd squared distance
+to $p$. Among three, five and seven only seven is possible,
+so $p\cdot y=-1$. Here $|p+y|^2\ge2$ gives the upper limit
+eight on $|p-y|^2$.
+
+Unless $W$ has dimension four with odd projection rank,
+the equality statement of \cite[Sections 3--4]{halves}
+for integral root coordinates gives
+\[
+                    12\sum_{u\in P}u+\sum_{y\in Y}y=0 .
+\]
+Consequently $|Y|=12 p\cdot\sum_{u\in P}u$ is a multiple of
+twelve at most $24$, since distinct roots in $P$ have
+nonpositive integral products. But $|Y|=16(32-|P|)$, so
+$Y$ is empty.
+
+In the exceptional case choose four roots with independent
+labels. Condition \eqref{block} supplies three of these
+whose sum $v$ has $|v|^2\le6$ and $v\cdot y=-3$ for all
+$y\in Y$. With $n=|Y|$ the squared length of their outer
+sum is at least $3n^2/2$ and at most $3n+n(n-1)$ by
+separation. Hence $n\le4$, again giving $n=0$.
+\newpage
+We conclude $|P|=32$. Nonpositive products then force
+sixteen opposite pairs. Indeed the Gram matrix $C$ of
+the unit directions has rank at most sixteen and
+$32^2/16\le\Tr(C^2)\le32-\sum_{i\ne j}C_{ij}\le64$.
+Equality forces products of distinct directions to be zero
+or $-1$. Thus $g-p$ is occupied. Varying $g,p$ proves
+the lemma.
+\end{proof}
+
+\paragraph{Two remaining phases.}
+Recall the inclusions \cite[Section 4]{even}
+\begin{equation}\label{lattices}
+     4B\subseteq 2M_s,\qquad 2B\subseteq 2M_s+2M_r
+                            \quad(\beta(s,r)=1).
+\end{equation}
+Write $U=\{t\in T:F_t=\varnothing\}$.
+\begin{lemma}\label{two}
+If $|U|\le2$, all phases have periods $4B$.
+\end{lemma}
+\begin{proof}
+Fix $b\in4B$ and take $D_t(x)=X(x+b)-X(x)$ on phase
+$t$. By Lemma~\ref{forced} this vanishes outside $U$.
+With one phase left use \eqref{short} on that phase.
+With two phases $i,j$ take the difference of \eqref{short}
+on each of them. With $A=A_{i+j}$ or $V_{i+j}$ according to
+parity we obtain
+\begin{equation}\label{average}
+        D_i(x)=-\frac1{|A|}\sum_{p\in A}D_j(x+p)
+\end{equation}
+and the equation with $i,j$ interchanged. A value $\pm1$
+forces every term on the other phase to have the opposite
+value. Iterating propagates the original value by all
+translations generated by $A-A$.
+
+For an even pair these translations include $2M_{i+j}$,
+hence $4B$. For an odd pair they include $2B$. Indeed
+changing the sign of the unit entry in a vector of $V_{i+j}$
+gives all $2e_l$ by differences. For any given unit index
+$l$, the half support is the level of the slope away from
+$l$. The required negative-index sum on it can be achieved
+by a singleton, since the label is nonsingular. Thus both
+complementary half supports occur. Doubles of their vectors
+sum to the all-ones vector modulo $2\Z^{16}$, and
+$2B\subset 2\Z^{16}+\Z\mathbf1$. In either case the
+original value repeats along $b$. Telescoping contradicts
+boundedness of $X$.
+\end{proof}
+\newpage
+\section{The remaining frequencies}\label{end}
+
+The check \code{periods.py} runs the tests
+\eqref{choice}--\eqref{block} on both orientations of the
+84 cases. The following table includes the number needing
+the final rank test.
+\[
+\begin{array}{crr}
+\toprule
+ |U|&\text{cases}&\text{needing test}\\
+\midrule
+0&160&58\\
+1&4&4\\
+2&4&2\\
+\bottomrule
+\end{array}
+\]
+By Lemma~\ref{two} take Fourier expansions on $B/4B$, using
+the same ambient character $\chi_g(x)=\exp(2\pi i g\cdot x/4)$
+on every phase with a fixed lift $g\in G$ of a class modulo
+$4G$. Suppose a frequency nontrivial on $2B$, so $g\notin2G$,
+has some nonzero coefficient. If this is on phase $t$ with
+$F_t\ne\varnothing$, then
+\[
+                 g\in M_s\qquad(s\in F_t)
+\]
+since $g\cdot p$ is even on the frame and the frame basis
+has Gram matrix $2I$. In particular $F_t$ has pairwise
+zero polar products by \eqref{lattices}.
+
+If only phases in $U$ are active, then there must be two,
+say $i,j$, by \eqref{short}. Their amplitudes obey the
+analogues of \eqref{average}, with multiplier
+$-|A|^{-1}\sum_{p\in A}\chi_g(p)$ in both directions. Its
+absolute value must be one, forcing the character to be
+trivial on $A-A$. For odd difference this contradicts
+nontriviality on $2B$ by Lemma~\ref{two}'s proof. For even
+difference we obtain $g\in M_{i+j}$.
+
+For each list keep the nonempty $F_t$ with all polar
+products zero, and add $\{i+j\}$ in the last even-pair
+case. Choose frame labels meeting all these sets.
+It is enough to rule out frequencies in $M_s\setminus2G$
+for each chosen label $s$. We do this using the midpoint
+rank test of \cite[Sections 3--5]{joint}. Normalizing the
+list and frame by \code{placement} of \code{eight.py} and
+deduplicating leaves seventy jobs in all.
+
+\paragraph{Verification details.}
+In coordinates where $a=2e_0$, use $k_d(g)$ for the weighted
+sum of $\chi_g$ on the offsets in label $d$ as on page two,
+relative to $e_0$. Full midpoint counts imply
+\[
+              \sum_{t\in T} k_{t+z}(g)\,a_t=0
+\]
+for every admissible shift label $z$, with the same
+amplitudes $a_t$ across all rotations when we rotate $g$
+as well. This follows by factoring out the value of the
+ambient character at the midpoint. The constant right
+side has no such frequency.
+\newpage
+The unmodified \code{../joint/rank.cpp} checks that stacking
+these rows gives rank eight, using the original orientation
+and up to 35 more. It writes the doubled $g$ in a basis
+of $2G$, with coefficient digits modulo four. Membership in
+$M_s$ requires one of $31$ nonzero low digits in the
+sixteen-dimensional binary space, obtained by spanning
+the reduced coordinates of the frame. For each, allow
+all $65\,536$ high digits. This includes every required
+frequency. The entries are evaluated in the field of order
+$257$, sending the primitive sixteenth root of unity to
+$2$. Full rank implies full complex rank by reduction of
+minors, since $2^8=-1$ in this field. The same test with
+$8$ in the field of order $97$ and a different row order
+passes too. The counts agree.
+\[
+\begin{array}{crrrr}
+\toprule
+s&\text{jobs}&\text{matrices}&\text{needed rotations}&\text{deficient}\\
+\midrule
+1&1&2\,031\,616&0&0\\
+16&69&140\,181\,504&299\,680&0\\
+\bottomrule
+\end{array}
+\]
+Thus every phase has periods $2B$. Summing one full test
+over common periods gives center density $1/16$, and
+the doubled-cell theorem \cite{torus} gives even squared
+distances. This proves Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Replay.}
+From the directory of this paper, using Bash, C++20 with
+OpenMP and Python 3.10 or later, run
+\begin{Verbatim}[fontsize=\small]
+CHECK=1 OMP_NUM_THREADS=12 bash replay.sh
+CHECK=1 OMP_NUM_THREADS=12 bash spectra.sh
+\end{Verbatim}
+Omit \code{CHECK=1} to skip the undefined-behavior checks
+and second prime. The input list \code{open8} is verified by
+\code{../joint/replay.sh}. All paths below start at
+\code{followup/general16/}, with $C$ abbreviating
+\code{localize/phases/cover/}.
+
+\begingroup\small
+\begin{thebibliography}{99}\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{glue}\code{localize/glue/gluing.pdf}.
+\bibitem{moving}\code{localize/glue/moving/moving.pdf}.
+\bibitem{eleven}$C$\code{eight/nomate/eleven.pdf}.
+\bibitem{unit}$C$\code{eight/finish/unitwindow.pdf}.
+\bibitem{joint}$C$\code{rigid/joint/joint8.pdf}.
+\bibitem{nine}$C$\code{rigid/joint/more/marked9.pdf}.
+\bibitem{halves}\code{sparsegrid/halves/halves.pdf}.
+\bibitem{one}\code{sparsegrid/halves/one/one.pdf}.
+\bibitem{even}\code{sparsegrid/even/even.pdf}.
+\bibitem{torus}\code{sparsegrid/torus.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

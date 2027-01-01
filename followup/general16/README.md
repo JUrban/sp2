@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+[Local grids with free orientations](localize/glue/moving/moving.pdf) lets every center use either a signed test or a separate approximate grid chosen on a fixed neighborhood. The charged sites in any counterexample must fail both tests. The tolerances are existential.
+
 **[Local changes of phase without interface loss](localize/glue/README.md)**. The sharp bound holds if each sufficiently large ball uses at most six phases or an even set of 136, with choices varying freely. [Reply to the seventh reader memo](localize/READER7.md).
 
 **[Sharp density on any eight phases](localize/phases/cover/eight/finish/README.md)** by counting at contact midpoints in addition to the earlier test. Includes a finite injection theorem for seven phases and exact replay scripts.

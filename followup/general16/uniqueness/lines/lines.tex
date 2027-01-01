@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Propagation along contact lines in the Euclidean moment hierarchy},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONTACT LINES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scap}{\mathcal Q}
+\begin{document}
+\newcommand{\dd}{\,d}
+\newcommand{\rad}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\ap}{\mathrel{\sim}}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\sM}{\mathsf M}
+\newcommand{\sB}{\mathsf B}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Propagation along contact lines in the\\[3pt]
+Euclidean moment hierarchy}\\[8pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 1 January 2027}
+\end{center}
+
+\begin{abstract}
+A positive pair measure in dimension sixteen can agree with Barnes--Wall
+on an arbitrarily large bounded set while having too much mass at zero
+frequency. We prove that agreement through distance four already prevents
+a positive triangle extension of such a measure. With a fourth point we
+obtain a linear estimate for errors, without prescribing local multiplicities.
+The cost of distances far from the even shells out to radius $r$ grows
+at most polynomially in $r$ times a single local defect.
+This gives a sharp density theorem for the moment conditions under
+a bounded-range restriction on the support of the pair measure.
+The unrestricted optimum remains open.
+\end{abstract}
+
+\section{Statements}
+
+All distances are Euclidean in $\R^{16}$ with minimum separation two.
+We use positive symmetric factorial moment measures per center, allowing
+formal data throughout. A pair measure $\nu$ counts the other sites $q$
+from a site at the origin. Write
+\[
+  \rad=\{v:4\le |v|^2\le4.01\},\qquad n=\nu(\rad),\qquad
+  u(s)=\dist(s,2\Z).
+\]
+Call members of $\rad$ short neighbors. A contact has length exactly two.
+We use the word density for number density. To get packing density
+multiply by $\pi^8/8!$. The Barnes--Wall values are $n=4320$ and
+$\rho=1/16$.
+
+The triangle test is positivity of the second moment of any affine
+linear count at a marked site. The four-point test adds positivity
+with two sites marked. See Section~\ref{moments} for the precise tests.
+When using frequency positivity we require
+\begin{equation}\label{spec}
+   \widehat{\delta_0+\nu}\ \ge\ \rho\delta_0
+\end{equation}
+as measures, with exponential $e^{-2\pi i x\cdot\xi}$.
+There is no cutoff on the tests.
+
+\begin{theorem}[Triangle propagation]\label{three}
+Suppose the triangle test holds, the mean contact count is $4320$,
+and all squared distances through $16$ in the pair measure are even.
+Then all squared distances in the pair measure are even.
+With \eqref{spec}, $\rho\le1/16$.
+\end{theorem}
+
+A consequence concerns the pair obstruction of \cite{fixed}. For every
+fixed radius there are measures satisfying \eqref{spec} with
+$\rho>1/16$ which coincide with rotation-averaged Barnes--Wall pair data
+out to that radius. For radius at least four, \emph{none} of them can pass
+the triangle test, whatever extension one tries. This is compatible
+with the triangle obstruction of \cite{cyclic}. That construction
+changes the short distances.
+
+For a nondecreasing subadditive function $\omega:[0,\infty)\to[0,1]$
+with $\omega(0)=0$ and $\omega(1)=1$ put
+\[
+  h(q)=\omega(u(|q|^2)),\qquad
+  A(r)=\int_{|q|\le r}h(q)\dd\nu(q).
+\]
+Examples include distance to the even shells in the squared variable,
+its fractional powers through exponent one, and the indicator of
+missing those shells. Indeed in the first case take $\omega(t)=\min(t,1)$.
+
+\begin{theorem}[Four-point propagation]\label{four}
+Suppose the triangle and four-point tests hold.
+There are absolute constants $K,B,b>0$ such that
+\begin{equation}\label{main}
+  D=4320-n+K A(5)\ \ge\ A(5),\qquad
+  A(r)\le B(1+r)^b D\qquad(r>0).
+\end{equation}
+The same constants work for every $\omega$ as above.
+\end{theorem}
+
+\begin{theorem}[A finite local cost]\label{density}
+Suppose also \eqref{spec}. With $C=24576/5$, there are absolute
+constants $R_0\ge5$ and $H>0$ such that
+\begin{equation}\label{target}
+  C(16\rho-1)+\tfrac12 D+\int\widehat G\dd
+        (\widehat{\delta_0+\nu}-\rho\delta_0)\ \le\ H A(R_0).
+\end{equation}
+Here $G$ is the positive definite contact kernel of \cite{reverse}.
+In particular, restricting squared distances through $R_0^2$ to even
+integers gives the sharp upper density $1/16$ even for these formal
+moments. At equality the pair measure has only even squared distances
+globally and $4320$ contacts. Its radialization then equals that of
+Barnes--Wall.
+\end{theorem}
+
+The constants in Theorems~\ref{four} and~\ref{density} are existential.
+For actual packings much smaller exact cutoffs are known in this
+project \cite{cone}. The additional assertion here concerns the
+moment tests and the dependence on average errors. In particular
+there is no requirement that \emph{any} site be perfect or that
+the data come from actual stars. For $\omega(t)=\min(t,1)$ the
+quantity $A(R_0)$ tends to zero on small uniform dilations of
+Barnes--Wall. Counting only exact contacts in $n$ would make
+\eqref{target} false on these dilations.
+
+The proof has two parts. Exact saturation identifies a contact
+with its opposite in a positive kernel. By changing the marked
+site we can then move the two endpoints of a contact one step
+along a line, keeping a third point fixed.
+For the quantitative result we insert the next endpoint as a
+fourth point. We control bending of the line by a second moment
+tensor, and compare the square roots of masses before adding
+the costs of many steps.
+
+\section{Positive marked moments}\label{moments}
+
+Let $\nu,\tau$ and, for the four-point test, $\sigma$ be locally
+finite nonnegative Borel measures in respectively one, two and
+three vector variables. Their supports have all the indicated points,
+including an extra point at zero, mutually at distance at least two.
+Require symmetry under every permutation of the points followed by
+translation to return the first point to zero.
+Thus $\nu$ is even. When testing at a single mark put $\EE_0 1=1$
+and prescribe the following rule for linear counts on other points,
+including all diagonal terms in their products:
+\begin{equation}\label{one}
+ \EE_0 L_g=\int g\dd\nu,\qquad
+ \EE_0 L_g L_f=\int gf\dd\nu+\int g(v)f(w)\dd\tau(v,w).
+\end{equation}
+Use bounded real Borel functions of bounded support. The triangle
+test is $\EE_0(a+L_g)^2\ge0$. This is precisely the centered
+positivity condition on the data in \cite[Section 2]{cyclic}.
+Use of these data as obstructions to bounds such as
+\cite[Definition 2.2]{CDLS} is in one direction. We make no assertion
+of strong duality.
+
+At two marks $0,v$, disintegrate
+\[
+  \tau(dv,dq)=\nu(dv)\nu_v(dq),\qquad
+  \sigma(dv,dq,dz)=\nu(dv)\tau_v(dq,dz).
+\]
+Require such locally finite kernels, and use \eqref{one}
+with $\nu_v,\tau_v$ in place of $\nu,\tau$ to define $\EE_v$ on
+the remaining points. Here and below a subscript $v$ indicates a
+nonzero second mark. Require $\EE_v(a+L_g)^2\ge0$
+for $\nu$-almost every $v$, for all the tests simultaneously.
+Equivalently one can use integrated tests with Borel dependence
+on $v$ on bounded sets. To see the simultaneous version use
+a countable generating ring of bounded boxes and rational
+coefficients, then approximate on bounded sets in the measures
+and both marginal measures of the restricted second moments.
+The disintegrations are automatic if one starts with integrated
+positivity and local finiteness. On a $\nu$-null set of marks,
+the linear term of the square must vanish, and thus also
+the quadratic term by symmetry and separation as detailed below.
+
+We explain the last point when disintegrations have yet to be
+constructed. Vanishing of the linear term against an arbitrary
+multiple of the constant gives zero $\tau$-mass with that mark.
+On a bounded set of the remaining variables, integration over
+these marks now gives a positive semidefinite quadratic form with
+only the $\sigma$ term. Any set of diameter less than two gives
+zero on the diagonal, so Cauchy and a finite partition give the
+zero form. Thus both measures have zero mass over the null set.
+One may disintegrate finite restrictions to increasing boxes and
+use uniqueness on overlaps.
+
+We use the formal notation of sums and expectations. A sum over
+other points in \eqref{one} means $L_g$, and a sum including
+either mark adds the corresponding constant. In particular
+$\EE_v$ applied to two sums always involves at most four points.
+Products expand according to \eqref{one}. A nonnegative integrand
+on distinct tuples gives a nonnegative integral separately from
+positivity of squares. Indicator functions of the marks themselves
+are unnecessary since their contributions are explicit.
+
+These tests hold for periodic packings by averaging over the sites
+in a period, and for stationary point processes of positive density
+by the same counting identities per unit volume divided by the density.
+For example, the moment on a bounded set of relative tuples can
+be obtained by counting the first point in a unit cube.
+Stationarity allows reanchoring, since the intensity in the first
+point at fixed relative displacements is a multiple of Lebesgue
+measure. The variance of $\sum_x f(x)$ over the stationary process
+is $\rho$ times the pairing of $\delta_0+\nu-\rho\,dx$ with
+$f*\widetilde f$, where $\widetilde f(x)=\overline{f(-x)}$.
+This gives \eqref{spec}, also for a uniform translate of a periodic
+packing. A general packing attaining an upper density along large balls
+can similarly be averaged over those balls and passed to a stationary
+limit. Indeed separated closed sets are compact in the local topology
+by extraction on increasing bounded sets, sums of continuous
+compactly supported functions vary continuously, and bounded shifts
+lose a vanishing fraction of the volume. Counts near the boundary
+satisfy the same assertion by disjoint unit balls. For a closed
+local distance restriction the limit retains the restriction.
+There is no need for this limiting argument in the proof for
+formal data.
+
+\begin{lemma}[Bounds on counts]\label{counts}
+A count $X$ with weights in $[0,1]$ in the ball of radius $s$,
+possibly including marks, satisfies
+\[
+    \EE X^2\le c(1+s)^{16}\EE X,\qquad \EE X\le c(1+s)^{16}
+\]
+under either available test. In the four-point setting the
+following rule also holds. In an integral over ordered tuples of
+two to four distinct sites, restrict all mutual distances by a
+fixed constant and insert a nonnegative weight on one oriented
+edge. The integral per center is at most a constant times the
+integral of that weight against $\nu$.
+\end{lemma}
+\begin{proof}
+Partition the ball into $O((1+s)^{16})$ Borel pieces of
+diameter less than two. On one piece the second moment is
+bounded by the first, by separation. Sum using Cauchy, then
+use positivity with a constant. For the last assertion reanchor on
+the edge by symmetry. The count of at most two further points
+is bounded in expectation by the preceding estimates. The same
+argument applies with repetitions allowed by first splitting
+the coincidence patterns. For an edge with equal endpoints in
+this version we will always use weight zero.
+\end{proof}
+
+\section{A contact polynomial and a projection}\label{poly}
+
+For a short vector $v$ write $v^\circ=2v/|v|$. Let $Z_j$ be the
+zonal polynomials on the unit sphere in $\R^{16}$ normalized at
+one. Thus $Z_0=1$, $Z_1(t)=t$, and
+\[
+  (j+14)Z_{j+1}(t)=(2j+14)t Z_j(t)-j Z_{j-1}(t).
+\]
+Choose unit evaluation vectors $Y_j(e)$ on that sphere with inner
+product $Z_j(e\cdot e')$ by the spherical harmonic addition formula.
+Use the following polynomial from \cite{round}:
+\begin{align}
+  R(t)&=\tfrac34(t+3)t(t^2-1)(t^2-4)
+           =\sum_{j=0}^6 a_j Z_j(t/4),\label{R}\\
+  (a_j)&=(1,12,765/11,3000/11,680,14688/11,15504/11).\notag
+\end{align}
+It has $R(4)=3780$, $R(-4)=540$ and vanishes on the
+integers from $-3$ to $2$.
+
+Let $N$ count the short neighbors of zero. Put
+\[
+       Y_j=\sum_{v\in\rad}Y_j(v/|v|),
+\]
+where the sum is over sites and includes the second mark if
+present in $\rad$. For every use of a marked test the total of
+$R(v^\circ\cdot w^\circ)$ over the ordered pairs of short
+neighbors, with the diagonal, therefore has expectation
+\begin{equation}\label{design}
+        \EE N^2+\sum_{j=1}^6 a_j\EE |Y_j|^2.
+\end{equation}
+
+For $a=1.02$ use
+\[
+ P(t)=(t^2-a^2)(t^2-1/8)^2 .
+\]
+Its mean $\mu$ on $t=2e\cdot e_0$ with $e$ uniform on the sphere and
+$e_0$ fixed unit is $0.004275$, by the moments $1/4,1/6,1/6$
+of orders two, four and six. In particular
+\begin{equation}\label{proj}
+  P(v^\circ\cdot e_0)=\mu+
+       \sum_{j=2,4,6} b_j\,Y_j(v/|v|)\cdot Y_j(e_0)
+\end{equation}
+for fixed coefficients $b_j$.
+
+Here is the geometry of the projection. For $r>4$, let
+\[
+     L=\max(4,0.995r),\qquad k=\lceil L/8\rceil .
+\]
+If $L<|q|\le r$ and $|v^\circ\cdot q|>a|q|$, choose the sign
+$s$ of $v\cdot q$. Then
+\begin{equation}\label{shrink}
+     |q-skv|,\ |q-2skv|\le0.992 r .
+\end{equation}
+Indeed $0.12\le k/|q|\le1/4$, since $\lceil L/8\rceil\le L/4$
+for $L\ge4$. For $\beta$ equal to $k/|q|$ or $2k/|q|$, the
+squared ratio to $|q|$ is at most
+$1-2a\beta+4.01\beta^2$. Both endpoint values on $[0.12,0.5]$
+are less than $0.992^2$. The following identity is the reason
+for using these two particular steps:
+\begin{equation}\label{integer}
+   |q|^2=2|q-skv|^2-|q-2skv|^2+2k^2 |v|^2.
+\end{equation}
+
+\section{Exact propagation with three points}\label{exact}
+We prove Theorem~\ref{three}. Short neighbors are now contacts.
+Use the finite measure $\alpha=\nu|_{\rad}$. For a set $U\subset\rad$
+of diameter less than two the two counts on $U$ and $-U$ each
+have second moment $\alpha(U)$ by symmetry and separation.
+Their joint second moment is at most $\alpha(U)$. By partitioning
+the sphere it follows that the antipodal mass
+$\tau\{(v,-v):v\in\rad\}$ is at most $n$. More precisely
+the measure on $v$ of those pairs is dominated by $\alpha$.
+
+The inner products of distinct contacts in $\tau$ are integers
+from $-4$ to $2$. To see this, on any bounded set a
+$\nu$-null set for one vector gives a $\tau$-null set by
+Cauchy in \eqref{one}, first partitioning into pieces of diameter
+less than two. Reanchoring gives the same for the chord. The
+calculation \eqref{design} thus gives
+\[
+    n^2\le\EE_0 N^2+\sum_{j=1}^6 a_j\EE_0 |Y_j|^2
+       \le 3780n+540n=4320 n .
+\]
+At $n=4320$ all inequalities are equalities. In particular $N-n$
+and $Y_j$ for $1\le j\le6$ are null vectors, and the antipodal
+measure equals $\alpha$. For every $U$ as above the counts on
+$U$ and $-U$ have difference of zero second moment.
+
+Introduce the triangle measure \emph{including the two marks}
+\begin{equation}\label{M}
+ M(dv,dq)=\alpha(dv)(\delta_0+\delta_v)(dq)
+             +\ones_{\rad}(v)\tau(dv,dq).
+\end{equation}
+Cauchy with a count on an arbitrary bounded set in $q$, and the
+preceding equality for small $U$, give invariance under
+$(v,q)\mapsto(-v,q)$. Indeed the diagonal of \eqref{one} is the
+term $\delta_v$, and $\delta_0$ accounts for a constant.
+Swapping the two marks also gives invariance under
+$(v,q)\mapsto(-v,q-v)$. Composing these maps,
+\begin{equation}\label{shift}
+           M\ \text{is invariant under }(v,q)\mapsto(v,q-jv)
+                     \qquad(j\in\Z).
+\end{equation}
+
+Let $E$ be the set in $L<|q|\le r$ where $|q|^2$ is not even.
+By \eqref{proj} and the null vectors,
+\[
+   \int_{q\in E} P(v^\circ\cdot q/|q|)\dd M(v,q)
+                  =\mu n\,\nu(E).
+\]
+If $\nu(E)>0$ there is positive $M$-mass with $q\in E$
+and $|v^\circ\cdot q|>a|q|$. By \eqref{shrink} and
+\eqref{integer} at least one of the four shifts by
+$j=\pm k,\pm2k$ puts $q$ at a non-even squared radius within
+$0.995r$. By \eqref{shift} and the null-set observation above,
+$\nu$ has such mass there as well. Iterating down to radius four
+gives the contradiction. The frequency conclusion will follow
+in Section~\ref{kernel}.
+

@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[Two additional shifts and seventeen translates](digits/graph/triple/README.md)** · [Fourteen-page proof](digits/graph/triple/triple.pdf). In the complementary bands at mass at least 15.998 the whole packing fits on at most seventeen translates of one bounded-denominator grid. Two extra vector parameters suffice. The proof uses a sharp deletion lemma for a high-density periodic completion.
+
 **[A finite list of rational exceptions](digits/graph/finite/README.md)** · [Ten-page proof](digits/graph/finite/finitebands.pdf). For complementary distance bands the sharp density bound holds after excluding only finitely many exact noninteger rational squared distances. Without the exclusions, mass at least 16 forces an actual subset of mass above 15.904 on a single grid of absolutely bounded denominator. Any violation forces one of the exceptional displacements to recur at positive upper uniform density. The bound on the list is far too large to enumerate.
 
 **[A bound on non-even pairs at arbitrary denominators](digits/graph/mixed.md)** · [Proof](digits/graph/four.pdf). Assuming only the complementary distance bands, a packing at mass $F\ge16$ must have at least three quarters of pairs at even squared distances in the limit along balls realizing the mass. A subset of mass above $F-1.452$ has a common absolute denominator whose binary factor is at most $2^{54}$. This does not yet prove the sharp bound even within the bands.

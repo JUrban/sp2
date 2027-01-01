@@ -25,3 +25,9 @@ $$
 This kills $\widehat Z$ there. Only angular degrees zero and two are used, so $ (|\xi|^2-s)^2 \widehat A=0$ after subtraction. The [mixed interpolation theorem](../../../../defect/interpolate/full/README.md) should now force $A=0$ after subtraction. Thus the first variation in **every** shell mean is just dilation.
 
 Need to justify the conclusions for positive order-four data without actual configurations. Also need to prevent a sequence dominated by absolute errors that have zero signed first variation. The contact inequality and a suitable coercivity test must dispose of that case.
+
+## Details to carry through
+
+Take any sequence with first defect $D>0$ tending to zero and integrated squared error $o(D)$ on each bounded ball. This weaker hypothesis allows exceptional sites and pairs. The price is at the level of measures, so all signs are per edge before summing. The two harmonic projections of $Z$ require only scalar and quadratic evaluations at fixed second radii plus odd degrees. Detect a missing opposite in the first shell of any radius by an odd polynomial with double zeros at all interior integers and zero slope at the two extreme products. Use the conditional contact tensor to improve the bending mean square from $O(D)$ to $o(D)$.
+
+At density at least the reference, the signed variation must vanish on all shells by the pair kernel. The contact deficit is $o(D)$ by the reversed kernel, and consequently all the absolute defect must concentrate in balanced deviations of the two signs. This would give an inequality with arbitrarily small linear error plus a finite sum of squares. It leaves the possibility of balanced deviations without a second-order argument.

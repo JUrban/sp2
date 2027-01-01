@@ -9,7 +9,7 @@ from law import Law, combine, moment, product
 from descent import exact, indices
 
 
-def small(L):
+def small(L, strict=True):
     Y = L.Y
     N = L.N
     t, u, v = L.vars[:3]
@@ -28,7 +28,8 @@ def small(L):
     a = 1
     for h, G in enumerate(series(16, L.d, {t: 1}, {0: 1})):
         assert a == sum(G.values())
-        assert a * Y[0] + (N - 1) * moment(Y, G) > 0
+        z = a * Y[0] + (N - 1) * moment(Y, G)
+        assert z > 0 if strict else z >= 0
         a *= 14 + h
     F = product({0: 1, 2 * t: -1}, {0: 1, 2 * u: -1})
     Z = {0: 1}

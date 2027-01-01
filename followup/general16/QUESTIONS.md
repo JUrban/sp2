@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 18:32 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 18:50 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** The [common pair assignment](localize/classstar/radius/scan/README.md) permits shell totals 19, 382 and 2280 and violates the entire calibrated family by 343/256. Any sharp window on the full reciprocal grid through four reduces to one parameter $s\ge3/8$. The question is mixing between phases. Test consistency of the root signs against the occupied outer labels and the marked site costs. The unrestricted problem remains the priority.
+**First decision.** [Complementary masks](localize/classstar/radius/scan/split/README.md) close the through-contact pointwise route. Use simultaneous deficits on different probes or a wider window. For the latter, look for a short valid perturbation of a known equality example before attempting any optimization. Retain the unrestricted problem as the main target.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

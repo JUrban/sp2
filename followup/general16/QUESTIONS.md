@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 11:43 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 11:56 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Test whether the same row-coincidence mechanism gives a positive result on the complementary bands. Track the signs of pairs that use a common unit vector separately. Return to the averaged triangle target after banking any rigorous gain. Do not equate four-point feasibility with realizability.
+**First decision.** Return to the averaged triangle criterion for arbitrary packings. Score the two all-degree four-point tables on the desired statistic. Seek an ingredient from the geometry of multiple centers where a local distribution fails. Continue arithmetic work only with a credible additional gain.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

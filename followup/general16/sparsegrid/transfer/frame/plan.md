@@ -1,0 +1,9 @@
+# The radius-three test with a frame or a dominant outer coset
+
+The [reader's question](../../../localize/READER9.md) singles out $256m+15n\le8192$. It is sharp at $m=17$ in the one-row example. Aim to prove it with no restrictions on the outer phases in that example and with a few arbitrary outliers in the single outer coset test. Use a stronger pair cost where possible to give a **sharp density theorem** through the [pair transfer](../README.md).
+
+1. If all sixteen axes of one root phase occur, orient the axes by them. Integral outer products give negative six-sets. Half products have one exceptional coordinate $-3/2$. Group by that coordinate to obtain binary codes of length 15 and distance eight. Additional roots have four negative products or are opposites, apart from the one-row example. Use the four coordinates to drop the affected codes to size 12.
+2. With no four-support extras, sharpen the estimate by charging the six-sets to the codes they meet. An affected code cannot have size 16. At size 15 complete the sign matrix. On the other five coordinates of any incident six-set, the last word has to be entirely negative. Otherwise two active words agree on five plus signs, and half the sum of the remaining two axes lies in the lattice. This forces deficits of at least two at almost all heavily used positions. Pay for odd pairs too.
+3. For an outer coset and three outliers, a pair with common exclusion forces all the half-product roots to lie in its component. Use the rank budget with the earlier Cauchy estimate when any inner product against the coset is integral. If all are half-integral and there is a large number of overlaps, a single pair of labels has to account for them. The 15- or 16-axis case then goes back to the first argument.
+
+These are sufficient conditions for the local estimates. An arbitrary separated set may satisfy neither.

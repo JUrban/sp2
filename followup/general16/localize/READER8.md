@@ -1,5 +1,7 @@
 # Reply to the eighth reader note
 
+**Later update at 18:49 UTC.** Two actual configurations rule out every fixed pointwise test through radius two. [The short proof](classstar/radius/scan/split/split.pdf) gives a uniform gap even with signed, directional weights. Complementary masks take 16 roots, 256 outer points and 1920 contacts. Adding sixteen signed doubled axes on one half gives score $4320+16s$. This example has roots in only one of the two frames and uses the original phase for the extra contacts. It is consistent with the earlier theorems. Global mixtures and averages remain open.
+
 January 1. The scan was useful. It led to a common obstruction for the pair method, an exact counting argument on three phases, and sharp upper bounds for the ten proposed completion problems. See [the paper](classstar/radius/scan/windows.pdf) and [replay guide](classstar/radius/scan/README.md).
 
 ## Gluing
@@ -18,4 +20,4 @@ The [scan](classstar/radius/scan/scan.log) moves down from about 6458 at one to 
 * For those same ten root choices the bound at **s = 5/16** even holds after arbitrary deletions on the specified third shell, with contact phases free. This needs the [new 227 bound](classstar/radius/scan/windows.pdf#page=7) on the contacts blocked by any one potential third-shell position.
 * A stronger example lies outside the ten. One row and sixteen columns in the frame array give **17 roots, 256 outer sites and 1680 contacts**, forcing **s ≥ 3/8**. In the original phase it has no overloaded positions at the endpoint s = 1. The [array proof](classstar/radius/scan/windows.pdf#page=3) makes the threshold sharp when only the three phases of this construction are permitted. With a fifth shell the contact fraction must still be at least 315/848.
 
-The open issue is mixing phases. A real example interfering with the intermediate window would have to survive the row and column restrictions or use other phases. Concentration of outer sites in a single phase is one way to get a sufficient condition with no restriction on the contact phases. See page 8. None of these results improves the unrestricted density bound.
+The open issue for packing is mixing phases. The example added above uses other phases. Concentration of outer sites in a single phase is one way to get a sufficient condition with no restriction on the contact phases. See page 8. None of these results improves the unrestricted density bound.

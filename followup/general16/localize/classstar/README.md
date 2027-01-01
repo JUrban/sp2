@@ -13,6 +13,8 @@ The *entire* theta series is the convex combination of the two Barnes–Wall cos
 
 **Beyond the grid.** The interpolation lemma matches just five data of a theta series and its Poisson transform. For an even optimum as above, any probe with integral squared distances, including one off the grid, satisfies $512m_0+116m_1+16m_2+m_3=512$. This explains the coefficient 116 that appeared on the two-layer product grid.
 
+**Later results.** [The array theorem](radius/scan/README.md) sharpens the necessary contact fraction to 315/848 with a fifth shell. [The complementary masks](radius/scan/split/README.md) exclude all tests through radius two without a fifth shell. The earlier necessary tests are recorded below.
+
 **Next windows.** For arbitrary sharp nonnegative radial weights through squared norm five, calibrated as in equation (3.1), at least $3915/14176$ of the total unit charge at an occupied Barnes–Wall site must come from the contact shell. With no fifth shell the fraction is at least $45/152$. These restrictions leave an open region. The [earlier numerical Fourier trial](../../sparsegrid/kiss/search/README.md) considered the same two-parameter weights for a different test.
 
 ## Replay

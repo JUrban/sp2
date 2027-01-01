@@ -8,7 +8,7 @@ $$
                 m_4+15m_2+\frac{3}{140}m_3 \le 4320.
 $$
 
-The [earlier signed-axis result](../../../sparsegrid/halves/axis/axis.pdf) improves the last coefficient to $1/40$. The coefficient 15 is sharp. The target for a sharp density proof by this route is $135/16$ in place of $1/40$. It remains open. See [the calibrated family](../shelllaw.pdf) and [the plan](plan.md).
+The [earlier signed-axis result](../../../sparsegrid/halves/axis/axis.pdf) improves the last coefficient to $1/40$. The coefficient 15 is sharp. The target for a sharp density proof by this route is $135/16$ in place of $1/40$. The [complementary masks](scan/split/README.md) now refute this target pointwise. See [the calibrated family](../shelllaw.pdf) and [the plan](plan.md).
 
 ## Verification
 

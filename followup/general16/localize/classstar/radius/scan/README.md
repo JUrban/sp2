@@ -2,11 +2,13 @@
 
 [Paper](windows.pdf) · [LaTeX](windows.tex) · [Ten exact completions](cover.log) · [Joint multiplicities](joint.log) · [Exact pair obstruction](verify.log)
 
+**Superseding result.** [The elementary counterexample](split/README.md) rules out this entire line on the full grid, and even gives a uniform gap for arbitrary angular weights. The three-phase and ten-completion theorems below retain their stated hypotheses.
+
 At a probe count sites by squared distance. Write the calibrated score as
 
 $$ W_s=4320(1-s)m_0+(135-120s)m_2+\frac{135}{16}m_3+s m_4. $$
 
-The goal is $W_s\le4320$. The grid question remains open. The bound would give sharp packing density on the full reciprocal grid by summing over probes. It would still leave arbitrary packings to consider.
+The goal is $W_s\le4320$. The grid packing problem remains open. The bound would give sharp packing density on the full reciprocal grid by summing over probes. It would still leave arbitrary packings to consider.
 
 ## What holds for point sets
 

@@ -19,5 +19,7 @@ The script generates both short shells needed in the count and checks the eight 
 
 [First question](plan.md) · [Earlier argument by labels and the rank idea](defect.md). The paper supersedes the exploratory argument.
 
+**[Contact deficits and missing periods](torus/README.md)** gives a sharp averaged criterion on all 256 phases, with a price for missing periods. The local variant applies on approximate grids in varying orientations and permits some pairs at squared distance five.
+
 [Exploratory mixed-shell and Fourier calculations](search/README.md) test whether this count can pay for neighbors at squared distance five.
 [Common contacts](chord/README.md) gives two lower bounds for the overlap between contact stars at squared distance five, using both contact deficits and the number of further pairs at squared distance five. See also the [separate inequalities for two groups of contacts](../columns/plan.md).

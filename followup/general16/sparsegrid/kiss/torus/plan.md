@@ -17,3 +17,7 @@ Independently, if every short-shell test is saturated without distance five, the
 The center-zero exponent ball through five appears sufficient. For the same program truncated at squared norms three and four the best calculated no-five ratios were 1.00602 and 1.00038, allowing the other shifts at four. The order-five variant returned the target within the solver tolerance. Impose all zeros needed by copies of Barnes–Wall with permuted coordinates. To normalize, give physical coefficients at norm four total weight 1 on $B$ and 120 off $B$. The required density ratio now follows from the mass at the origin and a nonnegative difference at $2p$ for $p$ a Barnes–Wall contact.
 
 Using only two stabilizers, the rational fit gives positive definite Gram matrices of orders 40 and 29. The full coefficients at five are less than 0.088 of the coefficient at four, and the proposed difference term has weight greater than 1/6000. The coefficient at seven has helpful sign as well. This is still a candidate awaiting replay of the orbit sums and exact signs separately. The sharp upper bound with five absent itself was already obtained by local counting. The new target is an explicit transfer and period cost without a phase-count assumption.
+
+## Verification
+
+The exact projection passed. See the [proof and reproducible tests](README.md) for all constants and the local divergence argument. Primary and alternate enumeration, sanitizer and clean primary export passed. The first challenge is now the averaged comparison of five counts to seven counts and contact deficits.

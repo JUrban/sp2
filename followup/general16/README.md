@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A large rational part of a real packing](repeated/cross/README.md)** · [Eight-page proof](repeated/cross/offset.pdf). In the complementary bands an actual subset of mass above 15.9 lies on a rational lattice translate as soon as the mass reaches 15.996. Thus if every rational squared distance is integral the sharp bound holds, with arbitrary irrational squared distances allowed inside the bands. A separate sharp inequality bounds the product of upper masses across an irrational shift.
+
 **[Fourteen integral projections and two free real directions](repeated/rank/mixed/all/README.md)** · [12-page proof](repeated/rank/mixed/all/fourteen.pdf). In the complementary bands the sharp density bound and a $1/16000$ relative gap for nonintegral squared distances hold if the site differences pair integrally with fourteen fixed vectors of even integral Gram matrix and odd determinant. The arithmetic version holds on the dual of every even lattice of binary Gram rank at least fourteen, under either common sign.
 
 **[A rational shift and arbitrary odd scalings](repeated/rank/mixed/README.md)** · [22-page paper](repeated/rank/mixed/mixedrank.pdf). Under either band rule the sharp upper bound and a $1/16000$ relative gap for nonintegral squared distances now hold on $(L+\mathbb Z y)/m$ for $L$ even unimodular, $y$ of any finite order modulo $L$, and $m$ any odd positive integer. No periodicity or uniform bound on the order. The proof also gives a single real test on the checkerboard.

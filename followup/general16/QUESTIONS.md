@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 04:35 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 04:47 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Understand the loss from mixed label patterns in the period-free row count. Seek an actual overloaded example before investing in stronger local criteria. A candidate proof needs an average of counts over positions and both factors.
+**First decision.** A packing really can overload an occupied row. Check the averaged energy against lower-rank families of rows and then reassess the global problem. Do not spend time on further individual directional bounds that cannot exclude the [symmetric example](integer/sections/odd/symmetry.md).
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

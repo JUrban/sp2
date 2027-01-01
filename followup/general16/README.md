@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A periodic obstruction to the individual row bound](integer/sections/odd/excessrow.pdf)** · [Symmetric variant](integer/sections/odd/symmetry.md). With both odd residues the needed score can be exceeded by nearly one eighth even on two scaled copies of $E_8$. This happens at an occupied row. The example has low overall density and leaves the averaged test open.
+
 **[A sharp row test without periods](integer/sections/odd/README.md)** · [Proof](integer/sections/odd/rows16.pdf). At each occupied vertical row count its horizontal positions and those of its unit-step neighbors. Certain shifted parity patterns, sets of up to eight neighboring residues, or a common local unscaled $E_8$ grid suffice. Vertical squared distances must be integers. These tests can differ between rows.
 
 **[A sharp bound for horizontal periods through index four](integer/sections/torus/README.md)** · [Proof](integer/sections/torus/smallperiods.pdf). The horizontal coordinates are on $E_8/\sqrt2$, periods contain $\sqrt2 J$ where $J$ has index at most four in $E_8$, and projected squared distances on the other factor are integers. No vertical periods needed. Fifteen exact kernels cover 46,715 index-three and index-four subgroups.

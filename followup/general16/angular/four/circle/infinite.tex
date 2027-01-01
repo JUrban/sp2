@@ -134,7 +134,8 @@ K(\varnothing,\varnothing)-M$.
 In dimension sixteen every $K$ satisfying these conditions has
 $K(\varnothing,\varnothing)\ge5000$. The same lower bound holds
 if the moment problem is strengthened by fixed-size consistency at
-$5000$, antipodal symmetry and the conditional tests of \Sec{sec:marked}.
+$5000$, antipodal symmetry and the conditional tests of \Sec{sec:marked},
+including arbitrary labelled pair squares as in Proposition~\ref{prop:labels}.
 \end{theorem}
 
 Compared with $4320$, the obstruction is a factor of $125/108$.
@@ -306,6 +307,62 @@ It is valid without sign restrictions on the probe functions.
 For functions on lines, the two nonzero signed labels with equal
 magnitude can be combined by reversing the probe if necessary.
 This change of transverse coordinates preserves each degree.
+
+
+\subsection{Allowing a different function on every labelled pair}
+The marked tests have a further consequence that is independent
+of the analytic estimates. It is useful when comparing with
+formulations that assign names to all the points of the code.
+
+\begin{prop}\label{prop:labels}
+Suppose \eqref{eq:form} is nonnegative on symmetric functions even
+in both arguments, and the marked tests hold for one and two slots.
+Then the expectation of the square of
+\[
+  U=\gamma+\sum_i f_i(x_i)+\sum_{i<j}f_{ij}(x_i,x_j)
+\]
+is nonnegative for arbitrary continuous functions with no symmetry
+or parity conditions. In particular this holds on the $2N$ signed
+directions with completely arbitrary functions of each labelled pair,
+including after uniform random relabelling of the $2N$ directions.
+\end{prop}
+\begin{proof}
+First, the conditional tests with a common probe function imply
+the same tests with a separate function $g_i$ on each of $r=N-b$
+unmarked slots. Split off their mean and write $u_i$ for the
+remainders, so $\sum_i u_i=0$ pointwise. Exchangeability makes
+the cross term zero. The remaining square has conditional
+expectation
+\[
+ \frac12\sum_i\EE |u_i(X)-u_i(Y)|^2\ge0
+\]
+where $X,Y$ have the conditional law of two distinct unmarked
+slots. This last expectation uses an actual positive law of at most
+four slots.
+
+Let $T$ be a transposition of two slots or an independent sign
+reversal of one slot. Every term in $(1-T)U$ uses at least one of
+the changed slots. Conditional on these slots, it is a constant plus
+a sum of separate probe functions. The preceding argument gives
+$\EE |(1-T)U|^2\ge0$.
+
+For precision, take the finite-dimensional span of the orbit of
+the formal expression under permutations and sign changes, with
+any group-invariant Euclidean inner product. The form $B(V,V)=
+\EE |V|^2$ is invariant and each $T$ is an involution. Hence for
+$L=\sum_T (1-T)$ we have
+\[
+ B(V,LV)=\tfrac12\sum_T B((1-T)V,(1-T)V)\ge0 .
+\]
+Distinct eigenspaces of $L$ are orthogonal for $B$. The operator
+$L$ is positive semidefinite in the Euclidean metric, so $B$ is
+nonnegative on every positive eigenspace. The kernel consists of
+group averages, which distribute into a common symmetric, sign-even
+pair function as in \Sec{sec:law}. There we have \eqref{eq:form}.
+This proves the assertion. Group the two directions of each slot
+to apply it to any labelling of the doubled code, and average for
+a random labelling.
+\end{proof}
 
 \section{Orthogonal types on pairs of lines}\label{sec:types}
 
@@ -956,3 +1013,149 @@ $21$--$28$ & $29,\ 28,\ 28,\ 28,\ 28,\ 28,\ 28,\ 28$\\
 \end{center}
 Outside this list the two estimates prove positivity of
 \eqref{eq:form} in all required types.
+
+\section{Finite verification}\label{sec:finite}
+The remaining check consists of a constant block of order four and
+$818$ nonempty nonconstant blocks of orders up to $515$.
+This section specifies the integer computation, including its rounding
+allowances. The input is the table of \Sec{sec:law} and the commands
+are in \code{replay.sh}. All tests of inequalities use integer or
+rational arithmetic.
+
+\subsection{The Gram matrices to evaluate}
+For each labelled Gram matrix of \eqref{eq:gram} orient each edge
+to make its inner product nonnegative, leaving a zero product
+unchanged. Set $\epsilon_a=-1$ if $a<0$, and $1$ otherwise, and
+likewise for the other entries. The following table gives the
+product numerators $i,j$ within the two edges, the raw cross
+products in row order, and the multiplier of the mass $w$.
+\begin{center}
+\begin{tabular}{cclc}
+\toprule
+Edges&$(i,j)$& Raw cross numerators &Multiplier\\
+\midrule
+$01,01$&$(|a|,|a|)$&$(B,|a|,|a|,B)$&$2$\\
+$01,02$&$(|a|,|b|)$&$(B,|b|,|a|,\epsilon_a\epsilon_b c)$&$4(N-2)$\\
+$01,23$&$(|a|,|f|)$&$(b,\epsilon_f d,\epsilon_a c,\epsilon_a\epsilon_f e)$&
+$(N-2)(N-3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is twice \eqref{eq:form}. Let $M$ be the raw two-by-two
+numerator matrix, $R_i^\pm=2(B\pm i)$, and
+\[
+  H=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+  X=\diag(R_i^+,R_i^-)^{-1/2}\, H M H\,
+            \diag(R_j^+,R_j^-)^{-1/2}.
+\]
+Thus $X$ is exactly the cross matrix on the sum and difference axes.
+The matrices are grouped by their two product labels, using symmetry
+to compute one triangular half in the label indices. Within each
+block, the integer entries of $HMH$ can be reduced by independent
+axis sign changes, by axis interchange at product zero and by
+transposing at equal labels if we symmetrize the resulting block.
+These are the invariances established in \Sec{sec:trig}.
+The file \code{propagate.py} makes these reductions.
+For the constant block just sum the masses with these multipliers.
+
+\subsection{Integer trigonometric calculation}
+The recurrence is applied at each reduced $X$. For each angle store
+the real sine or cosine coefficient of frequency $u$ at index
+$u-r$, with $r=0$ for cosine and $r=1$ for sine.
+The frequencies range from zero to $\ell$, with parity $\ell$ and
+with sine zero omitted. For the edge with numerator $i$, scale that
+coordinate by
+\begin{equation}\label{eq:scale}
+ (R_i^+)^{((p-r)\bmod 2)/2}
+ (R_i^-)^{((q+r)\bmod 2)/2}.
+\end{equation}
+Use both edge scalings on each coefficient. The final retained
+coordinates have scaling one. In \eqref{eq:rec}, multiplication by
+a cosine changes the first exponent parity, whereas multiplication
+by a sine changes the second one because $r$ flips. Thus a radical
+in $X$ is replaced by either one or the reciprocal of $R_i^\pm$.
+The mixed derivative changes $r$ on both sides while both $p,q$
+change by one, so introduces no scaling ratio. In \eqref{eq:diagrec}
+the differentiated coefficients at frequency one also give exactly
+the stated parity change after multiplication. All factors are
+rational.
+
+In detail, in \eqref{eq:rec} use the standard product identities for
+multiplication by twice a cosine or twice a sine. In each angle
+the input frequency differs from the output by one. The input at
+frequency zero has a factor two. Use the entries of $HMH$ divided
+by two and by the indicated $R^\pm$ where required.
+The coefficient correction from the mixed derivative has sign
+negative if both output parities $r$ agree, positive otherwise, with
+factor $b$ times the two frequencies. On the diagonal
+\eqref{eq:diagrec} the four products receive factors
+$(1,-1,-1,1)/4$ times the scaled Gram entries, since the derivative
+of the sine is the cosine and that of the cosine is minus the sine.
+Only the constant coefficient survives the average. These instructions
+are implemented by \code{propagate.rule} and \code{trig.cpp}.
+
+Each coefficient is computed by a common denominator and truncated
+toward zero to a multiple of $2^{-512}$ once at the end of a
+recurrence step. The numerator arithmetic uses GMP with integer
+multipliers checked for range. To bound accumulated error use
+the ordinary $L^2$ norm on the two-angle probability torus after
+undoing the scalings. In units $2^{-512}$ start with $E_{0,0}=0$,
+take missing entries as zero and use upward integer rounding on
+\begin{align*}
+ E_{p,q}&=\ell+1+2E_{p-1,q}+a E_{p-2,q}
+                       +b\ell^2 E_{p-1,q-1} && (p>q),\\
+ E_{p,p}&=1+E_{p,p-1}+b_* E_{p,p-2} &&(p>0).
+\end{align*}
+Indeed $|J|\le1$, the mixed derivative has norm at most $\ell^2$
+on the indicated frequencies (one in the diagonal recurrence),
+and there are $(\ell+1)^2$ orthogonal coefficients, each with
+new rounding error at most one since the scalings are at least one.
+The calculation in \code{rational.py} gives $E_{p,q}<2^{372}$
+throughout. Any one real coefficient has error at most twice this
+$L^2$ bound. Thus after further truncating the retained coefficients
+to units $2^{-120}$ each has error strictly below two of the new units.
+
+\subsection{Schur tests and error allowances}
+Write $W_*=N(N-1)W$, the sum of all the multiplied masses.
+After integer accumulation, double the matrices, using the sum
+with the transpose on each equal-label block. Thus the absolute
+entry error is at most $4W_*$ in the integer representation.
+For each coordinate let $v_i$ be its squared norm in the real
+trigonometric basis times the marginal mass of its label before
+normalization. Put $s_i=\lfloor\sqrt{2^{80} v_i}\rfloor$.
+The check in \code{finish.py} verifies $\min_i s_i^2>4W_*$ for
+every nonconstant block. Divide entry $i,j$ by $s_i s_j$, round
+down to the next integer and subtract $2n I$ in each block of
+order $n$. This gives a lower bound in the positive semidefinite
+order for the true congruence since the entrywise error before
+subtraction is less than two. The constant block uses the exact
+mass matrix.
+
+All positive definiteness checks use the same elementary rule.
+With a positive pivot, form the Schur complement of order $r$,
+round the updated entries with absolute error less than one,
+and subtract $rI$. This is a lower bound for the true Schur
+complement by the row sum bound on the error norm.
+Induct from the last pivot. The large blocks use
+\code{lower.cpp}, with signed 64-bit stored entries, 128-bit
+products and updates, and range checks before narrowing.
+The smaller checks use \code{integral.schur} with unbounded integers.
+
+For completeness, in \eqref{eq:marks} the small-degree matrices are
+cleared by the recurrence for $Y_h$. With $s_i=\lfloor
+\sqrt{r_i^h}\rfloor$, use congruence by
+$\diag(r_i^{h/2}/s_i)$ and scale by $2^{120}/\sum_i d_i$,
+rounding down and subtracting the matrix order on the diagonal.
+The stronger low-degree checks of \eqref{eq:fourcosts} use exact
+cleared entries. The integral tails \eqref{eq:integral} use
+upward rounding to units of $2^{-80}$.
+
+\subsection{Reproduction}
+In the \code{circle} directory run
+\begin{Verbatim}[fontsize=\small]
+bash replay.sh 16
+\end{Verbatim}
+The argument is the number of parallel integer jobs. Python 3,
+a C++20 compiler supporting signed 128-bit integers on a 64-bit
+platform and the GMP C++ development files suffice. No numerical
+optimization is used in verification.

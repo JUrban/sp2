@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Local changes of phase without interface loss](localize/glue/README.md)**. The sharp bound holds if each sufficiently large ball uses at most six phases or an even set of 136, with choices varying freely. [Reply to the seventh reader memo](localize/READER7.md).
+
 **[Sharp density on any eight phases](localize/phases/cover/eight/finish/README.md)** by counting at contact midpoints in addition to the earlier test. Includes a finite injection theorem for seven phases and exact replay scripts.
 
 **[Sharp density on any seven aligned phases](localize/phases/cover/README.md)** by hand, stability and periodic equality on five, finite injection on six sources and a contact bonus for four. The choice of counting sites avoids the local overload.

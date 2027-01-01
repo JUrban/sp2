@@ -37,7 +37,7 @@ def run(R, n, mode=0, steps=100, wd="test", level=4):
         if not sol.success:
             print(sol.message)
             return
-        M = np.zeros((54, 54))
+        M = np.zeros((len(C), len(C)))
         M[a, b] = sol.x[:-1]
         M = 0.5 * (M + M.T)
         Z = L @ M @ L.T

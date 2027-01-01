@@ -9,7 +9,7 @@ import contextlib
 import io
 
 
-def solve(index, d=3):
+def solve(index, d=3, export=None):
     V, P, T, B, Q = calc(index)
     n = len(V)
     # Frequencies of orbits of ordered horizontal pairs.
@@ -32,7 +32,7 @@ def solve(index, d=3):
     M = sparse.csr_matrix((np.ones(len(rev)), (np.arange(len(rev)), rev)), shape=(len(rev), len(u)))
     X = cp.Variable(len(u), nonneg=True)
     Y = M @ X
-    C = [cp.sum(Y[sides[a] == 0]) == 1]
+    C = [cp.sum(Y[(sides[a] == 0) & (b == 0)]) == 1]
     for f, ts, L in blocks:
         m = len(ts)
         A = L.reshape(m * m, len(N))[:, a] / np.sqrt(N[a])
@@ -42,6 +42,8 @@ def solve(index, d=3):
             C.append(cp.reshape(F @ X, (m, m), order="C") >> 0)
     W = cp.Problem(cp.Maximize(cp.sum(Y)), C)
     value = W.solve(solver="CLARABEL")
+    if export is not None:
+        export(index, V, B, Q, harmonic, N, rep, blocks, C)
     print(
         "case",
         index,

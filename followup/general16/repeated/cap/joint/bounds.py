@@ -20,18 +20,33 @@ def cap(k):
     D = sum(C)
     assert D == F(-4, k) and D > 0
     assert C[1] > sum(-j * C[j] for j in range(2, 8) if C[j] < 0)
-    # Counts up to five, also six for k=0. Apply the two convex quadratics.
+    # The two convex quadratics apply outside the delicate six-member case.
     c, l = C[:2]
     q = sum(abs(x) for x in C[2:])
     print("slope", k, "D", D, "quadratic", c, l, q)
     e = 10**10
-    for h in range(2, 6 + (k == 0)):
+    for h in range(2, 8):
+        if h == 6 and k:
+            continue
+        qq = q
+        if h == 5 and k:
+            assert (5 * Q(38, 100) + 3) ** 2 > 24
+            assert sum(abs(C[j]) * Q(38, 100) ** (j - 2) for j in range(2, 8)) < 920
+            qq = 920
         s = (Q(isqrt((9 + h * (8 - h)) * e * e) + 1, e) - 3) / h
         x = Q(isqrt(8 * h * (h + 1) * e * e), e) - 3 * h
-        z = lambda L: h * c + l * L + q * (8 - h - 6 * L + L * L) / (h + 1)
-        V = max(h * c + l * s + q * s * s, z(x), z(x + Q(1, e)))
-        assert V < D
+        z = lambda L: h * c + l * L + qq * (8 - h - 6 * L + L * L) / (h + 1)
+        V = max(h * c + l * s + qq * s * s, z(x), z(x + Q(1, e)))
+        assert V < (D if not k else 2592 if h == 7 else 2212)
         print("size", h, "upper integer", V // 1 + 1)
+    if k:
+        assert 6 * c + l / 9 + q / 81 < 2212 and (18 + Q(1, 9)) ** 2 > 328
+        assert Q(1471) * (1 - Q(2212) / D) > 110
+        assert Q(1471, 20) / D > Q(3, 100)
+        assert Q(1472) * (Q(2592) / D - 1) < 124
+        assert Q(1472) * (8 * c / D - 1) < 248
+    else:
+        assert 8 * c == D
     if k == 0:
         return
     # Size six, centered very near the upper endpoint of the mean.

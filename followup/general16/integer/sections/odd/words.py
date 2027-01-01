@@ -37,3 +37,31 @@ for v in codes:
     encoded.append(x + 256 * w)
 assert sorted(encoded) == words
 print("presentations agree")
+# Weighted average of the row ratios. Each sign word in a block has four
+# other sign words at unit distance and the central row at unit distance.
+for h in [3, 4, 10]:
+    mass = Counter()
+    for word in words:
+        for s in (0, 1):
+            d = [((2 * (word >> j & 1) + s - a[j] + 2) % 4 - 2) ** 2 for j in range(8)]
+            mass[s, word >> 8] += h - (1 + (d[1] == 4) if sum(d) < 12 else 0)
+    total = 1 + sum(mass.values())
+    central = 16 + sum(mass.values())
+
+    def score(s, i):
+        return 16 * mass[s, i] + 1 + sum(mass[s, i ^ (1 << j)] for j in range(4))
+
+    energy = central + sum(mass[s, i] * score(s, i) for s, i in mass)
+    assert total == h * 288 - 89
+    print(
+        "multiple",
+        h,
+        "central",
+        central,
+        "maximum other",
+        max(score(*p) for p in mass),
+        "energy",
+        energy,
+        "allowance",
+        total * 256 * h,
+    )

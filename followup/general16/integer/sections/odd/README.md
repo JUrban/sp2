@@ -22,3 +22,23 @@ PYTHONPATH=../../outer python3 -B joint.py
 ~~~
 
 Neither experiment is used as a proof. A mixed set of labels need not pass the residue test and these arguments do not give general optimality.
+## A row can have too many neighbors
+
+[Two-page counterexample](excessrow.pdf) · [Binary words](binary144.txt) · [Direct check](words.py) · [Alternative coordinates](check144.py)
+
+The ratio $(16a+b)/V$ of the row count to the horizontal volume can approach **9/8** even at an occupied row. The neighboring rows of the example are well within the bound. At the smallest period shown, the central row gives 790 against 768, and the sum of the row counts weighted by their occupancies gives 384462 against 595200. Thus the averaged question in Proposition 2 of the positive result survives this example.
+
+~~~sh
+python3 -ISB words.py | diff -u words.log -
+python3 -ISB check144.py | diff -u check144.log -
+~~~
+
+The sign search is optional. The first experiment [pack.cc](pack.cc) used pairs only and stalled at 64 positions, exactly the target. [spack.cc](spack.cc) allows singles as well and quickly finds 144 signed marks. Their geometry on two orthonormal bases in four dimensions is exactly Hamming distance on four coordinates. The input in the short paper uses this simpler presentation. No optimality claim about the size of a length-twelve code is required. With GCC on this system the following commands reproduce the chosen solution.
+
+~~~sh
+tmp=$(mktemp -d)
+g++ -std=c++17 -O3 spack.cc -o "$tmp/spack"
+"$tmp/spack" 3 2048 46 77 4000 | tail -1 | cut -d' ' -f3- | diff -u code144.txt -
+~~~
+
+The earlier [pair relaxation](blank.py) is only a numerical screen of an empty row. With the quotient groups of [the small-period test](../torus/README.md) it usually leaves room above the target. Use NumPy and SciPy with PYTHONPATH set to ../torus and ../../outer. Its four columns are unrestricted, even total squares, paired directions, and paired with even total squares.

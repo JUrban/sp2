@@ -1,5 +1,7 @@
 # Repeated contacts and arithmetic structure
 
+**[A single exceptional pair](digits/graph/common/README.md)** · [Proof and averaged theorem](digits/graph/common/onepair.pdf). If only one squared distance is not even, the draft gives the exact maximum density at each reduced denominator of half that distance from sixteen on. At an odd eighth the density ratio is $1/\sqrt5$. With a small fraction of exceptions inside the common even neighbors the additional cost is linear in that fraction. No band rule is needed.
+
 **[A simultaneous estimate on exterior translates](digits/graph/arcs/README.md)** · [13-page proof](digits/graph/arcs/widths.pdf). The latest denominator reduction for the entire packing in the complementary bands gives one explicit 216,734-bit integer clearing every squared distance, with at most 76 powers of two. It uses a sum over all high-order characters in place of controlling one shift at a time. This result still assumes the bands on every pair.
 
 **[A single rational lattice in the complementary bands](digits/graph/last/README.md)** · [23-page proof](digits/graph/last/onegrid.pdf). At mass at least 15.998 the entire center set belongs to a translate of a rational lattice with absolutely bounded Gram denominator. Even one irrational squared distance forces a strict gap. The conclusion needs no input period and leaves only a finite list of ambient grids up to isometry. The density problem for subsets of those grids is open.

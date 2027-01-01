@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A single exceptional pair](repeated/digits/graph/common/README.md)** · [Proof and averaged theorem](repeated/digits/graph/common/onepair.pdf). If only one squared distance is not even, the draft gives the exact maximum density at each reduced denominator of half that distance from sixteen on. At an odd eighth the density ratio is $1/\sqrt5$. With a small fraction of exceptions inside the common even neighbors the additional cost is linear in that fraction. No band rule is needed.
+
 **[A periodic obstruction to the individual row bound](integer/sections/odd/excessrow.pdf)** · [Symmetric variant](integer/sections/odd/symmetry.md). With both odd residues the needed score can be exceeded by nearly one eighth even on two scaled copies of $E_8$. This happens at an occupied row. The example has low overall density and leaves the averaged test open.
 
 **[A sharp row test without periods](integer/sections/odd/README.md)** · [Proof](integer/sections/odd/rows16.pdf). At each occupied vertical row count its horizontal positions and those of its unit-step neighbors. Certain shifted parity patterns, sets of up to eight neighboring residues, or a common local unscaled $E_8$ grid suffice. Vertical squared distances must be integers. These tests can differ between rows.

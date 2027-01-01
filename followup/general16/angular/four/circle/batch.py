@@ -21,7 +21,7 @@ def file(path, i, j, k):
     return path / f"gram-{i}-{j}-{k}.out"
 
 
-def run(data, binary, path, threads, top=999, start=28, cut=120):
+def run(data, binary, path, threads, top=999, start=2, cut=999):
     t0 = perf_counter()
     path.mkdir(parents=True, exist_ok=True)
     bs, C, H = pr.head(data, cut, top, start)
@@ -44,7 +44,7 @@ def run(data, binary, path, threads, top=999, start=28, cut=120):
     print("completed", len(jobs), "jobs", flush=True)
 
 
-def matrices(path, bs, C, t, start=28):
+def matrices(path, bs, C, t, start=2):
     files = {}
     for i, j, k, _ in chunks(C):
         f = file(path, i, j, k).open()

@@ -790,3 +790,169 @@ end is marked. Applying \eqref{eq:fourcosts} once to each end now
 costs at most $(2\cdot12+926)/1000=0.95$. For $q\ge7$ all
 transverse degrees are at least seven, so using $330/1000$ twice
 suffices at every $p$. This proves Proposition~\ref{prop:shared}.
+
+\section{Disjoint pairs via dimension four}\label{sec:disjoint}
+
+For two independent uniform two-frames in dimension $n$ write
+$\mu_n$ for the law of the cross Gram matrix $X$. Set
+$\Delta=\det(I-X\trans X)$. On the open ball of strict contractions,
+\[
+ d\mu_n=\frac{(n-2)(n-3)}{4\pi^2}
+                      \Delta^{(n-5)/2}\,dX\qquad (n=4,16).
+\]
+Indeed the first column $x$ of $X$ is the projection onto two coordinates
+of a uniform unit vector in dimension $n$, with density
+$(n-2)(1-|x|^2)^{(n-4)/2}/(2\pi)$. For the second column use the
+same formula in dimension $n-1$, followed by the linear map with
+positive matrix $(I-xx\trans)^{1/2}$. Multiplying densities gives
+the claim. In particular $d\mu_{16}=91\Delta^6d\mu_4$.
+
+For arbitrary unit coefficient vectors on the two sides in type
+$(p,q)$, using orthonormal coordinates, let $K(X)$ denote the
+resulting scalar cross kernel. Its squared integral under $\mu_{16}$
+is $1/D_{p,q}$ by \Lem{lem:averaging}. Thus
+\[
+ P(X)=\Delta^3 K(X),\qquad
+ \norm{P}_{L^2(\mu_4)}^2=\frac{1}{91D_{p,q}} .
+\]
+This is an even polynomial of degree at most $k=p+q+12$ in the
+required even types.
+
+\begin{lemma}\label{lem:four}
+Let $P$ be any even polynomial of degree at most $k$ with $k$ even,
+and $S_k=\binom{k+3}{3}$. For a strict contraction $X$ put
+\[
+ g(X)=\tr(X\trans X)-2(\det X)^2+2|\det X|\sqrt\Delta .
+\]
+Then $g>0$ for $X\ne0$, and
+\[
+ |P(X)|^2\le S_k\norm P_{L^2(\mu_4)}^2
+  \begin{cases}
+  2(k+3)/(\pi g(X))&X\ne0,\\
+  (1+k/2)^2&X=0 .
+  \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Identify $\R^4$ with the quaternions and the first coordinate plane
+with $\C$. Projecting a uniform rotation to this plane gives $\mu_4$.
+Use independent left and right multiplications by uniform unit
+quaternions. They give a uniform rotation since their joint action
+is transitive on oriented two-frames. In fact left multiplication
+can match the first vector and the stabilizer acts by quaternion
+conjugation on its orthogonal complement, transitively on the unit
+sphere there. Writing each quaternion as $u+v\mathbf j$, $u,v\in\C$,
+gives the real map
+\[
+  \zeta\longmapsto a\zeta+b\bar\zeta,\qquad
+  a=\cos\alpha\cos\beta\,e^{\imag A},\qquad
+  b=\sin\alpha\sin\beta\,e^{\imag B}.
+\]
+Indeed the coefficients are $u_1u_2$ and $-v_1\bar v_2$.
+The phases $A,B$ are independent uniform angles, independent of
+$\cos^2\alpha,\cos^2\beta$, themselves independent uniform variables
+on $[0,1]$ with $\alpha,\beta\in[0,\pi/2]$. Every strict contraction
+occurs in this parametrization by compactness and full support.
+Writing $u=\cos^2\alpha$, $v=\cos^2\beta$, we obtain
+$\det X=u+v-1$, $\Delta=(u-v)^2$ and
+\[
+   \max(\sin^22\alpha,\sin^22\beta)=g(X).
+\]
+Both sines can vanish only at $X=0$ or on the boundary.
+
+At fixed $\alpha$ we have a polynomial of degree at most $k$, of
+even parity, on the uniform $S^3$ with coordinates given by
+$(\cos\beta\,e^{\imag A},\sin\beta\,e^{\imag B})$.
+The squared norm of evaluation is $S_k$, by rotation invariance
+and integration of the diagonal of the projection. Indeed even
+polynomials through $k$ are restrictions of homogeneous polynomials
+of degree $k$, and restriction is injective on the latter.
+Consequently evaluation in these three variables costs at most
+$S_k$ in squared norm.
+
+For fixed $\beta,A,B$, multiply the trigonometric polynomial in
+$\alpha$ by $\sin 2\alpha$. The result has at most $k+3$ even
+frequencies, from $-k-2$ to $k+2$. Cauchy--Schwarz bounds the
+square of its value by $k+3$ times the circular mean square.
+Integrate this inequality in $\beta,A,B$. The four quadrant integrals
+in $\alpha$ are equal since signs can be absorbed in the phases.
+On the first quadrant $\sin^2 2\alpha\le\sin 2\alpha$, the latter
+giving exactly the probability density of $\alpha$. Combining with
+the preceding evaluation bound gives the factor
+$2(k+3)/(\pi\sin^22\alpha)$. Interchange $\alpha,\beta$ if needed.
+
+At $X=0$ take $\alpha=0,\ \beta=\pi/2$. Average the polynomial
+over $A,B$ first, preserving its value there and decreasing the
+integrated square. Only equal powers of each complex coefficient
+and its conjugate remain, giving a polynomial of degree at most
+$k/2$ in $u=\cos^2\alpha$. On the uniform interval the squared norm
+of evaluation at one is $(k/2+1)^2$ by summing $2j+1$ for the
+shifted Legendre polynomials of degrees $0\le j\le k/2$. Use this
+bound after the $S^3$ estimate.
+\end{proof}
+
+\subsection{The comparison on four labels}
+Let $P_i$ be the marginal probability of absolute product $i$.
+For disjoint ordered edges $01,23$ of the law, form two nonnegative
+symmetric matrices on the labels. Their $i,j$ entries are the
+expectations with the corresponding two label indicators of
+\[
+    \ones_{\{X=0\}},\qquad
+    \frac{\ones_{\{X\ne0\}}}{\Delta^3\sqrt{g(X)}}
+\]
+respectively, setting the second expression to zero at zero.
+Here $X$ is the cross Gram matrix of the orthonormal frames,
+a strict contraction by positive definiteness in \Sec{sec:law}.
+The integer comparison in \code{fourtail.estimate} gives upper
+bounds $\diag(P_i)/2500$ and $5\diag(P_i)$ in the positive
+semidefinite order. In detail, for \eqref{eq:gram} put
+\begin{align*}
+ x&=(B^2-a^2)(B^2-f^2),\qquad v=(be-cd)^2,\\
+ y&=B^2(b^2+c^2+d^2+e^2)
+      -2B(a(bc+de)+f(bd+ce))+2af(be+cd).
+\end{align*}
+Then $\tr(X\trans X)=y/x$, $(\det X)^2=v/x$ by changing each
+edge to an orthonormal frame. The square root in the positive
+term of $g$ is rounded down at scale $10^{14}$ before division
+by $x$, and the second integrand is rounded up at that scale.
+For the resulting upper bounds it suffices to test nonnegative
+vectors, by entrywise nonnegativity.
+
+Take the norms of the coefficient vectors separately at each
+label, so that their squared sum weighted by $P_i$ is the form
+$I$ of \eqref{eq:form}. Apply \Lem{lem:four} bilinearly at each
+pair of labels, i.e., to the kernel with the two specified unit
+vectors. Since $\pi>3$, the absolute disjoint contribution relative
+to $I$ is at most
+\begin{equation}\label{eq:disjoint}
+ c_N\sqrt{\frac{S_k}{91D_{p,q}}}
+       \left(\frac{1+k/2}{2500}+5\sqrt{\frac{2(k+3)}3}\right).
+\end{equation}
+For fixed $q$ this expression decreases with $p$. On increasing $p$
+by one, the numerator after squaring grows by at most
+$(1+1/(k+1))^5$. The dimension in \eqref{eq:dimension} grows by
+at least $(1+1/(k+1))^{14}$ by inspection of its linear factors.
+On incrementing both indices along the diagonal the corresponding
+bounds are $(1+2/(k+1))^5$ and $(1+1/(k+1))^{25}$.
+This proves both monotonicity claims.
+
+The test \code{fourtail.cutoffs} compares \eqref{eq:disjoint}
+strictly with the margins of Proposition~\ref{prop:shared} by
+squaring with sign checks. At $p=q=29$ the diagonal already passes.
+For $q\le6$ retain all $p<80$ regardless of this comparison.
+Closing downward for the recurrence gives the following last values
+of $p$ for finite evaluation, in increasing order of $q$.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$q$ & Last $p$ retained\\
+\midrule
+$0$--$6$ & $292,\ 223,\ 182,\ 154,\ 134,\ 118,\ 105$\\
+$7$--$13$ & $64,\ 58,\ 54,\ 50,\ 46,\ 43,\ 41$\\
+$14$--$20$ & $39,\ 37,\ 35,\ 33,\ 32,\ 31,\ 30$\\
+$21$--$28$ & $29,\ 28,\ 28,\ 28,\ 28,\ 28,\ 28,\ 28$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Outside this list the two estimates prove positivity of
+\eqref{eq:form} in all required types.

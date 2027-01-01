@@ -104,7 +104,7 @@ def labels(p, q, t):
     return [m for m in range(0, h + 1, 2) if (m or not q % 2) and (t or m % 4 == 0)]
 
 
-def head(data, cut=120, top=999, start=28):
+def head(data, cut=999, top=999, start=2):
     bounds = cutoffs(data)
     if top < bounds[0]:
         bounds = [min(v, top) for q, v in enumerate(bounds) if top >= q]

@@ -66,7 +66,7 @@ struct mode {
   vector<row> index;
   vector<int> out_row, out_col;
   vector<Z> sums;
-  rule R[2][2];
+  rule R[2][2]{};
   mode(int p, int q, int i, int j, int from) : p(p), q(q), h(p - q), n(h + 1) {
     for (int k = 0; k < n; k++)
       index.emplace_back(h, k);

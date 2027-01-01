@@ -1,0 +1,688 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Calibrated contact windows on the reciprocal Barnes-Wall grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CALIBRATED WINDOWS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\lvl}{\operatorname{lev}}
+\newcommand{\ind}{\mathbf{1}}
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+Calibrated contact windows on the reciprocal grid\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+Three phases, ten exact completions and one simultaneous obstruction\par}
+\bigskip
+
+Let $B$ be the Barnes--Wall lattice in dimension 16 with minimum
+length two and let $G=B^*$. Call a coset of $B$ in $G$ a phase.
+At any probe in $G$, count the points of a separated subset of $G$
+at squared distance $j$ by $m_j$. Separation means distance at least
+two. We study
+\begin{equation}\label{W}
+ W_s=4320(1-s)m_0+(135-120s)m_2+\frac{135}{16}m_3+s m_4.
+\end{equation}
+The parameter $s$ measures how much of the weight at an occupied
+Barnes--Wall site comes from the contact shell. The question is
+whether $W_s\le4320$ holds everywhere for some $s\in[0,1]$.
+This would imply sharp packing density on the entire grid by summing
+over probes. We leave that question open.
+
+\begin{theorem}\label{results}
+Let the probe be the origin. Take two phases $a,b$ of shortest
+squared length two whose sum $c$ has shortest squared length three.
+For subsets of $a\cup b\cup c$ the inequality $W_s\le4320$ holds
+for every $s\in[3/8,1]$. The endpoint $3/8$ is best possible,
+even allowing the test on the full grid to have arbitrary angular
+weights with the same total and the same weight at zero $4320(1-s)$.
+\end{theorem}
+
+The extremal example has $(m_2,m_3,m_4)=(17,256,1680)$.
+It comes from one entire column and sixteen rows of a partially
+filled $32$ by $32$ array. Sections~2--3 give a counting proof.
+The three phases here are relative to the probe. Restricting them
+there is a local hypothesis.
+
+\begin{itemize}
+\item Sections~4--5 let the contacts use \emph{all} phases.
+They give exact maxima from $210$ to $528$ for extensions of
+the ten examples in \cite{mixed} specified in Table~\ref{ten}.
+For those fixed inner sites, even arbitrary deletions on the third
+shell preserve the bound at $s=5/16$.
+\item Sections~6--7 give a rational assignment of single and pair
+weights scoring $343/256$ of the target simultaneously for
+\emph{all} $s$. This is an obstruction for a specified matrix
+relaxation. It persists under extra joint incidence conditions.
+It supplies no separated set violating the proposed inequality.
+\end{itemize}
+\newpage
+\section{Why this line suffices}
+
+Number the coordinates by $\F_2^4$ and use decimal notation for
+their indices. Add indices by binary exclusive or. In the coordinates
+of \cite{law}, with $D_{16}$ the integers of even coordinate sum,
+\[
+ G=D_{16}+\tfrac12\{\text{binary affine masks}\},\qquad
+ B=H\cup(H+\tfrac12\ones),\quad
+ H=\{x\in D_{16}:\textstyle\sum_i x_i i=0\text{ in }\F_2^4\}.
+\]
+Thus $2G\subset B\subset G$, with $[G:B]=256$. For $x\in G$
+the phase is given by the slope of the mask $2x\bmod2$ and the
+index sum of the odd entries of $\lfloor x\rfloor$. The carry on
+adding masks has index sum zero. Squared norm modulo two is constant
+on each phase. We use the elementary shell data from \cite{law},
+per phase, with the origin as probe,
+\[
+\begin{array}{c|r|rrrrr}
+\text{shortest squared norm}&\text{phases}&0&2&3&4&5\\\hline
+0&1&1&0&0&4320&0\\
+2&135&0&32&0&3840&0\\
+3&120&0&0&512&0&18432
+\end{array}
+\]
+
+Suppose weights through squared norm four, of total $256\cdot4320$,
+give at most $4320$ on each separated set. Each of the 256 phases
+has to attain equality. Average the weights over grid symmetries.
+The resulting weights are constant on each of the shells two and
+three and separately on the contacts in $B$ and outside $B$.
+For a finite check of these four orbits see Section~7. The
+symmetries there permute the first shells, which suffices since the
+test only involves these shells.
+
+The two contact weights coincide. Interchange coordinates 0 and 1
+of $B$. The resulting lattice still lies in $G$ since its
+fractional mask is constant. Its index is still 256, so every
+coset must attain equality. Some of its contacts now lie outside
+$B$, for instance the image of the indicator of $\{0,2,4,6\}$.
+Comparing both tests at the origin proves the assertion. The three
+equality equations in the table give exactly \eqref{W}. This
+reduction works even for signed weights.
+
+Conversely, for any $s$, summing a valid \eqref{W} bound over a ball
+of probes gives upper center density $16/256=1/16$, since $G$ has
+center density 16 and the boundary error is of order $R^{15}$
+at radius $R$. The same estimate holds uniformly in the translate
+of the ball.
+
+\newpage
+\section{An array of 512 positions}
+
+Call vectors of squared norm two roots. Denote the 32 roots
+in $a$ and in $b$ by $R$ and $S$ respectively, and the 512 positions
+of squared norm three in $c$ by $C$. Each root set is the union
+of 16 orthogonal antipodal pairs. Indeed the squared lengths of
+both the sum and the difference of distinct nonopposite roots there
+are at least four. A root $r\in R$ and a root $q\in S$ have product
+$\pm 1/2$, since $|r\pm q|^2$ are both odd and at least three.
+
+In row $r$ and column $q$ enter $r+q$ if $r\cdot q=-1/2$, and
+leave the cell blank otherwise. Each row or column has 16 entries.
+An entry pairs to $3/2$ with its own two roots. No vector of
+squared norm three can do this with two distinct roots of the
+same frame. Thus the array has distinct entries and lists all of
+$C$. A root excludes precisely its own row or column by separation.
+For example $r'\cdot(r+q)\le1/2$ when $r'\ne r$ is another row
+index.
+
+\begin{lemma}\label{contacts}
+The contacts of phase $a$ are exactly
+\[
+             d=r+q+q'
+\]
+from two different entries in a row $r$. Each excludes precisely
+those two entries in $C$ and the two column roots $q,q'$.
+The analogous assertion holds with rows and columns exchanged.
+\end{lemma}
+\begin{proof}
+The two column roots are not opposite, hence orthogonal.
+Thus $|d|^2=4$ and $d$ pairs to $5/2$ with the two entries.
+It pairs to $3/2$ with $q,q'$, to at most $1/2$ with every other
+column root, and to at most one with each row root. For an entry
+in column $q$ in a different row $r'$ we have $d\cdot r'\le0$,
+since $q\cdot r'=-1/2$. Likewise in column $q'$. Hence $d$ pairs
+to at most $3/2$ with every other entry. The excluded pair recovers
+the construction uniquely. The count $32\binom{16}{2}=3840$
+exhausts the contacts of phase $a$.
+\end{proof}
+
+Choose $p$ row roots and $q$ column roots in a separated set.
+Every crossing of the selected rows and columns is filled, since
+a positive product would violate separation. If $pq>0$ the two
+selected lists contain no opposites. The product of their sums
+is $-pq/2$, and the squared lengths are $2p,2q$. Consequently
+$pq\le16$ and $p+q\le17$.
+\newpage
+\section{An exact completion formula}
+
+Let $h$ count further entries of $C$ omitted, beyond those in
+the selected rows and columns. Then
+\begin{align}
+ m_3&=512-16(p+q)+pq-h,\label{miss}\\
+ m_4&\le p\binom{16-q}{2}+q\binom{16-p}{2}+\frac{15h}2
+        \label{pair}\\
+    &=120(p+q)-\frac{pq}2(62-p-q)+\frac{15h}2.\notag
+\end{align}
+Terms with zero prefactor are read as zero. For $h=0$ the
+upper bound is attained for \emph{every} separated choice of
+the roots.
+
+Indeed contacts on a selected row can use only unselected columns.
+For a contact on an unselected row both entries must be further
+omissions. Fix such an omission $y=r+t$. Through it every contact
+has form $y+z$ for a root $z$ of one of the two frames, with
+$z\cdot y=-1/2$. Two such roots have nonpositive product by
+separation. Add also $r,t$ to this list of roots. It stays
+separated, since the extra column indices are incident to $r$
+and differ from $t$, and likewise with row indices. By the
+preceding bound on the sum of the two populations, at most
+$17-2=15$ contacts use $y$. This proves \eqref{pair} by counting
+both entries of every such contact.
+
+For attainment include all contacts from the first two terms.
+Within either phase separation holds automatically. Across phases
+take contacts $r+u+u'$ and $t+v+v'$ on a selected row $r$ and a
+selected column $t$. We have $r\cdot t=-1/2$, the four products
+between different roots of the same frame are nonpositive and
+the four remaining products are at most $1/2$ each. The contact
+product is at most $3/2$. Lemma~\ref{contacts} verifies separation
+from the chosen roots and all remaining entries.
+
+Substituting gives
+\[
+ W_s-4320\le pq\left(\frac{135}{16}-\frac{s}2(62-p-q)\right)
+                   -h\left(\frac{135}{16}-\frac{15s}2\right).
+\]
+This proves Theorem~\ref{results}. One root and the sixteen indices of the
+other frame incident to it attain equality at $s=3/8$, and
+violate the inequality at every smaller $s$.
+
+\newpage
+\section{Freeing the contacts from the two frames}
+
+Consider the following ten choices from \cite{mixed}. Number the bits
+of a coordinate from zero. Let $j(i)$ denote the top two bits of
+$i$ as an element of $\F_2^2$. The four rows, indexed by
+$k=0,1,2,3$, are the roots
+\[
+ r_k(i)=\begin{cases}
+  (-1)^{k\cdot(j(i)+j(12))}/2 & i\text{ even},\\
+  0 & i\text{ odd}.
+ \end{cases}
+\]
+The columns in order are $-e_{12+2j}\pm e_{1+2j}$ for $j=0,1$,
+minus before plus. Take the first $p$ rows and first $q$ columns
+for $1\le q\le p\le4$. Use the same $C$ as before.
+
+\begin{theorem}\label{free}
+For these roots and $h=0$ the maxima in \eqref{pair} remain
+exact when contacts can use \emph{any} phase of $G$. For arbitrary
+$h$ and arbitrary contact phases one has
+\[
+      m_4 \le m_4^{\max}(0)+\frac{1063}{40}\,h,\qquad
+      312m_2+27m_3+m_4\le13824.
+\]
+Thus $s=5/16$ works for these ten choices, and is best possible
+among them. The third shell is still required to lie in $C$.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{ccrrrrrr}
+\toprule
+$p$&$q$&$m_3$& candidates & maximum $m_4$ & least $s$ &
+ overloaded & excess\\\midrule
+1&1&481&210 &210&$9/32$&210&420\\
+2&1&466&574 &301&$135/472$&280&490\\
+2&2&452&896 &364&$135/464$&334&536\\
+3&1&451&1200&393&$135/464$&249&486\\
+3&2&438&1474&429&$45/152$&303&514\\
+3&3&425&1998&468&$135/448$&288&480\\
+4&1&436&2100&486&$45/152$&177&444\\
+4&2&424&2320&496&$135/448$&211&448\\
+4&3&412&2784&510&$27/88$&192&396\\
+4&4&400&3504&528&$5/16$&72&288\\\bottomrule
+\end{tabular}
+\caption{Completions with $h=0$. Candidates pass the checks against
+the two shorter shells. The last columns measure the explicit
+two-frame completion by the rule of Section~6.}\label{ten}
+\end{table}
+\newpage
+\subsection*{Proof of the exact maxima}
+
+The lower bounds were proved in Section~3. For each upper bound
+form the graph on the candidate contacts with edges at distance
+strictly below two. A clique is worth at most one. For the last
+three rows use also this inequality. Take two five-cliques
+$A\cup\{x\}$ and $D\cup\{z\}$, with $x,z$ adjacent. Take $e$
+adjacent to every member of $A$ and $D$. Writing $I$ for a
+separated subset gives
+\[
+   |I\cap(A\cup\{x\})|+|I\cap(D\cup\{z\})|+\ind_{e\in I}\le2 .
+\]
+Indeed if $e$ is present, only $x,z$ remain possible in the two
+cliques, and at most one is present. Entries appearing in both
+cliques are counted with multiplicity.
+
+In each case \code{cover.py} reconstructs the candidate set using
+\code{gridspace.py} in doubled coordinates. It checks a list of
+these inequalities with positive rational multipliers. Each vertex
+receives weight at least one, and the total cost equals the column
+of exact maxima. This verification needs no assumption that all
+cliques were found. In the $4,4$ case the ordinary fractional
+clique calculation gave about $533.33$ numerically. The paired
+inequalities remove this slack.
+
+\paragraph{One more shell.}
+In the notation of \cite{law}, a nonnegative radial test through
+squared norm five, normalized to bound one with total 256, has
+weights
+\[
+    1-s,\quad(1-8s/9)/32,\quad(1-b)/512,\quad s/4320,
+              \quad b/18432
+\]
+by the phase table. Here $b$ denotes a fraction, independent of
+the earlier column label. With the single row $r_0$ take fifteen
+or sixteen incident columns and the completion in Section~3.
+The exact construction in \code{fivecheck.py} orders the incident
+columns by grid enumeration, then adds all compatible norm-five
+positions from the row-plus-column phase. It checks every distance
+and gives
+\[
+\begin{array}{rrrr|l}
+m_2&m_3&m_4&m_5&\text{necessary}\\\hline
+16&271&1575&9776&s\ge (135+5b)/368\\
+17&256&1680&9200&s\ge 3/8-b/96 .
+\end{array}
+\]
+The lines meet at $b=18/53$, proving $s\ge315/848$ even with
+a fifth shell.
+
+\newpage
+\section{How many contacts can an omitted entry buy?}
+
+For any phase $c$ of shortest squared norm three let $C$ be its
+512 shortest positions. Write $n_c$ for the number present.
+For $y\in C$ let $t_y,u_y$ count selected contacts $d$, of
+\emph{any} phase, with $y\cdot d=5/2,2$ respectively.
+
+\begin{lemma}\label{cap}
+For every separated set one has
+\[
+  t_y\le16,\qquad 8t_y+u_y\le227,\qquad
+                  16m_4\le227(512-n_c).
+\]
+\end{lemma}
+\begin{proof}
+For the first assertion the vectors $d-y$ in the first count
+are roots, have pairwise nonpositive products and pair to $-1/2$
+with $y$. Projecting to $y^\perp$ gives strictly negative products
+between distinct vectors. In dimension fifteen there are at most
+sixteen of these, since any affine dependence would give disjoint
+convex combinations with equal value and negative mutual product.
+
+The middle assertion uses an integer Gram certificate given below.
+For the last assertion, fix $d$. Its products on $C$ are either
+all integral or all half-integral and nonintegral. Their absolute
+values are at most $5/2$ by the minimum of $G$. On $C$ the sums
+of squares and fourth powers are $384$ and $768$, by Lemma~2
+of \cite{mixed} (the moment identities there). Thus in the
+integral case there are sixteen products equal to two, by
+antipodality. In the other case there are two equal to $5/2$.
+In either case $d$ contributes sixteen on summing the middle
+inequality, and only missing entries contribute.
+\end{proof}
+
+\paragraph{Finishing Theorem~\ref{free}.}
+Separate off all contacts compatible with the full set of entries
+allowed by the chosen roots. They contribute at most $m_4^{\max}(0)$.
+Charge each remaining contact equally to the further omissions
+that it excludes. Among contacts with integral products with $C$
+and compatible with the roots, the computation in
+\code{Board.case} checks that at most eight of the sixteen
+exclusions lie on the initially removed rows or columns, never
+exactly seven. At each remaining entry at most 27 contacts
+have eight there. The nonintegral contacts cost at most one
+each at a given further omission. The total price there is at most
+\[
+ t_y+\frac{u_y}{10}+27\left(\frac18-\frac1{10}\right)
+ \le\frac{227+2\cdot16}{10}+\frac{27}{40}=\frac{1063}{40}<27 .
+\]
+This proves the two bounds by Table~\ref{ten} and \eqref{miss}.
+
+\newpage
+\subsection*{Verifying the cap inequality}
+
+Here and in the remaining checks coordinates in files are doubled.
+Take a fixed $y$ of squared norm three as in \code{block.py}.
+All such $y$ are equivalent by the grid permutations in Section~7.
+For the two product levels $5/2$ and $2$ the numbers of candidate
+contacts are $1080$ and $7695$. The latter split as $135$ in $B$
+and $7560$ outside. Put $w_d=8$ on the first level and $1$ on
+the second. The certificate assigns integer row vectors $Q_d$
+of length $8775$ such that, for $L=30\,000\,000$,
+\begin{align*}
+ |Q_d|^2+L^2 w_d^2 &<228L^2w_d ,\\
+ Q_d\cdot Q_e+L^2w_d w_e&\le0
+                    &&(|d-e|\ge2).
+\end{align*}
+Consequently for a nonempty separated subset $I$ of total weight
+$W$ we have
+\[
+ 0\le\left|\sum_{d\in I} Q_d\right|^2 < L^2 W(228-W).
+\]
+Integrality yields $W\le227$.
+
+For clarity, the following describes the compression in
+\code{block.txt}. The five orthogonal maps stored at scale four
+fix $y$ and permute the candidates in the three stated classes.
+From the specified base in each class, traversal gives a map $T_d$
+taking that base to $d$. A base row is specified on $58,21,143$
+representatives respectively. The verifier obtains its remaining
+entries by invariance under the closed walks
+$T_d g T_{dg}^{-1}$, using right actions, for all five generators
+$g$. It checks the assignments on every such walk. Transport
+the base row by $T_d$ to get $Q_d$. The closed walk conditions
+give equivariance under each generator, so checking the stated
+representative pairs suffices. For the norms the code uses Python
+integers. Their maximum is below $2^{63}$, which also bounds the
+absolute sum in every scalar product by Cauchy--Schwarz.
+
+The entire calculation of this section uses just
+\code{block.py}, \code{block.txt} and \code{gridspace.py} with
+NumPy. The largest signed surplus in the off-diagonal check is
+$-34\,073\,531\,424$.
+
+\paragraph{A test with unrestricted phases.}
+At a vacant probe the last inequality of \Lem{cap} alone implies
+$W_{3/8}\le4320$ whenever for \emph{some} phase $c$ of shortest
+squared norm three we have
+\[
+  3840m_2+360(m_3-n_c)\le 133(512-n_c).
+\]
+Indeed $16m_4+3840m_2+360m_3\le184320$ then follows by addition.
+Only the number in a single phase is needed here.
+
+\newpage
+\section{The incidence counts and a simultaneous obstruction}
+
+Write $P$ for the 4320 contacts in $B$. For $p\in P$, count
+selected sites in three classes,
+\[
+\begin{array}{c|c|c|r|r}
+ \text{count}&\text{set}&\text{required product with }p&
+  \text{sites per }p& p\text{'s per site}\\\hline
+ k& D=\{\text{contacts outside }B\}&3&960&8\\
+ m& U=\{\text{roots}\}&2&30&30\\
+ n& Y=\{\text{squared norm three}\}&2&1920&135
+\end{array}
+\]
+These multiplicities are relative to the original phase. We give
+the precise numerical check below. They imply the identity
+\[
+ 16(W_1-4320)=\sum_{p\in P\text{ unoccupied}}(2k+8m+n-16).
+\]
+Every incidence excludes $p$. In Table~\ref{ten} the overload count
+is the number of positive summands and the excess is their sum.
+For example at $(4,4)$ the $72$ overloaded positions all have
+$(k,m,n)=(2,0,16)$. Their excess is $288$ while the total deficit
+elsewhere is $5040$. At $(1,16)$ there are no positive summands.
+The full joint distributions are in \code{joint.log}.
+
+\paragraph{The relaxation.}
+Take formal indicators $X_z$ on $P,D,U,Y$, with the origin vacant.
+Use a linear functional $\EE$ through degree two, with
+$\EE 1=1$. Require
+\begin{enumerate}
+\item $\EE X_z^2=\EE X_z$, $\EE(X_zX_w)=0$ for distinct sites at
+distance below two, and
+$0\le \EE(X_zX_w)\le\min(\EE X_z,\EE X_w)$.
+\item $\EE L^2\ge0$ for every affine form $L$.
+\item At each $p$, first and second moments of $(k,m,n)$ come
+from a probability distribution on triples separately realizable
+by separated sets at $p$.
+\item For every $p$ and each site $z$ with positive mass, use
+$\EE_z F=\EE(X_z F)/\EE X_z$. Impose
+\[
+ \EE_z(k+4m)\le8,\quad \EE_z(8m+n)\le16,\quad
+ \left|\EE_z\sum_{d\cdot p=3}(4d-3p)X_d\right|
+                 \le\sqrt{28}\,(8-\EE_z k).
+\]
+\end{enumerate}
+\newpage
+The last condition uses the original coordinates. It follows
+because the indicated vector sum for an actual set has squared length at most
+$4k(8-k)$ and $k$ is an integer from zero to eight. The first
+two marked inequalities are proved in \cite{intrusion}.
+We may further impose the bounds $m_2\le32$, $m_3\le512$,
+$m_4+15m_2+m_3/40\le4320$ in expectation and conditioned
+on any selected site. Include also for each selected $y\in Y$
+the common-contact bound from \cite{intrusion},
+\[
+ \EE_y\sum_{d\in D:\,|d-y|=2}
+       \#\{p\in P:p\cdot y=2,\ p\cdot d=3\}\, X_d \le1074 .
+\]
+
+\begin{theorem}\label{witness}
+All these tests admit a single rational assignment with
+deterministic class totals through second moments,
+\[
+       (P,D,U,Y):\qquad (0,2280,19,382).
+\]
+For every real $s$ it gives
+\[
+    \EE W_s=\frac{46305}{8}=\frac{343}{256}\cdot4320,
+    \qquad \EE W_s^2=(\EE W_s)^2 .
+\]
+\end{theorem}
+
+This includes the squared count test which maximizes
+$\EE W_s^2/\EE W_s$. A floating point scan on the mesh $0.05$
+in a weaker relaxation gave the lowest sample near $s=0.65$,
+about $5839$, compared to about $6458$ at one. Those estimates
+carry solver warnings and play no role in the theorem.
+The witness instead uses $2280=120\cdot19$ to eliminate the
+dependence on $s$ exactly.
+
+\paragraph{Realizing each triple.}
+The ten atoms supplied with the witness occur among
+$(k,0,n)$ for $k\le8,n\le16$, $(0,1,n)$ for $n\le8$,
+$(k,1,0)$ for $k\le4$, and $(0,2,0)$. At $p=2e_0$
+take eight contacts with entry $3/2$ at zero and half signs
+on the other seven indices of a linear hyperplane, using a Walsh
+matrix of order eight with constant column removed and a remaining
+column negated. Take sixteen norm-three sites with unit entry at
+zero and opposite pairs of orthogonal half words on the complementary
+hyperplane, negating one column for odd parity. All cross products
+are $3/2$. Add the root $e_0+e_j$ and retain only one family with
+negative sign at index $j$ on its support. This permits four contacts
+or eight norm-three sites. For two roots use $e_0\pm e_j$ alone.
+
+\newpage
+\section{Proof and verification of Theorem~\ref{witness}}
+
+In \code{verify.py} we check \code{solution.txt} on the $588\,480$
+positions enumerated by \code{gridspace.py}. The nonzero
+marginals are uniform on each of $D,U,Y$, with masses $d_a/N_a$
+where $d_a$ is the stated class total and $N_a$ its size.
+Pairs involving $P$ have zero weight.
+
+\paragraph{Ordered pair cells.}
+Five orthogonal transformations act transitively on each of
+$P,D,U,Y$. This is checked by explicit permutation and connectivity.
+For each first class $a=D,U,Y$ choose the given base $v_a$, and
+five more maps fixing it and permuting each class. Their orbits
+on the second position give $155,37,49$ cells respectively, each
+with one specified representative $u_r$. The maps are stored at
+scale four. Base-nine keys on the doubled coordinates are injective,
+and the program checks the images coordinate by coordinate.
+
+Why do the cell labels transport consistently? For a pair $(x,y)$
+use the two class labels, $x\cdot y$, and the histogram of
+\[
+                 (x\cdot u,y\cdot u)\qquad (u\in U).
+\]
+These data are invariant under every indicated map, and distinguish
+all 241 listed representatives. Every pair with first point outside
+$P$ moves to a representative by first moving the first point and
+then using its stabilizer. Thus any choice of moves gives the same
+label. This also justifies the reversal check.
+
+\paragraph{Reading the numbers.}
+For each representative the integer at the end of its row divided
+by the opening denominator $10^8$ gives the total $T_r$ over the
+ordered pairs in that cell. If the second orbit at $v_a$ has
+size $s_r$, assign
+\[
+               \EE X_x X_y=T_r/(N_a s_r)
+\]
+to each pair with that label. The code checks symmetry, signs,
+conflicts and marginals. For each pair of classes $a,b$ the sum
+of $T_r$ is $d_a d_b$. Thus each class count has variance zero.
+Also its conditional mean at each positive-mass site is unchanged
+by transitivity. The marked tests use all 27 cells ending in $P$,
+with the other site fixed. Exact rational arithmetic suffices
+for the linear and squared norm checks.
+\newpage
+\paragraph{Joint incidences.}
+The final ten rows give $k,m,n$ and the numerator and denominator
+of a multiplicity, totaling 4320. Divide by 4320 for the
+probability law at any one $p$. For second moments multiply each
+$T_r$ by the number of $p$ incident with both sites of its
+representative and sum over the appropriate two classes, then
+divide by 4320. The verifier obtains the same moments both ways
+and checks the table of incidence multiplicities.
+
+In this particular representing distribution about 3766 of the
+4320 positions would be overloaded, compared with at most 334 in
+Table~\ref{ten}. The moments force the signed excess $23490$.
+They need not determine the distribution and do not produce
+a common realization at different $p$.
+
+\paragraph{Positivity.}
+Let $K$ be the covariance matrix on $D\cup U\cup Y$. If it had a
+negative eigenvector, move a nonzero coordinate to a base $v_a$
+by the five global generators. Average the translated eigenvector
+under the finite permutation group generated by the five maps
+fixing $v_a$. The average is still an eigenvector with the same
+eigenvalue, and remains nonzero at $v_a$. It therefore suffices to
+restrict the quadratic form to vectors constant on the second
+cells at each base.
+
+With cell indicators as basis, the restricted entry at $r,l$ is
+\[
+              s_r\sum_{z\text{ in cell }l}K_{u_r,z}.
+\]
+To obtain the labels in this sum, transport $u_r$ to its own
+base along a permutation path. After clearing denominators the
+three symmetric restrictions have orders $139,31,44$. In each
+the three class indicators are in the kernel. Delete one cell
+per class to obtain a complementary coordinate subspace. The
+resulting matrices $A$ of orders $136,28,41$ all have strictly
+positive coefficients in $\det(tI+A)$ by exact integer
+characteristic polynomials. Since all eigenvalues are real this
+proves positive definiteness on the complements. It proves
+$K\succeq0$, hence all affine square tests and the theorem.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{law} \emph{The class star and its equality law}, companion
+draft \code{classstar/shelllaw.pdf}.
+\bibitem{mixed} \emph{Two short shells around a site of the reciprocal
+grid}, companion draft \code{sparsegrid/mixed/mixed.pdf}.
+\bibitem{intrusion} \emph{A contact deficit at every blocked grid position},
+companion draft \code{radius/intrusion.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

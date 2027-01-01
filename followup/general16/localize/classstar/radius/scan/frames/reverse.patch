@@ -1,0 +1,29 @@
+--- frames.cpp
++++ reverse.cpp
+@@ -299,7 +299,7 @@
+         local_nodes++;
+         int i = first(slots);
+         for (Mask k = slots; k; k &= k - 1)
+-            if (groups[first(k)].size() < groups[i].size())
++            if (groups[first(k)].size() <= groups[i].size())
+                 i = first(k);
+         slots ^= bit(i);
+         const auto &group = groups[i];
+@@ -545,7 +545,7 @@
+                 int g = 0;
+                 for (int k : V)
+                     g += j != k && !compatible(j, k);
+-                if (g > best) {
++                if (g >= best && g > 0) {
+                     split = j;
+                     best = g;
+                 }
+@@ -644,7 +644,7 @@
+                 break;
+         }
+         test.maxpool = max<uint64_t>(test.maxpool, pool.size());
+-        test.branch(pool);
++        reverse(pool.begin(),pool.end()); test.branch(pool);
+     }
+     void generate(int size, Mask x, int top) {
+         if (!size) {

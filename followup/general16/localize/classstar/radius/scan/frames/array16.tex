@@ -138,6 +138,8 @@ allow 1936 contacts whereas the formula gives just 1920.
 For the mixed cases the calculated maximum is unchanged if all
 contacts have to lie in $a$ or $b$.
 
+With rows alone the same formula holds through fifteen rows
+by Theorem~\ref{single} on page 11, with a finite verification.
 The assertion is local. One may allow further sites anywhere,
 including contacts in the original phase, as far as the upper
 bound is concerned. They cannot raise a maximum. No consequence
@@ -147,10 +149,17 @@ for unrestricted density is asserted.
 \section{Frame facts and attainment}
 
 We recall the elementary grid facts used below. In coordinates
-indexed by $\F_2^4$ the grid consists of $D_{16}$ plus half an
-affine binary mask. Phases are given by the mask slope and the
+indexed by $\F_2^4$, let $D_{16}$ be the integral vectors of even
+sum and $H$ its sublattice with $\sum_i v_i i=0$ in $\F_2^4$.
+Use $B=H\cup(H+\tfrac12\ones)$ and
+$G=D_{16}+\tfrac12\{\text{binary affine masks}\}$.
+These pair integrally since every affine mask pairs evenly with
+$H$, and the covolumes are $16$ and $1/16$ by counting.
+The binary mask is $2v\bmod 2$. Phases are given by the mask slope and the
 binary index sum of the positions having odd integer part
-(the integer part is the floor). The
+(the integer part is the floor). Indeed a mask carry has binary
+sum zero since an intersection of two affine supports, if nonempty,
+has dimension at least two. The
 quotient has exponent two and squared norm has constant parity
 on each phase. A phase with roots contains 32 of them. For
 slope zero these are the signed pairs with given index sum.
@@ -461,4 +470,225 @@ is the set of exceptional contacts, the exact contact total is
 where the sum is over the $16p$ entries in the selected rows.
 In particular a lower bound of $2|I|-1$ on this sum suffices
 since the sum is even.
+
+\newpage
+\section{Checking larger losses at one entry}
+
+Here and below the sum defining $g$ is over $T$. Write $k=k_y$,
+and let $m$ count the ordinary contacts excluding $y$ with their
+other exclusion in the same column. The cases on pages 4 and 5
+give $z\cdot g=2$ except in the same-column case, when it is
+$7/2$. Consequently
+\begin{equation}\label{reserve}
+ \left|g-\sum z\right|^2
+       =2(15-k)-3m+2\sum_{i<j}z_i\cdot z_j .
+\end{equation}
+All the products in the last sum are nonpositive. If $k<15$,
+the left side is at least two by the minimum of $G$, since
+$|\sum z|^2\le2k<30$. Thus a same-column contact forces a
+loss of at least three at \emph{each} of its two exclusions.
+
+In particular, to rule out $k\ge h$ for $h=14,13$, it suffices to
+rule out $h$ roots of the two kinds on page 7 with
+\begin{equation}\label{budget}
+       z_i\cdot z_j\le0\quad(i\ne j),\qquad
+       \sum_{i<j}(-2z_i\cdot z_j)\le2(14-h).
+\end{equation}
+Indeed when $k=15$ one can take any $h$ of an orthogonal
+basis. When $h\le k<15$, discard extra vectors in
+\eqref{reserve}. The same test applies for $h=12,11$ if
+same-column exchanges have been ruled out.
+
+\paragraph{Counting globally.}
+Suppose a set $D$ of entries is already known to lose at least
+one each, $y\in D$ is alone in its column among them, and
+$L=|D|-1$. If there is a same-column exchange through $y$ then
+the total loss is at least $L+6$. For a target loss $N\le L+6$,
+one may therefore exclude that possibility when testing for failure.
+If failure occurs, $15-k_y\le N-1-L$, hence
+$k_y\ge16+L-N$. In this case the search with
+$h=16+L-N$ can certify the target whenever $11\le h\le14$.
+
+\newpage
+\section{Binary coordinates for the finite check}
+
+We may label the two frames by indices $i,j\in\F_2^4$ and signs
+$\epsilon,\delta\in\{1,-1\}$ so that
+\begin{equation}\label{cross}
+          2x_{i,\epsilon}\cdot s_{j,\delta}
+                      =\epsilon\delta(-1)^{i\cdot j}.
+\end{equation}
+
+Here are details justifying the reduction. Grid symmetries act
+transitively on roots and preserve $B$ by duality. Indeed one
+can permute indices affinely, or change signs on an even set of
+binary sum zero, which meets every affine mask evenly. On a
+hyperplane any even set of signs can be changed by adding a pair
+on the other half if needed to correct the index sum. Arbitrary
+signs on a pair can be changed using affine planes. To connect
+the two coordinate types, label coordinates by
+$(u,v)\in\F_2^2\times\F_2^2$ and apply the orthogonal matrix
+$((-1)^{v\cdot w}/2)_{v,w}$ on each block of fixed $u$.
+It sends a signed pair within a block to another such pair, and
+a signed pair across blocks to an even half word on two blocks.
+These pairs generate $D_{16}$. A half affine mask constant in
+each block maps to units on evenly many blocks. Otherwise it maps
+to half entries at the same two positions throughout the blocks,
+with even total sum by affinity on $u$. This involution thus
+preserves the grid.
+
+Move $S$ to the signed pairs indexed by $(v,0),(v,1)$ for
+$v\in\F_2^3$. The roots in $R$ must be half words on transversals
+of these pairs by their products with $S$. They use two complementary
+transversals, each parametrized affinely by $v$. Orient the two
+coordinate axes of each pair so a fixed word on each transversal
+has positive signs. All other words on that transversal differ
+by signs from an even, zero-sum subset of its eight positions.
+These are exactly the 16 affine binary functions of $v$, by
+inclusion and counting. Taking the two transversals as a fourth
+bit on rows and using sum or difference of the two axes as a
+fourth bit on columns gives \eqref{cross}.
+
+In $z=(a+b+c-t)/2$ the four column indices have binary sum zero.
+Indeed the product of $z$ with any row is a strict half-integer,
+so the four signs on that row in \eqref{cross} have product one.
+This also gives the zero sum when tested on the four unit indices.
+
+\newpage
+\section{The one-frame theorem}
+
+\begin{theorem}\label{single}
+If only rows are selected and $p\le15$, the exact maximum number
+of contacts is $120p$. The same result holds for columns.
+\end{theorem}
+
+\noindent\emph{Computer-assisted proof.}
+Attainment and the case without exceptional contacts follow from
+page 6. Otherwise the program \texttt{frames.cpp} checks the
+loss target $N=2|I|-1$ of \eqref{loss} for every possibility.
+The following specifies the finite verification.
+
+\paragraph{Candidates.}
+Enumerate all eight-element row sets $A$ without opposites. Keep
+them when $\tfrac12\sum A$ has products $0,\pm1$ with all columns
+using \eqref{cross}, recording $V$ and the sixteen entries in the
+degree-two graph. For a pair of forms use the necessary test
+\[
+             |A\cap A'|-|A\cap(-A')|\le4
+\]
+from separation. The checker uses no further lattice membership
+test on exceptional forms.
+
+\paragraph{Reduction.}
+The 84,000 forms split into two orbits of sizes 3360 and 80,640.
+The program verifies each generator on \eqref{cross}, including
+the induced column permutation, opposites and the preservation
+of binary plane sums. Pick a member of $I$ in the last orbit
+represented and transport it to the orbit representative, the
+pivot. Enlarge $P$ to fifteen rows arbitrarily. This is only
+permission to use extra helpers in the tests. The entries where
+the proof requires losses always have rows in the original
+selection, since they are incident to a member of $I$. Enlarging
+$P$ retains every possible actual helper for an exchange.
+
+For each pivot check all $\binom{24}7=346104$ choices of extra
+rows, skipping choices reached by witnessed transformations fixing
+the pivot. These transformations are compositions along paths in
+the orbit search. Index forms by their sets of rows outside the
+pivot and gather the lists for all subsets of the extra rows.
+Keep only forms from orbits through the pivot's orbit in the
+ordering, compatible with the pivot, and the pivot itself. This
+gives a pool containing $I$.
+
+\newpage
+\paragraph{Matching.}
+Give every form in the pool two requests. Try to assign each
+request an entry where the first test of Proposition~\ref{ordinary}
+forces a loss, using distinct entries and allowing a single
+dummy entry. A real entry may also be reserved for two
+incompatible forms, one request apiece, since at most one of them
+occurs. A successful assignment proves the target for every
+possible $I$ in the pool by retaining its requests.
+
+The search uses augmenting paths. If it gets stuck it can reserve
+a shared entry and retry. If it still gets stuck, choose a form
+with at least one conflict in the pool. Recurse once without it
+and once without all its conflicts, starting the assignments afresh.
+This covers every possible $I$. If no conflict remains, check
+every subset of the pool containing the pivot, reusing previous
+checks for identical subsets on the same board. In particular
+the proof never assumes a failed matching is unavoidable.
+
+\paragraph{Direct check for a subset.}
+Start $D$ with the forced losses from the first test. Then apply
+the second test of Proposition~\ref{ordinary} by trying all triples
+of negative axes, imposing the binary sum on page 10. Add the entry
+to $D$ if there is no replacement. For a unique possible replacement,
+record it as compulsory at zero loss. A pair of incompatible
+compulsory replacements at entries outside $D$ costs at least
+one additional loss. Count only disjoint pairs of entries, permitting
+the two entries in a pair to coincide.
+
+For further losses use \eqref{budget} on individual entries
+\emph{in} $D$, hence disjoint from all charged pairs. If necessary
+start over with just $D$ and apply the last paragraph of page 9.
+The counts of distinct tested subsets are
+\[
+\begin{array}{lr}
+\text{first test suffices}&412851\\
+\text{absence of a possible replacement suffices}&33898\\
+\text{conflicts between forced replacements suffice}&64025\\
+\text{remaining subsets}&7834\\ \hline
+\text{total}&518608.
+\end{array}
+\]
+The remaining subsets all pass. For the precise local check see
+the next page.
+
+\newpage
+\paragraph{Local check.}
+Represent $z$ by the integers $z\cdot u$ for $u\in S(x)$, in
+axis order. For an entry $y=x+s$ discard axis $s$. In group $t$
+try the unit choice $z=t$ and all
+$z=(a+b+c-t)/2$ whose four indices sum to zero in $\F_2^4$.
+For the latter require a selected row other than $-x$ with
+positive products on $s,a,b,c,t$. These are necessary conditions
+by pages 5 and 7. Retain only choices with $(y+z)\cdot d\le2$
+for every $d\in I$.
+
+For each group try every subset of size zero, one or two.
+Indeed two four-term choices in the same group have positive
+product because they share the negative term and their other
+terms all have positive signs. Thus a double must consist of the
+unit and one four-term choice, costing two in \eqref{budget}.
+An ordinary integer dot product of the recorded coordinates
+equals $2z\cdot z'$. Discard positive products and charge the
+absolute values of the rest. With remaining budget $b$ and
+$r$ groups left one may stop if more than $r+\lfloor b/2\rfloor$
+additional choices are required. No relaxation in this search
+can exclude actual contacts.
+
+Both replays used the test at $h=12$ five times successfully and
+at $h=11$ once successfully. Those tests are needed for five and
+six exceptional contacts concentrating their losses in a single
+row. The code and the recorded integer counts complete the
+proof of Theorem~\ref{single}.\hfill$\square$
+
+\paragraph{Scope.}
+Here is the sharpness example directly in \eqref{cross}.
+Select both signs of all eight rows with fourth bit zero and
+take the $1920$ constructed contacts. Pair positive column axes
+$s,t$ that differ in their fourth bit. Add $\pm(s-t)$ for every
+pair. These sixteen contacts lie in $B$ and are mutually separated.
+They annihilate the selected rows. Against $x+u+v$ from the
+construction their product is at most two, since $u,v$ cannot be
+the two terms of one added contact, whose terms pair oppositely
+with $x$. At a remaining entry $x'+u$ the product is at most
+one. Indeed the added contact has product $\pm1$ with $x'$,
+and if $u$ contributes two then incidence forces the first
+product to be $-1$. Thus $1936$ contacts are possible. The method here relies on retaining
+all allowed entries of one outer phase. When those entries can
+be further deleted or taken from several phases, the loss accounting
+needs new terms. In particular these theorems do not give a
+pointwise density certificate on the full grid.
 \end{document}

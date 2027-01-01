@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+[Eleven phases from signed hyperplanes](localize/phases/cover/eight/nomate/README.md) gives the sharp bound on any eleven phases without requiring periods, with two exact searches. It characterizes a contact test allowing 32,768 different selections of 136 phases and identifies its first failures at twelve phases.
+
 [Local grids with free orientations](localize/glue/moving/moving.pdf) lets every center use either a signed test or a separate approximate grid chosen on a fixed neighborhood. The charged sites in any counterexample must fail both tests. The tolerances are existential.
 
 **[Local changes of phase without interface loss](localize/glue/README.md)**. The sharp bound holds if each sufficiently large ball uses at most six phases or an even set of 136, with choices varying freely. [Reply to the seventh reader memo](localize/READER7.md).

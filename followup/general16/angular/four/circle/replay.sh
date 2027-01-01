@@ -15,6 +15,7 @@ cxx=${CXX:-g++}
 "$cxx" -std=c++20 -Wall -Wextra -O3 lower.cpp -o "$work/lower"
 python3 -ISB -u testmarks.py 18 2 "$table"
 python3 -ISB -u overlap.py "$table"
+python3 -ISB -u capspan.py "$table"
 python3 -ISB -u batch.py "$table" "$work/trig" "$work/compute" "$jobs" 999 2 999
 python3 -ISB -u finish.py "$table" "$work/lower" "$work/compute" 999 2
 echo 'PASS all-degree tests for the 2500-line law'

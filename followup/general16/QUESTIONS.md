@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 14:10 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 14:27 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Test whether phase mixtures force a quantitative price for odd pairs by varying individual corners of exclusion triangles. For more general packings, seek a way to pay for the signed costs in [the new local estimate](localize/signed/signed.pdf) without assuming a band restriction. The conclusion depends on the charge left after local averaging.
+**First decision.** Finish and audit a quantitative odd-pair charge for four phases with no transversal exclusion clique. Then try the equivalent finite matching test on additional phases. For general packings, the full-cell score in [the union paper](localize/turn/turn.pdf) needs grouping. The positive signed excesses in [the other local approach](localize/signed/signed.pdf) require compensation by undershoots.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

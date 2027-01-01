@@ -184,7 +184,7 @@ Either assertion implies for every finite packing
  \boxed{\quad |U(P)|\ \ge\ 256 |P|
                          +\frac{135}{256}\rate H(P).\quad}
 \end{equation}
-Conversely an inequality $|U(P)|\ge256|P|+bH(P)$ for all
+Conversely an inequality $|U(P)|\ge256|P|+bH(P)$, $b\ge0$, for all
 finite packings implies \eqref{periodic} with $\rate=b$.
 In particular existence of \emph{some} positive constant
 is equivalent in all three formulations.
@@ -345,7 +345,7 @@ Since $256\ge4320\rate$, undoing these additions preserves
 \end{proof}
 
 \begin{cor}\label{allocate}
-A finite-union inequality $|U(P)|\ge256|P|+bH(P)$ for all
+For $b\ge0$, the bound $|U(P)|\ge256|P|+bH(P)$ for all
 finite packings on $G$ is equivalent to the following allocation
 for every packing on $G$, including infinite ones. Give each
 site $x$ a total of $256+bh(P,x)$ from the grid points in
@@ -377,4 +377,273 @@ Bounding this demand by one \emph{plus} a multiple of surrounding
 deficits would have the wrong sign on summation. Excesses have
 to be offset by undershoots elsewhere before paying a positive
 bonus for missing contacts.
+
+\paragraph{Radius two without a grid.}
+For a periodic candidate of center density $1/v$ in Euclidean
+space, optimality among all packings is equivalent to
+\begin{equation}\label{continuous-insert}
+      \vol\bigcup_{x\in P} B_2(x)\ \ge\ v|P|
+\end{equation}
+for every finite packing $P$. Indeed repeat the insertion proof
+into a random translate of the candidate, using a large multiple
+of its periods. The expected number removed is the union volume
+divided by $v$. Taking large samples proves the other implication.
+Reducing the radius to $\sqrt3$ in the reciprocal grid argument
+used the absence of squared distances strictly between three
+and four. The continuous inequality with that reduced radius
+would be stronger.
+
+Moreover one cannot demand a uniform positive allowance per
+\emph{exact} missing contact in the continuous analogue for
+Barnes--Wall, even at radius two. Dilate that lattice by $1+t$
+for arbitrarily small $t>0$. It has no contacts and large
+finite samples have union volume per site at most
+$16(1+t)^{16}+o(1)$. A weighted deficit or an allowance
+varying with the lengths is needed.
+
+\section{A cell construction above the obtuse-angle range}
+
+For a finite nonempty packing $P\subset\R^d$ and $1<R<2$
+put $U=\bigcup_{v\in P}B_R(v)$. We ignore boundaries in volume
+calculations. We use a variant of the minimization in
+\cite[Section 23.1]{yates}. For radii up to $\sqrt2$, distinct
+vectors from an empty center of radius strictly below the cutoff
+to its nearest sites have negative products. Above this range
+we use entire convex hulls and prove disjointness by uniqueness
+of the maximizing center almost everywhere.
+
+For $q\in\R^d$ let $r(q)=\dist(q,P)$ and $T(q)$ be the set
+of nearest sites. Define
+\begin{equation}\label{F}
+  F(z)=\sup_{q\in\R^d}\big(2q\cdot z-|q|^2+\min(R^2,r(q)^2)\big).
+\end{equation}
+Use the following cells.
+\begin{enumerate}
+\item For $r(q)<R$ use $\Hull T(q)$ when this hull has
+dimension $d$.
+\item For $r(q)=R$ and $\dim\aff T(q)=d$, use
+$\Hull(T(q)\cup\{q\})$. This may include a center $q$ outside
+the hull of the nearest sites.
+\item For $r(q)=R$ and a fixed $T=T(q)$ of affine dimension
+$k<d$, group together all $\Hull(T\cup\{q\})$ for which
+$T(q)=T$. Use their union as one cell.
+\end{enumerate}
+The label of each cell is its set $T$ of sites. Ignore
+zero-volume cells. Each cell has diameter at most $2R$.
+For the third kind this follows since all generating
+points are within $R$ of $c_T$, the center in the affine
+span of $T$.
+
+\begin{theorem}\label{partition}
+The cells are finite in number and partition $U$ up to measure
+zero. For the third kind let $c_T,r_T$ be the circumcenter
+and radius in $\aff T$, $h=(R^2-r_T^2)^{1/2}$ and
+$\Omega_T$ the directions $w$ in the normal unit sphere for
+which $T(c_T+hw)=T$. If $h=0$ the cell has volume zero.
+Otherwise its volume is
+\begin{equation}\label{sectorvol}
+ \vol_k(\Hull T)\,h^{d-k}\,|\Omega_T|\,
+             \frac{k!(d-k-1)!}{d!} ,
+\end{equation}
+where the sphere uses unnormalized area, with counting measure
+on the zero-sphere.
+\end{theorem}
+
+\begin{proof}
+For fixed $z$ the supremum is attained since the expression
+is at most $|z|^2+R^2-|q-z|^2$. The equivalent minimization in
+$q$ takes the maximum of the following convex functions,
+\[
+  |q-z|^2-R^2,\qquad
+  |q-z|^2-|q-v|^2\quad(v\in P).
+\]
+At a minimum, zero belongs to the convex hull of gradients of
+the active functions, since otherwise a common strict descent
+direction exists. Conversely this condition suffices by convexity.
+The gradients are $2(q-z)$ and $2(v-z)$. Consequently the set
+of $z$ served by a given maximizing $q$ is precisely
+\begin{equation}\label{served}
+ \begin{cases}
+     \Hull T(q),& r(q)<R,\\
+     \Hull(T(q)\cup\{q\}),& r(q)=R,\\
+     \{q\},& r(q)>R .
+ \end{cases}
+\end{equation}
+In the last case $z$ is outside $U$. In the first two cases
+$z\in U$. To see this write $z-q=\sum_{v\in T(q)}t_v(v-q)$
+with $t_v\ge0$ and $m=\sum t_v\le1$. If $m>0$ then
+\[
+  \sum_v t_v|v-z|^2=m r(q)^2-(2-m)|z-q|^2\le mR^2 .
+\]
+When $m=0$ we have $z=q$ at the cutoff.
+
+A maximizing $q$ is unique almost everywhere. In fact $F$ is
+finite convex and all its coordinate derivatives exist almost
+everywhere, by one-dimensional convexity and Fubini. At such
+a point the derivatives determine every coordinate of $2q$
+by the supporting affine function in \eqref{F}. This proves
+disjointness up to null sets. In the first case any hull of
+smaller dimension can be discarded since there are finitely many
+subsets of $P$. A full-dimensional $T$ determines $q$ uniquely,
+giving finiteness of the remaining list after grouping.
+
+For $k<d$ all terminal centers at distance $R$ lie on the
+indicated normal sphere, since their orthogonal projection to
+$\aff T$ is $c_T$. The cell consists of
+\[
+       (1-t)y+t(c_T+hw),\qquad y\in\Hull T,\quad
+          w\in\Omega_T,\quad 0\le t\le1 .
+\]
+For $h>0$ the normal projection determines $t,w$ off the base.
+Integrate the tangential factor $(1-t)^k$ with the normal
+volume factor $h^{d-k} t^{d-k-1}dt\,dw$. The beta integral
+gives \eqref{sectorvol}. For $k=0$ the base has volume one.
+\end{proof}
+
+\section{An exact score and possible groupings}
+
+Write $\al_C(x)$ for the local volume fraction of a cell $C$
+at $x$, the limit of $\vol(C\cap B_\epsilon(x))/\vol B_\epsilon$.
+Call $\{v,w\}\subset P$ a tested bond when
+\begin{equation}\label{length}
+             |v-w|<2\min(R,\sqrt2).
+\end{equation}
+Use $m_{vw}=(v+w)/2$.
+
+\begin{lemma}\label{angles}
+The fractions exist at sites and at midpoints of tested bonds.
+For the label $T_C$ of a cell we have
+\begin{equation}\label{partangle}
+      \sum_{C:v\in T_C}\al_C(v)=1,\qquad
+      \sum_{C:v,w\in T_C}\al_C(m_{vw})=1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+A site is its own unique nearest site. At $m=m_{vw}$ only the
+two endpoints are nearest. Indeed another site $p$ satisfies
+\[
+  |p-m|^2=\tfrac12(|p-v|^2+|p-w|^2)-|v-w|^2/4
+     \ \ge\ 4-|v-w|^2/4>|v-w|^2/4 .
+\]
+In either case $x=v$ or $m$ therefore has $r(x)<R$ and
+$x\in\Hull T(x)$. By \eqref{served}, $q=x$ maximizes at $z=x$.
+
+Any cell whose closure contains $x$ must include the relevant
+site or sites in its label. To prove this, use the affine
+function $l_q$ of $z$ in \eqref{F}. For all $q$ we have
+\[
+     l_q(v)\le |v|^2\ (v\in P),\qquad
+     l_q(y)\le |y|^2+R^2\ (r(y)\ge R).
+\]
+In \eqref{served} each generating point achieves equality
+with its respective cost. Thus a convex representation of $x$
+in the closed cell expresses $F(x)$ as the corresponding
+weighted sum of costs. For a terminal in the closure of a
+grouped cell take limits of such representations, using compactness
+and continuity. The supporting function $l_x$ must attain
+each cost used with positive weight. Since $r(x)<R$ no terminal
+can occur, and only the nearest sites at $x$ can occur among
+the sites. Both endpoints are necessary at a midpoint.
+
+Fractions for polytopes exist by taking tangent cones.
+In a grouped cell with $h>0$ the point $x$ of interest lies in
+the base. Along any ray with nonzero normal component, $w$
+is fixed and $t$ is proportional to the ray parameter. The
+condition on the tangential coordinate is a finite list of
+linear inequalities after multiplication by $1-t>0$.
+Membership therefore stabilizes along almost every ray as the
+parameter tends to zero from above. Dominated convergence gives
+the fractions. Now $x$ is interior to $U$, so the partition of
+Theorem~\ref{partition} proves \eqref{partangle}.
+\end{proof}
+
+Take a weight $w$ supported on the tested lengths, a target
+volume $v_0$, count $K_0$ and constant $b>0$. Use the site
+deficit $D(v)=K_0-\sum_{p\ne v} w(|v-p|)$. For the cells put
+\begin{align}
+  G(C)={}&\vol C-(v_0+b K_0)\sum_{v\in T_C}\al_C(v)
+     +2b\sum_{\{v,p\}\subset T_C}w(|v-p|)\al_C(m_{vp}),
+     \label{gc}
+\end{align}
+taking only tested bonds in the last sum. Summing
+\eqref{partangle} proves the identity
+\begin{equation}\label{identity}
+  \boxed{\quad \sum_C G(C)
+     =\vol U-v_0 |P|-b\sum_{v\in P}D(v) .\quad}
+\end{equation}
+It holds for every finite packing with no assumption on the
+signs of the scores or deficits. In dimension three the fractions
+at a vertex and an edge of a tetrahedron are respectively the
+solid angle divided by $4\pi$ and the dihedral angle divided by
+$2\pi$. This accounts for the two different normalizations of
+angles in \cite[Section 23]{yates}.
+
+\paragraph{A computable lower-dimensional formula.}
+In the third kind of cell let $x\in\Hull T$ and let $A_x$ be
+the tangent cone of $\Hull T$ at $x$ in its own $k$-space,
+based at zero. Let $Z$ be standard Gaussian in that space and
+$D$ the independent length of a standard Gaussian in dimension
+$d-k$. For $h>0$ the fraction is exactly
+\begin{equation}\label{gaussian}
+   \al_C(x)=\frac{|\Omega_T|}{|\sps^{d-k-1}|}\,
+       \Pr\big\{Z-(D/h)(c_T-x)\in A_x\big\}.
+\end{equation}
+Indeed use a Gaussian ray in the proof of Lemma~\ref{angles}.
+The normal direction has to be in $\Omega_T$ independently of
+$D,Z$. At distance parameter $\epsilon$ we have $t=\epsilon D/h$,
+and the base point in the sector parameterization is
+\[
+      y=x+\frac{\epsilon}{1-t}
+                   \big(Z-(D/h)(c_T-x)\big).
+\]
+For small enough $\epsilon$ this lies in the base exactly under
+the indicated cone condition. Thus for these cells in isolation
+the sign of \eqref{gc} is independent of the shape or measure
+of the positive-area terminal set. Both the volume and every
+angle carry the same proportionality factor. The formula works
+also for affine dependence and for $c_T$ outside the base.
+
+\paragraph{Grouping.}
+For a direct analogue of the grouping step of \cite{yates}, mark
+some bonds. Use nonnegative coefficients $p(C,e)$ summing to
+one over marked bonds $e$ in each cell that has any. Allow also
+corrections $b(C,e)$ summing to zero over the same list. It
+suffices to prove $G(C)\ge0$ on unmarked cells and
+\[
+      \sum_{C:e\subset T_C}
+             \big(p(C,e)G(C)+b(C,e)\big)\ge0
+\]
+on each marked bond. This follows by summation and avoids any
+sign requirement on individual pieces of a marked cell.
+The marked bonds need not themselves carry weight $w$.
+
+\paragraph{Limitations in dimension sixteen.}
+At $R=\sqrt3$, $v_0=16$, $K_0=4320$, a model with a positive
+weighted contact term needs a proof of nonnegative total deficit.
+For example if the weight is one at two, nonnegative at all
+other lengths and zero from $\sqrt6$ on, pointwise nonnegativity
+of the deficit implies the unrestricted kissing bound $4320$.
+The grid calculation proves this count only for sites on $G$.
+There is an independent problem even with a count bound.
+A test of every simplex separately over all refinements fails
+under the hypotheses of the three-simplex obstruction
+\cite{starcell}. Its example has $512$ sites around a single
+empty center of radius $\sqrt3$. The construction here keeps
+their whole hull together. It supplies no sign proof for that
+hull or its neighbors.
+
+\begin{thebibliography}{9}
+\bibitem{yates}
+B.~Yates, \emph{A New Year's Gift: The Kepler Conjecture by Hand},
+\href{https://doi.org/10.5281/zenodo.25825916}{Zenodo 25825916},
+version 2, December 2026, especially pp.~88--98.
+\bibitem{kiss}
+\emph{Contact stars on the reciprocal Barnes--Wall grid}.
+Research draft, December 2026.
+\bibitem{shell}
+\emph{All shells seen from a vacancy}. Research draft, January 2027.
+\bibitem{starcell}
+\emph{Three incompatible simplices in a single Delaunay cell}.
+Research draft, December 2026.
+\end{thebibliography}
 \end{document}

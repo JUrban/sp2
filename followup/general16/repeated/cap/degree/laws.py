@@ -35,4 +35,4 @@ def audit(name, n, pairs, level):
 
 
 audit("band4380.json", 4380, False, 3)
-audit("band4330.json", 4330, True, 2)
+audit("band4330.json", 4330, True, 3)

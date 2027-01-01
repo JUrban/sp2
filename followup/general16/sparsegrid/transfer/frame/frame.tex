@@ -1,0 +1,476 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two short shells with a frame or a dominant phase},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FRAME ESTIMATES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scap}{\mathcal Q}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Two short shells with a frame or a dominant phase}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 1 January 2027}
+\end{center}
+
+\begin{abstract}
+A short linear window on the reciprocal Barnes--Wall grid has a
+candidate optimal weighting forced by two examples. We verify
+this weighting for arbitrary inner sites and up to three outer
+exceptions to a common phase, and for arbitrary outer sites with
+a full frame inside. In part of the second case we also prove the
+stronger inequality needed for sharp density by pair transfer.
+The proof uses binary codes of length fifteen. A six-set meeting
+one of the codes prevents it from being full. A code missing
+only one word constrains which other codes can be nearly full.
+\end{abstract}
+
+\section{Two local inequalities}
+
+Let $L$ be Barnes--Wall of minimum length two, $G=L^*$, and
+$S_j=\{x\in G:|x|^2=j\}$. As in \cite{mixed}, the squared lengths
+in $G$ are integers, its minimum squared length is two,
+and $2G\subset L\subset G$. A phase means a coset of $L$ in $G$.
+Use any set $P\cup Y$ of minimum distance at least two with
+$P\subset S_2$, $Y\subset S_3$, $m=|P|$ and $n=|Y|$.
+A frame means sixteen orthogonal roots $s_i\in S_2$
+in a common phase, one per axis, with specified signs.
+
+\begin{theorem}\label{window}
+The window inequality
+\begin{equation}\label{win}
+                       256m+15n\le8192
+\end{equation}
+holds if $P$ contains a frame, or if all but at most three points
+of $Y$ belong to a common phase.
+\end{theorem}
+
+Let $a$ count unordered pairs in $P$ at squared distance five,
+and $b$ count pairs across $P,Y$ at squared distance five or seven.
+The latter count precisely the integral cross products,
+since $x\cdot y\in\{-3/2,-1,-1/2,0,1/2\}$ there.
+
+\begin{theorem}\label{pair}
+Suppose $P$ contains a frame $s_i$, and each additional
+root is either an opposite $-s_i$ or has nonintegral product
+with $s_1$. With no restrictions on the phases of $Y$ one has
+\begin{equation}\label{pay}
+                      16m+n-a+b/32\le512.
+\end{equation}
+\end{theorem}
+
+Both statements are local. Section~\ref{app} explains the different
+bounds on packing density that they give.
+
+\newpage
+\section{Frame coordinates}
+
+Take a frame in $P$. The vectors $s_i$ all have the same product
+modulo one with any fixed $z\in G$. We use repeatedly
+\[
+             \sum_{i=1}^{16}(z\cdot s_i)^2=2|z|^2.
+\]
+Every other root $r\in P$ has nonpositive products with
+the frame. The possible additional roots are therefore
+\begin{equation}\label{types}
+ -s_i,\qquad -\tfrac12\sum_{j\in T}s_j\quad(|T|=4),
+ \qquad r_*=-\tfrac14\sum_{j=1}^{16}s_j .
+\end{equation}
+Indeed nonintegral products must all equal $-1/2$.
+The supports of the added roots are disjoint, since they have
+nonpositive coordinates and nonpositive pairwise products.
+
+\paragraph{The two kinds of outer points.}
+If the products with $y\in Y$ are integral, then
+\[
+          y=-\tfrac12\sum_{j\in S}s_j,\qquad |S|=6.
+\]
+These six-sets intersect pairwise in at most two places by
+separation. Write $N$ for their number. If they use $u$ positions
+and $N>0$, summing the squares of the degrees gives
+\begin{equation}\label{union}
+           36N^2/u\le 6N+2N(N-1),\qquad
+           u\ge18N/(N+2).
+\end{equation}
+For nonintegral products put $a_j(y)=2y\cdot s_j$. Exactly one
+coordinate is $-3$, all others are $\pm1$. For each $i$ let
+$H_i$ consist of the fifteen signs on the other coordinates
+when $a_i(y)=-3$. Two words of $H_i$ have Hamming distance
+at least eight since the squared distance of their points is
+half the Hamming distance. Thus
+\[
+ h_i=|H_i|\le16,\qquad
+                \left|\sum_{v\in H_i}v\right|^2\le h_i(16-h_i)
+\]
+by pairwise products at most $-1$.
+
+\paragraph{A full group.}
+For $h_i=16$ the sum is zero and all distinct products are $-1$.
+Adjoining an all-ones column yields a square sign matrix with
+orthogonal rows, hence orthogonal columns. In a uniform word
+each sign averages zero, and so does the product of any two
+different signs.
+
+\newpage
+\section{The window estimate in frame coordinates}
+
+First let $r_*$ occur. There are no other additional roots and
+no six-sets, since their product with $r_*$ would be $3/2$.
+Thus $m=17$ and $n\le256$, giving \eqref{win}.
+
+In fact \eqref{pay} holds. Here $a=16$ and a product contributing
+to $b$ must involve $r_*$. In $H_i$ write $d$ for the number of
+negative signs. Then $r_*\cdot y=(d-6)/4\le1/2$, so $d\le8$.
+In a full group, the first two moments of $d$ are $15/2$ and $60$
+by column orthogonality. Thus $d(8-d)$ vanishes identically.
+Both possible products with $r_*$ are nonintegral. Each smaller
+group costs at most $15/32$ in $b/32$ while losing at least one
+point. This proves \eqref{pay} in this case.
+
+\paragraph{Integral additional roots.}
+Let $c$ count the opposite roots and $t$ count the four-sets
+$T$ in \eqref{types}. An opposite empties its group and its
+position cannot occur in a six-set. For $i\in T$ at most one
+of the other three signs on $T$ in a word of $H_i$ can be
+negative, by separation from the root on $T$. Projecting the
+sum of words onto the sum of those three coordinates gives
+$h_i^2/3\le h_i(16-h_i)$, so $h_i\le12$. Consequently
+\[
+             m=16+c+t,\qquad n\le16(16-c-t)+N.
+\]
+For \eqref{win} it suffices to show $N\le16(16-c-t)/15$.
+If $c\ge1$, \eqref{union} gives
+$N\le2(16-c)/(2+c)$, which suffices since $4t\le16-c$.
+
+For $c=0$, a six-set meets each $T$ in at most one position.
+When $t=4$ no six-set exists. For $t<4$ sum the squared degrees
+first on the union of the four-sets and then off it. At most
+$tN$ of the $6N$ incidences lie in the union, less than the
+proportional share when $t>0$. Hence
+\[
+   N^2\left(\frac{t}{4}+\frac{(6-t)^2}{16-4t}\right)
+                 \le 6N+2N(N-1).
+\]
+Here the first term is omitted for $t=0$.
+This gives $N\le16-4t$ and proves the frame part.
+
+\newpage
+\section{A missing word}
+
+To prove Theorem~\ref{pair} it remains to consider a frame
+with some or no opposite roots and $t=0$. Each six-set contributes
+$16+c$ to $b$. There are no other contributions and $a=0$.
+For positions without an opposite put $D_i=16-h_i$.
+It suffices to show
+\begin{equation}\label{need}
+                    \sum D_i\ge (48+c)N/32 .
+\end{equation}
+
+\begin{lemma}\label{miss}
+Let $i$ belong to a six-set $S$. Then $D_i\ge1$.
+If $D_i=1$ the words of $H_i$ extend to a full sign matrix
+as on page 2. The added word is negative on all five positions
+of $S\setminus\{i\}$, for every such $S$. Its corresponding
+point, with exceptional coordinate $-3$ at $i$, lies in $G$.
+\end{lemma}
+
+\begin{proof}
+For $h_i=15$ the sum of the signs in each column is odd.
+The squared norm of the sum of the words is at most 15,
+so every column sums to $\pm1$ and all distinct row products
+equal $-1$. Take the negative sum as the added word. It has
+product $-1$ with each old word. The sixteen corresponding
+points sum to $-12s_i$, giving grid membership of the last one.
+
+In a full or completed group, let $X$ be the sum of the signs
+on $S\setminus\{i\}$. Separation from the point of $S$ requires
+$(3-X)/4\le1$ on all original words, or $X\ge-1$.
+On all sixteen words $X$ has mean zero and mean square five.
+If all $X\ge-1$, averaging $(X+1)(5-X)$ forces $X=-1$ or $5$
+everywhere, impossible since six does not divide sixteen.
+The missing word thus has $X=-3$ or $-5$.
+
+If it has $X=-3$, let $n_j$ count words with $X=j$.
+The moments give $n_1+n_3=2$ and $n_1+2n_3+3n_5=9$,
+hence $n_5=2$. Those two words differ at eight positions
+outside $S$. Half the sum of the corresponding eight roots
+lies in $G$ by taking the difference of the two outer points
+and adjusting signs. Half the sum on $S$ lies in $G$ as well.
+So does half the sum of all sixteen roots, by doubling any
+point of $H_i$ and adjusting by roots. Subtraction gives
+half the sum of the remaining two roots, of squared length
+one. This is impossible in $G$.
+\end{proof}
+
+\newpage
+\section{Paying for all the six-sets}
+
+Let $k_i$ be the number of six-sets through $i$. Deleting $i$
+leaves $k_i$ five-sets on fifteen places with pairwise
+intersections at most one. For $k=k_i$ their degrees satisfy
+\[
+             (5k)^2/15\le5k+k(k-1).
+\]
+Thus $k_i\le6$. For $k_i\ge4$ their union has size at least 14,
+and for $k_i\ge5$ at least 15, using $5k-\binom k2$.
+Lemma~\ref{miss} gives $D_i\ge1$ at every used position.
+
+\paragraph{No opposites.}
+We need $\sum D_i\ge3N/2$. For $1\le N\le10$ this follows
+from the union bound \eqref{union}, so suppose $N\ge11$.
+The bound $D_i\ge k_i/4$ would suffice, and can fail only for
+$k_i\ge5$, $D_i=1$. At such an index the missing word must be
+entirely negative by Lemma~\ref{miss}. It gives the grid point
+\[
+             z_i=-\tfrac14\sum_j s_j-s_i/2 .
+\]
+At another position $j$ with $k_j\ge4$ and $D_j=1$, the
+corresponding point would be $z_j$ or $z_j+s_l/2$, for some
+$l\ne j$. The squared distance to $z_i$ would be $1$, $3/2$ or
+$5/2$, all impossible. Thus at every other position with
+$k_j\ge4$ we have $D_j\ge2$, a surplus over $k_j/4$ of at
+least $1/2$. At least one such other position exists since
+$\sum k_j=6N\ge66>6+15\cdot3$. This pays even for $k_i=6$.
+
+\paragraph{One or more opposites.}
+When $N>0$, use $N\le2(16-c)/(2+c)$ and \eqref{union}.
+For $c\ge2$ we have $N\le7$, giving $u\ge2N$.
+For $c=1$ and $N\le9$ we have $u\ge18N/11>49N/32$.
+In the remaining case $c=1,N=10$, equality in \eqref{union}
+requires all fifteen available positions to have degree four.
+At any position of deficit one, the only possible plus sign in
+the missing word is at the opposite axis. Two such words at
+different positions would therefore give two grid points
+at squared distance one or $3/2$. Consequently
+$\sum D_i\ge1+14\cdot2$, more than needed. This finishes
+\eqref{need} and Theorem~\ref{pair}.
+
+\newpage
+\section{A dominant outer phase}
+
+We prove the rest of Theorem~\ref{window}. For $m\ge30$ one
+already has $16m+n\le512$, with $m\le32$, by \cite{mixed}.
+Suppose $m\le29$. Let $n_0$ count outer points in a fixed phase
+$C$ represented in $S_3$, with $n-n_0\le3$.
+Write $k,\ell$ for the numbers of roots in $P$ with integral
+and nonintegral products against $C$, respectively.
+By the exclusion estimates of \cite{mixed,transfer},
+\begin{equation}\label{old}
+   16m+n_0\le512+e-
+           \left(\frac{k(96-2\ell)^2}{80+16k-k\ell/4}-16k\right).
+\end{equation}
+Here $e$ counts pairs of the $\ell$ roots whose phases sum
+to $C$. Group these phases into pairs under the involution of
+adding $C$, retaining pairs with both populations $p_i,q_i$
+positive. Then
+\[
+ e=\sum p_iq_i\le\lfloor\ell^2/4\rfloor,\qquad
+                  \sum\sqrt{p_iq_i}\le4 .
+\]
+In particular $e\le16$. For clarity, $|C\cap S_3|=512$.
+The $\ell$ roots exclude $16\ell-e$ points. The $k$ others
+exclude at least the fraction in \eqref{old} further points
+by counting their overlaps and applying Cauchy's inequality
+on the excluded set and its complement \cite[Section 3]{transfer}.
+
+\paragraph{One connected component.}
+If $e>0$, choose a pair $r,s$ counted in it. They have
+product $-1/2$. Each of the $\ell$ roots has nonintegral product
+with $r+s$, hence with exactly one of $r,s$. Thus all $\ell$
+lie in a single component for strictly negative inner products.
+A component of size $d$ has rank at least $d-1$ by simplicity
+of the largest eigenvalue of its nonnegative off-diagonal
+negative Gram matrix. Different components are orthogonal,
+and each contributes at least half its size to the rank.
+Consequently
+\[
+        16\ge d-1+(m-d)/2,\qquad \ell\le d\le34-m .
+\]
+For $k>0$ the parenthesis in \eqref{old} is at least $176/89$.
+If also $e>0$, it exceeds $e$ by at least $288/23$.
+For the first comparison take $1\le k\le m\le29$, $\ell=m-k$.
+For the second restrict to $2\le\ell\le34-m$ and replace $e$
+by $\min(16,\lfloor\ell^2/4\rfloor)$. The 435 and 234 rational
+comparisons are given in \code{check.py}.
+
+\newpage
+\section{The large overlap cases}
+
+If $e=0$ or $k>0$, we have $16m+n_0\le512$,
+which suffices even with the three exceptions since
+$16\cdot29+15(512+3)<8192$.
+Thus take $k=0$, $e>0$.
+Now the whole set $P$ is connected, so $m\le17$.
+For $m\le14$ use $16m+n_0\le528$ directly.
+For $15\le m\le17$ it suffices to have $e\le30-m$, since
+\[
+               16m+15(512+30-m+3)\le8192 .
+\]
+
+Otherwise $e\ge14$. A single pair of phases accounts for
+all $e$ intersections. Indeed with two or more positive
+terms the sum of their square roots is at least
+$1+\sqrt{e-1}>4$. Write their populations as $p\ge q$,
+$pq=e$. The negative graph contains $K_{p,q}$ with products
+$-1/2$. Every other vertex joins one entire side at that
+product, by the same parity argument as above.
+
+For any such complete bipartite graph the product of its part
+sizes is at most 16. In fact the Gram matrix on these roots
+is bounded above on nonnegative vectors by
+$2I-\tfrac12 A$, with $A$ the adjacency matrix. Test its
+positive top adjacency eigenvector. If equality holds, all
+within-part products vanish, and that positive linear
+combination of the roots is zero. No outside vertex can be
+joined to them.
+
+For $q\ge2$ the possibilities are $(7,2),(5,3),(8,2),(4,4)$.
+All require an outside vertex since $m\ge15$. Adding it to
+one side gives product at least 16, and even in the equality
+case there are still vertices outside, impossible by connectivity.
+Hence $q=1$. All other vertices must join the singleton,
+since joining the large side would give product $2p>16$.
+There are at least $p+1$ vertices, and $p=e>30-m$,
+so $m=16$ or 17.
+
+For $m=17$ the resulting $K_{16,1}$ forces sixteen orthogonal
+leaves. They form a frame. Indeed at least fourteen are already
+in one phase. The roots in any given root phase form a full
+signed frame \cite[Section 2]{array}. To see why the other
+leaves also have this phase, we will complete the frame
+on the next page.
+
+\newpage
+\section{Completing the last axes}\label{last}
+
+For the preceding $K_{16,1}$, the sum of the sixteen leaves
+is minus four times the singleton. If fifteen leaves are known
+to have the same phase, so does the last by this identity.
+If only fourteen are known, the remaining two are orthogonal
+to those fourteen and hence in the plane of the two remaining
+axes of the signed frame. A root there has integral products
+with those axes, since its products with the fourteen are zero.
+The two squared products sum to four. It is therefore one
+of the signed axes. This proves the frame assertion. Apply the
+frame bound of Section 3 with all outer points included.
+
+For $m=16$ we have $p=15$. Complete these fifteen orthogonal
+roots to a frame. They are orthogonal since they are distinct
+roots in one phase, and no opposites can both have negative
+product with the singleton. The singleton has product $-1/2$
+with the fifteen and hence product of magnitude $1/2$ with
+the remaining axis. Orient that axis to make the singleton
+$r_*$. An outer point of integral products would have six
+nonzero products and at most one could be positive. Its product
+with $r_*$ would be at least one, impossible. Each nonintegral
+point again has one exceptional position, but now a positive
+exception is also allowed at the missing axis. There are at
+most seventeen groups of size at most sixteen. Thus
+$n\le272$ and \eqref{win} follows. This proves Theorem~\ref{window}.
+
+\section{Consequences and limits}\label{app}
+
+For a unit ball packing on $G$, take the points at squared
+distances two and three from each vacant grid site. Whenever
+each such pair of sets satisfies the hypotheses of
+Theorem~\ref{window}, summing weights
+$1,256/8192,15/8192$ on the site and two shells gives
+an upper density factor $512/497$ relative to Barnes--Wall.
+Indeed the received weight is at most one at every site and
+the total sent per center is
+\[
+                     1+4320/32+61440\cdot15/8192=497/2 .
+\]
+These weights are best among linear tests for this family.
+After averaging by grid symmetries one need only consider
+the three weights. A singleton, the full signed frame and the
+one-row example $(m,n)=(17,256)$ from \cite[page 5]{split}
+are all allowed. Summing their constraints with factors
+$1,15/2,240$ gives the matching upper bound on the total.
+This does not compute the optimum when both hypotheses are removed.
+
+\newpage
+\paragraph{Sharp density from pair transfer.}
+The window factor is of interest for the local optimization.
+For density the larger four-shell test \cite{mark} already
+gives a smaller factor on the whole grid.
+Theorem~\ref{pair} has a different consequence.
+
+\begin{cor}
+Suppose every vacant site satisfies at least one of the following
+conditions on its two short shells, allowing exceptions of zero
+upper density.
+\begin{enumerate}
+\item The inner roots form a frame, with any additional roots
+as in Theorem~\ref{pair}.
+\item $Y$ lies in one phase, or $m=0$, or $m\ge30$, or $a=b=0$.
+\end{enumerate}
+Then the packing of unit balls has upper density at most
+$\pi^8/(16\cdot8!)$. Periodic equality excludes squared
+distances five and seven.
+\end{cor}
+\begin{proof}
+Use Theorem~\ref{pair} or \cite[Theorem 1]{transfer}, then
+\cite[Theorem 2]{transfer}. Briefly, add 512 at the occupied
+sites and sum \eqref{pay}. Counting $16m+n$ with this addition
+gives $131072$ per center. At squared distance five each unordered
+pair occurs twice in $a$ and seventy times in $b$, giving
+positive net weight $3/16$. At seven it occurs twice in $b$,
+giving $1/16$. The boundary error on a ball of radius $R$ is
+$O((1+R)^{15})$ and the exceptional sites cost $o(R^{16})$.
+Use the grid covolume $1/16$.
+\end{proof}
+
+The sharp transfer inequality is open here for a frame with
+additional four-sets, and in general. The local arguments rely on
+the arithmetic of the reciprocal grid. There is no assumption
+that the optimal unrestricted packing must use it.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{mixed} \emph{The two short shells of the reciprocal Barnes--Wall grid},
+research draft, \code{../../mixed/mixed.pdf}.
+\bibitem{transfer} \emph{Pair charges between short shells of the Barnes--Wall grid},
+research draft, \code{../transfer.pdf}.
+\bibitem{array} \emph{Exact completions of two intersecting root frames},
+research draft, \code{../../../localize/classstar/radius/scan/frames/array16.pdf}.
+\bibitem{split} \emph{No sharp pointwise test through the contact shell},
+research draft, \code{../../../localize/classstar/radius/scan/split/split.pdf}.
+\bibitem{mark} \emph{Product sums on caps of the reciprocal Barnes--Wall grid},
+research draft, \code{../../marked/marked.pdf}.
+\end{thebibliography}
+\end{document}

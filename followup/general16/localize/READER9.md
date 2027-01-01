@@ -25,3 +25,7 @@ $$
    123392m_0+4096m_2+375m_3+16m_4\le192512 .
 $$
 Both statements with unrestricted shells are open here. A proof for the first using $16m_2+m_3\le528$ alone would still require the stronger estimate above $m_2=17$. The 528 estimate itself would yield a dual of mass $2731/11$ and a factor $2816/2731$. For the second, the [exact pair relaxation example](classstar/radius/scan/README.md) with $19,382,2280$ already violates this objective too. It is not a packing.
+
+## Short window follow-up
+
+[Two short shells with a frame or a dominant phase](../sparsegrid/transfer/frame/frame.pdf) proves the $248.5$ candidate inequality for arbitrary outer sites when the inner roots contain a full frame from one phase, and for arbitrary inner sites when at most three outer sites lie outside one phase. The stronger pair transfer also holds with a frame and any of its opposites or with the additional row of the 17-root example. Neither result assumes that the other shell is full.

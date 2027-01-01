@@ -76,6 +76,21 @@ def checks():
     u = e ^ 65535
     assert e in rm and u in rm and not f(e) and not f(u) and f(e ^ u)
     print("nonadditive masks", hex(e), hex(u), hex(e ^ u))
+    a, b = u, C[3] << 1
+    assert (a & b).bit_count() == 4
+    for x in rm:
+
+        def displacement(c):
+            z = c & ~(a & b)
+            neg = z & -z if f(x ^ c) != f(x) else 0
+            return [(c >> i & 1) - 2 * (neg >> i & 1) for i in range(16)]
+
+        v, w = displacement(a), displacement(b)
+        for z, c in [(v, a), (w, b)]:
+            assert sum(z) % 4 == 2 * (f(x ^ c) ^ f(x))
+        assert sum((r - s) ** 2 for r, s in zip(v, w)) == 8
+        assert (sum(v) - sum(w)) % 4 != 2 * (f(x ^ a ^ b) ^ f(x))
+    print("nonlattice contact patches", len(rm), "of", len(rm))
 
 
 if __name__ == "__main__":

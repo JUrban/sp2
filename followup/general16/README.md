@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+[Widest layer, stacking and slip](localize/layers/README.md) proves the depth and local slip conjectures in the reader’s memo, including the 56 minimal slips. The sharp density bound holds for independently rotated layers of all checkerboard types. Exact unit gaps allow nonlattice stacks. Page 8 refutes a single-phase penalty already on contact patches at every site.
+
 **[Exact local volume transport in dimensions 8 and 24](localize/README.md)** · [10-page proof](localize/window.pdf). A finite-range transport with a local stability term follows from the sharp Fourier functions. For periodic packings of density deficit $\epsilon$, the mean truncated distance from a lattice patch of radius $r$ is at most $C(1+r)^d\epsilon/(1-\epsilon)$ with the correct power of $r$. The constants are existential. Proposition 12 gives quantitative convergence of approximate certificates in every dimension. The general 16-dimensional bound remains open.
 
 **[Unit lines and contact spheres of binary rank sixteen](repeated/cap/roots/README.md)** · [Paper](repeated/cap/roots/roots.pdf). With squared chords even or seven, 4320 or more contacts force at least 15 unit lines spanning six dimensions in the generated lattice. One type requires 46 and eight. Both checks passed. The general target remains open.

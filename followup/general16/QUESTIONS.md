@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 03:08 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 03:39 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** [Fourier coefficients and exterior shifts](repeated/digits/graph/arcs/README.md) give a computable denominator but leave arbitrary subsets of rational grids. Return to the case of integer squared distances **with both odd residues**, looking for an ingredient usable beyond the grid. Test the outer sphere of squared radius three directly. The unrestricted problem remains the primary target.
+**First decision.** [The eight-dimensional projection](integer/sections/README.md) gives a sharp bound under one period condition and one projected distance condition. Can the no-triple argument work for some interval beyond exact integrality, or without using periods if the losses are charged at other sites? Test removing a hypothesis before classifying the horizontal fibers. The main target remains all packings.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

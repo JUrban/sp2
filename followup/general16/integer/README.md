@@ -1,5 +1,7 @@
 # Both odd residues in dimension sixteen
 
+**[A sharp bound with eight periods](sections/README.md)** · [Proof](sections/projected8.pdf). Either index-two period subgroup of $\sqrt2 E_8$ on one factor suffices if squared distances on the complementary projection are integers. The other coordinates can be arbitrary real numbers. A projected multiset with no three occurrences mutually within one has density at most two under the integer condition, with a two-sheet classification of periodic equality. The earlier [vacancy and anchor tests](outer/README.md) concern the two scaled $E_8$ grids without this period hypothesis.
+
 **[A touching pair with 296 common contacts](edge/README.md)** · [Five-page proof](edge/edge296.pdf) · Sharp for every norm-four orbit on both even unimodular grids. Exactly one orbit allows 296. The other four have maximum 280. This rules out a proposed pointwise step in the [mixed-parity test](cube/plan.md).
 
 **[Local equality on a ball](stability/twoblock.pdf)** · [Source](stability/twoblock.tex) · [Integer check](stability/characters.py). A ball of radius at least $4+\sqrt3$ with every count tight agrees with a unique periodic optimum on this grid. All squared distances there are even. The proof needs 120 character comparisons in addition to the transfer below. Run the new check with `python3 -ISB stability/characters.py`.

@@ -1,5 +1,7 @@
 # Stable overlaps on eight phases
 
+**[Update](../edges/README.md)**. The 84 remaining classes have now been settled using a second family of counts. The local result permits nine arbitrary labels.
+
 The [seven-page paper](joint8.pdf) proves stability for every set of eight labels with either an even receiver or a marked receiver. Both tests are given on page 1. This covers 17,330 of 17,414 classes under binary affine isometries. See [the remaining 84](open8). We use unit balls and the reciprocal Barnes–Wall grid throughout.
 
 * At equality on one such set, periodic packings have even squared distances and periods twice Barnes–Wall. Simultaneous tightness in the listed local tests suffices without assuming periodicity.

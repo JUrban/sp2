@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 20:19 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 21:44 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Determine whether one can get the first periods from midpoint counts alone on the 84 unmarked eight-label cases. [The triangle rigidity argument](localize/phases/cover/rigid/joint/more/marked9.pdf) resolves the singular cases through nine. For arbitrary packings prioritize a charge averaged over several centers. [The axes example](localize/classstar/radius/scan/split/README.md) rules out every fixed additive probe through the contact shell. The signed and moving-grid estimates still need a mechanism connecting the remaining uncovered centers to density loss.
+**First decision.** [The pairs at five proof](localize/phases/cover/rigid/edges/README.md) gives periods on all 84 using short-shell tests paid for by admissible midpoint tests. Next ask what saturation of the short-shell tests alone forces, without a list of labels. Do full counts without squared distance five force all 4320 contacts? A projection at the two signed axes opposite an inner point looks promising. [The triangle rigidity argument](localize/phases/cover/rigid/joint/more/marked9.pdf) resolves the singular cases through nine. For arbitrary packings prioritize a charge averaged over several centers. [The axes example](localize/classstar/radius/scan/split/README.md) rules out every fixed additive probe through the contact shell. The signed and moving-grid estimates still need a mechanism connecting the remaining uncovered centers to density loss.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

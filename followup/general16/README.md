@@ -1,6 +1,8 @@
 # General sphere packing in dimension sixteen
 
-[Two-day closing report, January 1](DAY01.md) · [Research notebook](NOTEBOOK.md) · [Open questions](QUESTIONS.md)
+[Next sprint through January 3](JAN02-03.md) · [Two-day closing report, January 1](DAY01.md) · [Research notebook](NOTEBOOK.md) · [Open questions](QUESTIONS.md)
+
+**January 1, next sprint.** [Stability on any eight phases](localize/phases/cover/rigid/edges/README.md) closes the 84 unmarked cases by overlapping midpoint tests. All nine-element lists now qualify for the sharp local theorem on a fixed grid. The list may change from ball to ball. Independent approximate grids may use eight phases under the moving-grid theorem.
 
 **January 1, close of the two-day sprint.** [Ten local phases](localize/phases/cover/rigid/joint/more/README.md) and [a triangle rigidity argument](localize/phases/cover/rigid/joint/more/marked9.pdf) settle stability for all nine-label sets with an even or marked receiver. [The unrestricted upper bound](tapered/README.md) is below 0.022327639050894. General optimality remains open.
 

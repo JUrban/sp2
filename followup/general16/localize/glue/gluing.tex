@@ -1,0 +1,572 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Changing counting sites in sphere packing},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}LOCAL CHANGES OF PHASE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\Ff}{\mathbb F_2}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\MM}{\mathcal M}
+
+\newcommand{\Ball}{\mathbb B}
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+Changing counting sites in sphere packing\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+A local label hypothesis without a charge for the interfaces\par}
+\medskip
+
+Fix a Barnes--Wall lattice $B$ of minimum distance two in
+dimension sixteen. A \emph{phase} is one of its $256$ translates in
+the grid $G=B^*$. Labels belong to the binary space $D=G/B$
+with quadratic form $q(\bar x)=|x|^2\bmod 2$. Put
+\[
+           E_z=\{t\in D:q(t+z)=0\}\qquad(z\in D).
+\]
+Each $E_z$ has $136$ labels. A packing $X\subset G$ is any
+set of centers with minimum separation two. Write $\Ball_R(x)$
+for a closed ball.
+
+\section{Results}
+
+\begin{theorem}\label{main}
+There are absolute constants $R,C$ with the following property.
+Suppose that in each radius-$R$ ball the labels of the packing
+either number at most six or belong to some $E_z$. The choice
+can vary from ball to ball. Then in every ball $A$ of radius
+$s\ge1$,
+\begin{equation}\label{base}
+          16|X\cap A|\le\vol(A)+C s^{15}.
+\end{equation}
+In particular the upper packing density is at most
+$\pi^8/(16\cdot8!)$, sharp.
+\end{theorem}
+
+All $256$ phases can occur globally. The constants here are
+existential. The point is that one fixed radius suffices, with
+no regularity condition on how the labels change.
+
+\begin{theorem}\label{stable}
+Under the same hypothesis with five in place of six,
+there is also a local stability term. Allow increasing $R,C$.
+A reference means a grid packing of center density $1/16$
+with periods $2B$ and even squared distances.
+Let $m_l(X,A)$ count $g\in G\cap A$ where $X$ disagrees with
+every reference in $\Ball_l(g)$. Then
+\begin{equation}\label{local}
+     16|X\cap A|+c_l m_l(X,A)\le\vol(A)+C_l s^{15}
+\end{equation}
+for each fixed $l$, with $c_l>0$. Periodic equality forces
+a reference.
+\end{theorem}
+
+We will also give a criterion allowing other sets of labels,
+including some families of eight-label tests. The main idea
+was prompted by a reader's suggestion to choose the counting
+phase locally. We average each count over a common period cell
+before changing weights. The error then disappears on patches
+of references.
+\newpage
+
+\begin{cor}\label{witness}
+For an arbitrary grid packing, add $16$ on the right of
+\eqref{base} for each center in $A$ seeing in its radius-$2R$
+ball between seven and ten distinct labels not jointly contained
+in any $E_z$. Here the condition means that such a subset exists,
+allowing any other labels in the ball. The resulting inequality
+holds unconditionally. For \eqref{local} use between six and
+ten such labels and add a constant per such center in the
+radius-$l$ enlargement of $A$.
+\end{cor}
+
+\begin{cor}\label{finite}
+There is a fixed $R'$ such that if every radius-$R'$ ball
+in a finite packing $P\subset G$ uses at most five labels,
+$P$ injects into any given phase using displacements of length
+at most $\sqrt3$. In particular
+\[
+           |U(P)|\ge256|P|,\qquad
+           U(P)=G\cap\bigcup_{x\in P}\Ball_{\sqrt3}(x).
+\]
+With four labels in place of five the lower bound gains
+$b\sum_{x\in P}h(P,x)$ for some $b>0$. Here
+$h(P,x)=4320-\#\{y\in P:|y-x|=2\}$.
+\end{cor}
+
+\section{Tests on fixed labels}
+
+For precise bookkeeping take the discrete lattice $\Gamma=\frac12 B$,
+containing $G$. A test on a label set $T$ uses one receiver
+phase $\rho+B\subset\Gamma$. For each label $t$ let
+$\mu_t$ be a symmetric finitely supported probability measure
+on $\Gamma$ with $x+\operatorname{supp}\mu_t\subset \rho+B$
+for $x$ of label $t$. Write $X_t$ for the points of $X$ of this
+label. The test condition is
+\begin{equation}\label{test}
+           a(y)=\sum_{t\in D}\sum_{x\in X_t}\mu_t(y-x)
+                  \le1\qquad (y\in\rho+B)
+\end{equation}
+whenever the labels of $X$ lie in $T$. Unused labels may use any
+measures as specified, since they do not occur in this condition.
+Call a label set \emph{stable} if it has finitely many tests
+such that simultaneous equality at every receiver site forces
+a reference, without a periodicity assumption. Every subset
+of a stable set is stable.
+
+\begin{prop}\label{input}
+Each set of at most eight labels has a test. Each $E_z$ and
+each set of at most five labels is stable.
+\end{prop}
+\newpage
+
+\begin{proof}
+For at most seven labels, use a selected phase of $G$ from
+\cite{select}. The measure uses mass one at the origin for the
+receiver label, $1/32$ at each of the $32$ inner offsets of
+squared norm two for nonzero even differences, and $1/512$ at
+each of the $512$ outer offsets of squared norm three for odd
+differences. These measures are symmetric. Using all the
+selected phases gives stability for any five labels by the
+tightness lemma of \cite{select}. For $E_z$ the single test
+at label $z$ gives stability by the full-weight lemma of
+\cite[Section 5]{even}.
+
+For eight labels the additional tests in \cite{eight} use
+a translate of $B$ through a contact midpoint, hence in
+$\Gamma$. Each source sends $1/2$ to each of two receivers
+or $1/16$ to each of sixteen. These two shells in the
+respective classes are antipodal, also after the change
+of orientation used there.
+\end{proof}
+
+Here is the gluing principle we need. Its basic bound only
+requires stability on intersections.
+
+\begin{theorem}\label{glue}
+Let $T_1,\ldots,T_n$ be a fixed finite family admitting tests.
+Suppose $T_i\cap T_j$ is stable whenever $i\ne j$. If the labels
+in each sufficiently large fixed-radius ball belong to some
+$T_i$, then \eqref{base} holds. If each $T_i$ is itself stable
+we also have \eqref{local} and rigidity at periodic equality.
+The constants can depend on the family.
+\end{theorem}
+
+For example, one can include eight-label sets whenever the
+pairwise intersections are contained in an $E_z$ or have
+size at most five. One can also use any sets admitting the
+one-outer test of \cite{select} subject to that intersection
+condition.
+
+\begin{proof}[Deduction of Theorems~\ref{main} and \ref{stable}]
+Use the family of all six-element sets together with all $E_z$.
+Two different six-element sets share at most five labels,
+and any subset of an $E_z$ is stable. For the second result take
+all five-element sets together with all $E_z$. Apply
+Proposition~\ref{input} and Theorem~\ref{glue}.
+\end{proof}
+
+\section{Period-cell averaging}\label{smooth}
+
+Choose a finite set $P$ of representatives of $\Gamma/2B$,
+including zero. Every translate of $P$ in $\Gamma$ contains
+exactly $m=[B:2B]$ sites in each translate of $B$ in $\Gamma$.
+For $g\in\Gamma$ set
+\[
+ u_t(g)=\frac{|X_t\cap(g+P)|}{m},\qquad
+                   w(g)=1-\sum_t u_t(g).
+\]
+\newpage
+For test $i$ average the shortage over $g+P$ in the same way.
+Extend $a_i$ by zero outside its receiver phase, and put
+\[
+ d_i(g)=1-\frac1m\sum_{y\in g+P}a_i(y).
+\]
+This is nonnegative wherever the labels in a fixed neighborhood
+of $g$ belong to $T_i$. By symmetry,
+\begin{equation}\label{div}
+ d_i(g)=w(g)+\sum_{t,v}\mu_{i,t}(v)
+                     \big(u_t(g)-u_t(g+v)\big).
+\end{equation}
+All $d_i$ and $w$ are bounded local functions. We may also
+use the arithmetic mean for any finite list of tests on the
+same label set, with the corresponding average of the measures
+in \eqref{div}.
+
+For any finitely supported scalar weight $\psi$ on $\Gamma$,
+a change of variables in half the sum gives
+\begin{align}
+  \sum_g\psi(g)(d_i(g)-w(g))
+   &=\tfrac12\sum_{g,t,v}\mu_{i,t}(v)
+       \big(\psi(g)-\psi(g+v)\big)
+       \big(u_t(g)-u_t(g+v)\big).                 \label{ibp}
+\end{align}
+This holds also for absolutely summable $\psi$. Its usefulness
+is that on every reference all the $u_t$ are constant on
+$\Gamma$, by the common periods $2B$. Thus the second difference
+factor vanishes already on a fixed patch of any reference.
+
+By summing the definition of $u_t$ over $g\in\Gamma\cap A$
+and using $|P|/m=[\Gamma:B]$,
+\begin{equation}\label{boundary}
+ \sum_{g\in\Gamma\cap A}w(g)
+   =\frac{\vol(A)-16|X\cap A|}{\cov(\Gamma)}+O(s^{15}).
+\end{equation}
+All boundary estimates here follow by translating a ball
+by finitely many fixed offsets and using bounded lattice cells.
+
+\section{Transferring tightness}\label{transfer}
+
+A packing on a stable label set could be tested by only
+\emph{one} test, perhaps chosen for a much larger set. It is
+important that tightness for that particular test still
+recovers the periodic structure.
+
+\begin{lemma}\label{recognize}
+On any stable set $U$, let $d$ be the average shortage for a
+list of tests witnessing stability. If $X$ is supported on $U$,
+then for every fixed $l$ and every $g\in\Gamma$,
+\begin{equation}\label{rec}
+   \ones_{\{\text{no reference agrees on }\Ball_l(g)\}}
+       \ \le\ C_l\sum_{|k-g|\le b_l} d(k)
+                \qquad(k\in\Gamma\text{ in the sum}).
+\end{equation}
+\end{lemma}
+
+\newpage
+\begin{proof}
+If all $d(k)$ vanish then every receiver of every test in
+the list is tight, since the averaging uses only nonnegative
+shortages and $0\in P$. To see that some finite $b_l$ detects
+a failure, otherwise translate by elements of $B$ to keep $g$
+in a finite set and pass to a subsequence stabilizing on every
+bounded portion of the discrete grid. The limit has all shortages
+zero, hence is a reference. This contradicts failure on the
+given finite patch. Finally each shortage takes only finitely
+many values, giving a positive minimum among nonzero values.
+\end{proof}
+
+All inequalities such as \eqref{rec} have the same implication
+under a local hypothesis. It suffices to have labels in $U$
+throughout a ball including the patch and all the windows in
+the right hand side. Simply delete everything outside this ball.
+
+\begin{lemma}\label{transport}
+On a stable $U$, let $d'$ be the shortage of any test on
+a superset of $U$, or a fixed average of such tests. Then
+\eqref{rec} holds with $d'$ in place of $d$, possibly with
+different constants.
+\end{lemma}
+\begin{proof}
+Suppose $d'=0$ everywhere on a packing with labels in $U$.
+Use in \eqref{ibp} the weight $\psi(g)=e^{-\alpha|g|}$,
+$0<\alpha\le1$. For the finitely many offsets of both tests,
+\[
+       |\psi(g+v)-\psi(g)|\le C\alpha\psi(g).
+\]
+Choose $l$ large enough to include the supports defining
+$u_t(g),u_t(g+v)$ in $\Ball_l(g)$ for all these offsets.
+Since each $u_t$ lies in $[0,1]$ and is constant on a
+reference, \eqref{rec} gives
+\[
+            |u_t(g)-u_t(g+v)|
+              \le C\sum_{|k-g|\le b_l}d(k).
+\]
+Subtract \eqref{ibp} for $d'$ from the identity for $d$.
+Reordering the absolutely convergent sums yields
+\[
+       0\le\sum_g\psi(g)d(g)\le
+              C'\alpha\sum_k\psi(k)d(k),
+\]
+where $C'$ is independent of $\alpha$, since $\psi(g)/\psi(k)$
+is bounded for the indicated shifts. Taking $C'\alpha<1$
+forces $d=0$ everywhere. Thus $X$ is a reference. Repeat
+the compactness argument of \Lem{recognize} with $d'$.
+\end{proof}
+
+In particular this lemma does not need a classification of
+the tight packings on the larger label set.
+\newpage
+
+\section{Gluing the tests}
+
+\begin{proof}[Proof of Theorem~\ref{glue}]
+Choose one test for each $T_i$. Take $l_0$ large enough to
+contain the supports of $u_t(g),u_t(g+v)$ as above. Increase
+$l_0$ so that a ball of radius $l_0-a$ includes representatives
+modulo $2B$ of all grid sites, where $a$ is the largest basis
+step of a fixed basis of $\Gamma$. Thus reference identifications
+on balls of radius $l_0$ about successive basis neighbors must
+agree.
+
+Use \Lem{transport} for each stable intersection and the
+test of either parent at radius $l_0$. In the second assertion
+of the theorem use it also on each $T_i$ itself. Fix constants
+$C,b$ sufficient for all these finitely many inequalities.
+Choose $m_0$ so large that if the labels in $\Ball_{m_0}(g)$
+are in the appropriate set, the local implications and
+nonnegativities hold with room for all test offsets.
+
+For a large parameter $L$ put
+\[
+  \begin{split}
+   r_i(g)&=\dist\big(g,\{x\in X:\bar x\notin T_i\}\big),\\
+   f_i(g)&=\min\{1,\ (r_i(g)-2m_0)_+/L\},\qquad
+   \lambda_i(g)=\frac{f_i(g)}{\sum_j f_j(g)} .
+  \end{split}
+\]
+Allow distance infinity. The denominator is at least one if
+the label hypothesis holds at radius $R=2m_0+L$. The weights
+have Lipschitz constants at most $(n+1)/L$ and
+\[
+                   D(g)=\sum_i\lambda_i(g)d_i(g)\ge0
+\]
+since every test of positive weight is valid there.
+
+Suppose $\lambda_i(g+v)\ne\lambda_i(g)$ for an offset of
+test $i$. Choose $j$ with $\lambda_j(g)\ge1/n$. At least one
+index $k\ne j$ has positive weight at $g$ or $g+v$, since the
+vectors of weights differ. Thus the labels on $\Ball_{m_0}(g)$
+are in $T_j\cap T_k$. For $L$ large enough, $\lambda_j\ge1/(2n)$
+throughout $\Ball_b(g)$. By \Lem{transport} on the intersection,
+\begin{equation}\label{transition}
+ |u_t(g)-u_t(g+v)|\le C\sum_{|h-g|\le b}d_j(h)
+                   \le 2nC\sum_{|h-g|\le b}D(h).
+\end{equation}
+This holds for every $t$. It avoids any division by the
+particular changing weight, which could be arbitrarily small.
+\newpage
+
+Apply \eqref{ibp} with $\psi(g)=\lambda_i(g)\ones_A(g)$
+and sum over $i$. Crossing the boundary of $A$ costs $O(s^{15})$.
+Elsewhere apply \eqref{transition} and the Lipschitz bound.
+Each $h$ occurs in only boundedly many terms. Allowing a fixed
+enlargement of $A$ for these terms changes the sum by another
+$O(s^{15})$. Thus with $C_*$ independent of $L$,
+\[
+       \sum_{g\in A\cap\Gamma} D(g)
+        \le \sum_{g\in A\cap\Gamma}w(g)
+           +\frac{C_*}{L}\sum_{h\in A\cap\Gamma}D(h)+O(s^{15}).
+\]
+Choose $L\ge 2C_*$ as well. This and \eqref{boundary} give
+\begin{equation}\label{gain}
+  16|X\cap A|+\tfrac12\cov(\Gamma)
+                \sum_{g\in A\cap\Gamma}D(g)
+       \le \vol(A)+O(s^{15}).
+\end{equation}
+
+If all $T_j$ are stable, the same dominant weight argument
+bounds the left side of \eqref{rec} at $l_0$ by
+$2nC\sum_{|h-g|\le b}D(h)$ at \emph{every} $g$.
+For any $l>l_0$ use basis paths from $g$ to all grid sites
+within distance $l$. They can be taken inside a ball of
+radius $O(1+l)$. Unless some radius-$l_0$ identification fails
+on these paths, one reference works throughout, by the overlap
+choice of $l_0$. Thus \eqref{local} follows by summing
+\eqref{gain} with the fixed boundary allowance, with $c_l$
+at least a positive constant times $(1+l)^{-16}$.
+
+At periodic equality take common periods with $B$. Each
+failure to match at a fixed radius would repeat with positive
+frequency, which \eqref{local} excludes. The references are a
+finite list since all have periods $2B$, so agreement with a
+reference on arbitrarily large balls about zero implies global
+agreement with one reference.
+\end{proof}
+
+\paragraph{Consequence at a change of test.}
+Even without stability on the individual sets, the proof
+prices all radius-$l_0$ mismatches at sites where some weight
+changes across a test step. Only such sites need to be controlled
+for the basic density bound. There is no added term proportional
+to the area of interfaces.
+\newpage
+
+\section{Consequences for unrestricted label sets}
+
+\begin{proof}[Proof of Corollary~\ref{witness}]
+If a label set $T$ admits no $z$ with $q(z+t)=0$ for all
+$t\in T$, some at most ten labels already have this property.
+In fact the equations on $(q(z),z)$ are
+\[
+           q(z)+\beta(z,t)=q(t),
+\]
+where $\beta$ is the polar form. Take a basis of the augmented
+rows $(1,\beta(\cdot,t),q(t))$ in dimension ten. Satisfying
+its equations implies satisfying every equation, even with
+the constraint on the first unknown. If also $|T|\ge7$ we
+can enlarge the resulting subset to at least seven. The
+same reasoning applies with six in place of seven.
+
+Delete all centers witnessing failure in their own radius-$2R$
+balls. The remaining packing satisfies the local hypothesis.
+Indeed take any remaining center in a radius-$R$ ball. Its
+original radius-$2R$ ball covered that whole ball.
+Restoring each deleted center in $A$ adds sixteen to the
+left side of \eqref{base}. For \eqref{local} a deletion can
+also affect at most $O((1+l)^{16})$ of the patches in the
+count, and must be within $l$ of $A$ to do so.
+\end{proof}
+
+Thus in a periodic grid packing denser than the target,
+at least a fraction $1-1/(16\rho)$ of occupied sites see the
+stated witnesses, where $\rho$ is center density. This
+conclusion imposes no assumption on the global set of labels.
+
+\begin{proof}[Proof of Corollary~\ref{finite}]
+Take $R'$ at least the radii of both main theorems.
+Insert widely separated copies of $P$ with periods $jB$ into
+any phase $B+t$, deleting the copies of
+$U_t(P)=U(P)\cap(B+t)$. This is a packing since distances
+strictly below two on $G$ are at most $\sqrt3$. Take $j$ so
+large that no radius-$R'$ ball sees two inserted copies.
+
+Under the five-label hypothesis on $P$ each such ball after
+insertion uses at most six labels. Theorem~\ref{main} gives
+$|U_t(P)|\ge|P|$ by counting per period. Apply this inequality
+to every subset of $P$ to obtain the desired injection by Hall's
+theorem. Summing over $t$ gives the union bound.
+\newpage
+
+For four source labels per ball the insertion satisfies
+Theorem~\ref{stable}. Each reference has $4320$ contacts at
+each center by \cite{shell}. Every grid packing has at most
+this many by \cite[Theorem 2]{turn}. Thus \eqref{local} at
+$l=2$ gives, per period,
+\[
+  M-256N\ge \kappa\sum_{x\ \mathrm{occupied}} h(X,x)
+\]
+for a constant $\kappa>0$, with $M$ total grid sites,
+$N$ occupied ones and $X$ the packing after insertion.
+Let $a_t(P,x)$ count all grid points in phase $t$ at distance
+two from $x$ and at least two from every point of $P$. These
+are exactly the new contacts for the inserted site if the
+periods are sufficiently large. Hence
+\[
+  256(|U_t(P)|-|P|)
+            \ge \kappa\sum_{x\in P}\big(h(P,x)-a_t(P,x)\big).
+\]
+Using $\sum_t a_t(P,x)\le121h(P,x)$ from
+\cite[Theorem 2]{turn} and summing over $t$ proves the assertion
+with $b=135\kappa/256$.
+\end{proof}
+
+\paragraph{Displacements.}
+The density conclusion of Theorem~\ref{main} also applies to a
+packing whose centers have assigned sites of one fixed isometric
+copy of $G$ at distances at most $w<(2-\sqrt3)/2$, provided
+the local label hypothesis holds on the assigned sites.
+Indeed these assignments are distinct and the assigned sites
+are separated by at least two by integrality of squared distances.
+Enlarge the sampling ball by $w$ to count the original centers.
+
+\paragraph{Remaining issue.}
+The argument addresses changes between valid tests. A small
+neighborhood using many labels can have no test in this list.
+The witness count does not itself control the cost of those
+neighborhoods. The density problem on the full grid and the
+unrestricted problem remain open here.
+
+\begin{thebibliography}{9}\small
+\bibitem{select} \emph{Counting on selected translates of
+Barnes--Wall}. Research draft, January 2027.
+\bibitem{even} \emph{Stability on the even part of the reciprocal
+grid}. Research draft, December 2026.
+\bibitem{eight} \emph{Eight phases at contact midpoints}.
+Research draft, January 2027.
+\bibitem{shell} \emph{All shells seen from a vacancy}.
+Research draft, January 2027.
+\bibitem{turn} \emph{Finite unions, contact deficits and whole cells
+in sphere packing}. Research draft, January 2027.
+\end{thebibliography}
+\end{document}

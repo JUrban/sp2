@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+[Two-day closing report, January 1](DAY01.md) · [Research notebook](NOTEBOOK.md) · [Open questions](QUESTIONS.md)
+
 **January 1, close of the two-day sprint.** [Ten local phases](localize/phases/cover/rigid/joint/more/README.md) and [a triangle rigidity argument](localize/phases/cover/rigid/joint/more/marked9.pdf) settle stability for all nine-label sets with an even or marked receiver. [The unrestricted upper bound](tapered/README.md) is below 0.022327639050894. General optimality remains open.
 
 [Joint constraints on eight phases](localize/phases/cover/rigid/joint/README.md) prove stability in 17,330 of 17,414 classes. For gluing, allow up to nine labels in a sufficiently large ball when all eight-subsets of each nine pass the stated test. This covers over 99.83 percent of all nine-subsets of the label space.

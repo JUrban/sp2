@@ -1,5 +1,37 @@
 # Higher four-point tests on contact directions
 
+**[An all-degree four-point obstruction in dimension sixteen](infinite.pdf)** · [Source](infinite.tex) · [Single-command check](replay.sh) · [Table](both2500.json) · [Five-slot extension](extend/README.md)
+
+The second level of [de Laat, Leijenhorst and de Muinck Keizer, program (1.1)](https://arxiv.org/pdf/2404.18794#page=3) gives an upper bound **at least 5000** for the kissing number in dimension sixteen, even with no degree cutoff. This is a lower bound on the method. It neither constructs a code of that size nor bounds the kissing number from above. The proof is a research draft for review.
+
+| Tests applied to the same local probabilities | Formal directions surviving |
+|---|---:|
+| Full second level, arbitrary labelled pair squares, up to two marks, positive measures through five directions | 5000 |
+| Also the ordinary cap inequalities, conditionally on three marks for every axis in the marked span | 4706 |
+| Also the projected cap inequalities throughout that span | 4586 |
+
+The last two thresholds are exact for this table on subsampling whole lines. At 4708 and 4588 respectively the relevant tests detect a violation. At exactly 4320 directions the mean touching degree still exceeds 297.10 against 280 for Barnes–Wall. See Sections 9 and 10. Arguments linking distinct contact stars are outside the obstruction.
+
+### Verification
+
+Run the following from this directory, preserving the parent directory's Python files. Use Linux with 64-bit long, Python 3.10 or later, a C++20 compiler supporting signed 128-bit temporaries and GMP with its C++ headers. Use a local scratch directory with at least 3 GB free. The first command accepts a worker count from 1 through 20. It cleans its temporary files on normal exit.
+
+~~~sh
+bash replay.sh 16
+python3 -ISB extend/audit.py both2500.json extend/extension.json.xz
+~~~
+
+* [Orbits and Gram matrices](linecheck.py) and [all marked degrees](testmarks.py) with [integer arithmetic](../integral.py). Compare [output](both2500.mark).
+* [Shared endpoints](overlap.py) with [uniform projection estimates](meet.py). Compare [output](overlap.log).
+* [Disjoint edges](fourtail.py) with the dimension and orthogonality identity in Section 4. Compare [cutoffs](fourtail.log).
+* [Recurrence setup](propagate.py), [coefficients and rounding](rational.py), [small-degree check](turn.py), [integer recurrence](trig.cpp), [jobs](batch.py) and [Schur tests](finish.py) with [128-bit updates](lower.cpp). Compare [final results](infinite.log). The constant block has order four. The other 818 matrices have orders at most 515. A separate exact computation through total degree 26 using the method in [the earlier paper](../frames.pdf) can be repeated with `python3 -ISB linecheck.py 26 both2500.json` and compared with [its log](both2500.log).
+* [Ordinary cap test](capspan.py) and [projection test](tangent.py). Compare [ordinary](capspan.log) and [projected](tangent.log) results.
+* The optional [positive extension](extend/README.md) has its own [integer marginal check](extend/audit.py). It is required for Proposition 8's five-slot assertion only.
+
+The optimization used to find the table is separate. Its parameters in [lmark.py](lmark.py) were grid 54, 2500 lines, degree 24, CUT=.1, SHARE=.07, ANCHOR=15 and HASM=19. The angular support has absolute products 0, 1/8, 1/4 and 1/2. All entries of the final witness are integers.
+
+## Earlier partial tests
+
 [Plan](plan.md) · [Earlier four-point paper](../frames.pdf) · [Integer checks for the two axes](directions.py)
 
 At formal size **4350** an [array](frame4350.json) passes the full pair-indexed tests with separate distance weights to degree **16**. A [second array](axial6050.json) at size **6050** passes every degree when testing the two frame axes with separate weights. Both also pass all marked tests up to one mark. These are lower bounds on the corresponding methods. Neither distribution is a construction of a spherical code. The tests have no two-mark assumption.

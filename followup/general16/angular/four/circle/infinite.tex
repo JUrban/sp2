@@ -140,9 +140,11 @@ including arbitrary labelled pair squares as in Proposition~\ref{prop:labels}.
 
 Compared with $4320$, the obstruction is a factor of $125/108$.
 It supplies neither an actual code of $5000$ vectors nor a bound on
-the density of ball packings. It leaves open how much the second
-level improves the best upper bound. In particular a finite-degree
-failure to reach $4320$ would have been considerably less informative.
+the density of ball packings. The exact optimum of the second level remains open.
+Section~\ref{sec:caps} gives an explicit geometric contradiction
+to the formal data. Even after adding two families of cap inequalities
+with three marked points, the same probabilities still work at
+$4706$ and $4586$ directions, respectively.
 \newpage
 \section{A positive law for up to four lines}\label{sec:law}
 
@@ -516,10 +518,9 @@ The identity
 \]
 follows by invariance under adding a multiple of the first argument
 to the second. Comparing $t^j r^j$ shows that pairing its
-block-symmetric tensor with the tensor for $G(a,b)$ with $j$
-arguments exchanged between blocks gives
-$(-1)^j G(a,b)/\binom pj$. Here one evaluates the tensor of $G$
-on the indicated word in $a,b$. Expanding the alternating pairs
+block-symmetric tensor with the word $a^{\otimes p}\otimes b^{\otimes q}$ after
+exchanging $j$ arguments between blocks gives
+$(-1)^j G(a,b)/\binom pj$. Expanding the alternating pairs
 therefore gives a positive constant times $G(a,b)$ upon pairing
 with a generator. Orthogonality to all generators would force
 $G=0$. The symmetrization is nonzero, for example on two independent
@@ -628,8 +629,13 @@ On the two downward branches the resulting coefficients are
 \end{align*}
 The first multiplies $K^{p-2,q}_{i-1,j-1}$, the second
 $K^{p-1,q-1}_{i,j}$. Omit nonexistent lower entries before dividing.
-Substitution of \eqref{eq:norm} for earlier degrees and
-\eqref{eq:dimension} gives respectively $a$ and
+Inserting \eqref{eq:norm} for earlier degrees gives
+\[
+ c_i=\frac{(p+11)(p+q+12)}{(p+5)(p+q+11)},\qquad
+ g_i=-\frac{(q+6)(q+11)(\ell-2i)}{\ell(q+5)(p+q+11)}
+\]
+where defined. Thus by \eqref{eq:dimension} the two coefficients
+are respectively $a$ and
 $b(\ell-2i)(\ell-2j)$, yielding \eqref{eq:rec}.
 Evaluation at $X=I$ gives the new norm
 \[
@@ -649,8 +655,9 @@ $(p,p-2)$, with coefficient
        \left(\frac{d_0^{p,p-1}}{d_1^{p,p-2}}\right)^2=b_*
  \quad(p\ge2).
 \]
-Evaluation at identity gives
-$d_0^{p,p-1}-b_* d_1^{p,p-2}=d_0^{p,p}$.
+Here $d_0^{p,p-1}/d_1^{p,p-2}=(p+10)(p+6)/(2(p+4)(2p+11))$.
+Evaluation at identity gives $d_0^{p,p-1}-b_* d_1^{p,p-2}
+=d_0^{p,p-1}(p+11)/(2(p+5))=d_0^{p,p}$.
 This finishes the induction starting at $d_0^{0,0}=1$.
 
 \subsection{Which coefficients to keep}
@@ -815,7 +822,7 @@ For $q\le6$, let $M_{gh}$ bound the norm of the cross Gram matrix
 between the bases of $P_g,P'_h$. Use the Frobenius norm bound from
 \eqref{eq:overlap}, capped at one. This works also for the direct
 sum over labels, taking a uniform bound. For example $q=0$ gives
-the following symmetric majorant with upward rounding:
+the symmetric majorant below after upward rounding.
 \[
  M=10^{-6}\begin{pmatrix}
  597&13150&283882\\
@@ -832,10 +839,9 @@ The integer check uses congruence by $D_0^{1/2}$.
 To see the consequence, concatenate the six bases with each scaled
 by the square root of its group weight. Its Gram form has diagonal
 blocks $D_0$ tensored with identities and cross blocks bounded in
-norm as above. Taking group norms and using $2ab\le a^2+b^2$ on
-the symmetric cross terms, its norm is bounded by the largest
-eigenvalue in \eqref{eq:group}. Equivalently, on the two group-norm
-vectors the upper comparison is the symmetric two-by-two block
+norm as above. Its norm is bounded by the largest eigenvalue in
+\eqref{eq:group}. Indeed, on the two group-norm vectors the upper
+comparison is the symmetric two-by-two block
 matrix with diagonals $D_0$ and off-diagonals $D_0^{1/2}M D_0^{1/2}$.
 Its top eigenvector can be taken nonnegative and equal on the two
 halves by symmetry. Thus
@@ -1158,7 +1164,17 @@ bash replay.sh 16
 The argument is the number of parallel integer jobs. Python 3,
 a C++20 compiler supporting signed 128-bit integers on a 64-bit
 platform and the GMP C++ development files suffice. No numerical
-optimization is used in verification.
+optimization is used in verification. The small exact checks and
+the large integer calculation pass. The last two lines of the
+matrix check are
+\begin{Verbatim}[fontsize=\small]
+matrices 818 least pivot 7882275414
+PASS 818 positive nonconstant blocks
+\end{Verbatim}
+The pivot is in the verification coordinates. Its size depends on
+the chosen scaling. This finishes the finite part of the proof.
+Together with the estimates outside the list and the reduction in
+\Sec{sec:law} this proves Theorem~\ref{th:main}.
 
 \section{An explicit separation by three marked directions}\label{sec:caps}
 This section shows why the positive measures do not make a code.
@@ -1261,7 +1277,7 @@ $(-3x+4y+4z)/3$ gives $A_0\le 8$, since the corresponding
 inner product is $3/4$. The conditional mean at $5000$ directions
 is greater than $8.44$.
 
-A stronger restriction comes from the perpendicular directions:
+Projecting into the perpendicular space gives the stronger bound
 \begin{equation}\label{eq:strongcap}
                 4A_0+B_0\le32.
 \end{equation}
@@ -1329,8 +1345,8 @@ sign can be in the cap. In marked coordinates put
   A_{ij}=2p_i\cdot p_j-1,\qquad
   p_i\cdot p_j=l_i\trans G^{-1}l_j/B
 \]
-for integer labels $l_i$. The following suffices on every possible
-cap set $C$ for nonnegative $s_i$:
+for integer labels $l_i$. On every possible cap set $C$ it suffices to show that all
+nonnegative $s_i$ satisfy
 \begin{equation}\label{eq:positivecone}
   \sum_{i,j\in C} A_{ij}s_i s_j\le
                \sum_{i\in C}s_i^2/m_i .
@@ -1387,3 +1403,63 @@ suffices to check $a,c>0$ and either $b\ge0$ or $ac>b^2$.
 The integer calculation verifies these conditions on every sector.
 This proves the assertion, including boundary directions.
 \end{proof}
+
+\subsection{Positive five-point measures alone}
+One can insist on positive measures on configurations of up to
+five directions with all their marginals, in addition to the tests
+of Theorem~\ref{th:main}. This still permits $5000$ directions.
+
+\begin{prop}\label{prop:five}
+The law of \Sec{sec:law} has an exchangeable, independently
+sign-invariant extension to five distinct slots, supported on
+positive definite Gram matrices.
+\end{prop}
+\begin{proof}
+Use \code{extend/extension.json.xz}. Each of its $121\,746$
+rows gives the ten strict lower triangle entries of the integer
+Gram matrix in row order, followed by its mass. Put $8$ on the
+diagonal, divide the matrix by $8$ and proceed as in \Sec{sec:law}
+with five slots. To check a marginal, compute the four-slot orbit
+for each of the five deletions from every row. The total weighted
+incidences in these $801$ orbits must be proportional to the $801$
+four-slot masses. This suffices by the symmetrization and counts
+all repeated faces with multiplicity. The exact check in
+\code{extend/audit.py} verifies these identities and positive
+definiteness by integer Schur complements. In the directory of
+the main replay use
+\begin{Verbatim}[fontsize=\small]
+python3 -ISB extend/audit.py both2500.json extend/extension.json.xz
+\end{Verbatim}
+To obtain the table we grouped five-slot extensions by the multiset
+of their four-slot faces and scaled their weights to approximate
+the target marginal. For exact correction, append a fifth line
+orthogonal to the others to each of the $801$ four-slot types.
+This yields a triangular system when ordered by number of nonzero
+products. Deleting any nonisolated vertex strictly decreases that
+number, and deleting an isolated vertex keeps the original type.
+The check uses only the resulting positive integers.
+\end{proof}
+Together with \eqref{eq:strongcap}, this distinguishes positivity
+of five-point measures from positivity of conditional two-probe
+squares at three marks. The latter uses the number of unmarked
+slots.
+
+\section{Relevance to a contact-count argument}\label{sec:contact}
+If two unit balls touch a center and each other, their directions
+from the center have product $1/2$. For the law above, the expected
+number of such neighbors of a formal direction at $n$ lines is
+\[
+  (n-1)\Pr(|x_0\cdot x_1|=1/2)
+  =(n-1)\frac{21171433828143839}{153846153846153890}.
+\]
+Indeed each other line with that absolute product contributes
+exactly one of its signs. Even at $n=2160$, i.e., precisely $4320$
+directions, this is greater than $297.10$, whereas the Barnes--Wall
+contact graph has degree $280$. This smaller law satisfies all
+the preceding second-level, marked, cap and five-slot measure
+conditions. Thus these tests at a single center do not give
+the corresponding sharp mean-degree inequality even if the
+contact count is supplied. Constraints relating the stars of
+different centers are a separate question.
+
+\end{document}

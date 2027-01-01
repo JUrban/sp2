@@ -1,11 +1,14 @@
 # Four angular points around one centre
 
+**[All degrees at size 5000](circle/README.md)** · [Proof](circle/infinite.pdf). The entire second level of the independent-set hierarchy accepts the four-direction measures, including unrestricted pair functions. So do all conditional second moments with up to two marked points and positive measures on configurations of up to five points. At 4586 the example passes the additional projected cap inequalities after conditioning on three marks. This gives limits on the method for the kissing number. The general packing problem still needs other input.
+
 [Proof](frames.pdf) · [LaTeX](frames.tex) · [Exact replay](proof.py) · [Log](proof.log) · [Plan](PLAN.md)
 
 The centre is an additional point. On the unit sphere in dimension sixteen the target is 4320 directions, with all products at most 1/2. We test distributions of all six products on four directions, with exact consistency under marginalization and relabelling. The examples below limit particular classes of proofs. **No packing or kissing code of the listed sizes is claimed.**
 
 | Formal size | Degrees with two marks | Pair-indexed degrees | Certificate |
 |---:|:---:|:---:|---|
+| 5000 | all | all | [Table](circle/both2500.json) |
 | 6100 | all | 0 | [Table](mark6100.json) |
 | 6100 | omitted | 0 to 8 | [Table](s6100.json) |
 | 6300 | omitted | 0 to 10 | [Table](ten6300.json) |

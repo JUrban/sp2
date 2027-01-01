@@ -1,0 +1,621 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two translates in any Barnes-Wall orientation},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ROTATED LATTICES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\gen}[1]{\langle #1\rangle_{\Z}}
+\newcommand{\scal}{\sqrt2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\PPc}{\mathcal P}
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+Two translates in any Barnes--Wall orientation\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+Short differences, connected components and the cost of odd pairs\par}
+\medskip
+
+At minimum distance two write $B$ for any copy of the Barnes--Wall
+lattice of covolume sixteen. Let $\tau+B$ be a different translate.
+We assume just
+\begin{equation}\label{assum}
+      |d|^2\in\{2,3,4,\ldots\}\qquad(d\in\tau+B).
+\end{equation}
+This holds whenever both full copies lie in the same translate of the
+dual of a Barnes--Wall lattice, in \emph{any} orientation. It concerns
+all candidate positions, including unoccupied ones. Put
+\[
+  U=\{d\in\tau+B:|d|^2<4\},\qquad K=\gen{U-U}\subset B.
+\]
+We call elements of $U$ conflicts. The conflict graph joins a site
+$x$ of $B$ to $x+d$ for each $d\in U$.
+
+\begin{theorem}\label{trich}
+The following is the complete list. In the last column we count
+possible shifts modulo one fixed $B$ subject to \eqref{assum}, with
+no ambient grid prescribed. The two middle counts are numbers of
+conflicts of the indicated squared lengths.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Squared lengths in $\tau+B$ & order & 2 & 3 & $[B:K]$ & shifts\\
+\midrule
+All even &2&32&0&32&135\\
+All odd &2&0&512&1&120\\
+Both parities &2&16&256&1&32400\\
+Both parities &4&16&256&1&3905280\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row the conflicts are sixteen orthogonal pairs. In
+particular, whenever any cross distance squared is odd, even the
+\emph{differences} of conflicts generate the entire lattice.
+\end{theorem}
+
+The order-two part agrees with the earlier index-two extension
+table. In particular the 512 neighbors in the second row settle
+the generation question for deep holes. Order four is necessary
+when the translate need not be taken in the reciprocal grid
+of the very lattice being translated.
+
+\begin{cor}\label{mixtures}
+Every packing in this union has upper center density at most $1/16$.
+At periodic equality one chooses exactly one side of each connected
+component. In the first row there are 32 independent choices of
+side. Otherwise the only possibilities are the two full copies.
+All these equality packings have even squared distances.
+\end{cor}
+
+There is also a local cost for every odd pair, with no periodicity
+required. Section~\ref{short} gives short paths for the first two
+allowed odd squared distances, five and seven. In particular, if
+the relative density of a periodic packing is $1-\eta$, the
+frequency of occurrence of any one such displacement, counted
+from the first copy per candidate site, is at most $\eta$ at
+five and $2\eta$ at seven.
+
+\section{Coordinates and reduction of the shifts}
+
+For enumeration only, multiply all vectors by $\sqrt2$, and write
+$L=\sqrt2 B$, $T=\sqrt2\tau$. Use the coordinates
+\[
+  L=\{x\in\Z^{16}:x\bmod2\in C,\ \textstyle\sum_i x_i=0\bmod4\},
+\]
+where $C$ consists of affine binary functions on $\F_2^4$.
+Words of $C$ have weights zero, eight or sixteen and pairwise
+even intersections. In particular $L$ has squared norms divisible
+by four, contains $2D_{16}$ with index 32, has covolume 4096 and
+minimum squared norm eight. Its dual gives
+\[
+ Y=2L^*=H\cup(H+\tfrac12\one),\qquad
+ H=\{z\in\Z^{16}:z\bmod2\in C^\perp\}.
+\]
+Indeed test first against $2D_{16}$ and then against the affine
+masks. The code $C^\perp$ consists of even sets of binary index
+sum zero. Thus $Y$ is even integral with minimum squared norm four,
+$L\subset Y$ and $2Y\subset L$. This also verifies the grid assertion
+preceding Theorem~\ref{trich} since $B^*=Y/\sqrt2$.
+
+By \eqref{assum} every element of $T+L$ has even squared norm at
+least four. Subtracting $|T|^2$ gives $T\in L^*$. Hence
+\[
+   2T\in Y,\qquad |2T|^2=0\bmod8,\qquad 4T\in L.
+\]
+We use the following elementary frame reduction.
+
+\begin{lemma}\label{normalize}
+If $2T\notin L$ we can use coordinates as above with
+$2T\equiv 2e_0\bmod L$. There are 135 possible such nonzero
+classes of $2T$ before normalization.
+\end{lemma}
+\begin{proof}
+Here is the frame argument in detail. On $Y/L$ the binary quadratic
+form $q(y)=|y|^2/2\bmod2$ has nonsingular polar form by $2Y^*=L$.
+Its dimension is eight. It has a totally singular four-space given
+by $2e_0$ and the three masks $z_1z_j$ for $j=2,3,4$ on binary
+indices $z$. The masks have weight four, index sum zero, pairwise
+intersections of size two and independent quadratic parts. Thus $q$
+is a sum of four hyperbolic planes. Indeed pair off one singular
+vector with a dual vector made singular by adding the first if needed,
+and continue in the orthogonal complement. There are $135$ nonzero
+singular classes by counting $\alpha\cdot\beta=0$ on binary four-vectors.
+
+There are $4320$ vectors of squared norm four in $Y$, from $32$ axes,
+$16\cdot140$ signed affine planes and $2048$ half sign vectors.
+They lie in the nonzero singular classes. Both sum and difference
+of any two in the same class belong to $L$, so distinct lines in
+one class are orthogonal. Since $135\cdot32=4320$, each class gives
+a full frame. In particular use the frame for the class of $2T$.
+Choose a second singular class pairing to one with it, possible
+by the same hyperbolic splitting. All cross products of the two
+frames are odd, hence $\pm1$ by summing their squares along the
+sixteen axes.
+
+Take the first frame as $\pm2e_i$ with signs making a chosen
+second-frame vector $-\one/2$. Then $L$ contains $2D_{16}$ by
+frame differences. Subtracting $-\one/2$ from the second frame
+gives 32 distinct binary parities in $L$, of weights zero, eight
+and sixteen. They account for the full index. Thus the parity code
+is linear of dimension five and contains $\one$. Adjoin four rows
+to $\one$ to make a basis. Every nonzero combination of the four
+has weight eight, so by binary character orthogonality their columns
+run through all sixteen binary four-vectors once. This recovers
+the stated coordinates for $L$ and proves the lemma.
+\end{proof}
+
+After this reduction the half-coordinate set $I$ of $T$ is an affine
+mask. Write
+\[
+  T=k+\tfrac12\one_I,\qquad
+  w=k\bmod2,\qquad S=\sum T_i\bmod4.
+\]
+With $I$ fixed, $w+C$ and $S$ determine the class exactly. The parity
+of $S$ is the weight parity of $w$ and detects whether the double is
+zero or the axis class. Even squared norm means precisely that the
+integer coordinates have even weight modulo two. In particular no
+all-integer case has order four.
+
+\section{The conflicts by hand}\label{cases}
+
+We count at squared norms four and six in these coordinates.
+Call these the short offsets. In the mixed-parity cases we will
+show that their differences generate $L$. It suffices to obtain
+all affine parities and to generate $2D_{16}$. For the latter
+it suffices that the pairs of indices for which both
+$2e_i\pm2e_j$ are obtained form a connected graph. Along paths
+one then obtains both choices for every pair.
+
+\paragraph{Integer coordinates only.}
+If $w+C=C$, only $S=2$ is admissible and we have the frame of
+axes. Otherwise all words in $w+C$ have even weight at least four,
+since a word of weight two admits signs realizing either even
+sum, which would violate \eqref{assum}. Complementation gives
+weight at most twelve. The 32 weights have mean eight and variance
+four, by pairwise independence of the affine bits. They are all
+congruent modulo four when $w\in C^\perp$, and split equally
+between the even residues otherwise, since flipping a mask $c$
+changes weight by $2w\cdot c\bmod4$.
+
+Consequently the numbers of words of weights four and six are
+$(4,0)$, $(0,16)$ or $(2,8)$, respectively for residue zero,
+residue two or both. Each such word contributes half its signings,
+as required by $S$. These exhaust the short offsets. In the first
+case we have a frame by the argument of Lemma~\ref{normalize}.
+
+In the other two cases the low-weight words affinely span $w+C$.
+Indeed associate to $w$ its signs $(-1)^{w_i}$ and sum against
+each of the sixteen characters $(-1)^{i\cdot j}$. The nonzero
+Walsh sums correspond to slopes $j$ of low-weight words. Their
+absolute values are eight at weight four and four at weight six.
+The constant bit of the affine mask used is the bit giving the
+sign of the sum. There are at least ten such slopes, ruling out
+a hyperplane restriction on $j$ alone. An affine dependence
+involving the constant bit would make the signs of the nonzero
+sums agree up to overall sign with a character. Walsh inversion
+would give a coordinate of absolute value $64/16$ or $48/16$
+instead of one.
+
+Thus all affine parities are obtained by differences. The short
+supports cover all coordinates by the same span assertion. Any
+two distinct six-sets meet, and every four-set meets every six-set,
+since distinct masks differ in eight or sixteen bits. Flipping two
+signs in any support gives both required differences on that pair,
+as the other signs allow either sum. This proves generation.
+
+\paragraph{All coordinates half-integral.}
+For each of the 32 parities $w+c$, $c\in C$, choose the nearest
+representative, with coordinates $\pm1/2$. Its sum is
+$8-\wtb(w+c)$. If this matches $S$, the parity contributes one
+offset of norm four. If it misses, the discrepancy is two modulo
+four, and one can change any one coordinate by two away from its
+nearest value, from $\pm1/2$ to $\mp3/2$. This gives sixteen
+offsets of norm six. No other short offsets occur.
+
+When $w\in C^\perp$ all parities match or all miss. In the first
+case we have a frame. When $w\notin C^\perp$, sixteen match and
+sixteen miss. All affine parities occur in the differences in every
+case. With mismatches present, take differences between two choices
+of coordinate change at the same parity. The two relative signs
+for $i,j$ occur provided that the character $c\mapsto c_i+c_j$
+varies on the mismatching parities. The latter are all masks or
+an affine hyperplane of masks. Thus at most one nonzero binary
+index difference $i+j$ can fail, since distinct differences give
+distinct nonzero characters. Removing a matching from the complete
+graph leaves it connected.
+
+\paragraph{Eight half coordinates.}
+The integer positions $J$ are the other affine hyperplane. On $J$
+the parities form a coset of the affine code in three variables.
+Each choice has two extensions to the sixteen positions, giving
+opposite nearest signs on $I$. If the coset contains zero, it
+contains fourteen words of weight four and the all-ones word.
+Otherwise it consists of four pairs, eight four-sets and four
+six-sets. Indeed the affine code on eight positions is exactly
+the code of even words of zero index sum, and pairs of any given
+nonzero index sum form a perfect matching.
+
+First suppose the coset contains zero. At parity zero on $J$
+both nearest sign choices on $I$ must miss $S$, or we have
+forbidden norm two. For each of the two, one change by two
+on $I$ gives eight choices at norm four, or one $\pm2$ on $J$
+gives sixteen choices at norm six. Two changes on $I$ would still
+miss $S$. The fourteen four-sets contribute $14\cdot2\cdot8$
+more at norm six. The totals are 16 and 256. Differences between
+the two kinds of single changes give $2e_i\pm2e_j$ up to overall
+sign for every $i\in I$, $j\in J$.
+
+Otherwise take each of the four pairs in $J$ and either extension.
+Two choices of signs on the pair give norm four with the correct
+sum. For each of the other two choices change any one coordinate
+on $I$ to obtain norm six. The eight four-sets contribute
+$8\cdot2\cdot8$ more at norm six. Again the totals are 16 and
+256. Flipping one sign on a correctly signed pair and making a
+change on $I$ gives both required differences across $I,J$ since
+both initial pair signs can be reversed together. In these two
+cases respectively 30 and 24 parities occur, so their differences
+span $C$.
+
+\paragraph{Multiplicity and parity.}
+In $Y$ the squared norms in a class of $L$ are constant modulo
+four. Outside $Y$ the two residues occur since some pairing
+with $L$ is odd. The frame and all-odd counts of shifts are thus
+$135$ and $120$. In the frame case the difference group is
+$2D_{16}$ in frame coordinates, of index 32. To detail the other
+counts, here is the enumeration per choice of $I$, fixing the
+double to zero or to the axis class. The first number in each
+entry counts the shifts with a vector of squared norm two, and
+the second counts the mixed admissible shifts.
+\[
+\begin{array}{c|c|cc}
+ |I| & \text{choices of }I & S\text{ even} & S\text{ odd}\\\hline
+ 0&1&240,\ 1680&0,\ 0\\
+ 8&30&64,\ 960&128,\ 896\\
+ 16&1&0,\ 1920&0,\ 2048
+\end{array}
+\]
+Indeed each parity class has two values of $S$. For $I$ empty
+there are $1024$ even parity classes, $64$ in $C^\perp/C$ and
+$120$ containing a pair. For $I$ full there are $1024$ classes
+of each parity. In the middle row the even-weight constraint on
+$J$ and the parity of $S$ leave $512$ parity classes. One eighth
+give the coset containing zero on $J$. There the opposite nearest
+sums on $I$ agree modulo four for even $S$ and differ for odd $S$.
+Thus one or both values of $S$, respectively, give norm two.
+Summing the mixed entries with the indicated multiplicities and
+multiplying the odd column by 135 proves Theorem~\ref{trich}.
+
+\section{Matching defects and local estimates}\label{match}
+
+Return to minimum distance two. Write $X(z)$ for the occupation
+indicator. For any one $a\in U$,
+\begin{equation}\label{empty}
+  E_a(x)=1-X(x)-X(x+a)\ge0\qquad (x\in B).
+\end{equation}
+This matches the two copies bijectively and bounds the density by
+counting with bounded boundary enlargement. At periodic equality
+every $E_a$ vanishes. We can use a common period lattice inside
+$B$ since all occupied differences lie in $B+\Z\tau$, a finite
+extension of $B$. Even walks in the graph give exactly the shifts
+in $K$. Thus an independent set with exactly one endpoint on every
+edge chooses one side per component, proving Corollary~\ref{mixtures}.
+
+\paragraph{The displacement selection in the reader's question.}
+Let $\Lambda_\tau=\gen{a-\tau:a\in U}$. It contains $K$, and
+equals $K+\Z(a_0-\tau)$ for any one $a_0\in U$. Thus it is all
+of $B$ whenever an odd squared distance is possible. In the
+all-even case the index is 32 or 16 according as $a_0-\tau$
+is zero or nonzero modulo $K$, since the quotient is binary.
+In particular, choosing the displacement $0$ or $\tau$ by a
+function constant on cosets of $\Lambda_\tau$ can never give odd
+squared distances. This answers the test simultaneously for all
+embeddings, with no choice of orbits of eight-dimensional fibers.
+
+\paragraph{A qualification about infinite selections.}
+For a general nonperiodic selector the coset condition is sufficient
+and need not be necessary. In fact take any admissible cross vector
+$d$ of squared length at least four and set $\tau=d+v$ for a nonzero
+$v\in B\cap d^\perp$, possible since $4d\in B$. Use the first copy
+for indices $x$ with $d\cdot x<0$, the shifted one for $d\cdot x>0$.
+On the dividing plane choose either, using the first at $0$ and the
+shift at $-v$. All cross displacements oriented from first to second
+have product with $d$ at least $|d|^2$. The packing has density $1/16$
+by bounded displacement, yet realizes $d$. In particular this works
+for squared length seven in the all-odd case. An individual odd pair
+is compatible with equality in limiting density. A charge for such
+pairs can be paid by boundary terms.
+
+\begin{prop}\label{cost}
+Suppose an odd squared distance is possible. For $d\in\tau+B$ put
+$s=|d|^2$. If $s\ge4$, there is an odd path of conflicts from $0$ to
+$d$ with $2m+1$ edges, where
+\[
+  m\le 4\sqrt s,\qquad
+  m\le
+  \begin{cases}
+     1 &s=4,5,\\
+     2 &s=6,7 .
+  \end{cases}
+\]
+In the all-odd case take $m=1$ also for $s=7$. For every such path
+there are $m$ fixed offsets $b_j\in B$ and $a_j\in U$ for which
+\begin{equation}\label{costeq}
+       X(x)X(x+d)\le\sum_{j=1}^m E_{a_j}(x+b_j)
+            \qquad(x\in B).
+\end{equation}
+\end{prop}
+\begin{proof}[Proof of the estimate from the path]
+Number the edges from one. The sum of the two endpoint indicators
+equals one plus the sum of the deficiencies on the even edges
+minus that on the odd edges, by cancellation. Use just the even
+edges in \eqref{costeq}, observing that each term is nonnegative.
+\end{proof}
+
+At relative density $1-\eta$ every matching deficiency has mean
+$\eta$ over the first copy in the periodic case. This gives
+the stated frequency bounds, or a cost for a whole list by
+nonnegative linear combination. For a finite region keep the terms
+in \eqref{costeq} at the stated translates. There is also a bound
+$C(1+R)^{16}\eta$ for the fraction of first-copy candidates
+having any occupied odd partner within $R$, with both endpoints
+occupied. Indeed take the union of the even edges on the paths for
+all such $d$, counting each only once. The paths stay within
+$O(1+R)$ and the graph has bounded degree. The same holds for
+second-copy candidates by reflection. These are local inequalities
+before averaging, with no global assumption on the occupied set.
+
+\section{Short paths and exact verification}\label{short}
+
+We give both the finite part of the proof and its extension to
+arbitrary lengths. Work again in the enumerating coordinates, so all
+squared lengths are doubled, and put $U'=\sqrt2 U$. An even step
+between first-copy sites is possible in two edges for any displacement
+in $U'-U'$. Define
+\[
+  F=\{e\in U'-U': |e|^2=8\}.
+\]
+The following finite claims suffice:
+\begin{enumerate}
+\item $|F|\ge4192$.
+\item Every $y\in T+L$ with $|y|^2=8,10$ belongs to $U'-U'+U'$.
+The same holds at squared norm 14 in the all-odd case.
+\item At squared norms 12 and 14, any $y$ outside that sum has
+$|y-e|^2\le10$ for some $e\in F$.
+\end{enumerate}
+The last test gives a path of length at most five, using the second
+test or a single edge after the first two.
+
+\paragraph{Reduction to eight checks.}
+For $I$ it suffices to take the empty set, the first eight indices
+or all sixteen by affine coordinate permutations. For each, the
+pairs $(w+C,S)$ are further identified by index permutations
+preserving $I$ and sign changes in affine planes $A$. The latter
+preserve $L$ since every affine word has even intersection with $A$.
+The action is
+\[
+ (w+C,S)\longmapsto
+ (w+\one_{A\cap I}+C,\ S-2|A\cap\supp w|-|A\cap I|\bmod4).
+\]
+Use the index translations by coordinate bits and additions of one
+bit to another, retaining those that preserve $I$. Encode masks by
+sums of powers $2^i$, and minimize $w$ in its coset. Iterate these
+moves from the first unused pair until closure and repeat. This
+gives 15 sets in total. The eight with some odd squared distances in
+original coordinates and no forbidden norm below four in enumerating
+coordinates have the following data. The last columns count offsets
+\emph{outside} the threefold sum.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$I$ & $w$ & $S$ & classes & $|F|$ & misses at 12 & misses at 14\\\midrule
+0&23&0&1680&4192&256&14336\\
+0&854&0&56&4320&0&0\\
+255&0&2&64&4192&256&14336\\
+255&768&0&896&4192&256&14336\\
+255&769&1&896&4248&128&1024\\
+65535&0&2&64&4320&0&0\\
+65535&1&1&2048&4320&0&0\\
+65535&3&0&1920&4192&256&14336\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Finite loop.}
+For each row, for every $c\in C$ list all integer vectors $t$ with
+\[
+ t\equiv\one_I+2(w+c)\pmod4,\qquad
+ \sum_i t_i\equiv2S\pmod8,\qquad |t|^2\le56.
+\]
+Use the even squared norms of $t/2$ only. These give exactly the
+needed $y=t/2$. Take $U'$ from the list through norm six and
+store the differences of all pairs. For each tested $y$ check
+whether some $y-a$ lies in that difference set, $a\in U'$.
+In case of failure check all $e\in F$ until $|y-e|^2\le10$.
+The loop gives the table above, no failures at eight or ten,
+and no failures in the final check. The accompanying
+\code{orbits.py} and \code{paths.cpp} implement the reduction
+and loop. The basic classification does not depend on these checks.
+
+\paragraph{Every shortest lattice vector takes at most four edges.}
+Write $M$ for the 4320 vectors of squared norm eight in $L$.
+They have the spherical moments through degree six. For a direct
+verification the list consists of the 480 signed pairs
+$2(\pm e_i\pm e_j)$ and the 128 signings of even negative parity
+of each of the 30 affine hyperplanes. Odd exponents disappear.
+The numbers of hyperplanes through one, two or three distinct
+indices are fifteen, seven and three. For positive even exponents
+summing to $2k\le6$ on $j$ coordinates the sum of the monomial is
+\[
+  128\lambda_j+4^k\mu_j,\qquad
+  \lambda=(15,7,3),\quad\mu=(60,4,0).
+\]
+In particular, for arbitrary $y$ and uniform $e\in M$, $t=y\cdot e$
+satisfies
+\[
+    \EE t^2=|y|^2/2,\qquad
+    \EE t^4=2|y|^4/3,\qquad
+    \EE t^6=4|y|^6/3 .
+\]
+For $y\in M$, products are $0,\pm2,\pm4,\pm8$ with $\pm8$
+occurring once each. The first two moments give 280 choices
+of $e$ with product four. For each, $y-e\in M$ as well.
+Since $|M\setminus F|\le128$, at least
+$280-2\cdot128=24$ choices have both $e,y-e\in F$.
+Thus every $y\in M$ takes at most four edges.
+
+\paragraph{Descent.}
+For $y\in T+L$ with $|y|^2=2s$, the moment ratio
+$\EE t^6/\EE t^4=4s$ gives a product strictly greater than
+$2\sqrt s$. Equality of the maximum would force $t^2$ to take
+only $0,4s$ by antipodality, contradicting $\EE t^4/\EE t^2$.
+All products are integers. Subtract the corresponding $e\in M$
+at a cost of at most four edges. The new parameter satisfies
+\[
+   s'\le s+4-(\lfloor2\sqrt s\rfloor+1).
+\]
+This decreases $s$ for $s\ge8$. For $8\le s\le15$ induction
+starting with the short paths gives respective upper bounds on
+$m$ of $4,4,4,6,6,6,6,8$ or better. For $s\ge16$,
+$\sqrt s-\sqrt{s'}\ge1-2/\sqrt s\ge1/2$, which pays for the
+increase of two in $m$ in the bound $4\sqrt s$. This completes
+the proof of Proposition~\ref{cost}.
+
+\section{How many shifts of each kind are in one grid?}
+
+Let $A$ be another copy of Barnes--Wall in unit-ball coordinates,
+with $B\subset A^*$. Put
+\[
+  2^k=[A+B:B],\qquad 2^j=[2A^*+B:B].
+\]
+Since $A\subset B^*$ and $A$ is even, $(A+B)/B$ is a totally
+singular space of dimension $k$ in $B^*/B$. Also $2A^*\subset A$.
+Thus $0\le j\le k\le4$. The counts for the 255 nonzero shifts of
+$A^*/B$ in the order of Theorem~\ref{trich} are
+\[
+    2^{7-k}+7,\qquad 2^{7-k}-8,\qquad
+    2^{8-j}-2^{8-k},\qquad 256-2^{8-j}.
+\]
+Indeed, the shifts in $B^*$ correspond to the orthogonal complement
+of $(A+B)/B$ for the polar form. This complement has a singular
+radical of dimension $k$ and quotient a sum of $4-k$ hyperbolic
+planes. Counting zeros as in Lemma~\ref{normalize} gives the first
+two entries after deleting zero. These classes are killed by
+doubling. On all of $A^*/B$ doubling has image of size $2^j$,
+which gives the last two entries.
+
+For example, take $A=H\cup(H+\tfrac12\one)$, which is isometric
+to $B$ as seen by pairing coordinates in one binary direction
+and applying two-dimensional Hadamard matrices normalized to be
+orthogonal. In detail the images of $\sqrt2 D_{16}$ are integral
+with even parity pairs of total binary index sum zero, and each
+affine mask divided by $\sqrt2$ gives an affine mask on one
+three-space up to a common half shift and signs. This gives
+inclusion, and the covolumes agree. Form $B$ by changing the index
+labels of $A$ by the permutation in image order
+\[
+ (0,1,9,14,13,11,7,6,15,2,12,5,10,4,3,8).
+\]
+Both lie in $D_{16}^+$, so $B\subset A^*$. We have $2A^*=L$ in
+the original coordinates. The four hyperplanes on which one
+coordinate bit vanishes have respective permuted index sums
+$9,4,2,1$ in binary. These are independent. Hence $j=k=4$
+and exactly 240 of the 255 shifts have order four.
+
+\paragraph{Limitation.}
+The matching cost is measured relative to the two allowed translates.
+A third translate can occupy positions invisible to this count.
+The estimates do not settle the odd-pair question on a whole
+reciprocal grid, or optimality for unrestricted packings.
+
+\end{document}

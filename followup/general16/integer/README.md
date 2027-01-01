@@ -1,5 +1,7 @@
 # Both odd residues in dimension sixteen
 
+**[Finite-range two-sheet theorem](sections/local/README.md)** · [Proof](sections/local/patch8.pdf). Under either of the eight-dimensional period conditions below, test projected distances only through 320. An explicit error bound allows exceptional regions. No common grid is required for distant pieces.
+
 **[A sharp bound with eight periods](sections/README.md)** · [Proof](sections/projected8.pdf). Either index-two period subgroup of $\sqrt2 E_8$ on one factor suffices if squared distances on the complementary projection are integers. The other coordinates can be arbitrary real numbers. A projected multiset with no three occurrences mutually within one has density at most two under the integer condition, with a two-sheet classification of periodic equality. The earlier [vacancy and anchor tests](outer/README.md) concern the two scaled $E_8$ grids without this period hypothesis.
 
 **[A touching pair with 296 common contacts](edge/README.md)** · [Five-page proof](edge/edge296.pdf) · Sharp for every norm-four orbit on both even unimodular grids. Exactly one orbit allows 296. The other four have maximum 280. This rules out a proposed pointwise step in the [mixed-parity test](cube/plan.md).

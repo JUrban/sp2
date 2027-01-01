@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Finite-range two-sheet theorem](integer/sections/local/README.md)** · [Proof](integer/sections/local/patch8.pdf). Under either of the eight-dimensional period conditions below, test projected distances only through 320. An explicit error bound allows exceptional regions. No common grid is required for distant pieces.
+
 **[A sharp bound with eight periods](integer/sections/README.md)** · [Proof](integer/sections/projected8.pdf). Either index-two period subgroup of $\sqrt2 E_8$ on one factor suffices if squared distances on the complementary projection are integers. The other coordinates can be arbitrary real numbers. A projected multiset with no three occurrences mutually within one has density at most two under the integer condition, with a two-sheet classification of periodic equality. The earlier [vacancy and anchor tests](integer/outer/README.md) concern the two scaled $E_8$ grids without this period hypothesis.
 
 **[A simultaneous estimate on exterior translates](repeated/digits/graph/arcs/README.md)** · [13-page proof](repeated/digits/graph/arcs/widths.pdf). The latest denominator reduction for the entire packing in the complementary bands gives one explicit 216,734-bit integer clearing every squared distance, with at most 76 powers of two. It uses a sum over all high-order characters in place of controlling one shift at a time. This result still assumes the bands on every pair.

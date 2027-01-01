@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The distance-seven graph on a contact sphere in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}BINARY RANK}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\co}{\mathsf c}
+\newcommand{\Aopp}{\mathsf O}
+\newcommand{\sumedge}{\sum_{x\sim y}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}A binary rank bound for a contact sphere}\\[4pt]
+{\large\color{ink}Even squared chords and seven in dimension sixteen}\\[7pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+\begin{abstract}
+We bound the number of contacts at a center when the graph of
+odd squared chords has rank at most ten over the binary field.
+Seven must be the only allowed odd value. With no opposite pair
+we get at most $4310$ contacts. We use four inequalities with
+weights that depend on the class of a point and its degree.
+A small section bound is sharp in its own right. On a sphere
+of squared radius below $7/2$ in five dimensions, a set spanning
+the ambient affine space with even squared distances at least
+four has at most twenty points. We give two finite checks.
+\end{abstract}
+
+\section{Statements}
+
+Let $X$ consist of $n$ vectors of norm two in $\R^{16}$ with
+\[
+  \|x-y\|^2\in\{4,6,7,8,10,12,14,16\}\qquad(x\ne y).
+\]
+These can be the contacts of a central unit ball with other unit balls.
+Put $B_{xy}=\ones_{\|x-y\|^2=7}$, and write $x\sim y$ for this
+relation. Let $p$ count the points with negatives also in $X$,
+counting two per pair. All decimals in the proof stand for rationals.
+
+\begin{theorem}\label{main}
+If $\operatorname{rank}_{\F_2}B\le10$ then
+\[
+        n\le4310.8315776+0.11860365\,p.
+\]
+In particular $p\le76$ gives $n\le4319$.
+\end{theorem}
+
+A cap at $x$ here consists of the $y\in X$ with $x\cdot y\le-3$.
+If $-x\in X$, its cap mate is $x$ alone, by separation.
+Thus the theorem applies with $p=0$ if all caps have at least
+two points. The special case with eight at every point had
+survived several numerical tests, allowing about $4554$ points
+in a relaxation \cite{probe}. The earlier argument \cite{sums}
+for ranks six and eight bounded the total number of odd chords.
+Here we use the symmetry of the two ends of each such chord
+also in the spherical inequalities.
+
+There is no general rank-ten hypothesis for contact spheres.
+One always has rank at most sixteen under our chord assumptions.
+Indeed $2x\cdot y$ is integral and reduces to $B_{xy}$ modulo two,
+so the minor bound follows from the real Gram matrix. Ranks twelve,
+fourteen and sixteen in the eight-member model remain to be
+investigated. Neither general kissing nor general packing optimality
+follows from Theorem~\ref{main}.
+\newpage
+
+\section{Four inequalities}
+
+All graph sums on sites, and later on classes, are ordered. Put
+$O_{xy}=\ones_{x=-y}$. A point with an opposite is isolated in $B$
+since a product $1/2$ would also give $-1/2$. For the spherical
+tests set
+\[
+ J=t(t^2-1)(t^2-4),\qquad
+ F=\frac{(t+3)J}{5040},\qquad
+ R=\frac{(t+3)(t-103/39)J}{89040/13}.
+\]
+In the normalized zonal basis $Z_j=C_j^{(7)}(t/4)/C_j^{(7)}(1)$
+both polynomials have nonnegative coefficients. Here is all the
+data needed for checking this and the resulting matrices.
+\[
+\begin{array}{c|rrrr}
+ &\text{constant coefficient}&t=4&t=-4&t=1/2\\ \hline
+ F&1/3780&1&1/7&1/1024\\
+ R&1/14310&1&-37/53&-167/108544
+\end{array}
+\]
+To reproduce the sign check, start at $Z_0=1$, $Z_1=t/4$ and use
+$(j+14)Z_{j+1}=(2j+14)(t/4)Z_j-jZ_{j-1}$.
+Subtract positive multiples of the $Z_j$ in decreasing degree to
+cancel the leading term at each step. The check is included
+in \code{audit\_prices.py}. On all other allowed products the
+two polynomials vanish.
+
+Write $\delta=16/53$ and $\lambda=167/108544$.
+By spherical harmonic positivity and completing a square we get
+the first two tests, for arbitrary real weights $f_x,r_x$.
+\begin{align}
+  \frac87\left(2\sum_x f_x-
+   f\trans(I+O/7+B/1024)f\right)&\le4320, \label{eq:f}\\
+ \frac1\delta\left(2\delta\sum_x r_x-
+   r\trans(I-37O/53-\lambda B)r\right)&\le4320. \label{eq:r}
+\end{align}
+Indeed each matrix dominates its constant coefficient times
+$\ones\ones\trans$ and $14310\delta=4320$.
+
+Give each site a label in a ten-dimensional symplectic space
+over $\F_2$ so that pairing the labels gives $B$. To do so,
+take the coordinate vectors in the quotient by the radical
+of the alternating form $B$ and embed isometrically by extending a
+symplectic basis. Two labels agree precisely when the rows agree.
+In particular the zero label consists of the isolates.
+Use $i,j$ for occupied nonzero labels, $X_i$ for their classes
+and $k_i=|X_i|$. Write $B'$ for symplectic adjacency on all
+$1023$ nonzero labels. Entries on missing labels in sums are zero.
+
+One has $32 I+2B'\succeq(32/31)\ones\ones\trans$.
+Indeed $B'$ has row sum $512$ and square $256(I+\ones\ones\trans)$
+by counting independent linear conditions.
+\newpage
+
+Let $K_i$ be upper bounds for $k_i$. Take weights $w_i$ on
+these labels and assign $w_x=w_i$ on $X_i$, with $w_x=0$ at
+isolates. Using the last matrix on the vector with entries
+$k_i w_i$ and completing a square gives the third test
+\begin{equation}\label{eq:w}
+\frac{4320\cdot32}{31}
+\left(\sum_i k_i(2w_i-32K_i w_i^2)-2\sumedge w_xw_y\right)
+\le4320 .
+\end{equation}
+
+Write $\operatorname{aff}X_i=o_i+V_i$ with $o_i\perp V_i$.
+Let $d_i=\dim V_i$, $h_i=\|o_i\|^2$. The set $Y_i$ of all
+neighbors of any one member has size $b_i$ and is independent
+of the member. For $y\in Y_i$ one has $y\perp V_i$ and
+$o_i\cdot y=1/2$. Thus $h_i\ge1/16$, $d_i\le15$.
+On a class edge $ij$ the spaces $V_i,V_j$ are orthogonal,
+both offsets are perpendicular to both spaces, and
+$o_i\cdot o_j=1/2$. Hence
+\begin{equation}\label{eq:compat}
+           d_i+d_j\le15,\qquad 4h_i h_j\ge1 .
+\end{equation}
+
+For $0<L_i\le h_i$, $0\le u_i\le1$ let $g_x=u_i/(K_i L_i)$
+on $X_i$. Our last test, from the projection argument
+of \cite{sums}, is
+\begin{equation}\label{eq:p}
+ \frac{270}{31}
+ \left(\sum_i k_i\frac{d_i+2u_i-u_i^2}{K_i}
+      -\frac1{64}\sumedge g_x g_y\right)\le4320 .
+\end{equation}
+For completeness put $\eta_i=u_i k_i/K_i$,
+$S_i=P_{V_i}+\eta_i o_i o_i\trans/h_i$ using orthogonal
+projection. The trace is $d_i+\eta_i$ and the squared Frobenius
+norm is $d_i+\eta_i^2$. On each edge between labels,
+$\tr(S_i S_j)=\eta_i\eta_j/(4h_i h_j)$.
+Apply the label matrix bound separately to every entry.
+With $t=\sum_i(d_i+\eta_i)$ this gives
+\[
+  2t-496\le\frac{t^2}{496}
+   \le \frac1{31}\left\|\sum_i S_i\right\|_F^2
+   \le\sum_i(d_i+\eta_i^2)+\frac1{64}\sumedge g_xg_y.
+\]
+Use $d_i+2\eta_i-\eta_i^2\ge k_i(d_i+2u_i-u_i^2)/K_i$ and
+$496=16\cdot31$ to obtain \eqref{eq:p}.
+
+\section{The geometric input}
+
+We take the profiles $(d,L,H,K,M)$ of \cite[Sections 4--5]{sums},
+with one improvement. They cover the possibilities for nonzero
+labels, meaning $d_i=d$, $L\le h_i\le H$, $k_i\le K$,
+$b_i\le M$. The table is generated by \code{levels.py} with
+\code{caps.json} from that paper.
+\newpage
+
+The earlier proof uses the section $o_i+V_i$ for the class and
+the section in $V_i^\perp$ given by $o_i\cdot y=1/2$ for the
+neighbors. They have squared offsets $h_i,1/(4h_i)$ and
+dimensions $d_i,15-d_i$. Within the class the products are
+integers, since the form on labels is alternating. In
+particular, its distinct squared distances are even integers
+at least four. We change $K$ to $\min(K,20)$ on every
+dimension-five profile whose lower endpoint is at least $1/2$.
+All such lower endpoints are open. This follows by the next result.
+
+\begin{lemma}\label{sect}
+On a sphere of squared radius less than $7/2$ in $\R^5$, a set of
+full affine dimension with even squared distances at least four
+has at most twenty points. This is sharp.
+\end{lemma}
+
+\begin{proof}
+Equality is attained by the binary words of length six and weight
+three, after subtracting the vector of all halves and scaling by
+$\sqrt2$. They lie in the five-dimensional space perpendicular to
+$\ones$ with squared norms three. Their differences span that
+space, since any coordinate exchange can occur.
+
+For the upper bound we give a finite proof. The pairwise
+squared distances belong to $\{4,6,8,10,12\}$. By translation
+into a parallel affine hyperplane in $\R^6$ we may give every
+point squared norm four, with the squared offset of the
+hyperplane from zero greater than $1/2$. The linear rank
+is six. Choose five linearly independent points maximizing their
+Gram determinant. The program \code{alternate.cpp} enumerates
+all symmetric $5\times5$ matrices $G$ of diagonal four
+with the ten remaining upper entries in $\{-2,-1,0,1,2\}$.
+Sort the vertices by the sorted lists of products in their rows,
+and require positive definiteness by leading minors. Write
+$D=\det G$, $A=\operatorname{adj}G$, $c=\ones\trans A\ones$.
+The common hyperplane has equation $n\cdot x=1$ with
+$\|n\|^2<2$. The projection of $n$ on the chosen span has
+squared norm $c/D$, so discard $c\ge2D$.
+
+For each of the $5^5$ possible product columns $v$ of an
+additional point with the base compute
+\[
+     p=Av,\quad H=4D-p\trans v,\quad E=D-\ones\trans p .
+\]
+Then $H/D$ is its squared length transverse to the span.
+For $H=0$ require $E=0$, and for $H>0$ the transverse
+component of $n$ has square $E^2/(DH)$, so require
+$E^2<(2D-c)H$. Discard $H<0$.
+Replacing base vector $i$ by this point gives Gram determinant
+$(p_i^2+HA_{ii})/D$, by summing the squared volumes in
+the original span and transverse to it. Require this to be at most $D$.
+\newpage
+
+Group the remaining columns of positive $H$ by $E^2/H$.
+Each group can use all the surviving zero-height columns. There
+must be at least one off-span point. In a group of nonzero
+ratio choose the common transverse orientation so the sign
+of a point is the sign of its $E$. In the ratio-zero group
+include both signs. The product of two points is then
+\[
+    \frac{v\trans A v' + \sigma\sigma'\sqrt{HH'}}{D},
+\]
+using either sign at height zero. Join two entries if this
+is in $\{-2,-1,0,1,2\}$, checking by integer squaring with
+the required sign. A counterexample contains a clique of size
+sixteen beyond the base. The code deletes vertices of degree
+below the required size minus one, then branches on including
+or excluding a vertex of largest degree. The $30\,591$ bases
+after the initial tests give $1\,650\,881$ groups, with
+$19\,388$ requiring graph tests. None gives such a clique.
+\end{proof}
+
+\subsection*{Second computation for Lemma~\ref{sect}}
+
+The program \code{sections.cpp} instead starts from two points
+at the diameter and translates one to zero. Extend the base
+one point at a time, always choosing a point at maximal distance
+from its affine span. At the first choice one can exchange the
+diameter endpoints. Enumerate the distances to all base points,
+truncating at the diameter. For current displacement Gram
+matrix $G$, $D=\det G$, $A=\operatorname{adj}G$, let $c$
+be half the diagonal. Its circumradius squared is $c\trans Ac/D$.
+For a new displacement of squared norm $2a$ with product column $v$,
+put $z=2aD-v\trans Av$, $e=aD-c\trans Av$. Its squared height is
+$z/D$ and it increases the squared circumradius by $e^2/(Dz)$
+when $z>0$. At zero height require $e=0$. Negative heights
+are discarded. The loose bound $63/16$ for squared circumradius
+suffices at all stages. With four independent displacements
+fixed, group by $e^2/z$ as in the other test, now using
+displacement products to compute squared differences.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Squared diameter&4&6&8&10&12\\\midrule
+Bases at dimension four&1&136&3207&29459&96164\\
+Graphs tested&0&5&480&6826&82131\\\bottomrule
+\end{tabular}
+\end{center}
+This time the program recursively extends cliques in a fixed order
+and prunes by the number of possible additions. Again every
+test passes. Both programs use signed 64-bit integers.
+For example in the first test $D\le4^5$ and $H\le4D$.
+The second test has $D\le12^4$ and $z\le12D$.
+One can also run the checks with overflow detection enabled.
+\newpage
+
+\section{Combining the four tests}
+
+For a profile, split the possible degrees $[1,M]$ into integer
+intervals. Start an interval at the first remaining integer $a$
+and end at $b=\min(M,a+\lfloor(a+100)/6\rfloor)$. This gives
+$1443$ cases in total. With $m=(a+b)/2$ use on this case
+\[
+ f=\frac{1024}{1024+m},\quad
+ w=\frac1{32K+2m},\quad
+ r=\frac{\delta+(24/5)\lambda m}{1+\lambda m},\quad
+ u=\frac{64KL^2}{64KL^2+m},\qquad g=\frac{u}{KL}.
+\]
+Take the linear combination of \eqref{eq:f}, \eqref{eq:w},
+\eqref{eq:r}, \eqref{eq:p} with coefficients
+\[
+       (\alpha,\beta,\gamma,\epsilon)
+         =10^{-8}(87275620,5684692,864015,5963441).
+\]
+Its right side is $4310.8315776$. The weights are chosen near the
+best constant weights on sites of a fixed degree. For example, at
+degree $m$ the maximum of $2f-(1+m/1024)f^2$ occurs at the
+displayed $f$. Using both ends explicitly will also retain the
+gain on edges whose weights differ. For an isolate with no opposite
+use $(f,r)=(1,\delta)$ and obtain contribution
+$8\alpha/7+\delta\gamma>1$. At an opposite pair use
+$(7/8,1)$ at each end. Including the two $O$ terms, the
+contribution per point is $\alpha+\gamma=0.88139635$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the other points write the left side as a sum of site
+terms $U$ and ordered edge terms $H_{ij}$, using case
+subscripts for the endpoints. Explicitly, with
+$(A,D,E,G)=(8\alpha/7,4320\cdot32\beta/31,\gamma/\delta,270\epsilon/31)$,
+\begin{align*}
+ U_i &= A(2f_i-f_i^2)+D(2w_i-32K_i w_i^2)
+       +E(2\delta r_i-r_i^2)+G(d_i+2u_i-u_i^2)/K_i,\\
+ H_{ij}&=-A f_i f_j/1024-2D w_i w_j
+       + E\lambda r_i r_j-Gg_i g_j/64 .
+\end{align*}
+Let $z_i$ be the smaller of $(U_i-1)/a_i$ and $(U_i-1)/b_i$,
+with $a_i,b_i$ now denoting the ends of the interval.
+For all case pairs satisfying $d_i+d_j\le15$ and
+$4H_i H_j\ge1$ with $H_i,H_j$ the upper squared offsets,
+the rational comparison gives
+\[
+                         z_i+z_j+2H_{ij}>0 .
+\]
+The script \code{pay.py} clears denominators and makes the
+$865\,616$ comparisons, including a case paired with itself.
+The second script \code{audit\_prices.py} uses fixed-point
+bounds rounded outwards at scale $10^{14}$ and tests both orders.
+
+By \eqref{eq:compat} these checks include all actual edges.
+Each site with a nonzero label can give $z_i$ to each incident
+edge from $U_i-1$, even if this number is negative. Thus
+each unordered edge has nonnegative combined contribution.
+The total is at least $n-0.11860365p$.
+\end{proof}
+\newpage
+
+\section{Packing application and a test for matching caps}
+
+For unit balls in $\R^{16}$ suppose every squared separation
+larger than four belongs to
+\begin{equation}\label{bands}
+       [6,8]\cup[10,12]\cup[14,16]\cup\cdots.
+\end{equation}
+At each center take $X$ to consist of the vectors to its
+touching neighbors. If each such $X$ with more than 4320 points
+satisfies the chord and rank conditions above and $p\le76$,
+then the upper uniform number density is at most $1/16$, sharp.
+Indeed there can be no such $X$. By \cite[Sections 5--6]{reverse}
+the signed pair bound at coefficient $C=24576/5$ then gives, for
+$N$ centers in a ball of radius $R$ and volume $V$,
+\[
+                 C(16N^2/V-N)\le O(R^{15}),
+\]
+uniformly over the ball center. This proves the claim upon
+division by $V$ and passage to the limit. The hypotheses here
+do not follow just from \eqref{bands}.
+
+For a separate observation keep \eqref{bands}, without
+integrality or rank conditions. Translate a center to zero
+and suppose every cap on its contact sphere has size eight.
+Join $x,y$ with product at most $-3$. Say that such an edge
+is matched on both sides if $x-y$ and $y-x$ are both centers.
+\begin{prop}
+At least one quarter of the edges fail to be matched on both sides.
+\end{prop}
+\begin{proof}
+For eight long neighbors $v_i$ of a point $u$,
+$-u\cdot\sum v_i\ge24$ while $\|\sum v_i\|^2\le 144$.
+Equality holds, so every long product is $-3$.
+Group $x,y\in X$ together when $(x-y)\cdot z$ is integral
+for each $z\in X$. This is an equivalence relation, and
+within a class all products are integral. Matched edges
+stay within classes. Indeed $18\pm2(x-y)\cdot z$ are squared
+separations. Their sines after multiplication by $\pi/2$
+have opposite signs unless both vanish, so must both vanish.
+
+There are no opposites. The matrix of $J$ on each class equals
+$120(6I-A)$ with $A$ the long-edge adjacency matrix there.
+It is positive semidefinite by the zonal recurrence, since the
+only coefficients are $16/3,4000/33,6528/11$ in degrees $1,3,5$.
+Thus the mean internal degree is at most six, proving the claim.
+\end{proof}
+{\small
+\begin{thebibliography}{3}\setlength\itemsep{0pt}
+\bibitem{probe} Two full caps, \code{repeated/cap/README.md} and \code{probe.py}.
+\bibitem{sums} A total bound on odd chords, \code{reverse/rank/sums/sums.pdf}.
+\bibitem{reverse} Switching the allowed distance bands, \code{reverse/reverse.pdf}.\\
+Both paths beginning with \code{reverse/} start in \code{defect/interpolate/full/even/quad/}.
+\end{thebibliography}}
+\end{document}

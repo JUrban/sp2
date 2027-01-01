@@ -53,19 +53,18 @@ def table(h, l=12, k=50, do_projection=True, do_cost=True, verbose=False):
     if not do_cost:
         Z = 0 * Z
     J = Z * X[:, 1:]
-    # J only odd harmonics of theta
-    Lcost = (np.arange(1, l + 1) % 2) == 1
-    J[:, ~Lcost] = 0
-    L[:, 3 * l + 1 :][:, :l][:, ~Lcost] = 0
     E = (-1) ** np.r_[x, x[1:], x[1:]]
     if do_projection:
         M = np.unique(np.round(16 + 4 * odd @ cf, 10), axis=0)
         if verbose:
             print(len(M), "projection rows")
         Y = (M[:, None, :] * F(u + 1)[None, :, :]).reshape(-1, l + 1)
-        R = np.r_[np.c_[T, J, np.zeros_like(X)], np.c_[np.tile(np.c_[T * E, J], (len(M), 1)), Y]]
+        R = np.r_[
+            np.c_[T, J, np.zeros_like(X)],
+            np.c_[np.tile(np.c_[T * E, -J * E[1 : l + 1]], (len(M), 1)), Y],
+        ]
     else:
-        R = np.r_[np.c_[T, J], np.c_[T * E, J]]
+        R = np.r_[np.c_[T, J], np.c_[T * E, -J * E[1 : l + 1]]]
     b = np.r_[np.zeros(len(L)), np.full(len(R), 256)]
     res = linprog(xcost, -np.r_[L, R], -b, bounds=(None, None))
     if verbose:

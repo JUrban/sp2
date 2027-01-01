@@ -1,0 +1,684 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Rigidity on seven Barnes-Wall phases},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SEVEN PHASES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\Ff}{\mathbb F_2}
+\newcommand{\Ball}{\mathbb B}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\Del}{\Delta}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+Rigidity on seven Barnes--Wall phases\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+Individual exclusions, period differences and local density tests\par}
+\medskip
+
+Fix the Barnes--Wall lattice $B$ of minimum distance two in
+dimension sixteen and its reciprocal grid $G=B^*$. Allowed
+sites in $G$ have labels in $D=G/B$, a binary space of
+dimension eight. The sites of one label form a \emph{phase}.
+Packings have separation at least two. Call a grid packing
+a reference if it has all periods in $2B$, center density
+$1/16$ and even squared distances.
+
+\begin{theorem}\label{main}
+On any seven phases, simultaneous saturation of the
+selected-phase counts of \cite{select} forces a reference,
+without assuming periodicity. In particular every periodic
+packing on these phases attaining center density $1/16$
+is a reference.
+\end{theorem}
+
+The earlier stability bound allowed five phases. This
+improvement gives the following local results.
+
+\begin{cor}\label{local}
+There is a fixed finite $R$ such that a packing in $G$ has
+upper center density at most $1/16$ if in every radius-$R$
+ball its labels number at most eight or have even squared
+distances to a common phase. The choice may vary with the
+ball. With seven replacing eight we also have the mismatch
+bound of \cite[Theorem 2]{glue}, with the radius allowed to
+depend on the scale of mismatch.
+\end{cor}
+
+\begin{cor}\label{mixed}
+In the signed estimate of \cite[Theorem 1]{moving}, coverage
+can be enlarged from five arbitrary phases to seven, with
+possibly changed constants. In particular the sharp bound
+holds when each site either passes the signed threshold or
+has its fixed-radius neighborhood sufficiently close to some
+seven phases of an independently positioned and oriented grid.
+\end{cor}
+\newpage
+
+\section{Receivers and frame periods}
+
+Write $\bar x$ for the label of $x\in G$ and $B_t$ for the
+phase of label $t$. Use the split form
+$q(\bar x)=|x|^2\bmod 2$ and polar form
+$\beta(\bar x,\bar y)=2x\cdot y\bmod 2$. The grid has minimum
+squared norm two. For $s\ne0$ singular, the shell $A_s$ of
+squared norm two in $B_s$ comprises the two signs on each of
+sixteen orthogonal lines. For $q(c)=1$ write $V_c$ for the
+shell of squared norm three in $B_c$, of size $512$. These
+are all the nonzero grid vectors shorter than two.
+See \cite[Section 2]{select}.
+
+Put $M_s=\langle A_s\rangle_{\Z}$. We will use
+\begin{equation}\label{gen}
+ 4B\subseteq 2M_s,\qquad
+ 2B\subseteq 2M_s+2M_{s'}\quad\text{if }\beta(s,s')=1
+\end{equation}
+from \cite[Section 4]{even}. Indeed, use one sign of the
+first frame as orthogonal basis $p_i$ of Gram matrix $2I$.
+The coordinates of $B$ are half-integral by duality.
+The even-sum integer lattice in this basis is in $B$, of
+index $32$. In the second assertion all second-frame
+coordinates are $\pm1/4$ by half-integral products and the
+length. Differences from a fixed second-frame member represent
+all $32$ classes since their pairwise differences cannot
+be integral except for coincident vectors or, potentially,
+opposites. Even for opposites the difference is half-integral
+in each position.
+
+\paragraph{The selected counts.}
+Let $T$ be the set of allowed labels, including any unused
+ones. A first kind of receiver $z$ satisfies $q(z+t)=0$
+for all $t\in T$. For the other kind used here, take
+$z\notin T$ such that exactly one $h\in T$ has $q(z+h)=1$
+and
+\begin{equation}\label{safe}
+             z\ne h+t+u\quad(t,u\in T\setminus\{h\},\ t\ne u).
+\end{equation}
+We call $h$ the mark. At any $y\in B_z$ count weights
+$512,16,1$ at squared distances $0,2,3$ respectively.
+Every occupied site sends $512$ units to $B_z$. The pointwise
+bound is $512$ by \cite[Section 2]{select}. We say the
+packing is tight when all these counts are full.
+\newpage
+
+Tightness at a receiver of the first kind implies the
+conclusion directly by \cite[Section 5]{even}. Assume there
+is none. For a receiver with mark $h$, divide the other labels
+into
+\[
+ P=\{t:q(t+h)=1\}, \qquad
+ C=\{t\ne h:q(t+h)=0\}\qquad(t\in T).
+\]
+Here $P$ is nonempty since otherwise $h$ itself is a receiver
+of the first kind. The occupied sites counted at squared
+distance two from $y$ are called inner. The outer sites
+are counted at squared distance three and have label $h$.
+The strict case in \cite[Section 2]{select} says that if any
+$P$ site is inner in a tight count then no outer site occurs.
+Thus there are $32$ inner sites in sixteen opposite pairs.
+This last conclusion uses just the equality case for
+nonpositive inner products in sixteen dimensions, as proved
+in the same lemma.
+
+Write $X_t$ for the indicator of occupation on $B_t$. If
+$t\in P$ then
+\begin{equation}\label{force}
+                      2M_{z+t}\text{ consists of periods of }X_t .
+\end{equation}
+Indeed, for each occupied $x$ and each $a\in A_{z+t}$
+the site $x+a$ is a receiver with $x$ inner, forcing
+$x+2a$ occupied. Both signs apply. By \eqref{gen} we can
+therefore record $2B$ as periods on some phases directly
+using several receivers.
+
+\section{One equation per outer position}
+
+Fix $h,z$ and put $c=z+h$. A candidate outer site $w\in B_h$
+can be observed from each receiver $w+v$ for $v\in V_c$.
+For $t\in C$ let $d_t(v)$ be the unique signed member of
+$A_{t+h}$ with
+\[
+                         d_t(v)\cdot v=3/2.
+\]
+Indeed $\beta(t+h,c)=1$. On sixteen frame lines the products
+are odd halves and their squared sum is six. Precisely one
+line gives magnitude $3/2$, the rest give $1/2$.
+The site $w+d_t(v)$ is inner and excludes $w$ if occupied.
+Conversely an inner site of this label excluding $w$ must
+be of this form by the minimum and even parity of the squared
+distance to $w$.
+\newpage
+
+\begin{lemma}\label{row}
+For each $w,v$ as above in a tight packing,
+\begin{equation}\label{eq}
+             X_h(w)+\sum_{t\in C}X_t(w+d_t(v))
+                       =1+\tfrac18 j-\tfrac12 m .
+\end{equation}
+Here $j$ counts inner opposite pairs of labels in $P$ at
+$w+v$, and $m$ counts those pairs with absolute product one
+against $v$, using the displacement from $w+v$.
+In particular the right side is determined by the $P$ sites.
+\end{lemma}
+\begin{proof}
+With no inner $P$ sites, each inner site excludes precisely
+sixteen outer positions. To see the count, for its root $a$
+we need outer displacements $a+d$ with $a\cdot d=-1/2$ in
+the relevant frame. The products with that frame are all
+$\pm1/2$ by dual parity and the squared sum four.
+The exclusions are disjoint by \eqref{safe}. Indeed two
+distinct roots $a,b$ excluding the same outer displacement
+$u$ give $|u-a-b|^2=1+2a\cdot b\le1$, forcing $u=a+b$,
+which violates the label condition. Tightness uses every
+remaining outer position, giving \eqref{eq}.
+
+If an inner $P$ site occurs, the inner neighbors form a full
+frame, with $X_h(w)=0$. On $P$ lines the products with $v$
+are $0,\pm1$ by integral pairing and the lengths of sums and
+differences in $G$. On $C$ lines the magnitudes are
+$1/2$ or $3/2$. Exactly one end of each line of magnitude
+$3/2$ excludes $w$, since the displacement to $w$ is $-v$.
+Writing $a$ for the number of these lines gives
+\[
+             6=m+(16-j)/4+2a .
+\]
+This is \eqref{eq}.
+\end{proof}
+
+For $b\in B$ write $\Del_b X_t(x)=X_t(x+b)-X_t(x)$.
+If $b$ is a period on the $P$ phases, then subtracting
+\eqref{eq} at the two translates gives
+\begin{equation}\label{difference}
+   \Del_b X_h(w)+\sum_{t\in C}\Del_b X_t(w+d_t(v))=0
+                          \quad(w\in B_h,\ v\in V_c).
+\end{equation}
+\newpage
+
+\section{Joint choices on two frames}
+
+\begin{lemma}\label{joint}
+As $v$ ranges over the $512$ choices, $d_t(v)$ takes every
+value $p\in A_{t+h}$ sixteen times. For distinct $t,u\in C$
+the number of times $(d_t(v),d_u(v))=(p,r)$ is
+\[
+ \begin{cases}
+ 4\cdot\ones_{\{p\cdot r=1\}} & (q(t+u)=0),\\
+ \ones_{\{p\cdot r=1/2\}} & (q(t+u)=1).
+ \end{cases}
+\]
+On ignoring signs, in the odd case all pairs of lines occur
+equally. In the even case the lines in each frame partition
+into four blocks of four. Each line in one frame occurs
+equally with all members of the corresponding block in the
+other and never with any others.
+\end{lemma}
+\begin{proof}
+For fixed $p$ take $v=p+a$, $a\in A_{z+t}$, $p\cdot a=-1/2$.
+All products with that frame are $\pm1/2$, so there are
+sixteen choices. If both $p,r$ are selected then
+\[
+                   |v-p-r|^2=1+2p\cdot r.
+\]
+The vector cannot vanish by \eqref{safe}. Thus $p\cdot r$
+is positive, necessarily one or a half according to parity.
+
+If $p\cdot r=1$, the products of $r$ with $A_{z+t}$ are also
+$\pm1/2$ by parity. Compare the sign arrays of $p,r$ on this
+frame. There are four disagreements, since the dot product
+is $(16-2d)/8$ with $d$ disagreements. They give exactly
+four choices $a$ with $p\cdot a=-1/2$ and $r\cdot a=1/2$.
+
+If $p\cdot r=1/2$, the products of $r$ with $A_{z+t}$ are
+integral, with magnitude at most one by distinct labels
+and \eqref{safe}. There are four signed members $a_i$
+of product one and $r=\tfrac12\sum a_i$. Thus
+$\sum p\cdot a_i=1$ and just one of these products is
+$-1/2$. This gives exactly one choice.
+\newpage
+
+In the odd case every line pair has absolute product $1/2$.
+In the even case express the second frame in the basis $p_i$
+of the first. Each vector has coordinates $\pm1/2$ on four
+positions and zero elsewhere. Two such supports agree or
+are disjoint. Indeed the parity code of doubled coordinates
+of $B$ has minimum weight at least eight. Weight is divisible
+by four by evenness, and at weight four one can reduce to a
+vector with just four coordinates $\pm1/2$ by subtracting an
+even-sum integer vector. Adjust the sign on one of the four
+to arrange the even sum. This contradicts minimum squared
+norm four. Since the difference of two second-frame members
+lies in $B$, different supports must therefore be disjoint.
+The second frame spans, so each of four blocks occurs as
+support of four lines. This proves the final assertions.
+\end{proof}
+
+We will use also the following parity. Write $b\in2B$ as
+$\sum_i n_i p_i$ in the first frame, with $n_i\in\Z$.
+For each block $J$ from an even neighbor,
+\begin{equation}\label{blockparity}
+                      \sum_{i\in J} n_i=0\bmod2 .
+\end{equation}
+Indeed pair $b/2\in B$ with one second-frame member, using
+$B=G^*$. The total sum of the $n_i$ is even also without
+any block, by evenness of $B$.
+
+\section{Period differences on signed axes}
+
+\begin{lemma}\label{odd}
+Suppose \eqref{difference} holds and $|C|\le5$. Then
+$\Del_b X_t$ has periods $2M_{t+h}$ for every $t\in C$.
+The same holds if some terms vanish identically and at most
+five remain in the sum.
+\end{lemma}
+\begin{proof}
+Fix $w$. On the frame $A_{t+h}$ the function
+\[
+   p\longmapsto
+     \Del_b X_t(w+p)-\Del_b X_t(w-p)
+\]
+is odd, hence linear there, say $p\mapsto a_t\cdot p$.
+Subtracting the equations for $v,-v$ yields
+$\sum_{t\in C}a_t\cdot d_t(v)=0$.
+\newpage
+
+Sum the square over $v$. The Gram matrix, acting identically
+on each coordinate and divided by $16$, is
+\[
+                        2I+2J-A ,
+\]
+where $J$ is all ones and $A$ is adjacency of the graph
+$q(t+u)=1$. Indeed the diagonal contribution uses
+$\sum_p pp^{\mathsf T}=4I$ and multiplicity sixteen. For an
+even pair the matrix sum is
+$4\sum_{p\cdot r=1}p r^{\mathsf T}
+ =2\sum_{p,r}(p\cdot r)p r^{\mathsf T}=32I$,
+using sign symmetry. For an odd pair the sum is
+$\sum_{p\cdot r=1/2}p r^{\mathsf T}
+ =\sum_{p,r}(p\cdot r)p r^{\mathsf T}=16I$.
+
+This Gram matrix is positive definite. For a real vector $x$
+with positive and negative parts of sums $P_+,P_-$ and
+sizes $r,s$ respectively, use
+$x^{\mathsf T} A x\le P_+^2+P_-^2-|x|^2$. The form is at
+least
+\[
+            3|x|^2+P_+^2+P_-^2-4P_+P_- .
+\]
+When both signs occur, Cauchy's inequality suffices since
+$(1+3/r)(1+3/s)>4$ for $r+s\le5$. Otherwise the assertion
+is immediate. Thus every $a_t=0$. Varying $w$ proves the
+stated periods.
+\end{proof}
+
+\begin{cor}\label{four}
+If there is an external receiver with a mark and $|C|\le5$,
+tightness implies periods $4B$.
+\end{cor}
+\begin{proof}
+For $b\in4B$ we have \eqref{difference} by \eqref{gen}
+and \eqref{force}. The lemma implies that each $\Del_b X_t$
+on $C$ is invariant under $b$ itself. By boundedness of
+$X_t$, such a difference is zero, by summing along multiples
+of $b$. Now \eqref{difference} gives $\Del_b X_h=0$ too.
+\end{proof}
+
+The distinction between the difference and the original
+indicator matters. We do not claim that the lemma forces
+$2M_{t+h}$ periods of $X_t$ itself.
+\newpage
+
+\section{Recovering the smaller periods}\label{peel}
+
+Fix $b\in2B$. Suppose all $P$ phases have this period.
+Remove from $C$ any phases already known to have this period.
+In \eqref{difference} their summands vanish. Write $U$ for
+the remaining set, of size at most five.
+
+\begin{lemma}\label{peeling}
+If $t\in U$ has at most two other labels $u\in U$ satisfying
+$q(t+u)=0$, then $\Del_b X_t=0$.
+\end{lemma}
+\begin{proof}
+Put $f=\Del_b X_t$, with periods $2M_{t+h}$ by
+Lemma~\ref{odd}. Choose a basis $p_i$ of the frame $A_{t+h}$.
+For fixed $w\in B_h$, average \eqref{difference} conditioned
+on the \emph{line} of $d_t(v)$ being $i$. The $t$ term is
+$f(w+p_i)$ since both signs give the same value.
+The $h$ term is independent of $i$. By Lemma~\ref{joint},
+each other label of odd difference contributes a constant
+and each one of even difference contributes a function of
+the block of $i$ in the corresponding partition. Thus
+\begin{equation}\label{plane}
+                (f(w+p_i))_{i=1}^{16}\ \in\ L
+\end{equation}
+where $L$ is the sum of the spaces of block-constant vectors
+for those at most two partitions, including constants.
+Use the trivial partition as padding if necessary.
+
+Fix $w_0\in B_h$. Replace $w$ in \eqref{plane} by
+$w_0+\sum u_i p_i$ where $u$ ranges over the even binary
+vectors. Since $f$ has the stated periods, this uses binary
+addition. In detail let
+\[
+            g(u)=f(w_0+p_1+\sum u_i p_i).
+\]
+The $i$-th coordinate in \eqref{plane} at the new $w$ is
+$g(u+e_i+e_1)$. Expand $g$ on the even binary subgroup in
+characters $u\mapsto(-1)^{m\cdot u}$. For each nonzero
+Fourier coefficient, summation of \eqref{plane} against that
+character gives
+\[
+                        ((-1)^{m_i})_{i=1}^{16}\in L.
+\]
+\newpage
+
+Hence the binary indicator $m$, viewed as a real vector, belongs
+to $L$. It is an \emph{integer} sum of block indicators.
+Indeed write $m_i=a_{J(i)}+b_{K(i)}$ for the two partitions.
+View indices as edges between their blocks in a bipartite graph.
+In each component add a constant on one side and subtract
+it on the other to set one vertex value to zero. Since all
+edge sums are integers, every vertex value is now integral.
+
+Write $b=\sum n_i p_i$. The vector $n$ has even sum and has
+even sum on every block by \eqref{blockparity}. Thus $m\cdot n$
+is even and the character is trivial on the translation by
+$n$. Consequently $g$ is invariant under that translation.
+The arbitrary choice of $w_0$ proves $f$ invariant under $b$.
+As before, boundedness forces $f=0$.
+\end{proof}
+
+Consequently if one can remove vertices in this way until
+$U$ is empty, the $h$ phase also has period $b$ by
+\eqref{difference}. One can use the same test for all $b\in2B$.
+
+\section{The exceptional binary spaces}
+
+Here is a separate way to pass from $4B$ to $2B$. It uses
+two certified Fourier bounds from earlier work.
+\begin{lemma}\label{blocks}
+Suppose a periodic grid packing has center density $1/16$
+and its labels are contained in a translate of $R^\perp$ for
+a totally singular three-space $R$. Then it is a reference.
+\end{lemma}
+\begin{proof}
+Use coordinates indexed by $\Ff^4$, writing
+$G=D_{16}+\tfrac12\mathcal A$, where $\mathcal A$ comprises
+the affine binary functions lifted to zeros and ones.
+By \cite[Section 6]{eleven} we may suppose that the
+linear part of every such function used by the packing lies
+in one fixed one-dimensional space, after a grid isometry and
+translation. Indeed $R$ extends to a maximal singular space
+of the realizable family. Thus on each of the two eight-site
+blocks determined by the nonzero linear form the coordinates
+are congruent modulo one. The packing lies in two copies
+of $D_8^*$.
+\newpage
+
+By \cite[Theorem 1]{two} it has all periods in
+$2D_8\oplus2D_8$. In these coordinates
+\[
+  B=H\ \cup\ (\tfrac12\one+H),\qquad
+  H=\{u\in D_{16}:\sum_i u_i i=0\text{ in }\Ff^4\}.
+\]
+Thus $H\subseteq D_8\oplus D_8$ by applying the linear
+form to the index sum. We have
+\[
+               4G\subseteq 2H\subseteq 2B,\qquad
+                            [2B:2H]=2.
+\]
+Indeed each affine word has even weight and zero index sum,
+so $2G\subset H$. Apply the index-two case of
+\cite[Theorem 1]{periods} with periods $2H$. This gives
+$2B$ periods and even squared distances.
+\end{proof}
+
+\section{Verification on seven labels}\label{table}
+
+The following small enumeration uses only the split binary
+form $q(f,b)=f(b)$ with $f,b$ of four bits each. Sets are
+considered up to affine orthogonal isometry of this form.
+Every condition being tested is invariant under that group.
+We do not need to lift the whole group to Euclidean space.
+In Lemma~\ref{blocks} the one orientation required is
+available for every totally singular three-space.
+
+For each set of seven distinct labels, first check for the
+first kind of receiver. If there is none, find all marked
+receivers $z\notin T$ satisfying \eqref{safe}. The list is
+nonempty in every remaining case. Each such receiver has
+$|C|\le5$ because $P$ is nonempty. Corollary~\ref{four} now
+gives periodicity. Counting over common periods with $B$ gives
+center density $1/16$, since all weight sent to that receiver
+phase is received at capacity.
+
+Record as fixed all labels $t$ for which the frames from
+\eqref{force} include two whose labels pair to one under
+$\beta$. By \eqref{gen} these phases have every period in
+$2B$. If labels remain, use any mark for which all of $P$
+is fixed. Try the deletion of Section~\ref{peel} on the
+other unfixed labels, excluding the mark.
+\newpage
+
+The degree below is the least possible largest number of
+remaining even neighbors at deletion, over eligible marks.
+For each mark use a vertex of least current degree at
+each step. This attains the best value since a subgraph of
+minimum degree $d$ needs some removal of degree at least $d$.
+An empty deletion list gets degree zero.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Argument & Classes & Label sets\\
+\midrule
+First kind of receiver & 1263 & $12\,043\,255\,023\,360$\\
+Two frames throughout & 252 & $963\,778\,314\,240$\\
+Deletion degree zero & 86 & $115\,361\,433\,600$\\
+Deletion degree one & 28 & $20\,253\,542\,400$\\
+Deletion degree two & 4 & $1\,586\,995\,200$\\
+Two blocks & 6 & $17\,650\,483\,200$\\
+\midrule
+Total & 1639 & $13\,161\,885\,792\,000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the last six cases the affine span has dimension five and
+its direction has eight nonsingular vectors. Equivalently
+it is $R^\perp$ as in Lemma~\ref{blocks}. In fact the form
+must vanish on the polar radical, since otherwise it is
+balanced. The signed sum $32-2\cdot8=16$ gives quotient
+rank two by summing on symplectic basis planes. The radical
+therefore has dimension three and is totally singular.
+
+\paragraph{Orbit certificate.}
+The file \code{seven} lists representatives encoded by
+$16f+b$. The short program \code{verify.py} checks that they
+are inequivalent and that their orbit sizes sum to
+$\binom{256}{7}$. Here is the full criterion. Two ordered
+sets are equivalent exactly when their pair parities and
+affine dependencies agree \cite[Lemma 9]{eleven}. The
+dependencies are the even subsets summing to zero. Order
+the points by odd degree and the list of lengths of incident
+dependencies, and try every permutation within ties. The
+least record of pair parities and dependency supports
+identifies the orbit. Its multiplicity counts set
+automorphisms on the seven points.
+\newpage
+
+To count embeddings start with $256$ choices of origin and
+translate the first point to zero. For each new basis
+vector count all points outside the current span having
+its quadratic value and the prescribed polar products with
+the preceding basis. Dependent points are determined.
+The count at each stage is independent of the preceding
+embedding by extension of the isometry of the span, proved
+in \cite[Lemma 9]{eleven}. Thus multiply those counts and
+divide by the set automorphism count. This proves coverage
+without relying on the procedure generating the file.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+For the first line of the table use the first-kind receiver
+result. Every other case has periods $4B$ and center density
+$1/16$ as above. In the next four lines the period argument
+and Lemma~\ref{peeling} give periods $2B$. The finite Fourier
+theorem of \cite{torus} then gives even squared distances.
+For the last line apply Lemma~\ref{blocks}. For periodic
+equality, summing over a common period gives simultaneous
+saturation by nonnegativity of the shortages. This proves
+both assertions. Smaller label sets can use the tests of
+any enlargement to seven when proving the stability property.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{local} and \ref{mixed}]
+In the terminology of \cite{glue}, every seven-label set is
+now stable. The selected tests have symmetric offsets and
+equality in all of them forces a reference. All eight-label
+sets admit tests by \cite{eleven}, and any two different
+eight-label sets overlap in a stable set. The sets at even
+squared distance from a common phase are themselves stable.
+Apply the gluing theorem of \cite[Section 2]{glue}, using
+only stable sets for its stability conclusion. For the
+second assertion use the same seven-label tests in
+\cite[Sections 3 and 7]{moving}. All references on the grid
+have periods $2B$ as required there.
+\end{proof}
+
+\paragraph{Scope.}
+The tests are sufficient conditions. A general packing
+could have sites that fail both the signed criterion and
+all of the local grid hypotheses. Our results give no
+new numerical upper bound for such a packing.
+\newpage
+
+\section*{Reproduction and dependencies}
+
+Run \code{python3 -ISB verify.py} in this folder with Python
+3.10 or later. This checks the table, which is the only new
+computer calculation required in the proof. The optional
+\code{python3 -ISB incidence.py} checks Lemma~\ref{joint}
+directly in one orientation, taking $c$ with code $17$.
+On $72$ frames it tests the joint signed distributions for
+$1260$ even and $1260$ odd pairs of labels, together with the
+four-line partitions.
+
+The previous Fourier inputs have their own certificates.
+The two-copy and intermediate-period results are used only
+for six classes in the last line. The proof does not require
+the theorem on optimality among lattice packings. The
+accompanying guide gives paths and replay commands for the
+earlier results.
+
+\begin{thebibliography}{9}\small
+\bibitem{select} \emph{Counting on selected translates of
+Barnes--Wall}. Research draft, January 2027.
+\bibitem{even} \emph{Stability on the even part of the reciprocal
+grid}. Research draft, December 2026.
+\bibitem{eleven} \emph{Eleven phases from signed hyperplanes}.
+Research draft, January 2027.
+\bibitem{two} \emph{A sharp Fourier bound on two copies of
+the dual of $D_8$}. Research draft, January 2027.
+\bibitem{periods} \emph{The period cells between $4G$ and $2L$
+in dimension sixteen}. Research draft, December 2026.
+\bibitem{torus} \emph{Packing on the reciprocal Barnes--Wall
+grid with doubled Barnes--Wall periods}. Research draft,
+December 2026.
+\bibitem{glue} \emph{Changing counting sites in sphere packing}.
+Research draft, January 2027.
+\bibitem{moving} \emph{Local grids with free orientations}.
+Research draft, January 2027.
+\end{thebibliography}
+\end{document}

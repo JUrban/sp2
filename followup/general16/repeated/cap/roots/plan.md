@@ -1,0 +1,9 @@
+# Unit vectors and the parity of contact chords
+
+Work on a full-rank binary star. The products are integral except for $+1/2$. Ask how many unit vectors the generated lattice would need at or above 4320 contacts.
+
+* A parity class has mutual products $0,\pm2$. Thus each nonzero pair product requires a unit line. Price pairs at $+2$ with weight one and pairs at $-2$ with weight $5/6$. For a fixed unit line keep both signs of the projected vector for every negative pair, on just one side at a time. This gives 340 for the positive pairs plus 5/3 times the negative pairs on that side. Average the two inequalities. **Do not** count both sides with factor 5/3. Projected products of absolute value 2 between the sides would invalidate that argument.
+* Break the class into orthogonal connected components. Off the unit span all vertices of a component have the same residual up to signs. After reorientation there are only products zero and two. The largest eigenvalue then costs extra in the trace square. The same residual permits accounting for total squared projections of the contact sphere into the unit span.
+* Combine with a Walsh estimate and the dimension decrease under deletion of neighborhoods. This uses the earlier rank-six certificate. The two exact computations are [rational](proof.py) and [integer with downward rounding](auditroot.py). The latter enumerates multisets of excess components and rechecks the angular polynomials. [Multiplier search](search.py) uses SciPy.
+* [Root layer enumeration](diagram.py) and [one-side numerical screen](side.py) belong to exploration only. The estimates on 4320 use neither a root-system classification nor an angular solver.
+* Next try the large-unit case or reassess its value for the general problem. Beyond these arithmetic hypotheses one would need a way to control an averaged quantity. The density question remains open.

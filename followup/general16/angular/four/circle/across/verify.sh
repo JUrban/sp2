@@ -8,7 +8,7 @@ jobs=${1:-4}
 if (( jobs > 20 )); then echo 'Use 1 through 20 workers.' >&2; exit 2; fi
 work=$(mktemp -d "${TMPDIR:-/tmp}/d16-across.XXXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
-table=fitted.json
+table=${2:-fitted.json}
 cxx=${CXX:-g++}
 "$cxx" -std=c++20 -Wall -Wextra -O3 ../trig.cpp -o "$work/trig" -lgmpxx -lgmp
 "$cxx" -std=c++20 -Wall -Wextra -O3 ../lower.cpp -o "$work/lower"

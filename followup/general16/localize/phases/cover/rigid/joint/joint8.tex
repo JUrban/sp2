@@ -1,0 +1,689 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Joint period constraints on eight Barnes-Wall phases},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}JOINT PERIOD CONSTRAINTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\Ff}{\mathbb F_2}
+\newcommand{\Ball}{\mathbb B}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+Joint period constraints on eight phases\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+Barnes--Wall grids, contact midpoints and nine-label neighborhoods\par}
+\medskip
+
+Fix a Barnes--Wall lattice $B$ of minimum distance two in
+dimension sixteen. Its reciprocal grid $G=B^*$ consists of
+$256$ translates of $B$, called phases. Write $D=G/B$ for
+their binary labels with $q(\bar x)=|x|^2\bmod 2$ and polar
+form $\beta$. A packing has separation at least two.
+A reference on the grid has all periods in $2B$, center density
+$1/16$ and even squared distances.
+
+For $T\subset D$ call $z\in D$ an \emph{even receiver} if
+$q(z+t)=0$ for all $t\in T$. Call $z\notin T$ a
+\emph{marked receiver} if just one $h\in T$ has $q(z+h)=1$
+and
+\begin{equation}\label{safe}
+             z\ne h+t+u\quad(t,u\in T\setminus\{h\},\ t\ne u).
+\end{equation}
+We will use the following family of label sets.
+\[
+ \mathcal S=\{T:|T|\le 7\}
+ \ \cup\ \{T:T\text{ has an even receiver}\}
+ \ \cup\ \{T:|T|=8,\ T\text{ has a marked receiver}\}.
+\]
+
+\begin{theorem}\label{main}
+Every $T\in\mathcal S$ is stable. That is, there is a finite
+list of local counts on these phases, each giving the sharp
+packing bound, whose simultaneous saturation everywhere forces
+a reference even without assuming periodicity. In particular
+every periodic packing on these phases at the sharp bound
+is a reference.
+\end{theorem}
+
+Among $\binom{256}8=409\,663\,695\,276\,000$ eight-label sets
+this proves stability for all except $77\,099\,097\,600$,
+less than one set in $5\,300$ left open. Up to affine binary
+isometry we cover $17\,330$ of $17\,414$ classes. We give
+the other $84$ in \code{open8}. They too have sharp density
+tests when the phases are fixed globally \cite{eleven}.
+
+\paragraph{Method.}
+The first family of counts forces a large period cell.
+Each Fourier frequency on the cell must then satisfy the
+period constraints of all its active phases at once. The
+remaining cases use the contact midpoint counts of a second
+family, in several orientations. Stacking the resulting
+equations removes every frequency that could violate the
+smaller periods of a reference.
+
+
+\section{Consequences for varying labels}
+
+\begin{cor}\label{nine}
+There exist finite constants $R,C$ such that a packing $X$
+in $G$ satisfies
+\[
+             16\#(X\cap A)\le \vol(A)+C s^{15}
+\]
+in every ball $A$ of radius $s\ge1$ if each radius-$R$ ball
+has one of the following properties.
+\begin{itemize}
+\item All its labels have a common even receiver.
+\item It has at most eight labels, without any further condition.
+\item It has nine labels, every eight of which belong as a set
+to $\mathcal S$.
+\end{itemize}
+In particular the upper packing density is at most
+$\pi^8/(16\cdot8!)$. The condition in the third case holds
+for over $99.83\%$ of all nine-element subsets of $D$.
+\end{cor}
+
+\begin{proof}
+Use the family of the $136$-element even sets and all eight-
+and nine-element sets allowed here, deleting repetitions.
+Each has a test by \cite{even,eleven}. Any intersection of
+two distinct members is in $\mathcal S$, so apply
+\cite[Theorem 6]{glue} and Theorem~\ref{main}. For the
+percentage, a uniform nine-subset has on average
+$9\cdot77\,099\,097\,600/\binom{256}8<0.0017$ exceptional
+eight-subsets.
+\end{proof}
+
+A packing can have all $256$ labels globally. More generally
+one may take any family of sets of size at most eleven with
+pairwise intersections in $\mathcal S$. If every local label
+set itself belongs to $\mathcal S$, one gets the extra mismatch
+term of \cite[Theorem 2]{glue}, with the radius allowed to
+depend on the scale of mismatch.
+
+\begin{cor}\label{moving}
+The sharp bound also holds for arbitrary Euclidean packings
+if every center has its fixed-radius neighborhood sufficiently
+close to phases of some copy of $G$ with labels in
+$\mathcal S$. The copy may depend on the center. One can
+waive this requirement at centers passing the signed threshold
+of \cite[Theorem 1]{moving}.
+\end{cor}
+
+\begin{proof}
+Use the local tests of Theorem~\ref{main} as the input in
+\cite[Section 3]{moving}. Each uses a symmetric probability
+on the offsets to one translate of $B$. The same convolution
+over a cell of $2B$ applies, since simultaneous saturation
+forces exactly the periods required there. The family of
+allowed label sets is finite. Thus the proof of that theorem
+goes through with the enlarged family and possibly changed
+constants. In particular there exist finite $R$ and $\eta>0$
+such that each covered patch need only place its centers
+within $\eta$ of the indicated grid sites.
+\end{proof}
+
+The proportion in Corollary~\ref{nine} concerns subsets of
+labels. It says nothing about the statistics of phase sets
+in dense packings. We have no deduction of these hypotheses
+from density alone.
+
+
+\section{Obtaining a first lattice of periods}
+
+It suffices to treat the eight-element sets with a marked
+receiver and no even receiver. The other cases are in
+\cite{seven,even}. We recall the ingredients from \cite{seven}
+to specify which of its arguments carry over.
+
+Write $B_t$ for the phase with label $t$ and $X_t$ for
+its zero-one occupation function. For a nonzero singular
+label $s$ the short shell $A_s$ of squared norm two in
+$B_s$ comprises sixteen orthogonal pairs $\pm p_i$.
+Write $M_s$ for their integer span. For a nonsingular $c$
+write $V_c$ for the $512$ vectors of squared norm three in
+$B_c$. We use \cite[Section 1]{seven}
+\begin{equation}\label{period}
+  4B\subseteq 2M_s,\qquad
+  2B\subseteq2M_s+2M_{s'}\quad(\beta(s,s')=1).
+\end{equation}
+For $z$ marked by $h$, put
+\[
+ P_h=\{t\in T:q(t+h)=1\}, \qquad
+ C_h=T\setminus(P_h\cup\{h\}).
+\]
+Here $P_h$ is nonempty since $h$ is not an even receiver.
+At each $y\in B_z$ use the test that counts $16$ per site at
+squared distance two and one per site at squared distance
+three. The upper bound and the amount sent by any one site
+are both $512$ by \cite[Section 2]{select}.
+
+Suppose all these tests are full. Then
+\begin{equation}\label{forced}
+             2M_{z+t}\text{ consists of periods of }X_t
+                      \qquad(t\in P_h).
+\end{equation}
+Indeed, whenever a $P_h$ site occurs in a count, all sites
+in the count are inner and form sixteen opposite pairs.
+This forces the opposite at every receiver reached from
+the site.
+
+\paragraph{The individual exclusions.}
+At $w\in B_h$, for $v\in V_{z+h}$ and $t\in C_h$, let
+$d_t(v)$ be the unique element of $A_{t+h}$ having product
+$3/2$ with $v$. The equation at the potential outer position
+$w$ of the receiver $w+v$ is
+\begin{equation}\label{row}
+     X_h(w)+\sum_{t\in C_h}X_t(w+d_t(v))
+                  =1+\tfrac18 j-\tfrac12 m .
+\end{equation}
+Here $j$ counts inner opposite pairs of labels in $P_h$ and
+$m$ counts such pairs with absolute product one against $v$,
+relative to the receiver. This is the row lemma of
+\cite[Section 2]{seven}. It uses \eqref{safe} for disjointness
+of exclusions. The right side beyond its constant is linear
+in the $P_h$ functions since the relevant sites always occur
+in opposite pairs. Each pair can be counted as half the sum
+of its two indicators.
+
+
+\begin{lemma}\label{six}
+Let $U\subset C_h$. Suppose functions on their respective phases
+satisfy
+\begin{equation}\label{hom}
+         Y_h(w)+\sum_{t\in U}Y_t(w+d_t(v))=0
+                    \qquad(w\in B_h,\ v\in V_{z+h}).
+\end{equation}
+Unless $U$ consists of six vertices with odd graph two disjoint
+triangles, each $Y_t$ for $t\in U$ has periods $2M_{t+h}$.
+The odd graph joins $t,u$ when $q(t+u)=1$.
+\end{lemma}
+
+\begin{proof}
+The argument on signed axes from \cite[Section 4]{seven}
+gives the real Gram matrix $2I+2J-A$ on $U$, where $A$
+is adjacency of the odd graph and $J$ is all ones.
+
+Indeed subtract the equations at $v,-v$. The functions on
+each frame are odd, hence linear there. The joint frame
+counts of \cite[Section 3]{seven} give the stated matrix,
+up to a positive factor, for the squared norm summed on $v$.
+One may take real and imaginary parts separately.
+
+For a real vector $x$ let $P,N$ be the sums of positive
+and absolute negative entries, on $r,s$ positions respectively.
+The quadratic form is bounded below by
+\[
+           3|x|^2+P^2+N^2-4PN .
+\]
+When both signs occur, $(1+3/r)(1+3/s)\ge4$ since $r+s\le6$,
+with equality only at $r=s=3$. Equality in the estimate of
+$x^{\mathsf T}Ax$ then requires all edges within the two
+sign classes and none between. With only one sign the lower
+bound is positive for $x\ne0$. So outside the exception the
+odd functions vanish. Varying $w$ gives all the indicated
+periods.
+\end{proof}
+
+\begin{lemma}\label{first}
+Every packing under consideration with all marked counts full
+has periods $4B$.
+\end{lemma}
+\begin{proof}
+The binary check in Section~\ref{check} verifies that at least
+one marked receiver has $U=C_h$ outside the exception of
+Lemma~\ref{six}. Subtract \eqref{row} from its translate by
+$b\in4B$. By \eqref{forced} and \eqref{period} all $P_h$
+terms cancel. Apply Lemma~\ref{six} to
+$Y_t(x)=X_t(x+b)-X_t(x)$. For $t\in C_h$, $Y_t$ is invariant
+under $b$ itself. Iterating the difference would give
+unbounded $X_t$ unless $Y_t=0$. Now \eqref{hom} gives
+$Y_h=0$ too.
+\end{proof}
+
+It follows already by counting over periods at one marked
+receiver that the center density is $1/16$. We now recover
+the smaller periods.
+
+
+\section{Using the same character on every phase}
+
+By Lemma~\ref{first} we can take the Fourier expansion on
+$B/4B$. Use
+\[
+           \chi_g(x)=\exp(2\pi i\,g\cdot x/4),\qquad
+                   g\in G/4G .
+\]
+This notation uses a fixed lift of $g$ to define the exponential
+on the ambient space. On $B$ it is independent of the lift.
+On each phase we expand $X_t$ in these exponentials, which
+differ from the expansion using an origin on that phase just
+by constant factors in the coefficients.
+
+Suppose some $g$ nontrivial on $2B$, equivalently
+$g\notin2G$, occurs. Let $J\subseteq T$ be the nonempty set
+of labels with nonzero coefficient at this particular $g$.
+We build a list $F$ of singular nonzero labels $s$ for which
+\begin{equation}\label{membership}
+                             g\in M_s.
+\end{equation}
+In fact if a nonzero component of this character has periods
+$2M_s$, then $g\cdot p_i\in2\Z$ on a frame basis of Gram
+matrix $2I$, which is precisely \eqref{membership}. Also
+$4G\subseteq M_s$ by half-integral products on $G$, so
+the condition is independent of the lift.
+
+\paragraph{First rule.}
+For each mark $h$ with $P_h\cap J\ne\varnothing$, include
+$t+z$ for every $t\in P_h\cap J$ and every receiver $z$
+with this mark. This follows from \eqref{forced}. We may
+immediately discard any $J$ containing a label which by
+itself forces two members of $F$ with polar product one,
+by \eqref{period}.
+
+\paragraph{Second rule.}
+If $P_h\cap J=\varnothing$, project \eqref{row} onto the
+chosen character in the variable $w$. Its right hand side
+disappears, including the constant. Thus \eqref{hom} holds
+for the individual components and $U=J\setminus\{h\}$.
+If $U$ is exceptional in Lemma~\ref{six}, skip this rule for
+the mark. Otherwise include all $t+h$ with $t\in U$ by
+that lemma.
+
+
+There is a further restriction here. The set $U$ must be
+nonempty by \eqref{hom}. Each of its vertices $t$ must have
+at least three \emph{other} vertices $u$ in $U$ with
+$q(t+u)=0$. Here is a direct proof adapted to one character.
+
+Fix $w$ in \eqref{hom} and condition on the line $i$ of
+$d_t(v)$ for uniform $v$. Both signs give the same value of
+$\chi_g$ by \eqref{membership}. The joint counts of
+\cite[Section 3]{seven} say that an odd neighbor contributes
+a constant, and an even neighbor a function constant on each
+of four blocks of four lines. Consequently the sign vector
+\[
+             ((-1)^{m_i})_{i=1}^{16},\qquad
+               m_i=(g\cdot p_i/2)\bmod 2
+\]
+lies in the sum of those block spaces and the constants.
+Indeed divide by the nonzero amplitude of the $t$ term
+including $\chi_g(w)$, and take real parts.
+
+With at most two partitions, the zero-one vector $m$ would
+be an integer sum of block indicators, by the bipartite
+integrality argument of \cite[Section 5]{seven}. More
+explicitly, pad with trivial partitions and write
+$m_i=a_{J(i)}+b_{K(i)}$ for blocks $J(i),K(i)$ of the two
+partitions. Regard the indices as edges between blocks.
+In each component shift the two sides by opposite constants
+so some vertex value is zero. Propagating along edges now
+gives integral values throughout. But any $b\in2B$ written
+$\sum n_i p_i$ has integer coefficients of even total
+and even sum in every such block \cite[Section 3]{seven}.
+This makes $\chi_g(b)=(-1)^{m\cdot n}=1$ for every such $b$,
+contrary to our choice. This proves the restriction, also
+when $|U|=6$ outside the exception.
+
+\paragraph{Joint test.}
+Finally require $\beta(s,s')=0$ for every pair in the
+\emph{combined} $F$, by \eqref{period}. In particular
+one can reject a frequency using constraints obtained from
+different active labels. The binary calculation checks all
+possible $J$. In most cases none survive.
+
+
+\section{Extra equations at contact midpoints}
+
+For each remaining possible $J$ we have at least one forced
+$s\in F$. We use \eqref{membership} to limit the frequencies
+and add different local tests, still requiring simultaneous
+saturation.
+
+Use coordinates indexed by $V=\Ff^4$ and write $e_i$ for the
+unit vectors. In this model $G=D_{16}+\tfrac12 A$, with $A$
+the affine binary functions on $V$ lifted to zero and one.
+The label of $u+c/2$ with $u\in D_{16}$ and $c\in A$ is
+$(f,b)$ where $f$ is the linear part of $c$ and
+$b=\sum_i u_i i$. Thus $q(f,b)=f(b)$. We encode this as
+$16f+b$, using bit coordinates \cite[Section 2]{eleven}.
+
+For each label $l=(f,b)$ form an offset list $K_l$.
+If $f=0$ take $\pm e_b$ with weight $8$ each. Otherwise put
+$H=\{i:f(i)=f(b)\}$ and use the sixteen offsets of weight one
+\begin{equation}\label{words}
+ \frac12\sum_{i\in H}(-1)^{\ones_{i\in N}}e_i,\qquad
+     N\subset H,\quad |N|\text{ odd},\quad \sum_{i\in N}i=b .
+\end{equation}
+Write $a(d)$ for the indicated weight. The lists are symmetric
+and $e_0+d$ has label $l$.
+
+Use receivers $y\in e_0+B_u$. Count at $y$ the occupations at
+$y+d$, $d\in K_{u+t}$, with these weights for $t\in T$.
+For any $u$ satisfying
+\begin{equation}\label{clean}
+       t,t'\in T,\quad t+t'\in 0\oplus V
+        \quad\Longrightarrow\quad q(u+t)=q(u+t')
+\end{equation}
+the upper bound is sixteen by the contact test of
+\cite[Theorem 3 and Section 2]{eleven}. Each site also
+sends sixteen. This applies after any isometry preserving
+the grid, with the corresponding change of labels. We include
+all such admissible tests. There are finitely many because
+the linear isometry group of a lattice is finite, and we
+need translations only up to the phase.
+
+
+\paragraph{Projection to one frequency.}
+Write $a_t$ for the coefficient at $g$ on phase $t$, possibly
+zero. At a fixed shift $u$, project the saturated count onto
+this character in $y$, varying $y$ by $B$. The constant
+sixteen disappears. Dividing by the common factor $\chi_g(y)$
+yields
+\begin{equation}\label{fourier}
+ \sum_{t\in T} a_t\,k_{u+t}(g)=0,\qquad
+              k_l(g)=\sum_{d\in K_l}a(d)\chi_g(d).
+\end{equation}
+This holds simultaneously for every $u$ passing \eqref{clean}.
+For an orthogonal grid automorphism $L$ acting on labels
+by $\sigma$, take also
+\begin{equation}\label{stack}
+              \sum_{t\in T} a_t\,k_{u+\sigma(t)}(Lg)=0
+\end{equation}
+whenever \eqref{clean} holds on $\sigma(T)$. Crucially,
+the coefficients $a_t$ are unchanged because
+$\chi_{Lg}(Lx)=\chi_g(x)$ on the ambient space.
+Thus we may stack these rows, keeping the columns indexed
+by the original $t$. With an origin chosen independently in
+each phase one would have to track the changes of phase
+of these coefficients.
+
+We show the stacked matrix has rank eight at the required
+frequencies, which contradicts $J\ne\varnothing$. We generate
+the extra rows in \eqref{stack} only when the initial rows
+have insufficient rank in our finite field calculation.
+
+\paragraph{Arithmetic.}
+All the entries in \eqref{fourier} and \eqref{stack} are
+integer combinations of powers of $\zeta=\exp(2\pi i/16)$.
+In doubled coordinates $p=2g$ and $v=2d$ the exponent is
+\[
+                        \chi_g(d)=\zeta^{p\cdot v}.
+\]
+The evaluation $\zeta\mapsto2$ in $\F_{257}$ is a ring
+homomorphism on $\Z[\zeta]$, since $2^8=-1$ there and
+$X^8+1$ is the cyclotomic polynomial. A nonzero determinant
+after evaluation therefore certifies a nonzero complex
+determinant.
+
+
+\section{Finite verification}\label{check}
+
+\paragraph{Coverage.}
+The file \code{eight} lists candidate sets. We verify the
+coverage using the orbit calculation of \cite[Section 7]{seven}
+at size eight. The invariants of an ordered set are all its
+pair parities and the list of even subsets whose sum is zero.
+Matching these gives an affine isometry of spans that extends
+to an affine isometry of $D$ by \cite[Lemma 9]{eleven}.
+For an unordered set, sort by odd degree and the list of
+lengths of incident dependencies. Try all permutations inside
+ties. The least joint record of parities and dependencies
+distinguishes the orbits, with multiplicity equal to the
+number of permutations preserving the two invariants.
+
+Count embeddings with a choice of origin in $256$ ways.
+For each successive new basis vector count all possible
+images outside the preceding span with the prescribed
+quadratic value and polar products. The extension property
+makes the number independent of the preceding embedding.
+Divide the product by the permutation multiplicity.
+The resulting masses sum to $\binom{256}8$. The program
+\code{eight.py} checks the following partition.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Argument & Classes & Label sets\\
+\midrule
+Even receiver & $11\,156$ & $317\,935\,443\,610\,080$\\
+Joint test alone & $5\,955$ & $88\,813\,218\,078\,720$\\
+Extra midpoint equations & $219$ & $2\,837\,934\,489\,600$\\
+No receiver of either kind & $84$ & $77\,099\,097\,600$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each of the middle two rows the program checks existence
+of a mark avoiding the exceptional graph on $C_h$. In the
+third row select a set of frame labels meeting all surviving
+$F$, greedily taking one that hits the largest number of
+remaining lists and deleting the lists it hits.
+
+\paragraph{Two orientations.}
+The binary reasoning so far is invariant under the full
+affine isometry group. To use geometry, additionally consider
+the image under one bit exchange between $f$ and $b$.
+These two representatives suffice.
+
+
+Indeed the subgroup of linear isometries taking $0\oplus V$
+to a space with first projection of even rank has index two
+and lifts to grid automorphisms \cite[Section 2]{unit}.
+Translations lift to grid translations. Transport $s$ along
+with $T$ under the linear part, using the fact that the
+isometry takes the whole frame lattice to the new one.
+
+For each selected pair $(T,s)$ and orientation, use this
+lifting subgroup to put $s$ at $1$ or $16$, seeking many
+valid shifts in \eqref{clean}. The program uses only the
+following moves, all in this subgroup.
+\begin{itemize}
+\item Add one bit of $b$ to another and make the transpose
+addition on $f$.
+\item Add $Af$ to $b$ for an elementary alternating matrix $A$.
+\item Exchange two bit positions at once with their duals.
+\end{itemize}
+The choices among these moves affect the amount of work.
+The verifier needs only that the actual moves lift and the
+final rank tests pass. Translate $T$ and sort to remove
+duplicate cases. Translation leaves $s$ unchanged. There are
+$430$ cases after this reduction, in \code{jobs}.
+
+\paragraph{Enumerating frequencies.}
+Use the rows $A_i$ in \code{basis} as doubled coordinates
+of a basis of $G$. The program checks membership, triangularity
+and determinant $4096=2^{16}\cov(G)$. A representative of
+$G/4G$ has
+\[
+            2g=\sum_i (l_i+2h_i)A_i,\qquad l_i,h_i\in\{0,1\}.
+\]
+Only the all-zero $l$ is excluded by $g\notin2G$.
+For $g\in M_s$ the low vector $l$ lies in the span of the
+low vectors of the signed frame members. We generate the
+frame directly. For $s=1$ use signed pairs of unit entries
+at indices differing by one in $V$. For $s=16$ use signed
+half entries on a hyperplane of normal one, an even number
+negative and the negative positions summing to zero.
+Both spans have $32$ elements. We use \emph{all} high
+vectors above each nonzero low vector, a safe enlargement.
+
+
+\paragraph{Rows and rank.}
+The program \code{rank.cpp} rebuilds $K_l$ from \eqref{words}
+and the signed axes, and adds rows at admissible shifts until
+rank eight is reached. For additional orientations choose
+each two-dimensional binary subspace of $V$ in turn. Use
+its first two nonzero elements in numeric order as basis,
+extend greedily to a basis of $V$, and reindex the coordinates.
+On the first two bits apply the orthogonal Walsh matrix
+\[
+           \tfrac12\big((-1)^{i\cdot j}\big)_{i,j\in\Ff^2}
+\]
+in each block, then undo the reindexing. These involutions
+preserve the grid. This follows also from the checks of
+membership on the basis rows, since the maps are orthogonal.
+Their label maps are computed on representatives using
+the coordinate rule directly.
+
+The results over $\F_{257}$ are as follows. The last column
+counts cases where rank eight was not reached even after
+the additional orientations.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$s$ & Label sets & Matrices & Needed rotations & Unresolved\\
+\midrule
+$1$ & $19$ & $38\,600\,704$ & $0$ & $0$\\
+$16$ & $411$ & $834\,994\,176$ & $582\,720$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A replay with a different row order, using $\zeta\mapsto8$
+in $\F_{97}$ instead, gave the same counts.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+For any forbidden frequency with nonempty active set $J$,
+the joint test must have retained $J$ and a selected frame
+label belongs to its $F$. Thus the corresponding rank check
+contradicts \eqref{fourier} and \eqref{stack}. The only
+frequencies left are trivial on $2B$. The packing therefore
+has these periods. Its center density was already $1/16$,
+so the doubled-cell theorem of \cite{torus} gives all squared
+distances even. Conversely, in the periodic case at this
+density, take common periods with $B$ and count over one
+cell. Each applicable test receives all the weight it can
+hold in total, so it is full pointwise.
+\end{proof}
+
+
+\section*{Reproduction}
+
+Run the following in a fresh copy of the directory, with
+Python 3.10 or later and a C++20 compiler. The first step
+regenerates \code{jobs} and \code{open8}. Keep assertions
+enabled. OpenMP is optional. The guide gives a replay script,
+links to the earlier lemmas and the alternate prime check.
+\begin{Verbatim}[fontsize=\small]
+python3 -ISB eight.py
+g++ -std=c++20 -O3 -fopenmp rank.cpp -o rank
+OMP_NUM_THREADS=12 ./rank
+\end{Verbatim}
+
+The computation certifies the conditional results of this
+paper. Extending the same argument to the remaining $84$
+classes needs a replacement for the first period argument,
+or a direct way to control the transitions on these sets.
+There is no new bound here for unrestricted Euclidean
+packings.
+
+\begin{thebibliography}{9}\small
+\bibitem{seven} \emph{Rigidity on seven Barnes--Wall phases}.
+Research draft, January 2027.
+\bibitem{select} \emph{Counting on selected translates of
+Barnes--Wall}. Research draft, January 2027.
+\bibitem{even} \emph{Stability on the even part of the reciprocal
+grid}. Research draft, December 2026.
+\bibitem{eleven} \emph{Eleven phases from signed hyperplanes}.
+Research draft, January 2027.
+\bibitem{unit} \emph{Eight phases at contact midpoints}.
+Research draft, January 2027.
+\bibitem{torus} \emph{Packing on the reciprocal Barnes--Wall
+grid with doubled Barnes--Wall periods}. Research draft,
+December 2026.
+\bibitem{glue} \emph{Changing counting sites in sphere packing}.
+Research draft, January 2027.
+\bibitem{moving} \emph{Local grids with free orientations}.
+Research draft, January 2027.
+\end{thebibliography}
+\end{document}

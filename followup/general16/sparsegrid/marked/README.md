@@ -23,6 +23,8 @@ g++ -std=c++20 -O3 -Wall -Wextra check.cc -lgmpxx -lgmp -o "$tmpdir/mark16"
 
 The C++ test first checks the threshold inherited from the earlier four-shell proof and then the new one. It generates the grid sites by group orbits. For a second implementation using direct coordinates, forward transport, opposite order of the two arguments in each new triangle, and distance in place of inner product run `python -B cross_mark.py` with NumPy, SciPy and python-flint.
 
+The [second calculation](cross.log) obtained the same constant, the same count and total of positive coefficients and the same exact fraction. Both implementations are part of this project. External review would still be valuable.
+
 The four inputs have the following SHA-256 digests.
 
 ~~~

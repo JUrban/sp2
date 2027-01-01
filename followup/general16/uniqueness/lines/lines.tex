@@ -529,3 +529,245 @@ Lemma~\ref{counts} on each edge yields $F\ll A(5)$.
 Together with \eqref{F} this proves \eqref{B}.
 \end{proof}
 
+\section{Moving the marked edge}\label{move}
+
+Fix $r>4$. Take $\chi_r$ equal to one on the ball of radius
+$0.992r$, zero outside the ball of radius $0.995r$, linear in
+the radius between them. For integers $j$ define
+\[
+  \phi=\chi_r h,\qquad
+  F_j(v,q)=\phi(q-jv),\qquad m_j=\int F_j\dd M .
+\]
+Note that $m_j=m_{1-j}$ by swapping the marks, without any
+assumption about opposites. Also
+\begin{equation}\label{m0}
+                   m_0\ll A(0.995r).
+\end{equation}
+Indeed reanchor at $0,q$ to bound the number of short
+neighbors $v$ by a constant in mean using Lemma~\ref{counts}.
+The term at $q=v$ has the required bound and $h(0)=0$.
+
+\begin{lemma}[One step]\label{onestep}
+For $1\le j\le r+2$ one has
+\[
+        \sqrt{m_j}\le\sqrt{m_{j-1}}+
+                          c(1+r)^{10}\sqrt{D}.
+\]
+\end{lemma}
+\begin{proof}
+With $0,v$ marked, let $X$ be the sum of $F_j(v,q)$ over all
+$q$, including both marks. Let $Z$ count continuations, points
+$v+w$ with $w\in\rad$ and $|w-v|\le0.1$. This is a linear
+count excluding the marks. It has $Z^2=Z$ in expectation.
+By reanchoring at $v$,
+\[
+   \int\EE_v X\dd\alpha(v)=m_j,\qquad
+   \int\EE_v(1-Z)^2\dd\alpha(v)= n-\EE_0 J\ll D.
+\]
+Write $m_j^+=\int\EE_v XZ\dd\alpha(v)$. Cauchy and
+Lemma~\ref{counts}, using support in a ball of radius $O(1+r)$,
+give
+\begin{equation}\label{firstloss}
+    |m_j-m_j^+|\ll(1+r)^8\sqrt{D m_j}.
+\end{equation}
+Similarly define $m_{j-1}^-$ by using the test $F_{j-1}$ at an
+edge with a preceding edge required. That is, at marks $0,w$
+count $-v$ with $v\in\rad$, $|v-w|\le0.1$. The same proof gives
+\begin{equation}\label{lastloss}
+    |m_{j-1}-m_{j-1}^-|\ll(1+r)^8\sqrt{D m_{j-1}} .
+\end{equation}
+
+Expand the two products. By the symmetry of the measures these
+are integrals on precisely the same tuples $0,v,v+w,q$.
+The test for the first integral is $\phi(q-jv)$ and for the
+second it is $\phi(q-v-(j-1)w)$. The convention of including
+the two marks in $X$ and keeping the diagonal in $XZ$ means
+that both expansions include $q=0,v,v+w$ with the same
+multiplicity. There is only one further point besides the three
+points on the bent line.
+
+Denote the two tests by $a_1,a_2$ just in this proof. Where
+$a_1>0$, the arguments have distance at most
+$(j-1)|v-w|$, and their norms are $O(1+r)$. The function
+$u$ is $1$-Lipschitz, $|\omega(x)-\omega(y)|\le\omega(|x-y|)$,
+and $t\le 2\omega(t)$ on $[0,1]$. Consequently
+\begin{equation}\label{min}
+   a_1-a_2\le
+    \min\big(a_1,c(1+r)^2\omega(|v-w|)\big).
+\end{equation}
+The inequality also holds for $a_1=0$. This minimum lets us
+use the linear cost \eqref{B} without conditioning on three
+marks.
+
+Indeed, integrate the product of the two threshold indicators
+in \eqref{min} over $0<t<1$. At $0,v$ let $X_t$ count
+$q$ with $a_1>t$ and $Z_t$ count continuations with
+$c(1+r)^2\omega(|v-w|)>t$. Then
+\begin{align*}
+ m_j^+-m_{j-1}^-
+  &\le\int_0^1\int\EE_v X_t Z_t\dd\alpha(v)\dd t\\
+  &\le\left(\int_0^1\int\EE_v X_t^2\dd\alpha(v)\dd t\right)^{1/2}
+       \left(\int_0^1\int\EE_v Z_t^2\dd\alpha(v)\dd t\right)^{1/2}\\
+  &\ll \big((1+r)^{16}m_j\big)^{1/2}
+                 \big((1+r)^2\sB\big)^{1/2}.
+\end{align*}
+For the last line use Lemma~\ref{counts} on $X_t$ and the
+small diameter for $Z_t$. Combining with \eqref{firstloss}
+and \eqref{lastloss}, divide by $\sqrt{m_j}+\sqrt{m_{j-1}}$
+if nonzero. This gives the claimed inequality with room in
+the exponent.
+\end{proof}
+
+\section{Polynomial growth}
+
+We prove Theorem~\ref{four}. For $|j|\le 2k$,
+Lemma~\ref{onestep}, the symmetry $m_j=m_{1-j}$ and
+\eqref{m0} give
+\begin{equation}\label{far}
+       m_j\ll A(0.995r)+(1+r)^{22}D.
+\end{equation}
+If $n<1$ the result follows from Lemma~\ref{counts} and
+$D\ge4319$. Assume $n\ge1$.
+
+Write $I=\{q:L<|q|\le r\}$ for the shell of
+Section~\ref{poly}, and $a_I=\int_I h\dd\nu$.
+Equations \eqref{proj} and \eqref{Us} yield
+\begin{equation}\label{corr}
+ \left|\int_I h(q)P(v^\circ\cdot q/|q|)\dd M
+              -\mu n a_I\right|
+       \ll (1+r)^8\sqrt{D a_I},
+\end{equation}
+with the integral restricted in the $q$ variable only.
+For the constant term use Cauchy on $N-n$ and a count with
+weight $h\ones_I$. For each harmonic term use Cauchy on
+$Y_j$ and the count with vector weight
+$h(q)\ones_I(q)Y_j(q/|q|)$. Its squared norm in mean
+is at most that of the scalar count because the moment
+measures are nonnegative. Lemma~\ref{counts} gives the
+bound in \eqref{corr}.
+
+Where the polynomial in \eqref{corr} is positive,
+\eqref{integer}, subadditivity and \eqref{shrink} imply
+\[
+ h(q)\le 2F_{sk}(v,q)+F_{2sk}(v,q)+2k^2 h(v).
+\]
+Here we used $u(x+y)\le u(x)+u(y)$ on the circle modulo two.
+The total of the last term over $q\in I$ is
+$O((1+r)^{18}A(5))$ by the test at $0,v$.
+Bound $P$ by its maximum, use both choices of sign and
+apply \eqref{far}. Thus
+\[
+  \mu n a_I\ll A(0.995r)+(1+r)^{22}D+
+                            (1+r)^8\sqrt{D a_I}.
+\]
+Absorb the last term at a cost $O((1+r)^{16}D)$. For $r>5$
+this proves with an absolute constant $c\ge1$
+\[
+         A(r)\le c A(0.995r)+c(1+r)^{22}D .
+\]
+As $A(5)\le D$, iteration for $O(1+\log r)$ steps proves
+\eqref{main}. This argument uses a common step $k$ for the
+whole shell and adds a cost in square roots along the line.
+A factor growing with $r$ before $A(0.995r)$ could have
+prevented polynomial growth.
+
+\section{The cost in density}\label{kernel}
+
+We use the analytic contact comparison of \cite[Theorem 2]{reverse}.
+It supplies a real radial Schwartz function $G$ satisfying
+\[
+  G(0)=C-4320,\quad G(2)=1,\quad
+  G(\sqrt{2j})=0\quad(j\ge3),\quad \widehat G(0)=16C.
+\]
+Here and below shell indices are integers. The Fourier transform is
+nonnegative, vanishing exactly at squared radii $2,3,\ldots$.
+This is the only packing-specific Fourier input.
+The measures in \eqref{spec} are tempered by
+Lemma~\ref{counts} and Fourier transformation. Denote the spectral
+integral in \eqref{target} by $S\ge0$. Pairing \eqref{spec} with
+$\widehat G$ gives
+\begin{equation}\label{identity}
+ C(16\rho-1)+ S= n-4320+
+            \int (G-\ones_{\rad})\dd\nu .
+\end{equation}
+This finishes the density claim of Theorem~\ref{three} immediately.
+
+On $|q|\ge2$,
+\begin{equation}\label{decay}
+   |G(q)-\ones_{\rad}(q)|\le c_m(1+|q|)^{-m} h(q)
+\end{equation}
+for every $m>0$. Indeed use the derivative in squared radius
+and $u\le2\omega(u)$ near the zeros and on $\rad$. Between
+squared radii $4.01$ and $5$ use boundedness.
+Choose $m>b+2$ in \eqref{decay}. By \eqref{main} the part of
+the integral in \eqref{identity} beyond a sufficiently large
+absolute radius $R_0$ is bounded in absolute value by $D/2$,
+summing on successive unit intervals. On the bounded part use
+$O(A(R_0))$. This proves \eqref{target} after increasing $H$
+to include $K A(5)$.
+
+\subsection*{Equality under the local support restriction}
+
+When $A(R_0)=0$ and $\rho=1/16$, Theorem~\ref{four} and
+\eqref{target} give the asserted even support and contact count.
+Also $S=0$. Thus the measure $\eta=\delta_0+\nu$ is supported on
+squared radii $0,4,6,8,\ldots$, and $\widehat\eta$ on
+$0,2,3,\ldots$ with mass $1/16$ at zero.
+We finish by recording the elementary theta interpolation argument
+in this setting, cf.~\cite{series}.
+
+Subtract the comb of Barnes--Wall to get a signed measure
+$\gamma$. Both the measure and its Fourier transform retain
+the stated support restrictions and have no atom at zero.
+For $\Im z>0$ put
+\[
+   F(z)=\int e^{\pi i z|x|^2}\dd\gamma(x),\qquad q=e^{\pi i z}.
+\]
+The integrals and expansions converge normally by temperedness
+of the positive measures before subtraction.
+Use weight eight slash operators for $T:z\mapsto z+1$ and
+$S_0:z\mapsto -1/z$. Then $F|T=F$, and Gaussian transformation
+gives
+\[
+        F|S_0=\int e^{\pi i z|\xi|^2}\dd\widehat\gamma(\xi).
+\]
+Thus $F|S_0 T^2=F|S_0$. The three transforms of $F$ at
+$I,S_0,S_0T$ are permuted by $T,S_0$ since
+$S_0TS_0=T^{-1}S_0T^{-1}$ in the projective modular group.
+Their product is a holomorphic modular form of weight 24
+and is $O(q^8)$ as $\Im z\to\infty$.
+Dividing by the square of the modular discriminant
+$\Delta=q^2\prod_{m\ge1}(1-q^{2m})^{24}$ gives a holomorphic
+modular function vanishing at infinity, hence zero. Thus $F=0$.
+This proves equality of the radialized measures, as claimed.
+
+\section*{Scope}
+
+The pair obstruction with exact local data cannot give the same
+obstruction for the triangle test. More generally the four-point
+estimate compares \emph{all} scales with an averaged local error.
+It still needs a price for that local error. In particular it
+does not exclude a four-point law with excess density and substantial
+mass off the even shells close to the origin. No inference about
+the optimum of the unrestricted four-point method follows from
+the lack of one particular kind of extension.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{CDLS} H.~Cohn, D.~de Laat and A.~Salmon,
+\emph{Three-point bounds for sphere packing},
+\href{https://arxiv.org/abs/2206.15373}{arXiv:2206.15373}.
+\bibitem{fixed} Project draft on the obstruction at a fixed radius,
+\code{uniqueness/fixed.pdf}.
+\bibitem{cyclic} Project draft on the all-range triangle obstruction,
+\code{uniqueness/cyclic/triples.pdf}.
+\bibitem{round} Project draft on nearly integral contact stars,
+\code{round/round.pdf}, Section 2.
+\bibitem{reverse} Project draft on reversal of the band kernel,
+\path{defect/interpolate/full/even/quad/reverse/reverse.pdf}.
+\bibitem{cone} Project draft on the short distance restriction,
+\code{cone/cone.pdf}.
+\bibitem{series} Project draft on theta series at vacancies,
+\code{localize/classstar/shelllaw.pdf}.
+\end{thebibliography}
+\end{document}

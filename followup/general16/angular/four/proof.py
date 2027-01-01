@@ -14,6 +14,7 @@ examples = [
     ("joint5750.json", 5750, 2, 14),
     ("joint6050.json", 6050, 2, 14),
     ("fourteen5100.json", 5100, 1, 14),
+    ("compareAll7100.json", 7100, 1, 16),
     ("compare7000.json", 7000, 1, 14),
     ("compareAll6800.json", 6800, 1, 16),
     ("compare6800.json", 6800, 1, 14),

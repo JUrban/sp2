@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 23:52 UTC, December 31. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 00:00 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** The [mixed two-generator argument](repeated/rank/mixed/README.md) removes all odd restrictions with an even unimodular extension. Try the parity subspace of a whole set of exterior sites to remove the extension condition. Then test a higher-rank argument where the defects are concentrated. Keep integer squared distances with both odd residues in view. Neither sign rule is automatic.
+**First decision.** [Fourteen projections](repeated/rank/mixed/all/README.md) removes the extension condition. Test the restriction of the half-frequency matrix to a whole conflict set at arbitrary rank. Seek a uniform argument instead of another denominator. Also prioritize the discrete problem with integer squared distances and both odd residues, and the general question of converting a deficit of local order into density loss.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

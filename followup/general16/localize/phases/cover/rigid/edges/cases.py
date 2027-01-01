@@ -2,20 +2,17 @@
 
 import sys
 from itertools import combinations
-from functools import reduce
-from operator import xor
 
 sys.path.insert(0, "../joint")
-from eight import orbit, M, exchange, Q
+from eight import M, exchange, Q
 
 if not __debug__:
     raise RuntimeError()
 
 
 def build():
-    # Keep the order of the two opposite frame labels, 1 and 16.
+    # Keep the order of the two marked frame labels, 1 and 16.
     A = {}
-    pairs = set()
     # Orbit helper sorts the vertices, so implement ordered BFS.
     origin = (1, 16)
     A[origin] = list(range(256))

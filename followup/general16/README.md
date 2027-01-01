@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Two translates in any Barnes–Wall orientation](localize/rotated/README.md)** · [Proof](localize/rotated/rotated.pdf) · [Reader response](localize/READER2.md). In any reciprocal Barnes–Wall grid, allow the two full candidate translates to belong to an arbitrarily rotated Barnes–Wall lattice. Whenever odd squared distances are possible the conflicts connect the whole graph. Theorem 1 counts all such shifts. Proposition 4 gives a local cost for every odd pair.
+
 **[A counterexample to local eight-dimensional lamination](localize/base/README.md)** · [Proof](localize/base/base.pdf). A saturated packing at Barnes–Wall density on the even checkerboard grid has minimum eight-dimensional projection density **3/2**, with a robust version on large samples. A single contact star excludes even approximate projection onto any base of minimum distance $\sqrt2$. Page 8 gives an elementary 241-site weighted certificate on $E_8$.
 
 [When can extra phases lower a wall cost?](localize/walls/README.md) gives the exact answer for two and three phases and proves that a fourth phase can lower the cost. The four-phase formula comes from comparing joint occupation of overlapping windows.

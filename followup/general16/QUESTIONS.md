@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 13:25 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 13:39 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Test all two-translate mixtures of arbitrary Barnes–Wall embeddings on the grid, using differences of conflict displacements. Then try to localize the signed band score. A density-one eight-dimensional base fails even at equality.
+**First decision.** Adapt the exact transport to the signed 16-dimensional kernel, tracking its entire positive tail. In the discrete case test variation of conflict triangles and equality in the four-direction estimates to extend the odd-pair charge beyond two phases.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

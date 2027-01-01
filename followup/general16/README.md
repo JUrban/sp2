@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+[A blocked grid position always loses contacts](localize/classstar/radius/README.md) on the full reciprocal Barnes–Wall grid. At any probe $m_4+15m_2+m_3/40\le4320$. The coefficient 15 is sharp. Two integer checks certify a weighted common-contact bound of 1074 against 1080 required at saturation.
+
 [Rigidity on seven phases](localize/phases/cover/rigid/README.md) upgrades the two local results. Use eight local phases on a fixed grid, with stability for seven. In arbitrary packings use seven approximate phases on independently chosen grids wherever the signed test fails.
 
 [Eleven phases from signed hyperplanes](localize/phases/cover/eight/nomate/README.md) gives the sharp bound on any eleven phases without requiring periods, with two exact searches. It characterizes a contact test allowing 32,768 different selections of 136 phases and identifies its first failures at twelve phases.

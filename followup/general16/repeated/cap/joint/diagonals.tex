@@ -1,0 +1,609 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Opposite diagonals in the complementary distance bands},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SHARED CONTACTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Opposite diagonals in dimension sixteen}\\[4pt]
+{\large\color{ink} A seven-clique criterion in the complementary distance bands}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+A pair at a squared distance between six and eight can occur on
+many different contact spheres. If it occurs often, there must
+be many contacts among the common neighbors. We use this fact
+in a sharp density criterion for sphere packings in dimension
+sixteen with gaps in the distance set. The angular inequality
+now uses triples on the contact sphere. An accompanying rational
+certificate has two exact verification programs.
+\end{abstract}
+
+\section{Result}
+
+Let $P$ be the centers of a packing of unit balls in $\R^{16}$.
+Assume that all distinct squared distances belong to
+\begin{equation}\label{bands}
+       \{4\}\ \cup\ [6,8]\ \cup\ [10,12]\ \cup\ [14,16]\ \cup\cdots .
+\end{equation}
+At $p\in P$ take the contact vectors
+$\Star_p=\{q-p:q\in P,\ |q-p|=2\}$.
+For $u\in\Star_p$ its \emph{cap} consists of the $v\in\Star_p$
+with $|u-v|^2\ge14$. Let $h=h(p,u)$ denote its size. Two
+points touch if they are at distance two.
+
+\begin{theorem}\label{main}
+Assume \eqref{bands}. If every cap has size at most six, the
+upper uniform number density is at most $1/16$, sharp. Equivalently,
+the upper ball density is at most $\pi^8/(16\cdot8!)$.
+For the same conclusions one can instead allow the following
+average condition. Count caps for all $p\in P\cap B$ and all
+$u\in\Star_p$, where $B$ is a ball of radius $R$. Write $N_j$
+for the count of size $j$ and $N_{6,-}$ for the count of size six
+with some two members not touching. It suffices that, uniformly in $B$,
+\begin{equation}\label{counts}
+   5(N_7+2N_8)\le 2\big(N_0+N_2+N_3+N_4+N_5+N_{6,-}\big)+o(R^{16}).
+\end{equation}
+Periodic equality requires all squared distances even.
+\end{theorem}
+
+Every cap has at most eight members. At seven or eight they
+are mutually touching, as proved below. Thus the first test
+excludes a seven-clique, improving the six-clique test of
+\cite{six}. Neither the problem under \eqref{bands} alone nor
+unrestricted optimality is settled here.
+
+\newpage
+\section{The cost available for a pair}\label{input}
+
+Write $J(t)=t(t^2-1)(t^2-4)$,
+$C=24576/5$. We use the radial positive definite Schwartz
+function $G=G_C$ of \cite{rev}. Its integral is $16C$, its
+value at zero is $C-4320$, and its value at distance two is one.
+On the other bands of \eqref{bands} it is nonpositive, vanishing
+only at even squared distances.
+We require the following quantitative statement from
+\cite[Lemma 4]{shared} and \cite[Section 4]{split}, for $0<t<1$,
+\begin{equation}\label{tangent}
+ \frac{-5760G(\sqrt{8-2t})}{tJ(t)}>
+ \max\{10.9,\ 23.3\exp(\min(2.1(t-.9),2(t-.9)))\}.
+\end{equation}
+The second estimate is the exponential of a logarithmic tangent
+at $.9$. It uses the two enclosures for the value and derivative
+in the cited proof. All finite decimals in this paper are exact.
+
+Here are the weights used in this paper, for $0<t<1$.
+\begin{align}
+ 2b(t)&=\frac{(2+t/2)^2}{15}+(1-t/2)(2-t/2),\qquad
+ \beta(t)=.026\,t^2(1-t),\label{weight}\\
+ L(t)&=\max\{10.9,\ 37.1 b(t)(1+.69(t-.9))^4\},\notag\\
+ H(t)&=\tfrac34 t J(t)L(t),\qquad
+ \alpha(t)=2\sqrt{b(t)H(t)\beta(t)}-6\beta(t).\notag
+\end{align}
+Extend $\alpha,\beta$ by zero elsewhere. In particular
+$H(t)<-4320G(\sqrt{8-2t})$ inside this open interval.
+For the comparison, $b(t)=17/15-41t/60+2t^2/15$ decreases.
+On each interval of length $1/5000$ use its left value and
+the right value of the fourth power. These give an upper
+bound for the second entry of $L$, strictly below the right
+side of \eqref{tangent} evaluated at the left endpoint. In
+the verification we use the degree seven Taylor polynomial
+at zero as a lower bound for the exponential, valid by
+the sign of the eighth-order remainder.
+
+The contact vectors of any one star have off-diagonal products in
+\begin{equation}\label{abc}
+  \Zone=[-4,-3]\cup[-2,-1]\cup[0,1]\cup\{2\}.
+\end{equation}
+A chord of squared length $s$ has product $t=4-s/2$. For
+$u,v$ in the star write $\tau(u,v)$ for the number of its
+other vectors $w$ with $u\cdot w=v\cdot w=2$. Our charge at
+this occurrence of the chord is
+\begin{equation}\label{charge}
+                    \alpha(t)-\beta(t)\tau(u,v).
+\end{equation}
+Individual charges may have either sign.
+
+\newpage
+\section{Counting the other diagonal}\label{other}
+
+\begin{lemma}\label{common}
+For fixed distinct $q,r\in P$ with $s=|q-r|^2\in(6,8)$,
+sum \eqref{charge} over all $p$ touching both of them, taking
+$u=q-p,v=r-p$. The total is at most $H(4-s/2)$.
+\end{lemma}
+\begin{proof}
+Let $m$ be the number of common contacts, and put $t=4-s/2$.
+Relative to the midpoint of $q,r$ these $m$ points lie on
+a sphere of squared radius $R_0=2+t/2$ in dimension fifteen.
+Its squared diameter is less than ten. By \eqref{bands}, two
+distinct points there either touch or have squared distance
+in $[6,8]$. On their inner product $x$ take
+\[
+           W(x)=(x+1-t/2)(x+2-t/2).
+\]
+Its sum over all ordered pairs, including the diagonal, is at
+least $2b(t)m^2$. The linear coefficient is positive, the sum of
+inner products is nonnegative, and the sum of their squares is
+at least $R_0^2m^2/15$ by the trace inequality. On the diagonal
+$W=12$, on a touching pair $W=2$ and otherwise $W\le0$.
+With $e$ unordered touching pairs, we obtain
+\begin{equation}\label{bm}
+                       b(t)m^2\le 6m+2e .
+\end{equation}
+Now $\sum_p\tau(q-p,r-p)=2e$. Indeed each touching pair $p,p'$
+of common contacts enters once at $p$ and once at $p'$. The two
+opposite diagonals of the quadrilateral are $qr$ and $pp'$.
+Consequently
+\[
+ m\alpha-2e\beta\le2m\sqrt{bH\beta}-bm^2\beta
+                  =H-(\sqrt H-m\sqrt{b\beta})^2 .
+\]
+This also holds for $m=0$.
+\end{proof}
+
+This is where it matters that the packing supplies more than one
+contact sphere. A multiplicity bound alone would allow an excess
+at some values of $t$. A large multiplicity in \eqref{bm} now
+forces the very triangles that reduce the charge.
+
+For the next step let $\Star$ be any $n$ vectors of length two
+with off-diagonal products in \eqref{abc}. In a sum denoted
+by $\sum_{u,v}'$ both vectors belong to $\Star$ and $u\ne v$.
+The corresponding triple sum uses three distinct vectors.
+Both sums are ordered.
+
+\newpage
+\section{An angular inequality}\label{certificate}
+
+Put $a=419/5000$, and use
+\[
+ F_i(t)=J(t)(t+i(t^2-103/13)),\quad
+ f_i(t)=\ones_{t\le-3}F_i(t)/F_i(-4)\qquad(i=0,a).
+\]
+Also put $q(t)=6$ below $-3.8$, one from $-3.8$ through $-3$
+and zero otherwise on $\Zone$. Set
+\[
+ C_i(u)=\sum_{v\ne u}f_i(u\cdot v),\qquad
+ Q(u)=\sum_{v\ne u}q(u\cdot v).
+\]
+The following inequality does not assume any upper bound on the
+size of a cap. The coefficients appear in \code{sixcap.json}.
+\begin{lemma}\label{angular}
+For a nonnegative function $c$ on $\Zone$ and constants
+$\lambda_0>0$, $1471<\lambda_a<1472$ given below, define
+\begin{align}
+  \Ex(u)={}&\sum_{i=0,a}\lambda_i(C_i(u)-1)
+        +(Q(u)-6)\sum_{v\ne u} c(u\cdot v).\label{error}
+\end{align}
+Then, with $t=u\cdot v$ in the sum,
+\begin{equation}\label{local}
+  n(n-4320)
+  \ \le\ \sum_{u,v}'\big(\alpha(t)-\beta(t)\tau(u,v)\big)
+                   +\sum_{u\in\Star}\Ex(u).
+\end{equation}
+\end{lemma}
+
+\paragraph{Description of the certificate.}
+For each of three ranges $[-4,-3],[-2,-1],[0,1]$ use a block of
+first-kind Chebyshev polynomials starting at degree zero. The
+arguments are $2t+7,2t+3,2t-1$ and the final degrees are $3,3,6$,
+respectively. Each block is zero outside its range. Append
+$\ones_{t=2}$ to these fifteen entries, giving a vector $v(t)$.
+Set $v_k=v$ for $0\le k\le3$. For $k=4,5$ omit the last entry
+and prescribe $v_k(2)$ by the linear combination of
+$v_k(-2),v_k(-1),v_k(0),v_k(1)$ with coefficients
+\[
+               (-1,4,-6,4)\quad\text{or}\quad (1,-2,0,2),
+\]
+respectively. Use
+\[
+ M=\sum m_t v(t),\qquad (m_{-4},m_{-2},m_{-1},m_0,m_1,m_2)
+     =(1,280,1024,1710,1024,280).
+\]
+These choices
+are explicit parameters of the proof and no structure of the
+unknown star is assumed.
+
+\newpage
+\section{Two polynomial signs}\label{signs}
+
+Read the \code{numerators} in the data file divided by the positive
+\code{scale}. First come eight positive scalars $a_\ell$ indexed by
+$\ell=1,2,3,4,5,6,7,9$, then $\lambda_0,\lambda_a$ and sixteen
+coefficients of $c$ in the basis $v$. The remaining entries
+give symmetric matrices $A_k$, $0\le k\le5$, of orders
+$16,16,16,16,15,15$. Take the upper triangles in row order.
+Write
+\[
+ B_k(x,y)=v_k(x)^\top A_k v_k(y),\qquad p(x)=1-x^2/16 .
+\]
+Let $P_k^d$ denote the zonal polynomial on the unit sphere
+in $\R^d$, normalized to one at one. Thus $P_0^d=1$, $P_1^d=t$
+and
+\[
+ (k+d-2)P_{k+1}^d(t)=(2k+d-2)tP_k^d(t)-kP_{k-1}^d(t).
+\]
+Use the polynomial continuation at zero in the definition
+\[
+ R_k(x,y,z)=(p(x)p(y))^{k/2}\,
+ P_k^{15}\left(\frac{z/4-xy/16}{\sqrt{p(x)p(y)}}\right).
+\]
+The checks in \Sec{verification} give $A_k\succ0$, $c\ge0$,
+the stated scalar inequalities, and
+\[
+       \sum_\ell a_\ell+\lambda_0+\lambda_a+M^\top A_0 M=4319 .
+\]
+They also give the following two signs. First, for $t\in\Zone$,
+\begin{align}
+ 0\ \ge\ &1-\alpha(t)+\sum_\ell a_\ell P_\ell^{16}(t/4)
+ -\sum_{i=0,a}\lambda_i f_i(t)+(6-q(t))c(t) \notag\\
+ &+\sum_{k=0}^5 p(t)^k B_k(t,t)-2v(t)^\top A_0 M.
+ \label{pair}
+\end{align}
+Second, for $x,y,z\in\Zone$ with
+$64-4(x^2+y^2+z^2)+2xyz\ge0$,
+\begin{align}
+ 0\ \ge\ \sum_{\rm cyc}\bigg(
+   &\sum_{k=0}^5 R_k(x,y,z) B_k(x,y)
+     -\tfrac12\big(q(x)c(y)+q(y)c(x)\big)\notag\\
+   &+\ones_{x=y=2}\beta(z)\bigg).\label{triple}
+\end{align}
+Here the sum uses exactly three cyclic choices of $(x,y,z)$.
+
+\newpage
+\section{Why the certificate suffices}\label{assemble}
+
+\begin{proof}[Proof of \Lem{angular}]
+Move all terms of \eqref{local} to the left. Add the following
+nonnegative quantities.
+\begin{enumerate}
+\item Add the sum over \emph{all} ordered pairs of the kernels
+$a_\ell P_\ell^{16}(u\cdot v/4)$. Positivity follows by the
+spherical harmonic addition formula.
+\item For every $u$, add the squared norm in the matrix $A_0$ of
+\[
+               \sum_{v\ne u} v_0(u\cdot v)-M .
+\]
+\item For each $1\le k\le5$ and fixed $u$, add
+\[
+ \sum_{v,w\ne u} R_k(u\cdot v,u\cdot w,v\cdot w)
+                          B_k(u\cdot v,u\cdot w).
+\]
+This allows $v=w$. Project $v/2$ and $w/2$ off the direction
+$u/2$. The projected squared norms are $p(u\cdot v),p(u\cdot w)$.
+Thus the matrix of $R_k$ is positive semidefinite by the same
+addition formula in dimension fifteen, with the respective radial
+powers. Projected vectors equal to zero give zero rows. The
+entrywise product with the positive semidefinite matrix of
+$B_k$ preserves positivity.
+\end{enumerate}
+
+The resulting multiple of $n$ vanishes by the identity on the
+preceding page, writing $n(n-4320)=n(n-1)-4319n$.
+The ordered pairs of distinct vectors have exactly the coefficient
+in \eqref{pair}. This includes the negative of $q(t)c(t)$
+from the diagonal of the product of two row sums in \eqref{error}.
+For each ordered triple of distinct vectors put
+$x=u\cdot v,y=u\cdot w,z=v\cdot w$. Their Gram determinant
+is the one in \eqref{triple}. In the sum over all orderings
+we can average the two cross terms with $q,c$, and the
+contribution $\beta$ from $\tau$ occurs with the opposite edge
+$z$ when $x=y=2$. Averaging over the three choices of $u$ gives
+one third of \eqref{triple}. The final expression is at most
+zero, as required.
+\end{proof}
+
+\newpage
+\section{Exact sign verification}\label{verification}
+
+With \code{sixcap.json} in the working directory, the first check
+uses \code{law.py} and \code{boxes.py}. The former decodes the
+integer data, checks the linear identity and positive definiteness by
+fraction-free elimination, and constructs the polynomials. Split the
+domain of each product into the five closed pieces
+\[
+ [-4,-3.8],\quad[-3.8,-3],\quad[-2,-1],\quad[0,1],\quad\{2\}.
+\]
+Test both prices at $-3.8$. On the positive interval let $U$ be
+the right side of \eqref{pair} with $\alpha$ replaced by zero,
+plus $6\beta$. It is enough on each subinterval to show $U\le0$
+or to show
+\[
+ U^2\le4b\beta\cdot\tfrac34 t J(t)L_i(t)
+\]
+for one of the two entries $L_i$ in the maximum defining $L$.
+There are no other radicals.
+
+For a polynomial $P$ on a box the verifier checks its tensor
+Bernstein coefficients. Nonpositive coefficients imply $P\le0$
+by the binomial theorem and nonnegativity of the basis functions.
+An upper degree suffices. For \eqref{pair} use degree at most
+$22$ before squaring and $44$ after. In \eqref{triple} each $R_k$
+has degree at most $k$ in each variable, so degree $8$ in each
+long or negative variable and $11$ in each variable in $[0,1]$
+suffice. The singleton has no variable. The program evaluates
+the polynomial extension of each piece on consecutive integers
+and converts by Lagrange interpolation, clearing positive
+denominators. It bisects when necessary. A box can also be
+discarded when the upper Bernstein bound for the Gram determinant
+is strictly negative. There are $35$ unordered triples of pieces.
+The log gives $1110$ visits in the subdivision loops.
+
+A second implementation in \code{second.py} constructs the
+rational polynomials directly from the data, with an explicit
+Gegenbauer sum. For each variable on $[l,r]$ it substitutes
+$(l+rz)/(1+z)$ and multiplies by a sufficient power of $1+z$.
+Thus a sign test on the coefficients suffices on $z\ge0$,
+including the missing endpoint by continuity. It splits at
+two fifths and uses products of intervals to exclude negative Gram
+determinants. It gives $1363$ visits. Neither check uses a
+numerical tolerance.
+
+\newpage
+\section{Cap estimates}\label{caps}
+
+For a cap of size $h$ at $u$ put $-u\cdot v_j=3+s_j$,
+$S=\sum s_j$, $V=\sum s_j^2$, and write $k$ for the number
+of unordered noncontacts among its members. We recall two
+inequalities from \cite{rev},
+\begin{equation}\label{size}
+ (3h+S)^2\le8h(h+1)-8k,\qquad
+ V\le\min\left(S^2,\frac{8-h-6S+S^2}{h+1}\right).
+\end{equation}
+The first follows by projecting $\sum v_j$ onto $u$ and using
+the gap between products one and two. Thus $h\le8$ and $k=0$
+if $h\ge7$. To see the second, put $t_j=3+s_j$ and
+$w_j=t_j-\sum t_i/(h+1)>0$ for $h>0$, using the first bound.
+Then
+\[
+ \left(\sum w_jt_j\right)^2\le4\left|\sum w_jv_j\right|^2
+ \le8\left(\sum w_j^2+\left(\sum w_j\right)^2\right)=8\sum w_jt_j .
+\]
+Equivalently $\sum t_j^2-(\sum t_j)^2/(h+1)\le8$, giving
+the asserted bound. Decreasing the other $s_i$ to zero
+cannot increase the last quadratic expression since the partial
+derivatives $2w_i$ remain positive. Hence
+$hs_j\le\sqrt{9+h(8-h)}-3$. Applying this to any two members
+shows $s_j<.8$ if $h\ge2$.
+Thus $Q(u)=h$ when $h\ge2$, and $Q(u)\le6$ otherwise.
+
+For $i=0,a$ set $g_i(s)=F_i(-3-s)$ and $D_i=g_i(1)$.
+Both $g_i$ increase on $[0,1]$. The following are strict
+upper bounds for $\sum g_i(s_j)$ except for the entry at eight,
+which is exact. See \code{bounds.py}.
+\begin{center}
+\begin{tabular}{c|rrrrrrc}
+\toprule
+$h$&2&3&4&5&6&7&8\\
+\midrule
+$0$ weight&2454&2309&2306&2386&2519&2687&2880\\
+$a$ weight&2121&2067&2123&2212&$D_a-.05$&2592&$8g_a(0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $D_0=2880$ and $D_a=777618/325$. In particular
+$C_0(u)\le1$ always, and $C_a(u)\le1$ for $h\le6$.
+
+\newpage
+\section{The sixth member and the price of an exception}\label{rates}
+
+To verify the table write $g_i(s)\le c_0+c_1s+c_2s^2$ using
+the constant and linear terms and for $c_2$ the sum of absolute
+higher coefficients. At $h=5$, $i=a$, use $s\le.38$ to replace
+$c_2$ by $920$. Maximize $hc_0+c_1 S+c_2V$ via \eqref{size}.
+Both branches are convex and the first increases, so check the
+switch $S=(\sqrt{9+h(8-h)}-3)/h$ and the endpoint
+$\sqrt{8h(h+1)}-3h$. At $h=6$ and $k\ge1$ we can use $S<1/9$
+and $V\le S^2$ to obtain $2212$ for the $a$ weight too.
+
+At $h=6$ without the last restriction write $r=3.05505$ and
+$u_0=\sum_j(t_j-r)$. Thus $6(3-r)\le u_0\le.000003$.
+For $f(t)=F_a(-t)$ and $|d|\le.21$ the expansion gives
+$f(r+d)\le f(r)+f'(r)d+915d^2$. All six terms lie in range
+by $s_j<.264$. The quadratic estimate of \Sec{caps} gives
+\[
+ \sum f(t_j)\le6 f(r)+f'(r)u_0+
+          915\left(8-\frac{6r^2}7+\frac{u_0^2-2ru_0}7\right).
+\]
+At both endpoints this is less than $D_a-.05$.
+
+\paragraph{Row price.}
+We claim $\sum_{v\ne u}c(u\cdot v)<148$. First $n\le5600$
+by the spherical polynomial
+\[
+ (t+3)(t+2)(t+1)t(t-2)(t-12/13)^2,\quad t=4x .
+\]
+It is nonpositive on \eqref{abc}, with positive coefficients in
+$P_j^{16}(x)$ and diagonal to constant ratio $5600$. Project
+the vectors with $-u\cdot v\in[w,2]$ off $u$ and normalize.
+For $1\le w\le2$ their products are at most
+$(8-w^2)/(16-w^2)$. Indeed $(8-st)/\sqrt{(16-s^2)(16-t^2)}$
+decreases in each argument on $[w,2]^2$. At $w=1,9/5$ the
+respective count bounds $3400,1000$ follow in dimension fifteen
+from
+\begin{align*}
+ &(x-7/15)(x+5/8)^2(x+2/9)^2(x-3/25)^2,\\
+ &(x-119/319)(x+1)(x+3/7)^2(x+1/30)^2.
+\end{align*}
+The signs are immediate, with the positive expansions and ratios
+checked by \code{exchange.py}.
+
+\newpage
+\section{Passage to density}\label{finish}
+
+The same script bounds $1000c$ by $3400$ on $[-4,-3]$,
+by $43$ on $[-2,-1.8]$, by $25$ on $[-1.8,-1]$, and by
+$8$ elsewhere. Hence the row sum is at most
+\[
+  (3400\cdot8+8\cdot5600+17\cdot3400+18\cdot1000)/1000 <148 .
+\]
+Call a row ordinary if $h=0,2,3,4,5$ or if $h=6$ and $k>0$.
+Using \eqref{error} and the table gives
+\begin{equation}\label{account}
+\Ex(u)\le
+\begin{cases}
+ -110 & \text{ordinary},\\
+ 0 & h=1,\\
+ -.03& h=6,\ k=0,\\
+ 272(h-6)& h=7,8 .
+\end{cases}
+\end{equation}
+Indeed when the sum for $a$ is at most $2212$, the saving
+$1471(1-2212/D_a)$ exceeds $110$. At sizes seven and eight
+the excess from the $a$ weight is below $124$ and $248$
+respectively. The conditional price adds less than $148(h-6)$.
+The $0$ weight has no excess.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $V=\vol(B)$, $N=|P\cap B|$, $n_p=|\Star_p|$.
+By \cite[eq.~(6.1)]{rev} we have
+\begin{align}
+ C(16N^2/V-N)
+ &\le\sum_{p\in P\cap B}(n_p-4320)
+  +\sum_{\substack{q\in P\cap B,\ r\in P\\|q-r|>2}}
+                 G(q-r)+O(R^{15}). \label{defect}
+\end{align}
+This applies positive definiteness to the atoms in the ball
+minus $N/V$ times volume on the ball. Completing the second
+argument to all space gives the boundary error by separation
+and rapid decay. Use
+\[
+           4320(n_p-4320)=n_p(n_p-4320)-(n_p-4320)^2 .
+\]
+Apply \eqref{local} to each star. In the sum of the ordered
+charges \eqref{charge} we can cut off at $q=p+u\in B$ in place
+of $p\in B$, with error $O(R^{15})$ since all interactions
+are bounded and local. For each fixed $q,r=p+v$ at squared
+distance $s\in(6,8)$, \Lem{common} bounds all those charges
+together by $H(4-s/2)<-4320G(q-r)$.
+Other noncontact terms in \eqref{defect} are nonpositive.
+
+\newpage
+It follows in particular that
+\begin{align}
+ 4320 C(16N^2/V-N)
+ +\sum_{p\in P\cap B}(n_p-4320)^2
+ \le \sum_{p\in P\cap B}\sum_{u\in\Star_p}\Ex(u)+O(R^{15}).
+ \label{final}
+\end{align}
+This estimate needs only \eqref{bands}. The sum on the right
+is nonpositive if all caps have at most six members. More
+generally it is at most $o(V)$ under \eqref{counts}, by
+\eqref{account} and $2\cdot272<5\cdot110$.
+Divide by $V$ and take a limsup over balls tending to infinite
+radius, with their centers arbitrary. This proves the claimed
+upper bound on number density. Multiplication by the volume
+of the unit ball gives the packing bound, with only boundary
+errors.
+
+In the periodic case average per period. Equality requires
+$n_p=4320$ everywhere, and any squared separation in $(6,8)$
+would have given strict loss by \Lem{common} and \eqref{tangent}.
+In other open bands the unused term of $G$ is strictly negative.
+Thus only even squared distances occur. For sharpness the
+Barnes--Wall lattice with minimum distance two has covolume
+sixteen and even squared norms. The cap at every contact contains
+only its opposite. A second member would give two contact
+vectors with product $-3$, hence a lattice vector of squared
+norm two by addition.
+\end{proof}
+
+A radius version of the first test is to exclude the closed
+interval $[14,8+16/\sqrt7]$ on squared separations within a
+contact sphere. Indeed by \eqref{size} among any seven cap
+members at least one must have $t_j\le8/\sqrt7$.
+
+\paragraph{Reproduction.}
+Use Python with assertions enabled in the companion directory.
+Run \code{python3 -SB bounds.py}, \code{python3 -SB boxes.py sixcap.json}
+and \code{python3 -SB exchange.py}. The independent matrix and
+sign check \code{python3 -B second.py} requires python-flint.
+The accompanying script also replays the finite checks from
+the analytic inputs. The mathematical arguments still need
+independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{rev} \emph{Reversing the forbidden distance bands in dimension sixteen}, companion draft, Sections 2--4 and 6.
+\bibitem{shared} \emph{Shared contacts and the cost of a distance band}, companion draft, Sections 3--4.
+\bibitem{split} \emph{Contact spheres and chains of long chords}, companion draft, Section 4.
+\bibitem{six} \emph{Large opposite caps in dimension sixteen}, companion draft.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A rank-ten test for contact spheres](repeated/cap/align/README.md)** · [Seven-page proof](repeated/cap/align/tenlabels.pdf). When the squared chords are even or seven and adjacency at seven has binary rank at most ten, at most **4310** points are possible without opposites. Up to 76 points with opposites still give at most **4319**. This advances one case of the [long-cap problem](repeated/cap/README.md). The five-dimensional section count in the proof is sharp.
+
 **[A seven-clique criterion in the complementary distance bands](repeated/cap/joint/README.md)** · [Eleven-page proof](repeated/cap/joint/diagonals.pdf) · [Rational data](repeated/cap/joint/sixcap.json). If each opposite cap has at most six members, the sharp density bound holds under these bands. Five smaller caps can offset one cap of size eight or two of size seven. An inequality on triples of contact vectors counts the other diagonal of a quadrilateral of touching centers. Two exact checkers independently verify the continuous signs.
 
 **[A six-clique test under complementary bands](repeated/cap/degree/README.md)** · [Seven-page draft](repeated/cap/degree/six.pdf). A marked angular kernel allows one more mutually touching cap member, or arbitrarily many saturated caps under a local arithmetic test. A four-point table for 4330 passes the degree-sixteen and marked tests on a seven-product set on which we prove at most 4320 directions.

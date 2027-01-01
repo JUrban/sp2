@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 03:50 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 04:21 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** [The finite-range two-sheet theorem](integer/sections/local/README.md) removes one global restriction. The sharp argument still needs periods. Try to exploit the close triple rule for horizontal occupancies, or find deformations testing the cost of projection without the integer condition. Do not lose sight of the unrestricted question.
+**First decision.** Use the weighted theorem at occupied projected positions in the index-three and index-four quotients. Then test the weighted average for larger grids with an eye to removing the horizontal periods. Identify a genuine obstruction before adding more outside hypotheses.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

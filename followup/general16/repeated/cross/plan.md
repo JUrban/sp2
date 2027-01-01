@@ -51,3 +51,18 @@ $$
               F_iF_j\le\tfrac1{16}\min(1,C^2/d^2).
 $$
 This bounds the total mass outside the largest class by less than $C/(4F_{\max})$ by integral comparison. It is also bounded by $C$ by including $F_{\max}$ in the pointwise minimum before summing. Therefore at total mass near sixteen and even with $C=12$ one large rational class is forced. Need check if the single irrational test on that class can be ruled out.
+## Getting one group over 15.9
+
+For a compact fiber of positive occupied fraction s, d distinct characters (one trivial) whose projections of this set lie in **shorter** than semicircles give $ds\le 11$. On each arc use
+$$
+      1\le(9/5)\cos x-(9/10)\cos 2x+(1/10)\cos 4x
+$$
+after centering. Indeed the surplus equals $\cos x(9-13\cos x+4\cos^3 x)/5$, nonnegative by monotonicity. On the d characters take Euclidean norms and use Bessel on the normalized indicators with repetition factors 1,2,4. The resulting constant is $(2+(9/10)\sqrt2)^2<11$.
+
+If $d=2,3$ also $s\le2/3$ by any nonzero character. If $d\ge4$ then $s\le1/2$. For the last, an even or infinite order character suffices at once. Otherwise use two nontrivial characters not equal up to sign. If they generate different subgroups, one has nontrivial image on the kernel of the other, so $s\le(2/3)^2$ by conditioning. If the subgroups coincide, a mass above half on an odd cyclic group of order q requires both conditions to use exactly the same $(q+1)/2$ consecutive residues, up to multiplication by a unit. Such a unit must be $\pm1$ since the overlap with a translate by one falls by just one point.
+
+Thus if $M=\max F_i>0$,
+$$
+  \sum F_j\le M+\min(11,\ 1.52/M).
+$$
+Indeed at rank distance d from this group use $\min(M,121/(16Md^2))$ and integral comparison, giving 11. Or use the additional caps just obtained. The sum of both tails of squared caps is at most $2(1+8/9+19/4+121/22)<16(1.52)$. At total $\ge15.996$, first $M\ge4.996$, then $M>15.9$. In particular under the complementary sign and with all rational squared distances integral, the unrestricted sharp bound follows using [the large integral subset](../anchor/large.pdf) and the [endpoint theorem](../endpoint.pdf). Irrational squared distances may otherwise be arbitrary within the bands.

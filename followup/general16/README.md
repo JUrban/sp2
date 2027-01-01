@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Sharp density on every binary plane of four phases](localize/phases/phaseplanes.pdf)** · [Tests](localize/phases/README.md). Arbitrary occupation, any three phases, quantitative costs of odd pairs, and the finite union inequality with a contact bonus for sets in two phases. This leaves the full reciprocal grid open.
+
 **[Finite unions, contact deficits and whole cells](localize/turn/turn.pdf)** · [Answer on the three-dimensional method](localize/READER4.md). Equivalent finite tests for the grid density conjecture, at most 121 alternative contact positions per unit of contact deficit, and an exact continuous union score up to radius two. The sign problem is still open.
 
 **[Local signed estimate for arbitrary packings](localize/signed/signed.pdf)** · [Hypotheses and review guide](localize/signed/README.md). Arbitrary unsaturated packings admit a fixed finite volume transfer with a remaining signed cost. It includes a positive tolerance, with optional averaging before excess is charged. The sharp conclusion still needs a bound on that cost.

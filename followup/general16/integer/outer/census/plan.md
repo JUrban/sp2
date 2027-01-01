@@ -1,0 +1,7 @@
+# Joint counts from orbit restrictions
+
+Given a subset of the two scaled E8 factors with separation two, consider the matrix with constant first coordinate and the indicator values on the three shortest shells of a vacant site. Take the average outer product by periodic translation, then by the Weyl groups and factor exchange. One can work with an arbitrary periodic subset and pass to general packings afterwards.
+
+Split the positive semidefinite matrices according to how many sites each vacancy sees in its first shell. That number is zero, one or two. In the last case the pair consists of antipodes. This forces the second shell empty and the third shell perpendicular to the pair. In the middle case the second shell has size at most eight. In unscaled coordinates, each of its vectors has product at most minus one with a single first-shell vector of squared norm two. The sum of $m$ such second-shell vectors has squared length at most $4m$, giving $m^2\le8m$.
+
+On summing the matrices, the entry for two neighboring sites depends only on the Weyl orbit of their **difference**, since an occupied site cannot have an occupied neighbor on these three shells. The average first moment of every matrix coordinate is known as well. This permits testing the joint local counts before trying to prove a stronger estimate pointwise. If useful, split further by second-shell counts and opposite pairs.

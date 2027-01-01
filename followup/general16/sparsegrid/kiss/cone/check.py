@@ -36,9 +36,11 @@ def main():
     print("discrete degree five", G[0], G[1])
     print("discrete degree four", F[0], F[1])
     assert G[0] < 296
+    B = [296, 261, Q(2251, 10), 186, 142, 100, 62, 29]
     for k in range(8):
         D = Q(300 * (8 - k), 8)
-        m = margins(*(G if k <= 2 else F), k, Q(2, 5), D + Q(k == 2, 5))
+        assert B[k] <= D + Q(k == 2, 5)
+        m = margins(*(G if k <= 2 else F), k, Q(2, 5), B[k])
         print("k", k, "positive rational margin", m)
     assert Q(30, 300) - Q(4, 5 * 300) * Q(9, 2) == Q(11, 125)
     assert Q(4, 5 * 300) * Q(219, 800) == Q(73, 100000)

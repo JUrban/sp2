@@ -93,6 +93,9 @@ def main():
     attach(A, mark)
     if not getenv("NOCAP"):
         caps(A)
+    if getenv("WALSH"):
+        from binary import walsh
+        walsh(A, int(getenv("WALSH")))
     full(A, D)
     solve(A)
 

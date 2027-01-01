@@ -1,0 +1,381 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={No sharp pointwise test through the contact shell},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}A POINTWISE OBSTRUCTION}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\ind}{\mathbf{1}}
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+No sharp pointwise test through the contact shell\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+Sixteen extra contacts and a fractional coloring on the reciprocal grid\par}
+\bigskip
+
+Write $B$ for the Barnes--Wall lattice in dimension sixteen with
+minimum length two, $G=B^*$ and $K=\{x\in G:|x|\le2\}$.
+Call a subset separated when its distinct points have distance at
+least two. The grid has covolume $1/16$, and $B$ is a separated
+subset of index 256. A tempting approach to the packing problem
+on $G$ is to assign mass 256 in $K$ so that every separated subset
+receives at most one. Summing this bound over translates would
+give the sharp upper center density $1/16$.
+
+\begin{theorem}\label{bar}
+For any real weights $f$ on $K$ of sum 256, some separated
+subset $X$ of $K$ satisfies
+\[
+                    \sum_{x\in X} f(x)\ \ge\ \frac{12032}{12017}.
+\]
+The weights may have arbitrary signs and depend on direction.
+Equivalently for the nonnegative test, the conflict graph of $K$
+has fractional chromatic number at most $12017/47<256$.
+\end{theorem}
+
+The proof is elementary. For a first view, consider the radial
+family proposed in the eighth reader note. Write $m_j$ for the
+number selected at squared norm $j$. The numerator of the test
+after scaling by 4320 is
+\[
+ W_s=4320(1-s)m_0+(135-120s)m_2+\frac{135}{16}m_3+s m_4 .
+\]
+Two actual configurations at vacant probes give
+\[
+\begin{array}{c|rrr|r}
+ &m_2&m_3&m_4&W_s-4320\\\hline
+ \text{complementary masks}&16&256&1936&16s\\
+ \text{one row and sixteen columns}&17&256&1680&135-360s
+\end{array}
+\]
+The first defeats every positive $s$ and the second every $s<3/8$.
+The new step is to add sixteen axial contacts to an equality
+configuration on two complementary masks. Theorem~\ref{bar}
+gives a uniform bound without assuming calibration or radiality.
+
+This is an obstruction to a method. The separated sets are
+finite. The argument does not increase the known packing density.
+\newpage
+\section{The four nonzero orbits}
+
+Use coordinates indexed by $\F_2^4$ and number them in decimal.
+An index sum is binary exclusive or. Let $D_{16}$ be the integers
+of even coordinate sum, $H\subset D_{16}$ those for which the
+odd positions have index sum zero, and $h=\ones/2$. We use
+\[
+ B=H\cup(H+h),\qquad
+ G=D_{16}+\tfrac12\{\text{binary affine masks}\}.
+\]
+Indeed $H$ has index 32 in $\Z^{16}$, and $B$ has covolume 16.
+The two displayed lattices pair integrally, since the dot product
+of a word in $H$ and a binary affine mask is even. Counting the
+32 masks gives covolume $1/16$ for $G$ and proves duality.
+
+The fractional mask of $x\in G$ is $2x\bmod2$. The slope of this
+mask and the index sum of the odd positions of $\lfloor x\rfloor$
+specify its phase, meaning its coset modulo $B$. Indeed the carry
+on adding masks has index sum zero, as an intersection of affine
+supports has dimension at least two when nonempty. The common
+kernel is $B$. The minimum squared norm in $B$ is four.
+
+Write $U,Y$ for the shells of squared norm two and three, $P$
+for the contacts of $B$ at the origin and $D$ for the other
+points of squared norm four in $G$. Then
+\[
+         (|U|,|Y|,|P|,|D|)=(4320,61440,4320,518400).
+\]
+Here are the counts, which also give all of $K$ except zero.
+\begin{itemize}
+\item Roots in $U$ are the 480 signed pairs of coordinate vectors
+or half words on one of 30 hyperplanes, with even negative parity.
+\item An element of $Y$ has a half word of odd negative parity
+on such a hyperplane and one signed unit outside. This gives
+$30\cdot128\cdot16$.
+\item At squared norm four we have 32 signed doubled axes,
+$16\binom{16}{4}$ signed four-sets and $2^{15}$ full half words.
+On each proper hyperplane we also have $128\cdot112$ half words
+with two signed units outside, and $128\cdot8$ words with a
+single half entry tripled. In the first case the original half
+word has even negative parity and in the second odd.
+\item In $P$ we keep the 32 axes, $16\cdot140$ signed affine
+planes and $2048$ half words with even negative parity and
+zero negative index sum. Three distinct indices determine the
+fourth in a plane, giving $140=\binom{16}{3}/4$.
+\end{itemize}
+
+\newpage
+\begin{lemma}
+The grid symmetries fixing zero act transitively on each of
+$U,Y,P,D$.
+\end{lemma}
+\begin{proof}
+Use affine index permutations and sign changes on any even set
+of index sum zero. Such a set meets every affine mask evenly,
+so the sign change preserves $G$. On a hyperplane any even set
+of signs can be changed by adding, if needed, a pair on the
+other half to correct the index sum. One can also change the
+sign of a specified unit outside by flipping an entire affine
+plane there. This proves transitivity on $Y$ and separately on
+each coordinate type of $U,P$. For signed planes one may change
+a single sign on the support by flipping another plane meeting it
+only there.
+
+Write the indices as $(i,j)\in\F_2^2\times\F_2^2$ and apply the
+orthogonal Walsh matrix $((-1)^{j\cdot k}/2)_{j,k}$ inside
+each block of fixed $i$. This preserves $G$. It sends a signed
+pair in one block to another such pair and a pair in distinct
+blocks to an even half word on two blocks. These pairs generate
+$D_{16}$. A half affine mask constant in each block maps to unit
+entries on evenly many blocks. Otherwise it maps to two half
+entries per block, at the same two positions throughout, with even
+total coordinate sum by affinity on the block indices.
+The transformation is its own inverse. This connects the two
+root types. It sends a doubled axis to a signed plane, and a
+plane transversal to the blocks to a full half word. Grid
+symmetries preserve $B$ by duality.
+
+Every sum $p+u$ with $p\in P$, $u\in U$, $p\cdot u=-1$
+lies in $D$. At $p=2e_0$ there are $15\cdot64=960$ choices
+of $u$, a half word with negative sign at zero. They are
+equivalent under the stabilizer by the same sign argument.
+For a fixed $d=p+u$, the vectors $p-3d/4$ have squared length
+$7/4$ and pairwise products at most $-1/4$. Squaring their sum
+gives at most eight choices. Thus these sums give an orbit of
+size at least $4320\cdot960/8=518400$, exhausting $D$.
+\end{proof}
+
+\paragraph{Strategy.}
+Take a uniformly random grid symmetry of each configuration
+we construct. Then each site of an orbit receives exactly the
+same inclusion probability. To obtain an exact fractional cover
+it suffices to add the orbit counts with suitable nonnegative
+multipliers, checking equality in just five coordinates. The
+symmetry group is finite since it permutes the finite spanning
+set $U$ faithfully. No transitivity on configurations is required.
+
+\newpage
+\section{Complementary masks}
+
+Let $I$ be the eight even coordinate indices and $J$ the eight odd
+ones. Consider the following two parts, each within a single phase.
+\begin{itemize}
+\item On fractional mask $I$ take the roots and contacts with
+integer-part index sum zero.
+\item On fractional mask $J$ take the norm-three sites with
+integer-part index sum one.
+\end{itemize}
+Each part is separated by the minimum of $B$. Between parts
+every coordinate difference is half-integral and nonintegral,
+giving squared length at least $16/4=4$.
+
+The root count in the first part is 16. Of the 128 even sign
+patterns on $I$, each even index sum occurs 16 times. Indeed
+even subsets map linearly onto the three-bit direction space,
+since a pair can realize any nonzero even index sum.
+For the contacts with two exterior units we need a nonzero
+index sum to match that of the pair on $J$. This gives
+$7\cdot16\cdot4\cdot4=1792$ choices, including the unit signs.
+For a tripled half entry start with any of 128 odd negative
+patterns and triple the entry at the negative index sum. This
+changes the syndrome by exactly that index. We have
+$1792+128=1920$ contacts in $D$.
+
+On $J$ the negative set of an odd half word has odd index sum.
+Adding one to it in $\F_2^4$ specifies the unique exterior
+unit position in $I$. Either sign works, giving 256 sites in $Y$.
+
+\paragraph{The extra axes.}
+Now add \emph{all} sixteen points $\pm2e_j$, $j\in J$.
+The first part has coordinate zero on $J$ for a root, and of
+absolute value at most one there for a contact. The second part
+has absolute value $1/2$ on $J$. Thus each added axis has
+squared distance at least four from every point already present.
+The axes are mutually separated. This gives
+\[
+             (m_0,|X\cap U|,|X\cap Y|,|X\cap P|,|X\cap D|)
+                      =(0,16,256,16,1920).
+\]
+Leaving the axes out gives $W_s=4320$ identically.
+
+\newpage
+\section{One row and sixteen columns}
+
+Here is the second configuration, taken from the companion paper
+on calibrated windows. Write $a$ for the root phase of the first
+part on page 4 and $b$ for the phase of $e_0+e_1$. Its index sum
+is one and its mask slope is zero. Let $R,S$ consist of the roots
+of phases $a,b$ respectively. In $R$ we have two banks of sixteen
+half words, on $I$ and $J$, each with even negative parity and
+zero negative index sum. In $S$ take the 32 signed pairs at
+positions $2i,2i+1$. Within either set the roots form an orthogonal
+frame with both signs, as the sums and differences of nonopposite
+distinct roots have squared lengths at least four. Across the two
+sets every inner product is $\pm1/2$.
+
+Put $x+t$ in cell $(x,t)\in R\times S$ if $x\cdot t=-1/2$.
+There are sixteen entries in each row and column. The entries lie
+in $Y$ in a single phase $a+b$, and are distinct since each pairs
+to $3/2$ with its own indices and at most $1/2$ with every other
+root of either frame.
+
+Choose one row $r$ and its sixteen incident columns as roots.
+They are separated. Take all entries outside these columns.
+This also avoids row $r$, leaving 256 sites at squared norm three.
+For each chosen column $s$ add the contacts
+\[
+           d=s+x+x',
+\]
+where $x,x'$ are different row indices incident to $s$, both
+different from $r$. They are orthogonal, so $|d|^2=4$ and
+$d$ has phase $b$. It pairs to $-1/2$ with $r$, to one with
+$s$ and to at most one with each other column root. Its
+product with either $x$ or $x'$ is $3/2$ and with other row
+roots at most $1/2$. For a different column $t$, an entry
+$x+t$ has $d\cdot t\le0$ by $x\cdot t=-1/2$. The same
+holds with $x'$ in place of $x$. Hence only $x+s,x'+s$
+among all array entries have product above $3/2$ with $d$.
+These two entries determine the construction uniquely.
+
+Thus all $16\binom{15}{2}=1680$ contacts are distinct. They
+are mutually separated by their common phase, and compatible with
+the selected roots and entries. The counts are
+$(0,17,256,0,1680)$.
+
+\newpage
+\section{An exact fractional cover}
+
+Use the following two configurations containing the origin.
+First take the origin and $P$. For the second, randomly permute
+all coordinates of that configuration and change signs on a
+uniformly random even subset. The images lie in $G$ since
+fractional masks were constant and the coordinate sum remains
+even. Of the 4320 contacts, the axes stay in $P$. A permuted
+affine plane is still a plane with probability
+$140/\binom{16}{4}=1/13$. A full half word is uniform over
+the even sign patterns, so it remains in $P$ with probability
+$2048/32768=1/16$. The expected number in $P$ is
+\[
+          32+2240/13+2048/16=4320/13 .
+\]
+
+A further configuration is obtained by taking the elements of
+phase $a$ of squared norms two and four. It has 32 roots and
+3840 contacts by applying the counts on page 4 on both halves.
+Now use the following five rows, with grid averaging as on page 3.
+\[
+\begin{array}{l|rrrrr|r}
+    &0&U&Y&P&D&\text{multiplier}\\\hline
+ \text{original}&1&0&0&4320&0&11/141\\
+ \text{permuted}&1&0&0&4320/13&51840/13&130/141\\
+ \text{root phase}&0&32&0&0&3840&690/47\\
+ \text{complementary}&0&16&256&16&1920&10800/47\\
+ \text{array}&0&17&256&0&1680&480/47\\\hline
+ \text{weighted sum}&1&4320&61440&4320&518400&12017/47
+\end{array}
+\]
+
+The weighted sum row is exactly the list of orbit sizes.
+Every point therefore gets coverage one, including when using the
+cover to test signed weights. The weighted sum of expected scores
+is 256. At least one separated set scores at least
+$256\cdot47/12017$, proving Theorem~\ref{bar}.
+
+\paragraph{Checks and scope.}
+The Python script \code{check.py} independently constructs the
+two configurations in doubled coordinates. It checks every
+one of their $4\,342\,656$ pair distances and the fractional
+cover by integer and rational arithmetic. The proof does not
+require computation. It concerns a fixed pointwise inequality
+obtained by translating one weight function. It leaves open
+larger supports, averaged bounds and the packing problem on $G$.
+\end{document}

@@ -1,5 +1,7 @@
 # One operator bound on all non-even pairs
 
+**[Arbitrary denominators and irrational offsets](mixed.md)** · [Proof](four.pdf)
+
 [Nine-page draft](allpairs.pdf) · [LaTeX](allpairs.tex) · [Development](plan.md) · [Arithmetic and small tests](verify.py) · [Output](verify.log)
 
 Let the sites in dimension sixteen have squared distances $d$ with $2^j d$ integral for a single integer $j\ge0$. Require either $\sin(\pi d/2)\le0$ on all pairs or the reverse inequality on all pairs. Form the graph connecting two sites exactly when $d$ is **not even**. The graph includes every binary scale. It can have edges arbitrarily close to endpoints of the allowed intervals.

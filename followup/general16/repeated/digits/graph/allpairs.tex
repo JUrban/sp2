@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={An all-level bound for non-even squared distances},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THE NON-EVEN GRAPH}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\Gr}{\mathscr G}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}An all-level bound for non-even squared distances\par}
+\medskip
+{\sffamily\color{leaf}A quadratic sign condition on dyadic sets in dimension sixteen\par}
+\bigskip
+
+Consider a set of sites for which squared distances avoid alternate intervals of length two. Some pairs then land at endpoints. We bound the operator norm of the graph of all remaining pairs, uniformly in the binary denominator of the distances. The method is a count on finite cyclic groups followed by Fourier orthogonality. A branch where the count could double forces the competing branch into a single residue per label. This also handles the positive density of endpoints.
+
+\section{Statement}
+
+Use site mass $256$ times number density. For unit balls in sixteen dimensions Barnes--Wall has mass $16$. Use upper uniform density for the total, so that
+\[
+  \mass(P)=256\limsup_{R\to\infty}\sup_z
+            \frac{\#(P\cap B_R(z))}{\vol B_R(z)} .
+\]
+Our result concerns the graph on the sites that joins $x,y$ exactly when $|x-y|^2\notin 2\Z$. On a finite subset $A$ write $\lambda(A)$ for the largest eigenvalue of its adjacency matrix, with value zero for an empty set.
+
+\begin{theorem}\label{main}
+Let $P\subset\R^{16}$ have squared distances in $2^{-j}\Z$ for some integer $j\ge0$. Suppose throughout that
+\[
+                 \sin(\pi |x-y|^2/2)\le0
+                    \qquad (x,y\in P)
+\]
+or that the reverse inequality holds throughout. Then
+\begin{equation}\label{norm}
+  \limsup_{R\to\infty}\sup_z
+       \frac{256\,\lambda(P\cap B_R(z))}{\vol B_R(z)}
+                         \le 2\sqrt{2}.
+\end{equation}
+The right side improves to $2$ if $P$ lies on a translate of $2^{-t/2}U$ for an even unimodular lattice $U$ and an integer $t\ge0$.
+\end{theorem}
+
+There is no minimum separation assumption besides that implied by discreteness of squared distances. No periodicity or limit on the denominator is required. The result is a structural estimate. The sign hypothesis is essential to the argument, and we do not deduce the sharp density bound here.
+\newpage
+\section{A scalar counting lemma}
+
+Use one fixed closed semicircle $I=[0,1/2]$ or $[-1/2,0]$ modulo one. Let $m$ be a power of two including one. Consider triples
+\[
+          (b,a,p),\qquad 0\le b<m,\quad a\in\mathcal D,
+                     \quad p\in\Z/m ,
+\]
+where $b$ is integral and $\mathcal D$ is any finite set of colors. Suppose that at most $c$ colors occur at each individual $b$. We allow an arbitrary real phase $f(b,a;b',a')$ depending on the first two coordinates on each side.
+
+\begin{lemma}\label{scalar}
+If every pair of triples in a set satisfies
+\[
+        f(b,a;b',a')+\frac{(b-b')(p-p')}{m}\ \in I\bmod 1 ,
+\]
+then the set has size at most $2cm$.
+\end{lemma}
+\begin{proof}
+For $m=1$ the count is at most $c$. For $m\ge2$ split by parity of $b$. In each part project to
+\[
+                     (\lfloor b/2\rfloor,a,p\bmod m/2).
+\]
+The rule holds at modulus $m/2$ with the corresponding restricted function $f$. By induction each projected set has size at most $cm$. A projection can have at most two preimages. If one part is empty or neither projection has repetitions the conclusion follows.
+
+A repeated projection in one part has both $p,p+m/2$ at some $(b,a)$. Against every triple on the other side the two phases differ by $1/2$. Both must be endpoints. For each $(b',a')$ on the other side this fixes $p'\bmod m/2$, because $b-b'$ is odd. The other projection therefore has size at most $cm/2$. If both parts have repetitions, each has size at most $cm$ before projection.
+
+Otherwise the part without repetitions has size at most $cm/2$. Take any of its triples. Testing against it fixes the only possible repeated residue $p\bmod m/2$ for every $(b,a)$ of the first part, by the same endpoint argument. At most $cm/2$ repetitions are possible. Together with the projected bound $cm$ this gives a total of at most $2cm$.
+\end{proof}
+
+The lemma allows the coloring and the phase to change arbitrarily from one binary branch to another. The constant two is necessary in this formulation. With $f=0$, a single color and $p$ restricted to $0,m/2$ at every $b$, all phases are endpoints.
+\newpage
+\section{A finite operator inequality}
+
+Let $A$ be a finite abelian group of order a power of two, written additively. Write $\widehat A$ for its characters with values in $\R/\Z$. Take any subset $S$ of the triples
+\[
+           (\chi,a,u)\in\widehat A\times\mathcal D\times A
+\]
+with at most $c$ colors $a$ per label $\chi$. Assign to two triples the phase
+\begin{equation}\label{table}
+   F(\chi,a;\chi',a')+(\chi-\chi')(u-u')\pmod1,
+\end{equation}
+where $F$ is symmetric in the two colored labels. The phase is assumed to belong to $I$ for every pair in $S$. Join pairs whose phase is neither $0$ nor $1/2$ modulo one.
+
+\begin{theorem}\label{finite}
+For any nonnegative weights $w_z$ on $S$ the sum over ordered adjacent pairs satisfies
+\[
+                 \sum_{z\sim z'}w_z w_{z'}
+                           \le 2c|A|\sum_{z\in S} w_z^2 .
+\]
+\end{theorem}
+
+\paragraph{Assignment of pairs.}
+For a pair of different labels assign its line
+\[
+               \ell=\chi+\langle\chi-\chi'\rangle .
+\]
+For each coset of a nonzero cyclic subgroup choose a presentation $\ell=\chi_0+\langle d\rangle$, with $d$ a generator of order $n$. Order the labels on the line as $\chi_b=\chi_0+bd$, $0\le b<n$. A pair is assigned to this line precisely if its indices have opposite parities, since these are the pairs whose differences generate the full subgroup. This use of cyclic subgroups of \emph{all} orders counts every pair of different labels exactly once.
+
+\paragraph{Projection.}
+At label $\chi_b$ project the last coordinate to $p\in\Z/n$ by $d(u)=p/n$. The phase on the line becomes
+\[
+        F(\chi_b,a;\chi_{b'},a')+(b-b')(p-p')/n.
+\]
+Call an occurring projection $(b,a,p)$ active if it has at least one adjacent triple across the parity split of this line. All original triples projecting to it have the same neighbors across the split.
+
+\begin{lemma}\label{active}
+On either parity there are at most $cn$ active projections.
+\end{lemma}
+\begin{proof}
+If $(b,a,p)$ is active, $(b,a,p+n/2)$ cannot even occur. It would toggle the phase by $1/2$ against a witness of activity, contradicting the common sign off the endpoints. Thus reducing $p$ modulo $n/2$ loses no active projections at a fixed colored label. On each parity replace $b$ by $\lfloor b/2\rfloor$. Apply \Lem{scalar} with $m=n/2$ to this projected set, obtaining the claim.
+\end{proof}
+\newpage
+
+\paragraph{Fourier accounting.}
+For each colored label write
+\[
+       W_{\chi,a}(\xi)=\sum_{u:(\chi,a,u)\in S}
+              w_{(\chi,a,u)}\exp(2\pi\mathrm i\,\xi(u)),
+                 \qquad \xi\in\widehat A .
+\]
+Assign to this colored label on $\ell$ the energy
+\[
+        E_{\chi,a}(\ell)=
+                   \sum_{\substack{0\le t<n\\t\ {\rm odd}}}
+                             |W_{\chi,a}(td)|^2 .
+\]
+Let $v_p$ be the sum of weights at projection $p$ for the colored label. Summing over odd multipliers gives
+\[
+ E_{\chi,a}(\ell)=\frac n2
+          \sum_{0\le p<n/2} (v_p-v_{p+n/2})^2
+       \ \ge\ \frac n2\sum_{p\ \mathrm{active}} v_p^2 .
+\]
+Indeed an active projection has no opposite present. Inactive projections may cancel without affecting this lower bound.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Write $T_i$ for the total active weight on parity $i$ on a line, and $E_i$ for the sum of energies there. By \Lem{active} and Cauchy--Schwarz,
+\[
+                     T_i^2\le 2c E_i.
+\]
+The ordered adjacent pairs assigned to the line contribute at most
+$2T_0 T_1\le 2c(E_0+E_1)$. For any fixed label the generators used by its lines partition $\widehat A\setminus\{0\}$, since every nonzero frequency generates just one cyclic subgroup and there is a unique coset of it through the label. Thus summing over all lines uses every nonzero Fourier coefficient at most once.
+
+Pairs of equal labels at $\chi$ contribute at most
+\[
+      \left(\sum_a W_{\chi,a}(0)\right)^2
+                  \le c\sum_a |W_{\chi,a}(0)|^2 .
+\]
+Adding and applying character orthogonality proves the result.
+\end{proof}
+
+Since the graph is symmetric with nonnegative entries, this bounds its operator norm as well. Absolute values of a vector's entries can only increase the upper estimate for the absolute quadratic form. The argument bounds the matrix on the actual set satisfying the signs. It does not assert a convolution bound on the entire ambient group.
+\newpage
+\section{Passage to a lattice}\label{lattices}
+
+Scale positions by $1/\sqrt2$ and translate a site to zero, writing $Y$ for the resulting set. The mass becomes ordinary number density on this scale. Write $Q(y)=|y|^2/2$, so the rule is $Q(y-y')\in I\bmod1$ with $I$ as before. Endpoints correspond exactly to even squared distances on the original scale.
+
+Suppose $2^r Y\subset L$ for an even integral lattice $L$ of rank sixteen and some $r\ge0$. Put $\Delta=\det L$ (squared covolume) and let $D$ be the two-primary part of $L^*/L$. Its half norm $Q\bmod1$ is well defined. Write
+\[
+ c=\max\big\{|C|:C\subset D,\ Q(v-w)\in I\bmod1\ \ (v,w\in C)\big\}.
+\]
+\begin{prop}\label{lattice}
+The left side of \eqref{norm} is at most $2c/\sqrt\Delta$.
+\end{prop}
+\begin{proof}
+Use $A=L/2^rL$. A coset $y+L$ of sites gives the character $\chi(k)=y\cdot k\bmod1$ on $A$. At fixed $\chi$ the differences of cosets belong to $D$, since their representatives differ by vectors in $L^*$ and have denominators dividing $2^r$ in $L$. By the sign condition there are at most $c$ such cosets. Give them distinct colors at this label.
+
+Fix a representative $v_{\chi,a}$ of every such coset. The sites in it have form $v_{\chi,a}+u$ with $u\in L$, which we record modulo $2^rL$. The phase of two sites is \eqref{table} with
+\[
+                   F(\chi,a;\chi',a')=
+                         Q(v_{\chi,a}-v_{\chi',a'}) .
+\]
+This follows by expansion and evenness of $L$. It is constant on pairs of triples.
+
+In a ball of volume $V$ in the scaled coordinates each triple has at most
+$V/(|A|\sqrt\Delta)+o(V)$ sites, uniformly in the center, by the covolume of $2^rL$. Give the sites any nonnegative weights. Summing them for each triple gives weights whose sum of squares is at most this multiplicity bound times the original sum of squares. Apply Theorem~\ref{finite} and divide by $V$. Ball volumes were divided by $256$ in the change of scale, giving the assertion.
+\end{proof}
+
+For the general dyadic hypothesis of Theorem~\ref{main} we can assume full affine span. Otherwise the number of sites in a ball is $o(V)$ by separation. The group generated by $Y$ has inner products in $2^{-j-2}\Z$ by polarization. In particular for $r$ sufficiently large the group generated by $2^rY$ is even integral and a lattice, since it is contained in the dual of the lattice on any basis of sixteen of its vectors. Enlarge to a maximal even integral lattice $L$. Each strict enlargement divides the determinant by a square greater than one.
+\newpage
+\section{The constants in dimension sixteen}
+
+\begin{lemma}\label{disc}
+For a maximal even lattice $L$ of rank sixteen the quantities in Section~\ref{lattices} satisfy $c/\sqrt\Delta\le\sqrt2$.
+\end{lemma}
+\begin{proof}
+Maximality excludes any nonzero class of $L^*/L$ with integral half norm, since adjoining a representative gives an even extension. Let $R$ be the radical of $L/2L$ under the product modulo two. It has even dimension by alternation. On $R$, $Q(x)\bmod4$ is well defined, and never zero except at zero by considering $x/2$. Its reduction modulo two is linear. On the kernel, $Q(x)/2\bmod2$ is a binary quadratic form with polar product $x\cdot y/2\bmod2$. It has no nonzero zero, so the kernel has dimension at most two. Indeed on a three-space the three basis values and three pair sums cannot all have quadratic value one together with the total sum. Thus $\dim R\le2$.
+
+Smith reduction identifies $\dim R$ with the number of even invariant factors. No factor is divisible by eight, as then a lift $x$ nonzero modulo two would pair into $8\Z$ and have $Q(x)=0\bmod4$. If two factors were divisible by four we could represent all of $R$ by vectors pairing into $4\Z$, by taking the corresponding Smith basis vectors. Then $Q(x)/2\bmod2$ would be linear on this two-space, impossible. Hence $D$ has order $1,4$ or $8$.
+
+If $|D|=4$ and $\Delta\ge12$ the trivial bound $c\le4$ suffices. For $\Delta=4$ Poisson summation gives
+\[
+           \sum_{v\in L^*/L}\exp(2\pi\mathrm i Q(v))=2 .
+\]
+Indeed sum $\exp(-\pi(t-\mathrm i)|x|^2)$ on $L^*$ and multiply by $t^8$. Splitting into cosets of $L$ gives half the displayed sum in the limit $t\downarrow0$. Poisson summation gives
+\[
+  2(t/(t-\mathrm i))^8\sum_{x\in L}
+     \exp\left(-\pi\frac{t-\mathrm i t^2}{1+t^2}|x|^2\right),
+\]
+where the factor $\exp(-\pi\mathrm i|x|^2)$ drops out. The limit is one by Gaussian Riemann sums, with Gaussian domination after rescaling by $\sqrt t$. Each nonzero class has order two, so its phase is a fourth root of unity different from one. The real part of the sum is therefore at most one, a contradiction.
+
+If $|D|=8$, it has type $\Z/4\oplus\Z/2$. For a generator $e$ of order four, $Q(2e)=1/2\bmod1$ by maximality and the order of $e$. Thus $e\cdot e$ has order four modulo one. Subtracting multiples of $e$ gives its orthogonal complement of order two generated by $f$. Here $Q(f)$ is an odd quarter, since $Q(f)=0$ or $1/2$ would make $f$ or $f+2e$ isotropic. The phases at $f,f+2e$ are opposite odd quarters. One is forbidden, so translation by that element sends any allowable $C$ disjointly off itself. Hence $c\le4$ as needed. The case $|D|=1$ is immediate.
+\end{proof}
+\newpage
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the general conclusion combine Proposition~\ref{lattice} with \Lem{disc}. For the stated grids and odd $t$ one can take $L=U$ directly. When $t$ is even it suffices to find an even unimodular $L$ containing $\sqrt2 U$. Indeed $2^{t/2+1}Y\subset\sqrt2 U$ after translating.
+
+For this, the binary quadratic form $Q\bmod2$ on $U/2U$ has a totally singular subspace of dimension eight. To verify it, split the Gram matrix modulo eight into orthogonal binary planes using pairs of odd product and eliminating cross entries with the invertible plane matrices. In a plane with diagonal $2a,2b$ the determinant is $-1\bmod8$ or $3\bmod8$ according as $ab$ is even or odd. The latter planes are anisotropic modulo two. Since there are eight planes, each change of basis has odd determinant, and the total determinant is one, the number of anisotropic planes is even. Each pair of them has a totally singular diagonal two-space. Every other plane has a singular line. Divide the inverse image of the resulting eight-space in $U$ by $\sqrt2$ to obtain $L$. In both cases $\Delta=c=1$.
+\end{proof}
+
+\section{Consequences for the distribution of pairs}
+
+Fix any sequence of growing balls on which the site mass tends to $F>0$. Write $\lambda_*=2\sqrt2$, or $2$ in the grid case. On a ball of volume $V$ put $h=256/V$ and
+\[
+           d_x=h\#\{y\text{ in the ball}:|x-y|^2\notin 2\Z\}
+\]
+for each site $x$ in it. The operator bound applied to the vector of ones gives
+\[
+     h\sum_x d_x\le\lambda_* F+o(1),\qquad
+     h\sum_x d_x^2\le\lambda_*^2 F+o(1).
+\]
+In particular at $F\ge16$ the limiting upper fraction of ordered pairs at non-even distance is at most $\sqrt2/8$, or $1/8$ on the grids. The same norm bounds incidences between any two subsets of masses $F_1,F_2$ in these balls by $\lambda_*\sqrt{F_1F_2}+o(1)$ in squared mass units.
+
+Many even pairs need not form a large subset with \emph{all} squared distances even. In the next result we give a weaker extraction that does follow. Unlike a cutoff at the outset, its denominator does not depend on $j$.
+\newpage
+\section{An absolute denominator on a large subset}\label{extraction}
+
+\begin{theorem}\label{part}
+Under Theorem~\ref{main}, suppose $F=\mass(P)\ge16$. There is an actual subset $P'\subseteq P$ with
+\[
+           2^{64}|x-y|^2\in\Z\qquad (x,y\in P')
+\]
+and $\mass(P')>F-0.592$. In the grid case the loss is less than $0.274$.
+\end{theorem}
+The exponent $64$ is absolute. It is far larger than the exponents currently covered by sharp results. We give details to distinguish an estimate on pairs from a conclusion on every pair in a subset.
+
+\begin{lemma}\label{index}
+Let $Z$ be a positive-mass subset under the hypotheses of Theorem~\ref{main}. Let $M=\Z(Z-Z)$ be the lattice generated by its differences. Put $D=[M^*:M^*\cap M]$. Then
+\[
+                         \mass(Z)\le256/\sqrt D+2.
+\]
+If $v\in M^*$ and its order modulo $M$ is at least $2^k$ (in particular if the denominator of $|v|^2$ is at least $2^k$), then
+\[
+                         \mass(Z)\le(256+2\sqrt2)2^{-k/2}.
+\]
+\end{lemma}
+\begin{proof}
+We include the two-frequency estimate. The lattice is rational and full by the argument in Section~\ref{lattices}. For $s=1,1/2$ use
+\[
+        K_s=M\cap s^{-1}M^*,\qquad D_s=[M^*:sK_s].
+\]
+The matrix with entries $\exp(\pi\mathrm i s|x-y|^2)$ on sites of $Z$ in a ball of volume $V$ has norm at most
+$s^8 V/\sqrt{D_s}+o(V)$. Indeed strip off the unit diagonal factors on both sides. The resulting entries are those of a character table on $M/K_s$, after translating a site to zero, with each row and column repeated at most $V/\cov K_s+o(V)$ times. The induced pairing is nonsingular by definition of $K_s$. Thus the norm bound follows from orthogonality and
+$\sqrt{[M:K_s]}/\cov K_s=s^8/\sqrt{D_s}$.
+
+For $\theta=\pi |x-y|^2/2$ we have
+$1\le\cos(2\theta)+2|\sin\theta|$, and $\sin\theta$ has one weak sign. Sum over ordered pairs to obtain
+\[
+                  \mass(Z)\le 256/\sqrt D+2/\sqrt{D_{1/2}} .
+\]
+If $v\in M^*$ then $Dv\in M$ and $2D_{1/2}v\in M$. Thus the order divides both $D$ and $2D_{1/2}$, and the denominator divides the order.
+\end{proof}
+\newpage
+\begin{proof}[Proof of Theorem~\ref{part}]
+Take balls realizing the mass $F$. All sites are in the fixed lattice used after rescaling in Section~\ref{lattices}, up to a common translation and the indicated rescaling. Thus the squared distances modulo four depend only on finitely many residue classes. Take a subsequence giving limits simultaneously on these classes. Use their limits in mass units, writing $\mu$ for the resulting additive set function on unions of classes, so $\mu(P)=F$.
+
+For each site $x$ define $d(x)=\mu\{y:|x-y|^2\notin 2\Z\}$. This is constant on each of our classes. Take
+\[
+          C=\{x:d(x)\le 7.6\},\qquad H=\mu(C).
+\]
+The second moment bound gives
+\[
+ H\ge F(1-\lambda_*^2/7.6^2)>
+     \begin{cases}
+           13.78&\text{in general},\\
+           14.89&\text{on the grids}.
+     \end{cases}
+\]
+For $x,y\in C$, sites at even squared distance to both have mass at least $16-2(7.6)=0.8$. Their differences pair integrally with $v=x-y$ by subtracting the four squared distances. Since $(256+2\sqrt2)2^{-17/2}<0.8$, Lemma~\ref{index} shows that all squared distances in $C$ have denominator dividing $2^{16}$.
+
+For each $x\in P$ write $Z_x=\{z\in C:|x-z|^2\in2\Z\}$. Put
+\[
+                  P'=\{x:\mu(Z_x)\ge1/8\}.
+\]
+Each excluded site has incompatible mass greater than $H-1/8$ in $C$. The two-subset estimate gives
+\[
+     \mu(P\setminus P')\le\lambda_*^2\,H/(H-1/8)^2.
+\]
+This decreases with $H$ and is below $0.592$ or $0.274$ respectively, giving the desired lower mass by the same subsequence.
+Fix $x\in P'$. Each $z\in Z_x$ is at even squared distance to mass at least $H-7.6$ in $C$. Averaging over $C$, there is $c_x\in C$ such that
+\[
+      \mu\{z\in Z_x:|z-c_x|^2\in2\Z\}
+            \ge (1-7.6/H)/8>1/20 .
+\]
+Thus $v_x=x-c_x$ belongs to the dual of the lattice generated by the differences of this common set. By Lemma~\ref{index} its order $m_x$ modulo that lattice is less than $2^{25}$, since $(256+2\sqrt2)2^{-25/2}<1/20$. In particular $m_x v_x\in\Z(C-C)$.
+
+By polarization every vector in $\Z(C-C)$ has squared length in $2^{-16}\Z$. For $x,y\in P'$ let $b=\operatorname{lcm}(m_x,m_y)$. Then $b(x-y)\in\Z(C-C)$ and $2^{16}b^2 |x-y|^2$ is integral. By the original dyadic hypothesis we can remove all odd factors. Since $v_2(b)\le24$, the claimed denominator follows.
+\end{proof}
+\end{document}

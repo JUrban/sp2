@@ -148,4 +148,26 @@ for l in (1, 2, 3):
         for j in range(l):
             total *= 16 + 2 * j
         assert total == expected
+from fractions import Fraction as F
+
+# Absolute error bounds in the rounded-star proof.
+eps, d = F(1, 10**7), F(52, 10000)
+assert 4320 * 12 * eps < d
+assert 8 * d < 1 and (4 + 32 * d) * 32 * d < 1 and 66 * d < F(1, 2)
+assert (F(1, 2)) ** 2 < 1 - 128 * d and 1 + 128 * d < F(13, 10) ** 2
+assert 2 * eps < F(1, 2) and (F(13, 10) + 2 * eps) ** 2 < 2
+
+# Independent joint rank check. Enumerate the dual code first and
+# count all words vanishing on each given coordinate set by a subset sum.
+count = [0] * 65536
+for a in A:
+    for b in B:
+        count[a ^ b] = 1
+assert sum(count) == 512
+for i in X:
+    for word in range(65536):
+        if word >> i & 1:
+            count[word] += count[word ^ (1 << i)]
+for n in range(17):
+    assert max(count[x ^ 65535] for x in range(65536) if x.bit_count() == n) == 1 << (9 - q[n])
 print("PASS")

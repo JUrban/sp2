@@ -26,7 +26,7 @@ def lists(allowed, rank):
 
 def a1():
     # A lower bound for pi in the volumes of unit balls.
-    v = [1, 2]
+    v = [Q(1), Q(2)]
     for n in range(2, 8):
         v.append(v[-2] * 2 * Q(314, 100) / n)
     for r in range(1, 8):

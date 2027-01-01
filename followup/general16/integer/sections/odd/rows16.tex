@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Packing by rows without periods},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}COUNTS ON BOTH PROJECTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\E}{E_8}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\SG}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}Packing by rows without periods\par}
+\medskip
+{\sffamily\color{leaf}Two local tests for the sharp bound in dimension sixteen\par}
+\bigskip
+
+Consider centers $P\subset\R^8\oplus\R^8$ of separation at least two. Write $Y$ for the second projection and assume its squared distances are integers. Its positions will be called rows. At a row $y$ use the following two lists of horizontal positions,
+\[
+ A_y=\{x:(x,y)\in P\},\qquad
+ B_y=\big[\,x:(x,y+u)\in P,\ |u|=1\,\big].
+\]
+Retain all occurrences in $B_y$. Only eight-dimensional neighborhoods of radius one in the second projection enter the two tests. Use $E=\E/\sqrt2$ and let $q$ on $V=E/2E$ be squared length modulo two. A copy of a grid may be rotated and translated. Residues refer to coordinates in that copy.
+
+\begin{theorem}\label{main}
+It suffices that at each row $y$ at least one of the following conditions holds.
+\begin{enumerate}
+\item $A_y\cup B_y$ lies on a copy of $E$. There is an $a\in V$ such that every residue $p$ in $B_y$ satisfies $p=a$ or $q(p-a)=1$.
+\item $A_y\cup B_y$ lies on a copy of $E$, and $B_y$ uses at most eight residues. Allow up to twelve if there are no repeated positions in $B_y$.
+\item $A_y\cup B_y$ lies on a copy of $\E$.
+\item $B_y$ is empty, with no restriction on $A_y$ beyond separation.
+\end{enumerate}
+Then the upper uniform number density satisfies $\dens(P)\le1/16$, and hence the ball density is at most $\pi^8/(16\cdot8!)$. No periods are assumed. If $\dens(P)>2/(15\sqrt5)$ then $Y$ lies on a single copy of $E$.
+\end{theorem}
+
+The choice of test, grid and shift can depend on the row. For example, on $E\oplus E$ the first condition holds if all pairs at \emph{vertical} distance one have even total squared distance. It suffices at each occupied row that one horizontal position have that property with all those neighbors. No constraint of this kind is imposed on the remaining pairs. We give more general distributional versions below.
+\newpage
+\section{Sufficiency of the row count}
+
+For any horizontal cube $Q$ of side $T\ge1$ let $a_y,b_y$ count the occurrences of $A_y,B_y$ in $Q$. Write $m(y)=a_y/T^8$, extended by zero to other vertical positions. The target is
+\begin{equation}\label{row}
+                16a_y+b_y\le T^8+O(T^7).
+\end{equation}
+All constants must be uniform in the row, the cube and any choices of grids. The following reduction also allows a signed excess $e_y$ added to the right of \eqref{row}.
+
+\begin{prop}\label{reduce}
+Consider cubes $Q\times Q'$ of side $T\to\infty$ realizing the upper uniform number density $\rho>0$. If \eqref{row} holds at each $y$ with $a_y>0$, with an additional term $e_y$, then
+\[
+  \frac{\sqrt{\D(U)}}{16}\,\rho^2
+       \le \rho+\liminf_{T\to\infty} T^{-24}\sum_{y\in Q'} a_y e_y .
+\]
+Here $U$ is the even lattice generated by $\sqrt2(Y-Y)$, $f$ counts its roots and $\D(U)=(16+f)^2\det U$. In particular \eqref{row} without an excess yields both conclusions of Theorem~\ref{main}.
+\end{prop}
+\begin{proof}
+Densities via expanding cubes and balls agree by averaging translates of a fixed smaller body inside an expanding larger one, then increasing the smaller size. The $a_y$ are $O(T^8)$ by separation, so $Y$ must span affinely. By polarization $U$ is even integral, and after translation $Y\subset U/\sqrt2=\Lambda$.
+
+Set $v=m\mathbf1_{Q'}$. Let $H$ be $16I$ plus the sum of shifts on $\Lambda$ by the $f$ unit steps. By Lemma~3 of \cite{weighted} this operator is positive semidefinite. Using the indicator of the cube enlarged by one on each face in Cauchy's inequality gives
+\[
+ \frac{(16+f)(\sum v)^2}{|\Lambda\cap (Q')^+|}
+ \ \le\ \langle v,Hv\rangle
+ \ \le\ \sum_{y\in Q'}m(y)\big(1+O(T^{-1})+e_y/T^8\big)
+\]
+since the neighbor sum in $Hm$ is $b_y/T^8$. Divide by $T^8$ and use $\sum v/T^8\to\rho$ and $\cov(\Lambda)=\sqrt{\det U}/16$. By Theorem~4 of \cite{weighted}, $\sqrt{\D(U)}\ge256$ and the stronger bound $120\sqrt5$ holds if $Y$ does not lie on a copy of $E$. This proves the claims.
+\end{proof}
+\newpage
+\section{A trace inequality at a horizontal site}
+
+Fix $y$. At a horizontal position $z$ count centers by the squared displacements from $(z,y)$ in the two factors, writing $n_{ij}$ for the number with horizontal square $i$ and vertical square $j$. For any packing one has
+\begin{equation}\label{trace}
+ 16n_{00}+8(n_{10}+n_{01})+n_{20}+\tfrac12 n_{11}
+                       +4\mathbf1_{\{n_{01}=1\}}\ \le\ 16 .
+\end{equation}
+This inequality does not use a grid.
+
+To prove it, a center at $(z,y)$ rules out the other terms. On the unit sphere two centers must be opposite. If there are two, no center on the sphere of squared radius two can be sufficiently far from both. If there is exactly one, each of the $s$ vectors of squared norm two has product at most $-1/2$ with the unit vector. They have nonpositive mutual products, so the squared norm of their sum is at least $s^2/4$ and at most $2s$, giving $s\le8$. When the unit vector is vertical, there are no purely horizontal vectors of squared norm two. These cases prove the assertion with the bonus for $n_{01}=1$.
+
+It remains to consider the sphere of squared radius two on its own. Normalize its vectors to unit length, obtaining a list $w_i$ with Gram matrix $G$ and nonpositive off-diagonal entries. Then $I-G$ is entrywise nonnegative and has largest eigenvalue at most one. For any vector $v$,
+\[
+  |v^\top(I-G)v|\le |v|^\top(I-G)|v|\le v^\top v,
+\]
+where $|v|$ here means entrywise absolute value. Thus $G\preceq2I$ and $\sum_i w_iw_i^\top\preceq2I$ by equality of the nonzero spectra. Taking the trace on the horizontal factor gives $n_{20}+n_{11}/2\le16$, as required.
+
+\paragraph{Why the horizontal trace matters.}
+A count of the full sphere gives 32. The trace retains the distinction between a vector of type $(2,0)$ and one of type $(1,1)$. In the sum below we need twice the credit for the first kind.
+
+\paragraph{Limitation.}
+Adding a positive term for $n_{21}$ in \eqref{trace} would fail. Take opposite horizontal unit vectors and a third center with a perpendicular horizontal component of squared length two and a vertical component of squared length one. Its squared distances to the pair are four. This example exists even on $E\oplus E$, using the model of $E$ that contains $\Z^8$.
+\newpage
+\section{How to choose the residue}
+
+Work on a copy of $E$. Each nonsingular class in $V$ (value $q=1$) has two representatives of squared length one. Each nonzero singular class has sixteen representatives of squared length two. Here are details. In the model
+\[
+  \E=D_8\ \cup\ \big(D_8+(\tfrac12,\ldots,\tfrac12)\big)
+\]
+the roots number $112+128=240$, and vectors of squared norm four number $16+1120+1024=2160$, by separating integer and half-integer vectors. In $E$ the unit vectors coincide modulo $2E$ only in opposite pairs by the minimum length of $2E$. So they occupy 120 classes. The vectors of squared norm two are in other classes, away from zero. At most sixteen can be in one class, by the nonpositive-product argument of Section~2 in dimension eight. Since $2160=16(256-1-120)$ all counts follow.
+
+Let $b_p$ count $B_y$ in the cube with residue $p$ and let $s_p$ count those occurrences having no other occurrence of $B_y$ at the same horizontal position. For any residue $a$ put
+\[
+             F_y(a)=8b_a+4s_a+\sum_{q(p-a)=1} b_p .
+\]
+
+\begin{lemma}\label{residue}
+If $A_y\cup B_y$ lies on this grid, one has
+\[
+                 16a_y+\max_{a\in V} F_y(a)\le T^8+O(T^7).
+\]
+\end{lemma}
+\begin{proof}
+Fix $a$. Sum \eqref{trace} over horizontal positions $z$ in that class within distance $\sqrt2$ of the cube. Its right side is at most $T^8+O(T^7)$, since $2E$ has covolume sixteen. This estimate is uniform by tiling with fundamental cells of bounded diameter.
+
+A member of $A_y$ in class $a$ contributes sixteen. At nonsingular relative residue it contributes twice eight, and at nonzero singular relative residue it contributes sixteen times one. An occurrence in $B_y$ contributes eight in class $a$, plus four if alone at its position. At nonsingular relative residue it contributes twice one half. All other terms are nonnegative. Now maximize over $a$.
+\end{proof}
+
+Thus one can take $e_y=b_y-\max_a F_y(a)$ in Proposition~\ref{reduce}. In case 1 this is nonpositive using the specified $a$. In case 2 choose a most numerous residue. These choices do not involve $A_y$.
+\newpage
+\section{A finite criterion for arbitrary mixtures}
+
+The test also works for sets of residues larger than in case 2. Let $S$ contain all residues of $B_y$. Join distinct $p,r\in S$ if $q(p-r)=0$, giving a graph with adjacency matrix $G_S$. Set
+\[
+       D_{pp}=7 \quad\text{or}\quad 11
+\]
+on the diagonal of a matrix $D$, allowing 11 only if positions in that class occur at most once in $B_y$.
+
+\begin{prop}\label{graph}
+Suppose $A_y\cup B_y$ lies on a copy of $E$. Let $S'$ be the union of components $W$ of $G_S$ for which $G_W\not\preceq D_W$. Another sufficient row test is that some $a\in V$ have $q(p-a)=1$ for every $p\in S'$.
+
+This is exact for guaranteeing $\max_a F_y(a)\ge b_y$ for all nonnegative real counts on $S$, when using only the guaranteed bonuses, namely $4s_p=(D_{pp}-7)b_p$.
+\end{prop}
+\begin{proof}
+If all the mass is in $S'$, use the specified $a$. Otherwise choose a component $W$ outside $S'$ carrying mass. Since $b^\top(G_W-D_W)b\le0$, at some $a$ with $b_a>0$ the sum of counts on its adjacent vertices is at most $D_{aa}b_a$. All residues outside that component have odd difference from $a$. Thus $F_y(a)\ge b_y$.
+
+Conversely, if there is no such shift, put zero mass off $S'$. On each component in $S'$ choose positive counts with $G_W b>D_W b$ entrywise by taking the top eigenvector of $D_W^{-1/2}G_WD_W^{-1/2}$ and multiplying by $D_W^{-1/2}$. Its eigenvalue exceeds one and the eigenvector can be taken strictly positive by connectivity. Now every $a$ in $S'$ fails the test, and every other $a$ misses some positive count.
+\end{proof}
+For example, without using the bonus, maximum degree at most seven suffices. The exact test for a fixed distribution has the simple form
+\[
+   e_y=\min_{a\in V}
+      \left(\sum_{\substack{p\ne a\\q(p-a)=0}} b_p-7b_a-4s_a\right).
+\]
+In particular a row with excess can be offset by other rows with negative $e_y$ in the weighted sum of Proposition~\ref{reduce}.
+
+A useful check on the odd case is the following small problem. What density can a subset of odd positions of $E$ have if its separation is $\sqrt2$? Each such position lies at unit distance from exactly two points of $2E$. At each of the latter points at most sixteen directions are possible. The density is therefore at most $1/2$. This is attained by integer vectors of odd coordinate sum in the rotated copy of $E$ containing $\Z^8$. To obtain the rotation, act on the four coordinate pairs of $D_8^+$ by $(x,y)\mapsto(x+y,x-y)/\sqrt2$ before dividing by $\sqrt2$.
+\newpage
+\section{An even horizontal grid}
+
+Now assume $A_y\cup B_y$ lies on a copy $L$ of $\E$. In particular this covers a copy of $E$ on which the horizontal squared distances among these positions are all even. Indeed after translating one point to zero their residues span a totally singular space in $E/2E$. It extends to one of dimension four, whose inverse image in $E$ is even unimodular \cite[Section 5]{two}.
+
+Work on the horizontal cube $Q$. Assign to each occurrence a vector in the direct sum of real symmetric $8\times8$ matrices and $\R^8$, using the trace inner product on matrices. The vectors are
+\[
+  (2I,0)\quad\text{for }A_y,\qquad
+  (uu^\top,u)\quad\text{for a neighbor }(x,y+u).
+\]
+Sum at each horizontal position, obtaining a vector-valued function $Z$ on $L$, zero outside $Q$. The sum of the matrix traces is $N=16a_y+b_y$.
+
+On $L$ let $H$ be $16I$ plus the sum of shifts by its 240 roots. This is the operator of Proposition~\ref{reduce} with lengths rescaled, and is positive semidefinite. We claim
+\[
+                    \langle Z,HZ\rangle\le 32N .
+\]
+Each diagonal contributes sixteen times its squared norm, giving $512$ for the first kind and $32$ for the second. Distinct occurrences with equal horizontal position or differing by a root cannot involve the first kind, since their total squared distance would then be at most three. For two of the second kind one has $t=u\cdot v\le0$, so their product $t^2+t$ is nonpositive.
+
+For the other direction use Cauchy's inequality against the constant vector $(I,0)$ on a cube enlarged by two on each face. Since $H$ has row sum $256$, and $\cov(L)=1$, we obtain
+\[
+  32N\ \ge\ \frac{(256N)^2}{256\cdot8\,|L\cap Q^+|}
+       \ =\ \frac{32N^2}{|L\cap Q^+|}.
+\]
+This gives \eqref{row} directly.
+
+Finally, when $B_y$ is empty, the horizontal positions alone have separation two. Repeat the contents of $Q$ with periods $T+2$ along the axes and apply the sharp eight-dimensional sphere packing theorem \cite{via}. This gives $16a_y\le(T+2)^8$. All the tests now imply the required row bound and prove Theorem~\ref{main}.
+\newpage
+\section{Sharpness with many unit steps}
+
+Here is an equality construction in which every occupied vertical position has sixteen distinct neighbors at distance one. Label sixteen coordinate positions by $t\in\F_2^4$ and let
+\[
+  C=\left\{c\in\F_2^{16}:\sum_t c_t=0,\quad\sum_t c_t t=0\right\},
+  \qquad
+  X=\{x\in\Z^{16}:x\bmod2\in C\}.
+\]
+Take $P=X\cup(X+\mathbf1/2)$, where $\mathbf1$ has sixteen entries one. The five independent checks give $|C|=2^{11}$. The minimum nonzero code weight is at least four, and across the two translates all coordinate differences are half-integers. Hence the separation is at least two and the number density is $2\cdot2^{11}/2^{16}=1/16$.
+
+Choose eight horizontal labels spanning affinely, for example any eight including zero and the four basis vectors. Their columns $(1,t)$ span $\F_2^5$, so the vertical projection of $X$ is all of $\Z^8$. Its translate adds $\Z^8+\mathbf1/2$. In either part every row has eight allowed horizontal residues modulo $2\Z^8$, with horizontal number density $1/32$. The two parts of the vertical projection are at distance at least $\sqrt2$ from each other.
+
+At an occupied row translate one horizontal position to zero. Its own row and the sixteen neighboring rows are on $\Z^8\subset E$ in the orientation of Section~4. For every neighbor the horizontal difference from zero has odd squared norm by the parity check. Thus the first test applies. With $T\to\infty$ the two terms in \eqref{row} each contribute half the volume.
+
+The hypotheses also admit integer squared distances of both odd residues. For example clear all rows within distance strictly below two of the origin in the vertical projection. Restore the origin with just three horizontal points $0$, the indicator of the first five coordinates, and the indicator of the last seven. Their squared distances are $5,7,4$. The new row is isolated, and all other rows retain the first test. The changed rows have zero density in the vertical projection. To obtain periodic examples arbitrarily close in density use the same operation at a widely spaced even coordinate sublattice, repeating the three horizontal points at the same large even spacing.
+
+\begin{thebibliography}{9}
+\bibitem{weighted} Companion note, \emph{A sharp weighted count in eight dimensions}, \code{roots/weighted8.pdf}.
+\bibitem{two} Companion note, \emph{Two sheets over an eight-dimensional projection}, \code{projected8.pdf}.
+\bibitem{via} M.~Viazovska, \href{https://arxiv.org/abs/1603.04246}{\emph{The sphere packing problem in dimension 8}}, Annals of Mathematics \textbf{185} (2017), 991--1015.
+\end{thebibliography}
+\end{document}

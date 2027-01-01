@@ -4,13 +4,15 @@ The second cutoff is on the degree as a polynomial of two endpoints
 before replacing their sum and difference by unit frame axes.
 """
 
-from functools import lru_cache
+from functools import cache
+
 import numpy as np
 from scipy import sparse
+
 from descent import exact, indices
 
 
-@lru_cache(maxsize=None)
+@cache
 def gram(p, q):
     # Return the value at identity before whitening.
     return np.array(
@@ -21,7 +23,7 @@ def gram(p, q):
     )
 
 
-def subspace(t, p, q, d):
+def generators(t, p, q, d):
     k = (d - p - q) // 2 + 1
     if k >= len(t):
         return
@@ -31,8 +33,26 @@ def subspace(t, p, q, d):
     L = np.linalg.cholesky(gram(p, q))
     # monomials in t could equally be shifted Legendre polynomials
     U = np.einsum("ti,ij,tk->tjki", E, L, np.polynomial.legendre.legvander(t, k - 1))
-    R = U.reshape((len(t) * len(J), k * len(J)))
-    return np.linalg.qr(R, mode="reduced")[0]
+    return U.reshape((len(t) * len(J), k * len(J)))
+
+
+def subspace(t, p, q, d):
+    R = generators(t, p, q, d)
+    if R is not None:
+        return np.linalg.qr(R, mode="reduced")[0]
+
+
+def changes(t, p, q, d):
+    """Thin QR and its analytic derivative with locally fixed signs."""
+    U, R = np.linalg.qr(generators(t, p, q, d), mode="reduced")
+    C = np.linalg.inv(R)
+    for k in range(len(t)):
+        v = t.astype(complex)
+        v[k] += 1.0e-24j
+        H = generators(v, p, q, d).imag @ C * 1.0e24
+        P = U.T @ H
+        L = np.tril(P, -1)
+        yield U, H - U @ (P - L + L.T)
 
 
 def projection(U):

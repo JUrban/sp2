@@ -1,14 +1,17 @@
 """Sensitivity of the pair-indexed tests with fixed valid tetrahedra."""
 
-from blocks import Array
-from search import Test
-from extra import frames, apply
-from zonal import coefficients
-import numpy as np
-from copy import copy
-from collections import defaultdict
+import os
 import sys
+from collections import defaultdict
+from copy import copy
 from pathlib import Path
+
+import numpy as np
+
+from blocks import Array
+from extra import apply, frames
+from search import Test
+from zonal import coefficients
 
 
 def terms(r, dual):
@@ -28,7 +31,40 @@ def terms(r, dual):
     return np.array(list(c.keys())), np.array(list(c.values()))
 
 
+def lift(r, N, colw, dual):
+    """Lift compressed dual variables and differentiate the compression.
+    The orientation kernels and coefficients are differentiated separately.
+    """
+    from total import changes
+    from zonal import evaluate
+
+    v = np.zeros(r.m)
+    if not any(k[0] == "poly" for k in dual):
+        return dual, v
+    d = int(os.environ["TOTAL"])
+    i, j, col, w, X = frames(r, N)
+    wt = w * colw[col]
+    full = dict(dual)
+    for key, z in dual.items():
+        if key[0] != "poly":
+            continue
+        _, p, q = key
+        T = evaluate(X, p, q)
+        h = T.shape[1]
+        A = np.zeros((r.m, r.m, h, h))
+        np.add.at(A, (i, j), wt[:, None, None] * T)
+        W = A.transpose(0, 2, 1, 3).reshape((r.m * h, r.m * h))
+        W = W + W.T
+        for a, (u, du) in enumerate(changes(r.t, p, q, d)):
+            if a == 0:
+                full["global", p, q] = u @ z @ u.T
+                S = W @ u @ z
+            v[a] += np.sum(du * S)
+    return full, v
+
+
 def derivative(r, N, colw, dual):
+    dual, adj = lift(r, N, colw, dual)
     power, mat = terms(r, dual)
     i, j, col, w, X = frames(r, N)
     maxd = int(np.max(power))
@@ -58,7 +94,7 @@ def derivative(r, N, colw, dual):
         t.t[h] += 1.0e-24j
         delta = np.imag(frames(t, N)[-1]) / 1.0e-24
         dv.append(np.dot(w * colw[col], np.sum(dx * delta, axis=0)))
-    return np.array(dv), dn
+    return np.array(dv) + adj, dn
 
 
 def inspect(name, D):

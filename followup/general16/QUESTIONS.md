@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 06:42 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 07:00 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** How much further can the angular four-point tests go? The [first comparisons](angular/four/frames.pdf) establish large obstructions on small supports. Test pair-indexed degree 14, the cutoff in the four-dimensional kissing proof, both separately and together with the marked-pair tests. Distinguish a real degree effect from the effect of a rigid set of products. Aim for exact feasible arrays, or interpretable inequalities with teeth on reoptimization.
+**First decision.** Which four-point conditions matter beyond the [24-cell comparison](angular/four/frames.pdf#page=7)? The level used in 4D has a substantial gap here even with every three-point degree added. Test higher degrees, together with the marked-pair tests and novel cuts. Look for an interpretable effect after reoptimization. Failure on a few products does not suffice. Test the possibilities of a full-degree obstruction and of an independent route around these moment conditions.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

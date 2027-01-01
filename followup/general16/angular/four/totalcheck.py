@@ -7,7 +7,7 @@ import numpy as np
 from descent import indices
 from paired import total_block
 from search import unvec
-from total import gram, projection, subspace
+from total import changes, gram, projection, subspace
 
 
 def svec(A):
@@ -30,6 +30,11 @@ def check():
                 continue
             u = np.array(t) / B
             U = subspace(u, p, q, 16)
+            for k, (V, H) in enumerate(changes(u, p, q, 16)):
+                np.testing.assert_allclose(U, V, atol=1e-14)
+                step = np.eye(n)[k] * 1.0e-6
+                inc = subspace(u + step, p, q, 16) - subspace(u - step, p, q, 16)
+                np.testing.assert_allclose(H, inc / (2.0e-6), atol=2.0e-6, rtol=2.0e-5)
             X = rng.standard_normal((n * r, n * r))
             X = X + X.T
             np.testing.assert_allclose(

@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={All triangle counts at the even optimum in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TRIANGLE COUNTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scap}{\mathcal Q}
+\begin{document}
+\newcommand{\dd}{\,d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\Sg}{\mathsf S}
+\newcommand{\bmu}{\mu}
+\newcommand{\BW}{B}
+\newcommand{\cnt}{\mathcal N}
+\newcommand{\bth}{\vartheta}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} All triangle counts at the even optimum\\[3pt]
+in dimension sixteen}\\[8pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 1 January 2027}
+\end{center}
+
+\begin{abstract}
+Let a periodic packing of unit balls have only even squared distances
+and volume sixteen per site. At each center the numbers of ordered
+triangles of every prescribed shape agree with Barnes--Wall.
+The numbers of completions of any edge of squared length four or
+six to every prescribed triangle agree as well. This fails for
+individual edges of squared length eight. A centered four-point
+positivity condition suffices to force the entire triangle law
+for formal data at the even optimum. The proof uses the first
+differing Gram matrix, counting possible entries against vanishing
+orders of modular forms in one variable.
+\end{abstract}
+
+\section{Results}
+
+Write $B$ for the Barnes--Wall lattice in dimension sixteen, scaled
+to minimum distance two. It has covolume sixteen. Call $X$ an
+\emph{even optimum} here if it is a periodic set in $\R^{16}$ with
+\[
+  \min_{p\ne q\in X}|p-q|\ge2,\qquad
+  |p-q|^2\in2\Z\quad(p,q\in X),\qquad \rho(X)=1/16 .
+\]
+This is optimal under the displayed distance restriction by
+the modular comparison of \cite{band}. Optimality among arbitrary
+packings is open. The results below require no classification of
+the even optima.
+
+For $p\in X$ put $X_p=X-p$ and use the counts
+\begin{align*}
+  N_p(m,n,t)&=\#\{(x,y)\in X_p^2:
+         |x|^2=2m,\ |y|^2=2n,\ x\cdot y=t\},\\
+  N_{p,x}(n,t)&=\#\{y\in X_p:|y|^2=2n,\ x\cdot y=t\}.
+\end{align*}
+In the second line $x\in X_p$. All indices are integers by
+polarization. The three squared lengths in the first line are
+$2m,2n,2(m+n-t)$.
+
+\begin{theorem}\label{main}
+At every site of every even optimum all the numbers
+$N_p(m,n,t)$ equal those at zero in $B$.
+For any two directed edges of the same squared length $2m$,
+possibly in different even optima, the second counts agree
+for all $n,t$ if they agree for $2\le n\le m-2$.
+In particular
+\begin{enumerate}
+\item the complete profile $N_{p,x}$ is universal for each of
+the squared lengths four and six,
+\item at squared length eight the profile is determined by the
+number of common contacts of the endpoints, and this number
+can vary even in $B$.
+\end{enumerate}
+\end{theorem}
+
+For example, the first assertion gives equality of the whole sum
+\[
+   \sum_{x,y\in X_p}
+     \exp\big(\pi i(z_{11}|x|^2+2z_{12}x\cdot y+z_{22}|y|^2)\big)
+\]
+for complex symmetric matrices $Z$ of positive definite imaginary
+part, with the degree-two Siegel theta series of $B$.
+No change-of-basis invariance of $X_p^2$ is assumed.
+For context on higher degree theta series of lattices see
+\cite{hecke}. Here the site sets need not be lattices.
+
+Section~\ref{mom} extends the triangle conclusion to symmetric
+measures passing a moment test, using both the real and the
+frequency restrictions. In Section~\ref{four} we show that a
+single four-point statistic on contacts detects every nonlattice
+even optimum.
+
+\section{A one-variable interpolation argument}\label{interp}
+
+We give details to allow distributions on the Fourier side. Write
+$\calS$ for the Schwartz space and use $e^{-2\pi i x\cdot \xi}$
+in Fourier transformation. Say that a tempered distribution in
+the variable $\xi$ has the required shell support if it annihilates
+all Schwartz functions vanishing on
+\[
+              \Sigma=\{\xi:|\xi|^2\in\{2,3,4,\ldots\}\}.
+\]
+Thus normal derivatives of shell measures are excluded. There is
+no condition on tangential derivatives. We will apply this
+definition to differences, with any masses at zero already
+canceled.
+
+\begin{lemma}[Order at the two cusps]\label{order}
+Let $F$ be holomorphic in the upper half-plane and let
+$\kappa$ be a positive integral weight. With the slash action at
+that weight and $\T:z\mapsto z+1$, $\Sg:z\mapsto-1/z$, suppose
+\[
+    F|\T=F,\qquad F|\Sg\T^2=F|\Sg .
+\]
+Write $q=e^{\pi i z}$. If $F=O(|q|^a)$ and
+$F|\Sg=O(|q|^b)$ at infinity with $a,b\ge0$, then
+\[
+             F\ne0\quad\Longrightarrow\quad
+                      a+2b\le\kappa/2 .
+\]
+\end{lemma}
+
+\begin{proof}
+The three transforms at $I,\Sg,\Sg\T$ are permuted up to signs
+by the two generators. Indeed $\Sg^2=-I$ and
+$\Sg\T\Sg=\T^{-1}\Sg\T^{-1}$. Raise their product to the twelfth
+power and divide by $\Delta^{3\kappa}$, with
+$\Delta=q^2\prod_{r\ge1}(1-q^{2r})^{24}$ the modular discriminant.
+This is a holomorphic modular function of weight zero in the upper
+half-plane. If $12(a+2b)>6\kappa$, it vanishes at the cusp and
+is identically zero by the maximum principle. One of the three
+factors must then vanish identically.
+\end{proof}
+
+
+Fix an integer $m\ge2$. Let $D(dx,dy)$ be a signed measure
+of polynomial growth, supported on $|x|^2=2m$ and
+$|y|^2\in\{0,4,6,8,\ldots\}$. Require that $x\cdot y$ be integral,
+and $x=y$ or $|x-y|\ge2$. Suppose for every polynomial $P$
+that
+\begin{equation}\label{freq}
+      \mathcal F_y\left(\int P(x)D(dx,dy)\right)
+             \quad\text{has the required shell support}.
+\end{equation}
+Set $d(n,t)=D\{(x,y): |y|^2=2n,\ x\cdot y=t\}$.
+
+\begin{lemma}[First differing shell]\label{first}
+If $d(0,0)=d(m,2m)=0$ and $d(n,t)=0$ for
+$2\le n\le m-2$ and all $t$, then all $d(n,t)$ vanish.
+\end{lemma}
+
+\begin{proof}
+Suppose that $n$ is the smallest second index with any nonzero
+entry. We have $n\ge m-1$ and $n\ge2$. Cauchy and separation put
+the possible products with nonzero entries in
+\begin{equation}\label{range}
+          -\lfloor 2\sqrt{mn}\rfloor\le t\le m+n-2 .
+\end{equation}
+The exceptional diagonal entry has already been removed.
+Since $m\le n+1$, the lower endpoint is at least $-2n$ and the
+upper at most $2n-1$. There are at most $4n$ integers.
+
+Let $H_j(x,y)$ be the homogeneous harmonic zonal polynomial
+\[
+  (|x||y|)^j Z_j\big((x\cdot y)/(|x||y|)\big),
+\]
+with $Z_j$ the dimension sixteen zonal polynomial normalized at one.
+This is a polynomial in the coordinates, defined also at $y=0$,
+harmonic in $y$ and of degree $j$ there. For fixed nonzero lengths
+it has degree exactly $j$ in $t$. Polynomial interpolation on
+\eqref{range} shows that some $j<4n$ gives a nonzero coefficient at
+$q^{2n}$ in
+\[
+   F(z)=\int H_j(x,y)e^{\pi i z|y|^2}\dd D(x,y).
+\]
+Thus $F$ has period one and $F=O(|q|^{2n})$ at infinity.
+
+At weight $\kappa=8+j$, Gaussian transformation gives
+\begin{equation}\label{inv}
+  (F|\Sg)(z)=
+    \int H_j(x,\xi)e^{\pi i z|\xi|^2}\dd(\mathcal F_y D)(x,\xi).
+\end{equation}
+The integral denotes distributional pairing after expanding
+the polynomial into terms in $x$ and $\xi$.
+Indeed the transform of $H_j(x,y)e^{\pi i w|y|^2}$ in $y$ is
+$w^{-8-j} H_j(x,\xi)e^{-\pi i|\xi|^2/w}$ by differentiating
+the Gaussian, since traces vanish. When pairing against
+$\mathcal F_yD$ we use the inverse transform, so the extra sign
+$(-1)^j$ cancels the sign from $w=-1/z$.
+
+The right hand side is a power series in $q$ starting at
+$q^2$ or later, by \eqref{freq}. More explicitly, on the sphere
+$|\xi|^2=l$ use a smooth cutoff $\psi(|\xi|^2-l)$ equal to
+one at zero in its scalar argument and supported in
+$(-1/3,1/3)$. Replacing the exponential by the sum of these
+cutoffs times $q^l$ does not change the pairing. Their Schwartz
+seminorms with a fixed polynomial factor grow at most polynomially
+in $l$, so this is a convergent expansion. In particular
+$F|\Sg$ has period two. Now Lemma~\ref{order} requires
+$2n+4\le(8+j)/2$, contrary to $j<4n$.
+\end{proof}
+

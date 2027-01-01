@@ -161,7 +161,7 @@ class Model(Test):
             self.block(
                 ("tri", h),
                 n,
-                join([A, B, zero(n * (n + 1) // 2, u)]),
+                join([A*(1.-float(os.getenv("SHARE","0"))), B, zero(n * (n + 1) // 2, u)]),
                 0.0,
                 eye(n),
                 m / (max(N * 0.4**h, 1.0) ** 0.35),
@@ -230,6 +230,8 @@ def full(A, D):
     moment(A, T, 0, 0, np.ones((len(T[0]), 1, 1)))
     for p, q, K in run(T[-1], D):
         if (p + q) % 2:
+            continue
+        if p+q>int(os.getenv("HASM",D)) and q>int(os.getenv("SECOND","1")):
             continue
         moment(A, T, p, q, filtered(T, r, p, q, K))
 

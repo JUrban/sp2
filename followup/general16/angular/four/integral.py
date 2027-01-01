@@ -148,8 +148,8 @@ def check(n, diag, radius, terms, factor, D):
     )
 
 
-def verify(path, D=18, marks=2):
-    N, B, t, Q = read(path)
+def verify(path, D=18, marks=2, signed_data=None):
+    N, B, t, Q = signed_data if signed_data is not None else read(path)
     print("N", N, "products", len(t), "labelled", len(Q), "total", sum(Q.values()), flush=True)
     P = Counter()
     T = Counter()

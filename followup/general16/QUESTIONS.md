@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 02:14 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 02:47 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Test the last exterior shift at completion mass 31.96. Loss three to an even subset now suffices by the [circle theorem](repeated/anchor/phase/circle/README.md). Check sharpness and barriers before investing in enumeration. Keep the question about integer squared distances with both odd residues in view. The unrestricted target remains open.
+**First decision.** The [one-grid proof](repeated/digits/graph/last/README.md) removes every exterior shift. Seek a uniform argument for the rational case, with no iteration through an enormous denominator. Test the unsigned integer problem separately. For the main problem, any new mechanism should be evaluated on packings with small angular and distance errors, since the current sign bounds use exact endpoints.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

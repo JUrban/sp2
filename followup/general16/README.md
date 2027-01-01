@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[A single rational lattice in the complementary bands](repeated/digits/graph/last/README.md)** · [23-page proof](repeated/digits/graph/last/onegrid.pdf). At mass at least 15.998 the entire center set belongs to a translate of a rational lattice with absolutely bounded Gram denominator. Even one irrational squared distance forces a strict gap. The conclusion needs no input period and leaves only a finite list of ambient grids up to isometry. The density problem for subsets of those grids is open.
+
 **[An even subset at 90.5% forces rationality](repeated/anchor/phase/circle/README.md)** · [13-page proof](repeated/anchor/phase/circle/circle.pdf). One semicircle test at order at least 65,536 on $E_8$ gives occupancy strictly below $0.905/16$. In dimension sixteen, an even-distance subset at that fraction of Barnes–Wall forces all admissible points onto one common rational grid. The lower threshold gives rationality. The earlier theorem at 97.5% gives integrality.
 
 **[A single shift and five translates](repeated/digits/graph/quarter/README.md)** · [Eighteen-page proof](repeated/digits/graph/quarter/single.pdf). In the complementary bands at mass at least 15.998, all centers lie in $M+\{0,\pm av,\pm bv\}$ after translation. Here $M$ has bounded Gram denominator and $a,b$ are odd positive integers with $ab\le657$. No assumption of periodicity. The main new ingredient is a structure theorem at mass 63.5 for the periodic completion of an arithmetic subset.

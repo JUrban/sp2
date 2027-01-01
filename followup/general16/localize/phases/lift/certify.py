@@ -74,7 +74,7 @@ def d2(v, w):
 
 
 def certificate(T, windows):
-    assert 1 <= len(windows) <= 10
+    assert 1 <= len(windows) <= 5
     labels = sorted([0, 3, *T] * 2)
     assert len(set(labels)) == 5 and len(labels) == 10
     assert all(type(t) is int and 0 <= t < 256 for t in labels)

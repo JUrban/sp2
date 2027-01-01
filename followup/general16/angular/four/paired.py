@@ -4,16 +4,16 @@ A product type may multiply an arbitrary polynomial, so its indicator
 has no degree cost in this test. Require Gram feasibility on input as well.
 """
 
-from collections import Counter
 import sys
+from collections import Counter
 from math import lcm
-from integral import read, schur
+
 from descent import exact, indices
+from integral import read, schur
 
 
 def moment_data(path):
     N, B, t, Q = read(path)
-    m = len(t)
     C = [[Counter() for j in t] for i in t]
 
     def plus(i, j, a, b, c, d, w):
@@ -123,7 +123,7 @@ def check(path, D, reject=False, total=None):
                 continue
             entries = [[0] * n for _ in range(n)]
             common = lcm(*(c.denominator for line in pol for g in line for c in g.values()))
-            powers = {a: mat(a, d) for a in set(u for line in pol for g in line for u in g)}
+            powers = {a: mat(a, d) for a in {u for line in pol for g in line for u in g}}
             for k, line in enumerate(pol):
                 for l, g in enumerate(line):
                     for exp, co in g.items():

@@ -105,7 +105,8 @@ Formal size $N$ & Marks $b$ & Pair degree $D$ & Input file\\
 \midrule
 6100 & $0,1,2$ & $0$ & \code{mark6100.json}\\
 6100 & $0,1$   & $8$ & \code{s6100.json}\\
-5900 & $0,1$   & $10$ & \code{pass5900.json}\\
+6300 & $0,1$   & $10$ & \code{ten6300.json}\\
+5450 & $0,1$   & $12$ & \code{twelve5450.json}\\
 5700 & $0,1,2$ & $8$ & \code{w5700.json}\\
 \bottomrule
 \end{tabular}
@@ -125,10 +126,11 @@ Taking a second moment of a sum over pairs gives the test used at
 the second Lasserre level. For comparison, the
 \href{https://arxiv.org/abs/2404.18794}{four-dimensional kissing proof
 of de Laat, Leijenhorst and de Muinck Keizer}, Section~4, uses
-representations of size through 14. We give an elementary reduction of
-the second test to small matrices. It uses only tensor contractions
-and a recurrence on polynomials of four variables. All verification
-uses integer or rational arithmetic.
+degree cutoffs $14,16$. With exactly these cutoffs the corresponding
+program in dimension sixteen cannot go below \textbf{5800}
+(Theorem~\ref{th:comparison}). Our reduction to small matrices uses
+tensor contractions and a recurrence on polynomials of four variables.
+All verification uses integer or rational arithmetic.
 \newpage
 \section{Four-point laws and marked tests}\label{sec:mark}
 
@@ -419,6 +421,76 @@ For the two tests that fail at $(p,q)=(9,0)$, fraction-free elimination
 gives negative leading principal minors of orders 2 and 4 for
 \code{s6100.json} and \code{w5700.json}, respectively.
 \newpage
+\section{The degree cutoffs used for the 24-cell}\label{sec:cut}
+
+Here is a second comparison. Allow the same $E_i$ as in
+\Sec{sec:pair}, but take only their multiples by
+\begin{equation}\label{eq:endpoint}
+ t^j(2+2t)^{(p-i)/2}(2-2t)^{(q+i)/2},\qquad
+ m=p+q\le d_1,\quad m+2j\le d_2,\quad j\ge0.
+\end{equation}
+This time the same coefficients apply at all products $t$. Each
+resulting function is polynomial of degree at most $d_2$ in $x,y$,
+since the two radicals simply restore $x+y$ and $x-y$.
+The test again requires nonnegativity in \eqref{eq:pairs}
+for linear combinations of all their scalar components.
+
+\begin{theorem}\label{th:comparison}
+For $d_1=14$, $d_2=16$ the test holds at $N=5800$ on
+\code{compare5800.json}. This table also passes $\Mark_0,\Mark_1$
+in every degree. In dimension sixteen with maximum product $1/2$,
+program~(4.1) of \href{https://arxiv.org/abs/2404.18794}{de Laat,
+Leijenhorst and de Muinck Keizer} with these cutoffs has value
+at least $5800$, even with exact polynomial sign conditions.
+At $N=5350$, \code{compare5350.json} passes the same tests with
+$d_1=d_2=16$. In particular it passes
+\eqref{eq:pairs} for every polynomial of total degree at most 16 in
+the two endpoints.
+\end{theorem}
+
+\begin{proof}
+For each $p,q$, compress the matrix of Proposition~\ref{prop:test}
+by the linear map \eqref{eq:endpoint}. For numerator $u$ of $t=u/B$,
+divide by the congruence factor in \Sec{sec:descent}. Up to a constant
+for each column $(i,j)$, the remaining coefficient at $(t,i)$ is
+\[
+ \frac{u^j}{(B+u)^a(B-u)^{\lfloor m/2\rfloor-a}},
+ \qquad a=(q+i)/2 .
+\]
+Clear by a common multiple for each column. When there are at least
+as many powers as products one can use the full matrix by interpolation.
+The integer test in \code{paired.py} verifies these matrices.
+
+For the comparison, factor each positive semidefinite coefficient
+matrix of that program. This writes the summed kernel as a sum of
+squared norms of sums of equivariant functions on subsets of size at
+most two. In their notation of Sections~2.1--2.3 take
+$\lambda=(p,q)$ and $k=i$. On pairs the multiplier is precisely
+\eqref{eq:endpoint}. To see the remaining dependence, put
+$Z=[I_2,\mathrm i I_2,0]g$ with $g\in O(16)$. Apply their
+$\det^q\Sym^{p-q}$ representation to the columns $Ze,Zf$ and
+the basis vector $w_i$. Each coordinate is a contraction of $E_i$
+up to normalization. Indeed the determinant uses the wedge factors
+and the symmetric power uses $i$ second columns. The trace projection
+does not affect the contraction since $ZZ^{\mathsf T}=0$.
+This holds for every $g$, hence for all linear coordinates of the
+equivariant function, by finite dimensionality.
+
+The empty-set term is constant. A singleton term is a trace-free
+homogeneous polynomial $h$ of degree $p\le d_1$. Its sum is the sum
+of $(h(x)+h(y))/(N-1)$ over unordered pairs. Expanding in $x+y,x-y$
+uses precisely $q=0$, $j=0$ and even $i$. These identities hold for
+the formal moments by consistency. The expected kernel sum is thus
+nonnegative. Grouping by union, their sign conditions bound it by
+$K(\varnothing,\varnothing)-N$.
+
+For $d_1=d_2=16$ the span includes every endpoint polynomial of
+degree at most 16 after symmetrization. Indeed apply the spanning
+argument of Proposition~\ref{prop:test} directly to $x+y,x-y$.
+Each trace costs two slots and introduces a factor $2\pm2t$ or zero,
+so every resulting term meets the second cutoff.
+\end{proof}
+\newpage
 \section{Verification}\label{sec:verification}
 
 \subsection{Infinite sequences in the marked tests}
@@ -471,7 +543,7 @@ program checks symmetry before elimination. For negative minors it
 uses exact divisions without rounding.
 
 The log \code{proof.log} records the checks on the tables in
-Theorem~\ref{th:main}. The recurrence for \eqref{eq:rec} and this
+Theorems~\ref{th:main} and~\ref{th:comparison}. The recurrence for \eqref{eq:rec} and this
 integer computation are independent of any optimization tolerances.
 In particular the numerical search for the degree-ten row stopped
 with some negative eigenvalues. The proof uses a repaired table.

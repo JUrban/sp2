@@ -8,10 +8,13 @@ The centre is an additional point. On the unit sphere in dimension sixteen the t
 |---:|:---:|:---:|---|
 | 6100 | all | 0 | [Table](mark6100.json) |
 | 6100 | omitted | 0 to 8 | [Table](s6100.json) |
-| 5900 | omitted | 0 to 10 | [Table](pass5900.json) |
+| 6300 | omitted | 0 to 10 | [Table](ten6300.json) |
+| 5450 | omitted | 0 to 12 | [Table](twelve5450.json) |
 | 5700 | all | 0 to 8 | [Table](w5700.json) |
 
 All rows also pass **every** degree with zero or one mark. Two marks fix an ordered edge, project the other points perpendicular to it, and group by both products with the edge. Pair-indexed degrees concern the second moment of a sum over pairs. The polynomial on an edge can be chosen independently for each value of its product. Even degree zero includes the covariance of every pair count. Both degree-eight tables fail in degree nine, as shown by exact negative principal minors. Reoptimization at higher degrees is a separate question.
+
+**Comparison with the 24-cell proof.** [Theorem 3](frames.pdf#page=7) uses the precise Fourier cutoffs of [de Laat, Leijenhorst and de Muinck Keizer](https://arxiv.org/abs/2404.18794), program (4.1), in dimension sixteen. With representation size at most 14 and total degree at most 16, the bound is at least **5800**. The [exact table](compare5800.json) also passes every degree through one mark. At high representation degrees this test allows less freedom in the product dependence than the tests above. This result is independent of how the sign conditions are checked. When both cutoffs are 16, [a second table](compare5350.json) passes at **5350**, covering the square of any pair sum with an endpoint polynomial of total degree at most 16. The higher-degree and infinite-degree pair-indexed problems are open here.
 
 ## Verification
 
@@ -23,7 +26,7 @@ python3 -S proof.py
 
 * [Marked tests](integral.py) use integer Schur complements with downward rounding. The infinite tail uses a matrix of absolute bounds from spherical integrals.
 * [Scalar covariance](variance.py) can reject examples that pass all marked tests. The [first example at 5900](s5900.json) fails this criterion. [Reoptimization at fixed products](b5900.json) repairs it. See [discussion](marked.md).
-* [Pair-indexed tests](paired.py) check all the polynomial blocks in the specified range, with coefficients from [exact descent](descent.py). Section 3 of the paper gives the recurrence and its proof.
+* [Pair-indexed tests](paired.py) check all the polynomial blocks in the specified range, with coefficients from [exact descent](descent.py). Section 3 of the paper gives the recurrence and its proof. Section 4 describes the additional compression for the comparison with the 24-cell. The [numerical version](total.py) has a separate [test](totalcheck.py) comparing the coordinate systems.
 
 ## Numerical experiments
 
@@ -31,7 +34,7 @@ None of these programs is needed for verification. The searches use NumPy, SciPy
 
 * [Three-point supports](supports.py) optimize the positions of small sets of products. [Orbit enumeration](blocks.py) uses a common distribution for all tetrahedra. Small numerical cutoffs avoid nearly singular projections during the search. Only the exact tables are used in the theorem.
 * [Conic model](search.py) includes the marked inequalities and explicit marginal variables. [Pair terms](extra.py) use the [zonal matrices](zonal.py) with numerical whitening. [Geometry tests](regression.py) and [full pair sums](paircheck.py) compare against direct calculations.
-* [Solver](custom.py) and [Schur assembly](pack.cpp) reduce the cost of the large fits. [Variation](vary.py) uses dual derivatives to change the angles. [Diagnostics](inspect_fit.py) test unpriced degrees. [Repair](polish.py) adjusts probabilities using the least-squares problem on small eigenvalues. [Transfer](rounds.py) writes candidate integer weights.
+* [Solver](custom.py), [Schur assembly](pack.cpp) and [grouped updates](panels.cpp) reduce the cost of the large fits. [Variation](vary.py) uses dual derivatives to change the angles. [Diagnostics](inspect_fit.py) test unpriced degrees. [Repair](polish.py) adjusts probabilities using the least-squares problem on small eigenvalues. [Transfer](rounds.py) writes candidate integer weights.
 
 Here is an example of a search for the first row. Solver builds and settings can affect the search.
 
@@ -45,4 +48,4 @@ python3 integral.py "$work/trial.json"
 python3 variance.py "$work/trial.json"
 ~~~
 
-The three arguments of the solver are the grid key in [blocks.py](blocks.py), the fixed size and the highest marked-pair degree, with a negative value omitting the two-mark test. EXTRA sets the maximum pair-indexed degree. For the degree-ten row the search used grid 66, size 5900, no two-mark test and EXTRA=10. The initial result had numerical violations. Only after repair did the integer checks pass. Neither numerical feasibility nor numerical infeasibility on a particular set of products is an upper bound for the kissing number.
+The three arguments of the solver are the grid key in [blocks.py](blocks.py), the fixed size and the highest marked-pair degree, with a negative value omitting the two-mark test. EXTRA sets the maximum pair-indexed degree. For degrees 10 and 12 the search used grid 7 at 6300 and grid 37 at 5450 respectively, with no two-mark test. The cutoffs for the 24-cell used grid 66, size 5800, no two-mark test, EXTRA=14 and TOTAL=16. The initial results had numerical violations. Only after repair did the integer checks pass. Neither numerical feasibility nor numerical infeasibility on a particular set of products is an upper bound for the kissing number.

@@ -126,7 +126,9 @@ class Board:
         ).all()
         m = max(hit[ok & (self.N == 16)], default=0)
         if max(u, v) <= 4:
-            assert m <= 8
+            assert m <= 8 and not (hit[ok & (self.N == 16)] == 7).any()
+            high = self.H[ok & (self.N == 16) & (hit == 8)]
+            assert (high[:, ~hole].sum(0) <= 27).all()
         w, cnt = weights(H, Y, Z, self.O)
         print(
             u,

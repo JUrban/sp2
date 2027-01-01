@@ -1,0 +1,367 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The widest layers of the Barnes-Wall lattice},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}LAYERS AND SLIPS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+\begin{document}
+\begin{center}
+  {\Large\bfseries\color{ink} The widest layers of the Barnes--Wall lattice}\\[5pt]
+  {\large\color{leaf} Covering, restacking and the least positive local minimum for a slip}\\[5pt]
+  {\small Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+We prove the squared covering radius seven and determine the two deepest
+offsets of a 15-dimensional section of Barnes--Wall in the scale of
+minimum squared length eight. The answer persists for every independent
+choice of checkerboards in the sixteen parity classes. The region of
+squared depth above six consists of disjoint regions about the deepest points.
+As consequences we obtain sharp rigidity thresholds for stacks of congruent
+layers and the exact least positive local minimum $\sqrt2-1$ of the lift
+needed for a horizontal slip. Translations of the lattice layer allow just
+two stacks at unit gaps. Independent rotations give additional, nonlattice
+optima. All arguments are elementary.
+\end{abstract}
+
+\section{Setting and results}
+The motivation and the conjectured covering and slip values come from the
+reader's January 1 memo \texttt{gr-note1.md}, Section 5.
+We use its model, with coordinates indexed by $\F_2^4$ and vertical
+coordinate indexed by zero. The lattice is
+\[
+ L=\{x\in\Z^{16}:x\bmod 2\ \text{is an affine Boolean function},\
+                       \textstyle\sum_i x_i\equiv0\pmod4\}.
+\]
+It has covolume $4096$ and minimum squared norm eight. Division by $\sqrt2$
+returns to the scale of unit balls and volume per point sixteen.
+In the horizontal space index coordinates by the fifteen nonzero points.
+Write $C$ for the simplex code of restrictions of linear functions,
+$t=(1,\ldots,1)$, and
+\[
+ M=\{x\in\Z^{15}:x\bmod2\in C\},\qquad
+ A_\sigma=\{x\in M:\textstyle\sum_i x_i\equiv2\sigma(x\bmod2)\pmod4\}.
+\]
+Here $\sigma:C\to\F_2$ is arbitrary. Each $A_\sigma$ takes one checkerboard
+in each of the sixteen classes of $M/2\Z^{15}$. It has periods $2D_{15}$,
+where $D_{15}$ is the even-sum lattice, and volume per point $4096$ in
+the hyperplane. Each pair of distinct points has squared distance a positive
+multiple of four, at least eight.
+Set $\Lambda=A_0$. The layer of $L$ at height $j\in\Z$ is $jt+\Lambda$.
+
+\begin{theorem}[Covering and depth]\label{cover}
+For $A=A_\sigma$, let $d(y)=\dist(y,A)$. Then $d^2\le7$, with equality
+precisely on $t+M$. If $d(y)^2>6$, there is a unique $p\in t+M$ with
+$r=|y-p|<1$, and
+\begin{equation}\label{coerc}
+ d(y)^2\le 7-2r+r^2 .
+\end{equation}
+Along every ray from $p$ the depth strictly decreases up to radius one.
+For $\Lambda$ the deepest points constitute two classes modulo $\Lambda$,
+represented by $t$ and $-t$.
+\end{theorem}
+
+\begin{theorem}[Stacking]\label{stack}
+Consider successive parallel layers, each an isometric copy of some
+$A_\sigma$, with arbitrary horizontal translations, arbitrary orthogonal
+maps and separation at least $\sqrt8$ between sites. Then
+\begin{enumerate}
+\item Every gap $g$ between consecutive heights satisfies $g\ge1$.
+Such packings have at most Barnes--Wall density.
+\item On a run of gaps $g_j<\sqrt2$, use coordinates putting the first
+layer at $A_{\sigma_0}$. All layers of the run have the form
+\begin{equation}\label{stackform}
+   jt+u_j+A_{\sigma_j},\qquad
+ |u_{j+1}-u_j|\le 1-\sqrt{2-g_j^2}\le(1+\sqrt2)(g_j-1).
+\end{equation}
+The vectors $u_j$ are the accumulated horizontal shifts, starting at zero.
+\item If $g_j,g_{j+1}<\gap$, then $\sigma_{j+2}=\sigma_j$. The threshold
+is best possible. In particular at unit gaps the possible stacks are
+exactly those given by two arbitrary checkerboard choices, one for even
+layers and one for odd layers. All have period four in height.
+\end{enumerate}
+\end{theorem}
+
+For translations of $\Lambda$ alone there are just the two choices of
+successive offset $t$ or $-t$, with the same choice at every step.
+Allowing rotation of copies of $\Lambda$ changes this conclusion.
+Section~\ref{rot} gives the classification and an explicit example.
+The distinction between exact unit spacing and optimal density also matters.
+Isolated gaps or sparse faults can preserve limiting density.
+
+\begin{theorem}[Slip]\label{slip}
+Keep the part of $L$ at heights $j\le0$ fixed. Translate the part at
+heights $j\ge1$ horizontally by $s$ and vertically by $\delta\ge0$.
+The least feasible lift $\delta(s)$ vanishes exactly for $s\in\Lambda$.
+Its least positive local minimum is $\sqrt2-1$. There are nonzero slips
+of arbitrarily small cost. At zero its directional derivatives on unit
+vectors range from $1$ to $\sqrt7$.
+\end{theorem}
+
+The covering proof occupies Sections~\ref{round}--\ref{deep}. The stacking
+proof uses a constraint on progressions of sites in the upper layer.
+In particular, its conclusion about rotation at spacing close to one does
+not follow from a compactness argument for a fixed period.
+
+\section{Rounding to integer parity classes}\label{round}
+The nonzero words of $C$ have weight eight. Their complements are the
+fifteen blocks $H\in\HHB$ of size seven given by the nonzero points in
+linear hyperplanes. Each point lies in seven blocks, each pair in three.
+Any three points lie together in at least one.
+For any $y$ round to a nearest integer vector $n$ and write
+$s_i=|y_i-n_i|\le1/2$, $q=\sum s_i^2$.
+For $a\in C$ let $J_a$ be the set where $n\bmod 2$ differs from $a$,
+and let $k_a=|J_a|$. Rounding to parity $a$ and correcting the sum
+if necessary gives, when $k_a>0$,
+\begin{equation}\label{estimate}
+ d(y)^2\le k_a+q-2\sum_{i\in J_a}s_i+4\min_{i\in J_a}s_i.
+\end{equation}
+Indeed, on $J_a$ choose the closer of $n_i\pm1$ and change one sign
+if needed. If $k_a=0$ the upper bound is $q+4(1-\max_i s_i)$.
+
+\begin{lemma}\label{integer}
+If $d(y)^2>6$ then some $J_a$ has cardinality fourteen or fifteen.
+\end{lemma}
+\begin{proof}
+Put $k=\min k_a$. For $k=0$ the bound is at most $23/4$ by convexity
+of $15m^2+4(1-m)$ on $0\le m\le1/2$. For $k=1$ the same bound follows
+from \eqref{estimate}. For $k=2,3$ average the minimum over $J_a$ and use
+$s_i^2\le s_i/2$. The results are at most $23/4$ and $6$, respectively.
+
+For $k=4,5$ we give the details of the averaging. Take a convex
+combination of \eqref{estimate} and bound each minimum by a weighted
+average on the corresponding set. Let $p_i$ denote total incidence weight
+at $i$, and $b_i$ the total weight assigned to it in the averages of
+minima, including the outer weights. It suffices that
+\begin{equation}\label{incidence}
+ 1/2-2p_i+4b_i\ \ge\ 0\quad\text{for all }i.
+\end{equation}
+In fact, using $s_i^2\le s_i/2$, the resulting affine bound then takes its
+maximum at $s_i=1/2$ for all $i$, giving $23/4$.
+
+If there are two sets of size four they are disjoint, since their distance
+is eight. Take both with equal weights and average the minima uniformly.
+If there is just one such set $J$, every other minimum candidate differs
+from it by a linear word. Uniqueness means there is no linear functional
+equal to one everywhere on $J$. Thus an odd subset of $J$ sums to zero.
+Write $J=T\cup\{p\}$ where $T$ consists of the three nonzero points of
+a plane and $p$ lies outside that plane. Put $U=\langle J\rangle$.
+There are six functionals taking the value one at $p$ and on two points
+of $T$. Each produces a set of size six consisting of
+\begin{itemize}
+\item one point of $T$, one of the three nonzero points in
+$U\setminus J$, and four outside $U$.
+\end{itemize}
+Here and below the origin is excluded from all horizontal coordinate
+sets. Each point of $T$ occurs twice, each of the other three in $U$
+twice, and each point outside $U$ three times. This follows by choosing
+one of the three nonzero restrictions to $\langle T\rangle$, then one
+of two extensions from $U$. Give $J$ weight $1/4$ and each of the six
+sets weight $1/8$. Average the first minimum over $T$. In each remaining
+minimum put weight $1/3$ on its point of $T$ and $1/6$ on each outside
+$U$. These choices satisfy \eqref{incidence}.
+For the remaining cases write $n_i$ here for the number of sets of size
+$i$. Pairwise independence of the coordinate bits under a random linear
+functional gives
+\[
+  \sum n_i=16,\qquad \sum i n_i=120,\qquad \sum i^2 n_i=960 .
+\]
+All sizes have the same parity. When $k=5$, $n_{15}=0$ since a set of
+size fifteen gives all other sizes seven. The moment equations yield
+$n_5+n_{11}+3n_{13}=6$. There is at most one size thirteen and it
+precludes a size eleven by distance eight. Without it, at most three
+sets can have size eleven since their complements are disjoint.
+Hence we have three sets of size five to average with equal weights.
+Pairwise intersections each have size one. If all intersect at a
+common point, assign that point half of each minimum and each remaining
+point $1/8$. Otherwise assign each of the two intersections in a set
+weight $5/16$ and the other three points $1/8$ each.
+Both choices satisfy \eqref{incidence}.
+
+When $k=6$, assume $n_{14}=0$. The moments give
+$n_{10}+3n_{12}=6$ and $n_6=4+n_{10}+2n_{12}$.
+At most one size twelve is possible. Sizes modulo four are constant
+or equally split, since toggling a linear word changes the size modulo
+four by twice a linear function of that word. This excludes $n_{12}=1$,
+which gives $n_6+n_{10}=12$. Hence there are ten sets of size six and
+six of size ten. Each point occurs in four of the ten size-six sets.
+Indeed it occurs eight times overall with sum of incident sizes $64$,
+again by pairwise independence. Average \eqref{estimate} over the ten,
+bounding the minima by uniform averages. The coefficient after adding
+$s_i/2$ is $1/2-(2-4/6)4/10<0$, giving the bound six.
+Finally, for $k\ge7$, the moment sum $\sum(i-7)(i-15)n_i$ vanishes,
+forcing a size fifteen.
+\end{proof}
+
+\section{Support function of the nearest shell}\label{deep}
+For $p\in t+M$, $d(p)^2=7$. The nearest vectors $x-p$ for $x\in A$
+are supported on the fifteen blocks, with entries $\pm1$ there.
+One sign parity is available per block, hence $15\cdot64=960$ vectors.
+All other squared distances are at least eleven, by reduction modulo
+four. Let $h(w)$ be the maximum scalar product with these 960 vectors,
+and now let $s_i=|w_i|$. With $m\ge b\ge c$ the three largest $s_i$,
+$S=\sum s_i$, $q=\sum s_i^2$, $S'=S-m$ and $q'=q-m^2$, we have
+\begin{align}
+ h(w)&\ge \sum_{i\in H}s_i-2\min_{i\in H}s_i
+                   &&(H\in\HHB),\label{block}\\
+ h(w)&\ge m+b+c,\qquad h(w)\ge m+2S'/7,\qquad h(w)\ge S/3 .
+ \label{averages}
+\end{align}
+For the first consequence choose a block containing the three, paying
+for any sign change from the other four. For the second, average the
+seven blocks through a maximum, retaining at least two thirds of the
+other six entries in each. For the last, average all blocks, retaining
+five sevenths in each.
+
+\begin{lemma}\label{support}
+We have $h(w)\ge\sqrt q$, with strict inequality if $b>0$. If
+$m\le1$, $b\le1/2$ and $q\ge1$, then $2h(w)-q\ge1$.
+\end{lemma}
+\begin{proof}
+Put $z=h(w)-m$. If $S'<2b$, then $q'\le b S'<2b^2\le2mz$.
+Otherwise
+\begin{equation}\label{qprime}
+ q'\le b^2+c(S'-b)\le (b+c)S'/2
+ \le (7/4)(b+c)z\le (z+3m/2)z .
+\end{equation}
+This proves the first assertion.
+
+For the second assume $q\ge1$. We need
+$2z-q'\ge(1-m)^2$. When $S'<2b$, we have $q'<2b^2\le b$,
+so $2z-q'>b>q'\ge1-m^2$. If $2b\le S'\le 2(1+m)$,
+\eqref{qprime} gives $q'\le z(1+m)$ and the claim follows from
+$q'\ge1-m^2$. The remaining case is $S'>2(1+m)$.
+
+For $m\ge3/4$, we have $2z-q'\ge(4/7-1/2)S'\ge(1-m)^2$.
+For $m\le1/3$, use $2h-q\ge(2/3-m)S$ with $S>2+3m$,
+and $(2/3-m)(2+3m)=4/3-3m^2\ge1$.
+
+It remains to consider $1/3<m<3/4$. Average \eqref{block} to get
+\begin{equation}\label{mean}
+ 2h-q\ \ge\ F(s)=\frac{14}{15}S-q-\frac4{15}
+                      \sum_{H\in\HHB}\min_{i\in H}s_i .
+\end{equation}
+Clipping $m$ at $1/2$ leaves the sum of minima unchanged and increases
+$F$ by at most $19/240$, the loss
+$(3/4-1/2)(3/4+1/2-14/15)$. After clipping the sum is still at least
+three. We show $F\ge5/4$ whenever $S\ge3$ and all $s_i\le1/2$.
+
+Let $T$ be the sum after dropping the largest six entries. A set of $j$
+points contains at most $\frac53(j-6)_+$ blocks. For $7\le j<15$,
+every block inside must have defining functional one on all $15-j$
+omitted points. If they span dimension $e$ and the equations are consistent,
+there are $2^{4-e}$ choices and $15-j\le2^{e-1}$, so there are at most
+$8/(15-j)\le j-6$. The full set has fifteen blocks. Integrating the
+count for level sets of $s_i$ gives
+$\sum_H\min_{i\in H}s_i\le5T/3$.
+With $u$ the sixth largest entry, splitting at six gives
+\[
+ S/2-q=\sum_i s_i(1/2-s_i)
+     \ge u(3-S+T)+(1/2-u)T\ge (T+3-S)/2.
+\]
+Substitution and $T\ge S-3$ give
+\[
+ F(s)\ge \tfrac32-S/15+T/18\ge\tfrac43-S/90\ge\tfrac54.
+\]
+This completes all cases.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{cover}]
+If $d(y)^2>6$, use Lemma~\ref{integer}. In the case of size fifteen
+take $p=n$, and in the case of size fourteen change the missing coordinate
+in $n$ by one towards $y$ (either choice in a tie). Then $p\in t+M$,
+and $w=y-p$ satisfies $m\le1$, $b\le1/2$. By Lemma~\ref{support},
+\[
+ 6<d(y)^2\le 7+q-2h(w)
+\]
+forces $r=\sqrt q<1$ and gives \eqref{coerc}. Distinct points of $t+M$
+are separated by at least two. This proves uniqueness and the equality
+claim. Since $M/\Lambda$ has order two and $2t\in M\setminus\Lambda$,
+the two classes for $\Lambda$ are as stated.
+
+For $0<r<1$, consider any active vector $v=x-p$ attaining
+$d(y)^2=|v-w|^2$. If $|v|^2=7$, then $v\cdot w=h(w)\ge r>q$.
+Otherwise $2v\cdot w\ge11+q-7>2q$. Thus each active squared distance
+has strictly negative outward radial derivative. On bounded intervals
+only finitely many can occur, proving strict decrease.
+\end{proof}

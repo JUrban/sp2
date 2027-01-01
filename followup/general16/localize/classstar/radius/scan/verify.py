@@ -14,44 +14,7 @@ if not __debug__:
     raise RuntimeError("Enable assertions")
 
 
-def grid(h2):
-    # The odd-coordinate pattern is affine on F_2^4.
-    # Enumerate on each such pattern by the remaining squared norm.
-    def gen(H):
-        w = [0] * 16
-
-        def rec(i, left, s):
-            if i == 16:
-                if left == 0 and s % 4 == 0:
-                    yield tuple(w)
-                return
-            for z in range(-4 + H[i], 5, 2):
-                if z * z <= left:
-                    w[i] = z
-                    yield from rec(i + 1, left - z * z, s + z)
-
-        yield from rec(0, 4 * h2, 0)
-
-    for h in range(16):
-        for a in range(2):
-            yield from gen([((j & h).bit_count() + a) % 2 for j in range(16)])
-
-
-def label(Z):
-    slope = ((Z[:, [1, 2, 4, 8]] ^ Z[:, 0, None]) % 2) @ np.array([1, 2, 4, 8])
-    syndrome = np.bitwise_xor.reduce((Z // 2 % 2) * np.arange(16), axis=1)
-    return 16 * slope + syndrome
-
-
-def domain():
-    D = np.array(list(grid(4)), dtype=np.int16)
-    L = label(D)
-    U = np.array(list(grid(2)), dtype=np.int16)
-    Y = np.array(list(grid(3)), dtype=np.int16)
-    n = [4320, 518400, 4320, 61440]
-    sets = [D[L == 0], D[L != 0], U, Y]
-    assert [len(v) for v in sets] == n
-    return np.vstack(sets), np.repeat(np.arange(4, dtype=np.int16), n), n
+from gridspace import domain
 
 
 class Witness:

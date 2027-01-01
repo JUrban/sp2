@@ -1805,3 +1805,9 @@ The latest reader feedback asks for a theory session on the general question wit
 At four points the mean count can be dropped, using a possibly larger bounded range. There is a linear cost for arbitrary deviations from the short shells. The main idea is to telescope in square roots with a fourth point supplying the next step. A second use of the angular polynomial at a marked edge estimates the sum of errors in the direction of the bend. The distance propagated along the line is measured with any subadditive modulus. Ancillary arithmetic passed. The proofs need external review.
 
 Next [question](uniqueness/lines/shear/plan.md). Describe the two-variable theta series using the joint positivity of pair counts at all marks. Does the dual shell condition force doubled periods formally by a commutator? Can we turn it into an inequality away from the reference?
+
+### January 1, 23:36–23:49 UTC · A theta identity on all triangles
+
+[Seven-page draft](uniqueness/lines/shear/README.md), 26087a04 through 4ed180d2. The two support conditions at equality give the full two-variable theta series, by comparing the number of possible inner products at a first difference with the allowed harmonic degrees. This works at every center, even of the nonlattice examples. For formal fourth-order data use Cauchy between quadratic and linear counts to deduce the necessary partial Fourier condition. The shear predicted by the commutator holds and can be extended to the full group of integral changes of basis. A four-point statistic distinguishes every nonlattice even optimum.
+
+[Response on the hierarchy](uniqueness/AFTER9.md). Next try to turn the new equalities into signed inequalities away from the reference. Of particular interest are harmonic identities at a specified short edge and the arithmetic phase errors on triangles. A proof has to handle the bulk and retain the correct first variation on expanded reference packings.

@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+[Rigidity on seven phases](localize/phases/cover/rigid/README.md) upgrades the two local results. Use eight local phases on a fixed grid, with stability for seven. In arbitrary packings use seven approximate phases on independently chosen grids wherever the signed test fails.
+
 [Eleven phases from signed hyperplanes](localize/phases/cover/eight/nomate/README.md) gives the sharp bound on any eleven phases without requiring periods, with two exact searches. It characterizes a contact test allowing 32,768 different selections of 136 phases and identifies its first failures at twelve phases.
 
 [Local grids with free orientations](localize/glue/moving/moving.pdf) lets every center use either a signed test or a separate approximate grid chosen on a fixed neighborhood. The charged sites in any counterexample must fail both tests. The tolerances are existential.

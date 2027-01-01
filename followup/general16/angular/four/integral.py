@@ -100,7 +100,7 @@ def check(n, diag, radius, terms, factor, D):
     d = [diag[x] for x in idx]
     assert min(r) > 0 and min(d) > 0
     checks = Counter()
-    err = [0] * m
+    comparison = [[(d[i] << 80) if i == j else 0 for j in range(m)] for i in range(m)]
     Acc = [[[0] * m for _ in range(m)] for _ in range(2 * D)]
     for (a, b, u), w in terms.items():
         i, j = ix[a], ix[b]
@@ -108,7 +108,7 @@ def check(n, diag, radius, terms, factor, D):
         checks[a] += w
         z = r[i] * r[j]
         assert u * u < z
-        err[i] += w * bound(n, D, u, z)
+        comparison[i][j] -= factor * w * bound(n, D, u, z)
         if i < j:
             continue
         x, y = 0, 1
@@ -116,8 +116,7 @@ def check(n, diag, radius, terms, factor, D):
             A[i][j] += w * y
             x, y = y, (2 * h + n - 2) * u * y - h * (h + n - 3) * z * x
     assert checks == diag
-    tail = max(-(-(factor * x * 10**6) // (y << 80)) for x, y in zip(err, d))
-    assert tail < 10**6, (n, tail)
+    tail = schur(comparison)
     min_pivot = 1 << 200
     for h, A in enumerate(Acc):
         # Congruence by diag(r_i^(h/2)/floor(sqrt(r_i^h))).
@@ -143,8 +142,8 @@ def check(n, diag, radius, terms, factor, D):
         2 * D,
         "pivot >=",
         2 ** (min_pivot.bit_length() - 1),
-        "tail ppm <=",
-        tail,
+        "tail pivot >=",
+        2 ** (tail.bit_length() - 1),
         flush=True,
     )
 

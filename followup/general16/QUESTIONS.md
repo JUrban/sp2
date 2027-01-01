@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 09:36 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 10:44 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Test the unrestricted four-point angular gap with separate weights for each pair distance and higher harmonic degrees. Compare genuinely positive tetrahedron laws to the polynomial obstructions, using the geometry of multiple anchors to separate bad laws. The rank-ten cut for long caps works on a restricted set of chords. Revisiting those cases needs a mechanism that reaches higher ranks or continuous products.
+**First decision.** The full four-point angular obstruction has passed the first end-to-end check at 5000. The best prospects now involve either consistent conditional information from a fifth direction and higher, or geometry across centers. Use reoptimization before committing to any new limiting inequality. Study whether coupling the contact stars at neighboring centers can both defeat the angular measures and reach the annulus. The goal is the unrestricted packing bound.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

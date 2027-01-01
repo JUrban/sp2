@@ -1,6 +1,6 @@
 """Restore the trace shift, evaluate residuals, and check positivity after correction."""
 
-import sys
+import sys, os
 import forced as f
 import numpy as np
 from scipy import linalg
@@ -39,6 +39,38 @@ def recover(k, path):
     X = t["X"].copy()
     if t["t"] < 0:
         X -= 2 * float(t["t"]) * A[:, 0].toarray().ravel()
+    if "price" in t and t["price"] > 0:
+        from basis import bases
+
+        ref = dict(bases(k))
+        O = ((), (), (), (0,) * 8)
+        S = ((), (2,), (), (0,) * 6 + (2,))
+        T = ((), (2,), ((0, 2),), (0,) * 5)
+        total = np.zeros_like(X)
+        pos = 0
+        for ab, Q, s in K:
+            n = Q.shape[1]
+            r, c, w = f.tri(n)
+            for item, price in [(S, 1), (T, 21)]:
+                tag = (O, item)
+                if tag in ref[ab]:
+                    h = ref[ab].index(tag)
+                    z = Q[h] * s[h]
+                    total[pos : pos + len(r)] += price * w * z[r] * z[c] / 196
+            pos += len(r)
+        per = D.index(((0,) * 8, (0,) * 6 + (4, 4)))
+        v = A.T @ total
+        v[0] -= 1
+        v[per] += 1
+        assert np.max(abs(v)) < 1.0e-7
+        X += float(t["price"]) * total
+        if os.getenv("MIX"):
+            Y = np.load(os.getenv("MIX"))
+            Z = Y["X"].copy()
+            if Y["t"] < 0:
+                Z -= 2 * float(Y["t"]) * A[:, 0].toarray().ravel()
+            t0 = float(os.getenv("ALPHA", ".80"))
+            X = t0 * X + (1 - t0) * Z
     W = shift(A, p, X)
     print(
         "eigenvalues",

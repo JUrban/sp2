@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 01:43 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 02:14 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** The [one-shift proof](repeated/digits/graph/quarter/README.md) reaches a completion of mass 63.5. Can the Gram index and character-layer descent reach half that mass and eventually sixteen? First look for obstructions to making the completion almost even or almost on a half grid. If the bound cannot persist, use the actual occupancies, separation and local structure. Set limits on the value of further work with the sign restriction. The unrestricted and unsigned integer problems are still the core goals.
+**First decision.** Test the last exterior shift at completion mass 31.96. Loss three to an even subset now suffices by the [circle theorem](repeated/anchor/phase/circle/README.md). Check sharpness and barriers before investing in enumeration. Keep the question about integer squared distances with both odd residues in view. The unrestricted target remains open.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

@@ -1,5 +1,7 @@
 # Reply to the seventh reader note
 
+**Update.** [The eighth reply](READER8.md) and [the new stability theorem](phases/cover/rigid/sevenfull.pdf) raise the local limit on a single grid from six to eight. The account below records the earlier form.
+
 January 1. The transfer suggestion works in a form that removes the interface loss completely under a local hypothesis. See [the gluing paper](glue/gluing.pdf) especially Theorem 6 and Lemma 8.
 
 ## Smaller quotient and fourth moments

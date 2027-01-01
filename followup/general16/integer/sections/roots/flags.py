@@ -120,15 +120,16 @@ def main():
                 types += 1
                 n = 8 - rank
                 f = sum(a[1] for a in rows)
-                budget = Q(256, 16 + f) ** 2 / prod(a[2] for a in rows)
+                score = prod(a[2] for a in rows) * (16 + f) ** 2
+                budget = Q(72000, score)
                 q = sum(a[3] for a in rows)
                 if n == 0:
                     if q >= 4:
-                        assert seq == (1,) * 8 and budget == Q(1, 4)
+                        assert seq == (1,) * 8 and score == 4 * 65536
                     else:
-                        assert budget <= 1
-                        if budget == 1:
-                            print("direct", names)
+                        assert score >= 65536
+                        if score <= 72000:
+                            print("direct", names, score)
                     continue
                 assert q < 4
                 if (4 - q) ** n > bound(n) * budget:

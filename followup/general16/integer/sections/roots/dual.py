@@ -91,7 +91,12 @@ def representatives(G):
 
 def extend(G, D, cap, depth, stats):
     n = 8 - len(G)
-    assert n > 0 and inverse(G)[0] == D
+    assert inverse(G)[0] == D
+    if n == 0:
+        assert cap == Q(1125, 4) and D == 256
+        assert all(x % 2 == 0 for row in G for x in row) and all(G[i][i] % 4 == 0 for i in range(8))
+        stats[(depth, D, 0, 0)] += 1
+        return
     candidates = list(representatives(G))
     assert len(candidates) == D
     b = max(q for q, w in candidates)
@@ -110,7 +115,17 @@ def extend(G, D, cap, depth, stats):
         extend(A, int(D1), cap, depth + 1, stats)
 
 
+def report(name, stats):
+    print(name, *[f"D{d} q{a} child{c} x{stats[z, d, a, c]}" for z, d, a, c in sorted(stats)])
+
+
 def main():
+    stats = Counter()
+    # With no roots the projection starts with a single shortest vector.
+    cap0 = Q(72000, 16**2)
+    assert 6**8 > gamma(8) * cap0
+    extend([[4]], 4, cap0, 0, stats)
+    report("no-roots", stats)
     ranks = Counter()
     for t in systems(list(families()), 8):
         r = sum(x[1] for x in t)
@@ -119,16 +134,17 @@ def main():
         D = prod(x[2] for x in t)
         q = sum(x[3] for x in t)
         f = sum(x[4] for x in t)
-        cap = Q(256, 16 + f) ** 2
+        cap = Q(72000, (16 + f) ** 2)
         ranks[r] += 1
         if q >= 4:
             assert name == "A1" * 8 and q == 4 and D == 256
-            assert D // 4 == cap
+            assert D // 4 * (16 + f) ** 2 == 65536
             print(name, "one possible glue", D // 4)
         elif n == 0:
-            assert D >= cap
-            if D == cap:
-                print(name, "full root lattice", D)
+            score = D * (16 + f) ** 2
+            assert score >= 65536
+            if D <= cap:
+                print(name, "full root lattice", D, score)
         elif (4 - q) ** n * D <= gamma(n) * cap:
             if name == "A1" * 7:
                 # The only candidate has all seven half coordinates,
@@ -138,9 +154,7 @@ def main():
                 continue
             stats = Counter()
             extend(cartan(t), D, cap, 0, stats)
-            print(
-                name, *[f"D{d} q{a} child{c} x{stats[z, d, a, c]}" for z, d, a, c in sorted(stats)]
-            )
+            report(name, stats)
     print("ranks", sorted(ranks.items()), "total", sum(ranks.values()))
 
 

@@ -1,0 +1,617 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Counting on selected translates of Barnes-Wall},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SELECTED TRANSLATES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\Ff}{\mathbb F_2}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aff}{\operatorname{aff}}
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+Counting on selected translates of Barnes--Wall\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+Seven phases for density, five for rigidity, six sources for finite unions\par}
+\medskip
+
+Fix a Barnes--Wall lattice $B$ of minimum distance two in
+dimension sixteen. A \emph{phase} is one of its $256$ translates in
+the grid $G=B^*$. A packing is any set of centers with minimum
+separation two. Throughout, sites in each allowed phase may be used
+or left vacant arbitrarily.
+
+\section{Results}
+
+\begin{theorem}\label{main}
+A packing supported on any seven phases has upper center density
+at most $1/16$, giving packing density at most
+$\pi^8/(16\cdot8!)$. One full phase attains the bound.
+On any five phases, periodic equality implies periods $2B$ and
+even squared distances.
+\end{theorem}
+
+The density proof is by hand. We choose a phase where to receive
+weight from the packing. At most one source phase sends weight
+from the outer shell. An additional binary condition on the
+choice of receiver prevents overlaps among the small exclusions
+on this shell. Without that condition the local maximum can
+rise from $512$ to $528$ \cite{mixed}. We establish the existence
+of a suitable receiver by finite quadratic geometry.
+
+For five given phases call their periodic equality cases
+\emph{references}. There are finitely many since $2B$ is a common
+lattice of periods. The following estimates hold with absolute
+constants.
+
+\begin{theorem}\label{stable}
+Let a periodic packing in those five phases have center density
+$(1-\epsilon)/16$.
+\begin{enumerate}
+\item At a fraction at most $C(1+R)^{16}\epsilon$ of the sites
+of any fixed phase, the radius-$R$ patch disagrees with all
+references.
+\item Fix $d\in G$ with $|d|^2$ odd. At most a fraction
+$C(1+|d|)\epsilon$ of the sites $x$ of any fixed phase have
+$x,x+d$ both occupied.
+\end{enumerate}
+There are finite-sample versions with surface-order errors
+for fixed $R,d$.
+\end{theorem}
+
+\noindent The restriction to periodic equality is necessary.
+For example one may delete a finite number of sites of a full
+phase without changing density.
+\newpage
+
+Write $h(P,x)=4320-\#\{y\in P:|y-x|=2\}$ for the contact
+deficit of $x$ in a packing $P\subset G$. It is nonnegative
+by \cite[Theorem 2]{turn}. For finite $P$ put
+\[
+           U(P)=\{y\in G:\dist(y,P)\le\sqrt3\}.
+\]
+\begin{cor}\label{finite}
+If a finite packing $P$ lies in any six phases, it admits an
+injection into any prescribed phase with displacements at most
+$\sqrt3$. In particular $|U(P)|\ge256|P|$. If $P$ lies in
+any four phases, there is an absolute $b>0$ such that
+\[
+             |U(P)|\ge256|P|+b\sum_{x\in P}h(P,x).
+\]
+\end{cor}
+
+\section{Receivers and the local inequality}\label{local}
+
+Here are the grid facts we use. Write
+\[
+        D=G/B,\qquad q(\bar x)=|x|^2\bmod 2,\qquad
+        \beta(\bar x,\bar y)=2x\cdot y\bmod 2.
+\]
+Then $D$ is a split quadratic space of dimension eight over
+$\Ff$, with polar form $\beta$. The covolumes of $B,G$ are
+$16,1/16$, and $G$ has integral squared norms with minimum
+two. Each nonzero singular label $s$ contains a frame $A_s$
+of $32$ vectors of squared norm two, in sixteen orthogonal
+opposite pairs. Each nonsingular label $c$ contains a set
+$C_c$ of $512$ vectors of squared norm three. These are all
+the nonzero vectors in $G$ shorter than two. We use the
+descriptions of \cite[Section 2]{planes}, dividing the lengths
+there by $\sqrt2$, and the moment identities of \cite{mixed}.
+
+For a set $T\subset D$ of allowed labels call $z\in D$ a
+\emph{receiver} if one of the following holds.
+\begin{enumerate}
+\item All $q(t+z)$ for $t\in T$ vanish.
+\item Just one $h\in T$ has $q(h+z)=1$, and
+\begin{equation}\label{safe}
+          z\ne h+t+u\quad(t,u\in T\setminus\{h\},\ t\ne u).
+\end{equation}
+\end{enumerate}
+Write $B_z$ for the phase with label $z$. At each $y\in B_z$
+count weight $512$ for occupation of $y$, $16$ for each occupied
+site at squared distance two from $y$, and one for each at squared
+distance three. Each occupied site sends $512$ in total to $B_z$,
+by the frame and outer counts, including the case of its own phase.
+
+\begin{lemma}\label{weight}
+The weight received at each $y\in B_z$ is at most $512$. In
+case 2, if an inner neighbor of label $t$ with $q(t+h)=1$
+and any outer neighbor are both present, the inequality is strict.
+\end{lemma}
+\newpage
+\begin{proof}
+Assume $y$ vacant, since occupation rules out all neighbors
+being counted. Recenter at $y$. Let $P$ be the inner vectors
+and $Y$ the outer vectors, with $m=|P|$, $n=|Y|$. Inner vectors
+have pairwise products at most zero and hence $m\le32$.
+For detail, in the graph of strictly negative products, distinct
+components are orthogonal. A component of size $j$ has rank
+$j$ or $j-1$ by simplicity of the least Gram eigenvalue
+(apply Perron--Frobenius to a large scalar matrix minus its
+Gram matrix). A singular component has at least two members.
+Hence $m\le32$, with equality only on sixteen opposite pairs.
+This settles $n=0$, including case 1.
+
+Suppose $n>0$. We have $Y\subset C=C_c$ where $c=h+z$.
+For $r\in P$ write
+\[
+        F_r=\{v\in C:v\cdot r>1/2\},\qquad
+        P_i=\{r\in P:\beta(\bar r,c)=i\}.
+\]
+The sets $F_r$ are excluded from $Y$. Products with $C$ are
+in $\{0,\pm1\}$ on $P_0$ and $\{\pm1/2,\pm3/2\}$ on $P_1$,
+by the minimum of $G$ applied to $v\pm r$. Thus $P_0$ counts
+precisely the inner vectors whose original labels $t$ satisfy
+$q(t+h)=1$.
+
+We recall the exclusion counts with a short verification. For
+$v\in C$ let $a=v\cdot r$, $b=v\cdot s$ for $r,s\in P$ and
+$d=r\cdot s$. The moment identities are
+\[
+   \sum_C ab=96d,\qquad \sum_C a^2b^2=16(4+2d^2),
+   \qquad \sum_C ab^3=96d .
+\]
+The last follows by polarization. All odd moments vanish by
+antipodality. The exclusion indicators are
+\[
+    f_0(a)=\tfrac12(a^2+a),\qquad
+    f_1(a)=\tfrac14(a^2-1/4)(1+2a/3).
+\]
+Summing gives $96$ exclusions on $P_0$ and $16$ on $P_1$.
+For distinct $r,s$ summing the products gives
+\[
+ \begin{aligned}
+ \sum_C f_0(a)f_0(b)&=16+8d^2+24d\le16,\\
+ \sum_C f_0(a)f_1(b)&=2+4d^2+6d\le2 .
+ \end{aligned}
+\]
+The second bound uses $d\in\{0,-1/2,-1\}$ since $r+s$ is
+nonzero for roots of different types. Finally if $r,s\in P_1$
+both exclude $v$, then $|v-r-s|^2=1+2d\le1$. This forces
+$v=r+s$. Their labels then sum to $c$, in contradiction
+with \eqref{safe}. Thus the small exclusions are disjoint.
+\newpage
+
+Put $k=|P_0|$ and $\ell=|P_1|$. If $k=0$ we have finished.
+For $k>0$ we need more than $16m$ exclusions. For $m\le30$
+use the two Cauchy inequalities from \cite{transfer}. Let
+$U$ be the union of the $P_1$ exclusions, let $g(v)$ count
+$P_0$ exclusions at $v$ and write $H=\sum_U g$. Then
+\[
+ |U|=16\ell,\quad
+ \sum_C g=96k,\quad \sum_C g^2\le80k+16k^2,\quad H\le2k\ell .
+\]
+By Cauchy on $U$ and on the support of $g$ outside $U$ the
+number of further exclusions is at least
+\[
+ \frac{(96k-H)^2}{80k+16k^2-H^2/(16\ell)}
+ \ \ge\ \frac{k(96-2\ell)^2}{80+16k-k\ell/4}
+ \ >\ 16k .
+\]
+Omit the $H$ terms when $\ell=0$. The first ratio decreases
+up to $H=2k\ell$ since $(96k)H/(16\ell)\le12k^2$.
+For the strict step,
+$(96-2\ell)^2-16(80+16k-k\ell/4)$ decreases up to
+$\ell=30-k$ where it equals $16+8k$.
+
+For $m\ge31$, each opposite pair uses at most $1/8$ of
+the squared length of any $v\in Y$ in projection to its
+line, since both products are at most $1/2$. This rules out
+$m=32$. For $m=31$ the component rank count gives either
+fifteen pairs and a singleton or fourteen pairs and a singular
+triple. Indeed each independent component of size $j$ contributes
+$j$ to twice rank minus size and each singular one contributes
+$j-2$. In the first case the singleton must use at least
+$9/8$, so its product is $-3/2$ and all pairs use exactly
+$1/8$. This contradicts $k>0$. In a singular triple all
+pairwise products are $-1$. To see this, each is at least
+$-1$ and the Gram nullvector is strictly positive, so compare
+its quadratic form with $3I-J$, with $J$ all ones.
+The three products with $v$ sum to zero and belong to
+$[-1,1/2]$. Their squared sum is at most $3/2$, and the
+projection has squared norm one third of that sum. Thus
+$|v|^2\le14/8+1/2<3$, again impossible.
+\end{proof}
+
+In particular, at a tight receiver with an inner neighbor
+of the indicated type, all inner neighbors appear in
+opposite pairs. This is the source of rigidity below.
+
+\section{Choosing the receiver}\label{choice}
+
+\begin{lemma}\label{select}
+Every set of seven distinct labels in $D$ admits a receiver.
+\end{lemma}
+
+\newpage
+\begin{proof}
+Translate $T$ so that it contains zero. Put $W=\langle T\rangle$,
+$r=\dim W$, $R=W\cap W^\perp$, and $2k=r-\dim R$, the rank
+of $\beta$ on $W$. We have $3\le r\le6$. Consider functions
+on $W$ of the form
+\[
+       Q(x)=q(x)+L(x)+a\qquad (L\text{ linear},\ a\in\Ff).
+\]
+Call a pattern of values on $T$ compatible if it extends to
+such a $Q$, necessarily unique. Equivalently, on each even
+subset of $T$ adding to zero, its values sum to the same bit
+as those of $q$. These are exactly the dependencies between
+the columns $(1,t)$, $t\in T$.
+
+The number $N(Q)$ of $z\in D$ with $q(z+x)=Q(x)$ on $W$ is
+\begin{equation}\label{walsh}
+   N(Q)=2^{-r}\bigl(128+8S(Q)\bigr),\qquad
+   S(Q)=\sum_{x\in W}(-1)^{Q(x)} .
+\end{equation}
+Indeed we impose $\beta(z,\cdot)|_W=L$ and $q(z)=a$.
+Expand the former indicator as the character average over
+$W$ and use
+$\sum_{z\in D}(-1)^{q(z)+\beta(z,x)}=16(-1)^{q(x)}$
+by translation and the split type. Also $S(Q)$ vanishes
+unless $Q$ is constant on cosets of $R$, in which case
+$|S(Q)|=2^{r-k}$. This follows by squaring the sum and
+grouping terms by the difference of the arguments.
+There are at most $|R|$ solutions in $W$ since their differences
+lie in $R$. Every solution outside $W$ automatically satisfies
+\eqref{safe} for a singleton pattern.
+
+\paragraph{Rank three.}
+Only one point of $W$ is missing. For $\beta|_W=0$ take
+$Q=0$. Otherwise $R$ has dimension one. Take the indicator
+of the coset of $R$ through the missing point. It has the
+correct polar form since on a binary plane the indicator
+of a point has the unique nonzero alternating polar form.
+It marks just one point on $T$ and $N(Q)=20>|R|$.
+
+\paragraph{Rank four.}
+There are two independent affine relations. Their three
+nonzero combinations have even supports of size at least four.
+All three nonzero column types in the two-row relation
+matrix occur. Indeed if one were missing, a change of basis
+would give disjoint rows, impossible on seven points.
+Therefore we can match both relation sums by the all-zero
+pattern or by marking a single point.
+\newpage
+For zero polar rank take $Q=0$. For rank two a negative
+sum $-8$ would leave just four zeros in $W$, too few for
+our pattern. Thus $N(Q)\ge8>|R|=4$. For rank four one has
+$N(Q)\ge6>|R|=1$.
+
+\paragraph{Rank five.}
+There is one affine relation, with support $H$ of size four
+or six. Every compatible pattern with at most one mark has
+$N(Q)>0$. Indeed zero would require $S(Q)=-16$ and $k=1$,
+so the zero set would be one coset of the three-dimensional
+radical. But any six members of $T$ span affinely at least
+four dimensions.
+
+If $\sum_{t\in H}q(t)=0$, use the all-zero pattern.
+Otherwise each singleton $h\in H$ works for compatibility.
+Suppose \emph{every} solution for \emph{every} such mark
+violates \eqref{safe}. In particular all these solutions
+lie in $W$. Write $Q_h$ for the extension with mark $h$.
+Each $Q_h+Q_{h'}$ is affine with linear part vanishing on
+$R$, since both are translates of $q$ by elements of $W$.
+These sums span all affine functions vanishing on $T\setminus H$.
+Indeed the allowed values on $H$ are exactly the even words.
+Thus
+\[
+        R\ \subset\ \langle a+b:a,b\in T\setminus H\rangle ,
+\]
+since every linear function vanishing on the right can be
+made zero on $T\setminus H$ by adding a constant.
+
+The radical has positive odd dimension. Hence $|H|=4$ and
+$\dim R=1$. The three outside labels have three distinct
+nonzero pair differences, so after translation we may write
+$T\setminus H=\{0,v,w\}$ with $R=\langle v\rangle$.
+Now $N(Q_h)\ge2$ by \eqref{walsh}. For every $h\in H$ there
+must be two solutions $z,z+v$ in $W$. Thus $z+h$ and
+$z+v+h$ are sums of pairs in $T\setminus\{h\}$.
+This latter set is an affine basis, so the pair representations
+differ exactly by exchanging $0$ and $v$. Indeed their symmetric
+difference must be the unique even subset with sum $v$.
+One representation is therefore $0+t$ with $t\ne h$.
+For its solution $z'=h+t$ we obtain
+\[
+                      q(h)=q(z'+t)=0 .
+\]
+This holds for every $h\in H$, contradicting the odd sum
+on $H$, unchanged under translation.
+\newpage
+
+\paragraph{Rank six.}
+Now $T$ is an affine basis. Let $Q$ fit the all-zero pattern.
+If $N(Q)=0$, then $S(Q)=-16$, so $\dim R=2$ and $Q$
+is constant on cosets of $R$. Write the nonzero basis members
+as $e_1,\ldots,e_6$ and use the dual basis $L_i$. Choose $i$
+so that $L_i|_R$ is neither zero nor $q|_R$, possible because
+the restrictions span $R^*$. Then $Q+L_i$ marks just $e_i$
+and has sum zero, so it admits two solutions. Neither is in
+$W$ since for $z\in W$ the linear change of $q(z+x)$ under
+shifts of $x$ by elements of $R$ is $q|_R$. This proves
+the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the density assertion in Theorem~\ref{main}]
+Choose a receiver by \Lem{select}, enlarging the allowed
+set to seven labels first if necessary. All weight from a
+ball of radius $s$ reaches the concentric ball of radius
+$s+\sqrt3$. By \Lem{weight}, the number of occupied sites
+in the first ball is bounded by the number of sites of
+the receiver phase in the enlarged ball. The latter is
+$\vol(B_s)/16+O((1+s)^{15})$ uniformly in the center.
+\end{proof}
+
+\section{Five phases at equality}\label{rigid}
+
+We now use all available receivers. A packing $X$ on phases
+$T$ is \emph{tight} if each site in each receiver phase has
+weight $512$. When a receiver of the first kind exists,
+tightness implies periods $2B$, even squared distances and
+center density $1/16$, by the full-weight lemma of \cite{even}
+after translation. That argument uses the finite Fourier test
+on $G/2B$ and a Euclidean Fourier inequality. We will also
+use the simpler consequence of the finite test alone that a
+packing with periods $2B$ and center density $1/16$ has
+even squared distances \cite{torus}.
+
+\begin{lemma}\label{all}
+For five phases every tight packing is a reference, has
+periods $2B$ and has even squared distances.
+\end{lemma}
+\begin{proof}
+Assume there is no receiver of the first kind. Translate
+the labels to include zero and put $W=\langle T\rangle$.
+If $\dim W=4$ the all-zero pattern extends, and $S(Q)>-16$
+since $Q$ has a zero. This would give a receiver of the
+first kind. Thus $\dim W=3$. The unique affine relation has
+four-point support $H$ and $\sum_H q=1$ since otherwise the
+all-zero pattern again works. In particular $\beta|_W$
+has rank two.
+\newpage
+
+Fix $t\in T$. Choose $h\in H$ with $q(t+h)=1$, possible since
+$\sum_{u\in H}q(t+u)=1$. Mark $h$ alone. The extension $Q$
+has $|S(Q)|\le4$ and hence $N(Q)\ge12$. At most two solutions
+are in $W$. Every remaining solution $z$ is a receiver with
+$s=z+t$ nonzero singular.
+
+We claim that two of these $s$ have $\beta(s_1,s_2)=1$.
+Otherwise their span $V$ is totally isotropic of dimension
+at most four. The $s$ all lie in a single affine coset of
+$W^\perp$. If the coset misses zero its intersection with
+$V$ has at most eight elements. If it contains zero then
+$V\subset W^\perp$, a five-space of polar rank four,
+so $\dim V\le3$. Both alternatives contradict having at
+least ten distinct $s$.
+
+For each of those two labels $s_i$ and $a\in A_{s_i}$, every
+occupied site $x$ of label $t$ gives a vacant receiver site
+$y=x+a$ with an inner neighbor odd to $h$. By strictness in
+\Lem{weight} there are no outer neighbors at $y$. Its inner
+neighbors are therefore sixteen opposite pairs. In particular
+$x+2a$ is occupied. These shifts preserve the label $t$
+and occur in both signs.
+
+For clarity, $2A_{s_1}$ and $2A_{s_2}$ together generate
+a group containing $2B$ \cite[Section 4]{even}. Use one
+root from each line of the first frame as a basis. The
+first frame generates the integer coordinates, containing
+the even-sum lattice $D_{16}\subset B$, of index $32$ in
+$B$ by covolume. All members of the second frame have
+coordinates $\pm1/4$, since their products with the first
+frame lines are odd halves with squared sum four. Their
+differences from any fixed member belong to $B$ and give
+$32$ distinct residues modulo $D_{16}$. This proves the
+generation claim.
+
+Thus the occupied part of every phase $t$ has periods $2B$.
+Counting weight over a period gives center density $1/16$.
+The finite Fourier test stated above gives even squared distances.
+\end{proof}
+
+A periodic packing of center density $1/16$ is tight by summing
+the weight over common periods for each receiver. This proves
+the remaining assertion of Theorem~\ref{main}. Conversely the
+lemma identifies all globally tight packings, including those
+for which no periods are assumed at the outset.
+\newpage
+
+\section{Quantitative and finite consequences}
+
+\begin{proof}[Proof of Theorem~\ref{stable}]
+Call a site of a receiver phase bad if the weight there is
+less than $512$. In a period the number of bad sites in any
+one receiver phase is at most $512\epsilon$ times the size
+of the phase in that period. This follows by summing the
+integer shortages. For a finite sample in any radius-$s$
+ball the corresponding upper bound is
+\begin{equation}\label{sample}
+                512(N_s-n_s)_++O((1+s)^{15}),
+\end{equation}
+where $N_s$ counts sites of $B$ and $n_s$ counts occupied
+sites there, both in the same ball. This follows by translating
+the ball by the finitely many displacements used for the count.
+There are at most $256$ receivers.
+
+Here are the compactness details, as in \cite{planes}.
+Take a basis of $G$ with longest step $a$. Choose $l$ large enough
+that a ball of radius $l$ about any grid site includes all residue
+classes modulo $2B$. Thus distinct references disagree in every
+such ball. There is a fixed $l'>l+2a$ such that absence of bad
+sites in a radius-$l'$ ball about any grid site ensures agreement
+with some reference in the concentric radius-$(l+2a)$ ball.
+Indeed, otherwise translate by elements of $B$ to keep the centers
+in a finite set and pass to a subsequence stabilizing on every
+bounded piece of the grid, with the bad sites arbitrarily far
+away. The limit is a tight packing, contradicting \Lem{all}.
+All constants can be uniform over the finitely many choices of
+labels.
+
+Such a local reference is unique. For centers one basis step
+apart the two identifications must agree by overlap. Join a grid
+site to all grid sites of its radius-$R$ ball by basis paths
+staying within $O(1+R)$ of the site. Without any bad site
+in the enlarged ball, including the fixed recognition margin,
+the whole patch agrees with one reference. There are
+$O((1+R)^{16})$ possible translations from the site to such a
+bad site. For the odd pair use just one translated path of length
+$O(1+|d|)$ from $x$ to $x+d$. A bad site must occur within
+$l'$ of that path, since no reference contains an odd pair.
+This gives $O(1+|d|)$ possible translations. Summing proves
+the periodic estimates. By \eqref{sample}, for the corresponding
+counts with initial site in the sample ball, replace $\epsilon$
+in those estimates by $(N_s-n_s)_+$ and add an error of order
+$(1+s)^{15}$ with constant depending on $R$ or $d$.
+\end{proof}
+\newpage
+\begin{proof}[Proof of Corollary~\ref{finite}]
+Write $U_t(P)=U(P)\cap B_t$. Insert widely separated periodic
+copies of $P$ into $B_t$, deleting the copies of $U_t(P)$
+from that phase. One can use periods $jB$ with $j$ sufficiently
+large. The resulting set is a packing since distances on
+the grid strictly below two are at most $\sqrt3$. For six
+source phases this uses at most seven phases, so counting
+over a period gives $|U_t(P)|\ge|P|$ by Theorem~\ref{main}.
+The same holds for every subset of $P$, giving the injection
+by Hall's theorem. Sum over $t$ for the union bound.
+
+For four source phases the insertion uses at most five phases.
+On any five phases every periodic packing $X$ satisfies
+\[
+           M-256N\ge\kappa\sum_{x\in X}h(X,x)
+\]
+for an absolute $\kappa>0$, with $M$ grid sites, $N$ occupied
+sites and the sum over occupied sites per period. Indeed every
+reference has all contact counts $4320$ by \cite{shell}.
+Theorem~\ref{stable} at radius two bounds the number of
+exceptions by $O(\epsilon M)$, and each deficit is at most
+$4320$. Here $\epsilon M=M-256N$.
+
+As in \cite{turn}, let $a_t(P,x)$ count sites of $B_t$ at
+distance two from $x$ and at least two from every point of
+$P$. These give exactly the new contacts for $x$ in the
+insertion into $B_t$. Thus
+\[
+ |U_t(P)|-|P|\ \ge\ \frac{\kappa}{256}
+       \sum_{x\in P}\big(h(P,x)-a_t(P,x)\big).
+\]
+Using $\sum_t a_t(P,x)\le121h(P,x)$ from
+\cite[Theorem 2]{turn} gives the claim with $b=135\kappa/256$.
+\end{proof}
+
+\paragraph{Scope.}
+The selection argument does have a limit. Take all eight labels
+of a three-space on which the polar rank is two. The restriction
+of $q(z+\cdot)$ has at least two ones there, by the character
+sum in \Sec{choice}. Thus this eight-set admits no receiver
+of the specified kinds. This concerns the method only.
+
+\begin{thebibliography}{9}\small
+\bibitem{planes} \emph{Packing on four Barnes--Wall phases in
+a binary plane}. Research draft, January 2027.
+\bibitem{mixed} \emph{The two short shells of the reciprocal
+Barnes--Wall grid}. Research draft, December 2026.
+\bibitem{transfer} \emph{Pair charges between short shells of
+the Barnes--Wall grid}. Research draft, December 2026.
+\bibitem{even} \emph{Stability on the even part of the reciprocal
+grid}. Research draft, December 2026.
+\bibitem{torus} \emph{Packing on the reciprocal Barnes--Wall grid
+with doubled Barnes--Wall periods}. Research draft, December 2026.
+\bibitem{shell} \emph{All shells seen from a vacancy}.
+Research draft, January 2027.
+\bibitem{turn} \emph{Finite unions, contact deficits and whole cells
+in sphere packing}. Research draft, January 2027.
+\end{thebibliography}
+\end{document}

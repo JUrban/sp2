@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 07:33 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 07:53 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** The [direct test of the 24-cell method](angular/four/range/fourbounds.pdf) and the [companion comparison](angular/four/frames.pdf) now have large certified gaps. Separate sign certificates from actual probability measures, and exact signs from exact kernel positivity in every degree. Complete the comparison to 6999, then prioritize input from realizability constraints that survive support changes, including integer counts. Test local overloads on periodic examples and examine the exceptional caps in the complementary bands. A technique for the general density gap is still the target.
+**First decision.** The 24-cell cutoffs remain above 6999 with exact signs. All four periodic examples now have [counts and means](overload/README.md). Test automatic geometry cuts where the global kernel could give a sharp theorem, starting on complementary-band stars. Study how the mass and the rational grid constrain exceptional caps. Keep the unrestricted problem in view.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

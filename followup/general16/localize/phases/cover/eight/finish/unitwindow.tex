@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Eight phases at contact midpoints},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}EIGHT PHASES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\Ff}{\mathbb F_2}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+{\noindent\Large\sffamily\bfseries\color{ink}
+Eight phases at contact midpoints\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+A finite proof on the reciprocal Barnes--Wall grid\par}
+\medskip
+
+Fix the Barnes--Wall lattice $B$ of minimum distance two in
+dimension sixteen. A \emph{phase} is one of its $256$ translates in
+the grid $G=B^*$. We work with centers of unit balls. Each site
+of each allowed phase may be used or left vacant subject only to
+separation by at least two.
+
+\begin{theorem}\label{main}
+On \emph{any eight} phases the upper center density is at most
+$1/16$, giving packing density at most $\pi^8/(16\cdot8!)$.
+One full phase attains the bound. Moreover a finite packing
+on \emph{any seven} phases can be injected into any prescribed
+phase with displacements at most $\sqrt3$.
+\end{theorem}
+
+The eight labels need not be an affine subspace. This extends
+the seven-phase density result of \cite{select}, where we
+chose a phase on which to count neighbors. The new ingredient
+is a second kind of count centered at the midpoint of a contact.
+Its two shells have squared radii one and two. The radii for the
+earlier method were zero, two and three in squared units.
+
+\paragraph{Certificate.}
+In the notation of \cite{select}, a suitable receiver solves
+the density problem directly. A binary enumeration leaves
+$12\,592$ labeled cases without such a receiver in the chosen
+list of coordinate systems. These reduce to $77$ representatives.
+For each one there are two orientations to check. All $154$
+resulting contact tests hold by integer computation. The
+verification only needs the four files
+\code{scan.cpp}, \code{windows.py}, \code{placements} and
+\code{replay.sh}, together with the two short expected logs.
+No numerical optimization or graph library is required.
+
+\paragraph{Limitations.}
+This result still restricts the allowed labels. For instance
+with all phases present one can take both signs on two
+complementary hyperplanes in the outer shell below, obtaining
+$32$ sites where the method needs $16$. The unrestricted
+packing problem and even the problem for the full grid
+remain open here. We give no rigidity assertion on eight
+phases. On five phases \cite{select} proves local stability
+and rigidity at periodic equality.
+\newpage
+
+\section{The contact test}
+
+Use the coordinates of \cite{halves}. Index the sixteen
+coordinates by $V=\Ff^4$, writing $e_j$ for their unit vectors.
+With $D_{16}$ the integer vectors of even sum and $A$ the binary
+affine functions on $V$, we have
+\[
+          G=D_{16}+\tfrac12 A.
+\]
+The label of $u+c/2$ with $u\in D_{16}$ and $c\in A$ is
+\[
+        (f,b)\in D=V^*\oplus V,\qquad
+        f=\text{linear part of }c,\qquad b=\sum_{i\in V}u_i i .
+\]
+This is additive since any intersection of two affine words
+has zero index sum. Its kernel is $B$ and squared length modulo
+two is $q(f,b)=f(b)$. In particular $D$ is a split quadratic
+space of dimension eight. Write $\beta$ for its polar form.
+
+Take the midpoint $o=e_0$ between $0,2e_0\in B$, and all
+its translates by $B$. Here are the candidate positions
+relative to $o$.
+\begin{itemize}
+\item In a phase $(0,b)$ take the two vectors $\pm e_b$.
+\item In a phase $(f,b)$ with $f\ne0$, let
+$H=\{i:f(i+b)=0\}$. Take the sixteen vectors
+\begin{equation}\label{positions}
+            y=\frac12\sum_{i\in H}(-1)^{\ones_{i\in N}}e_i,
+     \qquad N\subset H,\qquad |N|\text{ odd},\qquad \sum_{i\in N}i=b .
+\end{equation}
+\end{itemize}
+
+Indeed $o+y$ belongs to the indicated phase. There are sixteen
+choices in \eqref{positions} because the linear map sending a
+subset to its parity and index sum has rank four on the affine
+three-space $H$. Its columns $(1,i)$ have span containing
+$(1,b)$. The vectors in a single such phase lie on eight
+orthogonal lines, in opposite pairs. For distinct nonopposite
+ones this follows by applying the minimum of $B$ to their
+sum and difference.
+
+For a fixed label set $T$ count eight units per occupied
+inner position and one per occupied outer position. Each
+occupied site sends sixteen units to the midpoints $o+B$.
+At a midpoint, two occupied inner positions must be opposite
+and leave no outer points. With a single occupied inner
+position $u$, each occupied outer vector must have product
+$-1/2$ with $u$, by separation and its coordinates. Distinct
+occupied outer vectors have nonpositive product, so if there
+are $n$ such vectors,
+\[
+                     n^2/4\le\Big|\sum y\Big|^2\le2n .
+\]
+Thus $n\le8$ and the total is again at most sixteen.
+\newpage
+We call $T$ successful in this test if among all its outer
+positions there are no seventeen with pairwise nonpositive
+products. It then suffices for sharp density, since each
+midpoint receives at most sixteen units. In any ball of
+radius $s$ the count of occupied sites is bounded by the
+count of $o+B$ in the concentric ball of radius $s+\sqrt2$,
+at most $\vol(B_s)/16+O((1+s)^{15})$ uniformly in the center.
+The same conclusion holds after any grid isometry and
+translation of the labels.
+
+\section{Which orientations suffice?}\label{orient}
+
+Let $E=0\oplus V$. For $g\in O(D,q)$ put
+\[
+        \nu(g)=\dim\proj_{V^*}(gE)\pmod 2 .
+\]
+\begin{lemma}\label{move}
+The function $\nu$ is additive on products. Every $g$ with
+$\nu(g)=0$ is induced by an orthogonal automorphism of $G$.
+\end{lemma}
+\begin{proof}
+The stabilizer of $E$ consists of linear index permutations
+and shears $(f,b)\mapsto(f,b+Tf)$ with $T$ alternating, and
+their products. This follows by writing the blocks and
+imposing preservation of $f(b)$. These transformations all
+lift. For the shears flip the coordinates on binary planes.
+For a plane with directions $u,v$ the change in $b$ is
+$f(u)v+f(v)u$, and taking pairs of basis vectors gives all
+alternating maps \cite[Section 3]{halves}.
+
+For any maximal totally singular four-space $W$ let $A_0$ be
+its projection on $V^*$. Then $W\cap E=0\oplus A_0^\circ$
+by dimension, with the circle denoting the annihilator.
+The second components of linear lifts of $A_0$ specify
+an alternating form on $A_0$, extendible to $V^*$ by
+completing an alternating matrix. Thus a shear and linear
+index permutation take $W$ to the space obtained from $E$
+by exchanging the components on $\dim A_0$ individual bits.
+Consequently the stabilizer and single-bit exchanges generate
+$O(D,q)$.
+
+Every single-bit exchange toggles the projection parity for
+\emph{every} such $W$. On deleting the dual bit from the
+projection, the rank drops by one exactly when the corresponding
+basis vector of $V^*$ lies in $A_0$. In that case the replacement
+bit from $b$ vanishes on the kernel of the shortened projection,
+by singularity. Otherwise it is nonzero already on
+$0\oplus A_0^\circ$. Thus the exchange changes rank by one.
+Stabilizer elements preserve rank, proving additivity.
+\newpage
+
+Finally if $\nu(g)=0$, the coordinate lemma of
+\cite[Lemma 3]{halves} gives a grid automorphism sending
+$gE$ to $E$. That construction uses sign changes and
+products of two or four one-bit Walsh transforms. Composing
+its label action with $g$ gives an element of the stabilizer,
+so $g$ itself lifts.
+\end{proof}
+
+For the finite search, we identify two ordered sets of
+labels if, up to permutation, they have the same pairwise
+values $q(t_i+t_j)$ and the same affine dependencies, namely
+even subsets summing to zero.
+\begin{lemma}\label{match}
+This identification implies equivalence under translation
+and $O(D,q)$. For one representative, two successful
+placements using isometries of opposite $\nu$ suffice to
+prove sharp density for the entire class.
+\end{lemma}
+\begin{proof}
+After translating the initial points to zero we have an
+isometry of their linear spans by the two conditions.
+It extends to the ambient spaces. To see the extension
+directly, for a subspace $W$ of dimension $r$ the number
+of $z\in D$ with $q(z+x)=Q(x)$ on $W$ for
+$Q=q|_W+L+a$, $L$ linear and $a$ constant, is
+\begin{equation}\label{walsh}
+   2^{-r}\left(128+8\sum_{x\in W}(-1)^{Q(x)}\right).
+\end{equation}
+This follows by imposing $q(z)=a$ and averaging the
+characters for $\beta(z,\cdot)|_W=L$, using the Gauss
+sum $16$ of $q$ on $D$. Both this count and the count
+inside $W$ are identical for the isometric spaces. Hence
+a vector outside either space has a counterpart outside
+the other with the required data. Extend one dimension at
+a time.
+
+To use the placements, compose the equivalence to the
+representative with whichever placement has the same
+linear-part parity. The resulting linear part lifts
+by \Lem{move}. All label translations lift by definition.
+\end{proof}
+
+\section{Finite reduction}
+
+We give details of both checks, so the enumeration can be
+reproduced independently. The older test, \cite[Lemma 4]{select},
+applies if some $z\in D$ has $q(z+t)=0$ for all $t\in T$,
+or if just one $h\in T$ has $q(z+h)=1$ and
+\begin{equation}\label{ex}
+         z\ne h+t+u\quad(t,u\in T\setminus\{h\},\quad t\ne u).
+\end{equation}
+We use only its local inequality and outgoing count.
+\newpage
+
+\subsection*{Binary enumeration}
+
+The first program, \code{scan.cpp}, translates one label
+to zero and takes the remaining labels of an affine basis
+as $e_1,\ldots,e_r$ in $\Ff^r$. Here $3\le r\le7$. Enumerate
+the additional $7-r$ distinct labels outside the affine basis,
+keeping the lexicographically first list under permutations
+of the affine basis. List all possible restrictions
+$q|_W=b+\ell$, where $b$ runs through sums of square-free
+quadratic monomials $x_ix_j$ with $i<j$, and $\ell$ is linear.
+The basis has merely fixed coordinates on the abstract span.
+
+Compute the character sums
+$F(L)=\sum_x(-1)^{b(x)+L(x)}$ by successive butterflies.
+If some $|F(L)|>16$ the restriction is impossible by
+\eqref{walsh}, choosing the constant for negative count.
+If $F(\ell)=-16$ the count for the restriction itself is
+zero, impossible since $z=0$ realizes it.
+
+For each of the nine patterns (zero or a specified singleton)
+the values on the affine basis determine a unique $Q=b+L+a$.
+Test the extra labels for agreement, then use \eqref{walsh}
+to count solutions. For a singleton subtract the number of
+\emph{distinct} forbidden locations $z$ in \eqref{ex} among
+these solutions. Each forbidden location is already in $W$.
+With $\beta_z$ the functional given by the polar form of $b$
+paired with $z$, it is counted for just $\ell=L+\beta_z$,
+and only if $b(z)+\ell(z)=a$. A positive remainder or a
+solution to the zero pattern settles that configuration.
+The totals are as follows.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$r$ & Extra lists & Restrictions tested & Remaining\\
+\midrule
+3 & 1 & 64 & 56\\
+4 & 6 & $6\,144$ & 896\\
+5 & 6 & $195\,486$ & $8\,260$\\
+6 & 3 & $5\,838\,168$ & $3\,380$\\
+7 & 1 & $176\,377\,600$ & 0\\
+\midrule
+ & 17 & $182\,417\,462$ & $12\,592$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each residual row records $r$, the bit mask of $b$ in
+lexicographic order of index pairs, the bit mask of $\ell$,
+and the eight point labels in the chosen coordinates.
+In all masks the first coordinate uses the low bit.
+\newpage
+\subsection*{Contact verification}
+
+The second program, \code{windows.py}, reads the residual
+rows and the file \code{placements}. Each line of the latter
+contains eight labels of a representative in $D$, then two
+lists of nine bytes written as integers. In $D$ write $(f,b)$
+as $16f+b$, identifying each component with a four-bit word
+and using the binary dot product. Each nine-byte list gives a
+translation followed by the images of the eight unit vectors
+for a linear map. Apply the linear map first, then translate.
+
+The program checks each map for bijectivity and preservation
+of $q$ on all $256$ words. It checks the two parities via
+the size of the first projection of the image of $E$. Each
+residual row must match a representative by an actual relabeling
+of its eight points preserving all affine dependencies and all
+squared-distance parities, as in \Lem{match}.
+
+For each placement generate the vectors \eqref{positions} and
+test scalar products by counting opposite signs on common
+coordinates. To exclude $k$ mutually nonpositive vectors, remove
+successively $k-1$ greedy sets of pairwise positive products.
+If this empties the list, no such choice exists. Otherwise
+branch on the first remaining vector in the putative choice,
+retaining all candidates of nonpositive product with that
+vector except earlier branches. Recurse for $k-1$ and require
+that the target never reaches zero. The initial target is
+$17$. The $154$ tests take $988\,840$ nodes in total and
+the largest uses $69\,194$.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Each configuration passes one of the two density tests,
+allowing for the two orientations by \Lem{match}.
+For the injection, let $P$ be any finite packing on seven
+phases. Insert widely separated periodic copies of $P$ in
+the target phase, deleting the target sites at distance
+strictly below two from the copies. This uses at most eight
+phases. The bound just proved requires at least $|P|$ deletions
+per copy, all at distance at most $\sqrt3$ by integrality.
+The same applies to every subset of $P$, proving the injection
+by Hall's theorem.
+\end{proof}
+
+\paragraph{Reproduction.}
+Run \code{bash replay.sh} with a C++20 compiler and
+Python 3.10 or later. To add bounds and undefined-behavior
+checks, set \code{SANITIZE=1}.
+
+\begin{thebibliography}{9}\small
+\bibitem{select} \emph{Counting on selected translates of
+Barnes--Wall}. Research draft, January 2027.
+\bibitem{halves} \emph{Two forbidden distances on the reciprocal
+Barnes--Wall grid}. Research draft, December 2026.
+\end{thebibliography}
+\end{document}

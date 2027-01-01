@@ -61,6 +61,10 @@ def prepare(d):
 def compare(d):
     N, H, T = prepare(d)
     f = verify(d)
+    if d == 12:
+        assert f < Q(8326950, 1000)
+    if d >= 14:
+        assert f < Q(8313781, 1000)
     print("new functional", N, d, "triple parameters", len(T), flush=True)
     w = build(N, H, T)
     assert w.d == d and w.d1 == d

@@ -1,0 +1,574 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Four-point polynomial bounds for kissing in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}POLYNOMIAL MOMENTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\sos}{\mathrm{SOS}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\sphere}{\mathbb S^{15}}
+\newcommand{\ug}{\mathbf u}
+\newcommand{\M}{\mathcal M}
+\begin{document}
+\noindent{\color{ink}\huge\bfseries Four-point polynomial bounds for kissing\\[2pt]in dimension sixteen\par}
+\vspace{2mm}
+\noindent{\sffamily\color{leaf}ON THE COST OF CERTIFYING SIGNS BY SUMS OF SQUARES}
+\vspace{4mm}
+
+\noindent
+The Barnes--Wall construction has 4320 directions. In dimension four,
+\href{https://arxiv.org/abs/2404.18794}{de Laat, Leijenhorst and de Muinck Keizer}
+used positive kernels on pairs and sums of squares in six variables to
+prove optimality of the 24-cell. How much does their polynomial
+method improve on two-point bounds in dimension sixteen?
+At the same degrees, we obtain a limit on the possible improvement
+of less than $0.53\%$.
+
+\begin{theorem}\label{th:main}
+Consider program (4.1) of the cited paper on $\sphere$ with maximum
+product $1/2$, using the symmetric sums of squares of their Section~4,
+specified in \Sec{sec:setup}. Let $B$ be the infimum in this
+semidefinite program. The following intervals contain $B$. Here
+$d_1$ caps the size of the representation, $d_2$ caps the degree in
+the endpoints and $\delta$ is the degree budget for checking signs.
+\end{theorem}
+\begin{center}
+\begin{tabular}{ccccl}
+\toprule
+$d_1$ & $d_2$ & $\delta$ & Lower limit & Two-point upper limit\\
+\midrule
+8&8&8&$60384/7$&$60384/7$\\
+10&10&10&8364&8364\\
+12&12&12&8326&$<8326.950$\\
+14&14&14&8313&$<8313.781$\\
+\textbf{14}&\textbf{16}&\textbf{16}&\textbf{8270}&$<8313.781$\\
+16&16&16&8270&$<8313.781$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The bold row uses precisely the cutoffs used for the 24-cell. Its
+lower limit persists for the stronger last row. We use a linear
+functional on Gram polynomials, with moments chosen to imitate sums
+over a fixed number of directions. All required positive matrices
+are checked in exact arithmetic. Only 47 rational parameters are
+needed in the largest example.
+
+\smallskip
+\noindent{\bfseries Scope.}
+The lower limits concern the method of proof. They give no new
+configurations of points. The relaxation requires a particular
+certificate for each sign. Requiring the actual sign without this
+restriction, using different generators for nonnegative polynomials,
+or raising the degrees could yield stronger bounds. A companion
+note, \emph{Four-point tests for the kissing number in dimension
+sixteen}, instead uses probability measures for comparisons with
+exact signs. Throughout, the four points are directions around
+a common centre in the packing interpretation.
+\newpage
+\section{The program and the tests}\label{sec:setup}
+
+Let $I$ be the collection of subsets of $\sphere$ of size at most
+two satisfying the product restriction. A kernel $K$ in the polynomial program on $I$ gives polynomials
+\[
+  p_k(S)=\sum_{A,B\in I,\ A\cup B=S}K(A,B),\qquad |S|=k\le4,
+\]
+in the off-diagonal entries $u_{ij}$ of the Gram matrix $G$ of $S$.
+One minimizes $p_0$ subject to positivity of the kernel,
+$p_1\le-1$ and $p_k\le0$ on feasible tuples for $2\le k\le4$.
+Indeed, for a code $C$, summing over all subsets of $C$ gives a
+nonnegative number at most $p_0-|C|$.
+
+\subsection{Polynomial signs}
+
+Use $d=d_2=\delta$ even. For each of $k=2,3,4$ take these generators.
+\begin{enumerate}
+\item Include the constant 1.
+\item On the list $(1+u_{ij})(1-2u_{ij})$ of length $\binom k2$,
+include all elementary symmetric polynomials of positive degree.
+\item For $k\ge3$ do the same on the list of principal minors
+of $G$ of order three. For $k=4$ include $\det G$.
+\end{enumerate}
+The harmless factor 2 in the edge list keeps the arithmetic integral.
+Every generator $g$ is nonnegative on feasible tuples.
+The program requires polynomial identities
+\begin{equation}\label{eq:sos}
+    -p_k=\sum_g g \sum_j f_{gj}^2,\qquad
+          2\deg f_{gj}+\deg g\le d .
+\end{equation}
+All degrees in this subsection refer to Gram variables.
+The sums of squares may be assumed invariant by averaging.
+For two points this is the usual exact interval test at even degree.
+For more points the symmetric generators affect the relaxation at
+finite degree. In particular an individual edge factor on four
+vertices does not appear alone.
+
+\subsection{Kernel features}
+
+The kernels at the stated Fourier cutoffs are sums of inner products
+of features. We need only the following inclusions.
+Each scalar feature on the empty set is constant, on a singleton
+it is a polynomial of degree at most $d_1$, and on a pair $\{x,y\}$
+it is a symmetric polynomial in $x,y$ of total degree at most $d$.
+Conversely all positive spherical kernels of degree at most $d_1$ on
+singletons are available, with coupling to the empty set in degree zero.
+
+For the first inclusion use the functions in Section~2.3 of the cited
+paper. In signature $(p,q)$, the frame is $(x+y)/|x+y|,(x-y)/|x-y|$.
+The two columns in the determinant and symmetric powers occur
+$p-i,q+i$ times respectively. Their norm factors restore $x+y,x-y$.
+The remaining factor is $(x\cdot y)^j$ with $p+q+2j\le d$.
+The parity $q+i$ even gives the symmetry. The singleton statement
+is the ordinary addition formula in signature $(p,0)$.
+\newpage
+\section{A formal substitute for code sums}\label{sec:sums}
+
+Use moments on four vertices up to total degree $d$ in the six
+products. Let $Y$ be a permutation-invariant linear functional
+on this space, normalized by $Y(1)=1$. Restrict it to fewer vertices
+by ignoring variables. The first requirement is
+\begin{equation}\label{eq:positive}
+    Y(gf^2)\ge0\qquad
+    (2\deg f+\deg g\le d)
+\end{equation}
+for the three lists above, each on its own number of vertices.
+
+For any real $N>3$ and a sum over ordered distinct indices of
+length $k\le4$, assign the value
+$\fall Nk\,Y(f)$ with $\fall Nk=N(N-1)\cdots(N-k+1)$.
+A sum over unordered sets is divided by $k!$. For any other sum,
+separate equality patterns first. When a polynomial is written in
+coordinates, average it under $O(16)$ before applying the functional.
+In total coordinate degree at most $2d$ this gives a polynomial in
+the Gram entries of degree at most $d$. For example, integrate
+successive columns of a random orthogonal matrix using the spherical
+moment formula in \Sec{sec:recipe}. This produces contractions between
+indices. Each contraction of the inputs gives a Gram entry and each
+coincidence on the same point gives one. These averaged polynomials
+are well defined since positive definite Gram matrices have interior.
+
+The second requirement is nonnegativity on squared pair sums
+\begin{equation}\label{eq:pair}
+   \left(\sum_{\{x,y\}\subset C} F(x,y)\right)^2
+\end{equation}
+for every symmetric polynomial of total coordinate degree at most $d$.
+Here $C$ denotes only the formal index set. Constants and sums over
+singletons of degree at most $d$ can be absorbed in the pair sum by
+using the constant $1/\binom N2$ and
+$(h(x)+h(y))/(N-1)$, respectively. These identities hold also
+inside moments since the unused indices contribute the prescribed
+falling factorials.
+
+\begin{prop}\label{prop:lower}
+If \eqref{eq:positive} and \eqref{eq:pair} hold then $B\ge N$.
+\end{prop}
+\begin{proof}
+Factoring the positive coefficient matrices of the kernel gives
+sums of squared norms of feature sums. Their formal value is
+nonnegative by \eqref{eq:pair}, applied to each real component.
+On grouping the original sum according to unions this gives
+\[
+ 0\le p_0+Np_1+\sum_{k=2}^4\binom Nk Y(p_k)\le p_0-N
+\]
+by \eqref{eq:sos} and \eqref{eq:positive}. This uses no existence
+of $C$, nor any integrality of $N$.
+\end{proof}
+
+All examples also satisfy the two-point tests through degree $d$
+and the marked-point tests described in \Sec{sec:check}. These
+additional tests help in distinguishing different reasons for a gap.
+\newpage
+\section{Constructing the moments}\label{sec:recipe}
+
+We give a general way to preserve \eqref{eq:pair} while modifying
+the local sign tests. Let $\sigma$ be uniform probability on $\sphere$.
+For $k\le4$ first define formal averages $U_k$ for $k$ slots sampled
+\emph{with} replacement. Take the product $\sigma^k$ and add one
+correction on every unordered pair of slots and one on every
+unordered triple. In each summand integrate the remaining slots
+independently against $\sigma$. There are no products of corrections.
+
+\subsection{The pair correction}
+Let $P_j$ be the degree-$j$ Gegenbauer polynomial in dimension 16
+normalized by $P_j(1)=1$. On two slots let $D$ be a rotation-invariant
+functional with
+\begin{equation}\label{eq:D}
+ D(P_j(x\cdot y))=\beta_j,\qquad
+ \beta_j=0 \ (0\le j\le d/2),\quad
+ \beta_j\ge0 \ (d/2<j\le d).
+\end{equation}
+This defines $D$ on polynomials of total coordinate degree at most
+$2d$ by first taking the common orthogonal average. It vanishes on
+any monomial of degree at most $d/2$ in either slot. Indeed each
+surviving factor $x\cdot y$ uses a coordinate from each slot.
+On the other hand, for a polynomial $h$ of degree at most $d$,
+\begin{equation}\label{eq:Dpos}
+        D(h(x)h(y))\ge0.
+\end{equation}
+By the addition formula the common rotation average is
+$\sum_j\|h_j\|_{L^2(\sigma)}^2 P_j(x\cdot y)$, with
+$h_j$ the harmonic component of degree $j$.
+
+\subsection{The triple correction}
+Similarly a symmetric functional $T$ on three slots is specified by
+its values on $u^i v^j w^k$ in the three products, $i+j+k\le d$.
+The valences of this triangle monomial are $i+j,j+k,k+i$.
+They count the total degrees in the three points. Set
+\begin{equation}\label{eq:T}
+ T(u^iv^jw^k)=0\quad\text{unless}\quad
+              i+j+k+\min(i,j,k)>d.
+\end{equation}
+Equivalently any two valences must sum to more than $d$ for a nonzero
+correction. This vanishing condition also applies before averaging
+in coordinates. The contractions giving the orthogonal average
+can diminish degrees in each point but cannot increase them.
+In particular $T$ vanishes if one slot is absent.
+Both corrections have zero mass and give consistent $U_k$ under
+marginalization.
+
+\subsection{Spherical integration}
+For $2r$ inner products with a single integrated vertex the result
+is the sum over pairings of the $2r$ other ends, taking the product
+of their paired inner products and dividing by
+$16\cdot18\cdots(16+2r-2)$. For an odd number the result is zero.
+This follows by integrating the corresponding standard Gaussian
+in polar coordinates.
+\newpage
+\subsection{From unrestricted to distinct sums}
+
+For $k\le4$ define $Y_k$ by
+\begin{equation}\label{eq:mobius}
+  \fall Nk\,Y_k(f)=
+   \sum_{\pi} N^{|\pi|}
+   \left(\prod_{A\in\pi}(-1)^{|A|-1}(|A|-1)!\right)
+   U_{|\pi|}(f_\pi).
+\end{equation}
+The sum runs over partitions of the slots. The polynomial $f_\pi$
+identifies points in each block. This is inclusion-exclusion for
+distinct labels. For instance, the coefficients group the signed
+permutations by their cycle partitions. Summing such signs on any
+nontrivial equality class gives zero. Consequently summing over all
+coincidence patterns of the $Y_k$ gives back the unrestricted sums
+$N^k U_k$.
+
+The $Y_k$ are consistent. An unused slot in a partition can be
+isolated or appended to a block $A$, contributing factors $N$ or
+$-|A|$ respectively. Their sum cancels the last falling-factorial
+factor. Thus $Y=Y_4$ is normalized and has marginals $Y_k$.
+
+\begin{prop}\label{prop:lift}
+The functional constructed by \eqref{eq:mobius} always passes
+\eqref{eq:pair}. No sign conditions on the nonzero entries of $T$
+are needed.
+\end{prop}
+\begin{proof}
+Rewrite the pair sum as half the unrestricted sum of $F(x,y)$
+minus half the singleton sum of $F(x,x)$. Formally this is
+\[
+  J(\mu)=\tfrac12 N^2\int F\,d\mu\,d\mu
+        -\tfrac12 N\int F(x,x)\,d\mu(x)
+\]
+where a product of $k$ copies of $\mu$ is evaluated by $U_k$.
+The independent part of $J(\mu)^2$ gives $J(\sigma)^2$.
+A pair correction inside one factor vanishes, since that factor
+has total degree at most $d$ and hence one slot of degree at most
+$d/2$. Every triple correction also vanishes since two of the three
+slots belong to a common factor. The remaining terms connect one
+slot of each factor. Their sum is $D(h(x)h(y))$ with
+\[
+   h(x)=N^2\int F(x,y)\,d\sigma(y)-\tfrac12 N F(x,x).
+\]
+Indeed each occurrence of a slot can be selected in turn while
+integrating all the unselected ones independently. Now
+$\deg h\le d$ and \eqref{eq:Dpos} finishes the proof.
+\end{proof}
+
+This leaves \eqref{eq:positive}, which does depend on $T$.
+At degree 16 the pair correction alone initially gave an indefinite
+square matrix on three points. Varying precisely the triangle
+entries in \eqref{eq:T} allowed us to repair this while retaining
+the kernel inequalities on four points.
+\newpage
+\section{Exact inputs and verification}\label{sec:check}
+
+The ordinary $j$th moment of the product of two independent uniform
+points is zero for odd $j$, and for even $j$ it is
+\[
+  \mu_j=\prod_{s=0}^{j/2-1}\frac{2s+1}{16+2s}.
+\]
+Write $H_j=\mu_j+D(t^j)$ with $t=x\cdot y$. The first two inputs
+require no search data.
+\begin{itemize}
+\item For $d=8$ take $N=60384/7$ and $H_j=\mu_j$ throughout.
+\item For $d=10$ take $N=8364$ and the same moments except for
+$H_{10}=\mu_{10}+17/247808$. The only nonzero $\beta_j$ is
+$\beta_{10}=26/52877$.
+\end{itemize}
+For $d=12,14$, use the following values of
+$10^{10}N(\beta_{10},\ldots,\beta_d)$, with all earlier entries zero.
+\begin{center}\small
+\begin{tabular}{rrl}
+\toprule
+$d$&$N$& Scaled entries\\
+\midrule
+12&8326&42886587472,\ 7591112213,\ 130129\\
+14&8313&43266742955,\ 6873104283,\ 51555,\ 51597,\ 23445519253\\
+\bottomrule
+\end{tabular}
+\end{center}
+For all these inputs $T=0$.
+
+For $d=16$ use $N=8270$ and the integer list \code{DATA} in
+\code{broad.py}. Its first eight entries give $10^{12}N\beta_j$
+for $9\le j\le16$, with earlier entries zero. The remaining 39
+give $10^{20}T(u^iv^jw^k)$ on triples $i\le j\le k$ satisfying
+$i+j+k\le16$ and $2i+j+k>16$. Sort by $k$, then $j$, then $i$,
+all increasing. A separate input in \code{lift.py} attains $8100$
+with only nine triple entries, supported on $i+j\ge9$.
+
+\subsection{Reproducing the functional}
+
+Expand $t^j$ in the $P_h$ basis to obtain $H_j$. Compute $U$
+on monomials by the spherical integration rule. In a pair correction,
+hold two vertices fixed, integrate the others and sum the coefficients
+of the resulting powers $t^j$ against $H_j-\mu_j$. In a triple
+correction integrate out the remaining vertex, if present, and
+apply $T$ directly. The script \code{mobius.py} uses \eqref{eq:mobius},
+then multiplies all moments by the same positive common denominator.
+A permutation orbit needs just one value. At degree 16 the 74613
+monomials on four vertices give 3679 orbits. This construction is
+also a convenient way to specify the witnesses. The code checks
+both positivity requirements directly on their entries.
+\newpage
+\subsection{Reducing the square matrices}
+
+For each $g$ in \Sec{sec:setup}, form the bilinear form
+$A(f,h)=Y(gfh)$ on polynomials of degree at most
+$\lfloor(d-\deg g)/2\rfloor$. For $k=2$ test its full monomial
+matrix. For $k=3,4$ exploit invariance under the group $\Gamma=S_k$.
+The following elementary reduction needs only integer coefficients.
+Number the vertices starting at zero. For each row in the table
+form $P=|\Gamma|^{-1}\sum_{s\in\Gamma} c(s)s$. Here $s$ permutes
+the variables and $\varepsilon(s)$ is its sign.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$k$ & Weight $w$ & $c(s)$\\
+\midrule
+3,4 & 1 & $1$\\
+3,4 & 1 & $\varepsilon(s)$\\
+3,4 & $k-1$ & $k\mathbf 1_{s(0)=0}-1$\\
+4 & 3 & $\varepsilon(s)(4\mathbf 1_{s(0)=0}-1)$\\
+4 & 2 & $3\mathbf 1_{s\{0,1\}\in\{\{0,1\},\{2,3\}\}}-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The identities
+\[
+ P^*=P=P^2,\qquad
+ \sum_P w_P\,\frac1{|\Gamma|}\sum_{s\in\Gamma}s^{-1}Ps=1
+\]
+hold in the group algebra, with $s^*=s^{-1}$.
+These are checked by multiplying the lists, on at most 24 group
+elements. Thus
+\[
+ A(f,f)=\sum_P w_P\,\frac1{|\Gamma|}\sum_{s\in\Gamma}
+                         A(Psf,Psf).
+\]
+It suffices to check $A$ on the range of each $P$. For every orbit of
+monomials use integer elimination to select independent images,
+then concatenate the lists. For selected monomials $a,b$ the
+matrix entry up to a common positive factor is
+\[
+      |\Gamma| A(Pa,Pb)=\sum_s c(s)Y(ga\,s b).
+\]
+This construction in \code{squares.py} uses 58 nonempty blocks on
+four vertices at degree 16. The largest has order 395. The full
+unreduced matrix for $g=1$ has order 3003.
+
+\subsection{Integer positivity}
+
+For a positive pivot, replace the remaining matrix by its Schur
+complement. Entrywise flooring in a square of order $r$ changes the
+form by at most $rI$ in either direction. Subtract $rI$ when using
+this operation to certify positivity. If strict positivity cannot
+be established, use fraction-free symmetric elimination. Each
+division is exact. A zero diagonal is allowed only with an entirely
+zero corresponding residual column. These rules prove positive
+semidefiniteness by induction and handle all singular examples.
+\newpage
+\subsection{Independent matrix tests on the moments}
+
+The programs \code{framecheck.py} and \code{singular.py} check the
+two-point inequalities
+$1+(N-1)Y(P_h(t))\ge0$ for $h\le d$.
+They also take a marked point $x$ and two others $y,z$, writing
+$u=x\cdot y$, $v=x\cdot z$, $t=y\cdot z$. Set $R^2=(1-u^2)(1-v^2)$
+and let $P_h^{(15)}$ denote the corresponding normalized spherical
+polynomial in dimension 15. For $0\le h\le d/2$ test the matrix
+with entries
+\[
+  Y\left(u^{i+j}(1-u^2)^h\right)
+  +(N-2)Y\left(u^iv^jR^hP_h^{(15)}\left(\frac{t-uv}R\right)\right),
+  \qquad 0\le i,j\le d/2-h .
+\]
+This is the standard squared sum of projected harmonic evaluations
+at one marked direction, with the indicated polynomial degrees.
+The expressions use polynomial continuation. The diagonal contribution
+comes from taking $y=z$.
+
+For an independent check of Proposition~\ref{prop:lift}, use the
+tensor decomposition of the companion note, Sections~2--4.
+For $p\ge q\ge0$, $m=p+q\le d$, let $\Pi$ project $m$-tensors off
+all traces and put
+\[
+ A_i(x,y)=[z^i]\Pi\left((a+zb)^{\otimes(p-q)}
+               \otimes(a\wedge b)^{\otimes q}\right),\quad
+ a=x+y,\quad b=x-y .
+\]
+Here $a\wedge b=(a\otimes b-b\otimes a)/\sqrt2$.
+Use $0\le i\le p-q$ with $q+i$ even. For each type take the list
+$F=(t^j A_i)_{i,j}$ with $0\le 2j\le d-m$ and $t=x\cdot y$.
+Write $F_{ab}F_{ce}^\top$ for the matrix of tensor inner products
+on edges $ab$ and $ce$. The tested block is
+\begin{align*}
+ &2Y(F_{01}F_{01}^\top)+4(N-2)Y(F_{01}F_{02}^\top)\\
+ &\hspace{35mm}+(N-2)(N-3)Y(F_{01}F_{23}^\top).
+\end{align*}
+The terms count equal, overlapping and disjoint ordered edges.
+
+The polynomial recurrence in \code{descent.py} uses unit frame axes.
+For a cross monomial in the four products of the unit axes, restore
+the unnormalized axes in each factor. Unused slots of each kind
+occur in pairs and contribute $2+2t$ or $2-2t$. The script checks
+these parities and uses the resulting binomial expansions. At
+$d=16$ there are 77 nonempty blocks. These direct tests use only
+the entries of the final functional, independently of why the
+corrections were chosen.
+\newpage
+\section{Two-point comparison and replay}\label{sec:upper}
+
+For each degree in Theorem~\ref{th:main} we give a polynomial
+$F=\sum b_j P_j$ of degree at most $d_1$ with $b_0>0$ and all
+$b_j\ge0$. Use $F/b_0$ in what follows, so $b_0=1$, and put
+$M=F(1)$. Take
+\[
+  K(\varnothing,\varnothing)=M,\qquad K(\varnothing,\{x\})=-1,
+  \qquad K(\{x\},\{y\})=F(x\cdot y)/M
+\]
+with all entries involving pairs zero. The constant block has
+determinant zero and positive diagonal. All other blocks are
+positive semidefinite by the addition formula. Then $p_1=-1$,
+$p_2=2F/M$ and $p_3=p_4=0$.
+
+Before normalization the polynomials are as follows. In degree eight use
+\[
+ (2t-1)(1+t)(440t^3+210t^2-15t-6)^2 .
+\]
+For the degree-ten comparison use
+\[
+ (2t-1)(264t^4+352t^3+96t^2-12t-3)^2 .
+\]
+In each remaining row start with $(2t-1)\prod_{a\in A}(10^5 t-a)^2$.
+Use the following lists and include an extra factor $1+t$ for $d=12$.
+\[
+\begin{array}{c|l}
+ d & A\\ \hline
+ 12& -65839,\ -46363,\ -15163,\ 17609\\
+ 14,16& -97423,\ -55957,\ -43615,\ -14941,\ 17639
+\end{array}
+\]
+Multiply by the monic quadratic making $b_{10}=b_{11}=0$.
+The program \code{upper.py} solves this two-by-two linear system
+and verifies negative discriminant. The quadratic is a sum of squares.
+The displayed factors prove the two-point sign in the form
+\eqref{eq:sos}, using
+$3(1-2t)=(1-2t)^2+2(1+t)(1-2t)$
+when needed. Expanding by the Gegenbauer recurrence gives the required
+coefficient signs and the upper limits in the table.
+
+\paragraph{Replay.}
+From \code{angular/four/range} in the accompanying files, run
+\begin{center}
+\code{python3 -ISB lift.py}\qquad
+\code{python3 -ISB broad.py}
+\end{center}
+The two scripts need only standard Python with assertions enabled.
+The first covers all rows through degree 14 and the smaller example
+at 16. The second gives 8270. The output files are \code{lift.log}
+and \code{broad.log}. The checks above prove Theorem~\ref{th:main}.
+The comparison leaves open the optimum with exact polynomial signs
+and the effect of higher-degree positive kernels.
+\end{document}

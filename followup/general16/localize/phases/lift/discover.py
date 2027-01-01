@@ -58,7 +58,6 @@ def system(T, tables, limit=120):
         if row is not None
     ]
     idx = np.where(~bad[:, rows].any(1))[0][:limit]
-    Y = Ys[idx]
     o = E[idx].reshape(-1, 16).copy()
     jj = J[idx].reshape(-1)
     ix = np.repeat(idx, J.shape[1])
@@ -90,7 +89,6 @@ def short_core(V0, P0, idx, shrink=True):
             return [idx[i]]
         for x in A:
             clauses.append([-i - 1] + [y for y in A if y != x])
-    cnt = 0
     with Minisat22(bootstrap_with=clauses) as sat:
         # pair exclusion in blocks
         norms = (U**2).sum(1)
@@ -98,7 +96,6 @@ def short_core(V0, P0, idx, shrink=True):
             d = min(len(U), k + 512)
             z = norms[k:d, None] + norms[None, :d] - 2 * U[k:d] @ U[:d].T
             X, Y = np.where(np.tril(z < 32, k=k - 1))
-            cnt += len(X)
             sat.append_formula([[-m - 1 - k - int(i), -m - 1 - int(j)] for i, j in zip(X, Y)])
         ass = list(range(1, m + 1))
         if sat.solve(assumptions=ass):
@@ -132,6 +129,18 @@ def work(job):
             K = short_core(V, P, idx)
             if K is None:
                 continue
+        if len(K) > 2:
+            extra = np.random.default_rng(515 + T[-1])
+            k = 1100 if T[:2] == (1, 2) else 380
+            for _ in range(50):
+                if len(K) <= 2:
+                    break
+                z = n + extra.random(len(n)) ** (1 + extra.random()) * (1 + extra.random() * 1.25)
+                sub = np.argpartition(z, k)[:k]
+                sub = sub[np.argsort(z[sub])]
+                new = short_core(V, P, sub)
+                if new is not None and len(new) < len(K):
+                    K = new
         return T, V[K].tolist()
     return T, None
 

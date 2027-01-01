@@ -1,0 +1,702 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Midpoint windows on the reciprocal Barnes-Wall grid},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MIDPOINT WINDOWS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\gw}{\mathcal G}
+\newcommand{\Tt}{\mathcal T}
+\begin{document}
+{\noindent\color{ink}\sffamily\bfseries\huge
+Midpoint windows on the reciprocal\\[2pt]
+Barnes--Wall grid\par}
+\medskip
+{\noindent\sffamily\color{leaf}
+Five arbitrary phases, a charge for odd pairs and a forty-phase example\par}
+\medskip
+
+\section{Results}
+
+Let $B$ be the Barnes--Wall lattice in dimension sixteen with minimum
+length two and covolume sixteen. Its dual $G$ is a grid containing
+$B$. Call its $256$ translates of $B$ the \emph{phases}.
+Let $T\subset G/B$ be the labels of the phases allowed. A packing $X$
+has minimum distance at least two and may use arbitrary sites in them.
+Use upper number density over growing balls with arbitrary centers.
+
+\begin{theorem}\label{main}
+If $|T|\le 5$, the upper number density of $X$ is at most $1/16$.
+There are sets $T$ of forty phases with the same conclusion for
+which $T+T=G/B$. For each of these bounds equality in density
+is possible whenever at least one phase is allowed.
+\end{theorem}
+
+Thus the volume fraction is at most $\pi^8/(16\cdot 8!)$.
+There is no assumption on periods or distances above two.
+The proof of the five-phase density result is by hand.
+For the forty-phase construction one can use a short integer
+calculation to check its difference set.
+
+\begin{theorem}\label{marked}
+Suppose $|T|\le5$ and $X$ is periodic of number density
+$(1-\epsilon)/16$. For any specified phase $t$ and any
+specified displacement $d$ with $|d|^2=5$, at most a fraction
+$10\epsilon$ of the sites $x$ in phase $t$ have $x,x+d\in X$.
+In particular there are no such pairs at periodic equality.
+\end{theorem}
+
+This is a computer-assisted bound. It concerns a fixed displacement.
+The finite test checks lists of at most five windows with ten
+positions each. In the presence of the pair at least one of the
+windows must have a vacancy beyond the usual requirement. The
+density and pair bounds have finite versions with boundary errors.
+We derive a sharp finite union inequality with four source phases
+in Section~\ref{union}.
+
+The previous plane result \cite{plane} deals with four phases
+forming an affine plane and gives more information at equality.
+The five-phase assertion applies to any five of the $256$ labels
+in this grid. It does not cover arbitrary translates or arbitrary
+five-site periodic packings.
+
+\paragraph{Why midpoints help.}
+Take a midpoint of a pair of sites in the same phase at squared
+distance six. At the smallest distance from this midpoint
+there are two sites of \emph{every} phase. Two occupied sites
+per such window would give the desired bound by counting.
+The obstruction is an equilateral triangle of contacts. We can
+choose the midpoint to rule these triangles out simultaneously
+when the allowed labels use sufficiently few plane directions.
+The argument also gives small tests for a particular marked pair,
+where several windows may have to be considered together.
+
+\paragraph{Verification.}
+Theorem~\ref{marked} uses only \code{certify.py} and
+\code{rows.jsonl}. The scripts \code{scope.py} and \code{caps.py}
+check additional geometric counts. All tests are over integers.
+See the accompanying guide for commands.
+
+\newpage
+\section{Two positions per phase}\label{positions}
+
+\subsection{Coordinates}
+
+Multiply distances by $\sqrt2$ throughout the proof unless
+otherwise specified. The scaled grid and phase lattice are
+$Y=\sqrt2 G$ and $L=\sqrt2 B$. The squared separation is now
+eight. Index the coordinates by $\FF^4$. For the code $C$
+of affine binary words use the model of \cite[Section 2]{plane}
+\[
+ \begin{gathered}
+ L=\{x\in\Z^{16}:x\bmod2\in C,\ \sum_i x_i=0\bmod4\},\\
+ Y=2L^*=H\cup(H+\tfrac12\one),
+ \quad H=\{x\in\Z^{16}:x\bmod2\in C^\perp\}.
+ \end{gathered}
+\]
+Indeed $L$ is generated by $2D_{16}$ and the affine words lifted
+to zeros and ones. The dot products with these generators give the
+formula for $Y$. We have $2Y\subset L\subset Y$ and
+$D=Y/L$ is an eight-dimensional binary vector space, with
+\[
+ q(t)=|x|^2/2\bmod2\quad(x\in t),\qquad
+ q(t+u)+q(t)+q(u)=x\cdot y\bmod2\quad(y\in u).
+\]
+Call a label singular if $q=0$. A vector in $Y$ has even squared
+norm, at least four if nonzero. A vector in $L$ has squared norm
+divisible by four, at least eight if nonzero.
+
+The vectors of squared norm four in $Y$ are the doubled signed
+axes, the signed indicators of affine two-planes and all half
+signs with negative set in $C^\perp$. In each nonzero singular
+label these vectors form a frame of sixteen orthogonal lines
+with both signs. Indeed there are $135$ such labels and $4320$
+vectors, and any two in one label are orthogonal or opposite
+by the minimum of $L$, applied to both their sum and difference.
+The label count also follows by the binary formula in
+Section~\ref{check}.
+
+We recall two coordinate freedoms from \cite[Section 2]{plane}.
+Any given singular frame can be made the doubled axes in this
+model. Two frames with nonsingular label sum can be made the
+doubled axes and the signed rows of the binary Walsh matrix
+divided by two. With a specified pair of product one they can
+be made $2e_0$ and $\one/2$. For the first assertion one may
+choose the second frame since the polar form is nondegenerate
+and one of $v,v+u$ is singular when $v$ pairs oddly with $u$.
+
+\subsection{An odd coset of the grid}
+
+\begin{lemma}\label{window}
+Let $\ell\in L$ have squared norm twelve. Among sites $y\in Y$
+with $|y-\ell/2|^2=3$ there are precisely two in each phase.
+They are opposite about $\ell/2$.
+\end{lemma}
+\begin{proof}
+There are $30720$ classes in $L/2L$ with norm squared $4\bmod8$.
+Indeed write $x=f+2a$ with $f$ a zero-one affine word
+and $a\in D_{16}$. Then $|x|^2/4=f\cdot a\bmod2$. Each of the
+$30$ nonconstant $f$ gives $1024$ solutions in $D_{16}/L$ since
+the linear condition is nontrivial. The two constant words give none.
+
+Every vector of squared norm twelve in $L$ has signs on one
+affine hyperplane, an odd number negative, and one entry $\pm2$
+outside. This gives $30\cdot128\cdot16=61440$ vectors. Two such
+vectors in one class modulo $2L$ must be equal or opposite.
+Otherwise their half sum and half difference would be nonzero
+in $L$ with squared norms summing to twelve. Thus every counted
+class has exactly one such pair. As $y$ runs over a phase,
+$2y-\ell$ runs over one of these classes since $\ell\cdot Y\subset
+2\Z$. The pair of opposite vectors proves the claim.
+\end{proof}
+
+All vectors of $\ell/2+Y$ have odd squared norm at least three,
+as a vector of squared norm one would double to one of squared
+norm four in $L$. We call $\ell\bmod2Y$ the type of the midpoint.
+This definition makes sense because $2Y\subset L$. For a fixed
+type the sets of sites on the sphere are translates by $Y$.
+Restrict such a sphere to the labels $T$ and call the resulting
+set a midpoint window. It always has $2|T|$ positions.
+
+\section{The triangle condition}\label{triangle}
+
+Write $o=\ell/2$. For sites in distinct phases represented in
+the sphere, the scalar products of their vectors from $o$ are
+$0$ if the phase difference is nonsingular and $\pm1$ otherwise.
+In fact both choices of sign give squared distance at least four
+and the two squared distances sum to twelve. Their congruence
+modulo four is specified by the labels, so the two possibilities
+are $(6,6)$ and $(4,8)$.
+
+A separated triple needs three distinct labels because a site
+cannot be at squared distance at least eight from both ends
+of an opposite pair. Each pair of labels has singular difference,
+and the three products must all equal $-1$. Given three labels
+with singular differences, choose one sign on each line. The
+product of the three scalar products does not change under choices
+of signs. Call its sign the sign of the triangle. A separated
+choice exists exactly for negative sign. Indeed set two of the
+products to $-1$ by choice of signs and use the sign condition
+for the third.
+
+\begin{lemma}\label{prob}
+The sign depends only on the type of the midpoint and the
+two-dimensional direction of the triangle of labels. For each
+such totally singular direction the sign is negative for exactly
+$24$ of the $120$ types.
+\end{lemma}
+\begin{proof}
+Translate one of the chosen positions to zero. This preserves
+the type and changes $\ell$ by an element of $2Y$. For a nonzero
+singular difference $u$ there is exactly one nearby position $a$
+of that label at squared norm four, so $\ell\cdot a=4$. For a
+second independent direction $v$ in the same plane let $b$ be
+the corresponding position. From $o$ the three positions
+$0,a,b$ have products $1,1,a\cdot b-1$. The last is negative
+exactly when $a$ and $b$ are orthogonal.
+
+Use the doubled axes for $u$. The odd support of $\ell$ is an
+affine hyperplane with nonzero linear part $f$. Write
+$\ell=\one_{H'}+2c$ where $H'$ is that hyperplane. Define
+$g=\sum_i(c_i\bmod2)i\in\FF^4$. Then $f\cdot g=1$ by the
+norm calculation. The pair $(f,g)$ determines $\ell\bmod2Y$
+and conversely. For equal supports, differences of correction
+vectors have even sum and are in $H$ exactly when the two index
+sums agree. For complementary supports subtract the ones vector
+before dividing by two. This changes the correction difference
+by an affine word, which has zero index sum and even weight.
+All $15\cdot8$ pairs occur, for instance by taking the linear
+hyperplane equation $f\cdot i=1$, one negative at $g$, and the
+double entry at zero.
+
+The frame for $v$ is integral since its scalar products with
+the doubled axes are even. Its supports are the four cosets of
+a fixed two-space $W\subset\FF^4$, with eight sign choices of
+fixed parity on each. To see this, one vector has a four-point
+support of index sum zero, hence a two-flat. All parallel supports
+are congruent modulo $C$ because the union of two of them is
+an affine hyperplane. The sum condition modulo four fixes
+the sign parity. These $32$ vectors exhaust the frame.
+
+The position $a$ is the doubled axis at the unique double entry
+of $\ell$, with matching sign. If $f$ does not vanish on $W$,
+the coset of $W$ through this index also contains two indices of
+$H'$. Aligning the three prescribed signs and using the fourth
+for parity gives product four with $\ell$. Thus $b$ uses the
+double index and $a\cdot b=2$. If $f$ vanishes on $W$, that
+coset is disjoint from $H'$, so $b$ cannot use the double index.
+This proves the rule for the triangle with directions $u,v$,
+regardless of its base position. All translates are covered,
+including all four triples within the plane. There are exactly
+three nonzero linear forms vanishing on $W$ and eight choices
+of $g$ for each.
+\end{proof}
+
+A type for which no negative triangle occurs among $T$ will
+be called good for $T$. Every subset of $T$ inherits the property.
+There are two simple tests for a good type to exist.
+
+\begin{lemma}\label{avoid}
+Each of the following suffices.
+\begin{enumerate}
+\item The triples with singular differences use at most four
+distinct plane directions.
+\item Their directions are all contained in the union of the
+plane lists of two totally singular spaces of dimension at
+most three.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first test excludes at most $4\cdot24$ types. For a totally
+singular three-space every type with any negative direction
+has at least three. In fact identify the seven plane directions
+with their nonzero normals in the dual. For three independent
+normals $a,b,c$, the signs indexed by $a,b,c,a+b+c$ have product
+one. These are the faces of the tetrahedron on zero and the dual
+basis, and every edge sign occurs twice. One negative direction
+is now impossible. With exactly two negatives, take $a$ to be
+one, the other $a+b$ and choose $c$ independent of $a,b$,
+again impossible. The $7\cdot24$ incidences therefore exclude
+at most $56$ types. The smaller dimensions exclude at most $24$.
+Two such lists exclude at most $112$ types altogether.
+\end{proof}
+
+\section{Density from the windows}
+
+If a window has two positions per phase in $T$ and no separated
+triple, its total occupation is at most two. Sum this over all
+translations by $L$. Every site of an allowed phase occurs twice.
+In the original scale this gives
+\begin{equation}\label{dens}
+              \#(X\cap B_R(z))\le\vol(B_R)/16+O((1+R)^{15}),
+\end{equation}
+uniformly in $z$. One sums over translates meeting the ball,
+which are indexed by lattice points in a fixed enlargement,
+and applies the fundamental cell estimate. A good midpoint
+type gives exactly this bound.
+
+\begin{proof}[Proof of the five-phase bound]
+If all differences of allowed labels are singular then, after
+translation, the phases lie in a subgroup with this property.
+Indeed the differences based at one label are singular and
+mutually orthogonal for the polar form. If the subgroup has
+size $m$, each of its sites has $32(m-1)$ neighbors of squared
+distance four in it. Weight the site itself by one and these
+neighbors by $1/32$. At most one unit can be occupied. At a vacant
+site this follows from the orthoplex bound since all occupied
+neighbor vectors have pairwise nonpositive products. For clarity,
+the Gram matrix of $n$ such unit directions satisfies
+$n^2/16\le\Tr(G^2)\le2n$ by squaring the sum of the directions.
+Summing the weights gives \eqref{dens} since the group contains
+$m$ phases and each occupied position sends weight $m$.
+
+Otherwise draw an edge between labels with nonsingular difference.
+With two disjoint edges there are at most four triples avoiding all
+edges. For five vertices each edge hits three triples, and these
+two sets of triples are disjoint. With fewer vertices the bound
+still holds. Without two disjoint edges the nonempty graph is
+a star, possibly with isolated vertices, or a triangle with
+isolated vertices. In the triangle case at most three triples
+survive. For a star all triples avoiding the central vertex
+lie in one affine totally singular space of dimension at most
+three. All remaining triples with no edge use only the center
+and isolated vertices, again in such a space. Lemma~\ref{avoid}
+settles all these cases.
+\end{proof}
+
+\newpage
+\subsection{Forty phases with every difference}\label{forty}
+
+Here is a way to find many labels without even needing two
+positions per phase. Write
+\[
+  \ell(f,g)=\one_{\{i:f\cdot i=1\}}-2e_g+2e_0\quad(f\cdot g=1).
+\]
+Use binary integers for indices with bitwise dot product. Set
+$o=\ell(1,1)/2$ and $w=\ell(2,3)/2$. Both have squared norm
+three and $(2o)\cdot (2w)=6$. In particular
+$w\cdot z$ is strictly half-integral for $z$ in the set
+\[
+                    Z=\{z\in o+Y: |z|^2=3\},
+\]
+since $w\cdot Y\subset\Z$. The magnitude is $1/2$ or $3/2$.
+Indeed $z\pm w$ have odd squared norm and lie in $(1/2)L$,
+which has minimum squared norm two.
+
+The $512$ vectors of $Z$ have second moment matrix
+$\sum zz^{\trans}=96I$. To see this, the two complementary
+hyperplanes of linear part $f=1$ occur equally often in $2Z$.
+For each and each outside double position, the negative sets
+on the hyperplane have prescribed odd size parity and index sum.
+These are sixteen possibilities since the augmented coordinates
+$(1,i)$ have rank four there. Any two entries are uniform in
+sign, since the nonzero restrictions of affine checks have weight
+at least four. The double sign is independent. This gives
+vanishing off-diagonal entries and equal diagonal entries.
+
+Consequently $w\cdot z=3/2$ on exactly forty vectors of $Z$,
+by antipodality and $\sum(w\cdot z)^2=288$. For distinct such
+vectors $a,b$ the product $a\cdot b$ is zero or one. Indeed
+they are not opposite, and product $-1$ would give
+$|w-a-b|^2=1$ in $w+Y$. Thus the forty sites $o+a$ conflict
+pairwise. Each has a different label. They form a window
+with one site per phase and capacity one. Translating as in
+\eqref{dens} proves the required density bound.
+
+For completeness the calculation in \code{caps.py} gives
+\[
+        \#\{(t,u)\in T^2:t+u=b\}=
+     \begin{cases}
+       40& b=0,\\
+       8& b\ne0,\ q(b)=0,\\
+       4& q(b)=1 .
+     \end{cases}
+\]
+It suffices to enumerate the two hyperplanes, all eight
+outside positions, both double signs and the sixteen sign
+choices above. For each of the $40$ retained vectors take
+the label of $o+a$ by the rule below and histogram the
+$1600$ binary sums. This completes Theorem~\ref{main}.
+
+\paragraph{A comparison for the forty positions.}
+In any set of $m>0$ vectors of squared norm three in $\R^{16}$
+with products zero or one, $m\le42$. Let $d$ be the mean
+number of products one per vector, counting other vectors.
+The Gram matrix has trace $3m$ and its squared eigenvalues
+sum to $m(9+d)$.
+Its top eigenvalue is at least $3+d$ by the constant vector.
+If $3+d\ge 3m/16$ then
+\[
+  15m(9+d)-15(3+d)^2-(3m-3-d)^2\ge0
+\]
+by Cauchy--Schwarz on the other fifteen eigenvalues, padding with
+zeros. As a quadratic in $d$ this has negative leading coefficient
+and discriminant $45m(128-3m)$, giving the result. If
+$3+d<3m/16$, the trace bound $9m/16\le9+d$ gives $m<16$.
+We do not claim the forty-phase example is maximal.
+
+\section{Charging a pair}\label{check}
+
+In this section let $d\in Y$ have squared length ten. By translation
+take the phases of the marked pair to be $0$ and $d+L$. The
+two-phase case alone does not address the contribution from
+centers in a third, fourth or fifth phase.
+
+\subsection{Normalization}
+
+Every such $d$ is uniquely the sum of an unordered pair of vectors
+of squared norm four. Indeed the summands in a decomposition
+have projections $d/2$ and opposite residuals of squared norm
+$3/2$. Distinct possible summands have squared separation at
+least four, ruling out two pairs. To count the sums, each nonzero
+singular label pairs oddly with $64$ singular labels. For the
+axis label this is immediate from the half signs. Every such
+pair of frames gives $32\cdot16$ pairs of vectors of product
+one. This yields $135\cdot64\cdot512/2=2211840$ sums.
+
+There are exactly this many vectors of squared norm ten in $Y$.
+In $H$ one can have a double and six units or ten units, since
+a two-index support is forbidden in $C^\perp$. There are $448$
+words of weight six and as many of weight ten. Indeed five
+indices determine a sixth by zero index sum, unless they contain
+a four-set of index sum zero, necessarily unique. This gives
+$(\binom{16}5-140\cdot12)/6=448$. In the half coset one can
+have a single magnitude $5/2$ or three of magnitude $3/2$.
+Each magnitude pattern allows $2048$ sign choices since each
+flip toggles the corresponding bit in the integer part. The
+total is $448(10\cdot128+1024)+(16+\binom{16}3)2048$.
+The normalization of Section~\ref{positions} gives
+\[
+                   d=2e_0+\one/2 .
+\]
+
+\subsection{Labels in the certificate}
+
+Store each site doubled as $z=2y$, so the two specified sites
+are $0$ and $(5,1,\ldots,1)$, and the separation squared is $32$.
+Take $s=z_0\bmod2$, $v=(z-s\one)/2$, requiring integral
+coordinates of $v$ and $v\bmod2\in C^\perp$.
+Write the latter word modulo $C$ in the six binary monomials
+$i_j i_k$, $1\le j<k\le4$, in lexicographic order, the
+least significant bit first for the coordinates of $i$.
+The monomials together with the affine words span $C^\perp$
+by orthogonality and dimension. Write $a$ for the integer
+given by the six coefficients. The phase label is
+\begin{equation}\label{tag}
+                s+2\big((\textstyle\sum_i v_i/2)\bmod2\big)+4a .
+\end{equation}
+This map to eight bits is additive since a carry in the first
+bit adds the ones word to $v$ and changes its sum by sixteen.
+Its kernel is $L$. In particular the labels of the specified
+sites are $0,3$. The formula for $q$ is the product of the
+two low bits plus half the weight of the quadratic word,
+modulo two. This follows by expanding $|v+(s/2)\one|^2$.
+
+\subsection{Finite verification}
+
+Pad $T$ to five labels, keeping $0$ and $3$. There are
+$\binom{254}3$ choices for the other three. Use the group
+generated by cyclic permutation of the four index bits,
+the shear adding bit one to bit two, the orthogonal matrix
+$J=((-1)^{i\cdot j}/4)$ and inversion about $d/2$.
+All preserve the unordered pair and permute the phases.
+For $J$ this follows on generators of $L$. A vector
+$2(e_i\pm e_j)$ goes to a signed affine support with coordinate
+sum divisible by four. A nonconstant affine indicator goes
+to $2e_0\pm2e_k$ and $\one$ to $4e_0$. Thus $J$ preserves
+$L$ and also $2L^*$, and it interchanges $2e_0$ with $\one/2$.
+The inversion acts by adding $3$ on labels.
+
+\begin{lemma}\label{lists}
+For every such $T$ there is a list of at most five sets of
+ten positions each such that
+\begin{enumerate}
+\item each set contains exactly two positions in each of the
+five phases and admits no separated triple,
+\item if both specified sites are occupied, then some set in
+the list contains at most one occupied site.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[Proof by integer certificates]
+The file \code{rows.jsonl} has one record per orbit. Each
+line is a pair consisting of the three extra labels and a list
+of sets in doubled coordinates. The standard-library program
+\code{certify.py} checks the following facts.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Sets used&Records&Label choices covered\\
+\midrule
+1&416&2,554,132\\
+2&32&124,082\\
+3&5&17,430\\
+5&1&3,360\\
+\midrule
+Total&454&2,699,004\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each set check membership, distinctness and the labels by
+\eqref{tag}, then check all pairs and possible extensions to a
+triple. Keep the pairs meeting separation and compatible with the
+two given sites, accepting coincidences with either given site.
+Recursively try one retained pair per set, requiring compatibility
+with all previously used sites, again accepting coincidences. No
+record allows a complete choice. Finally compute the actions on
+the eight basis labels by applying the three linear maps to
+representatives and use bitwise addition. Close the records under
+the four permutations on unordered triples. Their orbits cover
+the full count in the table. These checks suffice without using
+any property of midpoint windows in the verifier.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{marked}]
+The period lattice can be intersected with $B$ in the original
+scale. Choose a uniformly random translate of the list by $B$
+modulo this common period lattice. For each set the expected
+occupation is twice the sum of the five occupied fractions, hence
+$2(1-\epsilon)$. Its shortage from two is nonnegative, with
+expectation $2\epsilon$. The indicator that both marked sites
+are occupied is at most the sum of these shortages. This gives
+the stated bound. When counting a finite sample use the same sum
+over lattice translates in a ball. A fixed enlargement or
+contraction affects only $O((1+R)^{15})$ terms, giving the
+corresponding finite estimate with a surface error.
+\end{proof}
+
+\paragraph{How the lists were found.}
+The optional script \code{discover.py} considers midpoint
+windows in good types. In doubled coordinates put one position
+of label $3$ at a forbidden displacement from zero. Require a
+position of label $0$ at forbidden displacement from the other
+endpoint. First check whether the other positions permit two
+occupants at all. If this succeeds at blocking the mark, one
+window suffices. Otherwise take a selection of rows with few
+remaining pairs. Give each distinct position one Boolean
+variable, forbid simultaneous occupation of distinct conflicting
+positions and require two occupants per row. An infeasible
+subcollection gives a candidate list. Trying different row orders
+shortened some lists. The Boolean solver and the search order
+are immaterial to verification.
+
+\section{Finite unions}\label{union}
+
+We return to the original scale and allow all $256$ phases as
+possible targets. For a finite packing $P\subset G$ let
+\[
+           U(P)=\bigcup_{x\in P}\{z\in G: |z-x|\le\sqrt3\}.
+\]
+\begin{cor}\label{hall}
+If $P$ lies in any four phases, then
+$\#U(P)\ge256\#P$. In fact $P$ injects into any given phase
+using displacements of length at most $\sqrt3$. For the
+forty-phase set of Section~\ref{forty}, such an injection
+exists into any one of the forty phases.
+\end{cor}
+\begin{proof}
+Use the insertion argument of \cite{turn}. Add a target phase
+to the allowed ones when necessary. In the first case this
+uses at most five phases. Take a periodic array of copies of
+$P$ with periods in $B$ sufficiently long to separate all the
+copies and their sets $U(P)$. Start from the full target phase,
+delete its sites in each copy of $U(P)$ and insert each copy of
+$P$. Squared distances in $G$ are integral, so this is a packing.
+By Theorem~\ref{main} the number deleted per period is at least
+the number inserted. This works also for each subset of $P$,
+giving the injection by Hall's theorem. For four phases sum
+the count over all targets.
+\end{proof}
+
+There is even a gain for marked pairs. Fix a phase $t$ and
+let $N_t$ count sites of $U(P)$ there. Let $M_t$ be the largest
+count for a single source phase and a single displacement $d$
+of squared norm five, of the pairs $x,x+d$ with $x\in P$
+and either $x+d\in P$ or $x+d$ in phase $t$ outside $U(P)$.
+Take $P$ in at most four phases. Then
+\begin{equation}\label{bonus}
+        N_t\ \ge\ |P|+M_t/10,\qquad
+        \# U(P)\ \ge\ 256|P|+\tfrac1{10}\sum_t M_t .
+\end{equation}
+Indeed, use the same insertion with periods large enough
+that all indicated pairs in the augmented packing survive,
+distinct modulo periods for a fixed displacement.
+The numerator of the relative deficit, with denominator the
+number of sites of one phase per period, is $N_t-|P|$. Apply
+Theorem~\ref{marked}. In particular an internal pair of
+squared distance five gives at least one extra site per
+target by integrality.
+
+\subsection*{Scope of the single window}
+
+The small calculation \code{scope.py} goes through all binary
+subspaces of each dimension up to five. Enumerate bases by
+increasing leading bit and with zeros in the other pivot columns.
+For a subspace take all totally singular plane directions in it.
+For each direction find the negative types by taking the two
+positions $a,b$ of Lemma~\ref{prob} for the representative
+$\ell(f,g)$ and testing their product. Count subspaces leaving a
+type unmarked. Translation of a subspace does not change the test.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Dimension&Linear spaces&Admit a good type\\
+\midrule
+1&255&255\\
+2&10,795&10,795\\
+3&97,155&97,155\\
+4&200,787&133,452\\
+5&97,155&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of the failures in dimension four, $135$ are totally singular,
+so the root argument already applies. The remaining $67200$
+are nondegenerate of plus type. The six labels $0,1,2,3,4,131$
+in \eqref{tag} already cover all types with negative triangles.
+This only rules out this particular proof by a single type.
+The density bound for arbitrary occupancy on the full grid
+remains open here.
+
+\begin{thebibliography}{9}
+\bibitem{plane}
+\emph{Packing on four Barnes--Wall phases in a binary plane}.
+Research draft, January 2027.
+\bibitem{turn}
+\emph{Finite unions, contact deficits and whole cells in sphere
+packing}. Research draft, January 2027.
+\end{thebibliography}
+
+\end{document}

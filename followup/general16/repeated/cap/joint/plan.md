@@ -19,3 +19,22 @@ $$
 Indeed $n(n-4320)\ge4320(n-4320)$ at every size $n$. Summing first over whole spheres omits boundary terms of lower order in the volume. The value 4320 on the right, and counting ordered pairs in both sums, are essential.
 
 Test only cuts which vanish on the Barnes–Wall contact sphere. The perturbation problem subtracts the table at this sphere, permits either sign on entries positive there, and keeps only the moment blocks on their null spaces. Fix the decrease of the opposite count at one. Then only a loss for genuinely unpaired directions matters. Include a linear bound on the weighted sum of long chords and also apply this bound conditional on every product. The search uses the apparent optimal price for caps through size six, assuming the equal-product endpoint maximizes the cap sum. This needs proof or a correction. Unpaired count at most 5000 is an exploratory auxiliary constraint. The finite programs and solver reports are numerical tests only.
+## January 1, 08:40 UTC. A dual search
+
+Use the projected degree zero covariance centered at the layer counts $(1,280,1024,1710,1024,280)$ on $(-4,-2,-1,0,1,2)$. Higher degrees through five are multiplied by powers of the projection radius to make the entries polynomial. At degree four require the five values on $-2,\ldots,2$ to annihilate $(1,-4,6,-4,1)$. At degree five require them to annihilate this vector times the argument. Each basis function on the contact class $2$ can be specified by interpolation from the preceding four. The alternating fourth-difference condition at order four is the one nonzero direction in the projected Barnes–Wall matrix. At order five the new condition is not forced by Barnes–Wall. It removes an invisible variation of the triangle table proportional to the tensor cube of the same fourth difference. Without it, maximizing a strict margin at the three missing integer triangles drives the margin to zero. The dual simply requires equality on all the integer triangles. With these restrictions there is one linear dependence. Even if this analysis of the search is wrong, all signs and all matrices can be checked directly on a proposed certificate.
+
+The new basis only uses Chebyshev polynomials on three intervals $[-4,-3],[-2,-1],[0,1]$ and a separate value at two. A second long-chord inequality assigns weight one to each, or six below $-3.8$, and bounds the sum at each row by six. For the quadratic price use $\beta(t)=0.026t^2(1-t)$ for the coefficient of $\tau$ and put $a(t)=2\sqrt{4320 |G|b\beta(t)}-6\beta(t)$, with $|G|$ replaced by a lower bound. This corresponds to choosing $\ell$ so the triangle coefficient is a simple polynomial. Earlier price tests without the count of common contacts nested one level deeper failed. With six long neighbors allowed there is now a positive numerical margin that survives grid refinement. At seven the same relaxation fails by a wide margin.
+
+From this directory use one BLAS thread, CVXOPT, NumPy and SciPy. A trial command with no warm start is
+
+~~~sh
+IT=50 LOOPS=7 PULSE=2,.026 SAVE=/tmp/trial python -u refine.py 5,3,3,0 5 5
+~~~
+
+For strict feasibility on the resulting grid use
+
+~~~sh
+TARGET=.25 SHIFT=1e-8 PULSE=2,.026 GRIDN=43 LOOPS=5 START=/tmp/trial.5.npz SAVE=/tmp/next python -u refine.py 5,3,3,0 5 5
+~~~
+
+[model.py](model.py) generates the inequalities, [solve.py](solve.py) solves, [scan.py](scan.py) evaluates, [refine.py](refine.py) selects additional rows and [see.py](see.py) displays numerical violations by the implied moment table. Some searches end with singular systems or inaccurate iterates. No numerical status is being used as a proof.

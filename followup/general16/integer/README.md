@@ -1,5 +1,7 @@
 # Both odd residues in dimension sixteen
 
+**[A sharp bound for horizontal periods through index four](sections/torus/README.md)** · [Proof](sections/torus/smallperiods.pdf). The horizontal coordinates are on $E_8/\sqrt2$, periods contain $\sqrt2 J$ where $J$ has index at most four in $E_8$, and projected squared distances on the other factor are integers. No vertical periods needed. Fifteen exact kernels cover 46,715 index-three and index-four subgroups.
+
 **[A sharp weighted density estimate in dimension eight](sections/roots/README.md)** · [Proof](sections/roots/weighted8.pdf). For integer squared distances, weight at the center plus a sixteenth of the weight at unit distance controls the density. A sharp quantitative threshold forces a single scaled $E_8$ grid. The underlying rank-eight determinant inequality has two exact checks. This allows projected counts at occupied positions alone.
 
 **[Finite-range two-sheet theorem](sections/local/README.md)** · [Proof](sections/local/patch8.pdf). Under either of the eight-dimensional period conditions below, test projected distances only through 320. An explicit error bound allows exceptional regions. No common grid is required for distant pieces.

@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 04:21 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 04:26 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** Use the weighted theorem at occupied projected positions in the index-three and index-four quotients. Then test the weighted average for larger grids with an eye to removing the horizontal periods. Identify a genuine obstruction before adding more outside hypotheses.
+**First decision.** Try to overload one projected star with an actual configuration. On $E_8/\\sqrt2$ can an independent set of unit steps on the odd positions have number density above one half? If it can, even a restriction to even total squared distances would not make the local criterion sharp. Then a bound needs to count the other rows too.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

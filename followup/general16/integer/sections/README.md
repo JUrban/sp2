@@ -1,5 +1,6 @@
 # Two sheets over an eight-dimensional projection
 
+**Further results.** [The weighted theorem](roots/README.md) removes the need to charge vacant positions. The [small-index theorem](torus/README.md) covers every horizontal period subgroup through index four when the first factor lies on the scaled grid.
 [Ten-page proof draft](projected8.pdf) · [LaTeX](projected8.tex) · [Exact checks](audit.py) · [Output](audit.log) · [Development notes](plan.md)
 
 At separation two in $\mathbb R^8\oplus\mathbb R^8$, impose **only** the following two conditions.

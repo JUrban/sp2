@@ -1,5 +1,7 @@
 # Index-four proof route
 
+**Historical sketch.** The [completed proof](smallperiods.pdf) includes index three and replaces the separate root-system bounds with the [weighted theorem](../roots/weighted8.pdf).
+
 Let $E=E_8/\sqrt2$. Allow any packing in $E\times\mathbb R^8$ with integer squared distances in the vertical projection. Require just the horizontal periods $\sqrt2 J$, where $J$ is any index-four sublattice of $E_8$. No vertical periods needed. Keep one projected occurrence per horizontal orbit. Target vertical number density 4 because horizontal covolume is 64.
 
 1. For the [integer checks](check.log), the horizontal quotient has 1024 elements. No five are mutually at squared torus distance at least three. Thus the vertical multiset $Y$ has no five occurrences mutually within one. After the reduction of [the earlier theorem](../projected8.pdf), all but the scaled E8 grid follow by counting cliques. For a root component $D_n$ use $n$ vertices. For $E_6,E_7$ use a longest chain of simple roots, giving 6, 7 vertices respectively. For $E_7$ in the covolume-two case use its $A_7$ subsystem, or embed the direct sum with $A_1$ in $E_8$. Any other case attaining four must embed in $E$, too. Check the equality caveat when writing up.

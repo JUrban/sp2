@@ -2,11 +2,11 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 00:49 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 01:09 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**First decision.** The graph bound now works for arbitrary denominators. Can it force a large subset with far stronger arithmetic control? Use the many contact vectors required by the reversed kernel. Counting their products with the sites that see them at even distances may detect the needed lattice directions. Look for an amplification of the common-neighborhood argument on the full vertex set. Keep sight of integer squared distances without signs and the general problem.
+**First decision.** The [finite exclusion theorem](repeated/digits/graph/finite/README.md) reduces the complementary sign problem to recurring rational exceptions in a large arithmetic part. Test whether a single high-order or irrational point forces a large loss in that part. Can the non-even graph then remove all denominators at once? Prioritize the unrestricted and unsigned integer problems as well. A count of contacts pays for density only if the cost of incompatible chords can be met.
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

@@ -19,3 +19,6 @@ The Fourier sum-of-squares calculation [sos.py](sos.py) uses monomials with expo
 ## Row diagnostic
 
 The overfull row on $H\times E$ has 32 directed displacements. On $H\times H$ only 16 are available, namely the signed axes. Treat them as 16 labels and the central row as a seventeenth. At a fixed frequency the invariant positive semidefinite test has two scalar conditions from the nonconstant representations of the labels and a two-by-two matrix from their sum and the central label. Opposite labels are allowed to coincide, different axes must have horizontal squared distance at least two, a central pair with a different label needs three, and same-label pairs need four. [row.py](row.py) tests this weighted pair bound for target weights 16,1,…,1 on the finite horizontal quotient. For both periods tested the ratio stays around 1.20. No conclusion for the averaged problem.
+## Exact update
+
+The original numerical sequence above has been superseded. See [the verified bounds and plan](lift/plan.md). The last two warnings affected the digits, and level seven runs after a reformulation. There is a strict obstruction for the whole family of supports even with every monomial selected.

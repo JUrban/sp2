@@ -1,0 +1,48 @@
+# Four angular points around one centre
+
+[Proof](frames.pdf) · [LaTeX](frames.tex) · [Exact replay](proof.py) · [Log](proof.log) · [Plan](PLAN.md)
+
+The centre is an additional point. On the unit sphere in dimension sixteen the target is 4320 directions, with all products at most 1/2. We test distributions of all six products on four directions, with exact consistency under marginalization and relabelling. The examples below limit particular classes of proofs. **No packing or kissing code of the listed sizes is claimed.**
+
+| Formal size | Degrees with two marks | Pair-indexed degrees | Certificate |
+|---:|:---:|:---:|---|
+| 6100 | all | 0 | [Table](mark6100.json) |
+| 6100 | omitted | 0 to 8 | [Table](s6100.json) |
+| 5900 | omitted | 0 to 10 | [Table](pass5900.json) |
+| 5700 | all | 0 to 8 | [Table](w5700.json) |
+
+All rows also pass **every** degree with zero or one mark. Two marks fix an ordered edge, project the other points perpendicular to it, and group by both products with the edge. Pair-indexed degrees concern the second moment of a sum over pairs. The polynomial on an edge can be chosen independently for each value of its product. Even degree zero includes the covariance of every pair count. Both degree-eight tables fail in degree nine, as shown by exact negative principal minors. Reoptimization at higher degrees is a separate question.
+
+## Verification
+
+Run the following command here. Only standard Python is needed.
+
+~~~sh
+python3 -S proof.py
+~~~
+
+* [Marked tests](integral.py) use integer Schur complements with downward rounding. The infinite tail uses a matrix of absolute bounds from spherical integrals.
+* [Scalar covariance](variance.py) can reject examples that pass all marked tests. The [first example at 5900](s5900.json) fails this criterion. [Reoptimization at fixed products](b5900.json) repairs it. See [discussion](marked.md).
+* [Pair-indexed tests](paired.py) check all the polynomial blocks in the specified range, with coefficients from [exact descent](descent.py). Section 3 of the paper gives the recurrence and its proof.
+
+## Numerical experiments
+
+None of these programs is needed for verification. The searches use NumPy, SciPy, Clarabel or CVXOPT, and a C++ compiler for acceleration. Use a single BLAS thread for each search.
+
+* [Three-point supports](supports.py) optimize the positions of small sets of products. [Orbit enumeration](blocks.py) uses a common distribution for all tetrahedra. Small numerical cutoffs avoid nearly singular projections during the search. Only the exact tables are used in the theorem.
+* [Conic model](search.py) includes the marked inequalities and explicit marginal variables. [Pair terms](extra.py) use the [zonal matrices](zonal.py) with numerical whitening. [Geometry tests](regression.py) and [full pair sums](paircheck.py) compare against direct calculations.
+* [Solver](custom.py) and [Schur assembly](pack.cpp) reduce the cost of the large fits. [Variation](vary.py) uses dual derivatives to change the angles. [Diagnostics](inspect_fit.py) test unpriced degrees. [Repair](polish.py) adjusts probabilities using the least-squares problem on small eigenvalues. [Transfer](rounds.py) writes candidate integer weights.
+
+Here is an example of a search for the first row. Solver builds and settings can affect the search.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+work=$(mktemp -d)
+g++ -std=c++17 -O3 -march=native -shared -fPIC -o "$work/panel.so" pack.cpp
+PACK="$work/panel.so" EXTRA=0 TOL=6e-8 MAXIT=56 SAVE="$work/trial" python3 custom.py 136 6100 9
+python3 rounds.py "$work/trial.npz" "$work/trial.json"
+python3 integral.py "$work/trial.json"
+python3 variance.py "$work/trial.json"
+~~~
+
+The three arguments of the solver are the grid key in [blocks.py](blocks.py), the fixed size and the highest marked-pair degree, with a negative value omitting the two-mark test. EXTRA sets the maximum pair-indexed degree. For the degree-ten row the search used grid 66, size 5900, no two-mark test and EXTRA=10. The initial result had numerical violations. Only after repair did the integer checks pass. Neither numerical feasibility nor numerical infeasibility on a particular set of products is an upper bound for the kissing number.

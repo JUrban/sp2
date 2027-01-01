@@ -1,0 +1,480 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Four-point tests for the kissing number in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FOUR ANGULAR POINTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\begin{document}
+\noindent{\color{ink}\huge\bfseries Four-point tests for the kissing number\\[2pt]in dimension sixteen\par}
+\vspace{2mm}
+\noindent{\sffamily\color{leaf}FORMAL DISTRIBUTIONS\quad / \quad INTEGER CERTIFICATES}
+\vspace{4mm}
+
+\noindent
+The Barnes--Wall lattice has 4320 minimal vectors. Normalizing them
+gives a spherical code in $\R^{16}$ with maximum inner product $1/2$.
+To test prospective upper bounds, we construct distributions of Gram
+matrices on \emph{four} directions. Each passes the indicated necessary
+conditions for a code much larger than 4320. No realization as a code
+is claimed. We count the directions only. In the corresponding packing
+problem there is one more point, the centre.
+
+\begin{theorem}\label{th:main}
+For each row of the table there is a permutation-invariant distribution
+of strictly positive definite Gram matrices of four unit vectors, all
+off-diagonal entries at most $1/2$, with the following properties.
+The pair and triple laws are its marginals. The marked tests $\Mark_b$
+in \Sec{sec:mark} hold in \emph{every} harmonic degree for the indicated
+numbers $b$ of marks. The pair tests $\Pair_D$ in \Sec{sec:pair} hold
+through the indicated polynomial degree, allowing arbitrary functions
+of the product of the pair as coefficients.
+\end{theorem}
+\begin{center}
+\begin{tabular}{rcll}
+\toprule
+Formal size $N$ & Marks $b$ & Pair degree $D$ & Input file\\
+\midrule
+6100 & $0,1,2$ & $0$ & \code{mark6100.json}\\
+6100 & $0,1$   & $8$ & \code{s6100.json}\\
+5900 & $0,1$   & $10$ & \code{pass5900.json}\\
+5700 & $0,1,2$ & $8$ & \code{w5700.json}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular the marked-pair inequalities alone cannot prove a sharp
+kissing bound even with all six products recorded, full consistency for
+a prescribed cardinality, all harmonic degrees, and the covariance of
+all pair counts. The two degree-eight examples both fail at degree nine.
+We give exact negative minors for those particular distributions. This
+does not determine the optimum of the degree-nine problem.
+
+There are two different uses of four points here. Marking two points
+and summing over two more extends the projection method of
+\href{https://arxiv.org/abs/math/0608426}{Bachoc and Vallentin}.
+Taking a second moment of a sum over pairs gives the test used at
+the second Lasserre level. For comparison, the
+\href{https://arxiv.org/abs/2404.18794}{four-dimensional kissing proof
+of de Laat, Leijenhorst and de Muinck Keizer}, Section~4, uses
+representations of size through 14. We give an elementary reduction of
+the second test to small matrices. It uses only tensor contractions
+and a recurrence on polynomials of four variables. All verification
+uses integer or rational arithmetic.
+\newpage
+\section{Four-point laws and marked tests}\label{sec:mark}
+
+For a code $C$ of size $N$, sample ordered distinct points
+$x_0,\dots,x_3$ uniformly without replacement. Take their Gram matrix.
+The six off-diagonal entries are recorded in the order
+\[
+ 01,\quad 02,\quad 12,\quad 03,\quad 13,\quad 23.
+\]
+Let $Q$ denote a law of these entries. Require it to be invariant under
+permutations of the four vertices. For a law on fewer distinct points
+take a marginal. Whenever coordinates are needed, realize the Gram
+matrix and apply a uniform random orthogonal transformation.
+By invariance this is consistent with the marginals. Thus we can
+assign a formal expectation to a sum over $k\le4$ ordered distinct
+points by multiplying the marginal expectation by
+$N(N-1)\cdots(N-k+1)$. For unrestricted sums first separate the
+coincidence patterns. The procedure applies to our finite rational
+tables without assuming existence of $C$.
+
+\subsection{Projecting off marked directions}
+Mark the first $b=0,1,2$ points. Fix their Gram matrix and group
+another point by its list $i$ of products with these $b$ points.
+The list is ordered. Let $d_i$ be the joint probability of the marks'
+Gram matrix and the list $i$. Write $w_{ij}(u)$ for the joint probability
+of this Gram matrix and lists $i,j$ for two further distinct points
+whose projections perpendicular to the marks, renormalized to length
+one, have product $u$. In particular $\sum_{j,u} w_{ij}(u)=d_i$.
+No normalization by the probability of the marks is needed.
+All directions in the tables have nonzero projection.
+
+Put $n=16-b$ and let $P_h^n$ be the normalized spherical polynomial
+of degree $h$ in dimension $n$, with $P_h^n(1)=1$.
+For each choice of marks' Gram matrix the test $\Mark_b$ requires
+\begin{equation}\label{eq:local}
+ \diag(d_i)+(N-b-1)\left[\sum_u w_{ij}(u)P_h^n(u)\right]_{ij}\succeq 0
+ \qquad(h\ge0).
+\end{equation}
+This holds in a code by taking sums of harmonic evaluation vectors
+within the groups and averaging their Gram matrices. The first term
+counts coincidences. For $b=0$ there is just one group.
+In degree zero the row sums are $(N-b)d_i$, so coupling the group
+sizes to the constant count adds no condition.
+
+\subsection{Integer coordinates}
+The allowed products have numerators in a fixed list and common
+denominator $B$. Each projected product has form $s/\sqrt{r_i r_j}$.
+For zero marks use $r_i=B$ and $s=v$, the numerator between the two
+further points. For one mark and lists with numerators $a,c$ use
+$r_i=B^2-a^2$ and $s=Bv-ac$. For two marks of mutual numerator $t$
+and lists with numerators $(a,b'),(c,d)$, put
+\[
+ g=B^2-t^2,\quad
+ r_i=Bg-B(a^2+b'^2)+2tab',\quad
+ s=gv-B(ac+b'd)+t(ad+b'c).
+\]
+These formulas follow by Schur complementation. The checks
+$g>0$, $r_i>0$, and $s^2<r_ir_j$ in the two-mark formula certify
+strict Gram positivity.
+\newpage
+\section{Sums over pairs}\label{sec:pair}
+
+For a pair of distinct vertices $x,y$ write $t=x\cdot y$ and take
+its orthonormal frame
+\[
+ e=\frac{x+y}{\sqrt{2+2t}},\qquad f=\frac{x-y}{\sqrt{2-2t}}.
+\]
+Our tables have $-1<t<1$. Exchanging the vertices negates $f$.
+Allow a separate real polynomial $F_t(e,f)$ of degree at most $D$
+in the frame entries for \emph{each} product. Use only its even part
+in $f$. The test $\Pair_D$ says that the formal expectation
+\begin{equation}\label{eq:pairs}
+  \frac1{N(N-1)}\EE\left(\sum_{x\ne y} F_{x\cdot y}(e,f)\right)^2
+    \ \ge\ 0
+\end{equation}
+holds for all such choices simultaneously. This also covers adding
+a constant, or a sum over single vertices of polynomials of degree at most
+$D$, by distributing those terms across the ordered pairs. For example
+$\phi(x)$ is distributed as $(\phi(x)+\phi(y))/(2(N-1))$.
+The same rearrangements apply inside formal expectations by the
+marginal identities.
+
+Write $F_{ij}$ for $F$ on vertices $i,j$ and take expectations over
+the four-point law and rotations. Splitting the square according to
+shared endpoints gives
+\begin{equation}\label{eq:split}
+ 2\EE F_{01}^2+4(N-2)\EE F_{01}F_{02}
+       +(N-2)(N-3)\EE F_{01}F_{23}.
+\end{equation}
+At $D=0$ write this form as a matrix $C$ in the product labels.
+For the product probability vector $P$ it satisfies
+$C\ones=N(N-1)P$. Thus positive semidefiniteness also gives
+$C-N(N-1)PP\trans\succeq 0$ by subtracting the mean.
+This tests all covariances of the pair counts.
+
+\subsection{The blocks}
+Here and below the superscript on a tensor power denotes the number of
+factors. In $V^{\otimes m}$, $V=\R^{16}$, let $\Pi$ be orthogonal
+projection onto the tensors having zero trace in \emph{every} pair
+of slots. Use the normalization
+$u\wedge v=(u\otimes v-v\otimes u)/\sqrt2$. For
+$p\ge q\ge0$, $m=p+q$, put
+\[
+ T_{p,q}(u,v)=
+ \Pi\left(u^{\otimes(p-q)}\otimes(u\wedge v)^{\otimes q}\right),
+ \qquad
+ E_i(e,f)=[z^i]T_{p,q}(e+zf,f).
+\]
+Keep the indices $0\le i\le p-q$ for which $q+i$ is even.
+In particular $E_i$ is invariant under the exchange of the pair.
+
+\begin{prop}\label{prop:test}
+For each $p+q\le D$ it suffices to check a matrix indexed by
+$(t,i)$, one index for each product and each retained coefficient.
+It is the matrix in \eqref{eq:split} obtained by taking
+$F_t=\sum_i a_{ti}E_i$ and replacing products by tensor inner
+products. Conversely each such matrix must be positive semidefinite
+if $\Pair_D$ holds.
+\end{prop}
+\newpage
+\begin{proof}
+First, the scalar components of the $E_i$ span the indicated
+polynomials on frames. To see this, write a monomial as the
+contraction of a coefficient tensor with a word in $e,f$. Removing
+the trace part of the coefficient tensor costs only lower degrees,
+by $e\cdot f=0$, $e^2=f^2=1$. Indeed the orthogonal complement of
+the common trace kernel is the sum of the images of the adjoint
+trace maps. Each inserts a metric tensor in two slots.
+
+Any word is a linear combination of permuted products of
+$e\wedge f$ and a symmetric word in the remaining slots. Subtract
+the symmetrization in all slots and telescope each permutation into
+transpositions. Each difference has an antisymmetric pair of slots,
+so induction on the remaining length proves the assertion. The
+symmetric words come from the coefficients of $(e+zf)^{\otimes r}$.
+Projection commutes with slot permutations, which can be absorbed in
+the coefficient tensor. Taking even parts in $f$ keeps exactly the
+specified parities. This proves spanning by induction on the degree.
+
+Let $H_{p,q}$ be the span of $T_{p,q}(u,v)$ over all $u,v\in V$.
+We need the following averaging fact. For $A\in H_{p,q}$ and
+$B\in H_{p',q'}$ the operator
+\[
+  \EE_g\, (gA)(gB)\trans
+\]
+for a uniform rotation or reflection $g\in O(16)$ is zero between
+different types. On a common space it is
+$\ip AB I/\dim H_{p,q}$, omitting a zero space.
+
+To prove this, averaging a product of entries of $g$ produces in
+its output indices a linear combination of pairings by Kronecker
+deltas. One elementary proof integrates successive columns in
+reverse order. The last column present is uniform on the sphere
+orthogonal to the preceding columns. Its even moments are sums of
+pairings by the orthogonal projector onto that complement, times a
+scalar, by polar decomposition of a standard Gaussian there.
+Odd moments vanish. Expand the projector as the identity minus the
+sum of the preceding column projectors and continue. When tested on
+trace-free tensors, only pairings across the two sides survive.
+They require the same total length $m$ and act by slot permutations.
+
+On our two tensor spaces every such pairing is zero for different
+types and a scalar multiple of the inner product for equal types.
+First check the unprojected generators. If $q>q'$, at least one of
+the $q$ antisymmetric pairs on the first side meets two copies of
+the same first vector on the second side, after expanding its wedges.
+The pairing vanishes. The reversed inequality is symmetric. If
+$q=q'$, every surviving term pairs each first-side wedge with
+one vector of each kind. It gives a constant times the product of
+$q$ cross determinants and $p-q$ first-vector products, as required.
+This identity extends to the spans of the unprojected generators.
+Those spans are preserved by $\Pi$. Indeed $\Pi$ commutes with slot
+permutations, hence as a tensor in $\operatorname{End}(V)^{\otimes m}$
+it is symmetric. By polarization it is a linear combination of
+$L^{\otimes m}$, each preserving these spans. Taking the trace fixes
+the common scalar in the averaging fact.
+Expand the coefficient tensors in an orthonormal basis of each
+$H_{p,q}$. The averaging fact decomposes \eqref{eq:split} into
+nonnegative multiples of the claimed forms. Conversely sum the
+scalar test over the components of a tensor-valued test.
+\end{proof}
+\newpage
+\section{Computing the blocks by descending degree}\label{sec:descent}
+
+Write $X=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ for the cross Gram
+matrix of two frames, with the first frame indexing the rows.
+Every strict contraction occurs, by completing two vectors in the
+orthogonal complement. Thus polynomial identities can be checked by degree.
+Let $K_{ij}(X)$ be the inner product of $E_i$ on the first frame
+and $E_j$ on the second, for fixed $p,q$. For the top homogeneous
+part of degree $m=p+q$ use
+\begin{equation}\label{eq:top}
+ F_m=[z^i w^j](a+zc+wb+zwd)^{p-q}(ad-bc)^q .
+\end{equation}
+This is the product before projection. To see the effect of $\Pi$,
+let $L$ be the sum over slot pairs of the trace map followed by
+its adjoint. Then $\Pi$ is a polynomial in $L$, equal to one on the
+zero eigenspace and zero on the others. Inserting a positive power
+of $L$ in the inner product joins pairs of slots. Contraction of
+indices leaves products of inner products and possibly factors of
+16 from closed loops. At least one pair of slots on each side joins
+within its own side, giving constants because the frames are orthonormal.
+Thus the other terms have degrees $s=m-2,m-4,\ldots$ in $X$.
+In degree $s$ at most $m-s$ first-side wedge factors have lost a
+slot. Every intact wedge contributes a cross determinant, so
+\begin{equation}\label{eq:div}
+ (\det X)^{\max(0,s-p)}\ \text{divides }F_s .
+\end{equation}
+Here $K_{ij}=\sum F_s$.
+
+Put $\mathcal D=(ad-bc)(\partial_a\partial_d-\partial_b\partial_c)$
+and let $\Delta$ be the ordinary Laplacian in the four entries.
+The angular Laplacian acting on one frame is the sum of squares of
+the infinitesimal rotations in coordinate planes. In $X$ it acts
+on a homogeneous polynomial of degree $s$ by
+\begin{equation}\label{eq:casimir}
+ \Delta -s(s+14)+2\mathcal D .
+\end{equation}
+Indeed, on a single entry it acts by $-15$, and the sum of products
+of first derivatives of $X_{i\alpha},X_{j\beta}$ is
+$\delta_{ij}\delta_{\alpha\beta}-X_{j\alpha}X_{i\beta}$.
+Expanding the product rule gives \eqref{eq:casimir}.
+
+On a trace-free tensor of length $m$ the same sum of squares acts
+by $-15m$ minus twice the sum of all slot transpositions. This follows
+by expanding the generators over the slots, since each two-slot
+term is metric insertion after trace minus transposition.
+A slot permutation on the input of \eqref{eq:top} changes the
+polynomial by a constant multiplier, before or after projection,
+by the contraction argument above. Hence the angular Laplacian on
+$K_{ij}$ is scalar. Its value from the top degree is $-\lambda$,
+where
+\[
+  \lambda=m(m+14)-2q(p+1).
+\]
+Indeed $\mathcal D F_m=q(p+1)F_m$, by differentiating
+\eqref{eq:top}. Consequently each step is
+\begin{equation}\label{eq:rec}
+ (\lambda-s(s+14)+2\mathcal D)F_s=-\Delta F_{s+2}.
+\end{equation}
+\newpage
+\subsection{Inverting the step}
+
+Filter homogeneous polynomials of degree $s$ by powers of $\det X$.
+On the quotient of multiples of $(\det X)^j$ by multiples of the
+next power, $\mathcal D$ acts by $d_j=j(s+1-j)$. This follows by
+the product rule on $(\det X)^j U$ with $\deg U=s-2j$.
+By \eqref{eq:div} only $\max(0,s-p)\le j\le\lfloor s/2\rfloor$
+are needed. For each of these indices
+\[
+ g_j=\lambda-s(s+14)+2d_j>0.
+\]
+To see this, write $s(s+14)-2d_j=(s-j)(s-j+14)+j(j+12)$.
+Over the indicated interval it is largest at the smallest $j$,
+where $s-j\le p$ and $j\le q$ with at least one strict inequality.
+
+Start with $U=\Delta F_{s+2}$ and a zero answer. At each successive
+$j$ add $-U/g_j$ to the answer and replace $U$ by
+$-2(\mathcal D-d_j)U/g_j$. The new $U$ is the residual in
+\eqref{eq:rec}, written with all terms on the left. It vanishes after
+the last step. This gives a rational computation in \code{descent.py}.
+The divisibility condition matters, since collisions of angular
+eigenvalues at different total degrees can occur without it.
+
+\subsection{Clearing denominators}
+
+For a pair of edges of products $t/B$ and $u/B$, the four entries
+of $X$ are sums with signs of the four original cross product
+numerators divided by
+\[
+  2\sqrt{B\pm t}\sqrt{B\pm u}.
+\]
+The row and column choose the signs, with the sum axis first.
+In $a^\alpha b^\beta c^\gamma d^\delta$ the exponents
+$\gamma+\delta$ and $\beta+\delta$ are even by invariance under
+reversing either edge. The total degree has the parity of $m$.
+A diagonal congruence with factor
+\[
+   (B+t)^{m/2}(B-t)^{\lfloor m/2\rfloor}
+\]
+at product $t/B$, followed by common multiplication by $2^m$,
+clears all frame denominators. Multiply by a common denominator of
+the polynomial coefficients and use the unnormalized integer masses.
+This gives the exact matrix for \eqref{eq:split} up to congruence and
+a positive factor. The script \code{paired.py} uses the three terms of
+that formula separately and adds their moments of each monomial.
+For the two tests that fail at $(p,q)=(9,0)$, fraction-free elimination
+gives negative leading principal minors of orders 2 and 4 for
+\code{s6100.json} and \code{w5700.json}, respectively.
+\newpage
+\section{Verification}\label{sec:verification}
+
+\subsection{Infinite sequences in the marked tests}
+
+For a product $s/\sqrt r$ from \Sec{sec:mark}, $r=r_i r_j$, put
+$G_h=(n-2)_h r^{h/2}P_h^n(s/\sqrt r)$ with the rising factorial.
+The integer recurrence is $G_0=1$, $G_1=(n-2)s$ and
+\[
+ G_{h+1}=(2h+n-2)sG_h-h(h+n-3)rG_{h-1}.
+\]
+Applying these factors to \eqref{eq:local} is a positive common
+scaling and a diagonal congruence. Use the recurrence for $0\le h<36$.
+
+For $h\ge36$ and $U$ a coordinate of a uniform unit vector in
+dimension $n-1$, use
+\[
+  |P_h^n(u)|\le \EE\big(u^2+(1-u^2)U^2\big)^{18},\qquad
+  \EE U^{2j}=\prod_{k=0}^{j-1}\frac{2k+1}{n-1+2k}.
+\]
+Indeed, averaging the harmonic power
+$(x_1+\mathrm i x_2)^h$ over rotations fixing the first axis yields
+the normalized zonal harmonic. On the sphere the base has modulus
+at most one. Round each absolute bound \emph{up} to a multiple
+of $2^{-80}$. Subtract the resulting entrywise majorant of the
+second term in \eqref{eq:local} from the diagonal first term.
+The comparison matrix is positive definite in each case. Its
+quadratic form on entrywise absolute values bounds the desired
+quadratic form from below.
+
+\subsection{The finite computation}
+
+Each JSON entry lists six indices of products and an integer weight
+\emph{per distinct labelling} in that orbit. The script expands each
+orbit, checks disjointness and normalizes by the total mass.
+The integers in the product list are divided by the common denominator
+in the file. The proof can be replayed in the accompanying directory
+using standard Python with assertions enabled.
+\begin{center}
+\code{python3 -S proof.py}
+\end{center}
+
+The integer positivity routine uses conservative Schur complements.
+After any indicated positive rescaling, entrywise floors of a symmetric
+matrix of order $k$ cost at most $kI$ in quadratic form. Subtract
+this allowance each time. For a positive pivot $a$, subtracting the
+outer product of its column with itself divided by $a$ from the
+remaining square is followed by the same downward rounding. Positive
+pivots throughout certify positive definiteness by induction. The
+program checks symmetry before elimination. For negative minors it
+uses exact divisions without rounding.
+
+The log \code{proof.log} records the checks on the tables in
+Theorem~\ref{th:main}. The recurrence for \eqref{eq:rec} and this
+integer computation are independent of any optimization tolerances.
+In particular the numerical search for the degree-ten row stopped
+with some negative eigenvalues. The proof uses a repaired table.
+The question of a sharp pair-indexed bound with no degree cutoff
+remains open here.
+\end{document}

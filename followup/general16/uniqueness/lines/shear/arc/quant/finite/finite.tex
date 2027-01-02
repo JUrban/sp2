@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A finite-range quadratic comparison},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FINITE QUADRATIC COST}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scap}{\mathcal Q}
+\begin{document}
+\newcommand{\dd}{\,d}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Sq}{\mathcal E}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\by}{\bar y}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mh}{\widehat}
+\newcommand{\la}{\lambda}
+\newcommand{\BJ}{\mathcal B}
+\newcommand{\SSg}{\mathsf S}
+\newcommand{\Trn}{\mathsf T}
+\newcommand{\QG}{\mathcal G}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\err}{\partial}
+\newcommand{\dn}{d_0}
+\newcommand{\wt}[1]{\omega_{#1}}
+\newcommand{\bigS}{\mathfrak S}
+\newcommand{\Obs}{\mathcal D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\D}{\mathcal D}
+\newcommand{\pol}{\operatorname{poly}}
+\newcommand{\GG}{\Gamma}
+\newcommand{\wb}{\widetilde}
+\newcommand{\Ga}{\mathcal R}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\Ann}{\mathcal A}
+\newcommand{\prc}{\mathcal U}
+\newcommand{\tilA}{\widetilde A}
+\newcommand{\tilZ}{\widetilde Z}
+\newcommand{\Sm}{\mathcal S}
+\newcommand{\cost}{\mathcal U}
+\newcommand{\An}{\mathcal A}
+\newcommand{\ball}{\mathbb B}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A finite-range quadratic comparison}\\[6pt]
+{\small\sffamily\color{leaf}SPHERE PACKING IN DIMENSION SIXTEEN\quad / \quad 2 January 2027}
+\end{center}
+
+\begin{abstract}
+We reduce the physical cost in the quadratic comparison to a sum
+over one fixed ball. A signed contact-line argument transports the
+square root of an integrated error. This gives polynomial growth
+independent of the weight exponent and lets us absorb the tail.
+No error bound on individual pairs or prescribed shell counts
+is assumed. The proof uses the fourth-order moment conditions
+and gives no numerical value for the required radius.
+\end{abstract}
+
+\section{Statement}
+
+Let the minimum distance be two and use center density $\rho>0$.
+Work with stationary packing data or formal stationary moment
+measures as in \cite[Section 2]{quadratic}. Let $\eta$ be the
+mean count from a typical site, including the origin,
+$f$ the band function normalized by $f(0)=1$, and put
+\begin{gather*}
+ d(x)=|x|^2-2\lfloor(|x|^2+1)/2\rfloor,\quad
+      h(x)=|d(x)|,\quad A(r)=\int_{|x|\le r}h(x)^2\dd\eta(x),\\
+ Q_k=\int (1+|x|)^{-k}h(x)^2\dd\eta(x),\qquad
+ \Sq=\int\mh f\dd(\mh\eta-\rho\delta_0),\\
+ \Delta_-=(1-16\rho)_+,\qquad
+ I=\{v:4\le|v|^2\le4.01\},\qquad
+            b_2=\int_{4\le|x|^2<5}h(x)\dd\eta(x).
+\end{gather*}
+We use $h$ rather than the signed deviation on the contact
+band, where these coincide.
+
+\begin{theorem}\label{main}
+There are absolute finite $R_0,C$ such that
+\begin{align}
+ |16\rho-1|+\Sq+b_2+|\eta(I)-4320|
+                         &\le C\big(A(R_0)+\Delta_-\big),\label{main1}\\
+ A(r)&\le C(1+r)^{180}\big(A(R_0)+\Delta_-\big)
+                                              \qquad(r>0).\label{main2}
+\end{align}
+For every fixed shell $2j$, $j\ge2$, the mean population change
+from Barnes--Wall and the mean signed deviation on its band
+$[2j-1,2j+1)$ are bounded in absolute value by
+$C_j(A(R_0)+\Delta_-)$.
+\end{theorem}
+
+For example, if all squared distances within $R_0$ are within
+$\epsilon$ of even integers, the bound is
+$16\rho\le1+O(\epsilon^2)$. There is no linear remainder.
+When $\epsilon=0$ the theorem recovers the finite-range even
+case of \cite{lines}. The issue of opposite signs within a shell
+for small positive $\epsilon$ remains for formal data.
+
+\section{Local estimates used in the proof}
+
+Fix $k>16$ for now, and use $H=Q_k+\Sq$. The notation $\ll_k$
+permits constants depending on $k$ but all exponents of $r$ in
+this proof are independent of $k$. We recall the following
+inputs, with $\EE_0$ expectation at a root and $\EE_v$ at
+$0,v$. In this notation $\EE_v$ at $v=0$ means $\EE_0$.
+
+\begin{enumerate}
+\item From \cite[Theorem 1 and Section 7]{quadratic},
+\begin{equation}\label{mainQ}
+ |16\rho-1|+\Sq+b_2+|\eta(I)-4320|\ll_k Q_k+\Delta_-
+\end{equation}
+and the same bound, with constants also depending on $j$,
+holds for the stated fixed-shell quantities.
+For $\eta(I)$ one can also just charge the rest of the
+band from $4.01$ to five to $Q_k$.
+
+\item Write $v^\circ=2v/|v|$. For any polynomial $p$ of
+degree at most six, by \cite[Lemma 4]{opposition},
+\begin{equation}\label{short}
+ \EE_0\left|\sum_{v\in I}p(v^\circ)-4320
+                  \int_{S^{15}}p(2e)\dd\sigma(e)\right|^2
+                                    \ll_{k,p}H ,
+\end{equation}
+where $\sigma$ is uniform probability on the unit sphere.
+
+\item All measures on tuples are nonnegative and may be
+reanchored. A count on a set of diameter less than two is
+idempotent. By partition and Cauchy at one or two marks,
+for a weighted count on a ball of radius $r\ge1$,
+\begin{equation}\label{count}
+          \EE'\left|\sum_q g(q)\right|^2
+                      \ll r^{16}\EE'\sum_q |g(q)|^2 .
+\end{equation}
+In particular the first moment of the unweighted count
+is $O(r^{16})$. After fixing an edge these statements allow
+one to bound the cost of $h^2$ on that edge in tuples of
+at most four sites and bounded diameter by a constant times
+$Q_k$, with constants depending on the diameter and $k$.
+\end{enumerate}
+
+We need short edges that continue through their endpoints.
+At marks $0,v$, $v\in I$, let $Z$ count continuations $v+w$
+with $w\in I$ and $|v-w|<1/10$.
+The count of predecessors $-u$, $u\in I$, $|u-v|<1/10$,
+is denoted by $Z'$. All these counts exclude both marks.
+Define
+\[
+                 M=\sum_{w\text{ continuing }v}|v-w|^2 .
+\]
+
+\begin{lemma}\label{bend}
+For $r\ge1$,
+\begin{align}
+ \int_I\EE_v\big((1-Z)^2+(1-Z')^2\big)\dd\eta(v)
+                                         &\ll_k H,\label{miss}\\
+ \int_I\EE_v\left[M\Big(\sum_{|q|\le r}1\Big)\right]\dd\eta(v)
+                                         &\ll_k r^{16}H.\label{extra}
+\end{align}
+\end{lemma}
+\begin{proof}
+Use Theorem 1 of \cite{opposition} at $v$ for the reflected
+neighbor of the site $0$, reanchoring at $v$. Missing partners
+and the squared bend cost $O_k(H)$ on these bounded sets.
+Partners with discrepancy between $1/10$ and $1/4$ may be
+discarded at the same order. For the requirement $w\in I$,
+if $|v-w|<1/10$ then $|w|^2<5$, so the excluded partners
+cost $O_k(Q_k)$ by $h(w)>0.01$ and reanchoring.
+Since $Z^2=Z$ the resulting missing mass is exactly the
+integrated mean square in \eqref{miss}. Exchange the endpoints
+to handle $Z'$. We also have
+\[
+   \int_I\EE_v M\dd\eta(v)\ll_k H,\qquad
+   \int_I\EE_v M^2\dd\eta(v)\ll_k Q_k.
+\]
+For the latter use the single possible partner and
+$|v-w|^2=2|v|^2+2|w|^2-|v+w|^2<1$, bounded by
+$2h(v)+2h(w)+h(v+w)$.
+
+For \eqref{extra} majorize the ball indicator by a nonnegative
+Schwartz function $P$ of integral $O(r^{16})$ with Fourier
+support in $B_{1/2}$. Convolve the indicator of $B_{r+1}$ with
+a fixed nonnegative Schwartz function of that Fourier support
+and integral at least one on $B_1$. Write $N_P=\sum_q P(q)$.
+By \cite[Lemma 3]{opposition}, since $\mh f$ is positive on
+the indicated frequency ball,
+\[
+   \int_I\EE_v|N_P-\rho\int P|^2\dd\eta(v)\ll r^{32}\Sq .
+\]
+Use Cauchy at $0,v$ on $M$ and the centered field. The constant
+term costs $O_k(r^{16} H)$ by the first moment estimate for $M$
+and the absolute bound on $\rho$.
+\end{proof}
+
+\section{Moving a test in square root}
+
+For $R\ge16$, let $\chi$ be one on $B_{.91R}$, zero outside
+$B_{.92R}$, and linear in the radius in between. Put
+\[
+  \phi=\chi h,\qquad
+  m_j=\int_I\EE_v\sum_q \phi(q-jv)^2\dd\eta(v)
+                                         \qquad(j\in\Z).
+\]
+The sum includes both marks. Interchange of marks gives
+$m_j=m_{1-j}$. We follow the contact-line transport of
+\cite[Section 6]{lines}, with a squared test.
+
+\begin{lemma}\label{transport}
+For every $|j|\le R-1$,
+\[
+                 m_j\le 8642 A(.92R)+C_k R^{22}H .
+\]
+\end{lemma}
+\begin{proof}
+At $j=0$ write the integral as a product of the count of $I$
+and the sum of $\phi^2$ at the root. By \eqref{short} with
+$p=1$, \eqref{count}, and $\phi^4\le\phi^2$,
+\[
+             m_0\le4321 A(.92R)+C_k R^{16}H .
+\]
+Indeed replacing the first count by $4320$ costs at most
+$C_k R^8\sqrt{H A(.92R)}$.
+
+For $1\le j\le R$ let $m_j^+$ be the same integral as $m_j$
+with the extra count $Z$ as a factor, and $m_{j-1}^-$ the
+analogous integral with index $j-1$ and factor $Z'$. These
+are nonnegative by nonnegativity on tuples. We have
+\[
+      |m_j-m_j^+|\ll_k R^8\sqrt{H m_j}
+\]
+by \eqref{miss}, \eqref{count} and Cauchy. It follows that
+$|\sqrt{m_j}-\sqrt{m_j^+}|\ll_k R^8\sqrt H$, also when
+$m_j=0$. The same applies with the minus sign at $j-1$.
+
+After moving the marks to the next edge, the two augmented
+sums are on exactly the same tuples $0,v,v+w,q$. The weights
+are the squares of
+\[
+                 \phi(q-jv),\qquad \phi(q-v-(j-1)w).
+\]
+The three possible coincidences of $q$ with the other sites
+are included in both expansions. If either test is nonzero
+then $|q|\le5R$, and their difference in absolute value
+before squaring is bounded by $C R^2|v-w|$, by Lipschitz
+continuity of distance to $2\Z$ in the squared variable and
+the definition of $\chi$. The reverse triangle inequality in
+$L^2$ of the nonnegative tuple measure and \eqref{extra} give
+\[
+    |\sqrt{m_j^+}-\sqrt{m_{j-1}^-}|
+                              \ll_k R^{10}\sqrt H .
+\]
+Thus $\sqrt{m_j}\le\sqrt{m_0}+C_k R^{11}\sqrt H$
+for $0\le j\le R$. Square with factor two and use
+$m_j=m_{1-j}$ for negative indices.
+\end{proof}
+
+\section{Growth with a fixed exponent}
+
+\begin{lemma}\label{growth}
+For any $k>16$,
+\[
+                    A(R)\ll_k(1+R)^{180}H .
+\]
+\end{lemma}
+\begin{proof}
+We first prove the recurrence
+\begin{equation}\label{recur}
+      A(R)\le10^6 A(.92R)+C_k R^{22}H
+                                           \quad(R\ge16).
+\end{equation}
+Use the projection polynomial of \cite{lines}
+\[
+   P(t)=(t^2-1.02^2)(t^2-1/8)^2 .
+\]
+Its mean at $t=2 e\cdot e_0$ for uniform $e$ and fixed unit
+$e_0$ is $171/40000$ by spherical moments.
+It is at most $45$ on $[-2,2]$.
+Take $D=\{q:.92R<|q|\le R\}$, $a=\int_D h^2\dd\eta$ and
+\[
+         L=\int_I\EE_v\sum_{q\in D}h(q)^2
+                  P(v^\circ\cdot q/|q|)\dd\eta(v).
+\]
+By \eqref{short}, \eqref{count} and Cauchy at the root,
+\[
+           |L-18.468\,a|\ll_k R^8\sqrt{H a},
+                      \qquad L\ge17a-C_k R^{16}H .
+\]
+Indeed expand the polynomial in a fixed monomial basis in
+$v^\circ$ with bounded coefficients depending on $q/|q|$.
+For the count of $q$ use $h^4\le h^2$.
+
+Let $j$ be the nearest integer to $R/6$ with either tie rule.
+Where $P$ is positive, take $s=\operatorname{sign}(v\cdot q)$.
+For $l=j,2j$,
+\[
+       |q-slv|^2\le |q|^2-2l(1.02)|q|+4.01l^2\le(.91R)^2 .
+\]
+Indeed $13/96\le l/R\le19/48$, the middle expression
+increases with $|q|$ in this annulus, and at $|q|=R$
+it suffices by convexity to check the endpoints of the
+$l/R$ interval. Consequently
+\begin{align*}
+ h(q)&\le2h(q-sjv)+h(q-2sjv)+2j^2 h(v)\\
+     &=2\phi(q-sjv)+\phi(q-2sjv)+2j^2 h(v).
+\end{align*}
+The first inequality is the exact identity for the squared
+norms taken modulo two, with the triangle inequality for
+distance to zero on that circle.
+
+Discard the negative terms in $L$, square the last bound using
+three times the sum of squares, and sum over both signs.
+The cost of $j^4 h(v)^2$ is $O_k(R^{20}H)$ by the count on
+$D$ given $0,v$. Thus Lemma~\ref{transport} gives
+\[
+  L\le 45\cdot 3\sum_{s=\pm1}(4m_{sj}+m_{2sj})
+                        +C_k R^{20}H
+      \le1350\cdot8642 A(.92R)+C_k R^{22}H.
+\]
+We used $2j\le R-1$. As $1+1350\cdot8642/17<10^6$ this
+proves \eqref{recur}. For $R\le16$, $A(R)\le17^k Q_k$.
+Iteration now suffices since $10^6(.92)^{180}<1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix $k=200$. By Lemma~\ref{growth} and dyadic summation,
+for every $R\ge16$,
+\[
+      Q_{200}\le A(R)+C R^{-20}H
+                \le A(R)+C'R^{-20}(Q_{200}+\Delta_-)
+\]
+by \eqref{mainQ}. The exponents in the growth argument did
+not depend on $k$. Choose $R_0$ once with
+$C'R_0^{-20}\le1/2$ and absorb. Apply \eqref{mainQ} and
+Lemma~\ref{growth} again to finish.
+\end{proof}
+
+\section*{Arbitrary finite sets}
+For a set $Y$ of minimum distance two in a cube of side
+$T\ge1$, the theorem implies
+\[
+ |Y|\le T^{16}/16+C T^{15}
+          +C\sum_{\substack{p,q\in Y\\|p-q|\le R_0}}h(p-q)^2 .
+\]
+Periodize with spacing $T+R_0+2$. If the new density exceeds
+$1/16$, apply \eqref{main1} and multiply through by the volume
+of the period divided by sixteen. The factor of this volume
+divided by $16|Y|$ is at most one. For a lower density
+the buffered volume bound already suffices. Expansion of
+the buffered volume gives the surface term in either case.
+
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{lines} Propagation along contact lines,
+\path{followup/general16/uniqueness/lines/lines.pdf}.
+\bibitem{opposition} Quantitative opposition at four-point
+level, \path{uniqueness/lines/shear/arc/quant/opposition.pdf}
+relative to \path{followup/general16/}.
+\bibitem{quadratic} A quadratic estimate for the density of
+sphere packings in dimension sixteen,
+\path{followup/general16/uniqueness/lines/shear/arc/quant/quadratic.pdf}.
+\end{thebibliography}
+\end{document}
